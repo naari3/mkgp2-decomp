@@ -16,7 +16,7 @@ public:
     virtual bool CanUse() = 0;
     virtual int IsEnabled() = 0;
     KartDriver *kart;
-    int tornado, kartId, characterId; /* the TornadoEffect pointer, kart id and character id clEnemyThink passes */
+    int visual, kartId, characterId; /* the KartVisual pointer, kart id and character id clEnemyThink passes */
     int selfId, targetId, pendingItem, state, cooldown, grantedItem;
     inline clEnemyItemInterface(unsigned int, int, int, int);
 };

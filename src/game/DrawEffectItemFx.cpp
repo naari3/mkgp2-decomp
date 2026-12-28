@@ -101,18 +101,7 @@ void DrawEffect_Cb_OnchiSoundWave_Tick(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (self->work.timers[0] != 0) {
-        self->work.timers[0]--;
-    }
-    if (self->work.timers[1] != 0) {
-        self->work.timers[1]--;
-    }
-    if (self->work.timers[2] != 0) {
-        self->work.timers[2]--;
-    }
-    if (self->work.timers[3] != 0) {
-        self->work.timers[3]--;
-    }
+    ItemObject_TickTimers(self->work.timers);
 }
 
 /* Called by the Onchi Speaker (ItemObject_OnchiSpeaker.cpp) each frame for

@@ -25,80 +25,53 @@
  * item, a wall or the ground it sticks and fades out after 10 frames
  * (Item_HanakusoBakudan_StickAndFade); a kart that holds it off sends it
  * back to its owner, and pushed it circles the pusher. */
-static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 1.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.0f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
-    }
-}
+static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
+static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
+void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
+void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub);
 
-static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.0f, self, &sub->u14.tether)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
-    }
-}
+void Item_Tick_HanakusoBakudan(ItemObject *self) {
+    ItemWorkCommon *sub = &self->common;
 
-void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
-    float m1[4][4];
-    float inv[4][4];
-    float m[4][4];
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        sub->timers[0] = 10;
-        if (sub->target) {
-            Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-            Mtx_TransposeToMtx44(m1, sub->target->GetKartRootMtx());
-            Mtx44_Inverse_GaussJordan(inv, m1);
-            Mtx44_TransformVec3(&sub->anchor, inv, self->position);
-            Vec3_ScaleXZ(&sub->anchor, &sub->anchor, 6.0f * (1.0f / Vec3_HorizontalMagnitude(&sub->anchor)));
-            Item_Stop(self);
-        }
-        self->step++;
-    case ITEM_STEP_RUN:
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x70); /* it_o_01_hanakuso_bom.dat */
+        Item_StartActiveWithPriority(self, 2);
+    case ITEM_STATE_ACTIVE:
+        Item_HanakusoBakudan_HeldAndThrown(self, sub);
         break;
-    }
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
-            return;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_HanakusoBakudan_StickAndFade(self, sub);
+            break;
+        case ITEM_REACT_TETHER:
+            Hanakuso_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_HanakusoBakudan_StickAndFade(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            Hanakuso_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_WALL:
+            Item_HanakusoBakudan_StickAndFade(self, sub);
+            break;
+        case ITEM_REACT_LANDED:
+            Item_HanakusoBakudan_StickAndFade(self, sub);
+            break;
+        case ITEM_REACT_FELL:
+            Item_HanakusoBakudan_StickAndFade(self, sub);
+            break;
         }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
     }
-    if (sub->target == 0) {
-        if (self->mode == ITEM_REACT_ITEM_HIT || self->mode == ITEM_REACT_FELL) {
-            self->velocity.y += -0.1f;
-        }
-    } else {
-        if (Kart_IsFirstPersonViewer(sub->target)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
-        Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
-        Mtx44_TransformVec3(&self->position, m, sub->anchor);
-    }
-    Item_EaseScale(self, 1.0f);
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(sub->timers);
 }
 
 void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
@@ -208,46 +181,74 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-void Item_Tick_HanakusoBakudan(ItemObject *self) {
-    ItemWorkCommon *sub = &self->common;
+void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
+    float m1[4][4];
+    float inv[4][4];
+    float m[4][4];
 
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x70); /* it_o_01_hanakuso_bom.dat */
-        Item_StartActiveWithPriority(self, 2);
-    case ITEM_STATE_ACTIVE:
-        Item_HanakusoBakudan_HeldAndThrown(self, sub);
-        break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            Hanakuso_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Hanakuso_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_LANDED:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        sub->timers[0] = 10;
+        if (sub->target) {
+            Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
+            Mtx_TransposeToMtx44(m1, sub->target->GetKartRootMtx());
+            Mtx44_Inverse_GaussJordan(inv, m1);
+            Mtx44_TransformVec3(&sub->anchor, inv, self->position);
+            Vec3_ScaleXZ(&sub->anchor, &sub->anchor, 6.0f * (1.0f / Vec3_HorizontalMagnitude(&sub->anchor)));
+            Item_Stop(self);
         }
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = ITEM_STATE_DONE;
+            self->step = ITEM_STEP_SETUP;
+            return;
+        }
+    }
+    if (sub->target == 0) {
+        if (self->mode == ITEM_REACT_ITEM_HIT || self->mode == ITEM_REACT_FELL) {
+            self->velocity.y += -0.1f;
+        }
+    } else {
+        if (Kart_IsFirstPersonViewer(sub->target)) {
+            self->sprite.animated = 0;
+        } else {
+            self->sprite.animated = 1;
+        }
+        Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
+        Mtx44_TransformVec3(&self->position, m, sub->anchor);
+    }
+    Item_EaseScale(self, 1.0f);
+}
+
+static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.0f, self, &sub->u14.tether)) {
+        Item_Finish(self);
+    }
+}
+
+static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 1.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.0f)) {
+        Item_Finish(self);
+    }
 }

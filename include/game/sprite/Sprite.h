@@ -17,8 +17,10 @@ int SpriteSystem_Begin(void);
 int SpriteSystem_End(unsigned char force);
 int SpriteSystem_ReleaseResources(void);
 
-/* Playback. */
-int Sprite_SetAnimParam(struct Sprite *, short key, const short value);
+/* Playback. Sprite_SetAnimParam replaces the first parameter of the
+ * sprite's file equal to key with value: 1 if one was found, 0 if not or
+ * without a file. */
+int Sprite_SetAnimParam(struct Sprite *s, short key, const short value);
 
 /* The immediate sprite slot (SprSlot_Create, then the setters, then
  * SprSlot_Commit). */

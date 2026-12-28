@@ -95,18 +95,15 @@ inline void clFlowCCItem::PositionSelection() {
     float y = kItemY[cursorRow];
     {
         Sprite *sprite = grp[4]->sprite;
-        sprite->x = x;
-        sprite->y = y;
+        sprite->SetPos(x, y);
     }
     {
         Sprite *sprite = grp[5]->sprite;
-        sprite->x = x;
-        sprite->y = y;
+        sprite->SetPos(x, y);
     }
     {
         Sprite *sprite = grp[6]->sprite;
-        sprite->x = x;
-        sprite->y = y;
+        sprite->SetPos(x, y);
     }
     SpriteHandle_SetPos(handle, 320.0f, y);
 }
@@ -985,18 +982,15 @@ void clFlowCCCharaItem::Select(int delta) {
         float y = kCharaY[cursorGroup / 2];
         {
             Sprite *sprite = grp[8]->sprite;
-            sprite->x = x;
-            sprite->y = y;
+            sprite->SetPos(x, y);
         }
         {
             Sprite *sprite = grp[9]->sprite;
-            sprite->x = x;
-            sprite->y = y;
+            sprite->SetPos(x, y);
         }
         {
             Sprite *sprite = grp[10]->sprite;
-            sprite->x = x;
-            sprite->y = y;
+            sprite->SetPos(x, y);
         }
         if (oldGroup != cursorGroup) {
             grp[oldGroup + 2]->Reload(0x15E);
@@ -1359,8 +1353,7 @@ void clFlowCCBattle::Draw() {
                 return;
             }
             Sprite *s = grp[2]->sprite;
-            s->x = x + slide;
-            s->y = y;
+            s->SetPos(x + slide, y);
             grp[2]->sprite->SetAnimTime(grid[idx]);
             grp[2]->sprite->Draw();
             x += 30.0f;

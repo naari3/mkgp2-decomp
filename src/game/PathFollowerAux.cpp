@@ -10,16 +10,16 @@
 #include "game/PathFollowerAux.h"
 PathDataAux *g_pathFollowerAuxAlloc;
 
-void PathDataAux::Release(void) {
-    if (g_pathFollowerAuxAlloc != 0) {
-        delete g_pathFollowerAuxAlloc;
-    }
-    g_pathFollowerAuxAlloc = 0;
-}
-
 PathDataAux *PathDataAux::Get(void) {
     if (g_pathFollowerAuxAlloc == 0) {
         g_pathFollowerAuxAlloc = new PathDataAux;
     }
     return g_pathFollowerAuxAlloc;
+}
+
+void PathDataAux::Release(void) {
+    if (g_pathFollowerAuxAlloc != 0) {
+        delete g_pathFollowerAuxAlloc;
+    }
+    g_pathFollowerAuxAlloc = 0;
 }

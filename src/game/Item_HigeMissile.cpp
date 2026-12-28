@@ -38,63 +38,154 @@
  * over the ground. A kart, an item or a wall makes it burst in smoke
  * (Item_Explode); pushed it circles the pusher; when its time is up, or
  * Item_AdvanceProjectileSimple gives up, it sinks and fades (Item_TickFall). */
-static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
+struct Mtx34 { float m[3][4]; };
+
+struct DrawEffect;
+
+static void Item_Explode(ItemObject *self, ItemWorkCommon *sub);
+static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub);
+static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
+void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub);
+void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub);
+static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub);
+static void Item_HigeMissile_HitByItem(ItemObject *self, ItemWorkCommon *sub);
+static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub);
+
+void Item_Tick_HigeMissile(ItemObject *self) {
+    ItemWorkCommon *sub = &self->common;
+    Mtx44 m;
+    Mtx34 m34;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x80); /* it_u_01_hige.dat */
+        Item_StartActiveWithPriority(self, 3);
+        self->subStep = 0;
+    case ITEM_STATE_ACTIVE:
+        switch (self->step) {
+        case ITEM_STEP_SETUP:
+            Item_HigeMissile_Launch(self, sub);
+            break;
+        case ITEM_STEP_RUN:
+            Item_HigeMissile_Homing(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_HigeMissile_Rebound(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_HigeMissile_HitByItem(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            Item_HigeMissile_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_WALL:
+            Item_HigeMissile_HitWall(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Item_TickFall(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        if (sub->fx != 0) {
+            sub->fx->Free();
+        }
+        sub->fx = 0;
+        Item_Dispose(self);
+        return;
+    }
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    if (sub->fx != 0) {
+        Matrix4_Identity(m);
+        Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.5f, m, m);
+        Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
+        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
+        Mtx44_Translate(m, m, self->position);
+        Mtx_TransposeFromMtx44(m34.m, m);
+        Effect_KillerFire_FollowItem(sub->fx, m34.m);
+    }
+    ItemObject_TickTimers(sub->timers);
+}
+
+static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub) {
+    Item_Explode(self, sub);
+}
+
+static void Item_HigeMissile_HitByItem(ItemObject *self, ItemWorkCommon *sub) {
+    Item_Explode(self, sub);
+}
+
+static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
+    Vec t;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
+    Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
+    Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
+    if (sub->timers[0] == 0) {
+        if (sub->u00.directHit != 0) {
+            ItemHit_Dispatch(self, 0, &self->position, sub->target);
+        }
+        Item_Explode(self, sub);
+    }
+}
+
+void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
 
-    for (i = 0; i < 3; i++) {
-        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-        if (e != 0) {
-            Vec3_Copy(&e->pos, &self->position);
-            Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
-            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            e->work.flags[0] = 1;
-            e->work.flags[1] = 3;
-            e->work.flags[2] = 0;
-            e->work.driver = sub->target;
-            Vec3_Set(&e->work.offset, 0.7f, 0.7f, 0.7f);
-            e->work.flags[3] = 1;
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        sub->child = ItemObject_AllocItemSetEffect();
+        Item_BeginFadeIn(self);
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_RenderFlyingFromKart(self, sub->child, 1, 1.0f, 2.6179934f, 1.5f);
+    Item_HideInFirstPerson(self, sub->driver);
+    switch (sub->launch) {
+    case 1:
+        self->sprite.animated = 1;
+        sub->launch = 0;
+        Item_FreeAndClear(&sub->child);
+        for (i = 0; i < 6; i++) {
+            e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+            if (e) {
+                Vec3_Copy(&e->pos, &self->position);
+                Vec3_Set(&e->vel, 0.0f, 0.0f, 1.0f);
+                Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                e->work.flags[1] = 1;
+                e->work.driver = sub->driver;
+                Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);
+            }
         }
-    }
-    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
-    Item_Finish(self);
-}
-
-static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
-    float gy;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        self->velocity.y = 0.0f;
-        self->step++;
-    case ITEM_STEP_RUN:
+        Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
+        Item_NextStep(self);
         break;
-    }
-    self->sprite.alpha = self->sprite.alpha - 0.1f;
-    if (self->sprite.alpha < 0.0f) {
-        Item_Finish(self);
-        return;
-    }
-    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
-        self->position.y = self->position.y + (gy - sub->u14.groundY);
-        sub->u14.groundY = gy;
-    }
-    Item_EaseScale(self, 2.0f);
-}
-
-static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
+    case 2:
+        sub->launch = 0;
+        Item_FreeAndClear(&sub->child);
+        self->sprite.alpha = 0.0f;
+        Item_SetState(self, ITEM_STATE_DONE);
         break;
-    }
-    Item_EaseScale(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
+    default:
+        Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
+        break;
     }
 }
 
@@ -173,144 +264,61 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
-void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
-    int i;
-    DrawEffect *e;
-
-    switch (self->subStep) {
-    case ITEM_STEP_SETUP:
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        sub->child = ItemObject_AllocItemSetEffect();
-        Item_BeginFadeIn(self);
-        self->subStep++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_RenderFlyingFromKart(self, sub->child, 1, 1.0f, 2.6179934f, 1.5f);
-    Item_HideInFirstPerson(self, sub->driver);
-    switch (sub->launch) {
-    case 1:
-        self->sprite.animated = 1;
-        sub->launch = 0;
-        Item_FreeAndClear(&sub->child);
-        for (i = 0; i < 6; i++) {
-            e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-            if (e) {
-                Vec3_Copy(&e->pos, &self->position);
-                Vec3_Set(&e->vel, 0.0f, 0.0f, 1.0f);
-                Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                e->work.flags[1] = 1;
-                e->work.driver = sub->driver;
-                Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);
-            }
-        }
-        Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
-        Item_NextStep(self);
-        break;
-    case 2:
-        sub->launch = 0;
-        Item_FreeAndClear(&sub->child);
-        self->sprite.alpha = 0.0f;
-        Item_SetState(self, ITEM_STATE_DONE);
-        break;
-    default:
-        Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
-        break;
-    }
-}
-
-struct Mtx34 { float m[3][4]; };
-
-struct DrawEffect;
-
-static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
-    Vec t;
-
+static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-    Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
-    Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-    if (sub->timers[0] == 0) {
-        if (sub->u00.directHit != 0) {
-            ItemHit_Dispatch(self, 0, &self->position, sub->target);
-        }
-        Item_Explode(self, sub);
+    Item_EaseScale(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
     }
 }
 
-static void Item_HigeMissile_HitByItem(ItemObject *self, ItemWorkCommon *sub) {
-    Item_Explode(self, sub);
-}
+static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
+    float gy;
 
-static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub) {
-    Item_Explode(self, sub);
-}
-
-void Item_Tick_HigeMissile(ItemObject *self) {
-    ItemWorkCommon *sub = &self->common;
-    Mtx44 m;
-    Mtx34 m34;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x80); /* it_u_01_hige.dat */
-        Item_StartActiveWithPriority(self, 3);
-        self->subStep = 0;
-    case ITEM_STATE_ACTIVE:
-        switch (self->step) {
-        case ITEM_STEP_SETUP:
-            Item_HigeMissile_Launch(self, sub);
-            break;
-        case ITEM_STEP_RUN:
-            Item_HigeMissile_Homing(self, sub);
-            break;
-        }
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        self->velocity.y = 0.0f;
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_HigeMissile_Rebound(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_HigeMissile_HitByItem(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_HigeMissile_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_HigeMissile_HitWall(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_TickFall(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        if (sub->fx != 0) {
-            sub->fx->Free();
-        }
-        sub->fx = 0;
-        Item_Dispose(self);
+    }
+    if (Item_FadeStep(self, 0.1f)) {
+        Item_Finish(self);
         return;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    if (sub->fx != 0) {
-        Matrix4_Identity(m);
-        Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.5f, m, m);
-        Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
-        Mtx44_Translate(m, m, self->position);
-        Mtx_TransposeFromMtx44(m34.m, m);
-        Effect_KillerFire_FollowItem(sub->fx, m34.m);
+    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+        self->position.y = self->position.y + (gy - sub->u14.groundY);
+        sub->u14.groundY = gy;
     }
-    ItemObject_TickTimers(sub->timers);
+    Item_EaseScale(self, 2.0f);
+}
+
+static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
+    int i;
+    DrawEffect *e;
+
+    for (i = 0; i < 3; i++) {
+        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+        if (e != 0) {
+            Vec3_Copy(&e->pos, &self->position);
+            Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
+            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
+            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            e->work.flags[0] = 1;
+            e->work.flags[1] = 3;
+            e->work.flags[2] = 0;
+            e->work.driver = sub->target;
+            Vec3_Set(&e->work.offset, 0.7f, 0.7f, 0.7f);
+            e->work.flags[3] = 1;
+        }
+    }
+    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+    Item_Finish(self);
 }

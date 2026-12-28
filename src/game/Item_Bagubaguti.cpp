@@ -30,16 +30,62 @@
  * it bites loses its item (KartDriver::CancelItem) as a hit. It goes when
  * the hit registry drops it (ItemHitRegistry_RemoveEntry; the 900-frame
  * timer passed there is not used). */
-static void Item_Bagubaguti_Fade(ItemObject *self) {
-    int landed;
-    Item_EaseScale(self, 2.4f);
-    if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
-        self->velocity.y = 0.0f;
+static void Item_Bagubaguti_Fade(ItemObject *self);
+void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
+
+void Item_Tick_Bagubaguti(ItemObject *self) {
+    ItemWorkCommon *sub = &self->common;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        sub->active = 1;
+        self->sprite.InitNonLoop(0x87); /* it_v_03_bag.dat */
+        Item_StartActiveWithPriority(self, 0);
+        self->subStep = 0;
+    case ITEM_STATE_ACTIVE:
+        switch (self->step) {
+        case ITEM_STEP_SETUP:
+            switch (self->subStep) {
+            case ITEM_STEP_SETUP:
+                self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+                Item_BeginFadeIn(self);
+                self->subStep++;
+            case ITEM_STEP_RUN:
+                Item_BuildLocalTransformFromHandJoint(0.0f, 2.0943947f, 1.0f, self, 1);
+                Item_HideInFirstPerson(self, sub->driver);
+                switch (sub->launch) {
+                case 1:
+                    Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
+                    break;
+                case 2:
+                    Item_Discard(self, &sub->launch);
+                    break;
+                }
+                break;
+            }
+            break;
+        case ITEM_STEP_RUN:
+            Item_Bagubaguti_Dropped(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->step) {
+        case ITEM_STEP_SETUP:
+            self->step++;
+        case ITEM_STEP_RUN:
+            Item_Bagubaguti_Fade(self);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
     }
-    self->sprite.alpha = self->sprite.alpha - 0.1f;
-    if (self->sprite.alpha < 0.0f) {
-        Item_Finish(self);
-    }
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(sub->timers);
 }
 
 void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
@@ -150,57 +196,13 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-void Item_Tick_Bagubaguti(ItemObject *self) {
-    ItemWorkCommon *sub = &self->common;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        sub->active = 1;
-        self->sprite.InitNonLoop(0x87); /* it_v_03_bag.dat */
-        Item_StartActiveWithPriority(self, 0);
-        self->subStep = 0;
-    case ITEM_STATE_ACTIVE:
-        switch (self->step) {
-        case ITEM_STEP_SETUP:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-                Item_BeginFadeIn(self);
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(0.0f, 2.0943947f, 1.0f, self, 1);
-                Item_HideInFirstPerson(self, sub->driver);
-                switch (sub->launch) {
-                case 1:
-                    Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
-                    break;
-                case 2:
-                    Item_Discard(self, &sub->launch);
-                    break;
-                }
-                break;
-            }
-            break;
-        case ITEM_STEP_RUN:
-            Item_Bagubaguti_Dropped(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_REACT:
-        switch (self->step) {
-        case ITEM_STEP_SETUP:
-            self->step++;
-        case ITEM_STEP_RUN:
-            Item_Bagubaguti_Fade(self);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
+static void Item_Bagubaguti_Fade(ItemObject *self) {
+    int landed;
+    Item_EaseScale(self, 2.4f);
+    if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
+        self->velocity.y = 0.0f;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    if (Item_FadeStep(self, 0.1f)) {
+        Item_Finish(self);
+    }
 }

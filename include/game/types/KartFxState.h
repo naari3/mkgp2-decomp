@@ -9,14 +9,14 @@
  * from 0xCC on hold this state. KartFx_MasterTick passes it to the
  * dispatch groups (KartFxDispatchA/B, KartFx_DispatchByStateBits, D, E),
  * which spawn the kart's effects into these slots;
- * DrawEffect::ReleaseCallbackResources ends them all. TornadoEffect fills
+ * DrawEffect::ReleaseCallbackResources ends them all. KartVisual fills
  * terrain, drawSpecial, tireStrength, warpTransit and pendingTireStrength
  * through the DrawEffect setters of the same names. */
 typedef struct KartFxState KartFxState;
 struct KartFxState {
     /* 0x000 */ KartDriver *kart;
     /* 0x004 */ unsigned char pad_004[0x4];
-    /* 0x008 */ signed char terrain[2];  /* enum TerrainType of the left and right wheels (TornadoEffect: SetTerrainTypes) */
+    /* 0x008 */ signed char terrain[2];  /* enum TerrainType of the left and right wheels (KartVisual: SetTerrainTypes) */
     /* 0x00A */ unsigned char pad_00A[0x2];
     /* 0x00C */ Vec prevRoot;   /* kart root position last frame */
     /* 0x018 */ Vec travel;     /* moved since last frame */

@@ -13,31 +13,8 @@ static const char *const characterNames[13] = {"MARIO", "LUIGI", "WARIO", "PEACH
 static const char *const demoModels[13] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
 static const char *const selectModels[13] = {"select_mario.dat", "select_luigi.dat", "select_wario.dat", "select_peach.dat", "select_koopa.dat", "select_kinopio.dat", "select_donkey.dat", "select_yoshi.dat", "select_pacman.dat", "select_mspacman.dat", "select_monster.dat", "select_waluigi.dat", "select_mametch.dat"};
 
-inline ModelPair::~ModelPair() {
-    int i;
-
-    for (i = 0; i < 2; i++) {
-        if (models[i]) {
-            delete models[i];
-            models[i] = 0;
-        }
-    }
-}
-
 extern "C" {
 #include "game/Debug.h"
-}
-
-inline ModelBank::~ModelBank() {
-    ModelPair *p;
-    int i;
-
-    for (i = 12; i >= 0; i--) {
-        p = pairs[i];
-        delete p;
-        pairs[i] = 0;
-    }
-    DebugPrintf("clCharSelTank _dt\n");
 }
 
 struct ItemModelSet;
@@ -45,55 +22,7 @@ extern "C" {
 ItemModelSet *g_itemModelSet;
 ModelBank *g_modelBank;
 }
-
-extern "C" void ModelBank_Destroy(void) {
-    if (g_modelBank) {
-        delete g_modelBank;
-        g_modelBank = 0;
-    }
-}
-
-inline ModelPair::ModelPair(int n) : id(n) {
-    models[0] = 0;
-    models[1] = 0;
-    const char *desc;
-    for (int i = 0; i < 2; i++) {
-        desc = 0;
-        int index = id;
-        if (!models[i]) {
-            switch (i) {
-            case 0:
-                if (!(index > -1 && index < 13)) {
-                    index = 0;
-                }
-                desc = demoModels[index];
-                break;
-            case 1:
-                if (!(index > -1 && index < 13)) {
-                    index = 0;
-                }
-                desc = selectModels[index];
-                break;
-            }
-            if (desc) {
-                models[i] = new clNormal3D(desc, 0);
-            }
-        }
-    }
-}
-inline ModelBank::ModelBank() {
-    DebugPrintf("clCharSelTank _ct\n");
-    for (int i = 0; i < 13; i++) {
-        pairs[i] = new ModelPair(i);
-    }
-}
 extern "C" ModelBank *g_modelBank;
-extern "C" ModelBank *ModelBank_GetInstance() {
-    if (!g_modelBank) {
-        g_modelBank = new ModelBank;
-    }
-    return g_modelBank;
-}
 
 /* --- .data 0x804EB6B0..0x804EBD68: the item id to table index map, and the
  * models (item id, count) of the item boxes, ending with { -1, -1 }: three
@@ -158,6 +87,14 @@ extern "C" {
 #include "game/Debug.h"
 }
 
+extern "C" {
+extern ItemModelSet *g_itemModelSet;
+}
+
+extern "C" {
+#include "game/ItemUnlockGrid.h"
+}
+
 inline ItemModelSet::~ItemModelSet() {
     ObjEntry *e;
     clNormal3D **o;
@@ -180,20 +117,6 @@ inline ItemModelSet::~ItemModelSet() {
     DebugPrintf("Destroy item model...\n");
 }
 
-extern "C" {
-extern ItemModelSet *g_itemModelSet;
-}
-
-extern "C" void ItemModelSet_Destroy(void) {
-    if (g_itemModelSet != 0) {
-        delete g_itemModelSet;
-        g_itemModelSet = 0;
-    }
-}
-
-extern "C" {
-#include "game/ItemUnlockGrid.h"
-}
 inline ItemModelSet::ItemModelSet() {
     for (int i = 0; i < 3; i++) {
         clNormal3D **o;
@@ -220,9 +143,90 @@ inline ItemModelSet::ItemModelSet() {
     }
     DebugPrintf("Create item model...\n");
 }
+
 extern "C" ItemModelSet *ItemModelSet_GetInstance() {
     if (!g_itemModelSet) {
         g_itemModelSet = new ItemModelSet;
     }
     return g_itemModelSet;
+}
+
+extern "C" void ItemModelSet_Destroy(void) {
+    if (g_itemModelSet != 0) {
+        delete g_itemModelSet;
+        g_itemModelSet = 0;
+    }
+}
+
+inline ModelPair::~ModelPair() {
+    int i;
+
+    for (i = 0; i < 2; i++) {
+        if (models[i]) {
+            delete models[i];
+            models[i] = 0;
+        }
+    }
+}
+
+inline ModelBank::~ModelBank() {
+    ModelPair *p;
+    int i;
+
+    for (i = 12; i >= 0; i--) {
+        p = pairs[i];
+        delete p;
+        pairs[i] = 0;
+    }
+    DebugPrintf("clCharSelTank _dt\n");
+}
+
+inline ModelPair::ModelPair(int n) : id(n) {
+    models[0] = 0;
+    models[1] = 0;
+    const char *desc;
+    for (int i = 0; i < 2; i++) {
+        desc = 0;
+        int index = id;
+        if (!models[i]) {
+            switch (i) {
+            case 0:
+                if (!(index > -1 && index < 13)) {
+                    index = 0;
+                }
+                desc = demoModels[index];
+                break;
+            case 1:
+                if (!(index > -1 && index < 13)) {
+                    index = 0;
+                }
+                desc = selectModels[index];
+                break;
+            }
+            if (desc) {
+                models[i] = new clNormal3D(desc, 0);
+            }
+        }
+    }
+}
+
+inline ModelBank::ModelBank() {
+    DebugPrintf("clCharSelTank _ct\n");
+    for (int i = 0; i < 13; i++) {
+        pairs[i] = new ModelPair(i);
+    }
+}
+
+extern "C" ModelBank *ModelBank_GetInstance() {
+    if (!g_modelBank) {
+        g_modelBank = new ModelBank;
+    }
+    return g_modelBank;
+}
+
+extern "C" void ModelBank_Destroy(void) {
+    if (g_modelBank) {
+        delete g_modelBank;
+        g_modelBank = 0;
+    }
 }

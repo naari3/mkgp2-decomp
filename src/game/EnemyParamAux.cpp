@@ -11,14 +11,12 @@
 #include "game/EnemyParamAux.h"
 void *g_enemyParamAux;
 
-/* Constant getters of the enemy parameters. The slip scale (60, a percent)
- * scales the AI kart's drift slip in clEnemyRunInterface. */
-
-float EnemyParam_GetSlipScalePercent(void) { return 60.0f; }
-float *EnemyParam_GetKartSpeedScales(void) { return (float *)kAIKartSpeedScales; }
-int EnemyParam_GetStartPhaseSeconds(void) { return 4; }
-int PathFollower_GetCooldown2Seconds(void) { return 5; }
-int PathFollower_GetCooldownSeconds(void) { return 5; }
+void *EnemyParam_GetAux(void) {
+    if (g_enemyParamAux == 0) {
+        g_enemyParamAux = operator new(1);
+    }
+    return g_enemyParamAux;
+}
 
 void EnemyParam_ReleaseAux(void) {
     if (g_enemyParamAux != 0) {
@@ -27,9 +25,14 @@ void EnemyParam_ReleaseAux(void) {
     g_enemyParamAux = 0;
 }
 
-void *EnemyParam_GetAux(void) {
-    if (g_enemyParamAux == 0) {
-        g_enemyParamAux = operator new(1);
-    }
-    return g_enemyParamAux;
-}
+int PathFollower_GetCooldownSeconds(void) { return 5; }
+
+int PathFollower_GetCooldown2Seconds(void) { return 5; }
+
+int EnemyParam_GetStartPhaseSeconds(void) { return 4; }
+
+float *EnemyParam_GetKartSpeedScales(void) { return (float *)kAIKartSpeedScales; }
+
+/* Constant getters of the enemy parameters. The slip scale (60, a percent)
+ * scales the AI kart's drift slip in clEnemyRunInterface. */
+float EnemyParam_GetSlipScalePercent(void) { return 60.0f; }

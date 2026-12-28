@@ -16,48 +16,6 @@ extern "C" const char g_emptyLabel[] = "";
 static const char s_applicationLabel[] = "application\n";
 }
 
-extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
-{
-    if (self->currentIndex != -4) {
-        if (self->current) {
-            delete self->current;
-        }
-    }
-    SpriteHandlePool_GC();
-    SpriteHandle_ResetAll();
-    SceneFlow_DefaultGetZero(-2);
-    SceneFlow_InitCleanupList();
-    ++self->cleanupTag;
-    SceneFlow_SetCleanupTag(self->cleanupTag);
-    if (index == -4) {
-        DebugPrintf("return main menu\n");
-        self->currentIndex = -4;
-        self->current = self->menu;
-    } else {
-        if (index == -1) {
-            int next = self->currentIndex + 1;
-            int count = self->count;
-            const FlowEntry *entries = self->entries;
-            for (;;) {
-                next %= count;
-                if (entries[next].create) {
-                    self->currentIndex = next;
-                    break;
-                }
-                ++next;
-            }
-        } else {
-            self->currentIndex = index;
-        }
-        DebugPrintf("--- construct before ---\n");
-        int size = HeapStats_DumpForTag(g_emptyLabel, 0);
-        DebugPrintf(self->entries[self->currentIndex].name);
-        self->current = self->entries[self->currentIndex].create();
-        DebugPrintf("--- construct after ---\n");
-        HeapStats_DumpForTag(g_emptyLabel, size);
-    }
-}
-
 #include "game/types/PlayerData.h"
 extern "C" {
 #include "game/Metrics.h"
@@ -68,6 +26,179 @@ extern "C" {
 #include "game/PCBCheck.h"
 #include "game/car.h"
 }
+
+#include "game/types/operator_new.h"
+
+#include "game/types/clJobRunner.h"
+
+#include "game/types/FlowDispatcher.h"
+
+#include "game/CreditHud.h"
+extern "C" {
+#include "game/types/BackupData.h"
+#include "game/Sci2CardRW.h"
+#include "game/BootDispatcher.h"
+#include "game/clJobRunner.h"
+#include "dolphin/gx/GXManage.h"
+void Flow_TransitionTo(FlowDispatcher *, int);
+void DebugOverlay_Dispatch(FlowDispatcher *);
+unsigned char ServiceButton_Handler(void);
+struct InputManager;
+#include "game/WrapInRange.h"
+#include "game/StrPcbDevice.h"
+unsigned char BootDeviceCheck_Get(void);
+void StrPcb_DrawErrorScreen(void); /* no header declares it */
+#include "game/SpriteHandle.h"
+}
+#include "game/types/clInputInterface.h"
+#include "game/InputMgr.h"
+#include "game/types/ScopedTimer.h"
+
+#include "game/types/size_t.h"
+
+/* FlowDispatcher_Create (0x8002CB80). ~ScopedTimer stays inline (inlined in
+ * MainGameLoop); MainGameLoop's cleanup actions reference it, so its one
+ * out-of-line copy (0x8002CCD8) is emitted after FlowDispatcher_Create. */
+extern "C" const char g_emptyLabel[];
+
+#include "game/types/FlowEntry.h"
+
+#include "game/types/clMenu.h"
+
+extern "C" { FlowDispatcher *g_flowDispatcher; }
+
+inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
+    entries = table;
+    currentIndex = start;
+    DebugPrintf(s_applicationLabel);
+    HeapStats_DumpForTag(g_emptyLabel, 0);
+    menu = new clMenu((MenuEntry *)entries);
+    if (start == -4) {
+        current = menu;
+    } else {
+        current = entries[currentIndex].create();
+    }
+    for (count = 0; entries[count].create != 0; count++) {
+    }
+    overlay = 0;
+    total[0] = 0.0f;
+    total[1] = 0.0f;
+    total[2] = 0.0f;
+    average[0] = 0.0f;
+    average[1] = 0.0f;
+    average[2] = 0.0f;
+    frames = 0;
+    cleanupTag = 0;
+    HeapStats_DumpForTag(g_emptyLabel, 0);
+    DebugPrintf(s_applicationLabel);
+    DebugLog_LvIdMsg(0, 0, g_emptyLabel);
+}
+
+extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start) {
+    if (g_flowDispatcher == 0) {
+        g_flowDispatcher = new FlowDispatcher(table, start);
+    }
+    return g_flowDispatcher;
+}
+
+extern "C" void MainGameLoop(FlowDispatcher *self)
+{
+    unsigned char error = 0;
+    while (!error) {
+        DebugOverlay_Dispatch(self);
+        MetricsTable_ResetAll();
+        CardPrint_TickResults();
+        {
+            ScopedTimer frame(0);
+            Frame_Begin();
+            {
+                ScopedTimer draw(2);
+                Scene_Draw(self->current);
+                SpriteHandlePool_GC();
+                if (!self) DebugPrintf("draw after 0\n");
+            }
+            Frame_PostDraw_BackupBuffer();
+            {
+                ScopedTimer update(6);
+                int next = Scene_Update(self->current);
+                if (!self) DebugPrintf("run after 0\n");
+                if (next != -2) {
+                    if (next == -3) {
+                        DebugPrintf("end of application\n");
+                        break;
+                    }
+                    GXDrawDone();
+                    Flow_TransitionTo(self, next);
+                }
+            }
+            Timer_Decrement();
+            PCBComm_Process(1, 1);
+            error = g_pcbLinkError;
+        }
+        Frame_PostDrawOverlay();
+        {
+            ScopedTimer update(6);
+            Frame_UpdatePerFrameState();
+            if (ServiceButton_Handler() == 1) {
+                DebugPrintf("jump to test mode\n");
+                break;
+            }
+            {
+                ScopedTimer draw(2);
+                Profiler_ResetWriteIndex();
+            }
+            if (g_backupData.debugDisplay) {
+                clInputInterface *input = GetInputManager()->GetPlayer(0);
+                int change = 0;
+                if (input->IsPressed(0x40) == 1) change = -1;
+                else if (input->IsPressed(0x80) == 1) change = 1;
+                self->overlay = WrapInRange(self->overlay + change, 0, 13);
+            }
+        }
+        StrPcb *pcb = StrPcb_GetInstance();
+        if (pcb && BootDeviceCheck_Get() == 1) {
+            pcb->GetErrorCodeString();
+            if (pcb->HasError() == 1) error = 1;
+            if (pcb->GetCommErrorFlag() == 1) error = 1;
+        }
+    }
+    if (error == 1) {
+        SpriteHandle_ResetAll();
+        CreditHud *hud = new CreditHud(0);
+        do {
+            Frame_Begin();
+            if (g_pcbLinkError) DrawLinkErrorOverlay();
+            else StrPcb_DrawErrorScreen();
+            hud->Update();
+            hud->Draw();
+            for (int i = 0; i < 8; ++i) SpriteHandle_DrawSingleLayer(i);
+            SprSlot_ClearAll();
+            SpriteHandlePool_GC();
+            Frame_PostDraw_BackupBuffer();
+            if (g_pcbLinkError) {
+                Timer_Decrement();
+                PCBComm_Process(1, 1);
+            }
+            Frame_PostDrawOverlay();
+            Frame_UpdatePerFrameState();
+        } while (!GetInputManager()->GetPlayer(0)->IsPressed(0x1000));
+        delete hud;
+        Frame_PostDrawOverlay();
+        Frame_UpdatePerFrameState();
+    }
+    Game_Shutdown();
+}
+
+FlowDispatcher::~FlowDispatcher()
+{
+    if (current != 0) {
+        delete current;
+    }
+    if (menu != 0) {
+        delete menu;
+    }
+}
+
 extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
 {
     float frame;
@@ -194,174 +325,44 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
     }
 }
 
-#include "game/types/operator_new.h"
-
-#include "game/types/clJobRunner.h"
-
-#include "game/types/FlowDispatcher.h"
-
-FlowDispatcher::~FlowDispatcher()
+extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
 {
-    if (current != 0) {
-        delete current;
-    }
-    if (menu != 0) {
-        delete menu;
-    }
-}
-
-#include "game/CreditHud.h"
-extern "C" {
-#include "game/types/BackupData.h"
-#include "game/Sci2CardRW.h"
-#include "game/BootDispatcher.h"
-#include "game/clJobRunner.h"
-#include "dolphin/gx/GXManage.h"
-void Flow_TransitionTo(FlowDispatcher *, int);
-void DebugOverlay_Dispatch(FlowDispatcher *);
-unsigned char ServiceButton_Handler(void);
-struct InputManager;
-#include "game/WrapInRange.h"
-#include "game/StrPcbDevice.h"
-unsigned char BootDeviceCheck_Get(void);
-void StrPcb_DrawErrorScreen(void); /* no header declares it */
-#include "game/SpriteHandle.h"
-}
-#include "game/types/clInputInterface.h"
-#include "game/InputMgr.h"
-#include "game/types/ScopedTimer.h"
-extern "C" void MainGameLoop(FlowDispatcher *self)
-{
-    unsigned char error = 0;
-    while (!error) {
-        DebugOverlay_Dispatch(self);
-        MetricsTable_ResetAll();
-        CardPrint_TickResults();
-        {
-            ScopedTimer frame(0);
-            Frame_Begin();
-            {
-                ScopedTimer draw(2);
-                Scene_Draw(self->current);
-                SpriteHandlePool_GC();
-                if (!self) DebugPrintf("draw after 0\n");
-            }
-            Frame_PostDraw_BackupBuffer();
-            {
-                ScopedTimer update(6);
-                int next = Scene_Update(self->current);
-                if (!self) DebugPrintf("run after 0\n");
-                if (next != -2) {
-                    if (next == -3) {
-                        DebugPrintf("end of application\n");
-                        break;
-                    }
-                    GXDrawDone();
-                    Flow_TransitionTo(self, next);
-                }
-            }
-            Timer_Decrement();
-            PCBComm_Process(1, 1);
-            error = g_pcbLinkError;
-        }
-        Frame_PostDrawOverlay();
-        {
-            ScopedTimer update(6);
-            Frame_UpdatePerFrameState();
-            if (ServiceButton_Handler() == 1) {
-                DebugPrintf("jump to test mode\n");
-                break;
-            }
-            {
-                ScopedTimer draw(2);
-                Profiler_ResetWriteIndex();
-            }
-            if (g_backupData.debugDisplay) {
-                clInputInterface *input = GetInputManager()->GetPlayer(0);
-                int change = 0;
-                if (input->IsPressed(0x40) == 1) change = -1;
-                else if (input->IsPressed(0x80) == 1) change = 1;
-                self->overlay = WrapInRange(self->overlay + change, 0, 13);
-            }
-        }
-        StrPcb *pcb = StrPcb_GetInstance();
-        if (pcb && BootDeviceCheck_Get() == 1) {
-            pcb->GetErrorCodeString();
-            if (pcb->HasError() == 1) error = 1;
-            if (pcb->GetCommErrorFlag() == 1) error = 1;
+    if (self->currentIndex != -4) {
+        if (self->current) {
+            delete self->current;
         }
     }
-    if (error == 1) {
-        SpriteHandle_ResetAll();
-        CreditHud *hud = new CreditHud(0);
-        do {
-            Frame_Begin();
-            if (g_pcbLinkError) DrawLinkErrorOverlay();
-            else StrPcb_DrawErrorScreen();
-            hud->Update();
-            hud->Draw();
-            for (int i = 0; i < 8; ++i) SpriteHandle_DrawSingleLayer(i);
-            SprSlot_ClearAll();
-            SpriteHandlePool_GC();
-            Frame_PostDraw_BackupBuffer();
-            if (g_pcbLinkError) {
-                Timer_Decrement();
-                PCBComm_Process(1, 1);
-            }
-            Frame_PostDrawOverlay();
-            Frame_UpdatePerFrameState();
-        } while (!GetInputManager()->GetPlayer(0)->IsPressed(0x1000));
-        delete hud;
-        Frame_PostDrawOverlay();
-        Frame_UpdatePerFrameState();
-    }
-    Game_Shutdown();
-}
-
-/* FlowDispatcher_Create (0x8002CB80). ~ScopedTimer stays inline (inlined in
- * MainGameLoop); MainGameLoop's cleanup actions reference it, so its one
- * out-of-line copy (0x8002CCD8) is emitted after FlowDispatcher_Create. */
-#include "game/types/size_t.h"
-extern "C" const char g_emptyLabel[];
-
-#include "game/types/FlowEntry.h"
-
-#include "game/types/clMenu.h"
-
-
-inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
-    entries = table;
-    currentIndex = start;
-    DebugPrintf(s_applicationLabel);
-    HeapStats_DumpForTag(g_emptyLabel, 0);
-    menu = new clMenu((MenuEntry *)entries);
-    if (start == -4) {
-        current = menu;
+    SpriteHandlePool_GC();
+    SpriteHandle_ResetAll();
+    SceneFlow_DefaultGetZero(-2);
+    SceneFlow_InitCleanupList();
+    ++self->cleanupTag;
+    SceneFlow_SetCleanupTag(self->cleanupTag);
+    if (index == -4) {
+        DebugPrintf("return main menu\n");
+        self->currentIndex = -4;
+        self->current = self->menu;
     } else {
-        current = entries[currentIndex].create();
+        if (index == -1) {
+            int next = self->currentIndex + 1;
+            int count = self->count;
+            const FlowEntry *entries = self->entries;
+            for (;;) {
+                next %= count;
+                if (entries[next].create) {
+                    self->currentIndex = next;
+                    break;
+                }
+                ++next;
+            }
+        } else {
+            self->currentIndex = index;
+        }
+        DebugPrintf("--- construct before ---\n");
+        int size = HeapStats_DumpForTag(g_emptyLabel, 0);
+        DebugPrintf(self->entries[self->currentIndex].name);
+        self->current = self->entries[self->currentIndex].create();
+        DebugPrintf("--- construct after ---\n");
+        HeapStats_DumpForTag(g_emptyLabel, size);
     }
-    for (count = 0; entries[count].create != 0; count++) {
-    }
-    overlay = 0;
-    total[0] = 0.0f;
-    total[1] = 0.0f;
-    total[2] = 0.0f;
-    average[0] = 0.0f;
-    average[1] = 0.0f;
-    average[2] = 0.0f;
-    frames = 0;
-    cleanupTag = 0;
-    HeapStats_DumpForTag(g_emptyLabel, 0);
-    DebugPrintf(s_applicationLabel);
-    DebugLog_LvIdMsg(0, 0, g_emptyLabel);
 }
-
-extern "C" { FlowDispatcher *g_flowDispatcher; }
-
-extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start) {
-    if (g_flowDispatcher == 0) {
-        g_flowDispatcher = new FlowDispatcher(table, start);
-    }
-    return g_flowDispatcher;
-}
-

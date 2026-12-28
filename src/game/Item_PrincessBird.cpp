@@ -38,92 +38,55 @@
  * and delivers the hit at the end of the rebound if it struck directly;
  * then it flies up in a burst of feathers and fades. A kart that holds it
  * off sends it back; pushed, it circles the pusher. */
-static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StartSpriteAnim(self, 1);
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
-}
+static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
+static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
+void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub);
+void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
-static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StartSpriteAnim(self, 1);
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.26179934f, 0.26179934f, self, &sub->u14.tether)) {
-        Item_Finish(self);
-    }
-}
+void Item_Tick_PrincessBird(ItemObject *self) {
+    ItemWorkCommon *sub = &self->common;
 
-void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
-    Vec t;
-    int i;
-    DrawEffect *e;
-
-    switch (self->step) {
-    case 0:
-        Item_StartSpriteAnim(self, 1);
-        if (sub->target) {
-            Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
-            self->step = 1;
-            self->subStep = 0;
-        } else {
-            self->step = 2;
-            self->subStep = 0;
-        }
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x73); /* it_m_01_princess_bird.dat */
+        self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 0);
+        self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 1);
+        Item_StartActiveWithPriority(self, 3);
+    case ITEM_STATE_ACTIVE:
+        Item_PrincessBird_HeldThrown(self, sub);
         break;
-    case 1:
-        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-        Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-        if (sub->timers[0] == 0) {
-            if (sub->u00.directHit) {
-                ItemHit_Dispatch(self, 0, 0, sub->target);
-            }
-            Vec3_Copy(&self->velocity, &sub->anchor);
-            self->step = 2;
-            self->subStep = 0;
-        }
-        break;
-    case 2:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            for (i = 0; i < 6; i++) {
-                e = DrawEffect_SpawnDirect(Effect_PeachFeather_Tick);
-                if (e) {
-                    Vec3_Copy(&e->pos, &self->position);
-                    e->work.driver = sub->target;
-                }
-            }
-            SoundMgr_PlaySE_Positional(0xAE, self->position, 0);
-            sub->timers[0] = 60;
-            self->subStep++;
-        case ITEM_STEP_RUN:
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_PrincessBird_HitRebound(self, sub);
+            break;
+        case ITEM_REACT_TETHER:
+            Item_PrincessBird_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_PrincessBird_HitRebound(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            Item_PrincessBird_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_WALL:
+            Item_PrincessBird_HitRebound(self, sub);
+            break;
+        case ITEM_REACT_FELL:
+            Item_PrincessBird_HitRebound(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Item_PrincessBird_HitRebound(self, sub);
             break;
         }
-        if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - 0.05f;
-            if (self->sprite.alpha < 0.0f) {
-                Item_Finish(self);
-                return;
-            }
-        }
-        self->velocity.y += 0.1f;
         break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
     }
-    Item_EaseScale(self, 2.0f);
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(sub->timers);
 }
 
 void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
@@ -252,48 +215,89 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-void Item_Tick_PrincessBird(ItemObject *self) {
-    ItemWorkCommon *sub = &self->common;
+void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
+    Vec t;
+    int i;
+    DrawEffect *e;
 
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x73); /* it_m_01_princess_bird.dat */
-        self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 0);
-        self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 1);
-        Item_StartActiveWithPriority(self, 3);
-    case ITEM_STATE_ACTIVE:
-        Item_PrincessBird_HeldThrown(self, sub);
-        break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_PrincessBird_HitRebound(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            Item_PrincessBird_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_PrincessBird_HitRebound(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_PrincessBird_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_PrincessBird_HitRebound(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_PrincessBird_HitRebound(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_PrincessBird_HitRebound(self, sub);
-            break;
+    switch (self->step) {
+    case 0:
+        Item_StartSpriteAnim(self, 1);
+        if (sub->target) {
+            Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+            self->step = 1;
+            self->subStep = 0;
+        } else {
+            self->step = 2;
+            self->subStep = 0;
         }
         break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
+    case 1:
+        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
+        Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
+        Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
+        if (sub->timers[0] == 0) {
+            if (sub->u00.directHit) {
+                ItemHit_Dispatch(self, 0, 0, sub->target);
+            }
+            Vec3_Copy(&self->velocity, &sub->anchor);
+            self->step = 2;
+            self->subStep = 0;
+        }
+        break;
+    case 2:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            for (i = 0; i < 6; i++) {
+                e = DrawEffect_SpawnDirect(Effect_PeachFeather_Tick);
+                if (e) {
+                    Vec3_Copy(&e->pos, &self->position);
+                    e->work.driver = sub->target;
+                }
+            }
+            SoundMgr_PlaySE_Positional(0xAE, self->position, 0);
+            sub->timers[0] = 60;
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            break;
+        }
+        if (sub->timers[0] == 0) {
+            if (Item_FadeStep(self, 0.05f)) {
+                Item_Finish(self);
+                return;
+            }
+        }
+        self->velocity.y += 0.1f;
+        break;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Item_EaseScale(self, 2.0f);
+}
+
+static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StartSpriteAnim(self, 1);
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.26179934f, 0.26179934f, self, &sub->u14.tether)) {
+        Item_Finish(self);
+    }
+}
+
+static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StartSpriteAnim(self, 1);
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
+    }
 }

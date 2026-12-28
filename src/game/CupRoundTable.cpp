@@ -23,19 +23,11 @@ const CupRoundParams CupRoundParamTable[8][8] = {
     { { 0, 0, 0, 0 }, { 1, 0, 0, 0 }, { 0, 2, 0, 0 }, { 1, 2, 0, 1 }, { 0, 1, 1, 1 }, { 1, 1, 1, 1 }, { 0, 3, 0, 1 }, { 1, 3, 0, 1 } },
 };
 
-int CupRoundTable::GetReverse(int cup, int roundIndex) {
-    cup -= 1;
-    return CupRoundParamTable[cup][roundIndex].reverse;
-}
-
-int CupRoundTable::GetVariant(int cup, int roundIndex) {
-    cup -= 1;
-    return CupRoundParamTable[cup][roundIndex].variant;
-}
-
-int CupRoundTable::GetCourse(int cup, int roundIndex) {
-    cup -= 1;
-    return CupRoundParamTable[cup][roundIndex].course;
+CupRoundTable *CupRoundTable::GetInstance(void) {
+    if (g_cupRoundTable == 0) {
+        g_cupRoundTable = &g_cupRoundTableStorage;
+    }
+    return g_cupRoundTable;
 }
 
 static inline void DestroyInstance(CupRoundTable *inst) {
@@ -51,9 +43,17 @@ void CupRoundTable::Destroy(void) {
     }
 }
 
-CupRoundTable *CupRoundTable::GetInstance(void) {
-    if (g_cupRoundTable == 0) {
-        g_cupRoundTable = &g_cupRoundTableStorage;
-    }
-    return g_cupRoundTable;
+int CupRoundTable::GetCourse(int cup, int roundIndex) {
+    cup -= 1;
+    return CupRoundParamTable[cup][roundIndex].course;
+}
+
+int CupRoundTable::GetVariant(int cup, int roundIndex) {
+    cup -= 1;
+    return CupRoundParamTable[cup][roundIndex].variant;
+}
+
+int CupRoundTable::GetReverse(int cup, int roundIndex) {
+    cup -= 1;
+    return CupRoundParamTable[cup][roundIndex].reverse;
 }

@@ -22,7 +22,7 @@ int g_deguItemIndex;
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, int c) {
     kart = (KartDriver *)o;
-    tornado = a;
+    visual = a;
     kartId = b;
     characterId = c;
     targetId = -1;
@@ -117,7 +117,7 @@ bool clEnemyItemDegu::HasItem() { return state == STATE_HELD; }
 
 int clEnemyItemDegu::GetItemType() { return pendingItem; }
 
-clEnemyItemDegu::clEnemyItemDegu(KartDriver *o, TornadoEffect *a, int b, int c)
+clEnemyItemDegu::clEnemyItemDegu(KartDriver *o, KartVisual *a, int b, int c)
     : clEnemyItemInterface((unsigned int)o, (int)a, b, c) {}
 
 clEnemyItemDegu::~clEnemyItemDegu() {}

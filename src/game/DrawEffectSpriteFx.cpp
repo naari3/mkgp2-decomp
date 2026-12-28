@@ -1,4 +1,5 @@
 #include <dolphin/gx/GXEnum.h>
+#include "game/ItemFinish.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/AnimState.h"
@@ -1206,18 +1207,7 @@ void CarrotItemEffect_Update(ItemObject *self) {
         Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     }
 
-    if (self->common.timers[0] != 0) {
-        self->common.timers[0]--;
-    }
-    if (self->common.timers[1] != 0) {
-        self->common.timers[1]--;
-    }
-    if (self->common.timers[2] != 0) {
-        self->common.timers[2]--;
-    }
-    if (self->common.timers[3] != 0) {
-        self->common.timers[3]--;
-    }
+    ItemObject_TickTimers(self->common.timers);
 }
 
 /* PompSplat_Spawn (0x800B1FBC): one-shot DrawEffect callback that
@@ -1382,18 +1372,7 @@ void PompInkDrip_Update(DrawEffect *self) {
         self->work.children[1]->Free();
         self->Free();
     } else {
-        if (self->work.timers[0] != 0) {
-            self->work.timers[0]--;
-        }
-        if (self->work.timers[1] != 0) {
-            self->work.timers[1]--;
-        }
-        if (self->work.timers[2] != 0) {
-            self->work.timers[2]--;
-        }
-        if (self->work.timers[3] != 0) {
-            self->work.timers[3]--;
-        }
+        ItemObject_TickTimers(self->work.timers);
     }
 }
 
@@ -1493,8 +1472,7 @@ void BananaTrainScatter_Update(ItemObject *self) {
     }
 
     if ((w->timers[0]) == 0) {
-        self->sprite.alpha -= 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             ItemObject_FreeToPool(self);
             return;
         }

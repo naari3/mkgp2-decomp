@@ -26,16 +26,6 @@ const short g_roundLabelAnimIds[8] = { 0x1732, 0x1733, 0x1734, 0x1735, 0x1732, 0
 const short g_courseNameSprites[8][2] = { 0x16E8, 0x16E7, 0x16EB, 0x16EC, 0x16FD, 0x16FE, 0x16FF, 0x1700, 0x1701, 0x1702, 0x1703, 0x1704, 0x16E5, 0x16E6, 0x16E9, 0x16EA };
 const float g_courseRecordCursorX[17] = { 450.0f, 420.0f, 376.0f, 460.0f, 430.0f, 386.0f, 430.0f, 460.0f, 490.0f, 418.0f, 500.0f, 516.0f, 410.0f, 415.0f, 460.0f, 510.0f, 0.0f };
 
-float Course_GetRecordCursorX(int cup, int longRound) { return g_courseRecordCursorX[(cup - 1) * 2 + longRound]; }
-
-/* The course name sprite (tpl2_JP_sp_COURSEname01) of the cup's two courses;
- * even rounds and selections are the first, odd ones the second. */
-short Course_GetNameSprite(int cup, int round) { return g_courseNameSprites[cup - 1][round % 2]; }
-
-short Round_GetLabelAnimId(int round) { return g_roundLabelAnimIds[round]; }
-
-short Cup_GetNameSprite(int cup) { return g_cupNameSprites[cup]; }
-
 /* The two halves (512 and 128 pixels wide) of the course's background picture
  * (tpl2_BGimg_*_Na/b), which the please-wait and time attack result screens
  * put in place of images 0xA9C/0xA9D. */
@@ -45,3 +35,13 @@ short Course_GetBgImage(int cup, int round, int half) {
     }
     return g_courseBgImages[cup][round][1];
 }
+
+short Cup_GetNameSprite(int cup) { return g_cupNameSprites[cup]; }
+
+short Round_GetLabelAnimId(int round) { return g_roundLabelAnimIds[round]; }
+
+/* The course name sprite (tpl2_JP_sp_COURSEname01) of the cup's two courses;
+ * even rounds and selections are the first, odd ones the second. */
+short Course_GetNameSprite(int cup, int round) { return g_courseNameSprites[cup - 1][round % 2]; }
+
+float Course_GetRecordCursorX(int cup, int longRound) { return g_courseRecordCursorX[(cup - 1) * 2 + longRound]; }

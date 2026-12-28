@@ -79,9 +79,8 @@ below say the same thing.
   first, so the source runs from the highest address to the lowest. A
   constructor behind the destructor in the image means that (216 of 230 classes
   in the files that have the flag, and 56 files that lacked it); a constructor
-  in front means address order (mapeffect.cpp, clAreaData.cpp). Files of plain
-  functions, such as most items, run in address order: helpers stand in front of
-  their callers in 139 of 154 calls, so do not turn those. The 08:52Z landing of
+  in front means address order (mapeffect.cpp, clAreaData.cpp). (This first
+  excluded files of plain functions; wrong, see 09:20Z and 09:50Z.) The 08:52Z landing of
   12-28 turns the files of the first kind that lacked the flag and still give
   the same object. `tools/helpers/reverse_check.py UNIT` tests a file,
   `reverse_source.py FILE --write` turns it. A branch made before the landing:
@@ -91,7 +90,13 @@ below say the same thing.
   functions at higher ones (GetKartRootMtx six times, all of
   Item_AdvanceTrackedHomingState), which only happens when the later address
   comes earlier in the source. Both are turned; `tools/helpers/reverse_check.py`
-  passes for 119 more. `docs/thread_tips.md`, "A copy of a later function".
+  passes for about 120 more. `docs/thread_tips.md`, "A copy of a later function".
+- 2026-12-28 09:50Z: those files are turned as well, so reversed source with
+  `-inline deferred` is now the normal form of a file in src/game. The last 24
+  files with two functions or more still stand in address order because turning
+  them changes the object; what they need first is in docs/thread_tips.md. When
+  a file calls none of the small functions that exist for a job, look for the
+  body written out: `python3 -I tools/helpers/written_out.py [NAME...] [--apply]`.
 - 2026-12-28 09:05Z: statements that a file writes out in several functions are
   usually one small function that `-inline auto` expanded (measured: folding
   them back keeps main.dol identical in most places tried). Make them a member

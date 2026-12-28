@@ -130,7 +130,6 @@ static inline void SetX(Sprite *spr, float x) {
     spr->x = x;
 }
 
-#include "game/SpritePosInline.h"
 
 static void TurnArrow(Sprite **arrow, float deg);
 static void CreateMusic(clFlowCup *self);
@@ -144,7 +143,7 @@ inline void clFlowCup::UpdateSides() {
     this->showArrowLeft = 0;
     spr = this->arrowLeft;
     if (spr != 0) {
-        Sprite_SetPos(spr, g_cupArrowPositions[this->round].x0, g_cupArrowPositions[this->round].y0);
+        spr->SetPos(g_cupArrowPositions[this->round].x0, g_cupArrowPositions[this->round].y0);
         TurnArrow(&this->arrowLeft, g_cupArrowPositions[this->round].rot0);
         if (this->round != 0 || this->mode == clFlowCup::PAGE_SECOND) {
             this->showArrowLeft = 1;
@@ -153,7 +152,7 @@ inline void clFlowCup::UpdateSides() {
     this->showArrowRight = 0;
     spr = this->arrowRight;
     if (spr != 0) {
-        { float x = g_cupArrowPositions[this->round].x1; Sprite_SetPos(spr, x, g_cupArrowPositions[this->round].y1); }
+        { float x = g_cupArrowPositions[this->round].x1; spr->SetPos(x, g_cupArrowPositions[this->round].y1); }
         TurnArrow(&this->arrowRight, g_cupArrowPositions[this->round].rot1);
         if (this->round != 7) {
             this->showArrowRight = 1;
@@ -275,7 +274,7 @@ clFlowCup::clFlowCup() {
     for (int k = 0; k < 9; k++) {
         icons[k] = new Sprite(0x180, 1, 0);
         icons[k]->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[k].label);
-        Sprite_SetPos(icons[k], 640.0f + g_cupIconIds[k].x, g_cupIconIds[k].y);
+        icons[k]->SetPos(640.0f + g_cupIconIds[k].x, g_cupIconIds[k].y);
         icons[k]->SetScale(0.7f);
     }
     switchBack = new Sprite(0x18F, 1, 962.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
@@ -603,7 +602,7 @@ int clFlowCup::Update() {
         this->pageTitle->AdvanceAnim(0.0165f);
     }
     if (this->pageBack != 0) {
-        Sprite_SetPos(this->pageBack, 322.0f + this->cupSlideX, 225.0f);
+        this->pageBack->SetPos(322.0f + this->cupSlideX, 225.0f);
         this->pageBack->AdvanceAnim(0.0165f);
     }
     for (i = 0; i < 9; i++) {
@@ -940,7 +939,7 @@ static void CreateMusic(clFlowCup *self) {
         self->music = new Sprite(0x36, 0, 0);
         self->music->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupMusicIds[0]);
         self->music->Preload();
-        Sprite_SetPos(self->music, 320.0f, 370.0f);
+        self->music->SetPos(320.0f, 370.0f);
     }
 }
 

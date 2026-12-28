@@ -542,10 +542,6 @@ unsigned char *g_printGlyphs[64] = {
 
 #include "game/Sci2Card_CardFaceTables.h"
 
-char *Sci2Card_GetCardFaceStringEntry(int index)
-{
-    return (*(char(*)[24][0xD]) & g_sci2CardFaceStrings)[index];
-}
 void *CardPrintJob_GetFontPagePayload(int page)
 {
     page++;
@@ -553,4 +549,9 @@ void *CardPrintJob_GetFontPagePayload(int page)
         return 0;
     }
     return g_printGlyphs[page];
+}
+
+char *Sci2Card_GetCardFaceStringEntry(int index)
+{
+    return (*(char(*)[24][0xD]) & g_sci2CardFaceStrings)[index];
 }

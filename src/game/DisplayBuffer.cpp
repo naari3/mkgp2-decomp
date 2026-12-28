@@ -13,14 +13,6 @@ TEXDescriptor g_displayBufferLinks[4];
 TEXHeader g_displayBufferStates[4];
 }
 
-/* Out of range [0, 3]: the current display buffer. */
-extern "C" TEXPalette *DisplayBuffer_GetByIndex(int idx) {
-    if (idx < 0 || idx > 3) {
-        idx = GetDisplayBufferIndex();
-    }
-    return &g_displayBufferEntries[idx];
-}
-
 extern "C" void DisplayBuffers_Reset(void) {
     TEXHeader *header;
     TEXDescriptor *descriptor;
@@ -52,4 +44,12 @@ extern "C" void DisplayBuffers_Reset(void) {
         palette++;
         descriptor++;
     }
+}
+
+/* Out of range [0, 3]: the current display buffer. */
+extern "C" TEXPalette *DisplayBuffer_GetByIndex(int idx) {
+    if (idx < 0 || idx > 3) {
+        idx = GetDisplayBufferIndex();
+    }
+    return &g_displayBufferEntries[idx];
 }

@@ -88,7 +88,7 @@ static inline void DrawSteerLine(int line) {
 }
 static inline void CardDrawFrame() {
     ResCtrl rc;
-    rc.mode = 2;
+    rc.mode = RESCTRL_TEV_COLOR;
     rc.width = 540.0f; rc.height = 380.0f;
     rc.Show(320.0f, 240.0f, 1.0f);
     rc.SetColor(0xFFFFFF7F);

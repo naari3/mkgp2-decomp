@@ -40,7 +40,7 @@ clCGameDemoYI::clCGameDemoYI() {
     drawHandle = -1;
     normal = 0;
     driver = 0;
-    tornado = 0;
+    visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
     DemoScene_InitManagers();
@@ -52,7 +52,7 @@ clCGameDemoYI::clCGameDemoYI() {
     collision = new CollisionFile(GetCollisionFilename());
     Collision_SetGlobalData(collision->collision, 0);
     driver = new DemoDriver(g_characterId, matrix);
-    tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
+    visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
     joint = normal->ResolveJointByName(g_demoYIPlayerJointName);
     ProcessSystemTick(0);
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
@@ -87,7 +87,7 @@ clCGameDemoYI::~clCGameDemoYI() {
     delete scene;
     delete collision;
     delete normal;
-    delete tornado;
+    delete visual;
     delete driver;
     DemoScene_ReleaseManagers();
 }
@@ -128,7 +128,7 @@ int clCGameDemoYI::Update() {
     }
     float speed = 0.06981111f * dist;
     driver->ItemStateMachine_Timed(0, 0.0f, speed);
-    tornado->Tick(GetDisplayBufferIndex());
+    visual->Tick(GetDisplayBufferIndex());
     CoinSystem_TimedUpdate();
     Vec eye;
     Vec target;

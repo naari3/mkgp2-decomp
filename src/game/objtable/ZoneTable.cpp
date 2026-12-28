@@ -12,20 +12,6 @@ extern int g_cupId, g_longRoundFlag;
 #include "game/types/operator_new.h"
 }
 
-inline ZoneTable::~ZoneTable() {
-    if (count > 0) {
-        for (int i = 0; i < count; i++) {
-            if (items[i] != 0) {
-                delete items[i];
-                items[i] = 0;
-            }
-        }
-        delete[] items;
-    }
-    items = 0;
-    count = 0;
-}
-
 ZoneTable *g_zoneTable;
 
 // Course geometry arrays share the original compiler-managed constant pool.
@@ -109,17 +95,35 @@ static const ZoneSrc sRBZones2[1] = {
     {{{3839.0f, 0.0f, 443.0f}, {4086.0f, 0.0f, 634.0f}, {4086.0f, 0.0f, 1148.0f}, {3839.0f, 0.0f, 1345.0f}}, 4, 0.0f, 0.0f},
 };
 
-int ZoneTable::FindContaining(Vec *pos) {
-    int i;
-    if (count == 0) {
-        return -1;
-    }
-    for (i = 0; i < count; i++) {
-        if (items[i] != 0 && items[i]->Contains(pos)) {
-            return i;
+inline ZoneTable::~ZoneTable() {
+    if (count > 0) {
+        for (int i = 0; i < count; i++) {
+            if (items[i] != 0) {
+                delete items[i];
+                items[i] = 0;
+            }
         }
+        delete[] items;
     }
-    return -1;
+    items = 0;
+    count = 0;
+}
+
+extern "C" void ZoneTable_Create(void) {
+    if (g_zoneTable == 0) {
+        g_zoneTable = new ZoneTable();
+    }
+}
+
+extern "C" void ZoneTable_Destroy(void) {
+    if (g_zoneTable != 0) {
+        delete g_zoneTable;
+        g_zoneTable = 0;
+    }
+}
+
+extern "C" ZoneTable *ZoneTable_Get(void) {
+    return g_zoneTable;
 }
 
 ZoneTable::ZoneTable() {
@@ -162,19 +166,15 @@ ZoneTable::ZoneTable() {
     }
 }
 
-extern "C" ZoneTable *ZoneTable_Get(void) {
-    return g_zoneTable;
-}
-
-extern "C" void ZoneTable_Destroy(void) {
-    if (g_zoneTable != 0) {
-        delete g_zoneTable;
-        g_zoneTable = 0;
+int ZoneTable::FindContaining(Vec *pos) {
+    int i;
+    if (count == 0) {
+        return -1;
     }
-}
-
-extern "C" void ZoneTable_Create(void) {
-    if (g_zoneTable == 0) {
-        g_zoneTable = new ZoneTable();
+    for (i = 0; i < count; i++) {
+        if (items[i] != 0 && items[i]->Contains(pos)) {
+            return i;
+        }
     }
+    return -1;
 }

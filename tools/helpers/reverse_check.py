@@ -67,6 +67,10 @@ def check(unit):
         if not before:
             return unit, 'ERR as it is: ' + message[-200:], None
         code, symbols, data = shape(before)
+        # A static function's name is local to the file; its linkage is nobody's business.
+        local = {k for k, _ in code if re.search(r'(?m)^static [^;(]*\b%s\(' % re.escape(k), source)}
+        def level(k):
+            return next((n for n in local if k.startswith(n + '__F')), k)
         before.unlink()
         linkage, protos = set(), set()
         try:
@@ -88,6 +92,8 @@ def check(unit):
                 protos |= want | again
                 continue
             code2, symbols2, data2 = shape(after)
+            code2 = [(level(k), v) for k, v in code2]
+            symbols2 = sorted(re.sub(r'\S+$', lambda m: level(m[0]), x) for x in symbols2)
             after.unlink()
             have = {k for k, _ in code2}
             lost = {k for k, _ in code if k in free and k not in have} - linkage

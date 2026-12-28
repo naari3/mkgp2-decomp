@@ -6,6 +6,7 @@
  * starts a 10-frame countdown. State 1 spawns the cloud (ITEM_ONARA_HIT,
  * Item_Tick_SwarmCloud) by the kart once it runs out and frees the item. All
  * four item timers tick down every frame. */
+#include "game/ItemTimer.h"
 #include "game/types/Vec.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectFreeInline.h"
@@ -35,52 +36,152 @@
 #include "game/types/MtxTypes.h"
 const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 
-void OnaraItem_Tick(ItemObject *self) {
-    DrawEffect *glow;
-    ItemObject *cloud;
-    Vec pos;
-    float m[4][4];
+void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]);
+void HighBeamItem_InitOrDestroyBeam(ItemObject *self);
+
+/* HighBeamItem_Tick (0x800FC854): the high beam (ITEM_HIGH_BEAM,
+ * it_b_01_high_beam.dat) in the kart's hand. State 1 keeps it on the hand
+ * joint until it is used (flag 1) or discarded (flag 2). Once used, phase 0
+ * starts the timer (900 or 600 frames by team) and phase 1 grows it in and
+ * spawns the beam (HighBeamItem_InitOrDestroyBeam), phase 2 ends it when
+ * the timer runs out or the kart loses the item flag, and phase 3 fades it
+ * out. While thrown it rides in front of the
+ * kart, lerped from the hand matrix. State 3 frees the item. */
+void HighBeamItem_Tick(ItemObject *self) {
+    Mtx44 m;
+    Mtx44 root;
+    Mtx44 local;
+    Mtx m34;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        if (self->common.launch) {
-            glow = DrawEffect_SpawnDirect(Effect_WarioGas_Update);
-            if (glow != 0) {
-                glow->work.driver = self->common.driver;
-            }
-            Mtx44_GetTranslation_RowMajor(&pos, self->common.driver->GetKartRootMtx());
-            SoundMgr_PlaySE_Positional(0xB7, pos, 0);
-            self->common.timers[0] = 10;
-            self->state++;
-        }
-        break;
+        self->sprite.InitNonLoop(0x52); /* it_b_01_high_beam.dat */
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        if (self->common.timers[0] == 0) {
-            cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT, 0xFF);
-            if (cloud != 0) {
-                cloud->common.aliased = self->common.aliased;
-                cloud->common.aliasKind = self->common.aliasKind;
-                Mtx_TransposeToMtx44(m, self->common.driver->GetKartRootMtx());
-                Mtx44_TransformVec3(&cloud->position, m, g_onaraCloudOffset);
-                cloud->common.owner = self->common.owner;
-                cloud->common.driver = self->common.driver;
+        switch (self->step) {
+        case ITEM_STEP_SETUP:
+            self->sprite.alpha = 0.0f;
+            self->step++;
+        case ITEM_STEP_RUN:
+            Item_BuildLocalTransformFromHandJoint(2.0f, 2.356194f, 1.2f, self, 1);
+            Item_HideInFirstPerson(self, self->common.driver);
+            switch (self->common.launch) {
+            case 1:
+                self->sprite.animated = 1;
+                self->common.launch = 0;
+                self->sprite.alpha = 1.0f;
+                Item_NextStep(self);
+                break;
+            case 2:
+                self->common.launch = 0;
+                Item_Finish(self);
+                break;
             }
-            Item_Dispose(self);
-            return;
+            break;
+        case 2:
+            switch (self->subStep) {
+            case ITEM_STEP_SETUP:
+                self->common.u14.tether = 0.0f;
+                if (self->common.aliased) {
+                    self->common.timers[0] = 900;
+                } else {
+                    self->common.timers[0] = 600;
+                }
+                SoundMgr_PlaySE_Positional(0x83, self->position, 0);
+                self->subStep++;
+            case ITEM_STEP_RUN:
+                self->common.u14.tether += 0.1f;
+                if (1.0f < self->common.u14.tether) {
+                    self->common.u14.tether = 1.0f;
+                    self->common.child = ItemObject_AllocFromPool(HighBeamItem_InitOrDestroyBeam);
+                    if (self->common.child != 0) {
+                        self->common.child->common.aliased = self->common.aliased;
+                        self->common.child->common.driver = self->common.driver;
+                        self->common.child->common.owner = self->common.owner;
+                    }
+                    self->subStep++;
+                }
+                break;
+            case 2:
+                if ((self->common.driver->itemBus->mask & ITEMFX_HIGH_BEAM) == 0) {
+                    self->common.timers[0] = 0;
+                }
+                if (self->common.timers[0] == 0) {
+                    if (self->common.child != 0) {
+                        self->common.child->common.launch = 1;
+                        HighBeamItem_InitOrDestroyBeam(self->common.child);
+                        self->common.child = 0;
+                    }
+                    self->subStep++;
+                }
+                break;
+            case 3:
+                Item_FadeOut(self, 0.1f);
+                break;
+            }
+            Item_HideInFirstPerson(self, self->common.driver);
+            Mtx_TransposeToMtx44(root, self->common.driver->GetKartRootMtx());
+            Matrix4_Identity(local);
+            Matrix4_PreMultiplyRotX(0.087266445f, local, local);
+            Matrix4_PreMultiplyTranslation(0.0f, 3.0f, 10.0f, local, local);
+            Matrix4_Multiply(m, local, root);
+            Matrix4_Identity(local);
+            Mtx44_Scale_Uniform(1.5f, local, local);
+            Matrix4_Multiply(m, local, m);
+            Mtx_TransposeFromMtx44(m34, m);
+            Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.u14.tether);
+            Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
+            self->scale = 1.5f * self->common.driver->GetItemSizeFactor();
+            HighBeamItem_UpdateBeam(self->common.child, self->sprite.matrix);
+            break;
         }
         break;
+    case ITEM_STATE_REACT:
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
     }
-    if (self->common.timers[0] != 0) {
-        self->common.timers[0]--;
-    }
-    if (self->common.timers[1] != 0) {
-        self->common.timers[1]--;
-    }
-    if (self->common.timers[2] != 0) {
-        self->common.timers[2]--;
-    }
-    if (self->common.timers[3] != 0) {
-        self->common.timers[3]--;
+    ItemObject_TickTimers(self->common.timers);
+}
+
+void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
+    BombWork *work = (BombWork *)self->work;
+    int i;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->released = 0;
+        self->kind = ITEM_HIGH_BEAM_HIT;
+        self->sprite.modelIndex = 0x9B; /* no_model */
+        work->fx[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        if (work->fx[0] != 0) {
+            work->fx[0]->slot.BindResource(0x4F); /* ef_it_b_01_high_beam.dat */
+            work->fx[0]->slot.SetMatrixSourceEnabled(1);
+            work->fx[0]->slot.active = 4;
+            work->fx[0]->slot.SetAnimSpeed(0.3f);
+            work->fx[0]->slot.visible = 0;
+        }
+        for (i = 1; i < 4; i++) {
+            work->fx[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            if (work->fx[i] != 0) {
+                work->fx[i]->slot.BindResource(0x8A); /* maruboke_g.dat */
+                work->fx[i]->slot.SetMatrixSourceEnabled(1);
+                work->fx[i]->slot.active = 4;
+                work->fx[i]->slot.visible = 0;
+            }
+        }
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
+        if (work->launch) {
+            DrawEffect_FreeAndClear(&work->fx[0]);
+            for (i = 1; i < 4; i++) {
+                DrawEffect_FreeAndClear(&work->fx[i]);
+            }
+            ItemObject_FreeToPool(self);
+        }
+        break;
     }
 }
 
@@ -89,7 +190,6 @@ void OnaraItem_Tick(ItemObject *self) {
  * then four effects are laid out along the beam's reach: the flash at the
  * centre, a wall splash where a wall cuts the reach short, and two ground
  * shockwave rings, each tilted to the ground and faded with the distance. */
-
 static inline float HighBeam_Scale(ItemObject *self) {
     return 1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor();
 }
@@ -306,160 +406,40 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     }
 }
 
-void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
-    BombWork *work = (BombWork *)self->work;
-    int i;
+void OnaraItem_Tick(ItemObject *self) {
+    DrawEffect *glow;
+    ItemObject *cloud;
+    Vec pos;
+    float m[4][4];
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->released = 0;
-        self->kind = ITEM_HIGH_BEAM_HIT;
-        self->sprite.modelIndex = 0x9B; /* no_model */
-        work->fx[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-        if (work->fx[0] != 0) {
-            work->fx[0]->slot.BindResource(0x4F); /* ef_it_b_01_high_beam.dat */
-            work->fx[0]->slot.SetMatrixSourceEnabled(1);
-            work->fx[0]->slot.active = 4;
-            work->fx[0]->slot.SetAnimSpeed(0.3f);
-            work->fx[0]->slot.visible = 0;
-        }
-        for (i = 1; i < 4; i++) {
-            work->fx[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if (work->fx[i] != 0) {
-                work->fx[i]->slot.BindResource(0x8A); /* maruboke_g.dat */
-                work->fx[i]->slot.SetMatrixSourceEnabled(1);
-                work->fx[i]->slot.active = 4;
-                work->fx[i]->slot.visible = 0;
+        if (self->common.launch) {
+            glow = DrawEffect_SpawnDirect(Effect_WarioGas_Update);
+            if (glow != 0) {
+                glow->work.driver = self->common.driver;
             }
+            Mtx44_GetTranslation_RowMajor(&pos, self->common.driver->GetKartRootMtx());
+            SoundMgr_PlaySE_Positional(0xB7, pos, 0);
+            self->common.timers[0] = 10;
+            self->state++;
         }
-        self->state = ITEM_STATE_ACTIVE;
+        break;
     case ITEM_STATE_ACTIVE:
-        if (work->launch) {
-            DrawEffect_FreeAndClear(&work->fx[0]);
-            for (i = 1; i < 4; i++) {
-                DrawEffect_FreeAndClear(&work->fx[i]);
+        if (self->common.timers[0] == 0) {
+            cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT, 0xFF);
+            if (cloud != 0) {
+                cloud->common.aliased = self->common.aliased;
+                cloud->common.aliasKind = self->common.aliasKind;
+                Mtx_TransposeToMtx44(m, self->common.driver->GetKartRootMtx());
+                Mtx44_TransformVec3(&cloud->position, m, g_onaraCloudOffset);
+                cloud->common.owner = self->common.owner;
+                cloud->common.driver = self->common.driver;
             }
-            ItemObject_FreeToPool(self);
+            Item_Dispose(self);
+            return;
         }
         break;
     }
-}
-
-/* HighBeamItem_Tick (0x800FC854): the high beam (ITEM_HIGH_BEAM,
- * it_b_01_high_beam.dat) in the kart's hand. State 1 keeps it on the hand
- * joint until it is used (flag 1) or discarded (flag 2). Once used, phase 0
- * starts the timer (900 or 600 frames by team) and phase 1 grows it in and
- * spawns the beam (HighBeamItem_InitOrDestroyBeam), phase 2 ends it when
- * the timer runs out or the kart loses the item flag, and phase 3 fades it
- * out. While thrown it rides in front of the
- * kart, lerped from the hand matrix. State 3 frees the item. */
-
-void HighBeamItem_Tick(ItemObject *self) {
-    Mtx44 m;
-    Mtx44 root;
-    Mtx44 local;
-    Mtx m34;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x52); /* it_b_01_high_beam.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
-    case ITEM_STATE_ACTIVE:
-        switch (self->step) {
-        case ITEM_STEP_SETUP:
-            self->sprite.alpha = 0.0f;
-            self->step++;
-        case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(2.0f, 2.356194f, 1.2f, self, 1);
-            Item_HideInFirstPerson(self, self->common.driver);
-            switch (self->common.launch) {
-            case 1:
-                self->sprite.animated = 1;
-                self->common.launch = 0;
-                self->sprite.alpha = 1.0f;
-                Item_NextStep(self);
-                break;
-            case 2:
-                self->common.launch = 0;
-                Item_Finish(self);
-                break;
-            }
-            break;
-        case 2:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                self->common.u14.tether = 0.0f;
-                if (self->common.aliased) {
-                    self->common.timers[0] = 900;
-                } else {
-                    self->common.timers[0] = 600;
-                }
-                SoundMgr_PlaySE_Positional(0x83, self->position, 0);
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                self->common.u14.tether += 0.1f;
-                if (1.0f < self->common.u14.tether) {
-                    self->common.u14.tether = 1.0f;
-                    self->common.child = ItemObject_AllocFromPool(HighBeamItem_InitOrDestroyBeam);
-                    if (self->common.child != 0) {
-                        self->common.child->common.aliased = self->common.aliased;
-                        self->common.child->common.driver = self->common.driver;
-                        self->common.child->common.owner = self->common.owner;
-                    }
-                    self->subStep++;
-                }
-                break;
-            case 2:
-                if ((self->common.driver->itemBus->mask & ITEMFX_HIGH_BEAM) == 0) {
-                    self->common.timers[0] = 0;
-                }
-                if (self->common.timers[0] == 0) {
-                    if (self->common.child != 0) {
-                        self->common.child->common.launch = 1;
-                        HighBeamItem_InitOrDestroyBeam(self->common.child);
-                        self->common.child = 0;
-                    }
-                    self->subStep++;
-                }
-                break;
-            case 3:
-                Item_FadeOut(self, 0.1f);
-                break;
-            }
-            Item_HideInFirstPerson(self, self->common.driver);
-            Mtx_TransposeToMtx44(root, self->common.driver->GetKartRootMtx());
-            Matrix4_Identity(local);
-            Matrix4_PreMultiplyRotX(0.087266445f, local, local);
-            Matrix4_PreMultiplyTranslation(0.0f, 3.0f, 10.0f, local, local);
-            Matrix4_Multiply(m, local, root);
-            Matrix4_Identity(local);
-            Mtx44_Scale_Uniform(1.5f, local, local);
-            Matrix4_Multiply(m, local, m);
-            Mtx_TransposeFromMtx44(m34, m);
-            Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.u14.tether);
-            Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
-            self->scale = 1.5f * self->common.driver->GetItemSizeFactor();
-            HighBeamItem_UpdateBeam(self->common.child, self->sprite.matrix);
-            break;
-        }
-        break;
-    case ITEM_STATE_REACT:
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
-    }
-    if (self->common.timers[0] != 0) {
-        self->common.timers[0]--;
-    }
-    if (self->common.timers[1] != 0) {
-        self->common.timers[1]--;
-    }
-    if (self->common.timers[2] != 0) {
-        self->common.timers[2]--;
-    }
-    if (self->common.timers[3] != 0) {
-        self->common.timers[3]--;
-    }
+    ItemObject_TickTimers(self->common.timers);
 }

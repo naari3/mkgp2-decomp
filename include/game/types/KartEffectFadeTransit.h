@@ -5,10 +5,10 @@
  * kart back in speed class 0). */
 typedef struct KartEffectFadeTransit KartEffectFadeTransit;
 struct KartMovement;
-struct TornadoEffect;
+struct KartVisual;
 struct clPlayCamera;
 struct KartEffectFadeTransit {
-    KartEffectFadeTransit(struct KartMovement *kart, struct TornadoEffect *body, struct clPlayCamera *shadow, unsigned char isPlayer);
+    KartEffectFadeTransit(struct KartMovement *kart, struct KartVisual *body, struct clPlayCamera *shadow, unsigned char isPlayer);
     ~KartEffectFadeTransit();
     void Reset();
     void Tick();
@@ -24,7 +24,7 @@ struct KartEffectFadeTransit {
     /* 0x000 */ unsigned char isPlayer;  /* also shakes the camera */
     /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ struct KartMovement *kart;
-    /* 0x008 */ struct TornadoEffect *body;
+    /* 0x008 */ struct KartVisual *body;
     /* 0x00C */ struct clPlayCamera *shadow;  /* the kart's camera billboard */
     /* 0x010 */ float duration;  /* seconds */
     /* 0x014 */ float elapsed;

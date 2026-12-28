@@ -52,10 +52,6 @@ extern "C" {
 static inline PopupInfo *PopupInfo_Get(int k) {
     return &g_popupInfoByLang[isEnglishVersion()][k];
 }
-static inline void PopupSprite_SetPos(Sprite *s, float x, float y) {
-    s->x = x;
-    s->y = y;
-}
 static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
     t->color = c;
 }
@@ -79,8 +75,8 @@ inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
     ay = y0;
     bx = x1;
     by = y1;
-    PopupSprite_SetPos(sprites.at(0), ax, ay);
-    PopupSprite_SetPos(sprites.at(1), bx, by);
+    sprites.at(0)->SetPos(ax, ay);
+    sprites.at(1)->SetPos(bx, by);
 
     TextManager *label;
     const float *offset;
@@ -106,7 +102,7 @@ inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
     y = by + *offset++;
     label->SetPos(x, y);
 
-    PopupSprite_SetPos(cursor.get(), 0.5f * (bx - ax) + ax, 0.5f * (by - ay) + ay);
+    cursor.get()->SetPos(0.5f * (bx - ax) + ax, 0.5f * (by - ay) + ay);
 }
 
 inline ChoicePanel::~ChoicePanel() {
@@ -174,12 +170,12 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
     }
     for (it = (void **)labels.begin(); it != (void **)labels.end(); ++it) ((TextManager *)*it)->ApplyAlign();
     ChoicePanel_UpdateCredits(this);
-    PopupSprite_SetPos(frame.get(), 320.0f, 250.0f);
-    PopupSprite_SetPos(cursor.get(), 320.0f, 250.0f);
+    frame.get()->SetPos(320.0f, 250.0f);
+    cursor.get()->SetPos(320.0f, 250.0f);
     cursor->rot = mode == 0 ? 0.0f : 3.141592f;
-    PopupSprite_SetPos(prompt0.get(), 193.0f, 450.0f);
+    prompt0.get()->SetPos(193.0f, 450.0f);
     prompt0->SetFlag(1);
-    PopupSprite_SetPos(prompt1.get(), 346.0f, 454.0f);
+    prompt1.get()->SetPos(346.0f, 454.0f);
     prompt1->SetFlag(1);
     ChoicePanel_RefreshLayout(this);
 }
@@ -256,8 +252,8 @@ extern "C" inline void ChoicePanel_TickHide(ChoicePanel *o) {
 }
 
 extern "C" inline void ChoicePanel_RefreshLayout(ChoicePanel *o) {
-    PopupSprite_SetPos(POPUP_SPR(o, 0), o->ax, o->ay);
-    PopupSprite_SetPos(POPUP_SPR(o, 1), o->bx, o->by);
+    POPUP_SPR(o, 0)->SetPos(o->ax, o->ay);
+    POPUP_SPR(o, 1)->SetPos(o->bx, o->by);
     o->sprites.at(0)->SetAnimParam(0x23e7, 0x1ecd);
     o->sprites.at(1)->SetAnimParam(0x23e7, 0x1ecd);
     {

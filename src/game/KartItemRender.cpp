@@ -11,7 +11,7 @@
 #include "game/clNormal3D.h"
 #include "game/types/GXColor.h"
 #include "game/types/operator_new.h"
-#include "game/types/TornadoEffect.h"
+#include "game/types/KartVisual.h"
 #include "game/types/clNormal3D.h"
 
 #include "game/DVDLoad.h"
@@ -529,7 +529,7 @@ BuiltinMObjDesc g_kartItemFadeMObjDesc = {
 };
 /*
  * KartItem render-callback scheduling, 0x80056388..0x800566D4: the kart's
- * visual controller (TornadoEffect) picks the flash or fade material and
+ * visual controller (KartVisual) picks the flash or fade material and
  * the TEV callbacks from its visual states.
  */
 
@@ -543,9 +543,9 @@ extern void HSD_MObjClearOverride(); /* no game header declares tev.c's function
 }
 
 
-/* The kart's visual controller is destroyed here (TornadoEffect::~TornadoEffect):
+/* The kart's visual controller is destroyed here (KartVisual::~KartVisual):
  * the draw effect lets go of its callbacks and the tornado model goes. */
-TornadoEffect::~TornadoEffect() {
+KartVisual::~KartVisual() {
     effect->ReleaseCallbackResources();
     HSD_MObjClearOverride();
     delete model;
@@ -672,7 +672,7 @@ void KartItem_RenderCb_Mode7_Pre() {
     HSD_MObjSetTevStageCallback(0);
 }
 
-void TornadoEffect::DispatchEffectRenderByState() {
+void KartVisual::DispatchEffectRenderByState() {
     if (this->secondaryVisualState != 10) {
         if (this->itemCooldown > 0) {
             if (this->itemCooldown % 6 <= 3) {
@@ -730,7 +730,7 @@ void TornadoEffect::DispatchEffectRenderByState() {
     }
 }
 
-void TornadoEffect::EndRenderOverride() {
+void KartVisual::EndRenderOverride() {
     if (this->secondaryVisualState != 10 && (this->visualState != 0 || this->itemCooldown % 6 <= 3)) {
         TevStageHook_End();
     }
@@ -739,7 +739,7 @@ void TornadoEffect::EndRenderOverride() {
     }
 }
 
-void TornadoEffect::FlushRenderIfReady() {
+void KartVisual::FlushRenderIfReady() {
     int state = this->secondaryVisualState;
 
     if ((state == 10 || this->visualState == 0) && state != 9) {
@@ -747,7 +747,7 @@ void TornadoEffect::FlushRenderIfReady() {
     }
 }
 
-void TornadoEffect::FlushPendingRender() {
+void KartVisual::FlushPendingRender() {
     int state = this->secondaryVisualState;
 
     if ((state == 10 || this->visualState == 0) && state != 9) {

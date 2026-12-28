@@ -9,7 +9,7 @@
 #include <deque>
 
 struct KartDriver;
-struct TornadoEffect;
+struct KartVisual;
 
 struct DriveStep {
     int item;      /* index of g_enemyItemTable; 0 for the posture's lead-in step */
@@ -33,7 +33,7 @@ struct DriveMtx {
 
 class DriveBehavior {
 public:
-    DriveBehavior(KartDriver *owner, TornadoEffect *tornado);
+    DriveBehavior(KartDriver *owner, KartVisual *visual);
     ~DriveBehavior();
 
     void Update();
@@ -48,7 +48,7 @@ public:
     void ApplyDriveType(int item);
 
     KartDriver *owner;
-    TornadoEffect *tornado;
+    KartVisual *visual;
     int item;      /* the item of the step being played; 0: none */
     int remaining;
     int direction;

@@ -145,11 +145,6 @@ static inline clMenuInput *CourseInput() {
     return teSingleton<clMenuInput>::GetInstance();
 }
 
-static inline void SetSpritePosition(Sprite *sprite, float x, float y) {
-    sprite->x = x;
-    sprite->y = y;
-}
-
 static inline void SetWhiteAlpha(ResCtrl *ctrl, float a) {
     unsigned char alpha = (unsigned char)(int)(255.0f*a);
     ctrl->SetColor(0xFFFFFF00u|alpha);
@@ -169,7 +164,7 @@ static inline void UpdateArrows(clFlowCourse *self, const ArrowLayout *arrows) {
         float y;
         float x = arrows[self->selection].x;
         y = arrows[self->selection].y;
-        SetSpritePosition(self->prevArrow, x, y);
+        self->prevArrow->SetPos(x, y);
         self->prevArrow->rot = arrows[self->selection].angle;
         if (self->selection != 0) self->prevArrowShown = 1;
     }
@@ -178,7 +173,7 @@ static inline void UpdateArrows(clFlowCourse *self, const ArrowLayout *arrows) {
         float y;
         float x = arrows[self->selection].x2;
         y = arrows[self->selection].y2;
-        SetSpritePosition(self->nextArrow, x, y);
+        self->nextArrow->SetPos(x, y);
         self->nextArrow->rot = arrows[self->selection].angle2;
         if (self->selection != 15) self->nextArrowShown = 1;
         if (self->firstHalfOnly == 1 && self->selection == 7) self->nextArrowShown = 0;
@@ -225,11 +220,6 @@ unsigned char PreloadResource(int id);
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputEnable.h"
-}
-
-static inline void FlowSetSpritePosition(Sprite *sprite, float x, float y) {
-    sprite->x = x;
-    sprite->y = y;
 }
 
 inline CoursePulse::CoursePulse() {
@@ -330,8 +320,8 @@ clFlowCourse::clFlowCourse() {
     centerSelected = 0;
     firstHalfOnly = 0;
     timeLeft = 20.0f;
-    FlowSetSpritePosition(left, 320.0f, 213.0f);
-    FlowSetSpritePosition(right, 960.0f, 213.0f);
+    left->SetPos(320.0f, 213.0f);
+    right->SetPos(960.0f, 213.0f);
     map = new Sprite(0x17F, 1, 92.0f, 383.0f, 0.6f, 0.6f, 0.0f, 0.0f);
     mapIdA = map->FindParam(0x1777);
     mapIdB = map->FindParam(0x1780);
@@ -441,7 +431,6 @@ int clFlowCourse::Update() {
     using course_update::SetCourseParams;
     using course_update::IsSyncReached;
     using course_update::CourseInput;
-    using course_update::SetSpritePosition;
     using course_update::SetWhiteAlpha;
     using course_update::UpdatePreview;
     using course_update::UpdateArrows;
@@ -555,7 +544,7 @@ int clFlowCourse::Update() {
                 this->cupName = new Sprite(0x1BF, 0, 0);
                 this->cupName->SetAnimParam(0x1970, animIds[this->selection / 2]);
                 this->cupName->Preload();
-                SetSpritePosition(this->cupName, 320.0f, 386.0f);
+                this->cupName->SetPos(320.0f, 386.0f);
                 this->cupName->SetFlag(1);
             }
             PlaySelectChangeSE();
@@ -665,7 +654,7 @@ int clFlowCourse::Update() {
                 x = g_courseRowLayouts[this->selected].x +
                     t * (320.0f - g_courseRowLayouts[this->selected].x);
             }
-            SetSpritePosition(this->slots[this->selected].sprite, x, y);
+            this->slots[this->selected].sprite->SetPos(x, y);
         }
         if (this->timer == 30) {
             this->centerSelected = 1;
@@ -761,14 +750,14 @@ int clFlowCourse::Update() {
             this->left->SetupAnim(0x16D, 1, 0);
             this->left->SetFlag(1);
         }
-        SetSpritePosition(this->left, 320.0f + this->scrollX, 213.0f);
+        this->left->SetPos(320.0f + this->scrollX, 213.0f);
     }
     if (this->right) {
         if (!this->right->AdvanceAnim(0.0165f) && !this->exiting) {
             this->right->SetupAnim(0x16F, 1, 0);
             this->right->SetFlag(1);
         }
-        SetSpritePosition(this->right, 960.0f + this->scrollX, 213.0f);
+        this->right->SetPos(960.0f + this->scrollX, 213.0f);
     }
     if (this->cupName && !this->cupName->AdvanceAnim(0.0165f) && !this->exiting) {
         this->cupName->SetupAnim(0x1BF, 0, 0);
@@ -814,7 +803,7 @@ int clFlowCourse::Update() {
         this->AdvanceRow(i);
     }
     if (this->centerSelected == 1 && this->slots[this->selected].sprite) {
-        SetSpritePosition(this->slots[this->selected].sprite, 320.0f, 218.0f);
+        this->slots[this->selected].sprite->SetPos(320.0f, 218.0f);
     }
     if (g_gameMode == GAMEMODE_VS) {
         float pageX;
@@ -841,7 +830,6 @@ void TickDecision(clFlowCourse *self) {
     using course_update::SetCourseParams;
     using course_update::IsSyncReached;
     using course_update::CourseInput;
-    using course_update::SetSpritePosition;
     using course_update::SetWhiteAlpha;
     using course_update::UpdatePreview;
     using course_update::UpdateArrows;

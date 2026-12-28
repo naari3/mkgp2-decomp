@@ -62,8 +62,7 @@ clFlowGpPlease::clFlowGpPlease() {
     SetupBgSprites(0);
     MenuInput_SetEnabled(1);
     Sprite *sprite = new Sprite(0x14f, 0, 0);
-    sprite->x = 320.0f;
-    sprite->y = 240.0f;
+    sprite->SetPos(320.0f, 240.0f);
     sprite->SetAnimParam(0xa9c, Course_GetBgImage(g_cupId, g_roundIndex, 0));
     sprite->SetAnimParam(0xa9d, Course_GetBgImage(g_cupId, g_roundIndex, 1));
     sprite->Preload();
@@ -71,8 +70,7 @@ clFlowGpPlease::clFlowGpPlease() {
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);
     list.push_back(panel);
     sprite = new Sprite(0x193, 1, 0);
-    sprite->x = 320.0f;
-    sprite->y = 384.0f;
+    sprite->SetPos(320.0f, 384.0f);
     panel = new nsMenuUtil::clMenuNode(sprite, 10);
     FadeNodeIn(panel);
     list.push_back(panel);
@@ -84,16 +82,13 @@ clFlowGpPlease::clFlowGpPlease() {
         list.push_back(panel);
     }
     sprite = new Sprite(0x195, 1, 0);
-    sprite->x = 320.0f;
-    sprite->y = 150.0f;
+    sprite->SetPos(320.0f, 150.0f);
     sprite->SetAnimParam(0x1732, Round_GetLabelAnimId(g_roundIndex));
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
     sprite = new Sprite(0x194, 1, 0);
-    sprite->x = 320.0f;
-    sprite->y = 280.0f;
-    sprite->scaleX = 1.05f;
-    sprite->scaleY = 1.0f;
+    sprite->SetPos(320.0f, 280.0f);
+    sprite->SetScale(1.05f, 1.0f);
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
     panel = new nsMenuUtil::clSpriteNode(320.0f, 114.0f, 0x17ae, 7, 20);

@@ -102,6 +102,373 @@ Vec g_nokonokoHitPos;
 #include "game/types/mtx_fns.h"
 #include "game/Terrain.h"
 
+extern struct clNormal3D *g_nokonokoModels[];
+#include "game/Cull_SphereInFrustum.h"
+#include "game/clNormal3D.h"
+struct HSD_JObj;
+
+
+#include "game/DrawEffectPool.h"
+
+#include "game/ServiceButtonPrivate.h"
+#include "game/types/operator_new.h"
+
+} /* extern "C" */
+/* Observed allocation sizes; external constructors own unobserved fields.
+ * Automatic new-expression cleanup replaces the old manual exception tables. */
+extern "C" {
+extern const char *g_nokoNokoAnimFiles[];
+extern SpawnRow g_nokoNokoSpawnTable[];
+extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
+}
+
+/* ---- NokoNoko_Init ---- */
+
+static inline void DestroyNormals() {
+    clNormal3D **cursor = g_nokonokoModels;
+    int i = 0;
+    for (; i < 4; ++i, ++cursor) {
+        if (*cursor) {
+            delete *cursor;
+        }
+    }
+}
+
+extern "C" void NokoNoko_Init(float value) {
+    int i;
+    if (g_nokonokoEnable) {
+        while (g_nokonokoHead) {
+            NokoNoko *p = g_nokonokoHead;
+            g_nokonokoHead = p->next;
+            delete p;
+        }
+        DestroyNormals();
+    }
+    g_nokonokoHead = 0;
+    for (i = 0; i < 4; i++) {
+        g_nokonokoModels[i] = 0;
+    }
+    int seconds = OSTicksToSeconds(OSGetTick());
+    g_nokonokoEnable = 0;
+    g_nokonokoHitPos.x = 0.0f;
+    g_nokonokoHitPos.y = 0.0f;
+    g_nokonokoHitPos.z = 0.0f;
+    g_nokonokoHitRadius = 0.0f;
+    g_nokonokoRandIndex = seconds % 64;
+    g_nokonokoModels[0] = new clNormal3D(g_nokoNokoAnimFiles[0], 0);
+    g_nokonokoModels[0]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    g_nokonokoModels[0]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
+    g_nokonokoModels[1] = new clNormal3D(g_nokoNokoAnimFiles[1], 0);
+    g_nokonokoModels[1]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    g_nokonokoModels[1]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
+    g_nokonokoModels[2] = new clNormal3D(g_nokoNokoAnimFiles[2], 0);
+    g_nokonokoModels[2]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    g_nokonokoModels[2]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
+    g_nokonokoModels[3] = new clNormal3D(g_nokoNokoAnimFiles[3], 1);
+    g_nokonokoModels[3]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    g_nokonokoModels[3]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
+    NokoNoko *tail = 0;
+    for (SpawnRow *row = g_nokoNokoSpawnTable; !row->IsEnd(); ++row) {
+        Vec pos;
+        pos.x = row->x;
+        pos.y = row->y;
+        pos.z = row->z;
+        NokoNoko *node = new NokoNoko(&pos);
+        if (node) {
+            if (tail) {
+                tail->next = node;
+            } else {
+                g_nokonokoHead = node;
+            }
+            tail = node;
+        }
+    }
+    g_nokoNokoSpeedScale = value;
+    g_nokonokoHitPos.x = 0.0f;
+    g_nokonokoHitPos.y = 0.0f;
+    g_nokonokoHitPos.z = 0.0f;
+    g_nokonokoHitRadius = 0.0f;
+    g_nokonokoEnable = 1;
+}
+
+/* Frees every NokoNoko and the four models when enabled, then clears the
+ * state and seeds the random table index from the clock (seconds mod 64). */
+extern "C" void NokoNoko_Shutdown(void) {
+    int i;
+    unsigned int t;
+    if (g_nokonokoEnable) {
+        while (g_nokonokoHead != 0) {
+            NokoNoko *n = g_nokonokoHead;
+            g_nokonokoHead = n->next;
+            delete n;
+        }
+        for (i = 0; i < 4; i++) {
+            if (g_nokonokoModels[i] != 0) {
+                delete g_nokonokoModels[i];
+            }
+        }
+    }
+    g_nokonokoModels[0] = 0;
+    g_nokonokoHead = 0;
+    g_nokonokoModels[1] = 0;
+    g_nokonokoModels[2] = 0;
+    g_nokonokoModels[3] = 0;
+    t = OSTicksToSeconds(OSGetTick());
+    g_nokonokoEnable = 0;
+    g_nokonokoHitPos.x = 0.0f;
+    g_nokonokoHitPos.y = 0.0f;
+    g_nokonokoHitPos.z = 0.0f;
+    g_nokonokoHitRadius = 0.0f;
+    g_nokonokoRandIndex = (int)t % 64;
+}
+
+extern "C" void NokoNoko_UpdateAll(void) {
+    NokoNoko *p;
+
+    if (g_nokonokoEnable == 0) {
+        return;
+    }
+    for (p = g_nokonokoHead; p != 0; p = p->next) {
+        p->Update();
+    }
+}
+
+extern "C" void NokoNoko_StopAllAlive(void) {
+    NokoNoko *p;
+
+    if (g_nokonokoEnable == 0) {
+        return;
+    }
+    p = g_nokonokoHead;
+    for (; p != 0; p = p->next) {
+        if (p->state < NOKO_KNOCKED) {
+            p->state = NOKO_STAND;
+            p->model = NOKO_MODEL_STAND;
+            p->timer = -1;
+            p->speed = 0.0f;
+            p->turnRate = 0.0f;
+        }
+    }
+}
+
+/* NokoNoko_Render (0x80188B24): draws every visible NokoNoko, blending the secondary animation. */
+extern "C" void NokoNoko_Render(void) {
+    NokoNoko *n;
+
+    if (g_nokonokoEnable == 0) {
+        return;
+    }
+    for (n = g_nokonokoHead; n != 0; n = n->next) {
+        n->Draw();
+    }
+}
+
+/* How many NokoNoko are knocked out (state NOKO_KNOCKED or later); 0 while
+ * they are disabled. */
+extern "C" int NokoNoko_CountDefeated(void) {
+    int count;
+    NokoNoko *p;
+
+    if (g_nokonokoEnable == 0) {
+        return 0;
+    }
+    count = 0;
+    for (p = g_nokonokoHead; p != 0; p = p->next) {
+        if (p->state >= NOKO_KNOCKED) {
+            count = count + 1;
+        }
+    }
+    return count;
+}
+
+/* Knocks this NokoNoko out if it is within r of pos: pushes it to the edge,
+ * spawns the hit effect 10 above it and copies that point to out. */
+inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
+    Vec d;
+
+    if (this->state >= NOKO_KNOCKED) {
+        return 0;
+    }
+    d.x = pos->x - this->pos.x;
+    d.y = pos->y - (8.5f + this->pos.y);
+    d.z = pos->z - this->pos.z;
+    if (PSVECMag(&d) < r) {
+        PSVECNormalize(&d, &d);
+        this->pos.x = pos->x - d.x * r;
+        this->pos.y = pos->y - d.y * r;
+        this->pos.z = pos->z - d.z * r;
+        this->yaw = atan2(d.x, d.z);
+        SoundMgr_PlaySE(0xCB);
+        d.x = this->pos.x;
+        d.y = this->pos.y;
+        d.z = this->pos.z;
+        d.y += 10.0f;
+        DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
+        this->state = NOKO_KNOCKED;
+        this->model = NOKO_MODEL_KNOCKED;
+        this->frame = 0.0f;
+        this->speed = 0.0f;
+        this->turnRate = 0.0f;
+        this->model2 = this->model;
+        this->blend = 0.0f;
+        this->frame2 = this->frame;
+        if (out != 0) {
+            out->x = d.x;
+            out->y = d.y;
+            out->z = d.z;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+/* NokoNoko_CheckHitAndKill (0x801888B8): knocks out every NokoNoko inside the
+ * sphere; returns 1 if any was hit, and out (if given) gets the last hit point.
+ * With NokoNoko disabled or no sphere the return value is undefined. */
+extern "C" unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
+    unsigned char hit;
+    NokoNoko *n;
+    float r;
+
+    if (g_nokonokoEnable == 0 || pos == 0 || radius <= 0.0f) {
+#ifdef __MWERKS__
+        return; /* sic: original returns whatever is in r3 */
+#else           /* C++ needs a value: r3 still holds pos here (matching_rules 54) */
+        return (unsigned char)(unsigned long)pos;
+#endif
+    }
+    hit = 0;
+    g_nokonokoHitPos.x = pos->x;
+    g_nokonokoHitPos.y = pos->y;
+    g_nokonokoHitPos.z = pos->z;
+    r = 8.5f + radius;
+    g_nokonokoHitRadius = radius;
+    for (n = g_nokonokoHead; n != 0; n = n->next) {
+        if (n->TryHit(pos, r, out) == 1) {
+            hit = 1;
+        }
+    }
+    return hit;
+}
+
+/* NokoNoko_FindNearest (0x801887BC): nearest live NokoNoko (state < 4) to a point. */
+extern "C" unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
+    NokoNoko *best;
+    NokoNoko *n;
+    float bestDist;
+    float d;
+    Vec diff;
+
+    if (pos == 0 || out == 0) {
+        return 0;
+    }
+    best = 0;
+    for (n = g_nokonokoHead; n != 0; n = n->next) {
+        if (n->state < NOKO_KNOCKED) {
+            PSVECSubtract(pos, &n->pos, &diff);
+            if (best == 0) {
+                best = n;
+                bestDist = PSVECSquareMag(&diff);
+            } else {
+                d = PSVECSquareMag(&diff);
+                if (d < bestDist) {
+                    best = n;
+                    bestDist = d;
+                }
+            }
+        }
+    }
+    if (best != 0) {
+        out->x = best->pos.x;
+        out->y = best->pos.y;
+        out->z = best->pos.z;
+        return 1;
+    }
+    return 0;
+}
+
+/* The constructor (0x801884E8): places a NokoNoko at `pos`, picks its
+ * kind from the shared random table and faces it along the nearest path
+ * segment. */
+NokoNoko::NokoNoko(Vec *pos) {
+    Vec d;
+    Vec rel;
+    Vec nearest;
+    float h;
+    unsigned int i;
+    unsigned int best;
+    unsigned int next;
+    float bestDist;
+    float dist;
+    float t;
+
+    this->next = 0;
+    this->pos.x = pos->x;
+    this->pos.y = pos->y;
+    this->pos.z = pos->z;
+    this->model2 = NOKO_MODEL_NONE;
+    this->blend = 0.0f;
+    this->frame2 = 0.0f;
+    if (g_nokonokoRandIndex >= 0x40) {
+        g_nokonokoRandIndex = 0;
+    }
+    {
+        float r = g_randTable64[g_nokonokoRandIndex++];
+        this->kindTable = 3.0f * r;
+    }
+    this->kindIndex = 0;
+    this->state = g_nokoNokoKindTables[this->kindTable][this->kindIndex].state;
+    this->model = g_nokoNokoKindTables[this->kindTable][this->kindIndex].model;
+    this->timer = g_nokoNokoKindTables[this->kindTable][this->kindIndex].timer;
+    this->speed = g_nokoNokoKindTables[this->kindTable][this->kindIndex].speed;
+    this->turnRate = g_nokoNokoKindTables[this->kindTable][this->kindIndex].turnRate;
+    this->frame = 0.0f;
+    for (i = 0; i < 21; i++) {
+        PSVECSubtract(kNokoNokoPath, &this->pos, &d);
+        dist = PSVECSquareMag(&d);
+        if ((int)i == 0 || dist < bestDist) {
+            best = i;
+            bestDist = dist;
+        }
+    }
+    nearest.x = kNokoNokoPath[best].x;
+    nearest.y = kNokoNokoPath[best].y;
+    nearest.z = kNokoNokoPath[best].z;
+    next = best + 1;
+    if (next == 21) {
+        next = 0;
+    }
+    PSVECSubtract(&kNokoNokoPath[next], &kNokoNokoPath[best], &d);
+    PSVECNormalize(&d, &d);
+    PSVECSubtract(&this->pos, &nearest, &rel);
+    t = PSVECDotProduct(&rel, &d);
+    nearest.x = d.x * t + nearest.x;
+    nearest.y = d.y * t + nearest.y;
+    nearest.z = d.z * t + nearest.z;
+    rel.x = nearest.x - this->pos.x;
+    rel.y = 0.0f;
+    rel.z = nearest.z - this->pos.z;
+    PSVECNormalize(&rel, &rel);
+    this->yaw = atan2(rel.x, rel.z);
+    if (Terrain_GetGroundHeight(&this->pos, &h, 0, 0)) {
+        this->pos.y = h;
+    }
+}
+
+/* ASSUMED: a function the linker dropped. The constructor's 3 follows
+ * the 10 that NokoNoko::TryHit lifts the hit effect by, so code with that 10
+ * was generated in front of the constructor. Its name and body are not known;
+ * this one spawns the same effect. */
+void NokoNoko::SpawnHitEffect() {
+    Vec d;
+
+    d.x = this->pos.x;
+    d.y = this->pos.y;
+    d.z = this->pos.z;
+    d.y += 10.0f;
+    DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
+}
+
 inline void NokoNoko::SetModel(int model) {
     if (this->model != model) {
         this->model2 = this->model;
@@ -118,39 +485,6 @@ inline void NokoNoko::TurnBack() {
     this->timer = 0x78;
     this->speed = 0.0f;
     this->turnRate = 0.026179934f;
-}
-
-extern struct clNormal3D *g_nokonokoModels[];
-#include "game/Cull_SphereInFrustum.h"
-#include "game/clNormal3D.h"
-struct HSD_JObj;
-
-/* ASSUMED: one NokoNoko is drawn by a static function that NokoNoko_Render
- * expands; its stand-alone copy is generated first and dropped by the
- * linker. That is why the pool starts with 15, 1 and 60 (the cull radius
- * and the fade of the knocked-out shell), not with Update's 0. */
-void NokoNoko::Draw() {
-    if (this->model == NOKO_MODEL_NONE) {
-        return;
-    }
-    if (!Cull_SphereVisible(&this->pos, 15.0f)) {
-        return;
-    }
-    g_nokonokoModels[this->model]->SetAnimFrame(this->frame);
-    g_nokonokoModels[this->model]->Exec();
-    if (this->model2 != NOKO_MODEL_NONE) {
-        g_nokonokoModels[this->model2]->SetAnimFrame(this->frame2);
-        g_nokonokoModels[this->model2]->Exec();
-        g_nokonokoModels[this->model]->BlendOrCopyTimed(
-            g_nokonokoModels[this->model2]->GetRootJObj(), g_nokonokoModels[this->model]->GetRootJObj(),
-            this->blend, g_nokonokoModels[this->model]->GetRootJObj());
-    }
-    if (this->model == NOKO_MODEL_KNOCKED) {
-        g_nokonokoModels[this->model]->SetColorAlphaOnly(1.0f - this->frame / 60.0f, 0);
-    }
-    g_nokonokoModels[this->model]->SetJObjPositionVec(&this->pos);
-    g_nokonokoModels[this->model]->SetJObjRotationY(this->yaw);
-    g_nokonokoModels[this->model]->RenderJObjTree(7);
 }
 
 /* One frame of a walking Koopa: turns and moves it along its heading,
@@ -304,363 +638,30 @@ void NokoNoko::Update() {
     }
 }
 
-
-#include "game/DrawEffectPool.h"
-
-/* ASSUMED: a function the linker dropped. The constructor's 3 follows
- * the 10 that NokoNoko::TryHit lifts the hit effect by, so code with that 10
- * was generated in front of the constructor. Its name and body are not known;
- * this one spawns the same effect. */
-void NokoNoko::SpawnHitEffect() {
-    Vec d;
-
-    d.x = this->pos.x;
-    d.y = this->pos.y;
-    d.z = this->pos.z;
-    d.y += 10.0f;
-    DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
-}
-
-/* The constructor (0x801884E8): places a NokoNoko at `pos`, picks its
- * kind from the shared random table and faces it along the nearest path
- * segment. */
-NokoNoko::NokoNoko(Vec *pos) {
-    Vec d;
-    Vec rel;
-    Vec nearest;
-    float h;
-    unsigned int i;
-    unsigned int best;
-    unsigned int next;
-    float bestDist;
-    float dist;
-    float t;
-
-    this->next = 0;
-    this->pos.x = pos->x;
-    this->pos.y = pos->y;
-    this->pos.z = pos->z;
-    this->model2 = NOKO_MODEL_NONE;
-    this->blend = 0.0f;
-    this->frame2 = 0.0f;
-    if (g_nokonokoRandIndex >= 0x40) {
-        g_nokonokoRandIndex = 0;
-    }
-    {
-        float r = g_randTable64[g_nokonokoRandIndex++];
-        this->kindTable = 3.0f * r;
-    }
-    this->kindIndex = 0;
-    this->state = g_nokoNokoKindTables[this->kindTable][this->kindIndex].state;
-    this->model = g_nokoNokoKindTables[this->kindTable][this->kindIndex].model;
-    this->timer = g_nokoNokoKindTables[this->kindTable][this->kindIndex].timer;
-    this->speed = g_nokoNokoKindTables[this->kindTable][this->kindIndex].speed;
-    this->turnRate = g_nokoNokoKindTables[this->kindTable][this->kindIndex].turnRate;
-    this->frame = 0.0f;
-    for (i = 0; i < 21; i++) {
-        PSVECSubtract(kNokoNokoPath, &this->pos, &d);
-        dist = PSVECSquareMag(&d);
-        if ((int)i == 0 || dist < bestDist) {
-            best = i;
-            bestDist = dist;
-        }
-    }
-    nearest.x = kNokoNokoPath[best].x;
-    nearest.y = kNokoNokoPath[best].y;
-    nearest.z = kNokoNokoPath[best].z;
-    next = best + 1;
-    if (next == 21) {
-        next = 0;
-    }
-    PSVECSubtract(&kNokoNokoPath[next], &kNokoNokoPath[best], &d);
-    PSVECNormalize(&d, &d);
-    PSVECSubtract(&this->pos, &nearest, &rel);
-    t = PSVECDotProduct(&rel, &d);
-    nearest.x = d.x * t + nearest.x;
-    nearest.y = d.y * t + nearest.y;
-    nearest.z = d.z * t + nearest.z;
-    rel.x = nearest.x - this->pos.x;
-    rel.y = 0.0f;
-    rel.z = nearest.z - this->pos.z;
-    PSVECNormalize(&rel, &rel);
-    this->yaw = atan2(rel.x, rel.z);
-    if (Terrain_GetGroundHeight(&this->pos, &h, 0, 0)) {
-        this->pos.y = h;
-    }
-}
-
-/* NokoNoko_FindNearest (0x801887BC): nearest live NokoNoko (state < 4) to a point. */
-
-unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
-    NokoNoko *best;
-    NokoNoko *n;
-    float bestDist;
-    float d;
-    Vec diff;
-
-    if (pos == 0 || out == 0) {
-        return 0;
-    }
-    best = 0;
-    for (n = g_nokonokoHead; n != 0; n = n->next) {
-        if (n->state < NOKO_KNOCKED) {
-            PSVECSubtract(pos, &n->pos, &diff);
-            if (best == 0) {
-                best = n;
-                bestDist = PSVECSquareMag(&diff);
-            } else {
-                d = PSVECSquareMag(&diff);
-                if (d < bestDist) {
-                    best = n;
-                    bestDist = d;
-                }
-            }
-        }
-    }
-    if (best != 0) {
-        out->x = best->pos.x;
-        out->y = best->pos.y;
-        out->z = best->pos.z;
-        return 1;
-    }
-    return 0;
-}
-
-/* Knocks this NokoNoko out if it is within r of pos: pushes it to the edge,
- * spawns the hit effect 10 above it and copies that point to out. */
-inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
-    Vec d;
-
-    if (this->state >= NOKO_KNOCKED) {
-        return 0;
-    }
-    d.x = pos->x - this->pos.x;
-    d.y = pos->y - (8.5f + this->pos.y);
-    d.z = pos->z - this->pos.z;
-    if (PSVECMag(&d) < r) {
-        PSVECNormalize(&d, &d);
-        this->pos.x = pos->x - d.x * r;
-        this->pos.y = pos->y - d.y * r;
-        this->pos.z = pos->z - d.z * r;
-        this->yaw = atan2(d.x, d.z);
-        SoundMgr_PlaySE(0xCB);
-        d.x = this->pos.x;
-        d.y = this->pos.y;
-        d.z = this->pos.z;
-        d.y += 10.0f;
-        DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
-        this->state = NOKO_KNOCKED;
-        this->model = NOKO_MODEL_KNOCKED;
-        this->frame = 0.0f;
-        this->speed = 0.0f;
-        this->turnRate = 0.0f;
-        this->model2 = this->model;
-        this->blend = 0.0f;
-        this->frame2 = this->frame;
-        if (out != 0) {
-            out->x = d.x;
-            out->y = d.y;
-            out->z = d.z;
-        }
-        return 1;
-    }
-    return 0;
-}
-
-/* NokoNoko_CheckHitAndKill (0x801888B8): knocks out every NokoNoko inside the
- * sphere; returns 1 if any was hit, and out (if given) gets the last hit point.
- * With NokoNoko disabled or no sphere the return value is undefined. */
-unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
-    unsigned char hit;
-    NokoNoko *n;
-    float r;
-
-    if (g_nokonokoEnable == 0 || pos == 0 || radius <= 0.0f) {
-#ifdef __MWERKS__
-        return; /* sic: original returns whatever is in r3 */
-#else           /* C++ needs a value: r3 still holds pos here (matching_rules 54) */
-        return (unsigned char)(unsigned long)pos;
-#endif
-    }
-    hit = 0;
-    g_nokonokoHitPos.x = pos->x;
-    g_nokonokoHitPos.y = pos->y;
-    g_nokonokoHitPos.z = pos->z;
-    r = 8.5f + radius;
-    g_nokonokoHitRadius = radius;
-    for (n = g_nokonokoHead; n != 0; n = n->next) {
-        if (n->TryHit(pos, r, out) == 1) {
-            hit = 1;
-        }
-    }
-    return hit;
-}
-
-/* How many NokoNoko are knocked out (state NOKO_KNOCKED or later); 0 while
- * they are disabled. */
-int NokoNoko_CountDefeated(void) {
-    int count;
-    NokoNoko *p;
-
-    if (g_nokonokoEnable == 0) {
-        return 0;
-    }
-    count = 0;
-    for (p = g_nokonokoHead; p != 0; p = p->next) {
-        if (p->state >= NOKO_KNOCKED) {
-            count = count + 1;
-        }
-    }
-    return count;
-}
-
-/* NokoNoko_Render (0x80188B24): draws every visible NokoNoko, blending the secondary animation. */
-
-void NokoNoko_Render(void) {
-    NokoNoko *n;
-
-    if (g_nokonokoEnable == 0) {
+/* ASSUMED: one NokoNoko is drawn by a static function that NokoNoko_Render
+ * expands; its stand-alone copy is generated first and dropped by the
+ * linker. That is why the pool starts with 15, 1 and 60 (the cull radius
+ * and the fade of the knocked-out shell), not with Update's 0. */
+void NokoNoko::Draw() {
+    if (this->model == NOKO_MODEL_NONE) {
         return;
     }
-    for (n = g_nokonokoHead; n != 0; n = n->next) {
-        n->Draw();
-    }
-}
-
-void NokoNoko_StopAllAlive(void) {
-    NokoNoko *p;
-
-    if (g_nokonokoEnable == 0) {
+    if (!Cull_SphereVisible(&this->pos, 15.0f)) {
         return;
     }
-    p = g_nokonokoHead;
-    for (; p != 0; p = p->next) {
-        if (p->state < NOKO_KNOCKED) {
-            p->state = NOKO_STAND;
-            p->model = NOKO_MODEL_STAND;
-            p->timer = -1;
-            p->speed = 0.0f;
-            p->turnRate = 0.0f;
-        }
+    g_nokonokoModels[this->model]->SetAnimFrame(this->frame);
+    g_nokonokoModels[this->model]->Exec();
+    if (this->model2 != NOKO_MODEL_NONE) {
+        g_nokonokoModels[this->model2]->SetAnimFrame(this->frame2);
+        g_nokonokoModels[this->model2]->Exec();
+        g_nokonokoModels[this->model]->BlendOrCopyTimed(
+            g_nokonokoModels[this->model2]->GetRootJObj(), g_nokonokoModels[this->model]->GetRootJObj(),
+            this->blend, g_nokonokoModels[this->model]->GetRootJObj());
     }
-}
-
-void NokoNoko_UpdateAll(void) {
-    NokoNoko *p;
-
-    if (g_nokonokoEnable == 0) {
-        return;
+    if (this->model == NOKO_MODEL_KNOCKED) {
+        g_nokonokoModels[this->model]->SetColorAlphaOnly(1.0f - this->frame / 60.0f, 0);
     }
-    for (p = g_nokonokoHead; p != 0; p = p->next) {
-        p->Update();
-    }
-}
-
-#include "game/ServiceButtonPrivate.h"
-#include "game/types/operator_new.h"
-
-/* Frees every NokoNoko and the four models when enabled, then clears the
- * state and seeds the random table index from the clock (seconds mod 64). */
-void NokoNoko_Shutdown(void) {
-    int i;
-    unsigned int t;
-    if (g_nokonokoEnable) {
-        while (g_nokonokoHead != 0) {
-            NokoNoko *n = g_nokonokoHead;
-            g_nokonokoHead = n->next;
-            delete n;
-        }
-        for (i = 0; i < 4; i++) {
-            if (g_nokonokoModels[i] != 0) {
-                delete g_nokonokoModels[i];
-            }
-        }
-    }
-    g_nokonokoModels[0] = 0;
-    g_nokonokoHead = 0;
-    g_nokonokoModels[1] = 0;
-    g_nokonokoModels[2] = 0;
-    g_nokonokoModels[3] = 0;
-    t = OSTicksToSeconds(OSGetTick());
-    g_nokonokoEnable = 0;
-    g_nokonokoHitPos.x = 0.0f;
-    g_nokonokoHitPos.y = 0.0f;
-    g_nokonokoHitPos.z = 0.0f;
-    g_nokonokoHitRadius = 0.0f;
-    g_nokonokoRandIndex = (int)t % 64;
-}
-
-/* ---- NokoNoko_Init ---- */
-} /* extern "C" */
-/* Observed allocation sizes; external constructors own unobserved fields.
- * Automatic new-expression cleanup replaces the old manual exception tables. */
-extern "C" {
-extern const char *g_nokoNokoAnimFiles[];
-extern SpawnRow g_nokoNokoSpawnTable[];
-extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
-}
-static inline void DestroyNormals() {
-    clNormal3D **cursor = g_nokonokoModels;
-    int i = 0;
-    for (; i < 4; ++i, ++cursor) {
-        if (*cursor) {
-            delete *cursor;
-        }
-    }
-}
-extern "C" void NokoNoko_Init(float value) {
-    int i;
-    if (g_nokonokoEnable) {
-        while (g_nokonokoHead) {
-            NokoNoko *p = g_nokonokoHead;
-            g_nokonokoHead = p->next;
-            delete p;
-        }
-        DestroyNormals();
-    }
-    g_nokonokoHead = 0;
-    for (i = 0; i < 4; i++) {
-        g_nokonokoModels[i] = 0;
-    }
-    int seconds = OSTicksToSeconds(OSGetTick());
-    g_nokonokoEnable = 0;
-    g_nokonokoHitPos.x = 0.0f;
-    g_nokonokoHitPos.y = 0.0f;
-    g_nokonokoHitPos.z = 0.0f;
-    g_nokonokoHitRadius = 0.0f;
-    g_nokonokoRandIndex = seconds % 64;
-    g_nokonokoModels[0] = new clNormal3D(g_nokoNokoAnimFiles[0], 0);
-    g_nokonokoModels[0]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    g_nokonokoModels[0]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
-    g_nokonokoModels[1] = new clNormal3D(g_nokoNokoAnimFiles[1], 0);
-    g_nokonokoModels[1]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    g_nokonokoModels[1]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
-    g_nokonokoModels[2] = new clNormal3D(g_nokoNokoAnimFiles[2], 0);
-    g_nokonokoModels[2]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    g_nokonokoModels[2]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
-    g_nokonokoModels[3] = new clNormal3D(g_nokoNokoAnimFiles[3], 1);
-    g_nokonokoModels[3]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    g_nokonokoModels[3]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
-    NokoNoko *tail = 0;
-    for (SpawnRow *row = g_nokoNokoSpawnTable; !row->IsEnd(); ++row) {
-        Vec pos;
-        pos.x = row->x;
-        pos.y = row->y;
-        pos.z = row->z;
-        NokoNoko *node = new NokoNoko(&pos);
-        if (node) {
-            if (tail) {
-                tail->next = node;
-            } else {
-                g_nokonokoHead = node;
-            }
-            tail = node;
-        }
-    }
-    g_nokoNokoSpeedScale = value;
-    g_nokonokoHitPos.x = 0.0f;
-    g_nokonokoHitPos.y = 0.0f;
-    g_nokonokoHitPos.z = 0.0f;
-    g_nokonokoHitRadius = 0.0f;
-    g_nokonokoEnable = 1;
+    g_nokonokoModels[this->model]->SetJObjPositionVec(&this->pos);
+    g_nokonokoModels[this->model]->SetJObjRotationY(this->yaw);
+    g_nokonokoModels[this->model]->RenderJObjTree(7);
 }

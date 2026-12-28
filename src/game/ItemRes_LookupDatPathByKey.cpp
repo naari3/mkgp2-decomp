@@ -512,20 +512,21 @@ const ItemResKey g_itemResKeys[0xF5] = {
     { ITEM_PUMP_HIT, 0 }, /* it_w_09_pump_ball.dat */
 };
 
-static inline int ItemRes_FindKey(int key) {
-    int i;
+void TitleDecode(void *unused, unsigned char *title, unsigned char *sub, unsigned char *idx,
+                 unsigned int code, int lo) {
+    unsigned int hi = (code >> 6) & 0xF;
+    unsigned char c = code & 0x3F;
+    unsigned char l = lo & 0xF;
 
-    for (i = 0; i < 0xF5; i++) {
-        if (key == g_itemResKeys[i].key) {
-            return i;
-        }
+    if (hi == 0xF) {
+        *title = 0x42;
+        *sub = l;
+        *idx = c;
+        return;
     }
-    return 0xF5;
-}
-
-extern "C" const char *ItemRes_LookupDatPathByKey(int key)
-{
-    return g_itemResPaths[ItemRes_FindKey(key)].path;
+    *title = l + ((unsigned char)hi << 4);
+    *sub = 0;
+    *idx = c;
 }
 
 void calc_title_params(void *unused, unsigned short *code, unsigned char *sub, unsigned char title,
@@ -542,19 +543,18 @@ void calc_title_params(void *unused, unsigned short *code, unsigned char *sub, u
     *sub = lo & 0xF;
 }
 
-void TitleDecode(void *unused, unsigned char *title, unsigned char *sub, unsigned char *idx,
-                 unsigned int code, int lo) {
-    unsigned int hi = (code >> 6) & 0xF;
-    unsigned char c = code & 0x3F;
-    unsigned char l = lo & 0xF;
+static inline int ItemRes_FindKey(int key) {
+    int i;
 
-    if (hi == 0xF) {
-        *title = 0x42;
-        *sub = l;
-        *idx = c;
-        return;
+    for (i = 0; i < 0xF5; i++) {
+        if (key == g_itemResKeys[i].key) {
+            return i;
+        }
     }
-    *title = l + ((unsigned char)hi << 4);
-    *sub = 0;
-    *idx = c;
+    return 0xF5;
+}
+
+extern "C" const char *ItemRes_LookupDatPathByKey(int key)
+{
+    return g_itemResPaths[ItemRes_FindKey(key)].path;
 }

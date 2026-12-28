@@ -32,83 +32,6 @@ BuiltinCObjDesc g_orthoCamDesc = {
 unsigned int g_orthoCamRefCount;
 CamView *g_orthoCamView;
 
-
-float CamView::GetFov() {
-    if (this->cobj == 0) {
-        return 0.0f;
-    }
-    return 2.0f * (float)atan(this->top / HSD_CObjGetNear(this->cobj));
-}
-
-float CamView::GetAspect() {
-    if (this->cobj == 0) {
-        return 0.0f;
-    }
-    return (this->left - this->right) / (this->bottom - this->top);
-}
-
-void CamView::ShiftFrustum(float x, float y) {
-    float dx;
-    float dy;
-    if (this->cobj) {
-        dx = ((x - 320.0f) / 640.0f) * (this->left - this->right);
-        dy = ((y - 240.0f) / 480.0f) * (this->top - this->bottom);
-        HSD_CObjSetFrustum(this->cobj, this->top + dy, this->bottom + dy, this->left + dx, this->right + dx);
-    }
-}
-
-void CamView::End() {
-    if (this->active) {
-        HSD_CObjEndCurrent();
-        if (this->cobj) {
-            HSD_CObjSetFrustum(this->cobj, this->top, this->bottom, this->left, this->right);
-        }
-        this->active = 0;
-    }
-}
-
-void CamView::SetupLights() {
-    if (this->cobj && this->active) {
-        HSD_LObjSetupInit(this->cobj);
-    }
-}
-
-unsigned char CamView::Begin() {
-    HSD_CObj *cobj = this->cobj;
-    if (cobj == 0) {
-        return 0;
-    }
-    if (this->active) {
-        return 1;
-    }
-    HSD_CObjSetCurrent(cobj);
-    this->active = 1;
-    return 1;
-}
-
-CamView *OrthoCam_GetView() {
-    return g_orthoCamView;
-}
-
-
-inline void CamView::Free() {
-    if (this) {
-        if (this->cobj) {
-            HsdRef_Unref((HsdRefObj *)this->cobj);
-        }
-        delete this;
-    }
-}
-
-void OrthoCam_Release() {
-    if (g_orthoCamRefCount != 0) {
-        if (--g_orthoCamRefCount == 0) {
-            g_orthoCamView->Free();
-            g_orthoCamView = 0;
-        }
-    }
-}
-
 } /* extern "C" */
 
 #include "game/types/operator_new.h"
@@ -143,3 +66,77 @@ extern "C" int OrthoCam_Acquire() {
     return 1;
 }
 
+inline void CamView::Free() {
+    if (this) {
+        if (this->cobj) {
+            HsdRef_Unref((HsdRefObj *)this->cobj);
+        }
+        delete this;
+    }
+}
+
+void OrthoCam_Release() {
+    if (g_orthoCamRefCount != 0) {
+        if (--g_orthoCamRefCount == 0) {
+            g_orthoCamView->Free();
+            g_orthoCamView = 0;
+        }
+    }
+}
+
+CamView *OrthoCam_GetView() {
+    return g_orthoCamView;
+}
+
+unsigned char CamView::Begin() {
+    HSD_CObj *cobj = this->cobj;
+    if (cobj == 0) {
+        return 0;
+    }
+    if (this->active) {
+        return 1;
+    }
+    HSD_CObjSetCurrent(cobj);
+    this->active = 1;
+    return 1;
+}
+
+void CamView::SetupLights() {
+    if (this->cobj && this->active) {
+        HSD_LObjSetupInit(this->cobj);
+    }
+}
+
+void CamView::End() {
+    if (this->active) {
+        HSD_CObjEndCurrent();
+        if (this->cobj) {
+            HSD_CObjSetFrustum(this->cobj, this->top, this->bottom, this->left, this->right);
+        }
+        this->active = 0;
+    }
+}
+
+void CamView::ShiftFrustum(float x, float y) {
+    float dx;
+    float dy;
+    if (this->cobj) {
+        dx = ((x - 320.0f) / 640.0f) * (this->left - this->right);
+        dy = ((y - 240.0f) / 480.0f) * (this->top - this->bottom);
+        HSD_CObjSetFrustum(this->cobj, this->top + dy, this->bottom + dy, this->left + dx, this->right + dx);
+    }
+}
+
+float CamView::GetAspect() {
+    if (this->cobj == 0) {
+        return 0.0f;
+    }
+    return (this->left - this->right) / (this->bottom - this->top);
+}
+
+float CamView::GetFov() {
+    if (this->cobj == 0) {
+        return 0.0f;
+    }
+    return 2.0f * (float)atan(this->top / HSD_CObjGetNear(this->cobj));
+}

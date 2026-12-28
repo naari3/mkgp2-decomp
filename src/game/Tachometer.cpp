@@ -21,39 +21,6 @@ float g_tachometer_displaySpeed;
 float g_tachometer_slideX;
 unsigned int g_tachSprites[6];
 
-int Tachometer_SetMaxSpeedRef(float value) { /* 0x800AB17C size:0x20 */
-    if (!g_tachometer_isInitialized) {
-        return 0;
-    }
-    g_tachometer_maxSpeedRef = value;
-    return 1;
-}
-
-int Tachometer_SetSlideX(float value) { /* 0x800AB19C size:0x20 */
-    if (!g_tachometer_isInitialized) {
-        return 0;
-    }
-    g_tachometer_slideX = value;
-    return 1;
-}
-
-int Tachometer_SetCoinCount(int count) { /* 0x800AB1BC size:0x64 */
-    if (!g_tachometer_isInitialized) {
-        return 0;
-    }
-    g_tachometer_coinCount = count;
-    if (count <= 0) {
-        g_tachometer_coinTier = 0;
-    } else if (count < 5) {
-        g_tachometer_coinTier = 1;
-    } else if (count < 10) {
-        g_tachometer_coinTier = 2;
-    } else {
-        g_tachometer_coinTier = 3;
-    }
-    return 1;
-}
-
 struct TachGlyphPos { int id; float x; float y; };
 /* Tachometer sprite resources, one pair per glyph indexed by g_tachUnit (the
  * digit glyphs by [glyph][unit]). Init and Destroy index the body from row 0,
@@ -142,75 +109,79 @@ static TachGlyphPos s_tachPos[40] = {
 };
 static int s_tachGlyph[10] = { 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 };
 
+float Tach_GetDigitSpeed();
+void Tach_PlaceFrame();
 
-/* Two steps of Tachometer_RenderDigits as ordinary functions, which it
- * expands; the linker drops their own copies. They stand in front of
- * Tachometer_UpdateDisplaySpeed: the pool starts with their constants. */
-/* The number to show: half the display speed, scaled down first unless the unit is raw speed. */
-float Tach_GetDigitSpeed() {
-    float half = 0.5f;
-    if (g_tachUnit == 1) {
-        return g_tachometer_displaySpeed * half;
-    }
-    return g_tachometer_displaySpeed / 1.6f * half;
-}
-/* The needle and the dial. */
-void Tach_PlaceFrame() {
-    SpriteHandle_SetPos(g_tachSprites[0], 612.0f + g_tachometer_offsetX - g_tachometer_slideX,
-                        443.0f + g_tachometer_offsetY);
-    SpriteHandle_SetActiveFlag(g_tachSprites[0], 1);
-    SpriteHandle_SetPos(g_tachSprites[1], 559.0f + g_tachometer_offsetX - g_tachometer_slideX,
-                        427.0f + g_tachometer_offsetY);
-    SpriteHandle_SetActiveFlag(g_tachSprites[1], 1);
-}
+/* Tachometer_Init @ 0x800AB77C (size 0x1DC): C++ island. The three ResCtrl
+ * locals have an empty inline dtor (__dt__7ResCtrlFv), which gives the extab
+ * its destroy-local actions. */
+extern "C" int Tachometer_Init()
+{
+    int i;
+    int *needle;
+    int *digit;
 
-
-/* 0x800AB220 size:0x104 */
-/* Written with more than 30 statements, so that Tachometer_Init calls it
- * (docs/thread_tips.md, "the 30 statement rule"). */
-int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed) {
-    int coins;
-    float step;
-    float display;
-    float newMax;
-    if (!g_tachometer_isInitialized) {
+    if (g_tachometer_isInitialized == 1) {
         return 0;
     }
-    step = (1.08f * maxSpeed - maxSpeed) / 15.0f;
-    if ((int)g_tachometer_coinCount > 15) {
-        coins = 15;
-    } else {
-        coins = g_tachometer_coinCount;
+    g_tachometer_isInitialized = 1;
+    g_tachUnit = g_backupData.speedKmh;
+    g_tachometer_ccOffset = (g_ccClass == CCCLASS_50) ? 0 : 6;
+    g_tachometer_coinTier = 0;
+    g_tachometer_coinCount = 0;
+    g_tachometer_offsetX = 0.0f;
+    g_tachometer_offsetY = 0.0f;
+    g_tachometer_maxDisplaySpeed = 200.0f;
+    g_tachometer_displaySpeed = 0.0f;
+    g_tachometer_slideX = 0.0f;
+    g_tachometer_maxSpeedRef = 1.0f;
+    Tachometer_UpdateDisplaySpeed(0.0f, -1.0f);
+    PreloadResource(g_tachGlyphRes[0][g_tachUnit]);
+    needle = g_tachGlyphRes[2];
+    PreloadResource(needle[g_tachUnit]);
+    digit = g_tachGlyphRes[28];
+    PreloadResource(digit[g_tachUnit]);
+    {
+        ResCtrl rc;
+        rc.resId = g_tachGlyphRes[0][g_tachUnit];
+        g_tachSprites[1] = (unsigned int)rc.CreateHandle(4);
     }
-    display = speed;
-    display += step * coins;
-    if (maxSpeed > 0.0f && g_tachometer_isInitialized) {
-        if ((int)g_tachometer_coinCount > 15) {
-            coins = 15;
-        } else {
-            coins = g_tachometer_coinCount;
-        }
-        newMax = maxSpeed;
-        newMax += step * coins;
-        if (newMax > 0.0f) {
-            g_tachometer_maxDisplaySpeed = newMax;
+    {
+        ResCtrl rc;
+        rc.resId = needle[g_tachUnit];
+        g_tachSprites[0] = (unsigned int)rc.CreateHandle(4);
+    }
+    {
+        ResCtrl rc;
+        rc.resId = digit[g_tachUnit];
+        for (i = 2; i < 5; i++) {
+            g_tachSprites[i] = (unsigned int)rc.CreateHandle(4);
         }
     }
-    if (speed <= 0.0f) {
-        g_tachometer_displaySpeed = 0.0f;
-    } else if (display <= 0.0f) {
-        g_tachometer_displaySpeed = 0.0f;
-    } else if (display >= g_tachometer_maxDisplaySpeed) {
-        display = g_tachometer_maxDisplaySpeed;
-        g_tachometer_displaySpeed = display;
-    } else {
-        g_tachometer_displaySpeed = display;
+    for (i = 0; i < 5; i++) {
+        SpriteHandle_SetActiveFlag(g_tachSprites[i], 0);
+        SpriteHandle_RecomputeCull(g_tachSprites[i]);
     }
     return 1;
 }
 
-/* Tachometer_RenderDigits @ 0x800AB324 (0x398 bytes). */
+/* 0x800AB6BC size:0xC0 */
+int Tachometer_Destroy() {
+    int i;
+    if (!g_tachometer_isInitialized) {
+        return 0;
+    }
+    for (i = 0; i < 5; i++) {
+        SpriteHandle_Destroy(g_tachSprites[i]);
+    }
+    ReleaseResource(g_tachGlyphRes[0][g_tachUnit]);
+    ReleaseResource(g_tachGlyphRes[2][g_tachUnit]);
+    ReleaseResource(g_tachGlyphRes[28][g_tachUnit]);
+    g_tachometer_isInitialized = 0;
+    return 1;
+}
 
+/* Tachometer_RenderDigits @ 0x800AB324 (0x398 bytes). */
 static inline int Tach_GlyphRes(int glyph) {
     if (glyph < 0 || glyph >= 38) {
         return 0;
@@ -261,72 +232,101 @@ int Tachometer_RenderDigits() {
     return 1;
 }
 
-/* 0x800AB6BC size:0xC0 */
-int Tachometer_Destroy() {
-    int i;
+/* 0x800AB220 size:0x104 */
+/* Written with more than 30 statements, so that Tachometer_Init calls it
+ * (docs/thread_tips.md, "the 30 statement rule"). */
+int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed) {
+    int coins;
+    float step;
+    float display;
+    float newMax;
     if (!g_tachometer_isInitialized) {
         return 0;
     }
-    for (i = 0; i < 5; i++) {
-        SpriteHandle_Destroy(g_tachSprites[i]);
+    step = (1.08f * maxSpeed - maxSpeed) / 15.0f;
+    if ((int)g_tachometer_coinCount > 15) {
+        coins = 15;
+    } else {
+        coins = g_tachometer_coinCount;
     }
-    ReleaseResource(g_tachGlyphRes[0][g_tachUnit]);
-    ReleaseResource(g_tachGlyphRes[2][g_tachUnit]);
-    ReleaseResource(g_tachGlyphRes[28][g_tachUnit]);
-    g_tachometer_isInitialized = 0;
+    display = speed;
+    display += step * coins;
+    if (maxSpeed > 0.0f && g_tachometer_isInitialized) {
+        if ((int)g_tachometer_coinCount > 15) {
+            coins = 15;
+        } else {
+            coins = g_tachometer_coinCount;
+        }
+        newMax = maxSpeed;
+        newMax += step * coins;
+        if (newMax > 0.0f) {
+            g_tachometer_maxDisplaySpeed = newMax;
+        }
+    }
+    if (speed <= 0.0f) {
+        g_tachometer_displaySpeed = 0.0f;
+    } else if (display <= 0.0f) {
+        g_tachometer_displaySpeed = 0.0f;
+    } else if (display >= g_tachometer_maxDisplaySpeed) {
+        display = g_tachometer_maxDisplaySpeed;
+        g_tachometer_displaySpeed = display;
+    } else {
+        g_tachometer_displaySpeed = display;
+    }
     return 1;
 }
 
-/* Tachometer_Init @ 0x800AB77C (size 0x1DC): C++ island. The three ResCtrl
- * locals have an empty inline dtor (__dt__7ResCtrlFv), which gives the extab
- * its destroy-local actions. */
+/* The needle and the dial. */
+void Tach_PlaceFrame() {
+    SpriteHandle_SetPos(g_tachSprites[0], 612.0f + g_tachometer_offsetX - g_tachometer_slideX,
+                        443.0f + g_tachometer_offsetY);
+    SpriteHandle_SetActiveFlag(g_tachSprites[0], 1);
+    SpriteHandle_SetPos(g_tachSprites[1], 559.0f + g_tachometer_offsetX - g_tachometer_slideX,
+                        427.0f + g_tachometer_offsetY);
+    SpriteHandle_SetActiveFlag(g_tachSprites[1], 1);
+}
 
-extern "C" int Tachometer_Init()
-{
-    int i;
-    int *needle;
-    int *digit;
+/* Two steps of Tachometer_RenderDigits as ordinary functions, which it
+ * expands; the linker drops their own copies. They stand in front of
+ * Tachometer_UpdateDisplaySpeed: the pool starts with their constants. */
+/* The number to show: half the display speed, scaled down first unless the unit is raw speed. */
+float Tach_GetDigitSpeed() {
+    float half = 0.5f;
+    if (g_tachUnit == 1) {
+        return g_tachometer_displaySpeed * half;
+    }
+    return g_tachometer_displaySpeed / 1.6f * half;
+}
 
-    if (g_tachometer_isInitialized == 1) {
+int Tachometer_SetCoinCount(int count) { /* 0x800AB1BC size:0x64 */
+    if (!g_tachometer_isInitialized) {
         return 0;
     }
-    g_tachometer_isInitialized = 1;
-    g_tachUnit = g_backupData.speedKmh;
-    g_tachometer_ccOffset = (g_ccClass == CCCLASS_50) ? 0 : 6;
-    g_tachometer_coinTier = 0;
-    g_tachometer_coinCount = 0;
-    g_tachometer_offsetX = 0.0f;
-    g_tachometer_offsetY = 0.0f;
-    g_tachometer_maxDisplaySpeed = 200.0f;
-    g_tachometer_displaySpeed = 0.0f;
-    g_tachometer_slideX = 0.0f;
-    g_tachometer_maxSpeedRef = 1.0f;
-    Tachometer_UpdateDisplaySpeed(0.0f, -1.0f);
-    PreloadResource(g_tachGlyphRes[0][g_tachUnit]);
-    needle = g_tachGlyphRes[2];
-    PreloadResource(needle[g_tachUnit]);
-    digit = g_tachGlyphRes[28];
-    PreloadResource(digit[g_tachUnit]);
-    {
-        ResCtrl rc;
-        rc.resId = g_tachGlyphRes[0][g_tachUnit];
-        g_tachSprites[1] = (unsigned int)rc.CreateHandle(4);
+    g_tachometer_coinCount = count;
+    if (count <= 0) {
+        g_tachometer_coinTier = 0;
+    } else if (count < 5) {
+        g_tachometer_coinTier = 1;
+    } else if (count < 10) {
+        g_tachometer_coinTier = 2;
+    } else {
+        g_tachometer_coinTier = 3;
     }
-    {
-        ResCtrl rc;
-        rc.resId = needle[g_tachUnit];
-        g_tachSprites[0] = (unsigned int)rc.CreateHandle(4);
+    return 1;
+}
+
+int Tachometer_SetSlideX(float value) { /* 0x800AB19C size:0x20 */
+    if (!g_tachometer_isInitialized) {
+        return 0;
     }
-    {
-        ResCtrl rc;
-        rc.resId = digit[g_tachUnit];
-        for (i = 2; i < 5; i++) {
-            g_tachSprites[i] = (unsigned int)rc.CreateHandle(4);
-        }
+    g_tachometer_slideX = value;
+    return 1;
+}
+
+int Tachometer_SetMaxSpeedRef(float value) { /* 0x800AB17C size:0x20 */
+    if (!g_tachometer_isInitialized) {
+        return 0;
     }
-    for (i = 0; i < 5; i++) {
-        SpriteHandle_SetActiveFlag(g_tachSprites[i], 0);
-        SpriteHandle_RecomputeCull(g_tachSprites[i]);
-    }
+    g_tachometer_maxSpeedRef = value;
     return 1;
 }

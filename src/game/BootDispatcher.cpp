@@ -102,88 +102,6 @@ BootColor g_frameClearColor = { 0, 0, 0, 0xFF };
 extern char *g_bootTextChars;
 extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;
 
-/* The frame end (ServiceButton_Handler) copies this colour into
- * HSD_VIData before HSD_VICopyXFBAsync: the clear colour of the next frame. */
-void Frame_SetClearColor(int r, int g, int b, int a) {
-    g_frameClearColor.r = r;
-    g_frameClearColor.g = g;
-    g_frameClearColor.b = b;
-    g_frameClearColor.a = a;
-}
-
-unsigned char BootDeviceCheck_Get(void) {
-    return g_bootDeviceCheck;
-}
-
-unsigned char CardRw_IsOn(void) {
-    if (g_cardRwAvailable == 0) {
-        return 0;
-    }
-    return g_cardRwOff != 1;
-}
-
-void CameraOff_Set(int value) {
-    if (g_cameraAvailable != 0) {
-        g_cameraOff = value;
-    }
-}
-
-/* Set when the boot camera check times out; nothing reads it. */
-void CameraCheckFailed_Set(unsigned char value) {
-    g_cameraCheckFailed = value;
-}
-
-void CameraAvailable_Set(unsigned char enable) {
-    g_cameraAvailable = enable;
-    if (enable == 0) {
-        g_cameraOff = 1;
-    }
-}
-
-unsigned char CameraOff_Get(void) {
-    return g_cameraOff;
-}
-
-unsigned char CameraAvailable_Get(void) {
-    return g_cameraAvailable;
-}
-
-void CardRwOff_Set(int value) {
-    g_cardRwOff = g_cardRwAvailable != 0 ? value : 1;
-}
-
-/* Set when the boot card reader check fails; nothing reads it. */
-void CardRwCheckFailed_Set(unsigned char value) {
-    g_cardRwCheckFailed = value;
-}
-
-void CardRwAvailable_Set(unsigned char enable) {
-    g_cardRwAvailable = enable;
-    if (enable == 0) {
-        g_cardRwOff = 1;
-    }
-}
-
-unsigned char CardRwOff_Get(void) {
-    return g_cardRwOff;
-}
-
-unsigned char CardRwAvailable_Get(void) {
-    return g_cardRwAvailable;
-}
-
-void *BootStateStruct_Get(void) {
-    return &g_bootState;
-}
-
-unsigned char ServiceMenuOpen_Get(void) {
-    return g_serviceMenuOpen;
-}
-
-void ServiceMenuOpen_Set(unsigned char value) {
-    g_serviceMenuOpen = value;
-}
-
 }
 
 #include "game/DebugCardNames.h"
@@ -212,6 +130,50 @@ struct BootTextBuffer {
 };
 extern "C" BootTextBuffer *g_bootTextBuffer;
 
+/* Keep this block here: a declaration behind BootDispatcher makes the
+ * compiler emit the queued destructors of BootNotice and Stopwatch now, which
+ * is where their exception tables are (docs/thread_tips.md). */
+extern "C" {
+#include "game/OSAlloc_Game.h"
+}
+
+extern "C" void CameraAvailable_Set(unsigned char enable);
+
+/* ASSUMED: a memory report nothing calls (the linker drops it); only its
+ * three format strings are left in the target. */
+static void DebugLog_MemoryReport(int allKb, int maxKb, int blocks)
+{
+    DebugPrintf("all alloc memory %d[kb]", allKb);
+    DebugPrintf("max alloc memory %d[kb]", maxKb);
+    DebugPrintf("memory block     %d", blocks);
+}
+
+extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg)
+{
+    DebugPrintf("lv %d id %d msg:%s\n", lv, id, msg);
+}
+
+extern "C" int isEnglishVersion(void)
+{
+    return 0;
+}
+
+extern "C" int HeapStats_DumpForTag(const char *tag, int previous)
+{
+    long total;
+    long used;
+    long count;
+
+    DebugPrintf("------------------------------------\n");
+    MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);
+    total /= 1024;
+    used /= 1024;
+    DebugPrintf("all   %d[kb] %f[Mb] %s\n", total, tag, (float)total / 1024.0f);
+    DebugPrintf("max   %d[kb]\n", used);
+    DebugPrintf("block %d\n", count);
+    return 0;
+}
+
 static inline unsigned char BootState_IsDue(void)
 {
     BootTimer *timer = g_bootTimer;
@@ -221,6 +183,22 @@ static inline unsigned char BootState_IsDue(void)
     return 0;
 }
 
+/* ASSUMED: the initial value of the static below. The target sets the word
+ * to 0 behind an init guard, and the word stands before the guard, which is
+ * the layout of a scalar with a non-constant initialiser (an object with a
+ * constructor puts the guard first). Nothing reads the word. */
+extern "C" void BootStateStruct_RefreshIfDue(void)
+{
+    static int count = 0;
+    if (BootState_IsDue() == 1) {
+        BootTimer *timer;
+        AcLib_Update();
+        g_bootState = *AmSys_GetInfo();
+        timer = g_bootTimer;
+        timer->lastTick = OSGetTick();
+    }
+}
+
 static inline void RefreshBootState() {
     AcLib_Update();
     BootState *src=AmSys_GetInfo();
@@ -228,175 +206,9 @@ static inline void RefreshBootState() {
     g_bootState=*src;
     timer->lastTick=OSGetTick();
 }
+
 static inline void SetBootColor(BootColor color) {
     HSD_VIData.color=color;
-}
-
-static inline void UpdatePerFrameState()
-{
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
-    if (card) {
-        unsigned char active;
-        if (!g_cardRwAvailable) active=0;
-        else if (g_cardRwOff==1) active=0;
-        else active=1;
-        if (active==1) card->Tick();
-    }
-    RefreshBootState();
-    InputManager *input=GetInputManager();
-    if (input) input->TickAndDispatch();
-    struct StrPcb *pcb=StrPcb_GetInstance();
-    if (pcb) pcb->OutputTick();
-    ClSound_Update();
-    FrameUpdate();
-    CreditMgr_PollInsertAndPlay(0);
-}
-
-static inline void PostDrawOverlay()
-{
-    if (g_bootStatsOverlay==1) {
-        OverlayText(1,12,28,"MAIN  BD ID %s",&g_bootState.serial);
-        OverlayText(1,12,29,"MEDIA BD ID %s",&g_bootState.mbSerial);
-    }
-    GXDrawDone();
-    ZProbe_SampleAll();
-    SetBootColor(g_frameClearColor);
-    HSD_VICopyXFBAsync(0);
-    HSD_VIDrawDoneXFBAll();
-    VIWaitForRetrace();
-    GXInvalidateTexAll();
-}
-
-static inline void Shutdown()
-{
-    GXDrawDone();
-    PcbComm_Shutdown();
-    FreeMediaBuffers();
-    delete g_cardTaskManager;
-    g_cardTaskManager=0;
-    Sci2Card_Shutdown();
-    ClSound_Shutdown();
-    InputMgr_Shutdown();
-    StrPcb_Shutdown();
-    if (g_bootTextBuffer) delete g_bootTextBuffer;
-    g_bootTextBuffer=0;
-    delete[] g_bootTextChars;
-    g_bootTextChars=0;
-    PlayStats_ShutdownStub();
-    Backup_Shutdown();
-    delete teSingleton<clGame>::ms_instance;
-    teSingleton<clGame>::ms_instance=0;
-    AcLib_Shutdown();
-    char *tail=(char *)OSGetArenaHi()-256;
-    memset(tail,0,256);
-    *(int *)tail=1;
-    AmBoot_Reboot(0,tail);
-}
-
-
-/* The service button: with the test switch held it runs the service menu and
- * reboots; alone it lets six frames pass and reports 1. Defined in front of
- * the frame functions, so what it shares with them are the inline bodies
- * above. */
-extern "C" unsigned char ServiceButton_Handler() {
-    if (g_currentSceneState==SYNC_SERVICE_MENU) return 0;
-    if (g_serviceMenuOpen==1) return 0;
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
-    if (card && !card->IsIdleOrExhausted()) return 0;
-    if (GetInputManager()->GetPlayer(0)->IsHeld(0x800)) {
-        if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)) {
-            AcLib_DisableCoinInput();
-            clTestMode *menu=new clTestMode(11);
-            SetSyncTarget(SYNC_SERVICE_MENU);
-            while (menu->pageId!=0x20) {
-                Timer_Decrement();
-                PCBComm_Process(1,1);
-                PostDrawOverlay();
-                UpdatePerFrameState();
-                menu->Update();
-                menu->Draw();
-            }
-            delete menu;
-            Shutdown();
-            return 0;
-        }
-    } else if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)) {
-        SetSyncTarget(SYNC_SERVICE_MENU);
-        for (int i=0;i<6;i++) {
-            Timer_Decrement();
-            PCBComm_Process(1,1);
-            PostDrawOverlay();
-            UpdatePerFrameState();
-        }
-        return 1;
-    }
-    return 0;
-}
-
-/* Sets frame hook `idx` (0 = begin, 1 = end) and returns the old one. */
-extern "C" clCallback *Frame_SetHook(int idx, clCallback *hook) {
-    clCallback *old = (&g_frameHooks.begin)[idx];
-    (&g_frameHooks.begin)[idx] = hook;
-    return old;
-}
-
-/* ASSUMED: a function the linker dropped. The file's pool has the profile
- * timer's constants (1000000.0f and the tick conversion double) in front of the
- * 0.0f of BackupBuffer_InitAsTexture, and the first surviving function with
- * a ScopedTimer (Frame_PostDraw_BackupBuffer) comes after it. A timed
- * function generated here explains that order; a dropped function leaves no
- * code and no exception table. Its name and body are not known. */
-extern "C" void BackupBuffer_Unused(void) {
-    ScopedTimer timer(21);
-}
-
-/* Its 0.0f is the pool entry 0x806D22A0, inside this file's pool. */
-extern "C" GXTexObj *BackupBuffer_InitAsTexture(void) {
-    GXInitTexObj(&g_backupBufferTexObj, g_backupBufferTexture, 0x280, 0x1E0, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, 0);
-    GXInitTexObjLOD(&g_backupBufferTexObj, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
-    return &g_backupBufferTexObj;
-}
-
-extern "C" void Frame_UpdatePerFrameState(void)
-{
-    UpdatePerFrameState();
-}
-
-extern "C" void Frame_PostDrawOverlay(void)
-{
-    PostDrawOverlay();
-}
-
-extern "C" void Frame_PostDraw_BackupBuffer(void)
-{
-    HSD_EndRender();
-    SpriteHandlePool_GC();
-    if (g_frameHooks.end) g_frameHooks.end->Exec();
-    if (g_backupBufferCopyEnabled==1) {
-        ScopedTimer timer(21);
-        if ((unsigned int)g_backupBufferTexture & 31) {
-            DebugPrintf(sBackupBufferAlignError);
-            return;
-        }
-        if (GXGetTexBufferSize(640,480,4,0,0)>0x96000) {
-            DebugPrintf(sBackupBufferSizeError);
-            return;
-        }
-        GXSetTexCopySrc(0,0,640,480);
-        GXSetTexCopyDst(640,480,GX_TF_RGB565,0);
-        GXCopyTex(g_backupBufferTexture,0);
-    }
-}
-
-extern "C" void Frame_Begin(void)
-{
-    if (g_frameHooks.begin) g_frameHooks.begin->Exec();
-    HSD_StartRender(0);
-}
-
-extern "C" void Game_Shutdown(void)
-{
-    Shutdown();
 }
 
 extern "C" void BootDispatcher(unsigned char *serviceMode)
@@ -567,61 +379,250 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
 }
 
-/* Keep this block here: a declaration behind BootDispatcher makes the
- * compiler emit the queued destructors of BootNotice and Stopwatch now, which
- * is where their exception tables are (docs/thread_tips.md). */
-extern "C" {
-#include "game/OSAlloc_Game.h"
+static inline void Shutdown()
+{
+    GXDrawDone();
+    PcbComm_Shutdown();
+    FreeMediaBuffers();
+    delete g_cardTaskManager;
+    g_cardTaskManager=0;
+    Sci2Card_Shutdown();
+    ClSound_Shutdown();
+    InputMgr_Shutdown();
+    StrPcb_Shutdown();
+    if (g_bootTextBuffer) delete g_bootTextBuffer;
+    g_bootTextBuffer=0;
+    delete[] g_bootTextChars;
+    g_bootTextChars=0;
+    PlayStats_ShutdownStub();
+    Backup_Shutdown();
+    delete teSingleton<clGame>::ms_instance;
+    teSingleton<clGame>::ms_instance=0;
+    AcLib_Shutdown();
+    char *tail=(char *)OSGetArenaHi()-256;
+    memset(tail,0,256);
+    *(int *)tail=1;
+    AmBoot_Reboot(0,tail);
 }
 
-/* ASSUMED: the initial value of the static below. The target sets the word
- * to 0 behind an init guard, and the word stands before the guard, which is
- * the layout of a scalar with a non-constant initialiser (an object with a
- * constructor puts the guard first). Nothing reads the word. */
-
-extern "C" void BootStateStruct_RefreshIfDue(void)
+extern "C" void Game_Shutdown(void)
 {
-    static int count = 0;
-    if (BootState_IsDue() == 1) {
-        BootTimer *timer;
-        AcLib_Update();
-        g_bootState = *AmSys_GetInfo();
-        timer = g_bootTimer;
-        timer->lastTick = OSGetTick();
+    Shutdown();
+}
+
+extern "C" void Frame_Begin(void)
+{
+    if (g_frameHooks.begin) g_frameHooks.begin->Exec();
+    HSD_StartRender(0);
+}
+
+extern "C" void Frame_PostDraw_BackupBuffer(void)
+{
+    HSD_EndRender();
+    SpriteHandlePool_GC();
+    if (g_frameHooks.end) g_frameHooks.end->Exec();
+    if (g_backupBufferCopyEnabled==1) {
+        ScopedTimer timer(21);
+        if ((unsigned int)g_backupBufferTexture & 31) {
+            DebugPrintf(sBackupBufferAlignError);
+            return;
+        }
+        if (GXGetTexBufferSize(640,480,4,0,0)>0x96000) {
+            DebugPrintf(sBackupBufferSizeError);
+            return;
+        }
+        GXSetTexCopySrc(0,0,640,480);
+        GXSetTexCopyDst(640,480,GX_TF_RGB565,0);
+        GXCopyTex(g_backupBufferTexture,0);
     }
 }
 
-extern "C" int HeapStats_DumpForTag(const char *tag, int previous)
+static inline void PostDrawOverlay()
 {
-    long total;
-    long used;
-    long count;
+    if (g_bootStatsOverlay==1) {
+        OverlayText(1,12,28,"MAIN  BD ID %s",&g_bootState.serial);
+        OverlayText(1,12,29,"MEDIA BD ID %s",&g_bootState.mbSerial);
+    }
+    GXDrawDone();
+    ZProbe_SampleAll();
+    SetBootColor(g_frameClearColor);
+    HSD_VICopyXFBAsync(0);
+    HSD_VIDrawDoneXFBAll();
+    VIWaitForRetrace();
+    GXInvalidateTexAll();
+}
 
-    DebugPrintf("------------------------------------\n");
-    MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);
-    total /= 1024;
-    used /= 1024;
-    DebugPrintf("all   %d[kb] %f[Mb] %s\n", total, tag, (float)total / 1024.0f);
-    DebugPrintf("max   %d[kb]\n", used);
-    DebugPrintf("block %d\n", count);
+extern "C" void Frame_PostDrawOverlay(void)
+{
+    PostDrawOverlay();
+}
+
+static inline void UpdatePerFrameState()
+{
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
+    if (card) {
+        unsigned char active;
+        if (!g_cardRwAvailable) active=0;
+        else if (g_cardRwOff==1) active=0;
+        else active=1;
+        if (active==1) card->Tick();
+    }
+    RefreshBootState();
+    InputManager *input=GetInputManager();
+    if (input) input->TickAndDispatch();
+    struct StrPcb *pcb=StrPcb_GetInstance();
+    if (pcb) pcb->OutputTick();
+    ClSound_Update();
+    FrameUpdate();
+    CreditMgr_PollInsertAndPlay(0);
+}
+
+extern "C" void Frame_UpdatePerFrameState(void)
+{
+    UpdatePerFrameState();
+}
+
+/* Its 0.0f is the pool entry 0x806D22A0, inside this file's pool. */
+extern "C" GXTexObj *BackupBuffer_InitAsTexture(void) {
+    GXInitTexObj(&g_backupBufferTexObj, g_backupBufferTexture, 0x280, 0x1E0, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, 0);
+    GXInitTexObjLOD(&g_backupBufferTexObj, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
+    return &g_backupBufferTexObj;
+}
+
+/* ASSUMED: a function the linker dropped. The file's pool has the profile
+ * timer's constants (1000000.0f and the tick conversion double) in front of the
+ * 0.0f of BackupBuffer_InitAsTexture, and the first surviving function with
+ * a ScopedTimer (Frame_PostDraw_BackupBuffer) comes after it. A timed
+ * function generated here explains that order; a dropped function leaves no
+ * code and no exception table. Its name and body are not known. */
+extern "C" void BackupBuffer_Unused(void) {
+    ScopedTimer timer(21);
+}
+
+/* Sets frame hook `idx` (0 = begin, 1 = end) and returns the old one. */
+extern "C" clCallback *Frame_SetHook(int idx, clCallback *hook) {
+    clCallback *old = (&g_frameHooks.begin)[idx];
+    (&g_frameHooks.begin)[idx] = hook;
+    return old;
+}
+
+/* The service button: with the test switch held it runs the service menu and
+ * reboots; alone it lets six frames pass and reports 1. Defined in front of
+ * the frame functions, so what it shares with them are the inline bodies
+ * above. */
+extern "C" unsigned char ServiceButton_Handler() {
+    if (g_currentSceneState==SYNC_SERVICE_MENU) return 0;
+    if (g_serviceMenuOpen==1) return 0;
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
+    if (card && !card->IsIdleOrExhausted()) return 0;
+    if (GetInputManager()->GetPlayer(0)->IsHeld(0x800)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)) {
+            AcLib_DisableCoinInput();
+            clTestMode *menu=new clTestMode(11);
+            SetSyncTarget(SYNC_SERVICE_MENU);
+            while (menu->pageId!=0x20) {
+                Timer_Decrement();
+                PCBComm_Process(1,1);
+                PostDrawOverlay();
+                UpdatePerFrameState();
+                menu->Update();
+                menu->Draw();
+            }
+            delete menu;
+            Shutdown();
+            return 0;
+        }
+    } else if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)) {
+        SetSyncTarget(SYNC_SERVICE_MENU);
+        for (int i=0;i<6;i++) {
+            Timer_Decrement();
+            PCBComm_Process(1,1);
+            PostDrawOverlay();
+            UpdatePerFrameState();
+        }
+        return 1;
+    }
     return 0;
 }
 
-extern "C" int isEnglishVersion(void)
-{
-    return 0;
+extern "C" void ServiceMenuOpen_Set(unsigned char value) {
+    g_serviceMenuOpen = value;
 }
 
-extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg)
-{
-    DebugPrintf("lv %d id %d msg:%s\n", lv, id, msg);
+unsigned char ServiceMenuOpen_Get(void) {
+    return g_serviceMenuOpen;
 }
 
-/* ASSUMED: a memory report nothing calls (the linker drops it); only its
- * three format strings are left in the target. */
-static void DebugLog_MemoryReport(int allKb, int maxKb, int blocks)
-{
-    DebugPrintf("all alloc memory %d[kb]", allKb);
-    DebugPrintf("max alloc memory %d[kb]", maxKb);
-    DebugPrintf("memory block     %d", blocks);
+void *BootStateStruct_Get(void) {
+    return &g_bootState;
+}
+
+unsigned char CardRwAvailable_Get(void) {
+    return g_cardRwAvailable;
+}
+
+unsigned char CardRwOff_Get(void) {
+    return g_cardRwOff;
+}
+
+void CardRwAvailable_Set(unsigned char enable) {
+    g_cardRwAvailable = enable;
+    if (enable == 0) {
+        g_cardRwOff = 1;
+    }
+}
+
+/* Set when the boot card reader check fails; nothing reads it. */
+extern "C" void CardRwCheckFailed_Set(unsigned char value) {
+    g_cardRwCheckFailed = value;
+}
+
+void CardRwOff_Set(int value) {
+    g_cardRwOff = g_cardRwAvailable != 0 ? value : 1;
+}
+
+unsigned char CameraAvailable_Get(void) {
+    return g_cameraAvailable;
+}
+
+unsigned char CameraOff_Get(void) {
+    return g_cameraOff;
+}
+
+void CameraAvailable_Set(unsigned char enable) {
+    g_cameraAvailable = enable;
+    if (enable == 0) {
+        g_cameraOff = 1;
+    }
+}
+
+/* Set when the boot camera check times out; nothing reads it. */
+extern "C" void CameraCheckFailed_Set(unsigned char value) {
+    g_cameraCheckFailed = value;
+}
+
+void CameraOff_Set(int value) {
+    if (g_cameraAvailable != 0) {
+        g_cameraOff = value;
+    }
+}
+
+unsigned char CardRw_IsOn(void) {
+    if (g_cardRwAvailable == 0) {
+        return 0;
+    }
+    return g_cardRwOff != 1;
+}
+
+extern "C" unsigned char BootDeviceCheck_Get(void) {
+    return g_bootDeviceCheck;
+}
+
+/* The frame end (ServiceButton_Handler) copies this colour into
+ * HSD_VIData before HSD_VICopyXFBAsync: the clear colour of the next frame. */
+void Frame_SetClearColor(int r, int g, int b, int a) {
+    g_frameClearColor.r = r;
+    g_frameClearColor.g = g;
+    g_frameClearColor.b = b;
+    g_frameClearColor.a = a;
 }

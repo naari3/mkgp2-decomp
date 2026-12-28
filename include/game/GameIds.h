@@ -132,6 +132,44 @@ enum CommonResource {
     RES_COIN_DIGIT_0 = 0x14BA
 };
 
+/* The burst behind the "hit" messages and face cut-ins (tpl2_cutin_pop*.tpl;
+ * HitMessageOverlay.cpp, FaceEffect.cpp). */
+enum CutinPopSprite {
+    RES_CUTIN_POP_BURST = 0xC6C,       /* the yellow star burst */
+    RES_CUTIN_POP_BURST_ALPHA = 0xC6D, /* its alpha (preloaded with it) */
+    RES_CUTIN_POP_GLOW = 0xC6E         /* a glowing frame, drawn additively */
+};
+
+/* The item counter of the challenge rounds (tpl2_JP_DK_CHALLENGE.tpl;
+ * clCGameDK.cpp, clCGameYI.cpp): a plate, the item, "x", the count, "/",
+ * the target. */
+enum ChallengeCounterSprite {
+    RES_CH_COUNTER_PLATE = 0x14B9,   /* the blue plate behind it */
+    RES_CH_COUNTER_SLASH = 0x14C4,   /* "/" */
+    RES_CH_COUNTER_TIMES = 0x14C5,   /* the multiplication sign */
+    RES_CH_COUNTER_NOKONOKO = 0x14C7 /* a Koopa Troopa */
+};
+
+/* The yes / no buttons of the menus (sprite_sel_3_1.tpl; clMnYesNo.h,
+ * clMnYesNoWindow.cpp) and the card prompt (sprite_sel_3_2.tpl). */
+enum YesNoSprite {
+    RES_SEL3_YES = 0x729,         /* "Yes" */
+    RES_SEL3_NO = 0x72A,          /* "No" */
+    RES_SEL3_GLOW = 0x730,        /* the glow behind the chosen button */
+    RES_SEL3_CARD_INSERT = 0x735  /* a hand putting a card in */
+};
+
+/* The "!" warning sign (tpl2_Nam_target.tpl; clMrrCaution.h, clMrrDisp2.cpp). */
+enum NamTargetSprite {
+    RES_NAM_TARGET_ALERT = 0x1CD4
+};
+
+/* The golden laurel wreath of the race result's rank display
+ * (tpl2_sp_res_no_1_2.tpl; CSPartsResultRank.cpp). */
+enum ResultRankSprite {
+    RES_RESULT_LAUREL = 0x1E91
+};
+
 /* Sprites of sprite_sel_kihon.tpl, the menu prompt atlas shared by the
  * select screens: the steering wheel and pedal animations, the time-limit
  * counter, the button captions and the arrows. Names describe what the
@@ -388,6 +426,11 @@ enum AttractSprite {
     RES_AWARD_PRIZE_WREATH = 0x14E2,
     RES_AWARD_PRIZE_ITEM_BAR = 0x14E3, /* "賞品アイテム" */
     RES_AWARD_WREATH_SMALL = 0x14E4,
+    RES_AWARD_BANNER = 0x14E5, /* the blue chequered banner */
+    RES_AWARD_BANNER_ALPHA = 0x14F5, /* tpl2_JP_res_award01_a.tpl */
+    /* tpl2_res_msg_toCH.tpl: the challenge invitation after a cup. */
+    RES_INVITE_LETTER = 0x1CDA, /* the sealed letter */
+    RES_INVITE_LETTER_ALPHA = 0x1CDD,
     /* The ending (sp_ed1.tpl, *_sp_ed_bngcredit.tpl). */
     RES_ED_PLAY = 0x8D7, /* "PLAY!" */
     RES_ED_PRODUCED_BY = 0x8D8, /* "produced by" */

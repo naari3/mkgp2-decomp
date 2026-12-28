@@ -20,8 +20,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-struct SpriteSlot;
-
 /* The kinoko no kona (ITEM_KINOKO_NO_KONA, it_q_03_kinoko_powder.dat):
  * mushroom powder. Held over the kart's item-set effect, then tossed
  * (launch 1; launch 2 drops it) and falling while it spins, steering by
@@ -30,69 +28,62 @@ struct SpriteSlot;
  * into its powder cloud (ITEM_KINOKO_NO_KONA_HIT) where it is, and it
  * fades; a kart that holds it off sends it back; pushed, it circles the
  * pusher; off the course it falls and fades. */
-static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
+struct SpriteSlot;
+
+static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w);
+static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w);
+static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w);
+static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w);
+void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
+
+void Item_Tick_KinokoNoKona(ItemObject *self) {
+    int i;
+    ItemWorkCommon *w = &self->common;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x57); /* it_q_03_kinoko_powder.dat */
+        Item_StartSpriteAnim(self, 8);
+        Item_StartActiveWithPriority(self, 2);
+    case ITEM_STATE_ACTIVE:
+        Item_KinokoNoKona_HeldThrown(self, w);
         break;
-    }
-    Item_EaseScale(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
-}
-
-static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
-        Item_Finish(self);
-    }
-}
-
-static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w) {
-    ItemObject *p;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        p = ItemObject_SpawnWithAlias(ITEM_KINOKO_NO_KONA_HIT, 0xFF);
-        if (p != 0) {
-            *(unsigned char *)&p->common.aliased =
-                w->aliased; /* stored as a plain byte: the target reloads after it */
-            p->common.aliasKind = w->aliasKind;
-            Vec3_Copy(&p->position, &self->position);
-            Vec3_Copy(&p->velocity, &self->velocity);
-            p->common.owner = w->owner;
-            p->common.driver = w->driver;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_KinokoNoKona_SpawnAndFade(self, w);
+            break;
+        case ITEM_REACT_TETHER:
+            Item_KinokoNoKona_TetherToKart(self, w);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_KinokoNoKona_SpawnAndFade(self, w);
+            break;
+        case ITEM_REACT_PUSHED:
+            Item_KinokoNoKona_OrbitBack(self, w);
+            break;
+        case ITEM_REACT_WALL:
+            Item_KinokoNoKona_SpawnAndFade(self, w);
+            break;
+        case ITEM_REACT_LANDED:
+            Item_KinokoNoKona_SpawnAndFade(self, w);
+            break;
+        case ITEM_REACT_FELL:
+            Item_KinokoNoKona_Fall(self, w);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Item_KinokoNoKona_SpawnAndFade(self, w);
+            break;
         }
-        self->step++;
-    case ITEM_STEP_RUN:
         break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
     }
-    Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-    Item_FadeOut(self, 0.1f);
-}
-
-static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        w->timers[0] = 10;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    self->velocity.y += -0.1f;
-    self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
-    Item_EaseScale(self, 2.0f);
-    if (w->timers[0] == 0) {
-        Item_FadeOut(self, 0.05f);
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer(&w->timers[i]);
     }
 }
 
@@ -215,53 +206,68 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-void Item_Tick_KinokoNoKona(ItemObject *self) {
-    int i;
-    ItemWorkCommon *w = &self->common;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x57); /* it_q_03_kinoko_powder.dat */
-        Item_StartSpriteAnim(self, 8);
-        Item_StartActiveWithPriority(self, 2);
-    case ITEM_STATE_ACTIVE:
-        Item_KinokoNoKona_HeldThrown(self, w);
+static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        w->timers[0] = 10;
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_KinokoNoKona_SpawnAndFade(self, w);
-            break;
-        case ITEM_REACT_TETHER:
-            Item_KinokoNoKona_TetherToKart(self, w);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_KinokoNoKona_SpawnAndFade(self, w);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_KinokoNoKona_OrbitBack(self, w);
-            break;
-        case ITEM_REACT_WALL:
-            Item_KinokoNoKona_SpawnAndFade(self, w);
-            break;
-        case ITEM_REACT_LANDED:
-            Item_KinokoNoKona_SpawnAndFade(self, w);
-            break;
-        case ITEM_REACT_FELL:
-            Item_KinokoNoKona_Fall(self, w);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_KinokoNoKona_SpawnAndFade(self, w);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    for (i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&w->timers[i]);
+    self->velocity.y += -0.1f;
+    self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
+    Item_EaseScale(self, 2.0f);
+    if (w->timers[0] == 0) {
+        Item_FadeOut(self, 0.05f);
+    }
+}
+
+static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w) {
+    ItemObject *p;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        p = ItemObject_SpawnWithAlias(ITEM_KINOKO_NO_KONA_HIT, 0xFF);
+        if (p != 0) {
+            *(unsigned char *)&p->common.aliased =
+                w->aliased; /* stored as a plain byte: the target reloads after it */
+            p->common.aliasKind = w->aliasKind;
+            Vec3_Copy(&p->position, &self->position);
+            Vec3_Copy(&p->velocity, &self->velocity);
+            p->common.owner = w->owner;
+            p->common.driver = w->driver;
+        }
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Vec3_Scale(0.5f, &self->velocity, &self->velocity);
+    Item_FadeOut(self, 0.1f);
+}
+
+static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
+        Item_Finish(self);
+    }
+}
+
+static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
     }
 }

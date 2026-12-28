@@ -3,12 +3,24 @@
 #include "game/types/operator_new.h"
 #include "game/types/InputManager.h"
 
-/* The manager holds one player input; any other index has none. */
-clInputInterface *InputManager::GetPlayer(unsigned int playerIdx) {
-    if (playerIdx >= 1) {
-        return 0;
+/* Native C++ ownership for the input manager and its virtual input object. */
+extern "C" {
+InputManager *g_inputManager;
+}
+
+void InputMgr_Init() {
+    if (!g_inputManager) {
+        g_inputManager = new InputManager;
     }
-    return (&input)[playerIdx];
+}
+
+void InputMgr_Shutdown() {
+    delete g_inputManager;
+    g_inputManager = 0;
+}
+
+InputManager *GetInputManager() {
+    return g_inputManager;
 }
 
 void InputManager::TickAndDispatch() {
@@ -16,19 +28,10 @@ void InputManager::TickAndDispatch() {
     input->Read();
 }
 
-/* Native C++ ownership for the input manager and its virtual input object. */
-extern "C" {
-InputManager *g_inputManager;
-InputManager *GetInputManager() {
-    return g_inputManager;
-}
-void InputMgr_Shutdown() {
-    delete g_inputManager;
-    g_inputManager = 0;
-}
-void InputMgr_Init() {
-    if (!g_inputManager) {
-        g_inputManager = new InputManager;
+/* The manager holds one player input; any other index has none. */
+clInputInterface *InputManager::GetPlayer(unsigned int playerIdx) {
+    if (playerIdx >= 1) {
+        return 0;
     }
-}
+    return (&input)[playerIdx];
 }

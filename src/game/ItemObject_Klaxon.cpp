@@ -2,6 +2,7 @@
  * hand. It fades in and out with the hold state, hits drivers in range and
  * spawns a blast trail when triggered, and scales its two bell joints along
  * keyframe curves while the second animation plays. */
+#include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemSpriteInline.h"
@@ -85,8 +86,7 @@ void ItemObject_Tick_Klaxon(ItemObject *self) {
         }
         break;
     case 1:
-        self->sprite.alpha -= 0.02f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.02f)) {
             Item_Dispose(self);
             return;
         }

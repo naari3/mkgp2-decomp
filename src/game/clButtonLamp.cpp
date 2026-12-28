@@ -16,6 +16,29 @@ extern "C" {
 static const unsigned char s_lamp0StatusBit = 0x04;
 static const unsigned char s_lamp1StatusBit = 0x08;
 
+extern "C" { clButtonLamp *g_buttonLamp; }
+
+inline clButtonLamp::~clButtonLamp() {
+    if (StrPcb_GetInstance() != 0) {
+        StrPcb_GetInstance()->ClearStatusBits(s_lamp0StatusBit | s_lamp1StatusBit);
+    }
+    DebugPrintf("clButtonLamp _dt\n");
+}
+
+clButtonLamp *clButtonLamp::GetInstance(void) {
+    if (g_buttonLamp == 0) {
+        g_buttonLamp = new clButtonLamp;
+    }
+    return g_buttonLamp;
+}
+
+void clButtonLamp::Destroy(void) {
+    if (g_buttonLamp != 0) {
+        delete g_buttonLamp;
+        g_buttonLamp = 0;
+    }
+}
+
 void clButtonLamp::Update() {
     unsigned char on, off;
     int frame;
@@ -90,27 +113,4 @@ void clButtonLamp::Update() {
             this->frame = 0;
         }
     }
-}
-
-extern "C" { clButtonLamp *g_buttonLamp; }
-
-inline clButtonLamp::~clButtonLamp() {
-    if (StrPcb_GetInstance() != 0) {
-        StrPcb_GetInstance()->ClearStatusBits(s_lamp0StatusBit | s_lamp1StatusBit);
-    }
-    DebugPrintf("clButtonLamp _dt\n");
-}
-
-void clButtonLamp::Destroy(void) {
-    if (g_buttonLamp != 0) {
-        delete g_buttonLamp;
-        g_buttonLamp = 0;
-    }
-}
-
-clButtonLamp *clButtonLamp::GetInstance(void) {
-    if (g_buttonLamp == 0) {
-        g_buttonLamp = new clButtonLamp;
-    }
-    return g_buttonLamp;
 }

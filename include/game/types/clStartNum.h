@@ -57,7 +57,7 @@ struct clStartNum : clCTaskInterface {
             rc.resId = kind + RES_START_NUMBER_0;
             sprites[0] = rc.CreateHandle(layer);
             sprites[1] = rc.CreateHandle(layer);
-            rc.mode = 3;
+            rc.mode = RESCTRL_TEV_TINT;
             sprites[2] = rc.CreateHandle(layer);
             SpriteHandle_SetActiveFlag(sprites[2], 0);
         }

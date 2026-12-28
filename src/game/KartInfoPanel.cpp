@@ -112,8 +112,7 @@ void KartInfoPanel::SetItem(int item, unsigned char loadText) {
 }
 
 static inline void SetChildPos(Sprite *child, float x, float y) {
-    child->x = x;
-    child->y = y;
+    child->SetPos(x, y);
 }
 
 void KartInfoPanel::SetPos(float x, float y) {

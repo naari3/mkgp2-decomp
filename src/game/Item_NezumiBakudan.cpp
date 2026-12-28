@@ -33,19 +33,107 @@
 #include "game/ItemSpriteInline.h"
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
+#ifdef __MWERKS__
+#endif
 
-static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
+extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
+
+static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub);
+
+void Item_Tick_NezumiBakudan(ItemObject *self) {
+    OrbitItemWork *sub = (OrbitItemWork *)self->work;
+    ItemObject *o;
+    DrawEffect *fx;
+    Vec wp;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        sub->active = 1;
+        self->sprite.InitNonLoop(0x8F); /* it_w_03_nezumi.dat */
+        self->sprite.flags = 4;
+        Item_StartActiveWithPriority(self, 3);
+        self->subStep = 0;
+    case ITEM_STATE_ACTIVE:
+        switch (self->step) {
+        case ITEM_STEP_SETUP:
+            switch (self->subStep) {
+            case ITEM_STEP_SETUP:
+                self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+                Item_BeginFadeIn(self);
+                self->subStep++;
+            case ITEM_STEP_RUN:
+                Item_BuildLocalTransformFromHandJoint(0.5f, 2.0943947f, 1.0f, self, 1);
+                Item_HideInFirstPerson(self, sub->driver);
+                switch (sub->launch) {
+                case 1:
+                    Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
+                    break;
+                case 2:
+                    Item_Discard(self, &sub->launch);
+                    break;
+                }
+                break;
+            }
+            break;
+        case ITEM_STEP_RUN:
+            Item_NezumiBakudan_CircleOnGround(self, sub);
+            break;
+        }
         break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
+            if (o) {
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
+            }
+            Item_Finish(self);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
+            if (o) {
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
+            }
+            Item_Finish(self);
+            break;
+        case ITEM_REACT_PUSHED:
+            Item_NezumiBakudan_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
+            if (o) {
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
+            }
+            Item_Finish(self);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        if (sub->fx) {
+            sub->fx->finished = 1;
+        }
+        sub->fx = 0;
+        Item_Dispose(self);
+        return;
     }
-    Item_EaseScale(self, 3.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
+    if (sub->fx) {
+        JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
+        Effect_TipSparkPair_FollowItem(sub->fx, wp, self->scale, self->sprite.alpha);
+        fx = DrawEffect_SpawnDirect(Effect_TipSparkBurst_Update);
+        Vec3_Copy(&fx->pos, &wp);
+        Effect_TipSparkBurst_Update(fx);
     }
+    ItemObject_TickTimers(sub->timers);
 }
 
 static inline void PullToRadius(Vec *p, Vec *c, float d, float r) {
@@ -153,103 +241,17 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         Item_Dispose(self);
     }
 }
-#ifdef __MWERKS__
-#endif
 
-extern void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
-
-void Item_Tick_NezumiBakudan(ItemObject *self) {
-    OrbitItemWork *sub = (OrbitItemWork *)self->work;
-    ItemObject *o;
-    DrawEffect *fx;
-    Vec wp;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        sub->active = 1;
-        self->sprite.InitNonLoop(0x8F); /* it_w_03_nezumi.dat */
-        self->sprite.flags = 4;
-        Item_StartActiveWithPriority(self, 3);
-        self->subStep = 0;
-    case ITEM_STATE_ACTIVE:
-        switch (self->step) {
-        case ITEM_STEP_SETUP:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-                Item_BeginFadeIn(self);
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(0.5f, 2.0943947f, 1.0f, self, 1);
-                Item_HideInFirstPerson(self, sub->driver);
-                switch (sub->launch) {
-                case 1:
-                    Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
-                    break;
-                case 2:
-                    Item_Discard(self, &sub->launch);
-                    break;
-                }
-                break;
-            }
-            break;
-        case ITEM_STEP_RUN:
-            Item_NezumiBakudan_CircleOnGround(self, sub);
-            break;
-        }
+static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
-            Item_Finish(self);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
-            Item_Finish(self);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_NezumiBakudan_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
-            Item_Finish(self);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        if (sub->fx) {
-            sub->fx->finished = 1;
-        }
-        sub->fx = 0;
-        Item_Dispose(self);
-        return;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    self->sprite.TickAnim();
-    if (sub->fx) {
-        JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
-        Effect_TipSparkPair_FollowItem(sub->fx, wp, self->scale, self->sprite.alpha);
-        fx = DrawEffect_SpawnDirect(Effect_TipSparkBurst_Update);
-        Vec3_Copy(&fx->pos, &wp);
-        Effect_TipSparkBurst_Update(fx);
+    Item_EaseScale(self, 3.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
     }
-    ItemObject_TickTimers(sub->timers);
 }

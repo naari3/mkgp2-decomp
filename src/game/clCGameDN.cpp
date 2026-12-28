@@ -6,7 +6,7 @@
  * objects; then Update, Draw, the per-frame physics, the gameplay states
  * and the landing prediction.
  */
-#include "game/types/TornadoEffect.h"
+#include "game/types/KartVisual.h"
 #include "game/LUT_Trig.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/KartModelFiles.h"
@@ -460,7 +460,7 @@ void JumpGauge::Update(clCarObject *car) {
         }
         if (++count >= div) {
             count = 0;
-            float h = car->GetTornado()->GetSpinAngle();
+            float h = car->GetVisual()->GetSpinAngle();
             memcpy(mtx, car->GetTransformMatrix(), 0x40);
             car->physicsOn = 1;
             car->FrameUpdate(0);
@@ -483,7 +483,7 @@ void JumpGauge::Update(clCarObject *car) {
             delta[12] = step * (x - pos.x);
             delta[13] = step * (y - pos.y);
             delta[14] = step * (z - pos.z);
-            spin = step * (car->GetTornado()->GetSpinAngle() - h);
+            spin = step * (car->GetVisual()->GetSpinAngle() - h);
             {
                 float lift = this->lift;
                 KartDriver *r = car->GetDriver();

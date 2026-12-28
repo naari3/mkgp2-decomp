@@ -326,7 +326,7 @@ inline void ShotVec::Zero() {
 /* The coin game classes (RTTI names "clCGameKP", "clCGame", "clJobRunner",
  * "clCGameKPCoin", "clCGameCoinBase"). */
 #include "game/types/clJobRunner.h"
-struct InputCmd; struct TornadoEffect;
+struct InputCmd; struct KartVisual;
 struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
 struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
 struct KartAudioChannel;
@@ -669,7 +669,7 @@ static inline clMenuInput *input_state() {
 struct PlayerDriver : KartDriver {
     PlayerDriver(int chara, void *start) : KartDriver(GetDisplayBufferIndex(), chara, start, 0, 0, 0) {}
 };
-#include "game/types/TornadoEffect.h"
+#include "game/types/KartVisual.h"
 #include "game/types/KartAudioChannel.h"
 #include "game/types/RaceSound.h"
 class clScreenEffect;
@@ -726,7 +726,7 @@ inline CoinShell::~CoinShell() {
 void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
     this->cmd = 0;
     this->driver = 0;
-    this->tornado = 0;
+    this->visual = 0;
     this->audio = 0;
     PSMTXIdentity(this->kartMtx);
     this->rival = 0;
@@ -864,9 +864,9 @@ clCGameKP::clCGameKP() {
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, kartMtx);
     driver->effectsEnabled = 1;
-    tornado = new TornadoEffect(1, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
-    tornado->ResetTireStrength(0.0f, 1.0f);
-    tornado->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
+    visual = new KartVisual(1, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
+    visual->ResetTireStrength(0.0f, 1.0f);
+    visual->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
     audio = new KartAudioChannel(g_characterId, 1, 1, 0, 0);
     audio->StopEngineSE(1);
     rival = new KartPreview(g_characterId, kartMtx);
@@ -935,7 +935,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete goalCam;
     SetPlayerCarObject(0);
     delete driver;
-    delete tornado;
+    delete visual;
     delete audio;
     delete rival;
     delete cmd;
@@ -1397,7 +1397,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
 
             if (!busy && cmd->GetDetectedFlag()) {
                 jumpT = 0.0f;
-                tornado->SuppressTireEffect();
+                visual->SuppressTireEffect();
                 audio->PlaySE(0x56);
                 rival->AnimJump();
                 busy = 1;
@@ -1420,7 +1420,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     }
                     if (lane != laneTarget) {
                         shellSet->UpdateAim(s_laneTargets + laneTarget * 3);
-                        tornado->SuppressTireEffect();
+                        visual->SuppressTireEffect();
                         audio->PlaySE(0x56);
                         rival->AnimJump();
                     }
@@ -1434,7 +1434,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 pos.y += 10.0f * LUT_Sin12Bit(6.0f * jumpT);
             }
             if (30.0f == jumpT) {
-                tornado->ResumeTireEffect(0.5f);
+                visual->ResumeTireEffect(0.5f);
                 audio->PlaySE(0x57);
             } else if (jumpT > 35.0f) {
                 jumpT = -1.0f;
@@ -1449,7 +1449,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 yaw = s_laneYaw[laneTarget];
             }
             if (15.0f == laneT) {
-                tornado->ResumeTireEffect(0.2f);
+                visual->ResumeTireEffect(0.2f);
                 audio->PlaySE(0x57);
             } else if (laneT > 20.0f) {
                 lane = laneTarget;
@@ -1483,7 +1483,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 ss->EndFlight();
             }
             driver->itemBus->ApplyItemEventSet(0x5F, 1);
-            tornado->SetSecondaryItemVisual(0x5F, 1);
+            visual->SetSecondaryItemVisual(0x5F, 1);
             audio->PlayVoice(0xC);
             rival->AnimFireballHit();
             this->hitT = 0.0f;
@@ -1494,12 +1494,12 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             this->hitT = hitT;
             if (hitT > 60.0f) {
                 driver->itemBus->ApplyItemEventClear(0x5F);
-                tornado->ClearItemVisual(0x5F);
+                visual->ClearItemVisual(0x5F);
                 this->hitT = -1.0f;
             }
         }
         driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
-        tornado->Tick(GetDisplayBufferIndex());
+        visual->Tick(GetDisplayBufferIndex());
         audio->Update();
         rival->Update(-steer);
         driver->itemBus->TickStruckFrames();
@@ -1529,7 +1529,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         PSMTXTrans(tmp, pos.x, pos.y, pos.z);
         PSMTXConcat(tmp, me->kartMtx, me->kartMtx);
         driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
-        tornado->Tick(GetDisplayBufferIndex());
+        visual->Tick(GetDisplayBufferIndex());
         rival->Update(0.0f);
         ChallengeGoalCamera_Update(goalCam, scene, kartMtx);
     }
@@ -1690,9 +1690,9 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
     if (this->scene->Ready() == 1) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         Scene_DrawTransparentAndFog(&this->scene);
-        this->tornado->DispatchEffectRenderByState();
+        this->visual->DispatchEffectRenderByState();
         this->rival->Draw();
-        this->tornado->EndRenderOverride();
+        this->visual->EndRenderOverride();
         this->lakitu->RenderJObjIfWithinRange();
         this->env->RenderObjects_Timed();
         this->debris->Draw();

@@ -28,8 +28,6 @@
 #include "game/RaceClock.h"
 #include "game/ItemTicks.h"
 
-extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-
 /* The nazo no tamago (ITEM_NAZO_NO_TAMAGO, it_p_03_mystery_egg.dat), the
  * mystery egg. Held until used, then thrown; it rolls and bounces off walls,
  * steering by Item_HomingScanAndSteer (Item_NazoNoTamago_HeldThrown). On a
@@ -38,60 +36,109 @@ extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
  * an explosion (ITEM_BOMB_EXPLOSION). A kart that holds it off sends it
  * back; pushed, it circles the pusher; a fall or the hit registry dropping
  * it make it fall and fade. */
-static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
+extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
+
+static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
+static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
+static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub);
+
+static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
+    ItemObject *e;
+
+    if (self->mode == ITEM_REACT_HIT_KART && sub->directHit != 0) {
+        ItemHit_Dispatch(self, 0, &self->position, sub->target);
+        switch (sub->u00.directHit) {
+        case 0:
+            self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
+            break;
+        case 1:
+            self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
+            e = ItemObject_SpawnWithAlias(ITEM_TERESA, 0xFF);
+            if (e != 0) {
+                e->variant = 1;
+                Vec3_Copy(&e->position, &self->position);
+                e->common.owner = sub->owner;
+                e->common.driver = sub->driver;
+                e->common.target = sub->target;
+            }
+            break;
+        case 2:
+            e = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
+            if (e != 0) {
+                *(unsigned char *)&e->common.aliased =
+                    sub->aliased; /* stored as a plain byte: the target reloads after it */
+                e->common.aliasKind = sub->aliasKind;
+                Vec3_Copy(&e->position, &self->position);
+                e->common.owner = sub->owner;
+                e->common.driver = sub->driver;
+            }
+            break;
+        }
+    } else {
+        self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
     }
-    Item_EaseScale(self, 3.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
+    Item_Finish(self);
 }
 
-static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
-                                    &sub->u14.tether)) {
-        Item_Finish(self);
-    }
-}
+void Item_Tick_NazoNoTamago(ItemObject *self) {
+    int i;
+    ItemWorkCommon *sub = &self->common;
 
-static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        sub->active = 1;
+        self->sprite.InitNonLoop(0x72); /* it_p_03_mystery_egg.dat */
+        self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 0);
+        self->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
+        self->hitPriority = 3;
+        self->hitState = ITEMHIT_OFF;
+        {
+            /* What the egg holds (u00.directHit, Item_ResolveHit): 0 only
+             * the hit, 1 a teresa, 2 an explosion. In versus mode the fixed
+             * sequence, in turn, else at random. */
+            unsigned char tbl[9] = { 0, 2, 1, 2, 0, 1, 2, 0, 1 };
+
+            if (g_gameMode == GAMEMODE_VS) {
+                sub->u00.directHit = tbl[g_tamagoPickCursor++ % 9];
+            } else {
+                sub->u00.directHit = Rand_RangeIntMax(15) % 3;
+            }
         }
-        self->step++;
-    case ITEM_STEP_RUN:
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+    case ITEM_STATE_ACTIVE:
+        Item_NazoNoTamago_HeldThrown(self, sub);
         break;
-    }
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-            return;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_ResolveHit(self, sub);
+            break;
+        case ITEM_REACT_TETHER:
+            Item_NazoNoTamago_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_ResolveHit(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            Item_NazoNoTamago_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_FELL:
+            Item_TickFall(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Item_TickFall(self, sub);
+            break;
         }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
     }
-    if (self->mode == ITEM_REACT_FELL) {
-        self->velocity.y += -0.1f;
+    Item_Move(self);
+    { self->sprite.SetTransform(self->position, self->rotation, self->scale); }
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer(&sub->timers[i]);
     }
-    if (self->mode == ITEM_REACT_FELL) {
-        self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
-    }
-    Item_EaseScale(self, 3.0f);
 }
 
 void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
@@ -223,101 +270,57 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
-    ItemObject *e;
-
-    if (self->mode == ITEM_REACT_HIT_KART && sub->directHit != 0) {
-        ItemHit_Dispatch(self, 0, &self->position, sub->target);
-        switch (sub->u00.directHit) {
-        case 0:
-            self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
-            break;
-        case 1:
-            self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
-            e = ItemObject_SpawnWithAlias(ITEM_TERESA, 0xFF);
-            if (e != 0) {
-                e->variant = 1;
-                Vec3_Copy(&e->position, &self->position);
-                e->common.owner = sub->owner;
-                e->common.driver = sub->driver;
-                e->common.target = sub->target;
-            }
-            break;
-        case 2:
-            e = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
-            if (e != 0) {
-                *(unsigned char *)&e->common.aliased =
-                    sub->aliased; /* stored as a plain byte: the target reloads after it */
-                e->common.aliasKind = sub->aliasKind;
-                Vec3_Copy(&e->position, &self->position);
-                e->common.owner = sub->owner;
-                e->common.driver = sub->driver;
-            }
-            break;
+static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
         }
-    } else {
-        self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
     }
-    Item_Finish(self);
+    if (sub->timers[0] == 0) {
+        if (Item_FadeStep(self, 0.05f)) {
+            Item_Finish(self);
+            return;
+        }
+    }
+    if (self->mode == ITEM_REACT_FELL) {
+        self->velocity.y += -0.1f;
+    }
+    if (self->mode == ITEM_REACT_FELL) {
+        self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
+    }
+    Item_EaseScale(self, 3.0f);
 }
 
-void Item_Tick_NazoNoTamago(ItemObject *self) {
-    int i;
-    ItemWorkCommon *sub = &self->common;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        sub->active = 1;
-        self->sprite.InitNonLoop(0x72); /* it_p_03_mystery_egg.dat */
-        self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 0);
-        self->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
-        self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        {
-            /* What the egg holds (u00.directHit, Item_ResolveHit): 0 only
-             * the hit, 1 a teresa, 2 an explosion. In versus mode the fixed
-             * sequence, in turn, else at random. */
-            unsigned char tbl[9] = { 0, 2, 1, 2, 0, 1, 2, 0, 1 };
-
-            if (g_gameMode == GAMEMODE_VS) {
-                sub->u00.directHit = tbl[g_tamagoPickCursor++ % 9];
-            } else {
-                sub->u00.directHit = Rand_RangeIntMax(15) % 3;
-            }
-        }
-        Item_SetState(self, ITEM_STATE_ACTIVE);
-    case ITEM_STATE_ACTIVE:
-        Item_NazoNoTamago_HeldThrown(self, sub);
+static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_ResolveHit(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            Item_NazoNoTamago_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_ResolveHit(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_NazoNoTamago_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_TickFall(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_TickFall(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
     }
-    Item_Move(self);
-    { self->sprite.SetTransform(self->position, self->rotation, self->scale); }
-    for (i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&sub->timers[i]);
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &sub->u14.tether)) {
+        Item_Finish(self);
+    }
+}
+
+static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 3.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
     }
 }

@@ -8,8 +8,8 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 class clIntCounter;
 struct clFloatCounter;
 
-/* The pulsing "ALL" banner above the face icons (resource 0xC6F),
- * KartDriver::fAllDisp (FAllDisp.cpp). */
+/* The pulsing drop-point mark (0xC6F, tpl2_drop_point) shown while the local
+ * player holds a pie, a dropped item or the Killer 2: KartDriver::fAllDisp. */
 class clFAllDisp {
 public:
     virtual ~clFAllDisp();

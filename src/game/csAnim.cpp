@@ -10,6 +10,7 @@
  * calls the ResCtrl member dtor out of line (weak copy __dt__7ResCtrlFv).
  */
 
+#include <dolphin/gx/GXEnum.h>
 #include "game/csAnim.h"
 #include "game/types/CSAnimKey.h"
 #include "game/SpriteHandle.h"
@@ -38,18 +39,18 @@ clCSAnim::clCSAnim(int resId, int res20, int mode, const void *keys_, int id_) :
     res.resId = resId;
     res.mode = res20;
     if (res20 <= -1 || res20 >= 5) {
-        res.mode = 0;
+        res.mode = RESCTRL_TEV_MODULATE;
     }
     switch (mode) {
-    case 1:
-        res.blendMode = 1;
-        res.blendSrc = 4;
-        res.blendDst = 1;
+    case 1: /* additive */
+        res.blendMode = GX_BM_BLEND;
+        res.blendSrc = GX_BL_SRCALPHA;
+        res.blendDst = GX_BL_ONE;
         break;
     default:
-        res.blendMode = 1;
-        res.blendSrc = 4;
-        res.blendDst = 5;
+        res.blendMode = GX_BM_BLEND;
+        res.blendSrc = GX_BL_SRCALPHA;
+        res.blendDst = GX_BL_INVSRCALPHA;
         break;
     }
 }

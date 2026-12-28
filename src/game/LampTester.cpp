@@ -7,11 +7,12 @@ extern "C" {
 #include "game/SpriteHandle.h"
 } /* extern "C" */
 
-void clAdjustment::Draw() { SpriteHandle_DrawAllLayersThunk2(); }
-
 extern "C" {
 #include "game/clAdjustment.h"
 }
+
+/* The selected lamp: Update indexes its resource table with it. */
+void clAdjustment::Select(int group) { arg = group; }
 
 void clAdjustment::Update() {
     ResCtrl rc;
@@ -24,5 +25,4 @@ void clAdjustment::Update() {
     rc.DrawOnce(0);
 }
 
-/* The selected lamp: Update indexes its resource table with it. */
-void clAdjustment::Select(int group) { arg = group; }
+void clAdjustment::Draw() { SpriteHandle_DrawAllLayersThunk2(); }

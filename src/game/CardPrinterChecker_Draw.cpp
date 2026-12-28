@@ -43,7 +43,7 @@ extern unsigned long strlen(const char *s);
 void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...);
 }
 
-extern "C" void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt, ...)
+extern "C" void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...)
 {
     va_list args;
     char buf[0x200];
@@ -62,18 +62,12 @@ extern "C" void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, cons
     TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 0);
 }
 
-extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)
+extern "C" void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3)
 {
-    int x;
-    const char *label;
-
-    if (code != PRINTERSTAT_OK) {
-        code--;
-        x = (24 - strlen(g_printerErrorLabels[code][isEnglishVersion()][0])) * 4 + 232;
-        label = g_printerErrorLabels[code][isEnglishVersion()][0];
-        TexMgr_DrawText_Format_Variant4(0, x, 200.0f, "%s", label);
-        TexMgr_DrawText_Format_Variant4(0, 308.0f, 296.0f, "%s", g_printerErrorLabels[code][isEnglishVersion()][1]);
-    }
+    TexMgr_DrawText_Format_Variant4(0, 156.0f, 76.0f, "RPS:");
+    TexMgr_DrawText_Format_Variant4(0, 284.0f, 76.0f, "%02x", s1);
+    TexMgr_DrawText_Format_Variant4(0, 368.0f, 76.0f, "%02x", s2);
+    TexMgr_DrawText_Format_Variant4(0, 452.0f, 76.0f, "%02x", s3);
 }
 
 extern "C" int Sci2Card_ClassifyStatusToCode(void)
@@ -95,15 +89,21 @@ extern "C" int Sci2Card_ClassifyStatusToCode(void)
     return card->IsPrinterError() == 1 ? (int)PRINTERSTAT_PRINTER : (int)PRINTERSTAT_SYSTEM;
 }
 
-extern "C" void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3)
+extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)
 {
-    TexMgr_DrawText_Format_Variant4(0, 156.0f, 76.0f, "RPS:");
-    TexMgr_DrawText_Format_Variant4(0, 284.0f, 76.0f, "%02x", s1);
-    TexMgr_DrawText_Format_Variant4(0, 368.0f, 76.0f, "%02x", s2);
-    TexMgr_DrawText_Format_Variant4(0, 452.0f, 76.0f, "%02x", s3);
+    int x;
+    const char *label;
+
+    if (code != PRINTERSTAT_OK) {
+        code--;
+        x = (24 - strlen(g_printerErrorLabels[code][isEnglishVersion()][0])) * 4 + 232;
+        label = g_printerErrorLabels[code][isEnglishVersion()][0];
+        TexMgr_DrawText_Format_Variant4(0, x, 200.0f, "%s", label);
+        TexMgr_DrawText_Format_Variant4(0, 308.0f, 296.0f, "%s", g_printerErrorLabels[code][isEnglishVersion()][1]);
+    }
 }
 
-extern "C" void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...)
+extern "C" void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt, ...)
 {
     va_list args;
     char buf[0x200];

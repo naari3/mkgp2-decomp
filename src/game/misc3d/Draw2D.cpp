@@ -39,9 +39,9 @@ extern "C" void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int 
     r.y = y;
     r.z = 1.0f;
     if (flags & 1) {
-        r.blendMode = 1;
-        r.blendSrc = 4;
-        r.blendDst = 1;
+        r.blendMode = 1; /* GX_BM_BLEND */
+        r.blendSrc = 4;  /* GX_BL_SRCALPHA */
+        r.blendDst = 1;  /* GX_BL_ONE: added */
     }
     if (flags & 2) {
         r.mode = RESCTRL_TEV_TINT;
@@ -62,9 +62,9 @@ extern "C" void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float
     r.scaleX = sx;
     r.scaleY = sy;
     if (flags & 1) {
-        r.blendMode = 1;
-        r.blendSrc = 4;
-        r.blendDst = 1;
+        r.blendMode = 1; /* GX_BM_BLEND */
+        r.blendSrc = 4;  /* GX_BL_SRCALPHA */
+        r.blendDst = 1;  /* GX_BL_ONE: added */
     }
     if (flags & 2) {
         r.mode = RESCTRL_TEV_TINT;
@@ -84,9 +84,9 @@ extern "C" void Draw2D_SpriteRotated(int layer, float x, float y, float rotation
     r.z = 1.0f;
     r.rotation = rotation;
     if (flags & 1) {
-        r.blendMode = 1;
-        r.blendSrc = 4;
-        r.blendDst = 1;
+        r.blendMode = 1; /* GX_BM_BLEND */
+        r.blendSrc = 4;  /* GX_BL_SRCALPHA */
+        r.blendDst = 1;  /* GX_BL_ONE: added */
     }
     if (flags & 2) {
         r.mode = RESCTRL_TEV_TINT;
@@ -102,9 +102,9 @@ void Draw2D_SpriteAlpha(int layer, float x, float y, float alpha, int id, unsign
     r.Show(x, y, 1.0f);
     r.SetColor(0xFFFFFF00 | (unsigned char)(255.0f * alpha));
     if (flags & 1) {
-        r.blendMode = 1;
-        r.blendSrc = 4;
-        r.blendDst = 1;
+        r.blendMode = 1; /* GX_BM_BLEND */
+        r.blendSrc = 4;  /* GX_BL_SRCALPHA */
+        r.blendDst = 1;  /* GX_BL_ONE: added */
     }
     if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     r.DrawOnce(layer);
@@ -119,9 +119,9 @@ void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, floa
     r.Show(x, y, 1.0f);
     r.SetColor(((unsigned char)(255.0f * red) << 24) | ((unsigned char)(255.0f * green) << 16) | ((unsigned char)(255.0f * blue) << 8) | (unsigned char)(255.0f * alpha));
     if (flags & 1) {
-        r.blendMode = 1;
-        r.blendSrc = 4;
-        r.blendDst = 1;
+        r.blendMode = 1; /* GX_BM_BLEND */
+        r.blendSrc = 4;  /* GX_BL_SRCALPHA */
+        r.blendDst = 1;  /* GX_BL_ONE: added */
     }
     if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     r.DrawOnce(layer);
@@ -137,9 +137,9 @@ void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, f
     r.SetScaleXY(sx, sy);
     r.SetColor(0xFFFFFF00 | (unsigned char)(255.0f * alpha));
     if (flags & 1) {
-        r.blendMode = 1;
-        r.blendSrc = 4;
-        r.blendDst = 1;
+        r.blendMode = 1; /* GX_BM_BLEND */
+        r.blendSrc = 4;  /* GX_BL_SRCALPHA */
+        r.blendDst = 1;  /* GX_BL_ONE: added */
     }
     if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     r.DrawOnce(layer);
@@ -155,9 +155,9 @@ void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, fl
     r.SetScaleXY(sx, sy);
     r.SetColor(((unsigned char)(255.0f * red) << 24) | ((unsigned char)(255.0f * green) << 16) | ((unsigned char)(255.0f * blue) << 8) | (unsigned char)(255.0f * alpha));
     if (flags & 1) {
-        r.blendMode = 1;
-        r.blendSrc = 4;
-        r.blendDst = 1;
+        r.blendMode = 1; /* GX_BM_BLEND */
+        r.blendSrc = 4;  /* GX_BL_SRCALPHA */
+        r.blendDst = 1;  /* GX_BL_ONE: added */
     }
     if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     r.DrawOnce(layer);
@@ -174,9 +174,9 @@ void Draw2D_SpriteScaledRotAlpha(int layer, float x, float y, float sx, float sy
     r.rotation = rotation;
     r.SetColor(0xFFFFFF00 | (unsigned char)(255.0f * alpha));
     if (flags & 1) {
-        r.blendMode = 1;
-        r.blendSrc = 4;
-        r.blendDst = 1;
+        r.blendMode = 1; /* GX_BM_BLEND */
+        r.blendSrc = 4;  /* GX_BL_SRCALPHA */
+        r.blendDst = 1;  /* GX_BL_ONE: added */
     }
     if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     r.DrawOnce(layer);
@@ -829,9 +829,6 @@ void DrawScreenFill(int layer, float red, float green, float blue, float alpha) 
 
 extern "C" {
 
-/* Digit `digit` of time t (seconds) on the clock, counted from the right:
- * 0 to 2 the thousandths, hundredths and tenths, 4 and 5 the seconds, 7 and
- * 8 the minutes; 3 and 6 give 11 and 10, the seconds and minutes marks. */
 int Time_GetClockDigit(unsigned int digit, float t) {
     switch (digit) {
     case 0:

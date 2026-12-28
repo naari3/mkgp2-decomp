@@ -7181,7 +7181,7 @@ before), then tools/fix_at_keys.py on the users and a full link:
 - 04:30Z: `Item_FaceVelocityOffTrack(item)` (game/ItemMotionInline.h), 32
   places; one header each for the file-local copies of `IsIdleInput`
   (game/ChallengeInput.h `Input_IsIdle`), `SetPos` on a Sprite
-  (game/SpritePosInline.h `Sprite_SetPos`), `PackColor` with int arguments
+  (`Sprite::SetPos`, `Sprite::SetScale`), `PackColor` with int arguments
   (game/ColorPack.h `Color_PackRGBA`), `ItemAlias_FindSource`
   (game/ItemAliasInline.h) and `DegToRad` (game/DegToRad.h);
   ItemEffectBus_HasFlag also took RaceVoice's HasFlag and KartAlertPanel's
@@ -14837,3 +14837,10 @@ To find more: `repeated_runs.py` on the unit, and look for a run that is the
 whole body of another function. `reverse_check.py UNIT` says whether the unit
 can be turned as it is; when only .rodata or symbols differ, look for
 constants that were moved to file scope to get their place.
+
+The other way round, `written_out.py` takes the small functions that already
+have a name (header inlines such as Item_Finish, Item_HitOff, Item_FadeStep,
+and the static ones of a file) and finds their bodies written out elsewhere;
+`--apply` puts the call in wherever main.dol stays the same. The first run over
+the item files replaced about 200 places. The ones it refuses mostly sit in a
+large function, past the size limit on inlining.

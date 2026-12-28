@@ -2,14 +2,14 @@
 #include "game/types/Matrix44.h"
 #include "game/GameIds.h"
 #include "game/PhysicsCollisionPrivate.h"
-/* The kart's visual controller (TornadoEffect): wheel and tire effects, the
+/* The kart's visual controller (KartVisual): wheel and tire effects, the
  * tornado model and its draw effect, .text 0x80056CB0..0x80058DE8.
  *
  * The file is built with -inline deferred: the whole file is read first and
  * the functions are generated from the last one to the first. They therefore
  * stand here in reverse address order, and the zero templates of the local
- * initializers (TornadoEffect::SpawnHitEffect, TornadoEffect::Tick,
- * TornadoEffect::InitDetails) come out in .rodata in source order, in front of
+ * initializers (KartVisual::SpawnHitEffect, KartVisual::Tick,
+ * KartVisual::InitDetails) come out in .rodata in source order, in front of
  * "tornado.dat". */
 #include "game/types/Vec.h"
 #include "game/types/clNormal3D.h"
@@ -20,7 +20,7 @@
 #include "game/DrawEffectKartFx.h"
 #include "game/DrawEffectPool.h"
 #include "game/clNormal3D.h"
-#include "game/types/TornadoEffect.h"
+#include "game/types/KartVisual.h"
 #include "game/Item.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/clDrawManager.h"
@@ -38,10 +38,10 @@ struct clNormal3D;
 enum ItemVisualChange { ITEM_VISUAL_CHANGED, ITEM_VISUAL_SAME };
 
 /* Callers stand in front of their callees in this file. */
-void TornadoEffect_RenderCallback(void *e);
+void KartVisual_RenderCallback(void *e);
 
 /* counts the second visuals set (heavy mushroom, invisibility); nothing reads it */
-extern unsigned int g_tornadoSecondaryVisualCount;
+extern unsigned int g_kartVisualSecondaryCount;
 class clDrawManager;
 /* game/DrawEffectKartFx.h declares these on another view of the effect */
 
@@ -112,7 +112,7 @@ static inline void TE_MtxRotationZ(Matrix44 *a, float angle) {
     a->m[1][0] = -s;
 }
 
-static inline ItemEffectBus *TE_GetItemBus(const TornadoEffect *e) {
+static inline ItemEffectBus *TE_GetItemBus(const KartVisual *e) {
     return e->driver->itemBus;
 }
 
@@ -124,7 +124,7 @@ static inline void TE_GetPosition(const ItemEffectBus *bus, float *const x, floa
     *z = bus->position[2];
 }
 
-static inline void TE_SetVisualState(TornadoEffect *e, int r, int flag) {
+static inline void TE_SetVisualState(KartVisual *e, int r, int flag) {
     if (r == 0) {
         return;
     }
@@ -137,7 +137,7 @@ static inline void TE_SetVisualState(TornadoEffect *e, int r, int flag) {
     }
 }
 
-static inline void TE_SetVisualState2(TornadoEffect *e, int r, int flag) {
+static inline void TE_SetVisualState2(KartVisual *e, int r, int flag) {
     if (r == 0) {
         return;
     }
@@ -147,9 +147,9 @@ static inline void TE_SetVisualState2(TornadoEffect *e, int r, int flag) {
     e->secondaryVisualState = r;
 }
 
-/* TornadoEffect::SetPrimaryItemVisual's steps, as inlined at the end of
- * TornadoEffect::ClearItemVisual (the self-call there passes no eq). */
-static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag) {
+/* KartVisual::SetPrimaryItemVisual's steps, as inlined at the end of
+ * KartVisual::ClearItemVisual (the self-call there passes no eq). */
+static inline void TE_ReapplyCompact(KartVisual *e, int item, int flag) {
     int prev = e->primaryItem;
     unsigned char same = item == prev;
     int r;
@@ -198,12 +198,12 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag) {
         break;
     case ITEM_HEAVY_KINOKO:
         r2 = 9;
-        g_tornadoSecondaryVisualCount++;
+        g_kartVisualSecondaryCount++;
         break;
     case ITEM_TOUMEI_KINOKO:
     case ITEM_REIKONKA:
         r2 = 10;
-        g_tornadoSecondaryVisualCount++;
+        g_kartVisualSecondaryCount++;
         break;
     }
     if (r != 0) {
@@ -215,11 +215,11 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag) {
 }
 
 /* 0x80058DDC size:0xC */
-void TornadoEffect::TriggerShadowArea() {
+void KartVisual::TriggerShadowArea() {
     this->shadowAreaFrames = 2;
 }
 
-void TornadoEffect::SetPrimaryItemVisual(int item, int flag) {
+void KartVisual::SetPrimaryItemVisual(int item, int flag) {
     int prev = this->primaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
@@ -269,12 +269,12 @@ void TornadoEffect::SetPrimaryItemVisual(int item, int flag) {
         break;
     case ITEM_HEAVY_KINOKO:
         r2 = 9;
-        g_tornadoSecondaryVisualCount++;
+        g_kartVisualSecondaryCount++;
         break;
     case ITEM_TOUMEI_KINOKO:
     case ITEM_REIKONKA:
         r2 = 10;
-        g_tornadoSecondaryVisualCount++;
+        g_kartVisualSecondaryCount++;
         break;
     }
     if (r != 0) {
@@ -285,7 +285,7 @@ void TornadoEffect::SetPrimaryItemVisual(int item, int flag) {
     }
 }
 
-void TornadoEffect::SetSecondaryItemVisual(int item, int flag) {
+void KartVisual::SetSecondaryItemVisual(int item, int flag) {
     int prev = this->secondaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
@@ -387,7 +387,7 @@ void TornadoEffect::SetSecondaryItemVisual(int item, int flag) {
 
 /* Undoes the visual state of an item; then re-applies whichever item is
  * still active. */
-void TornadoEffect::ClearItemVisual(int item) {
+void KartVisual::ClearItemVisual(int item) {
     int r = 0;
     int r2 = 0;
     int prev;
@@ -519,7 +519,7 @@ void TornadoEffect::ClearItemVisual(int item) {
 }
 
 /* 0x80058510 size:0x24 */
-void TornadoEffect::SetSecondaryVisualState(int v, unsigned char reset) {
+void KartVisual::SetSecondaryVisualState(int v, unsigned char reset) {
     if (v == 0) {
         return;
     }
@@ -532,7 +532,7 @@ void TornadoEffect::SetSecondaryVisualState(int v, unsigned char reset) {
 /* 0x80057A8C: the kart's model matrix: scale, lean, then the position. GC/2.6
  * gives the const effect parameter its own alias set, allowing the three scale
  * loads to run between the identity stores. */
-void TornadoEffect::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
+void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
     ItemEffectBus *st;
     float x, y, z;
     Matrix44 a;
@@ -575,7 +575,7 @@ void TornadoEffect::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) cons
 }
 
 /* 0x80057A4C size:0x40 */
-void TornadoEffect::SetScale(unsigned char now, float x, float y, float z) {
+void KartVisual::SetScale(unsigned char now, float x, float y, float z) {
     if (now == 1) {
         this->scale.x = x;
         this->scale.y = y;
@@ -592,7 +592,7 @@ void TornadoEffect::SetScale(unsigned char now, float x, float y, float z) {
 }
 
 /* 0x80057A18 size:0x34 */
-void TornadoEffect::TriggerWheelScaleAnim(float v) {
+void KartVisual::TriggerWheelScaleAnim(float v) {
     this->wheelScaleMode = 1;
     this->targetWheelScale = v;
     if (this->targetWheelScale > this->wheelScale) {
@@ -603,18 +603,18 @@ void TornadoEffect::TriggerWheelScaleAnim(float v) {
 }
 
 /* 0x80057A08 size:0x10 */
-void TornadoEffect::SetSpinAngle(float v) {
+void KartVisual::SetSpinAngle(float v) {
     this->previousSpinAngle = this->spinAngle;
     this->spinAngle = v;
 }
 
 /* 0x80057A00 size:0x8 */
-float TornadoEffect::GetSpinAngle() {
+float KartVisual::GetSpinAngle() {
     return this->spinAngle;
 }
 
 /* 0x800579D8 size:0x28 */
-void TornadoEffect::SetSquashY(float y) {
+void KartVisual::SetSquashY(float y) {
     this->scaleMode = 1;
     this->targetScale.x = 1.0f;
     this->targetScale.y = y;
@@ -625,7 +625,7 @@ void TornadoEffect::SetSquashY(float y) {
 }
 
 /* 0x80057960 size:0x78 */
-void TornadoEffect::SpawnHitEffect(float x, float y, float z, float centerX, float centerY, float centerZ,
+void KartVisual::SpawnHitEffect(float x, float y, float z, float centerX, float centerY, float centerZ,
                                    float scale) {
     if (this->x14) {
         Vec pos = { x, y, z };
@@ -636,7 +636,7 @@ void TornadoEffect::SpawnHitEffect(float x, float y, float z, float centerX, flo
 /* 0x800578DC size:0x84: copies a 4x4 matrix to e+0x1C. The pointer-to-const
  * source gets its own alias set (GC/2.6), so each load runs one ahead of the
  * previous store. */
-void TornadoEffect::SetModelMatrix(const float *m) {
+void KartVisual::SetModelMatrix(const float *m) {
     int i;
 
     for (i = 0; i < 16; i++) {
@@ -645,38 +645,38 @@ void TornadoEffect::SetModelMatrix(const float *m) {
 }
 
 /* 0x800578D4 size:0x8 */
-void TornadoEffect::SetSteer(float v) {
+void KartVisual::SetSteer(float v) {
     this->steer = v;
 }
 
 /* 0x800578C4 size:0x10 */
-void TornadoEffect::SetMatrixRow(float x, float y, float z) {
+void KartVisual::SetMatrixRow(float x, float y, float z) {
     this->matrixRow.x = x;
     this->matrixRow.y = y;
     this->matrixRow.z = z;
 }
 
 /* 0x8005785C size:0x68 */
-void TornadoEffect::ResetTireStrength(float a, float b) {
+void KartVisual::ResetTireStrength(float a, float b) {
     this->initialTireStrength = Saturate_Double(a, 0.0f, 1.0f);
     this->tireRate = Saturate_Double(b, 0.0f, 1.0f);
     this->tireStrength = this->initialTireStrength;
 }
 
 /* 0x800577FC size:0x60 */
-void TornadoEffect::SetTireStrengthAndRate(float a, float b) {
+void KartVisual::SetTireStrengthAndRate(float a, float b) {
     this->initialTireStrength = Saturate_Double(a, 0.0f, 1.0f);
     this->tireRate = Saturate_Double(b, 0.0f, 1.0f);
 }
 
 /* 0x800577C8 size:0x34 */
-void TornadoEffect::SuppressTireEffect() {
+void KartVisual::SuppressTireEffect() {
     this->suppressTireEffect = 1;
     this->effect->SetTerrainTypes(0, 0);
 }
 
 /* 0x800577B0 size:0x18 */
-void TornadoEffect::SetFullTireStrength(unsigned char on) {
+void KartVisual::SetFullTireStrength(unsigned char on) {
     this->fullTireStrength = on;
     if (!on) {
         this->targetLean = 0.0f;
@@ -684,12 +684,12 @@ void TornadoEffect::SetFullTireStrength(unsigned char on) {
 }
 
 /* 0x800577A8 size:0x8 */
-void TornadoEffect::SetTargetLean(float v) {
+void KartVisual::SetTargetLean(float v) {
     this->targetLean = v;
 }
 
 /* 0x8005778C size:0x1C */
-void TornadoEffect::ResumeTireEffect(float v) {
+void KartVisual::ResumeTireEffect(float v) {
     if (this->suppressTireEffect == 1) {
         this->pendingTireStrength = v;
     }
@@ -697,13 +697,13 @@ void TornadoEffect::ResumeTireEffect(float v) {
 }
 
 /* 0x80057738 size:0x54 */
-void TornadoEffect::SetTerrainTypes(unsigned int leftFlags, unsigned int rightFlags) {
+void KartVisual::SetTerrainTypes(unsigned int leftFlags, unsigned int rightFlags) {
     this->leftTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(leftFlags));
     this->rightTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(rightFlags));
 }
 
 /* 0x8005771C size:0x1C */
-void TornadoEffect::SetWarpTransit(unsigned char on) {
+void KartVisual::SetWarpTransit(unsigned char on) {
     this->warpTransit = on;
     if (this->warpTransit == 1) {
         this->warpFrames = -1;
@@ -711,13 +711,13 @@ void TornadoEffect::SetWarpTransit(unsigned char on) {
 }
 
 /* 0x800576D8 size:0x44 */
-void TornadoEffect::StartWarpTransit() {
+void KartVisual::StartWarpTransit() {
     this->effect->SetWarpTransit(0);
     this->warpTransit = 1;
     this->warpFrames = 15;
 }
 
-void TornadoEffect::Tick(int display) {
+void KartVisual::Tick(int display) {
     float old;
     ItemEffectBus *st;
     float l;
@@ -964,27 +964,27 @@ void TornadoEffect::Tick(int display) {
     }
 }
 
-/* TornadoEffect::SubmitRender @ 0x80056F40: queue TornadoEffect_RenderCallback
+/* KartVisual::SubmitRender @ 0x80056F40: queue KartVisual_RenderCallback
  * at the effect's joint position unless the race is seen from this kart's driver seat. */
-void TornadoEffect::SubmitRender() {
+void KartVisual::SubmitRender() {
     Vec pos;
 
     if (Kart_IsFirstPersonViewer(this->driver) == 0 && this->renderFrames > 0) {
         this->model->GetJObjPositionVec(&pos);
         teSingleton<clDrawManager>::GetInstance()
-            ->AddSorted(TornadoEffect_RenderCallback, this->model, pos.x, pos.y, pos.z, 30.0f);
+            ->AddSorted(KartVisual_RenderCallback, this->model, pos.x, pos.y, pos.z, 30.0f);
     }
 }
 
 /* 0x80056F1C size:0x24 */
-void TornadoEffect_RenderCallback(void *e) {
+void KartVisual_RenderCallback(void *e) {
     ((struct clNormal3D *)e)->RenderJObjTree(7);
 }
 
-/* TornadoEffect::TornadoEffect @ 0x80056EC0 (size 0x5C). The three Vec3c members have
+/* KartVisual::KartVisual @ 0x80056EC0 (size 0x5C). The three Vec3c members have
  * an empty destructor (the shared Vec3c::~Vec3c), which gives the exception
  * table its destroy-member actions. */
-TornadoEffect::TornadoEffect(unsigned char kind, KartDriver *drv, float x, float y, int character,
+KartVisual::KartVisual(unsigned char kind, KartDriver *drv, float x, float y, int character,
                              unsigned char tireEffects, float z) {
     mode = kind;
     characterId = character;
@@ -997,9 +997,9 @@ TornadoEffect::TornadoEffect(unsigned char kind, KartDriver *drv, float x, float
     InitDetails(drv, x, y, z);
 }
 
-/* TornadoEffect::InitDetails @ 0x80056CB0 (size 0x210). The spawn position
+/* KartVisual::InitDetails @ 0x80056CB0 (size 0x210). The spawn position
  * comes in f1..f3, passed straight through from the constructor. */
-void TornadoEffect::InitDetails(KartDriver *drv, float x, float y, float z) {
+void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     int i;
     Vec pos = { x, y, z };
     this->effect = DrawEffect_SpawnWithDescriptor(DRAWFX_KART, pos);
@@ -1066,4 +1066,4 @@ void TornadoEffect::InitDetails(KartDriver *drv, float x, float y, float z) {
 
 /* .sbss 0x806D10A8..0x806D10B0, last definition first. The draw
  * manager pointer stands in this file's data, 4 bytes behind the counter. */
-unsigned int g_tornadoSecondaryVisualCount;
+unsigned int g_kartVisualSecondaryCount;

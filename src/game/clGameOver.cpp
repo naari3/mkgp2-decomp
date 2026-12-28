@@ -44,8 +44,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     }
     sprite = new Sprite(0x147, 1, 0);
     Sprite *positioned = sprite;
-    positioned->x = 0.0f;
-    positioned->y = 0.0f;
+    positioned->SetPos(0.0f, 0.0f);
     ResCtrl res;
     res.mode = RESCTRL_TEV_COLOR;
     res.width = 640.0f;

@@ -22,53 +22,6 @@ extern unsigned char g_profilerBuf[0x2004];
 extern unsigned short sDeadCounterB[4];
 /* Eight bytes; only the first word is ever written. */
 unsigned int g_overlayTextColor[2] = { 7, 0 };
-
-void DebugTextOutput(int channel, const char *fmt, ...) {
-    va_list args;
-    int enabled;
-
-    if (IsDisplayModeEnabled(channel) && g_backupData.debugDisplay != 0) {
-        enabled = OSDisableInterrupts();
-        va_start(args, fmt);
-        vsprintf(g_debugTextBuffer, fmt, args);
-        va_end(args);
-        OSRestoreInterrupts(enabled);
-        OSReport("%s", g_debugTextBuffer);
-    }
-}
-
-void OverlayText(int layer, int x, int y, const char *fmt, ...) {
-    va_list args;
-    int enabled;
-
-    if (IsDisplayModeEnabled(layer) && g_backupData.debugDisplay != 0) {
-        enabled = OSDisableInterrupts();
-        va_start(args, fmt);
-        vsprintf(g_debugTextBuffer, fmt, args);
-        va_end(args);
-        OSRestoreInterrupts(enabled);
-    }
-}
-
-/* The colour of the next OverlayText line (the sound queue view sets 4, 7
- * or 0); nothing reads it back in this build. */
-void OverlayText_SetColor(unsigned int color) {
-    g_overlayTextColor[0] = color;
-}
-
-void Profiler_ResetWriteIndex(void) {
-    g_profilerBuf[0] = 0;
-}
-
-void DeadCounter_SetIfPositive(int v) {
-    if (v <= 0) return;
-    sDeadCounterB[0] = (unsigned short)v;
-}
-
-void DeadCounters_PostBootReset(void) {
-    sDeadCounterB[0] = 0x10;
-    g_profilerBuf[0] = 0;
-}
 }
 
 /* The four functions above have no exception table entry; the initializer
@@ -86,3 +39,50 @@ CleanupObject sProfilerCleanup;
 unsigned char g_profilerBuf[0x2004];
 char g_debugTextBuffer[0x2010];
 unsigned short sDeadCounterB[4];
+
+void DeadCounters_PostBootReset(void) {
+    sDeadCounterB[0] = 0x10;
+    g_profilerBuf[0] = 0;
+}
+
+void DeadCounter_SetIfPositive(int v) {
+    if (v <= 0) return;
+    sDeadCounterB[0] = (unsigned short)v;
+}
+
+void Profiler_ResetWriteIndex(void) {
+    g_profilerBuf[0] = 0;
+}
+
+/* The colour of the next OverlayText line (the sound queue view sets 4, 7
+ * or 0); nothing reads it back in this build. */
+void OverlayText_SetColor(unsigned int color) {
+    g_overlayTextColor[0] = color;
+}
+
+void OverlayText(int layer, int x, int y, const char *fmt, ...) {
+    va_list args;
+    int enabled;
+
+    if (IsDisplayModeEnabled(layer) && g_backupData.debugDisplay != 0) {
+        enabled = OSDisableInterrupts();
+        va_start(args, fmt);
+        vsprintf(g_debugTextBuffer, fmt, args);
+        va_end(args);
+        OSRestoreInterrupts(enabled);
+    }
+}
+
+void DebugTextOutput(int channel, const char *fmt, ...) {
+    va_list args;
+    int enabled;
+
+    if (IsDisplayModeEnabled(channel) && g_backupData.debugDisplay != 0) {
+        enabled = OSDisableInterrupts();
+        va_start(args, fmt);
+        vsprintf(g_debugTextBuffer, fmt, args);
+        va_end(args);
+        OSRestoreInterrupts(enabled);
+        OSReport("%s", g_debugTextBuffer);
+    }
+}

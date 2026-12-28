@@ -33,6 +33,15 @@ struct SpriteSlot;
 struct KartDriver;
 struct Vec;
 
+static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
+static const Vec sHeldRotation = { 0.0f, 0.0f, -1.570796f };
+
+static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w);
+static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w);
+static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w);
+static void Enraku_Fall(ItemObject *self, EnrakuWork *w);
+void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
+
 static inline void Enraku_KillSmoke(EnrakuWork *w) {
     if (w->eff != 0) {
         w->eff->finished = 1;
@@ -40,79 +49,72 @@ static inline void Enraku_KillSmoke(EnrakuWork *w) {
     w->eff = 0;
 }
 
-static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
-        Enraku_KillSmoke(w);
-        self->step++;
-    case ITEM_STEP_RUN:
+/* ItemObject_Tick_Enraku (0x800F0EE0): per-frame tick of the
+ * Enraku item. State 1 is held/flying, state 2 dispatches on how it left
+ * the flying state: most endings spawn its hit form (ITEM_ENRAKU_HIT) and fade
+ * out, others tether it back to the kart or orbit the hit kart. Its smoke
+ * cloud effect follows the item's "enraku_smoke" joint. */
+void ItemObject_Tick_Enraku(ItemObject *self) {
+    EnrakuWork *w = (EnrakuWork *)(self->work);
+    Vec jp;
+    Vec d;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x44); /* it_b_04_enmaku.dat */
+        self->sprite.flags = 4;
+        Item_StartActiveWithPriority(self, 2);
+    case ITEM_STATE_ACTIVE:
+        Enraku_State1_Held(self, w);
         break;
-    }
-    Item_EaseScale(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
-}
-
-static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        w->tether = 0.0f;
-        w->tetherScale = self->scale;
-        Enraku_KillSmoke(w);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
-        Item_Finish(self);
-    }
-}
-
-static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
-    ItemObject *o;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        o = ItemObject_SpawnWithAlias(ITEM_ENRAKU_HIT, 0xFF);
-        if (o != 0) {
-            o->common.aliased = w->aliased;
-            o->common.aliasKind = w->aliasKind;
-            Vec3_Copy(&o->position, &self->position);
-            Vec3_Copy(&o->velocity, &self->velocity);
-            o->common.owner = w->owner;
-            o->common.driver = w->driver;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Enraku_SpawnAndFade(self, w);
+            break;
+        case ITEM_REACT_TETHER:
+            Enraku_TetherToKart(self, w);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Enraku_SpawnAndFade(self, w);
+            break;
+        case ITEM_REACT_PUSHED:
+            Enraku_OrbitBack(self, w);
+            break;
+        case ITEM_REACT_WALL:
+            Enraku_SpawnAndFade(self, w);
+            break;
+        case ITEM_REACT_LANDED:
+            Enraku_SpawnAndFade(self, w);
+            break;
+        case ITEM_REACT_FELL:
+            Enraku_Fall(self, w);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Enraku_SpawnAndFade(self, w);
+            break;
         }
-        Enraku_KillSmoke(w);
-        self->step++;
-    case ITEM_STEP_RUN:
         break;
-    }
-    Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-    Item_FadeOut(self, 0.1f);
-}
-
-static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        w->timers[0] = 10;
+    case ITEM_STATE_DONE:
         Enraku_KillSmoke(w);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
+        Item_Dispose(self);
+        return;
     }
-    self->velocity.y += -0.1f;
-    self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
-    Item_EaseScale(self, 2.0f);
-    if (w->timers[0] == 0) {
-        Item_FadeOut(self, 0.05f);
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
+    if (w->eff != 0) {
+        JointByName_GetWorldPosition(&jp, &self->sprite, "enmaku_effect_joint");
+        Vec3_Subtract_DestFirst(&d, &jp, &self->position);
+        Vec3_Scale(1.0f / Vec3_Magnitude(&d), &d, &d);
+        if (self->sprite.animated) {
+            Effect_SmokeCloud_DriveSubslots(w->eff, jp, d, self->sprite.alpha);
+        } else {
+            Effect_SmokeCloud_DriveSubslots(w->eff, jp, d, 0.0f);
+        }
     }
+    ItemObject_TickTimers(w->timers);
 }
-
-static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
-static const Vec sHeldRotation = { 0.0f, 0.0f, -1.570796f };
 
 void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
     int hit;
@@ -225,70 +227,73 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
     }
 }
 
-/* ItemObject_Tick_Enraku (0x800F0EE0): per-frame tick of the
- * Enraku item. State 1 is held/flying, state 2 dispatches on how it left
- * the flying state: most endings spawn its hit form (ITEM_ENRAKU_HIT) and fade
- * out, others tether it back to the kart or orbit the hit kart. Its smoke
- * cloud effect follows the item's "enraku_smoke" joint. */
-
-void ItemObject_Tick_Enraku(ItemObject *self) {
-    EnrakuWork *w = (EnrakuWork *)(self->work);
-    Vec jp;
-    Vec d;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x44); /* it_b_04_enmaku.dat */
-        self->sprite.flags = 4;
-        Item_StartActiveWithPriority(self, 2);
-    case ITEM_STATE_ACTIVE:
-        Enraku_State1_Held(self, w);
-        break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Enraku_SpawnAndFade(self, w);
-            break;
-        case ITEM_REACT_TETHER:
-            Enraku_TetherToKart(self, w);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Enraku_SpawnAndFade(self, w);
-            break;
-        case ITEM_REACT_PUSHED:
-            Enraku_OrbitBack(self, w);
-            break;
-        case ITEM_REACT_WALL:
-            Enraku_SpawnAndFade(self, w);
-            break;
-        case ITEM_REACT_LANDED:
-            Enraku_SpawnAndFade(self, w);
-            break;
-        case ITEM_REACT_FELL:
-            Enraku_Fall(self, w);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Enraku_SpawnAndFade(self, w);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
+static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        w->timers[0] = 10;
         Enraku_KillSmoke(w);
-        Item_Dispose(self);
-        return;
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    self->sprite.TickAnim();
-    if (w->eff != 0) {
-        JointByName_GetWorldPosition(&jp, &self->sprite, "enmaku_effect_joint");
-        Vec3_Subtract_DestFirst(&d, &jp, &self->position);
-        Vec3_Scale(1.0f / Vec3_Magnitude(&d), &d, &d);
-        if (self->sprite.animated) {
-            Effect_SmokeCloud_DriveSubslots(w->eff, jp, d, self->sprite.alpha);
-        } else {
-            Effect_SmokeCloud_DriveSubslots(w->eff, jp, d, 0.0f);
+    self->velocity.y += -0.1f;
+    self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+    Item_EaseScale(self, 2.0f);
+    if (w->timers[0] == 0) {
+        Item_FadeOut(self, 0.05f);
+    }
+}
+
+static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
+    ItemObject *o;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        o = ItemObject_SpawnWithAlias(ITEM_ENRAKU_HIT, 0xFF);
+        if (o != 0) {
+            o->common.aliased = w->aliased;
+            o->common.aliasKind = w->aliasKind;
+            Vec3_Copy(&o->position, &self->position);
+            Vec3_Copy(&o->velocity, &self->velocity);
+            o->common.owner = w->owner;
+            o->common.driver = w->driver;
         }
+        Enraku_KillSmoke(w);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
     }
-    ItemObject_TickTimers(w->timers);
+    Vec3_Scale(0.5f, &self->velocity, &self->velocity);
+    Item_FadeOut(self, 0.1f);
+}
+
+static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(self);
+        w->tether = 0.0f;
+        w->tetherScale = self->scale;
+        Enraku_KillSmoke(w);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
+        Item_Finish(self);
+    }
+}
+
+static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
+        Enraku_KillSmoke(w);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
+    }
 }

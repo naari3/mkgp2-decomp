@@ -29,34 +29,92 @@
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
 
-static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
+struct SpriteSlot;
+
+static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
+static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub);
+void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
+static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub);
+static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub);
+
+void Item_Tick_Killer2Shot(ItemObject *self) {
+    ItemWorkCommon *sub = &self->common;
+    float m[3][4];
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->kind = ITEM_KILLER_2_HIT;
+        self->sprite.InitNonLoop(0x6B); /* it_n_03_killer.dat */
+        self->sprite.flags = 4;
+        Item_StartActiveWithPriority(self, 4);
+    case ITEM_STATE_ACTIVE:
+        Item_Killer2Shot_Fly(self, sub);
         break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_Killer2Shot_Rebound(self, sub);
+            break;
+        case ITEM_REACT_TETHER:
+            Item_Killer2Shot_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_Killer2Shot_Shatter(self, sub);
+            break;
+        case ITEM_REACT_WALL:
+            Item_Killer2Shot_Shatter(self, sub);
+            break;
+        case ITEM_REACT_FELL:
+            Item_Killer2Shot_Fade(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        DrawEffect_FreeAndClear(&sub->fx);
+        ItemObject_FreeToPool(self);
+        return;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
-                                    &sub->u14.tether)) {
-        Item_Finish(self);
-    }
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
+    JointByName_GetLocalMatrix4x3(m, &self->sprite, "item_center_joint");
+    Effect_KillerFire_FollowItem(sub->fx, m);
+    ItemObject_TickTimers(sub->timers);
 }
 
-static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub) {
+static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
+    Vec kartPos;
+
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        sub->timers[0] = 10;
+        Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
+        if (sub->u00.directHit != 0) {
+            ItemHit_Dispatch(self, 0, &self->position, sub->target);
         }
+        Item_Killer2Shot_Shatter(self, sub);
+    } else {
+        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
+        Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
+        Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
     }
+}
+
+static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub) {
+    ItemObject *o;
+
+    o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
+    if (o) {
+        Vec3_Copy(&o->position, &self->position);
+        o->common.owner = sub->owner;
+        o->common.driver = sub->driver;
+    }
+    Item_Finish(self);
 }
 
 void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
@@ -143,84 +201,31 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-struct SpriteSlot;
-
-static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub) {
-    ItemObject *o;
-
-    o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
-    if (o) {
-        Vec3_Copy(&o->position, &self->position);
-        o->common.owner = sub->owner;
-        o->common.driver = sub->driver;
-    }
-    Item_Finish(self);
-}
-
-static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
-    Vec kartPos;
-
+static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        sub->timers[0] = 10;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
-        if (sub->u00.directHit != 0) {
-            ItemHit_Dispatch(self, 0, &self->position, sub->target);
+        if (Item_FadeStep(self, 0.05f)) {
+            Item_Finish(self);
         }
-        Item_Killer2Shot_Shatter(self, sub);
-    } else {
-        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-        Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
     }
 }
 
-void Item_Tick_Killer2Shot(ItemObject *self) {
-    ItemWorkCommon *sub = &self->common;
-    float m[3][4];
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->kind = ITEM_KILLER_2_HIT;
-        self->sprite.InitNonLoop(0x6B); /* it_n_03_killer.dat */
-        self->sprite.flags = 4;
-        Item_StartActiveWithPriority(self, 4);
-    case ITEM_STATE_ACTIVE:
-        Item_Killer2Shot_Fly(self, sub);
+static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_Killer2Shot_Rebound(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            Item_Killer2Shot_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_Killer2Shot_Shatter(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_Killer2Shot_Shatter(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_Killer2Shot_Fade(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        DrawEffect_FreeAndClear(&sub->fx);
-        ItemObject_FreeToPool(self);
-        return;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    self->sprite.TickAnim();
-    JointByName_GetLocalMatrix4x3(m, &self->sprite, "item_center_joint");
-    Effect_KillerFire_FollowItem(sub->fx, m);
-    ItemObject_TickTimers(sub->timers);
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &sub->u14.tether)) {
+        Item_Finish(self);
+    }
 }

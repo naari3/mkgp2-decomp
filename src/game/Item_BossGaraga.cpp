@@ -45,243 +45,61 @@
  * back; pushed, it circles the pusher. */
 #define KART_FLAGS(k) ((k)->itemBus->mask)
 
-static inline unsigned char Kart_IsSpinning(KartDriver *kart) {
-    unsigned char result;
-    if ((KART_FLAGS(kart) & ITEMFX_SPIN) == 0) {
-        result = 0;
-    } else {
-        result = 1;
-    }
-    return result;
-}
-
-
-static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 3.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
-}
-
-static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
-                                    &sub->u14.tether)) {
-        Item_Finish(self);
-    }
-}
-
-void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
-    Mtx44 m;
-    Vec t;
-    Vec t2;
-    Vec t3;
-    Vec t4;
-    float w;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        sub->timers[1] = 10;
-        Item_StopNoShadow(self);
-        self->step++;
-        self->subStep = 0;
-    case ITEM_STEP_RUN:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            sub->u14.t = 0.0f;
-            sub->fx = DrawEffect_SpawnDirect(Effect_BossGaraga_Update);
-            sub->u18.animSpeed = 0.0f;
-            Vec3_Copy(&sub->anchor, &self->position);
-            Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
-            t.y += 25.0f;
-            Vec3_Copy(&sub->anchor, &t);
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            sub->u14.t += 0.05f;
-            if (1.0f < sub->u14.t) {
-                sub->u14.t = 1.0f;
-            }
-            if (1.0f == sub->u14.t && Kart_IsSpinning(sub->target) == 1) {
-                self->subStep++;
-            }
-            if (!(KART_FLAGS(sub->target) & ITEMFX_BOSS_GARAGA)) {
-                self->subStep = 3;
-            }
-            break;
-        case 2:
-            sub->u18.animSpeed += 0.016666668f;
-            if (1.0f < sub->u18.animSpeed) {
-                sub->u18.animSpeed = 1.0f;
-            }
-            if (!(KART_FLAGS(sub->target) & ITEMFX_SPIN)) {
-                sub->u14.t = 0.0f;
-                self->subStep++;
-            }
-            break;
-        case 3:
-            sub->u14.t += 0.05f;
-            if (1.0f < sub->u14.t) {
-                sub->u14.t = 1.0f;
-            }
-            sub->u18.animSpeed = sub->u18.animSpeed - 0.016666668f;
-            if (sub->u18.animSpeed < 0.0f) {
-                sub->u18.animSpeed = 0.0f;
-                self->sprite.alpha = self->sprite.alpha - 0.05f;
-                if (self->sprite.alpha < 0.0f) {
-                    if (sub->fx) {
-                        sub->fx->finished = 1;
-                    }
-                    sub->fx = 0;
-                    Item_Finish(self);
-                    return;
-                }
-            }
-            break;
-        }
-        if (!Kart_IsSpinning(sub->target)) {
-            Mtx44_GetTranslation_RowMajor(&t2, sub->target->GetKartRootMtx());
-            t2.y += 25.0f;
-            Vec3_Copy(&sub->anchor, &t2);
-        }
-        if (1.0f != sub->u14.t || !(KART_FLAGS(sub->target) & ITEMFX_SPIN)) {
-            Vec3_Lerp(&self->position, sub->anchor, self->position, sub->u14.t);
-        }
-        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 1.570796f, 0.17453289f);
-        w = sub->u14.t;
-        self->rotation.y = self->rotation.y * (1.0f - w) +
-                           w * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
-        Item_EaseScale(self, sub->target->GetItemSizeFactor());
-        if (sub->target && sub->timers[1] == 0) {
-            ItemEffectBus *fl = sub->target->itemBus;
-            if (!(fl->mask & ITEMFX_BOSS_GARAGA)) {
-                sub->timers[0] = 0;
-            }
-            if (fl->mask & ITEMFX_ITEM_STRUCK) {
-                if (sub->fx) {
-                    sub->fx->finished = 1;
-                }
-                sub->fx = 0;
-                Mtx44_GetTranslation_RowMajor(&t3, sub->target->GetKartRootMtx());
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &t3);
-                Vec3_Set(&sub->vel, 0.0f, 1.0f, 1.0f);
-                Vec2_RotateY(&sub->vel, &sub->vel, BuildOrientationFromYaw(3.141592f + self->rotation.y));
-                self->step = 2;
-                self->subStep = 0;
-                return;
-            }
-        }
-        Item_HideInFirstPerson(self, sub->target);
-        if (sub->fx) {
-            Matrix4_Identity(m);
-            Matrix4_PreMultiplyRotX(-1.570796f, m, m);
-            Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 1.0f, m, m);
-            Mtx44_Scale_Uniform(1.8f * self->scale, m, m);
-            Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
-            Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-            Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
-            Mtx44_Translate(m, m, self->position);
-            if (self->sprite.animated != 0) {
-                Effect_BossGaraga_FollowItem(sub->fx, m, sub->u18.animSpeed);
-            } else {
-                Effect_BossGaraga_FollowItem(sub->fx, m, 0.0f);
-            }
-        }
-        break;
-    case 2:
-        self->sprite.animated = 1;
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-            break;
-        }
-        sub->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
-        Mtx44_GetTranslation_RowMajor(&t4, sub->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&self->position, &t4, &sub->anchor);
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
-        break;
-    }
-}
-
-void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
-    Vec kpos;
-    Vec root;
-    float groundY;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
-        if (sub->target) {
-            Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kpos);
-            Vec3_Copy(&sub->vel, &self->velocity);
-            Item_Stop(self);
-        }
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-            return;
-        }
-    }
-    if (sub->target == 0) {
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            self->velocity.y += -0.1f;
-        }
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
-            self->position.y = self->position.y + (groundY - sub->u14.groundY);
-            sub->u14.groundY = groundY;
-        }
-    } else {
-        sub->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
-        Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&self->position, &root, &sub->anchor);
-    }
-    switch (self->mode) {
-    case 1:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
-        break;
-    case 4:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
-        break;
-    case 7:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
-        break;
-    case 9:
-        self->rotation.x = BuildOrientationFromYaw(0.17453289f + self->rotation.x);
-        break;
-    }
-    Item_EaseScale(self, 3.0f);
-}
-
 static const Vec sHeldOffset = { 0.0f, 2.0f, 0.0f };
 static const Vec sHeldRotation = { 0.785398f, 2.356194f, 0.0f };
+
+static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
+static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
+void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub);
+void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
+void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
+
+void Item_Tick_BossGaraga(ItemObject *self) {
+    ItemWorkCommon *sub = &self->common;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x6A); /* it_s_05_boss_gyaraga.dat */
+        Item_StartActiveWithPriority(self, 3);
+    case ITEM_STATE_ACTIVE:
+        Item_BossGaraga_HeldThrown(self, sub);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_BossGaraga_CaptureKart(self, sub);
+            break;
+        case ITEM_REACT_BLOCKED:
+            Item_BossGaraga_StickAndFade(self, sub);
+            break;
+        case ITEM_REACT_TETHER:
+            Item_BossGaraga_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_BossGaraga_StickAndFade(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            Item_BossGaraga_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_WALL:
+            Item_BossGaraga_StickAndFade(self, sub);
+            break;
+        case ITEM_REACT_FELL:
+            Item_BossGaraga_StickAndFade(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Item_BossGaraga_StickAndFade(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
+    }
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(sub->timers);
+}
 
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
@@ -390,49 +208,232 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-void Item_Tick_BossGaraga(ItemObject *self) {
-    ItemWorkCommon *sub = &self->common;
+void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
+    Vec kpos;
+    Vec root;
+    float groundY;
 
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x6A); /* it_s_05_boss_gyaraga.dat */
-        Item_StartActiveWithPriority(self, 3);
-    case ITEM_STATE_ACTIVE:
-        Item_BossGaraga_HeldThrown(self, sub);
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
+        }
+        if (self->mode == ITEM_REACT_TIMEOUT) {
+            self->velocity.y = 0.0f;
+        }
+        if (sub->target) {
+            Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
+            Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kpos);
+            Vec3_Copy(&sub->vel, &self->velocity);
+            Item_Stop(self);
+        }
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_BossGaraga_CaptureKart(self, sub);
+    }
+    if (sub->timers[0] == 0) {
+        if (Item_FadeStep(self, 0.05f)) {
+            Item_Finish(self);
+            return;
+        }
+    }
+    if (sub->target == 0) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            self->velocity.y += -0.1f;
+        }
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
+            self->position.y = self->position.y + (groundY - sub->u14.groundY);
+            sub->u14.groundY = groundY;
+        }
+    } else {
+        sub->vel.y += -0.1f;
+        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
+        Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
+        Vec3_Add_DestFirst(&self->position, &root, &sub->anchor);
+    }
+    switch (self->mode) {
+    case 1:
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        break;
+    case 4:
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        break;
+    case 7:
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        break;
+    case 9:
+        self->rotation.x = BuildOrientationFromYaw(0.17453289f + self->rotation.x);
+        break;
+    }
+    Item_EaseScale(self, 3.0f);
+}
+
+static inline unsigned char Kart_IsSpinning(KartDriver *kart) {
+    unsigned char result;
+    if ((KART_FLAGS(kart) & ITEMFX_SPIN) == 0) {
+        result = 0;
+    } else {
+        result = 1;
+    }
+    return result;
+}
+
+void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
+    Mtx44 m;
+    Vec t;
+    Vec t2;
+    Vec t3;
+    Vec t4;
+    float w;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        sub->timers[1] = 10;
+        Item_StopNoShadow(self);
+        Item_NextStep(self);
+    case ITEM_STEP_RUN:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            sub->u14.t = 0.0f;
+            sub->fx = DrawEffect_SpawnDirect(Effect_BossGaraga_Update);
+            sub->u18.animSpeed = 0.0f;
+            Vec3_Copy(&sub->anchor, &self->position);
+            Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
+            t.y += 25.0f;
+            Vec3_Copy(&sub->anchor, &t);
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            sub->u14.t += 0.05f;
+            if (1.0f < sub->u14.t) {
+                sub->u14.t = 1.0f;
+            }
+            if (1.0f == sub->u14.t && Kart_IsSpinning(sub->target) == 1) {
+                self->subStep++;
+            }
+            if (!(KART_FLAGS(sub->target) & ITEMFX_BOSS_GARAGA)) {
+                self->subStep = 3;
+            }
             break;
-        case ITEM_REACT_BLOCKED:
-            Item_BossGaraga_StickAndFade(self, sub);
+        case 2:
+            sub->u18.animSpeed += 0.016666668f;
+            if (1.0f < sub->u18.animSpeed) {
+                sub->u18.animSpeed = 1.0f;
+            }
+            if (!(KART_FLAGS(sub->target) & ITEMFX_SPIN)) {
+                sub->u14.t = 0.0f;
+                self->subStep++;
+            }
             break;
-        case ITEM_REACT_TETHER:
-            Item_BossGaraga_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_BossGaraga_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_BossGaraga_StickAndFade(self, sub);
+        case 3:
+            sub->u14.t += 0.05f;
+            if (1.0f < sub->u14.t) {
+                sub->u14.t = 1.0f;
+            }
+            sub->u18.animSpeed = sub->u18.animSpeed - 0.016666668f;
+            if (sub->u18.animSpeed < 0.0f) {
+                sub->u18.animSpeed = 0.0f;
+                if (Item_FadeStep(self, 0.05f)) {
+                    if (sub->fx) {
+                        sub->fx->finished = 1;
+                    }
+                    sub->fx = 0;
+                    Item_Finish(self);
+                    return;
+                }
+            }
             break;
         }
+        if (!Kart_IsSpinning(sub->target)) {
+            Mtx44_GetTranslation_RowMajor(&t2, sub->target->GetKartRootMtx());
+            t2.y += 25.0f;
+            Vec3_Copy(&sub->anchor, &t2);
+        }
+        if (1.0f != sub->u14.t || !(KART_FLAGS(sub->target) & ITEMFX_SPIN)) {
+            Vec3_Lerp(&self->position, sub->anchor, self->position, sub->u14.t);
+        }
+        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 1.570796f, 0.17453289f);
+        w = sub->u14.t;
+        self->rotation.y = self->rotation.y * (1.0f - w) +
+                           w * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
+        Item_EaseScale(self, sub->target->GetItemSizeFactor());
+        if (sub->target && sub->timers[1] == 0) {
+            ItemEffectBus *fl = sub->target->itemBus;
+            if (!(fl->mask & ITEMFX_BOSS_GARAGA)) {
+                sub->timers[0] = 0;
+            }
+            if (fl->mask & ITEMFX_ITEM_STRUCK) {
+                if (sub->fx) {
+                    sub->fx->finished = 1;
+                }
+                sub->fx = 0;
+                Mtx44_GetTranslation_RowMajor(&t3, sub->target->GetKartRootMtx());
+                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &t3);
+                Vec3_Set(&sub->vel, 0.0f, 1.0f, 1.0f);
+                Vec2_RotateY(&sub->vel, &sub->vel, BuildOrientationFromYaw(3.141592f + self->rotation.y));
+                self->step = 2;
+                self->subStep = 0;
+                return;
+            }
+        }
+        Item_HideInFirstPerson(self, sub->target);
+        if (sub->fx) {
+            Matrix4_Identity(m);
+            Matrix4_PreMultiplyRotX(-1.570796f, m, m);
+            Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 1.0f, m, m);
+            Mtx44_Scale_Uniform(1.8f * self->scale, m, m);
+            Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
+            Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
+            Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
+            Mtx44_Translate(m, m, self->position);
+            if (self->sprite.animated != 0) {
+                Effect_BossGaraga_FollowItem(sub->fx, m, sub->u18.animSpeed);
+            } else {
+                Effect_BossGaraga_FollowItem(sub->fx, m, 0.0f);
+            }
+        }
         break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
+    case 2:
+        self->sprite.animated = 1;
+        if (Item_FadeStep(self, 0.05f)) {
+            Item_Finish(self);
+            break;
+        }
+        sub->vel.y += -0.1f;
+        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
+        Mtx44_GetTranslation_RowMajor(&t4, sub->target->GetKartRootMtx());
+        Vec3_Add_DestFirst(&self->position, &t4, &sub->anchor);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        break;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+}
+
+static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &sub->u14.tether)) {
+        Item_Finish(self);
+    }
+}
+
+static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 3.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
+    }
 }

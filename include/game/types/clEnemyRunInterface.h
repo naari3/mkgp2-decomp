@@ -14,18 +14,18 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 #include "game/types/CollisionObject.h"
 
 struct KartDriver;
-struct TornadoEffect;
+struct KartVisual;
 struct PhysicsGroundMatrix;
 
 class clEnemyRunInterface {
 public:
-    clEnemyRunInterface(KartDriver *owner, TornadoEffect *tornado, int kart, int pathIndex, int character);
+    clEnemyRunInterface(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character);
     virtual ~clEnemyRunInterface();
     virtual float CalcSteering(float input);
 
     std::auto_ptr<PathFollower> path;
     KartDriver *owner;
-    TornadoEffect *tornado;
+    KartVisual *visual;
     int kartId,pathId,characterId;
     Vec corners[4];             /* 0x1C: ground probe points (clEnemyRunInterface::AlignToGround) */
     Vec3c position,previous;
@@ -111,14 +111,14 @@ public:
 
 class clEnemyRunType1 : public clEnemyRunInterface {
 public:
-    clEnemyRunType1(KartDriver *owner, TornadoEffect *tornado, int kart, int pathIndex, int character);
+    clEnemyRunType1(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character);
     virtual ~clEnemyRunType1() {}
     virtual float CalcSteering(float input);
 };
 
 class clEnemyRunType2 : public clEnemyRunInterface {
 public:
-    clEnemyRunType2(KartDriver *owner, TornadoEffect *tornado, int kart, int pathIndex, int character);
+    clEnemyRunType2(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character);
     virtual ~clEnemyRunType2();
     virtual float CalcSteering(float input);
 };

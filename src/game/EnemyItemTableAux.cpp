@@ -10,16 +10,16 @@
 #include "game/EnemyItemTableAux.h"
 EnemyItemTableAux *g_enemyItemTableAux;
 
-void EnemyItemTableAux::Release(void) {
-    if (g_enemyItemTableAux != 0) {
-        delete g_enemyItemTableAux;
-    }
-    g_enemyItemTableAux = 0;
-}
-
 EnemyItemTableAux *EnemyItemTableAux::Get(void) {
     if (g_enemyItemTableAux == 0) {
         g_enemyItemTableAux = new EnemyItemTableAux;
     }
     return g_enemyItemTableAux;
+}
+
+void EnemyItemTableAux::Release(void) {
+    if (g_enemyItemTableAux != 0) {
+        delete g_enemyItemTableAux;
+    }
+    g_enemyItemTableAux = 0;
 }

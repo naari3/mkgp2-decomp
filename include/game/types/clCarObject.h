@@ -13,7 +13,7 @@ struct KartAudioChannel;
 struct KartMovement;
 struct KartDriver;
 struct InputCmd;
-struct TornadoEffect;
+struct KartVisual;
 struct clPlayCamera;
 struct KartEffectFadeTransit;
 struct ItemStateBlock;
@@ -38,7 +38,7 @@ public:
     AIOwn<KartMovement> movement;            /* 0x28 */
     AIOwn<KartDriver> driver;              /* 0x2c */
     AIOwn<InputCmd> input;               /* 0x30 */
-    AIOwn<TornadoEffect> tornado;             /* 0x34 */
+    AIOwn<KartVisual> visual;             /* 0x34 */
     AIOwn<clPlayCamera> camera;              /* 0x38 */
     AIOwn<KartEffectFadeTransit> fade;                /* 0x3c */
     AIOwn<ItemStateBlock> stateBlock;             /* 0x40 */
@@ -77,7 +77,7 @@ public:
     float GetCurrentSpeed() const;
     float *GetTransformMatrix();
     KartMovement *GetMovement();
-    TornadoEffect *GetTornado();
+    KartVisual *GetVisual();
     KartDriver *GetDriver();
     unsigned char IsInWarpZone();
     unsigned char IsAirborne();

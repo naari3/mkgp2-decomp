@@ -19,7 +19,7 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
-#include "game/types/TornadoEffect.h"
+#include "game/types/KartVisual.h"
 #include "game/KartItem.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartTuningEntry.h"
@@ -80,10 +80,10 @@ float g_enemyType2SteerGain = DegToRad(5.0f);
 /* 0x801F0BD4 */
 
 /* 0x801F0644 */
-clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornado,int kart,int pathIndex,int character) {
+clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,int kart,int pathIndex,int character) {
     path.reset(new PathFollower(owner,kart));
     this->owner=owner;
-    this->tornado=tornado;
+    this->visual=visual;
     kartId=kart;
     pathId=pathIndex;
     active=1;
@@ -168,7 +168,7 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornad
 
 /* 0x801F05A8 */
 clEnemyRunInterface::~clEnemyRunInterface() {
-    tornado = 0;
+    visual = 0;
     owner = 0;
 }
 
@@ -756,7 +756,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
             position.y = delta.y + position.y;
             position.z = delta.z + position.z;
             --startDashFrames;
-            tornado->SetWarpTransit(1);
+            visual->SetWarpTransit(1);
             return;
         }
     } else if (0.0f < startDashSpeed) {
@@ -795,8 +795,8 @@ void clEnemyRunInterface::ApplyMovementForce() {
     } else if (itemBoost != 0) {
         boostTimer = 120;
     }
-    if (itemBoost == 2) tornado->SetWarpTransit(1);
-    else tornado->SetWarpTransit(0);
+    if (itemBoost == 2) visual->SetWarpTransit(1);
+    else visual->SetWarpTransit(0);
 }
 
 /* 0x801EDFEC..0x801EE36C */
@@ -1284,7 +1284,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     if (!hit) return 0;
     KartDriver *render = owner;
     ItemEffectBus *effects = render->itemBus;
-    TornadoEffect *reaction = tornado;
+    KartVisual *reaction = visual;
     if (ItemEffectFlags(effects).Has(ITEMFX_HEAVY_KINOKO)) return 1;
     if (ItemEffectFlags(collidedKart->itemBus).Has(ITEMFX_REIKONKA)
         || ItemEffectFlags(effects).Has(ITEMFX_REIKONKA)) return 0;
@@ -1534,8 +1534,8 @@ int clEnemyRunInterface::GetWaypointIndex() const {
 }
 
 /* 0x801EC65C */
-clEnemyRunType1::clEnemyRunType1(KartDriver *owner, TornadoEffect *tornado, int kart, int pathIndex, int character)
-    : clEnemyRunInterface(owner, tornado, kart, pathIndex, character) {}
+clEnemyRunType1::clEnemyRunType1(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character)
+    : clEnemyRunInterface(owner, visual, kart, pathIndex, character) {}
 
 /* 0x801EC5A4 */
 float clEnemyRunType1::CalcSteering(float scale) {
@@ -1561,8 +1561,8 @@ float clEnemyRunType1::CalcSteering(float scale) {
 }
 
 /* 0x801EC568 */
-clEnemyRunType2::clEnemyRunType2(KartDriver *owner, TornadoEffect *tornado, int kart, int pathIndex, int character)
-    : clEnemyRunInterface(owner, tornado, kart, pathIndex, character) {}
+clEnemyRunType2::clEnemyRunType2(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character)
+    : clEnemyRunInterface(owner, visual, kart, pathIndex, character) {}
 
 /* 0x801EC4B0 */
 float clEnemyRunType2::CalcSteering(float input) {

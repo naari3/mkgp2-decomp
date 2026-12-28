@@ -1012,7 +1012,7 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
     }
 };
 
-#include "game/types/TornadoEffect.h"
+#include "game/types/KartVisual.h"
 
 struct SceneCacheEntry {
     unsigned int key;  /* id | type << 29 */
@@ -1163,7 +1163,7 @@ public:
     virtual ~clCSPartsKart();
     virtual int Respond(float *x, float *y, float *z);
     KartDriver *robj;
-    TornadoEffect *effect;
+    KartVisual *effect;
     float mtx[3][4];
     float pos[3];
 
@@ -1174,7 +1174,7 @@ public:
         pos[2] = 0.0f;
         robj = new KartDriver;
         robj->InitFull(0, id, mtx, slot, 0, 0);
-        effect = new TornadoEffect(0, robj, 0.0f, 0.0f, id, 1, 0.0f);
+        effect = new KartVisual(0, robj, 0.0f, 0.0f, id, 1, 0.0f);
     }
 };
 
@@ -1249,7 +1249,7 @@ public:
     unsigned int keyIdx;
     float keyT;
     KartDriver *drivers[6];
-    TornadoEffect *effects[6];
+    KartVisual *effects[6];
     float mtx[6][3][4];
     HSD_JObj *jobjs[6];
     unsigned char hidden[6];
@@ -1495,7 +1495,7 @@ public:
     LObjList *lists[21];
     clNormal3D *models[21];
     KartDriver *drivers[11];
-    TornadoEffect *effects[11];
+    KartVisual *effects[11];
     float mtx[11][3][4];
     unsigned char active[11];
     char pad397;
@@ -2975,7 +2975,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
             if (drivers[i] != 0) {
                 drivers[i]->InitModels(0, g_salesKarts[i].character, mtx[i], i, 0, 0);
             }
-            effects[i] = new TornadoEffect(0, drivers[i], 0.0f, 0.0f, g_salesKarts[i].character, 1, 0.0f);
+            effects[i] = new KartVisual(0, drivers[i], 0.0f, 0.0f, g_salesKarts[i].character, 1, 0.0f);
             effects[i]->ResetTireStrength(0.0f, 1.0f);
             if (i == 0) {
                 g_playerRenderObj = drivers[i];
@@ -3501,7 +3501,7 @@ extern "C" void clCSPartsSales2_ApplyScriptPart(clCSPartsSales2 *self, int part,
                 if (self->drivers[i] != 0) {
                     self->drivers[i]->InitModels(0, k[i].character, self->mtx[i], i, 0, 2);
                 }
-                self->effects[i] = new TornadoEffect(0, self->drivers[i], 0.0f, 0.0f, k[i].character, 1, 0.0f);
+                self->effects[i] = new KartVisual(0, self->drivers[i], 0.0f, 0.0f, k[i].character, 1, 0.0f);
                 self->effects[i]->ResetTireStrength(0.0f, 1.0f);
                 if (i == 0) {
                     g_playerRenderObj = self->drivers[i];
@@ -4220,7 +4220,7 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
         PSMTXIdentity(mtx[i]);
         drivers[i] = new KartDriver;
         drivers[i]->InitModels(0, g_opDemoCharacters[i], mtx[i], i, 0, 0);
-        effects[i] = new TornadoEffect(0, drivers[i], 0.0f, 0.0f, g_opDemoCharacters[i], 1, 0.0f);
+        effects[i] = new KartVisual(0, drivers[i], 0.0f, 0.0f, g_opDemoCharacters[i], 1, 0.0f);
         jobjs[i] = 0;
         effects[i]->SuppressTireEffect();
         hidden[i] = 1;

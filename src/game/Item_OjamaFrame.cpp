@@ -37,216 +37,11 @@
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
 
-static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
-        self->step++;
-    case ITEM_STEP_RUN:
-        Item_EaseScale(self, 2.0f);
-        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
-        }
-        break;
-    }
-}
-
-static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
-    }
-}
-
-static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        self->rotation.z = 0.785398f;
-        sub->timers[0] = 10;
-        self->step++;
-    case ITEM_STEP_RUN:
-        self->velocity.y += -0.1f;
-        Item_EaseScale(self, 2.0f);
-        if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
-            }
-        }
-        break;
-    }
-}
-
-void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
-    float m[4][4];
-    Vec v;
-    float t;
-
-    OJAMAFRAME_ASSERT(self != 0);
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_Stop(self);
-        sub->u14.angle = 0.0f;
-        sub->timers[0] = 600;
-        sub->timers[1] = 3;
-        sub->timers[2] = 60;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (sub->timers[1] == 0) {
-        if (sub->target->itemBus->mask & ITEMFX_ITEM_STRUCK) {
-            sub->timers[0] = 0;
-        }
-    }
-    if (sub->timers[2] == 0) {
-        if (!(sub->target->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
-            sub->timers[0] = 0;
-        }
-    }
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
-            return;
-        }
-    }
-    sub->u14.angle = BuildOrientationFromYaw(0.087266445f + sub->u14.angle);
-    v.x = 10.0f * (float)cos(sub->u14.angle);
-    t = sin(2.0f * sub->u14.angle);
-    v.y = 5.0f * t + 5.0f;
-    v.z = 10.0f * (float)sin(sub->u14.angle);
-    Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
-    Mtx44_TransformVec3(&self->position, m, v);
-    Item_EaseScale(self, 2.0f);
-}
-
-void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
-    Vec wallResult;
-    ItemObject *o;
-
-    switch (self->subStep) {
-    case ITEM_STEP_SETUP:
-        Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
-        sub->timers[0] = 300;
-        sub->timers[1] = 0;
-        self->subStep++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-    Item_AccelForClass(self, 17.0f, 22.0f);
-    RaceVoice_OnItemMove(&self->position.x);
-    Item_EaseScale(self, 2.0f);
-    switch (ItemCollision_Check(self)) {
-    case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ITEM_OJAMA_FRAME, 0);
-        Item_HitOffKeepTarget(self, &sub->target);
-        ItemHit_Dispatch(self, 0, &self->position, sub->target);
-        if (sub->target->effectsEnabled != 0) {
-            o = ItemObject_AllocFromPool(OjamaScreen_Update);
-            OjamaScreen_BindKarts(o, sub->driver, sub->target);
-        }
-        if (sub->target->effectsEnabled == 0) {
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 0;
-            return;
-        }
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
-        return;
-    case ITEMCOLL_BLOCKED:
-        RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
-        Item_HitOff(self);
-        self->velocity.x *= 0.2f;
-        self->velocity.z *= 0.2f;
-        self->velocity.y = 2.0f;
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = 1;
-        return;
-    case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-        sub->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                        self->velocity);
-        self->rotation.y = Vec3_ToYaw(&self->velocity);
-        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-        ItemTracker_SetTrackPhase(self, 0);
-        sub->timers[1] = 5;
-        break;
-    case ITEMCOLL_NO_HIT:
-        ItemTracker_SetTrackPhase(self, 1);
-        break;
-    }
-    if (sub->timers[1] == 0) {
-        ItemTracker_SetTrackPhase(self, 1);
-    }
-    if ((int)self->hitState == ITEMHIT_HIT) {
-        Item_HitOff(self);
-        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
-            Item_ApplyHitImpulse(self);
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
-            self->velocity.y = 2.0f;
-            SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 4;
-            return;
-        }
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = 6;
-        return;
-    }
-    if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
-        Item_HitOff(self);
-        Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
-        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = 7;
-        return;
-    }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-        Item_HitOff(self);
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
-        return;
-    }
-    if (sub->timers[0] != 0) {
-        return;
-    }
-    Item_HitOff(self);
-    self->state = ITEM_STATE_REACT;
-    self->step = ITEM_STEP_SETUP;
-    self->mode = 5;
-}
+static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub);
+static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
+static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub);
+void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
+void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 
 void Item_Tick_OjamaFrame(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
@@ -347,4 +142,203 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
         }
     }
     ItemObject_TickTimers(sub->timers);
+}
+
+void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
+    Vec wallResult;
+    ItemObject *o;
+
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        Item_HitOnWithShadow(self);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        sub->timers[0] = 300;
+        sub->timers[1] = 0;
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+    Item_AccelForClass(self, 17.0f, 22.0f);
+    RaceVoice_OnItemMove(&self->position.x);
+    Item_EaseScale(self, 2.0f);
+    switch (ItemCollision_Check(self)) {
+    case ITEMCOLL_HIT:
+        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ITEM_OJAMA_FRAME, 0);
+        Item_HitOffKeepTarget(self, &sub->target);
+        ItemHit_Dispatch(self, 0, &self->position, sub->target);
+        if (sub->target->effectsEnabled != 0) {
+            o = ItemObject_AllocFromPool(OjamaScreen_Update);
+            OjamaScreen_BindKarts(o, sub->driver, sub->target);
+        }
+        if (sub->target->effectsEnabled == 0) {
+            self->state = ITEM_STATE_REACT;
+            self->step = ITEM_STEP_SETUP;
+            self->mode = 0;
+            return;
+        }
+        Item_Finish(self);
+        return;
+    case ITEMCOLL_BLOCKED:
+        RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+        Item_HitOff(self);
+        self->velocity.x *= 0.2f;
+        self->velocity.z *= 0.2f;
+        self->velocity.y = 2.0f;
+        self->state = ITEM_STATE_REACT;
+        self->step = ITEM_STEP_SETUP;
+        self->mode = 1;
+        return;
+    case ITEMCOLL_DEFLECTED:
+        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+        sub->homing = 0;
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                        self->velocity);
+        self->rotation.y = Vec3_ToYaw(&self->velocity);
+        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+        ItemTracker_SetTrackPhase(self, 0);
+        sub->timers[1] = 5;
+        break;
+    case ITEMCOLL_NO_HIT:
+        ItemTracker_SetTrackPhase(self, 1);
+        break;
+    }
+    if (sub->timers[1] == 0) {
+        ItemTracker_SetTrackPhase(self, 1);
+    }
+    if ((int)self->hitState == ITEMHIT_HIT) {
+        Item_HitOff(self);
+        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
+            Item_ApplyHitImpulse(self);
+            self->velocity.x *= 0.2f;
+            self->velocity.z *= 0.2f;
+            self->velocity.y = 2.0f;
+            SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+            self->state = ITEM_STATE_REACT;
+            self->step = ITEM_STEP_SETUP;
+            self->mode = 4;
+            return;
+        }
+        self->state = ITEM_STATE_REACT;
+        self->step = ITEM_STEP_SETUP;
+        self->mode = 6;
+        return;
+    }
+    if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
+        Item_HitOff(self);
+        Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
+        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+        self->state = ITEM_STATE_REACT;
+        self->step = ITEM_STEP_SETUP;
+        self->mode = 7;
+        return;
+    }
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
+        Item_HitOff(self);
+        Item_Finish(self);
+        return;
+    }
+    if (sub->timers[0] != 0) {
+        return;
+    }
+    Item_HitOff(self);
+    self->state = ITEM_STATE_REACT;
+    self->step = ITEM_STEP_SETUP;
+    self->mode = 5;
+}
+
+void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
+    float m[4][4];
+    Vec v;
+    float t;
+
+    OJAMAFRAME_ASSERT(self != 0);
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_Stop(self);
+        sub->u14.angle = 0.0f;
+        sub->timers[0] = 600;
+        sub->timers[1] = 3;
+        sub->timers[2] = 60;
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (sub->timers[1] == 0) {
+        if (sub->target->itemBus->mask & ITEMFX_ITEM_STRUCK) {
+            sub->timers[0] = 0;
+        }
+    }
+    if (sub->timers[2] == 0) {
+        if (!(sub->target->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
+            sub->timers[0] = 0;
+        }
+    }
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha = self->sprite.alpha - 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = ITEM_STATE_DONE;
+            self->step = ITEM_STEP_SETUP;
+            return;
+        }
+    }
+    sub->u14.angle = BuildOrientationFromYaw(0.087266445f + sub->u14.angle);
+    v.x = 10.0f * (float)cos(sub->u14.angle);
+    t = sin(2.0f * sub->u14.angle);
+    v.y = 5.0f * t + 5.0f;
+    v.z = 10.0f * (float)sin(sub->u14.angle);
+    Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
+    Mtx44_TransformVec3(&self->position, m, v);
+    Item_EaseScale(self, 2.0f);
+}
+
+static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        self->rotation.z = 0.785398f;
+        sub->timers[0] = 10;
+        self->step++;
+    case ITEM_STEP_RUN:
+        self->velocity.y += -0.1f;
+        Item_EaseScale(self, 2.0f);
+        if (sub->timers[0] == 0) {
+            if (Item_FadeStep(self, 0.1f)) {
+                Item_Finish(self);
+            }
+        }
+        break;
+    }
+}
+
+static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
+    }
+}
+
+static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        self->step++;
+    case ITEM_STEP_RUN:
+        Item_EaseScale(self, 2.0f);
+        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
+        if (Item_FadeStep(self, 0.1f)) {
+            Item_Finish(self);
+        }
+        break;
+    }
 }

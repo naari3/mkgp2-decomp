@@ -15,7 +15,7 @@ struct DemoMode {
     HSD_JObj *joint;
     HSD_JObj *joints[5];
     KartDriver *driver;
-    TornadoEffect *tornado;
+    KartVisual *visual;
     Mtx matrix;
     HSD_JObj *anchor;
     void *vfx;

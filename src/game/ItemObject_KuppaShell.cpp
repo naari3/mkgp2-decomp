@@ -37,72 +37,60 @@ struct SpriteSlot;
 struct KartDriver;
 struct Vec;
 
+static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
+static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w);
+void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
+
+/* ItemObject_Tick_KuppaShell (0x800F1F84): per-frame tick of the
+ * Kuppa (Bowser) shell. State 1 is held/flying, state 2 dispatches on how
+ * it left the flying state: tether back to the kart, break into a shell
+ * pile, or keep rolling while it fades out. */
+void ItemObject_Tick_KuppaShell(ItemObject *self) {
+    KuppaShellWork *w = (KuppaShellWork *)(self->work);
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x45); /* it_n_01_koopa_shell.dat */
+        self->sprite.SetJointVisibilityByName("it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
+        self->sprite.SetJointVisibilityByName("it_n_01_koware_joint", JOBJ_HIDDEN, 1);
+        Item_StartActiveWithPriority(self, 4);
+    case ITEM_STATE_ACTIVE:
+        KuppaShell_State1_Held(self, w);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_TETHER:
+            KuppaShell_TetherToKart(self, w);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            ShellPile_Spawn(self, (ItemWorkCommon *)w);
+            Item_Finish(self);
+            break;
+        case ITEM_REACT_WALL:
+            ShellPile_Spawn(self, (ItemWorkCommon *)w);
+            Item_Finish(self);
+            break;
+        case ITEM_REACT_FELL:
+            KuppaShell_RollFade(self, w);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            KuppaShell_RollFade(self, w);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
+    }
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(w->timers);
+}
+
 static inline void KuppaShell_StopRollSE(KuppaShellWork *w) {
     if (w->seCh >= 0) {
         SoundMgr_StopSE_OrSpecial(0xB2, w->seCh);
         w->seCh = -1;
-    }
-}
-
-/* Plain static helpers of ItemObject_Tick_KuppaShell, inlined there:
- * defined here, their constants open the unit's pool. */
-static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        w->tether = 0.0f;
-        w->tetherScale = self->scale;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
-        Item_Finish(self);
-    }
-}
-
-static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
-    Vec n;
-    int landed;
-    float gy;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            w->timers[0] = 10;
-        } else {
-            w->timers[0] = 0;
-        }
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (w->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-            return;
-        }
-    }
-    self->velocity.y += -0.2f;
-    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
-                            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
-    self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
-    Item_EaseScale(self, 8.0f);
-    if (Item_CheckWallCollision(self, &n, 0)) {
-        Item_BounceOffWall(0.5f, 0.0f, self, n, 0, 0);
-    }
-    if (Item_AdvanceFallingDrop(self, 2.5f, &landed, &gy) && landed != 0) {
-        self->velocity.y *= 0.1f;
-        self->rotation.z =
-            Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
-        if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
-            if (0.0f < self->rotation.z) {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
-            } else {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + self->rotation.z));
-            }
-        }
     }
 }
 
@@ -251,49 +239,63 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
     }
 }
 
-/* ItemObject_Tick_KuppaShell (0x800F1F84): per-frame tick of the
- * Kuppa (Bowser) shell. State 1 is held/flying, state 2 dispatches on how
- * it left the flying state: tether back to the kart, break into a shell
- * pile, or keep rolling while it fades out. */
+static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
+    Vec n;
+    int landed;
+    float gy;
 
-void ItemObject_Tick_KuppaShell(ItemObject *self) {
-    KuppaShellWork *w = (KuppaShellWork *)(self->work);
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x45); /* it_n_01_koopa_shell.dat */
-        self->sprite.SetJointVisibilityByName("it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
-        self->sprite.SetJointVisibilityByName("it_n_01_koware_joint", JOBJ_HIDDEN, 1);
-        Item_StartActiveWithPriority(self, 4);
-    case ITEM_STATE_ACTIVE:
-        KuppaShell_State1_Held(self, w);
-        break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_TETHER:
-            KuppaShell_TetherToKart(self, w);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            ShellPile_Spawn(self, (ItemWorkCommon *)w);
-            Item_Finish(self);
-            break;
-        case ITEM_REACT_WALL:
-            ShellPile_Spawn(self, (ItemWorkCommon *)w);
-            Item_Finish(self);
-            break;
-        case ITEM_REACT_FELL:
-            KuppaShell_RollFade(self, w);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            KuppaShell_RollFade(self, w);
-            break;
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            w->timers[0] = 10;
+        } else {
+            w->timers[0] = 0;
         }
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    if (w->timers[0] == 0) {
+        if (Item_FadeStep(self, 0.05f)) {
+            Item_Finish(self);
+            return;
+        }
+    }
+    self->velocity.y += -0.2f;
+    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+                            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+    self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
+    Item_EaseScale(self, 8.0f);
+    if (Item_CheckWallCollision(self, &n, 0)) {
+        Item_BounceOffWall(0.5f, 0.0f, self, n, 0, 0);
+    }
+    if (Item_AdvanceFallingDrop(self, 2.5f, &landed, &gy) && landed != 0) {
+        self->velocity.y *= 0.1f;
+        self->rotation.z =
+            Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
+        if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+            if (0.0f < self->rotation.z) {
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
+            } else {
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + self->rotation.z));
+            }
+        }
+    }
+}
+
+/* Plain static helpers of ItemObject_Tick_KuppaShell, inlined there:
+ * defined here, their constants open the unit's pool. */
+static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(self);
+        w->tether = 0.0f;
+        w->tetherScale = self->scale;
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
+        Item_Finish(self);
+    }
 }

@@ -19,7 +19,7 @@ struct ItemEffectBus {
     float position[3];
     float bonkPosition[3];
     float timer48;
-    int heldItemType;      /* the held item (GabyouItemHeld); passed to the rub star while ITEMFX_KIN_STUCK is set (TornadoEffect) */
+    int heldItemType;      /* the held item (GabyouItemHeld); passed to the rub star while ITEMFX_KIN_STUCK is set (KartVisual) */
     int struckFrames;
     ItemEffectBus(struct KartDriver *driver);
     /* Copied by value where the face effects test the hit bits

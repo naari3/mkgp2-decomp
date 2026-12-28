@@ -8,13 +8,6 @@ extern "C" int vsprintf(char *, const char *, va_list); /* MSL_C/printf.h needs 
 
 #include "game/types/BackupData.h"
 
-
-void OSPanic(const char *file, int line, const char *msg, ...) {
-}
-
-void OSReport(const char *msg, ...) {
-}
-
 void DebugPrintf(const char *fmt, ...) {
     char buf[1028];
     va_list args;
@@ -28,4 +21,10 @@ void DebugPrintf(const char *fmt, ...) {
         OSRestoreInterrupts(enabled);
         OSReport(buf);
     }
+}
+
+void OSReport(const char *msg, ...) {
+}
+
+void OSPanic(const char *file, int line, const char *msg, ...) {
 }

@@ -69,16 +69,16 @@ clCSPartsChallenge::clCSPartsChallenge() {
     PreloadResource(g_resultCupSpriteRes[idx]);
     PreloadResource(g_resultCupModelRes[idx][0]);
     PreloadResource(g_resultCupModelRes[idx][1]);
-    PreloadResource(0x14E5);
-    PreloadResource(0x14F5);
-    PreloadResource(0x1CDA);
-    PreloadResource(0x1CDD);
+    PreloadResource(RES_AWARD_BANNER);
+    PreloadResource(RES_AWARD_BANNER_ALPHA);
+    PreloadResource(RES_INVITE_LETTER);
+    PreloadResource(RES_INVITE_LETTER_ALPHA);
     SpriteGroup_CreateOrInit(&anims[0], &sResultFxGroup0Id, 0, 320.0f, 120.0f);
     SpriteGroup_CreateOrInit(&anims[2], &sResultFxGroup2Id, 1, 302.0f, 120.0f);
     anims[2]->sprite->alpha = 0.0f;
     sprite = 0;
-    PreloadResource(0x14E5);
-    PreloadResource(0x1CDA);
+    PreloadResource(RES_AWARD_BANNER);
+    PreloadResource(RES_INVITE_LETTER);
     {
         TextManager tm;
         tm.SetTexture(GetLangText(LANG_INVITE_CLEARED, -1), Cup_GetName(cup, -1));
@@ -109,10 +109,10 @@ clCSPartsChallenge::~clCSPartsChallenge() {
     ReleaseResource(g_resultCupSpriteRes[idx]);
     ReleaseResource(g_resultCupModelRes[idx][0]);
     ReleaseResource(g_resultCupModelRes[idx][1]);
-    ReleaseResource(0x14E5);
-    ReleaseResource(0x14F5);
-    ReleaseResource(0x1CDA);
-    ReleaseResource(0x1CDD);
+    ReleaseResource(RES_AWARD_BANNER);
+    ReleaseResource(RES_AWARD_BANNER_ALPHA);
+    ReleaseResource(RES_INVITE_LETTER);
+    ReleaseResource(RES_INVITE_LETTER_ALPHA);
 }
 
 void clCSPartsChallenge::Update() {
@@ -237,8 +237,8 @@ void clCSPartsChallenge::DrawTitle(float fade) {
     char buf[0x80];
     int len;
 
-    Draw2D_SpriteScaledRGBA(obj, 320.0f, 373.0f, 1.25f, 1.0f, 1.0f, 1.0f, 1.0f, fade, 0x14E5, 0);
-    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, fade, 0x1CDA, 0);
+    Draw2D_SpriteScaledRGBA(obj, 320.0f, 373.0f, 1.25f, 1.0f, 1.0f, 1.0f, 1.0f, fade, RES_AWARD_BANNER, 0);
+    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, fade, RES_INVITE_LETTER, 0);
     k = 0.0f;
     if (t3 >= 90.0f) {
         t3 = 0.0f;
@@ -248,7 +248,7 @@ void clCSPartsChallenge::DrawTitle(float fade) {
             k = 1.0f - (k - 1.0f);
         }
     }
-    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, k, 0x1CDA, 2);
+    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, k, RES_INVITE_LETTER, 2);
     ctx = TextRenderer_GetInstance();
     TextManager tm;
     tm.SetAlign(1);

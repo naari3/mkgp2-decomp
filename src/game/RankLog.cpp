@@ -771,8 +771,7 @@ void DetermineTitle(unsigned char mode) {
     int i;
 
     if (g_backupData.region == 2 || (g_backupData.region == 1 && g_backupData.cardRw == 0)) {
-        g_stagingTitleId = 0;
-        g_titleParam = 0;
+        SetTitle(0, 0);
         g_nameId = 0;
         return;
     }
@@ -949,8 +948,7 @@ extern "C++" void clRankLog::Reset()
 extern "C++" void clRankLog::ResetRaceStagingState()
 {
     g_titleResultDetermined = 0;
-    g_stagingTitleId = 0;
-    g_titleParam = 0;
+    SetTitle(0, 0);
     g_nameId = 0;
     g_rankingPosition = -1;
     g_titleStagingFlag0 = 0;

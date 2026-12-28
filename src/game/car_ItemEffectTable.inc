@@ -117,7 +117,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         return 1;
     }
     this->itemId = itemId;
-    this->owner->tornado.p->SetPrimaryItemVisual(this->itemId, 1);
+    this->owner->visual.p->SetPrimaryItemVisual(this->itemId, 1);
     this->owner->audio.p->PlayThrowConfirmSE(this->itemId);
     this->owner->driver.p->itemBus->ApplyItemConfirm(this->itemId);
     return 2;
@@ -221,7 +221,7 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
     owner = this->owner;
     id = lane->itemId;
     if (id >= 0) {
-        owner->tornado.get()->ClearItemVisual(id);
+        owner->visual.get()->ClearItemVisual(id);
         owner->audio.get()->StopSEByItemId(id);
         owner->driver->itemBus->ApplyItemEventClear(id);
         steering->ReleaseAndClear();
@@ -375,7 +375,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                 switch (camk) {
                 case ITEMCAM_SPIN:
                     owner->camera.p->TriggerSpinFlash();
-                    owner->tornado.p->SetSquashY(0.5f);
+                    owner->visual.p->SetSquashY(0.5f);
                     break;
                 case ITEMCAM_FADE: {
                     clScreenEffect *cam;
@@ -502,7 +502,7 @@ inline void ItemEffectLane::ApplyEffects(clCarObject *owner, struct clEffectStee
                 switch (camk) {
                 case ITEMCAM_SPIN:
                     owner->camera.p->TriggerSpinFlash();
-                    owner->tornado.p->SetSquashY(0.5f);
+                    owner->visual.p->SetSquashY(0.5f);
                     break;
                 case ITEMCAM_FADE: {
                     clScreenEffect *cam;
@@ -539,7 +539,7 @@ inline void ItemEffectLane::Resume(clCarObject *owner, struct clEffectSteering *
                                    struct clEffectSpeed *speed, unsigned char kind) {
     if (itemId >= 0) {
         ApplyEffects(owner, steering, speed, kind, 0);
-        owner->tornado.p->SetSecondaryItemVisual(itemId, 1);
+        owner->visual.p->SetSecondaryItemVisual(itemId, 1);
     }
 }
 
@@ -575,13 +575,13 @@ static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
 
 inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
     ItemEffectBus *bus;
-    TornadoEffect *fx;
+    KartVisual *fx;
     unsigned char hit;
     float s;
     float c;
 
     bus = this->owner->driver->itemBus;
-    fx = this->owner->tornado.p; /* the member itself: get() here makes fx and the bus trade r30/r31 */
+    fx = this->owner->visual.p; /* the member itself: get() here makes fx and the bus trade r30/r31 */
     {
         unsigned long long fl = bus->mask;
         if (Flags_Test(fl, ITEMFX_RAI_UN) == 1 && Flags_Test(fl, ITEMFX_THUNDER_SHOCK) == 1) {
@@ -659,7 +659,7 @@ int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCa
         return desc->itemId;
     }
     if ((unsigned char)ItemObject_GetWorkByte(itemObj, 0) == 0) {
-        owner->tornado.get()->SetSquashY(0.01f);
+        owner->visual.get()->SetSquashY(0.01f);
         ((clEffectSpeed *)speedEffect)->ApplySpeedScale(0.1f, 0.6f);
     } else {
         KartMovement *mov;

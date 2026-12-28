@@ -1,6 +1,6 @@
 /*
  * In-race item banner @ 0x8024F618..0x802506F8, for the local player's
- * kart only: TornadoEffect::Tick passes itemBus->heldItemType through
+ * kart only: KartVisual::Tick passes itemBus->heldItemType through
  * KartDriver::BroadcastParamToCarAndISE to Show, and the banner appears for a
  * time bomb (ITEM_JIGEN_BAKUDAN_SMALL / _BIG), ITEM_HANDLE_KIN or
  * ITEM_MEMAI_KIN. Not a result screen banner.

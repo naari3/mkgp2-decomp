@@ -441,18 +441,7 @@ void Effect_SmokeCloud_Update(DrawEffect *e) {
         }
         e->Free();
     } else {
-        if (set->timers[0]) {
-            set->timers[0]--;
-        }
-        if (set->timers[1]) {
-            set->timers[1]--;
-        }
-        if (set->timers[2]) {
-            set->timers[2]--;
-        }
-        if (set->timers[3]) {
-            set->timers[3]--;
-        }
+        DrawEffect_TickTimers(set->timers);
     }
 }
 
@@ -501,18 +490,7 @@ void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alph
         p->slot.alpha = p->work.puff.fade * alpha;
         p->slot.SetPositionFromVec(p->pos);
         p->slot.SetScaleUniform(p->scale);
-        if (p->work.timers[0]) {
-            p->work.timers[0]--;
-        }
-        if (p->work.timers[1]) {
-            p->work.timers[1]--;
-        }
-        if (p->work.timers[2]) {
-            p->work.timers[2]--;
-        }
-        if (p->work.timers[3]) {
-            p->work.timers[3]--;
-        }
+        DrawEffect_TickTimers(p->work.timers);
     }
 }
 

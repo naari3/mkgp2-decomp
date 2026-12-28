@@ -6,7 +6,7 @@
 struct clACamera;
 struct clNormal3D;
 struct KartDriver;
-struct TornadoEffect;
+struct KartVisual;
 struct HSD_JObj;
 struct DemoVfx;
 #include "game/types/MtxTypes.h"
@@ -23,7 +23,7 @@ struct clCGameDemoKP : clCGameDemo {
     HSD_JObj *joint;
     HSD_JObj *effectJoints[5];
     KartDriver *driver;
-    TornadoEffect *tornado;
+    KartVisual *visual;
     Mtx matrix;
     HSD_JObj *anchor;
     DemoVfx *vfx;

@@ -7,54 +7,123 @@ extern "C" {
 const char *g_acLibVersion = "\nacLib Ver.0.76 Build:Feb  6 2007 22:36:18\n";
 }
 
-extern "C" int acLibUpdateMedia(void) {
-    NetResetState *rs = Net_GetResetState();
-    int reset = 0;
-    unsigned int error;
-    switch (rs->kind) {
-    case 2:
-    case 3:
-        reset = 1;
-        error = 0;
-        break;
-    default:
-        if (rs->error != 0) {
-            reset = 1;
-            error = rs->error;
+/* acLib media update, initialization and shared state. */
+
+extern "C" {
+MediaConfig g_mediaConfig;
+unsigned int g_coinHistory[8];
+unsigned int g_coinPulseTimers[32];
+MediaRequestSlot g_mediaRequestSlot;
+int g_acLibCoinInputDisabled;
+int g_coinHistoryPos;
+}
+
+extern "C" void AcLib_DisableCoinInput(void) { g_acLibCoinInputDisabled = 1; }
+
+extern "C" int AcLib_Init(int a, int b, int c) {
+    int i;
+    int boards;
+    int ret;
+    g_acLibCoinInputDisabled = 0;
+    for (i = 0; i < 8; i++) {
+        g_coinHistory[i] = 0;
+        g_coinPulseTimers[i] = 0;
+    }
+    g_coinHistoryPos = 0;
+    if (g_acLibVersion == 0) {
+        return 1;
+    }
+    memset(&g_mediaConfig, 0, sizeof(g_mediaConfig));
+    g_mediaConfig.busy = a;
+    ret = AmSys_Init(a, b, c);
+    if (ret != 0) {
+        return ret;
+    }
+    while (AmJvs_InitStep() == 5) {
+        volatile int wait = 0x196E28;
+        while (wait-- != 0) {
         }
+    }
+    boards = AmJvs_GetNodeCount();
+    switch (boards) {
+    case 1:
+        AmCoin_SetChuteModes(0x20, 0);
+        g_mediaConfig.port0 = boards;
+        break;
+    case 0:
+        break;
+    case 2:
+    default:
+        AmCoin_SetChuteModes(0x10, 0x11);
+        g_mediaConfig.port0 = boards;
+        g_mediaConfig.port1 = boards - 1;
         break;
     }
-    if (reset) {
-        char info[0x30];
-        char msg[0x50];
-        if (g_mediaConfig.onReset != 0 && g_mediaConfig.onReset(error) == 0) {
-            return 0;
+    return 0;
+}
+
+extern "C" void AcLib_Shutdown(void) { AmSys_Shutdown(); }
+
+static inline void CopyMediaRequest(MediaRequest *dst, const MediaRequest *src) {
+    dst->state = src->state;
+    STRUCT_COPY(&dst->params, &src->params);
+    dst->len = src->len;
+}
+
+/* Takes the next media request from the queue and runs it. */
+static inline void AcLib_RunMediaRequest(void) {
+    if (g_mediaRequestSlot.req.state == 0) {
+        MediaRequest *req = AmCoin_PopEvent();
+        if (req == 0) {
+            return;
         }
-        sprintf(msg, "acLibUpdateMedia - Reset request has come.[Error %d]\n", rs->error);
-        OSReport(msg);
-        memset(info, 0, sizeof(info));
-        if (rs->kind == 3) {
-            DVDCmd67Sync(info, 1);
-        } else {
-            DVDCmd67Sync(info, 0);
+        CopyMediaRequest(&g_mediaRequestSlot.req, req);
+    }
+    {
+        MediaRequest *cur = &g_mediaRequestSlot.req;
+        switch ((int)cur->state) {
+        case 1: {
+            int port;
+            if (cur->params.port == 2) {
+                port = g_mediaConfig.port1;
+            } else {
+                port = g_mediaConfig.port0;
+            }
+            if (AmJvs_DecCoin(port, cur->params.arg, cur->len) == 0) {
+                cur->state = 0;
+            }
+            break;
         }
-        AmSys_Shutdown();
-        DIKey_Restore();
-        GXAbortFrame();
-        VISetBlack(1);
-        VIFlush();
-        VIWaitForRetrace();
-        if (rs->kind == 3) {
-            OSResetSystem(0, 0, 0);
-        } else {
-            OSResetSystem(0, 0, 0);
+        case 2:
+            break;
         }
+    }
+}
+
+extern "C" int AcLib_Update(void) {
+    if (AmSys_IsReady()) {
+        AmJvs_Update();
+        if (g_mediaConfig.busy == 0) {
+            int boards = AmJvs_GetNodeCount();
+            if (boards) {
+                AcLib_PollBoardCoins(boards, 1);
+                int second = boards - 1;
+                if (second > 0) {
+                    AcLib_PollBoardCoins((unsigned char)second, 2);
+                }
+            }
+            AcLib_RunMediaRequest();
+            AmSys_SaveCoinBackup();
+        }
+        if (AmSys_IsStarted()) {
+            acLibUpdateMedia();
+        }
+        AmSys_Update();
     }
     return 0;
 }
 
 /* acLib JVS coin and service input polling. */
-
 static inline void ReadCoinPulse(unsigned int service, unsigned int *counts, int channel, unsigned int &pressed) {
     unsigned int mask = 1u << channel;
     if (!(service & mask)) {
@@ -145,118 +214,48 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
     return 0;
 }
 
-/* acLib media update, initialization and shared state. */
-
-extern "C" {
-MediaConfig g_mediaConfig;
-unsigned int g_coinHistory[8];
-unsigned int g_coinPulseTimers[32];
-MediaRequestSlot g_mediaRequestSlot;
-int g_acLibCoinInputDisabled;
-int g_coinHistoryPos;
-}
-
-static inline void CopyMediaRequest(MediaRequest *dst, const MediaRequest *src) {
-    dst->state = src->state;
-    STRUCT_COPY(&dst->params, &src->params);
-    dst->len = src->len;
-}
-
-/* Takes the next media request from the queue and runs it. */
-static inline void AcLib_RunMediaRequest(void) {
-    if (g_mediaRequestSlot.req.state == 0) {
-        MediaRequest *req = AmCoin_PopEvent();
-        if (req == 0) {
-            return;
-        }
-        CopyMediaRequest(&g_mediaRequestSlot.req, req);
-    }
-    {
-        MediaRequest *cur = &g_mediaRequestSlot.req;
-        switch ((int)cur->state) {
-        case 1: {
-            int port;
-            if (cur->params.port == 2) {
-                port = g_mediaConfig.port1;
-            } else {
-                port = g_mediaConfig.port0;
-            }
-            if (AmJvs_DecCoin(port, cur->params.arg, cur->len) == 0) {
-                cur->state = 0;
-            }
-            break;
-        }
-        case 2:
-            break;
-        }
-    }
-}
-
-extern "C" int AcLib_Update(void) {
-    if (AmSys_IsReady()) {
-        AmJvs_Update();
-        if (g_mediaConfig.busy == 0) {
-            int boards = AmJvs_GetNodeCount();
-            if (boards) {
-                AcLib_PollBoardCoins(boards, 1);
-                int second = boards - 1;
-                if (second > 0) {
-                    AcLib_PollBoardCoins((unsigned char)second, 2);
-                }
-            }
-            AcLib_RunMediaRequest();
-            AmSys_SaveCoinBackup();
-        }
-        if (AmSys_IsStarted()) {
-            acLibUpdateMedia();
-        }
-        AmSys_Update();
-    }
-    return 0;
-}
-
-extern "C" void AcLib_Shutdown(void) { AmSys_Shutdown(); }
-
-extern "C" int AcLib_Init(int a, int b, int c) {
-    int i;
-    int boards;
-    int ret;
-    g_acLibCoinInputDisabled = 0;
-    for (i = 0; i < 8; i++) {
-        g_coinHistory[i] = 0;
-        g_coinPulseTimers[i] = 0;
-    }
-    g_coinHistoryPos = 0;
-    if (g_acLibVersion == 0) {
-        return 1;
-    }
-    memset(&g_mediaConfig, 0, sizeof(g_mediaConfig));
-    g_mediaConfig.busy = a;
-    ret = AmSys_Init(a, b, c);
-    if (ret != 0) {
-        return ret;
-    }
-    while (AmJvs_InitStep() == 5) {
-        volatile int wait = 0x196E28;
-        while (wait-- != 0) {
-        }
-    }
-    boards = AmJvs_GetNodeCount();
-    switch (boards) {
-    case 1:
-        AmCoin_SetChuteModes(0x20, 0);
-        g_mediaConfig.port0 = boards;
-        break;
-    case 0:
-        break;
+extern "C" int acLibUpdateMedia(void) {
+    NetResetState *rs = Net_GetResetState();
+    int reset = 0;
+    unsigned int error;
+    switch (rs->kind) {
     case 2:
-    default:
-        AmCoin_SetChuteModes(0x10, 0x11);
-        g_mediaConfig.port0 = boards;
-        g_mediaConfig.port1 = boards - 1;
+    case 3:
+        reset = 1;
+        error = 0;
         break;
+    default:
+        if (rs->error != 0) {
+            reset = 1;
+            error = rs->error;
+        }
+        break;
+    }
+    if (reset) {
+        char info[0x30];
+        char msg[0x50];
+        if (g_mediaConfig.onReset != 0 && g_mediaConfig.onReset(error) == 0) {
+            return 0;
+        }
+        sprintf(msg, "acLibUpdateMedia - Reset request has come.[Error %d]\n", rs->error);
+        OSReport(msg);
+        memset(info, 0, sizeof(info));
+        if (rs->kind == 3) {
+            DVDCmd67Sync(info, 1);
+        } else {
+            DVDCmd67Sync(info, 0);
+        }
+        AmSys_Shutdown();
+        DIKey_Restore();
+        GXAbortFrame();
+        VISetBlack(1);
+        VIFlush();
+        VIWaitForRetrace();
+        if (rs->kind == 3) {
+            OSResetSystem(0, 0, 0);
+        } else {
+            OSResetSystem(0, 0, 0);
+        }
     }
     return 0;
 }
-
-extern "C" void AcLib_DisableCoinInput(void) { g_acLibCoinInputDisabled = 1; }

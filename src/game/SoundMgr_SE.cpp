@@ -7,29 +7,20 @@
 #include "game/types/CameraView.h"
 #include "game/DrawEffectPool.h"
 
-void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel) {
-    if (id != 0) {
-        if (id == 0xbf) {
-            RaceSound_CountDuckLoopBF(0);
-        } else {
-            if (channel > 0) {
-                id |= (channel & 0xf) << 27;
-            }
-            SoundMgr_Stop(id);
+/* Index of the first of the 8 channels on which the SE id is not playing,
+ * or -1 if it plays on all of them (or id is 0). */
+int SoundMgr_CountActiveSEInstances(unsigned int id) {
+    int i;
+
+    if (id == 0) {
+        return -1;
+    }
+    for (i = 0; i < 8; i++) {
+        if (!SoundMgr_IsActive(id | ((i << 27) & 0x78000000))) {
+            return i;
         }
     }
-}
-
-/* Play an SE id, tagging it with a channel number in bits 27..30. Ids 0 and
- * 0xBF are "no sound". */
-
-void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel) {
-    if (id != 0 && id != 0xbf) {
-        if (channel > 0) {
-            id |= (channel & 0xf) << 27;
-        }
-        SoundMgr_SetPos(id, &pos);
-    }
+    return -1;
 }
 
 /* SoundMgr_PlaySE_Positional @ 0x800DFD28: start a sound effect and set its
@@ -40,7 +31,6 @@ void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel) {
  * the camera-space x/z give the two pan values (64 = centre), each clamped
  * to 0..127.  SE 0xBF is special-cased; ch > 0 tags the id with a channel.
  */
-
 void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
     Vec local;
     float volume;
@@ -90,19 +80,26 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
     SoundMgr_SetSurround(se, pan_z);
 }
 
-/* Index of the first of the 8 channels on which the SE id is not playing,
- * or -1 if it plays on all of them (or id is 0). */
-
-int SoundMgr_CountActiveSEInstances(unsigned int id) {
-    int i;
-
-    if (id == 0) {
-        return -1;
+/* Play an SE id, tagging it with a channel number in bits 27..30. Ids 0 and
+ * 0xBF are "no sound". */
+void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel) {
+    if (id != 0 && id != 0xbf) {
+        if (channel > 0) {
+            id |= (channel & 0xf) << 27;
+        }
+        SoundMgr_SetPos(id, &pos);
     }
-    for (i = 0; i < 8; i++) {
-        if (!SoundMgr_IsActive(id | ((i << 27) & 0x78000000))) {
-            return i;
+}
+
+void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel) {
+    if (id != 0) {
+        if (id == 0xbf) {
+            RaceSound_CountDuckLoopBF(0);
+        } else {
+            if (channel > 0) {
+                id |= (channel & 0xf) << 27;
+            }
+            SoundMgr_Stop(id);
         }
     }
-    return -1;
 }

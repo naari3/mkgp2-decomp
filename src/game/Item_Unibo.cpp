@@ -1,3 +1,4 @@
+#include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
 #include "game/MathLib.h"
@@ -20,6 +21,38 @@
  * degrees, 10 units out. Each hits the karts it touches (5 frames apart)
  * and fades out after 600 frames, or once the kart's ITEMFX_UNIBO flag is
  * gone (checked from frame 60); the first ball carries the looping SE. */
+void Item_Tick_Unibo(ItemObject *self) {
+    ItemWorkCommon *w = &self->common;
+    int i;
+    ItemObject *o;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x84); /* it_u_05_uni.dat */
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.alpha = 0.0f;
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
+        break;
+    }
+    Item_HideInFirstPerson(self, w->driver);
+    if (w->launch) {
+        if (w->launch == 1) {
+            for (i = 0; i < 3; i++) {
+                o = ItemObject_SpawnWithAlias(ITEM_UNIBO_HIT, 0xFF);
+                if (o) {
+                    o->variant = i;
+                    o->common.owner = w->owner;
+                    o->common.driver = w->driver;
+                }
+            }
+        }
+        ItemObject_FreeToPool(self);
+    } else {
+        Item_BuildLocalTransformFromHandJoint(5.0f, 0.0f, 0.5f, self, 1);
+    }
+}
+
 void Item_Tick_UniboAttached(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     float m[4][4];
@@ -71,8 +104,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         }
     }
     if (w->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             if (w->seCh >= 0) {
                 SoundMgr_StopSE_OrSpecial(0xCC, w->seCh);
                 w->seCh = -1;
@@ -95,36 +127,4 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     self->scale = 0.8f * w->u14.t;
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
-}
-
-void Item_Tick_Unibo(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
-    int i;
-    ItemObject *o;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x84); /* it_u_05_uni.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        self->sprite.alpha = 0.0f;
-        self->state = ITEM_STATE_ACTIVE;
-    case ITEM_STATE_ACTIVE:
-        break;
-    }
-    Item_HideInFirstPerson(self, w->driver);
-    if (w->launch) {
-        if (w->launch == 1) {
-            for (i = 0; i < 3; i++) {
-                o = ItemObject_SpawnWithAlias(ITEM_UNIBO_HIT, 0xFF);
-                if (o) {
-                    o->variant = i;
-                    o->common.owner = w->owner;
-                    o->common.driver = w->driver;
-                }
-            }
-        }
-        ItemObject_FreeToPool(self);
-    } else {
-        Item_BuildLocalTransformFromHandJoint(5.0f, 0.0f, 0.5f, self, 1);
-    }
 }

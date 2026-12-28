@@ -54,7 +54,7 @@ struct RaceContextSlot {
         void *position;
     };
     /* 0x084 */ int driverIndex;
-    /* 0x088 */ unsigned int word88;
+    /* 0x088 */ unsigned int word88;  /* word88, word8C: cleared with the slot, never read */
     /* 0x08C */ unsigned int word8C;
     /* 0x090 */ int target;
     /* 0x094 */ int lockedBy;  /* index of the slot locked onto this one (-1: none) */

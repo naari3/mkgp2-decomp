@@ -34,83 +34,104 @@
  * struck directly, then pops up and fades (Item_PetitMonster_HitRebound). A
  * kart that holds it off sends it back; pushed, it circles the pusher; an
  * item, a wall, a fall or its time running out make it drop and fade. */
-static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[1], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 5.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[1], 0.0f, 0.34906578f)) {
-        Item_Finish(self);
-    }
-}
+static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
+static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
+void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub);
+void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
-static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.34906578f, self, &sub->u14.tether)) {
-        Item_Finish(self);
-    }
-}
-
-void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
-    Vec t;
+static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
+    float gy;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[1]);
-        self->step++;
-    case ITEM_STEP_RUN:
-        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-        if (sub->timers[1] == 0) {
-            if (sub->directHit) {
-                ItemHit_Dispatch(self, 0, 0, sub->target);
-            }
-            Vec pos = self->position;
-            SoundMgr_PlaySE_Positional(0xCB, pos, 0);
-            self->step++;
-            self->subStep = 0;
-        }
-        break;
-    case 2:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            sub->anchor.y = 2.0f;
-            sub->anchor.x *= 0.2f;
-            sub->anchor.z *= 0.2f;
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[1] = 10;
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            break;
+        } else {
+            sub->timers[1] = 0;
         }
-        sub->anchor.y += -0.1f;
-        Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
-        if (sub->timers[1] == 0) {
-            self->sprite.alpha = self->sprite.alpha - 0.05f;
-            if (self->sprite.alpha < 0.0f) {
-                Item_Finish(self);
-                return;
-            }
+        if (self->mode == ITEM_REACT_TIMEOUT) {
+            self->velocity.y = 0.0f;
         }
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
     }
-    Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
-    Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
+    if (sub->timers[1] == 0) {
+        if (Item_FadeStep(self, 0.05f)) {
+            Item_Finish(self);
+            return;
+        }
+    }
+    if (self->mode != ITEM_REACT_TIMEOUT) {
+        self->velocity.y += -0.1f;
+    }
+    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+        self->position.y = self->position.y + (gy - sub->u14.groundY);
+        sub->u14.groundY = gy;
+    }
     self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
     Item_EaseScale(self, 5.0f);
-    if (Kart_IsFirstPersonViewer(sub->target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
+}
+
+void Item_Tick_PetitMonster(ItemObject *self) {
+    ItemWorkCommon *sub = &self->common;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x69); /* it_t_01_petit_monster.dat */
+        self->hitPriority = 3;
+        self->hitState = ITEMHIT_OFF;
+        self->rotation.y = 0.0f;
+        sub->timers[0] = 0;
+        sub->u00.directHit = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+    case ITEM_STATE_ACTIVE:
+        Item_PetitMonster_HeldThrown(self, sub);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_PetitMonster_HitRebound(self, sub);
+            break;
+        case ITEM_REACT_TETHER:
+            PetitMonster_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_TickFallFade(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            PetitMonster_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_WALL:
+            Item_TickFallFade(self, sub);
+            break;
+        case ITEM_REACT_FELL:
+            Item_TickFallFade(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Item_TickFallFade(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
     }
+    if (sub->timers[0] == 0) {
+        sub->u00.directHit ^= 1;
+        if (sub->u00.directHit) {
+            self->sprite.SetJointVisibilityByName("item_eye1_joint", JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName("item_eye2_joint", JOBJ_HIDDEN, 1);
+        } else {
+            self->sprite.SetJointVisibilityByName("item_eye1_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("item_eye2_joint", JOBJ_HIDDEN, 0);
+        }
+        sub->timers[0] = 30;
+    }
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(sub->timers);
 }
 
 void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
@@ -220,98 +241,79 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
-    float gy;
+void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
+    Vec t;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[1]);
+        self->step++;
+    case ITEM_STEP_RUN:
+        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
+        if (sub->timers[1] == 0) {
+            if (sub->directHit) {
+                ItemHit_Dispatch(self, 0, 0, sub->target);
+            }
+            Vec pos = self->position;
+            SoundMgr_PlaySE_Positional(0xCB, pos, 0);
+            Item_NextStep(self);
+        }
+        break;
+    case 2:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            sub->anchor.y = 2.0f;
+            sub->anchor.x *= 0.2f;
+            sub->anchor.z *= 0.2f;
             sub->timers[1] = 10;
-        } else {
-            sub->timers[1] = 0;
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            break;
         }
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
+        sub->anchor.y += -0.1f;
+        Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
+        if (sub->timers[1] == 0) {
+            if (Item_FadeStep(self, 0.05f)) {
+                Item_Finish(self);
+                return;
+            }
         }
+        break;
+    }
+    Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
+    Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
+    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+    Item_EaseScale(self, 5.0f);
+    if (Kart_IsFirstPersonViewer(sub->target)) {
+        self->sprite.animated = 0;
+    } else {
+        self->sprite.animated = 1;
+    }
+}
+
+static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    if (sub->timers[1] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-            return;
-        }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.34906578f, self, &sub->u14.tether)) {
+        Item_Finish(self);
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.1f;
-    }
-    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
-        self->position.y = self->position.y + (gy - sub->u14.groundY);
-        sub->u14.groundY = gy;
-    }
-    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
-    Item_EaseScale(self, 5.0f);
 }
 
-void Item_Tick_PetitMonster(ItemObject *self) {
-    ItemWorkCommon *sub = &self->common;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x69); /* it_t_01_petit_monster.dat */
-        self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        self->rotation.y = 0.0f;
-        sub->timers[0] = 0;
-        sub->u00.directHit = 0;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
-    case ITEM_STATE_ACTIVE:
-        Item_PetitMonster_HeldThrown(self, sub);
+static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[1], 30);
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_PetitMonster_HitRebound(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            PetitMonster_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_TickFallFade(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            PetitMonster_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_TickFallFade(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_TickFallFade(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_TickFallFade(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
     }
-    if (sub->timers[0] == 0) {
-        sub->u00.directHit ^= 1;
-        if (sub->u00.directHit) {
-            self->sprite.SetJointVisibilityByName("item_eye1_joint", JOBJ_HIDDEN, 0);
-            self->sprite.SetJointVisibilityByName("item_eye2_joint", JOBJ_HIDDEN, 1);
-        } else {
-            self->sprite.SetJointVisibilityByName("item_eye1_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("item_eye2_joint", JOBJ_HIDDEN, 0);
-        }
-        sub->timers[0] = 30;
+    Item_EaseScale(self, 5.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[1], 0.0f, 0.34906578f)) {
+        Item_Finish(self);
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
 }

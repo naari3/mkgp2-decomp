@@ -1,4 +1,4 @@
-#include "game/types/TornadoEffect.h"
+#include "game/types/KartVisual.h"
 #include "game/KartMovement.h"
 #include "game/types/KartEffectFadeTransit.h"
 #include "game/types/clPlayCamera.h"
@@ -7,7 +7,7 @@
 
 #include "game/types/clScreenEffect.h"
 
-KartEffectFadeTransit::KartEffectFadeTransit(KartMovement *kart, TornadoEffect *body, clPlayCamera *shadow,
+KartEffectFadeTransit::KartEffectFadeTransit(KartMovement *kart, KartVisual *body, clPlayCamera *shadow,
                                              unsigned char isPlayer) {
     this->isPlayer = isPlayer;
     this->kart = kart;

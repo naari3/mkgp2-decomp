@@ -1,3 +1,4 @@
+#include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
 #include "game/types/HSD_JObj.h"
@@ -108,98 +109,12 @@ static ShellPilePieceDef sPieces44[11] = {
 };
 static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_joint", 11, 0, { 0 }, sPieces44, 1.0f };
 
-/* ShellPilePiece_Tick (0x800DF56C): one shell fragment from a shell pile.
- * The model (per item kind in the work area) shows only this piece's joint. The
- * piece is flung outward and tumbles while dropping, rides along with the
- * owning kart's motion, and fades out after 30 frames. */
-
-void ShellPilePiece_Tick(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
-    float m[4][4];
-    Vec cur;
-    Vec delta;
-    Vec half;
-    ShellPileConfig *cfg;
-    int i;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        switch (w->u00.kind) {
-        case ITEM_TARU:
-            cfg = &sPile37;
-            break;
-        case ITEM_GOROGOR_TAMAGO:
-            cfg = &sPile38;
-            break;
-        case ITEM_NAZO_NO_TAMAGO:
-            cfg = &sPile77;
-            break;
-        case ITEM_KUPPA_NO_KOURA:
-            cfg = &sPile41;
-            break;
-        case ITEM_BLOCK_L:
-            cfg = &sPile43;
-            break;
-        case ITEM_BLOCK_M:
-            cfg = &sPile44;
-            break;
-        case ITEM_HEART:
-            break;
-        }
-        self->sprite.InitNonLoop(cfg->anim);
-        self->sprite.SetJointVisibilityByName(cfg->mainJoint, JOBJ_HIDDEN, 1);
-        for (i = 0; i < cfg->count; i++) {
-            self->sprite.SetJointVisibilityByName(cfg->pieces[i].joint, JOBJ_HIDDEN, 1);
-        }
-        self->sprite.SetJointVisibilityByName(cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
-        w->u14.spin = Vec3_Magnitude(&self->velocity);
-        w->u18.angle = Vec3_ToYaw(&self->velocity);
-        Vec3_Scale(0.2f * Rand_RangeFloat(0.7f, 1.3f), &self->velocity, &self->velocity);
-        self->velocity.y = FAbs_FloatAsDouble(self->velocity.y);
-        w->timers[0] = 30;
-        if (w->target != 0) {
-            Mtx44_GetTranslation_RowMajor(&w->anchor, w->target->GetKartRootMtx());
-        }
-        self->state++;
-    case ITEM_STATE_ACTIVE:
-        break;
-    }
-
-    Item_HideInFirstPerson(self, w->target);
-    self->velocity.y = self->velocity.y - 0.01f * w->u14.spin;
-    if (w->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            ItemObject_FreeToPool(self);
-            return;
-        }
-    }
-    Mtx_TransposeToMtx44(m, self->sprite.matrix);
-    Mtx44_Translate(m, m, self->velocity);
-    if (w->target != 0) {
-        Mtx44_GetTranslation_RowMajor(&cur, w->target->GetKartRootMtx());
-        Vec3_Subtract_DestFirst(&delta, &cur, &w->anchor);
-        Mtx44_Translate(m, m, delta);
-        Vec3_Copy(&w->anchor, &cur);
-    }
-    Mtx44_GetTranslation_ColMajor(&self->position, m);
-    Vec3_Scale(-1.0f, &half, &self->position);
-    Mtx44_Translate(m, m, half);
-    Matrix4_PreMultiplyRotY(-w->u18.angle, m, m);
-    Matrix4_PreMultiplyRotX(0.005235987f * w->u14.spin, m, m);
-    Matrix4_PreMultiplyRotY(w->u18.angle, m, m);
-    Mtx44_Translate(m, m, self->position);
-    Mtx_TransposeFromMtx44(self->sprite.matrix, m);
-    ItemObject_TickTimers(w->timers);
-}
+void ShellPilePiece_Tick(ItemObject *self);
 
 /* ShellPile_Spawn (0x800DF974): breaks a shell-type item (by its kind)
  * into its configured pieces (ShellPilePiece_Tick). Each piece starts at
  * its rest pose in the item's (or a named joint's) matrix and is flung away
  * from the item's center. Not used in game mode 2. */
-
 void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     float root[4][4];
     float m[4][4];
@@ -289,4 +204,89 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
             fx->work.flags[3] = 0;
         }
     }
+}
+
+/* ShellPilePiece_Tick (0x800DF56C): one shell fragment from a shell pile.
+ * The model (per item kind in the work area) shows only this piece's joint. The
+ * piece is flung outward and tumbles while dropping, rides along with the
+ * owning kart's motion, and fades out after 30 frames. */
+void ShellPilePiece_Tick(ItemObject *self) {
+    ItemWorkCommon *w = &self->common;
+    float m[4][4];
+    Vec cur;
+    Vec delta;
+    Vec half;
+    ShellPileConfig *cfg;
+    int i;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        switch (w->u00.kind) {
+        case ITEM_TARU:
+            cfg = &sPile37;
+            break;
+        case ITEM_GOROGOR_TAMAGO:
+            cfg = &sPile38;
+            break;
+        case ITEM_NAZO_NO_TAMAGO:
+            cfg = &sPile77;
+            break;
+        case ITEM_KUPPA_NO_KOURA:
+            cfg = &sPile41;
+            break;
+        case ITEM_BLOCK_L:
+            cfg = &sPile43;
+            break;
+        case ITEM_BLOCK_M:
+            cfg = &sPile44;
+            break;
+        case ITEM_HEART:
+            break;
+        }
+        self->sprite.InitNonLoop(cfg->anim);
+        self->sprite.SetJointVisibilityByName(cfg->mainJoint, JOBJ_HIDDEN, 1);
+        for (i = 0; i < cfg->count; i++) {
+            self->sprite.SetJointVisibilityByName(cfg->pieces[i].joint, JOBJ_HIDDEN, 1);
+        }
+        self->sprite.SetJointVisibilityByName(cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
+        w->u14.spin = Vec3_Magnitude(&self->velocity);
+        w->u18.angle = Vec3_ToYaw(&self->velocity);
+        Vec3_Scale(0.2f * Rand_RangeFloat(0.7f, 1.3f), &self->velocity, &self->velocity);
+        self->velocity.y = FAbs_FloatAsDouble(self->velocity.y);
+        w->timers[0] = 30;
+        if (w->target != 0) {
+            Mtx44_GetTranslation_RowMajor(&w->anchor, w->target->GetKartRootMtx());
+        }
+        self->state++;
+    case ITEM_STATE_ACTIVE:
+        break;
+    }
+
+    Item_HideInFirstPerson(self, w->target);
+    self->velocity.y = self->velocity.y - 0.01f * w->u14.spin;
+    if (w->timers[0] == 0) {
+        if (Item_FadeStep(self, 0.05f)) {
+            ItemObject_FreeToPool(self);
+            return;
+        }
+    }
+    Mtx_TransposeToMtx44(m, self->sprite.matrix);
+    Mtx44_Translate(m, m, self->velocity);
+    if (w->target != 0) {
+        Mtx44_GetTranslation_RowMajor(&cur, w->target->GetKartRootMtx());
+        Vec3_Subtract_DestFirst(&delta, &cur, &w->anchor);
+        Mtx44_Translate(m, m, delta);
+        Vec3_Copy(&w->anchor, &cur);
+    }
+    Mtx44_GetTranslation_ColMajor(&self->position, m);
+    Vec3_Scale(-1.0f, &half, &self->position);
+    Mtx44_Translate(m, m, half);
+    Matrix4_PreMultiplyRotY(-w->u18.angle, m, m);
+    Matrix4_PreMultiplyRotX(0.005235987f * w->u14.spin, m, m);
+    Matrix4_PreMultiplyRotY(w->u18.angle, m, m);
+    Mtx44_Translate(m, m, self->position);
+    Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+    ItemObject_TickTimers(w->timers);
 }

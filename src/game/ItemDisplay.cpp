@@ -13,51 +13,34 @@ ItemDisplay *g_pItemDisplay;
 #include "game/types/operator_new.h"
 }
 
-static inline void Sprite_SetPos(Sprite *sprite, float x, float y) {
-    sprite->x = x;
-    sprite->y = y;
+extern "C" ItemDisplay *ItemDisplay_GetOrCreate(void) {
+    ItemDisplay *self;
+    if (g_pItemDisplay == 0) {
+        self = new ItemDisplay;
+        if (self != 0) {
+            self->sprite = 0;
+            self->state = ItemDisplay::STATE_IDLE;
+            self->styleId = 4;
+            self->currentItemId = 0;
+            self->pendingItemId = -1;
+        }
+        g_pItemDisplay = self;
+    }
+    return g_pItemDisplay;
 }
 
-void ItemDisplay::Stop() {
-    state = STATE_IDLE;
-    pendingItemId = -1;
-    if (sprite != 0) {
-        sprite->Release();
-    }
-}
-
-void ItemDisplay::Hide() {
-    if (state == STATE_CLOSE || state == STATE_IDLE) {
-        return;
-    }
-    state = STATE_CLOSE;
-    sprite->SetupAnim(0xC7, 1, 0);
-    sprite->SetAnimParam(0x1AD4, currentItemId);
-}
-
-void ItemDisplay::Start(int item) {
-    if (state != STATE_IDLE) {
-        pendingItemId = item;
-        return;
-    }
-    state = STATE_OPEN;
-    if (sprite == 0) {
-        sprite = new Sprite(0xC8, 0, 0);
-        sprite->SetAnimParam(0x1AD4, item);
-        sprite->Preload();
-    } else {
-        sprite->SetupAnim(0xC8, 1, 0);
-        sprite->SetAnimParam(0x1AD4, item);
-    }
-    currentItemId = item;
-    pendingItemId = -1;
-    Sprite_SetPos(sprite, -26.0f, 45.0f);
-    sprite->layer = styleId;
-}
-
-void ItemDisplay::Draw() {
-    if (sprite != 0) {
-        sprite->Draw();
+/* The local must be declared inside the outer `if`: then the global is
+ * loaded straight into r31 (see the deleting-destructor `if (self)` idiom). */
+extern "C" void ItemDisplay_Destroy(void) {
+    if (g_pItemDisplay) {
+        ItemDisplay *self = g_pItemDisplay;
+        if (self) {
+            if (self->sprite) {
+                delete self->sprite;
+            }
+            delete self;
+        }
+        g_pItemDisplay = 0;
     }
 }
 
@@ -94,33 +77,45 @@ void ItemDisplay::Update() {
     }
 }
 
-/* The local must be declared inside the outer `if`: then the global is
- * loaded straight into r31 (see the deleting-destructor `if (self)` idiom). */
-extern "C" void ItemDisplay_Destroy(void) {
-    if (g_pItemDisplay) {
-        ItemDisplay *self = g_pItemDisplay;
-        if (self) {
-            if (self->sprite) {
-                delete self->sprite;
-            }
-            delete self;
-        }
-        g_pItemDisplay = 0;
+void ItemDisplay::Draw() {
+    if (sprite != 0) {
+        sprite->Draw();
     }
 }
 
-extern "C" ItemDisplay *ItemDisplay_GetOrCreate(void) {
-    ItemDisplay *self;
-    if (g_pItemDisplay == 0) {
-        self = new ItemDisplay;
-        if (self != 0) {
-            self->sprite = 0;
-            self->state = ItemDisplay::STATE_IDLE;
-            self->styleId = 4;
-            self->currentItemId = 0;
-            self->pendingItemId = -1;
-        }
-        g_pItemDisplay = self;
+void ItemDisplay::Start(int item) {
+    if (state != STATE_IDLE) {
+        pendingItemId = item;
+        return;
     }
-    return g_pItemDisplay;
+    state = STATE_OPEN;
+    if (sprite == 0) {
+        sprite = new Sprite(0xC8, 0, 0);
+        sprite->SetAnimParam(0x1AD4, item);
+        sprite->Preload();
+    } else {
+        sprite->SetupAnim(0xC8, 1, 0);
+        sprite->SetAnimParam(0x1AD4, item);
+    }
+    currentItemId = item;
+    pendingItemId = -1;
+    sprite->SetPos(-26.0f, 45.0f);
+    sprite->layer = styleId;
+}
+
+void ItemDisplay::Hide() {
+    if (state == STATE_CLOSE || state == STATE_IDLE) {
+        return;
+    }
+    state = STATE_CLOSE;
+    sprite->SetupAnim(0xC7, 1, 0);
+    sprite->SetAnimParam(0x1AD4, currentItemId);
+}
+
+void ItemDisplay::Stop() {
+    state = STATE_IDLE;
+    pendingItemId = -1;
+    if (sprite != 0) {
+        sprite->Release();
+    }
 }

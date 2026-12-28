@@ -1,3 +1,4 @@
+#include "game/ItemFinish.h"
 #include "game/types/MtxTypes.h"
 #include "game/WarpZoneQuery.h"
 #include "game/GameIds.h"
@@ -1757,8 +1758,7 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dY
     }
     lost = Item_AdvanceTrackedHomingState(self->hitBy, off, 1.0f);
     if (lost || keep == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             self->sprite.alpha = 0.0f;
             return 1;
         }
