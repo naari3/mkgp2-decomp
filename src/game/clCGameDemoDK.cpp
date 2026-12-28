@@ -1,8 +1,8 @@
-/*
- * 0x80124F2C..0x80125948: challenge demo with the nokonoko shells. The kart
- * gets a shell item, fires it at frame 100 and hit effects spawn on the
- * frames listed in sShellHitFrames.
- */
+/* 0x80124F2C..0x80125948: clCGameDemoDK, the DK STAGE challenge demo (260
+ * frames): the kart, holding the 10-ton hammer, uses it at frame 100, and a
+ * green hit flash goes off at each Noko Noko shell on the frames in
+ * sShellHitFrames. Button bit 0x400 skips it. */
+#include "game/GameIds.h"
 #include "game/DemoKartScene.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
@@ -26,6 +26,8 @@ struct DrawEffect;
 
 static const float sShellHitFrames[10] = {102.0f,120.0f,129.0f,151.0f,167.0f,170.0f,188.0f,210.0f,222.0f,228.0f};
 
+/* Loads the demo scene and camera (challenge_demo_DK.dat), the player's
+ * kart with the hammer, and the shells' animation. */
 clCGameDemoDK::clCGameDemoDK() {
     first = 1;
     time = 0.0f;
@@ -45,13 +47,14 @@ clCGameDemoDK::clCGameDemoDK() {
     driver = new DemoDriver(g_characterId, matrix);
     visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
     joint = normal->ResolveJointByName(g_challengeDemoDKPlayerJoint);
-    driver->EquipItem(6);
+    driver->EquipItem(ITEM_10T_HAMMER);
     ProcessSystemTick(0);
     shells = new clNormal3D("challenge_demo_nokonoko.dat", 0);
     shells->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 
+/* Frees the scene, kart and shells. */
 clCGameDemoDK::~clCGameDemoDK() {
     Frame_SetHook(0, 0);
     if (drawHandle >= 0) {
@@ -67,6 +70,10 @@ clCGameDemoDK::~clCGameDemoDK() {
     DemoScene_ReleaseManagers();
 }
 
+/* One frame: plays scene, camera and shells at the frame, drives the kart
+ * along the scene's player joint (steering from its turn), uses the hammer
+ * at frame 100, flashes the shell hits; 0xF at the end or on button bit
+ * 0x400, else -2. */
 int clCGameDemoDK::Update() {
     if (first) {
         first = 0;
@@ -134,6 +141,8 @@ int clCGameDemoDK::Update() {
     return -2;
 }
 
+/* Draws the scene and shells, from frame 100 the kart and items, then the
+ * fade at the end. */
 void clCGameDemoDK::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);

@@ -2,6 +2,7 @@
  * (CUP_DK_CHALLENGE): the Noko Noko challenge and time trial scene. */
 
 #include "game/Clamp.h"
+#include "game/GameIds.h"
 #include "game/SceneFog.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/clItemBoxManager.h"
@@ -291,7 +292,7 @@ clCGameDK::clCGameDK() {
         r->localPlayer = 1;
     }
     SetPlayerCarObject(car);
-    car->GetDriver()->EquipItem(6);
+    car->GetDriver()->EquipItem(ITEM_10T_HAMMER);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 5.0f, 0.0f, 0.0f);
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
