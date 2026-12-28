@@ -249,17 +249,7 @@ void clCGameDemoKP::Draw() {
         effect->RenderJObjTree(7);
         vfx->Draw();
         DrawManager_FlushFrame();
-        unsigned char alpha = 0;
-        float frame = time;
-        if (frame < 30.0f) {
-            alpha = (255.0f - 255.0f * DemoClamp(frame / 30.0f, 0.0f, 1.0f));
-        }
-        if (frame > 350.0f) {
-            alpha = (255.0f - 255.0f * DemoClamp((380.0f - frame) / 30.0f, 0.0f, 1.0f));
-        }
-        if ((unsigned char)alpha) {
-            DebugDraw_ScreenFill(scene, 0, 0, 0, alpha, 0, 1.0f);
-        }
+        DemoScene_DrawFade(&this->scene, this->time, 380.0f);
         scene->Render();
         HSD_StateInvalidate(0x7f);
     }
