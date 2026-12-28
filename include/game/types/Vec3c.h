@@ -20,8 +20,14 @@ struct Vec3c : Vec {
     void Scale(float s) { x *= s; y *= s; z *= s; }
     void Add(const Vec &v) { x += v.x; y += v.y; z += v.z; }
     void Sub(const Vec &v) { x -= v.x; y -= v.y; z -= v.z; }
-    float Dot(const Vec &v) const { return x * v.x + y * v.y + z * v.z; }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
+    float Dot(const Vec &v) const
+    {
+        float xx = x * v.x;
+        float yy = y * v.y;
+        float zz = z * v.z;
+        return zz + (xx + yy);
+    }
+    float Length() const { return sqrtf(Dot(*this)); }
     float Normalize()
     {
         float len = sqrtf(x * x + y * y + z * z);

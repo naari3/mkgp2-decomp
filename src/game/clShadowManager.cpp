@@ -34,21 +34,7 @@ static inline HSD_PObj *PObjNext(HSD_PObj *p) {
 
 ShadowAreaEntry::ShadowAreaEntry() : valid(0) {}
 
-inline void Vec3f::Normalize() {
-    float len = sqrtf(Dot(*this));
-    if (len <= 0.0f) {
-        z = 0.0f;
-        y = 0.0f;
-        x = 0.0f;
-    } else {
-        float s = 1.0f / len;
-        x *= s;
-        y *= s;
-        z *= s;
-    }
-}
-
-static inline void CrossInto(Vec3f *o, const Vec3f &a, const Vec3f &b) {
+static inline void CrossInto(Vec3c *o, const Vec3c &a, const Vec3c &b) {
     float cx, cy, cz;
     cy = a.z * b.x - a.x * b.z;
     cz = a.x * b.y - a.y * b.x;
@@ -67,10 +53,10 @@ int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaFaces *src) {
         const DListQuad *s = &src->quads[i];
         edge = &this->edges[i];
         edge->point.Set(s->vertex[0].x, s->vertex[0].y, s->vertex[0].z);
-        Vec3f a(s->vertex[1].x - s->vertex[0].x, s->vertex[1].y - s->vertex[0].y,
+        Vec3c a(s->vertex[1].x - s->vertex[0].x, s->vertex[1].y - s->vertex[0].y,
                 s->vertex[1].z - s->vertex[0].z);
         a.Normalize();
-        Vec3f b(s->vertex[2].x - s->vertex[0].x, s->vertex[2].y - s->vertex[0].y,
+        Vec3c b(s->vertex[2].x - s->vertex[0].x, s->vertex[2].y - s->vertex[0].y,
                 s->vertex[2].z - s->vertex[0].z);
         b.Normalize();
         CrossInto(&b, a, b);
@@ -95,12 +81,12 @@ extern "C" int ShadowAreaMgr_Destroy()
     return 1;
 }
 
-inline unsigned char ShadowAreaEntry::Contains(const Vec3f &p) const {
+inline unsigned char ShadowAreaEntry::Contains(const Vec3c &p) const {
     if (!valid) {
         return 0;
     }
     for (int i = 0; i < 6; i++) {
-        Vec3f d;
+        Vec3c d;
         d.x = p.x - edges[i].point.x;
         d.y = p.y - edges[i].point.y;
         d.z = p.z - edges[i].point.z;
@@ -112,7 +98,7 @@ inline unsigned char ShadowAreaEntry::Contains(const Vec3f &p) const {
 }
 
 unsigned char clShadowManager::QueryPoint(float x, float y, float z) const {
-    Vec3f p(x, y, z);
+    Vec3c p(x, y, z);
     int i = count;
     while (i > 0) {
         i--;
