@@ -20,21 +20,16 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/SpriteHandle.h"
 #include "game/CardSession.h"
-void SetKartVariant(int); /* clGame.cpp's (see the note on clGame.h below) */
 #include "game/clRom.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
 #include "game/singleton/RankLog.h"
 #include "game/MenuInputEnable.h"
-/* clGame.cpp functions, declared here because this file does not include clGame.h (GetDisplayBufferIndex below) */
-void SetSyncTarget(int);
-void ProcessSystemTick(const char *msg);
 #include "game/PlayStats.h"
-int GetDisplayBufferIndex(void);
-void *GetDisplayContext(int);
 #include "game/types/mem_fns.h"
 }
+#include "game/clGame.h"
 
 clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     SetSyncTarget(SYNC_PLAY_END);
