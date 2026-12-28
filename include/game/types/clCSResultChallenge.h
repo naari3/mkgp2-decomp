@@ -55,6 +55,8 @@ public:
     void TickHud();
 
     void RiseRecord();
+
+    void WaitRecordIntro();
 };
 
 #endif /* GAME_TYPES_CLCSRESULTCHALLENGE_H */

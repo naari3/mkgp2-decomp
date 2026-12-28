@@ -144,14 +144,13 @@ inline void HudResSet::Draw() {
 
 /* ASSUMED function boundaries: the steps of Update. The float pool starts
  * with 90 and the int-to-float constant (Record_SpawnSpark), then 180, 0
- * (Record_WaitExit) and 160 (Record_WaitIntro), in front of the HudManager
+ * (Record_WaitExit) and 160 (clCSResultChallenge::WaitRecordIntro), in front of the HudManager
  * functions' literals; the rise's 60 200 550 30 70 108 0.75 138 stand
  * between HudResSet::AnimExtra's and Draw's. -inline deferred
  * compiles the file from the bottom up, so these were ordinary functions at
  * those places, expanded into Update by automatic inlining and dropped by
  * the linker. The names are ours. */
 static void Record_SpawnSpark(clCSResultChallenge *self);
-static void Record_WaitIntro(clCSResultChallenge *self);
 static void Record_WaitExit(clCSResultChallenge *self);
 
 inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
@@ -333,7 +332,7 @@ void clCSResultChallenge::Update() {
         }
         break;
     case STATE_INTRO_WAIT:
-        Record_WaitIntro(this);
+        WaitRecordIntro();
         break;
     case STATE_RECORD:
         RiseRecord();
@@ -576,10 +575,10 @@ extern "C" void clCSResultChallenge_Load(void) {
     }
 }
 
-static void Record_WaitIntro(clCSResultChallenge *self) {
-    if (self->t >= 160.0f) {
-        self->state = clCSResultChallenge::STATE_RECORD;
-        self->t = 0.0f;
+void clCSResultChallenge::WaitRecordIntro() {
+    if (t >= 160.0f) {
+        state = clCSResultChallenge::STATE_RECORD;
+        t = 0.0f;
     }
 }
 
