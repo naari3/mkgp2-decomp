@@ -49,6 +49,9 @@ inline unsigned char clCSResultTA_Pressed(int mask) {
     return GetInputManager()->GetPlayer(0)->IsPressed(mask);
 }
 
+/* The time trial result's rank panel: its title slides in from the left after
+ * 10 frames, then the nine digits one after another, 2 frames apart; the
+ * banner is drawn over them. */
 inline void clCSResultTA_DrawRank(clCSResultTA *self, float alpha) {
     int i;
     float t;

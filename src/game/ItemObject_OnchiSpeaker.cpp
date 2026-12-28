@@ -117,7 +117,7 @@ void OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         Item_NextStep(item);
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->sprite.SetMatrixSourceEnabled(1);
@@ -141,7 +141,7 @@ void OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STEP_THROWN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);

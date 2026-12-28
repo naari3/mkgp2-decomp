@@ -221,12 +221,12 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             self->scale = 2.5f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 0;
-            Item_SetStep(self, 2);
+            Item_SetStep(self, ITEM_STEP_THROWN);
             break;
         }
         Item_NextStep(self);
         /* fallthrough */
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
@@ -262,7 +262,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case 0:
             self->sprite.animated = 1;
@@ -500,18 +500,18 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
             Vec3_Copy(&state->delta, &item->velocity);
             Item_Stop(item);
             Vec3_Subtract_DestFirst(&state->offset, &item->position, &root);
-            item->step = 2;
+            item->step = ITEM_REBOUND_FADE;
             item->subStep = 0;
         }
         break;
-    case ITEM_STEP_RUN:
+    case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(item, &state->offset, state->delta);
         if (state->timers[0] == 0) {
-            item->step = 2;
+            item->step = ITEM_REBOUND_FADE;
             item->subStep = 0;
         }
         break;
-    case 2:
+    case ITEM_REBOUND_FADE:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             if (state->directHit) {

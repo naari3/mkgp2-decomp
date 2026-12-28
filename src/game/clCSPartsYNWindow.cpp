@@ -104,6 +104,7 @@ clCSPartsYNWindow::~clCSPartsYNWindow() {
     delete arrow;
 }
 
+/* The frames left to choose (1200 at first); a negative count is ignored. */
 void clCSPartsYNWindow::SetTimer(int frames) {
     if (frames < 0) {
         return;
@@ -111,6 +112,8 @@ void clCSPartsYNWindow::SetTimer(int frames) {
     this->timer = frames;
 }
 
+/* Counts the time left down by one frame, with the countdown sound. 0 once it
+ * has run out. */
 unsigned char clCSPartsYNWindow::TickTimer() {
     if (this->timer > 0) {
         this->timer = this->timer - 1;
@@ -120,6 +123,7 @@ unsigned char clCSPartsYNWindow::TickTimer() {
     return 0;
 }
 
+/* Starts button idx's press animation unless it already runs. */
 void clCSPartsYNWindow::StartSlotAnim(int idx) {
     if (idx < 0 || idx >= 2) {
         return;
@@ -481,6 +485,8 @@ void clCSPartsYNWindow::Render() {
     }
 }
 
+/* Counts the time down and moves the choice with the wheel. True once the
+ * time has run out. */
 bool clCSPartsYNWindow::IsReady() {
     if (!CountDown(this)) {
         return 1;

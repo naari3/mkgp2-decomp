@@ -66,7 +66,7 @@ static inline int Col_GetType(const CollisionObject *o) { return o->type; }
 inline void CollisionObject::Support(Vec *dir, Vec *out) {
     Vec ext;
     Vec row;
-    if (Col_GetType(this) != 1) {
+    if (Col_GetType(this) != COLL_BOX) {
         out->x = 0.0f;
         out->y = 0.0f;
         out->z = 0.0f;
@@ -80,10 +80,10 @@ inline void CollisionObject::Support(Vec *dir, Vec *out) {
 
 inline void CollisionObject::GetSupport(Vec *dir, Vec *out) {
     switch (type) {
-    case 0:
+    case COLL_SPHERE:
         PSVECScale(dir, out, radius);
         break;
-    case 1:
+    case COLL_BOX:
         Support(dir, out);
         break;
     default:
@@ -149,7 +149,7 @@ CollisionObject::CollisionObject(int type, int ownerId) {
 CollisionObject::~CollisionObject() {}
 
 void CollisionObject::SetPosAndBounds(const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
-    type = 1;
+    type = COLL_BOX;
     half.x = hx;
     half.y = hy;
     half.z = hz;
@@ -158,7 +158,7 @@ void CollisionObject::SetPosAndBounds(const Vec *pos, const Vec *rot, float hx, 
 }
 
 void CollisionObject::SetBox(const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
-    type = 1;
+    type = COLL_BOX;
     half.x = hx;
     half.y = hy;
     half.z = hz;
@@ -225,17 +225,17 @@ void clObjCollChecker::TestPair(CollisionObject *a, CollisionObject *b) {
     }
     float depth = 0.0f;
     switch (a->type) {
-    case 0:
-        if (b->type == 0) {
+    case COLL_SPHERE:
+        if (b->type == COLL_SPHERE) {
             depth = a->SphereSphere(b);
-        } else if (b->type == 1) {
+        } else if (b->type == COLL_BOX) {
             depth = SphereBox(a, b);
         }
         break;
-    case 1:
-        if (b->type == 0) {
+    case COLL_BOX:
+        if (b->type == COLL_SPHERE) {
             depth = SphereBox(b, a);
-        } else if (b->type == 1) {
+        } else if (b->type == COLL_BOX) {
             depth = CalcPenetration(a, b);
         }
         break;
@@ -261,7 +261,7 @@ float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
     PSVECSubtract(&a->pos, &b->pos, &dir);
     Col_Normalize(&dir);
     float r = a->radius;
-    if (b->type != 1) {
+    if (b->type != COLL_BOX) {
         sup.x = 0.0f;
         sup.y = 0.0f;
         sup.z = 0.0f;

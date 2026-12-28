@@ -181,6 +181,21 @@ enum YesNoSprite {
     RES_SEL3_CARD_INSERT = 0x735  /* a hand putting a card in */
 };
 
+/* The kinds of yes / no window (YesNo_Open, clMnYesNoWindow_Create), the rows of
+ * the button picture and text tables in clMnPopupText.cpp. The kinds not named
+ * here have no caller we know of. */
+enum YesNoKind {
+    YESNO_HAVE_CARD = 0,       /* "持っている" / "持っていない" */
+    YESNO_MAKE_CARD = 1,       /* "作る" / "作らない" (CREDIT_SLOT_CARD_BUY) */
+    YESNO_RENEW_CARD_END = 2,  /* renew the card after the race, or it is not saved */
+    YESNO_CONTINUE = 3,        /* continue (CREDIT_SLOT_NEXT_RACE) */
+    YESNO_CONTINUE_TITLE = 4,  /* continue, with the next round's title won */
+    YESNO_RENEW_CARD_START = 10, /* renew the card before the race, or it cannot be played */
+    YESNO_REWRITE_CARD_END = 11,
+    YESNO_REWRITE_CARD_START = 12,
+    YESNO_KIND_COUNT = 14
+};
+
 /* The "!" warning sign (tpl2_Nam_target.tpl; clMrrCaution.h, clMrrDisp2.cpp). */
 enum NamTargetSprite {
     RES_NAM_TARGET_ALERT = 0x1CD4
@@ -264,6 +279,9 @@ enum GameSprite {
     RES_CP_ITEM_FRAME = 0xB4E,     /* the frame of the held item (ItemSelectChildSprite) */
     RES_CP_ITEM_SHINE_1 = 0xB4F,   /* the two light bars over it */
     RES_CP_ITEM_SHINE_2 = 0xB50,
+    RES_CP_TITLE_BAR = 0xBC7,      /* tpl2_cp_002.tpl: red-edged bar (clTitleDisp2) */
+    RES_CP_LIVE_WINDOW = 0x14AB,   /* "スペシャル 実況中!" */
+    RES_CP_LIVE_SLOT_1 = 0x14AC,   /* the cabinet number 1 (2 follows) */
     RES_CP_COIN_DIGIT_0 = 0xB69,   /* the yellow coin count digits 0..9 */
     RES_CP_COIN_PANEL = 0xBD4,     /* tpl2_cp_002.tpl: the versus coin panel */
     RES_CP_COIN_PANEL_END = 0xBD5,
@@ -319,6 +337,20 @@ enum GameSprite {
     RES_NAMCAM_CAMERA_UNAVAILABLE_E = 0x1A7,
     RES_SEL_CARD_MARIO = 0x734, /* Mario holding up a card */
     RES_SEL_HAVE_IT = 0x74C, /* "持っている" */
+    RES_SEL_DONT_HAVE_IT = 0x74D, /* "持っていない" */
+    RES_SEL_MAKE = 0x74E,      /* "作る" */
+    RES_SEL_DONT_MAKE = 0x74F, /* "作らない" */
+    RES_SEL_PIC_INSERT_CARD = 0x736, /* the yes / no button pictures: a card going in */
+    RES_SEL_PIC_INSERT_COIN = 0x737,
+    RES_SEL_PIC_WRITE_CARD = 0x738,  /* a pen on a card */
+    RES_SEL_PIC_PLAY_ON = 0x73A,     /* Mario at the cabinet */
+    RES_SEL_PIC_WALK_AWAY = 0x73D,   /* Mario walking off */
+    RES_SEL_PIC_WRITE_CARD_2 = 0x73E,
+    RES_SEL_PIC_RACE = 0x73F,        /* the karts */
+    RES_SEL_PIC_NO_CARD = 0x746,     /* a crossed-out card */
+    RES_SEL_PIC_KART = 0x747,        /* Mario in his kart */
+    RES_SEL_PIC_RENEW_CARD = 0x73B,  /* an old card becoming a new one (popups) */
+    RES_SEL_PIC_CARD_TROUBLE = 0x741, /* Mario thinking of a card (popups) */
     RES_SEL_NEXT_ROUND_QUESTION = 0x8A9, /* "次のラウンドに挑戦しますか？" */
     RES_SEL_150CC_BAND = 0x8C5,
     RES_RESULT_SPARKLE = 0x96A,
@@ -442,6 +474,12 @@ enum FlowSprite {
     RES_PLATE_BLUE = 0x1E86,           /* tpl2_sp_plate03.tpl */
     RES_PLATE_BLUE_LARGE = 0x1E88,     /* tpl2_sp_plate04.tpl */
     RES_CARD_IMG_01 = 0x1D08,          /* tpl2_sp_card_img01.tpl: Mario and Pac-Man karts */
+    RES_POPUP_BAR = 0x157C,            /* tpl2_JP_sp_001.tpl: green bar behind a popup line */
+    RES_CHARASEL_BAR = 0x16AD,         /* tpl2_JP_sp_CHARAsel02.tpl: blue bar (character / kart select) */
+    RES_ITEMSEL_BAR = 0x1E3D,          /* tpl2_sp_ITEMsel_add.tpl: dark bar */
+    RES_NAMCAM_BG_TALL = 0x50B,        /* namCAM_bg.tpl 192x288: blue checks */
+    RES_NAMCAM_BG_SQUARE = 0x50C,      /* namCAM_bg.tpl 192x192 */
+    RES_NAMCAM_ICON = 0x540,           /* namCAM_Icon.tpl: small swirl */
     RES_CARDINFO_ROUND_STARS = 0x15C8, /* the stars 1-4 of a cup's rounds */
     RES_CARDINFO_ROUND_STARS_ON = 0x15FD, /* the same in orange: every round cleared */
     RES_CARDINFO_CHOICE_FRAME = 0x15D2,
@@ -449,6 +487,26 @@ enum FlowSprite {
     RES_CARDINFO_NASHI = 0x15F7,       /* "なし" */
     RES_CARDINFO_ARI_ON = 0x15F8,      /* "あり" in red: the one chosen */
     RES_CARDINFO_NASHI_ON = 0x15F9,
+    RES_CARDINFO_CLEAR = 0x15EB,       /* "CLEAR" */
+    RES_CARDINFO_ROUND_STAR_1 = 0x15D7, /* a star with "1"; rounds 2 .. 4 follow */
+    RES_CARDINFO_CUP_CHALLENGE = 0x15DB, /* the first cup's grey "チャレンジ" emblem; cup n's is
+                                          * at + 2 * n, its gold (lit) one right after */
+    RES_CARDINFO_DIGIT_0 = 0x15A6,     /* the large digits 0, 1, 2 .. */
+    RES_CARDINFO_LOSSES = 0x15B0,      /* "敗" */
+    RES_SYSFONT_DIGIT_0 = 0x1ECF,      /* the system font's "0"; digit n is RES_SYSFONT_DIGIT_0 + 2 * n.
+                                        * Animations use them as keys for their text slots. */
+    RES_VS_INFO_PANEL = 0x1AF0,        /* tpl2_JP_sp_VSinfo.tpl: the red player plate */
+    RES_VS_INFO_BAR_1 = 0x1AF4,        /* the cabinet-1 bar */
+    RES_VS_INFO_YOU_1 = 0x1AFD,        /* "YOU" for cabinet 1; the others follow */
+    RES_ITEMINFO_RED_LINE = 0x17AE,    /* tpl2_JP_sp_ITEMinfo.tpl: thin red line */
+    RES_BGIMG_MH_5A = 0xA9C, /* tpl2_BGimg_MH_5a.tpl: left part of a course backdrop */
+    RES_BGIMG_MH_5B = 0xA9D,           /* tpl2_BGimg_MH_5b.tpl: its right part */
+    RES_NAMCAM_PHOTO_0 = 0x2B00,       /* the name-camera photo of cabinet 1; the others follow */
+    RES_VS_WAIT_DIGIT_0 = 0x1B18,      /* tpl2_JP_sp_VSwait.tpl: gold "0" .. "3" */
+    RES_VS_WAIT_DIGIT_4 = 0x1EC2,      /* tpl2_sp_VSwait_04.tpl: gold "4", added later */
+    RES_DK_COIN_DIGIT_0 = 0x14BA,      /* tpl2_JP_DK_CHALLENGE.tpl: coin digits 0 .. 9 */
+    RES_CHALLENGE_FINISH = 0xB1A,      /* tpl2_challenge_pop.tpl: "FINISH!" */
+    RES_CHALLENGE_SUCCESS = 0xCD7,     /* tpl2_E_cp_pop.tpl: "SUCCESS!" */
     RES_VS_SKIP_ENTRY_HINT = 0x1597,   /* "対戦キャンセルボタンを押しながらコインをいれると対戦エントリーをスキップできます。" */
     RES_SOLO_PLAY_QUESTION = 0x1AEA,   /* "ひとりで遊びますか？" */
     RES_DN_DISTANCE_PANEL = 0x1B72,    /* "目標 / 現在の飛距離 / 合計" */

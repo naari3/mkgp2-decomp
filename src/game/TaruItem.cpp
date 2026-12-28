@@ -133,7 +133,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         self->step = (unsigned char)self->step + 1;
         self->subStep = 0;
         /* fallthrough */
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             sub->u00.directHit = 0;
@@ -160,7 +160,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);

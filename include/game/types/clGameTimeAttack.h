@@ -14,12 +14,12 @@ struct clGameTimeAttack : clGameWorld {
     JyugemuReverseFlag *jyugemuReverse; /* 0x0C */
     FinalLapBanner *lapBanner;     /* 0x10 */
     CourseEnvironment *environment;   /* 0x14 */
-    void *pad18;
+    void *unused18;     /* 0x18: never read or written */
     clCamera *scene;                /* 0x1C */
-    void *pad20[2];
+    void *unused20[2];  /* 0x20: never read or written */
     clShadow *camera;            /* 0x28 */
     HudManager *hud;                  /* 0x2C */
-    void *pad30;
+    void *unused30;     /* 0x30: never read or written */
     int finishFrames;              /* 0x34 */
     unsigned char demoCamera;      /* 0x38 */
     ItemShowcase *overlay;         /* 0x3C */

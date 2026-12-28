@@ -48,7 +48,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case ITEM_STEP_SETUP:
+        case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 self->sprite.SetMatrixSourceEnabled(1);
@@ -69,7 +69,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
                 break;
             }
             break;
-        case ITEM_STEP_RUN:
+        case ITEM_STEP_LET_GO:
             Item_Bagubaguti_Dropped(self, sub);
             break;
         }
@@ -116,7 +116,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         sub->seCh = -1;
         self->subStep++;
         ItemHitRegistry_AddEntry(self);
-    case ITEM_STEP_RUN:
+    case ITEM_DROPPED_SLIDE:
         if (sub->timers[2] == 0) {
             sub->u14.angle = 0.0f;
             sub->u18.angle = 0.0f;
@@ -125,7 +125,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
         }
         break;
-    case 2:
+    case ITEM_DROPPED_SETTLED:
         sub->u14.angle = Angle_Wrap(0.052359864f + sub->u14.angle);
         sub->u18.angle = Angle_Wrap(0.052359864f + sub->u18.angle);
         self->rotation.y = sub->u14.angle;

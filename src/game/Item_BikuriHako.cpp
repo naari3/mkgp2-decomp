@@ -62,7 +62,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case ITEM_STEP_SETUP:
+        case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 Item_ShowFadingIn(self);
@@ -81,7 +81,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
                 break;
             }
             break;
-        case ITEM_STEP_RUN:
+        case ITEM_STEP_LET_GO:
             Item_BikuriHako_Fly(self, sub);
             break;
         }
@@ -175,14 +175,14 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         sub->phase = 0.0f;
         self->subStep++;
         ItemHitRegistry_AddEntry(self);
-    case ITEM_STEP_RUN:
+    case ITEM_DROPPED_SLIDE:
         if (sub->timers[2] == 0) {
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
             self->subStep++;
         }
         break;
-    case 2:
+    case ITEM_DROPPED_SETTLED:
         break;
     }
     self->velocity.y = -1.0f;
@@ -190,7 +190,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     collision = ItemCollision_Check(self);
     switch (collision) {
     case ITEMCOLL_HIT:
-        if (self->subStep == 2) {
+        if (self->subStep == ITEM_DROPPED_SETTLED) {
             lastHit = 1;
         } else {
             lastHit = 0;

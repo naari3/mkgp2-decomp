@@ -88,7 +88,9 @@ extern "C" int DVDClose(DVDFileInfo *info);
 #include "game/types/str_fns.h"
 extern void (*g_dvdLoadCallback)(int stage); /* idle callback while reading */
 
-#define ROUND32(x) (((x) + 0x1F) & ~0x1F)
+static inline unsigned int RoundUp32(unsigned int x) {
+    return (x + 0x1F) & ~0x1F;
+}
 
 inline void Archive::Relocate() {
     u32 i;
@@ -128,55 +130,55 @@ Archive *DVDLoad_OpenAllocReadRelocSync(const char *path)
     }
 
     data_size = archive->header.data_size;
-    archive->data = (unsigned char *)HSD_MemAlloc(ROUND32(data_size));
+    archive->data = (unsigned char *)HSD_MemAlloc(RoundUp32(data_size));
     if (archive->data == 0) {
         goto fail;
     }
     archive->flags = 0;
-    if (!DVDLoad_ReadFileTimed(path, archive->data, ROUND32(data_size), 0x20, 3)) {
+    if (!DVDLoad_ReadFileTimed(path, archive->data, RoundUp32(data_size), 0x20, 3)) {
         goto fail;
     }
     offset = data_size + 0x20;
 
     if (archive->header.nb_reloc != 0) {
         size = archive->header.nb_reloc * 4;
-        archive->reloc_info = (unsigned long *)HSD_MemAlloc(ROUND32(size));
+        archive->reloc_info = (unsigned long *)HSD_MemAlloc(RoundUp32(size));
         if (archive->reloc_info == 0) {
             goto fail;
         }
-        if (!DVDLoad_ReadFileTimed(path, archive->reloc_info, ROUND32(size), offset, 4)) {
+        if (!DVDLoad_ReadFileTimed(path, archive->reloc_info, RoundUp32(size), offset, 4)) {
             goto fail;
         }
         offset += size;
     }
     if (archive->header.nb_public != 0) {
         size = archive->header.nb_public * 8;
-        archive->public_info = HSD_MemAlloc(ROUND32(size));
+        archive->public_info = HSD_MemAlloc(RoundUp32(size));
         if (archive->public_info == 0) {
             goto fail;
         }
-        if (!DVDLoad_ReadFileTimed(path, archive->public_info, ROUND32(size), offset, 5)) {
+        if (!DVDLoad_ReadFileTimed(path, archive->public_info, RoundUp32(size), offset, 5)) {
             goto fail;
         }
         offset += size;
     }
     if (archive->header.nb_extern != 0) {
         size = archive->header.nb_extern * 8;
-        archive->extern_info = HSD_MemAlloc(ROUND32(size));
+        archive->extern_info = HSD_MemAlloc(RoundUp32(size));
         if (archive->extern_info == 0) {
             goto fail;
         }
-        if (!DVDLoad_ReadFileTimed(path, archive->extern_info, ROUND32(size), offset, 6)) {
+        if (!DVDLoad_ReadFileTimed(path, archive->extern_info, RoundUp32(size), offset, 6)) {
             goto fail;
         }
         offset += size;
     }
     if ((size = archive->header.file_size - offset) != 0) {
-        archive->symbols = (char *)HSD_MemAlloc(ROUND32(size));
+        archive->symbols = (char *)HSD_MemAlloc(RoundUp32(size));
         if (archive->symbols == 0) {
             goto fail;
         }
-        if (!DVDLoad_ReadFileTimed(path, archive->symbols, ROUND32(size), offset, 7)) {
+        if (!DVDLoad_ReadFileTimed(path, archive->symbols, RoundUp32(size), offset, 7)) {
             goto fail;
         }
     }

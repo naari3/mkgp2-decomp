@@ -6,12 +6,13 @@
  * and the pool ends where the class names of clMnPopup start.
  */
 #include "game/FlowScene.h"
+#include "game/GameIds.h"
 #include "game/clMnPopup.h"
 #include "game/clMnPopupText.h"
 
 extern "C" {
-extern const int g_noButtonRes[14];
-extern const int g_yesButtonRes[14];
+extern const int g_noButtonRes[YESNO_KIND_COUNT];
+extern const int g_yesButtonRes[YESNO_KIND_COUNT];
 extern const int g_popupPictureRes[30];
 #include "game/types/BackupData.h"
 }
@@ -237,7 +238,38 @@ static const char kPopupBlank[] = " ";
 
 /* the 184x128 picture beside each message (sprite_sel_3_2: Mario holding a
  * card, a hand putting a card in, ...); 0 none */
-extern "C" const int g_popupPictureRes[30] = { 0x735, 0x735, 0x736, 0x737, 0x734, 0x73b, 0x73b, 0x73b, 0x734, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x0, 0x738, 0x734, 0x73b, 0x73b, 0x0, 0x0 };
+extern "C" const int g_popupPictureRes[30] = {
+    RES_SEL3_CARD_INSERT,
+    RES_SEL3_CARD_INSERT,
+    RES_SEL_PIC_INSERT_CARD,
+    RES_SEL_PIC_INSERT_COIN,
+    RES_SEL_CARD_MARIO,
+    RES_SEL_PIC_RENEW_CARD,
+    RES_SEL_PIC_RENEW_CARD,
+    RES_SEL_PIC_RENEW_CARD,
+    RES_SEL_CARD_MARIO,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL3_CARD_INSERT,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL3_CARD_INSERT,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL3_CARD_INSERT,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL3_CARD_INSERT,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL_PIC_CARD_TROUBLE,
+    0,
+    RES_SEL_PIC_WRITE_CARD,
+    RES_SEL_CARD_MARIO,
+    RES_SEL_PIC_RENEW_CARD,
+    RES_SEL_PIC_RENEW_CARD,
+    0,
+    0,
+};
 
 extern "C" const char *const g_popupTextJp[120] = {
     "　", "カードが払い出されます。", "　", "　",
@@ -305,11 +337,11 @@ extern "C" const char *const g_popupTextEn[120] = {
     "　", "Please insert %d coin(s)", "　", "　",
 };
 
-extern "C" const int g_yesButtonRes[14] = { 0x736, 0x737, 0x738, 0x73a, 0x73a, 0x73f, 0x73e, 0x73e, 0x73e, 0x747, 0x73a, 0x738, 0x738, 0x73a };
+extern "C" const int g_yesButtonRes[YESNO_KIND_COUNT] = { RES_SEL_PIC_INSERT_CARD, RES_SEL_PIC_INSERT_COIN, RES_SEL_PIC_WRITE_CARD, RES_SEL_PIC_PLAY_ON, RES_SEL_PIC_PLAY_ON, RES_SEL_PIC_RACE, RES_SEL_PIC_WRITE_CARD_2, RES_SEL_PIC_WRITE_CARD_2, RES_SEL_PIC_WRITE_CARD_2, RES_SEL_PIC_KART, RES_SEL_PIC_PLAY_ON, RES_SEL_PIC_WRITE_CARD, RES_SEL_PIC_WRITE_CARD, RES_SEL_PIC_PLAY_ON };
 
-extern "C" const int g_noButtonRes[14] = { 0x746, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73f, 0x73d, 0x73d, 0x73d, 0x73d };
+extern "C" const int g_noButtonRes[YESNO_KIND_COUNT] = { RES_SEL_PIC_NO_CARD, RES_SEL_PIC_WALK_AWAY, RES_SEL_PIC_WALK_AWAY, RES_SEL_PIC_WALK_AWAY, RES_SEL_PIC_WALK_AWAY, RES_SEL_PIC_WALK_AWAY, RES_SEL_PIC_WALK_AWAY, RES_SEL_PIC_WALK_AWAY, RES_SEL_PIC_WALK_AWAY, RES_SEL_PIC_RACE, RES_SEL_PIC_WALK_AWAY, RES_SEL_PIC_WALK_AWAY, RES_SEL_PIC_WALK_AWAY, RES_SEL_PIC_WALK_AWAY };
 
-extern "C" const char *const g_yesTextJp[14][2] = {
+extern "C" const char *const g_yesTextJp[YESNO_KIND_COUNT][2] = {
     "　　カードを入れて", "　　　 ください", "　", "　",
     "　", "　", "　", "　",
     "　　次のラウンドの", "挑戦権を手に入れました！", "　", "　",
@@ -319,7 +351,7 @@ extern "C" const char *const g_yesTextJp[14][2] = {
     "  ", "  ", kPopupBlank, kPopupBlank,
 };
 
-extern "C" const char *const g_noTextJp[14][2] = {
+extern "C" const char *const g_noTextJp[YESNO_KIND_COUNT][2] = {
     "", "", "", kPopupBlank,
     "今回のゲームデータは", "　記録されません。", "　コンティニュー", "　　　しない",
     "　", "　", "　", "　",
@@ -329,7 +361,7 @@ extern "C" const char *const g_noTextJp[14][2] = {
     "このカードでゲームを", "することはできません", "　コンティニュー", "　　　しない",
 };
 
-extern "C" const char *const g_yesTextEn[14][2] = {
+extern "C" const char *const g_yesTextEn[YESNO_KIND_COUNT][2] = {
     "   Please ", " insert card", "　", "　",
     "　", "　", "　", "　",
     " You got the title to ", "challenge the  next round !", "　", "　",
@@ -339,7 +371,7 @@ extern "C" const char *const g_yesTextEn[14][2] = {
     kPopupBlank, kPopupBlank, kPopupBlank, kPopupBlank,
 };
 
-extern "C" const char *const g_noTextEn[14][2] = {
+extern "C" const char *const g_noTextEn[YESNO_KIND_COUNT][2] = {
     "　", "　", "　", "　",
     "", kPopupBlank, kPopupBlank, kPopupBlank,
     "You can challenge", " next round !", "　", "　",
@@ -378,15 +410,15 @@ extern "C" const char *MsgPopup_GetText(int msg, int line) {
 }
 
 extern "C" int YesNo_GetYesButtonRes(int msg) {
-    if (msg <= -1 || msg >= 14) {
-        return 0x734;
+    if (msg <= -1 || msg >= YESNO_KIND_COUNT) {
+        return RES_SEL_CARD_MARIO;
     }
     return g_yesButtonRes[msg];
 }
 
 extern "C" int YesNo_GetNoButtonRes(int msg) {
-    if (msg <= -1 || msg >= 14) {
-        return 0x734;
+    if (msg <= -1 || msg >= YESNO_KIND_COUNT) {
+        return RES_SEL_CARD_MARIO;
     }
     return g_noButtonRes[msg];
 }
@@ -396,7 +428,7 @@ extern "C" const char *YesNo_GetYesText(int msg, int line) {
     if (line > 1 || line < 0) {
         checkedLine = 0;
     }
-    if (msg <= -1 || msg >= 14) {
+    if (msg <= -1 || msg >= YESNO_KIND_COUNT) {
         return g_popupFallbackText[checkedLine];
     }
     if (isEnglishVersion() == 0) {
@@ -410,7 +442,7 @@ extern "C" const char *YesNo_GetNoText(int msg, int line) {
     if (line > 1 || line < 0) {
         checkedLine = 0;
     }
-    if (msg <= -1 || msg >= 14) {
+    if (msg <= -1 || msg >= YESNO_KIND_COUNT) {
         return g_popupFallbackText[checkedLine];
     }
     if (isEnglishVersion() == 0) {

@@ -164,7 +164,7 @@ extern PaletteSet g_dbgJoutyuuPalette[4];
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
 /* Not from dolphin/gx/GXTexture.h: PaletteSet keeps its texture and TLUT
- * objects as byte arrays (LOAD_PALETTE_SET steps byte offsets), so these take
+ * objects as byte arrays (LoadPaletteSet steps byte offsets), so these take
  * void * and int, not GXTexObj * / GXTlutObj * and the enums. */
 extern "C" {
 extern void GXLoadTexObj(void *obj, int id);
@@ -299,23 +299,24 @@ inline void PaletteSet::NextColor() {
     }
 }
 
-#define LOAD_PALETTE_SET(set, name)                                                                          \
-    TEXLoadPalette_Retry(&set.pal, name);                                                                    \
-    if (set.pal != 0) {                                                                                      \
-        int i, rgbOffset, ciOffset;                                                                          \
-        set.count = set.pal->numDescriptors;                                                                 \
-        set.rgb = new unsigned char[set.count << 5];                                                         \
-        set.ci = new unsigned char[set.count * 0xC];                                                         \
-        for (i = 0, ciOffset = 0, rgbOffset = 0; i < set.count; ciOffset += 0xC, rgbOffset += 0x20, i++) {   \
-            if (TEXGetPaletteEntry(set.pal, i)->clut != 0) {                                                 \
-                set.NextColor();                                                                             \
-                TEXBindPaletteEntry_CI(set.pal, (GXTexObj *)(set.rgb + rgbOffset),                           \
-                                       (GXTlutObj *)(set.ci + ciOffset), set.color, i);                      \
-            } else {                                                                                         \
-                TEXBindPaletteEntry_RGB(set.pal, (GXTexObj *)(set.rgb + rgbOffset), i);                      \
-            }                                                                                                \
-        }                                                                                                    \
+static inline void LoadPaletteSet(PaletteSet &set, const char *name) {
+    TEXLoadPalette_Retry(&set.pal, name);
+    if (set.pal != 0) {
+        int i, rgbOffset, ciOffset;
+        set.count = set.pal->numDescriptors;
+        set.rgb = new unsigned char[set.count << 5];
+        set.ci = new unsigned char[set.count * 0xC];
+        for (i = 0, ciOffset = 0, rgbOffset = 0; i < set.count; ciOffset += 0xC, rgbOffset += 0x20, i++) {
+            if (TEXGetPaletteEntry(set.pal, i)->clut != 0) {
+                set.NextColor();
+                TEXBindPaletteEntry_CI(set.pal, (GXTexObj *)(set.rgb + rgbOffset),
+                                       (GXTlutObj *)(set.ci + ciOffset), set.color, i);
+            } else {
+                TEXBindPaletteEntry_RGB(set.pal, (GXTexObj *)(set.rgb + rgbOffset), i);
+            }
+        }
     }
+}
 
 class clHidaka_test03 : public clHidaka_base {
 public:
@@ -324,7 +325,7 @@ public:
     virtual ~clHidaka_test03();
 public:
     clHidaka_test03() {
-        LOAD_PALETTE_SET(g_dbgAkabeiPalette[0], "tpl2_JP_at_sp_c10_akabei_a.tpl")
+        LoadPaletteSet(g_dbgAkabeiPalette[0], "tpl2_JP_at_sp_c10_akabei_a.tpl");
     }
 };
 
@@ -344,7 +345,7 @@ public:
     virtual ~clHidaka_test05();
 public:
     clHidaka_test05() {
-        LOAD_PALETTE_SET(g_dbgJoutyuuPalette[0], "tpl2_sp_joutyuu.tpl")
+        LoadPaletteSet(g_dbgJoutyuuPalette[0], "tpl2_sp_joutyuu.tpl");
         Frame_SetClearColor(0, 0x80, 0, 0);
     }
 };
@@ -773,7 +774,7 @@ unsigned char clHidaka_test00::Update() {
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
     int prev;
 
-    if (pad->IsPressed(0x400) == 1) {
+    if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     prev = g_dbgSprMng2TestResId;
@@ -833,7 +834,7 @@ clHidaka_test00::~clHidaka_test00() {
 
 /* "01:SprMng2 Test": shows the prize and laurel sprites side by side. */
 unsigned char clHidaka_test01::Update() {
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     ResCtrl r;
@@ -965,14 +966,14 @@ void clHidaka_test02::PollInput() {
         this->yawP = vn;
         this->yawN = vp;
     }
-    if (pad->IsPressed(0x2000) == 1) {
+    if (pad->IsPressed(INPUT_ITEM) == 1) {
         if (pad->IsHeld(INPUT_ACCEL) == 1 && pad->IsHeld(INPUT_BRAKE) == 1) {
             this->save = 1;
         } else {
             this->next = 1;
         }
     }
-    if (pad->IsPressed(0x400) == 1) {
+    if (pad->IsPressed(INPUT_CANCEL) == 1) {
         this->quit = 1;
     }
 }
@@ -1275,7 +1276,7 @@ clHidaka_test02::~clHidaka_test02() {
 }
 
 unsigned char clHidaka_test03::Update() {
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1;
 }
 
 /* "03:TPL Test": a white screen and textured quads drawn straight
@@ -1373,7 +1374,7 @@ clHidaka_test04::clHidaka_test04() {
 unsigned char clHidaka_test04::Update() {
     int h;
 
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     h = Particle_Spawn(g_dbgParticleResTree);
@@ -1392,7 +1393,7 @@ clHidaka_test04::~clHidaka_test04() {
 }
 
 unsigned char clHidaka_test05::Update() {
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1;
 }
 
 void clHidaka_test05::Draw() {
@@ -1406,7 +1407,7 @@ void clHidaka_test05::Draw() {
 clHidaka_test05::~clHidaka_test05() {}
 
 unsigned char clHidaka_test06::Update() {
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     OverlayText(1, 0, 1, "fwp:%d", 0xF8);
@@ -1420,7 +1421,7 @@ void clHidaka_test06::Draw() {
 clHidaka_test06::~clHidaka_test06() {}
 
 unsigned char clHidaka_test07::Update() {
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1;
 }
 
 void clHidaka_test07::Draw() {
@@ -1441,7 +1442,7 @@ clHidaka_test07::~clHidaka_test07() {}
 unsigned char clHidaka_test08::Update() {
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
 
-    if (pad->IsPressed(0x400) == 1) {
+    if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     if (!view) {
@@ -1496,7 +1497,7 @@ clHidaka_test08::~clHidaka_test08() {
 unsigned char clHidaka_test09::Update() {
     int i;
 
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     SprSlot_ClearAll();
@@ -1523,7 +1524,7 @@ clHidaka_test09::~clHidaka_test09() {
 }
 
 unsigned char clHidaka_test10::Update() {
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1;
 }
 
 void clHidaka_test10::Draw() {}
@@ -1541,7 +1542,7 @@ unsigned char clHidaka_test11::Update() {
         g_scrollListY = -0.2f;
     }
     pad = GetInputManager()->GetPlayer(0);
-    if (pad->IsPressed(0x400) == 1) {
+    if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     if (pad->IsHeld(1) == 1) {
@@ -1715,14 +1716,14 @@ extern "C" clJobRunner *clHidaka_Create()
 }
 
 /* The debug menu: buttons 0x40 / 0x80 move the cursor back / forward over
- * g_dbgSceneEntries, button 1 starts that scene, 0x400 leaves; while a scene
+ * g_dbgSceneEntries, button 1 starts that scene, INPUT_CANCEL leaves; while a scene
  * runs it is updated until it returns 1. */
 int clHidaka::Update() {
     if (scene == 0) {
         InputPlayer *pad = GetInputManager()->GetPlayer(0);
         int i;
 
-        if (pad->IsPressed(0x400) == 1) {
+        if (pad->IsPressed(INPUT_CANCEL) == 1) {
             return -4;
         }
         if (pad->IsPressed(0x40) == 1) {

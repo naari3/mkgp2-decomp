@@ -70,7 +70,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case ITEM_STEP_SETUP:
+        case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 self->sprite.SetMatrixSourceEnabled(1);
@@ -91,7 +91,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
                 break;
             }
             break;
-        case ITEM_STEP_RUN:
+        case ITEM_STEP_LET_GO:
             Item_NezumiBakudan_CircleOnGround(self, sub);
             break;
         }
@@ -163,7 +163,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         w->timers[2] = 10;
         self->subStep++;
         ItemHitRegistry_AddEntry(self);
-    case ITEM_STEP_RUN:
+    case ITEM_DROPPED_SLIDE:
         if (w->timers[2] == 0) {
             w->yaw = 0.0f;
             w->wobble = 0.0f;
@@ -172,7 +172,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
             self->subStep++;
         }
         break;
-    case 2:
+    case ITEM_DROPPED_SETTLED:
         w->yaw = Angle_Wrap(0.10471973f + w->yaw);
         w->wobble = Angle_Wrap(0.052359864f + w->wobble);
         self->rotation.y = 0.34906578f * sinf(w->wobble) + w->yaw;
@@ -191,7 +191,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     switch (hit) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), self->subStep == 2 ? 1 : 0);
+                                ItemAlias_HitRemapLookup(self->kind), self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
     case ITEMCOLL_BLOCKED:
         if (hit == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));

@@ -84,6 +84,8 @@ static const int taRounds[8][2] = {
 {0x1e6b, 0x1e6d},
 {0x1e67, 0x1e69}
 };
+/* Shows the two course labels, round number and course symbol of cup's
+ * round on the panel. */
 inline void clFlowTaPlease::SetTrackLabels(unsigned int round, int cup) {
     this->sprite->SetAnimParam(0xA9C, (short)taLabels[cup][round][0]);
     this->sprite->SetAnimParam(0xA9D, (short)taLabels[cup][round][1]);
@@ -166,6 +168,8 @@ extern "C" {
 static inline void InitPlayerSlot(int seed, int character) {
     RaceSlot_InitSlot(seed, GetDisplayBufferIndex(), character, 1, 0);
 }
+/* Sets up the time trial race: the timer on, the player's kart slot, and the
+ * character remembered for the card. */
 static inline void EnterRace(int seed) {
     SetTimerModeEnabled(1);
     g_lakituStartAnimDone = 0;
@@ -175,6 +179,8 @@ static inline void EnterRace(int seed) {
     g_playerData.lastCharacter = g_characterId;
     FlowCoinDisplay_Show(-1);
 }
+/* Counts the panel's frames: the lamp lights at frame 100, and from 240 (120
+ * with a button pressed) the panel starts to leave. */
 inline void clFlowTaPlease::UpdateFade() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     this->frames++;

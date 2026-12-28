@@ -116,13 +116,13 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             self->scale = 2.0f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 0;
-            Item_SetStep(self, 2);
+            Item_SetStep(self, ITEM_STEP_THROWN);
             return;
         }
         self->step = (unsigned char)self->step + 1;
         self->subStep = 0;
         /* fallthrough */
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
@@ -153,7 +153,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         break;
-    case 2: {
+    case ITEM_STEP_THROWN: {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
@@ -328,13 +328,13 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
         Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step = (unsigned char)self->step + 1;
         /* fallthrough */
-    case ITEM_STEP_RUN:
+    case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         if (sub->timers[0] == 0) {
-            Item_SetStep(self, 2);
+            Item_SetStep(self, ITEM_REBOUND_FADE);
         }
         break;
-    case 2:
+    case ITEM_REBOUND_FADE:
         switch (self->subStep) {
         case 0:
             if (sub->u00.directHit != 0) {

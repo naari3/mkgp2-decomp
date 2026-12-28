@@ -312,7 +312,7 @@ void clFlowKart::Draw() {
         SetCourseScene3D(0);
     }
     if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_CLOSE) {
-        SprSlot_Create(0x16ad, 4, 0, 0, 0);
+        SprSlot_Create(RES_CHARASEL_BAR, 4, 0, 0, 0);
         SprSlot_SetPos(240.0f, 347.0f);
         SprSlot_Commit();
         SprSlot_Create(g_kartSelectCharaSprites[g_characterId], 4, 0, 0, 0);

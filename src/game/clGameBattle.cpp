@@ -601,7 +601,7 @@ static inline void VsSeedRandom(void)
  * has reached the goal (the first goal cuts the race timer to 15 s) it
  * moves on to SYNC_RACE_EXIT after 180 frames without a voice playing.
  * Returns -2 while the race goes on, 0xD once the peers reach the ranking,
- * and 4 when the debug key (0x400) is pressed without the menu system. */
+ * and 4 when INPUT_CANCEL is pressed without the menu system. */
 int clGameBattle::Update()
 {
     clInputInterface *pad;
@@ -642,7 +642,7 @@ int clGameBattle::Update()
     }
 
     pad = GetInputManager()->GetPlayer(0);
-    if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
+    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000) {
         GetPlayerCarObject()->ToggleFirstPersonView();
     }
 
@@ -1111,7 +1111,7 @@ int clGameBattle::Update()
             }
         }
     }
-    if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) {
+    if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) {
         return 4;
     }
     return -2;

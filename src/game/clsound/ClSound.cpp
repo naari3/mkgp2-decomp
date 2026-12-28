@@ -657,6 +657,7 @@ static inline void LoadSoundFile(const char *name, void **output) {
     *output = data;
 }
 
+/* The reverb (5 s, half wet) and chorus settings of the two aux buses. */
 static inline void PrepareEffects(SND_AUX_REVERBHI *reverb, SND_AUX_CHORUS *chorus) {
     reverb->tempDisableFX = 0;
     reverb->time = 5.0f;
@@ -860,6 +861,8 @@ void ClSound_Update(void) {
     }
 }
 
+/* The debug list of queued sound events, one row each (up to 29): id and
+ * category, coloured by whether it waits, plays or ended. */
 static inline void DrawSoundEvents(void) {
     SoundEvent *event;
     int row;
@@ -901,6 +904,8 @@ void ClSound_DrawDebugEvents(void) {
     }
 }
 
+/* The test menu's volume setting (0-0x80), set at boot and from the test menu
+ * together with ClSound_SetGameVolume. */
 void clSound_setSystemVolume(unsigned char volume) {
     if (volume > 0x80) {
         volume = 0x80;
@@ -911,6 +916,7 @@ void clSound_setSystemVolume(unsigned char volume) {
     DebugPrintf("clSound::setSystemVolume( %d )\n", g_soundSystemVolume);
 }
 
+/* The streams' volume (0-0x80) outside attract mode. */
 void ClSound_SetGameVolume(unsigned char volume) {
     if (volume > 0x80) {
         volume = 0x80;
@@ -921,6 +927,8 @@ void ClSound_SetGameVolume(unsigned char volume) {
     }
 }
 
+/* The streams' volume (0-0x80) in attract mode, from the test menu's attract
+ * sound setting. */
 void clSound_setAttractVolume(unsigned char volume) {
     if (volume > 0x80) {
         volume = 0x80;
@@ -932,6 +940,7 @@ void clSound_setAttractVolume(unsigned char volume) {
     DebugPrintf("clSound::setAttractVolume( %d )\n", g_soundAttractVolume);
 }
 
+/* Switches the streams to the attract volume while the attract scene runs. */
 void ClSound_SetAttractMode(unsigned char on) {
     if (g_soundAttractMode != on) {
         g_soundAttractMode = on;
@@ -939,6 +948,8 @@ void ClSound_SetAttractMode(unsigned char on) {
     }
 }
 
+/* Puts the 3D sound listener on the course camera, 50 units in front of the
+ * eye. */
 void ClSound_UpdateListenerFromCourseCamera(void) {
     if (GetCourseScene3D()) {
         float *m = GetCourseScene3D()->GetViewMatrix_Cached()[0];
@@ -984,6 +995,7 @@ unsigned char ClSound_CardVolumeLevel(int forcedId) {
     }
 }
 
+/* Turns reverb on or off for the playing sounds whose def allows it. */
 void ClSound_SetReverb(unsigned char on) {
     int i;
     if (g_soundReverbOn == on) {
@@ -1124,6 +1136,7 @@ static inline void SoundQueue_RemoveAt(int found) {
     g_soundQueue[SOUND_QUEUE_LEN - 1].id = 0xFFFFFFFF;
 }
 
+/* Moves id to the end of the event queue as pending, 10 frames to go. */
 static inline void SoundQueue_Push(unsigned int id) {
     int i = SoundQueue_Find(id);
     if (i >= 0) {
@@ -1224,6 +1237,8 @@ unsigned char ClSound_FadeOut(unsigned int id, unsigned char speed) {
     return 1;
 }
 
+/* Fades out every sound of group that is not already stopping, at speed 1-7.
+ * */
 unsigned char ClSound_FadeOutGroup(unsigned int group, unsigned char speed) {
     int i;
     unsigned int v;
@@ -1336,6 +1351,8 @@ unsigned char ClSound_SetPos(unsigned int id, const Vec *pos) {
     return 1;
 }
 
+/* Places sound id at the one of count points nearest the listener. Returns 0
+ * for no points. */
 unsigned char ClSound_SetPosNearest(unsigned int id, const Vec *points, int count) {
     int slot;
     int best;
@@ -1379,6 +1396,7 @@ static inline void SetVol(int i, unsigned char vol) {
     }
 }
 
+/* Scales sound id's volume by scale (0 to 1). */
 unsigned char ClSound_SetVolumeScale(unsigned int id, float scale) {
     int i;
     if (!ClSound_Initialized) {
@@ -1676,6 +1694,7 @@ void ClSound_UpdateVoices(void) {
     OSRestoreInterrupts(interrupts);
 }
 
+/* Stops every stream slot playing BGM id. Returns 0 when a stop fails. */
 static inline unsigned char StopBgm(unsigned int id) {
     int i;
     if (!ClSound_Initialized) {
@@ -1732,6 +1751,7 @@ unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate) {
     return 0;
 }
 
+/* Fades out every stream slot playing BGM id. Returns 0 when a fade fails. */
 unsigned char clStream_fade(unsigned int id, unsigned char speed) {
     int i;
     if (!ClSound_Initialized) {

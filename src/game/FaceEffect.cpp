@@ -424,7 +424,7 @@ clFaceEffect::clFaceEffect(KartDriver *k, int p) {
 }
 
 clFaceEffect::~clFaceEffect() {
-    ReleaseResource(0x540);
+    ReleaseResource(RES_NAMCAM_ICON); /* released though this class never loads it */
     ReleaseResource(RES_CP_SWIRL);
     ReleaseResource(RES_CP_SPLASH);
     ReleaseResource(RES_CP_DROP);

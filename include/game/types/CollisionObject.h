@@ -5,7 +5,13 @@
 
 #include "game/types/Vec.h"
 
-/* Type 0 objects are spheres of the given radius, type 1 objects are rotated boxes. */
+/* CollisionObject::type. car.cpp's probes are made with -1: no shape. */
+enum CollisionShape {
+    COLL_NONE = -1,
+    COLL_SPHERE = 0, /* a sphere of the given radius */
+    COLL_BOX = 1     /* a rotated box of the given half sizes */
+};
+
 struct CollisionObject {
     unsigned char hit;
     CollisionObject *other;

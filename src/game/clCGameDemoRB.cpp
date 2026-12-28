@@ -2,7 +2,7 @@
  * 0x80127ECC..0x801287F8: the RB challenge demo: the kart follows
  * RL_demo_plyer_set_joint of the animated challenge map beside Robo Mario
  * (robo_mario_b.dat, robo_mario_w.dat on the ura course), steered by its
- * own turn, for 490 frames or until button 0x400 is pressed.
+ * own turn, for 490 frames or until INPUT_CANCEL is pressed.
  */
 #include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -33,6 +33,8 @@ const char *g_roboMarioBFile = "robo_mario_b.dat";
 const char *g_roboMarioWFile = "robo_mario_w.dat";
 }
 
+/* Loads the challenge map with its camera, Robo Mario (the white one on the
+ * ura course) and the player's kart on the map's player joint. */
 clCGameDemoRB::clCGameDemoRB() {
     first = 1;
     time = 0.0f;
@@ -75,6 +77,9 @@ clCGameDemoRB::~clCGameDemoRB() {
     DemoScene_ReleaseManagers();
 }
 
+/* One frame: the map, camera and Robo Mario at frame `time`, the kart on
+ * the joint, steered by its own turn. Returns 15 after 490 frames or when
+ * INPUT_CANCEL skips the demo, -2 otherwise. */
 int clCGameDemoRB::Update() {
     if (first) {
         first = 0;
@@ -120,7 +125,7 @@ int clCGameDemoRB::Update() {
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) ? 0xF : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? 0xF : -2;
 }
 
 void clCGameDemoRB::Draw() {

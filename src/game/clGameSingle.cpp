@@ -533,10 +533,10 @@ clGameSingle::~clGameSingle() {
 
 /* One frame of the race: the player's input (below 150 cc, 4 s with both
  * pedals off makes the kart go on at full throttle; after the goal it drives
- * itself), the first-person view on button bit 0x400 from 4000 coin
+ * itself), the first-person view on INPUT_CANCEL from 4000 coin
  * mileage, the AI, the wrong-way check, camera, path, Lakitu and signs, the
  * race timer, the final lap and the goal with its result; 0xD when the
- * scene exits, 2 on button bit 0x400 without the menu system, else
+ * scene exits, 2 on INPUT_CANCEL without the menu system, else
  * -2. */
 int clGameSingle::Update() {
     InputPlayer *pad;
@@ -620,7 +620,7 @@ int clGameSingle::Update() {
     g_carObjects[0]->ApplyInput(steer, accel, brake, started);
     g_carObjects[0]->FrameUpdate(held);
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, held, 1, accel);
-    if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
+    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000) {
         g_carObjects[0]->ToggleFirstPersonView();
     }
     this->ai->Update();
@@ -770,7 +770,7 @@ int clGameSingle::Update() {
     if (g_raceSound != 0) {
         g_raceSound->Update();
     }
-    if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) {
+    if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) {
         return 2;
     }
     return -2;

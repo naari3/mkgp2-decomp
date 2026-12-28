@@ -133,7 +133,7 @@ void clCSPartsChallenge::Update() {
     pressed = 0;
     if (state == CHALLENGE_TITLE_WAIT || state == CHALLENGE_CARD_WAIT) {
         if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
-            GetInputManager()->GetPlayer(0)->IsPressed(0x2000)) {
+            GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM)) {
             SetRumbleMode(0, RUMBLE_FLASH, 1);
             pressed = 1;
         }

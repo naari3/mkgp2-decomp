@@ -126,6 +126,7 @@ extern "C" void ClStream_SetAttractMode(unsigned char on) {
     }
 }
 
+/* Interrupts off while the stream table is changed; Lock and Unlock nest. */
 static inline void Lock(void) {
     if (g_ClStream_LockDepth++ == 0) {
         g_ClStream_SavedInterruptLevel = OSDisableInterrupts();
@@ -140,6 +141,8 @@ static inline void Unlock(void) {
     }
 }
 
+/* Takes the first idle of the five stream slots and clears it. -1 when all
+ * are in use. */
 static inline unsigned int AllocStream(void) {
     unsigned int i;
     for (i = 0; i < 5; i++) {

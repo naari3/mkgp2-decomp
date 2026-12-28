@@ -14,7 +14,7 @@
 /* The panel kinds (one); the unit's .rodata is this table alone. Defined
  * above its first use, or it would go to .data. */
 const ItemInfoEntry g_itemInfoPanelEntries[] = {
-    { 0x19F, { 0x17A4, 0x1E1D, RES_ITEM_TILE_MIDORI_KOURA }, RES_BLANK, { 0x1ECF, 0x1ED1, 0x1ED3 } },
+    { 0x19F, { 0x17A4, 0x1E1D, RES_ITEM_TILE_MIDORI_KOURA }, RES_BLANK, { RES_SYSFONT_DIGIT_0, RES_SYSFONT_DIGIT_0 + 2, RES_SYSFONT_DIGIT_0 + 4 } },
 };
 
 /* MSL <wchar.h>, which game units do not see. */

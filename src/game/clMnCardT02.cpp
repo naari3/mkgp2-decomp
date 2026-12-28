@@ -23,6 +23,7 @@ int g_cardT02WaitStep;
 #include "game/UISeHelpers.h"
 }
 
+/* 1 when the renewal is paid for: free play, or no coins still needed. */
 inline unsigned char clMnCardT02::CardCreditReady() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
@@ -328,15 +329,15 @@ void clMnCardT02::Update() {
         if (MsgPopup_GetCurrent() == -1) {
             if (g_currentSceneState < 44) {
                 if (slot == CREDIT_SLOT_CARD_RENEW) {
-                    YesNo_Open(10, 1);
+                    YesNo_Open(YESNO_RENEW_CARD_START, 1);
                 } else {
-                    YesNo_Open(12, 1);
+                    YesNo_Open(YESNO_REWRITE_CARD_START, 1);
                 }
             } else {
                 if (slot == CREDIT_SLOT_CARD_RENEW) {
-                    YesNo_Open(2, 1);
+                    YesNo_Open(YESNO_RENEW_CARD_END, 1);
                 } else {
-                    YesNo_Open(11, 1);
+                    YesNo_Open(YESNO_REWRITE_CARD_END, 1);
                 }
             }
             fader->Set(0, 30, 30);

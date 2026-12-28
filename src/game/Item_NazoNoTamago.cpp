@@ -148,6 +148,12 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
     }
 }
 
+/* The thrown egg's sub steps (0 is ITEM_STEP_SETUP). */
+enum NazoNoTamagoThrownSubStep {
+    NAZOTAMAGO_FLY = 1,   /* homes in and drops to the ground */
+    NAZOTAMAGO_LANDED = 2 /* at rest until its hit registry entry goes */
+};
+
 /* In the hand until thrown or dropped, then flies at its target, bouncing
  * off walls (sound 0xCB), and turns into the reaction its collision gives. */
 void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
@@ -158,7 +164,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_ShowFadingIn(self);
@@ -177,7 +183,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
@@ -185,11 +191,11 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             ItemHitRegistry_AddEntry(self);
             sub->timers[1] = 0;
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case NAZOTAMAGO_FLY:
             self->velocity.y += -0.1f;
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             break;
-        case 2:
+        case NAZOTAMAGO_LANDED:
             break;
         }
 
@@ -199,7 +205,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEMCOLL_HIT: {
             short alias;
             int last;
-            if (self->subStep == 2) {
+            if (self->subStep == NAZOTAMAGO_LANDED) {
                 last = 1;
             } else {
                 last = 0;
@@ -219,7 +225,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (hit == ITEMCOLL_HELD) {
                 RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if (hit == ITEMCOLL_DEFLECTED && self->subStep == 1) {
+            if (hit == ITEMCOLL_DEFLECTED && self->subStep == NAZOTAMAGO_FLY) {
                 sub->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
@@ -251,7 +257,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep == 1) {
+        if (self->subStep == NAZOTAMAGO_FLY) {
             if (Item_CheckWallCollision(self, &n, 0)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, 0xCB, 2);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -260,7 +266,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     Item_Stop(self);
-                    self->subStep = 2;
+                    self->subStep = NAZOTAMAGO_LANDED;
                 }
             } else {
                 Item_HitOffAndReact(self, ITEM_REACT_FELL);

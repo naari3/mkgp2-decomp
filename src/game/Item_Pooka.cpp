@@ -166,6 +166,12 @@ static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
     Item_Finish(self);
 }
 
+/* The thrown pooka's sub steps (0 is ITEM_STEP_SETUP). */
+enum PookaThrownSubStep {
+    POOKA_WIND_UP = 1, /* until its start animation ends */
+    POOKA_ROLL = 2     /* rolls at its target; falling off or the time-out ends it */
+};
+
 /* In the hand until thrown (launch 1) or dropped (launch 2), then rolls
  * at its target for 300 frames, swelling, and turns into the reaction its
  * collision gives. */
@@ -175,7 +181,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(self, 0);
@@ -198,7 +204,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
@@ -210,13 +216,13 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case POOKA_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 2);
                 self->subStep++;
             }
             break;
-        case 2:
+        case POOKA_ROLL:
             Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
@@ -274,11 +280,11 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (!Item_AdvanceProjectileSimple(2.0f * self->scale + 7.0f, 1.0f, self, &sub->u18.height) &&
-            self->subStep == 2) {
+            self->subStep == POOKA_ROLL) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (sub->timers[0] == 0 && self->subStep == 2) {
+        if (sub->timers[0] == 0 && self->subStep == POOKA_ROLL) {
             Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;

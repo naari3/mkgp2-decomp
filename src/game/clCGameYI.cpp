@@ -482,9 +482,9 @@ clCGameYI::~clCGameYI() {
 inline void CoinIcons::SetIcons(int shown) {
     if (shown > 99) shown = 99;
     int tens = shown / 10;
-    SpriteLayer_SetResource(icons[5], shown % 10 + 0x14ba);
-    short tensResource = 0x1ecd;
-    if (tens > 0) tensResource = tens + 0x14ba;
+    SpriteLayer_SetResource(icons[5], shown % 10 + RES_DK_COIN_DIGIT_0);
+    short tensResource = RES_BLANK;
+    if (tens > 0) tensResource = tens + RES_DK_COIN_DIGIT_0;
     SpriteLayer_SetResource(icons[4], tensResource);
 }
 

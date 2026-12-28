@@ -127,6 +127,10 @@ static inline float DebrisBurst_Rand(CastleDebris *self) {
     return g_randTable64[self->randIdx];
 }
 
+/* Bursts the first resting debris group whose spawn point is within
+ * radius + 10 of at (on the ground plane): hides the group as a whole, shows
+ * its pieces and throws them out at random. Returns the group, -1 when none
+ * is near. */
 int CastleDebris::TriggerNear(Vec *at, float radius) {
     unsigned int g;
     int i;

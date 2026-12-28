@@ -17,6 +17,7 @@
  * for clCounterInterface and clFloatCounter, which the linker drops; their
  * names stay at the end of .rodata (0x803F1048). */
 #include "game/types/bitfields.h"
+#include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"
 
 #include "game/FlowScene.h"
@@ -211,9 +212,9 @@ void clRubStar::Refresh() {
                 wcsncpy(name, p->info.name, 0xC);
             }
         }
-        sprites[0]->SetResource(0x14AB);
+        sprites[0]->SetResource(RES_CP_LIVE_WINDOW);
         if (local == 1) {
-            sprites[1]->SetResource(0x14AC + slot);
+            sprites[1]->SetResource(RES_CP_LIVE_SLOT_1 + slot);
         } else {
             sprites[1]->SetResource(RES_BLANK);
         }

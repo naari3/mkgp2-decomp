@@ -15163,6 +15163,36 @@ one inline function and build. What decided whether it matched:
   one (SetRowPictures takes the CourseSlot).
 - Not matched in any form tried: Draw2D's clock digits, the child slots of
   DrawEffectFollowFx, KartDriver's steering wheel blocks.
+## An index or argument read through a getter (12-28 16:45Z)
+
+`g_raceEntryArray[kart->raceSlot].car` gives `add; lwz off(r)`. The target of
+RaceVoice had `addi rB,base,OFF; lwzx`, which earlier passes could only get by
+adding offsetof() to a byte cursor. The plain form is a getter of the class
+that holds the index: `g_raceEntryArray[kart->GetRaceSlot()].car`. The value
+of an inline call is a temporary of its own, and that changes both the
+address form and the registers.
+
+- `Voice_LookupCharacterLine(d->GetChara(), d->GetSlot(), 1)` replaced a helper
+  that copied both members to locals first; with one getter only, or with the
+  getters inside a helper, the registers differ. Try every subset.
+- `kart->GetParticipantIndex()` (the getter was there already) replaced an
+  offset computed once and shared by two calls, and `IsGoalReached()` a
+  local copy of the array's address.
+- So before writing an offsetof, a cursor or a copy to a local, try getters
+  for each member the expression reads.
+- No use for: Terrain_GetGroundHeightWithPenetration (2,400 forms; `x` through
+  a getter alone gives the two swapped pairs of the 12-24 note), the
+  children loop of KartFx_ShieldTick (583 forms, 2 lines), LoadCam_ of
+  clCSSceneAttract (288 forms, 10 lines; indexing self->objs[mode] has every
+  instruction and only other registers).
+
+Macros that stand for functions, tried the same day. As plain functions:
+Lerp, HasBoth's block as CountPairOnce, LoadPaletteSet, PrintParts,
+SelectTaRecord returning the record. Only written out (or as a macro):
+RANGE and NORMAL of PathManager, PCB_IS_JOINED, REPEAT of the debug menu,
+Clamp01 of clKPThunder, CLAMP_U8 of model.cpp, WITHIN_SPAN and the voice queue
+calls of RaceVoice, DRAW_CARD_ERROR of clFlowCard, CHECK_WORD of clGame.
+
 ## Naming numbered steps with enums (12-28 15:55Z, lane 2)
 
 - A `case N:` label, `state = N;` and `state == N` take an enum constant

@@ -80,7 +80,6 @@ struct PcbBlockMessage {
 
 struct CardPointers { CardRow *row[LINK_PCBS]; };
 
-#define PCB_SLOT_SCENE(s) PCB_HDR_SCENE((s)->hdr.word)
 #define PCB_IS_JOINED(s, i, self) ((i) == (self) || ((s)->flags.byte.sendUp && (s)->flags.byte.recvUp))
 
 #include "game/types/TextManager.h"
@@ -383,7 +382,7 @@ void DebugOverlay_DumpPcbState(void)
         }
         if (g_pcbLinkSlots[i].flags.byte.local == 1) {
             OverlayText(1, 0, i + 2, "C PCB %d : MY      %d : %02d (%2d)", PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
-                        g_pcbLinkSlots[i].hdr.bytes.head.role, PCB_SLOT_SCENE(&g_pcbLinkSlots[i]), pending);
+                        g_pcbLinkSlots[i].hdr.bytes.head.role, PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word), pending);
         } else {
             primary = g_pcbLinkSlots[i].primary;
             if (primary != 0 && (secondary = g_pcbLinkSlots[i].secondary) != 0) {
@@ -393,7 +392,7 @@ void DebugOverlay_DumpPcbState(void)
                 OverlayText(1, 0, i + 2, "C PCB %d : %s (P%d:O%d) %s %d:%02d (%02d) E%+04d", PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
                             g_pcbLinkSlots[i].primary->GetStateName(), portCycle, closeCount,
                             secondaryName, g_pcbLinkSlots[i].hdr.bytes.head.role,
-                            PCB_SLOT_SCENE(&g_pcbLinkSlots[i]), pending, secondary->recvRetries);
+                            PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word), pending, secondary->recvRetries);
             } else {
                 OverlayText(1, 0, i + 2, "C PCB %d : %s (P%d:O%02d) NO recv socket %d", PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
                             primary->GetStateName(), primary->portCycle,
@@ -432,7 +431,7 @@ unsigned char PcbSync_AllKartsInValidSelectState(void)
         return 0;
     }
     for (i = 0; i < LINK_PCBS; i++) {
-        state = PCB_SLOT_SCENE(&g_pcbLinkSlots[i]);
+        state = PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word);
         if (state != 0 && state < 7 && g_pcbLinkSlots[i].hdr.bytes.head.role == 0 && state != 3 && state != 5) {
             return 0;
         }
@@ -459,7 +458,7 @@ int PcbSync_CountJoinedPcbsAdvancedKarts(void)
     int i;
 
     for (i = 0; i < LINK_PCBS; i++) {
-        if (PCB_IS_JOINED(&g_pcbLinkSlots[i], i, g_myPcbId - 1) && PCB_SLOT_SCENE(&g_pcbLinkSlots[i]) >= 8) {
+        if (PCB_IS_JOINED(&g_pcbLinkSlots[i], i, g_myPcbId - 1) && PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) >= 8) {
             n--;
         }
     }
@@ -827,7 +826,7 @@ unsigned char BootPCBCheck_Poll(void)
     if (n == LINK_PCBS) {
         g_bootPcbCheckFrames = 0;
     }
-    if (input->IsHeld(0x2000) && input->IsHeld(0x400)) {
+    if (input->IsHeld(INPUT_ITEM) && input->IsHeld(INPUT_CANCEL)) {
         g_bootPcbCheckFrames = 0;
     }
     return 1;

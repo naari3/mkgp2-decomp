@@ -78,12 +78,16 @@ static const int kCharaParams[5] = {RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_BA
 static const Vec2 kGPGrpPos[9] = {{320.0f, 250.0f}, {176.0f, 160.0f}, {465.0f, 160.0f}, {176.0f, 228.0f}, {465.0f, 228.0f}, {176.0f, 296.0f}, {465.0f, 296.0f}, {176.0f, 364.0f}, {465.0f, 364.0f}};
 static const Vec2 kGPTextPos[4] = {{398.0f, 100.0f}, {32.0f, 99.0f}, {230.0f, 99.0f}, {455.0f, 104.0f}};
 static const Vec2 kGPHandlePos[2] = {{320.0f, 250.0f}, {40.0f, 102.0f}};
-static const int kGPRankParams[4][2] = {{0x15D7, 0x2467}, {0x15D8, 0x2469}, {0x15D9, 0x246B}, {0x15DA, 0x246D}};
-static const int kGPCupAnim[8] = {0x15DB, 0x15DD, 0x15DF, 0x15E1, 0x15E3, 0x15E5, 0x15E7, 0x15E9};
+static const int kGPRankParams[4][2] = {{RES_CARDINFO_ROUND_STAR_1, 0x2467}, {RES_CARDINFO_ROUND_STAR_1 + 1, 0x2469},
+                                           {RES_CARDINFO_ROUND_STAR_1 + 2, 0x246B}, {RES_CARDINFO_ROUND_STAR_1 + 3, 0x246D}};
+static const int kGPCupAnim[8] = {RES_CARDINFO_CUP_CHALLENGE, RES_CARDINFO_CUP_CHALLENGE + 2, RES_CARDINFO_CUP_CHALLENGE + 4, RES_CARDINFO_CUP_CHALLENGE + 6,
+                                RES_CARDINFO_CUP_CHALLENGE + 8, RES_CARDINFO_CUP_CHALLENGE + 10, RES_CARDINFO_CUP_CHALLENGE + 12, RES_CARDINFO_CUP_CHALLENGE + 14};
 static const int kGPCupIds[8] = {CUP_YI, CUP_MR, CUP_DN, CUP_DK, CUP_WC, CUP_PC, CUP_KP, CUP_RB};
 static const Vec2 kBattleGrpPos[3] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {-640.0f, -240.0f}};
 static const Vec2 kBattleTextPos[7] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {54.0f, 380.0f}, {213.0f, 380.0f}, {366.0f, 380.0f}, {512.0f, 380.0f}, {455.0f, 104.0f}};
 
+/* The icon of cell i of the item page's 5 x 12 grid (row i / 12, column i %
+ * 12). */
 inline int PlayerData::CardRes(int i) {
     return Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(this, kCards[i / 12][i % 12]), 0);
 }
@@ -91,6 +95,8 @@ inline int PlayerData::CardRes(int i) {
 #include "game/SpriteAnimTraversal_private.h"
 #include <dolphin/gx/GXEnum.h>
 
+/* Puts the cursor frames (grp 4 to 6) on the selected cell and the row
+ * highlight on its row. */
 inline void clFlowCCItem::PositionSelection() {
     float x = kItemX[cursorColumn];
     float y = kItemY[cursorRow];
@@ -117,11 +123,15 @@ inline void clFlowCCItem::ProcessItemInput() {
     }
 }
 
+/* The heads of row index of character page which; Mario and Luigi, and Pac-
+ * Man and Ms. Pac-Man, share a row. */
 inline void SpriteAnimHandle::SetCharaGroupFrame(const int &which, int index) {
     SetAnimParamCached(RES_HEAD_MARIO, kCharaFrames[which][index][0]);
     SetAnimParamCached(RES_HEAD_LUIGI, kCharaFrames[which][index][1]);
 }
 
+/* The row with no character of its own: one tile (the star, or the unknown
+ * tile while it is locked) and four blanks. */
 inline void SpriteAnimHandle::SetSpecialCharaCards(int res) {
     SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, res);
     SetAnimParamCached(RES_ITEM_TILE_BANANA, RES_BLANK);
@@ -130,6 +140,8 @@ inline void SpriteAnimHandle::SetSpecialCharaCards(int res) {
     SetAnimParamCached(RES_ITEM_TILE_DOKU_BANANA_HOU, RES_BLANK);
 }
 
+/* The icon of character id's item j + 1, or the unknown tile while the card
+ * has not unlocked it. */
 static inline void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
     res = RES_ITEM_TILE_UNKNOWN;
     int unlocked = ItemUnlock_Get(id, j + 1);
@@ -470,7 +482,7 @@ clFlowCCItem::clFlowCCItem() :
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
-    rc.resId = 0x1E3D;
+    rc.resId = RES_ITEMSEL_BAR;
     rc.Show(320.0f, 154.0f, 1.0f);
     rc.SetScaleXY(1.2f, 1.0f);
     handle = rc.CreateHandle(4);
@@ -551,13 +563,16 @@ clFlowCCItem::~clFlowCCItem() {
     for (int i = 0; i < 60; i++) {
         SpriteHandle_Destroy(handles[i]);
     }
-    ReleaseResource(0x1E3D);
+    ReleaseResource(RES_ITEMSEL_BAR);
     if (indicator != 0) {
         delete indicator;
         indicator = 0;
     }
 }
 
+/* On the first frame the page stops sliding, makes the 60 item icons and the
+ * additive cursor glow, then moves the cursor with the menu input. While the
+ * page slides, every sprite and text follows `slide`. */
 int clFlowCCItem::Update() {
     InputPlayer *pl = GetInputManager()->GetPlayer(0);
     UpdateSlide();
@@ -579,7 +594,7 @@ int clFlowCCItem::Update() {
             rc.blendMode = GX_BM_BLEND;
             rc.blendSrc = GX_BL_ONE;
             rc.blendDst = GX_BL_ONE;
-            rc.resId = 0x1E3D;
+            rc.resId = RES_ITEMSEL_BAR;
             rc.Show(320.0f, 154.0f, 1.0f);
             rc.SetScaleXY(1.2f, 1.0f);
             SpriteHandle_Destroy(handle);
@@ -682,6 +697,7 @@ void clFlowCCItem::Select(int delta) {
     }
 }
 
+/* Shows the 60 item icons and the cursor glow. */
 void clFlowCCItem::SlideIn() {
     for (int i = 0; i < 60; i++) {
         SpriteHandle_SetActiveFlag(handles[i], 1);
@@ -691,6 +707,7 @@ void clFlowCCItem::SlideIn() {
 
 void clFlowCCItem::OnHidden() {}
 
+/* Releases the page's sprite resources, RES_BLANK up to 0x23CD. */
 void clFlowCCItem::SlideOut() {
     for (int id = RES_BLANK; id < 0x23CD; id += 2) {
         ReleaseResource(id);
@@ -846,6 +863,9 @@ clFlowCCCharaItem::~clFlowCCCharaItem() {
     }
 }
 
+/* On the first frame the page stops sliding, selects the first row, then
+ * moves the cursor with the menu input (with the cursor sound when the row
+ * changes). While the page slides, every sprite and text follows `slide`. */
 int clFlowCCCharaItem::Update() {
     InputPlayer *pl = GetInputManager()->GetPlayer(0);
     UpdateSlide();
@@ -1047,7 +1067,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
                 m = 3;
             }
             for (j = m; j >= 0; j--) {
-                grp[idx]->SetAnimParamCached(kGPRankParams[j][1], 0x15EB);
+                grp[idx]->SetAnimParamCached(kGPRankParams[j][1], RES_CARDINFO_CLEAR);
             }
             if (rank >= 4) {
                 grp[idx]->SetAnimParamCached(RES_CARDINFO_ROUND_STARS, RES_CARDINFO_ROUND_STARS_ON);
@@ -1113,8 +1133,8 @@ clFlowCCGP::~clFlowCCGP() {
         }
     }
     ReleaseResource(RES_CARDINFO_ROUND_STARS_ON);
-    ReleaseResource(0x15D7);
-    ReleaseResource(0x15DB);
+    ReleaseResource(RES_CARDINFO_ROUND_STAR_1);
+    ReleaseResource(RES_CARDINFO_CUP_CHALLENGE);
     for (int i = 0; i < 9; i++) {
         if (grp[i] != 0) {
             delete grp[i];
@@ -1129,6 +1149,9 @@ clFlowCCGP::~clFlowCCGP() {
     }
 }
 
+/* Nothing to choose on this page: while it slides, every sprite and text
+ * follows `slide`, the ura cup labels included when the card has opened them.
+ * */
 int clFlowCCGP::Update() {
     PlayerData *pd = &g_playerData;
     InputPlayer *pl = GetInputManager()->GetPlayer(0);
@@ -1205,21 +1228,21 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     SpriteGroup_CreateOrInit(&grp[1], kBattleGrp1, 0, kBattleGrpPos[1].x, kBattleGrpPos[1].y);
     SpriteGroup_CreateOrInit(&grp[2], kBattleGrp2, 0, kBattleGrpPos[2].x, kBattleGrpPos[2].y);
     /* The win count: the animation's three digit slots (keyed by digit
-     * images 0..2) are first moved to keys of their own, 0x1ECF/0x1ED1/0x1ED3,
+     * images 0..2) are first moved to keys of their own, the system font's digits 0..2,
      * so that setting one digit cannot hit another slot by its key. */
-    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 2, 0x1ED3);
-    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 1, 0x1ED1);
-    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0, 0x1ECF);
+    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 2, RES_SYSFONT_DIGIT_0 + 4);
+    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 1, RES_SYSFONT_DIGIT_0 + 2);
+    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0, RES_SYSFONT_DIGIT_0);
     short d;
     d = pd->wins < 100 ? RES_BLANK : pd->wins / 100 % 10 + RES_WINS_DIGIT_0;
-    grp[1]->SetAnimParamCached(0x1ED3, d);
+    grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 4, d);
     d = pd->wins < 10 ? RES_BLANK : pd->wins / 10 % 10 + RES_WINS_DIGIT_0;
-    grp[1]->SetAnimParamCached(0x1ED1, d);
-    grp[1]->SetAnimParamCached(0x1ECF, pd->wins % 10 + RES_WINS_DIGIT_0);
-    grp[1]->SetAnimParamCached(0x15B0, RES_BLANK);
-    grp[1]->SetAnimParamCached(0x15A8, RES_BLANK);
-    grp[1]->SetAnimParamCached(0x15A7, RES_BLANK);
-    grp[1]->SetAnimParamCached(0x15A6, RES_BLANK);
+    grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 2, d);
+    grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, pd->wins % 10 + RES_WINS_DIGIT_0);
+    grp[1]->SetAnimParamCached(RES_CARDINFO_LOSSES, RES_BLANK);
+    grp[1]->SetAnimParamCached(RES_CARDINFO_DIGIT_0 + 2, RES_BLANK);
+    grp[1]->SetAnimParamCached(RES_CARDINFO_DIGIT_0 + 1, RES_BLANK);
+    grp[1]->SetAnimParamCached(RES_CARDINFO_DIGIT_0, RES_BLANK);
     for (int i = 0; i < 7; i++) {
         text[i] = new TextManager();
     }
@@ -1275,7 +1298,7 @@ clFlowCCBattle::~clFlowCCBattle() {
         }
     }
     for (int i = 0; i < 10; i++) {
-        ReleaseResource(i + 0x15A6);
+        ReleaseResource(i + RES_CARDINFO_DIGIT_0);
         ReleaseResource(i + RES_WINS_DIGIT_0);
     }
 }

@@ -165,14 +165,14 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         w->phase = 0.0f;
         self->subStep++;
         ItemHitRegistry_AddEntry(self);
-    case ITEM_STEP_RUN:
+    case ITEM_DROPPED_SLIDE:
         if (w->timers[2] == 0) {
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
             self->subStep++;
         }
         break;
-    case 2:
+    case ITEM_DROPPED_SETTLED:
         break;
     }
     self->velocity.y = -1.0f;
@@ -181,7 +181,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     switch (hit) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), self->subStep == 2 ? 1 : 0);
+                                ItemAlias_HitRemapLookup(self->kind), self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
     case ITEMCOLL_BLOCKED:
         if (hit == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));

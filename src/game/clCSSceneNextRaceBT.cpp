@@ -185,7 +185,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     panel->autoClose = 0;
     panel->SetLayer(1);
     ResCtrl rc;
-    rc.resId = 0x157C;
+    rc.resId = RES_POPUP_BAR;
     rc.Show(320.0f, 320.0f, 1.0f);
     rc.SetScaleXY(1.25f, 1.0f);
     box = new SpriteBox(&rc, 1);

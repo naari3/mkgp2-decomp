@@ -216,6 +216,8 @@ inline void HomingReticle::Arm() {
     }
 }
 
+/* Shows the reticle (from its appear phase) unless it is already up. Returns
+ * 1. */
 int HomingMarker::Start() {
     if (this->reticle->id == HomingReticle::PHASE_OFF) {
         this->phase = 0.0f;
@@ -226,6 +228,8 @@ int HomingMarker::Start() {
     return 1;
 }
 
+/* Hides the reticle and, for the local player, stops the lock-on sound
+ * (0x6B). */
 void HomingMarker::Stop() {
     if (this->reticle->id != HomingReticle::PHASE_OFF) {
         this->reticle->id = HomingReticle::PHASE_OFF;
@@ -239,6 +243,7 @@ unsigned char HomingMarker::IsLockedOn() {
     return this->reticle->id == HomingReticle::PHASE_LOCKED;
 }
 
+/* Moves the reticle to another kart; the blend toward it starts again. */
 void HomingMarker::SetTarget(KartDriver *kart) {
     if (this->kart != kart) {
         this->kart = kart;
@@ -352,6 +357,8 @@ EffectHandle::~EffectHandle() {
     }
 }
 
+/* Shows the reticle (from its appear phase) unless it is already up, fully
+ * blended in. Returns 1. */
 int EffectHandle::Arm() {
     HomingReticle *st = reticle;
 
@@ -420,6 +427,8 @@ inline void HomingReticleLayer::SetRGBA(float scale, float rotation, const float
     color[3] = rgba[3];
 }
 
+/* Moves the size and colour toward scale and rgb by t while the alpha fades
+ * out by t. */
 inline void HomingReticleLayer::Fade(float scale, float rotation, const float *rgb, float t) {
     ApproachSize(scale, t);
     rot = rotation;
@@ -442,6 +451,7 @@ inline void HomingReticleLayer::SetInterpolated(float scale, float rotation, con
     color[3] = alpha;
 }
 
+/* Moves the size and colour toward scale, rgb and alpha by t. */
 inline void HomingReticleLayer::Blend(float scale, float rotation, const float *rgb, float alpha, float t) {
     ApproachSize(scale, t);
     rot = rotation;
@@ -455,6 +465,7 @@ static inline float Clamp(float v) {
     return ClampRange<float>(v, 0.0f, 1.0f);
 }
 
+/* A triangle wave of period 10: 0 up to 1 at 5 and back down. */
 static inline float Pulse(float v) {
     v = WrapRange<float>(v, 0.0f, 10.0f);
     if (v >= 5.0f) {

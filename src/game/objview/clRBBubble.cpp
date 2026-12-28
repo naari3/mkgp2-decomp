@@ -163,6 +163,8 @@ inline BubbleParticle *clRBBubble::FreeParticle() {
     }
     return 0;
 }
+/* Each live bubble rises at its speed and sways from side to side; it fades
+ * out between its type's fade start and end ages, then is freed. */
 inline void clRBBubble::UpdateParticles() {
     BubbleParticle *p;
     int i;

@@ -96,12 +96,24 @@ static inline float Dossun_ClampPitch(float p) {
     return p;
 }
 
-/* Dossun_State1And2_HeldOrFly: held / flying states of the Dossun (Thwomp)
- * item. Sub-state 1 holds it in the kart's hand until it is thrown,
- * sub-state 2 flies it forward along the ground, and sub-state 3 is the
- * stomp: it slams down, bounces back up and repeats until its hit registry
- * entry is gone. A kart hit while airborne kicks the item back into the drop
- * state. */
+/* The Dossun's (Thwomp's) steps after ITEM_STEP_HELD, and their sub steps
+ * (0 is ITEM_STEP_SETUP). */
+enum DossunStep {
+    DOSSUN_RISE = 2,  /* thrown: homes in while it rises 60 above the ground */
+    DOSSUN_STOMP = 3  /* stomps on the spot until its hit registry entry goes */
+};
+enum DossunRiseSubStep {
+    DOSSUN_RISE_DIP = 1, /* sinks for 10 frames */
+    DOSSUN_RISE_UP = 2
+};
+enum DossunStompSubStep {
+    DOSSUN_STOMP_FALL = 1, /* slams down; a kart under it ends the item */
+    DOSSUN_STOMP_WAIT = 2, /* 30 frames on the ground */
+    DOSSUN_STOMP_LIFT = 3  /* back up 60, then falls again */
+};
+
+/* The Dossun's active state (DossunStep). An item that hits it while it
+ * rises sends it into the drop reaction, as does rising off the ground. */
 void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
     Vec n;
     Vec p;
@@ -110,7 +122,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->buildMtx = 0;
@@ -126,7 +138,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                 w->launch = 0;
                 w->buildMtx = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                Item_NextStep(self);
+                Item_NextStep(self); /* DOSSUN_RISE */
                 break;
             case 2:
                 Item_Discard(self, &w->launch);
@@ -135,7 +147,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         }
         break;
-    case 2:
+    case DOSSUN_RISE:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->hitState = ITEMHIT_ACTIVE;
@@ -144,13 +156,13 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
             ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
             w->u18.height = 0.0f;
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case DOSSUN_RISE_DIP:
             self->velocity.y += -0.1f;
             if (w->timers[0] == 0) {
                 self->subStep++;
             }
             break;
-        case 2:
+        case DOSSUN_RISE_UP:
             self->velocity.y += 0.1f;
             self->velocity.x *= 0.98f;
             self->velocity.z *= 0.98f;
@@ -185,14 +197,14 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
             if (ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0)) {
-                Item_SetStep(self, 3);
+                Item_SetStep(self, DOSSUN_STOMP);
             } else {
                 self->hitState = ITEMHIT_OFF;
                 Item_React(self, ITEM_REACT_FELL);
             }
         }
         break;
-    case 3:
+    case DOSSUN_STOMP:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
@@ -200,9 +212,9 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
             w->u18.yaw = Vec3_ToYaw(&w->dir);
             w->timers[0] = 900;
             ItemHitRegistry_AddEntry(self);
-            self->subStep = 1;
+            self->subStep = DOSSUN_STOMP_FALL;
             self->mode = 0;
-        case ITEM_STEP_RUN:
+        case DOSSUN_STOMP_FALL:
             switch (self->mode) {
             case 0:
                 w->landed = 0;
@@ -233,7 +245,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                 self->velocity.y = 0.0f;
                 w->landed = 1;
                 if (w->hitKart == 0) {
-                    self->subStep = 2;
+                    self->subStep = DOSSUN_STOMP_WAIT;
                     self->mode = 0;
                 } else {
                     Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
@@ -242,7 +254,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                 return;
             }
             break;
-        case 2:
+        case DOSSUN_STOMP_WAIT:
             switch (self->mode) {
             case 0:
                 w->timers[1] = 30;
@@ -252,7 +264,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             if (w->timers[1] == 0) {
                 if (!ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
-                    self->subStep = 3;
+                    self->subStep = DOSSUN_STOMP_LIFT;
                     self->mode = 0;
                 } else {
                     Item_HitOff(self);
@@ -261,7 +273,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                 }
             }
             break;
-        case 3:
+        case DOSSUN_STOMP_LIFT:
             switch (self->mode) {
             case 0:
                 self->sprite.SetAnim(2, 0.0f);
@@ -271,14 +283,14 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             self->velocity.y += 0.1f;
             if (60.0f + w->groundY < self->position.y) {
-                self->subStep = 1;
+                self->subStep = DOSSUN_STOMP_FALL;
                 self->mode = 0;
             }
             break;
         }
         Item_EaseScale(self, 5.0f);
         self->rotation.y = AngleStepForward_OrSnap(self->rotation.y, w->u18.yaw, 0.17453289f);
-        if (self->subStep == 1 || self->subStep == 2) {
+        if (self->subStep == DOSSUN_STOMP_FALL || self->subStep == DOSSUN_STOMP_WAIT) {
             self->rotation.x = AngleStepTowards_Shortest(
                 self->rotation.x,
                 Dossun_ClampPitch(Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 10.0f,
@@ -339,11 +351,10 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
     }
 }
 
-/* Dossun_State2_Drop: drop state of the Dossun (Thwomp) item. Sub-state 0
- * finds the ground under the item, sub-state 1 waits until the item has
- * fallen to it, sub-state 2 arms the landing timer and fades the item out
- * once it runs down. The kind (0xCB) picks the spin and the drift of the
- * falling item. */
+/* The Dossun's reaction (the ItemReaction in mode): step 0 finds the ground
+ * (60 below for ITEM_REACT_FELL), step 1 waits until the item has fallen to
+ * it (or, after a kart hit or the time-out, risen 60 above it), step 2 fades
+ * it out, after 10 frames when an item hit it. */
 void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

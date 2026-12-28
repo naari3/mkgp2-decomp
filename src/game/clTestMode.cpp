@@ -1957,12 +1957,12 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
             if (brake >= 0x140) {
                 DrawText(self->text, 0x1B2, 0xF0, 2, 1.0f, "OK");
             }
-            if (pl->IsHeld(0x2000)) {
+            if (pl->IsHeld(INPUT_ITEM)) {
                 DrawText(self->text, 0x15E, 0x108, 4, 1.0f, "ON");
             } else {
                 DrawText(self->text, 0x15E, 0x108, 7, 1.0f, "OFF");
             }
-            if (pl->IsHeld(0x400)) {
+            if (pl->IsHeld(INPUT_CANCEL)) {
                 DrawText(self->text, 0x15E, 0x120, 4, 1.0f, "ON");
             } else {
                 DrawText(self->text, 0x15E, 0x120, 7, 1.0f, "OFF");
@@ -2072,7 +2072,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
             }
         }
         pl = GetInputManager()->GetPlayer(0);
-        if (pl->IsPressed(0x2000)) {
+        if (pl->IsPressed(INPUT_ITEM)) {
             if (self->sub == 0) {
                 self->sub = 1;
             } else {

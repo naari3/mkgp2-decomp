@@ -258,7 +258,7 @@ void clMnCardT00::Update() {
     case -1:
         break;
     case STATE_OPEN:
-        YesNo_Open(0, 1);
+        YesNo_Open(YESNO_HAVE_CARD, 1);
         if (g_yesNoHideButtonText) {
             YesNo_ShowButtonText(0);
         }

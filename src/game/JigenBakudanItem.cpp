@@ -255,7 +255,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
     case ITEM_STEP_SETUP:
         ++item->step;
         item->subStep = 0;
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->sprite.SetMatrixSourceEnabled(1);
@@ -302,7 +302,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             break;
         }
         break;
-    case 2: {
+    case ITEM_STEP_THROWN: {
         switch (item->subStep) {
         case 0:
             Item_HitOnWithShadow(item);

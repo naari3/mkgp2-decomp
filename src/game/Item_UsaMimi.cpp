@@ -57,7 +57,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case ITEM_STEP_SETUP:
+        case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 self->sprite.SetAnim(0, 0.0f);
@@ -77,7 +77,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
                 break;
             }
             break;
-        case ITEM_STEP_RUN:
+        case ITEM_STEP_LET_GO:
             Item_UsaMimi_Homing(self, sub);
             break;
         }
@@ -216,7 +216,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
-    case ITEM_STEP_RUN:
+    case ITEM_REBOUND_SLIDE:
         if (sub->timers[0] == 0) {
             if (sub->u00.directHit) {
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
@@ -243,7 +243,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             self->step++;
         }
         break;
-    case 2:
+    case ITEM_REBOUND_FADE:
         if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;

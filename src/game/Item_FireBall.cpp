@@ -179,6 +179,12 @@ void Item_Tick_FireBall(ItemObject *self) {
     }
 }
 
+/* The thrown fireball's sub steps (0 is ITEM_STEP_SETUP). */
+enum FireBallSubStep {
+    FIREBALL_BOUNCE = 1, /* rolls and bounces */
+    FIREBALL_PAUSE = 2   /* stops for 3 frames at a bounce (with sparks) */
+};
+
 /* In the hand until thrown (launch 1) or dropped (launch 2); thrown, it
  * bounces on the ground and off walls up to 8 times within 300 frames,
  * with sparks at each bounce and sound 0xA9. */
@@ -191,7 +197,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
@@ -220,7 +226,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
@@ -247,16 +253,16 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             }
             SoundMgr_PlaySE_Positional(0xA9, self->position, 0);
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case FIREBALL_BOUNCE:
             self->velocity.y += -0.5f;
             Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
-        case 2:
+        case FIREBALL_PAUSE:
             if (w->timers[1] == 0) {
                 Vec3_Copy(&self->velocity, &w->anchor);
-                self->subStep = 1;
+                self->subStep = FIREBALL_BOUNCE;
             }
             break;
         }
@@ -307,7 +313,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep == 1) {
+        if (self->subStep == FIREBALL_BOUNCE) {
             if (Item_CheckWallCollision(self, &n, 0)) {
                 Item_BounceOffWall(1.0f, 0.0f, self, n, 0, 0);
                 self->rotation.y = Vec3_ToYaw(&n);
@@ -322,7 +328,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                         w->timers[1] = 3;
                         Vec3_Copy(&w->anchor, &self->velocity);
                         Item_Stop(self);
-                        self->subStep = 2;
+                        self->subStep = FIREBALL_PAUSE;
                         return;
                     }
                 } else {
@@ -346,7 +352,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                         w->timers[1] = 3;
                         Vec3_Copy(&w->anchor, &self->velocity);
                         Item_Stop(self);
-                        self->subStep = 2;
+                        self->subStep = FIREBALL_PAUSE;
                         return;
                     }
                 }

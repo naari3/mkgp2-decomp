@@ -17,6 +17,8 @@ const char *g_challengeMapMHFile = "MH_challenge_map.dat";
 const char *g_challengeDemoMHPlayerJoint = "MH_challenge_demo_player_set_joint";
 }
 
+/* Loads the challenge map with its camera, the challenge object and the
+ * player's kart (a demo driver and visual) on the map's player joint. */
 clCGameDemoMR::clCGameDemoMR() {
     first = 1;
     time = 0.0f;
@@ -52,6 +54,9 @@ clCGameDemoMR::~clCGameDemoMR() {
     DemoScene_ReleaseManagers();
 }
 
+/* One frame: the map, camera and object at frame `time`, the kart moved to
+ * the joint (scaled 1.45) and steered by how its path turns. Returns 15
+ * after 260 frames or when INPUT_CANCEL skips the demo, -2 otherwise. */
 int clCGameDemoMR::Update() {
     if (first) {
         first = 0;
@@ -95,7 +100,7 @@ int clCGameDemoMR::Update() {
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) ? 0xF : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? 0xF : -2;
 }
 
 void clCGameDemoMR::Draw() {

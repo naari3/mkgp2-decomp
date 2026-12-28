@@ -508,6 +508,8 @@ void clCSPartsPlatform::Update() {
     }
 }
 
+/* Draws the podium's back half, then the characters, then its front half
+ * over them. */
 void clCSPartsPlatform::Render() {
     HSD_JObj *root;
     HSD_JObj *front;

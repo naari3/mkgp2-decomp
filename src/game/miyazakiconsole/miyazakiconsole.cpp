@@ -24,6 +24,9 @@ extern char *strncat(char *, const char *, unsigned long);
  * to first: Printf, Flush, Clear, Free, Init in .text. */
 
 void DbgConsole_Clear(void);
+/* The debug console: a grid of g_dbgConsoleCols x g_dbgConsoleRows
+ * characters, drawn with the overlay text by DbgConsole_Flush. Init makes the
+ * grid once and blanks it. */
 void DbgConsole_Init(void) {
     if (g_dbgConsoleBuf == 0) {
         g_dbgConsoleBuf = (char *)HSD_MemAlloc(g_dbgConsoleCols * g_dbgConsoleRows);
@@ -44,6 +47,7 @@ void DbgConsole_Clear(void) {
     }
 }
 
+/* Draws the grid, one overlay text row a line. */
 void DbgConsole_Flush(void) {
     unsigned int x;
     unsigned int y;
@@ -60,6 +64,8 @@ void DbgConsole_Flush(void) {
     }
 }
 
+/* Writes n characters at column x of row, clipped to the grid. It never moves
+ * on in s, so the row gets n copies of the first character. */
 static inline void Console_PutRow(char *row, int x, const char *s, int n) {
     int i;
     const char *p = s;

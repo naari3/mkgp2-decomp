@@ -439,7 +439,7 @@ void clMnSelYes::DrawLabel() {
     float f = -fade->Value();
     float oy = 0.0f;
     unsigned int col = Color();
-    if (kind == 1) {
+    if (kind == YESNO_MAKE_CARD) {
         oy = 16.0f;
     }
     if (promptActive && state <= 1) {
@@ -460,11 +460,11 @@ void clMnSelYes::DrawLabel() {
         float py;
         px = scaleX * (kYesLabelOffsetX[1] + f) + (x + slideX);
         py = scaleY * (kYesLabelOffsetY[1] + oy) + (y + slideY);
-        if (kind == 0) {
+        if (kind == YESNO_HAVE_CARD) {
             res = RES_SEL_HAVE_IT;
             px += 14.0f * scaleX;
-        } else if (kind == 1) {
-            res = 0x74E;
+        } else if (kind == YESNO_MAKE_CARD) {
+            res = RES_SEL_MAKE;
             px += 14.0f * scaleX;
         }
         PutAbs(c, res, col, px, py, lay);
@@ -491,33 +491,33 @@ void clMnSelYes::DrawCredits() {
     float f = -fade->Value();
     oy = 0.0f;
     unsigned int col = Color();
-    if (kind == 1) {
+    if (kind == YESNO_MAKE_CARD) {
         oy = 8.0f;
     }
     bool show = 0;
     int coinsNeeded = 0;
-    if (kind == 1) {
+    if (kind == YESNO_MAKE_CARD) {
         if (CreditMgr_GetPlayState(CREDIT_SLOT_CARD_BUY) == PLAYSTATE_FREE_PLAY) {
             show = 0;
         } else {
             show = 1;
             coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY);
         }
-    } else if (kind == 2 || kind == 10) {
+    } else if (kind == YESNO_RENEW_CARD_END || kind == YESNO_RENEW_CARD_START) {
         if (CreditMgr_GetPlayState(CREDIT_SLOT_CARD_RENEW) == PLAYSTATE_FREE_PLAY) {
             show = 0;
         } else {
             show = 1;
             coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_RENEW);
         }
-    } else if (kind == 11 || kind == 12) {
+    } else if (kind == YESNO_REWRITE_CARD_END || kind == YESNO_REWRITE_CARD_START) {
         if (CreditMgr_GetPlayState(CREDIT_SLOT_CARD_REWRITE) == PLAYSTATE_FREE_PLAY) {
             show = 0;
         } else {
             show = 1;
             coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_REWRITE);
         }
-    } else if (kind == 3 || kind == 4) {
+    } else if (kind == YESNO_CONTINUE || kind == YESNO_CONTINUE_TITLE) {
         if (CreditMgr_GetPlayState(CREDIT_SLOT_NEXT_RACE) == PLAYSTATE_FREE_PLAY) {
             show = 0;
         } else {
@@ -618,7 +618,7 @@ void clMnSelNo::DrawLabel() {
     float oy = 0.0f;
     float tx;
     unsigned int col = Color();
-    if (kind == 1) {
+    if (kind == YESNO_MAKE_CARD) {
         oy = 8.0f;
     }
     if (!isEnglishVersion()) {
@@ -626,11 +626,11 @@ void clMnSelNo::DrawLabel() {
         float py;
         float px = scaleX * (kNoLabelOffsetX[0] + f) + (x + slideX);
         py = scaleY * (kNoLabelOffsetY[0] + oy) + (y + slideY);
-        if (kind == 0) {
-            res = 0x74D;
+        if (kind == YESNO_HAVE_CARD) {
+            res = RES_SEL_DONT_HAVE_IT;
             px += 22.0f * scaleX;
-        } else if (kind == 1) {
-            res = 0x74F;
+        } else if (kind == YESNO_MAKE_CARD) {
+            res = RES_SEL_DONT_MAKE;
             px += 14.0f * scaleX;
         }
         PutAbs(c, res, col, px, py, lay);

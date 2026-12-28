@@ -144,9 +144,9 @@ static TaRecord taReverseRecords[8][2] = {
 
 static unsigned int taMemberFunction[3] = { 0, 16, 0 };
 
-static inline void SelectTaRecord(TaRecord *&record, int reversed, int cup)
+static inline TaRecord *SelectTaRecord(int reversed, int cup)
 {
-    record = !reversed ? &taNormalRecords[cup - 1][g_longRoundFlag] : &taReverseRecords[cup - 1][g_longRoundFlag];
+    return !reversed ? &taNormalRecords[cup - 1][g_longRoundFlag] : &taReverseRecords[cup - 1][g_longRoundFlag];
 }
 
 #include "game/types/clCarObject.h"
@@ -282,7 +282,7 @@ clGameTimeAttack::clGameTimeAttack() {
         g_taGhostCursor = (TaGhostFrame *)g_taGhostFileData;
         g_taGhostFrameCount = ghost.size;
         if (g_taGhostCar) {
-            g_taGhostCar->GetDriver()->EquipItem(0x17);
+            g_taGhostCar->GetDriver()->EquipItem(ITEM_DASH_KINOKO);
             (g_taGhostCar->GetDriver()->itemBus)->OrMask(ITEMFX_INVISIBLE);
         }
     } else { g_taGhostCar = 0; g_taGhostFileData = 0; }
@@ -342,7 +342,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_taItemUseCooldown = 0;
     g_taBoostItemsLeft = 3;
     PreloadItemResources(0x17);
-    g_carObjects[0]->GetDriver()->EquipItem(0x17);
+    g_carObjects[0]->GetDriver()->EquipItem(ITEM_DASH_KINOKO);
     g_taSound = new ItemSelectChildSprite(0);
     if (g_taSound) g_taSound->SetItem(0x117, 0);
     StrPcb_GetInstance()->SetStatusBits(4, 0);
@@ -476,13 +476,13 @@ int clGameTimeAttack::Update()
                         --g_taBoostItemsLeft;
                         if (g_taSound) {
                             if (g_taBoostItemsLeft == 2) g_taSound->SetItem(0x116, 0);
-                            if (g_taBoostItemsLeft == 1) g_taSound->SetItem(0x17, 0);
+                            if (g_taBoostItemsLeft == 1) g_taSound->SetItem(ITEM_DASH_KINOKO, 0);
                             if (g_taBoostItemsLeft == 0) g_taSound->SetItem(-1, 0);
                         }
                         g_taItemUseCooldown = 30;
                     }
                 }
-            } else render->EquipItem(0x17);
+            } else render->EquipItem(ITEM_DASH_KINOKO);
         }
     } else {
         steer = AutoDrive_CalcInput((g_carObjects[0])->GetDriver(), g_taPathManager, &accel, 0);
@@ -491,7 +491,7 @@ int clGameTimeAttack::Update()
     }
     (g_carObjects[0])->ApplyInput(steer, accel, brake, started != 0);
     g_carObjects[0]->FrameUpdate(0);
-    if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000)
+    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000)
         g_carObjects[0]->ToggleFirstPersonView();
     CoinSystem_TimedUpdate();
     if (g_taGhostEnabled) {
@@ -512,7 +512,7 @@ int clGameTimeAttack::Update()
                         (g_taGhostCar)->ApplyBoost(5, 3.0f);
                         --g_taGhostItemUses;
                     }
-                } else render->EquipItem(0x17);
+                } else render->EquipItem(ITEM_DASH_KINOKO);
             }
         } else if (g_taGhostCar) {
             steer = AutoDrive_CalcInput((g_taGhostCar)->GetDriver(), g_taPathManager, &accel, g_taGhostHandle);
@@ -620,8 +620,7 @@ int clGameTimeAttack::Update()
                     if (g_finalRacePosition == 0) g_playerData.MarkCourseVisited();
                 } else {
                     float time = g_totalRaceTime;
-                    TaRecord *record;
-                    SelectTaRecord(record, g_reverseRoundFlag, g_cupId);
+                    TaRecord *record = SelectTaRecord(g_reverseRoundFlag, g_cupId);
                     if (time < record->time) {
                         g_playerData.MarkCourseCompleted();
                         PlayStats_IncTaBestRecord();
@@ -660,7 +659,7 @@ int clGameTimeAttack::Update()
     hud->FrameUpdate();
     teSingleton<clItemBoxManager>::GetInstance()->Update();
     if (g_raceSound) g_raceSound->Update();
-    if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;
+    if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) return 2;
     return -2;
 }
 

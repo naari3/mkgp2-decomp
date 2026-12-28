@@ -135,4 +135,34 @@ enum ItemStepPhase {
     ITEM_STEP_RUN = 1
 };
 
+/* The first steps of a held item's active state: in the kart's hand
+ * (until work->launch says thrown or dropped), then let go. Steps after
+ * these are the item's own. */
+enum ItemHeldStep {
+    ITEM_STEP_HELD = 1,
+    ITEM_STEP_THROWN = 2
+};
+
+/* The same two for the items whose tick holds them from step 0 on (the
+ * bag, the surprise box, the mask, the mouse bomb, the rabbit ears, the
+ * shrinking potion and the obstruction frame). */
+enum ItemHandStep {
+    ITEM_STEP_IN_HAND = 0,
+    ITEM_STEP_LET_GO = 1
+};
+
+/* The steps of an item bouncing off the kart it hit (Item_PrepareHitRebound
+ * at step 0): it slides off along the hit, then fades out. */
+enum ItemReboundStep {
+    ITEM_REBOUND_SLIDE = 1,
+    ITEM_REBOUND_FADE = 2
+};
+
+/* The sub steps of an item left on the course: it slides on for 10 frames
+ * (timers[2]), then does its own thing there. */
+enum ItemDroppedSubStep {
+    ITEM_DROPPED_SLIDE = 1,
+    ITEM_DROPPED_SETTLED = 2
+};
+
 #endif /* GAME_TYPES_ITEMOBJECT_H */

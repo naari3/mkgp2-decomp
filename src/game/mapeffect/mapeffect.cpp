@@ -887,6 +887,8 @@ inline void PartsList::SetHidden(int mask, unsigned char hide) {
     }
 }
 
+/* Hides or shows every part in the list whose kind is in mask; bit 0x40 of
+ * prio marks a part this hid. */
 inline void PartsNode::SetHidden(int mask, unsigned char hide) {
     if (mask & kind) {
         if (hide) {

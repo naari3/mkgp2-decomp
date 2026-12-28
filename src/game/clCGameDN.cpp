@@ -206,7 +206,7 @@ inline TimerDisplay::TimerDisplay(int input) {
     desc.Show(g_jumpDistanceHudPos[0], g_jumpDistanceHudPos[1], 1.0f);
     digits[0] = desc.CreateHandle(4);
     ResetDesc(&desc);
-    desc.resId = 0x1ecd;
+    desc.resId = RES_BLANK;
     desc.Show(g_jumpDistanceHudPos[2], g_jumpDistanceHudPos[3], 1.0f);
     digits[1] = desc.CreateHandle(4);
     desc.Show(g_jumpDistanceHudPos[4], g_jumpDistanceHudPos[5], 1.0f);
@@ -217,7 +217,7 @@ inline TimerDisplay::TimerDisplay(int input) {
     digits[3] = desc.CreateHandle(4);
     int digit = (input / 100) % 10;
     ResetDesc(&desc);
-    int id = 0x1ecd;
+    int id = RES_BLANK;
     if (digit != 0) {
         id = digit + RES_DN_DISTANCE_DIGIT_0;
     }

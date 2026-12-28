@@ -82,7 +82,7 @@ void Item_Tick_Kamen(ItemObject *self) {
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case ITEM_STEP_SETUP:
+        case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 self->sprite.SetAnim(0, 0.0f);
@@ -108,7 +108,7 @@ void Item_Tick_Kamen(ItemObject *self) {
                 break;
             }
             break;
-        case ITEM_STEP_RUN:
+        case ITEM_STEP_LET_GO:
             Item_Kamen_Homing(self, sub);
             break;
         }
