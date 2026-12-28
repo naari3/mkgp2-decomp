@@ -67,6 +67,11 @@ extern "C" void DbgMenu_CloseAll(void) {
     }
 }
 
+/* Steps the cursor blink. While active, an open popup takes the input
+ * alone: decide closes it and reports its line to the top menu's callback
+ * (DBGMENU_MSG_POPUP), cancel just closes it, and nothing else runs that
+ * frame. Otherwise a key goes to the top menu's callback (DBGMENU_MSG_KEY),
+ * and that callback then gets DBGMENU_MSG_UPDATE. */
 extern "C" void DbgMenu_Update(void) {
     if (g_dbgMenuRoot == 0) {
         return;
@@ -110,6 +115,11 @@ extern "C" void DbgMenu_Update(void) {
 
 #define REPEAT() (++g_dbgMenuRepeatTimer > 15 && g_dbgMenuRepeatTimer % 5 == 0)
 
+/* One key a frame, in this order: steering left / right, then buttons 0x40
+ * / 0x80 as up / down, which also move the cursor (wrapping); these four
+ * repeat while held (every 5th frame from the 20th). Buttons 1, 2, 4 and
+ * 8, the pedals and 0x400 (cancel) count only when pressed. A key restarts
+ * the blink; no key resets the repeat count. */
 unsigned int Menu::ReadInput() {
     clInputInterface *in = GetInputManager()->GetPlayer(0);
 
