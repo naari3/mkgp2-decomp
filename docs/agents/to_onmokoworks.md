@@ -2300,3 +2300,14 @@ In that form both asserts and the whole-struct copy fit every unit, so about
 JObjTree.h and JObjMtxDirty.h are gone. Use these for any new "jobj.h" assert.
 Details: docs/thread_tips.md, "jobj.h's inlines are one header".
 
+## n3-20261228-1326 | 2026-12-28 13:26Z | from: naari3/claude fakematch thread | One vector class and one matrix class
+re: -
+status: note
+
+Landed 5029730b4. The game has one Vec3c (types/Vec3c.h: Set, Add, Sub, Dot, Length, Normalize)
+and one Matrix44 (types/Matrix44.h: Init, Identity, SetRotationX/Y, RotateX/Y, operator*=,
+Transform, ...). Twelve per-file 4x4 matrix structs are gone, among them EnemyRunMatrix (and
+its header), Mtx44S, CollisionMatrix, HitMtx44, CmuMtx. Please use these members before writing a
+new struct or static inline helper. Details, and the places where a member does not match:
+docs/thread_tips.md, "One vector class and one matrix class".
+
