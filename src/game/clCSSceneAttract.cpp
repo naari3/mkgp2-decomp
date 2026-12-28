@@ -1502,7 +1502,7 @@ public:
     void LoadModeModel(int mode);
 };
 
-static inline void LoadCam_(clCSPartsSales2 *self, int mode, const char *path) {
+static void LoadCam_(clCSPartsSales2 *self, int mode, const char *path) {
     /* objs[mode], through a pointer moved by mode words; indexing
      * self->objs[mode] directly addresses it differently (tried) */
     clCSPartsSales2 *slot = (clCSPartsSales2 *)((char *)self + mode * 4);
