@@ -137,7 +137,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
             item->scale = 3.0f;
             item->sprite.alpha = 1.0f;
             item->sprite.animated = 1;
-            Item_SetStep(item, 2);
+            Item_SetStep(item, ITEM_STEP_THROWN);
             break;
         }
         Item_NextStep(item);
@@ -238,10 +238,21 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
 }
 
 
+/* The steps of the washtub on the kart it hit after ITEM_STEP_RUN, and the
+ * sub steps of that one (0 is ITEM_STEP_SETUP in both). */
+enum TaraiStep {
+    TARAI_RETREAT = 2, /* falls off the kart and fades */
+    TARAI_TETHER = 3   /* ITEMCOLL_HELD: shrinks into the kart's joint 13 */
+};
+enum TaraiDropSubStep {
+    TARAI_WOBBLE = 1, /* 20 frames over the head */
+    TARAI_DROP = 2    /* falls onto it */
+};
+
 /* Enter the retreat phase with the requested number of remaining drops. */
 static inline void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)
 {
-    Item_SetStep(item, 2);
+    Item_SetStep(item, TARAI_RETREAT);
     state->u00.count = count;
 }
 
@@ -266,13 +277,13 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             state->u1C.gravity = 0.0f;
             state->wobble = 0.0f;
             item->subStep++;
-        case ITEM_STEP_RUN:
+        case TARAI_WOBBLE:
             item->rotation.y = Angle_Wrap(0.34906578063964844f + item->rotation.y);
             state->wobble = Angle_Wrap(0.5235986709594727f + state->wobble);
             item->rotation.x = 0.26179933547973633f * sinf(state->wobble);
             if (state->timers[0] == 0) item->subStep++;
             break;
-        case 2:
+        case TARAI_DROP:
             item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, 0.0f, 0.08726644515991211f);
             state->u1C.gravity += -0.10000000149011612f;
             break;
@@ -325,7 +336,7 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
                 break;
             case ITEMCOLL_HELD:
                 RaceVoice_OnItemHeld(state->driver, state->target);
-                Item_SetStep(item, 3);
+                Item_SetStep(item, TARAI_TETHER);
                 return;
             case ITEMCOLL_NO_HIT:
                 TaraiItem_BeginRetreat(item, state, 1);
@@ -343,7 +354,7 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         }
         Item_EaseScale(item, 3.0f * state->target->GetItemSizeFactor());
         break;
-    case 2:
+    case TARAI_RETREAT:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             if (state->u00.count == 0) state->u14.groundY = 2.0f;
@@ -366,7 +377,7 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         item->rotation.x = Angle_Wrap(0.05235986411571503f + item->rotation.x);
         Item_EaseScale(item, 3.0f * state->target->GetItemSizeFactor());
         break;
-    case 3:
+    case TARAI_TETHER:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             Item_StopNoShadow(item);
