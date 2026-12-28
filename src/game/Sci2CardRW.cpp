@@ -1547,8 +1547,11 @@ unsigned char CardPrintJob_TickFontTransfer(void)
     return 0;
 }
 
-/* rewrite: 1 writes over the card in the reader (snapshot first, the card
- * marked as updating), 0 writes a new card. */
+/* rewrite 1 renews the card in the reader: it is written marked as updated
+ * (read again it is CARDREAD_UPDATE_PENDING) and ejected, then a new card
+ * with the full plays is dispensed (CardSave_Tick_CaptureAndStart). 0 sells
+ * a new card: it is dispensed at once, with a 1 in 20 chance of each gold
+ * item. */
 unsigned char card_save_trigger(unsigned char rewrite)
 {
     Sci2Card *card;

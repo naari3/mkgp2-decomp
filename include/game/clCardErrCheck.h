@@ -8,8 +8,9 @@
 extern "C" {
 
 /* After a card save: on an error that is not fatal they start the save
- * again, as a rewrite of the card in the reader (renew screens) or as a new
- * card from the dispenser (buy screen). */
+ * again, as a renewal (renew screens: the card in the reader is written as
+ * updated and ejected, then a new card takes its data) or as a new card from
+ * the dispenser (buy screen). */
 int CardErr_CheckRewrite(int code);
 int CardErr_CheckNewCardSave(int code);
 int CardErr_CheckEject(int code);
