@@ -7,7 +7,7 @@
 extern "C" {
 /*
  * Sprite handle TU, 0x8011D890..0x801223E8: texture slot loading
- * (Resource_LoadTexUV, ResEntry_Release, ResourceSlot_Load,
+ * (Resource_LoadTexUV, ResEntry_Release, ResourceSlot::Load,
  * ResourceSlot::ResourceSlot), the handle pool's draw functions and the handle API.
  * One float pool (0x806D6D88..) proves the four former units are one file.
  * Most of the file is C; the parts that need classes are C++ regions.
@@ -208,11 +208,11 @@ static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj
  * anywhere in the function give that; what was asserted is not recoverable
  * (docs/thread_tips.md, "Sprite handle TU"). */
 #define RESSLOT_ASSERT(cond) ((void)0)
-unsigned char ResourceSlot_Load(ResourceSlot *slot, int id) {
+unsigned char ResourceSlot::Load(int id) {
     int group;
     int i;
 
-    RESSLOT_ASSERT(slot);
+    RESSLOT_ASSERT(this);
     RESSLOT_ASSERT(id >= 0);
     group = ResourceTable_GetGroupKey(id);
     if (id < 0x2B00) {
@@ -220,29 +220,29 @@ unsigned char ResourceSlot_Load(ResourceSlot *slot, int id) {
         if (!path) {
             return 0;
         }
-        TEXLoadPalette_Retry(&slot->palette, path);
+        TEXLoadPalette_Retry(&palette, path);
     } else {
-        slot->palette = DisplayBuffer_GetByIndex(id - 0x2B00);
+        palette = DisplayBuffer_GetByIndex(id - 0x2B00);
     }
-    if (!slot->palette) {
+    if (!palette) {
         return 0;
     }
-    slot->group = group;
-    slot->id = id;
-    slot->count = slot->palette->numDescriptors;
-    slot->texObjs = new GXTexObj[slot->count];
-    slot->tlutObjs = new GXTlutObj[slot->count];
-    slot->tlutNames = new unsigned char[slot->count];
-    for (i = 0; i < slot->count; i++) {
-        if (TEXGetPaletteEntry(slot->palette, i)->clut) {
-            slot->tlutNames[i] = g_nextTlutName;
+    this->group = group;
+    this->id = id;
+    count = palette->numDescriptors;
+    texObjs = new GXTexObj[count];
+    tlutObjs = new GXTlutObj[count];
+    tlutNames = new unsigned char[count];
+    for (i = 0; i < count; i++) {
+        if (TEXGetPaletteEntry(palette, i)->clut) {
+            tlutNames[i] = g_nextTlutName;
             g_nextTlutName++;
             if (g_nextTlutName >= 0x10) {
                 g_nextTlutName = 0;
             }
-            TEXGetGXTexObjFromPaletteCI(slot->palette, &slot->texObjs[i], &slot->tlutObjs[i], GX_TLUT0, i);
+            TEXGetGXTexObjFromPaletteCI(palette, &texObjs[i], &tlutObjs[i], GX_TLUT0, i);
         } else {
-            TEXGetGXTexObjFromPalette(slot->palette, &slot->texObjs[i], i);
+            TEXGetGXTexObjFromPalette(palette, &texObjs[i], i);
         }
     }
     return 1;
@@ -1374,7 +1374,7 @@ extern "C" unsigned char PreloadResource(int id) {
     }
     for (i = 0; i < 600; i++) {
         if (g_spriteResSlots[i].group == -1) {
-            unsigned char ok = ResourceSlot_Load(&g_spriteResSlots[i], id);
+            unsigned char ok = g_spriteResSlots[i].Load(id);
             if (ok == 1) {
                 g_spriteResRefCounts[i]++;
             }

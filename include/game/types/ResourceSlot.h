@@ -16,6 +16,7 @@ struct ResourceSlot {
     /* 0x014 */ GXTlutObj *tlutObjs;
     /* 0x018 */ unsigned char *tlutNames;
     ResourceSlot();
+    unsigned char Load(int id);
 };
 
 #endif /* GAME_TYPES_RESOURCESLOT_H */

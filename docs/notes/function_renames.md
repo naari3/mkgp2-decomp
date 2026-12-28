@@ -4731,3 +4731,4 @@ Also: `SCI2CMD_RESET`/`SCI2CMD_CLEANING` are `SCI2CMD_CLEAN`/`SCI2CMD_DISPENSE`,
 | 0x80036278 | `Terrain_WallSegmentTest` | `WallSegmentTest__14TerrainStepperFP11TerrainCellP14TerrainSegment` |
 | 0x800364D8 | `Terrain_StepAndResolve` | `StepAndResolve__14TerrainStepperFv` |
 | 0x80036710 | `Terrain_WallEdgeTest` | `WallEdgeTest__14TerrainStepperFv` |
+| 0x8011DCA4 | `ResourceSlot_Load` | `Load__12ResourceSlotFi` |
