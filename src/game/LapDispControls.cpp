@@ -29,7 +29,7 @@ clLapDisp::clLapDisp(int mode_, int layer_)
         SpriteHandle_SetActiveFlag(sprites[i], 0);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
-    SpriteLayer_SetResource(sprites[0], 0xB3B);
+    SpriteLayer_SetResource(sprites[0], RES_CP_LAP);
 }
 
 clLapDisp::~clLapDisp() {
@@ -48,7 +48,7 @@ void clLapDisp::SetCurrentLap(int currentLap) {
     }
     if (clamped != this->currentLap) {
         this->currentLap = clamped;
-        SpriteLayer_SetResource(sprites[1], this->currentLap + 0xB3B);
+        SpriteLayer_SetResource(sprites[1], this->currentLap + RES_CP_LAP);
     }
 }
 void clLapDisp::SetTotalLaps(int totalLaps) {
@@ -60,7 +60,7 @@ void clLapDisp::SetTotalLaps(int totalLaps) {
         clamped = 1;
     }
     this->totalLaps = clamped;
-    SpriteLayer_SetResource(sprites[2], this->totalLaps + 0xB44);
+    SpriteLayer_SetResource(sprites[2], this->totalLaps + RES_CP_LAP_TOTAL_0);
 }
 void clLapDisp::Update() {
     switch (state) {
