@@ -1,9 +1,7 @@
-#include "game/types/MtxTypes.h"
-#include "game/types/Vec.h"
-#include "game/MathInline.h"
-#include "game/MathLibMtx44Inline.h"
-
-/* The unit is built `-inline deferred`, which generates the functions last
+/* The game's math library, 0x800D2C28..0x800D6568: random numbers, Vec3 and
+ * Vec2 operations, Matrix4 / Mtx44 builders and conversions, angle helpers.
+ *
+ * The unit is built `-inline deferred`, which generates the functions last
  * definition first: the file starts with the leaf operations (Rand_*,
  * Vec3_*, Matrix4_Copy, Matrix4_Identity, Matrix4_Multiply) and ends with
  * the functions that use them, the reverse of the .text order. That is what
@@ -12,6 +10,11 @@
  * in .text order those calls stayed calls and each user carried a hand copy
  * (docs/thread_tips.md, "MathLib"). The inline helpers that are left are
  * gathered in front of the functions. */
+#include "game/types/MtxTypes.h"
+#include "game/types/Vec.h"
+#include "game/MathInline.h"
+#include "game/MathLibMtx44Inline.h"
+
 
 #include "game/MathLib.h"
 
