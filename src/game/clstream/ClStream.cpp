@@ -25,7 +25,7 @@ extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
 #include "game/Debug.h"
 
-#include "game/types/DVDFileInfo.h"
+#include "dolphin/dvd.h"
 } /* extern "C" */
 
 extern "C" int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s);

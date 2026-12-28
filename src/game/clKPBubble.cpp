@@ -23,13 +23,7 @@
 #include "game/JObjInline.h"
 #include "sysdolphin/baselib/dobj.h"
 extern "C" {
-/* baselib/dobj.h would redefine types/HSD_DObj.h: the DObj flag calls and
- * the SDK vector and matrix calls below take this file's own types. */
-
-/* on Vec and the local Mtx typedef; see above */
 #include "game/types/mtx_fns.h"
-
-/* as above */
 
 }
 

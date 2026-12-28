@@ -1,7 +1,7 @@
 /* CollisionFile, 0x801F98E8..0x801F9AAC: the destructor, then
  * the constructor @ 0x801F9954. */
 extern "C" {
-#include "game/CollisionFile_Load_private.h"
+#include "dolphin/dvd.h"
 
 }
 

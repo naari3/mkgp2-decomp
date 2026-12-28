@@ -20,8 +20,6 @@ struct HSD_MObj;
 #include "sysdolphin/baselib/dobj.h"
 
 extern "C" {
-/* baselib/dobj.h would redefine types/HSD_DObj.h */
-
 /* The two rain layers: distance, texture repeat and scroll. */
 RainLayer g_rainScreenParams[2] = {
     {-1.0f, 2, 1, {0, 0}, 0.0f, -0.1f},

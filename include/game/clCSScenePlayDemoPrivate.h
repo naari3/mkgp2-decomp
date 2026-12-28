@@ -44,7 +44,7 @@
 #include "game/types/clObjCollChecker.h"
 #include "game/types/AISystem.h"
 #include "game/types/ItemSelect.h"
-#include "game/types/DVDFileInfo.h"
+#include "dolphin/dvd.h"
 #include "game/types/DemoRaceLimits.h"
 #include "game/Rand.h"
 #include "game/types/operator_new.h"
@@ -79,11 +79,8 @@ void EnemyItemDegu_ResetItemCycle();
 void srand(unsigned int seed);
 void *memset(void *, int, size_t);
 void *memcpy(void *, const void *, size_t);
-int DVDOpen(const char *, DVDFileInfo *);
 void *OSAllocFromHeap(int heap, unsigned long size);
-int DVDReadPrio(DVDFileInfo *, void *, int, int, int);
 void OSFreeToHeap(int, void *);
-void DVDClose(DVDFileInfo *);
 void RaceScene_ClearPlayerSlotPointers();
 struct SpawnRow;
 struct Waypoint *CourseData_GetDefaultPathKey_Safe();
