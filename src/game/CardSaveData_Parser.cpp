@@ -190,46 +190,34 @@ extern void *memset(void *, int, unsigned int);
 #include "game/TextRenderer_Draw.h"
 #include "game/clGame.h"
 
-/* A word of the card read as yes or no. The class is assumed, only its effect
- * is known: `flag` in the two result inlines below stays a variable of its
- * own (a class temporary built by value from a local does that), so that
- * `progress` is coloured first (r3, the loads r4). With `flag != 0` there the
- * two registers trade places (37 lines). See docs/regalloc_patterns.md 100. */
-struct CardFlag {
-    u32 value;
-    CardFlag(u32 word) : value(word) {}
-    operator bool() const { return value != 0; }
-};
+/* A word of the card read as yes or no. It takes a long: a u32 parameter is
+ * replaced by the caller's word, and then `progress` in the two result
+ * inlines below gets another register. */
+static inline bool CardFlag(long word) { return word != 0; }
 
 static inline void StoreCardRaceResult(LegacyCardData *dest, int i,
     const u32 &rank, const u32 &wins, const u32 &cleared,
     const u32 &visited, const u32 &award)
 {
-    u32 crs, dir;
     u32 progress = 2;
     dest->recordTa[i] = rank;
     dest->recordStg[i] = wins;
-    crs = cleared;
-    dest->recordCrs[i] = CardFlag(crs);
-    dir = visited;
-    dest->recordDir[i] = CardFlag(dir);
+    dest->recordCrs[i] = CardFlag(cleared);
+    dest->recordDir[i] = CardFlag(visited);
     if (award == 0) progress = 0;
     dest->recordClass[i] = progress;
 }
 
 static inline void StoreCardTotalResult(LegacyCardData *dest,
-    const u32 *rank, const u32 *wins, const u32 *cleared,
-    const u32 *visited, const u32 *award)
+    const u32 &rank, const u32 &wins, const u32 &cleared,
+    const u32 &visited, const u32 &award)
 {
-    u32 flag;
     u32 progress = 2;
-    dest->taRecordTa = *rank;
-    dest->taRecordStg = *wins;
-    flag = *cleared;
-    dest->taRecordCrs = CardFlag(flag);
-    flag = *visited;
-    dest->taRecordDir = CardFlag(flag);
-    if (*award == 0) progress = 0;
+    dest->taRecordTa = rank;
+    dest->taRecordStg = wins;
+    dest->taRecordCrs = CardFlag(cleared);
+    dest->taRecordDir = CardFlag(visited);
+    if (award == 0) progress = 0;
     dest->taRecordClass = progress;
 }
 
@@ -303,7 +291,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     bitpack_read_field_by_name(pack, "TA-RECORD-CRS", &cleared, 0);
     bitpack_read_field_by_name(pack, "TA-RECORD-DIR", &visited, 0);
     bitpack_read_field_by_name(pack, "TA-RECORD-CLASS", &award, 0);
-    StoreCardTotalResult(dest, &rank, &wins, &cleared, &visited, &award);
+    StoreCardTotalResult(dest, rank, wins, cleared, visited, award);
     {
         unsigned int group;
         int i;
