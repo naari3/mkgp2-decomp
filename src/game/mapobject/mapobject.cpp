@@ -1497,6 +1497,11 @@ static const ModelEntry sCup6Course3LongReverse[5] = {
     { 0, 0 }
 };
 
+/* Picks the map object list for the cup, the course, the short or long
+ * round and its direction (Pac-Man outside the Grand Prix has one list
+ * for every course) and makes a clModelGroup for each file in it. The
+ * cull scale becomes -20 on Rainbow, -50 elsewhere, when a list is found.
+ * model is only tested for null. */
 clModelMgr::clModelMgr(clNormal3D *model) {
     const ModelEntry *e;
     float scale;
