@@ -26,7 +26,7 @@ extern "C" {
 void BootStateStruct_RefreshIfDue(); /* defined below */
 #include "dolphin/base/PPCArch.h"
 #include "triforce/amboot.h"
-int AcLib_Init(int, int, BootError *); /* acLib.cpp takes three ints; the third is this error record */
+int AcLib_Init(int, int, AmOptions *); /* acLib.cpp takes three ints; the third is AmSys_Init's options */
 unsigned int AmJvs_GetBaseStatus(); /* triforce/amjvs.h returns unsigned char, and with it the code changes */
 const GXRenderModeObj* AmBoot_GetRenderMode(unsigned long i); /* triforce/amboot.h leaves it out */
 #include "triforce/amcoin.h"
@@ -234,17 +234,17 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     int isService = bootInfo[0];
     isService = (unsigned char)(isService == 1);
     if (isService==1) { DebugPrintf("wake test mode\n"); service=1; }
-    BootError error;
-    memset(&error,0,24);
+    AmOptions opts;
+    memset(&opts,0,24);
     int mode;
     int serviceArg = (int)isService; /* the cast keeps this a copy of its own */
     int enabled = mode = 1;
-    error.code[0]=99;
-    error.code[1]=99;
-    error.code[2]=enabled;
-    error.enabled=enabled;
+    opts.coinA=99;
+    opts.coinB=99;
+    opts.numCoin=enabled;
+    opts.clearCoin=enabled;
     if (isService) mode=2;
-    if (AcLib_Init(serviceArg, mode, &error) == 0) {
+    if (AcLib_Init(serviceArg, mode, &opts) == 0) {
         component=(GXRenderModeObj *)AmBoot_GetRenderMode((~AmJvs_GetBaseStatus()>>5)&1);
         AmInfo *state=AmSys_GetInfo();
         AmCoin_SetCreditMax(255);

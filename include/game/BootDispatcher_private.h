@@ -5,11 +5,6 @@
 #include "game/types/BootTimer.h"
 
 #include "game/types/BackupData.h"
-struct BootError {
-    unsigned char code[3]; unsigned char pad03;
-    unsigned int pad04, enabled;
-    unsigned char pad0C[12];
-};
 #include "game/types/clCallback.h"
 #include "game/types/BootHooks.h"
 #include "game/types/BootColor.h"

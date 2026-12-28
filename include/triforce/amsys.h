@@ -22,6 +22,23 @@ typedef struct AmInfo {
     /* 0x5C */ unsigned int unk5C;
 } AmInfo;
 
+/* A firmware image for the board (AmOptions.firm). */
+typedef struct AmFirm {
+    /* 0x0 */ unsigned int size;
+    /* 0x4 */ void *buf;
+} AmFirm;
+
+/* The options of AmSys_Init (AcLib_Init passes on the boot code's). */
+typedef struct AmOptions {
+    /* 0x00 */ unsigned char coinA;
+    /* 0x01 */ unsigned char coinB;
+    /* 0x02 */ unsigned char numCoin;
+    /* 0x04 */ unsigned int coinCfg;
+    /* 0x08 */ long clearCoin;
+    /* 0x0C */ unsigned char keep;
+    /* 0x10 */ AmFirm firm;
+} AmOptions;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
