@@ -7,7 +7,7 @@ struct clNormal3D;
 
 /* The MR course's lighthouse beam (objview/clMRLightHouse.cpp). */
 struct clMRLightHouse : clMapEffectParts {
-    clNormal3D *jobj;
+    clNormal3D *model;
     float rot;
     clMRLightHouse();
     virtual ~clMRLightHouse();
