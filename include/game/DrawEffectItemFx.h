@@ -26,7 +26,7 @@ void Effect_BombRing_Update(DrawEffect *);
 
 extern "C" {
 
-void DrawEffect_Cb_ItemBoxBurstSpawner(DrawEffect *self);
+void DrawEffect_Cb_DossunPressSpawner(DrawEffect *self);
 void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self);
 void DrawEffect_Cb_DengekiStickGlow_Init(DrawEffect *self);
 void DrawEffect_Cb_FlameTip_Init(DrawEffect *self);

@@ -256,7 +256,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             w->phase = 0.0f;
             w->timers[0] = 300;
             w->timers[1] = 0;
-            w->eff = DrawEffect_SpawnDirect(Effect_Cluster16_Update);
+            w->eff = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             if (w->eff != 0) {
                 switch (self->kind) {
                 case ITEM_MIDORI_KOURA:

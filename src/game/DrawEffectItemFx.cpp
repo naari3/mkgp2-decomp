@@ -85,8 +85,8 @@ static inline int Flash_AnimDone(DrawEffect *self) {
 void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self);
 void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self);
 void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self);
-void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self);
-void DrawEffect_Cb_ItemBoxBurstFlash_Tick(DrawEffect *self);
+void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self);
+void DrawEffect_Cb_DossunPress_Tick(DrawEffect *self);
 
 void DrawEffect_Cb_OnchiSoundWave_Tick(DrawEffect *self) {
     switch (self->state) {
@@ -210,20 +210,22 @@ void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
     }
 }
 
-void DrawEffect_Cb_ItemBoxBurstSpawner(DrawEffect *self) {
+/* Dossun landing on a kart: one press flash (resource 0x8D, eff_press1.dat)
+ * and eight puffs (0x8E, eff_press2.dat) that fly out in a ring. */
+void DrawEffect_Cb_DossunPressSpawner(DrawEffect *self) {
     DrawEffect *e;
     float yaw;
     float step;
     int i;
 
-    e = DrawEffect_SpawnDirect(DrawEffect_Cb_ItemBoxBurstFlash_Tick);
+    e = DrawEffect_SpawnDirect(DrawEffect_Cb_DossunPress_Tick);
     if (e != 0) {
         Vec3_Copy(&e->pos, &self->pos);
     }
     yaw = 0.0f;
     step = 0.785398f;
     for (i = 0; i < 8; i++) {
-        e = DrawEffect_SpawnDirect(DrawEffect_Cb_CircleFlare_Tick);
+        e = DrawEffect_SpawnDirect(DrawEffect_Cb_DossunPressPuff_Tick);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->pos);
             e->rot.y = yaw;
@@ -233,7 +235,7 @@ void DrawEffect_Cb_ItemBoxBurstSpawner(DrawEffect *self) {
     self->Free();
 }
 
-void DrawEffect_Cb_ItemBoxBurstFlash_Tick(DrawEffect *self) {
+void DrawEffect_Cb_DossunPress_Tick(DrawEffect *self) {
     Vec pos;
 
     switch (self->state) {
@@ -253,7 +255,7 @@ void DrawEffect_Cb_ItemBoxBurstFlash_Tick(DrawEffect *self) {
     }
 }
 
-void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self) {
+void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self) {
     Vec pos;
 
     switch (self->state) {

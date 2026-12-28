@@ -23,9 +23,11 @@ static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *grou
 void Effect_SparkPlain_Update(DrawEffect *effect);
 void Effect_StarBurst_Update(DrawEffect *effect);
 
-/* A trail of sixteen sprites that follow one another. */
+/* A trail of sixteen glows that follow one another: by variant
+ * maruboke_g.dat (0x8A), eff_tip_aura_w.dat (0x89), spark_mario.dat (0x57)
+ * or spark_luigi.dat (0x58). */
 
-void Effect_Cluster16_Update(DrawEffect *effect) {
+void Effect_GlowTrail_Update(DrawEffect *effect) {
     int i;
     int shift;
     DrawEffectWork *group = &effect->work;
@@ -136,7 +138,7 @@ void Effect_Cluster16_Update(DrawEffect *effect) {
 }
 
 /* Sets the trail's variant and colour (Item_KartPart, after spawning it). */
-extern "C" void Effect_Cluster16_SetVariantAndColor(DrawEffect *self, unsigned char variant, float x, float y, float z)
+extern "C" void Effect_GlowTrail_SetVariantAndColor(DrawEffect *self, unsigned char variant, float x, float y, float z)
 {
     if (self != 0) {
         self->variant = variant;
@@ -146,7 +148,7 @@ extern "C" void Effect_Cluster16_SetVariantAndColor(DrawEffect *self, unsigned c
 
 /* Called by Item_KartPart each frame: places the trail and sets its size
  * and opacity; hidden at zero opacity. */
-extern "C" void Effect_Cluster16_FollowItem(DrawEffect *effect, Vec position, float scale, float intensity) {
+extern "C" void Effect_GlowTrail_FollowItem(DrawEffect *effect, Vec position, float scale, float intensity) {
     if (effect != 0) {
         Vec3_Copy(&effect->pos, &position);
         effect->scale = scale;
