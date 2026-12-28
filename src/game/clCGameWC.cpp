@@ -77,11 +77,6 @@
 struct RaceSound; extern RaceSound *g_raceSound;
 
 
-static inline void RCCameraRelease(clShadow *camera) {
-    if (camera) {
-        delete camera;
-    }
-}
 
 extern "C" {
 
@@ -418,7 +413,9 @@ clCGameWC::~clCGameWC() {
     SetPlayerCarObject(0);
     delete car;
     g_raceCamera = 0;
-    RCCameraRelease(shadow);
+    if (shadow) {
+        delete shadow;
+    }
     if (lights) {
         HsdRef_Unref(lights);
     }
