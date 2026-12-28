@@ -44,14 +44,12 @@ void BananaField::Render() {
     }
 }
 
-/* BananaField::CheckCollision (0x80196C5C): tests each idle banana against the kart
- * and starts its hit animation. */
-
 #include "game/types/Vec.h"
-
 #include "game/clGame.h"
 extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
 
+/* BananaField::CheckCollision (0x80196C5C): tests each idle banana against the kart
+ * and starts its hit animation. */
 void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
     Banana *b;
     Vec pos;
