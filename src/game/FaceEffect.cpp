@@ -458,12 +458,12 @@ clFaceEffect::~clFaceEffect() {
 void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     ItemEffectBus *st = kart->itemBus;
     int prev = mode;
-    if (TestBits(st, 0x10000) == 1) {
+    if (TestBits(st, ITEMFX_TORNADO) == 1) {
         mode = -1;
         prev = -1;
         timer = 0;
     }
-    if (TestBits(st, 0x800000000ULL)) {
+    if (TestBits(st, ITEMFX_RAKUGAKI)) {
         mode = 0;
     } else if (st->mask & ITEMFX_HANAKUSO) {
         mode = 4;
@@ -488,7 +488,7 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     if (mode != -1) {
         if (prev != mode) {
             timer = 600;
-        } else if (TestBits(st, 0x10000) == 1) {
+        } else if (TestBits(st, ITEMFX_TORNADO) == 1) {
             timer = 600;
         }
         resId = kModeRes[mode];
