@@ -1,8 +1,6 @@
-/* PieItem_ReturnToHandTick, .text [800FA3D8,800FA6DC).
- * TransformVec3 takes its third vector by value (caller-owned copy).
- * Text and automatic EH/index match exactly. Keep the selected radius in
- * the scale expression so it remains a temporary across the magnitude call.
- */
+/* 0x800FA3D8..0x800FBBD4: the cream pie (ITEM_PIE, it_b_02_pie.dat).
+ * Held until used, thrown it homes in on karts, falls, and on landing
+ * flips face down and slides to a stop; a kart it hits gets it in the face. */
 #include "game/types/Matrix44.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -41,26 +39,24 @@ struct Vec;
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 }
-/* Tick state dispatch. */
 extern "C" {
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 }
 
-/* Fall recovery state. */
 }
 
 static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle);
 static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context);
 static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
 static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
-extern "C" void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context);
+extern "C" void PieItem_SplatOnFace(ItemObject *item, ItemWorkCommon *context);
 extern "C" void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context);
 extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context);
 
-/* The pie's tick: thrown and locking on, then its reaction (back to the
- * hand after a hit, spin down at a wall, circle back when pushed, else fall
- * and recover). */
+/* The pie's tick: thrown and locking on, then its reaction (in the face of
+ * the kart it hit, spin down at a wall, circle back when pushed, else fall
+ * and fade). */
 extern "C" void PieItem_Tick(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     switch (item->state) {
@@ -72,7 +68,7 @@ extern "C" void PieItem_Tick(ItemObject *item) {
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case ITEM_REACT_HIT_KART: PieItem_ReturnToHandTick(item, context); break;
+        case ITEM_REACT_HIT_KART: PieItem_SplatOnFace(item, context); break;
         case ITEM_REACT_BLOCKED: PieItem_FallRecoveryTick(item, context); break;
         case ITEM_REACT_TETHER:
             PieItem_TetherToKart(item, context);
@@ -111,6 +107,11 @@ enum PieThrownSubStep {
     PIE_SLIDE = 4 /* slides on until it stops (ITEM_REACT_LANDED) */
 };
 
+/* Held at the hand until used (with variant set it starts thrown); thrown,
+ * it homes in on karts for 30 frames and falls. On the ground it turns face
+ * down and slides to a stop. It splashes (sound 0x84) on a kart, a block,
+ * an item hit or a wall, and reacts to each; a reflector shield turns it
+ * aside. */
 extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context)
 {
     Vec hand,wall;
@@ -330,6 +331,9 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
     }
 }
 
+/* Blocked, hit by an item, off the course, out of time or come to rest:
+ * falls (off the kart it struck, if any; not once at rest), turning over,
+ * and fades after 10 frames (at once on the time-out). */
 void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialKartPosition;
@@ -396,7 +400,11 @@ void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
         item->sprite.animated = 1;
 }
 
-void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
+/* ITEM_REACT_HIT_KART: the pie sits in the face of the kart it hit (its
+ * joint 15), backed up along its path to where it met the kart, turned to
+ * face the head, and fades after 30 frames. Keep the selected radius in the
+ * scale expression so it remains a temporary across the magnitude call. */
+void PieItem_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
 {
     Matrix44 world;
     Matrix44 inverse;
