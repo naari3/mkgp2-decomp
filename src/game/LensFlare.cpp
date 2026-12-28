@@ -43,17 +43,8 @@ void HSD_DObjClearFlags(HSD_DObj *, int);
 #include "game/clGame.h"
 /* SDK and C library prototypes; see the note above */
 #include "game/types/mtx_fns.h"
+#include "game/JObjInline.h"
 double atan2(double, double);
-}
-
-static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec *translate) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3E4, "jobj");
-    }
-    if (translate == 0) {
-        __assert("jobj.h", 0x3E5, "translate");
-    }
-    *translate = jobj->translate;
 }
 
 static inline void *HSD_DObjGetMObj(HSD_DObj *dobj) {

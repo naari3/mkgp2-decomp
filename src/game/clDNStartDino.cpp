@@ -641,6 +641,7 @@ extern const char *const kDNStartDino_waterfallAnimated[];
 #include "game/clGame.h"
 #include "game/types/clCamera.h"
 #include "game/unused_zero.h"
+#include "game/JObjInline.h"
 extern const TrackSet kNoTracks = {{0, 0, 0, 0, 0, 0, 0, 0, 0}};
 extern const TrackKey kYIA_booB_a_boo_Tracks0[6] = { { 0, 0, 0.0f }, { 60, 0, -209.85f }, { 120, 0, 0.0f }, { 180, 0, 227.01f }, { 240, 0, 1.87f }, { -1, 0, 0.0f } };
 extern const TrackKey kYIA_booB_a_boo_Tracks1[6] = { { 0, 0, 0.0f }, { 60, 0, 62.72f }, { 120, 0, 0.0f }, { 180, 0, 62.72f }, { 240, 0, 0.52f }, { -1, 0, 0.0f } };
@@ -1227,22 +1228,6 @@ static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
     return dirty;
 }
 
-static inline void JObjSetupMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert(lbl_806DB574, 0x47C, lbl_806DB57C);
-    }
-    if (jobj != 0) {
-        if (JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
-}
-
-static inline float (*JObjGetMtx(HSD_JObj *jobj))[4] {
-    JObjSetupMatrix(jobj);
-    return jobj->mtx;
-}
-
 static inline void SetEmberPosition(Ember *ember, const Vec *position, float velocityZ) {
     float half;
     float vx, vy, vz;
@@ -1412,12 +1397,12 @@ void clDNStartDino::Update() {
             local.x = g_dnStartDinoFireDirX;
             local.y = g_dnStartDinoFireDirY;
             local.z = g_dnStartDinoFireDirZ;
-            float(*mm)[4] = JObjGetMtx(fireL);
+            float(*mm)[4] = HSD_JObjGetMtxPtr(fireL);
             PSMTXMultVecSR(mm, &local, &fireDir[0]);
             firePos[0].x = mm[0][3];
             firePos[0].y = mm[1][3];
             firePos[0].z = mm[2][3];
-            mm = JObjGetMtx(fireR);
+            mm = HSD_JObjGetMtxPtr(fireR);
             PSMTXMultVecSR(mm, &local, &fireDir[1]);
             firePos[1].x = mm[0][3];
             firePos[1].y = mm[1][3];

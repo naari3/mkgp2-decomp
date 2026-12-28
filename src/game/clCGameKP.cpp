@@ -387,17 +387,12 @@ static inline void CoinScene3D_UpdateAnim(clACamera *scene) {
 
 #include "game/types/CoinInput.h"
 
-static inline float (*CoinJObj_GetMtxPtr(HSD_JObj *jobj))[4] {
-    HSD_JObjSetupMatrix(jobj);
-    return jobj->mtx;
-}
-
 static inline void Shell_AttachToJoint(CoinShell *self) {
     float(*jm)[4];
     float m[3][4];
 
     if (self->joint != 0) {
-        jm = CoinJObj_GetMtxPtr(self->joint);
+        jm = HSD_JObjGetMtxPtr(self->joint);
         PSMTXCopy(jm, self->mtx);
         PSMTXRotRad(m, 'Z', -1.5707964f);
         PSMTXConcat(self->mtx, m, self->mtx);
@@ -1017,7 +1012,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
         this->cooldown--;
     }
     if (this->active) {
-        mtx = CoinJObj_GetMtxPtr(this->jobj);
+        mtx = HSD_JObjGetMtxPtr(this->jobj);
         for (i = 0; i < 64; i++) {
             if (this->flames[i].life < 0.0f) {
                 this->flames[i].pos.x = mtx[0][3];

@@ -215,4 +215,37 @@ static inline float HSD_JObjGetTranslationZ(HSD_JObj *jobj)
     return jobj->translate.z;
 }
 
+static inline float HSD_JObjGetRotationY(HSD_JObj *jobj)
+{
+    HSD_JOBJ_ASSERT(0x2fa, jobj);
+    return jobj->rotate.y;
+}
+
+static inline float HSD_JObjGetScaleX(HSD_JObj *jobj)
+{
+    HSD_JOBJ_ASSERT(0x383, jobj);
+    return jobj->scale.x;
+}
+
+static inline float HSD_JObjGetScaleY(HSD_JObj *jobj)
+{
+    HSD_JOBJ_ASSERT(0x38f, jobj);
+    return jobj->scale.y;
+}
+
+static inline float HSD_JObjGetScaleZ(HSD_JObj *jobj)
+{
+    HSD_JOBJ_ASSERT(0x39b, jobj);
+    return jobj->scale.z;
+}
+
+static inline void HSD_JObjAddRotationY(HSD_JObj *jobj, float y)
+{
+    HSD_JOBJ_ASSERT(0x41d, jobj);
+    jobj->rotate.y += y;
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
 #endif /* GAME_JOBJINLINE_H */

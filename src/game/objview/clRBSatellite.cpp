@@ -22,20 +22,8 @@ void __assert(char *, int, char *);
 
 #include "game/JObjMtxDirty.h"
 
-static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x2B8, "jobj");
-    }
-    if (jobj->flags & 0x20000) {
-        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.y = y;
-    if (!(jobj->flags & 0x02000000) && jobj != 0) {
-        JObj_SetMtxDirtyAsserted(jobj);
-    }
-}
-
 #include "game/types/clRBSatellite.h"
+#include "game/JObjInline.h"
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 

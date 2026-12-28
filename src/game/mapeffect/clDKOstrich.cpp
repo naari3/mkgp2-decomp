@@ -34,27 +34,7 @@ extern "C" {
 }
 
 /* jobj.h inlines */
-#include "game/JObjInline.h"
 
-static inline void JObjSetMtxDirty(HSD_JObj *j) {
-    if (j && !HSD_JObjMtxIsDirty(j)) {
-        HSD_JObjSetMtxDirtySub(j);
-    }
-}
-static inline void JObjSetTranslate(HSD_JObj *j, const Vec *p) {
-    if (!j) {
-        __assert("jobj.h", 0x3a9, "jobj");
-    }
-    if (!p) {
-        __assert("jobj.h", 0x3aa, "translate");
-    }
-    j->translate.x = p->x;
-    j->translate.y = p->y;
-    j->translate.z = p->z;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        JObjSetMtxDirty(j);
-    }
-}
 /* One ostrich: its run from start to end. */
 struct OstrichDesc {
     const char *joint;
@@ -76,6 +56,7 @@ struct Ostrich {
 #include "game/types/clDKOstrich.h"
 
 #include "game/speed_curves.h"
+#include "game/JObjInline.h"
 
 static const char *sModel = "DKA_ostrich.dat";
 /* The zone that starts the run: four corners. */
@@ -188,7 +169,7 @@ void clDKOstrich::Draw() {
         if (birds[i].state != Ostrich::STATE_GONE && Cull_SphereVisibleEx(&birds[i].pos, &view, 30.0f)) {
             HSD_JObjReqAnimAll(birds[i].joint, birds[i].frame);
             HSD_JObjAnimAll(birds[i].joint);
-            JObjSetTranslate(birds[i].joint, &birds[i].pos);
+            HSD_JObjSetTranslate(birds[i].joint, &birds[i].pos);
             HSD_JObjSetRotationY(birds[i].joint, birds[i].rot);
             model->RenderJObjEx(birds[i].joint, 7);
         }

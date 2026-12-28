@@ -63,24 +63,14 @@ static inline float JObjGetTranslationZ(HSD_JObj *jobj) {
     return jobj->translate.z;
 }
 
-static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    unsigned int flags = jobj->flags;
-    unsigned char dirty = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        dirty = 1;
-    }
-    return dirty;
-}
+#include "game/JObjInline.h"
 
 static inline void JObjSetupMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
         __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
-        if (JObjMtxIsDirty(jobj)) {
+        if (HSD_JObjMtxIsDirty(jobj)) {
             HSD_JObjSetupMatrixSub(jobj);
         }
     }
@@ -95,7 +85,7 @@ static inline void JObjSetRotationY(HSD_JObj *jobj, float y) {
     }
     jobj->rotate.y = y;
     if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        if (jobj != 0 && !JObjMtxIsDirty(jobj)) {
+        if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
             HSD_JObjSetMtxDirtySub(jobj);
         }
     }

@@ -17,19 +17,7 @@ void __assert(const char *, int, const char *);
 #include "game/types/clPCFruit.h"
 #include "game/clNormal3D.h"
 #include "game/JObjNav.h"
-
-
 #include "game/JObjInline.h"
-
-static inline void JObjAddRotationY(HSD_JObj *jobj, float z) {
-    if (!jobj) {
-        __assert("jobj.h", 0x41d, "jobj");
-    }
-    jobj->rotate.y += z;
-    if (!(jobj->flags & 0x2000000)) {
-        HSD_JObjSetMtxDirty(jobj);
-    }
-}
 
 clPCFruit::clPCFruit() {
     DebugPrintf(" CreateMapEffect : clPCFruit\n");
@@ -51,7 +39,7 @@ void clPCFruit::Update() {
         return;
     }
     for (jobj = HSD_JObjGetChild(joint); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {
-        JObjAddRotationY(jobj, 0.034906585f);
+        HSD_JObjAddRotationY(jobj, 0.034906585f);
     }
 }
 void clPCFruit::Draw() {

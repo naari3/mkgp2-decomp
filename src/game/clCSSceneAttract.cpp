@@ -1539,17 +1539,12 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
     }
 }
 
-static inline float (*JObjGetMtxPtr(HSD_JObj *j))[4] {
-    HSD_JObjSetupMatrix(j);
-    return j->mtx;
-}
-
 static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
     int i;
     for (i = 0; i < 6; i++) {
         self->jobjs[i] = self->scene->ResolveJointByName(g_opDemoJointNames[i]);
         if (self->jobjs[i] != 0) {
-            PSMTXCopy(JObjGetMtxPtr(self->jobjs[i]), self->mtx[i]);
+            PSMTXCopy(HSD_JObjGetMtxPtr(self->jobjs[i]), self->mtx[i]);
             if (self->hidden[i]) {
                 self->effects[i]->ResumeTireEffect(0.0f);
                 self->hidden[i] = 0;
