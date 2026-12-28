@@ -4402,7 +4402,7 @@ inline void RankEntry::Clear(int position) {
     time = 1000.0f;
 }
 
-static inline void SetDefaultCourseParams(void);
+static void SetDefaultCourseParams(void);
 extern "C" {
 #include "game/singleton.h"
 /* Lazily created race context singleton. */
