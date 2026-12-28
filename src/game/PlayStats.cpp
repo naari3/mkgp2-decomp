@@ -180,6 +180,9 @@ void PlayStats_IncFreeCardService() {
     PlayStats_Count(&g_playStats.freeCardServices);
 }
 
+/* The *_Stub hooks (these four, PlayStats_OnAllItemsUnlocked_Stub and
+ * PlayStats_ShutdownStub) keep only their guards: whatever they counted is not
+ * in the shipped game. */
 void PlayStats_OnRaceSceneInit_Stub() {
     if (g_playStatsEnabled == 0) {
         return;
