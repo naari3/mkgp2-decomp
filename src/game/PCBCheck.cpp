@@ -292,7 +292,7 @@ static inline void PCBComm_UpdateSync(void)
     }
     g_pcbSyncTable.ready = 1;
     for (i = 0; i < LINK_PCBS; ++i) {
-        if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) != 0 && PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) < 7 && g_pcbLinkSlots[i].hdr.bytes.head.role == 0 && PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 3) {
+        if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) != 0 && PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) < FLOW_ENTRY && g_pcbLinkSlots[i].hdr.bytes.head.role == 0 && PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 3) {
             g_pcbSyncTable.ready = 0;
             break;
         }
@@ -454,7 +454,7 @@ unsigned char PcbSync_AllKartsInValidSelectState(void)
     }
     for (i = 0; i < LINK_PCBS; i++) {
         state = PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word);
-        if (state != 0 && state < 7 && g_pcbLinkSlots[i].hdr.bytes.head.role == 0 && state != 3 && state != 5) {
+        if (state != 0 && state < FLOW_ENTRY && g_pcbLinkSlots[i].hdr.bytes.head.role == 0 && state != 3 && state != 5) {
             return 0;
         }
     }
@@ -480,7 +480,7 @@ int PcbSync_CountJoinedPcbsAdvancedKarts(void)
     int i;
 
     for (i = 0; i < LINK_PCBS; i++) {
-        if (PCB_IS_JOINED(&g_pcbLinkSlots[i], i, g_myPcbId - 1) && PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) >= 8) {
+        if (PCB_IS_JOINED(&g_pcbLinkSlots[i], i, g_myPcbId - 1) && PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) >= FLOW_ENTRY + 1) {
             n--;
         }
     }
@@ -526,7 +526,7 @@ int CountPeersInBattleWithRole(int role)
     int i;
 
     for (i = 0; i < LINK_PCBS; i++) {
-        if (g_pcbSyncTable.scenes[i] == 50 && g_pcbSyncTable.roles[i] == role) {
+        if (g_pcbSyncTable.scenes[i] == FLOW_ENTRY_BT + 1 && g_pcbSyncTable.roles[i] == role) {
             n++;
         }
     }
@@ -543,7 +543,7 @@ int PcbSync_CountConfirmedAtEntryOrBattle(void)
             if (g_pcbSyncTable.scenes[i] == FLOW_ENTRY_BT) {
                 n++;
             }
-            if (g_pcbSyncTable.scenes[i] == 50) {
+            if (g_pcbSyncTable.scenes[i] == FLOW_ENTRY_BT + 1) {
                 n++;
             }
         }
