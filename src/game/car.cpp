@@ -510,10 +510,10 @@ inline unsigned char clCarObject::autoRunMode(int pathId) const {
     return pathId == -1 && kartSlot == RACESLOT_TA_GHOST && g_gameMode == GAMEMODE_TA;
 }
 
-/* The three values are read into locals first: declaration order (act, sp, st) sets the
- * registers (last declared first: st r5, sp r6, act r7), the assignment order the load
- * order (regalloc_patterns 91). The casts keep the locals apart from get()'s own
- * temporaries, which are numbered later. */
+/* The three values are read into locals first. The registers follow the order
+ * of the declarations, last one first (st r5, sp r6, act r7), the loads that of
+ * the assignments (regalloc_patterns 91): act and sp are declared ahead. The
+ * casts keep the locals apart from get()'s own temporaries. */
 inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
     unsigned char act;
     clEffectSpeed *sp;
