@@ -98,6 +98,10 @@ static inline void StoreTaRun(PlayerData &card, const TaRun &run) {
 #include "game/CoinContinueInline.h"
 extern "C" clSceneInterface *clCSSceneAccoladeTA_Create(void) { return new clCSSceneAccoladeTA; }
 void clCSSceneAccoladeTA::Destroy() { delete this; }
+/* The time attack result: course, time, ranking, own record and (above 50cc)
+ * the cabinet record, new records pulsing red, and the course record banner
+ * for rank 0. Bug: k is never set, so whether the digits restart depends on
+ * whatever the register holds (the matched code compares it too). */
 void clCSSceneAccoladeTA::DrawResult(float alpha) {
     float k;
     float pulse = 1.0f - LUT_Sin12Bit(3.0f * x14);
@@ -166,6 +170,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         Draw2D_SpriteAlpha(1, 320.0f, 362.0f, alpha, RES_TA_NEW_COURSE_RECORD, 0);
     }
 }
+/* The "staff ghost is now available" banner. */
 RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0), state(0), timer(0), done(0) {
 
     rows[0].SetPos(290.0f, 178.0f);
