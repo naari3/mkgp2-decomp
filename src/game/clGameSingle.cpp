@@ -175,7 +175,6 @@ struct InputManager;
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-#include "game/DrawEffectPoolFns.h"
 
 
 #include "game/CObjLineBuffer.h"

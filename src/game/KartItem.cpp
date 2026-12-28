@@ -25,7 +25,6 @@ struct KartDriver;
 #include "game/types/RearTargetPicker.h"
 #include "game/types/clFAllDisp.h"
 #include "game/types/clMslDisp.h"
-#include "game/types/clFAllDisp.h"
 #include "game/types/clRubDisp.h"
 #include "game/types/clRubStar.h"
 #include "game/types/clNormal3D.h"
@@ -153,8 +152,6 @@ static inline float (*HSD_JObjGetMtxPtr(HSD_JObj *jobj))[4]
     return jobj->mtx;
 }
 
-#include "game/types/KartDriver.h"
-#include "game/types/KartHelper.h"
 
 #include "game/ItemEffectState.h"
 
@@ -280,7 +277,6 @@ int KartDriver::UpdateEquipped() {
 }
 
 
-#include "game/types/KartDriver.h"
 
 /* 0x8003E41C: switch to animation state `state` (-1 = none) and play the
  * sound effect tied to states 0x17 and 0x1C. */
@@ -329,8 +325,6 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
 /* KartDriver::HandleStar @ 0x8003E540: per-frame handler while the kart holds a
  * star; counts the star down and clears the held item when it runs out. */
 
-#include "game/types/KartDriver.h"
-#include "game/types/KartHelper.h"
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
  * with five the state machine no longer auto-inlines this handler. The
@@ -369,8 +363,6 @@ int KartDriver::HandleStar(int buttons) {
 /* KartDriver::TickEffectStage_a @ 0x8003E694: runs the repeating stage timer
  * of the held item effect, clearing the item when its uses run out. */
 
-#include "game/types/KartDriver.h"
-#include "game/types/KartHelper.h"
 
 
 int KartDriver::TickEffectStage_a() {
@@ -406,8 +398,6 @@ int KartDriver::TickEffectStage_a() {
 /* KartDriver::HandleShell @ 0x8003E8BC: shell hit handler; waits out the initial
  * spin, then runs the stage timer like KartItem_TickEffectStage_a. */
 
-#include "game/types/KartDriver.h"
-#include "game/types/KartHelper.h"
 
 
 int KartDriver::HandleShell() {
@@ -457,8 +447,6 @@ int KartDriver::HandleShell() {
  * of the held item effect, playing the hit sound for item kinds 4/5
  * and clearing the item when its uses run out. */
 
-#include "game/types/KartDriver.h"
-#include "game/types/KartHelper.h"
 
 int KartDriver::TickEffectStage_b() {
     if (this->stageTimer <= 0.0f) {
@@ -507,8 +495,6 @@ int KartDriver::TickEffectStage_b() {
 /* KartDriver::TickStunStateMachine @ 0x8003ED8C: steps the stun of the held
  * item effect and clears the item once the stun has run its course. */
 
-#include "game/types/KartDriver.h"
-#include "game/types/KartHelper.h"
 
 
 int KartDriver::TickStunStateMachine() {
@@ -536,8 +522,6 @@ int KartDriver::TickStunStateMachine() {
 /* KartDriver::TickTrailingFx @ 0x8003EF20: steps the held item effect and keeps
  * its trailing sound effect following the kart until the item is cleared. */
 
-#include "game/types/KartDriver.h"
-#include "game/types/KartHelper.h"
 
 int KartDriver::TickTrailingFx() {
     int slot = this->currentISESlot;
@@ -584,8 +568,6 @@ int KartDriver::TickTrailingFx() {
 /* KartDriver::CleanupItem @ 0x8003F13C: once the held item effect has run
  * long enough, hand it to the ISE cleanup and clear the held item. */
 
-#include "game/types/KartDriver.h"
-#include "game/types/KartHelper.h"
 
 
 int KartDriver::CleanupItem(int cleanupMode) {
@@ -607,7 +589,6 @@ int KartDriver::CleanupItem(int cleanupMode) {
     return 1;
 }
 
-#include "game/types/KartDriver.h"
 
 #include "game/car.h"
 
@@ -695,7 +676,6 @@ int KartDriver::RecordFinishRank(unsigned char finished) {
     return rank;
 }
 
-#include "game/types/KartDriver.h"
 
 /* The kart's movement side is the KartDriver itself. */
 
@@ -735,7 +715,6 @@ int KartDriver::DrawHomingMarker() {
     return 1;
 }
 
-#include "game/types/KartDriver.h"
 
 
 /* The kart item side is the KartDriver itself. */
@@ -743,7 +722,6 @@ void KartDriver::UpdateHomingMarker() {
     homingMarker->Update();
 }
 
-#include "game/types/KartDriver.h"
 
 /* The kart's movement side is the KartDriver itself. */
 
@@ -1277,7 +1255,6 @@ int KartDriver::GetCurrentItemId() {
     return currentItemId;
 }
 
-#include "game/types/CharacterData.h"
 
 void KartDriver::ResetOnTimeout() {
     ClearCurrentItem(this);
@@ -1389,7 +1366,6 @@ int KartDriver::SetAnimSpin() {
 typedef unsigned char u8;
 typedef int s32;
 #include "game/types/Quat.h"
-#include "game/types/HSD_JObj.h"
 struct ItemEffectBus;
 struct KartHelper;
 
@@ -1450,7 +1426,6 @@ void KartDriver::GetJointPosition(int idx, Vec *out) {
     out->z = mtx[2][3];
 }
 
-#include "game/types/mtx_fns.h"
 void KartDriver::GetJointMatrixTransposed(int idx, float out[4][4]) {
     float(*m)[4] = KartDriver_GetJointByIdx(this, idx);
     PSMTX44Identity(out);
@@ -2246,9 +2221,7 @@ int KartDriver::ItemStateMachine_Timed(int input, float steering, float spin) {
 }
 
 
-#include "game/types/KartDriver.h"
 #include "game/types/KartModelFiles.h"
-#include "game/types/CharacterData.h"
 extern "C" {
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
 #include "game/BootDispatcher.h"
@@ -2566,9 +2539,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
  * Compiled as C++ (the helpers are deleted through their virtual dtor).
  */
 
-#include "game/types/KartHelper.h"
 
-#include "game/types/KartDriver.h"
 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
@@ -2623,8 +2594,6 @@ KartDriver::~KartDriver()
 #include "game/types/operator_new.h"
 
 
-#include "game/types/ISESlot.h"
-#include "sysdolphin/baselib/jobj.h"
 
 void KartDriver::Init()
 {

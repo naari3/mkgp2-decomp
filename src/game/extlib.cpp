@@ -309,7 +309,6 @@ int GXChannel::Unbind()
  * setupArrayDesc/setupVtxDesc loops without the "previous list" cache) and
  * applies its cull mode.  Returns 0 when the channel is already bound.
  */
-#include "game/GXChannelPrivate.h"
 
 /* ASSUMED function boundaries: the two loops are sysdolphin pobj.c's
  * setupArrayDesc and setupVtxDesc. With them as functions of their own Bind
@@ -403,7 +402,6 @@ GXChannel::~GXChannel()
  * when `bind` is 1, binds the channel right away (Bind is inlined by the
  * compiler). Returns the channel.
  */
-#include "game/GXChannelPrivate.h"
 
 GXChannel::GXChannel(HSD_JObj *jobj, HSD_DObj *dobj, unsigned int renderMode, unsigned char bind)
 {

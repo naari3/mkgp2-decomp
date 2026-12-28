@@ -7,7 +7,6 @@
 #include "game/SpriteSlotAnim.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
-#include "game/types/size_t.h"
 #include "game/ItemModelTables.h"
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
@@ -317,7 +316,6 @@ void SpriteSlot_Destroy(SpriteSlot *self)
 /* Apply a visible sprite slot's colour and UV offset, then queue its
  * object for sorted drawing. Flag bits: 1 = no depth bias, 2 = hidden. */
 
-#include "game/singleton/DrawManager.h"
 extern void SpriteSlot_Render(void *object);
 #include "game/clDrawManager.h"
 

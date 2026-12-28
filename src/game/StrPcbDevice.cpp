@@ -77,7 +77,6 @@ extern long AmJvs_GetNodeCount(void);
 extern void AmJvs_GetErrorStats(long node, StrPcbChanStatus *status); /* see AmJvs_GetNodeCount */
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
 #include "game/types/str_fns.h"
-#include "game/types/mem_fns.h"
 #include "game/os_time.h"
 inline void StrPcb::SetCommError()
 {

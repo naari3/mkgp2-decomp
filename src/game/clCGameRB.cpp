@@ -628,7 +628,6 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PathManager.h"
 #include "game/CoinMilage.h"
-#include "game/TransitionEffect.h"
 #include "game/DrawEffectPoolFns.h"
 
 #include "game/clGame.h"
@@ -1274,7 +1273,6 @@ static inline void RRCameraRelease(clShadow *camera)
         delete camera;
 }
 
-#include "game/types/clCarObject.h"
 
 static inline void RRDestroyRival(RIRival *rival)
 {
@@ -1339,10 +1337,6 @@ extern "C" {
 static inline int RIGetCC() { return (int)g_ccClass; }
 static inline int RIGetChara() { return (int)g_characterId; }
 
-#include "game/types/PathManager.h"
-#include "game/types/clObjCollChecker.h"
-#include "game/HudManager.h"
-#include "game/types/RaceSound.h"
 
 #include "game/RaceGameSetup.h"
 

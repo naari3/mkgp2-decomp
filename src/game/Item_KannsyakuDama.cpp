@@ -282,7 +282,6 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     ItemObject_TickTimers(sub->timers);
 }
 
-#include "game/ItemObjectManager.h"
 #include "game/Item_WaraiBukuro.h"
 #include "game/ItemTicks.h"
 void Item_Tick_KannsyakuDama(ItemObject *self)

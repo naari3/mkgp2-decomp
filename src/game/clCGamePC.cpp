@@ -145,7 +145,6 @@ struct clCGame;
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
-#include "game/DrawEffectPoolFns.h"
 #include "game/types/mem_fns.h"
 
 #include "game/clGame.h"
@@ -526,9 +525,6 @@ struct BLPlayerCar : CarObject {
         : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), 0, 0, 1, 3, 0, 0) {}
 };
 #include "game/types/KartDriver.h"
-#include "game/HudManager.h"
-#include "game/types/RaceSound.h"
-#include "game/types/clNormal3D.h"
 
 struct BLObstacles {
     clNormal3D *model[7];

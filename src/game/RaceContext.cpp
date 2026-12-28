@@ -36,7 +36,6 @@ RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
 #include "game/types/ItemObject.h"
-#include "game/types/RaceContextSlot.h"
 
 #include "game/types/MtxTypes.h"
 
@@ -162,7 +161,6 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
 }
 
 /* ---- RaceContextSlot ---- */
-#include "game/types/RaceContextSlot.h"
 
 #include "game/ItemObjectAccess.h"
 
@@ -230,7 +228,6 @@ int RaceContextSlot_AllocItem(RaceContextSlot* slots, int id, struct ItemObject*
 }
 
 /* ---- slot drivers ---- */
-#include "game/types/RaceContextSlot.h"
 
 static inline void Slot_InitDriver(RaceContextSlot* slots, int index, int type,
                                   int id, float (*srcMtx)[3][4], struct KartDriver* ownerKart,
@@ -297,7 +294,6 @@ RaceContextArray::RaceContextArray()
 extern "C" {
 
 /* ---- ISE_ScaleColumnDirectionByMagnitude ---- */
-#include "game/types/RaceContextSlot.h"
 
 #include "game/PathCursor.h"
 
@@ -322,8 +318,6 @@ int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *
  * must be free, within maxDist and inside +-halfAngle degrees of the item's
  * heading. Karts of types 0..3 that designate this seeker take priority.
  * Other candidates compete on distance. */
-#include "game/MathInline.h"
-#include "game/types/RaceContextSlot.h"
 
 #include "game/types/math_fns.h"
 

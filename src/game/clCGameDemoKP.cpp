@@ -32,7 +32,6 @@ extern "C" {
 float g_demoKPEffectTexU = 1.0f;
 }
 
-#include "game/types/DemoVfx.h"
 
 #include "game/types/clCGameDemoKP.h"
 #include "game/StrPcbDevice.h"

@@ -99,7 +99,6 @@ void ItemTracker_AcquireLock(ItemObject *self) {
 }
 
 #include "game/ItemObjectAccess.h"
-#include "game/types/ItemObject.h"
 
 unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
     if (item == 0) {
@@ -141,8 +140,6 @@ float *ItemObject_GetPositionPtr(ItemObject *item) {
     return 0;
 }
 
-#include "game/ItemObjectAccess.h"
-#include "game/types/ItemObject.h"
 
 
 void ItemObject_WritePositionTo(ItemObject *item, Vec position)
@@ -159,8 +156,6 @@ void ItemObject_SetDirection(ItemObject *item, Vec direction)
     }
 }
 
-#include "game/ItemObjectAccess.h"
-#include "game/types/ItemObject.h"
 
 /* Item kinds interpret this launch state as armed or pending release. */
 void ItemObject_SetLaunch(ItemObject *item, int value)

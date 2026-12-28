@@ -548,11 +548,8 @@ clGameBattle::~clGameBattle() {
 #include "game/singleton.h"
 #include "game/types/CommRing.h"
 #include "game/types/AIItemSlot.h"
-#include "game/types/KartDriver.h"
 #include "game/KartMovement.h"
 #include "game/types/clInputInterface.h"
-#include "game/RankLog.h"
-#include "game/HitMessageOverlay.h"
 extern "C" {
 extern int g_vsNoInputFrames;
 extern int g_vsSeedDelay;
@@ -570,7 +567,6 @@ struct InputManager;
 #include "dolphin/vi/vifuncs.h"
 #include "game/TCPConn.h"
 #include "game/AIItemSlot.h"
-#include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
 #include "game/ItemSelect.h"
 
@@ -579,7 +575,6 @@ void __dt__11LakituStartFv(void *lakitu, int flag); /* the deleting destructor o
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-#include "game/DrawEffectPoolFns.h"
 
 #include "game/CObjLineBuffer.h"
 #include "game/types/teSingleton.h"

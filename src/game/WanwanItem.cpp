@@ -103,9 +103,6 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work)
 
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
-#include "game/Item.h"
-#include "game/KartItem.h"
-#include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/SoundMgr_SE.h"
@@ -391,8 +388,6 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
     }
 }
 
-#include "game/Item.h"
-#include "game/KartItem.h"
 #include "game/ItemTicks.h"
 
 void WanwanItem_Tick(ItemObject *self)

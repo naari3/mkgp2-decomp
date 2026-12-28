@@ -166,7 +166,6 @@ static inline float Lerp1(float a, float b, float t)
 
 /* Same compiler setup as Vec3_ToPitch: GC/2.7 (no qualifier needed here). */
 
-#include "game/MathInline.h"
 
 #include "game/Rand.h"
 

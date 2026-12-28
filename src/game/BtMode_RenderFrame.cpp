@@ -54,7 +54,6 @@ static inline struct clDrawManager *DrawMan(void)
 
 #include "game/singleton/ItemBoxManager.h"
 
-#include "game/singleton/ScreenEffect.h"
 
 #include "game/SceneDrawInline.h"
 #include "game/types/JyugemuFlag.h"

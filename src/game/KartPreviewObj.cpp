@@ -42,7 +42,6 @@ void KartPreview::Draw() {
  * and drives the attachment bound to a driver joint.
  */
 
-#include "game/types/HSD_JObj.h"
 
 #include "game/types/CharacterData.h"
 
@@ -305,7 +304,6 @@ extern "C++" KartPreview::~KartPreview()
  * 0x8012B48C..0x8012B924: challenge scene init.
  */
 
-#include "game/types/KartTireFX.h"
 
 #include "game/types/KartModelFiles.h"
 

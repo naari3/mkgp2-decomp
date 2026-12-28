@@ -201,10 +201,7 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state)
 
 extern "C" {
 
-#include "game/types/ItemObject.h"
 #include "game/types/BananaWork.h"
-#include "game/types/Vec.h"
-#include "game/BananaTriple.h"
 
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemAlias.h"
@@ -483,7 +480,6 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w)
 
 /* ---- BananaTriple_Dispatch ---- */
 /* Banana variants 0x32..0x36: initialize, dispatch their state, and update rendering. */
-#include "game/BananaTripleDispatchPrivate.h"
 #include "game/ItemTicks.h"
 
 void BananaTriple_Dispatch(ItemObject *item)

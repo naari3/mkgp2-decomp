@@ -44,7 +44,6 @@ void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel)
  */
 
 typedef unsigned int u32;
-#include "game/types/Vec.h"
 #include "game/MathLib.h"
 
 #include "game/types/CameraView.h"

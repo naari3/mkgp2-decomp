@@ -7,7 +7,6 @@
 #include "game/DrawEffectPool.h"
 
 
-#include "game/DrawEffectPool.h"
 
 #include "game/types/math_fns.h"
 #include "game/DrawEffectBurstFx.h"

@@ -689,8 +689,6 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
 
 extern "C" void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 #include "game/types/math_fns.h"
-#include "game/DrawEffectCoinFx.h"
-#include "game/DrawEffectCoinFx.h"
 
 static inline float sinf(float x)
 {

@@ -114,7 +114,6 @@ static inline void set_rotation_y(struct clNormal3D *obj, float v) {
  * its root JObj. */
 #include "game/types/size_t.h"
 #include "game/BootDispatcher.h"
-#include "game/KartItem.h"
 #include "game/types/operator_new.h"
 
 
