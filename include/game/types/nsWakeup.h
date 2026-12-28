@@ -3,7 +3,7 @@
 #include "game/types/pmf.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/StrPcbDevice.h"
-#include "game/TextDraw801F.h"
+#include "game/TextRendererPrivate.h"
 #include "game/ServiceButtonPrivate.h"
 #include "libc/stdarg.h"
 

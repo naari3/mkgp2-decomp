@@ -7,7 +7,7 @@
  * files could not share. Joined 12-22 from TextRenderer_Draw.cpp, CardChar.c,
  * TextRenderer_GetInstance.c and TexMgr.cpp.
  */
-#include "game/TextDraw801F.h"
+#include "game/TextRendererPrivate.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/SpriteHandle.h"
 #include "game/GlyphTable.h"
@@ -851,7 +851,7 @@ void *g_textRenderer;
 }
 
 #include "game/types/TextManager.h"
-#include "game/TextDraw801F.h"
+#include "game/TextRendererPrivate.h"
 #include "game/types/CharEntry.h"
 #include "libc/stdarg.h"
 
