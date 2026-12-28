@@ -9,7 +9,6 @@
 extern "C" {
 #endif
 
-void *__dt__11clJobRunnerFv(void *self, short flag);
 int Scene_Update(struct clJobRunner *scene);
 void Scene_Draw(struct clJobRunner *scene);
 
