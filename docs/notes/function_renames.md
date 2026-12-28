@@ -4430,3 +4430,6 @@ Same day, sources:
 | 0x801DC664 | `PathFollower_EnsureAuxAlloc` | `Get__11PathDataAuxFv` |
 | 0x801EB91C | `AISystem_RenderAll` | `RenderAll__8AISystemFi` |
 | 0x801EB99C | `RankingMgr_UpdatePositions` | `Update__8AISystemFv` |
+| 0x801E9840 | `AI_DecideAndUseItem_PairTracking` | `DecideAndUseItem__24clEnemyThinkBoxInterfaceFi` |
+| 0x801EA2FC | `AI_UpdateItemUseLogic` | `UpdateItemUseLogic__24clEnemyThinkBoxInterfaceFi` |
+| 0x801EA500 | `AI_CalcItemSpeedBonus` | `CalcItemSpeedBonus__24clEnemyThinkBoxGrandPrixFiff` |
