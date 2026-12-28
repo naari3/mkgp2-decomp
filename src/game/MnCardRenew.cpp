@@ -176,6 +176,9 @@ void clMnCardRenew::ChooseNo() {
     }
 }
 
+/* STATE_EJECT: "Take card." (or the old card's notice once a renew was
+ * written), ejects the card and finishes when the proceed button or the
+ * fade closes the message. A link or device error ends the menu. */
 void clMnCardRenew::Eject() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     switch (this->subState) {
@@ -228,6 +231,12 @@ void clMnCardRenew::Eject() {
     }
 }
 
+/* STATE_CREATE: rewrites the card with the renew message up and, when the
+ * write succeeds, takes the play from the credit. While the write runs the
+ * message follows the reader: the old card's notice at the start of the
+ * eject in mode 1, "Take card." while ejecting. Finishes when the proceed
+ * button or the fade closes the message; a link or device error ends the
+ * menu. */
 void clMnCardRenew::Create() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     switch (this->subState) {
@@ -265,7 +274,7 @@ void clMnCardRenew::Create() {
                 this->text->SetLayout(FLOWMSG_TAKE_OLD_CARD);
             }
         } else if (card_rw_get_substate() == CARDCMD_EJECT) {
-            if (this->text->layout != 2) {
+            if (this->text->layout != FLOWMSG_TAKE_CARD) {
                 this->text->Close();
                 this->text->SetLayout(FLOWMSG_TAKE_CARD);
             }
