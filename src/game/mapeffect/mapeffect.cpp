@@ -820,6 +820,10 @@ inline clMapEffectDK::~clMapEffectDK() {
     }
 }
 
+/* DK jungle: sound 0x27 plays at a random volume (64-127) and pan after a
+ * random 60-1059 frame pause; the pause and the volume read the same
+ * random entry, so a long pause always comes with a loud call. Sound 0x2C
+ * plays before the race starts and fades out after. */
 inline void clMapEffectDK::Update() {
     if (parts) {
         parts->Update();
