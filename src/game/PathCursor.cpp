@@ -26,19 +26,11 @@ void PathCursor::ResetToPath(Waypoint *path) {
     }
 }
 
-/* Keep squared distance in the dx web so the sqrt input and return share
- * the target FPR, while the first two squared terms use a scratch register.
- */
 inline float Waypoint::WaypointDistance(float x, float y, float z) const {
-    float dx;
-    float dy;
-    float dz;
-
-    dx = this->x - x;
-    dy = this->y - y;
-    dz = this->z - z;
-    dx = dx * dx + dy * dy + dz * dz;
-    return PathCursor_Sqrt(dx);
+    float dx = this->x - x;
+    float dy = this->y - y;
+    float dz = this->z - z;
+    return PathCursor_Sqrt(dx * dx + dy * dy + dz * dz);
 }
 
 inline float PathCursor::Distance(float x, float y, float z) {
