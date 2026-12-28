@@ -54,9 +54,9 @@ extern "C" void SceneLights_Reset() {
             }
             slot->entry = 0;
         }
-        g_sceneLightsNextId=0;
-        g_sceneLightsHead=0;
-        g_sceneLightsActive=0;
+        g_sceneLightsNextId = 0;
+        g_sceneLightsHead = 0;
+        g_sceneLightsActive = 0;
     }
 }
 
