@@ -69,6 +69,15 @@ enum CharacterId {
     CHARA_COUNT = 13
 };
 
+/* The kart a character drives (GetKartModelNameEntry; names from clEzTop's
+ * debug page). Both original karts load sp_cart_*.dat. */
+enum KartType {
+    KART_NORMAL = 0,            /* cart_*.dat */
+    KART_GOLD = 1,              /* gold_*.dat */
+    KART_ORIGINAL = 2,          /* sp_cart_*.dat, with the sp_tire_set_*.dat tires */
+    KART_ORIGINAL_ENHANCED = 3
+};
+
 /* Steps of the kart2 flow (clFlow): the value a step's Update returns picks
  * the next step, and clFlow::Update creates the class named here for it
  * (FLOW_COURSE_BT creates a clFlowCourse too). A flow class also hands its

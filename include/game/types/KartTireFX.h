@@ -20,7 +20,7 @@ enum KartTireStage {
 
 class KartTireFX {
 public:
-    KartTireFX(int characterId, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
+    KartTireFX(int characterId, int kartType, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
                HSD_JObj *srcRR);
     ~KartTireFX();
 
@@ -77,7 +77,7 @@ public:
     void SetStage(int stage);
     void SetLeftStage(int stage);
     void SetRightStage(int stage);
-    unsigned char ResolveJoints(int characterId, int mode);
+    unsigned char ResolveJoints(int characterId, int kartType);
     void ShowGearStageJObjs();
 };
 

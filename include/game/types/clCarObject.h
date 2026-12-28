@@ -31,7 +31,7 @@ public:
     int kartSlot;                         /* 0x10 */
     int character;                    /* 0x14 */
     int ccClass;                          /* 0x18 */
-    int kartType;                          /* 0x1c */
+    int kartType;                          /* 0x1c: enum KartType */
     unsigned char isPlayer;           /* 0x20 */
     unsigned char keepWheelState;               /* 0x21 */
     AIOwn<KartAudioChannel> audio;               /* 0x24 */

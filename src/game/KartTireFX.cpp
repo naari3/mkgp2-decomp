@@ -117,9 +117,9 @@ static inline void HSD_JObjSetUserMtxP(HSD_JObj *jobj, float *mtx) {
     HSD_JObjSetUserMtx(jobj, (float(*)[4])mtx);
 }
 
-KartTireFX::KartTireFX(int characterId, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
+KartTireFX::KartTireFX(int characterId, int kartType, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
                        HSD_JObj *srcRR) {
-    this->loaded = this->ResolveJoints(characterId, mode);
+    this->loaded = this->ResolveJoints(characterId, kartType);
     this->leftStage = 0;
     this->rightStage = 0;
     this->frontSpin = 0.0f;
@@ -133,7 +133,7 @@ KartTireFX::KartTireFX(int characterId, int mode, HSD_JObj *srcFL, HSD_JObj *src
         this->scale.x = 1.0f;
         this->scale.y = 1.0f;
         this->scale.z = 1.0f;
-    } else if (mode == 2 || mode == 3) {
+    } else if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED) {
         this->scale.x = 1.0f;
         this->scale.y = 1.0f;
         this->scale.z = 1.0f;
@@ -274,7 +274,7 @@ void KartTireFX::SetRightStage(int stage) {
         }
     }
 }
-unsigned char KartTireFX::ResolveJoints(int characterId, int mode) {
+unsigned char KartTireFX::ResolveJoints(int characterId, int kartType) {
     const char *tireSets[CHARA_COUNT] = {
         "sp_tire_set_mario.dat",    "sp_tire_set_luigi.dat",   "sp_tire_set_wario.dat",
         "sp_tire_set_peach.dat",    "sp_tire_set_koopa.dat",   "sp_tire_set_kinopio.dat",
@@ -283,7 +283,7 @@ unsigned char KartTireFX::ResolveJoints(int characterId, int mode) {
         "sp_tire_set_mametch.dat",
     };
 
-    if (mode == 2 || mode == 3) {
+    if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED) {
         this->model = new clNormal3D(tireSets[characterId], 0);
     } else {
         this->model = new clNormal3D("cart_tire.dat", 0);
