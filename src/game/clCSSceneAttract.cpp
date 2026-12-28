@@ -3025,7 +3025,7 @@ void clCSPartsSales2::Update() {
     }
     {
         int st = PcbSyncTable_Ptr()->ready;
-        if (this->mode == 1 && (int)g_currentSceneState == 3) {
+        if (this->mode == 1 && g_currentSceneState == 3) {
             if (g_pcbSyncReady && st == 2) {
                 SetSyncTarget(4);
             } else if (st == 1) {
@@ -3877,7 +3877,7 @@ clCSSceneAttract::clCSSceneAttract() {
     }
     InitRumbleController(1);
     SetRumbleOutput(0, rumble);
-    if ((int)g_currentSceneState != 5) {
+    if (g_currentSceneState != 5) {
         SetSyncTarget(4);
     }
     SetLocalPcbRole(0);
