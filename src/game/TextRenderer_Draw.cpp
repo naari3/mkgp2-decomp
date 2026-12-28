@@ -868,7 +868,9 @@ void *g_textRenderer;
  * the normal, large and alt fonts. Two-byte codes (bit 0x8000 set) are in the
  * first GLYPH_WIDE_COUNT entries, one-byte codes in the GLYPH_NARROW_COUNT
  * entries after them. A code not found gets the space glyph's sprite in the
- * normal and large fonts (0x1ECD, 0x23E5) and 0x3F6 in the alt font. */
+ * normal and large fonts (0x1ECD, 0x23E5) and 0x3F6 in the alt font. The
+ * three lookups each keep their own loops: one inline search returning the
+ * entry makes them longer (tried 12-28). */
 
 enum {
     GLYPH_WIDE_BIT = 0x8000,
