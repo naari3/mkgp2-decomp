@@ -533,7 +533,7 @@ int KartDriver::TickHonooNoMoto() {
         return 0;
     }
     if (this->effectPhase == 0 && this->animFrame >= 5.0f) {
-        this->seSlots[slot]->StartCleanup(5);
+        this->seSlots[slot]->RequestRelease(5);
         this->effectPhase = 1;
     }
     se = ((this->raceSlot & 0xF) << 27) | 0xB3;
@@ -567,12 +567,13 @@ int KartDriver::TickHonooNoMoto() {
     return 1;
 }
 
-/* KartDriver::CleanupItem @ 0x8003F13C: once the held item effect has run
- * long enough, hand it to the ISE cleanup and clear the held item. */
+/* KartDriver::ReleaseHeldItem @ 0x8003F13C: once the use animation reaches
+ * frame 9, has the item's ISE slot release it (ISESlot::RequestRelease:
+ * 5 thrown forward, 6 backwards, 3 eaten) and clears the held item. */
 
 
 
-int KartDriver::CleanupItem(int cleanupMode) {
+int KartDriver::ReleaseHeldItem(int releaseMode) {
     if (this->currentISESlot == -1) {
         return 0;
     }
@@ -583,7 +584,7 @@ int KartDriver::CleanupItem(int cleanupMode) {
                 this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(this->targetPicker->GetTarget()->kart, this);
                 RaceVoice_SetHomingTarget(this->raceSlot, this->targetPicker->GetTarget()->kart->raceSlot);
             }
-            this->seSlots[this->currentISESlot]->StartCleanup(cleanupMode);
+            this->seSlots[this->currentISESlot]->RequestRelease(releaseMode);
         }
         this->iseActive = 0;
         ClearCurrentItem(this);
@@ -2082,39 +2083,39 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         }
     }
     if (this->throwBack == 1)
-        CleanupItem(6);
+        ReleaseHeldItem(6);
     else if (this->currentItemId == ITEM_KLAXON)
         TickKlaxon(input);
     else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_BIYOYON_PUNCH)
         TickBiyoyonPunch();
     else if (this->currentState == KARTANIM_ITEM_EAT && this->currentItemId == ITEM_NINNIKU)
-        CleanupItem(5);
+        ReleaseHeldItem(5);
     else if (this->currentState == KARTANIM_FART_ATTACK && this->currentItemId == ITEM_ONARA)
-        CleanupItem(5);
+        ReleaseHeldItem(5);
     else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_PRINCESS_DRINK)
-        CleanupItem(5);
+        ReleaseHeldItem(5);
     else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_NIKU)
-        CleanupItem(5);
+        ReleaseHeldItem(5);
     else if (this->currentState == KARTANIM_FART_ATTACK && this->currentItemId == ITEM_HONOO_NO_MOTO)
         TickHonooNoMoto();
     else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_TARU)
-        CleanupItem(5);
+        ReleaseHeldItem(5);
     else if (this->currentState == KARTANIM_FART_ATTACK && this->currentItemId == ITEM_OISII_BANANA)
-        CleanupItem(5);
+        ReleaseHeldItem(5);
     else if (this->currentState == KARTANIM_CONGA && this->currentItemId == ITEM_CONGA)
         TickConga();
     else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_MONSTER_ESA)
-        CleanupItem(5);
+        ReleaseHeldItem(5);
     else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_BERO)
         TickBeroAttack();
     else if (this->currentState == KARTANIM_ITEM_ATTACK)
-        CleanupItem(5);
+        ReleaseHeldItem(5);
     else if (this->currentState == KARTANIM_ITEM_B_ATTACK)
-        CleanupItem(6);
+        ReleaseHeldItem(6);
     else if (this->currentState == KARTANIM_ABSORPTION)
-        CleanupItem(3);
+        ReleaseHeldItem(3);
     else if (this->currentState == KARTANIM_TURBO_LV1)
-        CleanupItem(5);
+        ReleaseHeldItem(5);
     else if (this->currentState == KARTANIM_HAMMER)
         TickHammerAttack();
     for (int i = 0; i < 10; ++i) {

@@ -8,9 +8,9 @@ typedef struct ISESlot ISESlot;
 struct ISESlot {
     /* 0x000 */ float timer;
     /* 0x004 */ unsigned char active;
-    /* 0x005 */ unsigned char pending;
+    /* 0x005 */ unsigned char releaseRequested;  /* RequestRelease; FrameUpdate launches the item */
     /* 0x006 */ unsigned char pad_006[0x2];
-    /* 0x008 */ int state;  /* also: param */
+    /* 0x008 */ int releaseMode;  /* 5 thrown forward (Init), 6 backwards, 3 eaten: KartDriver::ReleaseHeldItem */
     /* 0x00C */ int subState;
     /* 0x010 */ int kartIdx;
     /* 0x014 */ int typeId;  /* also: kind */
@@ -21,7 +21,7 @@ struct ISESlot {
     ~ISESlot();
     int TickIfActiveNotBattle6(KartDriver *target, KartDriver *kart);
     int StopEffect(int idx, unsigned char value);
-    int StartCleanup(int mode);
+    int RequestRelease(int mode);
     unsigned char IsActive();
     int FrameUpdate();
     int SetItemLaunch(char val);
