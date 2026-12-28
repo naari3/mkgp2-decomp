@@ -20,6 +20,8 @@ GXTlutObj *g_tireSpriteTluts[2] = { 0, 0 };
 extern const float kEnemyFaceUVs[8] = {0.0f, 0.01f, 0.5f, 0.01f, 0.5f, 0.24f, 0.0f, 0.24f};
 
 
+/* Loads the two textures of the sprite (picture and alpha mask); stops at
+ * the first one already loaded or missing. */
 void TireSprite_Load() {
     GXTexObj **textures;
     TEXPalette **palettes;
@@ -150,6 +152,9 @@ inline void TireSprite::DrawVertices(unsigned int color, float u, float v) {
     }
 }
 
+/* Draws the quad vx/vy/vz (world space) with the
+ * cell's part of the atlas, its alpha multiplied by the mask texture. Loads
+ * the textures on first use. */
 void TireSprite_Draw(TireSprite *s) {
     Mtx m;
 
@@ -188,16 +193,16 @@ void TireSprite_Draw(TireSprite *s) {
     GXLoadTexObj(g_tireSpriteTextures[0], GX_TEXMAP0);
     GXLoadTlut(g_tireSpriteTluts[0], GX_TLUT0);
     GXLoadTexObj(g_tireSpriteTextures[1], GX_TEXMAP1);
-    int flip = s->flip;
+    int cell = s->cell;
     float u = 0.0f;
     float v = u;
-    if (flip & 1) {
+    if (cell & 1) {
         u = 0.5f;
     }
-    if (flip & 2) {
+    if (cell & 2) {
         v = 0.25f;
     }
-    if (flip & 4) {
+    if (cell & 4) {
         v = 0.5f;
     }
     HSD_CObjGetViewingMtx(GetCourseScene3D()->cobj, m);
