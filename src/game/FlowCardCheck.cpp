@@ -86,6 +86,8 @@ static const int kGPCupIds[8] = {CUP_YI, CUP_MR, CUP_DN, CUP_DK, CUP_WC, CUP_PC,
 static const Vec2 kBattleGrpPos[3] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {-640.0f, -240.0f}};
 static const Vec2 kBattleTextPos[7] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {54.0f, 380.0f}, {213.0f, 380.0f}, {366.0f, 380.0f}, {512.0f, 380.0f}, {455.0f, 104.0f}};
 
+/* The icon of cell i of the item page's 5 x 12 grid (row i / 12, column i %
+ * 12). */
 inline int PlayerData::CardRes(int i) {
     return Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(this, kCards[i / 12][i % 12]), 0);
 }
@@ -93,6 +95,8 @@ inline int PlayerData::CardRes(int i) {
 #include "game/SpriteAnimTraversal_private.h"
 #include <dolphin/gx/GXEnum.h>
 
+/* Puts the cursor frames (grp 4 to 6) on the selected cell and the row
+ * highlight on its row. */
 inline void clFlowCCItem::PositionSelection() {
     float x = kItemX[cursorColumn];
     float y = kItemY[cursorRow];
@@ -119,11 +123,15 @@ inline void clFlowCCItem::ProcessItemInput() {
     }
 }
 
+/* The heads of row index of character page which; Mario and Luigi, and Pac-
+ * Man and Ms. Pac-Man, share a row. */
 inline void SpriteAnimHandle::SetCharaGroupFrame(const int &which, int index) {
     SetAnimParamCached(RES_HEAD_MARIO, kCharaFrames[which][index][0]);
     SetAnimParamCached(RES_HEAD_LUIGI, kCharaFrames[which][index][1]);
 }
 
+/* The row with no character of its own: one tile (the star, or the unknown
+ * tile while it is locked) and four blanks. */
 inline void SpriteAnimHandle::SetSpecialCharaCards(int res) {
     SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, res);
     SetAnimParamCached(RES_ITEM_TILE_BANANA, RES_BLANK);
@@ -132,6 +140,8 @@ inline void SpriteAnimHandle::SetSpecialCharaCards(int res) {
     SetAnimParamCached(RES_ITEM_TILE_DOKU_BANANA_HOU, RES_BLANK);
 }
 
+/* The icon of character id's item j + 1, or the unknown tile while the card
+ * has not unlocked it. */
 static inline void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
     res = RES_ITEM_TILE_UNKNOWN;
     int unlocked = ItemUnlock_Get(id, j + 1);
@@ -560,6 +570,9 @@ clFlowCCItem::~clFlowCCItem() {
     }
 }
 
+/* On the first frame the page stops sliding, makes the 60 item icons and the
+ * additive cursor glow, then moves the cursor with the menu input. While the
+ * page slides, every sprite and text follows `slide`. */
 int clFlowCCItem::Update() {
     InputPlayer *pl = GetInputManager()->GetPlayer(0);
     UpdateSlide();
@@ -684,6 +697,7 @@ void clFlowCCItem::Select(int delta) {
     }
 }
 
+/* Shows the 60 item icons and the cursor glow. */
 void clFlowCCItem::SlideIn() {
     for (int i = 0; i < 60; i++) {
         SpriteHandle_SetActiveFlag(handles[i], 1);
@@ -693,6 +707,7 @@ void clFlowCCItem::SlideIn() {
 
 void clFlowCCItem::OnHidden() {}
 
+/* Releases the page's sprite resources, RES_BLANK up to 0x23CD. */
 void clFlowCCItem::SlideOut() {
     for (int id = RES_BLANK; id < 0x23CD; id += 2) {
         ReleaseResource(id);
@@ -848,6 +863,9 @@ clFlowCCCharaItem::~clFlowCCCharaItem() {
     }
 }
 
+/* On the first frame the page stops sliding, selects the first row, then
+ * moves the cursor with the menu input (with the cursor sound when the row
+ * changes). While the page slides, every sprite and text follows `slide`. */
 int clFlowCCCharaItem::Update() {
     InputPlayer *pl = GetInputManager()->GetPlayer(0);
     UpdateSlide();
@@ -1131,6 +1149,9 @@ clFlowCCGP::~clFlowCCGP() {
     }
 }
 
+/* Nothing to choose on this page: while it slides, every sprite and text
+ * follows `slide`, the ura cup labels included when the card has opened them.
+ * */
 int clFlowCCGP::Update() {
     PlayerData *pd = &g_playerData;
     InputPlayer *pl = GetInputManager()->GetPlayer(0);
