@@ -3774,7 +3774,7 @@ bool clEnemyParam::IsDebugTextOn() {
 /* The base speed range of a computer kart. GP has an entry per cup, cc class
  * and round; the other modes one per cup and class (round is not used). An
  * unknown cup reads entry 0. */
-static inline const AIBaseSpeed *BaseSpeedEntry(int cup, int round) {
+static const AIBaseSpeed *BaseSpeedEntry(int cup, int round) {
     int mode = g_gameMode;
     const AIBaseSpeed *p;
     if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
@@ -3800,7 +3800,7 @@ float clEnemyParam::GetBaseSpeedMax(int cup, int round) {
     return BaseSpeedEntry(cup, round)->max;
 }
 
-static inline KartTuningEntry *TuningEntry(int cup, int round, int kart) {
+static KartTuningEntry *TuningEntry(int cup, int round, int kart) {
     int mode = g_gameMode;
     if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
         cup = 0;
@@ -3841,7 +3841,7 @@ int *clEnemyParam::GetItemList(int mode, int cup, int round, int kart) {
 /* The rule tables below are searched in order and the first entry wins. A
  * condition field of -1 matches anything; the others must equal the current
  * mode, cup, cc class and round (and kart, unless either is -1). */
-static inline unsigned char KartCond_Matches(KartCond c, int kart) {
+static unsigned char KartCond_Matches(KartCond c, int kart) {
     if (c.mode != -1 && c.mode != g_gameMode) {
         return 0;
     }
@@ -3862,7 +3862,7 @@ static inline unsigned char KartCond_Matches(KartCond c, int kart) {
 
 /* One of the up to 8 lists of the first matching entry, at random.
  * Bug: an entry with all 8 ids -1 would divide by zero. */
-static inline int EnemyItemList_Pick(int kart) {
+static int EnemyItemList_Pick(int kart) {
     int i;
 
     for (i = 0; i < g_enemyItemListCount; i++) {
@@ -3914,7 +3914,7 @@ void clEnemyParam4Player::Release(void) {
 
 /* clEnemyParam4Player: per-course enemy tuning for GP, indexed by cup, cc
  * class and round. */
-static inline int CourseTuning_Index(void) {
+static int CourseTuning_Index(void) {
     int cup = g_cupId;
     int round = g_roundIndex;
     if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
@@ -3923,7 +3923,7 @@ static inline int CourseTuning_Index(void) {
     return (cup - 1) * 0x18 + g_ccClass * 8 + round;
 }
 
-static inline const AICourseTuning *CourseTuning_Get(void) {
+static const AICourseTuning *CourseTuning_Get(void) {
     if (g_gameMode == GAMEMODE_GP) {
         return &g_aiCourseTuning[CourseTuning_Index()];
     }
@@ -4008,7 +4008,7 @@ int clEnemyParam4Player::GetHitPenaltyFrames() {
     return t->hitFrames;
 }
 
-static inline unsigned char KartCond_MatchesRace(KartCond c) {
+static unsigned char KartCond_MatchesRace(KartCond c) {
     if (c.mode != -1 && c.mode != g_gameMode) {
         return 0;
     }
@@ -4127,7 +4127,7 @@ extern "C" float EnemyStartDash_GetSpeed(int idx) {
  * index with the member offset added (`addi; lfsx`), as the target does. */
 /* The first row of a lap-bonus table (ended by cc -100) that matches; writes
  * its bonus and returns 1. remainingLaps and excludedRank are stored one too high. */
-static inline unsigned char FindBonus(signed char cc, const AILapRule *const table, signed char round,
+static unsigned char FindBonus(signed char cc, const AILapRule *const table, signed char round,
                                      int kart, signed char laps, int difference, signed char rank, float *bonus) {
     int i = 0;
     for (; table[i].cc != -100; ++i) {
