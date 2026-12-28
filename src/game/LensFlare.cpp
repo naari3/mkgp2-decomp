@@ -47,7 +47,7 @@ void HSD_DObjClearFlags(HSD_DObj *, int);
 #include "game/JObjInline.h"
 }
 
-static inline void *HSD_DObjGetMObj(HSD_DObj *dobj) {
+static inline HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj) {
     return dobj ? dobj->mobj : 0;
 }
 
@@ -92,7 +92,7 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
         model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
         for (dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
             if (dobjCount < 10) {
-                MObj_SetRenderModeFlags((HSD_MObj *)HSD_DObjGetMObj(dobj), 0x28000000);
+                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
                 dobjs[dobjCount] = dobj;
                 dobjCount++;
             } else {
@@ -134,7 +134,7 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
             model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
             for (dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
                 if (dobjCount < 10) {
-                    MObj_SetRenderModeFlags((HSD_MObj *)HSD_DObjGetMObj(dobj), 0x28000000);
+                    MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
                     dobjs[dobjCount] = dobj;
                     dobjCount++;
                 } else {
@@ -252,7 +252,7 @@ void clLensFlare::Draw() {
                         HSD_DObjSetFlags(dobjs[j], 1);
                     }
                 }
-                MObj_SetAdjustColorAlpha((HSD_MObj *)(HSD_DObjGetMObj(dobjs[i])), frame);
+                MObj_SetAdjustColorAlpha(HSD_DObjGetMObj(dobjs[i]), frame);
                 if (i < 2) {
                     t = 0.0f;
                 } else {
