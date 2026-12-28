@@ -1,6 +1,9 @@
-/* clKPThunder (0x8016FE44..0x801706C8): deferred emission puts Draw, Update,
- * destructor, constructor in target order. RTTI, base list and vtable are
- * compiler-emitted. */
+/* clKPThunder (0x8016FE44..0x801706C8): the lightning over the volcano on
+ * the Bowser cup's course (skythunder.dat, KP_sky_kasan.dat). Up to five
+ * strikes run at once, each at a random child of the anchor joint for 80
+ * frames, with a random pause between new ones; Draw shows two of the four
+ * bolt joints at a visible strike. Deferred emission puts Draw, Update,
+ * destructor and constructor in target order. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPThunder.h"
 extern "C" {
@@ -101,7 +104,7 @@ extern "C" {
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 void __assert(char *, int, char *);
-unsigned char Cull_SphereVisible(Vec *p, float r);
+#include "game/Cull_SphereInFrustum.h"
 #include "sysdolphin/baselib/jobj.h"
 }
 #include "game/JObjTree.h"
