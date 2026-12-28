@@ -59,7 +59,7 @@
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
 #include "game/types/CourseEnvironment.h"
-#include "game/PlayerCharacter.h"
+#include "game/RaceSelection.h"
 #include "game/types/KartDriver.h"
 #include "game/types/RaceSound.h"
 #include "game/types/clCGameWC.h"

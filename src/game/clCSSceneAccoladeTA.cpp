@@ -60,6 +60,7 @@ static const float kValueX[2] = { 384.0f, 432.0f };
 
 TaRun g_taRaceRecord; /* the time attack run just finished */
 
+#include "game/RaceSelection.h"
 static inline int TA_isReverse() { return g_reverseRoundFlag == 1 ? 1 : 0; }
 /* The digit loop is an inline in the original: only then is the strength-
  * reduced offset counter initialised with `mr` from `i` (regalloc_patterns 94).
@@ -82,12 +83,6 @@ static inline void StripNameSpaces(unsigned short *buf) {
     }
 }
 
-static inline int TA_rev() { return g_reverseRoundFlag; }
-static inline int TA_lng() { return g_longRoundFlag; }
-static inline int TA_cup() { return g_cupId; }
-static inline int TA_cc() { return g_ccClass; }
-static inline int TA_kart() { return g_kartVariant; }
-static inline int TA_chara() { return g_characterId; }
 
 /* The run just finished goes on the card. */
 static inline void StoreTaRun(PlayerData &card, const TaRun &run) {
@@ -481,14 +476,12 @@ void clCSSceneAccoladeTA::Update() {
     case STATE_COIN_IN:
         if (coin == 0) {
             TaPassword_Clear();
-            /* inline getters: these six are coloured before the loop temps
-             * (regalloc_patterns 89) */
-            int rev = TA_rev();
-            int lng = TA_lng();
-            int cup = TA_cup();
-            int cc = TA_cc();
-            int kart = TA_kart();
-            int chara = TA_chara();
+            int rev = GetReverseRound();
+            int lng = GetLongRound();
+            int cup = GetCupId();
+            int cc = GetCcClass();
+            int kart = GetKartVariant();
+            int chara = GetChara();
             TaPassword_Build(g_playerData.name, chara, kart, cc, cup, lng, rev,
                              GetCoinMilage(&g_playerData) + GetEarnedCoins(), g_playerData.title,
                              g_playerData.titleParam, g_playerData.titleName, 1, g_totalRaceTime);

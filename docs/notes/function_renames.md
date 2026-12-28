@@ -4900,3 +4900,5 @@ card_save_trigger(0)); their member functions follow (`__ct__7CardBuyFUc` is
 on), the headers are include/game/flowcard/card_renew.hpp and new_card_buy.hpp,
 and clFlowCard's `buy`/`coin`/`STATE_BUY`/`STATE_COIN` are
 `renew`/`newCard`/`STATE_RENEW`/`STATE_NEW_CARD`.
+
+- 2026-12-28: `include/game/PlayerCharacter.h` is now `include/game/RaceSelection.h` (getters for the chosen character, kart, class, cup, long and reverse round).

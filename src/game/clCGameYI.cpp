@@ -331,7 +331,7 @@ struct InputManager;
 
 /* Construction views: the kart and the scene are built in place by their
  * init functions, without a vtable store of their own. */
-#include "game/PlayerCharacter.h"
+#include "game/RaceSelection.h"
 
 /* Coin counter sprites: [4] tens digit, [5] ones digit. */
 struct CoinIcons {

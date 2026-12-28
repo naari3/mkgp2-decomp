@@ -15,9 +15,8 @@
 #include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
 #include "game/HudManager.h"
+#include "game/RaceSelection.h"
 
-static inline int CcClass_Get() { return g_ccClass; }
-static inline int KartVariant_Get() { return g_kartVariant; }
 static inline void Render_SetReady(void *p) { ((KartDriver *)p)->effectsEnabled = 1; }
 
 static inline int RegisterGhost(float *matrix, void *render) {
@@ -249,7 +248,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_taKartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     g_kartStartSlot = g_taKartSlot;
     GetStartPosition(g_taKartSlot, &startX, 0, &startY);
-    g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_taKartSlot), startX, startY, GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 0, 0);
+    g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_taKartSlot), startX, startY, GetCourseStartYaw(), GetCcClass(), GetKartVariant(), 1, -1, 0, 0);
     Render_SetReady(g_carObjects[0]->GetDriver());
     g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
     if (CameraAvailable_Get() && !g_playerData.camera) g_carObjects[0]->GetDriver()->SetRankIcon(0);

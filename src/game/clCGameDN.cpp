@@ -85,10 +85,7 @@ struct clCamera;
 #include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 #include "game/types/clCarObject.h"
-/* Read through inlines in the clCarObject call: written in place, the globals
- * are loaded at another point and the code changes. */
-static inline int GetCC() { return g_ccClass; }
-#include "game/PlayerCharacter.h"
+#include "game/RaceSelection.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
@@ -307,7 +304,7 @@ clCGameDN::clCGameDN() {
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car =
-        new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCC(), 0, 1, 7, 0, 0);
+        new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 1, 7, 0, 0);
     car->SetPosition(&pos);
     {
         KartDriver *r = car->GetDriver();

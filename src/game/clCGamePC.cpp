@@ -61,7 +61,7 @@
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clItemBoxManager.h"
 #include "game/PreloadEffectResources.h"
-#include "game/PlayerCharacter.h"
+#include "game/RaceSelection.h"
 #include "game/types/KartDriver.h"
 #include "game/RaceGameSetup.h"
 extern "C" {

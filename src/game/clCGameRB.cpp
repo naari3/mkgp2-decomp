@@ -72,7 +72,7 @@
 #include "sysdolphin/baselib/lobj.h"
 #include "sound/SoundChannels.h"
 #include "game/types/CourseEnvironment.h"
-#include "game/PlayerCharacter.h"
+#include "game/RaceSelection.h"
 #include "game/RaceGameSetup.h"
 extern "C" {
 /* Definitions follow the target's function (and extab) order. */
