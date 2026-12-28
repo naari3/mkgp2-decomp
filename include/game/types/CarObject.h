@@ -13,7 +13,7 @@ struct KartMovement;
 struct TornadoEffect;
 struct KartAudioChannel;
 struct InputCmd;
-struct PlayCamera;
+struct clPlayCamera;
 struct KartEffectFadeTransit;
 struct EffectSteering;
 struct SpeedInitOwner;
@@ -37,7 +37,7 @@ struct CarObject {
     /* 0x02C */ struct KartDriver *driver;  /* GetDriver__11clCarObjectFv */
     /* 0x030 */ struct InputCmd *input;
     /* 0x034 */ struct TornadoEffect *tornado;  /* wheel, tire and tornado visuals */
-    /* 0x038 */ struct PlayCamera *camera;  /* the ShadowBillboard_* functions take it */
+    /* 0x038 */ struct clPlayCamera *camera;
     /* 0x03C */ struct KartEffectFadeTransit *fade;
     /* 0x040 */ struct ItemStateBlock *stateBlock;
     /* 0x044 */ struct EffectSteering *steering;

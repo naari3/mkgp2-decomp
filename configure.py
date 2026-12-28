@@ -676,7 +676,7 @@ config.libs = [
             Object(Matching, "game/clFlowItem.cpp", extab_padding=b"\xc7\x02" * 7, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/LapBanner.c", extab_padding=b"", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/clMenu.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
-            Object(Matching, "game/ShadowBillboard.c", extab_padding=b"", extra_cflags=["-sym on", "-rostr", "-use_lmw_stmw on"]),
+            Object(Matching, "game/playcamera.cpp", extab_padding=b"", extra_cflags=["-lang=c++", "-Cpp_exceptions on", "-sym on", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/JyugemuFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/JyugemuReverseFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/CreditMgr.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-use_lmw_stmw on", "-sym on"]),

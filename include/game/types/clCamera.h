@@ -7,7 +7,7 @@ struct HSD_CObj;
 #include "game/types/Scene3DDesc.h"
 
 
-/* clCamera::mode (SetMode): CObj_LinePath_Step keeps the camera behind the
+/* clCamera::mode (SetMode): LinePath_Step keeps the camera behind the
  * kart, or circles it once the race is over. */
 enum clCameraMode {
     CAMERA_FOLLOW = 0,
@@ -20,8 +20,8 @@ struct clCamera {
     virtual void Render();
     void DebugFlush();
     clCamera(const char *name);
-    /* Scene3D.c; linked under their C names (CObj_*, Scene3D_SetPerspective,
-     * Scene3D_GetPerspective). The names are guesses from those. */
+    /* Scene3D.c. The names are guesses; the four getters are linked under C
+     * names (CObj_*), which C units call. */
     float (*GetViewMatrix_Cached())[4];
     float (*GetProjMatrix_Cached())[4];
     int GetEyePosition(void *output);
@@ -37,7 +37,7 @@ struct clCamera {
     void ProjectPoint(float *outX, float *outY, float *outZ, float *outDepth, float x, float y, float z);
     int SetFarClip(float farPlane);
     struct HSD_CObj *cobj; /* 0x04 */
-    unsigned char recording; /* 0x08: CObj_LinePath_Step records the kart's path into points */
+    unsigned char recording; /* 0x08: LinePath_Step records the kart's path into points */
     unsigned char flag9; /* 0x09 */
     unsigned char mode; /* 0x0A: clCameraMode */
     float angle; /* 0x0C: degrees around the kart in CAMERA_ORBIT */

@@ -964,8 +964,8 @@ int clGameBattle::Update()
         }
     }
 
-    shadowMode = 0;
-    (GetPlayerCarObject())->UpdateCamera(scene, shadowMode);
+    secondCamera = 0;
+    (GetPlayerCarObject())->UpdateCamera(scene, secondCamera);
     if (!g_vsFirstFrameDone) {
         g_vsFirstFrameDone = 1;
     }

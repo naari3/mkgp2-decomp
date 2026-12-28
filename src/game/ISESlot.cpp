@@ -9,11 +9,10 @@
 #include "game/types/KartDriver.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/types/clCarObject.h"
-#include "game/types/ShadowBillboard.h"
 
 extern "C" {
 #include "game/ItemObjectManager.h"
-#include "game/ShadowBillboard.h"
+#include "game/types/clPlayCamera.h"
 }
 
 /* ASSUMED: the file's constants (.sdata2 0x806D26C8..0x806D26DC) are 0.0,
@@ -284,7 +283,7 @@ extern "C" void CarObject_ToggleCoinJump(clCarObject *self) {
         } else {
             self->coinJumpEnabled = 1;
         }
-        FinalLapCoinJump_SetEnable((ShadowBillboard *)self->camera.p, self->coinJumpEnabled);
+        self->camera.p->SetCoinJumpEnabled(self->coinJumpEnabled);
     }
 }
 

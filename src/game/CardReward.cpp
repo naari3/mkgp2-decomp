@@ -85,7 +85,7 @@ static inline int CountOwners(PlayerData **snaps, int item) {
     return count;
 }
 
-int CardSnapshot_ResolveCommonItems(void **cards) {
+int CardSnapshot_ResolveCommonItems(CardRow **cards) {
     if (!CardOK()) {
         return 0;
     }
@@ -267,9 +267,9 @@ RewardItemList g_rewardItemLists[2] = {
 }
 
 void CardReward_RollRandomItem(void) {
-    unsigned char buf[CARD_TRACK_BYTES];
-    void *cards[4] = {0, 0, 0, 0};
-    cards[0] = buf;
+    CardRow buf;
+    CardRow *cards[4] = {0, 0, 0, 0};
+    cards[0] = &buf;
     card_pack(&g_playerData, buf, 1);
     g_cardRewardCommonItems = CardSnapshot_ResolveCommonItems(cards);
     int result = -1;

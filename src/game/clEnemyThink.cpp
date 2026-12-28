@@ -69,8 +69,6 @@ static inline unsigned char HasFlag(unsigned long long flags, unsigned long long
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
 struct ItemVariants { int items[3]; };
-/* MathInline_sqrtf in place, written out: `value = MathInline_sqrtf(value)`
- * does not match. */
 extern "C" const int kEnemyItemVariants[3];
 
 #include "game/clEnemyRunInterface.h"

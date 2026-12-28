@@ -8,19 +8,7 @@
  * that has a local or a member of this type emits a copy and names it in
  * its exception tables. Copies from a Vec or another Vec3c copy the base
  * as a block (three words), the three-float constructor stores floats.
- * C++ only.
- * VEC3C_PLAIN: a unit that has taken Vec.h in a C region
- * (ShadowBillboard.c) has Vec as a C struct, which cannot be a base class;
- * it uses the plain form. */
-#ifdef VEC3C_PLAIN
-struct Vec3c {
-    float x, y, z;
-    Vec3c() {}
-    Vec3c(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    ~Vec3c() {}
-    void Set(float px, float py, float pz) { x = px; y = py; z = pz; }
-};
-#else
+ * C++ only. */
 struct Vec3c : Vec {
     Vec3c() {}
     Vec3c(float px, float py, float pz) { x = px; y = py; z = pz; }
@@ -49,7 +37,6 @@ inline float Car_Vec3CrossInPlace(Vec *a, const Vec *b) {
 }
 
 inline float Car_Vec3Length(const Vec *v) {
-    volatile float y;
     float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     return len;
 }
@@ -68,6 +55,5 @@ inline float Car_Vec3Normalize(Vec *v) {
     return len;
 }
 }
-#endif
 
 #endif /* GAME_TYPES_VEC3C_H */

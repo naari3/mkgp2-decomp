@@ -27,7 +27,7 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *source, int idx)
     clPlayCamera *bb2;
     ItemEffect_BossGrab(self->guard.get(), &self->owner->movement->orientation, source, sBossGrabItems[idx].duration);
     bb2 = self->owner->camera.get();
-    PlayCamera_SetHoldMode(bb2, CAMHOLD_FIXED);
+    bb2->SetHoldMode(CAMHOLD_FIXED);
     {
         Vec3c vg;
         {
@@ -40,7 +40,7 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *source, int idx)
             vg.y = gy;
             vg.z = gz;
         }
-        PlayCamera_SetFixedPosition(bb2, &vg);
+        bb2->SetFixedPosition(&vg);
     }
     self->owner->ShakeWheel();
     {
@@ -117,7 +117,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *source) { /* 0x8
             m->movementOffset.z = 0.0f;
         }
         bb = this->owner->camera.get();
-        PlayCamera_SetHoldMode(bb, CAMHOLD_FIXED_XZ);
+        bb->SetHoldMode(CAMHOLD_FIXED_XZ);
         Vec3c vt;
         {
             KartMovement *m2 = this->owner->movement.get();
@@ -129,7 +129,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *source) { /* 0x8
             vt.y = fy;
             vt.z = fz;
         }
-        PlayCamera_SetFixedPosition(bb, &vt);
+        bb->SetFixedPosition(&vt);
         this->activeId = sTornadoItems[idx].activeId;
         this->activeFlag = sTornadoItems[idx].activeFlag;
         return 0;
@@ -207,7 +207,7 @@ inline void ItemStateBlock::Explosion(int idx, const void *source) { /* 0x800516
         m->movementOffset.z = 0.0f;
     }
     bb = this->owner->camera.get();
-    PlayCamera_SetHoldMode(bb, CAMHOLD_RISE);
+    bb->SetHoldMode(CAMHOLD_RISE);
     Vec3c p; /* sp+0xc */
     {
         KartMovement *m2 = this->owner->movement.get();
@@ -219,7 +219,7 @@ inline void ItemStateBlock::Explosion(int idx, const void *source) { /* 0x800516
         p.y = fy;
         p.z = fz;
     }
-    PlayCamera_SetFixedPosition(bb, &p);
+    bb->SetFixedPosition(&p);
     *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sExplosionItems[idx].activeId;
 }
 

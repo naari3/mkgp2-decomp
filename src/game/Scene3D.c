@@ -6,9 +6,9 @@
  * generated in the reverse of this order, the class's type-info name is
  * written ahead of them (0x802E96C4, right behind the zero vector), and the
  * string literals follow in the order the functions are generated. The
- * class itself is C++ (vtable at 0). The members after Render were C
- * functions on struct clCamera until 12-24; they keep those names as
- * symbols (CObj_*, Scene3D_SetPerspective, Scene3D_GetPerspective; json). */
+ * class itself is C++ (vtable at 0). GetEyePosition, GetInterest and the two
+ * matrix getters keep C names as symbols (CObj_*; json), because C units
+ * call them. */
 #pragma cplusplus on
 #include "game/types/MtxTypes.h"
 #include "game/types/clCamera.h"

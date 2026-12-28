@@ -14,6 +14,7 @@
  * the row table and the vtable off one pooled .data base.
  * Each former file keeps its own declarations in a namespace. */
 #include "game/types/pcb_link.h"
+#include "game/types/PcbLinkSlot.h"
 #include "game/clFlowCourse.h"
 #include "game/singleton.h"
 #include "game/CreditHud.h"
@@ -83,7 +84,6 @@ short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 /* SpriteHandle.h takes a ResCtrl *; the course icons are passed as they are
  * (CourseIcon *), so this file keeps a void * view and cannot include
  * SpriteHandle.h (PreloadResource below comes from it too). */
-#include "game/clFlowCourse_Update_private.h"
 namespace course_update {
 
 /* clFlowCourse::Update, 801CF360..801D0C30 (6352 bytes). */
@@ -169,9 +169,7 @@ short GetCourseShortIdByCupAndMirror(int cup, int round);
 int SetCourseParams(int cup, int longRound, int variant, int reverse);
 void SetSyncTarget(int);
 bool IsSyncReached(void);
-unsigned char *SyncSlot_GetRecv();
 int GetDisplayBufferIndex(void);
-CourseRecvSlot *PcbSlot_GetByIndex(int);
 }
 
 static inline InputState *CourseInput() {
@@ -249,10 +247,7 @@ static inline void SetupExitSprites(clFlowCourse *self) {
 #include "game/types/CourseData.h"
 extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag; extern enum CcClass g_ccClass;
-/* PCBCheck.h cannot be included: its PcbLinkSlot * PcbSlot_GetByIndex clashes
- * with this file's CourseRecvSlot * view. Reading PcbLinkSlot's bitfields
- * instead changes clFlowCourse::Update (tried). */
-unsigned char PCBComm_PackAndTriggerCardSnapshot();
+#include "game/PCBCheck.h"
 #include "game/Debug.h"
 /* from SpriteHandle.h, which this file cannot include (see the note at the top) */
 unsigned char PreloadResource(int id);
@@ -413,8 +408,9 @@ clFlowCourse::~clFlowCourse() {
 }
 
 namespace course_update {
-static inline CourseLayout *PeerCourse(const CourseRecvSlot *slot, int *out) {
-    int selected = slot->Selection();
+static inline bool HasRole(const PcbLinkSlot *slot, int role) { return slot->hdr.bytes.head.role == role; }
+static inline CourseLayout *PeerCourse(const PcbLinkSlot *slot, int *out) {
+    int selected = slot->info.round.round;
     *out = selected;
     return &g_courseRowLayouts[selected];
 }
@@ -439,7 +435,6 @@ int clFlowCourse::Update() {
     using course_update::g_courseRowLayouts;
     using course_update::SetCourseParams;
     using course_update::IsSyncReached;
-    using course_update::SyncSlot_GetRecv;
     using course_update::CourseInput;
     using course_update::SetSpritePosition;
     using course_update::SetWhiteAlpha;
@@ -565,8 +560,8 @@ int clFlowCourse::Update() {
             }
         }
         if (this->nextFlow != -1) {
-            this->selected = PCB_CHOICE_TRACK(*(unsigned short *)SyncSlot_GetRecv());
-            this->reverse = (SyncSlot_GetRecv()[1] >> 3) & 1;
+            this->selected = PCB_CHOICE_TRACK(SyncSlot_GetRecv()->choice.value);
+            this->reverse = SyncSlot_GetRecv()->choice.bytes.option;
             CoursePulse *pulse = this->pulse;
             if (pulse) {
                 if (this->reverse == 0) DeactivatePulse(pulse); else ActivatePulse(pulse);
@@ -726,7 +721,6 @@ void TickDecision(clFlowCourse *self) {
     using course_update::g_courseRowLayouts;
     using course_update::SetCourseParams;
     using course_update::IsSyncReached;
-    using course_update::SyncSlot_GetRecv;
     using course_update::CourseInput;
     using course_update::SetSpritePosition;
     using course_update::SetWhiteAlpha;
@@ -1026,7 +1020,7 @@ void UpdateRemoteIcons(clFlowCourse *self, float &pageX) {
     for (int i = 0; i < 4; ++i) {
         if (i != GetDisplayBufferIndex()) {
             int role = g_localPcbRole;
-            if (PcbSlot_GetByIndex(i)->HasRole(role)) {
+            if (HasRole(PcbSlot_GetByIndex(i), role)) {
                 int selected;
                 CourseLayout *layout = PeerCourse(PcbSlot_GetByIndex(i), &selected);
                 pageX = layout->x;

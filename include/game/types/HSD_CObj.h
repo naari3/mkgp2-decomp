@@ -3,7 +3,7 @@
 
 /* The head of a sysdolphin camera object (cobj.h), up to the members the
  * game reaches directly. Replacing view_mtx goes with setting 0x80000002
- * in flags (Scene3D's CObj_SetViewMatrix). */
+ * in flags (clCamera::SetViewMatrix). */
 typedef struct HSD_CObj HSD_CObj;
 struct HSD_CObj {
     /* 0x00 */ void *class_info;

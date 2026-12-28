@@ -412,7 +412,7 @@ game/clMiyoshiCardCreate.cpp:
 	.sbss       start:0x806D10D8 end:0x806D10E0
 	.sdata2     start:0x806D2A28 end:0x806D2B68
 
-game/ShadowBillboard.c:
+game/playcamera.cpp:
 	extab       start:0x80007E74 end:0x80007F24
 	extabindex  start:0x80020DEC end:0x80020E7C
 	.text       start:0x8006178C end:0x80064D28

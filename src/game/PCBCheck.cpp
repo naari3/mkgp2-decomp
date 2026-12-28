@@ -77,7 +77,7 @@ struct PcbBlockMessage {
     unsigned char data[0x200];
 };
 /* Message 6: a packed player card. */
-typedef unsigned char CardRow[0x45];
+#include "game/CardReward.h"
 
 /* TCPConn is a plain C struct; the connections are allocated with a
  * C++ constructor (PcbConn_MarkDisabled, 0x80087880). */
@@ -102,7 +102,6 @@ struct CardPointers { CardRow *row[4]; };
 
 extern "C" {
 int rand(void); /* MSL's; its headers are not on the game's include path */
-int CardSnapshot_ResolveCommonItems(CardRow **rows);
 
 /* .sbss 0x806D1188..0x806D11D0 */
 unsigned int g_pcbLastUpdateTick;      /* OSGetTick of the last PCBComm_Process update */

@@ -28,7 +28,6 @@ unsigned char PlayerData_LoadFromCard(struct PlayerData *self, const void *raw, 
 extern int g_cardRewardItem;
 
 #include "game/CardReward.h"
-int CardSnapshot_ResolveCommonItems(void **cards);
 extern int g_cardRewardPicked;
 extern int g_cardRewardCharaItems[65];
 extern enum CcClass g_ccClass;
