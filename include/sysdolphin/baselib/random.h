@@ -8,6 +8,7 @@ extern "C" {
 #endif
 extern int *HSD_RandSeedPtr;
 float HSD_Randf(void);
+int HSD_Randi(int range);
 #ifdef __cplusplus
 }
 #endif
