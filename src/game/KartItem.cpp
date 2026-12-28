@@ -2290,12 +2290,6 @@ int KartDriver::TickHammerAttack() {
     return 1;
 }
 
-/* KartDriver::TickBeroAttack @ 0x8003E694: the tongue attack (ITEM_BERO, in
- * KARTANIM_BIYOYONPUNCH): runs the repeating stage timer, clearing the
- * item when its uses run out. */
-
-
-
 /* The rest of a stage: at frame `hit` one use is spent (the last one ends the
  * item), at `rearm` the next stage starts. */
 inline void KartDriver::TickStage(float hit, float rearm) {
@@ -2347,6 +2341,9 @@ int KartDriver::TickBiyoyonPunch() {
     return 1;
 }
 
+/* KartDriver::TickBeroAttack @ 0x8003E694: the tongue attack (ITEM_BERO, in
+ * KARTANIM_BIYOYONPUNCH): runs the repeating stage timer, clearing the
+ * item when its uses run out. */
 int KartDriver::TickBeroAttack() {
     if (this->stageTimer <= 0.0f) {
         float scale = 0.0f;

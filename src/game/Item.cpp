@@ -186,9 +186,6 @@ static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
 }
 
 /* ---- ItemCollision_Check ---- */
-/* ItemCollision_Check (0x800DD1EC): resolve the item's hit-registry slot to
- * the kart it touched and classify the contact from the kart's status flags.
- * Returns an ItemCollisionResult (never ITEMCOLL_HELD). */
 static inline int ItemCollision_IsContactActive(ItemObject *self)
 {
     ItemWorkCommon *w;
@@ -276,6 +273,9 @@ static inline int ItemCollision_IsRacer(KartDriver *kart)
     return 0;
 }
 
+/* ItemCollision_Check (0x800DD1EC): resolve the item's hit-registry slot to
+ * the kart it touched and classify the contact from the kart's status flags.
+ * Returns an ItemCollisionResult (never ITEMCOLL_HELD). */
 extern "C" int ItemCollision_Check(ItemObject *self)
 {
     ItemWorkCommon *w;

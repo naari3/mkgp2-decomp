@@ -181,7 +181,6 @@ int Tachometer_Destroy() {
     return 1;
 }
 
-/* Tachometer_RenderDigits @ 0x800AB324 (0x398 bytes). */
 static inline int Tach_GlyphRes(int glyph) {
     if (glyph < 0 || glyph >= 38) {
         return 0;
@@ -189,6 +188,7 @@ static inline int Tach_GlyphRes(int glyph) {
     return g_tachGlyphRes[glyph][g_tachUnit];
 }
 
+/* Tachometer_RenderDigits @ 0x800AB324 (0x398 bytes). */
 int Tachometer_RenderDigits() {
     int speed;
     int i;
