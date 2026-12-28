@@ -62,7 +62,7 @@ public:
     FxMatrix start; /* the grab pose; Work lifts its translation */
     FxMatrix mtx;
     int timer;
-    const void *item; /* the item that grabbed the kart */
+    const struct ItemObject *item; /* the item that grabbed the kart */
 };
 
 /* Damp (slip). */
@@ -242,7 +242,7 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
 
 /* Boss grab item effect: copies the pose into the grab state. */
 
-int C7ItemOwners::BossGrab(const Matrix44 *pose, const void *item, int duration) {
+int C7ItemOwners::BossGrab(const Matrix44 *pose, const ItemObject *item, int duration) {
     if (this->active != 0) {
         return 0;
     }

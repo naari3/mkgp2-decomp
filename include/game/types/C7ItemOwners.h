@@ -40,7 +40,7 @@ struct C7ItemOwners {
         return false;
     }
 
-    int BossGrab(const struct Matrix44 *pose, const void *item, int duration);
+    int BossGrab(const struct Matrix44 *pose, const struct ItemObject *item, int duration);
     int TryArm(Vec3c *position, Vec3c *velocity, struct Matrix44 *pose);
     int TornadoLift(const struct Matrix44 *pose);
     int TryArmDamp(const Vec3c *velocity, int timer, float value, float step);
