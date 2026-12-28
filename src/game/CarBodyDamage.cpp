@@ -19,15 +19,14 @@
  * ExplosionTumble_Init and ItemEffectImpact_TryArmInit as free functions)
  * take the action objects directly.
  *
- * -sym on: the four weak DamageOwner destructors are the .text of
- * game/DamageOwner.h, so they land behind the Tick functions. */
+ * -sym on: the four weak auto_ptr destructors are the .text of
+ * <memory>, so they land behind the Tick functions. */
 #include "game/Clamp.h"
 #include "game/types/clPlaneHitManager.h"
 #include "game/types/Matrix44.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
-#include "game/DamageOwner.h"
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
 #include "game/types/Vec3c.h"
@@ -222,7 +221,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
 extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Vec3c*position, const Vec3c*velocity, const FxMatrix*pose);
 extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, const Vec3c*velocity, const FxMatrix*pose, int timer);
 
-/* 0x80055F10..0x80056150: the weak DamageOwner<T> destructors of the damage,
+/* 0x80055F10..0x80056150: the weak std::auto_ptr destructors of the damage,
  * slip, fly and tornado owners come here, behind the Tick functions: the
  * compiler generates them after the CarDamageActions constructor (where their
  * extab entries are), and -sym on puts their text in the header's .text
@@ -459,8 +458,8 @@ int CarDamageActions::TryArmImpact(Vec3c *velocity, Matrix44 *pose, int timer) {
     if (this->active != 0) {
         return 0;
     }
-    this->active = this->impact.p;
-    ItemEffectImpact_TryArmInit(this->impact.p, velocity, pose, timer);
+    this->active = this->impact.get();
+    ItemEffectImpact_TryArmInit(this->impact.get(), velocity, pose, timer);
     return 1;
 }
 
@@ -476,8 +475,8 @@ int CarDamageActions::TryArmSlip(const Vec3c *velocity, int timer, float value, 
     if (this->active != 0) {
         return 0;
     }
-    this->active = this->slip.p;
-    nsCarBodyDamage::clSlipDamage *slip = this->slip.p;
+    this->active = this->slip.get();
+    nsCarBodyDamage::clSlipDamage *slip = this->slip.get();
     slip->Init();
     slip->vel = *velocity;
     slip->vel.Scale(60.0f);
@@ -510,8 +509,8 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     if (this->active != 0) {
         return 0;
     }
-    this->active = this->tornado.p;
-    st = this->tornado.p;
+    this->active = this->tornado.get();
+    st = this->tornado.get();
     st->Init();
     st->count = 0;
     st->axis.Set(0.0f, 10.0f, 0.0f);
@@ -576,8 +575,8 @@ int CarDamageActions::TryArmFly(Vec3c *position, Vec3c *velocity, Matrix44 *pose
     if (this->active != 0) {
         return 0;
     }
-    this->active = this->fly.p;
-    ExplosionTumble_Init(this->fly.p, position, velocity, pose);
+    this->active = this->fly.get();
+    ExplosionTumble_Init(this->fly.get(), position, velocity, pose);
     return 1;
 }
 
@@ -598,8 +597,8 @@ int CarDamageActions::BossGrab(const Matrix44 *pose, const ItemObject *item, int
     if (this->active != 0) {
         return 0;
     }
-    this->active = this->tractorBeam.p;
-    nsCarBodyDamage::clTractorBeamDamage *spin = this->tractorBeam.p;
+    this->active = this->tractorBeam.get();
+    nsCarBodyDamage::clTractorBeamDamage *spin = this->tractorBeam.get();
     spin->Init();
     spin->count = 0;
     spin->t = 0.0f;
