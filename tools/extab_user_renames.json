@@ -15,9 +15,6 @@
   "src/Runtime.PPCEABI.H/MWRTTI.cpp": {
     "@stringBase0": "lbl_803F1C78"
   },
-  "src/game/clCSSceneAttract.cpp": {
-    "G2DNodeDesc_ctor": "__ct__9G2DSpriteFv"
-  },
   "src/Runtime.PPCEABI.H/MWRTTI_bad_cast.cpp": {
     "@11": "extern:lbl_803F1CAC",
     "@13": "extern:lbl_803F1C9C"
