@@ -28,6 +28,8 @@ extern "C" {
 #include <dolphin/gx/GXEnum.h>
 }
 
+static inline int PromptRes() { return IsCardPlayAvailable() == 1 ? RES_POP_FINISH : RES_POP_SUCCESS_E; }
+
 /* Card logo bouncing in (vtable __vt__11clCpopFail1). */
 struct clCpopFail1 : clCTaskInterface {
     int layer;
@@ -152,7 +154,7 @@ void clCpopSuccess::Intro() {
     int a0 = alpha[0].Value();
     int a1 = alpha[1].Value();
     ResCtrl rc;
-    rc.resId = IsCardPlayAvailable() == 1 ? RES_POP_FINISH : RES_POP_SUCCESS_E;
+    rc.resId = PromptRes();
     rc.SetScaleXY(sx, sy);
     rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
     rc.SetColor(a0 | 0xFFFFFF00);
@@ -163,7 +165,7 @@ void clCpopSuccess::Intro() {
     float gs = scale[2].Value();
     unsigned char g = alpha[2].Value();
     rc.Clear();
-    rc.resId = IsCardPlayAvailable() == 1 ? RES_POP_FINISH : RES_POP_SUCCESS_E;
+    rc.resId = PromptRes();
     rc.SetScaleXY(gs, gs);
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
@@ -224,7 +226,7 @@ void clCpopSuccess::Hold() {
     int a0 = alpha[0].Value();
     int a1 = alpha[1].Value();
     ResCtrl rc;
-    rc.resId = IsCardPlayAvailable() == 1 ? RES_POP_FINISH : RES_POP_SUCCESS_E;
+    rc.resId = PromptRes();
     rc.SetScaleXY(sx, sy);
     rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
     rc.SetColor(a0 | 0xFFFFFF00);
@@ -237,7 +239,7 @@ void clCpopSuccess::Hold() {
     float off = scale[4].Value();
     unsigned char g = alpha[2].Value();
     rc.Clear();
-    rc.resId = IsCardPlayAvailable() == 1 ? RES_POP_FINISH : RES_POP_SUCCESS_E;
+    rc.resId = PromptRes();
     rc.SetScaleXY(gx, gy);
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
