@@ -833,7 +833,7 @@ config.libs = [
             MslObject(Matching, "game/ItemSelectChildSprite.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/clLineManager.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/ef_speed.cpp", extra_cflags=["-inline deferred", *cflags_msl_cpp], extab_padding=b""),
-            MslObject(Matching, "game/cLNormal3DWrap.cpp", extab_padding=b"", extra_cflags=["-inline deferred,noauto", *cflags_msl_cpp]),
+            MslObject(Matching, "game/cLNormal3DWrap.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             # Phase 3a-small: 11-fn dtk reversed-extab group bundle (no extab
             # entries, just .text). All 11 fns initially asm_fn; promote to
             # matched 1 fn at a time via sub-agent dispatch.

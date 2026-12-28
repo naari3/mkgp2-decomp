@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLNORMAL3DWRAP_SLOT_H
 
 #include "game/types/MtxTypes.h"
+#include "game/types/clRefNode.h"
 #include "game/types/Vec.h"
 
 struct clNormal3D;
@@ -13,23 +14,10 @@ extern int g_normal3DWrapActiveCount; /* active slot count */
 extern int g_normal3DWrapPeakCount; /* peak active slot count */
 }
 
-/* cLNormal3DWrap.cpp: a shared, reference counted model and the slots that
- * draw it, each with its own place, colour and animation frame. */
-class ModelHandle {
-public:
-    ModelHandle(const char *archive, clNormal3D *instance);
-    ~ModelHandle() {}
+typedef clRefNode<const char *, clNormal3D *> ModelHandle;
 
-    const char *m_archive;
-    clNormal3D *m_instance;
-    int m_refcount;
-    void SetInstance(clNormal3D *instance);
-    int DecRefcountToZero();
-    void IncRefcount();
-    clNormal3D * GetInstance();
-    const char * GetArchive();
-};
-
+/* cLNormal3DWrap.cpp: a shared, reference counted model (ModelHandle) and the
+ * slots that draw it, each with its own place, colour and animation frame. */
 
 class cLNormal3DWrap_Slot {
 public:
