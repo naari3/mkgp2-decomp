@@ -306,12 +306,10 @@ HSD_JObj *clNormal3D::ResolveJointByName(const char *name)
     return result;
 }
 
-static inline void *First(void **list) { if (list == 0) return 0; return list[0]; }
-
 inline void clNormal3D::Attach(AnimRow *row) {
-    void *joint = First(row->joint);
-    void *material = First(row->material);
-    void *shape = First(row->shape);
+    void *joint = FirstAnimation(row->joint);
+    void *material = FirstAnimation(row->material);
+    void *shape = FirstAnimation(row->shape);
     HSD_JObjAddAnimAll(root, (struct HSD_AnimJoint *)joint, (struct HSD_MatAnimJoint *)material,
                        (struct HSD_ShapeAnimJoint *)shape);
 }
@@ -372,7 +370,7 @@ int clNormal3D::SetAnimLoop(float frame,
     unsigned char updated = 0;
     if (source == 0) {
         if (frame >= 0.0f) this->frame = frame;
-        if (First(this->row->joint) || First(this->row->material) || First(this->row->shape)) {
+        if (FirstAnimation(this->row->joint) || FirstAnimation(this->row->material) || FirstAnimation(this->row->shape)) {
             {
                 ScopedTimer timer(METRIC_YAMANA);
                 Attach(this->row);
@@ -386,7 +384,7 @@ int clNormal3D::SetAnimLoop(float frame,
         }
     } else {
         if (frame >= 0.0f) source->frame = frame;
-        if (First(source->row->joint) || First(source->row->material) || First(source->row->shape)) {
+        if (FirstAnimation(source->row->joint) || FirstAnimation(source->row->material) || FirstAnimation(source->row->shape)) {
             {
                 ScopedTimer timer(METRIC_YAMANA);
                 Attach(source->row);
@@ -506,7 +504,7 @@ int clNormal3D::Exec()
         if (0.0f < this->endFrame && this->endFrame < this->frame) this->frame=this->loopFrame;
     }
     AnimRow *row=this->row;
-    if (!First(row->joint) && !First(row->material) && !First(row->shape)) return 1;
+    if (!FirstAnimation(row->joint) && !FirstAnimation(row->material) && !FirstAnimation(row->shape)) return 1;
     if (!this->quatRotations) {
         { ScopedTimer timer(METRIC_MIYAZAKI); RequestJoints(this, this->frame); }
         { ScopedTimer timer(METRIC_MIYOSHI); AnimateJoints(this); }
