@@ -30,7 +30,7 @@ struct Vec3c : Vec {
     float Length() const { return sqrtf(Dot(*this)); }
     float Normalize()
     {
-        float len = sqrtf(x * x + y * y + z * z);
+        float len = sqrtf(Dot(*this));
         if (len <= 0.0f) {
             x = y = z = 0.0f;
             return 0.0f;

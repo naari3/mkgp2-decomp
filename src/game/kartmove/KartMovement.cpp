@@ -875,7 +875,7 @@ void KartMovement::UpdateGroundContact() {
         this->fallVelocity.y += 1.0f;
         if (this->fallVelocity.y > 0.0f) this->fallVelocity.y = 0.0f;
     }
-    float len = sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
+    float len = this->groundNormal.Length();
     if (len > 0.0f) {
         this->groundNormal.Normalize();
     } else {
