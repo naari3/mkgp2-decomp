@@ -210,11 +210,6 @@ void clItemBox::Draw() {
     DrawModel();
 }
 
-/* clItemBox::TransitionToDebris (0x8005EA94): the item box was hit.  Switch to
- * the debris step (state 2) and burst all 15 debris pieces out of the box:
- * each flies in a random direction (flipped to the hit's side), biased by
- * 1.5x the hit direction, with a random scale and spin. */
-
 inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
     unsigned int i;
     float rx;
@@ -246,6 +241,10 @@ inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
     }
 }
 
+/* clItemBox::TransitionToDebris (0x8005EA94): the item box was hit.  Switch to
+ * the debris step (state 2) and burst all 15 debris pieces out of the box:
+ * each flies in a random direction (flipped to the hit's side), biased by
+ * 1.5x the hit direction, with a random scale and spin. */
 void clItemBox::TransitionToDebris(float hx, float hy, float hz) {
     state = ITEMBOX_DEBRIS;
     step = g_itemBoxStepTable[state];
