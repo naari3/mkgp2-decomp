@@ -169,10 +169,11 @@ extern "C" KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId) {
     return 0;
 }
 
-/* GameMode_DispatchSceneInit (0x800A0950): builds the race game mode.
- * Cups 9..16 go to the mini-game path. Otherwise it refreshes the player
- * record, saves the backup, and creates the BtMode / TaMode / RaceScene
- * child for the current game mode. */
+/* GameMode_DispatchSceneInit (0x800A0950): scene 4 ("GameMain"), which the
+ * flow moves to for a race. A challenge cup (9..16) starts its demo
+ * (ChallengeDemo_Create); otherwise it starts the title tracker's race
+ * counters and creates clGameMain, whose constructor picks clGameBattle,
+ * clGameTimeAttack or clGameSingle for the game mode. */
 extern "C" struct clJobRunner *GameMode_DispatchSceneInit() {
     clRankLog *rec;
 

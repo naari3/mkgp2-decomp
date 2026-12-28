@@ -69,7 +69,8 @@ orig/GNLJ82/sys/      # main.dol lives here locally (gitignored)
 build/                # all build output (gitignored)
 src/  include/        # C/C++ source as it is decompiled
 tools/                # build helpers + matching/sweep tools (tools/README.md)
-docs/                 # matching_rules.md, gave_up.md, regalloc_patterns.md, notes/,
+docs/                 # source_map.md (where the game's code is), matching_rules.md,
+                      # gave_up.md, regalloc_patterns.md, notes/,
                       # reports/ (generated audits), archive/ (old strategies)
 ```
 
