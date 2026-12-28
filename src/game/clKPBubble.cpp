@@ -43,34 +43,61 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     int k;
     HSD_DObj *d;
     DebugPrintf(" CreateMapEffect : clKPBubble\n");
-    splash = 0; sphere = 0; fireBubble = 0; drop = 0;
-    nodes = 0; selected = 0; slots = 0; count = 0;
+    splash = 0;
+    sphere = 0;
+    fireBubble = 0;
+    drop = 0;
+    nodes = 0;
+    selected = 0;
+    slots = 0;
+    count = 0;
     sphere = new clNormal3D("red_sphere.dat", 0);
     fireBubble = new clNormal3D("bubble_fire.dat", 0);
     drop = new clNormal3D("bubble_fire_drop.dat", 0);
-    if (!sphere || !fireBubble || !drop) return;
+    if (!sphere || !fireBubble || !drop) {
+        return;
+    }
     sphere->SetJObjScaleXYZ(3.0f, 3.0f, 3.0f);
     fireBubble->SetJObjScaleXYZ(3.0f, 3.0f, 3.0f);
     HSD_JObjSetFlags(drop->GetRootJObj(), JOBJ_BILLBOARD);
     nodes = HSD_JObjGetDObj(fireBubble->GetRootJObj());
-    for (d = nodes; d; d = d->next) HSD_DObjSetFlags(d,1);
-    for (HSD_JObj *j = (root == 0 ? 0 : root->child); j; j = j->next) ++count;
-    if (count == 0) return;
+    for (d = nodes; d; d = d->next) {
+        HSD_DObjSetFlags(d, 1);
+    }
+    for (HSD_JObj *j = (root == 0 ? 0 : root->child); j; j = j->next) {
+        ++count;
+    }
+    if (count == 0) {
+        return;
+    }
     slots = (BoxSlot *)AllocArray(count * sizeof(BoxSlot));
-    if (!slots) { count = 0; return; }
+    if (!slots) {
+        count = 0;
+        return;
+    }
     i = 0;
     j = (root == 0 ? 0 : root->child);
     for (; j; j = j->next, ++i) {
-        if (i > count) break;
+        if (i > count) {
+            break;
+        }
         p = j->child;
         k = 0;
         for (; p; p = p->next, ++k) {
-            if (k > 3) break;
-            if (!p) __assert("jobj.h",0x3f1,"jobj");
+            if (k > 3) {
+                break;
+            }
+            if (!p) {
+                __assert("jobj.h", 0x3f1, "jobj");
+            }
             slots[i].points[k].x = p->translate.x;
-            if (!p) __assert("jobj.h",0x3fd,"jobj");
+            if (!p) {
+                __assert("jobj.h", 0x3fd, "jobj");
+            }
             slots[i].points[k].y = p->translate.y;
-            if (!p) __assert("jobj.h",0x409,"jobj");
+            if (!p) {
+                __assert("jobj.h", 0x409, "jobj");
+            }
             slots[i].points[k].z = p->translate.z;
         }
         slots[i].pos.x = 0.0f;
@@ -93,10 +120,18 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
 }
 
 clKPBubble::~clKPBubble() {
-    if (sphere) delete sphere;
-    if (fireBubble) delete fireBubble;
-    if (drop) delete drop;
-    if (slots) MemoryManager_Free(slots);
+    if (sphere) {
+        delete sphere;
+    }
+    if (fireBubble) {
+        delete fireBubble;
+    }
+    if (drop) {
+        delete drop;
+    }
+    if (slots) {
+        MemoryManager_Free(slots);
+    }
     DebugPrintf(" DeleteMapEffect : clKPBubble\n");
 }
 

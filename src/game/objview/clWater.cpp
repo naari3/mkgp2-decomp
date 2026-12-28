@@ -225,22 +225,29 @@ clWater::clWater() {
         }
         break;
     }
-    if (params == 0 || count == 0) return;
+    if (params == 0 || count == 0) {
+        return;
+    }
     for (i = 0; i < count; i++) {
         WaterGroup *g = new WaterGroup((WaterModelParams *)&params[i]);
-        if (groups) groups->Append(g);
-        else groups = g;
+        if (groups) {
+            groups->Append(g);
+        } else {
+            groups = g;
+        }
     }
 }
 
 clWater::~clWater() {
-    if (groups != 0) delete groups;
+    if (groups != 0) {
+        delete groups;
+    }
     DebugPrintf(" DeleteMapEffect : clWater\n");
 }
 
 void clWater::Update() {
     struct KartDriver *kart;
-    float (*m)[4];
+    float(*m)[4];
     WaterGroup *g;
     WaterItem *e;
 
@@ -248,10 +255,18 @@ void clWater::Update() {
         if ((kart = g_playerRenderObj) != 0 && IsRaceStarted() == 1) {
             m = kart->GetKartRootMtx();
             inside = 1;
-            if (m[0][3] < sBounds[0]) return;
-            if (m[0][3] > sBounds[1]) return;
-            if (m[2][3] < sBounds[2]) return;
-            if (m[2][3] > sBounds[3]) return;
+            if (m[0][3] < sBounds[0]) {
+                return;
+            }
+            if (m[0][3] > sBounds[1]) {
+                return;
+            }
+            if (m[2][3] < sBounds[2]) {
+                return;
+            }
+            if (m[2][3] > sBounds[3]) {
+                return;
+            }
         }
         inside = 0;
         for (g = groups; g != 0; g = g->next) {

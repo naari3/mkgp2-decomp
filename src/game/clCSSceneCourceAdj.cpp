@@ -67,7 +67,9 @@ struct clCSSceneCourceAdj : clSceneInterface {
     }
 };
 extern "C" struct clSceneInterface *clCSSceneCourceAdj_Create() { return new clCSSceneCourceAdj; }
-void clCSSceneCourceAdj::Destroy() { delete this; }
+void clCSSceneCourceAdj::Destroy() {
+    delete this;
+}
 
 extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
     GXDrawDone();
@@ -83,7 +85,9 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
         g_adjViewerScene = new clCamera(resId);
         g_adjViewerModel = new clNormal3D(resId, 0);
 
-        if (!g_adjViewerScene || !g_adjViewerModel) return;
+        if (!g_adjViewerScene || !g_adjViewerModel) {
+            return;
+        }
         Vec eye;
         eye.x = 0.0f;
         eye.y = scale;
@@ -105,22 +109,44 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
 
 clCSSceneCourceAdj::~clCSSceneCourceAdj() {
     GXDrawDone();
-    if (g_adjViewerScene) { delete g_adjViewerScene; g_adjViewerScene = 0; }
-    if (g_adjViewerModel) { delete g_adjViewerModel; g_adjViewerModel = 0; }
+    if (g_adjViewerScene) {
+        delete g_adjViewerScene;
+        g_adjViewerScene = 0;
+    }
+    if (g_adjViewerModel) {
+        delete g_adjViewerModel;
+        g_adjViewerModel = 0;
+    }
     SpriteHandle_ResetAll();
 }
 
 void clCSSceneCourceAdj::Update() {
     if (GetInputManager()->GetPlayer(0)->GetAccelerator() > 0.7f) {
-        if (g_adjCourseRepeat < 0) g_adjCourseRepeat = 0;
-        else if (++g_adjCourseRepeat > 20) g_adjCourseRepeat = 18;
+        if (g_adjCourseRepeat < 0) {
+            g_adjCourseRepeat = 0;
+        } else if (++g_adjCourseRepeat > 20) {
+            g_adjCourseRepeat = 18;
+        }
     } else if (GetInputManager()->GetPlayer(0)->GetBrake() > 0.7f) {
-        if (g_adjCourseRepeat > 0) g_adjCourseRepeat = 0;
-        else if (--g_adjCourseRepeat < -20) g_adjCourseRepeat = -18;
-    } else g_adjCourseRepeat = 0;
+        if (g_adjCourseRepeat > 0) {
+            g_adjCourseRepeat = 0;
+        } else if (--g_adjCourseRepeat < -20) {
+            g_adjCourseRepeat = -18;
+        }
+    } else {
+        g_adjCourseRepeat = 0;
+    }
     int selected = g_adjCourse;
-    if (g_adjCourseRepeat == 1) { if (++selected >= 14) selected = 0; }
-    if (g_adjCourseRepeat == -1) { if (--selected < 0) selected = 13; }
+    if (g_adjCourseRepeat == 1) {
+        if (++selected >= 14) {
+            selected = 0;
+        }
+    }
+    if (g_adjCourseRepeat == -1) {
+        if (--selected < 0) {
+            selected = 13;
+        }
+    }
     if (g_adjCourse != selected) {
         g_adjCourse = selected;
         const CourseAdjModelEntry *models = g_adjCourseModels;
@@ -130,26 +156,50 @@ void clCSSceneCourceAdj::Update() {
         return;
     }
     if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
-        if (++g_adjAxis >= 3) g_adjAxis = 0;
+        if (++g_adjAxis >= 3) {
+            g_adjAxis = 0;
+        }
     } else {
         float axis = GetInputManager()->GetPlayer(0)->GetSteering();
         if (axis > 0.2f) {
-            if (g_adjValueRepeat < 0) g_adjValueRepeat = 0;
-            else if (++g_adjValueRepeat > 20) g_adjValueRepeat = 18;
+            if (g_adjValueRepeat < 0) {
+                g_adjValueRepeat = 0;
+            } else if (++g_adjValueRepeat > 20) {
+                g_adjValueRepeat = 18;
+            }
         } else if (axis < (-0.2f)) {
-            if (g_adjValueRepeat > 0) g_adjValueRepeat = 0;
-            else if (--g_adjValueRepeat < -20) g_adjValueRepeat = -18;
-        } else g_adjValueRepeat = 0;
+            if (g_adjValueRepeat > 0) {
+                g_adjValueRepeat = 0;
+            } else if (--g_adjValueRepeat < -20) {
+                g_adjValueRepeat = -18;
+            }
+        } else {
+            g_adjValueRepeat = 0;
+        }
     }
     float step = 0.0f;
-    if (g_adjValueRepeat == 1 || g_adjValueRepeat == 20) { const float *steps = viewerSteps; step = steps[g_adjAxis]; }
-    if (g_adjValueRepeat == -1 || g_adjValueRepeat == -20) { const float *steps = viewerSteps; step = -steps[g_adjAxis]; }
-    if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) step *= 10.0f;
+    if (g_adjValueRepeat == 1 || g_adjValueRepeat == 20) {
+        const float *steps = viewerSteps;
+        step = steps[g_adjAxis];
+    }
+    if (g_adjValueRepeat == -1 || g_adjValueRepeat == -20) {
+        const float *steps = viewerSteps;
+        step = -steps[g_adjAxis];
+    }
+    if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) {
+        step *= 10.0f;
+    }
     if (0.0f != step) {
         switch (g_adjAxis) {
-        case 0: g_adjModelX += step; break;
-        case 1: g_adjModelZ += step; break;
-        case 2: g_adjEyePos.y += step; break;
+        case 0:
+            g_adjModelX += step;
+            break;
+        case 1:
+            g_adjModelZ += step;
+            break;
+        case 2:
+            g_adjEyePos.y += step;
+            break;
         }
     }
     Draw2D_TextF0(1, 30.0f, 16.0f * (g_adjAxis + 1) + 60.0f, ">");
@@ -157,17 +207,20 @@ void clCSSceneCourceAdj::Update() {
     Draw2D_TextF0(1, 50.0f, 76.0f, "X");
     Draw2D_TextF0(1, 50.0f, 92.0f, "Y");
     Draw2D_TextF0(1, 50.0f, 108.0f, "H");
-    if (!g_adjViewerScene || !g_adjViewerModel) return;
+    if (!g_adjViewerScene || !g_adjViewerModel) {
+        return;
+    }
     {
         g_adjViewerModel->SetJObjPositionX(g_adjModelX);
         g_adjViewerModel->SetJObjPositionZ(g_adjModelZ);
-        Draw2D_SpriteScaledRotAlpha(0, 320.0f, 240.0f,
-                                    2.0f * g_adjCourseModels[g_adjCourse].iconScale,
+        Draw2D_SpriteScaledRotAlpha(0, 320.0f, 240.0f, 2.0f * g_adjCourseModels[g_adjCourse].iconScale,
                                     2.0f * g_adjCourseModels[g_adjCourse].iconScale,
                                     0.017453292f * -g_adjCourseModels[g_adjCourse].iconAngle, 0.4f,
                                     g_adjCourseModels[g_adjCourse].icon, 0);
         struct HSD_CObj *camera = g_adjViewerScene->cobj;
-        if (camera) HSD_CObjSetEyePosition(camera, &g_adjEyePos);
+        if (camera) {
+            HSD_CObjSetEyePosition(camera, &g_adjEyePos);
+        }
     }
 }
 

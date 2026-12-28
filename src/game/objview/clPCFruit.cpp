@@ -38,7 +38,9 @@ clPCFruit::clPCFruit() {
     joint = model->ResolveJointByName("PC_land_anim_fruits_joint");
 }
 clPCFruit::~clPCFruit() {
-    if (model != 0) delete model;
+    if (model != 0) {
+        delete model;
+    }
     DebugPrintf(" DeleteMapEffect : clPCFruit\n");
 }
 void clPCFruit::Update() {

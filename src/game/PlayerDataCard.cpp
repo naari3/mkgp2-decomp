@@ -217,7 +217,6 @@ unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
     }
     return 0;
 }
-
 }
 
 extern "C" {
@@ -236,7 +235,6 @@ int PlayerData::GetCupRank(int cc, int cup) {
     }
     return this->cupRank[cc][cup];
 }
-
 }
 
 extern "C" {
@@ -253,7 +251,6 @@ extern "C" {
 int PlayerData_GetStreak(PlayerData *p) {
     return p->streak;
 }
-
 }
 
 /* card_pack: packs the player record into the 0x45-byte card image.
@@ -317,17 +314,19 @@ extern "C" int card_pack(PlayerData *self, unsigned char *out, int mode) {
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 8; j++) {
             bitpack_write_field(&pack, self->cupRank[i][j] & 0xF,
-                                ((const char *const (*)[8])(messages + 0x18F0))[i][j], 0);
+                                ((const char *const(*)[8])(messages + 0x18F0))[i][j], 0);
         }
     }
     for (unsigned int i = 0; i < 8; i++) {
         for (int j = 0; j < 4; j++) {
-            bitpack_write_field(&pack, (self->completed[1][i][j] == 1) & 3, ((const char *const *)(messages + 0x170C))[i], j);
+            bitpack_write_field(&pack, (self->completed[1][i][j] == 1) & 3,
+                                ((const char *const *)(messages + 0x170C))[i], j);
         }
     }
     for (unsigned int i = 0; i < 8; i++) {
         for (int j = 0; j < 4; j++) {
-            bitpack_write_field(&pack, (self->visited[1][i][j] == 1) & 3, ((const char *const *)(messages + 0x172C))[i], j);
+            bitpack_write_field(&pack, (self->visited[1][i][j] == 1) & 3,
+                                ((const char *const *)(messages + 0x172C))[i], j);
         }
     }
     bitpack_write_field(&pack, self->missGp, g_cardTagMissGp, 0);
@@ -376,7 +375,10 @@ extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *r
     unsigned char copy[CARD_TRACK_BYTES];
     LegacyCardData legacy;
     DebugPrintf(messages + 0x19AC);
-    if (!raw) { DebugPrintf(messages + 0x19D0); return 0; }
+    if (!raw) {
+        DebugPrintf(messages + 0x19D0);
+        return 0;
+    }
     result = 0;
     memcpy(copy, raw, CARD_TRACK_BYTES);
     version = PlayerData_ReadCardVersion(self, copy);
@@ -387,20 +389,36 @@ extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *r
     if (self->cardState >= 0) {
         if (self->cardState == CARDVER_CURRENT) {
             pack = new Bitpack(g_cardFieldLayout, 0x49, copy, 0);
-            if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES) result = card_unpack(self, pack, publish);
+            if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES) {
+                result = card_unpack(self, pack, publish);
+            }
         } else if (self->cardState == CARDVER_LEGACY_1 || self->cardState == CARDVER_LEGACY_0) {
             CardData_InitDefaults(&legacy, 1);
             result = card_unpack_legacy_dispatch(&legacy, raw, 0);
-            if (result == 0) DebugPrintf(messages + 0x19E0);
-            if (result == 1) result = self->FromLegacyCard(&legacy);
-            if (result == 0) DebugPrintf(messages + 0x19FC);
+            if (result == 0) {
+                DebugPrintf(messages + 0x19E0);
+            }
+            if (result == 1) {
+                result = self->FromLegacyCard(&legacy);
+            }
+            if (result == 0) {
+                DebugPrintf(messages + 0x19FC);
+            }
             DebugPrintf(messages + 0x1A14);
-        } else { DebugPrintf(messages + 0x1A20); return 0; }
-    } else { DebugPrintf(messages + 0x1A20); return 0; }
+        } else {
+            DebugPrintf(messages + 0x1A20);
+            return 0;
+        }
+    } else {
+        DebugPrintf(messages + 0x1A20);
+        return 0;
+    }
     if (pack) {
-        DebugPrintf(messages + 0x1A30, bitpack_get_used_bytes(pack),
-                    bitpack_get_used_bits(pack), 0x228 - bitpack_get_used_bits(pack));
-        if (bitpack_get_used_bytes(pack) > CARD_TRACK_BYTES) return 0;
+        DebugPrintf(messages + 0x1A30, bitpack_get_used_bytes(pack), bitpack_get_used_bits(pack),
+                    0x228 - bitpack_get_used_bits(pack));
+        if (bitpack_get_used_bytes(pack) > CARD_TRACK_BYTES) {
+            return 0;
+        }
         MemoryManager_TimedFree(pack);
     }
     if (publish == 1 && result == 1) {
@@ -440,7 +458,9 @@ extern "C" int PlayerData_ReadCardVersion(void *self, unsigned char *raw) {
     for (j = 0; j < 3; j++) {
         bitpack_read_field_by_name(&pack, messages + 0x128C, &value, j);
         DebugPrintf(g_cardAppCodeCharFormat, value);
-        if ((unsigned int)g_cardAppCode[j] != value) return -1;
+        if ((unsigned int)g_cardAppCode[j] != value) {
+            return -1;
+        }
     }
     DebugPrintf(g_cardAppCodeEnd);
     version = -1;
@@ -520,7 +540,7 @@ extern "C" unsigned char card_unpack(PlayerData *self, void *pack, unsigned char
     self->live = value != 0;
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 8; j++) {
-            bitpack_read_field_by_name(pack, ((const char *const (*)[8])(messages + 0x18F0))[i][j], &rank, 0);
+            bitpack_read_field_by_name(pack, ((const char *const(*)[8])(messages + 0x18F0))[i][j], &rank, 0);
             self->cupRank[i][j] = rank & 0xF;
         }
     }

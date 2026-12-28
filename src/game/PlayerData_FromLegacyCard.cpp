@@ -13,8 +13,12 @@ static inline clRankLog *GetSnapshotRankLog() {
     return SINGLETON_INSTANCE(g_rankLog);
 }
 unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
-    if (card == 0) return 0;
-    for (int i = 0; i < 6; i++) this->name[i] = card->name[i];
+    if (card == 0) {
+        return 0;
+    }
+    for (int i = 0; i < 6; i++) {
+        this->name[i] = card->name[i];
+    }
     this->lastCharacter = card->chara;
     for (int i = 0; i < 60; i++) {
         int item = Items_ResolveOwnedAlias(card, i);
@@ -30,12 +34,16 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
             this->cupRank[1][i] = CUPRANK_CLEARED;
         }
         if (card->ura >= 3) {
-            for (int i = 0; i < 6; i++) this->cupRank[2][i] = CUPRANK_CLEARED;
+            for (int i = 0; i < 6; i++) {
+                this->cupRank[2][i] = CUPRANK_CLEARED;
+            }
         } else if (card->ura >= 2) {
             for (; course < 6; course++) {
                 int progress;
                 for (progress = 0; progress < 4; progress++) {
-                    if (card->gpResult[course][progress] == 0) break;
+                    if (card->gpResult[course][progress] == 0) {
+                        break;
+                    }
                 }
                 this->cupRank[2][course] = progress;
             }
@@ -44,9 +52,13 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
         for (; course < 6; course++) {
             int progress;
             for (progress = 0; progress < 4; progress++) {
-                if (card->gpResult[course][progress] == 0) break;
+                if (card->gpResult[course][progress] == 0) {
+                    break;
+                }
             }
-            if (card->gpRule[course][0]) progress = CUPRANK_CLEARED;
+            if (card->gpRule[course][0]) {
+                progress = CUPRANK_CLEARED;
+            }
             this->cupRank[1][course] = progress;
             this->cupRank[0][course] = progress;
         }

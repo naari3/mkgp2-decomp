@@ -197,7 +197,9 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     res[0].resId = 0x16D8;
     res[0].Show(535.0f, 380.0f, 1.0f);
     v = coins / 10 + RES_COIN_DIGIT_0;
-    if (coins / 10 == 0) v = RES_BLANK;
+    if (coins / 10 == 0) {
+        v = RES_BLANK;
+    }
     res[1].resId = v;
     res[1].Show(400.0f, 375.0f, 1.0f);
     res[3].resId = v;
@@ -210,12 +212,16 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     res[4].Show(450.0f, 375.0f, 1.0f);
     res[4].mode = RESCTRL_TEV_TINT;
     t = sRecordDigitTex[score / 100];
-    if (score / 100 == 0) t = RES_BLANK;
+    if (score / 100 == 0) {
+        t = RES_BLANK;
+    }
     res[5].resId = (short)t;
     res[8].resId = (short)t;
     res[8].mode = RESCTRL_TEV_TINT;
     t = sRecordDigitTex[(score / 10) % 10];
-    if (score / 10 == 0) t = RES_BLANK;
+    if (score / 10 == 0) {
+        t = RES_BLANK;
+    }
     res[6].resId = (short)t;
     res[9].resId = (short)t;
     res[9].mode = RESCTRL_TEV_TINT;
@@ -249,10 +255,16 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
         len1 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].before, -1));
         len2 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].after, -1));
         n = 1;
-        if (score / 10 > 0) n = 2;
-        if (score / 100 > 0) n = 3;
+        if (score / 10 > 0) {
+            n = 2;
+        }
+        if (score / 100 > 0) {
+            n = 3;
+        }
         m = n;
-        if (!isEnglishVersion()) m = n * 2;
+        if (!isEnglishVersion()) {
+            m = n * 2;
+        }
         x0 = 320.0f - 0.5f * (w * (float)(len1 + m + len2 + 1));
         texts[1].SetPos(x0, 330.0f);
         x = (float)(len1 + 1) * w + x0;
@@ -284,10 +296,11 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     }
 }
 
-clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int score, int id)
-    : clCTaskInterface(id), active(act), layer(ly), state(STATE_COUNT), t(0.0f), score(score),
-      coinModel(new clCSModel((void *)"mario_coin.dat", 0)), sparkModel(new clCSModel((void *)"k_kira13.dat", 1)),
-      confetti(new ConfettiField), counter(0), step(new HudResSet(Clamp_Int(GetChallengeCoins(), 0, 15), score, ly)) {
+clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int score, int id) :
+    clCTaskInterface(id), active(act), layer(ly), state(STATE_COUNT), t(0.0f), score(score),
+    coinModel(new clCSModel((void *)"mario_coin.dat", 0)),
+    sparkModel(new clCSModel((void *)"k_kira13.dat", 1)), confetti(new ConfettiField), counter(0),
+    step(new HudResSet(Clamp_Int(GetChallengeCoins(), 0, 15), score, ly)) {
     int i;
     glow = 0;
     if (active == 1) {

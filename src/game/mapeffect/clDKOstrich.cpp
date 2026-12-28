@@ -38,13 +38,23 @@ extern "C" {
 #include "game/JObjInline.h"
 
 static inline void JObjSetMtxDirty(HSD_JObj *j) {
-    if (j && !HSD_JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
+    if (j && !HSD_JObjMtxIsDirty(j)) {
+        HSD_JObjSetMtxDirtySub(j);
+    }
 }
 static inline void JObjSetTranslate(HSD_JObj *j, const Vec *p) {
-    if (!j) __assert("jobj.h", 0x3a9, "jobj");
-    if (!p) __assert("jobj.h", 0x3aa, "translate");
-    j->translate.x = p->x; j->translate.y = p->y; j->translate.z = p->z;
-    if (!(j->flags & 0x2000000)) JObjSetMtxDirty(j);
+    if (!j) {
+        __assert("jobj.h", 0x3a9, "jobj");
+    }
+    if (!p) {
+        __assert("jobj.h", 0x3aa, "translate");
+    }
+    j->translate.x = p->x;
+    j->translate.y = p->y;
+    j->translate.z = p->z;
+    if (!(j->flags & 0x2000000)) {
+        JObjSetMtxDirty(j);
+    }
 }
 /* One ostrich: its run from start to end. */
 struct OstrichDesc {
@@ -109,22 +119,26 @@ void clDKOstrich::Update() {
     int i;
     unsigned char hit;
     hit = 0;
-    for (i=0; i<8; ++i) {
+    for (i = 0; i < 8; ++i) {
         KartDriver *kart = RaceSlot_GetDriverPtr(i);
         if (kart) {
             Vec p;
             p.x = kart->GetKartRootMtx()[0][3];
             p.y = kart->GetKartRootMtx()[1][3];
             p.z = kart->GetKartRootMtx()[2][3];
-            if (zone->Contains(&p)) hit = 1;
+            if (zone->Contains(&p)) {
+                hit = 1;
+            }
         }
     }
-    for (i=0; i<2; ++i) {
+    for (i = 0; i < 2; ++i) {
         Ostrich *m = &birds[i];
         d = &sDescs[i];
         switch (m->state) {
         case Ostrich::STATE_WAIT:
-            if (hit) m->state = Ostrich::STATE_RUN;
+            if (hit) {
+                m->state = Ostrich::STATE_RUN;
+            }
             break;
         case Ostrich::STATE_RUN:
             m->frame += 1.0f;
@@ -134,7 +148,9 @@ void clDKOstrich::Update() {
                 m->pos.y = t * (d->end.y - d->start.y) + d->start.y;
                 m->pos.z = t * (d->end.z - d->start.z) + d->start.z;
             }
-            if (m->frame > 180.0f) birds[i].state = Ostrich::STATE_GONE;
+            if (m->frame > 180.0f) {
+                birds[i].state = Ostrich::STATE_GONE;
+            }
             break;
         case Ostrich::STATE_GONE:
             if (!hit) {
@@ -162,7 +178,7 @@ void clDKOstrich::Update() {
 
 void clDKOstrich::Draw() {
     Vec view;
-    for (int i=0; i<2; ++i) {
+    for (int i = 0; i < 2; ++i) {
         if (birds[i].state != Ostrich::STATE_GONE && Cull_SphereVisibleEx(&birds[i].pos, &view, 30.0f)) {
             HSD_JObjReqAnimAll(birds[i].joint, birds[i].frame);
             HSD_JObjAnimAll(birds[i].joint);

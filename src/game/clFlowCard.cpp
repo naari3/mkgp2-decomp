@@ -180,7 +180,6 @@ extern "C" {
 #include "game/CardSave_Tick.h"
 }
 
-
 inline bool CardBuy::RWError() {
     switch (Sci2Card_GetPrintErrorCode()) {
     case CARDRW_ERR_WRITE:

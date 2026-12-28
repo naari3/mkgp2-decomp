@@ -114,10 +114,10 @@ void clDKBirdB::Update() {
                         d.x = this->markers[i].pos.x;
                         d.y = this->markers[i].pos.y;
                         d.z = this->markers[i].pos.z;
-                        Curve_SinArcPoint(&sPaths[i].start, &sPaths[i].trigger, &sPaths[i].end, &this->markers[i].pos,
-                                    this->markers[i].t);
-                        this->markers[i].rotY = atan2(this->markers[i].pos.x - d.x,
-                                                      this->markers[i].pos.z - d.z);
+                        Curve_SinArcPoint(&sPaths[i].start, &sPaths[i].trigger, &sPaths[i].end,
+                                          &this->markers[i].pos, this->markers[i].t);
+                        this->markers[i].rotY =
+                            atan2(this->markers[i].pos.x - d.x, this->markers[i].pos.z - d.z);
                     } else {
                         this->markers[i].state = DKBIRD_LANDED;
                     }

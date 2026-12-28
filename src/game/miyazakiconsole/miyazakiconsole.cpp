@@ -68,7 +68,9 @@ static inline void Console_PutRow(char *row, int x, const char *s, int n) {
     const char *p = s;
     for (i = 0; i < n; i++) {
         int c = i + x;
-        if (c >= 0 && (unsigned int)c < g_dbgConsoleCols) row[c] = *p;
+        if (c >= 0 && (unsigned int)c < g_dbgConsoleCols) {
+            row[c] = *p;
+        }
         p++;
     }
 }
@@ -77,12 +79,17 @@ static inline void Console_PutRow(char *row, int x, const char *s, int n) {
 void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     va_list ap;
     int n;
-    if (g_dbgConsoleBuf == 0) return;
-    if (y < 0 || (unsigned int)y >= g_dbgConsoleRows) return;
+    if (g_dbgConsoleBuf == 0) {
+        return;
+    }
+    if (y < 0 || (unsigned int)y >= g_dbgConsoleRows) {
+        return;
+    }
     va_start(ap, fmt);
     n = vsprintf(g_dbgConsolePrintBuf, fmt, ap);
-    if (n >= 0x100) OSPanic("miyazakiconsole.cpp", 0x4c, "buffer over!!\n");
+    if (n >= 0x100) {
+        OSPanic("miyazakiconsole.cpp", 0x4c, "buffer over!!\n");
+    }
     Console_PutRow(g_dbgConsoleBuf + y * g_dbgConsoleCols, x, g_dbgConsolePrintBuf, n);
 }
-
 }

@@ -243,7 +243,7 @@ extern "C" void DbgMenu_DrawAll(void) {
 }
 
 static inline void DrawBorderFrame(int x, int y, int lines) {
-    TextBuffer buf = {0};
+    TextBuffer buf = { 0 };
     int col;
     int row;
     for (row = 0; row < lines; row++) {
@@ -251,11 +251,17 @@ static inline void DrawBorderFrame(int x, int y, int lines) {
         col = 0;
         do {
             if (row == 0 || row == lines - 1) {
-                if (col == 0 || col == 34) strncat(buf.text, "+", 1);
-                else strncat(buf.text, "-", 1);
+                if (col == 0 || col == 34) {
+                    strncat(buf.text, "+", 1);
+                } else {
+                    strncat(buf.text, "-", 1);
+                }
             } else {
-                if (col == 0 || col == 34) strncat(buf.text, "|", 1);
-                else strncat(buf.text, " ", 1);
+                if (col == 0 || col == 34) {
+                    strncat(buf.text, "|", 1);
+                } else {
+                    strncat(buf.text, " ", 1);
+                }
             }
         } while (++col < 35);
         DbgConsole_Printf(x, y + row, buf.text);
@@ -264,35 +270,41 @@ static inline void DrawBorderFrame(int x, int y, int lines) {
 void Menu::Draw(int x, int y, unsigned char dim) {
     if (this->count == 0) {
         DrawBorderFrame(x, y, 4);
-        DbgConsole_Printf(x+22, y, "[0000/0000]");
-        DbgConsole_Printf(x+1, y+1, this->title);
-        DbgConsole_Printf(x+2, y+2, "None Item...");
+        DbgConsole_Printf(x + 22, y, "[0000/0000]");
+        DbgConsole_Printf(x + 1, y + 1, this->title);
+        DbgConsole_Printf(x + 2, y + 2, "None Item...");
     } else {
         unsigned int start = 0;
         int lines;
         lines = (this->count < 9 ? this->count : 9) + 3;
         DrawBorderFrame(x, y, lines);
-        DbgConsole_Printf(x+22, y, "[%04d/%04d]", this->cursor+1, this->count);
+        DbgConsole_Printf(x + 22, y, "[%04d/%04d]", this->cursor + 1, this->count);
         if (this->count > 9) {
-            if (this->cursor < 4) start=0;
-            else if (this->cursor+4 >= this->count) start=this->count-9;
-            else start=this->cursor-4;
+            if (this->cursor < 4) {
+                start = 0;
+            } else if (this->cursor + 4 >= this->count) {
+                start = this->count - 9;
+            } else {
+                start = this->cursor - 4;
+            }
         }
-        DbgConsole_Printf(x+1, y+1, this->title);
+        DbgConsole_Printf(x + 1, y + 1, this->title);
         int top;
         int i;
         MenuItem *item;
-        item=this->head;
-        top=y+2;
-        for (i=0; i<this->count; i++) {
+        item = this->head;
+        top = y + 2;
+        for (i = 0; i < this->count; i++) {
             if (item != 0) {
-                if (i>=start && i<start+9) {
-                    if (i==this->cursor) {
-                        if (g_dbgMenuBlinkTimer<=15 || !dim) DbgConsole_Printf(x+1, top+i-start, ">");
+                if (i >= start && i < start + 9) {
+                    if (i == this->cursor) {
+                        if (g_dbgMenuBlinkTimer <= 15 || !dim) {
+                            DbgConsole_Printf(x + 1, top + i - start, ">");
+                        }
                     }
-                    DbgConsole_Printf(x+2, top+i-start, item->name);
+                    DbgConsole_Printf(x + 2, top + i - start, item->name);
                 }
-                item=item->next;
+                item = item->next;
             }
         }
     }

@@ -31,15 +31,25 @@ void CardSession_Reset(void) {
     card_ping_clear_pending_flag();
 }
 
-int CardSession_GetEjectError(void) { return g_cardSessionEjectError; }
+int CardSession_GetEjectError(void) {
+    return g_cardSessionEjectError;
+}
 
-int CardSession_GetRwError(void) { return g_cardSessionRwError; }
+int CardSession_GetRwError(void) {
+    return g_cardSessionRwError;
+}
 
-unsigned char CardSession_IsFinished(void) { return g_cardSessionFinished; }
+unsigned char CardSession_IsFinished(void) {
+    return g_cardSessionFinished;
+}
 
-unsigned char CardSession_IsRwDone(void) { return g_cardSessionRwDone; }
+unsigned char CardSession_IsRwDone(void) {
+    return g_cardSessionRwDone;
+}
 
-unsigned char CardSession_IsRwStarted(void) { return g_cardSessionRwStarted; }
+unsigned char CardSession_IsRwStarted(void) {
+    return g_cardSessionRwStarted;
+}
 
 void CardSession_Step(void) {
     if (g_cardSessionActive && g_cardSessionFinished != 1) {
@@ -73,8 +83,8 @@ void CardSession_RequestEject(void) {
 
 void CardSession_Start(unsigned char force) {
     if (Sci2Card_IsCardInReader()) {
-        if (force ||
-            (Sci2Card_GetUnpackStatusCode() != CARDREAD_NO_PLAYS && g_playerData.cardState == CARDVER_CURRENT)) {
+        if (force || (Sci2Card_GetUnpackStatusCode() != CARDREAD_NO_PLAYS &&
+                      g_playerData.cardState == CARDVER_CURRENT)) {
             g_cardSessionActive = 1;
         }
     }

@@ -18,9 +18,13 @@ extern int g_cardErrorAction;
 
 #include "game/types/clMnCardClasses.h"
 
-void clCardErrCheck::DrawScenes() { list->Draw(); }
+void clCardErrCheck::DrawScenes() {
+    list->Draw();
+}
 
-static inline bool IsSceneActive(clCardErrCheck *self) { return self->list->Find(100) != 0; }
+static inline bool IsSceneActive(clCardErrCheck *self) {
+    return self->list->Find(100) != 0;
+}
 
 /* Opens the card error menu (task 100) when a card error asks for one and
  * none is up, then runs the list. */
@@ -41,9 +45,13 @@ void clCardErrCheck::UpdateScenes() {
 }
 
 /* True while the card error menu is up. */
-bool clCardErrCheck::HasEjectTask() { return list->Find(100) != 0; }
+bool clCardErrCheck::HasEjectTask() {
+    return list->Find(100) != 0;
+}
 
-clCardErrCheck::~clCardErrCheck() { list->KillAll(); }
+clCardErrCheck::~clCardErrCheck() {
+    list->KillAll();
+}
 
 clCardErrCheck::clCardErrCheck() : list(new clMnTaskManager) {}
 

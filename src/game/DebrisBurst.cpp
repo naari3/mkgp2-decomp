@@ -157,7 +157,6 @@ unsigned char CastleDebris::AllActive() {
     }
     return 1;
 }
-
 }
 
 CastleDebris::~CastleDebris() {

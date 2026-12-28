@@ -247,8 +247,7 @@ void clCSPartsPlatform::Start() {
     started = 1;
 }
 
-PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *scale)
-{
+PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *scale) {
     char nameA[32];
     char nameB[32];
     char nameC[32];
@@ -383,7 +382,9 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     stage = 0;
     cam = 0;
     lights = 0;
-    for (int k = 0; k < 6; k++) chars[k] = 0;
+    for (int k = 0; k < 6; k++) {
+        chars[k] = 0;
+    }
     stage = new clNormal3D("ceremony.dat", 0);
     stage->ClearJObjFlagsAll(0x10);
     stage->SetFlags(0x40000000, 0);
@@ -505,7 +506,8 @@ void clCSPartsPlatform::Update() {
             }
             break;
         case CAM_SWEEP: {
-            t = 0.5f * LUTTrig_CosDeg(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) + 0.5f;
+            t = 0.5f * LUTTrig_CosDeg(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) +
+                0.5f;
             p0 = g_podiumCamEyeAt[0];
             p1 = g_podiumCamEyeAt[2];
             p2 = g_podiumCamEyeAt[4];
@@ -574,4 +576,3 @@ void clCSPartsPlatform::Render() {
 bool clCSPartsPlatform::IsDone() {
     return state == CAM_DONE;
 }
-

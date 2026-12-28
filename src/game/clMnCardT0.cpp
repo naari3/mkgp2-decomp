@@ -77,7 +77,9 @@ struct InputManager;
 #include "game/clMnCardT00.h"
 }
 
-void clMnCardT0::Finish() { delete this; }
+void clMnCardT0::Finish() {
+    delete this;
+}
 clMnCardT0::~clMnCardT0() {
     seq->KillAll();
     ReleaseResource(0x72F);
@@ -280,7 +282,9 @@ void clMnCardT0::Update() {
     seq->Update();
 }
 
-void clMnCardT0::Draw() { seq->Draw(); }
+void clMnCardT0::Draw() {
+    seq->Draw();
+}
 
 struct clMnCard : clSceneInterface {
     virtual ~clMnCard();
@@ -312,7 +316,9 @@ clMnCard::~clMnCard() {
     CardName_ReleaseTexture();
 }
 extern "C" struct clSceneInterface *clMnCard_Create() { return new clMnCard; }
-void clMnCard::Destroy() { delete this; }
+void clMnCard::Destroy() {
+    delete this;
+}
 void clMnCard::Update() {
     if (done == 0) {
         clMnTaskInterface *p = seq->Find(0);

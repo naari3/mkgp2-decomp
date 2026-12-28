@@ -6,7 +6,9 @@
 
 extern "C" {
 
-int CardReward_GetPicked(void) { return g_cardRewardPicked; }
+int CardReward_GetPicked(void) {
+    return g_cardRewardPicked;
+}
 }
 
 static inline int *MakeShuffledItems(int *table, int count) {
@@ -268,13 +270,13 @@ RewardItemList g_rewardItemLists[2] = {
 
 void CardReward_RollRandomItem(void) {
     CardRow buf;
-    CardRow *cards[4] = {0, 0, 0, 0};
+    CardRow *cards[4] = { 0, 0, 0, 0 };
     cards[0] = &buf;
     card_pack(&g_playerData, buf, 1);
     g_cardRewardCommonItems = CardSnapshot_ResolveCommonItems(cards);
     int result = -1;
     PlayerData *pd = &g_playerData;
-    int list[4] = {0, 0, 0, 0};
+    int list[4] = { 0, 0, 0, 0 };
     const int *tbl;
     int n;
     int round = g_roundIndex;
@@ -303,7 +305,8 @@ void CardReward_RollRandomItem(void) {
             rows = specialRows;
             k = 0;
             for (i = 0; i < 4; i++) {
-                if (!PlayerData_HasItem(pd, items[i], 0) && PlayerData_HasReachedRound(pd, 0, rows[i], cols[i]) &&
+                if (!PlayerData_HasItem(pd, items[i], 0) &&
+                    PlayerData_HasReachedRound(pd, 0, rows[i], cols[i]) &&
                     PlayerData_HasReachedRound(pd, 1, rows[i], cols[i])) {
                     list[k++] = items[i];
                 }

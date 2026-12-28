@@ -21,7 +21,9 @@ extern "C" {
 }
 #include "game/TextRenderer.h"
 #include "game/ChoicePanelInline.h"
-static inline void BuyFadeTick(clIntCounter *f) { f->Step(); }
+static inline void BuyFadeTick(clIntCounter *f) {
+    f->Step();
+}
 inline void clMnCardT01::StepSaveFade(InputState *input) {
     clIntCounter *f = this->fader.get();
     BuyFadeTick(f);
@@ -50,10 +52,10 @@ static inline unsigned char CardCreditReady() {
     return 0;
 }
 
-clMnCardT01::clMnCardT01(int id)
-    : clMnCardT0Interface(id), resumeState(STATE_MAIN), creditReady(0), retries(0), coins(CreditMgr_GetCoinCount(0, -1)),
-      readyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
-      prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 4)) {
+clMnCardT01::clMnCardT01(int id) :
+    clMnCardT0Interface(id), resumeState(STATE_MAIN), creditReady(0), retries(0),
+    coins(CreditMgr_GetCoinCount(0, -1)), readyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
+    prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 4)) {
     InputState *in;
     int jp;
     in = MenuInput_Get();
@@ -108,7 +110,9 @@ clMnCardT01::~clMnCardT01() {
 
 extern "C" clMnCardT01 *clMnCardT01_Create(int id) { return new clMnCardT01(id); }
 
-void clMnCardT01::Finish() { delete this; }
+void clMnCardT01::Finish() {
+    delete this;
+}
 void clMnCardT01::Select() {
     InputState *input;
     unsigned char creditReady;

@@ -41,38 +41,42 @@ SwitchList::~SwitchList() {
     SwitchNode *p = head;
     while (p) {
         SwitchNode *next = p->next;
-        if (p) delete p;
+        if (p) {
+            delete p;
+        }
         p = next;
     }
 }
 
 #include "game/MapSwitchBoundsPrivate.h"
 
-
-static inline void AppendSwitchPair(SwitchList *list, HSD_JObj *shown,
-                                    HSD_JObj *hidden) {
-    if (shown && hidden) list->Append(new SwitchNode(shown, hidden));
+static inline void AppendSwitchPair(SwitchList *list, HSD_JObj *shown, HSD_JObj *hidden) {
+    if (shown && hidden) {
+        list->Append(new SwitchNode(shown, hidden));
+    }
 }
 
 SwitchList::SwitchList(clNormal3D *root) {
-        head=0;
-        if (!root) return;
-        switch (g_cupId) {
-        case CUP_DK:
-        case CUP_WC:
-            break;
-        case CUP_MR:
-            if (g_longRoundFlag==1) {
-                AppendSwitchPair(this, root->ResolveJointByName("MR_highway_jungle_low_joint"),
-                                 root->ResolveJointByName("MR_highway_jungle_hi_joint"));
-                AppendSwitchPair(this, root->ResolveJointByName("MR_highway_seahouse_low_joint"),
-                                 root->ResolveJointByName("MR_highway_seahouse_hi_joint"));
-            } else {
-                HSD_JObjClearFlags(root->ResolveJointByName("MR_highway_jungle_low_joint"), JOBJ_HIDDEN);
-                HSD_JObjSetFlags(root->ResolveJointByName("MR_highway_jungle_hi_joint"), JOBJ_HIDDEN);
-                HSD_JObjClearFlags(root->ResolveJointByName("MR_highway_seahouse_low_joint"), JOBJ_HIDDEN);
-                HSD_JObjSetFlags(root->ResolveJointByName("MR_highway_seahouse_hi_joint"), JOBJ_HIDDEN);
-            }
-            break;
-        }
+    head = 0;
+    if (!root) {
+        return;
     }
+    switch (g_cupId) {
+    case CUP_DK:
+    case CUP_WC:
+        break;
+    case CUP_MR:
+        if (g_longRoundFlag == 1) {
+            AppendSwitchPair(this, root->ResolveJointByName("MR_highway_jungle_low_joint"),
+                             root->ResolveJointByName("MR_highway_jungle_hi_joint"));
+            AppendSwitchPair(this, root->ResolveJointByName("MR_highway_seahouse_low_joint"),
+                             root->ResolveJointByName("MR_highway_seahouse_hi_joint"));
+        } else {
+            HSD_JObjClearFlags(root->ResolveJointByName("MR_highway_jungle_low_joint"), JOBJ_HIDDEN);
+            HSD_JObjSetFlags(root->ResolveJointByName("MR_highway_jungle_hi_joint"), JOBJ_HIDDEN);
+            HSD_JObjClearFlags(root->ResolveJointByName("MR_highway_seahouse_low_joint"), JOBJ_HIDDEN);
+            HSD_JObjSetFlags(root->ResolveJointByName("MR_highway_seahouse_hi_joint"), JOBJ_HIDDEN);
+        }
+        break;
+    }
+}

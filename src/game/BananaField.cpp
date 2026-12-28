@@ -31,7 +31,8 @@ void BananaField::Render() {
     }
     for (b = this->items; b < this->items + this->count; b++) {
         if (b->state == BANANA_HIT) {
-            this->model->SetJObjPositionXYZ(b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y, b->pos.z);
+            this->model->SetJObjPositionXYZ(b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y,
+                                            b->pos.z);
             this->model->SetJObjRotationX(0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
             this->model->SetJObjRotationZ(0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
             this->model->SetColorAlphaOnly(1.0f - 0.05f * b->timer, 0);

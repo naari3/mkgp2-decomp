@@ -26,8 +26,11 @@ void RainScreen::Draw() {
         for (int i = 0; i < 1; i++) {
             if (this->dobjs[i] != 0) {
                 for (int j = 0; j < 1; j++) {
-                    if (j == i) HSD_DObjClearFlags(this->dobjs[j], 1);
-                    else HSD_DObjSetFlags(this->dobjs[j], 1);
+                    if (j == i) {
+                        HSD_DObjClearFlags(this->dobjs[j], 1);
+                    } else {
+                        HSD_DObjSetFlags(this->dobjs[j], 1);
+                    }
                 }
                 this->model->SetJObjPositionXYZ(this->pos.x, this->pos.y, this->pos.z);
                 this->model->SetJObjScaleXYZ(this->scale, this->scale, this->scale);

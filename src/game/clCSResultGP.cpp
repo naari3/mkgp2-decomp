@@ -59,10 +59,14 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
 
 clCSResultGP::~clCSResultGP() {
     int i;
-    if (goal != 0) goal->Finish();
+    if (goal != 0) {
+        goal->Finish();
+    }
     delete rank;
     for (i = 0; i < 6; i++) {
-        if (e[i].obj != 0) delete e[i].obj;
+        if (e[i].obj != 0) {
+            delete e[i].obj;
+        }
     }
 }
 
@@ -169,14 +173,17 @@ void clCSResultGP::Update() {
                     sx = -0.13962634f;
                     if (slot->icon >= 0) {
                         float ix = 10.0f + x;
-                        Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f * g_faceIconScaleX, 0.75f * g_faceIconScaleY, slot->icon + 0x2B00, 0);
-                        Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f, 0.75f, FaceEffect_GetNameRes(slot->slot, slot->character, 0), 0);
+                        Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f * g_faceIconScaleX,
+                                            0.75f * g_faceIconScaleY, slot->icon + 0x2B00, 0);
+                        Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f, 0.75f,
+                                            FaceEffect_GetNameRes(slot->slot, slot->character, 0), 0);
                     }
                     Draw2D_WTextF0(this->layer + 1, -30.0f + x, 408.0f, slot->name);
                     nx = -20.0f + x;
                     Draw2D_Sprite(this->layer + 1, nx, 380.0f, i + 0x96B, 0);
                     if (slot->localPlayer) {
-                        Draw2D_SpriteRGBA(this->layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f, 0.8f * LUT_Sin12Bit(2.0f * this->e[i].t), i + 0x96B, 2);
+                        Draw2D_SpriteRGBA(this->layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f,
+                                          0.8f * LUT_Sin12Bit(2.0f * this->e[i].t), i + 0x96B, 2);
                     }
                     if (this->e[i].t >= 90.0f) {
                         this->e[i].t = 0.0f;

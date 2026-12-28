@@ -114,7 +114,9 @@ clMiyoshi::~clMiyoshi() {
     }
 }
 static inline bool MiyoshiState_IsDone(const MiyoshiState *state) {
-    if (state->status != MiyoshiState::STATUS_DONE) return false;
+    if (state->status != MiyoshiState::STATUS_DONE) {
+        return false;
+    }
     return true;
 }
 
@@ -126,7 +128,8 @@ int clMiyoshi::Update() {
 
     if (state->status == MiyoshiState::STATUS_MENU) {
         if (next == 1) {
-            state->selection = WrapInRange(state->selection + 1, MiyoshiState::ROW_CHARACTER, MiyoshiState::ROW_EXIT);
+            state->selection =
+                WrapInRange(state->selection + 1, MiyoshiState::ROW_CHARACTER, MiyoshiState::ROW_EXIT);
         } else if (decide == 1) {
             switch (state->selection) {
             case MiyoshiState::ROW_CHARACTER:
@@ -166,8 +169,9 @@ int clMiyoshi::Update() {
                 } else {
                     mileage = state->mileage * 100 - 1;
                 }
-                g_playerData.Construct(state->character, state->clears50, state->clears100, state->clears150, state->used,
-                                     state->gold, state->locTest, sMiyWins[state->winsIndex], mileage, state->allItems);
+                g_playerData.Construct(state->character, state->clears50, state->clears100, state->clears150,
+                                       state->used, state->gold, state->locTest, sMiyWins[state->winsIndex],
+                                       mileage, state->allItems);
                 card_save_trigger(0);
                 state->status = MiyoshiState::STATUS_SAVE;
                 break;
@@ -185,7 +189,9 @@ int clMiyoshi::Update() {
         }
     }
     state->counter++;
-    if (MiyoshiState_IsDone(state)) return -4;
+    if (MiyoshiState_IsDone(state)) {
+        return -4;
+    }
     return -2;
 }
 static inline void Miyoshi_DrawMenu(DisplayContext *context) {
@@ -227,4 +233,3 @@ void clMiyoshi::Draw() {
     Miyoshi_EnsureContext();
     Miyoshi_DrawMenu(g_displayContext);
 }
-

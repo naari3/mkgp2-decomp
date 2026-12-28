@@ -39,8 +39,8 @@ static inline int FindOctant(BBox *box, Vec *pos, float radius) {
         cx = hx * g_bboxOctantDirs[oct].x + box->center.x;
         cy = hy * g_bboxOctantDirs[oct].y + box->center.y;
         cz = hz * g_bboxOctantDirs[oct].z + box->center.z;
-        if (pos->x - radius > cx - hx && pos->y - radius > cy - hy && pos->z - radius > cz - hz
-            && pos->x + radius < cx + hx && pos->y + radius < cy + hy && pos->z + radius < cz + hz) {
+        if (pos->x - radius > cx - hx && pos->y - radius > cy - hy && pos->z - radius > cz - hz &&
+            pos->x + radius < cx + hx && pos->y + radius < cy + hy && pos->z + radius < cz + hz) {
             return oct;
         }
     }
@@ -148,7 +148,9 @@ void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius) {
         this->head = entry;
     } else {
         ShadowEntry *l = this->head;
-        while (l->next) l = l->next;
+        while (l->next) {
+            l = l->next;
+        }
         ShadowEntry *entry = (ShadowEntry *)Alloc(sizeof(ShadowEntry));
         if (entry) {
             g_bboxEntryCount++;
@@ -187,7 +189,9 @@ void BBox::EnsureChild(int oct) {
     float cx, cy, cz;
     for (c = this->child; c != 0; c = c->next) {
         int o = c->oct & 0xf;
-        if (o == oct) return;
+        if (o == oct) {
+            return;
+        }
     }
     hx = 0.25f * (this->max.x - this->min.x);
     hy = 0.25f * (this->max.y - this->min.y);

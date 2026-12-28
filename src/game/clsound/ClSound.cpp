@@ -566,7 +566,6 @@ unsigned char g_soundReverbOn;
 extern ClStreamSlot ClSound_ActiveStreams[4];
 #include "game/Debug.h"
 
-
 unsigned char clStream_setVolume(unsigned int id, unsigned char vol) {
     int i;
     if (!ClSound_Initialized) {
@@ -575,7 +574,8 @@ unsigned char clStream_setVolume(unsigned int id, unsigned char vol) {
     for (i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
             if (!ClStream_SetVolume(ClSound_ActiveStreams[i].handle, vol)) {
-                DebugPrintf("clStream::setVolume( %d, %d ) is failed.\n", ClSound_ActiveStreams[i].handle, vol);
+                DebugPrintf("clStream::setVolume( %d, %d ) is failed.\n", ClSound_ActiveStreams[i].handle,
+                            vol);
                 return 0;
             }
             return 1;
@@ -596,7 +596,6 @@ unsigned char clStream_IsPlaying(unsigned int id) {
     }
     return 0;
 }
-
 
 unsigned char clStream_StopAll(void) {
     int i;
@@ -632,7 +631,6 @@ unsigned char clStream_stop(unsigned int id) {
     return 1;
 }
 
-
 unsigned char clStream_fade(unsigned int id, unsigned char speed) {
     int i;
     if (!ClSound_Initialized) {
@@ -652,41 +650,53 @@ unsigned char clStream_fade(unsigned int id, unsigned char speed) {
 typedef struct ClBgmFiles { const char* left; const char* right; } ClBgmFiles;
 static inline unsigned char StopBgm(unsigned int id) {
     int i;
-    if (!ClSound_Initialized) return 1;
-    for (i=0;i<4;i++) {
-        if (ClSound_ActiveStreams[i].handle != -1 && id==ClSound_ActiveStreams[i].id) {
+    if (!ClSound_Initialized) {
+        return 1;
+    }
+    for (i = 0; i < 4; i++) {
+        if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
             if (!ClStream_Stop(ClSound_ActiveStreams[i].handle)) {
-                DebugPrintf("clStream::stop( %d ) is failed.\n",ClSound_ActiveStreams[i].handle);
+                DebugPrintf("clStream::stop( %d ) is failed.\n", ClSound_ActiveStreams[i].handle);
                 return 0;
             }
-            ClSound_ActiveStreams[i].handle=-1;
+            ClSound_ActiveStreams[i].handle = -1;
         }
     }
     return 1;
 }
 unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate) {
     int i;
-    const ClBgmFiles* files;
-    if (!ClSound_Initialized) return 0;
-    if (id>=21) return 0;
-    if (!StopBgm(id)) return 0;
-    for (i=0;i<4;i++) {
-        if (ClSound_ActiveStreams[i].handle != -1) {
-            if (ClStream_IsActive(ClSound_ActiveStreams[i].handle)) continue;
-            ClSound_ActiveStreams[i].handle=-1;
-        }
-        files=(const ClBgmFiles*)kBgmDspFilenameTable;
-        if (files[id].right) {
-            ClSound_ActiveStreams[i].handle=ClStream_PlayStereo(files[id].left,files[id].right,rate);
-        } else {
-            ClSound_ActiveStreams[i].handle=ClStream_PlayMono(files[id].left,rate,0);
-        }
-        ClSound_ActiveStreams[i].id=id;
-        if (ClSound_ActiveStreams[i].handle != -1) return 1;
-        DebugPrintf("clSound::playStream( %d ) return false.\n",id);
+    const ClBgmFiles *files;
+    if (!ClSound_Initialized) {
         return 0;
     }
-    DebugPrintf("clSound::playStream( %d ) MAX_STREAM over!.\n",id);
+    if (id >= 21) {
+        return 0;
+    }
+    if (!StopBgm(id)) {
+        return 0;
+    }
+    for (i = 0; i < 4; i++) {
+        if (ClSound_ActiveStreams[i].handle != -1) {
+            if (ClStream_IsActive(ClSound_ActiveStreams[i].handle)) {
+                continue;
+            }
+            ClSound_ActiveStreams[i].handle = -1;
+        }
+        files = (const ClBgmFiles *)kBgmDspFilenameTable;
+        if (files[id].right) {
+            ClSound_ActiveStreams[i].handle = ClStream_PlayStereo(files[id].left, files[id].right, rate);
+        } else {
+            ClSound_ActiveStreams[i].handle = ClStream_PlayMono(files[id].left, rate, 0);
+        }
+        ClSound_ActiveStreams[i].id = id;
+        if (ClSound_ActiveStreams[i].handle != -1) {
+            return 1;
+        }
+        DebugPrintf("clSound::playStream( %d ) return false.\n", id);
+        return 0;
+    }
+    DebugPrintf("clSound::playStream( %d ) MAX_STREAM over!.\n", id);
     return 0;
 }
 
@@ -697,11 +707,11 @@ unsigned char g_soundGameVolume = 0x80;
 unsigned char g_soundAttractVolume = 0x80;
 #include "game/StrPcbDevice.h"
 
-static inline void ResetVoice(ClSoundVoice* voice) {
-    voice->id=-1;
-    voice->group=255;
-    voice->category=255;
-    voice->flags=0;
+static inline void ResetVoice(ClSoundVoice *voice) {
+    voice->id = -1;
+    voice->group = 255;
+    voice->category = 255;
+    voice->flags = 0;
 }
 
 /* Marks a queued sound as released and moves it up behind the ones released
@@ -709,12 +719,16 @@ static inline void ResetVoice(ClSoundVoice* voice) {
 static inline void SoundQueue_Stop(unsigned int id) {
     int i;
     for (i = 0; i < SOUND_QUEUE_LEN; i++) {
-        if (g_soundQueue[i].id == 0xFFFFFFFF) break;
+        if (g_soundQueue[i].id == 0xFFFFFFFF) {
+            break;
+        }
         if (id == g_soundQueue[i].id) {
             g_soundQueue[i].state = SOUNDEVENT_RELEASED;
             g_soundQueue[i].countdown = 0;
             for (; i > 0; i--) {
-                if (g_soundQueue[i - 1].state == SOUNDEVENT_RELEASED) break;
+                if (g_soundQueue[i - 1].state == SOUNDEVENT_RELEASED) {
+                    break;
+                }
                 SoundEvent t = g_soundQueue[i];
                 g_soundQueue[i] = g_soundQueue[i - 1];
                 g_soundQueue[i - 1] = t;
@@ -727,65 +741,83 @@ static inline void SoundQueue_Stop(unsigned int id) {
 void ClSound_UpdateVoices(void) {
     int interrupts;
     int i;
-    ClSoundVoice* voice;
+    ClSoundVoice *voice;
     unsigned int id;
-    interrupts=OSDisableInterrupts();
-    for (i=0;i<32;i++) {
-        voice=&g_soundVoices[i];
-        if (voice->id == -1) continue;
-        id=voice->id & ~0x78000000;
-        if ((voice->flags & 6)==2) {
-            if (voice->handle == -1 || sndFXCheck(voice->handle)==-1) {
+    interrupts = OSDisableInterrupts();
+    for (i = 0; i < 32; i++) {
+        voice = &g_soundVoices[i];
+        if (voice->id == -1) {
+            continue;
+        }
+        id = voice->id & ~0x78000000;
+        if ((voice->flags & 6) == 2) {
+            if (voice->handle == -1 || sndFXCheck(voice->handle) == -1) {
                 ResetVoice(voice);
                 continue;
             }
-            { unsigned int step=(voice->flags >> 11)&7;
-            if (voice->volume > step) {
-                voice->volume -= step;
-                voice->flags |= 0x10;
-            } else {
-                voice->volume=0;
-                voice->flags |= 0x10;
-                voice->flags=(voice->flags & ~6)|4;
+            {
+                unsigned int step = (voice->flags >> 11) & 7;
+                if (voice->volume > step) {
+                    voice->volume -= step;
+                    voice->flags |= 0x10;
+                } else {
+                    voice->volume = 0;
+                    voice->flags |= 0x10;
+                    voice->flags = (voice->flags & ~6) | 4;
+                }
             }
-            }
-        } else if ((voice->flags & 6)==4) {
-            if (voice->handle == -1 || sndFXCheck(voice->handle)==-1) {
+        } else if ((voice->flags & 6) == 4) {
+            if (voice->handle == -1 || sndFXCheck(voice->handle) == -1) {
                 ResetVoice(voice);
                 continue;
             }
             if (voice->volume) {
-                voice->volume=0;
+                voice->volume = 0;
                 voice->flags |= 0x10;
             } else {
-                if (sndFXKeyOff(voice->handle)) ResetVoice(voice);
+                if (sndFXKeyOff(voice->handle)) {
+                    ResetVoice(voice);
+                }
                 continue;
             }
         } else {
-            if (voice->delay) voice->delay--;
+            if (voice->delay) {
+                voice->delay--;
+            }
             if (voice->handle == -1) {
                 if (voice->id != 1 && voice->id != 2) {
                     if (voice->category == 0 || voice->category == 1) {
                         float gain = 0.0078125f;
-                        voice->handle=sndFXStartEx(g_soundDefs[id].effect,(int)((float)g_soundDefs[id].volume*((float)g_backupData.seGain*gain)),255,0);
+                        voice->handle = sndFXStartEx(
+                            g_soundDefs[id].effect,
+                            (int)((float)g_soundDefs[id].volume * ((float)g_backupData.seGain * gain)), 255,
+                            0);
                     } else {
-                        voice->handle=sndFXStartEx(g_soundDefs[id].effect,g_soundDefs[id].volume,255,0);
+                        voice->handle = sndFXStartEx(g_soundDefs[id].effect, g_soundDefs[id].volume, 255, 0);
                     }
                 } else {
-                    voice->handle=sndFXStartEx(g_soundDefs[id].effect,g_soundDefs[id].volume,255,0);
+                    voice->handle = sndFXStartEx(g_soundDefs[id].effect, g_soundDefs[id].volume, 255, 0);
                 }
                 if (voice->handle == -1) {
-                    DebugPrintf("sndFXStart( %d ) is failed.\n",g_soundDefs[id].effect);
+                    DebugPrintf("sndFXStart( %d ) is failed.\n", g_soundDefs[id].effect);
                     continue;
                 }
-            } else if (sndFXCheck(voice->handle)==-1) {
-                voice->handle=-1;
-                if ((g_soundDefs[id].attributes&1) && !(voice->flags&0x400)) {
-                    voice->flags |= ((g_soundDefs[id].attributes&2)?0:0x200)|0x410;
-                    if (voice->pan != 64) voice->flags |= 0x20;
-                    if (voice->surround != 64) voice->flags |= 0x40;
-                    if (voice->pitch != 0x2000) voice->flags |= 0x80;
-                    if (voice->speed != 0x2000) voice->flags |= 0x100;
+            } else if (sndFXCheck(voice->handle) == -1) {
+                voice->handle = -1;
+                if ((g_soundDefs[id].attributes & 1) && !(voice->flags & 0x400)) {
+                    voice->flags |= ((g_soundDefs[id].attributes & 2) ? 0 : 0x200) | 0x410;
+                    if (voice->pan != 64) {
+                        voice->flags |= 0x20;
+                    }
+                    if (voice->surround != 64) {
+                        voice->flags |= 0x40;
+                    }
+                    if (voice->pitch != 0x2000) {
+                        voice->flags |= 0x80;
+                    }
+                    if (voice->speed != 0x2000) {
+                        voice->flags |= 0x100;
+                    }
                     continue;
                 }
                 SoundQueue_Stop(voice->id);
@@ -796,10 +828,13 @@ void ClSound_UpdateVoices(void) {
         if (voice->flags & 0x3f0) {
             if (voice->flags & 0x10) {
                 unsigned int volume;
-                unsigned char scaled=(g_soundSystemVolume*(voice->volume*voice->scale)) >> 14;
-                if (g_soundDefs[id].mode==0) volume=(unsigned char)Clamp_Int(scaled,0,127);
-                else volume=(unsigned char)Clamp_Int(scaled,0,127);
-                if (voice->id != 1 && voice->id != 2 && (voice->category==0 || voice->category==1)) {
+                unsigned char scaled = (g_soundSystemVolume * (voice->volume * voice->scale)) >> 14;
+                if (g_soundDefs[id].mode == 0) {
+                    volume = (unsigned char)Clamp_Int(scaled, 0, 127);
+                } else {
+                    volume = (unsigned char)Clamp_Int(scaled, 0, 127);
+                }
+                if (voice->id != 1 && voice->id != 2 && (voice->category == 0 || voice->category == 1)) {
                     float gain, level, setting, product;
                     gain = 0.0078125f;
                     level = (float)(unsigned char)volume;
@@ -807,16 +842,31 @@ void ClSound_UpdateVoices(void) {
                     product = level * setting;
                     volume = (int)(product * gain);
                 }
-                sndFXCtrl(voice->handle,7,volume);
+                sndFXCtrl(voice->handle, 7, volume);
                 voice->flags &= ~0x10;
             }
-            if (voice->flags & 0x20) { sndFXCtrl(voice->handle,10,voice->pan); voice->flags &= ~0x20; }
-            if (voice->flags & 0x40) { sndFXCtrl(voice->handle,0x83,voice->surround); voice->flags &= ~0x40; }
-            if (voice->flags & 0x80) { sndFXCtrl14(voice->handle,0x80,voice->pitch); voice->flags &= ~0x80; }
-            if (voice->flags & 0x100) { sndFXCtrl14(voice->handle,0x84,voice->speed); voice->flags &= ~0x100; }
+            if (voice->flags & 0x20) {
+                sndFXCtrl(voice->handle, 10, voice->pan);
+                voice->flags &= ~0x20;
+            }
+            if (voice->flags & 0x40) {
+                sndFXCtrl(voice->handle, 0x83, voice->surround);
+                voice->flags &= ~0x40;
+            }
+            if (voice->flags & 0x80) {
+                sndFXCtrl14(voice->handle, 0x80, voice->pitch);
+                voice->flags &= ~0x80;
+            }
+            if (voice->flags & 0x100) {
+                sndFXCtrl14(voice->handle, 0x84, voice->speed);
+                voice->flags &= ~0x100;
+            }
             if (voice->flags & 0x200) {
-                if (g_soundReverbOn) sndFXCtrl(voice->handle,0x5b,127);
-                else sndFXCtrl(voice->handle,0x5b,0);
+                if (g_soundReverbOn) {
+                    sndFXCtrl(voice->handle, 0x5b, 127);
+                } else {
+                    sndFXCtrl(voice->handle, 0x5b, 0);
+                }
                 voice->flags &= ~0x200;
             }
         }
@@ -842,9 +892,9 @@ static Vec s_listenerForward = {0.0f, 0.0f, 0.0f};
 typedef struct ListenerPos { Vec pos; float w; } ListenerPos;
 static ListenerPos s_listenerPos = {{0.0f, 0.0f, 0.0f}, 0.0f};
 
-unsigned char ClSound_Update3DVoice(int index, const Vec* position) {
+unsigned char ClSound_Update3DVoice(int index, const Vec *position) {
     unsigned int sound_id;
-    const ClSoundDef* definition;
+    const ClSoundDef *definition;
     Vec delta;
     float near_distance, far_distance, distance;
     int volume, pan, surround;
@@ -854,22 +904,44 @@ unsigned char ClSound_Update3DVoice(int index, const Vec* position) {
     far_distance = definition->far_distance;
     PSVECSubtract(position, &s_listenerPos.pos, &delta);
     distance = PSVECMag(&delta);
-    if (distance >= far_distance) { volume=0; surround=pan=64; }
-    else {
-        if (distance <= near_distance) volume=127;
-        else volume=(int)(127.0f-127.0f*((distance-near_distance)/(far_distance-near_distance)));
-        distance=PSVECDotProduct(&delta, &s_listenerRight);
-        if (distance >= near_distance) pan=0;
-        else if (distance <= -near_distance) pan=127;
-        else pan=(int)(64.0f-63.0f*(distance/near_distance));
-        distance=PSVECDotProduct(&delta, &s_listenerForward);
-        if (distance >= near_distance) surround=127;
-        else if (distance <= -near_distance) surround=0;
-        else surround=(int)(64.0f+63.0f*(distance/near_distance));
+    if (distance >= far_distance) {
+        volume = 0;
+        surround = pan = 64;
+    } else {
+        if (distance <= near_distance) {
+            volume = 127;
+        } else {
+            volume = (int)(127.0f - 127.0f * ((distance - near_distance) / (far_distance - near_distance)));
+        }
+        distance = PSVECDotProduct(&delta, &s_listenerRight);
+        if (distance >= near_distance) {
+            pan = 0;
+        } else if (distance <= -near_distance) {
+            pan = 127;
+        } else {
+            pan = (int)(64.0f - 63.0f * (distance / near_distance));
+        }
+        distance = PSVECDotProduct(&delta, &s_listenerForward);
+        if (distance >= near_distance) {
+            surround = 127;
+        } else if (distance <= -near_distance) {
+            surround = 0;
+        } else {
+            surround = (int)(64.0f + 63.0f * (distance / near_distance));
+        }
     }
-    if ((unsigned char)volume != g_soundVoices[index].volume) { g_soundVoices[index].volume=volume; g_soundVoices[index].flags |= 0x10; }
-    if ((unsigned char)pan != g_soundVoices[index].pan) { g_soundVoices[index].pan=pan; g_soundVoices[index].flags |= 0x20; }
-    if ((unsigned char)surround != g_soundVoices[index].surround) { g_soundVoices[index].surround=surround; g_soundVoices[index].flags |= 0x40; }
+    if ((unsigned char)volume != g_soundVoices[index].volume) {
+        g_soundVoices[index].volume = volume;
+        g_soundVoices[index].flags |= 0x10;
+    }
+    if ((unsigned char)pan != g_soundVoices[index].pan) {
+        g_soundVoices[index].pan = pan;
+        g_soundVoices[index].flags |= 0x20;
+    }
+    if ((unsigned char)surround != g_soundVoices[index].surround) {
+        g_soundVoices[index].surround = surround;
+        g_soundVoices[index].flags |= 0x40;
+    }
     return 1;
 }
 
@@ -1027,7 +1099,6 @@ unsigned char ClSound_SetPos(unsigned int id, const Vec *pos) {
     return 1;
 }
 
-
 unsigned char ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     int i;
     if (!ClSound_Initialized) {
@@ -1064,10 +1135,11 @@ unsigned char ClSound_IsActive(unsigned int id) {
     return 0;
 }
 
-
 unsigned char ClSound_StopAll(void) {
     int i;
-    if (!ClSound_Initialized) return 1;
+    if (!ClSound_Initialized) {
+        return 1;
+    }
     for (i = 0; i < 32; i++) {
         ClSoundVoice *s = &g_soundVoices[i];
         if (s->id != 0xFFFFFFFF && !(s->flags & 6)) {
@@ -1080,7 +1152,9 @@ unsigned char ClSound_StopAll(void) {
 
 unsigned char ClSound_StopGroup(unsigned int group) {
     int i;
-    if (!ClSound_Initialized) return 1;
+    if (!ClSound_Initialized) {
+        return 1;
+    }
     for (i = 0; i < 32; i++) {
         ClSoundVoice *s = &g_soundVoices[i];
         if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & 6)) {
@@ -1107,7 +1181,9 @@ unsigned char ClSound_Stop(unsigned int id) {
 unsigned char ClSound_FadeOutGroup(unsigned int group, unsigned char speed) {
     int i;
     unsigned int v;
-    if (!ClSound_Initialized) return 1;
+    if (!ClSound_Initialized) {
+        return 1;
+    }
     v = ClampU8(speed, 1, 7) << 11;
     for (i = 0; i < 32; i++) {
         ClSoundVoice *s = &g_soundVoices[i];
@@ -1134,12 +1210,15 @@ unsigned char ClSound_FadeOut(unsigned int id, unsigned char speed) {
     return 1;
 }
 
-
 static inline int SoundQueue_Find(unsigned int id) {
     int i;
     for (i = 0; i < SOUND_QUEUE_LEN; i++) {
-        if (g_soundQueue[i].id == 0xFFFFFFFF) return -1;
-        if (id == g_soundQueue[i].id) return i;
+        if (g_soundQueue[i].id == 0xFFFFFFFF) {
+            return -1;
+        }
+        if (id == g_soundQueue[i].id) {
+            return i;
+        }
     }
     return -1;
 }
@@ -1199,7 +1278,9 @@ unsigned char SoundMgr_Play(unsigned int id) {
         }
     }
     for (i = 0; i < 32; i++) {
-        if (g_soundVoices[i].flags == 0) break;
+        if (g_soundVoices[i].flags == 0) {
+            break;
+        }
     }
     if (i >= 32) {
         return 0;
@@ -1227,42 +1308,66 @@ unsigned char SoundMgr_Play(unsigned int id) {
  * refresh, the weather variant picker and the fog/listener basis update. The
  * unit owns the listener vectors (.data 0x80495F20..0x80495F48). */
 
-unsigned char ClSound_Calc3DParams(unsigned int id, const Vec* position, unsigned char* volume, unsigned char* pan, unsigned char* surround) {
+unsigned char ClSound_Calc3DParams(unsigned int id, const Vec *position, unsigned char *volume,
+                                   unsigned char *pan, unsigned char *surround) {
     Vec delta;
     float near_distance, far_distance, distance;
-    if (!ClSound_Initialized) return 0;
-    if (!position) return 0;
+    if (!ClSound_Initialized) {
+        return 0;
+    }
+    if (!position) {
+        return 0;
+    }
     id &= ~0x78000000;
-    if (id >= 490) return 0;
+    if (id >= 490) {
+        return 0;
+    }
     near_distance = g_soundDefs[id].near_distance;
     far_distance = g_soundDefs[id].far_distance;
     PSVECSubtract(position, &s_listenerPos.pos, &delta);
     distance = PSVECMag(&delta);
     if (distance >= far_distance) {
-        if (volume) *volume = 0;
-        if (pan) *pan = 64;
-        if (surround) *surround = 64;
+        if (volume) {
+            *volume = 0;
+        }
+        if (pan) {
+            *pan = 64;
+        }
+        if (surround) {
+            *surround = 64;
+        }
     } else {
         if (volume) {
-            if (distance <= near_distance) *volume = 127;
-            else *volume = (int)(127.0f - 127.0f * ((distance-near_distance)/(far_distance-near_distance)));
+            if (distance <= near_distance) {
+                *volume = 127;
+            } else {
+                *volume =
+                    (int)(127.0f - 127.0f * ((distance - near_distance) / (far_distance - near_distance)));
+            }
         }
         if (pan) {
             distance = PSVECDotProduct(&delta, &s_listenerRight);
-            if (distance >= near_distance) *pan = 0;
-            else if (distance <= -near_distance) *pan = 127;
-            else *pan = (int)(64.0f - 63.0f*(distance/near_distance));
+            if (distance >= near_distance) {
+                *pan = 0;
+            } else if (distance <= -near_distance) {
+                *pan = 127;
+            } else {
+                *pan = (int)(64.0f - 63.0f * (distance / near_distance));
+            }
         }
         if (surround) {
             distance = PSVECDotProduct(&delta, &s_listenerForward);
-            if (distance >= near_distance) *surround = 127;
-            else if (distance <= -near_distance) *surround = 0;
-            else *surround = (int)(64.0f + 63.0f*(distance/near_distance));
+            if (distance >= near_distance) {
+                *surround = 127;
+            } else if (distance <= -near_distance) {
+                *surround = 0;
+            } else {
+                *surround = (int)(64.0f + 63.0f * (distance / near_distance));
+            }
         }
     }
     return 1;
 }
-
 
 void ClSound_SetReverb(unsigned char on) {
     int i;
@@ -1272,7 +1377,8 @@ void ClSound_SetReverb(unsigned char on) {
     g_soundReverbOn = on;
     for (i = 0; i < 32; i++) {
         if (g_soundVoices[i].id != -1) {
-            g_soundVoices[i].flags |= (g_soundDefs[g_soundVoices[i].id & ~0x78000000].attributes & 2) ? 0 : 0x200;
+            g_soundVoices[i].flags |=
+                (g_soundDefs[g_soundVoices[i].id & ~0x78000000].attributes & 2) ? 0 : 0x200;
         }
     }
 }
@@ -1323,7 +1429,6 @@ void ClSound_UpdateListenerFromCourseCamera(void) {
         s_listenerPos.pos.z += 50.0f * s_listenerForward.z;
     }
 }
-
 
 void ClSound_SetAttractMode(unsigned char on) {
     if (g_soundAttractMode != on) {
@@ -1379,7 +1484,9 @@ static inline void DrawSoundEvents(void) {
     row = 0;
     event = g_soundQueue;
     for (i = row; i < SOUND_QUEUE_LEN; i++, event++) {
-        if (event->id == 0xffffffff) break;
+        if (event->id == 0xffffffff) {
+            break;
+        }
         /* id with the bank field (bits 27..30) masked out, and the bank */
         sprintf(text, "ID:%03d(%d)", event->id & ~0x78000000, (event->id & 0x78000000) >> 27);
         switch (event->state) {
@@ -1397,15 +1504,18 @@ static inline void DrawSoundEvents(void) {
             break;
         }
         row++;
-        if (row >= 29) break;
+        if (row >= 29) {
+            break;
+        }
     }
     OverlayText_SetColor(7);
 }
 
 void ClSound_DrawDebugEvents(void) {
-    if (ClSound_Initialized) DrawSoundEvents();
+    if (ClSound_Initialized) {
+        DrawSoundEvents();
+    }
 }
-
 
 static inline void UpdateSoundEvents(void) {
     SoundEvent *next;
@@ -1413,14 +1523,20 @@ static inline void UpdateSoundEvents(void) {
 
     i = 0;
     while (i < SOUND_QUEUE_LEN) {
-        if (g_soundQueue[i].id == 0xffffffff) break;
+        if (g_soundQueue[i].id == 0xffffffff) {
+            break;
+        }
         if (g_soundQueue[i].state == SOUNDEVENT_PENDING) {
-            if (g_soundQueue[i].countdown != 0) g_soundQueue[i].countdown--;
-            else g_soundQueue[i].state = SOUNDEVENT_ACTIVE;
+            if (g_soundQueue[i].countdown != 0) {
+                g_soundQueue[i].countdown--;
+            } else {
+                g_soundQueue[i].state = SOUNDEVENT_ACTIVE;
+            }
         }
         if (g_soundQueue[i].state == SOUNDEVENT_RELEASED) {
-            if (g_soundQueue[i].countdown != 0) g_soundQueue[i].countdown--;
-            else {
+            if (g_soundQueue[i].countdown != 0) {
+                g_soundQueue[i].countdown--;
+            } else {
                 for (j = i; j < SOUND_QUEUE_LEN - 1; j++) {
                     next = &g_soundQueue[j + 1];
                     g_soundQueue[j].id = next->id;
@@ -1438,8 +1554,10 @@ static inline void UpdateActiveStreams(void) {
     int k;
 
     for (k = 0; k < 4; k++) {
-        if (ClSound_ActiveStreams[k].handle != 0xffffffff && !ClStream_IsActive(ClSound_ActiveStreams[k].handle))
+        if (ClSound_ActiveStreams[k].handle != 0xffffffff &&
+            !ClStream_IsActive(ClSound_ActiveStreams[k].handle)) {
             ClSound_ActiveStreams[k].handle = 0xffffffff;
+        }
     }
 }
 
@@ -1488,7 +1606,6 @@ void ClSound_Shutdown(void) {
     }
 }
 
-
 /* Separate objects let MWCC retain the shared BSS base and subobject addresses. */
 unsigned long g_aramBlockLengths[2];
 static SND_AUX_REVERBHI ClSound_ReverbHI;
@@ -1524,32 +1641,38 @@ static inline void LoadSoundFile(const char *name, void **output) {
                 DebugPrintf("ERROR: Failed to read data from '%s'\n", name);
                 OSFreeToHeap(__OSCurrHeap, data);
                 data = 0;
-            } else DVDClose(&file);
+            } else {
+                DVDClose(&file);
+            }
         }
     }
     *output = data;
 }
 static inline void PrepareEffects(SND_AUX_REVERBHI *reverb, SND_AUX_CHORUS *chorus) {
-        reverb->tempDisableFX = 0;
-        reverb->time = 5.0f;
-        reverb->preDelay = 0.1f;
-        reverb->damping = 0.6f;
-        reverb->coloration = 0.9f;
-        reverb->crosstalk = 0.0f;
-        reverb->mix = 0.5f;
-        chorus->baseDelay = 15;
-        chorus->variation = 0;
-        chorus->period = 500;
-        sndAuxCallbackPrepareReverbHI(reverb);
-        sndAuxCallbackPrepareChorus(chorus);
+    reverb->tempDisableFX = 0;
+    reverb->time = 5.0f;
+    reverb->preDelay = 0.1f;
+    reverb->damping = 0.6f;
+    reverb->coloration = 0.9f;
+    reverb->crosstalk = 0.0f;
+    reverb->mix = 0.5f;
+    chorus->baseDelay = 15;
+    chorus->variation = 0;
+    chorus->period = 500;
+    sndAuxCallbackPrepareReverbHI(reverb);
+    sndAuxCallbackPrepareChorus(chorus);
 }
 static inline void ResetEvents(SoundEvent *events) {
     int i;
-    for (i = 0; i < SOUND_QUEUE_LEN; i++) events[i].id = -1;
+    for (i = 0; i < SOUND_QUEUE_LEN; i++) {
+        events[i].id = -1;
+    }
 }
 static inline void ResetStreams(ClStreamSlot *streams) {
     int i;
-    for (i = 0; i < 4; i++) streams[i].id = -1;
+    for (i = 0; i < 4; i++) {
+        streams[i].id = -1;
+    }
 }
 void ClSound_InitSoundSystem(void) {
     void *samples;
@@ -1568,20 +1691,32 @@ void ClSound_InitSoundSystem(void) {
             sndSetHooks(&hooks);
             sndInit(64, 0, 64, 1, 0, 0xc00000);
             LoadSoundFile("sounddata.pool", &g_sndPoolData);
-            if (!g_sndPoolData) goto fail;
+            if (!g_sndPoolData) {
+                goto fail;
+            }
             LoadSoundFile("sounddata.proj", &g_sndProjectData);
-            if (!g_sndProjectData) goto fail;
+            if (!g_sndProjectData) {
+                goto fail;
+            }
             LoadSoundFile("sounddata.sdir", &g_sndSampleDir);
-            if (!g_sndSampleDir) goto fail;
+            if (!g_sndSampleDir) {
+                goto fail;
+            }
             LoadSoundFile("sounddata.samp", &samples);
-            if (!samples) goto fail;
+            if (!samples) {
+                goto fail;
+            }
             for (i = 0; i < 22; i++) {
                 int group = sSoundGroups[i];
-                if (group >= 0) sndPushGroup(g_sndProjectData, (unsigned short)group, samples, g_sndSampleDir, g_sndPoolData);
+                if (group >= 0) {
+                    sndPushGroup(g_sndProjectData, (unsigned short)group, samples, g_sndSampleDir,
+                                 g_sndPoolData);
+                }
             }
             OSFreeToHeap(__OSCurrHeap, samples);
             PrepareEffects(&ClSound_ReverbHI, &ClSound_Chorus);
-            sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &ClSound_ReverbHI, 255, 0, sndAuxCallbackChorus, &ClSound_Chorus, 255, 0);
+            sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &ClSound_ReverbHI, 255, 0,
+                                         sndAuxCallbackChorus, &ClSound_Chorus, 255, 0);
             sndVolume(127, 0, 255);
             for (i = 0; i < 32; i++) {
                 g_soundVoices[i].id = -1;
@@ -1596,11 +1731,19 @@ void ClSound_InitSoundSystem(void) {
             ClStream_SetAttractMode(g_soundAttractMode);
             ClSound_Initialized = 1;
             return;
-    fail:
-            if (g_sndPoolData) OSFreeToHeap(__OSCurrHeap, g_sndPoolData);
-            if (g_sndProjectData) OSFreeToHeap(__OSCurrHeap, g_sndProjectData);
-            if (g_sndSampleDir) OSFreeToHeap(__OSCurrHeap, g_sndSampleDir);
-            if (samples) OSFreeToHeap(__OSCurrHeap, samples);
+        fail:
+            if (g_sndPoolData) {
+                OSFreeToHeap(__OSCurrHeap, g_sndPoolData);
+            }
+            if (g_sndProjectData) {
+                OSFreeToHeap(__OSCurrHeap, g_sndProjectData);
+            }
+            if (g_sndSampleDir) {
+                OSFreeToHeap(__OSCurrHeap, g_sndSampleDir);
+            }
+            if (samples) {
+                OSFreeToHeap(__OSCurrHeap, samples);
+            }
             g_sndPoolData = 0;
             g_sndProjectData = 0;
             g_sndSampleDir = 0;

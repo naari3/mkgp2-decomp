@@ -28,7 +28,9 @@ clMnCardT00::~clMnCardT00() {}
 
 extern "C" clMnCardT00 *clMnCardT00_Create(int id) { return new clMnCardT00(id); }
 
-void clMnCardT00::Finish() { delete this; }
+void clMnCardT00::Finish() {
+    delete this;
+}
 
 void clMnCardT00::CleanCard() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
@@ -96,8 +98,8 @@ void clMnCardT00::ReadCard() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     int step = subState;
     /* Per error: the popup for the first tries, then the one after three. */
-    int popups[8] = {POPUP_TRY_OTHER_CARD_C, POPUP_NO_CARD_C, POPUP_TRY_OTHER_CARD_D, POPUP_NO_CARD_D,
-                     POPUP_CHECK_CARD_SIDE,  POPUP_NO_CARD_A, POPUP_TRY_OTHER_CARD_B, POPUP_NO_CARD_B};
+    int popups[8] = { POPUP_TRY_OTHER_CARD_C, POPUP_NO_CARD_C, POPUP_TRY_OTHER_CARD_D, POPUP_NO_CARD_D,
+                      POPUP_CHECK_CARD_SIDE,  POPUP_NO_CARD_A, POPUP_TRY_OTHER_CARD_B, POPUP_NO_CARD_B };
     int popup;
     int sel;
 
@@ -378,4 +380,6 @@ void clMnCardT00::Update() {
     list->Update();
 }
 
-void clMnCardT00::Draw() { list->Draw(); }
+void clMnCardT00::Draw() {
+    list->Draw();
+}

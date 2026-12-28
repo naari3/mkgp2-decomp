@@ -52,24 +52,34 @@ clWCSnow::~clWCSnow() {
 static inline SnowParticle *FindFree(clWCSnow *o) {
     int i;
     for (i = 0; i < 50; i++) {
-        if (o->particles[i].active == 0) return &o->particles[i];
+        if (o->particles[i].active == 0) {
+            return &o->particles[i];
+        }
     }
     return 0;
 }
 static inline float RandomX(clWCSnow *o, float lo, float hi) {
-    if (o->randomX >= 64) o->randomX = 0;
+    if (o->randomX >= 64) {
+        o->randomX = 0;
+    }
     return (hi - lo) * g_randTable64[o->randomX++] + lo;
 }
 static inline float RandomY(clWCSnow *o, float lo, float hi) {
-    if (o->randomY >= 48) o->randomY = 0;
+    if (o->randomY >= 48) {
+        o->randomY = 0;
+    }
     return (hi - lo) * g_randTable48[o->randomY++] + lo;
 }
 static inline float RandomDelay(clWCSnow *o, float lo, float hi) {
-    if (o->randomDelay >= 64) o->randomDelay = 0;
+    if (o->randomDelay >= 64) {
+        o->randomDelay = 0;
+    }
     return (hi - lo) * g_randTable64[o->randomDelay++] + lo;
 }
 static inline float RandomParam(clWCSnow *o, float lo, float hi) {
-    if (o->randomParam >= 48) o->randomParam = 0;
+    if (o->randomParam >= 48) {
+        o->randomParam = 0;
+    }
     return (hi - lo) * g_randTable48[o->randomParam++] + lo;
 }
 
@@ -88,18 +98,32 @@ static inline void UpdateParticles(clWCSnow *o, float motion) {
             if (q->active) {
                 float speed;
                 q->angle += q->angularSpeed;
-                if (motion > 0.0f) q->depth += motion;
+                if (motion > 0.0f) {
+                    q->depth += motion;
+                }
                 speed = q->speed;
                 q->x = q->amplitude * LUT_Sin12Bit(q->angle) + q->x;
-                if (q->x < 0.0f) q->x += 1.0f;
-                if (q->x > 1.0f) q->x -= 1.0f;
+                if (q->x < 0.0f) {
+                    q->x += 1.0f;
+                }
+                if (q->x > 1.0f) {
+                    q->x -= 1.0f;
+                }
                 q->y += speed;
                 if (q->depth < -65.0f) {
-                    if (o->enabled) { q->depth = -3.0f; q->alpha = 0.0f; }
-                    else q->active = 0;
+                    if (o->enabled) {
+                        q->depth = -3.0f;
+                        q->alpha = 0.0f;
+                    } else {
+                        q->active = 0;
+                    }
                 } else if (q->depth > -3.0f) {
-                    if (o->enabled) { q->depth = -65.0f; q->alpha = 0.0f; }
-                    else q->active = 0;
+                    if (o->enabled) {
+                        q->depth = -65.0f;
+                        q->alpha = 0.0f;
+                    } else {
+                        q->active = 0;
+                    }
                 } else if (q->depth < -60.0f || q->depth > -5.0f) {
                     q->alpha = 0.0f;
                 } else if (q->depth < -55.0f) {
@@ -109,7 +133,9 @@ static inline void UpdateParticles(clWCSnow *o, float motion) {
                 } else {
                     q->alpha = 1.0f;
                 }
-                if (q->y > 1.0f) q->active = 0;
+                if (q->y > 1.0f) {
+                    q->active = 0;
+                }
             }
         }
     }
@@ -123,7 +149,9 @@ void clWCSnow::Update() {
     float motion = 0.0f;
     wasEnabled = enabled;
     scene = GetCourseScene3D();
-    if (scene == 0) return;
+    if (scene == 0) {
+        return;
+    }
     if (reset) {
         scene->GetEyePosition(&position);
         reset = 0;
@@ -144,8 +172,11 @@ void clWCSnow::Update() {
             PSVECNormalize(&direction, &direction);
             motion = PSVECDotProduct(&delta, &direction);
             if (motion > 0.0f) {
-                if (enabled) motion *= 0.05f;
-                else motion *= 0.3f;
+                if (enabled) {
+                    motion *= 0.05f;
+                } else {
+                    motion *= 0.3f;
+                }
             }
         }
     }
@@ -157,7 +188,9 @@ void clWCSnow::Update() {
             randomDelay = 0;
             for (i = 0; i < 25; i++) {
                 p = FindFree(this);
-                if (p == 0) break;
+                if (p == 0) {
+                    break;
+                }
                 p->active = 1;
                 p->x = RandomX(this, 0.0f, 1.0f);
                 p->y = RandomY(this, 0.0f, 1.0f);
@@ -193,7 +226,7 @@ void clWCSnow::Draw() {
     SnowParticle *p;
     clCamera *scene;
     int i;
-    float (*view)[4];
+    float(*view)[4];
     float width;
     float height;
     scene = GetCourseScene3D();
@@ -219,8 +252,12 @@ void clWCSnow::Draw() {
                 PSMTXScale(m, 0.1f, 0.1f, 0.1f);
                 PSMTXConcat(m, view, m);
                 float z, py, px;
-                px = pos.x; py = pos.y; z = pos.z;
-                m[0][3] = px; m[1][3] = py; m[2][3] = z;
+                px = pos.x;
+                py = pos.y;
+                z = pos.z;
+                m[0][3] = px;
+                m[1][3] = py;
+                m[2][3] = z;
                 model->SetColorAlphaOnly(p->alpha, 0);
                 ch.PushTransform(m);
             }

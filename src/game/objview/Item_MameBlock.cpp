@@ -123,7 +123,9 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             state->u1C.gravity = 0.0f;
             self->subStep++;
         case 1:
-            if (state->timers[0] == 0) self->subStep++;
+            if (state->timers[0] == 0) {
+                self->subStep++;
+            }
             break;
         }
         {
@@ -131,18 +133,26 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             value = state->u14.t;
             step = 0.2f;
             state->u14.t = value + step;
-            if (1.0f < state->u14.t) state->u14.t = 1.0f;
+            if (1.0f < state->u14.t) {
+                state->u14.t = 1.0f;
+            }
         }
-        if (state->timers[0] == 0) state->u1C.gravity += -0.1f;
+        if (state->timers[0] == 0) {
+            state->u1C.gravity += -0.1f;
+        }
         {
             float gravity, lift;
             lift = state->u18.lift;
             gravity = state->u1C.gravity;
             state->u18.lift = lift + gravity;
-            if (state->u18.lift <= 0.0f) state->u18.lift = 0.0f;
+            if (state->u18.lift <= 0.0f) {
+                state->u18.lift = 0.0f;
+            }
         }
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
-        joint.y += self->scale + (state->u18.lift + kMameBlockCharacterLift[KartCharacterParam_GetIdentityIndex(state->target)]);
+        joint.y +=
+            self->scale +
+            (state->u18.lift + kMameBlockCharacterLift[KartCharacterParam_GetIdentityIndex(state->target)]);
         Vec3_Lerp(&self->position, joint, self->position, state->u14.t);
         if (state->u18.lift <= 0.0f) {
             result = KartItem_QueryEffectStateFromIse(state->target);
@@ -163,7 +173,9 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             case ITEMCOLL_BLOCKED:
                 RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(self));
             case ITEMCOLL_DEFLECTED:
-                if (result == ITEMCOLL_DEFLECTED) RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(self));
+                if (result == ITEMCOLL_DEFLECTED) {
+                    RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(self));
+                }
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 break;
             case ITEMCOLL_NO_HIT:
@@ -173,7 +185,9 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 Vec3_Subtract_DestFirst(&state->anchor, &self->position, &root);
                 return;
             }
-            if (state->u00.count != 0) state->u00.count--;
+            if (state->u00.count != 0) {
+                state->u00.count--;
+            }
             if (state->u00.count != 0) {
                 self->subStep = 0;
             } else {
@@ -187,7 +201,9 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     case 2:
         switch (self->subStep) {
         case 0:
-            if (state->u00.count == 0) state->u14.vy = 2.0f;
+            if (state->u00.count == 0) {
+                state->u14.vy = 2.0f;
+            }
             state->timers[0] = 10;
             self->subStep++;
             break;
@@ -244,7 +260,8 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     accel = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
     Item_AccelClampVelocity(self, accel, maxv);
     Item_EaseScale(self, 2.0f);
-    state->target = FindNearestDriverWithinConeAndRadius(self->position, state->driver, 0, Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);
+    state->target = FindNearestDriverWithinConeAndRadius(self->position, state->driver, 0,
+                                                         Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);
     if (state->target != 0) {
         self->hitState = ITEMHIT_OFF;
         ItemTracker_ReleaseLock(self);
@@ -302,8 +319,7 @@ float g_mameBlockHeldScale = 2.0f;
 #include "game/ItemTicks.h"
 /* Item.h functions, see the note at the top */
 struct SpriteSlot;
-static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state)
-{
+static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     switch (self->subStep) {
     case 0:
         Item_ShowFadingIn(self);
@@ -313,8 +329,11 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state)
         break;
     }
     Item_RenderHandheldByCharacter(self, g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
-    if (FinalLapCoinJump_CheckActiveForObject(state->driver)) self->sprite.animated = 0;
-    else self->sprite.animated = 1;
+    if (FinalLapCoinJump_CheckActiveForObject(state->driver)) {
+        self->sprite.animated = 0;
+    } else {
+        self->sprite.animated = 1;
+    }
     switch (state->launch) {
     case 1:
         self->sprite.animated = 1;
@@ -385,4 +404,3 @@ void Item_Tick_MameBlock(ItemObject *self) {
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(state->timers);
 }
-

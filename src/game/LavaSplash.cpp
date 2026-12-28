@@ -69,7 +69,6 @@ clLavaLake::clLavaLake() {
 }
 clLavaLake::~clLavaLake() {}
 
-
 clLavaSplash::clLavaSplash() {
     int i;
     char name[0x20];
@@ -94,9 +93,15 @@ clLavaSplash::clLavaSplash() {
 }
 
 clLavaSplash::~clLavaSplash() {
-    if (fluidIn) delete fluidIn;
-    if (fluidOut) delete fluidOut;
-    if (drop) delete drop;
+    if (fluidIn) {
+        delete fluidIn;
+    }
+    if (fluidOut) {
+        delete fluidOut;
+    }
+    if (drop) {
+        delete drop;
+    }
     DebugPrintf(" DeleteMapEffect : clLavaSplash\n");
 }
 

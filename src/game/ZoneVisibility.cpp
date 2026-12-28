@@ -25,22 +25,32 @@ void ZoneVisibility::Update() {
     Vec pos;
     unsigned int mask;
     Zone *zone;
-    if (!this->zones) return;
+    if (!this->zones) {
+        return;
+    }
     clCamera *scene = GetCourseScene3D();
-    if (!scene) return;
+    if (!scene) {
+        return;
+    }
     scene->GetEyePosition(&pos);
     this->cur = -1;
     for (zone = this->zones; zone; zone = zone->next) {
         unsigned char contains;
-        if (zone->vol) contains = zone->vol->Contains(&pos);
-        else contains = 0;
+        if (zone->vol) {
+            contains = zone->vol->Contains(&pos);
+        } else {
+            contains = 0;
+        }
         if (contains) {
             mask = zone->GetMask();
             for (int i = 0; i < this->count; i++) {
                 HSD_JObj *joint = this->joints[i];
                 if (joint) {
-                    if (mask & (1 << i)) HSD_JObjClearFlagsAll(joint, JOBJ_HIDDEN);
-                    else HSD_JObjSetFlagsAll(joint, JOBJ_HIDDEN);
+                    if (mask & (1 << i)) {
+                        HSD_JObjClearFlagsAll(joint, JOBJ_HIDDEN);
+                    } else {
+                        HSD_JObjSetFlagsAll(joint, JOBJ_HIDDEN);
+                    }
                 }
             }
             this->cur = zone->id;
