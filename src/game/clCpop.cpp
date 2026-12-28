@@ -32,7 +32,7 @@ static inline unsigned int PackRGBA(unsigned char r, unsigned char g, unsigned c
     return (r << 24) | (g << 16) | (b << 8) | a;
 }
 
-static inline int PromptRes() { return IsCardPlayAvailable() == 1 ? 0xB1A : 0xCD7; }
+static inline int PromptRes() { return IsCardPlayAvailable() == 1 ? RES_CHALLENGE_FINISH : RES_CHALLENGE_SUCCESS; }
 
 /* Card logo bouncing in (vtable __vt__11clCpopFail1). */
 struct clCpopFail1 : clCTaskInterface {

@@ -29,7 +29,8 @@ typedef clInputInterface InputPlayer;
 
 extern "C" {
 int g_figureBTPeerAnimIds[5] = {
-    6936, 6937, 6938, 6939, 7874
+    RES_VS_WAIT_DIGIT_0, RES_VS_WAIT_DIGIT_0 + 1, RES_VS_WAIT_DIGIT_0 + 2, RES_VS_WAIT_DIGIT_0 + 3,
+    RES_VS_WAIT_DIGIT_4
 };
 struct InputManager;
 #include "game/InputMgr.h"
@@ -56,7 +57,7 @@ clFlowFigureBT::clFlowFigureBT() {
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
-    sprites[1]->SetAnimParam(0x1B18, g_figureBTPeerAnimIds[peerCount]);
+    sprites[1]->SetAnimParam(RES_VS_WAIT_DIGIT_0, g_figureBTPeerAnimIds[peerCount]);
     if (teSingleton<clMenuInput>::GetInstance()) {
         teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
@@ -69,7 +70,7 @@ clFlowFigureBT::~clFlowFigureBT() {
     DestroyRumbleController();
     ReleaseResource(RES_VS_ENTRY_OPEN);
     ReleaseResource(RES_PLATE_BLUE);
-    sprites[1]->SetAnimParam(g_figureBTPeerAnimIds[peerCount], 0x1B18);
+    sprites[1]->SetAnimParam(g_figureBTPeerAnimIds[peerCount], RES_VS_WAIT_DIGIT_0);
     delete sprites[0];
     delete sprites[1];
     delete sprites[2];

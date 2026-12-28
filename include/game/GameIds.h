@@ -472,6 +472,11 @@ enum FlowSprite {
     RES_BGIMG_MH_5A = 0xA9C, /* tpl2_BGimg_MH_5a.tpl: left part of a course backdrop */
     RES_BGIMG_MH_5B = 0xA9D,           /* tpl2_BGimg_MH_5b.tpl: its right part */
     RES_NAMCAM_PHOTO_0 = 0x2B00,       /* the name-camera photo of cabinet 1; the others follow */
+    RES_VS_WAIT_DIGIT_0 = 0x1B18,      /* tpl2_JP_sp_VSwait.tpl: gold "0" .. "3" */
+    RES_VS_WAIT_DIGIT_4 = 0x1EC2,      /* tpl2_sp_VSwait_04.tpl: gold "4", added later */
+    RES_DK_COIN_DIGIT_0 = 0x14BA,      /* tpl2_JP_DK_CHALLENGE.tpl: coin digits 0 .. 9 */
+    RES_CHALLENGE_FINISH = 0xB1A,      /* tpl2_challenge_pop.tpl: "FINISH!" */
+    RES_CHALLENGE_SUCCESS = 0xCD7,     /* tpl2_E_cp_pop.tpl: "SUCCESS!" */
     RES_VS_SKIP_ENTRY_HINT = 0x1597,   /* "対戦キャンセルボタンを押しながらコインをいれると対戦エントリーをスキップできます。" */
     RES_SOLO_PLAY_QUESTION = 0x1AEA,   /* "ひとりで遊びますか？" */
     RES_DN_DISTANCE_PANEL = 0x1B72,    /* "目標 / 現在の飛距離 / 合計" */

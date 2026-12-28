@@ -1275,7 +1275,7 @@ clFlowCCBattle::~clFlowCCBattle() {
         }
     }
     for (int i = 0; i < 10; i++) {
-        ReleaseResource(i + 0x15A6);
+        ReleaseResource(i + RES_CARDINFO_DIGIT_0);
         ReleaseResource(i + RES_WINS_DIGIT_0);
     }
 }
