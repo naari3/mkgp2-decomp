@@ -595,7 +595,7 @@ unsigned char TitleCheck_CupCleared(void)
 
 unsigned char TitleCheck_NewClearedRecord_Race(void)
 {
-    static const int courses[8] = {7, 1, 8, 2, 3, 4, 5, 6};
+    static const int courses[8] = {CUP_YI, CUP_MR, CUP_DN, CUP_DK, CUP_WC, CUP_PC, CUP_KP, CUP_RB};
     PlayerData *pd = &g_playerData;
     int base = pd->missGp == 0 ? 0 : 6;
     int j;

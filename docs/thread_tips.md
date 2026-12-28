@@ -14726,3 +14726,14 @@ with the types and headers around it (the exact change was not looked for).
 With the zero a literal again the unit owns its pool, 0x806D7380..0x806D73E0.
 So `natural:` lines in fakematch comments go stale; run them through
 tools/helpers/natdiff.py first.
+
+### The same table in several units is a static const of a header (12-28)
+
+`tools/helpers/shared_tables.py` lists objects of different units with the
+same bytes. Most were one header under several local names: seven more copies
+of the speed curves (one cut into a struct with the RGB table and the three
+zero floats in front of it), the kart's bounds and corners, clFlowChara's and
+clFlowKart's mileage and weight class tables, the item pools of card2 and
+CardSaveData_Parser, and three unused zero floats in 26 units. What is left on
+the list are non-const tables, or tables two authors wrote for themselves (no
+common neighbours in .rodata).

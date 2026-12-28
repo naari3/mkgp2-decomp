@@ -508,7 +508,7 @@ const float g_unusedRaceTimes[12] = {
     125.241f, 114.737f, 138.827f, 143.55f,
 };
 const int g_cupSlotOrder[8] = {
-    7, 1, 8, 2, 3, 4, 5, 6
+    CUP_YI, CUP_MR, CUP_DN, CUP_DK, CUP_WC, CUP_PC, CUP_KP, CUP_RB
 };
 const int g_winCountMilestones[18] = {
     1, 3, 5, 7, 10, 15, 20, 25,
