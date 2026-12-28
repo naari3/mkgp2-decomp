@@ -88,12 +88,6 @@ int Path_CountWaypointsAndSnapGround(struct Waypoint *list);
 
 #ifdef __cplusplus
 #include "game/types/PathCursor.h"
-extern "C" {
-#endif
-/* Methods of PathCursor (C++ calls the members), by the C names their symbols
- * keep: the C units call these. */
-#ifdef __cplusplus
-}
 #endif
 
 #endif

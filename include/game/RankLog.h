@@ -47,12 +47,6 @@ struct clRankLog *TitleTracker_GetOrCreateSingleton(void);
 #ifndef TESINGLETON_OWN /* for units with their own teSingleton */
 #include "game/types/clRankLog.h"
 #endif
-extern "C" {
-#endif
-/* Methods of clRankLog (C++ calls the members), by the C names their symbols
- * keep: the C units call these. */
-#ifdef __cplusplus
-}
 #endif
 
 #endif /* GAME_RANKLOG_H */

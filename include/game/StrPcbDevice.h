@@ -23,12 +23,6 @@ void StrPcb_EnsureInstance(void);
 
 #ifdef __cplusplus
 #include "game/types/StrPcb.h"
-extern "C" {
-#endif
-/* Methods of StrPcb (C++ calls the members), by the C names their symbols
- * keep: the C units call these. */
-#ifdef __cplusplus
-}
 #endif
 
 #endif /* GAME_STRPCBDEVICE_H */

@@ -41,12 +41,6 @@ void InputMgr_Shutdown(void);
 
 #ifdef __cplusplus
 #include "game/types/InputManager.h"
-extern "C" {
-#endif
-/* Methods of InputManager (C++ calls the members), by the C names their symbols
- * keep: the C units call these. */
-#ifdef __cplusplus
-}
 #endif
 
 #endif /* GAME_INPUTMGR_H */

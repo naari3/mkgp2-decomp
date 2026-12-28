@@ -8,15 +8,5 @@ struct SceneModel;
 
 struct LObjList;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-/* LObjList::ApplyForCObj under its symbol name, for the callers that keep
- * it (clCSSceneAttract, clFlowKart.cpp). */
-
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GAME_LOBJLIST_H */
