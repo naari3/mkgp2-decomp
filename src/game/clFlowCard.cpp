@@ -1,8 +1,8 @@
 /* clFlowCard (0x801BA9A0..0x801C1F88): the card step of the game flow and
  * the flow pieces it runs in turn: the card read (CardRead), then by the
- * result a card entry (CardEntry), a card purchase (CardBuy), a coin wait
- * (CoinWait) and the name entry (NameEntry) for a new card, and the
- * printer check (clFlowCardCheck) before the flow goes on. */
+ * result the rewrite of a GP 1 card (CardEntry), a card purchase (CardBuy),
+ * a coin wait (CoinWait) and the name entry (NameEntry) for a new card, and
+ * the printer check (clFlowCardCheck) before the flow goes on. */
 #include "game/ItemDisplay.h"
 #include "game/FlowPanelMsg.h"
 #include "game/clFlow.h"
@@ -281,7 +281,7 @@ struct CardRead {
     Own<FlowPanel> msg;
     int next;
     unsigned char usedUp;      /* the card has no plays left */
-    unsigned char legacyCard;  /* a version 0/1 card (cardState is not CARDVER_CURRENT) */
+    unsigned char legacyCard;  /* a GP 1 card (cardState is not CARDVER_CURRENT) */
     unsigned char prompted;    /* the insert message was shown once (the 20 s restart) */
     unsigned char cardsOff;    /* cards are off: only the notice, no panel */
     unsigned char statusAsked; /* the status was asked once after the cancel */
