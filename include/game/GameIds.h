@@ -28,6 +28,7 @@ enum CcClass {
  * "WARIO STAGE", "PAC-MAN STAGE", "BOWSER STAGE" and "RAINBOW STAGE" are
  * the menu names of 1-6. */
 enum CupId {
+    CUP_TEST = 0,  /* the debug test stage (DbgMenu's "stage:TEST") */
     CUP_MR = 1,
     CUP_DK = 2,
     CUP_WC = 3,

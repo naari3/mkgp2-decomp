@@ -709,7 +709,7 @@ void clGameTimeAttack::Draw()
         if (scene->Ready() == 1) {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&scene);
-            if (g_cupId == 0) {
+            if (g_cupId == CUP_TEST) {
                 IsTimerModeEnabled();
             }
             g_carObjects[0]->Render(0);

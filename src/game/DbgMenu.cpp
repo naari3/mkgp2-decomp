@@ -1015,7 +1015,7 @@ void clHidaka_test02::SelectStage() {
     OverlayText(2, 0, row++, "[select]");
     OverlayText(2, 0, this->sel + 1, ">>");
     switch (this->cup) {
-    case 0:
+    case CUP_TEST:
         OverlayText(2, 2, row++, "stage:TEST");
         break;
     case CUP_MR:
