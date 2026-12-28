@@ -5373,3 +5373,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `SpriteHandle_DrawDefault` -> `SpriteHandle::DrawDefault` (0x8011E31C, SpriteHandle.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `CGameCoin_ProcessInput` -> `clMenuInput::ProcessInput` (0x8013105C, CoinInput.h): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `clCSPartsSales2_ApplyScriptPart` -> `clCSPartsSales2::ApplyScriptPart` (0x8015061C, clCSSceneAttract.cpp): member instead of a free function taking the object.
