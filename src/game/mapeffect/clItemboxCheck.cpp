@@ -40,6 +40,8 @@ int clItemboxCheck::FindWithinRadiusXZ(const Vec *pos) {
     return -1;
 }
 
+/* Keeps each item box position of the spawn list that is not within 500
+ * units (on X and Z) of one already kept, up to 20, with y set to 0. */
 clItemboxCheck::clItemboxCheck(const SpawnRow *spawn) {
     Vec points[20];
     Vec delta;
