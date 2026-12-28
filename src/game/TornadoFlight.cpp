@@ -43,11 +43,6 @@ union TornadoFlightWork {
 #define TORNADO_WORK(item) ((TornadoFlightWork *)(void *)&(item)->common)
 
 /* HoldTick addresses the five joint names relative to the start of this pool. */
-static const char tornadoFlightJoint[] = "tornado_tornado_joint";
-static const char tornadoFlightJoint2[] = "tornado_tornado2_joint";
-static const char tornadoHeldJoint1[] = "tornado_item_trunado_item1_joint";
-static const char tornadoHeldJoint2[] = "tornado_item_trunado_item2_joint";
-static const char tornadoHeldJoint3[] = "tornado_item_tornado_item3_joint";
 
 static inline void Tornado_SetBusPosition(float *v, float x, float y, float z) {
     v[0] = x;
@@ -302,14 +297,14 @@ void Tornado_FlightTick(ItemObject *self) {
                     sub->tornado.children[i]->sprite.SetTranslateDxDy(0.08888889f, 0.0f);
                 }
                 if (i == 0) {
-                    sub->tornado.children[i]->sprite.SetJointVisibilityByName(tornadoFlightJoint, JOBJ_HIDDEN,
+                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_tornado_joint", JOBJ_HIDDEN,
                                                                               0);
-                    sub->tornado.children[i]->sprite.SetJointVisibilityByName(tornadoFlightJoint2,
+                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_tornado2_joint",
                                                                               JOBJ_HIDDEN, 1);
                 } else {
-                    sub->tornado.children[i]->sprite.SetJointVisibilityByName(tornadoFlightJoint, JOBJ_HIDDEN,
+                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_tornado_joint", JOBJ_HIDDEN,
                                                                               1);
-                    sub->tornado.children[i]->sprite.SetJointVisibilityByName(tornadoFlightJoint2,
+                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_tornado2_joint",
                                                                               JOBJ_HIDDEN, 0);
                 }
             }
@@ -445,28 +440,28 @@ void TornadoItem_HoldTick(ItemObject *self) {
                 sub->tornado.children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
                 switch (i) {
                 case 0:
-                    sub->tornado.children[i]->sprite.SetJointVisibilityByName(tornadoHeldJoint1, JOBJ_HIDDEN,
+                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,
                                                                               0);
-                    sub->tornado.children[i]->sprite.SetJointVisibilityByName(tornadoHeldJoint2, JOBJ_HIDDEN,
+                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_item_trunado_item2_joint", JOBJ_HIDDEN,
                                                                               1);
-                    sub->tornado.children[i]->sprite.SetJointVisibilityByName(tornadoHeldJoint3, JOBJ_HIDDEN,
+                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_item_tornado_item3_joint", JOBJ_HIDDEN,
                                                                               1);
                     break;
                 case 1:
                     /* the target really addresses slot 0 here and slot 1 in case 2 */
-                    sub->tornado.children[0]->sprite.SetJointVisibilityByName(tornadoHeldJoint1, JOBJ_HIDDEN,
+                    sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,
                                                                               1);
-                    sub->tornado.children[0]->sprite.SetJointVisibilityByName(tornadoHeldJoint2, JOBJ_HIDDEN,
+                    sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_trunado_item2_joint", JOBJ_HIDDEN,
                                                                               0);
-                    sub->tornado.children[0]->sprite.SetJointVisibilityByName(tornadoHeldJoint3, JOBJ_HIDDEN,
+                    sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_tornado_item3_joint", JOBJ_HIDDEN,
                                                                               1);
                     break;
                 case 2:
-                    sub->tornado.children[1]->sprite.SetJointVisibilityByName(tornadoHeldJoint1, JOBJ_HIDDEN,
+                    sub->tornado.children[1]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,
                                                                               1);
-                    sub->tornado.children[1]->sprite.SetJointVisibilityByName(tornadoHeldJoint2, JOBJ_HIDDEN,
+                    sub->tornado.children[1]->sprite.SetJointVisibilityByName("tornado_item_trunado_item2_joint", JOBJ_HIDDEN,
                                                                               1);
-                    sub->tornado.children[1]->sprite.SetJointVisibilityByName(tornadoHeldJoint3, JOBJ_HIDDEN,
+                    sub->tornado.children[1]->sprite.SetJointVisibilityByName("tornado_item_tornado_item3_joint", JOBJ_HIDDEN,
                                                                               0);
                     break;
                 }
