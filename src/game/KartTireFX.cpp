@@ -133,6 +133,8 @@ void KartTireFX::AddFrontSpin(float delta) {
 void KartTireFX::AddRearSpin(float delta) {
     this->rearSpin += delta;
 }
+/* The tire stage of all four wheels (SetLeftStage / SetRightStage: one
+ * side): the normal tires get the kart's tire scale, the others scale 1. */
 void KartTireFX::SetStage(int stage) {
     this->leftStage = stage;
     this->rightStage = stage;
