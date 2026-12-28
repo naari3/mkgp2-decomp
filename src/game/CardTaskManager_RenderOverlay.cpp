@@ -101,6 +101,12 @@ inline unsigned char nsWakeup::clInterface::Ready() {
     return 0;
 }
 inline void nsWakeup::clInterface::Draw() {}
+/* A spinner in the corner while a check runs. A check that is Ready draws
+ * its own screen alone (sprite layers 7 down to 0). Otherwise the list:
+ * each check's name and state ("CHECK" for those not reached yet), the
+ * "Device Check" title and the MK2100 id line, and the current check's own
+ * drawing; the title, the id line and sprite layers 0-7 are drawn again
+ * for every row. */
 void CardTaskManager::RenderOverlay() {
     static const char spinner[] = "|\\-/";
     if (this->current < this->count) {
