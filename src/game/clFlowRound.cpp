@@ -130,7 +130,6 @@ struct InputManager;
 #include "game/InputMgr.h"
 }
 
-#include "game/SpritePosInline.h"
 
 /* ASSUMED function boundaries. The file is written from the constructor down
  * and -inline deferred compiles it from the bottom up, which gives the .text
@@ -281,8 +280,7 @@ clFlowRound::clFlowRound() {
         PreloadResource(RES_CARDINFO_URA_STAR);
         PreloadResource(RES_CARDINFO_URA_STAR_GLOW);
         spr = this->guide;
-        spr->x = -640.0f;
-        spr->y = 45.0f;
+        spr->SetPos(-640.0f, 45.0f);
         this->modePanel.resId = RES_CARDINFO_URA_STAR;
         this->modePanel.flag = 1;
         this->modePanel.x = -612.0f;
@@ -723,7 +721,7 @@ static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale
     }
     slot->spr->SetAnimParam(0x1A1E, res->a);
     slot->spr->Preload();
-    Sprite_SetPos(slot->spr, pos->x, pos->y + dy);
+    slot->spr->SetPos(pos->x, pos->y + dy);
     slot->spr->SetScale(scale, scale);
 }
 
@@ -763,14 +761,14 @@ static void CreateTitle(clFlowRound *self) {
         self->title = new Sprite(0x84, 0, 0);
         self->title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         self->title->Preload();
-        Sprite_SetPos(self->title, 320.0f, 388.0f);
+        self->title->SetPos(320.0f, 388.0f);
     }
 }
 
 static void PlaceArrows(clFlowRound *self) {
     self->showArrowLeft = 0;
     if (self->arrowLeft != 0) {
-        Sprite_SetPos(self->arrowLeft, kRoundArrows[self->round].lx, kRoundArrows[self->round].ly);
+        self->arrowLeft->SetPos(kRoundArrows[self->round].lx, kRoundArrows[self->round].ly);
         self->arrowLeft->rot = 0.017453292519943295 * kRoundArrows[self->round].lrot;
         if (self->round != 0) {
             self->showArrowLeft = 1;
@@ -778,7 +776,7 @@ static void PlaceArrows(clFlowRound *self) {
     }
     self->showArrowRight = 0;
     if (self->arrowRight != 0) {
-        Sprite_SetPos(self->arrowRight, kRoundArrows[self->round].rx, kRoundArrows[self->round].ry);
+        self->arrowRight->SetPos(kRoundArrows[self->round].rx, kRoundArrows[self->round].ry);
         self->arrowRight->rot = 0.017453292519943295 * kRoundArrows[self->round].rrot;
         if (self->round != 3 && self->round < self->unlocked - 1) {
             self->showArrowRight = 1;

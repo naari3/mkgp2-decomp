@@ -369,12 +369,10 @@ struct SpritePair {
     unsigned char show;
     SpritePair() : a(new Sprite(0x4A, 1, 0)), b(new Sprite(0x74, 1, 0)) {
         Sprite *s = a.get();
-        s->x = 193.0f;
-        s->y = 450.0f;
+        s->SetPos(193.0f, 450.0f);
         (a.get())->SetFlag(1);
         s = b.get();
-        s->x = 346.0f;
-        s->y = 454.0f;
+        s->SetPos(346.0f, 454.0f);
         (b.get())->SetFlag(1);
     }
     void Advance() {

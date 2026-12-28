@@ -72,16 +72,7 @@ void FlashFx::Hide() {
 }
 
 void FlashFx::Restart() {
-    speed = 0.0f;
-    alpha = 0.0f;
-    body->alpha = 0.0f;
-    ring->alpha = 0.0f;
-    if (!(speed > 0.0f) && 1.0f != alpha) {
-        speed = 0.025f;
-        state = 0;
-        ring->SetupAnim(0x4B, 1, 0);
-        ring->SetFlag(0);
-        body->SetupAnim(sFlashBodyRes[g_gameMode], 1, 0);
-    }
+    Hide();
+    Show();
     alpha = 1.0f;
 }

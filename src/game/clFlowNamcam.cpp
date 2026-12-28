@@ -298,15 +298,12 @@ int clFlowNamcam::Update() {
 
             icons[prev]->alpha = 0.7f;
             spr = icons[prev];
-            spr->scaleX = 0.6f;
-            spr->scaleY = 0.6f;
+            spr->SetScale(0.6f);
             icons[selection]->alpha = 1.0f;
             spr = icons[selection];
-            spr->scaleX = 1.0f;
-            spr->scaleY = 1.0f;
+            spr->SetScale(1.0f);
             spr = title;
-            spr->x = 51.0f * (float)selection + 65.0f;
-            spr->y = 308.0f;
+            spr->SetPos(51.0f * (float)selection + 65.0f, 308.0f);
             PlayCursorMoveSE();
         }
     }

@@ -83,11 +83,6 @@ void ItemDisplay::Draw() {
     }
 }
 
-static inline void Sprite_SetPos(Sprite *sprite, float x, float y) {
-    sprite->x = x;
-    sprite->y = y;
-}
-
 void ItemDisplay::Start(int item) {
     if (state != STATE_IDLE) {
         pendingItemId = item;
@@ -104,7 +99,7 @@ void ItemDisplay::Start(int item) {
     }
     currentItemId = item;
     pendingItemId = -1;
-    Sprite_SetPos(sprite, -26.0f, 45.0f);
+    sprite->SetPos(-26.0f, 45.0f);
     sprite->layer = styleId;
 }
 

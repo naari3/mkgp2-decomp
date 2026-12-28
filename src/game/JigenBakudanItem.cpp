@@ -54,6 +54,26 @@ static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context
 static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
 extern "C" void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context);
 extern "C" void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context);
+static void SpawnSmallExplosion(ItemObject *item, ItemWorkCommon *context)
+{
+    ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
+    if (spawn) {
+        Vec3_Copy(&spawn->position, &item->position);
+        spawn->common.owner = context->owner;
+        spawn->common.driver = context->driver;
+    }
+}
+
+static void EaseToKindScale(ItemObject *item)
+{
+    switch (item->kind) {
+    case ITEM_JIGEN_BAKUDAN_SMALL: Item_EaseScale(item, 1.0f); break;
+    case ITEM_JIGEN_BAKUDAN_BIG: Item_EaseScale(item, 1.0f); break;
+    case ITEM_HANDLE_KIN: Item_EaseScale(item, 0.6f); break;
+    case ITEM_MEMAI_KIN: Item_EaseScale(item, 0.6f); break;
+    }
+}
+
 extern "C" void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
 
 /* ---- orbit, tether and hit ---- */
@@ -297,12 +317,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
         RaceVoice_OnItemMove(&item->position);
         Item_HomingScanAndSteer(item, &item->rotation.y, 0);
         Item_EaseScale(item, 1.0f);
-        switch (item->kind) {
-        case ITEM_JIGEN_BAKUDAN_SMALL: Item_EaseScale(item, 1.0f); break;
-        case ITEM_JIGEN_BAKUDAN_BIG: Item_EaseScale(item, 1.0f); break;
-        case ITEM_HANDLE_KIN: Item_EaseScale(item, 0.6f); break;
-        case ITEM_MEMAI_KIN: Item_EaseScale(item, 0.6f); break;
-        }
+        EaseToKindScale(item);
         collision = ItemCollision_Check(item);
         switch (collision) {
         case ITEMCOLL_HIT: {
@@ -580,24 +595,14 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
     case ITEM_REACT_HIT_KART: item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.052359864f); break;
     case ITEM_REACT_TIMEOUT: default: break;
     }
-    switch (item->kind) {
-    case ITEM_JIGEN_BAKUDAN_SMALL: Item_EaseScale(item, 1.0f); break;
-    case ITEM_JIGEN_BAKUDAN_BIG: Item_EaseScale(item, 1.0f); break;
-    case ITEM_HANDLE_KIN: Item_EaseScale(item, 0.6f); break;
-    case ITEM_MEMAI_KIN: Item_EaseScale(item, 0.6f); break;
-    }
+    EaseToKindScale(item);
 }
 
 void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->kind) {
     case ITEM_JIGEN_BAKUDAN_SMALL: {
-        ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
-        if (spawn) {
-            Vec3_Copy(&spawn->position, &item->position);
-            spawn->common.owner = context->owner;
-            spawn->common.driver = context->driver;
-        }
+        SpawnSmallExplosion(item, context);
         break;
     }
     case ITEM_JIGEN_BAKUDAN_BIG: {
@@ -632,12 +637,7 @@ void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
             }
             SoundMgr_PlaySE_Positional(0x87, item->position, 0);
         } else {
-            ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
-            if (spawn) {
-                Vec3_Copy(&spawn->position, &item->position);
-                spawn->common.owner = context->owner;
-                spawn->common.driver = context->driver;
-            }
+            SpawnSmallExplosion(item, context);
             if (context->target && context->target->QueryEffectStateFromIse() == 1) {
                 ItemObject hit;
                 memset(&hit, 0, sizeof(hit));
@@ -680,10 +680,5 @@ static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context
         Item_Finish(item);
         return;
     }
-    switch (item->kind) {
-    case ITEM_JIGEN_BAKUDAN_SMALL: Item_EaseScale(item, 1.0f); break;
-    case ITEM_JIGEN_BAKUDAN_BIG: Item_EaseScale(item, 1.0f); break;
-    case ITEM_HANDLE_KIN: Item_EaseScale(item, 0.6f); break;
-    case ITEM_MEMAI_KIN: Item_EaseScale(item, 0.6f); break;
-    }
+    EaseToKindScale(item);
 }

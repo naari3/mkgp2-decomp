@@ -500,8 +500,7 @@ int clFlow::Update() {
             g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)g_flowGuideMsgId);
             g_flowGuideSprite->Preload();
             Sprite *sprite = g_flowGuideSprite;
-            sprite->x = -26.0f;
-            sprite->y = 45.0f;
+            sprite->SetPos(-26.0f, 45.0f);
             g_flowGuideSprite->SetFlag(1);
             ++g_flowGuideState;
         }
@@ -532,8 +531,7 @@ int clFlow::Update() {
             if (g_flowCaptionKind == 13 && !active) {
                 g_flowCaptionSprite->SetupAnim(0x150, 1, 0);
                 Sprite *sprite = g_flowCaptionSprite;
-                sprite->x = 320.0f;
-                sprite->y = 265.0f;
+                sprite->SetPos(320.0f, 265.0f);
                 g_flowCaptionSprite->SetFlag(1);
             }
             if (g_flowCaptionKind == 21) {
@@ -723,8 +721,7 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
 
 /* ==== FlowGuide_Open (0x801B8918) ==== */
 static inline void SpriteObj_SetPos(Sprite *sprite, float x, float y) {
-    sprite->x = x;
-    sprite->y = y;
+    sprite->SetPos(x, y);
 }
 extern "C" int FlowGuide_Open(int value) {
     if (!g_flowActive) {

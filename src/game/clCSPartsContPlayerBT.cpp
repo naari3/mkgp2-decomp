@@ -148,8 +148,7 @@ clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
     for (int i = 0; i < 4; i++) {
         icons[i] = new SlotIcon(i);
         Sprite *o = icons[i]->anim->sprite;
-        o->x = 143.0f * i + 105.0f;
-        o->y = 387.0f;
+        o->SetPos(143.0f * i + 105.0f, 387.0f);
     }
 }
 

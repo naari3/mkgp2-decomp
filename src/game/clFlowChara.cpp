@@ -242,8 +242,7 @@ clFlowChara::clFlowChara() {
         float x = g_charaArrowPos[selection][0];
         float y = g_charaArrowPos[selection][1];
 
-        spr->x = x;
-        spr->y = y;
+        spr->SetPos(x, y);
         leftArrow->layer = 5;
     }
     if (rightArrow != 0) {
@@ -251,8 +250,7 @@ clFlowChara::clFlowChara() {
         float x = 100.0f + g_charaArrowPos[selection][0];
         float y = g_charaArrowPos[selection][1];
 
-        spr->x = x;
-        spr->y = y;
+        spr->SetPos(x, y);
         rightArrow->layer = 5;
     }
     mileage = GetCoinMilage(&g_playerData);

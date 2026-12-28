@@ -182,8 +182,7 @@ static inline void WaitChoice(RefillChoice *choice) {
     }
 }
 static inline void SetRefillPosition(Sprite *sprite, float x, float y) {
-    sprite->x = x;
-    sprite->y = y;
+    sprite->SetPos(x, y);
 }
 static inline void CompletePending(RefillChoice *choice, int slot) {
     WaitChoice(choice);
@@ -555,8 +554,7 @@ void RefillChoice::Update() {
             Sprite *sprite = (*group)->sprite;
             float y = ys[row];
             float x = xs[column];
-            sprite->x = x;
-            sprite->y = y;
+            sprite->SetPos(x, y);
             (*group)->sprite->AdvanceAnim(0.0165f);
         }
     }
@@ -917,8 +915,7 @@ void ItemSelectState::Update() {
                     slots[slotIndex].item), 0);
                 groups[slotIndex + 3]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
                 Sprite *sprite = groups[slotIndex + 3]->sprite;
-                sprite->x = choiceX[i];
-                sprite->y = choiceY[row];
+                sprite->SetPos(choiceX[i], choiceY[row]);
                 SpriteHandle_SetActiveFlag(itemSprites[row * 11 + i], 0);
                 int resource = RES_ITEM_TILE_NEW_N;
                 if (slotIndex == 1) resource = RES_ITEM_TILE_NEW_E;
@@ -1005,11 +1002,11 @@ void ItemSelectState::InitSprites() {
     groups[5]->SetAnimParamCached(0x17e4, 0x17e6);
     for (int k = 1; k < 6; k++) groups[k]->sprite->layer = 5;
     Sprite *sprite = groups[3]->sprite;
-    sprite->scaleX = 0.6f; sprite->scaleY = 0.6f;
+    sprite->SetScale(0.6f);
     sprite = groups[4]->sprite;
-    sprite->scaleX = 0.6f; sprite->scaleY = 0.6f;
+    sprite->SetScale(0.6f);
     sprite = groups[5]->sprite;
-    sprite->scaleX = 0.6f; sprite->scaleY = 0.6f;
+    sprite->SetScale(0.6f);
 }
 
 void ItemSelectState::FillRemainingSlots() {

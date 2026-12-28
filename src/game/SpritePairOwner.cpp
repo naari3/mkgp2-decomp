@@ -96,16 +96,14 @@ void SpritePairOwner::Draw() {
 void SpritePairOwner::SetFrontPos(float x, float y) {
     Sprite *sprite = sprites[1];
     if (sprite) {
-        sprite->x = x;
-        sprite->y = y;
+        sprite->SetPos(x, y);
     }
 }
 
 void SpritePairOwner::SetBackPos(float x, float y) {
     Sprite *sprite = sprites[0];
     if (sprite) {
-        sprite->x = x;
-        sprite->y = y;
+        sprite->SetPos(x, y);
     }
 }
 

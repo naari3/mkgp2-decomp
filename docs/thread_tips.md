@@ -7181,7 +7181,7 @@ before), then tools/fix_at_keys.py on the users and a full link:
 - 04:30Z: `Item_FaceVelocityOffTrack(item)` (game/ItemMotionInline.h), 32
   places; one header each for the file-local copies of `IsIdleInput`
   (game/ChallengeInput.h `Input_IsIdle`), `SetPos` on a Sprite
-  (game/SpritePosInline.h `Sprite_SetPos`), `PackColor` with int arguments
+  (`Sprite::SetPos`, `Sprite::SetScale`), `PackColor` with int arguments
   (game/ColorPack.h `Color_PackRGBA`), `ItemAlias_FindSource`
   (game/ItemAliasInline.h) and `DegToRad` (game/DegToRad.h);
   ItemEffectBus_HasFlag also took RaceVoice's HasFlag and KartAlertPanel's

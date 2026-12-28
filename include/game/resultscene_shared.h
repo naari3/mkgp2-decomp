@@ -257,11 +257,6 @@ void ChoicePanel_TickConfirm(ChoicePanel *o) ;
 
 extern void ChoicePanel_PlaceTexts(ChoicePanel *o);
 
-static inline void PopupSprite_SetPos(Sprite *s, float x, float y) {
-    s->x = x;
-    s->y = y;
-}
-
 static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
     t->color = c;
 }

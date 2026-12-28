@@ -42,9 +42,21 @@ static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work);
 static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work);
 static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work);
 
+static void BombItem_Explode(ItemObject *item, ItemWorkCommon *work)
+{
+    ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
+    if (spawn) {
+        spawn->common.aliased = work->aliased;
+        spawn->common.aliasKind = work->aliasKind;
+        Vec3_Copy(&spawn->position, &item->position);
+        spawn->common.owner = work->owner;
+        spawn->common.driver = work->driver;
+    }
+    Item_Finish(item);
+}
+
 void BombItem_Update(ItemObject *item) {
     ItemWorkCommon *work = &item->common;
-    ItemObject *spawn;
     Vec joint;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
@@ -59,29 +71,13 @@ void BombItem_Update(ItemObject *item) {
     case ITEM_STATE_REACT:
         switch (item->mode) {
         case ITEM_REACT_HIT_KART:
-            spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
-            if (spawn) {
-                spawn->common.aliased = work->aliased;
-                spawn->common.aliasKind = work->aliasKind;
-                Vec3_Copy(&spawn->position, &item->position);
-                spawn->common.owner = work->owner;
-                spawn->common.driver = work->driver;
-            }
-            Item_Finish(item);
+            BombItem_Explode(item, work);
             break;
         case ITEM_REACT_TETHER:
             BombItem_TetherToKart(item, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
-            if (spawn) {
-                spawn->common.aliased = work->aliased;
-                spawn->common.aliasKind = work->aliasKind;
-                Vec3_Copy(&spawn->position, &item->position);
-                spawn->common.owner = work->owner;
-                spawn->common.driver = work->driver;
-            }
-            Item_Finish(item);
+            BombItem_Explode(item, work);
             break;
         case ITEM_REACT_PUSHED:
             BombItem_OrbitBack(item, work);

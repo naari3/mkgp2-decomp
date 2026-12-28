@@ -386,8 +386,7 @@ public:
     Sprite *s[4];
     void SetSpritePosition(int i, float x, float y) {
         Sprite *sprite = s[i];
-        sprite->x = x;
-        sprite->y = y;
+        sprite->SetPos(x, y);
     }
 public:
     clHidaka_test09() {
