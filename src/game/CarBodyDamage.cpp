@@ -360,15 +360,11 @@ static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one) {
 /* 0x8005453C: reset the impact effect state. */
 void nsCarBodyDamage::clDamage::Init() {
 
-    vel.x = 0.0f;
-    vel.y = 0.0f;
-    vel.z = 0.0f;
+    vel.Set(0.0f, 0.0f, 0.0f);
     ImpactMtx_Identity(&start, 0.0f, 1.0f);
     ImpactMtx_Identity(&mtx, 0.0f, 1.0f);
     ImpactMtx_Identity(&rot, 0.0f, 1.0f);
-    axis.x = 0.0f;
-    axis.y = 0.0f;
-    axis.z = 0.0f;
+    axis.Set(0.0f, 0.0f, 0.0f);
     timer = 0;
     angle = 0.0f;
     count = 0;
@@ -536,9 +532,7 @@ int CarDamageActions::TryArmImpact(Vec3c *velocity, Matrix44 *pose, int timer) {
 }
 
 void nsCarBodyDamage::clSlipDamage::Init() {
-    vel.x = 0.0f;
-    vel.y = 0.0f;
-    vel.z = 0.0f;
+    vel.Set(0.0f, 0.0f, 0.0f);
     value = 0.0f;
     step = 0.0f;
     timer = 0;
@@ -580,12 +574,8 @@ static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one) {
 /* 0x80053C70: reset the quake effect and flag the owner's car. */
 void nsCarBodyDamage::clTornadoDamage::Init() {
 
-    base.x = 0.0f;
-    base.y = 0.0f;
-    base.z = 0.0f;
-    axis.x = 0.0f;
-    axis.y = 0.0f;
-    axis.z = 0.0f;
+    base.Set(0.0f, 0.0f, 0.0f);
+    axis.Set(0.0f, 0.0f, 0.0f);
     QuakeMtx_Identity(&start, 0.0f, 1.0f);
     QuakeMtx_Identity(&mtx, 0.0f, 1.0f);
     timer = 0;
@@ -609,9 +599,7 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     st = this->tornado.p;
     st->Init();
     st->count = 0;
-    st->axis.x = 0.0f;
-    st->axis.y = 10.0f;
-    st->axis.z = 0.0f;
+    st->axis.Set(0.0f, 10.0f, 0.0f);
     for (i = 0; i < 16; i++) {
         st->start.v[i] = pose->v[i];
     }
@@ -623,9 +611,7 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     z = st->start.v[14];
     y = st->start.v[13];
     x = st->start.v[12];
-    st->base.x = x;
-    st->base.y = y;
-    st->base.z = z;
+    st->base.Set(x, y, z);
     st->owner->kart->physicsOn = 0;
     return 1;
 }
@@ -648,15 +634,11 @@ static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one) {
 /* 0x8005399C: reset the jump effect state. */
 void nsCarBodyDamage::clFlyDamage::Init() {
 
-    vel.x = 0.0f;
-    vel.y = 0.0f;
-    vel.z = 0.0f;
+    vel.Set(0.0f, 0.0f, 0.0f);
     JumpMtx_Identity(&start, 0.0f, 1.0f);
     JumpMtx_Identity(&mtx, 0.0f, 1.0f);
     JumpMtx_Identity(&rot, 0.0f, 1.0f);
-    spin.x = 0.0f;
-    spin.y = 0.0f;
-    spin.z = 0.0f;
+    spin.Set(0.0f, 0.0f, 0.0f);
     timer = 0x22;
     owner->kart->SetMaxFallSpeed(35.0f);
 }
@@ -681,9 +663,7 @@ static inline void NormalizeCopy(Vec3c *v, const Vec3c *src) {
 static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
     float z = row[2];
     float y = row[1];
-    v->x = row[0];
-    v->y = y;
-    v->z = z;
+    v->Set(row[0], y, z);
     float length = MathInline_sqrtf(LengthSquared(row[0], y, z));
     if (length <= 0.0f) {
         v->z = 0.0f;
@@ -800,9 +780,7 @@ static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one) {
 /* 0x80053168: reset the keyframe buffers and arm the owner's car. */
 void nsCarBodyDamage::clTractorBeamDamage::Init() {
 
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
+    pos.Set(0.0f, 0.0f, 0.0f);
     KeyframeMtx_Identity(&start, 0.0f, 1.0f);
     KeyframeMtx_Identity(&mtx, 0.0f, 1.0f);
     timer = 0;
@@ -833,9 +811,7 @@ int CarDamageActions::BossGrab(const Matrix44 *pose, const ItemObject *item, int
     z = spin->start.v[14];
     y = spin->start.v[13];
     x = spin->start.v[12];
-    spin->pos.x = x;
-    spin->pos.y = y;
-    spin->pos.z = z;
+    spin->pos.Set(x, y, z);
     spin->owner->kart->physicsOn = 0;
     spin->item = item;
     (spin->owner->kart->GetDriver()->itemBus)->OrMask(ITEMFX_SPIN);
