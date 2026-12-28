@@ -11811,6 +11811,25 @@ Left, with the reason (65 on 12-28, all directories):
 | delete of void *, extern with initializer (clCSSceneAttract), extern "C" extern (KartMovement) | | units of the asm thread, left to it |
 | sysdolphin: #undef __FILE__, unhandled enum values, a one-bit field set to 1 | | melee's form of those files |
 
+## What tools/port_readiness.py still counts (lane 2, 12-28)
+
+- Function symbols: the 16 `@12@...` / `@8@...` / `@92@...` names are MWCC's
+  own names for this-adjusting thunks (clCarObject, clEnemyThink, clMnSystem,
+  clResultType0x), so they count as named since 12-28: 7611 / 7611.
+- "Plain unsigned int array", 1 object: ModelBank.cpp's g_itemIdToIndexTable
+  is an index map, and every reader (ItemAliasSprite.cpp) keeps its indices in
+  `unsigned int` locals. The type is right; the counter cannot tell.
+- Vtables with the class in the symbol, 426 / 427: clNameDisp_data_804EE898
+  is no vtable but clFloatCounter's base list in clNameDisp.cpp (the RTTI of
+  clCounterInterface, offset 0, end). tools/rtti_classes.py takes a 12-byte
+  object that starts with an RTTI pointer for a table.
+- .sdata2 in data-only units, 544 bytes: sdata2_806D51BC and sdata2_806D52E0
+  (owners known, tried; docs/open_work.md).
+- Data with no C definition, 20 bytes: five 4-byte zero words between two
+  units (after clKPThunder, clRipple, clMnLabel, ItemSelect and CoinSystem),
+  where the next unit starts on 8. They are padding with `lbl_` names, not
+  data of either unit.
+
 ## sysdolphin assert strings as char objects (lane 1, 12-23)
 
 Most sysdolphin units (tobj.c, mobj.c, lobj.c, cobj.c) still pass named

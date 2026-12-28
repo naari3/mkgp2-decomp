@@ -29,7 +29,9 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 VER = 'GNLJ82'
 DATA_SECS = ('.rodata', '.data', '.sdata', '.sdata2')
 SYM = re.compile(r'^(\S+) = (\.?\w+):0x([0-9A-Fa-f]+); // (.*)$')
-UNNAMED = re.compile(r'^(lbl_|fn_|gap_|pad_|jumptable_|@|\.\.\.|switch_|sub_|dtor_8|anon_|auto_|zz_)|_8[0-9A-Fa-f]{7}$')
+# @N@name is MWCC's own name for a this-adjusting thunk (clCarObject's
+# KartDriver base, 12-28), a real name; @N alone is a compiler label.
+UNNAMED = re.compile(r'^(lbl_|fn_|gap_|pad_|jumptable_|@(?!\d+@)|\.\.\.|switch_|sub_|dtor_8|anon_|auto_|zz_)|_8[0-9A-Fa-f]{7}$')
 AUTODEF = re.compile(r'^(?!extern)([^ /#\n][^=\n]*?)\b(\w+)((?:\[[^\]\n]*\])*)(?: __attribute__\(\(aligned\(8\)\)\))? = ', re.M)
 TYPEDEF = re.compile(r'^(?:typedef\s+)?(struct|union|class)\s+([A-Za-z_]\w*)\s*(?::[^{;]*)?\{', re.M)
 
