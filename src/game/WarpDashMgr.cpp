@@ -198,11 +198,11 @@ WarpZone::WarpZone(const WarpNode *n) : node(n) {
         edge[i].z = node->corner[j].z - node->corner[i].z;
     }
     SetVec(&normal, edge[0].x, edge[0].y, edge[0].z);
-    Car_Vec3Normalize(&normal);
+    normal.Normalize();
     dir.x = node->exitAim.x - node->exitPos.x;
     dir.y = node->exitAim.y - node->exitPos.y;
     dir.z = node->exitAim.z - node->exitPos.z;
-    Car_Vec3Normalize(&dir);
+    dir.Normalize();
 }
 
 unsigned char clWarpAutoRun::HasZone() {
@@ -223,9 +223,7 @@ unsigned char clWarpAutoRun::CheckEntry(float x, float y, float z) {
 
 void clWarpAutoRun::OnEnter(float x, float y, float z, float yaw, float vx, float vy, float vz) {
     this->timer = 5.0f;
-    this->vel.x = vx;
-    this->vel.y = vy;
-    this->vel.z = vz;
+    this->vel.Set(vx, vy, vz);
     this->state = WARPRUN_DRIVING;
 }
 
@@ -233,7 +231,6 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
     WarpDashMgr *mgr;
     int zone;
     float len;
-    float scale;
 
     zone = this->zone;
     if (zone == -1) {
@@ -247,12 +244,9 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
         DebugPrintf("error clWarpAutoRun::getParam %d\n", zone);
         return 0;
     }
-    len = Car_Vec3Length(&this->vel);
+    len = this->vel.Length();
     if (len > 100.0f) {
-        scale = 100.0f / len;
-        this->vel.x *= scale;
-        this->vel.y *= scale;
-        this->vel.z *= scale;
+        this->vel.Scale(100.0f / len);
     }
     *vx = this->vel.x;
     *vy = this->vel.y;
