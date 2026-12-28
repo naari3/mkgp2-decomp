@@ -603,6 +603,16 @@ used to force an order.
   GetCupRank test as an inline (best: the plain loop, 32 lines). So the
   merge stays blocked on this one function; PlayerDataCard keeps reading
   card2.cpp's pool by offset until it is solved.
+  Fable thread, 12-28: one file, shown by a test. docs/wip/card2_merge.patch
+  (against 8827d6034) puts PlayerDataCard.cpp, AllCupsCleared3rd and the
+  autodata .sdata2 into card2.cpp with GC/2.6, -Cpp_exceptions on,
+  -use_lmw_stmw on, -rostr, -inline deferred,auto: every pool offset becomes
+  a literal, the "name           : " strings come from a dropped print
+  function, and main.dol is identical except inside AllCupsCleared3rd
+  (padded to its 0xE0 bytes for the test). For that function about 15,000
+  generated forms (index and class types, loop kinds, guards, accessors,
+  inline wrappers) and every pragma name in mwcceppc.exe with
+  on/off/0/1/2/4 were tried under GC/2.6; none keeps the pointer step.
   The other way round (12-27 00:47Z): the other three units built with
   GC/1.2.5n match only 6 of card2.cpp's 20 functions, 3 of
   PlayerDataCard's 12 and none of FromLegacyCard; with GC/1.3.2,
