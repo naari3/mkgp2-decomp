@@ -8,6 +8,7 @@ struct HSD_JObj;
 struct clNormal3D;
 struct CourseObject;
 struct CourseZone;
+struct ZoneObject;
 struct CollisionFile;
 struct clRom;
 struct Caster;
@@ -31,6 +32,7 @@ public:
     ~CourseEnvironment();
     void ZeroInit();
     int Load(int course);
+    inline void LoadZoneObjects(ZoneObject *object, int &slotCount, int &slot); /* CourseEnvironment.cpp */
     void RenderSubsystemPass4_Timed();
     void RenderSubsystemPass2_Timed();
     void RenderObjects();

@@ -14521,6 +14521,18 @@ from the diff: the order in which the arguments are loaded gives the parameter
 order (last parameter first), and `ended = 0` stands after TickStatus(). So
 before permuting a loop, look for its body elsewhere in the unit.
 
+CourseEnvironment::Load was the same (12-28). It walked its zones by a byte
+offset, and `this` once per slot. With plain `zones[i]` and `slots[slotCount]`
+every instruction was right and three registers rotated. They fell into place
+when the loop over a zone's objects became an inline member taking the count by
+reference. What decided the last instructions, in the order they were found:
+- the objects are read into a local that is tested and passed on
+  (`ZoneObject *objects = zones[i].objects; if (objects) ...`), as the unit's
+  UpdateAndCullZones does: that gives `lwz r0; cmplwi r0; mr rX,r0`. Testing
+  inside the inline function gives `lwz rX; cmplwi rX`.
+- the search index belongs to the caller. As a local of the inline function it
+  is created after the compiler's own pointer into slots[] and they swap.
+
 Still open with this, best plain form so far:
 - KartFx_TripleStreakTick: 3 of 284, with the function's own `childIndex` passed
   to FreeBoostChildren by reference. The registers agree; the target copies the
