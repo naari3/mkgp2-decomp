@@ -37,14 +37,6 @@ static void Vec3_ScaleByDot(Vec *out, const Vec *n, Vec a, Vec b) {
     PSVECScale(out, out, a.z * b.z + (a.x * b.x + a.y * b.y));
 }
 
-static float Vec3_Length(const Vec *v) {
-    return PSVECMag(v);
-}
-
-static float Angle_Abs(float a) {
-    return a < 0.0f ? -a : a;
-}
-
 /* The three rotation matrices. The sines and cosines go in this order. */
 
 static void MathLib_FillX(float rotation[4][4], float angle) {
@@ -632,7 +624,7 @@ float Vec3_HorizontalYawTo(const Vec *from, const Vec *to) {
 float AngleStepTowards_Shortest(float cur, float target, float step) {
     float diff = Angle_Wrap(target - cur);
 
-    if (Angle_Abs(diff) < step) {
+    if (FAbs_FloatAsDouble(diff) < step) {
         return target;
     }
     if (0.0f < diff) {
@@ -648,7 +640,7 @@ float AngleStepTowards_Shortest(float cur, float target, float step) {
 float AngleStepForward_OrSnap(float cur, float target, float step) {
     float diff = Angle_Wrap(target - cur);
 
-    if (Angle_Abs(diff) < step) {
+    if (FAbs_FloatAsDouble(diff) < step) {
         return target;
     }
     if (0.0f < diff) {
@@ -660,7 +652,7 @@ float AngleStepForward_OrSnap(float cur, float target, float step) {
 }
 
 void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal) {
-    float len = Vec3_Length(&dir);
+    float len = Vec3_Magnitude(&dir);
     Vec r;
     Vec neg;
 
