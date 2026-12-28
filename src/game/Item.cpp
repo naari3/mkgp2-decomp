@@ -188,9 +188,7 @@ static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
 /* ---- ItemCollision_Check ---- */
 /* ItemCollision_Check (0x800DD1EC): resolve the item's hit-registry slot to
  * the kart it touched and classify the contact from the kart's status flags.
- * Returns 0 (no contact), 1 (hit), 2 (blocked/guarded), 3, or 5 (lost).
- * C++ for the virtual-call sequence (lwz r12; lwz r12, 0xC(r12)).
- * The team accessor mirrors the inline getter used by the hit path. */
+ * Returns an ItemCollisionResult (never ITEMCOLL_HELD). */
 static inline int ItemCollision_IsContactActive(ItemObject *self)
 {
     ItemWorkCommon *w;
@@ -444,8 +442,7 @@ static inline unsigned char Kart_InFirstPersonView(KartDriver *kart)
 
 /* ItemHit_Dispatch (0x800DCA70): deliver an item hit to the kart it touched
  * (explicit kart, or the one in the item's hit-registry slot), show the hit
- * message, work out the impact point and spawn the hit effect there.
- * C++ for the virtual-call sequence on the kart's hit sink (vtable +0x8). */
+ * message, work out the impact point and spawn the hit effect there. */
 extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, KartDriver *kart)
 {
     ItemWorkCommon *w;

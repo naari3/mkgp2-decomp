@@ -791,9 +791,9 @@ static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
     m->velocity.y = v.y;
     m->velocity.z = v.z;
 }
-/* clCarObject::MainUpdate: the function is C++ (the quaternion has a constructor
- * and an empty destructor, which is why its four zero stores and its stack
- * slot survive). What each helper below pins down is in
+/* clCarObject::MainUpdate: the quaternion has a constructor and an empty
+ * destructor, which is why its four zero stores and its stack slot
+ * survive. What each helper below pins down is in
  * docs/regalloc_patterns.md sections 118, 124 and 129. */
 struct CmuMtx { float f[16]; };
 static inline void CmuSlotTick(ItemSecondaryLane *slot) {
@@ -803,7 +803,7 @@ static inline void CmuSlotTick(ItemSecondaryLane *slot) {
         slot->blend = slot->blend - 0.016666668f;
         id = slot->itemId;
         switch (id) {
-        case 0x9b: {
+        case ITEM_BANANA_TRAIN: {
             unsigned char hit = ItemEffectBus_HasFlag(slot->owner->driver->itemBus, ITEMFX_BANANA_TRAIN_DONE);
             if (hit == 1) {
                 expired = 1;
