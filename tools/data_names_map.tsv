@@ -8273,3 +8273,9 @@ lbl_806DA0A0	g_defaultNameKoopa
 lbl_806DA0A8	g_defaultNameDk
 lbl_806DA0B0	g_defaultNamePac
 lbl_806DA0B8	g_defaultNameRed
+g_cardSessionAborted	g_cardSessionResultsQueued
+g_abortReceiptPending	g_resultsPrintPending
+g_abortReceiptStep	g_resultsPrintStep
+g_registerReceiptPending	g_namePrintPending
+g_registerReceiptStep	g_namePrintStep
+g_cardRegisterWaitRw	g_namePrintWaitWrite

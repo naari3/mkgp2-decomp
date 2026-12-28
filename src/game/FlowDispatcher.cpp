@@ -236,7 +236,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
     while (!error) {
         DebugOverlay_Dispatch(self);
         MetricsTable_ResetAll();
-        Sci2Card_PollAndAdvanceState();
+        CardPrint_TickResults();
         {
             ScopedTimer frame(0);
             Frame_Begin();

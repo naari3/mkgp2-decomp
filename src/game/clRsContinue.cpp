@@ -33,7 +33,7 @@ inline clRsContinue::clRsContinue()
         fader->Set(255, 0, 15);
     }
     card_force_backup_now();
-    CardSession_AbortForService();
+    CardSession_PrintResults();
 }
 inline clRsContinueBT::clRsContinueBT() {
     if (g_continueAfterGpClear) {

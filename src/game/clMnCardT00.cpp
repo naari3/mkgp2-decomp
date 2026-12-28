@@ -114,7 +114,7 @@ void clMnCardT00::ReadCard() {
         if (card_read_tick()) {
             MsgPopup_Close();
             subState = READ_CHECK;
-            CardRegister_KickoffArm();
+            CardPrint_QueueName();
         }
         break;
     case READ_CHECK:

@@ -453,7 +453,7 @@ clFlowCard::~clFlowCard() {
     delete buy;
     delete entry;
     if (Sci2Card_IsCardInReader() == 1) {
-        CardRegister_KickoffArm();
+        CardPrint_QueueName();
     }
 }
 

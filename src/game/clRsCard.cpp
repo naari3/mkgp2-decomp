@@ -121,7 +121,7 @@ inline clRsCardT1::clRsCardT1() :
     } else {
         message.get()->SetLayout(FLOWMSG_SAVING);
     }
-    CardSession_AbortForService();
+    CardSession_PrintResults();
     CardSession_Start(1);
     CardSession_RequestEject();
 }
@@ -429,7 +429,7 @@ void clRsCard::Name() {
         this->state = STATE_PRINT;
         card_force_backup_now();
         ItemDisplay_GetOrCreate()->Hide();
-        CardSession_AbortForService();
+        CardSession_PrintResults();
     }
 }
 

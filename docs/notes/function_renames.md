@@ -4861,3 +4861,15 @@ In CardRead the same step is named for the cancel too:
 `STATE_PING`/`STATE_INSERT_THEN_PING` are `STATE_CANCEL`/
 `STATE_INSERT_THEN_CANCEL`, and the members `pinged`/`pingFails` are
 `statusAsked`/`cancelFails`.
+The card-face print after a race was named as a service-button abort and a
+registration. `CardSession_PrintResults` (was `CardSession_AbortForService`)
+runs at the result and continue screens and, once per session, has
+`CardPrint_QueueResults` (was `CardSession_OnServiceTriggerAbort`) queue the
+results lines 2-8; `CardPrint_TickResults` (was `Sci2Card_PollAndAdvanceState`)
+prints them and then queues the name lines 0-1, which `CardPrint_QueueName`
+(was `CardRegister_KickoffArm`) also queues after a new card is dispensed and
+`CardPrint_TickName` (was `CardRegister_Session_Tick`) prints. Data:
+`g_cardSessionAborted` is `g_cardSessionResultsQueued`,
+`g_abortReceiptPending`/`Step` are `g_resultsPrintPending`/`Step`,
+`g_registerReceiptPending`/`Step` are `g_namePrintPending`/`Step`, and
+`g_cardRegisterWaitRw` is `g_namePrintWaitWrite`.

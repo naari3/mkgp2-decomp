@@ -798,7 +798,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     }
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
-    CardSession_AbortForService();
+    CardSession_PrintResults();
     CardSession_Start(0);
 }
 clCSSceneCoinMilage::~clCSSceneCoinMilage() {
