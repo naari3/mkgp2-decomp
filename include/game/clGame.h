@@ -88,7 +88,7 @@ extern int g_raceRewardItem;
 extern unsigned char g_isCommHost;
 extern int g_itemChoiceMode; /* 1: three item choices (always, outside the debug menu); else five */
 extern int g_kartStartSlot;
-extern int g_kartVariant;
+extern int g_kartVariant; /* enum KartType of the player's kart */
 extern unsigned char g_lakituStartAnimDone;
 extern int g_localPcbRole;
 extern int g_longRoundFlag;
