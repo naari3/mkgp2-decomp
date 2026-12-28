@@ -999,6 +999,10 @@ void clEnemyThinkBoxVSsvr::Update() {
     AIPairRecord *base;
     AIPairRecord *record;
     int i;
+    /* fakematch (cast): the frame limit borrows base's register. natural: `int
+     * maxFrames = g_aiStartPhaseFrames;` as in the GP box's Update, 5 lines
+     * off, base and record change registers. 12-28: all orders of the four
+     * locals. */
     base = (AIPairRecord *)g_aiStartPhaseFrames;
     ++this->frame;
     if ((int)base < this->frame) this->frame = (int)base;
@@ -1235,6 +1239,9 @@ void clEnemyThinkBoxVScli::Update() {
     int i;
     AIVec p;
     AIVec pos;
+    /* fakematch (cast): as in clEnemyThinkBoxVSsvr::Update. natural: 4 lines
+     * off, base and the loop's record change registers. 12-28: 600 forms of
+     * the locals, the loop and the position. */
     base = (AIPairRecord *)g_aiStartPhaseFrames;
     this->frame++;
     if ((int)base < this->frame) this->frame = (int)base;
