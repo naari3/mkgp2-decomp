@@ -14,7 +14,7 @@
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clRankLog.h"
 #include "game/types/InputManager.h"
-#include "game/KartPreview.h"
+#include "game/PreviewModel.h"
 #include "game/GameIds.h"
 #include "game/TestMenuPage.h"
 #include "game/types/PlayerData.h"

@@ -1,4 +1,4 @@
-/* BBox.cpp, 0x80189808..0x8018A32C: the octree node of the shadow set.
+/* BBox.cpp, 0x801891C4..0x8018A32C: the octree node of the shadow set.
  *
  * Built with -inline deferred: the functions stand in the reverse of their
  * address order. */

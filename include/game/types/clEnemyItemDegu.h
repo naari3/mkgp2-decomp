@@ -13,7 +13,7 @@ public:
     clEnemyItemDegu(KartDriver *, TornadoEffect *, int, int);
     int GetItemType();
     bool HasItem();
-    unsigned int GetEffectCategory();
+    unsigned int GetGrantedItem();
     void Cancel();
     void SetItem(int, unsigned char);
     unsigned char IsIdle();

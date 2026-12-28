@@ -164,7 +164,7 @@ static inline Mtx *CharaJointMatrix(HSD_JObj *joint) {
             __assert("jobj.h", 0x25D, "jobj");
         }
         unsigned char update = 0;
-        if (!(joint->flags & 0x00800000) && (joint->flags & 0x40)) {
+        if (!(joint->flags & JOBJ_USER_DEFINED_MTX) && (joint->flags & JOBJ_MTX_DIRTY)) {
             update = 1;
         }
         if (update) {
@@ -666,6 +666,11 @@ int clFlowChara::Update() {
     return -1;
 }
 
+/* While the screen is open: the CHARAsel02 panel and the selected
+ * character's icon. Then the character sprites (the selected one last, on
+ * top), the header, and with display set the arrows, the three stat bars
+ * and the selected kart in 3D. Last the second CHARAsel02 part, the weight
+ * class text and, for a kart at level 2, the Coin_prize badge. */
 void clFlowChara::Draw() {
     int i;
     if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_DECIDED) {
@@ -849,6 +854,11 @@ extern "C" void CharaSelect_SetupModelMatrix(clFlowChara *self) {
     PSMTXConcat(translation, self->matrix, self->matrix);
 }
 
+/* Shows the character under the cursor: loops its select model's pose
+ * (and its kart model's), finds the kart joint, and rebuilds the three stat
+ * bars from g_charaStatTable for the character's kart variant, each bar
+ * showing its value out of 5 marks (the other marks of statAnims are
+ * hidden). A character out of range sets cursor 0. */
 void clFlowChara::SetupCharacterDisplay(int character) {
     static const int statAnims[5] = { 5812, 5811, 5810, 5809, 5808 };
     signed char *stat2;

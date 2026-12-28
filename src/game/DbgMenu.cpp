@@ -5,7 +5,7 @@
 #include "game/clItemBoxManager.h"
 #include "game/AnimState.h"
 #include <dolphin/gx/GXEnum.h>
-#include "game/KartPreview.h"
+#include "game/PreviewModel.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/InputButtons.h"
@@ -451,10 +451,10 @@ public:
                 float s = 0.02f * v->scale;
                 model->SetScale(s, s, s);
             }
-            PreloadResource(0x14E2);
+            PreloadResource(RES_AWARD_PRIZE_WREATH);
         }
         if (flags & 2) {
-            PreloadResource(0x14E2);
+            PreloadResource(RES_AWARD_PRIZE_WREATH);
             PreloadResource(Item_GetIconSprite(item, 0));
         }
     }
@@ -1015,7 +1015,7 @@ void clHidaka_test02::SelectStage() {
     OverlayText(2, 0, row++, "[select]");
     OverlayText(2, 0, this->sel + 1, ">>");
     switch (this->cup) {
-    case 0:
+    case CUP_TEST:
         OverlayText(2, 2, row++, "stage:TEST");
         break;
     case CUP_MR:
@@ -1585,10 +1585,10 @@ clHidaka_test12::~clHidaka_test12() {
     if (flags & 1) {
         delete model;
         PreviewModel_FreeLists();
-        ReleaseResource(0x14E2);
+        ReleaseResource(RES_AWARD_PRIZE_WREATH);
     }
     if (flags & 2) {
-        ReleaseResource(0x14E2);
+        ReleaseResource(RES_AWARD_PRIZE_WREATH);
         ReleaseResource(Item_GetIconSprite(item, 0));
     }
 }

@@ -42,7 +42,12 @@ void Draw2D_WTextF1Scaled(int layer, float x, float y, float sx, float sy, const
 void Draw2D_WTextF1ScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, const unsigned short *fmt, ...);
 void Draw2D_WTextF1ScaledRGBA(int layer, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, const unsigned short *fmt, ...);
 
-/* Race times as clock digits. */
+/* Race times as clock digits, M'SS"mmm with Shift-JIS quote marks. flags 1
+ * prints two minute digits; flags 2 too, but a full-width space for a tens
+ * digit of 0; otherwise one minute digit. Time_GetClockDigit gives digit n
+ * of t seconds laid out as "MM'SS\"mmm" read from the right: 0-2 the
+ * milliseconds, 4-5 the seconds, 7-8 the minutes, and 3 and 6 the separator
+ * codes 0xB and 0xA. */
 void Draw2D_Time(int layer, unsigned int flags, float x, float y, float time);
 void Draw2D_TimeAlpha(int layer, unsigned int flags, float x, float y, float alpha, float time);
 void Draw2D_TimeF0(int layer, unsigned int flags, float x, float y, float time);

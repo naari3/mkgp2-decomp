@@ -6,7 +6,7 @@
  */
 
 #include "game/GameIds.h"
-#include "game/KartPreview.h"
+#include "game/PreviewModel.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/PlayerData.h"
 

@@ -1,12 +1,14 @@
 #ifndef GAME_TYPES_KARTTUNINGENTRY_H
 #define GAME_TYPES_KARTTUNINGENTRY_H
 
-/* The catch-up speeds of an AI kart against the nearest rival
- * (GetKartTuningGPSpeedParams). */
+/* The speed bonus of the AI kart nearest the player in a grand prix
+ * (GetKartTuningGPSpeedParams, clEnemyThinkBox NearPlayerBonus): while within the
+ * distance, the kart gets A + B; behind* applies when it is behind the
+ * player (+10 in the tables), ahead* when it is ahead (-5). */
 typedef struct GPSpeedParams {
-    float normalDistance, normalA, normalB;
-    float retreatDistance, retreatA, retreatB;
-    float cooldown;
+    float behindDistance, behindA, behindB;
+    float aheadDistance, aheadA, aheadB;
+    float duration;  /* seconds the bonus lasts when ahead; then a quarter of it off */
 } GPSpeedParams;
 
 /* One AI kart's row of clEnemyParam.cpp's g_kartTuningTable and

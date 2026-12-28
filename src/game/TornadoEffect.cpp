@@ -1,3 +1,4 @@
+#include "game/TerrainFlags.h"
 #include "game/types/Matrix44.h"
 #include "game/GameIds.h"
 #include "game/PhysicsCollisionPrivate.h"
@@ -1020,8 +1021,8 @@ void TornadoEffect::InitDetails(KartDriver *drv, float x, float y, float z) {
     this->tireRate = 0.0f;
     this->suppressTireEffect = 0;
     this->pendingTireStrength = 0.0f;
-    this->leftTerrainType = 0;
-    this->rightTerrainType = 0;
+    this->leftTerrainType = TERRAIN_NONE;
+    this->rightTerrainType = TERRAIN_NONE;
     this->flagD0 = 0;
     this->flagD1 = 0;
     this->warpTransit = 0;

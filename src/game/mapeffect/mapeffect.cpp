@@ -183,7 +183,7 @@ static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
         __assert("jobj.h", 0x25D, "jobj");
     }
     result = 0;
-    if (!(jobj->flags & 0x800000) && (jobj->flags & 0x40)) {
+    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
         result = 1;
     }
     return result;
@@ -208,11 +208,11 @@ static inline void JObjSetRotationY(HSD_JObj *jobj, float y) {
     if (!jobj) {
         __assert("jobj.h", 0x2B8, "jobj");
     }
-    if (jobj->flags & 0x20000) {
+    if (jobj->flags & JOBJ_USE_QUATERNION) {
         __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = y;
-    if (!(jobj->flags & 0x2000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         JObjSetMtxDirty(jobj);
     }
 }
@@ -222,7 +222,7 @@ static inline void JObjSetScaleX(HSD_JObj *jobj, float x) {
         __assert("jobj.h", 0x325, "jobj");
     }
     jobj->scale.x = x;
-    if (!(jobj->flags & 0x2000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         JObjSetMtxDirty(jobj);
     }
 }
@@ -232,7 +232,7 @@ static inline void JObjSetScaleZ(HSD_JObj *jobj, float z) {
         __assert("jobj.h", 0x341, "jobj");
     }
     jobj->scale.z = z;
-    if (!(jobj->flags & 0x2000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         JObjSetMtxDirty(jobj);
     }
 }
@@ -563,7 +563,7 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
 
         p = root->ResolveJointByName("KP_castle_Ef_M2_06_isekifire_joint");
         for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-            DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j));
+            DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, JObjGetMtxPtr(j));
         }
     }
     SceneFog_Create(0);
@@ -671,23 +671,23 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
 
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        (DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)))->SetVariant(0);
+        (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, JObjGetMtxPtr(j)))->SetVariant(0);
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_a_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        (DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)))->SetVariant(1);
+        (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, JObjGetMtxPtr(j)))->SetVariant(1);
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_b_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        (DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)))->SetVariant(2);
+        (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, JObjGetMtxPtr(j)))->SetVariant(2);
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_kiri_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        DrawEffect_SpawnWithMatrix(7, JObjGetMtxPtr(j));
+        DrawEffect_SpawnWithMatrix(7 /* DRAWFX_FOG */, JObjGetMtxPtr(j));
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_08_noroshi_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        DrawEffect_SpawnWithMatrix(10, JObjGetMtxPtr(j));
+        DrawEffect_SpawnWithMatrix(10 /* DRAWFX_SMOKE_SMALL */, JObjGetMtxPtr(j));
     }
 }
 
@@ -725,7 +725,7 @@ inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
     }
     j = root->ResolveJointByName("MR_highway_volcano_joint");
     if (j) {
-        DrawEffect_SpawnWithMatrix(0xB, JObjGetMtxPtr(j));
+        DrawEffect_SpawnWithMatrix(0xB /* DRAWFX_SMOKE_LARGE */, JObjGetMtxPtr(j));
     }
 }
 

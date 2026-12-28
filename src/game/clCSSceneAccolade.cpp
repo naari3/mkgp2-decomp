@@ -6,7 +6,7 @@
  * holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
  */
 #include "game/GameIds.h"
-#include "game/KartPreview.h"
+#include "game/PreviewModel.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"

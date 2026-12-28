@@ -1,7 +1,7 @@
 /*
  * 0x8016A654..0x8016ACD4: clDKOstrich, the two ostriches of DK Jungle that
- * run off along a curve when a kart enters their zone and come back to
- * their start once it is out of view.
+ * run off in a straight line when a kart enters their zone and come back
+ * to their start later (see Update).
  *
  * Compiled with -inline deferred:
  * the definitions are in reverse address order. It owns .rodata
@@ -51,7 +51,7 @@ static inline void JObjSetTranslate(HSD_JObj *j, const Vec *p) {
     j->translate.x = p->x;
     j->translate.y = p->y;
     j->translate.z = p->z;
-    if (!(j->flags & 0x2000000)) {
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) {
         JObjSetMtxDirty(j);
     }
 }
@@ -67,7 +67,7 @@ struct OstrichDesc {
 struct Ostrich {
     enum State { STATE_WAIT = 0, STATE_RUN = 1, STATE_GONE = 2 };
     HSD_JObj *joint;
-    int state; /* enum State: waits for a kart in its zone, runs, gone until out of view */
+    int state; /* enum State: waits for a kart in its zone, runs, done until it may come back (Update) */
     float unused, frame;
     Vec pos;
     float rot;
@@ -113,6 +113,13 @@ clDKOstrich::~clDKOstrich() {
     DebugPrintf(" DeleteMapEffect : clDKOstrich\n");
 }
 
+/* A kart inside the zone starts both waiting ostriches. A running one
+ * stands 25 frames, then moves from its start to its end in 155 frames,
+ * easing in (1 - cos), without turning. A finished one goes back to its
+ * start once no kart is in the zone and the start, seen from the eye, has
+ * a negative dot product with column 2 of the view matrix. Row 2 would be
+ * the camera's backward axis, so the test is only exact for a camera
+ * looking along the z axis, and there it means "in front of the camera". */
 void clDKOstrich::Update() {
     const OstrichDesc *d;
     int i;

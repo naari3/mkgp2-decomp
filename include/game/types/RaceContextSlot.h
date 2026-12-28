@@ -11,6 +11,7 @@ enum RaceSlotType {
     RACESLOT_FREE = -1,
     RACESLOT_KART_FIRST = 0,
     RACESLOT_KART_LAST = 3,
+    RACESLOT_TA_GHOST = 4,
     RACESLOT_CPU_KART = 6,
     RACESLOT_ITEM = 7
 };

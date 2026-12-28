@@ -194,14 +194,14 @@ void RaceSound_CountDuckLoopBF(unsigned char on) {
     }
 }
 
-unsigned char SoundMgr_PlaySE(int sound_id) {
+unsigned char SoundMgr_PlaySE(int id) {
     if (g_raceSound == 0) {
         return 0;
     }
     if (g_raceSound->muted != 0) {
         return 1;
     }
-    return SoundMgr_Play(sound_id);
+    return SoundMgr_Play(id);
 }
 
 unsigned char SoundMgr_FadeOut(unsigned int id, unsigned char step) {

@@ -3,6 +3,7 @@
  * which generates them from the last to the first, so the image has them the
  * other way round (docs/thread_tips.md, "car.cpp: the source runs backwards"). */
 #include "game/car.h"
+#include "game/types/RaceContextSlot.h"
 #include "game/types/clCamera.h"
 #include <list>
 #include <vector>
@@ -508,7 +509,7 @@ public:
     int frame;              /* 0x10: the sweep runs every g_carObjectCount frames */
 };
 inline unsigned char clCarObject::autoRunMode(int pathId) const {
-    return pathId == -1 && kartSlot == 4 && g_gameMode == GAMEMODE_TA;
+    return pathId == -1 && kartSlot == RACESLOT_TA_GHOST && g_gameMode == GAMEMODE_TA;
 }
 /* The payload reads its three values from the owner. Declaration order (act, sp, st) sets the
  * colouring (last declared first: st r5, sp r6, act r7), the assignment order sets the load

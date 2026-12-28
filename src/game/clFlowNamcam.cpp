@@ -386,6 +386,13 @@ void clFlowNamcam::Draw() {
 /* The camera frame, shifted by the operator's offsets. */
 void DrawNamCamFrame(void *ctx, void *tex, int x, int y);
 
+/* The photo countdown: the countdown sprites come at frame 360 and sounds
+ * 0x276-0x278 play at 480, 540 and 600. When the countdown animation ends,
+ * or the camera is ready and button 0x2000 is pressed, the photo is taken
+ * (if the camera is ready: the camera frame is drawn into the display
+ * buffer, shifted by the operator's offsets) and the next flow is picked:
+ * the cup select for a Grand Prix, the course select for time attack.
+ * Returns -1 until then (also on that frame), then the next flow. */
 int clFlowNamcam::Confirm() {
     clInputInterface *player;
     unsigned char confirmed;

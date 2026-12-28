@@ -111,7 +111,7 @@ void clEnemyItemDegu::Cancel() {
     }
 }
 
-unsigned int clEnemyItemDegu::GetEffectCategory() { return grantedItem; }
+unsigned int clEnemyItemDegu::GetGrantedItem() { return grantedItem; }
 
 bool clEnemyItemDegu::HasItem() { return state == STATE_HELD; }
 

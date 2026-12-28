@@ -35,7 +35,7 @@ extern "C" {
 /* Tuning values, set up by the static initializer at the end of the file. */
 extern const float g_enemyHitSmallAngle, g_enemyHitMediumAngle, g_enemyHitLargeAngle, g_enemyHitFuttobiAngle, g_enemyUnusedAngle360;
 extern const float g_enemyHitGaragaScale, g_enemyHitSlipAngle, g_enemyWeaveLimit, g_enemyWeaveStep, g_enemyUnusedAngle8;
-extern const float g_enemyUnusedAngle0_8, g_enemyDriveType5Speed, g_enemyDriveType6Speed, g_enemyDriveType34Accel, g_enemyUnusedAngle5;
+extern const float g_enemyUnusedAngle0_8, g_enemyVeer20Yaw, g_enemyVeer40Yaw, g_enemyDriveTurnStep, g_enemyUnusedAngle5;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -673,9 +673,9 @@ DriveBehavior::DriveBehavior(KartDriver *owner, TornadoEffect *tornado) : queue(
     direction = 0;
     itemLocked = 0;
     noSpin = 0;
-    speedScale = 0.0f;
+    yawBias = 0.0f;
     speedFactor = 1.0f;
-    acceleration = g_enemyDriveType34Accel;
+    turnStep = g_enemyDriveTurnStep;
     item = 0;
     remaining = 0;
     mtx.Identity();
@@ -700,14 +700,14 @@ void DriveBehavior::Update() {
                 case DRIVE_WEAVE:
                 case DRIVE_WEAVE_B:
                     direction = 1;
-                    speedScale = 0.0f;
-                    acceleration = g_enemyDriveType34Accel;
+                    yawBias = 0.0f;
+                    turnStep = g_enemyDriveTurnStep;
                     break;
                 case DRIVE_VEER_20:
-                    speedScale = g_enemyDriveType5Speed;
+                    yawBias = g_enemyVeer20Yaw;
                     break;
                 case DRIVE_VEER_40:
-                    speedScale = g_enemyDriveType6Speed;
+                    yawBias = g_enemyVeer40Yaw;
                     break;
                 case DRIVE_SHRINK:
                     break;
@@ -726,9 +726,9 @@ unsigned char DriveBehavior::IsItemLocked() { return itemLocked; }
 
 unsigned char DriveBehavior::IsNoSpin() { return noSpin; }
 
-float DriveBehavior::GetSpeedScale() { return speedScale; }
+float DriveBehavior::GetYawBias() { return yawBias; }
 
-float DriveBehavior::GetAcceleration() { return acceleration; }
+float DriveBehavior::GetTurnStep() { return turnStep; }
 
 float DriveBehavior::GetSpeedFactor() { return speedFactor; }
 
@@ -748,14 +748,14 @@ void DriveBehavior::QueueItemReaction(int id) {
         case DRIVE_WEAVE:
         case DRIVE_WEAVE_B:
             direction = 1;
-            speedScale = 0.0f;
-            acceleration = g_enemyDriveType34Accel;
+            yawBias = 0.0f;
+            turnStep = g_enemyDriveTurnStep;
             break;
         case DRIVE_VEER_20:
-            speedScale = g_enemyDriveType5Speed;
+            yawBias = g_enemyVeer20Yaw;
             break;
         case DRIVE_VEER_40:
-            speedScale = g_enemyDriveType6Speed;
+            yawBias = g_enemyVeer40Yaw;
             break;
         case DRIVE_SQUASH:
             phase = 0.0f;
@@ -777,52 +777,52 @@ void DriveBehavior::QueueItemReaction(int id) {
 static inline float DriveWave(float phase) { return sin(3.1415927f * phase); }
 
 void DriveBehavior::ApplyDriveType(int item) {
-    float speed;
-    float acceleration;
+    float yaw;
+    float turnStep;
     float limit;
     float step;
-    acceleration = g_enemyDriveType34Accel;
-    speed = 0.0f;
+    turnStep = g_enemyDriveTurnStep;
+    yaw = 0.0f;
     limit = g_enemyWeaveLimit;
     step = g_enemyWeaveStep;
     switch (EnemyItemTable::Get()->GetDriveType(item)) {
     case DRIVE_WEAVE: {
-        float current = speedScale;
+        float current = yawBias;
         if (current > limit) {
             direction = -1;
         }
         if (current < -limit) {
             direction = 1;
         }
-        speed = step * direction + speedScale;
+        yaw = step * direction + yawBias;
         break;
     }
     case DRIVE_WEAVE_B: {
-        float current = speedScale;
+        float current = yawBias;
         if (current > limit) {
             direction = -1;
         }
         if (current < -limit) {
             direction = 1;
         }
-        speed = step * direction + speedScale;
+        yaw = step * direction + yawBias;
         break;
     }
     case DRIVE_VEER_20:
-        speed = g_enemyDriveType5Speed;
+        yaw = g_enemyVeer20Yaw;
         break;
     case DRIVE_VEER_40:
-        speed = g_enemyDriveType6Speed;
+        yaw = g_enemyVeer40Yaw;
         break;
     case DRIVE_WEAVE_KEEP: {
-        float current = speedScale;
+        float current = yawBias;
         if (current > limit) {
             direction = -1;
         }
         if (current < -limit) {
             direction = 1;
         }
-        speed = step * direction + speedScale;
+        yaw = step * direction + yawBias;
         break;
     }
     case DRIVE_ITEM_LOCK:
@@ -860,15 +860,15 @@ void DriveBehavior::ApplyDriveType(int item) {
         direction = 0;
         itemLocked = 0;
         noSpin = 0;
-        speedScale = 0.0f;
-        this->acceleration = g_enemyDriveType34Accel;
+        yawBias = 0.0f;
+        this->turnStep = g_enemyDriveTurnStep;
         if (spin) {
             spin = 0;
         }
         break;
     }
-    speedScale = speed;
-    this->acceleration = acceleration;
+    yawBias = yaw;
+    this->turnStep = turnStep;
     speedFactor = EnemyItemTable::Get()->GetDriveParam(item);
 }
 
@@ -893,8 +893,8 @@ extern const float g_enemyWeaveLimit = DegToRad(15.0f);
 extern const float g_enemyWeaveStep = DegToRad(0.8f);
 extern const float g_enemyUnusedAngle8 = DegToRad(8.0f);
 extern const float g_enemyUnusedAngle0_8 = DegToRad(0.8f);
-extern const float g_enemyDriveType5Speed = DegToRad(20.0f);
-extern const float g_enemyDriveType6Speed = DegToRad(40.0f);
-extern const float g_enemyDriveType34Accel = DegToRad(0.0f);
+extern const float g_enemyVeer20Yaw = DegToRad(20.0f);
+extern const float g_enemyVeer40Yaw = DegToRad(40.0f);
+extern const float g_enemyDriveTurnStep = DegToRad(0.0f);
 extern const float g_enemyUnusedAngle5 = DegToRad(5.0f);
 }

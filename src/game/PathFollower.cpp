@@ -15,27 +15,6 @@ extern "C" {
 #include "game/PathCursor.h"
 }
 
-void PathFollower::RequestPath(int value) { requested = value; }
-
-int PathFollower::FindNearestWaypoint(float x, float y, float z, float maxDist) {
-    return cursor->FindNearest(0, x, y, z, maxDist);
-}
-
-Waypoint *PathFollower::GetWaypointAhead(int offset) {
-    FollowerCursor *path = cursor.get();
-    int total = path->GetTotalCount();
-    return path->GetWaypointPtr((offset + path->GetTotalCount()) % total);
-}
-
-FollowerCursor *PathFollower::GetCursor() { return cursor.get(); }
-
-int PathFollower::GetWaypointIndex() const { return cursor->GetCurrentIndex(); }
-
-int PathFollower::GetPath() { return path; }
-
-void PathFollower::SetWaypointIndex(int index) { cursor->SetIndex(index); }
-
-void PathFollower::AdvanceWaypoint() { cursor->Advance(); }
 extern "C" {
 #include "game/clGame.h"
 #include "game/RaceClock.h"
@@ -54,6 +33,30 @@ static inline void ResetFollower(PathFollower *self) {
     FollowerLocate(self->cursor.get(), &position);
     self->cursor->Advance();
 }
+
+/* Built with -inline deferred, which generates the functions from the last to
+ * the first: they stand in the reverse of their order in the image. */
+PathFollower::PathFollower(KartDriver *owner, int id) {
+    driver = owner;
+    index = id;
+    rank = driver->rank;
+    path = PathVariant_Select(rank);
+    void *pathData = PathData::Get()->GetByContext(path);
+    if (cursor.get()) {
+        cursor.get()->ResetToPath((Waypoint *)pathData);
+    } else {
+        cursor.reset(new FollowerCursor(pathData));
+    }
+    Vec position;
+    Mtx44_GetTranslation_RowMajor(&position, driver->GetKartRootMtx());
+    FollowerLocate(cursor.get(), &position);
+    cursor->Advance();
+    mode = RULE_NONE;
+    cooldown = 0;
+    requested = -1;
+}
+
+PathFollower::~PathFollower() {}
 
 void PathFollower::Update() {
     if (g_gameMode != GAMEMODE_GP) {
@@ -160,27 +163,27 @@ void PathFollower::Update() {
     }
 }
 
-PathFollower::~PathFollower() {}
+void PathFollower::AdvanceWaypoint() { cursor->Advance(); }
 
-PathFollower::PathFollower(KartDriver *owner, int id) {
-    driver = owner;
-    index = id;
-    rank = driver->rank;
-    path = PathVariant_Select(rank);
-    void *pathData = PathData::Get()->GetByContext(path);
-    if (cursor.get()) {
-        cursor.get()->ResetToPath((Waypoint *)pathData);
-    } else {
-        cursor.reset(new FollowerCursor(pathData));
-    }
-    Vec position;
-    Mtx44_GetTranslation_RowMajor(&position, driver->GetKartRootMtx());
-    FollowerLocate(cursor.get(), &position);
-    cursor->Advance();
-    mode = RULE_NONE;
-    cooldown = 0;
-    requested = -1;
+void PathFollower::SetWaypointIndex(int index) { cursor->SetIndex(index); }
+
+int PathFollower::GetPath() { return path; }
+
+int PathFollower::GetWaypointIndex() const { return cursor->GetCurrentIndex(); }
+
+FollowerCursor *PathFollower::GetCursor() { return cursor.get(); }
+
+Waypoint *PathFollower::GetWaypointAhead(int offset) {
+    FollowerCursor *path = cursor.get();
+    int total = path->GetTotalCount();
+    return path->GetWaypointPtr((offset + path->GetTotalCount()) % total);
 }
+
+int PathFollower::FindNearestWaypoint(float x, float y, float z, float maxDist) {
+    return cursor->FindNearest(0, x, y, z, maxDist);
+}
+
+void PathFollower::RequestPath(int value) { requested = value; }
 
 /*
  * The two cooldown lengths of the path follower in frames (static

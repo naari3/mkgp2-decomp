@@ -1162,7 +1162,7 @@ void RaceVoice_TickItemUseCall(void);
 static int VoiceCallTimedOut(void);
 void RaceVoice_TickItemAttackCall(void);
 void RaceVoice_TickGoalFanfare(void);
-void RaceVoice_TickHitVictimCall(void);
+void RaceVoice_TickFinalStretchCall(void);
 void RaceVoice_TickReactionCalls(void);
 void RaceVoice_TickCountdownCall(void);
 unsigned char RaceAnnouncer_TickAndEnqueue(void);
@@ -1722,7 +1722,7 @@ int Race_PerFrameTickAndAudio(void) {
         } else if (RaceVoice_CheckGoalTrigger()) {
             goal = TickFanfare(entries);
             if (!goal) {
-                RaceVoice_TickHitVictimCall();
+                RaceVoice_TickFinalStretchCall();
             } else {
                 RaceVoice_TickGoalFanfare();
             }
@@ -2344,6 +2344,9 @@ void VoiceSystem_CountCoinStreak(void) {
     }
 }
 
+/* A kart's item hit a wall. If the call on that kart's item use is still
+ * waiting for what the item does (no target yet), the announcer remarks on
+ * the miss (Z083, Z084, X011 or X012) and the call ends. */
 int RaceVoice_OnItemHitWall(KartDriver *kart) {
     int entryIndex;
     if (!g_voiceSystemInitDone) {
@@ -2379,7 +2382,6 @@ int RaceVoice_OnItemHitWall(KartDriver *kart) {
     return 1;
 }
 
-/* Queues one of two or three alternative lines, picked by the voice tick. */
 /* childHit: the item's child made the hit (NebanebaOil's spill); the call
  * then uses lines 0x1ED/0x1EE and RaceVoice_TickChildHitCall. */
 int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bool childHit) {
@@ -2632,6 +2634,10 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
     return 1;
 }
 
+/* target blocked kart's item. If the call waiting on kart's item is about
+ * target, or has no target yet, the announcer names target's driver and
+ * says Z085 or Z086, and the call ends. A target in a warp zone or
+ * unhittable (ITEMFX_UNHITTABLE) ends the call silently. */
 int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
     int priority;
     int selectedEntry;
@@ -2810,6 +2816,13 @@ int VoiceStream_Poll(void) {
     return 0;
 }
 
+/* Queues clip id at priority (a smaller number wins; 0 and below always
+ * pass VoiceQueue_CanPush, and only -2 passes a queue muted for the goal).
+ * Refused when the queue is full, or when the last line queued has
+ * samePriorityOnly and another priority, or wins over this one; with
+ * flush, a last line that loses to this one empties the queue first. On a
+ * flushed empty queue, when g_countdownVoiceId and id both lie in
+ * 0x36..0xB7, clip 0x1CD goes in front. Returns 1 when queued. */
 unsigned char VoiceQueue_Push(short id, short priority, unsigned char samePriorityOnly, unsigned char flush) {
     if (id == -1) {
         return 0;
@@ -2899,6 +2912,9 @@ short Voice_LookupCharacterLine(int character, int player, short variant) {
     return result;
 }
 
+/* The race start call (not on a versus guest): a pause, Z001, a pause, the
+ * course's name (clip (cup - 1) * 2 + long round), then the course line of
+ * the Grand Prix or versus intro. */
 void VoiceIntro_PushRaceStart(void) {
     int cup;
     int longRound;
@@ -4791,7 +4807,16 @@ void RaceVoice_TickReactionCalls(void) {
     }
 }
 
-void RaceVoice_TickHitVictimCall(void) {
+/* The calls of the final stretch, from the leader passing the goal call
+ * line (RaceVoice_CheckGoalTrigger) until the player's kart finishes, each
+ * only while no voice plays, the first that fits: a kart was hit (X026,
+ * Z181, Z182); a kart's item use (Z183-Z186, by the player's item class);
+ * a blocked item (Z187, Z188); the player's rank changed, a second after
+ * the last change (Z189/Z190, then Z191-Z193); a rival is set (Z194-Z196);
+ * a kart was announced (its goal line, Z197/Z198). Every 3 s while the
+ * player's distance plus that of entry rank + 1 (an entry index, not a
+ * rank) is 0 or less: Z199-Z201. */
+void RaceVoice_TickFinalStretchCall(void) {
     unsigned char pushed = 0;
     OSTime now = OSGetTime();
     int i;
@@ -5063,6 +5088,8 @@ void RaceVoice_TickGoalFanfare(void) {
     }
 }
 
+/* The item attack call (a dropped item with a kart behind) ends 2.5 s
+ * after it started with the target's name and Z103 or Z104. */
 void RaceVoice_TickItemAttackCall(void) {
     if ((float)(OSTicksToMilliseconds(OSGetTime() - g_voiceCallStateTime)) / 1000.0f > 2.5f) {
         VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallTarget].character,
@@ -5081,6 +5108,11 @@ static int VoiceCallTimedOut(void) {
     return (float)(OSTicksToMilliseconds(OSGetTime() - g_voiceCallStateTime)) / 1000.0f > 8.0f;
 }
 
+/* Ends the item-use call with how the rank changed since the item was
+ * used (g_itemCallAttackerRank): the user took the lead (Z091/Z092), stayed
+ * second with a larger RaceEntry::distance (Z093/Z094), or from third or
+ * lower got ahead of the target (Z114/Z092 with the user's name, Z115/Z116
+ * with the target's). Nothing without a target. */
 void RaceVoice_TickItemUseCall(void) {
     RaceEntry *current;
     g_voiceCallState = VOICECALL_NONE;
@@ -5123,6 +5155,9 @@ void RaceVoice_TickItemUseCall(void) {
     }
 }
 
+/* Once the queue is empty and no voice plays, the hit call ends with the
+ * rank change: the attacker moved up (its name, Z114 or Z092), or else the
+ * target dropped back (its name, Z115 or Z116). */
 void RaceVoice_TickHitCall(void) {
     if (g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
         if (g_itemCallAttackerRank > g_raceEntryArray[g_itemCallAttacker].rank) {
@@ -5154,6 +5189,8 @@ void RaceVoice_TickHitCall(void) {
     }
 }
 
+/* Like RaceVoice_TickHitCall for a hit by an item's child: once the queue
+ * is empty, if the attacker moved up, its name and Z115 or Z092. */
 void RaceVoice_TickChildHitCall(void) {
     if (g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
         if (g_itemCallAttackerRank > g_raceEntryArray[g_itemCallAttacker].rank) {

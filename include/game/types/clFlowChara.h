@@ -44,7 +44,7 @@ public:
     clCamera* owner;                /* 0x070 the 3D scene camera */
     LObjList* lightList;            /* 0x074 */
     Mtx matrix;             /* 0x078 */
-    int variants[13];               /* 0x0A8 */
+    int variants[13];               /* 0x0A8 each kart's level by coin mileage: 0, 1 or 2 (1 without card play) */
     clNormal3D* normals[13];       /* 0x0DC */
     clNormal3D* alternateNormals[13]; /* 0x110 */
     clCSOrgKartModel* models[13];         /* 0x144 */

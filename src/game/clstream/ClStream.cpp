@@ -349,6 +349,10 @@ static inline ClStream *GetStream(unsigned int i) {
     return &g_ClStreams[i];
 }
 
+/* Opens a stereo stream as two slots, left panned full left and right full
+ * right, linked so that they start together (the left's pair is the right
+ * slot, the right's pair2 the left). Returns the left slot, or -1. When
+ * only one slot is free, the -1 of the other indexes g_ClStreams[-1]. */
 int ClStream_PlayStereo(const char *left, const char *right, unsigned char rate) {
     unsigned int i, j;
     ClStream *s, *t;
@@ -392,6 +396,8 @@ int ClStream_PlayStereo(const char *left, const char *right, unsigned char rate)
     return i;
 }
 
+/* Opens a mono stream, centred, on mix bus 0 or 1; returns its slot or -1.
+ * ClStream_UpdateAll starts it. */
 int ClStream_PlayMono(const char *path, unsigned char rate, unsigned char bus) {
     unsigned int i;
     ClStream *s;

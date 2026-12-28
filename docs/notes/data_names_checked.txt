@@ -128,9 +128,9 @@ g_enemyAvoidAngleHiInit
 g_enemyAvoidAngleLo
 g_enemyAvoidAngleLoInit
 g_enemyAvoidSteer
-g_enemyDriveType34Accel
-g_enemyDriveType5Speed
-g_enemyDriveType6Speed
+g_enemyDriveTurnStep
+g_enemyVeer20Yaw
+g_enemyVeer40Yaw
 g_enemyFaceRequests
 g_enemyHitFuttobiAngle
 g_enemyHitGaragaScale

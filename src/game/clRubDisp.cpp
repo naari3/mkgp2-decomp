@@ -103,7 +103,7 @@ clRubMark::~clRubMark() {
 void clRubMark::Show(int id) {
     signed char tmp;
     int src = ItemAlias_DestToSource((unsigned char)id, &tmp);
-    if (src != 0x2E && src != 0x2F && src != 0x30 && src != 0x31) {
+    if (src != ITEM_JIGEN_BAKUDAN_SMALL && src != ITEM_JIGEN_BAKUDAN_BIG && src != ITEM_HANDLE_KIN && src != ITEM_MEMAI_KIN) {
         for (int i = 0; i < 4; i++) {
             SpriteHandle_SetActiveFlag(sprites[i], 0);
             SpriteHandle_RecomputeCull(sprites[i]);
@@ -120,18 +120,19 @@ void clRubMark::Show(int id) {
         fade1->Set(0, 0, 9);
         kind = -1;
         switch (item) {
-        case 0x2E:
+        case ITEM_JIGEN_BAKUDAN_SMALL:
             kind = 0;
             break;
-        case 0x2F:
+        case ITEM_JIGEN_BAKUDAN_BIG:
             kind = 1;
             break;
-        case 0x30:
+        case ITEM_HANDLE_KIN:
             kind = 3;
             break;
-        case 0x31:
+        case ITEM_MEMAI_KIN:
             kind = 2;
             break;
+        /* never reached: only the four items above get past the check */
         case 0xB9:
             kind = 0;
             break;

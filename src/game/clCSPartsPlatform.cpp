@@ -384,7 +384,7 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
         chars[k] = 0;
     }
     stage = new clNormal3D("ceremony.dat", 0);
-    stage->ClearJObjFlagsAll(0x10);
+    stage->ClearJObjFlagsAll(JOBJ_HIDDEN);
     stage->SetFlags(0x40000000, 0);
     stage->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     cam = new clCamera("ceremony.dat");

@@ -1,6 +1,7 @@
 /* PathManager: the path manager of a race (cursor at 0, eight participants),
  * 0x8003B314..0x8003D2FC. */
 extern "C" {
+#include "game/types/RaceContextSlot.h"
 #include "game/PathManager.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
@@ -347,7 +348,7 @@ int PathManager::UpdateAll()
                         e->item->PlayCoinResultSE(e->rank);
                     }
                     e->kart->SetGoalReached(1);
-                } else if (e->kart->slot >= 0 && e->kart->slot <= 3 && e->lap-1 == this->bonusLap) {
+                } else if (e->kart->slot >= RACESLOT_KART_FIRST && e->kart->slot <= RACESLOT_KART_LAST && e->lap-1 == this->bonusLap) {
                     if (IsTimerModeEnabled() == 1) g_raceTimeRemaining += g_lapBonusTimeDelta;
                     this->bonusLap++;
                 }

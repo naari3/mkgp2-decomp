@@ -670,13 +670,13 @@ static inline unsigned int CmdSize__DList_Indices(unsigned char *p) {
         return 5;
     }
     switch (*p & 0xf8) {
-    case 0x80:
-    case 0x90:
-    case 0x98:
-    case 0xa0:
-    case 0xa8:
-    case 0xb0:
-    case 0xb8:
+    case GX_QUADS:
+    case GX_TRIANGLES:
+    case GX_TRIANGLESTRIP:
+    case GX_TRIANGLEFAN:
+    case GX_LINES:
+    case GX_LINESTRIP:
+    case GX_POINTS:
         return 0;
     }
     OSPanic(g_miyazakishareFileName, 0x103, g_dlistUnknownCommandMsg);
@@ -971,23 +971,23 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *cor
         }
         if (collected == 4) {
             switch (primitive) {
-            case 0x80:
+            case GX_QUADS:
                 PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], corner0);
                 PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], corner1);
                 PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], corner2);
                 PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[3], corner3);
                 return 1;
-            case 0x98:
+            case GX_TRIANGLESTRIP:
                 PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], corner0);
                 PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], corner1);
                 PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], corner3);
                 PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[3], corner2);
                 return 1;
-            case 0x90:
-            case 0xa0:
-            case 0xa8:
-            case 0xb0:
-            case 0xb8:
+            case GX_TRIANGLES:
+            case GX_TRIANGLEFAN:
+            case GX_LINES:
+            case GX_LINESTRIP:
+            case GX_POINTS:
                 break;
             }
         }
@@ -1035,13 +1035,13 @@ int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource
         n = GXDATA_U16(p + 1);
         p += 3;
         switch (primitive) {
-        case 0x90:
+        case GX_TRIANGLES:
             needed = 3;
             break;
-        case 0x98:
+        case GX_TRIANGLESTRIP:
             needed = 3;
             break;
-        case 0x80:
+        case GX_QUADS:
             needed = 4;
             break;
         default:
@@ -1059,14 +1059,14 @@ int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource
             if (collected >= needed) {
                 face = &faces[count];
                 switch (primitive) {
-                case 0x90:
+                case GX_TRIANGLES:
                     PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[2]);
                     PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], &face->vertices[1]);
                     PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], &face->vertices[0]);
                     collected = 0;
                     face->count = 3;
                     break;
-                case 0x98:
+                case GX_TRIANGLESTRIP:
                     if (parity == 0) {
                         PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[2]);
                         PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], &face->vertices[1]);
@@ -1088,7 +1088,7 @@ int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource
                     v[1].y = v[2].y;
                     v[1].z = v[2].z;
                     break;
-                case 0x80:
+                case GX_QUADS:
                     PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[3]);
                     PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], &face->vertices[2]);
                     PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], &face->vertices[1]);
@@ -1146,14 +1146,14 @@ int DList_GetWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuadInfo *ou
             n = GXDATA_U16(p + 1);
             primitive = *p & 0xf8;
             p += 3;
-            if (n < 4 || (primitive != 0x80 && primitive != 0x98)) {
+            if (n < 4 || (primitive != GX_QUADS && primitive != GX_TRIANGLESTRIP)) {
                 p += g_dlistVtxSize * n;
                 continue;
             }
             for (j = 0; j < n; ++j) {
                 DListGetPosition(p, &pos[used++]);
                 if (used >= 4) {
-                    if (primitive == 0x98) {
+                    if (primitive == GX_TRIANGLESTRIP) {
                         MtxPtr matrix = HSD_JObjGetMtxPtr(jobj);
                         quad = &out[count];
                         PSMTXMultVec(matrix, &pos[0], &quad->vertex[0]);
@@ -1168,7 +1168,7 @@ int DList_GetWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuadInfo *ou
                         if (count >= capacity) {
                             return count;
                         }
-                    } else if (primitive == 0x80) {
+                    } else if (primitive == GX_QUADS) {
                         MtxPtr matrix = HSD_JObjGetMtxPtr(jobj);
                         quad = &out[count];
                         PSMTXMultVec(matrix, &pos[0], &quad->vertex[0]);
@@ -1229,12 +1229,12 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DLi
         primitive = *p & 0xf8;
         n = GXDATA_U16(p + 1);
         p += 3;
-        if (primitive != 0x80 && primitive != 0x98) {
+        if (primitive != GX_QUADS && primitive != GX_TRIANGLESTRIP) {
             p += g_dlistVtxSize * n;
             continue;
         }
         half = 0;
-        if (primitive == 0x98) {
+        if (primitive == GX_TRIANGLESTRIP) {
             for (i = 0; i < n; ++i) {
                 if (i < 3) {
                     ReadQuadPosition__DList_WorldQuads(p, &pos[i], g_dlistVtxAttrs);
@@ -1293,11 +1293,11 @@ unsigned char JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
     }
     depth = 0;
     for (jobj = root; jobj; jobj = next) {
-        if (!(HSD_JObjGetFlags(jobj) & 0x10)) {
+        if (!(HSD_JObjGetFlags(jobj) & JOBJ_HIDDEN)) {
             for (dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DNext__DList_Bounds(dobj)) {
                 DObj_ExtendBounds(jobj, dobj, min, max);
             }
-            if (!(HSD_JObjGetFlags(jobj) & 0x1000)) {
+            if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE)) {
                 next = HSD_JObjGetChild(jobj);
                 if (next) {
                     ++depth;
@@ -1410,22 +1410,22 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
     center.y = 0.5f * (hi.y + lo.y);
     center.z = 0.5f * (hi.z + lo.z);
     if (j) {
-        if (j->flags & 0xe00) {
-            switch (j->flags & 0xe00) {
-            case 0x200:
+        if (j->flags & JOBJ_BILLBOARD_MASK) {
+            switch (j->flags & JOBJ_BILLBOARD_MASK) {
+            case JOBJ_BILLBOARD:
                 center.x = 0.0f;
                 center.y = 0.0f;
                 center.z = 0.0f;
                 break;
-            case 0x400:
+            case JOBJ_VBILLBOARD:
                 center.x = 0.0f;
                 center.z = 0.0f;
                 break;
-            case 0x600:
+            case JOBJ_HBILLBOARD:
                 center.y = 0.0f;
                 center.z = 0.0f;
                 break;
-            case 0x800:
+            case JOBJ_RBILLBOARD:
                 center.x = 0.0f;
                 center.y = 0.0f;
                 break;
@@ -1487,19 +1487,19 @@ unsigned int DList_CountFaces(struct HSD_PObj *pobj) {
         prim = *p & 0xf8;
         p += g_dlistVtxSize * n + 3;
         switch (prim) {
-        case 0x80:
+        case GX_QUADS:
             count += n / 4;
             break;
-        case 0x90:
+        case GX_TRIANGLES:
             count += n / 3;
             break;
-        case 0x98:
+        case GX_TRIANGLESTRIP:
             count += n - 2;
             break;
-        case 0xa0:
-        case 0xa8:
-        case 0xb0:
-        case 0xb8:
+        case GX_TRIANGLEFAN:
+        case GX_LINES:
+        case GX_LINESTRIP:
+        case GX_POINTS:
             break;
         }
     }
@@ -1685,7 +1685,7 @@ extern "C" void JObjTree_TranslateTObjs(HSD_JObj *jobj, float x, float y) {
         return;
     }
     JObjTranslateDObjs(jobj, x, y);
-    if (!(jobj->flags & 0x1000)) {
+    if (!(jobj->flags & JOBJ_INSTANCE)) {
         for (jobj = jobj->child; jobj != 0; jobj = jobj->next) {
             JObjTree_TranslateTObjs(jobj, x, y);
         }
@@ -1752,7 +1752,7 @@ extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
     if (jobj != 0 && src != 0) {
         MOBJBUF_ASSERT(jobj);
         JObj_SetMObjBuffers(jobj, src);
-        if (!(jobj->flags & 0x1000)) {
+        if (!(jobj->flags & JOBJ_INSTANCE)) {
             for (child = jobj->child; child != 0; child = child->next) {
                 JObjTree_SetMObjBuffers(child, src);
             }
@@ -1833,7 +1833,7 @@ extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char v) {
         return;
     }
     SetJObjDObjsFlag(jobj, v);
-    if (!(jobj->flags & 0x1000)) {
+    if (!(jobj->flags & JOBJ_INSTANCE)) {
         for (jobj = jobj->child; jobj != 0; jobj = jobj->next) {
             JObjTree_SetAdjustColorAlpha(jobj, v);
         }

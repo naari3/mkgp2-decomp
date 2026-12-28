@@ -309,7 +309,7 @@ void NokoNoko::Update() {
 
 /* ASSUMED: a function the linker dropped. The constructor's 3 follows
  * the 10 that NokoNoko::TryHit lifts the hit effect by, so code with that 10
- * was generated in front of InitEntity. Its name and body are not known;
+ * was generated in front of the constructor. Its name and body are not known;
  * this one spawns the same effect. */
 void NokoNoko::SpawnHitEffect() {
     Vec d;
@@ -318,7 +318,7 @@ void NokoNoko::SpawnHitEffect() {
     d.y = this->pos.y;
     d.z = this->pos.z;
     d.y += 10.0f;
-    DrawEffect_SpawnWithDescriptor(2, d);
+    DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
 }
 
 /* The constructor (0x801884E8): places a NokoNoko at `pos`, picks its
@@ -448,7 +448,7 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
         d.y = this->pos.y;
         d.z = this->pos.z;
         d.y += 10.0f;
-        DrawEffect_SpawnWithDescriptor(2, d);
+        DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
         this->state = NOKO_KNOCKED;
         this->model = NOKO_MODEL_KNOCKED;
         this->frame = 0.0f;

@@ -40,8 +40,8 @@ public:
     DriveMtx *GetMatrix();
     unsigned char IsItemLocked();
     unsigned char IsNoSpin();
-    float GetSpeedScale();
-    float GetAcceleration();
+    float GetYawBias();
+    float GetTurnStep();
     float GetSpeedFactor();
     unsigned char ShouldSpin();
     void QueueItemReaction(int id);
@@ -54,8 +54,8 @@ public:
     int direction;
     unsigned char itemLocked;
     unsigned char noSpin;    /* drive type 9: the run code may not start a spin */
-    float speedScale;
-    float acceleration;
+    float yawBias;
+    float turnStep;
     float speedFactor;
     float phase;
     unsigned char spin;      /* ShouldSpin; set by drive type 12 */

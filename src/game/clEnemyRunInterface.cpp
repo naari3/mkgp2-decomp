@@ -28,7 +28,10 @@
 #include "game/types/clObjCollChecker.h"
 #include "game/PhysicsGroundPrivate.h"
 #include "game/types/Vec.h"
-#include "game/RivalAvoidanceUnlockPrivate.h"
+#include "game/PhysicsCollisionPrivate.h"
+#include "game/types/AIPairRecord.h"
+#include "game/types/PathEntry.h"
+#include "game/types/PathCursor.h"
 #include <stddef.h>
 #include "game/GroundedMovementPrivate.h"
 #include "game/singleton.h"
@@ -38,6 +41,7 @@
 #include "game/types/clEnemyRunInterface.h"
 #include "game/clGame.h"
 #include "game/clEnemyParam.h"
+#include "game/types/RivalPatternEntry.h"
 
 /* The TU's .rodata (0x803BD920..0x803BDED4), in the order the compiler
  * emits it: the shared tables (no code here reads the curves), then the zero initialisers of the local vectors in
@@ -91,8 +95,8 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornad
     targetMaximumSpeed=0.0f;
     targetMinimumSpeed=0.0f;
     wallHit=0;
-    itemHitMode=0;
-    transitTimer=0;
+    itemBoost=0;
+    boostTimer=0;
     scale=1.0f;
     slipStrength=0.0f;
     yawBias=0.0f;
@@ -140,7 +144,7 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornad
     lateralWander=0.0f;
     lateralPosition=0.0f;
     wanderTimer=0;
-    avoidanceMode=-1;
+    avoidanceMode=RIVAL_NONE;
     avoidanceTimer=0;
     runChanceRate=0.0f;
     runChanceFrames=0;
@@ -293,7 +297,7 @@ void clEnemyRunInterface::GroundedMovement() {
             avoidanceOffset=0.0f;
             selectedPath=-1;
             previousSelectedPath=-1;
-            avoidanceMode=-1;
+            avoidanceMode=RIVAL_NONE;
         }
         break;
     case -1: default:
@@ -313,14 +317,14 @@ void clEnemyRunInterface::GroundedMovement() {
                 }
             }
             switch (avoidanceMode) {
-            case 0: case 1: {
+            case RIVAL_SHIFT_TOWARD: case RIVAL_SHIFT_AWAY: {
                 Vec position;
                 Vec3_Set(&position,this->position.x,this->position.y,this->position.z);
                 Vec other;
                 Mtx44_GetTranslation_RowMajor(&other,pair->nearestDriver->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&other,&other,&position);
                 Vec2_RotateY(&other,&other,-matrixYaw);
-                if (avoidanceMode==0) {
+                if (avoidanceMode==RIVAL_SHIFT_TOWARD) {
                     if (0.0f<other.x) avoidanceOffset=magnitude;
                     else avoidanceOffset=-magnitude;
                 } else {
@@ -329,7 +333,7 @@ void clEnemyRunInterface::GroundedMovement() {
                 }
                 break;
             }
-            case 2: case 3: {
+            case RIVAL_PATH_TOWARD: case RIVAL_PATH_AWAY: {
                 Vec other;
                 Mtx44_GetTranslation_RowMajor(&other,pair->nearestDriver->GetKartRootMtx());
                 float leftDistance=0.0f;
@@ -375,10 +379,10 @@ void clEnemyRunInterface::GroundedMovement() {
                 float pathSide=direction.x*(other.z-startZ)-directionZ*(other.x-start.x);
                 previousSelectedPath=selectedPath;
                 if (pathSide>0.0f) {
-                    if (avoidanceMode==2) selectedPath=left;
+                    if (avoidanceMode==RIVAL_PATH_TOWARD) selectedPath=left;
                     else selectedPath=right;
                 } else {
-                    if (avoidanceMode==2) selectedPath=right;
+                    if (avoidanceMode==RIVAL_PATH_TOWARD) selectedPath=right;
                     else selectedPath=left;
                 }
                 if (selectedPath!=-1) {
@@ -388,7 +392,7 @@ void clEnemyRunInterface::GroundedMovement() {
                 }
                 break;
             }
-            case -1: default: avoidanceTimer=30; break;
+            case RIVAL_NONE: default: avoidanceTimer=30; break;
             }
         }
         break;
@@ -595,6 +599,21 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/types/PathManager.h"
 }
+/* The kart that AvoidRivals steers around, filled by findRival. */
+struct RivalAvoidanceCandidate {
+    int id;
+    float distance, angle;
+    Vec position;
+    RivalAvoidanceCandidate() {
+        id=-1;
+        distance=1200000000.0f;
+        position.x=20000.0f;
+        position.y=20000.0f;
+        position.z=20000.0f;
+        angle=0.0f;
+    }
+    ~RivalAvoidanceCandidate() {}
+};
 static inline float rivalSegmentYaw(const Waypoint *a, const Waypoint *b) {
     float angle=(float)atan2(b->x-a->x,b->z-a->z);
     return angle;
@@ -758,8 +777,8 @@ void clEnemyRunInterface::ApplyMovementForce() {
             if (runChanceRate < 0.1f) runChanceRate = 0.0f;
         }
     }
-    if (transitTimer > 0) {
-        float s = 0.0125f * (float)transitTimer + 1.0f;
+    if (boostTimer > 0) {
+        float s = 0.0125f * (float)boostTimer + 1.0f;
         Vec3c delta(position.x, position.y, position.z);
         delta.x -= previous.x;
         delta.y -= previous.y;
@@ -768,15 +787,15 @@ void clEnemyRunInterface::ApplyMovementForce() {
         position.x = delta.x + ((float*)&previous)[0];
         position.y = delta.y + previous.y;
         position.z = delta.z + previous.z;
-        --transitTimer;
-        if (transitTimer <= 0) {
-            itemHitMode = 0;
-            transitTimer = 0;
+        --boostTimer;
+        if (boostTimer <= 0) {
+            itemBoost = 0;
+            boostTimer = 0;
         }
-    } else if (itemHitMode != 0) {
-        transitTimer = 120;
+    } else if (itemBoost != 0) {
+        boostTimer = 120;
     }
-    if (itemHitMode == 2) tornado->SetWarpTransit(1);
+    if (itemBoost == 2) tornado->SetWarpTransit(1);
     else tornado->SetWarpTransit(0);
 }
 
@@ -1443,11 +1462,11 @@ void clEnemyRunInterface::SetYaw(float v) { this->yaw = v; }
 void clEnemyRunInterface::SetMatrixYaw(float v) { this->matrixYaw = v; }
 void clEnemyRunInterface::SetCollidedObject(CollisionObject *obj) { this->collidedObject = obj; }
 void clEnemyRunInterface::SetAvoidance(unsigned char v) { this->avoidanceEnabled = v; }
-void clEnemyRunInterface::SetItemHitMode(unsigned char flag) {
+void clEnemyRunInterface::SetItemBoost(unsigned char flag) {
     if (flag) {
-        this->itemHitMode = 2;
+        this->itemBoost = 2;
     } else {
-        this->itemHitMode = 0;
+        this->itemBoost = 0;
     }
 }
 void clEnemyRunInterface::SetScale(float v) { this->scale = v; }

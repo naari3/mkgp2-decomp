@@ -19,7 +19,7 @@ unsigned char PlayerData_IsCurrentCupStageCleared(struct PlayerData *p);
  * definition's int its code changes */
 int PlayerData_GetStreak(struct PlayerData *p);
 /* round of cup in class cc is cleared. */
-unsigned char PlayerData_HasReachedRound(struct PlayerData *pd, int cc, int cup, int round);
+unsigned char PlayerData_HasReachedRound(struct PlayerData *p, int cc, int cup, int round);
 /* The cup itself is cleared (CUPRANK_CLEARED, or CUPRANK_URA_CLEARED with
  * ura set), which PlayerData_RecordCupClear sets. */
 unsigned char RoundCupIsCompleted(struct PlayerData *p, int cc, int cup, int ura);

@@ -450,7 +450,7 @@ struct clCSSceneCoinMilage : clSceneInterface {
 #include "game/singleton.h"
 #include "game/PCBCheck.h"
 #include "game/BootDispatcher.h"
-#include "game/KartPreview.h"
+#include "game/PreviewModel.h"
 
 static inline void SetTicketText(ItemWnd *w, const char *name) {
     w->texts[0].SetTexture(GetLangText(LANG_GOT_FRAME, -1), name);

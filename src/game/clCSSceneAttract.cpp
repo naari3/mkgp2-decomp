@@ -149,7 +149,7 @@ clCSSceneAttract *g_attractScene;
 #include "game/shadow.h"
 #include "game/DrawEffectPoolFns.h"
 #include "sysdolphin/baselib/debug.h"
-#include "game/KartPreview.h"
+#include "game/PreviewModel.h"
 struct clRom;
 #include "game/clGameMain.h"
 #include "game/CourseTables.h"

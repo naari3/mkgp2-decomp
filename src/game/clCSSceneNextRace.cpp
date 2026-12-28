@@ -68,6 +68,12 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
      * 12-27: a done flag, or the timer branch in a helper that returns whether
      * to close, keeps the flag in a register (1 to 7 instructions more);
      * `do { ... break; } while (0)` gives the same code as the goto. */
+    /* Returns 1 once the choice is made. A press on yes with coins still
+     * missing only restarts the 1200-frame timer; with the coins in, it
+     * confirms the play (g_continueChosen) and tells the rank log
+     * (ResetRaceStagingState, OnRoundComplete). A press on no, or the timer running out, chooses no. A change
+     * in the coins needed restarts the timer, and the first credit to come
+     * in moves the cursor to yes once. */
     virtual bool IsReady() {
     int oldNeeded = coinsNeeded;
     coinsNeeded = CreditMgr_GetCoinsNeeded(1);

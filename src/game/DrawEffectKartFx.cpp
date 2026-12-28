@@ -1,3 +1,4 @@
+#include "game/types/RaceContextSlot.h"
 #include "game/MathLib.h"
 #include "game/types/KartFxState.h"
 #include "game/TerrainFlags.h"
@@ -266,7 +267,7 @@ typedef struct ShieldChildCursor { unsigned char preceding[0x10]; DrawEffect *ch
 static inline int ShieldCharacter(KartDriver *kart) {
     int c;
     if (!kart) return -1;
-    if (kart->slot < 0 || kart->slot > 3) return -1;
+    if (kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) return -1;
     if (g_gameMode == GAMEMODE_VS) {
         if (PcbSlot_GetByIndex(kart->slot)->info.classes.bytes.kart < 2) return -1;
     } else {
@@ -284,7 +285,7 @@ static inline int ShieldCharacter(KartDriver *kart) {
 static inline int CharacterIndex(KartDriver *kart) {
     int index;
     if (!kart) return -1;
-    if (kart->slot < 0 || kart->slot > 3) return -1;
+    if (kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) return -1;
     if (g_gameMode == GAMEMODE_VS) {
         if (PcbSlot_GetByIndex(kart->slot)->info.classes.bytes.kart < 2) return -1;
     } else {

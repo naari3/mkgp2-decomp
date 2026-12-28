@@ -41,7 +41,9 @@ public:
     unsigned char grounded,spinning; /* spinning: set by clEnemyRunInterface::StartSpin */
     char reservedA6[2];
     Vec3c vectorA8,vectorB4;
-    int collisionTimer,itemHitMode,transitTimer;
+    int collisionTimer;
+    int itemBoost;  /* 2: SetItemBoost(1) asked for a boost: boostTimer starts at 120 */
+    int boostTimer; /* frames left; movement is scaled by 1 + 0.0125 * boostTimer */
     Vec3c push,collision;
     EnemyRunMatrix world;
     CollisionObject *collidedObject; /* 0x124: the kart collision shape that hit this kart */
@@ -78,7 +80,7 @@ public:
     void SetMatrixYaw(float v);
     void SetCollidedObject(CollisionObject *obj);
     void SetAvoidance(unsigned char v);
-    void SetItemHitMode(unsigned char flag);
+    void SetItemBoost(unsigned char flag);
     void SetScale(float v);
     void AddPush(const float *v);
     void SetWarped(unsigned char v);

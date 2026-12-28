@@ -14,7 +14,7 @@
 #include "game/types/stCSItemData.h"
 #include "game/types/ItemShowcase.h"
 #include "game/SpriteHandle.h"
-#include "game/KartPreview.h"
+#include "game/PreviewModel.h"
 #include "game/ItemTables.h"
 #include "game/clGame.h"
 
