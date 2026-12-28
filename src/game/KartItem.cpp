@@ -1168,6 +1168,11 @@ inline unsigned char KartDriver::IsHidden() {
     return (this->itemBus->mask & ITEMFX_INVISIBLE) == 0 ? 0 : 1;
 }
 
+/* Draws the parts of the kart `mode` names (KART_RENDER_*): nothing beyond
+ * 1600 units or outside the view, the middle and far models from 200 and
+ * 280 units on once the race runs, then the driver with the held accessory,
+ * the ponytail and the local player's HUD aids. The other players' karts
+ * are not drawn while invisible. context is not used. */
 int KartDriver::Render(int mode, int context) {
     Vec pos;
     Vec camPos;
