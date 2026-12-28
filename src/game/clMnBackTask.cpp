@@ -756,7 +756,7 @@ clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
         l->Add(new clMnTimeLightsSpr(i, lay), 0);
         clMnTaskInterface *t = list->Find(i);
         if (t) {
-            (dynamic_cast<clMnTimeLightsSpr *>(t))->SetPos(x, y);
+            dynamic_cast<clMnTimeLightsSpr *>(t)->SetPos(x, y);
         }
     }
 }
@@ -774,7 +774,7 @@ void clMnTimeSprTask::SetPos(float px, float py) {
     for (i = 0; i < 15; i++) {
         clMnTaskInterface *t = list->Find(i);
         if (t) {
-            (dynamic_cast<clMnTimeLightsSpr *>(t))->SetPos(x, y);
+            dynamic_cast<clMnTimeLightsSpr *>(t)->SetPos(x, y);
         }
     }
 }

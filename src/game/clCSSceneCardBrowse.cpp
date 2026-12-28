@@ -755,9 +755,9 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
         if (this->time[i] > 0.0f) {
             Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, RES_CARD_SLOT, 0);
             Draw2D_SpriteAlpha(layer, 33.0f + px, by - 52.0f, alpha, i + RES_CARD_SLOT_DIGIT_1, 0);
-            Draw2D_SpriteScaledAlpha(layer, (px - 1.0f), (by - 15.0f), 0.5f, 0.5f, alpha, (this->course[i] + 0x76c), 0);
+            Draw2D_SpriteScaledAlpha(layer, px - 1.0f, by - 15.0f, 0.5f, 0.5f, alpha, this->course[i] + 0x76c, 0);
             if (this->kind[i] == 2) {
-                Draw2D_SpriteScaledAlpha(layer, (30.0f + px), (by - 5.0f), 0.4f, 0.4f, alpha, 0x7b0, 0);
+                Draw2D_SpriteScaledAlpha(layer, 30.0f + px, by - 5.0f, 0.4f, 0.4f, alpha, 0x7b0, 0);
             }
             Draw2D_SpriteAlpha(layer, px - 1.0f, 15.0f + by, alpha,
                                0x7e4 + this->course[i] * 2 + this->mode[i], 0);
@@ -885,7 +885,7 @@ void clCSSceneCardBrowse::Update() {
     if (timeout != 0) {
         timeout--;
     }
-    if ((GetInputManager()->GetPlayer(0))->GetBrake() > 0.7f) {
+    if (GetInputManager()->GetPlayer(0)->GetBrake() > 0.7f) {
         if (brakeHeld == 0) {
             brakeHeld = 1;
             brakePressed = 1;
@@ -897,12 +897,12 @@ void clCSSceneCardBrowse::Update() {
         brakePressed = 0;
     }
     if (state == STATE_BROWSE) {
-        if (timeout == 0 || (GetInputManager()->GetPlayer(0))->IsPressed(INPUT_ACCEL) || (GetInputManager()->GetPlayer(0))->IsPressed(INPUT_ITEM)) {
+        if (timeout == 0 || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM)) {
             SetRumbleMode(0, RUMBLE_FLICKER, 10);
             UiSE_Decide2();
             SetSyncTarget(14);
             state = STATE_LEAVE;
-        } else if ((GetInputManager()->GetPlayer(0))->IsPressed(INPUT_CANCEL)) {
+        } else if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
             UiSE_SelectChange();
             nextPage = page + 1;
             if (nextPage >= PAGE_COUNT) {

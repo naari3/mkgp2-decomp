@@ -781,9 +781,9 @@ inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
         timer = collisionTimer;
         if (timer > 0) {
             scale = (float)(20 - timer) / 20.0f;
-            (*push).x = dx * scale;
-            (*push).y = dy * scale;
-            (*push).z = dz * scale;
+            push->x = dx * scale;
+            push->y = dy * scale;
+            push->z = dz * scale;
         }
     }
 

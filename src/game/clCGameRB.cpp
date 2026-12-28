@@ -857,8 +857,8 @@ static inline void RR_Direction(const Vec *pts, int last, int i, Vec *dir) {
 /* The distance from to to from along the current route: positive when
  * from is ahead. */
 float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
-    const Vec *pts = (g_rivalRoutes[this->lane])[this->route].pts;
-    int count = (g_rivalRoutes[this->lane])[this->route].count;
+    const Vec *pts = g_rivalRoutes[this->lane][this->route].pts;
+    int count = g_rivalRoutes[this->lane][this->route].count;
     Vec rel;
     Vec dir;
     float dist;
@@ -1111,8 +1111,8 @@ inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec
 }
 
 void RRPathFollower::Update(const Vec *pos) {
-    const Vec *pts = (g_rivalRoutes[this->lane])[this->route].pts;
-    int count = (g_rivalRoutes[this->lane])[this->route].count;
+    const Vec *pts = g_rivalRoutes[this->lane][this->route].pts;
+    int count = g_rivalRoutes[this->lane][this->route].count;
     Vec rel;
 
     if (this->needsSearch) {
