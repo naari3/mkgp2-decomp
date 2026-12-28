@@ -2,6 +2,7 @@
  * sphere/box overlap tests, the pair test and the per-frame update of the
  * collision lists, and the collision object setters. */
 #include "game/clObjCollChecker.h"
+#include "game/types/Vec3c.h"
 #include "game/Collision.h"
 #include "game/CollisionObjectPrivate.h"
 
@@ -263,12 +264,6 @@ clObjCollChecker::~clObjCollChecker() {}
 
 clObjCollChecker::clObjCollChecker() {}
 
-static inline void SetVector(Vec *dst, float x, float y, float z) {
-    dst->x = x;
-    dst->y = y;
-    dst->z = z;
-}
-
 void CollisionObject::SetBox(const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
     type = 1;
     half.x = hx;
@@ -278,7 +273,7 @@ void CollisionObject::SetBox(const Vec *pos, const Vec *rot, float hx, float hy,
     this->pos.x = x;
     this->pos.y = y;
     this->pos.z = z;
-    SetVector(&this->rot, rot->x, rot->y, rot->z);
+    SetVec(&this->rot, rot->x, rot->y, rot->z);
 }
 
 void CollisionObject::SetPosAndBounds(const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
@@ -287,7 +282,7 @@ void CollisionObject::SetPosAndBounds(const Vec *pos, const Vec *rot, float hx, 
     half.y = hy;
     half.z = hz;
     this->pos = *pos;
-    SetVector(&this->rot, rot->x, rot->y, rot->z);
+    SetVec(&this->rot, rot->x, rot->y, rot->z);
 }
 
 CollisionObject::~CollisionObject() {}

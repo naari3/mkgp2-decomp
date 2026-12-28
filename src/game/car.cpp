@@ -3,6 +3,7 @@
  * which generates them from the last to the first, so the image has them the
  * other way round (docs/thread_tips.md, "car.cpp: the source runs backwards"). */
 #include "game/car.h"
+#include "game/Matrix44Inline.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/clCamera.h"
 #include <list>
@@ -640,7 +641,7 @@ static inline void Car_ScaleSpeed(KartMovement *mv, float s) {
 #include "src/game/car_ItemStateBlock.inc"
 #include "src/game/car_WallPoint.inc"
 /* o = (x, y, z) minus the translation of the 4x4 matrix q */
-static inline void OnHit_SubTranslation(float *o, float x, float y, float z, const float *q) {
+static inline void SubtractVector(float *o, float x, float y, float z, const float *q) {
     o[0] = x - q[12];
     o[1] = y - q[13];
     o[2] = z - q[14];
@@ -677,12 +678,6 @@ static inline void KartItem_AddImpactClamped(KartMovement *mv, const float *v) {
         mv->movementOffset.y *= k;
         mv->movementOffset.z *= k;
     }
-}
-
-static inline void KI_sub3(float *o, float x, float y, float z, const float *q) {
-    o[0] = x - q[12];
-    o[1] = y - q[13];
-    o[2] = z - q[14];
 }
 
 /* Returns the length the vector had. */
@@ -821,22 +816,16 @@ static inline void CmuSlotTick(ItemSecondaryLane *slot) {
         }
     }
 }
-static inline float CmuCosf(float x) {
-    return (float)cos(x);
-}
-static inline float CmuSinf(float x) {
-    return (float)sin(x);
-}
 static inline void CmuQuatAxisAngle(Quatc *q, const Vec3c *axis, float angle) {
     float half = 0.5f * angle;
     float az = axis->z;
     float ay = axis->y;
     float ax = axis->x;
-    float s = CmuSinf(half);
+    float s = Mtx44Sin(half);
     q->x = ax * s;
     q->y = ay * s;
     q->z = az * s;
-    q->w = CmuCosf(half);
+    q->w = Mtx44Cos(half);
 }
 
 /* Quaternion to matrix (docs/regalloc_patterns.md sections 124 and 129):
@@ -2103,7 +2092,7 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
     {
         float *q = mtx;
         float *pd = d;
-        KI_sub3(pd, x, y, z, q);
+        SubtractVector(pd, x, y, z, q);
         len = KI_len3(pd);
     }
     if (!this->steering.p->HasContent()) {
@@ -2454,7 +2443,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 Vec3c d; /* sp+0x8 */
                 float *pd = &d.x;
                 float dot;
-                OnHit_SubTranslation(pd, rm[0][3], rm[1][3], rm[2][3], pA);
+                SubtractVector(pd, rm[0][3], rm[1][3], rm[2][3], pA);
                 dot = pd[0] * pA[0] + pd[1] * pA[1] + pd[2] * pA[2];
                 if (dot > 0.0f) {
                     drv->ReactSide();

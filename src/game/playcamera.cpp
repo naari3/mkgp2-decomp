@@ -9,6 +9,8 @@
  * .text after this file's.
  */
 #include "game/types/clPlayCamera.h"
+#include "game/Matrix44Inline.h"
+#include "game/types/Vec3c.h"
 #include "game/KartMovement.h"
 #include "game/types/clCamera.h"
 #include "game/MathLib.h"
@@ -236,12 +238,6 @@ static PCCourseCamEntry g_pcCourseCams[66] = {
 
 #include "game/types/Mtx34Orthonormalize.h"
 
-static inline void Vec3f_Set(Vec *v, float x, float y, float z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 void clPlayCamera::SetHoldMode(int value) {
     Vec cam;
     float len;
@@ -249,8 +245,8 @@ void clPlayCamera::SetHoldMode(int value) {
 
     holdMode = value;
     GetCourseScene3D()->GetEyePosition(&cam);
-    Vec3f_Set(&camPos, cam.x, cam.y, cam.z);
-    Vec3f_Set(&axis, src->matrixD8.v[8], 0.0f, src->matrixD8.v[10]);
+    SetVec(&camPos, cam.x, cam.y, cam.z);
+    SetVec(&axis, src->matrixD8.v[8], 0.0f, src->matrixD8.v[10]);
     len = MathInline_sqrtf(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z);
     if (len <= 0.0f) {
         axis.z = 0.0f;
@@ -263,14 +259,6 @@ void clPlayCamera::SetHoldMode(int value) {
         axis.z *= inv;
     }
     unused94 = 0.0f;
-}
-
-inline float cosf(float x) {
-    return (float)cos(x);
-}
-
-inline float sinf(float x) {
-    return (float)sin(x);
 }
 
 static inline void Mtx44_SetTrans(float *m, float x, float y, float z) {
@@ -351,8 +339,8 @@ static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
         rot.v[i] = 0.0f;
     }
     rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
-    c = cosf(0.017453292519943295 * deg);
-    s = sinf(0.017453292519943295 * deg);
+    c = Mtx44Cos(0.017453292519943295 * deg);
+    s = Mtx44Sin(0.017453292519943295 * deg);
     rot.v[0] = c;
     rot.v[8] = s;
     rot.v[10] = c;
@@ -389,8 +377,8 @@ static inline void Mtx44S_RotX(Mtx44S *dst, float deg) {
         rot.v[i] = 0.0f;
     }
     rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
-    c = cosf(rad);
-    s = sinf(rad);
+    c = Mtx44Cos(rad);
+    s = Mtx44Sin(rad);
     rot.v[10] = c;
     rot.v[6] = s;
     rot.v[5] = c;

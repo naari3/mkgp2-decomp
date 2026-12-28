@@ -291,15 +291,6 @@ static inline int Resolve(PlayerData *p, int idx) {
     return id;
 }
 
-/* The same lookup as Resolve above, for callers that pass the record as
- * bytes. */
-static inline int CheckRemapBytes(PlayerData *self, const UnlockRemap *r, int id) {
-    if (r->baseId == id && self->extraFlags[r->flagIdx] == 1) {
-        return r->resultId;
-    }
-    return -1;
-}
-
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/RoundResult.h"
 
@@ -856,7 +847,7 @@ int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx) {
     id = kItemBaseIdTable[idx];
     remap = kItemUnlockRemap;
     for (i = 0; i < 3; i++, remap++) {
-        r = CheckRemapBytes(self, remap, id);
+        r = CheckRemap(self, remap, id);
         if (r >= 0) {
             id = r;
             break;

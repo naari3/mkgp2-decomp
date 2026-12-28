@@ -1,5 +1,6 @@
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
+#include "game/Matrix44Inline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/AnimState.h"
@@ -274,14 +275,6 @@ struct BurstParticle {
     signed char dead;  /* 0x1D */
 };
 void ParticleBurst_Draw(DrawEffect *self);
-/* Named apart from the sinf and cosf that dolphin/types.h declares through
- * cmath.h. */
-static inline float BurstSin(float x) {
-    return (float)sin(x);
-}
-static inline float BurstCos(float x) {
-    return (float)cos(x);
-}
 /* The first half of the particles is drawn in front, the second behind. */
 enum BurstLayer { BURST_NEAR, BURST_FAR };
 /* The rising text's tuning (.sdata 0x806CF2F8..0x806CF310). */
@@ -445,8 +438,8 @@ void ParticleBurst_Update(DrawEffect *self) {
                 speed = Rand_RangeFloat(8.0f, 15.0f);
             }
             angle = 0.017453289f * (180.0f + Rand_RangeFloat(-90.0f, 90.0f));
-            self->work.particles[i].vx = speed * BurstSin(angle);
-            self->work.particles[i].vy = speed * BurstCos(angle);
+            self->work.particles[i].vx = speed * Mtx44Sin(angle);
+            self->work.particles[i].vy = speed * Mtx44Cos(angle);
             self->work.particles[i].rot = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(360.0f));
             self->work.particles[i].vrot = Rand_RangeFloat(0.087266445f, 0.17453289f);
             if (0.0f < self->work.particles[i].vx) {

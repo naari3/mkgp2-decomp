@@ -373,7 +373,7 @@ static inline void ProjectAdd(Vec &v, const Vec &b) {
     for (int i = 0; i < 3; ++i) (&v.x)[i] += (&b.x)[i];
 }
 
-static inline float ProjectionDot(const Vec *const a, const Vec *const b) {
+static inline float Dot(const Vec *const a, const Vec *const b) {
     float x = a->x * b->x;
     float y = a->y * b->y;
     float z = a->z * b->z;
@@ -659,7 +659,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     {
         Vec3c delta(this->posXYZ.x, this->posXYZ.y, this->posXYZ.z);
         Sub(delta, this->supportPoint);
-        float height = -ProjectionDot(&delta, &this->supportNormal);
+        float height = -Dot(&delta, &this->supportNormal);
         Vec3c projected(this->supportNormal.x, this->supportNormal.y, this->supportNormal.z);
         ProjectScale(projected, height);
         ProjectAdd(projected, this->posXYZ);
@@ -797,8 +797,6 @@ static inline void TransformCorner(Vec *dst, Matrix44 *m, Vec *v) {
     dst->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
 }
 
-static inline void Clear0(Vec &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
-
 void KartMovement::UpdateGroundContact() {
     Vec3c up;
     Vec normal;
@@ -807,7 +805,7 @@ void KartMovement::UpdateGroundContact() {
     unsigned char contact = 0;
     float lift;
     float uy, ux, uz;
-    Clear0(this->groundNormal);
+    Clear(this->groundNormal);
     lift = 0.0f;
     uy = this->orientation.m[1][1]; uz = this->orientation.m[1][2]; ux = this->orientation.m[1][0];
     up.x = ux; up.y = uy; up.z = uz;
@@ -992,7 +990,7 @@ static inline void ScaleCollisionVector(Vec3c &v, float scale) {
     v.z *= scale;
 }
 
-static inline void SetJumpNormal(Vec &n, float x, float y, float z) {
+static inline void SetVector(Vec &n, float x, float y, float z) {
     n.x = x;
     n.y = y;
     n.z = z;
@@ -1093,7 +1091,7 @@ void KartMovement::CollisionUpdate() {
                         if (this->wheelGrounded[3] == 1) ++count;
                         if (count > 1 && !(this->liftVelocity.y > 0.0f)) {
                             this->liftVelocity.y = 12.5f * (1.0f-this->orientation.v[5]) + 18.75f;
-                            SetJumpNormal(this->supportNormal,this->orientation.v[4],this->orientation.v[5],this->orientation.v[6]);
+                            SetVector(this->supportNormal,this->orientation.v[4],this->orientation.v[5],this->orientation.v[6]);
                             RemoveNormal(this->velocity, this->supportNormal);
                             this->fallVelocity.z = this->fallVelocity.y = this->fallVelocity.x = 0.0f;
                             this->supportPoint = this->posXYZ;
@@ -1130,14 +1128,6 @@ void KartMovement::CollisionUpdate() {
     } while (collided && retries < 16);
 }
 
-/* ---- KartMovement::AddHorizontalImpulse ---- */
-
-static inline void ForceSet(Vec &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
-
-static inline void ForceAdd(Vec &v, const Vec &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
-
-static inline void ForceScale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
-
 static inline float ForceLength(const Vec &v) {
     return MathInline_sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
 }
@@ -1147,15 +1137,8 @@ static inline void ForceNormalize(Vec &v) {
     if (len <= 0.0f) {
         v.x = v.y = v.z = 0.0f;
     } else {
-        ForceScale(v, 1.0f / len);
+        Scale(v, 1.0f / len);
     }
-}
-
-static inline float ForceDot(const Vec *const a, const Vec *const b) {
-    float x = a->x * b->x;
-    float y = a->y * b->y;
-    float z = a->z * b->z;
-    return z + (x + y);
 }
 
 /* Adds a thousandth of the component along `n`, horizontally. `n` is itself
@@ -1167,17 +1150,17 @@ static inline void ForceAddAlong(Vec &v, const Vec *const n, float dot) {
 
 void KartMovement::AddHorizontalImpulse(const Vec *input) {
     Vec v;
-    ForceSet(v, input->x, input->y, input->z);
+    SetVector(v, input->x, input->y, input->z);
     v.y = 0.0f;
     if (ForceLength(v) <= 0.0f) return;
     Vec n;
-    ForceSet(n, this->orientation.m[0][0], 0.0f, this->orientation.m[0][2]);
+    SetVector(n, this->orientation.m[0][0], 0.0f, this->orientation.m[0][2]);
     ForceNormalize(n);
-    ForceAddAlong(v, &n, ForceDot(&n, &v));
-    ForceAdd(this->impulse, v);
+    ForceAddAlong(v, &n, Dot(&n, &v));
+    Add(this->impulse, v);
     float len = ForceLength(this->impulse);
     if (len > 1000.0f) {
-        ForceScale(this->impulse, 1000.0f / len);
+        Scale(this->impulse, 1000.0f / len);
     }
 }
 
@@ -1241,14 +1224,6 @@ void KartMovement::PitchUpAndLift(float, float, float) {
     this->orientation.m[3][2] = position.z;
 }
 
-/* ---- KartMovement::TryJump ---- */
-
-static inline void SetV3(Vec *d, float x, float y, float z) {
-    d->x = x;
-    d->y = y;
-    d->z = z;
-}
-
 static inline void RemoveComponent(Vec *v, Vec *n) {
     float d = v->x * n->x + v->y * n->y + v->z * n->z;
     v->x -= n->x * d;
@@ -1277,9 +1252,9 @@ unsigned char KartMovement::TryJump(float f) {
         return 0;
     }
     liftVelocity.y = 12.5f * (1.0f - orientation.m[1][1]) + 12.5f * f;
-    SetV3(&supportNormal, orientation.m[1][0], orientation.m[1][1], orientation.m[1][2]);
+    SetVec(&supportNormal, orientation.m[1][0], orientation.m[1][1], orientation.m[1][2]);
     RemoveComponent(&velocity, &supportNormal);
-    SetJumpNormal(fallVelocity, zero, zero, zero);
+    SetVector(fallVelocity, zero, zero, zero);
     supportPoint.x = posXYZ.x;
     supportPoint.y = posXYZ.y;
     supportPoint.z = posXYZ.z;
@@ -1341,7 +1316,7 @@ void KartMovement::SetMatrix(float *m) {
     for (i = 0; i < 16; i++) {
         ((float *)this->orientation.m)[i] = m[i];
     }
-    SetV3(&this->posXYZ, m[12], m[13], m[14]);
+    SetVec(&this->posXYZ, m[12], m[13], m[14]);
     UpdateYaw();
 }
 
@@ -1355,10 +1330,10 @@ void KartMovement::SetPosition(Vec *pos, u8 flag) {
     orientation.m[3][1] = y;
     orientation.m[3][2] = z;
 
-    SetJumpNormal(posXYZ, x, y, z);
+    SetVector(posXYZ, x, y, z);
 
     if (flag == 1) {
-        SetJumpNormal(prevPos, x, y, z);
+        SetVector(prevPos, x, y, z);
     }
 }
 

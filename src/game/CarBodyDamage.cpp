@@ -611,14 +611,8 @@ int CarDamageActions::TryArmImpact(Vec3c *velocity, Matrix44 *pose, int timer) {
 }
 
 // Scalar length arguments preserve the matrix-row evaluation boundary.
-static inline float ArmLengthSquared(float x, float y, float z) {
-    float yy = y * y;
-    float xx = x * x;
-    float zz = z * z;
-    return zz + (xx + yy);
-}
 static inline void ArmNormalizeCopy(Vec3c *v, const Vec3c *src) {
-    float squared = ArmLengthSquared(src->x, src->y, src->z);
+    float squared = LengthSquared(src->x, src->y, src->z);
     *v = *src;
     float length = MathInline_sqrtf(squared);
     if (length <= 0.0f) {

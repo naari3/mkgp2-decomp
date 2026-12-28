@@ -15,6 +15,7 @@
  */
 
 #include "game/Debug.h"
+#include "game/types/Vec3c.h"
 #include "game/types/operator_new.h"
 #include "game/types/math_fns.h"
 #include "game/types/Vec.h"
@@ -487,12 +488,6 @@ unsigned char clWarpAutoRun::HasZone() {
     return zone != -1;
 }
 
-static inline void WarpZone_SetVec(Vec *v, float x, float y, float z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 static inline void WarpZone_Normalize(Vec *v) {
     float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (len <= 0.0f) {
@@ -515,7 +510,7 @@ WarpZone::WarpZone(const WarpNode *n) : node(n) {
         edge[i].y = node->corner[j].y - node->corner[i].y;
         edge[i].z = node->corner[j].z - node->corner[i].z;
     }
-    WarpZone_SetVec(&normal, edge[0].x, edge[0].y, edge[0].z);
+    SetVec(&normal, edge[0].x, edge[0].y, edge[0].z);
     WarpZone_Normalize(&normal);
     dir.x = node->exitAim.x - node->exitPos.x;
     dir.y = node->exitAim.y - node->exitPos.y;

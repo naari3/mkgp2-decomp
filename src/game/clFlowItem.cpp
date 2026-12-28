@@ -181,9 +181,6 @@ static inline void WaitChoice(RefillChoice *choice) {
         choice->MoveCursor(1);
     }
 }
-static inline void SetRefillPosition(Sprite *sprite, float x, float y) {
-    sprite->SetPos(x, y);
-}
 static inline void CompletePending(RefillChoice *choice, int slot) {
     WaitChoice(choice);
     SelectChoice(choice, slot, choiceResources);
@@ -554,7 +551,7 @@ void RefillChoice::Update() {
             Sprite *sprite = (*group)->sprite;
             float y = ys[row];
             float x = xs[column];
-            SetRefillPosition(sprite, x, y);
+            sprite->SetPos(x, y);
             (*group)->sprite->AdvanceAnim(0.0165f);
         }
     }
@@ -915,7 +912,7 @@ void ItemSelectState::Update() {
                     slots[slotIndex].item), 0);
                 groups[slotIndex + 3]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
                 Sprite *sprite = groups[slotIndex + 3]->sprite;
-                SetRefillPosition(sprite, choiceX[i], choiceY[row]);
+                sprite->SetPos(choiceX[i], choiceY[row]);
                 SpriteHandle_SetActiveFlag(itemSprites[row * 11 + i], 0);
                 int resource = RES_ITEM_TILE_NEW_N;
                 if (slotIndex == 1) resource = RES_ITEM_TILE_NEW_E;
@@ -1019,8 +1016,7 @@ void ItemSelectState::FillRemainingSlots() {
         int row, item;
         int column = RecordRefill(this, playerData, choice, row, item);
         groups[slotIndex + 3]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
-        SetRefillPosition(groups[slotIndex + 3]->sprite,
-            choiceX[column], choiceY[row]);
+        (groups[slotIndex + 3]->sprite)->SetPos(choiceX[column], choiceY[row]);
         SpriteHandle_SetActiveFlag(itemSprites[row * 11 + column], 0);
         int oldResource = RES_ITEM_TILE_NEW_N;
         if (slotIndex == 1) oldResource = RES_ITEM_TILE_NEW_E;

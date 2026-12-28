@@ -3,6 +3,7 @@
  * (g_sprSlotState, defined at the end). */
 extern "C" {
 #include "game/sprite/Sprite.h"
+#include "game/Matrix44Inline.h"
 #include "game/clRom.h"
 #include "game/types/SpriteAnimData.h"
 #include "game/types/SpriteAnim.h"
@@ -161,19 +162,15 @@ int SpriteAnimData_Free(SpriteAnimData *d);
 int SpriteAnimData_Preload(SpriteAnimData *d);
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params);
 
-static inline float SpriteAnim_Cos(float angle) { return (float)cos(angle); }
-
-static inline float SpriteAnim_Sin(float angle) { return (float)sin(angle); }
-
 static inline float SpriteAnim_RotateX(float x, float y, float angle) {
-    float c = SpriteAnim_Cos(angle);
-    float sn = SpriteAnim_Sin(angle);
+    float c = Mtx44Cos(angle);
+    float sn = Mtx44Sin(angle);
     return x * c - y * sn;
 }
 
 static inline float SpriteAnim_RotateY(float x, float y, float angle) {
-    float c = SpriteAnim_Cos(angle);
-    float sn = SpriteAnim_Sin(angle);
+    float c = Mtx44Cos(angle);
+    float sn = Mtx44Sin(angle);
     return x * sn + y * c;
 }
 
@@ -428,8 +425,8 @@ extern "C++" unsigned char Sprite::Sample(int wanted, SpriteAnimSample *out) {
 
 static inline void SpriteAnim_Rotate(float *matrix, float angle) {
     float transform[6];
-    float c = SpriteAnim_Cos(angle);
-    float sn = SpriteAnim_Sin(angle);
+    float c = Mtx44Cos(angle);
+    float sn = Mtx44Sin(angle);
     transform[0] = c; transform[1] = sn; transform[2] = 0.0f;
     transform[3] = -sn; transform[4] = c; transform[5] = 0.0f;
     SpriteAnim_Concat(matrix, matrix, transform);

@@ -58,10 +58,7 @@ extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
 }
-
-static inline clTimerDisp *TimerDisp_Get() {
-    return g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
-}
+#include "game/singleton/TimerDisp.h"
 
 /* Free play, or no more coins needed for one more race. */
 static inline bool HasEnoughCredit() {
@@ -212,7 +209,7 @@ void clRsContinueTaskBT::Select() {
     ready = HasEnoughCredit();
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     UiSE_CountdownTick((int)timeLeft);
-    TimerDisp_Get()->SetTime(timeLeft);
+    TimerDisp_GetOrCreate()->SetTime(timeLeft);
     if (timeLeft > 0.5f && ready && creditReady != ready && !started && cursor > 0) {
         fader->Set(0, 0xF, 0xF);
         started = 1;
@@ -329,7 +326,7 @@ void clRsContinueTaskBT::Update() {
         }
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
         UiSE_CountdownTick((int)timeLeft);
-        TimerDisp_Get()->SetTime(timeLeft);
+        TimerDisp_GetOrCreate()->SetTime(timeLeft);
         if (waiter->CountFlagged() == 0 && waiting == 0) {
             waiting = 1;
             unused38 = 0;
@@ -381,7 +378,7 @@ void clRsContinueTaskBT::Update() {
     case STATE_CLOSE:
         ChoicePanel_Close(detail);
         prompt->FadeOut();
-        TimerDisp_Get()->Reset();
+        TimerDisp_GetOrCreate()->Reset();
         ItemDisplay_GetOrCreate()->Hide();
         state = STATE_FINISH;
         break;

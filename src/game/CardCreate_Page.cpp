@@ -1,4 +1,5 @@
 #include "game/clstream/ClStream.h"
+#include "game/TestMenuPage.h"
 #include "game/StrPcbDevice.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/bitfields.h"
@@ -864,17 +865,6 @@ typedef clInputInterface InputPlayer;
 extern "C"{
 struct InputManager;
 #include "game/InputMgr.h"
-}
-static inline void TestPage_DrawItems(TestPage *self, MenuItem *it, int sel)
-{
-    int i;
-    for (i = 0; it[i].text != 0; i++) {
-        if (i != sel || self->blink <= 0x1E) {
-            if (self->text != 0) {
-                DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-            }
-        }
-    }
 }
 #include <dolphin/os.h>
 extern "C"{
