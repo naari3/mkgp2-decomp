@@ -1,6 +1,6 @@
 /* clKPTrap (0x801706C8..0x80170EE0): the walls that spring up on the
  * Bowser cup's course (KP_jkabe.dat). Each waits until a kart still racing
- * enters its trigger zone; once its sub-effect lets go, the wall's faces
+ * enters its trigger zone; once Kamek's spell (MapEffectFA) is cast, its faces
  * join the special face mesh (they become solid) and it grows up with an
  * overshoot. Draw, update, destructor and constructor: deferred code
  * generation emits the definitions in reverse source order. */

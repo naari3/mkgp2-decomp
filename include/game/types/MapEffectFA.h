@@ -4,8 +4,8 @@
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 
-/* The fairy map effect (magic_stick / magic_pink / magic_white, 0xBC bytes):
- * src/game/mapeffect/MapEffectFA.cpp. clKPTrap gives one to each trap that
+/* Kamek casting a spell (KPC_kameck.dat with magic_stick / magic_pink /
+ * magic_white, 0xBC bytes): src/game/mapeffect/MapEffectFA.cpp. clKPTrap gives one to each trap that
  * grows. Update / Draw are its frame. */
 struct MapEffectPart {
     HSD_JObj *joint;
