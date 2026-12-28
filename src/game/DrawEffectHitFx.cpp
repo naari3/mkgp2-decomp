@@ -12,16 +12,9 @@ typedef struct { const char *joints[3]; } StarJoints;
 
 #include "game/DrawEffectPool.h"
 
-/* rear-wheel joint table {2, 3} */
-
-/* The item a flash tracks. */
 #include "game/types/ItemObject.h"
 #include "game/Item.h"
 #include "game/VfxSlot.h"
-
-extern void Effect_StarBurst_Update(DrawEffect *self);
-
-extern void Effect_SparkPlain_Update(DrawEffect *self);
 
 static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *group) {
     int index;
@@ -33,10 +26,7 @@ static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *grou
 
 void Effect_SparkPlain_Update(DrawEffect *effect);
 void Effect_StarBurst_Update(DrawEffect *effect);
-struct DrawEffect;
-extern "C" void Effect_Cluster16_SetVariantAndColor(struct DrawEffect *self, unsigned char variant, float x, float y, float z);
 
-/* ---- Effect_Cluster16_Update (0x800C6074) ---- */
 /* A trail of sixteen sprites that follow one another. */
 
 void Effect_Cluster16_Update(DrawEffect *effect) {

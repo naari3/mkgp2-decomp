@@ -18,7 +18,7 @@ void Effect_KartOrbitSpark_Update(struct DrawEffect *);
 void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 void Effect_SparkSpray_PlaceChildren(struct DrawEffect *effect, Vec position, float scale, float alpha);
 
-void Effect_Cluster16_SetVariantAndColor(struct DrawEffect *self, unsigned char variant, float x, float y, float z); /* DrawEffectHitFx.c takes the variant as unsigned char; this unit passes an int */
+void Effect_Cluster16_SetVariantAndColor(struct DrawEffect *self, unsigned char variant, float x, float y, float z);
 }
 
 #endif /* GAME_DRAWEFFECTHITFX_H */
