@@ -138,10 +138,6 @@ void clMnLabel::Finish() { delete this; }
  * ctor that inlines it. */
 static void DimBackground(clFloatCounter *c) { c->Set(1.0f, 0.6f, 60); }
 
-static inline void SetScaleXY(ResCtrl &c, float sx, float sy) {
-    c.SetScaleXY(sx, sy);
-}
-
 /* The menu heading at the top. When the label changes, the old one slides
  * out to the left (in steps, with a squash) while the new one slides in
  * from the right; the first label (kMnLabelResIds[0]) is drawn yellow.
@@ -159,7 +155,7 @@ void clMnLabel::Update() {
         ctrl.Clear();
         ctrl.resId = res;
         ctrl.Show(px, 60.0f, 1.0f);
-        SetScaleXY(ctrl, s, 1.0f);
+        ctrl.SetScaleXY(s, 1.0f);
         if (prev == 0) {
             ctrl.SetColor(-0x100);
         } else {
