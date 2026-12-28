@@ -9,11 +9,7 @@
 #include "game/ChoicePanelInline.h"
 #include "game/shared_param_table.h"
 #include "game/popup_tables.h"
-/* The head of .rodata: the tables of those shared headers (nothing here reads
- * them), then twelve zero bytes before the RTTI names, a zero vector from yet
- * another header in the original (clFlowCard.cpp has the same twelve bytes in
- * front of its sSharedParamTable copy). */
-static const float sZeroVec[3] = {0.0f, 0.0f, 0.0f};
+#include "game/unused_zero.h"
 extern "C" {
 unsigned char g_cardRenewSaving;
 int g_cardRenewWriteStep;

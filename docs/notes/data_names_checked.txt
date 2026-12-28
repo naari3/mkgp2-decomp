@@ -64,13 +64,13 @@ g_contPlayerIconKeyByState
 g_continueCreditFormats
 g_continueTimerStart
 g_countdownFrames
-g_coursePreviewAnimIds
+g_courseBgImages
 g_courseRecordCursorX
-g_courseShortIds
+g_courseNameSprites
 g_creditHudMode
 g_creditHudSlot
 g_crsDispPosByMode
-g_cupPanelSpriteIds
+g_cupNameSprites
 g_cupRoundTable
 g_cupRoundTableStorage
 g_deguItemCooldownSecs
@@ -271,7 +271,7 @@ g_roundResult
 g_roundResultBuffer
 g_spriteViewerResList
 g_taRaceRecord
-g_tableVariant
+g_aiLapBonusSet
 g_textRenderer
 g_tireSpritePalettes
 g_tireSpriteTextures

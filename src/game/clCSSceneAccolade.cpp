@@ -125,8 +125,7 @@ struct RankVec2 {
 
 #include "game/shared_param_table.h"
 #include "game/speed_curves.h"
-/* Three zero floats after the curves; nothing reads them either. */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 /* rank board layout per kart count (13) and slot (6) */
 /* only the asm functions read these for now */
 extern "C" const RankVec2 sRankPortraitPos[13][6] = {
@@ -201,14 +200,13 @@ static const GtVec sPumpTrioRot[3] = {
     {9.5f, 340.5f, 358.0f},
 };
 static const float sPumpTrioScale[3] = {0.65f, 0.83f, 1.13f};
-/* no code reads this or lbl_80363C78; global so they stay in .rodata, names lost */
-extern "C" const float lbl_80363C54[3] = {0.0f, 1.0f, 1.0f};
+/* No code reads this or sUnusedPumpPairVec; the names are ours. */
+static const GtVec sUnusedPumpTrioVec = {0.0f, 1.0f, 1.0f};
 static const GtVec sPumpPairPos[2] = {
     {0.0f, -3.0f, 0.0f},
     {0.0f, -3.0f, 0.0f},
 };
-/* unread, see lbl_80363C54 */
-extern "C" const float lbl_80363C78[3] = {0.0f, 0.0f, 0.0f};
+static const GtVec sUnusedPumpPairVec = {0.0f, 0.0f, 0.0f};
 static const GtVec sPumpPairRot = {0.0f, 39.5f, 1.0f};
 /* The title scene, reached through dynamic_cast from the scene factory. The
  * cast also places its RTTI names before the prize text pool. */
@@ -528,7 +526,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                     titleEarned = 1;
                 }
             } else {
-                SetTableVariant(1);
+                AI_SetLapBonusSet(1);
             }
             break;
         case GAMEMODE_VS:
@@ -554,7 +552,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         RoundResult_GetInstance()->SetNext(g_cupId, g_roundIndex + 1);
         g_continueChosen = 1;
         g_continueAfterGpClear = 1;
-        SetTableVariant(2);
+        AI_SetLapBonusSet(2);
     }
     if (cupCleared) {
         coinPanel = new clCSPartsChallenge;

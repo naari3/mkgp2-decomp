@@ -171,12 +171,12 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             w->timers[0] = 10;
         } else {
             w->timers[0] = 0;
         }
-        if (self->mode == 5) {
+        if (self->mode == ITEM_REACT_TIMEOUT) {
             self->velocity.y = 0.0f;
         }
         self->step++;
@@ -191,7 +191,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
             return;
         }
     }
-    if (self->mode != 5) {
+    if (self->mode != ITEM_REACT_TIMEOUT) {
         self->velocity.y += -0.1f;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {

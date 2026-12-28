@@ -14,6 +14,15 @@ class clRankLog;
 static inline clRankLog *GetSnapshotRankLog() {
     return teSingleton<clRankLog>::GetInstance();
 }
+/* Fills the record from an unpacked old card: its name, last character, the
+ * items it owns (through their alias ids), the plays left and its update
+ * flag. Cup progress comes from the old card's six cup rows: with ura 1 or
+ * more the 50cc and 100cc cups count as cleared, with ura 3 the 150cc ones
+ * too, and with ura 2 each 150cc row takes the count of its leading rounds
+ * with a result (gpResult); below that 50cc and 100cc take that count
+ * (CLEARED with gpRule set).
+ * Row 5 is cleared again in every class, wins and losses start at 0 and
+ * the title is set to 0x71. Returns 0 only for a null card. */
 unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
     if (card == 0) {
         return 0;

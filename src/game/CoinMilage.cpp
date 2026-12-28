@@ -24,9 +24,7 @@
  * comes after them in .rodata. */
 extern "C" {
 
-/* Three zero floats next to the table in .rodata. Nothing reads them
- * (ASSUMED: one more unused static constant of a shared header). */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 #include "game/speed_curves.h"
 static const int kCoinGoalBonus[3] = {
     5, 5, 5,

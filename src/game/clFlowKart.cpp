@@ -29,64 +29,10 @@
 #include "game/types/ResCtrl.h"
 /* .rodata 0x8039E508..0x8039E9F8 */
 extern "C" {
-/* tables used by other clFlowKart functions */
+/* The shared tables come first. */
 #include "game/speed_curves.h"
-/* coin mileage for the first enhancement level per character */
-extern const int g_kartEnhancedFirstLevelMileage[13];
-const int g_kartEnhancedFirstLevelMileage[13] = {
-    30,    /* CHARA_MARIO */
-    1470,  /* CHARA_LUIGI */
-    1230,  /* CHARA_WARIO */
-    150,   /* CHARA_PEACH */
-    750,   /* CHARA_BOWSER */
-    1350,  /* CHARA_TOAD */
-    270,   /* CHARA_DK */
-    630,   /* CHARA_YOSHI */
-    990,   /* CHARA_PACMAN */
-    390,   /* CHARA_MSPACMAN */
-    1110,  /* CHARA_BLINKY */
-    510,   /* CHARA_WALUIGI */
-    870,   /* CHARA_MAMETCH */
-};
-/* coin mileage needed per character */
-extern const int g_kartEnhancedSecondLevelMileage[13];
-const int g_kartEnhancedSecondLevelMileage[13] = {
-    1590,  /* CHARA_MARIO */
-    3030,  /* CHARA_LUIGI */
-    2790,  /* CHARA_WARIO */
-    1710,  /* CHARA_PEACH */
-    2310,  /* CHARA_BOWSER */
-    2910,  /* CHARA_TOAD */
-    1830,  /* CHARA_DK */
-    2190,  /* CHARA_YOSHI */
-    2550,  /* CHARA_PACMAN */
-    1950,  /* CHARA_MSPACMAN */
-    2670,  /* CHARA_BLINKY */
-    2070,  /* CHARA_WALUIGI */
-    2430,  /* CHARA_MAMETCH */
-};
-/* weight class per character (0 light .. 3 heavy, by the values: Toad, Ms.
- * Pac-Man and Mametchi 0; Wario, Bowser and DK 3), the text 0x95 + class */
-extern const int g_characterWeightClass[13];
-const int g_characterWeightClass[13] = {
-    2,     /* CHARA_MARIO */
-    2,     /* CHARA_LUIGI */
-    3,     /* CHARA_WARIO */
-    1,     /* CHARA_PEACH */
-    3,     /* CHARA_BOWSER */
-    0,     /* CHARA_TOAD */
-    3,     /* CHARA_DK */
-    1,     /* CHARA_YOSHI */
-    2,     /* CHARA_PACMAN */
-    0,     /* CHARA_MSPACMAN */
-    1,     /* CHARA_BLINKY */
-    2,     /* CHARA_WALUIGI */
-    0,     /* CHARA_MAMETCH */
-};
-/* No code in the image reads these 12 zero bytes (an unused table or Vec), so there is nothing to name it after. */
-extern const int lbl_8039E9A0[3] = {
-    0x00000000, 0x00000000, 0x00000000,
-};
+#include "game/kart_class_tables.h"
+#include "game/unused_zero.h"
 }
 static const Vec s_position = { 10.0f, -5.5f, 3.0f };
 
@@ -207,7 +153,7 @@ clFlowKart::clFlowKart() {
     FlowTimer_Set(-1.0f);
     FlowGuide_Open(0x1ae2);
     classText = new TextManager;
-    classText->SetTexture(GetLangText(g_characterWeightClass[g_characterId] + LANG_KART_CLASS, -1));
+    classText->SetTexture(GetLangText(sCharacterWeightClass[g_characterId] + LANG_KART_CLASS, -1));
     classText->SetPos(80.0f, 347.0f);
     classText->advance = !isEnglishVersion() ? -2.0f : -2.5f;
     enhancedMark.resId = 0x1d5c;
@@ -218,7 +164,7 @@ clFlowKart::clFlowKart() {
     enhancedMark.y = 192.0f;
     enhancedMark.z = 1.0f;
     character = g_characterId;
-    if (GetCoinMilage(&g_playerData) < g_kartEnhancedSecondLevelMileage[character]) {
+    if (GetCoinMilage(&g_playerData) < sKartSecondLevelMileage[character]) {
         enhancedMark.SetColor(-256);
     }
     InitRumbleController(1);
@@ -422,7 +368,7 @@ int clFlowKart::HandleConfirm() {
             SetKartVariant(0);
         } else {
             int chara = g_characterId;
-            if (GetCoinMilage(&g_playerData) >= g_kartEnhancedSecondLevelMileage[chara]) {
+            if (GetCoinMilage(&g_playerData) >= sKartSecondLevelMileage[chara]) {
                 SetKartVariant(3);
             } else {
                 SetKartVariant(2);
@@ -486,13 +432,13 @@ void clFlowKart::UpdateDisplay(int kart) {
 
     int level = 0;
     if (selection >= 1) {
-        if (GetCoinMilage(&g_playerData) >= g_kartEnhancedFirstLevelMileage[kart]) {
+        if (GetCoinMilage(&g_playerData) >= sKartFirstLevelMileage[kart]) {
             level = 1;
         }
-        if (GetCoinMilage(&g_playerData) >= g_kartEnhancedSecondLevelMileage[kart]) {
+        if (GetCoinMilage(&g_playerData) >= sKartSecondLevelMileage[kart]) {
             level = 2;
         }
-        if (!IsCardValid()) {
+        if (!IsCardPlayAvailable()) {
             level = 1;
         }
     }

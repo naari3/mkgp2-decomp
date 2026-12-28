@@ -571,7 +571,7 @@ void Effect_Kira2_Tick(DrawEffect *self) {
         self->slot.SetScaleUniform(s * (self->scale * self->work.pulseFan.size));
         self->work.pulseFan.t += 0.027777778f;
         if (1.0f < self->work.pulseFan.t) {
-            self->state = 1;
+            self->state = DRAWEFFECT_STATE_RUN;
             self->step = 0;
         }
         break;

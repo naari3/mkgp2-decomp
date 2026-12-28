@@ -27,8 +27,8 @@ void AIItemSlot_UpdateAll(void);
 
 extern "C" {
 
-int GetTableVariant(void);
-void SetTableVariant(int variant);
+int AI_GetLapBonusSet(void);
+void AI_SetLapBonusSet(int variant);
 
 }
 

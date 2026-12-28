@@ -32,8 +32,8 @@
  * banana render offsets. */
 static const Vec sHeldOffset = { -1.5f, 2.0f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, -1.7453289f, -1.7453289f };
-static const Vec sHeldOffsetKind34 = { -2.0f, 1.0f, 0.0f };
-static const Vec sHeldRotationKind34 = { -2.356194f, 0.0f, -1.570796f };
+static const Vec sJumboBananaHeldOffset = { -2.0f, 1.0f, 0.0f };
+static const Vec sJumboBananaHeldRotation = { -2.356194f, 0.0f, -1.570796f };
 const char g_bananaHitJointName[] = "it_a_01_banana_banana_atari_joint";
 struct KartDriver;
 struct SpriteSlot;
@@ -264,7 +264,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             if (self->kind != ITEM_JUMBO_BANANA) {
                 Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1, 1.7f);
             } else {
-                Item_RenderCharacterScaledFromJoint12(self, sHeldOffsetKind34, sHeldRotationKind34, 1, 3.5f);
+                Item_RenderCharacterScaledFromJoint12(self, sJumboBananaHeldOffset, sJumboBananaHeldRotation, 1, 3.5f);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {

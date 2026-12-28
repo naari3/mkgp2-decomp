@@ -33,9 +33,7 @@
 
 extern "C" {
 /* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
-/* Three zero floats next to the table in .rodata. Nothing reads them
- * (ASSUMED: one more unused static constant of a shared header). */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 #include "game/speed_curves.h"
 #include "game/types/GoalLinePair.h"
 static const GoalLinePair sGoalLine0 = {
@@ -523,7 +521,7 @@ static inline void TickSlot(GridSlot *s, float rise) {
 }
 
 void LandingGrid::Update() {
-    if (IsCardValid()) {
+    if (IsCardPlayAvailable()) {
         float rise = 0.3f;
         for (int i = 0; i < 15; i++) {
             for (int j = 0; j < 5; j++) {
@@ -826,7 +824,7 @@ void clCGameDN::Draw() {
         }
         int i;
         LandingGrid *d = grid;
-        if (IsCardValid()) {
+        if (IsCardPlayAvailable()) {
             for (i = 0; i < 15; i++) {
                 if (d->cells[i].visible) {
                     DrawDigit(d, &d->cells[i]);
@@ -1118,7 +1116,7 @@ void clCGameDN::UpdateGameplay() {
             jumpCam->state = JDCAM_FOLLOW;
             g_raceEnded = 1;
             reached = 1;
-            if (IsCardValid() == 0) {
+            if (IsCardPlayAvailable() == 0) {
                 reached = target < distance;
             }
             endDelay = 30;

@@ -52,14 +52,14 @@ unsigned char Sci2Card_BeginClean(void);
 unsigned char Sci2Card_WaitDispenseComplete(void);
 unsigned char Sci2Card_BeginDispense(void);
 unsigned char CardSession_PollFsmStatus(void);
-unsigned char CardSavedata_LoadShadow_TriggerUnused(void);
+unsigned char card_rw_rewrite_from_backup(void);
 int CardRW_GetSubState(void);            /* a CardRwSubState */
 unsigned char card_save_trigger(unsigned char rewrite);
 unsigned char CardPrintJob_TickFontTransfer(void);
 unsigned char CardPrintJob_KickFontTransfer(void);
-unsigned char Sci2Card_PrintReceipt_PollState(void);
+unsigned char Sci2Card_PrintCardFace_PollState(void);
 void Sci2Card_SetDispenserEmpty(void);
-unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, bool header, unsigned char testPrint);
+unsigned char Sci2Card_PrintCardFace_StartFlow(int mode, bool header, unsigned char testPrint);
 
 }
 

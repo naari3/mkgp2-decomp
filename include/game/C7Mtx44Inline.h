@@ -4,15 +4,13 @@
 /* Private native matrix helpers for the 0x800D3278 and 0x800D4174 TUs. */
 #include "game/MathInline.h"
 
-extern const float lbl_806D592C;
-extern const float lbl_806D5930;
 
 static inline void C7_Mtx44Identity(float m[4][4])
 {
-    m[0][0] = lbl_806D5930; m[0][1] = lbl_806D592C; m[0][2] = lbl_806D592C; m[0][3] = lbl_806D592C;
-    m[1][0] = lbl_806D592C; m[1][1] = lbl_806D5930; m[1][2] = lbl_806D592C; m[1][3] = lbl_806D592C;
-    m[2][0] = lbl_806D592C; m[2][1] = lbl_806D592C; m[2][2] = lbl_806D5930; m[2][3] = lbl_806D592C;
-    m[3][0] = lbl_806D592C; m[3][1] = lbl_806D592C; m[3][2] = lbl_806D592C; m[3][3] = lbl_806D5930;
+    m[0][0] = 1.0f; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
+    m[1][0] = 0.0f; m[1][1] = 1.0f; m[1][2] = 0.0f; m[1][3] = 0.0f;
+    m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = 1.0f; m[2][3] = 0.0f;
+    m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = 1.0f;
 }
 
 static inline void C7_Mtx44Mul(float out[4][4], float a[4][4], float b[4][4])

@@ -285,7 +285,8 @@ void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* The fire ring item's effect (KartImpactRingItem_Update.cpp): binds
+/* The fire breath flame's effect (HonooNoMotoFlame_Update in
+ * KartImpactRingItem_Update.cpp): binds
  * resource 0x4B [_flame_tip.dat] hidden; the item drives it each frame with
  * DrawEffect_FlameTip_FollowItem, which grows it in and spawns a
  * DrawEffect_Cb_KoopaFire_Tick flame. */
@@ -295,7 +296,7 @@ void DrawEffect_Cb_FlameTip_Init(DrawEffect *self) {
         self->slot.BindResource(0x4B);
         self->slot.visible = 0;
         self->work.ramp.t = 0.0f;
-        self->state = 1;
+        self->state = DRAWEFFECT_STATE_RUN;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
@@ -377,7 +378,7 @@ void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* The electric stick's effect (ItemObject_Tick_DispatchShellGroup): two
+/* The electric stick's effect (ItemObject_Tick_Hammer): two
  * hidden matrix-driven children (resources 0x29 and 0x28) that
  * DrawEffect_DengekiStickGlow_FollowItem turns toward the camera on the
  * item's matrix each frame. */

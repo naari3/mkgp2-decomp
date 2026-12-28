@@ -152,22 +152,22 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
                                     ItemAlias_HitRemapLookup(item->kind), 0);
         }
-        case 2:
-            if (collision == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (collision == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));
             }
-        case 3:
-            if (collision == 3) {
+        case ITEMCOLL_DEFLECTED:
+            if (collision == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemDeflected(context->driver, ItemTracker_GetTargetKart(item));
             }
-            if (item->subStep == 1 && collision == 3) {
+            if (item->subStep == 1 && collision == ITEMCOLL_DEFLECTED) {
                 context->counter = 0;
                 Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item),
                                                 item->position, item->velocity);
                 Item_FlyFreeFor(item, &context->timers[1], 5);
                 break;
             } else {
-                if (collision == 1) {
+                if (collision == ITEMCOLL_HIT) {
                     ItemHit_Dispatch(item, 0, 0, 0);
                 }
                 Item_HitOffKeepTarget(item, &context->target);

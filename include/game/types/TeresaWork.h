@@ -4,8 +4,8 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the Teresa (Boo) item, kind 0x2B
- * (ItemObject_Tick_Kind2b_Teresa and its _GrabAndArc / _TrackToKart subs). */
+/* Work area (ItemObject::work) of the Teresa (Boo) item, ITEM_TERESA
+ * (ItemObject_Tick_Teresa and its _GrabAndArc / _TrackToKart subs). */
 typedef struct TeresaWork TeresaWork;
 struct TeresaWork {
     /* 0x000 */ unsigned char pad_000[0x4];

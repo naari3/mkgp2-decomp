@@ -129,7 +129,7 @@ void ToonSmoke_Update(DrawEffect *e);
  * first static object of .rodata (the speed table) with addi+lwzx. The pop
  * number is the effect's variant and its countdown timers[0].
  */
-void CharaPop12_Update(ItemObject *self);
+void CharaPop_Part_Update(ItemObject *self);
 /*
  * PompInkDrip @ 0x800B1670..0x800B1C88.
  *
@@ -377,7 +377,7 @@ void RisingTextSprite_Update(ItemObject *self) {
         self->velocity.y = g_risingTextVelocityY;
         self->scale = 0.0f;
         (w->timers[0]) = g_risingTextDuration;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         if ((w->timers[0]) != 0) {
             self->velocity.y += g_risingTextBoostAccel;
@@ -563,7 +563,7 @@ void MagnetRing_DrawCb(DrawEffect *self);
  * and installs MagnetRing_DrawCb; once the owner sets finished it
  * frees them and itself. */
 void MagnetRing_Update(DrawEffect *self) {
-    if (self->state == 0) {
+    if (self->state == DRAWEFFECT_STATE_SETUP) {
         self->ring.slotA = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->ring.slotB = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->ring.slotA->slot.BindResource(0x90);
@@ -1543,11 +1543,12 @@ const char *g_charaPopJointNames[15] = {
     0
 };
 
-/* CharaPop12_Update (0x800B1014): one part (joint +0x10 of 14) of the
- * character "pop" model (sprite 0x9A) flying off: the other joints are
+/* CharaPop_Part_Update (0x800B1014): one of the twelve parts of the
+ * character "pop" model (sprite 0x9A, joints g_charaPopJointNames) flying
+ * off: the other joints are
  * hidden, the part keeps its offset from the model origin and is flung
  * outward with a spin for 55 frames. */
-void CharaPop12_Update(ItemObject *self) {
+void CharaPop_Part_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
@@ -1602,14 +1603,15 @@ void CharaPop12_Update(ItemObject *self) {
     DrawEffect_TickTimers(w->timers);
 }
 
-void CharaPop12_SpawnAll(DrawEffect *effect) {
+/* Effect type 12: breaks the pop model into its twelve parts. */
+void CharaPop_SpawnParts(DrawEffect *effect) {
     int i;
 
     for (i = 0; i < 12; i++) {
-        ItemObject *obj = ItemObject_AllocFromPool((void (*)(ItemObject *))CharaPop12_Update);
+        ItemObject *obj = ItemObject_AllocFromPool((void (*)(ItemObject *))CharaPop_Part_Update);
         if (obj != 0) {
             obj->variant = i;
-            CharaPop12_Update(obj);
+            CharaPop_Part_Update(obj);
         }
     }
     effect->Free();
@@ -1692,8 +1694,9 @@ void ToonSmoke_SpawnAll(DrawEffect *parent) {
     parent->Free();
 }
 
-/* Sprite resource ids of the banner flipbook, one per frame. */
-const int g_vfxBannerFrames[68] = {
+/* Sprite resource ids of the fire movie, one per frame
+ * (tpl2_c26_fire_mov_00.tpl .. _67.tpl, 320x240 each). */
+const int g_fireMovieFrames[68] = {
     2774, 2775, 2776, 2777, 2778, 2779, 2780, 2781,
     2782, 2783, 2784, 2785, 2786, 2787, 2788, 2789,
     2790, 2791, 2792, 2793, 2794, 2795, 2796, 2797,
@@ -1705,29 +1708,29 @@ const int g_vfxBannerFrames[68] = {
     2838, 2839, 2840, 2841,
 };
 
-/* VfxBannerSequence_Tick (0x800B08FC): plays the 68-frame banner flipbook
- * (g_vfxBannerFrames) from frame 82 on, preloading two frames ahead and
+/* DrawEffect_FireMovie_Tick (0x800B08FC), effect type 14: plays the
+ * 68-frame fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two frames ahead and
  * releasing the previous one, then fades in a full-screen overlay after
  * frame 110 and tears both sprites down after frame 190. */
-extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
+extern "C" void DrawEffect_FireMovie_Tick(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         {
-            ResCtrl banner;
+            ResCtrl movie;
 
-            banner.Clear();
-            banner.resId = g_vfxBannerFrames[0];
-            banner.flag = 1;
-            banner.x = 320.0f;
-            banner.y = 240.0f;
-            banner.z = 1.0f;
-            banner.scaleX = 2.0f;
-            banner.scaleY = 2.0f;
-            banner.blendMode = 1;
-            banner.blendSrc = 4;
-            banner.blendDst = 1;
-            self->work.handle[0] = banner.CreateHandle(6);
+            movie.Clear();
+            movie.resId = g_fireMovieFrames[0];
+            movie.flag = 1;
+            movie.x = 320.0f;
+            movie.y = 240.0f;
+            movie.z = 1.0f;
+            movie.scaleX = 2.0f;
+            movie.scaleY = 2.0f;
+            movie.blendMode = 1;
+            movie.blendSrc = 4;
+            movie.blendDst = 1;
+            self->work.handle[0] = movie.CreateHandle(6);
             SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }
         {
@@ -1759,17 +1762,17 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         ahead = frame + 2;
         behind = frame - 1;
         if (frame >= 0 && frame < 68) {
-            SpriteLayer_SetResource(self->work.handle[0], g_vfxBannerFrames[frame]);
+            SpriteLayer_SetResource(self->work.handle[0], g_fireMovieFrames[frame]);
             SpriteHandle_SetActiveFlag(self->work.handle[0], 1);
             SpriteHandle_RecomputeCull(self->work.handle[0]);
         } else {
             SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }
         if (ahead >= 0 && ahead < 68) {
-            PreloadResource(g_vfxBannerFrames[ahead]);
+            PreloadResource(g_fireMovieFrames[ahead]);
         }
         if (behind >= 0 && behind < 68) {
-            ReleaseResource(g_vfxBannerFrames[behind]);
+            ReleaseResource(g_fireMovieFrames[behind]);
         }
         if (self->work.timers[0] > 110) {
             self->work.fade.level += 0.1f;
@@ -1791,7 +1794,9 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
     }
 }
 
-extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
+/* Effect types 15 and 16 (g_drawEffectTypeCallbacks): two identical fades
+ * of the whole screen to black over 22 frames. */
+extern "C" void DrawEffect_FadeToBlackA_Tick(DrawEffect *p) {
  switch(p->state) {
  case DRAWEFFECT_STATE_SETUP: {
      ResCtrl r;
@@ -1832,7 +1837,7 @@ extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
  }
 }
 
-extern "C" void VfxSpritePopup_TickType0(DrawEffect *p) {
+extern "C" void DrawEffect_FadeToBlackB_Tick(DrawEffect *p) {
  switch(p->state) {
  case DRAWEFFECT_STATE_SETUP: {
      ResCtrl r;

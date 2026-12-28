@@ -32,7 +32,7 @@ public:
     float matrix[3][4];
     Vec position;
     Sprite* sprites[6];
-    TextManager* classText;  /* the character's weight class (g_characterWeightClass) */
+    TextManager* classText;  /* the character's weight class (sCharacterWeightClass) */
     ResCtrl enhancedMark;    /* sprite 0x1D5C, dimmed below the second enhancement mileage */
     clFlowKart();
     void UpdateDisplay(int);

@@ -8,7 +8,7 @@
 #include "game/types/clResultType00.h"
 clResultType00::clResultType00() {
     int cup = g_cupId;
-    SetTableVariant(0);
+    AI_SetLapBonusSet(0);
     if (cup >= CUP_MR_CHALLENGE) {
         if (has_title_changed() == 1) {
             state = RESULT_GET_TITLE;
@@ -21,7 +21,7 @@ clResultType00::clResultType00() {
         } else {
             state = RESULT_COIN_MILAGE;
         }
-        SetTableVariant(1);
+        AI_SetLapBonusSet(1);
     } else {
         state = RESULT_ACCOLADE;
     }

@@ -34,7 +34,7 @@ unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned
 }
 
 #include "game/speed_curves.h"
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 
 /* Character names (kana, then upper-case romaji), indexed by character id. */
 extern "C" {

@@ -31,7 +31,7 @@ static inline unsigned int PackRGBA(unsigned char r, unsigned char g, unsigned c
     return (r << 24) | (g << 16) | (b << 8) | a;
 }
 
-static inline int PromptRes() { return IsCardValid() == 1 ? 0xB1A : 0xCD7; }
+static inline int PromptRes() { return IsCardPlayAvailable() == 1 ? 0xB1A : 0xCD7; }
 
 /* Card logo bouncing in (vtable __vt__11clCpopFail1). */
 struct clCpopFail1 : clCTaskInterface {
@@ -76,7 +76,7 @@ void clCpopFail1::Update() {
     ResCtrl rc;
     if (g_cupId == CUP_RB_CHALLENGE) {
         rc.resId = RES_POP_MISS;
-    } else if (IsCardValid() == 1) {
+    } else if (IsCardPlayAvailable() == 1) {
         rc.resId = RES_POP_TIME_UP;
     } else {
         rc.resId = RES_POP_FAILURE_E;
@@ -104,7 +104,7 @@ clCpopFail::~clCpopFail() {}
 extern "C" void clCpopFail_Preload(void) {
     if (g_cupId == CUP_RB_CHALLENGE) {
         PreloadResource(RES_POP_MISS);
-    } else if (IsCardValid() == 1) {
+    } else if (IsCardPlayAvailable() == 1) {
         PreloadResource(RES_POP_TIME_UP);
     } else {
         PreloadResource(RES_POP_FAILURE_E);
@@ -141,7 +141,7 @@ clCpopSuccess::~clCpopSuccess() {
 }
 
 extern "C" void clCpopSuccess_Preload(void) {
-    if (IsCardValid() == 1) {
+    if (IsCardPlayAvailable() == 1) {
         PreloadResource(RES_POP_FINISH);
     } else {
         PreloadResource(RES_POP_SUCCESS_E);

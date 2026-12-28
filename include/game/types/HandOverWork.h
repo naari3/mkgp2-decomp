@@ -4,7 +4,7 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the hand-over item, kind 0x54
+/* Work area (ItemObject::work) of the hand-over item, ITEM_MAGIC_HAND
  * (HandOverItem_Tick, HandOverItem_HandToHandTick): held out beside the
  * kart until a kart comes into its cone, then passed over to that kart. */
 typedef struct HandOverWork HandOverWork;

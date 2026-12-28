@@ -355,8 +355,8 @@ clFlowBtPlease::clFlowBtPlease() {
     state = -1;
     Sprite *sprite = new Sprite(0x14F, 1, 0);
     bool longRound = g_longRoundFlag != 0;
-    Sprite_SetAnimParam(sprite, 0xA9C, Course_GetPreviewAnimId(g_cupId, longRound, 0));
-    Sprite_SetAnimParam(sprite, 0xA9D, Course_GetPreviewAnimId(g_cupId, longRound, 1));
+    Sprite_SetAnimParam(sprite, 0xA9C, Course_GetBgImage(g_cupId, longRound, 0));
+    Sprite_SetAnimParam(sprite, 0xA9D, Course_GetBgImage(g_cupId, longRound, 1));
     sprite->x = 320.0f;
     sprite->y = 240.0f;
     sprite->layer = 0;
@@ -370,7 +370,7 @@ clFlowBtPlease::clFlowBtPlease() {
         SetTrack(&entry->tracks[0], 0.0f, 1.0f, 0.1f);
         list.push_back(entry);
     }
-    entry = new nsMenuUtil::clSpriteNode(320.0f, 70.0f, Cup_GetPanelSpriteId(g_cupId), 7, 20);
+    entry = new nsMenuUtil::clSpriteNode(320.0f, 70.0f, Cup_GetNameSprite(g_cupId), 7, 20);
     SetTrack(&entry->tracks[0], 0.0f, 1.0f, 0.1f);
     list.push_back(entry);
     entry = new nsMenuUtil::clSpriteNode(320.0f, 94.0f, 0x17AE, 7, 20);
@@ -399,7 +399,7 @@ clFlowBtPlease::clFlowBtPlease() {
             int number = slot->info.wins;
             clRankLog *titleSource = teSingleton<clRankLog>::GetInstance();
             const char *title = titleSource->GetTitleName(slot->info.title[0], slot->info.title[1], slot->info.display.character, slot->info.title[2]);
-            if (!IsCardValid()) {
+            if (!IsCardPlayAvailable()) {
                 title = "　";
             }
             nsFlowBtPlease::clPlayerPlate *plate = new nsFlowBtPlease::clPlayerPlate(

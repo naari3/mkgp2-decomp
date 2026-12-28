@@ -456,9 +456,9 @@ static inline void Chain_Link(DrawEffect *cur, DrawEffect *prev)
     }
 }
 
-/* KartFx_DispatchGroupE_StateByte: the kart effect controller (KartFxState)
+/* KartFx_DispatchByTerrain: the kart effect controller (KartFxState)
  * spawns the smoke, chain indicator, boost spark, star and drift effects for
- * the kart's state bytes. Aggregate resources remain external and are copied
+ * the terrain under the wheels (KartFxState::terrain). Aggregate resources remain external and are copied
  * once per loop iteration.
  */
 
@@ -611,7 +611,7 @@ void KartFx_SideWaterTick(DrawEffect *self);
 void KartFx_SideWaterPairTick(DrawEffect *self);
 void EffectItemChainIndicator_Tick(DrawEffect *self);
 void KartFx_SmokeTick(DrawEffect *self);
-void KartFx_DispatchGroupE_StateByte(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void KartFx_WaterRingTick(DrawEffect *self);
 void KartFx_WaterTipTick(DrawEffect *self);
 void KartFx_LandSmokeTick(DrawEffect *self);
@@ -641,10 +641,10 @@ void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self)
 
 void KartFx_DispatchGroupB_AuxStarBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     int edge = 0;
-    if (payload->previousActive == 0 && payload->active != 0) edge = 1;
-    payload->previousActive = payload->active;
+    if (payload->previousWarpTransit == 0 && payload->warpTransit != 0) edge = 1;
+    payload->previousWarpTransit = payload->warpTransit;
     if (payload->timer != 0) --payload->timer;
-    if (enabled && payload->active) {
+    if (enabled && payload->warpTransit) {
         { int i; for (i = 0; i < 2; ++i) {
             DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TipFireTick);
             if (effect) {
@@ -965,12 +965,12 @@ void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, It
     Vec position;
     float base[4][4];
     signed char kind;
-    float strength = payload->strength;
+    float strength = payload->pendingTireStrength;
     strength *= 0.5f;
-    payload->strength = 0.0f;
+    payload->pendingTireStrength = 0.0f;
     if (strength < 0.1f) return;
     kind = 0;
-    if (payload->state[0] == payload->state[1]) kind = payload->state[0];
+    if (payload->terrain[0] == payload->terrain[1]) kind = payload->terrain[0];
     Mtx_TransposeToMtx44(base, payload->kart->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&position, base);
     switch (kind) {
@@ -1234,14 +1234,14 @@ void KartFx_WaterRingTick(DrawEffect *self)
     }
 }
 
-void KartFx_DispatchGroupE_StateByte(DrawEffect *owner, KartFxState *payload,
+void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload,
                                     ItemEffectBus *motion, int enabled) {
     if (enabled) {
         { int i; for (i = 0; i < 2; ++i) {
             StatePair kinds = { { 3, 2 } };
-            if (payload->state[0] == kinds.value[i] &&
-                payload->state[1] == kinds.value[i] &&
-                payload->charge < 0.5f &&
+            if (payload->terrain[0] == kinds.value[i] &&
+                payload->terrain[1] == kinds.value[i] &&
+                payload->tireStrength < 0.5f &&
                 2.0f <= payload->speed && !payload->smokeCooldown) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_SmokeTick);
                 if (effect) {
@@ -1258,28 +1258,28 @@ void KartFx_DispatchGroupE_StateByte(DrawEffect *owner, KartFxState *payload,
     { int kind; for (kind = 0; kind < 3; ++kind) {
         { int side; for (side = 0; side < 2; ++side) {
             signed char kinds[3] = { 1, 3, 2 };
-            if (payload->state[side] == kinds[kind] &&
+            if (payload->terrain[side] == kinds[kind] &&
                 payload->kart->effectsEnabled &&
-                (kind != 0 || 0.1f <= payload->charge) &&
-                payload->charge < 0.5f) {
+                (kind != 0 || 0.1f <= payload->tireStrength) &&
+                payload->tireStrength < 0.5f) {
                 if (!payload->chain[kind][side]) {
                     payload->chain[kind][side] = DrawEffect_SpawnDirect(EffectItemChainIndicator_Tick);
                     if (payload->chain[kind][side]) {
                         payload->chain[kind][side]->work.driver = payload->kart;
                         Vec3_Copy(&payload->chain[kind][side]->vel, &payload->travel);
                         payload->chain[kind][side]->variant = (unsigned char)side;
-                        payload->chain[kind][side]->work.flags[1] = payload->state[side];
+                        payload->chain[kind][side]->work.flags[1] = payload->terrain[side];
                     }
                 }
             } else if (payload->chain[kind][side]) {
-                if (payload->state[side] != kinds[kind])
+                if (payload->terrain[side] != kinds[kind])
                     payload->chain[kind][side]->finished = 1;
                 else payload->chain[kind][side]->finished = 2;
                 payload->chain[kind][side] = 0;
             }
         } }
     } }
-    if (enabled && payload->state[0] == 4 && payload->state[1] == 4 && !payload->sideWater) {
+    if (enabled && payload->terrain[0] == 4 && payload->terrain[1] == 4 && !payload->sideWater) {
         payload->sideWater = DrawEffect_SpawnDirect(KartFx_SideWaterPairTick);
         if (payload->sideWater) {
             payload->sideWater->work.driver = payload->kart;
@@ -1295,8 +1295,8 @@ void KartFx_DispatchGroupE_StateByte(DrawEffect *owner, KartFxState *payload,
     if (payload->hitCooldown) --payload->hitCooldown;
     if (enabled) {
         StatePair state;
-        state.value[0] = payload->state[0];
-        state.value[1] = payload->state[1];
+        state.value[0] = payload->terrain[0];
+        state.value[1] = payload->terrain[1];
         if ((motion->mask & ITEMFX_AMA_GUMO) != 0) {
             state.value[0] = 4;
             state.value[1] = 4;
@@ -1319,7 +1319,7 @@ void KartFx_DispatchGroupE_StateByte(DrawEffect *owner, KartFxState *payload,
     }
     if (enabled) {
         { int side; for (side = 0; side < 2; ++side) {
-            if (payload->state[side] == 5 && 2.0f <= payload->speed && !payload->mushroomCooldown) {
+            if (payload->terrain[side] == 5 && 2.0f <= payload->speed && !payload->mushroomCooldown) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_MudTick);
                 if (effect) {
                     effect->variant = (unsigned char)side;
@@ -1330,25 +1330,25 @@ void KartFx_DispatchGroupE_StateByte(DrawEffect *owner, KartFxState *payload,
         } }
     }
     if (payload->mushroomCooldown) --payload->mushroomCooldown;
-    if (enabled && payload->state[0] == 6 && payload->state[1] == 6 && !payload->grassAhead) {
+    if (enabled && payload->terrain[0] == 6 && payload->terrain[1] == 6 && !payload->grassAhead) {
         payload->grassAhead = DrawEffect_SpawnDirect(KartFx_GrassAheadTick);
         if (payload->grassAhead) {
             payload->grassAhead->work.driver = payload->kart;
             payload->grassAhead->work.children[0] = owner;
         }
     }
-    if (enabled && payload->state[0] == 6 && payload->state[1] == 6 &&
+    if (enabled && payload->terrain[0] == 6 && payload->terrain[1] == 6 &&
         2.0f < payload->speed && !payload->starCooldown) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_GrassBehindTick);
         if (effect) effect->work.driver = payload->kart;
         payload->starCooldown = 15;
     }
     if (payload->starCooldown) --payload->starCooldown;
-    if (0.1f <= payload->charge) {
+    if (0.1f <= payload->tireStrength) {
         payload->driftGrowth += 0.05f;
         if (1.0f < payload->driftGrowth) payload->driftGrowth = 1.0f;
     } else payload->driftGrowth = 0.0f;
-    if (enabled && 0.1f <= payload->charge && !payload->driftCooldown) {
+    if (enabled && 0.1f <= payload->tireStrength && !payload->driftCooldown) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_DriftSparkTick);
         if (effect) {
             effect->variant = payload->driftSide;
@@ -1360,14 +1360,14 @@ void KartFx_DispatchGroupE_StateByte(DrawEffect *owner, KartFxState *payload,
         payload->driftCooldown = 5;
     }
     if (payload->driftCooldown) --payload->driftCooldown;
-    if (enabled && 0.1f <= payload->charge && !payload->driftGlow) {
+    if (enabled && 0.1f <= payload->tireStrength && !payload->driftGlow) {
         payload->driftGlow = DrawEffect_SpawnDirect(KartFx_DriftGlowTick);
         if (payload->driftGlow) {
             payload->driftGlow->work.driver = payload->kart;
             payload->driftGlow->work.children[0] = owner;
         }
     }
-    if (0.5f <= payload->charge) {
+    if (0.5f <= payload->tireStrength) {
         payload->exhaustGrowth += 0.05f;
         if (1.0f < payload->exhaustGrowth) payload->exhaustGrowth = 1.0f;
     } else {
@@ -1737,8 +1737,8 @@ void KartFx_SideWaterTick(DrawEffect *self)
 
     controller = self->work.children[0];
     active = 0;
-    if (controller != 0 && KartFx_StateOf(controller)->state[0] == 4 &&
-        KartFx_StateOf(controller)->state[1] == 4 && 2.0f <= KartFx_StateOf(controller)->speed) {
+    if (controller != 0 && KartFx_StateOf(controller)->terrain[0] == 4 &&
+        KartFx_StateOf(controller)->terrain[1] == 4 && 2.0f <= KartFx_StateOf(controller)->speed) {
         active = 1;
     }
     if (active && !self->work.flags[0]) {
@@ -2078,8 +2078,8 @@ void KartFx_GrassAheadTick(DrawEffect *self)
 
     if (self->work.children[0] != 0) {
         float speed;
-        if (KartFx_StateOf(self->work.children[0])->state[0] == 6 ||
-            KartFx_StateOf(self->work.children[0])->state[1] == 6) {
+        if (KartFx_StateOf(self->work.children[0])->terrain[0] == 6 ||
+            KartFx_StateOf(self->work.children[0])->terrain[1] == 6) {
             self->slot.alpha += 0.1f;
             if (1.0f < self->slot.alpha) {
                 self->slot.alpha = 1.0f;
@@ -2299,7 +2299,7 @@ void KartFx_DriftGlowTick(DrawEffect *self)
         break;
     }
 
-    if (0.1f <= payload->charge) {
+    if (0.1f <= payload->tireStrength) {
         self->work.trail.alpha += 0.1f;
         if (1.0f < self->work.trail.alpha) {
             self->work.trail.alpha = 1.0f;
@@ -2383,7 +2383,7 @@ void KartFx_DriftBlurTick(DrawEffect *effect) {
         Vec3_Subtract_DestFirst(&offset, &offset, &translation);
         Vec3_Add_DestFirst(&center, &center, &offset);
     }
-    if (effect->state == 0) {
+    if (effect->state == DRAWEFFECT_STATE_SETUP) {
         Mtx_TransposeToMtx44(root, effect->work.driver->GetKartRootMtx());
         effect->rot.x = Mtx44_GetPitchOfPosZ(root);
         effect->rot.y = Mtx44_GetYawOfPosZ(root);
@@ -2556,7 +2556,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
         e->work.charge.t=BuildOrientationFromYaw(0.087266445f+e->work.charge.t);
         if(e->variant==0) e->work.charge.scale=0.02f*(float)sin(e->work.charge.t)+1.0f;
         if(e->variant==0) {
-            if(0.5f<=owner->charge) {
+            if(0.5f<=owner->tireStrength) {
                 float f;
                 Vec2_RotateY(&rotated,&owner->travel,-Mtx44_GetYawOfPosZ_Padded(e->work.driver->GetKartRootMtx()));
                 f=rotated.x/10.0f;
@@ -2574,7 +2574,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
         if(e->work.children[1]) { e->work.children[1]->slot.alpha-=0.1f; if(e->work.children[1]->slot.alpha<0.0f) e->work.children[1]->slot.alpha=0.0f; }
         if(e->work.children[3]) { e->work.children[3]->slot.alpha-=0.1f; if(e->work.children[3]->slot.alpha<0.0f) e->work.children[3]->slot.alpha=0.0f; }
         if(e->work.children[4]) {
-            if(active && 0.5f<=owner->charge) {
+            if(active && 0.5f<=owner->tireStrength) {
                 e->work.children[4]->slot.alpha+=0.1f;
                 if(1.0f<e->work.children[4]->slot.alpha) e->work.children[4]->slot.alpha=1.0f;
             } else {
@@ -2650,7 +2650,9 @@ void KartFx_ShieldTick(DrawEffect *e) {
      * again; i from 0 with children[i + 1] is 40 lines off.
      * 12-28: a pointer to children (at [0] or [1], indexed or stepped) is 13
      * to 18 off; a reference to the slot, `work` set in the loop header after
-     * `i = 1`, `i` counted from a variable: the early `i = 1` every time. */
+     * `i = 1`, `i` counted from a variable: the early `i = 1` every time.
+     * Later 12-28: 370 generated forms (while and do loops, a second index,
+     * every integer type for i, a local for the child): 2 at best. */
     cursor=(ShieldChildCursor *)((unsigned char *)e+0xD0);
     for(i=1;i<5;++i,cursor=(ShieldChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {
@@ -2907,7 +2909,7 @@ void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBu
             KartFx_KartTintTick(payload->tint);
         }
     }
-    if (enabled && payload->auxAccel && payload->auxDelay == 0) {
+    if (enabled && payload->drawSpecial && payload->auxDelay == 0) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_CurseTick);
         if (effect) effect->work.driver = payload->kart;
         payload->auxDelay = 15;
@@ -3355,7 +3357,7 @@ void KartFx_KlaxonWaveTick(DrawEffect *effect) {
         effect->slot.BindResourceEx(0x3A, 0);
         effect->slot.alpha = 1.0f;
         effect->work.fade.level = 1.0f;
-        effect->state = 1;
+        effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
         break;
     case DRAWEFFECT_STATE_RUN: break;
@@ -3409,7 +3411,7 @@ void KartFx_KlaxonWaveNoteTick(DrawEffect *effect) {
         effect->scale = 0.5f;
         effect->slot.visible = 1;
         effect->slot.alpha = 1.0f;
-        effect->state = 1;
+        effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
     case 1:
         if (effect->work.timers[0] == 0) { effect->state = 2; effect->step = 0; }
@@ -3441,7 +3443,7 @@ void KartFx_KlaxonWaveSparkTick(DrawEffect *effect) {
         effect->slot.BindResourceEx(0x3B, 0);
         effect->slot.alpha = 1.0f;
         effect->work.ramp.t = 0.0f;
-        effect->state = 1;
+        effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
         break;
     case DRAWEFFECT_STATE_RUN: break;
@@ -3535,7 +3537,7 @@ void KartFx_KlaxonSparkTick(DrawEffect *effect) {
         effect->slot.active = 1;
         effect->slot.alpha = 1.0f;
         effect->scale = 0.0f;
-        effect->state = 1;
+        effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
         break;
     case DRAWEFFECT_STATE_RUN: break;
@@ -3600,7 +3602,7 @@ void KartFx_CreamTick(DrawEffect *effect)
         effect->work.streamer.grow = 0.0f;
         effect->work.streamer.stretchY = 1.0f;
         effect->slot.alpha = 1.0f;
-        effect->state = 1;
+        effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
         /* Initialization continues immediately into the growth state. */
     case 1:
@@ -3739,7 +3741,7 @@ void KartFx_KartTintTick(DrawEffect *e) {
         case 2:
             if (DecayTo(&e->work.tint.alpha, 0.01f, 0.0f)) {
                 e->work.tint.alpha = 0.0f; ResetShadow(e);
-                e->state = 1; e->step = 0; return;
+                e->state = DRAWEFFECT_STATE_RUN; e->step = 0; return;
             }
             break;
         }
@@ -4919,36 +4921,36 @@ void DrawEffect::SetAverageTireStrength(float left, float right)
 {
     if (this != 0) {
         left += right;
-        KartFx_StateOf(this)->charge = left / 2.0f;
+        KartFx_StateOf(this)->tireStrength = left / 2.0f;
     }
 }
 
 void DrawEffect::SetTerrainTypes(signed char left, signed char right)
 {
     if (this != 0) {
-        KartFx_StateOf(this)->state[0] = left;
-        KartFx_StateOf(this)->state[1] = right;
+        KartFx_StateOf(this)->terrain[0] = left;
+        KartFx_StateOf(this)->terrain[1] = right;
     }
 }
 
 void DrawEffect::SetDrawSpecialEffect(unsigned char value)
 {
     if (this != 0) {
-        KartFx_StateOf(this)->auxAccel = value;
+        KartFx_StateOf(this)->drawSpecial = value;
     }
 }
 
 void DrawEffect::SetWarpTransit(unsigned char value)
 {
     if (this != 0) {
-        KartFx_StateOf(this)->active = value;
+        KartFx_StateOf(this)->warpTransit = value;
     }
 }
 
 void DrawEffect::SetPendingTireStrength(float value)
 {
     if (this != 0) {
-        KartFx_StateOf(this)->strength = value;
+        KartFx_StateOf(this)->pendingTireStrength = value;
     }
 }
 
@@ -4972,8 +4974,8 @@ void KartFx_MasterTick(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         Mtx44_GetTranslation_RowMajor(&fx->prevRoot, fx->kart->GetKartRootMtx());
-        fx->state[0] = 0;
-        fx->state[1] = 0;
+        fx->terrain[0] = 0;
+        fx->terrain[1] = 0;
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:
@@ -4988,11 +4990,11 @@ void KartFx_MasterTick(DrawEffect *self)
             fx->speed = 15.0f;
         }
         Vec3_Copy(&fx->prevRoot, &self->pos);
-        if (fx->state[0] == 0 || fx->state[1] == 0) {
-            fx->charge = 0.0f;
+        if (fx->terrain[0] == 0 || fx->terrain[1] == 0) {
+            fx->tireStrength = 0.0f;
         }
         if (bus->slipYawRate) {
-            fx->charge = 0.0f;
+            fx->tireStrength = 0.0f;
         }
         enabled = 1;
         if (500.0f < fx->viewDist) {
@@ -5008,7 +5010,7 @@ void KartFx_MasterTick(DrawEffect *self)
                 eff->work.driver = fx->kart;
             }
         }
-        if (5.0f < fx->speed && fx->active != 0) {
+        if (5.0f < fx->speed && fx->warpTransit != 0) {
             if (fx->kart->effectsEnabled != 0) {
                 fx->sparkAccum += 0.2f * fx->speed;
                 while (1.0f <= fx->sparkAccum) {
@@ -5026,7 +5028,7 @@ void KartFx_MasterTick(DrawEffect *self)
         KartFx_DispatchGroupB_AuxStarBurst(self, fx, bus, enabled);
         KartFx_DispatchByStateBits(self, fx, bus, enabled);
         KartFx_DispatchGroupD_RingBurst(self, fx, bus, enabled);
-        KartFx_DispatchGroupE_StateByte(self, fx, bus, enabled);
+        KartFx_DispatchByTerrain(self, fx, bus, enabled);
         break;
     }
 }

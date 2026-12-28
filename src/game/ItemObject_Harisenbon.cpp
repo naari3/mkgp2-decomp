@@ -276,7 +276,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             } else {
                 sub->phase = 0;
             }
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
@@ -284,7 +284,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 sub->smoke->finished = 1;
             }
             sub->smoke = 0;
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
@@ -302,9 +302,9 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Item_KnockUp(self, 0.2f);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
             } else {
-                Item_React(self, 6);
+                Item_React(self, ITEM_REACT_PUSHED);
             }
             return;
         }
@@ -336,7 +336,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 }
             }
             if (res == 0 && sub->phase != 0) {
-                Item_HitOffAndReact(self, 9);
+                Item_HitOffAndReact(self, ITEM_REACT_FELL);
                 return;
             }
         }
@@ -355,7 +355,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     }
 }
 
-/* ItemObject_Tick_Kind2d_Harisenbon (0x800E5FC0): harisenbon (it_c_04_harisenbon_A)
+/* ItemObject_Tick_Harisenbon (0x800E5FC0): harisenbon (it_c_04_harisenbon_A)
  * with its two child parts (harisenbon_B and _C). State 1 runs the hold/throw logic
  * (ItemObject_Harisenbon_Tick_HeldAndHoming); state 2 plays the ending picked
  * by the end code in 0xCB (orbit the bound kart, tether back, fall and fade
@@ -374,7 +374,7 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY, 0);
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[0] = 10;
         } else {
             sub->timers[0] = 0;
@@ -391,7 +391,7 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
         }
     }
     Item_EaseScale(self, 1.0f);
-    if (self->mode == 5) {
+    if (self->mode == ITEM_REACT_TIMEOUT) {
         return;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
@@ -409,7 +409,7 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
     }
 }
 
-void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self) {
+void ItemObject_Tick_Harisenbon(ItemObject *self) {
     float m[4][4];
     float s44[4][4];
     HarisenbonWork *sub = (HarisenbonWork *)(self->work);

@@ -42,8 +42,7 @@ extern "C" {
 
 #include "game/speed_curves.h"
 #include "game/types/NamCamCapture.h" /* its Draw member leaves three vectors here */
-/* Three zero floats after them; nothing reads them either. */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 static const int kCpuNameRes[30] = {
     0xC49, 0xC4A, 0xC4B, 0xC4C, 0xC51, 0xC52, 0xC53, 0xC54, 0xC59, 0xC5A,
     0xC5B, 0xC5C, 0xC5E, 0xC61, 0xC62, 0xC4D, 0xC4E, 0xC4F, 0xC50, 0xC55,

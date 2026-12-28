@@ -1,11 +1,11 @@
 /*
- * 0x80099958..0x80099994: the card printer's tables: the receipt strings
+ * 0x80099958..0x80099994: the card printer's tables: the card-face strings
  * (printer escape sequences, 24 entries of 13 bytes) and the 24x24 font
  * pages of the characters the printer has no glyph for.
  * Its own TU: it follows the static initializer of the card flow unit
  * (Sci2CardRW.cpp), which is the last function of that TU.
  */
-const unsigned char g_sci2CardReceiptStrings[24][13] = {
+const unsigned char g_sci2CardFaceStrings[24][13] = {
     { 0x1B, 0x67, 0x01, 0x1B, 0x67, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
     { 0x1B, 0x67, 0x07, 0x1B, 0x67, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
     { 0x1B, 0x67, 0x09, 0x1B, 0x67, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
@@ -528,7 +528,7 @@ unsigned char g_printGlyph62[72] = {
     0x91, 0x8F, 0xF1, 0x81, 0x8F, 0xF1, 0xC1, 0xCF, 0xF1, 0xC1, 0xCF, 0xF3,
     0xE1, 0xE3, 0xC7, 0xF1, 0xF8, 0x1F, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
 };
-/* 24x24 one-bit glyphs (three bytes a row) for the receipt printer; 0 and 63 are unused. */
+/* 24x24 one-bit glyphs (three bytes a row) for the card printer; 0 and 63 are unused. */
 unsigned char *g_printGlyphs[64] = {
     0, g_printGlyph01, g_printGlyph02, g_printGlyph03, g_printGlyph04, g_printGlyph05, g_printGlyph06, g_printGlyph07,
     g_printGlyph08, g_printGlyph09, g_printGlyph10, g_printGlyph11, g_printGlyph12, g_printGlyph13, g_printGlyph14, g_printGlyph15,
@@ -540,11 +540,11 @@ unsigned char *g_printGlyphs[64] = {
     g_printGlyph56, g_printGlyph57, g_printGlyph58, g_printGlyph59, g_printGlyph60, g_printGlyph61, g_printGlyph62, 0,
 };
 
-#include "game/Sci2Card_ReceiptTables.h"
+#include "game/Sci2Card_CardFaceTables.h"
 
-char *Sci2Card_GetReceiptStringEntry(int index)
+char *Sci2Card_GetCardFaceStringEntry(int index)
 {
-    return (*(char(*)[24][0xD]) & g_sci2CardReceiptStrings)[index];
+    return (*(char(*)[24][0xD]) & g_sci2CardFaceStrings)[index];
 }
 void *CardPrintJob_GetFontPagePayload(int page)
 {

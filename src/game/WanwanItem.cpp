@@ -1,5 +1,5 @@
 #include "game/ItemObjectManager.h"
-/* The wanwan (item 0x4D, it_l_05_wanwan.dat; this unit was TornadoItem.c,
+/* The wanwan (ITEM_WANWAN, it_l_05_wanwan.dat; this unit was TornadoItem.c,
  * built from tornado_fragments/ti_launch_fade, ti_active and ti_launch). */
 #include "game/types/HSD_JObj.h"
 #include "game/types/ItemObject.h"
@@ -38,7 +38,7 @@ static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
                                     &work->u14.tether) != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -66,7 +66,7 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &work->u14.groundY, 0);
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             work->timers[0] = 10;
         } else {
             work->timers[0] = 0;
@@ -81,7 +81,7 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -170,7 +170,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 work->launch = 0;
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, 12));
@@ -184,7 +184,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
             self->sprite.SetScale(0.5f);
@@ -314,9 +314,9 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 3;
             return;
         case 5:
@@ -326,9 +326,9 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
         if (work->timers[2] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if (self->hitState == 2) {
+        if (self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.y = 2.0f;
@@ -339,7 +339,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             }
             self->rotation.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&self->velocity));
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 4;
             return;
         }
@@ -354,9 +354,9 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             self->velocity.y = 2.0f;
             self->rotation.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&self->velocity));
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 7;
             return;
         }
@@ -373,17 +373,17 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&self->velocity),
                                                Vec3_Magnitude(&self->velocity), (-0.5235987f));
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 self->state = ITEM_STATE_REACT;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 self->mode = 5;
                 return;
             }
         } else {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 9;
         }
         break;
@@ -397,9 +397,9 @@ void WanwanItem_Tick(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitNonLoop(0x4e);
         self->hitPriority = 4;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         /* fall through */
     case ITEM_STATE_ACTIVE:
         WanwanItem_TickActive(self, work);

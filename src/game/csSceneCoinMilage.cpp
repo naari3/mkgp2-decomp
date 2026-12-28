@@ -89,9 +89,7 @@ extern "C" {
 
 
 /* Coin mileage display poses and diagnostic resource pool. */
-/* Three zero floats next to the table in .rodata. Nothing reads them
- * (ASSUMED: one more unused static constant of a shared header). */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 #include "game/speed_curves.h"
 static const float kOrigin[3] = {
     0.0f, 0.0f, 0.0f,
@@ -687,7 +685,7 @@ NextWnd::NextWnd() : value(0), state(STATE_IDLE), timer(0) {
 clCSSceneCoinMilage::clCSSceneCoinMilage()
     : numCoins(0), model(new clCSModel("mario_coin.dat", 1)), startMilage(0), perfectCoins(0), hasPerfect(0), hasBonus1(0),
       hasBonus2(0), counter(0), itemIndex(-1), state(0), sub(0), timer(0), wait(0), sum(0), wnd(0), next(0) {
-    if (!IsCardValid()) {
+    if (!IsCardPlayAvailable()) {
         state = STATE_DONE;
         done = 1;
         return;

@@ -76,9 +76,7 @@ struct RaceSound; extern RaceSound *g_raceSound;
 struct IconPos { float x, y; };
 
 #include "game/speed_curves.h"
-/* Three zero floats next to the table in .rodata. Nothing reads them
- * (ASSUMED: one more unused static constant of a shared header). */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 /* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no code in this file
  * reads the array. */
 static const int sUnusedIds[10] = {
@@ -242,7 +240,7 @@ static inline int NkFindFreeShot(clCGameCoinBase *s) {
 }
 
 static inline void NkFireShot(clCGameCoinBase *s, Vec *pos, Vec *dir) {
-    if (IsCardValid()) {
+    if (IsCardPlayAvailable()) {
         DebugPrintf("Start to DKCoin.  %s - %d\n", "CGameCoin.hpp", 0x386);
         if (SoundMgr_IsActive(0xab) == 1) {
             SoundMgr_Stop(0xab);

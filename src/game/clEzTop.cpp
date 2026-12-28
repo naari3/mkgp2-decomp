@@ -168,14 +168,14 @@ clEzTop::~clEzTop() {
     if (enemyLevel == 0) {
         g_raceCounter = 0;
         g_raceCounter = 1;
-        SetTableVariant(1);
+        AI_SetLapBonusSet(1);
     } else if (enemyLevel == 1) {
         g_raceCounter = 0;
-        SetTableVariant(0);
+        AI_SetLapBonusSet(0);
     } else {
         g_raceCounter = 0;
         g_raceCounter = 1;
-        SetTableVariant(2);
+        AI_SetLapBonusSet(2);
     }
     g_playerData.lastCharacter = character;
     SpriteHandle_ResetAll();
@@ -249,7 +249,7 @@ clEzTop::clEzTop() {
     if (kart < 0) {
         kart = 0;
     }
-    switch (GetTableVariant()) {
+    switch (AI_GetLapBonusSet()) {
     case 0:
         enemyLevel = 1;
         break;

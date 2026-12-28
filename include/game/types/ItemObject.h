@@ -36,7 +36,7 @@ struct ItemObject {
     /* 0x000 */ signed char inUse;
     /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ void (*tick)(ItemObject *self);
-    /* 0x008 */ int kind;
+    /* 0x008 */ int kind;  /* ItemId */
     /* 0x00C */ int released;
     /* 0x010 */ int variant;
     /* 0x014 */ SpriteSlot sprite;
@@ -53,8 +53,8 @@ struct ItemObject {
     /* 0x0AC */ Vec rotation;
     /* 0x0B8 */ Vec velocity;
     /* 0x0C4 */ float scale;
-    /* 0x0C8 */ signed char state;
-    /* 0x0C9 */ signed char step;
+    /* 0x0C8 */ signed char state;  /* ITEM_STATE_* */
+    /* 0x0C9 */ signed char step;  /* ITEM_STEP_* within the state (some items count further) */
     /* 0x0CA */ signed char subStep;
     /* 0x0CB */ signed char mode;  /* ItemReaction in ITEM_STATE_REACT */
     /* 0x0CC */ Vec center;  /* collision / culling sphere */
@@ -68,7 +68,7 @@ struct ItemObject {
         unsigned char work[0x100];
         ItemWorkCommon common;
         PakkunFlowerWork pakkunFlower;
-        struct PakkunFlowerReturnState flowerReturn;  /* hand part of the pakkun flower, kind 0x57 */
+        struct PakkunFlowerReturnState flowerReturn;  /* hand part of the pakkun flower, ITEM_PAKKUN_FLOWER_HIT */
         struct {
             unsigned char pad_00[0x20];
             float radiusScale;  /* scales both ends of the kart collision cone */

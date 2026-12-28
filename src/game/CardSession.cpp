@@ -51,6 +51,11 @@ unsigned char CardSession_IsRwStarted(void) {
     return g_cardSessionRwStarted;
 }
 
+/* Runs each frame while a session is active: writes the card and prints
+ * its face with the card staying in (card_rw_state_machine_short), the
+ * result in g_cardSessionRwError; then, once CardSession_RequestEject asked
+ * for it, ejects the card (result in g_cardSessionEjectError) and ends the
+ * session. */
 void CardSession_Step(void) {
     if (g_cardSessionActive && g_cardSessionFinished != 1) {
         if (!g_cardSessionRwStarted) {
@@ -75,12 +80,15 @@ void CardSession_Step(void) {
     }
 }
 
+/* Asks for the eject at the end of the session; only with a card in. */
 void CardSession_RequestEject(void) {
     if (Sci2Card_IsCardInReader()) {
         g_cardSessionEjectRequested = 1;
     }
 }
 
+/* Starts a session when a card is in: a current-format card with plays
+ * left, or any card with force set. */
 void CardSession_Start(unsigned char force) {
     if (Sci2Card_IsCardInReader()) {
         if (force || (Sci2Card_GetUnpackStatusCode() != CARDREAD_NO_PLAYS &&

@@ -262,13 +262,7 @@ extern "C" {
 #include "game/speed_curves.h"
 #include "game/types/TornadoEffect.h"
 #include "game/types/clNormal3D.h"
-static const Vec sKartBounds = {9.6f, 9.6f, 12.0f};
-static const Vec sKartCorners[4] = {
-    {7.2000003f, 0.0f, 9.6f},
-    {-7.2000003f, 0.0f, 9.6f},
-    {7.2000003f, 0.0f, -9.6f},
-    {-7.2000003f, 0.0f, -9.6f},
-};
+#include "game/kart_bounds.h"
 static const Vec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
 static const Vec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
 }

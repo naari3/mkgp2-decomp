@@ -64,8 +64,8 @@ clFlowGpPlease::clFlowGpPlease() {
     Sprite *sprite = new Sprite(0x14f, 0, 0);
     sprite->x = 320.0f;
     sprite->y = 240.0f;
-    sprite->SetAnimParam(0xa9c, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 0));
-    sprite->SetAnimParam(0xa9d, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 1));
+    sprite->SetAnimParam(0xa9c, Course_GetBgImage(g_cupId, g_roundIndex, 0));
+    sprite->SetAnimParam(0xa9d, Course_GetBgImage(g_cupId, g_roundIndex, 1));
     sprite->Preload();
     sprite->layer = 0;
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);
@@ -100,7 +100,7 @@ clFlowGpPlease::clFlowGpPlease() {
     panel->tracks[1].SetAll(0.0f, 1.05f, 0.05f, 0.0f, 0.0f);
     FadeNodeIn(panel);
     list.push_back(panel);
-    panel = new nsMenuUtil::clSpriteNode(320.0f, 90.0f, Cup_GetPanelSpriteId(g_cupId), 7, 20);
+    panel = new nsMenuUtil::clSpriteNode(320.0f, 90.0f, Cup_GetNameSprite(g_cupId), 7, 20);
     FadeNodeIn(panel);
     list.push_back(panel);
     if (g_roundIndex >= 4) {

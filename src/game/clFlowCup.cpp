@@ -254,7 +254,7 @@ clFlowCup::clFlowCup() {
         count = n;
     }
     lastCupOpenSecond = count >= 7;
-    if (!IsCardValid()) {
+    if (!IsCardPlayAvailable()) {
         lastCupOpen = lastCupOpenSecond = 1;
     }
     pairs[0].a = new Sprite(0x186, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);

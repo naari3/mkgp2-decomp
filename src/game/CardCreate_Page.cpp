@@ -680,10 +680,10 @@ typedef struct CardFlowStep {
 } CardFlowStep;
 CardFlowStep g_cardRwTopSteps[8] = {
     { 0, 0 },
-    { CardSavedata_LoadShadow_TriggerUnused, 0 },
+    { card_rw_rewrite_from_backup, 0 },
     { CardSession_PollFsmStatus, 1 },
-    { (CardRWStepFn)Sci2Card_StartFullReceipt, 0 },
-    { Sci2Card_PrintReceipt_PollState, 0 },
+    { (CardRWStepFn)Sci2Card_StartFullCardFace, 0 },
+    { Sci2Card_PrintCardFace_PollState, 0 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 0 },
     { 0, 0 }
@@ -722,8 +722,8 @@ CardFlowStep g_printTestSteps[8] = {
     { 0, 0 },
     { Sci2Card_BeginDispense, 0 },
     { Sci2Card_WaitDispenseComplete, 1 },
-    { (CardRWStepFn)Sci2Card_StartTestReceipt, 0 },
-    { Sci2Card_PrintReceipt_PollState, 1 },
+    { (CardRWStepFn)Sci2Card_StartTestCardFace, 0 },
+    { Sci2Card_PrintCardFace_PollState, 1 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 1 },
     { 0, 0 }
@@ -746,16 +746,16 @@ CardFlowStep g_cardTransferSteps[20] = {
     { card_read_state_machine, 1 },
     { Sci2Card_WriteTrackData_StartFlow, 0 },
     { Sci2Card_WriteTrackData_PollState, 1 },
-    { (CardRWStepFn)Sci2Card_StartFullReceipt, 0 },
-    { Sci2Card_PrintReceipt_PollState, 1 },
+    { (CardRWStepFn)Sci2Card_StartFullCardFace, 0 },
+    { Sci2Card_PrintCardFace_PollState, 1 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 0 },
     { Sci2Card_BeginDispense, 0 },
     { Sci2Card_WaitDispenseComplete, 1 },
     { Sci2Card_WriteTrackData_StartFlow, 0 },
     { Sci2Card_WriteTrackData_PollState, 1 },
-    { (CardRWStepFn)Sci2Card_StartFullReceipt, 0 },
-    { Sci2Card_PrintReceipt_PollState, 1 },
+    { (CardRWStepFn)Sci2Card_StartFullCardFace, 0 },
+    { Sci2Card_PrintCardFace_PollState, 1 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 0 },
     { 0, 0 }
@@ -766,8 +766,8 @@ CardFlowStep g_dataRepairSteps[10] = {
     { card_insert_state_machine, 0 },
     { Sci2Card_WriteTrackData_StartFlow, 0 },
     { Sci2Card_WriteTrackData_PollState, 1 },
-    { (CardRWStepFn)Sci2Card_StartFullReceipt, 0 },
-    { Sci2Card_PrintReceipt_PollState, 1 },
+    { (CardRWStepFn)Sci2Card_StartFullCardFace, 0 },
+    { Sci2Card_PrintCardFace_PollState, 1 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 0 },
     { 0, 0 }
@@ -778,8 +778,8 @@ CardFlowStep g_reprintSteps[10] = {
     { card_insert_state_machine, 0 },
     { card_send_read_cmd_start, 0 },
     { card_read_state_machine, 1 },
-    { (CardRWStepFn)Sci2Card_StartFullReceipt, 0 },
-    { Sci2Card_PrintReceipt_PollState, 1 },
+    { (CardRWStepFn)Sci2Card_StartFullCardFace, 0 },
+    { Sci2Card_PrintCardFace_PollState, 1 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 0 },
     { 0, 0 }
@@ -796,8 +796,8 @@ CardFlowStep g_renewSteps[16] = {
     { Sci2Card_WaitDispenseComplete, 1 },
     { Sci2Card_WriteTrackData_StartFlow, 0 },
     { Sci2Card_WriteTrackData_PollState, 1 },
-    { (CardRWStepFn)Sci2Card_StartFullReceipt, 0 },
-    { Sci2Card_PrintReceipt_PollState, 1 },
+    { (CardRWStepFn)Sci2Card_StartFullCardFace, 0 },
+    { Sci2Card_PrintCardFace_PollState, 1 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 0 },
     { 0, 0 }
@@ -1237,14 +1237,14 @@ void ServiceMenuOpen_Set(unsigned char value); /* BootDispatcher.cpp; types/nsWa
  * code literal, in the order this reversed source parses them, and why the
  * clTestMode base list comes before the jump tables. */
 /* The three entry points of the service menu close the unit's .text. */
-extern "C" void Sci2Card_StartTestReceipt(void)
+extern "C" void Sci2Card_StartTestCardFace(void)
 {
-    Sci2Card_PrintReceipt_StartFlow(3, 1, 1);
+    Sci2Card_PrintCardFace_StartFlow(3, 1, 1);
 }
 
-extern "C" void Sci2Card_StartFullReceipt(void)
+extern "C" void Sci2Card_StartFullCardFace(void)
 {
-    Sci2Card_PrintReceipt_StartFlow(3, 1, 0);
+    Sci2Card_PrintCardFace_StartFlow(3, 1, 0);
 }
 
 extern "C" struct clJobRunner *OpenFullServiceMenu(void)

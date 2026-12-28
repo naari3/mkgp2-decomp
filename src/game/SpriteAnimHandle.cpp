@@ -27,9 +27,11 @@ unsigned char VsBonus_IsEnabled(void) {
     }
 }
 
-/* Whether the card can be used now, from the saved settings and this
- * cabinet's link status. */
-unsigned char IsCardValid(void) {
+/* Whether this cabinet plays with cards now, from the operator settings
+ * (region 2 never does; region 1 needs the card reader switched on and
+ * present) and, when linked, from the first cabinet's reader. No card is
+ * looked at. */
+unsigned char IsCardPlayAvailable(void) {
     BackupData *p = &g_backupData;
     int state = p->region;
 

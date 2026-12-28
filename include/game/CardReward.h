@@ -27,9 +27,14 @@ int CardReward_GetItem(void);
  * or without a card reader. Kept for CardReward_GetItem. */
 int CardReward_Pick(int cup, int round);
 /* Rolls this race's random reward (g_cardRewardRandomItem) from the table
- * for the class and round, and the items common to all cards. */
+ * for the class and round, and g_cardRewardCommonItems from
+ * CardSnapshot_ResolveCommonItems on this player's card alone. */
 void CardReward_RollRandomItem(void);
-/* The items every one of the up to four cards has; an entry of 0 is no card. */
+/* One reward item for the up to four cards (an entry of 0 is no card): from
+ * the list for the front rounds or the URA rounds (g_roundIndex 4 and up),
+ * the item the fewest cards already have, as long as not all of them do.
+ * Cards that hold every item are left out. -1 when no card lacks one, 0
+ * without a card reader. */
 int CardSnapshot_ResolveCommonItems(CardRow **cards);
 
 }

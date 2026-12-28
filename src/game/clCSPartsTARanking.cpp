@@ -210,7 +210,7 @@ void clCSPartsTARanking::Show() {
         if (mgr) {
             title = mgr->GetTitleName(entry->title, entry->titleCount, entry->chara, entry->titleName);
         }
-        if (!IsCardValid()) {
+        if (!IsCardPlayAvailable()) {
             title = "";
         }
         /* title: one label per character (2-byte SJIS or 1-byte ASCII), padded with blanks */
@@ -298,7 +298,7 @@ extern "C++" void clCSPartsTARanking::Close() {
 
 extern "C++" void clCSPartsTARanking::Update() {
     if (this->state != STATE_HIDDEN && this->visible) {
-        int row = IsCardValid() == 1 ? 0 : 1;
+        int row = IsCardPlayAvailable() == 1 ? 0 : 1;
         switch (this->state) {
         case STATE_OPEN:
             for (int i = 0; i < 10; i++) {

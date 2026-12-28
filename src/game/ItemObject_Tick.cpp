@@ -96,7 +96,7 @@ HandheldPose g_handheldItemPoses[10] = {
     { 0, { 0 }, 0.4f, { 0.0f, 4.0f, 0.0f }, { 0.0f, -50.0f, 0.0f } },
     { 0, { 0 }, 0.8f, { 0.0f, 1.0f, 0.0f }, { 0.0f, -30.0f, 0.0f } }
 };
-EffectAnchor g_effectAnchorsKind0C[10] = {
+EffectAnchor g_foodEffectAnchors[10] = {
     { 1.0f, 2.0f },
     { 3.0f, 4.5f },
     { 0.0f, 1.5f },
@@ -108,7 +108,7 @@ EffectAnchor g_effectAnchorsKind0C[10] = {
     { 3.0f, 7.0f },
     { 3.0f, 2.0f }
 };
-HandheldPose g_handheldPosesKind1E[6] = {
+HandheldPose g_kartGearPoses[6] = {
     { 0, { 0 }, 1.0f, { 0.0f, 2.0f, 0.0f }, { 20.0f, 125.0f, 0.0f } },
     { 0, { 0 }, 0.9f, { 0.0f, 3.5f, 0.0f }, { 20.0f, 150.0f, 0.0f } },
     { 0, { 0 }, 0.5f, { 0.0f, 2.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } },
@@ -116,7 +116,7 @@ HandheldPose g_handheldPosesKind1E[6] = {
     { 0, { 0 }, 0.8f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } },
     { 0, { 0 }, 0.8f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } }
 };
-HandheldPose g_handheldPosesKind24[6] = {
+HandheldPose g_powerupPoses[6] = {
     { 0, { 0 }, 0.9f, { 0.0f, 1.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
     { 0, { 0 }, 0.9f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
     { 0, { 0 }, 0.9f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
@@ -126,7 +126,7 @@ HandheldPose g_handheldPosesKind24[6] = {
 };
 ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.0f }, { 1.0f, 0.69324f, 1.3203f, 0.6579f, 1.0f }, { 1.0f, 0.985f, 0.8814f, 1.19209f, 1.0f }, { 80.0f, 97.0f, 108.0f, 115.0f, 120.0f } };
 
-/* ItemObject_Tick_Kind2a_Conga (0x800DFF34): the conga (item 0x2A,
+/* ItemObject_Tick_Conga (0x800DFF34): the conga (ITEM_CONGA,
  * it_r_05_conga.dat), a drum whose beat hits karts around the holder.
  * Phase 0 shows the conga in the character's hand and fades it in, starting
  * its SE once it is triggered. Phase 1 grows the ring over the kart
@@ -136,7 +136,7 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
 struct SpriteSlot;
 struct KartDriver;
 
-void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
+void ItemObject_Tick_Conga(ItemObject *self) {
     int i;
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;
@@ -256,8 +256,8 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
     }
 }
 
-/* ItemObject_Tick_Kind29_LightAttachment (0x800E03E4): light (lightning)
- * item effect attached over the kart. It hits all drivers, then on the
+/* ItemObject_Tick_UsoAlarm (0x800E03E4): the fake alarm
+ * (ITEM_USO_ALARM) once released, attached over the kart. It hits all drivers, then on the
  * trigger flag switches to its second animation for 180 frames with a
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
@@ -273,7 +273,7 @@ static inline void Vec_SetUniform(Vec *out, float value) {
     out->z = value;
 }
 
-void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *sub) {
+void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec scale;
     float t;
@@ -350,13 +350,14 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
     Item_HideInFirstPerson(self, sub->driver);
 }
 
-/* ItemObject_Tick_Kind28_BananaTrioChild (0x800E076C): one of the three
- * bananas orbiting a kart. The variant picks the slot: it hides that banana's
- * joint and offsets the orbit start by 120 degrees per slot. It circles
- * the kart, faces it, and fades out once the driver's trio flag drops or
+/* ItemObject_Tick_MonsterShieldGhost (0x800E076C): one of the three
+ * ghosts of the monster shield (ITEM_MONSTER_SHIELD) orbiting a kart. The
+ * variant picks the ghost: it shows only that ghost's joint (pink, orange
+ * or light blue) and offsets the orbit start by 120 degrees per slot. It circles
+ * the kart, faces it, and fades out once the driver's ITEMFX_INVINCIBLE drops or
  * its 600-frame life ends. */
 
-void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self) {
+void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
     HandheldItemWork *w = (HandheldItemWork *)self->work;
     float root[4][4];
     Vec scaled;
@@ -428,12 +429,12 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* ItemObject_Tick_Kind28_BananaTrioSpawner (0x800E0B10): the triple-banana
- * spawner swings its offset around the kart; after half a turn it spawns
- * the three child bananas, and it retires itself after a full turn. The
+/* ItemObject_Tick_MonsterShield (0x800E0B10): the monster shield
+ * (ITEM_MONSTER_SHIELD) once released swings its offset around the kart; after half a turn it spawns
+ * the three ghosts, and it retires itself after a full turn. The
  * offset radius and height blend toward kart-scaled targets as it turns. */
 
-void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *w) {
+void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     float len;
     float u;
     float t;
@@ -453,7 +454,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
         if (w->u14.angle < 3.141592f) {
             int i;
             for (i = 0; i < 3; i++) {
-                ItemObject *child = ItemObject_AllocFromPool(ItemObject_Tick_Kind28_BananaTrioChild);
+                ItemObject *child = ItemObject_AllocFromPool(ItemObject_Tick_MonsterShieldGhost);
                 if (child != 0) {
                     child->variant = (unsigned char)i;
                     child->common.driver = w->driver;
@@ -503,12 +504,12 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
     Item_HideInFirstPerson(self, w->driver);
 }
 
-/* ItemObject_Tick_Kind27_TimedDrop (0x800E0DE4): item that circles the
- * kart for two turns, spiralling outward and then back in, with a bob
+/* ItemObject_Tick_Fairy (0x800E0DE4): the fairy (ITEM_FAIRY) once
+ * released circles the kart for two turns, spiralling outward and then back in, with a bob
  * that dips lower on the last turn. It spawns an orbit spark at the start,
  * then fades out. */
 
-void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub) {
+void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec v;
     float h;
@@ -610,11 +611,11 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     Item_HideInFirstPerson(self, sub->driver);
 }
 
-/* ItemObject_Tick_Kind2426_FastDrop (0x800E10E8): DrawEffect tick for the
- * fast-dropping item kinds 0x24/0x26. Falls with decaying speed, follows the
+/* ItemObject_Tick_Star (0x800E10E8): the star (ITEM_STAR) once
+ * released. Falls with decaying speed, follows the
  * owner kart's root matrix, and drops an orbit spark every 5 frames. */
 
-void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work) {
+void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     float m[4][4];
     DrawEffect *spark;
 
@@ -665,9 +666,8 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
     }
 }
 
-/* ItemObject_Tick_Dispatch24To29 (0x800E1298): item kinds 0x24..0x29
- * (handheld fast drop, two spinning drops, timed drop, banana trio spawner
- * and light attachment). Holds the item in the character's hand with a
+/* ItemObject_Tick_Powerup (0x800E1298): ITEM_STAR..ITEM_USO_ALARM
+ * (star, the two special coins, fairy, monster shield, fake alarm). Holds the item in the character's hand with a
  * per-kind offset/rotation, launches or drops it on the hold flag, then runs
  * the kind's own tick. A child effect follows the item each frame. */
 
@@ -675,7 +675,7 @@ static inline float sinf(float x) {
     return sin(x);
 }
 
-void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
+void ItemObject_Tick_Powerup(ItemObject *self) {
     float inv[4][4];
     float m[4][4];
     float jm[4][4];
@@ -759,17 +759,17 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
         if (1.0f < self->sprite.alpha) {
             self->sprite.alpha = 1.0f;
         }
-        Vec3_Copy(&ofs, &g_handheldPosesKind24[self->variant].ofs);
-        rot.x = 0.017453289f * g_handheldPosesKind24[self->variant].rot.x;
-        rot.y = 0.017453289f * g_handheldPosesKind24[self->variant].rot.y;
-        rot.z = 0.017453289f * g_handheldPosesKind24[self->variant].rot.z;
+        Vec3_Copy(&ofs, &g_powerupPoses[self->variant].ofs);
+        rot.x = 0.017453289f * g_powerupPoses[self->variant].rot.x;
+        rot.y = 0.017453289f * g_powerupPoses[self->variant].rot.y;
+        rot.z = 0.017453289f * g_powerupPoses[self->variant].rot.z;
         if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L ||
             self->kind == ITEM_SPECIAL_COIN_M) {
             sub->u14.angle = BuildOrientationFromYaw(0.087266445f + sub->u14.angle);
             rot.y = BuildOrientationFromYaw(rot.y + sub->u14.angle);
             ofs.y = (1.0f + sinf(sub->u14.angle)) / 2.0f + ofs.y;
         }
-        Item_RenderHandheldByCharacter(self, ofs, rot, 0, g_handheldPosesKind24[self->variant].scale);
+        Item_RenderHandheldByCharacter(self, ofs, rot, 0, g_powerupPoses[self->variant].scale);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case 1:
@@ -800,7 +800,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
     case ITEM_STATE_REACT:
         switch (self->kind) {
         case ITEM_STAR:
-            ItemObject_Tick_Kind2426_FastDrop(self, sub);
+            ItemObject_Tick_Star(self, sub);
             break;
         case ITEM_SPECIAL_COIN_L:
             SpinDrop_Tick(self, sub);
@@ -809,13 +809,13 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
             SpinDrop_Tick(self, sub);
             break;
         case ITEM_FAIRY:
-            ItemObject_Tick_Kind27_TimedDrop(self, sub);
+            ItemObject_Tick_Fairy(self, sub);
             break;
         case ITEM_MONSTER_SHIELD:
-            ItemObject_Tick_Kind28_BananaTrioSpawner(self, sub);
+            ItemObject_Tick_MonsterShield(self, sub);
             break;
         case ITEM_USO_ALARM:
-            ItemObject_Tick_Kind29_LightAttachment(self, sub);
+            ItemObject_Tick_UsoAlarm(self, sub);
             break;
         }
         break;
@@ -881,12 +881,12 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* ItemObject_Tick_Dispatch1eTo23 (0x800E1E70): handheld item kinds
- * 0x1E..0x23. The item stays in the character's hand with a per-kind
- * offset/rotation (kind 0x21 spins) until the release flag is set, and a
+/* ItemObject_Tick_KartGear (0x800E1E70): the kart bodies and
+ * gear (ITEM_WARIO_CAR..ITEM_HANSYA_SHIELD). The item stays in the character's hand with a per-kind
+ * offset/rotation (ITEM_REIKONKA spins) until the release flag is set, and a
  * child effect follows it each frame. */
 
-void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
+void ItemObject_Tick_KartGear(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
     Vec rot;
@@ -971,15 +971,15 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
     if (1.0f < self->sprite.alpha) {
         self->sprite.alpha = 1.0f;
     }
-    rot.x = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.x;
-    rot.y = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.y;
-    rot.z = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.z;
+    rot.x = 0.017453289f * g_kartGearPoses[self->variant].rot.x;
+    rot.y = 0.017453289f * g_kartGearPoses[self->variant].rot.y;
+    rot.z = 0.017453289f * g_kartGearPoses[self->variant].rot.z;
     if (self->kind == ITEM_REIKONKA) {
         w->u14.spin = BuildOrientationFromYaw(0.087266445f + w->u14.spin);
         rot.y = BuildOrientationFromYaw(rot.y + w->u14.spin);
     }
-    Item_RenderHandheldByCharacter(self, g_handheldPosesKind1E[self->variant].ofs, rot, 0,
-                                   g_handheldPosesKind1E[self->variant].scale);
+    Item_RenderHandheldByCharacter(self, g_kartGearPoses[self->variant].ofs, rot, 0,
+                                   g_kartGearPoses[self->variant].scale);
     Item_HideInFirstPerson(self, w->driver);
     self->sprite.TickAnim();
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
@@ -1024,13 +1024,13 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
     }
 }
 
-/* ItemObject_Tick_Dispatch16To1d (0x800E246C): handheld item kinds
- * 0x16..0x1D held by the character until the release flag is set. Kind
- * 0x19 pulses its scale along per-axis keyframe curves, kind 0x1B keeps a
- * second sprite nudged toward the camera, kind 0x1C flickers, and the
+/* ItemObject_Tick_Mushroom (0x800E246C): the mushrooms
+ * (ITEM_MIRACLE_KINOKO..ITEM_HEAVY_KINOKO) held by the character until the release flag is set.
+ * ITEM_KYODAIKA_KINOKO pulses its scale along per-axis keyframe curves, ITEM_NURUNURU_KINOKO keeps a
+ * second sprite nudged toward the camera, ITEM_TOUMEI_KINOKO flickers, and the
  * others drive a child effect from a named joint. */
 
-void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
+void ItemObject_Tick_Mushroom(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     PulseTable tbl;
     float m[4][4];
@@ -1226,13 +1226,13 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
     ItemObject_TickTimers((unsigned int *)w->timers);
 }
 
-/* ItemObject_Tick_Dispatch0cTo15 (0x800E2CF0): handheld item kinds
- * 0x0C..0x15. Each kind is held either by the character's hand or by the
+/* ItemObject_Tick_Food (0x800E2CF0): the food items
+ * (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either by the character's hand or by the
  * kart's joint 12 with a per-kind offset/rotation, scaled by the driver's
  * boost bonus, and drives a child effect until the release flag is set
- * (kinds 0x14/0x15 play an SE when dropped). */
+ * (ITEM_NIKU and ITEM_PRINCESS_DRINK play an SE when dropped). */
 
-void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
+void ItemObject_Tick_Food(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
     Vec ofs;
@@ -1381,12 +1381,12 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
         JointByName_GetWorldPosition(&v, &self->sprite, "item_center_joint");
         break;
     default:
-        Vec3_Set(&v, 0.0f, g_effectAnchorsKind0C[self->variant].y, 0.0f);
+        Vec3_Set(&v, 0.0f, g_foodEffectAnchors[self->variant].y, 0.0f);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
         Mtx44_TransformVec3(&v, m, v);
         break;
     }
-    k = self->scale * g_effectAnchorsKind0C[self->variant].scale;
+    k = self->scale * g_foodEffectAnchors[self->variant].scale;
     switch (self->kind) {
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:
@@ -1413,13 +1413,14 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* ItemObject_Tick_DispatchShellGroup (0x800E33C4): shell-type items held
- * on the kart (kinds 1..0xB, 0x89, 0x8F). The item is attached to the
+/* ItemObject_Tick_Hammer (0x800E33C4): the hammers and other
+ * swung items held on the kart (ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH,
+ * ITEM_SPANNER, ITEM_DODEKA_ENPITU). The item is attached to the
  * kart's joint 12, grows in with a sine pulse after being fired, hits the
- * kart that touches it and fades out on the hold flag 0x18C. Kind 8 also
- * drives a trail effect with a looping SE, kind 0xB animates its chain. */
+ * kart that touches it and fades out on the hold flag 0x18C. ITEM_DENGEKI_STICK
+ * also drives a trail effect with a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
 
-void ItemObject_Tick_DispatchShellGroup(ItemObject *self) {
+void ItemObject_Tick_Hammer(ItemObject *self) {
     ShellHoldWork *w = (ShellHoldWork *)self->work;
     Vec lp;
     Vec rot;

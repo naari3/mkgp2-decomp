@@ -589,7 +589,7 @@ void clFlowRound::Draw() {
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, this->cupBannerAlpha);
     SprSlot_Commit();
 
-    SprSlot_Create((int)(GetCourseShortIdByCupAndMirror(g_cupId, this->round)), 5, 0, 0, 0);
+    SprSlot_Create((int)(Course_GetNameSprite(g_cupId, this->round)), 5, 0, 0, 0);
     SprSlot_SetPos(214.0f, 398.0f);
     SprSlot_SetScale(0.9f, 0.9f);
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, this->courseAlpha);

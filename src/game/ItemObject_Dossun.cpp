@@ -31,7 +31,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-/* A plain static helper of ItemObject_Tick_Kind3b_Dossun, inlined there:
+/* A plain static helper of ItemObject_Tick_Dossun, inlined there:
  * defined here, its constants open the unit's pool. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w) {
     switch (self->step) {
@@ -251,7 +251,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                 Item_SetStep(self, 3);
             } else {
                 self->hitState = ITEMHIT_OFF;
-                Item_React(self, 9);
+                Item_React(self, ITEM_REACT_FELL);
             }
         }
         break;
@@ -299,7 +299,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                     self->subStep = 2;
                     self->mode = 0;
                 } else {
-                    Item_HitOffAndReact(self, 0);
+                    Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
                     return;
                 }
                 return;
@@ -383,7 +383,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
@@ -403,12 +403,12 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
     }
 }
 
-/* ItemObject_Tick_Kind3b_Dossun (0x800EDE8C): per-frame tick of the Dossun
+/* ItemObject_Tick_Dossun (0x800EDE8C): per-frame tick of the Dossun
  * (Thwomp) item. State 1 is held/flying, state 2 dispatches on the drop
  * sub-state, sub-state 3 reels the item back to the kart's joint 13 before
  * it is retired. */
 
-void ItemObject_Tick_Kind3b_Dossun(ItemObject *self) {
+void ItemObject_Tick_Dossun(ItemObject *self) {
     DossunWork *w = (DossunWork *)(self->work);
 
     switch (self->state) {

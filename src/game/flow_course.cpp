@@ -86,7 +86,7 @@ short g_cupMapIds[8][2] = {
 namespace course_sel {
 extern "C" {
 /* Course select: applies the cup/variant pair at index and loads its course. */
-short GetCourseShortIdByCupAndMirror(int cup, int mirror);
+short Course_GetNameSprite(int cup, int round);
 
 }
 }
@@ -100,48 +100,8 @@ namespace course_update {
 typedef course_rows::RowLayout CourseLayout;
 struct ArrowLayout { float x, y, angle, x2, y2, angle2; };
 #include "game/types/clInputInterface.h"
-/* Shared constant pool, 8039B990..8039BF3C. The leading three scales and
- * eighteen seven-key XY curves are also read by the course slot helpers.
- * Keeping each table distinct lets MWCC address it from one pooled base. */
-extern const float motionCurves[255] = {
-        1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f,
-        1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-        66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-        1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-        66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-        1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-        66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-        1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-        66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-        1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-        66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-        1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-        66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-        1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-        66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-        1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-        66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-        1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-        66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-        1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-        66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-        1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-        66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-        1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-        66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 83.333336f,
-        1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-        83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f,
-        1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-        83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f,
-        1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-        83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f,
-        1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-        83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f,
-        1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-        83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f,
-        1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-        83.333336f, 5000.0f, 83.333336f,
-    };
+/* .rodata 8039B990..8039BF3C: the shared curves, then the tables below. */
+#include "game/speed_curves.h"
 static const float iconOffsets[4][2] = { { -28.0f, -28.0f }, { 28.0f, -28.0f }, { -28.0f, 28.0f }, { 28.0f, 28.0f } };
 static const short animIds[8] = { 6511, 6512, 6513, 6514, 6515, 6516, 6517, 6518 };
 static const ArrowLayout courseArrows[16] = {
@@ -173,7 +133,7 @@ extern short g_cupMapIds[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
-short GetCourseShortIdByCupAndMirror(int cup, int round);
+short Course_GetNameSprite(int cup, int round);
 /* (still course_update's block; see the note above) */
 int SetCourseParams(int cup, int longRound, int variant, int reverse);
 void SetSyncTarget(int);
@@ -200,7 +160,7 @@ static inline void UpdatePreview(clFlowCourse *self, int selection) {
     *self->mapIdA = g_cupMapIds[cup][0];
     *self->mapIdB = g_cupMapIds[cup][1];
     self->preview.Clear();
-    self->preview.resId = GetCourseShortIdByCupAndMirror(FlowCourseCup(cup), selection % 2);
+    self->preview.resId = Course_GetNameSprite(FlowCourseCup(cup), selection % 2);
     self->preview.Show(265.0f, 388.0f, 1.0f);
 }
 static inline void UpdateArrows(clFlowCourse *self, const ArrowLayout *arrows) {
@@ -381,7 +341,7 @@ clFlowCourse::clFlowCourse() {
     *mapIdA = mapIds[cup][0];
     *mapIdB = mapIds[cup][1];
     preview.Clear();
-    preview.resId = GetCourseShortIdByCupAndMirror(FlowCourseCup(cup), sel % 2);
+    preview.resId = Course_GetNameSprite(FlowCourseCup(cup), sel % 2);
     preview.Show(265.0f, 388.0f, 1.0f);
     preview.SetColor(0xFFFFFF00);
     leftFrame = new Sprite(0x16E, 1, 310.0f, 215.0f, 1.0f, 1.0f, 0.0f, 0.0f);
@@ -860,7 +820,7 @@ int clFlowCourse::Update() {
         float pageX;
         UpdateRemoteIcons(this, pageX);
         if (this->banner) {
-            CourseBanner_Update(this->banner);
+            this->banner->Update();
         }
     }
     return -1;
@@ -1214,7 +1174,7 @@ void clFlowCourse::SetCourse(int index) {
         cupId = CUP_MR;
         break;
     }
-    this->preview.resId = course_sel::GetCourseShortIdByCupAndMirror(cupId, index % 2);
+    this->preview.resId = course_sel::Course_GetNameSprite(cupId, index % 2);
     this->preview.Show(265.0f, 388.0f, 1.0f);
 }
 namespace course_update {

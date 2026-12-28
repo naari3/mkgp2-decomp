@@ -58,13 +58,7 @@ class clRankLog;
 class clRankLog;
 
 /* RGB colours, three words each. */
-struct OptionColor { unsigned int r, g, b; };
-static const OptionColor optionColors[14] = {
-    { 96, 255, 0 }, { 200, 64, 0 }, { 0, 96, 255 }, { 0, 96, 255 },
-    { 0, 96, 255 }, { 0, 96, 255 }, { 0, 96, 255 }, { 0, 96, 255 },
-    { 0, 96, 255 }, { 0, 96, 255 }, { 0, 96, 255 }, { 0, 96, 255 },
-    { 0, 96, 255 }, { 0, 96, 255 },
-};
+#include "game/shared_param_table.h"
 
 static const float optionPositions[5] = {
     -153.0f, -105.0f, -59.0f, -15.0f, 32.0f,

@@ -175,9 +175,9 @@ typedef struct ItemHitEntry {
 ItemHitEntry g_itemHitRegistry[64];
 
 int g_itemHitTotal;
-int g_itemHitKind46Count;
-int g_itemHitKind62Count;
-int g_itemHitKind69Count;
+int g_registeredGabyouCount;
+int g_registeredRallyXHitCount;
+int g_registeredKannsyakuDamaCount;
 
 extern "C" unsigned char ItemHitRegistry_RemoveEntry(ItemObject *item, int unused, int *outTotal) {
     int i;
@@ -230,18 +230,18 @@ extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
             g_itemHitRegistry[i].flag = 0;
             g_itemHitRegistry[i].kind = item->kind;
             if (item->kind == ITEM_GABYOU || item->kind == ITEM_TRIPLE_GABYOU) {
-                g_itemHitKind46Count++;
-                if (g_itemHitKind46Count % 3 == 0) {
+                g_registeredGabyouCount++;
+                if (g_registeredGabyouCount % 3 == 0) {
                     g_itemHitTotal++;
                 }
             } else if (item->kind == ITEM_RARRY_X_HIT) {
-                g_itemHitKind62Count++;
-                if (g_itemHitKind62Count % 3 == 0) {
+                g_registeredRallyXHitCount++;
+                if (g_registeredRallyXHitCount % 3 == 0) {
                     g_itemHitTotal++;
                 }
             } else if (item->kind == ITEM_KANNSYAKU_DAMA) {
-                g_itemHitKind69Count++;
-                if (g_itemHitKind69Count % 5 == 0) {
+                g_registeredKannsyakuDamaCount++;
+                if (g_registeredKannsyakuDamaCount % 5 == 0) {
                     g_itemHitTotal++;
                 }
             } else {
@@ -272,18 +272,18 @@ void ItemHitRegistry_PruneStale(void) {
         if (g_itemHitTotal > 3 || stale == 1) {
             g_itemHitRegistry[i].flag = 1;
             if (it->kind == ITEM_GABYOU || it->kind == ITEM_TRIPLE_GABYOU) {
-                g_itemHitKind46Count--;
-                if (g_itemHitKind46Count % 3 == 0) {
+                g_registeredGabyouCount--;
+                if (g_registeredGabyouCount % 3 == 0) {
                     g_itemHitTotal--;
                 }
             } else if (it->kind == ITEM_RARRY_X_HIT) {
-                g_itemHitKind62Count--;
-                if (g_itemHitKind62Count % 3 == 0) {
+                g_registeredRallyXHitCount--;
+                if (g_registeredRallyXHitCount % 3 == 0) {
                     g_itemHitTotal--;
                 }
             } else if (it->kind == ITEM_KANNSYAKU_DAMA) {
-                g_itemHitKind69Count--;
-                if (g_itemHitKind69Count % 5 == 0) {
+                g_registeredKannsyakuDamaCount--;
+                if (g_registeredKannsyakuDamaCount % 5 == 0) {
                     g_itemHitTotal--;
                 }
             } else {
@@ -305,9 +305,9 @@ void ItemHitRegistry_Reset(void) {
         g_itemHitRegistry[i].kind = -1;
     }
     g_itemHitTotal = 0;
-    g_itemHitKind46Count = 0;
-    g_itemHitKind62Count = 0;
-    g_itemHitKind69Count = 0;
+    g_registeredGabyouCount = 0;
+    g_registeredRallyXHitCount = 0;
+    g_registeredKannsyakuDamaCount = 0;
 }
 
 /* 29 TUs merged by tools/merge_tus.py, .text 0x800d8e20..0x800dca70.

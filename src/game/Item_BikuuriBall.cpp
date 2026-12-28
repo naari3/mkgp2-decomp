@@ -161,7 +161,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 static inline void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *o;
 
-    o = ItemObject_SpawnWithAlias(0x68, 0xFF);
+    o = ItemObject_SpawnWithAlias(ITEM_BIKUURI_BALL_HIT, 0xFF);
     if (o) {
         *(unsigned char *)&o->common.aliased =
             sub->aliased; /* stored as a plain byte: the target reloads after it */

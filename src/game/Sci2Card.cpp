@@ -127,31 +127,13 @@ extern "C" Sci2Card *Sci2Card_Singleton_Get(void)
     return g_sci2CardInstance.p;
 }
 
-/* Tick's ENQ byte and the count of the receive loop. The type's name is made
- * up. That the two share an object is known from the byte's store, which waits
- * for m_rxLen = 0. The count is reached through a pointer: the address
- * `&command.available` would be taken once before the loop. */
-struct EnqBuffer {
-    unsigned char enq;
-    int available;
-};
-
 /* 0x80076BBC: the link state machine. Sends the pending frame and ENQ,
  * waits for the card reader, then receives and verifies its reply. */
 void Sci2Card::Tick()
 {
-    unsigned char *data;
-    int len;
-    unsigned char *p;
     unsigned char c;
-    struct {
-        int available;
-        int ack;
-    } counts;
-    EnqBuffer command;
-    EnqBuffer *commandPtr;
+    unsigned char enq;
     int r;
-    int i;
 
     const int state = m_state;
     if (state == SCI2CARD_IDLE || state == SCI2CARD_HALTED) {
@@ -166,11 +148,11 @@ void Sci2Card::Tick()
             return;
         }
         ClearRx();
-        SendBuffer(0, 0);
+        SendRaw(m_txLen, m_txBuf);
         SetState(SCI2CARD_WAIT_ACK);
         break;
     case SCI2CARD_WAIT_ACK:
-        if (RecvByteCount(&c, counts.ack) == 0) {
+        if (RecvByte(&c) == 0) {
             if (c == SCI2_ACK) {
                 SetState(SCI2CARD_SEND_ENQ);
             } else {
@@ -189,17 +171,12 @@ void Sci2Card::Tick()
             return;
         }
         ClearRx();
-        command.enq = SCI2_ENQ;
-        data = &command.enq;
-        len = 1;
-        ResolveTxBuffer(data, len);
-        p = data;
-        SendRawRef(len, p);
+        enq = SCI2_ENQ;
+        SendBuffer(&enq, 1);
         SetState(SCI2CARD_RECV);
         break;
     case SCI2CARD_RECV:
-        commandPtr = &command;
-        r = ReceiveRef(i, counts.available, commandPtr->available);
+        r = Receive();
         if (r == 2) {
             if (!(m_status[1] == 0x30 && m_status[2] == 0x33)) {
                 SetState(SCI2CARD_IDLE);

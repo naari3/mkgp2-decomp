@@ -38,7 +38,7 @@ inline clEnemyParam4Player::clEnemyParam4Player() {
 extern "C" {
 clEnemyParam *g_clEnemyParam;
 clEnemyParam4Player *g_enemyParam4Player;
-int g_tableVariant;
+int g_aiLapBonusSet;
 }
 
 extern "C" {
@@ -126,7 +126,7 @@ int PathRule_GetKind(int idx) {
     return g_pathRules[idx].variantA;
 }
 
-int PathRule_FindNext(int kart, int prev) {
+int PathRule_FindNext(int rank, int prev) {
     int i;
 
     if (g_pathRuleCount <= prev + 1) {
@@ -134,7 +134,7 @@ int PathRule_FindNext(int kart, int prev) {
     }
     for (i = prev + 1; i < g_pathRuleCount; i++) {
         if (KartCond_MatchesRace(g_pathRules[i].cond)) {
-            if (g_pathRules[i].kart == -1 || kart == g_pathRules[i].kart) {
+            if (g_pathRules[i].rank == -1 || rank == g_pathRules[i].rank) {
                 return i;
             }
         }
@@ -145,12 +145,12 @@ int PathRule_FindNext(int kart, int prev) {
 extern int g_PathVariantTableCount;
 extern PathVariantEntry g_PathVariantTable[];
 
-int PathVariant_Select(int kart) {
+int PathVariant_Select(int rank) {
     int i;
 
     for (i = 0; i < g_PathVariantTableCount; i++) {
         if (KartCond_MatchesRace(g_PathVariantTable[i].cond)) {
-            if (g_PathVariantTable[i].kart == -1 || kart == g_PathVariantTable[i].kart) {
+            if (g_PathVariantTable[i].rank == -1 || rank == g_PathVariantTable[i].rank) {
                 if (PseudoRandom_Next() <= 0.5f) {
                     return g_PathVariantTable[i].variantA;
                 }
@@ -359,7 +359,7 @@ float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
     signed char round;
     float bonus;
     round = g_roundIndex;
-    variant = g_tableVariant;
+    variant = g_aiLapBonusSet;
     cup = g_cupId;
     if (g_raceCounter <= 0) variant = 0;
     if (cup > 9) cup -= 9;

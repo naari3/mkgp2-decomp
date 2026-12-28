@@ -420,7 +420,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
 }
 
 /* PakkunFlowerItem_Tick (0x800FFBB8): per-frame tick of the pakkun flower item.
- * On spawn it allocates its partner object (kind 0x57) and splits the two
+ * On spawn it allocates its partner object (ITEM_PAKKUN_FLOWER_HIT) and splits the two
  * blade joints between them. State 1 is held/flying, state 2 fades it out
  * or tethers it back to the kart. Each frame the partner follows the
  * item's top joint, scaled by the spin pace. */

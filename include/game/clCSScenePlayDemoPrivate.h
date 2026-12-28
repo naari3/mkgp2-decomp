@@ -75,7 +75,6 @@ struct HSD_LObj;
 struct DemoEntry { int character, cup, round, variant, reverse; const char *file; };
 #include "game/types/DemoRaceLimits.h"
 extern "C" {
-extern const float playDemoCurves[255];
 extern unsigned int *HSD_RandSeedPtr;
 extern int g_gameMode, g_cupId, g_longRoundFlag, g_courseVariantIdx, g_roundIndex, g_reverseRoundFlag;
 extern enum CcClass g_ccClass;

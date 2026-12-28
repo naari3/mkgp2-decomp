@@ -6,7 +6,6 @@
 #include "game/RaceContext.h"
 
 extern "C" {
-extern const char lbl_80369C94[], lbl_80369CCC[];
 extern struct ItemSelect *g_itemSelects[4];
 #include "game/types/teSingleton.h"
 class clLineManager;

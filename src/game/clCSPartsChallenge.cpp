@@ -340,7 +340,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
         t0.advance = -4.0f;
         t1.advance = -4.0f;
         t2.advance = -2.0f;
-    } else if (IsCardValid() == 1) {
+    } else if (IsCardPlayAvailable() == 1) {
         t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
         t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
         t2.SetTexture(Course_GetChallengeText(cup, 2, -1));

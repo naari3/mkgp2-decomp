@@ -125,7 +125,7 @@ void HSD_StateInvalidate(int state);
 #include "game/SpriteHandle.h"
 clSceneInterface *clCSSceneGetTitle_Create(void);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool confirm);
-short Course_GetPreviewAnimId(int cup, int round, int second);
+short Course_GetBgImage(int cup, int round, int half);
 float Course_GetRecordCursorX(int cup, int lng);
 
 
@@ -141,7 +141,7 @@ float Saturate_Double(float x, float lo, float hi);
 }
 
 static inline void SetCourseAnim(Sprite *s, int key, int idx) {
-    s->SetAnimParam(key, Course_GetPreviewAnimId(g_cupId, g_roundIndex, idx));
+    s->SetAnimParam(key, Course_GetBgImage(g_cupId, g_roundIndex, idx));
 }
 
 #include "game/flowcard/menu_input.hpp"

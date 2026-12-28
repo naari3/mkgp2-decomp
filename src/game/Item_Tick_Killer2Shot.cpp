@@ -148,7 +148,7 @@ struct SpriteSlot;
 static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *o;
 
-    o = ItemObject_SpawnWithAlias(0x64, 0xFF);
+    o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
     if (o) {
         Vec3_Copy(&o->position, &self->position);
         o->common.owner = sub->owner;

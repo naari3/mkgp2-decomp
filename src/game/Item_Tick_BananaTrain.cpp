@@ -269,7 +269,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
         self->sprite.flags = 4;
         self->sprite.animated = 0;
         for (i = 0; i < 3; i++) {
-            sub->items[i] = ItemObject_SpawnWithAlias(0x9C, 0xFF);
+            sub->items[i] = ItemObject_SpawnWithAlias(ITEM_BANANA_TRAIN_CAR, 0xFF);
             if (sub->items[i] != 0) {
                 sub->items[i]->common.owner = sub->owner;
                 sub->items[i]->common.driver = sub->driver;

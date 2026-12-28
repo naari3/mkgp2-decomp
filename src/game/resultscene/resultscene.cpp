@@ -14,9 +14,7 @@
 #include "game/resultscene_shared.h"
 
 #include "game/speed_curves.h"
-/* Three zero floats next to the table in .rodata. Nothing reads them
- * (ASSUMED: one more unused static constant of a shared header). */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 extern "C" {
 extern const int kResultKartOrder[13] = {0, 8, 12, 1, 5, 3, 6, 7, 9, 10, 2, 11, 4};
 extern const float kResultModelPosA[3] = {0.0f, 0.0f, -5.0f};
@@ -568,7 +566,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
 extern "C" {
 #include "game/clGame.h"
 
-unsigned char IsCardValid(); bool PlayerData_AllCupsCleared3rd(PlayerData *,int);
+unsigned char IsCardPlayAvailable(); bool PlayerData_AllCupsCleared3rd(PlayerData *,int);
 /* Not dolphin/gx/GXManage.h: its dolphin/types.h brings libc/string.h, whose
  * strlen disagrees with game/types/str_fns.h's in the PC port's build. */
 void GXDrawDone();
@@ -612,7 +610,7 @@ void clCSSceneEnding::Update() {
         return;
     }
     if (!task) {
-        if (!IsCardValid()) {
+        if (!IsCardPlayAvailable()) {
             switch (state) {
             case 0:
                 task = new clStaffrollTask(cup);

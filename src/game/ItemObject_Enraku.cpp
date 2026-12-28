@@ -76,7 +76,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        o = ItemObject_SpawnWithAlias(0x65, 0xFF);
+        o = ItemObject_SpawnWithAlias(ITEM_ENRAKU_HIT, 0xFF);
         if (o != 0) {
             o->common.aliased = w->aliased;
             o->common.aliasKind = w->aliasKind;
@@ -225,13 +225,13 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
     }
 }
 
-/* ItemObject_Tick_Kind40_Enraku (0x800F0EE0): per-frame tick of the
+/* ItemObject_Tick_Enraku (0x800F0EE0): per-frame tick of the
  * Enraku item. State 1 is held/flying, state 2 dispatches on how it left
  * the flying state: most endings drop a shell object (alias 0x65) and fade
  * out, others tether it back to the kart or orbit the hit kart. Its smoke
  * cloud effect follows the item's "enraku_smoke" joint. */
 
-void ItemObject_Tick_Kind40_Enraku(ItemObject *self) {
+void ItemObject_Tick_Enraku(ItemObject *self) {
     EnrakuWork *w = (EnrakuWork *)(self->work);
     Vec jp;
     Vec d;

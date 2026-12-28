@@ -20,7 +20,7 @@ extern "C" {
 
 void CarrotItemEffect_Update(ItemObject *self);
 void ToonSmoke_SpawnAll(DrawEffect *parent);
-void CharaPop12_SpawnAll(DrawEffect *effect);
+void CharaPop_SpawnParts(DrawEffect *effect);
 void CourseInteractMover_Update(ItemObject *self);
 void DebrisArray_Update(DrawEffect *self);
 void KartAttachedSpin_Update(ItemObject *self);
@@ -30,9 +30,9 @@ void SpawnRisingTextAndBurst(DrawEffect *effect);
 void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha);
 void MagnetRing_Update(DrawEffect *self);
 void PompInkDrip_Update(DrawEffect *self);
-void VfxBannerSequence_Tick(DrawEffect *self);
-void VfxSpritePopup_TickType0(DrawEffect *p);
-void VfxSpritePopup_TickType1(DrawEffect *p);
+void DrawEffect_FireMovie_Tick(DrawEffect *self);
+void DrawEffect_FadeToBlackB_Tick(DrawEffect *p);
+void DrawEffect_FadeToBlackA_Tick(DrawEffect *p);
 
 }
 

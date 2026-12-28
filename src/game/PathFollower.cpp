@@ -74,35 +74,35 @@ void PathFollower::Update() {
     case RULE_BEHIND_PLAYER:
         if (input->rankDifference < 0) {
             mode = RULE_NONE;
-            selection = -1;
+            rank = -1;
         }
         return;
     case RULE_AHEAD_OF_PLAYER:
         if (input->rankDifference > 0) {
             mode = RULE_NONE;
-            selection = -1;
+            rank = -1;
         }
         return;
     case RULE_FINAL_LAP:
         if (g_totalLaps - driver->lap != 0) {
             mode = RULE_NONE;
-            selection = -1;
+            rank = -1;
         }
         return;
     case RULE_FIRST_LAP:
         if (g_totalLaps - 1 != g_totalLaps - driver->lap) {
             mode = RULE_NONE;
-            selection = -1;
+            rank = -1;
         }
         return;
     case RULE_SECOND_TO_LAST_LAP:
         if (g_totalLaps - driver->lap != 1) {
             mode = RULE_NONE;
-            selection = -1;
+            rank = -1;
         }
         return;
     }
-    int candidate = PathRule_FindNext(selection, -1);
+    int candidate = PathRule_FindNext(rank, -1);
     while (candidate != -1) {
         switch (PathRule_GetKind(candidate)) {
         case RULE_BEHIND_PLAYER:
@@ -151,11 +151,11 @@ void PathFollower::Update() {
             }
             break;
         }
-        candidate = PathRule_FindNext(selection, candidate);
+        candidate = PathRule_FindNext(rank, candidate);
     }
-    if (selection != driver->rank) {
-        selection = driver->rank;
-        path = PathVariant_Select(selection);
+    if (rank != driver->rank) {
+        rank = driver->rank;
+        path = PathVariant_Select(rank);
         ResetFollower(this);
     }
 }
@@ -165,8 +165,8 @@ PathFollower::~PathFollower() {}
 PathFollower::PathFollower(KartDriver *owner, int id) {
     driver = owner;
     index = id;
-    selection = driver->rank;
-    path = PathVariant_Select(selection);
+    rank = driver->rank;
+    path = PathVariant_Select(rank);
     void *pathData = PathData::Get()->GetByContext(path);
     if (cursor.get()) {
         cursor.get()->ResetToPath((Waypoint *)pathData);

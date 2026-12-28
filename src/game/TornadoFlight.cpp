@@ -159,7 +159,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             work->timers[0] = 300;
             work->timers[1] = 0;
             work->timers[2] = 0;
@@ -182,7 +182,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             self->sprite.alpha = 1.0f;
         }
         switch (ItemCollision_Check(self)) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
                                     ItemAlias_HitRemapLookup(self->kind), 0);
             ItemHit_Dispatch(self, 0, 0, 0);
@@ -193,7 +193,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             }
             ItemTracker_SetTrackPhase(self, 1);
             break;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
@@ -204,9 +204,9 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 3;
             return;
         case 2:
@@ -219,20 +219,20 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
         if (work->timers[2] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if (self->hitState == 2) {
+        if (self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 4;
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 7;
             return;
         }
@@ -251,18 +251,18 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             }
         } else {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 9;
             return;
         }
         if (work->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 5;
         }
         break;
@@ -284,7 +284,7 @@ void Tornado_FlightTick(ItemObject *self) {
         self->sprite.InitNonLoop(0x50);
         self->sprite.animated = 0;
         self->hitPriority = 5;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         sub->tornado.phase = 0.0f;
         sub->tornado.widthScale = 1.0f;
         sub->common.rollSeCh = -1;
@@ -310,7 +310,7 @@ void Tornado_FlightTick(ItemObject *self) {
             }
         }
         self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Tornado_LockOnHomingTick(self, &sub->common);

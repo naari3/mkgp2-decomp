@@ -692,7 +692,7 @@ used to force an order.
   g_nokoNokoCoinTables mixes step tables with plain int arrays (YI), so its
   casts stay (g_miniGameCourseData lost the casts on its plain float
   arrays; DK, KP and RB are other types). clGame.cpp's g_courseCoinTables is
-  `CoinSpawn *` and Sci2Card_ReceiptTables' g_printGlyphs `unsigned char *`
+  `CoinSpawn *` and Sci2Card_CardFaceTables' g_printGlyphs `unsigned char *`
   since 12-23 evening.
   FlowDispatcher.cpp's debug messages are string literals since 12-24;
   "application\n" stays a named object (the constructor loads it by its own

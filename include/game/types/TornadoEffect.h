@@ -22,7 +22,7 @@ struct TornadoEffect {
     unsigned char tireEffectsEnabled;
     KartDriver *driver;       /* 0x0C */
     struct DrawEffect *effect; /* 0x10 */
-    void *x14;
+    void *x14;  /* SpawnHitEffect spawns only while set; nothing sets it */
     float wheelHeight;
     float modelMatrix[16];
     Vec3c matrixRow;
@@ -37,12 +37,12 @@ struct TornadoEffect {
     float pendingTireStrength;
     int leftTerrainType;
     int rightTerrainType;
-    unsigned char flagD0, flagD1, warpTransit;
+    unsigned char flagD0, flagD1, warpTransit;  /* flagD0 / D1: cleared at init, never read */
     int scaleMode;
     char padD8[8];
     Vec3c targetScale;
     Vec3c scale;
-    unsigned char flagF8;
+    unsigned char flagF8;  /* flagF8, valueFC: cleared at init, never read */
     float valueFC;
     int renderFrames;
     int wheelScaleMode;

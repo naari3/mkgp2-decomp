@@ -84,8 +84,7 @@ struct ScoreTextIds {
 };
 
 /* .rodata 0x80362778..0x80362858 (record HUD). */
-/* nothing reads it; extern so it keeps its place in .rodata */
-extern const float challengeUnusedVec[3] = {0.0f, 0.0f, 0.0f};
+#include "game/unused_zero.h"
 static const float sRecordModelPos[3] = {0.0f, 0.0f, -5.0f};
 extern const ScoreTextIds g_challengeScoreTextIds[8] = {
     {0, 0},
@@ -345,7 +344,7 @@ void clCSResultChallenge::Update() {
             if (g_cupId == CUP_KP_CHALLENGE && this->active == 1) {
                 this->state = STATE_INTRO_WAIT;
             }
-            if (!IsCardValid()) {
+            if (!IsCardPlayAvailable()) {
                 this->state = STATE_EXIT_WAIT;
             }
         }
@@ -395,7 +394,7 @@ void clCSResultChallenge::Draw() {
     if (this->state == STATE_COUNT && this->counter->CanDraw() == 1) {
         this->counter->Draw();
     }
-    if (IsCardValid() == 1 && this->active == 1) {
+    if (IsCardPlayAvailable() == 1 && this->active == 1) {
         this->confetti->Draw();
     }
     HudResSet_Draw(this->step.p);

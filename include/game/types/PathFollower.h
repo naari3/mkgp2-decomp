@@ -32,7 +32,7 @@ struct PathFollower {
     int path;
     std::auto_ptr<FollowerCursor> cursor;
     int cooldown;
-    int selection;
+    int rank;                   /* the race position the path was last chosen for; -1 makes Update choose again */
     int mode;
     int requested;
     PathFollower(KartDriver *, int);

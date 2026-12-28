@@ -17,10 +17,8 @@
 
 /* .rodata 0x8039AA40..0x8039B1F4: the speed curve copy, then the tables below. */
 #include "game/speed_curves.h"
-static const int partialThresholds[13] = { 30, 1470, 1230, 150, 750, 1350, 270, 630, 990, 390, 1110, 510, 870 };
-static const int fullThresholds[13] = { 1590, 3030, 2790, 1710, 2310, 2910, 1830, 2190, 2550, 1950, 2670, 2070, 2430 };
-static const int textureIds[13] = { 2, 2, 3, 1, 3, 0, 3, 1, 2, 0, 1, 2, 0 };
-static const float displayOrigin[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/kart_class_tables.h"
+#include "game/unused_zero.h"
 static const float displayScale[4] = { 0.0f, 120.0f, 140.0f, 220.0f };
 static const char *const demoModels[13] = { "kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_pacman.dat", "kart_demo_waluigi.dat", "kart_demo_peach.dat", "kart_demo_yoshi.dat", "kart_demo_monster.dat", "kart_demo_mametch.dat", "kart_demo_mspacman.dat", "kart_demo_kinopio.dat", "kart_demo_wario.dat", "kart_demo_donkey.dat", "kart_demo_koopa.dat" };
 static const char *const selectModels[13] = { "select_mario.dat", "select_luigi.dat", "select_pacman.dat", "select_waluigi.dat", "select_peach.dat", "select_yoshi.dat", "select_monster.dat", "select_mametch.dat", "select_mspacman.dat", "select_kinopio.dat", "select_wario.dat", "select_donkey.dat", "select_koopa.dat" };
@@ -263,14 +261,14 @@ clFlowChara::clFlowChara() {
         alternateNormals[k] = 0;
         models[k] = 0;
         j = GetFrameIdxFromVisualIdx(k);
-        if (mileage >= fullThresholds[j]) {
+        if (mileage >= sKartSecondLevelMileage[j]) {
             variants[j] = 2;
-        } else if (mileage >= partialThresholds[j]) {
+        } else if (mileage >= sKartFirstLevelMileage[j]) {
             variants[j] = 1;
         } else {
             variants[j] = 0;
         }
-        if (IsCardValid() == 0) {
+        if (IsCardPlayAvailable() == 0) {
             variants[j] = 1;
         }
     }
@@ -278,7 +276,7 @@ clFlowChara::clFlowChara() {
     lightList = new LObjList("select_mario.dat", 1);
     TextManager tm;
 
-    tm.SetTexture(GetLangText(textureIds[GetFrameIdxFromVisualIdx(selection)] + LANG_KART_CLASS, -1));
+    tm.SetTexture(GetLangText(sCharacterWeightClass[GetFrameIdxFromVisualIdx(selection)] + LANG_KART_CLASS, -1));
     TexMgr_Apply(&tm);
     resCtrl.resId = 0x1d5c;
     resCtrl.scaleX = 0.5f;
@@ -900,7 +898,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
         ++anims;
         ++k;
     }
-    this->texMgr->SetTexture(GetLangText(textureIds[character] + LANG_KART_CLASS, -1));
+    this->texMgr->SetTexture(GetLangText(sCharacterWeightClass[character] + LANG_KART_CLASS, -1));
     this->texMgr->SetPos(100.0f, 389.0f);
     float spacing = isEnglishVersion() == 0 ? -2.0f : -2.5f;
     this->texMgr->advance = spacing;

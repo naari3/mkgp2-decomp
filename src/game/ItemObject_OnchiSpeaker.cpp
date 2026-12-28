@@ -322,7 +322,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state) {
             Item_HitOffAndReact(item, ITEM_REACT_HIT_KART);
             return;
         }
-        case 2:
+        case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(item));
             Item_HitOffKeepTarget(item, &state->target);
             Item_PopUp(item, 0.1f);
@@ -375,7 +375,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state) {
 }
 
 struct DrawEffect;
-void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item) {
+void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
