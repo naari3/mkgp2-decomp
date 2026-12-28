@@ -10,6 +10,7 @@
  */
 
 #include "game/types/RaceContextSlot.h"
+#include "libc/wchar.h"
 #include "game/types/size_t.h"
 #include "game/GameIds.h"
 #include "game/types/operator_new.h"
@@ -27,7 +28,6 @@
 
 extern "C" {
 /* MSL <wchar.h>, which game units do not see. */
-void *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 }
 
 static const char *kNamesJ[13] = {
