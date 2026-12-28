@@ -118,15 +118,20 @@ inline void KPPlayerKart::SetAnim(int anim) {
     this->animNext = anim;
 }
 
-int KPPlayerKart::AnimFireballHit() {
-    SetAnim(KARTANIM_DAMAGE);
-    this->speed = g_kartAnimDamageSpeed;
-    this->inBlendStep = g_kartAnimDamageBlendIn;
-    this->outBlendStep = g_kartAnimDamageBlendOut;
-    this->frameEnd = g_kartAnimDamageWeight;
+/* Start an animation at its first frame, blended in and out by the steps. */
+inline void KPPlayerKart::StartAnim(int anim, const float &speed, const float &inStep, const float &outStep, const float &end) {
+    SetAnim(anim);
+    this->speed = speed;
+    this->inBlendStep = inStep;
+    this->outBlendStep = outStep;
+    this->frameEnd = end;
     this->inBlend = 0.0f;
     this->outBlend = 0.0f;
     this->frame = 0.0f;
+}
+
+int KPPlayerKart::AnimFireballHit() {
+    StartAnim(KARTANIM_DAMAGE, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageWeight);
     return 1;
 }
 
@@ -137,41 +142,13 @@ int KPPlayerKart::AnimJump() {
         return 0;
     }
     if (this->animBase == 0) {
-        SetAnim(KARTANIM_JUMP);
-        this->speed = g_kartAnimJumpSpeed;
-        this->inBlendStep = g_kartAnimJumpBlendIn;
-        this->outBlendStep = g_kartAnimJumpBlendOut;
-        this->frameEnd = g_kartAnimJumpWeight;
-        this->inBlend = 0.0f;
-        this->outBlend = 0.0f;
-        this->frame = 0.0f;
+        StartAnim(KARTANIM_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
     } else if (this->animBase == HOLDPOSE_FART) {
-        SetAnim(KARTANIM_FART_JUMP);
-        this->speed = g_kartAnimJumpSpeed;
-        this->inBlendStep = g_kartAnimJumpBlendIn;
-        this->outBlendStep = g_kartAnimJumpBlendOut;
-        this->frameEnd = g_kartAnimJumpWeight;
-        this->inBlend = 0.0f;
-        this->outBlend = 0.0f;
-        this->frame = 0.0f;
+        StartAnim(KARTANIM_FART_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
     } else if (this->animBase == HOLDPOSE_PICK) {
-        SetAnim(KARTANIM_PICK_JUMP);
-        this->speed = g_kartAnimJumpSpeed;
-        this->inBlendStep = g_kartAnimJumpBlendIn;
-        this->outBlendStep = g_kartAnimJumpBlendOut;
-        this->frameEnd = g_kartAnimJumpWeight;
-        this->inBlend = 0.0f;
-        this->outBlend = 0.0f;
-        this->frame = 0.0f;
+        StartAnim(KARTANIM_PICK_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
     } else {
-        SetAnim(KARTANIM_ITEM_JUMP);
-        this->speed = g_kartAnimJumpSpeed;
-        this->inBlendStep = g_kartAnimJumpBlendIn;
-        this->outBlendStep = g_kartAnimJumpBlendOut;
-        this->frameEnd = g_kartAnimJumpWeight;
-        this->inBlend = 0.0f;
-        this->outBlend = 0.0f;
-        this->frame = 0.0f;
+        StartAnim(KARTANIM_ITEM_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
     }
     return 1;
 }
@@ -185,14 +162,7 @@ int KPPlayerKart::AnimShellHit() {
     if (this->animBase != 0) {
         return 0;
     }
-    SetAnim(KARTANIM_JOY);
-    this->speed = g_kartAnimJoySpeed;
-    this->inBlendStep = g_kartAnimJoyBlendIn;
-    this->outBlendStep = g_kartAnimJoyBlendOut;
-    this->frameEnd = g_kartAnimJoyWeight;
-    this->inBlend = 0.0f;
-    this->outBlend = 0.0f;
-    this->frame = 0.0f;
+    StartAnim(KARTANIM_JOY, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyWeight);
     return 1;
 }
 
@@ -201,14 +171,7 @@ unsigned char KPPlayerKart::AnimHoldShell() {
     if (this->animNext != 0) {
         return 0;
     }
-    SetAnim(KARTANIM_ITEM_HANDLE);
-    this->speed = g_kartAnimHoldShellSpeed;
-    this->inBlendStep = g_kartAnimHoldShellBlendIn;
-    this->outBlendStep = g_kartAnimHoldShellBlendOut;
-    this->frameEnd = g_kartAnimHoldShellWeight;
-    this->inBlend = 0.0f;
-    this->outBlend = 0.0f;
-    this->frame = 0.0f;
+    StartAnim(KARTANIM_ITEM_HANDLE, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
     this->animBase = HOLDPOSE_PA;
     this->pose = 1;
     return 1;
