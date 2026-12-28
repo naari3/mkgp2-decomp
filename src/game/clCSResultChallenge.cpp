@@ -151,7 +151,6 @@ inline void HudResSet::Draw() {
  * those places, expanded into Update by automatic inlining and dropped by
  * the linker. The names are ours. */
 static void Record_SpawnSpark(clCSResultChallenge *self);
-static void Record_Rise(clCSResultChallenge *self);
 static void Record_WaitIntro(clCSResultChallenge *self);
 static void Record_WaitExit(clCSResultChallenge *self);
 
@@ -337,7 +336,7 @@ void clCSResultChallenge::Update() {
         Record_WaitIntro(this);
         break;
     case STATE_RECORD:
-        Record_Rise(this);
+        RiseRecord();
         break;
     case STATE_HUD:
         TickHud();
@@ -401,26 +400,26 @@ void clCSResultChallenge::Draw() {
 /* The coin rises from below the screen over 60 frames, spinning and
  * throwing sparks, slows its spin, then glows; after 138 frames the record
  * panel opens. */
-static void Record_Rise(clCSResultChallenge *self) {
-    float t = self->t;
+void clCSResultChallenge::RiseRecord() {
+    float t = this->t;
     int frame = (int)t;
     if (t < 60.0f) {
-        self->cy = 550.0f * LUTTrig_CosDeg(90.0f * (t / 60.0f)) + 200.0f;
-        self->rotSpeed = 30.0f;
+        cy = 550.0f * LUTTrig_CosDeg(90.0f * (t / 60.0f)) + 200.0f;
+        rotSpeed = 30.0f;
         if ((frame & 3) == 0) {
-            Record_SpawnSpark(self);
+            Record_SpawnSpark(this);
         }
     } else if (t < 70.0f) {
         if ((frame & 3) == 0) {
-            Record_SpawnSpark(self);
+            Record_SpawnSpark(this);
         }
     } else if (t < 108.0f) {
-        self->rotSpeed -= 0.75f;
+        rotSpeed -= 0.75f;
     } else if (t < 138.0f) {
-        self->glow += 3;
+        glow += 3;
     } else {
-        self->t = 0.0f;
-        self->state = clCSResultChallenge::STATE_HUD;
+        this->t = 0.0f;
+        state = clCSResultChallenge::STATE_HUD;
     }
 }
 

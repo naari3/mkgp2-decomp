@@ -53,6 +53,8 @@ public:
     virtual void Update();
     virtual void Draw();
     void TickHud();
+
+    void RiseRecord();
 };
 
 #endif /* GAME_TYPES_CLCSRESULTCHALLENGE_H */
