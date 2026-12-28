@@ -74,7 +74,7 @@ int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaFaces *src) {
                 s->vertex[2].z - s->vertex[0].z);
         b.Normalize();
         CrossInto(&b, a, b);
-        edge->normal.Set(b.x, b.y, b.z);
+        edge->normal = b;
     }
     this->faces = *src;
     this->valid = 1;

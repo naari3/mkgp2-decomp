@@ -5250,3 +5250,12 @@ face mark shows (FACEMARK_MASK + n). It is no general "hit face variant".
 | 0x8023D1B4 | GetHitFaceVariant__10KartDriverFv | GetMaskVariant__10KartDriverFv |
 | 0x804EE5D8 | g_kartSlotLastHitValue | g_kartSlotLastHitModel |
 | 0x804EE5F8 | g_kartSlotHitFace | g_kartSlotMaskVariant |
+
+## Inline helpers replaced (12-28 12:15Z)
+
+No symbol changes. MenuInput_SetEnabled (game/MenuInputEnable.h, removed) and
+the local SetInput functions are `clMenuInput::SetEnabled`; `delete
+teSingleton<T>::ms_instance;` followed by the clearing store is
+`teSingleton<T>::DeleteInstance()`; local getters of an instance
+(camera_effect, rank_log, input_state, GetInput, ...) are
+`teSingleton<T>::GetInstance()`.
