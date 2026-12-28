@@ -14202,6 +14202,14 @@ mangled name and delete the keys that then map a name to itself. Leave the
 C name when a C unit calls the function by it (see also "Member functions
 with free-function symbol names" above, and `tools/symcheck.py`).
 
+A file's `static inline` helpers that take `clFlowCup *self` can become
+inline members the same way (12-27: DrawSide, UpdateSides, ShowTile and
+three more: body `self` becomes `this`, calls
+`F(this, ...)` to `F(...)`, declarations into the class). Leave the plain
+`static` ones that the target keeps out of line (clFlowCup's CountDown,
+CreateMusic, StopTimer are local functions in the object): as inline members
+they were inlined and main.dol changed, although the report did not show it.
+
 ## Bit tricks in the source are comparisons (2026-12-27)
 
 Nobody wrote `(-x | x) >> 31`; it is what GC/2.6 makes of a comparison whose
@@ -14223,14 +14231,3 @@ of the body had stayed written out as "does not match" (Terrain, car,
 Vec3c.h, clEnemyThink, clEnemyRunInterface, KartMovement). When a statement
 stood between the sum and the root, it goes before both. clObjCollChecker's
 Col_Normalize is the one copy left (spill slots of TestPair).
-Not the same thing: a file's `static` helpers that take `clFlowCup *self`
-and are inlined into the members (no symbol of their own). Made inline
-members of clFlowCup (12-27), every function and the report stayed the same
-but main.dol changed in 17476 bytes, so they were left as they are.
-A file's `static inline` helpers that take `clFlowCup *self` can become
-inline members the same way (12-27: DrawSide, UpdateSides, ShowTile and
-three more: body `self` becomes `this`, calls
-`F(this, ...)` to `F(...)`, declarations into the class). Leave the plain
-`static` ones that the target keeps out of line (clFlowCup's CountDown,
-CreateMusic, StopTimer are local functions in the object): as inline members
-they were inlined and main.dol changed, although the report did not show it.
