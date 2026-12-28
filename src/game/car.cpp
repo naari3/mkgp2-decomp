@@ -2269,10 +2269,6 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
      * stores (as plain arrays the unread copy slots disappear) and those
      * stores do not alias loads through other pointers
      * (docs/regalloc_patterns.md section 131). */
-    float mA[16]; /* sp+0x54 */
-    float mB[16]; /* sp+0x14 */
-    float *pA = mA;
-    float *pB = mB;
     ItemObject ev;       /* sp+0x94: the hit, as an item */
     ItemEffectBus *bus;  /* r25 */
     unsigned char fresh; /* r26 */
@@ -2285,9 +2281,6 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
     KartDriver *drv;
     KartDriver *drv2;
     unsigned long long vf;
-    float mx;
-    float my;
-    float mz;
 
     bus = this->driver.p->itemBus;
     ok = IsRaceStarted();
@@ -2303,20 +2296,15 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         rm = victim->GetKartRootMtx();
         drv = this->driver.p;
         if ((drv->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
-            float *t;
-            int i;
-
-            t = this->movement.p->orientation.m[0];
-            for (i = 0; i < 16; i++) {
-                pA[i] = t[i];
-            }
+            Matrix44 mtx;
+            mtx.Set(this->movement->orientation);
             {
                 Vec3c d; /* sp+0x8 */
-                float *pd = &d.x;
-                float dot;
-                SubtractVector(pd, rm[0][3], rm[1][3], rm[2][3], pA);
-                dot = pd[0] * pA[0] + pd[1] * pA[1] + pd[2] * pA[2];
-                if (dot > 0.0f) {
+                float x = rm[0][3], y = rm[1][3], z = rm[2][3];
+                d.x = x - mtx.m[3][0];
+                d.y = y - mtx.m[3][1];
+                d.z = z - mtx.m[3][2];
+                if (d.x * mtx.v[0] + d.y * mtx.v[1] + d.z * mtx.v[2] > 0.0f) {
                     drv->ReactSide();
                 } else {
                     drv->ReactFront();
@@ -2373,12 +2361,10 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         memset(&ev, 0, sizeof(ev));
         Matrix44 mtx2;
         mtx2.Set(this->movement->orientation);
-        mx = 0.5f * (rm[0][3] + mtx2.m[3][0]);
-        my = 0.5f * (rm[1][3] + mtx2.m[3][1]);
-        mz = 0.5f * (rm[2][3] + mtx2.m[3][2]);
-        ev.position.x = mx;
-        ev.position.y = my;
-        ev.position.z = mz;
+        float mx = 0.5f * (rm[0][3] + mtx2.m[3][0]);
+        float my = 0.5f * (rm[1][3] + mtx2.m[3][1]);
+        float mz = 0.5f * (rm[2][3] + mtx2.m[3][2]);
+        SetVec(&ev.position, mx, my, mz);
         if (b28 == 1 && b27 == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = ITEM_HAMMER_M;
