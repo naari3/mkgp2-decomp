@@ -107,38 +107,21 @@ void __assert(char *, int, char *);
 #include "game/Cull_SphereInFrustum.h"
 #include "sysdolphin/baselib/jobj.h"
 }
-#include "game/JObjNav.h"
-static inline void Check(HSD_JObj *j, int line) {
-    if (!j) {
-        __assert("jobj.h", line, "jobj");
-    }
-}
+#include "game/JObjInline.h"
 #define Clamp01(value) ((value) < 0.0f ? 0.0f : ((value) > 1.0f ? 1.0f : (value)))
 static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {
-    Check(j, 0x3F1);
-    s->thunder->SetJObjPositionX(j->translate.x);
-    Check(j, 0x3FD);
-    s->thunder->SetJObjPositionY(j->translate.y);
-    Check(j, 0x409);
-    s->thunder->SetJObjPositionZ(j->translate.z);
-    Check(j, 0x2EC);
-    s->thunder->SetJObjRotationX(j->rotate.x);
-    Check(j, 0x2FA);
-    s->thunder->SetJObjRotationY(j->rotate.y);
-    Check(j, 0x308);
-    s->thunder->SetJObjRotationZ(j->rotate.z);
-    Check(j, 0x3F1);
-    s->volcano->SetJObjPositionX(j->translate.x);
-    Check(j, 0x3FD);
-    s->volcano->SetJObjPositionY(j->translate.y);
-    Check(j, 0x409);
-    s->volcano->SetJObjPositionZ(j->translate.z);
-    Check(j, 0x2EC);
-    s->volcano->SetJObjRotationX(j->rotate.x);
-    Check(j, 0x2FA);
-    s->volcano->SetJObjRotationY(j->rotate.y);
-    Check(j, 0x308);
-    s->volcano->SetJObjRotationZ(j->rotate.z);
+    s->thunder->SetJObjPositionX(HSD_JObjGetTranslationX(j));
+    s->thunder->SetJObjPositionY(HSD_JObjGetTranslationY(j));
+    s->thunder->SetJObjPositionZ(HSD_JObjGetTranslationZ(j));
+    s->thunder->SetJObjRotationX(HSD_JObjGetRotationX(j));
+    s->thunder->SetJObjRotationY(HSD_JObjGetRotationY(j));
+    s->thunder->SetJObjRotationZ(HSD_JObjGetRotationZ(j));
+    s->volcano->SetJObjPositionX(HSD_JObjGetTranslationX(j));
+    s->volcano->SetJObjPositionY(HSD_JObjGetTranslationY(j));
+    s->volcano->SetJObjPositionZ(HSD_JObjGetTranslationZ(j));
+    s->volcano->SetJObjRotationX(HSD_JObjGetRotationX(j));
+    s->volcano->SetJObjRotationY(HSD_JObjGetRotationY(j));
+    s->volcano->SetJObjRotationZ(HSD_JObjGetRotationZ(j));
 }
 void clKPThunder::Draw() {
     if (this->thunder == 0 || this->volcano == 0) {
@@ -151,12 +134,9 @@ void clKPThunder::Draw() {
             for (int n = 0; n < spark->index; n++) {
                 j = HSD_JObjGetNext(j);
             }
-            Check(j, 0x3E4);
-            float pos[3];
-            pos[0] = j->translate.x;
-            pos[1] = j->translate.y;
-            pos[2] = j->translate.z;
-            if (Cull_SphereVisible((Vec *)pos, 2200.0f)) {
+            Vec pos;
+            HSD_JObjGetTranslation(j, &pos);
+            if (Cull_SphereVisible(&pos, 2200.0f)) {
                 for (int k = 0; k < 4; k++) {
                     HSD_JObjSetFlags(this->joints[k], JOBJ_HIDDEN);
                 }

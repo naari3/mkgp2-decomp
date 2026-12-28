@@ -1195,27 +1195,6 @@ extern const float kFireShowArea[4] = {0.0f, -5400.0f, 1200.0f, -3500.0f};
 
 Vec g_emberScale = {30.0f * kEmberScaleBase[0], 80.0f * kEmberScaleBase[1], 0.0f};
 
-static inline float JObjGetTranslationX(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert(lbl_806DB574, 0x3F1, lbl_806DB57C);
-    }
-    return jobj->translate.x;
-}
-
-static inline float JObjGetTranslationY(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert(lbl_806DB574, 0x3FD, lbl_806DB57C);
-    }
-    return jobj->translate.y;
-}
-
-static inline float JObjGetTranslationZ(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert(lbl_806DB574, 0x409, lbl_806DB57C);
-    }
-    return jobj->translate.z;
-}
-
 static inline void SetEmberPosition(Ember *ember, const Vec *position, float velocityZ) {
     float half;
     float vx, vy, vz;
@@ -1299,9 +1278,9 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
         anim->LoadGroup("DNA_startgate_a.dat", 0, gate, kStartGateMotions);
     }
     if (gate && at) {
-        gate->SetJObjPositionX(JObjGetTranslationX(at));
-        gate->SetJObjPositionY(JObjGetTranslationY(at));
-        gate->SetJObjPositionZ(JObjGetTranslationZ(at));
+        gate->SetJObjPositionX(HSD_JObjGetTranslationX(at));
+        gate->SetJObjPositionY(HSD_JObjGetTranslationY(at));
+        gate->SetJObjPositionZ(HSD_JObjGetTranslationZ(at));
     }
     gate->SetAnimLoop(lbl_806DB524, 0, lbl_806DB534, lbl_806DB524, lbl_806DB524);
     if (gate) {

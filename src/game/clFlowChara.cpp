@@ -634,13 +634,13 @@ int clFlowChara::Update() {
             this->normals[this->selection]->DriveAnimMatrix();
         }
         if (this->alternateNormals[this->selection] && this->joint) {
-            Mtx *matrix = (Mtx *)HSD_JObjGetMtxPtr(this->joint);
-            this->alternateNormals[this->selection]->SetAnimBinding(*matrix, 0);
+            MtxPtr matrix = HSD_JObjGetMtxPtr(this->joint);
+            this->alternateNormals[this->selection]->SetAnimBinding(matrix, 0);
             this->alternateNormals[this->selection]->Exec();
             this->alternateNormals[this->selection]->DriveAnimMatrix();
         } else if (this->models[this->selection] && this->joint) {
-            Mtx *matrix = (Mtx *)HSD_JObjGetMtxPtr(this->joint);
-            this->models[this->selection]->kartMtx = *matrix;
+            MtxPtr matrix = HSD_JObjGetMtxPtr(this->joint);
+            this->models[this->selection]->kartMtx = matrix;
             this->models[this->selection]->Update();
         }
     }
