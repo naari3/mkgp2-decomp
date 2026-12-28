@@ -841,14 +841,14 @@ static inline float WrapAngle(float a) {
 }
 
 /* Whether the kart is on the far side of the goal line (along its normal). */
-static inline unsigned char IsInFront(GoalLine *goal, float (*mtx)[4]) {
+inline unsigned char GoalLine::IsInFront(float (*mtx)[4]) {
     Vec pos = {0.0f, 0.0f, 0.0f};
     Vec d;
 
     pos.x = mtx[0][3];
     pos.z = mtx[2][3];
-    PSVECSubtract(&pos, goal->pts, &d);
-    return PSVECDotProduct(&d, &goal->normal) > 0.0f ? 1 : 0;
+    PSVECSubtract(&pos, pts, &d);
+    return PSVECDotProduct(&d, &normal) > 0.0f ? 1 : 0;
 }
 
 inline unsigned char Rect::InRect(const XZ &p) const {
@@ -957,7 +957,7 @@ void clCGameDN::HandlePhysics() {
         goalSteer = 0.0f;
         ro = car->GetDriver();
         goal = lines[2];
-        if (IsInFront(goal, ro->GetKartRootMtx()) == 1) {
+        if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
             if (g_reverseRoundFlag == 0) {
                 goalSteer = 0.0f;
                 if (car->GetDriver()->GetVelocityPtr()->z > 0.0f) {
@@ -1046,7 +1046,7 @@ void clCGameDN::UpdateGameplay() {
                 if (pastGoal == 0) {
                     ro = car->GetDriver();
                     goal = lines[0];
-                    if (IsInFront(goal, ro->GetKartRootMtx()) == 1) {
+                    if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
                         if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
                             speed = car->GetDriver()->GetVelocityMagnitude();
                             PredictLanding();
@@ -1073,7 +1073,7 @@ void clCGameDN::UpdateGameplay() {
             if (pastGoal == 0) {
                 ro = car->GetDriver();
                 goal = lines[0];
-                if (IsInFront(goal, ro->GetKartRootMtx()) == 1) {
+                if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
                     if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
                         speed = car->GetDriver()->GetVelocityMagnitude();
                         PredictLanding();
@@ -1096,7 +1096,7 @@ void clCGameDN::UpdateGameplay() {
         KartDriver *ro = car->GetDriver();
         GoalLine *goal = lines[1];
 
-        if (IsInFront(goal, ro->GetKartRootMtx()) == 1) {
+        if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
             state = STATE_STOPPING;
         }
         break;

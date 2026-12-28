@@ -56,6 +56,7 @@ struct GoalLine {
     Vec normal;
     Vec dir;
     GoalLine(const GoalLinePair *pair);
+    unsigned char IsInFront(float (*mtx)[4]);
 };
 
 /* Slow motion while the kart is in the air: running is set for the jump,
