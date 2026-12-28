@@ -416,7 +416,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
     Item_SetState(self, ITEM_STATE_DONE);
 }
 
-static inline void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *w) {
+static void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *w) {
     self->sprite.animated = 0;
     Item_KartPart_SpawnPieces(self, w);
 }
