@@ -1331,10 +1331,7 @@ int clEnemyRunInterface::GetPath() {
 extern "C" {
 
 int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
-    if (self->path.get() != 0) {
-        return self->path->GetWaypointIndex();
-    }
-    return -1;
+    return self->GetWaypointIndex();
 }
 
 }

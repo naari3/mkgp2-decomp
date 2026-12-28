@@ -736,10 +736,7 @@ void ClSound_InitSoundSystem(void) {
                                          sndAuxCallbackChorus, &ClSound_Chorus, 255, 0);
             sndVolume(127, 0, 255);
             for (i = 0; i < 32; i++) {
-                g_soundVoices[i].id = -1;
-                g_soundVoices[i].group = 255;
-                g_soundVoices[i].category = 255;
-                g_soundVoices[i].flags = 0;
+                g_soundVoices[i].ResetVoice();
             }
             ResetStreams(ClSound_ActiveStreams);
             ClStream_Init();
@@ -791,10 +788,7 @@ void ClSound_Shutdown(void) {
         g_sndProjectData = 0;
         g_sndSampleDir = 0;
         for (i = 0; i < 32; i++) {
-            g_soundVoices[i].id = -1;
-            g_soundVoices[i].group = 0xff;
-            g_soundVoices[i].category = 0xff;
-            g_soundVoices[i].flags = 0;
+            g_soundVoices[i].ResetVoice();
         }
         ClSound_Initialized = 0;
         for (i = 0; i < 4; i++) {
@@ -1694,24 +1688,6 @@ void ClSound_UpdateVoices(void) {
     OSRestoreInterrupts(interrupts);
 }
 
-/* Stops every stream slot playing BGM id. Returns 0 when a stop fails. */
-static inline unsigned char StopBgm(unsigned int id) {
-    int i;
-    if (!ClSound_Initialized) {
-        return 1;
-    }
-    for (i = 0; i < 4; i++) {
-        if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
-            if (!ClStream_Stop(ClSound_ActiveStreams[i].handle)) {
-                DebugPrintf("clStream::stop( %d ) is failed.\n", ClSound_ActiveStreams[i].handle);
-                return 0;
-            }
-            ClSound_ActiveStreams[i].handle = -1;
-        }
-    }
-    return 1;
-}
-
 /* Plays BGM id (0-20) as a stream at rate in the first of the four stream
  * slots that is free, after stopping the same id: stereo when the id has a
  * right-channel file. 1 when it started. */
@@ -1724,7 +1700,7 @@ unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate) {
     if (id >= 21) {
         return 0;
     }
-    if (!StopBgm(id)) {
+    if (!clStream_stop(id)) {
         return 0;
     }
     for (i = 0; i < 4; i++) {

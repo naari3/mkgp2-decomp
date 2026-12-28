@@ -278,14 +278,10 @@ void StrPcb::ClearStatusBits(u8 bits) {
 }
 
 inline void StrPcb::SetNeutralCommands() {
-    dirty = 1;
-    forceLevel = 0x2D;
-    dirty = 1;
-    damperLevel = 0x14;
-    dirty = 1;
-    vibrationLevel = 0;
-    dirty = 1;
-    positionOffset = 0;
+    SetForceLevel(0x2D);
+    SetDamperLevel(0x14);
+    SetVibrationLevel(0);
+    SetPositionOffset(0);
     ClearTransient();
 }
 
@@ -375,14 +371,10 @@ void StrPcb::ResetCommandsNeutral(u8 resetValues) {
 /* Zeroes force, damper, vibration and the position offset (marking them to
  * send); with resetValues 1 also fades the gain down from 1 over 60 frames. */
 void StrPcb::ResetCommandsZero(u8 resetValues) {
-    dirty = 1;
-    forceLevel = 0;
-    dirty = 1;
-    damperLevel = 0;
-    dirty = 1;
-    vibrationLevel = 0;
-    dirty = 1;
-    positionOffset = 0;
+    SetForceLevel(0);
+    SetDamperLevel(0);
+    SetVibrationLevel(0);
+    SetPositionOffset(0);
     ClearTransient();
     if (resetValues == 1) {
         gain = 1.0f;

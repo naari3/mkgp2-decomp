@@ -114,12 +114,14 @@ void Item_Tick_BikuriHako(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
-    DrawEffect *e;
-
-    e = DrawEffect_SpawnDirect(DebrisArray_Update);
+static inline void SpawnDebris(ItemObject *self) {
+    DrawEffect *e = DrawEffect_SpawnDirect(DebrisArray_Update);
     Vec3_Copy(&e->pos, &self->position);
     Vec3_Copy(&e->vel, &self->velocity);
+}
+
+static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
+    SpawnDebris(self);
     SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
     Item_Finish(self);
 }
@@ -144,9 +146,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
             e = DrawEffect_SpawnDirect(SpawnRisingTextAndBurst);
             Vec3_Copy(&e->pos, &self->position);
         } else {
-            e = DrawEffect_SpawnDirect(DebrisArray_Update);
-            Vec3_Copy(&e->pos, &self->position);
-            Vec3_Copy(&e->vel, &self->velocity);
+            SpawnDebris(self);
         }
         SoundMgr_PlaySE_Positional(0xCE, self->position, 0);
         Item_Finish(self);

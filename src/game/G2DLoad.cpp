@@ -516,18 +516,7 @@ void TPLHolder::Draw(G2DSprite *s) {
     if (g_g2dCachedDraw.mode == G2D_DRAW_TILE) {
         clTile node(s, g_g2dDrawMode);
         if (changed) {
-            GXSetNumTexGens(0);
-            GXSetNumChans(1);
-            GXSetNumTevStages(1);
-            GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
-            GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
-            GXClearVtxDesc();
-            GXSetVtxDescv(kG2DPosColorVtxDesc);
-            if (node.depth) {
-                GXSetVtxAttrFmtv(GX_VTXFMT0, colorDepthS56);
-            } else {
-                GXSetVtxAttrFmtv(GX_VTXFMT0, colorFlatS56);
-            }
+            node.Setup();
         }
         node.Draw();
     } else {
@@ -535,46 +524,13 @@ void TPLHolder::Draw(G2DSprite *s) {
         if (g_g2dCachedDraw.mode == G2D_DRAW_LIGHT) {
             clLightSpr node(s, g_g2dDrawMode);
             if (changed) {
-                GXSetNumTexGens(1);
-                GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
-                GXSetNumChans(0);
-                GXSetNumTevStages(1);
-                GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP7, GX_COLOR_NULL);
-                GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
-                GXClearVtxDesc();
-                GXSetVtxDescv(texDescS56);
-                if (node.depth) {
-                    GXSetVtxAttrFmtv(GX_VTXFMT0, texDepthS56);
-                } else {
-                    GXSetVtxAttrFmtv(GX_VTXFMT0, texFlatS56);
-                }
+                node.Setup();
             }
             node.Draw();
         } else {
             clSprite node(s, g_g2dDrawMode);
             if (changed) {
-                GXSetNumTexGens(1);
-                GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
-                GXSetNumChans(1);
-                GXSetNumTevStages(1);
-                switch (node.mode) {
-                case G2D_DRAW_TINT:
-                    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_TEXC, GX_CC_TEXA, GX_CC_RASA, GX_CC_RASC);
-                    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
-                    break;
-                case G2D_DRAW_SILHOUETTE:
-                    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASA, GX_CC_RASC);
-                    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
-                    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
-                    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
-                    break;
-                default:
-                    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
-                    break;
-                }
-                GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP7, GX_COLOR0A0);
-                GXClearVtxDesc();
-                node.SetMixFormat();
+                node.Setup();
             }
             node.Draw();
         }
