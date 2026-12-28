@@ -1,3 +1,4 @@
+#include "game/types/RaceContextSlot.h"
 #include "game/CoinSystem.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/Cull_SphereInFrustum.h"
@@ -230,7 +231,7 @@ void CoinSystem_UpdateAll() {
 
     for (i = 0; i < 8; i++) {
         kart = RaceSlot_GetDriverPtr(i);
-        if (kart == 0 || kart->slot < 0 || kart->slot > 3) {
+        if (kart == 0 || kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) {
             continue;
         }
         for (p = g_coinRows; p < g_coinRows + g_coinRowCount; p++) {

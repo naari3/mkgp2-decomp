@@ -94,7 +94,7 @@ int ISESlot::SetHomingTarget(KartDriver *target, KartDriver *kart) {
     if (!this->active) {
         return 0;
     }
-    if (kart != 0 && kart->slot == 6 && g_gameMode == GAMEMODE_VS) {
+    if (kart != 0 && kart->slot == RACESLOT_CPU_KART && g_gameMode == GAMEMODE_VS) {
         return 0;
     }
     if (this->item != 0) {
