@@ -6049,6 +6049,8 @@ int IsTimerModeEnabled(void)
     return g_timerModeEnabled;
 }
 
+/* Empties the race kart slots: no driver or character, the default items
+ * (star, coins L and M) and counters 0. */
 void RaceSlot_ResetAll(void)
 {
     int i;
@@ -6408,6 +6410,9 @@ RaceContextArray *GetRaceContextPtr(void)
     return &g_raceContexts;
 }
 
+/* Puts a result into the five best times of this round length, in time
+ * order (an empty entry has time 0). Its place 0..4, or -1 when it is
+ * slower than all five. */
 int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)
 {
     int round = g_longRoundFlag;

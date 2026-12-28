@@ -473,6 +473,8 @@ PathEntry *PathManager::GetEntry(int kartIndex)
     return &entries[kartIndex];
 }
 
+/* The waypoint offsetDelta nodes from the furthest node kart kartIndex has
+ * reached (wrapping round the course), or 0 with no path or a bad index. */
 Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
 {
     int iv;
