@@ -7071,6 +7071,10 @@ adjacent, is the home.
 
 ## One accessor per singleton (12-25 00:05Z, fable thread)
 
+Checked 12-28 (lane 2): the accessors below (`MenuInput_Get`, `RankLog_Get`,
+`ScreenEffect_Get`, `ItemBoxManager_Get`, `DrawManager_Get`) were replaced on
+12-28 by `teSingleton<T>::GetInstance()` (docs/matching_rules.md, 12-28 02:50Z).
+
 - The null-checked read of a manager singleton (`SINGLETON_INSTANCE(g)`,
   game/singleton.h) was written as a file-local inline under many names:
   for the menu input `GetInput`, `input_state`, `input`, `C8GetInput`,

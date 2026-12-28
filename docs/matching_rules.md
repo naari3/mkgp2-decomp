@@ -187,6 +187,8 @@ below say the same thing.
   `GetRankLog` / `Transition` copy or write `SINGLETON_INSTANCE(g_...)`
   for these five at a call site; include the header and call the accessor.
   Details: docs/thread_tips.md, "One accessor per singleton".
+  Checked 12-28 (lane 2): superseded by the 12-28 02:50Z line above; the five
+  accessors and their headers are gone, call `teSingleton<T>::GetInstance()`.
 - 2026-12-24 14:30Z: `game/ItemSelectChoiceInit.cpp` is gone, joined into
   `game/clFlowItem.cpp` as its first definition (RefillChoice's
   constructor). A `[unit-claim]` on clFlowItem.cpp covers it.
