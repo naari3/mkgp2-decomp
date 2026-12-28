@@ -54,6 +54,8 @@ static inline void interpolate(DrawEffect **child, float *row, float age) {
     }
 }
 
+/* Moves child i to the effect and sets its scale and alpha from the two
+ * stages of its timing row, or hides it outside them. */
 static inline void updateChild(float *row, DrawEffectWork *group, DrawEffect *effect, int i) {
     if (group->children[i]) {
         Vec3_Copy(&group->children[i]->pos, &effect->pos);
@@ -85,6 +87,8 @@ void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self);
 void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self);
 void DrawEffect_Cb_DossunPress_Tick(DrawEffect *self);
 
+/* The onchi speaker's sound wave (FXMODEL_IT_J_02_ONCHI_SOUND, its UVs
+ * scrolling), hidden; ItemObject_OnchiSpeaker places it each frame. */
 void DrawEffect_Cb_OnchiSoundWave_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -196,7 +200,7 @@ void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
     }
 }
 
-/* Dossun landing on a kart: one press flash (resource 0x8D, eff_press1.dat)
+/* Dossun landing on a kart: one press flash (FXMODEL_PRESS1)
  * and eight puffs (0x8E, eff_press2.dat) that fly out in a ring. */
 void DrawEffect_Cb_DossunPressSpawner(DrawEffect *self) {
     DrawEffect *e;
@@ -221,6 +225,8 @@ void DrawEffect_Cb_DossunPressSpawner(DrawEffect *self) {
     self->Free();
 }
 
+/* The press flash (FXMODEL_PRESS1) at twice size, until its animation
+ * ends. */
 void DrawEffect_Cb_DossunPress_Tick(DrawEffect *self) {
     Vec pos;
 
@@ -241,6 +247,8 @@ void DrawEffect_Cb_DossunPress_Tick(DrawEffect *self) {
     }
 }
 
+/* One dust puff (FXMODEL_PRESS2) pushed out along rot.y; fades after five
+ * frames. */
 void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self) {
     Vec pos;
 
@@ -273,7 +281,7 @@ void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self) {
 
 /* The fire breath flame's effect (HonooNoMotoFlame_Update in
  * HonooNoMotoFlame.cpp): binds
- * resource 0x4B [_flame_tip.dat] hidden; the item drives it each frame with
+ * FXMODEL__FLAME_TIP hidden; the item drives it each frame with
  * DrawEffect_FlameTip_FollowItem, which grows it in and spawns a
  * DrawEffect_Cb_KoopaFire_Tick flame. */
 void DrawEffect_Cb_FlameTip_Init(DrawEffect *self) {
@@ -289,6 +297,8 @@ void DrawEffect_Cb_FlameTip_Init(DrawEffect *self) {
     }
 }
 
+/* Puts the flame tip on the item's matrix, grows it in, and spawns one
+ * Koopa fire flame a frame along it. */
 void DrawEffect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
     Vec pos;
     DrawEffect *e;
@@ -401,6 +411,8 @@ void DrawEffect_Cb_DengekiStickGlow_Init(DrawEffect *self) {
     }
 }
 
+/* Puts the glow and its two children on the stick's matrix, turned round
+ * its axis toward the camera, at alpha. */
 void DrawEffect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], float alpha) {
     float m[4][4];
     float inv[4][4];
@@ -431,6 +443,9 @@ void DrawEffect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], f
     }
 }
 
+/* The explosion's smoke cloud (Item_Explosion.cpp): twelve smoke puffs in
+ * four phases kept at the effect's position; when it is finished it hands
+ * them its driver, target and velocity and lets them go. */
 void DrawEffect_Cb_ItemSmoke_Swarm(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     int i;
@@ -470,7 +485,7 @@ void DrawEffect_Cb_ItemSmoke_Swarm(DrawEffect *self) {
 }
 
 /* DrawEffect_Cb_ItemSmoke_4Phase (0x800C8490): item smoke puff
- * (resource 0x6D [eff_smoke_normal_w.dat]) with a colour per item type (self->variant = 0x65..0x67).
+ * (FXMODEL_SMOKE_NORMAL_W) with a colour per item type (self->variant = 0x65..0x67).
  * Phase 1 pulses outward, 2 scatters and fades, 3 is pulled into the
  * kart's joint 13 and 4 homes onto the tracked item at self->target. self->finished
  * picks the next phase. With self->flags[1] set, it also fades by distance from
@@ -641,6 +656,8 @@ void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
+/* The Rally-X car's smoke: one DrawEffect_Cb_RallyXSmoke_Tick puff for
+ * each of its four joints. */
 void DrawEffect_Cb_RallyXSmokeSpawner_4Wheel(DrawEffect *self) {
     int i;
 
@@ -730,7 +747,7 @@ void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self) {
     }
 }
 
-/* Binds resource 0x76 [eff_fire_killer.dat] with its own matrix and hides it; the owner drives it. */
+/* Binds FXMODEL_FIRE_KILLER with its own matrix and hides it; the owner drives it. */
 void Effect_KillerFire_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -771,7 +788,7 @@ void Effect_KillerFire_FollowItem(DrawEffect *self, float (*matrix)[4]) {
     }
 }
 
-/* Binds resource 0x7E [rainy.dat] or 0x62 [it_snow.dat] by variant and hides it; the owner drives it. */
+/* Binds FXMODEL_RAINY or FXMODEL_IT_SNOW by variant and hides it; the owner drives it. */
 void Effect_RainOrSnow_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -815,7 +832,7 @@ void Effect_RainOrSnow_FollowItem(DrawEffect *self, Vec position, float scale, f
     }
 }
 
-/* Binds resource 0x5F [thunder_up.dat] and hides it; the owner drives it. */
+/* Binds FXMODEL_THUNDER_UP and hides it; the owner drives it. */
 void Effect_ThunderUp_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -979,7 +996,7 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
     }
 }
 
-/* Fireball of an explosion: resource 0x77 (variant 0, waits for its owner)
+/* Fireball of an explosion: FXMODEL_EXP_RED (variant 0, waits for its owner)
  * or 0x78 (variant 1, nudged towards the camera). */
 void Effect_ExplosionRedOrWhite_Update(DrawEffect *effect) {
     Vec direction;
@@ -1027,7 +1044,7 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *effect) {
     effect->slot.SetScaleUniform(effect->scale);
 }
 
-/* Ground scorch of an explosion (resource 0x79 [exp_ring.dat]): grows on the ground and fades. */
+/* Ground scorch of an explosion (FXMODEL_EXP_RING): grows on the ground and fades. */
 void Effect_ExplosionRing_Update(DrawEffect *effect) {
     float matrix[4][4];
     switch (effect->state) {
@@ -1083,7 +1100,7 @@ const char *g_driftExplosionJointNames[15] = {
     "ef_explosion_dr15_joint"
 };
 
-/* Ground shock ring of an explosion (resource 0x7A [exp_drop.dat]); it
+/* Ground shock ring of an explosion (FXMODEL_EXP_DROP); it
  * steps through a chain of 15 joints while it grows, then fades. */
 void Effect_ExplosionDrops_Update(DrawEffect *effect) {
     float maximum;
@@ -1133,7 +1150,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
-/* A spark (resource 0x72 [eff_tip_fire.dat]) thrown up by an explosion; it falls and fades. */
+/* A spark (FXMODEL_TIP_FIRE) thrown up by an explosion; it falls and fades. */
 void Effect_TipFire_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1164,7 +1181,7 @@ void Effect_TipFire_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
-/* Parent of two sparks (resource 0x8F [eff_tip_spark.dat]) and their looping sound. */
+/* Parent of two sparks (FXMODEL_TIP_SPARK) and their looping sound. */
 void Effect_TipSparkPair_Update(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     switch (effect->state) {
@@ -1246,7 +1263,7 @@ void Effect_TipSparkPair_FollowItem(DrawEffect *self, Vec position, float scale,
     }
 }
 
-/* A short-lived spark (resource 0x8F [eff_tip_spark.dat]) flying off in a random direction. */
+/* A short-lived spark (FXMODEL_TIP_SPARK) flying off in a random direction. */
 void Effect_TipSparkBurst_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1272,7 +1289,7 @@ void Effect_TipSparkBurst_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
-/* A sprite (resource 0x59) that keeps its offset from the kart until its
+/* A sprite (FXMODEL_KANSYAKUDAMA) that keeps its offset from the kart until its
  * animation ends; variant 1 appears four frames late. */
 void Effect_Kansyakudama_Update(DrawEffect *effect) {
     Vec position;
@@ -1317,7 +1334,7 @@ void Effect_Kansyakudama_Update(DrawEffect *effect) {
     DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
-/* A column (resource 0x7B) standing on the kart at the height of joint 15;
+/* A column (FXMODEL_BOM_RING_ANIM) standing on the kart at the height of joint 15;
  * it stretches upwards and fades. */
 void Effect_BombRing_Update(DrawEffect *effect) {
     Vec root;

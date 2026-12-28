@@ -338,7 +338,7 @@ void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], 
     }
 }
 
-/* Effect_Heart_Update (0x800C3CC8): a heart (resource 0x49 [heart.dat]) orbiting the
+/* Effect_Heart_Update (0x800C3CC8): a heart (FXMODEL_HEART) orbiting the
  * kart at radius 8. It fades in while its timer runs and fades out after. */
 
 /* Spawned by HeartCompoundItem.cpp. */
@@ -498,7 +498,7 @@ void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alph
     }
 }
 
-/* Effect_Kira2_Tick (0x800C34F8): pulsing sparkle (resource 0x7F
+/* Effect_Kira2_Tick (0x800C34F8): pulsing sparkle (FXMODEL_KIRA2
  * [eff_kira2.dat]). It waits a random 0..119 frames hidden, then plays one 36-frame
  * pulse (scale 1 + sin over a full turn) while spinning in a random
  * direction, and goes back to waiting. */
@@ -562,7 +562,7 @@ void Effect_Kira2_Tick(DrawEffect *self) {
 }
 
 /* Effect_OilPool_Tick (0x800C3124): a ground-aligned oil pool
- * (resource 0x4E [oil_base.dat]). It pops in with a sine overshoot, re-aligns to the
+ * (FXMODEL_OIL_BASE). It pops in with a sine overshoot, re-aligns to the
  * ground slope whenever it moves, and shrinks or fades on finish. */
 
 void Effect_OilPool_Tick(DrawEffect *self) {
@@ -653,7 +653,7 @@ void Effect_OilPool_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* Effect_RakugakiInk_Tick (0x800C2F48): resource 0x82 [it_j_00_rakugaki_pen_ink.dat] puff left
+/* Effect_RakugakiInk_Tick (0x800C2F48): FXMODEL_IT_J_00_RAKUGAKI_PEN_INK puff left
  * where a field item drops. Grows to 2x while drifting down, holds for 120
  * frames, then fades out. */
 

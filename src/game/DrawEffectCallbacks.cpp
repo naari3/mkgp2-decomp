@@ -519,7 +519,7 @@ void DrawEffect_WaterRingTimed_Update(DrawEffect *self) {
 }
 
 /* DrawEffect_KartSmokeRing_Update (0x800CAE78): coloured dust puff
- * (resource 0x6D) trailing a tracked item at a random offset. The colour
+ * (FXMODEL_SMOKE_NORMAL_W) trailing a tracked item at a random offset. The colour
  * comes from the ground's TerrainType in work.flags[0]; it grows and fades once the item stops
  * homing or its 5..10-frame timer runs out. */
 
