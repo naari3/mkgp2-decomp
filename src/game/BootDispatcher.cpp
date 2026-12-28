@@ -208,6 +208,15 @@ static void SetBootColor(BootColor color) {
     HSD_VIData.color=color;
 }
 
+/* The boot sequence before the main loop: the AM libraries, memory, HSD and
+ * video, then waits for the system to start, loads the backup and play
+ * statistics, sets up input, the steering board (calibration, power, the
+ * cabinet number on its outputs) and sound. When the boot was a wake into
+ * test mode it stops there with *serviceMode = 1.
+ * Otherwise it runs the device checks (steering, card reader, camera;
+ * skipped when the JVS base status says so), waits for the network, finds
+ * the other cabinets (BootPCBCheck) and shows the boot notice unless the
+ * debug display is on. */
 extern "C" void BootDispatcher(unsigned char *serviceMode)
 {
     g_dvdLoadCallback=BootStateStruct_RefreshIfDue;
