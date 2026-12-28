@@ -960,6 +960,7 @@ extern "C" void TextDraw_ReleaseNormalGlyphs(void *text) {
     self->glyphs[0] = 0xFFFF;
 }
 
+/* The same for the large font. */
 extern "C" void TextDraw_ReleaseLargeGlyphs(void *text) {
     TextManager *self = (TextManager *)text;
     for (int i = 0; i < 256; ++i) {
