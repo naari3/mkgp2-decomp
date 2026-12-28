@@ -53,6 +53,8 @@ static void BombItem_Explode(ItemObject *item, ItemWorkCommon *work)
     Item_Finish(item);
 }
 
+/* The bob-omb's tick: held and thrown, then its reaction (explode on a kart
+ * or an item, circle back when pushed, else fade). */
 void BombItem_Update(ItemObject *item) {
     ItemWorkCommon *work = &item->common;
     Vec joint;
@@ -232,6 +234,8 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
     }
 }
 
+/* Fades out once the fade delay is up, at twice its size, tumbling down
+ * when it fell off the course. */
 static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
