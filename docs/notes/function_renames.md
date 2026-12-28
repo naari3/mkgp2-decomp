@@ -4987,3 +4987,5 @@ is a reel stopping.
 | 0x801FE150 | `UI_PlaySeToggle` | `UI_PlayRouletteStopSE` |
 | 0x801FE188 | `UI_StopSeDecide` | `UI_StopRouletteSpinSE` |
 | 0x801FE1AC | `UI_PlaySeDecide` | `UI_PlayRouletteSpinSE` |
+
+2026-12-28 (lane 2): PlayerDataCard.cpp's ItemUnlockEntry is card2.cpp's UnlockGrant (card_unpack reads kItemUnlockGrants through cardPool + 0x848; its unlock/item members are flagIdx/extraIdx). UnlockGrant's unknown0/unknown1 are unused0/unused1 (-1 in every row). The cardPool offsets in PlayerDataCard.cpp carry the tag strings in comments. No symbol names changed.
