@@ -1,6 +1,7 @@
 #include <triforce/amnet_priv.h>
 #include "triforce/amnet.h"
 
+/* Sends channel ch's packet to its board (AmSys_SendThread). */
 s32 Net_SendChannel(u8 ch) {
     OSSemaphore* sem = &g_amNet.sem;
     s32 ret;
@@ -56,6 +57,8 @@ u32 g_amNetLogPos;
 void (*g_amNetIrqHandlers[5])(void) = {NULL, Net_AckIrqKind1, Net_AckIrqKind2, Net_AckIrqKind3, Net_AckIrqKind4};
 void (*g_amNetAfterSendHandlers[5])(void) = {NULL, Net_AfterSendKind1, Net_AfterSendKind2, Net_AfterSendKind3, NULL};
 
+/* Writes a 32-byte packet to the board's status mailbox (traced for the
+ * network board 0xA9 when g_amNetTrace[0].flags asks). */
 static inline void SendPacket(void* buf, NetDev* dev) {
     u32 addr = dev->statAddr;
     u8 id = dev->id;
@@ -67,6 +70,7 @@ static inline void SendPacket(void* buf, NetDev* dev) {
     }
 }
 
+/* Clears the board's command mailbox once its packet has been read. */
 static inline void ClearPacket(NetDev* dev) {
     u8 raw[0x40];
     void* buf = ALIGN32(raw);
@@ -96,6 +100,9 @@ static inline NetDev* ChannelDevice(u32 ch, u8* devId) {
 static inline NetPacket* AlignPacket(u8* raw) {
     return ALIGN32(raw);
 }
+/* Waits for the board to take the last packet, writes this channel's, and
+ * pokes the board by its kind. A packet with the reply flag (0x80) ends the
+ * exchange: the channel is freed. 3 for no channel (0xFF). */
 s32 Net_SendChannelImpl(u8 channel) {
     u8 devId;
     NetDev* dev;
@@ -137,6 +144,7 @@ s32 Net_SendChannelImpl(u8 channel) {
     return 0;
 }
 
+/* Handles a board interrupt of the given kind (AmSys_IrqThread). */
 s32 Net_HandleIrq(u8 kind) {
     OSSemaphore* sem = &g_amNet.sem;
     s32 ret;
@@ -149,6 +157,8 @@ s32 Net_HandleIrq(u8 kind) {
 
 static inline NetHandler HandlerFor(NetPacket* pkt);
 
+/* Puts a request from the board in a free channel and runs its AmSrv
+ * handler. 0xFF when all 64 channels are in use. */
 static inline u8 OpenChan(NetPacket* pkt, u8 dev) {
     u8 ch = NetChan_PostIncoming(pkt);
     if (ch == 0xFF) {
@@ -161,6 +171,8 @@ static inline u8 OpenChan(NetPacket* pkt, u8 dev) {
     return ch;
 }
 
+/* The AmSrv handler for a request: the command's high byte picks the table
+ * of kAmSrvDispatch, its low byte the entry. AmSrv_Ack for anything else. */
 static inline NetHandler HandlerFor(NetPacket* pkt) {
     s32 idx;
     u16 cmd;
@@ -179,6 +191,10 @@ static inline NetHandler HandlerFor(NetPacket* pkt) {
     return AmSrv_Ack;
 }
 
+/* Reads the packet the board of this kind left in its command mailbox: a
+ * reply goes to the channel waiting for it, a request is handled. The first
+ * packet must be the board's hello (0x180). 4 no such board or no hello yet,
+ * 3 empty, 2 no free channel. */
 s32 Net_HandleIrqImpl(u8 kind) {
     u8 devId;
     NetDev* dev;
@@ -231,6 +247,9 @@ s32 Net_HandleIrqImpl(u8 kind) {
     return ret;
 }
 
+/* Waits for a board interrupt (Net_OnExiIrq) and returns its kind in out:
+ * 3 network board, 2 media board 0x29, 1 media board 0x21, by the status
+ * bits 0x10, 4 and 2. The interrupt is acknowledged first. */
 s32 Net_WaitIrq(u8* out) {
     u16 status;
     u32 index;
@@ -262,10 +281,14 @@ s32 Net_WaitIrq(u8* out) {
     return 1;
 }
 
+/* EXI interrupt: wakes Net_WaitIrq. */
 void Net_OnExiIrq(void) {
     OSSignalSemaphore(&g_amNet.irqSem);
 }
 
+/* The channel functions below take a request id, except the ByIndex ones,
+ * which take the slot number the AmSrv handlers get. Whether the reply to
+ * request id has come. */
 BOOL NetChan_HasReply(u8 id) {
     NetChan* c = FindChan(id);
     if (c != NULL) {
@@ -274,6 +297,7 @@ BOOL NetChan_HasReply(u8 id) {
     return FALSE;
 }
 
+/* Which board request id goes to. */
 s32 NetChan_SetDevice(u8 id, u8 dev) {
     NetChan* c = FindChan(id);
     if (c == NULL) {
@@ -303,6 +327,7 @@ NetPacket* NetChan_GetRx(u8 id) {
     return FindRx(id);
 }
 
+/* Clears request id's channel. */
 s32 NetChan_Free(u8 id) {
     OSSemaphore* sem = &g_amNet.sem;
     s32 ret = 1;
@@ -319,6 +344,7 @@ s32 NetChan_Free(u8 id) {
     return ret;
 }
 
+/* Puts a packet from the board in a free channel; its slot, or 0xFF. */
 u8 NetChan_PostIncoming(NetPacket* pkt) {
     NetChan* c;
     OSSemaphore* sem = &g_amNet.sem;
@@ -346,6 +372,7 @@ static inline NetChan* FindChanFrom(NetChan* c, u8 id) {
     return NULL;
 }
 
+/* The next request id after the last one that no open request uses (never 0). */
 static inline u8 NextChannelId(NetState* state, NetChan* channels) {
     u8 id = state->lastId;
     do {
@@ -355,6 +382,7 @@ static inline u8 NextChannelId(NetState* state, NetChan* channels) {
     return id;
 }
 
+/* Opens a channel for a new request: its id, or 0 when all 64 are in use. */
 u8 NetChan_Alloc(void) {
     OSSemaphore* sem = &g_amNet.sem;
     u8 ret = 0;
@@ -385,6 +413,7 @@ u8 NetChan_Alloc(void) {
     return ret;
 }
 
+/* Sends slot ch's packet, through the send thread once AmSys has hooked it. */
 s32 NetChan_Reply(u8 ch) {
     s32 ret = 0;
     if (g_amNet.sendHook != NULL) {
@@ -395,6 +424,7 @@ s32 NetChan_Reply(u8 ch) {
     return ret;
 }
 
+/* Sends request id's packet. 1 for an unknown id. */
 s32 NetChan_Send(u8 id) {
     NetChan* c;
     s32 i;
@@ -423,6 +453,7 @@ void Net_DevRead(u32 addr, void* buf, u32 len) {
     DevRead(addr, buf, len);
 }
 
+/* How many polls a request waits for its reply. */
 u32 Net_GetTimeout(void) {
     return g_amNet.timeout;
 }
@@ -431,6 +462,7 @@ NetResetState* Net_GetResetState(void) {
     return &g_amNet.rs;
 }
 
+/* One of the 4 words the board can read with AmSrv_ReadStateWord. */
 s32 Net_SetCallback(u32 idx, void* cb) {
     if (idx > 3) {
         return 1;
@@ -446,11 +478,12 @@ NetSendHook Net_SetSendHook(NetSendHook hook) {
 }
 
 void* Net_SetIrqHook(void* hook) {
-    void* old = g_amNet.hookB0;
-    g_amNet.hookB0 = hook;
+    void* old = g_amNet.irqHook;
+    g_amNet.irqHook = hook;
     return old;
 }
 
+/* Base address 0 (media board) or 1 (network board). */
 s32 Net_SetBase(s32 idx, u32 base) {
     if (idx < 0 || idx > 1) {
         return 1;
@@ -462,6 +495,8 @@ s32 Net_SetBase(s32 idx, u32 base) {
 /* Wanted flag bits: bit 0 always, the sign bit selects reverse search. */
 #define NET_WANT(m) (((m) | 1) & 0x7FFFFFFF)
 
+/* The first board (the last with NET_FIND_REVERSE) of this kind that has all
+ * the flag bits of mask. FALSE if none. */
 s32 Net_FindDeviceOfKind(s32 mask, u8 kind, u8* out) {
     s32 rev = mask & NET_FIND_REVERSE;
     NetDev* dev;
@@ -483,6 +518,7 @@ s32 Net_FindDeviceOfKind(s32 mask, u8 kind, u8* out) {
     return 0;
 }
 
+/* As Net_FindDeviceOfKind, of any kind. */
 s32 Net_FindDevice(s32 mask, u8* out) {
     u32 want = (mask | 1) & 0x7FFFFFFF;
     s32 rev = mask & NET_FIND_REVERSE;
@@ -505,6 +541,7 @@ s32 Net_FindDevice(s32 mask, u8* out) {
     return 0;
 }
 
+/* 8, or the low 3 bits of media board 0x29's hardware flags. */
 u32 Net_GetCoinSlotCount(void) {
     u32 ret = 8;
     if (g_amNet.numDev != 0 && FindDev(0x29) != NULL) {
@@ -619,6 +656,9 @@ static inline NetDev* FindSetupDevice(u8 id) {
     return dev;
 }
 
+/* Sets up board id once it has started: its mailboxes, kind and flags, and
+ * for the boards with sockets the socket and link tables. Board 0x29 is
+ * given its firmware (blob) first. 5 while the board is not ready yet. */
 s32 Net_SetupDevice(u8 id, NetBlob* blob) {
     NetDev* dev;
     u32 base;
@@ -748,6 +788,7 @@ static inline void ResetDevAddress(u32* address, NetDev* dev) {
     }
 }
 
+/* Clears board id's mailboxes. */
 s32 Net_ResetDevice(u8 id) {
     NetDev* dev = FindDev(id);
 
@@ -768,6 +809,8 @@ s32 Net_ResetDevice(u8 id) {
     return 0;
 }
 
+/* After media board id: adds the network board (0xA9) behind a 0x29 board.
+ * Its id, or 0 when there is none. */
 u8 Net_AddDevice(u8 id) {
     switch (id) {
     default:
@@ -782,6 +825,8 @@ u8 Net_AddDevice(u8 id) {
     }
 }
 
+/* Asks for the media board's id (DVD command 0x65) and adds it if it is a
+ * known one (0x21, 0x29). 0 if none. */
 u8 Net_DetectMediaBoard(void) {
     DVDCommandBlock block;
     const u8* p;
@@ -803,6 +848,7 @@ u8 Net_DetectMediaBoard(void) {
     return 0;
 }
 
+/* Masks the board interrupts and releases the EXI access. */
 s32 Net_Shutdown(void) {
     u16 v;
 
@@ -816,6 +862,8 @@ s32 Net_Shutdown(void) {
     return 0;
 }
 
+/* Clears the channels, takes the EXI access and enables the board
+ * interrupts. param is echoed to the board as the status word. */
 s32 Net_Init(u32 param) {
     u16 v;
 
@@ -838,6 +886,8 @@ s32 Net_Init(u32 param) {
     return 0;
 }
 
+/* Per-kind acknowledgements of an interrupt (g_amNetIrqHandlers) and pokes
+ * after a send (g_amNetAfterSendHandlers). Kind 4 runs once from Net_Init. */
 void Net_AckIrqKind4(void) {
     AmExi_WriteControl(0, 2, 0x201);
     AmExi_AckIrq(0, 2, 0x14);

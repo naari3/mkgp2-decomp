@@ -49,7 +49,7 @@ typedef struct NetState {
     /* 0xAA */ u8 prio;
     /* 0xAB */ u8 lastId;
     /* 0xAC */ u32 rxCount;
-    /* 0xB0 */ void* hookB0;
+    /* 0xB0 */ void* irqHook; /* Net_SetIrqHook; nothing calls it */
     /* 0xB4 */ u32 txCount;
     /* 0xB8 */ NetSendHook sendHook;
     /* 0xBC */ OSSemaphore sem;
