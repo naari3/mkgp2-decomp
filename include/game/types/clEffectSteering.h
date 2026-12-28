@@ -52,11 +52,11 @@ struct clEffectSteering {
     AIOwn<nsEffectSteering::clActionInputViscosity> inputViscosity; /* 0x38 ESINPUT_INPUT_VISCOSITY */
     AIOwn<nsEffectSteering::clActionScale> scale;     /* 0x3C ESINPUT_SCALE */
     AIOwn<nsEffectSteering::clActionDelay> delay;     /* 0x40 ESINPUT_DELAY */
-    float speed;                    /* 0x44 the speed the effect hands back */
+    float steer;                    /* 0x44 the steering the running action hands back (TickAndGet) */
     float force;                    /* 0x48 */
     clEffectSteering(clCarObject *, unsigned char);
     ~clEffectSteering();
-    inline float Speed();
+    inline float KartSteer();       /* the kart's own steering input */
 
     void ReleaseAndClear();
     unsigned char HasContent();
@@ -66,8 +66,8 @@ struct clEffectSteering {
     int InitForShake(float duration, float value, float cycle, float final_value);
     int InitForSplit(int value, float duration);
     void SetInputViscosityTarget(float value);
-    int InitForViscosity(float duration, float value8, float value10, float valueC, float value14, float value18);
-    int InitForViscosity_Uniform(float duration, float uniform_value, float value18);
+    int InitForViscosity(float duration, float value, float lo, float hi, float vel, float out);
+    int InitForViscosity_Uniform(float duration, float value, float out);
     int InitForVibrate_Untimed(float duration, float value);
     int InitForVibrate(float duration, float value, float input_duration);
     int InitForLock(float duration, float value);
