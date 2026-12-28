@@ -4837,3 +4837,6 @@ it and then tests IsCardInside / IsNoCard): `SendCmdSpace__8Sci2CardFv`
 (0x80077AFC) is `SendCmdStatus__8Sci2CardFv`, `SCI2CMD_SPACE` is
 `SCI2CMD_STATUS`, `Sci2Card_BeginSpace` is `Sci2Card_BeginStatus` and
 `Sci2Card_WaitPingStatus` is `Sci2Card_WaitStatus`.
+clRsCardT1::Finish is inline in types/clRsCardT1.h (was in clRsContinue.cpp);
+clRsCard.cpp takes its key pages from game/flowcard/name_tables.h (its own
+g_nameKeys* objects are gone from the source; symbols.txt keeps the names).

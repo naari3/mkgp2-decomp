@@ -3,7 +3,8 @@
 
 /* The name entry's tables, in the order name_entry.hpp defined them: every
  * unit that included that header has its own copy (clFlowCard.cpp and
- * clCSSceneAccoladeTA.cpp). */
+ * clCSSceneAccoladeTA.cpp). clRsCard.cpp has the key pages alone, which its
+ * static initializer uses; the linker drops the tables nothing there reads. */
 #include "game/types/KeyGroup.h"
 
 /* The default card names, per character: katakana for this build, then the

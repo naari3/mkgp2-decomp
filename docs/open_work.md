@@ -620,8 +620,8 @@ used to force an order.
   a same-unit function, hand unrolled loop, value class); it reads as the
   older compiler's unroller.
 - **clRsCard.cpp + CardPrintFlow.cpp**: joined 12-27 (docs/thread_tips.md,
-  "clRsCard.cpp and CardPrintFlow.cpp joined"). Open: clRsCardT1::Finish
-  still sits in clRsContinue.cpp.
+  "clRsCard.cpp and CardPrintFlow.cpp joined").
+  clRsCardT1::Finish joined it 12-28.
 - **The caption strings at the head of sdata2_806DBFE0.c (RsContinue00)**
   (" ", "%d00円", "作る", "する", "しない", "Please") are the short literals of
   the caption tables, as in clFlowCard.cpp, which owns its pool since 12-25

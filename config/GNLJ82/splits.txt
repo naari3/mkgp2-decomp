@@ -3782,9 +3782,9 @@ game/clRnkDisp.cpp:
 	.sdata2     start:0x806DBF58 end:0x806DBF80
 
 game/clRsCard.cpp:
-	extab       start:0x8001DD64 end:0x8001E26C
-	extabindex  start:0x8002B46C end:0x8002B52C
-	.text       start:0x80249E0C end:0x8024BE64
+	extab       start:0x8001DD64 end:0x8001E274
+	extabindex  start:0x8002B46C end:0x8002B538
+	.text       start:0x80249E0C end:0x8024BE9C
 	.ctors      start:0x802E8964 end:0x802E8968
 	.rodata     start:0x803EF950 end:0x803EFE48
 	.data       start:0x804EED20 end:0x804EEEB0
@@ -3793,9 +3793,9 @@ game/clRsCard.cpp:
 	.sdata2     start:0x806DBF80 end:0x806DBFC8
 
 game/clRsContinue.cpp:
-	extab       start:0x8001E26C end:0x8001E570
-	extabindex  start:0x8002B52C end:0x8002B610
-	.text       start:0x8024BE64 end:0x8024CFE8
+	extab       start:0x8001E274 end:0x8001E570
+	extabindex  start:0x8002B538 end:0x8002B610
+	.text       start:0x8024BE9C end:0x8024CFE8
 	.rodata     start:0x803EFE48 end:0x803EFEA0
 	.data       start:0x804EEEB0 end:0x804EEF78
 	.sdata      start:0x806D0948 end:0x806D0970

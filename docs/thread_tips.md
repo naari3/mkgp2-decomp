@@ -13875,10 +13875,8 @@ three open points of the earlier tries go away with two changes:
 The same sign elsewhere: a base class's name alone in front of the function
 strings, its derived class's name behind them.
 
-Not solved: clRsCardT1::Finish follows the static initialiser. As an inline of
-its header it gets a .text section of its own (-sym on), which comes out in
-front of the initialiser; that one joins the section of the function generated
-last (a std::vector<KeyGroup> helper here). It stays in clRsContinue.cpp.
+clRsCardT1::Finish follows the static initialiser: solved 12-28, see "A wrong
+file boundary can look like a dropped function".
 
 How to list such units: every section start in config/GNLJ82/splits.txt that
 is not 8-aligned and does not follow an autodata file. That gave
@@ -14459,13 +14457,24 @@ with -sym on the header functions get sections after the unit's own .text, and
 __sinit comes after those. DbgScene_InitAnimSlotArray.cpp was DbgMenu.cpp's and
 clMnCardFadeLength.cpp was clMnCardT02.cpp's; both match with the definitions
 at the end of the big file.
-Left: PlayerData_FromLegacyCard.cpp, and
-clRsCardT1::Finish (first of clRsContinue.cpp). With Finish inline in
-types/clRsCardT1.h (-sym on: a section of its own) only the order is wrong:
-__sinit goes into the section of the last header that got one, here
-`<vector>`'s (__vector_deleter<KeyGroup>, asked for by ~NameEntry), and
-Finish's section is made just before that one. The target needs the deleter
-generated before clRsCardT1's table asks for Finish. ItemBoxSpawn.cpp is a unit
+clRsCardT1::Finish was the first function of clRsContinue.cpp but is the inline
+of types/clRsCardT1.h, generated in clRsCard.cpp behind its __sinit. How -sym on
+places __sinit:
+- It is generated last and joins the section of the last template member
+  generated (here __vector_deleter<KeyGroup>'s, <vector>); with none it gets a
+  section of its own at the end (DbgMenu, clMnCardT02).
+- Sections stand in the order they were created. Template members come at the
+  very end, but a plain inline of the same header creates the section early:
+  ~__vector_pod, which a constructor with a std::vector member needs for its
+  exception table. clRsCard.cpp's dropped scene class has such a constructor
+  now, and Finish follows the initializer. A push_back alone, or a vector used
+  through a pointer, does not do it.
+- An inline function a unit only calls costs nothing in the image: the linker
+  drops its weak copy, and the literals and tables only it uses one by one. So
+  look for the header a call comes from, and include it. What stays visible is
+  the order: name_entry.hpp's NameEntry(int) in clRsCard.cpp puts 320 and 300 in
+  front of DrawError's 640, so only its tables (name_tables.h) are included.
+Left: PlayerData_FromLegacyCard.cpp. ItemBoxSpawn.cpp is a unit
 of its own (clItemBox.cpp's __sinit stands in front of it); its two functions
 are SpawnRow's.
 
