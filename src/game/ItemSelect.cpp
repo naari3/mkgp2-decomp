@@ -478,7 +478,9 @@ unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsign
     return 1;
 }
 
-unsigned char ItemSelect::OnDropAllCancel(KartDriver *kart) {
+/* Empties the item slot (and the queued item), puts the kart's hands down
+ * and blinks the item display for 30 frames; 0 when the slot was empty. */
+unsigned char ItemSelect::CancelItem(KartDriver *kart) {
     if (this->slot == -1) {
         return 0;
     }

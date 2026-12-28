@@ -23,7 +23,7 @@ struct ItemSelect {
     unsigned char visible;    /* 0x84: blink phase of the lights; set when a drop is cancelled */
     ItemSelect(int kart, int player);
     ~ItemSelect();
-    unsigned char OnDropAllCancel(KartDriver *kart);
+    unsigned char CancelItem(KartDriver *kart);
     unsigned char GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue);
     int StartRouletteSpin(KartDriver *kart, int unused, int forced);
     int GetSlotItemId(int idx);
