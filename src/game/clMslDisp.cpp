@@ -18,6 +18,8 @@ clMslDisp::clMslDisp() {
 
 clMslDisp::~clMslDisp() { ReleaseResource(RES_MISSILE_TARGET); }
 
+/* Draws the marker while flag is set: in this class Update does the
+ * drawing and Draw is empty (clFAllDisp is the other way round). */
 void clMslDisp::Update() {
     ResCtrl c;
     if (flag) {
@@ -32,4 +34,5 @@ void clMslDisp::Update() {
     }
 }
 
+/* Empty: Update draws. */
 void clMslDisp::Draw() {}

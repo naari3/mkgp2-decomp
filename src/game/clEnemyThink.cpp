@@ -169,7 +169,6 @@ void clEnemyThink::TimedUpdate() {
     Update();
 }
 
-/* 0x801E6ED4: per-frame update */
 extern "C" {
 // Shared AI tuning curves, followed by kart bounds and attachment offsets.
 #include "game/speed_curves.h"
@@ -193,13 +192,13 @@ static void TransformPoint(const Matrix44 &mat, float x, float y, float z, Vec &
     *dst++ = mat.m[3][2] + (z * mat.m[2][2] + (x * mat.m[0][2] + y * mat.m[1][2]));
 }
 
-/* A computer kart's frame: the posture and drive step set the speed range,
- * yaw bias and whether it may turn; warp zones are taken (on Yoshi Island
- * any, elsewhere only the one of the kart's lap segment); then movement,
- * collisions, the model matrix (posture rotation, drive scale, ground
- * orientation, posture lift, all 1.2 times larger) and the collision box.
- * Bug: the debug line's arguments are out of order (speed is printed from
- * the path number); it is never shown in this build. */
+/* 0x801E6ED4: a computer kart's frame: the posture and drive step set the
+ * speed range, yaw bias and whether it may turn; warp zones are taken (on
+ * Yoshi Island any, elsewhere only the one of the kart's lap segment); then
+ * movement, collisions, the model matrix (posture rotation, drive scale,
+ * ground orientation, posture lift, all 1.2 times larger) and the collision
+ * box. Bug: the debug line's arguments are out of order (speed is printed
+ * from the path number); it is never shown in this build. */
 void clEnemyThink::Update() {
     if (!this->path) {
         return;
@@ -311,7 +310,7 @@ void clEnemyThink::Update() {
     }
 }
 
-/* 0x801E6E4C .. 0x801E6B0C: accessors */
+/* 0x801E6E4C..0x801E6B0C: Render, PickStartDash and the accessors */
 extern "C" {
 /* Draws the kart and its effects (the driver in two passes). */
 void clEnemyThink::Render(int arg) {
@@ -540,7 +539,8 @@ unsigned char clEnemyThink::Collide(KartDriver *other) {
     return 1;
 }
 
-/* 0x801E6670, 0x801E65B8 */
+/* The item effect helpers of CancelItem (0x801E6670), GrantItem
+ * (0x801E65B8) and UpdateItemEffects. */
 /* Start an item effect for `duration` frames: confirm it on the item bus
  * and show it on the tornado visuals. */
 inline void clEnemyThink::StartEffectTimer(ItemEffectBus *bus, int &timer, int duration, int id) {
