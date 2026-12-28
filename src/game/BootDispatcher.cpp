@@ -299,7 +299,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
     TextRenderer_GetInstance();
     int effect=g_backupData.options.cabinet-1;
-    StrPcb_GetInstance()->BeginEffect(effect);
+    StrPcb_GetInstance()->BeginCabinetIdOutput(effect);
     StrPcb_GetInstance()->DrainInputBuffer();
     if (service==1) {
         *serviceMode=1;

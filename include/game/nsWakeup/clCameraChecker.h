@@ -18,7 +18,7 @@ struct clCameraChecker : clInterface {
     clCameraChecker() : countdown(3000), step(__ptmf_null), result(0) {}
     int Entry() {
         --countdown;
-        if (StrPcb_GetInstance()->IsInErrorState()==1 || countdown<0) {
+        if (StrPcb_GetInstance()->IsCabinetIdOutputDone()==1 || countdown<0) {
             step=PMF_OF_AS(CardStep, &clCameraChecker::DownloadWait);
             retries=3; timeout=300;
             NamCam_Init();

@@ -2035,6 +2035,12 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: the camera picture. Until the cabinet number is on the
+ * outputs it shows "CAMERA IP INITIALIZE WAIT"; then it starts a capture
+ * and draws each new image, ITEM switches between MIRROR (live) and PHOTO
+ * (held). TEST on V or H POSITION edits it, SERVICE then moves the picture
+ * (namCamOffsetY -12..12, namCamOffsetX -16..16); EXIT saves and goes back
+ * to the I/O test. */
 extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
 {
     NamCamCapture *img;
@@ -2046,7 +2052,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
         DestroyImage();
     }
     if (phase == TESTPHASE_INPUT) {
-        if (!StrPcb_GetInstance()->IsInErrorState()) {
+        if (!StrPcb_GetInstance()->IsCabinetIdOutputDone()) {
             return 1;
         }
         img = g_cameraTestImage;
@@ -2128,7 +2134,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW && self->text != 0) {
-        if (!StrPcb_GetInstance()->IsInErrorState()) {
+        if (!StrPcb_GetInstance()->IsCabinetIdOutputDone()) {
             if (self->blink <= 0x1E) {
                 DrawText(self->text, 0x7E, 0xD8, 7, 1.0f, "CAMERA IP INITIALIZE WAIT");
             }

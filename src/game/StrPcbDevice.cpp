@@ -44,8 +44,10 @@ extern void AmJvs_GetErrorStats(long node, StrPcbChanStatus *status); /* see AmJ
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
 #include "game/types/str_fns.h"
 #include "game/os_time.h"
-/* Effect number to command byte. */
-const int g_strPcbEffectIds[4] = { 16, 80, 48, 112 };
+/* The output bits (status 0x70) that give the cabinet number (options.cabinet
+ * 1 to 4, index 0 to 3), set by StateTick 20 seconds after
+ * BeginCabinetIdOutput. */
+const int g_strPcbCabinetIdBits[4] = { 16, 80, 48, 112 };
 /* Output scale of the three intensity settings (weak, normal, strong). */
 const float g_strPcbIntensityScales[3] = { 0.0f, 0.5f, 1.0f };
 #include "game/acLib.h"
@@ -155,9 +157,9 @@ StrPcb::StrPcb(int target) : buffer(new int) {
     gain = 0.0f;
     gainStep = 0.0f;
     ClearTransient();
-    effectState = 0;
-    effectTimer = 0.0f;
-    effectId = 0;
+    cabinetIdState = 0;
+    cabinetIdTimer = 0.0f;
+    cabinetIdBits = 0;
     errorCode[0] = 0;
     errorCode[1] = 0;
     errorCode[2] = 0;
@@ -192,9 +194,11 @@ static void DrainUart() {
     }
 }
 
-void StrPcb::BeginEffect(int effect) {
-    effectId = g_strPcbEffectIds[effect];
-    effectState = 1;
+/* Boot (BootDispatcher): after 20 seconds StateTick adds the cabinet number
+ * (0 to 3) to the JVS outputs; 20 seconds later IsCabinetIdOutputDone. */
+void StrPcb::BeginCabinetIdOutput(int cabinet) {
+    cabinetIdBits = g_strPcbCabinetIdBits[cabinet];
+    cabinetIdState = 1;
 }
 
 void StrPcb::SetIntensityMode(int mode) {
@@ -207,8 +211,11 @@ float StrPcb::GetIntensityScale() {
     return intensityScale;
 }
 
-u8 StrPcb::IsInErrorState() {
-    return effectState == 4;
+/* 1 once the cabinet number has been on the outputs for 20 seconds: the
+ * camera test waits for it ("CAMERA IP INITIALIZE WAIT"), and so does the
+ * boot camera check before NamCam_Init. */
+u8 StrPcb::IsCabinetIdOutputDone() {
+    return cabinetIdState == 4;
 }
 
 void StrPcb::SetPositionTarget(short target) {
@@ -702,20 +709,20 @@ void StrPcb::StateTick() {
     if (linkState == 4) {
         status &= 0x7F;
     }
-    if (effectState == 1) {
-        effectTimer = 20.0f;
-        effectState = 2;
-    } else if (effectState == 2) {
-        effectTimer -= 0.016666668f;
-        if (effectTimer <= 0.0f) {
-            effectState = 3;
-            effectTimer = 20.0f;
-            status |= effectId;
+    if (cabinetIdState == 1) {
+        cabinetIdTimer = 20.0f;
+        cabinetIdState = 2;
+    } else if (cabinetIdState == 2) {
+        cabinetIdTimer -= 0.016666668f;
+        if (cabinetIdTimer <= 0.0f) {
+            cabinetIdState = 3;
+            cabinetIdTimer = 20.0f;
+            status |= cabinetIdBits;
         }
-    } else if (effectState == 3) {
-        effectTimer -= 0.016666668f;
-        if (effectTimer <= 0.0f) {
-            effectState = 4;
+    } else if (cabinetIdState == 3) {
+        cabinetIdTimer -= 0.016666668f;
+        if (cabinetIdTimer <= 0.0f) {
+            cabinetIdState = 4;
         }
     }
     if (intensityMode == 0) {
