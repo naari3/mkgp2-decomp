@@ -26,9 +26,7 @@
  * its string literals through the hoisted section base like the target. */
 #include "game/speed_curves.h"
 #include "sysdolphin/baselib/jobj.h"
-extern "C" {
 /* camera key table shared through a header (same bytes in clFlowKart.cpp) */
-}
 /* The model file and the camera path joint. */
 char *g_demoKPDatName = "challenge_demo_KP.dat";
 char *g_demoKPPlayerJointName = "KP_callenge_player_set_joint";

@@ -151,7 +151,6 @@ KartTireFX::~KartTireFX() {
     }
 }
 
-extern "C" {
 int KartTireFX::ApplyAndRender() {
     if (this->loaded == 0) {
         return 0;
@@ -527,5 +526,4 @@ void KartTireFX::ShowGearStageJObjs() {
             this->model->HideJObj(this->punkTireRR, JOBJ_HIDDEN);
         }
     }
-}
 }

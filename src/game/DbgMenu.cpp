@@ -173,7 +173,6 @@ extern void GXLoadTlut(void *obj, int id); /* PaletteSet keeps its texture and T
 
 class clHidaka_test02;
 
-extern "C" {
 /* Joints of the test course. The ten names open the unit's .rodata and no
  * code reads them, so whatever held them was written when the file was
  * parsed and dropped afterwards. CourseEnvironment.cpp's zone object lists
@@ -192,7 +191,6 @@ static const char *s_testCourseJointNames[10] = {
     "test_course_start_gate_joint",
     "test_course_coconut_joint",
 };
-}
 
 #define Pad0() GetInputManager()->GetPlayer(0)
 

@@ -69,11 +69,9 @@
 #include "game/ChallengeInput.h"
 #include "game/SceneDrawInline.h"
 #include "game/RaceGameTeardown.h"
-extern "C" {
 
 struct RaceSound; extern RaceSound *g_raceSound;
 
-}
 /* --- native C++ island (deleting-destructor shape, see clCGameRB.cpp) --- */
 
 static inline void RCCameraRelease(clShadow *camera) {
@@ -119,10 +117,8 @@ static inline unsigned char RC_InsideStartQuad(Vec *p, float *n) {
     return 1;
 }
 }
-extern "C" {
 
 /* --- native C++ ctor --- */
-} 
 
 struct RCDirLine {
     Vec a;

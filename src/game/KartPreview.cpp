@@ -15,17 +15,13 @@
 #include "game/types/size_t.h"
 #include "game/types/RenderTargetHolder.h"
 /* Declarations both parts use, in the one form that fits both. */
-extern "C" {
 #include "game/OrthoCam.h"
 #include "game/clNormal3D.h"
 #include "game/PreviewLight.h"
-}
 
 #include "game/types/clNormal3D.h"
 
-extern "C" {
 #include "game/types/operator_new.h"
-}
 
 #include "game/types/operator_new.h"
 
@@ -291,7 +287,6 @@ void clCSModel::SetAlpha(float a) {
  * above.
  */
 
-extern "C" {
 
 #include "game/types/HSD_JObj.h"
 
@@ -307,7 +302,6 @@ struct HSD_JObj;
 #include "game/clGame.h"
 
 
-}
 
 
 #include "game/types/clCSKartModel.h"

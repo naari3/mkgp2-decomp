@@ -11980,6 +11980,10 @@ baselib/dobj.h and fobj.h got `#ifdef __cplusplus extern "C"`, and
 GXChannelPrivate.h a block, for car.cpp, clCGame.cpp, clGameMain.cpp and
 extlib.cpp). DrawEffectPool.cpp and ItemSelect.cpp keep their blocks: host_check
 reports a linkage clash in clGame.h without them.
+`python3 -I tools/unwrap_extern_c.py FILE...` drops the `extern "C" {`
+blocks that hold only member functions, static functions and data, types,
+comments and preprocessor lines (none of those take C linkage); lane 1 ran
+it on 11 units on 12-28 with the dol unchanged.
 
 A sprite view whose own inline constructor calls Sprite_CreateWithParams
 with constants can be a plain `Sprite` built with Sprite's four-argument

@@ -18,11 +18,6 @@
 #include "game/Backup.h"
 #include "game/types/BackupData.h"
 #include "game/clInputJAMMA.h"
-extern "C" {
-struct InputManager;
-
-/* g_jvsOperatorBits: the operator inputs; 4 = steering, 5 = accel, 6 = brake. */
-}
 
 static const char *const s_pedalNames[2] = { "RIGHT PEDAL", "LEFT  PEDAL" };
 static const char *const s_jobRunnerName = "clJobRunner";

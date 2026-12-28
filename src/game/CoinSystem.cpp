@@ -513,9 +513,7 @@ void CoinSystem_UpdateAll(void) {
  * 0x8013A534..0x8013A5BC: timed coin system update.
  */
 
-extern "C" {
 
-}
 
 extern "C" void CoinSystem_TimedUpdate(void)
 {

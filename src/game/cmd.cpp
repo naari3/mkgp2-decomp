@@ -6,7 +6,6 @@
 #include "game/Debug.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
-extern "C" {
 /* cmd.cpp (the name in its assert strings): the gesture detector of the
  * input command buffer.
  *
@@ -187,7 +186,6 @@ void InputCmd::PushSample(int code, float x, float y, float z) {
     if (this->writeIndex == this->readIndex) {
         this->readIndex = WrapInRange(this->readIndex + 1, 0, this->capacity - 1);
     }
-}
 }
 
 InputCmd::~InputCmd() {

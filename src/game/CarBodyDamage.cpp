@@ -278,7 +278,6 @@ int C7ItemOwners::BossGrab(const struct Matrix44 *pose, const void *item, int du
     return 1;
 }
 
-extern "C" {
 
 /* JumpMtx_Identity, QuakeMtx_Identity and ImpactMtx_Identity below have the
  * same body. One copy at file scope, outside the merged files' namespaces,
@@ -300,7 +299,6 @@ static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one) {
 
 /* 0x80053168: reset the keyframe buffers and arm the owner's car. */
 
-}
 void nsCarBodyDamage::clTractorBeamDamage::Init() {
 
     pos.x = 0.0f;
@@ -315,7 +313,6 @@ void nsCarBodyDamage::clTractorBeamDamage::Init() {
     item = 0;
 }
 
-extern "C" {
 
 /* 0x80053290: arm the fly action with the explosion tumble if none is running. */
 int C7ItemOwners::TryArm(Vec3c *position, Vec3c *velocity, struct Matrix44 *pose) {
@@ -325,7 +322,6 @@ int C7ItemOwners::TryArm(Vec3c *position, Vec3c *velocity, struct Matrix44 *pose
     this->active = this->jump.p;
     ExplosionTumble_Init(this->jump.p, position, velocity, pose);
     return 1;
-}
 }
 
 static inline void CopyVector(Vec *out, const Vec *v) {
@@ -479,7 +475,6 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
     QuaternionMatrix(&self->rot,&q);
 }
 
-extern "C" {
 
 static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one) {
     int i;
@@ -498,7 +493,6 @@ static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one) {
 
 /* 0x8005399C: reset the jump effect state. */
 
-}
 void nsCarBodyDamage::clFlyDamage::Init() {
 
     vel.x = 0.0f;
@@ -552,7 +546,6 @@ int C7ItemOwners::TornadoLift(const struct Matrix44 *pose) {
     return 1;
 }
 
-extern "C" {
 
 static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one) {
     int i;
@@ -571,7 +564,6 @@ static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one) {
 
 /* 0x80053C70: reset the quake effect and flag the owner's car. */
 
-}
 void nsCarBodyDamage::clTornadoDamage::Init() {
 
     base.x = 0.0f;
@@ -615,7 +607,6 @@ void nsCarBodyDamage::clSlipDamage::Init() {
     timer = 0;
 }
 
-extern "C" {
 
 /* 0x80053E8C: arm the impact action if none is running. */
 int C7ItemOwners::TryArmImpact(Vec3c *velocity, struct Matrix44 *pose, int timer) {
@@ -625,7 +616,6 @@ int C7ItemOwners::TryArmImpact(Vec3c *velocity, struct Matrix44 *pose, int timer
     this->active = this->impact.p;
     ItemEffectImpact_TryArmInit(this->impact.p, velocity, pose, timer);
     return 1;
-}
 }
 
 // Scalar length arguments preserve the matrix-row evaluation boundary.
@@ -740,7 +730,6 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     self->vel.z*=60.0f;
 }
 
-extern "C" {
 
 static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one) {
     int i;
@@ -759,7 +748,6 @@ static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one) {
 
 /* 0x8005453C: reset the impact effect state. */
 
-}
 void nsCarBodyDamage::clDamage::Init() {
 
     vel.x = 0.0f;
