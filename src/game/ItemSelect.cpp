@@ -28,7 +28,7 @@ int g_multiItemByCount[13][3] = {
     { ITEM_KAKUKAKU_TIYA, 294, 295 },
     { ITEM_HARISENBON, 296, 297 },
     { ITEM_RAKUGAKI_PEN, 298, 299 },
-    { 79, 300, 301 },
+    { ITEM_TATUMAKI_HIT, 300, 301 }, /* 0x4F: the hit form, where the other rows hold the item itself */
     { ITEM_BLACK_KOURA, 302, 303 }
 };
 
