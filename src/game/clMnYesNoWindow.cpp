@@ -223,6 +223,8 @@ unsigned char YesNo_GetPromptActive(void) {
 
 static void SetButtonPrompt(clMnSelYes *l, unsigned char v);
 
+/* Turns the "yes" side's highlight of the open yes/no window on or off.
+ * Returns 0 when no window is open. */
 int YesNo_SetPromptActive(unsigned char v) {
     if (g_yesNoTasks == 0) {
         return 0;

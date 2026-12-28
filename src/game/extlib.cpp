@@ -31,7 +31,7 @@ enum PObjSetupFlag {
 #define TEX_COORD_HILIGHT 2
 
 /* 1 (SETUP_NORMAL), read from memory: texconfig.cpp defines it. */
-extern const PObjSetupFlag g_lightingSetupFlags;
+extern const int g_lightingSetupFlags;
 
 extern void *_HSD_TObjGetCurrentByType(struct HSD_TObj *tobj, u32 mapping);
 struct TECnst;
@@ -348,7 +348,7 @@ int GXChannel::PushTransform(Mtx mtx) {
 
     flags = SETUP_NONE;
     if (jobj->flags & JOBJ_LIGHTING) {
-        flags = g_lightingSetupFlags;
+        flags = (PObjSetupFlag)g_lightingSetupFlags;
     }
     if (_HSD_TObjGetCurrentByType(0, TEX_COORD_REFLECTION)) {
         flags = (PObjSetupFlag)(flags | SETUP_NORMAL | SETUP_REFLECTION);

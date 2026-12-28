@@ -72,6 +72,7 @@ void clMnTaskManager::Draw() {
     }
 }
 
+/* Orders the tasks by id, lowest first (an exchange sort over the list). */
 void clMnTaskManager::Sort() {
     std::list<clMnTaskInterface *>::iterator a = tasks.begin();
     std::list<clMnTaskInterface *>::iterator last = tasks.end();

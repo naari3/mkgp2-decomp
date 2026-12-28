@@ -30,6 +30,8 @@ struct clInterface {
 };
 }
 PMF_TYPE(CardStep, nsWakeup::clInterface, int, ());
+/* The runtime's null member-function pointer (ptmf.c defines it as a const
+ * PTMF), seen as this class's step pointer so that a step compares with it. */
 extern "C" CardStep __ptmf_null;
 #include "game/types/PrintState.h"
 namespace nsWakeup {

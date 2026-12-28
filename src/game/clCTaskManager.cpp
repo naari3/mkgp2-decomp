@@ -36,6 +36,7 @@ void clCTaskManager::Draw() {
     }
 }
 
+/* Orders the tasks by id, lowest first (an exchange sort over the list). */
 void clCTaskManager::Sort() {
     std::list<clCTaskInterface *>::iterator a = tasks.begin();
     std::list<clCTaskInterface *>::iterator last = tasks.end();

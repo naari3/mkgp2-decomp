@@ -64,6 +64,9 @@ inline clTimeupDisp::clTimeupDisp(int layer_, int id_)
  * still expands it in ~clTimeupTime. */
 clTimeupInterface::~clTimeupInterface() {}
 
+/* The time-up word's motion: key1 moves it from -5 to 310 with a bounce back
+ * to 280, key2/key3 squash and stretch it as it lands, then all hold 90
+ * frames. */
 clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_) {
     key1.reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
     key1->Append(8, 280.0f);

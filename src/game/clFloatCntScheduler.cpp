@@ -90,6 +90,8 @@ void clIntCounter::Set(int f, int t, short d) {
     range.rate = ((t - f) << 16) / d;
 }
 
+/* from at frame 0 and before, to from duration on, linear in between (the
+ * rate is 16.16 fixed point). */
 int clIntCounter::Value() {
     short n = duration;
     short t = frame;
@@ -116,6 +118,7 @@ void clFloatCounter::Set(float f, float t, short d) {
     range.rate = (8.0f * (t - f)) / d;
 }
 
+/* As clIntCounter::Value; the rate is kept times 8. */
 float clFloatCounter::Value() const {
     int t = frame;
     int n = duration;
