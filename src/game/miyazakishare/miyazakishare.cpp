@@ -579,7 +579,7 @@ MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/state.h"
 #include "sysdolphin/baselib/cobj.h"
-static inline void GXPosition3f32__DebugDraw(float x, float y, float z) {
+static void GXPosition3f32__DebugDraw(float x, float y, float z) {
     GXFIFO.f32 = x;
     GXFIFO.f32 = y;
     GXFIFO.f32 = z;
@@ -609,7 +609,7 @@ extern "C" {
 
 /* 1 when the vertex layout read by DList_SetupVtxLayout has attribute attr (a
  * GXAttr). */
-static inline unsigned char HasAttr__DList_Indices(int attr) {
+static unsigned char HasAttr__DList_Indices(int attr) {
     int i;
     if (g_dlistVtxSize == 0) {
         return 0;
@@ -626,7 +626,7 @@ static inline unsigned char HasAttr__DList_Indices(int attr) {
 }
 /* Writes idx as vertex vtx's index of attribute attr (8 or 16 bits as the
  * layout says). 0 when the layout has no attr. */
-static inline unsigned char SetIndex__DList_Indices(int attr, unsigned char *vtx, int idx) {
+static unsigned char SetIndex__DList_Indices(int attr, unsigned char *vtx, int idx) {
     int i;
     for (i = 0; i < 22; i++) {
         if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == 0xff) {
@@ -646,7 +646,7 @@ static inline unsigned char SetIndex__DList_Indices(int attr, unsigned char *vtx
 }
 /* The size of the display list command at p, 0 for a primitive (whose
  * vertices follow its 3-byte header). An unknown command stops the game. */
-static inline unsigned int CmdSize__DList_Indices(unsigned char *p) {
+static unsigned int CmdSize__DList_Indices(unsigned char *p) {
     switch (*p) {
     case 0x00:
         return 1;
@@ -680,7 +680,7 @@ static inline unsigned int CmdSize__DList_Indices(unsigned char *p) {
 }
 /* Reads vertex vtx's index of attribute attr into out. 0 when the layout has
  * no attr. */
-static inline unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx, unsigned short *out) {
+static unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx, unsigned short *out) {
     int i;
     for (i = 0; i < 22; i++) {
         if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == 0xff) {
@@ -700,7 +700,7 @@ static inline unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx
 }
 /* The position (GX_VA_POS) of the vertex at p, from its index into the
  * position array. 0 when the layout has none. */
-static inline unsigned char ReadBoundsPosition__DList_Bounds(unsigned char *p, Vec *out) {
+static unsigned char ReadBoundsPosition__DList_Bounds(unsigned char *p, Vec *out) {
     int i;
     for (i = 0; i < 22; ++i) {
         if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 255) {
@@ -726,7 +726,7 @@ static inline unsigned char ReadBoundsPosition__DList_Bounds(unsigned char *p, V
     }
     return 0;
 }
-static inline unsigned char ReadQuadPosition__DList_WorldQuads(unsigned char *p, Vec *out,
+static unsigned char ReadQuadPosition__DList_WorldQuads(unsigned char *p, Vec *out,
                                                                VtxAttrEntry *entries) {
     int i;
     for (i = 0; i < 22; ++i) {
@@ -752,7 +752,7 @@ static inline unsigned char ReadQuadPosition__DList_WorldQuads(unsigned char *p,
     return 0;
 }
 /* Drops the oldest of the strip's last three corners. */
-static inline void ShiftWindow__DList_WorldQuads(Vec *pos) {
+static void ShiftWindow__DList_WorldQuads(Vec *pos) {
     int i;
     for (i = 0; i < 2; ++i) {
         pos[i].x = pos[i + 1].x;
@@ -763,7 +763,7 @@ static inline void ShiftWindow__DList_WorldQuads(Vec *pos) {
 #include "game/JObjInline.h"
 #include "game/JObjNav.h"
 
-static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, Vec *out) {
+static void QuadReadPosition__DList_WorldFaces(unsigned char *p, Vec *out) {
     int i;
     for (i = 0; i < 22; ++i) {
         if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 255) {
@@ -1741,7 +1741,7 @@ void *hsdAllocMemPiece(unsigned int size);
 }
 extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src);
 extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src);
-static inline void *GetSrc(int mode) {
+static void *GetSrc(int mode) {
     switch (mode) {
     case 1:
         return g_mobjBufferMode1;

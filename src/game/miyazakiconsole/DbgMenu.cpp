@@ -252,7 +252,7 @@ extern "C" void DbgMenu_DrawAll(void) {
     }
 }
 
-static inline void DrawBorderFrame(int x, int y, int lines) {
+static void DrawBorderFrame(int x, int y, int lines) {
     TextBuffer buf = { 0 };
     int col;
     int row;
