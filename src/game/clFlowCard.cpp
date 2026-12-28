@@ -133,8 +133,8 @@ typedef nsMenuUtil::clStringNode TextNode;
 struct CardBuy {
     /* Steps: wait for the panel, let the player pay or skip (CHOICE), then
      * write a new card (CREATE), rewrite the old one (REWRITE) or eject it,
-     * close. NOTICE shows a message (service mode, receipt test); ERROR an
-     * E5x code. */
+     * close. NOTICE shows a message (cards off, or no new cards in the
+     * dispenser); ERROR an E5x code. */
     enum State {
         STATE_OPEN = 0,
         STATE_CHOICE = 1,
@@ -154,7 +154,7 @@ struct CardBuy {
     Own<CoinCounter> credit;
     const char *errTex;
     int errCode;
-    unsigned char skip;
+    unsigned char noticeOnly; /* opened on a notice: no choice, no coins */
     unsigned char rewrite;
     unsigned char kicked;
     CardBuy(unsigned char rewrite);
@@ -209,7 +209,8 @@ inline bool CardBuy::RWError() {
 struct CoinWait {
     /* Steps: wait for the panel, let the player pay or skip (CHOICE; CREDIT
      * while the coins are counted), save the card, close. NOTICE shows a
-     * message (service mode, receipt test); ERROR an E5x code. */
+     * message (cards off, or no new cards in the dispenser); ERROR an E5x
+     * code. */
     enum State {
         STATE_OPEN = 0,
         STATE_CHOICE = 1,
@@ -257,8 +258,8 @@ struct InputManager;
 struct CardRead {
     /* Steps: wait for the panel to open, have the reader take in a card,
      * read it; when no card got in, cancel the wait, ask the status and try
-     * the take-in again (three tries), eject an unusable card, then close. NOTICE shows a message (service mode) first; ERROR
-     * shows an E5x code. */
+     * the take-in again (three tries), eject an unusable card, then close.
+     * NOTICE shows a message (cards off) first; ERROR shows an E5x code. */
     enum State {
         STATE_OPEN = 0,
         STATE_INSERT = 1,

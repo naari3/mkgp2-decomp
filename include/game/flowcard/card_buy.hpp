@@ -9,7 +9,7 @@
 inline CardBuy::CardBuy(unsigned char rw)
     : coins(CreditMgr_GetCoinCount(0, -1)), state(STATE_OPEN), timeLeft(20.0f), msg(new FlowPanel()),
       panel(new ChoicePanel(0, 0, 5)), credit(new CoinCounter(CREDIT_SLOT_CARD_RENEW)), errTex(""), errCode(0) {
-    skip = 0;
+    noticeOnly = 0;
     rewrite = rw;
     kicked = 0;
     msg->showBg = 1;
@@ -21,13 +21,13 @@ inline CardBuy::CardBuy(unsigned char rw)
         msg.p->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;
         timeLeft = -1.0f;
-        skip = 1;
+        noticeOnly = 1;
     } else if (Sci2Card_IsDispenserEmpty() == 1) {
         msg->autoClose = 1;
         msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
         state = STATE_NOTICE;
         timeLeft = -1.0f;
-        skip = 1;
+        noticeOnly = 1;
     } else {
         FlowGuide_Open(0x1AD6);
         FlowTimer_Set(20.0f);
@@ -215,7 +215,7 @@ inline void CardBuy::Update() {
         TickEject();
         break;
     case CardBuy::STATE_CLOSE:
-        if (this->skip != 0 || (this->credit->done != 0 && this->panel->state == 6)) {
+        if (this->noticeOnly != 0 || (this->credit->done != 0 && this->panel->state == 6)) {
             if (this->msg->state == 0) {
                 this->state = CardBuy::STATE_DONE;
             }
@@ -242,7 +242,7 @@ inline void CardBuy::Update() {
         return;
     }
     this->msg.p->Update(GetInput()->held == 1);
-    if (this->skip == 0) {
+    if (this->noticeOnly == 0) {
         if (this->state != CardBuy::STATE_CHOICE) {
             ChoicePanel_Update(this->panel.p, 0, 0);
         }
@@ -261,7 +261,7 @@ inline void CardBuy::Draw() {
     if (this->state == CardBuy::STATE_ERROR) {
         DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
     } else {
-        if (this->skip == 0) {
+        if (this->noticeOnly == 0) {
             ChoicePanel_Draw(this->panel.p);
         }
         this->msg.p->Draw();

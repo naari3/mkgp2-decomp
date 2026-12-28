@@ -52,7 +52,7 @@ struct clRsCard : clSceneInterface {
     /* Steps of the card setup: read the card, then ask whether to save
      * (clMnCardT01), take a name, renew a card with no plays left
      * (clMnCardRenew) or print it (clRsCardT1); NOTICE shows a message
-     * (service mode, receipt test) until it fades. */
+     * (cards off, or no new cards in the dispenser) until it fades. */
     enum State {
         STATE_DONE = -1,
         STATE_INITIAL = 0,
