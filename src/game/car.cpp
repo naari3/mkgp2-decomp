@@ -744,28 +744,17 @@ static inline void TickRotate(const float *m, Vec3c *out, const Vec3c *v) {
     out->y = m[1] * vx + vy * m[5] + vz * m[9];
     out->z = vx * m[2] + vy * m[6] + vz * m[10];
 }
-static inline void TickScale(Vec3c *v, float s) {
-    v->x *= s;
-    v->y *= s;
-    v->z *= s;
-}
-
-static inline void PfsVecSet(Vec3c *v, float x, float y, float z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
 /* The source is a const pointer parameter: as a plain pointer (or with the
  * members read directly) the three loads are forwarded from v_vb's stores
  * and lose PfsVecSet's parameter registers (thread_tips 12-24, const locals). */
 static inline void PfsVecCopy(Vec3c *d, const Vec3c *const s) {
-    PfsVecSet(d, s->x, s->y, s->z);
+    d->Set(s->x, s->y, s->z);
 }
 static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     float x = a->y * b->z - a->z * b->y;
     float y = a->z * b->x - a->x * b->z;
     float z = a->x * b->y - a->y * b->x;
-    PfsVecSet(o, x, y, z);
+    o->Set(x, y, z);
 }
 static inline void PfsVecNormalize(Vec3c *v) {
     float len = MathInline_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
@@ -773,7 +762,7 @@ static inline void PfsVecNormalize(Vec3c *v) {
         v->x = v->y = v->z = 0.0f;
     } else {
         float inv = 1.0f / len;
-        TickScale(v, inv);
+        v->Scale(inv);
     }
 }
 
@@ -1443,9 +1432,9 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
             Vec3c up;
             Vec3c kartUp;
             Vec3c axis;
-            PfsVecSet(&axis, 0.0f, 1.0f, 0.0f);
+            axis.Set(0.0f, 1.0f, 0.0f);
             PfsVecCopy(&up, &axis);
-            PfsVecSet(&kartUp, orientation.f[4], orientation.f[5], orientation.f[6]);
+            kartUp.Set(orientation.f[4], orientation.f[5], orientation.f[6]);
             PfsVecCross(&axis, &kartUp, &up);
             PfsVecNormalize(&axis);
             Quatc rotation;
@@ -1737,13 +1726,13 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
         this->driftTime += 0.016666668f;
         {
             KartMovement *mv2 = this->movement.p;
-            PfsVecSet(&v_vb, mv2->orientation.m[2][0], mv2->orientation.m[2][1], mv2->orientation.m[2][2]);
+            v_vb.Set(mv2->orientation.m[2][0], mv2->orientation.m[2][1], mv2->orientation.m[2][2]);
             if (mv2->response >= 0.2f) {
                 flag = 1;
             } else {
                 Vec3c v_na; /* sp+0x30 */
                 Vec3c v_nb; /* sp+0x24 */
-                PfsVecSet(&v_na, mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
+                v_na.Set(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
                 v_na.y = 0.0f;
                 PfsVecNormalize(&v_na);
                 PfsVecCopy(&v_nb, &v_vb);
@@ -1839,7 +1828,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         float spdJ = TickNormalize(&vel);
         float ratio = spdJ / 220.0f;
         TickRotate(m, &vel, &vel);
-        TickScale(&vel, ratio);
+        vel.Scale(ratio);
         this->postFxU = this->postFxU + vel.x;
         this->postFxV = this->postFxV - vel.y;
         while (this->postFxU > 1.0f) {

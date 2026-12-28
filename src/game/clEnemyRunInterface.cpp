@@ -729,13 +729,6 @@ static inline float MovementInverseLength(const Vec3c &v)
     return 1.0f / MovementLength(v);
 }
 
-static inline void ScaleTransit(Vec3c &v, float scale)
-{
-    v.x *= scale;
-    v.y *= scale;
-    v.z *= scale;
-}
-
 void clEnemyRunInterface::ApplyMovementForce() {
     if (startDashFrames > 0) {
         Vec3c delta(position.x, position.y, position.z);
@@ -745,7 +738,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         float length = MovementLength(delta);
         if (length) {
             float scale = startDashSpeed * MovementInverseLength(delta);
-            ScaleTransit(delta, scale);
+            delta.Scale(scale);
             position.x = delta.x + position.x;
             position.y = delta.y + position.y;
             position.z = delta.z + position.z;
@@ -761,7 +754,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         float length = MovementLength(delta);
         if (length) {
             float scale = startDashSpeed * MovementInverseLength(delta);
-            ScaleTransit(delta, scale);
+            delta.Scale(scale);
             position.x = delta.x + position.x;
             position.y = delta.y + position.y;
             position.z = delta.z + position.z;
@@ -775,7 +768,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         delta.x -= previous.x;
         delta.y -= previous.y;
         delta.z -= previous.z;
-        ScaleTransit(delta, s);
+        delta.Scale(s);
         position.x = delta.x + ((float*)&previous)[0];
         position.y = delta.y + previous.y;
         position.z = delta.z + previous.z;
@@ -853,7 +846,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     limit = g_enemyImpactLimit;
     if (limit < len) {
         scale = limit / len;
-        ScaleTransit(collision, scale);
+        collision.Scale(scale);
     }
 
     if (active != 0) {
@@ -861,7 +854,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     }
 
     scale = 0.92f;
-    ScaleTransit(collision, scale);
+    collision.Scale(scale);
 
     dx = position.x - previous.x;
     dy = position.y - previous.y;
@@ -885,7 +878,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     limit = g_enemyPushLimit;
     if (limit < len) {
         scale = limit / len;
-        ScaleTransit(this->push, scale);
+        this->push.Scale(scale);
     }
 
     if (active != 0) {
@@ -893,7 +886,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     }
 
     scale = 0.88f;
-    ScaleTransit(this->push, scale);
+    this->push.Scale(scale);
 }
 
 /* 0x801ED798..0x801EDFEC */
@@ -976,7 +969,7 @@ void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orie
         const Vec *src = &sKartCorners[corner];
         float y = src->y;
         Vec3c scaled(src->x, y, src->z);
-        ScaleTransit(scaled, scale);
+        scaled.Scale(scale);
         corners[corner].x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
         corners[corner].y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
         corners[corner].z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
@@ -1040,7 +1033,7 @@ void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orie
  * loads in the order written here. */
 static inline void SetScaledWallVector(Vec3c &out, const Vec *const v, float scale) {
     out.Set(v->x, v->y, v->z);
-    ScaleTransit(out, scale);
+    out.Scale(scale);
 }
 
 static inline Vec3c *WallEndpoint(Vec3c &value) {
@@ -1176,7 +1169,7 @@ static inline void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3
 {
     movement = position;
     subtract_vector(movement, previous);
-    ScaleTransit(movement, scale);
+    movement.Scale(scale);
     position.x = previous.x + movement.x;
     position.y = previous.y + movement.y;
     position.z = previous.z + movement.z;
@@ -1263,7 +1256,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     Vec3c movement;
     reaction->SpawnHitEffect(this->previous.x, this->previous.y, this->previous.z, centerX, centerY, centerZ, 1.0f);
     if (!wallHit) {
-        ScaleTransit(direction, -1.6f);
+        direction.Scale(-1.6f);
         this->collision.x += direction.x;
         this->collision.y += direction.y;
         this->collision.z += direction.z;

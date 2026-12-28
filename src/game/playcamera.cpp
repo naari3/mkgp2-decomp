@@ -10,6 +10,7 @@
 #include "game/Clamp.h"
 #include "game/types/clPlayCamera.h"
 #include "game/Matrix44Inline.h"
+#include "game/kartmove/KartMatrix.h"
 #include "game/types/Vec3c.h"
 #include "game/KartMovement.h"
 #include "game/types/clCamera.h"
@@ -193,36 +194,6 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
 clPlayCamera::~clPlayCamera() {}
 
 /* Alias-safe 4x4 product (out may be a or b), result through a scratch buffer. */
-static inline void Mtx44S_Mul(Mtx44S *out, const Mtx44S *a, const Mtx44S *b) {
-    float tmp[16];
-    float *m;
-    int k;
-    int i;
-    int j;
-
-    if (out == a || out == b) {
-        m = tmp;
-    } else {
-        m = out->v;
-    }
-    k = 0;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            float sum = a->v[k + 0] * b->v[0 * 4 + j];
-            sum += a->v[k + 1] * b->v[1 * 4 + j];
-            sum += a->v[k + 2] * b->v[2 * 4 + j];
-            sum += a->v[k + 3] * b->v[3 * 4 + j];
-            m[k + j] = sum;
-        }
-        k += 4;
-    }
-    if (out == a || out == b) {
-        for (i = 0; i < 16; i++) {
-            out->v[i] = tmp[i];
-        }
-    }
-}
-
 static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
     Mtx44S rot;
     float c;

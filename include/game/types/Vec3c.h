@@ -16,6 +16,7 @@ struct Vec3c : Vec {
     Vec3c(const Vec3c &v) : Vec(v) {}
     ~Vec3c() {}
     void Set(float px, float py, float pz) { x = px; y = py; z = pz; }
+    void Scale(float s) { x *= s; y *= s; z *= s; }
 };
 
 /* Vector operations on a Vec, inline like the rest of the class. In

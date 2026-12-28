@@ -422,12 +422,6 @@ static inline void Scale(Vec3c *a, float scale) {
     a->z *= scale;
 }
 
-static inline void SetVector(Vec3c *out, float x, float y, float z) {
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
 // Scalar length arguments preserve the matrix-row evaluation boundary.
 static inline void ArmNormalizeCopy(Vec3c *v, const Vec3c *src) {
     float squared = LengthSquared(src->x, src->y, src->z);
@@ -449,7 +443,7 @@ static inline void ArmAxisNormalize(Vec3c *v) {
 }
 
 static inline void ArmSet(Vec3c *v, float x, float y, float z) {
-    SetVector(v, x, y, z);
+    v->Set(x, y, z);
 }
 
 // The axis components are locals of this inline (declared z,x,y): they are coloured before the
@@ -767,7 +761,7 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
         Normalize(&axis);
         self->spin = axis;
     } else {
-        SetVector(&self->spin, self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
+        self->spin.Set(self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
     }
     Quatc q;
     AxisAngle(&q,self->spin.x,self->spin.y,self->spin.z);
