@@ -56,20 +56,6 @@ DemoVfx::~DemoVfx() {
     model = 0;
 }
 
-static float Rand64(int *idx) {
-    if (*idx >= 64) {
-        *idx = 0;
-    }
-    return g_randTable64[(*idx)++];
-}
-
-static float Rand48(int *idx) {
-    if (*idx >= 48) {
-        *idx = 0;
-    }
-    return g_randTable48[(*idx)++];
-}
-
 void DemoVfx::Update() {
     int i;
 
@@ -105,15 +91,15 @@ void DemoVfx::Update() {
             }
         } else if (this->spawnTimer == 0) {
             p->active = 1;
-            p->u = Rand64(&this->randA);
+            p->u = NextRand64(this->randA);
             p->v = 1.0f;
-            p->depth = -18.0f * Rand48(&this->randB) + -12.0f;
-            p->layer = 3.0f * Rand64(&this->randC);
-            p->scale = 0.02f * Rand64(&this->randC) + 0.01f;
+            p->depth = -18.0f * NextRand48(this->randB) + -12.0f;
+            p->layer = 3.0f * NextRand64(this->randC);
+            p->scale = 0.02f * NextRand64(this->randC) + 0.01f;
             p->alpha = 1.0f;
             p->phase = 0.0f;
-            p->dphase = (12.566371f * Rand48(&this->randD) - 6.2831855f) / 60.0f;
-            this->spawnTimer = 4.0f * Rand48(&this->randE);
+            p->dphase = (12.566371f * NextRand48(this->randD) - 6.2831855f) / 60.0f;
+            this->spawnTimer = 4.0f * NextRand48(this->randE);
         }
     }
 }

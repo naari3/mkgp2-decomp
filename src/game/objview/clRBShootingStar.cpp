@@ -91,14 +91,6 @@ clRBShootingStar::~clRBShootingStar() {
 extern "C" {
 extern const Vec kShootingStarPoints[12];
 }
-/* The next of the 48 table values (0 to 1), round and round. */
-inline float clRBShootingStar::Variation() {
-    if (variationIndex >= 48) {
-        variationIndex = 0;
-    }
-    return g_randTable48[variationIndex++];
-}
-
 inline void clRBShootingStar::FreeParticle(StarSparkle *&out) {
     for (int i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {
         if (particles[i].age < 0.0f) {
@@ -128,12 +120,12 @@ inline void clRBShootingStar::InitializeMatrix(clCamera *scene, int index) {
     matrices[index].age = 0.0f;
     joint = matrices[index].joint;
     HSD_JObjSetupMatrix(joint);
-    PSMTXScale(matrices[index].matrix, 1.0f + Variation(), 1.0f, 1.0f);
+    PSMTXScale(matrices[index].matrix, 1.0f + NextRand48(variationIndex), 1.0f, 1.0f);
     PSMTXConcat(matrices[index].matrix, scene->GetInvViewMatrix(), matrices[index].matrix);
     matrices[index].matrix[0][3] = joint->mtx[0][3];
     matrices[index].matrix[1][3] = joint->mtx[1][3];
     matrices[index].matrix[2][3] = joint->mtx[2][3];
-    delay = (int)(30.0f + 30.0f * Variation());
+    delay = (int)(30.0f + 30.0f * NextRand48(variationIndex));
 }
 /* Ages the shooting stars (89 frames each); from frame 20 each drops a
  * sparkle at the next of its 12 trail points every second frame. */
@@ -158,8 +150,8 @@ inline void clRBShootingStar::UpdateMatrices(int &i) {
                     q->age = 0.0f;
                     q->scale = 0.0f;
                     q->alpha = 0.0f;
-                    q->speed = 0.025f + 0.05f * Variation();
-                    q->maxAlpha = 0.5f + 0.5f * Variation();
+                    q->speed = 0.025f + 0.05f * NextRand48(variationIndex);
+                    q->maxAlpha = 0.5f + 0.5f * NextRand48(variationIndex);
                     PSMTXMultVec(p->matrix, &kShootingStarPoints[point], &q->pos);
                 }
             }
@@ -179,11 +171,7 @@ void clRBShootingStar::Update() {
     if (delay > 0) {
         delay--;
     } else {
-        if (randomIndex >= 64) {
-            randomIndex = 0;
-        }
-        float random = g_randTable64[randomIndex++];
-        index = (int)(count * random);
+        index = (int)(count * NextRand64(randomIndex));
         if (-1.0f == matrices[index].age) {
             scene = GetCourseScene3D();
             InitializeMatrix(scene, index);
