@@ -57,6 +57,8 @@ public:
     void RiseRecord();
 
     void WaitRecordIntro();
+
+    void WaitRecordExit();
 };
 
 #endif /* GAME_TYPES_CLCSRESULTCHALLENGE_H */
