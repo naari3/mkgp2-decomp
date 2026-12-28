@@ -2650,7 +2650,9 @@ void KartFx_ShieldTick(DrawEffect *e) {
      * again; i from 0 with children[i + 1] is 40 lines off.
      * 12-28: a pointer to children (at [0] or [1], indexed or stepped) is 13
      * to 18 off; a reference to the slot, `work` set in the loop header after
-     * `i = 1`, `i` counted from a variable: the early `i = 1` every time. */
+     * `i = 1`, `i` counted from a variable: the early `i = 1` every time.
+     * Later 12-28: 370 generated forms (while and do loops, a second index,
+     * every integer type for i, a local for the child): 2 at best. */
     cursor=(ShieldChildCursor *)((unsigned char *)e+0xD0);
     for(i=1;i<5;++i,cursor=(ShieldChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {

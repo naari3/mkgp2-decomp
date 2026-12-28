@@ -14737,3 +14737,16 @@ clFlowKart's mileage and weight class tables, the item pools of card2 and
 CardSaveData_Parser, and three unused zero floats in 26 units. What is left on
 the list are non-const tables, or tables two authors wrote for themselves (no
 common neighbours in .rodata).
+
+### A copy the target keeps of a walking pointer is an indexed loop (12-28)
+
+Sci2Card::Tick kept `mr r30,r3` between the buffer's address and the pointer
+that walks it. Writing `p = data; ... *p; p++` in an inline loses that copy,
+and only Tick's own locals passed by reference kept it (four hand-made
+helpers). The original loop indexes: `for (i = 0; n > 0;) { if (SendByte(p[i])
+== 0) { i++; n--; } }`. The compiler turns `p[i]` into a walking copy of `p`,
+so the base and the copy are two registers. The index leaves no other trace.
+With it the store of the ENQ byte, its address and the receive loop's counter
+all fell into place, so three differences that looked unrelated had one cause.
+To find such a form, let a generator vary every loop between `*p++`, `*p; p++`
+and `p[i]`: 11,500 random forms without the indexed one stopped at 3 lines.
