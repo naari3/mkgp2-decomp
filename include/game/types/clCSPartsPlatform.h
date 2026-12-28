@@ -3,9 +3,9 @@
 
 /*
  * clCSPartsPlatform (RTTI): the podium of the award ceremony with up to six
- * posing drivers and a camera fly-in over it (game/clCSPartsPlatform.cpp). 0x48 bytes. The accolade scene and
- * the ending's clAccoladeTask build one and place the drivers with
- * Spawn().
+ * posing drivers and a camera fly-in over it (game/clCSPartsPlatform.cpp).
+ * 0x48 bytes. The accolade scene and the ending's clAccoladeTask build one
+ * and place the drivers with Spawn().
  */
 #include "game/types/clCSPartsInerface.h"
 
