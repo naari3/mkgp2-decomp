@@ -1,4 +1,9 @@
-/* This unit emits the weak copy of clACamera's destructor. */
+/* clCGameDemoWC: the intro demo of the reverse-run challenge (clCGameWC).
+ * The kart rides the demo map's player joint for 270 frames among the
+ * cherry blossoms (clWCBlossom), playing the hand poses of
+ * g_demoWCEventActions at g_demoWCEventFrames (0: hands down, 1 and 2: the
+ * two wall-hit animations); cabinet button 0x400 skips it. This unit also
+ * emits the weak copy of clACamera's destructor. */
 #include "game/DemoKartScene.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
