@@ -556,7 +556,7 @@ void clEnemyRunInterface::GroundedMovement() {
     float steering=heading;
     if (avoidanceEnabled) {
         AIPairRecord *pair=g_aiPairRecords+kartId;
-        if (pair->avoidState!=2) steering=heading+CalcRivalAvoidance();
+        if (pair->paceState!=AI_PACE_HOLD_BACK) steering=heading+CalcRivalAvoidance();
     }
     if (cooldown<=0) steering+=CalcSteering(steering);
     steering+=yawBias;

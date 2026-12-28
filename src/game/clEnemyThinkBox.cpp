@@ -152,8 +152,8 @@ static inline void ResetPairRecords()
         g_aiPairRecords[i].nearestKart = -1;
         g_aiPairRecords[i].nearestDriver = 0;
         g_aiPairRecords[i].distanceSquared = 0.0f;
-        g_aiPairRecords[i].avoidState = 0;
-        g_aiPairRecords[i].avoidTimer = -1;
+        g_aiPairRecords[i].paceState = AI_PACE_FREE;
+        g_aiPairRecords[i].paceTimer = -1;
     }
 }
 static inline KartTuningEntry *GetSlotTuning(int i) {
@@ -186,8 +186,8 @@ static inline void InitializeSlot(int i, int flag) {
     } else if (driver >= 0 && driver <= 3) {
         g_aiPairRecords[i].driver = CarObjects_FindBySlot(driver, &g_aiPairRecords[i].kartId);
     }
-    g_aiPairRecords[i].avoidState = 0;
-    g_aiPairRecords[i].avoidTimer = -1;
+    g_aiPairRecords[i].paceState = AI_PACE_FREE;
+    g_aiPairRecords[i].paceTimer = -1;
 }
 AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
     g_pseudoRandomCounter = 0;
@@ -631,15 +631,15 @@ static inline float GPCatchup(AIPairRecord *record, int kart) {
         return 0.0f;
     }
 }
-static float FollowBonusFar(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other);
-static float FollowBonusNear(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other);
+static float CatchUpBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other);
+static float HoldBackBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other);
 }
 void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
     AIPairRecord *record = &g_aiPairRecords[kart];
     if (this->frame < g_aiStartPhaseFrames) {
         SetInitialSpeed(kart);
-        record->avoidState = 2;
-        record->avoidTimer = 1;
+        record->paceState = AI_PACE_HOLD_BACK;
+        record->paceTimer = 1;
     } else {
         clEnemyThink *ctrl = g_enemyThinks[kart];
         clEnemyParam *param = GetEnemyParam();
@@ -669,7 +669,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
                 if (driver && (candidateRank = driver->rank, targetRank = rank - distance, targetRank == candidateRank)) {
                     if (driver->slot < 0 || driver->slot > 3) break;
                     if (candidateRank == 0) {
-                        bonus = FollowBonusFar(this, record, other);
+                        bonus = CatchUpBonus(this, record, other);
                         min += bonus;
                         max += bonus;
                         break;
@@ -682,29 +682,29 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
                     other = 0;
                 ++i;
             }
-            if (record->avoidState == 0) {
+            if (record->paceState == AI_PACE_FREE) {
                 if (!other)
-                    record->avoidTimer = -1;
+                    record->paceTimer = -1;
                 else if (!HasFlags(other->driver->itemBus, ~(unsigned long long)0)) {
                     int separation = abs(record->waypoint - other->waypoint);
                     if (separation < this->followDistance) {
-                        bonus = FollowBonusNear(this, record, other);
+                        bonus = HoldBackBonus(this, record, other);
                         min += bonus;
                         max += bonus;
                     }
                     if (this->followDistance < separation) {
-                        bonus = FollowBonusFar(this, record, other);
+                        bonus = CatchUpBonus(this, record, other);
                         min += bonus;
                         max += bonus;
                     }
                 } else
-                    record->avoidTimer = -1;
+                    record->paceTimer = -1;
             }
-            if (record->avoidTimer > 0) {
-                --record->avoidTimer;
-                if (record->avoidTimer <= 0) {
-                    record->avoidState = 0;
-                    record->avoidTimer = -1;
+            if (record->paceTimer > 0) {
+                --record->paceTimer;
+                if (record->paceTimer <= 0) {
+                    record->paceState = AI_PACE_FREE;
+                    record->paceTimer = -1;
                 }
             }
         }
@@ -724,30 +724,30 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
         SetSpeed(ctrl, min, max);
     }
 }
-/* ASSUMED function boundaries: FollowBonusFar and FollowBonusNear. The float
+/* ASSUMED function boundaries: CatchUpBonus and HoldBackBonus. The float
  * pool has 2.4 and the int-to-float constant, then 4.2, in front of
  * CalcTargetSpeed's own 60 and 0.25, so the two bonuses were ordinary
  * functions defined after it (-inline deferred compiles the file from the
  * bottom up, automatic inlining expands them, the linker drops the copies).
- * The far factor has the bits of 2.4f * 1.75f, not of 4.2f; that product is
+ * The catch-up factor has the bits of 2.4f * 1.75f, not of 4.2f; that product is
  * ASSUMED too. */
-static float FollowBonusFar(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other) {
+static float CatchUpBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other) {
     int delta;
     float bonus;
-    if (record->avoidState) return 0.0f;
-    record->avoidState = 1;
-    record->avoidTimer = 240;
+    if (record->paceState != AI_PACE_FREE) return 0.0f;
+    record->paceState = AI_PACE_CATCH_UP;
+    record->paceTimer = 240;
     delta = abs(record->waypoint - other->waypoint) - self->followDistance;
     bonus = 2.4f * 1.75f * (float)delta;
     if (bonus < 0.0f) bonus = -bonus;
     return bonus;
 }
-static float FollowBonusNear(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other) {
+static float HoldBackBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other) {
     int delta;
     float bonus;
-    if (record->avoidState) return 0.0f;
-    record->avoidState = 2;
-    record->avoidTimer = 120;
+    if (record->paceState != AI_PACE_FREE) return 0.0f;
+    record->paceState = AI_PACE_HOLD_BACK;
+    record->paceTimer = 120;
     delta = abs(record->waypoint - other->waypoint) - self->followDistance;
     bonus = 2.4f * (float)delta;
     if (0.0f < bonus) bonus = -bonus;
