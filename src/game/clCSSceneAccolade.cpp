@@ -116,9 +116,7 @@ struct ObjPair {
 
 #include "game/types/RankSlot.h"
 
-struct GtVec {
-    float x, y, z;
-};
+#include "game/types/Vec.h"
 
 /* .rodata 0x80362D90..0x80363D30 */
 struct RankVec2 {
@@ -190,25 +188,25 @@ extern "C" const RankVec2 sRankNameOnlyPos[13][6] = {
     {{296.0f, 124.0f}, {184.0f, 148.0f}, {399.0f, 164.0f}, {40.0f, 213.0f}, {484.0f, 212.0f}, {566.0f, 236.0f}},
 };
 /* the three pump models' placement (ObjTrio) */
-static const GtVec sPumpTrioPos[3] = {
+static const Vec sPumpTrioPos[3] = {
     {2.28f, -2.6f, -8.0f},
     {0.71f, -3.3f, 0.0f},
     {-1.39f, -3.8f, 6.0f},
 };
-static const GtVec sPumpTrioRot[3] = {
+static const Vec sPumpTrioRot[3] = {
     {9.5f, 340.5f, 358.0f},
     {9.5f, 340.5f, 358.0f},
     {9.5f, 340.5f, 358.0f},
 };
 static const float sPumpTrioScale[3] = {0.65f, 0.83f, 1.13f};
 /* No code reads this or sUnusedPumpPairVec; the names are ours. */
-static const GtVec sUnusedPumpTrioVec = {0.0f, 1.0f, 1.0f};
-static const GtVec sPumpPairPos[2] = {
+static const Vec sUnusedPumpTrioVec = {0.0f, 1.0f, 1.0f};
+static const Vec sPumpPairPos[2] = {
     {0.0f, -3.0f, 0.0f},
     {0.0f, -3.0f, 0.0f},
 };
-static const GtVec sUnusedPumpPairVec = {0.0f, 0.0f, 0.0f};
-static const GtVec sPumpPairRot = {0.0f, 39.5f, 1.0f};
+static const Vec sUnusedPumpPairVec = {0.0f, 0.0f, 0.0f};
+static const Vec sPumpPairRot = {0.0f, 39.5f, 1.0f};
 /* The title scene, reached through dynamic_cast from the scene factory. The
  * cast also places its RTTI names before the prize text pool. */
 #include "game/types/clCSSceneGetTitle.h"
@@ -235,7 +233,7 @@ extern "C" const char *g_accoladeWinnerText[4] = {
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
 
-inline void GtSetPos(clCSModel *o, const GtVec &p, float k) {
+inline void GtSetPos(clCSModel *o, const Vec &p, float k) {
     o->SetPos(p.x * k, p.y * k, p.z * k);
 }
 
@@ -249,8 +247,8 @@ inline ObjTrio::ObjTrio() {
     layer = 1;
     for (i = 0; i < 3; i++) {
         const float &scale = sPumpTrioScale[i];
-        const GtVec &pos = sPumpTrioPos[i];
-        const GtVec &rot = sPumpTrioRot[i];
+        const Vec &pos = sPumpTrioPos[i];
+        const Vec &rot = sPumpTrioRot[i];
         objs[i] = new clCSModel(ItemRes_LookupByKey_Thunk(0x32), 1);
         objs[i]->SetScreenScale(0.0f, 1.0f);
         objs[i]->SetScreenPos(114.0f, 358.0f);
@@ -268,7 +266,7 @@ inline ObjPair::ObjPair() {
     objs[0] = new clCSModel("it_w_09_pump.dat", 1);
     objs[1] = new clCSModel("it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
-        const GtVec &p = sPumpPairPos[i];
+        const Vec &p = sPumpPairPos[i];
         objs[i]->SetScreenScale(0.0f, 1.0f);
         objs[i]->SetScreenPos(114.0f, 358.0f);
         GtSetPos(objs[i], p, 0.02f);
@@ -373,8 +371,8 @@ TripleHolder::TripleHolder(int layer, float x, float y, float s) {
     this->layer = layer;
     for (i = 0; i < 3; i++) {
         const float &scale = sPumpTrioScale[i];
-        const GtVec &pos = sPumpTrioPos[i];
-        const GtVec &rot = sPumpTrioRot[i];
+        const Vec &pos = sPumpTrioPos[i];
+        const Vec &rot = sPumpTrioRot[i];
         parts[i] = new clCSModel(ItemRes_LookupByKey_Thunk(0x32), 1);
         parts[i]->SetScreenScale(0.0f, 1.0f);
         parts[i]->SetScreenPos(x, y);
@@ -413,7 +411,7 @@ PairHolder::PairHolder(int layer, float x, float y, float s) {
     parts[0] = new clCSModel("it_w_09_pump.dat", 1);
     parts[1] = new clCSModel("it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
-        const GtVec &p = sPumpPairPos[i];
+        const Vec &p = sPumpPairPos[i];
         parts[i]->SetScreenScale(0.0f, 1.0f);
         parts[i]->SetScreenPos(x, y);
         GtSetPos(parts[i], p, s);
