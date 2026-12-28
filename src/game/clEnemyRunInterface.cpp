@@ -49,11 +49,11 @@
 #include "game/types/Matrix44.h"
 #include "game/Terrain.h"
 #include "game/FlowScene.h"
+#include "game/QuadFrame.h"
 
 extern "C" {
 double cos(double);
 double sin(double);
-void QuadFrame_FromPackedCorners(float *, float *, float *);
 void Mtx34_Orthonormalize(float (*m)[4]);
 }
 

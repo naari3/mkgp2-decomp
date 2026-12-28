@@ -86,13 +86,7 @@ static void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
  * contact corners. */
 
-extern "C" {
-/* QuadFrame.cpp takes float *, and Mtx34_Orthonormalize is a header inline
- * (types/Mtx34Orthonormalize.h) that playcamera.cpp emits; this unit calls
- * both out of line with its own Vec3c and float * views. */
-extern void QuadFrame_FromPackedCorners(Vec3c *corners, Vec3c *axes, float *h);
-extern void Mtx34_Orthonormalize(float (*m)[4]);
-}
+#include "game/QuadFrame.h"
 
 extern SuspParam g_suspParams[2];
 
@@ -763,7 +757,7 @@ void KartMovement::OrientFromCorners() {
     c[1] = this->elems[0];
     c[2] = this->elems[3];
     c[3] = this->elems[2];
-    QuadFrame_FromPackedCorners(c, axes, &h);
+    QuadFrame_FromPackedCorners(&c[0].x, &axes[0].x, &h);
     this->posXYZ.y = h;
     this->orientation.m[0][0] = axes[0].x;
     this->orientation.m[0][1] = axes[0].y;
