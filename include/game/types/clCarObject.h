@@ -145,8 +145,8 @@ public:
     void ToggleFirstPersonView();
     void SetIsPlayer(unsigned char on);
     float GetMaxSpeedWithBonus();
-    float TickTopSpeed();
-    float TickEngineVolume();
+    float GetTopSpeed();
+    float GetEngineVolume();
     void StartItemHit(ItemEffectBus *bus);
     void ApplyWaitingItem(ItemEffectBus *bus, int result);
     float CalcMaxSpeedWithBonus();

@@ -99,7 +99,7 @@ struct ItemSecondaryLane {
     inline void Clear();
     inline ItemSecondaryLane(clCarObject *o, unsigned char act);
     unsigned char IsReflectLane() const;
-    void CmuSlotTick();
+    void TickTimeout();
 };
 /* An entry of the item effect table (ItemEffectTable::Apply) to start: the
  * item id it is filed under, -1 for none, and how long it lasts. */
@@ -599,9 +599,8 @@ static void KartDriver_TakeCoins(KartDriver *driver, int count) {
     driver->coins = left;
 }
 
-/* The item effects and the state block: inline functions in files of their
- * own. They are too large to be expanded, so each is generated behind its
- * first user (docs/thread_tips.md, "car.cpp: tables in the original order"). */
+/* Scales the speed and the progress along the speed curve (kept within the
+ * table's maximum). */
 static void Car_ScaleSpeed(KartMovement *mv, float s) {
     float limit;
     float progress;
@@ -616,7 +615,10 @@ static void Car_ScaleSpeed(KartMovement *mv, float s) {
 }
 
 /* The functions of the parts, in files of their own: the unit is built with
- * -sym on, so each file has its own .text behind car.cpp's. */
+ * -sym on, so each file has its own .text behind car.cpp's. The item effects
+ * and the state block are inline functions too large to be expanded, so each
+ * is generated behind its first user (docs/thread_tips.md, "car.cpp: tables
+ * in the original order"). */
 #include "src/game/car_BoostVisualBlend.inc"
 #include "src/game/car_ItemEffectTable.inc"
 #include "src/game/car_ItemStateBlock.inc"
@@ -636,8 +638,7 @@ inline unsigned char ItemSecondaryLane::IsReflectLane() const {
     return 1;
 }
 
-/* 0.5 / 3.0 are literals on purpose: with the extern doubles the sum is coloured before
- * the two constants (f2 instead of f4), regalloc_patterns 83. */
+/* Adds an impact to the movement offset, kept within its scale. */
 inline void KartMovement::AddImpactClamped(const Vec3c &v) {
     float len;
     movementOffset.Add(v);
@@ -649,8 +650,9 @@ inline void KartMovement::AddImpactClamped(const Vec3c &v) {
 }
 
 /* The speed at the top of the current speed table: the entry whose key is
- * the table's maximum progress. */
-inline float clCarObject::TickTopSpeed() {
+ * the table's maximum progress. KartMovement::CalcKeySpeedFromTable below is
+ * the same loop with the cap; GetEngineVolume calling it builds other code. */
+inline float clCarObject::GetTopSpeed() {
     KartMovement *mv = movement.get();
     float speed = 0.0f;
     for (int i = 0; i < mv->speedCurve.speedTable[mv->speedCurve.speedClass].count; i++) {
@@ -666,7 +668,7 @@ inline float clCarObject::TickTopSpeed() {
 /* The engine sound level: engineVolume scaled by how far the kart is along
  * its speed curve (by speed over top speed while the curve is capped, 1.1x
  * after more than 1/15 s in the air), clamped to 0..engineVolume. */
-inline float clCarObject::TickEngineVolume() {
+inline float clCarObject::GetEngineVolume() {
     unsigned char gate;
     float drift;
     float vol;
@@ -683,7 +685,7 @@ inline float clCarObject::TickEngineVolume() {
                                            mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress),
                                   0.0f, drift);
         } else if (mv->speedCurve.capped == 1) {
-            best = TickTopSpeed();
+            best = GetTopSpeed();
             if (mv->speedCurve.clamp == 1) {
                 if (best >= 55.555557f) {
                     best = 55.555557f;
@@ -705,13 +707,13 @@ inline float clCarObject::TickEngineVolume() {
 }
 
 /* The source is a const pointer parameter: as a plain pointer (or with the
- * members read directly) the three loads are forwarded from v_vb's stores
- * and lose PfsVecSet's parameter registers (thread_tips 12-24, const locals). */
-static void PfsVecCopy(Vec3c *d, const Vec3c *const s) {
+ * members read directly) the three loads are forwarded from the caller's stores
+ * and lose Vec3c::Set's parameter registers (thread_tips 12-24, const locals). */
+static void Car_VecCopy(Vec3c *d, const Vec3c *const s) {
     d->Set(s->x, s->y, s->z);
 }
 
-static void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
+static void Car_VecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     float x = a->y * b->z - a->z * b->y;
     float y = a->z * b->x - a->x * b->z;
     float z = a->x * b->y - a->y * b->x;
@@ -726,7 +728,9 @@ inline void KartMovement::SetWarpVelocity(const Vec3c &v) {
  * destructor, which is why its four zero stores and its stack slot
  * survive. What each helper below pins down is in
  * docs/regalloc_patterns.md sections 118, 124 and 129. */
-inline void ItemSecondaryLane::CmuSlotTick() {
+/* Counts the lane's item down (blend, 1/60 a frame) and clears it
+ * when the time is up or the banana train has ended. */
+inline void ItemSecondaryLane::TickTimeout() {
     if (itemId >= 0) {
         unsigned char expired = 0;
         int id;
@@ -809,14 +813,8 @@ inline void clCarObject::ApplyWaitingItem(ItemEffectBus *bus, int result) {
     }
 }
 
-/* ~clCarObject: the members' std::auto_ptr owners and the two bases are destroyed
- * by the compiler after the body; `delete` of the CollisionObject probes calls
- * their destructor directly, since MWCC destructors test `this` themselves.
- * The owned classes' deleting destructors are renamed in
- * tools/extab_user_renames.json (__dt__13clWarpAutoRunFv, ...). */
-/* The constructor (exceptions on). Members are owned-pointer holders built
- * from tagged new-expressions; the compiler's extab destroys the built
- * members and bases when a later constructor throws. */
+/* The top speed of the current speed table (see GetTopSpeed), capped at
+ * 200 km/h (55.6 m/s) while the table is clamped. */
 inline float KartMovement::CalcKeySpeedFromTable() {
     int i;
     float keySpeed;
@@ -1017,7 +1015,7 @@ float clCarObject::GetCurrentSpeed() const { /* 0x8004F0F8 size:0x28 */
     return movement->CalcSpeedWithCoinBonus(0);
 }
 
-/* Stays a free function: as a member the loop gets other registers. */
+/* The top speed in km/h with the coin bonus. */
 float clCarObject::GetMaxSpeedWithBonus() { /* 0x8004F040 size:0xB8 */
     return CalcMaxSpeedWithBonus();
 }
@@ -1045,11 +1043,11 @@ int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 */
 void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x8004EDD4 size:0x204 */
     KartMovement *mv;
     ItemEffectBus *bus;
-    clPlayCamera *bb;
+    clPlayCamera *cam;
     float keySpeed;
     float ratio;
-    float sel;
-    unsigned char b;
+    float trainBonus;
+    unsigned char bananaTrain;
 
     if (this->stateBlock->damage->IsActive() == 1) {
         this->camera->StepSimple(lineCam, worldObj);
@@ -1058,17 +1056,17 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
         keySpeed = mv->CalcKeySpeedFromTable();
         ratio = Saturate<float>(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), 0.0f, 1.0f);
         bus = this->driver->itemBus;
-        sel = 0.0f;
+        trainBonus = 0.0f;
         if ((bus->mask & ITEMFX_BANANA_TRAIN) == 0) {
-            b = 0;
+            bananaTrain = 0;
         } else {
-            b = 1;
+            bananaTrain = 1;
         }
-        if (b == 1) {
-            sel = 1.5f;
+        if (bananaTrain == 1) {
+            trainBonus = 1.5f;
         }
-        bb = this->camera.get();
-        bb->SetTargetSaturation(Saturate<float>(sel + (float)this->coinCount / 15.0f, 0.0f, ratio + sel));
+        cam = this->camera.get();
+        cam->SetTargetSaturation(Saturate<float>(trainBonus + (float)this->coinCount / 15.0f, 0.0f, ratio + trainBonus));
         this->camera->Tick(lineCam, worldObj);
         g_raceCamera->SetViewport(this->movement->orientation.m[3][0], this->movement->orientation.m[3][1],
                                   this->movement->orientation.m[3][2], this->movement->orientation.m[2][0],
@@ -1076,6 +1074,9 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
     }
 }
 
+/* The constructor (exceptions on). Members are owned-pointer holders built
+ * from tagged new-expressions; the compiler's extab destroys the built
+ * members and bases when a later constructor throws. */
 clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc, int type,
                          unsigned char player, int pathId, unsigned char camArg, unsigned char flag) :
     clItemBoxResponder(&position.x), clHitReaction(), kartSlot(slot), character(chara), ccClass(cc),
@@ -1145,6 +1146,11 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
 
 /* The player's kart gives the steering wheel back its idle force, damper and
  * no vibration (unless keepWheelState); the last kart deletes clCollPlayer. */
+/* ~clCarObject: the members' std::auto_ptr owners and the two bases are destroyed
+ * by the compiler after the body; `delete` of the CollisionObject probes calls
+ * their destructor directly, since MWCC destructors test `this` themselves.
+ * The owned classes' deleting destructors are renamed in
+ * tools/extab_user_renames.json (__dt__13clWarpAutoRunFv, ...). */
 clCarObject::~clCarObject() {
     g_playerCarObject = 0;
     if (isPlayer == 1 && keepWheelState == 0) {
@@ -1280,9 +1286,9 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
             Vec3c kartUp;
             Vec3c axis;
             axis.Set(0.0f, 1.0f, 0.0f);
-            PfsVecCopy(&up, &axis);
+            Car_VecCopy(&up, &axis);
             kartUp.Set(orientation.v[4], orientation.v[5], orientation.v[6]);
-            PfsVecCross(&axis, &kartUp, &up);
+            Car_VecCross(&axis, &kartUp, &up);
             axis.Normalize();
             Quatc rotation;
             rotation.SetAxisAngle(axis, 0.08726646f);
@@ -1299,7 +1305,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         break;
     }
     this->effectTable->TickLanes();
-    this->secondary->CmuSlotTick();
+    this->secondary->TickTimeout();
     this->UpdateCoinBonus();
     this->input->PushSample(0, this->steerInput, this->accelInput, this->brakeInput);
     this->input->TickAndDetectAndClear();
@@ -1556,10 +1562,10 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 velDir.Set(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
                 velDir.y = 0.0f;
                 velDir.Normalize();
-                PfsVecCopy(&forwardDir, &forward);
+                Car_VecCopy(&forwardDir, &forward);
                 forwardDir.y = 0.0f;
                 forwardDir.Normalize();
-                PfsVecCross(&velDir, &forwardDir, &velDir);
+                Car_VecCross(&velDir, &forwardDir, &velDir);
                 if (fabsf(velDir.z + (velDir.x + velDir.y)) < 0.17453292f) {
                     flag = 1;
                 }
@@ -1710,7 +1716,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
             }
         }
     }
-    float volume = TickEngineVolume();
+    float volume = GetEngineVolume();
     this->audio->SetEngineVolume(volume);
     st = this->visual->wheelScaleChange;
     mode = -1;
