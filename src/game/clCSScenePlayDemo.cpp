@@ -27,14 +27,14 @@ static const DemoEntry demoEntries[4] = {
 };
 #include "game/types/shared_data.h"
 
-static inline void FillDemoItemList() {
+static void FillDemoItemList() {
     int mode, cup, round;
     round = g_roundIndex;
     cup = g_cupId;
     mode = g_gameMode;
     GetEnemyParam()->FillItemListIds(mode, cup, round);
 }
-static inline int *GetDemoItemList() {
+static int *GetDemoItemList() {
     int mode, cup, round;
     round = g_roundIndex;
     cup = g_cupId;
