@@ -165,6 +165,9 @@ float g_dnBressSmokeSpread[2][3] = {
 };
 }
 
+/* The fire-breathing dinosaur of the long Dino course (none on the short
+ * one); the reverse course has its own model and breath (SpawnFire1, the
+ * forward course SpawnFire2). Both branches look up the same breath joint. */
 clDNBress::clDNBress(HSD_JObj *) {
     type = 0;
     unusedC = 0;
@@ -322,6 +325,8 @@ void clDNBress::Breathe() {
     }
 }
 
+/* Forward course: a breath puff thrown out and down from the mouth, spread
+ * sideways by a random angle; every 4 frames. */
 void clDNBress::SpawnFire2() {
     BressParticle *p = freeSlot;
     if (p == 0) {
@@ -350,6 +355,7 @@ void clDNBress::SpawnFire2() {
     freeSlot = 0;
 }
 
+/* Arcs down, slows, and turns from the breath colour to red as it fades. */
 void clDNBress::UpdFire2(BressParticle *p) {
     if (p == 0) {
         return;
@@ -381,6 +387,7 @@ void clDNBress::UpdFire2(BressParticle *p) {
     p->alpha -= 0.02f;
 }
 
+/* Reverse course: a bigger puff, drifting sideways at random and pushed up. */
 void clDNBress::SpawnFire1() {
     BressParticle *p = freeSlot;
     if (p == 0) {
@@ -411,6 +418,7 @@ void clDNBress::SpawnFire1() {
     freeSlot = 0;
 }
 
+/* Rises faster and faster, slows sideways, reddens and fades. */
 void clDNBress::UpdFire1(BressParticle *p) {
     if (p == 0) {
         return;
