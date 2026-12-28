@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_RACESOUND_H
 #define GAME_TYPES_RACESOUND_H
 
-/* The race BGM / ambience controller g_raceSound (0x1B4 bytes,
+/* The race BGM and kart-sound controller g_raceSound (0x1B4 bytes,
  * game/mapeffect/WeatherSystem.cpp). The constructor fills it, Update runs it
  * once a frame, Command takes the scene's commands. */
 typedef struct RaceSound {
@@ -20,7 +20,7 @@ typedef struct RaceSound {
     /* 0x028 */ float duck;             /* BGM volume factor */
     /* 0x02C */ unsigned char muted;    /* SoundMgr_* SE starters do nothing */
     /* 0x030 */ int player;
-    /* 0x034 */ float matrix[8][3][4];
+    /* 0x034 */ float matrix[8][3][4]; /* each kart's root matrix of the last frame */
     RaceSound(unsigned char kind);
     ~RaceSound();
     void Update();

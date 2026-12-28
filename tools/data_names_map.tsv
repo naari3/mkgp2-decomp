@@ -8317,3 +8317,4 @@ g_cardFaceRetryTitleEn	g_cardFaceUsedMarkEn
 g_pathFollowerGlobalAlloc	g_pathData
 g_pathFollowerAuxAlloc	g_pathDataAux
 g_kartInfoPanelEntries	g_itemInfoPanelEntries
+g_weatherFirstUpdatePending	g_raceSoundFirstUpdate
