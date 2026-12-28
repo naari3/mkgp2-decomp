@@ -118,14 +118,11 @@ clFlowGpPlease::~clFlowGpPlease() {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
 }
 
-static inline void TickNodes(GpNodeList::iterator it, GpNodeList::iterator end) {
-    for (; it != end; ++it) {
-        (*it)->Tick();
-    }
-}
 int clFlowGpPlease::Update() {
     GpNodeList::iterator it = list.begin();
-    TickNodes(it, list.end());
+    for (; it != list.end(); ++it) {
+        (*it)->Tick();
+    }
     return Poll();
 }
 
