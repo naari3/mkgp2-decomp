@@ -1682,18 +1682,22 @@ static inline void ResetStreams(ClStreamSlot *streams) {
         streams[i].id = -1;
     }
 }
+/* Once: starts ARAM, the audio interface and MusyX, loads the four
+ * sounddata files, pushes the sound groups of sSoundGroups, sets up the
+ * reverb and chorus, clears the voice slots and starts the streams. If a
+ * file fails to load, frees what was loaded and stays uninitialized. */
 void ClSound_InitSoundSystem(void) {
     void *samples;
     int i;
-    unsigned int aramSize;
+    unsigned int aramBase;
     if (!ClSound_Initialized) {
         DebugPrintf("******** Initialize SoundSystem ********\n");
         ResetEvents(g_soundQueue);
         samples = 0;
         {
             SND_HOOKS hooks = s_soundHooks;
-            aramSize = ARInit(g_aramBlockLengths, 2);
-            DebugPrintf("Base ARAMAddress : 0x%X\n", aramSize);
+            aramBase = ARInit(g_aramBlockLengths, 2);
+            DebugPrintf("Base ARAMAddress : 0x%X\n", aramBase);
             ARQInit();
             AIInit(0);
             sndSetHooks(&hooks);
