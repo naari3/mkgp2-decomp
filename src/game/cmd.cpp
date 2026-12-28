@@ -1,19 +1,20 @@
-/* cmd.cpp of the original: input command detection (jump / drift inputs),
- * 0x8005AA04..0x8005B118. The detection part is free functions. */
-#include "game/cmd.h"
-#include "game/InputCmd.h"
-#include "game/WrapInRange.h"
-#include "game/Debug.h"
-#include "game/types/size_t.h"
-#include "game/types/operator_new.h"
-/* cmd.cpp (the name in its assert strings): the gesture detector of the
- * input command buffer.
+/* cmd.cpp (the name is in its debug messages), 0x8005AA04..0x8005B118: the
+ * input command buffer, a ring of the kart's pedal and steering samples, and
+ * the detector of the jump input set in the operator menu (both pedals
+ * pressed together, the brake added while the accelerator is held, or the
+ * accelerator pressed twice, each within about 15 samples).
  *
  * The helpers are ordinary static functions that -inline auto expands at
  * their only callers. MWCC still generates each of them, which is what puts
  * their float literals in the pool in this order (ClearSamples, DoubleAccel,
  * AccelAddBrake, AccelAndBrake) ahead of the code that uses them; mwld then
  * drops the unreferenced copies. */
+#include "game/cmd.h"
+#include "game/InputCmd.h"
+#include "game/WrapInRange.h"
+#include "game/Debug.h"
+#include "game/types/size_t.h"
+#include "game/types/operator_new.h"
 
 /* The jump input every new command reader starts with (set from the
  * operator menu). */
@@ -59,11 +60,11 @@ InputCmd::~InputCmd() {
     delete[] samples;
 }
 
-void InputCmd::PushSample(int code, float x, float y, float z) {
+void InputCmd::PushSample(int code, float steer, float accel, float brake) {
     InputCmdSample *sample = &this->samples[this->writeIndex];
-    sample->x = x;
-    sample->y = y;
-    sample->z = z;
+    sample->steer = steer;
+    sample->accel = accel;
+    sample->brake = brake;
     sample->code = code;
     sample->live = 1;
     this->writeIndex = WrapInRange(this->writeIndex + 1, 0, this->capacity - 1);
@@ -111,21 +112,21 @@ static int ScanAccelAndBrake(InputCmd *self) {
     int index = WrapInRange(self->writeIndex - 1, 0, self->capacity - 1);
     while (index != self->readIndex) {
         InputCmdSample *sample = &self->samples[index];
-        float y, z;
+        float accel, brake;
         if (!sample->live) {
             return 0;
         }
-        y = sample->y;
-        z = sample->z;
+        accel = sample->accel;
+        brake = sample->brake;
         switch (phase) {
         case 0:
-            if (y > 0.7f && z > 0.8f) {
+            if (accel > 0.7f && brake > 0.8f) {
                 budget = 15;
                 ++phase;
             }
             break;
         case 1:
-            if (y < 0.5f && z < 0.7f) {
+            if (accel < 0.5f && brake < 0.7f) {
                 return 1;
             }
             break;
@@ -146,21 +147,21 @@ static int ScanAccelAddBrake(InputCmd *self) {
     int index = WrapInRange(self->writeIndex - 1, 0, self->capacity - 1);
     while (index != self->readIndex) {
         InputCmdSample *sample = &self->samples[index];
-        float y, z;
+        float accel, brake;
         if (!sample->live) {
             return 0;
         }
-        y = sample->y;
-        z = sample->z;
+        accel = sample->accel;
+        brake = sample->brake;
         switch (phase) {
         case 0:
-            if (y > 0.7f && z > 0.8f) {
+            if (accel > 0.7f && brake > 0.8f) {
                 budget = 15;
                 ++phase;
             }
             break;
         case 1:
-            if (y > 0.7f && z < 0.7f) {
+            if (accel > 0.7f && brake < 0.7f) {
                 return 1;
             }
             break;
@@ -183,24 +184,24 @@ static int ScanDoubleAccel(InputCmd *self) {
     while (index != self->readIndex) {
         switch (phase) {
         case 3:
-            if (self->samples[index].y < 0.3f) {
+            if (self->samples[index].accel < 0.3f) {
                 return 1;
             }
             break;
         case 2:
-            if (self->samples[index].y > 0.8f) {
+            if (self->samples[index].accel > 0.8f) {
                 budget = 15;
                 ++phase;
             }
             break;
         case 1:
-            if (self->samples[index].y < 0.3f) {
+            if (self->samples[index].accel < 0.3f) {
                 budget = 15;
                 ++phase;
             }
             break;
         case 0:
-            if (self->samples[index].y > 0.8f) {
+            if (self->samples[index].accel > 0.8f) {
                 budget = 15;
                 ++phase;
             }
@@ -220,9 +221,9 @@ void InputCmd::ClearSamples() {
     int i;
     for (i = this->capacity; i-- > 0;) {
         InputCmdSample *sample = &this->samples[i];
-        sample->x = 0.0f;
-        sample->y = 0.0f;
-        sample->z = 0.0f;
+        sample->steer = 0.0f;
+        sample->accel = 0.0f;
+        sample->brake = 0.0f;
         sample->code = 0;
         sample->live = 0;
     }
