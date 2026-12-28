@@ -58,7 +58,7 @@ extern "C" {
 }
 #include "game/JObjNav.h"
 
-#include "game/JObjMtxDirty.h"
+#include "game/JObjInline.h"
 #include "game/JObjInline.h"
 
 /* Sets up the walls the round uses (by number: 1, 2, 4 on the short round,

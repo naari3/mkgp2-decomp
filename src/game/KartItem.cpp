@@ -800,62 +800,7 @@ int KartDriver::ItemStateMachine_Timed(int input, float steering, float spin) {
 
 /* KartDriver::UpdateEquipped @ 0x8003DF8C: pose the equipped item on the
  * kart (with its draw-in spin) and fire it when the equip timer hits 30. */
-static inline unsigned char HSD_JObjMtxIsDirty(HSD_JObj *jobj)
-{
-    unsigned char result;
-
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    result = 0;
-    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
-        result = 1;
-    }
-    return result;
-}
-
-static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
-{
-    if (jobj == 0) {
-        return;
-    }
-    if (HSD_JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetupMatrixSub(jobj);
-    }
-}
-
-static inline float (*HSD_JObjGetMtxPtr(HSD_JObj *jobj))[4]
-{
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    HSD_JObjSetupMatrix(jobj);
-    return jobj->mtx;
-}
-
-static inline int HSD_JObjMtxIsDirty_i(HSD_JObj *jobj) {
-    unsigned char result;
-    if (!jobj) {
-        __assert("jobj.h", 0x25d, "jobj");
-    }
-    result = 0;
-    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
-        result = 1;
-    }
-    return result;
-}
-
-static inline void HSD_JObjSetTranslateY(HSD_JObj *jobj, float y) {
-    if (!jobj) {
-        __assert("jobj.h", 0x3c6, "jobj");
-    }
-    jobj->translate.y = y;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        if (jobj != 0 && !HSD_JObjMtxIsDirty_i(jobj)) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
-    }
-}
+#include "game/JObjInline.h"
 
 /* ScopedTimer: the class of the KartDriver::RenderTimed section (one weak destructor per unit) */
 int KartDriver::ItemStateMachine(int input, float steering, float spin) {
@@ -1334,21 +1279,6 @@ int KartDriver::SetRightTireStage(int value) {
     return 1;
 }
 
-static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z) {
-    if (!jobj) {
-        __assert("jobj.h", 0x2cc, "jobj");
-    }
-    if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2cd, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.z = z;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
-    }
-}
-
 int KartDriver::SetFrontTireSpinAndPropeller(float pitch) {
     HSD_JObj *jobj;
     if (this->model == 0 || this->driver == 0) {
@@ -1405,17 +1335,11 @@ int KartDriver::AddRearTireSpin(float value) {
 }
 
 static inline void HSD_JObjSetScaleUniform(HSD_JObj *jobj, float s) {
-    if (!jobj) {
-        __assert("jobj.h", 0x316, "jobj");
-    }
-    jobj->scale.x = s;
-    jobj->scale.y = s;
-    jobj->scale.z = s;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
-    }
+    Vec scale;
+    scale.x = s;
+    scale.y = s;
+    scale.z = s;
+    HSD_JObjSetScale(jobj, &scale);
 }
 
 int KartDriver::SetUniformScale_4Wheels(float s) {
@@ -1435,21 +1359,6 @@ int KartDriver::SetUniformScale_4Wheels(float s) {
         HSD_JObjSetScaleUniform(wheel[3], s);
     }
     return 1;
-}
-
-static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
-    if (!jobj) {
-        __assert("jobj.h", 0x2b8, "jobj");
-    }
-    if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.y = y;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
-    }
 }
 
 /* Turns wheels 0 and 1 (the steered pair) and the Waluigi suspension to the

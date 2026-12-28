@@ -29,12 +29,10 @@ static inline JointTransform *Transform(HSD_JObj *j) {
 #include "game/JObjInline.h"
 
 static inline void DirtyMatrix(HSD_JObj *j) {
-    if (j && !HSD_JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
+    HSD_JObjSetMtxDirty(j);
 }
 static inline float (*Matrix(HSD_JObj *j))[4] {
-    if (!j) __assert("jobj.h", 0x47C, "jobj");
-    if (j && HSD_JObjMtxIsDirty(j)) HSD_JObjSetupMatrixSub(j);
-    return Transform(j)->matrix;
+    return HSD_JObjGetMtxPtr(j);
 }
 static inline void SetMatrix(HSD_JObj *j, float (*m)[4]) {
     if (!j) __assert("jobj.h", 0x495, "jobj");

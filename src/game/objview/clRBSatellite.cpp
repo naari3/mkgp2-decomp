@@ -20,7 +20,7 @@ void __assert(char *, int, char *);
 #include "sysdolphin/baselib/jobj.h"
 }
 
-#include "game/JObjMtxDirty.h"
+#include "game/JObjInline.h"
 
 #include "game/types/clRBSatellite.h"
 #include "game/JObjInline.h"

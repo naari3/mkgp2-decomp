@@ -72,9 +72,7 @@ static inline unsigned char DListGetPosition(unsigned char *p, Vec *out) {
 #include "game/JObjInline.h"
 
 static inline MtxPtr DListGetMatrix(HSD_JObj *jobj) {
-    if (!jobj) __assert("jobj.h", 0x47c, "jobj");
-    if (jobj && HSD_JObjMtxIsDirty(jobj)) HSD_JObjSetupMatrixSub(jobj);
-    return jobj->mtx;
+    return HSD_JObjGetMtxPtr(jobj);
 }
 
 #endif

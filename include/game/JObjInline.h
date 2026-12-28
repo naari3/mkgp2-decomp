@@ -79,7 +79,7 @@ static inline void HSD_JObjGetRotation(HSD_JObj *jobj, Quat *rotate)
     *rotate = jobj->rotate;
 }
 
-static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec *scale)
+static inline void HSD_JObjSetScale(HSD_JObj *jobj, const Vec *scale)
 {
     HSD_JOBJ_ASSERT(0x316, jobj);
     HSD_JOBJ_ASSERT(0x317, scale);
@@ -96,7 +96,7 @@ static inline void HSD_JObjGetScale(HSD_JObj *jobj, Vec *scale)
     *scale = jobj->scale;
 }
 
-static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, Vec *translate)
+static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, const Vec *translate)
 {
     HSD_JOBJ_ASSERT(0x3a9, jobj);
     HSD_JOBJ_ASSERT(0x3aa, translate);
