@@ -459,8 +459,9 @@ enum FlowSprite {
     RES_CARDINFO_ARI_ON = 0x15F8,      /* "あり" in red: the one chosen */
     RES_CARDINFO_NASHI_ON = 0x15F9,
     RES_CARDINFO_CLEAR = 0x15EB,       /* "CLEAR" */
-    RES_CARDINFO_STAR_1 = 0x15D7,      /* a star with a "1" */
-    RES_CARDINFO_CHALLENGE = 0x15DB,   /* "チャレンジ" */
+    RES_CARDINFO_ROUND_STAR_1 = 0x15D7, /* a star with "1"; rounds 2 .. 4 follow */
+    RES_CARDINFO_CUP_CHALLENGE = 0x15DB, /* the first cup's grey "チャレンジ" emblem; cup n's is
+                                          * at + 2 * n, its gold (lit) one right after */
     RES_CARDINFO_DIGIT_0 = 0x15A6,     /* the large digits 0, 1, 2 .. */
     RES_CARDINFO_LOSSES = 0x15B0,      /* "敗" */
     RES_SYSFONT_DIGIT_0 = 0x1ECF,      /* the system font's "0"; digit n is RES_SYSFONT_DIGIT_0 + 2 * n.

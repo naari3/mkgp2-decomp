@@ -78,8 +78,10 @@ static const int kCharaParams[5] = {RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_BA
 static const Vec2 kGPGrpPos[9] = {{320.0f, 250.0f}, {176.0f, 160.0f}, {465.0f, 160.0f}, {176.0f, 228.0f}, {465.0f, 228.0f}, {176.0f, 296.0f}, {465.0f, 296.0f}, {176.0f, 364.0f}, {465.0f, 364.0f}};
 static const Vec2 kGPTextPos[4] = {{398.0f, 100.0f}, {32.0f, 99.0f}, {230.0f, 99.0f}, {455.0f, 104.0f}};
 static const Vec2 kGPHandlePos[2] = {{320.0f, 250.0f}, {40.0f, 102.0f}};
-static const int kGPRankParams[4][2] = {{0x15D7, 0x2467}, {0x15D8, 0x2469}, {0x15D9, 0x246B}, {0x15DA, 0x246D}};
-static const int kGPCupAnim[8] = {0x15DB, 0x15DD, 0x15DF, 0x15E1, 0x15E3, 0x15E5, 0x15E7, 0x15E9};
+static const int kGPRankParams[4][2] = {{RES_CARDINFO_ROUND_STAR_1, 0x2467}, {RES_CARDINFO_ROUND_STAR_1 + 1, 0x2469},
+                                           {RES_CARDINFO_ROUND_STAR_1 + 2, 0x246B}, {RES_CARDINFO_ROUND_STAR_1 + 3, 0x246D}};
+static const int kGPCupAnim[8] = {RES_CARDINFO_CUP_CHALLENGE, RES_CARDINFO_CUP_CHALLENGE + 2, RES_CARDINFO_CUP_CHALLENGE + 4, RES_CARDINFO_CUP_CHALLENGE + 6,
+                                RES_CARDINFO_CUP_CHALLENGE + 8, RES_CARDINFO_CUP_CHALLENGE + 10, RES_CARDINFO_CUP_CHALLENGE + 12, RES_CARDINFO_CUP_CHALLENGE + 14};
 static const int kGPCupIds[8] = {CUP_YI, CUP_MR, CUP_DN, CUP_DK, CUP_WC, CUP_PC, CUP_KP, CUP_RB};
 static const Vec2 kBattleGrpPos[3] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {-640.0f, -240.0f}};
 static const Vec2 kBattleTextPos[7] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {54.0f, 380.0f}, {213.0f, 380.0f}, {366.0f, 380.0f}, {512.0f, 380.0f}, {455.0f, 104.0f}};
@@ -1113,8 +1115,8 @@ clFlowCCGP::~clFlowCCGP() {
         }
     }
     ReleaseResource(RES_CARDINFO_ROUND_STARS_ON);
-    ReleaseResource(RES_CARDINFO_STAR_1);
-    ReleaseResource(RES_CARDINFO_CHALLENGE);
+    ReleaseResource(RES_CARDINFO_ROUND_STAR_1);
+    ReleaseResource(RES_CARDINFO_CUP_CHALLENGE);
     for (int i = 0; i < 9; i++) {
         if (grp[i] != 0) {
             delete grp[i];
