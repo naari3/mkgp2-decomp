@@ -672,6 +672,12 @@ void KartItem_RenderCb_Mode7_Pre() {
     HSD_MObjSetTevStageCallback(0);
 }
 
+/* Before the kart is drawn: unless it is invisible (secondary state 10),
+ * sets up the colour callbacks of its state: the damage blink while the
+ * item cooldown runs (on 4 of every 6 frames), else the callbacks of visual
+ * state 1..6 (1 blinking on 5 of every 8 frames), or the shadow-area state 7
+ * while in a shadow area. Then the heavy (9) or invisible (10) mushroom's
+ * material override. */
 void KartVisual::DispatchEffectRenderByState() {
     if (this->secondaryVisualState != 10) {
         if (this->itemCooldown > 0) {

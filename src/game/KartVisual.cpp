@@ -219,6 +219,11 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     }
 }
 
+/* SetPrimaryItemVisual for the item that hit the kart: most hits give
+ * visual state 6, the electric stick's (and its kin's) the blinking state 1,
+ * the high beam's 5; the shrinking potion and Boss Galaga shrink the kart,
+ * the tornado fades its model for 60 frames. A hit without a visual state
+ * gives 30 frames of the damage blink instead. */
 void KartVisual::SetSecondaryItemVisual(int item, int restart) {
     int prev = this->secondaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
