@@ -3,8 +3,8 @@
 
 #include "game/types/Vec.h"
 
-/* Merged from 3 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* How a handheld item sits (g_handheldItemPoses, ItemObject_Tick.cpp): on
+ * the kart or in the hand, its scale, offset and rotation. */
 typedef struct HandheldPose HandheldPose;
 struct HandheldPose {
     /* 0x000 */ signed char onKart;

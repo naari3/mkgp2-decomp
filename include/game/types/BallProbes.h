@@ -3,8 +3,8 @@
 
 #include "game/types/Vec.h"
 
-/* Merged from 1 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* The watermelon ball's four probe points (SuikaBallObj.cpp): the
+ * centre moved out by the radius along +x, -x, +z and -z. */
 typedef struct BallProbes BallProbes;
 struct BallProbes {
     /* 0x000 */ Vec v[4];
