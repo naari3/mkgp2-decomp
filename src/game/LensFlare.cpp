@@ -187,7 +187,7 @@ void clLensFlare::Update() {
         return;
     }
     view = scene->GetViewMatrix_Cached();
-    proj = scene->GetProjMatrix_Cached();
+    proj = scene->GetInvViewMatrix();
     pp = scene->GetFrustum();
     PSMTXMultVec(view, &pos, &v);
     if (v.z > 0.0f) {

@@ -187,7 +187,7 @@ static inline void ScreenToWorld(Vec *out, Vec screen) {
     v.x = 0.0021f * (screen.x - 320.0f);
     v.y = (-0.0021f) * (screen.y - 240.0f);
     v.z = screen.z - 1.0f;
-    PSMTXMultVec(g_courseScene3D->GetProjMatrix_Cached(), &v, &v);
+    PSMTXMultVec(g_courseScene3D->GetInvViewMatrix(), &v, &v);
     Vec3_Copy(out, &v);
 }
 static inline void Carrot_Billboard(float m[4][4]) {

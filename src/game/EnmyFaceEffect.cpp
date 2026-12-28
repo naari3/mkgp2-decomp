@@ -1232,7 +1232,7 @@ void clEFacePoly::DrawPoly() {
     GXLoadPosMtxImm(view, GX_PNMTX0);
     PSMTXScale(scale, this->scale * g_faceIconScaleX, this->scale * g_faceIconScaleY, this->scale);
     PSMTXTrans(translation, pos.x, pos.y, pos.z);
-    PSMTXCopy(GetCourseScene3D()->GetProjMatrix_Cached(), projection);
+    PSMTXCopy(GetCourseScene3D()->GetInvViewMatrix(), projection);
     projection[2][3] = 0.0f;
     projection[1][3] = 0.0f;
     projection[0][3] = 0.0f;

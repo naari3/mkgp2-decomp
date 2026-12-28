@@ -268,7 +268,7 @@ int clScreenEffect::SetQuadColor(int mode, float r, float g, float b, float alph
 
 extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *self, float fade, float angle)
 {
-    MtxPtr matrix = GetCourseScene3D()->GetProjMatrix_Cached();
+    MtxPtr matrix = GetCourseScene3D()->GetInvViewMatrix();
     Vec position;
     position.x = 0.0f;
     position.y = 0.0f;

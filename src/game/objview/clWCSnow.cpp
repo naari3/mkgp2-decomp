@@ -230,7 +230,7 @@ void clWCSnow::Draw() {
     float height;
     scene = GetCourseScene3D();
     if (scene != 0) {
-        view = scene->GetProjMatrix_Cached();
+        view = scene->GetInvViewMatrix();
         float angle;
         float aspect;
         Vec pos;

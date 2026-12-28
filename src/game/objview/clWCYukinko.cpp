@@ -270,7 +270,7 @@ void clWCYukinko::Draw() {
     Vec pos;
     Vec projected;
     if (count != 0) {
-        view = GetCourseScene3D()->GetProjMatrix_Cached();
+        view = GetCourseScene3D()->GetInvViewMatrix();
         for (i = 0; i < count; i++) {
             items = this->items;
             items[i].model->GetJObjPositionVec(&pos);

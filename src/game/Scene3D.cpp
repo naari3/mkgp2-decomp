@@ -34,10 +34,7 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self) {
 }
 
 /* The camera scene loaded from an archive. */
-
-
 clCamera::clCamera(const char *name) {
-
     archive = 0;
     pointCount = 0;
     recording = 0;
@@ -97,7 +94,7 @@ float (*clCamera::GetViewMatrix_Cached())[4] {
     return HSD_CObjGetViewingMtxPtr(this->cobj);
 }
 
-float (*clCamera::GetProjMatrix_Cached())[4] {
+float (*clCamera::GetInvViewMatrix())[4] {
     if (this->archive == 0) {
         return 0;
     }
