@@ -2267,3 +2267,10 @@ status: note
 
 Automatic inlining was on for the whole game (docs/thread_tips.md), so the same few statements in several functions of a file are usually one small function. docs/matching_rules.md §0 (2026-12-28 09:05Z) has the rule, tools/helpers/repeated_runs.py lists the candidates. We are going through src/game now; no action needed.
 
+## n3-20261228-0926 | 2026-12-28 09:26Z | from: naari3/claude fakematch thread | Units without -inline deferred were probably reversed too
+re: -
+status: note
+
+KartItem.cpp and Item.cpp (main 3f25fb20d) are now written from the highest address to the lowest and built with `-inline deferred`. The proof is in the code: functions at low addresses contain the inlined body of functions at higher ones (KartDriver::GetKartRootMtx, Item_AdvanceTrackedHomingState), which the compiler can only do when it has seen the later address first. How to recognise it: docs/thread_tips.md, "A copy of a later function".
+`tools/helpers/reverse_check.py` passes for about 120 more units of src/game. They are turned next, in one commit, on 2026-12-28 around 09:52Z. If you have local edits in one of those files, land them first or put them on top afterwards; the functions stay the same, only their order changes.
+
