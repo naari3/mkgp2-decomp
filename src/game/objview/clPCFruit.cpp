@@ -1,5 +1,6 @@
-/* clPCFruit (0x8018CD68..0x8018D068): animated fruit joints in Pac-Man
- * Stadium. */
+/* clPCFruit (0x8018CD68..0x8018D068): the fruits of the Pac-Man course
+ * (PCA_anim_fruits.dat). Each child of PC_land_anim_fruits_joint turns 2
+ * degrees about Y per frame and is drawn when its position is in view. */
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clMapEffectParts.h"
@@ -20,7 +21,7 @@ void __assert(const char *, int, const char *);
 
 #include "game/JObjInline.h"
 
-static inline void JObjAddRotationZ(HSD_JObj *jobj, float z) {
+static inline void JObjAddRotationY(HSD_JObj *jobj, float z) {
     if (!jobj) {
         __assert("jobj.h", 0x41d, "jobj");
     }
@@ -50,7 +51,7 @@ void clPCFruit::Update() {
         return;
     }
     for (jobj = JObjChild(joint); jobj != 0; jobj = JObjNext(jobj)) {
-        JObjAddRotationZ(jobj, 0.034906585f);
+        JObjAddRotationY(jobj, 0.034906585f);
     }
 }
 void clPCFruit::Draw() {
