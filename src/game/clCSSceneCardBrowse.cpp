@@ -196,7 +196,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
         time[i] = 0.0f;
         course[i] = 0;
         mode[i] = 0;
-        isNew[i] = 0;
+        reverse[i] = 0;
         kind[i] = 0;
     }
     InitRumbleController(1);
@@ -775,7 +775,7 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
             }
             Draw2D_SpriteAlpha(layer, px - 1.0f, 15.0f + by, alpha,
                                0x7e4 + this->course[i] * 2 + this->mode[i], 0);
-            if (this->isNew[i] != 0) {
+            if (this->reverse[i] != 0) {
                 if (isEnglishVersion() == 1) {
                     Draw2D_TextF0Alpha(layer, px - 28.0f, 32.0f + by, alpha, GetLangText(LANG_REVERSE, -1));
                 } else {

@@ -6,6 +6,9 @@
 #include "game/types/clMnPedalTasks.h"
 #include "game/types/clCSPartsPedal.h"
 #include "game/types/clCSKartModel.h"
+/* The card browse scene: five pages of what the card in the reader holds
+ * (settings, items, grand prix, versus and time attack records); the first
+ * page also sets the card's BGM volume and camera. */
 struct clCSSceneCardBrowse : clSceneInterface {
     virtual ~clCSSceneCardBrowse();
     virtual void Destroy();
@@ -51,13 +54,18 @@ struct clCSSceneCardBrowse : clSceneInterface {
     int count;               /* page 1: items unlocked */
     int selItem;             /* page 1: selected item index, -1 for none */
     int lastItem;            /* PlayerData::lastGetItem */
+    /* page 2 (grand prix): rule bit 0 adds the ura tag, rule 2 and up shows
+     * 150cc in place of the challenge; flags[cup] bits 0-3 the rounds cleared,
+     * bit 4 the challenge. Nothing in the scene writes them. */
     int rule;
     unsigned char flags[6]; char pad76[2];
     unsigned short wins, losses;
     signed char digitsA[3], digitsB[3]; /* wins / losses, hundreds tens ones */
     char pad82[2];
     int scroll, scrollTimer; /* page 3 */
-    float time[6]; int course[6]; int mode[6]; int isNew[6]; int kind[6]; /* page 4 records */
+    float time[6]; int course[6]; int mode[6]; int reverse[6]; int kind[6]; /* page 4 records
+        * (reverse: the REVERSE label); the ctor clears the first four and
+        * nothing fills them, so the page shows none */
     clCSSceneCardBrowse();
     void UpdatePage(int mode);
     void DrawTimeAttackData(int layer, float x, float y, float alpha);
