@@ -354,16 +354,16 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
     }
     bus = target->itemBus;
     switch (mode) {
-    case 2:
+    case ITEMCOLL_BLOCKED:
         if (bus->mask & ITEMFX_SHIELD) {
             SoundMgr_PlaySE_Positional(0xD4, item->position, 0);
         }
-    case 3:
+    case ITEMCOLL_DEFLECTED:
         if (bus != 0) {
             bus->OrMask(ITEMFX_HIT_BLOCKED);
         }
         break;
-    case 1: {
+    case ITEMCOLL_HIT: {
         int ownerTeam;
         KartDriver *owner;
         int team;
@@ -391,28 +391,30 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
     }
 }
 
-/* ---- KartDriver::QueryEffectStateFromIse ---- */
-int KartDriver::QueryEffectStateFromIse()
+/* How an item that reaches this kart meets it (enum ItemCollisionResult):
+ * blocked while unhittable, already hit or shielded, deflected by the
+ * reflecting shield, no hit as a ghost (ITEMFX_REIKONKA). */
+int KartDriver::GetItemCollision()
 {
     ItemEffectBus *ise = this->itemBus;
     unsigned char hit = ItemEffectBus_HasFlag(ise, ITEMFX_UNHITTABLE);
 
     if (hit) {
-        return 2;
+        return ITEMCOLL_BLOCKED;
     }
     if (ise->mask & ITEMFX_ITEM_HIT) {
-        return 2;
+        return ITEMCOLL_BLOCKED;
     }
     if (ise->mask & ITEMFX_SHIELD) {
-        return 2;
+        return ITEMCOLL_BLOCKED;
     }
     if (ise->mask & ITEMFX_HANSYA_SHIELD) {
-        return 3;
+        return ITEMCOLL_DEFLECTED;
     }
     if (ise->mask & ITEMFX_REIKONKA) {
-        return 5;
+        return ITEMCOLL_NO_HIT;
     }
-    return 1;
+    return ITEMCOLL_HIT;
 }
 
 static inline int Kart_EffectsEnabled(KartDriver *kart)

@@ -243,7 +243,7 @@ struct KartDriver {
     float GetVfxBindHeightOffset() const;
     float GetHeldItemScale() const;
     int GetCharaIndex() const;
-    int QueryEffectStateFromIse();
+    int GetItemCollision();
     int GetHitFaceVariant();
     void RecordItemHit(int resource, int value);
     void TickStage(float hit, float rearm);

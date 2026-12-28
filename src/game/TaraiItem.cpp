@@ -296,10 +296,10 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             Vec3_Lerp(&item->position, a, b, state->u14.groundY);
         }
         if (state->u18.lift <= 0.0f) {
-            int effect = state->target->QueryEffectStateFromIse();
+            int effect = state->target->GetItemCollision();
             KartItem_ApplyEffectToTarget(item, state->target, effect);
             switch (effect) {
-            case 1:
+            case ITEMCOLL_HIT:
                 RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind), 0);
                 ItemHit_Dispatch(item, 0, &item->position, state->target);
                 {
@@ -314,19 +314,19 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
                     }
                 }
                 break;
-            case 2:
+            case ITEMCOLL_BLOCKED:
                 RaceVoice_OnItemBlocked(state->driver, state->target);
-            case 3:
-                if (effect == 3) RaceVoice_OnItemDeflected(state->driver, state->target);
+            case ITEMCOLL_DEFLECTED:
+                if (effect == ITEMCOLL_DEFLECTED) RaceVoice_OnItemDeflected(state->driver, state->target);
                 {
                     SoundMgr_PlaySE_Positional(0x85, item->position, 0);
                 }
                 break;
-            case 4:
+            case ITEMCOLL_HELD:
                 RaceVoice_OnItemHeld(state->driver, state->target);
                 Item_SetStep(item, 3);
                 return;
-            case 5:
+            case ITEMCOLL_NO_HIT:
                 TaraiItem_BeginRetreat(item, state, 1);
                 state->u14.groundY = state->u1C.gravity;
                 Vec3_Subtract_DestFirst(&state->anchor, &item->position, &root);
