@@ -667,7 +667,7 @@ int clGameSingle::Update()
     }
     this->jyugemuFlag->Tick();
     this->jyugemuReverse->Tick();
-    LapBannerScene_UpdateAndDriveAnim(this->lapBanner);
+    this->lapBanner->UpdateAndDriveAnim();
     this->environment->UpdateAndCullZones_Timed();
     this->scene->GetEyePosition(&g_raceCamEye);
     this->scene->GetInterest(&g_raceCamInterest);
@@ -750,7 +750,7 @@ int clGameSingle::Update()
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
                 RaceSound_OnFinalLap();
-                LapBannerScene_TriggerBannerAnim(this->lapBanner);
+                this->lapBanner->TriggerBannerAnim();
             } else {
                 RaceSound_OnLap();
             }
@@ -800,7 +800,7 @@ void clGameSingle::Draw()
         }
         this->jyugemuFlag->Render();
         this->jyugemuReverse->Render();
-        LapBannerScene_RenderIfActive(this->lapBanner);
+        this->lapBanner->RenderIfActive();
         this->environment->RenderObjects_Timed();
         this->environment->RenderSubsystemPass2_Timed();
         AISystem_RenderAll(this->ai, 1);

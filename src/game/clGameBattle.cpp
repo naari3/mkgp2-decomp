@@ -974,7 +974,7 @@ int clGameBattle::Update()
     }
     flag->Tick();
     reverseFlag->Tick();
-    LapBannerScene_UpdateAndDriveAnim(lapBanner);
+    lapBanner->UpdateAndDriveAnim();
     environment->UpdateAndCullZones_Timed();
 
     /* rank among the humans, and the gap to the neighbours */
@@ -1090,7 +1090,7 @@ int clGameBattle::Update()
             }
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
-                LapBannerScene_TriggerBannerAnim(lapBanner);
+                lapBanner->TriggerBannerAnim();
             } else {
                 RaceSound_OnLap();
             }

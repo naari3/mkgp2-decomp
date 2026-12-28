@@ -582,7 +582,7 @@ int clGameTimeAttack::Update()
     lakitu->UpdateCountdown();
     jyugemuFlag->Tick();
     jyugemuReverse->Tick();
-    LapBannerScene_UpdateAndDriveAnim(lapBanner);
+    lapBanner->UpdateAndDriveAnim();
     environment->UpdateAndCullZones_Timed();
     scene->GetEyePosition(&g_taCamEye);
     scene->GetInterest(&g_taCamInterest);
@@ -649,7 +649,7 @@ int clGameTimeAttack::Update()
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
                 RaceSound_OnFinalLap();
-                LapBannerScene_TriggerBannerAnim(lapBanner);
+                lapBanner->TriggerBannerAnim();
             } else RaceSound_OnLap();
             clRankLog *stats = RankLog_Get();
             if (stats) stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);

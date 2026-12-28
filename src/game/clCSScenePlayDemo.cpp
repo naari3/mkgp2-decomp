@@ -396,7 +396,7 @@ unsigned char DemoRace::Tick() {
     this->lakitu->UpdateCountdown();
     this->flag->Tick();
     this->reverseFlag->Tick();
-    LapBannerScene_UpdateAndDriveAnim(this->banner);
+    this->banner->UpdateAndDriveAnim();
     this->environment->UpdateAndCullZones_Timed();
     this->scene->GetEyePosition(&g_playDemoEye);
     this->scene->GetInterest(&g_playDemoInterest);
@@ -438,7 +438,7 @@ unsigned char DemoRace::Tick() {
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
                 RaceSound_OnFinalLap();
-                LapBannerScene_TriggerBannerAnim(this->banner);
+                this->banner->TriggerBannerAnim();
             } else RaceSound_OnLap();
             g_lapChangePending = 0;
         }
@@ -469,7 +469,7 @@ void DemoRace::Draw() {
             Object_RenderJObjIfWithinRange(this->lakitu);
             this->flag->Render();
             this->reverseFlag->Render();
-            LapBannerScene_RenderIfActive(this->banner);
+            this->banner->RenderIfActive();
             this->environment->RenderObjects_Timed();
             this->environment->RenderSubsystemPass2_Timed();
             AISystem_RenderAll(this->ai, 1);

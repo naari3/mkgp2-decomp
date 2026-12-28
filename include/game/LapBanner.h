@@ -1,18 +1,16 @@
 #ifndef GAME_LAPBANNER_H
 #define GAME_LAPBANNER_H
 
-/* The lap banner scene's functions (LapBanner.c), as defined there. */
+/* The lap banner's destructor under its C name (LapBanner.cpp); its
+ * members are in types/FinalLapBanner.h. */
 
-struct FinalLapBanner;
+#include "game/types/FinalLapBanner.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void *LapBannerScene_Dtor(struct FinalLapBanner *self, short flag);
-int LapBannerScene_RenderIfActive(struct FinalLapBanner *self);
-void LapBannerScene_TriggerBannerAnim(struct FinalLapBanner *self);
-int LapBannerScene_UpdateAndDriveAnim(struct FinalLapBanner *self);
 
 #ifdef __cplusplus
 }
