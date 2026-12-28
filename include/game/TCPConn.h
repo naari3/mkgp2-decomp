@@ -15,6 +15,8 @@ void Timer_Decrement(void);
 
 unsigned int GlobalTimer_IsRunning(void);
 int TCPConn_FreeTxBuffer(void *buffer);
+void *TCPConn_AllocTxBuffer(int *out_size);
+int TCPConn_GetChannelDest(int channel, int index);
 
 #ifdef __cplusplus
 }

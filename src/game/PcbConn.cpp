@@ -413,8 +413,6 @@ int TCPConn_Reset(TCPConn *conn) {
     return ret;
 }
 
-/* ---- TCPConnPoll ---- */
-/* Only fields observed in the polling state machine are modeled here. */
 
 unsigned char TCPConn_Poll(TCPConn* self, unsigned char tick)
 {
@@ -440,12 +438,6 @@ unsigned char TCPConn_Poll(TCPConn* self, unsigned char tick)
     return 0;
 }
 
-/* ---- TCPConnCloseInit ---- */
-
-/* Observed TCP connection fields, not a complete runtime class declaration. */
-
-extern void* TCPConn_AllocTxBuffer(int* size);
-extern int TCPConn_GetChannelDest(int channel, int index);
 
 static inline void TCPConn_CloseSocket(TCPConn* self)
 {
