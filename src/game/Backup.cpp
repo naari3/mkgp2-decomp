@@ -153,7 +153,7 @@ int Backup_PublishShadowCopy_Inline(void) {
     return 1;
 }
 
-static inline int in_window(OSCalendarTime *time) {
+static int in_window(OSCalendarTime *time) {
     int now = time->hour * 60 + time->min;
     int start;
     int day = time->wday;
@@ -217,13 +217,7 @@ void Backup_ClearAll(void)
 {
     Backup_LoadFromMemoryOrInit();
     Backup_ClearHiScores();
-    if (g_backupAvailable != 0 && g_backupBusy == 0) {
-        memset(&g_backupData.stats, 0, sizeof(g_backupData.stats));
-        PlayStats_Clear();
-        g_operationClock.CommitDelta();
-        g_operationClock.Reset();
-        g_operationClock.StartTick();
-    }
+    Backup_ClearBookkeeping();
 }
 
 /* Resets every best-time slot of the backup working copy to 599.999 s and
@@ -393,13 +387,10 @@ void card_backup(void)
     OSCalendarTime calendar;
     OSTicksToCalendarTime(OSGetTime(), &calendar);
     g_backupData.card.savedAt = calendar;
-    if (g_backupAvailable != 0 && g_backupBusy == 0) {
-        BackupWriteSlot1(0, &g_backupData);
-        g_backupShadowCopy = g_backupData;
-    }
+    Backup_PublishShadowCopy_Inline();
 }
 
-static inline unsigned int CalendarSeconds(const OSCalendarTime *time)
+static unsigned int CalendarSeconds(const OSCalendarTime *time)
 {
     return (time->year - 2000) * 32140800
         + time->mon * 2678400 + (time->mday - 1) * 86400
@@ -419,10 +410,7 @@ extern "C" unsigned char Backup_HoursSinceSaveAtLeast(unsigned int threshold)
  * available and idle, publishes it to g_backupShadowCopy.d. */
 void Backup_PublishShadowCopy(void) {
     g_backupData.time = OSGetTime();
-    if (g_backupAvailable != 0 && g_backupBusy == 0) {
-        BackupWriteSlot1(0, &g_backupData);
-        g_backupShadowCopy = g_backupData;
-    }
+    Backup_PublishShadowCopy_Inline();
 }
 
 /* Fills the backup working copy with the factory settings: game options,
@@ -511,7 +499,7 @@ int Backup_LoadFromMemoryOrInit(void)
     return 1;
 }
 
-static inline int PcbIdToIp_ResolveId(int id)
+static int PcbIdToIp_ResolveId(int id)
 {
     if (id <= 0) {
         id = g_backupData.options.cabinet;
