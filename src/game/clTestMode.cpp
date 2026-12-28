@@ -404,6 +404,10 @@ struct MenuItem g_operationTimeItems[13] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
+/* The bookkeeping pages' labels. A page with several tables picks one by
+ * BackupData::options.region: Jpn (0), EngA (1, English with the card
+ * reader) and Eng (2, no card lines); a page with two uses the first for
+ * every region but Eng (the staff ghost page: but Jpn). */
 struct MenuItem g_bookkeepingCardItems[20] = {
     {3, 0, "           BOOKKEEPING [2/7]    "},
     {3, 2, "CARD PLAY COUNT                 "},
@@ -426,7 +430,7 @@ struct MenuItem g_bookkeepingCardItems[20] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingCardItemsV2[15] = {
+struct MenuItem g_bookkeepingCardItemsEng[15] = {
     {3, 0, "           BOOKKEEPING [2/7]    "},
     {2, 2, "MODE RATIO                      "},
     {3, 3, "GRAND PRIX   50cc               "},
@@ -460,7 +464,7 @@ struct MenuItem g_bookkeepingGpItems[15] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingGpItemsV2[120] = {
+struct MenuItem g_bookkeepingGpItemsEng[14] = {
     {3, 0, "           BOOKKEEPING [3/7]    "},
     {3, 1, "           *GRAND PRIX MODE*    "},
     {3, 3, "PLAY COUNT                      "},
@@ -475,6 +479,8 @@ struct MenuItem g_bookkeepingGpItemsV2[120] = {
     {3, 18, "      SELECT WITH SERVICE BUTTON"},
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
+};
+struct MenuItem g_bookkeepingVersusItemsJpn[18] = {
     {3, 0, "           BOOKKEEPING [4/7]    "},
     {3, 1, "             *VERSUS MODE*      "},
     {3, 3, "PLAY COUNT                      "},
@@ -493,6 +499,8 @@ struct MenuItem g_bookkeepingGpItemsV2[120] = {
     {3, 18, "      SELECT WITH SERVICE BUTTON"},
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
+};
+struct MenuItem g_bookkeepingVersusItemsEngA[18] = {
     {3, 0, "           BOOKKEEPING [4/7]    "},
     {3, 1, "             *VERSUS MODE*      "},
     {3, 3, "PLAY COUNT                      "},
@@ -511,6 +519,8 @@ struct MenuItem g_bookkeepingGpItemsV2[120] = {
     {3, 18, "      SELECT WITH SERVICE BUTTON"},
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
+};
+struct MenuItem g_bookkeepingVersusItemsEng[17] = {
     {3, 0, "           BOOKKEEPING [4/7]    "},
     {3, 1, "             *VERSUS MODE*      "},
     {3, 3, "PLAY COUNT                      "},
@@ -528,6 +538,8 @@ struct MenuItem g_bookkeepingGpItemsV2[120] = {
     {3, 18, "      SELECT WITH SERVICE BUTTON"},
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
+};
+struct MenuItem g_bookkeepingTaItemsJpn[18] = {
     {3, 0, "           BOOKKEEPING [5/7]    "},
     {3, 1, "          *TIME ATTACK MODE*    "},
     {3, 3, "PLAY COUNT                      "},
@@ -546,6 +558,8 @@ struct MenuItem g_bookkeepingGpItemsV2[120] = {
     {3, 18, "      SELECT WITH SERVICE BUTTON"},
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
+};
+struct MenuItem g_bookkeepingTaItemsEngA[18] = {
     {3, 0, "           BOOKKEEPING [5/7]    "},
     {3, 1, "          *TIME ATTACK MODE*    "},
     {3, 3, "PLAY COUNT                      "},
@@ -564,6 +578,8 @@ struct MenuItem g_bookkeepingGpItemsV2[120] = {
     {3, 18, "      SELECT WITH SERVICE BUTTON"},
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
+};
+struct MenuItem g_bookkeepingTaItemsEng[17] = {
     {3, 0, "           BOOKKEEPING [5/7]    "},
     {3, 1, "          *TIME ATTACK MODE*    "},
     {3, 3, "PLAY COUNT                      "},
@@ -600,7 +616,7 @@ struct MenuItem g_bookkeepingStaffGhostItems[16] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingStaffGhostItemsV1[58] = {
+struct MenuItem g_bookkeepingStaffGhostItemsEng[16] = {
     {3, 0, "           BOOKKEEPING [6/7]    "},
     {3, 1, "          *TIME ATTACK MODE*    "},
     {3, 3, "STAFF GHOST PLAY NUMBER  S, L, SR, LR"},
@@ -617,6 +633,8 @@ struct MenuItem g_bookkeepingStaffGhostItemsV1[58] = {
     {3, 18, "      SELECT WITH SERVICE BUTTON"},
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
+};
+struct MenuItem g_bookkeepingCharaItemsJpn[16] = {
     {3, 0, "           BOOKKEEPING [7/7]    "},
     {1, 2, "CHARACTER                       "},
     {2, 4, "CARD BUYING                     "},
@@ -633,6 +651,8 @@ struct MenuItem g_bookkeepingStaffGhostItemsV1[58] = {
     {3, 17, "EXIT                            "},
     {3, 19, "          PRESS TEST BUTTON     "},
     {0, 0, 0},
+};
+struct MenuItem g_bookkeepingCharaItemsEngA[16] = {
     {3, 0, "           BOOKKEEPING [7/7]    "},
     {1, 2, "CHARACTER                       "},
     {2, 4, "CARD BUYING                     "},
@@ -649,6 +669,8 @@ struct MenuItem g_bookkeepingStaffGhostItemsV1[58] = {
     {3, 17, "EXIT                            "},
     {3, 19, "          PRESS TEST BUTTON     "},
     {0, 0, 0},
+};
+struct MenuItem g_bookkeepingCharaItemsEng[10] = {
     {3, 0, "           BOOKKEEPING [7/7]    "},
     {1, 2, "CHARACTER                       "},
     {4, 4, "MA        LU        PE        BO"},
@@ -3954,7 +3976,7 @@ int Bookkeeping_CardPage(TestPage *self, int phase, int startCursor)
             DrawText(self->text, 420, 144, 7, 1.0f, "%08d", self->data->stats.cardRewrites);
             row = 8;
         } else {
-            TestPage_DrawItems(self, g_bookkeepingCardItemsV2, self->cursor + 10);
+            TestPage_DrawItems(self, g_bookkeepingCardItemsEng, self->cursor + 10);
             row = 3;
         }
         DrawText(self->text, 420, row * 24, 7, 1.0f, "%05.1f%%", 100.0f * gp50Share);
@@ -4012,7 +4034,7 @@ extern "C" int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int startCur
             DrawText(self->text, 0x1A4, 0x60, 7, 1.0f, "%05.1f%%", 100.0f * ratio);
             row = 6;
         } else {
-            TestPage_DrawItems(self, g_bookkeepingGpItemsV2, self->cursor + 9);
+            TestPage_DrawItems(self, g_bookkeepingGpItemsEng, self->cursor + 9);
             row = 5;
         }
         DrawText(self->text, 0x1A4, 0x48, 7, 1.0f, "%08d", total);
@@ -4030,7 +4052,6 @@ extern "C" {
 /* Bookkeeping: versus plays and their share by course (see OperationTime_Page). */
 int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
 {
-    char *tables = (*(char(*)[]) & sDebugCard50ccNames);
     if (phase == TESTPHASE_ENTER) self->cursor = 0;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
@@ -4089,14 +4110,14 @@ int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
         }
         if (self->region != 2) {
             if (self->region == 0)
-                TestPage_DrawItems(self, (MenuItem *)(tables + 0x12A4), self->cursor + 13);
+                TestPage_DrawItems(self, g_bookkeepingVersusItemsJpn, self->cursor + 13);
             else
-                TestPage_DrawItems(self, (MenuItem *)(tables + 0x137C), self->cursor + 13);
+                TestPage_DrawItems(self, g_bookkeepingVersusItemsEngA, self->cursor + 13);
             DrawText(self->text, 420, 72, 7, 1.0f, "%08d", (int)total);
             DrawText(self->text, 420, 96, 7, 1.0f, "%05.1f%%", 100.0f * ratio0);
             row = 8;
         } else {
-            TestPage_DrawItems(self, (MenuItem *)(tables + 0x1454), self->cursor + 12);
+            TestPage_DrawItems(self, g_bookkeepingVersusItemsEng, self->cursor + 12);
             DrawText(self->text, 420, 72, 7, 1.0f, "%08d", total);
             row = 6;
         }
@@ -4117,7 +4138,6 @@ int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
 /* Bookkeeping: time trial plays and their share by course (see OperationTime_Page). */
 extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
 {
-    char *tables = (*(char(*)[]) & sDebugCard50ccNames);
     if (phase == TESTPHASE_ENTER) self->cursor = 0;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
@@ -4176,13 +4196,13 @@ extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
         int row;
         if (self->region != 2) {
             if (self->region == 0)
-                TestPage_DrawItems(self, (MenuItem *)(tables + 0x1520), self->cursor + 13);
+                TestPage_DrawItems(self, g_bookkeepingTaItemsJpn, self->cursor + 13);
             else
-                TestPage_DrawItems(self, (MenuItem *)(tables + 0x15F8), self->cursor + 13);
+                TestPage_DrawItems(self, g_bookkeepingTaItemsEngA, self->cursor + 13);
             DrawText(self->text, 420, 96, 7, 1.0f, "%05.1f%%", 100.0f * ratio0);
             row = 7;
         } else {
-            TestPage_DrawItems(self, (MenuItem *)(tables + 0x16D0), self->cursor + 12);
+            TestPage_DrawItems(self, g_bookkeepingTaItemsEng, self->cursor + 12);
             row = 6;
         }
         DrawText(self->text, 420, 72, 7, 1.0f, "%08d", (int)total);
@@ -4230,7 +4250,7 @@ int Bookkeeping_StaffGhostPage(TestPage *self, int phase, int startCursor)
         if (self->region == 0) {
             self->DrawMenu(g_bookkeepingStaffGhostItems);
         } else {
-            self->DrawMenu(g_bookkeepingStaffGhostItemsV1);
+            self->DrawMenu(g_bookkeepingStaffGhostItemsEng);
         }
         DrawText(self->text, 126, 96, 7, 1.0f, "%06d, %06d, %06d, %06d",
             s->taYi.course[0].best, s->taYi.course[1].best, s->taYi.course[2].best, s->taYi.course[3].best);
@@ -4258,7 +4278,6 @@ extern "C" {
  * cards (see OperationTime_Page). */
 int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
 {
-    char *tables = (*(char(*)[]) & sDebugCard50ccNames);
     if (phase == TESTPHASE_ENTER) self->cursor = 0;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
@@ -4308,9 +4327,9 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
                 cardChar0 = cardChar1 = cardChar2 = cardChar3 = cardChar4 = cardChar5 = cardChar6 = cardChar7 = cardChar8 = cardChar9 = cardChar10 = cardChar11 = cardChar12 = 0.0f;
             }
             if (self->region == 0)
-                TestPage_DrawItems(self, (MenuItem *)(tables + 0x191C), self->cursor + 12);
+                TestPage_DrawItems(self, g_bookkeepingCharaItemsJpn, self->cursor + 12);
             else
-                TestPage_DrawItems(self, (MenuItem *)(tables + 0x19DC), self->cursor + 12);
+                TestPage_DrawItems(self, g_bookkeepingCharaItemsEngA, self->cursor + 12);
             DrawText(self->text, 98, 120, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * cardChar0, 100.0f * cardChar1, 100.0f * cardChar2, 100.0f * cardChar3);
             DrawText(self->text, 98, 144, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * cardChar4, 100.0f * cardChar5, 100.0f * cardChar6, 100.0f * cardChar7);
             DrawText(self->text, 98, 168, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * cardChar8, 100.0f * cardChar9, 100.0f * cardChar10, 100.0f * cardChar11);
@@ -4320,7 +4339,7 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
             DrawText(self->text, 98, 288, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar8, 100.0f * noCardChar9, 100.0f * noCardChar10, 100.0f * noCardChar11);
             DrawText(self->text, 98, 312, 7, 1.0f, "%05.1f%%", 100.0f * noCardChar12);
         } else {
-            TestPage_DrawItems(self, (MenuItem *)(tables + 0x1A9C), self->cursor + 6);
+            TestPage_DrawItems(self, g_bookkeepingCharaItemsEng, self->cursor + 6);
             DrawText(self->text, 98, 96, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar0, 100.0f * noCardChar1, 100.0f * noCardChar2, 100.0f * noCardChar3);
             DrawText(self->text, 98, 120, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar4, 100.0f * noCardChar5, 100.0f * noCardChar6, 100.0f * noCardChar7);
             DrawText(self->text, 98, 144, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar8, 100.0f * noCardChar9, 100.0f * noCardChar10, 100.0f * noCardChar11);
