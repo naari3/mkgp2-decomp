@@ -105,11 +105,11 @@ int CastleDebris::CountActive() {
     return n;
 }
 
-static float DebrisBurst_Rand(CastleDebris *self) {
-    if (++self->randIdx >= 64) {
-        self->randIdx = 0;
+float CastleDebris::Rand() {
+    if (++this->randIdx >= 64) {
+        this->randIdx = 0;
     }
-    return g_randTable64[self->randIdx];
+    return g_randTable64[this->randIdx];
 }
 
 /* Bursts the first resting debris group whose spawn point is within
@@ -131,10 +131,10 @@ int CastleDebris::TriggerNear(Vec *at, float radius) {
                 for (int i = 0; i < sDebrisSpawn[g].count; i++) {
                     HSD_JObjClearFlags(this->groups[g].items[i].jobj, JOBJ_HIDDEN);
                     this->groups[g].items[i].alive = 1;
-                    float angle = 360.0f * DebrisBurst_Rand(this);
-                    float speed = 5.0f * DebrisBurst_Rand(this);
+                    float angle = 360.0f * Rand();
+                    float speed = 5.0f * Rand();
                     this->groups[g].items[i].vel.x = speed * LUT_Sin12Bit(angle);
-                    this->groups[g].items[i].vel.y = speed * LUT_Sin12Bit(90.0f * DebrisBurst_Rand(this));
+                    this->groups[g].items[i].vel.y = speed * LUT_Sin12Bit(90.0f * Rand());
                     this->groups[g].items[i].vel.z = speed * LUT_CosineDeg(angle);
                 }
                 this->groups[g].active = 1;
