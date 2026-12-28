@@ -263,7 +263,6 @@ void clEFacePolyEffect::Start(int item) {
     }
 }
 
-static void FadeOutSlow(clEFacePolyEffect *e);
 static void FadeOutFast(clEFacePolyEffect *e);
 static void FadeIn(clEFacePolyEffect *e);
 static void RiseStep(Vec3c &v);
@@ -320,7 +319,7 @@ void clEFacePolyEffect::Update() {
             }
             break;
         case ITEMFACE_FADE_OUT:
-            FadeOutSlow(this);
+            FadeOutSlow();
             if (alpha < 0.0f) {
                 alpha = 0.0f;
                 Clear();
@@ -751,7 +750,7 @@ void clEFacePolyEffect::UpdWobble() {
 /* Plain static helpers: generated where they are defined (in reverse,
  * under -inline deferred), so their constants are pooled here, then
  * inlined into Update. */
-static void FadeOutSlow(clEFacePolyEffect *e) { e->alpha -= 0.033333335f; }
+void clEFacePolyEffect::FadeOutSlow() { alpha -= 0.033333335f; }
 
 static void FadeOutFast(clEFacePolyEffect *e) { e->alpha -= 0.04f; }
 
