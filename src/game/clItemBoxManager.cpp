@@ -59,7 +59,7 @@ void clItemBoxManager::Update_Inner() {
         }
         for (std::list<clItemBoxResponder *>::iterator rt = this->responders.begin(); rt != this->responders.end(); ++rt) {
             clItemBoxResponder *responder = *rt;
-            float *p = responder->GetBoundPosVec3();
+            float *p = responder->GetPosition();
             Vec3c d(p[0], p[1], p[2]);
             d.x -= box->position.x;
             d.y -= box->position.y;
@@ -67,9 +67,9 @@ void clItemBoxManager::Update_Inner() {
             if (d.x * d.x + d.y * d.y + d.z * d.z < 225.0f) {
                 if (box->IsPickedUp() == 1) {
                     box->ResetTimer();
-                } else if (responder->IsCmdSlotFree() == 1) {
+                } else if (responder->IsReady() == 1) {
                     float x, y, z;
-                    responder->CmdGetWorldPos(&x, &y, &z);
+                    responder->PickUp(&x, &y, &z);
                     box->TransitionToDebris(x, y, z);
                 }
                 break;
@@ -77,7 +77,7 @@ void clItemBoxManager::Update_Inner() {
         }
     }
     for (std::list<clItemBoxResponder *>::iterator rt = this->responders.begin(); rt != this->responders.end(); ++rt) {
-        (*rt)->CmdSlotCountdown();
+        (*rt)->TickCooldown();
     }
 }
 

@@ -1,10 +1,12 @@
 #ifndef GAME_TYPES_CLITEMBOXRESPONDER_H
 #define GAME_TYPES_CLITEMBOXRESPONDER_H
 
-/* Base of everything the item-box manager can hit. The constructor binds
- * the owner's position and registers with teSingleton<clItemBoxManager>::ms_instance; the manager
- * reads the position (clItemBoxResponder::GetBoundPosVec3), throttles its
- * queries with cmdTimer and asks Respond for the hit point. */
+/* Base of everything that can break an item box (karts, AI karts, the
+ * attract scene's karts). The constructor binds the owner's position and
+ * registers with teSingleton<clItemBoxManager>::ms_instance. When the owner
+ * comes within 15 units of a box the manager calls PickUp, which starts a
+ * 60-frame cooldown and asks Respond: the owner starts its item roulette
+ * and gives the direction the box's debris flies (its result is ignored). */
 class clItemBoxResponder {
 public:
     clItemBoxResponder(float *pos);
@@ -12,14 +14,14 @@ public:
     virtual ~clItemBoxResponder();
 
     float *boundPos; /* 0x04 */
-    int cmdTimer;    /* 0x08: frames until the next query */
+    int cooldown;    /* 0x08: frames until the owner can break another box */
 
-    float *GetBoundPosVec3();
-    bool IsCmdSlotFree();
-    void CmdSlotCountdown();
+    float *GetPosition();
+    bool IsReady();
+    void TickCooldown();
 
 public:
-    void CmdGetWorldPos(float *x, float *y, float *z);
+    void PickUp(float *x, float *y, float *z);
 };
 
 #endif /* GAME_TYPES_CLITEMBOXRESPONDER_H */

@@ -8,7 +8,7 @@ class clItemBoxManager;
 
 clItemBoxResponder::clItemBoxResponder(float *pos) {
     boundPos = pos;
-    cmdTimer = 0;
+    cooldown = 0;
     if (teSingleton<clItemBoxManager>::GetInstance() == 0) {
         return;
     }
@@ -21,24 +21,24 @@ clItemBoxResponder::~clItemBoxResponder() {
     }
 }
 
-float *clItemBoxResponder::GetBoundPosVec3() {
+float *clItemBoxResponder::GetPosition() {
     return this->boundPos;
 }
 
-/* Command-slot helpers the item-box manager calls. */
-void clItemBoxResponder::CmdSlotCountdown() {
-    if (this->cmdTimer > 0) {
-        this->cmdTimer--;
+/* The pickup cooldown, counted down once a frame by the manager. */
+void clItemBoxResponder::TickCooldown() {
+    if (this->cooldown > 0) {
+        this->cooldown--;
     }
 }
 
-bool clItemBoxResponder::IsCmdSlotFree() {
-    return this->cmdTimer <= 0;
+bool clItemBoxResponder::IsReady() {
+    return this->cooldown <= 0;
 }
 
-/* Arm the responder's command timer and fetch the world position through
- * its vtable. */
-void clItemBoxResponder::CmdGetWorldPos(float *x, float *y, float *z) {
-    this->cmdTimer = 0x3c;
+/* Breaks a box: starts the cooldown and asks the owner (Respond) for the
+ * direction the debris flies. */
+void clItemBoxResponder::PickUp(float *x, float *y, float *z) {
+    this->cooldown = 0x3c;
     this->Respond(x, y, z);
 }
