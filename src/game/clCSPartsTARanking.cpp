@@ -66,7 +66,7 @@ extern const float kTaRankingSlideX[2][3] = {
 };
 }
 
-static inline void DrawItem(PanelItem *p) {
+static void DrawItem(PanelItem *p) {
     if (p->active) {
         if (p->sprite) {
             p->sprite->Draw();
@@ -78,7 +78,7 @@ static inline void DrawItem(PanelItem *p) {
     }
 }
 
-static inline void PanelItem_Tick(PanelItem *p) {
+static void PanelItem_Tick(PanelItem *p) {
     if (p->delay > 0) {
         p->delay--;
         return;

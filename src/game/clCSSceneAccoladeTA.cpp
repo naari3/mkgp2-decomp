@@ -75,7 +75,7 @@ inline void clCSSceneAccoladeTA::MakeDigits(int &res) {
     }
 }
 
-static inline void StripNameSpaces(unsigned short *buf) {
+static void StripNameSpaces(unsigned short *buf) {
     for (int i = 0; i < 5; buf++, i++) {
         if (*buf == 0x8162) {
             *buf = 0;
@@ -85,7 +85,7 @@ static inline void StripNameSpaces(unsigned short *buf) {
 
 
 /* The run just finished goes on the card. */
-static inline void StoreTaRun(PlayerData &card, const TaRun &run) {
+static void StoreTaRun(PlayerData &card, const TaRun &run) {
     card.raceTime = run.time;
     card.cup = run.cup;
     card.longRound = run.longRound;

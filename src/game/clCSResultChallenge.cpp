@@ -72,10 +72,10 @@ inline ResTrio::~ResTrio() {}
 
 #include "game/types/clCpop.h"
 
-static inline clCTaskInterface *CreateCpopSuccess(int layer) {
+static clCTaskInterface *CreateCpopSuccess(int layer) {
     return new clCpopSuccess(layer, 0);
 }
-static inline clCTaskInterface *CreateCpopFail(int layer) {
+static clCTaskInterface *CreateCpopFail(int layer) {
     return new clCpopFail(layer, 0);
 }
 
@@ -111,10 +111,10 @@ static const short sRecordDigitTex[10] = {
  * TextManager's constructor, the destructors of the std::auto_ptr members) get .text sections of their own behind the main file's, in the
  * order their bodies are first read. */
 
-static inline unsigned int HudColor_SetAlpha(unsigned int c, int a) {
+static unsigned int HudColor_SetAlpha(unsigned int c, int a) {
     return (c & ~0xFF) | (unsigned char)a;
 }
-static inline int HudColor_SetAlpha(int c, int a) {
+static int HudColor_SetAlpha(int c, int a) {
     return (c & ~0xFF) | (unsigned char)a;
 }
 

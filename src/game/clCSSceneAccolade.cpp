@@ -212,7 +212,7 @@ static const GtVec sPumpPairRot = {0.0f, 39.5f, 1.0f};
 /* The title scene, reached through dynamic_cast from the scene factory. The
  * cast also places its RTTI names before the prize text pool. */
 #include "game/types/clCSSceneGetTitle.h"
-static inline clCSSceneGetTitle *GetTitleScene() {
+static clCSSceneGetTitle *GetTitleScene() {
     return dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
 }
 /* "Winner <name> got a prize !" and its Japanese form. */
