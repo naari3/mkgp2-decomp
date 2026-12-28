@@ -2542,6 +2542,13 @@ static inline void ShowCardRwStatus(TestPage *self) {
     }
 }
 
+/* Shows the error of the card reader and goes back to the menu. */
+static inline void FailCardTest(TestPage *self) {
+    self->failed = 1;
+    self->blink = 31;
+    self->step = 0;
+}
+
 static inline void ResetCardTest(TestPage *self) {
     self->sub = 1;
     self->step = 0;
@@ -2642,9 +2649,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
                     self->error = CARDRW_OK;
                     self->error = CardRW_CheckError();
                     if (self->error != CARDRW_OK) {
-                        self->failed = 1;
-                        self->blink = 31;
-                        self->step = 0;
+                        FailCardTest(self);
                     }
                 } else {
                     self->next = TESTPAGE_CARD_TEST;
@@ -2720,9 +2725,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
                     self->error = CARDRW_OK;
                     self->error = CardRW_CheckError();
                     if (self->error != CARDRW_OK) {
-                        self->failed = 1;
-                        self->blink = 31;
-                        self->step = 0;
+                        FailCardTest(self);
                     }
                 } else {
                     self->next = TESTPAGE_CARD_TEST;
@@ -2787,9 +2790,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
                     self->error = CARDRW_OK;
                     self->error = CardRW_CheckError();
                     if (self->error != CARDRW_OK) {
-                        self->failed = 1;
-                        self->blink = 31;
-                        self->step = 0;
+                        FailCardTest(self);
                     }
                 } else {
                     self->next = TESTPAGE_CARD_TEST;
@@ -3241,9 +3242,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
                     self->failed = 0;
                     self->error = CardRW_CheckError();
                     if (self->error != CARDRW_OK) {
-                        self->failed = 1;
-                        self->blink = 31;
-                        self->step = 0;
+                        FailCardTest(self);
                     }
                 } else {
                     self->next = TESTPAGE_CARD_TEST;
@@ -3431,9 +3430,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
                     self->failed = 0;
                     self->error = CardRW_CheckError();
                     if (self->error != CARDRW_OK) {
-                        self->failed = 1;
-                        self->blink = 31;
-                        self->step = 0;
+                        FailCardTest(self);
                     }
                 } else {
                     self->next = TESTPAGE_CARD_TEST;

@@ -36,15 +36,8 @@ int snprintf(char *, unsigned long, const char *, ...); /* MSL_C/printf.h needs 
 
 void *MemoryManager_AllocMessage(unsigned long size, char *tag);
 
-/* The game's operator new: from the current OS heap (at least 1 byte);
- * stops for good, with a debug message, before the memory manager is ready
- * or when the heap is full. Its message says "operator new[]" and
- * operator new[]'s says "operator new": the two are swapped. */
-void *operator new(size_t size) {
-    ScopedTimer timer(METRIC_ALLOC);
+static inline void MemoryManager_CheckReady(void) {
     char buf[0x200];
-    void *ptr;
-
     if (g_memoryManagerReady == 0) {
         snprintf(buf, 0x200, "memory manager no init\n");
         DebugPrintf(buf);
@@ -52,6 +45,17 @@ void *operator new(size_t size) {
         for (;;) {
         }
     }
+}
+
+/* The game's operator new: from the current OS heap (at least 1 byte);
+ * stops for good, with a debug message, before the memory manager is ready
+ * or when the heap is full. Its message says "operator new[]" and
+ * operator new[]'s says "operator new": the two are swapped. */
+void *operator new(size_t size) {
+    ScopedTimer timer(METRIC_ALLOC);
+    void *ptr;
+
+    MemoryManager_CheckReady();
 
     if (size == 0) {
         size += 1;
@@ -72,16 +76,9 @@ void *operator new(size_t size) {
 /* As operator new. */
 void *operator new[](size_t size) {
     ScopedTimer timer(METRIC_ALLOC);
-    char buf[0x200];
     void *ptr;
 
-    if (g_memoryManagerReady == 0) {
-        snprintf(buf, 0x200, "memory manager no init\n");
-        DebugPrintf(buf);
-        DebugPrintf("stop request\n");
-        for (;;) {
-        }
-    }
+    MemoryManager_CheckReady();
 
     if (size == 0) {
         size += 1;
@@ -103,15 +100,8 @@ void *operator new[](size_t size) {
  * manager is ready. */
 void operator delete(void *ptr) throw() {
     ScopedTimer timer(METRIC_ALLOC);
-    char buf[0x200];
 
-    if (g_memoryManagerReady == 0) {
-        snprintf(buf, 0x200, "memory manager no init\n");
-        DebugPrintf(buf);
-        DebugPrintf("stop request\n");
-        for (;;) {
-        }
-    }
+    MemoryManager_CheckReady();
 
     if (ptr == 0) {
         return;
@@ -123,15 +113,8 @@ void operator delete(void *ptr) throw() {
 /* As operator delete. */
 void operator delete[](void *ptr) throw() {
     ScopedTimer timer(METRIC_ALLOC);
-    char buf[0x200];
 
-    if (g_memoryManagerReady == 0) {
-        snprintf(buf, 0x200, "memory manager no init\n");
-        DebugPrintf(buf);
-        DebugPrintf("stop request\n");
-        for (;;) {
-        }
-    }
+    MemoryManager_CheckReady();
 
     if (ptr == 0) {
         return;

@@ -57,6 +57,7 @@ struct clEffectSteering {
     clEffectSteering(clCarObject *, unsigned char);
     ~clEffectSteering();
     inline float KartSteer();       /* the kart's own steering input */
+    inline void ResetWheel();       /* no wheel feedback, no force */
 
     void ReleaseAndClear();
     unsigned char HasContent();

@@ -15132,8 +15132,16 @@ one inline function and build. What decided whether it matched:
   RaceSound_Destroy, Draw2D's SetDrawFlags, clTestMode's ResetCardTest,
   RearTargetPicker's GetFlatAxes and SetSide, clEzTopForText::StepItem,
   clEFacePolyEffect::FadeInAndHold.
-- Not matched in any form tried: Draw2D's clock digits, the card reader status
-  of clTestMode, the end of the demo scenes' Update, the child slots of
+- The locals of an inline function get their stack slots after the caller's own
+  locals and after the caller's temporaries, and in the opposite order. So the
+  same declarations need reversing when they move into the inline function
+  (clTestMode's ShowCardRwStatus: status1, status2, status3 there, 3, 2, 1
+  when written out). It also proves some blocks really were written out: in the
+  demo scenes' Update the locals of the repeated blocks lie above the copies
+  made for VfxSlotMgr_Update's by-value parameters.
+- The parameter type's const matters: `const RowLayout *` swaps the load of
+  the value and the `li` of the id before it (SetRowPictures).
+- Not matched in any form tried: Draw2D's clock digits, the child slots of
   DrawEffectFollowFx, KartDriver's steering wheel blocks.
 ## Naming numbered steps with enums (12-28 15:55Z, lane 2)
 
