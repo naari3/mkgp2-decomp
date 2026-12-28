@@ -2912,6 +2912,9 @@ short Voice_LookupCharacterLine(int character, int player, short variant) {
     return result;
 }
 
+/* The race start call (not on a versus guest): a pause, Z001, a pause, the
+ * course's name (clip (cup - 1) * 2 + long round), then the course line of
+ * the Grand Prix or versus intro. */
 void VoiceIntro_PushRaceStart(void) {
     int cup;
     int longRound;
