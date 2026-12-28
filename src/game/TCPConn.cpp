@@ -126,5 +126,5 @@ void TCPConn_InitBuffers(void) {
     g_globalTimer = 1200;
 }
 
-/* Defined behind their users: a C unit emits such data last and in reverse,
+/* Defined behind their users: the compiler emits such data last and in reverse,
  * which is the order of .bss (the buffers at 0x805AC290, then the ranges). */
