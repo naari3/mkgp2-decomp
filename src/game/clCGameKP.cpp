@@ -645,7 +645,8 @@ inline void BlackShell::UpdateRolling() {
     }
 }
 
-#include "game/types/HsdObj.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
 
 inline BossKoopa::~BossKoopa() {
     int i;
@@ -939,7 +940,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
         delete coinVObj;
     }
     if (lights != 0) {
-        ObjUnref(lights);
+        HsdRef_Unref(lights);
     }
     delete env;
     delete hud;
