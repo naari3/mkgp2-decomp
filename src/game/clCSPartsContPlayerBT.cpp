@@ -34,9 +34,9 @@ enum ContPlayerResource {
  * next race, choosing a figure. */
 enum ContSlotState { SLOT_ABSENT, SLOT_WAITING, SLOT_NEXT_RACE, SLOT_FIGURE };
 
-/* Value of sprite key 0x157A per icon state. */
+/* The state label (sprite key RES_VS_STATE_PREPARING) per icon state. */
 extern "C" const int g_contPlayerIconKeyByState[4] = {
-    0x157B, 0x157A, 0x1579, 0x157A
+    RES_VS_STATE_OUT, RES_VS_STATE_PREPARING, RES_VS_STATE_READY, RES_VS_STATE_PREPARING
 };
 
 struct SlotIcon {
@@ -67,6 +67,9 @@ struct SlotIcon {
     void SetState(int t);
 };
 
+/* What cabinet i of this group is doing, from the flow step it reports:
+ * still on the result screens, already waiting for the next race, or
+ * back at the figure (entry) screen. */
 static inline int QuerySlotState(int i) {
     int role = g_localPcbRole;
     int t = SLOT_ABSENT;
@@ -89,6 +92,8 @@ static inline int QuerySlotState(int i) {
     return t;
 }
 
+/* A cabinet that goes from the figure screen back to waiting is shown as
+ * ready and stays so (locked) until it leaves the group. */
 inline void SlotIcon::SetState(int t) {
     if (state == t) {
         return;
@@ -119,11 +124,11 @@ inline void SlotIcon::SetState(int t) {
         }
     }
     if (state != SLOT_WAITING && state != SLOT_FIGURE) {
-        anim->SetKey(0x156C, RES_BLANK);
+        anim->SetKey(RES_VS_SPINNER, RES_BLANK);
     } else {
-        anim->SetKey(0x156C, 0x156C);
+        anim->SetKey(RES_VS_SPINNER, RES_VS_SPINNER);
     }
-    anim->SetKey(0x157A, g_contPlayerIconKeyByState[state]);
+    anim->SetKey(RES_VS_STATE_PREPARING, g_contPlayerIconKeyByState[state]);
 }
 
 clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
