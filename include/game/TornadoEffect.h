@@ -33,6 +33,7 @@ void TornadoEffect_SetTargetLean(struct TornadoEffect *e, float v);
 void TornadoEffect_StartWarpTransit(struct TornadoEffect *e);
 void TornadoEffect_TriggerWheelScaleAnim(struct TornadoEffect *e, float v);
 void TornadoEffect_SetModelMatrix(struct TornadoEffect *e, const float *m);
+void TornadoEffect_SpawnHitEffect(struct TornadoEffect *e, float x, float y, float z, float centerX, float centerY, float centerZ, float scale);
 
 #ifdef __cplusplus
 }
