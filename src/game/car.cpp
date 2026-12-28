@@ -1497,7 +1497,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         this->steerInput = 0.0f;
         this->accelInput = 0.0f;
         this->brakeInput = 0.0f;
-        this->audio.p->PollCompletion(0.0f);
+        this->audio.p->SetLoopVolume(0.0f);
         this->audio.p->SetSurfaceSE(0, 0.0f, 0);
         this->tornado.p->SetTerrainTypes(0, 0);
         this->tornado.p->ResetTireStrength(0.0f, 0.0f);
@@ -1975,17 +1975,17 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
             mv4 = this->movement.p;
             cond = (mv4->airborne == 1) ? 0 : mv4->yawThresholdExceeded;
             if (cond == 1) {
-                this->audio.p->PollCompletion(1.0f);
+                this->audio.p->SetLoopVolume(1.0f);
                 this->tornado.p->SetTireStrengthAndRate(1.0f, 0.0f);
             } else {
-                this->audio.p->PollCompletion(0.0f);
+                this->audio.p->SetLoopVolume(0.0f);
                 this->tornado.p->SetTireStrengthAndRate(0.0f, 1.0f);
             }
         } else {
             if (this->stateBlock.p->damage.p->IsActive() == 1) {
                 this->tornado.p->SetTerrainTypes(0, 0);
             }
-            this->audio.p->PollCompletion(0.0f);
+            this->audio.p->SetLoopVolume(0.0f);
             this->audio.p->SetSurfaceSE(0, 0, 0.0f);
             this->tornado.p->ResetTireStrength(0.0f, 0.0f);
             this->tornado.p->SuppressTireEffect();
