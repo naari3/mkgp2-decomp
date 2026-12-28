@@ -43,9 +43,5 @@ void SpriteHandle_SetUV(int h, float *uv);
 }
 
 #include "game/types/ResCtrl.h"
-extern "C" {
-/* Methods of ResCtrl (C++ calls the members), by the C names their symbols
- * keep: the C units call these. */
-}
 
 #endif /* GAME_SPRITEHANDLE_H */
