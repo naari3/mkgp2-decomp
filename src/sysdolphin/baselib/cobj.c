@@ -15,9 +15,15 @@ int ref_width = 640;
 int ref_height = 480;
 
 HSD_CObjInfo hsdCObj = { CObjInfoInit };
-/* Assert texts of the dead-stripped HSD_CObjSetRefSize-style setter. */
-char lbl_804FC50C[14] = "ref_width > 0";
-char lbl_804FC51C[15] = "ref_height > 0";
+/* ASSUMED: the setter of the reference size. The linker drops it, only its two
+ * assert texts are in the image. */
+void HSD_CObjSetRefSize(int width, int height)
+{
+    ref_width = width;
+    ref_height = height;
+    HSD_ASSERT(100, ref_width > 0);
+    HSD_ASSERT(101, ref_height > 0);
+}
 
 /* ASSUMED: melee's cobj.h declares this function ahead of the others, and the
  * unit's constants start with a 0.5 that no function left in the image reads
