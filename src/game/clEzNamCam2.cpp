@@ -20,6 +20,8 @@
  * which puts the unit's .data on a 32-byte boundary (0x804E52C0). */
 short g_namCamTexCoords[16] __attribute__((aligned(32))) = {0};
 short g_namCamQuadPos[8] __attribute__((aligned(32))) = {0};
+static const float kNamCamNamePos[2] = {100.0f, 98.0f};
+static const float kNamCamModePos[2] = {139.0f, 150.0f};
 short g_namCamPhotoPosX = 305;
 short g_namCamPhotoPosY = 140;
 float g_namCamFrameScale = 1.0f;
@@ -32,8 +34,8 @@ inline void clMnTaskManager::AddCountdown(int id, int number) {
 static void NamCamDrawBorders() {
     ResCtrl rc;
     rc.mode = RESCTRL_TEV_COLOR;
-    rc.SetSize(lbl_806DA580, lbl_806DA584);
-    rc.Show(lbl_806DA588, lbl_806DA58C, lbl_806DA590);
+    rc.SetSize(640.0f, 480.0f);
+    rc.Show(320.0f, 240.0f, 1.0f);
     rc.SetColor(0x1BFFFF);
     rc.DrawOnce(0);
     const float (*a)[2] = kNamCamBorderA;
@@ -43,14 +45,14 @@ static void NamCamDrawBorders() {
         rc.resId = RES_NAMCAM_BG_TALL;
         float firstX = a[0][0];
         float firstY = a[0][1];
-        rc.Show(firstX, firstY, lbl_806DA590);
+        rc.Show(firstX, firstY, 1.0f);
         rc.DrawOnce(0);
         rc.Clear();
         rc.resId = RES_NAMCAM_BG_SQUARE;
         float y, x;
         x = b[0][0];
         y = b[0][1];
-        rc.Show(x, y, lbl_806DA590);
+        rc.Show(x, y, 1.0f);
         rc.DrawOnce(0);
     }
 }
@@ -61,13 +63,18 @@ inline void clEzNamCam2::CopyCapture() {
         GXTexModeSync();
         int width = g_backupData.panel.namCamOffsetX;
         int height = g_backupData.panel.namCamOffsetY;
+        /* The picture's rectangle on the screen, moved by the operator's offsets. */
+        float left = 100.75f;
+        float top = 38.0f;
+        float right = 243.25f;
+        float bottom = 202.0f;
         void *context = GetDisplayContext(GetDisplayBufferIndex());
         DrawNamCamImage(context,
             capture->buffers->pixels, 320, 240, 6,
-            (unsigned short)((int)lbl_806DA5B4 - width),
-            (unsigned short)((int)lbl_806DA5B8 - height),
-            (unsigned short)((int)lbl_806DA5BC - width),
-            (unsigned short)((int)lbl_806DA5C0 - height), 128, 128, 4);
+            (unsigned short)((int)left - width),
+            (unsigned short)((int)top - height),
+            (unsigned short)((int)right - width),
+            (unsigned short)((int)bottom - height), 128, 128, 4);
         G2D_Begin(0);
         if (camera == 1) PCBComm_ResendDisplayContext();
     }
@@ -92,9 +99,9 @@ void NamCamImage::Draw() {
     int y0 = (int)(140.0f + (float)-(120 - top));
     int y1 = (int)(140.0f + (float)(120 - bottom));
     int u0 = (int)(0.8f * (float)left);
-    int u1 = (int)(0.8f * (lbl_806DA588 - (float)right));
+    int u1 = (int)(0.8f * (320.0f - (float)right));
     int v0 = (int)(1.0666667f * (float)top);
-    int v1 = (int)(1.0666667f * (lbl_806DA58C - (float)bottom));
+    int v1 = (int)(1.0666667f * (240.0f - (float)bottom));
     g_namCamQuadPos[0] = x0; g_namCamQuadPos[1] = y0;
     g_namCamQuadPos[2] = x1; g_namCamQuadPos[3] = y0;
     g_namCamQuadPos[4] = x1; g_namCamQuadPos[5] = y1;
@@ -122,8 +129,8 @@ void NamCamImage::Draw() {
     GXSetArray(GX_VA_TEX0, g_namCamTexCoords, 4);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     short halfWidth;
-    halfWidth = (short)(lbl_806DA594 * g_namCamFrameScale);
-    halfHeight = (short)(lbl_806DA5F8[0] * g_namCamFrameScale);
+    halfWidth = (short)(160.0f * g_namCamFrameScale);
+    halfHeight = (short)(120.0f * g_namCamFrameScale);
     short x = g_namCamPhotoPosX;
     y = g_namCamPhotoPosY;
     xLeft = x - halfWidth;
@@ -141,16 +148,16 @@ clEzNamCamCount::~clEzNamCamCount() {}
 void clEzNamCamCount::Update() {
     ResCtrl rc;
     rc.resId = digit + RES_NAMCAM_DIGIT_0;
-    rc.Show(x, y, lbl_806DA590);
+    rc.Show(x, y, 1.0f);
     rc.SetColor(0xFFFFFF00 | (unsigned char)fade->Value());
     rc.SetScale(scale->Value());
     rc.DrawOnce(layer);
     if (timer == 15)
-        scale->Set(lbl_806DA5C8, lbl_806DA590, 5);
+        scale->Set(1.1f, 1.0f, 5);
     else if (timer == 40)
-        scale->Set(lbl_806DA590, lbl_806DA5D8, 5);
+        scale->Set(1.0f, 0.85f, 5);
     else if (timer == 45)
-        scale->Set(lbl_806DA5D8, lbl_806DA5DC, 15);
+        scale->Set(0.85f, 1.5f, 15);
     if (timer == 45) fade->Set(255, 0, 15);
     fade->Step();
     scale->Step();
@@ -183,13 +190,13 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     }
     text = new TextManager[3];
     text->font = 1;
-    text->SetPos(lbl_806DA570[0], lbl_806DA570[1]);
+    text->SetPos(kNamCamNamePos[0], kNamCamNamePos[1]);
     if (Sci2Card_IsCardInReader()) text->SetTextureW(g_playerData.name);
-    else text->SetTexture(kNamCamBlankName);
+    else text->SetTexture("　");
     text[1].color = 0xFFFFFFBF;
-    (text + 1)->SetScale(lbl_806DA5B0, lbl_806DA5B0);
+    (text + 1)->SetScale(1.25f, 1.25f);
     text[2].color = 0xFFFFFFBF;
-    (text + 2)->SetScale(lbl_806DA5B0, lbl_806DA5B0);
+    (text + 2)->SetScale(1.25f, 1.25f);
     /* One height for all the labels: with a local that is assigned only once,
      * or with both coordinates passed from the table, X is loaded first. */
     float y;
@@ -250,7 +257,7 @@ void clEzNamCam2::DrawLabels() {
         role = ((signed char *)SyncSlot_GetRecv())[player + 0x11];
     rc.Clear();
     rc.resId = kNamCamIcons[this->player][role];
-    rc.Show(lbl_806DA588, lbl_806DA598, lbl_806DA590);
+    rc.Show(320.0f, 144.0f, 1.0f);
     rc.SetScale(0.75f);
     rc.DrawOnce(1);
     rc.Clear();
@@ -258,18 +265,18 @@ void clEzNamCam2::DrawLabels() {
     int resource = RES_NAMCAM_FACE_LABEL_E;
     if (!english) resource = RES_NAMCAM_FACE_LABEL;
     rc.resId = resource;
-    rc.Show(kNamCamLabels[0], kNamCamLabels[1], lbl_806DA590);
+    rc.Show(kNamCamLabels[0], kNamCamLabels[1], 1.0f);
     rc.DrawOnce(1);
     rc.Clear();
     if (isEnglishVersion() == 0) resource = kNamCamPlayerLabels[player][0];
     else resource = kNamCamPlayerLabels[player][1];
     rc.resId = resource;
-    rc.Show(kNamCamLabels[2], kNamCamLabels[3], lbl_806DA590);
+    rc.Show(kNamCamLabels[2], kNamCamLabels[3], 1.0f);
     rc.DrawOnce(1);
     rc.Clear();
     if (isEnglishVersion() == 0) rc.resId = kNamCamModes[this->player][0];
     else rc.resId = kNamCamModes[this->player][1];
-    rc.Show(lbl_806DA578[0], lbl_806DA578[1], lbl_806DA590);
+    rc.Show(kNamCamModePos[0], kNamCamModePos[1], 1.0f);
     rc.DrawOnce(1);
     TextRenderer_Draw(TextRenderer_GetInstance(), text, 1);
 }
@@ -300,15 +307,15 @@ void clEzNamCam2::TickCountdown() {
             clMnTaskInterface *task = list->Find(id);
             if (task) {
                 clEzNamCamCount *counter = dynamic_cast<clEzNamCamCount *>(task);
-                counter->x = lbl_806DA5CC;
-                counter->y = lbl_806DA5D0;
+                counter->x = 108.0f;
+                counter->y = 180.0f;
             }
             list->AddCountdown(id + 1, number);
             task = list->Find(id + 1);
             if (task) {
                 clEzNamCamCount *counter = dynamic_cast<clEzNamCamCount *>(task);
-                counter->x = lbl_806DA5D4;
-                counter->y = lbl_806DA5D0;
+                counter->x = 532.0f;
+                counter->y = 180.0f;
             }
         }
         --number;
@@ -373,33 +380,6 @@ void clEzNamCam2::TickCountdown() {
     }
 }
 
-/* fakematch (assumed function): the photo position debug scene, rebuilt from
- * what it leaves behind (matching_rules §0, 2026-12-02 12:55Z: invented
- * print functions stay fakematches). Nothing in the game creates it, so the
- * linker drops its code, table and record; its coordinates, strings and
- * class name stay in the unit's .rodata (0x803BE5A4..0x803BE658). The bodies
- * are ours. */
-class clEzNamCamDebug : public clNamcamMenuInterface {
-public:
-    clEzNamCamDebug(int player) : clNamcamMenuInterface(player) {}
-    virtual ~clEzNamCamDebug() {}
-    virtual void Destroy() { delete this; }
-    virtual void Update();
-    virtual void Draw();
-};
-
-void clEzNamCamDebug::Draw() {
-    static const float kPos[4][2] = {
-        {160.0f, 400.0f}, {170.0f, 420.0f}, {200.0f, 400.0f}, {207.5f, 420.0f},
-    };
-    OverlayText((int)kPos[0][0], (int)kPos[0][1], 0, "PHOTO SCALE = %7.3f％", g_namCamFrameScale);
-    OverlayText((int)kPos[1][0], (int)kPos[1][1], 0, "PHOTO POS X = %d", g_namCamPhotoPosX);
-    OverlayText((int)kPos[2][0], (int)kPos[2][1], 0, "PHOTO POS Y = %d", g_namCamPhotoPosY);
-    OverlayText((int)kPos[3][0], (int)kPos[3][1], 0, "FRAME SCALE = %7.3f％", g_namCamFrameScale);
-}
-
-void clEzNamCamDebug::Update() {}
-
 /* The two sprite requests are written out member by member: with them the
  * function has 31 statements, one more than automatic inlining takes, so
  * clEzNamCam2::Draw calls it as the target does (docs/thread_tips.md, the 30
@@ -415,7 +395,7 @@ void clEzNamCam2::DrawPrompt() {
         rc.flag = 1;
         rc.x = kNamCamConfirm[0];
         rc.y = kNamCamConfirm[1];
-        rc.z = lbl_806DA590;
+        rc.z = 1.0f;
         rc.DrawOnce(1);
     }
     if (camera == 0) {
@@ -425,9 +405,9 @@ void clEzNamCam2::DrawPrompt() {
         if (!english) resource = RES_NAMCAM_UNAVAILABLE;
         rc.resId = resource;
         rc.flag = 1;
-        rc.x = lbl_806DA588;
-        rc.y = lbl_806DA594;
-        rc.z = lbl_806DA590;
+        rc.x = 320.0f;
+        rc.y = 160.0f;
+        rc.z = 1.0f;
         rc.DrawOnce(1);
     } else if (timer <= g_namCamSkipTime) {
         TextRenderer_Draw(TextRenderer_GetInstance(), text + 1, 1);
@@ -520,7 +500,7 @@ void clEzNamCam2::Update() {
                     GXInitTexObj(&image->texture, pixels, size[2], size[3],
                         GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, GX_FALSE);
                     GXInitTexObjLOD(&image->texture, GX_NEAR, GX_NEAR,
-                        lbl_806DA59C, lbl_806DA59C, lbl_806DA59C, GX_FALSE, GX_FALSE, GX_ANISO_1);
+                        0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
                     image->ready = 1;
                 }
                 capture->ready = 1;
@@ -533,8 +513,8 @@ void clEzNamCam2::Update() {
     unsigned int color = this->color | (unsigned char)fade->Value();
     overlay.Clear();
     overlay.mode = RESCTRL_TEV_COLOR;
-    overlay.SetSize(lbl_806DA580, lbl_806DA584);
-    overlay.Show(lbl_806DA588, lbl_806DA58C, lbl_806DA590);
+    overlay.SetSize(640.0f, 480.0f);
+    overlay.Show(320.0f, 240.0f, 1.0f);
     overlay.SetColor(color);
     overlay.DrawOnce(7);
 }
@@ -563,4 +543,62 @@ clNamcamMenuInterface::clNamcamMenuInterface(int whichPlayer) : capture(new NamC
     else if (CameraOff_Get() == 1) timer = g_namCamMenuTimeShort;
     else timer = g_namCamMenuTime;
     fade->Set(255, 0, 22);
+}
+
+/* ASSUMED: the photo position debug scene. Nothing in the game creates it, so
+ * the linker drops its code and tables, and what it leaves in the unit's data
+ * is the evidence: the class name and its base in the type records, the text
+ * positions of its constructor, the four format strings, and the first run of
+ * the constants (640, 480, 320, 240, 1.0, 160, 144, 0.0, the int conversion,
+ * 0.75, the blank name, 1.25), which stand in the order of these functions
+ * ahead of the ones that only clEzNamCam2 reads. It is an earlier form of
+ * clEzNamCam2 without the countdown and the capture. The bodies are ours. */
+class clEzNamCamDebug : public clNamcamMenuInterface {
+public:
+    TextManager *text;
+    clEzNamCamDebug(int player);
+    virtual ~clEzNamCamDebug() { ::delete[] text; }
+    virtual void Destroy() { delete this; }
+    virtual void Update();
+    virtual void Draw();
+};
+
+clEzNamCamDebug::clEzNamCamDebug(int player) : clNamcamMenuInterface(player) {
+    static const float kPos[4][2] = {
+        {160.0f, 400.0f}, {170.0f, 420.0f}, {200.0f, 400.0f}, {207.5f, 420.0f},
+    };
+    const float (*pos)[2] = isEnglishVersion() ? &kPos[2] : &kPos[0];
+    text = new TextManager[3];
+    text->SetTexture("　");
+    text[1].SetScale(1.25f, 1.25f);
+    text[1].SetPos(pos[0][0], pos[0][1]);
+    text[2].SetScale(1.25f, 1.25f);
+    text[2].SetPos(pos[1][0], pos[1][1]);
+}
+
+void clEzNamCamDebug::Draw() {
+    ResCtrl rc;
+    rc.resId = kNamCamIcons[player][0];
+    rc.Show(320.0f, 144.0f, 1.0f);
+    rc.SetScale(0.75f);
+    rc.DrawOnce(1);
+    OverlayText(0, 0, 0, "PHOTO SCALE = %7.3f％", g_namCamFrameScale);
+    OverlayText(0, 0, 0, "PHOTO POS X = %d", g_namCamPhotoPosX);
+    OverlayText(0, 0, 0, "PHOTO POS Y = %d", g_namCamPhotoPosY);
+    OverlayText(0, 0, 0, "FRAME SCALE = %7.3f％", g_namCamFrameScale);
+}
+
+void clEzNamCamDebug::Update() {
+    NamCamDrawBorders();
+    ResCtrl rc;
+    rc.resId = RES_NAMCAM_UNAVAILABLE;
+    rc.Show(320.0f, 160.0f, 1.0f);
+    rc.DrawOnce(1);
+    rc.Clear();
+    rc.resId = RES_NAMCAM_FACE_LABEL;
+    rc.Show(320.0f, 144.0f, 0.0f);
+    rc.DrawOnce(1);
+    rc.Clear();
+    rc.Show(g_namCamPhotoPosX, g_namCamPhotoPosY, 1.0f);
+    rc.DrawOnce(1);
 }

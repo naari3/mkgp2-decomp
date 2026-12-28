@@ -16,7 +16,7 @@
  * does not build with the sysdolphin class headers (see below). */
 extern HSD_JObjInfo hsdJObj;
 extern MObjClassView hsdMObj;
-char *g_mobjLoadOwner;
+unsigned char *g_mobjLoadOwner;
 
 /* sysdolphin/baselib/class.h declares these on HSD's class types; this unit passes its MObjClassView / HSD_JObjInfo views ("illegal implicit conversion") */
 extern "C" int hsdObjIsDescendantOf(void *obj, void *info);
@@ -89,7 +89,7 @@ int MObj_InitMember(MObjView *self, void *desc) {
     if (result != 0) {
         return result;
     }
-    self->ext.owner = (unsigned int)g_mobjLoadOwner;
+    self->ext.owner = g_mobjLoadOwner;
     return 0;
 }
 
@@ -102,10 +102,9 @@ void MObj_ClassInit() {
  * and alpha by the owning model's RGBA. */
 void *MObj1_TEVStateInit(MObjView *self, void *tobjTop, void **list) {
     HSD_TExp *parent = (HSD_TExp *)g_modelMObjClassInfo.setupTev(self, tobjTop, list);
-    /* the word at 0x20 is the address of the owning MJObj's rgba */
-    HSD_TExp *color = HSD_TExpCnst((unsigned char *)self->ext.owner, 1, 0, (HSD_TExp **)list);
+    HSD_TExp *color = HSD_TExpCnst(self->ext.owner, 1, 0, (HSD_TExp **)list);
     HSD_TExp *result;
-    HSD_TExp *alpha = HSD_TExpCnst((unsigned char *)self->ext.owner + 3, 6, 0, (HSD_TExp **)list);
+    HSD_TExp *alpha = HSD_TExpCnst(&self->ext.owner[3], 6, 0, (HSD_TExp **)list);
     result = HSD_TExpTev((HSD_TExp **)list);
     HSD_TExpOrder(result, 0, 4);
     HSD_TExpColorOp(result, 1, 0, 1, 1);
@@ -128,13 +127,13 @@ extern "C" void clModelM_Construct(AnimRow *row, HSD_JObj **outModel, HSD_JObj *
     HSD_JObj *jobj;
     void *heap;
     char *model;
-    char *saved;
+    unsigned char *saved;
 
     model = hsdNew(&g_mjobjClassInfo);
     heap = HSD_MObjGetDefaultClass();
     HSD_MObjSetDefaultClass(&g_mobj1ClassInfo);
     saved = g_mobjLoadOwner;
-    g_mobjLoadOwner = model + 0x88;
+    g_mobjLoadOwner = ((MJObj *)model)->rgba;
     jobj = (HSD_JObj *)HSD_JObjLoadJoint(row->descriptor);
     HSD_JObjAddAnimAll(jobj, row->joint != 0 ? *row->joint : 0,
                 row->material != 0 ? *row->material : 0,

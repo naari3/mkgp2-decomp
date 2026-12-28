@@ -741,7 +741,7 @@ void MakeColorGenTExp(u32 lightmap, HSD_TObj* tobj, HSD_TExp** c,
 {
     HSD_TObjTev* tev = tobj->tev;
     u8* in;
-    HSD_TExp *e0, *tmp;
+    HSD_TExp *e0, *pass;
     int i;
 
     HSD_TExp* konst_rgb;
@@ -905,48 +905,48 @@ void MakeColorGenTExp(u32 lightmap, HSD_TObj* tobj, HSD_TExp** c,
                 exp[i] = konst_a;
                 break;
             case TOBJ_TEV_CC_TEX0_RGB:
-                tmp = HSD_TExpTev(list);
-                HSD_TExpOrder(tmp, NULL, GX_COLOR_NULL);
-                HSD_TExpColorOp(tmp, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1,
+                pass = HSD_TExpTev(list);
+                HSD_TExpOrder(pass, NULL, GX_COLOR_NULL);
+                HSD_TExpColorOp(pass, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1,
                                 GX_ENABLE);
-                HSD_TExpColorIn(tmp, HSD_TE_0, HSD_TEXP_ZERO, HSD_TE_0,
+                HSD_TExpColorIn(pass, HSD_TE_0, HSD_TEXP_ZERO, HSD_TE_0,
                                 HSD_TEXP_ZERO, HSD_TE_0, HSD_TEXP_ZERO,
                                 HSD_TE_RGB, reg0_rgb);
                 sel[i] = HSD_TE_RGB;
-                exp[i] = tmp;
+                exp[i] = pass;
                 break;
             case TOBJ_TEV_CC_TEX0_AAA:
-                tmp = HSD_TExpTev(list);
-                HSD_TExpOrder(tmp, NULL, GX_COLOR_NULL);
-                HSD_TExpColorOp(tmp, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1,
+                pass = HSD_TExpTev(list);
+                HSD_TExpOrder(pass, NULL, GX_COLOR_NULL);
+                HSD_TExpColorOp(pass, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1,
                                 GX_ENABLE);
-                HSD_TExpColorIn(tmp, HSD_TE_0, HSD_TEXP_ZERO, HSD_TE_0,
+                HSD_TExpColorIn(pass, HSD_TE_0, HSD_TEXP_ZERO, HSD_TE_0,
                                 HSD_TEXP_ZERO, HSD_TE_0, HSD_TEXP_ZERO,
                                 HSD_TE_X, reg0_a);
                 sel[i] = HSD_TE_RGB;
-                exp[i] = tmp;
+                exp[i] = pass;
                 break;
             case TOBJ_TEV_CC_TEX1_RGB:
-                tmp = HSD_TExpTev(list);
-                HSD_TExpOrder(tmp, NULL, GX_COLOR_NULL);
-                HSD_TExpColorOp(tmp, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1,
+                pass = HSD_TExpTev(list);
+                HSD_TExpOrder(pass, NULL, GX_COLOR_NULL);
+                HSD_TExpColorOp(pass, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1,
                                 GX_ENABLE);
-                HSD_TExpColorIn(tmp, HSD_TE_0, HSD_TEXP_ZERO, HSD_TE_0,
+                HSD_TExpColorIn(pass, HSD_TE_0, HSD_TEXP_ZERO, HSD_TE_0,
                                 HSD_TEXP_ZERO, HSD_TE_0, HSD_TEXP_ZERO,
                                 HSD_TE_RGB, reg1_rgb);
                 sel[i] = HSD_TE_RGB;
-                exp[i] = tmp;
+                exp[i] = pass;
                 break;
             case TOBJ_TEV_CC_TEX1_AAA:
-                tmp = HSD_TExpTev(list);
-                HSD_TExpOrder(tmp, NULL, GX_COLOR_NULL);
-                HSD_TExpColorOp(tmp, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1,
+                pass = HSD_TExpTev(list);
+                HSD_TExpOrder(pass, NULL, GX_COLOR_NULL);
+                HSD_TExpColorOp(pass, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1,
                                 GX_ENABLE);
-                HSD_TExpColorIn(tmp, HSD_TE_0, HSD_TEXP_ZERO, HSD_TE_0,
+                HSD_TExpColorIn(pass, HSD_TE_0, HSD_TEXP_ZERO, HSD_TE_0,
                                 HSD_TEXP_ZERO, HSD_TE_0, HSD_TEXP_ZERO,
                                 HSD_TE_X, reg1_a);
                 sel[i] = HSD_TE_RGB;
-                exp[i] = tmp;
+                exp[i] = pass;
                 break;
             default:
                 HSD_ASSERT(1359, 0);
@@ -995,26 +995,26 @@ void MakeColorGenTExp(u32 lightmap, HSD_TObj* tobj, HSD_TExp** c,
                 exp[i] = konst_a;
                 break;
             case TOBJ_TEV_CA_TEX0_A:
-                tmp = HSD_TExpTev(list);
-                HSD_TExpOrder(tmp, NULL, GX_COLOR_NULL);
-                HSD_TExpAlphaOp(tmp, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1,
+                pass = HSD_TExpTev(list);
+                HSD_TExpOrder(pass, NULL, GX_COLOR_NULL);
+                HSD_TExpAlphaOp(pass, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1,
                                 GX_ENABLE);
-                HSD_TExpAlphaIn(tmp, HSD_TE_0, HSD_TEXP_ZERO, HSD_TE_0,
+                HSD_TExpAlphaIn(pass, HSD_TE_0, HSD_TEXP_ZERO, HSD_TE_0,
                                 HSD_TEXP_ZERO, HSD_TE_0, HSD_TEXP_ZERO,
                                 HSD_TE_X, reg0_a);
                 sel[i] = HSD_TE_A;
-                exp[i] = tmp;
+                exp[i] = pass;
                 break;
             case TOBJ_TEV_CA_TEX1_A:
-                tmp = HSD_TExpTev(list);
-                HSD_TExpOrder(tmp, NULL, GX_COLOR_NULL);
-                HSD_TExpAlphaOp(tmp, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1,
+                pass = HSD_TExpTev(list);
+                HSD_TExpOrder(pass, NULL, GX_COLOR_NULL);
+                HSD_TExpAlphaOp(pass, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1,
                                 GX_ENABLE);
-                HSD_TExpAlphaIn(tmp, HSD_TE_0, HSD_TEXP_ZERO, HSD_TE_0,
+                HSD_TExpAlphaIn(pass, HSD_TE_0, HSD_TEXP_ZERO, HSD_TE_0,
                                 HSD_TEXP_ZERO, HSD_TE_0, HSD_TEXP_ZERO,
                                 HSD_TE_X, reg1_a);
                 sel[i] = HSD_TE_A;
-                exp[i] = tmp;
+                exp[i] = pass;
                 break;
             default:
                 HSD_ASSERT(1432, 0);

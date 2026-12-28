@@ -1095,10 +1095,8 @@ static void SetupSharedVtxModelMtx(HSD_PObj* pobj, Mtx vmtx, Mtx pmtx,
 
     flags |= GetSetupFlags(jobj, rendermode);
 
-#ifdef MUST_MATCH
-    if (flags | SETUP_JOINT0)
-#endif
-    {
+    /* `|` as in melee: always true. */
+    if (flags | SETUP_JOINT0) {
         GXSetCurrentMtx(GX_PNMTX0);
         GXLoadPosMtxImm(pmtx, GX_PNMTX0);
         HSD_PerfCountMtxLoad();
@@ -1115,10 +1113,7 @@ static void SetupSharedVtxModelMtx(HSD_PObj* pobj, Mtx vmtx, Mtx pmtx,
             }
         }
     }
-#ifdef MUST_MATCH
-    if (flags | SETUP_JOINT1)
-#endif
-    {
+    if (flags | SETUP_JOINT1) {
         ///@todo Unused stack
         u8 _[4];
         HSD_JObjSetupMatrix(pobj->u.jobj);

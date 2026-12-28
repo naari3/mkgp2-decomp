@@ -1775,14 +1775,14 @@ extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
 }
 extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src) {
     if (mobj != 0 && src != 0) {
-        if (mobj->buf == 0) {
-            mobj->buf = hsdAllocMemPiece(0xc);
-            if (mobj->buf == 0) {
+        if (mobj->pe == 0) {
+            mobj->pe = hsdAllocMemPiece(0xc);
+            if (mobj->pe == 0) {
                 return;
             }
         }
-        MOBJBUF_ASSERT(mobj->buf);
-        memcpy(mobj->buf, src, 0xc);
+        MOBJBUF_ASSERT(mobj->pe);
+        memcpy(mobj->pe, src, 0xc);
     }
 }
 extern "C" {
@@ -1831,7 +1831,7 @@ extern "C" void MObjDefaultClass_Restore(void) {
 
 extern "C" void MObj_SetAdjustColorAlpha(HSD_MObj *mobj, unsigned char alpha) {
     if (hsdObjIsDescendantOf(mobj, &g_adjustColorMObjClass)) {
-        mobj->adjustAlpha = alpha;
+        ((MObjView *)mobj)->ext.color[3] = alpha; /* its TEV constant alpha */
     }
 }
 

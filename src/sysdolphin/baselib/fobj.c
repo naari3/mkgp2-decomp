@@ -476,12 +476,7 @@ void HSD_FObjInterpretAnim(HSD_FObj* fobj, void* obj,
                     break;
                 }
                 FObjUpdateAnim(fobj, obj, obj_update);
-                state =
-#ifdef MUST_MATCH
-                    state =
-#endif
-                        5;
-                HSD_FObjSetState(fobj, state);
+                HSD_FObjSetState(fobj, state = 5);
                 return;
             }
             case 5: {

@@ -54,7 +54,7 @@ void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 #include "game/clGame.h"
 #include "game/types/clGame.h"
 #include "game/TCPConn.h"
-void *DVDGetFSTLocation(); /* with dolphin/dvd.h the code changes */
+#include "dolphin/dvd.h"
 #include "triforce/acsocket.h"
 #include "triforce/amsrv.h"
 unsigned char BootPCBCheck_Poll(void); /* defined int; read as int (PCBCheck.h form) the caller changes */
@@ -171,7 +171,7 @@ extern "C" int HeapStats_DumpForTag(const char *tag, int previous)
     MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);
     total /= 1024;
     used /= 1024;
-    DebugPrintf("all   %d[kb] %f[Mb] %s\n", total, tag, (float)total / 1024.0f);
+    DebugPrintf("all   %d[kb] %f[Mb] %s\n", total, (float)total / 1024.0f, tag);
     DebugPrintf("max   %d[kb]\n", used);
     DebugPrintf("block %d\n", count);
     return 0;

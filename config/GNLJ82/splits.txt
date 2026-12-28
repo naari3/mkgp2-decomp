@@ -2987,9 +2987,6 @@ game/clEzMenu.cpp:
 	.sdata      start:0x806CFFF0 end:0x806D0010
 	.sdata2     start:0x806DA550 end:0x806DA570
 
-game/autodata/sdata2_806DA570.c:
-	.sdata2     start:0x806DA570 end:0x806DA600
-
 game/clEzNamCam2.cpp:
 	extab       start:0x80016FB4 end:0x800173D8
 	extabindex  start:0x80028D24 end:0x80028E44
@@ -2998,6 +2995,7 @@ game/clEzNamCam2.cpp:
 	.data       start:0x804E52B4 end:0x804E53B0
 	.sdata      start:0x806D0010 end:0x806D0050
 	.sbss       start:0x806D1960 end:0x806D1968
+	.sdata2     start:0x806DA570 end:0x806DA600
 
 game/clEzTop.cpp:
 	extab       start:0x800173D8 end:0x800174E4
@@ -4295,18 +4293,10 @@ Runtime.PPCEABI.H/ptmf.c:
 	.rodata     start:0x803F1C68 end:0x803F1C78
 
 Runtime.PPCEABI.H/MWRTTI.cpp:
-	extab       start:0x8001F2A8 end:0x8001F2B0
-	extabindex  start:0x8002BB5C end:0x8002BB68
-	.text       start:0x80271340 end:0x802715A4
-	.rodata     start:0x803F1C78 end:0x803F1C9C
-
-game/autodata/rodata_803F1C9C.c:
-	.rodata     start:0x803F1C9C end:0x803F1CC8
-
-Runtime.PPCEABI.H/MWRTTI_bad_cast.cpp:
-	extab       start:0x8001F2B0 end:0x8001F2B8
-	extabindex  start:0x8002BB68 end:0x8002BB74
-	.text       start:0x802715A4 end:0x8027160C
+	extab       start:0x8001F2A8 end:0x8001F2B8
+	extabindex  start:0x8002BB5C end:0x8002BB74
+	.text       start:0x80271340 end:0x8027160C
+	.rodata     start:0x803F1C78 end:0x803F1CC8
 	.data       start:0x804F47A8 end:0x804F47C8
 	.sdata      start:0x806D0B68 end:0x806D0B78
 
@@ -4891,14 +4881,12 @@ sysdolphin/baselib/lobj.c:
 	.sbss       start:0x806D2160 end:0x806D217C
 	.sdata2     start:0x806DCBE0 end:0x806DCC08
 
-sysdolphin/baselib/cobj_constants.c:
-	.sdata2     start:0x806DCC08 end:0x806DCC58
-
 sysdolphin/baselib/cobj.c:
 	.text       start:0x802C6430 end:0x802C8B48
 	.data       start:0x804FC4C8 end:0x804FC620
 	.sdata      start:0x806D0D48 end:0x806D0D68
 	.sbss       start:0x806D2180 end:0x806D2188
+	.sdata2     start:0x806DCC08 end:0x806DCC58
 
 sysdolphin/baselib/fobj.c:
 	.text       start:0x802C8B48 end:0x802CA77C

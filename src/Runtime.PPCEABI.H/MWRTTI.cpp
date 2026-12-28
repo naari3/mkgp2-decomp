@@ -69,3 +69,12 @@ extern "C" void* __dynamic_cast(void* ptr, long vtoffset, const std::type_info* 
 	}
 	return NULL;
 }
+
+/* ASSUMED: the image has the type name of std::exception ahead of bad_cast's.
+ * bad_cast's own table gives the other order; a function behind
+ * __dynamic_cast that names std::exception's type gives this one. The linker
+ * dropped the function; its name and body are ours. */
+const std::type_info& __exception_type()
+{
+	return typeid(std::exception);
+}

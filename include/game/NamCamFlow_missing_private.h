@@ -23,20 +23,6 @@ void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short 
 int PCBComm_ResendDisplayContext(void);
 int NamCam_PollImage(char **outData, unsigned int *outSize);
 int NamCam_LoadImage(void *imageData, void *dst, void *info);
-extern const float lbl_806DA580; /* 640.0f */
-extern const float lbl_806DA584; /* 480.0f */
-extern const float lbl_806DA58C; /* 240.0f */
-extern const float lbl_806DA5B4; /* 100.75f */
-extern const float lbl_806DA5B8; /* 38.0f */
-extern const float lbl_806DA5BC; /* 243.25f */
-extern const float lbl_806DA5C0; /* 202.0f */
-extern const float lbl_806DA5E0; /* 16.0f */
-extern const float lbl_806DA5E4; /* 12.0f */
-extern const float lbl_806DA5E8; /* 305.0f */
-extern const float lbl_806DA5EC; /* 140.0f */
-extern const float lbl_806DA5F0; /* 0.8f */
-extern const float lbl_806DA5F4; /* 1.06667f */
-extern const float lbl_806DA5F8[2]; /* {120, 0} */
 #ifdef __MWERKS__ /* elsewhere kNamCamBorderA/B are defined under these names (NamCamFlow_layout_private.h) */
 extern const float kNamCamBorderA[4][2], kNamCamBorderB[4][2];
 #endif

@@ -553,9 +553,9 @@ void HSD_ViewingRectAddSphere(HSD_ViewingRect* rect, Vec3* position,
             radius = (b + e) / a;
         }
     } else {
-        Vec3 tmp;
-        VECScale(&rect->eye_vn, &tmp, dot);
-        VECSubtract(&o2p, &tmp, &e2p);
+        Vec3 eye_part;
+        VECScale(&rect->eye_vn, &eye_part, dot);
+        VECSubtract(&o2p, &eye_part, &e2p);
         x = VECDotProduct(&rect->right_v, &e2p);
         y = VECDotProduct(&rect->up_v, &e2p);
     }

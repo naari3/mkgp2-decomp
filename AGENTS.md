@@ -34,14 +34,16 @@ downloaded.
    `build/binutils` and `build/tools` yourself and ALWAYS configure with
    `python3 configure.py --binutils build/binutils --compilers build/compilers --wrapper build/tools/wibo`
    (a bare `configure.py` then makes ninja try to download and fail).
-4. `python3 tools/fetch_msl.py`, then configure again. Seven TUs include the
+4. `python3 tools/fetch_msl.py`, then configure again. About 150 TUs (every
+   `MslObject` in configure.py; seven when this was first written) include the
    genuine Metrowerks MSL C++ headers, which are fetched into
    `build/msl_cw25` and are never committed. Without them `main.dol` still
    builds OK but those TUs fall back to the target objects and the function
    count is lower.
 5. Check: `ninja` ends with `build/GNLJ82/main.dol: OK`, and
-   `build/GNLJ82/report.json` says 7518 of 7612 functions matched (main of
-   2026-11-12). Do not touch source before this holds.
+   `build/GNLJ82/report.json` says 7612 of 7612 functions matched (checked
+   2026-12-28; it said 7518 on 2026-11-12). Do not touch source before this
+   holds.
 6. Optional: `sh tools/install_mweppc.sh` (compiler source for diagnosis,
    below), `sh tools/install_githooks.sh <side>` (board messages after every
    pull; sides `n3`, `om`, `sh`, section 4).

@@ -357,7 +357,7 @@ nsEffectSpeed::clActionMueScale/clAction/clActionSpeedScale converted together i
 ## r7_c11_20261111
 Source: Codex worker r7_c11_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clGameSingle converted in game/RaceScene_RenderPass.cpp, merging FrameUpdate/Dtor/Init. Deferred reverse definitions plus compiler RTTI/vtable and pooled literal strings preserve all four native methods and seven owned sections at 100%; clang OK and full DOL SHA-1 unchanged. Split the old compound string-pool symbol into actual literal boundaries to eliminate R_PPC_NONE pseudo-relocation mismatches (existing matching_rules section 5 rule). No new compiler rule discovered.
+clGameSingle converted in game/RaceScene_RenderPass (now `clGameSingle::Draw`).cpp, merging FrameUpdate/Dtor/Init. Deferred reverse definitions plus compiler RTTI/vtable and pooled literal strings preserve all four native methods and seven owned sections at 100%; clang OK and full DOL SHA-1 unchanged. Split the old compound string-pool symbol into actual literal boundaries to eliminate R_PPC_NONE pseudo-relocation mismatches (existing matching_rules section 5 rule). No new compiler rule discovered.
 
 ## r7_c13_20261111
 Source: Codex worker r7_c13_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -372,7 +372,7 @@ clCGameDemoRB converted in game/ChallengeDemoUra.cpp with canonical clCGameDemo/
 ## r7_c20_20261111
 Source: Codex worker r7_c20_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clCSKartModel converted in game/KartPreview.c without merging PreviewModel.c: inline base dtor plus external base Draw preserves the existing base table, while global: on the compiler-emitted base RTTI lets the untouched table reference it. Deferred reverse definitions and pooled ctor literals retain text/string order. All 12 methods and six sections 100%; DATA_ALIGN4_WEAK_TUS for 8048EACC start, clang OK, full DOL SHA-1 unchanged. Uses existing rules; no new compiler-source rule.
+clCSKartModel converted in game/KartPreview.c (now `game/KPPlayerKart.cpp`) without merging PreviewModel.c: inline base dtor plus external base Draw preserves the existing base table, while global: on the compiler-emitted base RTTI lets the untouched table reference it. Deferred reverse definitions and pooled ctor literals retain text/string order. All 12 methods and six sections 100%; DATA_ALIGN4_WEAK_TUS for 8048EACC start, clang OK, full DOL SHA-1 unchanged. Uses existing rules; no new compiler-source rule.
 
 ## r7_c24_20261111
 Source: Codex worker r7_c24_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -470,7 +470,7 @@ alignment. The existing EXTAB_ALIGN4_TUS rule restores its linked address.
 
 ### clGameBattle and clGameWorld (GC/1.3.2, 2026-12-01, landed)
 
-`src/game/clGameBattle.cpp` replaces `VSMode_FrameUpdate.c` (a `_pN`
+`src/game/clGameBattle.cpp` replaces `VSMode_FrameUpdate (now `clGameBattle::Update`).c` (a `_pN`
 patchwork of four C/C++ parts) and `BtMode_BaseDtor.c`; it owns `.text`
 0x8009E0D4..0x800A06D0, `.rodata` 80320960..80321178, `.data`
 8040E728..8040E780 and the two records at `.sdata` 806CF150..806CF160
@@ -500,7 +500,7 @@ literal in place (the code used `pool + offset` from the table before).
   view and matches.
 - Draw is still `RaceScene_RenderFrame` in its own unit (0x8009DD64, same
   original TU, lower address) and is renamed in; merging it is open.
-- `RaceScene_RenderPass.cpp` and `TaMode_FrameUpdate.cpp` still declare a
+- `RaceScene_RenderPass (now `clGameSingle::Draw`).cpp` and `TaMode_FrameUpdate.cpp` still declare a
   one-slot clGameWorld of their own; their weak copies are dropped.
 
 ### clCSSceneAttract and its pages (GC/2.6, 2026-12-01, landed)
@@ -538,7 +538,7 @@ How it matches:
   clCSPartsRanking::Draw, "TIME ATTACK RANKING", sit after its name) and the
   text order of the page members. Within a class our members come out in
   vtable order and the target has Release, dtor, Update, IsDone, Draw;
-  `tools/text_order.json` lists the whole unit, which also moves
+  `tools/text_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) lists the whole unit, which also moves
   clTaskInterface's members and 0x80157820/50/C8 back after the pages (the
   "four exports land early" problem of the earlier attempt).
 - **Code under the class actions uses the end-of-file pragma state.** One
@@ -667,9 +667,9 @@ the clCDispInterface table; the base destructor is the last function.
 
 `game/clMrrDisp2.cpp` (the rival faces over the course bar) replaces six
 units: `fn_80242DEC.c` and `fn_80242E04.c` (slots 3 and 2, written as C over
-a `SelectionSlots` view), `fn_80242E80.cpp` (slot 1), `clMrrDisp2_CalcCenter.cpp`
-(`calcCenter`, named by its own error string), `clMrrDisp2_UpdateFaces.cpp`, and
-`clMrrDisp2_SetPath.cpp`, which already emitted clMrrFace and clMrrCaution. The
+a `SelectionSlots` view), `fn_80242E80.cpp` (slot 1), `clMrrDisp2_CalcCenter (now `clMrrDisp2::CalcCenter`).cpp`
+(`calcCenter`, named by its own error string), `clMrrDisp2_UpdateFaces (now `clMrrDisp2::UpdateFaces`).cpp`, and
+`clMrrDisp2_SetPath (now `clMrrDisp2::SetPath`).cpp`, which already emitted clMrrFace and clMrrCaution. The
 three private headers (`RivalMarkerPrivate.h`, `SelectionSlotsPrivate.h`,
 `ItemListHudPrivate.h`) were four views of the same object and are gone;
 `ItemListHud : HudPart` with its dummy `_keyH` slot is the class now.
@@ -681,8 +681,8 @@ three private headers (`RivalMarkerPrivate.h`, `SelectionSlotsPrivate.h`,
   already was `-inline deferred,noauto`, so the merged file only needed the
   new functions appended in reverse address order.
 - Flags that differed between the merged units are per function now:
-  `#pragma fp_contract off` around `clMrrDisp2_UpdateFaces`, `#pragma use_lmw_stmw off`
-  from `clMrrDisp2_CalcCenter` to the end. Under deferred generation the pragma state
+  `#pragma fp_contract off` around `clMrrDisp2_UpdateFaces` (now `clMrrDisp2::UpdateFaces`), `#pragma use_lmw_stmw off`
+  from `clMrrDisp2_CalcCenter` (now `clMrrDisp2::CalcCenter`) to the end. Under deferred generation the pragma state
   of each definition is kept.
 - The leaf `Start` has no exception table entry in the target and gets none
   from the compiler either; `extab_renumber.py` mapped the 12 entries.
@@ -797,7 +797,7 @@ definition. `FlowCardCheck_hooks.cpp` stays a separate unit.
 
 ### clMiyoshi (GC/1.3.2, 2026-12-01)
 
-`game/clMiyoshiCardCreate.c` (a C file with a C++ region) now declares
+`game/clMiyoshiCardCreate.c` (now `game/clMiyoshiCardCreate.cpp`) (a C file with a C++ region) now declares
 `class clMiyoshi : public clJobRunner`; built with `-RTTI on -rostr -inline
 deferred`, definitions reversed, the hand-written names, base list and table
 removed, and the unit takes `.sdata` 0x806CEEC0..0x806CEEF0 (Draw's four
@@ -814,7 +814,7 @@ with real members; the six views (`CharaView`, `CharaDrawView`, `DtorView`,
 the destructor and `Draw` still use a view type, see below), and `InitSprite`
 merged into `CharaSprite`. Built with `-RTTI on -rostr -inline deferred`,
 definitions in reverse address order, the joint name a literal in
-`CharaSelect_SetupCharacterDisplay`, `~ResCtrl() {}` inline (the class
+`CharaSelect_SetupCharacterDisplay` (now `clFlowChara::SetupCharacterDisplay`), `~ResCtrl() {}` inline (the class
 destructor must not call it; the constructor's cleanup still names the weak
 copy). The unit takes `.sdata` 0x806CFDC0..0x806CFDD0 (the two records).
 
@@ -829,9 +829,9 @@ copy). The unit takes `.sdata` 0x806CFDC0..0x806CFDD0 (the two records).
 
 ### clFlowCup (2026-12-01)
 
-`game/clFlowCup.c` (built as C++) now declares `class clFlowCup : public
+`game/clFlowCup.c` (now `game/clFlowCup.cpp`) (built as C++) now declares `class clFlowCup : public
 clFlowProcess` with one layout: the nine tiles at 0x20 are
-`{state, timer, frame, sprite}` rows (as `CupTile_StateChange.cpp` already
+`{state, timer, frame, sprite}` rows (as `CupTile_StateChange (now `clFlowCup::SetTileState`).cpp` already
 had them), followed by the music sprite, its state and the selected track
 at 0xB0..0xC0; the old Draw/Update view had them shifted as `CupSlot` at
 0x2C, the constructor's `CupFlow` view as `int[9][4]`. The unit takes
@@ -982,7 +982,7 @@ teSingleton<clPlaneHitManager>` (the special collision faces of a course,
 one `SpecialFaceNative` per face in a vector of pointers, and the ray casts
 against them) and replaced `SpecialFaceMesh_Dtor.cpp` (GC/1.3.2),
 `SpecialFaceMesh_Ctor.cpp`, `SpecialFace_Init.cpp`,
-`SpecialFace_BuildPlaneAndEdges.cpp`, `SpecialFaceMesh_Raycast.cpp` (GC/2.6)
+`SpecialFace_BuildPlaneAndEdges (now `SpecialFaceNative::BuildPlaneAndEdges`).cpp`, `SpecialFaceMesh_Raycast.cpp` (GC/2.6)
 and the autodata `rodata_80311BA8.c`, the head of `rodata_80311C30.c` and
 pieces of `data_803FE078.c` and `sdata_806CEF88.c`. One GC/2.6 unit with
 `-inline deferred,auto`; the old destructor compiles the same under 2.6.
@@ -1002,7 +1002,7 @@ pieces of `data_803FE078.c` and `sdata_806CEF88.c`. One GC/2.6 unit with
 - The literals ("vector::insert length error", the thrown type string,
   "vector::reserve length error") replace the old extern string labels.
 - **Solved 2026-12-02** (no order tables, `-sym on`): SpecialFaceNative's
-  constructor (`SpecialFace_Init`) and `SpecialFace_BuildPlaneAndEdges` are
+  constructor (`SpecialFace_Init`) and `SpecialFace_BuildPlaneAndEdges` (now `SpecialFaceNative::BuildPlaneAndEdges`) are
   `inline` definitions in the .cpp, FacePtrVec with `~FacePtrVec() {}` in
   class and the Reserve/InsertFill helpers are in `game/FacePtrVec.h`, the
   base is `game/types/teSingleton.h`. The constructor (dont_inline, so it
@@ -1374,7 +1374,7 @@ normal mode, `-rostr`, default compiler): `GameModeBase_FrameUpdate2.cpp`,
 - Where its `.data` ends: `kRaceParamsTable` follows the vtable, and a
   normal-mode unit emits its vtable after all of its own data, so the table
   is not this unit's. It stays in `autodata/data_8040E7D0.c`; most likely it
-  is the first object of `RaceScene_RenderPass.cpp`, which reads it.
+  is the first object of `RaceScene_RenderPass (now `clGameSingle::Draw`).cpp`, which reads it.
 - Leaf functions without a frame (`GetPlayerCarBySlot`,
   `RaceScene_ClearPlayerSlotPointers`, `GetCourseDataPtr`) get no extab entry
   even with `-Cpp_exceptions on`, which is why the old units of those had
@@ -1415,7 +1415,7 @@ GC/2.6 (checked by switching their `mw_version`), so one compiler is fine.
   deferred mode gives the reverse (the derived name first, as for the
   clFlowGpPlease/clFlowProcess pair).
 - Landed (middle lane, 2026-12-01): `src/game/clFlowGpPlease.cpp` is the
-  deferred draft with two marked fakematches. `tools/text_order.json` puts
+  deferred draft with two marked fakematches. `tools/text_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) puts
   the seven inline functions after the constructor in the target's order,
   and three never-called `dynamic_cast<void *>` probes at the end of the
   file (clFlowGpPlease, clFlowProcess, clMenuNode) allocate the names in the
@@ -1450,9 +1450,9 @@ GC/2.6 (checked by switching their `mw_version`), so one compiler is fine.
 `src/game/clInputJAMMA.cpp` holds `class clInputJAMMA : public
 clInputInterface` (the player input read from the JVS board: axes, button
 masks, analog calibration and the JVS poll), 0x80039154..0x80039A78. It
-replaces ten units (`InputObj.c`, `InputObj_ReadRawInput.c`,
+replaces ten units (`InputObj.c`, `InputObj_ReadRawInput (now `clInputJAMMA::Read`).c`,
 `JvsInput_Calibration.c`, `InputObj_Ctor.c`, `InputObj_Ctor_Internal.c`,
-`JvsInput_TickPoll.c`, `InputMgr_TeardownStub.c`, `JvsInputReset.c`,
+`JvsInput_TickPoll.c`, `InputMgr_TeardownStub (now `clInputJAMMA::Finalize`).c`, `JvsInputReset.c`,
 `JvsInputPoll.c`, `JvsInputClear.c`, all C) and takes `.data`
 0x803F5720..0x803F5788 (`kRawGameMap_Raw0`, base list, vtable) and `.sdata`
 0x806CED78..0x806CED88 (the two records) out of autodata. Matched on the
@@ -1525,7 +1525,7 @@ About 30 minutes, 4 compiles.
 > list.
 
 `src/game/clItemBoxManager.cpp` is the TU 0x8005F5CC..0x8005FFBC:
-`SpawnTable.c`, `clItemBox_FactoryCreate.cpp`, `clItemBoxManager.cpp`,
+`SpawnTable.c`, `clItemBox_FactoryCreate (now `SpawnRow::CreateItemBox`).cpp`, `clItemBoxManager.cpp`,
 `_ListDtors.cpp` and `_nm1.cpp`, merged with `tools/merge_tus.py`. It owns
 `.data` 803F9CD8..803F9D00 (base list and both tables), `.rodata`
 802EDFD8..802EE010 (the two names) and `.sdata` 806CEEA8..806CEEB8 (the
@@ -1538,7 +1538,7 @@ keeps only `clItemBox.cpp`'s channel index. About 1.5 hours.
   two-function `_ListDtors.cpp` swapped for deferred order). Test this
   first whenever a merge is blocked by versions.
 - `clItemBox.cpp` is a TU of its own: its `__sinit` sits at its end
-  (0x8005F53C), right before `IsSpawnTableTerminator`.
+  (0x8005F53C), right before `IsSpawnTableTerminator` (now `SpawnRow::IsEnd`).
 - `teSingleton<clItemBoxManager>` has its ctor inline (stores `this` into
   `g_itemBoxManager`) and its dtor as an explicit specialization at the old
   position (`dtor_8005FF74`, last in `.text`). The manager dtor inlines it
@@ -1556,7 +1556,7 @@ keeps only `clItemBox.cpp`'s channel index. About 1.5 hours.
 ### clEnemyThinkBox (GC/1.3.2, 2026-12-01)
 
 `src/game/ThinkBoxCreate.cpp` is the TU 0x801E93AC..0x801EC404: the 19 units
-from `AI_CalcVSTargetSpeed.c` to `fn_801EC3DC.c` (its static initializer),
+from `AI_CalcVSTargetSpeed (now `clEnemyThinkBoxVScli::CalcTargetSpeed`).c` to `fn_801EC3DC.c` (its static initializer),
 merged with `tools/merge_tus.py` and then turned around by hand. It owns
 `.data` 804E4B68..804E4BE0 (three base lists and four tables), `.rodata` up
 to 803BD91C (the zero vector and the four names) and `.sdata`
@@ -1603,7 +1603,7 @@ table), `.rodata` 80399830..80399850, `.sdata` 806CFD60..806CFD80 and `.bss`.
   deferred mode; `FlowCoinDisplay_Show` needs `use_lmw_stmw on` around it. The text
   order came out right on the first compile.
 - `clFlowProcess` (`game/types/clFlowProcess.h` with `CLFLOWPROCESS_PURE`)
-  has its out-of-line ctor (`InitializeFrameSelection`) and dtor
+  has its out-of-line ctor (`InitializeFrameSelection` (now `clFlowProcess::clFlowProcess`)) and dtor
   (`__dt__13clFlowProcessFv`) here and pure Update/Draw (0 in its table).
   `clFlow_Create` is `new clFlow`.
 - The name "clFlow" is 7 bytes and lands in `.sdata2`, which is the shared
@@ -1704,7 +1704,7 @@ called it clFlowBase).
 
 ### clFlowRoulette (GC/2.6, 2026-12-01)
 
-`src/game/clFlowRoulette.cpp` replaces seven units: `clFlowItemSelect_CommitSlotAnim.c`,
+`src/game/clFlowRoulette.cpp` replaces seven units: `clFlowItemSelect_CommitSlotAnim (now `clFlowRoulette::CommitSlotAnim`).c`,
 `fn_801CB818.cpp`, `clFlowItemSelect_Draw.c`, `_Update.c`, `_Dtor.c`,
 `_Init.c` and `dtor_801CCA30.cpp` (0x801CB620..0x801CCAAC), plus the front of
 `autodata/data_8049AFD0.c` (weighted reel tables, base list, vtable),
@@ -1753,11 +1753,11 @@ records) and `.sdata2` 806D7378..380 (the "clCGame" name); the tails
 
 The Koopa coin challenge and its coin shots. `clCGame : clJobRunner` (local
 copy as in RivalRun/NokoNoko), `clCGameKP : clCGame` (Update =
-CGameCoin_Update, Draw = CGameCoin_Draw, dtor = CGameCoin_Destroy, ctor =
+CGameCoin_Update (now `clCGameKP::Update`), Draw = CGameCoin_Draw, dtor = CGameCoin_Destroy, ctor =
 CGameCoin_Init; was `KPCoinMode : ModeBase` with dummy keys),
 `clCGameKPCoin : clCGameCoinBase` (`game/types/clCGameCoinBase.h`, which got a
 second constructor with the trail count, 7 here; dtor/Update/Draw =
-CoinParticleManager_Destroy/CoinParticle_Update/CoinParticle_Draw), and the
+CoinParticleManager_Destroy/CoinParticle_Update (now `clCGameKPCoin::Update`)/CoinParticle_Draw (now `clCGameKPCoin::Draw`)), and the
 scene classes under their real names (`clCamera`, `clACamera` with an inline
 dtor; were CoinScene3D/CoinAnimScene3D). The unit took all of `data_8048E380.c`,
 `sdata_806CF570.c` (tuning floats + 5 RTTI records) and `.sdata2` 806D7128
@@ -1781,7 +1781,7 @@ dtor; were CoinScene3D/CoinAnimScene3D). The unit took all of `data_8048E380.c`,
     table in the middle zero-filled in place.
   The only arrangements that give both orders define clCGameKP's key function
   after clCGameKPCoin's. The class declares its dtor first (key = dtor) and
-  `~clCGameKP` is defined after `~clCGameKPCoin`; `tools/text_order.json`
+  `~clCGameKP` is defined after `~clCGameKPCoin`; `tools/text_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947)
   moves it back (marked fakematch, comment at the definition).
 - "clCGameKP"/"clJobRunner" come from an uncalled `clCGameKP::CheckType`
   where the strings were, "clCGameCoinBase" from an uncalled
@@ -1893,8 +1893,8 @@ both are marked FAKEMATCHes:
   probes; `dynamic_cast<clDKBirdB *>` would also allocate the derived name
   too early, `dynamic_cast<void *>` only the base's).
 - The weak base functions come out ~, Update, Draw, Unk14; the target has
-  Unk14 (0x8016A26C) first. `tools/text_order.json` moves it
-  (`tools/reorder_text.py`); `tools/extab_order.json` already puts the base
+  Unk14 (0x8016A26C) first. `tools/text_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) moves it
+  (`tools/reorder_text.py` (removed 12-27: no unit needs reordering after compiling, 077e71947)); `tools/extab_order.json` already puts the base
   destructor's extab entry first.
 
 **12-27: simpler.** The base is all inline in types/clMapEffectParts.h and the
@@ -2054,10 +2054,10 @@ Its `.rodata` is the sound table, the frame-update scales, the line table
 and the names "clCounterInterface" / "clFloatCounter" (0x80328B98..C03),
 its `.data` the clCounterInterface vtable, the clFloatCounter base list and
 vtable (0x80419DC8..DF0), its `.sdata` the flag, two ints and the two
-records (0x806CF270..290). `TweenInterp_Dtor` and `TweenInterp_VtableTrim`
+records (0x806CF270..290). `TweenInterp_Dtor` (now `clFloatCounter::~clFloatCounter`) and `TweenInterp_VtableTrim`
 are ~clFloatCounter and ~clCounterInterface (the FlowFaderF / FlowFader of
 `game/FlowScene.h`); both are inline in the class, and many other units'
-extab orders list `TweenInterp_Dtor` as their own weak copy, which fits.
+extab orders list `TweenInterp_Dtor` (now `clFloatCounter::~clFloatCounter`) as their own weak copy, which fits.
 
 The target needs (a) the clCounterInterface table before clFloatCounter's,
 (b) the text order Show, FrameUpdate, Destroy, Init, ~clFloatCounter,
@@ -2080,7 +2080,7 @@ target uses `srwi` (an int).
 
 `game/clEnemyThink.cpp` replaces `fn_801E5A84.c` .. `AI_AdjustThunks.cpp`
 (0x801E5A84..0x801E8CB8, 37 units, among them `KartController_Update.cpp`,
-`AI_KartInit.cpp`, `fn_801E81D8.cpp`, the five `dtor_801E8xxx.cpp` holders)
+`AI_KartInit (now `clEnemyThink::clEnemyThink`).cpp`, `fn_801E81D8.cpp`, the five `dtor_801E8xxx.cpp` holders)
 and `autodata/data_804E4A28.c`, `sdata_806CFF90.c`, `rodata_803BD7C8.c`.
 `class clEnemyThink : public clItemBoxResponder, clHitReaction` (the kart AI
 controller; clHitReaction is a private base, which is why the base list names
@@ -2091,7 +2091,7 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
 - **Compiler: GC/2.6.** Every unit compiled as C++ under one flag set
   (`-use_lmw_stmw on -RTTI on -rostr -Cpp_exceptions on`) matches with 2.0
   through 2.7 except `fn_801E6B64`, and with 1.3.2 except
-  `AI_GetLapDifference` / `AI_GetItemType` (1.3.2 never hoists the `lwz` above
+  `AI_GetLapDifference` / `AI_GetItemType` (now `clEnemyThink::GetItemType`) (1.3.2 never hoists the `lwz` above
   the LR save, whatever the form). `fn_801E6B64` matches under 2.x once its
   `pos` parameter is not `const`: 2.x lets loads through a `const float *`
   move above stores to the object, which the target does not do.
@@ -2134,7 +2134,7 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
 `game/clEnemyRunInterface.cpp` replaces `fn_801EC404.cpp` .. `fn_801F0C80.c`
 (0x801EC404..0x801F0CBC, 27 units: the PhysicsState accessors,
 `PhysicsState_*Collision*.cpp`, `KartPhysics_*.cpp`, `AI_CalcRivalAvoidance.cpp`,
-`EnemyRun_BaseInit.cpp`, the Type1/Type2 units and the old hand-written
+`EnemyRun_BaseInit (now `clEnemyRunInterface::clEnemyRunInterface`).cpp`, the Type1/Type2 units and the old hand-written
 destructors) and `autodata/data_804E4BFC.c`, `sdata_806CFFE8.c`; the headers
 `types/clEnemyRunInterface.h`, `PathOwner.h`, `PathUserHolder.h`,
 `PathUser.h` went with them. Real classes: `clEnemyRunInterface` (the
@@ -2218,7 +2218,7 @@ names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
 - clMnTaskManager::Draw keeps the real std::list view (`ListView`, the
   `it = erase(it)` copies); the other members still walk the hand-written
   DoublyLinkedList of FlowScene.h. One layout for both is the next step.
-- FAKEMATCH (`tools/data_order.json`, .rodata): the target has the
+- FAKEMATCH (`tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947), .rodata): the target has the
   "clMnTaskManager" name before "clYTaskManager<clMnTaskInterface>"; every
   arrangement tried here (template dtor/ctor out of line, class defined
   late, no BCC/C34) creates the template's name first. `reorder_data.py`
@@ -2231,7 +2231,7 @@ names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
 
 ### clFlowCard: Draw merged into clFlowCard.cpp, whole data in the TU (lane 2, landed 2026-12-01)
 
-`src/game/clFlowCard.cpp` (was `clFlowCard_Update.cpp`, GC/2.6 deferred + MSL
+`src/game/clFlowCard.cpp` (was `clFlowCard_Update (now `clFlowCard::Update`).cpp`, GC/2.6 deferred + MSL
 `vector`, now `-RTTI on -rostr`) holds `clFlowCard : clFlowProcess` and
 `nsMenuUtil::clStringNode` (was `TextNode`; `FadeObj`/`ResNode` are
 `nsMenuUtil::clMenuNode`/`clSpriteNode`, typedefs kept). `clFlowCard_Draw.cpp`
@@ -2264,15 +2264,15 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
   those. The target has NameCheck/name_entry.hpp right after the class
   names, so two unused `static const char *const` initializers allocate them
   at parse time (this keeps the base-relative offsets of the CardBuy
-  strings right), and `tools/data_order.json` moves clFlowCard/clFlowProcess
+  strings right), and `tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) moves clFlowCard/clFlowProcess
   in front of them and clStringNode/clMenuNode/clSpriteNode behind the
   CardBuy strings. `"nsMenuUtil::clSpriteNode"` (the original emitted that
   weak table here; only the name survived) comes from a never-called static
   function's literal (the linker drops the function). All three marked
   FAKEMATCH in the source.
 - Jump tables: target order CoinWait_Update, CardEntry_Update, CardBuy_Update,
-  CardRead_Update; deferred mode gives address order. `tools/data_order.json`.
-- `tools/reorder_data.py` learned `"_align4": [names]`: the 8-alignment
+  CardRead_Update; deferred mode gives address order. `tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947).
+- `tools/reorder_data.py` (removed 12-27: no unit needs reordering after compiling, 077e71947) learned `"_align4": [names]`: the 8-alignment
   guess (8-aligned start + 8-multiple block) was wrong for strings and jump
   tables that merely started on 8 here.
 - Not clang-checkable as before (the TU includes `<memory>`/MSL vector).
@@ -2383,7 +2383,7 @@ RankingCtorTables_801D286C.h are gone.
 ### nsCarBodyDamage: 20 units merged into CarBodyDamage.cpp (lane 2, landed 2026-12-01)
 
 Update 2026-12-22: the unit is NOT deferred and has no
-`tools/data_order.json` entry any more. Functions are in address order,
+`tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) entry any more. Functions are in address order,
 `~clDamageAction` is inline, the two `Work` members and `Snap` are inline
 (docs/thread_tips.md, "data_order.json units, 12-22"). Where the text below
 says `-inline deferred`, reverse order or data_order, it describes the
@@ -2391,8 +2391,8 @@ earlier form.
 
 `game/CarBodyDamage.cpp` replaces `ItemEffect_BossGrab.cpp` ..
 `ItemEffectTicks.cpp` (0x80052FB0..0x80056150: the ItemEffect*_Init /
-_Dtor / _TryArm units, `ExplosionTumble_Init.cpp`, `ItemEffect_TornadoLift.cpp`,
-`ItemEffectImpact_TryArmInit.cpp`, `KartItemSubObject_Ctor/Dtor.cpp`,
+_Dtor / _TryArm units, `ExplosionTumble_Init (now `nsCarBodyDamage::clFlyDamage::Start`).cpp`, `ItemEffect_TornadoLift.cpp`,
+`ItemEffectImpact_TryArmInit (now `nsCarBodyDamage::clDamage::Start`).cpp`, `KartItemSubObject_Ctor/Dtor.cpp`,
 `ItemEffectTicks.cpp`). Real classes: `nsCarBodyDamage::clDamageAction`
 (pure Init/Tick, virtual dtor; its table has zero slots) and the five
 actions clDamage (impact), clTornadoDamage, clFlyDamage, clSlipDamage,
@@ -2407,7 +2407,7 @@ compiler emits all six tables, base lists, RTTI records and names.
   `ItemStateGuard_*` units at 0x80052F20 are not part of it (the
   `auto_ONKARTHIT_block` side: clCarObject / clCollPlayer, see below).
 - **GC/2.0**: every unit matches as C++ under GC/2.0 with `-inline
-  deferred` (2.5..2.7 break BossGrab, ExplosionTumble_Init and
+  deferred` (2.5..2.7 break BossGrab, ExplosionTumble_Init (now `nsCarBodyDamage::clFlyDamage::Start`) and
   TryArmInit; 1.3.2 breaks BossGrab, TornadoLift and Damp_TryArm). No
   `-use_lmw_stmw`.
 - **Reverse source order.** The five derived dtors are out of line and
@@ -2422,7 +2422,7 @@ compiler emits all six tables, base lists, RTTI records and names.
   there in the target too) and sit behind the Tick functions because they
   are game/C7ItemOwnersPrivate.h's .text. The spin owner's dtor is
   generated too, never referenced, and dead-stripped.
-- FAKEMATCH (`tools/data_order.json`): the class data come out as clDamage,
+- FAKEMATCH (`tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947)): the class data come out as clDamage,
   Tornado, Fly, Slip, Tractor (names with clDamageAction second, records
   with clDamageAction first); the target has the derived classes in the
   opposite order and, in `.data`, clDamageAction's table between Tornado
@@ -2432,7 +2432,7 @@ compiler emits all six tables, base lists, RTTI records and names.
   `autodata/data_803F776C.c` (the zero tail + KartItem_FlushRender's image
   descriptor) starts on a 4-byte boundary: added to `DATA_ALIGN4_TUS`.
 - Layouts (2026-12-03, lane 1): the Init bodies and the arming helpers
-  (BossGrab, the TryArm functions, ExplosionTumble_Init, TornadoLift,
+  (BossGrab, the TryArm functions, ExplosionTumble_Init (now `nsCarBodyDamage::clFlyDamage::Start`), TornadoLift,
   TryArmInit) use the classes; their C views are gone. Every action but
   clSlipDamage holds a start pose matrix (FxMatrix at 0x14/0x1C/0x24) whose
   translation is the action's position, then the current matrix; the
@@ -2443,7 +2443,7 @@ compiler emits all six tables, base lists, RTTI records and names.
 
 ### clCGame in MiniGameBase.cpp (GC/1.3.2, 2026-12-01, lane 3)
 
-**Later the same day**: `MiniGameBase.cpp` was merged into `src/game/MiniGame.c` together with `NokoNokoChallenge_GetCoinDivisor.c` and the head of `ZoneList.c` (one translation unit 0x80122E80..0x8012347C, `-inline deferred`, static initializer __sinit_MiniGame_c compiler-generated; docs/regalloc_patterns.md section 121). The class text below is unchanged apart from the file name; `Update` and `Draw` are now defined in that unit.
+**Later the same day**: `MiniGameBase.cpp` was merged into `src/game/MiniGame.c` (now `src/game/clCGame.cpp`) together with `NokoNokoChallenge_GetCoinDivisor.c` and the head of `ZoneList.c` (one translation unit 0x80122E80..0x8012347C, `-inline deferred`, static initializer __sinit_MiniGame_c compiler-generated; docs/regalloc_patterns.md section 121). The class text below is unchanged apart from the file name; `Update` and `Draw` are now defined in that unit.
 
 `clCGame : clJobRunner` (float x4) now lives in `MiniGameBase.cpp`, flags
 `-Cpp_exceptions on -RTTI on -rostr`. `~clCGame` is declared first, so it is
@@ -2504,7 +2504,7 @@ How the layout came out (all from the compiler, no table payload):
   compiler names.
 
 Fakematches / tooling:
-- (Removed 2026-12-02) tools/text_order.json used to move the weak
+- (Removed 2026-12-02) tools/text_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) used to move the weak
   FadeTrack constructor (fn_80224EBC) to the end. Now FadeTrack lives in
   `game/CoinMilageFadeTrack.h` and the unit has `-sym on`: the header's
   .text section is created after the main file's, so the constructor lands
@@ -2515,7 +2515,7 @@ Fakematches / tooling:
   `"#align4": "extab:syms"` (tools/postprocess_extab_user.py passes `syms`
   to postprocess_data_align4_keep_comment.py) pins the extab symbols to 4.
 - The .sdata2 floats stay externs into `autodata/sdata2_806DAE20.c`.
-- clang check: needs the MSL headers (same as clFlowCard_Update.cpp).
+- clang check: needs the MSL headers (same as clFlowCard_Update (now `clFlowCard::Update`).cpp).
 
 ### clEzNamCam2 family in NamCamFlow.cpp (GC/1.3.2, 2026-12-01, lane 1)
 
@@ -2591,7 +2591,7 @@ the weak `teSingleton<clCollPlayer>` destructor. main.dol unchanged.
   `ApplyIncomingItem` (CarObject_OnItemHit, 0x510) the key: it is now a
   member (`#define self ((KartItemOpsView *)this)` around the old body,
   compiler extab instead of the hand-written one). PlayHitSE is a member too;
-  Respond, the destructor (KartItem_Dtor), Collide, CancelItem and GrantItem
+  Respond, the destructor (KartItem_Dtor (now `clCarObject::~clCarObject`)), Collide, CancelItem and GrantItem
   stay C/extern "C" view functions, and their mangled member names are
   renamed to the C names. mwld resolves such a renamed undefined reference
   to the defined C symbol of the same object without trouble.
@@ -2599,7 +2599,7 @@ the weak `teSingleton<clCollPlayer>` destructor. main.dol unchanged.
   the kart-kart sweep; g_carObjectList is the singleton pointer). Its
   `std::list` member is three structs (storage, base, list), each with an
   inline destructor, which gives the three nested `this` checks of
-  CarObjectManager_Dtor; the storage constructor calls StlList_InitEmpty,
+  CarObjectManager_Dtor (now `clCollPlayer::~clCollPlayer`); the storage constructor calls StlList_InitEmpty,
   so the inlined constructor in CarObject_Init gets no extra cleanup action
   (calling it from the most-derived list constructor adds one). The list
   destructors also come out as unreferenced weak copies, which the link
@@ -2608,10 +2608,10 @@ the weak `teSingleton<clCollPlayer>` destructor. main.dol unchanged.
   class's tables and names at the end of the unit; the target has
   clCarObject's base list + table before the jump tables and its names before
   CarObject_MainUpdate's string, i.e. emitted at the key definition.
-  FAKEMATCH: tools/data_order.json moves `.data`, `.rodata` and `.sdata`
-  objects back, tools/text_order.json moves the six thunks and the weak
+  FAKEMATCH: tools/data_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) moves `.data`, `.rodata` and `.sdata`
+  objects back, tools/text_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) moves the six thunks and the weak
   teSingleton destructor to their places.
-- tools/reorder_data.py now decides 8-byte alignment from the object's own
+- tools/reorder_data.py (removed 12-27: no unit needs reordering after compiling, 077e71947) now decides 8-byte alignment from the object's own
   size (st_size), not from the size with the padding after it: the 0x37-byte
   exception type string lbl_802EDAA4 started on 8 in our object, owned 0x38
   bytes and was moved onto an 8-byte boundary.
@@ -2623,7 +2623,7 @@ the weak `teSingleton<clCollPlayer>` destructor. main.dol unchanged.
 
 ### clGame + teSingleton<clGame> (clGame.c, GC/1.3.2, 2026-12-01, lane 1)
 
-`src/game/clGame.c` replaces `NameCheck_CardName.c`, `RaceSys_8009B98C.c`,
+`src/game/clGame.c` (now `src/game/clGame.cpp`) replaces `NameCheck_CardName.c`, `RaceSys_8009B98C.c`,
 `RaceScene_GetPerspFovyForCup.c`, `SetCourseParams.c` (itself 14 merged
 parts) and `autodata/data_8040DE94.c`; main.dol unchanged. One TU,
 0x80099994..0x8009DD64: the name "teSingleton<clGame>" sits at the end of
@@ -2720,7 +2720,7 @@ builds the same under GC/1.3.2 and GC/2.6; the unit uses the game default.
   `~clYTaskManager() { KillAll(); tasks.clear(); }`), so the key function is
   Update and the strong vtable lands here. Their weak copies (and the two
   `__list_deleter::erase`) are renamed to the clTimeupDisp TU's
-  __dt__14clCTaskManagerFv / TaskListBase_dtor / fn_8012215C / DoublyLinkedList_EraseRange and
+  __dt__14clCTaskManagerFv / TaskListBase_dtor (now `TaskListBase::~TaskListBase`) / fn_8012215C / DoublyLinkedList_EraseRange and
   mwld drops them, as it drops the weak clYTaskManager table (renamed to
   clTimeupDisp_data_804ECAC0). Both destructors compile byte-identical to the target here.
 - Sort matched only with `ta`, `tb` declared first and `tb = *b` assigned
@@ -2764,7 +2764,7 @@ inline clTimeupDisp ctor).
   ~clTimeupInterface stays in the main file, right after the ctor.
 - Data: the target allocates names, records and tables as Disp (with Y and
   C), YTM, then Time (Interface base list, Time base list and table) and the
-  Interface table. Solved 2026-12-22 without `tools/data_order.json`:
+  Interface table. Solved 2026-12-22 without `tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947):
   `clTimeupInterface::~clTimeupInterface()` is defined out of the class,
   not inline, right in front of the clTimeupTime constructor. That makes it
   clTimeupInterface's key function, so the class is queued when the
@@ -2803,9 +2803,9 @@ order and no `extab_order`/`text_order` entry is needed.
 - The weak copies this TU emits are renamed to the copies mwld already keeps
   and drop out: `~clFloatCntScheduler` = __dt__19clFloatCntSchedulerFv,
   `~clCntSchedulerInterface` = __dt__23clCntSchedulerInterfaceFv (with its table __vt__23clCntSchedulerInterface),
-  `~VHolder<Tween>` = dtor_801F4A80, `~Tween` = TweenInterp_Dtor,
+  `~VHolder<Tween>` = dtor_801F4A80, `~Tween` = TweenInterp_Dtor (now `clFloatCounter::~clFloatCounter`),
   `~FlowFader` = TweenInterp_VtableTrim, `~VHolder<FadeKey>` = __dt__18clFloatCntScheduleFv.
-- `.rodata`: solved 2026-12-22 without `tools/data_order.json`. These were
+- `.rodata`: solved 2026-12-22 without `tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947). These were
   two units. `clYokome.cpp` (0x80209FA4..0x8020A454) owns .rodata
   0x803C2840..0x803C2DE8: the shared speed table (`game/speed_curves.h`),
   the job names and table (the old autodata file rodata_803C2840.c), the
@@ -2820,7 +2820,7 @@ order and no `extab_order`/`text_order` entry is needed.
 - Tween keeps its dummy-key view: the target has no record for it in this
   TU. FadeKey became the real clFloatCntSchedule later the same day (see
   "clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp"). `Tween::Value`/`TweenI::Value` stay the extern "C"
-  `Tween_GetValue`/`TweenI_GetValue` forms that matched before.
+  `Tween_GetValue`/`TweenI_GetValue` (now `clIntCounter::Value`) forms that matched before.
 
 ### clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp (GC/2.6, 2026-12-01, lane 3)
 
@@ -2831,7 +2831,7 @@ unit's copies of the interface destructors, tables and records are weak
 and are the ones the linker keeps (first unit in the link that needs
 them); clYokome's old unit, clTimeupDisp.cpp and clCpop.cpp emit copies
 that drop out. This gives the target's tables, records and names with no
-`tools/data_order.json` entry, and the text order under `-sym on`
+`tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) entry, and the text order under `-sym on`
 (this file, the interface header, VHolder.h). What follows describes the
 earlier form.
 
@@ -2873,7 +2873,7 @@ pool of the next TU starts.
 - **nsCarBodyDamage family** (C7Spin etc., ItemEffect* units
   0x80052FB0..0x80055F10): the units need GC/1.3.2, 2.0 and 2.6 between
   them and no single compiler builds all of them (TornadoLift and BossGrab
-  differ under 1.3.2; TryArmInit, ExplosionTumble_Init and Ticks under 2.6),
+  differ under 1.3.2; TryArmInit, ExplosionTumble_Init (now `nsCarBodyDamage::clFlyDamage::Start`) and Ticks under 2.6),
   so they cannot become one class unit yet. **Landed later the same day**: all of them build as C++ under GC/2.0
   with `-inline deferred`, see "nsCarBodyDamage: 20 units merged into
   CarBodyDamage.cpp".
@@ -2914,7 +2914,7 @@ autodata `data_803F56D0.c` is gone.
   `delete new std::length_error(s)`. It gives the target data and name
   order with no reorder; the linker strips it (and the weak
   ~MessageHolder only it needs).
-- FAKEMATCH (text order only): `tools/text_order.json` puts ~exception and
+- FAKEMATCH (text order only): `tools/text_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) puts ~exception and
   the two what() before the `_RefCountedPtr` functions, as in the target
   (we emit them last); `tools/extab_order.json` lists the entries.
 
@@ -3088,7 +3088,7 @@ says the file is `extlib.cpp`, so the seven units became
   hand extab blocks gone.
 - `.rodata` is name, `id2`, `@181`, `@182` with 4 zero bytes after the
   17-byte name: `id2` (12 bytes) is 8-aligned in the target.
-  `tools/reorder_data.py` got an `_align8` list for that (fakematch, like
+  `tools/reorder_data.py` (removed 12-27: no unit needs reordering after compiling, 077e71947) got an `_align8` list for that (fakematch, like
   `_align4`).
 - Weak class data in non-deferred mode comes after the TU's own data, so
   `.data` and `.rodata` also need `data_order.json` entries (still
@@ -3117,7 +3117,7 @@ is `class clTestMode : public clJobRunner` (`game/types/clJobRunner.h`):
   so the unit still owns no `.rodata`. The two RTTI records were carved into
   the unit (`.sdata` 806CEF48..806CEF58, the tail of `sdata_806CEF18.c`).
 - The compiler emits the base list and table after the unit's two jump
-  tables; the target has them before. `tools/data_order.json` moves them
+  tables; the target has them before. `tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) moves them
   (marked FAKEMATCH, data order only). The jump tables got names
   (`@46`, `@1194`) for that list.
 
@@ -3165,16 +3165,16 @@ Looked at and not done:
 | std::exception / logic_error / length_error | `ClStrPcb.cpp` (default compiler), `STLContainer.cpp` (GC/2.0) | Lane 3, 2026-12-01: one TU 0x80038824..0x80038F54 (one `.ctors` entry 802E88EC; StrPcb_* up to 0x80038824 is the TU before, with its own `.ctors` 802E88E8). It owns the tables 803F56D0..5720, records 806CED60..78 and names 802E9898..98DC. Text: ~length_error, ~logic_error, the `__sinit` (global MSL tree), the tree code, ~exception, exception::what, logic_error::what, ~_RefCountedPtrArray, its ctor; the extab order is the weak exception/refcount functions first, then sinit and tree code, so it is a deferred-style TU. The tree is a hand view of an MSL `__tree` (recursive dispose expanded three levels with `__restrict`), so this needs the original MSL tree header, not just the classes. Not tried further. |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | (was `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp`) | **Landed 2026-12-01 by lane 3**: clFloatCntScheduler in clYokome.cpp, the rest in clFloatCntSchedule.cpp (see both sections). |
-| clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` | **Landed 2026-12-01 by lane 2**, see "clEnemyRun: 27 units merged into clEnemyRunInterface.cpp". |
-| clFlowCard | `clFlowCard_Draw.cpp`, `clFlowCard_Update.cpp` | **Landed 2026-12-01 by lane 2**, see "clFlowCard: Draw merged into clFlowCard.cpp". |
-| nsMenuUtil::clStringNode (TextNode) | `clFlowCard_Update.cpp` | **Landed 2026-12-01 by lane 2** with clFlowCard (same section). |
+| clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering (now `clEnemyRunType1::CalcSteering`).c` .. `fn_801F0BD4.cpp` | **Landed 2026-12-01 by lane 2**, see "clEnemyRun: 27 units merged into clEnemyRunInterface.cpp". |
+| clFlowCard | `clFlowCard_Draw.cpp`, `clFlowCard_Update (now `clFlowCard::Update`).cpp` | **Landed 2026-12-01 by lane 2**, see "clFlowCard: Draw merged into clFlowCard.cpp". |
+| nsMenuUtil::clStringNode (TextNode) | `clFlowCard_Update (now `clFlowCard::Update`).cpp` | **Landed 2026-12-01 by lane 2** with clFlowCard (same section). |
 | nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `car.cpp` | **All landed 2026-12-01** (CarBodyDamage.cpp; clCarObject/clCollPlayer by lane 1, see their section). |
 | clFlowBtPlease + nsFlowBtPlease::clPlayerPlate | (done) | Landed by lane 2 on 2026-12-01: see "clFlowBtPlease: 6 units merged into clFlowBtPlease.cpp". |
 | clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad, clTPLLoad (landed 2026-12-01) | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (TextureSprite_SetRect, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (LBuf_ctor) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
 | clGame + teSingleton<clGame> | `clGame.c` | Done 2026-12-01 (lane 1), see its section. |
 | clRankLog + teSingleton<clRankLog> | `RankLog.cpp` | Done 2026-12-01 (lane 1), see its section. |
-| clPlaneHitManager + teSingleton | `SpecialFaceMesh_Dtor.cpp`, `_Ctor.cpp`, `SpecialFace_Init.cpp`, `SpecialFace_BuildPlaneAndEdges.cpp`, `SpecialFaceMesh_Raycast.cpp` | One GC/2.6 TU with a `std::vector<SpecialFace *>` instantiation (`vector::insert` / `vector::reserve` texts, `!std::exception!!...` pool); the units emulate the vector by hand with fakematches. Needs the vector template first (see the RankPanel `PtrVector` section). |
+| clPlaneHitManager + teSingleton | `SpecialFaceMesh_Dtor.cpp`, `_Ctor.cpp`, `SpecialFace_Init.cpp`, `SpecialFace_BuildPlaneAndEdges (now `SpecialFaceNative::BuildPlaneAndEdges`).cpp`, `SpecialFaceMesh_Raycast.cpp` | One GC/2.6 TU with a `std::vector<SpecialFace *>` instantiation (`vector::insert` / `vector::reserve` texts, `!std::exception!!...` pool); the units emulate the vector by hand with fakematches. Needs the vector template first (see the RankPanel `PtrVector` section). |
 | coin-mileage family (clCSSceneCoinMilage, clGetCoinLine, clGetSumLine, clCoinPerfect, clGetCoinSum) | `csSceneCoinMilage.cpp` | **Landed 2026-12-01 by lane 3**, see "csSceneCoinMilage.cpp". |
 
 Not looked at yet, probably small (clMrrDisp2, clDNFlash, clDNStartCamera and
@@ -3206,8 +3206,8 @@ Landed by lane 2 (2026-12-01, main.dol OK): `fn_801F0CBC.cpp` now has
 `class clIntCounter : clCounterInterface { virtual ~clIntCounter(); }` with
 its destructor defined last; the hand-written table is gone. FAKEMATCH: the
 `.data`, `.rodata` and `.sdata` objects of the TU are put back into the
-target order (clEzMenu's first) by the new `tools/reorder_data.py` with
-`tools/data_order.json` (user-approved 2026-12-01). The weak
+target order (clEzMenu's first) by the new `tools/reorder_data.py` (removed 12-27: no unit needs reordering after compiling, 077e71947) with
+`tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) (user-approved 2026-12-01). The weak
 clCounterInterface table is dropped at link (its copy in another TU is kept),
 so mwld zero-fills its 3 words at 0x804E5290; the remaining 9 zero words
 (0x804E529C..0x804E52C0) are NamCamFlow's three dropped weak counter tables

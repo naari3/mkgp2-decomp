@@ -38,7 +38,7 @@ extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [c
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
-extern unsigned long strlen(const char *s);
+#include "libc/string.h"
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 #include "game/CardRwResult.h"

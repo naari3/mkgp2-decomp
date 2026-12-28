@@ -26,25 +26,20 @@ void HSD_MObjSetCurrent(HSD_MObj* mobj)
     current_mobj = mobj;
 }
 
-#ifndef MUST_MATCH
 void HSD_MObjSetFlags(HSD_MObj* mobj, u32 flags)
 {
     if (mobj != NULL) {
         mobj->rendermode |= flags;
     }
 }
-#endif
 
-#ifndef MUST_MATCH
 void HSD_MObjClearFlags(HSD_MObj* mobj, u32 flags)
 {
     if (mobj != NULL) {
         mobj->rendermode &= ~flags;
     }
 }
-#endif
 
-#ifndef MUST_MATCH
 void HSD_MObjRemoveAnimByFlags(HSD_MObj* mobj, u32 flags)
 {
     if (mobj == NULL) {
@@ -59,7 +54,6 @@ void HSD_MObjRemoveAnimByFlags(HSD_MObj* mobj, u32 flags)
         HSD_TObjRemoveAnimAll(mobj->tobj);
     }
 }
-#endif
 
 void HSD_MObjAddAnim(HSD_MObj* mobj, HSD_MatAnim* matanim)
 {
@@ -87,12 +81,10 @@ void HSD_MObjReqAnimByFlags(HSD_MObj* mobj, f32 startframe, u32 flags)
     HSD_TObjReqAnimAllByFlags(mobj->tobj, startframe, flags);
 }
 
-#ifndef MUST_MATCH
 void HSD_MObjReqAnim(HSD_MObj* mobj, f32 startframe)
 {
     HSD_MObjReqAnimByFlags(mobj, startframe, ALL_ANIM);
 }
-#endif
 
 static inline f32 MObjClamp(f32 x, f32 lo, f32 hi)
 {
@@ -628,13 +620,7 @@ HSD_TObjDesc tobj_toon_desc = { NULL,
                                        NULL,
                                        NULL };
 
-/* The toon report and assert of HSD_MObjSetToonTextureImage (below), which
- * has no caller. It cannot be compiled for them: this unit is linked without
- * .comment (postprocess_data_alignment.py), so the linker would keep it. */
-char lbl_804FC2DC[] = "cannot allocate tobj for toon.";
-char lbl_804FC2FC[] = "tobj_toon"; /* the assert's condition text */
-
-#ifndef MUST_MATCH
+/* The game calls none of the three setters below; the linker drops them. */
 void HSD_MObjSetToonTextureImage(HSD_ImageDesc* imagedesc)
 {
     if (tobj_toon == NULL) {
@@ -656,8 +642,6 @@ void HSD_MObjSetAlpha(HSD_MObj* mobj, f32 alpha)
 {
     mobj->mat->alpha = alpha;
 }
-
-#endif
 HSD_TObj* HSD_MObjGetTObj(HSD_MObj* mobj)
 {
     if (mobj == NULL) {
@@ -707,10 +691,6 @@ void HSD_MObjAddShadowTexture(HSD_TObj* tobj)
     tobj->next = tobj_shadows;
     tobj_shadows = tobj;
 }
-
-#ifndef MUST_MATCH
-static char unused2[] = "mobj->rendermode&RENDER_SPECULAR";
-#endif
 
 void HSD_MObjDeleteShadowTexture(HSD_TObj* tobj)
 {

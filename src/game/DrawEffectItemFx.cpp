@@ -76,7 +76,8 @@ static void updateChild(float *row, DrawEffectWork *group, DrawEffect *effect, i
     }
 }
 
-struct JointTable { const char *name[4]; };
+/* The four smoke joints of the RarryX block; the effect's variant picks one. */
+struct RalyXSmokeJoints { const char *name[4]; };
 
 inline int DrawEffect::AnimDone() {
     return slot.state;
@@ -684,7 +685,7 @@ void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self) {
         { 0.196f, -0.20100003f, 0.0f },
     };
     Vec v;
-    JointTable joints = { {
+    RalyXSmokeJoints joints = { {
         "raly_x_smoke__T_T_2_1_joint",
         "raly_x_smoke__T_T_1_1_joint",
         "raly_x_smoke__T_T_4_joint",

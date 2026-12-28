@@ -131,7 +131,7 @@ Rows above also carry a HINT note where one applied.
 
 | Function | TU | % | What is left | Tried |
 | --- | --- | --- | --- | --- |
-| `TornadoEffect_ComposeRenderMatrix` | game/TornadoEffect | **MATCHED 2026-12-02** (asm -> C 100 %, main 4668f1eb7). The unit is GC/2.6, not 1.3.2: under 2.6 a pointer-to-const parameter has its own alias set, which gives the scale loads between the identity stores. Rest: body as an always-inline function (pointer temporaries walked by the product), second product one inline level deeper, kart position through a pointer-held z/y/x struct. | The four passes under GC/1.3.2 (about forty source forms for the load/store order) are obsolete: none could work. | docs/regalloc_patterns.md section 130. Lesson: check the compiler version (`NM_MWVER=2.6 python3 tools/nonmatching_check.py UNIT --diff FN`) when a function resists in a way that depends on alias analysis. |
+| `TornadoEffect_ComposeRenderMatrix` (now `KartVisual::ComposeRenderMatrix`) | game/TornadoEffect | **MATCHED 2026-12-02** (asm -> C 100 %, main 4668f1eb7). The unit is GC/2.6, not 1.3.2: under 2.6 a pointer-to-const parameter has its own alias set, which gives the scale loads between the identity stores. Rest: body as an always-inline function (pointer temporaries walked by the product), second product one inline level deeper, kart position through a pointer-held z/y/x struct. | The four passes under GC/1.3.2 (about forty source forms for the load/store order) are obsolete: none could work. | docs/regalloc_patterns.md section 130. Lesson: check the compiler version (`NM_MWVER=2.6 python3 tools/nonmatching_check.py UNIT --diff FN`) when a function resists in a way that depends on alias analysis. |
 
 ## Near-miss pass 2026-11-08 11:00-11:30 (gaveup-retry thread)
 
@@ -153,7 +153,7 @@ None of these landed. They are listed so the next try skips what failed.
 
 ## autopipe2 pass 2026-11-08 10:00-11:45
 
-KartItem_Dtor (8c7b244) and fn_80164614 (5b467cc) landed. These did not.
+KartItem_Dtor (now `clCarObject::~clCarObject`) (8c7b244) and fn_80164614 (5b467cc) landed. These did not.
 
 | Function | TU | % | What is left | Tried / WIP |
 | --- | --- | --- | --- | --- |
@@ -191,8 +191,8 @@ the remaining candidates (~175 KB in Matching TUs). What blocked the rest:
 | main.c | .rodata 0x80328C08 | scene table must be `const void *const`, but a declaration elsewhere is non-const; fix the decl then re-apply |
 | game/sprite/SprSlot_Create.c | .data 0x80496BD8 | owning makes the C fn use the section anchor (100 -> 99.1) |
 | CourseTables.c, ShadowBillboard.c, fn_801DB800.c, StarItem.c, KartAlertPanel.cpp, EffectFA_* | struct-typed tables | data2c can't spell struct initializers; write them by hand (layout known in source) |
-| Sci2Card_ReceiptTables.c, anon_80209FA4.cpp, clFlowClass_Update.cpp, CardPrintConfig.cpp, BananaPositionData_Init.cpp, Scene_8016303C.cpp | | own_data's insertion point lands inside an `extern "C" {` block or after `@etb` externs; insert by hand |
-| fn_8010376C, BananaTriple_Tick_HeldAndHoming, FinalLapBanner_Init, fn_80105800, GabyouItem_BuildOrUpdateAttachTransform, fn_801109A0 | byte tables | code passes the table to a non-const `unsigned char *`/`char *` param; needs a cast at the call or a non-const decl (then it's .data, wrong) |
+| Sci2Card_ReceiptTables.c, anon_80209FA4.cpp, clFlowClass_Update.cpp, CardPrintConfig.cpp, BananaPositionData_Init (now `BananaField::BananaField`).cpp, Scene_8016303C.cpp | | own_data's insertion point lands inside an `extern "C" {` block or after `@etb` externs; insert by hand |
+| fn_8010376C, BananaTriple_Tick_HeldAndHoming, FinalLapBanner_Init (now `FinalLapBanner::FinalLapBanner`), fn_80105800, GabyouItem_BuildOrUpdateAttachTransform, fn_801109A0 | byte tables | code passes the table to a non-const `unsigned char *`/`char *` param; needs a cast at the call or a non-const decl (then it's .data, wrong) |
 | GetKartParamBlock.c | .rodata 0x80383F28 (18 KB) | relocation inside a non-word object; hand-write |
 
 ## stmtsweep trial 2026-11-08 12:40
@@ -220,7 +220,7 @@ own_data batches (same thread): batch 1+2 tried the 39 largest candidates that w
 | TornadoItem.c | `const` tables compile into .data (C TU with inline-asm fragments) |
 | Profiler_DrawBar.c | .rodata ends at 0x802E9C4A: gap_ symbol out of section bounds |
 | ItemEffectBus, RaceHud_80147470, CardTaskChecks, CardRW_TestTopMenu_Page, AI_GetItemList, RaceScene_Init, Scene_80164614, Scene_8014E0C4, NetDiag_PacketRatioPage | TU already has that section; the new run is adjacent or split: extend the range by hand, objects in address order |
-| ItemHitRegistry, fn_801F9628, CollisionFile_Load, FlowDispatcher_ScopedTimer, clFlowItemSelect_Init, anon_8020F44C, DbgMenu_Draw, CardCreditFlow, PushPrompt | typed / struct declarations in the TU (data2c emits words): hand-type the objects |
+| ItemHitRegistry, fn_801F9628, CollisionFile_Load (now `CollisionFile::CollisionFile`), FlowDispatcher_ScopedTimer, clFlowItemSelect_Init, anon_8020F44C, DbgMenu_Draw (now `Menu::Draw`), CardCreditFlow, PushPrompt | typed / struct declarations in the TU (data2c emits words): hand-type the objects |
 | 63 smaller candidates (8.7 KB in all, `own_data.py list`) | not tried |
 
 ## shapesweep passes 2026-11-09 (inline-structure search thread)
@@ -237,7 +237,7 @@ getter / setter shapes; `batch` mode). Hits per pass:
 Stopped after two zero-hit passes. Best partial results (not landed, sources in
 docs/sweeps/shapesweep/):
 
-- `Sci2Card_BuildItemGetReceiptLine` 98.80 -> 99.47: wrap `fn_801D5DE8(player) - count` (SOLVED 11-09 394b90b by tools/regfix.py: no inline + solved decl order)
+- `Sci2Card_BuildItemGetReceiptLine` (now `Sci2Card_BuildItemGetCardFaceLine`) 98.80 -> 99.47: wrap `fn_801D5DE8(player) - count` (SOLVED 11-09 394b90b by tools/regfix.py: no inline + solved decl order)
   in a two-level inline. 7 rows are left: `ordinary` (target r25) and `remaining` (target r23) are swapped.
   Decl order (2000 orders) and statement order make no difference. File: Sci2Card_BuildItemGetReceiptLine_99.47.c
 - `DrawResult__19clCSSceneAccoladeTAFf` 100 -> 8 diff lines: `Id(isJapanese())` on both calls plus a layered helper on `3.0f * x14`. File: fn_8021DAB8_8lines.cpp
@@ -257,5 +257,5 @@ diffs, the inline-argument-order moves alone did not reach 100 in this pass.
 `game/DbgMenu.cpp` is Matching since the extab fix (all `new` sites written as `new T(...)`, `ResCtrl` with an out-of-line ctor and an empty inline dtor, declared extab order). It still does not own its vtables: the target data 0x8041C990..0x8041CBA8 is one run of RTTI vtables (`{RTTI ptr, 0, Update, Render, Dtor}` plus 0xC base lists pointing at 0x806CF344 = MenuSceneBase RTTI), from the DbgMenu class (__vt__8clHidaka, virtuals DbgMenu_HandleInput / DbgMenu_TickSubScene / DbgMenu_Dtor) to the scene 01 class (__vt__15clHidaka_test00). So the original TU runs from DbgMenu_Dtor (0x800CE4C4, now `game/DbgMenu_Dtor.c`) to Update__13clHidaka_baseFv and was built with `-RTTI on`; every hand-written `XXX_Dtor(self, flag)` / `self->vt = lbl_...` in the file is a real virtual destructor. Converting the classes one by one (see `src/game/EnmyFaceEffect.cpp` for the RTTI/vtable renames) would let the TU own .data and .sdata 0x806CF33C.. and drop the two `active:` renames that keep DbgMenu_TickSubScene / DbgMenu_HandleInput alive.
 
 ### CoinChallenge TU (merged 11-09)
-`game/CoinChallenge.cpp` = Draw, Update, dtor, ctor of `clCGameYI : clCGame : clJobRunner` (.text 0x802143E4..0x802151C8), GC/2.6 `-inline deferred -RTTI on -rostr`, Matching; it owns the course tables, vtable, RTTI and names. Left: the float pool 0x806DAE20..0x806DAE58 is this TU's too, but the target order is 0.8, 1.0, 0.1 while Update loads 0.8, 0.1, 1.0 (inline helper, named local, dead use and compare-polarity variants all keep 0.1 first), so .sdata2 past the "clCGame" name stays with the shared pool. `CoinChallenge_rodata_803C3DD8` (icon positions) is also read by ScoreDisplay_Init in anon_802151C8.cpp: the TU may continue past 0x802151C8.
+`game/CoinChallenge.cpp` = Draw, Update, dtor, ctor of `clCGameYI : clCGame : clJobRunner` (.text 0x802143E4..0x802151C8), GC/2.6 `-inline deferred -RTTI on -rostr`, Matching; it owns the course tables, vtable, RTTI and names. Left: the float pool 0x806DAE20..0x806DAE58 is this TU's too, but the target order is 0.8, 1.0, 0.1 while Update loads 0.8, 0.1, 1.0 (inline helper, named local, dead use and compare-polarity variants all keep 0.1 first), so .sdata2 past the "clCGame" name stays with the shared pool. `CoinChallenge_rodata_803C3DD8` (icon positions) is also read by ScoreDisplay_Init (now `CoinIcons::CoinIcons`) in anon_802151C8.cpp: the TU may continue past 0x802151C8.
 

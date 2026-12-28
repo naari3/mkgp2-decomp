@@ -80,7 +80,7 @@ struct CardPointers { CardRow *row[LINK_PCBS]; };
 #include "game/TextRenderer_Draw.h"
 
 extern "C" {
-int rand(void); /* MSL's; its headers are not on the game's include path */
+#include "libc/stdlib.h"
 
 /* .sbss 0x806D1188..0x806D11D0 */
 unsigned int g_pcbLastUpdateTick;      /* OSGetTick of the last PCBComm_Process update */

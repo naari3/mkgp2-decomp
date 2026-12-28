@@ -31,14 +31,14 @@ When you rewrite a loader, keep the hook line where it is.
 | 5 | `PORT_DATA_GHOST` | `src/game/TaMode_FrameUpdate.cpp`, after `DVDFile_LoadSync(ghost->file)` | whole file, `size` = `ghost->size` | array of `TaGhostFrame` (`include/game/TaMode_FrameUpdate_private.h`: three floats, four signed bytes), 16 bytes each |
 | 6 | `PORT_DATA_SPRITE_ANIM` | `src/game/sprite/SpriteAnimData_Load.c` | whole .bin file, size 0 | `SpriteAnimData` (`include/game/types/SpriteAnimData.h`; file view `SprFile` in `src/game/sprite/SprFile_Relocate.c`): float `length` at 0x14, u32 offset `frames` at 0x18, u32 offset `params` at 0x1C. `frames` is an array of 0x54-byte nodes (`RelocNode`, `src/game/sprite/SprFile_RelocateNodes.c`): flag byte at 0 (bit 0 = last of the array), u32 child offset at 8 (again an array of nodes); the other node fields are read by the `Sprite_*` units in `src/game/sprite/`. `params` is an s16 list ended by -1 |
 | 7 | `PORT_DATA_COURSE_BGM` | `src/game/CourseBgm_Load.c` | whole file, size 0 | 16-byte records of four ints; the leading records have a zero first int |
-| 8 | `PORT_DATA_COLLISION` | `src/game/CollisionFile.cpp`, before `CollisionFile_FixupPointers` | whole file, `size` = rounded length | u32 at 0x28 = offset of a table of 16-byte entries ended by a zero first word; words 0 and 2 of each entry are offsets from the file start (`src/game/CollisionFile_FixupPointers.c`). The readers of what they point at are the collision units next to `CollisionFile_Load` |
+| 8 | `PORT_DATA_COLLISION` | `src/game/CollisionFile.cpp`, before `CollisionFile_FixupPointers` | whole file, `size` = rounded length | u32 at 0x28 = offset of a table of 16-byte entries ended by a zero first word; words 0 and 2 of each entry are offsets from the file start (`src/game/CollisionFile_FixupPointers.c` (now `src/game/CollisionFile_FixupPointers.cpp`)). The readers of what they point at are the collision units next to `CollisionFile_Load` |
 | 9 | `PORT_DATA_DEMO_INPUT` | `src/game/Scene_80164614.cpp` | whole file | array of `TraceInput163` (`include/game/Scene_80163EF4Private.h`: three floats and an int), 16 bytes each |
 | 10 | `PORT_DATA_SOUND_FILE` | `src/game/clsound/ClSound_InitSoundSystem.c`, two sites | a MusyX .pool, .proj, .sdir or .samp file | MusyX's own formats; the site does not say which of the four it is (the caller passes the path). A port that replaces MusyX can ignore this kind |
 | 11 | `PORT_DATA_STREAM_HEADER` | `src/game/clstream/ClStream_UpdateAll.c` | 0x60-byte header of a streamed sound | `StreamInfo` in that file: u32 `unknown`, `byteLength`, `frequency`; u16 `loop`; u32 `loopStart`, `loopEnd`; then 0x44 bytes handed to `sndStreamADPCMParameter` (s16 coefficients and state) |
 
 Not hooked, on purpose:
 
-- `src/game/clstream/ClStream_FillChunk.c` reads ADPCM sample bytes; there is
+- `src/game/clstream/ClStream_FillChunk (now `ClStream::FillChunk`).c` reads ADPCM sample bytes; there is
   nothing to swap.
 - `src/triforce/amsys.c` reads a firmware image for the media board.
 - `DVDFile_LoadSync`, `FUN_8007dfe4` (`DVDLoad_ReadFileTimed.c`) and
@@ -61,7 +61,7 @@ Roots the game looks up (`HSD_ArchiveGetPublicAddress`):
 
 | symbol | caller | root type there |
 |---|---|---|
-| `scene_data` | `src/game/Scene3D.c`, `SceneDrawList.cpp` (`DrawArchive`), `SceneModel_Init.cpp` (`LObjScene`), `Normal3DLoad.c` (`PublicRows`, rows of `AssetRow`: descriptor, joint / material / shape animation lists) | the sysdolphin scene descriptor: pointers to null-ended lists of model sets, cameras, lights and fog |
+| `scene_data` | `src/game/Scene3D.c` (now `src/game/Scene3D.cpp`), `SceneDrawList.cpp` (`DrawArchive`), `SceneModel_Init (now `LObjList::LObjList`).cpp` (`LObjScene`), `Normal3DLoad.c` (`PublicRows`, rows of `AssetRow`: descriptor, joint / material / shape animation lists) | the sysdolphin scene descriptor: pointers to null-ended lists of model sets, cameras, lights and fog |
 | `<name>_joint` and the other per-object names | `src/game/ResolveJointByName.c` and the name tables in the autodata units | a joint descriptor tree |
 
 The on-disc descriptor structs are in the vendored sysdolphin headers,

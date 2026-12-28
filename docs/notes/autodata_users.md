@@ -5,7 +5,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | autodata unit | objects | unused | users (objects used) |
 |---|---|---|---|
 | rodata_802E9828 | 1 | 0 | Terrain 1 |
-| rodata_803F1C9C | 3 | 0 | Runtime.PPCEABI.H/MWRTTI_bad_cast 3 |
 | sdata2_806D2380 | 9 | 0 | Terrain 9 |
 | sdata2_806D51BC | 73 | 0 | DrawEffectKartFx 73 |
 | sdata2_806D52E0 | 56 | 0 | DrawEffectKartFx 56 |
@@ -13,7 +12,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata2_806D8798 | 50 | 0 | resultscene/resultscene_nm1 50, BattleContinueScene 26, CardCreditFlow 26, clCSSceneAccoladeTA 26, clCSSceneNextRaceBT 26, clFlowCard 26 |
 | sdata2_806D9960 | 82 | 0 | clFlowCard 73, clFlowEntry 9 |
 | sdata2_806DA080 | 21 | 0 | PlayerData 18, PlayerDataCard 13 |
-| sdata2_806DA570 | 32 | 0 | NamCamFlow 32 |
 | sdata2_806DA7E0 | 18 | 0 | clMnCardT01 18 |
 | sdata2_806DACA8 | 11 | 0 | clFlowEntryBT 11 |
 | sdata2_806DB500 | 32 | 0 | clDNStartDino 32 |

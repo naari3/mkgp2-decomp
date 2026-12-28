@@ -144,7 +144,7 @@ static void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec &p, const Vec &r
 
 /* Frees the face palettes and buffers once the last face is gone.
  * Note: a PalSlot is released only when its free flag is already set, and
- * nothing in this file ever clears it, so those slots are never released here. */
+ * nothing sets it; nothing fills the slots either, so nothing is lost. */
 static void ReleaseFacePalettes() {
     if (sLoaded) {
         sLoaded = 0;

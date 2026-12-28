@@ -790,8 +790,9 @@ inline float DriveBehavior::Weave(float limit, float step) {
 }
 
 /* Sets this frame's yaw bias, scale matrix, item lock, no-spin and spin flags
- * and speed factor from the item's drive type. Note: the yaw bias set when a
- * step starts is overwritten here every frame. */
+ * and speed factor from the item's drive type. The yaw bias set when a step
+ * starts is set again here every frame, to the same value for the veer steps
+ * (the weave steps build on it). */
 void DriveBehavior::ApplyDriveType(int item) {
     float yaw;
     float turnStep;

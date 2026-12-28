@@ -16,11 +16,11 @@ public:
     int layer;
     clEzNamCamCount(int id, int number) : clMnTaskInterface(id), fade(new clIntCounter),
         scale(new clFloatCounter), timer(0),
-        x(lbl_806DA59C), y(lbl_806DA59C), digit(number), layer(7) {
+        x(0.0f), y(0.0f), digit(number), layer(7) {
         if (number < 0 || number > 5) digit = 0;
         PreloadResource(digit + RES_NAMCAM_DIGIT_0);
         fade->Set(0, 255, 15);
-        scale->Set(lbl_806DA5C4, lbl_806DA5C8, 15);
+        scale->Set(0.25f, 1.1f, 15);
     }
     virtual ~clEzNamCamCount();
     virtual void Finish() { delete this; }
