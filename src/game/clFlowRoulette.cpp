@@ -80,6 +80,8 @@ int sRouletteBottomId = 71;
 int sRouletteResultId = 85;
 }
 
+/* A reel entry's item: ids -2 to -6 stand for the character's own items
+ * (unlocked[1], [2], [0], [3], [4]). */
 static inline int resolve_item(int id, const int *unlocked) {
     switch (id) {
     case -2:
@@ -291,6 +293,8 @@ clFlowRoulette::~clFlowRoulette() {
     SpriteHandle_ResetAll();
 }
 
+/* While the reel spins, every 6 frames shows another weighted random item,
+ * never the same one twice running. */
 static inline void RandomState_Step(RandomState *roll) {
     int item;
     if (--roll->counter == 0 && roll->active != 1) {
