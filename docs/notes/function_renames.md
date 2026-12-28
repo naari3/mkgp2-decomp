@@ -4933,3 +4933,4 @@ and clFlowCard's `buy`/`coin`/`STATE_BUY`/`STATE_COIN` are
 - 2026-12-28: `BuildFromArchive__15clShadowManagerFPv` is now `BuildFromArchive__15clShadowManagerFPCc` (0x800AAAC4).
 - 2026-12-28: `SetColorRGBA__10clNormal3DFPvffff` is now `SetColorRGBA__10clNormal3DFP8HSD_JObjffff` (0x80031408).
 - 2026-12-28: `SetColorAlphaOnly__10clNormal3DFfPv` is now `SetColorAlphaOnly__10clNormal3DFfP8HSD_JObj` (0x80031488).
+- 2026-12-28: `__ct__10clModelMgrFPv` is now `__ct__10clModelMgrFP10clNormal3D` (0x8017B1C0).

@@ -11,7 +11,7 @@ struct clModelGroup;
 struct clModelMgr {
     ZoneVisibility *zones;
     clModelGroup *groups;
-    clModelMgr(void *model);
+    clModelMgr(struct clNormal3D *model);
     ~clModelMgr();
     void Draw();
     void Update();

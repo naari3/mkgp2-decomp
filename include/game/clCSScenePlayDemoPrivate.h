@@ -105,7 +105,7 @@ void RankSlot_ResetAll();
 void RaceScene_ClearPlayerSlotPointers();
 void *CourseData_GetOrCreate(int first, int second, int third);
 struct SpawnRow;
-int CoinSystem_Init(struct SpawnRow *table, int mode);
+int CoinSystem_Init(const struct SpawnRow *table, int mode);
 float GetCourseStartYaw();
 struct KartDriver;
 void SceneFlow_SetPlayDemoActive(unsigned char flag);

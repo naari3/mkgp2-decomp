@@ -14,7 +14,7 @@ struct clItemBox;
 /* The item boxes of a course and the karts that can pick them up. */
 class clItemBoxManager : public teSingleton<clItemBoxManager> {
 public:
-    clItemBoxManager(void *table);
+    clItemBoxManager(const struct SpawnRow *table);
     virtual ~clItemBoxManager();
     std::list<clItemBoxResponder *> responders;
     std::list<clItemBox *> boxes;

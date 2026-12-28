@@ -18,7 +18,7 @@ extern "C" {
 
 struct CharacterData *GetCharacterDataEntry(int id);
 const char *GetCollisionFilename(void);
-void *GetCourseItemBoxes(void);
+struct SpawnRow *GetCourseItemBoxes(void);
 struct clCamera *GetCourseScene3D(void);
 float GetCourseStartYaw(void);
 int GetDisplayBufferIndex(void);

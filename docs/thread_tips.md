@@ -14648,3 +14648,8 @@ Still open with this, best plain form so far:
 - KartFx_BurnoutChargeTick: 2 of 1139, `li i,1` one instruction early.
 - Terrain_GetGroundHeightWithPenetration: 330 more forms (g_collisionData.grid
   used directly, the two cell indices from inline functions), none closer.
+- Changing a parameter type changes the mangled name. main.dol stays OK, but
+  the function disappears from the matched count until symbols.txt has the new
+  name: `tools/helpers/missing_names.sh` lists such functions after a build.
+  A `void *` parameter of a method was in nearly every case (about 25 on
+  12-28) the type the body cast it to, with an identical object.

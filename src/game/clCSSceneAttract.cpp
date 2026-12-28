@@ -3743,8 +3743,8 @@ inline clCSPartsExplain::clCSPartsExplain()
     cam = 0;
     lobjs = 0;
     scene = 0;
-    clItemBoxManager_GetOrCreate((void *)kDemoCoinTable);
-    CoinSystem_Init((SpawnRow *)kDemoCoinTable, 2);
+    clItemBoxManager_GetOrCreate(kDemoCoinTable);
+    CoinSystem_Init(kDemoCoinTable, 2);
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();

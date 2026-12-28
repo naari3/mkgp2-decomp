@@ -599,7 +599,7 @@ static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 /* TU-local observed ownership and coin-row layouts. */
 struct clRankLog;
 class clRankLog;
-extern "C" int CoinSystem_Init(SpawnRow *table, int mode)
+extern "C" int CoinSystem_Init(const struct SpawnRow *table, int mode)
 {
     int i;
     if (g_coinRowCount != 0) CoinSystem_Shutdown();

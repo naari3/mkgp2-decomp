@@ -18,7 +18,7 @@ extern "C" {
 void CoinRows_DrawTimed();
 void CoinSystem_RespawnWaitingCoins();
 struct SpawnRow;
-int CoinSystem_Init(SpawnRow *table, int mode);
+int CoinSystem_Init(const struct SpawnRow *table, int mode);
 void CoinSystem_Shutdown();
 void CoinSystem_TimedUpdate();
 

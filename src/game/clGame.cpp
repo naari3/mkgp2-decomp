@@ -6325,7 +6325,7 @@ char *CourseVariantTableLookup(void)
 
 /* The course's item box placement table, passed to
  * clItemBoxManager_GetOrCreate. */
-void *GetCourseItemBoxes(void)
+struct SpawnRow *GetCourseItemBoxes(void)
 {
     if (g_cupId < 0) {
         return 0;
