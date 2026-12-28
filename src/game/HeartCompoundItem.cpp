@@ -152,6 +152,12 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* The sub steps of the used heart compound (0 is ITEM_STEP_SETUP). */
+enum HeartCompoundSubStep {
+    HEART_CIRCLE = 1, /* the hearts circle the other karts for 20 frames */
+    HEART_TAKEN = 2   /* their items are gone */
+};
+
 /* Used: six hearts circle every other kart that holds an item, and 20
  * frames later those karts lose their items; the heart then rises away. */
 void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
@@ -188,7 +194,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
             }
         }
         self->subStep++;
-    case ITEM_STEP_RUN:
+    case HEART_CIRCLE:
         if (sub->timers[1] == 0) {
             for (i = 0; i < 0x80; i++) {
                 slot = GetRaceContextPtr()->GetIfAlive(i);
@@ -203,7 +209,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
         }
         break;
-    case 2:
+    case HEART_TAKEN:
         break;
     }
 
