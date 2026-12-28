@@ -944,8 +944,12 @@ void KartMovement::CollisionUpdate() {
     } while (collided && retries < 16);
 }
 
+static inline float ForceLength(const Vec &v) {
+    return sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
+}
+
 static inline void ForceNormalize(Vec &v) {
-    float len = sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
+    float len = ForceLength(v);
     if (len <= 0.0f) {
         v.x = v.y = v.z = 0.0f;
     } else {
@@ -965,13 +969,13 @@ void KartMovement::AddHorizontalImpulse(const Vec *input) {
     Vec v;
     SetVector(v, input->x, input->y, input->z);
     v.y = 0.0f;
-    if ((sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y))) <= 0.0f) return;
+    if (ForceLength(v) <= 0.0f) return;
     Vec n;
     SetVector(n, this->orientation.m[0][0], 0.0f, this->orientation.m[0][2]);
     ForceNormalize(n);
     ForceAddAlong(v, &n, Dot(&n, &v));
     Add(this->impulse, v);
-    float len = sqrtf(this->impulse.z * this->impulse.z + (this->impulse.x * this->impulse.x + this->impulse.y * this->impulse.y));
+    float len = ForceLength(this->impulse);
     if (len > 1000.0f) {
         Scale(this->impulse, 1000.0f / len);
     }
