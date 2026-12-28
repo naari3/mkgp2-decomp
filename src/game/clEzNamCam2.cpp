@@ -185,32 +185,22 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     (text + 1)->SetScale(lbl_806DA5B0, lbl_806DA5B0);
     text[2].color = 0xFFFFFFBF;
     (text + 2)->SetScale(lbl_806DA5B0, lbl_806DA5B0);
-    /* fakematch (scheduling): the first label loads Y before X in both layouts.
-     * natural: pass both coordinates from the position table directly.
-     * Tried 12-24, all with the first label's table address in r3 and X
-     * loaded first (5 instructions per layout): the plain call; the table as
-     * two {x, y} pairs, passed by member, by reference, or through one
-     * reassigned local (the FlowPanel form, docs/thread_tips.md); `&text[1]`
-     * and a local for the text; an inline wrapper taking the floats by value
-     * or by reference, for the first label or for both; a pointer stepped
-     * over the table.
-     * 12-25 (fable thread): exact without volatile when y is assigned twice
-     * in ways that leave no code (`y = y;`, an adjustment loop that runs zero
-     * times, `y = c ? y + 1.0f : y` in a helper called with false); none of
-     * them reads better, so the volatile stays. A reference to an {x, y} pair
-     * gives the order, with X read at 0(r4) instead of from the pool base
-     * (4 lines). Loops over the two labels are not unrolled. */
+    /* One height for all the labels: with a local that is assigned only once,
+     * or with both coordinates passed from the table, X is loaded first. */
+    float y;
     if (!isEnglishVersion()) {
-        float y = (const volatile float &)kNamCamEnglish[1];
+        y = kNamCamEnglish[1];
         (text + 1)->SetPos(kNamCamEnglish[0], y);
         (text + 1)->SetTexture(g_namCamHintJp[0]);
-        (text + 2)->SetPos(kNamCamEnglish[2], kNamCamEnglish[3]);
+        y = kNamCamEnglish[3];
+        (text + 2)->SetPos(kNamCamEnglish[2], y);
         (text + 2)->SetTexture(g_namCamHintJp[1]);
     } else {
-        float y = (const volatile float &)kNamCamJapanese[1];
+        y = kNamCamJapanese[1];
         (text + 1)->SetPos(kNamCamJapanese[0], y);
         (text + 1)->SetTexture(g_namCamHintEn[0]);
-        (text + 2)->SetPos(kNamCamJapanese[2], kNamCamJapanese[3]);
+        y = kNamCamJapanese[3];
+        (text + 2)->SetPos(kNamCamJapanese[2], y);
         (text + 2)->SetTexture(g_namCamHintEn[1]);
     }
 }

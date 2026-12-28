@@ -14706,3 +14706,12 @@ the table (Item_KartPart, Item_Kumo, RakugakiPenItem, Item, CoinMilage: the
 initializers come out behind them) nor in playcamera (Tick's zero stands in
 front of GetOffset's), TaraiItem and Item_WaraiBukuro (another table of a
 different function is on the wrong side): those stay at file scope.
+
+### One local used again for the next call is not the same as two (12-28)
+
+clEzNamCam2's constructor places two labels, `SetPos(table[0], table[1])` and
+`SetPos(table[2], table[3])`; the target loads Y before X for the first. One
+`float y;` assigned before each of the two calls gives it; a new local per
+call, or one assigned once, is folded into the call and X comes first. A load
+that needs `y = y;` or a volatile read to keep its place is a sign of a local
+that the original assigned again further down: look for the second assignment.
