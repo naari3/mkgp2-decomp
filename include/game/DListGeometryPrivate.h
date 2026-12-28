@@ -3,8 +3,6 @@
 #include "game/types/gx_data.h"
 #include "sysdolphin/baselib/jobj.h"
 
-typedef struct DListJObjMatrix { char pad[0x44]; float mtx[3][4]; } DListJObjMatrix;
-
 #include "game/types/Vec.h"
 #include "game/types/SpecialFaceSource.h"
 #include "game/types/DListVtxDesc.h"
@@ -37,27 +35,5 @@ static inline void ReadPosition__Faces(unsigned char *p, Vec *out) {
         }
     }
 }
-
-static inline unsigned char MatrixDirty__Faces(HSD_JObj *jobj) {
-    unsigned int flags;
-    unsigned char dirty;
-    if (!jobj) __assert("jobj.h", 0x25d, "jobj");
-    flags = jobj->flags;
-    dirty = 0;
-    if (!(flags & 0x800000) && (flags & 0x40)) dirty = 1;
-    return dirty;
-}
-static inline void SetupMatrix__Faces(HSD_JObj *jobj) {
-    if (jobj) {
-        if (MatrixDirty__Faces(jobj)) HSD_JObjSetupMatrixSub(jobj);
-    }
-}
-static inline float (*GetMatrix(HSD_JObj *jobj))[4] {
-    if (!jobj) __assert("jobj.h", 0x47c, "jobj");
-    SetupMatrix__Faces(jobj);
-    /* The canonical partial HSD_JObj header leaves the matrix opaque. */
-    return ((DListJObjMatrix *)jobj)->mtx;
-}
-
 
 #endif
