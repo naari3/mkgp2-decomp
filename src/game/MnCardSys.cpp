@@ -204,7 +204,7 @@ extern "C" int CardErr_CheckPing(void) {
     return g_cardErrorAction;
 }
 
-extern "C" int CardErr_CheckCleaning(int code, unsigned char clean) {
+extern "C" int CardErr_CheckInsert(int code, unsigned char retry) {
     g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
@@ -215,7 +215,7 @@ extern "C" int CardErr_CheckCleaning(int code, unsigned char clean) {
         break;
     case CARDRW_NO_CARD:
     default:
-        if (clean == 1) {
+        if (retry == 1) {
             DebugPrintf("%s %d\n", "MnCardSys.cpp", 0x6D);
             card_send_insert_cmd_init();
         }

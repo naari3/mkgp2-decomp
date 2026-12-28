@@ -18,7 +18,7 @@ public:
     unsigned char done;     /* the wait is over: every cabinet joined or the time ran out */
     unsigned char cardMode; /* the choice panel is open */
     unsigned char cardDone; /* a choice was made (or forced before the end); the panel closes */
-    unsigned char clean;    /* the card reader is usable */
+    unsigned char takeCard; /* the card reader is usable: take in a card */
     int peers;              /* cabinets that joined, for the sprite */
     float timeLeft;
     int next;

@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLMNCARDT00_H
 #define GAME_TYPES_CLMNCARDT00_H
 
-/* clMnCardT00: the card read / cleaning task (game/clMnCardT00.cpp);
+/* clMnCardT00: the card insert / read task (game/clMnCardT00.cpp);
  * game/clMnCardT0.cpp casts to it. */
 #include "game/FlowScene.h"
 
@@ -10,10 +10,10 @@
 struct clMnCardT00 : clMnCardT0Interface {
     enum State {
         STATE_DONE = -1,       /* closed, or given up on a link / device error */
-        STATE_OPEN,            /* open the yes / no prompt and start a cleaning */
+        STATE_OPEN,            /* open the yes / no prompt and tell the reader to take in a card */
         STATE_FADE_IN,
-        STATE_CLEAN,           /* the choice while the cleaning runs (CleanCard) */
-        STATE_FINISH_CLEANING, /* no or time-out: let the cleaning end */
+        STATE_INSERT,          /* the choice while the reader waits for the card (InsertCard) */
+        STATE_FINISH_INSERT,   /* no or time-out: let the insert command end */
         STATE_PING,            /* then ask whether a card is in the reader */
         STATE_CHOOSE_YES,      /* move the choice to yes (cursor 0), then resumeState */
         STATE_CHOOSE_NO,       /* move it to no (cursor 1), then resumeState */
@@ -29,16 +29,16 @@ struct clMnCardT00 : clMnCardT0Interface {
         READ_SHOW_ERROR,       /* the error popup, then eject the card */
         READ_EJECT,
         READ_TAKE_CARD,        /* "Take card.", then retry or give up */
-        READ_RETRY,            /* back to the cleaning and the prompt */
+        READ_RETRY,            /* back to the insert command and the prompt */
         READ_OK,
         READ_END
     };
-    clMnCardT00(int id) : clMnCardT0Interface(id), resumeState(STATE_CLEAN), retries(0), reading(0), flash(0) {
+    clMnCardT00(int id) : clMnCardT0Interface(id), resumeState(STATE_INSERT), retries(0), reading(0), flash(0) {
         state = STATE_OPEN; subState = READ_WAIT; timer = g_cardMenuTimeouts[0] + 1;
     }
     virtual ~clMnCardT00();
     virtual void Finish(); virtual void Update(); virtual void Draw();
-    void ReadCard(); void CleanCard();
+    void ReadCard(); void InsertCard();
     int resumeState, retries; unsigned char reading; char pad31[3]; int flash;
 };
 

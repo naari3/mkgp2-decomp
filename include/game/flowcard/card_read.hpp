@@ -38,7 +38,7 @@ inline CardRead::CardRead(unsigned char m)
     }
 }
 
-inline void CardRead::TickCleaning() {
+inline void CardRead::TickInsert() {
     if (card_insert_state_machine() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case CARDRW_NO_CARD:
@@ -94,7 +94,7 @@ inline void CardRead::TickCleaning() {
     }
     if (this->panel->Choice() == 1 || this->timeLeft <= 0.0f) {
         ChoicePanel_Choose(this->panel.p, 1, 1);
-        this->state = CardRead::STATE_CLEAN_THEN_PING;
+        this->state = CardRead::STATE_INSERT_THEN_PING;
         return;
     }
     if (this->panel->Choice() == 0 && !Sci2Card_IsCardInReader()) {
@@ -184,7 +184,7 @@ inline void CardRead::TickPing() {
         } else {
             Sci2Card_ResetRetryAndStatus();
             card_send_insert_cmd_init();
-            this->state = CardRead::STATE_CLEAN_THEN_PING;
+            this->state = CardRead::STATE_INSERT_THEN_PING;
         }
         break;
     case CARDRW_OK:
@@ -209,7 +209,7 @@ inline void CardRead::TickPing() {
     }
 }
 
-inline void CardRead::TickCleanThenPing() {
+inline void CardRead::TickInsertThenPing() {
     if (card_insert_state_machine()) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case CARDRW_NO_CARD:
@@ -270,7 +270,7 @@ inline void CardRead::TickEject() {
                 card_send_insert_cmd_init();
                 this->msg.p->Close();
                 this->msg->autoClose = 1;
-                this->state = CardRead::STATE_CLEANING;
+                this->state = CardRead::STATE_INSERT;
                 this->timeLeft = 20.0f;
             }
             break;
@@ -311,12 +311,12 @@ inline void CardRead::Update() {
     case CardRead::STATE_OPEN:
         card_insert_state_machine();
         if (this->panel->state == 1) {
-            this->state = CardRead::STATE_CLEANING;
+            this->state = CardRead::STATE_INSERT;
             SetRumbleOutput(0, 1);
         }
         break;
-    case CardRead::STATE_CLEANING:
-        TickCleaning();
+    case CardRead::STATE_INSERT:
+        TickInsert();
         break;
     case CardRead::STATE_READ:
         TickRead();
@@ -324,8 +324,8 @@ inline void CardRead::Update() {
     case CardRead::STATE_PING:
         TickPing();
         break;
-    case CardRead::STATE_CLEAN_THEN_PING:
-        TickCleanThenPing();
+    case CardRead::STATE_INSERT_THEN_PING:
+        TickInsertThenPing();
         break;
     case CardRead::STATE_EJECT:
         TickEject();
@@ -347,7 +347,7 @@ inline void CardRead::Update() {
     case CardRead::STATE_ERROR:
         break;
     }
-    if (this->skip == 0 && this->state != CardRead::STATE_CLEANING) {
+    if (this->skip == 0 && this->state != CardRead::STATE_INSERT) {
         ChoicePanel_Update(this->panel.p, 0, 0);
     }
     this->msg.p->Update(GetInput()->held == 1);

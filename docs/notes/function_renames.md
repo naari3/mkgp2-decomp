@@ -4802,3 +4802,5 @@ clCSSceneAttract::UpdatePage / DrawPage (clCSSceneAccolade.cpp ->
 clCSSceneAttract.cpp).
 IsSpawnTableTerminator	IsEnd__8SpawnRowCFv
 clItemBox_FactoryCreate	CreateItemBox__8SpawnRowCFv
+CardErr_CheckCleaning	CardErr_CheckInsert
+CleanCard__11clMnCardT00Fv	InsertCard__11clMnCardT00Fv

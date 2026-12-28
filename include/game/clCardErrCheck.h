@@ -12,7 +12,7 @@ int CardErr_CheckSaveAlt(int code);
 int CardErr_CheckEject(int code);
 int CardErr_CheckRead(int code);
 int CardErr_CheckPing(void);
-int CardErr_CheckCleaning(int code, unsigned char clean);
+int CardErr_CheckInsert(int code, unsigned char retry);
 
 }
 

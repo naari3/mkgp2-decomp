@@ -52,12 +52,12 @@ clFlowEntry::clFlowEntry() {
     sprite = new Sprite(0x1E5, 1, 0.0f, 0.0f);
     fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     next = -1;
-    clean = 1;
+    takeCard = 1;
     sprite->SetAnimParam(0x1B18, (short)g_entryPeerAnimIds[peers]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
-        clean = 0;
+        takeCard = 0;
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
-        clean = 0;
+        takeCard = 0;
     }
     if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
@@ -66,7 +66,7 @@ clFlowEntry::clFlowEntry() {
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
-    if (clean) {
+    if (takeCard) {
         card_send_insert_cmd_init();
     } else {
         sprite->SetAnimParam(0x1B21, 0x1B20);
@@ -89,7 +89,7 @@ clFlowEntry::~clFlowEntry() {
 
 int clFlowEntry::Update() {
     RumbleUpdate();
-    if (this->clean) card_insert_state_machine();
+    if (this->takeCard) card_insert_state_machine();
     int peers = CountPeersWithRole(1);
     if (this->peers != peers) {
         if (this->sprite) this->sprite->SetAnimParam((short)g_entryPeerAnimIds[this->peers], (short)g_entryPeerAnimIds[peers]);

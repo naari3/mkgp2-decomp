@@ -12,7 +12,7 @@ struct clFlowEntryBT : clFlowProcess {
     unsigned char waiting;
     unsigned char active;
     unsigned char finished;
-    unsigned char cleaning;
+    unsigned char takeCard;
     float sync;
     OSTime startTime;
     int state;
