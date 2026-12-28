@@ -15214,6 +15214,15 @@ Four more plain forms that replace a pointer kept only for its register:
   included, replaced a `long` copy (clMrrDisp2 CalcCenter); with only the `%`
   in the inline, or no inline, two registers swap.
 
+- **const on the parameter of the caller.** A value read through a pointer
+  inside a loop (`pts[i].x - pos->x`) is moved in front of the loop only when
+  the pointer is to const, and after inlining it is the *caller's* pointer that
+  counts. With `CalcDistance(const Vec *, const Vec *)` one RR_FindNearest
+  serves both functions of clCGameRB; with `Vec *` there it took a second copy
+  with the position in locals in another order and a helper for the minimum.
+  The direction of the route, written out three times, is one inline too
+  (indexed; with a `const Vec *c = &pts[i]` inside it does not match).
+
 Also check whether an old local is still needed: `char index = id` in
 clWarpAutoRun's constructor was not.
 
