@@ -279,6 +279,10 @@ static inline void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
     }
 }
 
+/* Updates and draws: the "next round?" title slides in from the right in
+ * 30 frames, the race info comes in over 30, the yes/no window asks (lamp 0
+ * on), and when it finishes both leave to the left in 30 frames; the frame
+ * after that sets done. */
 void clCSSceneNextRace::Update() {
     float t;
     if (done) {
