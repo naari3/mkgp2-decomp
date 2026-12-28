@@ -1,16 +1,12 @@
-/*
- * DokuKinokoItem @ 0x800F4C28..0x800F5B7C (was ShellItem.c).
- *
- * The poison and genkaku mushrooms (item ids 0x47/0x48/0x49;
- * it_q_01_poison_kinoko.dat, it_q_05_magic_kinoko.dat):
- * DokuKinokoItem_TickReboundOrCarry / DokuKinokoItem_TickHitResolve /
- * DokuKinokoItem_TickActive / DokuKinokoItem_Update, on game/types/ItemObject.h.
- *
- * Master state self->state: 0 init, 1 active, 2 hit, 3 free.
- * Hit type self->mode: 0 rebound/carry, 3 tether, 4/5/7/9 settle,
- * 6 orbit-anchor recovery.
- * Sub-state buffer sub = self->work.
- */
+/* 0x800F4C28..0x800F5B7C: the rolling mushrooms. ITEM_DOKU_KINOKO
+ * (it_q_01_poison_kinoko.dat) and ITEM_GENKAKU_KINOKO
+ * (it_q_05_magic_kinoko.dat) are held over the kart's item-set effect, then
+ * thrown ahead (speed 10) and roll for 300 frames, the genkaku one homing
+ * and slower. ITEM_KINOKO_HOU_2_HIT (it_f_00_dash_kinoko.dat, the dash
+ * mushroom cannon's shot) starts already rolling, homing and slowing as it
+ * nears its kart. A kart hit rides along with the kart and hits it
+ * (DokuKinokoItem_TickReboundOrCarry); an item, a wall, a fall or the end of
+ * its time make it fall and fade; pushed, it circles the pusher. */
 
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -44,6 +40,7 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub);
 void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
 void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub);
 
+/* The mushroom's states, by the reaction its roll ends in. */
 void DokuKinokoItem_Update(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
@@ -102,6 +99,9 @@ void DokuKinokoItem_Update(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* Held, then thrown (launch 1) or dropped (launch 2); rolls at its target,
+ * bouncing off walls (sound 0xCB), and turns into the reaction its
+ * collision gives. */
 void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     int collision;
     float speedCap;
@@ -269,6 +269,8 @@ static inline void DokuKinokoItem_Fall(float *v, float g) {
     *v = *v + g;
 }
 
+/* Hit by an item, against a wall, off the course or out of time: falls
+ * (not on a time-out), tumbling, and fades after 10 frames. */
 void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     float groundY;
 
@@ -318,6 +320,8 @@ void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 2.0f);
 }
 
+/* After a kart hit: rides along with that kart for the rebound, then hits
+ * it if it struck directly (sound 0xCB), pops up and fades. */
 void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
 
@@ -387,6 +391,7 @@ static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     int code;
 
