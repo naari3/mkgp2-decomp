@@ -10,10 +10,9 @@
 #include "game/types/BananaField.h"
 extern "C" {
 
-/* BananaField::Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
-
 #include "game/clNormal3D.h"
 
+/* BananaField::Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
 void BananaField::Render() {
     Banana *b;
     float yofs;
@@ -212,11 +211,10 @@ BananaField::BananaField(int course) {
 }
 extern "C" {
 
-/* BananaField_TestHitBox (0x80196F60): oriented-box test of a point against the kart
- * matrix, using the per-character half extents in g_bananaKartHalfExtents. */
-
 #include "game/types/mtx_fns.h"
 
+/* BananaField_TestHitBox (0x80196F60): oriented-box test of a point against the kart
+ * matrix, using the per-character half extents in g_bananaKartHalfExtents. */
 bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
     const Vec *ext = &g_bananaKartHalfExtents[chara];
     Vec rel;

@@ -298,14 +298,10 @@ void NokoNoko::Update() {
     }
 }
 
-/* The constructor (0x801884E8): places a NokoNoko at `pos`, picks its
- * kind from the shared random table and faces it along the nearest path
- * segment. */
-
 
 #include "game/DrawEffectPool.h"
 
-/* ASSUMED: a function the linker dropped. the constructor's 3 follows
+/* ASSUMED: a function the linker dropped. The constructor's 3 follows
  * the 10 that NokoNoko::TryHit lifts the hit effect by, so code with that 10
  * was generated in front of InitEntity. Its name and body are not known;
  * this one spawns the same effect. */
@@ -319,6 +315,9 @@ void NokoNoko::SpawnHitEffect() {
     DrawEffect_SpawnWithDescriptor(2, d);
 }
 
+/* The constructor (0x801884E8): places a NokoNoko at `pos`, picks its
+ * kind from the shared random table and faces it along the nearest path
+ * segment. */
 NokoNoko::NokoNoko(Vec *pos) {
     Vec d;
     Vec rel;
