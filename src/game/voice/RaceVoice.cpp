@@ -1170,8 +1170,8 @@ void RaceVoice_TickFirstLapCall(void);
 void RaceVoice_TickOpeningCall(void);
 unsigned char VoiceEvent_PushRace(void);
 unsigned char RaceVoice_CheckGoalTrigger(void);
-void RaceVoice_PushCourseIntro(void);
-void VoiceIntro_PushForRaceMode(void);
+void RaceVoice_PushVsCourseIntro(void);
+void RaceVoice_PushGpCourseIntro(void);
 void VoiceIntro_PushRaceStart(void);
 short Voice_LookupCharacterLine(int course, int kart, short variant);
 float VoiceQueue_GetRemainingSeconds(void);
@@ -1415,6 +1415,8 @@ static inline unsigned char TickGoalCheck(void) {
     return 1;
 }
 
+/* Resets the queue and the call state for a new race. Returns 1, or 0 when
+ * it already ran. */
 int VoiceSystem_Init(void) {
     OSTime now;
     int cup;
@@ -2905,14 +2907,16 @@ void VoiceIntro_PushRaceStart(void) {
     VoiceQueue_Push(VOICE_MUON_08, -1, 0, 0);
     VoiceQueue_Push(longRound + (cup - 1) * 2, -1, 0, 1);
     if (g_gameMode == GAMEMODE_GP) {
-        VoiceIntro_PushForRaceMode();
+        RaceVoice_PushGpCourseIntro();
     }
     if (g_gameMode == GAMEMODE_VS) {
-        RaceVoice_PushCourseIntro();
+        RaceVoice_PushVsCourseIntro();
     }
 }
 
-void VoiceIntro_PushForRaceMode(void) {
+/* The announcer's line on the course at a GP race start (the PC cup by
+ * round). */
+void RaceVoice_PushGpCourseIntro(void) {
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int variant = g_courseVariantIdx;
@@ -3100,7 +3104,9 @@ void VoiceIntro_PushForRaceMode(void) {
     }
 }
 
-void RaceVoice_PushCourseIntro(void) {
+/* The same for a versus race, the course line picked by
+ * g_courseVariantIdx. */
+void RaceVoice_PushVsCourseIntro(void) {
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int variant = g_courseVariantIdx;
@@ -3644,6 +3650,10 @@ void RaceVoice_TickFirstLapCall(void) {
     }
 }
 
+/* The final-lap call (VOICE_LIVE_Z028 and what follows), once per race when
+ * the leader reaches g_voiceFinalLapCheckpoint: in a GP about the top
+ * cabinet player's place, in a versus race about which of the leading karts
+ * run close together and how far the leader is ahead. */
 void RaceVoice_TickFinalLapCall(void) {
     RaceEntry *byRank[8];
     int first;
@@ -3768,6 +3778,9 @@ void RaceVoice_TickFinalLapCall(void) {
     }
 }
 
+/* The two mid-race calls (g_voiceMidRaceIndex 0 and 1), each at the lap and,
+ * where set, the line g_voiceMidRaceTriggers gives for the course; only
+ * while the queue holds less than 3 s of speech. */
 void RaceVoice_TickMidRaceCall(void) {
     RaceEntry *byRank[8];
     int first;
@@ -4143,6 +4156,9 @@ void RaceVoice_TickMidRaceCall(void) {
     }
 }
 
+/* The call once the leader has g_goalTriggerCheckpoint laps left, made once
+ * (g_raceAnnouncerDone): who leads and by how much. Returns 1 once it has
+ * been made, else 0. */
 unsigned char RaceAnnouncer_TickAndEnqueue(void) {
     RaceEntry *byRank[8];
     int second;
@@ -4358,6 +4374,9 @@ void RaceVoice_TickCountdownCall(void) {
     }
 }
 
+/* The reaction calls, by priority: 0x10 names the karts whose item was
+ * blocked (RACEVOICE_BLOCKED); 0x11, at most every 3 s, the rivals running
+ * close to the top cabinet player; then the calls at 0x12 to 0x1F. */
 void RaceVoice_TickReactionCalls(void) {
     int count;
     OSTime now = OSGetTime();

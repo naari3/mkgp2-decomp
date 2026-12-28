@@ -5042,3 +5042,5 @@ g_coursePreviewAnimIds -> g_courseBgImages.
 2026-12-28 (lane 2): the card face's row formats and the used mark: `sScoreCardFaceTitleFormat` -> `sScoreCardFaceNameFormat` (row 0, the name), `sScoreCardFaceRetryFormat` -> `sScoreCardFaceUsedFormat` (row 2), `sScoreCardFaceCountFormat` -> `sScoreCardFaceMileageFormat` (row 3), `g_cardFaceRetryTitle`/`Ja`/`En` -> `g_cardFaceUsedMark`/`Ja`/`En` ("使用済" / "[used]", printed on a card marked as updated). Sci2CardRW.cpp's inlines Retry_WinLabel / Retry_Text are CardFace_WinLabel / CardFace_String.
 
 2026-12-28 (lane 2): `CardSavedata_LoadShadow_TriggerUnused` -> `card_rw_rewrite_from_backup`: it copies the backup's player record back and starts the card write. g_cardRwTopSteps (CardCreate_Page.cpp) lists it, but that service page starts the table at its eject step, so nothing reaches it.
+
+2026-12-28 (lane 2): RaceVoice.cpp: `VoiceIntro_PushForRaceMode` -> `RaceVoice_PushGpCourseIntro` (the announcer's course line at a GP race start) and `RaceVoice_PushCourseIntro` -> `RaceVoice_PushVsCourseIntro` (the same for a versus race).
