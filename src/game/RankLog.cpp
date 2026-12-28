@@ -611,6 +611,8 @@ static inline const char *TitleStr(int title) {
     return RankLog_titleEntries[title].en;
 }
 
+/* Counts the rounds reached (1 each) and the 150cc cups cleared (4 each)
+ * but, as written, returns 12 whatever the count. */
 static inline int CurrentNameScore(void) {
     int j;
     int k;
@@ -760,6 +762,10 @@ int DateTitle_GetHourSlot(void)
  * the base destructor's. */
 #include "src/game/RankLog_titlecheck.inc"
 
+/* Picks the title to give after a play: none where cards are off; the name
+ * only for mode 1; else runs the title checks of the mode (GP, bonus cup,
+ * time attack, versus, or the one for other modes) after the mode's extra
+ * check, and keeps the first title found that differs from the card's. */
 void DetermineTitle(unsigned char mode) {
     unsigned char skip;
     TitleCheckFn *checks = 0;
