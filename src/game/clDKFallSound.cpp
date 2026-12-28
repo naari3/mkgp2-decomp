@@ -1,5 +1,7 @@
-/* clDKFallSound (0x8016A2C0..0x8016A654): waterfall sound positions collected
- * from child joints. */
+/* clDKFallSound (0x8016A2C0..0x8016A654): the waterfall sound on the DK
+ * course. The constructor takes the world position of every child joint of
+ * the given joint; Update keeps sound 0x2A playing and places it at the
+ * position nearest the listener (SoundMgr_SetPosNearest). */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/mapobject/mapobject.h"
 #include "game/types/clMapEffectParts.h"
