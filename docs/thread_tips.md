@@ -12146,8 +12146,8 @@ state_cache) because HSD_SetMaterialColor matched only under GC/2.7 while
 the rest had been matched under the library's GC/1.3.2. All four also
 match under GC/2.7, so state.c is one unit again, built with GC/2.7. Before
 keeping a split whose only reason is a per-object `mw_version`, build the
-neighbours with that version too. The same check did not help cobj's pool
-order, MWRTTI_bad_cast's string order, or the pragmas left in cobj and texp.
+neighbours with that version too. (cobj's pool and MWRTTI's string order were
+solved on 12-28 by dropped functions, see "Library pools solved" below.)
 
 ## clCSSceneAttract with real std::list: one order left (12-23, lane 1)
 
@@ -15409,3 +15409,25 @@ strings) stays identical, which it also was with the class in the middle, so
 - An out-of-line call (ResCtrl's constructor and Clear) numbers nothing. A 0.0
   that comes late means the zero is a literal of a later function.
 - Mark such a class ASSUMED with the evidence (matching_rules §0).
+
+## Library pools solved by a dropped function (cobj.c, mobj.c, MWRTTI.cpp, 12-28 20:40Z)
+
+- cobj.c: the first run of its .sdata2 belongs to HSD_CObjEraseScreen, which
+  melee has as the first function and mkgp2's linker dropped. With melee's
+  function order (makeProjectionMtx, setupOffscreenCamera, setupNormalCamera
+  ahead of setupTopHalfCamera) the whole pool is the unit's own; the
+  constants-only file is gone. Before parking a sysdolphin pool, compile every
+  function melee has in that file, also those absent from the symbols.
+- mobj.c: strings that no function read were assert texts of functions melee
+  has and the linker dropped. The `#ifndef MUST_MATCH` around them was the only
+  reason they needed names.
+- MWRTTI.cpp: strings of one unit in 4-byte steps with every string loaded
+  from its own symbol (`lis`/`addi`, 0xC for a function that returns one) mean
+  `-str nopool`, as in Gecko_ExceptionPPC.cpp. A section that starts at an
+  address ending in C or 4 cannot begin a unit, since CW aligns .rodata to 8:
+  bad_cast's strings at 0x803F1C9C had to belong to the unit before them, so
+  MWRTTI_bad_cast.cpp was never a unit. Its members are inline in the header.
+  The type name of std::exception ahead of bad_cast's needs something that
+  names the type behind __dynamic_cast; that is the dropped function there.
+  With `-inline deferred` the same source gives the reverse generation order,
+  so this unit is built without it.

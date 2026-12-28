@@ -11,12 +11,5 @@
   },
   "src/game/MnCardSys.cpp": {
     "@788": "active:lbl_803BFF08"
-  },
-  "src/Runtime.PPCEABI.H/MWRTTI.cpp": {
-    "@stringBase0": "lbl_803F1C78"
-  },
-  "src/Runtime.PPCEABI.H/MWRTTI_bad_cast.cpp": {
-    "@11": "extern:lbl_803F1CAC",
-    "@13": "extern:lbl_803F1C9C"
   }
 }

@@ -5505,3 +5505,5 @@ its kind (2 or 3, from the request's flags) and its error code.
 - 2026-12-28 fakematch thread: `FadeOutFast` -> `clEFacePolyEffect::FadeOutFast` (?, EnmyFaceEffect.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `Overlay_SetEnabled` -> `ItemSelectChildOverlay::SetEnabled` (?, ItemSelectChildSprite.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `std::bad_cast::~bad_cast`, `std::bad_cast::what` moved from src/Runtime.PPCEABI.H/MWRTTI_bad_cast.cpp (gone) into MWRTTI.cpp / MWRTTI.h (inline members, same names).

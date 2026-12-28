@@ -2,7 +2,6 @@
 #define _EXCEPTION
 
 namespace std {
-/* what() inline here, for NMWException.cpp; MWRTTI.h declares it out of line */
 class exception {
 public:
 	exception() { }

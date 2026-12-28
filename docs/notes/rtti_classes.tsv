@@ -424,5 +424,5 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804EF1B4	clTimDisp	clCDispInterface	__vt__9clTimDisp	game/clTimDisp.cpp	__dt__9clTimDispFv,Update__9clTimDispFv,Draw__9clTimDispFv,Start__9clTimDispFi	0
 0x804F202C	clTitleDisp2	clCDispInterface	__vt__12clTitleDisp2	game/clTitleDisp2.cpp	__dt__12clTitleDisp2Fv,Update__12clTitleDisp2Fv,Draw__12clTitleDisp2Fv,Start__12clTitleDisp2Fi	0
 0x804F211C	clItemViewer	clSceneInterface	__vt__12clItemViewer	game/ItemViewer.cpp	__dt__12clItemViewerFv,Destroy__12clItemViewerFv,Update__12clItemViewerFv,Draw__12clItemViewerFv	0
-0x804F47B4	std::bad_cast	std::exception	__vt__Q23std8bad_cast	Runtime.PPCEABI.H/MWRTTI_bad_cast.cpp	__dt__Q23std8bad_castFv,what__Q23std8bad_castCFv	0
+0x804F47B4	std::bad_cast	std::exception	__vt__Q23std8bad_cast	Runtime.PPCEABI.H/MWRTTI.cpp	__dt__Q23std8bad_castFv,what__Q23std8bad_castCFv	0
 0x804F48A0	std::bad_exception	std::exception	__vt__Q23std13bad_exception	Runtime.PPCEABI.H/Gecko_ExceptionPPC.cpp	__dt__Q23std13bad_exceptionFv,what__Q23std13bad_exceptionCFv	0

@@ -5,7 +5,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | autodata unit | objects | unused | users (objects used) |
 |---|---|---|---|
 | rodata_802E9828 | 1 | 0 | Terrain 1 |
-| rodata_803F1C9C | 3 | 0 | Runtime.PPCEABI.H/MWRTTI_bad_cast 3 |
 | sdata2_806D2380 | 9 | 0 | Terrain 9 |
 | sdata2_806D51BC | 73 | 0 | DrawEffectKartFx 73 |
 | sdata2_806D52E0 | 56 | 0 | DrawEffectKartFx 56 |

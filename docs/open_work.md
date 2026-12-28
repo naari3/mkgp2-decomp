@@ -907,13 +907,12 @@ objects. Users are taken from the built objects' undefined symbols.
 | sdata2_806DB500 | 32 | 140 | clDNStartDino | 0x801D0000 and up, lane 3 | owning it changes Hinoko::Spawn's registers |
 | sdata2_806DA080 | 21 | 139 | card2 18, PlayerDataCard 13 | lane 2 | two units read one pool |
 | sdata2_806D2380 | 9 | 48 | Terrain | lane 1 | the `const volatile float &` sentinel read needs an object |
-| rodata_803F1C9C | 3 | 38 | MWRTTI_bad_cast | library, lane 3 | CW writes "std::bad_cast" before "std::exception"; the target has them the other way round (the unit's comment). Tried 12-27 (lane 3, unit compiled alone with the literal): exception::what inline (adds its own string), `throw()` on every member, ~exception out of line, a non-inline bad_cast constructor defined here, the destructor first: always "std::bad_cast" first. The RTTI records in .sdata already come out exception first, as in the target; only the two names are swapped. 12-28 (fable thread): a mention of `typeid(exception)` anywhere, or ~exception defined last in the file, puts exception first. But the range starts at 0x803F1C9C, which is not on 8 bytes, and no other unit's .rodata starts there: MWRTTI.cpp and this file are one file, and in one file both names come in front of the throw string while the target has the throw string first (tried: inline and in-class members, a helper for the throw, dropped users of either class, `#pragma RTTI` in every place, both orders, deferred or not, every compiler from 1.3 to 3.0a5) |
 | rodata_802E9828 | 1 | 16 | Terrain | lane 1 | see Terrain.c |
 
 Named pools still written as `lbl_` objects in their own unit (`restoration.py
 left`, "compiler-made data"): 181 in 6 files on 12-28 (586 in 41 on 12-25),
 every one with a reason next to it: clDNStartDino.cpp 83,
-resultscene_shared.h 80, cobj_constants.c and three more 18.
+resultscene_shared.h 80, one more 1 (cobj.c owns its pool since 12-28).
 
 Checked 12-28 (lane 2): sdata2_806DB500 is gone too. clDNStartDino.cpp
 defines the 27 floats itself, after the last function that reads them (the
@@ -1008,9 +1007,7 @@ RsContinue00.cpp owns it).
   .rodata: it is defined `const` in another file. By link order that file
   is one of the data-less units between clRom.cpp and StrPcbDevice.cpp:
   CollisionFile_FixupPointers.c, QuadFrame.cpp;
-  nothing yet says which),
-  rodata_803F1C9C (MWRTTI bad_cast
-  strings, runtime library).
+  nothing yet says which).
 
 ## Objects still to name (lane 3, 12-24)
 
