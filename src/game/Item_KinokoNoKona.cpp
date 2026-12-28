@@ -32,6 +32,7 @@
  * pushed, it circles the pusher; off the course it falls and fades. */
 struct SpriteSlot;
 
+/* Defined below. */
 static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w);
 static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w);
 static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w);

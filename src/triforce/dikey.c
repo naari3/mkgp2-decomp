@@ -33,6 +33,8 @@ void DIKey_Begin(u32 cmd, u32 offset, u32 length) {
     KeyReady = FALSE;
 }
 
+/* A check word of two random bytes whose low bits are equal: tells the board
+ * the value next to it is a key word. DiffParity's differ: a decoy. */
 static inline u16 SameParity(int shift) {
     u8 a;
     u8 b;
@@ -62,6 +64,8 @@ static inline u16 DiffParity(int shift) {
     return (a << 8) + b;
 }
 
+/* The next word to send for one key word: the key itself (one time in five,
+ * until it has gone) or a random decoy. TRUE when it is the key. */
 static BOOL DIKey_NextWord(BOOL done, u32 key, u16* check, u32* value) {
     BOOL ret;
 
@@ -85,6 +89,9 @@ static BOOL DIKey_NextWord(BOOL done, u32 key, u16* check, u32* value) {
     return ret;
 }
 
+/* One DI transfer of the key exchange, two or one key words at a time in
+ * turn. When all three have gone, the new key is used for the following
+ * commands. FALSE when there is nothing to send. */
 BOOL DIKey_SendStep(void) {
     u16 check0;
     u16 check1;
@@ -125,6 +132,8 @@ BOOL DIKey_SendStep(void) {
     return TRUE;
 }
 
+/* Outside the IPL: copies the key at 0x80000000 and uses the copy from
+ * now on. DIKey_Restore writes it back there before a reset. */
 void DIKey_Save(void) {
     if (__OSInIPL) {
         __DIKey = (DIKey*)0x80000000;

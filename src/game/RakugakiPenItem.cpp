@@ -39,6 +39,7 @@
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
 static const Vec sRenderRotation = { 0.0f, 1.570796f, 0.0f };
 
+/* Defined below. */
 void RakugakiPenItem_BoundToVictimTick(ItemObject *, ItemWorkCommon *);
 
 void RakugakiPenItem_FallRecoveryTick(ItemObject *, ItemWorkCommon *);

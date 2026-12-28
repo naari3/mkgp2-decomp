@@ -30,7 +30,7 @@ inline void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunColl
             CollisionObject objA(-1, 0);
             float mtxA[12];
             float scrA[4];
-            float *mt = (*na)->movement.p->orientation.m[0];
+            float *mt = (*na)->movement->orientation.m[0];
             Mtx4x4_TransposeTo4x3(mt, mtxA);
             HSD_MtxGetRotation(mtxA, scrA);
             Vec halfA = sSweepHalfExtentA;
@@ -47,7 +47,7 @@ inline void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunColl
                     CollisionObject objB(-1, 0);
                     float mtxB[12];
                     float scrB[4];
-                    mt = (*nb)->movement.p->orientation.m[0];
+                    mt = (*nb)->movement->orientation.m[0];
                     Mtx4x4_TransposeTo4x3(mt, mtxB);
                     HSD_MtxGetRotation(mtxB, scrB);
                     Vec halfB = sSweepHalfExtentB;
@@ -60,8 +60,8 @@ inline void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunColl
                     centerB.z = mt[14];
                     objB.SetBox(&centerB, &halfB, 8.0f, 15.0f, 10.0f);
                     if (g_objCollChecker && g_objCollChecker->CalcPenetration(&objA, &objB) > 0.0f) {
-                        (*na)->Collide((*nb)->driver.p);
-                        (*nb)->Collide((*na)->driver.p);
+                        (*na)->Collide((*nb)->driver.get());
+                        (*nb)->Collide((*na)->driver.get());
                         done[i] = true;
                         done[j] = true;
                         break;

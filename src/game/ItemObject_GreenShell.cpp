@@ -35,6 +35,7 @@ struct Vec;
 struct KartDriver;
 struct SpriteSlot;
 
+/* Defined below. */
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 
 static void GreenShell_Break(ItemObject *self, GreenShellWork *w);

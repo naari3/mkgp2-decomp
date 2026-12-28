@@ -62,14 +62,8 @@ struct PcbBroadcast {
     /* 0x4E */ unsigned char queued; /* ring entries not yet used */
     /* 0x4F */ unsigned char tail[5];
 };
-/* Message 5: the sync target and role of each cabinet, and its countdown. */
-struct PcbSyncTable {
-    /* 0x00 */ unsigned char scenes[LINK_PCBS];
-    /* 0x04 */ unsigned char roles[LINK_PCBS];
-    /* 0x08 */ float timers[LINK_PCBS];
-    /* 0x18 */ unsigned char ready;
-    /* 0x19 */ unsigned char tail[3];
-};
+/* Message 5: the sync table (game/types/PcbSyncTable.h). */
+#include "game/types/PcbSyncTable.h"
 /* Message 3: one block of the display context. */
 struct PcbBlockMessage {
     int index;
@@ -226,6 +220,8 @@ int PCBComm_Init(void)
     return 1;
 }
 
+/* Closes and frees both connections of every cabinet and the listener;
+ * 0 when the link was not started. */
 int PcbComm_Shutdown(void)
 {
     int i;
@@ -445,6 +441,8 @@ bool IsSyncReached(void)
     return (signed char)g_pcbHostSnapshots[0].scene == g_currentSceneState;
 }
 
+/* Without a role: 1 unless some cabinet without a role is in a scene
+ * before FLOW_ENTRY other than 0, 3 and 5. */
 unsigned char PcbSync_AllKartsInValidSelectState(void)
 {
     unsigned int state;
@@ -534,6 +532,7 @@ int CountPeersInBattleWithRole(int role)
     return n;
 }
 
+/* The cabinets of role 5 at FLOW_ENTRY_BT or in the wait after it. */
 int PcbSync_CountConfirmedAtEntryOrBattle(void)
 {
     int n = 0;
@@ -552,6 +551,7 @@ int PcbSync_CountConfirmedAtEntryOrBattle(void)
     return n;
 }
 
+/* The cabinets of role 5 at FLOW_ENTRY_BT or FLOW_FIGURE_BT. */
 int PcbSync_CountConfirmedAtEntryOrFigure(void)
 {
     int n = 0;
@@ -575,6 +575,7 @@ int PCBComm_PromoteToClientConfirmed(void) {
     return 1;
 }
 
+/* 5 when another cabinet has role 5 in the sync table, else 0. */
 int PcbSync_AnyPeerConfirmed(void)
 {
     int i;
@@ -604,24 +605,29 @@ static void ApplyRole(unsigned char role)
     }
 }
 
+/* In the wait after FLOW_ENTRY: once the sync table gives this cabinet a
+ * role other than 1, and the table has seen it in that wait too (or the
+ * sync is ready), take the role over. 1 when taken. */
 unsigned char PCBComm_ConfirmHostLobby(void)
 {
     int scene = g_currentSceneState;
     unsigned char role = g_pcbSyncTable.roles[g_myPcbId - 1];
-    if (scene != 8) return 0;
+    if (scene != FLOW_ENTRY + 1) return 0;
     if (role == 1) return 0;
-    if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != 8) return 0;
+    if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != FLOW_ENTRY + 1) return 0;
     ApplyRole(role);
     return 1;
 }
 
+/* The same for the linked entry (the wait after FLOW_ENTRY_BT), where the
+ * role still to be replaced is 5. */
 unsigned char PCBComm_ConfirmHostBattle(void)
 {
     int scene = g_currentSceneState;
     unsigned char role = g_pcbSyncTable.roles[g_myPcbId - 1];
-    if (scene != 50) return 0;
+    if (scene != FLOW_ENTRY_BT + 1) return 0;
     if (role == 5) return 0;
-    if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != 50) return 0;
+    if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != FLOW_ENTRY_BT + 1) return 0;
     ApplyRole(role);
     return 1;
 }
@@ -749,9 +755,9 @@ PcbSyncSnapshot *SyncSlot_GetHostSend(void) {
     return &g_pcbHostSnapshots[1];
 }
 
-unsigned char *PcbSyncTable_Ptr(void)
+PcbSyncTable *PcbSyncTable_Ptr(void)
 {
-    return (unsigned char *)&g_pcbSyncTable;
+    return &g_pcbSyncTable;
 }
 
 /* Marks this cabinet's display context to be sent again in whole to the
@@ -775,6 +781,9 @@ int PCBComm_ResendDisplayContext(void) {
     return 1;
 }
 
+/* Packs this player's card data into this cabinet's snapshot slot and, on
+ * a cabinet that is not the host, marks the host of its group to be sent
+ * it. 0 without a role. */
 unsigned char PCBComm_PackAndTriggerCardSnapshot(void)
 {
     if (g_localPcbRole == 0) return 0;
@@ -900,6 +909,7 @@ static inline CommRingEntry *CommBroadcast_CurrentEntry(void)
     return &g_ringBufferBase[g_ringReadIdx];
 }
 
+/* The rank of kart 0 to 3 in the broadcast entry being filled. */
 void CommBroadcast_SetKartRankNibble(int kart, int rank)
 {
     CommRingEntry *entry = CommBroadcast_CurrentEntry();
@@ -918,6 +928,7 @@ void CommBroadcast_SetKartRankNibble(int kart, int rank)
     }
 }
 
+/* Reads it back (any kart past 2 reads kart 3). */
 int CommBroadcast_GetKartRankNibble(int kart)
 {
     CommRingEntry *entry = CommBroadcast_CurrentEntry();

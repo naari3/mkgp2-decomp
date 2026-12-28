@@ -62,7 +62,7 @@ public:
     virtual void Draw();
     const RankingPlacement *placement;
     std::auto_ptr<Sprite> back, front, mark;
-    AIOwn<KartDriver> driver;
+    std::auto_ptr<KartDriver> driver;
     float from, to, speed, time, value;
     clCamera *scene;
     LObjList *lights;
@@ -170,7 +170,7 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
     PSMTXRotRad(rotate, 'y', 0.017453292f * self->placement->ry);
     PSMTXConcat(rotate, self->matrix, self->matrix);
     PSMTXConcat(translate, self->matrix, self->matrix);
-    self->driver.p->ItemStateMachine_Timed(0, 0.0f, 0.0f);
+    self->driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
 }
 
 /* ---- definitions, highest address first (-inline deferred) ---- */
@@ -192,7 +192,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     if (scene->Ready()) {
         lights->ApplyForCObj();
         scene->DebugFlush();
-        driver.p->RenderTimed(KART_RENDER_ALL, 1);
+        driver->RenderTimed(KART_RENDER_ALL, 1);
         scene->Render();
         SetCourseScene3D(0);
     }

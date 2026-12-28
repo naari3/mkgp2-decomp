@@ -11,7 +11,7 @@
  *
  * -sym on gives every file's functions a .text section of their own, so
  * the interface destructors (their header) follow the two classes' and
- * VHolder's follow those.
+ * std::auto_ptr's follow those.
  *
  * ASSUMED: ScheduleOwner, the smallest user that gives this order of tables and
  * destructors (the constructor written in front of the destructor, deferred).

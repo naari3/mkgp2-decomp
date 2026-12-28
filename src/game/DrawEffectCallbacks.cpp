@@ -24,20 +24,25 @@ Vec g_groundTintSand = { 1.0f, 1.0f, 0.9f };
 
 Vec g_groundTintMud = { 0.65f, 0.55f, 0.25f };
 
+/* Defined below. */
 extern void DrawEffect_MudOrWater_Update(DrawEffect *self);
 
 static inline void TransformVelocity(Vec *v, float m[4][4]) {
     Mtx44_TransformVec3(v, m, *v);
 }
 
+/* Defined below. */
 extern void DrawEffect_ShellHit_Update(DrawEffect *effect);
 
 void DrawEffect_KartSmokeRing_Update(DrawEffect *self);
 void DrawEffect_WaterRingTimed_Update(DrawEffect *self);
 void DrawEffect_MudOrWaterTier_Update(DrawEffect *self);
-extern "C" void DrawEffect_TrailDot_Spawn(Vec pos, Vec vel, signed char kind, Vec dir);
+extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir);
 
-extern "C" void DrawEffect_TrailDot_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
+/* The flash of an item hitting a wall (Item_BounceOffWall): a
+ * DrawEffect_ShellHit_Update effect of size `kind` (0: none) facing away
+ * from the wall normal `dir`, only within 500 of the camera; vel is unused. */
+extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
 {
     DrawEffect *e;
 

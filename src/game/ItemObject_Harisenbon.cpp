@@ -40,6 +40,7 @@ HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
     { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } },
 };
 
+/* Defined below. */
 static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub);
 static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub);
 void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w);

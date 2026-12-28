@@ -5069,7 +5069,7 @@ lbl_803F2828	amnet_setup_nm_rodata_803F2828
 lbl_803F2858	amnet_setup_nm_rodata_803F2858
 lbl_803F2868	amnet_nm3_rodata_803F2868
 lbl_803F2880	BackupDesc
-lbl_803F2890	DefaultNetCfg
+lbl_803F2890	DefaultOutputCfg
 lbl_803F28A0	FirmPath
 lbl_803F2960	pbOffsets$321
 lbl_803F2A88	sndSqrt_rodata_803F2A88

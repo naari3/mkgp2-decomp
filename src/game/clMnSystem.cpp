@@ -315,7 +315,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
     fade->Set(0xFF, 0, 0xF);
     ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
     clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
-    list.get()->AddInitialTask();
+    list->AddInitialTask();
     int id = state;
     int mode;
     int chara;
@@ -469,12 +469,12 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new c
         SyncSlot_GetHostSend()->choice.bytes.phase = 1;
     }
     bgmStarted = false;
-    list.p->AddInitialTask();
+    list->AddInitialTask();
     Factory();
 }
 
 clMnSystem01Battle::~clMnSystem01Battle() {
-    list.p->KillAll();
+    list->KillAll();
     clMnLabelManager_Free();
 }
 
@@ -551,10 +551,10 @@ void clMnSystem01Battle::Update() {
         }
     }
     clMnLabelManager_Update();
-    list.p->Update();
+    list->Update();
     if (task == 0) {
         if (state == MNFACTORY_END && fade->Value() == 0xFF) {
-            list.p->Kill(0);
+            list->Kill(0);
             done = true;
         } else {
             Factory();
@@ -578,7 +578,7 @@ void clMnSystem01Battle::Update() {
 }
 
 void clMnSystem01Battle::Draw() {
-    list.p->Draw();
+    list->Draw();
     if (task != 0) {
         task->Draw();
     }

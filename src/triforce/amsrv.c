@@ -5,6 +5,9 @@
 static NetLinkA LinkA __attribute__((aligned(32)));
 static NetLinkB LinkB;
 
+/* Sends the network board command 0x106 (no arguments; the boot code sends
+ * it right after closing every socket) and waits for its reply. -2 while
+ * another request is in flight, otherwise the reply. */
 s32 AmSrv_LinkARequest106(void) {
     NetLinkA* l = &LinkA;
     OSSemaphore* sem;
@@ -26,6 +29,7 @@ s32 AmSrv_LinkARequest106(void) {
     return l->result;
 }
 
+/* Sets up the request block with the board's 6 config words. */
 s32 AmSrv_InitLinkA(u32* cfg) {
     memset(&LinkA, 0, 0x3C);
     OSInitSemaphore(&LinkA.sem, 1);
@@ -42,6 +46,7 @@ s32 AmSrv_InitLinkA(u32* cfg) {
     return 0;
 }
 
+/* Sets up the second block with the board's 4 config words. */
 s32 AmSrv_InitLinkB(u32* cfg) {
     memset(&LinkB, 0, 0x30);
     OSInitSemaphore(&LinkB.sem, 1);
@@ -54,6 +59,9 @@ s32 AmSrv_InitLinkB(u32* cfg) {
     return 0;
 }
 
+/* The handlers below answer requests from the media board (kAmSrvDispatch):
+ * each reads the request on ch and replies on it. This one stores two words
+ * of the shared state (nothing in the game reads them). */
 s32 AmSrv_SetStateWords9And10(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
@@ -66,6 +74,7 @@ s32 AmSrv_SetStateWords9And10(u8 ch) {
     return 1;
 }
 
+/* Writes 6 words at memBase + offset (rounded down to a word). */
 s32 AmSrv_WriteMemBlock(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
@@ -84,6 +93,7 @@ s32 AmSrv_WriteMemBlock(u8 ch) {
     return 1;
 }
 
+/* Replies with the 7 words at memBase + offset. */
 s32 AmSrv_ReadMemBlock(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
@@ -103,6 +113,7 @@ s32 AmSrv_ReadMemBlock(u8 ch) {
     return 1;
 }
 
+/* Replies with callback word idx (Net_SetCallback). idx is not checked. */
 s32 AmSrv_ReadStateWord(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
@@ -117,7 +128,8 @@ s32 AmSrv_ReadStateWord(u8 ch) {
     return 1;
 }
 
-s32 AmSrv_SetStateWord7(u8 ch) {
+/* The error code acLibUpdateMedia reports with a reset request. */
+s32 AmSrv_SetResetError(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     NetResetState* rs = Net_GetResetState();
@@ -128,6 +140,7 @@ s32 AmSrv_SetStateWord7(u8 ch) {
     return 1;
 }
 
+/* Writes one word at memBase + offset; refused (0) when not word-aligned. */
 s32 AmSrv_WriteMem32(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
@@ -145,6 +158,7 @@ s32 AmSrv_WriteMem32(u8 ch) {
     return 1;
 }
 
+/* Replies with the word at memBase + offset; 0 when not word-aligned. */
 s32 AmSrv_ReadMem32(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
@@ -163,6 +177,7 @@ s32 AmSrv_ReadMem32(u8 ch) {
     return 1;
 }
 
+/* Sets the base address of the memory commands. */
 s32 AmSrv_SetMemBase(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
@@ -175,7 +190,9 @@ s32 AmSrv_SetMemBase(u8 ch) {
     return 1;
 }
 
-s32 AmSrv_SetStateFlags_Cmd3(u8 ch) {
+/* Commands 3 and 2: the board asks for a reset (the kind is in the request's
+ * flags; acLibUpdateMedia acts on it). No reply. */
+s32 AmSrv_SetResetKind_Cmd3(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     NetResetState* rs = Net_GetResetState();
@@ -184,7 +201,7 @@ s32 AmSrv_SetStateFlags_Cmd3(u8 ch) {
     return 1;
 }
 
-s32 AmSrv_SetStateFlags_Cmd2(u8 ch) {
+s32 AmSrv_SetResetKind_Cmd2(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     NetResetState* rs = Net_GetResetState();
@@ -193,6 +210,8 @@ s32 AmSrv_SetStateFlags_Cmd2(u8 ch) {
     return 1;
 }
 
+/* Replies with only the "done" flag (0x80): the commands nothing here
+ * handles. */
 s32 AmSrv_Ack(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);

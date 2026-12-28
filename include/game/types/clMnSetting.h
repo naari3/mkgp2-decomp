@@ -49,6 +49,8 @@ struct clMnSetting : clMnCardInfo {
     unsigned char flag195;
     unsigned char flag196;
     unsigned char classChosen; /* the GP menu took the class from the card */
+    int GetMode() const { return mode; }
+    int GetChara() const { return chara; }
     clMnSetting() : standalone(0), flag195(0), flag196(0), classChosen(0) {
         DebugPrintf("clMnSetting _ct\n");
         CupRoundTable::GetInstance();

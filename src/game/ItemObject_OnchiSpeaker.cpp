@@ -39,6 +39,7 @@ struct SpriteSlot;
 
 struct DrawEffect;
 
+/* Defined below. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
 static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state);
 void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state);

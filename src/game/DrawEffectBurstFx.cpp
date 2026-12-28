@@ -13,6 +13,7 @@
 #include "game/types/math_fns.h"
 #include "game/DrawEffectBurstFx.h"
 
+/* Defined below. */
 void DrawEffect_Cb_Smoke_Tick(DrawEffect *self);
 void DrawEffect_Cb_Fog_Tick(DrawEffect *self);
 void DrawEffect_WaterRing_Update(DrawEffect *self);

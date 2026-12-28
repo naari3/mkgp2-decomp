@@ -138,7 +138,6 @@ static VSRaceRow VS_MODE[8][3][2] = {
 extern "C" {
 
 #include "game/types/BackupData.h"
-extern class clCarObject *g_carObjects[CAR_SLOTS];
 extern unsigned char g_vsRandSeed[CAR_SLOTS];
 extern int g_vsKartSlot, g_vsSyncPhase;
 #include "game/RaceClock.h"
@@ -549,7 +548,6 @@ clGameBattle::~clGameBattle() {
 extern "C" {
 extern int g_vsNoInputFrames;
 extern int g_vsSeedDelay;
-extern unsigned char g_pcbLinkError;
 #include "game/ThinkBoxCreate.h"
 #include "game/clEzTop.h"
 

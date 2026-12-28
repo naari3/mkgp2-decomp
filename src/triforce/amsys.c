@@ -18,7 +18,7 @@ typedef struct AmCoinSlot {
     /* 0xE */ u16 service;
 } AmCoinSlot;
 
-typedef struct AmNetCfg {
+typedef struct AmOutputCfg {
     /* 0x0 */ u8 type;
     /* 0x1 */ u8 a;
     /* 0x2 */ u8 b;
@@ -26,7 +26,7 @@ typedef struct AmNetCfg {
     /* 0x4 */ u8 d;
     /* 0x5 */ u8 e;
     /* 0x6 */ u8 pad[10];
-} AmNetCfg;
+} AmOutputCfg;
 
 typedef struct AmBackup {
     /* 0x000 */ u8 version;
@@ -36,7 +36,7 @@ typedef struct AmBackup {
     /* 0x010 */ u8 coinCfg[0x20];
     /* 0x030 */ AmCoinSlot slot[4];
     /* 0x070 */ u8 jvsCfg[0x40];
-    /* 0x0B0 */ AmNetCfg netCfg;
+    /* 0x0B0 */ AmOutputCfg outCfg;
     /* 0x0C0 */ u8 padC0[0x134];
 } AmBackup;
 
@@ -113,10 +113,12 @@ extern u8 g_amSysNetChan;
 extern s32 g_amSysExiRefCount;
 
 static const AmBackupDesc BackupDesc = {"ACBU0001", 0x1F4, 0x83};
-static const AmNetCfg DefaultNetCfg = {0x20, 0x0E, 0x1A, 0xFF, 0xFF, 0xFF};
+static const AmOutputCfg DefaultOutputCfg = {0x20, 0x0E, 0x1A, 0xFF, 0xFF, 0xFF};
 
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
+/* Puts the dash of a board serial in place ("xxxx-..."), moving the rest of
+ * the 17 bytes up one. */
 static inline void InsertDash(char* s) {
     s32 i;
 
@@ -128,6 +130,7 @@ static inline void InsertDash(char* s) {
     }
 }
 
+/* The boards' versions, serials, region and game id gathered at start-up. */
 AmInfo* AmSys_GetInfo(void) {
     return &g_amSys.info;
 }
@@ -145,15 +148,22 @@ enum AmSysState {
     AMSYS_NET_IP
 };
 
+/* Whether the media board search has finished (with or without a network
+ * board). */
 BOOL AmSys_IsStarted(void) {
     return g_amSys.state >= AMSYS_READY;
 }
 
+/* Whether AmSys_Init got the JVS chain up. */
 u32 AmSys_IsReady(void) {
     return g_amSys.ready;
 }
 
-BOOL AmSys_ValidateNetCfg(AmNetCfg* cfg) {
+/* Checks the saved baseboard output settings (they go to AmJvs_SetBaseOutput)
+ * and clamps what is out of range: a and b 10-60, c-e 155-255, and b at most
+ * 11220 divided by the largest of c-e. A setting of another type is replaced
+ * by the default. FALSE if anything was changed. */
+BOOL AmSys_ValidateOutputCfg(AmOutputCfg* cfg) {
     BOOL ok = TRUE;
     u32 max;
 
@@ -195,7 +205,7 @@ BOOL AmSys_ValidateNetCfg(AmNetCfg* cfg) {
         }
         break;
     default:
-        *cfg = DefaultNetCfg;
+        *cfg = DefaultOutputCfg;
         return FALSE;
     }
     return ok;
@@ -203,6 +213,8 @@ BOOL AmSys_ValidateNetCfg(AmNetCfg* cfg) {
 
 s32 AmSys_LoadFirmware(u8 id);
 
+/* Once a frame: steps the media board and network board start-up (see the
+ * states above). Always 0. */
 s32 AmSys_Update(void) {
     AmSys* s = &g_amSys;
     AmFirm* firm;
@@ -332,6 +344,8 @@ s32 AmSys_Update(void) {
     return 0;
 }
 
+/* Writes the coin slots and statistics to the backup when AmCoin changed
+ * them. 6 if the backup was busy (tried again next time), 1 on a write error. */
 s32 AmSys_SaveCoinBackup(void) {
     s32 ret = 0;
     AmBackup* bk = &g_amBackup;
@@ -359,6 +373,7 @@ s32 AmSys_SaveCoinBackup(void) {
     return ret;
 }
 
+/* Thread: sends each network channel that AmSys_QueueSend posts. */
 s32 AmSys_SendThread(OSMessageQueue* queue) {
     void* msg;
 
@@ -368,6 +383,7 @@ s32 AmSys_SendThread(OSMessageQueue* queue) {
     return 0;
 }
 
+/* Thread: waits for network interrupts and handles their channel. */
 s32 AmSys_IrqThread(void) {
     u8 ch;
 
@@ -377,6 +393,7 @@ s32 AmSys_IrqThread(void) {
     return 0;
 }
 
+/* Net hooks: hand a channel to the send or interrupt thread. */
 s32 AmSys_QueueSend(u8 ch) {
     OSSendMessage(&g_amSendThread.queue, (void*)(u32)ch, 1);
     return 0;
@@ -387,6 +404,7 @@ s32 AmSys_QueueIrq(u8 ch) {
     return 0;
 }
 
+/* Fills a thread stack with "SEGA" so its use can be seen. */
 static inline void FillStack(AmThread* t) {
     s32 i;
 
@@ -398,6 +416,8 @@ static inline void FillStack(AmThread* t) {
     }
 }
 
+/* Starts the interrupt and send threads (priority 8, 4 KB stacks) and hooks
+ * them into the network code. */
 void AmSys_StartNetThreads(void) {
     OSMessageQueue* irqQueue;
     OSMessageQueue* sendQueue;
@@ -418,6 +438,8 @@ void AmSys_StartNetThreads(void) {
     Net_SetSendHook(AmSys_QueueSend);
 }
 
+/* Reads the media board's firmware from the disc (firmware.asic, for board
+ * 0x29 only) unless the caller passed one. 1 if it could not be read. */
 s32 AmSys_LoadFirmware(u8 id) {
     DVDFileInfo fi;
     AmFirm firm;
@@ -453,6 +475,7 @@ s32 AmSys_LoadFirmware(u8 id) {
     return 0;
 }
 
+/* Stops JVS, the network, the coin counter and the backup. */
 s32 AmSys_Shutdown(void) {
     AmJvs_Shutdown();
     Net_Shutdown();
@@ -462,6 +485,8 @@ s32 AmSys_Shutdown(void) {
     return 0;
 }
 
+/* The current date as 8 bytes: year - 2000, month 1-12, day, hour, minute,
+ * second, weekday, 0. */
 static inline void GetDate(u8* out) {
     OSCalendarTime t;
 
@@ -478,6 +503,11 @@ static inline void GetDate(u8* out) {
     }
 }
 
+/* Starts the AM system: reads the backup (or starts a new one), applies the
+ * caller's coin options, starts the coin counter, the network and its
+ * threads and the JVS chain, then fills the board info. Of opt.keep, bit 0
+ * set clears each slot's credits, while bits 1-3 clear (when not set) the
+ * bonus, total and service counts. 2 backup, 3 network, 4 JVS failed. */
 s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     AmBackup* bk = &g_amBackup;
     AmOptions opt;
@@ -510,7 +540,7 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     if (r == 1) {
         memset(bk, 0, sizeof(AmBackup));
         bk->version = 1;
-        bk->netCfg = DefaultNetCfg;
+        bk->outCfg = DefaultOutputCfg;
         g_amSys.dirty = 1;
     } else if (r != 0) {
         g_amSys.dirty = 1;
@@ -567,7 +597,7 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
         AmCoin_GetStats(bk->jvsCfg);
         g_amSys.dirty = 1;
     }
-    if (!AmSys_ValidateNetCfg(&bk->netCfg)) {
+    if (!AmSys_ValidateOutputCfg(&bk->outCfg)) {
         g_amSys.dirty = 1;
     }
     if (g_amSys.dirty != 0) {
@@ -584,7 +614,7 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     if (AmJvs_Init() != 0) {
         return 4;
     }
-    AmJvs_SetBaseOutput(&bk->netCfg);
+    AmJvs_SetBaseOutput(&bk->outCfg);
     g_amSys.ready = 1;
     memcpy(info->region, bk->region, 2);
     memcpy(info->jvsVer, Jvs_GetTxResultPtr() + 0x20, 2);
@@ -603,6 +633,8 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     return 0;
 }
 
+/* EXI access shared by the AM libraries: only the first acquire connects and
+ * the last release disconnects. */
 s32 AmSys_ExiRelease(s32 chan) {
     if (--g_amSysExiRefCount == 0) {
         return exi_disconnect(chan);

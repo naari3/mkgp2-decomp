@@ -57,6 +57,7 @@ WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2] = {
 
 struct DrawEffect;
 
+/* Defined below. */
 static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w);
 static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w);
 void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w);

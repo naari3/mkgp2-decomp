@@ -8,6 +8,8 @@ typedef BOOL (*IssueCommand)(s32 prio, DVDCommandBlock* block);
 extern void* __DVDGetIssueCommandAddr(void);
 extern OSThreadQueue __DVDThreadQueue;
 
+/* Queues DVD command 0x66: write length bytes from addr to the media board
+ * at offset (amnet's DevWrite). */
 BOOL DVDCmd66AsyncPrio(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback,
                  s32 prio) {
     block->command = 0x66;
@@ -19,6 +21,7 @@ BOOL DVDCmd66AsyncPrio(DVDCommandBlock* block, void* addr, s32 length, s32 offse
     return ((IssueCommand)__DVDGetIssueCommandAddr())(prio, block);
 }
 
+/* Queues command 0x65, which asks the media board for its id. */
 static inline BOOL Cmd65Async(DVDCommandBlock* block, DVDCBCallback callback) {
     block->command = 0x65;
     block->callback = callback;
@@ -27,6 +30,8 @@ static inline BOOL Cmd65Async(DVDCommandBlock* block, DVDCBCallback callback) {
 
 static void cbForCmd65Sync(s32 result, DVDCommandBlock* block);
 
+/* Command 0x65 and wait: the media board's id word (Net_DetectMediaBoard),
+ * or -1 if it could not be queued. */
 s32 DVDCmd65Sync(DVDCommandBlock* block) {
     BOOL result;
     s32 state;
@@ -56,11 +61,13 @@ s32 DVDCmd65Sync(DVDCommandBlock* block) {
     return retVal;
 }
 
+/* Keeps the result and wakes the waiting thread. */
 static void cbForCmd65Sync(s32 result, DVDCommandBlock* block) {
     block->transferredSize = (u32)result;
     OSWakeupThread(&__DVDThreadQueue);
 }
 
+/* Queues command 0x67 with arg in the length field. */
 static inline BOOL Cmd67Async(DVDCommandBlock* block, u32 arg, DVDCBCallback callback) {
     u32 len = arg;
     block->command = 0x67;
@@ -71,6 +78,9 @@ static inline BOOL Cmd67Async(DVDCommandBlock* block, u32 arg, DVDCBCallback cal
 
 static void cbForCmd67Sync(s32 result, DVDCommandBlock* block);
 
+/* Command 0x67 with one argument and wait. Sent with g_amNet.prio before a
+ * media board write below 0x80000000 (DevWrite), and with 1 or 0 before a
+ * reboot and on a reset request; what the argument selects is not known. */
 s32 DVDCmd67Sync(DVDCommandBlock* block, u32 arg) {
     BOOL result;
     s32 state;
@@ -100,6 +110,7 @@ s32 DVDCmd67Sync(DVDCommandBlock* block, u32 arg) {
     return retVal;
 }
 
+/* As cbForCmd65Sync. */
 static void cbForCmd67Sync(s32 result, DVDCommandBlock* block) {
     block->transferredSize = (u32)result;
     OSWakeupThread(&__DVDThreadQueue);

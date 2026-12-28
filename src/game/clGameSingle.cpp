@@ -127,7 +127,6 @@ unsigned int g_prevFrameTimestampHi;
 unsigned int g_prevFrameTimestampLo;
 #include "game/Backup.h"
 extern int g_vsPeerLap;
-extern class clCarObject *g_carObjects[4];
 #include "game/RaceClock.h"
 
 #include "game/clGame.h"

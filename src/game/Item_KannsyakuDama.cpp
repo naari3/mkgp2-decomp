@@ -61,6 +61,7 @@ unsigned char g_kannsyakuDamaModelIndex[] = { /* by variant: it_c_11_kansyaku_*.
     0
 };
 
+/* Defined below. */
 static void Item_KannsyakuDama_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub);

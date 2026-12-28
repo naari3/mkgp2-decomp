@@ -34,8 +34,6 @@ int snprintf(char *, unsigned long, const char *, ...); /* MSL_C/printf.h needs 
 
 }
 
-void *MemoryManager_AllocMessage(unsigned long size, char *tag);
-
 static inline void MemoryManager_CheckReady(void) {
     char buf[0x200];
     if (g_memoryManagerReady == 0) {

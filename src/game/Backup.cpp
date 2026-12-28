@@ -12,7 +12,7 @@ extern "C" {
 #include "game/os_time.h"
 #include "game/types/BackupData.h"
 #include "game/types/OSCalendarTime.h"
-extern void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td);
+extern void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td); /* dolphin/os.h clashes with game/os_time.h */
 #include "game/types/CoinCounters.h"
 #include "game/types/HiScoreName.h"
 #include "game/types/OperationClockState.h"
@@ -520,6 +520,8 @@ const char *PcbIdToIpString(int id)
     return g_pcbIpTable[PcbIdToIp_ResolveId(id) - 1].text;
 }
 
+/* The IP address (network order, AcSock_InetAddr) of PCB `id` from the
+ * backup's table; 0 without backup data or for an id past 4. */
 unsigned int PcbIdToIp_GetCached(int id)
 {
     const char *ip;

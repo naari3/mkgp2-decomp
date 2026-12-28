@@ -120,7 +120,7 @@ int ISESlot::SetItemLaunch(char val) {
  * a backward throw, releaseMode 6). */
 inline void ISESlot::AimItem() {
     Vec vec;
-    GetRaceContextPtr()->GetIfAlive(kartIdx)->ScaleColumnDirectionByMagnitude(target, &vec, 8.0f);
+    GetRaceContextPtr()->GetIfAlive(kartIdx)->GetScaledForward(target, &vec, 8.0f);
     if (releaseMode == 6) {
         vec.x *= -1.0f;
         vec.y *= -1.0f;

@@ -134,6 +134,7 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
 struct SpriteSlot;
 struct KartDriver;
 
+/* Defined below. */
 void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub);
 void ItemObject_Tick_MonsterShieldGhost(ItemObject *self);
 void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w);

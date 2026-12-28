@@ -23,6 +23,7 @@ inline void DrawEffect::ReleaseSprayChildren(DrawEffectWork *group) {
     Free();
 }
 
+/* Defined below. */
 void Effect_SparkPlain_Update(DrawEffect *effect);
 void Effect_StarBurst_Update(DrawEffect *effect);
 

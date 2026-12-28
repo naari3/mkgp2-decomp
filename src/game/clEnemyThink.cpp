@@ -4,7 +4,7 @@
  * function by function. The compiler now emits the class's vtable (with the
  * clHitReaction part, the `this -= 12` thunks at the end of the TU, and the
  * overriders appended to the primary table, which clEnemyThink::Update calls
- * through), the RTTI records and class names, and the weak AIOwn<T>
+ * through), the RTTI records and class names, and the weak std::auto_ptr<T>
  * destructors after the constructor. docs/notes/rtti_classes.md,
  * "clEnemyThink".
  *
@@ -40,7 +40,7 @@ extern "C" {
 
 /* The item object of a computer kart is always a clEnemyItemDegu; the
  * interface does not have its non-virtual helpers. */
-static inline clEnemyItemDegu *ItemDegu(const clEnemyThink *self) { return (clEnemyItemDegu *)self->item.p; }
+static inline clEnemyItemDegu *ItemDegu(const clEnemyThink *self) { return (clEnemyItemDegu *)self->item.get(); }
 
 /* Clears every item effect timer; effectItem becomes the given item. */
 inline void clEnemyThink::ResetEffects(int effectItem) {
@@ -98,26 +98,18 @@ float clEnemyThink_bss_806D1914 = DegToRad(6.5f);
 }
 
 /* 0x801E83C8, 0x801E81D8. Under -sym on the weak ~clEnemyItemInterface and
- * the AIOwn destructors are their headers' .text, after this file's
+ * the std::auto_ptr destructors are their headers' .text, after this file's
  * (rtti_classes.md, "clEnemyThink"). */
 clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     : clItemBoxResponder(&position.x), clHitReaction() {
-    driver.p = 0;
-    visual.p = 0;
-    audio.p = 0;
-    body.p = 0;
-    run.p = 0;
-    item.p = 0;
-    posture.p = 0;
-    drive.p = 0;
     driver.reset(new KartDriver(6, chara, matrix, id, 0, 0));
-    visual.reset(new KartVisual(0, driver.p, 0.0f, 0.0f, chara, 0, 0.0f));
+    visual.reset(new KartVisual(0, driver.get(), 0.0f, 0.0f, chara, 0, 0.0f));
     audio.reset(new KartAudioChannel(chara, 0, 1, id, matrix));
     body.reset(new CollisionObject(COLL_BOX, id));
     run.reset(0);
     item.reset(0);
-    posture.reset(new HitPostureMgr(driver.p, visual.p));
-    drive.reset(new DriveBehavior(driver.p, visual.p));
+    posture.reset(new HitPostureMgr(driver.get(), visual.get()));
+    drive.reset(new DriveBehavior(driver.get(), visual.get()));
     path = g_pathSystem;
     pathId = -1;
     kartId = id;
@@ -152,7 +144,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     Mtx4x4_TransposeTo4x3(&m, matrix);
     driver->hitReaction = this;
     if (path) {
-        pathId = path->RegisterCarObject(&position.x, &position.y, &position.z, 0, driver.p, -1);
+        pathId = path->RegisterCarObject(&position.x, &position.y, &position.z, 0, driver.get(), -1);
         if (pathId == -1) {
             DebugPrintf("clEnemyThink : entry error.\n");
         }
@@ -162,12 +154,12 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     int cup = g_cupId;
     KartTuningEntry *tuning = GetEnemyParam()->GetKartTuningEntry(cup, round, id);
     if (tuning->runType % 2 == 1) {
-        run.reset(new clEnemyRunType2(driver.p, visual.p, kartId, pathId, characterId));
+        run.reset(new clEnemyRunType2(driver.get(), visual.get(), kartId, pathId, characterId));
     } else {
-        run.reset(new clEnemyRunType1(driver.p, visual.p, kartId, pathId, characterId));
+        run.reset(new clEnemyRunType1(driver.get(), visual.get(), kartId, pathId, characterId));
     }
     if (IsTimerModeEnabled() == 1) {
-        item.reset(new clEnemyItemDegu(driver.p, visual.p, kartId, characterId));
+        item.reset(new clEnemyItemDegu(driver.get(), visual.get(), kartId, characterId));
     }
 }
 
@@ -232,7 +224,7 @@ void clEnemyThink::Update() {
     } else {
         this->run->SetBrake(1);
     }
-    DriveBehavior *drive = this->drive.p;
+    DriveBehavior *drive = this->drive.get();
     float postureScale = this->posture->GetScale();
     float driveScale = drive->GetSpeedFactor();
     float scale = driveScale * postureScale;
@@ -241,9 +233,9 @@ void clEnemyThink::Update() {
     } else {
         this->run->AccelInterpolate(this->minSpeed * scale, this->maxSpeed * scale);
     }
-    clEnemyRunInterface *physics = this->run.p;
+    clEnemyRunInterface *physics = this->run.get();
     physics->SetYawBias(this->drive->GetYawBias());
-    physics = this->run.p;
+    physics = this->run.get();
     physics->SetTurnStep(this->drive->GetTurnStep());
     unsigned char grounded = 0;
     if (this->posture->GetState() == 0 && !this->drive->IsNoSpin()) {
@@ -265,9 +257,9 @@ void clEnemyThink::Update() {
         this->run->SetWarped(1);
     }
     this->run->UpdateSmoothing();
-    physics = this->run.p;
+    physics = this->run.get();
     physics->AddPush(this->posture->GetPush());
-    HitPostureMgr *posture = this->posture.p;
+    HitPostureMgr *posture = this->posture.get();
     posture->SetHold(this->run->IsColliding());
     this->posture->Update();
     this->drive->Update();
@@ -301,7 +293,7 @@ void clEnemyThink::Update() {
     rotation.y = heading;
     rotation.z = z;
     this->body->SetPosAndBounds(&center, &rotation, bounds.x, bounds.y, bounds.z);
-    this->run->SetCollidedObject(this->body.p);
+    this->run->SetCollidedObject(this->body.get());
     Mtx4x4_TransposeTo4x3(&mat, this->matrix);
     float speed = this->run->GetSpeed();
     float angular = this->run->GetAngularVelocity();
@@ -313,9 +305,9 @@ void clEnemyThink::Update() {
     TransformOffset(&mat, &offset);
     visual->SetMatrixRow(offset.x, offset.y, offset.z);
     visual->SetModelMatrix(&mat.m[0][0]);
-    this->visual.p->Tick(6);
+    this->visual->Tick(6);
     if (teSingleton<clShadowManager>::ms_instance->QueryPoint(mat.m[3][0], mat.m[3][1], mat.m[3][2]) == 1) {
-        this->visual.p->TriggerShadowArea();
+        this->visual->TriggerShadowArea();
     }
     UpdateItemEffects();
     bus->TickStruckFrames();
@@ -333,19 +325,19 @@ extern "C" {
 /* Draws the kart and its effects (the driver in two passes). */
 void clEnemyThink::Render(int arg) {
     if (path != 0) {
-        visual.p->DispatchEffectRenderByState();
+        visual->DispatchEffectRenderByState();
         driver->RenderTimed(1, arg);
-        visual.p->EndRenderOverride();
-        visual.p->FlushRenderIfReady();
+        visual->EndRenderOverride();
+        visual->FlushRenderIfReady();
         driver->RenderTimed(2, arg);
-        visual.p->FlushPendingRender();
-        visual.p->SubmitRender();
+        visual->FlushPendingRender();
+        visual->SubmitRender();
     }
 }
 
 /* Rolls whether the kart dashes off the start line (EnemyStartDash_Pick). */
 void clEnemyThink::PickStartDash() {
-    clEnemyRunInterface *phys = run.p;
+    clEnemyRunInterface *phys = run.get();
     if (phys != 0) {
         phys->PickStartDash();
     }
@@ -353,10 +345,10 @@ void clEnemyThink::PickStartDash() {
 
 int clEnemyThink::GetPathId() { return pathId; }
 
-KartDriver *clEnemyThink::GetDriver() { return driver.p; }
+KartDriver *clEnemyThink::GetDriver() { return driver.get(); }
 
 CollisionObject *clEnemyThink::GetCollidedObject() {
-    clEnemyRunInterface *phys = run.p;
+    clEnemyRunInterface *phys = run.get();
     if (phys != 0) {
         return phys->GetCollidedObject();
     }
@@ -381,7 +373,7 @@ bool clEnemyThink::HasItem() {
 void *clEnemyThink::GetPosition() { return &position; }
 
 float clEnemyThink::GetYaw() {
-    clEnemyRunInterface *ctx = run.p;
+    clEnemyRunInterface *ctx = run.get();
     if (ctx) {
         return ctx->GetYaw();
     }
@@ -389,7 +381,7 @@ float clEnemyThink::GetYaw() {
 }
 
 float clEnemyThink::GetYawF() {
-    clEnemyRunInterface *phys = run.p;
+    clEnemyRunInterface *phys = run.get();
     if (phys != 0) {
         return phys->GetYawF();
     }
@@ -397,7 +389,7 @@ float clEnemyThink::GetYawF() {
 }
 
 float clEnemyThink::GetMatrixYaw() {
-    clEnemyRunInterface *phys = run.p;
+    clEnemyRunInterface *phys = run.get();
     if (phys != 0) {
         return phys->GetMatrixYaw();
     }
@@ -405,12 +397,12 @@ float clEnemyThink::GetMatrixYaw() {
 }
 
 unsigned int clEnemyThink::GetWaypointIndex() const {
-    clEnemyRunInterface *ctx = this->run.p;
+    clEnemyRunInterface *ctx = this->run.get();
     return ctx ? EnemyRun_GetWaypointIndex(ctx) : (unsigned int)-1;
 }
 
 void clEnemyThink::SetAvoidance(unsigned char v) {
-    clEnemyRunInterface *phys = run.p;
+    clEnemyRunInterface *phys = run.get();
     if (phys != 0) {
         phys->SetAvoidance(v);
     }
@@ -432,7 +424,7 @@ void clEnemyThink::SetPendingItem(int item) {
 }
 
 void clEnemyThink::SetItemTarget(KartDriver *target) {
-    if (item.p != 0) {
+    if (item.get() != 0) {
         if (!drive->IsItemLocked()) {
             item->SetTarget((unsigned int)target);
         }
@@ -445,21 +437,21 @@ void clEnemyThink::SetPosition(float *pos) {
     position.x = pos[0];
     position.y = pos[1];
     position.z = pos[2];
-    phys = run.p;
+    phys = run.get();
     if (phys != 0) {
         phys->SetPosition(pos);
     }
 }
 
 void clEnemyThink::SetYaw(float v) {
-    clEnemyRunInterface *phys = run.p;
+    clEnemyRunInterface *phys = run.get();
     if (phys != 0) {
         phys->SetYaw(v);
     }
 }
 
 void clEnemyThink::SetMatrixYaw(float v) {
-    clEnemyRunInterface *phys = run.p;
+    clEnemyRunInterface *phys = run.get();
     if (phys != 0) {
         phys->SetMatrixYaw(v);
     }
@@ -503,7 +495,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     switch (EnemyItemTable::Get()->GetReaction(item)) {
     case HITREACT_BOOST:
         bus->ApplyItemConfirm(item);
-        visual.p->SetPrimaryItemVisual(item, 1);
+        visual->SetPrimaryItemVisual(item, 1);
         run->SetItemBoost(1);
         return 1;
     case HITREACT_LOSE_ITEM:
@@ -512,7 +504,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     }
     posture->ApplyItemHit(item, itemObj);
     drive->QueueItemReaction(item);
-    audio.p->PlaySEByItemId(item);
+    audio->PlaySEByItemId(item);
     return 1;
 }
 
@@ -563,7 +555,7 @@ unsigned char clEnemyThink::Collide(KartDriver *other) {
 inline void clEnemyThink::StartEffectTimer(ItemEffectBus *bus, int &timer, int duration, int id) {
     timer = duration;
     bus->ApplyItemConfirm(id);
-    visual.p->SetPrimaryItemVisual(id, 1);
+    visual->SetPrimaryItemVisual(id, 1);
 }
 
 /* Start an item effect that is remembered by its number; the caller sets the
@@ -580,7 +572,7 @@ inline void clEnemyThink::Expire(ItemEffectBus *bus, int &timer, int id) {
         --timer;
         if (timer <= 0) {
             bus->ApplyItemEventClear(id);
-            visual.p->ClearItemVisual(id);
+            visual->ClearItemVisual(id);
             effectItem = -1;
         }
     }
@@ -602,10 +594,10 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
         return 0;
     }
     ItemDegu(this)->SetItem(itemId, 0);
-    audio.p->PlayVoice(9);
+    audio->PlayVoice(9);
     if (kyuusyuuTimer > 0) {
         driver->itemBus->ApplyItemEventClear(ITEM_KYUUSYUU_KINOKO);
-        visual.p->ClearItemVisual(ITEM_KYUUSYUU_KINOKO);
+        visual->ClearItemVisual(ITEM_KYUUSYUU_KINOKO);
         effectItem = -1;
         kyuusyuuTimer = 0;
     }
@@ -622,7 +614,7 @@ void clEnemyThink::UpdateItemEffects() {
     EnemyItemTable *catalog;
     int effectItem;
     ItemEffectBus *bus;
-    if (!this->item.p) {
+    if (!this->item.get()) {
         return;
     }
     if (this->pendingTimer > 0) {
@@ -692,7 +684,7 @@ void clEnemyThink::UpdateItemEffects() {
         case EFFECT_DASH:
             ResetEffects(-1);
             bus->ApplyItemConfirm(ITEM_DASH_KINOKO);
-            this->visual.p->SetPrimaryItemVisual(ITEM_DASH_KINOKO, 1);
+            this->visual->SetPrimaryItemVisual(ITEM_DASH_KINOKO, 1);
             this->run->SetItemBoost(1);
             break;
         case EFFECT_SPECIAL_COIN:
@@ -758,7 +750,7 @@ static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat) 
     Vec left, right, normal;
     unsigned int color;
     float ground;
-    KartVisual *visual = self->visual.p;
+    KartVisual *visual = self->visual.get();
     visual->SetTireStrengthAndRate(0.0f, 1.0f);
     int leftColor = 0;
     int rightColor = 0;
@@ -794,7 +786,7 @@ int clEnemyThink::Respond(float *a, float *b, float *c) {
     if (driver->goalReached == 1) {
         return 0;
     }
-    if (item.p == 0) {
+    if (item.get() == 0) {
         return 0;
     }
     if (drive->IsItemLocked()) {

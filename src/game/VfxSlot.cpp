@@ -20,10 +20,7 @@ struct cLNormal3DWrap_Slot;
 
 extern "C" clNormal3DNodeManager *g_normal3DWrapMgr;
 
-void VfxSlot_Render(VfxSlot *self);
-
-struct clNormal3DNodeManager;
-
+/* Defined below. */
 void VfxSlot_RegisterDraw(VfxSlot *self);
 
 /* Bind a VFX slot to a model resource like VfxSlot::BindResource; with

@@ -7,7 +7,9 @@
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
 #include "game/types/Vec3c.h"
-#include "game/AIOwn.h"
+extern "C++" {
+#include <memory>
+}
 
 struct KartAudioChannel;
 struct KartMovement;
@@ -35,19 +37,19 @@ public:
     int kartType;                          /* 0x1c: enum KartType */
     unsigned char isPlayer;           /* 0x20 */
     unsigned char keepWheelState;               /* 0x21 */
-    AIOwn<KartAudioChannel> audio;               /* 0x24 */
-    AIOwn<KartMovement> movement;            /* 0x28 */
-    AIOwn<KartDriver> driver;              /* 0x2c */
-    AIOwn<InputCmd> input;               /* 0x30 */
-    AIOwn<KartVisual> visual;             /* 0x34 */
-    AIOwn<clPlayCamera> camera;              /* 0x38 */
-    AIOwn<KartBoost> boost;               /* 0x3c */
-    AIOwn<ItemStateBlock> stateBlock;             /* 0x40 */
-    AIOwn<clEffectSteering> steering;            /* 0x44 */
-    AIOwn<clEffectSpeed> speed;            /* 0x48: ef_speed.cpp */
-    AIOwn<ItemEffectTable> effectTable;            /* 0x4c */
-    AIOwn<ItemSecondaryLane> secondary;            /* 0x50 */
-    AIOwn<clWarpAutoRun> autoRun;             /* 0x54 */
+    std::auto_ptr<KartAudioChannel> audio;               /* 0x24 */
+    std::auto_ptr<KartMovement> movement;            /* 0x28 */
+    std::auto_ptr<KartDriver> driver;              /* 0x2c */
+    std::auto_ptr<InputCmd> input;               /* 0x30 */
+    std::auto_ptr<KartVisual> visual;             /* 0x34 */
+    std::auto_ptr<clPlayCamera> camera;              /* 0x38 */
+    std::auto_ptr<KartBoost> boost;               /* 0x3c */
+    std::auto_ptr<ItemStateBlock> stateBlock;             /* 0x40 */
+    std::auto_ptr<clEffectSteering> steering;            /* 0x44 */
+    std::auto_ptr<clEffectSpeed> speed;            /* 0x48: ef_speed.cpp */
+    std::auto_ptr<ItemEffectTable> effectTable;            /* 0x4c */
+    std::auto_ptr<ItemSecondaryLane> secondary;            /* 0x50 */
+    std::auto_ptr<clWarpAutoRun> autoRun;             /* 0x54 */
     CollisionObject *probe58;                  /* 0x58: made and deleted with the kart; nothing else uses it */
     CollisionObject *probe5c;                  /* 0x5c: the same */
     float worldMatrix[12];                   /* 0x60 */

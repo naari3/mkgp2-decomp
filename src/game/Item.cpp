@@ -59,14 +59,10 @@ int g_registeredGabyouCount;
 int g_registeredRallyXHitCount;
 int g_registeredKannsyakuDamaCount;
 
-/* DrawEffectCallbacks.cpp reads no second argument (void *unused); this file passes the velocity */
-extern "C" void DrawEffect_TrailDot_Spawn(Vec position, Vec velocity,
+/* In no header (DrawEffectCallbacks.cpp, which defines it, declares it
+ * itself); the velocity passed is not used. */
+extern "C" void DrawEffect_WallHitFlash_Spawn(Vec position, Vec velocity,
 signed char effect, Vec normal);
-void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart);
-
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-
-extern void ItemObject_NullTick(struct ItemObject *self);
 
 extern "C" {
 #include "game/ItemClassTable.h"
@@ -172,6 +168,7 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
     return 0.0f;
 }
 
+/* The kart the item touched (its hit-registry slot), or 0. */
 static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
 {
     ItemWorkCommon *w;
@@ -257,6 +254,8 @@ inline void ItemObject::LogDefeat(int team) {
     }
 }
 
+/* Kart slot 0 to 3: a kart there that has reached the goal is no longer
+ * hit (ItemCollision_Check). */
 static inline int ItemCollision_IsRacer(KartDriver *kart)
 {
     if (kart == 0) {
@@ -649,6 +648,7 @@ float KartDriver::GetHeldItemScale() const
     return Item_HeldScaleForChara(this->chara);
 }
 
+/* How far above the hand joint a held item sits, by character (0.2 to 0.5). */
 static inline float Item_HeldHeightForChara(int chara)
 {
     switch (chara) {
@@ -674,6 +674,8 @@ float KartDriver::GetVfxBindHeightOffset() const
     return Item_HeldHeightForChara(this->chara);
 }
 
+/* The scale of the effects drawn on a kart (DrawEffectKartFx), by
+ * character: 0.9 for the small ones up to 1.15 for Bowser and DK. */
 float KartDriver::GetFxSizeFactor() const
 {
     switch (this->chara) {
@@ -795,6 +797,9 @@ float yaw, float cone, float radius)
     return best;
 }
 
+/* A pool item showing the item-set hand model (ITEMMODEL_ITEM_SET_PA),
+ * animation speed 1.3 but not running by itself; the hand transform below
+ * places it and keeps its animation in step with the kart's. */
 ItemObject *ItemObject_AllocItemSetEffect(void)
 {
     ItemObject *e = ItemObject_AllocFromPool(ItemObject_NullTick);
@@ -1588,7 +1593,7 @@ Vec *outHitPosition)
     return 0;
 }
 
-/* An item hitting a wall: plays sound and draws the hit dots, puts its
+/* An item hitting a wall: plays its sound and the hit flash, puts its
  * velocity in the wall's plane at the same length
  * (Vec3_OrthoProjectThenScaleByLen), scales the horizontal part by
  * horizontalScale, sets the vertical one to verticalVelocity, and turns it
@@ -1602,7 +1607,7 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
         return;
     }
     SoundMgr_PlaySE_Positional(sound, item->position, 0);
-    DrawEffect_TrailDot_Spawn(item->position, item->velocity, effect,
+    DrawEffect_WallHitFlash_Spawn(item->position, item->velocity, effect,
         normal);
     Vec3_OrthoProjectThenScaleByLen(&item->velocity, item->velocity,
         normal);

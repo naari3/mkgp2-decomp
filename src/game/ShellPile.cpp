@@ -112,6 +112,7 @@ static ShellPilePieceDef sPieces44[11] = {
 };
 static ShellPileConfig sPile44 = { 72 /* it_l_03_m_block.dat */, "item_m_center_joint", "item_m_block_joint", 11, 0, { 0 }, sPieces44, 1.0f };
 
+/* Defined below. */
 void ShellPilePiece_Tick(ItemObject *self);
 
 /* ShellPile_Spawn (0x800DF974): breaks a shell-type item (by its kind)

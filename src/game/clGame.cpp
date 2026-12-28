@@ -30,8 +30,6 @@ extern "C" {
  * data below is emitted from the target in order (pointers kept as
  * relocations). */
 
-extern int g_cupId;
-extern int g_longRoundFlag;
 
 extern const char *g_mrHighwayChallengeJointNames[];
 extern const char *mario_handle_dat[];
@@ -4439,7 +4437,6 @@ extern "C" {
 #include "game/RankLog.h"
 #include "game/types/mem_fns.h"
 extern unsigned char g_displayContextBanksInit, g_autoAccelerate;
-extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 #include "game/types/BackupData.h"
 }
 
@@ -4549,11 +4546,7 @@ extern int g_rankSlotCount;
 extern unsigned char g_courseRanksInitialized;
 extern void *g_raceResultLatest;
 extern int SetCourseParams_data_806CF10C;
-extern unsigned char g_namCamPhotoTaken;
-extern unsigned char g_isCommHost;
 extern unsigned char g_raceStarted;
-extern int g_reverseRoundFlag;
-extern enum CcClass g_ccClass;
 
 
 static inline void ResetRankSlot(RankSlot *slot, float zero, int finished)
@@ -5977,8 +5970,6 @@ int g_itemTripleTable[49][3] = {
 #include "game/types/CharacterData.h"
 
 extern int g_timerModeEnabled;
-extern int g_gameMode;
-extern struct clCamera *g_courseScene3D;
 extern struct clCarObject *g_playerCarObj;
 
 
@@ -6161,6 +6152,10 @@ const char *GetCharacterName(int i)
     return g_characterDataTable[i].name;
 }
 
+/* The model files of a character's kart (enum KartType; -1 is the normal
+ * kart, the enhanced original kart uses the original's models). The test
+ * lets chara 13 and 14 through, the NO CHARA rows of g_characterDataTable,
+ * though this table has only CHARA_COUNT columns. */
 KartModelFiles *GetKartModelNameEntry(int chara, int kart)
 {
     int k;
@@ -6170,14 +6165,15 @@ KartModelFiles *GetKartModelNameEntry(int chara, int kart)
     }
     k = kart;
     if (kart == -1) {
-        k = 0;
+        k = KART_NORMAL;
     }
-    if (kart == 3) {
-        k = 2;
+    if (kart == KART_ORIGINAL_ENHANCED) {
+        k = KART_ORIGINAL;
     }
     return &g_kartModelFileNames[k][chara];
 }
 
+/* The race slot of driver 0 to 5, or -1. */
 int GetKartStartSlot(int driver)
 {
     int i;
@@ -6193,6 +6189,8 @@ int GetKartStartSlot(int driver)
     return -1;
 }
 
+/* Copies start position i of the course to the non-null outputs; 0 when
+ * there is none. */
 int GetStartPosition(int i, float *x, float *y, float *z)
 {
     Vec *p = GetStartPositionPtr(i);
@@ -6223,6 +6221,9 @@ float GetCourseStartYaw(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startYaw;
 }
 
+/* The getters below read the current course's entry of g_courseParamTable
+ * (g_cupId, g_longRoundFlag; most also the direction g_reverseRoundFlag and
+ * the variant g_courseVariantIdx) and return 0 before a course is set. */
 const char *GetCollisionBinFilename(void)
 {
     if (g_cupId < 0) {
@@ -6270,6 +6271,9 @@ CourseObject *GetCourseObjectTable(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].objectTable[g_courseVariantIdx];
 }
 
+/* The course model, from modelTimer in the timer mode (g_timerModeEnabled:
+ * set for the time trial and linked races, cleared for the GP). Every
+ * course of g_courseParamTable lists the same files in both. */
 const char *GetCourseModelFilename(void)
 {
     if (g_cupId < 0) {
@@ -6620,7 +6624,8 @@ int BattleRoulette_TickAndGetCounter(void)
 }
 
 /* An item button in a button mask: either gated item button, or in scene
- * states 4 and 5 also the plain ITEM bit. */
+ * states 4 and 5 (sync targets the attract scenes set, clCSSceneAttract)
+ * also the plain ITEM bit. */
 unsigned char Input_IsItemButtonPressed(int buttons)
 {
     if ((g_currentSceneState == 4 || g_currentSceneState == 5) && (buttons & INPUT_ITEM)) {
@@ -6692,8 +6697,7 @@ struct TaBookend *TaMode_GetDemoCameraBookend(void)
 
 extern NameCode *wcscpy(NameCode *, const NameCode *); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 #include "game/Debug.h"
-extern unsigned int wcslen(const unsigned short *);
-extern NameBool NameCheck_ScanBannedWords(NameCode *name);
+extern unsigned int wcslen(const unsigned short *); /* the same as wcscpy above */
 
 
 #include "game/types/namecode_str.h"

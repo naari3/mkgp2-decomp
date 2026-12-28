@@ -10,14 +10,12 @@
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "StlList_InitEmpty"
   },
   "src/game/clFlowCard.cpp": {
-    "__dt__15Own<9FlowPanel>Fv": "__dt__Q23std20auto_ptr<9FlowPanel>Fv",
     "__ct__9FadeTrackFv": "FadeTrack_ctor"
   },
   "src/game/MnCardSys.cpp": {
     "@788": "active:lbl_803BFF08"
   },
   "src/game/clMnSystem.cpp": {
-    "__dt__26VHolder<15clMnTaskManager>Fv": "__dt__Q23std27auto_ptr<15clMnTaskManager>Fv"
   },
   "src/triforce/jvsio.c": {
     "cmd": "g_jvsCmd",
@@ -27,9 +25,7 @@
     "@stringBase0": "lbl_803F1C78"
   },
   "src/game/clCSSceneAccoladeTA.cpp": {
-    "__ct__9FadeTrackFv": "AccoladeTATween_ctor",
-    "__dt__12DetailHolderFv": "__dt__19OwnX<11ChoicePanel>Fv",
-    "__dt__12Own<6Sprite>Fv": "__dt__Q23std17auto_ptr<6Sprite>Fv"
+    "__ct__9FadeTrackFv": "AccoladeTATween_ctor"
   },
   "src/game/clCSSceneAttract.cpp": {
     "G2DNodeDesc_ctor": "__ct__9G2DSpriteFv"
@@ -77,7 +73,6 @@
     "__vt__11clGameWorld": "extern:__vt__11clGameWorld"
   },
   "src/game/clCSResultChallenge.cpp": {
-    "__dt__19VHolder<9HudResSet>Fv": "__dt__12HudResHolderFv"
   },
   "src/game/clEzMenu.cpp": {
     "...data.0": "clEzMenu_data_804E4C28"

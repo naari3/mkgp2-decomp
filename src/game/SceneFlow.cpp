@@ -7,7 +7,7 @@
 struct SceneCleanupNode {
     SceneCleanupNode *next;
     SceneCleanupNode *prev;
-    char _pad8[0xC];
+    char _pad8[0xC]; /* the rest of a 0x14-byte node; nothing here uses it */
 };
 
 SceneCleanupNode g_sceneCleanupHead;
@@ -22,6 +22,8 @@ extern "C" void SceneFlow_SetPlayDemoActive(unsigned char flag) {
     g_playDemoActive = flag;
 }
 
+/* Links the two sentinels to each other: an empty list. Only these
+ * helpers touch the list; nothing adds a node between them. */
 void SceneFlow_InitCleanupList() {
     SceneCleanupNode *first = &g_sceneCleanupHead;
     SceneCleanupNode *last = &g_sceneCleanupTail;

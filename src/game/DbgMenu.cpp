@@ -150,6 +150,7 @@ signed char g_scrollListInit;
 }
 
 extern "C" {
+/* Defined below. */
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
 /* defined at the end of this file */
 extern Particle g_dbgParticles[500];

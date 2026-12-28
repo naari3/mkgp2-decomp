@@ -373,14 +373,14 @@ int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx);
 #include "game/CoinMilestone.h"
 /* The default player names (.data 0x8049B608); their strings come right
  * before PlayerData::Construct's pool slot. */
-extern char g_defaultNameMario[];
-extern char g_defaultNameLuigi[];
-extern char g_defaultNameWario[];
-extern char g_defaultNamePeach[];
-extern char g_defaultNameKoopa[];
-extern char g_defaultNameDk[];
-extern char g_defaultNamePac[];
-extern char g_defaultNameRed[];
+extern const char g_defaultNameMario[];
+extern const char g_defaultNameLuigi[];
+extern const char g_defaultNameWario[];
+extern const char g_defaultNamePeach[];
+extern const char g_defaultNameKoopa[];
+extern const char g_defaultNameDk[];
+extern const char g_defaultNamePac[];
+extern const char g_defaultNameRed[];
 extern const char *g_defaultPlayerNames[13][2] = {
     g_defaultNameMario,
     "ｍａｒｉｏ",

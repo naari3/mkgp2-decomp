@@ -57,6 +57,7 @@ struct NamCamFdSet {
 #define NAMCAM_SWAP32(x) (((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 8) & 0xFF00) | (((x) >> 24) & 0xFF))
 #define NAMCAM_FD_BIT(fd) NAMCAM_SWAP32((unsigned int)1 << ((fd) & 31))
 
+/* Defined below. */
 extern void AcError_LogIfError(int sock, int err);
 
 /* Per-frame NAM camera shutdown: drain frames until the socket goes idle

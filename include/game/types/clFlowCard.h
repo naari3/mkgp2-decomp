@@ -4,12 +4,9 @@
 #include "game/types/clFlowProcess.h"
 
 /* Owning pointer; the destructor (delete p) is defined where it is used. */
-template <class T> struct Own {
-    T *p;
-    Own(T *q) throw() : p(q) {}
-    ~Own() throw();
-    T *operator->() const throw() { return p; }
-};
+extern "C++" {
+#include <memory>
+}
 
 struct SpritePair;
 struct CardRead;
@@ -35,7 +32,7 @@ struct clFlowCard : clFlowProcess {
         STATE_DONE = 6
     };
     int next;
-    Own<SpritePair> sprites;
+    std::auto_ptr<SpritePair> sprites;
     CardRead *read;
     NewCardBuy *newCard;
     NameEntry *name;

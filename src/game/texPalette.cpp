@@ -22,8 +22,8 @@ unsigned int g_texPaletteTotalLoadedSize;
 int DVDOpen(const char *, DVDFileInfo *); /* dolphin/dvd.h needs MSL's stdarg.h, not on the game units' include path */
 void DVDClose(DVDFileInfo *); /* dolphin/dvd.h needs MSL's stdarg.h, not on the game units' include path */
 #include "game/DVDLoad.h"
-int DVDLoad_ReadChunkHandle(struct DVDLoadFile *file, void *dst, int length, int offset, int stage);
-void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen);
+int DVDLoad_ReadChunkHandle(struct DVDLoadFile *file, void *dst, int length, int offset, int stage); /* not in game/DVDLoad.h */
+void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen); /* no header declares it */
 #include "dolphin/os/OSCache.h"
 #include "game/Debug.h"
 #include <dolphin/gx/GXTexture.h>

@@ -45,7 +45,8 @@ HDR_EXT = ('.h', '.hpp', '.inc')
 TYPEDEFS = {
     'u8': 'unsigned char', 's8': 'signed char', 'u16': 'unsigned short',
     's16': 'short', 'u32': 'unsigned long', 's32': 'long', 'f32': 'float',
-    'f64': 'double', 'BOOL': 'int', 'uint': 'unsigned int',
+    'f64': 'double', 'BOOL': 'int', 'uint': 'unsigned int', 'OSHeapHandle': 'int',
+    'vu32': 'unsigned long', 'vu16': 'unsigned short', 'vu8': 'unsigned char',
     'signed int': 'int', 'signed short': 'short', 'signed long': 'long',
     'unsigned': 'unsigned int', 'short int': 'short', 'long int': 'long',
     'unsigned short int': 'unsigned short', 'unsigned long int': 'unsigned long',

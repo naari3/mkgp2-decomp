@@ -46,6 +46,7 @@ extern "C" {
 
 }
 
+/* Defined below. */
 static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle);
 static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context);
 static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);

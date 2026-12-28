@@ -28,6 +28,7 @@
 #include "game/clGame.h"
 #include "game/ItemTicks.h"
 
+/* Defined below. */
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work);
 static void FadeAlpha(ItemObject *self);
 static void Fall(ItemObject *self);

@@ -24,6 +24,8 @@ SHARED_BSS JvsTx tx;
 static void JvsTx_OnTransferDone(s32 chan, u32 err, OSContext* ctx);
 void JvsRx_DecodeReplies(void);
 
+/* Clears the baseboard and node state and wakes the baseboard: two empty
+ * SI transfers, retried until they go through. */
 void JvsIo_Init(void) {
     int i;
     BOOL ok;
@@ -97,6 +99,7 @@ void JvsIo_Init(void) {
     } while ((!ok || tx.result != 0) && tries != 0);
 }
 
+/* The next byte received on serial channel ch (AmUart), or 0. */
 u8 JvsRing_GetByte(int ch) {
     u8 c;
     if (R[ch & 0xFF].rd != R[ch & 0xFF].wr) {
@@ -109,6 +112,8 @@ u8 JvsRing_GetByte(int ch) {
     return 0;
 }
 
+/* Bytes waiting on channel ch. 0xFFFF after an overrun (the ring is then
+ * emptied and receiving starts again). */
 u16 JvsRing_Count(u8 ch) {
     if (R[ch].state == 0) {
         if (R[ch].rd <= R[ch].wr) {
@@ -124,6 +129,7 @@ u16 JvsRing_Count(u8 ch) {
     return 0xFFFF;
 }
 
+/* Gives channel ch its receive ring. */
 void JvsRing_Init(u8 ch, u8* buf, u16 size) {
     R[ch].wr = 0;
     R[ch].rd = 0;
@@ -138,6 +144,9 @@ void JvsRing_Init(u8 ch, u8* buf, u16 size) {
 /* BaseReq_*: commands to the Triforce baseboard itself (packet 0x70), as
    opposed to JvsReq_*, which go through it to the JVS I/O nodes. The reply
    to each is decoded in JvsTx_OnTransferDone by the same command byte. */
+/* Each BaseReq_ adds one command to this frame's packet to the baseboard and
+ * returns FALSE when it does not fit. This one: send len bytes on serial
+ * channel ch (command 0x31 or 0x32). */
 BOOL BaseReq_UartWrite(u8 ch, u8* data, u8 len) {
     if (tx.len < 0x7E - len) {
         PUT(((ch & 1) + 1) | 0x30);
@@ -151,6 +160,7 @@ BOOL BaseReq_UartWrite(u8 ch, u8* data, u8 len) {
     return FALSE;
 }
 
+/* Command 0x23/0x24: channel ch's status (the reply fills uartStat0-2). */
 BOOL BaseReq_UartStatus(u8 ch, u8 v) {
     if (tx.len < 0x7E) {
         PUT((ch & 1) + 0x23);
@@ -161,6 +171,7 @@ BOOL BaseReq_UartStatus(u8 ch, u8 v) {
     return FALSE;
 }
 
+/* Command 0x22: channel 1's 6 line setting bytes. */
 BOOL BaseReq_UartConfig1(u8 a, u8 b, u8 c, u8 d, u8 e, u8 f) {
     if (tx.len < 0x78) {
         PUT(0x22);
@@ -176,6 +187,8 @@ BOOL BaseReq_UartConfig1(u8 a, u8 b, u8 c, u8 d, u8 e, u8 f) {
     return FALSE;
 }
 
+/* Command 0x21: channel 0's line settings. Sends 3 bytes but gives the
+ * length as 2 (li r8, 2 in the target). */
 BOOL BaseReq_UartConfig0(u8 a, u8 b, u8 c) {
     if (tx.len < 0x7B) {
         PUT(0x21);
@@ -188,6 +201,7 @@ BOOL BaseReq_UartConfig0(u8 a, u8 b, u8 c) {
     return FALSE;
 }
 
+/* Command 0x60: set output register a to b. */
 BOOL BaseReq_SetOutputReg(u8 a, u8 b) {
     if (tx.len < 0x7C) {
         PUT(0x60);
@@ -199,6 +213,8 @@ BOOL BaseReq_SetOutputReg(u8 a, u8 b) {
     return FALSE;
 }
 
+/* Commands 0x16, 0x15, 0x14, 0x11, 0x10 ask for the command version,
+ * firmware version, the 4 analog values, the serial and the status. */
 BOOL BaseReq_GetCmdVersion(void) {
     if (tx.len < 0x7E) {
         PUT(0x16);
@@ -226,6 +242,7 @@ BOOL BaseReq_GetAnalog(void) {
     return FALSE;
 }
 
+/* Command 0x12 with one byte (sent once with 1 at start-up). */
 BOOL BaseReq_Cmd12(u8 v) {
     if (tx.len < 0x7D) {
         PUT(0x12);
@@ -236,6 +253,7 @@ BOOL BaseReq_Cmd12(u8 v) {
     return FALSE;
 }
 
+/* Command 0x1F: board info for code v (the reply fills boardInfo). */
 BOOL BaseReq_GetBoardInfo(u32 v) {
     if (tx.len < 0x7A) {
         PUT(0x1F);
@@ -267,12 +285,15 @@ BOOL BaseReq_GetStatus(void) {
     return FALSE;
 }
 
+/* Sends the 128-byte frame on SI channel 0 and reads the reply into tx.rx. */
 void JvsTx_Send(void) {
     while (SIIsChanBusy(0)) {
     }
     SITransfer(0, tx.buf, 0x80, tx.rx, 0x80, JvsTx_OnTransferDone, 0x1388);
 }
 
+/* Pads the frame to 128 bytes, puts in its length and the checksum (the
+ * inverted byte sum) in the last byte. */
 BOOL JvsTx_Finish(void) {
     int i;
     if (tx.len < 0x80) {
@@ -289,11 +310,13 @@ BOOL JvsTx_Finish(void) {
     return FALSE;
 }
 
+/* Starts a frame to the baseboard (0x70). */
 void JvsTx_Begin(void) {
     tx.buf[0] = 0x70;
     tx.len = 2;
 }
 
+/* A frame failed: every node's waiting commands are reported with the error. */
 static inline void jvsFailReplies(u8 res, int *nodeIndex, int *commandIndex) {
     for ((*nodeIndex) = 0; (*nodeIndex) <= cmd.nodeCount && (*nodeIndex) < 16; (*nodeIndex)++) {
         if (cmd.req[cmd.cur[(*nodeIndex)]][(*nodeIndex)].n != 0) {
@@ -315,6 +338,8 @@ static inline void jvsFailReplies(u8 res, int *nodeIndex, int *commandIndex) {
 }
 
 
+/* SI callback: checks the reply frame and decodes it. tx.result: 0 ok,
+ * 1 the transfer failed, 2 bad header, 4 bad checksum, 0x40 empty. */
 static void JvsTx_OnTransferDone(s32 chan, u32 err, OSContext* ctx) {
     int checksumIndex;
     int nodeIndex;
@@ -354,6 +379,7 @@ static void JvsTx_OnTransferDone(s32 chan, u32 err, OSContext* ctx) {
 }
 
 
+/* Adds an error event (dropped when the queue is full). */
 static inline void jvsQueueReplyError(u8 node, u8 commandCode, u8 error, u8 detail) {
     if (cmd.qwr + 1 != cmd.qrd) {
         cmd.queue[cmd.qwr].node = node;
@@ -564,10 +590,12 @@ void JvsRx_DecodeReplies(void) {
     }
 }
 
+/* Error events not yet taken. */
 u8 Jvs_GetEventCount(void) {
     return cmd.qwr - cmd.qrd;
 }
 
+/* Takes the oldest error event (the last one again when there is none). */
 JvsEvent Jvs_PopEvent(void) {
     if (cmd.qwr == cmd.qrd) {
         return cmd.queue[cmd.qrd];
@@ -575,6 +603,7 @@ JvsEvent Jvs_PopEvent(void) {
     return cmd.queue[cmd.qrd++];
 }
 
+/* BaseReq_SetOutputReg, inlined. */
 static inline BOOL jvsPut60(u8 a, u8 b) {
     if (tx.len < 0x7C) {
         PUT(0x60);
@@ -586,6 +615,8 @@ static inline BOOL jvsPut60(u8 a, u8 b) {
     return FALSE;
 }
 
+/* Output registers 0-10 to their start values (0, 1 and 7-9 as in amsys's
+ * DefaultOutputCfg). */
 BOOL BaseReq_SetDefaultOutputs(void) {
     BOOL ok = TRUE;
     ok &= jvsPut60(0, 0x1a);
@@ -602,6 +633,10 @@ BOOL BaseReq_SetDefaultOutputs(void) {
     return ok;
 }
 
+/* Each JvsReq_ adds one JVS command to the current node's request (between
+ * JvsReq_Begin and JvsReq_End) with the length of its reply, and returns
+ * FALSE when it does not fit. This one: any command, data[0] the command
+ * byte. */
 BOOL JvsReq_Raw(u8 len, u8* data, u8 rlen) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x7B - len) {
         cmd.curReq->rlen[cmd.curReq->n] = rlen;
@@ -791,6 +826,7 @@ BOOL JvsReq_SwitchInput(u8 a, u8 b) {
     return FALSE;
 }
 
+/* Tells the node the main board's name string. */
 BOOL JvsReq_MainBoardId(u8* str) {
     u16 saved;
     if (cmd.curReq->n < 0x1F) {
@@ -851,6 +887,7 @@ BOOL JvsReq_IoIdent(void) {
     return FALSE;
 }
 
+/* Broadcast: the node at the end of the chain takes address a. */
 BOOL JvsReq_SetAddress(u8 a) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79) {
         REQ(JVS_CMD_SET_ADDRESS, 1);
@@ -861,6 +898,7 @@ BOOL JvsReq_SetAddress(u8 a) {
     return FALSE;
 }
 
+/* Broadcast: every node resets and drops its address. */
 BOOL JvsReq_Reset(void) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79) {
         REQ(JVS_CMD_RESET, 0);
@@ -875,6 +913,8 @@ static inline BOOL jvsTxHasSpace(u16 written) {
     return written < 0x7F - cmd.len;
 }
 
+/* Closes the request: sum byte, escaping of the sync and mark bytes, then
+ * copies it into the baseboard frame. FALSE if the frame is full. */
 BOOL JvsReq_End(void) {
     int i;
     int len;
@@ -911,6 +951,7 @@ BOOL JvsReq_End(void) {
     return FALSE;
 }
 
+/* Starts a request to node in its next buffer (3 per node, used in turn). */
 void JvsReq_Begin(u8 node) {
     if (cmd.next[node] == 2) {
         cmd.next[node] = 0;
@@ -923,6 +964,8 @@ void JvsReq_Begin(u8 node) {
     cmd.curReq->n = 0;
 }
 
+/* Clears the event queue and every node's info. v is called for replies to
+ * commands this unit does not decode. */
 void JvsCmd_Init(u32 v) {
     int i;
     int j;
@@ -963,6 +1006,7 @@ void JvsCmd_Init(u32 v) {
     }
 }
 
+/* Pointers into this unit's state for amjvs and amuart. */
 u8* Jvs_GetNodeCountPtr(void) {
     return &cmd.nodeCount;
 }

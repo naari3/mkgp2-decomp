@@ -82,6 +82,8 @@ extern "C" int HitMessageOverlay_Init()
     return 1;
 }
 
+/* Frees the two tweens and releases the three cut-in textures
+ * HitMessageOverlay_Init loaded; 0 when it was not set up. */
 extern "C" int HitMessageOverlay_Destroy()
 {
     if (g_hitMessageActive == 0) {

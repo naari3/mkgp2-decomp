@@ -23,7 +23,7 @@ inline int ItemStateBlock::TryStart(int itemId, ItemObject *source) { /* 0x80051
  * it makes MWCC give the idx<<4 offset r29 and the billboard r27. */
 static inline void TryStartBossGrab(ItemStateBlock *self, ItemObject *source, int idx) {
     clPlayCamera *bb2;
-    self->damage.get()->BossGrab(&self->owner->movement->orientation, source, sBossGrabItems[idx].duration);
+    self->damage->BossGrab(&self->owner->movement->orientation, source, sBossGrabItems[idx].duration);
     bb2 = self->owner->camera.get();
     bb2->SetHoldMode(CAMHOLD_FIXED);
     {
@@ -81,7 +81,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, ItemObject *source) { 
             return 2;
         }
         this->curItemId = itemId;
-        this->damage.get()->TornadoLift(&this->owner->movement->orientation);
+        this->damage->TornadoLift(&this->owner->movement->orientation);
         this->owner->ShakeWheel();
         KartMovement *m = this->owner->movement.get();
         m->ClearVelocity();
@@ -126,7 +126,7 @@ inline void ItemStateBlock::Explosion(int idx, const ItemObject *source) { /* 0x
 
     d.Set(obj->velocity.x, obj->velocity.y, obj->velocity.z);
     d.Normalize();
-    this->damage.get()->TryArmFly(&a, &d, &this->owner->movement->orientation);
+    this->damage->TryArmFly(&a, &d, &this->owner->movement->orientation);
     this->owner->ShakeWheel();
     KartMovement *m = this->owner->movement.get();
     m->ClearVelocity();
@@ -161,7 +161,7 @@ inline void ItemStateBlock::Trap(int idx, ItemObject *source) { /* 0x80051834 si
         ItemGetVelocity(&v, mv);
         v.Scale(1.0f / 60.0f);
         v.Scale(sTrapItems[idx].velocityScale);
-        this->damage.get()->TryArmSlip(&v, sTrapItems[idx].timer, mv->yaw, scale);
+        this->damage->TryArmSlip(&v, sTrapItems[idx].timer, mv->yaw, scale);
     }
     {
         this->owner->driver->itemBus->slipYawRate = scale;
@@ -182,7 +182,7 @@ inline void ItemStateBlock::Projectile(int idx, ItemObject *source) { /* 0x80051
     d.Scale(ownVelocity.Length());
     d.Scale(1.0f / 60.0f);
     d.Scale(sProjectileItems[idx].velocityScale);
-    this->damage.get()->TryArmImpact(&d, &this->owner->movement->orientation, sProjectileItems[idx].timer);
+    this->damage->TryArmImpact(&d, &this->owner->movement->orientation, sProjectileItems[idx].timer);
     {
         this->effect = sProjectileItems[idx].effect;
     }

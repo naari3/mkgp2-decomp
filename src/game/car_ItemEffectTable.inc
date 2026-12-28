@@ -28,7 +28,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
     if (!found) {
         return 0;
     }
-    if (this->owner->stateBlock.p->damage.p->IsActive() == 1) {
+    if (this->owner->stateBlock->damage->IsActive() == 1) {
         return 1;
     }
     found2 = 0;
@@ -40,7 +40,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         }
         p++;
     }
-    if (HIE_IsTibikkoOrGunyaRunning(this->owner->effectTable.p) == 1 && !found2) {
+    if (HIE_IsTibikkoOrGunyaRunning(this->owner->effectTable.get()) == 1 && !found2) {
         return 1;
     }
     ok = 1;
@@ -62,7 +62,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         break;
     case ITEM_KYODAIKA_KINOKO:
         this->blend = 8.0f;
-        this->owner->movement.p->scale = 1.5f;
+        this->owner->movement->scale = 1.5f;
         break;
     case 0x141:
         this->owner->CancelEffects();
@@ -117,9 +117,9 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         return 1;
     }
     this->itemId = itemId;
-    this->owner->visual.p->SetPrimaryItemVisual(this->itemId, 1);
-    this->owner->audio.p->PlayItemConfirmSE(this->itemId);
-    this->owner->driver.p->itemBus->ApplyItemConfirm(this->itemId);
+    this->owner->visual->SetPrimaryItemVisual(this->itemId, 1);
+    this->owner->audio->PlayItemConfirmSE(this->itemId);
+    this->owner->driver->itemBus->ApplyItemConfirm(this->itemId);
     return 2;
 }
 
@@ -189,7 +189,7 @@ inline int ItemEffectTable::ApplyTableEffect(int itemId, ItemObject *itemObj, in
     unsigned int n;
     ItemEffectDesc *desc;
 
-    if (owner->stateBlock->damage.get()->IsActive() == 0 &&
+    if (owner->stateBlock->damage->IsActive() == 0 &&
         hitGuardFrames <= 0 && itemId == ITEM_DASH_KINOKO) {
         owner->ApplyBoost(5, 3.0f);
         return 2;
@@ -197,7 +197,7 @@ inline int ItemEffectTable::ApplyTableEffect(int itemId, ItemObject *itemObj, in
     desc = (ItemEffectDesc *)sItemEffectDescs;
     for (n = 0; n < 0x3a; n++) {
         if ((unsigned char)(desc->itemId == itemId) == 1) {
-            if (owner->stateBlock->damage.get()->IsActive() == 1 ||
+            if (owner->stateBlock->damage->IsActive() == 1 ||
                 hitGuardFrames > 0) {
                 return 2;
             }
@@ -221,12 +221,12 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
     owner = this->owner;
     id = lane->itemId;
     if (id >= 0) {
-        owner->visual.get()->ClearItemVisual(id);
-        owner->audio.get()->StopSEByItemId(id);
+        owner->visual->ClearItemVisual(id);
+        owner->audio->StopSEByItemId(id);
         owner->driver->itemBus->ApplyItemEventClear(id);
         steering->ReleaseAndClear();
         speedEffect->Stop();
-        owner->camera.get()->SetHeightOffset(0.0f);
+        owner->camera->SetHeightOffset(0.0f);
         lane->itemId = -1;
         lane->timer = -1;
         lane->desc = 0;
@@ -241,6 +241,17 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
     }
     this->effectItemId = itemId;
     return 0;
+}
+
+static inline void ApplyDescImpact(clCarObject *owner, const ItemEffectDesc *desc, ItemObject *itemObj) {
+        if (desc->impactKind != 0 && itemObj != 0) {
+            switch (desc->impactKind) {
+            case ITEMIMPACT_STOP:
+                owner->movement->ClearVelocity();
+                owner->ApplyImpact(1, itemObj->position.x, itemObj->position.y, itemObj->position.z);
+                break;
+            }
+        }
 }
 
 inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct clEffectSteering *steering,
@@ -283,10 +294,10 @@ inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct
         KartMovement *mov;
 
         owner->ShakeWheel();
-        mov = owner->movement.p;
+        mov = owner->movement.get();
         Car_ScaleSpeed(mov, 0.35f);
         if (owner->itemHitCooldown <= 0) {
-            owner->movement.p->PitchUpAndLift(0.0f, 0.0f, 0.0f);
+            owner->movement->PitchUpAndLift(0.0f, 0.0f, 0.0f);
             owner->itemHitCooldown = 0x2d;
         }
     } else {
@@ -354,8 +365,8 @@ inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct
                 float fxTime = d4->camDuration;
                 switch (camk) {
                 case ITEMCAM_SPIN:
-                    owner->camera.p->TriggerSpinFlash();
-                    owner->visual.p->SetSquashY(0.5f);
+                    owner->camera->TriggerSpinFlash();
+                    owner->visual->SetSquashY(0.5f);
                     break;
                 case ITEMCAM_FADE:
                     teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FADE);
@@ -375,28 +386,7 @@ inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct
             }
         }
     }
-    {
-        const ItemEffectDesc *d6 = this->desc;
-        ItemObject *io2 = this->itemObj;
-        if (d6->impactKind != 0 && io2 != 0) {
-            switch (d6->impactKind) {
-            case ITEMIMPACT_STOP: {
-                KartMovement *mv2 = owner->movement.p;
-                mv2->velocity.x = 0.0f;
-                mv2->velocity.y = 0.0f;
-                mv2->velocity.z = 0.0f;
-                mv2->fallVelocity.x = 0.0f;
-                mv2->fallVelocity.y = 0.0f;
-                mv2->fallVelocity.z = 0.0f;
-                mv2->movementOffset.x = 0.0f;
-                mv2->movementOffset.y = 0.0f;
-                mv2->movementOffset.z = 0.0f;
-                (owner)->ApplyImpact(1, (io2)->position.x, (io2)->position.y, (io2)->position.z);
-                break;
-            }
-            }
-        }
-    }
+    ApplyDescImpact(owner, this->desc, this->itemObj);
 }
 
 /* Count the lane down by one frame. */
@@ -471,8 +461,8 @@ inline void ItemEffectLane::ApplyEffects(clCarObject *owner, struct clEffectStee
                 float fxTime = d4->camDuration;
                 switch (camk) {
                 case ITEMCAM_SPIN:
-                    owner->camera.p->TriggerSpinFlash();
-                    owner->visual.p->SetSquashY(0.5f);
+                    owner->camera->TriggerSpinFlash();
+                    owner->visual->SetSquashY(0.5f);
                     break;
                 case ITEMCAM_FADE:
                     teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FADE);
@@ -499,7 +489,7 @@ inline void ItemEffectLane::Resume(clCarObject *owner, struct clEffectSteering *
                                    struct clEffectSpeed *speed, unsigned char kind) {
     if (itemId >= 0) {
         ApplyEffects(owner, steering, speed, kind, 0);
-        owner->visual.p->SetSecondaryItemVisual(itemId, 1);
+        owner->visual->SetSecondaryItemVisual(itemId, 1);
     }
 }
 
@@ -522,14 +512,14 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4 */
 static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
     clRankLog *stats;
 
-    if (!owner->movement.get()->TryJump(1.0f)) {
+    if (!owner->movement->TryJump(1.0f)) {
         return 0;
     }
     stats = teSingleton<clRankLog>::GetInstance();
     if (stats) {
         stats->IncJumpCount(owner->kartSlot);
     }
-    owner->audio.get()->PlaySE(0x56);
+    owner->audio->PlaySE(0x56);
     return 1;
 }
 
@@ -540,8 +530,8 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
     float s;
     float c;
 
-    bus = this->owner->driver->itemBus;
-    fx = this->owner->visual.p; /* the member itself: get() here makes fx and the bus trade r30/r31 */
+    bus = this->owner->driver->GetItemBus();
+    fx = this->owner->visual.get();
     {
         unsigned long long fl = bus->mask;
         if (Flags_Test(fl, ITEMFX_RAI_UN) == 1 && Flags_Test(fl, ITEMFX_THUNDER_SHOCK) == 1) {
@@ -574,7 +564,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
         }
         s = sinf(3.1415927f * this->squashPhase);
         c = 1.0f - s;
-        this->owner->camera.get()->SetHeightOffset(4.0f - 4.0f * c);
+        this->owner->camera->SetHeightOffset(4.0f - 4.0f * c);
         c = 1.1f * c + 0.1f;
         s = 1.1f * s + 0.1f;
         fx->SetScale(1, s, c, 1.0f);
@@ -604,10 +594,10 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
     if (isPrimary == 0) {
         return desc->itemId;
     }
-    if (owner->stateBlock->damage.get()->IsActive() != 1) {
-        owner->audio.get()->PlayVoice(5);
-        owner->audio.get()->PlaySE(0x55);
-        owner->boost.get()->Apply(5, 3.0f);
+    if (owner->stateBlock->damage->IsActive() != 1) {
+        owner->audio->PlayVoice(5);
+        owner->audio->PlaySE(0x55);
+        owner->boost->Apply(5, 3.0f);
         owner->boosting = 1;
         owner->engineVolume = 0.858f;
     }
@@ -622,7 +612,7 @@ int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner
         return desc->itemId;
     }
     if ((unsigned char)ItemObject_GetWorkByte(itemObj, 0) == 0) {
-        owner->visual.get()->SetSquashY(0.01f);
+        owner->visual->SetSquashY(0.01f);
         ((clEffectSpeed *)speedEffect)->ApplySpeedScale(0.1f, 0.6f);
     } else {
         KartMovement *mov;
@@ -645,14 +635,14 @@ int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner
 /* The klaxon (ITEM_KLAXON) makes the kart jump. */
 int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
     if (isPrimary == 1) {
-        if (owner->movement.get()->TryJump(1.0f) != 0) {
+        if (owner->movement->TryJump(1.0f) != 0) {
             clRankLog *stats;
 
             stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
                 stats->IncJumpCount(owner->kartSlot);
             }
-            owner->audio.get()->PlaySE(0x56);
+            owner->audio->PlaySE(0x56);
         }
     }
     return desc->itemId;

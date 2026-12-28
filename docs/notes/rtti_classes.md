@@ -2086,7 +2086,7 @@ and `autodata/data_804E4A28.c`, `sdata_806CFF90.c`, `rodata_803BD7C8.c`.
 controller; clHitReaction is a private base, which is why the base list names
 only clItemBoxResponder). The compiler emits the base list, the 0x44 vtable,
 both RTTI records, the names, the five `this -= 12` thunks and the weak
-`AIOwn<T>` destructors.
+`std::auto_ptr<T>` destructors.
 
 - **Compiler: GC/2.6.** Every unit compiled as C++ under one flag set
   (`-use_lmw_stmw on -RTTI on -rostr -Cpp_exceptions on`) matches with 2.0
@@ -2115,13 +2115,13 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
   stays out of line).
 - (Text order solved 2026-12-02, no text_order entry.) With `-sym on` the
   weak `~clEnemyItemInterface` is the .text of
-  game/types/clEnemyItemInterface.h and the AIOwn destructors that of
-  game/AIOwn.h, so both land after the constructor. __sinit_clEnemyThink_cpp is the real
+  game/types/clEnemyItemInterface.h and the std::auto_ptr destructors that of
+  <memory>, so both land after the constructor. __sinit_clEnemyThink_cpp is the real
   `__sinit_clEnemyThink_cpp` of two globals initialized from the float
   constants (`float clEnemyThink_bss_806D1910 = lbl_806DA3C0;`, .sbss 806D1910..1918 now
   in this unit's split); being compiler-generated it and the `this -= 12`
-  thunks go to the section of the last generated function (AIOwn.h's), after
-  the AIOwn destructors, as in the target.
+  thunks go to the section of the last generated function (<memory>'s), after
+  the std::auto_ptr destructors, as in the target.
 - The accessors (fn_801E6B0C .. fn_801E6E4C), Respond, GrantItem,
   CancelItem, Collide, ApplyIncomingItem and AI_UpdateItemEffects use the
   class members (item timers 0x98..0xEC named after the old

@@ -30,6 +30,7 @@
 struct KartDriver;
 struct Vec;
 
+/* Defined below. */
 void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub);
 
 /* HandOverItem_Tick (0x800FD648): the magic hand's tick (g_itemClassTable). */

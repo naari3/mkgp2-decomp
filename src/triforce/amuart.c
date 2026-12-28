@@ -1,5 +1,7 @@
-/* Triforce JVS-side serial channels: two receive rings filled by the JVS
- * I/O layer, drained into a scratch buffer and forwarded each frame. */
+/* The baseboard's two serial channels (channel 0 the STR PCB, channel 1
+ * the card reader). Received bytes land in jvsio's rings (JvsRing_*); bytes
+ * to send are queued in this unit's ring and sent, up to maxSend a frame,
+ * with each AmUart_Update. */
 #include <dolphin.h>
 #include "triforce/amuart.h"
 #include <string.h>
@@ -17,7 +19,8 @@ extern BOOL BaseReq_UartConfig0(u8 a, u8 b, u8 c);
 extern JvsPort* Jvs_GetRings(void);
 extern u8* Jvs_GetTxResultPtr(void);
 
-static inline s32 RingCount(s32 ch, s32* n) {
+/* Bytes waiting in channel ch's send ring. */
+static inline s32 TxRingCount(s32 ch, s32* n) {
     UartChan* c;
 
     if (ch < 0 || ch > 1 || n == NULL) {
@@ -32,7 +35,8 @@ static inline s32 RingCount(s32 ch, s32* n) {
     return 0;
 }
 
-static inline s32 RingRead(s32 ch, u8* dst, s32 len) {
+/* Takes len bytes from the send ring (wrapping at its end). */
+static inline s32 TxRingRead(s32 ch, u8* dst, s32 len) {
     UartChan* c = &g_amUart.chan[ch];
     s32 n;
 
@@ -51,24 +55,26 @@ static inline s32 RingRead(s32 ch, u8* dst, s32 len) {
     return 0;
 }
 
-static inline s32 UartRead(s32 ch, u8* dst, s32* len) {
+/* Takes up to *len waiting bytes to send; *len becomes the count taken. */
+static inline s32 TxRingTake(s32 ch, u8* dst, s32* len) {
     s32 n;
 
     if (ch < 0 || ch > 1) {
         return 1;
     }
-    if (RingCount(ch, &n)) {
+    if (TxRingCount(ch, &n)) {
         return 1;
     }
     if (n < *len) {
         *len = n;
     }
-    if (RingRead(ch, dst, *len)) {
+    if (TxRingRead(ch, dst, *len)) {
         return 1;
     }
     return 0;
 }
 
+/* The next received byte of ch, or 0 when none is waiting. */
 u8 AmUart_GetByte(s32 ch) {
     u8 ret;
     OSSemaphore* sem = &g_amUart.sem;
@@ -83,6 +89,8 @@ u8 AmUart_GetByte(s32 ch) {
     return ret;
 }
 
+/* How many received bytes of ch are waiting. 1 (and 0) while the ring is
+ * being reset after an overrun. */
 s32 AmUart_GetRxCount(s32 ch, s32* out) {
     s32 ret;
     OSSemaphore* sem = &g_amUart.sem;
@@ -105,6 +113,7 @@ s32 AmUart_GetRxCount(s32 ch, s32* out) {
     return ret;
 }
 
+/* Queues one byte to send on ch. 2 if the send ring is full. */
 s32 AmUart_PutByte(s32 ch, u8 b) {
     OSSemaphore* sem = &g_amUart.sem;
     s32 ret;
@@ -112,7 +121,7 @@ s32 AmUart_PutByte(s32 ch, u8 b) {
     UartChan* c;
 
     OSWaitSemaphore(sem);
-    if (RingCount(ch, &n)) {
+    if (TxRingCount(ch, &n)) {
         ret = 1;
     } else {
         c = &g_amUart.chan[ch];
@@ -130,6 +139,9 @@ s32 AmUart_PutByte(s32 ch, u8 b) {
     return ret;
 }
 
+/* Sends data on ch through the baseboard. With firmware 0x37 or later, a
+ * receive error flagged by the board first drops everything queued and
+ * received, and the board is told whether that happened. */
 s32 AmUart_WriteBlock(s32 ch, u8* data, u32 len) {
     OSSemaphore* sem;
     s32 ret = 0;
@@ -170,6 +182,9 @@ s32 AmUart_WriteBlock(s32 ch, u8* data, u32 len) {
     return ret;
 }
 
+/* Once a frame: sends a pending line setting and this frame's queued bytes
+ * of each open channel. Error bits: 1 or 2 setting of channel 0 or 1, 4 << ch
+ * a send on ch. */
 s32 AmUart_Update(void) {
     UartChan* c;
     OSSemaphore* sem = &g_amUart.sem;
@@ -196,13 +211,13 @@ s32 AmUart_Update(void) {
         OSSignalSemaphore(sem);
         if (active != 0) {
             OSWaitSemaphore(sem);
-            len = c->maxRead;
-            if (UartRead(ch, g_amUartRxBuffer, &len)) {
+            len = c->maxSend;
+            if (TxRingTake(ch, g_amUartTxChunk, &len)) {
                 len = 0;
                 err |= 4 << ch;
             }
             OSSignalSemaphore(sem);
-            if (AmUart_WriteBlock(ch, g_amUartRxBuffer, len)) {
+            if (AmUart_WriteBlock(ch, g_amUartTxChunk, len)) {
                 err |= 4 << ch;
             }
         }
@@ -211,17 +226,20 @@ s32 AmUart_Update(void) {
     return err;
 }
 
-s32 AmUart_SetMaxRead(s32 ch, u16 max) {
+/* How many queued bytes AmUart_Update sends a frame on ch (at most 127,
+ * 32 after opening). */
+s32 AmUart_SetMaxSend(s32 ch, u16 max) {
     UartChan* c;
 
     if (ch < 0 || ch > 1 || max > 0x7F) {
         return 1;
     }
     c = &g_amUart.chan[ch];
-    c->maxRead = max;
+    c->maxSend = max;
     return 0;
 }
 
+/* Stops channel 1 (sending and line settings). */
 s32 AmUart_Close1(void) {
     UartChan* c = &g_amUart.chan[1];
     OSSemaphore* sem = &g_amUart.sem;
@@ -233,22 +251,24 @@ s32 AmUart_Close1(void) {
     return 0;
 }
 
-s32 AmUart_Open1(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, UartCfg* cfg) {
+/* Opens channel 1 with the caller's receive and send rings. The line is set
+ * to mode 1, no parity, speed code 15, whatever cfg asks. */
+s32 AmUart_Open1(u8* rxBuf, u16 rxSize, u8* txBuf, u16 txSize, UartCfg* cfg) {
     OSSemaphore* sem;
     UartChan* c = &g_amUart.chan[1];
     u8* info;
     u16 ver;
 
-    if (rxBuf == NULL || rxSize == 0 || txBuf == NULL || txSize == 0 || cfg == NULL) {
+    if (txBuf == NULL || txSize == 0 || rxBuf == NULL || rxSize == 0 || cfg == NULL) {
         return 1;
     }
     sem = &g_amUart.sem;
     OSWaitSemaphore(sem);
     c->active = 1;
     c->cfgPending = 1;
-    c->maxRead = 0x20;
-    c->buf = rxBuf;
-    c->size = rxSize;
+    c->maxSend = 0x20;
+    c->buf = txBuf;
+    c->size = txSize;
     c->head = 0;
     c->tail = 0;
     memcpy(&c->cfg, cfg, sizeof(UartCfg));
@@ -261,11 +281,12 @@ s32 AmUart_Open1(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, UartCfg* cfg) {
     c->cfg.parity = 0;
     c->cfg.baud = 15;
     c->cfg.stop = 0;
-    JvsRing_Init(1, txBuf, txSize);
+    JvsRing_Init(1, rxBuf, rxSize);
     OSSignalSemaphore(sem);
     return 0;
 }
 
+/* Stops channel 0. */
 s32 AmUart_Close0(void) {
     OSSemaphore* sem = &g_amUart.sem;
 
@@ -276,22 +297,24 @@ s32 AmUart_Close0(void) {
     return 0;
 }
 
-s32 AmUart_Open0(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, u8* cfg) {
+/* Opens channel 0 with the caller's receive and send rings and the 3 line
+ * setting bytes in cfg. */
+s32 AmUart_Open0(u8* rxBuf, u16 rxSize, u8* txBuf, u16 txSize, u8* cfg) {
     OSSemaphore* sem;
     UartChan* c = &g_amUart.chan[0];
     u8* info;
     u16 ver;
 
-    if (rxBuf == NULL || rxSize == 0 || txBuf == NULL || txSize == 0 || cfg == NULL) {
+    if (txBuf == NULL || txSize == 0 || rxBuf == NULL || rxSize == 0 || cfg == NULL) {
         return 1;
     }
     sem = &g_amUart.sem;
     OSWaitSemaphore(sem);
     c->active = 1;
     c->cfgPending = 1;
-    c->maxRead = 0x20;
-    c->buf = rxBuf;
-    c->size = rxSize;
+    c->maxSend = 0x20;
+    c->buf = txBuf;
+    c->size = txSize;
     c->head = 0;
     c->tail = 0;
     memcpy(&c->cfg, cfg, 3);
@@ -299,11 +322,12 @@ s32 AmUart_Open0(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, u8* cfg) {
     ver = (info[0x20] << 8) | info[0x21];
     c->newFirm = FALSE;
     c->newFirm = (ver >= 0x37 && ver <= 0x999);
-    JvsRing_Init(0, txBuf, txSize);
+    JvsRing_Init(0, rxBuf, rxSize);
     OSSignalSemaphore(sem);
     return 0;
 }
 
+/* Stops both channels. */
 s32 AmUart_CloseAll(void) {
     OSSemaphore* sem = &g_amUart.sem;
     UartChan* c;
@@ -320,6 +344,7 @@ s32 AmUart_CloseAll(void) {
     return 0;
 }
 
+/* Clears both channels and makes the lock. */
 s32 AmUart_Init(void) {
     memset(&g_amUart, 0, sizeof(UartState));
     OSInitSemaphore(&g_amUart.sem, 1);
@@ -328,4 +353,4 @@ s32 AmUart_Init(void) {
 
 /* Defined after their last use: CW emits such definitions in reverse order. */
 UartState g_amUart;
-u8 g_amUartRxBuffer[0x80];
+u8 g_amUartTxChunk[0x80];

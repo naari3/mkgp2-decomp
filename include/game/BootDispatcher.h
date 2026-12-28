@@ -26,6 +26,8 @@ struct clCallback *Frame_SetHook(int idx, struct clCallback *hook);
 unsigned char CameraOff_Get(void);
 void CameraOff_Set(int);
 int isEnglishVersion(void);
+unsigned char ServiceButton_Handler(void);
+unsigned char BootDeviceCheck_Get(void);
 
 }
 

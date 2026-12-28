@@ -53,6 +53,7 @@ int g_coinSparkDelay;
 int g_coinSparkAngleIdx;
 int g_coinSparkYIdx;
 
+/* Defined below. */
 void CoinRows_Draw();
 }
 
@@ -66,6 +67,7 @@ int g_coinsCollectedBySlot[4];
 struct clRankLog;
 class clRankLog;
 
+/* Defined below. */
 static void ReturnToRow(Coin *coin);
 void CoinSystem_UpdateAll();
 

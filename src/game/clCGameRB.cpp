@@ -620,7 +620,6 @@ Vec g_rivalRunCamInterest;
 } /* extern "C" */
 extern "C" {
 class clLineManager;
-extern clObjCollChecker *g_objCollChecker;
 
 
 } /* extern "C" */

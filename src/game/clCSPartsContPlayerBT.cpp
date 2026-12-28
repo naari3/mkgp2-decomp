@@ -14,6 +14,7 @@
 
 #include "game/SpriteAnimHandle_private.h"
 #include "game/PCBCheck.h"
+#include "game/types/PcbSyncTable.h"
 #include "game/GameIds.h"
 #include "game/types/clCSPartsContPlayerBT.h"
 #include "game/SpriteHandle.h"
@@ -73,7 +74,7 @@ struct SlotIcon {
 static inline int QuerySlotState(int i) {
     int role = g_localPcbRole;
     int t = SLOT_ABSENT;
-    int syncRole = PcbSyncTable_Ptr()[i + 4];
+    int syncRole = PcbSyncTable_Ptr()->roles[i];
     if (syncRole == role) {
         if (PcbSlot_GetSceneByIndex(i) == SYNC_RACE_EXIT || PcbSlot_GetSceneByIndex(i) == 0x2E ||
             PcbSlot_GetSceneByIndex(i) == SYNC_COIN_MILAGE) {

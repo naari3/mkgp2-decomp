@@ -45,6 +45,7 @@ struct KartPartScaleKeys {
     float v[12];
 };
 
+/* Defined below. */
 extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
 
 KartPartScaleKeys g_kartPartScaleKeys[3] = {

@@ -41,11 +41,9 @@ extern "C" {
 #include "game/BootDispatcher.h"
 #include "game/clJobRunner.h"
 #include "dolphin/gx/GXManage.h"
-unsigned char ServiceButton_Handler(void);
 struct InputManager;
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
-unsigned char BootDeviceCheck_Get(void);
 void StrPcb_DrawErrorScreen(void); /* no header declares it */
 #include "game/SpriteHandle.h"
 }
@@ -55,7 +53,6 @@ void StrPcb_DrawErrorScreen(void); /* no header declares it */
 
 #include "game/types/size_t.h"
 
-extern "C" const char g_emptyLabel[];
 
 #include "game/types/FlowEntry.h"
 

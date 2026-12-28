@@ -47,6 +47,7 @@ union TornadoFlightWork {
 };
 
 
+/* Defined below. */
 void Tornado_HomingChildTick(ItemObject *self);
 static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub);
 static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub);

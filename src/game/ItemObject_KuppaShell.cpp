@@ -34,6 +34,7 @@ struct SpriteSlot;
 struct KartDriver;
 struct Vec;
 
+/* Defined below. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
 static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w);
 void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);

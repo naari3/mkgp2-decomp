@@ -20,7 +20,7 @@ inline OldCardRewrite::OldCardRewrite(unsigned char items)
       credit(new CoinCounter(CREDIT_SLOT_CARD_RENEW)) {
     withItems = items;
     unused2C = 0;
-    ChoicePanel *p = panel.p;
+    ChoicePanel *p = panel.get();
     p->ax = 213.0f;
     p->ay = 290.0f;
     p->bx = 426.0f;
@@ -88,16 +88,16 @@ inline OldCardRewrite::OldCardRewrite(unsigned char items)
 inline void OldCardRewrite::TickPanelOpen() {
     if (this->panel->IsOpen() == 1) {
         if (Sci2Card_IsDispenserEmpty() == 1 && Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
-            this->panel.p->Choose(1, 0);
+            this->panel->Choose(1, 0);
             this->msg->autoClose = 1;
-            this->msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
+            this->msg->SetLayout(FLOWMSG_NO_NEW_CARDS);
             this->state = OldCardRewrite::STATE_NOTICE;
             this->timeLeft = -1.0f;
             this->ok = 0;
         } else if (CardRwOff_Get()) {
-            this->panel.p->Choose(1, 0);
+            this->panel->Choose(1, 0);
             this->msg->autoClose = 1;
-            this->msg.p->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
+            this->msg->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
             this->state = OldCardRewrite::STATE_NOTICE;
             this->timeLeft = -1.0f;
             this->ok = 0;
@@ -115,27 +115,27 @@ inline void OldCardRewrite::TickChoice() {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     if (this->credit->done == 1) {
-        this->panel.p->Update(dir, press);
+        this->panel->Update(dir, press);
         this->timeLeft -= 0.016666668f;
         if (this->timeLeft < 0.0f) {
             this->timeLeft = -1.0f;
         }
     } else {
-        this->panel.p->Update(0, 0);
+        this->panel->Update(0, 0);
     }
     if (this->panel->Choice() == 1 || this->timeLeft <= 0.0f) {
         PlayerData_ResetForFlow();
-        this->panel.p->Choose(1, 1);
+        this->panel->Choose(1, 1);
         this->state = OldCardRewrite::STATE_EJECT;
         card_eject_init();
-        this->msg.p->SetLayout(FLOWMSG_TAKE_CARD);
+        this->msg->SetLayout(FLOWMSG_TAKE_CARD);
         this->msg->autoClose = 0;
         this->ok = 0;
     } else if (this->panel->Choice() == 0) {
         PlayStats_IncCardRewrite();
         this->state = OldCardRewrite::STATE_ACCEPTED;
         this->timeLeft = -1.0f;
-        this->msg.p->SetLayout(FLOWMSG_DATA_TRANSFERRED);
+        this->msg->SetLayout(FLOWMSG_DATA_TRANSFERRED);
         this->msg->autoClose = 1;
         this->ok = 1;
         if (this->withItems == 0) {
@@ -152,8 +152,8 @@ inline void OldCardRewrite::TickAccepted() {
 }
 
 inline void OldCardRewrite::Finish() {
-    this->panel.p->Close();
-    this->msg.p->Close();
+    this->panel->Close();
+    this->msg->Close();
     if (this->withItems == 0) {
         FlowGuide_Close();
     } else {
@@ -226,16 +226,16 @@ inline void OldCardRewrite::Update() {
             PlayerData_ResetForFlow();
             this->state = OldCardRewrite::STATE_EJECT;
             card_eject_init();
-            this->msg.p->SetLayout(FLOWMSG_TAKE_CARD);
+            this->msg->SetLayout(FLOWMSG_TAKE_CARD);
             this->msg->autoClose = 0;
         }
         break;
     }
     if (this->state != OldCardRewrite::STATE_CHOICE) {
-        this->panel.p->Update(0, 0);
+        this->panel->Update(0, 0);
     }
-    this->msg.p->Update(GetInput()->held == 1);
-    this->credit.p->Update();
+    this->msg->Update(GetInput()->held == 1);
+    this->credit->Update();
     if (this->withItems == 0) {
         FlowTimer_Set(this->timeLeft);
     } else {
@@ -269,9 +269,9 @@ inline void OldCardRewrite::Draw() {
     if (this->state == OldCardRewrite::STATE_ERROR) {
         DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
     } else {
-        this->panel.p->Draw();
-        this->msg.p->Draw();
-        this->credit.p->Draw();
+        this->panel->Draw();
+        this->msg->Draw();
+        this->credit->Draw();
         for (std::vector<FadeObj *>::iterator it = this->nodes.begin(); it != this->nodes.end(); it++) {
             (*it)->Render();
         }

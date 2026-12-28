@@ -44,6 +44,7 @@ Vec g_cullViewCenter;
 
 struct HSD_JObj;
 struct HSD_PObj;
+/* miyazakishare.cpp; no header declares it. */
 unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 
 }
@@ -424,6 +425,9 @@ extern "C" unsigned char Cull_SphereVisible(Vec *p, float r)
     return 1;
 }
 
+/* 1 when the sphere (p, r) touches the view frustum and no active
+ * occluder hides it; out (g_cullViewCenter when 0) gets its view-space
+ * centre. */
 extern "C" unsigned char Cull_SphereVisibleEx(Vec *p, Vec *out, float r)
 {
     if (out == 0) {

@@ -31,6 +31,7 @@ struct HudResSet : HudResState {
     ResTrio tail;
     ~HudResSet() {}
     void Update();
+    void Draw();
     void AnimResult();
     void AnimExtra();
     void SetScale(int first, int end, float scale);        /* of res[first..end) */

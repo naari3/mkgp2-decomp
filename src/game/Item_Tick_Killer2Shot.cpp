@@ -32,6 +32,7 @@
 
 struct SpriteSlot;
 
+/* Defined below. */
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub);
 void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);

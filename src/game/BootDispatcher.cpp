@@ -50,7 +50,6 @@ void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 #include "game/types/ZProbe.h"
 #include "game/Sci2Card.h"
 #include "game/CreditMgr.h"
-unsigned char ServiceButton_Handler(); /* defined below */
 #include "game/Sci2Card_Status.h"
 #include "game/clGame.h"
 #include "game/types/clGame.h"
@@ -159,6 +158,9 @@ extern "C" int isEnglishVersion(void)
     return 0;
 }
 
+/* Prints the size, peak use and block count of the current heap. The
+ * first line's arguments are in the wrong order for its format (the tag
+ * goes to %f). */
 extern "C" int HeapStats_DumpForTag(const char *tag, int previous)
 {
     long total;
@@ -445,6 +447,8 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
     }
 }
 
+/* Ends a frame: the board serials when the boot stats overlay is on, then
+ * the draw wait, the Z probes, the copy to the XFB and the retrace. */
 extern "C" void Frame_PostDrawOverlay(void)
 {
     if (g_bootStatsOverlay==1) {
@@ -460,6 +464,9 @@ extern "C" void Frame_PostDrawOverlay(void)
     GXInvalidateTexAll();
 }
 
+/* The per-frame updates before the scene: the card reader (when present
+ * and on), the boot state, input, the cabinet outputs, sound, the delayed
+ * backup write and frame counters (FrameUpdate) and the coins. */
 extern "C" void Frame_UpdatePerFrameState(void)
 {
     struct Sci2Card *card = Sci2Card_Singleton_Get();

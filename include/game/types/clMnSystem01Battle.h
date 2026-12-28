@@ -1,7 +1,9 @@
 #ifndef CLMNSYSTEM01BATTLE_H
 #define CLMNSYSTEM01BATTLE_H
 
-#include "game/types/VHolder.h"
+extern "C++" {
+#include <memory>
+}
 #include "game/clsound/ClSound.h"
 /*
  * 0x8020B4F8..0x8020BD68: battle menu scene (menuFactory state machine that
@@ -41,8 +43,7 @@ int Sci2Card_GetUnpackStatusCode(void);
 /* CreateInputState comes from clMnSystem.h (same TU). */
 
 struct clMnSystem01Battle : clSceneInterface {
-    /* std::auto_ptr here colours the constructor differently (docs/thread_tips.md). */
-    VHolder<clMnTaskManager> list;
+    std::auto_ptr<clMnTaskManager> list;
     std::auto_ptr<clIntCounter> fade;
     clSceneInterface *task;
     int state;
@@ -54,12 +55,10 @@ struct clMnSystem01Battle : clSceneInterface {
     virtual void Draw();
     void OnTaskDone(int st);
     void Factory() {
-        int chara;
-        int mode;
         int id = state;
         if (task == 0) {
-            mode = clMnSetting_GetInstance()->mode;
-            chara = clMnSetting_GetInstance()->chara;
+            int mode = clMnSetting_GetInstance()->GetMode();
+            int chara = clMnSetting_GetInstance()->GetChara();
             DebugPrintf("== BATTLE ========= menuFactory(%d) mode %d, chara %d\n", id, mode, chara);
             switch (id) {
             case 0:

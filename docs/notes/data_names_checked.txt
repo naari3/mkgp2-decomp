@@ -2873,3 +2873,5 @@ sUnusedDefs_803733D8
 g_itemsUsableUnderTibikkoGunya
 g_popupPictureRes
 g_adjustPatternRes
+DefaultOutputCfg
+g_amUartTxChunk

@@ -46,6 +46,7 @@ struct SpriteSlot;
 struct Vec;
 struct KartDriver;
 
+/* Defined below. */
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w);
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w);
 void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);

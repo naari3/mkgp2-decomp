@@ -82,6 +82,7 @@ inline int DrawEffect::AnimDone() {
     return slot.state;
 }
 
+/* Defined below. */
 void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self);
 void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self);
 void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self);

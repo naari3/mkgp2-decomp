@@ -40,6 +40,7 @@
  * fade. */
 struct SpriteSlot;
 
+/* Defined below. */
 static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub);

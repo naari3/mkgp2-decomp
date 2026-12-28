@@ -30,8 +30,8 @@ extern "C" {
 #include "game/ItemAlias.h"
 #include "game/DrawEffectFollowFx.h"
 struct SpriteSlot;
-void Effect_TipSparkPair_FollowItem(DrawEffect *, Vec, float, float);
 }
+#include "game/DrawEffectItemFx.h"
 
 extern "C" {
 #include "game/KartItem.h"
@@ -52,6 +52,7 @@ struct DrawEffect;
 }
 }
 
+/* Defined below. */
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
 static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
 extern "C" void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context);
@@ -76,6 +77,7 @@ static void EaseToKindScale(ItemObject *item)
     }
 }
 
+/* Defined below. */
 extern "C" void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
 
 /* ---- orbit, tether and hit ---- */
@@ -672,6 +674,8 @@ static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *cont
     Item_ReturnToOwner(item, &context->u14.angle, &context->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
+/* Pushed by a kart: it stays beside that kart, spinning, and fades out
+ * once its timer (30) runs out (Item_OrbitAnchorKart). */
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {

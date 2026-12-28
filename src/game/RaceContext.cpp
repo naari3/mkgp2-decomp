@@ -90,7 +90,9 @@ int RaceContextSlot::TryAcquireTarget(float maxDist, float halfAngle, int selfIn
     return 1;
 }
 
-int RaceContextSlot::ScaleColumnDirectionByMagnitude(RaceContextSlot *target, Vec *out, float scale) {
+/* out = the slot's forward axis (the third column of its matrix) at length
+ * `scale`; target is not used. */
+int RaceContextSlot::GetScaledForward(RaceContextSlot *target, Vec *out, float scale) {
     const float(*matrix)[4] = *srcMtx;
     Vec dir;
 

@@ -43,6 +43,7 @@ float g_heartCarryPhaseStep = 0.043633223f;
 float g_heartCarryRollAmp = 0.17453289f;
 float g_heartCarryBobAmp = 1.0f;
 
+/* Defined below. */
 void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub);
 void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub);
 

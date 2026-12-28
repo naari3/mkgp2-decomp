@@ -3,6 +3,8 @@
 #include <triforce/ambackup_private.h>
 #include "triforce/ambackup.h"
 
+/* Writes len bytes of backup memory at addr: by DMA in mode 1, otherwise a
+ * register write a byte. Only channel 0 exists. 1 on an error. */
 s32 BackupWriteBytes(s32 chan, u32 mode, u8* bufIn, u32 addrIn, u32 lenIn) {
     u8* buf = bufIn;
     u32 len = lenIn;
@@ -33,6 +35,7 @@ s32 BackupWriteBytes(s32 chan, u32 mode, u8* bufIn, u32 addrIn, u32 lenIn) {
     return 0;
 }
 
+/* Reads len bytes of backup memory at addr; mode as BackupWriteBytes. */
 s32 BackupReadBytes(s32 chan, u32 mode, u32 addr, u8* bufIn, u32 lenIn) {
     u8* buf = bufIn;
     u32 len = lenIn;
@@ -62,6 +65,7 @@ s32 BackupReadBytes(s32 chan, u32 mode, u32 addr, u8* bufIn, u32 lenIn) {
     return 0;
 }
 
+/* Saves the second record (the game's, Backup.cpp). 5 if the backup is busy. */
 s32 BackupWriteSlot1(u32 chan, void* data) {
     s32 ret;
     OSSemaphore* sem;
@@ -78,6 +82,7 @@ s32 BackupWriteSlot1(u32 chan, void* data) {
     return ret;
 }
 
+/* Saves the first record (the AM system's, AmSys). */
 s32 BackupWriteSlot0(u32 chan, void* data) {
     s32 ret;
     OSSemaphore* sem;
@@ -107,7 +112,10 @@ static inline u16 ChecksumFrom(u8* p, u16 sum, u32 n) {
     }
     return sum;
 }
-/* Needs GC/1.3 with common-subexpression elimination off, and hdr declared
+/* Writes a record (header, data, and the second copy if it has one) from
+ * g_amBackupBuffer. After a failed read the rest of the memory after the
+ * record is written over too.
+ * Needs GC/1.3 with common-subexpression elimination off, and hdr declared
  * before size, for the target register order. */
 s32 BackupWriteRecord(u32 chan, void* data, BackupEntry* e) {
     const BackupInfo* info;
@@ -126,7 +134,7 @@ s32 BackupWriteRecord(u32 chan, void* data, BackupEntry* e) {
     size = (e->cfg.size + 3) & ~3;
     hdr = (BackupHeader*)g_amBackupBuffer;
     recSize = (size + 0xC + info->align - 1) & -info->align;
-    total = (e->cfg.flags & 2) ? recSize * 2 : recSize;
+    total = (e->cfg.flags & BACKUP_TWO_COPIES) ? recSize * 2 : recSize;
     if (e->reset && e->addr != 0) {
         total = info->words * 4 - e->addr;
         e->reset = FALSE;
@@ -135,20 +143,22 @@ s32 BackupWriteRecord(u32 chan, void* data, BackupEntry* e) {
     memcpy(hdr->data, data, e->cfg.size);
     memcpy(hdr->id, e->cfg.id, 8);
     hdr->words = size >> 2;
-    if (e->cfg.flags & 1) {
+    if (e->cfg.flags & BACKUP_CHECKSUM) {
         hdr->sum = ChecksumFrom(hdr->data, 0, e->cfg.size);
     } else {
         hdr->sum = 0;
     }
-    if (e->cfg.flags & 2) {
+    if (e->cfg.flags & BACKUP_TWO_COPIES) {
         memcpy(g_amBackupBuffer + recSize, g_amBackupBuffer, recSize);
     }
-    if (BackupWriteBytes(chan, (e->cfg.flags >> 4) & 1, g_amBackupBuffer, e->addr, total)) {
+    if (BackupWriteBytes(chan, (e->cfg.flags >> 4) & 1 /* BACKUP_BLOCK_MODE */, g_amBackupBuffer, e->addr, total)) {
         return 1;
     }
     return 0;
 }
 
+/* Reads the second record with the caller's layout cfg. A record that does
+ * not check out (1) is written over in full by the next save. */
 s32 BackupReadConfigured(u32 chan, void* data, BackupConfig* cfg) {
     s32 ret;
     OSSemaphore* sem;
@@ -169,6 +179,7 @@ s32 BackupReadConfigured(u32 chan, void* data, BackupConfig* cfg) {
     return ret;
 }
 
+/* Reads the first record. */
 s32 BackupRead(u32 chan, void* data) {
     s32 ret;
     OSSemaphore* sem;
@@ -185,6 +196,9 @@ s32 BackupRead(u32 chan, void* data) {
     return ret;
 }
 
+/* Reads a record and copies out the first copy that checks out (id, size,
+ * checksum). With two copies: 0 both good, 3 only the first, 2 only the
+ * second, 1 neither; with one: 0 good, 1 bad. */
 s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     u8* buffer;
     BOOL* valid;
@@ -207,14 +221,14 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     size = (e->cfg.size + 3) & ~3;
     info = g_amBackupInfo;
     info += chan;
-    mode = (e->cfg.flags >> 4) & 1;
+    mode = (e->cfg.flags >> 4) & 1 /* BACKUP_BLOCK_MODE */;
     recSize = (size + 0xC + info->align - 1) & -info->align;
     if (BackupReadBytes(chan, mode, e->addr, g_amBackupBuffer,
-                      (e->cfg.flags & 2) ? recSize * 2 : recSize)) {
+                      (e->cfg.flags & BACKUP_TWO_COPIES) ? recSize * 2 : recSize)) {
         return 1;
     }
     ok[0] = TRUE;
-    ok[1] = e->cfg.flags & 2;
+    ok[1] = e->cfg.flags & BACKUP_TWO_COPIES;
     valid = ok;
     words = size >> 2;
     buffer = g_amBackupBuffer;
@@ -229,7 +243,7 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
         if (hdr->words != words) {
             *valid = FALSE;
         }
-        if (e->cfg.flags & 1) {
+        if (e->cfg.flags & BACKUP_CHECKSUM) {
             u16 sum;
             sum = ChecksumFrom(hdr->data, 0, e->cfg.size);
             if (sum != hdr->sum) {
@@ -239,7 +253,7 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     }
     for (j = 0; j < 2; j++) {
         k = j;
-        if (e->cfg.flags & 4) {
+        if (e->cfg.flags & BACKUP_PREFER_SECOND) {
             k = 1 - j;
         }
         if (ok[k]) {
@@ -247,7 +261,7 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
             break;
         }
     }
-    if (e->cfg.flags & 2) {
+    if (e->cfg.flags & BACKUP_TWO_COPIES) {
         if (ok[0]) {
             result = 3;
             if (ok[1]) { result = 0; }
@@ -260,8 +274,9 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     return !ok[0];
 }
 
-/* Accumulate from an initial checksum, as used by the record writer. */
-
+/* Takes the first record's layout from what is already in backup memory
+ * (BackupInit without a layout; this game always passes one). Its check
+ * can never fail: the "hdr == NULL" makes the whole test false. */
 s32 BackupLoadHeader(u32 chan) {
     const BackupInfo* info;
     BackupHeader* hdr;
@@ -291,12 +306,13 @@ s32 BackupLoadHeader(u32 chan) {
     memcpy(e->cfg.id, hdr->id, 8);
     e->cfg.size = hdr->words * 4;
     mirror->addr = (e->cfg.size + info->align - 1) & -info->align;
-    if (e->cfg.flags & 2) {
+    if (e->cfg.flags & BACKUP_TWO_COPIES) {
         mirror->addr <<= 1;
     }
     return 0;
 }
 
+/* Releases the EXI access and forgets the records. */
 s32 AmBackup_Shutdown(void) {
     if (!AmSys_ExiRelease(0)) {
         return 1;
@@ -305,6 +321,8 @@ s32 AmBackup_Shutdown(void) {
     return 0;
 }
 
+/* Sets up the first record with layout cfg (or reads it from the memory) and
+ * puts the second record right after it. */
 s32 BackupInit(BackupConfig* cfg) {
     BackupEntry* e;
     const BackupInfo* info;
@@ -330,7 +348,7 @@ s32 BackupInit(BackupConfig* cfg) {
             e->cfg = *cfg;
             alignment = info->align;
             e[1].addr = (e->cfg.size + 0xC + alignment - 1) & -alignment;
-            if (e->cfg.flags & 2) {
+            if (e->cfg.flags & BACKUP_TWO_COPIES) {
                 e[1].addr <<= 1;
             }
         }

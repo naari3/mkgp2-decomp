@@ -7,7 +7,6 @@
 
 #include "game/types/Sprite.h"
 #include "game/types/KartDriver.h"
-#include "game/AIOwn.h"
 extern "C++" {
 #include <memory>
 }

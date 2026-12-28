@@ -37,6 +37,7 @@ struct SpriteSlot;
 static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
 static const Vec sHeldRotation = { 0.26179934f, 2.530727f, 0.0f };
 
+/* Defined below. */
 void Item_Tick_RarryXSmoke(ItemObject *self);
 
 /* The Rally-X car's tick: held, then on use it lays three smoke screens

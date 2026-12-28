@@ -159,7 +159,6 @@ static inline TaRecord *SelectTaRecord(int reversed, int cup)
 
 extern "C" {
 #include "game/clGameBattle.h"
-extern struct RaceSound *g_raceSound;
 #include "game/clGameMain.h"
 /* The mode's own .sbss, in address order (0x806D1388..0x806D13D0). */
 TaGhostFrame *g_taGhostCursor;
@@ -187,7 +186,6 @@ unsigned long long g_taIdleSince;
 HSD_LObj *g_taShadowLight;
 int g_taRandSeed;
 class clLineManager;
-extern class clShadow *g_raceCamera;
 
 #include "game/ItemShowcase.h"
 #include "game/Tachometer.h"

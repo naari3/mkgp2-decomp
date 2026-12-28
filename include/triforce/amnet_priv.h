@@ -49,7 +49,7 @@ typedef struct NetState {
     /* 0xAA */ u8 prio;
     /* 0xAB */ u8 lastId;
     /* 0xAC */ u32 rxCount;
-    /* 0xB0 */ void* hookB0;
+    /* 0xB0 */ void* irqHook; /* Net_SetIrqHook; nothing calls it */
     /* 0xB4 */ u32 txCount;
     /* 0xB8 */ NetSendHook sendHook;
     /* 0xBC */ OSSemaphore sem;
@@ -86,12 +86,12 @@ extern void AmSrv_SetStateWords9And10(u8 ch);
 extern void AmSrv_WriteMemBlock(u8 ch);
 extern void AmSrv_ReadMemBlock(u8 ch);
 extern void AmSrv_ReadStateWord(u8 ch);
-extern void AmSrv_SetStateWord7(u8 ch);
+extern void AmSrv_SetResetError(u8 ch);
 extern void AmSrv_WriteMem32(u8 ch);
 extern void AmSrv_ReadMem32(u8 ch);
 extern void AmSrv_SetMemBase(u8 ch);
-extern void AmSrv_SetStateFlags_Cmd3(u8 ch);
-extern void AmSrv_SetStateFlags_Cmd2(u8 ch);
+extern void AmSrv_SetResetKind_Cmd3(u8 ch);
+extern void AmSrv_SetResetKind_Cmd2(u8 ch);
 extern void AmSrv_Ack(u8 ch);
 extern void AcSock_Init(u32* cfg);
 extern BOOL AmSys_ExiRelease(s32);
