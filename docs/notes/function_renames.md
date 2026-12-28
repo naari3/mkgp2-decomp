@@ -4723,3 +4723,6 @@ Also: `SCI2CMD_RESET`/`SCI2CMD_CLEANING` are `SCI2CMD_CLEAN`/`SCI2CMD_DISPENSE`,
 `CARDCMD_CLEANING` and `CARDSAVE_CLEANING` end in `_DISPENSE`, and
 `BackupData::card.receiptTest` is `dispenserEmpty`.
 | 0x801B7B64 | `PlayCourseNameVoice` | `PlayCharacterNameVoice` |
+| 0x801F3198 | `NamCam_DrawPrompt` | `DrawPrompt__11clEzNamCam2Fv` |
+| 0x801F32BC | `NamCam_TickCountdown` | `TickCountdown__11clEzNamCam2Fv` |
+| 0x801F36D0 | `NamCam_DrawLabels` | `DrawLabels__11clEzNamCam2Fv` |

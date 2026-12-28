@@ -245,7 +245,10 @@ extern "C" NamCamFlow *clEzNamCam2_Create(int player, int mode) {
 
 void clEzNamCam2::Destroy() { delete this; }
 
-extern "C" void NamCam_DrawLabels(NamCamFlow *self) {
+/* The helpers and Update use the plain view through a cast of this (a local
+ * alias moves the first mr below the first load). */
+#define self ((NamCamFlow *)this)
+void clEzNamCam2::DrawLabels() {
     ResCtrl rc;
     int player = GetDisplayBufferIndex();
     int role = player;
@@ -277,7 +280,7 @@ extern "C" void NamCam_DrawLabels(NamCamFlow *self) {
     TextRenderer_Draw(TextRenderer_GetInstance(), self->text, 1);
 }
 
-extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
+void clEzNamCam2::TickCountdown() {
     int time;
     int id;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
@@ -396,7 +399,7 @@ void clEzNamCamDebug::Update() {}
  * function has 31 statements, one more than automatic inlining takes, so
  * clEzNamCam2::Draw calls it as the target does (docs/thread_tips.md, the 30
  * statement rule). */
-extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
+void clEzNamCam2::DrawPrompt() {
     ResCtrl rc;
     if (self->camera == 1) {
         rc.Clear();
@@ -427,9 +430,6 @@ extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
     }
 }
 
-/* The body uses the plain view through a cast of this (a local alias
- * moves the first mr below the first load). */
-#define self ((NamCamFlow *)this)
 void clEzNamCam2::Update() {
     NamCamImage *image;
     void *pixels;
@@ -448,7 +448,7 @@ void clEzNamCam2::Update() {
         if (self->fade->Done()) self->state = clEzNamCam2::STATE_COUNTDOWN;
         break;
     case clEzNamCam2::STATE_COUNTDOWN:
-        NamCam_TickCountdown(self);
+        TickCountdown();
         break;
     case clEzNamCam2::STATE_FLASH:
         sync = clButtonLamp::GetInstance();
@@ -487,8 +487,8 @@ void clEzNamCam2::Update() {
         break;
     }
     NamCamDrawBorders();
-    NamCam_DrawLabels(self);
-    NamCam_DrawPrompt(self);
+    DrawLabels();
+    DrawPrompt();
     if (self->state >= clEzNamCam2::STATE_FADE_IN && self->state <= clEzNamCam2::STATE_FLASH) {
         capture = self->capture;
         static int loadDelay = 0; /* frames to wait before the next capture is loaded */
