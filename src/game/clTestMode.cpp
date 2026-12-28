@@ -1130,11 +1130,12 @@ inline void TestPage::DrawStandardItems(MenuItem *items) {
 #include "game/types/clJobRunner.h"
 extern "C"{
 #include "game/TCPConn.h"
+/* triforce/amjvs.h returns unsigned char; the code here uses the whole
+ * register (no clrlwi before the test). */
 extern unsigned int AmJvs_GetBaseStatus(void);
-
-extern bool g_testModeActive;
-void ServiceMenuOpen_Set(unsigned char value); /* BootDispatcher.cpp; types/nsWakeup.h declares it with int */
+void ServiceMenuOpen_Set(unsigned char value); /* BootDispatcher.cpp; types/nsWakeup.h, which needs <memory>, declares it too */
 }
+#include "game/CreditMgr.h"
 #include "game/types/DisplayContext.h"
 #include "game/types/Sprite.h"
 #include "game/types/clTestMode.h"
