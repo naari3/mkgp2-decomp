@@ -5237,5 +5237,5 @@ get them from the header.
 | JObjChild, JObjNext (game/JObjTree.h, removed) | HSD_JObjGetChild, HSD_JObjGetNext | game/JObjNav.h |
 
 The per-file copies of jobj.h's inlines (JObjSetMtxDirty, JObjGetMtxPtr,
-JObjSetTranslate and the like) are the ones of game/JObjInline.h now, with the
+JObjSetTranslate and the like, and game/JObjMtxDirty.h, removed) are the ones of game/JObjInline.h now, with the
 HSD_ names.

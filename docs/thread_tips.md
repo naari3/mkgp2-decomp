@@ -7238,7 +7238,7 @@ before), then tools/fix_at_keys.py on the users and a full link:
   the file-local `Bus_TestFlag` / `Ise_HasFlag` (ItemEffectBus_HasFlag),
   `ItemBoxMgr` / `Transition` (game/singleton ItemBoxManager_Get /
   ScreenEffect_Get), `RotMtx` (game/FaceRotMtx.h) and the jobj dirty
-  copies (game/JObjMtxDirty.h). What is left from the pair count is mostly
+  copies (then in game/JObjMtxDirty.h, now game/JObjInline.h). What is left from the pair count is mostly
   runs whose operands differ per item (ground probes through differently
   named copies, RaceVoice result calls followed by different fields).
 - 08:00Z, globals at 0x801D0000 and up: the local extern lines that a
@@ -14967,3 +14967,10 @@ Sprite were turned after these were known:
   *translate;`).
 - Before you keep a local copy of a library inline, try the library's own
   text, assert macro included.
+- With it every written-out copy matched as a call: clNormal3D's setters and
+  getters, KartItem, KartTireFX, KartPreview, LapBanner, mapobject,
+  mapeffect, clMapAnim, clMRAirShip, clCSPartsPlatform, clFlowChara,
+  clKPBubble, clWCYukinko, clDNStartDino and the DN start camera. A setter
+  that takes three floats fills a local Vec and passes it
+  (`Vec v; v.x = x; ...; HSD_JObjSetTranslate(jobj, &v);`).
+  JObjMtxDirty.h is gone.

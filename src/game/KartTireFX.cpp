@@ -40,16 +40,6 @@ float g_kartTireScaleByCharacter[CHARA_COUNT] = {
 
 #include "game/JObjInline.h"
 
-static inline void HSD_JObjCopyMtx(HSD_JObj *jobj, Mtx mtx) {
-    if (!jobj) {
-        __assert("jobj.h", 0x495, "jobj");
-    }
-    if (!mtx) {
-        __assert("jobj.h", 0x496, "mtx");
-    }
-    PSMTXCopy(mtx, jobj->mtx);
-}
-
 static inline void HSD_JObjSetUserMtx(HSD_JObj *jobj, Mtx mtx) {
     HSD_JObjCopyMtx(jobj, mtx);
     jobj->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);

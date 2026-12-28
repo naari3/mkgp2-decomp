@@ -12,6 +12,7 @@
 #include "game/JObjNav.h"
 
 extern "C" {
+#include "game/types/mtx_fns.h"
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 }
@@ -215,10 +216,22 @@ static inline float HSD_JObjGetTranslationZ(HSD_JObj *jobj)
     return jobj->translate.z;
 }
 
+static inline float HSD_JObjGetRotationX(HSD_JObj *jobj)
+{
+    HSD_JOBJ_ASSERT(0x2ec, jobj);
+    return jobj->rotate.x;
+}
+
 static inline float HSD_JObjGetRotationY(HSD_JObj *jobj)
 {
     HSD_JOBJ_ASSERT(0x2fa, jobj);
     return jobj->rotate.y;
+}
+
+static inline float HSD_JObjGetRotationZ(HSD_JObj *jobj)
+{
+    HSD_JOBJ_ASSERT(0x308, jobj);
+    return jobj->rotate.z;
 }
 
 static inline float HSD_JObjGetScaleX(HSD_JObj *jobj)
@@ -246,6 +259,13 @@ static inline void HSD_JObjAddRotationY(HSD_JObj *jobj, float y)
     if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         HSD_JObjSetMtxDirty(jobj);
     }
+}
+
+static inline void HSD_JObjCopyMtx(HSD_JObj *jobj, float (*mtx)[4])
+{
+    HSD_JOBJ_ASSERT(0x495, jobj);
+    HSD_JOBJ_ASSERT(0x496, mtx);
+    PSMTXCopy(mtx, jobj->mtx);
 }
 
 #endif /* GAME_JOBJINLINE_H */

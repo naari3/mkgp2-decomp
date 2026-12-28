@@ -69,13 +69,7 @@ int g_podiumPropRefs;
 #include "game/JObjInline.h"
 
 static inline void JObjCopyMtx(HSD_JObj *jobj, MtxPtr mtx) {
-    if (!jobj) {
-        __assert("jobj.h", 0x495, "jobj");
-    }
-    if (!mtx) {
-        __assert("jobj.h", 0x496, "mtx");
-    }
-    PSMTXCopy(mtx, jobj->mtx);
+    HSD_JObjCopyMtx(jobj, mtx);
     jobj->flags |= 0x03800000;
     HSD_JObjSetMtxDirty(jobj);
 }

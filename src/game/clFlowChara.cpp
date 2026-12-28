@@ -155,25 +155,11 @@ extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 }
-static inline Mtx *CharaJointMatrix(HSD_JObj *joint) {
-    if (!joint) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (joint) {
-        if (!joint) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        unsigned char update = 0;
-        if (!(joint->flags & JOBJ_USER_DEFINED_MTX) && (joint->flags & JOBJ_MTX_DIRTY)) {
-            update = 1;
-        }
-        if (update) {
-            HSD_JObjSetupMatrixSub(joint);
-        }
-    }
-    return &joint->mtx;
-}
+#include "game/JObjInline.h"
 
+static inline Mtx *CharaJointMatrix(HSD_JObj *joint) {
+    return (Mtx *)HSD_JObjGetMtxPtr(joint);
+}
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 

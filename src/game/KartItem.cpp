@@ -1101,11 +1101,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         this->bouncePhase += 10.0f;
         double bounce = __fabs(4.5f * LUT_Sin12Bit(this->bouncePhase));
         steering = (float)bounce;
-        HSD_JObj *joint = this->barJoint;
-        if (!joint) __assert("jobj.h", 0x2A4, "jobj");
-        if (joint->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2A5, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-        joint->rotate.x = (float)(0.017453292519943295 * steering);
-        if (!(joint->flags & JOBJ_MTX_INDEPEND_SRT) && joint && !HSD_JObjMtxIsDirty(joint)) HSD_JObjSetMtxDirtySub(joint);
+        HSD_JObjSetRotationX(this->barJoint, (float)(0.017453292519943295 * steering));
     }
     if (this->propellerJoint) this->baseRotZ += 0.1f;
     if (this->ponytailJoint && this->ponytail) {

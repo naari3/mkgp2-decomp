@@ -34,6 +34,7 @@ double atan2(double, double);
 void HSD_DObjClearFlags(HSD_DObj *, int);
 
 #include "game/Cull_SphereInFrustum.h"
+#include "game/JObjInline.h"
 
 }
 
@@ -93,18 +94,9 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
             if (k > 3) {
                 break;
             }
-            if (!p) {
-                __assert("jobj.h", 0x3f1, "jobj");
-            }
-            slots[i].points[k].x = p->translate.x;
-            if (!p) {
-                __assert("jobj.h", 0x3fd, "jobj");
-            }
-            slots[i].points[k].y = p->translate.y;
-            if (!p) {
-                __assert("jobj.h", 0x409, "jobj");
-            }
-            slots[i].points[k].z = p->translate.z;
+            slots[i].points[k].x = HSD_JObjGetTranslationX(p);
+            slots[i].points[k].y = HSD_JObjGetTranslationY(p);
+            slots[i].points[k].z = HSD_JObjGetTranslationZ(p);
         }
         slots[i].pos.x = 0.0f;
         slots[i].pos.y = 0.0f;

@@ -35,9 +35,7 @@ static inline float (*Matrix(HSD_JObj *j))[4] {
     return HSD_JObjGetMtxPtr(j);
 }
 static inline void SetMatrix(HSD_JObj *j, float (*m)[4]) {
-    if (!j) __assert("jobj.h", 0x495, "jobj");
-    if (!m) __assert("jobj.h", 0x496, "mtx");
-    PSMTXCopy(m, Transform(j)->matrix);
+    HSD_JObjCopyMtx(j, m);
     j->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
     DirtyMatrix(j);
 }
