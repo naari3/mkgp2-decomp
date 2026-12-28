@@ -20,7 +20,7 @@ public:
     int subCursor;
     int sub;
     char pad_0x20[0x34 - 0x20];
-    int variant; /* BackupData::options.region */
+    int region; /* BackupData::options.region (0 JPN, 1 ENG(A), 2 ENG) */
     int state;
     char pad_0x3C[0x50 - 0x3C];
     unsigned char openedByExtra;

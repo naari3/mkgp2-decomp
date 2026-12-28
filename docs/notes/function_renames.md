@@ -5264,3 +5264,5 @@ teSingleton<T>::ms_instance;` followed by the clearing store is
 0x80089C58..0x8008A0A0, `CardTaskManager` -> `BootCheckManager` (RenderOverlay, Tick, the destructor and the constructor), with CardTaskEntry / CardTaskFactory -> BootCheckEntry / BootCheckFactory and g_cardTaskManager / g_cardTaskFactories / g_cardTaskStateNames -> g_bootCheck*: the class runs all four power-on device checks (handle, buttons, card reader, camera), not card tasks. The unit keeps its file name.
 
 0x8009927C, `Sci2Card_GetPrintErrorCode` -> `Sci2Card_GetJobResult`, and g_cardPrintErrorCode -> g_cardJobResult: the result (CardRwResult) of every card reader job (eject, insert, read, write, clean, print), not of printing only.
+
+0x80072074 / 0x8007270C, `GameSetting_Page_VariantA` / `_VariantB` -> `GameSetting_Page_Eng` / `GameSetting_Page_EngA`: UI_PageDispatcher runs GameSetting_Page for region 0 (JPN), _EngA for 1 ("ENG(A)") and _Eng for 2 ("ENG"); TestPage / clTestMode `variant` is `region`.
