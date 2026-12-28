@@ -241,16 +241,6 @@ int clNormal3D::SetAnimBinding(float (*mtx)[4], HSD_JObj *jobj)
     return 1;
 }
 
-/* Object JObj binding helpers, 0x80033F10..0x80034508: animation/matrix
- * source binding, JObj display, and the per-frame matrix drive (timed). */
-static inline void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
-{
-    if (jobj == 0) {
-        __assert("jobj.h", 0x4AF, "jobj");
-    }
-    jobj->flags &= ~flags;
-}
-
 int clNormal3D::ClearAnimBinding()
 {
     HSD_JObj *jobj;
@@ -262,7 +252,10 @@ int clNormal3D::ClearAnimBinding()
     this->animMtx = 0;
     jobj = this->boundJoint;
     if (jobj != 0) {
-        jobj_clear_flags(jobj, 0x03800000);
+        if (jobj == 0) {
+            __assert("jobj.h", 0x4AF, "jobj");
+        }
+        jobj->flags &= ~0x03800000;
         HSD_JObjSetMtxDirty(jobj);
     }
     this->boundJoint = 0;
