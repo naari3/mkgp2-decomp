@@ -27,16 +27,16 @@ inline void RumbleState::Apply() {
     } else {
         unsigned char on = 0, off = 0;
         if (out[0]) {
-            on |= 4;
+            on |= STRPCB_LAMP_BLUE;
         }
         if (!out[0]) {
-            off |= 4;
+            off |= STRPCB_LAMP_BLUE;
         }
         if (out[1]) {
-            on |= 8;
+            on |= STRPCB_LAMP_RED;
         }
         if (!out[1]) {
-            off |= 8;
+            off |= STRPCB_LAMP_RED;
         }
         if (StrPcb_GetInstance()) {
             if (on) {

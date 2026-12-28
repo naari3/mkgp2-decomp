@@ -13,8 +13,8 @@ extern "C" {
 #include "game/StrPcbDevice.h"
 
 /* The PCB status bit of each lamp. */
-static const unsigned char s_lamp0StatusBit = 0x04;
-static const unsigned char s_lamp1StatusBit = 0x08;
+static const unsigned char s_lamp0StatusBit = STRPCB_LAMP_BLUE;
+static const unsigned char s_lamp1StatusBit = STRPCB_LAMP_RED;
 
 extern "C" { clButtonLamp *g_buttonLamp; }
 

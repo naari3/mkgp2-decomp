@@ -114,13 +114,13 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     box->SetFrontPos(286.0f, 454.0f);
     box->SetFrontHandlePos(345.0f, 450.0f);
     unused6C = 0;
-    StrPcb_GetInstance()->ClearStatusBits(4);
-    StrPcb_GetInstance()->ClearStatusBits(8);
+    StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
+    StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
 }
 
 clCSResultTA::~clCSResultTA() {
     int i;
-    StrPcb_GetInstance()->ClearStatusBits(4);
+    StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
     if (goal != 0) {
         goal->Finish();
     }
@@ -149,7 +149,7 @@ void clCSResultTA::Update() {
     case STATE_RANK:
         clCSResultTA_DrawRank(this, 1.0f);
         if (145.0f == this->timer) {
-            StrPcb_GetInstance()->SetStatusBits(4, 0);
+            StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
             this->box->FadeIn();
         }
         if ((this->timer += 1.0f) >= 450.0f ||
