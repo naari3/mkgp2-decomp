@@ -634,46 +634,46 @@ void EffectHandle::Update() {
     reticle->Update();
 }
 
-static inline void DrawLayerAt(SharedEffect *fx, HomingReticleLayer *sub, int k, G2DSprite *slot, float x, float y,
-                               int mode, int blend) {
+static inline void DrawLayerAt(SharedEffect *fx, HomingReticleLayer *sub, int marker, G2DSprite *slot, float x, float y,
+                               int drawMode, int blend) {
     if (sub->on) {
         float rot = sub->rot;
-        int o = kMarkerSlots[k].obj;
+        int obj = kMarkerSlots[marker].obj;
 
-        if (fx->objs[o]) {
+        if (fx->objs[obj]) {
             slot->SetPos(x, y, 1.0f);
-            slot->SetScale(sub->sx / kMarkerSlots[k].rect.width, sub->sy / kMarkerSlots[k].rect.height);
+            slot->SetScale(sub->sx / kMarkerSlots[marker].rect.width, sub->sy / kMarkerSlots[marker].rect.height);
             slot->SetAngle(rot);
             slot->SetRGBA((int)ClampRange<float>(255.0f * sub->color[0], 0.0f, 255.0f),
                           (int)ClampRange<float>(255.0f * sub->color[1], 0.0f, 255.0f),
                           (int)ClampRange<float>(255.0f * sub->color[2], 0.0f, 255.0f),
                           (int)ClampRange<float>(255.0f * sub->color[3], 0.0f, 255.0f));
-            slot->drawMode = mode;
+            slot->drawMode = drawMode;
             slot->SetBlend(4, blend);
-            fx->objs[o]->DrawAtZ(slot, -1.0f);
+            fx->objs[obj]->DrawAtZ(slot, -1.0f);
         }
     }
 }
 
-static inline void DrawLayer(SharedEffect *fx, HomingReticleLayer *sub, int k, int si, float x, float y, int mode,
-                             int blend) {
+static inline void DrawLayer(SharedEffect *fx, HomingReticleLayer *sub, int marker, int slotIndex, float x, float y,
+                             int drawMode, int blend) {
     if (sub->on) {
         float rot = sub->rot;
-        int o = kMarkerSlots[k].obj;
+        int obj = kMarkerSlots[marker].obj;
 
-        if (fx->objs[o]) {
-            G2DSprite *slot = &fx->slots[si];
+        if (fx->objs[obj]) {
+            G2DSprite *slot = &fx->slots[slotIndex];
 
             slot->SetPos(x, y, 1.0f);
-            slot->SetScale(sub->sx / kMarkerSlots[k].rect.width, sub->sy / kMarkerSlots[k].rect.height);
+            slot->SetScale(sub->sx / kMarkerSlots[marker].rect.width, sub->sy / kMarkerSlots[marker].rect.height);
             slot->SetAngle(rot);
             slot->SetRGBA((int)ClampRange<float>(255.0f * sub->color[0], 0.0f, 255.0f),
                           (int)ClampRange<float>(255.0f * sub->color[1], 0.0f, 255.0f),
                           (int)ClampRange<float>(255.0f * sub->color[2], 0.0f, 255.0f),
                           (int)ClampRange<float>(255.0f * sub->color[3], 0.0f, 255.0f));
-            fx->slots[si].drawMode = mode;
+            fx->slots[slotIndex].drawMode = drawMode;
             slot->SetBlend(4, blend);
-            fx->objs[o]->DrawAtZ(slot, -1.0f);
+            fx->objs[obj]->DrawAtZ(slot, -1.0f);
         }
     }
 }
