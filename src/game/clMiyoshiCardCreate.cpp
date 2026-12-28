@@ -106,7 +106,8 @@ extern "C" struct clJobRunner *clMiyoshi_Create() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {
     MemoryManager_TimedFree(g_miyoshiState);
     g_miyoshiState = 0;
-    /* Counterintuitive but authoritative: call when the pointer is NULL. */
+    /* `== 0` as in the target: a slip in the original, which so deletes only
+     * a null pointer and never frees the context here. */
     if (g_displayContext == 0) {
         delete g_displayContext;
         g_displayContext = 0;
