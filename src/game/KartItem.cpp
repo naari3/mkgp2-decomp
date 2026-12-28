@@ -2145,8 +2145,10 @@ void KartDriver::ToggleLapSegment(int segment) {
     }
 }
 
-/* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
-void KartDriver::BroadcastParamToCarAndISE(int itemId) {
+/* 0x8003F2D8: tells the player's super star panel (clRubStar::OnItem) and
+ * this kart's rubDisp which item sticks to the kart (ITEMFX_KIN_STUCK), or
+ * -1 for none; KartVisual calls it every frame. */
+void KartDriver::ReportStuckItem(int itemId) {
     clCarObject *car = GetPlayerCarObject();
     clRubStar *target;
 

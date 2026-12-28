@@ -722,9 +722,9 @@ void KartVisual::Tick(int display) {
         this->shadowAreaFrames--;
     }
     if (TE_StateHasFlag(st, ITEMFX_KIN_STUCK) == 1) {
-        this->driver->BroadcastParamToCarAndISE(st->heldItemType);
+        this->driver->ReportStuckItem(st->heldItemType);
     } else {
-        this->driver->BroadcastParamToCarAndISE(-1);
+        this->driver->ReportStuckItem(-1);
     }
     if (this->itemCooldown > 0) {
         this->itemCooldown--;

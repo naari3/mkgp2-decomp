@@ -191,7 +191,7 @@ struct KartDriver {
     int TickConga();
     int TickHonooNoMoto();
     int ReleaseHeldItem(int releaseMode);
-    void BroadcastParamToCarAndISE(int itemId);
+    void ReportStuckItem(int itemId);
     void ToggleLapSegment(int segment);
     void SetRankIcon(int value);
     void SetPlayerName(unsigned short *src);
