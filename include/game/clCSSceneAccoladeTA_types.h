@@ -87,6 +87,9 @@ struct TaRun {
     void Set(int k, int ch, int c, bool rev, bool lng, int cu, int t) { time = t; cup = cu; longRound = lng; reverse = rev; cc = c; chara = ch; kart = k; }
 };
 
+#include "game/types/TaEntry.h"
+
+/* A player name as the name entry builds it (TaEntry::name). */
 struct RecName {
     unsigned short c[6];
 };
@@ -98,7 +101,7 @@ extern TaRun g_taRaceRecord;
 
 int TaRecord_GetLastInsertedRank(void);
 float TaRecord_GetTime_Current(int idx);
-RecName *TaRecord_GetEntry_Current(int rank);
+struct TaEntry *TaRecord_GetEntry_Current(int rank);
 unsigned char has_title_changed();
 }
 
