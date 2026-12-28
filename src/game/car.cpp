@@ -654,17 +654,13 @@ static inline unsigned char KartItem_IsReflectLane(const ItemSecondaryLane *sec)
 
 /* 0.5 / 3.0 are literals on purpose: with the extern doubles the sum is coloured before
  * the two constants (f2 instead of f4), regalloc_patterns 83. */
-static inline void KartItem_AddImpactClamped(KartMovement *mv, const float *v) {
+static inline void KartItem_AddImpactClamped(KartMovement *mv, const Vec3c &v) {
     float len;
-    mv->movementOffset.x += v[0];
-    mv->movementOffset.y += v[1];
-    mv->movementOffset.z += v[2];
-    len = Car_Vec3Length(&mv->movementOffset);
+    mv->movementOffset.Add(v);
+    len = mv->movementOffset.Length();
     if (len > mv->movementOffset.scale) {
         float k = mv->movementOffset.scale / len;
-        mv->movementOffset.x *= k;
-        mv->movementOffset.y *= k;
-        mv->movementOffset.z *= k;
+        mv->movementOffset.Scale(k);
     }
 }
 
@@ -2014,46 +2010,25 @@ void clCarObject::StartDrift() {
  * With heavyResists set (every caller passes 1) a kart under
  * ITEMFX_HEAVY_KINOKO skips the first push. */
 void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 0x8004B49C size:0x520 */
-    float mtx[16];
-    Vec3c dv;
-    float *const d = &dv.x;
-    float r[3];
-    float w[3];
-    float len;
-    float *t = this->movement.p->orientation.m[0];
-    int i;
-    for (i = 0; i < 16; i++) {
-        mtx[i] = t[i];
-    }
-    {
-        float *q = mtx;
-        float *pd = d;
-        SubtractVector(pd, x, y, z, q);
-        len = KI_len3(pd);
-    }
-    if (!this->steering.p->HasContent()) {
-        float dot = d[0] * mtx[0] + d[1] * mtx[1] + d[2] * mtx[2];
+    Matrix44 mtx;
+    mtx.Set(this->movement->orientation);
+    Vec3c d(x - mtx.m[3][0], y - mtx.m[3][1], z - mtx.m[3][2]);
+    float len = d.Length();
+    if (!this->steering->HasContent()) {
+        float dot = d.x * mtx.m[0][0] + d.y * mtx.m[0][1] + d.z * mtx.m[0][2];
         if (this->isPlayer == 1) {
-            float tm;
+            float strength;
             if (dot > 0.0f) {
-                tm = -0.6f;
+                strength = -0.6f;
             } else {
-                tm = 0.6f;
+                strength = 0.6f;
             }
-            StrPcb_GetInstance()->StartPulse(tm, 0xc);
+            StrPcb_GetInstance()->StartPulse(strength, 0xc);
         }
     }
-    {
-        float inv = -(1.0f / len);
-        d[0] *= inv;
-        d[1] *= inv;
-        d[2] *= inv;
-    }
+    d.Scale(-(1.0f / len));
     if (!(this->driver.p->itemBus->mask & ITEMFX_HEAVY_KINOKO) || !(unsigned char)heavyResists) {
-        float s = 0.2f * len;
-        d[0] *= s;
-        d[1] *= s;
-        d[2] *= s;
+        d.Scale(0.2f * len);
         KartItem_AddImpactClamped(this->movement.p, d);
         len = 16.0f - len;
         if (len < 0.0f) {
@@ -2067,45 +2042,12 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
         }
         len *= 0.2f;
     }
-    {
-        float proj;
-        float k;
-        float *pr = r;
-        float *pw = w;
-        pr[0] = d[0] * len;
-        pr[1] = d[1] * len;
-        pr[2] = d[2] * len;
-        {
-            float *rp = &this->movement.p->positionOffset.x;
-            rp[0] = pr[0];
-            rp[1] = pr[1];
-            rp[2] = pr[2];
-        }
-        pw[0] = mtx[8];
-        pw[1] = mtx[9];
-        pw[2] = mtx[10];
-        {
-            /* Read through a pointer to const: the target loads d a second time for
-             * this dot product (separate from the loads used for r and d += w); read
-             * as d itself or through a plain float pointer, the earlier loads are
-             * reused (73-81 diff lines). */
-            const float *pd = d;
-            float *q = &mtx[8];
-            float t0 = q[0] * pd[0];
-            float t1 = q[1] * pd[1];
-            float sum = t0 + t1;
-            float t2 = q[2] * pd[2];
-            proj = -(t2 + sum);
-        }
-        k = 2.0f * proj;
-        pw[0] *= k;
-        pw[1] *= k;
-        pw[2] *= k;
-        d[0] += pw[0];
-        d[1] += pw[1];
-        d[2] += pw[2];
-        KartItem_AddImpactClamped(this->movement.p, d);
-    }
+    Vec3c offset(d.x * len, d.y * len, d.z * len);
+    this->movement->positionOffset = offset;
+    Vec3c forward(mtx.m[2][0], mtx.m[2][1], mtx.m[2][2]);
+    forward.Scale(2.0f * -forward.Dot(d));
+    d.Add(forward);
+    KartItem_AddImpactClamped(this->movement.p, d);
 }
 
 int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
