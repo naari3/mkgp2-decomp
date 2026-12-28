@@ -7,6 +7,7 @@
  * selection and the play time of the voice stream. The destructor deletes
  * g_displayContext only when it is already null, so the context is kept.
  */
+#include "game/InputButtons.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/InputManager.h"
 #include "game/clLiveTestPrivate.h"
@@ -72,7 +73,7 @@ int clLiveTest::Update() {
             clip->length = 0.0f;
         }
     }
-    if (input->IsPressed(0x800)) {
+    if (input->IsPressed(INPUT_SERVICE)) {
         selection++;
         fraction = 0.0f;
     }
