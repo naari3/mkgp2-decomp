@@ -21,8 +21,8 @@ typedef struct ClStream ClStream;
 struct ClStream {
     /* 0x000 */ unsigned char state; /* ClStreamState */
     /* 0x001 */ unsigned char pad_001[0x3];
-    /* 0x004 */ struct ClStream *pair;
-    /* 0x008 */ struct ClStream *pair2;
+    /* 0x004 */ struct ClStream *pair;  /* on a stereo left slot: the right slot */
+    /* 0x008 */ struct ClStream *pair2; /* on a stereo right slot: the left slot */
     /* 0x00C */ unsigned int handle;
     /* 0x010 */ unsigned int flags; /* 0x1 resend the rate, 0x2 resend the volume, 0x4 resend
                                      * the pan (0x1 and 0x4 are never set); 0x38 fade-out step
