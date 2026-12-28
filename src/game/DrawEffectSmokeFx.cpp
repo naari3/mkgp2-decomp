@@ -136,10 +136,10 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
 
 /* A ring of stars (FXMODEL_STAR1) turning round the harisenbon's victim
  * (ItemObject_Harisenbon.cpp) until finished. */
-void Effect_StarRing_Update(DrawEffect *effect) {
-    DrawEffectWork *group = &effect->work;
+void Effect_StarRing_Update(DrawEffect *self) {
+    DrawEffectWork *group = &self->work;
     int i;
-    switch (effect->state) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 3; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
@@ -150,16 +150,16 @@ void Effect_StarRing_Update(DrawEffect *effect) {
             }
         }
         group->turn.yaw = 0.0f;
-        ++effect->state;
+        ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (effect->finished) {
+    if (self->finished) {
         for (i = 0; i < 3; ++i) {
             DrawEffect_FreeAndClear(&group->children[i]);
         }
-        effect->Free();
+        self->Free();
         return;
     }
     group->turn.yaw = Angle_Wrap(0.13962631f + group->turn.yaw);
@@ -171,7 +171,7 @@ void Effect_StarRing_Update(DrawEffect *effect) {
             Vec3_Set(&child->pos, 0.0f, 0.0f, 5.0f);
             Vec2_RotateY(&group->children[i]->pos, &group->children[i]->pos, group->turn.yaw + angles.v[i]);
             Vec2_RotateX(&group->children[i]->pos, &group->children[i]->pos, tilts.v[i]);
-            Vec3_Add_DestFirst(&group->children[i]->pos, &effect->pos, &group->children[i]->pos);
+            Vec3_Add_DestFirst(&group->children[i]->pos, &self->pos, &group->children[i]->pos);
             group->children[i]->pos.y += 8.0f;
             group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
         }
@@ -180,54 +180,54 @@ void Effect_StarRing_Update(DrawEffect *effect) {
 
 /* Wario's gas (FXMODEL_WARIO_GAS) behind and above the kart, once through
  * its animation at half speed. */
-void Effect_WarioGas_Update(DrawEffect *effect) {
+void Effect_WarioGas_Update(DrawEffect *self) {
     float matrix[4][4];
-    switch (effect->state) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (effect->work.driver == 0) {
-            effect->Free();
+        if (self->work.driver == 0) {
+            self->Free();
             return;
         }
-        effect->slot.BindResourceEx(FXMODEL_WARIO_GAS, 0);
-        effect->slot.SetAnimSpeed(0.5f);
-        effect->scale = 1.0f;
-        effect->slot.SetScaleUniform(effect->scale);
-        ++effect->state;
+        self->slot.BindResourceEx(FXMODEL_WARIO_GAS, 0);
+        self->slot.SetAnimSpeed(0.5f);
+        self->scale = 1.0f;
+        self->slot.SetScaleUniform(self->scale);
+        ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if ((signed char)effect->slot.state == SPRITE_ANIM_DONE) {
-        effect->Free();
+    if ((signed char)self->slot.state == SPRITE_ANIM_DONE) {
+        self->Free();
         return;
     }
-    Mtx_TransposeToMtx44(matrix, effect->work.driver->GetKartRootMtx());
+    Mtx_TransposeToMtx44(matrix, self->work.driver->GetKartRootMtx());
     {
         Vec offset = { 0.0f, 10.0f, -10.0f };
-        Mtx44_TransformVec3(&effect->pos, matrix, offset);
+        Mtx44_TransformVec3(&self->pos, matrix, offset);
     }
-    effect->slot.SetPositionFromVec(effect->pos);
-    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
+    self->slot.SetPositionFromVec(self->pos);
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* The heart item's hearts (HeartCompoundItem.cpp): spawns the hearts and
  * lets them go to the driver when finished. */
-void Effect_HeartCompound_Update(DrawEffect *effect) {
-    DrawEffectWork *group = &effect->work;
+void Effect_HeartCompound_Update(DrawEffect *self) {
+    DrawEffectWork *group = &self->work;
     int i;
-    switch (effect->state) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 6; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_HeartChild_Update);
             if (group->children[i]) {
-                Vec3_Copy(&group->children[i]->pos, &effect->pos);
+                Vec3_Copy(&group->children[i]->pos, &self->pos);
             }
         }
         group->flags[0] = 0;
         group->turn.yaw = 0.0f;
-        ++effect->state;
+        ++self->state;
     case DRAWEFFECT_STATE_RUN:
-        switch (effect->finished) {
+        switch (self->finished) {
         case 1:
             for (i = 0; i < 6; ++i) {
                 if (group->children[i]) {
@@ -236,13 +236,13 @@ void Effect_HeartCompound_Update(DrawEffect *effect) {
                     group->children[i] = 0;
                 }
             }
-            effect->Free();
+            self->Free();
             break;
         case 2:
             for (i = 0; i < 6; ++i) {
                 DrawEffect_FreeAndClear(&group->children[i]);
             }
-            effect->Free();
+            self->Free();
             break;
         }
         break;
@@ -251,41 +251,41 @@ void Effect_HeartCompound_Update(DrawEffect *effect) {
 
 /* One heart (FXMODEL_HEART): waits until finished, then drifts up, grows
  * and fades, moving with the kart. */
-void Effect_HeartChild_Update(DrawEffect *effect) {
-    switch (effect->state) {
+void Effect_HeartChild_Update(DrawEffect *self) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResourceEx(FXMODEL_HEART, 0);
-        effect->slot.visible = 0;
-        ++effect->state;
+        self->slot.BindResourceEx(FXMODEL_HEART, 0);
+        self->slot.visible = 0;
+        ++self->state;
     case DRAWEFFECT_STATE_RUN:
-        if (effect->finished) {
-            Vec3_Subtract_DestFirst(&effect->vel, &effect->work.origin, &effect->work.offset);
-            if (effect->work.driver) {
-                Mtx44_GetTranslation_RowMajor(&effect->work.offset, effect->work.driver->GetKartRootMtx());
+        if (self->finished) {
+            Vec3_Subtract_DestFirst(&self->vel, &self->work.origin, &self->work.offset);
+            if (self->work.driver) {
+                Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
             }
-            ++effect->state;
+            ++self->state;
         }
         break;
     case 2:
-        effect->slot.alpha -= 0.02f;
-        if (effect->slot.alpha < 0.0f) {
-            effect->Free();
+        self->slot.alpha -= 0.02f;
+        if (self->slot.alpha < 0.0f) {
+            self->Free();
             break;
         }
-        Vec3_Scale(0.9f, &effect->vel, &effect->vel);
-        effect->vel.y = 0.1f;
-        effect->scale += 0.01f;
-        if (effect->work.driver) {
+        Vec3_Scale(0.9f, &self->vel, &self->vel);
+        self->vel.y = 0.1f;
+        self->scale += 0.01f;
+        if (self->work.driver) {
             Vec translation;
             Vec delta;
-            Mtx44_GetTranslation_RowMajor(&translation, effect->work.driver->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&delta, &translation, &effect->work.offset);
-            Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
-            Vec3_Copy(&effect->work.offset, &translation);
+            Mtx44_GetTranslation_RowMajor(&translation, self->work.driver->GetKartRootMtx());
+            Vec3_Subtract_DestFirst(&delta, &translation, &self->work.offset);
+            Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
+            Vec3_Copy(&self->work.offset, &translation);
         }
-        Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
-        { effect->slot.SetPositionFromVec(effect->pos); }
-        effect->slot.SetScaleUniform(effect->scale);
+        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+        { self->slot.SetPositionFromVec(self->pos); }
+        self->slot.SetScaleUniform(self->scale);
         break;
     }
 }
@@ -391,15 +391,15 @@ void Effect_Heart_Update(DrawEffect *self) {
 
 /* Frees finished sub-puffs, spawns a new one every ten frames, and ticks
  * the timers. */
-void Effect_SmokeCloud_Update(DrawEffect *e) {
-    DrawEffectWork *set = &e->work;
+void Effect_SmokeCloud_Update(DrawEffect *self) {
+    DrawEffectWork *set = &self->work;
     DrawEffect *puff;
     int i;
 
-    switch (e->state) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         set->timers[0] = 0;
-        e->state++;
+        self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
@@ -418,11 +418,11 @@ void Effect_SmokeCloud_Update(DrawEffect *e) {
                 puff = set->children[i];
                 if (puff != 0) {
                     puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
-                    Vec3_Copy(&puff->pos, &e->pos);
+                    Vec3_Copy(&puff->pos, &self->pos);
                     puff->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
                     puff->slot.SetRotationZ(puff->rot.z);
                     puff->scale = Rand_RangeFloat(0.6f, 0.8f);
-                    Vec3_Scale(0.15f, &puff->vel, &e->vel);
+                    Vec3_Scale(0.15f, &puff->vel, &self->vel);
                     puff->vel.x = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + puff->vel.x;
                     puff->vel.y = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + puff->vel.y;
                     puff->vel.z = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + puff->vel.z;
@@ -442,11 +442,11 @@ void Effect_SmokeCloud_Update(DrawEffect *e) {
             }
         }
     }
-    if (e->finished) {
+    if (self->finished) {
         for (i = 0; i < 8; i++) {
             DrawEffect_FreeAndClear(&set->children[i]);
         }
-        e->Free();
+        self->Free();
     } else {
         DrawEffect_TickTimers(set->timers);
     }
