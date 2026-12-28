@@ -793,7 +793,7 @@ g_currentSceneState
 g_kartVariant
 g_kartStartSlot
 g_spawnedKartCount
-g_namCamFlag
+g_namCamPhotoTaken
 g_courseObjectLap
 g_syncCupId
 g_vsMyPcb

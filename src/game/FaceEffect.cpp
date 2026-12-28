@@ -358,7 +358,7 @@ unsigned char FaceEffect_GetRes(int *photo, int *name, int *emblem, int slot, in
             ok = 0;
         } else if (CameraOff_Get() == 1) {
             ok = 0;
-        } else if (!g_namCamFlag) {
+        } else if (!g_namCamPhotoTaken) {
             ok = 0;
         } else {
             ok = 1;
@@ -369,7 +369,7 @@ unsigned char FaceEffect_GetRes(int *photo, int *name, int *emblem, int slot, in
         ok = 0;
     } else if (!g_playerData.camera) {
         ok = 0;
-    } else if (!g_namCamFlag) {
+    } else if (!g_namCamPhotoTaken) {
         ok = 0;
     } else {
         ok = 1;

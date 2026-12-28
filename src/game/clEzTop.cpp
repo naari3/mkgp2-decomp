@@ -52,7 +52,7 @@ extern int g_cupId, g_localPcbRole, g_gameMode, g_roundIndex;
 extern enum CharacterId g_characterId;
 extern enum CcClass g_ccClass;
 extern int g_kartVariant, g_raceRewardItem;
-extern unsigned char g_raceTimerOn, g_lakituStartAnimDone, g_namCamFlag;
+extern unsigned char g_raceTimerOn, g_lakituStartAnimDone, g_namCamPhotoTaken;
 extern unsigned char g_autoAccelerate;
 extern unsigned char g_roundItemChoices[3];
 extern int g_itemChoiceMode;
@@ -164,7 +164,7 @@ clEzTop::~clEzTop() {
     g_roundIndex = roundIndex;
     g_raceTimerOn = timerOn != 0;
     SetKartVariant(kart);
-    g_namCamFlag = 1;
+    g_namCamPhotoTaken = 1;
     if (enemyLevel == 0) {
         g_raceCounter = 0;
         g_raceCounter = 1;

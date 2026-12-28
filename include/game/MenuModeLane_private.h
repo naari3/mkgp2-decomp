@@ -12,7 +12,7 @@ extern int g_cupId, g_localPcbRole, g_gameMode, g_roundIndex;
 extern enum CharacterId g_characterId;
 extern enum CcClass g_ccClass;
 extern int g_kartVariant, g_raceRewardItem;
-extern unsigned char g_raceTimerOn, g_lakituStartAnimDone, g_namCamFlag;
+extern unsigned char g_raceTimerOn, g_lakituStartAnimDone, g_namCamPhotoTaken;
 extern unsigned char g_ezTopFirstCreate, g_ezTopUseMenuSystem, g_autoAccelerate;
 #include "game/clYokome.h"
 #include "game/CupRoundTable.h"

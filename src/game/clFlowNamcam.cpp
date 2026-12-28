@@ -446,7 +446,7 @@ int clFlowNamcam::Confirm() {
             G2D_Begin(0);
             captured = 1;
             SoundMgr_Play(0x16);
-            g_namCamFlag = 1;
+            g_namCamPhotoTaken = 1;
             g_confirmFlag = 1;
         }
         g_consecutiveWinsTier = selection;

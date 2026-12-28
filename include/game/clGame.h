@@ -92,7 +92,7 @@ extern int g_kartVariant;
 extern unsigned char g_lakituStartAnimDone;
 extern int g_localPcbRole;
 extern int g_longRoundFlag;
-extern unsigned char g_namCamFlag;
+extern unsigned char g_namCamPhotoTaken; /* set when the name camera has taken this player's photo */
 extern unsigned char g_nonFirstFinishFlag;
 extern int g_pcbSlotMode;
 extern signed char g_isPcbHost; /* 1 on the cabinet that hosts the PCB link */

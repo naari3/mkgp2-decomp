@@ -4548,7 +4548,7 @@ extern int g_rankSlotCount;
 extern unsigned char g_courseRanksInitialized;
 extern void *g_raceResultLatest;
 extern int SetCourseParams_data_806CF10C;
-extern unsigned char g_namCamFlag;
+extern unsigned char g_namCamPhotoTaken;
 extern unsigned char g_isCommHost;
 extern unsigned char g_raceStarted;
 extern int g_reverseRoundFlag;
@@ -4589,7 +4589,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_cardUse = 0;
     g_pcbSendStateFlag0 = 0;
     g_cardHasUra = 0;
-    g_namCamFlag = 0;
+    g_namCamPhotoTaken = 0;
     g_raceCounter = 0;
     g_isCommHost = 0;
     g_currentSceneState = 2;
@@ -5916,7 +5916,7 @@ int g_kartVariant = -1;
 int g_kartStartSlot = -1;
 int g_spawnedKartCount = 8;
 unsigned char g_raceTimerOn = 1;
-unsigned char g_namCamFlag = 1;
+unsigned char g_namCamPhotoTaken = 1;
 int g_courseObjectLap = -1;
 int g_syncCupId = -1;
 char *g_debugDaytimeLabels[4] = {

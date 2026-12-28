@@ -282,7 +282,7 @@ clGameSingle::clGameSingle() {
     }
     g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
     VoiceSystem_BindKartCarObject(g_playerKartSlot, g_carObjects[0]);
-    if (g_namCamFlag) {
+    if (g_namCamPhotoTaken) {
         g_carObjects[0]->GetDriver()->SetRankIcon(GetDisplayBufferIndex());
     }
     g_playerRenderObj = g_carObjects[0]->GetDriver();
