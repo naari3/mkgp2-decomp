@@ -598,7 +598,7 @@ config.libs = [
             Object(Matching, "game/ItemAlias.cpp", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/ISESlot.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/CalcSoundDirection.cpp", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/PathManager.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
+            MslObject(Matching, "game/PathManager.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/model.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/KartAudioChannel.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clItemBoxResponder.cpp", extra_cflags=["-inline deferred", *cflags_msl_cpp], extab_padding=b""),
@@ -633,7 +633,7 @@ config.libs = [
             MslObject(Matching, "game/CarBodyDamage.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/KartBoost.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/KartItemRender.cpp", extab_padding=b"", extra_cflags=["-inline deferred", "-i include/libc"]),
-            Object(Matching, "game/EffectSteering.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
+            MslObject(Matching, "game/EffectSteering.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/PreloadItemResources.cpp", extra_cflags=["-inline deferred"]),
             # group2 batch (0x8009B98C..0x801077C8)
             Object(Matching, "game/clGameRuleSelector.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),  #g2
@@ -660,7 +660,7 @@ config.libs = [
             Object(Matching, "game/PakkunFlowerItem.cpp", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/main.cpp", extab_padding=b"\x00\x00"),  #g2
             Object(Matching, "game/SpecialFaceTables.cpp"),
-            Object(Matching, "game/RankLog.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
+            MslObject(Matching, "game/RankLog.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/DbgMenu.cpp", extra_cflags=["-inline deferred", "-i include/libc", *cflags_msl_cpp], extab_padding=b""),  #g2
             MslObject(Matching, "game/clShadowManager.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),  #g2
             Object(Matching, "game/ShellPile.cpp", extra_cflags=["-inline deferred"]),
@@ -678,7 +678,7 @@ config.libs = [
             Object(Matching, "game/Item_WaraiBukuro.cpp", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/Item_RarryX.cpp", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clGame.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/clGameMain.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
+            MslObject(Matching, "game/clGameMain.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clGameSingle.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),  #g2
             MslObject(Matching, "game/clGameTimeAttack.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/ItemTracker.cpp", extra_cflags=["-inline deferred"]),
@@ -805,7 +805,7 @@ config.libs = [
             Object(Matching, "game/clCSSceneGetRace.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clCSSceneNextRaceBT.cpp", extab_padding=b"\xC7\x02", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/clCSSceneNextRaceGP.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/dnBress.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
+            MslObject(Matching, "game/dnBress.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/clDNFlash.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/DNLensflare.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clDNStartCamera.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
@@ -1053,7 +1053,7 @@ config.libs = [
             Object(Matching, "game/objview/clSea.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/resultscene/resultscene_nm1.cpp", extab_padding=b"\xc7\x02" * 2, extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/kartmove/KartMovement.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/voice/RaceVoice.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
+            MslObject(Matching, "game/voice/RaceVoice.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             # Data-only unit: the kart parameter sets GetKartParamBlock hands out.
             Object(Matching, "game/KartParamSets.cpp", extra_cflags=["-sdata 0", "-sdata2 0"]),
             Object(Matching, "game/bbox/BBox.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),

@@ -62,7 +62,7 @@ public:
     virtual void Draw();
     const RankingPlacement *placement;
     std::auto_ptr<Sprite> back, front, mark;
-    AIOwn<KartDriver> driver;
+    std::auto_ptr<KartDriver> driver;
     float from, to, speed, time, value;
     clCamera *scene;
     LObjList *lights;

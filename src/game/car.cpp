@@ -29,7 +29,9 @@
 #include "game/types/KartBoost.h"
 #include "game/types/clPlayCamera.h"
 #include "game/InputCmd.h"
-#include "game/AIOwn.h"
+extern "C++" {
+#include <memory>
+}
 #include "game/types/CollisionObject.h"
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
@@ -112,7 +114,7 @@ struct ItemEffectCall {
 /* The kart's item state: the running item category effect (ItemEffect_*). */
 struct ItemStateBlock {
     clCarObject *owner;
-    AIOwn<CarDamageActions> damage;  /* 0x4 */
+    std::auto_ptr<CarDamageActions> damage;  /* 0x4 */
     int curItemId;              /* 0x8 */
     ItemEffectCall effect;        /* 0xc */
     int TryStart(int itemId, ItemObject *source);
@@ -494,8 +496,8 @@ class clHitReaction;
 /* The camera argument of the boost ctor is read through a local, which
  * loads it before the plain .p arguments, as in the target
  * (regalloc_patterns 91). */
-inline clPlayCamera *CameraArg(const AIOwn<clPlayCamera> &h) {
-    clPlayCamera *r = h.p;
+inline clPlayCamera *CameraArg(const std::auto_ptr<clPlayCamera> &h) {
+    clPlayCamera *r = h.get();
     return r;
 }
 
@@ -520,15 +522,16 @@ inline unsigned char clCarObject::autoRunMode(int pathId) const {
     return pathId == -1 && kartSlot == RACESLOT_TA_GHOST && g_gameMode == GAMEMODE_TA;
 }
 
-/* The payload reads its three values from the owner. Declaration order (act, sp, st) sets the
- * colouring (last declared first: st r5, sp r6, act r7), the assignment order sets the load
- * order (regalloc_patterns 91). */
+/* The three values are read into locals first: declaration order (act, sp, st) sets the
+ * registers (last declared first: st r5, sp r6, act r7), the assignment order the load
+ * order (regalloc_patterns 91). The casts keep the locals apart from get()'s own
+ * temporaries, which are numbered later. */
 inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
     unsigned char act;
     clEffectSpeed *sp;
     clEffectSteering *st;
-    st = o->steering.p;
-    sp = o->speed.p;
+    st = (clEffectSteering *)o->steering.get();
+    sp = (clEffectSpeed *)o->speed.get();
     act = o->isPlayer;
     owner = o;
     steering = st;
@@ -772,8 +775,8 @@ inline int ItemStateBlock::GetCurItemId() const {
 }
 
 inline void ItemStateBlock::CancelCurItem() {
-    int id = GetCurItemId();
-    if (id >= 0) {
+    if (curItemId >= 0) {
+        int id = curItemId;
         clCarObject *kart = owner;
         kart->visual->ClearItemVisual(id);
         kart->audio->StopSEByItemId(id);
@@ -817,7 +820,7 @@ inline void clCarObject::ApplyWaitingItem(ItemEffectBus *bus, int result) {
     switch (result) {
     case 0:
         StartItemHit(bus);
-        secondary.p->Clear();
+        secondary->Clear();
         break;
     case 1:
         break;
@@ -1247,7 +1250,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     ItemEffectBus *bus;
     ItemSecondaryLane *slot;
 
-    bus = this->driver->itemBus;
+    bus = this->driver->GetItemBus();
     bus->SnapshotAndFullReset();
     this->ProcessWarp();
     if (this->coinCount < this->driver->coins) {
@@ -1318,7 +1321,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     }
     (this->effectTable.get())->TickLanes();
     {
-        slot = this->secondary.p;
+        slot = this->secondary.get();
         slot->CmuSlotTick();
     }
     this->UpdateCoinBonus();
@@ -1509,9 +1512,9 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     }
     /* Bound as unsigned to int members, so each is a temporary with its own
      * stack slot, kept across the call. */
-    const unsigned int &terrainL = this->movement.p->terrainL;
-    const unsigned int &terrainR = this->movement.p->terrainR;
-    if (this->movement.p->CalcSpeedWithCoinBonus(0) > 0.0f) {
+    const unsigned int &terrainL = this->movement->terrainL;
+    const unsigned int &terrainR = this->movement->terrainR;
+    if (this->movement->CalcSpeedWithCoinBonus(0) > 0.0f) {
         if (fwdSpeed < 0.999f || terrainL == 4 || terrainR == 4) {
             if (this->rumbleCooldown <= 0) {
                 this->rumbleSign *= -1.0f;
@@ -1731,7 +1734,8 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
             }
         }
     }
-    this->audio.p->SetEngineVolume(TickEngineVolume());
+    float volume = TickEngineVolume();
+    this->audio->SetEngineVolume(volume);
     st = this->visual->wheelScaleChange;
     mode = -1;
     if (st != 0) {
@@ -1882,7 +1886,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
         }
     }
     d.Scale(-(1.0f / len));
-    if (!(this->driver.p->itemBus->mask & ITEMFX_HEAVY_KINOKO) || !(unsigned char)heavyResists) {
+    if (!(this->driver->GetItemBus()->mask & ITEMFX_HEAVY_KINOKO) || !(unsigned char)heavyResists) {
         d.Scale(0.2f * len);
         this->movement->AddImpactClamped(d);
         len = 16.0f - len;
@@ -1890,7 +1894,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
             len = 1.0f;
         }
         len *= 0.2f;
-    } else if (this->driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO) == 1) {
+    } else if (this->driver->GetItemBus()->HasFlag(ITEMFX_HEAVY_KINOKO) == 1) {
         len = 16.0f - len;
         if (len < 0.0f) {
             len = 1.0f;

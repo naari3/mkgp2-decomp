@@ -7,12 +7,13 @@
  * -inline deferred: the functions are defined in reverse address order. */
 /* ~teSingleton<clRankLog> is defined in RankLog_singleton.inc. */
 #define TESINGLETON_DTOR_SPECIALIZED
+/* Ahead of dolphin/os.h: its <memory> brings the MSL va_list. */
+#include "game/types/clCarObject.h"
 #include "game/RankLog.h"
 #include "dolphin/os.h"
 #include "game/mapeffect/clItemboxCheck.h"
 #include "game/GameIds.h"
 #include "game/KartItem.h"
-#include "game/types/clCarObject.h"
 #include "game/objtable/ZoneTable.h"
 #include "game/types/size_t.h"
 

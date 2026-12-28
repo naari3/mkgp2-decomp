@@ -243,6 +243,17 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
     return 0;
 }
 
+static inline void ApplyDescImpact(clCarObject *owner, const ItemEffectDesc *desc, ItemObject *itemObj) {
+        if (desc->impactKind != 0 && itemObj != 0) {
+            switch (desc->impactKind) {
+            case ITEMIMPACT_STOP:
+                owner->movement->ClearVelocity();
+                owner->ApplyImpact(1, itemObj->position.x, itemObj->position.y, itemObj->position.z);
+                break;
+            }
+        }
+}
+
 inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct clEffectSteering *steering,
                                   struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId,
                                   ItemObject *itemObj, int duration, float intensity) { /* 0x80050410 size:0x53C */
@@ -375,28 +386,7 @@ inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct
             }
         }
     }
-    {
-        const ItemEffectDesc *d6 = this->desc;
-        ItemObject *io2 = this->itemObj;
-        if (d6->impactKind != 0 && io2 != 0) {
-            switch (d6->impactKind) {
-            case ITEMIMPACT_STOP: {
-                KartMovement *mv2 = owner->movement.p;
-                mv2->velocity.x = 0.0f;
-                mv2->velocity.y = 0.0f;
-                mv2->velocity.z = 0.0f;
-                mv2->fallVelocity.x = 0.0f;
-                mv2->fallVelocity.y = 0.0f;
-                mv2->fallVelocity.z = 0.0f;
-                mv2->movementOffset.x = 0.0f;
-                mv2->movementOffset.y = 0.0f;
-                mv2->movementOffset.z = 0.0f;
-                (owner)->ApplyImpact(1, (io2)->position.x, (io2)->position.y, (io2)->position.z);
-                break;
-            }
-            }
-        }
-    }
+    ApplyDescImpact(owner, this->desc, this->itemObj);
 }
 
 /* Count the lane down by one frame. */
@@ -540,8 +530,8 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
     float s;
     float c;
 
-    bus = this->owner->driver->itemBus;
-    fx = this->owner->visual.p; /* the member itself: get() here makes fx and the bus trade r30/r31 */
+    bus = this->owner->driver->GetItemBus();
+    fx = this->owner->visual.get(); /* the member itself: get() here makes fx and the bus trade r30/r31 */
     {
         unsigned long long fl = bus->mask;
         if (Flags_Test(fl, ITEMFX_RAI_UN) == 1 && Flags_Test(fl, ITEMFX_THUNDER_SHOCK) == 1) {

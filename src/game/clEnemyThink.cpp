@@ -4,7 +4,7 @@
  * function by function. The compiler now emits the class's vtable (with the
  * clHitReaction part, the `this -= 12` thunks at the end of the TU, and the
  * overriders appended to the primary table, which clEnemyThink::Update calls
- * through), the RTTI records and class names, and the weak AIOwn<T>
+ * through), the RTTI records and class names, and the weak std::auto_ptr<T>
  * destructors after the constructor. docs/notes/rtti_classes.md,
  * "clEnemyThink".
  *
@@ -102,14 +102,6 @@ float clEnemyThink_bss_806D1914 = DegToRad(6.5f);
  * (rtti_classes.md, "clEnemyThink"). */
 clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     : clItemBoxResponder(&position.x), clHitReaction() {
-    driver.p = 0;
-    visual.p = 0;
-    audio.p = 0;
-    body.p = 0;
-    run.p = 0;
-    item.p = 0;
-    posture.p = 0;
-    drive.p = 0;
     driver.reset(new KartDriver(6, chara, matrix, id, 0, 0));
     visual.reset(new KartVisual(0, driver.get(), 0.0f, 0.0f, chara, 0, 0.0f));
     audio.reset(new KartAudioChannel(chara, 0, 1, id, matrix));

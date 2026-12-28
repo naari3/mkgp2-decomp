@@ -5,7 +5,9 @@
  * owned by clCarObject (car.cpp); members in game/EffectSteering.cpp. One
  * clAction per effect type; `input` is the one running, picked by
  * initStandard from `inputMode`. */
-#include "game/AIOwn.h"
+extern "C++" {
+#include <memory>
+}
 #include "game/types/FrameCounter.h"
 extern "C++" { /* car.cpp includes it inside an extern "C" block */
 
@@ -44,14 +46,14 @@ struct clEffectSteering {
     FrameCounter counter;              /* 0x08 frames the effect runs */
     int inputMode;                  /* 0x1C ESInputMode */
     nsEffectSteering::clAction *input;                /* 0x20 */
-    AIOwn<nsEffectSteering::clActionLock> lock;       /* 0x24 ESINPUT_LOCK */
-    AIOwn<nsEffectSteering::clActionVibrate> vibrate; /* 0x28 ESINPUT_VIBRATE, _UNTIMED */
-    AIOwn<nsEffectSteering::clActionViscosity> viscosity; /* 0x2C ESINPUT_VISCOSITY */
-    AIOwn<nsEffectSteering::clActionSplit> split;     /* 0x30 ESINPUT_SPLIT */
-    AIOwn<nsEffectSteering::clActionShake> shake;     /* 0x34 ESINPUT_SHAKE */
-    AIOwn<nsEffectSteering::clActionInputViscosity> inputViscosity; /* 0x38 ESINPUT_INPUT_VISCOSITY */
-    AIOwn<nsEffectSteering::clActionScale> scale;     /* 0x3C ESINPUT_SCALE */
-    AIOwn<nsEffectSteering::clActionDelay> delay;     /* 0x40 ESINPUT_DELAY */
+    std::auto_ptr<nsEffectSteering::clActionLock> lock;       /* 0x24 ESINPUT_LOCK */
+    std::auto_ptr<nsEffectSteering::clActionVibrate> vibrate; /* 0x28 ESINPUT_VIBRATE, _UNTIMED */
+    std::auto_ptr<nsEffectSteering::clActionViscosity> viscosity; /* 0x2C ESINPUT_VISCOSITY */
+    std::auto_ptr<nsEffectSteering::clActionSplit> split;     /* 0x30 ESINPUT_SPLIT */
+    std::auto_ptr<nsEffectSteering::clActionShake> shake;     /* 0x34 ESINPUT_SHAKE */
+    std::auto_ptr<nsEffectSteering::clActionInputViscosity> inputViscosity; /* 0x38 ESINPUT_INPUT_VISCOSITY */
+    std::auto_ptr<nsEffectSteering::clActionScale> scale;     /* 0x3C ESINPUT_SCALE */
+    std::auto_ptr<nsEffectSteering::clActionDelay> delay;     /* 0x40 ESINPUT_DELAY */
     float steer;                    /* 0x44 the steering the running action hands back (TickAndGet) */
     float force;                    /* 0x48 */
     clEffectSteering(clCarObject *, unsigned char);

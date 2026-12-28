@@ -6,7 +6,9 @@
  * calls their C-named accessors. */
 #include "game/types/EnemyKartParts.h"
 #include "game/types/DriveBehavior.h"
-#include "game/AIOwn.h"
+extern "C++" {
+#include <memory>
+}
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
 #include "game/types/ItemObject.h"
@@ -54,14 +56,14 @@ public:
     unsigned char IsItemIdle();
     void UpdateItemEffects();
 
-    AIOwn<KartDriver> driver;               /* 0x10 */
-    AIOwn<KartVisual> visual;             /* 0x14 */
-    AIOwn<KartAudioChannel> audio;                 /* 0x18 */
-    AIOwn<CollisionObject> body;                  /* 0x1C */
-    AIOwn<clEnemyRunInterface> run;                     /* 0x20 */
-    AIOwn<clEnemyItemInterface> item;     /* 0x24 */
-    AIOwn<HitPostureMgr> posture;           /* 0x28 */
-    AIOwn<DriveBehavior> drive;            /* 0x2C */
+    std::auto_ptr<KartDriver> driver;               /* 0x10 */
+    std::auto_ptr<KartVisual> visual;             /* 0x14 */
+    std::auto_ptr<KartAudioChannel> audio;                 /* 0x18 */
+    std::auto_ptr<CollisionObject> body;                  /* 0x1C */
+    std::auto_ptr<clEnemyRunInterface> run;                     /* 0x20 */
+    std::auto_ptr<clEnemyItemInterface> item;     /* 0x24 */
+    std::auto_ptr<HitPostureMgr> posture;           /* 0x28 */
+    std::auto_ptr<DriveBehavior> drive;            /* 0x2C */
     Vec3c position;                  /* 0x30 */
     Vec3c previous;                  /* 0x3C */
     float matrix[12];                     /* 0x48 */
