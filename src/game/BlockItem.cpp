@@ -124,7 +124,7 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
         ++item->step;
         item->subStep = 0;
         /* Initialization continues through the holding state. */
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             context->u00.launched = 0;
@@ -149,7 +149,7 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STEP_THROWN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);

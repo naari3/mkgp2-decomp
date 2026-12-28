@@ -215,7 +215,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
@@ -249,7 +249,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);

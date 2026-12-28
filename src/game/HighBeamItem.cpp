@@ -64,7 +64,7 @@ void HighBeamItem_Tick(ItemObject *self) {
         case ITEM_STEP_SETUP:
             self->sprite.alpha = 0.0f;
             self->step++;
-        case ITEM_STEP_RUN:
+        case ITEM_STEP_HELD:
             Item_BuildLocalTransformFromHandJoint(2.0f, 2.356194f, 1.2f, self, 1);
             Item_HideInFirstPerson(self, self->common.driver);
             switch (self->common.launch) {
@@ -80,7 +80,7 @@ void HighBeamItem_Tick(ItemObject *self) {
                 break;
             }
             break;
-        case 2:
+        case ITEM_STEP_THROWN:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 self->common.u14.tether = 0.0f;
