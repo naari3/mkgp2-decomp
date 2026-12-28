@@ -147,7 +147,7 @@ void clCSAnim::update(float x, float y, float alpha) {
                         this->index = i;
                         this->frame = 0;
                         k = &this->keys[this->index];
-                        goto next;
+                        break;
                     }
                 }
             } else if (k->type == CSANIM_HOLD) {
@@ -171,7 +171,6 @@ void clCSAnim::update(float x, float y, float alpha) {
                 Reset();
                 return;
             }
-        next:;
         }
         this->flags |= kCSAnimFlagDone;
         k2 = &this->keys[this->index + 1];

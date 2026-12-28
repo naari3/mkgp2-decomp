@@ -162,6 +162,36 @@ static inline void CopyMediaRequest(MediaRequest *dst, const MediaRequest *src) 
     dst->len = src->len;
 }
 
+/* Takes the next media request from the queue and runs it. */
+static inline void AcLib_RunMediaRequest(void) {
+    if (g_mediaRequestSlot.req.state == 0) {
+        MediaRequest *req = AmCoin_PopEvent();
+        if (req == 0) {
+            return;
+        }
+        CopyMediaRequest(&g_mediaRequestSlot.req, req);
+    }
+    {
+        MediaRequest *cur = &g_mediaRequestSlot.req;
+        switch ((int)cur->state) {
+        case 1: {
+            int port;
+            if (cur->params.port == 2) {
+                port = g_mediaConfig.port1;
+            } else {
+                port = g_mediaConfig.port0;
+            }
+            if (AmJvs_DecCoin(port, cur->params.arg, cur->len) == 0) {
+                cur->state = 0;
+            }
+            break;
+        }
+        case 2:
+            break;
+        }
+    }
+}
+
 extern "C" int AcLib_Update(void) {
     if (AmSys_IsReady()) {
         AmJvs_Update();
@@ -174,33 +204,7 @@ extern "C" int AcLib_Update(void) {
                     AcLib_PollBoardCoins((unsigned char)second, 2);
                 }
             }
-            if (g_mediaRequestSlot.req.state == 0) {
-                MediaRequest *req = AmCoin_PopEvent();
-                if (req == 0) {
-                    goto done;
-                }
-                CopyMediaRequest(&g_mediaRequestSlot.req, req);
-            }
-            {
-                MediaRequest *cur = &g_mediaRequestSlot.req;
-                switch ((int)cur->state) {
-                case 1: {
-                    int port;
-                    if (cur->params.port == 2) {
-                        port = g_mediaConfig.port1;
-                    } else {
-                        port = g_mediaConfig.port0;
-                    }
-                    if (AmJvs_DecCoin(port, cur->params.arg, cur->len) == 0) {
-                        cur->state = 0;
-                    }
-                    break;
-                }
-                case 2:
-                    break;
-                }
-            }
-        done:
+            AcLib_RunMediaRequest();
             AmSys_SaveCoinBackup();
         }
         if (AmSys_IsStarted()) {

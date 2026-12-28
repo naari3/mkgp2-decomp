@@ -219,11 +219,11 @@ void Caster::Clear() {
 
 void Caster::CollectProxies() {
     if (this->root) {
-        HSD_JObj *jobj = this->root;
+        HSD_JObj *jobj;
         int depth = 0;
         HSD_JObj *next;
 
-        while (jobj) {
+        for (jobj = this->root; jobj; jobj = next) {
             if (depth < 0) {
                 break;
             }
@@ -243,7 +243,7 @@ void Caster::CollectProxies() {
                 }
                 if (!(HSD_JObjGetFlags(jobj) & 0x1000) && (next = HSD_JObjGetChild(jobj))) {
                     depth++;
-                    goto advance;
+                    continue;
                 }
             }
             if (!(next = HSD_JObjGetNext(jobj))) {
@@ -256,8 +256,6 @@ void Caster::CollectProxies() {
                     depth--;
                 } while (!(next = HSD_JObjGetNext(jobj)));
             }
-        advance:
-            jobj = next;
         }
     }
 }
@@ -285,11 +283,11 @@ void Caster::FreeProxies() {
 void Caster::InsertDObjs() {
     if (this->root) {
         HSD_DObj *dobj;
-        HSD_JObj *jobj = this->root;
+        HSD_JObj *jobj;
         int depth = 0;
         HSD_JObj *next;
 
-        while (jobj) {
+        for (jobj = this->root; jobj; jobj = next) {
             if (!(HSD_JObjGetFlags(jobj) & 0x10)) {
                 if (HSD_JObjGetDObj(jobj)) {
                     dobj = HSD_JObjGetDObj(jobj);
@@ -309,7 +307,7 @@ void Caster::InsertDObjs() {
                 }
                 if (!(HSD_JObjGetFlags(jobj) & 0x1000) && (next = HSD_JObjGetChild(jobj))) {
                     depth++;
-                    goto advance;
+                    continue;
                 }
             }
             if (depth <= 0 || !(next = HSD_JObjGetNext(jobj))) {
@@ -325,8 +323,6 @@ void Caster::InsertDObjs() {
                     break;
                 }
             }
-        advance:
-            jobj = next;
         }
     }
 }
