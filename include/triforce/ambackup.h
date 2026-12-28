@@ -10,6 +10,12 @@ typedef struct BackupConfig {
     /* 0x0C */ unsigned long flags;
 } BackupConfig;
 
+/* BackupConfig.flags */
+#define BACKUP_CHECKSUM      0x01 /* keep a byte sum of the data in the header */
+#define BACKUP_TWO_COPIES    0x02 /* write the record twice, one after the other */
+#define BACKUP_PREFER_SECOND 0x04 /* read the second copy when both check out */
+#define BACKUP_BLOCK_MODE    0x10 /* DMA instead of one register access a byte */
+
 #ifdef __cplusplus
 extern "C" {
 #endif
