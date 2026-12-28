@@ -859,14 +859,9 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             if ((this->turnBlend -= 0.045f) < 0.0f) this->turnBlend = 0.0f;
         }
     } else if (this->smoothSteering < 0.0f) {
-        float value = this->turnBlend - 0.045f;
-        this->turnBlend = value;
-        if (value < -1.0f) this->turnBlend = -1.0f;
+        if ((this->turnBlend -= 0.045f) < -1.0f) this->turnBlend = -1.0f;
     } else {
-        float step = 0.045f;
-        float value = this->turnBlend + step;
-        this->turnBlend = value;
-        if (value > 1.0f) this->turnBlend = 1.0f;
+        if ((this->turnBlend += 0.045f) > 1.0f) this->turnBlend = 1.0f;
     }
     neutralFrame = 30.0f * (2.0f - (1.0f + this->turnBlend));
     if (!this->freezeAnim) {

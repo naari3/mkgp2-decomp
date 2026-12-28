@@ -339,11 +339,8 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.y = 2.0f;
-            {
-                float damp = 0.2f;
-                self->velocity.x = self->velocity.x * damp;
-                self->velocity.z = self->velocity.z * damp;
-            }
+            self->velocity.x *= 0.2f;
+            self->velocity.z *= 0.2f;
             self->rotation.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&self->velocity));
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
@@ -403,9 +400,7 @@ static float TipForward(float x) {
 }
 
 static void Fall(ItemObject *self) {
-    float gravity = -0.2f;
-
-    self->velocity.y = self->velocity.y + gravity;
+    self->velocity.y += -0.2f;
 }
 
 static void FadeAlpha(ItemObject *self) {

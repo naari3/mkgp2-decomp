@@ -1418,11 +1418,10 @@ void PompInkDrip_Render(void *arg) {
         sx = self->work.animations[1]->GetTotalScaleX();
         sy = self->work.animations[1]->GetTotalScaleY();
         w = self->work.animations[1]->GetTotalValue();
-        {
-            float k = 0.04f;
-            scaleX = sx * k;
-            scaleY = sy * k;
-        }
+        sx *= 0.04f;
+        sy *= 0.04f;
+        scaleX = sx;
+        scaleY = sy;
         w *= self->work.fade.level;
         wrap->SetColor(1.0f, 1.0f, 1.0f, w);
         for (i = 0; i < 2; i++) {

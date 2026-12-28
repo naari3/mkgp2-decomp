@@ -781,13 +781,9 @@ static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat) 
 
 /* Half of this frame's motion, which the collision box is moved ahead by. */
 static void HalfStep(clEnemyThink *self, Vec &velocity) {
-    float half = 0.5f;
-    float dx = self->position.x - self->previous.x;
-    velocity.x = dx * half;
-    float dy = self->position.y - self->previous.y;
-    velocity.y = dy * half;
-    float dz = self->position.z - self->previous.z;
-    velocity.z = dz * half;
+    velocity.x = (self->position.x - self->previous.x) / 2.0f;
+    velocity.y = (self->position.y - self->previous.y) / 2.0f;
+    velocity.z = (self->position.z - self->previous.z) / 2.0f;
 }
 
 /* An item box asks whether the kart takes it: no after the goal, while its

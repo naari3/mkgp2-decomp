@@ -3039,10 +3039,7 @@ void KartFx_ElecSparkTick(DrawEffect *effect) {
         break;
     }
     case 1: {
-        float step, current;
-        current = effect->work.scaled.grow;
-        step = 0.4f;
-        effect->work.scaled.grow = current + step;
+        effect->work.scaled.grow += 0.4f;
         if (1.0f < effect->work.scaled.grow) { effect->work.scaled.grow = 1.0f; ++effect->state; }
         break;
     }
@@ -3460,10 +3457,7 @@ void KartFx_KlaxonNoteTick(DrawEffect *effect) {
         effect->scale = 0.0f;
         ++effect->state;
     case DRAWEFFECT_STATE_RUN: {
-        float step, current;
-        current = effect->scale;
-        step = 0.1f;
-        effect->scale = current + step;
+        effect->scale += 0.1f;
         if (1.0f < effect->scale) {
             effect->scale = 1.0f;
             ++effect->state;
@@ -3509,12 +3503,9 @@ void KartFx_KlaxonSparkTick(DrawEffect *effect) {
     }
     {
         Vec transformed;
-        float step, current;
         Mtx44_TransformVec3(&transformed, g_drawEffectCamera.world, effect->pos);
         effect->slot.SetPositionFromVec(transformed);
-        current = effect->scale;
-        step = 0.1f;
-        effect->scale = current + step;
+        effect->scale += 0.1f;
         if (1.0f < effect->scale) effect->scale = 1.0f;
     }
     effect->slot.SetScaleUniform(3.0f * effect->scale);

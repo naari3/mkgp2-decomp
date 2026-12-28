@@ -217,8 +217,7 @@ static inline int CharacterOrder(int id) {
     return 0;
 }
 static inline float SlideX(int offset, float x) {
-    float k = 0.125f;
-    float slide = 640.0f * (offset * k);
+    float slide = 640.0f * (offset / 8.0f);
     return slide + x;
 }
 static inline void SetSpriteAlpha(int sprite, unsigned char alpha) {
