@@ -860,8 +860,8 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw, unsigned c
  * behind the pages; see the mark there). */
 void CardRwStatus_Draw(TestPage *self, int status1, int status2, int status3);
 
-/* ==== UI_PageDispatcher (0x800668FC) ====
- * Every page below is int Page(TestPage *self, int phase, int startCursor). */
+/* The pages UI_PageDispatcher (defined near the end of the file) picks
+ * from. Every page is int Page(TestPage *self, int phase, int startCursor). */
 int BackupMemoryInitialize_Page(TestPage *, int, int);
 int CardCostSetting_Page(TestPage *, int, int);
 int CameraTest_Page(TestPage *, int, int);
