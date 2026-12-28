@@ -69,8 +69,9 @@ static const int kEmblemRes[4] = {0xC24, 0xC25, 0xC26, 0xC27};
 static const int kModeRes[10] = {
     RES_FACEFX_PEN, RES_FACEFX_PEN, RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_WARIO, RES_FACEFX_WALUIGI, RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2
 };
-/* element type read off the values (all floats), not from code */
-const float lbl_803DB4B8[56] = {
+/* Nothing reads this table. Element type read off the values (all floats):
+ * pairs; pairs 19-27 are pairs 10-18 with x negated. */
+const float FaceEffect_rodata_803DB4B8[56] = {
     1.0f, 4.0f, 0.5f, 6.5f, 0.0f, 0.0f, 0.0f, 0.0f,
     12.5f, 8.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
     0.0f, 0.0f, 0.0f, 0.0f, 10.0f, 4.0f, 24.0f, 2.0f,
