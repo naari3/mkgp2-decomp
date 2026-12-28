@@ -1,8 +1,3 @@
-#include "game/Clamp.h"
-#include "game/types/clItemBox.h"
-#include "game/clItemBox.h"
-#include "game/clNormal3D.h"
-#include "game/types/HSD_JObj.h"
 /*
  * clItemBox: item box objects, the manager's assets and the debris burst with
  * its responder, 0x8005D954..0x8005F5CC (GC/2.6). The .data at 0x803F9C60 holds the
@@ -16,6 +11,11 @@
  * The PMF temporaries are created at parse time, which puts the GroundSnap
  * constant (0x803F9C60) before the XYZ one (0x803F9C6C), as in the target.
  */
+#include "game/Clamp.h"
+#include "game/types/clItemBox.h"
+#include "game/clItemBox.h"
+#include "game/clNormal3D.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/GXChannel.h"
