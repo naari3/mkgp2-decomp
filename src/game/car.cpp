@@ -102,7 +102,6 @@ struct ItemSecondaryLane {
     inline void Clear();
     inline ItemSecondaryLane(clCarObject *o, unsigned char act);
 };
-/* The kart's item state: the running item category effect (ItemEffect_*). */
 /* An entry of the item effect table (ItemEffectTable::Apply) to start: the
  * item id it is filed under, -1 for none, and how long it lasts. */
 struct ItemEffectCall {
@@ -110,6 +109,7 @@ struct ItemEffectCall {
     int duration;
 };
 
+/* The kart's item state: the running item category effect (ItemEffect_*). */
 struct ItemStateBlock {
     clCarObject *owner;
     AIOwn<CarDamageActions> damage;  /* 0x4 */
