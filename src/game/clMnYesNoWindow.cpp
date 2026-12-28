@@ -38,8 +38,6 @@ static inline clMnYesNoInterface *CastYesNoButton(clMnTaskInterface *task) {
 }
 static inline clMnCdAllow *CastYesNoCursor(clMnTaskInterface *task) { return dynamic_cast<clMnCdAllow *>(task); }
 static inline clMnSelYes *CastYesNoButtonL(clMnTaskInterface *task) { return dynamic_cast<clMnSelYes *>(task); }
-static inline clMnSelNo *CastYesNoButtonR(clMnTaskInterface *task) { return dynamic_cast<clMnSelNo *>(task); }
-
 /* Not called, but it names clMnCdAllowDraw's constructor: without it the
  * unit's string pool loses three entries. */
 inline void clMnTaskManager::SpawnSpark(int id, int layer, float x, float y, unsigned char toRight) {
@@ -259,7 +257,7 @@ int YesNo_Close(void) {
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
         clMnSelYes *l = CastYesNoButtonL(task->list->Find(0));
-        clMnSelNo *r = CastYesNoButtonR(task->list->Find(1));
+        clMnSelNo *r = dynamic_cast<clMnSelNo *>(task->list->Find(1));
         CloseButton(l);
         CloseButton(r);
         task->list->Kill(0xA);
@@ -298,7 +296,7 @@ void YesNo_ShowButtonText(bool show) {
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
         clMnSelYes *l = CastYesNoButtonL(task->list->Find(0));
-        clMnSelNo *r = CastYesNoButtonR(task->list->Find(1));
+        clMnSelNo *r = dynamic_cast<clMnSelNo *>(task->list->Find(1));
         l->showText = show;
         r->showText = show;
     }
@@ -827,7 +825,7 @@ void clMnYesNoWindow::Update() {
     clMnTaskInterface *t0 = list->Find(0);
     clMnSelYes *l = CastYesNoButtonL(t0);
     clMnTaskInterface *t1 = list->Find(1);
-    clMnSelNo *r = CastYesNoButtonR(t1);
+    clMnSelNo *r = dynamic_cast<clMnSelNo *>(t1);
     int sel = choice;
     if (l && r) {
         YESNO_SET_SELECTED(l, sel == 0);
