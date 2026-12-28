@@ -2487,10 +2487,10 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
     ok = IsRaceStarted();
     if (ok != 0) {
         if (this->resultSePlayed == 0) {
-            if (ItemEffectBus_HasFlag(bus, 0x80ULL) == 1) {
+            if (ItemEffectBus_HasFlag(bus, ITEMFX_REIKONKA) == 1) {
                 return 0;
             }
-            if (ItemEffectBus_HasFlag(victim->itemBus, 0x80ULL) == 1) {
+            if (ItemEffectBus_HasFlag(victim->itemBus, ITEMFX_REIKONKA) == 1) {
                 return 0;
             }
         }
@@ -2533,7 +2533,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                     }
                 }
             }
-            if (ItemEffectBus_HasFlag(this->driver.p->itemBus, 0x10000000ULL) == 1) {
+            if (ItemEffectBus_HasFlag(this->driver.p->itemBus, ITEMFX_HEAVY_KINOKO) == 1) {
                 this->audio.p->PlaySE(0xc6);
             }
             this->kartHitCooldown = 0x3c;

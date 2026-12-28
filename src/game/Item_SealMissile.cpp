@@ -260,7 +260,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         Mtx_TransposeFromMtx44(self->sprite.matrix, m2);
         self->sprite.TickAnim();
         if (w->timers[2] == 0) {
-            if (w->target->itemBus->mask & 0x10000) {
+            if (w->target->itemBus->mask & ITEMFX_TORNADO) {
                 w->timers[0] = 0;
                 w->shaken = 1;
             }
@@ -447,11 +447,11 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
         }
         if (w->timers[2] == 0) {
             bus = w->target->itemBus;
-            if (bus->mask & 0x10000) {
-                bus->ClearMask(0x800000);
+            if (bus->mask & ITEMFX_TORNADO) {
+                bus->ClearMask(ITEMFX_JUMP_FUUIN);
                 w->timers[0] = 0;
             }
-            if (!(bus->mask & 0x800000)) {
+            if (!(bus->mask & ITEMFX_JUMP_FUUIN)) {
                 w->timers[0] = 0;
             }
         }
