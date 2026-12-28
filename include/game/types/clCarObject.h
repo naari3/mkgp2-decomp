@@ -83,7 +83,7 @@ public:
     unsigned char IsAirborne();
     unsigned char IsJumping();
     void ResetWheel();
-    void SetWheelPosition(float speed);
+    void SetWheelPosition(float offset);
     void SetWheelVibration(float value);
     void SetWheelDamper(float value);
     void SetWheelForce(float value);

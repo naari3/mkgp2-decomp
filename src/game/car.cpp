@@ -1131,9 +1131,10 @@ void clCarObject::SetWheelVibration(float value) { /* 0x8004F238 size:0x58 */
     }
 }
 
-void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C */
+/* Moves the wheel's centre position: offset -1 .. 1, 0 = straight (StrPcb). */
+void clCarObject::SetWheelPosition(float offset) { /* 0x8004F1CC size:0x6C */
     if (isPlayer) {
-        float s = Saturate<float>(speed, -1.0f, 1.0f);
+        float s = Saturate<float>(offset, -1.0f, 1.0f);
         StrPcb_GetInstance()->SetPositionOffset((int)(1023.0f * s / 2.0f));
     }
 }
