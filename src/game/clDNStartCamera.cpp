@@ -53,6 +53,8 @@ clDNStartCamera::~clDNStartCamera() {
     }
 }
 
+/* One camera flash: fires at its joint after a random wait (under 60
+ * frames); while the press area is hidden it waits a full second instead. */
 static inline void UpdateFlash(clDNStartCamera *self, int i) {
     FlashPart *fp = &self->flashes[i].fp;
     if (!fp->active) {
@@ -75,6 +77,9 @@ static inline void UpdateFlash(clDNStartCamera *self, int i) {
     }
 }
 
+/* The press photographers at the Dino stadium start: while the player's kart
+ * is inside g_dnStartCameraArea they are shown and all ten turn to face it,
+ * and their cameras flash. */
 void clDNStartCamera::Update() {
     KartDriver *k;
     if ((k = g_playerRenderObj) == 0) {
