@@ -46,7 +46,7 @@ struct DrawEffectParams_kyuusyuu {
     float childPhase[4];  /* per child ring: frame of its 90 / 60 frame cycle */
     float spin;           /* the fifth child's rot.z, degrees */
 };  /* kyuusyuu (absorb) rings (KyuusyuuFx_*) */
-struct DrawEffectParams_twoChild {
+struct DrawEffectParams_guruSwirl {
     float fade;  /* 0 to 1: the children's alpha factor */
     float turn;  /* 0 to 1: rotation phase of the children */
 };  /* the guru swirl, resources 0x3C / 0x3D (Effect_GuruSwirl_*) */

@@ -10,7 +10,7 @@
         struct DrawEffectParams_ramp ramp;
         struct DrawEffectParams_sparkle sparkle;
         struct DrawEffectParams_kyuusyuu kyuusyuu;
-        struct DrawEffectParams_twoChild twoChild;
+        struct DrawEffectParams_guruSwirl guruSwirl;
         struct DrawEffectParams_pulse pulse;
         struct DrawEffectParams_twinkle twinkle;
         struct DrawEffectParams_piece piece;
