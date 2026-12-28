@@ -19,6 +19,9 @@
 #define BSWAP16(v) ((((v) << 8) & 0xFF00) | (((v) >> 8) & 0xFF))
 #define BSWAP32(v) (((v) << 24) | (((v) << 8) & 0xFF0000) | (((v) >> 8) & 0xFF00) | ((v) >> 24))
 
+/* The reply's result word, then the channel is freed. -5 no reply yet, -3
+ * the board failed the request. NetReplyRaw leaves the word as the board
+ * wrote it (byte-swapped). */
 static inline s32 NetReply(u8 id) {
     NetPacket* p;
     s32 ret;
@@ -53,6 +56,8 @@ static inline s32 NetReplyRaw(u8 id) {
     return ret;
 }
 
+/* Sends a request with no arguments to the first board matching mask; its
+ * channel id, or 0. */
 static inline u8 NetRequest0(s32 mask, u16 cmd) {
     u8 dev;
     u8 id;
@@ -74,6 +79,7 @@ static inline u8 NetRequest0(s32 mask, u16 cmd) {
     return id;
 }
 
+/* Request 0x106 to the network board, waiting for the reply (-6 timeout). */
 s32 NetSys_Request106(void) {
     volatile s32 timeout = Net_GetTimeout();
     u8 id = NetRequest0(8, 0x106);
@@ -92,6 +98,9 @@ s32 NetSys_Request106(void) {
 
 u8 NetSock_SocketRequest(s32 mask, u32 domain, u32 type, u32 protocol);
 
+/* socket() on the network board. Each NetSock_ call below sends its request
+ * to the board with device flag 8 and polls until the reply comes or the
+ * timeout runs out: the result, -2 no free channel or board, -6 timeout. */
 s32 NetSock_Socket(u32 domain, u32 type, u32 protocol) {
     volatile s32 timeout = Net_GetTimeout();
     u8 id = NetSock_SocketRequest(8, domain, type, protocol);
@@ -108,6 +117,7 @@ s32 NetSock_Socket(u32 domain, u32 type, u32 protocol) {
     return NetReply(id);
 }
 
+/* The reply to a request sent with a NetSock_*Request (as NetReply). */
 s32 NetSock_PollReply(u8 id) {
     NetPacket* p;
     s32 ret;
@@ -125,6 +135,8 @@ s32 NetSock_PollReply(u8 id) {
     return ret;
 }
 
+/* Each NetSock_*Request only sends the request to the first board matching
+ * mask and returns its channel id (0 if it could not), for acLib to poll. */
 u8 NetSock_SocketRequest(s32 mask, u32 domain, u32 type, u32 protocol) {
     u8 dev;
     u8 id;
@@ -152,6 +164,7 @@ u8 NetSock_SocketRequest(s32 mask, u32 domain, u32 type, u32 protocol) {
 
 u8 NetSock_SetTimeOutsRequest(s32 mask, u32 s, u32 sendTimeout, u32 recvTimeout, u32 connectTimeout);
 
+/* Sets socket s's send, receive and connect timeouts. */
 s32 NetSock_SetTimeOuts(u32 s, u32 sendTimeout, u32 recvTimeout, u32 connectTimeout) {
     volatile s32 timeout = Net_GetTimeout();
     u8 id = NetSock_SetTimeOutsRequest(8, s, sendTimeout, recvTimeout, connectTimeout);
@@ -194,6 +207,7 @@ u8 NetSock_SetTimeOutsRequest(s32 mask, u32 s, u32 sendTimeout, u32 recvTimeout,
     return id;
 }
 
+/* send() of len bytes at buf (an address in the board's memory). */
 u8 NetSock_SendRequest(s32 mask, u32 s, u32 buf, u32 len, u32 flags) {
     u8 dev;
     u8 id;
@@ -222,6 +236,7 @@ u8 NetSock_SendRequest(s32 mask, u32 s, u32 buf, u32 len, u32 flags) {
 
 u8 NetSock_SelectRequest(s32 mask, u32 nfds, u32 readfds, u32 writefds, u32 exceptfds, u32 tv);
 
+/* select(); the sets and timeout are addresses in the board's memory. */
 s32 NetSock_Select(u32 nfds, u32 readfds, u32 writefds, u32 exceptfds, u32 tv) {
     volatile s32 timeout = Net_GetTimeout();
     u8 id = NetSock_SelectRequest(8, nfds, readfds, writefds, exceptfds, tv);
@@ -265,6 +280,7 @@ u8 NetSock_SelectRequest(s32 mask, u32 nfds, u32 readfds, u32 writefds, u32 exce
     return id;
 }
 
+/* recv() into buf (an address in the board's memory). */
 u8 NetSock_RecvRequest(s32 mask, u32 s, u32 buf, u32 len, u32 flags) {
     u8 dev;
     u8 id;
@@ -293,6 +309,7 @@ u8 NetSock_RecvRequest(s32 mask, u32 s, u32 buf, u32 len, u32 flags) {
 
 u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 addr, u32 len, u32 netmask);
 
+/* Sets the board's own IP address and netmask. */
 s32 NetSock_ModifyMyIPaddr(u32 addr, u32 len, u32 netmask) {
     volatile s32 timeout = Net_GetTimeout();
     u8 id = NetSock_ModifyMyIPaddrRequest(8, addr, len, netmask);
@@ -336,6 +353,7 @@ u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 addr, u32 len, u32 netmask) {
 
 u8 NetSock_ListenRequest(s32 mask, u32 s, u32 backlog);
 
+/* listen(). */
 s32 NetSock_Listen(u32 s, u32 backlog) {
     volatile s32 timeout = Net_GetTimeout();
     u8 id = NetSock_ListenRequest(8, s, backlog);
@@ -378,6 +396,7 @@ u8 NetSock_ListenRequest(s32 mask, u32 s, u32 backlog) {
 
 u8 NetSock_InetAddrRequest(s32 mask, u32 str, u32 len);
 
+/* inet_addr() of the text at an address in the board's memory. */
 s32 NetSock_InetAddr(u32 str, u32 len) {
     volatile s32 timeout = Net_GetTimeout();
     u8 id = NetSock_InetAddrRequest(8, str, len);
@@ -418,6 +437,7 @@ u8 NetSock_InetAddrRequest(s32 mask, u32 str, u32 len) {
     return id;
 }
 
+/* As NetSock_PollReply, the result as the board wrote it. */
 s32 NetSock_PollReplyRaw(u8 id) {
     NetPacket* p;
     s32 ret;
@@ -437,6 +457,7 @@ s32 NetSock_PollReplyRaw(u8 id) {
 
 u8 NetSock_GetLastErrorRequest(s32 mask, u32 s);
 
+/* Socket s's last error. */
 s32 NetSock_GetLastError(u32 s) {
     volatile s32 timeout = Net_GetTimeout();
     u8 id = NetSock_GetLastErrorRequest(8, s);
@@ -476,6 +497,7 @@ u8 NetSock_GetLastErrorRequest(s32 mask, u32 s) {
     return id;
 }
 
+/* connect(). */
 u8 NetSock_ConnectRequest(s32 mask, u32 s, u32 addr, u32 addrlen) {
     u8 dev;
     u8 id;
@@ -503,6 +525,7 @@ u8 NetSock_ConnectRequest(s32 mask, u32 s, u32 addr, u32 addrlen) {
 
 u8 NetSock_ClosesocketRequest(s32 mask, u32 s);
 
+/* closesocket(). */
 s32 NetSock_Closesocket(u32 s) {
     volatile s32 timeout = Net_GetTimeout();
     u8 id = NetSock_ClosesocketRequest(8, s);
@@ -544,6 +567,7 @@ u8 NetSock_ClosesocketRequest(s32 mask, u32 s) {
 
 u8 NetSock_BindRequest(s32 mask, u32 s, u32 addr, u32 addrlen);
 
+/* bind(). */
 s32 NetSock_Bind(u32 s, u32 addr, u32 addrlen) {
     volatile s32 timeout = Net_GetTimeout();
     u8 id = NetSock_BindRequest(8, s, addr, addrlen);
@@ -585,6 +609,7 @@ u8 NetSock_BindRequest(s32 mask, u32 s, u32 addr, u32 addrlen) {
     return id;
 }
 
+/* accept(). */
 u8 NetSock_AcceptRequest(s32 mask, u32 s, u32 addr, u32 addrlen) {
     u8 dev;
     u8 id;
@@ -610,6 +635,9 @@ u8 NetSock_AcceptRequest(s32 mask, u32 s, u32 addr, u32 addrlen) {
     return id;
 }
 
+/* The network board's serial (16 characters). The four NetSys_Get calls
+ * wait for the reply with no timeout, and leave the channel open when out
+ * is NULL (-4). */
 s32 NetSys_GetNetSerial(char* out) {
     u8 id = NetRequest0(NET_FIND_REVERSE, 0x301);
     NetPacket* p;
@@ -636,6 +664,7 @@ s32 NetSys_GetNetSerial(char* out) {
     return 0;
 }
 
+/* The media board's serial. */
 s32 NetSys_GetMediaSerial(char* out) {
     u8 id = NetRequest0(0, 0x301);
     NetPacket* p;
@@ -662,6 +691,7 @@ s32 NetSys_GetMediaSerial(char* out) {
     return 0;
 }
 
+/* The network board's two version words. */
 s32 NetSys_GetNetVersion(u16* a, u16* b) {
     u8 id = NetRequest0(NET_FIND_REVERSE, 0x101);
     NetPacket* p;
@@ -692,6 +722,7 @@ s32 NetSys_GetNetVersion(u16* a, u16* b) {
     return 0;
 }
 
+/* The media board's two version words. */
 s32 NetSys_GetMediaVersion(u16* a, u16* b) {
     u8 id = NetRequest0(0, 0x101);
     NetPacket* p;
@@ -722,6 +753,7 @@ s32 NetSys_GetMediaVersion(u16* a, u16* b) {
     return 0;
 }
 
+/* The board's IP address from the reply to NetSys_RequestIp. */
 s32 NetSys_PollIpReply(u8 id, u32* out) {
     NetPacket* p;
 
@@ -740,6 +772,7 @@ s32 NetSys_PollIpReply(u8 id, u32* out) {
     return 0;
 }
 
+/* Asks the first board matching mask for its IP address (request 0x100). */
 u8 NetSys_RequestIp(s32 mask, u32 a0) {
     u8 dev;
     u8 id;
