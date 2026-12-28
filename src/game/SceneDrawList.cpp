@@ -14,7 +14,7 @@ extern "C" {
 unsigned char g_sceneLightsActive;
 int g_sceneLightsNextId;
 SceneLightObj *g_sceneLightsHead;
-SceneLightSlot g_sceneLightSlots[32];
+SceneLightSlot g_sceneLightSlots[SCENE_LIGHT_SLOTS];
 unsigned int g_sceneLightsUnreadLimit = 8; /* set to 8 here and in Init, never read */
 /* sysdolphin/baselib/archive.h returns void *, which C++ does not convert to this unit's BuiltinSceneDesc * */
 BuiltinSceneDesc* HSD_ArchiveGetPublicAddress(void*, const char*);
@@ -43,7 +43,7 @@ extern "C" void SceneLights_Init() {
 
 extern "C" void SceneLights_Reset() {
     if (g_sceneLightsActive) {
-        for (int i = 0; i < 32; i++) {
+        for (int i = 0; i < SCENE_LIGHT_SLOTS; i++) {
             SceneLightSlot *slot = &g_sceneLightSlots[i];
             if (slot->owner != -1) {
                 slot->owner = -1;
@@ -61,7 +61,7 @@ extern "C" void SceneLights_Reset() {
 }
 
 static inline SceneLightSlot *FindSlot() {
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < SCENE_LIGHT_SLOTS; i++) {
         if (g_sceneLightSlots[i].owner == -1 && g_sceneLightSlots[i].entry) {
             return &g_sceneLightSlots[i];
         }

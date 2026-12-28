@@ -3,11 +3,13 @@
 
 struct SceneLightEntry;
 
-/* One of the 32 scene light slots (g_sceneLightSlots,
+/* One of the SCENE_LIGHT_SLOTS scene light slots (g_sceneLightSlots,
  * SceneDrawList.cpp; TransparentDraw.cpp sorts them): the owner (-1 =
  * free), its rank by camera distance, the distance, its state (0 ambient,
  * 1, 2-4 ranked, 5 unused; SceneLights_RegisterArchive) and the light it
  * holds. */
+enum { SCENE_LIGHT_SLOTS = 32 };
+
 typedef struct SceneLightSlot SceneLightSlot;
 struct SceneLightSlot {
     /* 0x000 */ int owner;
