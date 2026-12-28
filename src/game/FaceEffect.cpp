@@ -67,7 +67,7 @@ static const int kNameRes[13] = {
 static const int kPhotoRes[4] = {0x2B00, 0x2B01, 0x2B02, 0x2B03};
 static const int kEmblemRes[4] = {0xC24, 0xC25, 0xC26, 0xC27};
 static const int kModeRes[10] = {
-    0xC66, 0xC66, 0xC68, 0xC69, 0xC6B, 0xC6A, 0xC67, 0xC63, 0xC65, 0xC64
+    RES_FACEFX_PEN, RES_FACEFX_PEN, RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_WARIO, RES_FACEFX_WALUIGI, RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2
 };
 /* element type read off the values (all floats), not from code */
 const float lbl_803DB4B8[56] = {
