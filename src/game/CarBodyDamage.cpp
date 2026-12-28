@@ -346,6 +346,15 @@ void nsCarBodyDamage::clDamage::Init() {
     count = 0;
 }
 
+/* Turns the unit vector n into v's component along it. */
+static void Project(Vec3c &n, const Vec3c &v) {
+    float x = n.x * v.x;
+    float y = n.y * v.y;
+    float z = n.z * v.z;
+    float dot = z + (x + y);
+    n.Scale(dot);
+}
+
 /* out = a x b; out may be a or b. */
 static void CrossVector(Vec *out, const Vec *a, const Vec *b) {
     float x, y, z;
@@ -415,10 +424,7 @@ void nsCarBodyDamage::clDamage::Start(const Vec3c*velocity, const FxMatrix*pose,
     Vec3c up;
     up.Set(start.m[1][0], start.m[1][1], start.m[1][2]);
     up.Normalize();
-    const Vec3c* p=&vel;
-    float dx=up.x*p->x, dy=up.y*p->y, dz=up.z*p->z;
-    float dot=dz+(dx+dy);
-    up.Scale(dot);
+    Project(up, vel);
     vel.Sub(up);
     Vec3c v;
     v = vel;
@@ -539,7 +545,7 @@ void nsCarBodyDamage::clFlyDamage::Start(const Vec3c*position, const Vec3c*veloc
     Vec3c up;
     up.Set(start.m[1][0], start.m[1][1], start.m[1][2]);
     up.Normalize();
-    {const Vec3c* p=&v; float x=up.x*p->x, y=up.y*p->y, z=up.z*p->z; float dot=z+(x+y); up.Scale(dot);}
+    Project(up, v);
     v.Sub(up);
     v.Normalize();
     Vec3c axis;
