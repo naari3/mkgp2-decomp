@@ -37,7 +37,7 @@ void PrintState::StartCleaning()
     DebugPrintf("exec cleaning\n");
     this->state = PMF_OF(&PrintState::StateCardResetWait);
     this->stage = 2;
-    card_send_cleaning_cmd_init();
+    card_send_insert_cmd_init();
 }
 
 PrintState::~PrintState()
@@ -84,20 +84,20 @@ bool PrintState::StateCardResetWait()
 {
     int code;
 
-    if (!card_cleaning_state_machine()) {
+    if (!card_insert_state_machine()) {
         return false;
     }
     code = Sci2Card_GetPrintErrorCode();
     if (code != CARDRW_OK) {
         if (code == CARDRW_NO_CARD) {
-            card_send_cleaning_cmd_init();
+            card_send_insert_cmd_init();
             return false;
         }
         return Fail();
     }
     this->state = PMF_OF(&PrintState::StateCleaningWait);
     this->stage = 3;
-    Sci2Card_BeginReset();
+    Sci2Card_BeginClean();
     return false;
 }
 
@@ -105,7 +105,7 @@ bool PrintState::StateCleaningWait()
 {
     struct Sci2Card *card;
 
-    if (!Sci2Card_WaitCleaningComplete()) {
+    if (!Sci2Card_WaitCleanComplete()) {
         return false;
     }
     card = Sci2Card_Singleton_Get();

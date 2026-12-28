@@ -87,7 +87,7 @@ inline CardEntry::CardEntry(unsigned char items)
 
 inline void CardEntry::TickPanelOpen() {
     if (this->panel->IsOpen() == 1) {
-        if (Sci2Card_GetReceiptTestFlag() == 1 && Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
+        if (Sci2Card_IsDispenserEmpty() == 1 && Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
             ChoicePanel_Choose(this->panel.p, 1, 0);
             this->msg->autoClose = 1;
             this->msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);

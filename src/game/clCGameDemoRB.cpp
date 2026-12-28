@@ -2,6 +2,7 @@
  * 0x80127ECC..0x801287F8: challenge demo on the normal or ura course
  * object model; the kart keeps its tornado cooldown ticking.
  */
+#include "game/ItemEffectBusPrivate.h"
 #include "game/DemoKartScene.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
@@ -9,13 +10,16 @@
 #include "game/MtxTranslationInline.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCGameDemo.h"
+#include "game/types/clCGameDemoRB.h"
+#include "game/MiniGame.h"
+#include "game/JObjInline.h"
 
 extern "C" {
 extern const char *g_roboMarioBFile;
 extern const char *g_roboMarioWFile;
 extern const char *g_challengeMapFile;
 extern const char *g_challengeDemoRLPlayerJoint;
-#include "game/TornadoEffect.h"
+#include "game/types/TornadoEffect.h"
 }
 
 extern "C" {
@@ -24,11 +28,6 @@ const char *g_challengeDemoRLPlayerJoint = "RL_demo_plyer_set_joint";
 const char *g_roboMarioBFile = "robo_mario_b.dat";
 const char *g_roboMarioWFile = "robo_mario_w.dat";
 }
-
-#include "game/types/clCGameDemoRB.h"
-#include "game/MiniGame.h"
-#include "game/ItemEffectBus.h"
-#include "game/JObjInline.h"
 
 clCGameDemoRB::clCGameDemoRB() {
     first = 1;
@@ -49,8 +48,8 @@ clCGameDemoRB::clCGameDemoRB() {
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
-    TornadoEffect_ResetTireStrength(tornado, 0.0f, 1.0f);
-    TornadoEffect_SetTerrainTypes(tornado, 1, 1);
+    tornado->ResetTireStrength(0.0f, 1.0f);
+    tornado->SetTerrainTypes(1, 1);
     joint = normal->ResolveJointByName(g_challengeDemoRLPlayerJoint);
     ProcessSystemTick(0);
     if (IsUraCourseFromSubMode() == 0) {
@@ -114,10 +113,10 @@ int clCGameDemoRB::Update() {
         PSVECCrossProduct(&d, &fwd, &c);
         angle = 4.0f * (float)asin(c.x + c.y + c.z);
     }
-    ItemEffectBus_SnapshotAndFullReset(driver->itemBus);
+    driver->itemBus->SnapshotAndFullReset();
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
-    TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
-    ItemEffectBus_TickTornadoCooldown(driver->itemBus);
+    tornado->Tick(GetDisplayBufferIndex());
+    driver->itemBus->TickTornadoCooldown();
     Vec eye;
     Vec target;
     scene->GetEyePosition(&eye);

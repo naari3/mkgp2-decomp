@@ -7,9 +7,9 @@ char g_bananaTrainJointNames[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97,
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
-#include "game/ItemEffectBus.h"
 #include "game/ItemTracker.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/types/MtxTypes.h"
 
 #include "game/MathLib.h"
@@ -89,7 +89,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
                     sub->items[j]->sprite.animated = 0;
                 }
             }
-            ItemEffectBus_OrMask(sub->driver->itemBus, 0x0400000000000000ULL);
+            sub->driver->itemBus->OrMask(0x0400000000000000ULL);
             self->state = ITEM_STATE_DONE;
             return;
         case ITEMCOLL_DEFLECTED:
@@ -133,7 +133,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
                     sub->items[j]->sprite.animated = 0;
                 }
             }
-            ItemEffectBus_OrMask(sub->driver->itemBus, 0x0400000000000000ULL);
+            sub->driver->itemBus->OrMask(0x0400000000000000ULL);
             self->state = ITEM_STATE_DONE;
             return;
         }
@@ -169,8 +169,8 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
         }
 
         {
-            SpriteSlot_SetTransform(&sub->items[i]->sprite, sub->items[i]->position, sub->items[i]->rotation,
-                                    sub->items[i]->scale);
+            sub->items[i]->sprite.SetTransform(sub->items[i]->position, sub->items[i]->rotation,
+                                               sub->items[i]->scale);
         }
     }
 
@@ -208,10 +208,9 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         self->sprite.alpha = 0.0f;
         for (i = 0; i < 3; i++) {
             if (sub->items[i] != 0) {
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->items[i]->sprite, 1);
+                sub->items[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
                 if (i != 0) {
-                    SpriteSlot_SetJointVisibilityByName(&sub->items[i]->sprite, "item_banana_head_joint",
-                                                        JOBJ_HIDDEN, 1);
+                    sub->items[i]->sprite.SetJointVisibilityByName("item_banana_head_joint", JOBJ_HIDDEN, 1);
                 }
             }
         }
@@ -219,7 +218,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
     case ITEM_STEP_RUN:
         Item_BuildLocalTransformFromHandJoint(0.0f, 2.9670591f, 1.0f, self, 1);
         self->sprite.animated = 1;
-        SpriteSlot_TickAnim(&self->sprite);
+        self->sprite.TickAnim();
         self->sprite.animated = 0;
         Item_HideDuringCoinJump(self, sub->driver);
         for (i = 0; i < 3; i++) {
@@ -237,9 +236,8 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
             self->rotation.y = Vec3_ToYaw(&sub->launchDir);
             for (i = 0; i < 3; i++) {
                 if (sub->items[i] != 0) {
-                    SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->items[i]->sprite, 0);
-                    SpriteSlot_SetJointVisibilityByName(&sub->items[i]->sprite, "item_banana_head_joint",
-                                                        JOBJ_HIDDEN, 0);
+                    sub->items[i]->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                    sub->items[i]->sprite.SetJointVisibilityByName("item_banana_head_joint", JOBJ_HIDDEN, 0);
                     sub->items[i]->sprite.alpha = 1.0f;
                     Mtx_TransposeToMtx44(m, sub->items[i]->sprite.matrix);
                     sub->items[i]->rotation.y = Mtx44_GetYawOfPosZ(m);
@@ -265,9 +263,9 @@ void Item_Tick_BananaTrain(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x95);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
+        self->sprite.InitNonLoop(0x95);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
         self->sprite.flags = 4;
         self->sprite.animated = 0;
         for (i = 0; i < 3; i++) {
@@ -276,7 +274,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
                 ((ItemWorkCommon *)sub->items[i]->work)->owner = sub->owner;
                 ((ItemWorkCommon *)sub->items[i]->work)->driver = sub->driver;
                 sub->items[i]->parent = self;
-                SpriteSlot_InitNonLoop(&sub->items[i]->sprite, 0x96);
+                sub->items[i]->sprite.InitNonLoop(0x96);
                 sub->items[i]->sprite.flags = 4;
                 sub->items[i]->hitPriority = 3;
                 sub->items[i]->hitState = ITEMHIT_OFF;
@@ -309,7 +307,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
 
     for (i = 0; i < 3; i++) {
         if (sub->items[i] != 0) {
-            SpriteSlot_TickAnim(&sub->items[i]->sprite);
+            sub->items[i]->sprite.TickAnim();
         }
     }
     if (sub->timers[0] != 0) {

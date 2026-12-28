@@ -21,7 +21,7 @@ lbl_806D11A0	g_ringWriteIdx	write index of the PCB broadcast ring (pairs with g_
 lbl_80594080	g_bootState	struct returned by BootStateStruct_Get
 lbl_806D121C	g_cardCmdResult	result of the last Sci2Card_SendCmd*
 lbl_806CF0D8	g_cardRwSubState	returned by CardRW_GetSubState / card_rw_get_substate
-lbl_806D1226	g_cardReceiptTestFlag	Sci2Card_FlagReceiptTestEnable / Sci2Card_GetReceiptTestFlag
+lbl_806D1226	g_cardDispenserEmpty	Sci2Card_SetDispenserEmpty / Sci2Card_IsDispenserEmpty
 lbl_806D122C	g_cardSaveStartTick	OSGetTick() at the start of a card save
 lbl_806D1218	g_cardReceiptLine	receipt line being printed
 lbl_806CF0EC	g_cardReceiptMode	receipt layout selected by Sci2Card_PrintReceipt_StartFlow

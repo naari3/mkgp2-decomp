@@ -35,8 +35,8 @@ int sMiyWins[16] = { 0, 4, 9, 14, 19, 24, 29, 34, 39, 44, 49, 59, 69, 79, 89, 99
 struct MiyoshiCardCmd { unsigned char (*init)(); unsigned char (*poll)(); const char *name; };
 struct MiyoshiCardCmd sMiyCardCmds[4] = {
     { card_eject_init, card_eject_state_machine, "eject" },
-    { card_send_cleaning_cmd_init, card_cleaning_state_machine, "insert" },
-    { card_send_read_cmd_init_dup_unused, card_read_state_machine, "read" },
+    { card_send_insert_cmd_init, card_insert_state_machine, "insert" },
+    { card_send_read_cmd_start, card_read_state_machine, "read" },
     { Sci2Card_WriteTrackData_StartFlow, Sci2Card_WriteTrackData_PollState, "write" },
 };
 /* Only observed lifetime/layout: 4B mode, 44B state, 216B display context. */

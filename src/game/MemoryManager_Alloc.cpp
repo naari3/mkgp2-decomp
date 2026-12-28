@@ -24,6 +24,7 @@
  */
 #include "libc/stddef.h"
 #include "game/types/ScopedTimer.h"
+#include "game/types/operator_new.h"
 
 extern "C" {
 #include "game/Debug.h"
@@ -33,7 +34,6 @@ int snprintf(char *, unsigned long, const char *, ...); /* MSL_C/printf.h needs 
 #include "game/OSAlloc_Game.h"
 }
 
-#include "game/types/operator_new.h"
 void *MemoryManager_AllocMessage(unsigned long size, char *tag);
 
 void *operator new(size_t size) {

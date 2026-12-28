@@ -9,7 +9,8 @@
 #include "game/types/Vec.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
@@ -178,7 +179,7 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x74);
+        self->sprite.InitNonLoop(0x74);
         Item_StartSpriteAnim(self, 3);
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
@@ -214,7 +215,7 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&sub->timers[i]);
     }

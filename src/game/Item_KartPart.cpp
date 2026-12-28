@@ -10,19 +10,28 @@
 #include "game/types/ThrownItemWork.h"
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
+#include "game/ItemObjectManager.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/ItemAlias.h"
+#include "game/DrawEffectSmokeFx.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 /* The part model's base scale; the anim keys below scale it per axis. */
 static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 
-#include "game/ItemObjectManager.h"
-#include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectSpawn.h"
 struct DrawEffect;
-#include "game/ItemAlias.h"
 
 typedef struct BurstPos {
     Vec v[6];
@@ -33,16 +42,7 @@ typedef struct KartPartScaleKeys {
     float v[12];
 } KartPartScaleKeys;
 
-#include "game/DrawEffectSmokeFx.h"
 extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
-#include "game/SoundMgr_SE.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/DrawEffectHitFx.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 /* The part breaks into six pieces: which piece model each one uses, by part
  * kind, and the pieces' scales. */
@@ -211,7 +211,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -249,13 +249,13 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->u18.groundY = self->position.y - w->u18.groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
             w->fx2 = DrawEffect_SpawnDirect(Effect_Cluster16_Update);
             Effect_Cluster16_SetVariantAndColor(w->fx2, 0, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+                self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
                 self->subStep++;
             }
             break;
@@ -347,16 +347,16 @@ void Item_Tick_KartPart(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_ONBORO_HANDLE:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x5A);
+            self->sprite.InitNonLoop(0x5A);
             break;
         case ITEM_DEKATIBI_TIYA:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x5B);
+            self->sprite.InitNonLoop(0x5B);
             break;
         case ITEM_KAKUKAKU_TIYA:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x5C);
+            self->sprite.InitNonLoop(0x5C);
             break;
         }
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         w->applyTransform = 1;
         self->sprite.flags = 4;
         self->hitPriority = 2;
@@ -445,7 +445,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         Matrix4_Multiply(mA, mB, mA);
         Mtx_TransposeFromMtx44(self->sprite.matrix, mA);
     }
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.TickAnim();
     Vec jp;
     switch (self->kind) {
     case ITEM_ONBORO_HANDLE:

@@ -281,7 +281,7 @@ void clMnCardT02::Update() {
         }
         fader->Step();
         if (fader->frame >= fader->duration || input->IsPressed(g_mnProceedButtons[0])) {
-            if (Sci2Card_GetReceiptTestFlag()) {
+            if (Sci2Card_IsDispenserEmpty()) {
                 MsgPopup_Open(POPUP_NO_NEW_CARDS);
                 fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
                 waitTimer = 180;

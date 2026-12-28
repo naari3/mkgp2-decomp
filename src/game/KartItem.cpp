@@ -8,6 +8,7 @@
  * enough while the HomingMarker calls were free functions). */
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
+#include "game/types/RaceContextArray.h"
 #include "game/HomingMarker.h"
 #include "game/types/clCamera.h"
 #include "game/types/ItemClassRow.h"
@@ -166,7 +167,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
     kart->currentItemId = -1;
     kart->throwBack = 0;
     if (kart->effectState != 0) {
-        RearTargetPicker_Init(kart->effectState, -1);
+        kart->effectState->Init(-1);
     }
     kart->showAccessory = 0;
     kart->homingMarker->SetTarget(0);
@@ -267,8 +268,8 @@ int KartDriver::UpdateEquipped() {
             ItemObject_SetDirection(obj, dir);
             ItemObject_SetOwner(obj, this->contextSlot, this);
             if (this->itemKind == ITEMTARGET_RANGED && this->homingMarker->IsLockedOn() && this->effectState != 0 &&
-                RearTargetPicker_GetTarget(this->effectState) != 0) {
-                ItemObject_SetHomingTarget(obj, RearTargetPicker_GetTarget(this->effectState)->kart);
+                this->effectState->GetTarget() != 0) {
+                ItemObject_SetHomingTarget(obj, this->effectState->GetTarget()->kart);
             }
         }
     }
@@ -369,9 +370,9 @@ int KartDriver::TickEffectStage_a() {
         float scale = 0.0f;
 
         if (this->stageLength < 0.0f) {
-            if (this->effectState != 0 && RearTargetPicker_GetTarget(this->effectState) != 0) {
-                scale = RearTargetPicker_GetTarget(this->effectState)->side;
-                this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(RearTargetPicker_GetTarget(this->effectState)->kart, this);
+            if (this->effectState != 0 && this->effectState->GetTarget() != 0) {
+                scale = this->effectState->GetTarget()->side;
+                this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(this->effectState->GetTarget()->kart, this);
             }
         } else {
             scale = this->stageLength;
@@ -411,8 +412,8 @@ int KartDriver::HandleShell() {
         float scale = 0.0f;
 
         if (this->stageLength < 0.0f) {
-            if (this->effectState != 0 && RearTargetPicker_GetTarget(this->effectState) != 0) {
-                int rank = RearTargetPicker_GetTarget(this->effectState)->side;
+            if (this->effectState != 0 && this->effectState->GetTarget() != 0) {
+                int rank = this->effectState->GetTarget()->side;
 
                 if (rank == 1) {
                     rank = 2;
@@ -452,8 +453,8 @@ int KartDriver::TickEffectStage_b() {
         float scale = 0.0f;
 
         if (this->stageLength < 0.0f) {
-            if (this->effectState != 0 && RearTargetPicker_GetTarget(this->effectState) != 0) {
-                scale = RearTargetPicker_GetTarget(this->effectState)->side;
+            if (this->effectState != 0 && this->effectState->GetTarget() != 0) {
+                scale = this->effectState->GetTarget()->side;
             }
         } else {
             scale = this->stageLength;
@@ -576,9 +577,9 @@ int KartDriver::CleanupItem(int cleanupMode) {
     if (this->animFrame >= 9.0f) {
         if (this->iseActive == 1) {
             if (this->itemKind == ITEMTARGET_RANGED && this->homingMarker->IsLockedOn() && this->effectState != 0 &&
-                RearTargetPicker_GetTarget(this->effectState) != 0) {
-                this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(RearTargetPicker_GetTarget(this->effectState)->kart, this);
-                RaceVoice_SetHomingTarget(this->raceSlot, RearTargetPicker_GetTarget(this->effectState)->kart->raceSlot);
+                this->effectState->GetTarget() != 0) {
+                this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(this->effectState->GetTarget()->kart, this);
+                RaceVoice_SetHomingTarget(this->raceSlot, this->effectState->GetTarget()->kart->raceSlot);
             }
             this->seSlots[this->currentISESlot]->StartCleanup(cleanupMode);
         }
@@ -1175,7 +1176,7 @@ unsigned char KartDriver::EquipItem(int item) {
     this->currentISESlot = slot;
     this->currentItemId = item;
     if (this->effectState != 0) {
-        RearTargetPicker_Init(this->effectState, (signed char)effect);
+        this->effectState->Init((signed char)effect);
     }
     this->a2BC = -1.0f;
     this->chargeIconPending = 0;
@@ -2072,13 +2073,13 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         itemType = ITEMTARGET_RANGED;
     else if (this->currentItemId == ITEM_KINOKO_HOU_2)
         itemType = ITEMTARGET_RANGED;
-    if (this->effectState) RearTargetPicker_PickNearest(this->effectState);
+    if (this->effectState) this->effectState->PickNearest();
     if (this->currentItemId >= 0 && itemType == ITEMTARGET_RANGED && this->effectState) {
-        if (!RearTargetPicker_GetTarget(this->effectState)) {
+        if (!this->effectState->GetTarget()) {
             this->homingMarker->SetTarget(0);
             this->homingMarker->Start();
-        } else if (RearTargetPicker_GetTarget(this->effectState)->repeat <= 1) {
-            KartDriver *target = RearTargetPicker_GetTarget(this->effectState)->kart;
+        } else if (this->effectState->GetTarget()->repeat <= 1) {
+            KartDriver *target = this->effectState->GetTarget()->kart;
             if (target == (KartDriver *)-1) {
                 this->homingMarker->SetTarget(0);
                 this->homingMarker->Stop();
@@ -2213,7 +2214,6 @@ int KartDriver::ItemStateMachine_Timed(int input, float steering, float spin) {
 extern "C" {
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
 #include "game/BootDispatcher.h"
-int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int); /* game/RaceContext.h takes float (*)[3][4]; KartDriver::matrixSource and clNormal3D::BindMatrixSource here are float (*)[4] */
 #include "game/shadow.h"
 #include "game/types/clShadow.h"
 }
@@ -2236,7 +2236,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     else
         this->localPlayer = 0;
     this->matrixSource = matrix;
-    this->contextSlot = RaceContextSlot_AllocDriver(GetRaceContextPtr(), id, characterId, matrix, this, slot);
+    this->contextSlot = GetRaceContextPtr()->AllocDriver(id, characterId, (float (*)[3][4])matrix, this, slot);
     this->model->BindMatrixSource(matrix, 0);
     this->driver->BindMatrixSource(matrix, 0);
     this->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
@@ -2389,7 +2389,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     RaceSlot_SetDriverPtr(this->raceSlot,this);
     if ((int)(unsigned long)this->raceSlot==g_kartStartSlot) this->localPlayer=1; else this->localPlayer=0;
     this->matrixSource=matrix;
-    this->contextSlot=RaceContextSlot_AllocDriver(GetRaceContextPtr(),id,characterId,matrix,this,slot);
+    this->contextSlot=GetRaceContextPtr()->AllocDriver(id, characterId, (float (*)[3][4])matrix, this, slot);
     this->model->BindMatrixSource(matrix, 0);
     this->driver->BindMatrixSource(matrix, 0);
     this->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);

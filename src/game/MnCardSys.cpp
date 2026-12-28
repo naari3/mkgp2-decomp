@@ -217,7 +217,7 @@ extern "C" int CardErr_CheckCleaning(int code, unsigned char clean) {
     default:
         if (clean == 1) {
             DebugPrintf("%s %d\n", "MnCardSys.cpp", 0x6D);
-            card_send_cleaning_cmd_init();
+            card_send_insert_cmd_init();
         }
         g_cardErrorAction = CARDACT_RETRY;
         break;

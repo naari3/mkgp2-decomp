@@ -19,6 +19,11 @@ struct OperationClockState {
     /* 0x004 */ unsigned int start;
     /* 0x008 */ unsigned int currentSeconds;
     /* 0x00C */ unsigned int deltaSeconds;
+
+    int CommitDelta();
+    int RefreshCurrent();
+    int StartTick();
+    void Reset();
 };
 
 #endif /* GAME_TYPES_OPERATIONCLOCKSTATE_H */

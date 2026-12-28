@@ -10,13 +10,20 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
@@ -96,13 +103,6 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         self->sprite.animated = 1;
     }
 }
-
-#include "game/ItemAlias.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
@@ -258,7 +258,7 @@ void Item_Tick_ItemFuuinMisile(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x6F);
+        self->sprite.InitNonLoop(0x6F);
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
         Item_ItemFuuinMisile_HeldThrown(self, sub);
@@ -293,6 +293,6 @@ void Item_Tick_ItemFuuinMisile(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

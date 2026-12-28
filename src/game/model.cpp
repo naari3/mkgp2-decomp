@@ -6,7 +6,9 @@
 #include "game/types/MObjView.h"
 #include "game/types/MObjClassView.h"
 #include "game/types/AnimRow.h"
-
+#include "sysdolphin/baselib/mobj.h"
+#include "sysdolphin/baselib/texp.h"
+#include "sysdolphin/baselib/debug.h"
 
 typedef struct HSD_TExp HSD_TExp;
 
@@ -22,13 +24,10 @@ extern "C" int hsdObjIsDescendantOf(void *obj, void *info);
 extern "C" char *hsdNew(void *);
 /* see hsdObjIsDescendantOf above */
 extern "C" void hsdInitClassInfo(void *, void *, const char *, const char *, unsigned int, unsigned int);
-#include "sysdolphin/baselib/mobj.h"
 /* sysdolphin/baselib/jobj.h declares these on struct HSD_JObj / HSD_Joint / the anim joints; this unit holds them as void * */
 extern "C" void *HSD_JObjLoadJoint(void *);
 extern "C" void HSD_JObjAddAnimAll(void *jobj, void *anim, void *matAnim, void *shapeAnim);
 extern "C" void HSD_JObjAddChild(void *, void *);
-#include "sysdolphin/baselib/texp.h"
-#include "sysdolphin/baselib/debug.h"
 
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a);
 void *MObj1_TEVStateInit(MObjView *self, void *tobjTop, void **list);
@@ -43,7 +42,6 @@ void MObj1_ClassInit(void);
 HSD_JObjInfo g_mjobjClassInfo = { model_jobj_ClassInit };
 MObjClassView g_modelMObjClassInfo = { MObj_ClassInit };
 MObjClassView g_mobj1ClassInfo = { MObj1_ClassInit };
-
 
 /* Set an MJObj's RGBA colour from float channels (0.0 .. 1.0). */
 extern "C" void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b, float a)

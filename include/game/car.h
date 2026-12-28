@@ -10,7 +10,6 @@ struct KartDriver;
 extern "C" {
 
 struct clCarObject;
-float KartItem_GetMaxSpeedWithBonus(struct clCarObject *self);
 
 unsigned char CarObject_GetDrift(struct clCarObject *__restrict self, float *__restrict outTime);
 void DebugOverlay_KartPhysicsForLocalPlayer(void);

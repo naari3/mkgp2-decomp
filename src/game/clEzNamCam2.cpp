@@ -442,7 +442,7 @@ void clEzNamCam2::Update() {
     clButtonLamp *sync;
     switch (self->state) {
     case clEzNamCam2::STATE_FADE_IN:
-        sync = clButtonLamp_GetInstance();
+        sync = clButtonLamp::GetInstance();
         sync->mode[0] = 1;
         self->fade->Step();
         if (self->fade->Done()) self->state = clEzNamCam2::STATE_COUNTDOWN;
@@ -451,7 +451,7 @@ void clEzNamCam2::Update() {
         NamCam_TickCountdown(self);
         break;
     case clEzNamCam2::STATE_FLASH:
-        sync = clButtonLamp_GetInstance();
+        sync = clButtonLamp::GetInstance();
         sync->mode[0] = 4;
         self->fade->Step();
         if (self->fade->Done()) {
@@ -461,7 +461,7 @@ void clEzNamCam2::Update() {
         }
         break;
     case clEzNamCam2::STATE_REVIEW:
-        sync = clButtonLamp_GetInstance();
+        sync = clButtonLamp::GetInstance();
         sync->mode[0] = 0;
         if (self->timer > 0) --self->timer;
         if (input->IsPressed(0x2500) || self->timer <= 0) {

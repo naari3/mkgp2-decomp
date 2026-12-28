@@ -7,7 +7,6 @@
 #include "game/types/PlayerData.h"
 #include "game/clGameMain.h"
 #include "game/clEnemyParam.h"
-#include "game/LakituStart.h"
 #include "game/RaceContext.h"
 #include "game/Scene3D.h"
 #include "game/clItemBoxManager.h"
@@ -26,7 +25,6 @@ extern struct ItemSelect *g_itemSelects[4];
 #include "game/types/teSingleton.h"
 class clScreenEffect;
 #include "game/RaceClock.h"
-void CollisionMgr_Render(void *);
 void AutoDrive_DebugDraw();
 struct KartDriver *RaceSlot_GetDriverPtr(int);
 void CoinRows_DrawTimed();
@@ -54,7 +52,7 @@ unsigned char IsRaceStarted();
 #include "game/car.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
-#include "game/ISESlot.h"
+#include "game/types/ISESlot.h"
 
 int GetKartSlotCharId(int);
 void RaceResult_StoreLatest(int charId, int pos, float score, float time);

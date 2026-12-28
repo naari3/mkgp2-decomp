@@ -150,12 +150,11 @@ extern "C" int clRom_PurgeAll(void)
     return count;
 }
 
-extern "C" void clRom_Release(clRom* self)
-{
-    if (self != 0) {
-        --self->references;
-        if (self->references <= 0) {
-            delete self;
+void clRom::Release() {
+    if (this != 0) {
+        --this->references;
+        if (this->references <= 0) {
+            delete this;
         }
     }
 }
@@ -192,15 +191,14 @@ extern "C" clRom *FileLoader_Open(const char *name)
 
 /* Keeps only the archive's data block (HSD_ArchiveTakeData) and frees the
  * archive around it; rawBlock marks the rom as holding the bare block. */
-extern "C" void clRom_TakeArchiveData(clRom *p)
-{
-    if (p->archive == 0 || p->rawBlock == 1) {
+void clRom::TakeArchiveData() {
+    if (this->archive == 0 || this->rawBlock == 1) {
         return;
     }
-    p->rawBlock = 1;
-    void *data = HSD_ArchiveTakeData(p->archive);
-    HSD_ArchiveFree(p->archive);
-    p->archive = data;
+    this->rawBlock = 1;
+    void *data = HSD_ArchiveTakeData(this->archive);
+    HSD_ArchiveFree(this->archive);
+    this->archive = data;
 }
 
 static inline clPlaneHitManager *clPlaneHitManager_Get(void) {

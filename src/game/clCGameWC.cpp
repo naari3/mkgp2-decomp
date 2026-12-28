@@ -54,7 +54,6 @@ extern "C" {
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
 #include "game/car.h"
-#include "game/LakituStart.h"
 
 #include "game/DrawEffectPoolFns.h"
 #include "game/TransitionEffect.h"
@@ -264,7 +263,7 @@ int clCGameWC::Update() {
     if (started == 0) {
         started = 1;
     }
-    ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
+    GetRaceContextPtr()->PerFrameUpdate();
     input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
         if (g_autoAccelerate == 0) {
@@ -414,7 +413,7 @@ void clCGameWC::Draw() {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
-            Object_RenderJObjIfWithinRange(lakitu);
+            lakitu->RenderJObjIfWithinRange();
             environment->RenderObjects_Timed();
             environment->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();

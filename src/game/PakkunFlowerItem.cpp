@@ -17,11 +17,23 @@
 
 #include "game/clGame.h"
 #include "game/RaceContext.h"
-struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 #include "game/ItemTracker.h"
 #include "game/SoundMgr_SE.h"
 #include "game/KartItem.h"
+#include "game/speed_curves.h"
+#include "game/ItemObjectManager.h"
+#include "game/Item.h"
+#include "game/ItemHitRegistry.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemAlias.h"
+#include "game/ItemDispose.h"
+#include "game/ItemTicks.h"
+struct SpriteSlot;
 
 void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work) {
     ItemObject *hand = work->hand;
@@ -32,7 +44,7 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
     }
     switch (hand->flowerReturn.state) {
     case 0:
-        SpriteSlot_SetAnimFrameAndApplyScale(&hand->sprite, 1, 0.0f);
+        hand->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
         hand->flowerReturn.state++;
         hand->flowerReturn.step = 0;
     case 1: {
@@ -44,7 +56,7 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
             hand->flowerReturn.step++;
         case 1:
             for (i = 0; i < 0x80; i++) {
-                RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+                RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
                 if (slot != 0 &&
                     (slot->type == 0 || (unsigned int)(slot->type - 1) <= 2 || slot->type == 6)) {
                     float m[4][4];
@@ -87,7 +99,7 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
         case 1:
             hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.087266445f);
             if (dist < 100.0f) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&hand->sprite, 2, 0.0f);
+                hand->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
                 ItemTracker_SetTrackPhase(hand, 1);
                 SoundMgr_PlaySE_Positional(0xAF, item->position, 0);
                 hand->flowerReturn.step++;
@@ -118,22 +130,13 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
  * the flight. */
 
 /* The pakkun flower tick addresses its joints relative to this table. */
-#include "game/speed_curves.h"
-#include "game/ItemObjectManager.h"
 
 const PaceKey g_pakkunHandPaceKeys = {
     { 0.0f, 25.0f, 40.0f, 60.0f },
     { 1.0f, 0.8f, 1.2f, 1.0f }
 };
-#include "game/Item.h"
 struct KartDriver;
 struct Vec;
-#include "game/ItemHitRegistry.h"
-#include "game/DrawEffectCallbacks.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemSpriteInline.h"
 
 static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     switch (self->step) {
@@ -144,7 +147,7 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
             w->timers[0] = 0;
         }
         if (w->hand != 0) {
-            SpriteSlot_SetAnimFrameAndApplyScale(&w->hand->sprite, 0, 0.0f);
+            w->hand->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
         }
         w->pace = 1.0f;
         self->step++;
@@ -198,7 +201,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
         case ITEM_STEP_SETUP:
             w->thrown = 0;
             if (w->hand != 0) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&w->hand->sprite, 0, 0.0f);
+                w->hand->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
             }
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -294,7 +297,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
             }
             w->timers[0] = 120;
             if (w->hand != 0) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&w->hand->sprite, 3, 0.0f);
+                w->hand->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
             }
             self->subStep++;
             self->mode = 0;
@@ -311,7 +314,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
                 w->timers[0] = 900;
                 w->pace = 1.0f;
                 if (w->hand != 0) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(&w->hand->sprite, 1, 0.0f);
+                    w->hand->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
                 }
                 w->hits = 0;
                 self->subStep++;
@@ -334,7 +337,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
         case 3:
         case 5:
             if (hit == 1) {
-                KartDriver_CancelItem(ItemTracker_GetTargetKart(self));
+                ItemTracker_GetTargetKart(self)->CancelItem();
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             ItemTracker_SetTrackPhase(self, 1);
@@ -359,7 +362,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
             case 3:
             case 5:
                 if (hit == 1) {
-                    KartDriver_CancelItem(ItemTracker_GetTargetKart(w->hand));
+                    ItemTracker_GetTargetKart(w->hand)->CancelItem();
                     ItemHit_Dispatch(w->hand, 0, 0, 0);
                     w->hits++;
                     if (w->hits >= 3) {
@@ -422,10 +425,6 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
  * or tethers it back to the kart. Each frame the partner follows the
  * item's top joint, scaled by the spin pace. */
 
-#include "game/ItemAlias.h"
-#include "game/ItemDispose.h"
-#include "game/ItemTicks.h"
-
 void PakkunFlowerItem_Tick(ItemObject *self) {
     PakkunFlowerWork *w = &self->pakkunFlower;
     float m[4][4];
@@ -433,10 +432,10 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         w->spawned = 1;
-        SpriteSlot_InitNonLoop(&self->sprite, 0x55);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hati_joint", JOBJ_HIDDEN, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_flower_joint", JOBJ_HIDDEN, 1);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop(0x55);
+        self->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 0);
+        self->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         w->thrown = 1;
         self->sprite.flags = 4;
         self->hitPriority = 4;
@@ -447,9 +446,9 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
             w->hand->common.active = 1;
             w->hand->kind = 0x57;
             w->hand->parent = self;
-            SpriteSlot_InitNonLoop(&w->hand->sprite, 0x56);
-            SpriteSlot_SetJointVisibilityByName(&w->hand->sprite, "item_hati_joint", JOBJ_HIDDEN, 1);
-            SpriteSlot_SetJointVisibilityByName(&w->hand->sprite, "item_flower_joint", JOBJ_HIDDEN, 0);
+            w->hand->sprite.InitNonLoop(0x56);
+            w->hand->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 1);
+            w->hand->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 0);
             w->hand->common.ownerSlot = w->owner.slot;
             w->hand->common.driver = w->driver;
             w->hand->hitPriority = 4;
@@ -475,7 +474,7 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
                 w->tether = 0.0f;
                 w->tetherScale = self->scale;
                 if (w->hand != 0) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(&w->hand->sprite, 0, 0.0f);
+                    w->hand->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
                 }
                 w->pace = 1.0f;
                 self->step++;
@@ -506,13 +505,13 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
         Mtx44_Translate(m, m, self->position);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     }
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.TickAnim();
     if (w->hand != 0) {
         JointByName_GetWorldPosition(&w->hand->position, &self->sprite, "item_top_joint");
         w->hand->scale = self->scale * w->pace;
         w->hand->sprite.alpha = self->sprite.alpha;
         w->hand->sprite.animated = self->sprite.animated;
-        SpriteSlot_SetTransform(&w->hand->sprite, w->hand->position, w->hand->rotation, w->hand->scale);
+        w->hand->sprite.SetTransform(w->hand->position, w->hand->rotation, w->hand->scale);
     }
     ItemObject_TickTimers(w->timers);
 }

@@ -22,7 +22,7 @@ inline CardBuy::CardBuy(unsigned char rw)
         state = STATE_NOTICE;
         timeLeft = -1.0f;
         skip = 1;
-    } else if (Sci2Card_GetReceiptTestFlag() == 1) {
+    } else if (Sci2Card_IsDispenserEmpty() == 1) {
         msg->autoClose = 1;
         msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
         state = STATE_NOTICE;

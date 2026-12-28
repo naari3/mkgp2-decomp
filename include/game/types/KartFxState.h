@@ -9,7 +9,7 @@
  * from 0xCC on hold this state. KartFx_MasterTick passes it to the
  * dispatch groups (KartFxDispatchA/B, KartFx_DispatchByStateBits, D, E),
  * which spawn the kart's effects into these slots;
- * DrawEffect_ReleaseCallbackResources ends them all. TornadoEffect fills
+ * DrawEffect::ReleaseCallbackResources ends them all. TornadoEffect fills
  * some of it through setters named for what it passes: terrain types
  * (state), draw special effect (auxAccel), average tire strength (charge),
  * warp transit (active) and pending tire strength (strength). */

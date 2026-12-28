@@ -15,7 +15,22 @@
 #include "game/clsound/ClSound.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/size_t.h"
-
+#include "game/types/clCGame.h"
+#include "game/types/clCGameMR.h"
+#include "game/types/clCGameDK.h"
+#include "game/types/clCGameWC.h"
+#include "game/types/clCGamePC.h"
+#include "game/types/clCGameKP.h"
+#include "game/types/clCGameRB.h"
+#include "game/types/clCGameYI.h"
+#include "game/types/clCGameDN.h"
+#include "game/types/PlayerData.h"
+#include "game/types/RoundResult.h"
+#include "game/singleton.h"
+#include "game/PlayerDataCard.h"
+#include "game/types/teSingleton.h"
+#include "game/PlayStats.h"
+#include "game/RankLog.h"
 
 extern "C" {
 #include "game/clGame.h"
@@ -65,7 +80,6 @@ extern const MiniGameStep g_miniGameCoinStepsD5[];
  * below index. */
 /* Per-course parameter records, typed by their readers (DKCourseData,
  * KPCourseData, RIRivalInfo, MRCourseData in game/MiniGame.h). */
-
 
 const int g_mgTimeLimitCard[8][3][2] = {
     { { 20, 15 }, { 20, 15 }, { 20, 15 } },
@@ -451,23 +465,6 @@ static inline int round_half(void) {
 
 /* clCGame: the mini-game base class (coin challenges, rival run, ...). Its
  * destructor is the key function; Update and Draw are empty. */
-#include "game/types/clCGame.h"
-
-#include "game/types/clCGameMR.h"
-
-#include "game/types/clCGameDK.h"
-
-#include "game/types/clCGameWC.h"
-
-#include "game/types/clCGamePC.h"
-
-#include "game/types/clCGameKP.h"
-
-#include "game/types/clCGameRB.h"
-
-#include "game/types/clCGameYI.h"
-
-#include "game/types/clCGameDN.h"
 
 static inline int CupIndex(void) {
     int cup = g_cupId;
@@ -583,19 +580,12 @@ union CoinTable *NokoNokoChallenge_GetCoinDivisor(void) {
  * transition and the brake-hold timer every mini-game uses. The timer's
  * literals (.sdata2 0x806D6E40..0x806D6E4C) follow the four end markers
  * above, which puts the timer in this file. */
-#include "game/types/PlayerData.h"
-#include "game/types/RoundResult.h"
-#include "game/singleton.h"
 
 struct clRankLog;
 
-#include "game/PlayerDataCard.h"
-#include "game/types/teSingleton.h"
 class clRankLog;
 struct PlayerData;
 extern "C" void PlayerData_RecordCupClear(struct PlayerData *self, int cup, int mode, unsigned char update);
-#include "game/PlayStats.h"
-#include "game/RankLog.h"
 
 int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */
     SetSyncTarget(SYNC_PLAY_END);

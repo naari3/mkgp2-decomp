@@ -234,6 +234,18 @@ struct KartDriver {
     int ItemStateMachine(int input, float steering, float spin);
     int ItemStateMachine_Timed(int input, float steering, float spin);
     int InitModels(int id, int characterId, float (*matrix)[4], int slot, int unused, int mode);
+
+    void GrantItemIfBounded(int id, unsigned char force);
+    int CancelItem();
+    float GetBoostFxSizeFactor() const;
+    float GetConst1p5();
+    float GetFxSizeFactor() const;
+    float GetVfxBindHeightOffset() const;
+    float GetHeldItemScale() const;
+    int GetIdentityIndex() const;
+    int QueryEffectStateFromIse();
+    int GetHitFaceVariant();
+    void RecordItemHit(int resource, int value);
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */

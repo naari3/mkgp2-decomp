@@ -1,3 +1,4 @@
+#include "game/types/clLineManager.h"
 #include "game/clGameMain.h"
 #include "game/RaceClock.h"
 #include "game/objtable/ZoneTable.h"
@@ -19,8 +20,14 @@
 #include "game/types/clJobRunner.h"
 #include "game/types/hsd_desc.h"
 #include "game/types/KartDriver.h"
-
-
+#include "game/types/clDrawManager.h"
+#include "game/types/clGameBattle.h"
+#include "game/types/clGameTimeAttack.h"
+#include "game/types/clGameSingle.h"
+#include "game/car.h"
+#include "game/clGame.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
 
 class clRankLog;
 
@@ -36,8 +43,6 @@ extern "C" {
 #include "game/PathCursor.h"
 #include "game/clLineManager.h"
 }
-
-#include "game/types/clDrawManager.h"
 
 HudManager *g_raceHud;
 float g_raceTimeRemaining;
@@ -75,13 +80,6 @@ BuiltinLightDesc g_courseLightDesc = {
 int g_raceResultCode = -2;
 int g_sceneTransitionTimer = -1;
 
-#include "game/types/clGameBattle.h"
-#include "game/types/clGameTimeAttack.h"
-#include "game/types/clGameSingle.h"
-#include "game/car.h"
-#include "game/clGame.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clRankLog.h"
 class clRankLog;
 
 class clGameMain : public clJobRunner {
@@ -226,7 +224,7 @@ extern "C" void *CourseData_GetDefaultPathKey_Safe(void) {
     if ((ptr = teSingleton<clLineManager>::ms_instance) == 0) {
         ptr = 0;
     }
-    return CourseData_GetDefaultPathKey(ptr);
+    return ptr->GetDefaultPathKey();
 }
 
 extern "C" BuiltinLightDesc *GetCourseLightDesc(void) {

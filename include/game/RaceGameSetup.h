@@ -26,7 +26,7 @@ static inline void RaceGame_InitManagers(void)
 static inline void RaceGame_StartRace(void)
 {
     ProcessSystemTick(0);
-    RaceContext_ClearSlots(GetRaceContextPtr());
+    GetRaceContextPtr()->ClearSlots();
     g_pcbSlotMode = 0;
     clItemBoxManager_GetOrCreate(0);
 }

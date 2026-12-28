@@ -20,6 +20,7 @@ struct clFlowFigure : clFlowProcess {
     virtual ~clFlowFigure();
     virtual int Update();
     virtual void Draw();
+    int PollJoin();  /* the menu button / coin check that picks next */
 };
 
 #endif

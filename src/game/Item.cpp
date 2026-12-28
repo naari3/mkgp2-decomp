@@ -34,11 +34,11 @@
 #include "game/SoundMgr_SE.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
-#include "game/ItemEffectBus.h"
 #include "game/ItemObjectPool.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectItemFx.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/types/size_t.h"
 #include "game/types/CameraView.h"
 #include "game/types/ItemClassRow.h"
@@ -62,7 +62,7 @@ static inline void *ItemHoming_FindTarget(Vec scanOrigin, void *owner, float cur
     bestDriver = 0;
     index = 0;
     for (; index < 128; index++) {
-        RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), index);
+        RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(index);
         if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
             driver = slot->ownerKart;
             if (owner == 0 || owner != driver) {
@@ -937,7 +937,6 @@ int mode, float height, float yaw, float scale)
 
 /* ==== Item_RenderCharacterScaledFromJoint12 (0x800da740) ==== */
 struct SpriteSlot;
-extern "C" void KartDriver_BuildJoint12EulerTransform(struct SpriteSlot *slot, struct KartDriver *driver, Vec offset, Vec euler, float scale);
 void Item_RenderCharacterScaledFromJoint12(ItemObject *item,
 Vec offset, Vec euler, int mode, float scale)
 {
@@ -957,8 +956,7 @@ Vec offset, Vec euler, int mode, float scale)
     }
     characterScale = Item_HeldScaleForChara(item->common.driver->chara);
     item->scale = scale * characterScale;
-    KartDriver_BuildJoint12EulerTransform(&item->sprite, item->common.driver,
-        offset, euler, item->scale);
+    item->sprite.BuildJoint12EulerTransform(item->common.driver, offset, euler, item->scale);
     Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 
@@ -1106,7 +1104,7 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
 {
     int i;
     for (i = 0; i < 128; i++) {
-        RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+        RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         KartDriver *driver;
         int classification;
         if (slot == 0) {
@@ -1124,7 +1122,7 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
                 break;
             case 2:
                 if (driver->itemBus != 0) {
-                    ItemEffectBus_OrMask(driver->itemBus, 0x8000000000000000ULL);
+                    driver->itemBus->OrMask(0x8000000000000000ULL);
                 }
                 break;
             case 3:
@@ -1147,7 +1145,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
     radius = item->scale * g_itemDescriptorTable[item->sprite.cls].radius;
     radius = 5.0f + radius;
     for (i = 0; i < 128; i++) {
-        RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+        RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         int classification;
         if (slot == 0) {
             continue;
@@ -1168,7 +1166,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
                     break;
                 case 2:
                     if (driver->itemBus != 0) {
-                        ItemEffectBus_OrMask(driver->itemBus, 0x8000000000000000ULL);
+                        driver->itemBus->OrMask(0x8000000000000000ULL);
                     }
                     break;
                 case 3:
@@ -1267,18 +1265,18 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
     }
 }
 
-/* ==== KartDriver_GrantItemIfBounded, KartDriver_CancelItem (0x800db6bc) ==== */
+/* ==== KartDriver::GrantItemIfBounded, KartDriver::CancelItem (0x800db6bc) ==== */
 extern "C"{
-void KartDriver_GrantItemIfBounded(KartDriver *kart, int id, unsigned char force) {
-    if (kart != 0 && id != -1) {
+void KartDriver::GrantItemIfBounded(int id, unsigned char force) {
+    if (this != 0 && id != -1) {
         if ((unsigned char)ItemAliasTable_LookupSlotIndex((unsigned char)ItemAlias_DestToSource(id, 0)) < 0x44) {
-            kart->hitReaction->GrantItem(id, force);
+            this->hitReaction->GrantItem(id, force);
         }
     }
 }
-int KartDriver_CancelItem(KartDriver *kart) {
-    if (kart != 0) {
-        return kart->hitReaction->CancelItem();
+int KartDriver::CancelItem() {
+    if (this != 0) {
+        return this->hitReaction->CancelItem();
     }
     return -1;
 }
@@ -1499,19 +1497,19 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
         }
         if (FAbs_FloatAsDouble(10.0f - t) < 1.3000001f) {
             if (FAbs_FloatAsDouble(b - (1.3000001f + t)) < 1.3000001f) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, (unsigned char)item->sprite.anim, a);
-                SpriteSlot_SetScale(&item->sprite, 0.0f);
+                item->sprite.SetAnimFrameAndApplyScale(item->sprite.anim, a);
+                item->sprite.SetScale(0.0f);
             } else {
-                SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, (unsigned char)item->sprite.anim, 10.0f);
-                SpriteSlot_SetScale(&item->sprite, 0.0f);
+                item->sprite.SetAnimFrameAndApplyScale(item->sprite.anim, 10.0f);
+                item->sprite.SetScale(0.0f);
             }
         } else {
-            SpriteSlot_SetScale(&item->sprite, 1.3000001f);
+            item->sprite.SetScale(1.3000001f);
         }
         ((ItemWorkCommon *)item->work)->u14.f = frame;
     }
     item->sprite.animated = 1;
-    SpriteSlot_TickAnim(&item->sprite);
+    item->sprite.TickAnim();
     item->sprite.animated = 0;
     JointByName_GetMatrix4x4Transposed(dst, &item->sprite, "gabyou_motion_EX_center_joint");
 }
@@ -1522,15 +1520,15 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
 {
     ItemObject *e = ItemObject_AllocFromPool(ItemObject_NullTick);
     if (e != 0) {
-        SpriteSlot_InitNonLoop(&e->sprite, 0x9C);
+        e->sprite.InitNonLoop(0x9C);
         e->sprite.flags = 4;
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&e->sprite, 1);
+        e->sprite.SetMatrixSourceEnabled_WithReseed(1);
         if (e->variant == 0) {
-            SpriteSlot_SetAnimFrameAndApplyScale(&e->sprite, 1, 0.0f);
+            e->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
         } else {
-            SpriteSlot_SetAnimFrameAndApplyScale(&e->sprite, 0, 0.0f);
+            e->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
         }
-        SpriteSlot_SetScale(&e->sprite, 1.3000001f);
+        e->sprite.SetScale(1.3000001f);
         e->sprite.animated = 0;
         e->common.u14.f = 0.0f;
         e->state = 1;
@@ -1548,7 +1546,7 @@ float yaw, float cone, float radius)
     Vec p;
     int i;
     for (i = 0; i < 0x80; i++) {
-        RaceContextSlot *slot = (RaceContextSlot *)RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+        RaceContextSlot *slot = (RaceContextSlot *)GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
             struct KartDriver *driver = slot->ownerKart;
             float angle;
@@ -1613,9 +1611,9 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, struct KartDriver *
 }
 
 /* ==== KartCharacterParam getters (0x800dc784) ==== */
-float KartCharacterParam_GetBoostFxSizeFactor(const KartDriver* self)
+float KartDriver::GetBoostFxSizeFactor() const
 {
-    switch (self->chara) {
+    switch (this->chara) {
     case CHARA_MARIO: return 1.0f;
     case CHARA_LUIGI: return 1.0f;
     case CHARA_WARIO: return 1.1f;
@@ -1632,13 +1630,13 @@ float KartCharacterParam_GetBoostFxSizeFactor(const KartDriver* self)
     default: return 1.0f;
     }
 }
-float KartFxParam_GetConst1p5(struct KartDriver *kart)
+float KartDriver::GetConst1p5()
 {
     return 1.5f;
 }
-float KartCharacterParam_GetFxSizeFactor(const KartDriver* self)
+float KartDriver::GetFxSizeFactor() const
 {
-    switch (self->chara) {
+    switch (this->chara) {
     case CHARA_MARIO: return 1.0f;
     case CHARA_LUIGI: return 1.05f;
     case CHARA_WARIO: return 1.1f;
@@ -1655,17 +1653,17 @@ float KartCharacterParam_GetFxSizeFactor(const KartDriver* self)
     default: return 1.0f;
     }
 }
-float KartCharacterParam_GetVfxBindHeightOffset(const KartDriver* self)
+float KartDriver::GetVfxBindHeightOffset() const
 {
-    return Item_HeldHeightForChara(self->chara);
+    return Item_HeldHeightForChara(this->chara);
 }
-float KartCharacterParam_GetHeldItemScale(const KartDriver* self)
+float KartDriver::GetHeldItemScale() const
 {
-    return Item_HeldScaleForChara(self->chara);
+    return Item_HeldScaleForChara(this->chara);
 }
-int KartCharacterParam_GetIdentityIndex(const KartDriver* self)
+int KartDriver::GetIdentityIndex() const
 {
-    switch (self->chara) {
+    switch (this->chara) {
     case CHARA_MARIO: return 0;
     case CHARA_LUIGI: return 1;
     case CHARA_WARIO: return 2;
@@ -1696,7 +1694,6 @@ extern "C" {
 
 #include "game/types/mem_fns.h"
 #include "game/HitMessageOverlay.h"
-extern void KartSlot_RecordItemHit(struct KartDriver *variant, int resource, int value); /* KartVariantBindings.cpp defines it as (KartDriver *, int, int) and has no header */
 }
 
 static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
@@ -1715,7 +1712,7 @@ static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
     if (slot == -1) {
         return 0;
     }
-    return RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->targetKart;
+    return GetRaceContextPtr()->GetIfAlive(slot)->targetKart;
 }
 
 static inline int Kart_HasCoinJumpSlot(KartDriver *kart)
@@ -1797,7 +1794,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
             flag = 0;
         }
         HitMessageOverlay_Show(w->driver, target, flag);
-        KartSlot_RecordItemHit(target, self->kind, self->sprite.cls);
+        target->RecordItemHit(self->kind, self->sprite.cls);
     }
     if (pos == 0) {
         Mtx44_GetTranslation_RowMajor(&kp, target->GetKartRootMtx());
@@ -1907,14 +1904,14 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
 }
 
 
-/* ---- KartItem_QueryEffectStateFromIse ---- */
+/* ---- KartDriver::QueryEffectStateFromIse ---- */
 
 
 #include "game/ItemEffectBusInline.h"
 
-int KartItem_QueryEffectStateFromIse(KartDriver *self)
+int KartDriver::QueryEffectStateFromIse()
 {
-    ItemEffectBus *ise = self->itemBus;
+    ItemEffectBus *ise = this->itemBus;
     unsigned char hit = ItemEffectBus_HasFlag(ise, 0x0080000000000000ULL);
 
     if (hit) {
@@ -1966,7 +1963,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         }
     case 3:
         if (bus != 0) {
-            ItemEffectBus_OrMask(bus, 0x8000000000000000ULL);
+            bus->OrMask(0x8000000000000000ULL);
         }
         break;
     case 1: {
@@ -2010,7 +2007,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
 #include "game/types/ItemObject.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
-#include "game/VfxSlot.h"
+#include "game/types/VfxSlot.h"
 
 extern "C" {
 
@@ -2038,8 +2035,8 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
     if (r < 1.0f) {
         r = 1.0f;
     }
-    RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->scale = r;
-    if (RaceContextSlot_GetIfAlive(GetRaceContextPtr(), w->contactSlot)->phase == 3) {
+    GetRaceContextPtr()->GetIfAlive(slot)->scale = r;
+    if (GetRaceContextPtr()->GetIfAlive(w->contactSlot)->phase == 3) {
         if (w->contactState == 1) {
             return 1;
         }
@@ -2154,7 +2151,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
             }
         case ITEMCOLL_DEFLECTED:
             if (st != 0) {
-                ItemEffectBus_OrMask(st, 0x8000000000000000ULL);
+                st->OrMask(0x8000000000000000ULL);
             }
             break;
         case ITEMCOLL_HIT:

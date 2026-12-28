@@ -9,7 +9,8 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemTracker.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/clGame.h"
 
 /* TaruItem_OnGroundDriftTick (0x800E9E94): the barrel rolling loose on
@@ -22,8 +23,17 @@
 
 #include "game/KartItem.h"
 #include "game/SoundMgr_SE.h"
-struct KartDriver;
 #include "game/ShellPile.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/ItemAlias.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/BananaTriple.h"
+#include "game/ItemTicks.h"
+struct KartDriver;
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
     ShellPile_Spawn(item, state);
@@ -135,17 +145,7 @@ void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
  * sub = self->work (ItemWorkCommon): timers[0] life, timers[1] landing burst,
  * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE 0xbd channel. */
 
-#include "game/DrawEffectCallbacks.h"
-#include "game/ItemAlias.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
-
-#include "game/BananaTriple.h"
-#include "game/ItemTicks.h"
 
 static inline void TaruItem_StopRollSE(ItemWorkCommon *sub) {
     if (sub->rollSeCh >= 0) {
@@ -335,10 +335,10 @@ void TaruItem_Dispatch(ItemObject *item) {
     float matrix[4][4];
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&item->sprite, 0x3b);
-        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruJointName, JOBJ_HIDDEN, 0);
-        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruShardJointName, JOBJ_HIDDEN, 1);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
+        item->sprite.InitNonLoop(0x3b);
+        item->sprite.SetJointVisibilityByName(g_taruJointName, JOBJ_HIDDEN, 0);
+        item->sprite.SetJointVisibilityByName(g_taruShardJointName, JOBJ_HIDDEN, 1);
+        item->sprite.SetMatrixSourceEnabled_WithReseed(1);
         state->u00.matrixEnabled = 1;
         Item_StartActiveWithPriority(item, 4);
     case ITEM_STATE_ACTIVE:

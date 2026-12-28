@@ -87,6 +87,16 @@ struct DrawEffect {
         DrawEffectWork work;
         TripleBladeRingWork ring;  /* TripleBladeRing_* (DrawEffectSpriteFx.cpp) */
     };
+
+    void ReleaseCallbackResources();
+    DrawEffect *SetTarget(int value);
+    void SetAverageTireStrength(float left, float right);
+    void SetTerrainTypes(signed char left, signed char right);
+    void SetDrawSpecialEffect(unsigned char value);
+    void SetWarpTransit(unsigned char value);
+    void SetPendingTireStrength(float value);
+    void SetVariant(unsigned char variant);
+    void Free();
 };
 
 /* The first two values of DrawEffect::state (and step): the first case of an

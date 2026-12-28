@@ -29,7 +29,7 @@ extern "C++" LObjList::~LObjList() {
                 HSD_LObjRemoveAll(lights[i]);
             }
         }
-        clRom_Release(archive);
+        archive->Release();
     }
     if (g_sceneLights) {
         HSD_LObjRemoveAll(g_sceneLights);

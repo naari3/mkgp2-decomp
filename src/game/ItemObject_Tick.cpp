@@ -1,5 +1,5 @@
 #include "game/voice/RaceVoice.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemSpriteInline.h"
 #include "game/JointByName.h"
@@ -30,6 +30,18 @@
 #include "game/speed_curves.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
+#include "game/SoundMgr_SE.h"
+#include "game/Item.h"
+#include "game/types/mem_fns.h"
+#include "game/ItemTicks.h"
+#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/ItemFinish.h"
+#include "game/types/math_fns.h"
+#include "game/DrawEffectPool.h"
+#include "game/ItemAlias.h"
+#include "game/types/DrawEffect.h"
+#include "game/DrawEffectItemFx.h"
 
 typedef struct PulseKey {
     float t[9];
@@ -122,10 +134,6 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
  * frames, then fades out. */
 
 struct SpriteSlot;
-#include "game/SoundMgr_SE.h"
-#include "game/Item.h"
-#include "game/types/mem_fns.h"
-#include "game/ItemTicks.h"
 struct KartDriver;
 
 void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
@@ -137,8 +145,8 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x2A);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop(0x2A);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.alpha = 0.0f;
         w->timers[0] = 0;
         w->sePlaying = 0;
@@ -216,7 +224,7 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
                 }
                 break;
             }
-            self->scale = 1.5f * KartCharacterParam_GetHeldItemScale(w->driver);
+            self->scale = 1.5f * w->driver->GetHeldItemScale();
             Mtx_TransposeToMtx44(root, w->driver->GetKartRootMtx());
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotY(3.141592f, m, m);
@@ -254,7 +262,6 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
 
-#include "game/DrawEffectCoinFx.h"
 /* by-value call sites; the parameter is laid out like the argument copy */
 
 /* Keep both terms when this general interpolation is inlined at a zero target. */
@@ -281,8 +288,8 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->u14.angle = 0.0f;
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 2.0f);
+        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+        self->sprite.SetScale(2.0f);
         sub->applyTransform = 0;
         Item_PropagateHitToAllDrivers(self, sub->driver);
         self->step++;
@@ -326,8 +333,8 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
     if (sub->applyTransform == 0) {
-        SpriteSlot_SetPositionFromVec(&self->sprite, self->position);
-        SpriteSlot_SetRotationQuatFromVec(&self->sprite, self->rotation);
+        self->sprite.SetPositionFromVec(self->position);
+        self->sprite.SetRotationQuatFromVec(self->rotation);
         t = 80.0f + self->sprite.frame;
         sp = &scale;
         Vec_SetUniform(sp, self->scale);
@@ -343,7 +350,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
                 sp->z = sp->z * (f * (segment->z[1] - segment->z[0]) + segment->z[0]);
             }
         }
-        SpriteSlot_SetScaleXYZ(&self->sprite, sp->x, sp->y, sp->z);
+        self->sprite.SetScaleXYZ(sp->x, sp->y, sp->z);
     }
     Item_HideDuringCoinJump(self, sub->driver);
 }
@@ -362,22 +369,22 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x28);
+        self->sprite.InitNonLoop(0x28);
         switch (self->variant) {
         case 0:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_pink_joint", JOBJ_HIDDEN, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_orange_joint", JOBJ_HIDDEN, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
             break;
         case 1:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_pink_joint", JOBJ_HIDDEN, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_orange_joint", JOBJ_HIDDEN, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
             break;
         case 2:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_pink_joint", JOBJ_HIDDEN, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_orange_joint", JOBJ_HIDDEN, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_mizuiro_joint", JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 0);
             break;
         }
         self->sprite.alpha = 0.0f;
@@ -391,11 +398,11 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self) {
         w->timers[0] = 600;
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
-        self->scale = 2.0f * KartFxParam_GetConst1p5(w->driver);
+        self->scale = 2.0f * w->driver->GetConst1p5();
         Vec2_RotateY(&w->offset, &w->offset, 0.087266445f);
         if (w->driver != 0) {
             Mtx_TransposeToMtx44(root, w->driver->GetKartRootMtx());
-            Vec3_Scale(KartFxParam_GetConst1p5(w->driver), &scaled, &w->offset);
+            Vec3_Scale(w->driver->GetConst1p5(), &scaled, &w->offset);
             Mtx44_TransformVec3(&self->position, root, scaled);
         }
         if (w->driver != 0) {
@@ -422,7 +429,7 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self) {
     }
 
     Item_HideDuringCoinJump(self, w->driver);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }
 
@@ -481,12 +488,12 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
         t = 1.0f;
     }
     {
-        radius = 5.0f * KartFxParam_GetConst1p5(w->driver);
+        radius = 5.0f * w->driver->GetConst1p5();
         len = Vec3_HorizontalMagnitude(&w->offset);
         Vec3_ScaleXZ(&w->offset, &w->offset, 1.0f / len);
         u = 1.0f - t;
         Vec3_ScaleXZ(&w->offset, &w->offset, radius * t + len * u);
-        radius = 3.0f * KartFxParam_GetConst1p5(w->driver);
+        radius = 3.0f * w->driver->GetConst1p5();
         w->offset.y = radius * t + w->offset.y * u;
     }
     if (w->driver != 0) {
@@ -505,9 +512,6 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
  * kart for two turns, spiralling outward and then back in, with a bob
  * that dips lower on the last turn. It spawns an orbit spark at the start,
  * then fades out. */
-
-#include "game/DrawEffectHitFx.h"
-#include "game/ItemFinish.h"
 
 void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
@@ -672,8 +676,6 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
  * per-kind offset/rotation, launches or drops it on the hold flag, then runs
  * the kind's own tick. A child effect follows the item each frame. */
 
-#include "game/types/math_fns.h"
-
 static inline float sinf(float x) {
     return sin(x);
 }
@@ -711,22 +713,22 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
         }
         switch (self->kind) {
         case ITEM_STAR:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x24);
+            self->sprite.InitNonLoop(0x24);
             break;
         case ITEM_SPECIAL_COIN_L:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x25);
+            self->sprite.InitNonLoop(0x25);
             break;
         case ITEM_SPECIAL_COIN_M:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x26);
+            self->sprite.InitNonLoop(0x26);
             break;
         case ITEM_FAIRY:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x27);
+            self->sprite.InitNonLoop(0x27);
             break;
         case ITEM_MONSTER_SHIELD:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x28);
+            self->sprite.InitNonLoop(0x28);
             break;
         case ITEM_USO_ALARM:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x29);
+            self->sprite.InitNonLoop(0x29);
             break;
         }
         self->sprite.flags = 4;
@@ -742,20 +744,20 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
             sub->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
         case ITEM_FAIRY:
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
             sub->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
         case ITEM_MONSTER_SHIELD:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_pink_joint", JOBJ_HIDDEN, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_orange_joint", JOBJ_HIDDEN, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
             sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
         case ITEM_USO_ALARM:
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
             break;
         }
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         self->sprite.alpha += 0.1f;
@@ -777,7 +779,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
         switch (sub->launch) {
         case 1:
             sub->launch = 0;
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
             if (sub->fx != 0) {
                 sub->fx->finished = 1;
             }
@@ -828,9 +830,9 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
     }
 
     if (sub->applyTransform != 0) {
-        SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+        self->sprite.SetTransform(self->position, self->rotation, self->scale);
     }
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.TickAnim();
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     if (sub->fx != 0) {
         switch (self->kind) {
@@ -919,26 +921,26 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
         }
         switch (self->kind) {
         case ITEM_WARIO_CAR:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x1E);
+            self->sprite.InitNonLoop(0x1E);
             break;
         case ITEM_SHELL_BODY:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x1F);
+            self->sprite.InitNonLoop(0x1F);
             break;
         case ITEM_TAMAGO_BODY:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x20);
+            self->sprite.InitNonLoop(0x20);
             break;
         case ITEM_REIKONKA:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x21);
+            self->sprite.InitNonLoop(0x21);
             break;
         case ITEM_SHIELD:
-            SpriteSlot_InitLoop(&self->sprite, 0x22);
+            self->sprite.InitLoop(0x22);
             break;
         case ITEM_HANSYA_SHIELD:
-            SpriteSlot_InitLoop(&self->sprite, 0x23);
+            self->sprite.InitLoop(0x23);
             break;
         }
         self->sprite.flags = 4;
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.alpha = 0.0f;
         w->u14.spin = 0.0f;
         switch (self->kind) {
@@ -984,7 +986,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
     Item_RenderHandheldByCharacter(self, g_handheldPosesKind1E[self->variant].ofs, rot, 0,
                                    g_handheldPosesKind1E[self->variant].scale);
     Item_HideDuringCoinJump(self, w->driver);
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.TickAnim();
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     if (w->fx != 0) {
         switch (self->kind) {
@@ -1033,11 +1035,6 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
  * second sprite nudged toward the camera, kind 0x1C flickers, and the
  * others drive a child effect from a named joint. */
 
-
-#include "game/DrawEffectPool.h"
-#include "game/ItemAlias.h"
-#include "game/types/DrawEffect.h"
-
 void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     PulseTable tbl;
@@ -1058,32 +1055,32 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_MIRACLE_KINOKO:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x16);
+            self->sprite.InitNonLoop(0x16);
             break;
         case ITEM_DASH_KINOKO:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x17);
+            self->sprite.InitNonLoop(0x17);
             break;
         case ITEM_GENKI_KINOKO:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x18);
+            self->sprite.InitNonLoop(0x18);
             break;
         case ITEM_KYODAIKA_KINOKO:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x19);
+            self->sprite.InitNonLoop(0x19);
             break;
         case ITEM_KYUUSYUU_KINOKO:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x1A);
+            self->sprite.InitNonLoop(0x1A);
             break;
         case ITEM_NURUNURU_KINOKO:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x1B);
+            self->sprite.InitNonLoop(0x1B);
             break;
         case ITEM_TOUMEI_KINOKO:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x1C);
+            self->sprite.InitNonLoop(0x1C);
             break;
         case ITEM_HEAVY_KINOKO:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x1D);
+            self->sprite.InitNonLoop(0x1D);
             break;
         }
         self->sprite.flags = 4;
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.alpha = 0.0f;
         w->u14.fade = 0.0f;
         w->phase = 0.0f;
@@ -1095,7 +1092,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
         case ITEM_DASH_KINOKO:
             break;
         case ITEM_GENKI_KINOKO:
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
+            self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
             w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
         case ITEM_KYODAIKA_KINOKO:
@@ -1104,16 +1101,15 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
             w->fx = DrawEffect_SpawnDirect(CoinJumpFx_SpawnSlots);
             break;
         case ITEM_NURUNURU_KINOKO:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_a_nuru_k_joint", JOBJ_HIDDEN, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_b_nuru_effect_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 1);
             w->child = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (w->child != 0) {
-                SpriteSlot_InitNonLoop(&w->child->sprite, 0x1B);
-                SpriteSlot_SetTranslateDxDy(&w->child->sprite, 0.0f, -0.008333334f);
-                SpriteSlot_SetJointVisibilityByName(&w->child->sprite, "item_a_nuru_k_joint", JOBJ_HIDDEN, 1);
-                SpriteSlot_SetJointVisibilityByName(&w->child->sprite, "item_b_nuru_effect_joint",
-                                                    JOBJ_HIDDEN, 0);
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&w->child->sprite, 1);
+                w->child->sprite.InitNonLoop(0x1B);
+                w->child->sprite.SetTranslateDxDy(0.0f, -0.008333334f);
+                w->child->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 1);
+                w->child->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 0);
+                w->child->sprite.SetMatrixSourceEnabled_WithReseed(1);
             }
             break;
         }
@@ -1168,7 +1164,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
             w->phase = 101.0f;
         }
     }
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.TickAnim();
     w->u14.fade += 0.1f;
     if (1.0f < w->u14.fade) {
         w->u14.fade = 1.0f;
@@ -1286,38 +1282,38 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
         }
         switch (self->kind) {
         case ITEM_CAKE:
-            SpriteSlot_InitNonLoop(&self->sprite, 0xC);
+            self->sprite.InitNonLoop(0xC);
             break;
         case ITEM_NINNIKU:
-            SpriteSlot_InitNonLoop(&self->sprite, 0xD);
+            self->sprite.InitNonLoop(0xD);
             break;
         case ITEM_POWER_ESA:
-            SpriteSlot_InitLoop(&self->sprite, 0xE);
+            self->sprite.InitLoop(0xE);
             break;
         case ITEM_MONSTER_ESA:
-            SpriteSlot_InitLoop(&self->sprite, 0xF);
+            self->sprite.InitLoop(0xF);
             break;
         case ITEM_STAR_BANANA:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x10);
+            self->sprite.InitNonLoop(0x10);
             break;
         case ITEM_MELON:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x11);
+            self->sprite.InitNonLoop(0x11);
             break;
         case ITEM_HONOO_NO_MOTO:
-            SpriteSlot_InitLoop(&self->sprite, 0x12);
+            self->sprite.InitLoop(0x12);
             break;
         case ITEM_OISII_BANANA:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x13);
+            self->sprite.InitNonLoop(0x13);
             break;
         case ITEM_NIKU:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x14);
+            self->sprite.InitNonLoop(0x14);
             break;
         case ITEM_PRINCESS_DRINK:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x15);
+            self->sprite.InitNonLoop(0x15);
             break;
         }
         self->sprite.flags = 4;
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.alpha = 0.0f;
         switch (self->kind) {
         case ITEM_POWER_ESA:
@@ -1361,15 +1357,15 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
     if (1.0f < self->sprite.alpha) {
         self->sprite.alpha = 1.0f;
     }
-    self->scale = g_handheldItemPoses[self->variant].scale * KartFxParam_GetConst1p5(w->driver) *
-                  KartCharacterParam_GetHeldItemScale(w->driver);
+    self->scale =
+        g_handheldItemPoses[self->variant].scale * w->driver->GetConst1p5() * w->driver->GetHeldItemScale();
     if (g_handheldItemPoses[self->variant].onKart) {
         Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
         Vec3_Copy(&ofs, &g_handheldItemPoses[self->variant].ofs);
         rot.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
         rot.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
         rot.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
-        KartDriver_BuildJoint12EulerTransform(&self->sprite, w->driver, ofs, rot, self->scale);
+        self->sprite.BuildJoint12EulerTransform(w->driver, ofs, rot, self->scale);
     } else {
         rot2.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
         rot2.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
@@ -1378,7 +1374,7 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
                                        g_handheldItemPoses[self->variant].scale);
     }
     Item_HideDuringCoinJump(self, w->driver);
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.TickAnim();
     switch (self->kind) {
     case ITEM_OISII_BANANA:
         JointByName_GetWorldPosition(&v, &self->sprite, "item_center_joint");
@@ -1427,8 +1423,6 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
  * kart's joint 12, grows in with a sine pulse after being fired, hits the
  * kart that touches it and fades out on the hold flag 0x18C. Kind 8 also
  * drives a trail effect with a looping SE, kind 0xB animates its chain. */
-
-#include "game/DrawEffectItemFx.h"
 
 void ItemObject_Tick_DispatchShellGroup(ItemObject *self) {
     ShellHoldWork *w = (ShellHoldWork *)self->work;
@@ -1479,14 +1473,14 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self) {
             self->variant = 12;
             break;
         }
-        SpriteSlot_InitNonLoop(&self->sprite, g_shellPoses[self->variant][0].anim);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop(g_shellPoses[self->variant][0].anim);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.alpha = 0.0f;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
         w->grow = 1.0f;
         if (self->kind == ITEM_BIYOYON_PUNCH) {
-            SpriteSlot_SetJointScaleByName(&self->sprite, "item_chn96_joint", 1.5f, 1.6f, 1.0f);
+            self->sprite.SetJointScaleByName("item_chn96_joint", 1.5f, 1.6f, 1.0f);
         }
         if (self->kind == ITEM_DENGEKI_STICK) {
             w->trail = DrawEffect_SpawnDirect(DrawEffect_Cb_DengekiStickGlow_Init);
@@ -1571,8 +1565,8 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self) {
     } else {
         self->sprite.animated = 1;
     }
-    self->scale = g_shellPoses[self->variant][0].scale * KartFxParam_GetConst1p5(w->driver) *
-                  KartCharacterParam_GetHeldItemScale(w->driver);
+    self->scale =
+        g_shellPoses[self->variant][0].scale * w->driver->GetConst1p5() * w->driver->GetHeldItemScale();
     if (w->grow < 1.0f) {
         self->scale = self->scale * (1.0f + sinf(3.141592f * w->grow));
     }
@@ -1584,11 +1578,11 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self) {
     rot.x = 0.017453289f * g_shellPoses[self->variant][0].rot.x;
     rot.y = 0.017453289f * g_shellPoses[self->variant][0].rot.y;
     rot.z = 0.017453289f * g_shellPoses[self->variant][0].rot.z;
-    KartDriver_BuildJoint12EulerTransform(&self->sprite, w->driver, lp, rot, self->scale);
+    self->sprite.BuildJoint12EulerTransform(w->driver, lp, rot, self->scale);
     Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     if (self->kind == ITEM_BIYOYON_PUNCH) {
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 20.0f * w->grow);
-        SpriteSlot_SetScale(&self->sprite, 0.0f);
+        self->sprite.SetAnimFrameAndApplyScale(1, 20.0f * w->grow);
+        self->sprite.SetScale(0.0f);
     }
     if (self->kind == ITEM_DENGEKI_STICK) {
         if (self->sprite.animated) {

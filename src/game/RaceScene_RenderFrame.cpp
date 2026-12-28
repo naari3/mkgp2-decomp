@@ -2,6 +2,7 @@
  * clGameSingle::Draw. Only draws once the scene is running, and draws
  * the other karts before the local one. */
 
+#include "game/types/LakituStart.h"
 #include "game/SceneFog.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/types/clCarObject.h"
@@ -25,7 +26,6 @@ extern "C" {
 #include "game/TransparentDraw.h"
 #include "game/clGame.h"
 #include "game/Scene3D.h"
-#include "game/LakituStart.h"
 #include "game/JyugemuFlag.h"
 #include "game/JyugemuReverseFlag.h"
 #include "game/LapBanner.h"
@@ -76,7 +76,7 @@ void clGameBattle::Draw()
             }
             clCamera_DebugDraw(scene);
             if (lakitu != 0) {
-                Object_RenderJObjIfWithinRange(lakitu);
+                lakitu->RenderJObjIfWithinRange();
             }
             flag->Render();
             reverseFlag->Render();
@@ -85,7 +85,7 @@ void clGameBattle::Draw()
             environment->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             ai->RenderAll(1);
-            CollisionMgr_Render(collision);
+            collision->Render();
             AutoDrive_DebugDraw();
             DrawEffect_TickAndCull();
             for (i = 0; i < 4; i++) {
@@ -102,7 +102,7 @@ void clGameBattle::Draw()
             }
             g_carObjects[g_vsMyPcb]->Render(0);
             CoinRows_DrawTimed();
-            clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
+            teSingleton<clItemBoxManager>::GetInstance()->Draw();
             clDrawMan_EndFrame_NoOp(DrawMan());
             DrawMan()->Dispatch();
             environment->RenderSubsystemPass4_Timed();

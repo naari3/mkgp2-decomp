@@ -7,13 +7,13 @@
  * aggregate initialisers. */
 #include "game/types/SuikaBallObj.h"
 #include "game/clNormal3D.h"
+#include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+#include "game/types/clNormal3D.h"
 extern "C" {
 #include "game/SuikaBallObjPhysicsPrivate.h"
 #include "game/types/Vec.h"
 }
-#include "game/types/size_t.h"
-#include "game/types/operator_new.h"
-#include "game/types/clNormal3D.h"
 extern "C" {
 struct HSD_JObj;
 #include "game/MapSwitchBoundsPrivate.h"

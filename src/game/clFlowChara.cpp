@@ -158,7 +158,6 @@ extern "C" {
 #include "game/clRom.h"
 extern "C" {
 #include "game/types/mtx_fns.h"
-#include "game/clCSOrgKartModel.h"
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 }
@@ -395,8 +394,8 @@ int clFlowChara::Update() {
             for (int i = 0; i < CHARA_COUNT; ++i) {
                 if (this->variants[this->GetFrameIdxFromVisualIdx(i)] >= 1) {
                     this->models[i] = new clCSOrgKartModel(this->GetFrameIdxFromVisualIdx(i), 2, 0, 0);
-                    ObjGroup_SetScale(this->models[i], 0.35f, 0.35f, 0.35f);
-                    ObjGroup_SetPos(this->models[i], -2.5f, -1.0f, -5.0f);
+                    this->models[i]->SetScale(0.35f, 0.35f, 0.35f);
+                    this->models[i]->SetPos(-2.5f, -1.0f, -5.0f);
                 } else {
                     this->alternateNormals[i] = new clNormal3D(demoModels[i], 0);
                 }

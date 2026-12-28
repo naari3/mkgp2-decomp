@@ -4,6 +4,9 @@
 #include "game/TCPConn.h"
 #include "game/types/BackupData.h"
 #include "game/types/MediaBuffer.h"
+#include "triforce/acsocket.h"
+#include "game/types/mem_fns.h"
+#include "game/types/operator_new.h"
 
 /* Connection state names, for the debug display. */
 const char *g_pcbConnStateNames[12] = {
@@ -13,10 +16,6 @@ const char *g_pcbConnStateNames[12] = {
 MediaBuffer g_mediaBuffers[6];
 int g_channelAddrRanges[4][2]; /* start, end */
 int g_globalTimer;
-
-#include "triforce/acsocket.h"
-#include "game/types/mem_fns.h"
-#include "game/types/operator_new.h"
 
 extern "C" int TCPConn_LogError(int result, unsigned int socket, const char *context) {
     if (result <= 0 && result == -1) {

@@ -21,21 +21,25 @@
 #include "game/KartItem.h"
 #include "game/clGame.h"
 
-
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
-struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 #include "game/types/math_fns.h"
+#include "game/DrawEffectItemFx.h"
+#include "game/BananaTriple.h"
+#include "game/ItemAlias.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
+struct SpriteSlot;
 
 /* DrawEffectItemFx.h declares these two, but it gives
  * DrawEffect_UVScroll_FollowItem the pointer form, against this
  * unit's by-value view further down. */
-#include "game/DrawEffectItemFx.h"
-#include "game/BananaTriple.h"
 
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {
@@ -128,7 +132,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             }
             state->timers[2] = 10;
         }
-        Item_EaseScale(item, 1.5f * KartFxParam_GetConst1p5(state->target));
+        Item_EaseScale(item, 1.5f * state->target->GetConst1p5());
         state->u14.t += 0.05f;
         if (1.0f < state->u14.t) {
             state->u14.t = 1.0f;
@@ -175,7 +179,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             break;
         }
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
-        Item_EaseScale(item, 1.5f * KartFxParam_GetConst1p5(state->target));
+        Item_EaseScale(item, 1.5f * state->target->GetConst1p5());
         state->vel.y += -0.1f;
         Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
         Vec3_Add_DestFirst(&item->position, &kart, &state->anchor);
@@ -251,12 +255,6 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state) {
 
 /* Held/launch/homing state for the Onchi Speaker item. */
 
-#include "game/ItemAlias.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
-
 static inline void PlayImpactSound(ItemObject *item) {
     SoundMgr_PlaySE_Positional(203, item->position, 0);
 }
@@ -273,7 +271,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
+            item->sprite.SetMatrixSourceEnabled_WithReseed(1);
             Item_StartSpriteAnim(item, 0);
             Item_BeginFadeIn(item);
             item->subStep++;
@@ -382,7 +380,7 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item) {
     ItemWorkCommon *state = (ItemWorkCommon *)item->work;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&item->sprite, 0x40);
+        item->sprite.InitNonLoop(0x40);
         item->sprite.flags = 4;
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
@@ -421,8 +419,8 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item) {
         return;
     }
     Item_Move(item);
-    SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
-    SpriteSlot_TickAnim(&item->sprite);
+    item->sprite.SetTransform(item->position, item->rotation, item->scale);
+    item->sprite.TickAnim();
     if (*(signed char *)&item->sprite.animated) {
         DrawEffect_UVScroll_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
     } else {

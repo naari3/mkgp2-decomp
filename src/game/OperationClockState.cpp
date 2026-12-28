@@ -21,49 +21,49 @@ int DailyClock_GetCurrentSeconds(void *clock) {
     return SecondsOfDay();
 }
 
-int OperationClockState_CommitDelta(OperationClockState *st) {
+int OperationClockState::CommitDelta() {
     OSCalendarTime t;
 
-    if (st->state != OPCLOCK_RUNNING) {
+    if (this->state != OPCLOCK_RUNNING) {
         return 0;
     }
     OSTicksToCalendarTime(OSGetTime(), &t);
-    st->state = OPCLOCK_STOPPED;
-    st->deltaSeconds = t.hour * 3600 + t.min * 60 + t.sec;
-    if (st->deltaSeconds < st->start) {
-        st->deltaSeconds += 86400;
+    this->state = OPCLOCK_STOPPED;
+    this->deltaSeconds = t.hour * 3600 + t.min * 60 + t.sec;
+    if (this->deltaSeconds < this->start) {
+        this->deltaSeconds += 86400;
     }
-    st->deltaSeconds -= st->start;
+    this->deltaSeconds -= this->start;
     return 1;
 }
 
-int OperationClockState_RefreshCurrent(OperationClockState *st) {
-    if (st->state != OPCLOCK_RUNNING) {
+int OperationClockState::RefreshCurrent() {
+    if (this->state != OPCLOCK_RUNNING) {
         return 0;
     }
-    st->currentSeconds = SecondsOfDay();
-    if (st->currentSeconds < st->start) {
-        st->currentSeconds += 86400;
+    this->currentSeconds = SecondsOfDay();
+    if (this->currentSeconds < this->start) {
+        this->currentSeconds += 86400;
     }
-    st->currentSeconds -= st->start;
+    this->currentSeconds -= this->start;
     return 1;
 }
 
-int OperationClockState_StartTick(OperationClockState *st) {
+int OperationClockState::StartTick() {
     OSCalendarTime t;
 
-    if (st->state != OPCLOCK_READY) {
+    if (this->state != OPCLOCK_READY) {
         return 0;
     }
     OSTicksToCalendarTime(OSGetTime(), &t);
-    st->state = OPCLOCK_RUNNING;
-    st->start = t.hour * 3600 + t.min * 60 + t.sec;
+    this->state = OPCLOCK_RUNNING;
+    this->start = t.hour * 3600 + t.min * 60 + t.sec;
     return 1;
 }
 
-void OperationClockState_Reset(OperationClockState *st) {
-    st->state = OPCLOCK_READY;
-    st->start = 0;
-    st->currentSeconds = 0;
-    st->deltaSeconds = 0;
+void OperationClockState::Reset() {
+    this->state = OPCLOCK_READY;
+    this->start = 0;
+    this->currentSeconds = 0;
+    this->deltaSeconds = 0;
 }

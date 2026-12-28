@@ -11,6 +11,7 @@
 #include "game/PreviewLight.h"
 
 #include "game/types/CharacterData.h"
+#include "game/types/operator_new.h"
 
 extern "C" {
 /* Written in the reverse of their .sbss order: C++ places them backwards. */
@@ -45,22 +46,22 @@ BuiltinLightDescPad g_renderTargetLightDesc = {
 #include "sysdolphin/baselib/jobj.h"
 #include "game/clGame.h"
 
-void PreviewLight_Deactivate(RenderTargetHolder *h) {
-    if (h->active) {
-        h->active = 0;
+void RenderTargetHolder::Deactivate() {
+    if (this->active) {
+        this->active = 0;
     }
 }
 
-int PreviewLight_Apply(RenderTargetHolder *h) {
-    if (!h->rt) {
+int RenderTargetHolder::Apply() {
+    if (!this->rt) {
         return 0;
     }
-    if (h->active) {
+    if (this->active) {
         return 1;
     }
     HSD_LObjDeleteCurrentAll(0);
-    HSD_LObjAddCurrent(h->rt);
-    h->active = 1;
+    HSD_LObjAddCurrent(this->rt);
+    this->active = 1;
     return 1;
 }
 
@@ -86,8 +87,6 @@ void PreviewLight_Release(void) {
     }
 }
 }
-
-#include "game/types/operator_new.h"
 
 inline RenderTargetHolder::RenderTargetHolder() {
     active = 0;

@@ -31,7 +31,7 @@ inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, 
     grantedItem = 0;
     cooldown = 0;
     for (int i = 0; i < 0x80; i++) {
-        RaceContextSlot *p = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+        RaceContextSlot *p = GetRaceContextPtr()->GetIfAlive(i);
         if (p != 0 && (unsigned int)p->ownerKart == o) {
             selfId = i;
             break;
@@ -53,7 +53,7 @@ void clEnemyItemDegu::Tick() {
             if (kart->CanReceiveItem(0)) {
                 state = STATE_EMPTY;
                 grantedItem = pendingItem;
-                slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
+                slot = GetRaceContextPtr()->GetIfAlive(selfId);
                 if (slot->targetSlot != 0) {
                     slot->targetSlot->lockedBy = 0;
                     link = slot->targetSlot;
@@ -78,7 +78,7 @@ unsigned char clEnemyItemDegu::IsIdle() { return state == STATE_EMPTY; }
 
 void clEnemyItemDegu::SetItem(int item, unsigned char arg) {
     if (g_gameMode == GAMEMODE_VS && g_isCommHost == 0) {
-        RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
+        RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(selfId);
         pendingItem = item;
         Equip(slot, item);
         return;
@@ -86,7 +86,7 @@ void clEnemyItemDegu::SetItem(int item, unsigned char arg) {
     if (state == STATE_EMPTY) {
         pendingItem = item;
         if (kart->CanReceiveItem(arg) && item > 0 && item < 0x115) {
-            Equip(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId), item);
+            Equip(GetRaceContextPtr()->GetIfAlive(selfId), item);
         }
     }
 }
@@ -147,8 +147,8 @@ void clEnemyItemDegu::Update() {
     } else if (CanUse() && k->GetAnimState() == 0) {
         target = targetId;
         if (target >= 0) {
-            src = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
-            dst = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), target);
+            src = GetRaceContextPtr()->GetIfAlive(selfId);
+            dst = GetRaceContextPtr()->GetIfAlive(target);
             dstDriver = dst->ownerKart;
             Vec b, a;
             kart->GetJObjRootIfReady()->GetJObjPositionVec(&a);
@@ -173,7 +173,7 @@ void clEnemyItemDegu::SetTarget(unsigned int id) {
     if (state == STATE_HELD) {
         targetId = -1;
         for (i = 0; i < 0x80; i++) {
-            slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+            slot = GetRaceContextPtr()->GetIfAlive(i);
             if (slot != 0 && (unsigned int)slot->ownerKart == id) {
                 targetId = i;
                 return;

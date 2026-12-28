@@ -14,10 +14,20 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
-#include "game/ItemEffectBus.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
-
+#include "game/types/SpriteSlot.h"
+#include "game/ItemObjectManager.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/ItemFinish.h"
+#include "game/SoundMgr_SE.h"
+#include "game/Item.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 /* .rodata 0x803307E8..0x80330D10, after the shared speed table. */
 static const Vec sRenderOffset59 = { 0.0f, 0.0f, 0.0f };
@@ -28,12 +38,6 @@ static const Vec sClampOffset59 = { 0.0f, 1.0f, -6.0f };
 static const Vec sClampOffset = { 0.0f, 3.0f, -9.0f };
 
 struct SpriteSlot;
-#include "game/SpriteSlot.h"
-#include "game/ItemObjectManager.h"
-#include "game/DrawEffectCallbacks.h"
-#include "game/ItemFinish.h"
-#include "game/SoundMgr_SE.h"
-#include "game/Item.h"
 
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w) {
     switch (self->step) {
@@ -133,8 +137,8 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null2_joint", JOBJ_HIDDEN, 1);
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetJointVisibilityByName("item_null2_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             self->sprite.flags = 4;
             Item_StartSpriteAnim(self, 3);
             Item_Stop(self);
@@ -254,7 +258,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         Matrix4_PreMultiplyRotY(self->rotation.y, m2, m2);
         Mtx44_Translate(m2, m2, self->position);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m2);
-        SpriteSlot_TickAnim(&self->sprite);
+        self->sprite.TickAnim();
         if (w->timers[2] == 0) {
             if (w->target->itemBus->mask & 0x10000) {
                 w->timers[0] = 0;
@@ -284,12 +288,12 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
             self->sprite.flags = 0;
             Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             Item_StartSpriteAnim(self, 4);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null2_joint", JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName("item_null2_joint", JOBJ_HIDDEN, 0);
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);
@@ -311,7 +315,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         }
         break;
     }
-    Item_EaseScale(self, 0.8f * KartFxParam_GetConst1p5(w->target));
+    Item_EaseScale(self, 0.8f * w->target->GetConst1p5());
 }
 
 void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
@@ -373,7 +377,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_kase_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("item_kase_joint", JOBJ_HIDDEN, 1);
             Item_StartSpriteAnim(self, 3);
             w->timers[0] = 1200;
             w->timers[1] = 0;
@@ -389,7 +393,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
                 dist = 2.0f;
             }
             Vec3_Copy(&w->anchor, &self->position);
-            SpriteSlot_SetScale(&self->sprite, dist / 2.0f);
+            self->sprite.SetScale(dist / 2.0f);
             if (0.1f < dist) {
                 self->rotation.y = AngleStepTowards_Shortest(
                     self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), 0.017453289f);
@@ -444,7 +448,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
         if (w->timers[2] == 0) {
             bus = w->target->itemBus;
             if (bus->mask & 0x10000) {
-                ItemEffectBus_ClearMask(bus, 0x800000);
+                bus->ClearMask(0x800000);
                 w->timers[0] = 0;
             }
             if (!(bus->mask & 0x800000)) {
@@ -476,7 +480,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
             Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             Item_StartSpriteAnim(self, 4);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_kase_joint", JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName("item_kase_joint", JOBJ_HIDDEN, 0);
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);
@@ -498,7 +502,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
         }
         break;
     }
-    Item_EaseScale(self, 2.0f * KartFxParam_GetConst1p5(w->target));
+    Item_EaseScale(self, 2.0f * w->target->GetConst1p5());
 }
 
 /* Item_SealMissile_BounceSettle (0x801022E0): bounce-off/settle motion of a dropped item.
@@ -578,13 +582,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
 }
 
 struct Vec;
-#include "game/ItemAlias.h"
 struct KartDriver;
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
     Vec n;
@@ -595,7 +593,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -724,9 +722,9 @@ void Item_Tick_SealMissile(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-            SpriteSlot_InitNonLoop(&self->sprite, 0x58);
+            self->sprite.InitNonLoop(0x58);
         } else {
-            SpriteSlot_InitNonLoop(&self->sprite, 0x59);
+            self->sprite.InitNonLoop(0x59);
         }
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
@@ -769,6 +767,6 @@ void Item_Tick_SealMissile(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }

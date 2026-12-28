@@ -11,6 +11,18 @@
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
+#include "game/types/SpriteSlot.h"
+#include "game/DrawEffectSmokeFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/Item.h"
+#include "game/ItemAlias.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/BananaTriple.h"
+#include "game/ItemTicks.h"
 
 /* Enraku_State1_Held (0x800F091C): held and flying states of the Enraku
  * item. Sub-state 1 holds it on the kart's joint 12 with a smoke cloud
@@ -21,18 +33,8 @@
 extern const Vec g_enrakuHeldOffset;
 extern const Vec g_enrakuHeldRotation;
 struct SpriteSlot;
-#include "game/SpriteSlot.h"
-#include "game/DrawEffectSmokeFx.h"
-#include "game/DrawEffectSpawn.h"
-#include "game/Item.h"
 struct KartDriver;
 struct Vec;
-#include "game/ItemAlias.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
 
 static inline void Enraku_KillSmoke(EnrakuWork *w) {
     if (w->eff != 0) {
@@ -122,7 +124,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             w->eff = DrawEffect_SpawnDirect(Effect_SmokeCloud_Update);
             if (w->eff != 0) {
                 Vec3_Copy(&w->eff->pos, &self->position);
@@ -229,9 +231,6 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
  * out, others tether it back to the kart or orbit the hit kart. Its smoke
  * cloud effect follows the item's "enraku_smoke" joint. */
 
-#include "game/BananaTriple.h"
-#include "game/ItemTicks.h"
-
 void ItemObject_Tick_Kind40_Enraku(ItemObject *self) {
     EnrakuWork *w = (EnrakuWork *)(self->work);
     Vec jp;
@@ -239,7 +238,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x44);
+        self->sprite.InitNonLoop(0x44);
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
@@ -279,8 +278,8 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
     if (w->eff != 0) {
         JointByName_GetWorldPosition(&jp, &self->sprite, g_enrakuEffectJointName);
         Vec3_Subtract_DestFirst(&d, &jp, &self->position);

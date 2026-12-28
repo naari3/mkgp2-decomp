@@ -13,18 +13,9 @@
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 #include "game/clGame.h"
-
-/* KuppaShell_State1_Held (0x800F17F4): held and flying states of the Kuppa
- * (Bowser) shell. Sub-state 1 holds it in the kart's hand until it is
- * thrown, sub-state 2 rolls it forward, bouncing off walls a few times and
- * hopping along the ground, until a kart hit, a wall stop, a fall or a
- * timeout ends the flight. */
-
-struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/Item.h"
-struct KartDriver;
-struct Vec;
 #include "game/ItemAlias.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/SoundMgr_SE.h"
@@ -33,6 +24,18 @@ struct Vec;
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
+#include "game/ShellPile.h"
+#include "game/ItemTicks.h"
+
+/* KuppaShell_State1_Held (0x800F17F4): held and flying states of the Kuppa
+ * (Bowser) shell. Sub-state 1 holds it in the kart's hand until it is
+ * thrown, sub-state 2 rolls it forward, bouncing off walls a few times and
+ * hopping along the ground, until a kart hit, a wall stop, a fall or a
+ * timeout ends the flight. */
+
+struct SpriteSlot;
+struct KartDriver;
+struct Vec;
 
 static inline void KuppaShell_StopRollSE(KuppaShellWork *w) {
     if (w->seCh >= 0) {
@@ -253,17 +256,14 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
  * it left the flying state: tether back to the kart, break into a shell
  * pile, or keep rolling while it fades out. */
 
-#include "game/ShellPile.h"
-#include "game/ItemTicks.h"
-
 void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self) {
     KuppaShellWork *w = (KuppaShellWork *)(self->work);
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x45);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_koware_joint", JOBJ_HIDDEN, 1);
+        self->sprite.InitNonLoop(0x45);
+        self->sprite.SetJointVisibilityByName("it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
+        self->sprite.SetJointVisibilityByName("it_n_01_koware_joint", JOBJ_HIDDEN, 1);
         Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:
         KuppaShell_State1_Held(self, w);
@@ -294,6 +294,6 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }

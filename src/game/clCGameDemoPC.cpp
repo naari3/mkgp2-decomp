@@ -2,6 +2,7 @@
  * 0x80127584..0x80127ECC: challenge demo where the kart spins up its
  * tornado at frame 150 and releases it at frame 190.
  */
+#include "game/ItemEffectBusPrivate.h"
 #include "game/DemoKartScene.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
@@ -9,17 +10,15 @@
 #include "game/MtxTranslationInline.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCGameDemo.h"
+#include "game/types/clCGameDemoPC.h"
+#include "game/JObjInline.h"
 
 extern "C" {
 const char *g_challengeMapPLFile = "PL_challenge_map.dat";
 const char *g_challengeDemoPLPlayerJoint = "PL_challenge_player_set_joint";
-#include "game/TornadoEffect.h"
+#include "game/types/TornadoEffect.h"
 #include "game/KartItem.h"
 }
-
-#include "game/types/clCGameDemoPC.h"
-#include "game/ItemEffectBus.h"
-#include "game/JObjInline.h"
 
 clCGameDemoPC::clCGameDemoPC() {
     first = 1;
@@ -39,8 +38,8 @@ clCGameDemoPC::clCGameDemoPC() {
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
-    TornadoEffect_ResetTireStrength(tornado, 0.0f, 1.0f);
-    TornadoEffect_SetTerrainTypes(tornado, 1, 1);
+    tornado->ResetTireStrength(0.0f, 1.0f);
+    tornado->SetTerrainTypes(1, 1);
     joint = normal->ResolveJointByName(g_challengeDemoPLPlayerJoint);
     ProcessSystemTick(0);
     obj = new clNormal3D("PL_challenge_obj.dat", 0);
@@ -101,17 +100,17 @@ int clCGameDemoPC::Update() {
         PSVECCrossProduct(&d, &fwd, &c);
         angle = 4.0f * (float)asin(c.x + c.y + c.z);
     }
-    ItemEffectBus_SnapshotAndFullReset(driver->itemBus);
+    driver->itemBus->SnapshotAndFullReset();
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
-    TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
+    tornado->Tick(GetDisplayBufferIndex());
     if (150.0f == time) {
         driver->SetAnimSpin();
-        TornadoEffect_SuppressTireEffect(tornado);
+        tornado->SuppressTireEffect();
     }
     if (190.0f == time) {
-        TornadoEffect_ResumeTireEffect(tornado, 1.0f);
+        tornado->ResumeTireEffect(1.0f);
     }
-    ItemEffectBus_TickTornadoCooldown(driver->itemBus);
+    driver->itemBus->TickTornadoCooldown();
     Vec eye;
     Vec target;
     scene->GetEyePosition(&eye);

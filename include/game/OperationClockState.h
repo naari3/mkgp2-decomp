@@ -9,10 +9,6 @@
 extern "C" {
 
 int DailyClock_GetCurrentSeconds(void *clock);
-int OperationClockState_CommitDelta(OperationClockState *st);
-int OperationClockState_RefreshCurrent(OperationClockState *st);
-void OperationClockState_Reset(OperationClockState *st);
-int OperationClockState_StartTick(OperationClockState *st);
 
 }
 

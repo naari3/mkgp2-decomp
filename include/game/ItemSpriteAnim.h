@@ -8,15 +8,13 @@
 
 struct SpriteSlot;
 extern "C" {
-void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
-void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 }
 
 /* Start sprite animation `anim` from its first frame, at scale 1. */
 static inline void Item_StartSpriteAnim(ItemObject *item, int anim)
 {
-    SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, anim, 0.0f);
-    SpriteSlot_SetScale(&item->sprite, 1.0f);
+    item->sprite.SetAnimFrameAndApplyScale(anim, 0.0f);
+    item->sprite.SetScale(1.0f);
 }
 
 #endif /* GAME_ITEMSPRITEANIM_H */

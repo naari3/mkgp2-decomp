@@ -47,7 +47,7 @@ NetJoinPopup::NetJoinPopup() {
         boxes[i]->Cull();
     }
     if (teSingleton<clRankLog>::GetInstance()) {
-        (teSingleton<clRankLog>::GetInstance())->ResetRaceStagingState();
+        teSingleton<clRankLog>::GetInstance()->ResetRaceStagingState();
     }
     ButtonLamp_SetMode1(LAMP_OFF);
 }

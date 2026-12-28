@@ -21,15 +21,14 @@
 #include "game/types/PhotoResTable.h"
 
 #include "game/types/KartDriver.h"
+#include "game/types/clCounters.h"
+#include "game/types/ResCtrl.h"
 
 extern "C" {
 #include "game/types/operator_new.h"
 }
 
-#include "game/types/clCounters.h"
-
 /* Sprite draw request (ResCtrl). */
-#include "game/types/ResCtrl.h"
 
 extern "C" {
 /* Sound effect per character, the frame-update scale per name kind and the

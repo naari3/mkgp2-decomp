@@ -2,6 +2,10 @@
  * special channel instead. Id 0 is "no sound". */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/SoundMgr_SE.h"
+#include "game/types/Vec.h"
+#include "game/MathLib.h"
+#include "game/types/CameraView.h"
+#include "game/DrawEffectPool.h"
 
 void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel) {
     if (id != 0) {
@@ -18,7 +22,6 @@ void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel) {
 
 /* Play an SE id, tagging it with a channel number in bits 27..30. Ids 0 and
  * 0xBF are "no sound". */
-#include "game/types/Vec.h"
 
 void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel) {
     if (id != 0 && id != 0xbf) {
@@ -37,12 +40,6 @@ void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel) {
  * the camera-space x/z give the two pan values (64 = centre), each clamped
  * to 0..127.  SE 0xBF is special-cased; ch > 0 tags the id with a channel.
  */
-
-#include "game/MathLib.h"
-
-#include "game/types/CameraView.h"
-
-#include "game/DrawEffectPool.h"
 
 void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
     Vec local;

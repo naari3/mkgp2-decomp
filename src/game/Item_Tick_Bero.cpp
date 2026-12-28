@@ -5,7 +5,8 @@
 #include "game/types/Vec.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
@@ -18,9 +19,9 @@ void Item_Tick_Bero(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x75);
+        self->sprite.InitNonLoop(0x75);
         self->sprite.animated = 0;
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         w->u00.directHit = 0;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
@@ -41,7 +42,7 @@ void Item_Tick_Bero(ItemObject *self) {
         }
         if (ItemCollision_Check(self) == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
             ItemHit_Dispatch(self, 0, 0, 0);
-            KartDriver_CancelItem(ItemTracker_GetTargetKart(self));
+            ItemTracker_GetTargetKart(self)->CancelItem();
             w->driver->itemResult = 1;
         }
         if (self->sprite.animated) {

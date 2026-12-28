@@ -39,16 +39,17 @@ struct C7ItemOwners {
         }
         return false;
     }
+
+    int BossGrab(const struct Matrix44 *pose, const void *item, int duration);
+    int TryArm(Vec3c *position, Vec3c *velocity, struct Matrix44 *pose);
+    int TornadoLift(const struct Matrix44 *pose);
+    int TryArmDamp(const Vec3c *velocity, int timer, float value, float step);
+    int TryArmImpact(Vec3c *velocity, struct Matrix44 *pose, int timer);
 };
 
 /* Each one starts its action and returns 1, or returns 0 while another action
  * is running (CarBodyDamage.cpp). */
 extern "C" {
-int ItemEffect_BossGrab(C7ItemOwners *owners, const Matrix44 *pose, const void *item, int duration); /* item: what grabbed the kart */
-int ItemEffect_TornadoLift(C7ItemOwners *owners, const Matrix44 *pose);
-int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, Matrix44 *pose);
-int ItemEffectDamp_TryArm(C7ItemOwners *owners, const Vec3c *velocity, int timer, float value, float step);
-int ItemEffectImpact_TryArm(C7ItemOwners *owners, Vec3c *velocity, Matrix44 *pose, int timer);
 }
 
 } /* extern "C++" */

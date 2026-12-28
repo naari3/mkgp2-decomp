@@ -9,7 +9,8 @@
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
@@ -20,6 +21,12 @@
 
 #include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub) {
 
@@ -95,13 +102,6 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         Item_Finish(self);
     }
 }
-
-#include "game/ItemAlias.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
@@ -205,7 +205,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x89);
+        self->sprite.InitNonLoop(0x89);
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -214,7 +214,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 Item_BeginFadeIn(self);
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+                self->sprite.SetMatrixSourceEnabled_WithReseed(1);
                 self->subStep++;
             case ITEM_STEP_RUN:
                 Item_BuildLocalTransformFromHandJoint(2.0f, 2.9670591f, 1.2f, self, 1);
@@ -222,7 +222,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
                 switch (sub->launch) {
                 case 1:
                     self->sprite.animated = 1;
-                    SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+                    self->sprite.SetMatrixSourceEnabled_WithReseed(0);
                     self->sprite.alpha = 0.0f;
                     sub->launch = 0;
                     Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
@@ -267,6 +267,6 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

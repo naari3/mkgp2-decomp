@@ -12,11 +12,24 @@
 #include "game/types/BounceItemWork.h"
 #include "game/types/Vec.h"
 #include "game/types/AnimEntry.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 #include "game/ItemFinish.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/SoundMgr_SE.h"
+#include "game/types/math_fns.h"
+#include "game/ItemAlias.h"
+#include "game/types/MtxTypes.h"
+#include "game/AnimState.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub) {
     switch (self->step) {
@@ -38,7 +51,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         sub->u14.groundY = 0.0f;
         self->step++;
     case ITEM_STEP_RUN:
@@ -91,12 +104,6 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     Mtx44_Translate(m, m, self->position);
     Mtx_TransposeFromMtx44(self->sprite.matrix, m);
 }
-
-#include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectSpawn.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/SoundMgr_SE.h"
 
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec root;
@@ -152,7 +159,6 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     }
 }
 
-#include "game/types/math_fns.h"
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
 /* by-value call sites; the parameter is laid out like the argument copy */
 /* by-value call sites; the parameter is laid out like the argument copy */
@@ -164,7 +170,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->sprite.castShadow = 1;
@@ -229,8 +235,6 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         Item_React(self, ITEM_REACT_FELL);
     }
 }
-
-#include "game/ItemAlias.h"
 
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     Vec wallResult;
@@ -331,21 +335,14 @@ AnimEntry g_gunyaGummiHeldAnim[7] = {
  * scaling anim state, follow the hand joint while held, and either launch
  * it (phase 1) or drop it (phase 2). */
 
-#include "game/types/MtxTypes.h"
-
-#include "game/AnimState.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
-
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
     Mtx44 scale;
     Mtx44 m;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         w->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
         w->anim->SetGlobalScale(1.5f);
         Item_BeginFadeIn(self);
@@ -396,7 +393,7 @@ void Item_Tick_GunyaGummi(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x92);
+        self->sprite.InitNonLoop(0x92);
         Item_StartActiveWithPriority(self, 2);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -442,6 +439,6 @@ void Item_Tick_GunyaGummi(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

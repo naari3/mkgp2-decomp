@@ -196,7 +196,7 @@ void ItemSelectChildSprite::SetItem(int item, unsigned char changed) {
     }
 }
 void ItemSelectChildSprite::Draw() {
-    ItemAliasSprite_Render(item);
+    item->Render();
     SpriteHandle_DrawSingleLayer(3);
 }
 

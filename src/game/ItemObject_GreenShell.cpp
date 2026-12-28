@@ -12,6 +12,21 @@
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 #include "game/clGame.h"
+#include "game/Item.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/types/math_fns.h"
+#include "game/ItemAlias.h"
+#include "game/SoundMgr_SE.h"
+#include "game/DrawEffectCoinFx.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
+#include "game/ItemTicks.h"
 
 /* GreenShell_State1_Held (0x800EF2DC): held and flying states of the
  * green shell items (kinds 0x3D..0x3F). Sub-state 1 holds the shell in the
@@ -20,14 +35,8 @@
  * state on a kart hit, a wall stop, a fall or a timeout. */
 
 struct Vec;
-#include "game/Item.h"
 struct KartDriver;
 struct SpriteSlot;
-#include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectSpawn.h"
-#include "game/types/math_fns.h"
-#include "game/ItemAlias.h"
-#include "game/SoundMgr_SE.h"
 
 static inline float sinf(float x) {
     return sin(x);
@@ -40,15 +49,7 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w) {
     }
 }
 
-#include "game/DrawEffectCoinFx.h"
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/SpriteSlot.h"
-#include "game/ItemTicks.h"
 
 static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
     self->rotation.y = BuildOrientationFromYaw(self->rotation.y + w->spin);
@@ -211,7 +212,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             w->setEffect = ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -222,7 +223,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+                self->sprite.SetMatrixSourceEnabled_WithReseed(0);
                 Item_FreeAndClear(&w->setEffect);
                 Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
@@ -394,13 +395,13 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_MIDORI_KOURA:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x41);
+            self->sprite.InitNonLoop(0x41);
             break;
         case ITEM_BLACK_KOURA:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x42);
+            self->sprite.InitNonLoop(0x42);
             break;
         case ITEM_GOLD_KOURA:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x43);
+            self->sprite.InitNonLoop(0x43);
             break;
         }
         self->hitPriority = 3;
@@ -464,7 +465,7 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self) {
             Effect_SparkSpray_PlaceChildren(w->spark, self->position, 3.0f * self->scale, 0.0f);
         }
     }
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
     }

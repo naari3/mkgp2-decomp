@@ -14,7 +14,7 @@
 
 #include "game/types/Vec2.h"
 
-/* Stack TextManager built by TexMgr_Init; glyph codes start at +0x24. */
+/* Stack TextManager built by TextManager::Init; glyph codes start at +0x24. */
 #include "game/types/TextManager.h"
 
 class clRankLog;

@@ -11,13 +11,21 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/Item_WaraiBukuro.h"
+#include "game/ItemTicks.h"
 
 static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
@@ -97,12 +105,6 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         self->sprite.animated = 1;
     }
 }
-
-#include "game/ItemAlias.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
 
 void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
@@ -211,9 +213,6 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-#include "game/Item_WaraiBukuro.h"
-#include "game/ItemTicks.h"
-
 static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     float gy;
 
@@ -255,7 +254,7 @@ void Item_Tick_PetitMonster(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x69);
+        self->sprite.InitNonLoop(0x69);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
         self->rotation.y = 0.0f;
@@ -297,15 +296,15 @@ void Item_Tick_PetitMonster(ItemObject *self) {
     if (sub->timers[0] == 0) {
         sub->u00.directHit ^= 1;
         if (sub->u00.directHit) {
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye1JointName, JOBJ_HIDDEN, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye2JointName, JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName(g_itemEye1JointName, JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName(g_itemEye2JointName, JOBJ_HIDDEN, 1);
         } else {
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye1JointName, JOBJ_HIDDEN, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye2JointName, JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName(g_itemEye1JointName, JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName(g_itemEye2JointName, JOBJ_HIDDEN, 0);
         }
         sub->timers[0] = 30;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

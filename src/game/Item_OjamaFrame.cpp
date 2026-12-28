@@ -12,7 +12,8 @@
 #include "game/types/Vec.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/CameraView.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
@@ -25,6 +26,16 @@
 #define OJAMAFRAME_ASSERT(cond) ((void)0)
 
 #include "game/ItemObjectManager.h"
+#include "game/DrawEffectSpriteFx.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemHitInline.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/DrawEffectPool.h"
+#include "game/ItemTicks.h"
 
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
 
@@ -128,11 +139,6 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_TransformVec3(&self->position, m, v);
     Item_EaseScale(self, 2.0f);
 }
-
-#include "game/ItemObjectManager.h"
-#include "game/DrawEffectSpriteFx.h"
-#include "game/SoundMgr_SE.h"
-#include "game/ItemHitInline.h"
 
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
@@ -242,15 +248,6 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     self->mode = 5;
 }
 
-#include "game/DrawEffectSpawn.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-
-#include "game/DrawEffectPool.h"
-#include "game/ItemTicks.h"
-
 void Item_Tick_OjamaFrame(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Mtx44 m;
@@ -260,12 +257,12 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x8D);
+        self->sprite.InitNonLoop(0x8D);
         sub->fx = DrawEffect_SpawnDirect(KartShellRibbon_Update);
         if (sub->fx != 0) {
             sub->fx->work.driver = sub->driver;
         }
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

@@ -252,7 +252,7 @@ void clEFacePolyEffect::Start(int item) {
         break;
     case ITEM_KAMEN: {
         type = TYPE_KAMEN;
-        int n = KartSlot_GetHitFaceVariant(owner);
+        int n = owner->GetHitFaceVariant();
         if (n < 0) {
             anim = 4;
         } else {

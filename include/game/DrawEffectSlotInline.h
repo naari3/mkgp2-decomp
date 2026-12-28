@@ -9,17 +9,14 @@
 struct KartDriver;
 
 extern "C" {
-void VfxSlot_SetRotationZ(float angle, struct VfxSlot *slot);
-void VfxSlot_SetScaleUniform(float scale, struct VfxSlot *slot);
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
-void DrawEffect_Free(struct DrawEffect *self);
 }
 
 /* Copy the effect's roll and uniform scale into its slot. */
 static inline void DrawEffect_UpdateSlotRotScale(DrawEffect *e)
 {
-    VfxSlot_SetRotationZ(e->rot.z, &e->slot);
-    VfxSlot_SetScaleUniform(e->scale, &e->slot);
+    e->slot.SetRotationZ(e->rot.z);
+    e->slot.SetScaleUniform(e->scale);
 }
 
 /* Hide the slot while `kart` is in its final-lap coin jump, show it
@@ -34,7 +31,7 @@ static inline void DrawEffect_HideDuringCoinJump(DrawEffect *e, struct KartDrive
 static inline void DrawEffect_HideAndFree(DrawEffect *e)
 {
     e->slot.visible = 0;
-    DrawEffect_Free(e);
+    e->Free();
 }
 
 #endif /* GAME_DRAWEFFECTSLOTINLINE_H */

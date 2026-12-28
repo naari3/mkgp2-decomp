@@ -476,7 +476,7 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     } else if (st->mask & 0x80000000000ULL) {
         mode = 3;
     } else if (st->mask & 0x10000000000000ULL) {
-        int n = KartSlot_GetHitFaceVariant(kart);
+        int n = kart->GetHitFaceVariant();
         if (n < 0) {
             mode = 7;
         } else {

@@ -3,7 +3,6 @@
 #include "game/types/RaceSound.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/clItemBoxManager.h"
-#include "game/LakituStart.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/Scene3D.h"
 #include "game/clNormal3D.h"
@@ -295,7 +294,7 @@ void clCGamePC::Draw() {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         Scene_DrawTransparentAndFog(&this->scene);
         this->car->Render(0);
-        Object_RenderJObjIfWithinRange(this->lakitu);
+        this->lakitu->RenderJObjIfWithinRange();
         this->environment->RenderObjects_Timed();
         this->environment->RenderSubsystemPass2_Timed();
         BiribiriDrawObstacles(this->obstacles);
@@ -316,7 +315,7 @@ int clCGamePC::Update() {
     if (this->visible == 0) {
         this->visible = 1;
     }
-    ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
+    GetRaceContextPtr()->PerFrameUpdate();
     input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
         float accelerator;

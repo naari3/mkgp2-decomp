@@ -10,9 +10,8 @@
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
-
-struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -20,6 +19,8 @@ struct SpriteSlot;
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+
+struct SpriteSlot;
 
 static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w) {
     switch (self->step) {
@@ -98,27 +99,26 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             sub->child = ItemObject_AllocItemSetEffect();
-            SpriteSlot_SetScale(&self->sprite, 0.0f);
+            self->sprite.SetScale(0.0f);
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_RenderFlyingFromKart(self, sub->child, 1, -0.8f, 2.356194f, 1.2f);
             g = (ItemObject *)sub->child;
             if (g != 0) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, (unsigned char)self->sprite.anim,
-                                                     g->sprite.frame);
+                self->sprite.SetAnimFrameAndApplyScale(self->sprite.anim, g->sprite.frame);
             }
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+                self->sprite.SetMatrixSourceEnabled_WithReseed(0);
                 Item_FreeAndClear(&sub->child);
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
+                self->sprite.SetScale(1.0f);
                 Item_NextStep(self);
                 break;
             case 2:
@@ -213,7 +213,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x57);
+        self->sprite.InitNonLoop(0x57);
         Item_StartSpriteAnim(self, 8);
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
@@ -252,7 +252,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
     }

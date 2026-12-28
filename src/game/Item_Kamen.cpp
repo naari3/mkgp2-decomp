@@ -11,7 +11,8 @@
 #include "game/types/Vec.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/CameraView.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
@@ -22,6 +23,16 @@
 
 #include "game/MathInline.h"
 #include "game/ItemFinish.h"
+#include "game/ItemObjectManager.h"
+#include "game/DrawEffectSpriteFx.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/types/math_fns.h"
+#include "game/DrawEffectPool.h"
+#include "game/ItemTicks.h"
 
 static inline void PlaySE(ItemObject *self) {
     SoundMgr_PlaySE_Positional(0x87, self->position, 0);
@@ -32,8 +43,6 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
     Mtx_TransposeToMtx44(m2, sub->target->GetKartRootMtx());
     Mtx44_TransformVec3(&self->position, m2, sub->anchor);
 }
-
-#include "game/ItemObjectManager.h"
 
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
 
@@ -120,15 +129,15 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
             sub->u14.t = 1.0f;
             Vec3_Copy(&sub->anchor, &tgt);
             sub->timers[0] = 20;
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 9, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 5.0f);
+            self->sprite.SetAnimFrameAndApplyScale(9, 0.0f);
+            self->sprite.SetScale(5.0f);
             self->step++;
         }
         break;
     case 2:
         if (sub->timers[0] == 0) {
             sub->timers[0] = 5;
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
             self->step++;
         }
         break;
@@ -166,14 +175,6 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     ApplyKartTransform(self, sub);
     Item_EaseScale(self, 1.5f);
 }
-
-#include "game/DrawEffectSpriteFx.h"
-#include "game/ItemAlias.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/types/math_fns.h"
 
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
@@ -259,9 +260,6 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
-#include "game/DrawEffectPool.h"
-#include "game/ItemTicks.h"
-
 void Item_Tick_Kamen(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Mtx44 m;
@@ -278,16 +276,16 @@ void Item_Tick_Kamen(ItemObject *self) {
         }
         switch (self->variant) {
         case 0:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x8A);
+            self->sprite.InitNonLoop(0x8A);
             break;
         case 1:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x8B);
+            self->sprite.InitNonLoop(0x8B);
             break;
         case 2:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x8C);
+            self->sprite.InitNonLoop(0x8C);
             break;
         }
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -295,7 +293,7 @@ void Item_Tick_Kamen(ItemObject *self) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:

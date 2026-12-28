@@ -22,12 +22,18 @@
  *
  * -sym on: the four weak C7Owner destructors are the .text of
  * game/C7ItemOwnersPrivate.h, so they land behind the Tick functions. */
+#include "game/types/Quatc.h"
+#include "game/ItemEffectBusPrivate.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
 #include "game/C7ItemOwnersPrivate.h"
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
 #include "game/C7ItemCtorPrivate.h"
+#include "game/Matrix44Inline.h"
+#include "game/types/Vec3c.h"
+#include "game/types/C7ItemOwners.h"
+#include "game/types/clDamageAction.h"
 
 extern "C" {
 #include "game/StrPcbDevice.h"
@@ -37,15 +43,8 @@ class clPlaneHitManager;
 #include "game/types/math_fns.h"
 }
 
-#include "game/Matrix44Inline.h"
 /* A 4x4 matrix, read as rows (m) or as one array (v). */
 typedef Matrix44 FxMatrix;
-
-#include "game/types/Vec3c.h"
-
-
-#include "game/types/C7ItemOwners.h"
-#include "game/types/clDamageAction.h"
 
 namespace nsCarBodyDamage {
 
@@ -246,46 +245,42 @@ unsigned char C7ItemOwners::IsActive() {
 /* Declarations for the functions below (some are called before their
  * definitions). */
 extern "C" {
-#include "game/ItemEffectBus.h"
 }
 
-namespace unit_ExplosionTumble_Init {
 extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Vec3c*position, const Vec3c*velocity, const FxMatrix*pose);
-}
-namespace unit_ItemEffectImpact_TryArmInit {
 extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, const Vec3c*velocity, const FxMatrix*pose, int timer);
-}
 
-/* 0x80052FB0..0x80053168 (was ItemEffect_BossGrab.cpp) */
-namespace unit_ItemEffect_BossGrab {
 /* Boss grab item effect: copies the pose into the grab state. */
 
-extern "C" int ItemEffect_BossGrab(C7ItemOwners *owners, const struct Matrix44 *pose, const void *item, int duration)
-{
-    if (owners->active != 0) return 0;
-    owners->active = owners->spin.p;
-    nsCarBodyDamage::clTractorBeamDamage *spin = owners->spin.p;
+int C7ItemOwners::BossGrab(const struct Matrix44 *pose, const void *item, int duration) {
+    if (this->active != 0) {
+        return 0;
+    }
+    this->active = this->spin.p;
+    nsCarBodyDamage::clTractorBeamDamage *spin = this->spin.p;
     spin->Init();
     spin->count = 0;
     spin->t = 0.0f;
-    for (int i=0;i<16;i++) spin->start.v[i]=pose->v[i];
-    for (int i=0;i<16;i++) spin->mtx.v[i]=pose->v[i];
+    for (int i = 0; i < 16; i++) {
+        spin->start.v[i] = pose->v[i];
+    }
+    for (int i = 0; i < 16; i++) {
+        spin->mtx.v[i] = pose->v[i];
+    }
     spin->timer = duration;
     float x, y, z;
-    z=spin->start.v[14];
-    y=spin->start.v[13];
-    x=spin->start.v[12];
-    spin->pos.x=x; spin->pos.y=y; spin->pos.z=z;
+    z = spin->start.v[14];
+    y = spin->start.v[13];
+    x = spin->start.v[12];
+    spin->pos.x = x;
+    spin->pos.y = y;
+    spin->pos.z = z;
     spin->owner->kart->physicsOn = 0;
     spin->item = item;
-    ItemEffectBus_OrMask(spin->owner->kart->GetDriver()->itemBus, 0x20000000000ULL);
+    (spin->owner->kart->GetDriver()->itemBus)->OrMask(0x20000000000ULL);
     return 1;
 }
 
-}
-
-/* 0x80053168..0x80053290 (was ItemState_InitKeyframeBufferAndArm.c) */
-namespace unit_ItemState_InitKeyframeBufferAndArm {
 extern "C" {
 
 /* JumpMtx_Identity, QuakeMtx_Identity and ImpactMtx_Identity below have the
@@ -309,9 +304,7 @@ static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one) {
 /* 0x80053168: reset the keyframe buffers and arm the owner's car. */
 
 }
-}
 void nsCarBodyDamage::clTractorBeamDamage::Init() {
-    using namespace unit_ItemState_InitKeyframeBufferAndArm;
 
     pos.x = 0.0f;
     pos.y = 0.0f;
@@ -321,23 +314,20 @@ void nsCarBodyDamage::clTractorBeamDamage::Init() {
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
     owner->kart->physicsOn = 1;
-    ItemEffectBus_ClearMask(owner->kart->GetDriver()->itemBus, 0x20000000000ULL);
+    (owner->kart->GetDriver()->itemBus)->ClearMask(0x20000000000ULL);
     item = 0;
 }
 
-/* 0x80053290..0x800532D4 (was ItemStateSlotC_TryArm.c) */
-namespace unit_ItemStateSlotC_TryArm {
 extern "C" {
 
 /* 0x80053290: arm the fly action with the explosion tumble if none is running. */
-int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose) {
-    if (owners->active != 0) {
+int C7ItemOwners::TryArm(Vec3c *position, Vec3c *velocity, struct Matrix44 *pose) {
+    if (this->active != 0) {
         return 0;
     }
-    owners->active = owners->jump.p;
-    unit_ExplosionTumble_Init::ExplosionTumble_Init(owners->jump.p, position, velocity, pose);
+    this->active = this->jump.p;
+    ExplosionTumble_Init(this->jump.p, position, velocity, pose);
     return 1;
-}
 }
 }
 
@@ -360,10 +350,6 @@ static inline void CrossVector(Vec *out, const Vec *a, const Vec *b) {
     out->z = z;
 }
 
-/* 0x800532D4..0x8005399C (was ExplosionTumble_Init.cpp) */
-namespace unit_ExplosionTumble_Init {
-
-struct C7Quat { float x,y,z,w; ~C7Quat() {} };
 static inline void Normalize(Vec3c *v) {
     float length = MathInline_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
     if (length <= 0.0f) {
@@ -432,14 +418,14 @@ static inline float HalfCos() {
     float half = 0.08975979f;
     return (float)cos(half);
 }
-static inline void AxisAngle(C7Quat *q, float x, float y, float z) {
+static inline void AxisAngle(Quatc *q, float x, float y, float z) {
     float half = 0.08975979f;
     float sine = (float)sin(half);
     q->x = x * sine;
     q->y = y * sine;
     q->z = z * sine;
 }
-static inline void QuaternionMatrix(FxMatrix *m, const C7Quat *q) {
+static inline void QuaternionMatrix(FxMatrix *m, const Quatc *q) {
     // Round the component products before combining matrix entries.
     float xx = q->x * q->x;
     float yy = q->y * q->y;
@@ -490,17 +476,12 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
     } else {
         SetVector(&self->spin, self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
     }
-    C7Quat q;
-    q.w=0.0f; q.z=0.0f; q.y=0.0f; q.x=0.0f;
+    Quatc q;
     AxisAngle(&q,self->spin.x,self->spin.y,self->spin.z);
     q.w=HalfCos();
     QuaternionMatrix(&self->rot,&q);
 }
 
-}
-
-/* 0x8005399C..0x80053AE0 (was ItemEffectJump_Init.c) */
-namespace unit_ItemEffectJump_Init {
 extern "C" {
 
 static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one) {
@@ -521,9 +502,7 @@ static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one) {
 /* 0x8005399C: reset the jump effect state. */
 
 }
-}
 void nsCarBodyDamage::clFlyDamage::Init() {
-    using namespace unit_ItemEffectJump_Init;
 
     vel.x = 0.0f;
     vel.y = 0.0f;
@@ -538,25 +517,21 @@ void nsCarBodyDamage::clFlyDamage::Init() {
     owner->kart->SetMaxFallSpeed(35.0f);
 }
 
-/* 0x80053AE0..0x80053C70 (was ItemEffect_TornadoLift.cpp) */
-namespace unit_ItemEffect_TornadoLift {
-/* ItemEffect_TornadoLift @ 0x80053AE0: arm the tornado lift effect from a
+/* C7ItemOwners::TornadoLift @ 0x80053AE0: arm the tornado lift effect from a
  * pose matrix, seeding both the start and current matrices.
  *
  * Built with GC/2.6: with a const pose, the compiler keeps pose[8..15]
  * in registers across both matrix copies as in the target. */
 
-
-extern "C" int ItemEffect_TornadoLift(C7ItemOwners *owners, const struct Matrix44 *pose)
-{
+int C7ItemOwners::TornadoLift(const struct Matrix44 *pose) {
     nsCarBodyDamage::clTornadoDamage *st;
     int i;
 
-    if (owners->active != 0) {
+    if (this->active != 0) {
         return 0;
     }
-    owners->active = owners->quake.p;
-    st = owners->quake.p;
+    this->active = this->quake.p;
+    st = this->quake.p;
     st->Init();
     st->count = 0;
     st->axis.x = 0.0f;
@@ -580,10 +555,6 @@ extern "C" int ItemEffect_TornadoLift(C7ItemOwners *owners, const struct Matrix4
     return 1;
 }
 
-}
-
-/* 0x80053C70..0x80053D80 (was ItemEffectQuake_Init.c) */
-namespace unit_ItemEffectQuake_Init {
 extern "C" {
 
 static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one) {
@@ -604,9 +575,7 @@ static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one) {
 /* 0x80053C70: reset the quake effect and flag the owner's car. */
 
 }
-}
 void nsCarBodyDamage::clTornadoDamage::Init() {
-    using namespace unit_ItemEffectQuake_Init;
 
     base.x = 0.0f;
     base.y = 0.0f;
@@ -621,16 +590,14 @@ void nsCarBodyDamage::clTornadoDamage::Init() {
     owner->kart->physicsOn = 1;
 }
 
-/* 0x80053D80..0x80053E68 (was ItemEffectDamp_TryArm.cpp) */
-namespace unit_ItemEffectDamp_TryArm {
 /* Built with GC/2.6 (constant load scheduling). */
 
-extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const Vec3c *velocity,
-                                    int timer, float value, float step)
-{
-    if (owners->active != 0) return 0;
-    owners->active = owners->damp.p;
-    nsCarBodyDamage::clSlipDamage *slip = owners->damp.p;
+int C7ItemOwners::TryArmDamp(const Vec3c *velocity, int timer, float value, float step) {
+    if (this->active != 0) {
+        return 0;
+    }
+    this->active = this->damp.p;
+    nsCarBodyDamage::clSlipDamage *slip = this->damp.p;
     slip->Init();
     slip->vel = *velocity;
     slip->vel.x *= 60.0f;
@@ -642,13 +609,7 @@ extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const Vec3c *velocity
     return 1;
 }
 
-}
-
-/* 0x80053E68..0x80053E8C (was ItemEffectDamp_Init.c) */
-namespace unit_ItemEffectDamp_Init {
-}
 void nsCarBodyDamage::clSlipDamage::Init() {
-    using namespace unit_ItemEffectDamp_Init;
     vel.x = 0.0f;
     vel.y = 0.0f;
     vel.z = 0.0f;
@@ -657,25 +618,18 @@ void nsCarBodyDamage::clSlipDamage::Init() {
     timer = 0;
 }
 
-/* 0x80053E8C..0x80053ED0 (was ItemEffectImpact_TryArm.c) */
-namespace unit_ItemEffectImpact_TryArm {
 extern "C" {
 
 /* 0x80053E8C: arm the impact action if none is running. */
-int ItemEffectImpact_TryArm(C7ItemOwners *owners, Vec3c *velocity, struct Matrix44 *pose, int timer) {
-    if (owners->active != 0) {
+int C7ItemOwners::TryArmImpact(Vec3c *velocity, struct Matrix44 *pose, int timer) {
+    if (this->active != 0) {
         return 0;
     }
-    owners->active = owners->impact.p;
-    unit_ItemEffectImpact_TryArmInit::ItemEffectImpact_TryArmInit(owners->impact.p, velocity, pose, timer);
+    this->active = this->impact.p;
+    ItemEffectImpact_TryArmInit(this->impact.p, velocity, pose, timer);
     return 1;
 }
 }
-}
-
-/* 0x80053ED0..0x8005453C (was ItemEffectImpact_TryArmInit.cpp) */
-namespace unit_ItemEffectImpact_TryArmInit {
-#include "game/ItemEffectImpactArmPrivate.h"
 
 // Scalar length arguments preserve the matrix-row evaluation boundary.
 static inline float ArmLengthSquared(float x, float y, float z) {
@@ -712,7 +666,7 @@ static inline void ArmSet(Vec3c *v, float x, float y, float z) {
 }
 // The axis components are locals of this inline (declared z,x,y): they are coloured before the
 // matrix products and take f31/f30/f29 first.
-static inline void ArmAxisAngle(ImpactArmQuat *q, const Vec3c *axis) {
+static inline void ArmAxisAngle(Quatc *q, const Vec3c *axis) {
     float az, ax, ay;
     az = axis->z;
     ay = axis->y;
@@ -725,7 +679,7 @@ static inline void ArmAxisAngle(ImpactArmQuat *q, const Vec3c *axis) {
 }
 // The cosine is a local of the same inline as the products, declared after yy and xx, so that it
 // is coloured before them (w f29, xx f30, yy f31).
-static inline void ArmHalfAngleMatrix(FxMatrix *m, ImpactArmQuat *q) {
+static inline void ArmHalfAngleMatrix(FxMatrix *m, Quatc *q) {
     float yy, xx, w, zz, xy, xz, yz, wx, wy, wz;
     float half = 0.1256637f;
     w = (float)cos(half);
@@ -779,8 +733,7 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     } else {
         ArmSet(&self->axis, self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
     }
-    ImpactArmQuat q;
-    q.w=0.0f; q.z=0.0f; q.y=0.0f; q.x=0.0f;
+    Quatc q;
     ArmAxisAngle(&q,&self->axis);
     ArmHalfAngleMatrix(&self->rot,&q);
     self->angle=0.0f;
@@ -790,10 +743,6 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     self->vel.z*=60.0f;
 }
 
-}
-
-/* 0x8005453C..0x80054660 (was ItemEffectImpact_Init.c) */
-namespace unit_ItemEffectImpact_Init {
 extern "C" {
 
 static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one) {
@@ -814,9 +763,7 @@ static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one) {
 /* 0x8005453C: reset the impact effect state. */
 
 }
-}
 void nsCarBodyDamage::clDamage::Init() {
-    using namespace unit_ItemEffectImpact_Init;
 
     vel.x = 0.0f;
     vel.y = 0.0f;

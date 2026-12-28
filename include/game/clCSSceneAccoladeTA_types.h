@@ -67,6 +67,10 @@ struct TextRow {
     unsigned char dirty;
     TextRow();
     ~TextRow();
+    void Draw();
+    void AddText(const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
+    void Layout();
+    void SetAlpha(unsigned char alpha);
     void SetPos(float px, float py) {
         dirty = 1;
         x = px;
@@ -159,10 +163,6 @@ float Course_GetRecordCursorX(int cup, int lng);
 
 
 
-void TextRow_SetAlpha(struct TextRow *row, unsigned char alpha);
-void TextRow_Layout(TextRow *row);
-void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
-void TextRow_Draw(TextRow *row);
 #include "game/GetLangText.h"
 int GetEarnedCoins(void);
 int GetCoinMilage(PlayerData *pd);
@@ -221,8 +221,8 @@ struct RecordBanner {
         if (state == 0 || state == 2) {
             flash.p->Draw();
         }
-        TextRow_Draw(&rows[0]);
-        TextRow_Draw(&rows[1]);
+        rows[0].Draw();
+        rows[1].Draw();
     }
 };
 

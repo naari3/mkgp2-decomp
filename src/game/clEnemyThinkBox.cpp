@@ -124,7 +124,6 @@ extern "C" clEnemyThinkBoxInterface *ThinkBox_Create() {
 }
 
 #include "game/types/clEnemyThink.h"
-#include "game/clEnemyThink.h"
 extern "C"{
 #include "game/ThinkBoxCreate.h"
 #include "game/PathData.h"
@@ -597,7 +596,7 @@ static inline float LapBonus(struct clEnemyThink *ctrl, int kart) {
     int rank = ctrl->GetDriver()->rank;
     lap = ctrl->GetDriver()->lap;
     {
-        int difference = AI_GetWaypointIndex(ctrl);
+        int difference = ctrl->GetWaypointIndex();
         return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
     }
 }
@@ -824,7 +823,7 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
     int laps;
     int difference;
     laps = g_totalLaps - ctrl->GetDriver()->lap;
-    difference = AI_GetWaypointIndex(ctrl);
+    difference = ctrl->GetWaypointIndex();
     rank = ctrl->GetDriver()->rank;
     if (!AI_CheckItemSuppression(kart, laps, difference)) return;
     int hitTimer;
@@ -845,7 +844,7 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
         ctrl->GetDriver()->GetJObjRootIfReady()->GetJObjPositionVec(&from);
         float yaw = ctrl->GetYaw();
         car->GetDriver()->GetJObjRootIfReady()->GetJObjPositionVec(&to);
-        if (AI_CheckTargetInRange(AI_GetItemType(ctrl), from, to, yaw)) {
+        if (AI_CheckTargetInRange(ctrl->GetItemType(), from, to, yaw)) {
             if (AI_RollItemUseProbability(rank)) {
                 use = 1;
                 target = car->GetDriver();
@@ -856,7 +855,7 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
         }
     }
     if (use) {
-        switch (Item_GetCategory(AI_GetItemType(ctrl))) {
+        switch (Item_GetCategory(ctrl->GetItemType())) {
         case 1:
         case 2:
         case 3:
@@ -1098,7 +1097,7 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
         if (decisionValue <= 0) {
             int laps = g_totalLaps - ctrl->GetDriver()->lap;
             int use;
-            int difference = AI_GetWaypointIndex(ctrl);
+            int difference = ctrl->GetWaypointIndex();
             KartDriver *target;
             decisionValue = ctrl->GetDriver()->rank;
             use = 0;
@@ -1112,7 +1111,7 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
                     ctrl->GetDriver()->GetJObjRootIfReady()->GetJObjPositionVec(&from);
                     yaw = ctrl->GetYaw();
                     record->nearestDriver->GetJObjRootIfReady()->GetJObjPositionVec(&to);
-                    if (AI_CheckTargetInRange(AI_GetItemType(ctrl), from, to, yaw)) {
+                    if (AI_CheckTargetInRange(ctrl->GetItemType(), from, to, yaw)) {
                         if (AI_RollItemUseProbability(decisionValue)) {
                             use = 1;
                             target = record->nearestDriver;
@@ -1125,7 +1124,7 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
             }
             if (use) {
                 AIItemSlot_SetItemUse(kart, 1);
-                switch (Item_GetCategory(AI_GetItemType(ctrl))) {
+                switch (Item_GetCategory(ctrl->GetItemType())) {
                 case 1:
                 case 2:
                 case 3:

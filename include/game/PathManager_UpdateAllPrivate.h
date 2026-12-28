@@ -16,5 +16,5 @@ extern unsigned char g_isCommHost, g_playDemoActive;
 float *GetFinishLineSegment(void);
 #include "game/clGame.h"
 #include "game/KartItem.h"
-#include "game/ISESlot.h"
+#include "game/types/ISESlot.h"
 #endif

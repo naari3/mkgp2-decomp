@@ -42,7 +42,7 @@ typedef std::auto_ptr<Sprite> OwnedSprite;
 typedef std::unique_ptr<Sprite> OwnedSprite;
 #endif
 
-/* 0x230-byte text sprite (ctor TexMgr_Init). */
+/* 0x230-byte text sprite (ctor TextManager::Init). */
 #define TEXTMANAGER_STRINGNODE_DTOR
 #include "game/types/TextManager.h"
 #include "game/TexMgr.h"

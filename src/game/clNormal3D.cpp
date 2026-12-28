@@ -21,7 +21,7 @@ extern "C" {
 #include "sysdolphin/baselib/aobj.h"
 #include "sysdolphin/baselib/mtx.h"
 #include "sysdolphin/baselib/debug.h"
-/* model.c has no header of its own. */
+/* model.cpp has no header of its own. */
 void MJObj_SetColorRGBA_Float(struct MJObj *self, float r, float g, float b, float a);
 /* quatlib.c (sysdolphin) has no header here; it takes Vec3 and Quaternion,
  * the same layouts as Vec and Quat. */
@@ -1388,7 +1388,7 @@ extern "C++" clNormal3D::~clNormal3D() {
             HSD_JObjUnref(root);
         }
         if (archive != 0) {
-            clRom_Release(archive);
+            archive->Release();
         }
     }
     if (savedRotation != 0) {
@@ -1455,7 +1455,7 @@ extern "C" {
 void clNormal3D::ReleaseAnimResource()
 {
     if (this->archive != 0) {
-        clRom_TakeArchiveData(this->archive);
+        this->archive->TakeArchiveData();
     }
 }
 }

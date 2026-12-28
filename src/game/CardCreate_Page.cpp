@@ -729,21 +729,21 @@ CardFlowStep g_cardRwTopSteps[8] = {
 };
 CardFlowStep g_cleaningTestSteps[8] = {
     { 0, 0 },
-    { card_send_cleaning_cmd_init, 0 },
-    { card_cleaning_state_machine, 1 },
-    { Sci2Card_BeginReset, 0 },
-    { Sci2Card_WaitCleaningComplete, 1 },
+    { card_send_insert_cmd_init, 0 },
+    { card_insert_state_machine, 1 },
+    { Sci2Card_BeginClean, 0 },
+    { Sci2Card_WaitCleanComplete, 1 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
 CardFlowStep g_readWriteTestSteps[10] = {
     { 0, 0 },
-    { Sci2Card_BeginCleaning, 0 },
-    { Sci2Card_WaitResetComplete, 1 },
+    { Sci2Card_BeginDispense, 0 },
+    { Sci2Card_WaitDispenseComplete, 1 },
     { Sci2Card_WriteTrackData_StartFlow, 0 },
     { Sci2Card_WriteTrackData_PollState, 1 },
-    { card_send_read_cmd_init_dup_unused, 0 },
+    { card_send_read_cmd_start, 0 },
     { card_read_state_machine, 1 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 1 },
@@ -751,16 +751,16 @@ CardFlowStep g_readWriteTestSteps[10] = {
 };
 CardFlowStep g_dispenseTestSteps[6] = {
     { 0, 0 },
-    { Sci2Card_BeginCleaning, 0 },
-    { Sci2Card_WaitResetComplete, 1 },
+    { Sci2Card_BeginDispense, 0 },
+    { Sci2Card_WaitDispenseComplete, 1 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
 CardFlowStep g_printTestSteps[8] = {
     { 0, 0 },
-    { Sci2Card_BeginCleaning, 0 },
-    { Sci2Card_WaitResetComplete, 1 },
+    { Sci2Card_BeginDispense, 0 },
+    { Sci2Card_WaitDispenseComplete, 1 },
     { (CardRWStepFn)Sci2Card_StartTestReceipt, 0 },
     { Sci2Card_PrintReceipt_PollState, 1 },
     { card_eject_init, 0 },
@@ -769,9 +769,9 @@ CardFlowStep g_printTestSteps[8] = {
 };
 CardFlowStep g_cardCheckSteps[8] = {
     { 0, 0 },
-    { card_send_cleaning_cmd_init, 0 },
-    { card_cleaning_state_machine, 0 },
-    { card_send_read_cmd_init_dup_unused, 0 },
+    { card_send_insert_cmd_init, 0 },
+    { card_insert_state_machine, 0 },
+    { card_send_read_cmd_start, 0 },
     { card_read_state_machine, 1 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 0 },
@@ -779,9 +779,9 @@ CardFlowStep g_cardCheckSteps[8] = {
 };
 CardFlowStep g_cardTransferSteps[20] = {
     { 0, 0 },
-    { card_send_cleaning_cmd_init, 0 },
-    { card_cleaning_state_machine, 0 },
-    { card_send_read_cmd_init_dup_unused, 0 },
+    { card_send_insert_cmd_init, 0 },
+    { card_insert_state_machine, 0 },
+    { card_send_read_cmd_start, 0 },
     { card_read_state_machine, 1 },
     { Sci2Card_WriteTrackData_StartFlow, 0 },
     { Sci2Card_WriteTrackData_PollState, 1 },
@@ -789,8 +789,8 @@ CardFlowStep g_cardTransferSteps[20] = {
     { Sci2Card_PrintReceipt_PollState, 1 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 0 },
-    { Sci2Card_BeginCleaning, 0 },
-    { Sci2Card_WaitResetComplete, 1 },
+    { Sci2Card_BeginDispense, 0 },
+    { Sci2Card_WaitDispenseComplete, 1 },
     { Sci2Card_WriteTrackData_StartFlow, 0 },
     { Sci2Card_WriteTrackData_PollState, 1 },
     { (CardRWStepFn)Sci2Card_StartFullReceipt, 0 },
@@ -801,8 +801,8 @@ CardFlowStep g_cardTransferSteps[20] = {
 };
 CardFlowStep g_dataRepairSteps[10] = {
     { 0, 0 },
-    { card_send_cleaning_cmd_init, 0 },
-    { card_cleaning_state_machine, 0 },
+    { card_send_insert_cmd_init, 0 },
+    { card_insert_state_machine, 0 },
     { Sci2Card_WriteTrackData_StartFlow, 0 },
     { Sci2Card_WriteTrackData_PollState, 1 },
     { (CardRWStepFn)Sci2Card_StartFullReceipt, 0 },
@@ -813,9 +813,9 @@ CardFlowStep g_dataRepairSteps[10] = {
 };
 CardFlowStep g_reprintSteps[10] = {
     { 0, 0 },
-    { card_send_cleaning_cmd_init, 0 },
-    { card_cleaning_state_machine, 0 },
-    { card_send_read_cmd_init_dup_unused, 0 },
+    { card_send_insert_cmd_init, 0 },
+    { card_insert_state_machine, 0 },
+    { card_send_read_cmd_start, 0 },
     { card_read_state_machine, 1 },
     { (CardRWStepFn)Sci2Card_StartFullReceipt, 0 },
     { Sci2Card_PrintReceipt_PollState, 1 },
@@ -825,14 +825,14 @@ CardFlowStep g_reprintSteps[10] = {
 };
 CardFlowStep g_renewSteps[16] = {
     { 0, 0 },
-    { card_send_cleaning_cmd_init, 0 },
-    { card_cleaning_state_machine, 0 },
-    { card_send_read_cmd_init_dup_unused, 0 },
+    { card_send_insert_cmd_init, 0 },
+    { card_insert_state_machine, 0 },
+    { card_send_read_cmd_start, 0 },
     { card_read_state_machine, 1 },
     { card_eject_init, 0 },
     { card_eject_state_machine, 0 },
-    { Sci2Card_BeginCleaning, 0 },
-    { Sci2Card_WaitResetComplete, 1 },
+    { Sci2Card_BeginDispense, 0 },
+    { Sci2Card_WaitDispenseComplete, 1 },
     { Sci2Card_WriteTrackData_StartFlow, 0 },
     { Sci2Card_WriteTrackData_PollState, 1 },
     { (CardRWStepFn)Sci2Card_StartFullReceipt, 0 },

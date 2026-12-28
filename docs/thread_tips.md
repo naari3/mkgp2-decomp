@@ -11960,6 +11960,17 @@ that, and lane 1 left that file unformatted on 12-28.
 Since 12-28 03:07Z the tool leaves preprocessor lines and calls of a macro
 that stringifies an argument as written (it finds such macros in the file
 and in include/ and src/ headers), so those strings no longer change.
+`python3 -I tools/hoist_includes.py FILE...` moves the file-scope `#include`
+lines of headers that merged units carry between their pieces up to the
+leading block (repeats dropped; `.inc` pieces and includes inside `#if`,
+`extern "C" {` or other braces stay). Lane 1 ran it on the units below
+0x80140000 on 12-28. Where a header only compiles after something a later
+piece declares, the build stops; give the header what it needs or leave the
+unit (JObjInline.h cannot take sysdolphin/baselib/debug.h, other units
+declare __assert differently). The dol changed for CourseEnvironment.cpp
+and RankLog.cpp, and host_check failed for clGameSingle.cpp
+(SceneDrawInline.h); those were left as they are. Leave files with a PC
+port patch alone, as with the formatting tools.
 
 A sprite view whose own inline constructor calls Sprite_CreateWithParams
 with constants can be a plain `Sprite` built with Sprite's four-argument
@@ -14389,3 +14400,14 @@ for a header switch that hides the inline destructor from some units.
   that uses it helps; adding a function just for that does not count.
 - After taking keys out of tools/extab_user_renames.json the old objects keep
   the renames: delete build/GNLJ82/src, main.dol and ok, then build.
+- C functions with a `self` argument (12-28): with src/game all C++, the old
+  reasons to keep them ("a caller is C", "the callers' prototype differs") are
+  gone, and about 160 became members with the same code. Where a caller then
+  differs, the C prototype was wrong somewhere: SpriteSlot::SetAnimFrameAndApplyScale
+  takes `signed char`, and three `(unsigned char)` casts had hidden that.
+  An `inline` step function numbers its strings where it is expanded, an
+  ordinary member where it is defined (PcbListener::Poll).
+  Tried and left: WarpZone_* on WarpDashMgr (as members they come out in
+  source order, the target has them reversed), NamCam_* on NamCamFlow (.sbss
+  order), JointByName_* (the slot is the second argument in r4, so they are free
+  functions), Scene_Update/Scene_Draw (null-check wrappers of the virtuals).

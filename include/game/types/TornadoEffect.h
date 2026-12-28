@@ -4,10 +4,12 @@
 /*
  * The kart's visual controller (0x154 bytes): wheel and tire effects, the
  * tornado model and its draw effect. The constructor (0x80056EC0) is in
- * TornadoEffect.c, the destructor (TornadoEffect::~TornadoEffect, 0x80056C4C) in
+ * TornadoEffect.cpp, the destructor (TornadoEffect::~TornadoEffect, 0x80056C4C) in
  * KartItemRender.cpp.
  * C++ only (Vec3c has a destructor).
  */
+
+#include "game/types/Matrix44.h"
 
 struct KartDriver;
 struct clNormal3D;
@@ -66,6 +68,39 @@ struct TornadoEffect {
     TornadoEffect(unsigned char mode, KartDriver *driver, float x, float y, int chara,
                   unsigned char tires, float z);
     ~TornadoEffect();
+
+    void TriggerShadowArea();
+    void SetPrimaryItemVisual(int item, int flag);
+    void SetSecondaryItemVisual(int item, int flag);
+    void ClearItemVisual(int item);
+    void SetSecondaryVisualState(int v, unsigned char reset);
+    void SetScale(unsigned char now, float x, float y, float z);
+    void TriggerWheelScaleAnim(float v);
+    void SetSpinAngle(float v);
+    float GetSpinAngle();
+    void SetSquashY(float y);
+    void SpawnHitEffect(float x, float y, float z, float centerX, float centerY, float centerZ, float scale);
+    void SetModelMatrix(const float *m);
+    void SetSteer(float v);
+    void SetMatrixRow(float x, float y, float z);
+    void ResetTireStrength(float a, float b);
+    void SetTireStrengthAndRate(float a, float b);
+    void SuppressTireEffect();
+    void SetFullTireStrength(unsigned char on);
+    void SetTargetLean(float v);
+    void ResumeTireEffect(float v);
+    void SetTerrainTypes(unsigned int a, unsigned int b);
+    void SetWarpTransit(unsigned char on);
+    void StartWarpTransit();
+    void Tick(int display);
+    void SubmitRender();
+    void InitDetails(KartDriver *drv, float x, float y, float z);
+
+    void ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const;
+    void DispatchEffectRenderByState();
+    void EndRenderOverride();
+    void FlushRenderIfReady();
+    void FlushPendingRender();
 };
 
 #endif

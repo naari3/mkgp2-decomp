@@ -10,10 +10,7 @@ struct Waypoint;
 extern "C" {
 
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
-struct Waypoint *CourseData_GetPath(struct clLineManager *courseData, int idx);
-int CourseData_ResolveByKey(struct clLineManager *courseData, const struct Waypoint *path);
 
-void *CourseData_GetDefaultPathKey(struct clLineManager *p);
 
 }
 

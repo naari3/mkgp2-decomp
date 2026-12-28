@@ -6,7 +6,8 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
@@ -19,7 +20,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x84);
+        self->sprite.InitNonLoop(0x84);
         self->sprite.castShadow = 1;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
@@ -86,7 +87,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     Mtx44_TransformVec3(&self->position, m, self->position);
     self->rotation.y = BuildOrientationFromYaw(-0.17453289f + self->rotation.y);
     self->scale = 0.8f * w->u14.t;
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }
 
@@ -97,8 +98,8 @@ void Item_Tick_Unibo(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x84);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop(0x84);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.alpha = 0.0f;
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:

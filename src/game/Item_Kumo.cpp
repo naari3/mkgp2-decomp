@@ -4,7 +4,6 @@
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/DrawEffectFreeInline.h"
-#include "game/ItemEffectBus.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
@@ -19,12 +18,22 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/clGame.h"
 
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
+#include "game/DrawEffectPool.h"
+#include "game/ItemFinish.h"
+#include "game/DrawEffectItemFx.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 typedef struct ScalarCurve4 {
     float t[4];
@@ -99,11 +108,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
  * fades the attached effect, follows the kart toward the camera side, and
  * scales its joints along keyframe curves. */
 
-
 struct DrawEffect;
-#include "game/DrawEffectPool.h"
-#include "game/ItemFinish.h"
-#include "game/DrawEffectItemFx.h"
 
 static inline unsigned char ItemBus_Has(ItemEffectBus *bus, ItemEffectMask bits) {
     if ((bus->mask & bits) == 0) {
@@ -214,7 +219,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     case 2:
         if (self->kind == ITEM_RAI_UN && sub->timers[1] == 0) {
             if (sub->target->itemBus != 0) {
-                ItemEffectBus_OrMask(sub->target->itemBus, 0x4000000000000000ULL);
+                sub->target->itemBus->OrMask(0x4000000000000000ULL);
             }
             if (sub->fx != 0) {
                 sub->fx->work.flags[1] = 1;
@@ -310,7 +315,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         BuildOrientationFromYaw(self->rotation.x * (1.0f - sub->u14.grow) + -0.26179934f * sub->u14.grow);
     self->rotation.y =
         BuildOrientationFromYaw(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
-    Item_EaseScale(self, 1.2f * KartFxParam_GetConst1p5(sub->target));
+    Item_EaseScale(self, 1.2f * sub->target->GetConst1p5());
     if (self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 0);
     }
@@ -352,19 +357,19 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
 
     switch (self->kind) {
     case ITEM_RAI_UN:
-        SpriteSlot_SetJointScaleByName(&self->sprite, "item_model_joint", scaleA, scaleA, scaleA);
-        SpriteSlot_SetJointScaleByName(&self->sprite, "item_raiun_joint", scaleB.x, scaleB.y, scaleB.z);
-        SpriteSlot_SetJointScaleByName(&self->sprite, "item_me_chn6_joint", scaleC, scaleC, 1.0f);
+        self->sprite.SetJointScaleByName("item_model_joint", scaleA, scaleA, scaleA);
+        self->sprite.SetJointScaleByName("item_raiun_joint", scaleB.x, scaleB.y, scaleB.z);
+        self->sprite.SetJointScaleByName("item_me_chn6_joint", scaleC, scaleC, 1.0f);
         break;
     case ITEM_YUKI_GUMO:
-        SpriteSlot_SetJointScaleByName(&self->sprite, "item_model_joint", scaleA, scaleA, scaleA);
-        SpriteSlot_SetJointScaleByName(&self->sprite, "item_yukigumo_joint", scaleB.x, scaleB.y, scaleB.z);
-        SpriteSlot_SetJointScaleByName(&self->sprite, "item_me_chn6_joint", scaleC, scaleC, 1.0f);
+        self->sprite.SetJointScaleByName("item_model_joint", scaleA, scaleA, scaleA);
+        self->sprite.SetJointScaleByName("item_yukigumo_joint", scaleB.x, scaleB.y, scaleB.z);
+        self->sprite.SetJointScaleByName("item_me_chn6_joint", scaleC, scaleC, 1.0f);
         break;
     case ITEM_AMA_GUMO:
-        SpriteSlot_SetJointScaleByName(&self->sprite, "item_model_joint", scaleA, scaleA, scaleA);
-        SpriteSlot_SetJointScaleByName(&self->sprite, "item_amagumo_joint", scaleB.x, scaleB.y, scaleB.z);
-        SpriteSlot_SetJointScaleByName(&self->sprite, "item_me_chn6_joint", scaleC, scaleC, 1.0f);
+        self->sprite.SetJointScaleByName("item_model_joint", scaleA, scaleA, scaleA);
+        self->sprite.SetJointScaleByName("item_amagumo_joint", scaleB.x, scaleB.y, scaleB.z);
+        self->sprite.SetJointScaleByName("item_me_chn6_joint", scaleC, scaleC, 1.0f);
         break;
     }
 
@@ -393,13 +398,6 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         }
     }
 }
-
-#include "game/ItemAlias.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
     float gy;
@@ -445,7 +443,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -562,13 +560,13 @@ void Item_Tick_Kumo(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_RAI_UN:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x6C);
+            self->sprite.InitNonLoop(0x6C);
             break;
         case ITEM_YUKI_GUMO:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x6D);
+            self->sprite.InitNonLoop(0x6D);
             break;
         case ITEM_AMA_GUMO:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x6E);
+            self->sprite.InitNonLoop(0x6E);
             break;
         }
         self->sprite.flags = 4;
@@ -612,8 +610,8 @@ void Item_Tick_Kumo(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
     if (sub->fx) {
         switch (self->kind) {
         case ITEM_RAI_UN:

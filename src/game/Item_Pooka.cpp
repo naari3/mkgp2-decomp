@@ -17,14 +17,19 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
-
-struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
+#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemDispose.h"
+#include "game/ItemTicks.h"
+
+struct SpriteSlot;
 
 static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k) {
     sub->u14.size += 0.3f;
@@ -147,8 +152,8 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 2.0f);
+            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+            self->sprite.SetScale(2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY, 0);
             sub->u18.groundY = self->position.y - sub->u18.groundY;
             sub->u1C.scaleRatio = self->scale / sub->u14.size;
@@ -238,12 +243,6 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-#include "game/DrawEffectCoinFx.h"
-#include "game/DrawEffectSpawn.h"
-#include "game/SoundMgr_SE.h"
-#include "game/ItemDispose.h"
-#include "game/ItemTicks.h"
-
 static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
     DrawEffect *e;
     e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
@@ -297,7 +296,7 @@ void Item_Tick_Pooka(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x71);
+        self->sprite.InitNonLoop(0x71);
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         sub->u14.size = 1.0f;
@@ -335,10 +334,10 @@ void Item_Tick_Pooka(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     s = 1.0f / sub->u14.size;
-    SpriteSlot_SetJointScaleByName(&self->sprite, "item_left_reg_chn2_joint", s, s, s);
-    SpriteSlot_SetJointScaleByName(&self->sprite, "item_light_reg_chn3_joint", s, s, s);
-    SpriteSlot_SetJointScaleByName(&self->sprite, "item_tail_chn1_joint", s, s, s);
+    self->sprite.SetJointScaleByName("item_left_reg_chn2_joint", s, s, s);
+    self->sprite.SetJointScaleByName("item_light_reg_chn3_joint", s, s, s);
+    self->sprite.SetJointScaleByName("item_tail_chn1_joint", s, s, s);
     ItemObject_TickTimers(sub->timers);
 }

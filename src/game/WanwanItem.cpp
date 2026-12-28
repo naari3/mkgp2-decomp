@@ -7,6 +7,17 @@
 #include "game/MathLib.h"
 #include "game/Item.h"
 #include "game/KartItem.h"
+#include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
+#include "game/GameIds.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemAlias.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
+#include "game/clGame.h"
+#include "game/ItemTicks.h"
 /* The launch tick's tether and fade-out blocks. Plain static functions
  * defined ahead of WanwanItem_TickActive: they are generated (and their
  * constants pooled) first, then inlined into WanwanItem_Tick and dropped. */
@@ -98,17 +109,6 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     Slow(self);
 }
 
-#include "game/voice/RaceVoice.h"
-#include "game/ItemTracker.h"
-#include "game/GameIds.h"
-#include "game/DrawEffectCallbacks.h"
-#include "game/SoundMgr_SE.h"
-
-#include "game/ItemSpriteInline.h"
-#include "game/ItemAlias.h"
-#include "game/SpriteSlot.h"
-#include "game/clGame.h"
-
 /* The chomp (wanwan) while held and once let go. Step 1 holds it at the
  * kart's hand until the item is launched (work->launch 1) or dropped (2).
  * Step 2 runs on the ground. It homes on work->homing when it has one;
@@ -143,9 +143,9 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
     case 1:
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            self->sprite.SetScale(1.0f);
             self->sprite.animated = 1;
             self->sprite.alpha = 0.0f;
             self->subStep++;
@@ -161,7 +161,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             case 1:
                 self->sprite.animated = 1;
                 work->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+                self->sprite.SetMatrixSourceEnabled_WithReseed(0);
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &work->anchor);
                 self->step++;
                 self->subStep = 0;
@@ -186,8 +186,8 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
             self->sprite.castShadow = 1;
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 0.5f);
+            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+            self->sprite.SetScale(0.5f);
             work->timers[0] = 600;
             work->timers[1] = 30;
             work->timers[2] = 0;
@@ -219,8 +219,8 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
         Item_EaseScale(self, 1.5f);
         if (self->sprite.anim == 1 && self->sprite.state == 1) {
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
+            self->sprite.SetScale(1.0f);
         }
         if (work->timers[3] == 0) {
             SoundMgr_PlaySE_Positional(0xac, self->position, 0);
@@ -390,14 +390,12 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-#include "game/ItemTicks.h"
-
 void WanwanItem_Tick(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x4e);
+        self->sprite.InitNonLoop(0x4e);
         self->hitPriority = 4;
         self->hitState = 0;
         self->state = ITEM_STATE_ACTIVE;
@@ -432,7 +430,7 @@ void WanwanItem_Tick(ItemObject *self) {
     }
 
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     if (work->timers[0] != 0) {
         work->timers[0]--;
     }

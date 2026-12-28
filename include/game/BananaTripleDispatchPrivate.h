@@ -12,7 +12,7 @@ extern const char g_bananaHitJointName[];
 struct DrawEffect;
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 struct SpriteSlot;
 struct ItemObject;
 #include "game/MathLib.h"

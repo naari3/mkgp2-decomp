@@ -5,7 +5,7 @@
  * callbacks are defined before the dispatcher that passes them on, and the
  * colour constants come out in source order (.sdata2 0x806D28A8..0x806D28C8). */
 /* --- owned .data 0x803F7798..0x803F984C (tools/own_data.py) --- */
-#include "game/KartItemRender.h"
+#include "game/types/DrawEffect.h"
 #include <dolphin/gx/GXEnum.h>
 #include "game/types/hsd_desc.h"
 #include "game/clNormal3D.h"
@@ -546,7 +546,7 @@ extern void HSD_MObjClearOverride(void); /* no game header declares tev.c's func
 /* The kart's visual controller is destroyed here (TornadoEffect::~TornadoEffect):
  * the draw effect lets go of its callbacks and the tornado model goes. */
 TornadoEffect::~TornadoEffect() {
-    DrawEffect_ReleaseCallbackResources(effect);
+    effect->ReleaseCallbackResources();
     HSD_MObjClearOverride();
     delete model;
 }
@@ -672,44 +672,44 @@ void KartItem_RenderCb_Mode7_Pre(void) {
     HSD_MObjSetTevStageCallback(0);
 }
 
-void KartItem_DispatchEffectRenderByState(TornadoEffect *item) {
-    if (item->secondaryVisualState != 10) {
-        if (item->itemCooldown > 0) {
-            if (item->itemCooldown % 6 <= 3) {
+void TornadoEffect::DispatchEffectRenderByState() {
+    if (this->secondaryVisualState != 10) {
+        if (this->itemCooldown > 0) {
+            if (this->itemCooldown % 6 <= 3) {
                 TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_DefaultCycle_Post,
-                                   (TevStageHookFunc)KartItem_RenderCb_DefaultCycle_Pre, item->characterId);
+                                   (TevStageHookFunc)KartItem_RenderCb_DefaultCycle_Pre, this->characterId);
             }
         } else {
-            switch (item->visualState) {
+            switch (this->visualState) {
             case 1:
-                if (item->visualStateFrames % 8 <= 4) {
+                if (this->visualStateFrames % 8 <= 4) {
                     TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode1_Post,
-                                       (TevStageHookFunc)KartItem_RenderCb_Mode1_Pre, item->characterId);
+                                       (TevStageHookFunc)KartItem_RenderCb_Mode1_Pre, this->characterId);
                 }
                 break;
             case 2:
                 TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode2or4_Post,
-                                   (TevStageHookFunc)KartItem_RenderCb_Mode2or4_Pre, item->characterId);
+                                   (TevStageHookFunc)KartItem_RenderCb_Mode2or4_Pre, this->characterId);
                 break;
             case 3:
                 TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode3_Post,
-                                   (TevStageHookFunc)KartItem_RenderCb_Mode3_Pre, item->characterId);
+                                   (TevStageHookFunc)KartItem_RenderCb_Mode3_Pre, this->characterId);
                 break;
             case 4:
                 TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode2or4_Post,
-                                   (TevStageHookFunc)KartItem_RenderCb_Mode2or4_Pre, item->characterId);
+                                   (TevStageHookFunc)KartItem_RenderCb_Mode2or4_Pre, this->characterId);
                 break;
             case 5:
                 TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode5_Post,
-                                   (TevStageHookFunc)KartItem_RenderCb_Mode5_Pre, item->characterId);
+                                   (TevStageHookFunc)KartItem_RenderCb_Mode5_Pre, this->characterId);
                 break;
             case 6:
                 TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode6_Post,
-                                   (TevStageHookFunc)KartItem_RenderCb_Mode6_Pre, item->characterId);
+                                   (TevStageHookFunc)KartItem_RenderCb_Mode6_Pre, this->characterId);
                 break;
             default:
-                if (item->shadowAreaFrames > 0) {
-                    item->visualState = 7;
+                if (this->shadowAreaFrames > 0) {
+                    this->visualState = 7;
                     TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode7_Post,
                                        (TevStageHookFunc)KartItem_RenderCb_Mode7_Pre, 0);
                 }
@@ -717,7 +717,7 @@ void KartItem_DispatchEffectRenderByState(TornadoEffect *item) {
             }
         }
     }
-    switch (item->secondaryVisualState) {
+    switch (this->secondaryVisualState) {
     case 9:
         HSD_MObjSetOverride(&g_kartItemFlashMObjDesc);
         break;
@@ -725,36 +725,36 @@ void KartItem_DispatchEffectRenderByState(TornadoEffect *item) {
         HSD_MObjSetOverride(&g_kartItemFadeMObjDesc);
         break;
     default:
-        item->secondaryVisualState = 0;
+        this->secondaryVisualState = 0;
         break;
     }
 }
 
-void KartItem_EndRenderOverride(TornadoEffect *item) {
-    if (item->secondaryVisualState != 10 && (item->visualState != 0 || item->itemCooldown % 6 <= 3)) {
+void TornadoEffect::EndRenderOverride() {
+    if (this->secondaryVisualState != 10 && (this->visualState != 0 || this->itemCooldown % 6 <= 3)) {
         TevStageHook_End();
     }
-    if (item->secondaryVisualState != 0) {
+    if (this->secondaryVisualState != 0) {
         HSD_MObjSetOverride(0);
     }
 }
 
-void KartItem_FlushRenderIfReady(TornadoEffect *item) {
-    int state = item->secondaryVisualState;
+void TornadoEffect::FlushRenderIfReady() {
+    int state = this->secondaryVisualState;
 
-    if ((state == 10 || item->visualState == 0) && state != 9) {
-        KartItem_DispatchEffectRenderByState(item);
+    if ((state == 10 || this->visualState == 0) && state != 9) {
+        DispatchEffectRenderByState();
     }
 }
 
-void KartItem_FlushPendingRender(TornadoEffect *item) {
-    int state = item->secondaryVisualState;
+void TornadoEffect::FlushPendingRender() {
+    int state = this->secondaryVisualState;
 
-    if ((state == 10 || item->visualState == 0) && state != 9) {
-        if (state != 10 && (item->visualState != 0 || item->itemCooldown % 6 <= 3)) {
+    if ((state == 10 || this->visualState == 0) && state != 9) {
+        if (state != 10 && (this->visualState != 0 || this->itemCooldown % 6 <= 3)) {
             TevStageHook_End();
         }
-        if (item->secondaryVisualState != 0) {
+        if (this->secondaryVisualState != 0) {
             HSD_MObjSetOverride(0);
         }
     }

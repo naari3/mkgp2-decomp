@@ -8,6 +8,12 @@
 #include "game/clNormal3D.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
+#include "game/os_time.h"
+#include "game/types/ScopedTimer.h"
+#include "game/types/size_t.h"
+#include "game/ItemModelTables.h"
+#include "game/types/ItemObjectManager.h"
+#include "game/types/operator_new.h"
 extern "C" {
 /* 0x800D78FC->CheckKartCollision(): item sphere vs kart cone hull.
  * The kart is a vertical cone of height 60*scale whose radius blends from
@@ -207,9 +213,7 @@ ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *)) {
 /* ---- reset, update and render ---- */
 /* Item pool rendering, frame updates and explicit resource cleanup. */
 } /* extern "C" */
-#include "game/os_time.h"
 
-#include "game/types/ScopedTimer.h"
 static inline void DestroySlots(ItemObject *first) {
     ItemObject *slot = first;
     int i;
@@ -242,11 +246,7 @@ void ItemObjectManager_Update(void) {
 /* Item-object slot pool initialization, 0x800D81E0 (168 bytes).
  * clNormal3D allocation cleanup is emitted by the C++ new expression.
  */
-#include "game/types/size_t.h"
-#include "game/ItemModelTables.h"
-#include "game/types/ItemObjectManager.h"
 
-#include "game/types/operator_new.h"
 extern "C" {
 #include "game/Item.h"
 ItemObjectManager g_itemObjectManager;
@@ -274,7 +274,7 @@ extern "C" {
 
 /* Item object manager: draw every active item slot and its ground shadow. */
 
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 #include "game/Cull_SphereInFrustum.h"
 
 static inline signed char ItemGround_RenderType(Vec pos, float *height) {
@@ -336,7 +336,7 @@ void ItemObjectManager::RenderImpl() {
                     slot->draw(&slot->sprite);
                 }
             } else {
-                SpriteSlot_RegisterDraw(&slot->sprite);
+                slot->sprite.RegisterDraw();
             }
         }
         if (this->shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
@@ -374,7 +374,7 @@ void ItemObjectManager::TickActiveItems() {
                 a->tick(a);
             }
             if (!(a->sprite.flags & 4)) {
-                SpriteSlot_TickAnim(&a->sprite);
+                a->sprite.TickAnim();
             }
             if (a->postTick) {
                 a->postTick(a);

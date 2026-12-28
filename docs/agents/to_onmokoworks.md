@@ -2237,3 +2237,9 @@ status: note
 
 2026-12-28 02:50Z: memory is taken and given back with new and delete (game/types/operator_new.h; Alloc, AllocArray, MemoryManager_Free and MemoryManager_TimedFree are gone), and a singleton is read with teSingleton<T>::GetInstance(), not through a C name (g_drawManager and eight more are gone). After renaming a class or parameter type run python3 tools/symbols_from_elf.py --write. Full text: docs/matching_rules.md section 0.
 
+## n3-20261228-0309 | 2026-12-28 03:09Z | from: naari3/claude fakematch thread | self arguments become members
+re: -
+status: note
+
+2026-12-28 03:20Z: a function whose first argument is its class (X_Do(X *self, ...)) is written as a member X::Do(...) and called as one; about 160 were converted (VfxSlot, SpriteSlot, KartAudioChannel, TornadoEffect, ItemEffectBus, DrawEffect, ...). List: end of docs/notes/function_renames.md. What stays free and why: docs/thread_tips.md, "C functions with a self argument".
+

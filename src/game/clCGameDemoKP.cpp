@@ -19,6 +19,9 @@
 #include "game/clsound/ClSound.h"
 #include "game/ChallengeDemoPrivate.h"
 #include "game/types/clCGameDemo.h"
+#include "game/types/clCGameDemoKP.h"
+#include "game/StrPcbDevice.h"
+#include "game/JObjInline.h"
 /* .rodata 0x80355A58..0x80356070: this TU's pool. The constructor reaches
  * its string literals through the hoisted section base like the target. */
 extern "C" {
@@ -32,17 +35,11 @@ extern "C" {
 float g_demoKPEffectTexU = 1.0f;
 }
 
-
-#include "game/types/clCGameDemoKP.h"
-#include "game/StrPcbDevice.h"
-
 extern "C" {
 extern float g_demoKPEffectTexU;
 float g_demoKPEffectTexV;
 #include "sysdolphin/baselib/jobj.h"
 }
-
-#include "game/JObjInline.h"
 
 clCGameDemoKP::clCGameDemoKP() {
     first = 1;
@@ -228,7 +225,7 @@ int clCGameDemoKP::Update() {
         angle = 4.0f * (float)asin(c.x + c.y + c.z);
     }
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
-    TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
+    tornado->Tick(GetDisplayBufferIndex());
     Vec eye;
     Vec target;
     scene->GetEyePosition(&eye);

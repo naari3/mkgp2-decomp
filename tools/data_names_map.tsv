@@ -7642,7 +7642,7 @@ lbl_806D1208	ArenaStart
 lbl_806D120C	ArenaEnd
 lbl_806D1218	g_cardReceiptLine
 lbl_806D121C	g_cardCmdResult
-lbl_806D1226	g_cardReceiptTestFlag
+lbl_806D1226	g_cardDispenserEmpty
 lbl_806D122C	g_cardSaveStartTick
 lbl_806D1230	Sci2Card_BuildRetryReceiptLine_bss_806D1230
 lbl_806D1237	Sci2Card_BuildRetryReceiptLine_bss_806D1237

@@ -40,7 +40,7 @@ struct ItemObject {
     /* 0x00C */ int released;
     /* 0x010 */ int variant;
     /* 0x014 */ SpriteSlot sprite;
-    /* 0x078 */ void (*draw)(void *arg);  /* replaces SpriteSlot_RegisterDraw */
+    /* 0x078 */ void (*draw)(void *arg);  /* replaces SpriteSlot::RegisterDraw */
     /* 0x07C */ void *drawArg;  /* passed to draw instead of &sprite */
     /* 0x080 */ unsigned char pad_080[0xC];
     /* 0x08C */ signed char hitPriority;  /* the lower one is pushed away */

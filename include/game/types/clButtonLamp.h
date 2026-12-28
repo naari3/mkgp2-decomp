@@ -3,9 +3,8 @@
 
 /*
  * clButtonLamp (its constructor prints "clButtonLamp _ct"): the two cabinet
- * button lamps, a singleton behind clButtonLamp_GetInstance
- * (game/clButtonLamp.cpp). Each frame StatusOutput_Update
- * (game/clButtonLamp.cpp) turns mode[] into on/off states and sends
+ * button lamps, a singleton behind GetInstance
+ * (game/clButtonLamp.cpp). Each frame Update turns mode[] into on/off states and sends
  * them to the PCB through StrPcb::SetStatusBits / StrPcb::ClearStatusBits.
  * 0x14 bytes.
  *
@@ -26,7 +25,7 @@ enum {
 };
 
 struct clButtonLamp {
-    unsigned char enabled;  /* StatusOutput_Update does nothing while 0 */
+    unsigned char enabled;  /* Update does nothing while 0 */
     int frame;              /* 0..59 */
     int mode[2];            /* per lamp, LAMP_* */
     bool out[2];            /* the state last sent */
@@ -49,23 +48,20 @@ struct clButtonLamp {
         status = 0;
         DebugPrintf("clButtonLamp _ct\n");
     }
+    void Update();
+    static void Destroy(void);
+    static clButtonLamp *GetInstance(void);
 };
-
-extern "C" {
-clButtonLamp *clButtonLamp_GetInstance(void);
-void clButtonLamp_Destroy(void);
-void StatusOutput_Update(clButtonLamp *self);
-}
 
 /* Set lamp 0 (LAMP_*), as the card and continue screens do each frame. */
 inline void ButtonLamp_SetMode(int mode) {
-    clButtonLamp *lamp = clButtonLamp_GetInstance();
+    clButtonLamp *lamp = clButtonLamp::GetInstance();
     lamp->mode[0] = mode;
 }
 
 /* The same for lamp 1. */
 inline void ButtonLamp_SetMode1(int mode) {
-    clButtonLamp *lamp = clButtonLamp_GetInstance();
+    clButtonLamp *lamp = clButtonLamp::GetInstance();
     lamp->mode[1] = mode;
 }
 

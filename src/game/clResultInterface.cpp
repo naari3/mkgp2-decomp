@@ -12,9 +12,9 @@ clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
-    clButtonLamp_GetInstance();
-    clButtonLamp_GetInstance()->SetEnabled(1);
-    clButtonLamp_GetInstance()->SetStatus(1);
+    clButtonLamp::GetInstance();
+    clButtonLamp::GetInstance()->SetEnabled(1);
+    clButtonLamp::GetInstance()->SetStatus(1);
     FlashFx_GetInstance();
     ItemDisplay_GetOrCreate();
     g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
@@ -25,8 +25,8 @@ clResultInterface::~clResultInterface() {
         g_timerDisp = 0;
     }
     SpriteHandle_TeardownHook();
-    clButtonLamp_GetInstance()->SetStatus(0);
-    clButtonLamp_Destroy();
+    clButtonLamp::GetInstance()->SetStatus(0);
+    clButtonLamp::Destroy();
     FlashFx_Destroy();
     ItemDisplay_Destroy();
 }
@@ -59,7 +59,7 @@ void clResultInterface::Update() {
             state = RESULT_CARD_EJECT;
         }
         UpdateScenes();
-        StatusOutput_Update(clButtonLamp_GetInstance());
+        clButtonLamp::GetInstance()->Update();
     }
 }
 void clResultInterface::Draw() {

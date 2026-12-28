@@ -20,7 +20,7 @@ typedef struct CardBackup {
     /* 0x004 */ OSCalendarTime savedAt; /* when the player record was captured (Backup.cpp) */
     /* 0x02C */ PlayerData player;
     /* 0x208 */ int printCount; /* cards written since the last cleaning, capped at 200; the boot printer check asks for cleaning at 100 */
-    /* 0x20C */ unsigned char receiptTest; /* set when the printer cleaning or reset failed; boot turns the receipt test back on (g_cardReceiptTestFlag) */
+    /* 0x20C */ unsigned char dispenserEmpty; /* the dispenser ran out of new cards; boot sets g_cardDispenserEmpty from it */
 } CardBackup;
 
 typedef char CardBackup_size_check[sizeof(CardBackup) == 0x210 ? 1 : -1];

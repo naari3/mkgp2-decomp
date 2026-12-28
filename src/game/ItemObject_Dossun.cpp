@@ -8,7 +8,8 @@
 #include "game/DrawEffectAccess.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 
 /* Dossun_State2_Drop (0x800ED010): drop state of the Dossun (Thwomp)
  * item. Sub-state 0 finds the ground under the item, sub-state 1 waits
@@ -18,7 +19,17 @@
 
 #include "game/ItemFinish.h"
 #include "game/Item.h"
-
+#include "game/SoundMgr_SE.h"
+#include "game/ItemHitRegistry.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/DrawEffectItemFx.h"
+#include "game/ItemAlias.h"
+#include "game/types/DrawEffect.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 /* A plain static helper of ItemObject_Tick_Kind3b_Dossun, inlined there:
  * defined here, its constants open the unit's pool. */
@@ -146,17 +157,6 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
  * back into the drop state. */
 
 struct Vec;
-#include "game/SoundMgr_SE.h"
-#include "game/ItemHitRegistry.h"
-#include "game/DrawEffectCallbacks.h"
-#include "game/DrawEffectItemFx.h"
-#include "game/ItemAlias.h"
-#include "game/types/DrawEffect.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 static inline float Dossun_ClampPitch(float p) {
     if (0.17453289f < FAbs_FloatAsDouble(p)) {
@@ -178,7 +178,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
         case ITEM_STEP_SETUP:
             w->buildMtx = 0;
             Item_BeginFadeIn(self);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(-1.0f, 2.8797927f, 1.0f, self, 1);
@@ -271,7 +271,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                 w->landed = 0;
                 w->hitKart = 0;
                 w->stopped = 0;
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+                self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
                 self->mode = 1;
             case 1:
                 break;
@@ -327,7 +327,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
         case 3:
             switch (self->mode) {
             case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+                self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
                 self->mode = 1;
             case 1:
                 break;
@@ -414,8 +414,8 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         w->active = 1;
-        SpriteSlot_InitNonLoop(&self->sprite, 0x3F);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop(0x3F);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         w->buildMtx = 1;
         Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:

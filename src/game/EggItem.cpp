@@ -21,7 +21,8 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/clGame.h"
@@ -35,9 +36,9 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-struct ItemWorkCommon;
 #include "game/ShellPile.h"
 #include "game/ItemTicks.h"
+struct ItemWorkCommon;
 
 extern const char g_goroEggJointName[]; /* "item_goro_egg" joint name */
 extern const char g_goroEggShardJointName[]; /* "item_goro_egg_hahen" joint name */
@@ -308,9 +309,9 @@ void EggItem_Dispatch(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x3c);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggJointName, JOBJ_HIDDEN, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggShardJointName, JOBJ_HIDDEN, 1);
+        self->sprite.InitNonLoop(0x3c);
+        self->sprite.SetJointVisibilityByName(g_goroEggJointName, JOBJ_HIDDEN, 0);
+        self->sprite.SetJointVisibilityByName(g_goroEggShardJointName, JOBJ_HIDDEN, 1);
         Item_StartActiveWithPriority(self, 4);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
@@ -345,7 +346,7 @@ void EggItem_Dispatch(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     if (sub->timers[0] != 0) {
         sub->timers[0] = sub->timers[0] - 1;
     }

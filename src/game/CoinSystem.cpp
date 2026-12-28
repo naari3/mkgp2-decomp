@@ -19,6 +19,18 @@
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/Coin.h"
+#include "game/types/ScopedTimer.h"
+#include "game/types/GXChannel.h"
+#include "game/JObjNav.h"
+#include "game/Matrix44Inline.h"
+#include "game/types/MtxTypes.h"
+#include "game/types/RoundResult.h"
+#include "game/clGame.h"
+#include "game/types/operator_new.h"
+#include "game/types/size_t.h"
+#include "game/singleton.h"
+#include "game/speed_curves.h"
+#include "game/ItemBoxSpawn.h"
 
 extern "C" {
 clNormal3D *g_itemCoinModel;
@@ -38,16 +50,6 @@ void CoinSystem_RespawnWaitingCoins(void);
 void CoinRows_CollectAll(void);
 void CoinRows_Draw(void);
 }
-
-#include "game/types/ScopedTimer.h"
-
-#include "game/types/GXChannel.h"
-
-
-#include "game/JObjNav.h"
-
-#include "game/Matrix44Inline.h"
-
 
 extern "C" void CoinSystem_RespawnWaitingCoins(void)
 {
@@ -183,15 +185,8 @@ extern "C" void CoinRows_DrawTimed(void)
  *   0 respawn wait, 1 rise, 2 idle spin, 3 collected (sparkle + count),
  *   4 gone, 5/8 drop delay, 6/9 drop flight, 7/10 homing to the kart. */
 
-
-#include "game/types/MtxTypes.h"
-
-#include "game/types/RoundResult.h"
-
 unsigned char g_coinChallengeBonusPending[8];
-#include "game/clGame.h"
 int g_coinsCollectedBySlot[4];
-
 
 #define COIN_HOMING_BIT 0x400000000000ULL
 
@@ -514,7 +509,6 @@ void CoinSystem_UpdateAll(void) {
  * 0x8013A534..0x8013A5BC: timed coin system update.
  */
 
-
 extern "C" {
 
 }
@@ -581,8 +575,6 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
  * 0x8013A6F8..0x8013A778: coin system shutdown.
  */
 
-#include "game/types/operator_new.h"
-
 extern "C" void CoinSystem_Shutdown(void)
 {
     if (g_itemCoinModel) delete g_itemCoinModel;
@@ -596,10 +588,7 @@ extern "C" void CoinSystem_Shutdown(void)
     g_coinRowCount = 0;
 }
 
-#include "game/types/size_t.h"
-#include "game/singleton.h"
 /* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
-#include "game/speed_curves.h"
 /* Three zero floats after the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
@@ -611,7 +600,6 @@ static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
  * (i, offset, cursor) and increment order fix the register assignment.
  */
 /* TU-local observed ownership and coin-row layouts. */
-#include "game/ItemBoxSpawn.h"
 extern "C" {
 struct clRankLog;
 #include "game/SpriteGroupCreate.h"

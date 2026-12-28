@@ -51,9 +51,9 @@ void SetRumbleOutput(unsigned int ch, bool on) {
 
 static inline void RumbleApply(RumbleState *r) {
     if (r->useJvs) {
-        clButtonLamp_GetInstance()->SetLamp0(r->out[0]);
-        clButtonLamp_GetInstance()->SetLamp1(r->out[1]);
-        StatusOutput_Update(clButtonLamp_GetInstance());
+        clButtonLamp::GetInstance()->SetLamp0(r->out[0]);
+        clButtonLamp::GetInstance()->SetLamp1(r->out[1]);
+        clButtonLamp::GetInstance()->Update();
     } else {
         unsigned char on = 0, off = 0;
         if (r->out[0]) {
@@ -90,8 +90,6 @@ inline void RumbleState::operator delete(void *p) {
 
 static inline void Rumble_Tick(RumbleState *r) {
     int ch;
-    /* r->mode[ch], r->timer[ch], r->duration[ch] compile differently (tried
-     * 2026-12-25): the cursor is the original's. */
     for (ch = 0; ch < 2; ++ch) {
         switch (r->mode[ch]) {
         case RUMBLE_FLASH:

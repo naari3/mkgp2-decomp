@@ -1,11 +1,10 @@
 /* Inflate a zlib stream (after an 8-byte header) from src into dst, staging
  * input and output through two static 0x6000-byte buffers. */
 #include "zlib.h"
+#include "game/types/mem_fns.h"
 
 extern unsigned char g_zlibInBuf[0x6000];  /* input staging buffer */
 extern unsigned char g_zlibOutBuf[0x6000];  /* output staging buffer */
-
-#include "game/types/mem_fns.h"
 
 extern "C" void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen)
 {

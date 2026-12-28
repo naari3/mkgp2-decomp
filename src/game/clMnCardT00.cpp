@@ -48,7 +48,7 @@ void clMnCardT00::CleanCard() {
         cursor = 1;
     }
     YesNo_SetChoice(cursor);
-    done = card_cleaning_state_machine();
+    done = card_insert_state_machine();
     if (input->IsPressed(g_mnProceedButtons[0])) {
         if (cursor == 1) {
             state = STATE_FINISH_CLEANING;
@@ -213,7 +213,7 @@ void clMnCardT00::ReadCard() {
         if (MsgPopup_GetCurrent() == -1) {
             timer = g_cardMenuRetryTimeouts[0] + 1;
             YesNo_ShowButtonText(1);
-            card_send_cleaning_cmd_init();
+            card_send_insert_cmd_init();
             reading = 0;
             state = STATE_CLEAN;
             subState = READ_WAIT;
@@ -251,7 +251,7 @@ void clMnCardT00::Update() {
         if (g_yesNoHideButtonText) {
             YesNo_ShowButtonText(0);
         }
-        card_send_cleaning_cmd_init();
+        card_send_insert_cmd_init();
         fader->Set(0, 30, 30);
         this->state = STATE_FADE_IN;
         break;
@@ -265,7 +265,7 @@ void clMnCardT00::Update() {
         CleanCard();
         break;
     case STATE_FINISH_CLEANING:
-        if (card_cleaning_state_machine() == 1) {
+        if (card_insert_state_machine() == 1) {
             switch (CardErr_CheckCleaning(Sci2Card_GetPrintErrorCode(), 0)) {
             case CARDACT_NONE:
                 MsgPopup_Close();

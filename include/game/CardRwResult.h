@@ -57,7 +57,7 @@ enum CardCmdSubStep {
     CARDCMD_PRINT = 1,            /* the receipt line */
     CARDCMD_EJECT_START = 2,
     CARDCMD_EJECT = 3,            /* the eject is under way */
-    CARDCMD_CLEANING = 4,
+    CARDCMD_DISPENSE = 4,         /* a new card is dispensed */
     CARDCMD_DONE = 5
 };
 
@@ -78,7 +78,7 @@ enum CardCmdRetries {
 /* g_cardSaveStep: which half of the card save CardSave_Tick runs. */
 enum CardSaveStep {
     CARDSAVE_START = 0,   /* CardSave_Tick_CaptureAndStart: snapshot the player and start the write */
-    CARDSAVE_CLEANING = 1 /* CardSave_Tick_PollCleaningResult */
+    CARDSAVE_DISPENSE = 1 /* CardSave_Tick_PollDispenseResult: dispense the new card, then stock the next */
 };
 
 /* g_cardReceiptMode (the mode Sci2Card_PrintReceipt_StartFlow takes): which

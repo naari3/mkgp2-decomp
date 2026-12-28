@@ -151,11 +151,10 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         }
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
         joint.y +=
-            self->scale +
-            (state->u18.lift + kMameBlockCharacterLift[KartCharacterParam_GetIdentityIndex(state->target)]);
+            self->scale + (state->u18.lift + kMameBlockCharacterLift[state->target->GetIdentityIndex()]);
         Vec3_Lerp(&self->position, joint, self->position, state->u14.t);
         if (state->u18.lift <= 0.0f) {
-            result = KartItem_QueryEffectStateFromIse(state->target);
+            result = state->target->QueryEffectStateFromIse();
             KartItem_ApplyEffectToTarget(self, state->target, result);
             switch (result) {
             case ITEMCOLL_HIT:
@@ -313,7 +312,8 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
 }
 
 float g_mameBlockHeldScale = 2.0f;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
@@ -337,7 +337,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     switch (state->launch) {
     case 1:
         self->sprite.animated = 1;
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(0);
         self->sprite.alpha = 1.0f;
         state->launch = 0;
         Item_InitLaunchFromKart(5.0f, 0.0f, self, &state->anchor);
@@ -359,7 +359,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
     ItemWorkCommon *state = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x85);
+        self->sprite.InitNonLoop(0x85);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
@@ -401,6 +401,6 @@ void Item_Tick_MameBlock(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(state->timers);
 }

@@ -1,84 +1,84 @@
-#include "game/VfxSlot.h"
 #include "game/types/VfxSlot.h"
 #include "game/types/Vec.h"
 #include "game/ItemModelTables.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/MathLib.h"
 #include "game/types/teSingleton.h"
+#include "game/types/cLNormal3DWrap_Slot.h"
+#include "game/types/clDrawManager.h"
+#include "game/cLNormal3DWrap.h"
+#include "game/clDrawManager.h"
 class clDrawManager;
 
 struct cLNormal3DWrap_Slot;
-#include "game/types/cLNormal3DWrap_Slot.h"
-#include "game/types/clDrawManager.h"
 
-void VfxSlot_ResolveJoint(VfxSlot *vfx, const char *joint) {
-    if (vfx->slot != 0) {
-        vfx->slot->ResolveJoint(joint);
+void VfxSlot::ResolveJoint(const char *joint) {
+    if (this->slot != 0) {
+        this->slot->ResolveJoint(joint);
     }
 }
 
-void VfxSlot_SetUVScroll(void *slot, float dx, float dy) {
-    SpriteSlot_SetTranslateDxDy((struct SpriteSlot *)slot, dx, dy);
+void VfxSlot::SetUVScroll(float dx, float dy) {
+    ((SpriteSlot *)this)->SetTranslateDxDy(dx, dy);
 }
 
 /* Attach or detach the VfxSlot's own matrix as its model's matrix source. */
 
-#include "game/cLNormal3DWrap.h"
-
-void VfxSlot_SetMatrixSourceEnabled(VfxSlot *self, signed char enable) {
-    cLNormal3DWrap_Slot *model = self->slot;
+void VfxSlot::SetMatrixSourceEnabled(signed char enable) {
+    cLNormal3DWrap_Slot *model = this->slot;
 
     if (model != 0) {
         if (enable) {
-            model->SetMatrixSource(self->mtx);
+            model->SetMatrixSource(this->mtx);
         } else {
             model->ClearMatrixSource();
         }
     }
 }
 
-void VfxSlot_SetScaleVec3(VfxSlot *vfx, float x, float y, float z) {
-    if (vfx->slot != 0) {
-        vfx->slot->SetScale(x, y, z);
+void VfxSlot::SetScaleVec3(float x, float y, float z) {
+    if (this->slot != 0) {
+        this->slot->SetScale(x, y, z);
     }
 }
 
 /* Uniform scale on a bound VfxSlot's model. */
 
-void VfxSlot_SetScaleUniform(float scale, VfxSlot *self) {
-    cLNormal3DWrap_Slot *model = self->slot;
+void VfxSlot::SetScaleUniform(float scale) {
+    cLNormal3DWrap_Slot *model = this->slot;
 
     if (model != 0) {
         model->SetScale(scale, scale, scale);
     }
 }
 
-void VfxSlot_SetRotationZ(float rotation, VfxSlot *vfx) {
-    if (vfx->slot != 0) {
-        vfx->slot->SetRotationZ(rotation);
+void VfxSlot::SetRotationZ(float rotation) {
+    if (this->slot != 0) {
+        this->slot->SetRotationZ(rotation);
     }
 }
 
 /* Rotate a bound VfxSlot's model from a vector. */
 
-void VfxSlot_SetRotationXYZFromVec(VfxSlot *self, Vec rot) {
-    cLNormal3DWrap_Slot *model = self->slot;
+void VfxSlot::SetRotationXYZFromVec(Vec rot) {
+    cLNormal3DWrap_Slot *model = this->slot;
 
     if (model != 0) {
         model->SetRotation(rot.x, rot.y, rot.z);
     }
 }
 
-void VfxSlot_SetRotationXYZ(VfxSlot *vfx, float x, float y, float z) {
-    if (vfx->slot != 0) {
-        vfx->slot->SetRotation(x, y, z);
+void VfxSlot::SetRotationXYZ(float x, float y, float z) {
+    if (this->slot != 0) {
+        this->slot->SetRotation(x, y, z);
     }
 }
 
 /* Position a bound VfxSlot's model from a vector. */
 
-void VfxSlot_SetPositionFromVec(VfxSlot *self, Vec pos) {
-    cLNormal3DWrap_Slot *model = self->slot;
+void VfxSlot::SetPositionFromVec(Vec pos) {
+    cLNormal3DWrap_Slot *model = this->slot;
 
     if (model != 0) {
         model->SetPosition(pos.x, pos.y, pos.z);
@@ -87,16 +87,16 @@ void VfxSlot_SetPositionFromVec(VfxSlot *self, Vec pos) {
 
 /* VfxSlot animation speed/frame setters; no-ops while the slot is unbound. */
 
-void VfxSlot_SetAnimSpeed(VfxSlot *self, float speed) {
-    if (self->slot != 0) {
-        self->scale = speed;
+void VfxSlot::SetAnimSpeed(float speed) {
+    if (this->slot != 0) {
+        this->scale = speed;
     }
 }
 
-void VfxSlot_SetAnimFrame(VfxSlot *self, float frame) {
-    if (self->slot != 0) {
-        self->animDone = 0;
-        self->animFrame = frame;
+void VfxSlot::SetAnimFrame(float frame) {
+    if (this->slot != 0) {
+        this->animDone = 0;
+        this->animFrame = frame;
     }
 }
 
@@ -105,10 +105,10 @@ void VfxSlot_SetAnimFrame(VfxSlot *self, float frame) {
 extern "C" clNormal3DNodeManager *g_normal3DWrapMgr;
 struct clNormal3DNodeManager;
 
-void VfxSlot_Release(VfxSlot *self) {
-    if (self->slot != 0) {
-        cLNormal3DWrap_Mgr_ReleaseSlot(g_normal3DWrapMgr, self->slot);
-        self->slot = 0;
+void VfxSlot::Release() {
+    if (this->slot != 0) {
+        cLNormal3DWrap_Mgr_ReleaseSlot(g_normal3DWrapMgr, this->slot);
+        this->slot = 0;
     }
 }
 
@@ -116,7 +116,6 @@ void VfxSlot_Release(VfxSlot *self) {
  * position. Flag bits: 1 = no depth bias, 2 = hidden, 8 = fixed position. */
 
 void VfxSlot_Render(VfxSlot *self);
-#include "game/clDrawManager.h"
 
 void VfxSlot_RegisterDraw(VfxSlot *self) {
     Vec pos;
@@ -152,38 +151,38 @@ void VfxSlot_Render(VfxSlot *self) {
     model->Render();
 }
 
-/* Same guarded operation as VfxSlot_SetAnimFrame. */
-void VfxSlot_TickAnim(VfxSlot *self, int update) {
-    if (self->slot != 0) {
-        switch (g_effectModelTable[(unsigned char)self->resource].mode) {
+/* Same guarded operation as VfxSlot::SetAnimFrame. */
+void VfxSlot::TickAnim(int update) {
+    if (this->slot != 0) {
+        switch (g_effectModelTable[(unsigned char)this->resource].mode) {
         case 0:
-            if (update && self->visible) {
-                self->slot->AdvanceAnimFrame();
+            if (update && this->visible) {
+                this->slot->AdvanceAnimFrame();
             }
             break;
         case 1:
-            switch ((signed char)self->animDone) {
+            switch ((signed char)this->animDone) {
             case 0:
-                self->animFrame += self->scale;
-                if (g_effectModelTable[(unsigned char)self->resource].lastFrame <= self->animFrame) {
-                    self->animFrame = g_effectModelTable[(unsigned char)self->resource].lastFrame;
-                    if (g_effectModelTable[(unsigned char)self->resource].loop) {
-                        self->animDone = 2;
+                this->animFrame += this->scale;
+                if (g_effectModelTable[(unsigned char)this->resource].lastFrame <= this->animFrame) {
+                    this->animFrame = g_effectModelTable[(unsigned char)this->resource].lastFrame;
+                    if (g_effectModelTable[(unsigned char)this->resource].loop) {
+                        this->animDone = 2;
                     } else {
-                        self->animDone = 1;
+                        this->animDone = 1;
                     }
                 }
                 break;
             case 2:
-                VfxSlot_SetAnimFrame(self, 0.0f);
+                SetAnimFrame(0.0f);
                 break;
             case 1:
             default:
                 break;
             }
-            if (update && self->visible) {
-                cLNormal3DWrap_Slot *effect = self->slot;
-                effect->SetAnimFrame(self->animFrame);
+            if (update && this->visible) {
+                cLNormal3DWrap_Slot *effect = this->slot;
+                effect->SetAnimFrame(this->animFrame);
                 effect->SetAnimSpeed(0.0f);
                 effect->AdvanceAnimFrame();
             }
@@ -197,49 +196,49 @@ void VfxSlot_TickAnim(VfxSlot *self, int update) {
 
 struct clNormal3DNodeManager;
 
-void VfxSlot_BindResource(VfxSlot *self, int resource) {
-    self->active = 0;
-    self->kind = 0x11;
-    self->resource = resource;
-    self->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource & 0xFF, 1);
-    self->slot->SetAnimSpeed(0.0f);
-    self->scale = 1.0f;
-    self->visible = 1;
-    self->alpha = 1.0f;
-    Vec3_Set(&self->color, 1.0f, 1.0f, 1.0f);
-    if (self->slot != 0) {
-        self->animDone = 0;
-        self->animFrame = 0.0f;
+void VfxSlot::BindResource(int resource) {
+    this->active = 0;
+    this->kind = 0x11;
+    this->resource = resource;
+    this->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource & 0xFF, 1);
+    this->slot->SetAnimSpeed(0.0f);
+    this->scale = 1.0f;
+    this->visible = 1;
+    this->alpha = 1.0f;
+    Vec3_Set(&this->color, 1.0f, 1.0f, 1.0f);
+    if (this->slot != 0) {
+        this->animDone = 0;
+        this->animFrame = 0.0f;
     }
-    self->draw = VfxSlot_RegisterDraw;
+    this->draw = VfxSlot_RegisterDraw;
 }
 
-/* Bind a VFX slot to a model resource like VfxSlot_BindResource; an unlit
+/* Bind a VFX slot to a model resource like VfxSlot::BindResource; an unlit
  * slot (lit == 0) also gets render flag 0x800. */
 
-void VfxSlot_BindResourceEx(VfxSlot *self, unsigned int resource, int lit) {
+void VfxSlot::BindResourceEx(unsigned int resource, int lit) {
     cLNormal3DWrap_Slot *slot;
 
-    self->active = 0;
+    this->active = 0;
     if (lit == 0) {
-        self->kind = 0x10;
+        this->kind = 0x10;
     } else {
-        self->kind = 0x11;
+        this->kind = 0x11;
     }
-    self->resource = resource;
-    self->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource & 0xFF, 1);
-    slot = self->slot;
+    this->resource = resource;
+    this->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource & 0xFF, 1);
+    slot = this->slot;
     if (lit == 0) {
         slot->SetRenderFlags(0x800);
     }
     slot->SetAnimSpeed(0.0f);
-    self->scale = 1.0f;
-    self->visible = 1;
-    self->alpha = 1.0f;
-    Vec3_Set(&self->color, 1.0f, 1.0f, 1.0f);
-    if (self->slot != 0) {
-        self->animDone = 0;
-        self->animFrame = 0.0f;
+    this->scale = 1.0f;
+    this->visible = 1;
+    this->alpha = 1.0f;
+    Vec3_Set(&this->color, 1.0f, 1.0f, 1.0f);
+    if (this->slot != 0) {
+        this->animDone = 0;
+        this->animFrame = 0.0f;
     }
-    self->draw = VfxSlot_RegisterDraw;
+    this->draw = VfxSlot_RegisterDraw;
 }

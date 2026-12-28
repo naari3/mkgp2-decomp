@@ -13,13 +13,12 @@
 
 #include "game/types/Vec.h"
 #include "game/types/ZoneVolume.h"
+#include "game/types/operator_new.h"
 
 extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/clCSSceneCreators.h"
 }
-
-#include "game/types/operator_new.h"
 
 void ZoneVolume::Draw() {}
 

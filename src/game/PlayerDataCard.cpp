@@ -31,19 +31,8 @@ extern "C" {
 extern const char cardPool[];
 class clRankLog;
 #include "game/types/teSingleton.h"
-class clRankLog;
 #include "game/clGame.h"
 #include "game/CardFieldTags.h"
-}
-
-/* Defined further down. PlayerDataCard.h has the callers' unsigned char view,
- * which this file cannot include beside the definition. */
-struct PlayerData;
-
-/* card_unpack and card_pack test the rank through a byte: with the int
- * result used directly, card_unpack's code changes. */
-static inline unsigned char RankReached(PlayerData *p, int cc, int cup, int round) {
-    return PlayerData_HasReachedRound(p, cc, cup, round);
 }
 
 static inline unsigned char AllCupsCleared(PlayerData *p, int cc) {
@@ -52,7 +41,7 @@ static inline unsigned char AllCupsCleared(PlayerData *p, int cc) {
         if (cup == CUP_RB) {
             continue;
         }
-        if (!RankReached(p, cc, cup, 3)) {
+        if (!PlayerData_HasReachedRound(p, cc, cup, 3)) {
             ok = 0;
             break;
         }
@@ -341,7 +330,7 @@ extern "C" int card_pack(PlayerData *self, unsigned char *out, int mode) {
     bitpack_write_field(&pack, self->kart, messages + 0x1638, 0);
     int count = 0;
     for (int cup = 1; cup < 8; cup++) {
-        if (RankReached(self, g_ccClass, cup, 0) == 1) {
+        if (PlayerData_HasReachedRound(self, g_ccClass, cup, 0) == 1) {
             count++;
         }
     }

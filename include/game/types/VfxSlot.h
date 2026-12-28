@@ -10,7 +10,7 @@ struct VfxSlot {
     /* 0x000 */ unsigned char active;  /* also: flags */
     /* 0x001 */ unsigned char kind;
     /* 0x002 */ unsigned char pad_002[0x2];
-    /* 0x004 */ struct cLNormal3DWrap_Slot *slot;  /* the model slot VfxSlot_BindResource acquires */
+    /* 0x004 */ struct cLNormal3DWrap_Slot *slot;  /* the model slot VfxSlot::BindResource acquires */
     /* 0x008 */ signed char resource;
     /* 0x009 */ unsigned char pad_009[0x1];
     /* 0x00A */ unsigned char animDone;  /* also: playing */
@@ -27,6 +27,23 @@ struct VfxSlot {
     /* 0x064 */ void (*draw) (struct VfxSlot *self);
     /* 0x068 */ void *drawArg;  /* passed to draw instead of the slot */
     /* 0x06C */ Vec fixedPos;
+
+    void ResolveJoint(const char *joint);
+    void SetUVScroll(float dx, float dy);
+    void SetMatrixSourceEnabled(signed char enable);
+    void SetScaleVec3(float x, float y, float z);
+    void SetScaleUniform(float scale);
+    void SetRotationZ(float rotation);
+    void SetRotationXYZFromVec(Vec rot);
+    void SetRotationXYZ(float x, float y, float z);
+    void SetAnimSpeed(float speed);
+    void SetAnimFrame(float frame);
+    void Release();
+    void TickAnim(int update);
+    void BindResource(int resource);
+    void BindResourceEx(unsigned int resource, int lit);
+
+    void SetPositionFromVec(Vec pos);
 };
 
 #endif /* GAME_TYPES_VFXSLOT_H */

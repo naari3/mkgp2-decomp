@@ -29,7 +29,7 @@ struct KartDriver *RaceSlot_GetDriverPtr(int slot);
 int RaceSlot_SetDriverPtr(int slot, struct KartDriver *driver);
 int GetKartStartSlot(int);
 struct clCarObject *GetPlayerCarObject(void);
-struct RaceContextSlot *GetRaceContextPtr(void);
+struct RaceContextArray *GetRaceContextPtr(void);
 int GetStartPosition(int idx, float *x, float *y, float *z);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char IsRaceStarted(void);

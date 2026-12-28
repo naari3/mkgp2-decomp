@@ -1009,7 +1009,7 @@ void clRankLog::UpdatePerFrame() {
     pos.y = m[1][3];
     pos.z = m[2][3];
     speed = car->GetCurrentSpeed();
-    maxSpeed = KartItem_GetMaxSpeedWithBonus(car);
+    maxSpeed = car->GetMaxSpeedWithBonus();
     if (g_airStateFrames == -1) {
         g_rankLogPrevAir = air;
         g_airStateFrames = 0;

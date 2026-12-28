@@ -6,7 +6,8 @@
 #include "game/ItemTimer.h"
 #include "game/types/BobItemWork.h"
 #include "game/types/Vec.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 
 /* Item_NiseMarioCoin_FloatSine: state tick of a floating item that bobs up and down on a
@@ -202,7 +203,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         case 1:
             self->sprite.animated = 1;
             sub->launch = 0;
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
             Item_NextStep(self);
             break;
@@ -223,7 +224,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x82);
+        self->sprite.InitNonLoop(0x82);
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -269,6 +270,6 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

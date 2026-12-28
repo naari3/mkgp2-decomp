@@ -61,7 +61,7 @@ struct clActionDelay;
 
 /* EffectSteering::inputMode: which action initStandard binds to `input`.
  * VIBRATE runs for its own frame count, VIBRATE_UNTIMED for the whole
- * effect (EffectSteering_InitForVibrate_Untimed). No Init function sets
+ * effect (EffectSteering::InitForVibrate_Untimed). No Init function sets
  * INPUT_VISCOSITY. */
 enum ESInputMode {
     ESINPUT_NONE = 0,
@@ -95,6 +95,20 @@ struct EffectSteering {
     EffectSteering(clCarObject *, unsigned char);
     ~EffectSteering();
     inline float Speed();
+
+    void ReleaseAndClear();
+    unsigned char HasContent();
+    float TickAndGet();
+    int InitForDelay(int sample_count, float duration);
+    int InitForScale(float duration, float value);
+    int InitForShake(float duration, float value, float cycle, float final_value);
+    int InitForSplit(int value, float duration);
+    void SetInputViscosityTarget(float value);
+    int InitForViscosity(float duration, float value8, float value10, float valueC, float value14, float value18);
+    int InitForViscosity_Uniform(float duration, float uniform_value, float value18);
+    int InitForVibrate_Untimed(float duration, float value);
+    int InitForVibrate(float duration, float value, float input_duration);
+    int InitForLock(float duration, float value);
 };
 
 } /* extern "C++" */

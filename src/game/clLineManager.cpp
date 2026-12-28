@@ -53,21 +53,21 @@ extern "C" void *CourseData_GetOrCreate(int first, int second, int third) {
     return CourseData_Current();
 }
 
-extern "C" Waypoint *CourseData_GetPath(clLineManager *p, int idx) {
+Waypoint *clLineManager::GetPath(int idx) {
     if (idx < 0 || idx >= 6) return 0;
-    return ((Waypoint **)p->keys)[idx];
+    return ((Waypoint **)this->keys)[idx];
 }
 
-extern "C" void *CourseData_GetDefaultPathKey(clLineManager *p) {
-    return ((void **)p->keys)[6];
+void *clLineManager::GetDefaultPathKey() {
+    return ((void **)this->keys)[6];
 }
 
-extern "C" int CourseData_ResolveByKey(clLineManager *p, const Waypoint *path) {
-    Waypoint **keys = (Waypoint **)p->keys;
+int clLineManager::ResolveByKey(const Waypoint *path) {
+    Waypoint **keys = (Waypoint **)this->keys;
     int i;
     for (i = 0; keys[i] != 0; i++) {
         if (keys[i] == path) {
-            return p->values[i];
+            return this->values[i];
         }
     }
     return -1;

@@ -18,7 +18,7 @@ struct clFRnkDisp : clCDispInterface {
         PHASE_SLIDE_OUT = 4,
         PHASE_HIDDEN = 5
     };
-    /* state: clFRnkDisp_UpdateReaction moves the face to the centre
+    /* state: UpdateReaction moves the face to the centre
      * while the hit icon (faceEffect) plays, then back */
     enum State {
         STATE_IDLE = 0,
@@ -38,8 +38,9 @@ struct clFRnkDisp : clCDispInterface {
     std::auto_ptr<clFloatCounter> fade, scale;
     KartDriver *render;
     int state;
-    int selected;       /* the reaction faceEffect shows (clFRnkDisp_UpdateReaction) */
+    int selected;       /* the reaction faceEffect shows (UpdateReaction) */
     float x, y, vx, vy;
     clFRnkDisp(int);
+    void UpdateReaction();
 };
 #endif

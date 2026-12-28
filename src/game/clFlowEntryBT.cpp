@@ -83,7 +83,7 @@ int clFlowEntryBT::Update() {
 
     RumbleUpdate();
     if (cleaning) {
-        card_cleaning_state_machine();
+        card_insert_state_machine();
     }
     n = CountPeersInBattleWithRole(g_localPcbRole);
     if (peerCount != n) {
@@ -222,7 +222,7 @@ clFlowEntryBT::clFlowEntryBT() {
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
     if (cleaning) {
-        card_send_cleaning_cmd_init();
+        card_send_insert_cmd_init();
     } else {
         icon->SetAnimParam(6945, 6944);
     }

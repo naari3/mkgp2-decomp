@@ -49,8 +49,8 @@ enum Sci2CardCmd {
     SCI2CMD_REGISTER = 0x7C,    /* SendCmdRegister */
     SCI2CMD_LED = 0x7D,         /* SendCmdLedSet */
     SCI2CMD_EJECT = 0x80,       /* Eject */
-    SCI2CMD_RESET = 0xA0,       /* SendCmdReset */
-    SCI2CMD_CLEANING = 0xB0     /* SendCmdCleaning */
+    SCI2CMD_CLEAN = 0xA0,       /* SendCmdClean */
+    SCI2CMD_DISPENSE = 0xB0     /* SendCmdDispense */
 };
 
 /* The card reader link on the Triforce SCI2 port (Sci2Card.cpp). */
@@ -62,7 +62,7 @@ typedef struct Sci2Card {
     void Tick();
     unsigned char SendCmdPing();
     unsigned char SendCmdPrint(int len, const void *text);
-    unsigned char SendCmdReset();
+    unsigned char SendCmdClean();
     unsigned char SendCmdLedSet(int last, int first);
     unsigned char SendCmdRegister(const char *name, unsigned char kind, unsigned char flagA,
                                   unsigned char flagB);
@@ -70,7 +70,7 @@ typedef struct Sci2Card {
     void GetResponsePayload(void *payload);
     unsigned char ForceFailState();
     unsigned char SendCmdOptions(unsigned char read, unsigned char option);
-    unsigned char SendCmdCleaning();
+    unsigned char SendCmdDispense();
     unsigned int Eject();
     unsigned char SendCmdSpace();
     unsigned char SendCmdRetry(unsigned char flag);

@@ -465,7 +465,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     GameBoot_Init();
     PlayStats_LoadOrInitForBoot();
     clGame_GetOrCreate();
-    if (g_backupData.card.receiptTest==1) Sci2Card_FlagReceiptTestEnable();
+    if (g_backupData.card.dispenserEmpty==1) Sci2Card_SetDispenserEmpty();
     BackupData *config=&g_backupData;
     CardRwAvailable_Set(config->cardRwAvailable);
     CameraAvailable_Set(1);

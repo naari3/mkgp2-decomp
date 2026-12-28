@@ -8,11 +8,15 @@
 #include "game/types/ShellPileConfig.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include "game/MathLib.h"
 #include "game/clGame.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/ShellPile.h"
 
 /* How each shell-type item breaks into pieces (.data 0x8041EEC0..0x80420808). */
 /* item kind 0x37 (ITEM_TARU) */
@@ -104,7 +108,6 @@ static ShellPilePieceDef sPieces44[11] = {
 };
 static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_joint", 11, 0, { 0 }, sPieces44, 1.0f };
 
-
 /* ShellPilePiece_Tick (0x800DF56C): one shell fragment from a shell pile.
  * The model (per item kind in the work area) shows only this piece's joint. The
  * piece is flung outward and tumbles while dropping, rides along with the
@@ -143,13 +146,13 @@ void ShellPilePiece_Tick(ItemObject *self) {
         case ITEM_HEART:
             break;
         }
-        SpriteSlot_InitNonLoop(&self->sprite, cfg->anim);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->mainJoint, JOBJ_HIDDEN, 1);
+        self->sprite.InitNonLoop(cfg->anim);
+        self->sprite.SetJointVisibilityByName(cfg->mainJoint, JOBJ_HIDDEN, 1);
         for (i = 0; i < cfg->count; i++) {
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->pieces[i].joint, JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName(cfg->pieces[i].joint, JOBJ_HIDDEN, 1);
         }
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetJointVisibilityByName(cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
         w->u14.spin = Vec3_Magnitude(&self->velocity);
         w->u18.angle = Vec3_ToYaw(&self->velocity);
@@ -196,10 +199,6 @@ void ShellPilePiece_Tick(ItemObject *self) {
  * into its configured pieces (ShellPilePiece_Tick). Each piece starts at
  * its rest pose in the item's (or a named joint's) matrix and is flung away
  * from the item's center. Not used in game mode 2. */
-
-#include "game/DrawEffectSpawn.h"
-#include "game/DrawEffectHitFx.h"
-#include "game/ShellPile.h"
 
 void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     float root[4][4];

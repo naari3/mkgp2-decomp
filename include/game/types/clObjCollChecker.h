@@ -21,6 +21,7 @@ struct clObjCollChecker {
     float CalcPenetration(CollisionObject *a, CollisionObject *b);
     float SphereBox(CollisionObject *a, CollisionObject *b);
     void TestPair(CollisionObject *a, CollisionObject *b);
+    void Render();  /* empty (a debug draw) */
 };
 
 #endif /* GAME_TYPES_CLOBJCOLLCHECKER_H */

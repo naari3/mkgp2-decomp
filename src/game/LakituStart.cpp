@@ -4,6 +4,9 @@
 #include "game/types/bitfields.h"
 #include "game/LakituStartPrivate.h"
 #include "game/clGame.h"
+#include "game/JObjInline.h"
+#include "game/types/LakituStart.h"
+#include "game/types/clNormal3D.h"
 extern "C" {
 #include "game/types/mtx_fns.h"
 
@@ -30,24 +33,22 @@ const char *g_lakituCountdownJointNames[6] = {
 int g_vsPeerLap;
 }
 
-extern "C" void LakituStart_SetCountdownHoldFrames(LakituStart *self, int frames) {
-    self->holdFrames = frames;
+void LakituStart::SetCountdownHoldFrames(int frames) {
+    this->holdFrames = frames;
 }
 
 /* 0x8003D304: draw Lakitu while the countdown animation is still running. */
-extern "C" int Object_RenderJObjIfWithinRange(LakituStart *self)
-{
-    if (self->model == 0) {
+int LakituStart::RenderJObjIfWithinRange() {
+    if (this->model == 0) {
         return 0;
     }
-    if (self->frame >= g_lakituStartEndFrame) {
+    if (this->frame >= g_lakituStartEndFrame) {
         return 0;
     }
-    self->model->RenderJObjTree(7);
+    this->model->RenderJObjTree(7);
     return 1;
 }
 
-#include "game/JObjInline.h"
 static inline void HideCountdown(LakituStart *self) {
     for (unsigned i = 0; i < 6; ++i) {
         self->model->HideJObj(self->model->ResolveJointByName(g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);
@@ -170,9 +171,6 @@ unsigned char LakituStart::UpdateCountdown() {
  * `#pragma exceptions on` lets CW emit the matching extab (0x800060D0)
  * and extabindex (0x8001FCE8) entries.
  */
-
-#include "game/types/LakituStart.h"
-#include "game/types/clNormal3D.h"
 
 LakituStart::~LakituStart() {
     if (model != 0) {

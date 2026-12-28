@@ -11,16 +11,23 @@
 #include "game/types/Vec.h"
 
 #include "game/speed_curves.h"
-
-/* Hand offset and rotation of the held horn, and the rest scale of both bells. */
-static const Vec sHornOffset = { 0.0f, 0.0f, 0.0f };
-static const Vec sHornRotation = { 3.141592f, 3.141592f, 0.0f };
-
 #include "game/types/ScaleKey.h"
 #include "game/Item.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 #include "game/DrawEffectPool.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemDispose.h"
+#include "game/DrawEffectCoinFx.h"
+#include "game/ItemTicks.h"
+
+/* Hand offset and rotation of the held horn, and the rest scale of both bells. */
+static const Vec sHornOffset = { 0.0f, 0.0f, 0.0f };
+static const Vec sHornRotation = { 3.141592f, 3.141592f, 0.0f };
 
 /* Scale curves of the two bell joints (frame times, -1 = unused; scales),
  * three per horn kind (.data). */
@@ -36,14 +43,7 @@ ScaleKey g_hornScaleKeys[2][3] = {
         { { 0.0f, 5.0f, 10.0f, 12.0f, 15.0f }, { 1.0f, 0.36f, 1.33f, 1.0f, 1.0f } },
     },
 };
-#include "game/SpriteSlot.h"
 struct SpriteSlot;
-#include "game/DrawEffectSpawn.h"
-#include "game/SoundMgr_SE.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemDispose.h"
-#include "game/DrawEffectCoinFx.h"
-#include "game/ItemTicks.h"
 
 static inline void ScaleKey_Eval(ScaleKey *k, float x, float *out) {
     int j;
@@ -68,8 +68,8 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x2C);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop(0x2C);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         Item_StartSpriteAnim(self, 0);
         self->sprite.alpha = 0.0f;
         Item_SetState(self, ITEM_STATE_ACTIVE);
@@ -129,8 +129,8 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self) {
                 ScaleKey_Eval(&k[i], x, &out[i]);
             }
         }
-        SpriteSlot_SetJointScaleByName(&self->sprite, "horn_chn5_joint", scale[0], scale[1], scale[2]);
-        SpriteSlot_SetJointScaleByName(&self->sprite, "horn_chn6_joint", scale[3], scale[4], scale[5]);
+        self->sprite.SetJointScaleByName("horn_chn5_joint", scale[0], scale[1], scale[2]);
+        self->sprite.SetJointScaleByName("horn_chn6_joint", scale[3], scale[4], scale[5]);
     }
     Item_HideDuringCoinJump(self, w->driver);
 }

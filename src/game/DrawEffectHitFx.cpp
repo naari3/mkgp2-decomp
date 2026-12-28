@@ -3,25 +3,21 @@
 #include "game/DrawEffectFreeInline.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
-
-typedef struct { const char *joints[3]; } StarJoints;
-
 #include "game/types/math_fns.h"
-
 #include "game/DrawEffectHitFx.h"
-
 #include "game/DrawEffectPool.h"
-
 #include "game/types/ItemObject.h"
 #include "game/Item.h"
-#include "game/VfxSlot.h"
+#include "game/types/VfxSlot.h"
+
+typedef struct { const char *joints[3]; } StarJoints;
 
 static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *group) {
     int index;
     for (index = 0; index < 8; ++index) {
         DrawEffect_FreeAndClear(&group->children[index]);
     }
-    DrawEffect_Free(effect);
+    effect->Free();
 }
 
 void Effect_SparkPlain_Update(DrawEffect *effect);
@@ -42,16 +38,16 @@ void Effect_Cluster16_Update(DrawEffect *effect) {
             if (group->children[spawn]) {
                 switch (effect->variant) {
                 case 0:
-                    VfxSlot_BindResourceEx(&group->children[spawn]->slot, 0x8A, 0);
+                    group->children[spawn]->slot.BindResourceEx(0x8A, 0);
                     break;
                 case 1:
-                    VfxSlot_BindResourceEx(&group->children[spawn]->slot, 0x89, 0);
+                    group->children[spawn]->slot.BindResourceEx(0x89, 0);
                     break;
                 case 2:
-                    VfxSlot_BindResourceEx(&group->children[spawn]->slot, 0x57, 0);
+                    group->children[spawn]->slot.BindResourceEx(0x57, 0);
                     break;
                 case 3:
-                    VfxSlot_BindResourceEx(&group->children[spawn]->slot, 0x58, 0);
+                    group->children[spawn]->slot.BindResourceEx(0x58, 0);
                     break;
                 }
                 Vec3_Copy(&group->children[spawn]->slot.color, &effect->slot.color);
@@ -85,10 +81,9 @@ void Effect_Cluster16_Update(DrawEffect *effect) {
                     Vec3_Scale(1.0f / limit, &delta, &delta);
                     Vec3_Add_DestFirst(&group->children[i]->pos, &effect->pos, &delta);
                 }
-                VfxSlot_SetPositionFromVec(&group->children[i]->slot, group->children[i]->pos);
+                group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
                 if (effect->variant == 2 || effect->variant == 3) {
-                    VfxSlot_SetRotationZ(0.017453289f * Rand_RangeFloat(-180.0f, 180.0f),
-                                         &group->children[i]->slot);
+                    group->children[i]->slot.SetRotationZ(0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 }
                 scale = 0.9f * ((16.0f - (ordinal - 8.0f)) / 16.0f) + 0.1f;
                 if (1.0f < scale) {
@@ -108,7 +103,7 @@ void Effect_Cluster16_Update(DrawEffect *effect) {
                     break;
                 }
                 group->children[i]->scale = scale * effect->scale;
-                VfxSlot_SetScaleUniform(group->children[i]->scale, &group->children[i]->slot);
+                group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
                 alpha = 0.8f * ((16.0f - ordinal) / 16.0f) + 0.2f;
                 switch (effect->variant) {
                 case 2:
@@ -131,10 +126,10 @@ void Effect_Cluster16_Update(DrawEffect *effect) {
         }
         if (effect->finished) {
             for (i = 0; i < 16; ++i) {
-                DrawEffect_Free(group->children[i]);
+                group->children[i]->Free();
                 group->children[i] = 0;
             }
-            DrawEffect_Free(effect);
+            effect->Free();
         }
         break;
     }
@@ -234,7 +229,7 @@ void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float sca
                     Vec3_Scale(scale, &offset, &child->work.offset);
                     Vec3_Add_DestFirst(&child->pos, &position, &offset);
                     child->pos.y += child->work.twinkle.yOffset;
-                    VfxSlot_SetPositionFromVec(&child->slot, child->pos);
+                    child->slot.SetPositionFromVec(child->pos);
                     DrawEffect_UpdateSlotRotScale(child);
                     child->slot.alpha = alpha;
                     if (!group->children[i]->finished) {
@@ -254,14 +249,14 @@ void Effect_StarBurst_Update(DrawEffect *effect) {
         break;
     case 0:
         if (!effect->work.flags[0]) {
-            VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
+            effect->slot.BindResourceEx(0x7f, 0);
         } else {
-            VfxSlot_BindResourceEx(&effect->slot, 3, 0);
+            effect->slot.BindResourceEx(3, 0);
         }
         if ((unsigned char)effect->slot.resource == 3) {
             StarJoints joints = { { "muteki_muteki_b_joint", "muteki_muteki_p_joint",
                                     "muteki_muteki_y_joint" } };
-            VfxSlot_ResolveJoint(&effect->slot, joints.joints[Rand_RangeIntMax(15) % 3]);
+            effect->slot.ResolveJoint(joints.joints[Rand_RangeIntMax(15) % 3]);
         }
         effect->slot.visible = 0;
         effect->work.pulse.size = 0.8f * Rand_RangeFloat(0.8f, 1.2f);
@@ -303,7 +298,7 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
     default:
         break;
     case 0:
-        VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
+        effect->slot.BindResourceEx(0x7f, 0);
         effect->slot.visible = 0;
         effect->work.twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
         effect->work.twinkle.phase = 0.0f;
@@ -340,7 +335,7 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
 void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
+        effect->slot.BindResourceEx(0x7f, 0);
         effect->work.twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
         effect->work.twinkle.phase = 0.0f;
         effect->pos.x += Rand_RangeFloat(-1.5f, 1.5f);
@@ -372,15 +367,15 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
         }
         effect->work.twinkle.size -= 0.02f;
         if (effect->work.twinkle.size < 0.0f) {
-            DrawEffect_Free(effect);
+            effect->Free();
             return;
         }
         break;
     }
     }
     DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
-    VfxSlot_SetPositionFromVec(&effect->slot, effect->pos);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
+    effect->slot.SetPositionFromVec(effect->pos);
+    effect->slot.SetScaleUniform(effect->scale);
 }
 
 void Effect_ExplosionPiece_Update(DrawEffect *effect) {
@@ -390,13 +385,13 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
     case 0:
         switch (effect->work.flags[2]) {
         case 0:
-            VfxSlot_BindResourceEx(&effect->slot, 0x6D, 0);
+            effect->slot.BindResourceEx(0x6D, 0);
             break;
         case 1:
-            VfxSlot_BindResourceEx(&effect->slot, 0x6F, 0);
+            effect->slot.BindResourceEx(0x6F, 0);
             break;
         case 2:
-            VfxSlot_BindResourceEx(&effect->slot, 0x6E, 0);
+            effect->slot.BindResourceEx(0x6E, 0);
             break;
         }
         Vec3_Copy(&effect->slot.color, &effect->work.offset);
@@ -458,7 +453,7 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
         effect->work.piece.grow += 0.005f;
         effect->work.piece.alpha -= 0.02f;
         if (effect->work.piece.alpha < 0.0f) {
-            DrawEffect_Free(effect);
+            effect->Free();
             return;
         }
         break;
@@ -503,7 +498,7 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
         effect->slot.alpha = 0.2f * effect->work.piece.alpha;
         break;
     }
-    VfxSlot_SetPositionFromVec(&effect->slot, effect->pos);
+    effect->slot.SetPositionFromVec(effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     ItemObject_TickTimers(effect->work.timers);
     DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
@@ -516,19 +511,19 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
     case DRAWEFFECT_STATE_SETUP:
         switch (effect->variant) {
         case 0:
-            VfxSlot_BindResourceEx(&effect->slot, 0x4D, 0);
+            effect->slot.BindResourceEx(0x4D, 0);
             break;
         case 1:
-            VfxSlot_BindResourceEx(&effect->slot, 0x80, 0);
+            effect->slot.BindResourceEx(0x80, 0);
             break;
         case 2:
-            VfxSlot_BindResourceEx(&effect->slot, 0x81, 0);
+            effect->slot.BindResourceEx(0x81, 0);
             break;
         case 3:
-            VfxSlot_BindResourceEx(&effect->slot, 0x57, 0);
+            effect->slot.BindResourceEx(0x57, 0);
             break;
         case 4:
-            VfxSlot_BindResourceEx(&effect->slot, 0x58, 0);
+            effect->slot.BindResourceEx(0x58, 0);
             break;
         }
         effect->work.hitBurst.size = Rand_RangeFloat(0.7f, 1.3f);
@@ -573,7 +568,7 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
     if (effect->work.timers[0] == 0) {
         effect->work.hitBurst.life -= 0.05f;
         if (effect->work.hitBurst.life < 0.0f) {
-            DrawEffect_Free(effect);
+            effect->Free();
             return;
         }
     }
@@ -603,13 +598,13 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
         Vec3_Add_DestFirst(&effect->pos, &effect->work.item->position, &effect->work.offset);
     }
     effect->scale = effect->work.hitBurst.size * effect->work.hitBurst.life;
-    VfxSlot_SetPositionFromVec(&effect->slot, effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
+    effect->slot.SetPositionFromVec(effect->pos);
+    effect->slot.SetRotationZ(effect->rot.z);
     {
         float anisotropy, scale;
         anisotropy = effect->work.hitBurst.stretch;
         scale = effect->scale;
-        VfxSlot_SetScaleVec3(&effect->slot, scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
+        effect->slot.SetScaleVec3(scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
     }
     ItemObject_TickTimers(effect->work.timers);
     DrawEffect_HideDuringCoinJump(effect, effect->work.driver);

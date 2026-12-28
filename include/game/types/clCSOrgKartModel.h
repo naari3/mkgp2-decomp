@@ -50,6 +50,12 @@ struct clCSOrgKartModel : clCSModelInterface {
     }
 #endif
     void SetViewOffset(float x, float y);
+
+    void SetPos(float x, float y, float z);
+    void SetScale(float x, float y, float z);
+    void SetRotation(float x, float y, float z);
+    void SetColor(float r, float gr, float b, float a);
+    void SetAlpha(float a);
 };
 
 #endif /* GAME_TYPES_CLCSORGKARTMODEL_H */

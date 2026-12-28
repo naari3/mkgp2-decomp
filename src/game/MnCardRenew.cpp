@@ -304,9 +304,9 @@ void clMnCardRenew::Update() {
         }
         if (this->inputDelay > 0) {
             --this->inputDelay;
-            clButtonLamp_GetInstance()->SetLamp0(4);
+            clButtonLamp::GetInstance()->SetLamp0(4);
         } else {
-            clButtonLamp_GetInstance()->SetLamp0(1);
+            clButtonLamp::GetInstance()->SetLamp0(1);
         }
     }
     switch (oldState) {
@@ -340,13 +340,13 @@ void clMnCardRenew::Update() {
     case STATE_INTRO_WAIT:
         if (this->text->state == FlowPanel::STATE_CLOSED) {
             if (pressed) {
-                clButtonLamp_GetInstance()->SetLamp0(0);
+                clButtonLamp::GetInstance()->SetLamp0(0);
             } else {
-                clButtonLamp_GetInstance()->SetLamp0(1);
+                clButtonLamp::GetInstance()->SetLamp0(1);
             }
             this->fader->Step();
             if (this->fader->Done() || pressed) {
-                if (Sci2Card_GetReceiptTestFlag()) {
+                if (Sci2Card_IsDispenserEmpty()) {
                     this->text->Close();
                     this->text->SetLayout(FLOWMSG_NO_NEW_CARDS);
                     this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);
@@ -362,9 +362,9 @@ void clMnCardRenew::Update() {
     case STATE_RECEIPT_NOTICE:
         if (this->text->state == FlowPanel::STATE_CLOSED) {
             if (pressed) {
-                clButtonLamp_GetInstance()->SetLamp0(0);
+                clButtonLamp::GetInstance()->SetLamp0(0);
             } else {
-                clButtonLamp_GetInstance()->SetLamp0(1);
+                clButtonLamp::GetInstance()->SetLamp0(1);
             }
             this->fader->Step();
             if (this->delay != 0) {
@@ -430,7 +430,7 @@ void clMnCardRenew::Update() {
         break;
     case STATE_EJECT:
         DebugPrintf("%s SCN_EJECT\n", "MnCardRenew.cpp");
-        clButtonLamp_GetInstance()->SetLamp0(0);
+        clButtonLamp::GetInstance()->SetLamp0(0);
         Eject();
         break;
     case STATE_CREATE:

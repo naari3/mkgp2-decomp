@@ -24,6 +24,10 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-28 03:20Z: a function whose first argument is its class (`X_Do(X *self,
+  ...)`) is written as a member, `X::Do(...)`, and called as one. About 160 were
+  converted; what stays free and why is in `docs/thread_tips.md`, "C functions
+  with a `self` argument".
 - 2026-12-28 02:50Z: memory is taken and given back with `new` and `delete`
   (game/types/operator_new.h; `Alloc`, `AllocArray`, `MemoryManager_Free` and
   `MemoryManager_TimedFree` are gone), and a singleton is read with

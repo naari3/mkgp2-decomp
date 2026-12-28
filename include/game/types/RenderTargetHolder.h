@@ -8,6 +8,9 @@ typedef struct RenderTargetHolder {
     void *rt;
     RenderTargetHolder();
     void Free();
+
+    void Deactivate();
+    int Apply();
 } RenderTargetHolder;
 
 #endif /* GAME_TYPES_RENDERTARGETHOLDER_H */

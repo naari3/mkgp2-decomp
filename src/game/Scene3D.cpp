@@ -11,7 +11,6 @@
 #include "game/types/Vec.h"
 #include "game/Scene3D.h"
 
-
 #include "game/types/HSD_CObj.h"
 
 #include "sysdolphin/baselib/cobj.h"
@@ -20,16 +19,20 @@
 #include "dolphin/gx/GXTransform.h"
 #include <dolphin/mtx.h>
 #include "sysdolphin/baselib/debug.h"
+#include "game/types/math_fns.h"
+#include "game/Profiler.h"
+#include "game/MathInline.h"
+#include "game/clRom.h"
+#include "sysdolphin/baselib/archive.h"
+#include "game/Debug.h"
+#include "game/types/operator_new.h"
+#include "game/HsdRefInline.h"
 
 static inline Mtx *Scene3D_GetView(struct clCamera *self) {
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
-#include "game/types/math_fns.h"
-#include "game/Profiler.h"
 /* MSL sqrtf: three Newton refinements and a single-precision spill. */
-#include "game/MathInline.h"
-
 
 /* Both status callees copy three words into the second argument. */
 
@@ -38,17 +41,7 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self) {
  * type affects the inlined IR and the deleting destructor register allocation. */
 /* Scene3D: camera scene loaded from an archive, 0x80030AF0..0x80030D24. */
 
-
-#include "game/clRom.h"
-#include "sysdolphin/baselib/archive.h"
-#include "game/Debug.h"
-#include "game/types/operator_new.h"
-
-#include "game/HsdRefInline.h"
 static const Vec s_cameraOrigin = { 0.0f, 0.0f, 0.0f };
-
-
-#include "game/types/operator_new.h"
 
 extern "C" {
 #include "sysdolphin/baselib/lobj.h"
@@ -86,7 +79,7 @@ clCamera::clCamera(const char *name) {
 clCamera::~clCamera() {
     if (archive) {
         HsdRef_Unref((HsdRefObj *)cobj);
-        clRom_Release(archive);
+        archive->Release();
     }
 }
 

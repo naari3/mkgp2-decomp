@@ -11,7 +11,8 @@
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
 #include "game/MathLib.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
@@ -24,12 +25,10 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectCallbacks.h"
-
-
-extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-
 #include "game/RaceClock.h"
 #include "game/ItemTicks.h"
+
+extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
 static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
@@ -223,10 +222,10 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
         switch (sub->u00.directHit) {
         case 0:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
             break;
         case 1:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
             e = ItemObject_SpawnWithAlias(ITEM_TERESA, 0xFF);
             if (e != 0) {
                 e->variant = 1;
@@ -249,7 +248,7 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
     } else {
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
+        self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
     }
     Item_Finish(self);
 }
@@ -261,9 +260,9 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
-        SpriteSlot_InitNonLoop(&self->sprite, 0x72);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", JOBJ_HIDDEN, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hahen_joint", JOBJ_HIDDEN, 1);
+        self->sprite.InitNonLoop(0x72);
+        self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 0);
+        self->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
         {
@@ -308,7 +307,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    { SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale); }
+    { self->sprite.SetTransform(self->position, self->rotation, self->scale); }
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&sub->timers[i]);
     }

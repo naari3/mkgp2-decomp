@@ -4,6 +4,7 @@
  * in link order; every other unit's is dropped by the linker. */
 #include "game/types/Vec3c.h"
 #include "dolphin/mtx.h"
+#include "game/MathInline.h"
 
 struct QuadVector {
     float x, y, z;
@@ -44,8 +45,6 @@ extern "C" void QuadFrame_UnusedVector(float *frame) {
     PSVECCrossProduct((Vec *)&frame[3], (Vec *)&frame[6], &side);
     *(Vec *)frame = side;
 }
-
-#include "game/MathInline.h"
 
 static inline QuadVector midpoint(const QuadVector *p, const QuadVector *q, float half) {
     const QuadVector &a = *p;

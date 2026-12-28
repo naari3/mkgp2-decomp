@@ -7,16 +7,9 @@
 
 extern "C" {
 
-void DrawEffect_ReleaseCallbackResources(DrawEffect *self);
-void DrawEffect_SetAverageTireStrength(DrawEffect *self, float left, float right);
 struct DrawEffect;
-void DrawEffect_SetDrawSpecialEffect(struct DrawEffect *self, unsigned char value);
-void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value);
-void DrawEffect_SetTerrainTypes(struct DrawEffect *self, signed char left, signed char right);
-void DrawEffect_SetWarpTransit(struct DrawEffect *self, unsigned char value);
 void KartFx_MasterTick(DrawEffect *self);
 
-struct DrawEffect *DrawEffect_SetTarget(struct DrawEffect *self, int value); /* +0xCC: the owning driver */
 }
 
 #endif /* GAME_DRAWEFFECTKARTFX_H */

@@ -21,12 +21,18 @@
 #include "game/clGame.h"
 
 #include "game/VfxLaugh.h"
-struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/types/math_fns.h"
+#include "game/ItemEffectBusInline.h"
+#include "game/ItemAlias.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
+struct SpriteSlot;
 
 /* .rodata 0x803311D0..0x80331692, after the shared speed table. The tail is
  * the data of the item units that follow (Item_FireBall.cpp to
@@ -54,8 +60,6 @@ WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2] = {
     { { 680.0f, 692.0f, 701.0f, 712.0f, 724.0f, 737.0f, 744.0f, 760.0f, 770.0f }, { 0.85f, 1.2f, 0.87f, 1.2f, 0.88f, 1.2f, 0.87f, 1.2f, 0.85f } },
     { { 680.0f, 693.0f, 702.0f, 713.0f, 726.0f, 734.0f, 750.0f, 761.0f, 770.0f }, { 1.2f, 0.8f, 1.2f, 0.84f, 1.2f, 0.83f, 1.2f, 0.84f, 1.2f } }
 };
-
-#include "game/ItemEffectBusInline.h"
 
 static inline float LerpF(float a, float b, float t) {
     b = t * b;
@@ -177,12 +181,12 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             switch (mode) {
             case 1:
                 if (self->sprite.anim != 3) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+                    self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
                     SoundMgr_PlaySE_Positional(0xA5, self->position, 0);
                 }
                 break;
             case 2:
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
+                self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
                 SoundMgr_PlaySE_Positional(0xA6, self->position, 0);
                 break;
             }
@@ -208,7 +212,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
                 w->u18.amplitude = BuildOrientationFromYaw(w->u18.amplitude - 0.017453289f);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
+                self->sprite.SetAnimFrameAndApplyScale(4, 0.0f);
             }
             break;
         case 3:
@@ -216,7 +220,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
                 w->u18.amplitude = BuildOrientationFromYaw(0.034906577f + w->u18.amplitude);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
+                self->sprite.SetAnimFrameAndApplyScale(4, 0.0f);
             }
             break;
         }
@@ -249,8 +253,8 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             w->timers[0] = 10;
             Vec3_Set(&w->vel, 0.0f, 2.0f, -1.0f);
             Vec2_RotateY(&w->vel, &w->vel, self->rotation.y);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 0.0f);
+            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            self->sprite.SetScale(0.0f);
             self->subStep++;
         case ITEM_STEP_RUN:
             break;
@@ -270,7 +274,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
     }
-    Item_EaseScale(self, 0.8f * KartFxParam_GetConst1p5(w->target));
+    Item_EaseScale(self, 0.8f * w->target->GetConst1p5());
     if (FinalLapCoinJump_CheckActiveForObject(w->target)) {
         self->sprite.animated = 0;
     } else {
@@ -347,12 +351,6 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     }
 }
 
-#include "game/ItemAlias.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
-
 void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
     Vec n;
 
@@ -362,7 +360,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -477,7 +475,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x5D);
+        self->sprite.InitNonLoop(0x5D);
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
@@ -516,7 +514,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     Vec scale = sScaleInit;
     if (self->sprite.anim == 1) {
         x = 680.0f + self->sprite.frame;
@@ -534,8 +532,8 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
             }
         }
     }
-    SpriteSlot_SetJointScaleByName(&self->sprite, sChain6Joint, scale.x, scale.y, scale.z);
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.SetJointScaleByName(sChain6Joint, scale.x, scale.y, scale.z);
+    self->sprite.TickAnim();
     if (w->fx != 0) {
         Vec jp;
         JointByName_GetWorldPosition(&jp, &self->sprite, sEffectJoint);

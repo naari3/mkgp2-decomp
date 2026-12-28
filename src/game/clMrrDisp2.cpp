@@ -382,37 +382,36 @@ clMrrFace::~clMrrFace() {
     }
 }
 
-extern "C" void ItemPanel_DrawCaution(clMrrFace *owner, float x, float y, float scale) {
-    clMrrFace *self = owner;
-    unsigned char visible = self->active;
+void clMrrFace::DrawCaution(float x, float y, float scale) {
+    unsigned char visible = active;
     if (scale <= 1.0f && scale >= 0.95f) {
-        if (!self->caution) {
-            self->caution = new clMrrCaution((int)self->render, self->layer);
+        if (!caution) {
+            caution = new clMrrCaution((int)render, layer);
         }
     } else {
-        if (self->caution) {
-            delete self->caution;
-            self->caution = 0;
+        if (caution) {
+            delete caution;
+            caution = 0;
         }
     }
-    if (self->caution) {
-        self->caution->SetPosition(x, y);
-        self->caution->scale = scale;
-        self->caution->Draw(visible);
+    if (caution) {
+        caution->SetPosition(x, y);
+        caution->scale = scale;
+        caution->Draw(visible);
     }
 }
 
-extern "C" void ItemPanel_Draw(clMrrFace *self) {
-    unsigned char saved = self->active;
+void clMrrFace::DrawItemPanel() {
+    unsigned char saved = active;
     unsigned char visible = saved;
-    float x = self->x, y = self->y, scale = self->scale;
+    float x = this->x, y = this->y, scale = this->scale;
     float itemX, px, itemY, py, size;
-    if (PanelSuppressed(self->render) == 1) {
-        self->active = 0;
+    if (PanelSuppressed(render) == 1) {
+        active = 0;
         visible = 0;
     }
     ResCtrl rc;
-    int layer = self->layer;
+    int layer = this->layer;
     rc.Clear();
     rc.resId = RES_CP_MARK_DOWN;
     rc.Show(g_itemPanelFacePartOffsets[0] * scale + x, g_itemPanelFacePartOffsets[1] * scale + y, 1.0f);
@@ -420,56 +419,56 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     if (visible) {
         rc.DrawOnce(layer);
     }
-    if (self->photo != -1) {
+    if (photo != -1) {
         ResCtrl overlay;
         overlay.Clear();
-        overlay.resId = self->photo;
+        overlay.resId = photo;
         overlay.Show(g_itemPanelFacePartOffsets[2] * scale + x, g_itemPanelFacePartOffsets[3] * scale + y, 1.0f);
         overlay.SetScaleXY(scale * g_faceIconScaleX, scale * g_faceIconScaleY);
         if (visible) {
             overlay.DrawOnce(layer);
         }
     }
-    if (self->texture != -1) {
+    if (texture != -1) {
         ResCtrl extra;
-        extra.resId = self->texture;
+        extra.resId = texture;
         extra.Show(g_itemPanelFacePartOffsets[10] * scale + x, g_itemPanelFacePartOffsets[11] * scale + y, 1.0f);
         extra.SetScaleXY(0.7111111f * scale, 0.7155963f * scale);
         if (visible) {
-            extra.DrawOnce(self->layer);
+            extra.DrawOnce(this->layer);
         }
     }
-    px = g_itemPanelFacePartOffsets[4] * self->scale + x;
-    py = g_itemPanelFacePartOffsets[5] * self->scale + y;
-    if (self->photo < 0) {
-        size = self->scale;
-    } else if (self->flip == 0) {
-        size = 0.7111111f * self->scale;
-        py -= 10.0f * self->scale;
+    px = g_itemPanelFacePartOffsets[4] * this->scale + x;
+    py = g_itemPanelFacePartOffsets[5] * this->scale + y;
+    if (photo < 0) {
+        size = this->scale;
+    } else if (flip == 0) {
+        size = 0.7111111f * this->scale;
+        py -= 10.0f * this->scale;
     } else {
-        size = 0.7111111f * self->scale;
+        size = 0.7111111f * this->scale;
     }
     rc.Clear();
-    rc.resId = self->resource;
+    rc.resId = resource;
     rc.Show(px, py, 1.0f);
     rc.SetScale(size);
     if (visible) {
-        rc.DrawOnce(self->layer);
+        rc.DrawOnce(this->layer);
     }
-    ItemPanel_DrawCaution(self, g_itemPanelFacePartOffsets[4] * scale + x, g_itemPanelFacePartOffsets[5] * scale + y,
+    DrawCaution(g_itemPanelFacePartOffsets[4] * scale + x, g_itemPanelFacePartOffsets[5] * scale + y,
                           scale);
-    ItemPanel_DrawCaution(self, g_itemPanelFacePartOffsets[4] * scale + x, g_itemPanelFacePartOffsets[5] * scale + y,
+    DrawCaution(g_itemPanelFacePartOffsets[4] * scale + x, g_itemPanelFacePartOffsets[5] * scale + y,
                           scale);
     float mx = g_itemPanelFacePartOffsets[6] * scale + x;
     float my = g_itemPanelFacePartOffsets[7] * scale + y;
-    if (self->mark) {
-        DrawPanelMark(self, self->active, mx, my, scale);
+    if (mark) {
+        DrawPanelMark(this, active, mx, my, scale);
     }
     itemX = g_itemPanelFacePartOffsets[8] * scale + x;
     itemY = g_itemPanelFacePartOffsets[9] * scale + y;
-    DrawPanelItem(self, itemX, itemY, scale);
-    if (PanelSuppressed(self->render) == 1) {
-        self->active = saved;
+    DrawPanelItem(this, itemX, itemY, scale);
+    if (PanelSuppressed(render) == 1) {
+        active = saved;
     }
 }
 
@@ -752,7 +751,7 @@ void clMrrDisp2::Update() {
     for (int i = 0; i < 8; ++i) {
         clMrrFace *p = markers[order[i]];
         if (p) {
-            ItemPanel_Draw(p);
+            p->DrawItemPanel();
         }
     }
     fade->Step();

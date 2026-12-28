@@ -5,7 +5,8 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 
 #include "game/DrawEffectSpawn.h"
@@ -26,8 +27,8 @@ void Item_Tick_MameDrink(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)g_mameDrinkSpriteClass);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop((unsigned char)g_mameDrinkSpriteClass);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.alpha = 0.0f;
         w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
         self->state = ITEM_STATE_ACTIVE;

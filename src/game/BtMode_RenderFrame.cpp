@@ -1,3 +1,4 @@
+#include "game/types/LakituStart.h"
 #include "game/types/clYTaskManager.h"
 #include "game/types/clItemBoxManager.h"
 extern "C" {
@@ -32,7 +33,6 @@ class clScreenEffect;
 #include "game/clGame.h"
 #include "game/car.h"
 #include "game/Scene3D.h"
-#include "game/LakituStart.h"
 #include "game/JyugemuFlag.h"
 #include "game/JyugemuReverseFlag.h"
 #include "game/LapBanner.h"
@@ -83,7 +83,7 @@ void clGameTimeAttack::Draw()
                 g_taGhostCar->Render(0);
             }
             clCamera_DebugDraw(scene);
-            Object_RenderJObjIfWithinRange(lakitu);
+            lakitu->RenderJObjIfWithinRange();
             jyugemuFlag->Render();
             jyugemuReverse->Render();
             lapBanner->RenderIfActive();
@@ -93,7 +93,7 @@ void clGameTimeAttack::Draw()
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             CoinRows_DrawTimed();
-            clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
+            teSingleton<clItemBoxManager>::GetInstance()->Draw();
             clDrawMan_EndFrame_NoOp(DrawMan());
             DrawMan()->Dispatch();
             environment->RenderSubsystemPass4_Timed();

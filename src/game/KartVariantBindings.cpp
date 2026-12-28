@@ -6,18 +6,18 @@ struct KartDriver;
 extern "C" {
 #include "game/KartVariantBindings.h"
 #include "game/clGame.h"
-int KartSlot_GetHitFaceVariant(KartDriver *kart) {
+int KartDriver::GetHitFaceVariant() {
     for (int i = 0; i < 8; ++i) {
-        if (RaceSlot_GetDriverPtr(i) == kart) {
+        if (RaceSlot_GetDriverPtr(i) == this) {
             return g_kartSlotHitFace[i];
         }
     }
     return 0;
 }
-void KartSlot_RecordItemHit(KartDriver *variant, int resource, int value) {
-    EnemyFace_Request(variant, resource);
+void KartDriver::RecordItemHit(int resource, int value) {
+    EnemyFace_Request(this, resource);
     for (int i = 0; i < 8; ++i) {
-        if (RaceSlot_GetDriverPtr(i) == variant) {
+        if (RaceSlot_GetDriverPtr(i) == this) {
             g_kartSlotLastHitValue[i] = value;
             if (resource == 0x93) {
                 g_kartSlotHitFace[i] = value - 0x8A;

@@ -7,8 +7,6 @@
 extern "C" {
 
 RenderTargetHolder *PreviewLight_Get(void);
-int PreviewLight_Apply(RenderTargetHolder *h);
-void PreviewLight_Deactivate(RenderTargetHolder *h);
 void PreviewLight_Release(void);
 int PreviewLight_Acquire(void);
 

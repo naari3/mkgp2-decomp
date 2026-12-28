@@ -786,7 +786,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     slot = RankSlot_GetByIndex(0);
     name = slot->name;
     if (name[0] != 0) {
-        TexMgr_Init(&tm);
+        tm.Init();
         if (!isEnglishVersion()) {
             tm.SetTexture("%s%s%s", g_accoladeWinnerText[2], name, g_accoladeWinnerText[3]);
         } else {

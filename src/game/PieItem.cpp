@@ -66,7 +66,8 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 }
 /* Tick state dispatch. */
 extern "C" {
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 
 static inline bool TickDecayLifetime(ItemObject *item, float decay) {
     item->sprite.alpha -= decay;
@@ -158,7 +159,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
     }
     radius = g_gabyouReturnRadius;
     Vec3_Scale((1.0f / Vec3_Magnitude(&context->anchor)) *
-        radius.value[KartCharacterParam_GetIdentityIndex(context->target)], &context->anchor, &context->anchor);
+        radius.value[context->target->GetIdentityIndex()], &context->anchor, &context->anchor);
     if (context->timers[0] == 0) {
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
@@ -166,7 +167,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
             return;
         }
     }
-    Item_EaseScale(item, KartFxParam_GetConst1p5(context->target));
+    Item_EaseScale(item, context->target->GetConst1p5());
     Mtx44_TransformVec3(&item->position, world.m, context->anchor);
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y,
         Vec3_HorizontalYawTo(&item->position, &hand), 0.17453289f);
@@ -273,7 +274,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
     case ITEM_STEP_RUN:
         switch(item->subStep) {
         case 0:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite,1);
+            item->sprite.SetMatrixSourceEnabled_WithReseed(1);
             context->child=ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(item);
             ++item->subStep;
@@ -284,7 +285,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             case 1:
                 item->sprite.animated=1;
                 context->launch=0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite,0);
+                item->sprite.SetMatrixSourceEnabled_WithReseed(0);
                 ItemObject_FreeToPool(context->child);
                 context->child=0;
                 Item_InitLaunchFromKart(10.0f, 0.0f, item, 0);
@@ -465,7 +466,7 @@ void PieItem_Tick(ItemObject *item) {
     ItemWorkCommon *context = (ItemWorkCommon *)item->work;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&item->sprite, 0x51);
+        item->sprite.InitNonLoop(0x51);
         Item_StartActiveWithPriority(item, 2);
     case ITEM_STATE_ACTIVE:
         PieItem_FlightAndLockOnTick(item, context);
@@ -494,7 +495,7 @@ void PieItem_Tick(ItemObject *item) {
         return;
     }
     Item_Move(item);
-    SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
+    item->sprite.SetTransform(item->position, item->rotation, item->scale);
     ItemObject_TickTimers(context->timers);
 }
 }

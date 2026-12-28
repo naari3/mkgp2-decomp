@@ -20,7 +20,7 @@ struct clCamera {
     virtual void Render();
     void DebugFlush();
     clCamera(const char *name);
-    /* Scene3D.c. The names are guesses. */
+    /* Scene3D.cpp. The names are guesses. */
     float (*GetViewMatrix_Cached())[4];
     float (*GetProjMatrix_Cached())[4];
     int GetEyePosition(void *output);

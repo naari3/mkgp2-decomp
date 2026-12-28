@@ -9,9 +9,6 @@
 
 extern "C" {
 
-struct RearTarget *RearTargetPicker_GetTarget(struct RearTargetPicker *self);
-int RearTargetPicker_PickNearest(struct RearTargetPicker *self);
-void RearTargetPicker_Init(struct RearTargetPicker *self, int type);
 
 }
 

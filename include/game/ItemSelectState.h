@@ -21,5 +21,8 @@ struct ItemSelectState {
     struct Slot { int col, row, item; } slots[3];
     ItemSelectState();
     ~ItemSelectState();
+    void Update();
+    void InitSprites();
+    void FillRemainingSlots();
 };
 #endif

@@ -1,6 +1,7 @@
 /* The item tables (descriptor, names, descriptions in both languages, the
  * unlock grid) open the unit's .rodata; their short strings and the
  * floats below make its .sdata2 (-rostr). */
+#include "game/ItemAliasSprite.h"
 extern "C" {
 #include "game/types/ItemDescriptor.h"
 #include "game/ItemRes_LookupDatPathByKey.h"
@@ -11,12 +12,11 @@ extern "C" {
 /* Item-alias sprite render hook, called by ItemSelectChildSprite::Draw before
  * the sprite layer is drawn. It is empty: the sprite handles are drawn by
  * SpriteHandle_DrawSingleLayer. */
-void ItemAliasSprite_Render(struct ItemAliasSprite *self) {}
+void ItemAliasSprite::Render() {}
 
 #pragma push
 #pragma exceptions on
 } /* extern "C" */
-#include "game/ItemAliasSprite.h"
 static inline void DrawPrimarySprite(ItemAliasSprite *self) {
     SpriteLayer_SetResource(self->handles[0], self->resource);
     SpriteHandle_SetPos(self->handles[0], self->x, self->y);
@@ -100,7 +100,6 @@ extern "C" {
 #pragma push
 #pragma exceptions on
 } /* extern "C" */
-#include "game/ItemAliasSprite.h"
 static inline int ResolveItem(int item, signed char *alias) {
     if (alias) {
         *alias = 0;

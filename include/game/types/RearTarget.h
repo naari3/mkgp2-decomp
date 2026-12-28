@@ -4,7 +4,7 @@
 struct KartDriver;
 
 /* The kart an item thrown backwards goes for: RearTargetPicker's current
- * target (ItemEffectState.cpp), returned by RearTargetPicker_GetTarget. */
+ * target (ItemEffectState.cpp), returned by RearTargetPicker::GetTarget. */
 typedef struct RearTarget RearTarget;
 struct RearTarget {
     /* 0x00 */ struct KartDriver *kart;

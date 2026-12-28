@@ -2,6 +2,7 @@
  * clHidaka and clHidaka_test01..13 own compiler-emitted vtables and RTTI.
  * The unconverted test00 scene keeps its existing external table. */
 
+#include "game/clItemBoxManager.h"
 #include "game/AnimState.h"
 #include <dolphin/gx/GXEnum.h>
 #include "game/KartPreview.h"
@@ -23,17 +24,28 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/clCSModel.h"
 #include "game/types/clInputInterface.h"
-typedef clInputInterface InputPlayer;
-
 #include "game/types/clHidaka_base.h"
 #include "game/types/clCSSceneAttract.h"
+#include "game/types/DbgMenuEntry.h"
+#include "game/types/clJobRunner.h"
+#include "game/types/DbgPaletteSet.h"
+#include "game/types/Sprite.h"
+#include "game/types/ResCtrl.h"
+#include "game/types/ScrollEntry.h"
+#include "game/types/JointTable.h"
+#include "game/types/Vec.h"
+#include "game/types/DbgParticle.h"
+#include "game/types/WGPipe.h"
+#include "game/types/ItemShowcase.h"
+#include "game/types/TEXHeader.h"
+#include "game/types/clCamera.h"
+#include "game/types/KartModelFiles.h"
+#include "game/types/CourseEnvironment.h"
+typedef clInputInterface InputPlayer;
 
 /* The debug scenes derive from clHidaka_base (all inline, in its own header:
  * with -sym on its members go to that file's .text after this one's). */
 
-#include "game/types/DbgMenuEntry.h"
-
-#include "game/types/clJobRunner.h"
 class clHidaka : public clJobRunner {
 public:
     virtual int Update();
@@ -44,21 +56,11 @@ public:
     clHidaka() { sel = 8; scene = 0; }
 };
 
-#include "game/types/DbgPaletteSet.h"
-
-
 typedef struct ResNode {
     signed char type;
     unsigned char pad[3];
     void *data;
 } ResNode;
-
-#include "game/types/Sprite.h"
-
-#include "game/types/ResCtrl.h"
-
-#include "game/types/ScrollEntry.h"
-
 
 extern "C" {
 struct InputManager;
@@ -137,12 +139,6 @@ float g_scrollListY;
 signed char g_scrollListInit;
 }
 
-#include "game/types/JointTable.h"
-
-#include "game/types/Vec.h"
-
-#include "game/types/DbgParticle.h"
-
 extern "C" {
 extern void ModelView_Draw(class clCSSceneAttract *scene); /* clCSSceneAccolade.cpp's; no header declares it */
 extern unsigned char ModelView_UpdateDone(class clCSSceneAttract *scene);
@@ -165,14 +161,9 @@ extern PaletteSet g_dbgAkabeiPalette[4];
 extern PaletteSet g_dbgJoutyuuPalette[4];
 }
 
-#include "game/types/WGPipe.h"
-#include "game/types/ItemShowcase.h"
-
 /* The vertex writes below go to the FIFO by hand: GXPosition2f32 and the
  * other GXVert.h inlines in their place change the code (12-27, lane 1). */
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
-
-#include "game/types/TEXHeader.h"
 
 extern "C" {
 #include "dolphin/gx/GXGeometry.h"
@@ -181,11 +172,7 @@ extern void GXLoadTexObj(void *obj, int id); /* PaletteSet keeps its texture and
 extern void GXLoadTlut(void *obj, int id); /* PaletteSet keeps its texture and TLUT objects as byte arrays (LOAD_PALETTE_SET steps byte offsets), so these take void *, not GXTexObj * / GXTlutObj * */
 }
 
-#include "game/types/clCamera.h"
-
 class clHidaka_test02;
-
-#include "game/types/KartModelFiles.h"
 
 extern "C" {
 /* Joints of the test course. The ten names open the unit's .rodata and no
@@ -206,23 +193,11 @@ static const char *s_testCourseJointNames[10] = {
     "test_course_start_gate_joint",
     "test_course_coconut_joint",
 };
-/* The course's item boxes (types/clItemBoxManager.h, whose <list> brings
- * constants this unit does not have); only deleted here. */
-class clItemBoxManager {
-public:
-    virtual ~clItemBoxManager();
-};
 #include "game/types/teSingleton.h"
-class clItemBoxManager;
 #include "game/ClRomTable_PurgeAll.h"
-#include "game/clItemBoxManager.h"
 }
 
 #define Pad0() GetInputManager()->GetPlayer(0)
-
-#include "game/types/operator_new.h"
-
-#include "game/types/CourseEnvironment.h"
 
 class clHidaka_test00 : public clHidaka_base {
 public:
@@ -1237,7 +1212,7 @@ void clHidaka_test02::UpdateCamera() {
     this->scene->SetEyePosition(&this->pos);
     this->scene->SetInterest(&this->target);
     SetCourseScene3D(this->scene);
-    clItemBoxManager_Update(teSingleton<clItemBoxManager>::GetInstance());
+    teSingleton<clItemBoxManager>::GetInstance()->Update();
     this->env->UpdateAndCullZones_Timed();
     if (this->quit) {
         delete teSingleton<clItemBoxManager>::ms_instance;
@@ -1259,7 +1234,7 @@ void clHidaka_test02::Draw() {
         scene->DebugFlush();
         env->RenderObjects_Timed();
         env->RenderSubsystemPass2_Timed();
-        clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
+        teSingleton<clItemBoxManager>::GetInstance()->Draw();
         obj->SetJObjFlagsAll(0x800);
         obj->SetJObjPositionVec(&target);
         obj->SetJObjScaleXYZ(1.0f, 1.0f, 1.0f);

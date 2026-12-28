@@ -107,8 +107,6 @@ extern "C" {
 #include "game/clNormal3D.h"
 #include "game/clRom.h"
 #include "sound/SoundChannels.h"
-#include "game/TornadoEffect.h"
-#include "game/KartItemRender.h"
 #include "game/types/clScreenEffect.h"
 #include "game/SpriteHandle.h"
 struct LObjList *SceneCache_AcquireModel(class SprScene *set, int id);
@@ -152,7 +150,6 @@ extern const char *g_attractKindNames[];
 #include "game/TransparentDraw.h"
 #include "sysdolphin/baselib/tobj.h"
 #include "game/Scene3D.h"
-#include "game/ItemEffectBus.h"
 #include "game/MathLib.h"
 #include "game/shadow.h"
 #include "game/DrawEffectPoolFns.h"
@@ -1119,12 +1116,12 @@ static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
         if (self->jobjs[i] != 0) {
             PSMTXCopy(JObjGetMtxPtr(self->jobjs[i]), self->mtx[i]);
             if (self->hidden[i]) {
-                TornadoEffect_ResumeTireEffect(self->effects[i], 0.0f);
+                self->effects[i]->ResumeTireEffect(0.0f);
                 self->hidden[i] = 0;
             }
         } else if (!self->hidden[i]) {
             self->mtx[i][1][3] = -800.0f;
-            TornadoEffect_SuppressTireEffect(self->effects[i]);
+            self->effects[i]->SuppressTireEffect();
             self->hidden[i] = 1;
         }
     }
@@ -1265,17 +1262,17 @@ inline void clCSPartsExplain::Draw() {
         for (j = 0; j < 2; j++) {
             if (this->jobjs[j] != 0) {
                 HSD_JObjClearFlagsAll(this->jobjs[j], 0x10);
-                KartItem_DispatchEffectRenderByState(this->objs[j]->effect);
+                this->objs[j]->effect->DispatchEffectRenderByState();
                 HSD_JObjDispAll(this->jobjs[j], 0, 7, 0);
-                KartItem_EndRenderOverride(this->objs[j]->effect);
-                TornadoEffect_SubmitRender(this->objs[j]->effect);
+                this->objs[j]->effect->EndRenderOverride();
+                this->objs[j]->effect->SubmitRender();
                 HSD_JObjSetFlagsAll(this->jobjs[j], 0x10);
             }
         }
         this->scene->RenderJObjTree(7);
         Scene_DrawItemsAndFlush();
         if (this->t < 300.0f) {
-            clItemBoxManager_Draw(SINGLETON_INSTANCE(teSingleton<clItemBoxManager>::ms_instance));
+            SINGLETON_INSTANCE(teSingleton<clItemBoxManager>::ms_instance)->Draw();
         }
         if (this->t >= 600.0f) {
             CoinRows_DrawTimed();
@@ -1336,27 +1333,27 @@ inline void clCSPartsExplain::Update() {
     SetCourseScene3D(this->cam);
 
     for (i = 0; i < 2; i++) {
-        ItemEffectBus_SnapshotAndFullReset(this->objs[i]->robj->itemBus);
+        this->objs[i]->robj->itemBus->SnapshotAndFullReset();
         this->jobjs[i] = this->scene->ResolveJointByName((char *)g_dkDemoJointNames[i]);
         jobj = this->jobjs[i];
         if (jobj != 0) {
             HSD_JObjSetupMatrix(jobj);
             VObjD_SetMtx(this->objs[i], jobj->mtx);
             if (this->hidden[i]) {
-                TornadoEffect_ResumeTireEffect(this->objs[i]->effect, 0.0f);
-                TornadoEffect_ResetTireStrength(this->objs[i]->effect, 0.0f, 1.0f);
+                this->objs[i]->effect->ResumeTireEffect(0.0f);
+                this->objs[i]->effect->ResetTireStrength(0.0f, 1.0f);
                 this->hidden[i] = 0;
             }
         } else if (!this->hidden[i]) {
             float m[3][4];
             PSMTXTrans(m, 0.0f, -800.0f, 0.0f);
             VObjD_SetMtx(this->objs[i], m);
-            TornadoEffect_SuppressTireEffect(this->objs[i]->effect);
+            this->objs[i]->effect->SuppressTireEffect();
             this->hidden[i] = 1;
         }
         this->objs[i]->robj->ItemStateMachine_Timed(0, 0.0f, 0.0f);
-        TornadoEffect_Tick(this->objs[i]->effect, 0);
-        ItemEffectBus_TickTornadoCooldown(this->objs[i]->robj->itemBus);
+        this->objs[i]->effect->Tick(0);
+        this->objs[i]->robj->itemBus->TickTornadoCooldown();
     }
 
     t = this->t;
@@ -1506,7 +1503,7 @@ inline void clCSPartsExplain::Update() {
     }
 
     if (this->t < 300.0f) {
-        clItemBoxManager_Update(SINGLETON_INSTANCE(teSingleton<clItemBoxManager>::ms_instance));
+        SINGLETON_INSTANCE(teSingleton<clItemBoxManager>::ms_instance)->Update();
     }
     if (this->t >= 600.0f) {
         CoinSystem_TimedUpdate();
@@ -1582,10 +1579,10 @@ inline void clCSPartsSales::Draw() {
         for (j = 0; j < 6; j++) {
             if (this->jobjs[j] != 0) {
                 HSD_JObjClearFlagsAll(this->jobjs[j], 0x10);
-                KartItem_DispatchEffectRenderByState(this->effects[j]);
+                this->effects[j]->DispatchEffectRenderByState();
                 HSD_JObjDispAll(this->jobjs[j], 0, 7, 0);
-                KartItem_EndRenderOverride(this->effects[j]);
-                TornadoEffect_SubmitRender(this->effects[j]);
+                this->effects[j]->EndRenderOverride();
+                this->effects[j]->SubmitRender();
                 HSD_JObjSetFlagsAll(this->jobjs[j], 0x10);
             }
         }
@@ -1710,7 +1707,7 @@ inline void clCSPartsSales::Update() {
     SetCourseScene3D(this->cam);
     CourseScene_UpdateJoints(this);
     for (n = 0; n < 6; n++) {
-        ItemEffectBus_SnapshotAndFullReset(this->drivers[n]->itemBus);
+        this->drivers[n]->itemBus->SnapshotAndFullReset();
     }
     for (i = 0;; i++) {
         if (kDemoItemEvents[i].time < 0.0f) {
@@ -1718,14 +1715,14 @@ inline void clCSPartsSales::Update() {
         }
             if (this->t == kDemoItemEvents[i].time) {
                 if (kDemoItemEvents[i].set) {
-                    ItemEffectBus_ApplyItemEventSet(this->drivers[kDemoItemEvents[i].kart]->itemBus, kDemoItemEvents[i].item, 1);
-                    TornadoEffect_SetSecondaryItemVisual(this->effects[kDemoItemEvents[i].kart], kDemoItemEvents[i].item, 1);
+                    this->drivers[kDemoItemEvents[i].kart]->itemBus->ApplyItemEventSet(kDemoItemEvents[i].item, 1);
+                    this->effects[kDemoItemEvents[i].kart]->SetSecondaryItemVisual(kDemoItemEvents[i].item, 1);
                     if (kDemoItemEvents[i].item == 50) {
                         this->drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.20943947f;
                     }
                 } else {
-                    ItemEffectBus_ApplyItemEventClear(this->drivers[kDemoItemEvents[i].kart]->itemBus, kDemoItemEvents[i].item);
-                    TornadoEffect_ClearItemVisual(this->effects[kDemoItemEvents[i].kart], kDemoItemEvents[i].item);
+                    this->drivers[kDemoItemEvents[i].kart]->itemBus->ApplyItemEventClear(kDemoItemEvents[i].item);
+                    this->effects[kDemoItemEvents[i].kart]->ClearItemVisual(kDemoItemEvents[i].item);
                     if (kDemoItemEvents[i].item == 50) {
                         this->drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.0f;
                     }
@@ -1733,35 +1730,35 @@ inline void clCSPartsSales::Update() {
             }
     }
     if (1080.0f == this->t) {
-        TornadoEffect_SuppressTireEffect(this->effects[2]);
-        TornadoEffect_SuppressTireEffect(this->effects[4]);
-        TornadoEffect_SuppressTireEffect(this->effects[5]);
+        this->effects[2]->SuppressTireEffect();
+        this->effects[4]->SuppressTireEffect();
+        this->effects[5]->SuppressTireEffect();
     }
     if (1234.0f == this->t) {
-        TornadoEffect_ResumeTireEffect(this->effects[2], 1.0f);
+        this->effects[2]->ResumeTireEffect(1.0f);
     }
     if (1243.0f == this->t) {
-        TornadoEffect_ResumeTireEffect(this->effects[5], 1.0f);
+        this->effects[5]->ResumeTireEffect(1.0f);
     }
     if (1270.0f == this->t) {
-        TornadoEffect_ResumeTireEffect(this->effects[4], 1.0f);
+        this->effects[4]->ResumeTireEffect(1.0f);
     }
     if (1560.0f == this->t) {
         this->color = 16;
-        TornadoEffect_ResetTireStrength(this->effects[3], 1.0f, 1.0f);
-        TornadoEffect_ResetTireStrength(this->effects[0], 1.0f, 1.0f);
+        this->effects[3]->ResetTireStrength(1.0f, 1.0f);
+        this->effects[0]->ResetTireStrength(1.0f, 1.0f);
     }
     for (i = 0; i < 6; i++) {
         this->drivers[i]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
-        TornadoEffect_Tick(this->effects[i], 0);
+        this->effects[i]->Tick(0);
         if (this->jobjs[i] != 0) {
-            TornadoEffect_SetTerrainTypes(this->effects[i], this->color, this->color);
+            this->effects[i]->SetTerrainTypes(this->color, this->color);
         } else {
-            TornadoEffect_SetTerrainTypes(this->effects[i], 0, 0);
+            this->effects[i]->SetTerrainTypes(0, 0);
         }
     }
     for (n = 0; n < 6; n++) {
-        ItemEffectBus_TickTornadoCooldown(this->drivers[n]->itemBus);
+        this->drivers[n]->itemBus->TickTornadoCooldown();
     }
     for (i = 0; this->tracks[i].keys != 0; i++) {
         const CourseSprKey *k = this->tracks[i].keys;
@@ -2421,7 +2418,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
                 drivers[i]->InitModels(0, g_salesKarts[i].character, mtx[i], i, 0, 0);
             }
             effects[i] = new TornadoEffect(0, drivers[i], 0.0f, 0.0f, g_salesKarts[i].character, 1, 0.0f);
-            TornadoEffect_ResetTireStrength(effects[i], 0.0f, 1.0f);
+            effects[i]->ResetTireStrength(0.0f, 1.0f);
             if (i == 0) {
                 g_playerRenderObj = drivers[i];
             }
@@ -2627,7 +2624,7 @@ void clCSPartsSales2::Update() {
     }
     for (i = 0; i < 11; i++) {
         if (this->drivers[i] != 0) {
-            ItemEffectBus_SnapshotAndFullReset(this->drivers[i]->itemBus);
+            this->drivers[i]->itemBus->SnapshotAndFullReset();
         }
     }
     {
@@ -2656,24 +2653,24 @@ void clCSPartsSales2::Update() {
                     if (this->timer < g_salesPages[this->mode].tintUntil) {
                         col = 0x20;
                     }
-                    TornadoEffect_SetTireStrengthAndRate(this->effects[i], 0.0f, 1.0f);
-                    TornadoEffect_SetFullTireStrength(this->effects[i], 0);
-                    TornadoEffect_SetTerrainTypes(this->effects[i], col, col);
-                    TornadoEffect_Tick(this->effects[i], 0);
+                    this->effects[i]->SetTireStrengthAndRate(0.0f, 1.0f);
+                    this->effects[i]->SetFullTireStrength(0);
+                    this->effects[i]->SetTerrainTypes(col, col);
+                    this->effects[i]->Tick(0);
                     if (this->drivers[i]->chara == CHARA_BLINKY) {
                         this->drivers[i]->SetTirePitchAndPropeller(-Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetJointByIdx(this->drivers[i], 0)));
                     }
                     this->active[i] = 1;
                 } else {
                     this->active[i] = 0;
-                    TornadoEffect_SetTerrainTypes(this->effects[i], 0, 0);
+                    this->effects[i]->SetTerrainTypes(0, 0);
                 }
             }
         }
     }
     for (i = 0; i < 11; i++) {
         if (this->drivers[i] != 0) {
-            ItemEffectBus_TickTornadoCooldown(this->drivers[i]->itemBus);
+            this->drivers[i]->itemBus->TickTornadoCooldown();
         }
     }
     if (this->objs[this->mode] != 0 && this->env != 0) {
@@ -2775,22 +2772,22 @@ void clCSPartsSales2::Draw() {
                     }
                 }
                 if (this->drivers[i] != 0 && this->active[i]) {
-                    KartItem_FlushRenderIfReady(this->effects[i]);
+                    this->effects[i]->FlushRenderIfReady();
                     this->drivers[i]->RenderTimed(2, 1);
-                    KartItem_FlushPendingRender(this->effects[i]);
-                    KartItem_DispatchEffectRenderByState(this->effects[i]);
+                    this->effects[i]->FlushPendingRender();
+                    this->effects[i]->DispatchEffectRenderByState();
                     this->drivers[i]->RenderTimed(3, 1);
-                    KartItem_EndRenderOverride(this->effects[i]);
+                    this->effects[i]->EndRenderOverride();
                     if (wave == 1) {
                         HSD_TObjSetReflectionOffset(this->uv[i].u, this->uv[i].v);
                     }
-                    KartItem_DispatchEffectRenderByState(this->effects[i]);
+                    this->effects[i]->DispatchEffectRenderByState();
                     this->drivers[i]->RenderTimed(4, 1);
-                    KartItem_EndRenderOverride(this->effects[i]);
+                    this->effects[i]->EndRenderOverride();
                     if (wave == 1) {
                         HSD_TObjClearReflectionOffset();
                     }
-                    TornadoEffect_SubmitRender(this->effects[i]);
+                    this->effects[i]->SubmitRender();
                 }
             }
             if (this->mode < 0x14 || this->timer < 0xB4) {
@@ -2947,7 +2944,7 @@ extern "C" void clCSPartsSales2_ApplyScriptPart(clCSPartsSales2 *self, int part,
                     self->drivers[i]->InitModels(0, k[i].character, self->mtx[i], i, 0, 2);
                 }
                 self->effects[i] = new TornadoEffect(0, self->drivers[i], 0.0f, 0.0f, k[i].character, 1, 0.0f);
-                TornadoEffect_ResetTireStrength(self->effects[i], 0.0f, 1.0f);
+                self->effects[i]->ResetTireStrength(0.0f, 1.0f);
                 if (i == 0) {
                     g_playerRenderObj = self->drivers[i];
                 }
@@ -3559,7 +3556,7 @@ void clCSSceneAttract::Draw() {
         if (Backup_IsCardRwAvailable() && IsCardValid() == 1) {
             if (!CardRwAvailable_Get() || CardRwOff_Get()) {
                 Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, RES_CARD_ERROR_NO_PLAY, 0);
-            } else if (Sci2Card_GetReceiptTestFlag()) {
+            } else if (Sci2Card_IsDispenserEmpty()) {
                 Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, RES_CARD_ERROR_NO_NEW_CARD, 0);
             } else {
                 Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f, RES_CARD_ERROR_NO_NEW_CARD, 0);
@@ -3632,7 +3629,7 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
         drivers[i]->InitModels(0, g_opDemoCharacters[i], mtx[i], i, 0, 0);
         effects[i] = new TornadoEffect(0, drivers[i], 0.0f, 0.0f, g_opDemoCharacters[i], 1, 0.0f);
         jobjs[i] = 0;
-        TornadoEffect_SuppressTireEffect(effects[i]);
+        effects[i]->SuppressTireEffect();
         hidden[i] = 1;
     }
     color = 1;
@@ -3771,8 +3768,8 @@ inline clCSPartsExplain::clCSPartsExplain()
     g_kartStartSlot = -1;
     for (i = 0; i < 2; i++) {
         objs[i] = new clCSPartsKart(kDemoKartCharas[i], i);
-        TornadoEffect_SetTerrainTypes(objs[i]->effect, 0x20, 0x20);
-        TornadoEffect_ResetTireStrength(objs[i]->effect, 0.0f, 1.0f);
+        objs[i]->effect->SetTerrainTypes(0x20, 0x20);
+        objs[i]->effect->ResetTireStrength(0.0f, 1.0f);
         hidden[i] = 0;
         jobjs[i] = 0;
     }

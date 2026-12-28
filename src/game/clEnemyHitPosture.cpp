@@ -15,6 +15,7 @@
  * it is defined in (this file, <deque>, <memory>, <cdeque>), which
  * gives the target's .text order with no reorder tool.
  */
+#include "game/types/TornadoEffect.h"
 #include <deque>
 #include "game/MathLib.h"
 #include "game/types/Vec.h"
@@ -127,8 +128,6 @@ class clEnemyHitTornado : public clEnemyHitPostureInterface {
 
 ENEMY_HIT_POSTURE(clEnemyHitJump)
 
-#include "game/ItemEffectBus.h"
-#include "game/TornadoEffect.h"
 
 static inline float Mul2(float a, float b) { return a * b; }
 
@@ -612,10 +611,10 @@ void SteerMgr::ApplyItemHit(int item, ItemObject *other) {
         return;
     }
     bus = kart->itemBus;
-    ItemEffectBus_ApplyItemEventSet(bus, this->item, 0);
-    TornadoEffect_SetSecondaryItemVisual(effect, this->item, 1);
+    bus->ApplyItemEventSet(this->item, 0);
+    effect->SetSecondaryItemVisual(this->item, 1);
     if (item == 0x6b || item == 0x102) {
-        ItemEffectBus_OrMask(bus, 0x20000000000ULL);
+        bus->OrMask(0x20000000000ULL);
     }
     if (hold) {
         state = POSTURE_AIR;
@@ -652,12 +651,12 @@ void SteerMgr::SetHold(int hold) { this->hold = hold; }
 
 void SteerMgr::ClearItem() {
     ItemEffectBus *bus = kart->itemBus;
-    ItemEffectBus_ApplyItemEventClear(bus, item);
-    TornadoEffect_ClearItemVisual(effect, item);
+    bus->ApplyItemEventClear(item);
+    effect->ClearItemVisual(item);
     item = 0;
     timer = 0;
     scale = 1.0f;
-    ItemEffectBus_ClearMask(bus, 0x20000000000ULL);
+    bus->ClearMask(0x20000000000ULL);
 }
 
 /* ------------------------------------------------------------------------ */

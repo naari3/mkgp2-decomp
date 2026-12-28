@@ -10,7 +10,8 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/types/ItemBendParam.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
@@ -21,6 +22,12 @@
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemSpriteInline.h"
+#include "game/DrawEffectItemFx.h"
+#include "game/Item_WaraiBukuro.h"
+#include "game/ItemTicks.h"
 struct KartDriver;
 
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
@@ -100,7 +107,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
             self->sprite.alpha = 1.0f;
-            self->scale = 0.8f * KartFxParam_GetConst1p5(sub->driver);
+            self->scale = 0.8f * sub->driver->GetConst1p5();
             Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, 0xC));
             KartDriver_TransformWorldToLocalY0(&self->position, self->position, sub->driver);
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&sub->dir), 5.0f,
@@ -207,10 +214,6 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-#include "game/DrawEffectSpawn.h"
-#include "game/SoundMgr_SE.h"
-#include "game/ItemSpriteInline.h"
-#include "game/DrawEffectItemFx.h"
 /* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */
 unsigned char g_kannsyakuDamaSpriteAnims[] = "cdefgh";
 
@@ -237,7 +240,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->kind = ITEM_KANNSYAKU_DAMA;
-        SpriteSlot_InitNonLoop(&self->sprite, g_kannsyakuDamaSpriteAnims[self->variant]);
+        self->sprite.InitNonLoop(g_kannsyakuDamaSpriteAnims[self->variant]);
         sub->active = 1;
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
@@ -273,12 +276,10 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
 
-#include "game/Item_WaraiBukuro.h"
-#include "game/ItemTicks.h"
 void Item_Tick_KannsyakuDama(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     int i;
@@ -286,12 +287,12 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x62);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, g_kansakuPurpleJointName, JOBJ_HIDDEN, 1);
+        self->sprite.InitNonLoop(0x62);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetJointVisibilityByName(g_kansakuPurpleJointName, JOBJ_HIDDEN, 1);
         Item_BeginFadeIn(self);
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 0.0f);
+        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+        self->sprite.SetScale(0.0f);
         w->child = ItemObject_AllocItemSetEffect();
         if (w->child) {
             w->child->variant = 1;
@@ -300,7 +301,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         Item_RenderFlyingFromKart(self, w->child, 1, -0.5f, 0.0f, 0.8f);
         if (w->child) {
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, w->child->sprite.frame);
+            self->sprite.SetAnimFrameAndApplyScale(1, w->child->sprite.frame);
         }
         Item_HideDuringCoinJump(self, w->driver);
         if (w->launch) {
@@ -327,7 +328,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         }
         break;
     }
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
     }

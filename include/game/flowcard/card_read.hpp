@@ -33,20 +33,20 @@ inline CardRead::CardRead(unsigned char m)
             ChoicePanel_Choose(panel.p, 0, 0);
             state = STATE_READ;
         } else {
-            card_send_cleaning_cmd_init();
+            card_send_insert_cmd_init();
         }
     }
 }
 
 inline void CardRead::TickCleaning() {
-    if (card_cleaning_state_machine() == 1) {
+    if (card_insert_state_machine() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case CARDRW_NO_CARD:
-            card_send_cleaning_cmd_init();
+            card_send_insert_cmd_init();
             break;
         case CARDRW_ERR_EJECT_JAM:
             if (!ConsumeRetry()) {
-                card_send_cleaning_cmd_init();
+                card_send_insert_cmd_init();
                 break;
             }
             return;
@@ -67,7 +67,7 @@ inline void CardRead::TickCleaning() {
                 this->msg.p->Close();
                 card_send_read_cmd_init();
             } else {
-                card_send_cleaning_cmd_init();
+                card_send_insert_cmd_init();
             }
             break;
         }
@@ -183,7 +183,7 @@ inline void CardRead::TickPing() {
             this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
         } else {
             Sci2Card_ResetRetryAndStatus();
-            card_send_cleaning_cmd_init();
+            card_send_insert_cmd_init();
             this->state = CardRead::STATE_CLEAN_THEN_PING;
         }
         break;
@@ -210,7 +210,7 @@ inline void CardRead::TickPing() {
 }
 
 inline void CardRead::TickCleanThenPing() {
-    if (card_cleaning_state_machine()) {
+    if (card_insert_state_machine()) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case CARDRW_NO_CARD:
         case CARDRW_ERR_EJECT_JAM:
@@ -267,7 +267,7 @@ inline void CardRead::TickEject() {
         switch (Sci2Card_GetPrintErrorCode()) {
         case CARDRW_OK:
             if (!ConsumeRetry()) {
-                card_send_cleaning_cmd_init();
+                card_send_insert_cmd_init();
                 this->msg.p->Close();
                 this->msg->autoClose = 1;
                 this->state = CardRead::STATE_CLEANING;
@@ -309,7 +309,7 @@ inline void CardRead::TickRetryOut() {
 inline void CardRead::Update() {
     switch (this->state) {
     case CardRead::STATE_OPEN:
-        card_cleaning_state_machine();
+        card_insert_state_machine();
         if (this->panel->state == 1) {
             this->state = CardRead::STATE_CLEANING;
             SetRumbleOutput(0, 1);

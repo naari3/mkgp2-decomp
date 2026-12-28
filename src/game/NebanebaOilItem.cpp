@@ -15,22 +15,18 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/SpriteSlot.h"
-#include "game/SpriteSlot.h"
+#include "game/JointByName.h"
 
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include "game/MathLib.h"
 #include "game/Item.h"
-struct KartDriver;
-
-struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
 #include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
-
 #include "game/DrawEffectSmokeFx.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemFinish.h"
@@ -39,6 +35,9 @@ struct DrawEffect;
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+struct KartDriver;
+
+struct DrawEffect;
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */
@@ -436,7 +435,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
         if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
             Item_HitOff(self);
             if (sub->effect != 0) {
-                DrawEffect_Free(sub->effect);
+                sub->effect->Free();
             }
             sub->effect = 0;
             ItemTracker_ReleaseLock(sub->child);
@@ -463,8 +462,8 @@ void NebanebaOilItem_Update(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
-        SpriteSlot_InitNonLoop(&self->sprite, 0x4c);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop(0x4c);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         sub->u00.matrixEnabled = 1;
         Item_StartActiveWithPriority(self, 3);
         /* fallthrough */

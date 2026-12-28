@@ -29,10 +29,8 @@ void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, Vec pos,
 void Item_EaseScale(struct ItemObject *self, float k);
 void Item_ComputeBiasedTargetPos(Vec *out, Vec target, struct KartDriver *driver);
 void ItemObject_TargetFirstHomingMatch(struct ItemObject *self, void *target);
-float KartCharacterParam_GetHeldItemScale(const struct KartDriver *self);
 void ItemHitRegistry_PruneStale(void);
 void ItemHitRegistry_Reset(void);
-void KartDriver_GrantItemIfBounded(struct KartDriver *kart, int id, unsigned char force);
 void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int scanEnabled);
 void Item_InitLaunchFromKart(float distance, float bend, struct ItemObject *self, const Vec *origin);
 int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
@@ -44,16 +42,9 @@ void Item_RenderCharacterScaledFromJoint12(struct ItemObject *item, Vec offset, 
 void Item_RenderFlyingFromKart(struct ItemObject *self, struct ItemObject *held, int mode, float height, float yaw, float scale);
 void Item_RenderHandheldByCharacter(struct ItemObject *self, Vec offset, Vec rotation, int mode, float baseScale);
 void Item_SpawnGroundExplosionAndFX(struct ItemObject *self);
-float KartCharacterParam_GetBoostFxSizeFactor(const struct KartDriver *self);
-float KartCharacterParam_GetFxSizeFactor(const struct KartDriver *self);
-int KartCharacterParam_GetIdentityIndex(const struct KartDriver*self);
-float KartCharacterParam_GetVfxBindHeightOffset(const struct KartDriver*self);
-int KartDriver_CancelItem(struct KartDriver *kart);
 void KartDriver_GetJoint13_WorldPos(Vec *out, struct KartDriver *kart);
 void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, struct KartDriver *kart);
-float KartFxParam_GetConst1p5(struct KartDriver *kart);
 void KartItem_ApplyEffectToTarget(struct ItemObject *item, struct KartDriver *target, int mode);
-int KartItem_QueryEffectStateFromIse(struct KartDriver *);
 void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir);
 
 void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);

@@ -11,7 +11,8 @@
 #include "game/types/FloatTriple.h"
 #include "game/types/GabyouTripleWork.h"
 #include "game/types/ItemWorkCommon.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/types/DrawEffect.h"
 
@@ -26,24 +27,24 @@
 #include "game/types/MtxTypes.h"
 
 #include "game/MathLib.h"
-struct ItemObject;
 #include "game/Item.h"
-struct KartDriver;
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
-/* The definition takes three floats. Declaring `target` as double is what
- * makes MWCC pass the double pitch values below without rounding them first; on
- * PowerPC both travel in the same register, elsewhere they do not. */
 #include "game/types/math_fns.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DrawEffectSpawn.h"
-struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectSmokeFx.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemTicks.h"
+struct ItemObject;
+struct KartDriver;
+/* The definition takes three floats. Declaring `target` as double is what
+ * makes MWCC pass the double pitch values below without rounding them first; on
+ * PowerPC both travel in the same register, elsewhere they do not. */
+struct DrawEffect;
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, TickActive, TickHitResolve to come out in target order. */
@@ -74,10 +75,10 @@ void GabyouTripleParent_Update(ItemObject *self) {
         for (i = 0; i < 3; i++) {
             sub->items[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->items[i] != 0) {
-                SpriteSlot_InitNonLoop(&sub->items[i]->sprite, 0x49);
+                sub->items[i]->sprite.InitNonLoop(0x49);
                 sub->items[i]->sprite.flags = 4;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->items[i]->sprite, 1);
-                SpriteSlot_SetScale(&sub->items[i]->sprite, 0.0f);
+                sub->items[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                sub->items[i]->sprite.SetScale(0.0f);
                 sub->items[i]->scale = self->scale;
             }
         }
@@ -98,9 +99,8 @@ void GabyouTripleParent_Update(ItemObject *self) {
                 sub->items[i]->sprite.alpha = self->sprite.alpha;
                 Mtx_Copy(sub->items[i]->sprite.matrix, self->sprite.matrix);
                 Vec3_Copy(&sub->items[i]->position, &self->position);
-                SpriteSlot_SetAnimFrameAndApplyScale(&sub->items[i]->sprite, (signed char)(i + 1),
-                                                     self->sprite.frame);
-                SpriteSlot_TickAnim(&sub->items[i]->sprite);
+                sub->items[i]->sprite.SetAnimFrameAndApplyScale(i + 1, self->sprite.frame);
+                sub->items[i]->sprite.TickAnim();
             }
         }
         if (sub->launch) {
@@ -151,8 +151,8 @@ void GabyouTripleChild_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
         self->kind = ITEM_GABYOU;
-        SpriteSlot_InitNonLoop(&self->sprite, 0x49);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop(0x49);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         sub->u00.flag = 1;
         Item_StartActiveWithPriority(self, 2);
         /* fall through */

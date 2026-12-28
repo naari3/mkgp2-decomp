@@ -64,7 +64,6 @@ extern "C" {
 #include "sysdolphin/baselib/state.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/car.h"
-#include "game/LakituStart.h"
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
 #include "sysdolphin/baselib/debug.h"
@@ -523,7 +522,7 @@ int clCGameMR::Update() {
         ClSound_FadeOut(0xd5, 1);
         this->bgmOn = 0;
     }
-    ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
+    GetRaceContextPtr()->PerFrameUpdate();
     pad = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1 && this->state >= 0) {
         float accel;
@@ -678,7 +677,7 @@ void clCGameMR::Draw() {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         Scene_DrawTransparentAndFog(&this->scene);
         this->car->Render(0);
-        Object_RenderJObjIfWithinRange(this->lakitu);
+        this->lakitu->RenderJObjIfWithinRange();
         this->environment->RenderObjects_Timed();
         this->environment->RenderSubsystemPass2_Timed();
         ItemObjectManager_Render();

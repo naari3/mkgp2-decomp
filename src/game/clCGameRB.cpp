@@ -1,9 +1,9 @@
+#include "game/ItemEffectBusPrivate.h"
 #include "game/types/RaceSound.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/clItemBoxManager.h"
 #include "game/WarpZoneQuery.h"
 #include "game/RaceContext.h"
-#include "game/LakituStart.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/GameIds.h"
 #include "game/Scene3D.h"
@@ -599,12 +599,12 @@ void clCGameRB::Draw() {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
-            Object_RenderJObjIfWithinRange(lakitu);
+            lakitu->RenderJObjIfWithinRange();
             environment->RenderObjects_Timed();
             environment->RenderSubsystemPass2_Timed();
             rival->car->Render(0);
             ItemObjectManager_Render();
-            clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
+            teSingleton<clItemBoxManager>::GetInstance()->Draw();
             hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
@@ -654,7 +654,7 @@ int clCGameRB::Update() {
     if (active == 0) {
         active = 1;
     }
-    ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
+    GetRaceContextPtr()->PerFrameUpdate();
     {
         bool flag;
         clInputInterface *input = GetInputManager()->GetPlayer(0);
@@ -686,7 +686,7 @@ int clCGameRB::Update() {
     }
     this->rival->Update();
     ClSound_UpdateListenerFromCourseCamera();
-    PathManager_UpdateAll(participants);
+    participants->UpdateAll();
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
     scene->GetEyePosition(&g_rivalRunCamEye);
@@ -735,7 +735,7 @@ int clCGameRB::Update() {
         }
         resultFrames++;
     }
-    clItemBoxManager_Update(teSingleton<clItemBoxManager>::GetInstance());
+    teSingleton<clItemBoxManager>::GetInstance()->Update();
     if (g_raceSound) {
         g_raceSound->Update();
     }
@@ -744,7 +744,6 @@ int clCGameRB::Update() {
 extern "C" {
 
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-#include "game/ItemEffectBus.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/mtx_fns.h"
 
@@ -828,7 +827,7 @@ extern "C++" void RIRival::Update() {
         this->car->ApplyInput(steer, accel, 0.0f, IsRaceStarted());
     }
     this->car->FrameUpdate(0);
-    ItemEffectBus_OrMask(this->car->GetDriver()->itemBus, 0x0080000000000000ULL);
+    (this->car->GetDriver()->itemBus)->OrMask(0x0080000000000000ULL);
     this->pos.x = mtx[0][3];
     this->pos.y = mtx[1][3];
     this->pos.z = mtx[2][3];
@@ -1137,7 +1136,7 @@ extern "C++" void RIRival::Tactics() {
         }
         if (this->item != 0) {
             {
-                RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), this->raceSlot);
+                RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(this->raceSlot);
                 slot->target = 0;
             }
             if (this->car->GetDriver()->EquipItem(this->item)) {
@@ -1439,7 +1438,7 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
         car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 0, -1, 0, 0);
     }
     car->SetPosition(&pos);
-    ItemEffectBus_OrMask(car->GetDriver()->itemBus, 0x0080000000000000ULL);
+    (car->GetDriver()->itemBus)->OrMask(0x0080000000000000ULL);
     pathSlot = -1;
     pathSlot = path->RegisterCarObject(&pos.x, &pos.y, &pos.z, car, car->GetDriver(), -1);
     raceSlot = 0;
@@ -1456,7 +1455,7 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     accelScale = 0.0f;
     render = 0;
     for (i = 0; i < 0x80; i++) {
-        RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+        RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && slot->ownerKart == car->GetDriver()) {
             raceSlot = i;
             break;

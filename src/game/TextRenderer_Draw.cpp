@@ -992,7 +992,7 @@ void *TextRenderer_GetInstance(void) {
 /*
  * The TextManager setters, 0x801F8E90..0x801F9518 (types/TextManager.h):
  * TextManager::ApplyAlign (lays the glyphs out for the alignment), align and mode, the printf-style glyph setters (SJIS: wide glyphs below
- * index 654, narrow ones from 654), angle, scale and position, TexMgr_Init
+ * index 654, narrow ones from 654), angle, scale and position, Init
  * (the inline constructor's body) and TexMgr_Apply (preloads the glyphs'
  * resources). One C++ file built with -Cpp_exceptions on; joined 12-04 from
  * TexMgr_SetAlign.c, TexMgr_SetTextureW.cpp, TexMgr_SetTexture.cpp,
@@ -1164,24 +1164,24 @@ void TextManager::SetPos(float x, float y) {
 
 extern "C" {
 
-void TexMgr_Init(void *self) {
-    TextManager *t = (TextManager *)self;
-
-    t->x = 0.0f;
-    t->y = 0.0f;
-    t->cursorX = 0.0f;
-    t->scaleX = 1.0f;
-    t->scaleY = 1.0f;
-    t->font = 0;
-    t->angle = 0.0f;
-    t->align = 0;
-    t->color = -1;
-    memset(t->glyphs, 0xFFFF, 0x200);
-    t->z = 0.0f;
-    t->mode = 0;
-    t->advance = 0.0f;
+void TextManager::Init() {
+    x = 0.0f;
+    y = 0.0f;
+    cursorX = 0.0f;
+    scaleX = 1.0f;
+    scaleY = 1.0f;
+    font = 0;
+    angle = 0.0f;
+    align = 0;
+    color = -1;
+    memset(glyphs, 0xFFFF, 0x200);
+    z = 0.0f;
+    mode = 0;
+    advance = 0.0f;
 }
 
+/* Apply and the two Release functions stay C functions on a void *: as
+ * TextManager members the loop counter and the object swap registers. */
 void TexMgr_Apply(void *arg) {
     TextManager *self = (TextManager *)arg;
     int i;
