@@ -10,7 +10,7 @@
 #include "game/types/clCamera.h"
 #include "game/speed_curves.h"
 /* The two tire sprite resource ids: the first object of the .sdata2 pool. */
-static const int lbl_806DB590[2] = { 7661, 7667 };
+static const int sTireSpriteResources[2] = { 7661, 7667 };
 /* The tire-sprite textures, palettes and TLUTs LoadEffect loads (.sdata,
  * explicit zeros). */
 GXTexObj *g_tireSpriteTextures[2] = { 0, 0 };
@@ -33,7 +33,7 @@ void TireSprite_Load() {
     i = 0;
     textures = g_tireSpriteTextures;
     palettes = g_tireSpritePalettes;
-    resources = lbl_806DB590;
+    resources = sTireSpriteResources;
     tluts = g_tireSpriteTluts;
     for (; i < 2; i++, textures++, palettes++, resources++, tluts++) {
         if (*textures != 0) {
@@ -104,7 +104,7 @@ static inline void LoadTireSpriteResources() {
     i = 0;
     textures = g_tireSpriteTextures;
     palettes = g_tireSpritePalettes;
-    resources = lbl_806DB590;
+    resources = sTireSpriteResources;
     tluts = g_tireSpriteTluts;
     for (; i < 2; ++i) {
         if (*textures != 0 || *palettes != 0) return;
