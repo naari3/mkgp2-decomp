@@ -263,7 +263,6 @@ void clEFacePolyEffect::Start(int item) {
     }
 }
 
-static void FadeOutFast(clEFacePolyEffect *e);
 static void FadeIn(clEFacePolyEffect *e);
 static void RiseStep(Vec3c &v);
 static void RiseStart(Vec3c &v);
@@ -343,7 +342,7 @@ void clEFacePolyEffect::Update() {
             }
             break;
         case ITEMFACE_FADE_OUT:
-            FadeOutFast(this);
+            FadeOutFast();
             if (alpha < 0.0f) {
                 alpha = 0.0f;
                 Clear();
@@ -752,7 +751,7 @@ void clEFacePolyEffect::UpdWobble() {
  * inlined into Update. */
 void clEFacePolyEffect::FadeOutSlow() { alpha -= 0.033333335f; }
 
-static void FadeOutFast(clEFacePolyEffect *e) { e->alpha -= 0.04f; }
+void clEFacePolyEffect::FadeOutFast() { alpha -= 0.04f; }
 
 /* The scribble pen or the giant pencil draws on the face, which then keeps
  * the scribble for 600 frames. Bug: the pen's tilt, 210 or 150, is given in
