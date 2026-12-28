@@ -2,7 +2,8 @@
  * the flow pieces it runs in turn: the card read (CardRead), then by the
  * result the rewrite of a GP 1 card (CardEntry), a card purchase (CardBuy),
  * a coin wait (CoinWait) and the name entry (NameEntry) for a new card, and
- * the printer check (clFlowCardCheck) before the flow goes on. */
+ * the pages of what the card holds (clFlowCardCheck) before the flow goes
+ * on. */
 #include "game/ItemDisplay.h"
 #include "game/FlowPanelMsg.h"
 #include "game/clFlow.h"
