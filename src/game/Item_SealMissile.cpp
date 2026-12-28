@@ -16,7 +16,18 @@
 #include "game/speed_curves.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
-
+#include "game/types/SpriteSlot.h"
+#include "game/ItemObjectManager.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/ItemFinish.h"
+#include "game/SoundMgr_SE.h"
+#include "game/Item.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 /* .rodata 0x803307E8..0x80330D10, after the shared speed table. */
 static const Vec sRenderOffset59 = { 0.0f, 0.0f, 0.0f };
@@ -27,12 +38,6 @@ static const Vec sClampOffset59 = { 0.0f, 1.0f, -6.0f };
 static const Vec sClampOffset = { 0.0f, 3.0f, -9.0f };
 
 struct SpriteSlot;
-#include "game/types/SpriteSlot.h"
-#include "game/ItemObjectManager.h"
-#include "game/DrawEffectCallbacks.h"
-#include "game/ItemFinish.h"
-#include "game/SoundMgr_SE.h"
-#include "game/Item.h"
 
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w) {
     switch (self->step) {
@@ -577,13 +582,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
 }
 
 struct Vec;
-#include "game/ItemAlias.h"
 struct KartDriver;
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
     Vec n;

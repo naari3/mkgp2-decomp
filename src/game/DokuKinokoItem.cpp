@@ -28,7 +28,6 @@
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include "game/Item.h"
-struct KartDriver;
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
@@ -36,6 +35,7 @@ struct KartDriver;
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+struct KartDriver;
 
 static const Vec sZeroVec = { 0.0f, 0.0f, 0.0f };
 

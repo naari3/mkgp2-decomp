@@ -11,6 +11,16 @@
 #include "game/ItemModelTables.h"
 #include "game/Item.h"
 #include "game/ItemObjectPool.h"
+#include "game/types/MtxTypes.h"
+#include "sysdolphin/baselib/debug.h"
+#include "game/clNormal3D.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/types/mtx_fns.h"
+#include "game/JObjInline.h"
+#include "game/KartItem.h"
+#include "game/types/teSingleton.h"
+#include "game/clDrawManager.h"
+#include "game/types/operator_new.h"
 
 void SpriteSlot::SetScale(float scale) {
     if (this->object == 0) {
@@ -48,15 +58,6 @@ void SpriteSlot::SetAnimFrameAndApplyScale(signed char anim, float frame) {
  * shared with the sysdolphin jobj.h helpers), then reads the joint's
  * 3x4 world matrix at +0x44.
  */
-
-#include "game/types/MtxTypes.h"
-
-#include "sysdolphin/baselib/debug.h"
-#include "game/clNormal3D.h"
-#include "sysdolphin/baselib/jobj.h"
-#include "game/types/mtx_fns.h"
-
-#include "game/JObjInline.h"
 
 void JointByName_GetLocalMatrix4x3(Mtx dst, SpriteSlot *holder, const char *name) {
     HSD_JObj *jobj;
@@ -120,8 +121,6 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
  * joint matrix, then apply a uniform scale. */
 
 struct KartDriver;
-#include "game/KartItem.h"
-#include "game/types/teSingleton.h"
 class clDrawManager;
 
 void SpriteSlot::BuildJoint12EulerTransform(struct KartDriver *driver, Vec offset, Vec euler, float scale)
@@ -276,7 +275,6 @@ void SpriteSlot::Destroy() {
  * object for sorted drawing. Flag bits: 1 = no depth bias, 2 = hidden. */
 
 extern void SpriteSlot_Render(void *object);
-#include "game/clDrawManager.h"
 
 void SpriteSlot::RegisterDraw() {
     Vec pos;
@@ -357,8 +355,6 @@ void SpriteSlot::TickAnim() {
 
 /* Initialize the sprite slot and start the first model animation. */
 
-#include "game/types/operator_new.h"
-
 extern "C" {
 
 static inline float SpriteSlot_GetRowFrame(SpriteSlot *slot) {
@@ -401,7 +397,6 @@ void SpriteSlot::InitLoop(unsigned char modelIndex) {
 }
 
 /* Initialize the sprite slot and start the first model animation. */
-
 
 extern "C" {
 

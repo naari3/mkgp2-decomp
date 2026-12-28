@@ -14,13 +14,23 @@
 #include "game/DrawEffectAccess.h"
 
 #include "game/DrawEffectSmokeFx.h"
-const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
-
 #include "game/SoundMgr_SE.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemDispose.h"
 #include "game/Item.h"
 #include "game/ItemTicks.h"
+#include "game/types/BombWork.h"
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/VfxSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
+#include "game/types/math_fns.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/DrawEffectPool.h"
+#include "game/types/MtxTypes.h"
+const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 
 void OnaraItem_Tick(ItemObject *self) {
     DrawEffect *glow;
@@ -71,22 +81,11 @@ void OnaraItem_Tick(ItemObject *self) {
     }
 }
 
-#include "game/types/BombWork.h"
-#include "game/types/KartDriver.h"
-#include "game/ItemEffectBusPrivate.h"
-#include "game/types/VfxSlot.h"
-#include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
-
 /* HighBeamItem_UpdateBeam (0x800FBD88): places the high beam's light
  * (item 0x53). It hits drivers in two growing radii around the beam matrix,
  * then four effects are laid out along the beam's reach: the flash at the
  * centre, a wall splash where a wall cuts the reach short, and two ground
  * shockwave rings, each tilted to the ground and faded with the distance. */
-
-#include "game/types/math_fns.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
 
 static inline float HighBeam_Scale(ItemObject *self) {
     return 1.5f * (((BombWork *)self->work)->driver)->GetConst1p5();
@@ -304,8 +303,6 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     }
 }
 
-#include "game/DrawEffectPool.h"
-
 void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
     BombWork *work = (BombWork *)self->work;
     int i;
@@ -353,8 +350,6 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
  * the timer runs out or the kart loses the item flag, and phase 3 fades it
  * out. While thrown it rides in front of the
  * kart, lerped from the hand matrix. State 3 frees the item. */
-
-#include "game/types/MtxTypes.h"
 
 void HighBeamItem_Tick(ItemObject *self) {
     Mtx44 m;

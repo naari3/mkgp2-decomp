@@ -21,6 +21,12 @@
 
 #include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub) {
 
@@ -96,13 +102,6 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         Item_Finish(self);
     }
 }
-
-#include "game/ItemAlias.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;

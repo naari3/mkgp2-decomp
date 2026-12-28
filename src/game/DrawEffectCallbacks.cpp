@@ -6,11 +6,11 @@
 
 #include "game/DrawEffectPool.h"
 #include "game/types/ItemObject.h"
-
+#include "game/Item.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/DrawEffectCallbacks.h"
 
 struct ItemObject;
-#include "game/Item.h"
-
 
 /* The three tiers share the TU's data-section base register. */
 Vec g_groundTint1 = { 1.0f, 1.0f, 1.0f };
@@ -21,16 +21,11 @@ Vec g_groundTint3 = { 0.65f, 0.55f, 0.25f };
 
 extern void DrawEffect_KartSpark_Update(DrawEffect *self);
 
-
-#include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectCallbacks.h"
-
 static inline void TransformVelocity(Vec *v, float m[4][4]) {
     Mtx44_TransformVec3(v, m, *v);
 }
 
 extern void DrawEffect_HitFlash_Update(DrawEffect *effect);
-
 
 void DrawEffect_KartDustRing_Update(DrawEffect *self);
 void DrawEffect_SmokeRingTimed_Update(DrawEffect *self);

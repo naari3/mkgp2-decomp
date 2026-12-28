@@ -13,10 +13,12 @@
  * (docs/thread_tips.md, "MathLib"). The inline helpers that are left are
  * gathered in front of the functions. */
 
-
 #include "game/MathLib.h"
 
 #include <dolphin/mtx.h>
+#include "game/types/math_fns.h"
+#include "game/LUT_Trig.h"
+#include "game/Rand.h"
 
 static inline void Vec3_NormalizeInline(Vec *out, Vec v) {
     float mag = PSVECMag(&v);
@@ -43,11 +45,6 @@ static inline float Vec3_Length(const Vec *v) {
 static inline float Angle_Abs(float a) {
     return a < 0.0f ? -a : a;
 }
-
-#include "game/types/math_fns.h"
-
-
-#include "game/LUT_Trig.h"
 
 /* The three rotation matrices. The sines and cosines go in this order. */
 
@@ -152,9 +149,6 @@ static inline float Lerp1(float a, float b, float t) {
 }
 
 /* Same compiler setup as Vec3_ToPitch: GC/2.7 (no qualifier needed here). */
-
-
-#include "game/Rand.h"
 
 /* Uniform random float in [0, max). */
 

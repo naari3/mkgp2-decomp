@@ -17,11 +17,23 @@
 
 #include "game/clGame.h"
 #include "game/RaceContext.h"
-struct SpriteSlot;
 #include "game/types/SpriteSlot.h"
 #include "game/ItemTracker.h"
 #include "game/SoundMgr_SE.h"
 #include "game/KartItem.h"
+#include "game/speed_curves.h"
+#include "game/ItemObjectManager.h"
+#include "game/Item.h"
+#include "game/ItemHitRegistry.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemAlias.h"
+#include "game/ItemDispose.h"
+#include "game/ItemTicks.h"
+struct SpriteSlot;
 
 void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work) {
     ItemObject *hand = work->hand;
@@ -118,22 +130,13 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
  * the flight. */
 
 /* The pakkun flower tick addresses its joints relative to this table. */
-#include "game/speed_curves.h"
-#include "game/ItemObjectManager.h"
 
 const PaceKey g_pakkunHandPaceKeys = {
     { 0.0f, 25.0f, 40.0f, 60.0f },
     { 1.0f, 0.8f, 1.2f, 1.0f }
 };
-#include "game/Item.h"
 struct KartDriver;
 struct Vec;
-#include "game/ItemHitRegistry.h"
-#include "game/DrawEffectCallbacks.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemSpriteInline.h"
 
 static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     switch (self->step) {
@@ -421,10 +424,6 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
  * blade joints between them. State 1 is held/flying, state 2 fades it out
  * or tethers it back to the kart. Each frame the partner follows the
  * item's top joint, scaled by the spin pace. */
-
-#include "game/ItemAlias.h"
-#include "game/ItemDispose.h"
-#include "game/ItemTicks.h"
 
 void PakkunFlowerItem_Tick(ItemObject *self) {
     PakkunFlowerWork *w = &self->pakkunFlower;

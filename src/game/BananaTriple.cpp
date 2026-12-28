@@ -12,6 +12,15 @@
 #include "game/speed_curves.h"
 #include "game/types/Vec.h"
 #include "game/BananaTriple.h"
+#include "game/Item.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
+#include "game/BananaTripleDispatchPrivate.h"
+#include "game/ItemFinish.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/voice/RaceVoice.h"
+#include "game/ItemTicks.h"
 /* .rodata 0x8032EFF0..0x8032F544: after the shared speed table, the held
  * banana render offsets, then the joint names and offsets of the item units
  * that follow (TaruItem.cpp to ItemObject_Enraku.cpp), which have no .rodata of
@@ -42,13 +51,8 @@ extern const Vec g_enrakuHeldRotation[1] = {
     { 0.0f, 0.0f, -1.570796f }
 };
 const char g_enrakuEffectJointName[] = "enmaku_effect_joint";
-#include "game/Item.h"
 struct KartDriver;
 struct SpriteSlot;
-#include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
-#include "game/BananaTripleDispatchPrivate.h"
-#include "game/ItemFinish.h"
 /* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
 unsigned char g_bananaTripleSpriteAnims[] = "7897:";
 
@@ -157,9 +161,6 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
     }
 }
 
-#include "game/types/ItemObject.h"
-#include "game/types/ItemWorkCommon.h"
-
 void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
     float height;
     switch (item->step) {
@@ -210,7 +211,6 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
  * lying on the ground (state 2). w is the item's work area (BananaWork).
  * Compiled as C++: the hit call's last parameter is a bool, and the int
  * ternary argument is normalised (neg/or/srwi) at the call. */
-#include "game/voice/RaceVoice.h"
 
 extern "C" {
 
@@ -487,7 +487,6 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
 #endif
 
 /* Banana variants 0x32..0x36: initialize, dispatch their state, and update rendering. */
-#include "game/ItemTicks.h"
 
 void BananaTriple_Dispatch(ItemObject *item) {
     float matrix[4][4];

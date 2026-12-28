@@ -18,6 +18,12 @@
 
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
@@ -97,13 +103,6 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         self->sprite.animated = 1;
     }
 }
-
-#include "game/ItemAlias.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;

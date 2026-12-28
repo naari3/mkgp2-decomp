@@ -19,7 +19,17 @@
 
 #include "game/ItemFinish.h"
 #include "game/Item.h"
-
+#include "game/SoundMgr_SE.h"
+#include "game/ItemHitRegistry.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/DrawEffectItemFx.h"
+#include "game/ItemAlias.h"
+#include "game/types/DrawEffect.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 /* A plain static helper of ItemObject_Tick_Kind3b_Dossun, inlined there:
  * defined here, its constants open the unit's pool. */
@@ -147,17 +157,6 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
  * back into the drop state. */
 
 struct Vec;
-#include "game/SoundMgr_SE.h"
-#include "game/ItemHitRegistry.h"
-#include "game/DrawEffectCallbacks.h"
-#include "game/DrawEffectItemFx.h"
-#include "game/ItemAlias.h"
-#include "game/types/DrawEffect.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 static inline float Dossun_ClampPitch(float p) {
     if (0.17453289f < FAbs_FloatAsDouble(p)) {

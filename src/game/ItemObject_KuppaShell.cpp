@@ -13,19 +13,9 @@
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 #include "game/clGame.h"
-
-/* KuppaShell_State1_Held (0x800F17F4): held and flying states of the Kuppa
- * (Bowser) shell. Sub-state 1 holds it in the kart's hand until it is
- * thrown, sub-state 2 rolls it forward, bouncing off walls a few times and
- * hopping along the ground, until a kart hit, a wall stop, a fall or a
- * timeout ends the flight. */
-
-struct SpriteSlot;
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/Item.h"
-struct KartDriver;
-struct Vec;
 #include "game/ItemAlias.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/SoundMgr_SE.h"
@@ -34,6 +24,18 @@ struct Vec;
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
+#include "game/ShellPile.h"
+#include "game/ItemTicks.h"
+
+/* KuppaShell_State1_Held (0x800F17F4): held and flying states of the Kuppa
+ * (Bowser) shell. Sub-state 1 holds it in the kart's hand until it is
+ * thrown, sub-state 2 rolls it forward, bouncing off walls a few times and
+ * hopping along the ground, until a kart hit, a wall stop, a fall or a
+ * timeout ends the flight. */
+
+struct SpriteSlot;
+struct KartDriver;
+struct Vec;
 
 static inline void KuppaShell_StopRollSE(KuppaShellWork *w) {
     if (w->seCh >= 0) {
@@ -253,9 +255,6 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
  * Kuppa (Bowser) shell. State 1 is held/flying, state 2 dispatches on how
  * it left the flying state: tether back to the kart, break into a shell
  * pile, or keep rolling while it fades out. */
-
-#include "game/ShellPile.h"
-#include "game/ItemTicks.h"
 
 void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self) {
     KuppaShellWork *w = (KuppaShellWork *)(self->work);

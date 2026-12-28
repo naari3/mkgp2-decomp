@@ -18,6 +18,21 @@
 #include "game/types/WarpAutoRun.h"
 #include "game/types/TornadoEffect.h"
 #include "game/types/clCarObject.h"
+#include "game/voice/RaceVoice.h"
+#include "game/types/KartAudioChannel.h"
+#include "game/types/Vec3c.h"
+#include "game/types/EffectSteering.h"
+#include "game/types/KartEffectFadeTransit.h"
+#include "game/types/clPlayCamera.h"
+#include "game/InputCmd.h"
+#include "game/AIOwn.h"
+#include "game/types/CollisionObject.h"
+#include "game/types/clItemBoxResponder.h"
+#include "game/types/clHitReaction.h"
+#include "game/types/ScopedTimer.h"
+#include "game/MathInline.h"
+#include "game/types/Quatc.h"
+#include "game/types/clShadow.h"
 extern "C" {
 #include "game/types/SpeedTable.h"
 #include "game/types/ItemObject.h"
@@ -133,7 +148,6 @@ short g_itemsUsableUnderTibikkoGunya[14] = {
     ITEM_MONSTER_ESA, ITEM_EIYO_DRINK, ITEM_MAME_DRINK, 0
 };
 
-
 /* The item tables CarObject's item state block looks an item up in (by id,
  * ItemTable_Find); activeId / activeFlag go to ItemStateBlock::activeId and
  * activeFlag. */
@@ -170,7 +184,6 @@ typedef struct ItemEffectLane {
     float blend;                       /* +0x14 */
     inline void Clear(clCarObject *owner, struct EffectSteering *steering, struct SpeedInitOwner *speed);
 } ItemEffectLane;
-
 
 /* The kart's item effects (clCarObject +0x4c): two effect lanes, the
  * steering and speed effects they drive. */
@@ -330,7 +343,6 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
     return Flags_Test(bus->mask, mask);
 }
 }
-#include "game/voice/RaceVoice.h"
 extern "C" {
 struct clCarObject;
 /* defined further down in this unit */
@@ -497,10 +509,8 @@ static const unsigned int sNoReflectItems[4] = {
 extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 
 /* ---- clCarObject and its parts ---- */
-#include "game/types/KartAudioChannel.h"
 class clCarObject;
 class clHitReaction;
-#include "game/types/Vec3c.h"
 /* ef_speed.cpp (game/types/nsEffectSpeed.h, which this unit cannot include:
  * its inline operator new would replace the tagged allocator calls). */
 struct SpeedInitOwner {
@@ -508,11 +518,6 @@ struct SpeedInitOwner {
     SpeedInitOwner(clCarObject *kart);
     ~SpeedInitOwner();
 };
-#include "game/types/EffectSteering.h"
-#include "game/types/KartEffectFadeTransit.h"
-#include "game/types/clPlayCamera.h"
-#include "game/InputCmd.h"
-#include "game/AIOwn.h"
 /* The camera argument of the fade ctor is read through a local, which
  * loads it before the plain .p arguments, as in the target
  * (regalloc_patterns 91). */
@@ -524,10 +529,7 @@ inline ItemStateBlock::ItemStateBlock(clCarObject *o) :
     owner(o), guard(new C7ItemOwners(o)), curItemId(-1), activeId(-1), activeFlag(0) {}
 inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
     owner(o), active(act), itemId(-1), blend(0.0f) {}
-#include "game/types/CollisionObject.h"
 /* The two interfaces of a kart (keyed in clHitReaction.cpp; slot names as in clEnemyThink.cpp). */
-#include "game/types/clItemBoxResponder.h"
-#include "game/types/clHitReaction.h"
 /* The karts of a race, for the kart-kart collision sweep. */
 class clCollPlayer : public teSingleton<clCollPlayer> {
 public:
@@ -537,7 +539,6 @@ public:
     std::list<clCarObject *> list; /* 0x4: the karts */
     int frame;              /* 0x10: the sweep runs every g_carObjectCount frames */
 };
-#include "game/types/ScopedTimer.h"
 inline unsigned char clCarObject::autoRunMode(int pathId) const {
     return pathId == -1 && kartSlot == 4 && g_gameMode == GAMEMODE_TA;
 }
@@ -644,7 +645,6 @@ static inline void KartDriver_TakeCoins(KartDriver *driver, int count) {
     driver->coins = left;
 }
 
-#include "game/MathInline.h"
 static inline float KI_len3(const float *p) {
     return MathInline_sqrtf(p[2] * p[2] + (p[0] * p[0] + p[1] * p[1]));
 }
@@ -838,7 +838,6 @@ static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
  * slot survive). What each helper below pins down is in
  * docs/regalloc_patterns.md sections 118, 124 and 129. */
 struct CmuMtx { float f[16]; };
-#include "game/types/Quatc.h"
 static inline void CmuSlotTick(ItemSecondaryLane *slot) {
     if (slot->itemId >= 0) {
         unsigned char expired = 0;
@@ -1049,8 +1048,6 @@ static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
     }
     return keySpeed;
 }
-
-#include "game/types/clShadow.h"
 
 static inline float KartItem_CalcMaxSpeedWithBonus_inl(clCarObject *self) {
     KartMovement *mv;

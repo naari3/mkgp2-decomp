@@ -43,6 +43,21 @@
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/clGame.h"
+#include "game/Scene3D.h"
+#include "game/cLNormal3DWrap.h"
+#include "game/types/mtx_fns.h"
+#include "game/clDrawManager.h"
+#include "game/DrawEffectPool.h"
+#include "game/types/teSingleton.h"
+#include "sysdolphin/baselib/cobj.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/FaceEffect.h"
+#include "game/SoundMgr_SE.h"
+#include "game/types/math_fns.h"
+#include "game/ResourceTable.h"
+#include "sysdolphin/baselib/displayfunc.h"
+#include "game/types/operator_new.h"
+#include "game/clItemBox.h"
 
 /* .data: the carrot offsets per character, the two AnimState descriptions
  * of TwinSpriteOverlay and the chara pop joint names. */
@@ -107,9 +122,7 @@ AnimEntry g_twinOverlayAnimB[6] = {
     { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
 
-
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
-
 
 void CelebPop17_Update(DrawEffect *e);
 /* CelebPop17_Update. Its per-pop tables are file statics, read from the
@@ -128,20 +141,10 @@ void CharaPop12_Update(ItemObject *self);
 typedef struct TwinOffsets {
     Vec v[3];
 } TwinOffsets;
-#include "game/Scene3D.h"
-#include "game/cLNormal3DWrap.h"
-#include "game/types/mtx_fns.h"
-#include "game/clDrawManager.h"
-#include "game/DrawEffectPool.h"
-#include "game/types/teSingleton.h"
 class clDrawManager;
-#include "game/DrawEffectPool.h"
-#include "sysdolphin/baselib/cobj.h"
-#include "sysdolphin/baselib/state.h"
 /* state.h leaves it out: the GX enum header does not go with every unit that
  * includes state.h (clCSSceneTest.cpp). */
 extern "C" void HSD_StateSetCullMode(GXCullMode mode);
-#include "game/FaceEffect.h"
 /* GX state for the carrot and ribbon trails: camera view matrix, alpha
  * blend, one texture; position (f32), color (rgba8) and texcoord (f32)
  * sent direct. 0 when there is no current camera. */
@@ -207,13 +210,10 @@ typedef struct Carrots {
     signed char gone[3];   /* 0x44 */
     int se;                /* 0x48 */
 } Carrots;
-#include "game/SoundMgr_SE.h"
-#include "game/types/math_fns.h"
 typedef struct RibbonPts { Vec p[8]; } RibbonPts;
 typedef struct RibbonSigns { int s[8][2]; } RibbonSigns;
 typedef struct RibbonF4 { float v[4]; } RibbonF4;
 typedef struct RibbonUvIdx { int i[4][2]; } RibbonUvIdx;
-#include "game/ResourceTable.h"
 extern "C" unsigned int __cvt_fp2unsigned(float f); /* compiler runtime helper, no header */
 static inline int Ribbon_GetKind(int id) {
     switch (id) {
@@ -272,8 +272,6 @@ typedef struct BurstParticle {
     signed char delay; /* 0x1C */
     signed char dead;  /* 0x1D */
 } BurstParticle;
-#include "sysdolphin/baselib/displayfunc.h"
-#include "game/types/operator_new.h"
 void ParticleBurst_Draw(DrawEffect *self);
 /* Named apart from the sinf and cosf that dolphin/types.h declares through
  * cmath.h. */
@@ -294,7 +292,6 @@ float g_risingTextBoostGrowth = 1.5f;
 float g_risingTextMaxScale = 15.0f;
 float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
 struct DebrisResponder;
-#include "game/clItemBox.h"
 /* Narrow layout from target access and existing DrawForward ABI. */
 void DebrisArray_DrawForward(DrawEffect *);
 static inline clDrawManager *GetDrawManager() {
@@ -305,35 +302,25 @@ static inline clDrawManager *GetDrawManager() {
     return p;
 }
 
-#include "game/types/operator_new.h"
-#include "game/DrawEffectSpriteFx.h"
-
-
 void CelebPop17_Update(DrawEffect *e);
 
-
 void CharaPop12_Update(ItemObject *self);
-
 
 void TwinSpriteOverlay_Render(void *arg);
 
 void TwinSpriteOverlay_AddDraw(VfxSlot *self);
 
-
 void KartFadeInEffect_Update(DrawEffect *self);
 
 void KartBurstShard_Update(DrawEffect *self);
-
 
 void CarrotItemEffect_Render(ItemObject *self);
 
 void CarrotItemEffect_AddDraw(char *self);
 
-
 void KartShellRibbonDraw(DrawEffect *self);
 
 void KartShellRibbon_DrawCb(DrawEffect *self);
-
 
 void ParticleBurst_Draw(DrawEffect *self);
 
@@ -343,11 +330,9 @@ void ParticleBurst_Update(DrawEffect *self);
 
 void RisingTextSprite_Update(ItemObject *self);
 
-
 void DebrisArray_DrawForward(DrawEffect *self);
 
 void DebrisArray_DrawCb(DrawEffect *self);
-
 
 extern "C" void DebrisArray_Update(DrawEffect *self)
 {

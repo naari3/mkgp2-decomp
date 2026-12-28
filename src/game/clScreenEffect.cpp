@@ -18,13 +18,18 @@
 #include "game/singleton.h"
 
 #include "game/types/operator_new.h"
+#include "game/types/clScreenEffect.h"
+#include "game/types/ScopedTimer.h"
+#include <dolphin/gx.h>
+#include <dolphin/mtx.h>
+#include "game/types/TransitionTextureVertex.h"
+#include "game/StrPcbDevice.h"
 
 extern "C" {
 #include "game/types/operator_new.h"
 #include "game/clTPLLoad.h"
 }
 
-#include "game/types/clScreenEffect.h"
 inline clScreenEffect *clScreenEffect::Create() {
     if (GetInstance() == 0) {
         new clScreenEffect;
@@ -32,22 +37,13 @@ inline clScreenEffect *clScreenEffect::Create() {
     return GetInstance();
 }
 
-#include "game/types/ScopedTimer.h"
-
-
-
-
 /* GX setup shared by the screen-space effects. */
-#include <dolphin/gx.h>
-#include <dolphin/mtx.h>
 extern "C" {
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
 #include "game/clNormal3D.h"
 GXTexObj *BackupBuffer_InitAsTexture(void); /* BootDispatcher.cpp; its header stays free of the GX types */
 }
-#include "game/types/TransitionTextureVertex.h"
-#include "game/StrPcbDevice.h"
 
 static inline void ScreenProjection(Mtx44 projection) {
     C_MTXOrtho(projection, 240.0f, -240.0f, -320.0f, 320.0f, 100.0f, 1000.0f);

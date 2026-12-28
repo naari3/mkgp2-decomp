@@ -1,5 +1,6 @@
 #include "game/Metrics.h"
 #include "game/ProfilerMetrics.h"
+#include "game/types/MetricSlot.h"
 
 /* Slot names, in slot order, for the on-screen list. */
 static const char *const s_metricNames[METRIC_SLOT_COUNT] = {
@@ -69,8 +70,6 @@ void Profiler_RecordFrame(int slot, float value) {
 #ifdef __MWERKS__
 } /* extern "C" */
 #endif
-
-#include "game/types/MetricSlot.h"
 
 extern "C" {
 MetricSlot g_metricsTable[METRIC_SLOT_COUNT];

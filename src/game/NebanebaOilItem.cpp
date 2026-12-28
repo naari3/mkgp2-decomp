@@ -21,16 +21,12 @@
 #include "game/KartItem.h"
 #include "game/MathLib.h"
 #include "game/Item.h"
-struct KartDriver;
-
-struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
 #include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
-
 #include "game/DrawEffectSmokeFx.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemFinish.h"
@@ -39,6 +35,9 @@ struct DrawEffect;
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+struct KartDriver;
+
+struct DrawEffect;
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */

@@ -27,24 +27,24 @@
 #include "game/types/MtxTypes.h"
 
 #include "game/MathLib.h"
-struct ItemObject;
 #include "game/Item.h"
-struct KartDriver;
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
-/* The definition takes three floats. Declaring `target` as double is what
- * makes MWCC pass the double pitch values below without rounding them first; on
- * PowerPC both travel in the same register, elsewhere they do not. */
 #include "game/types/math_fns.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DrawEffectSpawn.h"
-struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectSmokeFx.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemTicks.h"
+struct ItemObject;
+struct KartDriver;
+/* The definition takes three floats. Declaring `target` as double is what
+ * makes MWCC pass the double pitch values below without rounding them first; on
+ * PowerPC both travel in the same register, elsewhere they do not. */
+struct DrawEffect;
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, TickActive, TickHitResolve to come out in target order. */

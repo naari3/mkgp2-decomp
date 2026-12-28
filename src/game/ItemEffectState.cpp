@@ -5,6 +5,8 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/types/pmf.h"
+#include "game/types/RearTarget.h"
+#include "game/types/RearTargetPicker.h"
 
 /* RearTargetPicker, .text 0x8007ADC0..0x8007B798: picks the kart an item
  * thrown backwards goes for. One of three range tests is chosen by the item
@@ -19,10 +21,6 @@ extern "C" {
 #include "game/PathCursor.h"
 #include "game/clGame.h"
 }
-
-#include "game/types/RearTarget.h"
-
-#include "game/types/RearTargetPicker.h"
 
 static inline unsigned char HasRearTargetFlag(ItemEffectBus *flags, unsigned long long mask) {
     if ((flags->mask & mask) == 0) {

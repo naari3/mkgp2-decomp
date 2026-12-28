@@ -7,10 +7,11 @@
  * and the TU's string pool (pedal names, "clJobRunner", overlay formats)
  * are all owned here. */
 
-
 /* backup shadow block @ g_backupData, calibration slice */
 
 #include "game/types/InputPlayer.h"
+#include "game/types/clJobRunner.h"
+#include "game/StrPcbDevice.h"
 
 extern "C" {
 #include "game/Profiler.h"
@@ -25,9 +26,6 @@ struct InputManager;
 
 static const char *const s_pedalNames[2] = { "RIGHT PEDAL", "LEFT  PEDAL" };
 static const char *const s_jobRunnerName = "clJobRunner";
-
-#include "game/types/clJobRunner.h"
-#include "game/StrPcbDevice.h"
 
 /* The lowest and highest raw value seen on one analog channel. */
 struct CalibrationRange {

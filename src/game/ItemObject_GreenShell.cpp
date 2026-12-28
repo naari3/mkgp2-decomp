@@ -12,6 +12,21 @@
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 #include "game/clGame.h"
+#include "game/Item.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/types/math_fns.h"
+#include "game/ItemAlias.h"
+#include "game/SoundMgr_SE.h"
+#include "game/DrawEffectCoinFx.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
+#include "game/ItemTicks.h"
 
 /* GreenShell_State1_Held (0x800EF2DC): held and flying states of the
  * green shell items (kinds 0x3D..0x3F). Sub-state 1 holds the shell in the
@@ -20,14 +35,8 @@
  * state on a kart hit, a wall stop, a fall or a timeout. */
 
 struct Vec;
-#include "game/Item.h"
 struct KartDriver;
 struct SpriteSlot;
-#include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectSpawn.h"
-#include "game/types/math_fns.h"
-#include "game/ItemAlias.h"
-#include "game/SoundMgr_SE.h"
 
 static inline float sinf(float x) {
     return sin(x);
@@ -40,16 +49,7 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w) {
     }
 }
 
-#include "game/DrawEffectCoinFx.h"
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
-#include "game/ItemTicks.h"
 
 static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
     self->rotation.y = BuildOrientationFromYaw(self->rotation.y + w->spin);

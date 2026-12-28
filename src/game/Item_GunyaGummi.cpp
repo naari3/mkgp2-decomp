@@ -18,6 +18,18 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 #include "game/ItemFinish.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/SoundMgr_SE.h"
+#include "game/types/math_fns.h"
+#include "game/ItemAlias.h"
+#include "game/types/MtxTypes.h"
+#include "game/AnimState.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub) {
     switch (self->step) {
@@ -93,12 +105,6 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     Mtx_TransposeFromMtx44(self->sprite.matrix, m);
 }
 
-#include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectSpawn.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/SoundMgr_SE.h"
-
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec root;
     Vec kpos;
@@ -153,7 +159,6 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     }
 }
 
-#include "game/types/math_fns.h"
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
 /* by-value call sites; the parameter is laid out like the argument copy */
 /* by-value call sites; the parameter is laid out like the argument copy */
@@ -230,8 +235,6 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         Item_React(self, ITEM_REACT_FELL);
     }
 }
-
-#include "game/ItemAlias.h"
 
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     Vec wallResult;
@@ -331,13 +334,6 @@ AnimEntry g_gunyaGummiHeldAnim[7] = {
 /* Item_GunyaGummi_Held (0x80116DD0): item held in the driver's hand: spawn its
  * scaling anim state, follow the hand joint while held, and either launch
  * it (phase 1) or drop it (phase 2). */
-
-#include "game/types/MtxTypes.h"
-
-#include "game/AnimState.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
     Mtx44 scale;

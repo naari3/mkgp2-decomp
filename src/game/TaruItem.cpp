@@ -23,8 +23,17 @@
 
 #include "game/KartItem.h"
 #include "game/SoundMgr_SE.h"
-struct KartDriver;
 #include "game/ShellPile.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/ItemAlias.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/BananaTriple.h"
+#include "game/ItemTicks.h"
+struct KartDriver;
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
     ShellPile_Spawn(item, state);
@@ -136,17 +145,7 @@ void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
  * sub = self->work (ItemWorkCommon): timers[0] life, timers[1] landing burst,
  * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE 0xbd channel. */
 
-#include "game/DrawEffectCallbacks.h"
-#include "game/ItemAlias.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
-
-#include "game/BananaTriple.h"
-#include "game/ItemTicks.h"
 
 static inline void TaruItem_StopRollSE(ItemWorkCommon *sub) {
     if (sub->rollSeCh >= 0) {

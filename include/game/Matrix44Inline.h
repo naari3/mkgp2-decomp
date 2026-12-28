@@ -3,10 +3,11 @@
 /*
  * The 4x4 matrix helpers that CoinSystem, CarBodyDamage and clItemBox each
  * carried as their own inline copies (row vectors, translation in v[12..14]).
- * cos and sin must be declared before this point. Include only where used:
+ * Include only where used:
  * an inline in a widely included header shifts other TUs' @N extab names.
  */
 #include "game/types/Matrix44.h"
+#include "game/types/math_fns.h"
 #include "game/types/struct_copy.h"
 
 static inline void Mtx44Identity(Matrix44 *m)

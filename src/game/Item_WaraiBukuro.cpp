@@ -21,12 +21,18 @@
 #include "game/clGame.h"
 
 #include "game/VfxLaugh.h"
-struct SpriteSlot;
 #include "game/types/SpriteSlot.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/types/math_fns.h"
+#include "game/ItemEffectBusInline.h"
+#include "game/ItemAlias.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
+struct SpriteSlot;
 
 /* .rodata 0x803311D0..0x80331692, after the shared speed table. The tail is
  * the data of the item units that follow (Item_FireBall.cpp to
@@ -54,8 +60,6 @@ WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2] = {
     { { 680.0f, 692.0f, 701.0f, 712.0f, 724.0f, 737.0f, 744.0f, 760.0f, 770.0f }, { 0.85f, 1.2f, 0.87f, 1.2f, 0.88f, 1.2f, 0.87f, 1.2f, 0.85f } },
     { { 680.0f, 693.0f, 702.0f, 713.0f, 726.0f, 734.0f, 750.0f, 761.0f, 770.0f }, { 1.2f, 0.8f, 1.2f, 0.84f, 1.2f, 0.83f, 1.2f, 0.84f, 1.2f } }
 };
-
-#include "game/ItemEffectBusInline.h"
 
 static inline float LerpF(float a, float b, float t) {
     b = t * b;
@@ -346,12 +350,6 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
         break;
     }
 }
-
-#include "game/ItemAlias.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
     Vec n;

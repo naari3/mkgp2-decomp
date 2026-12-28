@@ -17,6 +17,18 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 #include "game/ItemFinish.h"
+#include "game/types/SpriteSlot.h"
+#include "game/ItemHitRegistry.h"
+#include "game/DrawEffectSmokeFx.h"
+#include "game/ItemAlias.h"
+#include "game/types/DrawEffect.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/ItemTicks.h"
 
 /* ItemObject_Harisenbon_BoundToVictimTick (0x800E5380): per-frame motion of a
  * harisenbon bound to a kart. State 0 picks a hit rebound or captures the
@@ -24,9 +36,7 @@
  * up once and then fades out. The world position is always the kart
  * position plus the stored offset. */
 
-
 struct SpriteSlot;
-#include "game/types/SpriteSlot.h"
 
 static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub) {
     switch (self->step) {
@@ -128,18 +138,6 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
  * sub->phase is its phase (0 thrown, 1 lunging, 2 falling, 3 planted with a
  * smoke ring). Hits steal or knock the target per the ItemCollision result,
  * walls bounce it, and a planted one ends when its hit entry expires. */
-
-#include "game/ItemHitRegistry.h"
-#include "game/DrawEffectSmokeFx.h"
-#include "game/ItemAlias.h"
-#include "game/types/DrawEffect.h"
-#include "game/SoundMgr_SE.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/DrawEffectCallbacks.h"
-#include "game/ItemTicks.h"
 
 void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *sub) {
     Vec normal;

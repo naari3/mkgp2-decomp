@@ -19,6 +19,13 @@
 
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/Item_WaraiBukuro.h"
+#include "game/ItemTicks.h"
 
 static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
@@ -98,12 +105,6 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         self->sprite.animated = 1;
     }
 }
-
-#include "game/ItemAlias.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
 
 void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
@@ -211,9 +212,6 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
 }
-
-#include "game/Item_WaraiBukuro.h"
-#include "game/ItemTicks.h"
 
 static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     float gy;

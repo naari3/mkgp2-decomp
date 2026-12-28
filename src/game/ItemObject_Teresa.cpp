@@ -18,6 +18,17 @@
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
 #include "game/clGame.h"
+#include "game/types/SpriteSlot.h"
+#include "game/SoundMgr_SE.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/ItemFinish.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 /* ItemObject_Teresa_BoundToVictimTick (0x800E3C30): Teresa (Boo) item that
  * flies to the target kart's joint 13 and follows it. It plays its laugh
@@ -26,11 +37,6 @@
  * is not in the stolen state its lifetime is cut short. */
 
 struct SpriteSlot;
-#include "game/types/SpriteSlot.h"
-#include "game/SoundMgr_SE.h"
-#include "game/DrawEffectSpawn.h"
-#include "game/DrawEffectHitFx.h"
-#include "game/ItemFinish.h"
 
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
     Vec jpos;
@@ -169,13 +175,6 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
  * tracked target and, on a hit, steals that kart's item (the ItemCollision
  * result picks the outcome) and switches to the track-to-kart state. Wall
  * hits, landing and timeouts end it with their own end codes in mode. */
-
-#include "game/ItemAlias.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {

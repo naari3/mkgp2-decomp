@@ -22,6 +22,12 @@
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemSpriteInline.h"
+#include "game/DrawEffectItemFx.h"
+#include "game/Item_WaraiBukuro.h"
+#include "game/ItemTicks.h"
 struct KartDriver;
 
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
@@ -208,10 +214,6 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-#include "game/DrawEffectSpawn.h"
-#include "game/SoundMgr_SE.h"
-#include "game/ItemSpriteInline.h"
-#include "game/DrawEffectItemFx.h"
 /* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */
 unsigned char g_kannsyakuDamaSpriteAnims[] = "cdefgh";
 
@@ -278,8 +280,6 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-#include "game/Item_WaraiBukuro.h"
-#include "game/ItemTicks.h"
 void Item_Tick_KannsyakuDama(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     int i;

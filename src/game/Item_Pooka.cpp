@@ -17,14 +17,19 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
-
-struct SpriteSlot;
 #include "game/types/SpriteSlot.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
+#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemDispose.h"
+#include "game/ItemTicks.h"
+
+struct SpriteSlot;
 
 static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k) {
     sub->u14.size += 0.3f;
@@ -237,12 +242,6 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
 }
-
-#include "game/DrawEffectCoinFx.h"
-#include "game/DrawEffectSpawn.h"
-#include "game/SoundMgr_SE.h"
-#include "game/ItemDispose.h"
-#include "game/ItemTicks.h"
 
 static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
     DrawEffect *e;

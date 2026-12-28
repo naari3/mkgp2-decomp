@@ -23,8 +23,9 @@
 #include "game/types/nsEffectSteering_clAction.h"
 #include "game/types/clCarObject.h"
 #include "game/StrPcbDevice.h"
-inline nsEffectSteering::clAction::~clAction() {}
 #include "game/types/EffectSteering.h"
+#include "game/Debug.h"
+inline nsEffectSteering::clAction::~clAction() {}
 struct ESRing {
     ESRing(int n) : count(n)
     {
@@ -202,10 +203,6 @@ static inline void ESSetDamper(EffectSteering *s, float v) {
 static inline void ESSetVibration(EffectSteering *s, float v) {
     s->owner->SetWheelVibration(v * StrPcb_GetInstance()->GetIntensityScale());
 }
-
-#include "game/Debug.h"
-
-
 
 /* clEffectSteering::initStandard, inlined into every Init* below: restart
    the frame counter if it has run out, then pick the input for the mode. */

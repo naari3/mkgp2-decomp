@@ -10,6 +10,10 @@
 #include "triforce/coin_config.h"
 
 #include "game/types/BackupData.h"
+#include "game/clsound/ClSound.h"
+#include "game/types/ResCtrl.h"
+#include "game/BootDispatcher.h"
+#include "game/SpriteHandle.h"
 /* Defined at the end of the file: they follow the banner's statics. */
 extern int g_creditActiveSlot;
 extern int g_creditQueriedSlot;
@@ -26,15 +30,9 @@ void AmCoin_GetConfig(CoinConfig *out);
 
 #include "game/types/math_fns.h"
 
-
 }
 
-#include "game/clsound/ClSound.h"
-
 /* Sprite draw request (ResCtrl). */
-#include "game/types/ResCtrl.h"
-#include "game/BootDispatcher.h"
-#include "game/SpriteHandle.h"
 
 static void DrawBannerSprite(int id, float x, float y, unsigned int color);
 

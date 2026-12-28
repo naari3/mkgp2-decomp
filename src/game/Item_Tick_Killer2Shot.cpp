@@ -25,6 +25,10 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/DrawEffectItemFx.h"
+#include "game/types/SpriteSlot.h"
+#include "game/DrawEffectPool.h"
+#include "game/Item_WaraiBukuro.h"
+#include "game/ItemTicks.h"
 
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
@@ -140,11 +144,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-#include "game/types/SpriteSlot.h"
-#include "game/DrawEffectPool.h"
 struct SpriteSlot;
-#include "game/Item_WaraiBukuro.h"
-#include "game/ItemTicks.h"
 
 static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *o;

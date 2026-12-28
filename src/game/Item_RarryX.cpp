@@ -24,6 +24,8 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/DrawEffectItemFx.h"
+#include "game/Item_WaraiBukuro.h"
+#include "game/ItemTicks.h"
 struct SpriteSlot;
 
 static inline void Item_RarryX_Smoke(ItemObject *self) {
@@ -163,9 +165,6 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }
-
-#include "game/Item_WaraiBukuro.h"
-#include "game/ItemTicks.h"
 
 void Item_Tick_RarryX(ItemObject *self) {
     int i;

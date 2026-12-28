@@ -27,6 +27,13 @@
 #include "game/DrawEffectCoinFx.h"
 
 #include "game/DrawEffectPool.h"
+#include "game/ItemAlias.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/Item_WaraiBukuro.h"
+#include "game/ItemTicks.h"
 
 #define KART_FLAGS(k) (((KartDriver *)(k))->itemBus->mask)
 
@@ -266,15 +273,6 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_EaseScale(self, 3.0f);
 }
-
-#include "game/ItemAlias.h"
-#include "game/SoundMgr_SE.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-
-#include "game/Item_WaraiBukuro.h"
-#include "game/ItemTicks.h"
 
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;

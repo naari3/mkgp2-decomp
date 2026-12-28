@@ -9,20 +9,9 @@
 #include "game/types/Vec.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
-
-/* BombItem_TickActive (0x800F6F54): held and flying states of the bomb
- * item. Sub-state 1 holds it in the character's hand until it is thrown,
- * sub-state 2 flies it forward with homing, bounces it off walls and
- * leaves the flying state on a kart hit, a landing or a timeout. */
-
-static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
-static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
 #include "game/DrawEffectItemFx.h"
-struct SpriteSlot;
 #include "game/DrawEffectSpawn.h"
 #include "game/Item.h"
-struct KartDriver;
-struct Vec;
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 #include "game/DrawEffectCallbacks.h"
@@ -32,11 +21,22 @@ struct Vec;
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-
-extern void BombItem_TickActive(ItemObject *, BombWork *);
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
+
+/* BombItem_TickActive (0x800F6F54): held and flying states of the bomb
+ * item. Sub-state 1 holds it in the character's hand until it is thrown,
+ * sub-state 2 flies it forward with homing, bounces it off walls and
+ * leaves the flying state on a kart hit, a landing or a timeout. */
+
+static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
+static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
+struct SpriteSlot;
+struct KartDriver;
+struct Vec;
+
+extern void BombItem_TickActive(ItemObject *, BombWork *);
 
 /* Plain static helpers of BombItem_Update, inlined there: defined here, their
  * constants open the unit's pool. */

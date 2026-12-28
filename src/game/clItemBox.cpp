@@ -17,20 +17,23 @@
  */
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
+#include "game/types/GXChannel.h"
+#include "game/types/clNormal3D.h"
+#include "game/Terrain.h"
+#include "game/ItemBoxDebrisUpdate.h"
+#include "game/types/DebrisResponder.h"
+#include "game/types/Vec3c.h"
+#include "game/Matrix44Inline.h"
 
 extern "C" {
 #include "game/Debug.h"
 }
-
-#include "game/types/GXChannel.h"
 
 extern "C" clItemBoxStep g_itemBoxStepTable[4];
 
 /*
  * clItemBoxManager channel binding and asset lifetime, 0x8005F194..0x8005F53C.
  */
-
-#include "game/types/clNormal3D.h"
 
 extern "C" {
 int g_itemBoxBoundChannel = -1; /* which of the three channels is bound, -1: none */
@@ -122,8 +125,6 @@ void clItemBoxManager_UnbindCurrent(void) {
     }
     g_itemBoxBoundChannel = -1;
 }
-
-#include "game/Terrain.h"
 
 clItemBox::clItemBox(float x, float z) :
     baseHeight(0.0f), debris(0), position(x, 0.0f, z), rotation(0.0f), step(PMF_OF(&clItemBox::PopOut)),
@@ -261,8 +262,6 @@ clItemBoxStep g_itemBoxStepTable[4] = {
 }
 
 /* Step functions, debris burst and its responder (0x8005D954..0x8005EA94). */
-#include "game/ItemBoxDebrisUpdate.h"
-#include "game/types/DebrisResponder.h"
 
 extern "C" {
 #include "game/types/math_fns.h"
@@ -326,7 +325,6 @@ int clItemBox::Idle() {
 
 BoxParticle::BoxParticle() : age(0.0f) {}
 
-#include "game/types/Vec3c.h"
 inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
     unsigned int i;
     float bz, by, bx, x, y, dz, dy, dx;
@@ -369,8 +367,6 @@ DebrisResponder::DebrisResponder(Vec position, Vec direction) {
 unsigned char DebrisResponder::TickDebris() {
     return DebrisBurst_Tick(this->debris) == 0;
 }
-
-#include "game/Matrix44Inline.h"
 
 extern "C" void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *particle)
 {

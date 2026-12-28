@@ -7,10 +7,18 @@
  * (.data 0x803F74A8..0x803F75D0).
  */
 
-
 #include "game/Debug.h"
 #include "triforce/acsocket.h"
-
+#include "thp/THPDecHandle.h"
+#include "game/types/NamCamSocket.h"
+#include "game/types/NamCam.h"
+#include "game/OSAlloc_Game.h"
+#include "thp/THPDec.h"
+#include "game/types/mem_fns.h"
+#include "game/types/operator_new.h"
+#include "game/BootDispatcher.h"
+#include "game/Backup.h"
+#include "game/NamCam.h"
 
 /* NamCam_LoadImage, 0x80048BEC: decode a NamCam still as RGBA8 (type 3,
  * alpha 0xFF) into the buffer `imageId` names. */
@@ -18,24 +26,16 @@ int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, 
                                   signed char type, unsigned long width, unsigned long height,
                                   unsigned char alpha);
 
-
 /*
  * Asset_LoadAndDecompressByType, 0x80048C34..0x80048E0C: decodes a THP
  * still image into one of four output layouts.
  */
 
-#include "thp/THPDecHandle.h"
-
-#include "game/types/NamCamSocket.h"
-#include "game/types/NamCam.h"
 NamCam *g_namCam;
 int g_namCamUnreadImage; /* cleared on the first poll, never read */
 char g_namCamInitialized;
-#include "game/OSAlloc_Game.h"
 
-#include "thp/THPDec.h"
 extern "C" long THPVideoDecode(struct THPDecHandle *handle, unsigned char *statusOut, struct THPFileInfo *work, void *data, struct THPDecDesc *desc); /* THPDec.c's file info (struct _THPFileInfo) is defined only there; thp/THPDec.h leaves this out */
-
 
 /* NamCam image fetch: HTTP GET over the AC socket layer into the capture
  * buffer, polled once per frame. Returns 1 when a complete JPEG arrived. */
@@ -49,8 +49,6 @@ typedef struct NamCamFdSet {
     unsigned int bits[8];
 } NamCamFdSet;
 
-#include "game/types/NamCam.h"
-
 #define NAMCAM_BUFFER_SIZE 0x80000
 
 #define NAMCAM_CONN (&g_namCam->sock)
@@ -60,35 +58,17 @@ typedef struct NamCamFdSet {
 #define NAMCAM_FD_BIT(fd) NAMCAM_SWAP32((unsigned int)1 << ((fd) & 31))
 
 extern void AcError_LogIfError(int sock, int err);
-#include "game/types/mem_fns.h"
-
 
 /* Per-frame NAM camera shutdown: drain frames until the socket goes idle
  * (or the countdown runs out), then free the receiver. Returns 1 when it
  * is gone. */
-#include "game/types/NamCamSocket.h"
-
-#include "game/types/NamCam.h"
-
-#include "game/types/operator_new.h"
-
 
 /* Shut the NAM camera down synchronously: keep drawing frames until the
  * socket has gone busy and then idle again (each wait times out after
  * 120 frames), then free the receiver. */
-#include "game/types/NamCamSocket.h"
-
-#include "game/types/NamCam.h"
-
 
 /* Allocate the NAM camera receiver: a 512 KiB frame buffer followed by
  * the socket state, set up for port 80 on PCB 0's address. */
-#include "game/types/NamCam.h"
-#include "game/BootDispatcher.h"
-
-#include "game/Backup.h"
-#include "game/NamCam.h"
-
 
 int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
                                   signed char type, unsigned long width, unsigned long height,

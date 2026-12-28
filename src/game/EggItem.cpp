@@ -36,9 +36,9 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-struct ItemWorkCommon;
 #include "game/ShellPile.h"
 #include "game/ItemTicks.h"
+struct ItemWorkCommon;
 
 extern const char g_goroEggJointName[]; /* "item_goro_egg" joint name */
 extern const char g_goroEggShardJointName[]; /* "item_goro_egg_hahen" joint name */

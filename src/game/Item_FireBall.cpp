@@ -15,6 +15,18 @@
 
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
+#include "game/ItemObjectManager.h"
+#include "game/ItemAlias.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
+#include "game/types/math_fns.h"
+#include "game/ItemDispose.h"
+#include "game/ItemTicks.h"
 
 void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw) {
     Vec dir;
@@ -65,15 +77,6 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
 }
 
 struct SpriteSlot;
-#include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
-#include "game/ItemObjectManager.h"
-#include "game/ItemAlias.h"
-#include "game/SoundMgr_SE.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemSpriteInline.h"
 
 static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
@@ -324,10 +327,6 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         break;
     }
 }
-
-#include "game/types/math_fns.h"
-#include "game/ItemDispose.h"
-#include "game/ItemTicks.h"
 
 static inline void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w) {
     switch (self->mode) {

@@ -21,21 +21,25 @@
 #include "game/KartItem.h"
 #include "game/clGame.h"
 
-
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
-struct SpriteSlot;
 #include "game/types/SpriteSlot.h"
 #include "game/types/math_fns.h"
+#include "game/DrawEffectItemFx.h"
+#include "game/BananaTriple.h"
+#include "game/ItemAlias.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
+struct SpriteSlot;
 
 /* DrawEffectItemFx.h declares these two, but it gives
  * DrawEffect_UVScroll_FollowItem the pointer form, against this
  * unit's by-value view further down. */
-#include "game/DrawEffectItemFx.h"
-#include "game/BananaTriple.h"
 
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {
@@ -250,12 +254,6 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state) {
 }
 
 /* Held/launch/homing state for the Onchi Speaker item. */
-
-#include "game/ItemAlias.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 static inline void PlayImpactSound(ItemObject *item) {
     SoundMgr_PlaySE_Positional(203, item->position, 0);

@@ -2,6 +2,7 @@
 #include "game/types/ScopedTimer.h"
 #include "game/MathLib.h"
 #include "game/types/clNormal3DNodeManager.h"
+#include "game/TireSprite.h"
 
 extern "C" {
 #include "game/DrawEffectPool.h"
@@ -125,7 +126,6 @@ void DrawEffect_TickAndCull(void) {
 }
 
 /* Pool shutdown: release every slot, then the model manager. */
-#include "game/TireSprite.h"
 extern "C" { clNormal3DNodeManager *g_normal3DWrapMgr; }
 extern "C" void VfxSlotMgr_Shutdown() {
     for(int i=0;i<512;++i) {

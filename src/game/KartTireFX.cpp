@@ -23,6 +23,7 @@
 #include "game/types/clNormal3D.h"
 
 #include "game/types/operator_new.h"
+#include "game/types/KartTireFX.h"
 
 extern "C" {
 #include "sysdolphin/baselib/debug.h"
@@ -113,8 +114,6 @@ static inline void HSD_JObjSetUserMtx(HSD_JObj *jobj, Mtx mtx) {
 static inline void HSD_JObjSetUserMtxP(HSD_JObj *jobj, float *mtx) {
     HSD_JObjSetUserMtx(jobj, (float(*)[4])mtx);
 }
-
-#include "game/types/KartTireFX.h"
 
 KartTireFX::KartTireFX(int kind, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
                        HSD_JObj *srcRR) {

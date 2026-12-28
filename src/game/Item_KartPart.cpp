@@ -15,15 +15,23 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
+#include "game/ItemObjectManager.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/ItemAlias.h"
+#include "game/DrawEffectSmokeFx.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 /* The part model's base scale; the anim keys below scale it per axis. */
 static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 
-#include "game/ItemObjectManager.h"
-#include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectSpawn.h"
 struct DrawEffect;
-#include "game/ItemAlias.h"
 
 typedef struct BurstPos {
     Vec v[6];
@@ -34,16 +42,7 @@ typedef struct KartPartScaleKeys {
     float v[12];
 } KartPartScaleKeys;
 
-#include "game/DrawEffectSmokeFx.h"
 extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
-#include "game/SoundMgr_SE.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/DrawEffectHitFx.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 /* The part breaks into six pieces: which piece model each one uses, by part
  * kind, and the pieces' scales. */

@@ -7,6 +7,17 @@
 #include "game/MathLib.h"
 #include "game/Item.h"
 #include "game/KartItem.h"
+#include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
+#include "game/GameIds.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemAlias.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
+#include "game/clGame.h"
+#include "game/ItemTicks.h"
 /* The launch tick's tether and fade-out blocks. Plain static functions
  * defined ahead of WanwanItem_TickActive: they are generated (and their
  * constants pooled) first, then inlined into WanwanItem_Tick and dropped. */
@@ -97,18 +108,6 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     }
     Slow(self);
 }
-
-#include "game/voice/RaceVoice.h"
-#include "game/ItemTracker.h"
-#include "game/GameIds.h"
-#include "game/DrawEffectCallbacks.h"
-#include "game/SoundMgr_SE.h"
-
-#include "game/ItemSpriteInline.h"
-#include "game/ItemAlias.h"
-#include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
-#include "game/clGame.h"
 
 /* The chomp (wanwan) while held and once let go. Step 1 holds it at the
  * kart's hand until the item is launched (work->launch 1) or dropped (2).
@@ -390,8 +389,6 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
         break;
     }
 }
-
-#include "game/ItemTicks.h"
 
 void WanwanItem_Tick(ItemObject *self) {
     ItemWorkCommon *work = &self->common;

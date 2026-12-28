@@ -16,6 +16,11 @@
 #endif
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemFinish.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/ItemStateInline.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
+#include "game/ItemTicks.h"
 /* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
 unsigned int g_superStarSpriteClass = 0x93;
 float g_superStarHandScale = 1.5f;
@@ -79,12 +84,7 @@ typedef struct SparkOffsets {
     Vec spark;
 } SparkOffsets;
 
-#include "game/DrawEffectHitFx.h"
-#include "game/ItemStateInline.h"
 struct SpriteSlot;
-#include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
-#include "game/ItemTicks.h"
 SparkOffsets g_superStarHandOffsets = {
     { 0.0f, 0.5f, 0.0f }, { 0.0f, 2.6179934f, 0.0f }, { 0.0f, 3.0f, 0.0f },
 };

@@ -11,16 +11,17 @@
 #include "game/GameIds.h"
 #include "game/autodata.h"
 
-
 #include "game/types/stCSItemData.h"
 #include "game/types/ItemClassColor.h"
+#include "game/types/BackupData.h"
+#include "game/BootDispatcher.h"
+#include "game/SpriteGroupCreate.h"
 
 /* One challenge course's mission text: an id and up to five lines. */
 typedef struct ChallengeTextRow {
     int id;
     const char *lines[5];
 } ChallengeTextRow;
-
 
 /* decl: CourseTexTables */
 /* element type read off the values (all small integers), not from code */
@@ -536,8 +537,6 @@ const int g_charaIconIds[CHARA_COUNT] = {
     7461, 7467, 7465, 7462, 7466
 };
 
-
-
 const char *g_langTextFallback = g_emptyString;
 
 stCSItemData *Item_GetDisplayXform(int item) {
@@ -595,10 +594,6 @@ int Chara_GetIconId(int id) {
     }
     return g_charaIconIds[id];
 }
-
-#include "game/types/BackupData.h"
-#include "game/BootDispatcher.h"
-#include "game/SpriteGroupCreate.h"
 
 const char *Course_GetChallengeText(int course, int kind, int lang) {
     int idx;

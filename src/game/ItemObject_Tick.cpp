@@ -30,6 +30,18 @@
 #include "game/speed_curves.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
+#include "game/SoundMgr_SE.h"
+#include "game/Item.h"
+#include "game/types/mem_fns.h"
+#include "game/ItemTicks.h"
+#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/ItemFinish.h"
+#include "game/types/math_fns.h"
+#include "game/DrawEffectPool.h"
+#include "game/ItemAlias.h"
+#include "game/types/DrawEffect.h"
+#include "game/DrawEffectItemFx.h"
 
 typedef struct PulseKey {
     float t[9];
@@ -122,10 +134,6 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
  * frames, then fades out. */
 
 struct SpriteSlot;
-#include "game/SoundMgr_SE.h"
-#include "game/Item.h"
-#include "game/types/mem_fns.h"
-#include "game/ItemTicks.h"
 struct KartDriver;
 
 void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
@@ -254,7 +262,6 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
 
-#include "game/DrawEffectCoinFx.h"
 /* by-value call sites; the parameter is laid out like the argument copy */
 
 /* Keep both terms when this general interpolation is inlined at a zero target. */
@@ -506,9 +513,6 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
  * that dips lower on the last turn. It spawns an orbit spark at the start,
  * then fades out. */
 
-#include "game/DrawEffectHitFx.h"
-#include "game/ItemFinish.h"
-
 void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec v;
@@ -671,8 +675,6 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
  * and light attachment). Holds the item in the character's hand with a
  * per-kind offset/rotation, launches or drops it on the hold flag, then runs
  * the kind's own tick. A child effect follows the item each frame. */
-
-#include "game/types/math_fns.h"
 
 static inline float sinf(float x) {
     return sin(x);
@@ -1032,11 +1034,6 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
  * 0x19 pulses its scale along per-axis keyframe curves, kind 0x1B keeps a
  * second sprite nudged toward the camera, kind 0x1C flickers, and the
  * others drive a child effect from a named joint. */
-
-
-#include "game/DrawEffectPool.h"
-#include "game/ItemAlias.h"
-#include "game/types/DrawEffect.h"
 
 void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
@@ -1426,8 +1423,6 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
  * kart's joint 12, grows in with a sine pulse after being fired, hits the
  * kart that touches it and fades out on the hold flag 0x18C. Kind 8 also
  * drives a trail effect with a looping SE, kind 0xB animates its chain. */
-
-#include "game/DrawEffectItemFx.h"
 
 void ItemObject_Tick_DispatchShellGroup(ItemObject *self) {
     ShellHoldWork *w = (ShellHoldWork *)self->work;

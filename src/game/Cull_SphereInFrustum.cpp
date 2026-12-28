@@ -7,6 +7,11 @@
 
 #include "game/types/Vec.h"
 #include "game/types/CameraFrustum.h"
+#include "game/types/HSD_DObj.h"
+#include "game/types/HSD_PObj.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/operator_new.h"
+#include "game/JObjNav.h"
 struct OccluderShape {
     Vec pts[4];
     float zmax;
@@ -22,9 +27,6 @@ struct Occluder {
     inline Occluder(Vec *a, Vec *b, Vec *c, Vec *d);
     Occluder * Init(Vec *a, Vec *b, Vec *c, Vec *d);
 };
-#include "game/types/HSD_DObj.h"
-#include "game/types/HSD_PObj.h"
-#include "game/types/HSD_JObj.h"
 
 extern "C" {
 float (*g_cullViewMtx)[4];
@@ -268,8 +270,6 @@ extern "C" void Occluder_FreeAll(void)
     g_activeOccluders = 0;
 }
 
-#include "game/types/operator_new.h"
-
 inline Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d) {
     this->Init(a, b, c, d);
 }
@@ -286,7 +286,6 @@ static inline HSD_DObj *DObjNext(HSD_DObj *d) {
     return d != 0 ? d->next : 0;
 }
 
-#include "game/JObjNav.h"
 extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
 {
     Vec v[4];

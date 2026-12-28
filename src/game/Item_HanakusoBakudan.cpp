@@ -12,6 +12,12 @@
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
+#include "game/ItemAlias.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemTicks.h"
 
 static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
@@ -88,13 +94,6 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_EaseScale(self, 1.0f);
 }
-
-#include "game/ItemAlias.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemTicks.h"
 
 void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     int landed;

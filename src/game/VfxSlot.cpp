@@ -5,11 +5,13 @@
 #include "game/JointByName.h"
 #include "game/MathLib.h"
 #include "game/types/teSingleton.h"
+#include "game/types/cLNormal3DWrap_Slot.h"
+#include "game/types/clDrawManager.h"
+#include "game/cLNormal3DWrap.h"
+#include "game/clDrawManager.h"
 class clDrawManager;
 
 struct cLNormal3DWrap_Slot;
-#include "game/types/cLNormal3DWrap_Slot.h"
-#include "game/types/clDrawManager.h"
 
 void VfxSlot::ResolveJoint(const char *joint) {
     if (this->slot != 0) {
@@ -22,8 +24,6 @@ void VfxSlot::SetUVScroll(float dx, float dy) {
 }
 
 /* Attach or detach the VfxSlot's own matrix as its model's matrix source. */
-
-#include "game/cLNormal3DWrap.h"
 
 void VfxSlot::SetMatrixSourceEnabled(signed char enable) {
     cLNormal3DWrap_Slot *model = this->slot;
@@ -116,7 +116,6 @@ void VfxSlot::Release() {
  * position. Flag bits: 1 = no depth bias, 2 = hidden, 8 = fixed position. */
 
 void VfxSlot_Render(VfxSlot *self);
-#include "game/clDrawManager.h"
 
 void VfxSlot_RegisterDraw(VfxSlot *self) {
     Vec pos;

@@ -12,10 +12,24 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/speed_curves.h"
 
-
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectHitFx.h"
+#include "game/Item.h"
+#include "game/KartItem.h"
+#include "game/ItemObjectManager.h"
+#include "game/ItemFinish.h"
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/clGame.h"
+#include "game/ItemAlias.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/DrawEffectSmokeFx.h"
+#include "game/ItemTicks.h"
 
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
  * keeps the two tick functions from auto-inlining this one, which the unit
@@ -70,16 +84,10 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
     }
 }
 
-#include "game/Item.h"
-#include "game/KartItem.h"
-
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
 static const Vec sRenderRotation = { 0.0f, 1.570796f, 0.0f };
 static const Vec sZeroEndpoint = { 0.0f, 0.0f, 0.0f };
-
-#include "game/ItemObjectManager.h"
-#include "game/ItemFinish.h"
 
 static inline float RakugakiPenItem_Blend(float a, float b, float t) {
     return a * (1.0f - t) + b * t;
@@ -149,10 +157,6 @@ static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
 }
 
 void RakugakiPenItem_BoundToVictimTick(ItemObject *, ItemWorkCommon *);
-
-#include "game/types/KartDriver.h"
-#include "game/ItemEffectBusPrivate.h"
-#include "game/clGame.h"
 
 void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];
@@ -348,16 +352,6 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
         item->sprite.animated = 1;
     }
 }
-
-#include "game/ItemAlias.h"
-#include "game/SoundMgr_SE.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-
-#include "game/DrawEffectSmokeFx.h"
-#include "game/ItemTicks.h"
 
 void RakugakiPenItem_FlightAndLockOnTick(ItemObject *, ItemWorkCommon *);
 

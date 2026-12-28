@@ -13,23 +13,27 @@
 #include "game/ItemEffectBusPrivate.h"
 
 #include "game/ItemTracker.h"
-struct Vec;
 #include "game/Item.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemAlias.h"
-struct KartDriver;
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectSpriteFx.h"
 #include "game/SoundMgr_SE.h"
 #include "game/clGame.h"
-
-
 #include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/DrawEffectSmokeFx.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
+#include "game/ItemTicks.h"
+#include "game/AnimState.h"
+#include "game/KartItem.h"
+#include "game/types/AnimEntry.h"
+struct Vec;
+struct KartDriver;
 
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
 
@@ -208,10 +212,6 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
-#include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
-#include "game/ItemTicks.h"
-
 void Item_Tick_PumpShot(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
@@ -254,9 +254,6 @@ void Item_Tick_PumpShot(ItemObject *self) {
 }
 
 /* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
-
-#include "game/AnimState.h"
-#include "game/KartItem.h"
 
 /* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */
 int g_pumpSpriteClass = 151;
@@ -499,9 +496,6 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     }
 }
 
-#include "game/types/ItemObject.h"
-#include "game/types/LauncherItemWork.h"
-#include "game/types/AnimEntry.h"
 /* --- owned .data 0x80421DC8..0x80421F20 (tools/own_data.py) --- */
 int g_pumpAnimACh8Keys[4] = { 0, 9, 15, -2 };
 float g_pumpAnimACh8Values[3] = { 1.0f, 1.3f, 1.0f };

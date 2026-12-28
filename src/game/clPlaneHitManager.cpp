@@ -22,6 +22,9 @@
  * under -sym on it and the vector's destructor follow the unit's own
  * functions, ahead of <vector>'s insert and reserve. */
 #include "game/types/Vec3c.h"
+#include "game/singleton.h"
+#include "game/types/operator_new.h"
+#include "game/types/clPlaneHitManager.h"
 struct FaceRayBounds;
 struct FaceRaySegment;
 struct SpecialFaceNative {
@@ -35,12 +38,7 @@ struct SpecialFaceNative {
 };
 extern "C" void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *, const SpecialFaceSource *);
 #include <vector>
-#include "game/singleton.h"
 
-#include "game/types/operator_new.h"
-
-
-#include "game/types/clPlaneHitManager.h"
 /* The instance pointer (teSingleton<clPlaneHitManager>::ms_instance) is in this unit's .sbss. */
 template <> clPlaneHitManager *teSingleton<clPlaneHitManager>::ms_instance;
 
@@ -51,7 +49,6 @@ struct FaceRaySegment {
     ~FaceRaySegment();
 };
 struct FaceRayBounds { float minZ, maxZ, minX, maxX; };
-
 
 extern "C" void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
     clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();

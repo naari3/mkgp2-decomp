@@ -4,6 +4,9 @@
 #include "game/types/bitfields.h"
 #include "game/LakituStartPrivate.h"
 #include "game/clGame.h"
+#include "game/JObjInline.h"
+#include "game/types/LakituStart.h"
+#include "game/types/clNormal3D.h"
 extern "C" {
 #include "game/types/mtx_fns.h"
 
@@ -46,7 +49,6 @@ int LakituStart::RenderJObjIfWithinRange() {
     return 1;
 }
 
-#include "game/JObjInline.h"
 static inline void HideCountdown(LakituStart *self) {
     for (unsigned i = 0; i < 6; ++i) {
         self->model->HideJObj(self->model->ResolveJointByName(g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);
@@ -169,9 +171,6 @@ unsigned char LakituStart::UpdateCountdown() {
  * `#pragma exceptions on` lets CW emit the matching extab (0x800060D0)
  * and extabindex (0x8001FCE8) entries.
  */
-
-#include "game/types/LakituStart.h"
-#include "game/types/clNormal3D.h"
 
 LakituStart::~LakituStart() {
     if (model != 0) {

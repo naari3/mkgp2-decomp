@@ -23,6 +23,16 @@
 
 #include "game/MathInline.h"
 #include "game/ItemFinish.h"
+#include "game/ItemObjectManager.h"
+#include "game/DrawEffectSpriteFx.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/types/math_fns.h"
+#include "game/DrawEffectPool.h"
+#include "game/ItemTicks.h"
 
 static inline void PlaySE(ItemObject *self) {
     SoundMgr_PlaySE_Positional(0x87, self->position, 0);
@@ -33,8 +43,6 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
     Mtx_TransposeToMtx44(m2, sub->target->GetKartRootMtx());
     Mtx44_TransformVec3(&self->position, m2, sub->anchor);
 }
-
-#include "game/ItemObjectManager.h"
 
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
 
@@ -168,14 +176,6 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 1.5f);
 }
 
-#include "game/DrawEffectSpriteFx.h"
-#include "game/ItemAlias.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/types/math_fns.h"
-
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
 
@@ -259,9 +259,6 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
-
-#include "game/DrawEffectPool.h"
-#include "game/ItemTicks.h"
 
 void Item_Tick_Kamen(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;

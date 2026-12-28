@@ -17,6 +17,17 @@
 #include "game/clGame.h"
 
 #include "game/ItemObjectManager.h"
+#include "game/DrawEffectSpriteFx.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemAlias.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
@@ -79,11 +90,6 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 2.0f);
 }
 
-#include "game/DrawEffectSpriteFx.h"
-#include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectSpawn.h"
-#include "game/SoundMgr_SE.h"
-
 static inline void SetForward(Vec *p, float z) {
     Vec3_Set(p, 0.0f, 0.0f, z);
 }
@@ -141,14 +147,6 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec3_Add_DestFirst(&self->position, &root, &sub->vel);
     Item_EaseScale(self, 2.0f);
 }
-
-#include "game/ItemAlias.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;

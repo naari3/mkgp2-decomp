@@ -2,9 +2,13 @@
 #define GAME_TYPES_CLPLANEHITMANAGER_H
 
 /* The special collision faces of a course (game/clPlaneHitManager.cpp).
- * Needs SpecialFaceNative and FaceSourceGroup declared first. */
+ */
 #include <vector>
 #include "game/types/teSingleton.h"
+#include "game/types/Vec.h"
+
+struct SpecialFaceNative;
+struct FaceSourceGroup;
 
 class clPlaneHitManager : public teSingleton<clPlaneHitManager> {
 public:

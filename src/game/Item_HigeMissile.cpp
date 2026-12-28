@@ -27,6 +27,9 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
+#include "game/DrawEffectPool.h"
+#include "game/ItemDispose.h"
+#include "game/ItemTicks.h"
 
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
     int i;
@@ -213,9 +216,6 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
 typedef struct Mtx34 { float m[3][4]; } Mtx34;
 
 struct DrawEffect;
-#include "game/DrawEffectPool.h"
-#include "game/ItemDispose.h"
-#include "game/ItemTicks.h"
 
 static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;

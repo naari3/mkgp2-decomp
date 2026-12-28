@@ -23,6 +23,12 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/types/math_fns.h"
+#include "game/types/MtxTypes.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/ItemSpriteInline.h"
+#include "game/DrawEffectSpriteFx.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemTicks.h"
 
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub) {
     Item_EaseScale(self, 1.0f);
@@ -138,14 +144,6 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         Item_Dispose(self);
     }
 }
-
-#include "game/types/MtxTypes.h"
-
-#include "game/DrawEffectSpawn.h"
-#include "game/ItemSpriteInline.h"
-#include "game/DrawEffectSpriteFx.h"
-#include "game/SoundMgr_SE.h"
-#include "game/ItemTicks.h"
 
 static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     Mtx44 m;

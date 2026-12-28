@@ -12,6 +12,7 @@
 #include "game/types/RawButtonMap.h"
 
 #include "game/JvsInput.h"
+#include "game/types/clInputJAMMA.h"
 
 extern "C" {
 #include "game/Debug.h"
@@ -24,8 +25,6 @@ int g_accelRange;
 int g_brakeCenterRaw;
 int g_brakeRange;
 }
-
-#include "game/types/clInputJAMMA.h"
 
 RawButtonMap kRawGameMap_Raw0[5] = {
     { 0x200, 0x8400 },

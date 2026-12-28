@@ -10,6 +10,8 @@
 #include "game/MtxTranslationInline.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCGameDemo.h"
+#include "game/types/clCGameDemoPC.h"
+#include "game/JObjInline.h"
 
 extern "C" {
 const char *g_challengeMapPLFile = "PL_challenge_map.dat";
@@ -17,9 +19,6 @@ const char *g_challengeDemoPLPlayerJoint = "PL_challenge_player_set_joint";
 #include "game/types/TornadoEffect.h"
 #include "game/KartItem.h"
 }
-
-#include "game/types/clCGameDemoPC.h"
-#include "game/JObjInline.h"
 
 clCGameDemoPC::clCGameDemoPC() {
     first = 1;

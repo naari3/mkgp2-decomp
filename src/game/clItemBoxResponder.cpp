@@ -3,11 +3,11 @@
 
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/teSingleton.h"
+#include "game/types/operator_new.h"
 class clItemBoxManager;
 
 extern "C" {
 }
-#include "game/types/operator_new.h"
 
 /* Arm the responder's command timer and fetch the world position through
  * its vtable. */

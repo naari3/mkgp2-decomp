@@ -11960,6 +11960,17 @@ that, and lane 1 left that file unformatted on 12-28.
 Since 12-28 03:07Z the tool leaves preprocessor lines and calls of a macro
 that stringifies an argument as written (it finds such macros in the file
 and in include/ and src/ headers), so those strings no longer change.
+`python3 -I tools/hoist_includes.py FILE...` moves the file-scope `#include`
+lines of headers that merged units carry between their pieces up to the
+leading block (repeats dropped; `.inc` pieces and includes inside `#if`,
+`extern "C" {` or other braces stay). Lane 1 ran it on the units below
+0x80140000 on 12-28. Where a header only compiles after something a later
+piece declares, the build stops; give the header what it needs or leave the
+unit (JObjInline.h cannot take sysdolphin/baselib/debug.h, other units
+declare __assert differently). The dol changed for CourseEnvironment.cpp
+and RankLog.cpp, and host_check failed for clGameSingle.cpp
+(SceneDrawInline.h); those were left as they are. Leave files with a PC
+port patch alone, as with the formatting tools.
 
 A sprite view whose own inline constructor calls Sprite_CreateWithParams
 with constants can be a plain `Sprite` built with Sprite's four-argument

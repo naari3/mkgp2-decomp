@@ -1,5 +1,6 @@
 #include "libc/stddef.h"
 #include "game/OSAlloc_Game.h"
+#include "game/Debug.h"
 
 /*
  * Game-side copy of the Dolphin OS heap allocator, 0x8008E9A0..0x8008F07C.
@@ -31,9 +32,6 @@ extern int NumHeaps;
 extern void *ArenaStart;
 extern void *ArenaEnd;
 volatile int __OSCurrHeap = -1;
-
-#include "game/Debug.h"
-
 
 #define InRange(cell, arenaStart, arenaEnd) \
     ((size_t)arenaStart <= (size_t)cell) && ((size_t)cell < (size_t)arenaEnd)

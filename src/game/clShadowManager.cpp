@@ -14,10 +14,9 @@
 #include "libc/stddef.h"
 
 #include "game/Debug.h"
+#include "game/MathInline.h"
 
 ShadowAreaEntry::ShadowAreaEntry() : valid(0) {}
-
-#include "game/MathInline.h"
 
 inline void Vec3f::Normalize() {
     float len = MathInline_sqrtf(Dot(*this));

@@ -10,6 +10,9 @@
 #include "game/MtxTranslationInline.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCGameDemo.h"
+#include "game/types/clCGameDemoRB.h"
+#include "game/MiniGame.h"
+#include "game/JObjInline.h"
 
 extern "C" {
 extern const char *g_roboMarioBFile;
@@ -25,10 +28,6 @@ const char *g_challengeDemoRLPlayerJoint = "RL_demo_plyer_set_joint";
 const char *g_roboMarioBFile = "robo_mario_b.dat";
 const char *g_roboMarioWFile = "robo_mario_w.dat";
 }
-
-#include "game/types/clCGameDemoRB.h"
-#include "game/MiniGame.h"
-#include "game/JObjInline.h"
 
 clCGameDemoRB::clCGameDemoRB() {
     first = 1;

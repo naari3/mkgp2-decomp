@@ -11,10 +11,14 @@
 #define PLAYSTATS_MAX6 999999u
 
 #include "game/types/PlayStats.h"
-
+#include "game/types/BackupData.h"
+#include "game/clGame.h"
+#include "game/OperationClockState.h"
+#include "game/Backup.h"
+#include "game/types/mem_fns.h"
+#include "game/BootDispatcher.h"
 
 PlayStats g_playStats;
-#include "game/types/BackupData.h"
 unsigned char g_playStatsEnabled = 1;
 int g_playStatsFinishRank = -1;
 void *g_playStatsClock; /* daily clock */
@@ -27,7 +31,6 @@ unsigned char g_allCups3rdCounted2;
 unsigned char g_allCupsFinalCounted2;
 int g_playStatsSinglePlayJoins;
 int g_playSessionStartSeconds; /* session start seconds */
-#include "game/clGame.h"
 
 static inline void PlayStats_Count(unsigned int *counter) {
     if (++*counter > PLAYSTATS_MAX) {
@@ -257,8 +260,6 @@ void PlayStats_IncVsPeerCount(void) {
 
 #define PLAYSTATS_MAX 99999999u
 
-#include "game/types/PlayStats.h"
-
 void PlayStats_OnAllItemsUnlocked_Stub(void) {
     if (g_playStatsEnabled == 0) {
         return;
@@ -408,12 +409,6 @@ void PlayStats_AddTotalPlaySeconds(unsigned int seconds) {
  * 0x8008DC70..0x8008DE60.
  */
 
-#include "game/types/PlayStats.h"
-
-
-#include "game/OperationClockState.h"
-#include "game/Backup.h"
-
 int PlayStats_TickActiveSessionSeconds(void) {
     int delta;
 
@@ -477,18 +472,11 @@ int PlayStats_PublishStatsBlockShadow(void) {
     return 1;
 }
 
-#include "game/types/mem_fns.h"
-
-#include "game/types/PlayStats.h"
-
 void PlayStats_Clear(void) {
     memset(&g_playStats, 0, sizeof(PlayStats));
 }
 
 void PlayStats_ShutdownStub(void) {}
-
-#include "game/types/BackupData.h"
-#include "game/BootDispatcher.h"
 
 void PlayStats_LoadOrInitForBoot(void) {
     g_playStats = g_backupData.stats;

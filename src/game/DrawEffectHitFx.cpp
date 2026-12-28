@@ -3,18 +3,14 @@
 #include "game/DrawEffectFreeInline.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
-
-typedef struct { const char *joints[3]; } StarJoints;
-
 #include "game/types/math_fns.h"
-
 #include "game/DrawEffectHitFx.h"
-
 #include "game/DrawEffectPool.h"
-
 #include "game/types/ItemObject.h"
 #include "game/Item.h"
 #include "game/types/VfxSlot.h"
+
+typedef struct { const char *joints[3]; } StarJoints;
 
 static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *group) {
     int index;

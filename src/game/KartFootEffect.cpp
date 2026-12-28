@@ -3,6 +3,13 @@
 #include "game/types/Vec.h"
 
 #include "game/speed_curves.h"
+#include "game/types/CameraView.h"
+#include "game/KartItem.h"
+#include "game/MathLib.h"
+#include "game/DrawEffectPool.h"
+#include "game/types/VfxSlot.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/KartFootEffect.h"
 static const float footKeys[5][9] = {
     {1.0f, 5.0f, 7.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 5.0f, 8.0f, 0.5f, 1.2f, 1.2f, 1.0f, 1.0f, 0.0f},
@@ -14,13 +21,7 @@ const unsigned char g_kartFootResources[3][3][3] = {{{0x1F, 0x22, 0x00}, {0x23, 
 static const unsigned char footKeyIdx[3][3][3] = {{{0x00, 0x00, 0x00}, {0x02, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x00}, {0x03, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x02}, {0x04, 0x04, 0x00}}};
 static const float footRoleScale[3] = {0.0f, 20.0f, 100.0f};
 static const float footBase[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};
-#include "game/types/CameraView.h"
-#include "game/KartItem.h"
-#include "game/MathLib.h"
-#include "game/DrawEffectPool.h"
-#include "game/types/VfxSlot.h"
 struct DrawEffect;
-#include "game/DrawEffectPool.h"
 #define BANK (self->work.flags[0])
 #define ROLE (self->work.flags[1])
 #define SLOT (self->work.flags[2])
@@ -116,9 +117,6 @@ void KartFootEffect_Tick(DrawEffect *self) {
         self->slot.SetPositionFromVec(attractor);
     }
 }
-
-#include "game/DrawEffectSpawn.h"
-#include "game/KartFootEffect.h"
 
 void KartFootEffect_Spawn(DrawEffect *self) {
     int bank, role, slot;

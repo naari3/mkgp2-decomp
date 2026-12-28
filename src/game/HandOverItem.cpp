@@ -9,15 +9,18 @@
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/Item.h"
-struct KartDriver;
 #include "game/KartItem.h"
 #include "game/types/math_fns.h"
-struct Vec;
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemSpriteInline.h"
-
 #include "game/ItemObjectPool.h"
+#include "game/ItemObjectManager.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemTicks.h"
+struct KartDriver;
+struct Vec;
+
 const Vec g_handOverDirection = { 0.0f, 7.0f, 10.0f };
 
 void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
@@ -211,13 +214,6 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
     }
     }
 }
-
-#include "game/types/ItemObject.h"
-#include "game/types/HandOverWork.h"
-#include "game/types/Vec.h"
-#include "game/ItemObjectManager.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemTicks.h"
 
 void HandOverItem_Tick(ItemObject *self) {
     HandOverWork *sub = (HandOverWork *)self->work;

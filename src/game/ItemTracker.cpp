@@ -7,6 +7,7 @@
 #include "game/clGame.h"
 #include "game/RaceContext.h"
 #include "game/ItemTracker.h"
+#include "game/ItemObjectAccess.h"
 
 KartDriver *ItemTracker_GetTargetKart(ItemObject *self) {
     int slot;
@@ -96,8 +97,6 @@ void ItemTracker_AcquireLock(ItemObject *self) {
     }
     self->common.contactState = 1;
 }
-
-#include "game/ItemObjectAccess.h"
 
 unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
     if (item == 0) {

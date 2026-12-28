@@ -7,16 +7,14 @@
  * buckets and runs them back to front. 0x80079B24..0x8007ADC0. */
 
 #include "game/types/operator_new.h"
+#include "game/types/clDrawManager.h"
+#include "game/types/ScopedTimer.h"
 
 extern "C" {
 #include "game/Debug.h"
 #include "game/StrPcbDevice.h"
 #include "game/clGame.h"
 }
-
-#include "game/types/clDrawManager.h"
-
-#include "game/types/ScopedTimer.h"
 
 inline void DrawBucket::Dispatch() {
     ScopedTimer total(20);

@@ -29,9 +29,9 @@
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemSpriteInline.h"
-struct SpriteSlot;
 #include "game/types/SpriteSlot.h"
 #include "game/ItemTicks.h"
+struct SpriteSlot;
 
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };

@@ -11,6 +11,7 @@
 #include "game/PreviewLight.h"
 
 #include "game/types/CharacterData.h"
+#include "game/types/operator_new.h"
 
 extern "C" {
 /* Written in the reverse of their .sbss order: C++ places them backwards. */
@@ -86,8 +87,6 @@ void PreviewLight_Release(void) {
     }
 }
 }
-
-#include "game/types/operator_new.h"
 
 inline RenderTargetHolder::RenderTargetHolder() {
     active = 0;

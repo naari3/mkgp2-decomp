@@ -8,7 +8,6 @@
 #include "game/types/ItemAliasEntry.h"
 #include "game/types/ItemClassRow.h"
 
-
 /* ItemTable_PopulateAliasedSlots (0x800D76E8): copies the class entry of
  * each alias source into item ids 0x9F..0x114, then fills the fixed extra
  * slots 0x109..0x114 from their base items. */
@@ -16,12 +15,9 @@
 #include "game/types/size_t.h"
 
 #include "game/types/mem_fns.h"
-
-
+#include "game/ItemAlias.h"
 
 struct ItemObject;
-
-#include "game/ItemAlias.h"
 
 /* The functions, written last first: with -inline deferred the compiler emits
  * them in reverse order, and inlines the ones defined further down. */

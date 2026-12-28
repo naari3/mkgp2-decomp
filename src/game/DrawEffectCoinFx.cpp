@@ -11,17 +11,15 @@
 
 #include "game/types/math_fns.h"
 
-
 #include "game/Item.h"
 #include "game/SoundMgr_SE.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/DrawEffectCoinFx.h"
 
 /* Effect_SpinBurst_Update picks one of the first four resource ids at
  * random (.sdata 0x806CF310..0x806CF320). */
 unsigned char g_spinBurstResIdsA[6] = { 0x3F, 0x40, 0x41, 0x42, 0x43, 0 };
 unsigned char g_spinBurstResIdsB[6] = { 0x44, 0x45, 0x46, 0x47, 0x48, 0 };
-
-#include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectCoinFx.h"
 
 void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
     int i, j;

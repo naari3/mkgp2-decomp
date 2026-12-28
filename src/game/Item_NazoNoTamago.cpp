@@ -25,12 +25,10 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectCallbacks.h"
-
-
-extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-
 #include "game/RaceClock.h"
 #include "game/ItemTicks.h"
+
+extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
 static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {

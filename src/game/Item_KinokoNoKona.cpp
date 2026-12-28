@@ -10,8 +10,6 @@
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
-
-struct SpriteSlot;
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/ItemAlias.h"
@@ -21,6 +19,8 @@ struct SpriteSlot;
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+
+struct SpriteSlot;
 
 static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w) {
     switch (self->step) {

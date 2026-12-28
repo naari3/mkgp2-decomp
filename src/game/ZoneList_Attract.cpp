@@ -2,11 +2,10 @@
  * class action follows the area-family tables without changing text order. */
 #include "game/types/size_t.h"
 #include "game/clCSSceneCreators.h"
-struct clSceneInterface;
 #include "game/types/operator_new.h"
 #include "game/types/clSceneInterface.h"
-
 #include "game/types/clJobRunner.h"
+struct clSceneInterface;
 
 struct clAttract : clJobRunner {
     clSceneInterface *task;

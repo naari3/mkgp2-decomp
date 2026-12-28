@@ -25,6 +25,15 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
+#include "game/DrawEffectPool.h"
+#include "game/ItemFinish.h"
+#include "game/DrawEffectItemFx.h"
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 typedef struct ScalarCurve4 {
     float t[4];
@@ -99,11 +108,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
  * fades the attached effect, follows the kart toward the camera side, and
  * scales its joints along keyframe curves. */
 
-
 struct DrawEffect;
-#include "game/DrawEffectPool.h"
-#include "game/ItemFinish.h"
-#include "game/DrawEffectItemFx.h"
 
 static inline unsigned char ItemBus_Has(ItemEffectBus *bus, ItemEffectMask bits) {
     if ((bus->mask & bits) == 0) {
@@ -393,13 +398,6 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         }
     }
 }
-
-#include "game/ItemAlias.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
     float gy;

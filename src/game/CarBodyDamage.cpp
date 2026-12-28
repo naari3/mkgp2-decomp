@@ -30,6 +30,10 @@
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
 #include "game/C7ItemCtorPrivate.h"
+#include "game/Matrix44Inline.h"
+#include "game/types/Vec3c.h"
+#include "game/types/C7ItemOwners.h"
+#include "game/types/clDamageAction.h"
 
 extern "C" {
 #include "game/StrPcbDevice.h"
@@ -39,15 +43,8 @@ class clPlaneHitManager;
 #include "game/types/math_fns.h"
 }
 
-#include "game/Matrix44Inline.h"
 /* A 4x4 matrix, read as rows (m) or as one array (v). */
 typedef Matrix44 FxMatrix;
-
-#include "game/types/Vec3c.h"
-
-
-#include "game/types/C7ItemOwners.h"
-#include "game/types/clDamageAction.h"
 
 namespace nsCarBodyDamage {
 
@@ -485,7 +482,6 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
     QuaternionMatrix(&self->rot,&q);
 }
 
-
 extern "C" {
 
 static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one) {
@@ -635,7 +631,6 @@ int C7ItemOwners::TryArmImpact(Vec3c *velocity, struct Matrix44 *pose, int timer
 }
 }
 
-
 // Scalar length arguments preserve the matrix-row evaluation boundary.
 static inline float ArmLengthSquared(float x, float y, float z) {
     float yy = y * y;
@@ -747,7 +742,6 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     self->vel.y*=60.0f;
     self->vel.z*=60.0f;
 }
-
 
 extern "C" {
 

@@ -11,6 +11,18 @@
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
+#include "game/types/SpriteSlot.h"
+#include "game/DrawEffectSmokeFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/Item.h"
+#include "game/ItemAlias.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/BananaTriple.h"
+#include "game/ItemTicks.h"
 
 /* Enraku_State1_Held (0x800F091C): held and flying states of the Enraku
  * item. Sub-state 1 holds it on the kart's joint 12 with a smoke cloud
@@ -21,18 +33,8 @@
 extern const Vec g_enrakuHeldOffset;
 extern const Vec g_enrakuHeldRotation;
 struct SpriteSlot;
-#include "game/types/SpriteSlot.h"
-#include "game/DrawEffectSmokeFx.h"
-#include "game/DrawEffectSpawn.h"
-#include "game/Item.h"
 struct KartDriver;
 struct Vec;
-#include "game/ItemAlias.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
 
 static inline void Enraku_KillSmoke(EnrakuWork *w) {
     if (w->eff != 0) {
@@ -228,9 +230,6 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
  * the flying state: most endings drop a shell object (alias 0x65) and fade
  * out, others tether it back to the kart or orbit the hit kart. Its smoke
  * cloud effect follows the item's "enraku_smoke" joint. */
-
-#include "game/BananaTriple.h"
-#include "game/ItemTicks.h"
 
 void ItemObject_Tick_Kind40_Enraku(ItemObject *self) {
     EnrakuWork *w = (EnrakuWork *)(self->work);

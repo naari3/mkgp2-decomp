@@ -19,6 +19,7 @@
 #include "game/clNormal3D.h"
 #include "game/types/size_t.h"
 #include "game/types/cLNormal3DWrap_Slot.h"
+#include "game/types/clNormal3DNodeManager.h"
 
 extern "C" {
 #include "game/types/operator_new.h"
@@ -31,8 +32,6 @@ int g_normal3DWrapPeakCount; /* peak active slot count */
 #include "sysdolphin/baselib/mtx.h"
 #include "sysdolphin/baselib/tobj.h"
 }
-
-#include "game/types/clNormal3DNodeManager.h"
 
 void ModelHandle::SetInstance(clNormal3D *instance) {
     this->m_instance = instance;

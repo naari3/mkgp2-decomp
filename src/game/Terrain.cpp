@@ -16,6 +16,7 @@
 #include "game/types/Vec.h"
 #include "libc/stddef.h"
 #include "game/Terrain.h"
+#include "game/MathInline.h"
 
 struct clPlaneHitManager;
 
@@ -58,8 +59,6 @@ static inline float Terrain_PlaneSide(TerrainTri *tri, float x, float y, float z
     return tri->plane[2] * (z - tri->verts[0].z) +
            (tri->plane[0] * (x - tri->verts[0].x) + tri->plane[1] * (y - tri->verts[0].y));
 }
-
-#include "game/MathInline.h"
 
 /* The edge cursor advances through the triangle's object representation.
  * The starting edge and its successor use the same vertex array. */

@@ -16,19 +16,22 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
-
-struct DrawEffect;
-/* game/DrawEffectKartFx.h declares these on another view of the effect */
 #include "game/ItemGroundProbe.h"
 #include "game/DrawEffectKartFx.h"
 #include "game/DrawEffectPool.h"
-/* by value, as the calls pass it; DrawEffectPool.h has the pointer form */
-struct clNormal3D;
 #include "game/clNormal3D.h"
-
 #include "game/types/TornadoEffect.h"
 #include "game/Item.h"
 #include "game/StrPcbDevice.h"
+#include "game/types/clDrawManager.h"
+#include "game/types/teSingleton.h"
+#include "game/KartItem.h"
+
+struct DrawEffect;
+/* game/DrawEffectKartFx.h declares these on another view of the effect */
+/* by value, as the calls pass it; DrawEffectPool.h has the pointer form */
+struct clNormal3D;
+
 typedef struct TornadoEffect TornadoEffect;
 
 /* Whether the item being set is the one already shown; the tests on it read
@@ -40,11 +43,8 @@ void TornadoEffect_RenderCallback(void *e);
 
 /* counts the second visuals set (heavy mushroom, invisibility); nothing reads it */
 extern unsigned int g_tornadoSecondaryVisualCount;
-#include "game/types/clDrawManager.h"
-#include "game/types/teSingleton.h"
 class clDrawManager;
 /* game/DrawEffectKartFx.h declares these on another view of the effect */
-#include "game/KartItem.h"
 
 static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask) {
     ItemEffectMask f = st->mask;
