@@ -158,6 +158,16 @@ inline void PaceKey::Eval(float x, float *out) {
     }
 }
 
+/* The piranha plant's step after ITEM_STEP_THROWN, where it lands, and its
+ * sub steps (0 is ITEM_STEP_SETUP). */
+enum PakkunStep {
+    PAKKUN_PLANTED = 3
+};
+enum PakkunPlantedSubStep {
+    PAKKUN_GROW = 1, /* the hand's animation, up to 120 frames */
+    PAKKUN_SNAP = 2  /* snaps at karts until its hit registry entry goes */
+};
+
 /* PakkunFlower_LaunchAndTickStateMachine: held, flying and landed states of
  * the pakkun flower item and its partner object. Sub-state 1 holds it in the
  * kart's hand until it is thrown, sub-state 2 flies it until it lands, and
@@ -267,7 +277,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
             break;
         }
         break;
-    case 3:
+    case PAKKUN_PLANTED:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
@@ -282,7 +292,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
             }
             self->subStep++;
             self->mode = 0;
-        case ITEM_STEP_RUN:
+        case PAKKUN_GROW:
             if (w->hand != 0) {
                 x = w->hand->sprite.frame;
                 k = g_pakkunHandPaceKeys;
@@ -301,7 +311,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
                 self->subStep++;
             }
             break;
-        case 2:
+        case PAKKUN_SNAP:
             PakkunFlower_ReturnAndAcquireTargetTick(self, w);
             break;
         }
@@ -385,7 +395,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (self->subStep == 2 && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
+        if (self->subStep == PAKKUN_SNAP && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
             Item_HitOff(self);
             if (w->hand != 0) {
                 ItemTracker_ReleaseLock(w->hand);
