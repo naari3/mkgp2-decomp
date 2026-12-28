@@ -66,8 +66,8 @@ struct clNormal3D {
     int RenderJObjEx(HSD_JObj *jobj, int mode);
     HSD_JObj *GetFirstChildJObj(HSD_JObj *target);
     void TranslateAndMul(float x, float y, HSD_JObj *jobj);
-    void SetColorRGBA(void *model, float r, float g, float b, float a);
-    void SetColorAlphaOnly(float a, void *model);
+    void SetColorRGBA(HSD_JObj *model, float r, float g, float b, float a);
+    void SetColorAlphaOnly(float a, HSD_JObj *model);
     void ShowJObj(HSD_JObj *jobj, unsigned int flags);
     void HideJObj(HSD_JObj *jobj, unsigned int flags);
     void SetRotationQuat(float x, float y, float z);

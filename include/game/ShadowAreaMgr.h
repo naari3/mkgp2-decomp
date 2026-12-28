@@ -3,7 +3,7 @@
 
 /* Creating and removing the clShadowManager instance (clShadowManager.cpp). */
 extern "C" {
-int ShadowAreaMgr_GetOrCreate(void *archive);
+int ShadowAreaMgr_GetOrCreate(const char *archive);
 int ShadowAreaMgr_Destroy(void);
 }
 

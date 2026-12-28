@@ -4920,3 +4920,16 @@ and clFlowCard's `buy`/`coin`/`STATE_BUY`/`STATE_COIN` are
 - 2026-12-28: `KartFx_DispatchGroupE_StateByte__FPvP11KartFxStateP13ItemEffectBusi` is now `KartFx_DispatchGroupE_StateByte__FP10DrawEffectP11KartFxStateP13ItemEffectBusi` (0x800C0398).
 - 2026-12-28: `KartFx_DispatchGroupD_RingBurst__FPvP11KartFxStatePvi` is now `KartFx_DispatchGroupD_RingBurst__FP10DrawEffectP11KartFxStateP13ItemEffectBusi` (0x800C1534).
 - 2026-12-28: `KartFx_DispatchGroupB_AuxStarBurst__FPvP11KartFxStatePvi` is now `KartFx_DispatchGroupB_AuxStarBurst__FP10DrawEffectP11KartFxStateP13ItemEffectBusi` (0x800C253C).
+- 2026-12-28: `SetInterest__8clCameraFPCv` is now `SetInterest__8clCameraFPC3Vec` (0x800303E8).
+- 2026-12-28: `SetEyePosition__8clCameraFPCv` is now `SetEyePosition__8clCameraFPC3Vec` (0x80030424).
+- 2026-12-28: `SetViewMatrix__8clCameraFPCv` is now `SetViewMatrix__8clCameraFPA4_f` (0x80030460).
+- 2026-12-28: `GetInterest__8clCameraFPv` is now `GetInterest__8clCameraFP3Vec` (0x80030960).
+- 2026-12-28: `GetEyePosition__8clCameraFPv` is now `GetEyePosition__8clCameraFP3Vec` (0x8003099C).
+- 2026-12-28: `SetPosition__11clCarObjectFPv` is now `SetPosition__11clCarObjectFP3Vec` (0x8004F640).
+- 2026-12-28: `__ct__11KartPreviewFiPv` is now `__ct__11KartPreviewFiPA4_f` (0x8012B48C).
+- 2026-12-28: `DeleteObject__8clShadowFPv` is now `DeleteObject__8clShadowFP8HSD_JObj` (0x8003A9E8).
+- 2026-12-28: `AddObject__8clShadowFPv` is now `AddObject__8clShadowFP8HSD_JObj` (0x8003AA20).
+- 2026-12-28: `__ct__15clShadowManagerFPv` is now `__ct__15clShadowManagerFPCc` (0x800AAA20).
+- 2026-12-28: `BuildFromArchive__15clShadowManagerFPv` is now `BuildFromArchive__15clShadowManagerFPCc` (0x800AAAC4).
+- 2026-12-28: `SetColorRGBA__10clNormal3DFPvffff` is now `SetColorRGBA__10clNormal3DFP8HSD_JObjffff` (0x80031408).
+- 2026-12-28: `SetColorAlphaOnly__10clNormal3DFfPv` is now `SetColorAlphaOnly__10clNormal3DFfP8HSD_JObj` (0x80031488).

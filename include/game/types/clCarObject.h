@@ -96,7 +96,7 @@ public:
     unsigned char TryHop(unsigned char spin);
     void SetMaxFallSpeed(float v);
     void SetYaw(float v);
-    void SetPosition(void *pos);
+    void SetPosition(struct Vec *pos);
     void SetMatrix(float *mtx) const;
     void SetRotation(float *m) const;
     unsigned char UseItem(int item, float distance);

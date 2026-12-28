@@ -164,7 +164,7 @@ struct RankEntry *RaceResult_GetRankEntry(int i);
 
 extern "C" {
 
-void *CourseVariantTableLookup(void);
+char *CourseVariantTableLookup(void);
 const char *GetCollisionBinFilename(void);
 const char *GetCourseModelFilename(void);
 CourseObject *GetCourseObjectTable(void);

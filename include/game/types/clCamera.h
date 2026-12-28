@@ -23,14 +23,14 @@ struct clCamera {
     /* Scene3D.cpp. The names are guesses. */
     float (*GetViewMatrix_Cached())[4];
     float (*GetProjMatrix_Cached())[4];
-    int GetEyePosition(void *output);
-    int GetInterest(void *output);
+    int GetEyePosition(struct Vec *output);
+    int GetInterest(struct Vec *output);
     int LinePath_Step(float *matrix, float height, float y, float z);
-    int SetViewMatrix(const void *matrix);
-    int SetEyePosition(const void *value);
+    int SetViewMatrix(float (*matrix)[4]);
+    int SetEyePosition(const struct Vec *value);
     int SetMode(unsigned char value);
     CameraFrustum *GetFrustum();
-    int SetInterest(const void *value);
+    int SetInterest(const struct Vec *value);
     int SetPerspective(float fov, float aspect);
     void GetPerspective(float *fov, float *aspect);
     void UnprojectPoint(float x, float y, float z, float *outX, float *outY, float *outZ);

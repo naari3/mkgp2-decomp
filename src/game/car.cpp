@@ -1086,8 +1086,8 @@ void clCarObject::SetMatrix(float *mtx) const { /* 0x8004F668 size:0x24 */
     movement.get()->SetMatrix(mtx);
 }
 
-void clCarObject::SetPosition(void *pos) { /* 0x8004F640 size:0x28 */
-    movement.get()->SetPosition((Vec *)pos, 0);
+void clCarObject::SetPosition(Vec *pos) { /* 0x8004F640 size:0x28 */
+    movement.get()->SetPosition(pos, 0);
 }
 
 void clCarObject::SetYaw(float v) { /* 0x8004F634 size:0xC */

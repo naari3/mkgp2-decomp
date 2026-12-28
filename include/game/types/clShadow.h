@@ -7,6 +7,7 @@
 #include "game/types/clCallback.h"
 
 struct HSD_LObj;
+struct HSD_JObj;
 struct HSD_Shadow;
 #include "game/types/Vec.h"
 
@@ -18,8 +19,8 @@ public:
     void SetViewport(float, float, float, float, float, float);
     void Render();
     void SetLight(HSD_LObj *lobj);
-    void DeleteObject(void *);
-    void AddObject(void *);
+    void DeleteObject(HSD_JObj *);
+    void AddObject(HSD_JObj *);
 
 private:
     HSD_Shadow *m_shadow; /* 0x04 */

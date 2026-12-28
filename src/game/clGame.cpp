@@ -6309,7 +6309,7 @@ float *GetFinishLineSegment(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].finishLine;
 }
 
-void *CourseVariantTableLookup(void)
+char *CourseVariantTableLookup(void)
 {
     if (g_cupId < 0) {
         return 0;

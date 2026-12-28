@@ -60,9 +60,9 @@ public:
     ShadowAreaEntry entries[0x40];
     int count;
 
-    clShadowManager(void *archive);
+    clShadowManager(const char *archive);
     virtual ~clShadowManager();
-    int BuildFromArchive(void *archive);
+    int BuildFromArchive(const char *archive);
     /* Is the point inside one of the volumes? */
     unsigned char QueryPoint(float x, float y, float z) const;
 };

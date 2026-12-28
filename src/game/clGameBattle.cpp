@@ -880,7 +880,7 @@ int clGameBattle::Update()
             slot->pos[2] = m[14];
             slot->yaw = (g_carObjects[i])->movement->yaw;
         } else {
-            g_carObjects[i]->SetPosition(slot->pos);
+            g_carObjects[i]->SetPosition((Vec *)slot->pos);
             g_carObjects[i]->SetYaw(slot->yaw);
         }
 

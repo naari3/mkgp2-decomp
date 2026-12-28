@@ -53,7 +53,7 @@ struct KartPreview {
     /* 0x15C */ struct HSD_JObj *handPa;
     /* 0x160 */ struct HSD_JObj *handFin;
     /* 0x164 */ struct HSD_JObj *rHandNull;
-    KartPreview(int id, void *anim); /* anim: the matrix the models follow */
+    KartPreview(int id, float (*follow)[4]); /* follow: the matrix the models follow */
     ~KartPreview();
     void Draw();
     int Update(float target);

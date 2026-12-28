@@ -322,7 +322,7 @@ static inline float JObjGetWorldY(HSD_JObj *jobj) {
     return jobj->mtx[1][3];
 }
 
-KartPreview::KartPreview(int id, void *anim) {
+KartPreview::KartPreview(int id, float (*follow)[4]) {
     KartModelFiles *files;
     CharacterData *chara;
     int i;
@@ -338,8 +338,8 @@ KartPreview::KartPreview(int id, void *anim) {
     body = new clNormal3D(chara->driver_model, 0);
     hand = new clNormal3D(chara->bone_model, 0);
     effect = new clNormal3D(chara->bone_b_model, 0);
-    kart->SetAnimBinding((float(*)[4])anim, 0);
-    body->SetAnimBinding((float(*)[4])anim, 0);
+    kart->SetAnimBinding(follow, 0);
+    body->SetAnimBinding(follow, 0);
     body->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (i = 0; i < 0x31; i++) {
         if (chara->anims[i] != 0) {

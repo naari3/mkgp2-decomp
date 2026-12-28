@@ -105,19 +105,19 @@ float (*clCamera::GetProjMatrix_Cached())[4] {
     return HSD_CObjGetInvViewingMtxPtr(this->cobj);
 }
 
-int clCamera::GetEyePosition(void *output) {
+int clCamera::GetEyePosition(Vec *output) {
     if (this->archive == 0) {
         return 0;
     }
-    HSD_CObjGetEyePosition(this->cobj, (Vec *)output);
+    HSD_CObjGetEyePosition(this->cobj, output);
     return 1;
 }
 
-int clCamera::GetInterest(void *output) {
+int clCamera::GetInterest(Vec *output) {
     if (this->archive == 0) {
         return 0;
     }
-    HSD_CObjGetInterest(this->cobj, (Vec *)output);
+    HSD_CObjGetInterest(this->cobj, output);
     return 1;
 }
 
@@ -210,7 +210,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     return 1;
 }
 
-int clCamera::SetViewMatrix(const void *matrix) {
+int clCamera::SetViewMatrix(float (*matrix)[4]) {
     HSD_CObj *camera;
     if (this->archive == 0) {
         return 0;
@@ -220,11 +220,11 @@ int clCamera::SetViewMatrix(const void *matrix) {
         __assert("cobj.h", 0x1A2, "cobj");
     }
     camera->flags |= 0x80000002;
-    PSMTXCopy((MtxPtr)matrix, camera->view_mtx);
+    PSMTXCopy(matrix, camera->view_mtx);
     return 1;
 }
 
-int clCamera::SetEyePosition(const void *value) {
+int clCamera::SetEyePosition(const Vec *value) {
     if (this->archive == 0) {
         return 0;
     }
@@ -232,7 +232,7 @@ int clCamera::SetEyePosition(const void *value) {
     return 1;
 }
 
-int clCamera::SetInterest(const void *value) {
+int clCamera::SetInterest(const Vec *value) {
     if (this->archive == 0) {
         return 0;
     }
