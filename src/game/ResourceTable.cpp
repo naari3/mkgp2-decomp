@@ -1,3 +1,7 @@
+/* The 2D resource table, 0x801223E8..0x80122BB0: kResourcePathTable (the tpl
+ * file names) and one ResourceTableEntry per RES_* id with its file, rectangle,
+ * offset, scale and chain; IsValidResourceId and the ResourceTable_Get*
+ * lookups. */
 #include "game/ResourceTable.h"
 /* --- owned .rodata 0x80332678..0x80355078 (tools/own_data.py) --- */
 const char *const kResourcePathTable[4804] = {

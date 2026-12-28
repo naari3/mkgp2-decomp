@@ -1,3 +1,6 @@
+/* RaceContext, 0x800A4578..0x800A51F8: the race's slot array
+ * (RaceContextSlot, types/RaceContextSlot.h): one slot per race kart, ghost or
+ * CPU kart and per live item, which items use to find and lock onto a kart. */
 #include "game/types/RaceContextArray.h"
 #include "game/RaceContext.h"
 #include "game/GameIds.h"
