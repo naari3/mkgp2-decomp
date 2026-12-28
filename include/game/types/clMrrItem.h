@@ -1,13 +1,13 @@
 #ifndef GAME_TYPES_CLMRRITEM_H
 #define GAME_TYPES_CLMRRITEM_H
+
+#include "game/ItemTables.h"
+
 #include "game/FlowScene.h"
 
 /* The item-use gauge and its transient marker. Both own their tween objects. */
 #include "game/types/ItemUseStats.h"
 #include "game/types/KartDriver.h"
-extern "C" {
-int Item_GetResourceId(int itemDestId);
-}
 struct clMrrItemEffect;
 struct clMrrItem {
     /* state: APPEAR grows the marker in, POP and PULSE follow an item use

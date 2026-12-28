@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_CLTITLEDISP2_H
 #define GAME_TYPES_CLTITLEDISP2_H
 
+#include "game/Debug.h"
+
 /*
  * Player title name HUD part @ 0x802529C8..0x80253294 (vtable __vt__12clTitleDisp2).
  *
@@ -19,7 +21,6 @@ class clRankLog;
 extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
-void DebugPrintf(const char *fmt, ...);
 }
 
 #include "game/types/teSingleton.h"

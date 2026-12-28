@@ -5,7 +5,6 @@ extern "C++" {
 #include <list>
 }
 extern "C" {
-extern int g_gameMode, g_countdownPhase;
 extern float g_recDigitOffsets[3][10][2];
 #include "game/types/DigitPosition.h"
 extern const RecPanelPositions g_recDigitPanelPositions[2];

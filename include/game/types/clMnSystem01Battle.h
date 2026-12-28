@@ -1,6 +1,10 @@
 #ifndef CLMNSYSTEM01BATTLE_H
 #define CLMNSYSTEM01BATTLE_H
 
+#include "game/clCSSceneCreators.h"
+#include "game/Debug.h"
+#include "game/Sci2CardRW.h"
+
 extern "C++" {
 #include <memory>
 }
@@ -27,17 +31,12 @@ extern "C++" {
 #include "game/clMnLabel.h"
 extern "C" {
 #include "game/types/operator_new.h"
-void DebugPrintf(const char *fmt, ...);
 #include "game/PCBCheck.h"
 clMnTaskInterface *clMnBackTask_Create(int id);
 #include "game/clMnSetting.h"
 struct clSceneInterface;
-struct clSceneInterface *clMnCard_Create(void);
-clSceneInterface *clEzNamCam2_Create(int player, int mode);
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
-unsigned char Sci2Card_IsCardInReader(void);
-int Sci2Card_GetUnpackStatusCode(void);
 }
 
 /* CreateInputState comes from clMnSystem.h (same TU). */

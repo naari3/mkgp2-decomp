@@ -41,7 +41,6 @@ typedef struct HSD_VtxDescList {
 #include "sysdolphin/baselib/cobj.h"
 extern "C" {
 void HSD_JObjSetCurrent(HSD_JObj *jobj);
-void HSD_DObjSetCurrent(HSD_DObj *dobj);
 void HSD_MObjSetCurrent(HSD_MObj *mobj);
 void HSD_MObjSetup(HSD_MObj *mobj, u32 renderMode);
 void HSD_StateSetCullMode(GXCullMode mode);

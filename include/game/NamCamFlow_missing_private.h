@@ -1,5 +1,11 @@
 #ifndef GAME_NAMCAMFLOW_MISSING_PRIVATE_H
 #define GAME_NAMCAMFLOW_MISSING_PRIVATE_H
+
+#include "game/PCBCheck.h"
+#include "game/clGame.h"
+#include "game/NamCam.h"
+#include "game/clTPLLoad.h"
+
 #include "game/types/clButtonLamp.h"
 #include <dolphin/gx.h>
 #include <dolphin/os/OSCache.h>
@@ -15,21 +21,14 @@ static inline void NamCamTexCoord(unsigned char index) {
 
 extern "C" {
 #include "game/types/BackupData.h"
-bool IsSyncReached(void);
-void G2D_End();
 #include "game/G2DLoad.h"
-void *GetDisplayContext(int);
 void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height, int format, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, unsigned short outWidth, unsigned short outHeight, int outFormat);
-int PCBComm_ResendDisplayContext(void);
-int NamCam_PollImage(char **outData, unsigned int *outSize);
-int NamCam_LoadImage(void *imageData, void *dst, void *info);
 #ifdef __MWERKS__ /* elsewhere kNamCamBorderA/B are defined under these names (NamCamFlow_layout_private.h) */
 extern const float kNamCamBorderA[4][2], kNamCamBorderB[4][2];
 #endif
 extern short g_namCamQuadPos[8], g_namCamTexCoords[16];
 extern short g_namCamPhotoPosX, g_namCamPhotoPosY;
 extern float g_namCamFrameScale;
-void OverlayView_Setup(unsigned int mode);
 }
 
 #endif

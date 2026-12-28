@@ -1,5 +1,9 @@
 #ifndef GAME_CLGAMEBATTLE_PRIVATE_H
 #define GAME_CLGAMEBATTLE_PRIVATE_H
+
+#include "sysdolphin/baselib/fobj.h"
+#include "game/SceneFlow.h"
+
 #include "game/Rand.h"
 
 #include "game/Debug.h"
@@ -19,9 +23,7 @@ extern "C" {
 class clScreenEffect;
 #include "game/PathCursor.h"
 #include "game/types/operator_new.h"
-void SceneFlow_SetPlayDemoActive(unsigned char flag);
 #include "game/clGame.h"
-void HSD_FObjForceLinearInterp(int);
 }
 
 #endif

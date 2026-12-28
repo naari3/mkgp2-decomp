@@ -1,5 +1,8 @@
 #ifndef GAME_HUDFLOWPRIVATE_H
 #define GAME_HUDFLOWPRIVATE_H
+
+#include "game/clFlow.h"
+
 #include "game/ItemDisplay.h"
 
 #include "game/clsound/ClSound.h"
@@ -10,7 +13,6 @@
 #include "game/types/FlashFx.h"
 extern "C" {
 #include "game/clGame.h"
-extern unsigned char g_continueChosen;
 #include "game/clCSSceneCreators.h"
 #include "game/AIItemSlot.h"
 /* resultscene_nm1.cpp returns an int; its callers here take the result as a

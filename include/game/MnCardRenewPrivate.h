@@ -1,5 +1,9 @@
 #ifndef GAME_MNCARDRENEW_PRIVATE_H
 #define GAME_MNCARDRENEW_PRIVATE_H
+
+#include "game/clGame.h"
+#include "game/types/clMnCardT01.h"
+
 #include "game/ItemDisplay.h"
 #include "game/CreditIds.h"
 /* game/MnCardRenew.cpp: clMnCardRenew (types/clMnCardRenew.h) and the
@@ -22,8 +26,6 @@ extern const int g_cardRenewFadeLength;
 #include "game/UISeHelpers.h"
 #include "game/clMnSetting.h"
 #include "game/CreditMgr.h"
-void PlayerData_ResetForFlow(void); /* clGame.cpp's */
-void CreditHud_SetActiveSlot(int slot); /* CreditHud.cpp's; CreditHud.h is the class's */
 #include "game/types/operator_new.h"
 #include "game/CardSave_Tick.h"
 #include "game/clCardErrCheck.h"

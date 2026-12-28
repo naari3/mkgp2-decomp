@@ -1138,7 +1138,6 @@ extern "C"{
 /* triforce/amjvs.h returns unsigned char; the code here uses the whole
  * register (no clrlwi before the test). */
 extern unsigned int AmJvs_GetBaseStatus(void);
-void ServiceMenuOpen_Set(unsigned char value); /* BootDispatcher.cpp; types/nsWakeup.h, which needs <memory>, declares it too */
 }
 
 /* clTestMode: the service menu (TEST button), RTTI "clTestMode : clJobRunner". */

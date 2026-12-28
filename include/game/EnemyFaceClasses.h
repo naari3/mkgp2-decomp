@@ -1,5 +1,8 @@
 #ifndef GAME_ENEMYFACECLASSES_H
 #define GAME_ENEMYFACECLASSES_H
+
+#include "game/clGame.h"
+
 /* The EnemyFace classes, shared by the EnemyFace units through
  * types/clEnemyFace.h. */
 #include <memory>
@@ -13,7 +16,6 @@
 #include "game/types/clEFacePoly.h"
 
 extern "C" {
-extern int g_gameMode;
 #include "game/FaceEffect.h"
 }
 

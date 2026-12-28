@@ -1,6 +1,9 @@
 #ifndef GAME_TYPES_CLMNPEDALTASKS_H
 #define GAME_TYPES_CLMNPEDALTASKS_H
 
+#include "game/FlowCountdown.h"
+#include "game/clMnBackTask.h"
+
 /* Pedal banner and its font sprites; shared legacy countdown views remain available. */
 
 #include "game/FlowScene.h"
@@ -16,12 +19,8 @@ struct clMnPedalFontRight;
 struct clMnHandleFont;
 
 extern "C" {
-extern const int kCountdownDigitResIds[10];
-extern const int kCountdownLightResIds[15];
 #include "game/SpriteHandle.h"
 #include "game/clFloatCntScheduler.h"
-extern const float kCountdownLightOffsets[15][2];
-extern const float kCountdownDigitOffsets[2][2];
 }
 
 /* Sprite overlay drawn on top of clMnPedalSprTask (types 0..2). */
@@ -92,11 +91,6 @@ struct clMnPedalFontLeft {
 
 #include "game/types/AnimResStep.h"
 
-extern "C" {
-extern const AnimResStep kPedalAnimSteps[14];
-
-}
-
 /* Animated countdown banner. */
 struct clMnPedalSprTask : clMnTaskInterface {
     /* state: scales in, stays until Close, scales out */
@@ -161,7 +155,6 @@ struct clMnHandleTask : clMnTaskInterface {
 
 extern "C" {
 clMnHandleTask *clMnHandleTask_Create(int layer, int id);
-clMnPedalSprTask *clMnPedalSprTask_Create(int type, int layer, int id);
 }
 
 #endif

@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_CLMNSETTING_H
 #define GAME_TYPES_CLMNSETTING_H
 
+#include "game/Debug.h"
+
 /*
  * clMnSetting (RTTI): the singleton that carries the menu choices of the
  * card mode (clMnSetting_GetInstance, game/clMnSetting.cpp) on top of the
@@ -9,9 +11,6 @@
 typedef unsigned char u8;
 #include "game/CupRoundTable.h"
 #include "game/clYokome.h"
-extern "C" {
-void DebugPrintf(const char *, ...);
-}
 
 /* x8, xc and the arrays a1..f4 and x134: only Init writes them (some
  * entries 1, how many depending on the card reader's state); no code in

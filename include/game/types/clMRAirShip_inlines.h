@@ -1,6 +1,9 @@
 #ifndef GAME_TYPES_CLMRAIRSHIP_INLINES_H
 #define GAME_TYPES_CLMRAIRSHIP_INLINES_H
 
+#include "game/Debug.h"
+#include "game/types/math_fns.h"
+
 #include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 
@@ -11,9 +14,7 @@
 /* This file's inline joint setters pool their assertion strings locally. */
 extern "C" {
 #include "game/clNormal3D.h"
-void DebugPrintf(const char *, ...);
 #include "game/types/mtx_fns.h"
-double atan2(double, double);
 void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);
 #include "sysdolphin/baselib/jobj.h"
 }

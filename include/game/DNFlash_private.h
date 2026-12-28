@@ -1,6 +1,9 @@
 #ifndef DNFLASH_PRIVATE_H
 #define DNFLASH_PRIVATE_H
 
+#include "game/Debug.h"
+#include "sysdolphin/baselib/jobj.h"
+
 #include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
@@ -48,10 +51,7 @@ extern "C" {
 extern const Vec g_dnFlashAreaMin[4];
 extern const Vec g_dnFlashAreaMax[4];
 #include "game/clNormal3D.h"
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 #include "game/types/mtx_fns.h"
-void DebugPrintf(const char *fmt, ...);
 int rand(void);
 }
 

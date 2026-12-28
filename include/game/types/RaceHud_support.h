@@ -1,6 +1,11 @@
 #ifndef GAME_TYPES_RACEHUD_SUPPORT_H
 #define GAME_TYPES_RACEHUD_SUPPORT_H
 
+#include "game/Backup.h"
+#include "game/ResourceTable.h"
+#include "game/FaceEffect.h"
+#include "game/clCSResultGP.h"
+
 #include "game/misc3d/Backup_Region.h"
 #include "game/PreviewModel.h"
 #include "game/StrPcbDevice.h"
@@ -34,25 +39,18 @@ extern "C" {
 #include "game/types/operator_new.h"
 #include "game/SpriteHandle.h"
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 extern unsigned int __dt__7ResCtrlFv[];
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 #include "game/BootDispatcher.h"
 #include "game/clGame.h"
-int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins);
-extern const float g_faceIconScaleX;
-extern const float g_faceIconScaleY;
 extern const float g_resultGPSlotX[6];
 void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
-struct TaEntry *TaRecord_GetEntry_Current(int rank);
 class clRankLog;
 void wcscpy(void *dst, const short *src);
 #include "game/types/teSingleton.h"
-int TaRecord_GetLastInsertedRank(void);
 #include "game/RaceClock.h"
-void clCSResultGP_Load(void);
 
 }
 

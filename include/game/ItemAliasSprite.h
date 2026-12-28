@@ -25,7 +25,6 @@ struct ItemAliasSprite {
     void SetItemScale(float scale);
 };
 extern "C" {
-void SpriteLayer_SetResource(int,int);
 #include "game/SpriteHandle.h"
 extern unsigned int g_itemIdToIndexTable[0x148];
 extern const ItemDescriptor g_itemDescriptors[];

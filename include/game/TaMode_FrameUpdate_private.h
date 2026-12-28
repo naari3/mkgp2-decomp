@@ -1,5 +1,9 @@
 #ifndef TAMODE_FRAMEUPDATE_PRIVATE_H
 #define TAMODE_FRAMEUPDATE_PRIVATE_H
+
+#include "game/clGameMain.h"
+#include "game/clEzTop.h"
+
 #include "game/PlayStats.h"
 
 #include "game/PlayerData.h"
@@ -17,14 +21,9 @@
 #include "game/types/clInputInterface.h"
 
 extern "C" {
-extern int g_sceneTransitionTimer;
 #include "game/types/teSingleton.h"
 class clScreenEffect;
-extern clCarObject *g_carObjects[];
 #include "game/RaceClock.h"
-extern int g_raceResultCode;
-extern RaceSound *g_raceSound;
-extern unsigned char g_ezTopUseMenuSystem;
 
 struct InputManager;
 #include "game/InputMgr.h"
@@ -48,7 +47,6 @@ extern Vec g_taCamEye, g_taCamInterest;
 extern ItemSelectChildSprite *g_taItemIcon;
 extern PathManager *g_taPathManager;
 extern clCarObject *g_taGhostCar;
-extern clShadow *g_raceCamera;
 extern TaGhostFrame *g_taGhostCursor;
 extern unsigned long g_taGhostFrameCount;
 extern int g_taGhostFrame;

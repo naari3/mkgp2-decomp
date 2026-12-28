@@ -1,6 +1,10 @@
 #ifndef GAME_TA_MODE_INIT_PRIVATE_H
 #define GAME_TA_MODE_INIT_PRIVATE_H
 
+#include "sound/SoundChannels.h"
+#include "game/RaceSound.h"
+#include "game/Backup.h"
+
 #include "game/Debug.h"
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
@@ -71,30 +75,20 @@ extern "C" {
 
 #include "sysdolphin/baselib/random.h"
 extern int g_raceRandSeed;
-extern int g_frameCounter;
 extern int g_vsPeerLap;
 extern int g_playerKartSlot;
 extern HSD_LObj *g_raceLight;
-extern class clCarObject *g_carObjects[4];
-extern ItemSelect *g_itemSelects[4];
 extern PathManager *g_pathManager;
 extern unsigned char g_lakituDropOrderIssued;
-extern clObjCollChecker *g_objCollChecker;
-extern int g_sceneTransitionTimer;
 extern int g_raceEndExitTimer;
 extern unsigned char g_rendererActivated;
 #include "game/RaceClock.h"
-extern int g_raceResultCode;
-extern RaceSound *g_raceSound;
-extern int g_battleRouletteCounter;
 extern unsigned char g_fullThrottleHoldFlag;
 extern unsigned int g_prevFrameTimestampLo;
 extern unsigned int g_prevFrameTimestampHi;
-extern PathManager *g_raceRankingPathObject;
 
 #include "game/clGame.h"
 #include "game/TransitionEffect.h"
-void ClRomTable_ClearPaths(void);
 #include "sysdolphin/baselib/lobj.h"
 struct SpawnRow;
 struct KartDriver;

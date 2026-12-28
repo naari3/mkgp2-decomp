@@ -134,8 +134,6 @@ extern "C" {
 #include "game/OSAlloc_Game.h"
 }
 
-extern "C" void CameraAvailable_Set(unsigned char enable); /* also in game/types/nsWakeup.h, which this unit does not include */
-
 /* ASSUMED: a memory report nothing calls (the linker drops it); only its
  * three format strings are left in the target. */
 static void DebugLog_MemoryReport(int allKb, int maxKb, int blocks)

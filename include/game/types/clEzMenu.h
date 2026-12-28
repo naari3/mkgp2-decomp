@@ -81,6 +81,5 @@ void DebugHook_EzMenuDone(clEzMenu *menu);
 void DebugHook_Flush();
 void DebugHook_SetPhase(int phase);
 #include "game/G2DLoad.h"
-void G2D_End();
 }
 #endif

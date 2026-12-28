@@ -1,11 +1,13 @@
 #ifndef GAME_MAP_SWITCH_BOUNDS_PRIVATE_H
 #define GAME_MAP_SWITCH_BOUNDS_PRIVATE_H
+
+#include "game/clGame.h"
+
 #include "game/types/size_t.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/SwitchList.h"
 #include "game/miyazakishare/DListUtil.h"
 extern "C" {
-extern int g_cupId, g_longRoundFlag;
 #include "game/clNormal3D.h"
 #include "game/types/mtx_fns.h"
 }

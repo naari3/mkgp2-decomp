@@ -1,17 +1,15 @@
 #ifndef GAME_DRAWMANAGERFRAME_H
 #define GAME_DRAWMANAGERFRAME_H
 
+#include "game/DrawEffectPool.h"
+#include "game/ItemObjectManager.h"
+
 /* The end of a scene's draw pass through the draw manager. In its own
  * header so that only its users carry the inline. */
 
 #include "game/types/teSingleton.h"
 class clDrawManager;
 #include "game/clDrawManager.h"
-
-extern "C" {
-void ItemObjectManager_Render(void);
-void DrawEffect_TickAndCull(void);
-}
 
 /* Close the frame and draw what the buckets collected. */
 static inline void DrawManager_FlushFrame(void)

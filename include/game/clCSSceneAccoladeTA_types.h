@@ -1,5 +1,13 @@
 #ifndef GAME_CLCSSCENEACCOLADETA_TYPES_H
 #define GAME_CLCSSCENEACCOLADETA_TYPES_H
+
+#include "game/Debug.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/clCSSceneCreators.h"
+#include "game/CourseUiTables.h"
+#include "game/CoinMilage.h"
+#include "game/PlayerData.h"
+
 #include "game/ItemDisplay.h"
 
 #include "game/misc3d/Backup_Region.h"
@@ -101,16 +109,9 @@ extern TaRun g_taRaceRecord;
 #include "game/RaceClock.h"
 #include "game/clGame.h"
 #include "game/BootDispatcher.h"
-void DebugPrintf(const char *fmt, ...);
-void HSD_StateInvalidate(int state);
 #include "game/SpriteHandle.h"
-clSceneInterface *clCSSceneGetTitle_Create(void);
-short Course_GetBgImage(int cup, int round, int half);
-float Course_GetRecordCursorX(int cup, int lng);
 
 #include "game/GetLangText.h"
-int GetEarnedCoins(void);
-int GetCoinMilage(PlayerData *pd);
 int TaRecord_GetLastInsertedRank(void);
 float TaRecord_GetTime_Current(int idx);
 RecName *TaRecord_GetEntry_Current(int rank);

@@ -1,5 +1,9 @@
 #ifndef GAME_TYPES_NSWAKEUP_H
 #define GAME_TYPES_NSWAKEUP_H
+
+#include "game/Debug.h"
+#include "game/NamCam.h"
+
 #include "game/types/pmf.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/StrPcbDevice.h"
@@ -52,27 +56,15 @@ extern CardTextLine g_steerCheckerLines[][2];
 extern CardTextLine g_buttonCheckerLines[][2];
 extern const CardTextLine g_cameraCheckerTexts[4][2];
 extern const char *const g_printerCheckerTexts[26];
-void DebugPrintf(const char *, ...);
 struct Sci2Card;
 #include "game/Sci2Card_Status.h"
 int Sci2Card_ClassifyStatusToCode();
-unsigned char Sci2Card_IsCardInReader();
-unsigned char Sci2Card_BeginStatus();
-unsigned char Sci2Card_WaitStatus();
 void CardRwCheckFailed_Set(unsigned char value);
 void CameraCheckFailed_Set(unsigned char value);
 #include "game/BootDispatcher.h"
-void CameraAvailable_Set(unsigned char enable);
-void ServiceMenuOpen_Set(unsigned char value);
-unsigned char CardRwAvailable_Get();
-unsigned char CameraAvailable_Get();
 unsigned char Backup_HoursSinceSaveAtLeast(unsigned int threshold);
 #include "game/Sci2CardRW.h"
 void CardPrinterChecker_DrawStatusErrorLabel(int code);
-int NamCam_Init();
-int NamCam_End(void);
-int NamCam_PollImage(char **outData, unsigned int *outSize);
-int NamCam_LoadImage(void *imageData, void *dst, void *info);
 int NamCam_PollEnd();
 #include "game/types/operator_new.h"
 int OSDisableInterrupts();

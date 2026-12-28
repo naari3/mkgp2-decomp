@@ -1,6 +1,8 @@
 #ifndef GAME_CHOICEPANELINLINE_H
 #define GAME_CHOICEPANELINLINE_H
 
+#include "game/UISeHelpers.h"
+
 /*
  * The yes/no panel's functions (the class is game/types/ChoicePanel.h). The
  * original kept them in a header that every user of the panel included:
@@ -32,10 +34,7 @@ extern const PopupAnim g_titlePopupAnims[];
 extern PopupInfo *g_popupInfoByLang[2];
 #include "game/types/teSingleton.h"
 class clMenuInput;
-extern BackupData g_backupData;
 #include "game/BootDispatcher.h"
-extern void UiSE_Decide2(void);
-extern void UiSE_SelectChange(void);
 #include "game/CreditMgr.h"
 
 #include "game/PopupInline.h"

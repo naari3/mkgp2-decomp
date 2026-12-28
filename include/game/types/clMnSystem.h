@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_CLMNSYSTEM_H
 #define GAME_TYPES_CLMNSYSTEM_H
 
+#include "game/clCSSceneCreators.h"
+
 #include "game/clsound/ClSound.h"
 #include "game/StrPcbDevice.h"
 /*
@@ -28,16 +30,12 @@ extern int g_cardMode;
 #include "game/types/operator_new.h"
 #include "game/clMnSetting.h"
 #include "game/SpriteHandle.h"
-void SpriteHandle_TeardownHook(void);
 void CreditHud_Load(void);
-void ServiceMode_UpdateScheduleGate(void);
 #include "game/clGame.h"
 #include "game/BootDispatcher.h"
 #include "game/main.h"
 #include "game/Backup.h"
-clSceneInterface *clCSSceneAttract_Create(void);
 clMnSystem01 *clMnSystem01_Create(void);
-void SetReverseRoundFlag(int flag);
 void clRom_DumpListOverlay(void);
 }
 

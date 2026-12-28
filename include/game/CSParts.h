@@ -1,5 +1,8 @@
 #ifndef GAME_CSPARTS_H
 #define GAME_CSPARTS_H
+
+#include "game/clGame.h"
+
 #include "game/types/size_t.h"
 
 /*
@@ -16,8 +19,6 @@ extern "C++" {
 #include "game/types/clCSAnim.h"
 
 extern "C" {
-extern int g_cupId;
-extern int g_gameMode;
 #include "game/SpriteHandle.h"
 
 }

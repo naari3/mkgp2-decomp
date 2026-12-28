@@ -1,6 +1,11 @@
 #ifndef GAME_RESULTSCENE_SHARED_H
 #define GAME_RESULTSCENE_SHARED_H
 
+#include "game/Debug.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/UISeHelpers.h"
+#include "game/SpriteGroupCreate.h"
+
 #include "game/types/ConfettiField.h"
 #include "game/clGame.h"
 #include "game/LObjList.h"
@@ -124,22 +129,9 @@ extern const PopupAnim g_titlePopupAnims[4];
 
 #include "game/types/clCSModel.h"
 
-extern "C" {
-extern void HSD_StateInvalidate(int state);
-}
-
 #include "game/types/clSceneInterface.h"
 
-extern "C" {
-extern void DebugPrintf(const char *fmt, ...);
-extern void SpriteHandle_DrawSingleLayer(int i);
-}
-
 #include "game/types/clCSSceneEnding.h"
-
-extern "C" {
-extern void SpriteHandle_ResetAll(void);
-}
 
 #include <memory>
 
@@ -154,7 +146,6 @@ extern void SpriteHandle_ResetAll(void);
 extern "C" {
 #include "game/clFlowItem.h"
 #include "game/SpriteHandle.h"
-extern int ReleaseResource(int id);
 }
 
 #include "game/singleton/TimerDisp.h"
@@ -208,7 +199,6 @@ typedef clInputInterface InputPlayer;
 
 extern "C" {
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 
 }
@@ -231,8 +221,6 @@ extern PopupInfo *g_popupInfoByLang[2];
 #include "game/BootDispatcher.h"
 
 #include "game/PopupInline.h"
-
-extern void UiSE_Decide2(void);
 
 #define POPUP_SPR(o, i) ((o)->sprites.at(i))
 #define POPUP_TXT(o, i) ((o)->labels.at(i))
@@ -280,8 +268,6 @@ struct ResultFlakes {
 };
 
 extern "C" {
-extern void SpriteHandle_DrawAllLayersThunk2(void);
-extern void SetCourseScene3D(clCamera *s);
 
 static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
         if (e->on >= 0) {
@@ -321,11 +307,7 @@ unsigned char has_title_changed();
 #include "game/CreditMgr.h"
 #include "game/types/clMenuInput.h"
 
-extern void UiSE_SelectChange(void);
-
-extern unsigned char PreloadResource(int id);
 extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
-extern void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y);
 
 #include "game/types/FlashFx.h"
 

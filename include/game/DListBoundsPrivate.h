@@ -1,5 +1,8 @@
 #ifndef GAME_DLIST_BOUNDS_PRIVATE_H
 #define GAME_DLIST_BOUNDS_PRIVATE_H
+
+#include "game/Debug.h"
+
 /* miyazakishare.cpp's display-list vertex layout (g_dlistVtxAttrs, filled by
  * DList_SetupVtxLayout) and the bounding-box helper of its bounds walk. The
  * unit's other private header (dlistutil_extract_private.h) takes the layout
@@ -17,7 +20,6 @@ extern VtxAttrEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;
 extern void DList_SetupVtxLayout(VtxDesc *verts);
 extern const char g_miyazakishareFileName[], g_dlistUnknownCommandMsg[];
-extern void OSPanic(const char *, int, const char *, ...);
 #include "game/types/mtx_fns.h"
 
 #include "game/JObjInline.h"

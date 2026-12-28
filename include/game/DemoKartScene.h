@@ -1,6 +1,12 @@
 #ifndef GAME_DEMOKARTSCENE_H
 #define GAME_DEMOKARTSCENE_H
 
+#include "sound/SoundChannels.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/clDrawManager.h"
+#include "game/clRom.h"
+#include "game/ClRomTable_PurgeAll.h"
+
 #include "sysdolphin/baselib/debug.h"
 #include "game/SceneFog.h"
 #include "game/Scene3D.h"
@@ -63,25 +69,16 @@ class clDrawManager;
 
 #include "game/DrawEffectPoolFns.h"
 extern "C" {
-extern class clShadow *g_raceCamera;
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/jobj.h"
-void HSD_StateInvalidate(int state);
-void SetResourceLoadingFlag(unsigned char on);
-clDrawManager *DrawManager_GetOrCreate(void);
-void SceneLights_Init(void);
-void ClRomTable_ClearPaths(void);
 #include "game/ItemObjectManager.h"
 #include "game/SceneDrawList.h"
 #include "game/TransparentDraw.h"
 #include "game/BootDispatcher.h"
 struct KartVisual;
-int ClRomTable_PurgeAll(void);
-int clRom_PurgeAll(void);
 }
 
 static inline float DemoClamp(float v, float lo, float hi) {

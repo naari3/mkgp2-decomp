@@ -1,6 +1,8 @@
 #ifndef GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
 #define GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
 
+#include "game/clGame.h"
+
 #include "game/clFlow.h"
 
 #include "game/sprite/Sprite.h"
@@ -34,7 +36,6 @@ typedef clInputInterface InputPlayer;
 
 extern "C" {
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/ItemTables.h"
 #include "game/UISeHelpers.h"
@@ -44,9 +45,7 @@ struct InputManager *GetInputManager(void);
 #include "game/GetLangText.h"
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/SpriteGroupCreate.h"
-void SetSyncTarget(int target); /* clGame.cpp's */
 #include "game/BootDispatcher.h"
-extern unsigned char g_allCupsComplete[3]; /* by CcClass */
 }
 
 #include "game/FlowCardCheckInterface.h"

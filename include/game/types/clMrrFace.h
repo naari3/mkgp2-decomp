@@ -1,5 +1,9 @@
 #ifndef GAME_CLMRRFACE_H
 #define GAME_CLMRRFACE_H
+
+#include "game/SpriteHandle.h"
+#include "game/ItemTables.h"
+
 #include "game/types/VObject.h"
 #include "game/FlowScene.h"
 #include "game/clEnemyParam.h"
@@ -30,10 +34,7 @@ struct RivalPosition { float x, y, z; };
 extern "C" {
 #include "game/clGame.h"
 #include "game/KartItem.h"
-int ReleaseResource(int id);
-int Item_GetResourceId(int itemDestId);
 
-int GetDisplayBufferIndex(void);
 #include "game/FaceEffect.h"
 }
 inline clMrrFace::clMrrFace(KartDriver *render_, int layer_) :

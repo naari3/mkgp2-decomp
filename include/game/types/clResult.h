@@ -1,5 +1,8 @@
 #ifndef GAME_TYPES_CLRESULT_H
 #define GAME_TYPES_CLRESULT_H
+
+#include "game/clFlow.h"
+
 #include "game/types/clJobRunner.h"
 #include "game/GameIds.h"
 #include "game/MenuModeLane_private.h"
@@ -7,7 +10,6 @@
 #include "game/types/clResultType00.h"
 #include "game/types/clResultType02.h"
 extern "C" {
-extern unsigned char g_continueAsBattleGuest, g_continueAfterGpClear;
 #include "game/CardSession.h"
 #include "game/PlayerData.h"
 }

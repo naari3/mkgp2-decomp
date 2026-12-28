@@ -1,6 +1,12 @@
 #ifndef CONTINUE_SCENE_PRIVATE_H
 #define CONTINUE_SCENE_PRIVATE_H
 
+#include "game/Debug.h"
+#include "game/clFlow.h"
+#include "game/UISeHelpers.h"
+#include "game/PlayerData_IsUraUnlocked.h"
+#include "game/PlayerDataCard.h"
+
 #include "game/types/clRankLog.h"
 #include "game/ItemDisplay.h"
 
@@ -31,23 +37,14 @@ class clRankLog;
 extern "C" {
 #include "game/clFlowItem.h"
 extern const int g_continueTimerStart;
-extern unsigned char g_continueChosen;
-extern unsigned char g_continueAsBattleGuest;
-extern unsigned char g_continueAfterGpClear;
 #include "game/clGame.h"
 #include "game/types/teSingleton.h"
-extern PlayerData g_playerData;
 extern const char *g_continueCreditFormats[2];
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 #include "game/CreditMgr.h"
 
-void UiSE_CountdownTick(int t);
-void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
-bool PlayerData_IsUraUnlocked(PlayerData *data, int cc);
 struct PlayerData;
-unsigned char PlayerData_HasReachedRound(struct PlayerData *pd, int cc, int cup, int round);
 }
 
 #include "game/singleton/TimerDisp.h"

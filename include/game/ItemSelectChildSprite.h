@@ -1,5 +1,8 @@
 #ifndef GAME_ITEMSELECTCHILDSPRITE_H
 #define GAME_ITEMSELECTCHILDSPRITE_H
+
+#include "game/SpriteHandle.h"
+
 #include "game/ItemAliasSprite.h"
 
 /* Private types of the item-selection child at 0x8023DCEC. */
@@ -64,7 +67,6 @@ struct ItemSelectChildSprite {
 };
 extern "C" {
 struct ItemAliasSprite;
-void SpriteHandle_DrawSingleLayer(int);
 }
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
