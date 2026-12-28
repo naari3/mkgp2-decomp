@@ -361,8 +361,8 @@ void SpawnRisingTextAndBurst(DrawEffect *effect) {
     effect->Free();
 }
 
-/* RisingTextSprite_Update (0x800B4804): screen-space text sprite (id 0x91)
- * that rises from the screen centre while growing, then is freed once it
+/* RisingTextSprite_Update (0x800B4804): screen-space text sprite (model
+ * 0x91, it_w_04_effect.dat) that rises from the screen centre while growing, then is freed once it
  * leaves the top of the 640x480 view. Speed and growth come from the
  * tunable globals in .sdata. Screen coords are unprojected through the
  * course scene's cached projection matrix. */
@@ -1462,8 +1462,9 @@ void PompInkDrip_Render(void *arg) {
     }
 }
 
-/* KartAttachedSpin_Update (0x800B1444): spinning sprite (id 0x96) launched
- * in a random direction from the kart. It follows the kart's movement,
+/* KartAttachedSpin_Update (0x800B1444): a spinning banana (model 0x96,
+ * it_k_03_triple_banana_model.dat) launched in a random direction from the
+ * kart. It follows the kart's movement,
  * spins, sinks slowly and fades out after 10 frames. */
 void KartAttachedSpin_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
