@@ -613,6 +613,12 @@ void KartVisual::PulseDashFx() {
     this->dashFxFrames = 15;
 }
 
+/* Each frame: counts down the shadow-area, cooldown and tornado-fade frames
+ * (the tornado spins and fades the model), reports a stuck item, eases the
+ * wheel scale to 1, to its target or by its step, sets the tire effects and
+ * the dash effect (with its frame count), leans the kart (by 10 more while
+ * ITEMFX bit 0x20 is set, the side from actionMode), and eases the kart's
+ * scale back to 1 or to targetScale. */
 void KartVisual::Tick(int display) {
     float old;
     ItemEffectBus *st;
