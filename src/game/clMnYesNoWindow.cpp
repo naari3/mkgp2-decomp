@@ -262,7 +262,7 @@ int YesNo_Close(void) {
         clMnSelNo *r = CastYesNoButtonR(task->list->Find(1));
         CloseButton(l);
         CloseButton(r);
-        task->list.get()->Kill(0xA);
+        task->list->Kill(0xA);
         return 1;
     }
     return 0;

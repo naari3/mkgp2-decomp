@@ -121,7 +121,7 @@ void ItemInfoPanel::SetItem(int item, unsigned char loadText) {
 void ItemInfoPanel::SetPos(float x, float y) {
     this->x = x;
     this->y = y;
-    sprite.get()->SetPos(this->x, this->y);
+    sprite->SetPos(this->x, this->y);
 }
 
 void ItemInfoPanel::SetAlpha(float v) {

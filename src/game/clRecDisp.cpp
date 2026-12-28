@@ -284,10 +284,10 @@ clRecDisp::clRecDisp(int mode_, int layer_)
         variant++;
     }
     totalPanel.reset(new DigitPanel(layer));
-    totalPanel.get()->CopyPosition(g_recDigitPanelPositions[variant].total);
+    totalPanel->CopyPosition(g_recDigitPanelPositions[variant].total);
     totalPanel->variant = 1;
     lapPanels[0].reset(new DigitPanel(layer));
-    lapPanels[0].get()->CopyPosition(g_recDigitPanelPositions[variant].laps[0]);
+    lapPanels[0]->CopyPosition(g_recDigitPanelPositions[variant].laps[0]);
     slide->Set(220.0f, 0.0f, 7);
 }
 
@@ -324,7 +324,7 @@ void clRecDisp::SetLapTime(int lap, float input) {
             if (g_gameMode == GAMEMODE_TA) {
                 variant++;
             }
-            lapPanels[lap].get()->CopyPosition(g_recDigitPanelPositions[variant].laps[lap]);
+            lapPanels[lap]->CopyPosition(g_recDigitPanelPositions[variant].laps[lap]);
         }
     }
 }
@@ -419,11 +419,11 @@ void clRecDisp::Update() {
             state = STATE_SLIDE_OUT;
             slide->Set(0.0f, 220.0f, 7);
             if (totalPanel.get()) {
-                totalPanel.get()->BeginHide();
+                totalPanel->BeginHide();
             }
             for (int i = 0; i < 5; i++) {
                 if (lapPanels[i].get()) {
-                    lapPanels[i].get()->BeginHide();
+                    lapPanels[i]->BeginHide();
                 }
             }
         }

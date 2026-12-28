@@ -190,9 +190,9 @@ extern "C" int MsgPopup_Close(void) {
     if (t) {
         clMnPopup *p = dynamic_cast<clMnPopup *>(t);
         if (p->state < clMnPopup::STATE_CLOSE) {
-            p->scaleX.get()->Set(1.8f, 2.0f, 5);
-            p->scaleY.get()->Set(0.57f, 0.63f, 5);
-            p->scale.get()->Set(1.0f, 1.1f, 5);
+            p->scaleX->Set(1.8f, 2.0f, 5);
+            p->scaleY->Set(0.57f, 0.63f, 5);
+            p->scale->Set(1.0f, 1.1f, 5);
             p->state = clMnPopup::STATE_CLOSE;
         }
         return 1;
@@ -256,9 +256,9 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
       picture(MsgPopup_GetPicture(msg)) {
     int i;
     fade->Set(0, 0x7F, 0xA);
-    scaleX.get()->Set(1.1f, 2.0f, 0xA);
-    scaleY.get()->Set(0.35f, 0.63f, 0xA);
-    scale.get()->Set(0.4f, 1.1f, 0xA);
+    scaleX->Set(1.1f, 2.0f, 0xA);
+    scaleY->Set(0.35f, 0.63f, 0xA);
+    scale->Set(0.4f, 1.1f, 0xA);
     ctrls = new ResCtrl[4];
     ctrls[0].mode = RESCTRL_TEV_COLOR;
     ctrls[0].SetSize(640.0f, 480.0f);
@@ -279,7 +279,7 @@ void clMnPopup::Finish() {
 /* The picture beside the text; while saving it is a 4-frame writing animation. */
 void clMnPopup::UpdatePicture() {
     ResCtrl unused;
-    float s = scale.get()->Value();
+    float s = scale->Value();
     int b = picture;
     if (msgId != POPUP_SAVING) {
         if (b != 0) {
@@ -326,10 +326,10 @@ void clMnPopup::Update() {
         break;
     case STATE_OPEN:
         if (scaleX->Done()) {
-            if (2.0f == scaleX.get()->Value()) {
-                scaleX.get()->Set(2.0f, 1.8f, 5);
-                scaleY.get()->Set(0.63f, 0.57f, 5);
-                scale.get()->Set(1.1f, 1.0f, 5);
+            if (2.0f == scaleX->Value()) {
+                scaleX->Set(2.0f, 1.8f, 5);
+                scaleY->Set(0.63f, 0.57f, 5);
+                scale->Set(1.1f, 1.0f, 5);
             } else {
                 state = STATE_SHOWN;
             }
@@ -339,10 +339,10 @@ void clMnPopup::Update() {
         break;
     case STATE_CLOSE:
         if (scaleX->Done()) {
-            if (2.0f == scaleX.get()->Value()) {
-                scaleX.get()->Set(2.0f, 0.11f, 0xA);
-                scaleY.get()->Set(0.63f, 0.35f, 0xA);
-                scale.get()->Set(1.1f, 0.4f, 0xA);
+            if (2.0f == scaleX->Value()) {
+                scaleX->Set(2.0f, 0.11f, 0xA);
+                scaleY->Set(0.63f, 0.35f, 0xA);
+                scale->Set(1.1f, 0.4f, 0xA);
             } else {
                 fade->Set(0x7F, 0, 0xA);
                 state = STATE_FADE_OUT;
@@ -360,9 +360,9 @@ void clMnPopup::Update() {
         break;
     }
     float s;
-    float sx = scaleX.get()->Value();
-    float sy = scaleY.get()->Value();
-    s = scale.get()->Value();
+    float sx = scaleX->Value();
+    float sy = scaleY->Value();
+    s = scale->Value();
     ResCtrl unused;
     ctrls[0].SetColor(fade->Value());
     float off = 10.0f * s;

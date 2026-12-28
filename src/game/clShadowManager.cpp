@@ -122,7 +122,7 @@ int clShadowManager::BuildFromArchive(const char *archive) {
         return 0;
     }
     std::auto_ptr<clNormal3D> model(new clNormal3D(archive, 0));
-    root = model.get()->GetRootJObj();
+    root = model->GetRootJObj();
     count = 0;
     while (root != 0) {
         node = HSD_JObjGetDObj(root);

@@ -210,7 +210,7 @@ int clFlowTaPlease::Update() {
     this->sprite->Sample((int)(*this->params[3]), &pos);
     this->texts[2]->SetPos(pos.x, pos.y);
     this->sprite->AdvanceAnim(0.0165f);
-    this->prompt.get()->Tick();
+    this->prompt->Tick();
     this->reverseMark->Update();
     if (this->selection != -1) {
         return this->selection;

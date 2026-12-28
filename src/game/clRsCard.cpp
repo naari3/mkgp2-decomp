@@ -114,9 +114,9 @@ inline clRsCardT1::clRsCardT1() :
     message->showBg = 1;
     message->autoClose = 0;
     if (CardSession_IsRwDone() == 1) {
-        message.get()->SetLayout(FLOWMSG_TAKE_CARD);
+        message->SetLayout(FLOWMSG_TAKE_CARD);
     } else {
-        message.get()->SetLayout(FLOWMSG_SAVING);
+        message->SetLayout(FLOWMSG_SAVING);
     }
     CardSession_PrintResults();
     CardSession_Start(1);
@@ -219,14 +219,14 @@ void clRsCardT1::CheckErrors() {
     case CARDCMD_PRINT:
         if (message->layout != FLOWMSG_SAVING) {
             message->Close();
-            message.get()->SetLayout(FLOWMSG_SAVING);
+            message->SetLayout(FLOWMSG_SAVING);
         }
         break;
     case CARDCMD_EJECT_START:
     case CARDCMD_EJECT:
         if (message->layout != FLOWMSG_TAKE_CARD) {
             message->Close();
-            message.get()->SetLayout(FLOWMSG_TAKE_CARD);
+            message->SetLayout(FLOWMSG_TAKE_CARD);
         }
         break;
     }
@@ -302,7 +302,7 @@ void clRsCardT1::Update() {
     case PHASE_CHECK_PLAYS:
         if (this->message->state == 0) {
             if (g_playerData.playsLeft <= 0) {
-                this->message.get()->SetLayout(FLOWMSG_RENEW_DUE);
+                this->message->SetLayout(FLOWMSG_RENEW_DUE);
                 this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
                 this->phase = PHASE_NO_PLAYS;
             } else {
@@ -371,12 +371,12 @@ void clRsCard::Initial() {
             this->state = STATE_NOTICE;
             int duration = g_cardFadeFrames;
             this->fader->Set(0, duration, (short)duration);
-            this->message.get()->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
+            this->message->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
         } else if (Sci2Card_IsDispenserEmpty()) {
             this->state = STATE_NOTICE;
             int duration = g_cardFadeFrames;
             this->fader->Set(0, duration, (short)duration);
-            this->message.get()->SetLayout(FLOWMSG_NO_NEW_CARDS);
+            this->message->SetLayout(FLOWMSG_NO_NEW_CARDS);
         } else {
             g_cardMenuStep = 5;
             clMnTaskManager *list = this->list.get();

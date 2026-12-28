@@ -870,45 +870,45 @@ void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8 */
 
 /* Forwards its own argument to KartMovement::SetRotation (r4 is left alone). */
 void clCarObject::SetRotation(float *m) const { /* 0x8004F68C size:0x24 */
-    movement.get()->SetRotation(m);
+    movement->SetRotation(m);
 }
 
 void clCarObject::SetMatrix(float *mtx) const { /* 0x8004F668 size:0x24 */
-    movement.get()->SetMatrix(mtx);
+    movement->SetMatrix(mtx);
 }
 
 void clCarObject::SetPosition(Vec *pos) { /* 0x8004F640 size:0x28 */
-    movement.get()->SetPosition(pos, 0);
+    movement->SetPosition(pos, 0);
 }
 
 void clCarObject::SetYaw(float v) { /* 0x8004F634 size:0xC */
-    movement.get()->yaw = v;
+    movement->yaw = v;
 }
 
 void clCarObject::SetMaxFallSpeed(float v) { /* 0x8004F628 size:0xC */
-    movement.get()->maxFallSpeed = v;
+    movement->maxFallSpeed = v;
 }
 
 unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 */
     clRankLog *tracker;
-    if (!movement.get()->TryJump(1.0f)) {
+    if (!movement->TryJump(1.0f)) {
         return 0;
     }
     tracker = teSingleton<clRankLog>::GetInstance();
     if (tracker) {
         tracker->IncJumpCount(kartSlot);
     }
-    audio.get()->PlaySE(0x56);
+    audio->PlaySE(0x56);
     if (spin == 1) {
-        driver.get()->SetAnimJump();
-        visual.get()->SuppressTireEffect();
+        driver->SetAnimJump();
+        visual->SuppressTireEffect();
         hopping = 1;
     }
     return 1;
 }
 
 void clCarObject::SetSquashY(float y) { /* 0x8004F560 size:0x24 */
-    visual.get()->SetSquashY(y);
+    visual->SetSquashY(y);
 }
 
 void clCarObject::SetVelocity(Vec *v) { /* 0x8004F540 size:0x20 */
@@ -925,21 +925,21 @@ void clCarObject::GetVelocity(Vec *out) { /* 0x8004F50C size:0x34 */
 }
 
 void clCarObject::SetSpeedScale(float v) { /* 0x8004F500 size:0xC */
-    movement.get()->speedScale = v;
+    movement->speedScale = v;
 }
 
 void clCarObject::SetGripScale(float v) { /* 0x8004F4F4 size:0xC */
-    movement.get()->gripScale = v;
+    movement->gripScale = v;
 }
 
 unsigned char clCarObject::ApplyBoost(int level,
                                       float seconds) { /* 0x8004F450 size:0xA4 */
-    if (this->stateBlock->damage.get()->IsActive() == 1) {
+    if (this->stateBlock->damage->IsActive() == 1) {
         return 0;
     }
-    this->audio.get()->PlayVoice(0x5);
-    this->audio.get()->PlaySE(0x55);
-    this->boost.get()->Apply(level, seconds);
+    this->audio->PlayVoice(0x5);
+    this->audio->PlaySE(0x55);
+    this->boost->Apply(level, seconds);
     this->boosting = 1;
     this->engineVolume = 0.858f;
     return 1;
@@ -990,11 +990,11 @@ void clCarObject::ResetWheel() { /* 0x8004F174 size:0x58 */
 }
 
 unsigned char clCarObject::IsJumping() { /* 0x8004F168 size:0xC */
-    return movement.get()->jumping;
+    return movement->jumping;
 }
 
 unsigned char clCarObject::IsAirborne() { /* 0x8004F15C size:0xC */
-    return movement.get()->airborne;
+    return movement->airborne;
 }
 
 unsigned char CarObject_GetDrift(clCarObject *__restrict self,
@@ -1020,12 +1020,12 @@ KartMovement *clCarObject::GetMovement() { /* 0x8004F12C size:0x8 */
 }
 
 float *clCarObject::GetTransformMatrix() { /* 0x8004F120 size:0xC */
-    return movement.get()->orientation.m[0];
+    return movement->orientation.m[0];
 }
 
 /* The kart's accessors. */
 float clCarObject::GetCurrentSpeed() const { /* 0x8004F0F8 size:0x28 */
-    return movement.get()->CalcSpeedWithCoinBonus(0);
+    return movement->CalcSpeedWithCoinBonus(0);
 }
 
 /* Stays a free function: as a member the loop gets other registers. */
@@ -1050,7 +1050,7 @@ float clCarObject::GetSpeedRatio() { /* 0x8004EFFC size:0x44 */
  * hoists the field load above the LR save, as in the target. 1.3.2 never
  * does, and the rest of this TU compiles identically under both. */
 int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 */
-    return boost.get()->GetLevel();
+    return boost->GetLevel();
 }
 
 void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x8004EDD4 size:0x204 */
@@ -1062,8 +1062,8 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
     float sel;
     unsigned char b;
 
-    if (this->stateBlock->damage.get()->IsActive() == 1) {
-        this->camera.get()->StepSimple(lineCam, worldObj);
+    if (this->stateBlock->damage->IsActive() == 1) {
+        this->camera->StepSimple(lineCam, worldObj);
     } else {
         mv = this->movement.get();
         keySpeed = mv->CalcKeySpeedFromTable();
@@ -1080,7 +1080,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
         }
         bb = this->camera.get();
         bb->SetTargetSaturation(Saturate<float>(sel + (float)this->coinCount / 15.0f, 0.0f, ratio + sel));
-        this->camera.get()->Tick(lineCam, worldObj);
+        this->camera->Tick(lineCam, worldObj);
         g_raceCamera->SetViewport(this->movement->orientation.m[3][0], this->movement->orientation.m[3][1],
                                   this->movement->orientation.m[3][2], this->movement->orientation.m[2][0],
                                   this->movement->orientation.m[2][1], this->movement->orientation.m[2][2]);
@@ -1198,14 +1198,14 @@ void clCarObject::ApplyInput(
         }
         if (this->raceStarted == 0 && active == 1) {
             if (this->rocketStart == 1) {
-                this->movement.get()->SetTravelProgress(10000.0f);
-                this->boost.get()->Apply(4, 1.0f);
-                this->audio.get()->PlayVoice(6);
-                this->audio.get()->PlaySE(0x54);
+                this->movement->SetTravelProgress(10000.0f);
+                this->boost->Apply(4, 1.0f);
+                this->audio->PlayVoice(6);
+                this->audio->PlaySE(0x54);
             } else {
-                this->movement.get()->SetTravelProgress(0.0f);
+                this->movement->SetTravelProgress(0.0f);
             }
-            this->visual.get()->ResetTireStrength(0.0f, 0.0f);
+            this->visual->ResetTireStrength(0.0f, 0.0f);
         }
         this->raceStarted = active;
     }
@@ -1346,40 +1346,40 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
     int zone;
     int dash;
 
-    if (this->autoRun.get()->CheckEntry(mv->orientation.m[3][0], mv->orientation.m[3][1],
+    if (this->autoRun->CheckEntry(mv->orientation.m[3][0], mv->orientation.m[3][1],
                                         mv->orientation.m[3][2]) == 1) {
-        this->autoRun.get()->OnEnter(mv->orientation.m[3][0], mv->orientation.m[3][1],
+        this->autoRun->OnEnter(mv->orientation.m[3][0], mv->orientation.m[3][1],
                                      mv->orientation.m[3][2], this->movement->yaw, this->movement->velocity.x,
                                      this->movement->velocity.y, this->movement->velocity.z);
         if (this->isPlayer == 1) {
             teSingleton<clScreenEffect>::GetInstance()->Start(1.2f, SCREENFX_ROULETTE);
         }
         if (this->inWarpZone == 0 && this->isPlayer == 1) {
-            this->audio.get()->PlayVoice(0x12);
-            this->audio.get()->PlaySE(0x55);
-            this->audio.get()->PlaySE(0x30);
+            this->audio->PlayVoice(0x12);
+            this->audio->PlaySE(0x55);
+            this->audio->PlaySE(0x30);
         }
-        this->audio.get()->SetEngineVolume(1.0f);
+        this->audio->SetEngineVolume(1.0f);
         this->inWarpZone = 1;
     } else {
         this->inWarpZone = 0;
     }
-    dash = this->autoRun.get()->ProcessAutoRun(mv->orientation.m[3][0], mv->orientation.m[3][1],
+    dash = this->autoRun->ProcessAutoRun(mv->orientation.m[3][0], mv->orientation.m[3][1],
                                                mv->orientation.m[3][2], this->movement->yaw);
     if (dash == WARPRUN_DRIVING) {
         float vx, vy, vz, yaw;
         KartMovement *m = this->movement.get();
         m->ClearVelocity();
-        this->autoRun.get()->getParam(&vx, &vy, &vz, &yaw);
+        this->autoRun->getParam(&vx, &vy, &vz, &yaw);
         Vec3c vel(vx, vy, vz);
-        this->movement.get()->SetWarpVelocity(vel);
+        this->movement->SetWarpVelocity(vel);
         this->movement->yaw = yaw;
         this->steerInput = 0.0f;
         this->accelInput = 1.0f;
         this->brakeInput = 0.0f;
-        this->visual.get()->SetDashFx(1);
+        this->visual->SetDashFx(1);
     } else if (dash == WARPRUN_ENDED) {
-        this->visual.get()->SetDashFx(0);
+        this->visual->SetDashFx(0);
     }
     mgr = WarpDashMgr_GetInstance(this->autoDrive);
     zone = mgr->FindWarpZone(mv->orientation.m[3][0], mv->orientation.m[3][1],
@@ -1389,10 +1389,10 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
         float yaw;
         mgr->CalcExitPosition(zone, &pos.x, &pos.y, &pos.z, &yaw, mv->orientation.m[3][0],
                                   mv->orientation.m[3][1], mv->orientation.m[3][2]);
-        this->movement.get()->SetPosition(&pos, 1);
+        this->movement->SetPosition(&pos, 1);
         this->movement->RotateByYaw(yaw);
         this->camera->RotateByYaw(yaw);
-        this->driver.get()->ToggleLapSegment(-1);
+        this->driver->ToggleLapSegment(-1);
     }
 }
 
@@ -1446,9 +1446,9 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
         b = 1;
     }
     if (b == 1) {
-        this->input.get()->SetCooldown(2);
+        this->input->SetCooldown(2);
     }
-    if (this->boost.get()->IsActive() == 0) {
+    if (this->boost->IsActive() == 0) {
         if (this->boosting == 1) {
             bus->ClearByTable8(0x40);
             this->boosting = 0;
@@ -1751,25 +1751,25 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
 }
 
 void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0 */
-    if (this->firstPersonView == 0 || this->isPlayer == 0 || this->camera.get()->IsRenderReady() == 1) {
+    if (this->firstPersonView == 0 || this->isPlayer == 0 || this->camera->IsRenderReady() == 1) {
         if (this->kartSlot == RACESLOT_TA_GHOST) {
-            this->visual.get()->SetSecondaryVisualState(KARTVIS_INVISIBLE, 0);
+            this->visual->SetSecondaryVisualState(KARTVIS_INVISIBLE, 0);
         }
-        this->visual.get()->DispatchEffectRenderByState();
-        this->driver.get()->RenderTimed(KART_RENDER_DRIVER, 1);
+        this->visual->DispatchEffectRenderByState();
+        this->driver->RenderTimed(KART_RENDER_DRIVER, 1);
         if (this->kartType > 1) {
             HSD_TObjSetReflectionOffset(this->postFxU, this->postFxV);
         }
-        this->driver.get()->RenderTimed(KART_RENDER_KART, 1);
-        this->visual.get()->EndRenderOverride();
+        this->driver->RenderTimed(KART_RENDER_KART, 1);
+        this->visual->EndRenderOverride();
         if (this->kartType > 1) {
             HSD_TObjClearReflectionOffset();
         }
-        this->visual.get()->FlushRenderIfReady();
-        this->driver.get()->RenderTimed(KART_RENDER_TIRES, 1);
-        this->visual.get()->FlushPendingRender();
+        this->visual->FlushRenderIfReady();
+        this->driver->RenderTimed(KART_RENDER_TIRES, 1);
+        this->visual->FlushPendingRender();
     }
-    this->visual.get()->SubmitRender();
+    this->visual->SubmitRender();
 }
 
 /* A drift ends: the title statistics count it, then the tires, the engine sound
@@ -1897,7 +1897,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
 }
 
 int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
-    int ret = driver.get()->CancelHeldItem();
+    int ret = driver->CancelHeldItem();
     if (ret != -1 && itemSelect) {
         if (!itemSelect->CancelItem(driver.get())) {
             return -1;
@@ -1924,7 +1924,7 @@ unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004
         return 0;
     }
     if (!force) {
-        if (driver.get()->GetCurrentItemId() >= 0) {
+        if (driver->GetCurrentItemId() >= 0) {
             return 0;
         }
     }
@@ -1933,7 +1933,7 @@ unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004
             return 0;
         }
     }
-    audio.get()->PlayVoice(0x9);
+    audio->PlayVoice(0x9);
     return 1;
 }
 
@@ -1941,14 +1941,14 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     KartMovement *mv;
     clRankLog *stats;
     float sq;
-    if (driver.get()->goalReached == 1) {
+    if (driver->goalReached == 1) {
         return 0;
     }
-    if ((unsigned char)secondary.get()->IsReflectLane() == 0) {
+    if ((unsigned char)secondary->IsReflectLane() == 0) {
         return 0;
     }
     if (isPlayer != 0) {
-        audio.get()->PlaySE(0x4c);
+        audio->PlaySE(0x4c);
     }
     mv = movement.get();
     sq = mv->velocity.Length();
@@ -1966,7 +1966,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     if (stats != 0) {
         stats->OnItemBoxHit(kartSlot);
     }
-    if (driver.get()->GetCurrentItemId() >= 0) {
+    if (driver->GetCurrentItemId() >= 0) {
         return 1;
     }
     if (itemSelect != 0 && itemSelect->StartRouletteSpin(driver.get(), 1, 0) >= 0) {
@@ -1981,7 +1981,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
 
 /* The character's voice line 9, when the roulette decides its item (ItemSelect). */
 void clCarObject::PlayItemDecidedVoice() { /* 0x8004B118 size:0x28 */
-    this->audio.get()->PlayVoice(0x9);
+    this->audio->PlayVoice(0x9);
 }
 
 int clCarObject::HandleObstacleHit(
@@ -2019,8 +2019,8 @@ int clCarObject::HandleObstacleHit(
         this->hopping = 0;
         eventMode = this->effectTable->GetEventMode();
         bus->ApplyItemEventSet(id, eventMode);
-        this->visual.get()->SetSecondaryItemVisual(id, 1);
-        this->audio.get()->PlayHitConfirmSE(id);
+        this->visual->SetSecondaryItemVisual(id, 1);
+        this->audio->PlayHitConfirmSE(id);
         this->secondary->Clear();
         LoseHitCoin();
         return 1;
@@ -2081,8 +2081,8 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         this->hopping = 0;
         this->secondary->Clear();
         bus->ApplyItemEventSet(id, 0);
-        this->visual.get()->SetSecondaryItemVisual(id, 1);
-        this->audio.get()->PlayHitConfirmSE(id);
+        this->visual->SetSecondaryItemVisual(id, 1);
+        this->audio->PlayHitConfirmSE(id);
         LoseHitCoin();
         this->itemHitCooldown = 0x2d;
         mv = this->movement.get();
@@ -2100,8 +2100,8 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         this->secondary->Clear();
         eventMode = this->effectTable->GetEventMode();
         bus->ApplyItemEventSet(id2, eventMode);
-        this->visual.get()->SetSecondaryItemVisual(id2, 1);
-        this->audio.get()->PlayHitConfirmSE(id2);
+        this->visual->SetSecondaryItemVisual(id2, 1);
+        this->audio->PlayHitConfirmSE(id2);
         LoseHitCoin();
         return 1;
     default:
@@ -2110,8 +2110,8 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
 }
 
 void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 */
-    if (this->audio.get()->IsVoicedItem(channel) && victim != this->driver.get()) {
-        this->audio.get()->PlayVoice(0xb);
+    if (this->audio->IsVoicedItem(channel) && victim != this->driver.get()) {
+        this->audio->PlayVoice(0xb);
     }
 }
 
@@ -2220,19 +2220,19 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     unsigned char close;
     clRankLog *log;
 
-    if (this->autoRun.get()->HasZone() == 1) {
+    if (this->autoRun->HasZone() == 1) {
         return 0;
     }
     if (this->driver->itemBus->HasFlag(ITEMFX_ITEM_FUUIN) == 1) {
         return 0;
     }
-    if (this->stateBlock->damage.get()->IsActive() == 1) {
+    if (this->stateBlock->damage->IsActive() == 1) {
         return 0;
     }
     if (item == ITEM_TRIPLE_KINOKO) {
         item = ITEM_DASH_KINOKO;
     }
-    if (!this->driver.get()->CanReceiveItem(1)) {
+    if (!this->driver->CanReceiveItem(1)) {
         return 0;
     }
     effect = (this->secondary.get())->Handle(item);
@@ -2247,7 +2247,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (distance < 0.1f) {
         close = 1;
     }
-    if (!this->driver.get()->UseItem(strong, close)) {
+    if (!this->driver->UseItem(strong, close)) {
         return 0;
     }
     log = teSingleton<clRankLog>::GetInstance();
@@ -2264,7 +2264,7 @@ extern "C" void DebugOverlay_KartPhysicsForLocalPlayer() {
 }
 
 void clCarObject::PlayCoinMissSE() { /* PlayCoinMissSE__11clCarObjectFv */
-    this->audio.get()->PlayVoice(0x13);
+    this->audio->PlayVoice(0x13);
 }
 
 void clCarObject::PlayCoinSE() { /* PlayCoinSE__11clCarObjectFv */
@@ -2273,7 +2273,7 @@ void clCarObject::PlayCoinSE() { /* PlayCoinSE__11clCarObjectFv */
         g_coinVoiceAlternateInit = 1;
     }
     g_coinVoiceAlternate = WrapInRange(g_coinVoiceAlternate + 1, 0, 1);
-    this->audio.get()->PlayVoice(g_coinVoiceOffsets[g_coinVoiceAlternate]);
+    this->audio->PlayVoice(g_coinVoiceOffsets[g_coinVoiceAlternate]);
 }
 
 void clCarObject::PlayCoinResultSE(int result) { /* PlayCoinResultSE__11clCarObjectFi */
@@ -2291,7 +2291,7 @@ void clCarObject::PlayCoinResultSE(int result) { /* PlayCoinResultSE__11clCarObj
             se = 0xf;
         }
     }
-    this->audio.get()->PlayVoice(se);
+    this->audio->PlayVoice(se);
     this->resultSePlayed = 1;
     this->losesCoins = 0;
 }

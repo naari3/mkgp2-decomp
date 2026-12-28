@@ -315,7 +315,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
     fade->Set(0xFF, 0, 0xF);
     ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
     clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
-    list.get()->AddInitialTask();
+    list->AddInitialTask();
     int id = state;
     int mode;
     int chara;
