@@ -202,7 +202,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            o = ItemObject_SpawnWithAlias(0x64, 0xFF);
+            o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
             if (o) {
                 Vec3_Copy(&o->position, &self->position);
                 o->common.owner = sub->owner;
@@ -211,7 +211,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
             Item_Finish(self);
             break;
         case ITEM_REACT_ITEM_HIT:
-            o = ItemObject_SpawnWithAlias(0x64, 0xFF);
+            o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
             if (o) {
                 Vec3_Copy(&o->position, &self->position);
                 o->common.owner = sub->owner;
@@ -223,7 +223,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
             Item_NezumiBakudan_OrbitBack(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            o = ItemObject_SpawnWithAlias(0x64, 0xFF);
+            o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
             if (o) {
                 Vec3_Copy(&o->position, &self->position);
                 o->common.owner = sub->owner;

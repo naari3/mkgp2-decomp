@@ -53,7 +53,7 @@ void OnaraItem_Tick(ItemObject *self) {
         break;
     case ITEM_STATE_ACTIVE:
         if (self->common.timers[0] == 0) {
-            cloud = ItemObject_SpawnWithAlias(0x67, 0xFF);
+            cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT, 0xFF);
             if (cloud != 0) {
                 cloud->common.aliased = self->common.aliased;
                 cloud->common.aliasKind = self->common.aliasKind;

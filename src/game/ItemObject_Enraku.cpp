@@ -76,7 +76,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        o = ItemObject_SpawnWithAlias(0x65, 0xFF);
+        o = ItemObject_SpawnWithAlias(ITEM_ENRAKU_HIT, 0xFF);
         if (o != 0) {
             o->common.aliased = w->aliased;
             o->common.aliasKind = w->aliasKind;

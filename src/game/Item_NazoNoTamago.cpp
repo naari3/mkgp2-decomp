@@ -236,7 +236,7 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
             }
             break;
         case 2:
-            e = ItemObject_SpawnWithAlias(0x63, 0xFF);
+            e = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
             if (e != 0) {
                 *(unsigned char *)&e->common.aliased =
                     sub->aliased; /* stored as a plain byte: the target reloads after it */

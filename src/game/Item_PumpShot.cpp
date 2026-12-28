@@ -431,7 +431,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     }
 
     if (sub->fire) {
-        it = ItemObject_SpawnWithAlias(0x9E, 0xFF);
+        it = ItemObject_SpawnWithAlias(ITEM_PUMP_HIT, 0xFF);
         if (it != 0) {
             JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
             it->rotation.y = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());

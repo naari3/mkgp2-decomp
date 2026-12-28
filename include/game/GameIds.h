@@ -560,6 +560,7 @@ enum ItemId {
     ITEM_RARRY_X = 0x61,
     ITEM_RARRY_X_HIT = 0x62, /* ITEM_RARRY_X's hit form (g_itemAliasTable) */
     ITEM_BOMB_EXPLOSION = 0x63, /* the bomb's explosion: BombItem_Active spawns it, Item_Tick_Explosion runs it; g_itemAliasTable lists it as ITEM_TEST's hit form */
+    ITEM_SMALL_EXPLOSION = 0x64, /* Item_Tick_Explosion at a third of the size, hits nothing: the mouse bomb, Jigen bomb and Killer shot spawn it */
     ITEM_ENRAKU_HIT = 0x65, /* ITEM_ENRAKU's hit form (g_itemAliasTable), a swarm cloud */
     ITEM_KINOKO_NO_KONA_HIT = 0x66, /* ITEM_KINOKO_NO_KONA's hit form (g_itemAliasTable), a swarm cloud */
     ITEM_ONARA_HIT = 0x67, /* ITEM_ONARA's hit form (g_itemAliasTable), a swarm cloud */
@@ -615,6 +616,7 @@ enum ItemId {
     ITEM_SUPER_STAR = 0x99,
     ITEM_MAGNET = 0x9A,
     ITEM_BANANA_TRAIN = 0x9B,
+    ITEM_BANANA_TRAIN_CAR = 0x9C, /* the three bananas ITEM_BANANA_TRAIN spawns and pulls (ItemObject_NullTick) */
     ITEM_PUMP = 0x9D,
     ITEM_PUMP_HIT = 0x9E, /* ITEM_PUMP's hit form (g_itemAliasTable) */
     ITEM_NO_EQUIP = 0x9F

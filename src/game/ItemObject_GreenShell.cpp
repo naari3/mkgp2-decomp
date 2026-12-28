@@ -84,7 +84,7 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
         }
         break;
     case ITEM_BLACK_KOURA:
-        o = ItemObject_SpawnWithAlias(0x63, 0xFF);
+        o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
         if (o != 0) {
             o->common.aliased = w->aliased;
             if (copyTimer) {

@@ -236,7 +236,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            o = ItemObject_SpawnWithAlias(0x63, 0xFF);
+            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
             if (o) {
                 Vec3_Copy(&o->position, &self->position);
                 o->common.owner = sub->owner;
@@ -245,7 +245,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
             Item_Finish(self);
             break;
         case ITEM_REACT_ITEM_HIT:
-            o = ItemObject_SpawnWithAlias(0x63, 0xFF);
+            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
             if (o) {
                 Vec3_Copy(&o->position, &self->position);
                 o->common.owner = sub->owner;

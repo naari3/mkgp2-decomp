@@ -54,7 +54,7 @@ static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w) 
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        p = ItemObject_SpawnWithAlias(0x66, 0xFF);
+        p = ItemObject_SpawnWithAlias(ITEM_KINOKO_NO_KONA_HIT, 0xFF);
         if (p != 0) {
             *(unsigned char *)&p->common.aliased =
                 w->aliased; /* stored as a plain byte: the target reloads after it */

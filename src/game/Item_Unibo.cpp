@@ -109,7 +109,7 @@ void Item_Tick_Unibo(ItemObject *self) {
     if (w->launch) {
         if (w->launch == 1) {
             for (i = 0; i < 3; i++) {
-                o = ItemObject_SpawnWithAlias(0x8D, 0xFF);
+                o = ItemObject_SpawnWithAlias(ITEM_UNIBO_HIT, 0xFF);
                 if (o) {
                     o->variant = i;
                     o->common.owner = w->owner;
