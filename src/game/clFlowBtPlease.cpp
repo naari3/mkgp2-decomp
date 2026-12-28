@@ -142,9 +142,6 @@ static inline int RankingNameOffset(void) {
 
 
 inline void FadeTrack::SetTrack(float from, float to, float speed) { SetAll(from, to, speed, 0.0f, from); }
-static inline void RankingStartFade(nsMenuUtil::clMenuNode *p) {
-    p->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
-}
 inline float RankingPlacement::RankingPlacementY() const { return y; }
 inline float RankingPlacement::RankingPlacementZ() const { return z; }
 
@@ -465,7 +462,7 @@ int clFlowBtPlease::WaitSync() {
         phase = clFlowBtPlease::PHASE_FADE_OUT;
         timer = 0;
         nsMenuUtil::clMenuNode *fade = new nsMenuUtil::clFilterNode;
-        RankingStartFade(fade);
+        fade->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
         list.push_back(fade);
     }
     if (phase == clFlowBtPlease::PHASE_FADE_OUT) {
