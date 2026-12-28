@@ -383,7 +383,6 @@ extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
 }
 extern "C"{
 /* types/CoinInput.h defines it inline; the flow calls it out of line */
-void CGameCoin_ProcessInput(clMenuInput *s);
 #include "game/CardSession.h"
 #include <dolphin/gx/GXManage.h>
 
@@ -403,7 +402,7 @@ extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, 
  * Returns 4 once finished, else -2. */
 int clFlow::Update() {
     if (finished) return 4;
-    if (teSingleton<clMenuInput>::GetInstance()) CGameCoin_ProcessInput(teSingleton<clMenuInput>::GetInstance());
+    if (teSingleton<clMenuInput>::GetInstance()) teSingleton<clMenuInput>::GetInstance()->ProcessInput();
     SprSlot_ClearAll();
     CardSession_Step();
     clButtonLamp::GetInstance()->Update();

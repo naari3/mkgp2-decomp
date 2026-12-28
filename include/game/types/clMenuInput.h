@@ -20,7 +20,7 @@ public:
         for (int i = 0; i < 8; i++) w[i] = 0;
     }
     virtual ~clMenuInput() {}
-    unsigned char enabled; /* 0x04: the per-frame update (CGameCoin_ProcessInput) runs only while set */
+    unsigned char enabled; /* 0x04: the per-frame update (clMenuInput::ProcessInput) runs only while set */
     unsigned char flag5;   /* 0x05: 1 after construction */
     unsigned char armed;   /* 0x06: the wheel went back towards the centre since the last step */
     int notch;             /* 0x08: wheel position in steps, -3..3 */
@@ -41,6 +41,8 @@ public:
         held = 0;
         edge = 0;
     }
+
+    void ProcessInput();
 };
 
 #endif /* GAME_TYPES_CLMENUINPUT_H */

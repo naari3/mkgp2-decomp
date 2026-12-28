@@ -101,7 +101,6 @@ struct BossKoopa;
 struct KoopaFireball;
 struct BlackShell;
 class clMenuInput;
-void CGameCoin_ProcessInput(clMenuInput *s); /* types/CoinInput.h defines it inline; this unit calls it out of line */
 
 }
 
@@ -722,7 +721,7 @@ inline BlackShell::~BlackShell() {
  * original, probably). An inline function is generated right behind the
  * function that first names it, last named first: Update is followed by
  * DefeatDemo::Update, the coins' Update, BossKoopa::UpdateAnim (which brings
- * KoopaFireball::Update), BlackShell::Update and CGameCoin_ProcessInput, the
+ * KoopaFireball::Update), BlackShell::Update and clMenuInput::ProcessInput, the
  * reverse of the order Update calls them in; the constructor is followed by
  * the two helper constructors the same way. The coin class (CGameCoin.hpp)
  * and the input step (types/CoinInput.h) are inline functions of their
@@ -1271,7 +1270,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         ClSound_FadeOut(0x33, 1);
         startSePlaying = 0;
     }
-    CGameCoin_ProcessInput(teSingleton<clMenuInput>::GetInstance());
+    teSingleton<clMenuInput>::GetInstance()->ProcessInput();
     GetRaceContextPtr()->PerFrameUpdate();
     pad = GetInputManager()->GetPlayer(0);
     pos.x = 0.0f;

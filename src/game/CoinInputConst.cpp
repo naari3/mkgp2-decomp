@@ -1,5 +1,5 @@
 /* The coin challenge's input settings: the button bits and the pedal travel
- * that counts as a press. CGameCoin_ProcessInput (types/CoinInput.h,
+ * that counts as a press. clMenuInput::ProcessInput (types/CoinInput.h,
  * compiled in clCGameKP.cpp) reads all three from memory, the two integers
  * included, so it saw only their declarations; a constant the reading file
  * defines is folded into the instruction. The twelve bytes sit behind
