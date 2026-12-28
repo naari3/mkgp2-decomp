@@ -666,6 +666,16 @@ void PlayerData::RefreshAllCupsComplete() {
     }
 }
 
+/* Records a clear of round (0-7, 4-7 the ura rounds) of cup (0-based) in
+ * the current class: cupRank rises to round + 1, or round + 2 for an ura
+ * round. When it rose, rankImproved is set and an ending may be chosen,
+ * 0, 2 or 4 for 50, 100 or 150cc and one more after round 7: for round 3
+ * or 7 of any cup in region 2 (or region 1 without the card reader, where
+ * the all-cups milestones count only at their completion stage), and
+ * elsewhere only for cup 5 (Rainbow). The ending goes to g_pendingEnding
+ * and the round result. Also refreshes g_allCupsComplete and the last
+ * cleared class and ura flag. Without update it only clears
+ * g_pendingEnding. */
 void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
     g_pendingEnding = -1;
     if (update) {
@@ -765,6 +775,10 @@ void PlayerData::MarkCourseVisited() {
     }
 }
 
+/* Hands g_pendingEnding to the round result and clears it. With update,
+ * raises cup's rank (a CupId; challenge ids count as their stage) in the
+ * current class to CUPRANK_CLEARED, or CUPRANK_URA_CLEARED for mode 1, and
+ * sets rankImproved when the rank was lower. */
 void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update) {
     int pending = g_pendingEnding;
     RoundResult *result = RoundResult_GetInstance();
