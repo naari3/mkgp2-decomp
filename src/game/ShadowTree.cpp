@@ -194,6 +194,9 @@ Caster::~Caster() {
     this->Clear();
 }
 
+/* Rebuilds the caster for root: with proxy, collects the instance joints;
+ * then sizes the tree from the joints' bounds and inserts every visible
+ * display object. 0 without a root. */
 int Caster::Setup(HSD_JObj *root, unsigned char proxy) {
     this->Clear();
     if (!root) {
@@ -221,6 +224,8 @@ void Caster::Clear() {
     this->root = 0;
 }
 
+/* Appends a Proxy for each visible instance joint, in walk order; the walk
+ * does not enter instances or hidden joints. */
 void Caster::CollectProxies() {
     if (this->root) {
         HSD_JObj *jobj;
@@ -264,6 +269,7 @@ void Caster::CollectProxies() {
     }
 }
 
+/* Deletes the proxy list from its tail, walking it again for each one. */
 void Caster::FreeProxies() {
     Proxy *prev = 0;
     Proxy *p = this->proxies;
@@ -284,6 +290,9 @@ void Caster::FreeProxies() {
     this->proxies = 0;
 }
 
+/* Inserts each display object of the visible joints by its world bounding
+ * sphere. The walk skips instances' children and stops when it climbs back
+ * to the root, so the root's siblings are left out. */
 void Caster::InsertDObjs() {
     if (this->root) {
         HSD_DObj *dobj;
