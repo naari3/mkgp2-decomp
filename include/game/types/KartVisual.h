@@ -70,14 +70,14 @@ struct KartVisual {
     int rightTerrainType;
     unsigned char flagD0, flagD1;  /* cleared at init, never read */
     unsigned char dashFx;  /* dash effects on (boost, warp run; PulseDashFx: 15 frames after a coin) */
-    int scaleMode;
+    int scaleMode;        /* KartScaleMode */
     char padD8[8];
     Vec3c targetScale;
     Vec3c scale;
     unsigned char flagF8;  /* flagF8, valueFC: cleared at init, never read */
     float valueFC;
     int renderFrames;
-    int wheelScaleMode;
+    int wheelScaleMode;   /* KartWheelScaleMode */
     float targetWheelScale;
     float wheelScale;
     float wheelScaleStep;
@@ -85,8 +85,8 @@ struct KartVisual {
     float previousSpinAngle;
     float targetLean;
     float lean;
-    int visualState;
-    int secondaryVisualState;
+    int visualState;      /* KartVisualState: the tint */
+    int secondaryVisualState; /* 0, KARTVIS_HEAVY or KARTVIS_INVISIBLE */
     unsigned char drawSpecialEffect;
     int visualStateFrames;
     int secondaryVisualStateFrames;
@@ -95,8 +95,8 @@ struct KartVisual {
     int shadowAreaFrames;
     int scaleChange;
     int wheelScaleChange;
-    int primaryItem;
-    int secondaryItem;
+    int primaryItem;      /* the kart's own item effect (SetPrimaryItemVisual), -1 for none */
+    int secondaryItem;    /* the item that hit it (SetSecondaryItemVisual), -1 for none */
     KartVisual(unsigned char raceKart, KartDriver *driver, float x, float y, int chara,
                   unsigned char tires, float z);
     ~KartVisual();
