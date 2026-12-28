@@ -15,4 +15,11 @@ extern RowAnimation g_courseRowAnims[];
 inline void SetRowScale(Sprite *p, float scale) {
     p->scaleX = scale; p->scaleY = scale;
 }
+/* Puts the course's picture, map and name into the row sprite. */
+inline void SetRowPictures(Sprite *const &sprite, RowLayout *layout) {
+    sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
+    sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
+    sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
+    sprite->Preload();
+}
 #endif
