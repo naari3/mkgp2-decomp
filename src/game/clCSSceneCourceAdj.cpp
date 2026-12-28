@@ -169,8 +169,7 @@ void clCSSceneCourceAdj::Update() {
     }
     if (g_adjCourse != selected) {
         g_adjCourse = selected;
-        const CourseAdjModelEntry *models = g_adjCourseModels;
-        clCSSceneCourceAdj_LoadViewer(models[selected].res, models[selected].scale);
+        clCSSceneCourceAdj_LoadViewer(g_adjCourseModels[selected].res, g_adjCourseModels[selected].scale);
         g_adjModelX = 0.0f;
         g_adjModelZ = 0.0f;
         return;
@@ -199,12 +198,10 @@ void clCSSceneCourceAdj::Update() {
     }
     float step = 0.0f;
     if (g_adjValueRepeat == 1 || g_adjValueRepeat == 20) {
-        const float *steps = viewerSteps;
-        step = steps[g_adjAxis];
+        step = viewerSteps[g_adjAxis];
     }
     if (g_adjValueRepeat == -1 || g_adjValueRepeat == -20) {
-        const float *steps = viewerSteps;
-        step = -steps[g_adjAxis];
+        step = -viewerSteps[g_adjAxis];
     }
     if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) {
         step *= 10.0f;

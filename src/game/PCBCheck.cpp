@@ -1185,11 +1185,10 @@ int PCBComm_ComputeSyncState(void)
     if ((int)out->scene == FLOW_COURSE_BT + 1 && out->commonItem == -1) {
         CardPointers cards = { 0, 0, 0, 0 };
         unsigned char usedCharacters[CHARA_COUNT];
-        CardRow *card = g_pcbCardSnapshots;
         firstPeer = g_pcbLinkSlots;
         peer = firstPeer;
         role = g_localPcbRole;
-        SelectRoleCards(peer, card, &cards, role);
+        SelectRoleCards(peer, g_pcbCardSnapshots, &cards, role);
         out->commonItem = CardSnapshot_ResolveCommonItems(cards.row);
         positionCount = 0;
         for (i = 0; i < LINK_PCBS; ++i) usedPositions[i] = 0;

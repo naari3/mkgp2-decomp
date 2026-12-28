@@ -30,21 +30,20 @@ unsigned char VsBonus_IsEnabled(void) {
  * present) and, when linked, from the first cabinet's reader. No card is
  * looked at. */
 unsigned char IsCardPlayAvailable(void) {
-    BackupData *p = &g_backupData;
-    int state = p->options.region;
+    int state = g_backupData.options.region;
 
     if (state == 2) {
         return 0;
     }
     if (state == 1) {
-        if (p->options.cardRw == 0) {
+        if (g_backupData.options.cardRw == 0) {
             return 0;
         }
-        if (p->options.cardRwAvailable == 0) {
+        if (g_backupData.options.cardRwAvailable == 0) {
             return 0;
         }
-        if (p->options.cabinet != 1 && (int)PcbSlot_GetSceneByIndex(0) > 0 && (int)PcbSlot_GetSceneByIndex(0) < 0x35 &&
-            PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw == 0) {
+        if (g_backupData.options.cabinet != 1 && (int)PcbSlot_GetSceneByIndex(0) > 0 &&
+            (int)PcbSlot_GetSceneByIndex(0) < 0x35 && PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw == 0) {
             return 0;
         }
     }

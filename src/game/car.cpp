@@ -625,10 +625,9 @@ static void Car_ScaleSpeed(KartMovement *mv, float s) {
 #include "src/game/car_WallPoint.inc"
 /* Respond (the item box hit) reflects unless the lane runs one of four items. */
 inline unsigned char ItemSecondaryLane::IsReflectLane() const {
-    const unsigned int *t = sNoReflectItems;
     int i;
     for (i = 0; i < 4; i++) {
-        if (itemId == (int)t[i]) {
+        if (itemId == (int)sNoReflectItems[i]) {
             return 0;
         }
     }

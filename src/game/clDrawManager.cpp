@@ -17,8 +17,7 @@ inline void DrawBucket::Dispatch() {
     ScopedTimer total(METRIC_DRAWMAN);
     ScopedTimer draw(METRIC_DRAWMAN_DRAW);
     DrawNode *node = head.next;
-    DrawNode *end = &tail;
-    while (node != end) {
+    while (node != &tail) {
         if (node->callback) {
             node->callback(node->object);
         }

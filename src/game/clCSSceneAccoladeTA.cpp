@@ -651,8 +651,7 @@ clCSSceneAccoladeTA::~clCSSceneAccoladeTA() {
         banner = 0;
     }
     if (entry) {
-        NameEntry *e = entry;
-        delete e;
+        delete entry;
     }
     if (title != 0) {
         title->Destroy();

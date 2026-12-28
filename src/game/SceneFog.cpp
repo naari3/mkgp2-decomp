@@ -97,13 +97,12 @@ static void Holder_SetColor(HSD_Fog *o, RGBA8 c) {
 /* The fog's colour (alpha 0). The SceneFog_Set* calls do nothing before
  * SceneFog_Create. */
 void SceneFog_SetColor(unsigned char r, unsigned char g, unsigned char b) {
-    HSD_Fog *o = g_sceneFog;
-    if (o) {
+    if (g_sceneFog) {
         RGBA8 c = { 0 };
         c.r = r;
         c.g = g;
         c.b = b;
-        Holder_SetColor(o, c);
+        Holder_SetColor(g_sceneFog, c);
     }
 }
 

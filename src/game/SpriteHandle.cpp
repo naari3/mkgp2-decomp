@@ -491,8 +491,7 @@ extern "C" void SpriteHandlePool_GC(void) {
         SpriteHandle *h = &g_SpriteHandlePool[n->index];
         if (!h->keep) {
             h->active = 0;
-            SpriteList *l = g_spriteList;
-            l->Release(n);
+            g_spriteList->Release(n);
         }
         n = next;
     }

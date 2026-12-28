@@ -940,11 +940,10 @@ void KartMovement::SetTravelProgress(float p) {
 /* ---- KartMovement::GetWheelDrop ---- */
 
 float KartMovement::GetWheelDrop(int i) {
-    const KartParamSet *r = config;
     float v = wheelCompression[i];
-    float d = v - r->driveWheelRadius;
+    float d = v - config->driveWheelRadius;
     if (i < 2) {
-        d = v - r->wheelRadius;
+        d = v - config->wheelRadius;
     }
     return d;
 }

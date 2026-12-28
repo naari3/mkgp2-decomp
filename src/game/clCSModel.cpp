@@ -87,9 +87,8 @@ extern "C" void PreviewModel_FreeLists() {
 }
 
 extern "C" void PreviewModel_ClearLists() {
-    PreviewLists *p = g_previewLists;
-    if (p) {
-        p->clearAll();
+    if (g_previewLists) {
+        g_previewLists->clearAll();
     }
 }
 
