@@ -157,10 +157,10 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
             context->timers[1] = 0;
             ++item->subStep;
             ItemHitRegistry_AddEntry(item);
-        case ITEM_STEP_RUN:
+        case ITEM_TOSS_FLY:
             Item_HomingScanAndSteer(item, &item->rotation.y, 1);
             break;
-        case 2:
+        case ITEM_TOSS_LANDED:
             break;
         default:
             break;
@@ -186,7 +186,7 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
             if (collision == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemDeflected(context->driver, ItemTracker_GetTargetKart(item));
             }
-            if (item->subStep == 1 && collision == ITEMCOLL_DEFLECTED) {
+            if (item->subStep == ITEM_TOSS_FLY && collision == ITEMCOLL_DEFLECTED) {
                 context->counter = 0;
                 Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item),
                                                 item->position, item->velocity);
@@ -222,10 +222,10 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
         }
         if (Item_AdvanceFallingDrop(item, 0.0f, &landed, &groundHeight)) {
             if (landed) {
-                if (item->subStep == 1) {
+                if (item->subStep == ITEM_TOSS_FLY) {
                     DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, 3);
                     SoundMgr_PlaySE_Positional(0xAA, item->position, 0);
-                    item->subStep = 2;
+                    item->subStep = ITEM_TOSS_LANDED;
                 }
                 Item_Stop(item);
                 groundPitch = Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);

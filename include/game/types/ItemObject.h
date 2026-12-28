@@ -172,4 +172,11 @@ enum ItemChaseSubStep {
     ITEM_CHASE_RUN = 2
 };
 
+/* The sub steps of a thrown item that lies where it lands until its hit
+ * registry entry (900 frames) runs out. */
+enum ItemTossSubStep {
+    ITEM_TOSS_FLY = 1,
+    ITEM_TOSS_LANDED = 2
+};
+
 #endif /* GAME_TYPES_ITEMOBJECT_H */

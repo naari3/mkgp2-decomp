@@ -220,11 +220,11 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             ItemHitRegistry_AddEntry(self);
             sub->timers[1] = 0;
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case ITEM_TOSS_FLY:
             self->velocity.y += -0.1f;
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             break;
-        case 2:
+        case ITEM_TOSS_LANDED:
             break;
         }
 
@@ -242,7 +242,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             if (hit == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if (self->subStep == 1 && hit == ITEMCOLL_DEFLECTED) {
+            if (self->subStep == ITEM_TOSS_FLY && hit == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
@@ -280,7 +280,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep == 1) {
+        if (self->subStep == ITEM_TOSS_FLY) {
             if (Item_CheckWallCollision(self, &n, 0)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, 0, 0);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -297,7 +297,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
                     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
                     if (Vec3_Magnitude(&self->velocity) < 1.0f) {
                         Item_Stop(self);
-                        self->subStep = 2;
+                        self->subStep = ITEM_TOSS_LANDED;
                     }
                 }
             } else {
