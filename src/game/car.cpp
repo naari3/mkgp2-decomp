@@ -1410,7 +1410,6 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     float outA;
     float outB;
     float bonus;
-    float cur;
     unsigned char b;
 
     bus = this->driver->itemBus;
@@ -2046,8 +2045,6 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     clRankLog *stats;
     unsigned char blocked;
     KartMovement *mv;
-    float spd;
-    float ref;
     int eventMode;
 
     blocked = 0;

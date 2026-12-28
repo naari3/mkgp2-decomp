@@ -556,7 +556,6 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
     Vec initialTranslation;
     Vec currentTranslation;
     float groundY;
-    float decrement, lifetime;
     switch (item->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);

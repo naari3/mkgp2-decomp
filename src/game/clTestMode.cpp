@@ -1233,7 +1233,6 @@ clTestMode::~clTestMode()
 }
 int clTestMode::Update()
 {
-    int t;
     if (++this->clockTimer >= 0x258) {
         OperationClock_Commit();
         this->clockTimer = 0;
