@@ -477,7 +477,9 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(Vec *pos, float 
      * Later that day: with the sentinel's local assigned twice (`k = k;`) its
      * load comes first, as in the target, and one difference is left, the grid
      * reload before the z load (2 lines); about 10900 forms of the two reads
-     * (double assignments, references, pointers, helpers) keep it. */
+     * (double assignments, references, pointers, helpers) keep it.
+     * 12-28: the sentinel, z and grid held in locals that the loop below
+     * assigns again (h, y, best, z; what fitted clEzNamCam2): same two pairs. */
     const volatile TerrainGrid *gridForOffset = grid;
     float offsetX = gridForOffset->offsetX;
     col = (x + offsetX) / grid->cellWidth;
