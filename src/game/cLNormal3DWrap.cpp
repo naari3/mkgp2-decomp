@@ -164,8 +164,8 @@ void cLNormal3DWrap_Slot::SetColor(float r, float g, float b, float a) {
     color[3] = a;
 }
 
-void cLNormal3DWrap_Slot::SetMatrixSource(void *src) {
-    matrixSource = (float(*)[4])src;
+void cLNormal3DWrap_Slot::SetMatrixSource(float (*src)[4]) {
+    matrixSource = src;
 }
 
 void cLNormal3DWrap_Slot::ClearMatrixSource() {

@@ -11,7 +11,7 @@ typedef struct FinalLapBanner {
     struct KartDriver *driver; /* 0x4 the kart it follows */
     unsigned char active;   /* 0x8 */
     float timer;            /* 0xC */
-    FinalLapBanner(void *renderObj);
+    FinalLapBanner(struct KartDriver *renderObj);
     ~FinalLapBanner();
     int UpdateAndDriveAnim();
     int RenderIfActive();

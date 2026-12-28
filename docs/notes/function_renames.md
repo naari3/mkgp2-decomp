@@ -4911,3 +4911,12 @@ and clFlowCard's `buy`/`coin`/`STATE_BUY`/`STATE_COIN` are
 - 2026-12-28: `Reset__9AnimStateFPv` is now `Reset__9AnimStateFP9AnimEntry` (0x800AF088).
 - 2026-12-28: `RegisterCarObject__11PathManagerFPfPfPfPvPvi` is now `RegisterCarObject__11PathManagerFPfPfPfP11clCarObjectP10KartDriveri` (0x8003CF44).
 - 2026-12-28: `__ct__11PathManagerFPvP11clCarObjectPvPfPfPf` is now `__ct__11PathManagerFP8WaypointP11clCarObjectP10KartDriverPfPfPf` (0x8003D1F4).
+- 2026-12-28: `__ct__18JyugemuReverseFlagFPv` is now `__ct__18JyugemuReverseFlagFP10KartDriver` (0x8008100C).
+- 2026-12-28: `__ct__14FinalLapBannerFPv` is now `__ct__14FinalLapBannerFP10KartDriver` (0x80088700).
+- 2026-12-28: `SetTarget__12HomingMarkerFPv` is now `SetTarget__12HomingMarkerFP10KartDriver` (0x80173B68).
+- 2026-12-28: `SetItemTarget__12clEnemyThinkFPv` is now `SetItemTarget__12clEnemyThinkFP10KartDriver` (0x801E6BA8).
+- 2026-12-28: `SetMatrixSource__19cLNormal3DWrap_SlotFPv` is now `SetMatrixSource__19cLNormal3DWrap_SlotFPA4_f` (0x80089488).
+- 2026-12-28: `KartFx_DispatchGroupA__FPvP11KartFxStateP13ItemEffectBusi` is now `KartFx_DispatchGroupA__FP10DrawEffectP11KartFxStateP13ItemEffectBusi` (0x800BB1FC).
+- 2026-12-28: `KartFx_DispatchGroupE_StateByte__FPvP11KartFxStateP13ItemEffectBusi` is now `KartFx_DispatchGroupE_StateByte__FP10DrawEffectP11KartFxStateP13ItemEffectBusi` (0x800C0398).
+- 2026-12-28: `KartFx_DispatchGroupD_RingBurst__FPvP11KartFxStatePvi` is now `KartFx_DispatchGroupD_RingBurst__FP10DrawEffectP11KartFxStateP13ItemEffectBusi` (0x800C1534).
+- 2026-12-28: `KartFx_DispatchGroupB_AuxStarBurst__FPvP11KartFxStatePvi` is now `KartFx_DispatchGroupB_AuxStarBurst__FP10DrawEffectP11KartFxStateP13ItemEffectBusi` (0x800C253C).

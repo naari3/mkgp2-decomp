@@ -46,7 +46,7 @@ public:
     void SetTargetSpeed(float min, float max);
     void SetItemBoxHit(unsigned char v);
     void SetItemRestore(int enable);
-    void SetItemTarget(void *target);
+    void SetItemTarget(KartDriver *target);
     void SetPosition(float *pos);
     void SetYaw(float v);
     void SetMatrixYaw(float v);

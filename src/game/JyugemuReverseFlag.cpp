@@ -26,7 +26,7 @@ void JyugemuReverseFlag::SetEnable(unsigned char enable) {
     g_jyugemuReverseFlagEnabled = enable;
 }
 
-JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
+JyugemuReverseFlag::JyugemuReverseFlag(KartDriver *driver) {
     g_jyugemuReverseFlagEnabled = 1;
     this->model = 0;
     this->phase = 1.0f;
@@ -40,7 +40,7 @@ JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
     this->model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 100.0f);
     Vec scale = { 0.75f, 0.75f, 0.75f };
     HSD_JObjSetScale(this->model->GetRootJObj(), &scale);
-    this->driver = (KartDriver *)driver_; /* the constructor takes a void * (FPv) */
+    this->driver = driver;
 }
 
 JyugemuReverseFlag::~JyugemuReverseFlag() {

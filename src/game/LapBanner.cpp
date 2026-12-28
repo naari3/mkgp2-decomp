@@ -111,7 +111,7 @@ static inline void set_rotation_y(struct clNormal3D *obj, float v) {
 
 #include "game/JObjInline.h"
 
-FinalLapBanner::FinalLapBanner(void *drv)
+FinalLapBanner::FinalLapBanner(KartDriver *drv)
 {
     obj = 0;
     active = 0;
@@ -126,7 +126,7 @@ FinalLapBanner::FinalLapBanner(void *drv)
     obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 150.0f);
     Vec pos = { 0.8f, 0.8f, 0.8f };
     HSD_JObjSetScale(obj->GetRootJObj(), &pos);
-    driver = (KartDriver *)drv; /* the constructor takes a void * (__ct__14FinalLapBannerFPv) */
+    driver = drv; /* the constructor takes a void * (__ct__14FinalLapBannerFPv) */
 }
 
 FinalLapBanner::~FinalLapBanner() {
