@@ -304,7 +304,7 @@ void clEnemyRunInterface::GroundedMovement() {
             float magnitude=1.0f;
             if (pair->nearestKart>=0) {
                 rank=owner->rank;
-                float distance=MathInline_sqrtf(pair->distanceSquared);
+                float distance=sqrtf(pair->distanceSquared);
                 int driver=RaceSlot_GetDriverId(pair->nearestKart);
                 int pattern=RivalAvoidance_CalcPattern(rank,driver,distance);
                 if (pattern>=0) {
@@ -497,7 +497,7 @@ void clEnemyRunInterface::GroundedMovement() {
     float forward=toward.z;
     float heading=groundedAngleOf(atan2f(toward.x, forward)-this->yaw);
     float squared = toward.x * toward.x;
-    float distance = MathInline_sqrtf(forward * forward + squared);
+    float distance = sqrtf(forward * forward + squared);
     float side=toward.x*LUTTrig_CosRad(heading);
     side=forward*LUTTrig_SinRad(heading)-side;
     Vec3_Copy(&targetPosition,&current);
@@ -722,7 +722,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
 
 template <class V> static inline float MovementLength(const V &v)
 {
-    return MathInline_sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
+    return sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
 }
 
 static inline float MovementInverseLength(const Vec3c &v)
@@ -788,7 +788,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
 /* 0x801EDFEC..0x801EE36C */
 
 static inline float vector_length(const Vec3c &v) {
-    return MathInline_sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
+    return sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
 }
 
 static inline void subtract_vector(Vec3c &dest, const Vec &src) {
@@ -1130,7 +1130,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
             position.z += correction.z;
             original.setTranslation(position.x, position.y, position.z);
             if (!applied) {
-                float length = MathInline_sqrtf(correction.x * correction.x + correction.y * correction.y + correction.z * correction.z);
+                float length = sqrtf(correction.x * correction.x + correction.y * correction.y + correction.z * correction.z);
                 float force = length;
                 if (2.9f < length) force = 2.9f;
                 if (corner < 2) force *= 0.5f;
@@ -1326,7 +1326,7 @@ void clEnemyRunInterface::RenewLine() {
 static void TravelForward(clEnemyRunInterface *self) {
     float speed=self->speed/60.0f/60.0f/60.0f;
     if (speed<1.0f) speed=1.0f;
-    float length=MathInline_sqrtf(speed*speed+self->velocity.y*self->velocity.y);
+    float length=sqrtf(speed*speed+self->velocity.y*self->velocity.y);
     float delta=length-speed;
     if (0.0f<speed) {
         speed-=delta;

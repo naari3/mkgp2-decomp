@@ -428,7 +428,7 @@ float Point_Distance(float ax, float ay, float az, float bx, float by, float bz)
     float dx = ax - bx;
     float dy = ay - by;
     float dz = az - bz;
-    return MathInline_sqrtf((dx*dx + dy*dy) + dz*dz);
+    return sqrtf((dx*dx + dy*dy) + dz*dz);
 }
 
 /*

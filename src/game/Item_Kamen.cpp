@@ -263,8 +263,8 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
         self->step++;
     case ITEM_STEP_RUN:
         sub->u14.t += 0.1f;
-        l1 = MathInline_sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
-        l2 = MathInline_sqrtf(tgt.x * tgt.x + tgt.z * tgt.z);
+        l1 = sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
+        l2 = sqrtf(tgt.x * tgt.x + tgt.z * tgt.z);
         s = l2 * sub->u14.t + l1 * (1.0f - sub->u14.t);
         sub->anchor.x = s * (sub->anchor.x / l1);
         sub->anchor.z = s * (sub->anchor.z / l1);

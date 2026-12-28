@@ -177,7 +177,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     if (this->recording == 1 && this->pointCount > 10) {
         float dz = matrix[11] - this->points[1][2];
         float dx = matrix[3] - this->points[1][0];
-        float distance = MathInline_sqrtf(dx * dx + dz * dz);
+        float distance = sqrtf(dx * dx + dz * dz);
         if (distance < 100.0f) {
             int i;
             DebugTextOutput(1, "stLine2 line_no1[] = {\n");
@@ -194,7 +194,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     if (this->recording == 1) {
         float dx = matrix[3] - this->points[this->pointCount - 1][0];
         float dz = matrix[11] - this->points[this->pointCount - 1][2];
-        float distance = MathInline_sqrtf(dx * dx + dz * dz);
+        float distance = sqrtf(dx * dx + dz * dz);
         if (this->pointCount < 1024 && distance >= 100.0f) {
             this->points[this->pointCount][0] = matrix[3];
             this->points[this->pointCount][1] = matrix[7];

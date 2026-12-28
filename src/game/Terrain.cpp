@@ -78,7 +78,7 @@ inline unsigned char TerrainStepper::TriangleEdgeTest(TerrainTri *tri, const Ter
                 normal.x = -(tri->verts[next].z - tri->verts[e].z);
                 normal.y = 0.0f;
                 normal.z = tri->verts[next].x - tri->verts[e].x;
-                len = MathInline_sqrtf(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z);
+                len = sqrtf(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z);
                 inv = 1.0f / len;
                 normal.x *= inv;
                 normal.y *= inv;
@@ -133,7 +133,7 @@ unsigned char TerrainStepper::StepAndResolve()
         delta[2] = 0.0f;
         return 0;
     }
-    inv = 1.0f / MathInline_sqrtf(lenSq);
+    inv = 1.0f / sqrtf(lenSq);
     dx *= inv;
     dz *= inv;
     pos.x += 2.0f * dx;
@@ -206,7 +206,7 @@ unsigned char TerrainStepper::WallSegmentTest(TerrainCell *list, TerrainSegment 
                 normal.x = -(wall->z1 - wall->z0);
                 normal.y = 0.0f;
                 normal.z = wall->x1 - wall->x0;
-                len = MathInline_sqrtf(normal.x * normal.x + normal.y * normal.y +
+                len = sqrtf(normal.x * normal.x + normal.y * normal.y +
                                        normal.z * normal.z);
                 inv = 1.0f / len;
                 normal.x *= inv;

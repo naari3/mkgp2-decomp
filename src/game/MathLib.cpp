@@ -232,7 +232,7 @@ float Vec3_Magnitude(const Vec *vec) {
 }
 
 float Vec3_HorizontalMagnitude(const Vec *v) {
-    return MathInline_sqrtf(v->x * v->x + v->z * v->z);
+    return sqrtf(v->x * v->x + v->z * v->z);
 }
 
 /* Needs a GC/2.5+ compiler (2.5, 2.6 and 2.7 all match; 2.7 chosen) plus
@@ -480,7 +480,7 @@ float Mtx44_GetPitchOfPosZ(float m[4][4]) {
     dir.z = 1.0f;
     MathLib_Mtx44Xform(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
-    return atan2f(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
+    return atan2f(-dir.y, sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
 
 float Mtx44_GetYawOfPosZ(float m[4][4]) {
@@ -506,7 +506,7 @@ float Mtx44_GetPitchOfNegX_Lean(float m[4][4]) {
     dir.z = 0.0f;
     MathLib_Mtx44Xform(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
-    return atan2f(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
+    return atan2f(-dir.y, sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
 
 void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw) {
@@ -616,19 +616,19 @@ void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v) {
 }
 
 float Vec3_DistanceSqrt(const Vec *a, const Vec *b) {
-    return MathInline_sqrtf(PSVECSquareDistance(a, b));
+    return sqrtf(PSVECSquareDistance(a, b));
 }
 
 float Vec3_HorizontalDistance(const Vec *a, const Vec *b) {
     Vec d;
     Vec3_Subtract_DestFirst(&d, a, b);
-    return MathInline_sqrtf(d.x * d.x + d.z * d.z);
+    return sqrtf(d.x * d.x + d.z * d.z);
 }
 
 float Vec3_PitchTo(const Vec *from, const Vec *to) {
     Vec d;
     Vec3_Subtract_DestFirst(&d, to, from);
-    return atan2f(-d.y, MathInline_sqrtf(d.x * d.x + d.z * d.z));
+    return atan2f(-d.y, sqrtf(d.x * d.x + d.z * d.z));
 }
 
 float Vec3_HorizontalYawTo(const Vec *from, const Vec *to) {

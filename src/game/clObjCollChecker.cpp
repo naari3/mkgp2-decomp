@@ -10,7 +10,7 @@
 
 static inline void Col_Normalize(Vec *v) {
     float len = v->x * v->x + v->y * v->y + v->z * v->z;
-    /* MathInline_sqrtf written out: with the call only TestPair's four spill
+    /* sqrtf written out: with the call only TestPair's four spill
      * slots change places. */
     if (len > 0.0f) {
         volatile float y;
@@ -97,7 +97,7 @@ static inline void Col_GetSupport(CollisionObject *o, Vec *dir, Vec *out) {
 static inline float Col_SphereSphere(CollisionObject *a, CollisionObject *b) {
     float dsq = PSVECSquareDistance(&a->pos, &b->pos);
     float rs = a->radius + b->radius;
-    float d = MathInline_sqrtf(rs * rs) - MathInline_sqrtf(dsq);
+    float d = sqrtf(rs * rs) - sqrtf(dsq);
     if (d < 0.0f) {
         return -1.0f;
     }
@@ -255,7 +255,7 @@ void clObjCollChecker::TestPair(CollisionObject *a, CollisionObject *b) {
 }
 
 float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
-    float dist = MathInline_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
+    float dist = sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;
     PSVECSubtract(&a->pos, &b->pos, &dir);
@@ -281,7 +281,7 @@ float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
 }
 
 float clObjCollChecker::CalcPenetration(CollisionObject *a, CollisionObject *b) {
-    float dist = MathInline_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
+    float dist = sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;
     PSVECSubtract(&b->pos, &a->pos, &dir);
@@ -293,7 +293,7 @@ float clObjCollChecker::CalcPenetration(CollisionObject *a, CollisionObject *b) 
     Col_Support(b, &dir, &sup);
     float sum = ra + PSVECMag(&sup);
     sum = sum * sum;
-    float d = MathInline_sqrtf(sum) - dist;
+    float d = sqrtf(sum) - dist;
     if (d < 0.0f) {
         d = -1.0f;
     }

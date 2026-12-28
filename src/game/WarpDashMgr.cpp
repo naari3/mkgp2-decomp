@@ -196,7 +196,7 @@ struct WarpVec {
 extern "C" void WarpZone_GetOBBSpeed(WarpDashMgr *mgr, int zone, float *speed);
 
 static inline void WarpZone_Normalize(Vec *v) {
-    float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (len <= 0.0f) {
         v->z = 0.0f;
         v->y = 0.0f;
@@ -267,7 +267,7 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
         DebugPrintf("error clWarpAutoRun::getParam %d\n", zone);
         return 0;
     }
-    len = MathInline_sqrtf(this->vel.x * this->vel.x + this->vel.y * this->vel.y + this->vel.z * this->vel.z);
+    len = sqrtf(this->vel.x * this->vel.x + this->vel.y * this->vel.y + this->vel.z * this->vel.z);
     if (len > 100.0f) {
         scale = 100.0f / len;
         this->vel.x *= scale;

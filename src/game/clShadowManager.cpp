@@ -35,7 +35,7 @@ static inline HSD_PObj *PObjNext(HSD_PObj *p) {
 ShadowAreaEntry::ShadowAreaEntry() : valid(0) {}
 
 inline void Vec3f::Normalize() {
-    float len = MathInline_sqrtf(Dot(*this));
+    float len = sqrtf(Dot(*this));
     if (len <= 0.0f) {
         z = 0.0f;
         y = 0.0f;

@@ -634,7 +634,7 @@ void clPlayCamera::SetHoldMode(int value) {
     GetCourseScene3D()->GetEyePosition(&cam);
     SetVec(&camPos, cam.x, cam.y, cam.z);
     SetVec(&axis, src->matrixD8.v[8], 0.0f, src->matrixD8.v[10]);
-    len = MathInline_sqrtf(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z);
+    len = sqrtf(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z);
     if (len <= 0.0f) {
         axis.z = 0.0f;
         axis.y = 0.0f;

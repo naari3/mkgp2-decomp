@@ -2,7 +2,7 @@
 #define GAME_MATHINLINE_H
 
 /* MSL sqrtf: three Newton refinements and a single-precision spill. */
-static inline float MathInline_sqrtf(float x)
+static inline float sqrtf(float x)
 {
     volatile float y;
     if (x > 0.0f) {

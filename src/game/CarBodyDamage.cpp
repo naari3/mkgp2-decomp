@@ -391,7 +391,7 @@ static inline void CrossVector(Vec *out, const Vec *a, const Vec *b) {
 }
 
 static inline void Normalize(Vec3c *v) {
-    float length = MathInline_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
+    float length = sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
     if (length <= 0.0f) {
         v->z = 0.0f;
         v->y = 0.0f;
@@ -422,7 +422,7 @@ static inline void Scale(Vec3c *a, float scale) {
 static inline void ArmNormalizeCopy(Vec3c *v, const Vec3c *src) {
     float squared = LengthSquared(src->x, src->y, src->z);
     *v = *src;
-    float length = MathInline_sqrtf(squared);
+    float length = sqrtf(squared);
     if (length <= 0.0f) {
         v->z = 0.0f;
         v->y = 0.0f;
@@ -647,7 +647,7 @@ static inline void NormalizeCopy(Vec3c *v, const Vec3c *src) {
     float z = src->z;
     float y = src->y;
     *v = *src;
-    float length = MathInline_sqrtf(LengthSquared(src->x, y, z));
+    float length = sqrtf(LengthSquared(src->x, y, z));
     if (length <= 0.0f) {
         v->z = 0.0f;
         v->y = 0.0f;
@@ -664,7 +664,7 @@ static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
     float z = row[2];
     float y = row[1];
     v->Set(row[0], y, z);
-    float length = MathInline_sqrtf(LengthSquared(row[0], y, z));
+    float length = sqrtf(LengthSquared(row[0], y, z));
     if (length <= 0.0f) {
         v->z = 0.0f;
         v->y = 0.0f;

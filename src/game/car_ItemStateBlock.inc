@@ -181,7 +181,7 @@ inline void ItemStateBlock::Explosion(int idx, const ItemObject *source) { /* 0x
     d.x = vx;
     d.y = vy;
     d.z = vz;
-    mag = MathInline_sqrtf(d.z * d.z + (d.x * d.x + d.y * d.y));
+    mag = sqrtf(d.z * d.z + (d.x * d.x + d.y * d.y));
     if (mag <= 0.0f) {
         d.x = d.y = d.z = 0.0f;
     } else {

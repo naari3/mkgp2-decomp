@@ -74,7 +74,7 @@ static inline void NormalizeFaceVector(Vec3c &v) {
     float xx = v.x * v.x;
     float zz = v.z * v.z;
     float xy = xx + yy;
-    float length = MathInline_sqrtf(zz + xy);
+    float length = sqrtf(zz + xy);
     if (length <= 0.0f) {
         v.x = v.y = v.z = 0.0f;
     } else {
@@ -290,7 +290,7 @@ static inline void Normalize(Vec3c *v) {
     float xx = v->x * v->x;
     float zz = v->z * v->z;
     float xy = xx + yy;
-    float len = MathInline_sqrtf(zz + xy);
+    float len = sqrtf(zz + xy);
     if (len <= 0.0f) {
         v->x = v->y = v->z = 0.0f;
     } else {

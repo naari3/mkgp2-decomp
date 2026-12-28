@@ -5289,4 +5289,5 @@ ShowOther showed the original kart and its tune-up (types 3 and 4).
 
 No symbol changes. `(float)sin(x)` and the like, WarpAutoRun_sinf/cosf,
 AngleSin/AngleCos, Mtx44Sin/Mtx44Cos, NamCam_sinf/cosf and CardSinF are the
-`sinf`, `cosf`, `tanf`, `asinf`, `atanf`, `atan2f` of game/types/math_fns.h.
+`sinf`, `cosf`, `tanf`, `asinf`, `atanf`, `atan2f` of game/types/math_fns.h. MathInline_sqrtf
+(game/MathInline.h) is `sqrtf`, the name MSL gives it.

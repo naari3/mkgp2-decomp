@@ -878,9 +878,9 @@ void KartMovement::UpdateGroundContact() {
         this->fallVelocity.y += 1.0f;
         if (this->fallVelocity.y > 0.0f) this->fallVelocity.y = 0.0f;
     }
-    float len = MathInline_sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
+    float len = sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
     if (len > 0.0f) {
-        len = MathInline_sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
+        len = sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
         if (len <= 0.0f) {
             this->groundNormal.z = 0.0f; this->groundNormal.y = 0.0f; this->groundNormal.x = 0.0f;
         } else {
@@ -963,7 +963,7 @@ static inline float LengthSquared(const Vec3c& v) {
 
 static inline void Normalize(Vec3c& v) {
     float len = LengthSquared(v);
-    len = MathInline_sqrtf(len);
+    len = sqrtf(len);
     if (len <= 0.0f) {
         v.z = 0.0f; v.y = 0.0f; v.x = 0.0f;
     } else {
@@ -1011,7 +1011,7 @@ void KartMovement::CollisionUpdate() {
     Normalize(forward);
     Vec3c up(this->orientation.v[4], this->orientation.v[5], this->orientation.v[6]);
     Normalize(up);
-    float len = MathInline_sqrtf(LengthSquared(up));
+    float len = sqrtf(LengthSquared(up));
     ScaleCollisionVector(up, 15.0f * (1.0f - len));
     unsigned char collided;
     Vec3c hitPoint, hitNormal, contact;
@@ -1119,7 +1119,7 @@ void KartMovement::CollisionUpdate() {
 }
 
 static inline float ForceLength(const Vec &v) {
-    return MathInline_sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
+    return sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
 }
 
 static inline void ForceNormalize(Vec &v) {

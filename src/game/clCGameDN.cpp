@@ -585,7 +585,7 @@ static inline void UpdateJumpCamera(JDCamera *cam) {
         cam->cobj->GetInterest(&eye);
         cam->cobj->GetEyePosition(&at);
         PSVECSubtract(&eye, &at, &d);
-        len = MathInline_sqrtf(Square(d.x) + Square(d.z));
+        len = sqrtf(Square(d.x) + Square(d.z));
         r = 1.4f * len;
         pos.x = r * LUTTrig_SinRad(1.570796f) + eye.x;
         pos.z = r * LUTTrig_CosRad(1.570796f) + eye.z;
@@ -1100,7 +1100,7 @@ void clCGameDN::UpdateGameplay() {
 }
 
 static inline float DistXZ(const Vec *a, const Vec *b) {
-    return MathInline_sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
+    return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
 }
 
 /* Expanded in both places of UpdateGameplay that call it; the
