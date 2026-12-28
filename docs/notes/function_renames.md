@@ -4822,3 +4822,5 @@ it clears `g_cardInsertForceReset` when no card is in the reader.
 `CardErr_CheckSaveAlt` (0x801FDB90) is `CardErr_CheckNewCardSave`: on a
 retryable error they start `card_save_trigger(1)` (rewrite) or
 `card_save_trigger(0)` (a new card).
+`ShowReceiptTest__8CoinWaitFv` (0x801C0824) is `ShowNoNewCards__8CoinWaitFv`:
+it shows FLOWMSG_NO_NEW_CARDS when the dispenser is empty.

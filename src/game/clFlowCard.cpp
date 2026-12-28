@@ -231,7 +231,7 @@ struct CoinWait {
     Own<FlowPanel> msg;
     CoinWait();
     ~CoinWait();
-    void ShowReceiptTest();
+    void ShowNoNewCards();
     void TickPanelOpen();
     void TickChoice();
     void TickCardSave();
