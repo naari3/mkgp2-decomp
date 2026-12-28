@@ -59,6 +59,8 @@ int g_hitMessageScaleIndex;
 
 }
 
+/* Sets the hit message up once (its tweens, nothing shown yet) and loads
+ * the cut-in burst sprites. 0 when it is already set up. */
 extern "C" int HitMessageOverlay_Init()
 {
     if (g_hitMessageActive == 1) {

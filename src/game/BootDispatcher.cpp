@@ -420,6 +420,8 @@ extern "C" void Frame_Begin(void)
     HSD_StartRender(0);
 }
 
+/* Ends the frame's 3D drawing, runs the end-of-frame hook and, when
+ * enabled, copies the 640 x 480 frame into g_backupBufferTexture (RGB565). */
 extern "C" void Frame_PostDraw_BackupBuffer(void)
 {
     HSD_EndRender();
