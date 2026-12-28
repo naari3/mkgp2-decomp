@@ -4291,3 +4291,7 @@ Methods called by C names until now (the C prototypes are gone from the headers,
   clCSResultChallenge's two models, SpeedInitOwner.
 
 - 2026-12-28 lane 2: data (card2.cpp, autodata sdata2_806DA080.c, symbols.txt, data_names_map.tsv): the hiragana default player names lbl_806DA080..B8 -> g_defaultNameMario, g_defaultNameLuigi, g_defaultNameWario, g_defaultNamePeach, g_defaultNameKoopa, g_defaultNameDk, g_defaultNamePac, g_defaultNameRed (the short ones in g_defaultPlayerNames; 8 bytes or less, so in .sdata2).
+| 0x801FEF18 | `clMnTimeSprTask_SetTimer` | `SetTimer__15clMnTimeSprTaskFi` |
+| 0x801FEF34 | `clMnTimeSprTask_SetPos` | `SetPos__15clMnTimeSprTaskFff` |
+| 0x801FFFF4 | `clMnPedalSprTask_Close` | `Close__16clMnPedalSprTaskFv` |
+| 0x80201148 | `clMnHandleTask_Close` | `Close__14clMnHandleTaskFv` |

@@ -15,7 +15,7 @@ extern const float g_pedalPromptX, g_pedalPromptY;
 
 void MnPromptPair::CloseHandle() {
     if (this->handle) {
-        clMnHandleTask_Close(this->handle);
+        this->handle->Close();
     }
 }
 
@@ -30,7 +30,7 @@ void MnPromptPair::ShowHandle() {
 
 void MnPromptPair::ClosePedal() {
     if (this->pedal) {
-        clMnPedalSprTask_Close(this->pedal);
+        this->pedal->Close();
     }
 }
 

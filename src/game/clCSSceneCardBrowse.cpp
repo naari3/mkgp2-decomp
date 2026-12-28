@@ -142,7 +142,7 @@ extern "C" {
 extern "C" {
 /* KartPreview.cpp's (it returns int); see the PreviewModel_Queue note above */
 int PreviewModel_InitLists(void);
-clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
+clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
 
 }
 
@@ -173,7 +173,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     brakePressed = 0;
     timeout = 0x708;
     timeSpr = clMnTimeSprTask_Create(0, 0);
-    clMnTimeSprTask_SetPos(timeSpr, 586.0f, 55.0f);
+    timeSpr->SetPos(586.0f, 55.0f);
     pedalSpr = clMnPedalSprTask_Create(2, 0, 0);
     pedalSpr->SetPos(315.0f, 453.0f);
     badge = new clCSPartsPageChange;
@@ -900,7 +900,7 @@ void clCSSceneCardBrowse::Update() {
         return;
     }
     UiSE_CountdownTick(timeout);
-    clMnTimeSprTask_SetTimer(timeSpr, timeout);
+    timeSpr->SetTimer(timeout);
     if (timeout != 0) {
         timeout--;
     }

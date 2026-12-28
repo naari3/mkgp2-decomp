@@ -112,7 +112,7 @@ void clMnCardT0::Start() {
     }
     p = self->seq->Find(TASK_TIMER);
     if (p != 0) {
-        clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(p), g_cardMenuTimeouts[0] + 1);
+        dynamic_cast<clMnTimeSprTask *>(p)->SetTimer(g_cardMenuTimeouts[0] + 1);
     }
     {
         FlowSceneList *const seq = self->seq.get();
@@ -140,11 +140,11 @@ inline void clMnCardT0::Close() {
     clMnTaskManager_Kill(seq.get(), TASK_TIMER);
     clMnTaskInterface *p = seq->Find(TASK_PEDAL);
     if (p) {
-        clMnPedalSprTask_Close(dynamic_cast<clMnPedalSprTask *>(p));
+        dynamic_cast<clMnPedalSprTask *>(p)->Close();
     }
     p = seq->Find(TASK_HANDLE);
     if (p) {
-        clMnHandleTask_Close(dynamic_cast<clMnHandleTask *>(p));
+        dynamic_cast<clMnHandleTask *>(p)->Close();
     }
     MsgPopup_Close();
     state = STATE_CLOSING;
@@ -163,7 +163,7 @@ void clMnCardT0::Advance() {
     }
     clMnTaskInterface *o = seq->Find(TASK_TIMER);
     if (o) {
-        clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(o), n);
+        dynamic_cast<clMnTimeSprTask *>(o)->SetTimer(n);
     }
     if (!p) {
         mode = clMnSetting_GetInstance()->mode;
@@ -243,7 +243,7 @@ void clMnCardT0::Update() {
         }
         clMnTaskInterface *q = seq->Find(TASK_TIMER);
         if (q) {
-            clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(q), saveTimer);
+            dynamic_cast<clMnTimeSprTask *>(q)->SetTimer(saveTimer);
         }
         if (!saveTask) {
             state = STATE_CLOSE;
@@ -262,7 +262,7 @@ void clMnCardT0::Update() {
         }
         clMnTaskInterface *q = seq->Find(TASK_TIMER);
         if (q) {
-            clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(q), n);
+            dynamic_cast<clMnTimeSprTask *>(q)->SetTimer(n);
         }
         if (!p) {
             state = STATE_CLOSE;

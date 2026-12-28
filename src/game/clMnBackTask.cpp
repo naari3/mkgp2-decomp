@@ -268,10 +268,10 @@ extern "C" clMnHandleTask *clMnHandleTask_Create(int layer, int id) { return new
 
 void clMnHandleTask::Finish() { delete this; }
 
-extern "C" void clMnHandleTask_Close(clMnHandleTask *self) {
-    if (self->state <= clMnHandleTask::STATE_OPEN) {
-        self->scale->Set(1.0f, 0.0f, 0xF);
-        self->state = clMnHandleTask::STATE_CLOSING;
+void clMnHandleTask::Close() {
+    if (state <= STATE_OPEN) {
+        scale->Set(1.0f, 0.0f, 0xF);
+        state = STATE_CLOSING;
     }
 }
 
@@ -550,10 +550,10 @@ static inline clMnTimeNumSpr *CastCountdownDigit(clMnTaskInterface *task) {
 /* Deferred definitions follow reverse target address order. */
 void clMnPedalSprTask::Finish() { delete this; }
 
-extern "C" void clMnPedalSprTask_Close(clMnPedalSprTask *self) {
-    if (self->state <= clMnPedalSprTask::STATE_OPEN) {
-        self->scale->Set(1.0f, 0.0f, 0xF);
-        self->state = clMnPedalSprTask::STATE_CLOSING;
+void clMnPedalSprTask::Close() {
+    if (state <= STATE_OPEN) {
+        scale->Set(1.0f, 0.0f, 0xF);
+        state = STATE_CLOSING;
     }
 }
 
@@ -770,23 +770,23 @@ extern "C" clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id) { return n
 
 void clMnTimeSprTask::Finish() { delete this; }
 
-extern "C" void clMnTimeSprTask_SetPos(clMnTimeSprTask *self, float x, float y) {
+void clMnTimeSprTask::SetPos(float px, float py) {
     int i;
-    self->x = x;
-    self->y = y;
+    x = px;
+    y = py;
     for (i = 0; i < 15; i++) {
-        clMnTaskInterface *t = self->list->Find(i);
+        clMnTaskInterface *t = list->Find(i);
         if (t) {
-            CastCountdownDot(t)->SetPos(self->x, self->y);
+            CastCountdownDot(t)->SetPos(x, y);
         }
     }
 }
 
-extern "C" void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer) {
-    if (timer < 0 || timer > 5999) {
-        timer = 0;
+void clMnTimeSprTask::SetTimer(int t) {
+    if (t < 0 || t > 5999) {
+        t = 0;
     }
-    self->timer = timer;
+    timer = t;
 }
 
 void clMnTimeSprTask::Update() {
