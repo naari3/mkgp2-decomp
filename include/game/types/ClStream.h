@@ -17,6 +17,8 @@ enum ClStreamState {
     CLSTREAM_STOP = 5     /* deactivate and close */
 };
 
+/* One streamed-audio slot (g_ClStreams: BGM and race voice tracks read from
+ * DVD in blocks into a ring buffer); a stereo track uses a pair of slots. */
 typedef struct ClStream ClStream;
 struct ClStream {
     /* 0x000 */ unsigned char state; /* ClStreamState */
