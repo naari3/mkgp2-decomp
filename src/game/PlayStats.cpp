@@ -364,6 +364,9 @@ extern "C" void PlayStats_IncTaPlay() {
     }
 }
 
+/* Counts, for this course and round, a 150cc time trial without the ghost
+ * that beat the course record (clGameTimeAttack; the bookkeeping shows it
+ * as STAFF GHOST PLAY NUMBER). */
 extern "C" void PlayStats_IncTaBestRecord() {
     int course;
 

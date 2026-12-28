@@ -1465,6 +1465,10 @@ float matrix[4][4], float inverse[4][4]) {
     Mtx44_TransformVec3(&this->position, matrix, localPosition);
 }
 
+/* Starts an item thrown from its driver's kart: turned along its
+ * direction, its velocity bent to land distance ahead (plus how far the
+ * hand, joint 12, is in front of origin), its position kept clear of the
+ * kart. */
 void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin)
 {
     float inverse[4][4];
@@ -1584,6 +1588,12 @@ Vec *outHitPosition)
     return 0;
 }
 
+/* An item hitting a wall: plays sound and draws the hit dots, puts its
+ * velocity in the wall's plane at the same length
+ * (Vec3_OrthoProjectThenScaleByLen), scales the horizontal part by
+ * horizontalScale, sets the vertical one to verticalVelocity, and turns it
+ * back by what its heading is more than 60 degrees off the normal's
+ * reverse yaw. */
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, Vec normal, unsigned int sound, signed char effect)
 {
     float wallYaw;

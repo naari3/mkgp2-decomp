@@ -4194,7 +4194,9 @@ extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
 }
 extern "C" {
 
-/* Bookkeeping: the best time trial time of each course (see OperationTime_Page). */
+/* Bookkeeping: "STAFF GHOST PLAY NUMBER" for each course (short, long and
+ * their reverses), the counts of PlayStats_IncTaBestRecord (see
+ * OperationTime_Page). */
 int Bookkeeping_StaffGhostPage(TestPage *self, int phase, int startCursor)
 {
     PlayStats *s;
