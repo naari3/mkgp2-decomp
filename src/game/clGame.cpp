@@ -11,6 +11,7 @@
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 #include "game/GameIds.h"
+#include "game/InputButtons.h"
 #include "game/CreditMgr.h"
 extern "C" {
 /* .rodata 0x80318270: the speed table every includer of the shared header
@@ -6618,12 +6619,14 @@ int BattleRoulette_TickAndGetCounter(void)
     return g_battleRouletteCounter;
 }
 
+/* An item button in a button mask: either gated item button, or in scene
+ * states 4 and 5 also the plain ITEM bit. */
 unsigned char Input_IsItemButtonPressed(int buttons)
 {
-    if ((g_currentSceneState == 4 || g_currentSceneState == 5) && (buttons & 0x2000)) {
+    if ((g_currentSceneState == 4 || g_currentSceneState == 5) && (buttons & INPUT_ITEM)) {
         return 1;
     }
-    if (buttons & 0xC000) {
+    if (buttons & (INPUT_ITEM_BLUE | INPUT_ITEM_RED)) {
         return 1;
     }
     return 0;
