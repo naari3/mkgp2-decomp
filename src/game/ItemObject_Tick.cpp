@@ -128,13 +128,6 @@ HandheldPose g_powerupPoses[6] = {
 };
 ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.0f }, { 1.0f, 0.69324f, 1.3203f, 0.6579f, 1.0f }, { 1.0f, 0.985f, 0.8814f, 1.19209f, 1.0f }, { 80.0f, 97.0f, 108.0f, 115.0f, 120.0f } };
 
-/* ItemObject_Tick_Conga (0x800DFF34): the conga (ITEM_CONGA,
- * it_r_05_conga.dat), a drum whose beat hits karts around the holder.
- * Phase 0 shows the conga in the character's hand and fades it in, starting
- * its SE once it is triggered. Phase 1 grows the ring over the kart
- * (scaled by the Kinopio boost bonus) and hits drivers in range every 30
- * frames, then fades out. */
-
 struct SpriteSlot;
 struct KartDriver;
 
@@ -159,10 +152,6 @@ void ItemObject_Tick_AwaitInitThenFree(ItemObject *self) {
     }
 }
 
-/* ItemObject_Tick_Powerup (0x800E1298): ITEM_STAR..ITEM_USO_ALARM
- * (star, the two special coins, fairy, monster shield, fake alarm). Holds the item in the character's hand with a
- * per-kind offset/rotation, launches or drops it on the hold flag, then runs
- * the kind's own tick. A child effect follows the item each frame. */
 static inline float sinf(float x) {
     return sin(x);
 }
@@ -881,6 +870,10 @@ void ItemObject_Tick_KartGear(ItemObject *self) {
     }
 }
 
+/* ITEM_STAR..ITEM_USO_ALARM (star, the two special coins, fairy, monster
+ * shield, fake alarm). Holds the item in the character's hand with a
+ * per-kind offset and rotation, launches or drops it on the hold flag, then
+ * runs the kind's own tick. A child effect follows the item each frame. */
 void ItemObject_Tick_Powerup(ItemObject *self) {
     float inv[4][4];
     float m[4][4];
@@ -1489,6 +1482,11 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     Item_HideInFirstPerson(self, sub->driver);
 }
 
+/* The conga (ITEM_CONGA, it_r_05_conga.dat), a drum whose beat hits karts
+ * around the holder. Phase 0 shows the conga in the character's hand and
+ * fades it in, starting its SE once it is triggered. Phase 1 grows the ring
+ * over the kart (scaled by the Kinopio boost bonus) and hits drivers in
+ * range every 30 frames, then fades out. */
 void ItemObject_Tick_Conga(ItemObject *self) {
     int i;
     HornWork *w = (HornWork *)self->work;
