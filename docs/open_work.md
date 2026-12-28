@@ -84,7 +84,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 
 ## C. Source restoration
 
-`python3 -I tools/restoration.py left`, 2026-12-25 16:20Z (lanes 1-3 moving prototypes into owner headers since 11:40Z), over every tracked
+`python3 -I tools/restoration.py left`, 2026-12-28 21:10Z (lane 1; the notes under the table are older and dated), over every tracked
 source (libraries too; autodata and MSL headers left out). "With a reason"
 means a comment on the line or just above it (for declarations: on their
 own line or above their block); order table entries count as explained when docs/open_work.md names
@@ -95,17 +95,18 @@ lane 2, 0x801D0000 and up and outside src/game lane 3, marks the fable thread.
 
 | Kind | Count | With a reason | Without | Files | Below 0x80140000 | 0x80140000-0x801D0000 | 0x801D0000 and up | Shared game headers | Outside src/game | Most in |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| fn_ address names of functions (in code) | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | Scene_80163C68Private.h 1 |
-| lbl_ address names of data that needs a name (in code) | 49 | 10 | 39 | 9 | 10 | 2 | 3 | 7 | 27 | chorus_fx.c 25, Sci2CardRW.cpp 7, clCSSceneAccoladeTA_rodata.inc 6, BootDispatcher.cpp 3, clCSSceneAccolade.cpp 2 |
-| lbl_ names of compiler-made data (strings, float pool, jump tables; no name in the original) | 1632 | 1632 | 0 | 63 | 317 | 348 | 392 | 557 | 18 | car.cpp 237, KartMovement.cpp 227, clCSSceneAccoladeTA.cpp 126, clDNStartDino.cpp 93, clFlowCard.cpp 82 |
-| unk / field_ members | 43 | 22 | 21 | 13 | 1 | 11 | 0 | 15 | 16 | stdio.h 13, KartMovement.h 11, KartTuningEntry.h 4, autodata.h 3, carobject_private.h 2 |
+| fn_ address names of functions (in code) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| lbl_ address names of data that needs a name (in code) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| lbl_ names of compiler-made data (strings, float pool, jump tables; no name in the original) | 191 | 191 | 0 | 3 | 0 | 0 | 110 | 80 | 1 | clDNStartDino.cpp 110, resultscene_shared.h 80, amnet_priv.h 1 |
+| unk / field_ members | 25 | 24 | 1 | 9 | 1 | 11 | 0 | 10 | 3 | KartMovement.h 11, KartTuningEntry.h 4, autodata.h 3, amsys.h 2, KPPlayerKart.h 1 |
+| decompiler-made argument and local names (param_1, var_r31, ...) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | reads and writes by byte offset | 54 | 54 | 0 | 10 | 0 | 0 | 0 | 0 | 54 | alloc.c 18, GXFifo.c 12, __gx.h 9, displayfunc.c 5, os.h 3 |
-| hand-written function prototypes in a source file | 2079 | 1297 | 782 | 288 | 1012 | 496 | 263 | 92 | 216 | clCSSceneAttract.cpp 111, clMiyazaki.cpp 92, car.cpp 85, ItemClassTable.c 78, runtime.c 72 |
-| hand-written extern data declarations in a source file | 304 | 249 | 55 | 74 | 110 | 106 | 71 | 0 | 17 | clFlowCard.cpp 67, car.cpp 40, clDNStartDino.cpp 30, KartMovement.cpp 15, clMnYesNoWindow.cpp 10 |
-| type defined again in another file | 35 | 35 | 0 | 17 | 0 | 2 | 0 | 0 | 33 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, OSMutex.h 2 |
-| code-generation and inlining pragmas | 33 | 32 | 1 | 26 | 9 | 2 | 5 | 2 | 15 | THPDec.c 3, BootDispatcher.cpp 2, EnmyFaceEffect.cpp 2, Sci2Card.cpp 2, DebuggerDriver.c 2 |
-| order tables (data entries; no text or extab order is declared any more, 12-25) | 3 | 3 | 0 | 1 | 0 | 0 | 3 | 0 | 0 | clEzMenu.cpp 3 |
-| fakematch marks (comments) | 37 | 37 | 0 | 29 | 7 | 9 | 17 | 1 | 3 | clCSSceneAccoladeTA.cpp 3, clEzNamCam2.cpp 2, Terrain.c 2, clCSSceneAttract.cpp 2, clEzMenu.cpp 2 |
+| hand-written function prototypes in a source file | 357 | 350 | 7 | 107 | 76 | 60 | 18 | 0 | 203 | runtime.c 72, __start.c 12, OS.c 11, bytecode.c 11, amsys.c 11 |
+| hand-written extern data declarations in a source file | 42 | 40 | 2 | 26 | 10 | 5 | 11 | 0 | 16 | card2.cpp 8, OS.c 3, OSThread.c 2, CourseEnvironment.cpp 2, MnPromptPair.cpp 2 |
+| type defined again in another file | 31 | 31 | 0 | 13 | 0 | 0 | 0 | 0 | 31 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, OSMutex.h 2 |
+| code-generation and inlining pragmas | 17 | 17 | 0 | 13 | 0 | 1 | 0 | 1 | 15 | THPDec.c 3, DebuggerDriver.c 2, acsocket.c 2, clFlowCourseBanner.h 1, mbstring.c 1 |
+| order tables (text / data / extab entries) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| fakematch marks (comments) | 14 | 14 | 0 | 12 | 3 | 3 | 6 | 0 | 2 | Terrain.cpp 2, clRsCard.cpp 2, acsocket_staging.h 1, DrawEffectKartFx.cpp 1, EnmyFaceEffect.cpp 1 |
 
 0x80140000-0x801D0000 on 12-28 (lane 2, `left --area game_mid`): 77 hand
 prototypes, 5 data externs, 2 types defined again, 1 pragma and 7 marks,
@@ -202,8 +203,10 @@ which are the natural MSL `sqrtf` idiom or hardware registers.
 
 ## Low-range prototypes and data externs left (lane 1, 12-25 15:10Z)
 
-12-27 01:00Z: 495 prototypes and 41 data externs left in game_lo, every one
-with a reason. `python3 -I tools/recheck_reasons.py --range 80000000-800D0000`
+12-28 21:10Z: 76 prototypes and 10 data externs left in game_lo (`left --area
+game_lo`), 3 of the prototypes without a reason, all in clNormal3D.cpp and
+CardSaveData_Parser.cpp (the fable thread's files). 12-27 01:00Z: 495
+prototypes and 41 data externs, every one with a reason. `python3 -I tools/recheck_reasons.py --range 80000000-800D0000`
 tries each against the headers again and prints its reason beside what the
 header try said; the 12-25 "did not replace this here (tried 12-25)" reasons
 are gone (24 replaced, 16 rewritten).
