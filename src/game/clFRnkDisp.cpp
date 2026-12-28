@@ -83,7 +83,7 @@ extern "C" void clFaceRank_Draw(clFaceRank *self) {
     float sx;
     sx = self->scale * (1.4f * g_faceIconScaleX);
     sy = self->scale * (1.4f * g_faceIconScaleY);
-    int active = 0;
+    unsigned char active = 0;
     if (self->photo != -1) {
         SpriteHandle_SetPos(self->sprites[0], self->x, self->y);
         SpriteHandle_SetScale(self->sprites[0], sx, sy);

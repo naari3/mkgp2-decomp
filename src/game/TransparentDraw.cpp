@@ -9,7 +9,7 @@
  * Functions:
  *   0x80065990 TransparentDraw_InitEntry        (0x1E4)
  *   0x80065B74 TransparentDraw_DestroyEntry     (0xE8)
- *   0x80065C5C TransparentDraw_ResetEntry       (0x40)
+ *   0x80065C5C TDrawEntry::TDrawEntry       (0x40)
  *   0x80065C9C TransparentDraw_SortAndDispatch  (0x33C)
  *   0x80065FD8 TransparentDraw_RemoveByOwner    (0xC4)
  */

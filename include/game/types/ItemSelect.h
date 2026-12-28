@@ -35,7 +35,7 @@ typedef struct ItemSelect {
     unsigned char IsBusy(KartDriver *kart);
     void RollSlot();
     void DrawUIHelperIfActive();
-    void ProcessPickup(struct clCarObject *car, int unused, unsigned int buttons, int frame, float value);
+    void ProcessPickup(struct clCarObject *car, int unused, unsigned int buttons, unsigned char active, float value);
 #endif
 } ItemSelect;
 

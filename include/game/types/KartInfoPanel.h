@@ -8,7 +8,7 @@
  *
  * All its methods are in game/KartInfoPanel.cpp: KartInfoPanel::Draw,
  * KartInfoPanel::SetAlpha / SetPos, SetItem (shows an item; the symbol is
- * ItemInfoPanel_SetItem),
+ * KartInfoPanel::SetItem),
  * KartInfoPanel::SetLayer / SetLayerAndSprite and the constructor.
  *
  * KARTINFOPANEL_SPRITE: the type of the sprite member, an owning pointer

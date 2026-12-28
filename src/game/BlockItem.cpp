@@ -8,7 +8,6 @@
 #include "game/ItemTracker.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
-#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/MathLib.h"
 #include "game/speed_curves.h"
 #include "game/types/ItemObject.h"
@@ -153,7 +152,7 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         switch (collision) {
         case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
-                (short)ItemAlias_HitRemapLookup(item->kind), 0);
+                ItemAlias_HitRemapLookup(item->kind), 0);
         }
         case 2:
             if (collision == 2)

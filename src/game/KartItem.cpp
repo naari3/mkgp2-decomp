@@ -3,7 +3,7 @@
  * reactions, joints, the per-frame item state machine, the constructor),
  * the destructor and the display block constructor. One unit: the parts
  * share one float literal pool (tools/float_pool_bounds.py).
- * The state machine calls ItemHandler_Star out of line: five compiled-out
+ * The state machine calls KartDriver::HandleStar out of line: five compiled-out
  * assertions there (ASSUMED) make it too heavy to auto-inline (four were
  * enough while the HomingMarker calls were free functions). */
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
@@ -73,7 +73,7 @@ unsigned char KartDriver::IsForwardDotBelowThreshold(Vec *from, Vec *to) {
 #include "game/clNormal3D.h"
 
 
-/* JObj_SetExpressionByIndex @ 0x8003DDAC: show the bazooka accessory's
+/* KartDriver::SetExpressionByIndex @ 0x8003DDAC: show the bazooka accessory's
  * joint for the shot (banana, poison banana, dash mushroom or killer) and
  * hide the other three. */
 int KartDriver::SetExpressionByIndex(int index) {
@@ -109,7 +109,7 @@ int KartDriver::SetExpressionByIndex(int index) {
     return 1;
 }
 
-/* AnimState_UpdateEquipped @ 0x8003DF8C: pose the equipped item on the
+/* KartDriver::UpdateEquipped @ 0x8003DF8C: pose the equipped item on the
  * kart (with its draw-in spin) and fire it when the equip timer hits 30. */
 
 #include "game/types/MtxTypes.h"
@@ -327,7 +327,7 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
     }
 }
 
-/* ItemHandler_Star @ 0x8003E540: per-frame handler while the kart holds a
+/* KartDriver::HandleStar @ 0x8003E540: per-frame handler while the kart holds a
  * star; counts the star down and clears the held item when it runs out. */
 
 #include "game/types/KartDriver.h"
@@ -367,7 +367,7 @@ int KartDriver::HandleStar(int buttons) {
     return 1;
 }
 
-/* KartItem_TickEffectStage_a @ 0x8003E694: runs the repeating stage timer
+/* KartDriver::TickEffectStage_a @ 0x8003E694: runs the repeating stage timer
  * of the held item effect, clearing the item when its uses run out. */
 
 #include "game/types/KartDriver.h"
@@ -404,7 +404,7 @@ int KartDriver::TickEffectStage_a() {
     return 1;
 }
 
-/* ItemHandler_Shell @ 0x8003E8BC: shell hit handler; waits out the initial
+/* KartDriver::HandleShell @ 0x8003E8BC: shell hit handler; waits out the initial
  * spin, then runs the stage timer like KartItem_TickEffectStage_a. */
 
 #include "game/types/KartDriver.h"
@@ -454,7 +454,7 @@ int KartDriver::HandleShell() {
     return 1;
 }
 
-/* KartItem_TickEffectStage_b @ 0x8003EB20: runs the repeating stage timer
+/* KartDriver::TickEffectStage_b @ 0x8003EB20: runs the repeating stage timer
  * of the held item effect, playing the hit sound for item kinds 4/5
  * and clearing the item when its uses run out. */
 
@@ -505,7 +505,7 @@ int KartDriver::TickEffectStage_b() {
     return 1;
 }
 
-/* KartItem_TickStunStateMachine @ 0x8003ED8C: steps the stun of the held
+/* KartDriver::TickStunStateMachine @ 0x8003ED8C: steps the stun of the held
  * item effect and clears the item once the stun has run its course. */
 
 #include "game/types/KartDriver.h"
@@ -534,7 +534,7 @@ int KartDriver::TickStunStateMachine() {
     return 1;
 }
 
-/* KartItem_TickTrailingFx @ 0x8003EF20: steps the held item effect and keeps
+/* KartDriver::TickTrailingFx @ 0x8003EF20: steps the held item effect and keeps
  * its trailing sound effect following the kart until the item is cleared. */
 
 #include "game/types/KartDriver.h"
@@ -582,7 +582,7 @@ int KartDriver::TickTrailingFx() {
     return 1;
 }
 
-/* RenderObj_CleanupItem @ 0x8003F13C: once the held item effect has run
+/* KartDriver::CleanupItem @ 0x8003F13C: once the held item effect has run
  * long enough, hand it to the ISE cleanup and clear the held item. */
 
 #include "game/types/KartDriver.h"
@@ -1531,11 +1531,11 @@ float (*KartDriver_GetJointByIdx(KartDriver *driver, int idx))[4] {
     return 0;
 }
 
-float *KartDriver::GetKartRootMtx() {
+float (*KartDriver::GetKartRootMtx())[4] {
     if (model == 0 || driver == 0) {
         return 0;
     }
-    return model->GetJObjLocalMatrix()[0];
+    return model->GetJObjLocalMatrix();
 }
 
 static inline int HSD_JObjMtxIsDirty_i(HSD_JObj *jobj) {

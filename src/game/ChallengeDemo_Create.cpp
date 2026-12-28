@@ -22,7 +22,7 @@ extern "C" {
 #include "game/PlayStats.h"
 }
 
-extern "C" clCGameDemo *ChallengeDemo_Create(void)
+extern "C" struct clJobRunner *ChallengeDemo_Create(void)
 {
     PlayStats_OnMissionSceneInit_Stub();
     switch (g_cupId) {

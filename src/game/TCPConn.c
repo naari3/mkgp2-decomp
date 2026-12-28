@@ -56,7 +56,7 @@ int TCPConn_FreeTxBuffer(void *buffer)
 
 /* Take a free buffer: mark it busy, clear it and return it; *out_size gets
  * its size, or 0 when all six are in use. */
-void *TCPConn_AllocTxBuffer(unsigned int *out_size)
+void *TCPConn_AllocTxBuffer(int *out_size)
 {
     MediaBuffer *buf = g_mediaBuffers;
     int i;
@@ -78,7 +78,7 @@ void *TCPConn_AllocTxBuffer(unsigned int *out_size)
 }
 
 unsigned int GlobalTimer_IsRunning(void) {
-    return ((unsigned int)(-g_globalTimer) & ~(unsigned int)g_globalTimer) >> 31;
+    return g_globalTimer > 0;
 }
 
 void Timer_Decrement(void) {

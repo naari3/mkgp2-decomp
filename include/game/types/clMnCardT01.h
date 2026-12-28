@@ -23,10 +23,7 @@ extern const char *g_noCardWarningText[][3];
 #include "game/BootDispatcher.h"
 void CreditHud_SetActiveSlot(int slot);
 
-void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 
-void SpritePairOwner_Reset(SpritePairOwner *p);
-void SpritePairOwner_Tick(SpritePairOwner *p);
 }
 
 #include "game/types/CoinPromptHolder.h"
@@ -74,5 +71,6 @@ struct clMnCardT01 : clMnCardT0Interface {
     void ChooseNo();
     void ChooseYes();
     void Select();
+    void StepSaveFade(InputState *input);
 };
 #endif

@@ -228,7 +228,7 @@ inline void RecordBanner::Update() {
     }
     case 1:
         if (timer <= 10) {
-            int a = 255.0f * (timer / 10.0f);
+            unsigned char a = 255.0f * (timer / 10.0f);
             TextRow_SetAlpha(&rows[0], a);
             TextRow_SetAlpha(&rows[1], a);
         }
@@ -242,7 +242,7 @@ inline void RecordBanner::Update() {
         break;
     case 2: {
         if (timer <= 10) {
-            int a = 255.0f * (1.0f - timer / 10.0f);
+            unsigned char a = 255.0f * (1.0f - timer / 10.0f);
             TextRow_SetAlpha(&rows[0], a);
             TextRow_SetAlpha(&rows[1], a);
         }
@@ -490,7 +490,7 @@ void clCSSceneAccoladeTA::Update() {
             int cc = TA_cc();
             int kart = TA_kart();
             int chara = TA_chara();
-            TaPassword_Build(&g_playerData, chara, kart, cc, cup, lng, rev,
+            TaPassword_Build(g_playerData.name, chara, kart, cc, cup, lng, rev,
                              GetCoinMilage(&g_playerData) + GetEarnedCoins(), g_playerData.title,
                              g_playerData.titleParam, g_playerData.titleName, 1, g_totalRaceTime);
             DebugPrintf("password : %s\n", TaPassword_GetText());

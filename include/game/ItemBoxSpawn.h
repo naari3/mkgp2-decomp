@@ -2,13 +2,13 @@
 #define GAME_ITEMBOXSPAWN_H
 
 #include "game/types/clItemBox.h"
-#include "game/types/ItemBoxSpawnEntry.h"
+#include "game/types/SpawnRow.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-clItemBox *clItemBox_FactoryCreate(const ItemBoxSpawnEntry *entry);
-unsigned char IsSpawnTableTerminator(const ItemBoxSpawnEntry *entry);
+clItemBox *clItemBox_FactoryCreate(const SpawnRow *entry);
+unsigned char IsSpawnTableTerminator(const SpawnRow *entry);
 #ifdef __cplusplus
 }
 #endif

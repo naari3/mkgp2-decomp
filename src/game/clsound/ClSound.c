@@ -15,7 +15,7 @@
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
 typedef struct ClSoundRodataTail {
-    ClSoundVec origin;
+    Vec origin;
     char setSpeedFailed[44]; /* clStream messages nothing here prints */
     char setPanFailed[40];
 } ClSoundRodataTail;
@@ -563,7 +563,7 @@ extern ClStreamSlot ClSound_ActiveStreams[4];
 #include "game/Debug.h"
 
 
-int clStream_setVolume(unsigned int id, unsigned char vol) {
+unsigned char clStream_setVolume(unsigned int id, unsigned char vol) {
     int i;
     if (!ClSound_Initialized) {
         return 0;
@@ -594,7 +594,7 @@ unsigned char clStream_IsPlaying(unsigned int id) {
 }
 
 
-int clStream_StopAll(void) {
+unsigned char clStream_StopAll(void) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -611,7 +611,7 @@ int clStream_StopAll(void) {
     return 1;
 }
 
-int clStream_stop(unsigned int id) {
+unsigned char clStream_stop(unsigned int id) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -629,7 +629,7 @@ int clStream_stop(unsigned int id) {
 }
 
 
-int clStream_fade(unsigned int id, unsigned int speed) {
+unsigned char clStream_fade(unsigned int id, unsigned char speed) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -660,7 +660,7 @@ static inline unsigned char StopBgm(unsigned int id) {
     }
     return 1;
 }
-unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned int rate) {
+unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate) {
     int i;
     const ClBgmFiles* files;
     if (!ClSound_Initialized) return 0;
@@ -847,15 +847,15 @@ static unsigned char VolumeFromScale(float f) {
 }
 
 /* the listener: camera right and forward axes, and the eye pushed 50 units forward */
-static ClSoundVec s_listenerRight = {0.0f, 0.0f, 0.0f};
-static ClSoundVec s_listenerForward = {0.0f, 0.0f, 0.0f};
-typedef struct ListenerPos { ClSoundVec pos; float w; } ListenerPos;
+static Vec s_listenerRight = {0.0f, 0.0f, 0.0f};
+static Vec s_listenerForward = {0.0f, 0.0f, 0.0f};
+typedef struct ListenerPos { Vec pos; float w; } ListenerPos;
 static ListenerPos s_listenerPos = {{0.0f, 0.0f, 0.0f}, 0.0f};
 
-int ClSound_Update3DVoice(int index, const ClSoundVec* position) {
+unsigned char ClSound_Update3DVoice(int index, const Vec* position) {
     unsigned int sound_id;
     const ClSoundDef* definition;
-    ClSoundVec delta;
+    Vec delta;
     float near_distance, far_distance, distance;
     int volume, pan, surround;
     sound_id = g_soundVoices[index].id & ~0x78000000;
@@ -898,7 +898,7 @@ static inline int FindSlot(unsigned int id) {
     return -1;
 }
 
-int ClSound_SetPitch(unsigned int id, unsigned short vol) {
+unsigned char ClSound_SetPitch(unsigned int id, unsigned short vol) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -914,7 +914,7 @@ int ClSound_SetPitch(unsigned int id, unsigned short vol) {
     return 1;
 }
 
-int ClSound_SetSurround(unsigned int id, unsigned char vol) {
+unsigned char ClSound_SetSurround(unsigned int id, unsigned char vol) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -930,7 +930,7 @@ int ClSound_SetSurround(unsigned int id, unsigned char vol) {
     return 1;
 }
 
-int ClSound_SetPan(unsigned int id, unsigned char vol) {
+unsigned char ClSound_SetPan(unsigned int id, unsigned char vol) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -946,7 +946,7 @@ int ClSound_SetPan(unsigned int id, unsigned char vol) {
     return 1;
 }
 
-int ClSound_SetVolume(unsigned int id, unsigned char vol) {
+unsigned char ClSound_SetVolume(unsigned int id, unsigned char vol) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -969,7 +969,7 @@ static inline void SetVol(int i, unsigned char vol) {
     }
 }
 
-int ClSound_SetVolumeScale(unsigned int id, float f) {
+unsigned char ClSound_SetVolumeScale(unsigned int id, float f) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -985,15 +985,14 @@ int ClSound_SetVolumeScale(unsigned int id, float f) {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern float PSVECSquareMag(ClSoundVec *v);
 
-int ClSound_SetPosNearest(unsigned int id, const ClSoundVec *pts, int n) {
+unsigned char ClSound_SetPosNearest(unsigned int id, const Vec *pts, int n) {
     int slot;
     int best;
     int i;
     float bestD;
     float d;
-    ClSoundVec diff;
+    Vec diff;
 
     if (!ClSound_Initialized) {
         return 1;
@@ -1023,7 +1022,7 @@ int ClSound_SetPosNearest(unsigned int id, const ClSoundVec *pts, int n) {
     return 1;
 }
 
-int ClSound_SetPos(unsigned int id, const ClSoundVec *pos) {
+unsigned char ClSound_SetPos(unsigned int id, const Vec *pos) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -1039,9 +1038,9 @@ int ClSound_SetPos(unsigned int id, const ClSoundVec *pos) {
 }
 
 
-int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
+unsigned char ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     int i;
-    ClSoundVec v;
+    Vec v;
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1057,7 +1056,7 @@ int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
 }
 
 /* False while the sound still waits out its start delay. */
-int ClSound_IsReady(unsigned int id) {
+unsigned char ClSound_IsReady(unsigned int id) {
     int i;
     if (!ClSound_Initialized) {
         return 0;
@@ -1102,7 +1101,7 @@ static inline void SoundQueue_Stop(unsigned int id) {
     }
 }
 
-int ClSound_StopAll(void) {
+unsigned char ClSound_StopAll(void) {
     int i;
     if (!ClSound_Initialized) return 1;
     for (i = 0; i < 32; i++) {
@@ -1115,7 +1114,7 @@ int ClSound_StopAll(void) {
     return 1;
 }
 
-int ClSound_StopGroup(unsigned int group) {
+unsigned char ClSound_StopGroup(unsigned int group) {
     int i;
     if (!ClSound_Initialized) return 1;
     for (i = 0; i < 32; i++) {
@@ -1128,7 +1127,7 @@ int ClSound_StopGroup(unsigned int group) {
     return 1;
 }
 
-int ClSound_Stop(unsigned int id) {
+unsigned char ClSound_Stop(unsigned int id) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -1141,7 +1140,7 @@ int ClSound_Stop(unsigned int id) {
     return 1;
 }
 
-int ClSound_FadeOutGroup(unsigned int group, unsigned char speed) {
+unsigned char ClSound_FadeOutGroup(unsigned int group, unsigned char speed) {
     int i;
     unsigned int v;
     if (!ClSound_Initialized) return 1;
@@ -1156,7 +1155,7 @@ int ClSound_FadeOutGroup(unsigned int group, unsigned char speed) {
     return 1;
 }
 
-int ClSound_FadeOut(unsigned int id, unsigned char speed) {
+unsigned char ClSound_FadeOut(unsigned int id, unsigned char speed) {
     int slot;
     unsigned char c;
     if (!ClSound_Initialized) {
@@ -1301,8 +1300,8 @@ unsigned char SoundMgr_Play(unsigned int id) {
  * refresh, the weather variant picker and the fog/listener basis update. The
  * unit owns the listener vectors (.data 0x80495F20..0x80495F48). */
 
-int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned char* volume, unsigned char* pan, unsigned char* surround) {
-    ClSoundVec delta;
+unsigned char ClSound_Calc3DParams(unsigned int id, const Vec* position, unsigned char* volume, unsigned char* pan, unsigned char* surround) {
+    Vec delta;
     float near_distance, far_distance, distance;
     if (!ClSound_Initialized) return 0;
     if (!position) return 0;
@@ -1580,7 +1579,7 @@ extern void ARQInit(void);
 extern void AIInit(void *);
 #include "game/DVDLoad.h"
 /* SDK and C library prototypes; see the note above */
-extern void *memset(void *, int, unsigned long);
+#include "game/types/mem_fns.h"
 
 static inline void LoadSoundFile(const char *name, void **output) {
     DVDFileInfo file;

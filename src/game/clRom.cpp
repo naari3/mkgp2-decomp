@@ -50,7 +50,7 @@ HSD_JObj *JObj_GetChild(HSD_JObj *self)
     return self->child;
 }
 
-HSD_DObj *DObj_GetNext(HSD_DObj *self)
+struct DObjView *DObj_GetNext(struct DObjView *self)
 {
     if (self != 0) {
         return self->next;
@@ -110,7 +110,7 @@ clRom::clRom(const char *name)
     }
 }
 
-extern "C" void *DVDFile_LoadSync(char *path) {
+extern "C" void *DVDFile_LoadSync(const char *path) {
     int size = (DVDLoad_GetFileLength(path) + 0x1F) & ~0x1F;
     void *buf = AllocArray(size);
 

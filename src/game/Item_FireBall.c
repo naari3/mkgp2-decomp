@@ -331,8 +331,6 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
 }
 
 #include "game/types/math_fns.h"
-#include "game/Mtx_TransposeToMtx44.h"
-#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/ItemDispose.h"
 
 static inline void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w)

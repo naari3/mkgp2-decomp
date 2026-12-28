@@ -98,7 +98,7 @@ static inline float HighBeam_Scale(ItemObject *self)
     return 1.5f * KartFxParam_GetConst1p5(((BombWork *)self->work)->driver);
 }
 
-void HighBeamItem_UpdateBeam(ItemObject *self, void *mtx)
+void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4])
 {
     BombWork *w = (BombWork *)self->work;
     float m[4][4];
@@ -356,7 +356,6 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self)
 
 #include "game/types/MtxTypes.h"
 
-extern void Mtx_Lerp(Mtx *dst, Mtx *a, Mtx *b, float t); /* MathLib.c defines it on float[3][4]; this unit passes its Mtx */
 
 void HighBeamItem_Tick(ItemObject *self)
 {
@@ -441,11 +440,11 @@ void HighBeamItem_Tick(ItemObject *self)
             Matrix4_Identity(local);
             Mtx44_Scale_Uniform(1.5f, local, local);
             Matrix4_Multiply(m, local, m);
-            Mtx_TransposeFromMtx44(&m34, m);
-            Mtx_Lerp((Mtx *)self->sprite.matrix, &m34, (Mtx *)self->sprite.matrix, self->common.u14.tether);
-            Mtx44_GetTranslation_RowMajor(&self->position, (Mtx *)self->sprite.matrix);
+            Mtx_TransposeFromMtx44(m34, m);
+            Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.u14.tether);
+            Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
             self->scale = 1.5f * KartFxParam_GetConst1p5(self->common.driver);
-            HighBeamItem_UpdateBeam(self->common.child, (Mtx *)self->sprite.matrix);
+            HighBeamItem_UpdateBeam(self->common.child, self->sprite.matrix);
             break;
         }
         break;

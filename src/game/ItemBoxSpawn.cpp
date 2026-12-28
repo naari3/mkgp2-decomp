@@ -7,13 +7,13 @@
 
 #include "game/types/operator_new.h"
 
-extern "C" clItemBox *clItemBox_FactoryCreate(const ItemBoxSpawnEntry *entry) {
+extern "C" clItemBox *clItemBox_FactoryCreate(const SpawnRow *entry) {
     if (entry->flags & 1) {
         return new clItemBox(entry->x, entry->z);
     }
     return new clItemBox(entry->x, entry->y, entry->z);
 }
 
-unsigned char IsSpawnTableTerminator(const ItemBoxSpawnEntry *entry) {
+unsigned char IsSpawnTableTerminator(const SpawnRow *entry) {
     return (entry->flags >> 1) & 1;
 }

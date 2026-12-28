@@ -27,7 +27,7 @@ struct clCGameWC : clCGame {
     unsigned char cleared; /* reached the goal in time */
     unsigned char pad43;
     int resultFrame;       /* frames since finishing; the result is shown at 0 */
-    unsigned char x48, pad49[3];
+    unsigned char x48, pad49[3]; /* x48: only cleared in the constructor */
     clCGameWC();
 };
 #endif /* GAME_TYPES_CLCGAMEWC_H */

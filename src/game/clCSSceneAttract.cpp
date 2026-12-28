@@ -244,7 +244,7 @@ struct CourseItemEvent {
 
 /* clCSPartsSales2's camera reels are clACamera (Begin/End are Ready/Render).
  * Typed as clACamera, the unit emits clACamera's inline destructor ahead of
- * clMenuInputSingleton_Dtor instead of after it, so this view stays. */
+ * teSingleton<clMenuInput>'s destructor instead of after it, so this view stays. */
 class RaceCam : public VObj {
 public:
     virtual ~RaceCam();
@@ -291,7 +291,8 @@ struct AttractScriptEntry {
 class clCSPartsSales2;
 
 void clCSSceneAttract_DebugPrint(void);
-void *clCSSceneAttract_Create(void);
+struct clSceneInterface;
+struct clSceneInterface *clCSSceneAttract_Create(void);
 extern "C" void clCSPartsSales2_LoadModeModel(clCSPartsSales2 *self, int mode);
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 
@@ -567,7 +568,7 @@ struct SprInst {
 
 static inline TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key);
 
-extern "C" void G2D_Begin(int mode);
+extern "C" void G2D_Begin(unsigned int mode);
 extern "C" void G2D_End(void);
 
 /* The attract parts' resources: scene objects and sprite textures cached
@@ -1171,7 +1172,7 @@ inline void clCSPartsNamcam::Update() {
     float fade;
     NamCamCapture *cam;
     unsigned int info[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
-    void *handle;
+    char *handle;
 
     if (state == STATE_DONE) {
         return;
@@ -3155,7 +3156,7 @@ void clCSPartsNamcam2::Update() {
     float fade;
     NamCamCapture *cam;
     char info[0xC];
-    void *handle;
+    char *handle;
 
     if (state == STATE_DONE) {
         return;
@@ -3263,7 +3264,7 @@ clCSPartsNamcam2::~clCSPartsNamcam2() {
 unsigned char clCSPartsNamcam2::IsDone() {
     return state == STATE_DONE;
 }
-extern "C" void *clCSSceneAttract_Create(void) {
+extern "C" struct clSceneInterface *clCSSceneAttract_Create(void) {
     return new clCSSceneAttract;
 }
 extern "C" void clCSSceneAttract_DebugPrint(void) {
@@ -3762,7 +3763,7 @@ inline clCSPartsExplain::clCSPartsExplain()
     lobjs = 0;
     scene = 0;
     clItemBoxManager_GetOrCreate((void *)kDemoCoinTable);
-    CoinSystem_Init((CoinSpawn *)kDemoCoinTable, 2);
+    CoinSystem_Init((SpawnRow *)kDemoCoinTable, 2);
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();

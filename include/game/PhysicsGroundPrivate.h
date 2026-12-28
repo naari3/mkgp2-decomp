@@ -18,7 +18,7 @@ extern "C" {
 double cos(double);
 double sin(double);
 void QuadFrame_FromPackedCorners(float *, float *, float *);
-void Mtx34_Orthonormalize(void *);
+void Mtx34_Orthonormalize(float (*m)[4]);
 }
 
 #endif

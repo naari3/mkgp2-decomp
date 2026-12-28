@@ -19,7 +19,7 @@ struct JyugemuReverseFlag {
     ~JyugemuReverseFlag();
     int Tick();
     int Render();
-    void SetState(unsigned char state);
+    void SetReversing(unsigned char reversing); /* 1 while the kart drives the wrong way: the flag shows after 180 frames */
 };
 
 #endif /* GAME_TYPES_JYUGEMUREVERSEFLAG_H */

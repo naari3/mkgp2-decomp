@@ -5,7 +5,7 @@
 #include "game/types/MJObj.h"
 #include "game/types/MObjView.h"
 #include "game/types/MObjClassView.h"
-#include "game/types/ModelDesc.h"
+#include "game/types/AnimRow.h"
 
 
 typedef struct HSD_TExp HSD_TExp;
@@ -62,8 +62,8 @@ void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b, float a)
     }
 }
 
-void clModelM_Construct(ModelDesc *desc, void **outModel, void **outJObj) {
-    void *jobj;
+void clModelM_Construct(AnimRow *row, struct HSD_JObj **outModel, struct HSD_JObj **outJObj) {
+    struct HSD_JObj *jobj;
     void *heap;
     char *model;
     char *saved;
@@ -73,15 +73,15 @@ void clModelM_Construct(ModelDesc *desc, void **outModel, void **outJObj) {
     HSD_MObjSetDefaultClass(&g_mobj1ClassInfo);
     saved = g_mobjLoadOwner;
     g_mobjLoadOwner = model + 0x88;
-    jobj = HSD_JObjLoadJoint(desc->jobjDesc);
-    HSD_JObjAddAnimAll(jobj, desc->animJoint != 0 ? *desc->animJoint : 0,
-                desc->matAnimJoint != 0 ? *desc->matAnimJoint : 0,
-                desc->shapeAnimJoint != 0 ? *desc->shapeAnimJoint : 0);
+    jobj = HSD_JObjLoadJoint(row->descriptor);
+    HSD_JObjAddAnimAll(jobj, row->joint != 0 ? *row->joint : 0,
+                row->material != 0 ? *row->material : 0,
+                row->shape != 0 ? *row->shape : 0);
     HSD_JObjAddChild(model, jobj);
     HSD_MObjSetDefaultClass(heap);
     g_mobjLoadOwner = saved;
     *outJObj = jobj;
-    *outModel = model;
+    *outModel = (struct HSD_JObj *)model;
 }
 
 void MObj1_ClassInit(void) {

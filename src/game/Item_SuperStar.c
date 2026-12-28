@@ -3,7 +3,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"

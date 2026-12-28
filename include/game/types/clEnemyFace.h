@@ -52,7 +52,7 @@ clCamera *GetCourseScene3D(void);
 unsigned char IsRaceStarted(void);
 #include "game/KartItem.h"
 #include "game/SpriteHandle.h"
-int GetDisplayBufferIndex(KartDriver *k);
+int GetDisplayBufferIndex(void);
 #include "game/FaceEffect.h"
 }
 

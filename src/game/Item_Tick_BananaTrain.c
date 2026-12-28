@@ -19,7 +19,6 @@ struct KartDriver;
 #include "game/ItemAlias.h"
 struct Vec;
 #include "game/ItemObjectManager.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemStateInline.h"
 #include "game/DrawEffectSpriteFx.h"
 

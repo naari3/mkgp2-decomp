@@ -16,7 +16,7 @@ typedef struct TextEntry {
 /* The size of the entry table; DrawText fills at most DISPLAY_TEXT_ENTRIES - 1. */
 enum DisplayTextLimit { DISPLAY_TEXT_ENTRIES = 128 };
 
-/* The debug text console (DisplayContext_Init/_Dtor, 0xD8 bytes): the OS
+/* The debug text console (0xD8 bytes): the OS
  * font buffer, the text entry table and the GX state DisplayContext_Flush
  * saves and restores around drawing it. */
 typedef struct DisplayContext DisplayContext;

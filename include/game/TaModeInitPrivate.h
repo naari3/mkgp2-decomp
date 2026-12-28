@@ -89,7 +89,7 @@ extern PathManager *g_raceRankingPathObject;
 void SetSyncTarget(int target);
 #include "game/clGame.h"
 void RaceScene_ClearPlayerSlotPointers(void);
-void SetResourceLoadingFlag(int flag);
+void SetResourceLoadingFlag(unsigned char flag);
 void SceneDrawList_Init(void);
 #include "game/TransitionEffect.h"
 void ClRomTable_ClearPaths(void);
@@ -97,7 +97,8 @@ void ItemObjectManager_Init(void);
 void VfxSlotMgr_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 #include "sysdolphin/baselib/lobj.h"
-void CoinSystem_Init(int table, int mode);
+struct SpawnRow;
+int CoinSystem_Init(struct SpawnRow *table, int mode);
 int GetKartStartSlot(int displayIdx);
 struct KartDriver;
 void *CourseData_GetDefaultPathKey_Safe(void);
@@ -107,14 +108,14 @@ void AutoDrivePath_Load(void);
 void PreloadEffectResources(int set);
 
 void PreloadItemResources(int item);
-int Item_GetResourceId(int item);
+int Item_GetResourceId(int itemDestId);
 unsigned char PreloadResource(int id);
 void PlayStats_OnRaceSceneInit_Stub(void);
 void DebugPrintf(const char *fmt, ...);
 #include "game/Tachometer.h"
 #include "game/HitMessageOverlay.h"
 long long OSGetTime(void);
-int TEXPalette_GetTotalLoadedSize(void);
+unsigned int TEXPalette_GetTotalLoadedSize(void);
 #include "game/CardReward.h"
 }
 

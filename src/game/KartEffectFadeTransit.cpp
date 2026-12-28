@@ -53,7 +53,7 @@ void KartEffectFadeTransit::Tick()
 
 /* car.cpp asks this whether a drift should shake the wheel, passing the
  * fade object and the drift time; in the shipped game it always says no. */
-extern "C" unsigned char KartEffectFade_CheckDriftShake(void)
+extern "C" unsigned char KartEffectFade_CheckDriftShake(void *obj, float t)
 {
     return 0;
 }

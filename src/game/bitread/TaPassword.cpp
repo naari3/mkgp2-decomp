@@ -96,10 +96,10 @@ int TaPassword_GetChara(void) {
     return -1;
 }
 
-void TaPassword_GetName(short *dest) {
+void TaPassword_GetName(unsigned short *dest) {
     if (g_taPasswordValid) {
         int i;
-        short *out = dest;
+        unsigned short *out = dest;
         for (i = 0; i < 5 && i < 5; i++) {
             out[i] = CardChar_ToGlyphCode(ReadBits(g_taPasswordFieldStart[i], g_taPasswordFieldBits[i]));
         }
@@ -111,17 +111,17 @@ void TaPassword_ClearSavedText(void) {
     g_taPasswordSaved = 0;
 }
 
-void *TaPassword_GetSavedText(void) {
-    void *p = g_taPasswordSavedText;
+char *TaPassword_GetSavedText(void) {
+    char *p = (char *)g_taPasswordSavedText;
     if (g_taPasswordSaved) {
         return p;
     }
     return 0;
 }
 
-void *TaPassword_GetText(void) {
+char *TaPassword_GetText(void) {
     if (g_taPasswordValid) {
-        return g_taPasswordText;
+        return (char *)g_taPasswordText;
     }
     return 0;
 }

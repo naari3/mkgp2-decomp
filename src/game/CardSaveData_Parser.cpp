@@ -605,7 +605,7 @@ extern "C" int Items_ResolveOwnedAlias(LegacyCardData* self, int slot) {
 }
 extern "C" unsigned char Items_PlayerOwnsAnyAlias(LegacyCardData* self, int wanted, unsigned char aliasMode) {
     signed char wantedFlag = 0;
-    int wantedSource = ItemAlias_DestToSource((unsigned char)wanted, (unsigned char*)&wantedFlag);
+    int wantedSource = ItemAlias_DestToSource((unsigned char)wanted, &wantedFlag);
     for (int i = 0; i < 60; ++i) {
         if (self->items[i] == 1) {
             int resolved = Resolve(self, i);
@@ -613,7 +613,7 @@ extern "C" unsigned char Items_PlayerOwnsAnyAlias(LegacyCardData* self, int want
             if (0 == aliasMode) { if (wanted == resolved) found = 1; }
             else {
                 signed char resolvedFlag = 0;
-                int source = ItemAlias_DestToSource((unsigned char)resolved, (unsigned char*)&resolvedFlag);
+                int source = ItemAlias_DestToSource((unsigned char)resolved, &resolvedFlag);
                 if (source == wantedSource) {
                     if (1 == resolvedFlag && (signed char)wantedFlag == 0) found = 1;
                     else if ((signed char)resolvedFlag == 0 && (signed char)0 == wantedFlag) found = 1;

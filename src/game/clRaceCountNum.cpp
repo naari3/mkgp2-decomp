@@ -34,7 +34,7 @@ struct clRaceCountNum : clCTaskInterface {
 
 clRaceCountNum::~clRaceCountNum() {}
 
-extern "C" clRaceCountNum *clRaceCountNum_Create(int kind, int layer, int id) {
+extern "C" struct clCTaskInterface *clRaceCountNum_Create(int kind, int layer, int id) {
     return new clRaceCountNum(kind, layer, id);
 }
 

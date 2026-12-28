@@ -5,19 +5,13 @@
  * the voice queue, the per-kart call triggers the item code reports to,
  * and the live (network sync) voice stream. Only the functions other
  * files call are declared here.
- *
- * RaceVoice.cpp itself does not include this header: two declarations are
- * the callers' view, which the target shows differs from the definition.
- *   - RaceVoice_OnItemHitKart is defined with (short item, unsigned char
- *     childHit), but every caller passes item as an int (the callers sign-extend
- *     ItemAlias_HitRemapLookup's short result), and C++ callers pass childHit as
- *     a bool (normalised at the call).
- *   - RaceVoice_IsSilent is defined returning unsigned int, but callers
- *     test only the low byte. */
+ */
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+#include "game/types/c_bool.h"
 
 struct KartDriver;
 struct CarObject;
@@ -37,7 +31,7 @@ int RaceVoice_RestartIntro(int unused);
 int VoiceStream_Play(int id);
 int VoiceStream_Poll(void);
 int PlaySoundDSP(int soundId);
-unsigned char RaceVoice_IsSilent(void);
+bool RaceVoice_IsSilent(void);
 void RaceVoice_LiveTestButton(void);
 int RaceVoice_PlaySyncRecvVoice(void);
 
@@ -45,11 +39,7 @@ int RaceVoice_PlaySyncRecvVoice(void);
 int RaceVoice_OnItemUse(int kart, int item);
 void RaceVoice_OnItemMove(void *pos);
 int RaceVoice_OnItemBlocked(struct KartDriver *kart, struct KartDriver *target);
-#ifdef __cplusplus
-int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, int item, bool childHit);
-#else
-int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, int item, unsigned char childHit);
-#endif
+int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, short item, bool childHit);
 int RaceVoice_OnItemDeflected(struct KartDriver *kart, struct KartDriver *target);
 int RaceVoice_OnItemHeld(struct KartDriver *kart, struct KartDriver *target);
 

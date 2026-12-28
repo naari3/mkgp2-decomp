@@ -843,7 +843,7 @@ extern int g_goalFanfarePlayerId;
 extern OSTime g_goalFanfarePhaseTime, g_goalCloseCallTime;
 
 extern RaceVoiceCourseLine *g_voiceCupLongRoundTable;
-extern unsigned char CarObject_GetDrift(void *item, float *timer);
+extern unsigned char CarObject_GetDrift(struct clCarObject *__restrict self, float *__restrict outTime);
 const int kVoiceFinalLapCheckpointByTotalLaps[8] = {-1, -1, -1, 1, 2, 3, 4, 4};
 const int kVoiceMidRaceCheckpointByTotalLaps[8] = {-1, -1, 0, 1, 2, -1, 3, 4};
 extern OSTime g_voiceTickTime;
@@ -1028,11 +1028,11 @@ int RaceVoice_SetRivalPair(KartDriver *a, KartDriver *b);
 int RaceVoice_OnItemHeld(KartDriver *kart, KartDriver *target);
 int RaceVoice_OnItemDeflected(KartDriver *kart, KartDriver *target);
 int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target);
-int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, unsigned char childHit);
+int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, short item, bool childHit);
 int RaceVoice_OnItemHitWall(KartDriver *kart);
 void VoiceSystem_CountCoinStreak(void);
 void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps);
-unsigned int RaceVoice_IsSilent(void);
+bool RaceVoice_IsSilent(void);
 int PlaySoundDSP(int soundId);
 int VoiceStream_Play(int id);
 void RaceVoice_LiveTestButton(void);
@@ -1522,9 +1522,9 @@ int Race_PerFrameTickAndAudio(void) {
         for (k = 0; k < 8; entries++, k++) {
             entry = entries;
             if (entry->id != -1) {
-                float *matrix = entry->kart->GetKartRootMtx();
-                entry->lastX = matrix[3];
-                entry->lastZ = matrix[11];
+                float (*matrix)[4] = entry->kart->GetKartRootMtx();
+                entry->lastX = matrix[0][3];
+                entry->lastZ = matrix[2][3];
                 entry->present = 0;
                 entry->lastItem = -1;
                 entry->itemClass = 0;
@@ -2022,8 +2022,8 @@ int PlaySoundDSP(int soundId) {
     return 1;
 }
 
-unsigned int RaceVoice_IsSilent(void) {
-    return (g_currentVoiceStreamHandle == -1) ? 1 : 0;
+bool RaceVoice_IsSilent(void) {
+    return g_currentVoiceStreamHandle == -1;
 }
 
 void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps) {
@@ -2082,7 +2082,7 @@ int RaceVoice_OnItemHitWall(KartDriver *kart) {
 /* Queues one of two or three alternative lines, picked by the voice tick. */
 /* childHit: the item's child made the hit (NebanebaOil's spill); the call
  * then uses lines 0x1ED/0x1EE and RaceVoice_TickChildHitCall. */
-int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, unsigned char childHit) {
+int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bool childHit) {
     short voice;
     clCarObject *held;
     if (!g_voiceSystemInitDone) return 0;
@@ -3881,7 +3881,7 @@ void RaceVoice_TickReactionCalls(void) {
         }
     }
     if (g_gameMode == GAMEMODE_GP) {
-        void *item = g_raceEntryArray[g_voiceTopParticipantEntry].car;
+        struct clCarObject *item = g_raceEntryArray[g_voiceTopParticipantEntry].car;
         if (item != 0 && CarObject_GetDrift(item, &timer)) {
             if (!g_voiceBoostCallPlayed && timer >= 3.0f &&
                 VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character, g_raceEntryArray[g_voiceTopParticipantEntry].id, 1), 0x1E, 0, 1)) {
@@ -4373,9 +4373,9 @@ RaceEntry *RaceVoice_FindEntryByPlayer(int player) {
 /* line: x1, z1, x2, z2 of a checkpoint segment in the course tables. */
 unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry) {
     Seg *s = (Seg *)line;
-    float *m = entry->kart->GetKartRootMtx();
-    float px = m[3];
-    float pz = m[11];
+    float (*m)[4] = entry->kart->GetKartRootMtx();
+    float px = m[0][3];
+    float pz = m[2][3];
     float qx = entry->lastX;
     float qz = entry->lastZ;
     float sx, dx, sz, dz, den, ox, oz, t, u;
@@ -4410,7 +4410,7 @@ unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry) {
  * self itself and karts the item bus hides. KartDistanceAhead is the same
  * in front, within 900. */
 float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
-    float *m;
+    float (*m)[4];
     float dist;
     float sideDot;
     float fwdDot;
@@ -4428,19 +4428,19 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
     }
     m = self->GetKartRootMtx();
     other->GetJointPosition(-1, &v);
-    v.x -= m[3];
+    v.x -= m[0][3];
     v.y = 0.0f;
-    v.z -= m[11];
+    v.z -= m[2][3];
     dist = PSVECMag(&v);
     if (PSVECMag(&v) > 500.0f) {
         return -1.0f;
     }
-    side.x = m[0];
+    side.x = m[0][0];
     side.y = 0.0f;
-    side.z = m[8];
-    fwd.x = m[2];
+    side.z = m[2][0];
+    fwd.x = m[0][2];
     fwd.y = 0.0f;
-    fwd.z = m[10];
+    fwd.z = m[2][2];
     PSVECNormalize(&v, &v);
     PSVECNormalize(&side, &side);
     PSVECNormalize(&fwd, &fwd);
@@ -4457,7 +4457,7 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
 }
 
 float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
-    float *m;
+    float (*m)[4];
     float dist;
     float sideDot;
     float fwdDot;
@@ -4475,19 +4475,19 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
     }
     m = self->GetKartRootMtx();
     other->GetJointPosition(-1, &v);
-    v.x -= m[3];
+    v.x -= m[0][3];
     v.y = 0.0f;
-    v.z -= m[11];
+    v.z -= m[2][3];
     dist = PSVECMag(&v);
     if (PSVECMag(&v) > 900.0f) {
         return -1.0f;
     }
-    side.x = m[0];
+    side.x = m[0][0];
     side.y = 0.0f;
-    side.z = m[8];
-    fwd.x = m[2];
+    side.z = m[2][0];
+    fwd.x = m[0][2];
     fwd.y = 0.0f;
-    fwd.z = m[10];
+    fwd.z = m[2][2];
     PSVECNormalize(&v, &v);
     PSVECNormalize(&side, &side);
     PSVECNormalize(&fwd, &fwd);

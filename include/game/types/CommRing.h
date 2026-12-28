@@ -35,7 +35,7 @@ typedef struct CommRingEntry {
     /* 0xA0 */ CommCpuSlot cpus[2];
     /* 0xD0 */ float timeRemaining;
     /* 0xD4 */ unsigned char rankNibbles[2];
-    /* 0xD6 */ unsigned char lap[4];
+    /* 0xD6 */ signed char lap[4];
     /* 0xDA */ unsigned char padDA[2];
 } CommRingEntry;
 

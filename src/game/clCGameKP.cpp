@@ -105,7 +105,7 @@ struct KoopaFireball;
 struct CoinShell;
 void Shell_UpdateState(CoinShell *self);
 class clMenuInput;
-void CGameCoin_ProcessInput(clMenuInput *s); /* types/CoinInput.h defines it inline; this unit calls it out of line */
+void CGameCoin_ProcessInput(InputState *s); /* types/CoinInput.h defines it inline; this unit calls it out of line */
 
 }
 
@@ -1533,7 +1533,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
         rival->Update(0.0f);
-        ChallengeGoalCamera_Update(goalCam, scene, kartMtx[0]);
+        ChallengeGoalCamera_Update(goalCam, scene, kartMtx);
     }
 
     ClSound_UpdateListenerFromCourseCamera();
@@ -1608,7 +1608,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 }
                 rival->StartPose();
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());
-                scene->SetMode(1);
+                scene->SetMode(CAMERA_ORBIT);
                 RaceSound_OnFinish(0);
                 g_lakituStartAnimDone = 0;
             }

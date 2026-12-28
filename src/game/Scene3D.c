@@ -104,7 +104,7 @@ clCamera::clCamera(const char *name) {
     pointCount = 0;
     recording = 0;
     flag9 = 0;
-    mode = 0;
+    mode = CAMERA_FOLLOW;
     angle = 0.0f;
     radius = 0.0f;
     nearClip = 0.0f;
@@ -180,7 +180,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     vector.z = matrix[11];
     SetInterest(&vector);
 
-    if (this->mode == 1) {
+    if (this->mode == CAMERA_ORBIT) {
         float a;
         double radians;
         x = -(this->radius * (float)sin((float)(0.017453292519943295 * this->angle)));
@@ -206,7 +206,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     vector.x = x;
     vector.y = y;
     vector.z = z;
-    if (this->mode == 1) {
+    if (this->mode == CAMERA_ORBIT) {
         vector.x += matrix[3];
         vector.y += matrix[7];
         vector.z += matrix[11];

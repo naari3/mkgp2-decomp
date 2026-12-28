@@ -24,8 +24,6 @@ unsigned char IsDisplayModeEnabled(int mode)
 
 } /* extern "C" */
 
-/* The symbol keeps the name CObj_SetMode (tools/extab_user_renames.json),
- * which C units could still call. */
 int clCamera::SetMode(unsigned char value)
 {
     mode = value;

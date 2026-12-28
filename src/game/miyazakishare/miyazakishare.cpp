@@ -605,11 +605,7 @@ extern "C" HSD_MObj *DObjGetMObj(HSD_DObj *dobj) {
 extern "C" HSD_DObj *DObjGetNext(HSD_DObj *dobj) {
     return dobj ? dobj->next : 0;
 }
-typedef struct FlagObj {
-    void *parent;
-    unsigned int flags;
-} FlagObj;
-extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags);
+extern "C" void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 extern "C" {
@@ -778,13 +774,17 @@ static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, Vec *out
 
 extern "C" {
 
-int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *radius);
+struct HSD_JObj;
+struct HSD_DObj;
+unsigned char DObj_GetBoundingSphere(struct HSD_JObj *, struct HSD_DObj *, Vec *, float *);
 
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi);
 
-int JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max);
+unsigned char JObjTree_GetBounds(struct HSD_JObj *root, Vec *min, Vec *max);
 
-int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
+struct HSD_JObj;
+struct HSD_PObj;
+unsigned char DList_GetWorldQuad(struct HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 
 /* LUT_Sin12Bit
  *
@@ -875,8 +875,7 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
 }
 
 /* Return the first quad, accepting quads and four vertices of a strip. */
-int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj,
-                  Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3) {
+unsigned char DList_GetWorldQuad(HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3) {
     Vec v[4];
     unsigned int collected;
     unsigned char *display, *p, *end;
@@ -926,7 +925,7 @@ int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj,
 }
 
 /* Extract world-space faces, reversing winding and alternating strip parity. */
-int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, SpecialFaceSource *faces, int capacity) {
+int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource *faces, int capacity) {
     unsigned int size;
     Vec v[4];
     SpecialFaceSource *face;
@@ -1011,7 +1010,7 @@ int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, SpecialFaceSource *face
     return count;
 }
 
-int DList_GetWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuadInfo *out, int capacity) {
+int DList_GetWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuadInfo *out, int capacity) {
     Vec pos[4];
     unsigned char *end;
     DListQuadInfo *quad;
@@ -1088,7 +1087,7 @@ int DList_GetWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuadInfo *out, int
  * natural: &out[count] (count already numbers the quads). 12-27, lane 2:
  * that, a separate quad index, and `DListQuad *q = &out[count];` taken in
  * the loop all change this function by 28 lines. */
-unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
+unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuad *out) {
     int i;
     Vec pos[4];
     DListQuad *dest;
@@ -1173,7 +1172,7 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad
     return 0;
 }
 
-int JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
+unsigned char JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
     HSD_JObj *jobj;
     HSD_DObj *dobj;
     int depth;
@@ -1242,7 +1241,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi) {
     return 1;
 }
 
-int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *radius) {
+unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *radius) {
     Vec v = {0.0f, 0.0f, 0.0f};
     Vec lo = {0.0f, 0.0f, 0.0f};
     Vec hi = {0.0f, 0.0f, 0.0f};
@@ -1293,7 +1292,7 @@ int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *radius) {
     return 1;
 }
 
-unsigned int DList_CountFaces(DListPObj *pobj) {
+unsigned int DList_CountFaces(struct HSD_PObj *pobj) {
     unsigned int count;
     unsigned char *p;
     unsigned char *start;
@@ -1342,7 +1341,7 @@ unsigned int DList_CountFaces(DListPObj *pobj) {
     return count;
 }
 
-int DList_CountVertices(DListPObj *pobj) {
+int DList_CountVertices(struct HSD_PObj *pobj) {
     unsigned int count;
     unsigned char *p;
     unsigned char *end;
@@ -1372,7 +1371,7 @@ int DList_CountVertices(DListPObj *pobj) {
     return count;
 }
 
-unsigned char DList_GetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count) {
+unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
     unsigned char *p;
     unsigned char *end;
@@ -1417,7 +1416,7 @@ unsigned char DList_GetIndices(DListPObj *pobj, int attr, unsigned short *indice
     return 1;
 }
 
-int DList_SetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count) {
+int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
     unsigned char *p;
     unsigned char *end;
@@ -1462,7 +1461,7 @@ int DList_SetIndices(DListPObj *pobj, int attr, unsigned short *indices, int cou
     return 1;
 }
 
-unsigned char DList_SetSequentialIndices(DListPObj *pobj, int attr) {
+unsigned char DList_SetSequentialIndices(struct HSD_PObj *pobj, int attr) {
     int idx;
     unsigned char *p;
     unsigned char *end;
@@ -1634,17 +1633,17 @@ extern "C" {
  * from MObj_SetRenderModeFlags down to AdjustColorMObj_SetupTev (0x8018201C). */
 /* Sets render-mode flags on a material, first clearing the diffuse (0x3)
  * or alpha (0x6000) mode group a new flag replaces. */
-extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags) {
-    if (obj == 0) {
+extern "C" void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags) {
+    if (mobj == 0) {
         return;
     }
     if (flags & 3) {
-        obj->flags &= ~3;
+        mobj->rendermode &= ~3;
     }
     if (flags & 0x6000) {
-        obj->flags &= ~0x6000;
+        mobj->rendermode &= ~0x6000;
     }
-    obj->flags |= flags;
+    mobj->rendermode |= flags;
 }
 
 extern "C" int MObjDefaultClass_Override(void) {
@@ -1663,20 +1662,20 @@ extern "C" void MObjDefaultClass_Restore(void) {
     }
 }
 
-extern "C" void SetMObjFlag(HSD_MObj *mobj, int v) {
+extern "C" void SetMObjFlag(HSD_MObj *mobj, unsigned char v) {
     if (hsdObjIsDescendantOf(mobj, &g_adjustColorMObjClass)) {
         mobj->x23 = v;
     }
 }
 
-extern "C" void SetJObjDObjsFlag(HSD_JObj *jobj, int v) {
+extern "C" void SetJObjDObjsFlag(HSD_JObj *jobj, unsigned char v) {
     HSD_DObj *dobj;
     for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = DObjGetNext(dobj)) {
         SetMObjFlag(DObjGetMObj(dobj), v);
     }
 }
 
-extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, int v) {
+extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char v) {
     if (jobj == 0) {
         return;
     }

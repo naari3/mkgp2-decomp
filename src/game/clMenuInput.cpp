@@ -29,7 +29,7 @@ void ServiceMenuOpen_Set(unsigned char value);
 
 clMenuInput::~clMenuInput() {}
 
-extern "C" void *OpenFullServiceMenu(void)
+extern "C" struct clJobRunner *OpenFullServiceMenu(void)
 {
     ServiceMenuOpen_Set(1);
     SetSyncTarget(SYNC_SERVICE_MENU);

@@ -6,7 +6,6 @@
  * reuses CoinCounter from RsContinue00.cpp out of line and waits for the
  * host PCB through a clCSPartsContPlayerBT.
  */
-#define SPRITEHANDLE_ALPHA_INT /* SpritePairOwner.h below declares the int form */
 #include "game/ItemDisplay.h"
 #include "game/ChoicePanelClass.h"
 #include "game/ChoicePanel.h"
@@ -174,7 +173,7 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
     }
 }
 
-extern "C" clRsContinueTaskBT *clRsContinueTaskBT_Create(int id) { return new clRsContinueTaskBT(id); }
+extern "C" struct clMnTaskInterface *clRsContinueTaskBT_Create(int id) { return new clRsContinueTaskBT(id); }
 
 void clRsContinueTaskBT::Finish() { delete this; }
 

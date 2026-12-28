@@ -162,7 +162,7 @@ clGameMain::~clGameMain() {
  * Cups 9..16 go to the mini-game path. Otherwise it refreshes the player
  * record, saves the backup, and creates the BtMode / TaMode / RaceScene
  * child for the current game mode. */
-extern "C" void *GameMode_DispatchSceneInit(void) {
+extern "C" struct clJobRunner *GameMode_DispatchSceneInit(void) {
     clRankLog *rec;
 
     RoundResult_Destroy();

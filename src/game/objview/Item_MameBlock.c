@@ -104,6 +104,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     Vec root;
     Vec joint;
     int result;
+    short alias;
     DrawEffect *effect;
     Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(state->target));
     switch (self->step) {
@@ -148,8 +149,8 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             KartItem_ApplyEffectToTarget(self, state->target, result);
             switch (result) {
             case ITEMCOLL_HIT:
-                result = ItemAlias_HitRemapLookup(self->kind);
-                RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), result, 0);
+                alias = ItemAlias_HitRemapLookup(self->kind);
+                RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), alias, 0);
                 ItemHit_Dispatch(self, 0, &self->position, state->target);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 effect = DrawEffect_SpawnDirect(Effect_KartJoint15_Res7B_Update);

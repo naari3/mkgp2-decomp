@@ -12,6 +12,10 @@ extern "C" {
 
 struct VfxSlot;
 void VfxSlot_BindResourceEx(struct VfxSlot *slot, unsigned int res, int flags);
+void VfxSlot_BindResource(struct VfxSlot *slot, int res);
+void VfxSlot_SetMatrixSourceEnabled(struct VfxSlot *slot, signed char enabled);
+void VfxSlot_SetRotationXYZFromVec(struct VfxSlot *slot, Vec rot);
+void VfxSlot_SetRotationXYZ(struct VfxSlot *slot, float x, float y, float z);
 void VfxSlot_Release(struct VfxSlot *slot);
 void VfxSlot_ResolveJoint(struct VfxSlot *slot, const char *name);
 void VfxSlot_SetAnimFrame(struct VfxSlot *slot, float frame);

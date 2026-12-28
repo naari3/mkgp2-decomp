@@ -51,7 +51,7 @@ int SpriteAnim_SeekEnd(struct Sprite *s);
 const char *SpriteAnim_GetName(struct Sprite *s);
 unsigned char SpriteAnim_Sample(struct Sprite *s, int wanted, struct SpriteAnimSample *out);
 short *SpriteAnim_FindParam(struct Sprite *s, short key);
-int Sprite_SetAnimParam(struct Sprite *s, short key, short val);
+int Sprite_SetAnimParam(struct Sprite *, short key, const short value);
 
 /* The immediate sprite slot (SprSlot_Create, then the setters, then
  * SprSlot_Commit). */

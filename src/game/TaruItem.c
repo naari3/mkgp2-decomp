@@ -3,7 +3,6 @@
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/ItemObjectManager.h"
-#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/Vec.h"
@@ -219,7 +218,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        (short)ItemAlias_HitRemapLookup(self->kind), 0);
+                        ItemAlias_HitRemapLookup(self->kind), 0);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {

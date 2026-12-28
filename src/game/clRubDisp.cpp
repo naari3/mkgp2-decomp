@@ -21,8 +21,7 @@ const int kItemBannerResIds[4][2] = {
 const float kItemBannerOffsets[4][2] = {
     { 81.0f, 9.0f }, { 84.0f, 10.0f }, { 81.0f, 16.0f }, { 86.0f, 4.0f },
 };
-/* Not from ItemAlias.h, which takes unsigned char *: this caller's out value is an int. */
-int ItemAlias_DestToSource(int item, int *out);
+#include "game/ItemAlias.h"
 }
 
 struct clRubBack {
@@ -102,7 +101,7 @@ clRubMark::~clRubMark() {
 }
 
 void clRubMark::Show(int id) {
-    int tmp;
+    signed char tmp;
     int src = ItemAlias_DestToSource((unsigned char)id, &tmp);
     if (src != 0x2E && src != 0x2F && src != 0x30 && src != 0x31) {
         for (int i = 0; i < 4; i++) {
@@ -111,7 +110,7 @@ void clRubMark::Show(int id) {
         }
         active = 0;
     } else if (!active) {
-        int vis;
+        unsigned char vis;
         active = 1;
         item = src;
         frame = 0;

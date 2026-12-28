@@ -250,7 +250,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
  * it left the flying state: tether back to the kart, break into a shell
  * pile, or keep rolling while it fades out. */
 
-extern void ShellPile_Spawn(ItemObject *self, KuppaShellWork *w);
+#include "game/ShellPile.h"
 
 void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
 {
@@ -271,11 +271,11 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
             KuppaShell_TetherToKart(self, w);
             break;
         case ITEM_REACT_ITEM_HIT:
-            ShellPile_Spawn(self, w);
+            ShellPile_Spawn(self, (ItemWorkCommon *)w);
             Item_Finish(self);
             break;
         case ITEM_REACT_WALL:
-            ShellPile_Spawn(self, w);
+            ShellPile_Spawn(self, (ItemWorkCommon *)w);
             Item_Finish(self);
             break;
         case ITEM_REACT_FELL:

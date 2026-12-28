@@ -14,7 +14,7 @@ struct clCGameYI : clCGame {
     /* 0x18 */ ChallengeGoalCamera *goalCam;
     /* 0x1C */ clShadow *shadow;
     /* 0x20 */ HSD_LObj *lights;
-    /* 0x24 */ int x24;
+    /* 0x24 */ int x24;  /* nothing reads or writes it */
     /* 0x28 */ HudManager *hud;
     /* 0x2C */ CoinIcons *icons;
     /* 0x30 */ unsigned char active, won;

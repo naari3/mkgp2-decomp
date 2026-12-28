@@ -66,7 +66,8 @@ extern "C" {
 #endif
 
 struct KartDriver *CarObjects_FindBySlot(int type, int *outIndex);
-void *GameMode_DispatchSceneInit(void);
+struct clJobRunner;
+struct clJobRunner *GameMode_DispatchSceneInit(void);
 struct clCarObject *GetPlayerCarBySlot(int slot);
 
 #ifdef __cplusplus

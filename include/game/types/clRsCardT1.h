@@ -28,5 +28,6 @@ struct clRsCardT1 : clMnTaskInterface {
     clRsCardT1();
     void DrawError();
     void CheckErrors();
+    void SetError(int error);
 };
 #endif

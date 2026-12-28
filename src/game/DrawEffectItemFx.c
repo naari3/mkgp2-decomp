@@ -101,13 +101,13 @@ void VfxEffect_UpdateChildPosScaleAlpha_Helper(DrawEffect *self, Vec pos, float 
 void Effect_Res5F_Init(DrawEffect *effect);
 void VfxEffect_UpdateChildVisScale_Helper(DrawEffect *self, Vec position, float scale, float alpha);
 void Effect_Res7Eor62_Variant_Init(DrawEffect *effect);
-void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, const void *matrix);
+void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, float (*matrix)[4]);
 void Effect_Res76_MatrixSource_Init(DrawEffect *effect);
 void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self);
 void DrawEffect_Cb_RalySmokeSpawner_4Wheel(DrawEffect *self);
 void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self);
 void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self);
-void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, const void *mtx, float alpha);
+void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, float (*mtx)[4], float alpha);
 void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self);
 void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self);
 void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, void *mtx);
@@ -442,7 +442,7 @@ void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self)
     }
 }
 
-void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, const void *mtx, float alpha)
+void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, float (*mtx)[4], float alpha)
 {
     float m[4][4];
     float inv[4][4];
@@ -795,7 +795,7 @@ void Effect_Res76_MatrixSource_Init(DrawEffect *effect) {
 
 /* ---- VfxEffect_UpdateChildSpinMatrix_Helper (0x800C7F38) ---- */
 
-void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, const void *matrix)
+void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, float (*matrix)[4])
 {
     float world[4][4];
     float spin[4][4];

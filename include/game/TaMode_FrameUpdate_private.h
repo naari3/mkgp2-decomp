@@ -29,7 +29,7 @@ int GetCoinMilage(PlayerData *playerData);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void ItemObjectManager_Update(void);
-void RaceSound_OnFinish(int on);
+void RaceSound_OnFinish(unsigned char on);
 #include "game/Tachometer.h"
 #include "game/TransitionEffect.h"
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
@@ -67,7 +67,7 @@ int __ptmf_test(const void *);
 void RankLog_OnPlayerVictory(clRankLog *, int, int);
 #include "game/TaDemoCamera.h"
 #include "game/types/mtx_fns.h"
-int TaRecord_InsertResult(PlayerData *, int, int, int, int, float);
+int TaRecord_InsertResult(unsigned short *name, unsigned char e0, unsigned char e1, unsigned char e2, int kart, float time);
 
 void PlayStats_IncTaBestRecord(void);
 void TitleStats_CaptureRoundContext(clRankLog *, int, float);

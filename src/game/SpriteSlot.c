@@ -62,7 +62,6 @@ void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, int anim, float fram
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
-extern void Mtx_TransposeToMtx44(float *dst, const Mtx src); /* float * view; Mtx_TransposeToMtx44.h takes float[4][4] */
 
 #include "game/JObjInline.h"
 
@@ -90,7 +89,7 @@ void JointByName_GetMatrix4x4Transposed(float dst[4][4], SpriteSlot *holder, con
         if (jobj != 0) {
             mtx = HSD_JObjGetMtxPtr(jobj);
             if (mtx != 0) {
-                Mtx_TransposeToMtx44(*dst, mtx);
+                Mtx_TransposeToMtx44(dst, mtx);
             }
         }
     }
@@ -130,7 +129,6 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
 
 struct KartDriver;
 #include "game/KartItem.h"
-#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/singleton/DrawManager.h"
 
 void KartDriver_BuildJoint12EulerTransform(SpriteSlot *slot, struct KartDriver *driver, Vec offset,

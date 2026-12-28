@@ -34,8 +34,8 @@ void __assert(char *, int, char *);
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-/* miyazakishare.cpp's; it takes its own FlagObj view of the material object */
-void MObj_SetRenderModeFlags(void *, unsigned int);
+/* miyazakishare.cpp's */
+void MObj_SetRenderModeFlags(struct HSD_MObj *mobj, unsigned int flags);
 /* baselib/dobj.h would redefine types/HSD_DObj.h */
 void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
@@ -101,7 +101,7 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
         model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
         for (dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
             if (dobjCount < 10) {
-                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
+                MObj_SetRenderModeFlags((HSD_MObj *)HSD_DObjGetMObj(dobj), 0x28000000);
                 dobjs[dobjCount] = dobj;
                 dobjCount++;
             } else {
@@ -143,7 +143,7 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
             model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
             for (dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
                 if (dobjCount < 10) {
-                    MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
+                    MObj_SetRenderModeFlags((HSD_MObj *)HSD_DObjGetMObj(dobj), 0x28000000);
                     dobjs[dobjCount] = dobj;
                     dobjCount++;
                 } else {
@@ -241,12 +241,12 @@ void clLensFlare::Update() {
 
 void clLensFlare::Draw() {
     int j;
-    int frame;
+    unsigned char frame;
     int i;
     float t;
 
     if (model != 0 && alpha != 0) {
-        frame = (int)((float)alpha * spread);
+        frame = (float)alpha * spread;
         for (i = 0; i < dobjCount; i++) {
             if (dobjs[i]) {
                 for (j = 0; j < dobjCount; j++) {

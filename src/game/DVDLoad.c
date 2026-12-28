@@ -5,12 +5,11 @@
 /* A hook on the TEV stage callback: `stage` runs from it with the stage
  * result, `done` runs once when the hook is removed. (The DVDLoad_ names of
  * functions are historical; KartItem_FlushPendingRender is the user.) */
-typedef void (*DVDLoadCallback)(int result, void *arg);
 
 int g_tevStageHookResult;             /* last stage result */
-void *g_tevStageHookArg;           /* arg */
-DVDLoadCallback g_tevStageHookDone; /* done */
-DVDLoadCallback g_tevStageHook; /* stage */
+int g_tevStageHookArg;             /* arg */
+TevStageHookFunc g_tevStageHookDone; /* done */
+TevStageHookFunc g_tevStageHook; /* stage */
 float g_dvdMaxReadSec;
 float g_dvdLastReadSec;
 unsigned long g_dvdLastReadTick; /* tick of the last read */
@@ -35,7 +34,7 @@ void TevStageHook_End(void)
     HSD_StateInvalidate(-1);
 }
 
-int TevStageHook_Begin(DVDLoadCallback stage, DVDLoadCallback done, void *arg)
+int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg)
 {
     if (stage == 0 || g_tevStageHook != 0) {
         return 0;

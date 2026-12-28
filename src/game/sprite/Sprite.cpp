@@ -8,9 +8,6 @@ extern "C" {
 #include "game/SpriteAnimTraversal_private.h"
 #include "game/types/Remap.h"
 /* the int views of SpriteHandle.h that this file's calls show */
-#define SPRITEHANDLE_ACTIVE_UCHAR
-#define SPRITEHANDLE_ALPHA_INT
-#define SPRITEHANDLE_RGB_INT
 #include "game/SpriteHandle.h"
 #include "game/types/BackupData.h"
 
@@ -496,7 +493,7 @@ extern "C++" short * Sprite::FindParam(short key) {
     return 0;
 }
 
-int Sprite_SetAnimParam(SpriteAnim *s, short key, short val) {
+int Sprite_SetAnimParam(struct Sprite *s, short key, const short val) {
     int i;
     SpriteAnimData *d = s->data;
     if (d == 0) {
@@ -775,8 +772,8 @@ void SprSlot_SetColorOffset(short r, short g, short b, short a) {
         OffsetChannel(green, g_sprSlotState.green, g);
         OffsetChannel(blue, g_sprSlotState.blue, b);
         OffsetChannel(alpha, g_sprSlotState.alpha, a);
-        SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], red & 0xFF, green & 0xFF, blue & 0xFF);
-        SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], (unsigned char)alpha);
+        SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], red, green, blue);
+        SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], alpha);
     }
 }
 
@@ -786,8 +783,8 @@ void SprSlot_SetColor(float r, float g, float b, float a) {
         g_sprSlotState.green = g;
         g_sprSlotState.blue = b;
         g_sprSlotState.alpha = a;
-        SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], (int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b));
-        SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], (int)(255.0f * a));
+        SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], 255.0f * r, 255.0f * g, 255.0f * b);
+        SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], 255.0f * a);
     }
 }
 
@@ -917,7 +914,7 @@ int SpriteAnimData_Preload(SpriteAnimData *d) {
 }
 
 /* clRom.cpp's (it returns void * and takes char *); the sprite loader's own view */
-extern SpriteAnimData *DVDFile_LoadSync(const char *name);
+extern void *DVDFile_LoadSync(const char *path);
 
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params) {
     SpriteAnimData *d;
@@ -928,7 +925,7 @@ SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, sho
     }
     g_spriteAnimDataRefCount++;
     if (name == 0) return 0;
-    d = DVDFile_LoadSync(name);
+    d = (SpriteAnimData *)DVDFile_LoadSync(name);
     SprFile_Relocate(d, params);
     if (preload) SpriteAnimData_Preload(d);
     return d;

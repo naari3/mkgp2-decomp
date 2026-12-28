@@ -13,7 +13,6 @@
 #include "game/SoundMgr_SE.h"
 
 
-#include "game/Mtx_TransposeToMtx44.h"
 
 void Item_Tick_UniboAttached(ItemObject *self)
 {

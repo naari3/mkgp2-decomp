@@ -642,14 +642,14 @@ int clGameSingle::Update()
         b.x = cp1->x;
         b.z = cp1->z;
         if (g_carObjects[0]->GetDriver()->IsForwardDotBelowThreshold(&a, &b) == 1) {
-            this->jyugemuReverse->SetState(1);
+            this->jyugemuReverse->SetReversing(1);
             RaceVoice_TickOvertakeTimer(g_carObjects[0]->GetDriver()->raceSlot);
             clRankLog *stats = RankLog_Get();
             if (stats != 0) {
                 stats->AccumDistanceCounter(GetDisplayBufferIndex(), 1);
             }
         } else {
-            this->jyugemuReverse->SetState(0);
+            this->jyugemuReverse->SetReversing(0);
             RaceVoice_ResetOvertakeCountdown(g_carObjects[0]->GetDriver()->raceSlot);
             clRankLog *stats = RankLog_Get();
             if (stats != 0) {
@@ -733,7 +733,7 @@ int clGameSingle::Update()
                 g_playerData.SetMissGp();
             }
             this->hud->ShowFinish();
-            this->scene->SetMode(1);
+            this->scene->SetMode(CAMERA_ORBIT);
             if (g_finalRacePosition == 0) {
                 this->jyugemuFlag->SetKartDriver(g_carObjects[0]->GetDriver());
                 RaceSound_OnFinish(1);

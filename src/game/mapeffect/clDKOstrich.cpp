@@ -113,9 +113,9 @@ void clDKOstrich::Update() {
         KartDriver *kart = RaceSlot_GetDriverPtr(i);
         if (kart) {
             Vec p;
-            p.x = kart->GetKartRootMtx()[3];
-            p.y = kart->GetKartRootMtx()[7];
-            p.z = kart->GetKartRootMtx()[11];
+            p.x = kart->GetKartRootMtx()[0][3];
+            p.y = kart->GetKartRootMtx()[1][3];
+            p.z = kart->GetKartRootMtx()[2][3];
             if (zone->Contains(&p)) hit = 1;
         }
     }

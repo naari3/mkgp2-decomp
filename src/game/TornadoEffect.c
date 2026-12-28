@@ -21,11 +21,11 @@ C_REGION_BEGIN
 
 struct DrawEffect;
 /* game/DrawEffectKartFx.h declares these on another view of the effect */
-void DrawEffect_SetTerrainTypes(struct DrawEffect *fx, signed char, signed char);
-void DrawEffect_SetWarpTransit(struct DrawEffect *fx, int);
+void DrawEffect_SetTerrainTypes(struct DrawEffect *self, signed char left, signed char right);
+void DrawEffect_SetWarpTransit(struct DrawEffect *self, unsigned char value);
 #include "game/ItemGroundProbe.h"
 /* by value, as the calls pass it; DrawEffectPool.h has the pointer form */
-struct DrawEffect *DrawEffect_SpawnWithDescriptor(int, Vec);
+struct DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos);
 struct clNormal3D;
 #include "game/clNormal3D.h"
 
@@ -64,8 +64,8 @@ void TornadoEffect_SetSquashY(TornadoEffect *e, float y);
 float TornadoEffect_GetSpinAngle(TornadoEffect *e);
 void TornadoEffect_SetSpinAngle(TornadoEffect *e, float v);
 void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *e, float v);
-void TornadoEffect_SetScale(TornadoEffect *e, float x, float y, float z, unsigned char now);
-void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z);
+void TornadoEffect_SetScale(struct TornadoEffect *e, unsigned char now, float x, float y, float z);
+void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z, float centerX, float centerY, float centerZ, float scale);
 void TornadoEffect_SetMatrixRow(TornadoEffect *e, float x, float y, float z);
 void TornadoEffect_SetSteer(TornadoEffect *e, float v);
 void TornadoEffect_SetModelMatrix(TornadoEffect *e, const float *m);
@@ -78,7 +78,7 @@ void TornadoEffect_SetFullTireStrength(TornadoEffect *e, unsigned char on);
 void TornadoEffect_SetTerrainTypes(TornadoEffect *e, unsigned int a, unsigned int b);
 void TornadoEffect_SetWarpTransit(TornadoEffect *e, unsigned char on);
 void TornadoEffect_StartWarpTransit(TornadoEffect *e);
-void TornadoEffect_Tick(TornadoEffect *e);
+void TornadoEffect_Tick(struct TornadoEffect *e, int display);
 void TornadoEffect_SubmitRender(TornadoEffect *self);
 void TornadoEffect_RenderCallback(void *e);
 
@@ -90,7 +90,7 @@ extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
 extern unsigned int g_tornadoSecondaryVisualCount;
 extern struct clDrawManager *g_drawManager;
 /* game/DrawEffectKartFx.h declares these on another view of the effect */
-extern void DrawEffect_SetDrawSpecialEffect(struct DrawEffect *fx, int on);
+extern void DrawEffect_SetDrawSpecialEffect(struct DrawEffect *self, unsigned char value);
 extern void DrawEffect_SetAverageTireStrength(struct DrawEffect *fx, float l, float r);
 extern void DrawEffect_SetPendingTireStrength(struct DrawEffect *fx, float v);
 #include "game/KartItem.h"
@@ -283,7 +283,7 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
     }
 }
 
-extern void *DrawEffect_SetTarget(struct DrawEffect *eff, int v); /* +0xCC: the owning driver */
+extern struct DrawEffect *DrawEffect_SetTarget(struct DrawEffect *self, int value); /* +0xCC: the owning driver */
 
 /* 0x80058DDC size:0xC */
 void TornadoEffect_TriggerShadowArea(TornadoEffect *e) {
@@ -649,7 +649,7 @@ void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src,
 }
 
 /* 0x80057A4C size:0x40 */
-void TornadoEffect_SetScale(TornadoEffect *e, float x, float y, float z, unsigned char now) {
+void TornadoEffect_SetScale(TornadoEffect *e, unsigned char now, float x, float y, float z) {
     if (now == 1) {
         e->scale.x = x;
         e->scale.y = y;
@@ -699,7 +699,7 @@ void TornadoEffect_SetSquashY(TornadoEffect *e, float y) {
 }
 
 /* 0x80057960 size:0x78 */
-void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z) {
+void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z, float centerX, float centerY, float centerZ, float scale) {
     if (e->x14) {
         Vec pos = { x, y, z };
         DrawEffect_SpawnWithDescriptor(0, pos);
@@ -790,7 +790,7 @@ void TornadoEffect_StartWarpTransit(TornadoEffect *e) {
     e->warpFrames = 15;
 }
 
-void TornadoEffect_Tick(TornadoEffect *e)
+void TornadoEffect_Tick(struct TornadoEffect *e, int display)
 {
     float old;
     ItemEffectBus *st;

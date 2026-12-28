@@ -494,7 +494,7 @@ void clEzNamCam2::Update() {
         static int loadDelay = 0; /* frames to wait before the next capture is loaded */
         if (loadDelay > 0) --loadDelay;
         if (loadDelay <= 0) {
-            void *handle;
+            char *handle;
             unsigned char descriptor[12];
             if (NamCam_PollImage(&handle, 0) == 1) {
                 if (NamCam_LoadImage(handle, capture->pixels, descriptor) == 1) {

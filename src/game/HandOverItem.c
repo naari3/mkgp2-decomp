@@ -11,7 +11,6 @@
 #include "game/Item.h"
 struct KartDriver;
 #include "game/KartItem.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/types/math_fns.h"
 struct Vec;
 #include "game/SoundMgr_SE.h"

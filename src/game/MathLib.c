@@ -14,10 +14,7 @@
  * gathered in front of the functions. */
 
 
-void Matrix4_Identity(Mtx44 matrix);
-void Matrix4_Multiply(Mtx44 out, Mtx44 left, Mtx44 right);
-void Matrix4_Copy(float *destination, float *source);
-void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v);
+#include "game/MathLib.h"
 
 #include <dolphin/mtx.h>
 
@@ -205,24 +202,24 @@ int Rand_RangeInt(int min, int max) {
     return value;
 }
 
-void Vec3_Copy(float *dst, const float *src) {
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
+void Vec3_Copy(Vec *dst, const Vec *src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
 }
 
-void Vec3_Set(float *dst, float x, float y, float z) {
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
+void Vec3_Set(Vec *dst, float x, float y, float z) {
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
 }
 
-void Vec3_Add_DestFirst(float *dst, float *a, float *b) {
-    PSVECAdd((Vec *)a, (Vec *)b, (Vec *)dst);
+void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b) {
+    PSVECAdd(a, b, dst);
 }
 
-void Vec3_Subtract_DestFirst(float *dst, float *a, float *b) {
-    PSVECSubtract((void *)a, (void *)b, (void *)dst);
+void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b) {
+    PSVECSubtract(a, b, dst);
 }
 
 void Vec2_RotateX(Vec *out, const Vec *in, float angle) {
@@ -287,12 +284,12 @@ void Vec3_ScaleXZ(Vec *dst, const Vec *src, float scale) {
     dst->z = src->z * scale;
 }
 
-float Vec3_Magnitude_Wrapper(void *vec) {
+float Vec3_Magnitude_Wrapper(const Vec *vec) {
     return PSVECMag(vec);
 }
 
-float Vec3_HorizontalMagnitude(const float *v) {
-    return MathInline_sqrtf(v[0] * v[0] + v[2] * v[2]);
+float Vec3_HorizontalMagnitude(const Vec *v) {
+    return MathInline_sqrtf(v->x * v->x + v->z * v->z);
 }
 
 /* Needs a GC/2.5+ compiler (2.5, 2.6 and 2.7 all match; 2.7 chosen) plus
@@ -300,53 +297,53 @@ float Vec3_HorizontalMagnitude(const float *v) {
  * pairing sinks the prologue stores below the vector loads. GC/1.3.2 keeps
  * them at the top. */
 
-float Vec3_ToPitch(const float *v) {
-    return atan2(-v[1], MathInline_sqrtf(v[0] * v[0] + v[2] * v[2]));
+float Vec3_ToPitch(const Vec *v) {
+    return atan2(-v->y, MathInline_sqrtf(v->x * v->x + v->z * v->z));
 }
 
 /* Same compiler setup as Vec3_ToYawPitch: GC/2.7; the const source lets the
  * loads schedule ahead of the LR save. */
 
-float Vec3_ToYaw(const float *v) {
-    return atan2(v[0], v[2]);
+float Vec3_ToYaw(const Vec *v) {
+    return atan2(v->x, v->z);
 }
 
-void Vec3_ToYawPitch(float *v, float *outPitch, float *outYaw) {
-    float horizontal = MathInline_sqrtf(v[0] * v[0] + v[2] * v[2]);
-    float up = -v[1];
+void Vec3_ToYawPitch(const Vec *v, float *outPitch, float *outYaw) {
+    float horizontal = MathInline_sqrtf(v->x * v->x + v->z * v->z);
+    float up = -v->y;
 
-    *outYaw = atan2(v[0], v[2]);
+    *outYaw = atan2(v->x, v->z);
     *outPitch = atan2(up, horizontal);
 }
 
-void Vec3_Normalize_SafeXZY(float *dst, float *src) {
-    float mag = PSVECMag((void *)src);
+void Vec3_Normalize_SafeXZY(Vec *dst, Vec *src) {
+    float mag = PSVECMag(src);
 
     if (0.0001f < mag) {
-        dst[0] = src[0] / mag;
-        dst[1] = src[1] / mag;
-        dst[2] = src[2] / mag;
+        dst->x = src->x / mag;
+        dst->y = src->y / mag;
+        dst->z = src->z / mag;
     } else {
-        dst[0] = 0.0f;
-        dst[1] = 0.0f;
-        dst[2] = 1.0f;
+        dst->x = 0.0f;
+        dst->y = 0.0f;
+        dst->z = 1.0f;
     }
 }
 
-void Vec3_Lerp(float *out, Vec first, Vec second, float t)
+void Vec3_Lerp(Vec *out, Vec first, Vec second, float t)
 {
     float x = Lerp1(first.x, second.x, t);
     float y = Lerp1(first.y, second.y, t);
     float z = Lerp1(first.z, second.z, t);
-    out[0] = x;
-    out[1] = y;
-    out[2] = z;
+    out->x = x;
+    out->y = y;
+    out->z = z;
 }
 
-void Matrix4_Copy(float *destination, float *source)
+void Matrix4_Copy(float dst[4][4], float src[4][4])
 {
     int i;
-    for (i = 0; i < 16; ++i) destination[i] = source[i];
+    for (i = 0; i < 16; ++i) dst[0][i] = src[0][i];
 }
 
 /* Contiguous observed Mtx44/Vec leaf operations. Shared constants stay external. */

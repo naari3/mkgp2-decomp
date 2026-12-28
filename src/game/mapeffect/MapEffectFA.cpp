@@ -145,8 +145,7 @@ MapEffectFA::~MapEffectFA() {
 extern "C" {
 extern const MapEffectDef g_magicEffectDefs[6];
 #include "game/clGame.h"
-/* byte result, as this file reads it (see mapeffect/WeatherSystem.h) */
-unsigned char SoundMgr_PlaySE(int);
+#include "game/mapeffect/WeatherSystem.h"
 
 void MapEffectFA::Update() {
     if (g_mapEffectFASharedModel == 0) return;
@@ -271,7 +270,7 @@ void MapEffectFA::Draw() {
         if (p->joint && !(p->x <= 0.0f)) {
             float alphaFactor = this->alpha;
             float partAlpha = 255.0f * p->x;
-            int alpha = partAlpha * alphaFactor;
+            unsigned char alpha = partAlpha * alphaFactor;
             float scale = this->radius * p->scale;
             HSD_JObjSetTranslate(p->joint, &position);
             HSD_JObjSetScaleX(p->joint, scale);

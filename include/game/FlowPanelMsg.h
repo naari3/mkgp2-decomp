@@ -1,7 +1,7 @@
 #ifndef GAME_FLOWPANELMSG_H
 #define GAME_FLOWPANELMSG_H
 
-/* The messages FlowPanel_SetLayout shows on a FlowPanel: indexes
+/* The messages FlowPanel::SetLayout shows on a FlowPanel: indexes
  * into sPanelTextsJP / sPanelTextsEN (FlowPanel.cpp), named after the
  * text. 13 and 14 have no text, only the picture of that texture id. */
 enum FlowPanelMsg {

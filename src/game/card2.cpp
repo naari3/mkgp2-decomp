@@ -318,8 +318,8 @@ static inline int Resolve(PlayerData *p, int idx) {
 
 /* The same lookup as Resolve above, for callers that pass the record as
  * bytes. */
-static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int id) {
-    if (r->baseId == id && ((PlayerData *)self)->extraFlags[r->flagIdx] == 1) {
+static inline int CheckRemapBytes(PlayerData *self, const UnlockRemap *r, int id) {
+    if (r->baseId == id && self->extraFlags[r->flagIdx] == 1) {
         return r->resultId;
     }
     return -1;
@@ -389,11 +389,9 @@ static inline unsigned char AllCupsCompleteSigned(PlayerData *self, int cc) {
 #include "game/types/UnlockRemap.h"
 
 /* defined further down; -inline deferred inlines it into PlayerData_HasItem */
-int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx);
+int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx);
 
-/* ItemAlias.h declares the list as unsigned char *; this unit passes its
-   signed item lists, so it keeps the signed view. */
-extern int ItemAlias_DestToSource(int, signed char *);
+#include "game/ItemAlias.h"
 
 #include "game/CoinMilestone.h"
 /* The default player names (.data 0x8049B608); their strings come right
@@ -576,12 +574,12 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
     }
 }
 
-unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char aliases) {
+unsigned char PlayerData_HasItem(PlayerData *self, int id, unsigned char aliases) {
     signed char idAlias = 0;
     int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
     int i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
-        if (self[i + 0xA8] == 1) { /* unlockFlags[i]; the member form computes the address in another order */
+        if (self->unlockFlags[i] == 1) {
             int item = PlayerData_ResolveUnlockedIdByIndex(self, i);
             unsigned char found = 0;
             if (aliases == 0) {
@@ -731,7 +729,7 @@ void PlayerData::GrantSpecialItems(unsigned char goldTarai, unsigned char goldKo
     }
 }
 
-int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx) {
+int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx) {
     int id;
     int i;
     int r;

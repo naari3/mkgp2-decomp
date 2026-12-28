@@ -19,7 +19,6 @@
 #include "game/clGame.h"
 #include "game/ItemFinish.h"
 
-#include "game/Mtx_TransposeFromMtx44.h"
 
 
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
@@ -264,7 +263,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    (short)ItemAlias_HitRemapLookup(self->kind), 0);
+                    ItemAlias_HitRemapLookup(self->kind), 0);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -343,7 +342,6 @@ AnimEntry g_gunyaGummiHeldAnim[7] = {
 #include "game/types/MtxTypes.h"
 
 #include "game/AnimState.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 

@@ -202,7 +202,7 @@ static inline void WorldToMap(clCrsDisp *h, float *ppx, float *ppz) {
 }
 
 static inline void SetMarkerVisible(int sprite, int showAll, bool sameSegment) {
-    int visible = 0;
+    unsigned char visible = 0;
     if (showAll || sameSegment) {
         visible = 1;
     }
@@ -255,9 +255,9 @@ void clCrsDisp::UpdateMarkers() {
             SpriteHandle_SetScale(sprites[slot], 1.0f, 1.0f);
             smallMarker[i] = 0;
         }
-        float *m = e->kart->GetKartRootMtx();
-        px = m[3];
-        pz = m[11];
+        float (*m)[4] = e->kart->GetKartRootMtx();
+        px = m[0][3];
+        pz = m[2][3];
         WorldToMap(this, &px, &pz);
         SpriteHandle_SetPos(sprites[slot], px, pz);
         SetMarkerVisible(sprites[slot], marker.showAll, marker.mySegment == e->kart->lapSegment);

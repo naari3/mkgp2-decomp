@@ -6,6 +6,14 @@ struct HSD_CObj;
 #include "game/types/CameraFrustum.h"
 #include "game/types/Scene3DDesc.h"
 
+
+/* clCamera::mode (SetMode): CObj_LinePath_Step keeps the camera behind the
+ * kart, or circles it once the race is over. */
+enum clCameraMode {
+    CAMERA_FOLLOW = 0,
+    CAMERA_ORBIT = 1
+};
+
 struct clCamera {
     virtual ~clCamera();
     virtual unsigned char Ready();
@@ -31,8 +39,8 @@ struct clCamera {
     struct HSD_CObj *cobj; /* 0x04 */
     unsigned char recording; /* 0x08: CObj_LinePath_Step records the kart's path into points */
     unsigned char flag9; /* 0x09 */
-    unsigned char mode; /* 0x0A: 1 = circle the kart (CObj_LinePath_Step) */
-    float angle; /* 0x0C: degrees around the kart in mode 1 */
+    unsigned char mode; /* 0x0A: clCameraMode */
+    float angle; /* 0x0C: degrees around the kart in CAMERA_ORBIT */
     float radius; /* 0x10 */
     float offsetX, offsetY, offsetZ; /* 0x14 JyugemuFlag::Update adds these to the kart's position */
     float yaw;                       /* 0x20 and turns the flag by this */

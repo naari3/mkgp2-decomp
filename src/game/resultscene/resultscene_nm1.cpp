@@ -15,7 +15,7 @@ struct TextManager;
 PopupInfo *g_popupInfoByLang[2] = { (PopupInfo *)g_popupInfoJP, (PopupInfo *)g_popupInfoEN };
 
 extern "C" {
-int has_title_changed(void) {
+unsigned char has_title_changed(void) {
     int title;
     int titleName;
     int titleParam;
@@ -64,7 +64,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     title = 0;
     rank = 0;
     character = 0;
-    sprite = (void *)-1;
+    sprite = -1;
     scale = -1.0f;
     alpha = 0.0f;
     detail = 0;
@@ -105,7 +105,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     PreloadResource(0x152c);
     ResCtrl r;
     r.resId = 0x152c;
-    sprite = (void *)r.CreateHandle(1);
+    sprite = r.CreateHandle(1);
     SpriteHandle_SetActiveFlag(sprite, 0);
     SpriteHandle_SetPos(sprite, 320.0f, 191.0f);
     SpriteHandle_RecomputeCull(sprite);
@@ -214,8 +214,8 @@ void clCSPartsGetTitle::Update() {
             anims[2]->SetAnimParamCached(0x1ad4, 0x1ada);
         }
         if (timer >= 20.0f) {
-            int v = (int)(255.0f * ((timer - 20.0f) / 10.0f));
-            texts[1]->color = (0xFFFFFF00 | (unsigned char)(v));
+            unsigned char v = 255.0f * ((timer - 20.0f) / 10.0f);
+            texts[1]->color = 0xFFFFFF00 | v;
             SpriteHandle_SetCornerAlpha(sprite, v);
         }
         if (timer >= 30.0f) {

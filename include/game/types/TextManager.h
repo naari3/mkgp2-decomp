@@ -3,9 +3,8 @@
 
 /*
  * A line of glyph text drawn by TextRenderer_Draw. The setters are the
- * TexMgr_* functions (TexMgr_SetPos,
- * TexMgr_SetPosZ, TexMgr_SetScale, TexMgr_SetAngle, TexMgr_SetAlign,
- * TexMgr_SetMode = mode, TexMgr_SetTexture / TexMgr_SetTextureW = glyphs).
+ * members below (SetPos, SetPosZ, SetScale, SetAngle, SetAlign, SetMode,
+ * SetTexture / SetTextureW = glyphs).
  *
  * The constructor is inline: TexMgr_Init (0x801F93F8, a plain function: it
  * does not return this) fills the fields. Where a unit needs it out of line
@@ -27,15 +26,15 @@ typedef struct TextManager TextManager;
 #endif
 
 struct TextManager {
-    float x, y;                 /* 0x000 TexMgr_SetPos */
+    float x, y;                 /* 0x000 TextManager::SetPos */
     float cursorX;              /* 0x008 line start offset */
-    float scaleX, scaleY;       /* 0x00C TexMgr_SetScale */
-    float angle;                /* 0x014 TexMgr_SetAngle */
+    float scaleX, scaleY;       /* 0x00C TextManager::SetScale */
+    float angle;                /* 0x014 TextManager::SetAngle */
     int font;                   /* 0x018 1: large glyphs and advance table */
-    int align;                  /* 0x01C TexMgr_SetAlign: 0..2 */
+    int align;                  /* 0x01C TextManager::SetAlign: 0..2 */
     unsigned int color;         /* 0x020 */
     unsigned short glyphs[256]; /* 0x024 0xFFFF-terminated */
-    float z;                    /* 0x224 TexMgr_SetPosZ, used when mode == 1 */
+    float z;                    /* 0x224 TextManager::SetPosZ, used when mode == 1 */
     int mode;                   /* 0x228 0 or 1 */
     float advance;              /* 0x22C extra advance per glyph */
 #ifdef __cplusplus
@@ -45,9 +44,7 @@ struct TextManager {
 #else
     ~TextManager() {}
 #endif
-    /* The setters (TextRenderer_Draw.cpp; their symbols keep the old C
-     * names TexMgr_*, which C units and callers with their own view of
-     * the object still use). */
+    /* The setters (TextRenderer_Draw.cpp). */
     void ApplyAlign();
     void SetAlign(int align);
     void SetMode(int mode);

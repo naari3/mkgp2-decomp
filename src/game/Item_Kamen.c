@@ -4,7 +4,6 @@
 #include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
-#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -18,7 +17,6 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/SoundMgr_SE.h"
@@ -208,7 +206,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     switch (ItemCollision_Check(self)) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    (short)ItemAlias_HitRemapLookup(self->kind), 0);
+                    ItemAlias_HitRemapLookup(self->kind), 0);
         Item_HitOffKeepTarget(self, &sub->target);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;

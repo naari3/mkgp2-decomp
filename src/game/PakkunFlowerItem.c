@@ -22,7 +22,6 @@ struct SpriteSlot;
 #include "game/ItemTracker.h"
 #include "game/SoundMgr_SE.h"
 #include "game/KartItem.h"
-#include "game/Mtx_TransposeToMtx44.h"
 
 void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work)
 {
@@ -426,7 +425,6 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
  * item's top joint, scaled by the spin pace. */
 
 #include "game/ItemAlias.h"
-#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/ItemDispose.h"
 
 void PakkunFlowerItem_Tick(ItemObject *self)

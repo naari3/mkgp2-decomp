@@ -16,7 +16,8 @@ extern "C" {
 #include "game/ContinueScene.h"
 #include "game/clCSSceneChangeSingle.h"
 #include "game/clCSSceneNextRaceGP.h"
-clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
+struct clSceneInterface;
+struct clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/clMnPopup.h"
@@ -108,7 +109,7 @@ void clRsContinue::Draw() {
 
 clRsContinueGP::~clRsContinueGP() {}
 
-extern "C" clRsContinueGP *clRsContinueGP_Create() { return new clRsContinueGP; }
+extern "C" struct clSceneInterface *clRsContinueGP_Create() { return new clRsContinueGP; }
 
 void clRsContinueGP::Destroy() { delete this; }
 

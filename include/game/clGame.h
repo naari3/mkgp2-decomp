@@ -47,13 +47,13 @@ float GetCourseFarPlane(void);
 int RaceSlot_GetDriverId(int);
 int RaceSlot_InitSlot(int, int, int, int, int);
 void RaceSlot_ResetAll(void);
-int RaceSlot_SetItemSlotByte(int, int, unsigned char);
+int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v);
 struct RankSlotName;
 int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int character, struct RankSlotName *name,
                             unsigned char flag18, unsigned char flag19, int icon, unsigned char finished,
                             float value20, float value24, int index);
 struct RankSlot *RankSlot_GetByIndex(int i);
-void SetCardUse(unsigned char);
+void SetCardUse(unsigned char v);
 int SetCourseParams(int course, int longRound, int variant, int reverse);
 void SetCourseScene3D(struct clCamera *scene);
 void SetKartVariant(int);
@@ -148,7 +148,7 @@ extern int g_battleRouletteCounter;
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#include "game/types/CoinSpawn.h"
+#include "game/types/SpawnRow.h"
 #include "game/types/RankEntry.h"
 
 #ifdef __cplusplus
@@ -160,7 +160,7 @@ const char *DebugOverlay_GetCupLabel(int i);
 const char *DebugOverlay_GetDaytimeLabel(int i);
 const char *DebugOverlay_GetLongRoundLabel(int i);
 const char *GetCharacterName(int i);
-struct CoinSpawn *GetCoinSpawnTable(void);
+struct SpawnRow *GetCoinSpawnTable(void);
 void *GetCourseAutoDrivePath(void);
 void PlayerData_ApplyItemUnlockById(int id);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index);

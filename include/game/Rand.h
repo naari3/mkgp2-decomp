@@ -10,7 +10,7 @@ extern "C" {
 #endif
 
 int Rand15(void);
-void Rand_SetSeedDebug(unsigned int);
+void Rand_SetSeedDebug(unsigned int seed);
 
 #ifdef __cplusplus
 }

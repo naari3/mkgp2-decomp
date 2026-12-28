@@ -43,7 +43,8 @@ extern "C" {
 /* SDK and sysdolphin prototypes on the game-side types this file uses:
  * baselib/dobj.h redefines types/HSD_DObj.h, and dolphin/mtx.h needs the
  * MSL C headers, which this unit builds without. */
-void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
+struct FlagObj;
+void MObj_SetRenderModeFlags(struct HSD_MObj *mobj, unsigned int flags);
 #include "sysdolphin/baselib/mobj.h"
 /* as above */
 void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);

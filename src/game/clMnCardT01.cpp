@@ -22,12 +22,12 @@ extern "C" {
 #include "game/TextRenderer.h"
 #include "game/ChoicePanelInline.h"
 static inline void BuyFadeTick(clIntCounter *f) { f->Step(); }
-static inline void StepSaveFade(clMnCardT01 *self, InputState *input) {
-    clIntCounter *f = self->fader.get();
+inline void clMnCardT01::StepSaveFade(InputState *input) {
+    clIntCounter *f = this->fader.get();
     BuyFadeTick(f);
-    if (input->held == 1 || self->fader->Done()) {
-        self->window->Close();
-        self->subState = clMnCardT01::SAVE_WAIT_POPUP;
+    if (input->held == 1 || this->fader->Done()) {
+        this->window->Close();
+        this->subState = clMnCardT01::SAVE_WAIT_POPUP;
     }
 }
 static inline void UpdateKart(FlowPanel *kart) {
@@ -287,7 +287,7 @@ void clMnCardT01::Update() {
             }
             break;
         case SAVE_SHOW_ITEM: {
-            StepSaveFade(this, input);
+            StepSaveFade(input);
             break;
         }
         case SAVE_WAIT_POPUP:

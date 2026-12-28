@@ -446,7 +446,7 @@ extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
 #include "game/clGame.h"
-void TransparentDraw_RemoveByOwner(void *); /* game/TransparentDraw.h takes the owner as an int; this unit passes a pointer */
+int TransparentDraw_RemoveByOwner(int owner);
 /* The special-face manager (game/types/clPlaneHitManager.h) as far as this
  * unit uses it: the header needs <vector>, which this unit cannot include. */
 class clPlaneHitManager {
@@ -456,7 +456,7 @@ public:
 #include "game/clPlaneHitManager.h"
 void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
 const char **GetJointNameTable(void);
-void *SceneDrawList_RegisterArchive(clRom *, int); /* defined returning int; this unit keeps the result as a pointer (archiveRegistration) */
+int SceneDrawList_RegisterArchive(clRom *archive, int mode);
 /* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 int strcmp(const char *, const char *);
 #include "game/Terrain.h"
@@ -467,7 +467,8 @@ clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect
 #include "game/os_time.h"
 #include "game/Debug.h"
 #include "game/ShadowTree.h"
-void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int); /* game/WarpDashMgr.h needs MSL's vector, not on the game units' include path */
+struct WarpDashMgr;
+struct WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id); /* game/WarpDashMgr.h needs MSL's vector, not on the game units' include path */
 #include "game/ShadowAreaMgr.h"
 extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.c */
 extern int g_bboxNodeCount, g_bboxEntryCount;

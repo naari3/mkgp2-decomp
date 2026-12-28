@@ -3,7 +3,7 @@
  * One TU (GC/2.6, -inline deferred, -sym on). It used to be 37 units cut out of it
  * function by function. The compiler now emits the class's vtable (with the
  * clHitReaction part, the `this -= 12` thunks at the end of the TU, and the
- * overriders appended to the primary table, which KartController_Update calls
+ * overriders appended to the primary table, which clEnemyThink::Update calls
  * through), the RTTI records and class names, and the weak AIOwn<T>
  * destructors after the constructor. docs/notes/rtti_classes.md,
  * "clEnemyThink".
@@ -71,17 +71,6 @@ static inline unsigned char HasFlag(unsigned long long flags, unsigned long long
 struct ItemVariants { int items[3]; };
 /* MathInline_sqrtf in place, written out: `value = MathInline_sqrtf(value)`
  * does not match. */
-static inline void ItemVectorLength(float &value) {
-    volatile float result;
-    if (value > 0.0f) {
-        double estimate = __frsqrte(value);
-        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
-        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
-        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
-        result = value * estimate;
-        value = result;
-    }
-}
 extern "C" const int kEnemyItemVariants[3];
 
 #include "game/clEnemyRunInterface.h"
@@ -125,7 +114,7 @@ struct KCMatrix {
         return *this;
     }
     /* The product by plain indexing. The cursor form above is for the first
-     * and the last product of KartController_Update, which take the first
+     * and the last product of clEnemyThink::Update, which take the first
      * row from the caller's pointer. */
     KCMatrix &operator*=(const KCMatrix &b) {
         float out[16];
@@ -161,8 +150,6 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/Debug.h"
 #include "game/clEnemyParam.h"
-}
-extern "C" {
 }
 
 #include "game/types/ScopedTimer.h"
@@ -578,7 +565,7 @@ void clEnemyThink::SetMatrixYaw(float v) {
 unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     ItemEffectBus *bus = driver->itemBus;
     int item = itemObj->kind;
-    if (!ItemEffectBus_ArmTornadoAndQuery(bus, item)) {
+    if (!(unsigned char)ItemEffectBus_ArmTornadoAndQuery(bus, item)) {
         return 0;
     }
     if (cooldown > 0) {
@@ -595,9 +582,8 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     velocity.y = y;
     velocity.z = z;
     Vec3c direction(velocity.x, velocity.y, velocity.z);
-    float length = (float)direction.x * (float)direction.x + (float)direction.y * (float)direction.y +
-                   (float)direction.z * (float)direction.z;
-    ItemVectorLength(length);
+    float length = MathInline_sqrtf((float)direction.x * (float)direction.x + (float)direction.y * (float)direction.y +
+                   (float)direction.z * (float)direction.z);
     if (length <= 0.0f) {
         direction.z = 0.0f;
         direction.y = 0.0f;
@@ -642,7 +628,7 @@ static inline ItemEffectBus *DriverItemBus(KartDriver *kart) { return kart->item
 unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     KartDriver *other = otherKart;
     ItemEffectBus *status;
-    float *m;
+    float (*m)[4];
     float dx, dy, dz;
     float distance, strength;
     if (!other) {
@@ -657,9 +643,9 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     }
     DriverItemBus(ThinkDriver(this))->nextTarget = other;
     m = other->GetKartRootMtx();
-    dx = m[3] - position.x;
-    dy = m[7] - position.y;
-    dz = m[11] - position.z;
+    dx = m[0][3] - position.x;
+    dy = m[1][3] - position.y;
+    dz = m[2][3] - position.z;
     distance = MathInline_sqrtf(dx * dx + dy * dy + dz * dz);
     dx /= distance;
     dy /= distance;
@@ -885,7 +871,7 @@ void clEnemyThink::UpdateItemEffects() {
 }
 
 /* 0x801E5A84: the key function; the class data come out here */
-/* KartController_Update's helpers. They are plain statics that the
+/* clEnemyThink::Update's helpers. They are plain statics that the
  * deferred inliner expands into their caller, but each is still compiled
  * here, so their literals (0.5f, then 1.0f and 10.0f) are pooled right
  * after Respond's, as in the target. */

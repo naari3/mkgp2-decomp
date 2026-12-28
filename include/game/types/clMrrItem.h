@@ -6,7 +6,7 @@
 #include "game/types/ItemUseStats.h"
 #include "game/types/KartDriver.h"
 extern "C" {
-int Item_GetResourceId(int);
+int Item_GetResourceId(int itemDestId);
 int ItemUseStats_GetUsedItemId(ItemUseStats *);
 int ItemUseStats_GetCountCat5_6_8(ItemUseStats *);
 int ItemUseStats_GetCountCat7_9(ItemUseStats *);

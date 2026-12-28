@@ -11,7 +11,7 @@ extern "C" {
 
 struct clRom;
 void* Archive_GetCurrent(struct clRom *);
-void *DVDFile_LoadSync(char *path);
+void *DVDFile_LoadSync(const char *path);
 struct clRom *FileLoader_Open(const char *path);
 void SetResourceLoadingFlag(unsigned char flag);
 int clRom_PurgeAll(void);

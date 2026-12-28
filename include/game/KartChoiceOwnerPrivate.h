@@ -25,12 +25,7 @@ extern const float g_faceRankHudPos[2][2];
  * SpriteHandle.h gives these forms only under its macros, which the
  * includers of this header do not all set. */
 unsigned char PreloadResource(int id);
-void SpriteHandle_Destroy(int);
-void SpriteHandle_SetActiveFlag(int, int);
-void SpriteHandle_RecomputeCull(int);
-void SpriteHandle_SetCornerAlpha(int, int);
-void SpriteHandle_SetPos(int, float, float);
-void SpriteHandle_SetScale(int, float, float);
+#include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/FaceEffect.h"
 #include "game/BootDispatcher.h"

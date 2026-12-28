@@ -45,13 +45,14 @@ extern "C" {
 #include "game/RankLog.h"
 #include "game/PlayerDataCard.h"
 #include "game/ItemAlias.h"
-unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
+struct PlayerData;
+unsigned char PlayerData_LoadFromCard(struct PlayerData *self, const void *raw, unsigned char publish);
 int Sci2Card_BuildScoreReceiptLine(int line);
 int Sci2Card_BuildTestReceiptLine(int line);
 char *Sci2Card_BuildItemGetReceiptLine(void);
 void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
-int CardSave_Tick_CaptureAndStart(void);
-int CardSave_Tick_PollCleaningResult(void);
+unsigned char CardSave_Tick_CaptureAndStart(void);
+unsigned char CardSave_Tick_PollCleaningResult(void);
 
 static const char sScoreReceiptTitleFormat[12] = "  \x11%-11s\x14";
 static const char sScoreReceiptCaptionFormat[] = "             %s %s";
@@ -383,7 +384,7 @@ static inline unsigned char CardCleaning_Begin(void)
 static inline int Receipt_ItemClass(int item)
 {
     signed char alias;
-    int source = ItemAlias_DestToSource(item, (unsigned char *)&alias);
+    int source = ItemAlias_DestToSource(item, &alias);
     int i;
     for (i = 0; i < 67; i++) {
         if (source == sReceiptClassedItems[i]) return alias;
@@ -767,7 +768,7 @@ unsigned char card_ping_state_machine(void)
     return 0;
 }
 
-unsigned int card_is_ejected(void)
+unsigned char card_is_ejected(void)
 {
     return g_cardEjected != 0;
 }
@@ -1252,7 +1253,7 @@ int Sci2Card_BuildScoreReceiptLine(int line)
             TaPassword_Clear();
             record = TaPassword_GetSavedText();
             if (record == 0) {
-                TaPassword_Build(player, player->character, player->kart, player->ccClass,
+                TaPassword_Build(player->name, player->character, player->kart, player->ccClass,
                     player->cup, player->longRound, player->reverse, GetCoinMilage(player),
                     player->title, player->titleParam, player->titleName, 0, player->raceTime / 1000.0f);
                 record = TaPassword_GetText();
@@ -1573,7 +1574,7 @@ unsigned char card_save_trigger(unsigned char rewrite)
 }
 
 /* Finishes the running write, then takes a new card. */
-int CardSave_Tick_CaptureAndStart(void)
+unsigned char CardSave_Tick_CaptureAndStart(void)
 {
     if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
@@ -1609,7 +1610,7 @@ int CardSave_Tick_CaptureAndStart(void)
     return 0;
 }
 
-int CardSave_Tick_PollCleaningResult(void)
+unsigned char CardSave_Tick_PollCleaningResult(void)
 {
     Sci2Card *card;
     unsigned char status3;
@@ -1667,9 +1668,9 @@ int CardSave_Tick_PollCleaningResult(void)
 
 /* Card save state machine tick: runs the current step and returns its
  * result (0 when idle). */
-int CardSave_Tick(void)
+unsigned char CardSave_Tick(void)
 {
-    int ret = 0;
+    unsigned char ret = 0;
 
     if (g_cardSaveStep == CARDSAVE_START) {
         ret = CardSave_Tick_CaptureAndStart();

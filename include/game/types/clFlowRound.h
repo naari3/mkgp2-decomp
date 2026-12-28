@@ -60,6 +60,7 @@ struct clFlowRound : clFlowProcess {
     virtual int Update();
     virtual void Draw();
     int SetTileState(int index, int state);
+    void SetTitle(int idx);
 };
 
 #endif

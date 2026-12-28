@@ -561,11 +561,7 @@ BuiltinMObjDesc g_kartItemFadeMObjDesc = {
  */
 
 /* The callbacks take nothing (Pre), the TEV stage (Post) or the stage and a
- * channel (KartItem_RenderCb_Mode1_Post); the Post ones are cast to the common type. */
-typedef void (*KartItemRenderCb)();
-
-
-extern void TevStageHook_Begin(KartItemRenderCb post, KartItemRenderCb pre, int arg); /* game/DVDLoad.h does not declare it; DVDLoad.c defines it returning int with its own DVDLoadCallback type, and this unit casts its callbacks to KartItemRenderCb */
+ * channel (KartItem_RenderCb_Mode1_Post); all are cast to TevStageHookFunc. */
 #include "game/DVDLoad.h"
 extern void HSD_MObjSetOverride(void *sound); /* tev.c takes an HSD_MObjDesc *, and no game header declares tev.c's functions */
 
@@ -721,35 +717,35 @@ void KartItem_DispatchEffectRenderByState(TornadoEffect *item)
     if (item->secondaryVisualState != 10) {
         if (item->itemCooldown > 0) {
             if (item->itemCooldown % 6 <= 3) {
-                TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_DefaultCycle_Post, (KartItemRenderCb)KartItem_RenderCb_DefaultCycle_Pre,
+                TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_DefaultCycle_Post, (TevStageHookFunc)KartItem_RenderCb_DefaultCycle_Pre,
                                    item->characterId);
             }
         } else {
             switch (item->visualState) {
             case 1:
                 if (item->visualStateFrames % 8 <= 4) {
-                    TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode1_Post, (KartItemRenderCb)KartItem_RenderCb_Mode1_Pre, item->characterId);
+                    TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode1_Post, (TevStageHookFunc)KartItem_RenderCb_Mode1_Pre, item->characterId);
                 }
                 break;
             case 2:
-                TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode2or4_Post, (KartItemRenderCb)KartItem_RenderCb_Mode2or4_Pre, item->characterId);
+                TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode2or4_Post, (TevStageHookFunc)KartItem_RenderCb_Mode2or4_Pre, item->characterId);
                 break;
             case 3:
-                TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode3_Post, (KartItemRenderCb)KartItem_RenderCb_Mode3_Pre, item->characterId);
+                TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode3_Post, (TevStageHookFunc)KartItem_RenderCb_Mode3_Pre, item->characterId);
                 break;
             case 4:
-                TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode2or4_Post, (KartItemRenderCb)KartItem_RenderCb_Mode2or4_Pre, item->characterId);
+                TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode2or4_Post, (TevStageHookFunc)KartItem_RenderCb_Mode2or4_Pre, item->characterId);
                 break;
             case 5:
-                TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode5_Post, (KartItemRenderCb)KartItem_RenderCb_Mode5_Pre, item->characterId);
+                TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode5_Post, (TevStageHookFunc)KartItem_RenderCb_Mode5_Pre, item->characterId);
                 break;
             case 6:
-                TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode6_Post, (KartItemRenderCb)KartItem_RenderCb_Mode6_Pre, item->characterId);
+                TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode6_Post, (TevStageHookFunc)KartItem_RenderCb_Mode6_Pre, item->characterId);
                 break;
             default:
                 if (item->shadowAreaFrames > 0) {
                     item->visualState = 7;
-                    TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode7_Post, (KartItemRenderCb)KartItem_RenderCb_Mode7_Pre, 0);
+                    TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Mode7_Post, (TevStageHookFunc)KartItem_RenderCb_Mode7_Pre, 0);
                 }
                 break;
             }

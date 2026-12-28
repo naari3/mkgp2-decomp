@@ -1,5 +1,4 @@
 extern "C" {
-#define SPRITEHANDLE_ALPHA_INT /* see game/SpriteHandle.h */
 #include "game/misc3d/Draw2D.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CourseTables.h"
@@ -34,7 +33,6 @@ extern "C" {
 extern "C" {
 #include "game/types/str_fns.h"
 
-extern void clMnPedalSprTask_Close(void *self); /* with clMnBackTask.h in place of this copy the unit does not build the same */
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/types/BackupData.h"
@@ -51,11 +49,10 @@ int sResultFxGroup1Id = 335;
 
 #include "game/types/clCSPartsInerface.h"
 
-#include "game/types/Handle.h"
 
-#include "game/types/HandleF.h"
+#include "game/types/clMnPedalTasks.h"
+#include "game/clMnBackTask.h"
 
-extern "C" HandleF *clMnPedalSprTask_Create(int type, int obj, int id);
 
 
 /* The cup trophy shown on the result screen. */
@@ -76,7 +73,7 @@ clCSPartsChallenge::clCSPartsChallenge() {
     done = 0;
     t3 = 0.0f;
     cup = g_cupId;
-    handle = 0;
+    pedal = 0;
     obj = 5;
     anims[0] = 0;
     anims[1] = 0;
@@ -111,8 +108,8 @@ clCSPartsChallenge::clCSPartsChallenge() {
 clCSPartsChallenge::~clCSPartsChallenge() {
     int i;
 
-    if (handle) {
-        handle->Stop();
+    if (pedal) {
+        pedal->Finish();
     }
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
@@ -164,15 +161,15 @@ void clCSPartsChallenge::Update() {
     case 1:
         if (0.0f == t) {
             anims[0]->Reload(0x1BC);
-            if (handle) {
-                handle->Stop();
+            if (pedal) {
+                pedal->Finish();
             }
-            handle = clMnPedalSprTask_Create(1, obj, 0);
-            handle->SetXY(g_pedalPromptX, g_pedalPromptY);
+            pedal = clMnPedalSprTask_Create(1, obj, 0);
+            pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
         }
         if ((t += 1.0f) > 300.0f || pressed) {
-            if (handle) {
-                clMnPedalSprTask_Close(handle);
+            if (pedal) {
+                clMnPedalSprTask_Close(pedal);
             }
             state++;
             t = 0.0f;
@@ -210,24 +207,24 @@ void clCSPartsChallenge::Update() {
     case 5:
         u = t / 15.0f;
         SpriteHandle_SetScale(sprite, 0.1f * (1.0f - u) + 1.0f, 0.1f * (1.0f - u) + 1.0f);
-        SpriteHandle_SetCornerAlpha(sprite, (int)(255.0f * u));
+        SpriteHandle_SetCornerAlpha(sprite, 255.0f * u);
         if ((t += 1.0f) > 15.0f) {
             state++;
             t = 0.0f;
         }
         break;
     case 6:
-        if (!(((unsigned)(-(int)handle | (int)handle)) >> 31)) {
-            if (handle) {
-                handle->Stop();
+        if (!HasPedal()) {
+            if (pedal) {
+                pedal->Finish();
             }
-            handle = clMnPedalSprTask_Create(1, obj, 0);
-            handle->SetXY(g_pedalPromptX, g_pedalPromptY);
+            pedal = clMnPedalSprTask_Create(1, obj, 0);
+            pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
         }
         if ((t += 1.0f) > 600.0f || pressed) {
             clStream_fade(BGM_CHA_SYS, 5);
-            if (handle) {
-                clMnPedalSprTask_Close(handle);
+            if (pedal) {
+                clMnPedalSprTask_Close(pedal);
             }
             state++;
             t = 0.0f;

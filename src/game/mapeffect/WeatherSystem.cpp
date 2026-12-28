@@ -23,18 +23,13 @@ extern "C" {
  * include path), and no shared game header declares these. */
 /* SDK prototypes written here, not game/types/mtx_fns.h: PSMTXCopy is fed
  * KartDriver::GetKartRootMtx, which returns float * (tried 2026-12-27). */
-extern void PSMTXCopy(const float *, float *);
+extern void PSMTXCopy(const float (*)[4], float (*)[4]);
 extern void PSVECSubtract(const Vec *, const Vec *, Vec *);
 extern float PSVECSquareMag(const Vec *);
 extern float PSVECMag(const Vec *);
 extern void PSVECNormalize(const Vec *, Vec *);
 extern float PSVECDotProduct(const Vec *, const Vec *);
-/* ClSound.c's view as these wrappers saw it (int volume, int results; see clsound/ClSound.h). */
-extern int clStream_setVolume(unsigned int id, unsigned char vol);
 #include "game/StrPcbDevice.h"
-/* ClSound.c's view as these wrappers saw it (int volume, int results; see clsound/ClSound.h). */
-extern unsigned char ClSound_PlayBgmStream(int id, int rate);
-extern void clStream_fade(int id, int speed);
 
 #include "game/clGame.h"
 unsigned char g_weatherFirstUpdatePending = 1;
@@ -50,27 +45,9 @@ static const int kBgmIdList_Cup7[2] = { BGM_STG7, BGM_STG7_S };
 static const int kBgmIdList_Cup8[2] = { BGM_STG8, BGM_STG8_S };
 static const int kBgmIdList_CupsExtra[2] = { BGM_CHA_GAM, BGM_CHA_GAM };
 static const int kBgmIdList_DefaultFallback[2] = { BGM_STG1, BGM_STG1_S };
-/* ClSound.c's view as these wrappers saw it (int volume, int results; see clsound/ClSound.h). */
-extern unsigned char ClSound_CardVolumeLevel(int forcedId);
-extern unsigned char clStream_IsPlaying(unsigned int id);
-extern void clStream_stop(int);
-extern void ClSound_FadeOutGroup(int group, int speed);
+#include "game/clsound/ClSound.h"
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/MemoryManager_Alloc.h"
-/* ClSound.c's view as these wrappers saw it (int volume, int results; see clsound/ClSound.h). */
-extern int SoundMgr_Play(int id);
-extern int ClSound_SetPitch(unsigned int id, unsigned short pitch);
-extern int ClSound_SetSurround(unsigned int id, unsigned char surround);
-extern int ClSound_SetPan(unsigned int id, unsigned char pan);
-extern int ClSound_SetVolume(unsigned int id, int volume);
-extern int ClSound_SetVolumeScale(unsigned int id, float scale);
-extern int ClSound_SetPosNearest(unsigned int id, const void *points, int count);
-extern int ClSound_SetPos(unsigned int id, const void *pos);
-extern int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z);
-extern int ClSound_IsReady(unsigned int id);
-extern int ClSound_IsActive(unsigned int id);
-extern int ClSound_Stop(unsigned int id);
-extern int ClSound_FadeOut(unsigned int id, unsigned char step);
-extern int ClSound_Calc3DParams(unsigned int id, const void *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
 
 /* RaceSound::Command's commands, one per wrapper below. */
 enum RaceSoundCommand {
@@ -198,7 +175,7 @@ void RaceSound_CountDuckLoopBF(unsigned char on) {
     }
 }
 
-int SoundMgr_PlaySE(int sound_id) {
+unsigned char SoundMgr_PlaySE(int sound_id) {
     if (g_raceSound == 0) {
         return 0;
     }
@@ -208,28 +185,28 @@ int SoundMgr_PlaySE(int sound_id) {
     return SoundMgr_Play(sound_id);
 }
 
-int SoundMgr_FadeOut(unsigned int id, unsigned char step) {
+unsigned char SoundMgr_FadeOut(unsigned int id, unsigned char step) {
     if (g_raceSound == 0) {
         return 0;
     }
     return ClSound_FadeOut(id, step);
 }
 
-int SoundMgr_Stop(unsigned int id) {
+unsigned char SoundMgr_Stop(unsigned int id) {
     if (g_raceSound == 0) {
         return 0;
     }
     return ClSound_Stop(id);
 }
 
-int SoundMgr_IsActive(unsigned int id) {
+unsigned char SoundMgr_IsActive(unsigned int id) {
     if (g_raceSound == 0) {
         return 0;
     }
     return ClSound_IsActive(id);
 }
 
-int SoundMgr_IsReady(unsigned int id) {
+unsigned char SoundMgr_IsReady(unsigned int id) {
     if (g_raceSound == 0) {
         return 0;
     }
@@ -239,7 +216,7 @@ int SoundMgr_IsReady(unsigned int id) {
     return ClSound_IsReady(id);
 }
 
-int SoundMgr_SetPosXYZ(unsigned int id, float x, float y, float z) {
+unsigned char SoundMgr_SetPosXYZ(unsigned int id, float x, float y, float z) {
     if (g_raceSound == 0) {
         return 0;
     }
@@ -249,7 +226,7 @@ int SoundMgr_SetPosXYZ(unsigned int id, float x, float y, float z) {
     return ClSound_SetPosXYZ(id, x, y, z);
 }
 
-int SoundMgr_SetPos(unsigned int id, const void *pos) {
+unsigned char SoundMgr_SetPos(unsigned int id, const Vec *pos) {
     if (g_raceSound == 0) {
         return 0;
     }
@@ -259,7 +236,7 @@ int SoundMgr_SetPos(unsigned int id, const void *pos) {
     return ClSound_SetPos(id, pos);
 }
 
-int SoundMgr_SetPosNearest(unsigned int id, const void *points, int count) {
+unsigned char SoundMgr_SetPosNearest(unsigned int id, const Vec *points, int count) {
     if (g_raceSound == 0) {
         return 0;
     }
@@ -269,7 +246,7 @@ int SoundMgr_SetPosNearest(unsigned int id, const void *points, int count) {
     return ClSound_SetPosNearest(id, points, count);
 }
 
-int SoundMgr_SetVolumeScale(unsigned int id, float scale) {
+unsigned char SoundMgr_SetVolumeScale(unsigned int id, float scale) {
     if (g_raceSound == 0) {
         return 0;
     }
@@ -279,7 +256,7 @@ int SoundMgr_SetVolumeScale(unsigned int id, float scale) {
     return ClSound_SetVolumeScale(id, scale);
 }
 
-int SoundMgr_SetVolume(unsigned int id, int volume) {
+unsigned char SoundMgr_SetVolume(unsigned int id, unsigned char volume) {
     if (g_raceSound == 0) {
         return 0;
     }
@@ -289,7 +266,7 @@ int SoundMgr_SetVolume(unsigned int id, int volume) {
     return ClSound_SetVolume(id, volume);
 }
 
-int SoundMgr_SetPan(unsigned int id, unsigned char pan) {
+unsigned char SoundMgr_SetPan(unsigned int id, unsigned char pan) {
     if (g_raceSound == 0) {
         return 0;
     }
@@ -299,7 +276,7 @@ int SoundMgr_SetPan(unsigned int id, unsigned char pan) {
     return ClSound_SetPan(id, pan);
 }
 
-int SoundMgr_SetSurround(unsigned int id, unsigned char surround) {
+unsigned char SoundMgr_SetSurround(unsigned int id, unsigned char surround) {
     if (g_raceSound == 0) {
         return 0;
     }
@@ -309,7 +286,7 @@ int SoundMgr_SetSurround(unsigned int id, unsigned char surround) {
     return ClSound_SetSurround(id, surround);
 }
 
-int SoundMgr_SetPitch(unsigned int id, unsigned short pitch) {
+unsigned char SoundMgr_SetPitch(unsigned int id, unsigned short pitch) {
     if (g_raceSound == 0) {
         return 0;
     }
@@ -319,7 +296,7 @@ int SoundMgr_SetPitch(unsigned int id, unsigned short pitch) {
     return ClSound_SetPitch(id, pitch);
 }
 
-int SoundMgr_Calc3DParams(unsigned int id, const void *position, unsigned char *volume, unsigned char *pan, unsigned char *surround) {
+unsigned char SoundMgr_Calc3DParams(unsigned int id, const Vec *position, unsigned char *volume, unsigned char *pan, unsigned char *surround) {
     if (g_raceSound == 0) {
         return 0;
     }
@@ -381,9 +358,9 @@ void RaceSound::Command(unsigned int cmd, int on) {
 }
 
 static inline void KartPosition(KartDriver *k, Vec *p) {
-    p->x=k->GetKartRootMtx()[3];
-    p->y=k->GetKartRootMtx()[7];
-    p->z=k->GetKartRootMtx()[11];
+    p->x=k->GetKartRootMtx()[0][3];
+    p->y=k->GetKartRootMtx()[1][3];
+    p->z=k->GetKartRootMtx()[2][3];
 }
 void RaceSound::Update() {
     if (g_weatherFirstUpdatePending) {
@@ -393,7 +370,7 @@ void RaceSound::Update() {
             KartDriver *k=RaceSlot_GetDriverPtr(i);
             if (k) {
                 if (k->localPlayer) this->player=i;
-                PSMTXCopy(k->GetKartRootMtx(), &this->matrix[i][0][0]);
+                PSMTXCopy(k->GetKartRootMtx(), this->matrix[i]);
             }
         }
     } else {
@@ -430,11 +407,11 @@ void RaceSound::Update() {
                     PSVECSubtract(&p,&q,&delta);
                     speed=Saturate_Double(PSVECMag(&delta)/18.0f,0.0f,1.0f);
                     pitch=(int)(8191.0f*speed)+0x2000;
-                    if (!(unsigned char)SoundMgr_IsActive(0x40000050)) { SoundMgr_PlaySE(0x40000050); SoundMgr_SetVolumeScale(0x40000050,0.8f); }
+                    if (!SoundMgr_IsActive(0x40000050)) { SoundMgr_PlaySE(0x40000050); SoundMgr_SetVolumeScale(0x40000050,0.8f); }
                     SoundMgr_SetPitch(0x40000050,pitch);
                     SoundMgr_SetPos(0x40000050,&p);
                     if (speed < 0.2f) {
-                        if ((unsigned char)SoundMgr_IsActive(0x40000051)) SoundMgr_Stop(0x40000051);
+                        if (SoundMgr_IsActive(0x40000051)) SoundMgr_Stop(0x40000051);
                     } else {
                         q.x=this->matrix[nearest][0][2];
                         q.y=this->matrix[nearest][1][2];
@@ -442,50 +419,50 @@ void RaceSound::Update() {
                         PSVECNormalize(&q,&q);
                         PSVECNormalize(&delta,&delta);
                         if (PSVECDotProduct(&q,&delta) < 0.98f) {
-                            if (!(unsigned char)SoundMgr_IsActive(0x40000051)) { SoundMgr_PlaySE(0x40000051); SoundMgr_SetVolumeScale(0x40000051,0.8f); }
+                            if (!SoundMgr_IsActive(0x40000051)) { SoundMgr_PlaySE(0x40000051); SoundMgr_SetVolumeScale(0x40000051,0.8f); }
                             SoundMgr_SetPos(0x40000051,&p);
-                        } else if ((unsigned char)SoundMgr_IsActive(0x40000051)) SoundMgr_Stop(0x40000051);
+                        } else if (SoundMgr_IsActive(0x40000051)) SoundMgr_Stop(0x40000051);
                     }
                 }
                 for (i=0;i<8;++i) {
                     k=RaceSlot_GetDriverPtr(i);
-                    if (k) PSMTXCopy(k->GetKartRootMtx(), &this->matrix[i][0][0]);
+                    if (k) PSMTXCopy(k->GetKartRootMtx(), this->matrix[i]);
                 }
             }
             if (this->loopA8On) {
                 this->loopA8Fade += 0.02f;
                 if (this->loopA8Fade > 1.0f) this->loopA8Fade=1.0f;
-                if (!(unsigned char)SoundMgr_IsActive(0xa8)) SoundMgr_PlaySE(0xa8);
-                SoundMgr_SetVolume(0xa8,(int)(127.0f*this->loopA8Fade));
+                if (!SoundMgr_IsActive(0xa8)) SoundMgr_PlaySE(0xa8);
+                SoundMgr_SetVolume(0xa8,127.0f*this->loopA8Fade);
             } else {
                 this->loopA8Fade -= 0.02f;
                 if (this->loopA8Fade < 0.0f) this->loopA8Fade=0.0f;
-                if ((unsigned char)SoundMgr_IsActive(0xa8)) {
-                    SoundMgr_SetVolume(0xa8,(int)(127.0f*this->loopA8Fade));
+                if (SoundMgr_IsActive(0xa8)) {
+                    SoundMgr_SetVolume(0xa8,127.0f*this->loopA8Fade);
                     if (0.0f == this->loopA8Fade) SoundMgr_Stop(0xa8);
                 }
             }
             if (this->loopCAOn) {
                 this->loopCAFade += 0.02f;
                 if (this->loopCAFade > 1.0f) this->loopCAFade=1.0f;
-                if (!(unsigned char)SoundMgr_IsActive(0xca)) SoundMgr_PlaySE(0xca);
+                if (!SoundMgr_IsActive(0xca)) SoundMgr_PlaySE(0xca);
             } else {
                 this->loopCAFade -= 0.02f;
                 if (this->loopCAFade < 0.0f) this->loopCAFade=0.0f;
-                if ((unsigned char)SoundMgr_IsActive(0xca)) SoundMgr_Stop(0xca);
+                if (SoundMgr_IsActive(0xca)) SoundMgr_Stop(0xca);
             }
             if (this->level > 0) {
-                if (!(unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_PlaySE(0xbf);
+                if (!SoundMgr_IsActive(0xbf)) SoundMgr_PlaySE(0xbf);
                 this->loopBFFade += 0.02f;
                 if (this->loopBFFade > 1.0f) this->loopBFFade=1.0f;
             } else {
                 this->loopBFFade -= 0.02f;
                 if (this->loopBFFade < 0.0f) {
                     this->loopBFFade=0.0f;
-                    if ((unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_Stop(0xbf);
+                    if (SoundMgr_IsActive(0xbf)) SoundMgr_Stop(0xbf);
                 }
             }
-            if ((unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_SetVolume(0xbf,(int)(127.0f*this->loopBFFade));
+            if (SoundMgr_IsActive(0xbf)) SoundMgr_SetVolume(0xbf,127.0f*this->loopBFFade);
             this->duck = 1.0f - Saturate_Double(this->loopBFFade+(this->loopA8Fade+this->loopCAFade),0.0f,1.0f);
         }
         if (old != this->duck) {

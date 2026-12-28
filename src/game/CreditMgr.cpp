@@ -17,8 +17,8 @@ extern int g_creditQueriedSlot;
 extern "C" {
 /* triforce/amcoin.h declares AmCoin_GetCreditString as char *(unsigned long) and the counters as CoinStats; this unit uses unsigned int (int) and its own counter views */
 unsigned int AmCoin_GetCreditString(int ch);
-int AmCoin_StartGame(int ch, int kind);
-unsigned int AmCoin_CanStart(int ch, int alt);
+int AmCoin_StartGame(unsigned long slot, unsigned long game);
+unsigned long AmCoin_CanStart(unsigned long slot, unsigned long game);
 void AmCoin_GetStats(CoinCounters *out);
 void AmCoin_GetSlots(CoinSlot *out);
 void AmCoin_GetConfig(CoinConfig *out);

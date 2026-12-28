@@ -127,12 +127,7 @@ extern void PlayCamera_Tick(clPlayCamera *, void *, int);
 extern void PlayCamera_TriggerSpinFlash(clPlayCamera *);
 #include "game/Tachometer.h"
 extern void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const float *src, float *out); /* src, out: TornadoEffect.c's TEMtx (float[16]) */
-#ifdef __MWERKS__
-extern void TornadoEffect_SetScale(TornadoEffect *fx, int mode, float x, float y, float z);
-#else /* the definition's order (TornadoEffect.c) */
-extern void TornadoEffect_SetScale(TornadoEffect *fx, float x, float y, float z, unsigned char now);
-#define TornadoEffect_SetScale(fx, mode, x, y, z) TornadoEffect_SetScale(fx, x, y, z, mode)
-#endif
+extern void TornadoEffect_SetScale(TornadoEffect *e, unsigned char now, float x, float y, float z);
 /* the runtime's __unexpected (no game header) and CollisionObject's
  * constructor and destructor by their link names */
 extern void __unexpected();
@@ -374,7 +369,8 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 #include "game/voice/RaceVoice.h"
 extern "C" {
 float KartItem_GetMaxSpeedWithBonus(clCarObject *self);
-unsigned char CarObject_GetDrift(clCarObject *self, float *outTime);
+struct clCarObject;
+unsigned char CarObject_GetDrift(struct clCarObject *__restrict self, float *__restrict outTime);
 /* defined further down in this unit */
 void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct EffectSteering *effectState, struct SpeedInitOwner *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity);
 int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
@@ -1178,25 +1174,25 @@ int clCarObject::CancelEffects() { /* 0x8004F340 size:0x110  CancelEffects__11cl
     return 1;
 }
 
-void clCarObject::SetWheelForce(float value) { /* 0x8004F2E8 size:0x58 KartItem_SetStrPcbForceLevel */
+void clCarObject::SetWheelForce(float value) { /* 0x8004F2E8 size:0x58 */
     if (isPlayer) {
         StrPcb_GetInstance()->SetForceLevel((unsigned char)(127.0f * value));
     }
 }
 
-void clCarObject::SetWheelDamper(float value) { /* 0x8004F290 size:0x58 KartItem_SetStrPcbDamperLevel */
+void clCarObject::SetWheelDamper(float value) { /* 0x8004F290 size:0x58 */
     if (isPlayer) {
         StrPcb_GetInstance()->SetDamperLevel((unsigned char)(127.0f * value));
     }
 }
 
-void clCarObject::SetWheelVibration(float value) { /* 0x8004F238 size:0x58 KartItem_SetStrPcbVibrationLevel */
+void clCarObject::SetWheelVibration(float value) { /* 0x8004F238 size:0x58 */
     if (isPlayer) {
         StrPcb_GetInstance()->SetVibrationLevel((unsigned char)(127.0f * value));
     }
 }
 
-void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C KartItem_SetStrPcbIntensityFromSpeed */
+void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C */
     if (isPlayer) {
         float s = Saturate_Double(speed, -1.0f, 1.0f);
         StrPcb_GetInstance()->SetPositionOffset((int)(1023.0f * s / 2.0f));
@@ -1204,7 +1200,7 @@ void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C KartIt
 }
 
 /* The steering wheel feedback (StrPcb) follows only a human kart. */
-void clCarObject::ResetWheel() { /* 0x8004F174 size:0x58 KartItem_ResetStrPcbToIdle */
+void clCarObject::ResetWheel() { /* 0x8004F174 size:0x58 */
     if (isPlayer) {
         StrPcb_GetInstance()->SetForceLevel(0x28);
         StrPcb_GetInstance()->SetDamperLevel(0x1e);
@@ -2112,7 +2108,7 @@ void clCarObject::EndDrift() {
     TornadoEffect_SetFullTireStrength(this->tornado.p, 0);
     TornadoEffect_SetTargetLean(this->tornado.p, 0.0f);
     ItemEffectBus_ClearMask(this->driver.p->itemBus, 0x40ULL);
-    KartAudioChannel_SetMode(this->audio.p, 0);
+    KartAudioChannel_SetMode(this->audio.p, KARTAUDIO_GRIP);
     sl = this->secondary.p;
     if (sl->itemId >= 0) {
         switch (sl->itemId) {
@@ -2149,7 +2145,7 @@ void clCarObject::StartDrift() {
     this->drifting = 1;
     this->driftTime = 0.0f;
     this->movement.p->jumpBoost = 1;
-    KartAudioChannel_SetMode(this->audio.p, 1);
+    KartAudioChannel_SetMode(this->audio.p, KARTAUDIO_DRIFT);
     TornadoEffect_SetFullTireStrength(this->tornado.p, 1);
     TornadoEffect_SetTargetLean(this->tornado.p, (this->steerInput < 0.0f) ? 7.0f : -7.0f);
 }
@@ -2279,17 +2275,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         KartAudioChannel_PlaySE(audio.get(), 0x4c);
     }
     mv = movement.get();
-    sq = mv->velocity.x * mv->velocity.x + mv->velocity.y * mv->velocity.y + mv->velocity.z * mv->velocity.z;
-    /* MathInline_sqrtf written out: sq = MathInline_sqrtf(sq) changes the code (12-27). */
-    if (sq > 0.0f) {
-        volatile float y;
-        double guess = __frsqrte(sq);
-        guess = 0.5 * guess * (3.0 - sq * (guess * guess));
-        guess = 0.5 * guess * (3.0 - sq * (guess * guess));
-        guess = 0.5 * guess * (3.0 - sq * (guess * guess));
-        y = (float)(sq * guess);
-        sq = y;
-    }
+    sq = MathInline_sqrtf(mv->velocity.x * mv->velocity.x + mv->velocity.y * mv->velocity.y + mv->velocity.z * mv->velocity.z);
     if (sq > 0.0f) {
         float k = 10.0f;
         *ox = k * (0.016666668f * mv->velocity.x);
@@ -2350,7 +2336,7 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
         return 0;
     }
     bus = Car_GetItemBus(this);
-    if (!ItemEffectBus_ArmTornadoAndQuery(bus, id)) {
+    if (!(unsigned char)ItemEffectBus_ArmTornadoAndQuery(bus, id)) {
         return 0;
     }
     switch (this->stateBlock->TryStart(id, &copy)) {
@@ -2407,7 +2393,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         return 0;
     }
     bus = Car_GetItemBus(this);
-    if (!ItemEffectBus_ArmTornadoAndQuery(bus, id)) {
+    if (!(unsigned char)ItemEffectBus_ArmTornadoAndQuery(bus, id)) {
         if (this->drifting == 1) {
             if (ItemEffectBus_HasFlag(bus, 0x40ULL) == 1) {
                 stats = rank_log();
@@ -2513,7 +2499,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 return 0;
             }
         }
-        rm = (float (*)[4])victim->GetKartRootMtx();
+        rm = victim->GetKartRootMtx();
         drv = this->driver.p;
         if ((drv->itemBus->mask & 0x30000000ULL) == 0) {
             float *t;

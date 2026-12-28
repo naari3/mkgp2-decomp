@@ -14,14 +14,14 @@ typedef struct CourseDir {
     char *model[4];             /* 0x10 */
     char *modelTimer[4];        /* 0x20 */
     struct CourseObject *objectTable[4];        /* 0x30 */
-    struct ItemBoxSpawnEntry *itemBoxes[4];     /* 0x40: clItemBoxManager placement table */
+    struct SpawnRow *itemBoxes[4];     /* 0x40: clItemBoxManager placement table */
     void *coins[4];             /* 0x50: coin placement (GetCoinSpawnTable) */
     char *collision[4];         /* 0x60 */
 } CourseDir;
 
 typedef struct CourseData {
     char *pad_0;                 /* 0x000 */
-    char **jointNames[4];       /* 0x004 */
+    const char **jointNames[4];       /* 0x004 */
     char *collisionBin[4];      /* 0x014 */
     CourseDir dir[2];           /* 0x024 */
     char *variantTable[4];      /* 0x104 */

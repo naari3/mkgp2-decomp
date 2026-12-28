@@ -187,8 +187,8 @@ void clDNFlash::Spawn() {
     if (g_playerRenderObj == 0) {
         return;
     }
-    const float *m = g_playerRenderObj->GetKartRootMtx();
-    int area = SpawnArea(g_dnFlashAreaX, g_dnFlashAreaZ, m[3], m[11]);
+    const float (*m)[4] = g_playerRenderObj->GetKartRootMtx();
+    int area = SpawnArea(g_dnFlashAreaX, g_dnFlashAreaZ, m[0][3], m[2][3]);
     if (area < 0) {
         return;
     }
@@ -248,10 +248,10 @@ unsigned char clDNFlash::Check() {
     if ((k = g_playerRenderObj) == 0) {
         return 0;
     }
-    const float *m = k->GetKartRootMtx();
+    const float (*m)[4] = k->GetKartRootMtx();
     int t = 0;
-    float x = m[3];
-    float z = m[11];
+    float x = m[0][3];
+    float z = m[2][3];
     if (g_longRoundFlag == 1) {
         t = 2;
     }

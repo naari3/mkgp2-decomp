@@ -16,14 +16,8 @@
 
 #include "game/clsound/ClSound.h"
 
-/* DListUtil.h (through these headers) declares DebugDraw_ScreenFill with
- * byte arguments; this caller passes the full integer alpha before the
- * callee narrows it, so that declaration is renamed away here and the unit
- * declares its own below. */
-#define DebugDraw_ScreenFill DebugDraw_ScreenFill_ByteArgs
 #include "game/DemoKartScene.h"
 #include "game/types/clItemBoxManager.h"
-#undef DebugDraw_ScreenFill
 
 extern "C" {
 extern class clCarObject *g_carObjects[4];
@@ -40,8 +34,6 @@ void CoinRows_DrawTimed();
 #include "game/TransitionEffect.h"
 #include "game/ItemSelect.h"
 #include "sysdolphin/baselib/lobj.h"
-void DebugDraw_ScreenFill(clCamera *scene, int r, int g, int b, int a, int additive,
-                          float depth);
 }
 
 #include "game/singleton/ItemBoxManager.h"
@@ -63,10 +55,6 @@ unsigned char IsRaceStarted();
 #include "game/car.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
-void Jyugemu_ReverseFlag_SetState(void *, int);
-void CollisionMgr_Update(void *);
-void Jyugemu_Flag_Tick(void *);
-void Jyugemu_ReverseFlag_Tick(void *);
 #include "game/ISESlot.h"
 
 int GetKartSlotCharId(int);
@@ -103,17 +91,17 @@ void SpriteHandle_ResetAll();
 void EnemyItemDegu_ResetItemCycle();
 #include "game/Rand.h"
 void srand(unsigned int seed);
-unsigned char RandSeedDebug_SetEnable(unsigned char);
+unsigned char RandSeedDebug_SetEnable(unsigned char enable);
 void SetReverseRoundFlag(int);
 void DebugPrintf(const char *, ...);
 #include "game/MemoryManager_Alloc.h"
 void *memset(void *, int, unsigned long);
 void *memcpy(void *, const void *, unsigned long);
 int DVDOpen(const char *, DVDFileInfo *);
-void *OSAllocFromHeap(int, unsigned long);
-int DVDLoad_WaitIfSamePage(unsigned int);
+void *OSAllocFromHeap(int heap, unsigned long size);
+int DVDLoad_WaitIfSamePage(unsigned int offset);
 int DVDReadPrio(DVDFileInfo *, void *, int, int, int);
-void DVDLoad_RecordOpStart(unsigned int);
+void DVDLoad_RecordOpStart(unsigned int offset);
 void OSFreeToHeap(int, void *);
 void DVDClose(DVDFileInfo *);
 void RaceSlot_ResetAll();
@@ -121,11 +109,12 @@ void HSD_FObjForceLinearInterp(int);
 void SetLocalPcbRole(int);
 void RankSlot_ResetAll();
 void RaceScene_ClearPlayerSlotPointers();
-void CourseData_GetOrCreate(int cup, int longRound, int reverse);
-void CoinSystem_Init(int table, int mode);
+void *CourseData_GetOrCreate(int first, int second, int third);
+struct SpawnRow;
+int CoinSystem_Init(struct SpawnRow *table, int mode);
 float GetCourseStartYaw();
 struct KartDriver;
-void SceneFlow_SetPlayDemoActive(unsigned char);
+void SceneFlow_SetPlayDemoActive(unsigned char flag);
 void *CourseData_GetDefaultPathKey_Safe();
 struct KartModelFiles *GetKartModelNameEntry(int chara, int kart);
 float GetCourseFarPlane();
@@ -133,6 +122,6 @@ float GetCourseFarPlane();
 void AutoDrivePath_Load();
 void PreloadEffectResources(int);
 
-void PreloadItemResources(int);
+void PreloadItemResources(int item);
 }
 #endif /* GAME_CLCSSCENEPLAYDEMOPRIVATE_H */

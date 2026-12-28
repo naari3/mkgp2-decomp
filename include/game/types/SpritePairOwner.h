@@ -19,8 +19,8 @@ struct SpritePairOwner {
     void Tick();
     void Draw();
     void Reset();
-    void SetBackHandleActive(int on);
-    void SetFrontHandleActive(int on);
+    void SetBackHandleActive(unsigned char on);
+    void SetFrontHandleActive(unsigned char on);
     void SetBackHandlePos(float x, float y);
     void SetFrontHandlePos(float x, float y);
     void SetBackPos(float x, float y);

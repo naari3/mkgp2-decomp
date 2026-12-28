@@ -169,9 +169,9 @@ void clKPTrap::Update() {
                 KartDriver *kart = RaceSlot_GetDriverPtr(k);
                 if (kart && kart->lap < g_totalLaps) {
                     Vec p;
-                    p.x = kart->GetKartRootMtx()[3];
-                    p.y = kart->GetKartRootMtx()[7];
-                    p.z = kart->GetKartRootMtx()[11];
+                    p.x = kart->GetKartRootMtx()[0][3];
+                    p.y = kart->GetKartRootMtx()[1][3];
+                    p.z = kart->GetKartRootMtx()[2][3];
                     if (e->trigger->Contains(&p)) {
                         e->state = GROW_TRIGGERED;
                         e->sub->active = 1;

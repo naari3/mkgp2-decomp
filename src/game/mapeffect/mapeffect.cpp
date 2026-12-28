@@ -36,17 +36,9 @@ void __assert(const char *, int, const char *);
 #include "sysdolphin/baselib/jobj.h"
 /* DrawEffectPool.h is not included: its inline functions renumber this
  * unit's compiler labels. */
-DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);
-void DrawEffect_SetVariant(DrawEffect *, unsigned char);
-/* WeatherSystem.cpp's sound wrappers as this file reads them (byte results,
- * int pan); WeatherSystem.h's declarations change the code here. */
-unsigned char SoundMgr_PlaySE(int id);
-unsigned char SoundMgr_IsActive(unsigned int id);
-int SoundMgr_Stop(unsigned int id);
-unsigned char SoundMgr_FadeOut(int id, int mode);
-int SoundMgr_SetVolume(unsigned int id, int volume);
-void SoundMgr_SetPan(int id, int pan);
-void SoundMgr_SetVolumeScale(int id, float vol);
+struct DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);
+void DrawEffect_SetVariant(struct DrawEffect *self, unsigned char variant);
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/clGame.h"
 }
 
@@ -814,11 +806,11 @@ inline void clMapEffectDK::Update() {
         seDelay--;
     } else if (!SoundMgr_IsActive(0x27)) {
         unsigned char vol;
-        int pan;
+        unsigned char pan;
 
         seDelay = (int)(1000.0f * g_randTable64[volumeRand]) + 60;
         vol = (int)(64.0f * g_randTable64[volumeRand]) + 64;
-        pan = (int)(127.0f * g_randTable48[panRand]);
+        pan = 127.0f * g_randTable48[panRand];
         SoundMgr_PlaySE(0x27);
         SoundMgr_SetVolume(0x27, vol);
         SoundMgr_SetPan(0x27, pan);
@@ -1027,7 +1019,7 @@ inline void clMapEffectKP::Update() {
         SceneFog_SetStart(3000.0f - 2900.0f * zoneFog);
         SceneFog_SetEnd(10000.0f - 3000.0f * zoneFog);
         if (zoneFog > 0.0f) {
-            int vol = (int)(127.0f * zoneFog);
+            unsigned char vol = 127.0f * zoneFog;
 
             if (!zoneSe) {
                 zoneSe = SoundMgr_PlaySE(0x33);
@@ -1272,11 +1264,11 @@ inline void clMapEffectDKC::Update() {
             wait--;
         } else if (!SoundMgr_IsActive(0x27)) {
             unsigned char vol;
-            int pan;
+            unsigned char pan;
 
             wait = (int)(1000.0f * g_randTable64[volIdx]) + 60;
             vol = (int)(64.0f * g_randTable64[volIdx]) + 64;
-            pan = (int)(127.0f * g_randTable48[panIdx]);
+            pan = 127.0f * g_randTable48[panIdx];
             SoundMgr_PlaySE(0x27);
             SoundMgr_SetVolume(0x27, vol);
             SoundMgr_SetPan(0x27, pan);

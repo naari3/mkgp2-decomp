@@ -267,7 +267,7 @@ RewardItemList g_rewardItemLists[2] = {
 }
 
 void CardReward_RollRandomItem(void) {
-    char buf[CARD_TRACK_BYTES];
+    unsigned char buf[CARD_TRACK_BYTES];
     void *cards[4] = {0, 0, 0, 0};
     cards[0] = buf;
     card_pack(&g_playerData, buf, 1);

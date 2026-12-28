@@ -221,7 +221,7 @@ float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
 extern int g_itemUseProbCount;
 extern ItemUseProbEntry g_itemUseProbTable[];
 
-int AI_RollItemUseProbability(int kart) {
+unsigned char AI_RollItemUseProbability(int kart) {
     int i;
 
     for (i = 0; i < g_itemUseProbCount; i++) {
@@ -239,7 +239,7 @@ int AI_RollItemUseProbability(int kart) {
 
 extern ItemTargeting g_itemTargetingTable[];
 
-int AI_CheckTargetInRange(int item, Vec from, Vec to, float heading) {
+unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float heading) {
     float diff;
 
     if (item < 0 || item > 0x115) {
@@ -274,7 +274,7 @@ int AI_CheckTargetInRange(int item, Vec from, Vec to, float heading) {
 extern int g_enemyRandRangeCount;
 extern RangeEntry g_enemyRandRangeTable[];
 
-int EnemyParam_RollRandRange(void) {
+int EnemyParam_RollRandRange(struct clEnemyThink *self) {
     int i;
 
     for (i = 0; i < g_enemyRandRangeCount; i++) {
@@ -292,7 +292,7 @@ int EnemyParam_RollRandRange(void) {
 extern int g_itemSuppressionCount;
 extern ItemSuppressionEntry g_itemSuppressionTable[];
 
-int AI_CheckItemSuppression(int kart, int item, int value) {
+unsigned char AI_CheckItemSuppression(int kart, int item, int value) {
     int i;
 
     for (i = 0; i < g_itemSuppressionCount; i++) {

@@ -13,7 +13,7 @@ struct clItemboxCheck {
     int count;
     Vec *pts;
 
-    clItemboxCheck(const ItemBoxSpawnEntry *spawn);
+    clItemboxCheck(const SpawnRow *spawn);
     ~clItemboxCheck();
     int FindWithinRadiusXZ(const Vec *pos);
 };
@@ -21,7 +21,7 @@ struct clItemboxCheck {
 extern "C" {
 clItemboxCheck *clItemboxCheck_Get(void);
 void clItemboxCheck_Destroy(void);
-void clItemboxCheck_Create(const void *table); /* the item box table, ItemBoxSpawnEntry rows */
+void clItemboxCheck_Create(const void *table); /* the item box table, SpawnRow rows */
 }
 
 #endif /* GAME_MAPEFFECT_CLITEMBOXCHECK_H */

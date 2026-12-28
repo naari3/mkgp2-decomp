@@ -43,9 +43,9 @@ void clDNLensflare::Update() {
 }
 
 void clDNLensflare::Draw() {
-    const float *m = g_playerRenderObj->GetKartRootMtx();
-    float x = m[3];
-    float z = m[11];
+    const float (*m)[4] = g_playerRenderObj->GetKartRootMtx();
+    float x = m[0][3];
+    float z = m[2][3];
     unsigned char away = 0;
     if (g_dnLensflareHideArea[0] < x) {
         away = 1;

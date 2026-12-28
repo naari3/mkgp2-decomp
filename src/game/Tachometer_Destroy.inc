@@ -1,4 +1,4 @@
-extern void SpriteHandle_Destroy(unsigned int);
+extern void SpriteHandle_Destroy(int sprite);
 extern int ReleaseResource(int id);
 
 extern unsigned char g_tachometer_isInitialized;

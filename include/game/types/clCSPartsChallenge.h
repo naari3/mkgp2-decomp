@@ -5,7 +5,7 @@
  * screens, with the cup title and caption. 0x44 bytes. */
 #include "game/types/clCSPartsInerface.h"
 
-struct HandleF;
+struct clMnPedalSprTask;
 
 class clCSPartsChallenge : public clCSPartsInerface {
 public:
@@ -13,7 +13,7 @@ public:
     int state;
     float t;
     float t2;
-    HandleF *handle;
+    clMnPedalSprTask *pedal;
     struct SpriteAnimHandle *anims[3];
     int sprite;
     unsigned char done;
@@ -24,6 +24,7 @@ public:
     virtual void Update();
     virtual void Draw();
     virtual void Render();
+    bool HasPedal() const { return pedal ? true : false; }
     void DrawCaption(float fade);
     void DrawTitle(float fade); /* fade: 0 transparent .. 1 opaque */
 };

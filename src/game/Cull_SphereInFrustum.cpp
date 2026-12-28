@@ -37,7 +37,9 @@ Vec g_cullViewCenter;
 #include "game/MemoryManager_Alloc.h"
 
 #include "sysdolphin/baselib/jobj.h"
-unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
+struct HSD_JObj;
+struct HSD_PObj;
+unsigned char DList_GetWorldQuad(struct HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 #include "game/types/math_fns.h"
 unsigned char Occluder_ProjectToView(OccluderShape *s);
 void Occluder_FreeAll(void);

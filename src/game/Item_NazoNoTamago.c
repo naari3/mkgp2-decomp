@@ -136,7 +136,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT: {
-            int alias;
+            short alias;
             int last;
             last = self->subStep == 2;
             alias = ItemAlias_HitRemapLookup(self->kind);

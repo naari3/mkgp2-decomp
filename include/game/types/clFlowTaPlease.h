@@ -34,5 +34,7 @@ struct clFlowTaPlease : clFlowProcess {
     virtual int Update();
     virtual void Draw();
     clFlowTaPlease();
+    void SetTrackLabels(unsigned int round, int cup);
+    void UpdateFade();
 };
 #endif

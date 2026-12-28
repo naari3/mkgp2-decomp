@@ -22,15 +22,13 @@
 #include "game/MathLib.h"
 #include "game/Item.h"
 struct KartDriver;
-#include "game/Mtx_TransposeFromMtx44.h"
 
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
-extern void ItemHitRegistry_AddEntry(void *self, int phase); /* the call passes a second argument that the definition, int ItemHitRegistry_AddEntry(HitItem *), does not read */
-extern unsigned char ItemHitRegistry_RemoveEntry(struct ItemObject *self, int entryId, int mode);
+#include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 
 #include "game/DrawEffectSmokeFx.h"
@@ -257,7 +255,8 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[0] = 0x384;
             sub->timers[1] = 0;
             sub->timers[2] = 0;
-            ItemHitRegistry_AddEntry(self, (unsigned char)self->subStep++);
+            self->subStep++;
+            ItemHitRegistry_AddEntry(self);
             /* fall through */
         case ITEM_STEP_RUN:
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);

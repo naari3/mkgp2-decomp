@@ -27,7 +27,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/KartItem.h"
 int ReleaseResource(int id);
-int Item_GetResourceId(int);
+int Item_GetResourceId(int itemDestId);
 }
 extern "C" {
 int GetDisplayBufferIndex(void);

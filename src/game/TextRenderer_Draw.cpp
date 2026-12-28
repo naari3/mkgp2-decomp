@@ -3,7 +3,7 @@
  * character tables and lookups (CardChar), TextRenderer_GetInstance and the
  * TextManager setters (TexMgr). One file in the original: TextRenderer_Draw
  * and the TexMgr setters read one .sdata2 pool (the cell size tables, then
- * 0.5, 0.0, 1.0 from Draw and 2.0 from TexMgr_ApplyAlign), which separate
+ * 0.5, 0.0, 1.0 from Draw and 2.0 from TextManager::ApplyAlign), which separate
  * files could not share. Joined 12-22 from TextRenderer_Draw.cpp, CardChar.c,
  * TextRenderer_GetInstance.c and TexMgr.cpp.
  */
@@ -991,7 +991,7 @@ void *TextRenderer_GetInstance(void) {
 
 /*
  * The TextManager setters, 0x801F8E90..0x801F9518 (types/TextManager.h):
- * TexMgr_ApplyAlign (lays the glyphs out for the alignment), align and mode, the printf-style glyph setters (SJIS: wide glyphs below
+ * TextManager::ApplyAlign (lays the glyphs out for the alignment), align and mode, the printf-style glyph setters (SJIS: wide glyphs below
  * index 654, narrow ones from 654), angle, scale and position, TexMgr_Init
  * (the inline constructor's body) and TexMgr_Apply (preloads the glyphs'
  * resources). One C++ file built with -Cpp_exceptions on; joined 12-04 from
@@ -1067,7 +1067,7 @@ void TextManager::SetAlign(int align) {
     this->align = align;
 }
 
-/* 1 draws at text->z (TexMgr_SetPosZ); anything else is 0. */
+/* 1 draws at text->z (TextManager::SetPosZ); anything else is 0. */
 void TextManager::SetMode(int mode) {
     if (mode != 0 && mode != 1) {
         this->mode = 0;

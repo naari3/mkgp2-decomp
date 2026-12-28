@@ -51,7 +51,7 @@ struct NamCamCapture {
     /* Loads the newest camera frame into tex. */
     void Pump() {
         int out[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
-        void *handle;
+        char *handle;
 
         if (CameraAvailable_Get() != 0) {
             if (active != 0) {

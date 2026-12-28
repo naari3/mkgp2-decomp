@@ -14101,6 +14101,37 @@ destructors.
 A function that loads its members before `stwu` may be a const member
 function (clFloatCounter::Value).
 
+## One prototype per function (2026-12-27)
+
+A caller that seems to need its own prototype ("int alpha here, unsigned char
+there") nearly always had the types wrong around the call. `python3
+tools/helpers/proto_check.py` lists what is left. What settled about 350 of 477:
+
+- `f(255.0f * x)` into an `unsigned char` parameter compiles to `fctiwz; stfd;
+  lwz r4` with no `clrlwi`; `f((int)(255.0f * x))` adds the `clrlwi`. So a call
+  "with an int prototype" after a float is the byte prototype without the cast.
+- A byte variable passed to a byte parameter is a plain `mr`; an `int`
+  variable adds `clrlwi`. No `clrlwi` means the variable is that small type
+  itself, and so is the parameter it came from: follow it up through the
+  callers (SpriteHandle_SetActiveFlag -> ApplyLayout -> Update ->
+  ItemSelect::ProcessPickup are all `unsigned char active`).
+- A value converted into `unsigned char v` and then stored in a register as
+  is, with no `clrlwi` before the first use, went through a small inline
+  setter that takes the byte (SetSpriteAlpha in clFlowItem.cpp).
+- `x == 1` compiled as `clrlwi; cmplwi` where the definition "returns int":
+  the definition's result variable is a byte too (NokoNoko_CheckHitAndKill).
+  `neg; or; srwi` before the call is a `bool` parameter
+  (RaceVoice_OnItemHitKart); `srwi r3,r0,5` without a mask in the definition
+  is a `bool` result (RaceVoice_IsSilent).
+- An argument the definition does not have can be the register of the
+  statement before: `ItemHitRegistry_AddEntry(self, self->subStep++)` was
+  `self->subStep++; ItemHitRegistry_AddEntry(self);`.
+- An argument the call really sets up is an unused parameter of the
+  definition (TornadoEffect_SpawnHitEffect's last four floats).
+- Compare whole objects, not only `objdump -d` by function name: a unit with
+  weak members has several `.text` sections, objdump takes labels from the
+  wrong one, and a tool that keys on the name silently skips code.
+
 ## Vectors by value (2026-12-27)
 
 - MWCC passes a struct argument as the address of a copy the caller makes,
@@ -14170,3 +14201,33 @@ whose symbol carries a C name through the json (`"__ct__9NameEntryFi":
 mangled name and delete the keys that then map a name to itself. Leave the
 C name when a C unit calls the function by it (see also "Member functions
 with free-function symbol names" above, and `tools/symcheck.py`).
+
+A file's `static inline` helpers that take `clFlowCup *self` can become
+inline members the same way (12-27: DrawSide, UpdateSides, ShowTile and
+three more: body `self` becomes `this`, calls
+`F(this, ...)` to `F(...)`, declarations into the class). Leave the plain
+`static` ones that the target keeps out of line (clFlowCup's CountDown,
+CreateMusic, StopTimer are local functions in the object): as inline members
+they were inlined and main.dol changed, although the report did not show it.
+
+## Bit tricks in the source are comparisons (2026-12-27)
+
+Nobody wrote `(-x | x) >> 31`; it is what GC/2.6 makes of a comparison whose
+value is used. All five places of src/game that spelled one out match with
+the plain form, but which plain form matters:
+
+| target | source |
+| --- | --- |
+| `neg`, `or`, `srwi 31` (`x != 0`), then tested | `x ? true : false`, or an inline `if (x) return true; return false;`. `x != 0`, `(bool)x` and `!x` are folded into the test (clCSPartsChallenge::HasPedal). |
+| the same, stored | `x ? 1 : 0` (GameTestTopMenu_Page's `vsBonus`) |
+| `neg`, `andc`, `srwi 31` (`x > 0`) | `x > 0` returned (GlobalTimer_IsRunning); `x > 0 ? 1 : 0` when it goes into an int variable that is masked later (clCGame::SaveResult; plain `x > 0` leaves one more instruction) |
+| `srwi 31`, `addi -1`, `and` (negative to 0) | `x = x >= 0 ? x : 0;`. `if (x < 0) x = 0;` and `x < 0 ? 0 : x` branch (clCSSceneCardBrowse::DrawBasicData) |
+
+A square root spelled out over a variable (`len = x*x + y*y; if (len > 0.0f)
+{ ... __frsqrte ... len = y; }`) is the inline sqrtf **called with the whole
+expression**: `len = MathInline_sqrtf(x*x + y*y);`. `len = ...; len =
+MathInline_sqrtf(len);` leaves an extra register copy, which is why 13 copies
+of the body had stayed written out as "does not match" (Terrain, car,
+Vec3c.h, clEnemyThink, clEnemyRunInterface, KartMovement). When a statement
+stood between the sum and the root, it goes before both. clObjCollChecker's
+Col_Normalize is the one copy left (spill slots of TestPair).

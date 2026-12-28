@@ -50,15 +50,16 @@ struct ItemSelectChildSprite {
     float x, baseY;
     ItemSelectChildSprite(int mode);
     ~ItemSelectChildSprite();
-    void ApplyLayout(int active);
+    void ApplyLayout(unsigned char active);
     void OnItemDecided();
     void OnRouletteStart();
     void SetItem(int item, unsigned char changed);
     void Draw();
-    void Update(int active);
+    void Update(unsigned char active);
 };
 extern "C" {
-void ItemAliasSprite_Render(ItemAliasSprite *);
+struct ItemAliasSprite;
+void ItemAliasSprite_Render(struct ItemAliasSprite *self);
 void SpriteHandle_DrawSingleLayer(int);
 }
 /* Declarations of this unit's functions that other units call (written

@@ -110,8 +110,6 @@ static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_join
  * piece is flung outward and tumbles while dropping, rides along with the
  * owning kart's motion, and fades out after 30 frames. */
 
-#include "game/Mtx_TransposeToMtx44.h"
-#include "game/Mtx_TransposeFromMtx44.h"
 
 void ShellPilePiece_Tick(ItemObject *self)
 {

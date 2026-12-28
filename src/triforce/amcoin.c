@@ -84,7 +84,7 @@ CoinEvent* AmCoin_PopEvent(void) {
     return ret;
 }
 
-u32 AmCoin_CanStart(u32 slot, u32 game);
+unsigned long AmCoin_CanStart(unsigned long slot, unsigned long game);
 
 BOOL AmCoin_StartGame(u32 slot, u32 game) {
     CoinConfig* cfg = &Coin.cfg;

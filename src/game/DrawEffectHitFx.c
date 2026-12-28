@@ -39,7 +39,8 @@ void Effect_StarBurst_Update(DrawEffect *effect);
 void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float scale, float alpha);
 void Effect_SparkSprayCompound_Update(DrawEffect *effect);
 void DrawEffect_ApplyScaleAndIntensity(DrawEffect *effect, Vec position, float scale, float intensity);
-void VfxEffect_InitVariantAndResetPos(DrawEffect *self, unsigned char variant, float x, float y, float z);
+struct DrawEffect;
+void VfxEffect_InitVariantAndResetPos(struct DrawEffect *self, unsigned char variant, float x, float y, float z);
 void Effect_Cluster16_Update(DrawEffect *effect);
 
 /* ---- Effect_Cluster16_Update (0x800C6074) ---- */

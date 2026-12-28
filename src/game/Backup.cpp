@@ -327,7 +327,7 @@ int TaRecord_GetLastInsertedRank(void) {
 
 /* Inserts a finished time into the
  * current course's best-time list and, for a top-10 time, its name record. */
-int TaRecord_InsertResult(wchar *name, unsigned char e0, unsigned char e1, unsigned char e2, unsigned char kart, float time)
+int TaRecord_InsertResult(wchar *name, unsigned char e0, unsigned char e1, unsigned char e2, int kart, float time)
 {
     int cc = g_ccClass;
     int cls = cc - 1;

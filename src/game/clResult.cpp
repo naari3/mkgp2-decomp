@@ -16,7 +16,7 @@ extern "C" {
 #include "game/bitread/TaPassword.h"
 #include "game/PlayStats.h"
 }
-extern "C" clResult *clResult_Create() { return new clResult; }
+extern "C" struct clJobRunner *clResult_Create() { return new clResult; }
 clResult::~clResult() {
     CupRoundTable_Destroy();
     JobRunner_Destroy();

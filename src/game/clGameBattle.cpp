@@ -930,13 +930,13 @@ int clGameBattle::Update()
         b.x = cp1->x;
         b.z = cp1->z;
         if (g_playerRenderObj->IsForwardDotBelowThreshold(&a, &b) == 1) {
-            reverseFlag->SetState(1);
+            reverseFlag->SetReversing(1);
             stats = RankLog_Get();
             if (stats != 0) {
                 stats->AccumDistanceCounter(GetDisplayBufferIndex(), 1);
             }
         } else {
-            reverseFlag->SetState(0);
+            reverseFlag->SetReversing(0);
             stats = RankLog_Get();
             if (stats != 0) {
                 stats->AccumDistanceCounter(GetDisplayBufferIndex(), 0);
@@ -1078,7 +1078,7 @@ int clGameBattle::Update()
                                                            g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr((void *)g_raceResultCode);
             hud->ShowFinish();
-            scene->SetMode(1);
+            scene->SetMode(CAMERA_ORBIT);
             if (g_finalRacePosition == 0) {
                 flag->SetKartDriver(g_playerRenderObj);
                 RaceSound_OnFinish(1);

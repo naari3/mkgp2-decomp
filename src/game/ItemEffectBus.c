@@ -506,10 +506,10 @@ void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int
     ItemEffectBus_Commit(bus, add);
 }
 
-int ItemEffectBus_ArmTornadoAndQuery(ItemEffectBus *bus);
+int ItemEffectBus_ArmTornadoAndQuery(ItemEffectBus *bus, int id);
 
 /* Native body; exception tables are compiler emitted. */
-int ItemEffectBus_ArmTornadoAndQuery(ItemEffectBus *bus)
+int ItemEffectBus_ArmTornadoAndQuery(ItemEffectBus *bus, int id)
 {
     bus->tornadoCooldown = 1;
     ItemEffectBus_Commit(bus, bus->mask | 0x10001ULL);
@@ -608,18 +608,19 @@ void ItemEffectBus_ApplyItemConfirm(ItemEffectBus *bus, int item)
     ItemEffectBus_Commit(bus, mask);
 }
 
-void ItemEffectBus_ClearMask(ItemEffectBus *bus, ItemEffectMask mask);
+struct ItemEffectBus;
+void ItemEffectBus_ClearMask(struct ItemEffectBus *bus, unsigned long long mask);
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus_ClearMask(ItemEffectBus *bus, ItemEffectMask mask)
+void ItemEffectBus_ClearMask(ItemEffectBus *bus, unsigned long long mask)
 {
     ItemEffectBus_Commit(bus, bus->mask & ~mask);
 }
 
-void ItemEffectBus_OrMask(ItemEffectBus *bus, ItemEffectMask mask);
+void ItemEffectBus_OrMask(struct ItemEffectBus *bus, unsigned long long mask);
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus_OrMask(ItemEffectBus *bus, ItemEffectMask mask)
+void ItemEffectBus_OrMask(struct ItemEffectBus *bus, unsigned long long mask)
 {
     ItemEffectBus_Commit(bus, mask | bus->mask);
 }

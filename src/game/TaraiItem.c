@@ -100,7 +100,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
             KartItem_ApplyEffectToTarget(item, state->target, effect);
             switch (effect) {
             case 1:
-                RaceVoice_OnItemHitKart(state->driver, state->target, (short)ItemAlias_HitRemapLookup(item->kind), 0);
+                RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind), 0);
                 ItemHit_Dispatch(item, 0, &item->position, state->target);
                 {
                     SoundMgr_PlaySE_Positional(0x85, item->position, 0);

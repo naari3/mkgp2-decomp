@@ -37,7 +37,6 @@ void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex); 
 struct SpriteSlot;
 void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float); /* with SpriteSlot.h in place of these copies the unit's code changes */
 void SpriteSlot_TickAnim(struct SpriteSlot *slot); /* with SpriteSlot.h in place of these copies the unit's code changes */
-#include "game/Mtx_TransposeFromMtx44.h"
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float);
 
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
@@ -327,7 +326,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
         switch (collision) {
         case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
-                (short)ItemAlias_HitRemapLookup(item->kind), 0);
+                ItemAlias_HitRemapLookup(item->kind), 0);
         }
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));

@@ -86,7 +86,7 @@ extern "C" {
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 void __assert(char *, int, char *);
-unsigned char Cull_SphereVisible(float *, float);
+unsigned char Cull_SphereVisible(Vec *p, float r);
 #include "sysdolphin/baselib/jobj.h"
 }
 #include "game/JObjTree.h"
@@ -130,9 +130,9 @@ void clKPThunder::Draw() {
             Check(j, 0x3E4);
             float pos[3];
             pos[0]=j->translate.x; pos[1]=j->translate.y; pos[2]=j->translate.z;
-            if (Cull_SphereVisible(pos, 2200.0f)) {
+            if (Cull_SphereVisible((Vec *)pos, 2200.0f)) {
                 for (int k=0; k<4; k++) HSD_JObjSetFlags(this->joints[k], JOBJ_HIDDEN);
-                int alphaA, alphaB;
+                unsigned char alphaA, alphaB;
                 HSD_JObj *a, *b;
                 switch (spark->index & 3) {
                 case 0: a=this->joints[0]; b=this->joints[1]; break;
@@ -141,20 +141,20 @@ void clKPThunder::Draw() {
                 case 3: a=this->joints[3]; b=this->joints[1]; break;
                 default: a=0; b=0; break;
                 }
-                alphaA=(int)(255.0f - 255.0f * Clamp01((float)(spark->timer-5)/60.0f));
-                alphaB=(int)(255.0f - 255.0f * Clamp01((float)(spark->timer-10)/60.0f));
-                if ((unsigned char)alphaA) {
+                alphaA=255.0f - 255.0f * Clamp01((float)(spark->timer-5)/60.0f);
+                alphaB=255.0f - 255.0f * Clamp01((float)(spark->timer-10)/60.0f);
+                if (alphaA) {
                     SetJObjDObjsFlag(a, alphaA);
                     HSD_JObjClearFlags(a, JOBJ_HIDDEN);
                 }
-                if ((unsigned char)alphaB && spark->timer>5) {
+                if (alphaB && spark->timer>5) {
                     SetJObjDObjsFlag(b, alphaB);
                     HSD_JObjClearFlags(b, JOBJ_HIDDEN);
                 }
                 if (j) ApplyTransform(this,j);
                 this->thunder->RenderJObjTree(7);
-                int alpha = (unsigned char)alphaA > (unsigned char)alphaB ? alphaA : alphaB;
-                float opacity = (float)(unsigned char)alpha / 255.0f;
+                unsigned char alpha = alphaA > alphaB ? alphaA : alphaB;
+                float opacity = (float)alpha / 255.0f;
                 this->volcano->SetColorAlphaOnly(opacity, 0);
                 this->volcano->RenderJObjTree(7);
             }

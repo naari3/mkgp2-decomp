@@ -2,7 +2,7 @@
  * of 32, and the accessors.
  *
  * Built with -inline deferred,auto: the functions stand in the reverse of
- * their address order. AnimState_Init has over 30 statements and stays a call;
+ * their address order. AnimState::Init has over 30 statements and stays a call;
  * the constructor is expanded in AnimStatePool_Alloc. */
 #include "game/types/operator_new.h"
 #include "game/AnimState.h"

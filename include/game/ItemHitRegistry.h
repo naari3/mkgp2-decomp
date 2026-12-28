@@ -10,8 +10,8 @@ struct ItemObject;
 extern "C" {
 #endif
 
-void ItemHitRegistry_AddEntry(struct ItemObject *self);
-unsigned char ItemHitRegistry_RemoveEntry(struct ItemObject *self, int id, int flag);
+int ItemHitRegistry_AddEntry(struct ItemObject *item);
+unsigned char ItemHitRegistry_RemoveEntry(struct ItemObject *item, int unused, int *outTotal);
 
 #ifdef __cplusplus
 }

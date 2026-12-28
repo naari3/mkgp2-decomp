@@ -4,7 +4,7 @@
 #include "game/GameIds.h"
 extern void DrawEffect_ItemHitFx_Spawn(Vec at, struct ItemObject *owner);
 extern void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind);
-extern short ItemAlias_HitRemapLookup();
+#include "game/ItemAlias.h"
 
 #include "game/clGame.h"
 

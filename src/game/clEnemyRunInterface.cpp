@@ -9,7 +9,7 @@
  * views of their old units; each old unit sits in its own namespace so that
  * the views and helpers keep their names. The rodata block 0x803BD920
  * (tables addressed off the pooled section base) is still defined by hand in
- * the PhysicsState_RenewLine part.
+ * the clEnemyRunInterface::RenewLine part.
  *
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
@@ -78,6 +78,7 @@ const Vec g_enemyRunGroundCorners[4] = {
  * different views. */
 extern "C" {
 #include "game/PathCursor.h"
+#include "game/MathInline.h"
 }
 
 #include "game/clEnemyParam.h"
@@ -287,22 +288,11 @@ extern "C" {
 }
 
 
-static inline void groundedSqrt(float &v) {
-    if (v > 0.0f) {
-        double e=__frsqrte(v);
-        e=0.5*e*(3.0-v*(e*e));
-        e=0.5*e*(3.0-v*(e*e));
-        e=0.5*e*(3.0-v*(e*e));
-        volatile float result=v*e;
-        v=result;
-    }
-}
 static inline void groundedAngle(float &a) {
     while (3.1415927f <= a) a-=6.2831855f;
     while (a < -3.1415927f) a+=6.2831855f;
 }
-/* The same two for values built in place. */
-static inline float groundedSqrtOf(float v) { groundedSqrt(v); return v; }
+/* The same for a value built in place. */
 static inline float groundedAngleOf(float a) { groundedAngle(a); return a; }
 static inline float groundedTargetSpeed(float angle, float maximum, float minimum) {
     float range=(maximum-minimum)/45.0f;
@@ -342,9 +332,8 @@ void clEnemyRunInterface::GroundedMovement() {
             AIPairRecord *pair=&g_aiPairRecords[kartId];
             float magnitude=1.0f;
             if (pair->nearestKart>=0) {
-                float distance=pair->distanceSquared;
                 lateral=owner->rank;
-                groundedSqrt(distance);
+                float distance=MathInline_sqrtf(pair->distanceSquared);
                 int driver=RaceSlot_GetDriverId(pair->nearestKart);
                 int pattern=RivalAvoidance_CalcPattern(lateral,driver,distance);
                 if (pattern>=0) {
@@ -537,7 +526,7 @@ void clEnemyRunInterface::GroundedMovement() {
     float forward=toward.z;
     float heading=groundedAngleOf((float)atan2(toward.x,forward)-this->yaw);
     float squared = toward.x * toward.x;
-    float distance = groundedSqrtOf(forward * forward + squared);
+    float distance = MathInline_sqrtf(forward * forward + squared);
     float side=toward.x*LUTTrig_CosRad(heading);
     side=forward*LUTTrig_SinRad(heading)-side;
     Vec3_Copy(&targetPosition,&current);
@@ -740,7 +729,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
 }
 
 /* 0x801EE36C..0x801EE7F0 */
-/* KartPhysics_ApplyMovementForce matches. The transit block computes the scale before delta and
+/* clEnemyRunInterface::ApplyMovementForce matches. The transit block computes the scale before delta and
  * reads previous.x for the position through a float pointer: that keeps the
  * IR optimiser from CSE-ing previous.x into a frontend @temp (numbered before
  * every backend temp), so the backend load is numbered after the 0.0125f
@@ -750,16 +739,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
 
 template <class V> static inline float MovementLength(const V &v)
 {
-    float squared = (v.x * v.x + v.y * v.y) + v.z * v.z;
-    if (squared > 0.0f) {
-        double estimate = __frsqrte(squared);
-        estimate = 0.5 * estimate * (3.0 - squared * (estimate * estimate));
-        estimate = 0.5 * estimate * (3.0 - squared * (estimate * estimate));
-        estimate = 0.5 * estimate * (3.0 - squared * (estimate * estimate));
-        volatile float rounded = squared * estimate;
-        return rounded;
-    }
-    return squared;
+    return MathInline_sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
 }
 
 static inline float MovementInverseLength(const Vec3c &v)
@@ -836,23 +816,9 @@ void clEnemyRunInterface::ApplyMovementForce() {
 /* 0x801EDFEC..0x801EE36C */
 
 
-extern "C" {
-}
 
 static inline float vector_length(const Vec3c &v) {
-    float value = (v.x * v.x + v.y * v.y) + v.z * v.z;
-    volatile float result;
-
-    if (value > 0.0f) {
-        double estimate = __frsqrte(value);
-        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
-        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
-        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
-        result = value * estimate;
-        return result;
-    }
-
-    return value;
+    return MathInline_sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
 }
 
 static inline void subtract_vector(Vec3c &dest, const Vec &src) {
@@ -1083,7 +1049,7 @@ void clEnemyRunInterface::AlignToGround(struct Vec *position, struct PhysicsGrou
     orientation->m[2][0] = frame[6];
     orientation->m[2][1] = frame[7];
     orientation->m[2][2] = frame[8];
-    Mtx34_Orthonormalize(orientation);
+    Mtx34_Orthonormalize(orientation->m);
     if (wasAirborne) {
         if (airborneHeight <= groundHeight) {
             spinning = 0;
@@ -1180,18 +1146,6 @@ struct WallCollisionMatrix {
     }
 };
 
-static inline void CollisionLength(float &squared)
-{
-    if (squared > 0.0f) {
-        double estimate = __frsqrte(squared);
-        estimate = 0.5 * estimate * (3.0 - squared * (estimate * estimate));
-        estimate = 0.5 * estimate * (3.0 - squared * (estimate * estimate));
-        estimate = 0.5 * estimate * (3.0 - squared * (estimate * estimate));
-        volatile float rounded = squared * estimate;
-        squared = rounded;
-    }
-}
-
 void clEnemyRunInterface::WallCollisionCheck() {
     Vec hitPosition;
     Vec hitNormal;
@@ -1226,11 +1180,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
             position.z += correction.z;
             original.setTranslation(position.x, position.y, position.z);
             if (!applied) {
-                float xx = correction.x * correction.x;
-                float yy = correction.y * correction.y;
-                float zz = correction.z * correction.z;
-                float length = zz + (xx + yy);
-                CollisionLength(length);
+                float length = MathInline_sqrtf(correction.x * correction.x + correction.y * correction.y + correction.z * correction.z);
                 float force = length;
                 if (2.9f < length) force = 2.9f;
                 if (corner < 2) force *= 0.5f;
@@ -1315,7 +1265,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     }
     if (!hit && g_objCollChecker) {
         for (int slot = 0; slot < 4; ++slot) {
-            PhysicsCollisionCar *car = GetPlayerCarBySlot(slot);
+            PhysicsCollisionCar *car = (PhysicsCollisionCar *)GetPlayerCarBySlot(slot);
             if (car) {
                 float *matrix = ((clCarObject *)car)->GetTransformMatrix();
                 float rotationMatrix[12];
@@ -1413,7 +1363,7 @@ float clEnemyRunInterface::CalcSteering(float) {
 }
 /* 0x801ECA14..0x801ECAFC */
 extern "C" {
-/* PhysicsState_RenewLine: renew the enemy-run path line from the current position and
+/* clEnemyRunInterface::RenewLine: renew the enemy-run path line from the current position and
  * dump it. Its format strings close the TU's .rodata, after the tables at the
  * top of the file and the local vector initialisers. */
 
@@ -1432,27 +1382,15 @@ void clEnemyRunInterface::RenewLine() {
 
 }
 
-static inline float TravelSqrt(float v) {
-    if (v > 0.0f) {
-        double e=__frsqrte(v);
-        e=0.5*e*(3.0-v*(e*e));
-        e=0.5*e*(3.0-v*(e*e));
-        e=0.5*e*(3.0-v*(e*e));
-        volatile float result=v*e;
-        return result;
-    }
-    return v;
-}
-
 /* The step along the heading, shared by the grounded movement and the
- * airborne branch of KartPhysics_UpdateSmoothing. A plain static: the
+ * airborne branch of clEnemyRunInterface::UpdateSmoothing. A plain static: the
  * deferred inliner expands it into both, but it is compiled here, between
- * PhysicsState_RenewLine and PickRunChance, which is where the target's
+ * clEnemyRunInterface::RenewLine and PickRunChance, which is where the target's
  * float pool has its 1.0f, 0.5 and 3.0. */
 static void TravelForward(clEnemyRunInterface *self) {
     float speed=self->speed/60.0f/60.0f/60.0f;
     if (speed<1.0f) speed=1.0f;
-    float length=TravelSqrt(speed*speed+self->velocity.y*self->velocity.y);
+    float length=MathInline_sqrtf(speed*speed+self->velocity.y*self->velocity.y);
     float delta=length-speed;
     if (0.0f<speed) {
         speed-=delta;

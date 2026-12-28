@@ -396,10 +396,10 @@ int clCGameWC::Update()
             SetChallengeCoins(coins);
             if (cleared) {
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
-                scene->SetMode(1);
+                scene->SetMode(CAMERA_ORBIT);
             } else {
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), (int)g_raceTimeRemaining);
-                scene->SetMode(1);
+                scene->SetMode(CAMERA_ORBIT);
             }
             SaveResult(coins, cleared);
             g_raceEnded = 1;

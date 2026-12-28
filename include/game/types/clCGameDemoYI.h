@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLCGAMEDEMOYI_H
 
 #include "game/types/clCGameDemo.h"
-#include "game/types/CoinSpawn.h"
+#include "game/types/SpawnRow.h"
 
 struct clACamera;
 struct clNormal3D;
@@ -11,13 +11,6 @@ struct KartDriver;
 struct TornadoEffect;
 struct HSD_JObj;
 #include "game/types/MtxTypes.h"
-
-/* The demo's coin table, handed to CoinSystem_Init. */
-struct DemoCoinSet {
-    CoinSpawn entries[50];
-    char pad320[0x32C - 0x320];
-    int mode;
-};
 
 /* The YI challenge cup's opening demo (clCGameDemoYI.cpp). */
 struct clCGameDemoYI : clCGameDemo {
@@ -31,7 +24,7 @@ struct clCGameDemoYI : clCGameDemo {
     TornadoEffect *tornado;
     Mtx matrix;
     HSD_JObj *joint;
-    DemoCoinSet coins;
+    SpawnRow coins[51]; /* 50 joints of the model and the end row */
     clCGameDemoYI();
     virtual int Update();
     virtual void Draw();

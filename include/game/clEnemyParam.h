@@ -41,7 +41,7 @@ unsigned char AI_CheckItemSuppression(int, int, int);
 unsigned char AI_CheckTargetInRange(int, Vec, Vec, float);
 int AI_GetHitCooldown(int kart);
 unsigned char AI_RollItemUseProbability(int);
-int EnemyParam_RollRandRange(clEnemyThink *self);
+int EnemyParam_RollRandRange(struct clEnemyThink *self);
 int EnemyRunChance_GetFrames(int);
 float EnemyRunChance_GetRate(int);
 int EnemyRunChance_Pick(int);
@@ -88,14 +88,6 @@ extern "C" {
 #endif
 /* Methods of clEnemyParam (C++ calls the members), by the C names their symbols
  * keep: the C units call these. */
-int *AI_GetItemList(clEnemyParam *, int, int, int, int);
-struct KartTuningEntry *GetKartTuningEntry(clEnemyParam *, int, int, int);
-struct GPSpeedParams *GetKartTuningGPSpeedParams(clEnemyParam *, int, int, int);
-float GetKartTuningSpeedFactor(clEnemyParam *, int, int, int);
-float GetBaseSpeedMax(clEnemyParam *, int, int);
-float GetBaseSpeedMin(clEnemyParam *, int, int);
-void clEnemyParam_FillItemListIds(clEnemyParam *param, int mode, int cup, int round);
-unsigned char EnemyParam_IsDebugTextOn(struct clEnemyParam *);
 #ifdef __cplusplus
 }
 #endif

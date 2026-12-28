@@ -477,8 +477,8 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
     return 1;
 }
 
-int NamCam_LoadImage(void *imageData, int imageId, void *pParams) {
-    return Asset_LoadAndDecompressByType((unsigned char *)imageData, pParams, (void *)imageId, 0, 0, 3, 0, 0, 0xFF);
+int NamCam_LoadImage(void *imageData, void *dst, void *info) {
+    return Asset_LoadAndDecompressByType((unsigned char *)imageData, info, dst, 0, 0, 3, 0, 0, 0xFF);
 }
 
 void AcError_LogIfError(int sock, int result)

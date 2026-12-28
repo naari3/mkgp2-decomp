@@ -11,7 +11,6 @@
    defined below in reverse address order. The weak FlowChildOwner dtor
    (__dt__14FlowChildOwnerFv) is emitted right after the constructor, which needs it for
    its exception cleanup. */
-#define SPRITEHANDLE_ALPHA_INT /* see game/SpriteHandle.h */
 #include "game/ItemDisplay.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/clFlow.h"
@@ -295,7 +294,7 @@ int clFlowRoulette::Update() {
     if (this->intro <= 15) {
         if (++this->intro >= 9) {
             SpriteHandle_SetActiveFlag(this->sprite[0], 1);
-            SpriteHandle_SetCornerAlpha(this->sprite[0], (int)(255.0f * (((float)this->intro - 9.0f) / 6.0f)));
+            SpriteHandle_SetCornerAlpha(this->sprite[0], 255.0f * (((float)this->intro - 9.0f) / 6.0f));
         } else {
             float alpha, y;
             UI_PlaySeDecide();

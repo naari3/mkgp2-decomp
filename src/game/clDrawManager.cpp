@@ -94,9 +94,9 @@ void clDrawManager::ResetBuckets() {
     Reset();
 }
 
-extern "C" void clDrawMan_EndFrame_NoOp(DrawManager *) {}
+extern "C" void clDrawMan_EndFrame_NoOp(clDrawManager *) {}
 
-extern "C" DrawManager *DrawManager_GetOrCreate()
+extern "C" struct clDrawManager *DrawManager_GetOrCreate()
 {
     if (!CurrentDrawManager()) new DrawManager;
     return CurrentDrawManager();

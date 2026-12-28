@@ -124,7 +124,7 @@ extern "C" void Sci2Card_Shutdown(void)
     }
 }
 
-extern "C" Sci2Card *Sci2Card_Singleton_GetOrCreate(void)
+extern "C" struct Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused)
 {
     if (s_card == 0) {
         s_card = new Sci2Card();

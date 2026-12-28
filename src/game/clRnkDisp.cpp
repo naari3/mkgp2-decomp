@@ -129,7 +129,7 @@ void clRnkDisp::Update() {
         }
     }
     int resource;
-    int active = 0;
+    unsigned char active = 0;
     resource = position + RES_RANK_0;
     if (resource) {
         SpriteHandle_SetCornerAlpha(sprites[1], (unsigned char)alpha->Value());

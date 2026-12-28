@@ -14,8 +14,6 @@
 /* The counters' destructors are inline here: the unit writes weak tables
  * for clCounterInterface and clFloatCounter, which the linker drops; their
  * names stay at the end of .rodata (0x803F1048). */
-#define SPRITEHANDLE_ALPHA_INT /* see game/SpriteHandle.h */
-#define SPRITEHANDLE_ACTIVE_UCHAR
 #include "game/types/bitfields.h"
 #include "game/TextRenderer_Draw.h"
 
@@ -151,7 +149,7 @@ void clRubStar::Update() {
         timer--;
     }
     {
-        int alpha = 255.0f * fader->Value();
+        unsigned char alpha = 255.0f * fader->Value();
         int i;
         for (i = 0; i < 2; i++) {
             sprites[i]->SetAlpha(alpha);

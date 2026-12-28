@@ -2,8 +2,8 @@
 /* ---- SoundMgr_StopSE_OrSpecial ---- */
 /* Stop an SE id (tagged with its channel in bits 27..30); id 0xBF stops the
  * special channel instead. Id 0 is "no sound". */
-extern int SoundMgr_Stop(unsigned int id);
-extern void RaceSound_CountDuckLoopBF(int on);
+#include "game/mapeffect/WeatherSystem.h"
+extern void RaceSound_CountDuckLoopBF(unsigned char on);
 
 void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
 {
@@ -24,7 +24,6 @@ void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
  * 0xBF are "no sound". */
 #include "game/SoundMgr_SE.h"
 #include "game/types/Vec.h"
-extern int SoundMgr_SetPos(unsigned int id, const void *pos); /* as this unit reads it; game/mapeffect/WeatherSystem.h declares other scalar types (docs/open_work.md) */
 
 void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel)
 {
@@ -54,10 +53,6 @@ typedef unsigned int u32;
 
 #include "game/DrawEffectPool.h"
 
-extern void SoundMgr_PlaySE(u32 se); /* as this unit reads it; game/mapeffect/WeatherSystem.h declares other scalar types (docs/open_work.md) */
-extern int SoundMgr_SetVolume(unsigned int id, int volume); /* as this unit reads it; game/mapeffect/WeatherSystem.h declares other scalar types (docs/open_work.md) */
-extern void SoundMgr_SetPan(u32 se, int pan); /* as this unit reads it; game/mapeffect/WeatherSystem.h declares other scalar types (docs/open_work.md) */
-extern void SoundMgr_SetSurround(u32 se, int pan); /* as this unit reads it; game/mapeffect/WeatherSystem.h declares other scalar types (docs/open_work.md) */
 
 void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
 {
@@ -104,16 +99,15 @@ void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
         pan_z = 127.0f;
     }
 
-    SoundMgr_SetVolume(se, (int)volume);
-    SoundMgr_SetPan(se, (int)pan_x);
-    SoundMgr_SetSurround(se, (int)pan_z);
+    SoundMgr_SetVolume(se, volume);
+    SoundMgr_SetPan(se, pan_x);
+    SoundMgr_SetSurround(se, pan_z);
 }
 
 
 /* ---- SoundMgr_CountActiveSEInstances ---- */
 /* Index of the first of the 8 channels on which the SE id is not playing,
  * or -1 if it plays on all of them (or id is 0). */
-extern unsigned char SoundMgr_IsActive(unsigned int id);
 
 int SoundMgr_CountActiveSEInstances(unsigned int id)
 {

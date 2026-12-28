@@ -128,9 +128,9 @@ clItemBoxManager::clItemBoxManager(void *table)
 {
     active = 1;
     if (table != 0) {
-        const ItemBoxSpawnEntry *entry;
+        const SpawnRow *entry;
         clItemBoxManager_LoadAssets();
-        for (entry = static_cast<const ItemBoxSpawnEntry *>(table); !IsSpawnTableTerminator(entry); ++entry) {
+        for (entry = static_cast<const SpawnRow *>(table); !IsSpawnTableTerminator(entry); ++entry) {
             boxes.push_back(clItemBox_FactoryCreate(entry));
         }
         clItemboxCheck_Create(table);

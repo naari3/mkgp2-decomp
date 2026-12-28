@@ -178,7 +178,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    (short)ItemAlias_HitRemapLookup(self->kind), 0);
+                    ItemAlias_HitRemapLookup(self->kind), 0);
         Item_HitOffKeepTarget(self, &sub->target);
         if (collision == ITEMCOLL_HIT) {
             sub->u00.directHit = 1;

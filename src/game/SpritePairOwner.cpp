@@ -3,12 +3,12 @@
 #include "game/SpritePairOwner.h"
 #include "game/types/ResCtrl.h"
 extern "C" {
-void SpritePairOwner::SetBackHandleActive(int on) {
+void SpritePairOwner::SetBackHandleActive(unsigned char on) {
     if (handles[0] >= 0) {
         SpriteHandle_SetActiveFlag(handles[0], on);
     }
 }
-void SpritePairOwner::SetFrontHandleActive(int on) {
+void SpritePairOwner::SetFrontHandleActive(unsigned char on) {
     if (handles[1] >= 0) {
         SpriteHandle_SetActiveFlag(handles[1], on);
     }
@@ -65,7 +65,7 @@ void SpritePairOwner::Tick() {
     }
     for (int i = 0; i < 2; ++i) {
         if (handles[i] >= 0) {
-            SpriteHandle_SetCornerAlpha(handles[i], (int)(255.0f * alpha));
+            SpriteHandle_SetCornerAlpha(handles[i], 255.0f * alpha);
             SpriteHandle_RecomputeCull(handles[i]);
         }
     }

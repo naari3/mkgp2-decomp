@@ -225,12 +225,12 @@ struct clCoinPerfect : FadeObj {
         r[2].Show(560.5f, 138.0f, 1.0f);
         r[2].scaleX = 0.4f;
         r[2].scaleY = 0.4f;
-        TexMgr_SetTexture(&text, "%s ", GetLangText(0x72, -1));
+        text.SetTexture("%s ", GetLangText(0x72, -1));
         text.font = 1;
-        TexMgr_SetScale(&text, 0.833f, 0.833f);
-        TexMgr_SetPos(&text, 544.5f, 138.0f);
-        TexMgr_SetAlign(&text, 2);
-        TexMgr_ApplyAlign(&text);
+        text.SetScale(0.833f, 0.833f);
+        text.SetPos(544.5f, 138.0f);
+        text.SetAlign(2);
+        text.ApplyAlign();
         SoundMgr_Play(0x1B);
     }
     void Update();
@@ -475,7 +475,7 @@ struct clCSSceneCoinMilage : clSceneInterface {
 #include "game/KartPreview.h"
 
 static inline void SetTicketText(ItemWnd *w, const char *name) {
-    TexMgr_SetTexture(&w->texts[0], GetLangText(0x5F, -1), name);
+    w->texts[0].SetTexture(GetLangText(0x5F, -1), name);
 }
 
 static inline void FormatItemNames(char *buf, int first, int second) {
@@ -492,7 +492,8 @@ static inline void SetItemSprites(ItemWnd *w, float alpha) {
     w->spr[2]->alpha = alpha;
 }
 
-extern "C" clCSSceneCoinMilage *clCSSceneCoinMilage_Create(void);
+struct clSceneInterface;
+extern "C" struct clSceneInterface *clCSSceneCoinMilage_Create(void);
 void clGetCoinSum::Draw() {
         (spr.get())->Draw();
         if (isEnglishVersion() == 0) {
@@ -565,7 +566,7 @@ void clGetCoinSum::Update() {
         if (isEnglishVersion() == 0) {
             r[0].Show(x - 201.0f, y - 28.5f, 1.0f);
         } else {
-            TexMgr_SetPos(&text, x - 250.0f, y - 28.5f);
+            text.SetPos(x - 250.0f, y - 28.5f);
         }
         r[1].Show(215.0f + x, 8.5f + y, 1.0f);
         Layout();
@@ -632,7 +633,7 @@ void clGetCoinLine::Draw() {
             }
         }
         void *mgr = TextRenderer_GetInstance();
-        TexMgr_SetPos(&text, x - 230.0f, y - 2.0f);
+        text.SetPos(x - 230.0f, y - 2.0f);
         TextRenderer_Draw(mgr, &text, 1);
     }
 void clGetCoinLine::Update() {
@@ -669,16 +670,16 @@ ItemWnd::ItemWnd()
     for (int i = 0; i < 3; i++) {
         texts[i].advance = -3.0f;
         texts[i].font = 1;
-        TexMgr_SetAlign(&texts[i], 1);
+        texts[i].SetAlign(1);
     }
     if (isEnglishVersion() == 0) {
-        TexMgr_SetPos(&texts[0], 320.0f, 341.0f);
-        TexMgr_SetPos(&texts[1], 320.0f, 365.0f);
-        TexMgr_SetPos(&texts[2], 320.0f, 389.0f);
+        texts[0].SetPos(320.0f, 341.0f);
+        texts[1].SetPos(320.0f, 365.0f);
+        texts[2].SetPos(320.0f, 389.0f);
     } else {
-        TexMgr_SetPos(&texts[0], 350.0f, 341.0f);
-        TexMgr_SetPos(&texts[1], 350.0f, 365.0f);
-        TexMgr_SetPos(&texts[2], 350.0f, 389.0f);
+        texts[0].SetPos(350.0f, 341.0f);
+        texts[1].SetPos(350.0f, 365.0f);
+        texts[2].SetPos(350.0f, 389.0f);
     }
     for (int k = 3; k < 7; k++) texts[k].advance = -1.0f;
 }
@@ -783,19 +784,19 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     next = new NextWnd;
     TextManager tmp;
     tmp.font = 1;
-    TexMgr_SetTexture(&tmp, GetLangText(0x6C, -1));
+    tmp.SetTexture(GetLangText(0x6C, -1));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, GetLangText(0x72, -1));
+    tmp.SetTexture(GetLangText(0x72, -1));
     TexMgr_Apply(&tmp);
     if (g_gameMode == GAMEMODE_TA) {
-        TexMgr_SetTexture(&tmp, GetLangText(0x71, -1));
+        tmp.SetTexture(GetLangText(0x71, -1));
         TexMgr_Apply(&tmp);
-        TexMgr_SetTexture(&tmp, GetLangText(0x70, -1));
+        tmp.SetTexture(GetLangText(0x70, -1));
         TexMgr_Apply(&tmp);
     } else {
-        TexMgr_SetTexture(&tmp, GetLangText(0x6E, -1));
+        tmp.SetTexture(GetLangText(0x6E, -1));
         TexMgr_Apply(&tmp);
-        TexMgr_SetTexture(&tmp, GetLangText(0x6F, -1));
+        tmp.SetTexture(GetLangText(0x6F, -1));
         TexMgr_Apply(&tmp);
     }
     InitRumbleController(1);
@@ -816,7 +817,7 @@ clCSSceneCoinMilage::~clCSSceneCoinMilage() {
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
 }
-extern "C" clCSSceneCoinMilage *clCSSceneCoinMilage_Create(void) {
+extern "C" struct clSceneInterface *clCSSceneCoinMilage_Create(void) {
     return new clCSSceneCoinMilage;
 }
 void clCSSceneCoinMilage::Destroy() {
@@ -924,17 +925,17 @@ void ItemWnd::ShowItem() {
         float pos[12];
         char buf[0x40]; // SpriteAnim_Sample writes a 0x30-byte sprite node record.
         spr[1]->Sample(RES_BLANK, (SpriteAnimSample *)pos);
-        TexMgr_SetPos(&texts[3], pos[0], pos[1]);
+        texts[3].SetPos(pos[0], pos[1]);
         spr[1]->Sample(0x1ECF, (SpriteAnimSample *)pos);
-        TexMgr_SetPos(&texts[4], pos[0], pos[1]);
+        texts[4].SetPos(pos[0], pos[1]);
         spr[1]->Sample(0x1ED1, (SpriteAnimSample *)pos);
-        TexMgr_SetPos(&texts[5], pos[0], pos[1]);
+        texts[5].SetPos(pos[0], pos[1]);
         spr[1]->Sample(0x1ED3, (SpriteAnimSample *)pos);
-        TexMgr_SetPos(&texts[6], pos[0], pos[1]);
-        TexMgr_SetTexture(&texts[3], Item_GetLocalizedName(itemId));
-        TexMgr_SetTexture(&texts[4], Item_GetDescription(itemId, 0));
-        TexMgr_SetTexture(&texts[5], Item_GetDescription(itemId, 1));
-        TexMgr_SetTexture(&texts[6], Item_GetDescription(itemId, 2));
+        texts[6].SetPos(pos[0], pos[1]);
+        texts[3].SetTexture(Item_GetLocalizedName(itemId));
+        texts[4].SetTexture(Item_GetDescription(itemId, 0));
+        texts[5].SetTexture(Item_GetDescription(itemId, 1));
+        texts[6].SetTexture(Item_GetDescription(itemId, 2));
         struct Buf40 { char c[0x40]; };
         *(struct Buf40 *)buf = *(const struct Buf40 *)kWork;
         int kind = ItemUnlockGrid_FindRow(itemId);
@@ -957,11 +958,11 @@ void ItemWnd::ShowItem() {
             break;
         }
         if (kind == -1) {
-            TexMgr_SetTexture(&texts[1], GetLangText(0x5E, -1));
+            texts[1].SetTexture(GetLangText(0x5E, -1));
         } else {
-            TexMgr_SetTexture(&texts[1], GetLangText(0x5D, -1), buf);
+            texts[1].SetTexture(GetLangText(0x5D, -1), buf);
         }
-        TexMgr_ApplyAlign(&texts[1]);
+        texts[1].ApplyAlign();
         spr[1]->SetAnimParam(0x1ECF, RES_BLANK);
         spr[1]->SetAnimParam(0x1ED1, RES_BLANK);
         spr[1]->SetAnimParam(0x1ED3, RES_BLANK);
@@ -1033,9 +1034,9 @@ void ItemWnd::ShowItem() {
                 delete spr[1];
                 spr[1] = 0;
             }
-            TexMgr_SetTexture(&texts[0], "");
-            TexMgr_SetTexture(&texts[1], "");
-            TexMgr_SetTexture(&texts[2], "");
+            texts[0].SetTexture("");
+            texts[1].SetTexture("");
+            texts[2].SetTexture("");
             texts[1].advance = -3.0f;
         }
         break;
@@ -1060,9 +1061,9 @@ void ItemWnd::ShowTicket() {
         spr[1]->layer = 5;
         spr[1]->alpha = 0.0f;
         SetTicketText(this, CoinTicket_GetText(entry->param));
-        TexMgr_ApplyAlign(&texts[0]);
-        TexMgr_SetTexture(&texts[1], GetLangText(0x60, -1));
-        TexMgr_ApplyAlign(&texts[1]);
+        texts[0].ApplyAlign();
+        texts[1].SetTexture(GetLangText(0x60, -1));
+        texts[1].ApplyAlign();
         sub++;
         timer = 0;
         break;
@@ -1101,9 +1102,9 @@ void ItemWnd::ShowTicket() {
                 spr[1] = 0;
             }
             SetTextAlpha(0xFFFFFF00);
-            TexMgr_SetTexture(&texts[0], "");
-            TexMgr_SetTexture(&texts[1], "");
-            TexMgr_SetTexture(&texts[2], "");
+            texts[0].SetTexture("");
+            texts[1].SetTexture("");
+            texts[2].SetTexture("");
         }
         break;
     }
@@ -1120,12 +1121,12 @@ void ItemWnd::ShowOther() {
         label.Clear();
         const char *name = Chara_GetName(CoinMilestone_GetChara(entry->param), -1);
         if (entry->type == 3) {
-            TexMgr_SetTexture(&texts[0], GetLangText(0x61, -1), name);
-            TexMgr_SetTexture(&texts[1], GetLangText(0x62, -1));
+            texts[0].SetTexture(GetLangText(0x61, -1), name);
+            texts[1].SetTexture(GetLangText(0x62, -1));
             label.resId = RES_BLANK;
         } else {
-            TexMgr_SetTexture(&texts[0], GetLangText(0x63, -1), name);
-            TexMgr_SetTexture(&texts[1], GetLangText(0x64, -1));
+            texts[0].SetTexture(GetLangText(0x63, -1), name);
+            texts[1].SetTexture(GetLangText(0x64, -1));
             label.resId = 0x1D5C;
             if (spr[1] != 0) {
                 delete spr[1];
@@ -1139,8 +1140,8 @@ void ItemWnd::ShowOther() {
         if (item != 0) {
             ObjGroup_SetColor(item, 1.0f, 1.0f, 1.0f, 0.0f);
         }
-        TexMgr_ApplyAlign(&texts[0]);
-        TexMgr_ApplyAlign(&texts[1]);
+        texts[0].ApplyAlign();
+        texts[1].ApplyAlign();
         label.SetColor(0xFFFFFF00);
         label.Show(320.0f, 260.0f, 1.0f);
         labelLayer = 6;
@@ -1206,9 +1207,9 @@ void ItemWnd::ShowOther() {
             sub = 0;
             label.SetColor(0xFFFFFF00);
             label.resId = RES_BLANK;
-            TexMgr_SetTexture(&texts[0], "");
-            TexMgr_SetTexture(&texts[1], "");
-            TexMgr_SetTexture(&texts[2], "");
+            texts[0].SetTexture("");
+            texts[1].SetTexture("");
+            texts[2].SetTexture("");
             if (spr[1] != 0) {
                 delete spr[1];
                 spr[1] = 0;
@@ -1230,10 +1231,10 @@ void ItemWnd::ShowKart() {
         label.SetColor(0xFFFFFF00);
         label.Show(320.0f, 260.0f, 1.0f);
         labelLayer = 5;
-        TexMgr_SetTexture(&texts[0], GetLangText(0x65, -1));
-        TexMgr_ApplyAlign(&texts[0]);
-        TexMgr_SetTexture(&texts[1], GetLangText(0x66, -1));
-        TexMgr_ApplyAlign(&texts[1]);
+        texts[0].SetTexture(GetLangText(0x65, -1));
+        texts[0].ApplyAlign();
+        texts[1].SetTexture(GetLangText(0x66, -1));
+        texts[1].ApplyAlign();
         sub++;
         timer = 0;
         break;
@@ -1266,8 +1267,8 @@ void ItemWnd::ShowKart() {
         if (timer >= 10) {
             state = STATE_CLOSE;
             sub = 0;
-            TexMgr_SetTexture(&texts[0], "");
-            TexMgr_SetTexture(&texts[1], "");
+            texts[0].SetTexture("");
+            texts[1].SetTexture("");
             label.Clear();
             label.resId = RES_BLANK;
             label.SetColor(0xFFFFFF00);
@@ -1624,9 +1625,9 @@ clGetCoinLine::clGetCoinLine(const char *label, int n, float y, clCSModel *m)
     tracks[3].Set(980.0f, 340.0f, 0.05f);
     spr->SetPos(980.0f, y);
     spr->layer = 1;
-    TexMgr_SetTexture(&text, label);
+    text.SetTexture(label);
     text.font = 1;
-    TexMgr_SetPos(&text, 101.0f, 0.5f + y);
+    text.SetPos(101.0f, 0.5f + y);
     text.advance = -2.0f;
     Layout(y);
 }
@@ -1780,10 +1781,10 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
         r[1].scaleX = 0.8f;
         r[1].scaleY = 0.8f;
     }
-    TexMgr_SetTexture(&text, "Total MARIO  COIN");
+    text.SetTexture("Total MARIO  COIN");
     text.font = 1;
     text.advance = -4.0f;
-    TexMgr_SetScale(&text, 0.8f, 0.8f);
+    text.SetScale(0.8f, 0.8f);
     for (int i = 0; i < 5; i++) {
         glow[i].resId = RES_BLANK;
     }
@@ -1854,13 +1855,13 @@ inline void ItemWnd::LoadItem() {
     kart->SetScale(s, s, s);
     TextManager tmp;
     tmp.font = 0;
-    TexMgr_SetTexture(&tmp, Item_GetLocalizedName(itemId));
+    tmp.SetTexture(Item_GetLocalizedName(itemId));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, Item_GetDescription(itemId, 0));
+    tmp.SetTexture(Item_GetDescription(itemId, 0));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, Item_GetDescription(itemId, 1));
+    tmp.SetTexture(Item_GetDescription(itemId, 1));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, Item_GetDescription(itemId, 2));
+    tmp.SetTexture(Item_GetDescription(itemId, 2));
     TexMgr_Apply(&tmp);
 }
 inline void ItemWnd::LoadKart() {

@@ -11,10 +11,11 @@ extern "C" {
 
 void DrawEffect_ReleaseCallbackResources(DrawEffect *self);
 void DrawEffect_SetAverageTireStrength(DrawEffect *self, float left, float right);
-void DrawEffect_SetDrawSpecialEffect(DrawEffect *self, unsigned char value);
+struct DrawEffect;
+void DrawEffect_SetDrawSpecialEffect(struct DrawEffect *self, unsigned char value);
 void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value);
-void DrawEffect_SetTerrainTypes(DrawEffect *self, unsigned char left, unsigned char right);
-void DrawEffect_SetWarpTransit(DrawEffect *self, unsigned char value);
+void DrawEffect_SetTerrainTypes(struct DrawEffect *self, signed char left, signed char right);
+void DrawEffect_SetWarpTransit(struct DrawEffect *self, unsigned char value);
 void KartFx_MasterTick(DrawEffect *self);
 
 #ifdef __cplusplus

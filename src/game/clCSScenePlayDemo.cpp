@@ -385,8 +385,8 @@ unsigned char DemoRace::Tick() {
         w.x = b->x;
         w.z = b->z;
         if (g_carObjects[0]->GetDriver()->IsForwardDotBelowThreshold(&v, &w) == 1)
-            this->reverseFlag->SetState(1);
-        else this->reverseFlag->SetState(0);
+            this->reverseFlag->SetReversing(1);
+        else this->reverseFlag->SetReversing(0);
     }
     this->collision->Update();
     if (!this->ready) this->ready = 1;
@@ -423,7 +423,7 @@ unsigned char DemoRace::Tick() {
             RaceResult_StoreLatest(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr((void *)g_raceResultCode);
-            this->scene->SetMode(1);
+            this->scene->SetMode(CAMERA_ORBIT);
             if (g_finalRacePosition == 0) {
                 this->flag->SetKartDriver(g_carObjects[0]->GetDriver());
                 g_carObjects[0]->GetDriver()->ResetOnGoal();
@@ -500,7 +500,7 @@ void DemoRace::Draw() {
         }
         ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
         if (this->fade > 0.0f) {
-            DebugDraw_ScreenFill(this->scene, 0, 0, 0, (int)(255.0f * this->fade), 0, 1.0f);
+            DebugDraw_ScreenFill(this->scene, 0, 0, 0, 255.0f * this->fade, 0, 1.0f);
         }
         HSD_StateInvalidate(0x7f);
     }
@@ -576,7 +576,7 @@ DemoRace::~DemoRace() {
     ProcessSystemTick(0);
 }
 
-extern "C" clCSScenePlayDemo *clCSScenePlayDemo_Create(int demo, int record) {
+extern "C" struct clSceneInterface *clCSScenePlayDemo_Create(int demo, int record) {
     return new clCSScenePlayDemo(demo, record);
 }
 

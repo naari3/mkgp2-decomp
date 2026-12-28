@@ -1106,11 +1106,11 @@ void clRankLog::UpdatePerFrame() {
     }
     air = car->GetDriver()->rank;
     section = car->GetDriver()->coins;
-    float *m = car->GetDriver()->GetKartRootMtx();
+    float (*m)[4] = car->GetDriver()->GetKartRootMtx();
     Vec pos = {0.0f, 0.0f, 0.0f};
-    pos.x = m[3];
-    pos.y = m[7];
-    pos.z = m[11];
+    pos.x = m[0][3];
+    pos.y = m[1][3];
+    pos.z = m[2][3];
     speed = car->GetCurrentSpeed();
     maxSpeed = KartItem_GetMaxSpeedWithBonus(car);
     if (g_airStateFrames == -1) {

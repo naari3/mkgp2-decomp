@@ -15,7 +15,7 @@ extern "C" {
 #endif
 
 void KartDriver_Dtor(void *, int);
-void *KartDriver_GetJointByIdx(void *kart, int idx);
+float (*KartDriver_GetJointByIdx(struct KartDriver *kart, int idx))[4];
 
 #ifdef __cplusplus
 }
@@ -46,7 +46,7 @@ extern "C" {
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, struct Vec *from, struct Vec *to);
 struct clNormal3D *KartDriver_GetJObjRootIfReady(struct KartDriver *);
 void KartDriver_GetJointPosition(struct KartDriver *, int, struct Vec *);
-float *KartDriver_GetKartRootMtx(struct KartDriver *kart);
+float (*KartDriver_GetKartRootMtx(struct KartDriver *kart))[4];
 void KartDriver_RenderTimed(struct KartDriver *driver, int mode, int context);
 int KartItem_CancelAndQueueDefault(struct KartDriver *kart);
 int KartItem_CancelIfNotForced(struct KartDriver *render);

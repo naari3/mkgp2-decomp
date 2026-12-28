@@ -82,7 +82,8 @@ struct InputManager;
 #include "game/MiniGame.h"
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
-extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec *delta, float radius); /* SuikaBallObj.cpp has no header for it */
+struct SuikaBallObj;
+extern void SuikaBallObj_UpdatePhysics(struct SuikaBallObj *ball, float (*kart)[4], Vec *kart_velocity, float radius); /* SuikaBallObj.cpp has no header for it */
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
 #include "game/DrawEffectPoolFns.h"
@@ -661,11 +662,11 @@ int clCGameMR::Update()
             if (this->goalReached != 0) {
                 this->car->GetDriver()->ResetOnGoal();
                 this->hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
-                this->scene->SetMode(1);
+                this->scene->SetMode(CAMERA_ORBIT);
                 SoundMgr_Play(0xd6);
             } else {
                 this->hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
-                this->scene->SetMode(1);
+                this->scene->SetMode(CAMERA_ORBIT);
             }
             SaveResult(this->coins, this->goalReached);
             g_raceEnded = 1;

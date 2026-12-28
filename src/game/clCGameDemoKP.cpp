@@ -1,4 +1,3 @@
-#define JObjTree_SetAdjustColorAlpha JObjTree_SetAdjustColorAlpha_IntView
 /*
  * 0x80125948..0x80126CC4: clCGameDemoKP, the Koopa challenge demo. A real
  * class like clCGameDemoRB (clCGameDemoRB.cpp): the unit emits its base
@@ -37,10 +36,6 @@ float g_demoKPEffectTexU = 1.0f;
 
 #include "game/types/clCGameDemoKP.h"
 #include "game/StrPcbDevice.h"
-#undef JObjTree_SetAdjustColorAlpha
-/* This unit passes the alpha as a byte (the target narrows it at each
- * call); DListUtil.h declares the int view the other callers use. */
-extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char alpha);
 
 extern "C" {
 extern float g_demoKPEffectTexU;

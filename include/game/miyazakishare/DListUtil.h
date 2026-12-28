@@ -5,12 +5,7 @@
  * table sine/cosine, curve points, JObj/MObj/TObj tree helpers and the
  * debug screen fill, and the display-list walkers that read a polygon
  * object's faces in world space.
- *
- * The byte arguments of SetMObjFlag, SetJObjDObjsFlag and
- * JObjTree_SetAdjustColorAlpha are declared int, the way most callers pass
- * them (the definitions store only the low byte). clCGameDemoKP.cpp and
- * clCSScenePlayDemoPrivate.h redeclare one function with the byte or int view
- * their call sites show, renaming this declaration out of the way. */
+ */
 
 #ifdef __cplusplus
 extern "C" {
@@ -40,9 +35,9 @@ void JObjTree_TranslateTObjs(struct HSD_JObj *jobj, float x, float y);
 void TObjTranslate(struct HSD_TObj *tobj, float x, float y);
 void JObjTree_SetMObjBuffers(struct HSD_JObj *jobj, void *src);
 void JObjTree_SetMObjBufferPreset(struct HSD_JObj *jobj, int mode);
-void JObjTree_SetAdjustColorAlpha(struct HSD_JObj *jobj, int v);
-void SetMObjFlag(struct HSD_MObj *mobj, int v);
-void SetJObjDObjsFlag(struct HSD_JObj *jobj, int v);
+void JObjTree_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char v);
+void SetMObjFlag(struct HSD_MObj *mobj, unsigned char v);
+void SetJObjDObjsFlag(struct HSD_JObj *jobj, unsigned char v);
 int MObjDefaultClass_Override(void);
 void MObjDefaultClass_Restore(void);
 

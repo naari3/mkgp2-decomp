@@ -25,7 +25,7 @@ public:
     KartDriver *owner;
     TornadoEffect *tornado;
     int kartId,pathId,characterId;
-    Vec corners[4];             /* 0x1C: ground probe points (KartPhysics_AlignToGround) */
+    Vec corners[4];             /* 0x1C: ground probe points (clEnemyRunInterface::AlignToGround) */
     Vec3c position,previous;
     unsigned char active;
     char reserved65[3];

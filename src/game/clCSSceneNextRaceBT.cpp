@@ -75,7 +75,7 @@ void NetJoinPopup::Update() {
     switch (state) {
     case STATE_OPEN:
         if (timer <= 10) {
-            boxes[2]->SetAlpha((int)(128.0f * (timer / 10.0f)));
+            boxes[2]->SetAlpha(128.0f * (timer / 10.0f));
         }
         if (!spr->IsPlaying()) {
             boxes[0]->SetActive(1);
@@ -104,7 +104,7 @@ void NetJoinPopup::Update() {
         break;
     case STATE_CLOSE:
         if (timer <= 10) {
-            boxes[2]->SetAlpha((int)(128.0f * (1.0f - timer / 10.0f)));
+            boxes[2]->SetAlpha(128.0f * (1.0f - timer / 10.0f));
         }
         if (timer >= 10 && !spr->IsPlaying()) {
             state = STATE_DONE;

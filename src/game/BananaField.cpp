@@ -106,7 +106,7 @@ const Vec g_bananaKartHalfExtents[CHARA_COUNT] = {
 
 /* Where the bananas lie on the two courses that have them (.data); a row
  * with flags 2 ends a table (IsSpawnTableTerminator). */
-ItemBoxSpawnEntry g_bananaSpawnsCourse0[20] = {
+SpawnRow g_bananaSpawnsCourse0[20] = {
     { -46.62106f, 0.0f, -2422.17f, 1 },
     { 39.06827f, 0.0f, -2382.391f, 1 },
     { -4.229088f, 0.0f, -2535.397f, 1 },
@@ -128,7 +128,7 @@ ItemBoxSpawnEntry g_bananaSpawnsCourse0[20] = {
     { -151.7663f, 0.0f, -2120.235f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_bananaSpawnsCourse1[39] = {
+SpawnRow g_bananaSpawnsCourse1[39] = {
     { -2.016814f, 0.0f, -2278.063f, 1 },
     { 42.49937f, 0.0f, -2245.146f, 1 },
     { -38.54005f, 0.0f, -2302.083f, 1 },
@@ -171,10 +171,10 @@ ItemBoxSpawnEntry g_bananaSpawnsCourse1[39] = {
 };
 
 /* .sdata */
-ItemBoxSpawnEntry *g_bananaSpawnTables[2] = { g_bananaSpawnsCourse0, g_bananaSpawnsCourse1 };
+SpawnRow *g_bananaSpawnTables[2] = { g_bananaSpawnsCourse0, g_bananaSpawnsCourse1 };
 
 BananaField::BananaField(int course) {
-    ItemBoxSpawnEntry *spawn;
+    SpawnRow *spawn;
     int i;
     float height;
 

@@ -13,12 +13,12 @@ extern struct clScreenEffect *g_screenEffect;
 #include "game/PathCursor.h"
 void DebugPrintf(const char *, ...);
 #include "game/MemoryManager_Alloc.h"
-void SceneFlow_SetPlayDemoActive(unsigned char);
+void SceneFlow_SetPlayDemoActive(unsigned char flag);
 #include "game/clGame.h"
 void CoinSystem_Shutdown();
 void AutoDrivePath_Free();
 void HSD_FObjForceLinearInterp(int);
-void RandSeedDebug_SetEnable(unsigned char);
+unsigned char RandSeedDebug_SetEnable(unsigned char enable);
 void SpriteHandle_ResetAll();
 }
 

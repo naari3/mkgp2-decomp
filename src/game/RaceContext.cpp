@@ -280,9 +280,8 @@ void RaceContext_ClearSlots(RaceContextSlot* slots)
 
 /* ---- the slot array ---- */
 /* The 128 slots are one object, g_raceContexts (clGame.cpp). Its destructor
- * and constructor are the RaceContextArray members; the slot's are linked
- * under their old names RaceContextSlot_Init and RaceContextSlot_Dtor (both at the end of this file);
- * tools/extab_user_renames.json. */
+ * and constructor are the RaceContextArray members; the slot's are at the
+ * end of this file. */
 #include "game/types/RaceContextArray.h"
 #include "game/MemoryManager_Alloc.h"
 
@@ -374,13 +373,13 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
     return 1;
 }
 
-/* ---- RaceContextSlot_Dtor ---- */
+/* ---- RaceContextSlot::~RaceContextSlot ---- */
 
 extern "C++" RaceContextSlot::~RaceContextSlot() {}
 
 /* The constructor follows the destructor (it opened the next unit,
  * Terrain_FlagsToTypeId.c, before: RaceContextArray's constructor calls it
- * as __ct__15RaceContextSlotFv, linked under RaceContextSlot_Init). */
+ * as __ct__15RaceContextSlotFv). */
 extern "C++" RaceContextSlot::RaceContextSlot()
 {
     type = RACESLOT_FREE;

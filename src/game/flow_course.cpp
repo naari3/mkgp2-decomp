@@ -168,7 +168,7 @@ short GetCourseShortIdByCupAndMirror(int cup, int round);
 /* (still course_update's block; see the note above) */
 int SetCourseParams(int cup, int longRound, int variant, int reverse);
 void SetSyncTarget(int);
-bool IsSyncReached();
+bool IsSyncReached(void);
 unsigned char *SyncSlot_GetRecv();
 int GetDisplayBufferIndex(void);
 CourseRecvSlot *PcbSlot_GetByIndex(int);

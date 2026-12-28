@@ -79,11 +79,11 @@ void ClRomTable_ClearPaths(void);
 #include "game/SceneDrawList.h"
 #include "game/TransparentDraw.h"
 #include "game/BootDispatcher.h"
-void clDrawMan_EndFrame_NoOp(clDrawManager *dm);
-void TornadoEffect_Tick(TornadoEffect *t, int disp);
+struct TornadoEffect;
+void TornadoEffect_Tick(struct TornadoEffect *e, int display);
 void TornadoEffect_Dtor(TornadoEffect *t, int del);
-void ClRomTable_PurgeAll(void);
-void clRom_PurgeAll(void);
+int ClRomTable_PurgeAll(void);
+int clRom_PurgeAll(void);
 }
 
 static inline float DemoClamp(float v, float lo, float hi) {

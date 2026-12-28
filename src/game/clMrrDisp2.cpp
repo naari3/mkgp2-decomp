@@ -571,10 +571,10 @@ void clMrrDisp2::UpdateFaces() {
             unsigned char active = 0;
             if (karts[i]) {
                 RivalPosition other;
-                float *m = karts[i]->GetKartRootMtx();
-                other.x = m[3];
-                other.y = m[7];
-                other.z = m[11];
+                float (*m)[4] = karts[i]->GetKartRootMtx();
+                other.x = m[0][3];
+                other.y = m[1][3];
+                other.z = m[2][3];
                 int otherNearest = path->cursor.FindNearest(0, other.x, other.y, other.z, 800.0f);
                 float otherDistance = CalcCenter(otherNearest, &other);
                 delta[i] = nearest - otherNearest;

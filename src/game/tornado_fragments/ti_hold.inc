@@ -1,10 +1,8 @@
 #include "game/MathLib.h"
 #include "game/Item.h"
 /* The three funnel sprites orbit the hand joint until the item is launched. */
-extern void Mtx_TransposeFromMtx44(void *dst, float src[4][4]);
 
 
-extern void Mtx_TransposeToMtx44();
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);

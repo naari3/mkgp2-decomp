@@ -10,7 +10,7 @@ struct CoinMilestone;
 extern "C" {
 #endif
 
-void CalcEarnedCoins(void);
+int CalcEarnedCoins(void);
 int CoinMilestone_FindIndex(int);
 struct CoinMilestone *CoinMilestone_Get(int);
 int GetChallengeCoins(void);
@@ -34,7 +34,7 @@ void CheckEarnedCoinMilestones(PlayerData *pd);
 int CoinMilestone_GetChara(int id);
 int CoinMilestone_GetTicket(int id);
 int CoinMilestone_PopUnlocked(void);
-short CoinTicket_GetAnimId(int i);
+int CoinTicket_GetAnimId(int i);
 const char *CoinTicket_GetText(int id);
 int GetBaseCoins(void);
 int GetTaTimeBonus(void);

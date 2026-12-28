@@ -69,20 +69,20 @@ int Sci2Card_ClassifyStatusToCode();
 unsigned char Sci2Card_IsCardInReader();
 unsigned char Sci2Card_BeginSpace();
 unsigned char Sci2Card_WaitPingStatus();
-void CardRwCheckFailed_Set(int);
-void CameraCheckFailed_Set(int);
+void CardRwCheckFailed_Set(unsigned char value);
+void CameraCheckFailed_Set(unsigned char value);
 #include "game/BootDispatcher.h"
-void CameraAvailable_Set(int);
-void ServiceMenuOpen_Set(int);
+void CameraAvailable_Set(unsigned char enable);
+void ServiceMenuOpen_Set(unsigned char value);
 unsigned char CardRwAvailable_Get();
 unsigned char CameraAvailable_Get();
-unsigned char Backup_HoursSinceSaveAtLeast(int);
+unsigned char Backup_HoursSinceSaveAtLeast(unsigned int threshold);
 #include "game/Sci2CardRW.h"
 void CardPrinterChecker_DrawStatusErrorLabel(int code);
 int NamCam_Init();
-void NamCam_End();
-int NamCam_PollImage(void **, int);
-int NamCam_LoadImage(void *, void *, void *);
+int NamCam_End(void);
+int NamCam_PollImage(char **outData, unsigned int *outSize);
+int NamCam_LoadImage(void *imageData, void *dst, void *info);
 int NamCam_PollEnd();
 #include "game/MemoryManager_Alloc.h"
 int OSDisableInterrupts();

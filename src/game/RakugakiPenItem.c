@@ -67,7 +67,6 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
 
 #include "game/Item.h"
 #include "game/KartItem.h"
-#include "game/Mtx_TransposeToMtx44.h"
 
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
@@ -319,7 +318,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
     else item->sprite.animated = 1;
 }
 
-int ItemAlias_HitRemapLookup(int srcId); /* defined short; read as short (ItemAlias.h) the code changes */
+#include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
