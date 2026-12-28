@@ -63,8 +63,10 @@ clWCBlossom::~clWCBlossom() {
     DebugPrintf(" DeleteMapEffect : clWCBlossom\n");
 }
 
+/* game/Clamp.h defines Saturate_Double (StrPcbDevice.cpp's copy), so this
+ * file declares it. */
 extern "C" {
-float Saturate_Double(float, float, float);
+float Saturate_Double(float v, float lo, float hi);
 }
 
 inline BlossomPetal * clWCBlossom::FindFreeParticle() {
