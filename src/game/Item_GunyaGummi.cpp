@@ -285,7 +285,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         float s = sinf(w->u14.groundY);
         self->scale = self->scale / (0.2f * s + 1.0f);
     }
-    w->u14.groundY = BuildOrientationFromYaw(0.34906578f + w->u14.groundY);
+    w->u14.groundY = Angle_Wrap(0.34906578f + w->u14.groundY);
     {
         float s = sinf(w->u14.groundY);
         self->scale = self->scale * (0.1f * s + 1.0f);
@@ -383,11 +383,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec3_AddNormalizedXZ(self, &sub->offset, sub->anchor);
     Vec3_Add_DestFirst(&self->position, &root, &sub->offset);
     Item_EaseScale(self, 2.0f);
-    if (Kart_IsFirstPersonViewer(sub->target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(self, sub->target);
 }
 
 /* Tips over flat as it falls; on the ground it squashes and fades, with

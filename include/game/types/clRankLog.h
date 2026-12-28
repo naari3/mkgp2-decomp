@@ -23,7 +23,7 @@ public:
     void OnHit(int slot);
     void OnKartBump(int slot, const KartDriver *a, const KartDriver *b);
     void OnWallHit(int slot);
-    void UpdateTechnicalFlag(int v);
+    void SetCourseCoinCount(int coins);
     void ResetPerRound(int slot, int newRound);
     void SetRaceResult(int slot, int result, int score);
     bool GetTitleResult(int *title, int *param, int *name);

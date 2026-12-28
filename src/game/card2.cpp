@@ -12,6 +12,7 @@
 #include "game/clsound/ClSound.h"
 #include "game/GameIds.h"
 #include "game/types/PlayerData.h"
+#include "game/CupRankInline.h"
 
 extern "C" {
 
@@ -317,11 +318,7 @@ inline unsigned char PlayerData::RankReached(int cc, int cup) {
     if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= CUP_MR_CHALLENGE) {
-        cup -= CUP_MR_CHALLENGE;
-    } else {
-        cup -= CUP_MR;
-    }
+    ToCupRankColumn(cup);
     rank = cupRank[(unsigned int)cc][cup];
     if (rank >= 4) {
         return 1;
@@ -351,11 +348,7 @@ inline unsigned char PlayerData::RankReachedSigned(int cc, int cup) {
     if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= CUP_MR_CHALLENGE) {
-        cup -= CUP_MR_CHALLENGE;
-    } else {
-        cup -= CUP_MR;
-    }
+    ToCupRankColumn(cup);
     {
         int rank = cupRank[cc][cup];
         if (rank >= 4) {

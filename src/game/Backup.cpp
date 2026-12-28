@@ -153,6 +153,8 @@ int Backup_PublishShadowCopy_Inline(void) {
     return 1;
 }
 
+/* Whether time is within 10 minutes of the day's scheduled time (days
+ * without one have hour 0), or, just after midnight, of the previous day's. */
 static int in_window(OSCalendarTime *time) {
     int now = time->hour * 60 + time->min;
     int start;

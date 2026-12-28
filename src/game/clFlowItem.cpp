@@ -1026,7 +1026,7 @@ void ItemSelectState::FillRemainingSlots() {
  * body the DESTROYBASE region. */
 clFlowItem::clFlowItem() {
     this->frameCounter = 0;
-    this->subState = 0;
+    this->subState = ITEMFLOW_BEGIN;
     this->timeLeft = -1.0f;
     this->nextSceneId = -1;
     this->itemGrid = 0;
@@ -1124,17 +1124,17 @@ int clFlowItem::Update() {
     if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == 3 && this->subState == 3) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == 3 && this->subState == ITEMFLOW_SELECT) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     RumbleUpdate();
     switch (this->subState) {
-    case 0:
+    case ITEMFLOW_BEGIN:
         ItemSel_Begin(this->itemSelection);
-        this->subState = 1;
+        this->subState = ITEMFLOW_INTRO;
         this->frameCounter = 0;
         break;
-    case 1:
+    case ITEMFLOW_INTRO:
         if (this->frameCounter <= 10) {
             SpriteHandle_SetActiveFlag(this->hudSpr[1], 1);
             SpriteHandle_SetActiveFlag(this->hudSpr[0], 1);
@@ -1153,12 +1153,12 @@ int clFlowItem::Update() {
                 i++;
             } while (i < 3);
             if (ok == 0) {
-                this->subState = 3;
+                this->subState = ITEMFLOW_SELECT;
                 this->itemSelection->InitSprites();
                 this->timeLeft = 30.0f;
                 SetRumbleOutput(1, 1);
             } else {
-                this->subState = 2;
+                this->subState = ITEMFLOW_GRID;
                 this->itemGrid->InitSprites();
                 this->itemSelection->ItemSel_Ready();
                 this->timeLeft = 10.0f;
@@ -1166,7 +1166,7 @@ int clFlowItem::Update() {
             SetRumbleOutput(0, 1);
         }
         break;
-    case 2:
+    case ITEMFLOW_GRID:
         flag = this->itemGrid->selected;
         if (this->timeLeft <= 0.0f) {
             flag = 1;
@@ -1174,12 +1174,12 @@ int clFlowItem::Update() {
         }
         if (this->itemGrid->done == 1) {
             if (flag == 0) {
-                this->subState = 3;
+                this->subState = ITEMFLOW_SELECT;
                 this->itemSelection->InitSprites();
                 this->timeLeft = 30.0f;
                 SetRumbleOutput(1, 1);
             } else {
-                this->subState = 4;
+                this->subState = ITEMFLOW_DONE;
                 this->frameCounter = 0;
                 SpriteHandle_SetActiveFlag(this->hudSpr[3], 1);
                 this->itemSelection->slots[0].item = this->itemGrid->itemIndices[0];
@@ -1192,17 +1192,17 @@ int clFlowItem::Update() {
             }
         }
         break;
-    case 3:
+    case ITEMFLOW_SELECT:
         if (this->timeLeft <= 0.0f) {
             this->itemSelection->FillRemainingSlots();
         }
         if (this->itemSelection->doneFlag == 1) {
-            this->subState = 4;
+            this->subState = ITEMFLOW_DONE;
             this->frameCounter = 0;
             SpriteHandle_SetActiveFlag(this->hudSpr[3], 1);
         }
         break;
-    case 4:
+    case ITEMFLOW_DONE:
         SetRumbleOutput(0, 0);
         SetRumbleOutput(1, 0);
         this->timeLeft = -1.0f;
@@ -1211,9 +1211,9 @@ int clFlowItem::Update() {
                                     255.0f * ((float)this->frameCounter / 40.0f));
         if (this->frameCounter >= 0x28) {
             if (g_gameMode == GAMEMODE_VS) {
-                this->nextSceneId = 0x27;
+                this->nextSceneId = FLOW_BT_PLEASE;
             } else {
-                this->nextSceneId = 0x25;
+                this->nextSceneId = FLOW_GP_PLEASE;
             }
             SpriteHandle_SetActiveFlag(this->hudSpr[1], 0);
             SpriteHandle_SetActiveFlag(this->hudSpr[0], 0);

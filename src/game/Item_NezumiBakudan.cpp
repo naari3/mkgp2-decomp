@@ -175,15 +175,15 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         }
         break;
     case 2:
-        w->yaw = BuildOrientationFromYaw(0.10471973f + w->yaw);
-        w->wobble = BuildOrientationFromYaw(0.052359864f + w->wobble);
+        w->yaw = Angle_Wrap(0.10471973f + w->yaw);
+        w->wobble = Angle_Wrap(0.052359864f + w->wobble);
         self->rotation.y = 0.34906578f * sinf(w->wobble) + w->yaw;
         self->velocity.x = 3.0f * sinf(self->rotation.y);
         self->velocity.z = 3.0f * cosf(self->rotation.y);
         dist = Vec3_HorizontalDistance(&self->position, &w->anchor);
         if (100.0f < dist) {
             PullToRadius(&self->position, &w->anchor, dist, 100.0f);
-            w->yaw = BuildOrientationFromYaw(1.570796f + w->yaw);
+            w->yaw = Angle_Wrap(1.570796f + w->yaw);
         }
         break;
     }
@@ -206,7 +206,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         return;
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
-        w->yaw = BuildOrientationFromYaw(3.141592f + w->yaw);
+        w->yaw = Angle_Wrap(3.141592f + w->yaw);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
         break;
@@ -227,7 +227,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         return;
     }
     if (Item_CheckWallCollision(self, &normal, &pos)) {
-        w->yaw = BuildOrientationFromYaw(0.17453289f + w->yaw);
+        w->yaw = Angle_Wrap(0.17453289f + w->yaw);
         self->position.x = pos.x;
         self->position.z = pos.z;
     }

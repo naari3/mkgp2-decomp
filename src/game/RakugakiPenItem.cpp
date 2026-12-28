@@ -124,11 +124,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec renderRot = sRenderRotation;
             Vec renderPos = sRenderOffset;
             Item_RenderCharacterScaledFromJoint12(item, renderPos, renderRot, 1, 1.0f);
-            if (Kart_IsFirstPersonViewer(work->driver)) {
-                item->sprite.animated = 0;
-            } else {
-                item->sprite.animated = 1;
-            }
+            Item_HideInFirstPerson(item, work->driver);
             switch (work->launch) {
             case 1:
                 Item_Throw(item, &work->launch, 5.0f, 0.0f, &work->anchor);
@@ -269,11 +265,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
     case ITEM_STEP_SETUP: {
         Vec initialPosition = item->position;
         ItemObject_GetGroundTypeAt(initialPosition, &work->u14.groundY, 0);
-        if (item->mode != ITEM_REACT_TIMEOUT) {
-            work->timers[0] = 10;
-        } else {
-            work->timers[0] = 0;
-        }
+        Item_SetFadeDelay(item, &work->timers[0]);
         if (item->mode == ITEM_REACT_TIMEOUT) {
             item->velocity.y = 0.0f;
         }
@@ -312,24 +304,20 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
     }
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_FELL:
-        item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
+        item->rotation.x = Angle_Wrap(0.17453289f + item->rotation.x);
         break;
     case ITEM_REACT_TIMEOUT:
         item->rotation.x = Vec3_ToPitch(&item->velocity);
         break;
     }
     Item_EaseScale(item, 1.0f);
-    if (Kart_IsFirstPersonViewer(work->target)) {
-        item->sprite.animated = 0;
-    } else {
-        item->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(item, work->target);
 }
 
 static inline float RakugakiPenItem_Blend(float a, float b, float t) {
@@ -414,7 +402,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, 15));
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y =
-            BuildOrientationFromYaw(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
+            Angle_Wrap(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
         Item_EaseScale(item, 0.8f * work->target->GetItemSizeFactor());
         if (item->subStep == 3 && work->timers[1] == 0) {
             Item_SpawnHitBurstParticles(item, work, 3, 0.0f);
@@ -451,15 +439,11 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         Vec fallingRoot;
         Mtx44_GetTranslation_RowMajor(&fallingRoot, work->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&item->position, &fallingRoot, &work->anchor);
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         break;
     }
     }
-    if (Kart_IsFirstPersonViewer(work->target)) {
-        item->sprite.animated = 0;
-    } else {
-        item->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(item, work->target);
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
@@ -518,7 +502,7 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
         break;
     }
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, work->u14.angle, 0.008726644f);
-    item->rotation.x = BuildOrientationFromYaw(item->rotation.x + work->u18.spin);
+    item->rotation.x = Angle_Wrap(item->rotation.x + work->u18.spin);
     if (item->rotation.x < -1.570796f) {
         item->rotation.x = -1.570796f;
     }
@@ -557,7 +541,7 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
             case 1:
                 Vec2_RotateX(&velocity, &velocity, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
                 Vec2_RotateY(&velocity, &velocity,
-                             BuildOrientationFromYaw(yaw + 0.017453289f * Rand_RangeFloat(90.0f, 270.0f)));
+                             Angle_Wrap(yaw + 0.017453289f * Rand_RangeFloat(90.0f, 270.0f)));
                 break;
             case 2:
                 Vec3_Set(&velocity, 0.0f, 0.0f, 0.0f);

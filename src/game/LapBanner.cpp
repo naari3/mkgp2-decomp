@@ -97,6 +97,9 @@ FinalLapBanner::~FinalLapBanner() {
     obj = 0;
 }
 
+/* While active: holds the banner 28 above the kart, turned to face the
+ * camera, and steps its animation. 0 when inactive or without a model or
+ * kart. */
 int FinalLapBanner::UpdateAndDriveAnim() {
     float (*mtx)[4];
     struct clCamera *cobj;

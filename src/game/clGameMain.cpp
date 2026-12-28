@@ -202,6 +202,8 @@ clGameMain::~clGameMain() {
     PlayerData_UsePlay(&g_playerData);
 }
 
+/* Steps the card name print, clears the sprite slots, runs the scene's frame
+ * and then the title tracker's per-frame step. */
 int clGameMain::Update() {
     int ret;
     clRankLog *log;

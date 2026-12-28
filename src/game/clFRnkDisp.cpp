@@ -252,10 +252,10 @@ void clFRnkDisp::Start(int delay) {
 }
 
 /* Keep the bus test and the reaction check in the same inline operation. */
-#include "game/ItemEffectBusInline.h"
+#include "game/ItemEffectBusPrivate.h"
 
 inline unsigned char ItemEffectBus::ReactionChanged(int reaction) {
-    unsigned char changed = ItemEffectBus_HasFlag(this, ITEMFX_ITEM_STRUCK);
+    unsigned char changed = HasFlag(ITEMFX_ITEM_STRUCK);
     if (changed) {
         changed = reaction != -1;
     }
@@ -264,30 +264,30 @@ inline unsigned char ItemEffectBus::ReactionChanged(int reaction) {
 void clFRnkDisp::UpdateReaction() {
     ItemEffectBus *status = render->itemBus;
     int reaction = clFaceEffect::FACEMARK_NONE;
-    if (ItemEffectBus_HasFlag(status, ITEMFX_RAKUGAKI)) {
+    if (status->HasFlag(ITEMFX_RAKUGAKI)) {
         reaction = clFaceEffect::FACEMARK_PEN;
-    } else if (status->mask & ITEMFX_HANAKUSO) {
+    } else if (status->HasFlag(ITEMFX_HANAKUSO)) {
         reaction = clFaceEffect::FACEMARK_WARIO;
-    } else if (status->mask & ITEMFX_PIE) {
+    } else if (status->HasFlag(ITEMFX_PIE)) {
         reaction = clFaceEffect::FACEMARK_PIE;
-    } else if (status->mask & ITEMFX_PUMP_HIT) {
+    } else if (status->HasFlag(ITEMFX_PUMP_HIT)) {
         reaction = clFaceEffect::FACEMARK_PUMP;
-    } else if (status->mask & ITEMFX_HIGE_MISSILE) {
+    } else if (status->HasFlag(ITEMFX_HIGE_MISSILE)) {
         reaction = clFaceEffect::FACEMARK_WALUIGI;
-    } else if (status->mask & ITEMFX_DODEKA_ENPITU) {
+    } else if (status->HasFlag(ITEMFX_DODEKA_ENPITU)) {
         reaction = clFaceEffect::FACEMARK_PENCIL;
-    } else if (status->mask & ITEMFX_KAMEN) {
+    } else if (status->HasFlag(ITEMFX_KAMEN)) {
         int n = render->GetMaskVariant();
         if (n < 0) {
             reaction = clFaceEffect::FACEMARK_MASK;
         } else {
             reaction = n + clFaceEffect::FACEMARK_MASK;
         }
-    } else if (status->mask & ITEMFX_AMA_GUMO) {
+    } else if (status->HasFlag(ITEMFX_AMA_GUMO)) {
         reaction = -2;
-    } else if (status->mask & ITEMFX_RAI_UN) {
+    } else if (status->HasFlag(ITEMFX_RAI_UN)) {
         reaction = -2;
-    } else if (status->mask & ITEMFX_YUKI_GUMO) {
+    } else if (status->HasFlag(ITEMFX_YUKI_GUMO)) {
         reaction = -2;
     }
     unsigned char changed = status->ReactionChanged(reaction);

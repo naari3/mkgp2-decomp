@@ -175,7 +175,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.2f;
         Item_AccelForClass(self, 12.0f, 17.0f);
         RaceVoice_OnItemMove(&self->position.x);
-        self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
         self->rotation.y =
             AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
         Item_EaseScale(self, 5.0f);
@@ -322,7 +322,7 @@ void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
     self->velocity.y += -0.2f;
     Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
-    self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
+    self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
     Item_EaseScale(self, 5.0f);
     if (Item_CheckWallCollision(self, &normal, 0)) {
@@ -362,7 +362,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
         Vec3_AddNormalizedXZ(item, &state->vel, state->anchor);
         Vec3_Add_DestFirst(&item->position, &base, &state->vel);
         Item_EaseScale(item, 5.0f);
-        item->rotation.x = BuildOrientationFromYaw(0.26179934f + item->rotation.x);
+        item->rotation.x = Angle_Wrap(0.26179934f + item->rotation.x);
     }
 }
 

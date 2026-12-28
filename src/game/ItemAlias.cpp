@@ -82,10 +82,11 @@ int ItemAlias_HitRemapLookup(int srcId) {
     return ItemAlias_SourceAtIndex(ItemAliasTable_LookupSlotIndex(srcId));
 }
 
+/* ItemAlias_FindSource out of line: the item whose alias id is destId. */
 int ItemAlias_DestToSource(int destId, signed char *foundOut) {
     int i;
     for (i = 0; i < 0x9b; i++) {
-        if (destId == g_itemAliasTable[i].flags) {
+        if (destId == g_itemAliasTable[i].alias) {
             if (foundOut != 0) {
                 *foundOut = 1;
             }
@@ -98,11 +99,12 @@ int ItemAlias_DestToSource(int destId, signed char *foundOut) {
     return destId;
 }
 
+/* The alias id of item srcId, or 0. */
 int ItemAlias_SourceToDest(int srcId) {
     int i;
     for (i = 0; i < 0x9b; i++) {
         if (srcId == g_itemAliasTable[i].source) {
-            return g_itemAliasTable[i].flags;
+            return g_itemAliasTable[i].alias;
         }
     }
     return 0;

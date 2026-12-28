@@ -60,6 +60,7 @@
 typedef clInputInterface InputPlayer;
 extern "C" {
 #include "game/speed_curves.h"
+#include "game/RaceSoundInline.h"
 
 }
 
@@ -224,6 +225,10 @@ static inline void KartRender_SetItemSelect(KartDriver *render, ItemSelect *sel)
     render->itemSelect = sel;
 }
 
+/* Sets up a one-cabinet race: course and shadow, the player's kart at its
+ * slot, the path manager, Lakitu, camera, the reverse sign and final-lap
+ * banner, the CPU karts and their AI, item selection, sound, the HUD and the
+ * item showcase. */
 clGameSingle::clGameSingle() {
     int heap;
     float startX;
@@ -464,12 +469,10 @@ clGameSingle::clGameSingle() {
     RaceVoice_RestartIntro(0);
 }
 
+/* Frees all of it again. */
 clGameSingle::~clGameSingle() {
     VoiceSystem_Shutdown();
-    if (g_raceSound != 0) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     if (this->overlay != 0) {
         delete this->overlay;
@@ -528,6 +531,13 @@ clGameSingle::~clGameSingle() {
     ProcessSystemTick("all rom free!");
 }
 
+/* One frame of the race: the player's input (below 150 cc, 4 s with both
+ * pedals off makes the kart go on at full throttle; after the goal it drives
+ * itself), the first-person view on button bit 0x400 from 4000 coin
+ * mileage, the AI, the wrong-way check, camera, path, Lakitu and signs, the
+ * race timer, the final lap and the goal with its result; 0xD when the
+ * scene exits, 2 on button bit 0x400 without the menu system, else
+ * -2. */
 int clGameSingle::Update() {
     InputPlayer *pad;
     float accel;
@@ -768,6 +778,8 @@ int clGameSingle::Update() {
 
 #include "game/SceneDrawInline.h"
 
+/* Draws the race: course, signs, CPU karts, items, effects, the player's
+ * kart, coins and item boxes, then the HUD. */
 void clGameSingle::Draw() {
     int i;
 

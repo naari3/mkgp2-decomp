@@ -15097,12 +15097,14 @@ Use these first; a new file-local Mtx/Vec struct is probably one of them.
 
 ## Static inline helpers that take one class are members (12-28 15:15Z)
 
-About 330 `static inline X_Do(T *self, ...)` helpers in src/game became
+About 320 `static inline X_Do(T *self, ...)` helpers in src/game became
 `inline T::Do(...)`, defined where the helper stood, with one declaration line
 in the class. Nothing changes in the code: MWCC expands both alike. Write a new
 helper on one class this way from the start.
 
-- Not converted: helpers of one item on ItemObject (the items are free callback
+- Not converted: helpers that test their argument for null (`if (self == 0)`:
+  a free function in the original more likely than not, and a modern compiler
+  drops the test on `this`), helpers of one item on ItemObject (the items are free callback
   functions), helpers that index their argument as an array, vector and
   quaternion helpers of one file (they would only crowd Vec3c), helpers on SDK
   and HSD types, helpers whose address is taken, and those that assign to the
@@ -15110,3 +15112,36 @@ helper on one class this way from the start.
 - These did not match as members: ResetRankSlot (clGame), midpoint (QuadFrame),
   NkFireShot (clCGameDK), also Col_GetType (clObjCollChecker),
   ItemVoiceCharacterForEntry and TickRankOf (RaceVoice).
+
+## Statements written out identically in several functions (12-28 15:45Z)
+
+Find them by comparing windows of 4 to 6 lines over src/game, put the block in
+one inline function and build. What decided whether it matched:
+
+- Pass by const reference first when a by-value parameter does not match. The
+  argument is then read where the body uses it, as in the written-out text;
+  a by-value parameter is a local that is loaded once at the call.
+  DemoScene_Detach(const int &lights), ToCupRankColumn(int &cup) (the by-value
+  form matched 7 of 10) and KPPlayerKart::StartAnim (0 of 7 by value) are this.
+- A block that ends in `return` cannot become a function that returns bool:
+  the result is built in a register and tested again. Tried on the items' hit
+  reaction, Item_FadeStep followed by Item_Finish (51 places) and the job
+  checks of Sci2CardRW. Those stay written out.
+- Matched: ItemEffectBus::HasFlag / HasOrHadFlag (eight copies and about 90
+  open tests), Item_ReactToKart, Item_SetFadeDelay, *_HideInFirstPerson,
+  RaceSound_Destroy, Draw2D's SetDrawFlags, clTestMode's ResetCardTest,
+  RearTargetPicker's GetFlatAxes and SetSide, clEzTopForText::StepItem,
+  clEFacePolyEffect::FadeInAndHold.
+- Not matched in any form tried: Draw2D's clock digits, the card reader status
+  of clTestMode, the end of the demo scenes' Update, the child slots of
+  DrawEffectFollowFx, KartDriver's steering wheel blocks.
+## Naming numbered steps with enums (12-28 15:55Z, lane 2)
+
+- A `case N:` label, `state = N;` and `state == N` take an enum constant
+  without any change to the code. A conditional expression whose two
+  operands are enum constants does not: in csSceneCoinMilage's StateLines,
+  `sub = hasPerfect == 1 ? LINES_PERFECT : LINES_BONUS1;` changed the
+  function (97.7 %), so those two choices keep their numbers.
+- Name only the steps whose code says what they do (a sub scene it creates,
+  the text it draws, a fade in or out). The rest keep their numbers. For
+  example, MenuFactoryId names the menuFactory steps that make a sub scene.

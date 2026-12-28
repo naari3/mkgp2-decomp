@@ -1,4 +1,7 @@
-/* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
+/* clCGameWC, the challenge game of the WARIO STAGE (CUP_WC_CHALLENGE): the
+ * kart drives backwards (clCarObject::SetReverse), with the camera turned
+ * round, through a field of bananas to the goal line before time runs out.
+ * The class's RTTI is emitted here. */
 #include "game/types/ItemObject.h"
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
@@ -90,6 +93,8 @@ extern const RCQuadPtsC g_reverseStartQuad = {
 Vec g_reverseChallengeCamEye;
 Vec g_reverseChallengeCamInterest;
 
+/* Whether p is inside g_reverseStartQuad seen from above (n: the four
+ * edge normals). */
 static inline unsigned char RC_InsideStartQuad(Vec *p, float *n) {
     float dx = p->x - g_reverseStartQuad.p[1][0];
     float dz = -(p->z - g_reverseStartQuad.p[1][1]);
@@ -155,6 +160,9 @@ struct RCQuadEdges {
 class clScreenEffect;
 class clDrawManager;
 
+/* Builds the challenge: course, light and shadow, the kart (driving
+ * backwards) at the start, Lakitu, camera, HUD, the timer, the banana field
+ * and the goal line. */
 clCGameWC::clCGameWC() {
     Vec pos;
 
@@ -165,7 +173,7 @@ clCGameWC::clCGameWC() {
     RaceGame_StartWithCamera(&shadow);
     Vec3_Set(&pos, 0.0f, 0.0f, 0.0f);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z,
-                          BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0);
+                          Angle_Wrap(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0);
     car->SetPosition(&pos);
     {
         KartDriver *r = car->GetDriver();
@@ -203,10 +211,11 @@ clCGameWC::clCGameWC() {
     SetResourceLoadingFlag(1);
 }
 
-/* clCGameWC::Update (0x800AD134..0x800AD910): per-frame update of the
- * reverse-run challenge (drive the course backwards inside the start quad,
- * reach the goal plane before the timer runs out). Same frame as
- * clCGameYI::Update. */
+/* clCGameWC::Update (0x800AD134..0x800AD910): one frame. Inside the start
+ * quad the game steers the kart round to face yaw 170..190 at full throttle;
+ * the camera is turned 180 degrees about the kart; a banana of the field
+ * hits it as an ITEM_BANANA would; the goal line or the end of time ends it
+ * and pays coins for the time taken. Same frame as clCGameYI::Update. */
 /* The idle test is an inline helper: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
 int clCGameWC::Update() {
@@ -368,6 +377,7 @@ int clCGameWC::Update() {
     return -2;
 }
 
+/* Draws the course, kart, Lakitu, items and bananas, then the HUD. */
 void clCGameWC::Draw() {
     if (started) {
         if (scene->Ready() == 1) {
@@ -395,6 +405,7 @@ void clCGameWC::Draw() {
     }
 }
 
+/* Frees all of it again and purges the ROM cache. */
 clCGameWC::~clCGameWC() {
     if (g_raceSound) {
         delete g_raceSound;

@@ -27,6 +27,8 @@ static inline CollisionFileCell *GetFileCells(CollisionFileHeader *file) {
     return (CollisionFileCell *)((unsigned char *)file + (file->cellsAddress - (unsigned int)(size_t)file));
 }
 
+/* Adds the file's address to the cell table offset and to each cell's
+ * triangle and wall offsets, up to the cell whose triangle offset is 0. */
 void *CollisionFile_FixupPointers(void *data) {
     CollisionFileHeader *file = (CollisionFileHeader *)data;
     unsigned int base = (unsigned int)(size_t)data;

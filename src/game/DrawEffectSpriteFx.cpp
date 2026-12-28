@@ -445,7 +445,7 @@ void ParticleBurst_Update(DrawEffect *self) {
             angle = 0.017453289f * (180.0f + Rand_RangeFloat(-90.0f, 90.0f));
             self->work.particles[i].vx = speed * sinf(angle);
             self->work.particles[i].vy = speed * cosf(angle);
-            self->work.particles[i].rot = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(360.0f));
+            self->work.particles[i].rot = Angle_Wrap(0.017453289f * Rand_RangeFloatMax(360.0f));
             self->work.particles[i].vrot = Rand_RangeFloat(0.087266445f, 0.17453289f);
             if (0.0f < self->work.particles[i].vx) {
                 self->work.particles[i].vrot *= -1.0f;
@@ -471,7 +471,7 @@ void ParticleBurst_Update(DrawEffect *self) {
                     self->work.particles[i].x += self->work.particles[i].vx;
                     self->work.particles[i].y += self->work.particles[i].vy;
                     self->work.particles[i].rot =
-                        BuildOrientationFromYaw(self->work.particles[i].rot + self->work.particles[i].vrot);
+                        Angle_Wrap(self->work.particles[i].rot + self->work.particles[i].vrot);
                     if (self->work.particles[i].x < -edge) {
                         self->work.particles[i].dead = 1;
                     }
@@ -953,9 +953,9 @@ void OjamaScreen_Update(ItemObject *self) {
                 } else {
                     c->pos[i].x = 590.0f;
                 }
-                c->yaw[i] = BuildOrientationFromYaw(c->yaw[i]);
+                c->yaw[i] = Angle_Wrap(c->yaw[i]);
                 c->yaw[i] *= -1.0f;
-                c->yaw[i] = BuildOrientationFromYaw(c->yaw[i]);
+                c->yaw[i] = Angle_Wrap(c->yaw[i]);
                 hit = 1;
             }
             if (c->pos[i].y < 140.0f || 520.0f < c->pos[i].y) {
@@ -964,9 +964,9 @@ void OjamaScreen_Update(ItemObject *self) {
                 } else {
                     c->pos[i].y = 520.0f;
                 }
-                c->yaw[i] = BuildOrientationFromYaw(1.570796f + c->yaw[i]);
+                c->yaw[i] = Angle_Wrap(1.570796f + c->yaw[i]);
                 c->yaw[i] *= -1.0f;
-                c->yaw[i] = BuildOrientationFromYaw(c->yaw[i] - 1.570796f);
+                c->yaw[i] = Angle_Wrap(c->yaw[i] - 1.570796f);
                 hit = 1;
             }
             if (hit) {
@@ -974,31 +974,31 @@ void OjamaScreen_Update(ItemObject *self) {
                 if (a < -1.570796f) {
                     if (a < -2.356194f) {
                         c->yaw[i] =
-                            BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                            Angle_Wrap(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
                     } else {
                         c->yaw[i] =
-                            BuildOrientationFromYaw(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                            Angle_Wrap(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
                     }
                 } else if (a < 0.0f) {
                     if (a < -0.785398f) {
                         c->yaw[i] =
-                            BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                            Angle_Wrap(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
                     } else {
                         c->yaw[i] =
-                            BuildOrientationFromYaw(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                            Angle_Wrap(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
                     }
                 } else if (a < 1.570796f) {
                     if (a < 0.785398f) {
                         c->yaw[i] =
-                            BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                            Angle_Wrap(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
                     } else {
                         c->yaw[i] =
-                            BuildOrientationFromYaw(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                            Angle_Wrap(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
                     }
                 } else if (a < 2.356194f) {
-                    c->yaw[i] = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                    c->yaw[i] = Angle_Wrap(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
                 } else {
-                    c->yaw[i] = BuildOrientationFromYaw(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                    c->yaw[i] = Angle_Wrap(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
                 }
             }
         } else {
@@ -1166,12 +1166,12 @@ void UsaMimiEars_Update(ItemObject *self) {
 
     if (self->common.timers[1] == 0) {
         bus = self->common.target->itemBus;
-        if ((bus->mask & ITEMFX_ITEM_STRUCK) != 0) {
+        if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {
             self->common.timers[0] = 0;
             bus->ClearMask(ITEMFX_USA_MIMI);
         }
     }
-    if (self->common.timers[2] == 0 && (self->common.target->itemBus->mask & ITEMFX_USA_MIMI) == 0) {
+    if (self->common.timers[2] == 0 && !self->common.target->itemBus->HasFlag(ITEMFX_USA_MIMI)) {
         self->common.timers[0] = 0;
     }
 
@@ -1257,7 +1257,7 @@ void InkTip_Update(DrawEffect *self) {
     if (self->work.timers[1] == 0) {
         self->vel.y += (-0.1f);
     }
-    self->rot.z = BuildOrientationFromYaw(self->rot.z + self->work.roll.step);
+    self->rot.z = Angle_Wrap(self->rot.z + self->work.roll.step);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.driver != 0) {
         Vec now;
@@ -1330,10 +1330,10 @@ void PompInkDrip_Update(DrawEffect *self) {
         break;
     }
 
-    if (self->work.timers[0] == 0 && (self->work.driver->itemBus->mask & ITEMFX_ITEM_STRUCK) != 0) {
+    if (self->work.timers[0] == 0 && self->work.driver->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
         self->work.flags[0] = 1;
     }
-    if (self->work.timers[1] == 0 && (self->work.driver->itemBus->mask & ITEMFX_PUMP_HIT) == 0) {
+    if (self->work.timers[1] == 0 && !self->work.driver->itemBus->HasFlag(ITEMFX_PUMP_HIT)) {
         self->work.flags[0] = 1;
     }
     if (self->work.flags[0]) {
@@ -1470,7 +1470,7 @@ void BananaTrainScatter_Update(ItemObject *self) {
             return;
         }
     }
-    self->rotation.x = BuildOrientationFromYaw((-0.17453289f) + self->rotation.x);
+    self->rotation.x = Angle_Wrap((-0.17453289f) + self->rotation.x);
     self->velocity.y += (-0.1f);
     if (w->target != 0) {
         Vec kartPos;
@@ -1573,9 +1573,9 @@ void CharaPop_Part_Update(ItemObject *self) {
     }
     self->velocity.y += (-0.1f);
     Item_Move(self);
-    self->rotation.x = BuildOrientationFromYaw(self->rotation.x + (w->vel.x));
-    self->rotation.y = BuildOrientationFromYaw(self->rotation.y + (w->vel.y));
-    self->rotation.z = BuildOrientationFromYaw(self->rotation.z + (w->vel.z));
+    self->rotation.x = Angle_Wrap(self->rotation.x + (w->vel.x));
+    self->rotation.y = Angle_Wrap(self->rotation.y + (w->vel.y));
+    self->rotation.z = Angle_Wrap(self->rotation.z + (w->vel.z));
     {
         float m[4][4];
         Matrix4_Identity(m);

@@ -3200,7 +3200,7 @@ void clCSPartsSales2::Update() {
                     Mtx44_GetTranslation_RowMajor(&to, this->mtx[i]);
                     yaw1 = Mtx44_GetYawOfPosZ_Padded(this->mtx[i]);
                     dist = Vec3_DistanceSqrt(&from, &to);
-                    this->drivers[i]->ItemStateMachine_Timed(0, BuildOrientationFromYaw(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
+                    this->drivers[i]->ItemStateMachine_Timed(0, Angle_Wrap(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
                     col = 0;
                     if (this->timer < g_salesPages[this->mode].tintUntil) {
                         col = 0x20;

@@ -162,7 +162,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
         }
         self->velocity.y += -0.1f;
         Item_HomingScanAndSteer(self, &self->rotation.y, 1);
-        self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
         Item_EaseScale(self, 2.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
@@ -237,7 +237,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
         break;
     }
     self->velocity.y += -0.1f;
-    self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+    self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
     Item_EaseScale(self, 2.0f);
     if (w->timers[0] == 0) {
         Item_FadeOut(self, 0.05f);

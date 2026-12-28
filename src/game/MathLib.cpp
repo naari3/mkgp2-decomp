@@ -590,8 +590,8 @@ float FAbs_FloatAsDouble(float x) {
     return x;
 }
 
-/* angle wrapped to (-pi, pi]. */
-float BuildOrientationFromYaw(float angle) {
+/* angle wrapped to (-pi, pi] (by whole turns). */
+float Angle_Wrap(float angle) {
     while (angle > 3.141592f) {
         angle -= 6.283184f;
     }
@@ -643,7 +643,7 @@ float Vec3_HorizontalYawTo(const Vec *from, const Vec *to) {
 /* cur turned by step towards target the short way round, or target once
  * within step; wrapped to (-pi, pi]. */
 float AngleStepTowards_Shortest(float cur, float target, float step) {
-    float diff = BuildOrientationFromYaw(target - cur);
+    float diff = Angle_Wrap(target - cur);
 
     if (Angle_Abs(diff) < step) {
         return target;
@@ -653,13 +653,13 @@ float AngleStepTowards_Shortest(float cur, float target, float step) {
     } else {
         cur = cur - step;
     }
-    return BuildOrientationFromYaw(cur);
+    return Angle_Wrap(cur);
 }
 
 /* cur turned forwards (increasing) by step, whichever side target is on, or
  * target once within step; wrapped to (-pi, pi]. */
 float AngleStepForward_OrSnap(float cur, float target, float step) {
-    float diff = BuildOrientationFromYaw(target - cur);
+    float diff = Angle_Wrap(target - cur);
 
     if (Angle_Abs(diff) < step) {
         return target;
@@ -669,7 +669,7 @@ float AngleStepForward_OrSnap(float cur, float target, float step) {
     } else {
         cur = cur + step;
     }
-    return BuildOrientationFromYaw(cur);
+    return Angle_Wrap(cur);
 }
 
 void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal) {

@@ -41,6 +41,9 @@ void clCSPartsPageChange::Update() {
     }
 }
 
+/* The red button being pressed and let go (frames 0..45 of the timer,
+ * the lit frame fading in and out), and the PAGE caption beside it pulsing
+ * in size and opacity. */
 void clCSPartsPageChange::Draw() {
     float t;
     float u;
@@ -121,6 +124,9 @@ void clCSPartsHandle::Update() {
     }
 }
 
+/* The wheel turned one way and back, then the other way and back, over 120
+ * frames, and the SELECT caption pulsing every 60 frames on the side flag 4
+ * picks. */
 void clCSPartsHandle::Draw() {
     float t;
     float u;
@@ -237,6 +243,8 @@ void clCSPartsPedal::Update() {
     }
 }
 
+/* The pedal pressed down and let go (frames 0..50), with the brake pedal's
+ * lit picture fading in and out over it, and its caption pulsing. */
 void clCSPartsPedal::Draw() {
     float s;
     float t;

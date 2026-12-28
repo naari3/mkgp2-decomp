@@ -269,8 +269,8 @@ void HudManager::ShowTimeUp() {
  * the linker. The class names are in the order the functions are compiled
  * (last one first), and "clMrrDisp2" comes before RegisterOverlay's
  * "clCrsDisp". The name is ours. */
-static void SetMirrorPath(clCDispInterface *part, PathManager *path) {
-    dynamic_cast<clMrrDisp2 *>(part)->SetPath(path);
+inline void clCDispInterface::SetMirrorPath(PathManager *path) {
+    dynamic_cast<clMrrDisp2 *>(this)->SetPath(path);
 }
 
 /* HUD parts are created lazily; the course and mirror displays then get the
@@ -295,7 +295,7 @@ void HudManager::RegisterOverlay(int kind, unsigned char flag) {
     case HUD_FACE_RANK:
         break;
     case HUD_RIVALS:
-        SetMirrorPath(parts[kind], display);
+        parts[kind]->SetMirrorPath(display);
         break;
     }
 }

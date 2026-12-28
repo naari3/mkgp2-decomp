@@ -168,7 +168,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             /* fall through */
         case ITEM_STEP_RUN:
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
-            self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+            self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             break;
         case 2:
@@ -314,11 +314,11 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                 if (sub->effect != 0) {
                     Vec3_Copy(&sub->effect->pos, &self->position);
                 }
-                pitch = BuildOrientationFromYaw(
+                pitch = Angle_Wrap(
                     1.570796f +
                     Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
                 self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.34906578f);
-                if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
+                if (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
                     self->subStep = 3;
                 }
                 break;
@@ -328,7 +328,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     sub->timers[1] = 3;
                 }
                 self->position.y = 1.2f * self->scale + groundY;
-                self->rotation.x = BuildOrientationFromYaw(
+                self->rotation.x = Angle_Wrap(
                     1.570796f +
                     Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
                 if (sub->effect != 0) {
@@ -382,11 +382,7 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
+        Item_SetFadeDelay(self, &sub->timers[0]);
         if (sub->target != 0) {
             Mtx44_GetTranslation_RowMajor(&kartTrans, sub->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartTrans);
@@ -409,13 +405,13 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_REACT_TIMEOUT:
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.087266445f);
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
         break;
     case ITEM_REACT_HIT_KART:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.087266445f);
         break;
     }
     if (sub->target == 0) {

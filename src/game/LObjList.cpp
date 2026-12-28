@@ -44,6 +44,8 @@ inline void LObjList::LoadSeparateLights() {
     }
 }
 
+/* Loads the scene's lights: chained into one light list from the first, or
+ * one by one; and the default scene light once. */
 inline void LObjList::LoadSceneLights(unsigned char chainLights) {
     int i;
     if (scene->lights) {
@@ -77,6 +79,8 @@ LObjList::LObjList(const char* path, unsigned char chainLights) {
     }
 }
 
+/* Removes the loaded lights and releases the archive, and the default
+ * scene light. */
 LObjList::~LObjList() {
     if (archive) {
         for (int i = 0; i < LOBJ_LIST_LIGHTS; ++i) {

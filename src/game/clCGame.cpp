@@ -36,6 +36,7 @@
 #include "game/SpriteGroupCreate.h"
 #include "sysdolphin/baselib/fobj.h"
 #include "game/types/CoinTable.h"
+#include "game/CupRankInline.h"
 extern "C" {
 extern const int g_mgTimeLimitCard[][3][2];
 extern const int g_mgTimeLimit[][3][2];
@@ -468,11 +469,7 @@ static inline int round_half() {
 
 static inline int CupIndex() {
     int cup = g_cupId;
-    if (cup >= CUP_MR_CHALLENGE) {
-        cup -= CUP_MR_CHALLENGE;
-    } else {
-        cup -= CUP_MR;
-    }
+    ToCupRankColumn(cup);
     return cup;
 }
 
@@ -510,6 +507,7 @@ extern "C" int IsUraCourseFromSubMode() {
     return g_roundIndex > 3 ? 1 : 0;
 }
 
+/* The mini-game of the current challenge cup (short course, variant 0). */
 struct clJobRunner *MiniGame_CreateByCupId() {
     g_longRoundFlag = 0;
     g_courseVariantIdx = 0;
@@ -543,6 +541,8 @@ clCGame::~clCGame() {
 }
 
 extern "C" {
+/* The mini-game's course data for the course, class and half, from the card
+ * play table when cards are in use. */
 const void *MiniGame_GetCourseData() {
     int course = course_index();
     int half = round_half();
@@ -594,11 +594,7 @@ int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */
 
 /* Cup number -> index within its group (cups 9+ are the second group). */
 static inline int CupIndexOf(int cup) {
-    if (cup >= CUP_MR_CHALLENGE) {
-        cup -= CUP_MR_CHALLENGE;
-    } else {
-        cup -= CUP_MR;
-    }
+    ToCupRankColumn(cup);
     return cup;
 }
 /* The same index, taken from where the cup is stored. The pointer comes in

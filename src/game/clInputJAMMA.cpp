@@ -91,6 +91,12 @@ void clInputJAMMA::SetBrakeCalibration(int raw) {
     DebugPrintf("clInputJAMMA::L %d %d\n", g_brakeCenterRaw, 0x4000);
 }
 
+/* One frame of the cabinet's controls: wheel, accelerator and brake from
+ * their analog channels and calibration (wheel -1..1, pedals 0..1), the
+ * player's switches mapped to game bits, the item buttons (masked when off
+ * in the settings; a press in the 18 frames after one is let go is
+ * ignored), the operator switches, and the pedal / wheel bits; then the
+ * pressed edges. */
 void clInputJAMMA::Read() {
     unsigned int bits;
     unsigned short op;
@@ -175,10 +181,10 @@ void clInputJAMMA::Read() {
     }
     op = g_jvsOperatorBits[0];
     if (op & 0x4080) {
-        bits |= 0x1000;
+        bits |= INPUT_TEST;
     }
     if ((op & 0x8000) || (g_jvsPlayerButtons[mPort * 4] & 0x40)) {
-        bits |= 0x800;
+        bits |= INPUT_SERVICE;
     }
     if (mAccelerator > 0.7f) {
         bits |= INPUT_ACCEL;

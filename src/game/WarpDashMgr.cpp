@@ -351,6 +351,8 @@ extern "C" void WarpDashMgr_Cleanup() {
 }
 
 
+/* Whether p is inside the zone's quad seen from above (inside all four
+ * edges). */
 inline bool WarpZone::WarpZone_Contains(const Vec3c &p) const {
     float dx = p.x - node->corner[1].x;
     float dz = p.z - node->corner[1].z;
@@ -388,6 +390,7 @@ inline float WarpZone::PlaneDistance(float x, float y, float z) const {
 }
 
 
+/* The warp zone containing (x, z), or -1 (also when disabled). */
 extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float z) {
     if (!mgr->enabled) {
         return -1;
@@ -404,6 +407,9 @@ extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float
     return -1;
 }
 
+/* Where a kart at (x, y, z) in warp zone `zone` comes out: the zone's exit
+ * point moved along its direction by the kart's distance from the zone's
+ * plane, and the exit yaw. */
 extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z) {
     if (mgr->enabled) {
         if (zone == -1) {
@@ -423,6 +429,7 @@ extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox,
     }
 }
 
+/* The dash zone containing (x, z), or -1 (also when disabled). */
 extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, float z) {
     if (!mgr->enabled) {
         return -1;

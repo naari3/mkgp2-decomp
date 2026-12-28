@@ -45,6 +45,9 @@ void clItemBoxManager::Update()
     this->Update_Inner();
 }
 
+/* Steps every box; a box within 15 of a responder (a kart) is picked up by
+ * the first ready one and bursts (one already gone has its timer reset
+ * instead). Then the responders' cooldowns. */
 void clItemBoxManager::Update_Inner() {
     if (!this->active) {
         return;
@@ -87,6 +90,7 @@ void clItemBoxManager::Draw()
     this->Draw_Inner();
 }
 
+/* Draws all boxes three times, once in each of the three materials. */
 void clItemBoxManager::Draw_Inner() {
     if (this->boxes.empty()) {
         return;

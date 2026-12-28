@@ -23,8 +23,15 @@ struct clMrrItem {
     virtual ~clMrrItem();
     KartDriver *owner;
     int layer;
-    /* last*: the kart's ItemUseStats counts when last looked at; category:
-     * which group went up (1 thrown, 2 dropped, 3 hammer or self-use, 4 gone). */
+    /* category: which of the kart's ItemUseStats counts went up. */
+    enum Use {
+        USE_NONE = 0,
+        USE_THROWN = 1,
+        USE_DROPPED = 2,
+        USE_SELF = 3,    /* a hammer or an item used on the kart itself */
+        USE_GONE = 4     /* the item has been used up (CheckUsed) */
+    };
+    /* last*: the kart's ItemUseStats counts when last looked at. */
     int state, item, lastThrown, lastDropped, lastHammer, lastSelfUse, category;
     float x,y,scale;
     std::auto_ptr<clFloatCounter> zoom;

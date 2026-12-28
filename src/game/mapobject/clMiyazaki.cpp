@@ -215,7 +215,6 @@ static void OpenCharacterConsole(unsigned int sub,Menu *&m);
  * locals: as caller locals (one shared `menu`) the allocator numbered them
  * below the loop temps and swapped r29/r30/r31 (regfix diag, 11-09). */
 static void CreateNumberMenu();
-static void AddFxIdItem(Menu *menu,char *title,unsigned int id);
 static void OpenFxPlayer(unsigned int sub);
 static inline void CreateBankMenu(const char *name) {
     Menu *m=DbgMenu_OpenPopup(name,1);
@@ -429,9 +428,9 @@ const char *g_miyazakiFileFilters[37] = {
     "9*.dat",
 };
 static const unsigned int consoleData_57C[13] = {215, 236, 257, 278, 299, 321, 342, 363, 384, 405, 426, 448, 469};
-inline int Menu::Bottom() {
-    if (this==0) return 0;
-    if (count<9) return count+3;
+static inline int MenuBottom(Menu *m) {
+    if (m==0) return 0;
+    if (m->count<9) return m->count+3;
     return 12;
 }
 static inline void SoundMenuDraw() {
@@ -451,14 +450,14 @@ static inline void SoundMenuDraw() {
         Menu *m=g_dbgMenuTop;
         int x=g_dbgMenuX;
         int y=g_dbgMenuY;
-        int bottom=m->Bottom();
+        int bottom=MenuBottom(m);
         DbgConsole_Printf(x,y+bottom,"Accel  : Play");
     }
     {
         Menu *m=g_dbgMenuTop;
         int x=g_dbgMenuX;
         int y=g_dbgMenuY;
-        int bottom=m->Bottom();
+        int bottom=MenuBottom(m);
         DbgConsole_Printf(x,y+bottom+1,"Handle : Change Parameter");
     }
 }
@@ -468,9 +467,9 @@ static inline void SoundMenuDraw() {
 /* ---- MiyazakiConsole_FxPlayerMenu: FX player menu (was miyazakiconsole/fn_8017F1E8.cpp) ---- */
 /* Defined next to the effect player's handler: "ID:%03d" sits in the pool
  * between the voice player's strings and the menu callback's. */
-static void AddFxIdItem(Menu *menu,char *title,unsigned int id) {
+inline void Menu::AddFxIdItem(char *title,unsigned int id) {
     sprintf(title,"ID:%03d",id);
-    menu->AddItem(title);
+    AddItem(title);
 }
 /* Opens the effect list of one bank. Its title format sits in the pool
  * between the voice player's strings and the menu callback's, so the code
@@ -486,7 +485,7 @@ static void OpenFxPlayer(unsigned int sub) {
     menu->SetCallback(MiyazakiConsole_FxPlayerMenu);
     if (menu!=0) {
         for (id=fxBankIdRanges[g_miyazakiFxBank].first;id<=fxBankIdRanges[g_miyazakiFxBank].last;id++) {
-            AddFxIdItem(menu,title,id);
+            menu->AddFxIdItem(title, id);
             g_miyazakiFxCount++;
         }
     }

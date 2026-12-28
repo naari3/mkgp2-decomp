@@ -189,6 +189,9 @@ int clMiyoshi::Update() {
     }
     return -2;
 }
+/* The debug card maker's page: the card's character, cup clears per class,
+ * flags, wins and mileage (shown as rows*100-1), with a blinking "*" at the
+ * selected row. */
 inline void DisplayContext::Miyoshi_DrawMenu() {
     MiyoshiState *state;
     int mileage;

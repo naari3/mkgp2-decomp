@@ -15,7 +15,6 @@
 #include "game/types/TeresaWork.h"
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
-#include "game/ItemEffectBusInline.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
@@ -289,7 +288,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
     }
     if (sub->target != 0 && sub->timers[2] == 0) {
         ItemEffectBus *st = sub->target->itemBus;
-        if (ItemEffectBus_HasFlag(st, ITEMFX_ITEM_STRUCK)) {
+        if (st->HasFlag(ITEMFX_ITEM_STRUCK)) {
             Teresa_Burst(self, sub);
             return;
         } else if (!(st->mask & 2ULL)) {

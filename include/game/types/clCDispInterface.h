@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_CLCDISPINTERFACE_H
 #define GAME_TYPES_CLCDISPINTERFACE_H
 
+struct PathManager;
 struct clCDispInterface {
     virtual ~clCDispInterface() {}
     /* clCoinDisp.cpp is first in link order and keeps the weak table and the
@@ -12,6 +13,7 @@ struct clCDispInterface {
     clCDispInterface() {
         hideTimer = -1;
     }
+    void SetMirrorPath(PathManager *path);
 };
 
 #endif /* GAME_TYPES_CLCDISPINTERFACE_H */

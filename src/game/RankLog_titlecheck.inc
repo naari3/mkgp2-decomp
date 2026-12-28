@@ -267,9 +267,11 @@ unsigned char TitleCheck_FifteenLadyBumps(void)
     return 0;
 }
 
-unsigned char TitleCheck_ResultRightAfterJump(void)
+/* Title 0x47 (result above 0) or 0x48 (result 0) when the kart took or lost
+ * first place in the last 60 frames before the result. */
+unsigned char TitleCheck_LeadChangedAtFinish(void)
 {
-    if (g_airStateFrames >= 0 && g_airStateFrames < 60) {
+    if (g_leadChangeFrames >= 0 && g_leadChangeFrames < 60) {
         if (g_raceResult > 0) {
             SetTitle(0x47, 0);
             return 1;
@@ -406,9 +408,10 @@ unsigned char TitleCheck_NineThrowHits(void)
     return 0;
 }
 
-unsigned char TitleCheck_Coins180(void)
+/* Title 0x55 after standing still in first place for 180 frames. */
+unsigned char TitleCheck_StoodStillLeading180(void)
 {
-    if (g_maxCoins >= 180) {
+    if (g_longestLeadStandstill >= 180) {
         SetTitle(0x55, 0);
         return 1;
     }
@@ -466,27 +469,31 @@ unsigned char TitleCheck_FewBoxItems(void)
     return 0;
 }
 
-unsigned char TitleCheck_TechGrade0(void)
+/* Coin grades (g_coinTitleGrade): 0 = every coin of the course taken in
+ * round 1, 1 = as many coins held at the result as the course has, 2 = no coin
+ * taken all race. Grade 0 gives title 0x5B, grade 1 0x5C, grade 2 with
+ * result 0 0x5D. */
+unsigned char TitleCheck_CoinGrade0(void)
 {
-    if (g_technicalTitleGrade == 0) {
+    if (g_coinTitleGrade == 0) {
         SetTitle(0x5B, 0);
         return 1;
     }
     return 0;
 }
 
-unsigned char TitleCheck_TechGrade1(void)
+unsigned char TitleCheck_CoinGrade1(void)
 {
-    if (g_technicalTitleGrade == 1) {
+    if (g_coinTitleGrade == 1) {
         SetTitle(0x5C, 0);
         return 1;
     }
     return 0;
 }
 
-unsigned char TitleCheck_TechGradeMax_NoLoss(void)
+unsigned char TitleCheck_CoinGrade2_NoLoss(void)
 {
-    if (g_technicalTitleGrade == 2 && g_raceResult == 0) {
+    if (g_coinTitleGrade == 2 && g_raceResult == 0) {
         SetTitle(0x5D, 0);
         return 1;
     }

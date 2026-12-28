@@ -48,22 +48,6 @@ extern unsigned int g_kartVisualSecondaryCount;
 class clDrawManager;
 /* game/DrawEffectKartFx.h declares these on another view of the effect */
 
-inline unsigned char ItemEffectBus::StateHasFlag(ItemEffectMask mask) {
-    ItemEffectMask f = this->mask;
-    f |= snapshot;
-    if ((f & mask) == 0) {
-        return 0;
-    }
-    return 1;
-}
-
-inline unsigned char ItemEffectBus::HasOwnFlag(ItemEffectMask mask) {
-    if ((this->mask & mask) == 0) {
-        return 0;
-    }
-    return 1;
-}
-
 /* libm's double cos and sin; the unit takes no math header */
 
 /* The pointers are const themselves, like C++ references: with plain float *
@@ -235,6 +219,11 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     }
 }
 
+/* SetPrimaryItemVisual for the item that hit the kart: most hits give
+ * visual state 6, the electric stick's (and its kin's) the blinking state 1,
+ * the high beam's 5; the shrinking potion and Boss Galaga shrink the kart,
+ * the tornado fades its model for 60 frames. A hit without a visual state
+ * gives 30 frames of the damage blink instead. */
 void KartVisual::SetSecondaryItemVisual(int item, int restart) {
     int prev = this->secondaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
@@ -485,9 +474,9 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
     pose *= *out;
     out->Set(pose);
 
-    if (st->HasOwnFlag(0x10) == 1 || st->HasOwnFlag(0x8) == 1) {
+    if (st->HasFlag(0x10) == 1 || st->HasFlag(0x8) == 1) {
         float k = this->wheelScale;
-        if (this->driver->itemBus->HasOwnFlag(0x10) == 1) {
+        if (this->driver->itemBus->HasFlag(0x10) == 1) {
             k *= 1.0f + (1.0f - fabsf(sinf(this->spinAngle)));
         }
         out->m[3][1] += this->wheelHeight * (k - 1.0f);
@@ -624,6 +613,12 @@ void KartVisual::PulseDashFx() {
     this->dashFxFrames = 15;
 }
 
+/* Each frame: counts down the shadow-area, cooldown and tornado-fade frames
+ * (the tornado spins and fades the model), reports a stuck item, eases the
+ * wheel scale to 1, to its target or by its step, sets the tire effects and
+ * the dash effect (with its frame count), leans the kart (by 10 more while
+ * ITEMFX bit 0x20 is set, the side from actionMode), and eases the kart's
+ * scale back to 1 or to targetScale. */
 void KartVisual::Tick(int display) {
     float old;
     ItemEffectBus *st;
@@ -634,7 +629,7 @@ void KartVisual::Tick(int display) {
     if (this->shadowAreaFrames > 0) {
         this->shadowAreaFrames--;
     }
-    if (st->StateHasFlag(ITEMFX_KIN_STUCK) == 1) {
+    if (st->HasOrHadFlag(ITEMFX_KIN_STUCK) == 1) {
         this->driver->ReportStuckItem(st->heldItemType);
     } else {
         this->driver->ReportStuckItem(-1);
@@ -785,7 +780,7 @@ void KartVisual::Tick(int display) {
     {
         float add = 0.0f;
         st = this->driver->itemBus;
-        if (st->HasOwnFlag(0x20) == 1) {
+        if (st->HasFlag(0x20) == 1) {
             if (st->actionMode == 1) {
                 add = (-10.0f);
             } else {

@@ -200,6 +200,8 @@ clRom::clRom(const char *name) {
     }
 }
 
+/* Frees the archive (HSD_Free for a raw block) and unlinks the rom from
+ * the list. */
 clRom::~clRom() {
     --g_romActiveCount;
     if (archive != 0) {

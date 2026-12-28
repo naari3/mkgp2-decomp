@@ -222,11 +222,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
+        Item_SetFadeDelay(self, &sub->timers[0]);
         if (self->mode == ITEM_REACT_TIMEOUT) {
             self->velocity.y = 0.0f;
         }
@@ -262,16 +258,16 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     }
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = BuildOrientationFromYaw(0.17453289f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.17453289f + self->rotation.x);
         break;
     }
     Item_EaseScale(self, 3.0f);
@@ -373,7 +369,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             if (!(fl->mask & ITEMFX_BOSS_GARAGA)) {
                 sub->timers[0] = 0;
             }
-            if (fl->mask & ITEMFX_ITEM_STRUCK) {
+            if (fl->HasFlag(ITEMFX_ITEM_STRUCK)) {
                 if (sub->fx) {
                     sub->fx->finished = 1;
                 }
@@ -381,7 +377,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
                 Mtx44_GetTranslation_RowMajor(&t3, sub->target->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &t3);
                 Vec3_Set(&sub->vel, 0.0f, 1.0f, 1.0f);
-                Vec2_RotateY(&sub->vel, &sub->vel, BuildOrientationFromYaw(3.141592f + self->rotation.y));
+                Vec2_RotateY(&sub->vel, &sub->vel, Angle_Wrap(3.141592f + self->rotation.y));
                 self->step = 2;
                 self->subStep = 0;
                 return;
@@ -414,7 +410,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
         Mtx44_GetTranslation_RowMajor(&t4, sub->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &t4, &sub->anchor);
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
         break;
     }
 }

@@ -30,7 +30,6 @@ typedef struct AnimEntry {
         const int *ints;     /* KEYS, CURRENT */
         const float *floats; /* the other tracks */
     };
-    int Spawn();
 } AnimEntry;
 
 #endif

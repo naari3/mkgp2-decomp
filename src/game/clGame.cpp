@@ -4406,7 +4406,6 @@ inline void RankEntry::Clear(int position) {
 
 static inline void SetDefaultCourseParams(void);
 extern "C" {
-/* ==== RaceContext_EnsureSingleton.c ==== */
 #include "game/singleton.h"
 /* Lazily created race context singleton. */
 }
@@ -4433,7 +4432,6 @@ extern "C" clGame *clGame_GetOrCreate(void)
 
 extern "C" {
 
-/* ==== RaceContext_InitDefaults.c ==== */
 }
 
 extern "C" {
@@ -4505,7 +4503,6 @@ clGame::clGame() {
 
 extern "C" {
 
-/* ==== RaceContext_Dtor.c ==== */
 }
 /* The title tracker singleton; only its virtual destructor is used here. */
 #include "game/types/clRankLog.h"
@@ -4516,7 +4513,6 @@ clGame::~clGame()
 }
 extern "C" {
 
-/* ==== ProcessSystemTick.c ==== */
 /*
  * ProcessSystemTick @ 0x8009D5F8 (size 0x40).
  *
@@ -4543,7 +4539,6 @@ void ProcessSystemTick(const char *msg) {
 }
 
 
-/* ==== RaceFlow_ResetState_FullColdInit.c ==== */
 /* RaceFlow_ResetState_FullColdInit (0x8009D07C): cold reset of the race
  * flow state. Clears player data, the eight rank slots and the flow flags,
  * then applies the default course (SetDefaultCourseParameters), which on the
@@ -4614,7 +4609,6 @@ void RaceFlow_ResetState_FullColdInit(void)
 }
 
 
-/* ==== PlayerData_ResetForFlow.c ==== */
 
 void PlayerData_ResetForFlow(void)
 {
@@ -4623,7 +4617,6 @@ void PlayerData_ResetForFlow(void)
 }
 
 
-/* ==== PlayerData_GetUnlockedItemIdByIndex_U8.c ==== */
 #include "game/PlayerData.h"
 
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
@@ -4632,7 +4625,6 @@ unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
 }
 
 
-/* ==== PlayerData_ApplyItemUnlockById.c ==== */
 
 void PlayerData_ApplyItemUnlockById(int id)
 {
@@ -4640,7 +4632,6 @@ void PlayerData_ApplyItemUnlockById(int id)
 }
 
 
-/* ==== SetCourseParams.c ==== */
 }
 #define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
@@ -5901,7 +5892,6 @@ static const NameCharacterSets sCharacterSets[10] = {
 };
 
 
-/* ==== RaceData_8009BEF4.c ==== */
 #define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
 /* --- owned .sdata 0x806CF100..0x806CF130 --- */
@@ -6481,7 +6471,6 @@ void *GetDisplayContext(int i)
 
 #undef g_raceSlotCounters
 
-/* ==== VSMode_SeedRandomItemSequence.c ==== */
 /* RaceSlot_FillRandomCpus (0x8009BDC0): fill `count` consecutive kart
  * slots starting at `slot` with CPU drivers (driverId 6) whose characters are
  * drawn at random without repetition from the 13 selectable characters;
@@ -6566,7 +6555,6 @@ int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int charac
 }
 
 
-/* ==== RaceSys_8009BAC4.c ==== */
 /* Race/session accessors and setters (0x8009BAC4..0x8009BD04). */
 
 

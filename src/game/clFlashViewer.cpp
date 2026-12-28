@@ -1,4 +1,5 @@
 /* clFlashViewer: sprite animation browser, original deferred translation unit. */
+#include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/InputManager.h"
 #include "game/SpriteBrowser_private.h"
@@ -101,7 +102,7 @@ int clFlashViewer::Update() {
     if (repeat > 0) {
         repeat--;
     }
-    if (in->IsPressed(0x800)) {
+    if (in->IsPressed(INPUT_SERVICE)) {
         if (sprite->IsLooping()) {
             sprite->SetLoop(0);
         } else {

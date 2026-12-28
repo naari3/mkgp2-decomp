@@ -67,7 +67,6 @@ struct clRankLog;
 class clRankLog;
 
 static void ReturnToRow(Coin *coin);
-static void StartCollect(Coin *coin);
 void CoinSystem_UpdateAll();
 
 /* CoinSystem_Init: sets up the course coins. The three clNormal3D models
@@ -95,7 +94,7 @@ extern "C" int CoinSystem_Init(const struct SpawnRow *table, int kind)
     if (g_coinRowCount == 0) goto fail;
     {
         struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
-        if (log) log->UpdateTechnicalFlag(g_coinRowCount);
+        if (log) log->SetCourseCoinCount(g_coinRowCount);
     }
     g_coinRows = new Coin[g_coinRowCount];
     if (!g_coinRows) goto fail;
@@ -278,12 +277,12 @@ void CoinSystem_UpdateAll() {
             d0.z = kart->GetKartRootMtx()[2][3] - p->cur.z;
             a = 576.0f;
             flags = kart->GetItemBus();
-            if (flags->mask & ITEMFX_MAGNET) {
+            if (flags->HasFlag(ITEMFX_MAGNET)) {
                 a = 57600.0f;
             }
             if (PSVECSquareMag(&d0) < a) {
                 p->state = COIN_COLLECT;
-                if (flags->mask & ITEMFX_MAGNET) {
+                if (flags->HasFlag(ITEMFX_MAGNET)) {
                     p->state = COIN_HOMING;
                 }
                 p->owner = kart;
@@ -420,7 +419,7 @@ void CoinSystem_UpdateAll() {
             }
             c->scale -= 0.012f;
             if (range < 576.0f) {
-                StartCollect(c);
+                c->StartCollect();
             }
         } break;
         case COIN_DROP_WAIT:
@@ -499,7 +498,7 @@ void CoinSystem_UpdateAll() {
             c->timer += 1.2f - k;
             c->scale -= 0.012f;
             if (range < 225.0f) {
-                StartCollect(c);
+                c->StartCollect();
             }
         } break;
         }
@@ -507,12 +506,11 @@ void CoinSystem_UpdateAll() {
 }
 
 /* The coin has reached its kart: the sparkle starts. */
-static void StartCollect(Coin *coin)
-{
-    coin->state = COIN_COLLECT;
-    coin->timer = 0.0f;
-    coin->scale = 1.0f;
-    coin->rot = 0.0f;
+inline void Coin::StartCollect() {
+    state = COIN_COLLECT;
+    timer = 0.0f;
+    scale = 1.0f;
+    rot = 0.0f;
 }
 
 extern "C" void CoinRows_DrawTimed()

@@ -256,15 +256,7 @@ struct KartDriver {
     void BlendRoots(struct HSD_JObj *to);
     void StepLoop();
     void StepTransition();
-    int ShieldCharacter();
-    int CharacterIndex();
-    int GetCharacter();
-    int GetColorIndex();
-    float GetPitch();
-    int Classify();
-    int GetTeam();
-    int IsRacer();
-    int EffectsEnabled();
+    int CheckItemCollision();
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */

@@ -545,17 +545,17 @@ inline void Particle::ResetParticle(AnimEntry *anim) {
 
 /* Takes a free g_dbgParticles entry playing anim; returns its handle
  * (index + 1) or 0. */
-inline int AnimEntry::Spawn() {
+static inline int Particle_Spawn(AnimEntry *anim) {
     Particle *e;
     int i;
 
-    if (this == 0) {
+    if (anim == 0) {
         return 0;
     }
     for (i = 0; i < 500; i++) {
         if (!g_dbgParticleUsed[i]) {
             e = &g_dbgParticles[i];
-            e->ResetParticle(this);
+            e->ResetParticle(anim);
             e->handle = 0;
             g_dbgParticleUsed[i] = 1;
             return i + 1;
@@ -636,13 +636,13 @@ inline int clHidaka_test02::TurnYawPitch() {
     int changed = 0;
 
     if (0.1f < yawP || 0.1f < yawN) {
-        yaw = BuildOrientationFromYaw(0.017453289f * yawP + yaw);
-        yaw = BuildOrientationFromYaw(yaw - 0.017453289f * yawN);
+        yaw = Angle_Wrap(0.017453289f * yawP + yaw);
+        yaw = Angle_Wrap(yaw - 0.017453289f * yawN);
         changed = 1;
     }
     if (0.1f < pitchP || 0.1f < pitchN) {
-        pitch = BuildOrientationFromYaw(0.017453289f * pitchP + pitch);
-        pitch = BuildOrientationFromYaw(pitch - 0.017453289f * pitchN);
+        pitch = Angle_Wrap(0.017453289f * pitchP + pitch);
+        pitch = Angle_Wrap(pitch - 0.017453289f * pitchN);
         changed = 1;
     }
     return changed;
@@ -1213,7 +1213,7 @@ void clHidaka_test02::UpdateCamera() {
     OverlayText(2, 0, row++, "target:%f, %f, %f", this->c.x, this->c.y, this->c.z);
     OverlayText(2, 0, row++, " start:%f, %f, %f", this->a.x, this->a.y, this->a.z);
     OverlayText(2, 0, row, "   end:%f, %f, %f", this->b.x, this->b.y, this->b.z);
-    if (Pad0()->IsPressed(0x800)) {
+    if (Pad0()->IsPressed(INPUT_SERVICE)) {
         DebugPrintf("\t%f, %f, %f, %f\n\n", this->c.x, this->c.z, this->a.x, this->a.z);
     }
     this->scene->SetEyePosition(&this->pos);
@@ -1377,7 +1377,7 @@ unsigned char clHidaka_test04::Update() {
     if (Pad0()->IsPressed(0x400) == 1) {
         return 1;
     }
-    h = g_dbgParticleResTree->Spawn();
+    h = Particle_Spawn(g_dbgParticleResTree);
     Particle_SetPos(h, Rand_RangeFloat(0.0f, 640.0f), Rand_RangeFloat(0.0f, 480.0f));
     Particle_SetState(h, 2);
     Particle_UpdatePool();

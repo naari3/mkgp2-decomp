@@ -110,6 +110,8 @@ Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d) {
     radius = PSVECMag((Vec *)&mx);
 }
 
+/* The plane through a, b, c: unit normal (b - a) x (c - a), and d so that
+ * n . a + d = 0. */
 inline void FrustumPlane::MakePlane(Vec *a, Vec *b, Vec *c) {
     Vec e1;
     Vec e2;
@@ -279,6 +281,9 @@ extern "C" unsigned char Occluder_ProjectToView(OccluderShape *s)
     return 1;
 }
 
+/* Whether the sphere at p (world) of radius r touches the frustum: moves p
+ * to view space in v one axis at a time (z, then x, then y), testing near and
+ * far, then the side planes, then bottom and top. */
 static inline unsigned char SphereInViewFrustum(Vec *p, Vec *v, float r) {
     v->z = g_cullViewMtx[2][0] * p->x + g_cullViewMtx[2][1] * p->y + g_cullViewMtx[2][2] * p->z +
            g_cullViewMtx[2][3];
@@ -331,6 +336,9 @@ extern "C" void Cull_BeginFrame(float (*m)[4], CameraFrustum *frustum)
     }
 }
 
+/* Whether the sphere at v (view space) is not wholly hidden behind this
+ * occluder: 1 when it reaches nearer than the occluder's zmax or crosses any
+ * of its five planes. */
 inline unsigned char Occluder::SphereNotOccluded(Vec *v, float r) {
     if (shape.zmax < v->z + r) {
         return 1;

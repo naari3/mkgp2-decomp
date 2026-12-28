@@ -131,6 +131,7 @@ struct InputManager;
 #include "game/Debug.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/mtx_fns.h"
+#include "game/RaceSoundInline.h"
 #include "game/CoinMilage.h"
 }
 
@@ -332,10 +333,7 @@ clCGameDK::clCGameDK() {
 
 /* Frees everything the constructor made and the race managers. */
 clCGameDK::~clCGameDK() {
-    if (g_raceSound != 0) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     delete shots;
     delete scene;

@@ -3,6 +3,7 @@
 
 #include "game/types/bitfields.h"
 #include "game/types/PcbConnState.h"
+#include "triforce/acsocket.h"
 
 /* A TCP connection of the cabinet link (PcbConn.cpp). 0x60 bytes:
  * PCBComm_Init allocates one per peer and direction. */
@@ -40,11 +41,7 @@ struct TCPConn {
     /* 0x4C */ unsigned char sendPending;
     /* 0x4D */ unsigned char recvPending;
     /* 0x4E */ unsigned char pad_4E[2];
-    /* 0x50 */ unsigned char addressLength;  /* the peer's socket address */
-    /* 0x51 */ unsigned char addressFamily;
-    /* 0x52 */ unsigned short port;
-    /* 0x54 */ unsigned int address;
-    /* 0x58 */ unsigned char addressTail[8];
+    /* 0x50 */ AcSockAddrIn address;  /* the peer's, port 5000 + portCycle */
 
     TCPConn();
     ~TCPConn();

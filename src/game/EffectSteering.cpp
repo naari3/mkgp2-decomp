@@ -360,6 +360,8 @@ inline unsigned char clEffectSteering::InitStandard(ESInputMode mode,
     return 1;
 }
 
+/* The Init* each start one steering effect for duration seconds. Lock:
+ * holds the wheel at value. */
 int clEffectSteering::InitForLock(float duration, float value) {
     clActionLock *input;
     if (!InitStandard(ESINPUT_LOCK, duration)) {
@@ -371,6 +373,7 @@ int clEffectSteering::InitForLock(float duration, float value) {
     return 1;
 }
 
+/* Vibrate at amplitude value for input_duration seconds. */
 int clEffectSteering::InitForVibrate(float duration, float value, float input_duration) {
     clActionVibrate *input;
     if (!InitStandard(ESINPUT_VIBRATE, duration)) {
@@ -385,6 +388,7 @@ int clEffectSteering::InitForVibrate(float duration, float value, float input_du
     return 1;
 }
 
+/* Vibrate at amplitude value with no time of its own. */
 int clEffectSteering::InitForVibrate_Untimed(float duration, float value) {
     clActionVibrate *input;
     if (!InitStandard(ESINPUT_VIBRATE_UNTIMED, duration)) {
@@ -397,6 +401,7 @@ int clEffectSteering::InitForVibrate_Untimed(float duration, float value) {
     return 1;
 }
 
+/* A constant heavy wheel (damper value), with force out. */
 int clEffectSteering::InitForViscosity_Uniform(float duration, float value, float out) {
     clActionViscosity *input;
     if (!InitStandard(ESINPUT_VISCOSITY, duration)) {
@@ -411,6 +416,8 @@ int clEffectSteering::InitForViscosity_Uniform(float duration, float value, floa
     return 1;
 }
 
+/* A heavy wheel (damper starting at value, kept within lo..hi), with
+ * force out. */
 int clEffectSteering::InitForViscosity(float duration, float value, float lo, float hi, float vel,
                                        float out) {
     clActionViscosity *input;
@@ -430,6 +437,8 @@ void clEffectSteering::SetInputViscosityTarget(float value) {
     this->inputViscosity.p->target = value;
 }
 
+/* The steering in value steps a side, with a jolt at each new step (force
+ * 0.7, damper 1). */
 int clEffectSteering::InitForSplit(int value, float duration) {
     clActionSplit *input;
     if (!InitStandard(ESINPUT_SPLIT, duration)) {
@@ -443,6 +452,8 @@ int clEffectSteering::InitForSplit(int value, float duration) {
     return 1;
 }
 
+/* Rocks the wheel back and forth by value a frame, turning every 2 x cycle
+ * seconds (the first time after cycle), with force final_value. */
 int clEffectSteering::InitForShake(float duration, float value, float cycle, float final_value) {
     clActionShake *shake;
     if (!InitStandard(ESINPUT_SHAKE, duration)) {
@@ -457,6 +468,7 @@ int clEffectSteering::InitForShake(float duration, float value, float cycle, flo
     return 1;
 }
 
+/* Scales the steering by value. */
 int clEffectSteering::InitForScale(float duration, float value) {
     if (!InitStandard(ESINPUT_SCALE, duration)) {
         return 0;
@@ -465,6 +477,7 @@ int clEffectSteering::InitForScale(float duration, float value) {
     return 1;
 }
 
+/* Delays the steering by sample_count frames (at most 12). */
 int clEffectSteering::InitForDelay(int sample_count, float duration) {
     clActionDelay *input;
     if (!InitStandard(ESINPUT_DELAY, duration)) {

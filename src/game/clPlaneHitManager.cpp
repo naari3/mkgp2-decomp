@@ -208,6 +208,9 @@ static inline void SortBounds(float first, float &low, float &high) {
     }
 }
 
+/* Casts the segment from -> to against the special faces (inside its x/z
+ * bounds); on the first hit, 1 with the hit point in out and the face normal
+ * in normal. */
 unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *out, Vec *normal) {
     FaceRaySegment ray;
     float endY, endX, startZ, startY, startX, endZ;
@@ -266,6 +269,8 @@ static inline void CrossVector(Vec3c *out, const Vec3c *a, const Vec3c *b) {
     out->y = y;
     out->z = z;
 }
+/* The face's plane (normal from its first three corners, and distance) and
+ * its edge vectors corner to next corner. */
 extern "C" inline void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *self, const SpecialFaceSource *src) {
     Vec3c a, b;
     a.Set(src->vertices[1].x - src->vertices[0].x, src->vertices[1].y - src->vertices[0].y, src->vertices[1].z - src->vertices[0].z);
@@ -281,6 +286,7 @@ extern "C" inline void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *self, c
     }
 }
 
+/* Copies the face, builds its plane and edges and its x/z bounds. */
 inline SpecialFaceNative::SpecialFaceNative(const SpecialFaceSource *src) {
     source = *src;
     SpecialFace_BuildPlaneAndEdges(this, &source);

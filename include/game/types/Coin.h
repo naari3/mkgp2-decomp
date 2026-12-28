@@ -50,6 +50,7 @@ typedef struct Coin {
     CoinSpark sparks[COIN_SPARKS]; /* 0x70 */
     void WrapSpin();
     void StartHoming();
+    void StartCollect();
 } Coin;
 
 #endif /* GAME_TYPES_COIN_H */

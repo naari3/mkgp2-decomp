@@ -384,7 +384,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
         if (self->subStep == 0 || self->subStep == 1) {
             result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY);
             if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
-                self->rotation.x = BuildOrientationFromYaw(1.570796f + Vec3_ToPitch(&self->velocity));
+                self->rotation.x = Angle_Wrap(1.570796f + Vec3_ToPitch(&self->velocity));
             } else {
                 self->rotation.x = Vec3_ToPitch(&self->velocity);
             }
@@ -477,9 +477,9 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
         }
         item->velocity.y += -0.1f;
         if (item->mode == ITEM_REACT_ITEM_HIT) {
-            item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.087266445f);
+            item->rotation.x = Angle_Wrap(item->rotation.x - 0.087266445f);
         } else {
-            item->rotation.x = BuildOrientationFromYaw(0.087266445f + item->rotation.x);
+            item->rotation.x = Angle_Wrap(0.087266445f + item->rotation.x);
         }
     }
 }
@@ -536,7 +536,7 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
         }
         state->delta.y += -0.1f;
         Vec3_Add_DestFirst(&state->offset, &state->offset, &state->delta);
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.087266445f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.087266445f);
         break;
     }
     Vec3_Add_DestFirst(&item->position, &root, &state->offset);
@@ -545,11 +545,7 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
     } else {
         Item_EaseScale(item, 8.0f);
     }
-    if (Kart_IsFirstPersonViewer(state->target)) {
-        item->sprite.animated = 0;
-    } else {
-        item->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(item, state->target);
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the

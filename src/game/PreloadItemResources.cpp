@@ -4,6 +4,8 @@
 #include "game/GameIds.h"
 #include "game/PreloadItemResources.h"
 
+/* Opens the archives of effect model set `set` (and the sets it uses)
+ * ahead of time, so that they are in memory when first drawn. */
 extern "C" void PreloadEffectResources(int set) {
     switch (set) {
     case 1:

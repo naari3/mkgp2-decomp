@@ -100,9 +100,6 @@ struct DrawEffect {
     void ResetShadow();
     int Expired(float decay);
     int GetDoneFlag();
-    void BuildMatrix(float m[4][4]);
-    void UpdateEnds();
-    void Link(DrawEffect *prev);
     void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const DustCurve *curve, const Vec *globalPosition);
     void PlaceAtNozzle(ItemObject *self);
 };

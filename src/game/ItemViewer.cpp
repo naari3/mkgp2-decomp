@@ -9,6 +9,7 @@
  * in reverse address order (docs/notes/rtti_classes.md, "clItemViewer").
  */
 
+#include "game/InputButtons.h"
 #include "game/FlowScene.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/types/clSceneInterface.h"
@@ -112,7 +113,7 @@ void clItemViewer::Update() {
     pad = GetInputManager()->GetPlayer(0);
     d = pad->GetBrake();
     d = pad->GetAccelerator() - d;
-    if (pad->IsPressed(0x800)) {
+    if (pad->IsPressed(INPUT_SERVICE)) {
         field++;
         if (field > 10) {
             field = 0;

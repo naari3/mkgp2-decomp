@@ -36,7 +36,6 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
-#include "game/ItemEffectBusInline.h"
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 struct ScalarCurve4 {
     float t[4];
@@ -299,11 +298,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
+        Item_SetFadeDelay(self, &sub->timers[0]);
         if (self->mode == ITEM_REACT_TIMEOUT) {
             self->velocity.y = 0.0f;
         }
@@ -440,14 +435,10 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         break;
     }
 
-    if (Kart_IsFirstPersonViewer(sub->target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(self, sub->target);
 
     if (1.0f == sub->u14.grow && (bus = sub->target->itemBus) != 0) {
-        if (ItemEffectBus_HasFlag(bus, ITEMFX_ITEM_STRUCK)) {
+        if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {
             Item_Kumo_Burst(self, sub);
             DrawEffect_FreeAndClear(&sub->fx);
             if (self->kind == ITEM_RAI_UN) {
@@ -467,17 +458,17 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         }
         switch (self->kind) {
         case ITEM_RAI_UN:
-            if (!ItemEffectBus_HasFlag(bus, ITEMFX_RAI_UN)) {
+            if (!bus->HasFlag(ITEMFX_RAI_UN)) {
                 sub->timers[0] = 0;
             }
             break;
         case ITEM_YUKI_GUMO:
-            if (!ItemEffectBus_HasFlag(bus, ITEMFX_YUKI_GUMO)) {
+            if (!bus->HasFlag(ITEMFX_YUKI_GUMO)) {
                 sub->timers[0] = 0;
             }
             break;
         case ITEM_AMA_GUMO:
-            if (!ItemEffectBus_HasFlag(bus, ITEMFX_AMA_GUMO)) {
+            if (!bus->HasFlag(ITEMFX_AMA_GUMO)) {
                 sub->timers[0] = 0;
             }
             break;
@@ -494,9 +485,9 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     Vec3_Lerp(&self->position, target, self->position, sub->u14.grow);
     yaw = Vec3_HorizontalYawTo(camera, &target);
     self->rotation.x =
-        BuildOrientationFromYaw(self->rotation.x * (1.0f - sub->u14.grow) + -0.26179934f * sub->u14.grow);
+        Angle_Wrap(self->rotation.x * (1.0f - sub->u14.grow) + -0.26179934f * sub->u14.grow);
     self->rotation.y =
-        BuildOrientationFromYaw(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
+        Angle_Wrap(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
     Item_EaseScale(self, 1.2f * sub->target->GetItemSizeFactor());
     if (self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 0);

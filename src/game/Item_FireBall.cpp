@@ -152,7 +152,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    w->frame = BuildOrientationFromYaw(0.10471973f + w->frame);
+    w->frame = Angle_Wrap(0.10471973f + w->frame);
     s = 0.15f * sinf(w->frame) + 1.0f;
     if (w->applyTransform == 0) {
         self->sprite.SetPositionFromVec(self->position);
@@ -370,11 +370,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            w->timers[0] = 10;
-        } else {
-            w->timers[0] = 0;
-        }
+        Item_SetFadeDelay(self, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -465,7 +461,7 @@ void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed 
             case 5:
                 Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
                 Vec2_RotateY(&dir, &dir,
-                             BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + yaw));
+                             Angle_Wrap(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + yaw));
                 break;
             case 6:
                 Vec3_Set(&dir, 0.0f, 0.0f, 0.0f);

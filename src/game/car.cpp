@@ -45,7 +45,6 @@
 #include "game/KartItem.h"
 #include "game/ItemAlias.h"
 #include "game/RankLog.h"
-#include "game/ItemEffectBusInline.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/types/operator_new.h"
@@ -743,7 +742,7 @@ inline void ItemSecondaryLane::CmuSlotTick() {
         id = itemId;
         switch (id) {
         case ITEM_BANANA_TRAIN: {
-            unsigned char hit = ItemEffectBus_HasFlag(owner->driver->itemBus, ITEMFX_BANANA_TRAIN_DONE);
+            unsigned char hit = owner->driver->itemBus->HasFlag(ITEMFX_BANANA_TRAIN_DONE);
             if (hit == 1) {
                 expired = 1;
             }
@@ -1337,7 +1336,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     this->input.p->TickAndDetectAndClear();
     if (this->raceStarted == 1) {
         if (this->input.p->GetDetectedFlag() == 1) {
-            if ((this->driver->itemBus->mask & ITEMFX_JUMP_FUUIN) == 0) {
+            if (!this->driver->itemBus->HasFlag(ITEMFX_JUMP_FUUIN)) {
                 this->audio.p->PlayVoice(1);
                 if (this->movement.p->TryJump(1.0f) != 0) {
                     clRankLog *t = teSingleton<clRankLog>::GetInstance(); /* title stats singleton */
@@ -1908,7 +1907,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
             len = 1.0f;
         }
         len *= 0.2f;
-    } else if (ItemEffectBus_HasFlag(this->driver->itemBus, ITEMFX_HEAVY_KINOKO) == 1) {
+    } else if (this->driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO) == 1) {
         len = 16.0f - len;
         if (len < 0.0f) {
             len = 1.0f;
@@ -2090,7 +2089,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     bus = this->driver->GetItemBus();
     if (!(unsigned char)bus->MarkItemStruck(id)) {
         if (this->drifting == 1) {
-            if (ItemEffectBus_HasFlag(bus, ITEMFX_SHIELD) == 1) {
+            if (bus->HasFlag(ITEMFX_SHIELD) == 1) {
                 stats = teSingleton<clRankLog>::GetInstance();
                 if (stats != 0 && id < 0x115) {
                     stats->OnShieldBlock(this->kartSlot, (signed char)ItemClass_GetCategory(id));
@@ -2152,10 +2151,10 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
     unsigned char ok = IsRaceStarted();
     if (ok != 0) {
         if (this->resultSePlayed == 0) {
-            if (ItemEffectBus_HasFlag(bus, ITEMFX_REIKONKA) == 1) {
+            if (bus->HasFlag(ITEMFX_REIKONKA) == 1) {
                 return 0;
             }
-            if (ItemEffectBus_HasFlag(victim->itemBus, ITEMFX_REIKONKA) == 1) {
+            if (victim->itemBus->HasFlag(ITEMFX_REIKONKA) == 1) {
                 return 0;
             }
         }
@@ -2190,7 +2189,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                     }
                 }
             }
-            if (ItemEffectBus_HasFlag(this->driver->itemBus, ITEMFX_HEAVY_KINOKO) == 1) {
+            if (this->driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO) == 1) {
                 this->audio->PlaySE(0xc6);
             }
             this->kartHitCooldown = 0x3c;
@@ -2205,9 +2204,9 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         }
         drv2 = this->driver.p;
         unsigned char invincible = Flags_Test(drv2->itemBus->mask, ITEMFX_INVINCIBLE);
-        unsigned char victimInvincible = ItemEffectBus_HasFlag(victim->itemBus, ITEMFX_INVINCIBLE);
-        unsigned char heavy = ItemEffectBus_HasFlag(this->driver->itemBus, ITEMFX_HEAVY_KINOKO);
-        unsigned char victimHeavy = ItemEffectBus_HasFlag(victim->itemBus, ITEMFX_HEAVY_KINOKO);
+        unsigned char victimInvincible = victim->itemBus->HasFlag(ITEMFX_INVINCIBLE);
+        unsigned char heavy = this->driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO);
+        unsigned char victimHeavy = victim->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO);
         ItemObject ev; /* the hit, as an item */
         memset(&ev, 0, sizeof(ev));
         Matrix44 mtx2;
@@ -2253,7 +2252,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (this->autoRun.get()->HasZone() == 1) {
         return 0;
     }
-    if (ItemEffectBus_HasFlag(this->driver->itemBus, ITEMFX_ITEM_FUUIN) == 1) {
+    if (this->driver->itemBus->HasFlag(ITEMFX_ITEM_FUUIN) == 1) {
         return 0;
     }
     if (this->stateBlock->damage.get()->IsActive() == 1) {

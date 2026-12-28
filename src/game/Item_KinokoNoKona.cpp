@@ -146,7 +146,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         self->velocity.y += -0.1f;
         Item_HomingScanAndSteer(self, &self->rotation.y, 1);
-        self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
         Item_EaseScale(self, 2.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
@@ -221,7 +221,7 @@ static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w) {
         break;
     }
     self->velocity.y += -0.1f;
-    self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
+    self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
     Item_EaseScale(self, 2.0f);
     if (w->timers[0] == 0) {
         Item_FadeOut(self, 0.05f);

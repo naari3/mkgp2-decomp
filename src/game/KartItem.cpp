@@ -1188,7 +1188,7 @@ void KartDriver::RenderTimed(int mode, int context) {
 }
 
 inline unsigned char KartDriver::IsHidden() {
-    return (this->itemBus->mask & ITEMFX_INVISIBLE) == 0 ? 0 : 1;
+    return !this->itemBus->HasFlag(ITEMFX_INVISIBLE) ? 0 : 1;
 }
 
 /* Draws the parts of the kart `mode` names (KART_RENDER_*): nothing beyond

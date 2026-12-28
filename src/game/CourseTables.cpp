@@ -640,25 +640,29 @@ int Chara_GetIconId(int id) {
     return g_charaIconIds[id];
 }
 
-int Cup_GetModelResource(int course, int mode) {
+/* The model resource of cup (its challenge cup shares the row) for mode 0
+ * or 1; -1 when out of range. */
+int Cup_GetModelResource(int cup, int mode) {
     int idx;
-    if (course <= 0 || course >= CUP_COUNT) {
+    if (cup <= 0 || cup >= CUP_COUNT) {
         return -1;
     }
     if (mode < 0 || mode >= 2) {
         return -1;
     }
-    if (course >= CUP_MR_CHALLENGE) {
-        idx = course - CUP_MR_CHALLENGE;
+    if (cup >= CUP_MR_CHALLENGE) {
+        idx = cup - CUP_MR_CHALLENGE;
     } else {
-        idx = course - CUP_MR;
+        idx = cup - CUP_MR;
     }
     return g_cupModelResources[idx][mode];
 }
 
-extern "C" int Cup_GetSpriteResource(int course, int kind, int variant) {
+/* The sprite resource of cup (the challenge cup shares the row) for kind
+ * 0..1 and variant 0..3; -1 when out of range. */
+extern "C" int Cup_GetSpriteResource(int cup, int kind, int variant) {
     int idx;
-    if (course <= 0 || course >= CUP_COUNT) {
+    if (cup <= 0 || cup >= CUP_COUNT) {
         return -1;
     }
     if (kind <= -1 || kind >= 2) {
@@ -667,10 +671,10 @@ extern "C" int Cup_GetSpriteResource(int course, int kind, int variant) {
     if (variant < 0 || variant >= 4) {
         return -1;
     }
-    if (course >= CUP_MR_CHALLENGE) {
-        idx = course - CUP_MR_CHALLENGE;
+    if (cup >= CUP_MR_CHALLENGE) {
+        idx = cup - CUP_MR_CHALLENGE;
     } else {
-        idx = course - CUP_MR;
+        idx = cup - CUP_MR;
     }
     return g_cupSpriteResources[idx][kind][variant];
 }

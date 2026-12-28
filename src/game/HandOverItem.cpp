@@ -139,14 +139,14 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
         if (1.0f < sub->blend) {
             sub->blend = 1.0f;
         }
-        sub->u14.angle = BuildOrientationFromYaw(0.034906577f + sub->u14.angle);
+        sub->u14.angle = Angle_Wrap(0.034906577f + sub->u14.angle);
         Vec dir = { 0.0f, 7.0f, 10.0f };
         Vec2_RotateY(&dir, &dir, 0.785398f * sinf(sub->u14.angle));
         Vec3_Lerp(&sub->offset, dir, sub->offset, sub->blend);
         Mtx44_TransformVec3(&self->position, m, sub->offset);
         s = sinf(sub->u14.angle);
-        y = BuildOrientationFromYaw(3.141592f + (0.785398f * s + Mtx44_GetYawOfPosZ(m)));
-        self->rotation.y = BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
+        y = Angle_Wrap(3.141592f + (0.785398f * s + Mtx44_GetYawOfPosZ(m)));
+        self->rotation.y = Angle_Wrap(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         self->scale = 1.5f * sub->driver->GetItemSizeFactor();
         Item_HideInFirstPerson(self, sub->driver);
         break;
@@ -233,7 +233,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             }
             y = Vec3_HorizontalYawTo(&pa, &pb);
             self->rotation.y =
-                BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
+                Angle_Wrap(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         }
         self->scale = 1.5f * sub->driver->GetItemSizeFactor();
         break;

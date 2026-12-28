@@ -28,7 +28,7 @@ void DrawTitle(void);
 PrintState::PrintState()
 {
     PMF_CLEAR(this->state);
-    this->stage = 0;
+    this->stage = CLEANSTAGE_NONE;
     this->errorCode = 0;
 }
 
@@ -36,7 +36,7 @@ void PrintState::StartCleaning()
 {
     DebugPrintf("exec cleaning\n");
     this->state = PMF_OF(&PrintState::StateCardResetWait);
-    this->stage = 2;
+    this->stage = CLEANSTAGE_INSERT;
     card_send_insert_cmd_init();
 }
 
@@ -67,15 +67,15 @@ void PrintState::DrawErrorOverlay()
     DrawTitle();
 
     switch (this->stage) {
-    case 2:
+    case CLEANSTAGE_INSERT:
         TexMgr_DrawText_Format_Variant3(0, 180.0f, 184.0f, "STARTING CARD R/W CLEANING");
         TexMgr_DrawText_Format_Variant3(0, (isEnglishVersion() == 1 ? 16 : 0) + 164, 216.0f, "PLASE INSERT CLEANING CARD");
         break;
-    case 3:
+    case CLEANSTAGE_CLEANING:
         TexMgr_DrawText_Format_Variant3(0, 260.0f, 184.0f, "NOW CLEANING");
         TexMgr_DrawText_Format_Variant3(0, 206.0f, 216.0f, "PLEASE WAIT A MOMENT");
         break;
-    case 4:
+    case CLEANSTAGE_COMPLETE:
         TexMgr_DrawText_Format_Variant3(0, 218.0f, 184.0f, "CLEANING COMPLETE");
         TexMgr_DrawText_Format_Variant3(0, 176.0f, 216.0f, "PLEASE REMOVE CLEANING CARD");
         break;
@@ -98,7 +98,7 @@ bool PrintState::StateCardResetWait()
         return Fail();
     }
     this->state = PMF_OF(&PrintState::StateCleaningWait);
-    this->stage = 3;
+    this->stage = CLEANSTAGE_CLEANING;
     Sci2Card_BeginClean();
     return false;
 }
@@ -118,7 +118,7 @@ bool PrintState::StateCleaningWait()
         DebugPrintf("cleaning ok\n");
         this->state = PMF_OF(&PrintState::StateCardEjectWait);
         card_eject_init();
-        this->stage = 4;
+        this->stage = CLEANSTAGE_COMPLETE;
         g_backupData.card.printCount = 0;
         Backup_PublishShadowCopy_Inline();
         return false;
@@ -141,7 +141,7 @@ bool PrintState::StateCardEjectWait()
     }
     DebugPrintf("ccard eject ok\n");
     this->state = PMF_OF(&PrintState::StateFinished);
-    this->stage = 0;
+    this->stage = CLEANSTAGE_NONE;
     return true;
 }
 
@@ -156,7 +156,7 @@ bool PrintState::StateFinished()
 inline bool PrintState::Fail()
 {
     this->state = PMF_OF(&PrintState::StateFinished);
-    this->stage = 0;
+    this->stage = CLEANSTAGE_NONE;
     this->errorCode = Sci2Card_ClassifyStatusToCode();
     return true;
 }

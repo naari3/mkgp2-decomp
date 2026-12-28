@@ -14,6 +14,7 @@
 #include "game/types/clSceneInterface.h"
 
 #include "game/types/clMnSetting.h"
+#include "game/types/MenuFactoryId.h"
 
 #include "game/types/PlayerData.h"
 
@@ -66,13 +67,13 @@ struct clMnSystem01Battle : clSceneInterface {
             case 3:
             case 4:
             case 5:
-            case 11:
+            case MNFACTORY_CLASS:
             case 12:
                 break;
-            case 1:
+            case MNFACTORY_CARD:
                 task = clMnCard_Create();
                 break;
-            case 7:
+            case MNFACTORY_NAMCAM:
                 if (fade->Value() == 0xFF) {
                     fade->Set(0, 0, 1);
                     task = clEzNamCam2_Create(chara, 1);

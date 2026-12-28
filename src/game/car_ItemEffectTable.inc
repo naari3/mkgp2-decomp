@@ -550,7 +550,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
             }
         }
     }
-    if (ItemEffectBus_HasFlag(bus, ITEMFX_DEKATIBI_TIYA) == 1) {
+    if (bus->HasFlag(ITEMFX_DEKATIBI_TIYA) == 1) {
         hit = 1;
         this->wheelWobbleFrames++;
         if (this->wheelWobbleFrames > 20) {
@@ -567,7 +567,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
             }
         }
     }
-    if (ItemEffectBus_HasFlag(bus, ITEMFX_GUNYA_GUMMI) == 1) {
+    if (bus->HasFlag(ITEMFX_GUNYA_GUMMI) == 1) {
         this->squashPhase += 0.008333334f;
         if (this->squashPhase > 1.0f) {
             this->squashPhase -= 1.0f;
@@ -579,7 +579,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
         s = 1.1f * s + 0.1f;
         fx->SetScale(1, s, c, 1.0f);
     }
-    if (ItemEffectBus_HasFlag(bus, ITEMFX_USA_MIMI) == 1) {
+    if (bus->HasFlag(ITEMFX_USA_MIMI) == 1) {
         this->landingSeTimer += 0.016666668f;
         if (this->landingSeTimer > 0.5f) {
             if (KartItem_PlayLandingBoostSE(this->owner) == 1) {
@@ -587,13 +587,13 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
             }
         }
     }
-    if (ItemEffectBus_HasFlag(bus, ITEMFX_HANDLE_KIN) == 1) {
+    if (bus->HasFlag(ITEMFX_HANDLE_KIN) == 1) {
         if (!this->steering->HasContent()) {
             this->intensity10 *= -1.0f;
             this->steering->InitForVibrate(1.0f, 0.8f * this->intensity10, 0.05f);
         }
     }
-    if (ItemEffectBus_HasFlag(bus, ITEMFX_MEMAI_KIN) == 1) {
+    if (bus->HasFlag(ITEMFX_MEMAI_KIN) == 1) {
         if (this->laneKindC == 1) {
             teSingleton<clScreenEffect>::GetInstance()->Start(1.0f, 1);
         }

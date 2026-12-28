@@ -126,11 +126,7 @@ void OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             item->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(3.0f, 2.8797927f, 1.2f, item, 1);
-            if (Kart_IsFirstPersonViewer(state->driver)) {
-                item->sprite.animated = 0;
-            } else {
-                item->sprite.animated = 1;
-            }
+            Item_HideInFirstPerson(item, state->driver);
             switch (state->launch) {
             case 1:
                 Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
@@ -235,11 +231,7 @@ void OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(item, 0);
         ItemObject_GetGroundTypeAt(item->position, &state->u14.height, 0);
-        if (item->mode != ITEM_REACT_TIMEOUT) {
-            state->timers[0] = 10;
-        } else {
-            state->timers[0] = 0;
-        }
+        Item_SetFadeDelay(item, &state->timers[0]);
         if (item->mode == ITEM_REACT_TIMEOUT) {
             item->velocity.y = 0.0f;
         }
@@ -263,16 +255,16 @@ void OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     Item_EaseScale(item, 3.0f);
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_WALL:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_FELL:
-        item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
+        item->rotation.x = Angle_Wrap(0.052359864f + item->rotation.x);
         break;
     }
     if (state->target == 0) {
@@ -330,11 +322,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         case ITEM_STEP_RUN:
             break;
         }
-        if (Kart_IsFirstPersonViewer(state->target)) {
-            item->sprite.animated = 0;
-        } else {
-            item->sprite.animated = 1;
-        }
+        Item_HideInFirstPerson(item, state->target);
         if (state->timers[0] == 0) {
             if (Item_FadeStep(item, 0.05f)) {
                 item->sprite.animated = 0;
@@ -355,7 +343,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         if (1.0f < state->u14.t) {
             state->u14.t = 1.0f;
         }
-        state->u18.angle = BuildOrientationFromYaw(0.034906577f + state->u18.angle);
+        state->u18.angle = Angle_Wrap(0.034906577f + state->u18.angle);
         Mtx_TransposeToMtx44(m, state->target->GetKartRootMtx());
         Mtx44_GetTranslation_ColMajor(&root, m);
         Vec local = { 0.0f, 20.0f, 15.0f };
@@ -363,15 +351,15 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         Mtx44_TransformVec3(&local, m, local);
         yaw = Vec3_HorizontalYawTo(&item->position, &root);
         Vec3_Lerp(&item->position, local, item->position, state->u14.t);
-        item->rotation.x = BuildOrientationFromYaw(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
+        item->rotation.x = Angle_Wrap(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
         item->rotation.y =
-            BuildOrientationFromYaw(OnchiSpeaker_Blend(yaw, item->rotation.y, state->u14.t));
+            Angle_Wrap(OnchiSpeaker_Blend(yaw, item->rotation.y, state->u14.t));
         if (state->timers[1] == 0) {
             input = state->target->itemBus;
-            if ((input->mask & ITEMFX_ONCHI_HIT) == 0) {
+            if (!input->HasFlag(ITEMFX_ONCHI_HIT)) {
                 state->timers[0] = 0;
             }
-            if (input->mask & ITEMFX_ITEM_STRUCK) {
+            if (input->HasFlag(ITEMFX_ITEM_STRUCK)) {
                 DrawEffect_FreeAndClear(&state->effect);
                 Item_SetStep(item, 2);
             }
@@ -395,7 +383,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             Item_Finish(item);
             break;
         }
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         Item_EaseScale(item, 1.5f * state->target->GetItemSizeFactor());
         state->vel.y += -0.1f;
         Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);

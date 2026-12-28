@@ -36,6 +36,9 @@ static inline void CrossInto(Vec3c *o, const Vec3c &a, const Vec3c &b) {
     o->Set(cx, cy, cz);
 }
 
+/* Once per entry: for each of the six faces of the shadow box, keeps its
+ * first corner and its normal (from the first three corners) and copies the
+ * faces. 1 when done now, 0 when the entry was set up already. */
 int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaFaces *src) {
     int i;
     ShadowAreaEdge *edge;
@@ -75,6 +78,7 @@ extern "C" int ShadowAreaMgr_Destroy()
     return 1;
 }
 
+/* Whether p is on the inner side of all six faces. */
 inline unsigned char ShadowAreaEntry::Contains(const Vec3c &p) const {
     if (!valid) {
         return 0;
@@ -103,6 +107,10 @@ unsigned char clShadowManager::QueryPoint(float x, float y, float z) const {
     return 0;
 }
 
+/* Loads archive and makes one shadow box from each polygon object of the
+ * top-level joints, at most 64; returns the number of boxes. A polygon
+ * object whose world quads cannot be read is tried again forever (the loop
+ * moves on only after a success). */
 int clShadowManager::BuildFromArchive(const char *archive) {
     ShadowAreaFaces faces;
     HSD_JObj *root;

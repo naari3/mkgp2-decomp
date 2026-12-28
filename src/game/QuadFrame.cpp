@@ -62,6 +62,7 @@ inline float QuadVector::Length() const {
     return sqrtf(zz + xy);
 }
 
+/* Unit length, or the zero vector when the length is not positive. */
 inline QuadVector &QuadVector::Normalize() {
     float len = Length();
     if (len <= 0.0f) {

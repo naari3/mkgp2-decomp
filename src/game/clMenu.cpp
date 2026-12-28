@@ -13,6 +13,8 @@
 #include "game/InputMgr.h"
 #include "game/clJobRunner.h"
 
+/* Counts the rows (up to the one without a create function) and puts the
+ * cursor on the first visible row. */
 clMenu::clMenu(MenuEntry *menuEntries) {
     this->entries = menuEntries;
     this->blink = 0;
@@ -33,6 +35,8 @@ clMenu::clMenu(MenuEntry *menuEntries) {
 
 clMenu::~clMenu() {}
 
+/* Blinks the cursor and moves it over the visible rows (wrapping); returns
+ * the cursor row when one is picked, else -2. */
 int clMenu::Update() {
     int dir;
     unsigned char decide;
@@ -69,6 +73,7 @@ int clMenu::Update() {
     return -2;
 }
 
+/* "SeqMenu" and the visible rows, with a blinking "=>" at the cursor. */
 void clMenu::Draw() {
     short row;
     int i;

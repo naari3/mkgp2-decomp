@@ -141,15 +141,15 @@ void TornadoItem_HoldTick(ItemObject *self) {
         }
         switch (i) {
         case 0:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
+            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = Angle_Wrap(
                 (-0.069813155f) + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
             break;
         case 1:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
+            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = Angle_Wrap(
                 0.13962631f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
             break;
         case 2:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
+            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = Angle_Wrap(
                 0.20943946f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
             break;
         }
@@ -277,15 +277,15 @@ void Tornado_FlightTick(ItemObject *self) {
         switch (j) {
         case 0:
             sub->tornado.children[j]->rotation.y =
-                BuildOrientationFromYaw(-12.566368f * phase + sub->tornado.children[j]->rotation.y);
+                Angle_Wrap(-12.566368f * phase + sub->tornado.children[j]->rotation.y);
             break;
         case 1:
             sub->tornado.children[j]->rotation.y =
-                BuildOrientationFromYaw(25.132736f * phase + sub->tornado.children[j]->rotation.y);
+                Angle_Wrap(25.132736f * phase + sub->tornado.children[j]->rotation.y);
             break;
         case 2:
             sub->tornado.children[j]->rotation.y =
-                BuildOrientationFromYaw(25.132736f * phase + sub->tornado.children[j]->rotation.y);
+                Angle_Wrap(25.132736f * phase + sub->tornado.children[j]->rotation.y);
             break;
         }
         sub->tornado.children[j]->sprite.SetRotationQuatFromVec(sub->tornado.children[j]->rotation);
@@ -306,6 +306,9 @@ void Tornado_FlightTick(ItemObject *self) {
     ItemObject_TickTimers(sub->common.timers);
 }
 
+/* The tornado's flight: fades in and runs at its target for 300 frames; a
+ * kart it hits gets a Tornado_HomingChildTick that carries the kart along
+ * with it. */
 void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
     int landed;
     float groundY;
@@ -424,6 +427,8 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
+/* Hit by an item, against a wall, off the course or out of time: slows and
+ * spreads as it fades out, and is gone 120 frames later. */
 static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -454,6 +459,8 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
     }
 }
 
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -485,6 +492,8 @@ static inline void Tornado_SetBusPosition(float *v, float x, float y, float z) {
     v[2] = z;
 }
 
+/* Carries the caught kart with the tornado (through the kart's item bus
+ * position) until ITEMFX_ITEM_HIT ends or the tornado is done. */
 void Tornado_HomingChildTick(ItemObject *self) {
     Vec kartPos;
     Vec prev;
@@ -506,7 +515,7 @@ void Tornado_HomingChildTick(ItemObject *self) {
         break;
     }
     ctrl = self->common.driver->itemBus;
-    if ((ctrl->mask & ITEMFX_ITEM_HIT) == 0) {
+    if (!ctrl->HasFlag(ITEMFX_ITEM_HIT)) {
         work->tornado.finished = 1;
     }
     Vec3_Copy(&prev, &self->common.anchor);

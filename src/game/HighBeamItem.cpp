@@ -34,6 +34,7 @@
 #include "game/ItemStateInline.h"
 #include "game/DrawEffectPool.h"
 #include "game/types/MtxTypes.h"
+#include "game/DrawEffectSlotInline.h"
 const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 
 void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]);
@@ -104,7 +105,7 @@ void HighBeamItem_Tick(ItemObject *self) {
                 }
                 break;
             case 2:
-                if ((self->common.driver->itemBus->mask & ITEMFX_HIGH_BEAM) == 0) {
+                if (!self->common.driver->itemBus->HasFlag(ITEMFX_HIGH_BEAM)) {
                     self->common.timers[0] = 0;
                 }
                 if (self->common.timers[0] == 0) {
@@ -243,11 +244,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
         Mtx44_GetTranslation_RowMajor(&e->pos, e->slot.mtx);
         e->scale = HighBeam_Scale(self);
         e->slot.visible = 1;
-        if (Kart_IsFirstPersonViewer(w->driver)) {
-            e->slot.visible = 0;
-        } else {
-            e->slot.visible = 1;
-        }
+        DrawEffect_HideInFirstPerson(e, w->driver);
         e->slot.TickAnim(1);
     }
 
@@ -269,7 +266,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     if (e != 0) {
         if (blocked) {
             Vec3_Copy(&e->pos, &hit);
-            e->rot.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&nrm));
+            e->rot.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&nrm));
             e->scale = reach / dist;
             if (e->scale < 0.2f) {
                 e->scale = 0.2f;
@@ -282,7 +279,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             if (1.0f < e->slot.alpha) {
                 e->slot.alpha = 1.0f;
             }
-            sx = 3.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.y - Vec3_ToYaw(&nrm))) /
+            sx = 3.0f * (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.y - Vec3_ToYaw(&nrm))) /
                          1.570796f) +
                  1.0f;
             Vec3_Subtract_DestFirst(&rel, &ctr, &e->pos);
@@ -327,7 +324,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                     e->slot.alpha = 1.0f;
                 }
                 sy = 3.0 * ((0.2617993298918009 -
-                             FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - e->rot.x))) /
+                             FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - e->rot.x))) /
                             0.26179933547973633) +
                      1.0;
                 if (4.0f < sy) {
@@ -382,7 +379,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                         e->slot.alpha = 1.0f;
                     }
                     sy = 3.0 * ((0.2617993298918009 -
-                                 FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - e->rot.x))) /
+                                 FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - e->rot.x))) /
                                 0.26179933547973633) +
                          1.0;
                     if (4.0f < sy) {

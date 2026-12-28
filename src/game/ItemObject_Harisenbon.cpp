@@ -51,11 +51,7 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
+        Item_SetFadeDelay(self, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -77,10 +73,10 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
     self->velocity.y += -0.1f;
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.052359864f);
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.052359864f + self->rotation.x);
         break;
     }
 }
@@ -475,16 +471,12 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         }
         w->u34.vel.y += -0.1f;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->u34.vel);
-        self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.052359864f + self->rotation.x);
         break;
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
     Item_EaseScale(self, 1.0f);
-    if (Kart_IsFirstPersonViewer(w->target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(self, w->target);
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the

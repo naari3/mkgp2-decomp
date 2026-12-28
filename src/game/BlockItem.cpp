@@ -126,11 +126,7 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
             ++item->subStep;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
-            if (Kart_IsFirstPersonViewer(context->driver)) {
-                item->sprite.animated = 0;
-            } else {
-                item->sprite.animated = 1;
-            }
+            Item_HideInFirstPerson(item, context->driver);
             switch (context->launch) {
             case 1:
                 item->sprite.animated = 1;
@@ -253,7 +249,7 @@ static inline bool DecayLifetime(ItemObject *item, float decay)
 
 static inline void ApplyGravityAndTurn(ItemObject *item, float turn) {
     item->velocity.y += -0.1f;
-    item->rotation.x = BuildOrientationFromYaw(turn + item->rotation.x);
+    item->rotation.x = Angle_Wrap(turn + item->rotation.x);
 }
 
 static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode) {

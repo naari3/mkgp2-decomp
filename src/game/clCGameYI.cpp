@@ -326,6 +326,7 @@ struct InputManager;
 #include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/PreloadEffectResources.h"
+#include "game/RaceSoundInline.h"
 
 #include "game/CoinSystem.h"
 }
@@ -453,10 +454,7 @@ clCGameYI::clCGameYI() {
 #include "game/RaceGameTeardown.h"
 
 clCGameYI::~clCGameYI() {
-    if (g_raceSound != 0) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     delete scene;
     delete lakitu;

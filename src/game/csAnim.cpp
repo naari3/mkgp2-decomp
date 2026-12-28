@@ -30,7 +30,10 @@ void clCSAnim::Reset() {
     index = 0;
 }
 
-clCSAnim::clCSAnim(int resId, int res20, int mode, const void *keys_, int id_) : id(id_), keys(0) {
+/* A sprite animation of resource resId run by the key list keys_ (none:
+ * an empty animation); tevMode outside 0..4 becomes modulate, mode 1 blends
+ * additively, others with alpha. */
+clCSAnim::clCSAnim(int resId, int tevMode, int mode, const void *keys_, int id_) : id(id_), keys(0) {
     Reset();
     next = 0;
     if (keys_ == 0) {
@@ -38,8 +41,8 @@ clCSAnim::clCSAnim(int resId, int res20, int mode, const void *keys_, int id_) :
     }
     keys = (CSAnimKey *)keys_;
     res.resId = resId;
-    res.mode = res20;
-    if (res20 <= -1 || res20 >= 5) {
+    res.mode = tevMode;
+    if (tevMode <= -1 || tevMode >= 5) {
         res.mode = RESCTRL_TEV_MODULATE;
     }
     switch (mode) {
@@ -107,6 +110,11 @@ CSAnimKey *clCSAnim::NextKey() {
     return &this->keys[this->index];
 }
 
+/* One frame (the chained animation first): walks the keys from the current
+ * one, skipping labels, waiting, following gotos to their label; a tween
+ * key draws the sprite between it and the next key at (x, y), a hold key
+ * draws it as the key says and marks the animation done, the end key
+ * resets it. alpha scales the keys' alpha. */
 void clCSAnim::update(float x, float y, float alpha) {
     CSAnimKey *k;
     CSAnimKey *k2;

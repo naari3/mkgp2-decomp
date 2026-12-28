@@ -111,6 +111,9 @@ inline void StrPcb::ClearTransient() {
     pulseFrames = 0;
 }
 
+/* Sets up the steering board's state and packets (wheel centred at 0x1FF,
+ * no force, damper or vibration), opens its UART, waits one second and
+ * drains what the board sent. */
 StrPcb::StrPcb(int target) : buffer(new int) {
     int mode = Clamp<int>(1, 0, 2);
 
@@ -371,6 +374,8 @@ void StrPcb::ResetCommandsNeutral(u8 resetValues) {
     ClearTransient();
 }
 
+/* Zeroes force, damper, vibration and the position offset (marking them to
+ * send); with resetValues 1 also fades the gain down from 1 over 60 frames. */
 void StrPcb::ResetCommandsZero(u8 resetValues) {
     dirty = 1;
     forceLevel = 0;

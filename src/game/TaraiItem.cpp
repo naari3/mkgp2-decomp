@@ -72,7 +72,7 @@ static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state
             state->u14.groundY = height;
         }
     }
-    if (item->mode != ITEM_REACT_TIMEOUT) item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
+    if (item->mode != ITEM_REACT_TIMEOUT) item->rotation.x = Angle_Wrap(0.052359864f + item->rotation.x);
     Item_EaseScale(item, 3.0f);
 }
 
@@ -189,8 +189,8 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
         Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&item->position);
-        item->rotation.y = BuildOrientationFromYaw(0.34906578f + item->rotation.y);
-        state->u18.lift = BuildOrientationFromYaw(0.5235987f + state->u18.lift);
+        item->rotation.y = Angle_Wrap(0.34906578f + item->rotation.y);
+        state->u18.lift = Angle_Wrap(0.5235987f + state->u18.lift);
         item->rotation.x = 0.26179934f * sinf(state->u18.lift);
         Item_EaseScale(item, 3.0f);
         {
@@ -218,7 +218,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
         if (Item_CheckWallCollision(item, &wall, 0)) {
             item->hitState = ITEMHIT_OFF;
             Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2);
-            item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
+            item->rotation.x = Angle_Wrap(0.17453289f + item->rotation.x);
             Item_React(item, ITEM_REACT_WALL);
             break;
         }
@@ -266,8 +266,8 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             state->wobble = 0.0f;
             item->subStep++;
         case ITEM_STEP_RUN:
-            item->rotation.y = BuildOrientationFromYaw(0.34906578063964844f + item->rotation.y);
-            state->wobble = BuildOrientationFromYaw(0.5235986709594727f + state->wobble);
+            item->rotation.y = Angle_Wrap(0.34906578063964844f + item->rotation.y);
+            state->wobble = Angle_Wrap(0.5235986709594727f + state->wobble);
             item->rotation.x = 0.26179933547973633f * sinf(state->wobble);
             if (state->timers[0] == 0) item->subStep++;
             break;
@@ -346,7 +346,7 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             if (state->u00.count == 0) state->u14.groundY = 2.0f;
-            item->rotation.x = BuildOrientationFromYaw(0.17453289031982422f + item->rotation.x);
+            item->rotation.x = Angle_Wrap(0.17453289031982422f + item->rotation.x);
             state->timers[0] = 10;
             item->subStep++;
         case ITEM_STEP_RUN:
@@ -362,7 +362,7 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         state->u14.groundY += -0.10000000149011612f;
         state->anchor.y += state->u14.groundY;
         Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
-        item->rotation.x = BuildOrientationFromYaw(0.05235986411571503f + item->rotation.x);
+        item->rotation.x = Angle_Wrap(0.05235986411571503f + item->rotation.x);
         Item_EaseScale(item, 3.0f * state->target->GetItemSizeFactor());
         break;
     case 3:

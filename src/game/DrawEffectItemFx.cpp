@@ -167,8 +167,8 @@ void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
         Mtx44_TransformVec3(&joint, inv2, joint);
         Vec3_Subtract_DestFirst(&self->vel, &joint, &self->work.offset);
         pitch =
-            BuildOrientationFromYaw(Vec3_ToPitch(&self->vel) + 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
-        yaw = BuildOrientationFromYaw(Vec3_ToYaw(&self->vel) + 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
+            Angle_Wrap(Vec3_ToPitch(&self->vel) + 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
+        yaw = Angle_Wrap(Vec3_ToYaw(&self->vel) + 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.5f * Rand_RangeFloat(0.7f, 1.3f));
         Vec2_RotateX(&self->vel, &self->vel, pitch);
         Vec2_RotateY(&self->vel, &self->vel, yaw);
@@ -193,11 +193,7 @@ void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
     if (1.0f < self->slot.alpha) {
         self->slot.alpha = 1.0f;
     }
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* Dossun landing on a kart: one press flash (FXMODEL_PRESS1)
@@ -220,7 +216,7 @@ void DrawEffect_Cb_DossunPressSpawner(DrawEffect *self) {
             Vec3_Copy(&e->pos, &self->pos);
             e->rot.y = yaw;
         }
-        yaw = BuildOrientationFromYaw(step + yaw);
+        yaw = Angle_Wrap(step + yaw);
     }
     self->Free();
 }
@@ -257,7 +253,7 @@ void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self) {
         self->slot.BindResource(FXMODEL_PRESS2);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.5f);
         Vec2_RotateY(&self->vel, &self->vel, self->rot.y);
-        self->rot.y = BuildOrientationFromYaw(self->rot.y - 1.570796f);
+        self->rot.y = Angle_Wrap(self->rot.y - 1.570796f);
         self->slot.SetRotationXYZFromVec(self->rot);
         self->scale = 2.0f;
         self->slot.SetScaleUniform(self->scale);
@@ -314,7 +310,7 @@ void DrawEffect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
         self->scale = self->work.ramp.t;
         self->slot.alpha = 0.2f * self->work.ramp.t;
         self->slot.SetPositionFromVec(self->pos);
-        self->slot.SetRotationXYZ(BuildOrientationFromYaw(3.141592f + self->rot.x), self->rot.y, 0.0f);
+        self->slot.SetRotationXYZ(Angle_Wrap(3.141592f + self->rot.x), self->rot.y, 0.0f);
         self->slot.SetScaleUniform(self->scale);
         self->slot.visible = 1;
         e = DrawEffect_SpawnDirect(DrawEffect_Cb_KoopaFire_Tick);
@@ -324,10 +320,10 @@ void DrawEffect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.8f * Rand_RangeFloat(0.8f, 1.2f));
             Vec2_RotateX(
                 &e->vel, &e->vel,
-                BuildOrientationFromYaw(0.017453289f * (10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + self->rot.x));
+                Angle_Wrap(0.017453289f * (10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + self->rot.x));
             Vec2_RotateY(
                 &e->vel, &e->vel,
-                BuildOrientationFromYaw(0.017453289f * (10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + self->rot.y));
+                Angle_Wrap(0.017453289f * (10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + self->rot.y));
         }
     }
 }
@@ -368,7 +364,7 @@ void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self) {
     self->work.impactRing.grow += 0.05f;
     self->scale = self->work.impactRing.grow * self->work.impactRing.size;
     self->slot.alpha = self->work.impactRing.fade * self->work.impactRing.peakAlpha;
-    self->rot.z = BuildOrientationFromYaw(self->rot.z + self->work.impactRing.spin);
+    self->rot.z = Angle_Wrap(self->rot.z + self->work.impactRing.spin);
     { self->slot.SetPositionFromVec(self->pos); }
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->work.timers);
@@ -426,7 +422,7 @@ void DrawEffect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], f
         Mtx44_TransformVec3(&local, inv, g_drawEffectCamera.eye);
         Matrix4_Identity(inv);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.0001f, inv, inv);
-        Matrix4_PreMultiplyRotY(BuildOrientationFromYaw(atan2(local.x, local.z)), inv, inv);
+        Matrix4_PreMultiplyRotY(Angle_Wrap(atan2(local.x, local.z)), inv, inv);
         Matrix4_Multiply(m, inv, m);
         Mtx_TransposeFromMtx44(self->slot.mtx, m);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
@@ -611,7 +607,7 @@ void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
         }
         Vec3_Scale(self->work.orbAbsorb.t, &self->vel, &self->vel);
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-        self->rot.z = BuildOrientationFromYaw(self->rot.z + self->work.orbAbsorb.spin);
+        self->rot.z = Angle_Wrap(self->rot.z + self->work.orbAbsorb.spin);
         self->scale = self->work.orbAbsorb.startScale * (1.0f - self->work.orbAbsorb.t);
         self->work.orb.alpha += 0.03f;
         if (1.0f < self->work.orb.alpha) {
@@ -740,11 +736,7 @@ void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetScaleUniform(self->scale);
     DrawEffect_TickTimers(self->work.timers);
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* Binds FXMODEL_FIRE_KILLER with its own matrix and hides it; the owner drives it. */
@@ -773,8 +765,8 @@ void Effect_KillerFire_FollowItem(DrawEffect *self, float (*matrix)[4]) {
     float pulse;
 
     if (self != 0) {
-        self->rot.z = BuildOrientationFromYaw(0.17453289f + self->rot.z);
-        self->work.wave.phase = BuildOrientationFromYaw(0.5235987f + self->work.wave.phase);
+        self->rot.z = Angle_Wrap(0.17453289f + self->rot.z);
+        self->work.wave.phase = Angle_Wrap(0.5235987f + self->work.wave.phase);
         pulse = sinf(self->work.wave.phase);
         Mtx_TransposeToMtx44(world, matrix);
         Matrix4_Identity(spin);
@@ -976,7 +968,7 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
                     Vec3_Set(&piece->vel, 0.0f, 0.0f, 1.0f);
                     Vec2_RotateY(
                         &piece->vel, &piece->vel,
-                        BuildOrientationFromYaw(angle + 0.017453289f * Rand_RangeFloat(-5.0f, 5.0f)));
+                        Angle_Wrap(angle + 0.017453289f * Rand_RangeFloat(-5.0f, 5.0f)));
                     Vec3_Scale(effect->scale * Rand_RangeFloat(15.0f, 30.0f), &offset, &piece->vel);
                     Vec3_Add_DestFirst(&piece->pos, &effect->pos, &offset);
                     Vec3_Scale(effect->scale * Rand_RangeFloat(0.5f, 1.0f), &piece->vel, &piece->vel);
@@ -988,7 +980,7 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
                     piece->work.flags[3] = 1;
                     Vec3_Set(&piece->work.offset, 0.1f, 0.1f, 0.1f);
                 }
-                angle = BuildOrientationFromYaw(1.0471973f + angle);
+                angle = Angle_Wrap(1.0471973f + angle);
             }
             effect->Free();
         }
@@ -1224,7 +1216,7 @@ void Effect_TipSparkPair_FollowItem(DrawEffect *self, Vec position, float scale,
         int i;
         float childScale;
         Vec3_Copy(&self->pos, &position);
-        group->turn.yaw = BuildOrientationFromYaw(0.26179934f + group->turn.yaw);
+        group->turn.yaw = Angle_Wrap(0.26179934f + group->turn.yaw);
         childScale = 0.2f * scale;
         for (i = 0; i < 2; i++) {
             if (group->children[i] != 0) {
@@ -1242,7 +1234,7 @@ void Effect_TipSparkPair_FollowItem(DrawEffect *self, Vec position, float scale,
                     float pulse = sinf(group->turn.yaw);
                     group->children[i]->scale *= 0.2f * pulse + 1.0f;
                 } else {
-                    float pulse = sinf(BuildOrientationFromYaw(1.570796f + group->turn.yaw));
+                    float pulse = sinf(Angle_Wrap(1.570796f + group->turn.yaw));
                     group->children[i]->scale *= 0.2f * pulse + 1.0f;
                 }
                 group->children[i]->slot.alpha = alpha;

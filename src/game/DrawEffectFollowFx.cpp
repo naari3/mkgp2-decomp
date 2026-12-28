@@ -121,7 +121,7 @@ void KyuusyuuFx_Update(DrawEffect *effect, Vec position, float scale, float alph
                         if (90.0f < group->kyuusyuu.childPhase[index]) {
                             group->kyuusyuu.childPhase[index] -= 90.0f;
                         }
-                        child->rot.z = BuildOrientationFromYaw(0.017453289f *
+                        child->rot.z = Angle_Wrap(0.017453289f *
                                                                (-6.0f * group->kyuusyuu.childPhase[index]));
                         child->scale *= -0.006666667f * group->kyuusyuu.childPhase[index] + 1.0f;
                         if (0.0f <= group->kyuusyuu.childPhase[index] &&
@@ -178,7 +178,7 @@ void KyuusyuuFx_Update(DrawEffect *effect, Vec position, float scale, float alph
                 inv = 1.0f / Vec3_Magnitude(&delta);
                 Vec3_Scale(scale * (6.0f * inv), &delta, &delta);
                 Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
-                child->rot.z = BuildOrientationFromYaw(0.017453289f * (-group->kyuusyuu.spin));
+                child->rot.z = Angle_Wrap(0.017453289f * (-group->kyuusyuu.spin));
                 child->slot.SetPositionFromVec(child->pos);
                 DrawEffect_UpdateSlotRotScale(child);
                 child->slot.visible = 1;
@@ -231,11 +231,7 @@ void Effect_KlaxonWave_Update(DrawEffect *effect) {
     Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
     Mtx44_Translate(matrix, matrix, effect->pos);
     Mtx_TransposeFromMtx44(effect->slot.mtx, matrix);
-    if (Kart_IsFirstPersonViewer(effect->work.driver)) {
-        effect->slot.visible = 0;
-    } else {
-        effect->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     DrawEffect_TickTimers(effect->work.timers);
 }
 
@@ -291,11 +287,7 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
     if (group->driver) {
         Vec3_Add_DestFirst(&effect->pos, &root, &group->offset);
     }
-    if (Kart_IsFirstPersonViewer(group->driver)) {
-        effect->slot.visible = 0;
-    } else {
-        effect->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(effect, group->driver);
     for (i = 0; i < 4; ++i) {
         if (group->children[i]) {
             switch ((unsigned char)group->children[i]->slot.resource) {
@@ -470,8 +462,8 @@ void Effect_RefreshStandby_FollowItem(DrawEffect *effect, Vec position, float sc
         effect->scale = 0.5f * scale;
         effect->slot.alpha = alpha;
         effect->slot.visible = 1;
-        effect->work.turn.yaw = BuildOrientationFromYaw(0.10471973f + effect->work.turn.yaw);
-        yaw = BuildOrientationFromYaw(-0.5235987f + Vec3_HorizontalYawTo(&effect->pos, camera));
+        effect->work.turn.yaw = Angle_Wrap(0.10471973f + effect->work.turn.yaw);
+        yaw = Angle_Wrap(-0.5235987f + Vec3_HorizontalYawTo(&effect->pos, camera));
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
         Matrix4_PreMultiplyRotY(effect->work.turn.yaw, matrix, matrix);
@@ -763,7 +755,7 @@ void Effect_ShellShard_Update(DrawEffect *effect) {
             return;
         }
     }
-    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->work.roll.step);
+    effect->rot.z = Angle_Wrap(effect->rot.z + effect->work.roll.step);
     effect->vel.y -= 0.1f;
     if (!effect->work.driver) {
         Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
@@ -839,9 +831,9 @@ void Effect_InkSplat_Update(DrawEffect *effect) {
     effect->vel.x *= 0.99f;
     effect->rot.z = atan2f(effect->vel.x, effect->vel.y);
     if (effect->work.flags[0]) {
-        effect->rot.z = BuildOrientationFromYaw(1.570796f + effect->rot.z);
+        effect->rot.z = Angle_Wrap(1.570796f + effect->rot.z);
     } else {
-        effect->rot.z = BuildOrientationFromYaw(effect->rot.z - 1.570796f);
+        effect->rot.z = Angle_Wrap(effect->rot.z - 1.570796f);
     }
     Vec3_Add_DestFirst(&effect->work.origin, &effect->work.origin, &effect->vel);
     if (effect->work.driver) {
@@ -861,9 +853,5 @@ void Effect_InkSplat_Update(DrawEffect *effect) {
     effect->slot.SetPositionFromVec(effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     DrawEffect_TickTimers(effect->work.timers);
-    if (Kart_IsFirstPersonViewer(effect->work.driver)) {
-        effect->slot.visible = 0;
-    } else {
-        effect->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }

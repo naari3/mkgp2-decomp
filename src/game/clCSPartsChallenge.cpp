@@ -54,7 +54,7 @@ clCSPartsChallenge::clCSPartsChallenge() {
     int idx;
 
     cup = -1;
-    state = 0;
+    state = CHALLENGE_TITLE_IN;
     t = 0.0f;
     t2 = 0.0f;
     done = 0;
@@ -131,19 +131,19 @@ void clCSPartsChallenge::Update() {
         t2 = 0.0f;
     }
     pressed = 0;
-    if (state == 1 || state == 6) {
+    if (state == CHALLENGE_TITLE_WAIT || state == CHALLENGE_CARD_WAIT) {
         if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
             GetInputManager()->GetPlayer(0)->IsPressed(0x2000)) {
             SetRumbleMode(0, RUMBLE_FLASH, 1);
             pressed = 1;
         }
     }
-    if (!ClSound_IsActive(0x1F) && !clStream_IsPlaying(BGM_CHA_SYS) && state <= 6) {
+    if (!ClSound_IsActive(0x1F) && !clStream_IsPlaying(BGM_CHA_SYS) && state <= CHALLENGE_CARD_WAIT) {
         ClSound_PlayBgmStream(BGM_CHA_SYS, 0);
         clStream_setVolume(BGM_CHA_SYS, ClSound_GetBgmVolume());
     }
     switch (state) {
-    case 0:
+    case CHALLENGE_TITLE_IN:
         u = t / 15.0f;
         done = (int)(128.0f * u);
         anims[2]->sprite->alpha = u;
@@ -152,7 +152,7 @@ void clCSPartsChallenge::Update() {
             t = 0.0f;
         }
         break;
-    case 1:
+    case CHALLENGE_TITLE_WAIT:
         if (0.0f == t) {
             anims[0]->Reload(0x1BC);
             if (pedal) {
@@ -169,7 +169,7 @@ void clCSPartsChallenge::Update() {
             t = 0.0f;
         }
         break;
-    case 2:
+    case CHALLENGE_TO_BLACK:
         if ((t += 1.0f) > 15.0f) {
             state++;
             t = 0.0f;
@@ -177,7 +177,7 @@ void clCSPartsChallenge::Update() {
             anims[2]->Flush();
         }
         break;
-    case 3:
+    case CHALLENGE_BLACK:
         if ((t += 1.0f) > 30.0f) {
             done = 0;
             state++;
@@ -189,7 +189,7 @@ void clCSPartsChallenge::Update() {
             anims[1]->SetAnimParamCached(0xA9D, g_resultCupModelRes[idx][1]);
         }
         break;
-    case 4:
+    case CHALLENGE_FROM_BLACK:
         if ((t += 1.0f) > 15.0f) {
             state++;
             t = 0.0f;
@@ -198,7 +198,7 @@ void clCSPartsChallenge::Update() {
             SpriteHandle_SetActiveFlag(sprite, 1);
         }
         break;
-    case 5:
+    case CHALLENGE_CARD_IN:
         u = t / 15.0f;
         SpriteHandle_SetScale(sprite, 0.1f * (1.0f - u) + 1.0f, 0.1f * (1.0f - u) + 1.0f);
         SpriteHandle_SetCornerAlpha(sprite, 255.0f * u);
@@ -207,7 +207,7 @@ void clCSPartsChallenge::Update() {
             t = 0.0f;
         }
         break;
-    case 6:
+    case CHALLENGE_CARD_WAIT:
         if (!HasPedal()) {
             if (pedal) {
                 pedal->Finish();
@@ -439,29 +439,29 @@ void clCSPartsChallenge::DrawCaption(float fade) {
 /* Draws the step's parts: banner and letter, the black fades, the card. */
 void clCSPartsChallenge::Draw() {
     switch (state) {
-    case 0:
+    case CHALLENGE_TITLE_IN:
         DrawTitle(t / 15.0f);
         break;
-    case 1:
+    case CHALLENGE_TITLE_WAIT:
         DrawTitle(1.0f);
         break;
-    case 2:
+    case CHALLENGE_TO_BLACK:
         DrawTitle(1.0f);
         DrawScreenFill(7, 0.0f, 0.0f, 0.0f, t / 15.0f);
         break;
-    case 3:
+    case CHALLENGE_BLACK:
         DrawScreenFill(7, 0.0f, 0.0f, 0.0f, 1.0f);
         break;
-    case 4:
+    case CHALLENGE_FROM_BLACK:
         DrawScreenFill(7, 0.0f, 0.0f, 0.0f, 1.0f - t / 15.0f);
         break;
-    case 5:
+    case CHALLENGE_CARD_IN:
         DrawCaption(t / 15.0f);
         break;
-    case 6:
+    case CHALLENGE_CARD_WAIT:
         DrawCaption(1.0f);
         break;
-    case 7:
+    case CHALLENGE_DONE:
         DrawCaption(1.0f);
         break;
     }

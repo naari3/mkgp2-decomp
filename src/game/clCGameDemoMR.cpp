@@ -43,12 +43,7 @@ clCGameDemoMR::clCGameDemoMR() {
 }
 
 clCGameDemoMR::~clCGameDemoMR() {
-    Frame_SetHook(0, 0);
-    if (drawHandle >= 0) {
-        SceneLights_RemoveByOwner(drawHandle);
-    }
-    SetPlayerCarObject(0);
-    SetCourseScene3D(0);
+    DemoScene_Detach(drawHandle);
     delete scene;
     delete normal;
     delete obj;

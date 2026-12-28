@@ -121,6 +121,18 @@ static inline void DemoScene_ReleaseManagers(void)
     clRom_PurgeAll();
 }
 
+/* A demo scene lets go of the course: no frame hook, its scene lights
+ * removed, no player kart and no course scene. */
+static inline void DemoScene_Detach(const int &lights)
+{
+    Frame_SetHook(0, 0);
+    if (lights >= 0) {
+        SceneLights_RemoveByOwner(lights);
+    }
+    SetPlayerCarObject(0);
+    SetCourseScene3D(0);
+}
+
 /* The start of a demo scene's frame: draw buckets cleared, the
  * transparent list sorted and drawn, the camera's debug lines flushed and
  * the course fog set. The camera goes by address: the scenes read the

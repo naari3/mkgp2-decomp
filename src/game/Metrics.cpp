@@ -42,6 +42,8 @@ extern "C" void Profiler_RecordFrame(int slot, float value) {
     g_metricsTable[slot].value += value;
 }
 
+/* Prints one metric's last time as a share of a 60 Hz frame ("name ->
+ * ratio", text only, no bar) and returns the share; 0 for a bad index. */
 float Profiler_DrawBar(int x, int y, int index) {
     float ratio;
     float value;

@@ -4223,9 +4223,9 @@ extern "C" unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float
     case 1:
         if (Vec3_DistanceSqrt(&from, &to) < g_itemTargetingTable[item].range) {
             if (g_itemTargetingTable[item].mode == 0) {
-                diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(&from, &to) - heading));
+                diff = FAbs_FloatAsDouble(Angle_Wrap(Vec3_HorizontalYawTo(&from, &to) - heading));
             } else {
-                diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(&from, &to) - (3.141592f + heading)));
+                diff = FAbs_FloatAsDouble(Angle_Wrap(Vec3_HorizontalYawTo(&from, &to) - (3.141592f + heading)));
             }
             if (diff < 0.017453289f * g_itemTargetingTable[item].angle) {
                 return 1;

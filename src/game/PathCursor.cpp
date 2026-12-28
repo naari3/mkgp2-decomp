@@ -29,14 +29,14 @@ void PathCursor::ResetToPath(Waypoint *path) {
 /* Keep squared distance in the dx web so the sqrt input and return share
  * the target FPR, while the first two squared terms use a scratch register.
  */
-static float WaypointDistance(const Waypoint *p, float x, float y, float z) {
+inline float Waypoint::WaypointDistance(float x, float y, float z) const {
     float dx;
     float dy;
     float dz;
 
-    dx = p->x - x;
-    dy = p->y - y;
-    dz = p->z - z;
+    dx = this->x - x;
+    dy = this->y - y;
+    dz = this->z - z;
     dx = dx * dx + dy * dy + dz * dz;
     return PathCursor_Sqrt(dx);
 }
@@ -48,7 +48,7 @@ inline float PathCursor::Distance(float x, float y, float z) {
         return -1.0f;
     }
     p = &points[cursor];
-    return WaypointDistance(p, x, y, z);
+    return p->WaypointDistance(x, y, z);
 }
 
 inline float PathCursor::OffsetDistance(int step, float x, float y, float z) {
@@ -58,7 +58,7 @@ inline float PathCursor::OffsetDistance(int step, float x, float y, float z) {
         return -1.0f;
     }
     p = &points[PathCursor_Wrap(this, step)];
-    return WaypointDistance(p, x, y, z);
+    return p->WaypointDistance(x, y, z);
 }
 
 /* The waypoint nearest (x, y, z) closer than maxDist, or -1. outDist gets
@@ -93,6 +93,8 @@ int PathCursor::FindNearest(float *outDist, float x, float y, float z, float max
     return best;
 }
 
+/* How far (x, z) lies from point `step` towards the point before it, on the
+ * ground plane; -1 when it lies on the other side or there is no path. */
 inline float PathCursor::ProjectAlongSegment(int step, float x, float z) {
     Vec dir;
     Vec to;
@@ -170,6 +172,7 @@ Waypoint *PathCursor::Advance() {
     return &points[cursor];
 }
 
+/* Moves the cursor to point index; 0 when index is out of range. */
 Waypoint *PathCursor::SetIndex(int index) {
     if (points == 0) {
         return 0;

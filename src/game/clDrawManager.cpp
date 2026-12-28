@@ -63,6 +63,8 @@ int clDrawManager::AddSorted_NoDepthBias(DrawCallback callback, void *object, fl
     return Insert(callback, object, zz + bias);
 }
 
+/* Queues callback(object) sorted by the view depth of (x, y, z) plus bias;
+ * 0 when nearer than minClipZ or there is no course camera. */
 int clDrawManager::AddSorted(DrawCallback callback, void *object, float x, float y, float z, float bias) {
     ScopedTimer total(METRIC_DRAWMAN);
     ScopedTimer sort(METRIC_DRAWMAN_ENTRY);

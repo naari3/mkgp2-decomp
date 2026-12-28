@@ -231,11 +231,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             } else {
                 sub->directHit = 0;
             }
-            if (hit != ITEMCOLL_HELD) {
-                Item_React(self, ITEM_REACT_HIT_KART);
-            } else {
-                Item_React(self, ITEM_REACT_TETHER);
-            }
+            Item_ReactToKart(self, hit);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
@@ -282,11 +278,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
+        Item_SetFadeDelay(self, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -301,7 +293,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.1f;
     }
     if (self->mode == ITEM_REACT_FELL) {
-        self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
     }
     Item_EaseScale(self, 3.0f);
 }

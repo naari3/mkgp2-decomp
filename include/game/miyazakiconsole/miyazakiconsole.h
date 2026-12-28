@@ -95,7 +95,7 @@ struct Menu {
     void SetCallback(MenuCallback newCallback);
     void AddItem(const char *name);
     void AddSoundKinds();
-    int Bottom();
+    void AddFxIdItem(char *title,unsigned int id);
 };
 
 #endif

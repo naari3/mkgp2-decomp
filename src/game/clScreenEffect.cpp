@@ -151,6 +151,7 @@ static inline void ScreenTexturedMaterial() {
     GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
 }
+/* One 640x480 quad of colour (r, g, b, a) over the screen. */
 static inline void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     float y1, x1, y0, x0;
@@ -167,6 +168,8 @@ static inline void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned cha
     GXPosition2f32(x0, y1);
     GXColor4u8(r, g, b, a);
 }
+/* Four textured quads that frame a 140x60 hole in the middle of the screen
+ * (bright at the edges, faint at the hole), shifted by (ox, oy). */
 static inline void ScreenTableQuad(float ox, float oy) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 16);
     static TransitionTextureVertex verts[16] = {

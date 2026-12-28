@@ -40,6 +40,8 @@ inline void BootCheckManager::Initialize() {
         this->entries[i].task = 0;
     }
 }
+/* Queues the boot checks: the wheel (when fitted), the buttons, the card
+ * reader and the camera (when fitted), and starts the first. */
 BootCheckManager::BootCheckManager(unsigned char handle, unsigned char card, unsigned char camera) {
     entries = 0;
     count = 0;
@@ -72,6 +74,8 @@ BootCheckManager::~BootCheckManager() {
 }
 inline void nsWakeup::clInterface::After() {}
 inline void nsWakeup::clInterface::Init() {}
+/* Runs the current check; once it ends (OK, NG or abort) moves to the next.
+ * An abort goes to test mode; after the last check, done 60 frames later. */
 int BootCheckManager::Tick() {
     int state;
     clInterface *task;

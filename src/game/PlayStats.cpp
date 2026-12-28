@@ -228,8 +228,8 @@ void PlayStats_OnMissionResult_Stub() {
     }
 }
 
-/* Count the first time in a play that every cup of the class is cleared to
- * round 3 (NO cup complete) or round 7 (SP cup complete), per cc class. */
+/* Count, once per play and per cc class, the first time every cup of the
+ * class is cleared to round 3 (the NO cups complete). */
 void PlayStats_IncAllCupsCleared3rdMilestone() {
     if (g_playStatsEnabled == 0) {
         return;
@@ -252,6 +252,7 @@ void PlayStats_IncAllCupsCleared3rdMilestone() {
     }
 }
 
+/* The same for round 7 (the SP cups complete). */
 void PlayStats_IncAllCupsClearedFinalMilestone() {
     if (g_playStatsEnabled == 0) {
         return;

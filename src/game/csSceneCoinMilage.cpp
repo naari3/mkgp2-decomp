@@ -234,6 +234,22 @@ struct ItemWnd {
         STATE_SHOW = 2,     /* ShowItem / ShowTicket / ShowViewUnlock / ShowKart */
         STATE_CLOSE = 3
     };
+    /* sub: the steps of Open, of the show steps and of the close */
+    enum OpenSub { OPEN_DIM = 0, OPEN_GROW = 1 };
+    enum ShowSub {          /* ShowItem, ShowTicket, ShowViewUnlock */
+        SHOW_SETUP = 0,
+        SHOW_FADE_IN = 1,   /* 15 frames */
+        SHOW_HOLD = 2,      /* 200 frames or the pedal */
+        SHOW_FADE_OUT = 3   /* 10 frames, then STATE_CLOSE */
+    };
+    enum KartShowSub {      /* ShowKart: the label fades in after the kart */
+        KARTSHOW_SETUP = 0,
+        KARTSHOW_FADE_IN = 1,
+        KARTSHOW_LABEL_IN = 2,
+        KARTSHOW_HOLD = 3,
+        KARTSHOW_FADE_OUT = 4
+    };
+    enum CloseSub { CLOSE_START = 0, CLOSE_SHRINK = 1 };
     int coins;
     int state;
     int timer;
@@ -386,6 +402,22 @@ struct clCSSceneCoinMilage : clSceneInterface {
         STATE_SYNC = 6,      /* versus: wait for the other cabinets */
         STATE_FADE_OUT = 7,
         STATE_DONE = 8
+    };
+    /* sub in StateLines: one line each (140 frames), then a wait */
+    enum LinesSub {
+        LINES_EARNED = 0,   /* the coins received */
+        LINES_PERFECT = 1,  /* the perfect bonus, when there is one */
+        LINES_BONUS1 = 2,   /* the rank or time bonus */
+        LINES_BONUS2 = 3,   /* the challenge or ghost bonus */
+        LINES_TOTAL = 4,
+        LINES_WAIT = 5      /* 60 frames or the pedal, then STATE_SUM */
+    };
+    /* sub in StateSum */
+    enum SumSub {
+        SUM_SETUP = 0,
+        SUM_SHOW = 1,       /* 120 frames or the pedal */
+        SUM_COUNT = 2,      /* the mileage counts up (the pedal finishes it) */
+        SUM_FLASH = 3       /* until the total's flash is done, then STATE_ITEMS */
     };
     MilageCoin coins[30];
     int numCoins;
@@ -820,7 +852,7 @@ inline void ItemWnd::SetGotItemText() {
 
 void ItemWnd::Open() {
     switch (sub) {
-    case 0: {
+    case OPEN_DIM: {
         int a = (int)(144.0f * (timer / 10.0f));
         fade.SetColor((unsigned char)a);
         if (timer >= 10) {
@@ -832,7 +864,7 @@ void ItemWnd::Open() {
         }
         return;
     }
-    case 1: {
+    case OPEN_GROW: {
         float f = timer / 15.0f;
         float c = 1.0f - cosf(0.017453292f * (90.0f * f));
         c = c * c;
@@ -903,7 +935,7 @@ void ItemWnd::ShowItem() {
     float f = 0.0f;
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
-    case 0: {
+    case SHOW_SETUP: {
         int a = Item_GetTier(itemId);
         int b = Item_GetOverlayIcon(itemId);
         short ra = a >= 0 ? a + 0x17A3 : -1;
@@ -951,7 +983,7 @@ void ItemWnd::ShowItem() {
         timer = 0;
         break;
     }
-    case 1: {
+    case SHOW_FADE_IN: {
         /* const, so that both colours start as copies of one register */
         const unsigned int white = 0xFFFFFF00;
         unsigned int textColor = white;
@@ -975,14 +1007,14 @@ void ItemWnd::ShowItem() {
         }
         break;
     }
-    case 2:
+    case SHOW_HOLD:
         f = 1.0f;
         if (timer >= 200 || pressed) {
             sub++;
             timer = 0;
         }
         break;
-    case 3: {
+    case SHOW_FADE_OUT: {
         const unsigned int white = 0xFFFFFF00;
         unsigned int textColor = white;
         unsigned int labelColor = white;
@@ -1022,7 +1054,7 @@ void ItemWnd::ShowItem() {
 void ItemWnd::ShowTicket() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
-    case 0: {
+    case SHOW_SETUP: {
         if (spr[1] != 0) {
             delete spr[1];
             spr[1] = 0;
@@ -1040,7 +1072,7 @@ void ItemWnd::ShowTicket() {
         timer = 0;
         break;
     }
-    case 1: {
+    case SHOW_FADE_IN: {
         float f = timer / 15.0f;
         spr[1]->alpha = f;
         spr[2]->alpha = f;
@@ -1054,13 +1086,13 @@ void ItemWnd::ShowTicket() {
         }
         break;
     }
-    case 2:
+    case SHOW_HOLD:
         if (timer >= 200 || pressed) {
             sub++;
             timer = 0;
         }
         break;
-    case 3: {
+    case SHOW_FADE_OUT: {
         float f = 1.0f - timer / 10.0f;
         spr[1]->alpha = f;
         spr[2]->alpha = f;
@@ -1085,7 +1117,7 @@ void ItemWnd::ShowTicket() {
 void ItemWnd::ShowKart() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
-    case 0: {
+    case KARTSHOW_SETUP: {
         if (spr[1] != 0) {
             delete spr[1];
             spr[1] = 0;
@@ -1121,7 +1153,7 @@ void ItemWnd::ShowKart() {
         timer = 0;
         break;
     }
-    case 1: {
+    case KARTSHOW_FADE_IN: {
         float f = timer / 15.0f;
         spr[2]->alpha = f;
         if (kartModel != 0) {
@@ -1138,7 +1170,7 @@ void ItemWnd::ShowKart() {
         }
         break;
     }
-    case 2: {
+    case KARTSHOW_LABEL_IN: {
         float s = 1.0f;
         float f = timer / 15.0f;
         if (entry->type == MILESTONE_KART_TUNE) {
@@ -1155,13 +1187,13 @@ void ItemWnd::ShowKart() {
         }
         break;
     }
-    case 3:
+    case KARTSHOW_HOLD:
         if (timer >= 200 || pressed) {
             sub++;
             timer = 0;
         }
         break;
-    case 4: {
+    case KARTSHOW_FADE_OUT: {
         float f = 1.0f - timer / 10.0f;
         spr[2]->alpha = f;
         unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
@@ -1197,7 +1229,7 @@ void ItemWnd::ShowKart() {
 void ItemWnd::ShowViewUnlock() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
-    case 0:
+    case SHOW_SETUP:
         label.Clear();
         label.resId = RES_COIN_PRIZE_VIEW;
         label.SetColor(0xFFFFFF00);
@@ -1210,7 +1242,7 @@ void ItemWnd::ShowViewUnlock() {
         sub++;
         timer = 0;
         break;
-    case 1: {
+    case SHOW_FADE_IN: {
         float f = timer / 15.0f;
         spr[2]->alpha = f;
         unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
@@ -1224,13 +1256,13 @@ void ItemWnd::ShowViewUnlock() {
         }
         break;
     }
-    case 2:
+    case SHOW_HOLD:
         if (timer >= 200 || pressed) {
             sub++;
             timer = 0;
         }
         break;
-    case 3: {
+    case SHOW_FADE_OUT: {
         float f = 1.0f - timer / 10.0f;
         spr[2]->alpha = f;
         unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
@@ -1275,7 +1307,7 @@ void ItemWnd::Update() {
         break;
     case STATE_CLOSE:
         switch (sub) {
-        case 0:
+        case CLOSE_START:
             sub++;
             timer = 0;
             if (spr[2] != 0) {
@@ -1283,7 +1315,7 @@ void ItemWnd::Update() {
                 spr[2] = 0;
             }
             break;
-        case 1: {
+        case CLOSE_SHRINK: {
             float f = 1.0f - timer / 20.0f;
             float a = 144.0f * (f * f);
             fade.SetColor((unsigned char)(int)a);
@@ -1618,7 +1650,7 @@ clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
 void clCSSceneCoinMilage::StateLines() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
-    case 0:
+    case LINES_EARNED:
         if (timer == 10) {
             lines[0] = new clGetCoinLine(GetLangText(LANG_COINS_RECEIVED, -1), earned, kLineY[0], model);
             nodes.push_back((FadeObj *&)lines[0]);
@@ -1628,7 +1660,7 @@ void clCSSceneCoinMilage::StateLines() {
             sub = hasPerfect == 1 ? 1 : 2;
         }
         break;
-    case 1:
+    case LINES_PERFECT:
         if (timer == 1) {
             perfect = new clCoinPerfect(perfectCoins);
             nodes.push_back((FadeObj *&)perfect);
@@ -1642,7 +1674,7 @@ void clCSSceneCoinMilage::StateLines() {
             sub++;
         }
         break;
-    case 2:
+    case LINES_BONUS1:
         if (timer == 1) {
             if (hasBonus1 == 0) {
                 timer = 0;
@@ -1659,7 +1691,7 @@ void clCSSceneCoinMilage::StateLines() {
             sub = hasBonus2 == 1 ? 3 : 4;
         }
         break;
-    case 3:
+    case LINES_BONUS2:
         if (timer == 1) {
             const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(LANG_GHOST_BONUS, -1) : GetLangText(LANG_CHALLENGE_BONUS, -1);
             lines[2] = new clGetCoinLine(tex, bonus2, kLineY[2], model);
@@ -1671,7 +1703,7 @@ void clCSSceneCoinMilage::StateLines() {
             sub++;
         }
         break;
-    case 4:
+    case LINES_TOTAL:
         if (timer == 1) {
             int n = Total();
             lines[3] = new clGetSumLine(n, hasPerfect, kLineY[hasBonus2 == 1 ? 3 : 4]);
@@ -1682,7 +1714,7 @@ void clCSSceneCoinMilage::StateLines() {
             sub++;
         }
         break;
-    case 5:
+    case LINES_WAIT:
         if (timer >= 60 || pressed == 1) {
             timer = 0;
             wait = 0;
@@ -1763,13 +1795,13 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
 void clCSSceneCoinMilage::StateSum() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
-    case 0:
+    case SUM_SETUP:
         sum = new clGetCoinSum;
         nodes.push_back((FadeObj *&)sum);
         timer = 0;
         sub++;
         break;
-    case 1:
+    case SUM_SHOW:
         if (timer >= 120 || pressed == 1) {
             sub++;
             timer = 0;
@@ -1777,7 +1809,7 @@ void clCSSceneCoinMilage::StateSum() {
             tick = 0;
         }
         break;
-    case 2:
+    case SUM_COUNT:
         if (pressed) {
             timer = 0;
             counter = milage;
@@ -1800,7 +1832,7 @@ void clCSSceneCoinMilage::StateSum() {
             }
         }
         break;
-    case 3:
+    case SUM_FLASH:
         if (sum->done == 1) {
             timer = 0;
             sub = 0;

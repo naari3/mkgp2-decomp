@@ -100,6 +100,9 @@ static const KartParamSet *const g_kartParamCcVariantTable[16][3] = {
     { &kKartParams_CcVariant7_50cc, &kKartParams_CcVariant7_100cc, &kKartParams_CcVariant7_150cc },
 };
 
+/* The kart parameters of the character, class and kart (karts 0 and 1
+ * share one set); with ccVariant 0 or more, that variant's set for the class
+ * instead, whatever the character. */
 extern "C" const KartParamSet *GetKartParamBlock(int charId, int ccClass, int kartVariant, int ccVariant) {
     int normalizedVariant;
 

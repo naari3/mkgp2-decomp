@@ -75,6 +75,7 @@ extern const float g_jumpDistanceGoalZone[7] = { 1900.0f, -7800.0f, 2100.0f, -74
 #include "game/car.h"
 #include "game/KartItem.h"
 #include "game/types/mtx_fns.h"
+#include "game/RaceSoundInline.h"
 struct clCamera;
 #include "game/PreloadEffectResources.h"
 }
@@ -190,9 +191,9 @@ extern "C" {
 /* The descriptor is reset through a null-checking helper. The check folds
  * away, but it splits the block, so the tens digit stays computed before
  * the reset call instead of being substituted into its use. */
-inline void ResCtrl::ResetDesc() {
-    if (this) {
-        Clear();
+static inline void ResetDesc(ResCtrl *rc) {
+    if (rc) {
+        rc->Clear();
     }
 }
 inline TimerDisplay::TimerDisplay(int input) {
@@ -204,18 +205,18 @@ inline TimerDisplay::TimerDisplay(int input) {
     desc.resId = 0x1b72;
     desc.Show(g_jumpDistanceHudPos[0], g_jumpDistanceHudPos[1], 1.0f);
     digits[0] = desc.CreateHandle(4);
-    desc.ResetDesc();
+    ResetDesc(&desc);
     desc.resId = 0x1ecd;
     desc.Show(g_jumpDistanceHudPos[2], g_jumpDistanceHudPos[3], 1.0f);
     digits[1] = desc.CreateHandle(4);
     desc.Show(g_jumpDistanceHudPos[4], g_jumpDistanceHudPos[5], 1.0f);
     digits[2] = desc.CreateHandle(4);
-    desc.ResetDesc();
+    ResetDesc(&desc);
     desc.resId = 0x1b73;
     desc.Show(g_jumpDistanceHudPos[6], g_jumpDistanceHudPos[7], 1.0f);
     digits[3] = desc.CreateHandle(4);
     int digit = (input / 100) % 10;
-    desc.ResetDesc();
+    ResetDesc(&desc);
     int id = 0x1ecd;
     if (digit != 0) {
         id = digit + 0x1b73;
@@ -225,12 +226,12 @@ inline TimerDisplay::TimerDisplay(int input) {
     desc.scaleY = desc.scaleX = 0.7f;
     digits[4] = desc.CreateHandle(4);
     int tens = (input / 10) % 10;
-    desc.ResetDesc();
+    ResetDesc(&desc);
     desc.resId = tens + 0x1b73;
     desc.Show(g_jumpDistanceHudPos[10], g_jumpDistanceHudPos[11], 1.0f);
     desc.scaleY = desc.scaleX = 0.7f;
     digits[5] = desc.CreateHandle(4);
-    desc.ResetDesc();
+    ResetDesc(&desc);
     desc.resId = input % 10 + 0x1b73;
     desc.Show(g_jumpDistanceHudPos[12], g_jumpDistanceHudPos[13], 1.0f);
     desc.scaleY = desc.scaleX = 0.7f;
@@ -339,10 +340,7 @@ clCGameDN::~clCGameDN() {
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
-    if (g_raceSound != 0) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     delete grid;
     delete sim;

@@ -13,6 +13,7 @@ typedef struct ResCtrl ResCtrl;
 #define RESCTRL_TEV_TINT 3     /* vertex colour + the texture colour, faded towards the texture alpha by vertex alpha */
 #define RESCTRL_TEV_ADD 4      /* vertex colour + texture colour */
 
+struct SpriteBox;
 struct ResCtrl {
     int resId;
     int chainId;        /* resolved animation chain id, -1 until looked up */
@@ -70,8 +71,9 @@ struct ResCtrl {
     unsigned char DrawOnce(int layer);
     int CreateHandleEx(int type, unsigned char keep);
     void Clear();
-    void ResetDesc();
     void FillColors(unsigned int c);
+    SpriteBox *MakeTitle();
+    SpriteBox *MakeDim();
 };
 
 #endif /* GAME_TYPES_RESCTRL_H */

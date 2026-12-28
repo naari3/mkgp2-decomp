@@ -228,6 +228,10 @@ inline Vec ZeroVec()
     return zero;
 }
 
+/* The camera step while the kart is damaged (car.cpp): no speed effects,
+ * only the shake and the hold mode. The chase camera follows the kart's
+ * matrix (CAMHOLD_FOLLOW) or looks at the kart / the fixed point from where
+ * it is; the world camera sits 8 above the kart's matrix. */
 void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     float y;
     float x;
@@ -311,6 +315,10 @@ static inline double SB_fabsd(double x) {
     return __fabs(x);
 }
 
+/* The normal camera step: the spin and shake, the speed-effect saturation
+ * eased towards its target, then the chase camera (the course camera blend
+ * during the intro, the first-person view, ground bumps, the spin's tilt)
+ * and the world camera. */
 void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
     float d;
 
@@ -625,6 +633,9 @@ inline Vec PlayCamShake::GetOffset() const {
     return none;
 }
 
+/* One shake frame: the offset alternates left and right along the view's x
+ * axis every two frames. As written the shake then ends at once (timer and
+ * offset cleared while the timer is still positive). */
 void PlayCamShake::Step() {
     timer--;
     if ((timer & 3) <= 1) {

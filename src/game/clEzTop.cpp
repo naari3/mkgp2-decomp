@@ -19,6 +19,7 @@
  * section after the file's.
  * docs/notes/rtti_classes.md, "clEzTop".
  */
+#include "game/InputButtons.h"
 #include "game/GameIds.h"
 #include "game/types/InputManager.h"
 #include "game/clEzTop.h"
@@ -113,6 +114,7 @@ public:
     };
     int row, repeatDelay;
     ItemSelectChildSprite *widgets[3];
+    void StepItem(int &item);
 };
 
 class clEzTop : public clJobRunner {
@@ -357,6 +359,42 @@ const char *kEzEnemyLevelNames[3] = {"LOW", "NORMAL", "HIGH"};
 }
 
 bool EzBrakePressed(InputPlayer *player);
+
+/* The accelerator steps the item of a row through the selectable items, down
+ * with the brake held; it repeats every 10 frames while held. */
+inline void clEzTopForText::StepItem(int &item) {
+    bool backward;
+    unsigned char held;
+    unsigned char down;
+    InputPlayer *player;
+    player = GetInputManager()->GetPlayer(0);
+    down = player->IsPressed(1);
+    held = player->IsHeld(1);
+    backward = EzBrakePressed(player);
+    if (down == 1) {
+        repeatDelay = 0;
+    }
+    if (held == 1) {
+        if (repeatDelay > 0) {
+            repeatDelay--;
+        } else {
+            repeatDelay = 10;
+            do {
+                if (backward) {
+                    item--;
+                    if (item <= 1) {
+                        item = 276;
+                    }
+                } else {
+                    item++;
+                    if (item >= 277) {
+                        item = 1;
+                    }
+                }
+            } while ((signed char)ItemClass_IsSelectable(item) == 0);
+        }
+    }
+}
 void clEzTopForText::Update() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     unsigned char pressed = input->IsPressed(1);
@@ -444,105 +482,15 @@ void clEzTopForText::Update() {
         }
         break;
     case ROW_ITEM_0: {
-        bool backward;
-        unsigned char held;
-        unsigned char down;
-        InputPlayer *player;
-        player = GetInputManager()->GetPlayer(0);
-        down = player->IsPressed(1);
-        held = player->IsHeld(1);
-        backward = EzBrakePressed(player);
-        if (down == 1) {
-            repeatDelay = 0;
-        }
-        if (held == 1) {
-            if (repeatDelay > 0) {
-                repeatDelay--;
-            } else {
-                repeatDelay = 10;
-                do {
-                    if (backward) {
-                        items[0]--;
-                        if (items[0] <= 1) {
-                            items[0] = 276;
-                        }
-                    } else {
-                        items[0]++;
-                        if (items[0] >= 277) {
-                            items[0] = 1;
-                        }
-                    }
-                } while ((signed char)ItemClass_IsSelectable(items[0]) == 0);
-            }
-        }
+        StepItem(items[0]);
         break;
     }
     case ROW_ITEM_1: {
-        bool backward;
-        unsigned char held;
-        unsigned char down;
-        InputPlayer *player;
-        player = GetInputManager()->GetPlayer(0);
-        down = player->IsPressed(1);
-        held = player->IsHeld(1);
-        backward = EzBrakePressed(player);
-        if (down == 1) {
-            repeatDelay = 0;
-        }
-        if (held == 1) {
-            if (repeatDelay > 0) {
-                repeatDelay--;
-            } else {
-                repeatDelay = 10;
-                do {
-                    if (backward) {
-                        items[1]--;
-                        if (items[1] <= 1) {
-                            items[1] = 276;
-                        }
-                    } else {
-                        items[1]++;
-                        if (items[1] >= 277) {
-                            items[1] = 1;
-                        }
-                    }
-                } while ((signed char)ItemClass_IsSelectable(items[1]) == 0);
-            }
-        }
+        StepItem(items[1]);
         break;
     }
     case ROW_ITEM_2: {
-        bool backward;
-        unsigned char held;
-        unsigned char down;
-        InputPlayer *player;
-        player = GetInputManager()->GetPlayer(0);
-        down = player->IsPressed(1);
-        held = player->IsHeld(1);
-        backward = EzBrakePressed(player);
-        if (down == 1) {
-            repeatDelay = 0;
-        }
-        if (held == 1) {
-            if (repeatDelay > 0) {
-                repeatDelay--;
-            } else {
-                repeatDelay = 10;
-                do {
-                    if (backward) {
-                        items[2]--;
-                        if (items[2] <= 1) {
-                            items[2] = 276;
-                        }
-                    } else {
-                        items[2]++;
-                        if (items[2] >= 277) {
-                            items[2] = 1;
-                        }
-                    }
-                } while ((signed char)ItemClass_IsSelectable(items[2]) == 0);
-            }
-        }
+        StepItem(items[2]);
         break;
     }
     case ROW_ENEMY_LEVEL:
@@ -565,7 +513,7 @@ void clEzTopForText::Update() {
             row--;
         } else if (input->IsPressed(0x80) == 1) {
             row++;
-        } else if (input->IsPressed(0x800)) {
+        } else if (input->IsPressed(INPUT_SERVICE)) {
             row++;
         }
     }

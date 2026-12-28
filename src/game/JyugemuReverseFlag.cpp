@@ -26,6 +26,8 @@ void JyugemuReverseFlag::SetEnable(unsigned char enable) {
     g_jyugemuReverseFlagEnabled = enable;
 }
 
+/* Lakitu's reverse sign (jyugemu_reverse.dat, at 0.75) over driver,
+ * hidden, with the warning sound off. */
 JyugemuReverseFlag::JyugemuReverseFlag(KartDriver *driver) {
     g_jyugemuReverseFlagEnabled = 1;
     this->model = 0;
@@ -48,6 +50,8 @@ JyugemuReverseFlag::~JyugemuReverseFlag() {
     this->model = 0;
 }
 
+/* Lowers the sign over the kart while it drives the wrong way (state 1)
+ * and raises it out of view otherwise, facing the camera. */
 int JyugemuReverseFlag::Tick() {
     float bob;
     float(*matrix)[4];
@@ -99,6 +103,7 @@ int JyugemuReverseFlag::Tick() {
     return 1;
 }
 
+/* Draws the sign unless it is fully raised or switched off. */
 int JyugemuReverseFlag::Render() {
     clNormal3D *model = this->model;
     if (model == 0) {
@@ -114,6 +119,9 @@ int JyugemuReverseFlag::Render() {
     return 1;
 }
 
+/* Called each frame: after 180 frames of driving the wrong way the sign
+ * comes down with the warning sound; driving the right way resets it at
+ * once. */
 void JyugemuReverseFlag::SetReversing(unsigned char reversing) {
     if (reversing == 1) {
         if (--this->timer <= 0) {

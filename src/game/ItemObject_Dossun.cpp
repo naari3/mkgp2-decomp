@@ -156,7 +156,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         }
         Item_HomingScanAndSteer(self, 0, 1);
-        self->rotation.y = BuildOrientationFromYaw(0.17453289f + self->rotation.y);
+        self->rotation.y = Angle_Wrap(0.17453289f + self->rotation.y);
         Item_EaseScale(self, 5.0f);
         if (self->hitState == ITEMHIT_HIT) {
             self->hitState = ITEMHIT_OFF;
@@ -374,7 +374,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
         switch (self->subStep) {
         case 0:
             if (self->mode == ITEM_REACT_ITEM_HIT) {
-                if (1.570796f < FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_ToYaw(&self->velocity) -
+                if (1.570796f < FAbs_FloatAsDouble(Angle_Wrap(Vec3_ToYaw(&self->velocity) -
                                                                            self->rotation.y))) {
                     w->u18.spinDir = -1.0f;
                 } else {
@@ -425,7 +425,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
     }
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = BuildOrientationFromYaw(0.034906577f * w->u18.spinDir + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.034906577f * w->u18.spinDir + self->rotation.x);
         break;
     case ITEM_REACT_FELL:
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, 0.017453289f);

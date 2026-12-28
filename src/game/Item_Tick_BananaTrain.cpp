@@ -300,7 +300,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         }
     }
 
-    if (sub->timers[1] == 0 && (sub->driver->itemBus->mask & ITEMFX_BANANA_TRAIN) == 0) {
+    if (sub->timers[1] == 0 && !sub->driver->itemBus->HasFlag(ITEMFX_BANANA_TRAIN)) {
         sub->timers[0] = 0;
     }
 

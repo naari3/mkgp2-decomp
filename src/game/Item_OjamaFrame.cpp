@@ -272,7 +272,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[1] == 0) {
-        if (sub->target->itemBus->mask & ITEMFX_ITEM_STRUCK) {
+        if (sub->target->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
             sub->timers[0] = 0;
         }
     }
@@ -290,7 +290,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    sub->u14.angle = BuildOrientationFromYaw(0.087266445f + sub->u14.angle);
+    sub->u14.angle = Angle_Wrap(0.087266445f + sub->u14.angle);
     v.x = 10.0f * cosf(sub->u14.angle);
     t = sinf(2.0f * sub->u14.angle);
     v.y = 5.0f * t + 5.0f;

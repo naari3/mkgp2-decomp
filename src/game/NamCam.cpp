@@ -161,6 +161,11 @@ extern "C" int NamCam_PollEnd()
     return 0;
 }
 
+/* Fetches one JPEG from the camera over HTTP, a step a call: close (and
+ * wait out the retry count), open and connect, send "GET /img.jpg", receive
+ * until the camera closes. 1 when a whole image (ending in FF D9) came in,
+ * with outData past the HTTP header and outSize the bytes received; else 0.
+ * Some failures hang on purpose (for (;;)). */
 int NamCam_PollImage(char **outData, unsigned int *outSize) {
     char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";
     int n;
@@ -441,6 +446,8 @@ int NamCam_LoadImage(void *imageData, void *dst, void *info) {
                                          (unsigned char *)dst, 0, 0, 3, 0, 0, 0xFF);
 }
 
+/* Prints what a media board command result means, and for AC_MEDIACMD_ERR
+ * the socket's last error. */
 void AcError_LogIfError(int sock, int result) {
     switch (result) {
     case AC_MEDIACMD_ERR:

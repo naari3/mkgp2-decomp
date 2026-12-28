@@ -110,11 +110,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
         break;
     }
     Item_RenderHandheldByCharacter(self, g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
-    if (Kart_IsFirstPersonViewer(state->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(self, state->driver);
     switch (state->launch) {
     case 1:
         self->sprite.animated = 1;
@@ -344,11 +340,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         break;
     }
     Item_EaseScale(self, 5.0f);
-    if (Kart_IsFirstPersonViewer(state->target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(self, state->target);
 }
 
 static void Fade(ItemObject *self, ItemWorkCommon *state) {

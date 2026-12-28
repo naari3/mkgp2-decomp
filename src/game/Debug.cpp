@@ -11,6 +11,8 @@ extern "C" int vsprintf(char *, const char *, va_list); /* MSL_C/printf.h needs 
 
 #include "game/types/BackupData.h"
 
+/* Formats into a stack buffer with interrupts off and reports it, while
+ * the debug display option is on. */
 void DebugPrintf(const char *fmt, ...) {
     char buf[1028];
     va_list args;

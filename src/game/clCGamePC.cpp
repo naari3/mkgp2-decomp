@@ -349,13 +349,13 @@ static inline void BiribiriCameraRelease(clShadow *camera) {
     }
 }
 
-inline void BiribiriObstacles::DestroyObstacles() {
-    if (this) {
+static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
+    if (obstacles) {
         int i;
         for (i = 0; i < 7; i++) {
-            delete model[i];
+            delete obstacles->model[i];
         }
-        delete this;
+        delete obstacles;
     }
 }
 
@@ -380,7 +380,7 @@ clCGamePC::~clCGamePC() {
         }
         delete this->environment;
         delete this->hud;
-        this->obstacles->DestroyObstacles();
+        BiribiriDestroyObstacles(this->obstacles);
         if (this->goal) {
             delete this->goal;
         }
