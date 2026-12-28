@@ -349,11 +349,6 @@ int PseudoRandom_NextIndex(void) {
 }
 }
 
-static inline void FrameVecSubtract(Vec *v, const Vec *p) {
-    v->x -= p->x;
-    v->y -= p->y;
-    v->z -= p->z;
-}
 static inline float FrameVecSquare(const Vec *v) {
     float x = v->x * v->x, y = v->y * v->y, z = v->z * v->z;
     return (x + y) + z;
@@ -459,7 +454,9 @@ void clEnemyThinkBoxGrandPrix::Update() {
                 float (*m)[4] = p->driver->GetKartRootMtx();
                 float y = m[1][3], x = m[0][3], z = m[2][3];
                 Vec3c v(x, y, z);
-                FrameVecSubtract(&v, &pos);
+                v.x -= pos.x;
+                v.y -= pos.y;
+                v.z -= pos.z;
                 float d = FrameVecSquare(&v);
                 if (d <= distance) {
                     nearest = i;
