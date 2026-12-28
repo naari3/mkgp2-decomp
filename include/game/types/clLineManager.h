@@ -11,8 +11,8 @@ struct Waypoint;
 
 class clLineManager : public teSingleton<clLineManager> {
 public:
-    void *keys;
-    int *values;
+    Waypoint **keys; /* the file: a list of paths, offsets until SetupLines, ended by 0 */
+    int *values;     /* number of waypoints of each */
     clLineManager(int, int, int);
     virtual ~clLineManager();
     void SetupLines();
@@ -20,7 +20,7 @@ public:
 
 public:
     Waypoint *GetPath(int idx);
-    void *GetDefaultPathKey();
+    Waypoint *GetDefaultPathKey();
     int ResolveByKey(const Waypoint *path);
 };
 

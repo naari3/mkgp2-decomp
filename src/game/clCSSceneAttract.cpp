@@ -1036,8 +1036,8 @@ inline VObjPair::VObjPair() {
     t = 0.0f;
     for (k = 0; k < 5; k++) {
         on[k] = 1;
-        pos[k].x = ((const PairPos *)kPairPositions)[k].x;
-        pos[k].y = ((const PairPos *)kPairPositions)[k].y;
+        pos[k].x = kPairPositions[k].x;
+        pos[k].y = kPairPositions[k].y;
         vel[k] = 0.0f;
     }
     aOn = 1;

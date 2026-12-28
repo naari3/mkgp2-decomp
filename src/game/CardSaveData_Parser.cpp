@@ -548,8 +548,6 @@ extern "C" const struct CardPackMessages {
 };
 
 /* ---- Items.cpp ---- */
-// Ownership-dependent item aliases, read from the tables at the top of this file.
-struct AliasRow { int source; int ownedIndex; int result; };
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 extern "C" {
@@ -569,7 +567,7 @@ static inline int Resolve(LegacyCardData* self, int slot) {
         item -= 0x115;
         item = g_variantItemTables[item][g_playerData.lastCharacter];
     }
-    row = (const AliasRow *)g_ownedItemAliasRows;
+    row = g_ownedItemAliasRows;
     for (i = 0; i < 104; ++i) {
         int alias = OwnedAlias(self, row, item);
         if (alias >= 0) { item = alias; break; }
@@ -586,7 +584,7 @@ extern "C" int Items_ResolveOwnedAlias(LegacyCardData* self, int slot) {
         item = g_variantItemTables[item][g_playerData.lastCharacter];
     }
     for (i = 0; i < 104; ++i) {
-        int alias = OwnedAlias(self, &((const AliasRow *)g_ownedItemAliasRows)[i], item);
+        int alias = OwnedAlias(self, &g_ownedItemAliasRows[i], item);
         if (alias >= 0) { item = alias; break; }
     }
     return item;

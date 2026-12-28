@@ -547,8 +547,8 @@ static const Vec kNintendoCamTarget = { 0.0f, 0.0f, 0.0f };
 static const Vec kNamcoCamEye = { 0.0f, 0.0f, 1.0f };
 static const Vec kNamcoCamUp = { 0.0f, 1.0f, 0.0f };
 static const Vec kNamcoCamTarget = { 0.0f, 0.0f, 0.0f };
-static const float kPairPositions[10] = {
-    20.0f, 30.0f, 320.0f, 40.0f, 560.0f, 20.0f, 10.0f, 440.0f, 580.0f, 450.0f,
+static const PairPos kPairPositions[5] = {
+    { 20.0f, 30.0f }, { 320.0f, 40.0f }, { 560.0f, 20.0f }, { 10.0f, 440.0f }, { 580.0f, 450.0f },
 };
 static const float kPairStartTimes[5] = {
     6.0f, 8.0f, 10.0f, 5.0f, 7.0f,
