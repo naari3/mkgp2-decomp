@@ -23,7 +23,7 @@ float g_eiyoDrinkFxHeight = -2.0f;
 float g_eiyoDrinkFxScale = 2.0f;
 
 void Item_Tick_EiyoDrink(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     Mtx44 m;
     Vec pos;
 

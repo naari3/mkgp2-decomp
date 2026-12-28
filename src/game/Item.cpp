@@ -1506,7 +1506,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
         } else {
             item->sprite.SetScale(1.3000001f);
         }
-        ((ItemWorkCommon *)item->work)->u14.f = frame;
+        item->common.u14.f = frame;
     }
     item->sprite.animated = 1;
     item->sprite.TickAnim();

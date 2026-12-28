@@ -201,7 +201,7 @@ static inline void Item_Explode(ItemObject *self) {
 }
 
 void Item_Tick_TibikkoGusuri(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

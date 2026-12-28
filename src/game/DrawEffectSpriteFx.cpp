@@ -367,7 +367,7 @@ void SpawnRisingTextAndBurst(DrawEffect *effect) {
  * tunable globals in .sdata. Screen coords are unprojected through the
  * course scene's cached projection matrix. */
 void RisingTextSprite_Update(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitLoop(0x91);
@@ -1465,7 +1465,7 @@ void TwinSpriteOverlay_Render(void *arg) {
  * in a random direction from the kart. It follows the kart's movement,
  * spins, sinks slowly and fades out after 10 frames. */
 void KartAttachedSpin_Update(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitNonLoop(0x96);
@@ -1504,7 +1504,7 @@ void KartAttachedSpin_Update(ItemObject *self) {
 }
 
 void CourseInteractMover_Update(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -1547,7 +1547,7 @@ const char *g_charaPopJointNames[15] = {
  * hidden, the part keeps its offset from the model origin and is flung
  * outward with a spin for 55 frames. */
 void CharaPop12_Update(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
         int i;

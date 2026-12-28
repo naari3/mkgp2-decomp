@@ -114,7 +114,7 @@ static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_join
  * owning kart's motion, and fades out after 30 frames. */
 
 void ShellPilePiece_Tick(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     float m[4][4];
     Vec cur;
     Vec delta;
@@ -258,7 +258,7 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     for (i = 0; i < cfg->count; i++) {
         e = ItemObject_AllocFromPool(ShellPilePiece_Tick);
         if (e != 0) {
-            ((ItemWorkCommon *)e->work)->u00.kind = item->kind;
+            e->common.u00.kind = item->kind;
             e->variant = (unsigned char)i;
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotX(0.017453289f * cfg->pieces[i].rotX, m, m);
@@ -271,7 +271,7 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
             Mtx_TransposeFromMtx44(e->sprite.matrix, m);
             Vec3_Subtract_DestFirst(&e->velocity, &e->position, &center);
             e->scale = item->scale;
-            ((ItemWorkCommon *)e->work)->target = owner->target;
+            e->common.target = owner->target;
         }
     }
     for (i = 0; i < 0; i++) {

@@ -245,7 +245,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_PrincessBird(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

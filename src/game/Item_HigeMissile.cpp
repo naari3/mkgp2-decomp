@@ -248,7 +248,7 @@ static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_HigeMissile(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
     Mtx44 m;
     Mtx34 m34;
 

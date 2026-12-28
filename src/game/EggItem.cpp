@@ -305,7 +305,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void EggItem_Dispatch(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

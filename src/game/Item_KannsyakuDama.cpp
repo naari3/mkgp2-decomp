@@ -233,7 +233,7 @@ static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_KannsyakuDama_PieceTick(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
     DrawEffect *e;
     int cb;
 
@@ -281,7 +281,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
 }
 
 void Item_Tick_KannsyakuDama(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     int i;
     ItemObject *o;
 

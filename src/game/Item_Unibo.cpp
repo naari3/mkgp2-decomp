@@ -15,7 +15,7 @@
 #include "game/ItemTicks.h"
 
 void Item_Tick_UniboAttached(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     float m[4][4];
 
     switch (self->state) {
@@ -92,7 +92,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
 }
 
 void Item_Tick_Unibo(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     int i;
     ItemObject *o;
 

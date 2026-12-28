@@ -250,7 +250,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_PetitMonster(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

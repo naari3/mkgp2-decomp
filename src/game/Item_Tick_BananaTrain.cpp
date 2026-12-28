@@ -47,7 +47,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
                 ItemTracker_SetTrackPhase(sub->items[i], 1);
                 sub->items[i]->hitState = ITEMHIT_ACTIVE;
                 sub->items[i]->sprite.castShadow = 1;
-                ((ItemWorkCommon *)sub->items[i]->work)->timers[0] = 0;
+                sub->items[i]->common.timers[0] = 0;
             }
         }
         sub->timers[0] = 600;
@@ -82,7 +82,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
                         Vec3_Copy(&n->position, &sub->items[j]->position);
                         Vec3_Copy(&n->rotation, &sub->items[j]->rotation);
                         n->scale = sub->items[j]->scale;
-                        ((ItemWorkCommon *)n->work)->target = sub->hitKart;
+                        n->common.target = sub->hitKart;
                     }
                     ItemTracker_ReleaseLock(sub->items[j]);
                     sub->items[j]->hitState = ITEMHIT_OFF;
@@ -95,18 +95,18 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             ItemTracker_SetTrackPhase(sub->items[i], 0);
-            ((ItemWorkCommon *)sub->items[i]->work)->timers[0] = 5;
+            sub->items[i]->common.timers[0] = 5;
             break;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(sub->items[i], 1);
             break;
         }
 
-        if (((ItemWorkCommon *)sub->items[i]->work)->timers[0] == 0) {
+        if (sub->items[i]->common.timers[0] == 0) {
             ItemTracker_SetTrackPhase(sub->items[i], 1);
         }
-        if (((ItemWorkCommon *)sub->items[i]->work)->timers[0] != 0) {
-            ((ItemWorkCommon *)sub->items[i]->work)->timers[0]--;
+        if (sub->items[i]->common.timers[0] != 0) {
+            sub->items[i]->common.timers[0]--;
         }
 
         if (sub->items[i]->hitState == ITEMHIT_HIT) {
@@ -187,7 +187,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
                         Vec3_Copy(&n->position, &sub->items[j]->position);
                         Vec3_Copy(&n->rotation, &sub->items[j]->rotation);
                         n->scale = sub->items[j]->scale;
-                        ((ItemWorkCommon *)n->work)->target = sub->driver;
+                        n->common.target = sub->driver;
                     }
                 }
                 ItemTracker_ReleaseLock(sub->items[j]);
@@ -271,8 +271,8 @@ void Item_Tick_BananaTrain(ItemObject *self) {
         for (i = 0; i < 3; i++) {
             sub->items[i] = ItemObject_SpawnWithAlias(0x9C, 0xFF);
             if (sub->items[i] != 0) {
-                ((ItemWorkCommon *)sub->items[i]->work)->owner = sub->owner;
-                ((ItemWorkCommon *)sub->items[i]->work)->driver = sub->driver;
+                sub->items[i]->common.owner = sub->owner;
+                sub->items[i]->common.driver = sub->driver;
                 sub->items[i]->parent = self;
                 sub->items[i]->sprite.InitNonLoop(0x96);
                 sub->items[i]->sprite.flags = 4;

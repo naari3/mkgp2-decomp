@@ -331,7 +331,7 @@ static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state) {
 }
 
 void TaruItem_Dispatch(ItemObject *item) {
-    ItemWorkCommon *state = (ItemWorkCommon *)item->work;
+    ItemWorkCommon *state = &item->common;
     float matrix[4][4];
     switch (item->state) {
     case ITEM_STATE_SPAWN:

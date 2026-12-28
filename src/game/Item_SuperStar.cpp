@@ -113,7 +113,7 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
 
 void Item_Tick_SuperStar(ItemObject *self) {
     SparkOffsets *offsets = &g_superStarHandOffsets;
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

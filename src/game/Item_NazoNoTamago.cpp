@@ -255,7 +255,7 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
 
 void Item_Tick_NazoNoTamago(ItemObject *self) {
     int i;
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

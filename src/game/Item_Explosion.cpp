@@ -24,7 +24,7 @@
 #include "game/ItemTicks.h"
 
 void Item_Tick_BikuuriBallBurst(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     DrawEffect *e;
     int hit;
 
@@ -75,7 +75,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
  * hovers about 10 units over the ground for 900 frames and registers as a
  * hit area; class 103 (0x67) also drifts with the driver's kart. */
 void Item_Tick_SwarmCloud(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     Vec t;
     Vec d;
     float gy;
@@ -228,7 +228,7 @@ void Item_Tick_SwarmCloud(ItemObject *self) {
 }
 
 void Item_Tick_Explosion(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {

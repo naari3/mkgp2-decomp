@@ -289,7 +289,7 @@ static void Item_Pooka_HitWall(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_Pooka(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
     Vec timeoutGroundProbe;
     Vec timeoutStartProbe;
     float s;

@@ -231,7 +231,7 @@ static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
 }
 
 void BlockItem_Update(ItemObject *item) {
-    ItemWorkCommon *context = (ItemWorkCommon *)item->work;
+    ItemWorkCommon *context = &item->common;
     float matrix[4][4];
     switch (item->state) {
     case ITEM_STATE_SPAWN:

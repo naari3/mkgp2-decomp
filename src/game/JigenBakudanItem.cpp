@@ -528,7 +528,7 @@ void JigenBakudanItem_Dispatch(ItemObject *item)
 {
     unsigned int ones, tens;
     int childIndex;
-    ItemWorkCommon *context = (ItemWorkCommon *)item->work;
+    ItemWorkCommon *context = &item->common;
     float jointMatrix[4][4], rotationMatrix[4][4];
     Vec effectPosition, cameraEffectPosition, cameraOffset;
     switch (item->state) {

@@ -175,7 +175,7 @@ static inline void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
 
 void Item_Tick_BikuuriBall(ItemObject *self) {
     int i;
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

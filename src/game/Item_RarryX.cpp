@@ -29,7 +29,7 @@
 struct SpriteSlot;
 
 static inline void Item_RarryX_Smoke(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     DrawEffect *e;
 
     switch (self->step) {
@@ -56,7 +56,7 @@ static inline void Item_RarryX_Smoke(ItemObject *self) {
  * frames apart, between the kart's joints 10 and 11; it stays 900 frames as a
  * hit area (compare DrawEffect_Cb_RalySmokeVariant_Tick, the driver's Rally-X smoke). */
 void Item_Tick_RarryXSmoke(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     int hit;
 
     switch (self->state) {
@@ -168,7 +168,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
 
 void Item_Tick_RarryX(ItemObject *self) {
     int i;
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     Vec j10;
     Vec j11;
     ItemObject *o;

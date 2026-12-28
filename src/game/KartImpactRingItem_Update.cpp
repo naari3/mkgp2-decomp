@@ -15,7 +15,7 @@
 #include "game/ItemTicks.h"
 
 void KartImpactRingItem_Update(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.cls = 0x9B;

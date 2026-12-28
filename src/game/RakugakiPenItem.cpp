@@ -510,7 +510,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
 }
 
 void RakugakiPenItem_Tick(ItemObject *item) {
-    ItemWorkCommon *work = (ItemWorkCommon *)item->work;
+    ItemWorkCommon *work = &item->common;
 
     switch (item->state) {
     case ITEM_STATE_SPAWN:

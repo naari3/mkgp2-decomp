@@ -328,10 +328,10 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     ItemHit_Dispatch(sub->child, 0, &self->position, 0);
                 }
                 ItemTracker_SetTrackPhase(sub->child, 0);
-                ((ItemWorkCommon *)sub->child->work)->timers[0] = 5;
+                sub->child->common.timers[0] = 5;
                 break;
             }
-            if (((ItemWorkCommon *)sub->child->work)->timers[0] == 0) {
+            if (sub->child->common.timers[0] == 0) {
                 ItemTracker_SetTrackPhase(sub->child, 1);
             }
         }
@@ -374,12 +374,12 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                         Vec3_Copy(&sub->effect->pos, &self->position);
                     }
                     if (sub->child != 0) {
-                        ((ItemWorkCommon *)sub->child->work)->aliased = sub->aliased;
+                        sub->child->common.aliased = sub->aliased;
                         sub->child->kind = 0x4b;
                         sub->child->sprite.cls = 0x9b;
-                        ((ItemWorkCommon *)sub->child->work)->active = 1;
-                        ((ItemWorkCommon *)sub->child->work)->owner = sub->owner;
-                        ((ItemWorkCommon *)sub->child->work)->driver = sub->driver;
+                        sub->child->common.active = 1;
+                        sub->child->common.owner = sub->owner;
+                        sub->child->common.driver = sub->driver;
                         ItemTracker_AcquireLock(sub->child);
                         ItemTracker_SetTrackPhase(sub->child, 1);
                         sub->child->scale = 25.0f;
@@ -457,7 +457,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
 
 void NebanebaOilItem_Update(ItemObject *self) {
     float mtx[4][4];
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

@@ -463,7 +463,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
 }
 
 void PieItem_Tick(ItemObject *item) {
-    ItemWorkCommon *context = (ItemWorkCommon *)item->work;
+    ItemWorkCommon *context = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.InitNonLoop(0x51);

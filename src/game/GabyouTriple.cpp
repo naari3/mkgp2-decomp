@@ -146,7 +146,7 @@ void GabyouTripleChild_Update(ItemObject *self) {
     Mtx44 m44;
     Mtx44 m44b;
 
-    sub = (ItemWorkCommon *)self->work;
+    sub = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;

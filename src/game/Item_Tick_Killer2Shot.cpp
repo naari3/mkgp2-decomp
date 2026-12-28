@@ -182,7 +182,7 @@ static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_Killer2Shot(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
     float m[3][4];
 
     switch (self->state) {
