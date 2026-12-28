@@ -141,8 +141,8 @@ struct clMnSelYes : clMnYesNoInterface {
     bool creditReady; /* no more coins needed: the button shows its own text */
     clMnSelYes(int kind_, int layer_) : clMnYesNoInterface(kind_, 1, layer_, 0), promptActive(0), showText(1),
         fader70(new clIntCounter), fader74(new clFloatCounter), fader78(new clFloatCounter) {
-        PreloadResource(0x729);
-        PreloadResource(0x730);
+        PreloadResource(RES_SEL3_YES);
+        PreloadResource(RES_SEL3_GLOW);
         fader70->Set(0, 0, 1);
         fader74.get()->Set(0.5f, 0.5f, 1);
         fader78.get()->Set(0.5f, 0.5f, 1);
@@ -165,7 +165,7 @@ struct clMnSelNo : clMnYesNoInterface {
     TextManager *texts;
     bool showText;
     clMnSelNo(int kind_, int layer_) : clMnYesNoInterface(kind_, 0, layer_, 1), showText(1) {
-        PreloadResource(0x72A);
+        PreloadResource(RES_SEL3_NO);
         texts = new TextManager[2];
         texts[0].font = 1;
         texts[0].SetTexture(text0);

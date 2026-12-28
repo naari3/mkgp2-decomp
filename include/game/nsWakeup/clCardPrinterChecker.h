@@ -194,7 +194,7 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
     case 4: {
         TexMgr_DrawText_Format_Variant2(1,212.0f,256.0f,"%s",g_printerCheckerTexts[8+isEnglishVersion()]);
         ResCtrl rc;
-        rc.resId=0x735; rc.Show(320.0f,348.0f,1.0f);
+        rc.resId=RES_SEL3_CARD_INSERT; rc.Show(320.0f,348.0f,1.0f);
         rc.DrawOnce(0);
         break;
     }

@@ -150,6 +150,20 @@ enum ChallengeCounterSprite {
     RES_CH_COUNTER_NOKONOKO = 0x14C7 /* a Koopa Troopa */
 };
 
+/* The yes / no buttons of the menus (sprite_sel_3_1.tpl; clMnYesNo.h,
+ * clMnYesNoWindow.cpp) and the card prompt (sprite_sel_3_2.tpl). */
+enum YesNoSprite {
+    RES_SEL3_YES = 0x729,         /* "Yes" */
+    RES_SEL3_NO = 0x72A,          /* "No" */
+    RES_SEL3_GLOW = 0x730,        /* the glow behind the chosen button */
+    RES_SEL3_CARD_INSERT = 0x735  /* a hand putting a card in */
+};
+
+/* The "!" warning sign (tpl2_Nam_target.tpl; clMrrCaution.h, clMrrDisp2.cpp). */
+enum NamTargetSprite {
+    RES_NAM_TARGET_ALERT = 0x1CD4
+};
+
 /* The golden laurel wreath of the race result's rank display
  * (tpl2_sp_res_no_1_2.tpl; CSPartsResultRank.cpp). */
 enum ResultRankSprite {

@@ -18,7 +18,7 @@ struct clMrrCaution {
         int l = layer;
 
         float s = scale;
-        r.resId = 0x1cd4;
+        r.resId = RES_NAM_TARGET_ALERT;
         ShowYX(r,y,x,1.0f);
         r.SetScale(s);
         if (visible) r.DrawOnce(l);
