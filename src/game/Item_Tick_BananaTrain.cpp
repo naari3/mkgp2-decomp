@@ -94,8 +94,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
 }
 
 /* In the hand: each car rides its sway joint of the train model (only the
- * first shows the head); on release the train turns to the throw and the
- * cars go free. */
+ * first shows the head); on release the cars go free. */
 void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
     Mtx44 m;
     int i;
@@ -158,8 +157,11 @@ static inline void BananaTrain_SetLength(Vec *out, const Vec *v, float d, float 
     Vec3_Scale((1.0f / d) * len, out, v);
 }
 
-/* Thrown: the cars are tracked and hit for up to 600 frames, each reacting
- * to karts, items and walls on its own while following the one ahead. */
+/* Released: the cars trail behind the kart on the ground, the first kept
+ * within 25 of a point 3 behind it and each other within 25 of the car
+ * ahead, for up to 600 frames or until the kart loses ITEMFX_BANANA_TRAIN;
+ * then (or when a car hits) they scatter and the kart gets
+ * ITEMFX_BANANA_TRAIN_DONE. */
 void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
     int landed;
     Vec tgt;
