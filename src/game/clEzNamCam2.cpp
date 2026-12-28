@@ -57,8 +57,8 @@ static inline void NamCamCopyCapture(clEzNamCam2 *self) {
     if (self->camera == 1) {
         G2D_End();
         GXTexModeSync();
-        int width = g_backupData.namCamOffsetX;
-        int height = g_backupData.namCamOffsetY;
+        int width = g_backupData.panel.namCamOffsetX;
+        int height = g_backupData.panel.namCamOffsetY;
         void *context = GetDisplayContext(GetDisplayBufferIndex());
         DrawNamCamImage(context,
             self->capture.p->buffers.p->pixels, 320, 240, 6,
@@ -73,8 +73,8 @@ static inline void NamCamCopyCapture(clEzNamCam2 *self) {
 
 void NamCamImage::Draw() {
     if (!this->ready) return;
-    float width = g_backupData.namCamOffsetX;
-    float height = g_backupData.namCamOffsetY;
+    float width = g_backupData.panel.namCamOffsetX;
+    float height = g_backupData.panel.namCamOffsetY;
     int left = (int)(16.0f - width);
     int right = (int)(16.0f + width);
     int top = (int)(12.0f - height);

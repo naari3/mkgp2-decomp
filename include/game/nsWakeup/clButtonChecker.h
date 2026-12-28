@@ -29,8 +29,8 @@ inline int nsWakeup::clButtonChecker::Tick() {
     if (delay != 0) { --delay; return CHECK_BUSY; }
     if (polling) {
         clInputInterface *input = GetInputManager()->GetPlayer(0);
-        if (g_backupData.itemButtonBlue && input->IsHeld(0x2000)==1) bluePressed=1;
-        if (g_backupData.itemButtonRed && input->IsHeld(0x400)==1) redPressed=1;
+        if (g_backupData.panel.itemButtonBlue && input->IsHeld(0x2000)==1) bluePressed=1;
+        if (g_backupData.panel.itemButtonRed && input->IsHeld(0x400)==1) redPressed=1;
         polling=0;
     }
     if (bluePressed) return CHECK_ERROR;

@@ -1,8 +1,3 @@
-#include "game/types/clLineManager.h"
-#include "game/clGameMain.h"
-#include "game/RaceClock.h"
-#include "game/objtable/ZoneTable.h"
-#include "game/types/clCarObject.h"
 /* clGameMain: the race game mode job (clJobRunner) and the race scene globals
  * around it. One original translation unit (0x800A07B4..0x800A0BE8): the
  * former units GameModeBase_FrameUpdate2.cpp, GameModeBase.cpp,
@@ -12,6 +7,11 @@
  * GetCourseLightDesc() returns, the clGameMain vtable and the per-player slot
  * tables. kRaceParamsTable comes right after the vtable in .data, so it is
  * not this unit's (clGameSingle.cpp, the next unit, defines it). */
+#include "game/types/clLineManager.h"
+#include "game/clGameMain.h"
+#include "game/RaceClock.h"
+#include "game/objtable/ZoneTable.h"
+#include "game/types/clCarObject.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/types/size_t.h"

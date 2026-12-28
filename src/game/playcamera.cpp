@@ -4,9 +4,8 @@
  * The unit owns .rodata 0x802EE320..0x802EE510 (camera table, lerp weights,
  * zero vectors, "playcamera.cpp") and .sdata2 0x806D2B68..0x806D2C18
  * (-rostr: "cobj.h" and "cobj" lie among the floats).
- * Built with -sym on: Mtx34_Orthonormalize comes from a header, so it is
- * generated first (first extab entry) while its text goes to the header's
- * .text after this file's.
+ * Mtx34_Orthonormalize is an inline function of a header, too long to be
+ * expanded, so its body follows this file's functions.
  */
 #include "game/Clamp.h"
 #include "game/types/clPlayCamera.h"
@@ -29,10 +28,7 @@
 #include "game/types/math_fns.h"
 #include "game/types/PCCourseCamEntry.h"
 #include "game/types/Mtx44S.h"
-
-/* Its definition (types/Mtx34Orthonormalize.h) is included further down: the
- * constants of its body come after LerpView's in .sdata2. */
-extern "C" void Mtx34_Orthonormalize(float (*m)[4]);
+#include "game/types/Mtx34Orthonormalize.h"
 
 /* .rodata 0x802EE320..0x802EE50B: play camera tables */
 extern const float g_shadowBillboardCamTable[13][2][4] = {
@@ -53,116 +49,6 @@ extern const float g_shadowBillboardCamTable[13][2][4] = {
 /* nothing reads these three */
 extern const float sUnreadCameraScales[3] = {1.0f, 0.7f, 0.9f};
 extern const float sShadowLerpRates[3] = {0.075f, 0.075f, 0.075f};
-
-PlayCamShake::~PlayCamShake() {}
-
-PlayCamSpin::~PlayCamSpin() {}
-
-void clPlayCamera::SetFirstPersonView(int enabled)
-{
-    firstPersonView = enabled;
-    snapNext = 1;
-    g_firstPersonView = firstPersonView;
-}
-
-/* Shake, spin and angle helpers. They are ordinary (not `inline`) functions:
- * the compiler expands them into their callers by itself and still generates
- * a copy of each one here, which the linker then drops because nobody calls
- * it. Those copies are what puts 0.5, 1.0, -1.0, 0.0, 0.1 and the
- * degree-to-radian factor at the head of the file's constants
- * (.sdata2 0x806D2B68..0x806D2B88), in front of the ones of
- * LerpView. */
-unsigned char PlayCamShake::IsActive() const {
-    return timer > 0;
-}
-
-void PlayCamShake::SetFromView(float dir) {
-    clCamera *scene = GetCourseScene3D();
-    if (scene != 0) {
-        float (*m)[4] = scene->GetViewMatrix_Cached();
-        offset.x = 0.5f * (m[0][0] * dir);
-        offset.y = 0.5f * (m[1][0] * dir);
-        offset.z = 0.5f * (m[2][0] * dir);
-    }
-}
-
-void PlayCamShake::Step() {
-    timer--;
-    if ((timer & 3) <= 1) {
-        SetFromView(1.0f);
-    } else {
-        SetFromView(-1.0f);
-    }
-    if (IsActive() == 1) {
-        timer = 0;
-        unusedBC = 0;
-        offset.x = 0.0f;
-        offset.y = 0.0f;
-        offset.z = 0.0f;
-    }
-}
-
-void PlayCamSpin::Start() {
-    on = 0;
-    step = 0.0f;
-    angle = 0.0f;
-    on = 1;
-    step = 0.1f;
-}
-
-float SB_Radians(float degrees) {
-    return 0.017453292519943295 * degrees;
-}
-
-/* Matrix blend toward a target, 0x8006181C..0x80061918. */
-
-static inline void CopyPosition(Vec *dst, const Vec *src)
-{
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-}
-
-static inline void LerpRow(clPlayCamera *camera, const float *target, float t, float scale, int row)
-{
-    int j;
-    for (j = 0; j < 3; j++) {
-        int k = row + j;
-        camera->view.m[k] += t * (scale * (target[k] - camera->view.m[k]));
-    }
-}
-
-void clPlayCamera::LerpView(const float *target, float t)
-{
-    int i;
-
-    t = Saturate<float>(70.0f * t, 0.6f, 1.0f);
-    for (i = 0; i < 3; i++) {
-        int row = i * 4;
-        LerpRow(this, target, t, sShadowLerpRates[i], row);
-    }
-    Mtx34_Orthonormalize((float (*)[4])view.m);
-    CopyPosition((Vec *)(view.m + 12), (const Vec *)(target + 12));
-}
-
-/* Small setters, 0x80061918..0x80061954. */
-
-void clPlayCamera::SetHeightOffset(float value)
-{
-    heightOffset = value;
-}
-
-unsigned char clPlayCamera::IsRenderReady()
-{
-    return introFade > 0.0f;
-}
-
-void clPlayCamera::SetFixedPosition(const Vec *v)
-{
-    fixedPosition.x = v->x;
-    fixedPosition.y = v->y;
-    fixedPosition.z = v->z;
-}
 
 unsigned int g_pcCourseCamCount = 0x42;
 
@@ -237,52 +123,74 @@ static PCCourseCamEntry g_pcCourseCams[66] = {
     { -1, -1, -1, -1, { { { 0.0f, 1000.0f, 0.0f }, { 1000.0f, 1000.0f, 0.0f }, { 500.0f, 0.0f, 500.0f } }, { { 0.0f, 1000.0f, 0.0f }, { 1000.0f, 1000.0f, 0.0f }, { 500.0f, 0.0f, 500.0f } }, { { 0.0f, 1000.0f, 0.0f }, { 1000.0f, 1000.0f, 0.0f }, { 500.0f, 0.0f, 500.0f } } } }
 };
 
-#include "game/types/Mtx34Orthonormalize.h"
+float SB_Radians(float degrees);
+void Mtx44S_RotY180(Mtx44S *m);
+float SB_FadeAngle(float t);
 
-void clPlayCamera::SetHoldMode(int value) {
-    Vec cam;
-    float len;
-    float inv;
+static inline void Mtx44_Identity(float *m) {
+    int i;
 
-    holdMode = value;
-    GetCourseScene3D()->GetEyePosition(&cam);
-    SetVec(&camPos, cam.x, cam.y, cam.z);
-    SetVec(&axis, src->matrixD8.v[8], 0.0f, src->matrixD8.v[10]);
-    len = MathInline_sqrtf(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z);
-    if (len <= 0.0f) {
-        axis.z = 0.0f;
-        axis.y = 0.0f;
-        axis.x = 0.0f;
-    } else {
-        inv = 1.0f / len;
-        axis.x *= inv;
-        axis.y *= inv;
-        axis.z *= inv;
+    for (i = 0; i < 16; i++) {
+        m[i] = 0.0f;
     }
-    unused94 = 0.0f;
+    m[0] = m[5] = m[10] = m[15] = 1.0f;
 }
 
-static inline void Mtx44_SetTrans(float *m, float x, float y, float z) {
-    m[12] = x;
-    m[13] = y;
-    m[14] = z;
-}
-
-inline Vec ZeroVec()
-{
-    Vec zero = {0.0f, 0.0f, 0.0f};
-    return zero;
-}
-
-static const Vec kCameraOffset = {0.0f, 0.0f, 0.0f}; /* Tick */
-static const Vec kNoShake = {0.0f, 0.0f, 0.0f};      /* PlayCamShake::GetOffset */
-
-inline Vec PlayCamShake::GetOffset() const {
-    if (IsActive() == 1) {
-        return offset;
+clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement *src_, unsigned char active_,
+                           unsigned char isPlayer, unsigned char firstPersonView_, float yaw)
+    : active(active_), owner(owner_), viewIndex(viewIndex_), multiView(viewIndex_ > 1), scene(scene_),
+      src(src_), firstPersonView(firstPersonView_), snapNext(1),
+      view((float *)operator new(0x40, "playcamera.cpp", 0x8E)),
+      fade(0.0f), fadeStep(0.0f), fadeMode(0), holdMode(CAMHOLD_FOLLOW),
+      targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightOffset(0.0f), groundBump(0.0f) {
+    if (isPlayer == 1) {
+        introFade = 1.0f;
     }
-    return kNoShake;
+    Mtx44_Identity(view.m);
+    RotateByYaw(180.0f + yaw);
+    Mtx44_Identity(mtx);
+    courseCamWeight = 0.0f;
+    courseCam = -1;
+    if (isPlayer == 1) {
+        int mode = (int)g_gameMode;
+        int round;
+        int cup;
+        int cc;
+        int i;
+        PCCourseCamEntry *e;
+
+        if (mode == 0) {
+            round = (int)g_roundIndex;
+        } else if ((int)g_reverseRoundFlag == 0) {
+            if ((int)g_longRoundFlag == 0) {
+                round = 0;
+            } else {
+                round = 1;
+            }
+        } else if ((int)g_longRoundFlag == 0) {
+            round = 4;
+        } else {
+            round = 5;
+        }
+        cup = (int)g_cupId;
+        cc = (int)g_ccClass;
+        for (i = 0; i < (int)g_pcCourseCamCount; i++) {
+            e = &g_pcCourseCams[i];
+            if ((e->gameMode == -1 || mode == e->gameMode) && (e->cupId == -1 || cup == e->cupId) &&
+                (e->ccClass == -1 || cc == e->ccClass) && (e->roundType == -1 || round == e->roundType)) {
+                courseCam = i;
+                courseCamWeight = 1.0f;
+                break;
+            }
+        }
+        if (courseCam == -1) {
+            introFade = 0.0f;
+        }
+    }
 }
+
+/* The deleting destructor: the view matrix buffer is a PlayCamMtxBuf. */
+clPlayCamera::~clPlayCamera() {}
 
 /* Alias-safe 4x4 product (out may be a or b), result through a scratch buffer. */
 static inline void Mtx44S_Mul(Mtx44S *out, const Mtx44S *a, const Mtx44S *b) {
@@ -315,21 +223,6 @@ static inline void Mtx44S_Mul(Mtx44S *out, const Mtx44S *a, const Mtx44S *b) {
     }
 }
 
-static inline void CObj_ClearFlag2(HSD_CObj *cobj) {
-    if (cobj == 0) {
-        __assert("cobj.h", 0x1AE, "cobj");
-    }
-    cobj->flags &= ~2;
-}
-
-static inline double SB_fabsd(double x) {
-    return __fabs(x);
-}
-
-static inline struct clScreenEffect *CamFx_Get(void) {
-    return teSingleton<clScreenEffect>::GetInstance();
-}
-
 static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
     Mtx44S rot;
     float c;
@@ -350,20 +243,146 @@ static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
     *dst = rot;
 }
 
-/* Four more functions that only leave their constants behind, between the
- * ones of SetHoldMode and of
- * Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f,
- * 90.0f). Mtx44S_RotY180 and SB_FadeAngle are used below.
- * ASSUMED: SB_YawFlipped and SB_Zoom. The constants 180.0f and 15.0f are
- * generated at these two places, but the functions that did it are gone from
- * the binary; using these two in the constructor and in Tick changes the
- * code there, so the originals looked different. */
-float SB_YawFlipped(float yaw) {
-    return 180.0f + yaw;
+void clPlayCamera::RotateByYaw(float yaw) {
+    Mtx44S_RotY((Mtx44S *)view.m, yaw);
 }
 
-void Mtx44S_RotY180(Mtx44S *m) {
-    Mtx44S_RotY(m, 180.0f);
+void clPlayCamera::BeginBoostScale() {
+    if (fadeMode == 2) {
+        return;
+    }
+    fade = 1.0f;
+    fadeStep = 0.033333335f;
+    fadeMode = 2;
+}
+
+void clPlayCamera::BeginFadeCleanup() {
+    if (fadeMode == 1) {
+        return;
+    }
+    fade = 1.0f;
+    fadeStep = 0.016666668f;
+    fadeMode = 1;
+}
+
+int clPlayCamera::TriggerSpinFlash() {
+    if (spin.on == 1) {
+        return 0;
+    }
+    spin.Start();
+    if (active == 1) {
+        (teSingleton<clScreenEffect>::ms_instance == 0 ? 0 : teSingleton<clScreenEffect>::ms_instance)->Start(0.15f, SCREENFX_IRIS);
+    }
+    return 1;
+}
+
+/* rest of the play camera .rodata: Tick's zero vector, file name */
+void clPlayCamera::SetTargetSaturation(float value) {
+    targetSaturation = value;
+}
+
+static inline void Mtx44_SetTrans(float *m, float x, float y, float z) {
+    m[12] = x;
+    m[13] = y;
+    m[14] = z;
+}
+
+inline Vec ZeroVec()
+{
+    Vec zero = {0.0f, 0.0f, 0.0f};
+    return zero;
+}
+
+void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
+    float y;
+    float x;
+    float lo;
+    float hi;
+    KartMovement *src;
+
+    if (shake.IsActive() != 0) {
+        shake.Step();
+    }
+
+    if (lineCam != 0) {
+        y = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][0] + heightOffset;
+        x = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][1];
+        lo = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][2];
+        hi = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][3] + lo;
+        src = this->src;
+        if (holdMode == CAMHOLD_FOLLOW) {
+            Vec sh = shake.GetOffset();
+            Mtx44_SetTrans(view.m, sh.x + src->matrixD8.v[12], sh.y + src->matrixD8.v[13], sh.z + src->matrixD8.v[14]);
+            hi = FadedDistance(lo, hi);
+            {
+                float out[3][4];
+                Mtx4x4_TransposeTo4x3(view.m, out);
+                lineCam->LinePath_Step(out[0], y, x, hi);
+            }
+        } else {
+            Vec sh = shake.GetOffset();
+            Vec pos;
+            int mode = holdMode;
+            if (mode == CAMHOLD_KART) {
+                pos.x = src->matrixD8.v[12];
+                pos.y = y + src->matrixD8.v[13];
+                pos.z = src->matrixD8.v[14];
+            } else if (mode == CAMHOLD_RISE) {
+                pos.x = src->matrixD8.v[12];
+                pos.y = y + src->matrixD8.v[13];
+                pos.z = src->matrixD8.v[14];
+                camPos.y = 20.0f + pos.y;
+                {
+                    Vec at = ZeroVec();
+                    at.x = camPos.x;
+                    at.y = camPos.y;
+                    at.z = camPos.z;
+                    lineCam->SetEyePosition(&at);
+                }
+            } else if (mode == CAMHOLD_FIXED) {
+                pos.x = fixedPosition.x;
+                pos.y = fixedPosition.y + y;
+                pos.z = fixedPosition.z;
+            } else {
+                pos.x = fixedPosition.x;
+                pos.y = y + src->matrixD8.v[13];
+                pos.z = fixedPosition.z;
+            }
+            pos.x += sh.x;
+            pos.y += sh.y;
+            pos.z += sh.z;
+            lineCam->SetInterest(&pos);
+        }
+    }
+
+    if (worldObj != 0) {
+        float m[16];
+        float out[3][4];
+        int i;
+        src = this->src;
+        for (i = 0; i < 16; i++) {
+            m[i] = src->matrixD8.v[i];
+        }
+        m[13] += 8.0f;
+        Mtx4x4_TransposeTo4x3(m, out);
+        PSMTXInverse(out, out);
+        worldObj->SetViewMatrix(out);
+    }
+}
+
+static inline void CObj_ClearFlag2(HSD_CObj *cobj) {
+    if (cobj == 0) {
+        __assert("cobj.h", 0x1AE, "cobj");
+    }
+    cobj->flags &= ~2;
+}
+
+static inline double SB_fabsd(double x) {
+    return __fabs(x);
+}
+
+static inline struct clScreenEffect *CamFx_Get(void) {
+    return teSingleton<clScreenEffect>::GetInstance();
 }
 
 static inline void Mtx44S_RotX(Mtx44S *dst, float deg) {
@@ -386,37 +405,6 @@ static inline void Mtx44S_RotX(Mtx44S *dst, float deg) {
     rot.v[9] = -s;
     Mtx44S_Mul(&rot, &rot, dst);
     *dst = rot;
-}
-
-float SB_Zoom(float sat) {
-    return 15.0f * sat;
-}
-
-float SB_FadeAngle(float t) {
-    return 90.0f * t;
-}
-
-/* Steps the distance fade and returns the camera distance between lo and hi. */
-float clPlayCamera::FadedDistance(float lo, float hi) {
-    float v;
-    if (fadeMode == 0) {
-        hi = lo;
-    } else {
-        fade -= fadeStep;
-        if (fade < 0.0f) {
-            fade = 0.0f;
-        }
-        if (fadeMode == 1) {
-            v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
-            if (fade <= 0.0f) {
-                fadeMode = 0;
-            }
-        } else {
-            v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
-        }
-        hi = lo * v + hi * (1.0f - v);
-    }
-    return hi;
 }
 
 void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
@@ -534,7 +522,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 }
                 {
                 float ground = 0.0f;
-                Vec p = kCameraOffset;
+                Vec p = {0.0f, 0.0f, 0.0f};
                 p.y = y + groundBump;
                 p.z = hi - groundBump;
                 PSMTXMultVec(out, &p, &p);
@@ -625,184 +613,188 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
     }
 }
 
-void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
-    float y;
-    float x;
-    float lo;
-    float hi;
-    KartMovement *src;
-
-    if (shake.IsActive() != 0) {
-        shake.Step();
-    }
-
-    if (lineCam != 0) {
-        y = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][0] + heightOffset;
-        x = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][1];
-        lo = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][2];
-        hi = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][3] + lo;
-        src = this->src;
-        if (holdMode == CAMHOLD_FOLLOW) {
-            Vec sh = shake.GetOffset();
-            Mtx44_SetTrans(view.m, sh.x + src->matrixD8.v[12], sh.y + src->matrixD8.v[13], sh.z + src->matrixD8.v[14]);
-            hi = FadedDistance(lo, hi);
-            {
-                float out[3][4];
-                Mtx4x4_TransposeTo4x3(view.m, out);
-                lineCam->LinePath_Step(out[0], y, x, hi);
+/* Steps the distance fade and returns the camera distance between lo and hi. */
+float clPlayCamera::FadedDistance(float lo, float hi) {
+    float v;
+    if (fadeMode == 0) {
+        hi = lo;
+    } else {
+        fade -= fadeStep;
+        if (fade < 0.0f) {
+            fade = 0.0f;
+        }
+        if (fadeMode == 1) {
+            v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
+            if (fade <= 0.0f) {
+                fadeMode = 0;
             }
         } else {
-            Vec sh = shake.GetOffset();
-            Vec pos;
-            int mode = holdMode;
-            if (mode == CAMHOLD_KART) {
-                pos.x = src->matrixD8.v[12];
-                pos.y = y + src->matrixD8.v[13];
-                pos.z = src->matrixD8.v[14];
-            } else if (mode == CAMHOLD_RISE) {
-                pos.x = src->matrixD8.v[12];
-                pos.y = y + src->matrixD8.v[13];
-                pos.z = src->matrixD8.v[14];
-                camPos.y = 20.0f + pos.y;
-                {
-                    Vec at = ZeroVec();
-                    at.x = camPos.x;
-                    at.y = camPos.y;
-                    at.z = camPos.z;
-                    lineCam->SetEyePosition(&at);
-                }
-            } else if (mode == CAMHOLD_FIXED) {
-                pos.x = fixedPosition.x;
-                pos.y = fixedPosition.y + y;
-                pos.z = fixedPosition.z;
-            } else {
-                pos.x = fixedPosition.x;
-                pos.y = y + src->matrixD8.v[13];
-                pos.z = fixedPosition.z;
-            }
-            pos.x += sh.x;
-            pos.y += sh.y;
-            pos.z += sh.z;
-            lineCam->SetInterest(&pos);
+            v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
         }
+        hi = lo * v + hi * (1.0f - v);
     }
+    return hi;
+}
 
-    if (worldObj != 0) {
-        float m[16];
-        float out[3][4];
-        int i;
-        src = this->src;
-        for (i = 0; i < 16; i++) {
-            m[i] = src->matrixD8.v[i];
-        }
-        m[13] += 8.0f;
-        Mtx4x4_TransposeTo4x3(m, out);
-        PSMTXInverse(out, out);
-        worldObj->SetViewMatrix(out);
+float SB_FadeAngle(float t) {
+    return 90.0f * t;
+}
+
+float SB_Zoom(float sat) {
+    return 15.0f * sat;
+}
+
+void Mtx44S_RotY180(Mtx44S *m) {
+    Mtx44S_RotY(m, 180.0f);
+}
+
+/* Four more functions that only leave their constants behind, between the
+ * ones of SetHoldMode and of
+ * Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f,
+ * 90.0f). Mtx44S_RotY180 and SB_FadeAngle are used below.
+ * ASSUMED: SB_YawFlipped and SB_Zoom. The constants 180.0f and 15.0f are
+ * generated at these two places, but the functions that did it are gone from
+ * the binary; using these two in the constructor and in Tick changes the
+ * code there, so the originals looked different. */
+float SB_YawFlipped(float yaw) {
+    return 180.0f + yaw;
+}
+
+void clPlayCamera::SetHoldMode(int value) {
+    Vec cam;
+    float len;
+    float inv;
+
+    holdMode = value;
+    GetCourseScene3D()->GetEyePosition(&cam);
+    SetVec(&camPos, cam.x, cam.y, cam.z);
+    SetVec(&axis, src->matrixD8.v[8], 0.0f, src->matrixD8.v[10]);
+    len = MathInline_sqrtf(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z);
+    if (len <= 0.0f) {
+        axis.z = 0.0f;
+        axis.y = 0.0f;
+        axis.x = 0.0f;
+    } else {
+        inv = 1.0f / len;
+        axis.x *= inv;
+        axis.y *= inv;
+        axis.z *= inv;
+    }
+    unused94 = 0.0f;
+}
+
+void clPlayCamera::SetFixedPosition(const Vec *v)
+{
+    fixedPosition.x = v->x;
+    fixedPosition.y = v->y;
+    fixedPosition.z = v->z;
+}
+
+unsigned char clPlayCamera::IsRenderReady()
+{
+    return introFade > 0.0f;
+}
+
+/* Small setters, 0x80061918..0x80061954. */
+void clPlayCamera::SetHeightOffset(float value)
+{
+    heightOffset = value;
+}
+
+/* Matrix blend toward a target, 0x8006181C..0x80061918. */
+static inline void CopyPosition(Vec *dst, const Vec *src)
+{
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
+static inline void LerpRow(clPlayCamera *camera, const float *target, float t, float scale, int row)
+{
+    int j;
+    for (j = 0; j < 3; j++) {
+        int k = row + j;
+        camera->view.m[k] += t * (scale * (target[k] - camera->view.m[k]));
     }
 }
 
-/* rest of the play camera .rodata: Tick's zero vector, file name */
-
-void clPlayCamera::SetTargetSaturation(float value) {
-    targetSaturation = value;
-}
-
-int clPlayCamera::TriggerSpinFlash() {
-    if (spin.on == 1) {
-        return 0;
-    }
-    spin.Start();
-    if (active == 1) {
-        (teSingleton<clScreenEffect>::ms_instance == 0 ? 0 : teSingleton<clScreenEffect>::ms_instance)->Start(0.15f, SCREENFX_IRIS);
-    }
-    return 1;
-}
-
-void clPlayCamera::BeginFadeCleanup() {
-    if (fadeMode == 1) {
-        return;
-    }
-    fade = 1.0f;
-    fadeStep = 0.016666668f;
-    fadeMode = 1;
-}
-
-void clPlayCamera::BeginBoostScale() {
-    if (fadeMode == 2) {
-        return;
-    }
-    fade = 1.0f;
-    fadeStep = 0.033333335f;
-    fadeMode = 2;
-}
-
-static inline void Mtx44_Identity(float *m) {
+void clPlayCamera::LerpView(const float *target, float t)
+{
     int i;
 
-    for (i = 0; i < 16; i++) {
-        m[i] = 0.0f;
+    t = Saturate<float>(70.0f * t, 0.6f, 1.0f);
+    for (i = 0; i < 3; i++) {
+        int row = i * 4;
+        LerpRow(this, target, t, sShadowLerpRates[i], row);
     }
-    m[0] = m[5] = m[10] = m[15] = 1.0f;
+    Mtx34_Orthonormalize((float (*)[4])view.m);
+    CopyPosition((Vec *)(view.m + 12), (const Vec *)(target + 12));
 }
 
-void clPlayCamera::RotateByYaw(float yaw) {
-    Mtx44S_RotY((Mtx44S *)view.m, yaw);
+float SB_Radians(float degrees) {
+    return 0.017453292519943295 * degrees;
 }
 
-/* The deleting destructor: the view matrix buffer is a PlayCamMtxBuf. */
-clPlayCamera::~clPlayCamera() {}
+void PlayCamSpin::Start() {
+    on = 0;
+    step = 0.0f;
+    angle = 0.0f;
+    on = 1;
+    step = 0.1f;
+}
 
-clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement *src_, unsigned char active_,
-                           unsigned char isPlayer, unsigned char firstPersonView_, float yaw)
-    : active(active_), owner(owner_), viewIndex(viewIndex_), multiView(viewIndex_ > 1), scene(scene_),
-      src(src_), firstPersonView(firstPersonView_), snapNext(1),
-      view((float *)operator new(0x40, "playcamera.cpp", 0x8E)),
-      fade(0.0f), fadeStep(0.0f), fadeMode(0), holdMode(CAMHOLD_FOLLOW),
-      targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightOffset(0.0f), groundBump(0.0f) {
-    if (isPlayer == 1) {
-        introFade = 1.0f;
+inline Vec PlayCamShake::GetOffset() const {
+    if (IsActive() == 1) {
+        return offset;
     }
-    Mtx44_Identity(view.m);
-    RotateByYaw(180.0f + yaw);
-    Mtx44_Identity(mtx);
-    courseCamWeight = 0.0f;
-    courseCam = -1;
-    if (isPlayer == 1) {
-        int mode = (int)g_gameMode;
-        int round;
-        int cup;
-        int cc;
-        int i;
-        PCCourseCamEntry *e;
+    Vec none = {0.0f, 0.0f, 0.0f};
+    return none;
+}
 
-        if (mode == 0) {
-            round = (int)g_roundIndex;
-        } else if ((int)g_reverseRoundFlag == 0) {
-            if ((int)g_longRoundFlag == 0) {
-                round = 0;
-            } else {
-                round = 1;
-            }
-        } else if ((int)g_longRoundFlag == 0) {
-            round = 4;
-        } else {
-            round = 5;
-        }
-        cup = (int)g_cupId;
-        cc = (int)g_ccClass;
-        for (i = 0; i < (int)g_pcCourseCamCount; i++) {
-            e = &g_pcCourseCams[i];
-            if ((e->gameMode == -1 || mode == e->gameMode) && (e->cupId == -1 || cup == e->cupId) &&
-                (e->ccClass == -1 || cc == e->ccClass) && (e->roundType == -1 || round == e->roundType)) {
-                courseCam = i;
-                courseCamWeight = 1.0f;
-                break;
-            }
-        }
-        if (courseCam == -1) {
-            introFade = 0.0f;
-        }
+void PlayCamShake::Step() {
+    timer--;
+    if ((timer & 3) <= 1) {
+        SetFromView(1.0f);
+    } else {
+        SetFromView(-1.0f);
+    }
+    if (IsActive() == 1) {
+        timer = 0;
+        unusedBC = 0;
+        offset.x = 0.0f;
+        offset.y = 0.0f;
+        offset.z = 0.0f;
     }
 }
 
+void PlayCamShake::SetFromView(float dir) {
+    clCamera *scene = GetCourseScene3D();
+    if (scene != 0) {
+        float (*m)[4] = scene->GetViewMatrix_Cached();
+        offset.x = 0.5f * (m[0][0] * dir);
+        offset.y = 0.5f * (m[1][0] * dir);
+        offset.z = 0.5f * (m[2][0] * dir);
+    }
+}
+
+/* Shake, spin and angle helpers. They are ordinary (not `inline`) functions:
+ * the compiler expands them into their callers by itself and still generates
+ * a copy of each one here, which the linker then drops because nobody calls
+ * it. Those copies are what puts 0.5, 1.0, -1.0, 0.0, 0.1 and the
+ * degree-to-radian factor at the head of the file's constants
+ * (.sdata2 0x806D2B68..0x806D2B88), in front of the ones of
+ * LerpView. */
+unsigned char PlayCamShake::IsActive() const {
+    return timer > 0;
+}
+
+void clPlayCamera::SetFirstPersonView(int enabled)
+{
+    firstPersonView = enabled;
+    snapNext = 1;
+    g_firstPersonView = firstPersonView;
+}
+
+PlayCamSpin::~PlayCamSpin() {}
+
+PlayCamShake::~PlayCamShake() {}

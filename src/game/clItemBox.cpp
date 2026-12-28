@@ -1,8 +1,3 @@
-#include "game/Clamp.h"
-#include "game/types/clItemBox.h"
-#include "game/clItemBox.h"
-#include "game/clNormal3D.h"
-#include "game/types/HSD_JObj.h"
 /*
  * clItemBox: item box objects, the manager's assets and the debris burst with
  * its responder, 0x8005D954..0x8005F5CC (GC/2.6). The .data at 0x803F9C60 holds the
@@ -16,6 +11,11 @@
  * The PMF temporaries are created at parse time, which puts the GroundSnap
  * constant (0x803F9C60) before the XYZ one (0x803F9C6C), as in the target.
  */
+#include "game/Clamp.h"
+#include "game/types/clItemBox.h"
+#include "game/clItemBox.h"
+#include "game/clNormal3D.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/GXChannel.h"
@@ -173,7 +173,7 @@ int clItemBox::Tick() {
  * as the shared box model placed, spun and faded per box, when it is on
  * screen and in front of the camera. */
 extern "C" {
-extern int clItemBoxResponder_DrawDebris(DebrisBurst *self);
+extern int ItemBoxDebris_Draw(DebrisBurst *self);
 }
 
 inline void clItemBox::DrawModel() {
@@ -194,7 +194,7 @@ void clItemBox::Draw() {
         return;
     }
     if (g_itemBoxBoundChannel == 2) {
-        clItemBoxResponder_DrawDebris(debris);
+        ItemBoxDebris_Draw(debris);
         return;
     }
     if (debris->active == 1) {
@@ -261,7 +261,7 @@ clItemBoxStep g_itemBoxStepTable[4] = {
 /* Step functions, debris burst and its responder (0x8005D954..0x8005EA94). */
 
 extern "C" {
-void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *p);
+void ItemBoxDebris_DrawParticle(DebrisParticle *p);
 }
 
 bool clItemBox::IsPickedUp() {
@@ -363,7 +363,7 @@ unsigned char DebrisResponder::TickDebris() {
     return DebrisBurst_Tick(this->debris) == 0;
 }
 
-extern "C" void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *particle)
+extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
 {
     float transform[3][4];
     Matrix44 m;
@@ -378,7 +378,7 @@ extern "C" void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *particle)
     g_itemBoxDebrisChannel->PushTransform(transform);
 }
 
-extern "C" int clItemBoxResponder_DrawDebris(DebrisBurst *self)
+extern "C" int ItemBoxDebris_Draw(DebrisBurst *self)
 {
     unsigned int i;
 
@@ -386,7 +386,7 @@ extern "C" int clItemBoxResponder_DrawDebris(DebrisBurst *self)
         return 0;
     }
     for (i = 0; i < 15; i++) {
-        clItemBoxResponder_DrawDebrisParticle(&self->particles[i]);
+        ItemBoxDebris_DrawParticle(&self->particles[i]);
     }
     return 1;
 }
@@ -398,7 +398,7 @@ void DebrisResponder::Rebind() {
     }
     g_itemBoxDebrisChannel->Bind();
     g_itemBoxBoundChannel = 2;
-    clItemBoxResponder_DrawDebris(this->debris);
+    ItemBoxDebris_Draw(this->debris);
     clItemBoxManager_UnbindCurrent();
 }
 

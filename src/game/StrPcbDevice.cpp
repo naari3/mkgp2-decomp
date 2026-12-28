@@ -260,10 +260,10 @@ void StrPcb::StartPulse(float time, int mode) {
 }
 
 void StrPcb::SetStatusBits(u8 bits, u8 force) {
-    if (!force && (bits & 4) && g_backupData.itemButtonBlue == 0) {
+    if (!force && (bits & 4) && g_backupData.panel.itemButtonBlue == 0) {
         bits &= ~4;
     }
-    if (!force && (bits & 8) && g_backupData.itemButtonRed == 0) {
+    if (!force && (bits & 8) && g_backupData.panel.itemButtonRed == 0) {
         bits &= ~8;
     }
     status |= bits;
@@ -458,14 +458,6 @@ inline void StrPcb::SetCommError() {
     linkState = 4;
 }
 
-/* Same body as SetVibrationLevel, which OutputTick cannot call: it
- * is defined further down and the unit is not deferred (-inline deferred
- * changes three functions, docs/thread_tips.md). */
-inline void StrPcb::SetVibrationLevelInline(u8 value) {
-    dirty = 1;
-    vibrationLevel = value;
-}
-
 inline void StrPcb::SendPacket(u8 *data, int len) {
     int i;
 
@@ -504,16 +496,16 @@ void StrPcb::OutputTick() {
         if (shakeFrames % shakePeriod == 0) {
             shakeLevel = -shakeLevel;
         }
-        SetVibrationLevelInline(shakeLevel);
+        SetVibrationLevel(shakeLevel);
         pulseFrames = 0;
         if (shakeFrames <= 0) {
-            SetVibrationLevelInline(0);
+            SetVibrationLevel(0);
         }
     } else if (pulseFrames > 0) {
         pulseFrames--;
-        SetVibrationLevelInline(pulseLevel);
+        SetVibrationLevel(pulseLevel);
         if (pulseFrames <= 0) {
-            SetVibrationLevelInline(0);
+            SetVibrationLevel(0);
         }
     }
     if (linkState == 0) {

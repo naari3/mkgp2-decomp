@@ -1,3 +1,6 @@
+/* DrawEffect callbacks, 0x800CABEC..0x800CC1DC: what the karts' wheels throw
+ * up (smoke rings, mud and water), trail dots, the item hit bursts and the
+ * shell hit. */
 #include "game/TerrainFlags.h"
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"

@@ -9,11 +9,11 @@ extern "C" {
 } /* extern "C" */
 
 int Backup_GetRegion(void) {
-    return g_backupData.region;
+    return g_backupData.options.region;
 }
 
 unsigned char Backup_IsCardRwAvailable(void) {
-    return g_backupData.cardRwAvailable;
+    return g_backupData.options.cardRwAvailable;
 }
 
 unsigned char Card_IsCardInReader(void) {

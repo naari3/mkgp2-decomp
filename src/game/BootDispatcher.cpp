@@ -29,8 +29,6 @@ int AcLib_Init(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
 const GXRenderModeObj* AmBoot_GetRenderMode(unsigned long i); /* triforce/amboot.h leaves it out */
 #include "triforce/amcoin.h"
-/* triforce/amsys.h returns an AmInfo *; this unit reads it as its BootState view */
-BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
 #include "game/acLib.h"
 #include "game/SceneFlow.h"
@@ -78,7 +76,7 @@ extern "C" {
 GXTexObj g_backupBufferTexObj;
 /* One 640x480 RGB565 frame. */
 char g_backupBufferTexture[640 * 480 * 2];
-BootState g_bootState;
+AmInfo g_bootState;
 
 unsigned char g_serviceMenuOpen;
 unsigned char g_bootStatsOverlay;
@@ -187,27 +185,25 @@ static inline unsigned char BootState_IsDue(void)
  * to 0 behind an init guard, and the word stands before the guard, which is
  * the layout of a scalar with a non-constant initialiser (an object with a
  * constructor puts the guard first). Nothing reads the word. */
+static void RefreshBootState();
+
 extern "C" void BootStateStruct_RefreshIfDue(void)
 {
     static int count = 0;
     if (BootState_IsDue() == 1) {
-        BootTimer *timer;
-        AcLib_Update();
-        g_bootState = *AmSys_GetInfo();
-        timer = g_bootTimer;
-        timer->lastTick = OSGetTick();
+        RefreshBootState();
     }
 }
 
-static inline void RefreshBootState() {
+static void RefreshBootState() {
     AcLib_Update();
-    BootState *src=AmSys_GetInfo();
+    AmInfo *src=AmSys_GetInfo();
     BootTimer *timer=g_bootTimer;
     g_bootState=*src;
     timer->lastTick=OSGetTick();
 }
 
-static inline void SetBootColor(BootColor color) {
+static void SetBootColor(BootColor color) {
     HSD_VIData.color=color;
 }
 
@@ -236,7 +232,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     if (isService) mode=2;
     if (AcLib_Init(serviceArg, mode, &error) == 0) {
         component=(GXRenderModeObj *)AmBoot_GetRenderMode((~AmJvs_GetBaseStatus()>>5)&1);
-        BootState *state=AmSys_GetInfo();
+        AmInfo *state=AmSys_GetInfo();
         AmCoin_SetCreditMax(255);
         g_bootState=*state;
     }
@@ -269,10 +265,10 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     clGame_GetOrCreate();
     if (g_backupData.card.dispenserEmpty==1) Sci2Card_SetDispenserEmpty();
     BackupData *config=&g_backupData;
-    CardRwAvailable_Set(config->cardRwAvailable);
+    CardRwAvailable_Set(config->options.cardRwAvailable);
     CameraAvailable_Set(1);
-    CardRwOff_Set(config->cardRw ? 0 : 1);
-    if (config->camera) g_cameraOff = 0;
+    CardRwOff_Set(config->options.cardRw ? 0 : 1);
+    if (config->options.camera) g_cameraOff = 0;
     else g_cameraOff = 1;
     InputMgr_Init();
     StrPcb_EnsureInstance();
@@ -283,13 +279,13 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     clInputJAMMA::SetAccelCalibration(calibration->accelCalib);
     clInputJAMMA::SetBrakeCalibration(calibration->brakeCalib);
     StrPcb_GetInstance()->SetPositionTarget((short)calibration->posCalib);
-    StrPcb_GetInstance()->SetIntensityMode(config->steeringPower);
+    StrPcb_GetInstance()->SetIntensityMode(config->options.steeringPower);
     ClSound_InitSoundSystem();
-    clSound_setSystemVolume((unsigned char)((g_backupData.volume<<7)/15));
-    ClSound_SetGameVolume((unsigned char)((g_backupData.volume<<7)/15));
-    clSound_setAttractVolume((unsigned char)((g_backupData.effectsVolume<<7)/15));
-    ClStream_SetBus0Volume(g_backupData.soundMode);
-    ClStream_SetBus1Volume(g_backupData.soundOption);
+    clSound_setSystemVolume((unsigned char)((g_backupData.sound.volume<<7)/15));
+    ClSound_SetGameVolume((unsigned char)((g_backupData.sound.volume<<7)/15));
+    clSound_setAttractVolume((unsigned char)((g_backupData.sound.effectsVolume<<7)/15));
+    ClStream_SetBus0Volume(g_backupData.sound.soundMode);
+    ClStream_SetBus1Volume(g_backupData.sound.soundOption);
     Sci2Card_Singleton_GetOrCreate(0);
     HSD_VISetBlack(0);
     if (!g_bootTextBuffer) {
@@ -301,7 +297,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         memset(g_bootTextChars,0,g_bootTextCells);
     }
     TextRenderer_GetInstance();
-    int effect=g_backupData.cabinet-1;
+    int effect=g_backupData.options.cabinet-1;
     StrPcb_GetInstance()->BeginEffect(effect);
     StrPcb_GetInstance()->DrainInputBuffer();
     if (service==1) {
@@ -323,7 +319,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         unsigned char card=1, other=1;
         if (!g_cardRwAvailable || g_cardRwOff==1) card=0;
         if (!g_cameraAvailable || g_cameraOff==1) other=0;
-        g_cardTaskManager=new CardTaskManager(g_backupData.steeringPower!=0,card,other);
+        g_cardTaskManager=new CardTaskManager(g_backupData.options.steeringPower!=0,card,other);
         int state=g_cardTaskManager->Tick();
         while (state==2) {
             Frame_Begin();
@@ -344,8 +340,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     SpriteHandle_ResetAll();
     DebugPrintf("dvd location adrs %08x\n",DVDGetFSTLocation());
     for (;;) {
-        BootState state=*AmSys_GetInfo();
-        if (state.netVer.part[0] && state.netVer.part[1]) break;
+        AmInfo state=*AmSys_GetInfo();
+        if (state.netVer[0] && state.netVer[1]) break;
         Stopwatch wait;
         wait.Start();
         while ((wait.ElapsedSeconds() >= SAFE) == 0) {}
@@ -364,7 +360,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         if (ServiceButton_Handler()==1) Game_Shutdown();
     }
     BootPCBCheck_Exit();
-    if (!g_backupData.debugDisplay) {
+    if (!g_backupData.options.debugDisplay) {
         SetSyncTarget(SYNC_BOOT_NOTICE);
         BootNotice notice;
         while (!notice.Done()) {
@@ -379,7 +375,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
 }
 
-static inline void Shutdown()
+extern "C" void Game_Shutdown(void)
 {
     GXDrawDone();
     PcbComm_Shutdown();
@@ -403,11 +399,6 @@ static inline void Shutdown()
     memset(tail,0,256);
     *(int *)tail=1;
     AmBoot_Reboot(0,tail);
-}
-
-extern "C" void Game_Shutdown(void)
-{
-    Shutdown();
 }
 
 extern "C" void Frame_Begin(void)
@@ -437,11 +428,11 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
     }
 }
 
-static inline void PostDrawOverlay()
+extern "C" void Frame_PostDrawOverlay(void)
 {
     if (g_bootStatsOverlay==1) {
-        OverlayText(1,12,28,"MAIN  BD ID %s",&g_bootState.serial);
-        OverlayText(1,12,29,"MEDIA BD ID %s",&g_bootState.mbSerial);
+        OverlayText(1,12,28,"MAIN  BD ID %s",g_bootState.serial);
+        OverlayText(1,12,29,"MEDIA BD ID %s",g_bootState.mbSerial);
     }
     GXDrawDone();
     ZProbe_SampleAll();
@@ -452,12 +443,7 @@ static inline void PostDrawOverlay()
     GXInvalidateTexAll();
 }
 
-extern "C" void Frame_PostDrawOverlay(void)
-{
-    PostDrawOverlay();
-}
-
-static inline void UpdatePerFrameState()
+extern "C" void Frame_UpdatePerFrameState(void)
 {
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (card) {
@@ -475,11 +461,6 @@ static inline void UpdatePerFrameState()
     ClSound_Update();
     FrameUpdate();
     CreditMgr_PollInsertAndPlay(0);
-}
-
-extern "C" void Frame_UpdatePerFrameState(void)
-{
-    UpdatePerFrameState();
 }
 
 /* Its 0.0f is the pool entry 0x806D22A0, inside this file's pool. */
@@ -523,13 +504,13 @@ extern "C" unsigned char ServiceButton_Handler() {
             while (menu->pageId!=0x20) {
                 Timer_Decrement();
                 PCBComm_Process(1,1);
-                PostDrawOverlay();
-                UpdatePerFrameState();
+                Frame_PostDrawOverlay();
+                Frame_UpdatePerFrameState();
                 menu->Update();
                 menu->Draw();
             }
             delete menu;
-            Shutdown();
+            Game_Shutdown();
             return 0;
         }
     } else if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)) {
@@ -537,8 +518,8 @@ extern "C" unsigned char ServiceButton_Handler() {
         for (int i=0;i<6;i++) {
             Timer_Decrement();
             PCBComm_Process(1,1);
-            PostDrawOverlay();
-            UpdatePerFrameState();
+            Frame_PostDrawOverlay();
+            Frame_UpdatePerFrameState();
         }
         return 1;
     }

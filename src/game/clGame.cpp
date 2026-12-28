@@ -4451,7 +4451,7 @@ clGame::clGame() {
     ItemTable_PopulateAliasedSlots();
     if (g_displayContextBanksInit != 1) {
         for (int bank = 0; bank <= 3; ++bank) {
-            char cabinet = g_backupData.cabinet;
+            char cabinet = g_backupData.options.cabinet;
             char fill = cabinet - 1;
             memset(g_displayContextBanks + bank * 0x8000, fill, 0x8000);
         }
@@ -6465,7 +6465,7 @@ void SetRaceResultLatestPtr(void *p)
 
 int GetDisplayBufferIndex(void)
 {
-    return g_backupData.cabinet - 1;
+    return g_backupData.options.cabinet - 1;
 }
 
 void *GetDisplayContext(int i)

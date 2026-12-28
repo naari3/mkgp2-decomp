@@ -1,3 +1,6 @@
+/* clCSPartsChallenge : clCSPartsInerface, the cup trophy part of the result
+ * screen (0x8013EC58..0x8014017C). Built with -RTTI on -inline deferred: the
+ * unit emits the base list, vtable, names and records of the class. */
 #include "game/misc3d/Draw2D.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CourseTables.h"
@@ -29,11 +32,6 @@ extern "C" {
 /* --- owned .rodata 0x80360498..0x803604F8 (tools/own_data.py) --- */
 extern const int g_resultCupModelRes[8][2] = { 2720, 2721, 2692, 2693, 2678, 2679, 2734, 2735, 2706, 2707, 2752, 2753, 2772, 2773, 2762, 2763 };
 extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288, 5290, 5289 };
-/*
- * clCSPartsChallenge : clCSPartsInerface, the cup trophy part of the result
- * screen (0x8013EC58..0x8014017C). Built with -RTTI on -inline deferred: the
- * unit emits the base list, vtable, names and records of the class.
- */
 } /* extern "C" */
 
 struct InputManager;
@@ -45,8 +43,6 @@ int sResultFxGroup0Id = 126;
 int sResultFxGroup2Id = 67;
 int sResultFxGroup1Id = 335;
 }
-
-/* The cup trophy shown on the result screen. */
 
 /* Deferred unit: the definitions run from the last function in the binary
  * (the constructor) to the first (Draw). */
@@ -330,7 +326,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
     TextManager t1;
     TextManager t2;
     s = 0.1f * (1.0f - fade) + 1.0f;
-    if (g_backupData.region == 0) {
+    if (g_backupData.options.region == 0) {
         t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
         t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
         t2.SetTexture("");

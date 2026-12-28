@@ -1506,7 +1506,8 @@ PcbLink), TexMgr.cpp (+ TexMgr_ApplyAlign), PlayerData_GrantItem.c
 Backup.c (12-18, lane 2): Backup_LoadFromMemoryOrInit + PublishShadowCopy +
 GetMinutesSinceBoot + card_backup (card.c). g_backupData and
 g_backupShadowCopy are BackupData now; the publish code reads the packed
-`BackupWords` view through `BACKUP_WORDS(obj)` (game/BackupShadowCopy.h).
+`BackupWords` view through `BACKUP_WORDS(obj)` (game/BackupShadowCopy.h; gone
+since 12-28, it was a plain struct assignment, see "What turned the last files round").
 PublishShadowCopy's `time` store has to go through that view as well, or
 &g_backupData is not kept in r14 across OSGetTime. Then TaRecord.c,
 Backup_Clear.c, OperationClock.cpp (C in `extern "C"`),
@@ -14829,12 +14830,10 @@ of address order. The functions come out in the order the class declares them.
 
 `python3 -I tools/helpers/reverse_check.py UNIT` shows whether a file turns.
 Its verdict on RTTI names is stricter than main.dol, so build before giving up.
-Still in address order (11): CardSaveData_Parser, clFloatCntSchedule, DVDLoad,
-playcamera, SpriteHandle, clNormal3D, MnCardSys, CarBodyDamage,
-Backup, mapeffect, Sprite. clFloatCntSchedule is probably no
-file at all: its destructors are weak copies that a dropped function of the
-file in front (clMnSetting) left; put there, the code agrees and only the
-order of the five tables does not.
+Still in address order (3, 12-28 11:20Z): CardSaveData_Parser, DVDLoad,
+clNormal3D. clFloatCntSchedule was one, with its two destructors as
+strong functions; both are inline, and its own functions (a constructor and a
+destructor of an owner) are dropped.
 clNormal3D turns once Object_CopyFieldsRotPosScale is a plain function behind
 BlendQuatLerp and BlendQuatLerp stays a call; it is 13 statements short of that
 (3 with HSD_JObjGetRotation written out twice).
@@ -14914,3 +14913,39 @@ ones are passed by `const unsigned int &`.
 The reaction ticks of the items (`*_OrbitBack`, `*_TetherToKart`) are nearly
 the same in 40 files, but each file has its own function in the image, so they
 are real copies; a shared header inline does not match.
+
+## What turned the last files round (12-28 11:20Z)
+
+Backup, BootDispatcher, playcamera, SpriteHandle, mapeffect, CarBodyDamage and
+Sprite were turned after these were known:
+
+- A C++ struct assignment is a memberwise copy: it skips alignment holes and
+  copies each nested struct as one block. A routine that copies field by field
+  and leaves the holes out is one `a = b;` (Backup's publish, BootDispatcher's
+  AmInfo). Read the types from it: a run of bytes copied in words is a nested
+  struct (BackupGameOptions, BackupSoundOptions, ...), and an array copied as
+  a block sits in one (`BackupSchedule`). Named padding is copied, so leave it
+  out, or use an unnamed bit-field (`int : 32;`) where another compiler needs it.
+- A small function that is called where it should be expanded can mark a file
+  boundary (Sprite.cpp / SpriteAnimData.cpp). Check the split against the
+  8-alignment and the order of .sbss, .sdata and .sdata2.
+- The class's tables are emitted with its first virtual function *declared* in
+  the class that is not inline and not pure. In a derived class the
+  declaration order is free, the slots stay the inherited ones, so tables at
+  the wrong place can mean another declaration order (CarBodyDamage: Tick
+  before Init and the destructor). A class that has no such function has weak
+  tables; they come after the first strong one, in the order of need, bases
+  after the derived ones.
+- An `inline` function defined in the .cpp is written out behind the first function
+  that calls it; one that only a vtable needs comes at the end of the file. A
+  weak table whose destructor stands in the middle of the file therefore shows
+  a dropped function that deletes such an object (MnCardSys).
+- Under `-sym on` the functions of an included file come after those of the
+  .cpp. The same place holds inline functions of a header that are too long to
+  expand (Mtx34_Orthonormalize, AccumTimer): they are not the file's own.
+- A constant table or zero vector out of place in .rodata/.sdata2 is the
+  initializer of a local variable of the function that uses it.
+- A `static` copy that only one exported function wraps is that exported
+  function; its other callers call the exported one and get it expanded.
+- After turning a file, the "@N" keys in tools/extab_user_renames.json have
+  other numbers.

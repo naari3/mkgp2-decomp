@@ -54,7 +54,7 @@ clFlowEntryBT::clFlowEntryBT() {
     icon->SetAnimParam(6936, g_entryBTPeerAnimIds[peerCount]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         takeCard = 0;
-    } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
+    } else if (!g_backupData.options.cardRwAvailable || !g_backupData.options.cardRw) {
         takeCard = 0;
     }
     if (teSingleton<clMenuInput>::GetInstance()) {

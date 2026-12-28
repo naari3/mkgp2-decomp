@@ -1115,7 +1115,7 @@ extern "C"{
 
 
 /* ==== CameraTest_Page (0x8007044C) ==== */
-/* The camera test edits BackupData::namCamOffsetY ("V POSITION", -12..12,
+/* The camera test edits BackupData::panel.namCamOffsetY ("V POSITION", -12..12,
  * drawn negated) and namCamOffsetX ("H POSITION", -16..16). */
 extern "C"{
 
@@ -1190,7 +1190,7 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
             continue;
         }
         int color = 7;
-        if (i == 6 && (self->data->cardRwAvailable == 0 || self->data->cardRw == 0)) {
+        if (i == 6 && (self->data->options.cardRwAvailable == 0 || self->data->options.cardRw == 0)) {
             color = 8;
         }
         if (self->text != 0) {
@@ -1263,7 +1263,7 @@ clTestMode::clTestMode(int pageId_)
     this->subCursor = 0;
     this->sub = 0;
     this->data = &g_backupData;
-    this->variant = g_backupData.region;
+    this->variant = g_backupData.options.region;
     this->state = -2;
     this->ready = 0;
     this->status = 1;
@@ -1340,8 +1340,8 @@ int GameTestTopMenu_Page(TestPage *self, int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         player = GetInputManager()->GetPlayer(0);
         if (player->IsPressed(0x800)) {
-            signed char rwAvailable = (signed char)self->data->cardRwAvailable;
-            signed char rwOn = (signed char)self->data->cardRw;
+            signed char rwAvailable = (signed char)self->data->options.cardRwAvailable;
+            signed char rwOn = (signed char)self->data->options.cardRw;
             self->blink = 0x1F;
             if (++self->pageCursor > 10) {
                 self->pageCursor = 0;
@@ -1394,65 +1394,65 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
         if (GameSetting_Pressed(pl, 0x800)) {
             self->blink = 0x1F;
             if (++self->cursor > 7) self->cursor = 0;
-            if (self->data->cabinet != 1 && self->cursor == 5) ++self->cursor;
+            if (self->data->options.cabinet != 1 && self->cursor == 5) ++self->cursor;
         }
-        if (self->data->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
-            self->data->cardRwAvailable = PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw ? 1 : 0;
-            self->data->vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
+        if (self->data->options.cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
+            self->data->options.cardRwAvailable = PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw ? 1 : 0;
+            self->data->options.vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
         if (GameSetting_Pressed(pl, 0x1000)) {
             if (self->cursor == 0) {
                 cs = self->data;
-                if (++cs->cabinet > 4) self->data->cabinet = 1;
+                if (++cs->options.cabinet > 4) self->data->options.cabinet = 1;
             }
             if (self->cursor == 1) {
                 cs = self->data;
-                if (cs->cardRw != 0)
-                    cs->cardRw = 0;
+                if (cs->options.cardRw != 0)
+                    cs->options.cardRw = 0;
                 else
-                    cs->cardRw = 1;
+                    cs->options.cardRw = 1;
             }
             if (self->cursor == 2) {
                 cs = self->data;
-                cs->steeringPower = (cs->steeringPower + 1) % 3;
+                cs->options.steeringPower = (cs->options.steeringPower + 1) % 3;
             }
             if (self->cursor == 3) {
                 cs = self->data;
-                if (cs->camera != 0)
-                    cs->camera = 0;
+                if (cs->options.camera != 0)
+                    cs->options.camera = 0;
                 else
-                    cs->camera = 1;
+                    cs->options.camera = 1;
             }
             if (self->cursor == 4) {
                 cs = self->data;
-                if (cs->coin != 0)
-                    cs->coin = 0;
+                if (cs->options.coin != 0)
+                    cs->options.coin = 0;
                 else
-                    cs->coin = 1;
+                    cs->options.coin = 1;
             }
             if (self->cursor == 5) {
                 cs = self->data;
-                if (cs->vsBonus != 0)
-                    cs->vsBonus = 0;
+                if (cs->options.vsBonus != 0)
+                    cs->options.vsBonus = 0;
                 else
-                    cs->vsBonus = 1;
+                    cs->options.vsBonus = 1;
             }
             if (self->cursor == 6) {
                 cs = self->data;
-                if (cs->itemButtonBlue != 0) {
-                    if (cs->itemButtonRed != 0)
-                        cs->itemButtonRed = 0;
+                if (cs->panel.itemButtonBlue != 0) {
+                    if (cs->panel.itemButtonRed != 0)
+                        cs->panel.itemButtonRed = 0;
                     else {
-                        cs->itemButtonBlue = 0;
-                        self->data->itemButtonRed = 1;
+                        cs->panel.itemButtonBlue = 0;
+                        self->data->panel.itemButtonRed = 1;
                     }
                 } else
-                    cs->itemButtonBlue = 1;
+                    cs->panel.itemButtonBlue = 1;
             }
             if (self->cursor == 7) {
-                CardRwAvailable_Set(self->data->cardRwAvailable);
-                CardRwOff_Set(self->data->cardRw == 0 ? 1 : 0);
-                CameraOff_Set(self->data->camera == 0 ? 1 : 0);
+                CardRwAvailable_Set(self->data->options.cardRwAvailable);
+                CardRwOff_Set(self->data->options.cardRw == 0 ? 1 : 0);
+                CameraOff_Set(self->data->options.camera == 0 ? 1 : 0);
                 Backup_PublishShadowCopy_Inline();
                 PcbIdToIpAndModify(0);
                 self->next = TESTPAGE_TOP;
@@ -1469,62 +1469,62 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
             } else {
                 DrawText(self->text, 0x150, 0x60, 7, 1.0f, "ON %d", joined);
             }
-            if (self->data->cabinet == 1) {
-                DrawText(self->text, 0x15e, 0x90, 2, 1.0f, "%d", self->data->cabinet);
+            if (self->data->options.cabinet == 1) {
+                DrawText(self->text, 0x15e, 0x90, 2, 1.0f, "%d", self->data->options.cabinet);
             } else {
-                DrawText(self->text, 0x15e, 0x90, 4, 1.0f, "%d", self->data->cabinet);
+                DrawText(self->text, 0x15e, 0x90, 4, 1.0f, "%d", self->data->options.cabinet);
             }
-            if (self->data->cardRwAvailable == 1) {
+            if (self->data->options.cardRwAvailable == 1) {
                 if (self->cursor != 1 || self->blink <= 0x1E) {
                     DrawText(self->text, 0x2a, 0xc0, 7, 1.0f, "CARD R/W");
                 }
-                if (self->data->cardRw != 0) {
+                if (self->data->options.cardRw != 0) {
                     DrawText(self->text, 0x15e, 0xc0, 2, 1.0f, "ON");
                 } else {
                     DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, "OFF");
                 }
             } else {
-                if (self->data->cardRw != 0) {
+                if (self->data->options.cardRw != 0) {
                     DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, "CARD R/W              ON");
                 } else {
                     DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, "CARD R/W              OFF");
                 }
             }
-            if (self->data->steeringPower == 0) {
+            if (self->data->options.steeringPower == 0) {
                 DrawText(self->text, 0x15e, 0xd8, 4, 1.0f, "OFF");
-            } else if (self->data->steeringPower == 1) {
+            } else if (self->data->options.steeringPower == 1) {
                 DrawText(self->text, 0x15e, 0xd8, 4, 1.0f, "ON [LIGHT]");
             } else {
                 DrawText(self->text, 0x15e, 0xd8, 2, 1.0f, "ON [NORMAL]");
             }
-            if (self->data->camera != 0) {
+            if (self->data->options.camera != 0) {
                 DrawText(self->text, 0x15e, 0xf0, 2, 1.0f, "ON");
             } else {
                 DrawText(self->text, 0x15e, 0xf0, 4, 1.0f, "OFF");
             }
-            if (self->data->coin != 0) {
+            if (self->data->options.coin != 0) {
                 DrawText(self->text, 0x15e, 0x108, 2, 1.0f, "100 YEN");
             } else {
                 DrawText(self->text, 0x15e, 0x108, 4, 1.0f, "1 COIN");
             }
-            if (self->data->cabinet == 1) {
+            if (self->data->options.cabinet == 1) {
                 if (self->cursor != 5 || self->blink <= 0x1E) {
                     DrawText(self->text, 0x2a, 0x120, 7, 1.0f, "VS BONUS");
                 }
-                if (self->data->vsBonus != 0) {
+                if (self->data->options.vsBonus != 0) {
                     DrawText(self->text, 0x15e, 0x120, 4, 1.0f, "ON");
                 } else {
                     DrawText(self->text, 0x15e, 0x120, 2, 1.0f, "OFF");
                 }
             } else {
-                if (self->data->vsBonus != 0) {
+                if (self->data->options.vsBonus != 0) {
                     DrawText(self->text, 0x2a, 0x120, 3, 1.0f, "VS BONUS              ON");
                 } else {
                     DrawText(self->text, 0x2a, 0x120, 3, 1.0f, "VS BONUS              OFF");
                 }
             }
-            if (self->data->itemButtonBlue != 0) {
-                if (self->data->itemButtonRed != 0) {
+            if (self->data->panel.itemButtonBlue != 0) {
+                if (self->data->panel.itemButtonRed != 0) {
                     DrawText(self->text, 0x15e, 0x138, 2, 1.0f, "BLUE&RED");
                 } else {
                     DrawText(self->text, 0x15e, 0x138, 4, 1.0f, "BLUE");
@@ -1549,74 +1549,74 @@ int GameSetting_Page_VariantB(TestPage *self, int phase, int startCursor)
         if (GameSetting_Pressed(pl, 0x800)) {
             self->blink = 0x1F;
             if (++self->cursor > 8) self->cursor = 0;
-            if (self->data->cabinet != 1 && self->cursor == 1) ++self->cursor;
-            if (self->data->cardRwAvailable == 0 && self->cursor == 2) ++self->cursor;
-            if (self->data->cabinet != 1 && self->cursor == 6) ++self->cursor;
+            if (self->data->options.cabinet != 1 && self->cursor == 1) ++self->cursor;
+            if (self->data->options.cardRwAvailable == 0 && self->cursor == 2) ++self->cursor;
+            if (self->data->options.cabinet != 1 && self->cursor == 6) ++self->cursor;
         }
-        if (self->data->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
-            self->data->cardRwAvailable = PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw ? 1 : 0;
-            self->data->vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
+        if (self->data->options.cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
+            self->data->options.cardRwAvailable = PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw ? 1 : 0;
+            self->data->options.vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
         if (GameSetting_Pressed(pl, 0x1000)) {
             if (self->cursor == 0) {
                 cs = self->data;
-                if (++cs->cabinet > 4) self->data->cabinet = 1;
+                if (++cs->options.cabinet > 4) self->data->options.cabinet = 1;
             }
-            if (self->cursor == 1 && self->data->cabinet == 1) {
+            if (self->cursor == 1 && self->data->options.cabinet == 1) {
                 cs = self->data;
-                if (cs->cardRwAvailable != 0)
-                    cs->cardRwAvailable = 0;
+                if (cs->options.cardRwAvailable != 0)
+                    cs->options.cardRwAvailable = 0;
                 else
-                    cs->cardRwAvailable = 1;
+                    cs->options.cardRwAvailable = 1;
             }
             if (self->cursor == 2) {
                 cs = self->data;
-                if (cs->cardRw != 0)
-                    cs->cardRw = 0;
+                if (cs->options.cardRw != 0)
+                    cs->options.cardRw = 0;
                 else
-                    cs->cardRw = 1;
+                    cs->options.cardRw = 1;
             }
             if (self->cursor == 3) {
                 cs = self->data;
-                cs->steeringPower = (cs->steeringPower + 1) % 3;
+                cs->options.steeringPower = (cs->options.steeringPower + 1) % 3;
             }
             if (self->cursor == 4) {
                 cs = self->data;
-                if (cs->camera != 0)
-                    cs->camera = 0;
+                if (cs->options.camera != 0)
+                    cs->options.camera = 0;
                 else
-                    cs->camera = 1;
+                    cs->options.camera = 1;
             }
             if (self->cursor == 5) {
                 cs = self->data;
-                if (cs->speedKmh != 0)
-                    cs->speedKmh = 0;
+                if (cs->options.speedKmh != 0)
+                    cs->options.speedKmh = 0;
                 else
-                    cs->speedKmh = 1;
+                    cs->options.speedKmh = 1;
             }
             if (self->cursor == 6) {
                 cs = self->data;
-                if (cs->vsBonus != 0)
-                    cs->vsBonus = 0;
+                if (cs->options.vsBonus != 0)
+                    cs->options.vsBonus = 0;
                 else
-                    cs->vsBonus = 1;
+                    cs->options.vsBonus = 1;
             }
             if (self->cursor == 7) {
                 cs = self->data;
-                if (cs->itemButtonBlue != 0) {
-                    if (cs->itemButtonRed != 0)
-                        cs->itemButtonRed = 0;
+                if (cs->panel.itemButtonBlue != 0) {
+                    if (cs->panel.itemButtonRed != 0)
+                        cs->panel.itemButtonRed = 0;
                     else {
-                        cs->itemButtonBlue = 0;
-                        self->data->itemButtonRed = 1;
+                        cs->panel.itemButtonBlue = 0;
+                        self->data->panel.itemButtonRed = 1;
                     }
                 } else
-                    cs->itemButtonBlue = 1;
+                    cs->panel.itemButtonBlue = 1;
             }
             if (self->cursor == 8) {
-                CardRwAvailable_Set(self->data->cardRwAvailable);
-                CardRwOff_Set(self->data->cardRw == 0 ? 1 : 0);
-                CameraOff_Set(self->data->camera == 0 ? 1 : 0);
+                CardRwAvailable_Set(self->data->options.cardRwAvailable);
+                CardRwOff_Set(self->data->options.cardRw == 0 ? 1 : 0);
+                CameraOff_Set(self->data->options.camera == 0 ? 1 : 0);
                 Backup_PublishShadowCopy_Inline();
                 PcbIdToIpAndModify(0);
                 self->next = TESTPAGE_TOP;
@@ -1633,78 +1633,78 @@ int GameSetting_Page_VariantB(TestPage *self, int phase, int startCursor)
             } else {
                 DrawText(self->text, 0x150, 0x60, 7, 1.0f, "ON %d", joined);
             }
-            if (self->data->cabinet == 1) {
-                DrawText(self->text, 0x15e, 0x90, 2, 1.0f, "%d", self->data->cabinet);
+            if (self->data->options.cabinet == 1) {
+                DrawText(self->text, 0x15e, 0x90, 2, 1.0f, "%d", self->data->options.cabinet);
             } else {
-                DrawText(self->text, 0x15e, 0x90, 4, 1.0f, "%d", self->data->cabinet);
+                DrawText(self->text, 0x15e, 0x90, 4, 1.0f, "%d", self->data->options.cabinet);
             }
-            if (self->data->cabinet == 1) {
+            if (self->data->options.cabinet == 1) {
                 if (self->cursor != 1 || self->blink <= 0x1E) {
                     DrawText(self->text, 0x2a, 0xc0, 7, 1.0f, "GAME MODE");
                 }
-                if (self->data->cardRwAvailable != 0) {
+                if (self->data->options.cardRwAvailable != 0) {
                     DrawText(self->text, 0x15e, 0xc0, 2, 1.0f, "CARD GAME");
                 } else {
                     DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, "NON CARD GAME");
                 }
             } else {
-                if (self->data->cardRwAvailable != 0) {
+                if (self->data->options.cardRwAvailable != 0) {
                     DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, "GAME MODE             CARD GAME");
                 } else {
                     DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, "GAME MODE             NON CARD GAME");
                 }
             }
-            if (self->data->cardRwAvailable == 1) {
+            if (self->data->options.cardRwAvailable == 1) {
                 if (self->cursor != 2 || self->blink <= 0x1E) {
                     DrawText(self->text, 0x2a, 0xd8, 7, 1.0f, "CARD R/W");
                 }
-                if (self->data->cardRw != 0) {
+                if (self->data->options.cardRw != 0) {
                     DrawText(self->text, 0x15e, 0xd8, 2, 1.0f, "ON");
                 } else {
                     DrawText(self->text, 0x15e, 0xd8, 4, 1.0f, "OFF");
                 }
             } else {
-                if (self->data->cardRw != 0) {
+                if (self->data->options.cardRw != 0) {
                     DrawText(self->text, 0x2a, 0xd8, 3, 1.0f, "CARD R/W              ON");
                 } else {
                     DrawText(self->text, 0x2a, 0xd8, 3, 1.0f, "CARD R/W              OFF");
                 }
             }
-            if (self->data->steeringPower == 0) {
+            if (self->data->options.steeringPower == 0) {
                 DrawText(self->text, 0x15e, 0xf0, 4, 1.0f, "OFF");
-            } else if (self->data->steeringPower == 1) {
+            } else if (self->data->options.steeringPower == 1) {
                 DrawText(self->text, 0x15e, 0xf0, 4, 1.0f, "ON [LIGHT]");
             } else {
                 DrawText(self->text, 0x15e, 0xf0, 2, 1.0f, "ON [NORMAL]");
             }
-            if (self->data->camera != 0) {
+            if (self->data->options.camera != 0) {
                 DrawText(self->text, 0x15e, 0x108, 2, 1.0f, "ON");
             } else {
                 DrawText(self->text, 0x15e, 0x108, 4, 1.0f, "OFF");
             }
-            if (self->data->speedKmh != 0) {
+            if (self->data->options.speedKmh != 0) {
                 DrawText(self->text, 0x15e, 0x120, 2, 1.0f, "KM/H");
             } else {
                 DrawText(self->text, 0x15e, 0x120, 4, 1.0f, "MPH");
             }
-            if (self->data->cabinet == 1) {
+            if (self->data->options.cabinet == 1) {
                 if (self->cursor != 6 || self->blink <= 0x1E) {
                     DrawText(self->text, 0x2a, 0x138, 7, 1.0f, "VS BONUS");
                 }
-                if (self->data->vsBonus != 0) {
+                if (self->data->options.vsBonus != 0) {
                     DrawText(self->text, 0x15e, 0x138, 4, 1.0f, "ON");
                 } else {
                     DrawText(self->text, 0x15e, 0x138, 2, 1.0f, "OFF");
                 }
             } else {
-                if (self->data->vsBonus != 0) {
+                if (self->data->options.vsBonus != 0) {
                     DrawText(self->text, 0x2a, 0x138, 3, 1.0f, "VS BONUS              ON");
                 } else {
                     DrawText(self->text, 0x2a, 0x138, 3, 1.0f, "VS BONUS              OFF");
                 }
             }
-            if (self->data->itemButtonBlue != 0) {
-                if (self->data->itemButtonRed != 0) {
+            if (self->data->panel.itemButtonBlue != 0) {
+                if (self->data->panel.itemButtonRed != 0) {
                     DrawText(self->text, 0x15e, 0x150, 2, 1.0f, "BLUE&RED");
                 } else {
                     DrawText(self->text, 0x15e, 0x150, 4, 1.0f, "BLUE");
@@ -1729,55 +1729,55 @@ int GameSetting_Page_VariantA(TestPage *self, int phase, int startCursor)
         if (GameSetting_Pressed(pl, 0x800)) {
             self->blink = 0x1F;
             if (++self->cursor > 6) self->cursor = 0;
-            if (self->data->cabinet != 1 && self->cursor == 4) ++self->cursor;
+            if (self->data->options.cabinet != 1 && self->cursor == 4) ++self->cursor;
         }
-        if (self->data->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
-            self->data->vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
+        if (self->data->options.cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
+            self->data->options.vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
         if (GameSetting_Pressed(pl, 0x1000)) {
             if (self->cursor == 0) {
                 cs = self->data;
-                if (++cs->cabinet > 4) self->data->cabinet = 1;
+                if (++cs->options.cabinet > 4) self->data->options.cabinet = 1;
             }
             if (self->cursor == 1) {
                 cs = self->data;
-                cs->steeringPower = (cs->steeringPower + 1) % 3;
+                cs->options.steeringPower = (cs->options.steeringPower + 1) % 3;
             }
             if (self->cursor == 2) {
                 cs = self->data;
-                if (cs->camera != 0)
-                    cs->camera = 0;
+                if (cs->options.camera != 0)
+                    cs->options.camera = 0;
                 else
-                    cs->camera = 1;
+                    cs->options.camera = 1;
             }
             if (self->cursor == 3) {
                 cs = self->data;
-                if (cs->speedKmh != 0)
-                    cs->speedKmh = 0;
+                if (cs->options.speedKmh != 0)
+                    cs->options.speedKmh = 0;
                 else
-                    cs->speedKmh = 1;
+                    cs->options.speedKmh = 1;
             }
             if (self->cursor == 4) {
                 cs = self->data;
-                if (cs->vsBonus != 0)
-                    cs->vsBonus = 0;
+                if (cs->options.vsBonus != 0)
+                    cs->options.vsBonus = 0;
                 else
-                    cs->vsBonus = 1;
+                    cs->options.vsBonus = 1;
             }
             if (self->cursor == 5) {
                 cs = self->data;
-                if (cs->itemButtonBlue != 0) {
-                    if (cs->itemButtonRed != 0)
-                        cs->itemButtonRed = 0;
+                if (cs->panel.itemButtonBlue != 0) {
+                    if (cs->panel.itemButtonRed != 0)
+                        cs->panel.itemButtonRed = 0;
                     else {
-                        cs->itemButtonBlue = 0;
-                        self->data->itemButtonRed = 1;
+                        cs->panel.itemButtonBlue = 0;
+                        self->data->panel.itemButtonRed = 1;
                     }
                 } else
-                    cs->itemButtonBlue = 1;
+                    cs->panel.itemButtonBlue = 1;
             }
             if (self->cursor == 6) {
-                CameraOff_Set(self->data->camera == 0 ? 1 : 0);
+                CameraOff_Set(self->data->options.camera == 0 ? 1 : 0);
                 Backup_PublishShadowCopy_Inline();
                 PcbIdToIpAndModify(0);
                 self->next = TESTPAGE_TOP;
@@ -1794,46 +1794,46 @@ int GameSetting_Page_VariantA(TestPage *self, int phase, int startCursor)
             } else {
                 DrawText(self->text, 0x150, 0x60, 7, 1.0f, "ON %d", joined);
             }
-            if (self->data->cabinet == 1) {
-                DrawText(self->text, 0x15e, 0x90, 2, 1.0f, "%d", self->data->cabinet);
+            if (self->data->options.cabinet == 1) {
+                DrawText(self->text, 0x15e, 0x90, 2, 1.0f, "%d", self->data->options.cabinet);
             } else {
-                DrawText(self->text, 0x15e, 0x90, 4, 1.0f, "%d", self->data->cabinet);
+                DrawText(self->text, 0x15e, 0x90, 4, 1.0f, "%d", self->data->options.cabinet);
             }
-            if (self->data->steeringPower == 0) {
+            if (self->data->options.steeringPower == 0) {
                 DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, "OFF");
-            } else if (self->data->steeringPower == 1) {
+            } else if (self->data->options.steeringPower == 1) {
                 DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, "ON [LIGHT]");
             } else {
                 DrawText(self->text, 0x15e, 0xc0, 2, 1.0f, "ON [NORMAL]");
             }
-            if (self->data->camera != 0) {
+            if (self->data->options.camera != 0) {
                 DrawText(self->text, 0x15e, 0xd8, 2, 1.0f, "ON");
             } else {
                 DrawText(self->text, 0x15e, 0xd8, 4, 1.0f, "OFF");
             }
-            if (self->data->speedKmh != 0) {
+            if (self->data->options.speedKmh != 0) {
                 DrawText(self->text, 0x15e, 0xf0, 4, 1.0f, "KM/H");
             } else {
                 DrawText(self->text, 0x15e, 0xf0, 2, 1.0f, "MPH");
             }
-            if (self->data->cabinet == 1) {
+            if (self->data->options.cabinet == 1) {
                 if (self->cursor != 4 || self->blink <= 0x1E) {
                     DrawText(self->text, 0x2a, 0x108, 7, 1.0f, "VS BONUS");
                 }
-                if (self->data->vsBonus != 0) {
+                if (self->data->options.vsBonus != 0) {
                     DrawText(self->text, 0x15e, 0x108, 4, 1.0f, "ON");
                 } else {
                     DrawText(self->text, 0x15e, 0x108, 2, 1.0f, "OFF");
                 }
             } else {
-                if (self->data->vsBonus != 0) {
+                if (self->data->options.vsBonus != 0) {
                     DrawText(self->text, 0x2a, 0x108, 3, 1.0f, "VS BONUS              ON");
                 } else {
                     DrawText(self->text, 0x2a, 0x108, 3, 1.0f, "VS BONUS              OFF");
                 }
             }
-            if (self->data->itemButtonBlue != 0) {
-                if (self->data->itemButtonRed != 0) {
+            if (self->data->panel.itemButtonBlue != 0) {
+                if (self->data->panel.itemButtonRed != 0) {
                     DrawText(self->text, 0x15e, 0x120, 2, 1.0f, "BLUE&RED");
                 } else {
                     DrawText(self->text, 0x15e, 0x120, 4, 1.0f, "BLUE");
@@ -2194,22 +2194,22 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
             if (pl->IsPressed(0x800)) {
                 if (self->cursor == 0) {
                     if (self->timer == 0) {
-                        if (--self->data->namCamOffsetY < -12) {
-                            self->data->namCamOffsetY = -12;
+                        if (--self->data->panel.namCamOffsetY < -12) {
+                            self->data->panel.namCamOffsetY = -12;
                         }
                     } else {
-                        if (++self->data->namCamOffsetY > 12) {
-                            self->data->namCamOffsetY = 12;
+                        if (++self->data->panel.namCamOffsetY > 12) {
+                            self->data->panel.namCamOffsetY = 12;
                         }
                     }
                 } else {
                     if (self->timer == 0) {
-                        if (--self->data->namCamOffsetX < -16) {
-                            self->data->namCamOffsetX = -16;
+                        if (--self->data->panel.namCamOffsetX < -16) {
+                            self->data->panel.namCamOffsetX = -16;
                         }
                     } else {
-                        if (++self->data->namCamOffsetX > 16) {
-                            self->data->namCamOffsetX = 16;
+                        if (++self->data->panel.namCamOffsetX > 16) {
+                            self->data->panel.namCamOffsetX = 16;
                         }
                     }
                 }
@@ -2229,10 +2229,10 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
             DrawText(self->text, 0x118, 0x108, 7, 1.0f, "%s", modes[self->sub]);
             colX = 2;
             colY = 2;
-            if (self->data->namCamOffsetY != 12) {
+            if (self->data->panel.namCamOffsetY != 12) {
                 colX = 4;
             }
-            if (self->data->namCamOffsetX != -16) {
+            if (self->data->panel.namCamOffsetX != -16) {
                 colY = 4;
             }
             if (self->timer == -1) {
@@ -2242,14 +2242,14 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
                     DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "V POSITION");
                 }
                 DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "                UP    DOWN    [    ]");
-                DrawText(self->text, 0x2A, 0x150, colX, 1.0f, "                               % 04d", -self->data->namCamOffsetY);
+                DrawText(self->text, 0x2A, 0x150, colX, 1.0f, "                               % 04d", -self->data->panel.namCamOffsetY);
                 if (self->cursor != 1) {
                     DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "H POSITION");
                 } else if (self->blink <= 0x1E) {
                     DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "H POSITION");
                 }
                 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                LEFT  RIGHT   [    ]");
-                DrawText(self->text, 0x2A, 0x168, colY, 1.0f, "                               % 04d", self->data->namCamOffsetX);
+                DrawText(self->text, 0x2A, 0x168, colY, 1.0f, "                               % 04d", self->data->panel.namCamOffsetX);
                 if (self->cursor != 2) {
                     DrawText(self->text, 0x2A, 0x180, 7, 1.0f, "EXIT");
                 } else if (self->blink <= 0x1E) {
@@ -2271,7 +2271,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
                         DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "                      DOWN");
                     }
                 }
-                DrawText(self->text, 0x2A, 0x150, colX, 1.0f, "                               % 04d", -self->data->namCamOffsetY);
+                DrawText(self->text, 0x2A, 0x150, colX, 1.0f, "                               % 04d", -self->data->panel.namCamOffsetY);
                 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "H POSITION                    [    ]");
                 if (self->cursor != 1) {
                     DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                LEFT  RIGHT");
@@ -2287,12 +2287,12 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
                         DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                      RIGHT");
                     }
                 }
-                DrawText(self->text, 0x2A, 0x168, colY, 1.0f, "                               % 04d", self->data->namCamOffsetX);
+                DrawText(self->text, 0x2A, 0x168, colY, 1.0f, "                               % 04d", self->data->panel.namCamOffsetX);
                 DrawText(self->text, 0x2A, 0x180, 7, 1.0f, "EXIT");
             }
             if (g_cameraTestImage != 0) {
                 g_cameraTestImage->Draw(98.0f, 2.0f, 542.0f, 286.0f,
-                    (float)self->data->namCamOffsetX, (float)self->data->namCamOffsetY);
+                    (float)self->data->panel.namCamOffsetX, (float)self->data->panel.namCamOffsetY);
                 SprSlot_ClearAll();
                 g_testModeSprite->AdvanceAnim(0.0165f);
                 g_testModeSprite->Draw();
@@ -2376,13 +2376,13 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
             }
             if (pl->IsPressed(0x1000)) {
                 if (self->cursor == 0) {
-                    if (++self->data->volume > 15) {
-                        self->data->volume = 0;
+                    if (++self->data->sound.volume > 15) {
+                        self->data->sound.volume = 0;
                     }
                 }
                 if (self->cursor == 1) {
-                    if (++self->data->effectsVolume > 15) {
-                        self->data->effectsVolume = 0;
+                    if (++self->data->sound.effectsVolume > 15) {
+                        self->data->sound.effectsVolume = 0;
                     }
                 }
                 if (self->cursor == 6) {
@@ -2402,11 +2402,11 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
             }
             if (pl->IsPressed(0x1000)) {
                 if (self->sub != 0) {
-                    clSound_setSystemVolume((self->data->volume << 7) / 15);
-                    ClSound_SetGameVolume((self->data->volume << 7) / 15);
-                    clSound_setAttractVolume((self->data->effectsVolume << 7) / 15);
-                    ClStream_SetBus0Volume(self->data->soundMode);
-                    ClStream_SetBus1Volume(self->data->soundOption);
+                    clSound_setSystemVolume((self->data->sound.volume << 7) / 15);
+                    ClSound_SetGameVolume((self->data->sound.volume << 7) / 15);
+                    clSound_setAttractVolume((self->data->sound.effectsVolume << 7) / 15);
+                    ClStream_SetBus0Volume(self->data->sound.soundMode);
+                    ClStream_SetBus1Volume(self->data->sound.soundOption);
                     if (self->sub == 3) {
                         ClSound_SetAttractMode(1);
                     } else {
@@ -2445,15 +2445,15 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
         if (self->text != 0) {
             DrawText(self->text, 0x16C, 0x30, 2, 1.0f, "GREEN");
             DrawText(self->text, 0x2A, 0x60, 7, 1.0f, "VOLUME");
-            if (self->data->volume == 12) {
-                DrawText(self->text, 0x1DC, 0x60, 2, 1.0f, "%d", self->data->volume);
+            if (self->data->sound.volume == 12) {
+                DrawText(self->text, 0x1DC, 0x60, 2, 1.0f, "%d", self->data->sound.volume);
             } else {
-                DrawText(self->text, 0x1DC, 0x60, 4, 1.0f, "%d", self->data->volume);
+                DrawText(self->text, 0x1DC, 0x60, 4, 1.0f, "%d", self->data->sound.volume);
             }
-            if (self->data->effectsVolume == 8) {
-                DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, "%d", self->data->effectsVolume);
+            if (self->data->sound.effectsVolume == 8) {
+                DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, "%d", self->data->sound.effectsVolume);
             } else {
-                DrawText(self->text, 0x1DC, 0x78, 4, 1.0f, "%d", self->data->effectsVolume);
+                DrawText(self->text, 0x1DC, 0x78, 4, 1.0f, "%d", self->data->sound.effectsVolume);
             }
             DrawText(self->text, 0x2A, 0x108, 7, 1.0f, "REQUEST");
             if (self->cursor != 6 || self->timer != -1) {
@@ -3808,18 +3808,18 @@ extern "C" int CardCostSetting_Page(TestPage *self, int phase, int startCursor)
         if (pl->IsPressed(0x1000)) {
             if (self->cursor == 0) {
                 cs = self->data;
-                if (cs->freeCardBuy != 0) {
-                    cs->freeCardBuy = 0;
+                if (cs->freeCard.buy != 0) {
+                    cs->freeCard.buy = 0;
                 } else {
-                    cs->freeCardBuy = 1;
+                    cs->freeCard.buy = 1;
                 }
             }
             if (self->cursor == 1) {
                 cs = self->data;
-                if (cs->freeCardRenew != 0) {
-                    cs->freeCardRenew = 0;
+                if (cs->freeCard.renew != 0) {
+                    cs->freeCard.renew = 0;
                 } else {
-                    cs->freeCardRenew = 1;
+                    cs->freeCard.renew = 1;
                 }
             }
             if (self->cursor == 2) {
@@ -3832,12 +3832,12 @@ extern "C" int CardCostSetting_Page(TestPage *self, int phase, int startCursor)
         TestPage_DrawItems(self, g_cardCostItems, self->cursor + 2);
         if (self->text != 0) {
             DrawText(self->text, 0x16C, 0x30, 2, 1.0f, "GREEN");
-            if (self->data->freeCardBuy != 0) {
+            if (self->data->freeCard.buy != 0) {
                 DrawText(self->text, 0x1DC, 0x60, 4, 1.0f, "ON");
             } else {
                 DrawText(self->text, 0x1DC, 0x60, 2, 1.0f, "OFF");
             }
-            if (self->data->freeCardRenew != 0) {
+            if (self->data->freeCard.renew != 0) {
                 DrawText(self->text, 0x1DC, 0x78, 4, 1.0f, "ON");
             } else {
                 DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, "OFF");
@@ -3878,15 +3878,15 @@ extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
         } else {
             if (pl->IsPressed(0x800)) {
                 if (self->sub == 1) {
-                    if (++self->data->schedule[self->cursor].hour > 0x18) {
-                        self->data->schedule[self->cursor].hour = 0;
+                    if (++self->data->schedule.day[self->cursor].hour > 0x18) {
+                        self->data->schedule.day[self->cursor].hour = 0;
                     }
-                } else if ((self->data->schedule[self->cursor].minute += 15) >= 60) {
-                    self->data->schedule[self->cursor].minute = 0;
+                } else if ((self->data->schedule.day[self->cursor].minute += 15) >= 60) {
+                    self->data->schedule.day[self->cursor].minute = 0;
                 }
             }
             if (pl->IsPressed(0x1000)) {
-                if (self->sub == 1 && self->data->schedule[self->cursor].hour == 0) {
+                if (self->sub == 1 && self->data->schedule.day[self->cursor].hour == 0) {
                     self->sub = 0;
                 } else {
                     self->sub = (self->sub + 1) % 3;
@@ -3905,24 +3905,24 @@ extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
                 y = (i + 5) * 24;
                 DrawText(self->text, 0x7E, y, 7, 1.0f, ":");
                 if (i != self->cursor || self->sub != 1 || self->blink <= 0x1E) {
-                    int h = self->data->schedule[i].hour;
-                    if (self->data->schedule[i].hour == 0) {
+                    int h = self->data->schedule.day[i].hour;
+                    if (self->data->schedule.day[i].hour == 0) {
                         DrawText(self->text, 0xE0, y, 7, 1.0f, "OFF");
                     } else {
                         DrawText(self->text, 0xE0, y, 4, 1.0f, "%2d", h);
                     }
                 }
-                if (self->data->schedule[i].hour != 0) {
+                if (self->data->schedule.day[i].hour != 0) {
                     DrawText(self->text, 0xFC, y, 4, 1.0f, ":");
                 }
                 if (i != self->cursor || self->sub != 2 || self->blink <= 0x1E) {
-                    if (self->data->schedule[i].hour != 0) {
-                        DrawText(self->text, 0x10A, y, 4, 1.0f, "%02d", self->data->schedule[i].minute);
+                    if (self->data->schedule.day[i].hour != 0) {
+                        DrawText(self->text, 0x10A, y, 4, 1.0f, "%02d", self->data->schedule.day[i].minute);
                     }
                 }
-                if (self->data->schedule[i].hour != 0) {
-                    int h = self->data->schedule[i].hour;
-                    int m = self->data->schedule[i].minute;
+                if (self->data->schedule.day[i].hour != 0) {
+                    int h = self->data->schedule.day[i].hour;
+                    int m = self->data->schedule.day[i].minute;
                     int startH = h;
                     int startM = m - 10;
                     int endH = h;

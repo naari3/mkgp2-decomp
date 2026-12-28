@@ -272,7 +272,6 @@ void clCSModel::SetAlpha(float a) {
     this->a = a;
 }
 
-/* ---- KartPreview ---- */
 /*
  * Kart/driver preview model shown on the select screens
  * (0x8013C4A4..0x8013D4B0): model wrapper setters, render, anim, dtor

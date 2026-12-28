@@ -212,7 +212,7 @@ g_jumpDistanceStartZone
 g_kartChoiceHomePos
 g_kartChoicePos
 g_kartEnhancedFirstLevelMileage
-g_kartInfoPanelEntries
+g_itemInfoPanelEntries
 g_kartSelectCharaSprites
 g_kartSelectStatTable
 g_kartSlotHitFace
@@ -248,10 +248,10 @@ g_overlayRotation
 g_overlayView
 g_overlayViewMtx
 g_pItemDisplay
-g_pathFollowerAuxAlloc
+g_pathDataAux
 g_pathFollowerCooldown
 g_pathFollowerCooldown2
-g_pathFollowerGlobalAlloc
+g_pathData
 g_pathRuleCount
 g_pathRules
 g_pathSystem

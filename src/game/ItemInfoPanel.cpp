@@ -1,18 +1,18 @@
 /*
- * KartInfoPanel (types/KartInfoPanel.h): the item info panel of the GP
+ * ItemInfoPanel (types/ItemInfoPanel.h): the item info panel of the GP
  * "please" flow.
  */
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/Sprite.h"
-#include "game/types/KartInfoPanel.h"
+#include "game/types/ItemInfoPanel.h"
 #include "game/FlowKartDraw_private.h"
 #include "game/ItemTables.h"
 
 /* The panel kinds (one); the unit's .rodata is this table alone. Defined
  * above its first use, or it would go to .data. */
-const KartInfoEntry g_kartInfoPanelEntries[] = {
+const ItemInfoEntry g_itemInfoPanelEntries[] = {
     { 0x19F, { 0x17A4, 0x1E1D, RES_ITEM_TILE_MIDORI_KOURA }, RES_BLANK, { 0x1ECF, 0x1ED1, 0x1ED3 } },
 };
 
@@ -22,17 +22,17 @@ wchar_t *wmemset(wchar_t *, wchar_t, unsigned long);
 }
 
 static unsigned char HasText(short v);
-static void ResetAlpha(KartInfoPanel *self);
+static void ResetAlpha(ItemInfoPanel *self);
 
-KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanelEntries[k].res, 1, 0)) {
+ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanelEntries[k].res, 1, 0)) {
     int t;
     int i;
     SpriteAnimSample pos;
     Sprite *spr;
 
-    params[0] = g_kartInfoPanelEntries[kind].v[0];
-    params[1] = g_kartInfoPanelEntries[kind].v[1];
-    params[2] = g_kartInfoPanelEntries[kind].v[2];
+    params[0] = g_itemInfoPanelEntries[kind].v[0];
+    params[1] = g_itemInfoPanelEntries[kind].v[1];
+    params[2] = g_itemInfoPanelEntries[kind].v[2];
     layer = 7;
     sprite->SetLayer(layer);
     x = 0.0f;
@@ -43,45 +43,45 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
     spr = sprite.get();
     spr->SetAnimTime(spr->GetLength());
     wmemset(name.buf, 0, 0x21);
-    if (HasText(g_kartInfoPanelEntries[kind].name) == 1) {
-        if (sprite->Sample((int)g_kartInfoPanelEntries[kind].name, &pos) == 1) {
+    if (HasText(g_itemInfoPanelEntries[kind].name) == 1) {
+        if (sprite->Sample((int)g_itemInfoPanelEntries[kind].name, &pos) == 1) {
             name.x = pos.x;
             name.y = pos.y;
         }
     }
     for (i = 0; i < 3; i++) {
         wmemset(subs[i].buf, 0, 0x21);
-        if (HasText(g_kartInfoPanelEntries[kind].text[i]) == 1) {
-            if (sprite->Sample((int)g_kartInfoPanelEntries[kind].text[i], &pos) == 1) {
+        if (HasText(g_itemInfoPanelEntries[kind].text[i]) == 1) {
+            if (sprite->Sample((int)g_itemInfoPanelEntries[kind].text[i], &pos) == 1) {
                 subs[i].x = pos.x;
                 subs[i].y = pos.y;
             }
         }
     }
-    sprite->SetAnimParam(g_kartInfoPanelEntries[kind].name, RES_BLANK);
+    sprite->SetAnimParam(g_itemInfoPanelEntries[kind].name, RES_BLANK);
     for (int j = 0; j < 3; j++) {
-        sprite->SetAnimParam(g_kartInfoPanelEntries[kind].text[j], RES_BLANK);
+        sprite->SetAnimParam(g_itemInfoPanelEntries[kind].text[j], RES_BLANK);
     }
     sprite->SetAnimTime(t);
 }
 
 /* An ordinary function expanded into the constructor (the linker drops its
  * copy): its 1.0f is pooled here, ahead of the constructor's 0.0f. */
-static void ResetAlpha(KartInfoPanel *self) {
+static void ResetAlpha(ItemInfoPanel *self) {
     self->sprite->SetAlpha(1.0f);
     self->alpha = 1.0f;
 }
 
 static unsigned char HasText(short v) { return v >= 0; }
 
-void KartInfoPanel::SetLayerAndSprite(int v) {
+void ItemInfoPanel::SetLayerAndSprite(int v) {
     layer = v;
     sprite->layer = layer;
 }
 
-void KartInfoPanel::SetLayer(int v) { layer = v; }
+void ItemInfoPanel::SetLayer(int v) { layer = v; }
 
-void KartInfoPanel::SetItem(int item, unsigned char loadText) {
+void ItemInfoPanel::SetItem(int item, unsigned char loadText) {
     short v;
     int a;
     int i;
@@ -111,18 +111,18 @@ void KartInfoPanel::SetItem(int item, unsigned char loadText) {
     }
 }
 
-void KartInfoPanel::SetPos(float x, float y) {
+void ItemInfoPanel::SetPos(float x, float y) {
     this->x = x;
     this->y = y;
     sprite.get()->SetPos(this->x, this->y);
 }
 
-void KartInfoPanel::SetAlpha(float v) {
+void ItemInfoPanel::SetAlpha(float v) {
     sprite->alpha = v;
     alpha = v;
 }
 
-static inline void DrawLabel(KartInfoPanel *self, KartInfoLabel *part, unsigned char r, unsigned char g,
+static inline void DrawLabel(ItemInfoPanel *self, ItemInfoLabel *part, unsigned char r, unsigned char g,
                              unsigned char b) {
     float y = self->y + part->y;
     float x = self->x + part->x;
@@ -136,13 +136,13 @@ static inline void DrawLabel(KartInfoPanel *self, KartInfoLabel *part, unsigned 
     TextRenderer_Draw(TextRenderer_GetInstance(), &t, self->layer);
 }
 
-void KartInfoPanel::Draw() {
+void ItemInfoPanel::Draw() {
     sprite->Draw();
-    if ((unsigned char)(g_kartInfoPanelEntries[kind].name >= 0) == 1) {
+    if ((unsigned char)(g_itemInfoPanelEntries[kind].name >= 0) == 1) {
         DrawLabel(this, &name, 0xE0, 0x20, 0x20); /* red */
     }
     for (int i = 0; i < 3; ++i) {
-        if ((unsigned char)(g_kartInfoPanelEntries[kind].text[i] >= 0) == 1) {
+        if ((unsigned char)(g_itemInfoPanelEntries[kind].text[i] >= 0) == 1) {
             DrawLabel(this, &subs[i], 0xFF, 0xFF, 0xFF); /* white */
         }
     }

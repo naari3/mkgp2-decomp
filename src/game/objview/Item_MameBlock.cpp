@@ -102,11 +102,11 @@ void Item_Tick_MameBlock(ItemObject *self) {
 
 static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_ShowFadingIn(self);
         self->subStep++;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_RenderHandheldByCharacter(self, g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
@@ -147,7 +147,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     float step;
     float maxSpeed;
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
@@ -156,7 +156,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         state->timers[1] = 0;
         self->subStep++;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     step = g_ccClass == CCCLASS_50 ? 1.0f : 2.0f;
@@ -228,21 +228,21 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     DrawEffect *effect;
     Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_Stop(self);
         state->u00.count = 3;
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
         case 2:
             break;
-        case 0:
+        case ITEM_STEP_SETUP:
             state->u14.t = 0.0f;
             state->u18.lift = 11.0f;
             state->timers[0] = 20;
             state->u1C.gravity = 0.0f;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             if (state->timers[0] == 0) {
                 self->subStep++;
             }
@@ -319,14 +319,14 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             if (state->u00.count == 0) {
                 state->u14.vy = 2.0f;
             }
             state->timers[0] = 10;
             self->subStep++;
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         if (state->timers[0] == 0) {

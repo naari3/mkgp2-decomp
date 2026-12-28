@@ -11,6 +11,7 @@ typedef struct AmInfo {
     /* 0x06 */ unsigned char mbVer[2];
     /* 0x08 */ unsigned char gameId[8];
     /* 0x10 */ unsigned char commVer;
+    /* 0x11 */ unsigned char unk11;
     /* 0x12 */ unsigned short boardId;
     /* 0x14 */ unsigned char netVer[2];
     /* 0x16 */ unsigned char pad16[2];
@@ -18,7 +19,7 @@ typedef struct AmInfo {
     /* 0x2C */ char mbSerial[0x14];
     /* 0x40 */ unsigned char date[8];
     /* 0x48 */ char netSerial[0x14];
-    /* 0x5C */ unsigned char pad5C[0x84];
+    /* 0x5C */ unsigned int unk5C;
 } AmInfo;
 
 #ifdef __cplusplus

@@ -1,3 +1,6 @@
+/* clCGameKP, 0x8012BF5C..0x801313D0: the Koopa coin challenge
+ * (CUP_KP_CHALLENGE): the coin game, boss Koopa and his fireballs, the coin
+ * shells and the coin particles. */
 #include "game/Clamp.h"
 #include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -24,10 +27,6 @@
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 
-/* Assertion strings used by the JObj helpers. */
-/*
- * 0x8012BF5C..0x801313D0: coin game, boss Koopa, shells and coin particles.
- */
 
 #include "game/singleton.h"
 

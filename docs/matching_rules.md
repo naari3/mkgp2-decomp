@@ -91,6 +91,12 @@ below say the same thing.
   Item_AdvanceTrackedHomingState), which only happens when the later address
   comes earlier in the source. Both are turned; `tools/helpers/reverse_check.py`
   passes for about 120 more. `docs/thread_tips.md`, "A copy of a later function".
+- 2026-12-28 11:20Z: a routine that copies a struct field by field and skips the
+  holes is a plain `a = b;`. Do not write word views or unions for it; group
+  the members that are copied as one block into a nested struct and leave the
+  padding unnamed. Tables at the wrong place: change the declaration order of
+  the virtual functions first. docs/thread_tips.md, "What turned the last
+  files round". Three files are left in address order.
 - 2026-12-28 10:50Z: a small function that the target calls although automatic
   inlining would expand it is not a reason for `noauto`, a pragma, an assumed
   assertion or address order. Try first: a template (generated at the end of

@@ -1,3 +1,7 @@
+/* Terrain flags (TerrainFlags.h): the surface type a flag word maps to
+ * (g_terrainTypeTable, first match wins), its slip and traction factors,
+ * the CUP_DK patch that turns mud splash into water splash, and a debug
+ * name. */
 #include "game/Terrain_FlagsToTypeId.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/GameIds.h"
@@ -17,11 +21,11 @@ TerrainTypeEntry g_terrainTypeTable[9]
         { TERRAINF_KANAAMI1 | TERRAINF_KANAAMI2, TERRAIN_ROAD },
         { TERRAINF_GRASS, TERRAIN_GRASS },
         { TERRAINF_ISIDATAMI, TERRAIN_ROAD },
-        { 0x1000, TERRAIN_ROAD }
+        { 0x1000, TERRAIN_ROAD } /* the flag with no name (TerrainFlags.h) */
     };
 
 /* Terrain_FlagsToDebugString (0x800A5384): debug name for a terrain flag
- * word ("ROAD_ISIDATAMI_..."). In cup 2 a TERRAINF_MUD_SPLASH surface reads as TERRAINF_WATER_SPLASH
+ * word ("ROAD_ISIDATAMI_..."). In CUP_DK a TERRAINF_MUD_SPLASH surface reads as TERRAINF_WATER_SPLASH
  * and the slip bits are remapped. */
 char g_terrainDebugString[0x400];
 extern "C" char *strcat(char *dst, const char *src); /* no game header declares strcat (libc/string.h has strncat only) */

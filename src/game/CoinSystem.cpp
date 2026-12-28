@@ -1,12 +1,3 @@
-#include "game/types/RaceContextSlot.h"
-#include "game/CoinSystem.h"
-#include "game/mapeffect/WeatherSystem.h"
-#include "game/Cull_SphereInFrustum.h"
-#include "game/Scene3D.h"
-#include "game/KartItem.h"
-#include "game/clNormal3D.h"
-#include "game/miyazakishare/DListUtil.h"
-#include "game/voice/RaceVoice.h"
 /*
  * 0x80138CE4..0x80139898: the course coins (g_coinRows): respawning, pickup
  * and drawing.
@@ -16,6 +7,15 @@
  * 0x80138CE4, 0.0f only from here on), and MWCC pools every 0.0f literal of
  * one TU into a single constant, so this was an original TU boundary.
  */
+#include "game/types/RaceContextSlot.h"
+#include "game/CoinSystem.h"
+#include "game/mapeffect/WeatherSystem.h"
+#include "game/Cull_SphereInFrustum.h"
+#include "game/Scene3D.h"
+#include "game/KartItem.h"
+#include "game/clNormal3D.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/voice/RaceVoice.h"
 
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"

@@ -44,7 +44,9 @@ static const Vec sGreenShipPath[9] = {
     {1297.0f, 485.0f, -4623.0f},
     {-440.0f, 485.0f, -4200.0f},
 };
-static const AirShipPathDef sShipDefs[2] = {
+/* Airships, each on its own path. */
+enum { AIRSHIPS = 2 };
+static const AirShipPathDef sShipDefs[AIRSHIPS] = {
     {{"MRA_red_joint", "MRA_nlight_red_joint", "MRA_npera_red_l_joint", "MRA_npera_red_r_joint"}, sRedShipPath, 12},
     {{"MRA_green_joint", "MRA_nlight_green_joint", "MRA_npera_green_l_joint", "MRA_npera_green_r_joint"}, sGreenShipPath, 9}
 };
@@ -83,8 +85,8 @@ clMRAirShip::clMRAirShip() {
         return;
     }
     object = new clNormal3D(name, 0);
-    paths = new AirShipPathState[2];
-    for (i = 0; i < 2; i++) {
+    paths = new AirShipPathState[AIRSHIPS];
+    for (i = 0; i < AIRSHIPS; i++) {
         const AirShipPathDef *def = &sShipDefs[i];
         /* fakematch (unrolled): a loop over the four joints changes the code.
          * natural: `for (k = 0; k < 4; k++) paths[i].joint[k] = ResolveJointByName(object, def->joint[k]);` */
@@ -127,7 +129,7 @@ void clMRAirShip::Update() {
     if (object == 0 || paths == 0) {
         return;
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < AIRSHIPS; i++) {
         p = &paths[i];
         p->time += 0.0033333334140479565f;
         if (p->time > 1.0f) {
@@ -193,7 +195,7 @@ static inline void SwingAirShipPathState(AirShipPathState *p, float swing, float
  * propeller spin (joints 2 and 3), then draws the ships' opaque parts
  * (pass mask 1) and after them the edged and translucent parts (6). */
 void clMRAirShip::Draw() {
-    unsigned char visible[2];
+    unsigned char visible[AIRSHIPS];
     AirShipPathState *p;
     const AirShipPathState *renderPath;
     int i;
@@ -205,7 +207,7 @@ void clMRAirShip::Draw() {
     }
     swing = 1.0471975803375244f * LUT_Sin12Bit(360.0f * phase);
     turn = 6.2831854820251465f * phase2;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < AIRSHIPS; i++) {
         p = &paths[i];
         probe.x = p->position.x;
         probe.y = 150.0f + p->position.y;
@@ -225,7 +227,7 @@ void clMRAirShip::Draw() {
             visible[i] = 0;
         }
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < AIRSHIPS; i++) {
         if (visible[i]) {
             p = &paths[i];
             joint = p->joint[0];
@@ -236,7 +238,7 @@ void clMRAirShip::Draw() {
             }
         }
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < AIRSHIPS; i++) {
         if (visible[i]) {
             renderPath = &paths[i];
             joint = renderPath->joint[0];

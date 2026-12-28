@@ -57,7 +57,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         if (coins > 1 && coins != coinsNeeded) changed = 1;
         creditReady = 0;
         expired = 0;
-        multiple = g_backupData.coin;
+        multiple = g_backupData.options.coin;
         confirmed = 0;
         CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     }

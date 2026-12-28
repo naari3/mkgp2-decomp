@@ -120,58 +120,6 @@ static inline void LayoutPopupTexts(clMnPopup *popup, float s, int &line) {
 
 /* ---- popup service ---- */
 
-static inline int CloseMsgPopup() {
-    if (g_popupTasks == 0) {
-        return 0;
-    }
-    clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
-    if (t) {
-        clMnPopup *p = dynamic_cast<clMnPopup *>(t);
-        if (p->state < clMnPopup::STATE_CLOSE) {
-            p->scaleX.get()->Set(1.8f, 2.0f, 5);
-            p->scaleY.get()->Set(0.57f, 0.63f, 5);
-            p->scale.get()->Set(1.0f, 1.1f, 5);
-            p->state = clMnPopup::STATE_CLOSE;
-        }
-        return 1;
-    }
-    return 0;
-}
-
-/* MsgPopup_Open below has the same body written out: calling this helper from
- * it gives its flag r3 where the target has r4. */
-static inline int OpenMsgPopup(int msg) {
-    if (g_popupTasks == 0) {
-        return 0;
-    }
-    bool open = 0;
-    if (g_popupState.cur == -1) {
-        open = 1;
-    } else if (g_popupState.pending == -1) {
-        g_popupState.pending = msg;
-    } else {
-        return 0;
-    }
-    if (open) {
-        g_popupState.cur = msg;
-        if (msg == POPUP_INSERT_N_COINS) {
-            int layer = g_popupLayer;
-            TaskInsert(g_popupTasks, new clMnPopupCoin(msg, layer, 0), 0);
-        } else {
-            int layer = g_popupLayer;
-            TaskInsert(g_popupTasks, new clMnPopup(msg, layer, 0), 0);
-        }
-        clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
-        if (t) {
-            clMnPopup *p = dynamic_cast<clMnPopup *>(t);
-            p->x = 320.0f;
-            p->y = 262.0f;
-        }
-        return 1;
-    }
-    return 0;
-}
-
 /* ---- functions, highest address first (-inline deferred) ---- */
 /* clMnPopupManager::load() */
 extern "C" void clMnPopupManager_Load(int layer) {
@@ -231,7 +179,21 @@ extern "C" int MsgPopup_Open(int msg) {
 }
 
 extern "C" int MsgPopup_Close(void) {
-    return CloseMsgPopup();
+    if (g_popupTasks == 0) {
+        return 0;
+    }
+    clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
+    if (t) {
+        clMnPopup *p = dynamic_cast<clMnPopup *>(t);
+        if (p->state < clMnPopup::STATE_CLOSE) {
+            p->scaleX.get()->Set(1.8f, 2.0f, 5);
+            p->scaleY.get()->Set(0.57f, 0.63f, 5);
+            p->scale.get()->Set(1.0f, 1.1f, 5);
+            p->state = clMnPopup::STATE_CLOSE;
+        }
+        return 1;
+    }
+    return 0;
 }
 
 extern "C" int MsgPopup_Finish(void) {
@@ -264,11 +226,11 @@ extern "C" void clMnPopupManager_Update(void) {
     }
     if (g_popupState.pending != -1) {
         if (t) {
-            CloseMsgPopup();
+            MsgPopup_Close();
         } else {
             int msg = g_popupState.pending;
             g_popupState.pending = -1;
-            OpenMsgPopup(msg);
+            MsgPopup_Open(msg);
         }
     }
     if (g_popupTasks) {
@@ -438,7 +400,7 @@ void clMnPopup::Draw() {
 }
 
 void clMnPopupCoin::Update() {
-    texts[1].SetTexture(MsgPopup_GetText(msgId + (g_backupData.coin != 0), 1), g_popupCoinValue);
+    texts[1].SetTexture(MsgPopup_GetText(msgId + (g_backupData.options.coin != 0), 1), g_popupCoinValue);
     clMnPopup::Update();
 }
 

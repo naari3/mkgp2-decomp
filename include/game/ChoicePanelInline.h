@@ -125,7 +125,7 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
         creditOn = 1;
         nextIdx = idxA;
         int idx = 3;
-        if (!g_backupData.coin) idx = 2;
+        if (!g_backupData.options.coin) idx = 2;
         idxA = idx;
         switch (nextIdx) {
         case 4: creditMgr = 2; break;
@@ -267,7 +267,7 @@ extern "C" inline void ChoicePanel_RefreshLayout(ChoicePanel *o) {
     o->sprites.at(1)->SetAnimParam(0x1565, 0x1566);
     o->sprites.at(1)->SetAnimParam(0x1cf5, 0x1cf6);
     o->sprites.at(1)->SetAnimParam(0x1563, 0x1564);
-    if (g_backupData.region == 2) {
+    if (g_backupData.options.region == 2) {
         o->sprites.at(0)->SetAnimParam(0x1cfb, 0x1d01);
     }
     if (o->mode == 0) {

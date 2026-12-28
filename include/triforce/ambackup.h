@@ -3,7 +3,12 @@
 
 /* Functions of src/triforce/ambackup.c that other units call, as it defines them. */
 
-struct BackupConfig;
+/* What names a backup record on the backup board. */
+typedef struct BackupConfig {
+    /* 0x00 */ unsigned char id[8];
+    /* 0x08 */ unsigned long size;
+    /* 0x0C */ unsigned long flags;
+} BackupConfig;
 
 #ifdef __cplusplus
 extern "C" {

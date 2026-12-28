@@ -1,12 +1,12 @@
-#include "libc/stddef.h"
-#include "game/OSAlloc_Game.h"
-#include "game/Debug.h"
-
 /*
  * Game-side copy of the Dolphin OS heap allocator, 0x8008E9A0..0x8008F07C.
  * Same layout as the SDK OSAlloc.c, but OSAllocFromHeap is best-fit and
  * OSCheckHeap reports through DebugPrintf.
  */
+#include "libc/stddef.h"
+#include "game/OSAlloc_Game.h"
+#include "game/Debug.h"
+
 
 struct Cell {
     Cell *prev;

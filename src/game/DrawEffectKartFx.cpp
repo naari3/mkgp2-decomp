@@ -269,9 +269,9 @@ static inline int ShieldCharacter(KartDriver *kart) {
     if (!kart) return -1;
     if (kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) return -1;
     if (g_gameMode == GAMEMODE_VS) {
-        if (PcbSlot_GetByIndex(kart->slot)->info.classes.bytes.kart < 2) return -1;
+        if (PcbSlot_GetByIndex(kart->slot)->info.classes.bytes.kart < KART_ORIGINAL) return -1;
     } else {
-        if (g_kartVariant < 2) return -1;
+        if (g_kartVariant < KART_ORIGINAL) return -1;
         if (g_cupId >= CUP_MR_CHALLENGE) return -1;
     }
     c=kart->chara;
@@ -287,9 +287,9 @@ static inline int CharacterIndex(KartDriver *kart) {
     if (!kart) return -1;
     if (kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) return -1;
     if (g_gameMode == GAMEMODE_VS) {
-        if (PcbSlot_GetByIndex(kart->slot)->info.classes.bytes.kart < 2) return -1;
+        if (PcbSlot_GetByIndex(kart->slot)->info.classes.bytes.kart < KART_ORIGINAL) return -1;
     } else {
-        if (g_kartVariant < 2) return -1;
+        if (g_kartVariant < KART_ORIGINAL) return -1;
         if (g_cupId >= CUP_MR_CHALLENGE) return -1;
     }
     index = kart->chara;
@@ -302,9 +302,9 @@ static inline int CharacterIndex(KartDriver *kart) {
  * the master effect keeps its KartFxState from +0xCC (target) on. */
 
 /* The driver's character for the per-character trail, drift spark and
- * star aura effects, or -1: only for slots 0-3, with g_kartVariant >= 2
- * outside the challenge cups (in versus, bits 1-2 of the PCB slot's byte 6
- * >= 2), and only for characters 0-14. */
+ * star aura effects, or -1: only for slots 0-3 driving an original kart
+ * (g_kartVariant, or in versus the PCB slot's kart class, >= KART_ORIGINAL)
+ * outside the challenge cups, and only for characters 0-14. */
 static inline int KartFx_GetCharacter(KartDriver *driver)
 {
     int slot;
@@ -318,11 +318,11 @@ static inline int KartFx_GetCharacter(KartDriver *driver)
         return -1;
     }
     if (g_gameMode == GAMEMODE_VS) {
-        if (PcbSlot_GetByIndex(slot)->info.classes.bytes.kart < 2) {
+        if (PcbSlot_GetByIndex(slot)->info.classes.bytes.kart < KART_ORIGINAL) {
             return -1;
         }
     } else {
-        if (g_kartVariant < 2) {
+        if (g_kartVariant < KART_ORIGINAL) {
             return -1;
         }
         if (g_cupId >= CUP_MR_CHALLENGE) {
@@ -396,10 +396,10 @@ static inline int Chain_GetColorIndex(KartDriver *kart)
         return -1;
     }
     if (g_gameMode == GAMEMODE_VS) {
-        if (PcbSlot_GetByIndex(ch)->info.classes.bytes.kart < 2) {
+        if (PcbSlot_GetByIndex(ch)->info.classes.bytes.kart < KART_ORIGINAL) {
             return -1;
         }
-    } else if (g_kartVariant < 2) {
+    } else if (g_kartVariant < KART_ORIGINAL) {
         return -1;
     } else if (g_cupId >= CUP_MR_CHALLENGE) {
         return -1;
@@ -514,7 +514,7 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
     if (driver == 0) {
         return 0.0f;
     }
-    if (g_kartVariant < 2) {
+    if (g_kartVariant < KART_ORIGINAL) {
         return 1.0f;
     }
     pitch = 0.0f;

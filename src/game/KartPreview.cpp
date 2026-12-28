@@ -319,9 +319,9 @@ KartPreview::KartPreview(int id, float (*follow)[4]) {
         handFin = body->ResolveJointByName(chara_mario_hand_fin_joint[characterId]);
     }
     rHandNull = body->ResolveJointByName(chara_mario_r_hand_null_joint[characterId]);
-    tireFx = new KartTireFX(id, 0, tireFL, tireFR, tireRL, tireRR);
+    tireFx = new KartTireFX(id, KART_NORMAL, tireFL, tireFR, tireRL, tireRR);
     if (tireFx != 0) {
-        tireFx->SetVisibleAll4Wheels(0);
+        tireFx->SetStage(0);
     }
     if (characterId == CHARA_PEACH) {
         attachJoint = body->ResolveJointByName("chara_peach_pony_null_joint");

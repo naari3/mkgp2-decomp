@@ -1,3 +1,5 @@
+/* ISESlot, 0x80049940..0x80049EDC: one of KartItem's ten item spawn slots
+ * (types/ISESlot.h). */
 #include "game/ItemObjectAccess.h"
 #include "game/GameIds.h"
 #include "game/types/ISESlot.h"

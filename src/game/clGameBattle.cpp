@@ -215,7 +215,7 @@ void VSMode_Init(void* self_)
 
     PcbLinkSlot* table = g_pcbLinkSlots;
     g_vsSyncPhase = 0;
-    g_vsMyPcb = g_backupData.cabinet - 1;
+    g_vsMyPcb = g_backupData.options.cabinet - 1;
     g_vsMasterPcb = g_localPcbRole - 2;
     int i;
     int peers = 0;

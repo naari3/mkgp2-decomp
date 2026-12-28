@@ -17,20 +17,20 @@ int kDummyOnePointPath[8] = {
 };
 /* clLineManager::GetPath (clLineManager.cpp) takes two arguments; this caller
  * passes the reverse flag as a third one, so it keeps its own prototype. */
-PathData *g_pathFollowerGlobalAlloc;
+PathData *g_pathData;
 
 PathData *PathData::Get(void) {
-    if (g_pathFollowerGlobalAlloc == 0) {
-        g_pathFollowerGlobalAlloc = new PathData;
+    if (g_pathData == 0) {
+        g_pathData = new PathData;
     }
-    return g_pathFollowerGlobalAlloc;
+    return g_pathData;
 }
 
 void PathData::Release(void) {
-    if (g_pathFollowerGlobalAlloc != 0) {
-        delete g_pathFollowerGlobalAlloc;
+    if (g_pathData != 0) {
+        delete g_pathData;
     }
-    g_pathFollowerGlobalAlloc = 0;
+    g_pathData = 0;
 }
 
 static inline clLineManager *GetCourseData(void) {

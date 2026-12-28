@@ -536,7 +536,7 @@ void clMnSelYes::DrawCredits() {
     if (show) {
         if (!creditReady) {
             if (!isEnglishVersion()) {
-                if (g_backupData.coin == 0) {
+                if (g_backupData.options.coin == 0) {
                     if (CreditMgr_GetCoinCount(0, -1) == 0) {
                         texts[0].SetTexture("　コインを%d枚", coinsNeeded);
                     } else {

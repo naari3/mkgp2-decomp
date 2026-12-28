@@ -10,7 +10,7 @@ enum CreditSlot {
     CREDIT_SLOT_ACTIVE = -1,      /* the slot CreditMgr_SetActiveSlot chose */
     CREDIT_SLOT_GAME = 0,
     CREDIT_SLOT_NEXT_RACE = 1,    /* one more race (clCSSceneGetRace, clCSSceneNextRace) */
-    CREDIT_SLOT_CARD_BUY = 2,     /* BUY A CARD (g_backupData.freeCardBuy) */
+    CREDIT_SLOT_CARD_BUY = 2,     /* BUY A CARD (g_backupData.freeCard.buy) */
     CREDIT_SLOT_CARD_RENEW = 3,   /* RENEW A CARD (freeCardRenew) */
     CREDIT_SLOT_CARD_REWRITE = 4  /* a card rewrite (freeCardRewrite) */
 };

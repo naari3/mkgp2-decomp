@@ -359,7 +359,7 @@ int clFlowRoulette::Update() {
         RandomState_Step(this->random[i]);
         int item, value;
         item = this->random[i]->last;
-        this->groups[i]->SetKey(0x13b9, Item_GetIconSprite(item, 0));
+        this->groups[i]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item, 0));
         value = Item_GetOverlayIcon(item);
         this->groups[i]->SetKey(0x1e1d, value < 0 ? -1 : value + 0x1e1d);
         value = Item_GetTier(item);
@@ -508,7 +508,7 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item) {
 
     this->groups[slot]->Reload(0x53);
     this->groups[slot]->sprite->Preload();
-    this->groups[slot]->SetKey(0x13B9, Item_GetIconSprite(item, 0));
+    this->groups[slot]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item, 0));
     n = Item_GetOverlayIcon(item);
     n = n < 0 ? -1 : n + 0x1E1D;
     this->groups[slot]->SetKey(0x1E1D, n);

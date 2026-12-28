@@ -52,17 +52,9 @@ static inline void HSDObj_Release(HsdFog *o) {
     }
 }
 
-static inline void Holder_Release(void) {
-    if (g_sceneFog) {
-        HSD_FogSet(0);
-        HSDObj_Release(g_sceneFog);
-    }
-    g_sceneFog = 0;
-}
-
 void SceneFog_Create(void *desc) {
     if (g_sceneFog) {
-        Holder_Release();
+        SceneFog_Release();
     }
     if (desc) {
         g_sceneFog = HSD_FogLoadDesc(desc);
@@ -72,7 +64,11 @@ void SceneFog_Create(void *desc) {
 }
 
 void SceneFog_Release(void) {
-    Holder_Release();
+    if (g_sceneFog) {
+        HSD_FogSet(0);
+        HSDObj_Release(g_sceneFog);
+    }
+    g_sceneFog = 0;
 }
 
 static inline void Fog_SetType(HsdFog *o, int type) {

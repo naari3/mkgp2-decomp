@@ -369,10 +369,10 @@ KartDriver::KartDriver()
 
 /* The two constructors (full and empty). The
  * full one then builds the models and parts in KartDriver::InitFull. */
-KartDriver::KartDriver(int disp, int chara, void *start, int slot, int a22C, int mode)
+KartDriver::KartDriver(int disp, int chara, void *start, int slot, int a22C, int kartType)
 {
     Init();
-    InitFull(disp, chara, (float (*)[4])start, slot, a22C, mode);
+    InitFull(disp, chara, (float (*)[4])start, slot, a22C, kartType);
 }
 
 /* ---- KartDriver::Init (0x80045B50) ---- */
@@ -520,20 +520,20 @@ KartDriver::~KartDriver()
 
 /* The joints and extras only some characters have (suspension, propeller,
  * wing, bar, ponytail), and the resting heights of engine and body. */
-inline void KartDriver::FindSpecialJoints(int characterId, int mode) {
-    if (mode == 2 || mode == 3)
+inline void KartDriver::FindSpecialJoints(int characterId, int kartType) {
+    if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED)
         this->positionJoint = this->model->ResolveJointByName(mario_cart_position_joint[characterId]);
     else
         this->positionJoint = 0;
     if (this->chara == CHARA_WALUIGI) {
-        if (mode == 2 || mode == 3)
+        if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED)
             this->suspensionJoint = this->model->ResolveJointByName("waluigi_cart_Suspension_joint");
         else
             this->suspensionJoint = 0;
     } else
         this->suspensionJoint = 0;
     if (this->chara == CHARA_BLINKY) {
-        if (mode == 2 || mode == 3) {
+        if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED) {
             this->propellerJoint = this->model->ResolveJointByName("monster_cart_propeller_joint");
             this->wingJoint = this->model->ResolveJointByName("monster_cart_wing_joint");
         } else {
@@ -546,7 +546,7 @@ inline void KartDriver::FindSpecialJoints(int characterId, int mode) {
     }
     this->baseRotZ = 0.0f;
     if (this->chara == CHARA_MAMETCH) {
-        if (mode == 2 || mode == 3)
+        if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED)
             this->barJoint = this->model->ResolveJointByName("mametch_cart_bar_joint");
         else
             this->barJoint = 0;
@@ -570,7 +570,7 @@ inline void KartDriver::FindSpecialJoints(int characterId, int mode) {
     this->swayPhase = 0.0f;
 }
 
-int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int mode) {
+int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int kartType) {
     VoiceSystem_BindKartDriver(slot,id,characterId,this);
     int special=-1;
     if (g_cupId==CUP_RB_CHALLENGE && id==6) { characterId=CHARA_MARIO; special=(g_roundIndex>=4) ? 1 : 0; }
@@ -578,10 +578,10 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     KartModelFiles *model;
     CharacterData *character;
     if (special>=0) {
-        model=GetKartModelNameEntry(characterId,1);
+        model=GetKartModelNameEntry(characterId,KART_GOLD);
         character=&s_specialCharacterEntries[special];
     } else {
-        model=GetKartModelNameEntry(characterId,mode);
+        model=GetKartModelNameEntry(characterId,kartType);
         character=GetCharacterDataEntry(characterId);
     }
     this->slot=id;
@@ -596,7 +596,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->raceSlot=slot;
     this->lapSegment=0;
     if (!this->model || !this->driver || !this->animation || !this->other) return 0;
-    if (mode==2 || mode==3) { this->lodMid=0; this->lodFar=0; }
+    if (kartType==KART_ORIGINAL || kartType==KART_ORIGINAL_ENHANCED) { this->lodMid=0; this->lodFar=0; }
     else { this->lodMid=new clNormal3D(model->mid,0); this->lodFar=new clNormal3D(model->low,0); }
     RaceSlot_SetDriverPtr(this->raceSlot,this);
     if ((int)(unsigned long)this->raceSlot==g_kartStartSlot) this->localPlayer=1; else this->localPlayer=0;
@@ -655,9 +655,9 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         }
     }
     this->itemBus=new ItemEffectBus(this);
-    FindSpecialJoints(characterId, mode);
+    FindSpecialJoints(characterId, kartType);
     if (g_raceCamera) {
-        if (mode==2 || mode==3) this->shadow=new clNormal3D(mario_sp_shadow_dat[characterId],0);
+        if (kartType==KART_ORIGINAL || kartType==KART_ORIGINAL_ENHANCED) this->shadow=new clNormal3D(mario_sp_shadow_dat[characterId],0);
         else this->shadow=new clNormal3D(mario_shadow_dat[characterId],0);
         clShadow *camera = g_raceCamera;
         camera->AddObject(this->shadow->GetRootJObj());
@@ -680,8 +680,8 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         clMslDisp *msl=this->mslDisp;
         if (msl) { msl->x=310.0f; msl->y=180.0f; }
     } else { this->fAllDisp=0; this->mslDisp=0; }
-    this->tireFX=new KartTireFX(characterId,mode,this->wheel[0],this->wheel[1],this->wheel[2],this->wheel[3]);
-    if (this->tireFX) this->tireFX->SetVisibleAll4Wheels(0);
+    this->tireFX=new KartTireFX(characterId,kartType,this->wheel[0],this->wheel[1],this->wheel[2],this->wheel[3]);
+    if (this->tireFX) this->tireFX->SetStage(0);
     this->targetPicker=new RearTargetPicker(this);
     this->itemStats=new ItemUseStats(this);
     if (this->localPlayer!=0) { this->rubDisp=new clRubDisp(); this->rubStar=new clRubStar(); }
@@ -695,9 +695,9 @@ void KartDriver::BlendRoots(HSD_JObj *to) {
     this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), to, 0.0f, 0);
 }
 
-int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot, int unused, int mode) {
+int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot, int unused, int kartType) {
     int heap = HeapStats_DumpForTag("driver", 0);
-    KartModelFiles *model = GetKartModelNameEntry(characterId, mode);
+    KartModelFiles *model = GetKartModelNameEntry(characterId, kartType);
     CharacterData *character = GetCharacterDataEntry(characterId);
     this->slot = id;
     this->chara = characterId;
@@ -755,7 +755,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
         this->headSadJoint = 0;
     }
     this->itemBus = new ItemEffectBus(this);
-    FindSpecialJoints(characterId, mode);
+    FindSpecialJoints(characterId, kartType);
     if (g_raceCamera) {
         this->shadow = new clNormal3D(mario_shadow_dat[characterId], 0);
         clShadow *camera = g_raceCamera;
@@ -765,8 +765,8 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     this->accessory = 0;
     this->fAllDisp = 0;
     this->mslDisp = 0;
-    this->tireFX = new KartTireFX(characterId, mode, this->wheel[0], this->wheel[1], this->wheel[2], this->wheel[3]);
-    if (this->tireFX) this->tireFX->SetVisibleAll4Wheels(0);
+    this->tireFX = new KartTireFX(characterId, kartType, this->wheel[0], this->wheel[1], this->wheel[2], this->wheel[3]);
+    if (this->tireFX) this->tireFX->SetStage(0);
     this->targetPicker = 0;
     this->itemStats = new ItemUseStats(this);
     this->rubDisp = 0;
@@ -1304,12 +1304,12 @@ clNormal3D *KartDriver::GetJObjRootIfReady() {
     return root;
 }
 
-int KartDriver::SetTiresVisible(int value) {
+int KartDriver::SetTireStage(int value) {
     if (model == 0 || driver == 0) {
         return 0;
     }
     if (tireFX != 0) {
-        tireFX->SetVisibleAll4Wheels(value);
+        tireFX->SetStage(value);
     }
     return 1;
 }

@@ -1,3 +1,6 @@
+/* VFX slots (types/VfxSlot.h): an effect model taken from the
+ * cLNormal3DWrap pool (g_effectModelTable rows), with its animation, colour,
+ * UV scroll and draw callback. */
 #include "game/types/clNormal3DNodeManager.h"
 #include "game/types/VfxSlot.h"
 #include "game/types/Vec.h"
@@ -16,9 +19,6 @@ class clDrawManager;
 struct cLNormal3DWrap_Slot;
 
 extern "C" clNormal3DNodeManager *g_normal3DWrapMgr;
-
-/* Queue a visible VFX slot for sorted drawing at its joint (or fixed)
- * position. Flag bits: 1 = no depth bias, 2 = hidden, 8 = fixed position. */
 
 void VfxSlot_Render(VfxSlot *self);
 
@@ -118,6 +118,8 @@ void VfxSlot_Render(VfxSlot *self) {
     model->Render();
 }
 
+/* Queue a visible VFX slot for sorted drawing at its model's (or the fixed)
+ * position. Flag bits: 1 = no depth bias, 2 = hidden, 8 = fixed position. */
 void VfxSlot_RegisterDraw(VfxSlot *self) {
     Vec pos;
     int flags;

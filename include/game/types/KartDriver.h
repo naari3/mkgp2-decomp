@@ -161,7 +161,7 @@ struct KartDriver {
     /* 0x37C */ float animStep;  /* set with dt by the jump gauge, reset to 1 on landing */
     /* 0x380 */ struct clRubStar *rubStar;
     /* start is the start matrix. */
-    KartDriver(int disp, int chara, void *start, int slot, int a22C, int mode);
+    KartDriver(int disp, int chara, void *start, int slot, int a22C, int kartType);
     KartDriver();
     void Init();  /* clears the members */
     ~KartDriver();
@@ -180,7 +180,7 @@ struct KartDriver {
     int SetWheel3TranslateY(float y);
     int SetRearTireSpin(float value);
     int SetFrontTireSpinAndPropeller(float pitch);
-    int InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int mode);
+    int InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int kartType);
     unsigned char IsBehind(struct Vec *from, struct Vec *to);
     int ShowCannonAmmo(int ammo);
     int UpdateEquipped();
@@ -228,12 +228,12 @@ struct KartDriver {
     int SetUniformScale_4Wheels(float s);
     int SetRightTireStage(int value);
     int SetLeftTireStage(int value);
-    int SetTiresVisible(int value);
+    int SetTireStage(int value);
     struct clNormal3D *GetJObjRootIfReady();
     void RenderTimed(int mode, int context);
     int ItemStateMachine(int input, float steering, float spin);
     int ItemStateMachine_Timed(int input, float steering, float spin);
-    int InitModels(int id, int characterId, float (*matrix)[4], int slot, int unused, int mode);
+    int InitModels(int id, int characterId, float (*matrix)[4], int slot, int unused, int kartType);
 
     void GrantItemIfBounded(int id, unsigned char force);
     int CancelItem();
@@ -247,7 +247,7 @@ struct KartDriver {
     int GetHitFaceVariant();
     void RecordItemHit(int resource, int value);
     void TickStage(float hit, float rearm);
-    void FindSpecialJoints(int characterId, int mode);
+    void FindSpecialJoints(int characterId, int kartType);
     void FindModelJoints(int characterId);
     void BlendRoots(struct HSD_JObj *to);
     void StepLoop();

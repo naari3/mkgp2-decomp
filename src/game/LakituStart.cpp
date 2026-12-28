@@ -1,3 +1,8 @@
+/* LakituStart: Lakitu with the signal at the start of a race. He flies in
+ * beside the start position, lights the three red lamps one per second
+ * from frame 120 (g_countdownPhase 3, 2, 1) and all blue at frame 300
+ * (phase 0), lets go at g_lakituStartReleaseFrame and is drawn until the
+ * animation ends. */
 #include "game/types/clCamera.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/Scene3D.h"

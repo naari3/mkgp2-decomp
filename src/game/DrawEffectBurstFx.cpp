@@ -1,3 +1,6 @@
+/* DrawEffect callbacks, 0x800C9BE8..0x800CABEC: course smoke and fog, water
+ * rings, drops and splashes, the yellow aura, the ruins fire (isekifire.dat)
+ * and falling feathers. */
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"

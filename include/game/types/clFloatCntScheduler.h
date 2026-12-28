@@ -7,8 +7,9 @@
  * defined in clFloatCntScheduler.cpp, which therefore owns the vtable
  * (0x804EC814) and its RTTI record: Done is the first out-of-line virtual
  * in declaration order (the destructor is declared last but keeps the
- * inherited first slot). The destructor is defined in
- * clFloatCntSchedule.cpp. The base is in clCntScheduleInterface.h.
+ * inherited first slot). The destructor is inline
+ * (the linker keeps
+ * clFloatCntSchedule.cpp's). The base is in clCntScheduleInterface.h.
  */
 
 #include "game/FlowScene.h"
@@ -20,7 +21,7 @@ public:
     clFloatCntScheduler(clFloatCntSchedule *h, bool l);
     virtual bool Done();
     virtual void Update();
-    virtual ~clFloatCntScheduler();
+    virtual ~clFloatCntScheduler() {}
     void Load() {
         float t = cur->to;
         tween->Set(cur->from, t, cur->dur);

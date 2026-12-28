@@ -1,9 +1,7 @@
-#include "game/types/MtxTypes.h"
-#include "game/types/Vec.h"
-#include "game/MathInline.h"
-#include "game/MathLibMtx44Inline.h"
-
-/* The unit is built `-inline deferred`, which generates the functions last
+/* The game's math library, 0x800D2C28..0x800D6568: random numbers, Vec3 and
+ * Vec2 operations, Matrix4 / Mtx44 builders and conversions, angle helpers.
+ *
+ * The unit is built `-inline deferred`, which generates the functions last
  * definition first: the file starts with the leaf operations (Rand_*,
  * Vec3_*, Matrix4_Copy, Matrix4_Identity, Matrix4_Multiply) and ends with
  * the functions that use them, the reverse of the .text order. That is what
@@ -12,6 +10,11 @@
  * in .text order those calls stayed calls and each user carried a hand copy
  * (docs/thread_tips.md, "MathLib"). The inline helpers that are left are
  * gathered in front of the functions. */
+#include "game/types/MtxTypes.h"
+#include "game/types/Vec.h"
+#include "game/MathInline.h"
+#include "game/MathLibMtx44Inline.h"
+
 
 #include "game/MathLib.h"
 
@@ -77,22 +80,6 @@ static inline void MathLib_FillZ(float rotation[4][4], float angle) {
     rotation[0][1] = sine;
     rotation[1][0] = -sine;
     rotation[1][1] = cosine;
-}
-
-static inline void Mtx_TransposeToMtx44_Inline(float dst[4][4], float src[3][4]) {
-    PSMTX44Identity(dst);
-    dst[0][0] = src[0][0];
-    dst[0][1] = src[1][0];
-    dst[0][2] = src[2][0];
-    dst[1][0] = src[0][1];
-    dst[1][1] = src[1][1];
-    dst[1][2] = src[2][1];
-    dst[2][0] = src[0][2];
-    dst[2][1] = src[1][2];
-    dst[2][2] = src[2][2];
-    dst[3][0] = src[0][3];
-    dst[3][1] = src[1][3];
-    dst[3][2] = src[2][3];
 }
 
 static inline void Mtx44_Xform(Vec *out, float m[4][4], Vec v) {
@@ -583,21 +570,21 @@ void Mtx44_GetTranslation_RowMajor(Vec *out, float m[3][4]) {
 float Mtx44_GetPitchOfPosZ_Padded(float src[3][4]) {
     float m[4][4];
 
-    Mtx_TransposeToMtx44_Inline(m, src);
+    Mtx_TransposeToMtx44(m, src);
     return Mtx44_GetPitchOfPosZ(m);
 }
 
 float Mtx44_GetYawOfPosZ_Padded(float src[3][4]) {
     float m[4][4];
 
-    Mtx_TransposeToMtx44_Inline(m, src);
+    Mtx_TransposeToMtx44(m, src);
     return Mtx44_GetYawOfPosZ(m);
 }
 
 float Mtx44_GetPitchOfNegX(float src[3][4]) {
     float m[4][4];
 
-    Mtx_TransposeToMtx44_Inline(m, src);
+    Mtx_TransposeToMtx44(m, src);
     return Mtx44_GetPitchOfNegX_Lean(m);
 }
 
@@ -704,7 +691,19 @@ void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal) {
  * their own, Mtx_TransposeToMtx44.c and DbgScene_CopyMatrix3x4Transpose.c). */
 
 void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]) {
-    Mtx_TransposeToMtx44_Inline(dst, src);
+    PSMTX44Identity(dst);
+    dst[0][0] = src[0][0];
+    dst[0][1] = src[1][0];
+    dst[0][2] = src[2][0];
+    dst[1][0] = src[0][1];
+    dst[1][1] = src[1][1];
+    dst[1][2] = src[2][1];
+    dst[2][0] = src[0][2];
+    dst[2][1] = src[1][2];
+    dst[2][2] = src[2][2];
+    dst[3][0] = src[0][3];
+    dst[3][1] = src[1][3];
+    dst[3][2] = src[2][3];
 }
 
 void Mtx_TransposeFromMtx44(float dst[3][4], float src[4][4]) {

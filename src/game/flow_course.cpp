@@ -20,29 +20,6 @@
 #include "game/CreditHud.h"
 
 /* The cup id of course select slot i (each slot has a normal and a mirror row). */
-static inline int FlowCourseCup(int i) {
-    switch (i) {
-    case 0:
-        return CUP_YI;
-    case 1:
-        return CUP_MR;
-    case 2:
-        return CUP_DN;
-    case 3:
-        return CUP_DK;
-    case 4:
-        return CUP_WC;
-    case 5:
-        return CUP_PC;
-    case 6:
-        return CUP_KP;
-    case 7:
-        return CUP_RB;
-    default:
-        return CUP_MR;
-    }
-}
-
 namespace course_rows {
 #include "game/C8CourseRowsPrivate.h"
 }
@@ -155,7 +132,7 @@ static inline void UpdatePreview(clFlowCourse *self, int selection) {
     *self->mapIdA = g_cupMapIds[cup][0];
     *self->mapIdB = g_cupMapIds[cup][1];
     self->preview.Clear();
-    self->preview.resId = Course_GetNameSprite(FlowCourseCup(cup), selection % 2);
+    self->preview.resId = Course_GetNameSprite(FlowCourse_GetCup(cup), selection % 2);
     self->preview.Show(265.0f, 388.0f, 1.0f);
 }
 static inline void UpdateArrows(clFlowCourse *self, const ArrowLayout *arrows) {
@@ -258,7 +235,26 @@ static inline int FadeOutAlpha(int timer) {
 /* With -inline deferred CW generates the functions at the end of the TU in
  * reverse source order, so they are defined here from last to first. */
 extern "C" int FlowCourse_GetCup(int i) {
-    return FlowCourseCup(i);
+    switch (i) {
+    case 0:
+        return CUP_YI;
+    case 1:
+        return CUP_MR;
+    case 2:
+        return CUP_DN;
+    case 3:
+        return CUP_DK;
+    case 4:
+        return CUP_WC;
+    case 5:
+        return CUP_PC;
+    case 6:
+        return CUP_KP;
+    case 7:
+        return CUP_RB;
+    default:
+        return CUP_MR;
+    }
 }
 
 /* The repeated sprite arguments are float literals: a named constant read
@@ -331,7 +327,7 @@ clFlowCourse::clFlowCourse() {
     *mapIdA = mapIds[cup][0];
     *mapIdB = mapIds[cup][1];
     preview.Clear();
-    preview.resId = Course_GetNameSprite(FlowCourseCup(cup), sel % 2);
+    preview.resId = Course_GetNameSprite(FlowCourse_GetCup(cup), sel % 2);
     preview.Show(265.0f, 388.0f, 1.0f);
     preview.SetColor(0xFFFFFF00);
     leftFrame = new Sprite(0x16E, 1, 310.0f, 215.0f, 1.0f, 1.0f, 0.0f, 0.0f);
@@ -375,7 +371,7 @@ clFlowCourse::~clFlowCourse() {
     FlowTimer_Set(-1.0f);
     if (g_gameMode == GAMEMODE_VS) {
         g_syncCupId = selected;
-        g_cupId = FlowCourseCup(selected / 2);
+        g_cupId = FlowCourse_GetCup(selected / 2);
         SetReverseRoundFlag(reverse);
         g_roundIndex = selected % 2 + (!reverse ? ROUND_BASE_NORMAL : ROUND_BASE_REVERSE);
         g_longRoundFlag = selected % 2;

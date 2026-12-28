@@ -23,7 +23,7 @@ unsigned char VsBonus_IsEnabled(void) {
     if (PcbSlot_IsReadyByIndex(0)) {
         return PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus != 0;
     } else {
-        return g_backupData.vsBonus;
+        return g_backupData.options.vsBonus;
     }
 }
 
@@ -33,19 +33,19 @@ unsigned char VsBonus_IsEnabled(void) {
  * looked at. */
 unsigned char IsCardPlayAvailable(void) {
     BackupData *p = &g_backupData;
-    int state = p->region;
+    int state = p->options.region;
 
     if (state == 2) {
         return 0;
     }
     if (state == 1) {
-        if (p->cardRw == 0) {
+        if (p->options.cardRw == 0) {
             return 0;
         }
-        if (p->cardRwAvailable == 0) {
+        if (p->options.cardRwAvailable == 0) {
             return 0;
         }
-        if (p->cabinet != 1 && (int)PcbSlot_GetSceneByIndex(0) > 0 && (int)PcbSlot_GetSceneByIndex(0) < 0x35 &&
+        if (p->options.cabinet != 1 && (int)PcbSlot_GetSceneByIndex(0) > 0 && (int)PcbSlot_GetSceneByIndex(0) < 0x35 &&
             PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw == 0) {
             return 0;
         }

@@ -64,7 +64,7 @@ void OverlayText(int layer, int x, int y, const char *fmt, ...) {
     va_list args;
     int enabled;
 
-    if (IsDisplayModeEnabled(layer) && g_backupData.debugDisplay != 0) {
+    if (IsDisplayModeEnabled(layer) && g_backupData.options.debugDisplay != 0) {
         enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(g_debugTextBuffer, fmt, args);
@@ -77,7 +77,7 @@ void DebugTextOutput(int channel, const char *fmt, ...) {
     va_list args;
     int enabled;
 
-    if (IsDisplayModeEnabled(channel) && g_backupData.debugDisplay != 0) {
+    if (IsDisplayModeEnabled(channel) && g_backupData.options.debugDisplay != 0) {
         enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(g_debugTextBuffer, fmt, args);

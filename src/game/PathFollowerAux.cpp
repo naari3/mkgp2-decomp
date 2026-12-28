@@ -8,18 +8,18 @@
  */
 #include "game/types/operator_new.h"
 #include "game/PathFollowerAux.h"
-PathDataAux *g_pathFollowerAuxAlloc;
+PathDataAux *g_pathDataAux;
 
 PathDataAux *PathDataAux::Get(void) {
-    if (g_pathFollowerAuxAlloc == 0) {
-        g_pathFollowerAuxAlloc = new PathDataAux;
+    if (g_pathDataAux == 0) {
+        g_pathDataAux = new PathDataAux;
     }
-    return g_pathFollowerAuxAlloc;
+    return g_pathDataAux;
 }
 
 void PathDataAux::Release(void) {
-    if (g_pathFollowerAuxAlloc != 0) {
-        delete g_pathFollowerAuxAlloc;
+    if (g_pathDataAux != 0) {
+        delete g_pathDataAux;
     }
-    g_pathFollowerAuxAlloc = 0;
+    g_pathDataAux = 0;
 }

@@ -770,7 +770,7 @@ void DetermineTitle(unsigned char mode) {
     TitleCheckFn pre = 0;
     int i;
 
-    if (g_backupData.region == 2 || (g_backupData.region == 1 && g_backupData.cardRw == 0)) {
+    if (g_backupData.options.region == 2 || (g_backupData.options.region == 1 && g_backupData.options.cardRw == 0)) {
         SetTitle(0, 0);
         g_nameId = 0;
         return;

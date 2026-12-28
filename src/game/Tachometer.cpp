@@ -112,7 +112,7 @@ static int s_tachGlyph[10] = { 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 };
 float Tach_GetDigitSpeed();
 void Tach_PlaceFrame();
 
-/* Tachometer_Init @ 0x800AB77C (size 0x1DC): C++ island. The three ResCtrl
+/* Tachometer_Init @ 0x800AB77C (size 0x1DC). The three ResCtrl
  * locals have an empty inline dtor (__dt__7ResCtrlFv), which gives the extab
  * its destroy-local actions. */
 extern "C" int Tachometer_Init()
@@ -125,7 +125,7 @@ extern "C" int Tachometer_Init()
         return 0;
     }
     g_tachometer_isInitialized = 1;
-    g_tachUnit = g_backupData.speedKmh;
+    g_tachUnit = g_backupData.options.speedKmh;
     g_tachometer_ccOffset = (g_ccClass == CCCLASS_50) ? 0 : 6;
     g_tachometer_coinTier = 0;
     g_tachometer_coinCount = 0;

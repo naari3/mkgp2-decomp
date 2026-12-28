@@ -1501,7 +1501,7 @@ int VoiceSystem_Init(void) {
     g_goalFanfarePhase = 0;
     g_voicePhraseRotation = now;
     g_voiceTickCounter = (int)now;
-    g_voiceSoundOptionLevel = (float)(g_backupData.soundOption * 2);
+    g_voiceSoundOptionLevel = (float)(g_backupData.sound.soundOption * 2);
     g_voiceCupLongRoundTable = 0;
     if (cup == CUP_DK && g_longRoundFlag == 1) {
         g_voiceCupLongRoundTable = g_voiceLinesCup2Long;

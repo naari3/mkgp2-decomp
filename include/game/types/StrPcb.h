@@ -111,7 +111,6 @@ public:
     void ResetNeutralDefault();
     void ForceRun();
     void SetCommError();
-    void SetVibrationLevelInline(u8 value);
     void SendPacket(u8 *data, int len);
     u8 IsIdle();
     u8 IsRunning();

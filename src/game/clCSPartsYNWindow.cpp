@@ -3,6 +3,7 @@
  * -inline deferred: the functions are written in reverse address order.
  */
 #include "game/misc3d/Draw2D.h"
+#include "game/GameIds.h"
 #include <stdarg.h>
 
 #include "game/types/InputPlayer.h"
@@ -450,7 +451,7 @@ void clCSPartsYNWindow::Draw() {
                 alpha = 0.06666667f * (50.0f - t);
             }
             Draw2D_SpriteScaledRGBA(this->obj, s->ox - 9.0f * s->scx, 11.0f * s->scy + s->oy, s->scx * sx,
-                                    s->scy * sy, s->red, s->green, s->blue, s->alpha * alpha, 0x730, 1);
+                                    s->scy * sy, s->red, s->green, s->blue, s->alpha * alpha, RES_SEL3_GLOW, 1);
         }
     }
     this->DrawExtra();

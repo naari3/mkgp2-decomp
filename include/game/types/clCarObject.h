@@ -31,7 +31,7 @@ public:
     int kartSlot;                         /* 0x10 */
     int character;                    /* 0x14 */
     int ccClass;                          /* 0x18 */
-    int kartType;                          /* 0x1c */
+    int kartType;                          /* 0x1c: enum KartType */
     unsigned char isPlayer;           /* 0x20 */
     unsigned char keepWheelState;               /* 0x21 */
     AIOwn<KartAudioChannel> audio;               /* 0x24 */
@@ -111,7 +111,7 @@ public:
     void PlayCoinMissSE();
     void PlayItemDecidedVoice();
     int CancelEffects();
-    unsigned char ApplyBoost(int id, float amount);
+    unsigned char ApplyBoost(int level, float seconds);  /* KartBoost::Apply: speed class `level` for `seconds`; 0 while damaged */
     void OnFallOff();
     void UpdateCamera(struct clCamera *lineCam, struct clCamera *worldObj); /* worldObj: a second camera that gets the kart root matrix view; every caller passes 0 */
     void ApplyInputAI(unsigned char active, float steer, float shownSteer, float accel, float brake);
