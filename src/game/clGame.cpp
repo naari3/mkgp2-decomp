@@ -4707,11 +4707,14 @@ static inline void SetDefaultCourseParams(void)
     }
 }
 
+/* Sets the course of the next race (cup, short or long round, variant,
+ * reverse) and clears the race slots; the first time also the rank tables.
+ * 0 for a cup or round length out of range. */
 int SetCourseParams(int cup, int longRound, int variant, int reverse)
 {
     int i;
 
-    if (cup < 0 || cup >= 17) {
+    if (cup < 0 || cup >= CUP_COUNT) {
         return 0;
     }
     if (longRound < 0 || longRound >= 2) {
@@ -5895,7 +5898,7 @@ static const NameCharacterSets sCharacterSets[10] = {
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
 /* --- owned .sdata 0x806CF100..0x806CF130 --- */
 int g_cupId = CUP_MR;
-int SetCourseParams_data_806CF10C = -1;
+int SetCourseParams_data_806CF10C = -1; /* only written (0 by SetCourseParams and the cold init) */
 int g_itemChoiceMode = ITEMCHOICE_THREE;
 int g_currentSceneState = 2;
 int g_kartVariant = -1;
