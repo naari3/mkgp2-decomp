@@ -201,6 +201,11 @@ const char *CoinTicket_GetText(int i) { return g_coinTicketTexts[i][isEnglishVer
 
 int CoinTicket_GetAnimId(int i) { return g_coinTicketAnimIds[i]; }
 
+/* The coins this race earns: coins picked up, a bonus for reaching the coin
+ * goal, a placing bonus (GP, versus; places past 3rd get the last column),
+ * and in time attack a time bonus against the course's par time (100cc,
+ * 150cc) and, at 150cc on a course already cleared, a bonus for 1st.
+ * A bonus that does not apply stays -1. Declared int but returns nothing. */
 int CalcEarnedCoins(void) {
     int cc;
     int rank;
