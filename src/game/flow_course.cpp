@@ -266,8 +266,8 @@ clFlowCourse::clFlowCourse() {
         DebugPrintf("Send card error!!  - %s %d\n", "flow_course.cpp", 0xA1);
     }
     for (i = 0; i < 9; i++) {
-        PreloadResource(course_data::g_courseRowLayouts[i].a);
-        PreloadResource(course_data::g_courseRowLayouts[i].a + 6);
+        PreloadResource(course_data::g_courseRowLayouts[i].thumb);
+        PreloadResource(course_data::g_courseRowLayouts[i].thumb + 6);
     }
     PreloadResource(RES_ROUND_BANNER_YOSHI);
     PreloadResource(RES_ROUND_BANNER_GLOW);
@@ -924,9 +924,9 @@ void clFlowCourse::Draw() {
 }
 /* Puts the course's picture, map and name into the row sprite. */
 static inline void SetRowPictures(CourseSlot *row, course_rows::RowLayout *layout) {
-    row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
-    row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
-    row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
+    row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->thumb);
+    row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->map);
+    row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->name);
     row->sprite->Preload();
 }
 
