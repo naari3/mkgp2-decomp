@@ -53,7 +53,6 @@ void StrPcb_DrawErrorScreen(void); /* no header declares it */
 
 #include "game/types/size_t.h"
 
-extern "C" const char g_emptyLabel[];
 
 #include "game/types/FlowEntry.h"
 

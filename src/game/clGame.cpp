@@ -30,8 +30,6 @@ extern "C" {
  * data below is emitted from the target in order (pointers kept as
  * relocations). */
 
-extern int g_cupId;
-extern int g_longRoundFlag;
 
 extern const char *g_mrHighwayChallengeJointNames[];
 extern const char *mario_handle_dat[];
@@ -4439,7 +4437,6 @@ extern "C" {
 #include "game/RankLog.h"
 #include "game/types/mem_fns.h"
 extern unsigned char g_displayContextBanksInit, g_autoAccelerate;
-extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 #include "game/types/BackupData.h"
 }
 
@@ -4549,11 +4546,7 @@ extern int g_rankSlotCount;
 extern unsigned char g_courseRanksInitialized;
 extern void *g_raceResultLatest;
 extern int SetCourseParams_data_806CF10C;
-extern unsigned char g_namCamPhotoTaken;
-extern unsigned char g_isCommHost;
 extern unsigned char g_raceStarted;
-extern int g_reverseRoundFlag;
-extern enum CcClass g_ccClass;
 
 
 static inline void ResetRankSlot(RankSlot *slot, float zero, int finished)
@@ -5977,8 +5970,6 @@ int g_itemTripleTable[49][3] = {
 #include "game/types/CharacterData.h"
 
 extern int g_timerModeEnabled;
-extern int g_gameMode;
-extern struct clCamera *g_courseScene3D;
 extern struct clCarObject *g_playerCarObj;
 
 

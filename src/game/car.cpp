@@ -134,7 +134,6 @@ struct InputManager;
 extern void HSD_MtxGetRotation(void *, void *); /* sysdolphin/baselib/mtx.h does not declare it */
 extern int HSD_Randi(int range); /* sysdolphin/baselib/random.h does not declare it */
 
-extern unsigned char g_lakituDropStarted;
 
 /* The items that still take effect while a tibikko gusuri or gunya gummi
  * effect runs (ItemSecondaryLane::Handle); 0-terminated, 13 checked. */
