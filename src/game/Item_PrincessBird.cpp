@@ -45,6 +45,8 @@ static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub
 void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* The princess bird's tick: held and thrown, then its reaction (circle
+ * back when pushed, else the hit rebound); moves and places the sprite. */
 void Item_Tick_PrincessBird(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
@@ -91,6 +93,9 @@ void Item_Tick_PrincessBird(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* In the hand (wings folded) until thrown; then it flies out with sound
+ * 0xAE, wings open, at speed 17 (50cc) or 22 for up to 300 frames, at
+ * twice its size, and reacts like the other thrown items. */
 void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
     int hit;
@@ -209,6 +214,9 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Bounces off the kart it struck (the hit lands when the rebound ends) or
+ * starts away at once, then sheds six feathers with sound 0xAE, rises, and
+ * fades out after 60 frames. */
 void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
     int i;
