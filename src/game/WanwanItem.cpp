@@ -125,6 +125,18 @@ void WanwanItem_Tick(ItemObject *self) {
     ItemObject_TickTimers(work->timers);
 }
 
+/* The steps of the chomp's active state (0 is ITEM_STEP_SETUP), and the sub
+ * steps of its run. */
+enum WanwanStep {
+    WANWAN_HELD = 1,
+    WANWAN_RUN = 2
+};
+enum WanwanRunSubStep {
+    WANWAN_RUN_STEER = 1,    /* 600 frames, steering between the walls */
+    WANWAN_RUN_STRAIGHT = 2, /* 180 frames on its heading */
+    WANWAN_RUN_LAST_HOP = 3  /* its next landing ends the run */
+};
+
 /* The chomp (wanwan) while held and once let go. Step 1 holds it at the
  * kart's hand until the item is launched (work->launch 1) or dropped (2).
  * Step 2 runs on the ground. It homes on work->homing when it has one;
@@ -155,7 +167,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_SETUP:
         Item_NextStep(self);
         /* fall through */
-    case ITEM_STEP_RUN:
+    case WANWAN_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
@@ -184,7 +196,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             break;
         }
         break;
-    case 2:
+    case WANWAN_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
@@ -198,18 +210,18 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             work->u18.f = 0.0f; /* blend toward the probed heading */
             self->subStep++;
             /* fall through */
-        case ITEM_STEP_RUN:
+        case WANWAN_RUN_STEER:
             if (work->timers[0] == 0) {
                 work->timers[0] = 180;
                 self->subStep++;
             }
             break;
-        case 2:
+        case WANWAN_RUN_STRAIGHT:
             if (work->timers[0] == 0) {
                 self->subStep++;
             }
             break;
-        case 3:
+        case WANWAN_RUN_LAST_HOP:
             break;
         }
         Fall(self);
@@ -230,7 +242,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
         if (work->homing != 0) {
             Item_HomingScanAndSteer(self, &self->rotation.y, 0);
             work->u14.angle = self->rotation.y;
-        } else if (self->subStep == 1) {
+        } else if (self->subStep == WANWAN_RUN_STEER) {
             if (work->timers[1] == 0) {
                 for (i = 0, p = probes; i < 2; i++, p++) {
                     if (i != 0) {
@@ -344,7 +356,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
         }
         if (Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
             Item_BounceOffWall(0.5f, 0.0f, self, wallNormal, 0, 3);
-            if (self->subStep == 1) {
+            if (self->subStep == WANWAN_RUN_STEER) {
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 work->u14.angle = self->rotation.y;
                 work->timers[1] = 0;
@@ -363,7 +375,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 SoundMgr_PlaySE_Positional(0xad, self->position, 0);
                 SoundMgr_PlaySE_Positional(0xb5, self->position, 0);
                 DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
-                if (self->subStep != 3) {
+                if (self->subStep != WANWAN_RUN_LAST_HOP) {
                     Item_BendVelocityByGroundProbe(&self->velocity, self->position, work->u14.angle,
                                                    Vec3_Magnitude(&self->velocity), (-0.26179934f));
                     return;
