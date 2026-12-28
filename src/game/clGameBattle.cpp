@@ -40,7 +40,6 @@ static long long s_vsIdleSince[CAR_SLOTS];
 static Vec s_vsCamEye;
 static Vec s_vsCamInterest;
 
-/* ==== clGameBattle::clGameBattle ==== */
 extern "C" {
 #include "game/Debug.h"
 #include "game/clGame.h"
@@ -75,9 +74,6 @@ clGameBattle::clGameBattle()
     g_btUnreadPcb = -1;
     g_btUnreadFlag = 0;
 }
-
-/* ==== VSMode_Init ==== */
-/* VSMode_Init in C++. Layouts describe only the bytes this caller touches. */
 
 #include "game/types/clShadow.h"
 #include "game/types/PathManager.h"
@@ -182,6 +178,14 @@ class clRankLog;
 #include "game/os_time.h"
 #include "game/RaceSelection.h"
 
+/* Loads a linked versus race once the cabinets agree on it (clGameBattle's
+ * SYNC_RACE_WAIT): seeds the random numbers with the shared seed, then
+ * builds the course and shadow, one kart per linked cabinet (this one's
+ * driven by the player), the path manager, Lakitu, camera, flags and
+ * banner, the AI, ranking and HUD, an item selection per cabinet (this
+ * cabinet's own is the live one), the timers, sound, effects and item
+ * models, and the item showcase. Each step is logged with
+ * ProcessSystemTick. */
 void VSMode_Init(void* self_)
 {
     clGameBattle* self = (clGameBattle*)self_;
@@ -446,7 +450,6 @@ void VSMode_Init(void* self_)
 #undef delete
 #undef new
 
-/* ==== clGameBattle::~clGameBattle ==== */
 #include "game/clGameBattlePrivate.h"
 #include "game/types/clScreenEffect.h"
 extern "C" {

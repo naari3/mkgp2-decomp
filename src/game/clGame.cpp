@@ -6653,7 +6653,6 @@ float GetCourseFarPlane(void)
     return 65535.0f;
 }
 
-/* ==== TaMode_GetDemoCameraBookend ==== */
 /* Race/session accessors and setters (0x8009B98C..0x8009B9D0). */
 
 #include "game/types/RankSlot.h"
