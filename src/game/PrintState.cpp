@@ -133,6 +133,8 @@ bool PrintState::StateCleaningWait()
     return Fail();
 }
 
+/* Waits for the card to come out of the reader; when the eject fails
+ * with the card still in, starts it again, otherwise the job fails. */
 bool PrintState::StateCardEjectWait()
 {
     if (!card_eject_state_machine()) {

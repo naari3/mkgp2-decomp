@@ -204,6 +204,8 @@ int TCPConn::EnqueueMessage(unsigned short type, unsigned short length, const vo
     return 1;
 }
 
+/* The message at the read position once all of it (its length is the
+ * second halfword) has arrived and its type is not 0; else 0. */
 inline unsigned short *TCPConn::PeekHeader()
 {
     unsigned short avail = recvWritePosition - readPosition;

@@ -520,6 +520,8 @@ const char *PcbIdToIpString(int id)
     return g_pcbIpTable[PcbIdToIp_ResolveId(id) - 1].text;
 }
 
+/* The IP address (network order, AcSock_InetAddr) of PCB `id` from the
+ * backup's table; 0 without backup data or for an id past 4. */
 unsigned int PcbIdToIp_GetCached(int id)
 {
     const char *ip;
