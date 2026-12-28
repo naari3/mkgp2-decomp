@@ -1149,7 +1149,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
     return 1;
 }
 
-static inline int GetItemKind(int id) {
+static inline int GetItemCategory(int id) {
     return ItemClass_LookupBounded(id)->category;
 }
 
@@ -1224,7 +1224,7 @@ unsigned char KartDriver::EquipItem(int item) {
         this->hitDir = 2;
         this->face = 0;
     }
-    if (GetItemKind(this->currentItemId) == 9) {
+    if (GetItemCategory(this->currentItemId) == ITEMCAT_CANNON) {
         if (this->currentItemId == ITEM_BANANA_HOU_2) {
             SetExpressionByIndex(0);
         } else if (this->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
@@ -1238,10 +1238,10 @@ unsigned char KartDriver::EquipItem(int item) {
     }
     this->spinFrame = -1;
     if (this->fAllDisp != 0) {
-        if (GetItemKind(this->currentItemId) == 6) {
+        if (GetItemCategory(this->currentItemId) == ITEMCAT_PIE) {
             this->fAllDisp->active = 1;
         }
-        if (GetItemKind(this->currentItemId) == 7) {
+        if (GetItemCategory(this->currentItemId) == ITEMCAT_DROP) {
             this->fAllDisp->active = 1;
         }
         if (this->currentItemId == ITEM_KILLER_2) {
@@ -1249,7 +1249,7 @@ unsigned char KartDriver::EquipItem(int item) {
         }
     }
     if (this->mslDisp != 0) {
-        if ((GetItemKind(this->currentItemId) == 5 || GetItemKind(this->currentItemId) == 9) &&
+        if ((GetItemCategory(this->currentItemId) == ITEMCAT_THROW || GetItemCategory(this->currentItemId) == ITEMCAT_CANNON) &&
             this->currentItemId != ITEM_KILLER_2 && (signed char)effect == -1) {
             this->mslDisp->flag = 1;
         }

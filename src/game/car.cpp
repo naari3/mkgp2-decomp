@@ -2103,16 +2103,16 @@ void clCarObject::EndDrift() {
     sl = this->secondary.p;
     if (sl->itemId >= 0) {
         switch (sl->itemId) {
-        case 0x22:
+        case ITEM_SHIELD:
             TornadoEffect_SetPrimaryItemVisual(sl->owner->tornado.p, sl->itemId, 1);
             KartItemAudio_PlayThrowConfirmSE(sl->owner->audio.p, sl->itemId);
             ItemEffectBus_ApplyItemConfirm(sl->owner->driver.p->itemBus, sl->itemId);
             break;
-        case 0xc: case 0xd: case 0xe: case 0xf: case 0x10: case 0x11:
-        case 0x13: case 0x14: case 0x15: case 0x16:
-        case 0x18:
-        case 0x1e: case 0x1f: case 0x20:
-        case 0x24: case 0x25: case 0x26: case 0x27: case 0x28:
+        case ITEM_CAKE: case ITEM_NINNIKU: case ITEM_POWER_ESA: case ITEM_MONSTER_ESA: case ITEM_STAR_BANANA: case ITEM_MELON:
+        case ITEM_OISII_BANANA: case ITEM_NIKU: case ITEM_PRINCESS_DRINK: case ITEM_MIRACLE_KINOKO:
+        case ITEM_GENKI_KINOKO:
+        case ITEM_WARIO_CAR: case ITEM_SHELL_BODY: case ITEM_TAMAGO_BODY:
+        case ITEM_STAR: case ITEM_SPECIAL_COIN_L: case ITEM_SPECIAL_COIN_M: case ITEM_FAIRY: case ITEM_MONSTER_SHIELD:
         case 0xd5: case 0xd6:
         case 0xdc:
         case 0xe2:
@@ -2618,8 +2618,8 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (this->stateBlock->guard.get()->IsActive() == 1) {
         return 0;
     }
-    if (item == 0x7D) {
-        item = 0x17;
+    if (item == ITEM_TRIPLE_KINOKO) {
+        item = ITEM_DASH_KINOKO;
     }
     if (!this->driver.get()->CanReceiveItem(1)) {
         return 0;
