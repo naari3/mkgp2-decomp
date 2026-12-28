@@ -5451,3 +5451,5 @@ its kind (2 or 3, from the request's flags) and its error code.
 | 0x80291690 | AmSrv_SetStateFlags_Cmd3 | AmSrv_SetResetKind_Cmd3 |
 
 - 2026-12-28 fakematch thread: `ExplosionTumble_Init` -> `nsCarBodyDamage::clFlyDamage::Start` (0x800532D4), `ItemEffectImpact_TryArmInit` -> `nsCarBodyDamage::clDamage::Start` (0x80053ED0); the owners in CarDamageActions are `std::auto_ptr` (DamageOwner is gone).
+
+- 2026-12-28 fakematch thread: `__dt__NAIOwn<T>Fv` -> `__dt__Q23stdNauto_ptr<T>Fv` (0x8005278C-0x80052D40, 0x8005D564-0x8005D8C4, 0x801E89E8-0x801E8C00); include/game/AIOwn.h is gone, the owners are `std::auto_ptr`. EffectSteering, PathManager, RankLog, clGameMain, dnBress and RaceVoice need the MSL C++ headers now.

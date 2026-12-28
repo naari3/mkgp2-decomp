@@ -98,7 +98,7 @@ float clEnemyThink_bss_806D1914 = DegToRad(6.5f);
 }
 
 /* 0x801E83C8, 0x801E81D8. Under -sym on the weak ~clEnemyItemInterface and
- * the AIOwn destructors are their headers' .text, after this file's
+ * the std::auto_ptr destructors are their headers' .text, after this file's
  * (rtti_classes.md, "clEnemyThink"). */
 clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     : clItemBoxResponder(&position.x), clHitReaction() {

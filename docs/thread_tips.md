@@ -4645,8 +4645,8 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   `__sinit` go into the section of the function generated last. With plain
   `-inline auto` the `__sinit` stays in the main file's section whatever
   was generated last. clEnemyThink.cpp shows the deferred rule in the
-  target: its constructor is generated last, the AIOwn destructors it names
-  follow, and `__sinit` sits behind them in AIOwn.h's section.
+  target: its constructor is generated last, the std::auto_ptr destructors it names
+  follow, and `__sinit` sits behind them in <memory>'s section.
 - So the original generated something last, from an included file, that is
   not in the image. Under deferred inlining that is the first function
   read. (Gone 12-28, see below: the real headers' inlines do it now.)
@@ -6503,8 +6503,8 @@ Other holders checked the same day (each was a struct with `T *p` and
   come first. So either the session holder is not auto_ptr, or BufferOwner,
   ImageOwner and ByteHolder are templates of the same header as well. Left
   as they are.
-- AIOwn (clCarObject, clEnemyThink) has auto_ptr's interface, but see the
-  clCarObject::Tick note above before converting it.
+- AIOwn (clCarObject, clEnemyThink) became `std::auto_ptr` on 2026-12-28,
+  see "clCarObject's owners as std::auto_ptr" at the end of this file.
 - C7Owner (CarBodyDamage.cpp, `-sym on`): with auto_ptr the four destructors
   land where the target has them and everything matches except one swap:
   `clSlipDamage::Init` (0x80053E68) is emitted before ItemEffectDamp_TryArm
@@ -15345,3 +15345,30 @@ the image shows. So change every owner of a class at once; one at a time looks
 like a failure. An owned struct needs its own (empty) destructor to lose the
 second null check inside the expanded destructor. The registers of the long
 Tick came right when each effect's part became a member function.
+
+## clCarObject's owners as std::auto_ptr (12-28 19:15Z, fakematch thread)
+
+AIOwn is gone: the parts of clCarObject, clEnemyThink and clEffectSteering are
+`std::auto_ptr`. Reading AIOwn's public `p` had hidden what the source really
+looked like. After the change five functions of car.cpp differed, only in
+registers, and each time the reason was a small function that had been written
+out by hand:
+
+- `bus = driver->itemBus` next to a `visual.get()` or `effectTable.get()`: both
+  have to come out of an inline function, so it is `driver->GetItemBus()`
+  (TickStatus, MainUpdate, ApplyImpact). A `get()` temporary is numbered after
+  every plain local; when it trades registers with a plain load, look for the
+  accessor of the other value first.
+- The last block of ItemEffectLane::Start (desc, itemObj, owner copied to
+  locals) is the body of an inline function (ApplyDescImpact); the parameter
+  order does not matter.
+- `if (curItemId >= 0) { int id = curItemId; ...` instead of a getter in front
+  of the test (CancelCurItem).
+- `float volume = TickEngineVolume();` ahead of `audio->SetEngineVolume(volume)`:
+  the object is loaded after the call only if the argument is computed first.
+- ItemEffectTable's constructor (about 150 forms) wants its two pointers as
+  locals apart from get()'s temporary; only a cast on the get() keeps them
+  apart. The real form is still unknown, as is the one of CameraArg.
+
+Order for such a conversion: first change the reads to `->` / `get()` while the
+old class is still there (identical code), then the type, then the symbols.

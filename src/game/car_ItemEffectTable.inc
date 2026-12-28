@@ -531,7 +531,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
     float c;
 
     bus = this->owner->driver->GetItemBus();
-    fx = this->owner->visual.get(); /* the member itself: get() here makes fx and the bus trade r30/r31 */
+    fx = this->owner->visual.get();
     {
         unsigned long long fl = bus->mask;
         if (Flags_Test(fl, ITEMFX_RAI_UN) == 1 && Flags_Test(fl, ITEMFX_THUNDER_SHOCK) == 1) {

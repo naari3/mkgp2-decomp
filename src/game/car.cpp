@@ -123,7 +123,6 @@ struct ItemStateBlock {
     void Trap(int idx, ItemObject *source);
     void Projectile(int idx, ItemObject *source);
     inline void ClearActive();
-    inline int GetCurItemId() const;
     inline void CancelCurItem();
     inline int UpdateCurItem();
     inline ItemStateBlock(clCarObject *o);
@@ -494,7 +493,7 @@ extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovemen
 class clCarObject;
 class clHitReaction;
 /* The camera argument of the boost ctor is read through a local, which
- * loads it before the plain .p arguments, as in the target
+ * loads it before the plain get() arguments, as in the target
  * (regalloc_patterns 91). */
 inline clPlayCamera *CameraArg(const std::auto_ptr<clPlayCamera> &h) {
     clPlayCamera *r = h.get();
@@ -556,9 +555,7 @@ inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
     lanes[1].blend = 1.0f;
 }
 
-/* Taking a running item effect off the kart. The callers go through the
- * smart pointers' operator->: reading `.p` numbers the table pointer ahead of
- * these functions' arguments and gives other registers. */
+/* Taking a running item effect off the kart. */
 inline void ItemEffectLane::Clear(clCarObject *owner, struct clEffectSteering *steering,
                                   struct clEffectSpeed *speed) {
     const int id = itemId;
@@ -765,15 +762,9 @@ inline void ItemSecondaryLane::CmuSlotTick() {
  * first user, as in the target's exception tables. */
 #include "src/game/car_clCollPlayer.inc"
 /* The steps of MainUpdate's item part. Each one stays under the inliner's size
- * limit (512). Their split decides the order in which the compiler creates its
- * temporaries, and with it the saved registers: the item id has to come out of
- * an inline getter and the matrix cursor out of the copy function; the lane
- * is taken as `secondary.get()`, its operator-> would make a temporary as late as
- * the id's (docs/thread_tips.md, "The step an inline value is created in"). */
-inline int ItemStateBlock::GetCurItemId() const {
-    return curItemId;
-}
-
+ * limit (512); their split decides the order in which the compiler creates its
+ * temporaries, and with it the saved registers (docs/thread_tips.md, "The step
+ * an inline value is created in"). */
 inline void ItemStateBlock::CancelCurItem() {
     if (curItemId >= 0) {
         int id = curItemId;
@@ -829,7 +820,7 @@ inline void clCarObject::ApplyWaitingItem(ItemEffectBus *bus, int result) {
     }
 }
 
-/* ~clCarObject: the members' AIOwn holders and the two bases are destroyed
+/* ~clCarObject: the members' std::auto_ptr owners and the two bases are destroyed
  * by the compiler after the body; `delete` of the CollisionObject probes calls
  * their destructor directly, since MWCC destructors test `this` themselves.
  * The owned classes' deleting destructors are renamed in
@@ -1248,7 +1239,6 @@ void clCarObject::FrameUpdate(
 
 void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     ItemEffectBus *bus;
-    ItemSecondaryLane *slot;
 
     bus = this->driver->GetItemBus();
     bus->SnapshotAndFullReset();
@@ -1319,11 +1309,8 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         DebugPrintf("clCarObject::clBodyDamageEffector result is error\n");
         break;
     }
-    (this->effectTable.get())->TickLanes();
-    {
-        slot = this->secondary.get();
-        slot->CmuSlotTick();
-    }
+    this->effectTable->TickLanes();
+    this->secondary->CmuSlotTick();
     this->UpdateCoinBonus();
     this->input->PushSample(0, this->steerInput, this->accelInput, this->brakeInput);
     this->input->TickAndDetectAndClear();

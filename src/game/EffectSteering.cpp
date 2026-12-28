@@ -12,7 +12,7 @@
  * first function that needs it (Reset behind the Init* that calls it, the
  * destructors behind the owner's), the rest with the tables behind the
  * owner's constructor. Built with -sym on, the holders' destructors sit in
- * AIOwn.h's .text after this file's functions.
+ * <memory>'s .text after this file's functions.
  */
 #include "game/Clamp.h"
 #include "game/types/size_t.h"
