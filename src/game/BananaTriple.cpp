@@ -14,7 +14,7 @@
 #include "game/BananaTriple.h"
 /* .rodata 0x8032EFF0..0x8032F544: after the shared speed table, the held
  * banana render offsets, then the joint names and offsets of the item units
- * that follow (TaruItem.c to ItemObject_Enraku.c), which have no .rodata of
+ * that follow (TaruItem.cpp to ItemObject_Enraku.cpp), which have no .rodata of
  * their own. */
 static const Vec sHeldOffset = { -1.5f, 2.0f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, -1.7453289f, -1.7453289f };

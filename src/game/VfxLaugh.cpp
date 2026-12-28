@@ -2,6 +2,7 @@
 #include "game/DrawEffectSlotInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/VfxSlot.h"
+#include "game/VfxLaugh.h"
 
 
 extern "C" void VfxLaugh_Tick(struct DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha)

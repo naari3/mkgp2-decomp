@@ -365,7 +365,7 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
 extern "C++" RaceContextSlot::~RaceContextSlot() {}
 
 /* The constructor follows the destructor (it opened the next unit,
- * Terrain_FlagsToTypeId.c, before: RaceContextArray's constructor calls it
+ * Terrain_FlagsToTypeId.cpp, before: RaceContextArray's constructor calls it
  * as __ct__15RaceContextSlotFv). */
 extern "C++" RaceContextSlot::RaceContextSlot()
 {

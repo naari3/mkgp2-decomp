@@ -20,7 +20,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/clGame.h"
 
-extern "C" void VfxLaughInner_Tick(struct DrawEffect *); /* VfxLaugh.c has no header */
+#include "game/VfxLaugh.h"
 struct SpriteSlot;
 #include "game/SpriteSlot.h"
 #include "game/SoundMgr_SE.h"
@@ -29,8 +29,8 @@ struct SpriteSlot;
 #include "game/types/math_fns.h"
 
 /* .rodata 0x803311D0..0x80331692, after the shared speed table. The tail is
- * the data of the item units that follow (Item_FireBall.c to
- * Item_BossGaraga.c), which have no .rodata of their own. */
+ * the data of the item units that follow (Item_FireBall.cpp to
+ * Item_BossGaraga.cpp), which have no .rodata of their own. */
 static const Vec sScaleInit = { 1.0f, 1.0f, 1.0f };
 static const Vec sHomeOffset = { 0.0f, 12.0f, 15.0f };
 static const char sChain6Joint[16] = "item_chn6_joint";
@@ -473,7 +473,6 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
 
 
 struct DrawEffect;
-extern "C" void VfxLaugh_Tick(struct DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha); /* VfxLaugh.c has no header */
 
 void Item_Tick_WaraiBukuro(ItemObject *self)
 {

@@ -343,7 +343,7 @@ void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, float (*source)[4],
 /* Effect_KartGlow_Update (0x800C3CC8): glow (resource 0x49) orbiting the
  * kart at radius 8. It fades in while its timer runs and fades out after. */
 
-/* Only referenced through a hard-coded address in HeartCompoundItem.c, so
+/* Only referenced through a hard-coded address in HeartCompoundItem.cpp, so
  * keep the linker from dead-stripping it. */
 void Effect_KartGlow_Update(DrawEffect *self)
 {
