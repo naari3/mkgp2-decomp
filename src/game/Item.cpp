@@ -1429,7 +1429,6 @@ struct Accessory;
 struct HSD_JObj;
 struct clHitReaction;
 struct ItemEffectBus;
-struct KartHelper;
 struct clNormal3D;
 struct TireFX;
 struct SpriteSlot;

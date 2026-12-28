@@ -155,11 +155,11 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
     delay = 0;
     spin = 0.0f;
     sparkle = 0;
-    markers[0] = new clCSModel((void *)m0, 1);
+    markers[0] = new clCSModel(m0, 1);
     markers[0]->SetScreenScale(0.0f, 1.0f);
     markers[0]->SetScale(0.015f, 0.015f, 0.015f);
     markers[0]->SetPos(pos->x, pos->y, pos->z);
-    markers[1] = new clCSModel((void *)m1, 1);
+    markers[1] = new clCSModel(m1, 1);
     markers[1]->SetScreenScale(0.0f, 1.0f);
     markers[1]->SetScale(0.015f, 0.015f, 0.015f);
     markers[1]->SetPos(pos->x, pos->y, pos->z);

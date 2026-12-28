@@ -324,7 +324,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
             Vec3_Copy(&e->pos, &pos);
             e->pos.y += 1.5f;
             e->work.flags[0] = ground;
-            e->work.target = (unsigned char *)owner;
+            e->work.target = owner;
         }
         break;
     case 4:
@@ -334,7 +334,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
             if (s != 0) {
                 Vec3_Copy(&s->pos, &pos);
                 s->pos.y += 1.0f;
-                s->work.target = (unsigned char *)owner;
+                s->work.target = owner;
                 s->work.flags[0] = ground;
             }
         }

@@ -199,7 +199,7 @@ void Item_Tick_SwarmCloud(ItemObject *self) {
                 self->sprite.alpha = 0.0f;
                 break;
             case ITEM_REACT_PUSHED:
-                EFFECT->work.target = (unsigned char *)self->hitBy;
+                EFFECT->work.target = self->hitBy;
                 EFFECT->finished = 3;
                 EFFECT = 0;
                 self->sprite.alpha = 0.0f;

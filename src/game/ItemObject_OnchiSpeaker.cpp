@@ -104,7 +104,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             state->effect = DrawEffect_SpawnDirect(DrawEffect_Cb_UVScroll_Tick);
             if (state->effect) {
                 state->effect->work.driver = state->target;
-                state->effect->work.target = (unsigned char *)item;
+                state->effect->work.target = item;
             }
             item->subStep++;
             break;

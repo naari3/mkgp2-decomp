@@ -121,7 +121,7 @@ clCSPartsConquer::clCSPartsConquer() {
     if (slot < 0) {
         return;
     }
-    trophy = new clCSModel((void *)s_trophyFiles[slot][special], 1);
+    trophy = new clCSModel(s_trophyFiles[slot][special], 1);
     trophy->SetScreenPos(320.0f, 300.0f);
     trophy->SetScale(0.0f, 0.0f, 0.0f);
     trophy->SetColor(1.17f, 1.17f, 1.17f, 1.0f);

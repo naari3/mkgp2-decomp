@@ -62,7 +62,7 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
     }
     Vec3_Copy(&effect->vel,&velocity);
     effect->work.driver=context->target;
-    if(kind==1) effect->work.target=(unsigned char *)item->hitBy;
+    if(kind==1) effect->work.target=item->hitBy;
 }
 /* Tick state dispatch. */
 extern "C" {

@@ -11,7 +11,7 @@ struct clCSModel : clCSModelInterface {
     clNormal3D *model;
     float x, y;
     float r, g, b, a;
-    clCSModel(void *resource, unsigned char flag);
+    clCSModel(const char *file, unsigned char flag);
     virtual ~clCSModel();
     virtual void Draw();
     int SetScreenScale(float sx, float sy);

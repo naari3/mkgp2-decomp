@@ -67,7 +67,7 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
                 e->work.driver = work->target;
             }
             if (type == 6) {
-                e->work.target = (unsigned char *)src->hitBy;
+                e->work.target = src->hitBy;
             }
             if (type == 3 || type == 4 || type == 5) {
                 e->work.flags[0] = 1;

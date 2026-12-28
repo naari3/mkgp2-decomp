@@ -624,7 +624,7 @@ void KartFx_FireTick(DrawEffect *effect);
 void KartFx_ElectricTick(DrawEffect *effect);
 void KartFx_ElecTick(DrawEffect *effect);
 void KartFx_SpinTick(DrawEffect *effect);
-void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void KartFx_DashLineTick(DrawEffect *effect);
 void KartFx_SwingTick(DrawEffect *effect);
 void KartFx_ShieldTick(DrawEffect *e);
@@ -640,15 +640,15 @@ void EffectVfx29_30_Item4SubFlame_Tick(DrawEffect *self);
 void EffectItem4SpawnSubFlamePair_Tick(DrawEffect *self);
 void EffectItemChainIndicator_Tick(DrawEffect *self);
 void KartFx_SmokeTick(DrawEffect *self);
-void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchGroupE_StateByte(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void KartFx_WaterRingTick(DrawEffect *self);
 void KartFx_WaterTipTick(DrawEffect *self);
 void KartFx_LandSmokeTick(DrawEffect *self);
-void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *motion, int enabled);
+void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void KartFx_BazookaBlastTick(DrawEffect *self);
 void KartFx_TubuTick(DrawEffect *self);
 void KartFx_TipFireTick(DrawEffect *self);
-void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void *motion, int enabled);
+void KartFx_DispatchGroupB_AuxStarBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
@@ -668,7 +668,7 @@ void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self)
     RenderIfUnmasked(self);
 }
 
-void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void *motion, int enabled) {
+void KartFx_DispatchGroupB_AuxStarBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     int edge = 0;
     if (payload->previousActive == 0 && payload->active != 0) edge = 1;
     payload->previousActive = payload->active;
@@ -990,7 +990,7 @@ void KartFx_BazookaBlastTick(DrawEffect *self)
  * compiler-generated; no resource is owned here.
  */
 
-void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *motion, int enabled) {
+void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     Vec position;
     float base[4][4];
     signed char kind;
@@ -1263,7 +1263,7 @@ void KartFx_WaterRingTick(DrawEffect *self)
     }
 }
 
-void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
+void KartFx_DispatchGroupE_StateByte(DrawEffect *owner, KartFxState *payload,
                                     ItemEffectBus *motion, int enabled) {
     if (enabled) {
         { int i; for (i = 0; i < 2; ++i) {
@@ -1312,7 +1312,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
         payload->flamePair = DrawEffect_SpawnDirect(EffectItem4SpawnSubFlamePair_Tick);
         if (payload->flamePair) {
             payload->flamePair->work.driver = payload->kart;
-            payload->flamePair->work.child = (unsigned char *)owner;
+            payload->flamePair->work.children[0] = owner;
         }
     }
     if (enabled && (motion->mask & 0x100000ULL) != 0 &&
@@ -1363,7 +1363,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
         payload->starAura = DrawEffect_SpawnDirect(KartFx_GrassAheadTick);
         if (payload->starAura) {
             payload->starAura->work.driver = payload->kart;
-            payload->starAura->work.child = (unsigned char *)owner;
+            payload->starAura->work.children[0] = owner;
         }
     }
     if (enabled && payload->state[0] == 6 && payload->state[1] == 6 &&
@@ -1393,7 +1393,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
         payload->chargeTrail = DrawEffect_SpawnDirect(EffectVfx10_KartTrail_Tick);
         if (payload->chargeTrail) {
             payload->chargeTrail->work.driver = payload->kart;
-            payload->chargeTrail->work.child = (unsigned char *)owner;
+            payload->chargeTrail->work.children[0] = owner;
         }
     }
     if (0.5f <= payload->charge) {
@@ -2105,7 +2105,7 @@ void KartFx_GrassAheadTick(DrawEffect *self)
         return;
     }
 
-    if (self->work.child != 0) {
+    if (self->work.children[0] != 0) {
         float speed;
         if (KartFx_StateOf(self->work.children[0])->state[0] == 6 ||
             KartFx_StateOf(self->work.children[0])->state[1] == 6) {
@@ -2859,7 +2859,7 @@ void KartFx_DashLineTick(DrawEffect *effect) {
  * can mutate kart state, so later dispatches deliberately reload their flags.
  */
 
-void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
+void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     if (enabled) {
         /* Keep the double result named: this also preserves compare direction. */
         float magnitude = FAbs_FloatAsDouble(motion->slipYawRate);
@@ -4127,8 +4127,8 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->work.children[0] = DrawEffect_SpawnDirect(Effect_GuruSwirl_Init);
-        if (self->work.child != 0) {
-            Effect_GuruSwirl_Init((DrawEffect *)self->work.child);
+        if (self->work.children[0] != 0) {
+            Effect_GuruSwirl_Init(self->work.children[0]);
         }
         self->work.flags[0] = -1;
         self->state++;
@@ -4141,10 +4141,10 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
             SoundMgr_StopSE_OrSpecial(0x99, self->work.flags[0]);
             self->work.flags[0] = -1;
         }
-        if (self->work.child != 0) {
+        if (self->work.children[0] != 0) {
             self->work.children[0]->finished = 1;
         }
-        self->work.child = 0;
+        self->work.children[0] = 0;
         self->Free();
         return;
     }
@@ -4158,7 +4158,7 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
     } else {
         self->slot.visible = 1;
     }
-    if (self->work.child != 0) {
+    if (self->work.children[0] != 0) {
         Vec pos;
         Vec d;
         float size;
@@ -4501,7 +4501,7 @@ void KartFx_DispatchByStateBits(DrawEffect *owner, KartFxState *fx, ItemEffectBu
         fx->shield = DrawEffect_SpawnDirect(KartFx_ShieldTick);
         if (fx->shield != 0) {
             fx->shield->work.driver = fx->kart;
-            fx->shield->work.child = (unsigned char *)owner;
+            fx->shield->work.children[0] = owner;
         }
     }
     if ((bus->mask & 0x400ULL) && fx->reflectShield == 0) {
@@ -4509,7 +4509,7 @@ void KartFx_DispatchByStateBits(DrawEffect *owner, KartFxState *fx, ItemEffectBu
         if (fx->reflectShield != 0) {
             fx->reflectShield->variant = 1;
             fx->reflectShield->work.driver = fx->kart;
-            fx->reflectShield->work.child = (unsigned char *)owner;
+            fx->reflectShield->work.children[0] = owner;
         }
     }
 }
@@ -4839,7 +4839,7 @@ void FinalLapCoinJump_Tick(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->work.children[0] = DrawEffect_SpawnDirect(CoinJumpFx_SpawnSlots);
-        if (self->work.child != 0) {
+        if (self->work.children[0] != 0) {
             self->work.children[0]->variant = 1;
         }
         self->slot.alpha = 0.0f;
@@ -4850,10 +4850,10 @@ void FinalLapCoinJump_Tick(DrawEffect *self)
     }
 
     if (self->finished) {
-        if (self->work.child != 0) {
+        if (self->work.children[0] != 0) {
             self->work.children[0]->finished = 1;
         }
-        self->work.child = 0;
+        self->work.children[0] = 0;
         if (self->work.flags[0] >= 0) {
             SoundMgr_StopSE_OrSpecial(0x9F, self->work.flags[0]);
             self->work.flags[0] = -1;
@@ -4935,7 +4935,7 @@ void DrawEffect::ReleaseCallbackResources()
 DrawEffect *DrawEffect::SetTarget(int value)
 {
     if (this != 0) {
-        this->work.target = (unsigned char *)value;
+        this->work.target = (void *)value;
     }
     return this;
 }

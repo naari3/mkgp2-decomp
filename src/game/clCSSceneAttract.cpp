@@ -1029,8 +1029,8 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
 
 inline VObjPair::VObjPair() {
     int k;
-    a = new clCSModel((void *)"cream_l.dat", 0);
-    b = new clCSModel((void *)"eff_plate_cream_s.dat", 0);
+    a = new clCSModel("cream_l.dat", 0);
+    b = new clCSModel("eff_plate_cream_s.dat", 0);
     started = 0;
     mode = 0;
     t = 0.0f;
@@ -2952,7 +2952,7 @@ extern "C" void clCSPartsSales2_ApplyScriptPart(clCSPartsSales2 *self, int part,
         self->lights = 0;
         break;
     case 7:
-        self->coin = new clCSModel((void *)"mario_coin.dat", 0);
+        self->coin = new clCSModel("mario_coin.dat", 0);
         self->coin->SetScreenScale(0.0f, 1.0f);
         self->coin->SetAlpha(0.0f);
         break;

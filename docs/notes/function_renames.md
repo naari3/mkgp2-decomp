@@ -4906,3 +4906,4 @@ and clFlowCard's `buy`/`coin`/`STATE_BUY`/`STATE_COIN` are
 | Address | Old | New |
 |---|---|---|
 | 0x8013732C | `__ct__7RIRivalFP11PathManageriPv` | `__ct__7RIRivalFP11PathManageriPC11RIRivalInfo` |
+- 2026-12-28: `__ct__9clCSModelFPvUc` is now `__ct__9clCSModelFPCcUc` (0x8013D800).

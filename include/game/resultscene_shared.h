@@ -596,8 +596,8 @@ inline ResultFlakes::ResultFlakes() {
     stopped = 0;
     timer = 0;
     interval = 0x78;
-    a = new clCSModel((void *)"it_l_00_star.dat", 1);
-    b = new clCSModel((void *)"k_kira13.dat", 1);
+    a = new clCSModel("it_l_00_star.dat", 1);
+    b = new clCSModel("k_kira13.dat", 1);
     a->SetScreenScale(0.0f, 1.0f);
     { const Vec *v = (const Vec *)kResultModelPosA; a->SetPos(kResultModelPosA[0], v->y, v->z); }
     a->SetScale(0.05f, 0.05f, 0.05f);

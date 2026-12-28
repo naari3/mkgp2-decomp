@@ -81,7 +81,7 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
             }
             fx->variant = 0;
             fx->work.driver = 0;
-            fx->work.target = (unsigned char *)target;
+            fx->work.target = target;
         }
     }
 }

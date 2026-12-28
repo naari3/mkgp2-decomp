@@ -174,7 +174,7 @@ extern "C" void PreviewModel_RenderLayer(int layer) {
 
 extern "C++" PreviewList::~PreviewList() {}
 
-extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
+extern "C++" clCSModel::clCSModel(const char *file, unsigned char flag) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
     model = 0;
@@ -183,7 +183,7 @@ extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
     r = 1.0f;
     g = 1.0f;
     b = 1.0f;
-    model = new clNormal3D((const char *)resource, flag);
+    model = new clNormal3D(file, flag);
     if (flag) {
         model->SetFlags(0x40000000, 0);
     }

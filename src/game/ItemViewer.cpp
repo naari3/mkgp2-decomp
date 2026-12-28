@@ -271,7 +271,7 @@ void clItemViewer::LoadModel() {
     } else {
         const ViewerEntry *e = &g_itemViewerEntries[item - 0x9F];
         s = 0.02f * e->xf.scale;
-        model = new clCSModel((void *)e->file, 0);
+        model = new clCSModel(e->file, 0);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 240.0f);
         model->SetPos(0.02f * e->xf.pos.x, 0.02f * e->xf.pos.y, 0.02f * e->xf.pos.z);

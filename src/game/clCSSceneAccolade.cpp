@@ -267,8 +267,8 @@ inline ObjTrio::ObjTrio() {
 inline ObjPair::ObjPair() {
     int i;
     layer = 1;
-    objs[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
-    objs[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
+    objs[0] = new clCSModel("it_w_09_pump.dat", 1);
+    objs[1] = new clCSModel("it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
         objs[i]->SetScreenScale(0.0f, 1.0f);
@@ -412,8 +412,8 @@ void TripleHolder::SetAlpha(float a) {
 PairHolder::PairHolder(int layer, float x, float y, float s) {
     int i;
     this->layer = layer;
-    parts[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
-    parts[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
+    parts[0] = new clCSModel("it_w_09_pump.dat", 1);
+    parts[1] = new clCSModel("it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
         parts[i]->SetScreenScale(0.0f, 1.0f);

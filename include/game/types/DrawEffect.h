@@ -24,17 +24,14 @@ typedef void (*DrawEffectCallback)(DrawEffect *);
  * common use. */
 typedef struct DrawEffectWork {
     /* 0x00 */ union {
-        unsigned char *target;  /* object the effect follows */
+        void *target;  /* object the effect follows */
         struct ItemObject *item;  /* item the effect follows (hit and homing effects) */
         struct DebrisResponder *responder;  /* item-box debris (DebrisArray_Update) */
         struct BurstParticle *particles;  /* ParticleBurst_Update's 36 particles */
         struct AnimState *animations[2];
     };
     /* 0x08 */ unsigned char pad_08[0x8];
-    /* 0x10 */ union {
-        unsigned char *child;   /* first effect this one spawned */
-        DrawEffect *children[16];  /* effects this one spawned */
-    };
+    /* 0x10 */ DrawEffect *children[16];  /* effects this one spawned; [0] can be the effect it belongs to */
     /* 0x50 */ struct KartDriver *driver;  /* kart the effect belongs to */
     /* 0x54 */ Vec offset;   /* from the kart or the origin; also a velocity */
     /* 0x60 */ Vec origin;

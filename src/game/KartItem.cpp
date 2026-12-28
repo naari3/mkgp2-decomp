@@ -31,7 +31,6 @@ struct KartDriver;
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartTireFX.h"
 #include "game/types/ItemUseStats.h"
-#include "game/types/KartHelper.h"
 extern "C" {
 #include "game/clGame.h"
 }
@@ -173,7 +172,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
     kart->homingMarker->SetTarget(0);
     kart->homingMarker->Stop();
     if (kart->fAllDisp != 0) {
-        kart->fAllDisp->active = 0;
+        kart->fAllDisp->visible = 0;
     }
     if (kart->mslDisp != 0) {
         kart->mslDisp->flag = 0;
@@ -1216,13 +1215,13 @@ unsigned char KartDriver::EquipItem(int item) {
     this->spinFrame = -1;
     if (this->fAllDisp != 0) {
         if (GetItemCategory(this->currentItemId) == ITEMCAT_PIE) {
-            this->fAllDisp->active = 1;
+            this->fAllDisp->visible = 1;
         }
         if (GetItemCategory(this->currentItemId) == ITEMCAT_DROP) {
-            this->fAllDisp->active = 1;
+            this->fAllDisp->visible = 1;
         }
         if (this->currentItemId == ITEM_KILLER_2) {
-            this->fAllDisp->active = 1;
+            this->fAllDisp->visible = 1;
         }
     }
     if (this->mslDisp != 0) {
@@ -1365,7 +1364,6 @@ int KartDriver::SetAnimSpin() {
 
 #include "game/types/Quat.h"
 struct ItemEffectBus;
-struct KartHelper;
 
 int KartDriver::ReactFront() {
     if (this->animLoop == 0) {
@@ -1819,7 +1817,7 @@ int KartDriver::Render(int mode, int context) {
             this->ponytail->RenderJObjTree(7);
         }
         if (this->fAllDisp != 0) {
-            ((clFAllDisp *)this->fAllDisp)->Update();
+            this->fAllDisp->Update();
         }
         if (this->mslDisp != 0) {
             this->mslDisp->Draw();
@@ -2169,7 +2167,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     }
     UpdateEquipped();
     if (this->wallHitTimer != 0) --this->wallHitTimer;
-    if (this->fAllDisp) ((clFAllDisp *)this->fAllDisp)->Draw();
+    if (this->fAllDisp) this->fAllDisp->Draw();
     if (this->mslDisp) {
         if (this->mslDisp->flag == 1) {
             float(*matrix)[4];
@@ -2502,9 +2500,9 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         this->bazookaKillerJoint=this->accessory->ResolveJointByName(sBazookaKillerJoint);
     }
     if (this->localPlayer==1) {
-        this->fAllDisp=(struct KartHelper *)new clFAllDisp();
+        this->fAllDisp=new clFAllDisp();
         this->mslDisp=new clMslDisp();
-        clFAllDisp *all=(clFAllDisp *)this->fAllDisp;
+        clFAllDisp *all=this->fAllDisp;
         if (all) { all->x=390.0f; all->y=350.0f; }
         clMslDisp *msl=this->mslDisp;
         if (msl) { msl->x=310.0f; msl->y=180.0f; }

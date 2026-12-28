@@ -87,7 +87,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
             if (e) {
                 e->variant = 2;
                 Vec3_Copy(&e->pos, &self->position);
-                e->work.target = (unsigned char *)self->hitBy;
+                e->work.target = self->hitBy;
             }
         }
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
