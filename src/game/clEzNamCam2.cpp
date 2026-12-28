@@ -337,7 +337,11 @@ void clEzNamCam2::TickCountdown() {
      * passes the value on without the reload (5 lines). No effect: the scene
      * as clEzNamCam2 with its holders, `n * 60` and `n * 2` for time and id,
      * helpers for the end test, and other wordings of clEzNamCamCount's
-     * constructor. */
+     * constructor.
+     * 12-28: one local for the timer that is assigned elsewhere too (the
+     * review branch, the loop's test, the decrement, the end test, a
+     * starting value; number, time or id reused): 45 lines each, as the
+     * natural call. */
     int voiceTime = 0;
     voiceTime += timer;
     UiSE_TimeVoice(voiceTime);
