@@ -7,8 +7,6 @@
  * and the TU's string pool (pedal names, "clJobRunner", overlay formats)
  * are all owned here. */
 
-/* backup shadow block @ g_backupData, calibration slice */
-
 #include "game/types/InputPlayer.h"
 #include "game/types/clJobRunner.h"
 #include "game/StrPcbDevice.h"

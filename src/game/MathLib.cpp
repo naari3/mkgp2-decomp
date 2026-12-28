@@ -103,8 +103,6 @@ static inline void Mtx44_Xform(Vec *out, float m[4][4], Vec v) {
     out->z = m[3][2] + (v.z * m[2][2] + (v.x * m[0][2] + v.y * m[1][2]));
 }
 
-/* Measure the transformed +Z vector after removing the matrix translation. */
-
 /* The source matrix is not const: GC/2.6 gives a pointer to const its own alias set and schedules the loads differently. */
 static inline void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
     out[0][0] = in[0][0];
@@ -147,8 +145,6 @@ static inline void GetAngles(const Vec *d, float *pitch, float *yaw) {
 static inline float Lerp1(float a, float b, float t) {
     return a * t + b * (1.0f - t);
 }
-
-/* Same compiler setup as Vec3_ToPitch: GC/2.7 (no qualifier needed here). */
 
 /* Uniform random float in [0, max). */
 

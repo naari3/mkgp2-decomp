@@ -17,9 +17,6 @@
 
 #include "game/ItemObjectManager.h"
 
-/* rear-wheel joint table {2, 3} */
-
-/* The item a flash tracks. */
 #include "game/types/VfxSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/SoundMgr_SE.h"

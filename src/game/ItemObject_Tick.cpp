@@ -262,8 +262,6 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
 
-/* by-value call sites; the parameter is laid out like the argument copy */
-
 /* Keep both terms when this general interpolation is inlined at a zero target. */
 static inline float LerpScalar(float a, float b, float t) {
     return a * t + b * (1.0f - t);

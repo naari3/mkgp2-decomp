@@ -77,9 +77,6 @@
 extern "C" {
 /* Definitions follow the target's function (and extab) order. */
 
-/* --- shared types for the native C members --- */
-
-/* rival driver block (built by the RIRival constructor) */
 struct PathManager;
 class clCarObject;
 /* The computer rival of the rival run (clCGameRB): its car, its path
@@ -759,10 +756,6 @@ int clCGameRB::Update() {
     return -2;
 }
 extern "C" {
-
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-
-/* The g_rivalAi* tuning floats are defined above (C++ linkage). */
 
 extern "C++" void RIRival::Update() {
     float steer;

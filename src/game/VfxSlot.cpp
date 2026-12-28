@@ -101,11 +101,9 @@ void VfxSlot::SetAnimFrame(float frame) {
     }
 }
 
-/* Return a VfxSlot's model to the manager. */
-
 extern "C" clNormal3DNodeManager *g_normal3DWrapMgr;
-struct clNormal3DNodeManager;
 
+/* Return a VfxSlot's model to the manager. */
 void VfxSlot::Release() {
     if (this->slot != 0) {
         g_normal3DWrapMgr->ReleaseSlot(this->slot);
