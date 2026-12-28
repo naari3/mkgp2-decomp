@@ -14,11 +14,10 @@
  * clTornadoDamage::Work, clFlyDamage::Snap and clTractorBeamDamage::Work are
  * inline and read in that order (the order of their initialiser images at
  * .rodata 0x802EDB20); the two Work copies come out behind their Tick.
- * The arming helpers that set
- * a damage action up from outside (BossGrab, the TryArm functions,
- * ExplosionTumble_Init, TornadoLift, TryArmInit) keep the views of their old
- * units, each old unit in its own namespace; the Init bodies still read the
- * object through their old C views (cast of `this`).
+ * The arming helpers that set a damage action up from outside (BossGrab,
+ * the TryArm functions, TornadoLift as C7ItemOwners members;
+ * ExplosionTumble_Init and ItemEffectImpact_TryArmInit as free functions)
+ * take the action objects directly.
  *
  * -sym on: the four weak C7Owner destructors are the .text of
  * game/C7ItemOwnersPrivate.h, so they land behind the Tick functions. */
