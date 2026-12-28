@@ -84,3 +84,7 @@ last section.
 | `acLibUpdateMedia` | acLib.cpp | Both arms of the `kind == 3` test reset the same way. | asm |
 | `TaPassword_Build` | bitread/TaPassword.cpp | Fields 25-29 look meant as filler from the clock, but the masks leave them 0. | asm |
 | `AmCoin_GetCreditString` | triforce/amcoin.c | Builds the text with `sprintf(StrBuf, "%s...", StrBuf)`, reading and writing the same buffer (undefined in C, works with this library). | asm |
+| `AmJvs_GetErrorStats` | triforce/amjvs.c | Accepts node 16 (`cmpwi 0x10`, branch if greater) although there are 16 nodes, 0-15; node 16 would read past the table. The game only asks for nodes it found, at most 15. | asm |
+| `BackupLoadHeader` | triforce/ambackup.c | The header check ends in `&& hdr == NULL`, so it never fails. Only used without a layout, which this game never does. | asm |
+| `BackupWriteSlot0` and the other record calls | triforce/ambackup.c | Accept channel 1, but there is only one backup channel (one BackupInfo, one entry pair). Every caller passes 0. | asm |
+| `AmSys_Init` | triforce/amsys.c | Bit 0 of the keep option clears the slots' credits when set, while bits 1-3 clear the other counts when not set. May be meant; the option comes from BootDispatcher's error block. | asm (meaning: reading) |
