@@ -60,8 +60,8 @@ const float g_strPcbIntensityScales[3] = { 0.0f, 0.5f, 1.0f };
  * the StrPcb constructor addresses them all from one base register, which MWCC only
  * does for data defined in the same TU. */
 extern "C" {
-u8 g_strPcbUartRxBuf[0x200];
-u8 g_strPcbUartTxBuf[0x200];
+u8 g_strPcbUartTxBuf[0x200]; /* AmUart_Open0: the send buffer */
+u8 g_strPcbUartRxBuf[0x200]; /* AmUart_Open0: the receive ring (jvsio ring 0) */
 u8 g_strPcbOutputPacket[0xC];
 u8 g_strPcbRxLog[0x24];
 int g_strPcbRxLogPos;
@@ -125,8 +125,8 @@ StrPcb::StrPcb(int target) : buffer(new int) {
     receivedPosData = 0x1FF;
     memset(&g_strPcbOutputPacket[0], 0, 4);
     memset(&g_strPcbRxLog[0], 0, 4);
-    memset(g_strPcbUartTxBuf, 0, 4);
     memset(g_strPcbUartRxBuf, 0, 4);
+    memset(g_strPcbUartTxBuf, 0, 4);
     memset(g_strPcbRespBuf, 0, 3);
     memset(this, 0, 3);
     flags.bit40 = 0;
@@ -164,7 +164,7 @@ StrPcb::StrPcb(int target) : buffer(new int) {
     errorCode[1] = 0;
     errorCode[2] = 0;
     stickyError = 0;
-    AmUart_Open0(g_strPcbUartTxBuf, 0x200, g_strPcbUartRxBuf, 0x200,
+    AmUart_Open0(g_strPcbUartRxBuf, 0x200, g_strPcbUartTxBuf, 0x200,
                  (u8 *)&flags); /* Open0 copies its 3 settings bytes from flags */
     {
         Stopwatch sw;
