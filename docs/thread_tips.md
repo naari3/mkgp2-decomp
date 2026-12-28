@@ -14757,3 +14757,15 @@ THPDec's planar row had thirteen physical registers and one named temporary in
 its IDCT block, found by a search and marked. With all fourteen named and
 declared as tmp0..tmp13 the compiler gives them f0..f13 in that order. A block
 that mixes physical and named registers usually means that all were named.
+
+## `addi rN,rM,0` and `rotlwi rN,rM,0` (2026-12-28)
+
+A register copy is normally `mr`. When the target has an add or rotate of zero
+instead, a constant became zero after the pass that would have removed it:
+
+- `addi rN,rM,0`: the index of a one-turn loop, folded after unrolling
+  (`for (i = 1; i < 2; i++) x = base + (i - 1);`), or a data member pointer.
+- `rotlwi rN,rM,0`: `(x + a - 1) & ~(a - 1)` where `a` is a local set to 1.
+
+Seen in src/triforce/acsocket.c (GC/1.3.2, `-O4,p`); its natural source is
+still unknown.
