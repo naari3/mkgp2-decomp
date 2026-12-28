@@ -103,7 +103,6 @@ static const float choiceY[6] = {230.0f, 261.0f, 292.0f, 323.0f, 354.0f, 385.0f}
 static const int choiceResources[3] = {RES_ITEM_TILE_NEW_N, RES_ITEM_TILE_NEW_E, RES_ITEM_TILE_NEW_W};
 
 extern "C" {
-extern unsigned char g_roundItemChoices[3];
 clTimerDisp *g_timerDisp;
 
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.

@@ -22,7 +22,6 @@
 #include "libc/stdio.h"
 
 extern "C" {
-extern int g_longRoundFlag, g_reverseRoundFlag;
 /* a sysdolphin helper no header in include/ declares */
 int HSD_GetNbBits(unsigned int);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin

@@ -32,10 +32,6 @@
 struct KartDriver;
 
 extern "C" {
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
-void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-double atan2(double y, double x);
 int rand(void);
 }
 

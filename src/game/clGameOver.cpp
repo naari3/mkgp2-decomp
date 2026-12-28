@@ -26,8 +26,6 @@
 #include "game/PlayStats.h"
 #include "game/types/mem_fns.h"
 extern "C" {
-extern int g_gameMode;
-extern unsigned char g_gameOverReturned;
 class clRankLog;
 struct InputManager;
 }

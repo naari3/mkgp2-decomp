@@ -25,7 +25,6 @@
 #include "game/types/teSingleton.h"
 
 extern "C" {
-extern int g_gameMode, g_currentSceneState; extern enum CcClass g_ccClass;
 struct InputManager;
 }
 static float interpolate(float start, float end, int frame, float duration) {

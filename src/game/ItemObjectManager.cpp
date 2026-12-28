@@ -24,11 +24,11 @@
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
 #include "game/Cull_SphereInFrustum.h"
+#include "game/ItemObjectManager.h"
 
 /* Looking an item id up in the alias table (g_itemAliasTable, 155 rows).
  * In its own header so that only its users carry the inline. */
 
-extern ItemAliasEntry g_itemAliasTable[];
 
 /* The source item of alias `id`, with *found (when given) set to whether
  * `id` is an alias; `id` itself when it is not. */
@@ -148,7 +148,6 @@ void ItemObjectManager::TickActiveItems() {
     ItemHitRegistry_PruneStale();
 }
 /* Defined below. */
-extern "C" signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal);
 
 /* Item object manager: draw every active item slot and its ground shadow. */
 static signed char ItemGround_RenderType(Vec pos, float *height) {

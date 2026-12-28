@@ -32,7 +32,6 @@ extern int g_cardRewardItem;
 
 extern int g_cardRewardPicked;
 extern int g_cardRewardCharaItems[65];
-extern enum CcClass g_ccClass;
 extern int g_cardRewardCommonItems;
 extern int g_cardRewardRandomItem;
 }

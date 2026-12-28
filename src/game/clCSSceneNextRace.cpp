@@ -36,6 +36,7 @@
 #include "game/ItemTables.h"
 #include "game/types/ItemClassColor.h"
 #include "game/GetLangText.h"
+#include "game/SpriteHandle.h"
 
 /* Declarations for clCSSceneNextRace.cpp (next-race scene and its credit panel). */
 
@@ -207,10 +208,6 @@ struct clCSSceneNextRace : clSceneInterface {
     int item;
     clCSSceneNextRace();
 };
-extern "C" {
-void SpriteHandle_DrawSingleLayer(int); void HSD_StateInvalidate(int);
-
-}
 
 extern "C" struct clSceneInterface *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
 inline clCSSceneNextRace::clCSSceneNextRace() {

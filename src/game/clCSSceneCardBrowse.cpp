@@ -39,7 +39,6 @@ typedef clInputInterface InputPlayer;
 extern "C" {
 struct InputManager;
 /* clGame.cpp's; clGame.h fails the host build of this unit (linkage) */
-void SetSyncTarget(int id);
 class clRankLog;
 
 }
@@ -112,10 +111,6 @@ static unsigned int Item_NameSprite(int n) {
 
 struct OptionDrawPoint { float x, y; };
 
-extern "C" {
-clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
-
-}
 
 /* A count's hundreds, tens and ones. */
 static void SplitDigits3(signed char *digits, const unsigned short &count) {

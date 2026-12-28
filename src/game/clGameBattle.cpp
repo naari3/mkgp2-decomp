@@ -201,9 +201,7 @@ static VSRaceRow VS_MODE[8][3][2] = {
 extern "C" {
 extern unsigned char g_vsRandSeed[CAR_SLOTS];
 extern int g_vsKartSlot, g_vsSyncPhase;
-extern int g_sceneTransitionTimer, g_raceResultCode;
 extern int g_vsUnreadA, g_vsUnreadB, g_vsFramesSinceFinish;
-extern unsigned char g_vsFirstFrameDone;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[CAR_SLOTS], g_roundItemChoices[3];
 extern unsigned long *HSD_RandSeedPtr;
 class clRankLog;
@@ -567,7 +565,6 @@ clGameBattle::~clGameBattle() {
 #include "game/singleton.h"
 extern "C" {
 extern int g_vsNoInputFrames;
-extern int g_vsSeedDelay;
 
 struct InputManager;
 

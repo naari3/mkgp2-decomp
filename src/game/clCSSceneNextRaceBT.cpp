@@ -53,11 +53,9 @@ typedef long long OSTime;
 struct SpriteBox;
 
 extern "C" {
-extern unsigned char g_continueAsBattleGuest;
 /* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the
  * original const object here; the host declaration follows the C initializer. */
 extern const int g_nextRaceCountdownFrames;
-void SpriteLayer_SetResource(int sprite, int id);
 }
 
 class clRankLog;
