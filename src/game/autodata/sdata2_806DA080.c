@@ -5,72 +5,16 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct g_defaultNameMario_Pool {
-    char s_000[8];
-} g_defaultNameMario_Pool;
 
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct g_defaultNameLuigi_Pool {
-    char s_000[8];
-} g_defaultNameLuigi_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct g_defaultNameWario_Pool {
-    char s_000[8];
-} g_defaultNameWario_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct g_defaultNamePeach_Pool {
-    char s_000[8];
-} g_defaultNamePeach_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct g_defaultNameKoopa_Pool {
-    char s_000[8];
-} g_defaultNameKoopa_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct g_defaultNamePac_Pool {
-    char s_000[8];
-} g_defaultNamePac_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct g_defaultNameRed_Pool {
-    char s_000[8];
-} g_defaultNameRed_Pool;
-
-
-const g_defaultNameMario_Pool g_defaultNameMario = {
-    "まりお"
-};
-const g_defaultNameLuigi_Pool g_defaultNameLuigi = {
-    "るいじ"
-};
-const g_defaultNameWario_Pool g_defaultNameWario = {
-    "わりお"
-};
-const g_defaultNamePeach_Pool g_defaultNamePeach = {
-    "ぴーち"
-};
-const g_defaultNameKoopa_Pool g_defaultNameKoopa = {
-    "くっぱ"
-};
+const char g_defaultNameMario[8] = "まりお";
+const char g_defaultNameLuigi[8] = "るいじ";
+const char g_defaultNameWario[8] = "わりお";
+const char g_defaultNamePeach[8] = "ぴーち";
+const char g_defaultNameKoopa[8] = "くっぱ";
 /* Shift-JIS text */
 const char g_defaultNameDk[8] = "ｄｋ";
-const g_defaultNamePac_Pool g_defaultNamePac = {
-    "ｐａｃ"
-};
-const g_defaultNameRed_Pool g_defaultNameRed = {
-    "ｒｅｄ"
-};
+const char g_defaultNamePac[8] = "ｐａｃ";
+const char g_defaultNameRed[8] = "ｒｅｄ";
 const char g_cardTagVersion[] = "VERSION";
 const char g_cardTagCountry[] = "COUNTRY";
 const char g_cardTagRemain[] = "REMAIN";
