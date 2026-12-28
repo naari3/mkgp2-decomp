@@ -194,27 +194,27 @@ class clDrawManager;
 
 #include "game/HsdRefInline.h"
 
-static inline int CcClass_Get(void) {
+static int CcClass_Get(void) {
     return g_ccClass;
 }
 
-static inline int KartVariant_Get(void) {
+static int KartVariant_Get(void) {
     return g_kartVariant;
 }
 
-static inline int GameMode_Get(void) {
+static int GameMode_Get(void) {
     return g_gameMode;
 }
 
-static inline int CupId_Get(void) {
+static int CupId_Get(void) {
     return g_cupId;
 }
 
-static inline int RoundIndex_Get(void) {
+static int RoundIndex_Get(void) {
     return g_roundIndex;
 }
 
-static inline void KartRender_SetItemSelect(KartDriver *render, ItemSelect *sel) {
+static void KartRender_SetItemSelect(KartDriver *render, ItemSelect *sel) {
     render->itemSelect = sel;
 }
 

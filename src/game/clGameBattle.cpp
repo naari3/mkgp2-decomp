@@ -577,7 +577,7 @@ class clItemBoxManager;
 }
 
 /* both sides seed their random streams from the byte the host sent */
-static inline void VsSeedRandom(void)
+static void VsSeedRandom(void)
 {
     memset(g_vsRandSeed, 0, 4);
     HSD_RandSeedPtr = (unsigned long *)g_vsRandSeed;

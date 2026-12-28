@@ -17,7 +17,7 @@
 #include "game/HudManager.h"
 #include "game/RaceSelection.h"
 
-static inline void Render_SetReady(KartDriver *driver) { driver->effectsEnabled = 1; }
+static void Render_SetReady(KartDriver *driver) { driver->effectsEnabled = 1; }
 
 
 /* The shared speed table opens .rodata; the ghost file names (literals in
@@ -144,7 +144,7 @@ static TaRecord taReverseRecords[8][2] = {
 
 static unsigned int taMemberFunction[3] = { 0, 16, 0 };
 
-static inline TaRecord *SelectTaRecord(int reversed, int cup)
+static TaRecord *SelectTaRecord(int reversed, int cup)
 {
     return !reversed ? &taNormalRecords[cup - 1][g_longRoundFlag] : &taReverseRecords[cup - 1][g_longRoundFlag];
 }
@@ -205,7 +205,7 @@ class clLineManager;
 #include "game/HsdRefInline.h"
 
 
-static inline void ApplyTimeAttackRaceParams() {
+static void ApplyTimeAttackRaceParams() {
     g_totalLaps = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
     g_raceTimeRemaining = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
     g_lapBonusTimeDelta = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;

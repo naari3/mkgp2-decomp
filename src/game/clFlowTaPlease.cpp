@@ -165,12 +165,12 @@ clFlowTaPlease::~clFlowTaPlease() {
 extern "C" {
 /* SpritePairOwner.h cannot be included here (the unit no longer builds
  * with it), so its tick is declared locally */
-static inline void InitPlayerSlot(int seed, int character) {
+static void InitPlayerSlot(int seed, int character) {
     RaceSlot_InitSlot(seed, GetDisplayBufferIndex(), character, 1, 0);
 }
 /* Sets up the time trial race: the timer on, the player's kart slot, and the
  * character remembered for the card. */
-static inline void EnterRace(int seed) {
+static void EnterRace(int seed) {
     SetTimerModeEnabled(1);
     g_lakituStartAnimDone = 0;
     g_autoAccelerate = 0;
