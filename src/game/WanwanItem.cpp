@@ -35,6 +35,8 @@ static float TipForward(float x);
 static void Slow(ItemObject *self);
 void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work);
 
+/* Falls and follows the ground, tipping over (hit by an item or a wall) or
+ * pitching with its motion, slowing, and fades out once its delay is up. */
 static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     float groundY;
 
@@ -78,6 +80,8 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     Slow(self);
 }
 
+/* The chomp's tick: its run, then its reaction (fade out on an item, a wall,
+ * a fall or the time-out). */
 void WanwanItem_Tick(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 

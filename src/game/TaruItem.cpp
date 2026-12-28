@@ -42,6 +42,8 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
 static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state);
 static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state);
 
+/* The barrel's tick: held and homing, then its reaction (rebound off a kart,
+ * break on an item or a wall, drift on the ground). */
 void TaruItem_Dispatch(ItemObject *item) {
     ItemWorkCommon *state = &item->common;
     float matrix[4][4];
@@ -343,6 +345,8 @@ void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Bounces off the kart it struck, tumbling and growing to 5; when the
+ * rebound ends the hit lands (for a direct hit) and the barrel breaks. */
 static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
     Vec base;
     Mtx44_GetTranslation_RowMajor(&base, state->target->GetKartRootMtx());
