@@ -40,11 +40,9 @@ struct clMnCardRenew : clMnCardT0Interface {
     int delay;                  /* 0x30: frames STATE_RECEIPT_NOTICE holds its text */
     int coins;                  /* 0x34: the coin count last seen; a change restarts the timer */
     unsigned char first;        /* 0x38: 1 until the coin prompt has restarted the timer once */
-    char pad39[3];
     int slot;                   /* 0x3C: CREDIT_SLOT_CARD_RENEW or _CARD_REWRITE */
     unsigned char readyShown;   /* 0x40: the choice already jumped to "yes" once */
     unsigned char creditReady;  /* 0x41: CreditReady() last frame */
-    char pad42[2];
     int inputDelay;             /* 0x44: frames the button lamp stays lit after a press */
     CoinCounter *prompt;        /* 0x48: the coin prompt */
     ChoicePanel *choice;        /* 0x4C: the yes / no choice */
