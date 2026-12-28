@@ -8,6 +8,7 @@
 
 #include "game/MathInline.h"
 
+/* Makes v unit length (a zero vector stays zero). */
 static inline void Col_Normalize(Vec *v) {
     float len = v->x * v->x + v->y * v->y + v->z * v->z;
     /* sqrtf written out: with the call only TestPair's four spill
@@ -175,6 +176,9 @@ clObjCollChecker::~clObjCollChecker() {}
 
 void clObjCollChecker::Add(CollisionObject *obj, int list) { lists[list].push_back(obj); }
 
+/* Once a frame: clears every object's hit, then tests each pair of objects
+ * added to the same list (objects in different lists never meet) and empties
+ * the lists; they are added again every frame. */
 void clObjCollChecker::Update() {
     std::vector<CollisionObject *> *v = lists;
     for (int i = 0; i < 2; i++, v++) {
@@ -213,6 +217,8 @@ void clObjCollChecker::Update() {
 /* The debug draw: empty in this build. */
 void clObjCollChecker::Render() {}
 
+/* Resolves one pair: the overlap depth by their shapes, then each object not
+ * already hit this frame records the other, the depth and the normal. */
 void clObjCollChecker::TestPair(CollisionObject *a, CollisionObject *b) {
     if (a == 0 || b == 0) {
         return;
@@ -254,6 +260,8 @@ void clObjCollChecker::TestPair(CollisionObject *a, CollisionObject *b) {
     }
 }
 
+/* The overlap of sphere a and box b along the line between their centres
+ * (the box's extent that way plus the radius, minus the distance); -1 if apart. */
 float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
     float dist = sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
@@ -280,6 +288,7 @@ float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
     return d;
 }
 
+/* The same for two boxes, from both extents along the centre line. */
 float clObjCollChecker::CalcPenetration(CollisionObject *a, CollisionObject *b) {
     float dist = sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
