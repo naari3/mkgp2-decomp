@@ -248,10 +248,9 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_TransformVec3(&self->position, m2, sub->anchor);
 }
 
-/* On the kart it hit: slides over 10 frames to (0, 20, 10) in kart space, in
- * front of the driver, plays
- * its animation for 20 frames, then after 5 more hits the kart in a puff of
- * smoke and is gone. */
+/* On the kart it hit: slides over 10 frames to (0, 20, 10) in kart space,
+ * in front of the driver, plays its animation for 20 frames, then after 5
+ * more hits the kart in a puff of smoke and is gone. */
 void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     Vec tgt = { 0.0f, 20.0f, 10.0f };
     float m[4][4];
