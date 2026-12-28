@@ -1961,10 +1961,9 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     mv = movement.get();
     sq = mv->velocity.Length();
     if (sq > 0.0f) {
-        float k = 10.0f;
-        *ox = k * (0.016666668f * mv->velocity.x);
-        *oy = k * (0.016666668f * mv->velocity.y);
-        *oz = k * (0.016666668f * mv->velocity.z);
+        *ox = 10.0f * (0.016666668f * mv->velocity.x);
+        *oy = 10.0f * (0.016666668f * mv->velocity.y);
+        *oz = 10.0f * (0.016666668f * mv->velocity.z);
     } else {
         KartMovement *rest = movement.get();
         *ox = rest->previous.m[2][0];
