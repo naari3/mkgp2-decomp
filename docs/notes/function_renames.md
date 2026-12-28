@@ -5403,3 +5403,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `ItemSpawner_TimedRemapAndSpawn` -> `ISESlot::TimedRemapAndSpawn` (0x80049940, ISESlot.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `DbgScene_DrawTexturedQuad` -> `PaletteSet::DrawTexturedQuad` (0x800D2850, DbgMenu.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `clModel_ListAppend` -> `clModel::Append` (mapobject.cpp, 0x8017BC24): member instead of a free function taking the list head.
