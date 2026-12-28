@@ -823,12 +823,6 @@ static inline void SetVector(Vec &n, float x, float y, float z) {
     n.z = z;
 }
 
-static inline float PlainDot(const Vec3c& a, const Vec3c& b) {
-    float x = a.x*b.x;
-    float y = a.y*b.y;
-    float z = a.z*b.z;
-    return z + (x + y);
-}
 
 static inline void RemoveNormal(Vec& v, const Vec& n) {
     float dot = v.z*n.z + (v.x*n.x + v.y*n.y);
@@ -872,7 +866,7 @@ void KartMovement::CollisionUpdate() {
             this->posXYZ.x += hitPoint.x; this->posXYZ.y += hitPoint.y; this->posXYZ.z += hitPoint.z;
             this->orientation.v[12] = this->posXYZ.x; this->orientation.v[14] = this->posXYZ.z;
             if (corner < 2) {
-                Saturate<float>(PlainDot(forward, hitNormal), 0.5f, 1.0f);
+                Saturate<float>(Dot(forward, hitNormal), 0.5f, 1.0f);
                 float yawChange = 1.5f * this->steerTurn;
                 double angle = 0.017453292519943295 * yawChange;
                 this->yaw += yawChange;
