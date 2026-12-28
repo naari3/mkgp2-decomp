@@ -438,8 +438,7 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     Vec3c axis;
     CopyVector(&axis,&up);
     CrossVector(&axis,&v,&axis);
-    float length2 = axis.Dot(axis);
-    if (length2 > 0.0f) {
+    if (axis.Dot(axis) > 0.0f) {
         axis.Normalize();
         self->axis = axis;
     } else {
@@ -450,9 +449,7 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     ArmHalfAngleMatrix(&self->rot,&q);
     self->angle=0.0f;
     self->count=0;
-    self->vel.x*=60.0f;
-    self->vel.y*=60.0f;
-    self->vel.z*=60.0f;
+    self->vel.Scale(60.0f);
 }
 
 /* 0x80053E8C: arm the impact action if none is running. */
