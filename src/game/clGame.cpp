@@ -6831,6 +6831,11 @@ static inline void PrintParts(NameCode (*parts)[NAME_CHARS]) {
     } \
 }
 
+/* 1 when the name (up to NAME_CHARS Shift-JIS characters) gives one of
+ * the 1067 banned words (sBannedWords) in any of the ways tried: as it
+ * is, with the characters of one class taken out (sCharacterSets), the
+ * text between a delimiter pair (g_nameDelimiterPairs), around a full-width
+ * "Ｓ" or "ＳＳ", without its symbols, and every run of its characters. */
 NameBool NameCheck_ScanBannedWords(NameCode *name)
 {
     NameCode buf[6];
@@ -7050,6 +7055,10 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     CHECK_PARTS(0);
     return 0;
 }
+/* 1 when a card name is refused: with its leading and trailing full-width
+ * spaces cut, it is banned as typed, with its katakana read as hiragana, or
+ * with its lower-case letters read as capitals. A name longer than
+ * NAME_CHARS is not checked (0). */
 unsigned char NameCheck_CardName(const unsigned short *name)
 {
     unsigned short buf[6];
