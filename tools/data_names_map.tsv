@@ -8314,3 +8314,5 @@ sScoreCardFaceCountFormat	sScoreCardFaceMileageFormat
 g_cardFaceRetryTitle	g_cardFaceUsedMark
 g_cardFaceRetryTitleJa	g_cardFaceUsedMarkJa
 g_cardFaceRetryTitleEn	g_cardFaceUsedMarkEn
+g_pathFollowerGlobalAlloc	g_pathData
+g_pathFollowerAuxAlloc	g_pathDataAux
