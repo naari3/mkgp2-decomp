@@ -25,7 +25,7 @@ void BananaTrainOrbit_Update(ItemObject *self);
 void DebrisArray_Update(DrawEffect *self);
 void BananaTrainScatter_Update(ItemObject *self);
 void PompSplat_Spawn(DrawEffect *self);
-void KartShellRibbon_Update(DrawEffect *self);
+void OjamaFrameBoard_Update(DrawEffect *self);
 void SpawnRisingTextAndBurst(DrawEffect *effect);
 void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha);
 void MagnetRing_Update(DrawEffect *self);

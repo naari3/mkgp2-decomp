@@ -308,9 +308,9 @@ void CarrotItemEffect_Render(ItemObject *self);
 
 void CarrotItemEffect_AddDraw(char *self);
 
-void KartShellRibbonDraw(DrawEffect *self);
+void OjamaFrameBoardDraw(DrawEffect *self);
 
-void KartShellRibbon_DrawCb(DrawEffect *self);
+void OjamaFrameBoard_DrawCb(DrawEffect *self);
 
 
 void ParticleBurst_DrawCb(DrawEffect *self);
@@ -698,8 +698,9 @@ void MagnetRing_Draw(DrawEffect *self) {
 }
 
 /* Picks the name sprite and the voice-line sprite of a kart's driver and
- * preloads them: ids[0] the name, ids[1] the line. Shared by the carrot and
- * the shell ribbon effects, so its table is emitted once. */
+ * preloads them: ids[0] the name, ids[1] the line. Shared by the carrots of
+ * OjamaScreen_Update and the ojama frame's board, so its table is emitted
+ * once. */
 static inline void NameSprites_Select(int *ids, KartDriver *driver) {
     ids[0] = -1;
     ids[1] = -1;
@@ -730,15 +731,15 @@ static inline void NameSprites_Select(int *ids, KartDriver *driver) {
     }
 }
 
-/* KartShellRibbon_Update (0x800B3AA8): on its first tick it picks the
- * ribbon texture pair for the owner's player slot, from the cab/camera
- * state in arcade mode or from the PCB slot flags in mode 2. It falls back
- * to slot 6, preloads both textures and installs the draw callback. On
- * finish it releases them. */
-void KartShellRibbon_Update(DrawEffect *self) {
+/* OjamaFrameBoard_Update (0x800B3AA8): the board that ITEM_OJAMA_FRAME
+ * carries (Item_Tick_OjamaFrame spawns it and sets work.driver to the
+ * thrower). On its first tick it picks and preloads the thrower's two
+ * sprites (NameSprites_Select) and installs the draw callback; once
+ * finished it releases them and frees itself. */
+void OjamaFrameBoard_Update(DrawEffect *self) {
     if (!self->state) {
         NameSprites_Select(&self->work.handle[0], self->work.driver);
-        self->slot.draw = (void (*)(VfxSlot *))KartShellRibbon_DrawCb;
+        self->slot.draw = (void (*)(VfxSlot *))OjamaFrameBoard_DrawCb;
         self->slot.drawArg = self;
         self->state++;
     }
@@ -754,18 +755,18 @@ void KartShellRibbon_Update(DrawEffect *self) {
     }
 }
 
-void KartShellRibbon_DrawCb(DrawEffect *self) {
+void OjamaFrameBoard_DrawCb(DrawEffect *self) {
     Vec at;
     Vec dir;
 
     Vec3_Subtract_DestFirst(&dir, &g_drawEffectCamera.eye, &self->pos);
     Vec3_Scale(1.0f / Vec3_Magnitude(&dir), &dir, &dir);
     Vec3_Add_DestFirst(&at, &self->pos, &dir);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))KartShellRibbonDraw,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))OjamaFrameBoardDraw,
                                                                     self, at.x, at.y, at.z, 0.0f);
 }
 
-/* KartShellRibbonDraw's tables (copied into locals): panel corners (back
+/* OjamaFrameBoardDraw's tables (copied into locals): panel corners (back
  * then front), the corner signs, two zeroed scratch rows and the uv corners. */
 static const RibbonPts sRibbonPts = {{
     {-1.61452f, 1.54501f, 0.28736f},
@@ -782,17 +783,17 @@ static const RibbonF4 sRibbonDims = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonF4 sRibbonCtr = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
 
-/* KartShellRibbonDraw (0x800B3250): draws the shell-ribbon board behind a
- * kart. It sets up a one-texture, vertex-colour GX pass, then draws the
- * back panel (texture 0x174) and the front ribbon (texture 0x170) as quads
- * through the effect's transposed world matrix. Front ribbons in the
- * "stretched" id ranges are rebuilt from the texture's own size, centred on
- * the panel. Its tables are file statics, which the compiler reads from
+/* OjamaFrameBoardDraw (0x800B3250): draws the ojama frame's board. It sets
+ * up a one-texture, vertex-colour GX pass, then draws the back panel
+ * (work.handle[1], the line sprite) and the front picture (work.handle[0],
+ * the name sprite) as quads through the effect's transposed world matrix.
+ * Front sprites outside Ribbon_GetKind's kind 0 are rebuilt from the
+ * texture's own size, centred on the panel. Its tables are file statics, which the compiler reads from
  * the first static object of .rodata (the speed table) plus an offset.
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */
-void KartShellRibbonDraw(DrawEffect *self) {
+void OjamaFrameBoardDraw(DrawEffect *self) {
     if (SpriteFx_SetupGX()) {
         int color;
         Vec pts[8];
