@@ -7,7 +7,7 @@
 
 #include "game/types/clTimerDisp.h"
 
-extern clTimerDisp *g_timerDisp;
+extern "C" clTimerDisp *g_timerDisp;
 
 static inline clTimerDisp *TimerDisp_GetOrCreate() {
     return g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);

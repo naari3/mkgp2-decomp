@@ -47,8 +47,6 @@
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
 #include "game/singleton/TimerDisp.h"
-#ifdef __MWERKS__
-#endif
 
 struct ItemGridState {
     SpriteAnimHandle *groups[7];

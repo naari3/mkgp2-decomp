@@ -13,14 +13,6 @@
 #include "libc/stdint.h"
 
 /* Bit offsets and the six sentinel-terminated scrambling schedules. */
-extern const unsigned char g_taPasswordAlphabet[32];
-extern const unsigned char g_taPasswordFieldBits[32];
-extern const unsigned char g_taPasswordFieldStart[32]; /* field bit offsets */
-extern const int g_taPasswordSwaps[6][12][2];   /* byte swap schedules */
-extern unsigned char g_taPasswordBits[28], g_taPasswordText[28], g_taPasswordSavedText[28];
-extern unsigned char g_taPasswordValid, g_taPasswordSaved;
-extern unsigned short wchar_to_card_char(const unsigned short *);
-
 extern "C" {
 extern const unsigned char g_taPasswordAlphabet[32] = {
     'z', 't', 'j', '6', 'b', 'k', 'c', '9', 'n', 'h', '5', 'v', '1', 's', 'a', '2', 'u', 'w', 'x', '4', '7', 'e', 'p', 'y', 'm', 'd', '0', '8', 'f', 'g', 'r', '3'

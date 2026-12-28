@@ -16,7 +16,6 @@
 #include "game/types/ItemSelect.h"
 
 extern int g_gameMode, g_itemChoiceMode;
-extern int g_multiItemByCount[13][3];
 
 extern "C" {
 /* The item a multi-item box gives for 1, 2 or 3 pieces, one row per

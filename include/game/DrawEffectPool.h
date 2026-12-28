@@ -4,8 +4,8 @@
 /* The DrawEffect pool: 0x200 entries of 0x1CC bytes at g_drawEffectSlots. */
 #include "game/types/DrawEffect.h"
 
-extern DrawEffect g_drawEffectSlots[0x200];
-extern DrawEffectCallback g_drawEffectTypeCallbacks[18];
+extern "C" DrawEffect g_drawEffectSlots[0x200];
+extern "C" DrawEffectCallback g_drawEffectTypeCallbacks[18];
 /* DrawEffect::type: the row of g_drawEffectTypeCallbacks that
  * DrawEffect_SpawnByType / SpawnWithDescriptor / SpawnWithMatrix start. */
 enum DrawEffectType {
@@ -30,7 +30,7 @@ enum DrawEffectType {
 /* The camera the pool builds each frame (DrawEffectPool.cpp) and the effects
  * draw with. */
 #include "game/types/CameraView.h"
-extern CameraView g_drawEffectCamera;
+extern "C" CameraView g_drawEffectCamera;
 #include "game/types/mem_fns.h"
 
 static inline int DrawEffect_AllocSlot()

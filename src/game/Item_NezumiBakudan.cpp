@@ -29,8 +29,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
-#ifdef __MWERKS__
-#endif
 
 /* Item_NezumiBakudan_CircleOnGround: state tick of an item that circles a
  * fixed anchor point on the ground: it orbits with a wobbling yaw, is pulled
