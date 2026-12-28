@@ -742,7 +742,7 @@ unsigned char TaTitle_CheckAllCoursesRecorded(void)
             for (c = 0; c < 2; c++) {
                 for (d = 0; d < 2; d++) {
                     entry = TaRecord_GetEntry_Indexed(0, a + 1, b + 1, c, d);
-                    if (wcscmp(&g_playerData, entry) != 0) {
+                    if (wcscmp((const unsigned short *)&g_playerData, (const unsigned short *)entry) != 0) {
                         return 0;
                     }
                 }

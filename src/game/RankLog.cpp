@@ -9,6 +9,7 @@
 #define TESINGLETON_DTOR_SPECIALIZED
 /* Ahead of dolphin/os.h: its <memory> brings the MSL va_list. */
 #include "game/types/clCarObject.h"
+#include "libc/wchar.h"
 #include "game/RankLog.h"
 #include "dolphin/os.h"
 #include "game/mapeffect/clItemboxCheck.h"
@@ -566,7 +567,6 @@ unsigned char TitleCheck_NewClearedRecord_Race(void);
 unsigned char TaTitle_CheckAllCoursesRecorded(void);
 #include "game/os_time.h"
 #include "game/Backup.h"
-extern int wcscmp(const void *a, const void *b); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 
 int DateTitle_GetHourSlot(void); /* defined below */
 
