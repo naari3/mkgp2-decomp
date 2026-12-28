@@ -672,6 +672,8 @@ static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *cont
     Item_ReturnToOwner(item, &context->u14.angle, &context->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
+/* Pushed by a kart: it stays beside that kart, spinning, and fades out
+ * once its timer (30) runs out (Item_OrbitAnchorKart). */
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
