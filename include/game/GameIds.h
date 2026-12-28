@@ -253,6 +253,154 @@ enum GameSprite {
     RES_CP_MAP_RR00 = 0xC16
 };
 
+/* Sprites of the cup, course and round selection screens and the flow's
+ * resident captions, named after what the rectangle shows. A *_GLOW id is
+ * the white shape of the same sprite in the matching *_a.tpl (drawn
+ * additively over it). An id that a SetAnimParam call names stands for
+ * the slot showing it; the name says what its first frame is. */
+enum FlowSprite {
+    /* tpl2_JP_sp_joutyuu.tpl: the resident copy of sprite_sel_kihon's
+     * layout (timer digits, pedals, captions). */
+    RES_JOU_DIGIT_0 = 0x1842, /* .. 9 = 0x184B */
+    RES_JOU_DIGIT_1_GLOW = 0x189A,
+    RES_JOU_PEDALS_0 = 0x1863,
+    RES_JOU_PEDALS_GLOW = 0x18BA,
+    RES_JOU_CAPTION_CANCEL = 0x186E, /* "キャンセル" */
+    RES_JOU_CAPTION_CANCEL_WIDE = 0x186F,
+    RES_JOU_CAPTION_BACK = 0x1870, /* "1つ戻る" */
+    RES_JOU_CAPTION_PAGE = 0x1871, /* "ページ切替え" */
+    RES_JOU_CAPTION_SKIP = 0x1872, /* "スキップ" */
+    RES_JOU_CAPTION_ERASE = 0x1873, /* "←消す" */
+    RES_JOU_CAPTION_OK = 0x1874, /* "決定" */
+    RES_JOU_CAPTION_SELECT = 0x1875, /* "選択" */
+    /* tpl2_JP_sp_titleFONT_*.tpl: the screen's guide line. */
+    RES_TITLE_CARD_QUESTION = 0x1AD4, /* "マリオカードを持っていますか？" */
+    RES_TITLE_CUP_SELECT = 0x1AE3, /* "カップセレクト" */
+    RES_TITLE_ROUND_SELECT = 0x1AE4, /* "ラウンドセレクト" */
+    /* Cup selection (tpl2_JP_sp_CUPsel01/02.tpl, CUPname_a.tpl). */
+    RES_CUPSEL_BANNER_YOSHI = 0x1744,
+    RES_CUPSEL_BANNER_GLOW = 0x175E,
+    RES_CUPSEL_ICON_YOSHI = 0x1777,
+    RES_CUPSEL_ICON_GLOW = 0x178B,
+    RES_CUPSEL_NAME_YOSHI = 0x1780, /* "ヨッシーカップ" */
+    RES_CUPSEL_NAME_GLOW = 0x1794,
+    RES_CUPNAME_GLOW = 0x1736,
+    RES_TROPHY_1 = 0x1EA2, /* tpl2_sp_trophy_01.tpl, blue */
+    RES_TROPHY_2 = 0x1EAA, /* tpl2_sp_trophy_02.tpl, gold */
+    RES_TROPHY_3 = 0x1EB2, /* tpl2_sp_trophy_03.tpl, gold and red */
+    RES_TROPHY_GLOW = 0x1EBA,
+    /* Course selection (tpl2_JP_sp_COURSEsel_*BG.tpl, ROUNDsel02_MH.tpl). */
+    RES_COURSESEL_BG_E = 0x1715, /* COURSEsel_eBG: blue to green checks */
+    RES_COURSESEL_BG_E_GLOW = 0x171A,
+    RES_COURSESEL_BG_H = 0x171F, /* COURSEsel_hBG: purple checks */
+    RES_COURSESEL_BG_H_GLOW = 0x1724,
+    RES_COURSE_THUMB_MARIO_BEACH = 0x19AC,
+    RES_COURSE_THUMB_MARIO_HIGHWAY = 0x19AD,
+    RES_COURSE_NAME_MARIO_BEACH = 0x19AE, /* "マリオビーチ" */
+    RES_COURSE_NAME_MARIO_HIGHWAY = 0x19AF, /* "マリオハイウェイ" */
+    RES_COURSE_MAP_MARIO_BEACH = 0x19B0,
+    RES_COURSE_MAP_MARIO_HIGHWAY = 0x19B1,
+    RES_REVERSE_ICON = 0x1946, /* "逆走" */
+    RES_REVERSE_ICON_GLOW = 0x1948,
+    /* Round selection (tpl2_JP_sp_ROUNDsel00/01.tpl, cardinfo02.tpl). */
+    RES_ROUND_1 = 0x194C, /* "ラウンド1" */
+    RES_ROUND_1_SELECTED = 0x1951,
+    RES_ROUND_BAR_CYAN = 0x195B,
+    RES_ROUND_1_GLOW = 0x195E,
+    RES_ROUND_BAR_GLOW = 0x196D,
+    RES_ROUND_PANEL = 0x196E,
+    RES_ROUND_BANNER_YOSHI = 0x196F,
+    RES_ROUND_PANEL_GLOW = 0x197B,
+    RES_ROUND_BANNER_GLOW = 0x197C,
+    RES_CARDINFO_URA_STAR = 0x15F4, /* a star reading "ウラ" */
+    RES_CARDINFO_URA_STAR_GLOW = 0x15FE,
+    /* Versus and the rest of the flow. */
+    RES_VS_ID_ICON_1 = 0x1EC5, /* .. 3 = 0x1EC8: the cabinet numbers 1 .. 4 */
+    RES_VS_ID_ICON_GLOW = 0x1EC9,
+    RES_VS_WAIT_BAR = 0x1B12,
+    RES_VS_WAIT_BAR_GLOW = 0x1B14,
+    RES_RING_GLOW = 0x1DEC, /* tpl2_sp_ef_ring_add.tpl */
+    RES_CREDITS = 0x1D62, /* "CREDIT(S)  /" */
+    RES_CHARA_PORTRAIT_MARIO = 0x1D3E /* tpl2_sp_CHARAsel01.tpl */
+};
+
+/* Sprites of the card browser (sprite_card_1.tpl, sprite_sel_4/8.tpl,
+ * GFONT64.tpl), named after what the rectangle shows. */
+enum CardBrowseSprite {
+    RES_GFONT64_DIGIT_0 = 0x3F7, /* .. 9 = 0x400 */
+    RES_CARD_MARIO_KART_LOGO = 0x641,
+    RES_CARD_ROW_BGM_VOLUME = 0x642, /* "BGM音量" */
+    RES_CARD_ROW_SOLO_PHOTO = 0x643, /* "ひとりプレイで撮影しますか？" */
+    RES_CARD_ROUND_1_GREY = 0x65A, /* .. 3 = 0x65D: "ラウンド1" .. "4" */
+    RES_CARD_CHALLENGE_GREY = 0x65E, /* "チャレンジ" */
+    RES_CARD_ROUND_1 = 0x65F, /* .. 3 = 0x662 */
+    RES_CARD_CHALLENGE = 0x663,
+    RES_CARD_CLEAR_STAMP = 0x664,
+    RES_CARD_CUP_LABEL_MARIO = 0x669, /* .. 5 = 0x66E: Mario .. Rainbow cup */
+    RES_CARD_CUP_LABEL_UNKNOWN = 0x66F, /* "?" */
+    RES_CARD_URA_TAG = 0x670, /* "ウラ" */
+    /* The BGM volume options "なし", "小", ..., "最大": grey, then selected. */
+    RES_CARD_VOLUME_0_GREY = 0x671, /* .. 4 = 0x675 */
+    RES_CARD_VOLUME_0 = 0x676, /* .. 4 = 0x67A */
+    RES_CARD_PHOTO_YES_GREY = 0x67B, /* "する" */
+    RES_CARD_PHOTO_NO_GREY = 0x67C, /* "しない" */
+    RES_CARD_PHOTO_YES = 0x67D,
+    RES_CARD_PHOTO_NO = 0x67E,
+    RES_CARD_OPTION_FRAME = 0x67F,
+    RES_CARD_150CC = 0x680, /* "★150cc★" */
+    RES_CARD_STAGE_MARIO = 0x76C, /* .. 5 = 0x771: "マリオステージ", "DKステージ", ... */
+    RES_CARD_PLUS = 0x7C5,
+    RES_CARD_NEW_RED = 0x7D3,
+    RES_CARD_SLOT = 0x7DC, /* "SLOT" */
+    RES_CARD_SLOT_DIGIT_1 = 0x7DD, /* .. 5 = 0x7E2 */
+    /* Course names, two per stage ("マリオハイウェイ", "マリオビーチ", ...). */
+    RES_CARD_COURSE_NAME_0 = 0x7E4, /* .. 11 = 0x7EF */
+    RES_CARD_NEW_GREEN = 0x7F0
+};
+
+/* Sprites of the attract loop, the ending credits, the title and the
+ * awards, named after what the rectangle shows; *_E ids are the English
+ * files (E_*.tpl, e_*.tpl, tpl2_E_*.tpl). */
+enum AttractSprite {
+    RES_TITLE_LOGO = 0x9C6, /* sp_title.tpl: the title screen picture */
+    RES_TITLE_STRIP = 0x9C8,
+    RES_TITLE_LOGO_E = 0x3A9,
+    RES_TITLE_STRIP_E = 0x3AA,
+    RES_TITLE_YEAR_2007_E = 0x2AFD, /* tpl2_E_title_logo01.tpl: "2007" */
+    RES_NAMCO_LOGO = 0x50A, /* MnLogo.tpl */
+    RES_NAMCAM_GUIDE_MARIO = 0x55C, /* nam_mario.tpl: the face guide */
+    RES_RANK_2ND = 0x582, /* sprite01.tpl: "2nd" */
+    /* tpl2_JP_at_sp_namcam.tpl: the name camera demo. */
+    RES_AT_NAMCAM_FRAME = 0x1499,
+    RES_AT_NAMCAM_MARIO = 0x149B,
+    RES_AT_NAMCAM_PACMAN = 0x149C,
+    /* sprite_sel_4.tpl: the course records of the attract loop. */
+    RES_SEL4_COURSE_NAME_0 = 0x750, /* course * 2 upper row, + 1 lower row */
+    RES_SEL4_NORMAL = 0x75C, /* "NORMAL" */
+    RES_SEL4_REVERSE = 0x75D, /* "REVERSE" */
+    RES_SEL4_RANK_1ST = 0x769, /* "1st" */
+    RES_SEL4_CLOCK_DIGIT_0 = 0x778, /* + Time_GetClockDigit */
+    /* tpl2_JP_sprite_card_error.tpl */
+    RES_CARD_ERROR_NO_PLAY = 0x1553, /* "ただいまカードを使って遊ぶことはできません" */
+    RES_CARD_ERROR_NO_NEW_CARD = 0x1554, /* "ただいまカードの新規発行はできません" */
+    /* tpl2_JP_res_award01.tpl */
+    RES_AWARD_PRIZE_WREATH = 0x14E2,
+    RES_AWARD_PRIZE_ITEM_BAR = 0x14E3, /* "賞品アイテム" */
+    RES_AWARD_WREATH_SMALL = 0x14E4,
+    /* The ending (sp_ed1.tpl, *_sp_ed_bngcredit.tpl). */
+    RES_ED_PLAY = 0x8D7, /* "PLAY!" */
+    RES_ED_PRODUCED_BY = 0x8D8, /* "produced by" */
+    RES_ED_COPYRIGHT = 0x8D9, /* "(C) 2005 Nintendo ..." */
+    RES_ED_PLAY_E = 0x358,
+    RES_ED_PRODUCED_BY_E = 0x359,
+    RES_ED_COPYRIGHT_E = 0x35A,
+    RES_ED_PRODUCED_BY_BNG = 0x17A1, /* "Produced by 株式会社バンダイナムコゲームス" */
+    RES_ED_TRADEMARKS = 0x17A2,
+    RES_ED_PRODUCED_BY_BNG_E = 0xFC1, /* "Produced by NAMCO BANDAI Games Inc." */
+    RES_ED_TRADEMARKS_E = 0xFC2,
+    RES_ED_YEAR_2007_E = 0x2AFC
+};
+
 /* Item tiles (tpl2_it_*.tpl, 60x45): the descriptor in g_itemDescriptors
  * that ItemId maps to through g_itemIdToIndexTable gives the tile as
  * spriteId (Item_GetIconSprite).

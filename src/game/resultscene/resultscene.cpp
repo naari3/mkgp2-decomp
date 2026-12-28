@@ -451,13 +451,13 @@ void clStaffrollTask::Update() {
             fade = 0.0f;
         }
         if (region != 0) {
-            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, 0xfc1, 0);
-            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, 0xfc2, 0);
-            Draw2D_SpriteAlpha(5, 96.0f, 418.0f + a, 1.0f, 0x2afc, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, RES_ED_PRODUCED_BY_BNG_E, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, RES_ED_TRADEMARKS_E, 0);
+            Draw2D_SpriteAlpha(5, 96.0f, 418.0f + a, 1.0f, RES_ED_YEAR_2007_E, 0);
         } else {
-            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, 0x17a1, 0);
-            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, 0x17a2, 0);
-            Draw2D_SpriteScaledAlpha(5, 100.5f, 419.5f + a, 1.05f, 1.0f, 1.0f, 0x2afc, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, RES_ED_PRODUCED_BY_BNG, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, RES_ED_TRADEMARKS, 0);
+            Draw2D_SpriteScaledAlpha(5, 100.5f, 419.5f + a, 1.05f, 1.0f, 1.0f, RES_ED_YEAR_2007_E, 0);
         }
     }
     if ((GetInputManager()->GetPlayer(0)->IsPressed(0x2000) ||
@@ -557,15 +557,15 @@ clStaffrollTask::clStaffrollTask(int cup) {
         PreloadResource(i);
     }
     if (region == 2) {
-        PreloadResource(0x358);
-        PreloadResource(0x359);
-        PreloadResource(0x8d9);
+        PreloadResource(RES_ED_PLAY_E);
+        PreloadResource(RES_ED_PRODUCED_BY_E);
+        PreloadResource(RES_ED_COPYRIGHT);
     } else {
-        PreloadResource(0x8d7);
-        PreloadResource(0x8d8);
-        PreloadResource(0x35a);
+        PreloadResource(RES_ED_PLAY);
+        PreloadResource(RES_ED_PRODUCED_BY);
+        PreloadResource(RES_ED_COPYRIGHT_E);
     }
-    PreloadResource(0x50a);
+    PreloadResource(RES_NAMCO_LOGO);
     ClSound_PlayBgmStream(BGM_SYS_END, 0);
     clStream_setVolume(BGM_SYS_END, ClSound_GetBgmVolume());
 }

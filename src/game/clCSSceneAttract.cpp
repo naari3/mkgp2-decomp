@@ -1194,7 +1194,7 @@ inline void clCSPartsNamcam::Update() {
         Draw2D_Sprite(0, y1, 288.0f, 0x8, 1);
         Draw2D_SpriteRotated(0, y2, 411.0f, -1.570796f, 0x7, 0);
     }
-    Draw2D_SpriteScaled(1, 320.0f, 144.0f, 0.75f, 0.75f, 0x55C, 0);
+    Draw2D_SpriteScaled(1, 320.0f, 144.0f, 0.75f, 0.75f, RES_NAMCAM_GUIDE_MARIO, 0);
     if (noCam) {
         Draw2D_Sprite(1, 320.0f, 160.0f, RES_NAMCAM_CAMERA_UNAVAILABLE, 0);
     }
@@ -1815,13 +1815,13 @@ inline void clCSPartsSales::Update() {
             Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x56, 0);
             break;
         case 2:
-            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x3A9, 0);
-            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x3AA, 0);
+            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_LOGO_E, 0);
+            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_STRIP_E, 0);
             break;
         default:
-            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x9C6, 0);
-            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x9C8, 0);
-            Draw2D_SpriteRGBA(0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a, 0x582, 0);
+            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_LOGO, 0);
+            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_STRIP, 0);
+            Draw2D_SpriteRGBA(0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a, RES_RANK_2ND, 0);
             break;
         }
         this->arr->SetPos(280.0f, 16.0f);
@@ -2166,29 +2166,29 @@ inline void clCSPartsRanking::Update() {
     Draw2D_Sprite(0, 256.0f, 240.0f, idL, 0);
     Draw2D_Sprite(0, 576.0f, 240.0f, idR, 0);
     Draw2D_Sprite(0, 320.0f, 45.0f, RES_SEL_BAR_ORANGE, 0);
-    Draw2D_Sprite(0, 110.0f + slideL, 60.0f, course + 0x76C, 0);
+    Draw2D_Sprite(0, 110.0f + slideL, 60.0f, course + RES_CARD_STAGE_MARIO, 0);
     if (isEnglishVersion() == 1) {
         Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "TIME ATTACK　RANKING");
     } else {
         Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "タイムアタック　ランキング");
     }
     Draw2D_Sprite(0, 320.0f + slideL, 137.0f, 0x76A, 0);
-    Draw2D_Sprite(0, 144.0f + slideL, 127.0f, course * 2 + 0x750, 0);
-    Draw2D_Sprite(0, slideL + sx, 127.0f, 0x769, 0);
-    Draw2D_Sprite(0, 101.0f + slideR, 157.0f, 0x75C, 0);
-    Draw2D_Sprite(0, 101.0f + slideR, 214.0f, 0x75D, 0);
+    Draw2D_Sprite(0, 144.0f + slideL, 127.0f, course * 2 + RES_SEL4_COURSE_NAME_0, 0);
+    Draw2D_Sprite(0, slideL + sx, 127.0f, RES_SEL4_RANK_1ST, 0);
+    Draw2D_Sprite(0, 101.0f + slideR, 157.0f, RES_SEL4_NORMAL, 0);
+    Draw2D_Sprite(0, 101.0f + slideR, 214.0f, RES_SEL4_REVERSE, 0);
     Draw2D_Sprite(0, 320.0f + slideL, 317.0f, 0x76A, 0);
     Draw2D_Sprite(0, 144.0f + slideL, 307.0f, course * 2 + 0x751, 0);
-    Draw2D_Sprite(0, slideL + sx, 307.0f, 0x769, 0);
-    Draw2D_Sprite(0, 101.0f + slideR, 337.0f, 0x75C, 0);
-    Draw2D_Sprite(0, 101.0f + slideR, 394.0f, 0x75D, 0);
+    Draw2D_Sprite(0, slideL + sx, 307.0f, RES_SEL4_RANK_1ST, 0);
+    Draw2D_Sprite(0, 101.0f + slideR, 337.0f, RES_SEL4_NORMAL, 0);
+    Draw2D_Sprite(0, 101.0f + slideR, 394.0f, RES_SEL4_REVERSE, 0);
 
     time = TaRecord_GetTime_Indexed(0, 1, cup, 0, 0);
     e = TaRecord_GetEntry_Indexed(0, 1, cup, 0, 0);
     Draw2D_WTextF1(0, 68.0f + slideR, 180.0f, e->name);
     Draw2D_Sprite(0, 209.0f + slideR, 177.0f, Chara_GetIconId(e->chara), 0);
     for (i = 0; i < 8; i++) {
-        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 180.0f, Time_GetClockDigit(i, time) + 0x778, 0);
+        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 180.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0, 0);
     }
     if (db != 0) {
         name = ((clRankLog *)db)->GetTitleName(e->title, e->titleCount, e->chara, 0);
@@ -2204,7 +2204,7 @@ inline void clCSPartsRanking::Update() {
     Draw2D_WTextF1(0, 68.0f + slideR, 236.0f, e->name);
     Draw2D_Sprite(0, 209.0f + slideR, 233.0f, Chara_GetIconId(e->chara), 0);
     for (i = 0; i < 8; i++) {
-        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 236.0f, Time_GetClockDigit(i, time) + 0x778, 0);
+        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 236.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0, 0);
     }
     TaDrawTitle(db, e, 422.0f + slideR, 240.0f);
 
@@ -2213,7 +2213,7 @@ inline void clCSPartsRanking::Update() {
     Draw2D_WTextF1(0, 68.0f + slideR, 360.0f, e->name);
     Draw2D_Sprite(0, 209.0f + slideR, 357.0f, Chara_GetIconId(e->chara), 0);
     for (i = 0; i < 8; i++) {
-        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 360.0f, Time_GetClockDigit(i, time) + 0x778, 0);
+        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 360.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0, 0);
     }
     TaDrawTitle(db, e, 422.0f + slideR, 364.0f);
 
@@ -2222,7 +2222,7 @@ inline void clCSPartsRanking::Update() {
     Draw2D_WTextF1(0, 68.0f + slideR, 416.0f, e->name);
     Draw2D_Sprite(0, 209.0f + slideR, 412.0f, Chara_GetIconId(e->chara), 0);
     for (i = 0; i < 8; i++) {
-        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 416.0f, Time_GetClockDigit(i, time) + 0x778, 0);
+        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 416.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0, 0);
     }
     TaDrawTitle(db, e, 422.0f + slideR, 420.0f);
 
@@ -2267,7 +2267,7 @@ inline void clCSPartsTitle::Draw() {
             c.Show(0.5f * w + 98.0f, 0.5f * h + 309.0f, 1.0f);
             c.DrawOnce(6);
         }
-        Draw2D_SpriteAlpha(6, 49.0f, 445.5f, 1.0f, 0x2AFD, 0);
+        Draw2D_SpriteAlpha(6, 49.0f, 445.5f, 1.0f, RES_TITLE_YEAR_2007_E, 0);
         SpriteHandle_DrawAllLayersThunk2();
         SprSlot_ClearAll();
         SpriteHandle_DrawSingleLayer(0);
@@ -2845,7 +2845,7 @@ void clCSPartsSales2::Draw() {
         if (a >= 1.0f) {
             a = 1.0f;
         }
-        Draw2D_SpriteAlpha(6, 49.0f, 445.5f, a, 0x2AFD, 0);
+        Draw2D_SpriteAlpha(6, 49.0f, 445.5f, a, RES_TITLE_YEAR_2007_E, 0);
     }
     SpriteHandle_DrawSingleLayer(0);
     SpriteHandle_DrawSingleLayer(4);
@@ -3159,9 +3159,9 @@ void clCSPartsNamcam2::Update() {
     if (state == STATE_DONE) {
         return;
     }
-    Draw2D_Sprite(0, 320.0f, 240.0f, 0x1499, 0);
-    Draw2D_Sprite(5, 97.0f, 284.0f, 0x149B, 0);
-    Draw2D_Sprite(5, 544.0f, 284.0f, 0x149C, 0);
+    Draw2D_Sprite(0, 320.0f, 240.0f, RES_AT_NAMCAM_FRAME, 0);
+    Draw2D_Sprite(5, 97.0f, 284.0f, RES_AT_NAMCAM_MARIO, 0);
+    Draw2D_Sprite(5, 544.0f, 284.0f, RES_AT_NAMCAM_PACMAN, 0);
     if (logo) {
         Draw2D_Sprite(6, 320.0f, 160.0f, RES_NAMCAM_CAMERA_UNAVAILABLE, 0);
     }
@@ -3324,12 +3324,12 @@ clCSSceneAttract::clCSSceneAttract() {
     g_attractScene = this;
     ClSound_SetAttractMode(1);
     FlowCoinDisplay_Show(0);
-    PreloadResource(0x1553);
-    PreloadResource(0x1554);
+    PreloadResource(RES_CARD_ERROR_NO_PLAY);
+    PreloadResource(RES_CARD_ERROR_NO_NEW_CARD);
 }
 clCSSceneAttract::~clCSSceneAttract() {
-    ReleaseResource(0x1553);
-    ReleaseResource(0x1554);
+    ReleaseResource(RES_CARD_ERROR_NO_PLAY);
+    ReleaseResource(RES_CARD_ERROR_NO_NEW_CARD);
     if (scene != 0) {
         GXDrawDone();
         scene->Release();
@@ -3555,11 +3555,11 @@ void clCSSceneAttract::Draw() {
         ServiceMode_UpdateScheduleGate();
         if (Backup_IsCardRwAvailable() && IsCardValid() == 1) {
             if (!CardRwAvailable_Get() || CardRwOff_Get()) {
-                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1553, 0);
+                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, RES_CARD_ERROR_NO_PLAY, 0);
             } else if (Sci2Card_GetReceiptTestFlag()) {
-                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1554, 0);
+                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, RES_CARD_ERROR_NO_NEW_CARD, 0);
             } else {
-                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f, 0x1554, 0);
+                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f, RES_CARD_ERROR_NO_NEW_CARD, 0);
             }
         }
         SpriteHandle_DrawSingleLayer(0);
