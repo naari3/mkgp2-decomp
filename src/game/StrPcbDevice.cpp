@@ -428,6 +428,10 @@ inline u8 StrPcb::IsRunning() {
     return linkState == 1;
 }
 
+/* Each frame after BeginTimedNeutral: retries ForceRun once a second until
+ * the board is ready, then keeps it at the neutral defaults; after 3600
+ * frames without an answer it sets the error. Returns 2 on that error, 1
+ * without a board or once ready with linkState 1, else 0. */
 int StrPcb::TimerTick() {
     if (intensityMode == 0) {
         return 1;
@@ -472,6 +476,8 @@ inline void StrPcb::SendPacket(u8 *data, int len) {
     }
 }
 
+/* Each frame: steps the position, plays the shake or pulse, ramps the gain,
+ * fills and sends the 10-byte command packet, then reads the answers. */
 void StrPcb::OutputTick() {
     int delta;
 
@@ -545,6 +551,8 @@ static inline u8 StrPcb_ResponseTimedOut() {
     return 0;
 }
 
+/* Reads the serial bytes and parses each 3-byte answer, sliding one byte on
+ * an unknown one; 60 s without an answer is a communication error. */
 void StrPcb::InputTick() {
     long count;
 
@@ -588,6 +596,10 @@ void StrPcb::InputTick() {
     }
 }
 
+/* One 3-byte answer: C01 / C06 (ready / position held), Exx (E00 ready,
+ * anything else an error, kept in errorCode), Hxx (the position data).
+ * Returns 1 if it was understood. The messages are formatted and never
+ * printed. */
 u8 StrPcb::ParseResponse(const u8 *resp) {
     char badCMsg[0x100];
     char errorMsg[0x100];
