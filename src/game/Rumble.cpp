@@ -17,6 +17,8 @@ inline void RumbleState::operator delete(void *p) {
     delete p;
 }
 
+/* Sends the two outputs to the lamps: through the JVS button lamps, or as
+ * status bits 4 and 8 of the STR PCB. */
 inline void RumbleState::Apply() {
     if (useJvs) {
         clButtonLamp::GetInstance()->SetLamp0(out[0]);
@@ -92,6 +94,10 @@ extern "C" void DestroyRumbleController(void) {
     }
 }
 
+/* One frame of each channel's pattern (flash once, blink every 10 or 4
+ * frames, flicker every frame, or steady at its base); a pattern with a
+ * duration returns to steady when it runs out (a negative duration never
+ * does). */
 static inline void Rumble_Tick(RumbleState *r) {
     int ch;
     for (ch = 0; ch < 2; ++ch) {
@@ -133,6 +139,7 @@ extern "C" void RumbleUpdate(void) {
     }
 }
 
+/* Sets channel ch (0 or 1) steady on or off. */
 void SetRumbleOutput(unsigned int ch, bool on) {
     RumbleState *r = g_rumble;
     if (r == 0) {
@@ -148,6 +155,8 @@ void SetRumbleOutput(unsigned int ch, bool on) {
     r->timer[ch] = 0;
 }
 
+/* Starts pattern mode (RUMBLE_*) on channel ch for duration frames, -1 for no
+ * end. A flash lasts one frame. */
 void SetRumbleMode(unsigned int ch, unsigned int mode, int duration) {
     RumbleState *r = g_rumble;
     if (r == 0) {
