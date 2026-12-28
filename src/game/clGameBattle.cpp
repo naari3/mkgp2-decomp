@@ -502,7 +502,7 @@ clGameBattle::~clGameBattle() {
         delete this->environment;
         ProcessSystemTick("car shadow free!");
         if (g_vsShadowLight) {
-            Release((RefObject162 *)g_vsShadowLight);
+            HsdRef_Unref(g_vsShadowLight);
             g_vsShadowLight = 0;
         }
         ItemObjectManager_Reset();
