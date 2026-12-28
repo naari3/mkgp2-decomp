@@ -11,6 +11,7 @@ struct clCSModel;
 extern "C" {
 #endif
 
+void PreviewModel_ClearLists(void);
 void PreviewModel_FreeLists(void);
 int PreviewModel_InitLists(void);
 void PreviewModel_Queue(struct clCSModel *m, int layer);

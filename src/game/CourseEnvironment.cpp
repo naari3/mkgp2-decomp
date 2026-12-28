@@ -445,7 +445,7 @@ extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
 #include "game/clGame.h"
-int TransparentDraw_RemoveByOwner(int owner);
+#include "game/TransparentDraw.h"
 /* The special-face manager (game/types/clPlaneHitManager.h) as far as this
  * unit uses it: the header needs <vector>, which this unit cannot include. */
 class clPlaneHitManager {
