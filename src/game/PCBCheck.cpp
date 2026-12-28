@@ -226,6 +226,8 @@ int PCBComm_Init(void)
     return 1;
 }
 
+/* Closes and frees both connections of every cabinet and the listener;
+ * 0 when the link was not started. */
 int PcbComm_Shutdown(void)
 {
     int i;

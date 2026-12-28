@@ -795,6 +795,9 @@ float yaw, float cone, float radius)
     return best;
 }
 
+/* A pool item showing the item-set hand model (ITEMMODEL_ITEM_SET_PA),
+ * animation speed 1.3 but not running by itself; the hand transform below
+ * places it and keeps its animation in step with the kart's. */
 ItemObject *ItemObject_AllocItemSetEffect(void)
 {
     ItemObject *e = ItemObject_AllocFromPool(ItemObject_NullTick);
