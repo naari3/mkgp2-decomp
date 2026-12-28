@@ -6230,6 +6230,9 @@ float GetCourseStartYaw(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startYaw;
 }
 
+/* The getters below read the current course's entry of g_courseParamTable
+ * (g_cupId, g_longRoundFlag; most also the direction g_reverseRoundFlag and
+ * the variant g_courseVariantIdx) and return 0 before a course is set. */
 const char *GetCollisionBinFilename(void)
 {
     if (g_cupId < 0) {
@@ -6277,6 +6280,9 @@ CourseObject *GetCourseObjectTable(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].objectTable[g_courseVariantIdx];
 }
 
+/* The course model, from modelTimer in the timer mode (g_timerModeEnabled:
+ * set for the time trial and linked races, cleared for the GP). Every
+ * course of g_courseParamTable lists the same files in both. */
 const char *GetCourseModelFilename(void)
 {
     if (g_cupId < 0) {
