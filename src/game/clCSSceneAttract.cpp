@@ -1471,7 +1471,7 @@ public:
     int scriptIdx;
     CourseEnvironment *env;
     clShadow *camera;
-    HsdRefObj *lights;
+    HSD_Obj *lights;
     clACamera *objs[21];
     LObjList *lists[21];
     clNormal3D *models[21];

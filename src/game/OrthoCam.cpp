@@ -1,7 +1,7 @@
 /* --- owned .data 0x8048E4E8..0x8048E548 (tools/own_data.py) --- */
 #include "game/types/size_t.h"
 #include "game/types/hsd_desc.h"
-#include "game/types/HsdRefObj.h"
+#include "game/types/HSD_Obj.h"
 #include "game/OrthoCam.h"
 #include "sysdolphin/baselib/cobj.h"
 #include "game/types/math_fns.h"
@@ -67,7 +67,7 @@ extern "C" int OrthoCam_Acquire() {
 inline void CamView::Free() {
     if (this) {
         if (this->cobj) {
-            HsdRef_Unref((HsdRefObj *)this->cobj);
+            HsdRef_Unref((HSD_Obj *)this->cobj);
         }
         delete this;
     }

@@ -5507,3 +5507,5 @@ its kind (2 or 3, from the request's flags) and its error code.
 - 2026-12-28 fakematch thread: `Overlay_SetEnabled` -> `ItemSelectChildOverlay::SetEnabled` (?, ItemSelectChildSprite.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `std::bad_cast::~bad_cast`, `std::bad_cast::what` moved from src/Runtime.PPCEABI.H/MWRTTI_bad_cast.cpp (gone) into MWRTTI.cpp / MWRTTI.h (inline members, same names).
+
+- 2026-12-28 lane 3, types only (no function names change): `BootError` -> `AmOptions` (now in triforce/amsys.h with `AmFirm`), `SceneLightObj` / `SceneLightPos` -> `HSD_LObj` / `HSD_WObj` (game/types/HSD_WObj.h; HSD_LObj gains next and position), `HsdFog` -> `HSD_Fog`, `CollisionDVDFileInfo` -> `DVDFileInfo`, `StrPcbChanStatus` -> `JvsStats` (triforce/amjvs_stats.h), `GtVec` -> `Vec`, `Mtx34` -> `Mtx`, `HsdRefObj` -> `HSD_Obj` (game/types/HsdRefObj.h is now game/types/HSD_Obj.h).

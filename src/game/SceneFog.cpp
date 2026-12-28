@@ -7,7 +7,7 @@
 extern "C" {
 #include "game/SceneFog.h"
 
-typedef struct HSD_Fog : HsdRefObj {
+typedef struct HSD_Fog : HSD_Obj {
     int type;
     void *fogAdj;
     float start;
