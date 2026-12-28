@@ -24,7 +24,8 @@ float LookupSin(float a);
 float LookupCos(float a);
 
 /* Curves. */
-void Curve_SinArcPoint(const struct Vec *a, const struct Vec *b, const struct Vec *c, struct Vec *out, float t);
+void Curve_SinArcPoint(const struct Vec *start, const struct Vec *peak, const struct Vec *end, struct Vec *out,
+                       float t);
 void Curve_QuadBezier(struct Vec *p0, struct Vec *p1, struct Vec *p2, struct Vec *out, float t);
 
 /* JObj trees. */

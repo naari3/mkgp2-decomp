@@ -1912,20 +1912,23 @@ extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **
     return tev;
 }
 
-void Curve_SinArcPoint(const Vec *a, const Vec *b, const Vec *c, Vec *out, float t) {
+/* The point at t (0..1) of an arc from start to end: the straight line
+ * plus sin(pi t) times the offset from its midpoint to peak. */
+void Curve_SinArcPoint(const Vec *start, const Vec *peak, const Vec *end, Vec *out, float t) {
     Vec dir;
     Vec side;
     Vec mid;
-    PSVECSubtract(c, a, &dir);
+    PSVECSubtract(end, start, &dir);
     PSVECScale(&dir, &mid, 0.5f);
-    PSVECAdd(a, &mid, &mid);
-    PSVECSubtract(b, &mid, &side);
+    PSVECAdd(start, &mid, &mid);
+    PSVECSubtract(peak, &mid, &side);
     PSVECScale(&dir, &dir, t);
     PSVECScale(&side, &side, g_sinLut[(int)(11.377778f * (57.29578f * (3.1415927f * t))) & 0xFFF]);
-    PSVECAdd(a, &dir, out);
+    PSVECAdd(start, &dir, out);
     PSVECAdd(out, &side, out);
 }
 
+/* The quadratic Bezier curve through control points p0, p1, p2 at t. */
 void Curve_QuadBezier(Vec *p0, Vec *p1, Vec *p2, Vec *out, float t) {
     float u = 1.0f - t;
     float uu = u * u;
