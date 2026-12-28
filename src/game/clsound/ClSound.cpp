@@ -1198,6 +1198,8 @@ unsigned char ClSound_FadeOutGroup(unsigned int group, unsigned char speed) {
     return 1;
 }
 
+/* Fades sound id out: its voice steps the volume down by speed (1-7) each
+ * update (CLVOICE_FADING) and keys off at 0. */
 unsigned char ClSound_FadeOut(unsigned int id, unsigned char speed) {
     int slot;
     unsigned char c;
@@ -1320,6 +1322,12 @@ unsigned char SoundMgr_Play(unsigned int id) {
  * refresh, the weather variant picker and the fog/listener basis update. The
  * unit owns the listener vectors (.data 0x80495F20..0x80495F48). */
 
+/* The volume, pan and surround of sound id heard from position: the volume
+ * is 127 within the def's near distance and falls to 0 at its far distance;
+ * pan and surround follow the offset along the listener's right and forward
+ * axes, at their ends from the near distance on (pan 0 towards the right
+ * axis, surround 127 ahead). Any output may be null. 0 when nothing is
+ * computed (not initialized, no position, a bad id). */
 unsigned char ClSound_Calc3DParams(unsigned int id, const Vec *position, unsigned char *volume,
                                    unsigned char *pan, unsigned char *surround) {
     Vec delta;
@@ -1572,6 +1580,8 @@ static inline void UpdateActiveStreams(void) {
     }
 }
 
+/* Once a frame: the sound event queue, the voices, the sound streams and
+ * the DVD streams. */
 void ClSound_Update(void) {
     if (ClSound_Initialized) {
         UpdateSoundEvents();
