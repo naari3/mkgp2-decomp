@@ -166,7 +166,6 @@ clEnemyRunInterface::~clEnemyRunInterface() {
 /* 0x801EFFA4..0x801F05A8 */
 /* Native reconstruction. */
 
-static void TravelForward(clEnemyRunInterface *self);
 /* A computer kart's frame of movement after the start: drive along the path
  * (or fly on while airborne), apply the knock-back, resolve walls and karts,
  * stand on the ground, and move the speed range toward its target by at most
@@ -184,7 +183,7 @@ void clEnemyRunInterface::UpdateSmoothing() {
         GroundedMovement();
         ApplyMovementForce();
     } else {
-        TravelForward(this);
+        TravelForward();
     }
     ApplyCollisionForce();
     world.Identity();
@@ -549,7 +548,7 @@ void clEnemyRunInterface::GroundedMovement() {
     if (roll<-30.0f) roll=-30.0f;
     float slipYaw=0.017453292f*roll;
     matrixYaw=this->yaw+slipYaw;
-    TravelForward(this);
+    TravelForward();
 }
 
 #undef Vec3_Lerp
@@ -1173,17 +1172,17 @@ void clEnemyRunInterface::RenewLine() {
  * deferred inliner expands it into both, but it is compiled here, between
  * clEnemyRunInterface::RenewLine and PickStartDash, which is where the target's
  * float pool has its 1.0f, 0.5 and 3.0. */
-static void TravelForward(clEnemyRunInterface *self) {
-    float speed=self->speed/60.0f/60.0f/60.0f;
+void clEnemyRunInterface::TravelForward() {
+    float speed=this->speed/60.0f/60.0f/60.0f;
     if (speed<1.0f) speed=1.0f;
-    float length=sqrtf(speed*speed+self->velocity.y*self->velocity.y);
+    float length=sqrtf(speed*speed+velocity.y*velocity.y);
     float delta=length-speed;
     if (0.0f<speed) {
         speed-=delta;
         if (speed<0.0f) speed=0.0f;
     }
-    self->position.x+=speed*LUTTrig_SinRad(self->yaw);
-    self->position.z+=speed*LUTTrig_CosRad(self->yaw);
+    position.x+=speed*LUTTrig_SinRad(yaw);
+    position.z+=speed*LUTTrig_CosRad(yaw);
 }
 
 /* 0x801EC9AC..0x801ECA14 */
