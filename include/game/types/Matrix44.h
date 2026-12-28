@@ -51,9 +51,18 @@ struct Matrix44 {
     }
     void Transform(const Vec &p, Vec *out) const
     {
-        out->x = m[3][0] + (m[0][0] * p.x + p.y * m[1][0] + p.z * m[2][0]);
-        out->y = m[3][1] + (m[0][1] * p.x + p.y * m[1][1] + p.z * m[2][1]);
-        out->z = m[3][2] + (p.x * m[0][2] + p.y * m[1][2] + p.z * m[2][2]);
+        float x = p.x, y = p.y, z = p.z;
+        out->x = m[3][0] + (z * m[2][0] + (m[0][0] * x + y * m[1][0]));
+        out->y = m[3][1] + (z * m[2][1] + (m[0][1] * x + y * m[1][1]));
+        out->z = m[3][2] + (z * m[2][2] + (x * m[0][2] + y * m[1][2]));
+    }
+    void Scale(float scale)
+    {
+        for (int row = 0; row < 3; ++row) {
+            v[row * 4] *= scale;
+            v[row * 4 + 1] *= scale;
+            v[row * 4 + 2] *= scale;
+        }
     }
     void SetTranslation(float x, float y, float z)
     {

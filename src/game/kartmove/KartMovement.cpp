@@ -986,11 +986,11 @@ void KartMovement::CollisionUpdate() {
     do {
         collided = 0;
         for (int corner = 0; corner < 4; ++corner) {
-            CollisionMatrix transform;
-            for (int j = 0; j < 16; ++j) transform.m[j] = this->orientation.v[j];
+            Matrix44 transform;
+            transform.Set(this->orientation);
             transform.Scale(this->scale);
             const Vec* local = &this->config->box[corner];
-            transform.Transform(*local, *cp);
+            transform.Transform(*local, cp);
             if (Terrain_RaycastWall(&this->posXYZ, cp, &hitPoint, &hitNormal) != 1) continue;
             this->wallPoint.x = hitPoint.x; this->wallPoint.y = hitPoint.y; this->wallPoint.z = hitPoint.z;
             hitPoint.x -= cp->x; hitPoint.y -= cp->y; hitPoint.z -= cp->z;
