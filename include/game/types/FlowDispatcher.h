@@ -12,7 +12,7 @@
  *                           service button (test mode) or a link or
  *                           steering board error (an error screen until
  *                           cabinet button 0x1000)
- *   Flow_TransitionTo       deletes the current runner and builds the next:
+ *   FlowDispatcher::TransitionTo       deletes the current runner and builds the next:
  *                           -4 the sequence menu, -1 the next row of the
  *                           table, otherwise that row
  *   DebugOverlay_Dispatch   draws debug overlay page `overlay` (1-13:
@@ -39,6 +39,8 @@ struct FlowDispatcher {
     int cleanupTag;         /* 0x34 raised by each transition (SceneFlow_SetCleanupTag) */
     inline FlowDispatcher(const FlowEntry *table, int start);
     ~FlowDispatcher();
+
+    void TransitionTo(int index);
 };
 
 extern "C" {

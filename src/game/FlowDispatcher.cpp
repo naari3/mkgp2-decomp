@@ -41,7 +41,6 @@ extern "C" {
 #include "game/BootDispatcher.h"
 #include "game/clJobRunner.h"
 #include "dolphin/gx/GXManage.h"
-void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
 unsigned char ServiceButton_Handler(void);
 struct InputManager;
@@ -146,7 +145,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
                         break;
                     }
                     GXDrawDone();
-                    Flow_TransitionTo(self, next);
+                    self->TransitionTo(next);
                 }
             }
             Timer_Decrement();
@@ -352,43 +351,42 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
 /* Leaves the current scene (freeing its sprites and cleanup list) and
  * starts flow entry index, the next entry with a scene, or the debug menu
  * (enum FlowJump), printing the heap use around its construction. */
-extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
-{
-    if (self->currentIndex != FLOWJUMP_MENU) {
-        if (self->current) {
-            delete self->current;
+void FlowDispatcher::TransitionTo(int index) {
+    if (currentIndex != FLOWJUMP_MENU) {
+        if (current) {
+            delete current;
         }
     }
     SpriteHandlePool_GC();
     SpriteHandle_ResetAll();
     SceneFlow_DefaultGetZero(-2);
     SceneFlow_InitCleanupList();
-    ++self->cleanupTag;
-    SceneFlow_SetCleanupTag(self->cleanupTag);
+    ++cleanupTag;
+    SceneFlow_SetCleanupTag(cleanupTag);
     if (index == FLOWJUMP_MENU) {
         DebugPrintf("return main menu\n");
-        self->currentIndex = FLOWJUMP_MENU;
-        self->current = self->menu;
+        currentIndex = FLOWJUMP_MENU;
+        current = this->menu;
     } else {
         if (index == FLOWJUMP_NEXT) {
-            int next = self->currentIndex + 1;
-            int count = self->count;
-            const FlowEntry *entries = self->entries;
+            int next = currentIndex + 1;
+            int count = this->count;
+            const FlowEntry *entries = this->entries;
             for (;;) {
                 next %= count;
                 if (entries[next].create) {
-                    self->currentIndex = next;
+                    currentIndex = next;
                     break;
                 }
                 ++next;
             }
         } else {
-            self->currentIndex = index;
+            currentIndex = index;
         }
         DebugPrintf("--- construct before ---\n");
         int size = HeapStats_DumpForTag(g_emptyLabel, 0);
-        DebugPrintf(self->entries[self->currentIndex].name);
-        self->current = self->entries[self->currentIndex].create();
+        DebugPrintf(this->entries[currentIndex].name);
+        current = this->entries[currentIndex].create();
         DebugPrintf("--- construct after ---\n");
         HeapStats_DumpForTag(g_emptyLabel, size);
     }
