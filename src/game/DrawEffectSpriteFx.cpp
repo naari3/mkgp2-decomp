@@ -322,6 +322,9 @@ void RisingTextSprite_Update(ItemObject *self);
 
 void DebrisArray_DrawCb(DrawEffect *self);
 
+/* DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako spawns it
+ * where the box breaks, at its position and velocity. A DebrisResponder owns
+ * and moves the pieces; the effect is freed when they are done. */
 extern "C" void DebrisArray_Update(DrawEffect *self)
 {
     switch (self->state) {
@@ -353,6 +356,9 @@ void DebrisArray_DrawForward(DrawEffect *self) {
     self->work.responder->Rebind();
 }
 
+/* SpawnRisingTextAndBurst: what the bikuri hako shows the kart it hits
+ * (Item_BikuriHako, when that kart draws effects): the rising text sprite
+ * at the box and the screen burst, then this one-shot effect frees itself. */
 void SpawnRisingTextAndBurst(DrawEffect *effect) {
     Vec3_Copy(
         &(ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position,
