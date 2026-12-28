@@ -919,6 +919,8 @@ enum RaceVoiceEvent {
     RACEVOICE_HELD = 7       /* ITEMCOLL_HELD */
 };
 
+#include "game/types/RaceContextSlot.h"
+
 typedef struct RaceEntry {
     unsigned char present; /* 0x00 */
     unsigned char silent; /* 0x01 */
@@ -938,7 +940,8 @@ typedef struct RaceEntry {
     signed char pending; /* 0x34 */
     signed char hits; /* 0x35 */
     signed char previousRank; /* 0x36 */
-    int32_t id; /* 0x38; MWCC converts its long to int in voice lookups. */
+    int32_t id; /* 0x38: the RaceSlotType the kart was made for (0-3 the race karts, 6 a CPU
+                 * kart); MWCC converts its long to int in voice lookups. */
     int character; /* 0x3C */
     struct clCarObject *car; /* 0x40 */
     KartDriver *kart; /* 0x44 */
@@ -1833,10 +1836,10 @@ int VoiceSystem_BindKartDriver(int kart, int playerType, int character, KartDriv
     g_raceEntryArray[kart].id = playerType;
     g_raceEntryArray[kart].character = character;
     g_raceEntryArray[kart].kart = driver;
-    if (playerType >= 0 && playerType <= 3) {
+    if (playerType >= RACESLOT_KART_FIRST && playerType <= RACESLOT_KART_LAST) {
         g_raceEntryArray[kart].participant = 1;
     }
-    if (playerType >= 0 && playerType <= 3) {
+    if (playerType >= RACESLOT_KART_FIRST && playerType <= RACESLOT_KART_LAST) {
         if (g_voiceTopParticipantEntry == -1) {
             g_voiceTopParticipantEntry = kart;
         }
@@ -1874,8 +1877,8 @@ int RaceVoice_SilenceEntry(int kart) {
  * close behind, or a thrown one (not the dimension bombs, MEMAI_KIN or
  * HANDLE_KIN) with a kart ahead, starts an item attack / use call naming
  * the item; ITEM_STAR, swung items, HONOO_NO_MOTO, BIYOYON_PUNCH and
- * HEAVY_KINOKO get a short call. Entry id 6 gets lower-priority
- * star and swung-item calls. 0 before the voice system is up or for a bad
+ * HEAVY_KINOKO get a short call. CPU karts get lower-priority calls for
+ * the same items. 0 before the voice system is up or for a bad
  * kart, else 1; the paths that start a call return no value (an int
  * function ending in a bare return, as the original). */
 int RaceVoice_OnItemUse(int kart, int item) {
@@ -2094,7 +2097,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
     if (!VoiceQueue_CanPush(21, 0)) {
         return 1;
     }
-    if (g_raceEntryArray[kart].id == 6 && item == ITEM_STAR) {
+    if (g_raceEntryArray[kart].id == RACESLOT_CPU_KART && item == ITEM_STAR) {
         VoiceQueue_Push(
             Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), 21, 0,
             1);
@@ -2108,7 +2111,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
         }
         return 1;
     }
-    if (!RaceVoice_Queued(22) && g_raceEntryArray[kart].id == 6 && g_raceEntryArray[kart].itemClass == 3) {
+    if (!RaceVoice_Queued(22) && g_raceEntryArray[kart].id == RACESLOT_CPU_KART && g_raceEntryArray[kart].itemClass == 3) {
         VoiceQueue_Push(
             Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), 22, 0,
             1);
@@ -2131,21 +2134,21 @@ int RaceVoice_OnItemUse(int kart, int item) {
         VoiceQueue_Push(VOICE_LIVE_Z152, 23, 0, 0);
         return 1;
     }
-    if (g_raceEntryArray[kart].id == 6 && item == ITEM_HONOO_NO_MOTO) {
+    if (g_raceEntryArray[kart].id == RACESLOT_CPU_KART && item == ITEM_HONOO_NO_MOTO) {
         VoiceQueue_Push(
             Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), 24, 0,
             1);
         VoiceQueue_Push(VOICE_LIVE_Z153, 24, 0, 0);
         return 1;
     }
-    if (g_raceEntryArray[kart].id == 6 && item == ITEM_BIYOYON_PUNCH) {
+    if (g_raceEntryArray[kart].id == RACESLOT_CPU_KART && item == ITEM_BIYOYON_PUNCH) {
         VoiceQueue_Push(
             Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), 25, 0,
             1);
         VoiceQueue_Push(VOICE_LIVE_Z154, 25, 0, 0);
         return 1;
     }
-    if (g_raceEntryArray[kart].id == 6 && item == ITEM_HEAVY_KINOKO) {
+    if (g_raceEntryArray[kart].id == RACESLOT_CPU_KART && item == ITEM_HEAVY_KINOKO) {
         VoiceQueue_Push(
             Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), 26, 0,
             1);
