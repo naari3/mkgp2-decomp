@@ -911,13 +911,9 @@ objects. Users are taken from the built objects' undefined symbols.
 | rodata_802E9828 | 1 | 16 | Terrain | lane 1 | see Terrain.c |
 
 Named pools still written as `lbl_` objects in their own unit (`restoration.py
-left`, "compiler-made data"): 586 in 41 files, every one with a reason next
-to it. The biggest: clDNStartDino.cpp 93, resultscene_shared.h 80,
-card2.cpp 61, clEzNamCam2.cpp 60 (+ NamCamFlow_private.h 22,
-NamCamFlow_missing_private.h 14), Terrain.c 27, clCSSceneAttract 51 (.inc 26
-+ .cpp 25), ItemEffectBus.c 25, C7Mtx44Inline.h 19, Scene_8016234CPrivate.h
-18, cobj_constants.c 13, BootDispatcher.cpp 13, miyazakishare.cpp 12,
-clMnYesNoWindow.cpp 11.
+left`, "compiler-made data"): 181 in 6 files on 12-28 (586 in 41 on 12-25),
+every one with a reason next to it: clDNStartDino.cpp 83,
+resultscene_shared.h 80, cobj_constants.c and three more 18.
 
 Checked 12-28 (lane 2): sdata2_806DB500 is gone too. clDNStartDino.cpp
 defines the 27 floats itself, after the last function that reads them (the
