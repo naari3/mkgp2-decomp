@@ -166,19 +166,19 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     driver.p = 0;
     tornado.p = 0;
     audio.p = 0;
-    extra.p = 0;
+    body.p = 0;
     run.p = 0;
     item.p = 0;
     steering.p = 0;
-    aux.p = 0;
+    drive.p = 0;
     driver.reset(new KartDriver(6, chara, matrix, id, 0, 0));
     tornado.reset(new TornadoEffect(0, driver.p, 0.0f, 0.0f, chara, 0, 0.0f));
     audio.reset(new KartAudioChannel(chara, 0, 1, id, matrix));
-    extra.reset(new CollisionObject(1, id));
+    body.reset(new CollisionObject(1, id));
     run.reset(0);
     item.reset(0);
     steering.reset(new SteerMgr(driver.p, tornado.p));
-    aux.reset(new DriveBehavior(driver.p, tornado.p));
+    drive.reset(new DriveBehavior(driver.p, tornado.p));
     path = g_pathSystem;
     pathId = -1;
     kartId = id;
@@ -300,21 +300,21 @@ void clEnemyThink::Update() {
     } else {
         this->run->SetBrake(1);
     }
-    DriveBehavior *aux = this->aux.p;
+    DriveBehavior *drive = this->drive.p;
     float steeringScale = this->steering->GetScale();
-    float auxScale = aux->GetSpeedFactor();
-    float scale = auxScale * steeringScale;
+    float driveScale = drive->GetSpeedFactor();
+    float scale = driveScale * steeringScale;
     if (scale < 1.0f) {
         this->run->SetSpeedImmediate(this->minSpeed * scale, this->maxSpeed * scale);
     } else {
         this->run->AccelInterpolate(this->minSpeed * scale, this->maxSpeed * scale);
     }
     clEnemyRunInterface *physics = this->run.p;
-    physics->SetYawBias(this->aux->GetYawBias());
+    physics->SetYawBias(this->drive->GetYawBias());
     physics = this->run.p;
-    physics->SetTurnStep(this->aux->GetTurnStep());
+    physics->SetTurnStep(this->drive->GetTurnStep());
     unsigned char grounded = 0;
-    if (this->steering->GetState() == 0 && !this->aux->IsNoSpin()) {
+    if (this->steering->GetState() == 0 && !this->drive->IsNoSpin()) {
         grounded = 1;
     }
     this->run->SetGrounded(grounded);
@@ -338,8 +338,8 @@ void clEnemyThink::Update() {
     SteerMgr *steering = this->steering.p;
     steering->SetHold(this->run->IsColliding());
     this->steering->Update();
-    this->aux->Update();
-    if (this->aux->ShouldSpin()) {
+    this->drive->Update();
+    if (this->drive->ShouldSpin()) {
         this->run->StartSpin();
     }
     ItemEffectBus *bus = this->driver->itemBus;
@@ -353,7 +353,7 @@ void clEnemyThink::Update() {
         const float *row = world->m[0];
         world->multiply<const float *&>(*rhs, row);
     }
-    *world *= *(KCMatrix *)this->aux->GetMatrix();
+    *world *= *(KCMatrix *)this->drive->GetMatrix();
     *world *= *(KCMatrix *)this->run->GetOrientMatrixPtr();
     Vec3c *pos = this->run->GetPositionPtr();
     this->position.x = pos->x;
@@ -378,8 +378,8 @@ void clEnemyThink::Update() {
     rotation.x = this->driver->GetJObjRootIfReady()->GetJObjRotationX();
     rotation.y = heading;
     rotation.z = z;
-    this->extra->SetPosAndBounds(&center, &rotation, bounds.x, bounds.y, bounds.z);
-    this->run->SetCollidedObject(this->extra.p);
+    this->body->SetPosAndBounds(&center, &rotation, bounds.x, bounds.y, bounds.z);
+    this->run->SetCollidedObject(this->body.p);
     Mtx4x4_TransposeTo4x3(&mat, this->matrix);
     float speed = this->run->GetSpeed();
     float angular = this->run->GetAngularVelocity();
@@ -512,7 +512,7 @@ void clEnemyThink::SetPendingItem(int item) {
 
 void clEnemyThink::SetItemTarget(KartDriver *target) {
     if (item.p != 0) {
-        if (!aux->IsItemLocked()) {
+        if (!drive->IsItemLocked()) {
             item->SetTarget((unsigned int)target);
         }
     }
@@ -593,7 +593,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         break;
     }
     steering->ApplyItemHit(item, itemObj);
-    aux->QueueItemReaction(item);
+    drive->QueueItemReaction(item);
     audio.p->PlaySEByItemId(item);
     return 1;
 }
@@ -900,7 +900,7 @@ int clEnemyThink::Respond(float *a, float *b, float *c) {
     if (item.p == 0) {
         return 0;
     }
-    if (aux->IsItemLocked()) {
+    if (drive->IsItemLocked()) {
         return 0;
     }
     current = effectItem;

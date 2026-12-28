@@ -56,11 +56,11 @@ public:
     AIOwn<KartDriver> driver;               /* 0x10 */
     AIOwn<TornadoEffect> tornado;             /* 0x14 */
     AIOwn<KartAudioChannel> audio;                 /* 0x18 */
-    AIOwn<CollisionObject> extra;                 /* 0x1C */
+    AIOwn<CollisionObject> body;                  /* 0x1C */
     AIOwn<clEnemyRunInterface> run;                     /* 0x20 */
     AIOwn<clEnemyItemInterface> item;     /* 0x24 */
     AIOwn<SteerMgr> steering;           /* 0x28 */
-    AIOwn<DriveBehavior> aux;             /* 0x2C */
+    AIOwn<DriveBehavior> drive;            /* 0x2C */
     Vec3c position;                  /* 0x30 */
     Vec3c previous;                  /* 0x3C */
     float matrix[12];                     /* 0x48 */
