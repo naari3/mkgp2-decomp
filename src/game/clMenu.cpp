@@ -1,4 +1,7 @@
-/* clMenu: deferred generation, definitions in reverse target order. */
+/* clMenu: the debug sequence menu ("SeqMenu"), the flow dispatcher's
+ * fallback runner. It lists the flow table's visible rows; buttons 0x40 and
+ * 0x80 / 0x800 move the cursor, 0x401 picks the row, whose index Update
+ * returns. -inline deferred: definitions in reverse target order. */
 #include "game/types/clMenu.h"
 
 #include "game/types/operator_new.h"
@@ -8,13 +11,6 @@
 #include "game/Profiler.h"
 #include "game/InputMgr.h"
 #include "game/clJobRunner.h"
-#include "game/types/operator_new.h"
-extern "C" {
-
-struct InputManager;
-
-
-} // extern "C"
 
 clMenu::clMenu(MenuEntry *menuEntries) {
     this->entries = menuEntries;
