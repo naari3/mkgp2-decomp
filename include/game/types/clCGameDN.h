@@ -145,6 +145,8 @@ struct clCGameDN : clCGame {
     void UpdateGameplay();
     void PredictLanding();
     unsigned char IsLeaving();
+
+    unsigned char AddDistance();
 };
 
 #endif /* GAME_TYPES_CLCGAMEDN_H */

@@ -1004,7 +1004,6 @@ inline unsigned char clCGameDN::IsLeaving() {
                : (PSVECDotProduct(ro->GetVelocityPtr(), &goal->normal) < 0.0f ? 1 : 0);
 }
 
-static unsigned char AddDistance(clCGameDN *self);
 
 /* DRIVE: a kart 6 above the ground inside the start zone hops (slow motion);
  * crossing the first goal line from the start zone starts the flight.
@@ -1060,7 +1059,7 @@ void clCGameDN::UpdateGameplay() {
         }
         break;
     case STATE_HOP:
-        AddDistance(this);
+        AddDistance();
         launchTimer += 0.016666668f;
         if (gauge->running == 0) {
             jumpCam->state = JDCAM_FOLLOW;
@@ -1091,7 +1090,7 @@ void clCGameDN::UpdateGameplay() {
             jumpCam->state = JDCAM_LANDED;
             break;
         }
-        AddDistance(this);
+        AddDistance();
         break;
     case STATE_LANDED: {
         KartDriver *ro = car->GetDriver();
@@ -1128,8 +1127,8 @@ static inline float DistXZ(const Vec *a, const Vec *b) {
  * in the float pool before the caller's 6.0f) and dropped by the linker.
  * Adds this frame's ground distance (3.6 / 100 per unit) and pays the next
  * coin step of the table once it is reached; 1 when it did. */
-static unsigned char AddDistance(clCGameDN *self) {
-    float (*mtx)[4] = self->car->GetDriver()->GetKartRootMtx();
+unsigned char clCGameDN::AddDistance() {
+    float (*mtx)[4] = car->GetDriver()->GetKartRootMtx();
     Vec pos;
     float len;
     int shown;
@@ -1137,20 +1136,20 @@ static unsigned char AddDistance(clCGameDN *self) {
     CoinTable *tbl;
 
     Mtx_GetTranslation(&pos, mtx);
-    len = DistXZ(&pos, &self->last);
-    self->distance += 3.6f * len / 100.0f;
-    self->last = pos;
-    display = self->timer;
-    shown = (int)self->distance;
+    len = DistXZ(&pos, &last);
+    distance += 3.6f * len / 100.0f;
+    last = pos;
+    display = timer;
+    shown = (int)distance;
     if (display->value != shown) {
         SoundMgr_PlaySE(0x1B);
     }
     display->value = shown;
     tbl = NokoNokoChallenge_GetCoinDivisor();
-    if ((int)self->distance >= tbl->steps[self->coinIdx].threshold && tbl->steps[self->coinIdx].coins > 0) {
-        self->coinCount = tbl->steps[self->coinIdx].coins;
-        self->grid->pending = self->coinCount - self->grid->next;
-        self->coinIdx++;
+    if ((int)distance >= tbl->steps[coinIdx].threshold && tbl->steps[coinIdx].coins > 0) {
+        coinCount = tbl->steps[coinIdx].coins;
+        grid->pending = coinCount - grid->next;
+        coinIdx++;
         return 1;
     }
     return 0;
