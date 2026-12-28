@@ -78,6 +78,8 @@ public:
     int selectedKart;
 
     float CatchUpBonus(AIPairRecord *record, AIPairRecord *other);
+
+    float HoldBackBonus(AIPairRecord *record, AIPairRecord *other);
 };
 /* 19 TUs merged by tools/merge_tus.py, .text 0x801e93ac..0x801ec404.
  * Each section is the preprocessed original TU with its names suffixed _pN
@@ -651,7 +653,6 @@ static inline float NearPlayerBonus(AIPairRecord *record, int kart) {
         return 0.0f;
     }
 }
-static float HoldBackBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other);
 }
 /* The kart's speed range this frame: the base range during the start phase,
  * then the base range plus the near-player, pacing, lap, item, distance and
@@ -713,7 +714,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
                 else if (!other->driver->itemBus->HasOrHadFlag(~(unsigned long long)0)) {
                     int separation = abs(record->waypoint - other->waypoint);
                     if (separation < this->followDistance) {
-                        bonus = HoldBackBonus(this, record, other);
+                        bonus = HoldBackBonus(record, other);
                         min += bonus;
                         max += bonus;
                     }
@@ -771,13 +772,13 @@ float clEnemyThinkBoxGrandPrix::CatchUpBonus(AIPairRecord *record, AIPairRecord 
     if (bonus < 0.0f) bonus = -bonus;
     return bonus;
 }
-static float HoldBackBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other) {
+float clEnemyThinkBoxGrandPrix::HoldBackBonus(AIPairRecord *record, AIPairRecord *other) {
     int delta;
     float bonus;
     if (record->paceState != AI_PACE_FREE) return 0.0f;
     record->paceState = AI_PACE_HOLD_BACK;
     record->paceTimer = 120;
-    delta = abs(record->waypoint - other->waypoint) - self->followDistance;
+    delta = abs(record->waypoint - other->waypoint) - followDistance;
     bonus = 2.4f * (float)delta;
     if (0.0f < bonus) bonus = -bonus;
     return bonus;
