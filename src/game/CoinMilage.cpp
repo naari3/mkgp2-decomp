@@ -355,7 +355,7 @@ int GetTaTimeBonus(void) { return g_taTimeBonus; }
 int GetTaExtraBonus(void) { return g_taExtraBonus; }
 
 int GetCoinMilageBeforeRace(void) { return g_coinMilageBeforeRace; }
-void SetChallengeCoins(int n) { g_challengeCoins = n; }
+void SetChallengeCoins(int coins) { g_challengeCoins = coins; }
 
 /* The milestone table (type 0..4, param = index within the type). Its
  * entries are constructed, so the compiler fills it from the unit's static

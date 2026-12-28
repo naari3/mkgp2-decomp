@@ -8,14 +8,14 @@
 extern "C" {
 
 char *ItemRes_LookupByKey_Thunk(int key);
-int ItemUnlock_Get(int, int);
+int ItemUnlock_Get(int row, int column);
 int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte);
-const char *Item_GetShortDescription(int, int);
-const char *Item_GetLocalizedName(int);
+const char *Item_GetShortDescription(int item, int variant);
+const char *Item_GetLocalizedName(int item);
 const char *Item_GetDescription(int item, int line);
 unsigned int Item_GetOverlayIcon(unsigned int itemDestId);
 int Item_GetResourceId(int itemDestId);
-int Item_GetTier(int);
+int Item_GetTier(int itemDestId);
 
 }
 

@@ -9,10 +9,10 @@ struct CoinMilestone;
 extern "C" {
 
 int CalcEarnedCoins(void);
-int CoinMilestone_FindIndex(int);
-struct CoinMilestone *CoinMilestone_Get(int);
+int CoinMilestone_FindIndex(int mileage);
+struct CoinMilestone *CoinMilestone_Get(int index); /* 0 outside 0..92 */
 int GetChallengeCoins(void);
-void SetChallengeCoins(int);
+void SetChallengeCoins(int coins);
 
 }
 

@@ -9,9 +9,10 @@ extern "C" {
 
 short Course_GetPreviewAnimId(int cup, int round, int second);
 float Course_GetRecordCursorX(int cup, int longRound);
-short Cup_GetPanelSpriteId(int);
+short Cup_GetPanelSpriteId(int cup);
 short Round_GetLabelAnimId(int round);
-short GetCourseShortIdByCupAndMirror(int, int);
+/* round % 2 picks which of the cup's two courses. */
+short GetCourseShortIdByCupAndMirror(int cup, int round);
 
 }
 
