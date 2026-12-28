@@ -1175,7 +1175,7 @@ unsigned char RaceVoice_CheckGoalTrigger(void);
 void RaceVoice_PushVsCourseIntro(void);
 void RaceVoice_PushGpCourseIntro(void);
 void VoiceIntro_PushRaceStart(void);
-short Voice_LookupCharacterLine(int course, int kart, short variant);
+short Voice_LookupCharacterLine(int character, int player, short variant);
 float VoiceQueue_GetRemainingSeconds(void);
 int VoiceQueue_PushSimple(short id, short priority);
 unsigned char VoiceQueue_Push(short id, short priority, unsigned char samePriorityOnly, unsigned char flush);
@@ -2866,8 +2866,11 @@ float VoiceQueue_GetRemainingSeconds(void) {
     return total;
 }
 
-/* Per-course voice lookup, with per-kart overrides in comm mode. */
-short Voice_LookupCharacterLine(int course, int kart, short variant) {
+/* The announcer's line naming a character (0-12): variant 0 the race start
+ * line, 1 the name, 2 the goal line. In versus, players 0-3 (RaceEntry::id)
+ * take the line from their own row of the *ModeVoices table; anything else
+ * uses the plain table. 0x43 for a character out of range. */
+short Voice_LookupCharacterLine(int character, int player, short variant) {
     short result = 0x43;
     short *base;
     short *perKart;
@@ -2882,15 +2885,15 @@ short Voice_LookupCharacterLine(int course, int kart, short variant) {
         base = g_charGoalVoices;
         perKart = g_charGoalModeVoices;
     }
-    if (course > -1 && course < 13) {
+    if (character > -1 && character < 13) {
         if (g_gameMode == GAMEMODE_VS) {
-            if (kart >= 0 && kart <= 3) {
-                result = perKart[kart * 13 + course];
+            if (player >= 0 && player <= 3) {
+                result = perKart[player * 13 + character];
             } else {
-                result = base[course];
+                result = base[character];
             }
         } else {
-            result = base[course];
+            result = base[character];
         }
     }
     return result;
