@@ -6,7 +6,8 @@
 struct ChoicePanel;
 struct Sprite;
 
-/* The entry step of the game flow (clFlowEntry.cpp). */
+/* The entry step of the game flow: the countdown in which linked cabinets
+ * join (clFlowEntry.cpp). */
 class clFlowEntry : public clFlowProcess {
 public:
     virtual ~clFlowEntry();
@@ -14,10 +15,15 @@ public:
     virtual void Draw();
     int Poll();
     clFlowEntry();
-    unsigned char done, cardMode, cardDone, clean;
-    int peers; float timeLeft; int next;
+    unsigned char done;     /* the wait is over: every cabinet joined or the time ran out */
+    unsigned char cardMode; /* the choice panel is open */
+    unsigned char cardDone; /* a choice was made (or forced before the end); the panel closes */
+    unsigned char clean;    /* the card reader is usable */
+    int peers;              /* cabinets that joined, for the sprite */
+    float timeLeft;
+    int next;
     Sprite *sprite, *fade;
-    ChoicePanel *choice; /* the yes / no prompt of card mode */
+    ChoicePanel *choice; /* opened by button 0x400; its option 0 leaves to race alone */
 };
 
 #endif

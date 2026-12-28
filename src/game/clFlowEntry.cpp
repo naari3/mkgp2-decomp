@@ -1,5 +1,9 @@
-/* clFlowEntry, 0x801BA1A4..0x801BA9A0: Poll, then Draw, Update, the
- * destructor and the constructor.
+/* clFlowEntry (0x801BA1A4..0x801BA9A0): the entry countdown, in which
+ * linked cabinets gather (button 0x2000 sends this one's entry). When it
+ * ends the race is a versus while this cabinet keeps its link role
+ * (g_localPcbRole), else a Grand Prix; button 0x400 opens a choice whose
+ * option 0 drops the role and leaves at once for a Grand Prix alone. Poll, then
+ * Draw, Update, the destructor and the constructor.
  * Deferred compilation emits the definitions below in reverse source order.
  * The compiler owns the vtable, base list, RTTI records and class-name pool;
  * per-TU symbol bridges retain the names used by the other flow units.
