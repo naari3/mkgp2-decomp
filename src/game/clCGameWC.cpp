@@ -19,29 +19,61 @@
 #include "game/types/clShadow.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
-extern "C" {
-
 #include "game/types/operator_new.h"
 #include "game/RaceContext.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
-
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
-struct RaceSound; extern RaceSound *g_raceSound;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-
-}
-/* --- native C++ island (deleting-destructor shape, see clCGameRB.cpp) --- */
 #include "game/types/clItemBoxManager.h"
-struct RCCarVirtual {
-    virtual void key();
-    virtual ~RCCarVirtual();
-};
 #include "game/types/HSD_LObj.h"
-
 #include "game/HsdRefInline.h"
+#include "game/clDrawManager.h"
+#include "game/TransparentDraw.h"
+#include "game/car.h"
+#include "game/DrawEffectPoolFns.h"
+#include "game/TransitionEffect.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/types/Vec.h"
+#include "game/types/RCQuadPtsC.h"
+#include "game/types/clInputInterface.h"
+#include "game/types/BananaField.h"
+#include "game/KartMovement.h"
+#include "game/ChallengeGoalCamera.h"
+#include "game/CourseEnvironment.h"
+#include "game/InputMgr.h"
+#include "game/KartItem.h"
+#include "game/MathLib.h"
+#include "game/MiniGame.h"
+#include "game/CoinMilage.h"
+#include "game/PathCursor.h"
+#include "game/types/mtx_fns.h"
+#include "game/DrawEffectPool.h"
+#include "game/RaceClock.h"
+#include "game/types/size_t.h"
+#include "game/clGameMain.h"
+#include "game/PreloadEffectResources.h"
+#include "sysdolphin/baselib/lobj.h"
+#include "sound/SoundChannels.h"
+#include "game/clItemBoxManager.h"
+#include "game/types/CourseEnvironment.h"
+#include "game/PlayerCharacter.h"
+#include "game/types/KartDriver.h"
+#include "game/types/RaceSound.h"
+#include "game/types/clCGameWC.h"
+#include "game/BootDispatcher.h"
+#include "game/types/teSingleton.h"
+#include "game/RaceGameSetup.h"
+#include "game/ChallengeInput.h"
+#include "game/SceneDrawInline.h"
+#include "game/RaceGameTeardown.h"
+
+struct RaceSound; extern RaceSound *g_raceSound;
+
+/* --- native C++ island (deleting-destructor shape, see clCGameRB.cpp) --- */
+
 static inline void RCCameraRelease(clShadow *camera) {
     if (camera) {
         delete camera;
@@ -50,46 +82,14 @@ static inline void RCCameraRelease(clShadow *camera) {
 
 /* --- extern decls --- */
 
-extern "C" {
-#include "game/clDrawManager.h"
-#include "game/TransparentDraw.h"
-#include "game/car.h"
-
-#include "game/DrawEffectPoolFns.h"
-#include "game/TransitionEffect.h"
-#include "sysdolphin/baselib/state.h"
-}
-
 /* clCGameWC::Update (0x800AD134..0x800AD910): per-frame update of the
  * reverse-run challenge (drive the course backwards inside the start quad,
  * reach the goal plane before the timer runs out). Same frame as
  * clCGameYI::Update. */
 
-#include "game/types/Vec.h"
-#include "game/types/RCQuadPtsC.h"
-
-#include "game/types/clInputInterface.h"
-#include "game/types/BananaField.h"
 extern "C" {
 
-#include "game/KartMovement.h"
-#include "game/types/clCarObject.h"
-
-
-#include "game/ChallengeGoalCamera.h"
-#include "game/CourseEnvironment.h"
 struct InputManager;
-#include "game/InputMgr.h"
-#include "game/KartItem.h"
-#include "game/MathLib.h"
-#include "game/MiniGame.h"
-#include "game/CObjLineBuffer.h"
-#include "game/CoinMilage.h"
-#include "game/PathCursor.h"
-#include "game/types/mtx_fns.h"
-#include "game/DrawEffectPool.h"
-
-#include "game/RaceClock.h"
 
 extern const RCQuadPtsC g_reverseStartQuad = {
     { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
@@ -117,22 +117,8 @@ static inline unsigned char RC_InsideStartQuad(Vec *p, float *n) {
     return 1;
 }
 }
-extern "C" {
-
-#include "game/types/size_t.h"
-#include "game/clGameMain.h"
-#include "game/PreloadEffectResources.h"
-#include "sysdolphin/baselib/lobj.h"
-#include "sound/SoundChannels.h"
-#include "game/clItemBoxManager.h"
 
 /* --- native C++ ctor --- */
-} 
-
-#include "game/types/CourseEnvironment.h"
-#include "game/PlayerCharacter.h"
-#include "game/types/KartDriver.h"
-#include "game/types/RaceSound.h"
 
 struct RCDirLine {
     Vec a;
@@ -174,14 +160,8 @@ struct RCQuadEdges {
     }
 };
 
-
-#include "game/types/clCGameWC.h"
-#include "game/BootDispatcher.h"
 class clScreenEffect;
-#include "game/types/teSingleton.h"
 class clDrawManager;
-
-#include "game/RaceGameSetup.h"
 
 clCGameWC::clCGameWC() {
     Vec pos;
@@ -240,7 +220,6 @@ clCGameWC::clCGameWC() {
 
 /* The idle test is an inline helper: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
-#include "game/ChallengeInput.h"
 
 int clCGameWC::Update() {
     ItemObject info;
@@ -405,8 +384,6 @@ int clCGameWC::Update() {
     return -2;
 }
 
-#include "game/SceneDrawInline.h"
-
 void clCGameWC::Draw() {
     if (started) {
         if (scene->Ready() == 1) {
@@ -433,8 +410,6 @@ void clCGameWC::Draw() {
         HSD_StateInvalidate(0x7f);
     }
 }
-
-#include "game/RaceGameTeardown.h"
 
 clCGameWC::~clCGameWC() {
     if (g_raceSound) {

@@ -38,21 +38,21 @@ struct clCardPrinterChecker : clInterface {
         DebugPrintf(messages+0x620, (float)CardMicroseconds(OSGetTick()-self->started)/1000000.0f);
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::SetupCleaning);
         DebugPrintf(messages+0x638);
-        if (!Sci2Card_BeginSpace()) self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::WaitStatus);
+        if (!Sci2Card_BeginStatus()) self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::WaitStatus);
         else self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::SetupCleaning);
         return CHECK_BUSY;
     }
     int WaitStatus() {
         PrintObject *self=this;
         DebugPrintf(g_printerCheckerMsgs);
-        if (!Sci2Card_BeginSpace()) self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::WaitStatus);
+        if (!Sci2Card_BeginStatus()) self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::WaitStatus);
         else self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::SetupCleaning);
         return CHECK_BUSY;
     }
     int SetupCleaning() {
         PrintObject *self=this;
         const char *messages=kMsgChecking;
-        if (!Sci2Card_WaitPingStatus()) return CHECK_BUSY;
+        if (!Sci2Card_WaitStatus()) return CHECK_BUSY;
         if (Sci2Card_GetPrintErrorCode()!=1) return self->CleaningError();
         if (!Sci2Card_IsCardInReader()) return self->SelectCleaning(messages);
         DebugPrintf(messages+0x680);
@@ -149,7 +149,7 @@ inline void nsWakeup::clCardPrinterChecker::Init() {
         Sci2Card *card=Sci2Card_Singleton_Get();
         DebugPrintf("init card printer\n"); DebugPrintf("get status\n");
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::StepStart);
-        card->SendCmdRetry(0);
+        card->SendCmdInit(0);
     }
 }
 inline int nsWakeup::clCardPrinterChecker::Tick() {

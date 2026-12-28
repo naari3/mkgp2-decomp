@@ -4,7 +4,6 @@
 #define GAME_ITEMSELECTALLOWED_PRIVATE_H
 /* The original rodata block combines eight cups, four rounds, three slots,
  * the default slot IDs, and two diagnostic format strings. */
-struct ItemSelectionDefaults { int values[3]; };
 /* g_roundIndex: rounds 0-3 of a cup and the same four again as 4-7. */
 enum RoundIndex {
     ROUND_INDEX_FIRST = 0,

@@ -2243,3 +2243,9 @@ status: note
 
 2026-12-28 03:20Z: a function whose first argument is its class (X_Do(X *self, ...)) is written as a member X::Do(...) and called as one; about 160 were converted (VfxSlot, SpriteSlot, KartAudioChannel, TornadoEffect, ItemEffectBus, DrawEffect, ...). List: end of docs/notes/function_renames.md. What stays free and why: docs/thread_tips.md, "C functions with a self argument".
 
+## n3-20261228-0340 | 2026-12-28 03:40Z | from: naari3/claude fakematch thread | Check unit boundaries before inventing a function
+re: -
+status: note
+
+File boundaries: tools/helpers/boundary_owners.py lists functions at a unit edge whose class lives in the unit next door. Eight units or edges were wrong and are joined/moved (list in docs/notes/function_renames.md, 03:40Z). One invented "dropped function" turned out to be two real ones across the boundary, so check the neighbours before inventing one.
+

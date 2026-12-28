@@ -1,14 +1,12 @@
 #ifndef GAME_TYPES_CLPLANEHITMANAGER_H
 #define GAME_TYPES_CLPLANEHITMANAGER_H
 
-/* The special collision faces of a course (game/clPlaneHitManager.cpp).
- */
+/* The special collision faces of a course (game/clPlaneHitManager.cpp). */
 #include <vector>
-#include "game/types/teSingleton.h"
 #include "game/types/Vec.h"
-
+#include "game/types/SpecialFaceSource.h"
+#include "game/types/teSingleton.h"
 struct SpecialFaceNative;
-struct FaceSourceGroup;
 
 class clPlaneHitManager : public teSingleton<clPlaneHitManager> {
 public:
@@ -16,6 +14,10 @@ public:
     clPlaneHitManager(const FaceSourceGroup *, int);
     virtual ~clPlaneHitManager();
     unsigned char Raycast(const Vec *from, const Vec *to, Vec *out, Vec *normal);
+
+public:
+    unsigned char AddFace(const SpecialFaceSource *src);
+    unsigned char RaycastFaces(const Vec *from, const Vec *to, Vec *out, Vec *normal);
 };
 
 #endif

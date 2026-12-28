@@ -5,6 +5,13 @@
  */
 #include "game/types/GXChannel.h"
 
+#include "game/GXChannelPrivate.h"
+#include "game/types/mtx_fns.h"
+#include "sysdolphin/baselib/displayfunc.h"
+#include "sysdolphin/baselib/lobj.h"
+#include "game/types/GXColor.h"
+#include "sysdolphin/baselib/debug.h"
+#include "sysdolphin/baselib/state.h"
 extern "C" {
 
 /* Heap the texture palettes are loaded into (texPalette.cpp is its only
@@ -22,7 +29,6 @@ int g_texPaletteHeap = -1;
  * and calls the display lists of every PObj of every DObj in the chain.
  * Returns 0 if the channel is not bound (no value otherwise).
  */
-#include "game/GXChannelPrivate.h"
 
 typedef enum PObjSetupFlag {
     SETUP_NONE = 0,
@@ -38,9 +44,6 @@ typedef enum PObjSetupFlag {
 /* 1 (SETUP_NORMAL), read from memory: texconfig.cpp defines it. */
 extern const PObjSetupFlag g_lightingSetupFlags;
 
-#include "game/types/mtx_fns.h"
-#include "sysdolphin/baselib/displayfunc.h"
-#include "sysdolphin/baselib/lobj.h"
 extern void *_HSD_TObjGetCurrentByType(struct HSD_TObj *tobj, u32 mapping);
 struct TECnst;
 void GXChannel_PushChannelColors(struct TECnst *clist);
@@ -119,8 +122,6 @@ extern "C" {
  * pool at 0x80311C68, -rostr).
  */
 
-#include "game/types/GXColor.h"
-
 /* HSD_TECnst (sysdolphin texp.h) */
 typedef struct TECnst {
     int type;         /* 0x00 */
@@ -132,10 +133,7 @@ typedef struct TECnst {
     u8 idx;           /* 0x0F */
 } TECnst;
 
-
-#include "sysdolphin/baselib/debug.h"
 /* dolphin/gx/GXTev.h clashes with this unit's own u32 */
-#include "sysdolphin/baselib/state.h"
 GXTevKColorID g_tevKColorIds[4] = { GX_KCOLOR0, GX_KCOLOR1, GX_KCOLOR2, GX_KCOLOR3 };
 
 static const GXTevRegID kTevColorRegs[3] = { GX_TEVREG0, GX_TEVREG1, GX_TEVREG2 };

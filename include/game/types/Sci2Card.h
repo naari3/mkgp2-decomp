@@ -40,14 +40,14 @@ enum Sci2CardCtrl {
 
 /* The command byte of each sender (Sci2Card::BuildPacket's subCmd). */
 enum Sci2CardCmd {
-    SCI2CMD_RETRY = 0x10,       /* SendCmdRetry */
-    SCI2CMD_SPACE = 0x20,       /* SendCmdSpace */
-    SCI2CMD_OPTIONS = 0x33,     /* SendCmdOptions */
+    SCI2CMD_INIT = 0x10,        /* SendCmdInit: the hardware init page sends it, and the font transfer first */
+    SCI2CMD_STATUS = 0x20,      /* SendCmdStatus: asks whether a card is inside (after an eject, at boot) */
+    SCI2CMD_OPTIONS = 0x33,     /* SendCmdOptions: (1, 0) reads the card, (0, 1) takes in an inserted card */
     SCI2CMD_PING = 0x40,        /* SendCmdPing (status) */
     SCI2CMD_TRACK_WRITE = 0x53, /* SendTrackData */
     SCI2CMD_PRINT = 0x7A,       /* SendCmdPrint */
     SCI2CMD_REGISTER = 0x7C,    /* SendCmdRegister */
-    SCI2CMD_LED = 0x7D,         /* SendCmdLedSet */
+    SCI2CMD_ERASE = 0x7D,       /* SendCmdErase: clears printed lines first..last (1..23) */
     SCI2CMD_EJECT = 0x80,       /* Eject */
     SCI2CMD_CLEAN = 0xA0,       /* SendCmdClean */
     SCI2CMD_DISPENSE = 0xB0     /* SendCmdDispense */
@@ -63,7 +63,7 @@ typedef struct Sci2Card {
     unsigned char SendCmdPing();
     unsigned char SendCmdPrint(int len, const void *text);
     unsigned char SendCmdClean();
-    unsigned char SendCmdLedSet(int last, int first);
+    unsigned char SendCmdErase(int last, int first);
     unsigned char SendCmdRegister(const char *name, unsigned char kind, unsigned char flagA,
                                   unsigned char flagB);
     int SendTrackData(const void *data, int len, unsigned char track);
@@ -72,8 +72,8 @@ typedef struct Sci2Card {
     unsigned char SendCmdOptions(unsigned char read, unsigned char option);
     unsigned char SendCmdDispense();
     unsigned int Eject();
-    unsigned char SendCmdSpace();
-    unsigned char SendCmdRetry(unsigned char flag);
+    unsigned char SendCmdStatus();
+    unsigned char SendCmdInit(unsigned char flag);
     unsigned char GetResponseStatus(unsigned char *status1, unsigned char *status2,
                                     unsigned char *status3);
     unsigned char IsCommandDone();

@@ -63,8 +63,8 @@ struct Sci2Card;
 #include "game/Sci2Card_Status.h"
 int Sci2Card_ClassifyStatusToCode();
 unsigned char Sci2Card_IsCardInReader();
-unsigned char Sci2Card_BeginSpace();
-unsigned char Sci2Card_WaitPingStatus();
+unsigned char Sci2Card_BeginStatus();
+unsigned char Sci2Card_WaitStatus();
 void CardRwCheckFailed_Set(unsigned char value);
 void CameraCheckFailed_Set(unsigned char value);
 #include "game/BootDispatcher.h"

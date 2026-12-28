@@ -438,6 +438,7 @@ static CourseObject g_courseObjects_vs[] = {
 };
 
 
+#include "game/types/clPlaneHitManager.h"
 extern "C" {
 #include "game/types/operator_new.h"
 #include "game/PathManager_UpdateAllPrivate.h"
@@ -445,12 +446,6 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/clGame.h"
 #include "game/TransparentDraw.h"
-/* The special-face manager (game/types/clPlaneHitManager.h) as far as this
- * unit uses it: the header needs <vector>, which this unit cannot include. */
-class clPlaneHitManager {
-public:
-    virtual ~clPlaneHitManager();
-};
 #include "game/clPlaneHitManager.h"
 void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
 const char **GetJointNameTable(void);

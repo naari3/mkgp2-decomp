@@ -1,6 +1,10 @@
 /* clFlowTitle (0x801B785C..0x801B7B04): the title step of the flow, which
  * runs the attract loop (clAttract) until a player joins. */
 #include "game/types/clFlowProcess.h"
+#include "game/types/clInputInterface.h"
+struct InputManager;
+#include "game/InputMgr.h"
+#include "game/PCBCheck.h"
 #include "game/GameIds.h"
 #include "game/StrPcbDevice.h"
 #include "game/singleton.h"
@@ -74,4 +78,50 @@ void clFlowTitle::Draw() {
     if (child != 0) {
         child->Draw();
     }
+}
+
+/* The entry check: a start press with the coins in, or a linked host that
+ * has started. */
+int clFlowTitle::PollEntry() {
+    unsigned char ready;
+    clInputInterface *player;
+    unsigned char confirmed;
+
+    if (this->next != -1) {
+        return this->next;
+    }
+    ready = 0;
+    if (PcbSync_AnyJoinedIsHost() && PcbSyncTable_GetMyValue() > 1.5f) {
+        ready = 1;
+    }
+    player = GetInputManager()->GetPlayer(0);
+    confirmed = 0;
+    if (g_creditReadyAtTitle == 1) {
+        if (player->IsPressed(0x2100) && CreditMgr_TryConfirmPlay(0)) {
+            confirmed = 1;
+        }
+    } else if (CreditMgr_TryConfirmPlay(0)) {
+        confirmed = 1;
+    }
+    if (confirmed) {
+        g_playConfirmed = 1;
+        if (player->IsHeld(0x400) || PcbSync_CountJoinedPcbsAdvancedKarts() == 1) {
+            g_gameMode = GAMEMODE_GP;
+            SetTimerModeEnabled(0);
+            this->next = FLOW_CARD;
+        } else {
+            SetSyncTarget(FLOW_ENTRY);
+            SetLocalPcbRole(1);
+            this->next = FLOW_ENTRY;
+        }
+    } else if (this->timer == 0) {
+        if (ready) {
+            this->next = FLOW_FIGURE;
+        } else if (PcbSync_AnyPeerConfirmed()) {
+            this->next = FLOW_FIGURE_BT;
+        }
+    } else {
+        this->timer--;
+    }
+    return this->next;
 }

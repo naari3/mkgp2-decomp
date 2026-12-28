@@ -25,10 +25,12 @@
 #include "game/types/TransitionTextureVertex.h"
 #include "game/StrPcbDevice.h"
 
-extern "C" {
 #include "game/types/operator_new.h"
 #include "game/clTPLLoad.h"
-}
+#include "game/types/math_fns.h"
+#include "game/clGame.h"
+#include "game/clNormal3D.h"
+#include "sysdolphin/baselib/state.h"
 
 inline clScreenEffect *clScreenEffect::Create() {
     if (GetInstance() == 0) {
@@ -39,9 +41,6 @@ inline clScreenEffect *clScreenEffect::Create() {
 
 /* GX setup shared by the screen-space effects. */
 extern "C" {
-#include "game/types/math_fns.h"
-#include "game/clGame.h"
-#include "game/clNormal3D.h"
 GXTexObj *BackupBuffer_InitAsTexture(void); /* BootDispatcher.cpp; its header stays free of the GX types */
 }
 
@@ -129,9 +128,6 @@ static inline void RestoreScreenChannel() {
 }
 extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *self, float fade, float angle);
 
-extern "C" {
-#include "sysdolphin/baselib/state.h"
-}
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRouletteInit *);
 
 static inline void ScreenFlatMaterial(GXBlendFactor dst) {

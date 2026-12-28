@@ -15,7 +15,6 @@
 /* FlowScene.h declares these on TextManager; same object. */
 static inline void SetText(TextManager *t, const char *s) { t->SetTexture(s); }
 
-static inline void SetPos(TextManager *t, float x, float y) { t->SetPos(x, y); }
 
 static inline void SetAlign(TextManager *t, int mode) { t->SetAlign(mode); }
 
@@ -56,7 +55,7 @@ void TextRow::AddText(const char *text, unsigned char r, unsigned char g, unsign
     TextManager *t = new TextManager;
     SetText(t, text);
     t->color = Color_PackRGBA(r, g, b, this->alpha);
-    SetPos(t, this->x, this->y);
+    t->SetPos(this->x, this->y);
     t->SetScale(this->sx, this->sy);
     t->font = this->font;
     SetAlign(t, this->align);
@@ -88,7 +87,7 @@ void TextRow::Layout() {
     }
     for (it = this->sprites.begin(); it != this->sprites.end(); it++) {
         SetAlign(*it, 0);
-        SetPos(*it, x, this->y);
+        (*it)->SetPos(x, this->y);
         x += Advance(*it, gap);
         (*it)->ApplyAlign();
     }

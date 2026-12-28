@@ -58,7 +58,7 @@ static const float s_rowY[3] = { 244.0f, 278.0f, 312.0f };
 static const float kLapX[2] = { 76.0f, 52.0f };
 static const float kValueX[2] = { 384.0f, 432.0f };
 
-TaEntry g_taRaceRecord; /* the time attack run just finished */
+TaRun g_taRaceRecord; /* the time attack run just finished */
 
 static inline int TA_isReverse() { return g_reverseRoundFlag == 1 ? 1 : 0; }
 /* The digit loop is an inline in the original: only then is the strength-
@@ -90,7 +90,7 @@ static inline int TA_kart() { return g_kartVariant; }
 static inline int TA_chara() { return g_characterId; }
 
 /* The run just finished goes on the card. */
-static inline void StoreTaRun(PlayerData &card, const TaEntry &run) {
+static inline void StoreTaRun(PlayerData &card, const TaRun &run) {
     card.raceTime = run.time;
     card.cup = run.cup;
     card.longRound = run.longRound;
@@ -183,7 +183,7 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
         rows[1].AddText("するようになりました！", 0xFF, 0xFF, 0xFF, -2.0f);
     }
     for (int i = 0; i < 2; i++) {
-        rows[i].SetVisible(1);
+        rows[i].SetFont(1);
         rows[i].SetLayer(6);
         rows[i].SetAlpha(0);
         rows[i].Layout();

@@ -17,9 +17,7 @@
 /* ---- the active block: lifetime, gravity, tether ---- */
 /* Active held/flight/ground state, 0x800F2D60..0x800F33DC.
  */
-extern "C" {
 #include "game/Item.h"
-struct KartDriver;
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
@@ -28,8 +26,8 @@ struct KartDriver;
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectCallbacks.h"
-
-}
+#include "game/ShellPile.h"
+struct KartDriver;
 extern "C" {
 static inline bool DecayLifetime(ItemObject *item, float decay)
 {
@@ -225,7 +223,6 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
 /* ---- BlockItem_Shatter and the update ---- */
 /* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
 extern "C" {
-#include "game/ShellPile.h"
 
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
     ShellPile_Spawn(item, context);

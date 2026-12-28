@@ -14,6 +14,10 @@
 #include "game/types/TornadoEffect.h"
 #include "game/types/clNormal3D.h"
 
+#include "game/DVDLoad.h"
+#include <dolphin/gx/GXTev.h>
+#include "sysdolphin/baselib/mobj.h"
+#include "game/DrawEffectKartFx.h"
 extern "C" {
 /* The image is a GX texture: 32-byte aligned, which makes the unit's
  * .data start on a 32-byte boundary (0x803F7780). */
@@ -531,14 +535,10 @@ BuiltinMObjDesc g_kartItemFadeMObjDesc = {
 
 /* The callbacks take nothing (Pre), the TEV stage (Post) or the stage and a
  * channel (KartItem_RenderCb_Mode1_Post); all are cast to TevStageHookFunc. */
-#include "game/DVDLoad.h"
 extern void HSD_MObjSetOverride(void *sound); /* tev.c takes an HSD_MObjDesc *, and no game header declares tev.c's functions */
 
 
-#include <dolphin/gx/GXTev.h>
-#include "sysdolphin/baselib/mobj.h"
 struct DrawEffect;
-#include "game/DrawEffectKartFx.h"
 extern void HSD_MObjClearOverride(void); /* no game header declares tev.c's functions (see HSD_MObjSetOverride) */
 }
 

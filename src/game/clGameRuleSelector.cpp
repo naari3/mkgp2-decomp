@@ -4,20 +4,15 @@
  * of the selector and its clJobRunner base lead this TU's .rodata; with
  * -inline deferred the functions are written in reverse .text order. */
 
-extern "C" {
 #include "game/clGame.h"
 #include "game/WrapInRange.h"
 #include "game/Profiler.h"
-}
 
 #include "game/types/InputPlayer.h"
 
-extern "C" {
-struct InputManager;
 #include "game/InputMgr.h"
-}
-
 #include "game/types/clJobRunner.h"
+struct InputManager;
 
 struct clGameRuleSelector : clJobRunner {
     int cursor;

@@ -2575,7 +2575,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
             if (self->error != CARDRW_OK)
                 self->state = -2;
             else if (self->state == -2) {
-                if (!Sci2Card_BeginSpace())
+                if (!Sci2Card_BeginStatus())
                     self->state = -1;
                 else
                     self->state = 0;
@@ -2587,11 +2587,11 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
             return 1;
         }
         if (self->state == -1) {
-            if (Sci2Card_BeginSpace() == 1) self->state = 0;
+            if (Sci2Card_BeginStatus() == 1) self->state = 0;
             return 1;
         }
         if (self->state == 0) {
-            if (!Sci2Card_WaitPingStatus()) return 1;
+            if (!Sci2Card_WaitStatus()) return 1;
             if (Sci2Card_GetPrintErrorCode() != CARDRW_OK) {
                 self->state = -2;
                 return 1;
@@ -3505,7 +3505,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
                 CardRW_TestTopMenu_Page(self, 0, 8);
             }
         } else if (self->step == 1) {
-            Sci2Card_Singleton_Get()->SendCmdRetry(1);
+            Sci2Card_Singleton_Get()->SendCmdInit(1);
             ++self->step;
         } else if (self->step == 2) {
             struct Sci2Card *card = Sci2Card_Singleton_Get();

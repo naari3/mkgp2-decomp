@@ -5,13 +5,13 @@
 
 #include "game/types/clInputInterface.h"
 
-extern "C" {
-
 #include "game/Profiler.h"
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/clJobRunner.h"
 #include "game/types/operator_new.h"
+extern "C" {
+
+struct InputManager;
 
 
 } // extern "C"

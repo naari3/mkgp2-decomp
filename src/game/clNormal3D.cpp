@@ -812,19 +812,6 @@ static inline void Request(clNormal3D *self, clNormal3D *source) {
     }
 }
 static inline bool HasDObj(HSD_JObj *node) { return !(node->flags & (JOBJ_PTCL | JOBJ_SPLINE)); }
-static inline void Animate(HSD_JObj **table, int count) {
-    if (table != 0) {
-        HSD_JObj **cursor = table;
-        for (int i = 0; i < count; ++cursor, ++i) {
-            HSD_JObj *node = *cursor;
-            if (node != 0) {
-                HSD_AObjInterpretAnim(node->aobj, node, node->class_info->animate);
-                if (HasDObj(node) == true) HSD_DObjAnimAll(node->dobj);
-            }
-        }
-        HSD_JObjCheckDepend(*table);
-    }
-}
 extern "C" {
 #include "game/types/operator_new.h"
 }
@@ -1212,15 +1199,6 @@ HSD_JObj *clNormal3D::GetRootJObj()
 
 
 
-static inline unsigned char jobj_mtx_is_dirty(HSD_JObj *jobj)
-{
-    unsigned char result = 0;
-    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
-        result = 1;
-    }
-    return result;
-}
-
 static inline void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
 {
     if (jobj == 0) {
@@ -1400,7 +1378,7 @@ extern "C++" clNormal3D::~clNormal3D() {
 
 extern "C" {
 /* The flag is an unsigned char all the way down: callers pass their byte
- * unconverted (KartPreview, clCSOrgKartModel, cLNormal3DWrap_Mgr_AcquireSlot)
+ * unconverted (KartPreview, clCSOrgKartModel, clNormal3DNodeManager::AcquireSlot)
  * and Load tests its low byte. */
 
 

@@ -25,11 +25,11 @@
 #include "game/types/operator_new.h"
 #include "game/types/KartTireFX.h"
 
-extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"
+extern "C" {
 
 float g_kartTireFxScaleByKind[13] = {
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.75f
@@ -151,7 +151,6 @@ KartTireFX::~KartTireFX() {
     }
 }
 
-extern "C" {
 int KartTireFX::ApplyAndRender() {
     if (this->loaded == 0) {
         return 0;
@@ -527,5 +526,4 @@ void KartTireFX::ShowGearStageJObjs() {
             this->model->HideJObj(this->punkTireRR, JOBJ_HIDDEN);
         }
     }
-}
 }

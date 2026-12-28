@@ -39,7 +39,6 @@ struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeG
 #include "game/types/clCGameDK.h"
 
 
-extern "C" {
 
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
@@ -74,7 +73,6 @@ struct RaceSound; extern RaceSound *g_raceSound;
 
 #pragma section R ".extabindex_user"
 
-}
 
 /* .rodata 0x803561E8..0x80356708, owned by this TU (pool base of the mode ctor). */
 struct IconPos { float x, y; };
@@ -147,7 +145,6 @@ struct InputManager;
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/mtx_fns.h"
 #include "game/CoinMilage.h"
-#include "game/CObjLineBuffer.h"
 }
 
 static inline KartDriver *NkGetRender(clCGameDK *self) {

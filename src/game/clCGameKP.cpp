@@ -64,7 +64,6 @@ struct InputManager;
 #include "game/SpriteGroupCreate.h"
 #include "game/RaceContext.h"
 #include "game/MiniGame.h"
-#include "game/CObjLineBuffer.h"
 #include "game/KartItem.h"
 #include "game/types/KartPreview.h"
 #include "game/CoinMilage.h"

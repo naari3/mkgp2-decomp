@@ -1,8 +1,19 @@
-extern "C" {
 #include "game/types/RaceContextArray.h"
 #include "game/RaceContext.h"
 #include "game/GameIds.h"
 #include "game/types/RaceContextSlot.h"
+#include "game/types/Vec.h"
+#include "game/MathInline.h"
+#include "game/types/ItemObject.h"
+#include "game/types/MtxTypes.h"
+#include "game/clGame.h"
+#include "game/ItemAlias.h"
+#include "game/types/mtx_fns.h"
+#include "game/ItemObjectAccess.h"
+#include "game/types/operator_new.h"
+#include "game/PathCursor.h"
+#include "game/types/math_fns.h"
+extern "C" {
 
 static inline unsigned char Slot_IsAlive(RaceContextSlot *slot) {
     return slot->type != RACESLOT_FREE;
@@ -28,17 +39,9 @@ RaceContextSlot *RaceContextArray::GetIfAlive(int index) {
  * objects try to acquire each other as targets, and a type-7 slot either
  * counts down its lock on its own target or locks onto a kart/type-6 slot
  * that comes within its hit radius. */
-#include "game/types/Vec.h"
-#include "game/MathInline.h"
-#include "game/types/ItemObject.h"
 
-#include "game/types/MtxTypes.h"
-
-#include "game/clGame.h"
-#include "game/ItemAlias.h"
 extern int ItemObject_TryAcquireTarget(RaceContextSlot *self, float range, float halfAngle,
                                        int selfIndex, int otherIndex, RaceContextSlot *other);
-#include "game/types/mtx_fns.h"
 
 static inline float Vec_Distance(Vec *a, Vec *b) {
     float dy = b->y - a->y;
@@ -156,8 +159,6 @@ void RaceContextArray::PerFrameUpdate() {
 
 /* ---- RaceContextSlot ---- */
 
-#include "game/ItemObjectAccess.h"
-
 static inline void Slot_Clear(RaceContextSlot *slot) {
     slot->type = RACESLOT_FREE;
     slot->id = -1;
@@ -262,7 +263,6 @@ void RaceContextArray::ClearSlots() {
 /* The 128 slots are one object, g_raceContexts (clGame.cpp). Its destructor
  * and constructor are the RaceContextArray members; the slot's are at the
  * end of this file. */
-#include "game/types/operator_new.h"
 
 RaceContextArray::~RaceContextArray() {}
 
@@ -273,8 +273,6 @@ RaceContextArray::RaceContextArray() {
 }
 
 extern "C" {
-
-#include "game/PathCursor.h"
 
 int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target, Vec *out,
                                         float scale) {
@@ -295,8 +293,6 @@ int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *
  * must be free, within maxDist and inside +-halfAngle degrees of the item's
  * heading. Karts of types 0..3 that designate this seeker take priority.
  * Other candidates compete on distance. */
-
-#include "game/types/math_fns.h"
 
 int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float halfAngle, int selfIndex,
                                 int targetIndex, RaceContextSlot *target) {

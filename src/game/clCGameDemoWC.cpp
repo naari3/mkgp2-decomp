@@ -8,10 +8,10 @@
 #include "game/types/clWCBlossom.h"
 #include "game/types/clCGameDemoWC.h"
 #include "game/JObjInline.h"
+#include "game/KartItem.h"
 extern "C" {
 const char *g_challengeMapWCFile = "WC_challenge_map.dat";
 const char *g_challengeDemoWCPlayerJoint = "challenge_demo_player_set_joint";
-#include "game/KartItem.h"
 }
 float g_demoWCEventFrames[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
 int g_demoWCEventActions[6] = {0,2,0,1,2,0};

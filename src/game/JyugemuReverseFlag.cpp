@@ -9,21 +9,18 @@
 #include "game/types/Vec.h"
 #include "game/types/clNormal3D.h"
 
-extern "C" {
-unsigned char g_jyugemuReverseFlagEnabled = 1;
 #include "sysdolphin/baselib/debug.h"
 #include "game/KartItem.h"
 #include "game/clGame.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/math_fns.h"
-}
-
-
 #include "game/types/JyugemuReverseFlag.h"
-
 #include "game/types/JointTransform.h"
 #include "game/JObjInline.h"
 #include "game/types/clCamera.h"
+extern "C" {
+unsigned char g_jyugemuReverseFlagEnabled = 1;
+}
 
 void JyugemuReverseFlag::SetEnable(unsigned char enable) {
     g_jyugemuReverseFlagEnabled = enable;

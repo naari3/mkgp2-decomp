@@ -111,6 +111,7 @@ struct KartMovement {
     KartMovement(int slot, const KartParamSet *params, KartAudioChannel *audio, float x, float z, float angle);
     ~KartMovement();
     void SetReverse(int v);
+    void DrawDebugOverlay();
     float CalcMaxSpeed(int);  /* the callers pass 1 */
     float CalcCurrentSpeed(int) const;
     float CalcSpeedWithCoinBonus(unsigned char bonus) const;

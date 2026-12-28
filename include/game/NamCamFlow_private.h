@@ -132,7 +132,7 @@ public:
     /* state: Update's steps (clEzNamCam2, the helpers' view, has it too) */
     enum State {
         STATE_FADE_IN = 0,
-        STATE_COUNTDOWN = 1,   /* NamCam_TickCountdown; without a camera it skips to REVIEW */
+        STATE_COUNTDOWN = 1,   /* TickCountdown; without a camera it skips to REVIEW */
         STATE_FLASH = 2,       /* the shot: fades out of white */
         STATE_REVIEW = 3,      /* until a press or the timer runs out */
         STATE_SYNC = 4,
@@ -148,6 +148,9 @@ public:
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
+    void DrawLabels();
+    void TickCountdown();
+    void DrawPrompt();
 };
 
 extern "C" {
@@ -164,13 +167,6 @@ struct PcbSyncSnapshot *SyncSlot_GetRecv(void);
 #include "game/clGame.h"
 extern const float lbl_806DA598, lbl_806DA5A8;
 extern const float lbl_806DA578[2];
-struct NamCamLayout {
-    char pad000[0x4E4];
-    float labels[4];
-    int playerLabels[6][2];
-    int icons[11][4];
-    int modeLabels[11][2];
-};
 #include "game/types/clInputInterface.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);

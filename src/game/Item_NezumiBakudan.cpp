@@ -22,8 +22,6 @@
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 
-extern "C" {
-
 #include "game/ItemHitRegistry.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectItemFx.h"
@@ -35,8 +33,6 @@ extern "C" {
 #include "game/ItemSpriteInline.h"
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
-
-}
 
 static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub) {
     switch (self->step) {

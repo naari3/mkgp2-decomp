@@ -2,11 +2,12 @@
 #include "game/LObjList.h"
 #include "game/types/hsd_desc.h"
 #include "game/types/LObjList.h"
-extern "C" {
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clRom.h"
 #include "game/types/clRom.h"
 #include "game/types/operator_new.h"
+#include "sysdolphin/baselib/archive.h"
+extern "C" {
 /* The head of the scene's light list (.sbss 0x806D1130). */
 struct HSD_LObj *g_sceneLights;
 
@@ -57,7 +58,6 @@ BuiltinLightDesc g_sceneDefaultLightDesc = {
     0, &g_sceneFillLightDesc, 0x0004, 0, { 0xFF, 0xFF, 0xFF, 0xFF }, 0, 0, 0
 };
 extern "C" {
-#include "sysdolphin/baselib/archive.h"
 
 static inline void LoadSeparateLights(LObjList *self) {
     int i;

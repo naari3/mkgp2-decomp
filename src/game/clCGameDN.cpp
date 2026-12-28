@@ -177,7 +177,6 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
     }
 }
 
-#include "game/types/VObj.h"
 #include "game/types/HsdObj.h"
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
@@ -596,7 +595,6 @@ extern "C" {
 #include "game/DrawEffectPoolFns.h"
 
 #include "game/CoinMilage.h"
-#include "game/CObjLineBuffer.h"
 }
 
 #include "game/MathInline.h"

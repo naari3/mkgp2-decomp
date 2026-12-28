@@ -27,6 +27,7 @@
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
 #include "game/HsdRefInline.h"
+#include "sysdolphin/baselib/lobj.h"
 
 static inline Mtx *Scene3D_GetView(struct clCamera *self) {
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
@@ -43,9 +44,6 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self) {
 
 static const Vec s_cameraOrigin = { 0.0f, 0.0f, 0.0f };
 
-extern "C" {
-#include "sysdolphin/baselib/lobj.h"
-}
 clCamera::clCamera(const char *name) {
 
     archive = 0;
@@ -341,4 +339,31 @@ int clCamera::SetFarClip(float farPlane) {
         DebugPrintf("************************************** \n");
     }
     return 1;
+}
+
+CameraFrustum *clCamera::GetFrustum() {
+    return &this->frustum;
+}
+
+int clCamera::SetMode(unsigned char value) {
+    this->mode = value;
+    return 1;
+}
+
+/* One more display mode that counts as enabled, besides 1, 2 and 4. Nothing
+ * in the linked program sets it. */
+int g_enabledDisplayMode;
+
+/* Profiler.cpp asks before it writes debug text to a channel. */
+extern "C" unsigned char IsDisplayModeEnabled(int mode) {
+    if (mode == 1) {
+        return 1;
+    }
+    if (mode == 2) {
+        return 1;
+    }
+    if (mode == 4) {
+        return 1;
+    }
+    return mode == g_enabledDisplayMode;
 }

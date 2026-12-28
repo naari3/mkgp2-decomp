@@ -1,8 +1,9 @@
 /*
  * The card reader and receipt printer flow, 0x80091FD4..0x80099958: the
  * commands the card pages start and poll (ping, space, taking in an inserted
- * card, reading, dispensing a new card, cleaning, eject, font transfer), the write and print state machines, the save after a race,
- * and the text of the printed receipts. All of it works on one set of globals
+ * card, reading, dispensing a new card, cleaning, eject, font transfer),
+ * the write and print state machines, the save after a race, and the text
+ * of the printed receipts. All of it works on one set of globals
  * through the reader link Sci2Card.
  *
  * One file in the original: the callers carry whole copies of functions that
@@ -622,7 +623,7 @@ unsigned char card_eject_state_machine(void)
                 g_cardCmdResult = card_eject_init();
             } else {
                 g_cardEjected = 1;
-                card->SendCmdSpace();
+                card->SendCmdStatus();
             }
         }
     } else if (card->IsIdleOrExhausted() == 1) {
@@ -648,7 +649,7 @@ unsigned char card_eject_state_machine(void)
             Command_Finish(CARDRW_OK);
             return 1;
         }
-        card->SendCmdSpace();
+        card->SendCmdStatus();
     }
     return 0;
 }
@@ -713,7 +714,7 @@ unsigned char card_insert_state_machine(void)
     return 0;
 }
 
-void card_ping_clear_pending_flag(void)
+void card_clear_insert_force_reset(void)
 {
     if (g_cardInReader == 0) {
         g_cardInsertForceReset = 0;
@@ -1103,7 +1104,7 @@ int Sci2Card_BuildScoreReceiptLine(int line)
     unsigned char highlight = 0;
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (line < 0) {
-        if (g_cardSaveRewrite == 0) card->SendCmdLedSet(12, 1);
+        if (g_cardSaveRewrite == 0) card->SendCmdErase(12, 1);
         return line + 1;
     }
     memset(output, 0, sizeof(output));
@@ -1282,7 +1283,7 @@ int Sci2Card_BuildTestReceiptLine(int line)
     unsigned char update = 0;
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (line < 0) {
-        if (g_cardSaveRewrite == 0) card->SendCmdLedSet(12, 1);
+        if (g_cardSaveRewrite == 0) card->SendCmdErase(12, 1);
         return line + 1;
     }
     memset(output, 0, sizeof(output));
@@ -1496,7 +1497,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
     payload = CardPrintJob_GetFontPagePayload(g_printFontPage);
     switch (g_cardCmdStep) {
     case 0:
-        card->SendCmdRetry(0);
+        card->SendCmdInit(0);
         g_cardCmdStep++;
         break;
     case 1:
@@ -1772,17 +1773,17 @@ unsigned char Sci2Card_WaitCleanComplete(void)
     return 1;
 }
 
-/* start a space command and remember whether it was sent. */
-unsigned char Sci2Card_BeginSpace(void)
+/* start a status query (command 0x20) and remember whether it was sent. */
+unsigned char Sci2Card_BeginStatus(void)
 {
     Command_Begin();
-    g_cardCmdResult = Sci2Card_Singleton_Get()->SendCmdSpace();
+    g_cardCmdResult = Sci2Card_Singleton_Get()->SendCmdStatus();
     return g_cardCmdResult;
 }
 
-/* wait for the ping reply; on success note whether a card is
+/* wait for the status reply; on success note whether a card is
  * inserted, otherwise record a failure code. */
-unsigned char Sci2Card_WaitPingStatus(void)
+unsigned char Sci2Card_WaitStatus(void)
 {
     Sci2Card *card = Sci2Card_Singleton_Get();
 

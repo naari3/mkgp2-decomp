@@ -10,20 +10,74 @@
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
-#include "game/types/VObj.h"
 #include "game/HudManager.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
-extern "C" {
 #include "game/HudPartMask.h"
-/* Definitions follow the target's function (and extab) order. */
-
-/* --- shared types for the native C members --- */
 #include "game/types/size_t.h"
 #include "game/types/RRPathFollower.h"
 #include "game/types/KartDriver.h"
-
 #include "game/MiniGame.h"
+#include "game/SceneFog.h"
+#include "game/mapeffect/WeatherSystem.h"
+#include "game/sprite/Sprite.h"
+#include "game/clsound/ClSound.h"
+#include "game/types/LakituStart.h"
+#include "game/types/ChallengeGoalCamera.h"
+#include "game/types/clCamera.h"
+#include "game/types/clShadow.h"
+#include "game/types/clJobRunner.h"
+#include "game/types/clCGame.h"
+#include "game/types/clCGameRB.h"
+#include "game/types/HSD_LObj.h"
+#include "game/singleton.h"
+#include "game/CourseEnvironment.h"
+#include "game/DrawEffectPool.h"
+#include "game/car.h"
+#include "game/TransitionEffect.h"
+#include "game/TransparentDraw.h"
+#include "game/clDrawManager.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/SceneDrawInline.h"
+#include "game/ChallengeGoalCamera.h"
+#include "game/InputMgr.h"
+#include "game/PathManager.h"
+#include "game/CoinMilage.h"
+#include "game/DrawEffectPoolFns.h"
+#include "game/clGame.h"
+#include "game/types/KartModelFiles.h"
+#include "game/RaceClock.h"
+#include "game/types/clInputInterface.h"
+#include "game/ChallengeInput.h"
+#include "game/StrPcbDevice.h"
+#include "game/types/mtx_fns.h"
+#include "game/ServiceButtonPrivate.h"
+#include "game/Terrain.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/os_time.h"
+#include "game/ClRomTable_PurgeAll.h"
+#include "game/types/PathManager.h"
+#include "game/types/clObjCollChecker.h"
+#include "game/types/operator_new.h"
+#include "game/SceneDrawList.h"
+#include "game/BootDispatcher.h"
+#include "game/clRom.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clLineManager.h"
+#include "game/RaceGameTeardown.h"
+#include "game/clGameMain.h"
+#include "game/clLineManager.h"
+#include "game/PreloadEffectResources.h"
+#include "game/PreloadItemResources.h"
+#include "sysdolphin/baselib/lobj.h"
+#include "sound/SoundChannels.h"
+#include "game/types/CourseEnvironment.h"
+#include "game/PlayerCharacter.h"
+#include "game/RaceGameSetup.h"
+extern "C" {
+/* Definitions follow the target's function (and extab) order. */
+
+/* --- shared types for the native C members --- */
 
 /* rival driver block (built by the RIRival constructor) */
 struct PathManager;
@@ -54,29 +108,13 @@ struct RIRival {
 };
 
 } /* extern "C" */
-#include "game/SceneFog.h"
-#include "game/mapeffect/WeatherSystem.h"
-#include "game/sprite/Sprite.h"
-#include "game/clsound/ClSound.h"
-#include "game/types/LakituStart.h"
-#include "game/types/ChallengeGoalCamera.h"
-#include "game/types/clCamera.h"
-#include "game/types/clShadow.h"
 
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
-#include "game/types/clJobRunner.h"
 struct LakituStart; struct CourseEnvironment; 
 struct ChallengeGoalCamera; struct clShadow; struct HSD_LObj; struct PathManager; struct HudManager;
 struct clObjCollChecker; struct RIRival;
-#include "game/types/clCGame.h"
 /* Race a rival kart (MiniGame mode 3). */
-#include "game/types/clCGameRB.h"
 
-
-#include "game/types/HSD_LObj.h"
-
-
-#include "game/singleton.h"
 /* --- owned .rodata 0x803580F8..0x8035C23E (tools/own_data.py) --- */
 extern const Vec g_rivalRoute0a[207] = {
     { 4090.0376f, 301.0f, -1079.1754f }, { 4086.0151f, 301.0f, -1035.2985f }, { 4083.388f, 301.0f, -966.2849f },
@@ -579,19 +617,9 @@ clCGameRB *clCGameRB::CheckType(clJobRunner *p) {
 extern "C" {
 extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 
-#include "game/CourseEnvironment.h"
-#include "game/DrawEffectPool.h"
-#include "game/car.h"
-#include "game/TransitionEffect.h"
-#include "game/TransparentDraw.h"
-#include "game/clDrawManager.h"
-#include "sysdolphin/baselib/state.h"
-
 } /* extern "C" */
 
 #pragma exceptions on
-
-#include "game/SceneDrawInline.h"
 
 void clCGameRB::Draw() {
     if (active) {
@@ -625,26 +653,15 @@ void clCGameRB::Draw() {
 
 extern "C" {
 
-#include "game/ChallengeGoalCamera.h"
 struct InputManager;
-#include "game/InputMgr.h"
-#include "game/PathManager.h"
-#include "game/CoinMilage.h"
-#include "game/DrawEffectPoolFns.h"
-
-#include "game/clGame.h"
-#include "game/types/KartModelFiles.h"
-#include "game/RaceClock.h"
 
 Vec g_rivalRunCamEye;
 Vec g_rivalRunCamInterest;
 
 } /* extern "C" */
-#include "game/types/clInputInterface.h"
 
 /* The idle test is an inline helper: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
-#include "game/ChallengeInput.h"
 
 int clCGameRB::Update() {
 
@@ -744,8 +761,6 @@ int clCGameRB::Update() {
 extern "C" {
 
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-#include "game/StrPcbDevice.h"
-#include "game/types/mtx_fns.h"
 
 /* The g_rivalAi* tuning floats are defined above (C++ linkage). */
 
@@ -973,11 +988,6 @@ extern "C++" void RRPathFollower::Update(const Vec *pos) {
     RR_Follow(this, pts, count - 1, pos, &rel);
 }
 
-#include "game/ServiceButtonPrivate.h"
-#include "game/Terrain.h"
-
-#include "game/miyazakishare/DListUtil.h"
-
 static inline int RR_Lap(void *r) {
     return ((KartDriver *)r)->lapSegment;
 }
@@ -998,8 +1008,6 @@ static inline void RivalRun_SetLane(void *follower, int lane) {
         f->needsSearch = 1;
     }
 }
-
-#include "game/os_time.h"
 
 static inline float RivalRun_RandF(void) {
     return g_randTable64[OSTicksToMilliseconds(OSGetTick()) % 64];
@@ -1234,22 +1242,12 @@ extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
     return dist;
 }
 
-#include "game/ClRomTable_PurgeAll.h"
-#include "game/types/PathManager.h"
-#include "game/types/clObjCollChecker.h"
-#include "game/types/operator_new.h"
-#include "game/SceneDrawList.h"
-#include "game/BootDispatcher.h"
-#include "game/clRom.h"
-
-#include "game/types/teSingleton.h"
 class clLineManager;
 extern clObjCollChecker *g_objCollChecker;
 
 /* --- native C++ island (deleting-destructor shape, see clCGamePC.cpp) --- */
 
 } /* extern "C" */
-#include "game/types/clLineManager.h"
 
 /* ref_DEC follows the canonical HSD object.h inline. */
 static inline int RRLightRefDec(HsdRefObj *obj) {
@@ -1289,8 +1287,6 @@ static inline void RRDestroyRival(RIRival *rival) {
     }
 }
 
-#include "game/RaceGameTeardown.h"
-
 clCGameRB::~clCGameRB() {
     {
         if (g_raceSound) {
@@ -1325,25 +1321,12 @@ clCGameRB::~clCGameRB() {
 }
 extern "C" {
 
-#include "game/clGameMain.h"
-#include "game/clLineManager.h"
-#include "game/PreloadEffectResources.h"
-#include "game/PreloadItemResources.h"
-#include "sysdolphin/baselib/lobj.h"
-#include "sound/SoundChannels.h"
-
-
 /* --- native C++ ctor (same shape as clCGameWC::clCGameWC / clCGameDN::clCGameDN) --- */
 } /* extern "C" */
 
-#include "game/types/CourseEnvironment.h"
 static inline int RIGetCC() {
     return (int)g_ccClass;
 }
-#include "game/PlayerCharacter.h"
-
-
-#include "game/RaceGameSetup.h"
 
 clCGameRB::clCGameRB() {
     Vec pos;

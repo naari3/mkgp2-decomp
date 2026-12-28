@@ -1491,8 +1491,8 @@ PcbLink), TexMgr.cpp (+ TexMgr_ApplyAlign), PlayerData_GrantItem.c
   and the link failed (undefined g_jvsCmd). It gates on jvsio now.
 - Weak inline copies that land in the middle of a joined unit's .text are
   fine: the linker drops them (KartInfoPanel's TextManager dtor).
-- Not joined: clMnCardFadeLength (clMnCardT02's inline Finish comes before
-  the initializer, so the initializer is a unit of its own),
+- Not joined: clMnCardFadeLength (joined 12-28: with -sym on, __sinit follows
+  the inline Finish's section),
   clMnCardRenewFadeLength (same shape), TaskBucket_Init (JointTracks),
   FaceIcon_Reset (nothing ties it to EName3D), PlayerData.c into
   PlayerData_GrantItem.c (Construct's typed pool view changes its code).
@@ -2442,10 +2442,10 @@ clInputInterface.cpp, not part of clInputJAMMA.cpp).
 
 ### nsEffectSpeed.cpp (was EffectSpeedAction_SpeedScale_Dtor.cpp) (12-18)
 
-C7SpeedOwners_Dtor.cpp, the unit before it, was SpeedInitOwner's destructor
+C7SpeedOwners_Dtor.cpp, the unit before it, was clEffectSpeed's destructor
 (same layout: 0x20 bytes of state and two owning pointers). The file is
 `-inline deferred`, so the function at the lowest address is the LAST one in
-the source: `SpeedInitOwner::~SpeedInitOwner() {}` after the two action
+the source: `clEffectSpeed::~clEffectSpeed() {}` after the two action
 destructors matched at once. When a small unit sits right before a deferred
 file, try it as that file's last definition.
 
@@ -4528,7 +4528,7 @@ inline too:
   then ~auto_ptr<clCSModel>. Backwards: the models are named first, then the
   1848-byte HudResSet constructor, then the holder. The constructor is an
   `inline` one (too large to be expanded) and nothing else is needed.
-- ef_speed: behind ~SpeedInitOwner come ~clActionSpeedScale and
+- ef_speed: behind ~clEffectSpeed come ~clActionSpeedScale and
   ~clActionMueScale; behind the constructor ~auto_ptr<Mue>, Mue::Reset,
   ~auto_ptr<SpeedScale>, SpeedScale::Reset. Both action classes and their
   base are inline throughout, also the base's destructor (that puts the three
@@ -7046,7 +7046,7 @@ SlideIn(int) was that (docs/notes/function_renames.md).
 
 sdata2_806DA848.c held eleven `const int` / `const float` objects that six
 units read and none could own (moving a part to one reader gave a dtk
-link-order cycle). They are not anybody's literals: clMnCardFadeLength.cpp
+link-order cycle). They are not anybody's literals: clMnCardT02.cpp
 copies one of them in a static initialiser, so the value was not visible
 there, which is what an `extern const` defined in another file gives. The
 block sits between clCardErrCheck.cpp's pool and clMnBackTask.cpp's, and
@@ -11971,6 +11971,19 @@ declare __assert differently). The dol changed for CourseEnvironment.cpp
 and RankLog.cpp, and host_check failed for clGameSingle.cpp
 (SceneDrawInline.h); those were left as they are. Leave files with a PC
 port patch alone, as with the formatting tools.
+Headers carry their own `extern "C"` now, so the `extern "C" {` blocks that
+merged units put around `#include` lines can go: lane 1 took the includes
+out of them in about 60 units on 12-28 and moved them up with the tool. Where
+a header still declares C functions without it, the link fails with an
+undefined mangled name: give that header the linkage (sysdolphin
+baselib/dobj.h and fobj.h got `#ifdef __cplusplus extern "C"`, and
+GXChannelPrivate.h a block, for car.cpp, clCGame.cpp, clGameMain.cpp and
+extlib.cpp). DrawEffectPool.cpp and ItemSelect.cpp keep their blocks: host_check
+reports a linkage clash in clGame.h without them.
+`python3 -I tools/unwrap_extern_c.py FILE...` drops the `extern "C" {`
+blocks that hold only member functions, static functions and data, types,
+comments and preprocessor lines (none of those take C linkage); lane 1 ran
+it on 11 units on 12-28 with the dol unchanged.
 
 A sprite view whose own inline constructor calls Sprite_CreateWithParams
 with constants can be a plain `Sprite` built with Sprite's four-argument
@@ -14411,3 +14424,47 @@ for a header switch that hides the inline destructor from some units.
   source order, the target has them reversed), NamCam_* on NamCamFlow (.sbss
   order), JointByName_* (the slot is the second argument in r4, so they are free
   functions), Scene_Update/Scene_Draw (null-check wrappers of the virtuals).
+  Also left: ItemObject_* and ItemTracker_* (ItemTracker.cpp, ItemObjectManager.cpp).
+  Every one of them tests its first argument for null, and the item ticks are
+  plain `void (*)(ItemObject *)` callbacks, so a C-style interface is at least as
+  likely as members. The code is the same either way: SpriteSlot and DrawEffect,
+  which became members on 12-28, have a few such tests too, so their member form
+  is a choice for reading, not a finding.
+
+## A wrong file boundary can look like a dropped function (12-28)
+
+clCSSceneAttract.cpp ended with an invented function that called
+clTaskInterface's Update, IsDone and Draw, because the class's weak members
+come out in that order. The two functions just in front of the unit's first
+one (ModelView_UpdateDone and ModelView_Draw, then the last of
+clCSSceneAccolade.cpp) do exactly that. They are clCSSceneAttract::UpdatePage
+and DrawPage now, the boundary moved from 0x8014D540 to 0x8014D4B8 (two extab
+entries with it), and the invented function is gone. Before inventing a
+function that nothing calls, read the neighbours on both sides of the unit:
+one that has no string, no pool literal and no data of its own fits either
+file. The sign was a type of the other unit that this unit could not include
+without emitting its weak functions.
+
+tools/helpers/boundary_owners.py lists such edges. Moved on 12-28, all with the
+same main.dol: clCarObject::SetIsPlayer / ToggleCoinJump from ISESlot.cpp to
+car.cpp (`camera->` works there, the old unit needed `camera.p`), clMnSetting::SetCup
+from UISeHelpers.cpp, CObjLineBuffer.cpp into Scene3D.cpp, BBox_HideAll.cpp into
+BBox.cpp, clFlowTitle_PollEntry.cpp into clFlowTitle.cpp, RaceScene_RenderFrame.cpp
+into clGameBattle.cpp, BtMode_RenderFrame.cpp into clGameTimeAttack.cpp and
+DebugOverlay_KartPhysics.cpp into KartMovement.cpp. Three of them were listed above
+as "known not joinable" or with flags that differ: the flags of a small unit are
+often only one of several that fit, so try the big unit's flags first.
+An initializer after a class's inline functions is not a unit of its own either:
+with -sym on the header functions get sections after the unit's own .text, and
+__sinit comes after those. DbgScene_InitAnimSlotArray.cpp was DbgMenu.cpp's and
+clMnCardFadeLength.cpp was clMnCardT02.cpp's; both match with the definitions
+at the end of the big file.
+Left: PlayerData_FromLegacyCard.cpp, and
+clRsCardT1::Finish (first of clRsContinue.cpp). With Finish inline in
+types/clRsCardT1.h (-sym on: a section of its own) only the order is wrong:
+__sinit goes into the section of the last header that got one, here
+`<vector>`'s (__vector_deleter<KeyGroup>, asked for by ~NameEntry), and
+Finish's section is made just before that one. The target needs the deleter
+generated before clRsCardT1's table asks for Finish. ItemBoxSpawn.cpp is a unit
+of its own (clItemBox.cpp's __sinit stands in front of it); its two functions
+are SpawnRow's.

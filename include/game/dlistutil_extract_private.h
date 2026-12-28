@@ -17,9 +17,7 @@ typedef VtxAttrEntry DListVtxEntry;
 
 #include "game/types/DListPObj.h"
 
-typedef struct DListQuad {
-    Vec vertex[4];
-} DListQuad;
+#include "game/types/DListQuad.h"
 
 #include "game/types/DListQuadInfo.h"
 

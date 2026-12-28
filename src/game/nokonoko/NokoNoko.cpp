@@ -2,7 +2,7 @@
  * 0x80187D2C..0x801891C4. One TU: the pieces share one float pool.
  * NokoNoko_Init is C++ (new/delete with cleanup); its headers are read first
  * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
-#include "game/ItemBoxSpawn.h"
+#include "game/types/SpawnRow.h"
 #include "game/mapobject/mapobject.h"
 #include "game/os_time.h"
 #include "game/mapeffect/WeatherSystem.h"
@@ -634,7 +634,7 @@ extern "C" void NokoNoko_Init(float value) {
     g_nokonokoModels[3]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     g_nokonokoModels[3]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
     NokoNoko *tail = 0;
-    for (SpawnRow *row = g_nokoNokoSpawnTable; !IsSpawnTableTerminator(row); ++row) {
+    for (SpawnRow *row = g_nokoNokoSpawnTable; !row->IsEnd(); ++row) {
         Vec pos;
         pos.x = row->x;
         pos.y = row->y;

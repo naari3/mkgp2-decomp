@@ -2,7 +2,7 @@
  * 0x8020DAA0..0x8020E2D8: battle entry flow. Shows how many cabinets have
  * joined and waits for the linked cabinets to sync; button 0x400 opens a
  * dialog that leaves for a solo Grand Prix instead. While it waits it also
- * runs the card reader's cleaning command when the service settings ask for it.
+ * has the card reader take in a card when the service settings allow it.
  */
 
 #include "game/ChoicePanelClass.h"
@@ -82,7 +82,7 @@ int clFlowEntryBT::Update() {
     int n;
 
     RumbleUpdate();
-    if (cleaning) {
+    if (takeCard) {
         card_insert_state_machine();
     }
     n = CountPeersInBattleWithRole(g_localPcbRole);
@@ -207,12 +207,12 @@ clFlowEntryBT::clFlowEntryBT() {
     icon = new Sprite(0x1E5, 1, 0.0f, 0.0f);
     fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     state = -1;
-    cleaning = 1;
+    takeCard = 1;
     icon->SetAnimParam(6936, g_entryBTPeerAnimIds[peerCount]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
-        cleaning = 0;
+        takeCard = 0;
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
-        cleaning = 0;
+        takeCard = 0;
     }
     if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
@@ -221,7 +221,7 @@ clFlowEntryBT::clFlowEntryBT() {
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
-    if (cleaning) {
+    if (takeCard) {
         card_send_insert_cmd_init();
     } else {
         icon->SetAnimParam(6945, 6944);

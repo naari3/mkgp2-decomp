@@ -1,5 +1,5 @@
-/* clMnCardT00 (0x801FAB58..0x801FB720): the card menu's read task: a reader
- * cleaning that a yes/no lets the player stop, then the card read; an
+/* clMnCardT00 (0x801FAB58..0x801FB720): the card menu's read task: the reader
+ * takes in a card while a yes/no lets the player stop, then the card read; an
  * unreadable or unusable card gets its message and is ejected, and the read
  * is tried again. */
 #include "game/types/size_t.h"
@@ -32,7 +32,7 @@ void clMnCardT00::Finish() {
     delete this;
 }
 
-void clMnCardT00::CleanCard() {
+void clMnCardT00::InsertCard() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     unsigned char busy = YesNo_GetPromptActive();
     int prev = cursor;
@@ -51,7 +51,7 @@ void clMnCardT00::CleanCard() {
     done = card_insert_state_machine();
     if (input->IsPressed(g_mnProceedButtons[0])) {
         if (cursor == 1) {
-            state = STATE_FINISH_CLEANING;
+            state = STATE_FINISH_INSERT;
             done = 0;
         } else if (!busy) {
             if (retries < 1) {
@@ -67,7 +67,7 @@ void clMnCardT00::CleanCard() {
         if (timer <= 1) {
             retry = 0;
         }
-        switch (CardErr_CheckCleaning(Sci2Card_GetPrintErrorCode(), retry)) {
+        switch (CardErr_CheckInsert(Sci2Card_GetPrintErrorCode(), retry)) {
         case CARDACT_NONE:
             MsgPopup_Close();
             YesNo_SetChoice(0);
@@ -90,7 +90,7 @@ void clMnCardT00::CleanCard() {
         UiSE_SelectChange();
     }
     if (timer <= 0) {
-        state = STATE_FINISH_CLEANING;
+        state = STATE_FINISH_INSERT;
     }
 }
 
@@ -215,7 +215,7 @@ void clMnCardT00::ReadCard() {
             YesNo_ShowButtonText(1);
             card_send_insert_cmd_init();
             reading = 0;
-            state = STATE_CLEAN;
+            state = STATE_INSERT;
             subState = READ_WAIT;
         }
         break;
@@ -258,15 +258,15 @@ void clMnCardT00::Update() {
     case STATE_FADE_IN:
         fader->Step();
         if (fader->frame >= fader->duration) {
-            this->state = STATE_CLEAN;
+            this->state = STATE_INSERT;
         }
         break;
-    case STATE_CLEAN:
-        CleanCard();
+    case STATE_INSERT:
+        InsertCard();
         break;
-    case STATE_FINISH_CLEANING:
+    case STATE_FINISH_INSERT:
         if (card_insert_state_machine() == 1) {
-            switch (CardErr_CheckCleaning(Sci2Card_GetPrintErrorCode(), 0)) {
+            switch (CardErr_CheckInsert(Sci2Card_GetPrintErrorCode(), 0)) {
             case CARDACT_NONE:
                 MsgPopup_Close();
                 YesNo_SetChoice(0);
@@ -370,7 +370,7 @@ void clMnCardT00::Update() {
         }
         break;
     }
-    if (this->state >= STATE_CLEAN && timer > 0 && !reading) {
+    if (this->state >= STATE_INSERT && timer > 0 && !reading) {
         timer--;
     }
     if (timer <= 0 && Sci2Card_PollResponseStatusTri() == 2) {

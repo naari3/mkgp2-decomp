@@ -1,7 +1,14 @@
 /* --- owned .data 0x8048E4E8..0x8048E548 (tools/own_data.py) --- */
-extern "C" {
 #include "game/types/size_t.h"
 #include "game/types/hsd_desc.h"
+#include "game/types/HsdRefObj.h"
+#include "game/OrthoCam.h"
+#include "sysdolphin/baselib/cobj.h"
+#include "game/types/math_fns.h"
+#include "sysdolphin/baselib/lobj.h"
+#include "game/types/operator_new.h"
+#include "game/HsdRefInline.h"
+extern "C" {
 BuiltinWObjDesc g_orthoCamEyeDesc = { 0, { 0.0f, 0.0f, 1.0f }, 0 };   /* eye */
 BuiltinWObjDesc g_orthoCamInterestDesc = { 0, { 0.0f, 0.0f, 0.0f }, 0 };   /* interest */
 BuiltinCObjDesc g_orthoCamDesc = {
@@ -20,17 +27,11 @@ BuiltinCObjDesc g_orthoCamDesc = {
  * right) like HSD_CObjSetOrtho.
  */
 
-#include "game/types/HsdRefObj.h"
-#include "game/OrthoCam.h"
 
 /* C++ lays .sbss out in reverse definition order. */
 unsigned int g_orthoCamRefCount;
 CamView *g_orthoCamView;
 
-#include "sysdolphin/baselib/cobj.h"
-#include "game/types/math_fns.h"
-#include "sysdolphin/baselib/lobj.h"
-#include "game/types/operator_new.h"
 
 float CamView::GetFov() {
     if (this->cobj == 0) {
@@ -89,7 +90,6 @@ CamView *OrthoCam_GetView(void) {
     return g_orthoCamView;
 }
 
-#include "game/HsdRefInline.h"
 
 inline void CamView::Free() {
     if (this) {

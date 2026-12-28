@@ -10,11 +10,9 @@
 #include "game/types/clDrawManager.h"
 #include "game/types/ScopedTimer.h"
 
-extern "C" {
 #include "game/Debug.h"
 #include "game/StrPcbDevice.h"
 #include "game/clGame.h"
-}
 
 inline void DrawBucket::Dispatch() {
     ScopedTimer total(20);

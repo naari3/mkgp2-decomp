@@ -9,7 +9,6 @@ extern "C++" {
 #include "game/types/operator_new.h"
 }
 
-#include "game/types/VObject.h"
 
 #include "game/types/clMenuInput.h"
 

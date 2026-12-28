@@ -30,8 +30,16 @@
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/speed_curves.h"
-#include "game/ItemBoxSpawn.h"
+#include "game/types/SpawnRow.h"
 
+#include "sysdolphin/baselib/jobj.h"
+#include "game/Mtx4x4_TransposeTo4x3.h"
+#include "game/types/mtx_fns.h"
+#include "game/types/math_fns.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/RankLog.h"
+#include "game/Terrain.h"
+#include "game/types/teSingleton.h"
 extern "C" {
 clNormal3D *g_itemCoinModel;
 clNormal3D *g_marioCoinModel;
@@ -42,10 +50,6 @@ int g_coinSparkDelay;
 int g_coinSparkAngleIdx;
 int g_coinSparkYIdx;
 
-#include "sysdolphin/baselib/jobj.h"
-#include "game/Mtx4x4_TransposeTo4x3.h"
-#include "game/types/mtx_fns.h"
-#include "game/types/math_fns.h"
 void CoinSystem_RespawnWaitingCoins(void);
 void CoinRows_CollectAll(void);
 void CoinRows_Draw(void);
@@ -509,9 +513,7 @@ void CoinSystem_UpdateAll(void) {
  * 0x8013A534..0x8013A5BC: timed coin system update.
  */
 
-extern "C" {
 
-}
 
 extern "C" void CoinSystem_TimedUpdate(void)
 {
@@ -600,15 +602,8 @@ static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
  * (i, offset, cursor) and increment order fix the register assignment.
  */
 /* TU-local observed ownership and coin-row layouts. */
-extern "C" {
 struct clRankLog;
-#include "game/SpriteGroupCreate.h"
-#include "game/types/operator_new.h"
-#include "game/RankLog.h"
-#include "game/Terrain.h"
-#include "game/types/teSingleton.h"
 class clRankLog;
-}
 static inline void CoinFill(SpawnRow *table, int mode) {
     int i;
     int k;
@@ -664,7 +659,7 @@ extern "C" int CoinSystem_Init(SpawnRow *table, int mode)
     {
         SpawnRow *cursor = table;
         g_coinRowCount = 0;
-        while (!IsSpawnTableTerminator(cursor)) {
+        while (!cursor->IsEnd()) {
             ++g_coinRowCount;
             ++cursor;
         }

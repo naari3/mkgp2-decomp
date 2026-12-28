@@ -21,7 +21,7 @@
 #include <memory>
 /*
  * 0x801BA9A0..0x801C1F88: clFlowCard, the card flow that runs after
- * credits go in: it reads (or cleans) the player's magnetic card, offers
+ * credits go in: it takes in and reads the player's magnetic card, offers
  * the "insert card / play without card" choice, prints a new card and
  * shows card reader errors.  Each step is its own small scene object
  * owned by the flow; they share the nsMenuUtil fade nodes for the
@@ -231,7 +231,7 @@ struct CoinWait {
     Own<FlowPanel> msg;
     CoinWait();
     ~CoinWait();
-    void ShowReceiptTest();
+    void ShowNoNewCards();
     void TickPanelOpen();
     void TickChoice();
     void TickCardSave();
@@ -253,17 +253,17 @@ struct InputManager;
 }
 
 
-/* 0x30: card check / cleaning / read step (main flow +0x0C). */
+/* 0x30: card insert / read step (main flow +0x0C). */
 struct CardRead {
-    /* Steps: wait for the panel to open, clean the reader until a card goes
-     * in, read it, clean and ping when it is not there, eject an unusable
+    /* Steps: wait for the panel to open, have the reader take in a card,
+     * read it, take it in again and ping when it is not there, eject an unusable
      * card, then close. NOTICE shows a message (service mode) first; ERROR
      * shows an E5x code. */
     enum State {
         STATE_OPEN = 0,
-        STATE_CLEANING = 1,
+        STATE_INSERT = 1,
         STATE_READ = 2,
-        STATE_CLEAN_THEN_PING = 3,
+        STATE_INSERT_THEN_PING = 3,
         STATE_PING = 4,
         STATE_EJECT = 5,
         STATE_FINISH = 6,
@@ -289,10 +289,10 @@ struct CardRead {
     int pingFails;
     CardRead(unsigned char mode);
     ~CardRead();
-    void TickCleaning();
+    void TickInsert();
     void TickRead();
     void TickPing();
-    void TickCleanThenPing();
+    void TickInsertThenPing();
     unsigned char ConsumeRetry();
     void TickEject();
     void Finish();

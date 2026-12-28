@@ -21,7 +21,6 @@
 #include "game/clEnemyParam.h"
 #include "game/LapBanner.h"
 #include "game/types/ISESlot.h"
-#include "game/CObjLineBuffer.h"
 #include "game/car.h"
 #include "game/BootDispatcher.h"
 #include "game/RaceContext.h"

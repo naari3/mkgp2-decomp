@@ -64,27 +64,6 @@ template <class T> T Min(const T &a, const T &b) {
     return a < b ? a : b;
 }
 
-static inline int AreaIndex(float x, float z) {
-    int ix = -1;
-    int iz = ix;
-    for (int i = 0; i < 3; i++) {
-        if (x < g_dnFlashAreaX[i]) {
-            ix = i;
-            break;
-        }
-    }
-    for (int i = 0; i < 3; i++) {
-        if (z > g_dnFlashAreaZ[i]) {
-            iz = i;
-            break;
-        }
-    }
-    if (ix < 0 || iz < 0) {
-        return -1;
-    }
-    return ix + iz * 3;
-}
-
 static inline int AreaIndexV(const Vec &p) {
     int ix = -1;
     int iz = ix;

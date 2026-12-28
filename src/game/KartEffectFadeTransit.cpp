@@ -5,9 +5,7 @@
 #include "game/TransitionEffect.h"
 #include "game/types/operator_new.h"
 
-extern "C" {
 #include "game/types/clScreenEffect.h"
-}
 
 /* ASSUMED: a function the linker dropped. The unit's literal pool starts
  * with 0.0f although Tick, the first function in the text, meets 1/60,

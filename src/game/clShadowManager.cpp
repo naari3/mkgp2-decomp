@@ -8,13 +8,30 @@
  * 0x806CF248..0x806CF258; the compiler emits the class names, RTTI, base
  * list and vtables.
  */
-#include "game/ShadowAreaMgr_private.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "sysdolphin/baselib/dobj.h"
+#include "game/types/operator_new.h"
+#include "game/types/clShadowManager.h"
+#include "game/ShadowAreaMgr.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/HSD_PObj.h"
+#include <memory>
 #include "game/clNormal3D.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "libc/stddef.h"
 
 #include "game/Debug.h"
 #include "game/MathInline.h"
+
+static inline HSD_PObj *DObjGetPObj(HSD_DObj *p) {
+    return p ? p->pobj : 0;
+}
+static inline HSD_DObj *DObjNext(HSD_DObj *p) {
+    return p ? p->next : 0;
+}
+static inline HSD_PObj *PObjNext(HSD_PObj *p) {
+    return p ? p->next : 0;
+}
 
 ShadowAreaEntry::ShadowAreaEntry() : valid(0) {}
 
@@ -40,7 +57,7 @@ static inline void CrossInto(Vec3f *o, const Vec3f &a, const Vec3f &b) {
     o->Set(cx, cy, cz);
 }
 
-int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaSrc *src) {
+int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaFaces *src) {
     int i;
     ShadowAreaEdge *edge;
 
@@ -48,17 +65,19 @@ int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaSrc *src) {
         return 0;
     }
     for (i = 0; i < 6; i++) {
-        ShadowAreaSrc *s = &src[i];
+        const DListQuad *s = &src->quads[i];
         edge = &this->edges[i];
-        edge->point.Set(s->origin.x, s->origin.y, s->origin.z);
-        Vec3f a(s->a.x - s->origin.x, s->a.y - s->origin.y, s->a.z - s->origin.z);
+        edge->point.Set(s->vertex[0].x, s->vertex[0].y, s->vertex[0].z);
+        Vec3f a(s->vertex[1].x - s->vertex[0].x, s->vertex[1].y - s->vertex[0].y,
+                s->vertex[1].z - s->vertex[0].z);
         a.Normalize();
-        Vec3f b(s->b.x - s->origin.x, s->b.y - s->origin.y, s->b.z - s->origin.z);
+        Vec3f b(s->vertex[2].x - s->vertex[0].x, s->vertex[2].y - s->vertex[0].y,
+                s->vertex[2].z - s->vertex[0].z);
         b.Normalize();
         CrossInto(&b, a, b);
         edge->normal.Set(b.x, b.y, b.z);
     }
-    this->src = *(ShadowAreaMesh *)src;
+    this->faces = *src;
     this->valid = 1;
     return 1;
 }
@@ -66,7 +85,7 @@ int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaSrc *src) {
 extern "C" int ShadowAreaMgr_GetOrCreate(void *archive)
 {
     if (teSingleton<clShadowManager>::ms_instance == 0) {
-        teSingleton<clShadowManager>::ms_instance = new ShadowAreaMgr(archive);
+        teSingleton<clShadowManager>::ms_instance = new clShadowManager(archive);
     }
     return 1;
 }
@@ -78,9 +97,9 @@ extern "C" int ShadowAreaMgr_Destroy(void)
     return 1;
 }
 
-inline u8 ShadowAreaEntry::Contains(const Vec3f &p) const {
+inline unsigned char ShadowAreaEntry::Contains(const Vec3f &p) const {
     if (!valid) {
-        return FALSE;
+        return 0;
     }
     for (int i = 0; i < 6; i++) {
         Vec3f d;
@@ -88,19 +107,18 @@ inline u8 ShadowAreaEntry::Contains(const Vec3f &p) const {
         d.y = p.y - edges[i].point.y;
         d.z = p.z - edges[i].point.z;
         if (d.Dot(edges[i].normal) < 0.0f) {
-            return FALSE;
+            return 0;
         }
     }
-    return TRUE;
+    return 1;
 }
 
-extern "C" unsigned char ShadowAreaMgr_QueryPoint(const clShadowManager *self, float x, float y, float z)
-{
+unsigned char clShadowManager::QueryPoint(float x, float y, float z) const {
     Vec3f p(x, y, z);
-    int i = self->count;
+    int i = count;
     while (i > 0) {
         i--;
-        if (self->entries[i].Contains(p) == TRUE) {
+        if (entries[i].Contains(p) == 1) {
             return 1;
         }
     }
@@ -108,7 +126,7 @@ extern "C" unsigned char ShadowAreaMgr_QueryPoint(const clShadowManager *self, f
 }
 
 int clShadowManager::BuildFromArchive(void *archive) {
-    u8 buf[0x120];
+    ShadowAreaFaces faces;
     HSD_JObj *root;
     int count;
     HSD_DObj *node;
@@ -125,8 +143,8 @@ int clShadowManager::BuildFromArchive(void *archive) {
         while (node != 0) {
             it = DObjGetPObj(node);
             while (it != 0) {
-                if (DList_GetPObjWorldQuads(root, it, (struct DListQuad *)buf) == 1) {
-                    (&entries[count])->ComputeEdgeNormals((ShadowAreaSrc *)buf);
+                if (DList_GetPObjWorldQuads(root, it, faces.quads) == 1) {
+                    entries[count].ComputeEdgeNormals(&faces);
                     it = PObjNext(it);
                     count++;
                     if (count >= 0x40) {

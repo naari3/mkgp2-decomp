@@ -179,8 +179,4 @@ static inline clMenuInput *input_state() {
     return teSingleton<clMenuInput>::GetInstance();
 }
 
-static inline PlayerData *GetPlayerData() {
-    return &g_playerData;
-}
-
 #endif

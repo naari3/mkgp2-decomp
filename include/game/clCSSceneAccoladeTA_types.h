@@ -44,8 +44,6 @@ template <class T> struct Own {
     T *operator->() const throw() { return p; }
 };
 
-#include "game/types/PtrVec.h"
-
 #include "game/types/TextManager.h"
 
 /* 0x230-byte text manager. */
@@ -53,38 +51,7 @@ template <class T> struct Own {
 #include "game/TexMgr.h"
 #include "game/TextRenderer_Draw.h"
 
-/* Row of text sprites (TextRow::TextRow and ~TextRow). */
-struct TextRow {
-    PtrVec<TextManager *> sprites;
-    int layer;
-    int align;
-    int visible;
-    unsigned char alpha;
-    float x;
-    float y;
-    float sx;
-    float sy;
-    unsigned char dirty;
-    TextRow();
-    ~TextRow();
-    void Draw();
-    void AddText(const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
-    void Layout();
-    void SetAlpha(unsigned char alpha);
-    void SetPos(float px, float py) {
-        dirty = 1;
-        x = px;
-        y = py;
-    }
-    void SetVisible(int v) {
-        dirty = 1;
-        visible = v;
-    }
-    void SetLayer(int l) {
-        dirty = 1;
-        layer = l;
-    }
-};
+#include "game/types/TextRow.h"
 
 struct SpriteBox;
 
@@ -124,7 +91,7 @@ struct NameEntry;
 
 /* The time attack record, laid out like PlayerData raceTime..kart. */
 #include <memory>
-struct TaEntry {
+struct TaRun {
     int time;
     unsigned char cup;
     bool longRound;
@@ -147,7 +114,7 @@ struct ItemDisplay;
 extern "C" {
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
-extern TaEntry g_taRaceRecord;
+extern TaRun g_taRaceRecord;
 #include "game/clFlowItem.h"
 #include "game/types/FlashFx.h"
 #include "game/RaceClock.h"
@@ -175,10 +142,6 @@ float Saturate_Double(float x, float lo, float hi);
 
 static inline void SetCourseAnim(Sprite *s, int key, int idx) {
     s->SetAnimParam(key, Course_GetPreviewAnimId(g_cupId, g_roundIndex, idx));
-}
-
-static inline int IsReverse() {
-    return g_reverseRoundFlag == 1;
 }
 
 #include "game/flowcard/menu_input.hpp"

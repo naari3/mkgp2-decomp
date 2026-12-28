@@ -1,6 +1,11 @@
 /* cmd.cpp of the original: input command detection (jump / drift inputs),
  * 0x8005AA04..0x8005B118. The detection part is free functions. */
-extern "C" {
+#include "game/cmd.h"
+#include "game/InputCmd.h"
+#include "game/WrapInRange.h"
+#include "game/Debug.h"
+#include "game/types/size_t.h"
+#include "game/types/operator_new.h"
 /* cmd.cpp (the name in its assert strings): the gesture detector of the
  * input command buffer.
  *
@@ -9,15 +14,10 @@ extern "C" {
  * their float literals in the pool in this order (ClearSamples, DoubleAccel,
  * AccelAddBrake, AccelAndBrake) ahead of the code that uses them; mwld then
  * drops the unreferenced copies. */
-#include "game/cmd.h"
-#include "game/InputCmd.h"
 
 /* The jump input every new command reader starts with (set from the
  * operator menu). */
 static int s_jumpMode = JUMP_INPUT_ACCEL_ADD_BRAKE;
-
-#include "game/WrapInRange.h"
-#include "game/Debug.h"
 
 void InputCmd::ClearSamples() {
     int i;
@@ -187,10 +187,6 @@ void InputCmd::PushSample(int code, float x, float y, float z) {
         this->readIndex = WrapInRange(this->readIndex + 1, 0, this->capacity - 1);
     }
 }
-}
-
-#include "game/types/size_t.h"
-#include "game/types/operator_new.h"
 
 InputCmd::~InputCmd() {
     delete[] samples;

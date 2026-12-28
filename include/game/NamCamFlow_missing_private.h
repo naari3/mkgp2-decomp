@@ -34,9 +34,6 @@ extern short g_namCamQuadPos[8], g_namCamTexCoords[16];
 extern short g_namCamPhotoPosX, g_namCamPhotoPosY;
 extern float g_namCamFrameScale;
 void OverlayView_Setup(unsigned int mode);
-void NamCam_TickCountdown(NamCamFlow *);
-void NamCam_DrawLabels(NamCamFlow *);
-void NamCam_DrawPrompt(NamCamFlow *);
 }
 
 #endif

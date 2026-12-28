@@ -4,22 +4,6 @@
 /* Private views recovered from the PhysicsState collision disassembly. */
 #include "game/types/Vec3c.h"
 #include "game/types/CollisionObject.h"
-struct PhysicsCollisionCar {
-    virtual void Slot08();
-    virtual void Slot0C();
-    virtual void Slot10();
-    virtual void Slot14();
-    virtual void Slot18();
-    virtual void Slot1C();
-    virtual void Slot20();
-    virtual void Slot24();
-    virtual void Slot28();
-    virtual void Slot2C();
-    virtual void Slot30();
-    virtual void Slot34();
-    virtual void Slot38();
-    virtual void OnKartHit(void *);
-};
 
 /* The other kart's collision body, as a kart collision record names it. */
 struct PhysicsCollisionBody {

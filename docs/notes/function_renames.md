@@ -4722,3 +4722,110 @@ left and gates the "no new cards" messages.
 Also: `SCI2CMD_RESET`/`SCI2CMD_CLEANING` are `SCI2CMD_CLEAN`/`SCI2CMD_DISPENSE`,
 `CARDCMD_CLEANING` and `CARDSAVE_CLEANING` end in `_DISPENSE`, and
 `BackupData::card.receiptTest` is `dispenserEmpty`.
+| 0x801B7B64 | `PlayCourseNameVoice` | `PlayCharacterNameVoice` |
+| 0x801F3198 | `NamCam_DrawPrompt` | `DrawPrompt__11clEzNamCam2Fv` |
+| 0x801F32BC | `NamCam_TickCountdown` | `TickCountdown__11clEzNamCam2Fv` |
+| 0x801F36D0 | `NamCam_DrawLabels` | `DrawLabels__11clEzNamCam2Fv` |
+| 0x80035ED4 | `Terrain_FindTriangleAtPosition` | `FindTriangleAtPosition__14TerrainStepperFfff` |
+| 0x80036154 | `Math_SegmentIntersection2D` | `SegmentIntersection2D__14TerrainStepperFffffffffPf` |
+| 0x80036278 | `Terrain_WallSegmentTest` | `WallSegmentTest__14TerrainStepperFP11TerrainCellP14TerrainSegment` |
+| 0x800364D8 | `Terrain_StepAndResolve` | `StepAndResolve__14TerrainStepperFv` |
+| 0x80036710 | `Terrain_WallEdgeTest` | `WallEdgeTest__14TerrainStepperFv` |
+| 0x8011DCA4 | `ResourceSlot_Load` | `Load__12ResourceSlotFi` |
+||||||| base
+
+## 2026-12-28 03:30Z: clEffectSteering and clEffectSpeed
+
+EffectSteering is clEffectSteering, the name its own debug text prints
+("clEffectSteering::initStandard type err"). SpeedInitOwner, its counterpart in
+ef_speed.cpp, is clEffectSpeed (by analogy; the image names only
+nsEffectSpeed::clAction*). Both use FrameCounter (game/types/FrameCounter.h, was
+ESCounter). game/ef_speed.h is game/types/clEffectSpeed.h, and
+game/types/EffectSteering.h is game/types/clEffectSteering.h.
+
+__dt__23AIOwn<14SpeedInitOwner>Fv	__dt__22AIOwn<13clEffectSpeed>Fv
+__dt__23AIOwn<14EffectSteering>Fv	__dt__25AIOwn<16clEffectSteering>Fv
+ReleaseAndClear__14EffectSteeringFv	ReleaseAndClear__16clEffectSteeringFv
+HasContent__14EffectSteeringFv	HasContent__16clEffectSteeringFv
+TickAndGet__14EffectSteeringFv	TickAndGet__16clEffectSteeringFv
+InitForDelay__14EffectSteeringFif	InitForDelay__16clEffectSteeringFif
+InitForScale__14EffectSteeringFff	InitForScale__16clEffectSteeringFff
+InitForShake__14EffectSteeringFffff	InitForShake__16clEffectSteeringFffff
+InitForSplit__14EffectSteeringFif	InitForSplit__16clEffectSteeringFif
+SetInputViscosityTarget__14EffectSteeringFf	SetInputViscosityTarget__16clEffectSteeringFf
+InitForViscosity__14EffectSteeringFffffff	InitForViscosity__16clEffectSteeringFffffff
+InitForViscosity_Uniform__14EffectSteeringFfff	InitForViscosity_Uniform__16clEffectSteeringFfff
+InitForVibrate_Untimed__14EffectSteeringFff	InitForVibrate_Untimed__16clEffectSteeringFff
+InitForVibrate__14EffectSteeringFfff	InitForVibrate__16clEffectSteeringFfff
+InitForLock__14EffectSteeringFff	InitForLock__16clEffectSteeringFff
+__dt__14EffectSteeringFv	__dt__16clEffectSteeringFv
+__ct__14EffectSteeringFP11clCarObjectUc	__ct__16clEffectSteeringFP11clCarObjectUc
+__dt__14SpeedInitOwnerFv	__dt__13clEffectSpeedFv
+__ct__14SpeedInitOwnerFP11clCarObject	__ct__13clEffectSpeedFP11clCarObject
+EffectSpeed_Stop	Stop__13clEffectSpeedFv
+EffectSpeed_TickTimer	TickTimer__13clEffectSpeedFv
+EffectSpeed_ApplyGripScale	ApplyGripScale__13clEffectSpeedFff
+EffectSpeed_ApplySpeedScale	ApplySpeedScale__13clEffectSpeedFff
+
+## 2026-12-28 03:35Z: real classes instead of partial views
+
+Gone: VObj (clCamera, clACamera), RaceCam (clACamera), CourseFx (clLensFlare),
+PhysicsCollisionCar (clCarObject; its slot 0x3C is clCarObject::Collide),
+PtrVec (std::vector), ShadowAreaMgr_private.h (game/types/clShadowManager.h),
+the second TextRow. The time-attack run of clCSSceneAccoladeTA is TaRun (was a
+second TaEntry). clNormal3DNodeManager, clPlaneHitManager, clShadowManager and
+SprScene have their functions as members.
+
+clPlaneHitManager_RaycastThunk	RaycastFaces__17clPlaneHitManagerFPC3VecPC3VecP3VecP3Vec
+clPlaneHitManager_AddFace	AddFace__17clPlaneHitManagerFPC17SpecialFaceSource
+cLNormal3DWrap_Mgr_ReleaseSlot	ReleaseSlot__21clNormal3DNodeManagerFP19cLNormal3DWrap_Slot
+cLNormal3DWrap_Mgr_AcquireSlot	AcquireSlot__21clNormal3DNodeManagerFiUc
+ShadowAreaMgr_QueryPoint	QueryPoint__15clShadowManagerCFfff
+ComputeEdgeNormals__15ShadowAreaEntryFP13ShadowAreaSrc	ComputeEdgeNormals__15ShadowAreaEntryFP15ShadowAreaFaces
+SceneCache_AcquireNormal	AcquireModel__8SprSceneFi
+SceneCache_Acquire	Acquire__8SprSceneFUiUi
+SceneCache_AcquireModel	AcquireLights__8SprSceneFi
+SceneCache_AcquireACamera	AcquireACamera__8SprSceneFi
+ModelView_Draw	DrawPage__16clCSSceneAttractFv
+ModelView_UpdateDone	UpdatePage__16clCSSceneAttractFv
+CObj_GetFrustum	GetFrustum__8clCameraFv
+DebugOverlay_KartPhysics	DrawDebugOverlay__12KartMovementFv
+
+Files joined (12-28 03:40Z): CObjLineBuffer.cpp -> Scene3D.cpp,
+nokonoko/BBox_HideAll.cpp -> bbox/BBox.cpp, clFlowTitle_PollEntry.cpp ->
+clFlowTitle.cpp, RaceScene_RenderFrame.cpp -> clGameBattle.cpp,
+BtMode_RenderFrame.cpp -> clGameTimeAttack.cpp,
+kartmove/DebugOverlay_KartPhysics.cpp -> kartmove/KartMovement.cpp.
+Functions moved: clCarObject::SetIsPlayer / ToggleCoinJump (ISESlot.cpp ->
+car.cpp), clMnSetting::SetCup (UISeHelpers.cpp -> clMnSetting.cpp),
+clCSSceneAttract::UpdatePage / DrawPage (clCSSceneAccolade.cpp ->
+clCSSceneAttract.cpp).
+IsSpawnTableTerminator	IsEnd__8SpawnRowCFv
+clItemBox_FactoryCreate	CreateItemBox__8SpawnRowCFv
+CardErr_CheckCleaning	CardErr_CheckInsert
+CleanCard__11clMnCardT00Fv	InsertCard__11clMnCardT00Fv
+2026-12-28 (fable thread): DbgScene_InitAnimSlotArray.cpp is part of
+DbgMenu.cpp (game/), clMnCardFadeLength.cpp is part of clMnCardT02.cpp; each held
+only that file's static initializer and the objects it builds.
+
+Command 0x7D clears printed lines (the receipt code sends lines 1 to 12
+before a full print; the debug command list of clMiyoshiCardCreate has
+ERASE): `SendCmdLedSet__8Sci2CardFii` (0x80077484) is
+`SendCmdErase__8Sci2CardFii`, and `SCI2CMD_LED` is `SCI2CMD_ERASE`.
+Command 0x10 initialises the reader (the CARD R/W hardware init page sends
+it, so do the boot printer check and the font transfer):
+`SendCmdRetry__8Sci2CardFUc` (0x80077BA4) is `SendCmdInit__8Sci2CardFUc`, and
+`SCI2CMD_RETRY` is `SCI2CMD_INIT`.
+`card_ping_clear_pending_flag` (0x80098790) is `card_clear_insert_force_reset`:
+it clears `g_cardInsertForceReset` when no card is in the reader.
+`CardErr_CheckSave` (0x801FDA78) is `CardErr_CheckRewrite` and
+`CardErr_CheckSaveAlt` (0x801FDB90) is `CardErr_CheckNewCardSave`: on a
+retryable error they start `card_save_trigger(1)` (rewrite) or
+`card_save_trigger(0)` (a new card).
+`ShowReceiptTest__8CoinWaitFv` (0x801C0824) is `ShowNoNewCards__8CoinWaitFv`:
+it shows FLOWMSG_NO_NEW_CARDS when the dispenser is empty.
+Command 0x20 asks the reader whether a card is inside (the eject code sends
+it and then tests IsCardInside / IsNoCard): `SendCmdSpace__8Sci2CardFv`
+(0x80077AFC) is `SendCmdStatus__8Sci2CardFv`, `SCI2CMD_SPACE` is
+`SCI2CMD_STATUS`, `Sci2Card_BeginSpace` is `Sci2Card_BeginStatus` and
+`Sci2Card_WaitPingStatus` is `Sci2Card_WaitStatus`.

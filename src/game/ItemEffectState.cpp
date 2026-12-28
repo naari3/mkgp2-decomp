@@ -17,10 +17,8 @@
  * the RearTargetPicker constructor are the 12-byte records at .data 0x803FE078
  * (the compiler writes them in the order the function names them). */
 
-extern "C" {
 #include "game/PathCursor.h"
 #include "game/clGame.h"
-}
 
 static inline unsigned char HasRearTargetFlag(ItemEffectBus *flags, unsigned long long mask) {
     if ((flags->mask & mask) == 0) {

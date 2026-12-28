@@ -43,7 +43,7 @@ void PlayCursorMoveSE(void);
 void PlayDecideSE(void);
 void PlayKeyPressSE(void);
 void PlayNameDecideSE(void);
-void PlayCourseNameVoice(unsigned int course);
+void PlayCharacterNameVoice(unsigned int chara);
 
 void StartScreenFade(float duration);
 void EndScreenFade(unsigned char reset);

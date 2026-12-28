@@ -355,7 +355,6 @@ void SpriteSlot::TickAnim() {
 
 /* Initialize the sprite slot and start the first model animation. */
 
-extern "C" {
 
 static inline float SpriteSlot_GetRowFrame(SpriteSlot *slot) {
     const SpriteAnimEntry *anim = &g_itemDescriptorTable[slot->cls].anims[slot->anim];
@@ -394,11 +393,9 @@ void SpriteSlot::InitLoop(unsigned char modelIndex) {
         this->object->SetAnimSpeed(0.0f);
     }
 }
-}
 
 /* Initialize the sprite slot and start the first model animation. */
 
-extern "C" {
 
 void SpriteSlot::InitNonLoop(unsigned char modelIndex) {
     this->flags = 0;
@@ -416,6 +413,5 @@ void SpriteSlot::InitNonLoop(unsigned char modelIndex) {
         this->object->SetAnimLoop(scaleFrame, 0, 1.0f, 0.0f, 0.0f);
         this->object->SetAnimSpeed(0.0f);
     }
-}
 }
 

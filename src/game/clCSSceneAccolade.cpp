@@ -17,7 +17,6 @@
 
 #include "game/types/size_t.h"
 
-#include "game/types/VObj.h"
 #include "game/types/clCSModel.h"
 
 #include "game/types/LapSlot.h"
@@ -238,15 +237,6 @@ extern "C" const char *g_accoladeWinnerText[4] = {
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
 
-/* pump trophy (item 0x9B): three stacked models */
-inline unsigned char IsCleared(int count, int round) {
-    unsigned char r = 0;
-    if (count >= (round >= 4 ? 9 : 4)) {
-        r = 1;
-    }
-    return r;
-}
-
 inline void GtSetPos(clCSModel *o, const GtVec &p, float k) {
     o->SetPos(p.x * k, p.y * k, p.z * k);
 }
@@ -294,25 +284,6 @@ inline ObjPair::ObjPair() {
  * file's section anchor (docs/regalloc_patterns.md §13). */
 
 #include "game/types/ItemHolders.h"
-
-/* ModelView_UpdateDone and ModelView_Draw below take a clCSSceneAttract
- * (the debug menu shows the attract scene through them) and step its
- * current part. These are views of the two classes: with
- * types/clCSSceneAttract.h included, this unit's .rodata and .sdata2 no
- * longer match (tried 2026-12-27). */
-struct AttractPartView { /* clCSSceneAttract::clTaskInterface */
-    virtual ~AttractPartView();
-    virtual void Release();
-    virtual void Update();
-    virtual void Draw();
-    virtual unsigned char IsDone();
-};
-
-struct AttractSceneView { /* clCSSceneAttract */
-    void *vtable;
-    unsigned char done;     /* clSceneInterface */
-    AttractPartView *scene;
-};
 
 /* Three-model holder ctor body: one preview model per slot, placed from
  * this area's pooled layout tables (positions, rotations in degrees, scales).
@@ -398,14 +369,6 @@ public:
     /* 0x071 */ unsigned char pad_071[0x3];
 };
 
-extern "C" unsigned char ModelView_UpdateDone(AttractSceneView *o) {
-    o->scene->Update();
-    return o->scene->IsDone();
-}
-extern "C" void ModelView_Draw(AttractSceneView *o) {
-    o->scene->Draw();
-    HSD_StateInvalidate(-1);
-}
 TripleHolder::TripleHolder(int layer, float x, float y, float s) {
     int i;
 

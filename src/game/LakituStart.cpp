@@ -7,12 +7,12 @@
 #include "game/JObjInline.h"
 #include "game/types/LakituStart.h"
 #include "game/types/clNormal3D.h"
-extern "C" {
 #include "game/types/mtx_fns.h"
-
 #include "game/PCBCheck.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/clNormal3D.h"
+extern "C" {
+
 /* Tuning of the start sequence: the frame Lakitu lets go, the frame the
  * animation ends, his offset from the start position and his heading. */
 float g_lakituStartReleaseFrame = 301.0f;

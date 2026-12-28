@@ -9,7 +9,8 @@
 #include "game/clItemBoxManager.h"
 #include "game/mapeffect/clItemboxCheck.h"
 #include <list>
-#include "game/ItemBoxSpawn.h"
+#include "game/types/clItemBox.h"
+#include "game/types/SpawnRow.h"
 #include "game/types/size_t.h"
 
 /* A kart's item box pickup (clItemBoxResponder.cpp). */
@@ -124,8 +125,8 @@ clItemBoxManager::clItemBoxManager(void *table)
     if (table != 0) {
         const SpawnRow *entry;
         clItemBoxManager_LoadAssets();
-        for (entry = static_cast<const SpawnRow *>(table); !IsSpawnTableTerminator(entry); ++entry) {
-            boxes.push_back(clItemBox_FactoryCreate(entry));
+        for (entry = static_cast<const SpawnRow *>(table); !entry->IsEnd(); ++entry) {
+            boxes.push_back(entry->CreateItemBox());
         }
         clItemboxCheck_Create(table);
     }

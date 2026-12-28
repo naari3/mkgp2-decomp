@@ -496,21 +496,6 @@ struct ResultKartSlot {
     float m[3][4];
 };
 
-static inline void KartSlot_Place(ResultKartSlot *k, int i) {
-    float t[3][4];
-    k->x = 30.0f * (float)i + 70.0f;
-    PSMTXTrans(t, k->x, -33.0f, -40.0f);
-    PSMTXConcat(t, k->m, k->out);
-}
-static inline void KartSlot_Init(ResultKartSlot **slot, int id, int i) {
-    float t[3][4];
-    ResultKartSlot *k;
-    *slot = new ResultKartSlot(id);
-    (*slot)->x = 30.0f * (float)i + 70.0f;
-    k = *slot;
-    PSMTXTrans(t, k->x, -33.0f, -40.0f);
-    PSMTXConcat(t, k->m, k->out);
-}
 static inline void KartSlot_Init2(ResultKartSlot **karts, int i) {
     float t[3][4];
     ResultKartSlot *k;
@@ -604,10 +589,6 @@ struct ResultFade {
 static inline void Fade_Draw(ResultFade *f) {
     f->b.DrawOnce(0);
     f->a.DrawOnce(0);
-}
-
-static inline void Flake_SetPos(clCSModel *f, const Vec &v) {
-    f->SetPos(v.x, v.y, v.z);
 }
 
 inline ResultFlakes::ResultFlakes() {

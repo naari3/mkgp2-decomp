@@ -10,15 +10,11 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/clNormal3D.h"
-extern "C" {
 #include "game/SuikaBallObjPhysicsPrivate.h"
 #include "game/types/Vec.h"
-}
-extern "C" {
-struct HSD_JObj;
 #include "game/MapSwitchBoundsPrivate.h"
 #include "game/types/mtx_fns.h"
-}
+struct HSD_JObj;
 
 /* The constructor (0x80124984) loads the suika ball model and sizes it from
  * its bounding box. */

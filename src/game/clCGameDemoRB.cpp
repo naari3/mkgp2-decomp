@@ -14,12 +14,12 @@
 #include "game/MiniGame.h"
 #include "game/JObjInline.h"
 
+#include "game/types/TornadoEffect.h"
 extern "C" {
 extern const char *g_roboMarioBFile;
 extern const char *g_roboMarioWFile;
 extern const char *g_challengeMapFile;
 extern const char *g_challengeDemoRLPlayerJoint;
-#include "game/types/TornadoEffect.h"
 }
 
 extern "C" {

@@ -5,7 +5,7 @@
  * reduced to at most 20 distinct XZ points, built from its spawn table, and
  * the singleton that holds it. */
 
-#include "game/ItemBoxSpawn.h"
+#include "game/types/SpawnRow.h"
 
 struct Vec;
 

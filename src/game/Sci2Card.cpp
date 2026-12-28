@@ -1,9 +1,9 @@
 /*
  * Sci2Card: Triforce SCI2 (RS232C port #2) card reader link,
  * 0x8007660C..0x80077E24: the constructor, the packet builder, the
- * singleton, Tick (the link state machine; a unit of its own before), then
- * the command senders and the reply tests. The senders and tests were six
- * units after this one until they were joined. The method names are guesses.
+ * singleton, Tick (the link state machine), then the command senders and
+ * the reply tests. The method names are guesses; the senders are named after
+ * how the game uses each command (the list in types/Sci2Card.h).
  * The file is built -use_lmw_stmw on (SendCmdRegister and
  * SendTrackData save five or more registers with stmw; the other functions
  * save four or fewer and get single stores either way).
@@ -267,7 +267,7 @@ unsigned char Sci2Card::SendCmdClean()
     return 0;
 }
 
-unsigned char Sci2Card::SendCmdLedSet(int last, int first)
+unsigned char Sci2Card::SendCmdErase(int last, int first)
 {
     unsigned char data[2];
 
@@ -285,7 +285,7 @@ unsigned char Sci2Card::SendCmdLedSet(int last, int first)
     }
     data[0] = first;
     data[1] = last;
-    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_LED, data, 2) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_ERASE, data, 2) == 1) {
         StartCommand();
         return 1;
     }
@@ -424,19 +424,19 @@ unsigned int Sci2Card::Eject()
     return 0;
 }
 
-unsigned char Sci2Card::SendCmdSpace()
+unsigned char Sci2Card::SendCmdStatus()
 {
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_SPACE, 0, 0) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_STATUS, 0, 0) == 1) {
         StartCommand();
         return 1;
     }
     return 0;
 }
 
-unsigned char Sci2Card::SendCmdRetry(unsigned char flag)
+unsigned char Sci2Card::SendCmdInit(unsigned char flag)
 {
     unsigned char data;
 
@@ -447,7 +447,7 @@ unsigned char Sci2Card::SendCmdRetry(unsigned char flag)
     if (flag == 1) {
         data = '1';
     }
-    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_RETRY, &data, 1) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_INIT, &data, 1) == 1) {
         StartCommand();
         return 1;
     }

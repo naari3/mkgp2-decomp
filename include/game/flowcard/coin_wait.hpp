@@ -31,7 +31,7 @@ inline CoinWait::CoinWait()
     SetRumbleOutput(0, 1);
 }
 
-inline void CoinWait::ShowReceiptTest() {
+inline void CoinWait::ShowNoNewCards() {
     this->state = CoinWait::STATE_NOTICE;
     this->timeLeft = -1.0f;
     this->msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
@@ -43,7 +43,7 @@ inline void CoinWait::ShowReceiptTest() {
 inline void CoinWait::TickPanelOpen() {
     if (this->panel->state == 1) {
         if (Sci2Card_IsDispenserEmpty() == 1) {
-            ShowReceiptTest();
+            ShowNoNewCards();
         } else {
             this->state = CoinWait::STATE_CHOICE;
         }

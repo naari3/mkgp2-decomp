@@ -9,18 +9,12 @@
 #include "game/types/clCarObject.h"
 #include "game/types/clNormal3D.h"
 #include "game/HudManager.h"
-#include "game/types/VObj.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
-extern "C" {
 #include "game/HudPartMask.h"
 #include "game/types/size_t.h"
 #include "game/BiribiriLand_private.h"
-
-/* clCGamePC: Render/Update/UpdateObstacles/Destroy native; Init retains its original asm. */
-
 #include "game/singleton.h"
-
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/ItemObjectManager.h"
@@ -30,6 +24,51 @@ extern "C" {
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 #include "sysdolphin/baselib/state.h"
+#include "game/speed_curves.h"
+#include "game/SceneFog.h"
+#include "game/mapeffect/WeatherSystem.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/clsound/ClSound.h"
+#include "game/types/LakituStart.h"
+#include "game/types/ChallengeGoalCamera.h"
+#include "game/types/clShadow.h"
+#include "game/types/clCamera.h"
+#include "game/types/CourseEnvironment.h"
+#include "game/types/clJobRunner.h"
+#include "game/types/clCGame.h"
+#include "game/types/clCGamePC.h"
+#include "game/types/clInputInterface.h"
+#include "game/ChallengeGoalCamera.h"
+#include "game/InputMgr.h"
+#include "game/RaceContext.h"
+#include "game/KartItem.h"
+#include "game/MiniGame.h"
+#include "game/types/CoinTable.h"
+#include "game/CoinMilage.h"
+#include "game/PathCursor.h"
+#include "game/types/mtx_fns.h"
+#include "game/types/mem_fns.h"
+#include "game/clGame.h"
+#include "game/types/KartModelFiles.h"
+#include "game/types/teSingleton.h"
+#include "game/RaceClock.h"
+#include "game/SceneDrawInline.h"
+#include "game/types/operator_new.h"
+#include "game/SceneDrawList.h"
+#include "game/BootDispatcher.h"
+#include "game/clRom.h"
+#include "game/RaceGameTeardown.h"
+#include "sound/SoundChannels.h"
+#include "game/clGameMain.h"
+#include "sysdolphin/baselib/lobj.h"
+#include "game/clItemBoxManager.h"
+#include "game/PreloadEffectResources.h"
+#include "game/PlayerCharacter.h"
+#include "game/types/KartDriver.h"
+#include "game/RaceGameSetup.h"
+extern "C" {
+
+/* clCGamePC: Render/Update/UpdateObstacles/Destroy native; Init retains its original asm. */
 
 float g_biribiriGlowYOffset = -20.0f;
 
@@ -43,7 +82,6 @@ typedef struct BiribiriObstacleDesc {
 
 /* --- .rodata of this scene (0x80357B00..0x803580F8) --- */
 /* Table at the start of this scene's .rodata (0x80357B00); no code reference. */
-#include "game/speed_curves.h"
 
 /* Model archives (referenced from the scene's .data table). */
 /* Model archive table (the scene's .data). */
@@ -65,23 +103,10 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
 };
 
 } /* extern "C" */
-#include "game/SceneFog.h"
-#include "game/mapeffect/WeatherSystem.h"
-#include "game/miyazakishare/DListUtil.h"
-#include "game/clsound/ClSound.h"
-#include "game/types/LakituStart.h"
-#include "game/types/ChallengeGoalCamera.h"
-#include "game/types/clShadow.h"
-#include "game/types/clCamera.h"
-#include "game/types/CourseEnvironment.h"
-
-#include "game/types/clJobRunner.h"
 
 /* The mini-game base; its key function and table live in clCGame.cpp. */
-#include "game/types/clCGame.h"
 
 /* The Biribiri land (electric gates) mini-game. */
-#include "game/types/clCGamePC.h"
 
 static inline void BiribiriDrawObstacles(BiribiriObstacles *obs) {
     unsigned int i;
@@ -125,32 +150,16 @@ extern "C" {
 /* === clCGamePC::Update === */
 extern void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs);
 } /* extern "C" */
-#include "game/types/clInputInterface.h"
 
 extern "C" {
-#include "game/ChallengeGoalCamera.h"
 struct InputManager;
-#include "game/InputMgr.h"
-#include "game/RaceContext.h"
-#include "game/KartItem.h"
-#include "game/MiniGame.h"
-#include "game/types/CoinTable.h"
 /* clCGame.cpp's challenge helpers, as MiniGame.h declares them, except that
  * the brake flag is a bool here: this unit passes its condition directly
  * (no mask before the call), the others pass an int. */
 struct clCGame;
-#include "game/CObjLineBuffer.h"
-#include "game/CoinMilage.h"
-#include "game/PathCursor.h"
-#include "game/types/mtx_fns.h"
-#include "game/types/mem_fns.h"
 
-#include "game/clGame.h"
-#include "game/types/KartModelFiles.h"
 class clScreenEffect;
-#include "game/types/teSingleton.h"
 class clDrawManager;
-#include "game/RaceClock.h"
 Vec g_biribiriCamEye;
 Vec g_biribiriCamInterest;
 }
@@ -283,7 +292,6 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs) {
 static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) {
     return dynamic_cast<clCGamePC *>(p);
 }
-#include "game/SceneDrawInline.h"
 
 void clCGamePC::Draw() {
 
@@ -425,19 +433,10 @@ extern "C" {
 
 /* --- Lakitu archive (tail of the scene's .rodata) --- */
 
-#include "game/types/operator_new.h"
-#include "game/SceneDrawList.h"
-#include "game/BootDispatcher.h"
-#include "game/clRom.h"
-
 } /* extern "C" */
 
 /* ref_DEC follows the canonical HSD object.h inline. */
 /* The car is deleted through its second virtual slot. */
-struct BiribiriCarVirtual {
-    virtual void key();
-    virtual ~BiribiriCarVirtual();
-};
 static inline int BiribiriRefDec(BiribiriLight *obj) {
     unsigned char unreferenced;
     if ((unreferenced = (obj->references == (unsigned short)0xFFFF))) {
@@ -471,8 +470,6 @@ static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
         delete obstacles;
     }
 }
-
-#include "game/RaceGameTeardown.h"
 
 clCGamePC::~clCGamePC() {
     {
@@ -508,17 +505,8 @@ clCGamePC::~clCGamePC() {
 /* === clCGamePC::clCGamePC: C++ ctor (same template as clCGameWC::clCGameWC / clCGameRB::clCGameRB) === */
 
 extern "C" {
-#include "sound/SoundChannels.h"
-#include "game/clGameMain.h"
-#include "sysdolphin/baselib/lobj.h"
-#include "game/clItemBoxManager.h"
-#include "game/PreloadEffectResources.h"
 extern const char *g_biribiriObjFiles[];
 }
-
-#include "game/types/clCarObject.h"
-#include "game/PlayerCharacter.h"
-#include "game/types/KartDriver.h"
 
 struct BLObstacles {
     clNormal3D *model[7];
@@ -556,8 +544,6 @@ struct BLObstacles {
         }
     }
 };
-
-#include "game/RaceGameSetup.h"
 
 clCGamePC::clCGamePC() {
     Vec pos;

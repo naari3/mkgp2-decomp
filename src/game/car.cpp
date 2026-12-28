@@ -21,7 +21,8 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/KartAudioChannel.h"
 #include "game/types/Vec3c.h"
-#include "game/types/EffectSteering.h"
+#include "game/types/clEffectSpeed.h"
+#include "game/types/clEffectSteering.h"
 #include "game/types/KartEffectFadeTransit.h"
 #include "game/types/clPlayCamera.h"
 #include "game/InputCmd.h"
@@ -33,20 +34,53 @@
 #include "game/MathInline.h"
 #include "game/types/Quatc.h"
 #include "game/types/clShadow.h"
-extern "C" {
 #include "game/types/SpeedTable.h"
 #include "game/types/ItemObject.h"
+#include "game/types/teSingleton.h"
+#include "game/WrapInRange.h"
+#include "game/types/C7ItemOwners.h"
+#include "game/KartItem.h"
+#include "game/ItemAlias.h"
+#include "game/RankLog.h"
+#include "game/ItemEffectBusInline.h"
+#include "game/types/size_t.h"
+#include "game/singleton.h"
+#include "game/types/operator_new.h"
+#include "game/Scene3D.h"
+#include "game/TransitionEffect.h"
+#include "game/CoinSystem.h"
+#include "game/Debug.h"
+#include "game/clGame.h"
+#include "game/KartParamSets.h"
+#include "game/cmd.h"
+#include "game/InputMgr.h"
+#include "game/ItemTracker.h"
+#include "game/ItemSelect.h"
+#include "game/Mtx4x4_TransposeTo4x3.h"
+#include "game/StrPcbDevice.h"
+#include "game/types/clShadowManager.h"
+#include "game/Tachometer.h"
+#include "libc/string.h"
+#include "game/types/math_fns.h"
+#include "sysdolphin/baselib/tobj.h"
+#include "sysdolphin/baselib/fobj.h"
+#include "sysdolphin/baselib/random.h"
+#include "game/clObjCollChecker.h"
+#include "game/types/clObjCollChecker.h"
+#include "game/clGameMain.h"
+#include "game/clEzTop.h"
+#include "game/speed_curves.h"
+extern "C" {
 
 /* .sbss in declaration order (C++; C would lay them out backwards) */
 float g_boostBlendLevel;
 float g_boostBlendScale;
 int g_carObjectCount;
-#include "game/types/teSingleton.h"
 class clCollPlayer;
 extern "C++" { template <> clCollPlayer *teSingleton<clCollPlayer>::ms_instance; }
 int g_coinVoiceAlternate;
 signed char g_coinVoiceAlternateInit;
-clCarObject *g_playerCarObject; /* the kart constructed last (DebugOverlay_KartPhysics shows it) */
+clCarObject *g_playerCarObject; /* the kart constructed last (its debug overlay is the one shown) */
 class clScreenEffect;
 /* teSingleton<clRankLog>::ms_instance: the first unit that reads it in link
  * order holds it, behind its own globals (see thread_tips, singleton pointers) */
@@ -54,11 +88,7 @@ class clRankLog;
 /* The two coin pickup sounds, played in turn. */
 int g_coinVoiceOffsets[2] = { 7, 8 };
 
-#include "game/WrapInRange.h"
-extern void DebugOverlay_KartPhysics(KartMovement *physics); /* kartmove/DebugOverlay_KartPhysics.cpp has no header */
-
 /* ---- clCarObject::UseItem (0x8004A0A4): reads this unit's pool (0.1f) ---- */
-#include "game/types/C7ItemOwners.h"
 /* The kart's second item lane (clCarObject +0x50). */
 struct ItemSecondaryLane {
     clCarObject *owner;          /* 0x0 */
@@ -89,12 +119,7 @@ struct ItemStateBlock {
 };
 
 class clRankLog;
-#include "game/KartItem.h"
 struct ItemSecondaryLane;
-#include "game/ItemAlias.h"
-#include "game/RankLog.h"
-
-#include "game/ItemEffectBusInline.h"
 
 static inline clRankLog *rank_log(void) {
     clRankLog *log = teSingleton<clRankLog>::ms_instance;
@@ -106,39 +131,12 @@ static inline clRankLog *rank_log(void) {
 }
 
 /* sdata symbols referenced from asm */
-#include "game/types/size_t.h"
-#include "game/singleton.h"
-#include "game/types/operator_new.h"
-#include "game/Scene3D.h"
-#include "game/TransitionEffect.h"
-#include "game/CoinSystem.h"
-#include "game/Debug.h"
-#include "game/ef_speed.h"
-#include "game/clGame.h"
 struct InputManager;
-#include "game/KartParamSets.h"
-#include "game/cmd.h"
-#include "game/InputMgr.h"
-#include "game/ItemTracker.h"
-#include "game/ItemSelect.h"
 extern unsigned char KartEffectFade_CheckDriftShake(void *obj, float t); /* KartEffectFadeTransit.cpp defines this stub taking nothing; this unit passes the kart and a time */
-#include "game/Mtx4x4_TransposeTo4x3.h"
-#include "game/StrPcbDevice.h"
-#include "game/ShadowAreaMgr.h"
-#include "game/Tachometer.h"
-#include "libc/string.h"
-#include "game/types/math_fns.h"
-#include "sysdolphin/baselib/tobj.h"
-#include "sysdolphin/baselib/fobj.h"
 extern void HSD_MtxGetRotation(void *, void *); /* sysdolphin/baselib/mtx.h does not declare it */
-#include "sysdolphin/baselib/random.h"
 extern int HSD_Randi(int range); /* sysdolphin/baselib/random.h does not declare it */
 
 extern unsigned char g_lakituDropStarted;
-#include "game/clObjCollChecker.h"
-#include "game/types/clObjCollChecker.h"
-#include "game/clGameMain.h"
-#include "game/clEzTop.h"
 
 /* The items that still take effect while a tibikko gusuri or gunya gummi
  * effect runs (ItemSecondaryLane::Handle); 0-terminated, 13 checked. */
@@ -182,15 +180,15 @@ typedef struct ItemEffectLane {
     void *itemObj;                     /* +0x0c: the item object that caused it, or 0 */
     int mode;                          /* +0x10 */
     float blend;                       /* +0x14 */
-    inline void Clear(clCarObject *owner, struct EffectSteering *steering, struct SpeedInitOwner *speed);
+    inline void Clear(clCarObject *owner, struct clEffectSteering *steering, struct clEffectSpeed *speed);
 } ItemEffectLane;
 
 /* The kart's item effects (clCarObject +0x4c): two effect lanes, the
  * steering and speed effects they drive. */
 struct ItemEffectTable {
     clCarObject *owner;                /* 0x0 */
-    struct EffectSteering *steering;   /* 0x4 */
-    struct SpeedInitOwner *speed;      /* 0x8 */
+    struct clEffectSteering *steering;   /* 0x4 */
+    struct clEffectSpeed *speed;      /* 0x8 */
     unsigned char laneKindC;           /* 0xc: the kart is a human player's */
     float intensity10;                 /* 0x10 */
     int hitGuardFrames;                /* 0x14: counts down; no item hits the kart while it is above 0 */
@@ -230,7 +228,7 @@ struct ItemEffectDesc;
 /* per-desc apply hook at +0x50, invoked indirectly by ItemEffect_Dispatch
  * (isPrimary=1) and TickLanes__15ItemEffectTableFv (isPrimary=0) */
 typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, clCarObject *owner,
-                                  void *effectState, void *mediaReq, void *itemObj,
+                                  void *effectState, void *speedEffect, void *itemObj,
                                   unsigned char kind, int isPrimary);
 
 /* ItemEffectDesc::steerKind: the EffectSteering_InitFor* call a lane makes. */
@@ -346,16 +344,15 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 extern "C" {
 struct clCarObject;
 /* defined further down in this unit */
-void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct EffectSteering *effectState, struct SpeedInitOwner *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity);
-int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
-int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
-int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
+void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct clEffectSteering *effectState, struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity);
+int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, void *itemObj, unsigned char kind, unsigned char isPrimary);
+int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, void *itemObj, unsigned char kind, unsigned char isPrimary);
+int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, void *itemObj, unsigned char kind, unsigned char isPrimary);
 
 /* .rodata 0x802EBA18..0x802EDB20 is owned by this TU: the tables are
  * file-local, so functions that touch two or more of them address them off
  * one section anchor (lis/addi rBase, then addi rX, rBase, off), as
  * TryStartByCategory__14ItemStateBlockFiPv does. */
-#include "game/speed_curves.h"
 static const float sBoostVisualBlend[8] = {
     0.625f, 0.5555556f, 0.1f, 0.0325f, 1.25f, 0.5555556f, 0.2f, 0.065f
 };
@@ -511,13 +508,6 @@ extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovemen
 /* ---- clCarObject and its parts ---- */
 class clCarObject;
 class clHitReaction;
-/* ef_speed.cpp (game/types/nsEffectSpeed.h, which this unit cannot include:
- * its inline operator new would replace the tagged allocator calls). */
-struct SpeedInitOwner {
-    char opaque[0x28];
-    SpeedInitOwner(clCarObject *kart);
-    ~SpeedInitOwner();
-};
 /* The camera argument of the fade ctor is read through a local, which
  * loads it before the plain .p arguments, as in the target
  * (regalloc_patterns 91). */
@@ -547,8 +537,8 @@ inline unsigned char clCarObject::autoRunMode(int pathId) const {
  * order (regalloc_patterns 91). */
 inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
     unsigned char act;
-    SpeedInitOwner *sp;
-    EffectSteering *st;
+    clEffectSpeed *sp;
+    clEffectSteering *st;
     st = o->steering.p;
     sp = o->speed.p;
     act = o->isPlayer;
@@ -577,15 +567,15 @@ inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
 /* Taking a running item effect off the kart. The callers go through the
  * smart pointers' operator->: reading `.p` numbers the table pointer ahead of
  * these functions' arguments and gives other registers. */
-inline void ItemEffectLane::Clear(clCarObject *owner, struct EffectSteering *steering,
-                                  struct SpeedInitOwner *speed) {
+inline void ItemEffectLane::Clear(clCarObject *owner, struct clEffectSteering *steering,
+                                  struct clEffectSpeed *speed) {
     const int id = itemId;
     if (id >= 0) {
         owner->tornado.p->ClearItemVisual(id);
         owner->audio.p->StopSEByItemId(id);
         owner->driver.p->itemBus->ApplyItemEventClear(id);
         steering->ReleaseAndClear();
-        EffectSpeed_Stop(speed);
+        speed->Stop();
         owner->camera.p->SetHeightOffset(0.0f);
         itemId = -1;
         timer = -1;
@@ -1326,8 +1316,8 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
                                               player, camArg, 0, z)),
     fade(new("car.cpp", 0x186) KartEffectFadeTransit(movement.p, tornado.p, CameraArg(camera), player)),
     stateBlock(new("car.cpp", 0x187) ItemStateBlock(this)),
-    steering(new("car.cpp", 0x188) EffectSteering(this, isPlayer)),
-    speed(new("car.cpp", 0x189) SpeedInitOwner(this)),
+    steering(new("car.cpp", 0x188) clEffectSteering(this, isPlayer)),
+    speed(new("car.cpp", 0x189) clEffectSpeed(this)),
     effectTable(new("car.cpp", 0x18a) ItemEffectTable(this)),
     secondary(new("car.cpp", 0x18c) ItemSecondaryLane(this, isPlayer)),
     autoRun(new("car.cpp", 0x18b) clWarpAutoRun(autoRunMode(pathId))),
@@ -1511,7 +1501,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     this->coinCount = this->driver->coins;
     this->steerInput = this->steering.p->TickAndGet();
     this->steerInput = Saturate_Double(this->steerInput, -1.0f, 1.0f);
-    EffectSpeed_TickTimer(this->speed.p);
+    this->speed.p->TickTimer();
     if (this->itemHitCooldown > 0 || this->stateBlock->guard.p->IsActive() == 1) {
         if (this->itemHitCooldown > 0) {
             this->itemHitCooldown--;
@@ -1969,7 +1959,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
             this->postFxV = 1.0f + this->postFxV;
         }
     }
-    if (ShadowAreaMgr_QueryPoint(teSingleton<clShadowManager>::ms_instance, mtx[12], mtx[13], mtx[14]) == 1) {
+    if (teSingleton<clShadowManager>::ms_instance->QueryPoint(mtx[12], mtx[13], mtx[14]) == 1) {
         this->tornado.p->TriggerShadowArea();
     }
     {
@@ -2698,7 +2688,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
 
 extern "C" void DebugOverlay_KartPhysicsForLocalPlayer(void) {
     if (g_playerCarObject != 0) {
-        DebugOverlay_KartPhysics(g_playerCarObject->movement.get());
+        g_playerCarObject->movement->DrawDebugOverlay();
     }
 }
 
@@ -2742,5 +2732,24 @@ void clCarObject::SetReverse(int v) { /* SetReverse__11clCarObjectFi */
 void clCarObject::ShakeWheel() {
     if (this->isPlayer != 0) {
         StrPcb_GetInstance()->StartShake(0xc, 2, -1.0f);
+    }
+}
+
+/* Cleared when the kart finishes or the demo ends: the wheel's force
+ * feedback and the other player-only effects stop for this kart. */
+void clCarObject::SetIsPlayer(unsigned char on) {
+    this->isPlayer = on;
+}
+
+/* The final-lap coin jump on the player's kart: the camera shows it every
+ * other call while it is armed. */
+void clCarObject::ToggleCoinJump() {
+    if (this->isPlayer != 0) {
+        if (this->coinJumpEnabled == 1) {
+            this->coinJumpEnabled = 0;
+        } else {
+            this->coinJumpEnabled = 1;
+        }
+        this->camera->SetCoinJumpEnabled(this->coinJumpEnabled);
     }
 }

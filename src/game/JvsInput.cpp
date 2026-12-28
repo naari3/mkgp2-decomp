@@ -10,8 +10,9 @@
  * in the reverse of their address order. */
 #include "game/JvsInput.h"
 
-extern "C" {
 #include "game/types/mem_fns.h"
+#include "triforce/amuart.h"
+extern "C" {
 /* triforce/amjvs.h returns unsigned char from AmJvs_GetBaseStatus and
  * AmJvs_GetNodeCount and takes unsigned long channels; with the header the
  * code changes (12-27), so this unit keeps its own view. */
@@ -23,7 +24,6 @@ int AmJvs_GetCoinSlotCount(int node, unsigned char *counters);
 int AmJvs_GetSwitchByte(int node, unsigned char player, unsigned char byte);
 int AmJvs_GetAnalog(int node, unsigned char channel);
 int AmJvs_GetCoin(int node, unsigned char counter);
-#include "triforce/amuart.h"
 unsigned short g_jvsOperatorBits[16];
 volatile unsigned short g_jvsPlayerButtons[16];
 }

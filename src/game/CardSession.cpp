@@ -1,7 +1,7 @@
 /*
- * 0x8020F220..0x8020F44C: card session flag reset and getters, the
- * session steps (read/write kick, print and eject) and the service trigger
- * checks.
+ * 0x8020F220..0x8020F44C: the card session of a race: flag reset and
+ * getters, the step (start the card write, poll it, then eject when asked)
+ * and the abort when the service button is pressed.
  */
 
 #include "game/types/PlayerData.h"
@@ -28,7 +28,7 @@ void CardSession_Reset(void) {
     g_cardSessionEjectStarted = 0;
     g_cardSessionRwError = CARDRW_PENDING;
     g_cardSessionEjectError = CARDRW_PENDING;
-    card_ping_clear_pending_flag();
+    card_clear_insert_force_reset();
 }
 
 int CardSession_GetEjectError(void) {

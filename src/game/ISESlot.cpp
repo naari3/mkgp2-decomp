@@ -7,12 +7,8 @@
 #include "game/RaceContext.h"
 #include "game/types/KartDriver.h"
 #include "game/types/operator_new.h"
-#include "game/types/clCarObject.h"
 
-extern "C" {
 #include "game/ItemObjectManager.h"
-#include "game/types/clPlayCamera.h"
-}
 
 /* ASSUMED: the file's constants (.sdata2 0x806D26C8..0x806D26DC) are 0.0,
  * 8.0, -1.0, 1.0, 10.0. The first three are the ones of the launch step of
@@ -266,24 +262,4 @@ ISESlot::ISESlot() {
     kartIdx = 0;
     item = 0;
     active = 0;
-}
-
-/* The final-lap coin jump on the player's kart: the camera shows it every
- * other call while it is armed. (camera.p, not camera.get(): a call to an
- * inline member moves this function after clCarObject::SetIsPlayer.) */
-void clCarObject::ToggleCoinJump() {
-    if (this->isPlayer != 0) {
-        if (this->coinJumpEnabled == 1) {
-            this->coinJumpEnabled = 0;
-        } else {
-            this->coinJumpEnabled = 1;
-        }
-        this->camera.p->SetCoinJumpEnabled(this->coinJumpEnabled);
-    }
-}
-
-/* Cleared when the kart finishes or the demo ends: the wheel's force
- * feedback and the other player-only effects stop for this kart. */
-void clCarObject::SetIsPlayer(unsigned char on) {
-    this->isPlayer = on;
 }

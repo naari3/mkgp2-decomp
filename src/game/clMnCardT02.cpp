@@ -194,7 +194,7 @@ void clMnCardT02::Save() {
         break;
     case STEP_SAVING:
         if (CardSave_Tick()) {
-            switch (CardErr_CheckSave(Sci2Card_GetPrintErrorCode())) {
+            switch (CardErr_CheckRewrite(Sci2Card_GetPrintErrorCode())) {
             case CARDACT_NONE:
                 subState = STEP_SAVED;
                 fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
@@ -285,14 +285,14 @@ void clMnCardT02::Update() {
                 MsgPopup_Open(POPUP_NO_NEW_CARDS);
                 fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
                 waitTimer = 180;
-                this->state = STATE_RECEIPT_NOTICE;
+                this->state = STATE_NO_NEW_CARD;
             } else {
                 MsgPopup_Close();
                 this->state = STATE_OPEN_CHOICE;
             }
         }
         break;
-    case STATE_RECEIPT_NOTICE:
+    case STATE_NO_NEW_CARD:
         if (input->IsPressed(g_mnProceedButtons[0])) {
             ButtonLamp_SetMode(LAMP_OFF);
         } else {
@@ -387,3 +387,8 @@ void clMnCardT02::Update() {
 void clMnCardT02::Draw() {
     list->Draw();
 }
+
+/* The message fade length of the card tasks. The loads above are kept across
+ * stores, which only a const object allows; its value is copied from the
+ * settings file's constant by this file's static initializer. */
+extern const int g_cardFadeLength = g_mnFadeFrames;

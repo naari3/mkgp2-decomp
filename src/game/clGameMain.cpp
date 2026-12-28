@@ -28,10 +28,6 @@
 #include "game/clGame.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-
-class clRankLog;
-
-extern "C" {
 #include "game/Sci2CardRW.h"
 #include "game/Backup.h"
 #include "sysdolphin/baselib/fobj.h"
@@ -42,7 +38,8 @@ extern "C" {
 #include "game/PlayStats.h"
 #include "game/PathCursor.h"
 #include "game/clLineManager.h"
-}
+
+class clRankLog;
 
 HudManager *g_raceHud;
 float g_raceTimeRemaining;

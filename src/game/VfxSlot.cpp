@@ -1,3 +1,4 @@
+#include "game/types/clNormal3DNodeManager.h"
 #include "game/types/VfxSlot.h"
 #include "game/types/Vec.h"
 #include "game/ItemModelTables.h"
@@ -107,7 +108,7 @@ struct clNormal3DNodeManager;
 
 void VfxSlot::Release() {
     if (this->slot != 0) {
-        cLNormal3DWrap_Mgr_ReleaseSlot(g_normal3DWrapMgr, this->slot);
+        g_normal3DWrapMgr->ReleaseSlot(this->slot);
         this->slot = 0;
     }
 }
@@ -200,7 +201,7 @@ void VfxSlot::BindResource(int resource) {
     this->active = 0;
     this->kind = 0x11;
     this->resource = resource;
-    this->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource & 0xFF, 1);
+    this->slot = g_normal3DWrapMgr->AcquireSlot(resource & 0xFF, 1);
     this->slot->SetAnimSpeed(0.0f);
     this->scale = 1.0f;
     this->visible = 1;
@@ -226,7 +227,7 @@ void VfxSlot::BindResourceEx(unsigned int resource, int lit) {
         this->kind = 0x11;
     }
     this->resource = resource;
-    this->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource & 0xFF, 1);
+    this->slot = g_normal3DWrapMgr->AcquireSlot(resource & 0xFF, 1);
     slot = this->slot;
     if (lit == 0) {
         slot->SetRenderFlags(0x800);

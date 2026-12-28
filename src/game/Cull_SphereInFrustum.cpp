@@ -12,6 +12,10 @@
 #include "game/types/HSD_JObj.h"
 #include "game/types/operator_new.h"
 #include "game/JObjNav.h"
+#include "game/types/mtx_fns.h"
+#include "game/PathCursor.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/types/math_fns.h"
 struct OccluderShape {
     Vec pts[4];
     float zmax;
@@ -34,15 +38,10 @@ CameraFrustum *g_cullFrustum;
 Occluder *g_occluders;
 Occluder *g_activeOccluders;
 Vec g_cullViewCenter;
-#include "game/types/mtx_fns.h"
-#include "game/PathCursor.h"
-#include "game/types/operator_new.h"
 
-#include "sysdolphin/baselib/jobj.h"
 struct HSD_JObj;
 struct HSD_PObj;
 unsigned char DList_GetWorldQuad(struct HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
-#include "game/types/math_fns.h"
 unsigned char Occluder_ProjectToView(OccluderShape *s);
 
 }
