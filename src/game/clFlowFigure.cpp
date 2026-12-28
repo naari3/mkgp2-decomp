@@ -30,7 +30,7 @@ clFlowFigure::clFlowFigure() {
     SetSyncTarget(FLOW_FIGURE);
     SetLocalPcbRole(0);
     PreloadResource(RES_VS_ENTRY_OPEN);
-    PreloadResource(0x1E86);
+    PreloadResource(RES_PLATE_BLUE);
     sprites[0] = new Sprite(0x1E2, 1, 0);
     sprites[1] = new Sprite(0x1E4, 1, 180.0f, 56.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprites[2] = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
@@ -59,7 +59,7 @@ clFlowFigure::~clFlowFigure() {
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
     ReleaseResource(RES_VS_ENTRY_OPEN);
-    ReleaseResource(0x1E86);
+    ReleaseResource(RES_PLATE_BLUE);
     sprites[1]->SetAnimParam(g_figurePeerAnimIds[peerCount], 6936);
     delete sprites[0];
     delete sprites[1];
@@ -111,7 +111,7 @@ void clFlowFigure::Draw() {
     if (sprites[3] != 0) {
         sprites[3]->Draw();
     } else {
-        SprSlot_Create(0x1E86, 4, 0, 0, 0);
+        SprSlot_Create(RES_PLATE_BLUE, 4, 0, 0, 0);
         SprSlot_SetPos(320.0f, 223.0f);
         SprSlot_Commit();
         SprSlot_Create(RES_VS_ENTRY_OPEN, 4, 0, 0, 0);

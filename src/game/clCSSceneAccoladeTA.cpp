@@ -187,12 +187,12 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     flash->SetPos(320.0f, 230.0f);
     flash->layer = 5;
     ResCtrl rc;
-    rc.resId = 0x192A;
+    rc.resId = RES_PLATE_GREEN;
     rc.Show(320.0f, 230.0f, 1.0f);
     label = new SpriteBox(&rc, 6);
     label->SetActive(0);
     rc.Clear();
-    rc.resId = 0x1D08;
+    rc.resId = RES_CARD_IMG_01;
     rc.Show(190.0f, 228.0f, 1.0f);
     glow = new SpriteBox(&rc, 6);
     glow->SetActive(0);

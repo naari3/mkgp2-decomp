@@ -261,6 +261,9 @@ enum GameSprite {
     RES_CP_LAP_1 = 0xB3C,     /* the current lap's digits 1..9 follow LAP: RES_CP_LAP + lap */
     RES_CP_LAP_TOTAL_0 = 0xB44, /* the lap count's digits: RES_CP_LAP_TOTAL_0 + laps */
     RES_CP_COINS = 0xB73,
+    RES_CP_ITEM_FRAME = 0xB4E,     /* the frame of the held item (ItemSelectChildSprite) */
+    RES_CP_ITEM_SHINE_1 = 0xB4F,   /* the two light bars over it */
+    RES_CP_ITEM_SHINE_2 = 0xB50,
     RES_CP_COIN_DIGIT_0 = 0xB69,   /* the yellow coin count digits 0..9 */
     RES_CP_COIN_PANEL = 0xBD4,     /* tpl2_cp_002.tpl: the versus coin panel */
     RES_CP_COIN_PANEL_END = 0xBD5,
@@ -435,6 +438,10 @@ enum FlowSprite {
     RES_CARDINFO_URA_STAR = 0x15F4, /* a star reading "ウラ" */
     RES_CARDINFO_URA_STAR_GLOW = 0x15FE,
     RES_CARDINFO_WINDOW = 0x1599,      /* the card info page's frame */
+    RES_PLATE_GREEN = 0x192A,          /* tpl2_JP_sp_plate02.tpl */
+    RES_PLATE_BLUE = 0x1E86,           /* tpl2_sp_plate03.tpl */
+    RES_PLATE_BLUE_LARGE = 0x1E88,     /* tpl2_sp_plate04.tpl */
+    RES_CARD_IMG_01 = 0x1D08,          /* tpl2_sp_card_img01.tpl: Mario and Pac-Man karts */
     RES_CARDINFO_ROUND_STARS = 0x15C8, /* the stars 1-4 of a cup's rounds */
     RES_CARDINFO_ROUND_STARS_ON = 0x15FD, /* the same in orange: every round cleared */
     RES_CARDINFO_CHOICE_FRAME = 0x15D2,

@@ -36,7 +36,7 @@ NetJoinPopup::NetJoinPopup() {
     ResCtrl rc;
     boxes[2] = rc.MakeDim();
     rc.Clear();
-    rc.resId = 0x1E88;
+    rc.resId = RES_PLATE_BLUE_LARGE;
     rc.Show(320.0f, 250.0f, 1.0f);
     boxes[0] = new SpriteBox(&rc, 2);
     boxes[0]->SetActive(0);
