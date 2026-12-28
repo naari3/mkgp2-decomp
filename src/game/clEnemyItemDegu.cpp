@@ -40,6 +40,9 @@ inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, 
 }
 extern "C" void EnemyItemDegu_ResetItemCycle() { g_deguItemIndex = 0; }
 
+/* Once a frame after the start: tries to use the held item; once used and
+ * the kart can take a new one, the item slot is free again and the target
+ * lock released. grantedItem is the used item for this one frame. */
 void clEnemyItemDegu::Tick() {
     RaceContextSlot *slot;
     RaceContextSlot *link;
@@ -122,6 +125,9 @@ clEnemyItemDegu::clEnemyItemDegu(KartDriver *o, KartVisual *a, int b, int c)
 
 clEnemyItemDegu::~clEnemyItemDegu() {}
 
+/* Uses the held item on targetId when the kart can. In versus the host
+ * decides and passes the target to the guests through the item slot, and a
+ * guest fires when it sees one. Outside versus the target is locked first. */
 void clEnemyItemDegu::Update() {
     RaceContextSlot *src;
     RaceContextSlot *dst;
