@@ -143,14 +143,13 @@ inline void HudResSet::Draw() {
 }
 
 /* ASSUMED function boundaries: the steps of Update. The float pool starts
- * with 90 and the int-to-float constant (Record_SpawnSpark), then 180, 0
+ * with 90 and the int-to-float constant (clCSResultChallenge::SpawnRecordSpark), then 180, 0
  * (clCSResultChallenge::WaitRecordExit) and 160 (clCSResultChallenge::WaitRecordIntro), in front of the HudManager
  * functions' literals; the rise's 60 200 550 30 70 108 0.75 138 stand
  * between HudResSet::AnimExtra's and Draw's. -inline deferred
  * compiles the file from the bottom up, so these were ordinary functions at
  * those places, expanded into Update by automatic inlining and dropped by
  * the linker. The names are ours. */
-static void Record_SpawnSpark(clCSResultChallenge *self);
 
 inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     int idx;
@@ -405,11 +404,11 @@ void clCSResultChallenge::RiseRecord() {
         cy = 550.0f * LUTTrig_CosDeg(90.0f * (t / 60.0f)) + 200.0f;
         rotSpeed = 30.0f;
         if ((frame & 3) == 0) {
-            Record_SpawnSpark(this);
+            SpawnRecordSpark();
         }
     } else if (t < 70.0f) {
         if ((frame & 3) == 0) {
-            Record_SpawnSpark(this);
+            SpawnRecordSpark();
         }
     } else if (t < 108.0f) {
         rotSpeed -= 0.75f;
@@ -590,14 +589,14 @@ void clCSResultChallenge::WaitRecordExit() {
 
 /* Starts a spark at a random point 90 from the coin, in the first free of the
  * five. */
-static void Record_SpawnSpark(clCSResultChallenge *self) {
+void clCSResultChallenge::SpawnRecordSpark() {
     int i;
     for (i = 0; i < 5; i++) {
-        if (self->sparks[i].life < 0) {
+        if (sparks[i].life < 0) {
             float ang = rand() % 360;
-            self->sparks[i].x = 90.0f * LUTTrig_SinDeg(ang) + self->cx;
-            self->sparks[i].y = 90.0f * LUTTrig_CosDeg(ang) + self->cy;
-            self->sparks[i].life = 0;
+            sparks[i].x = 90.0f * LUTTrig_SinDeg(ang) + cx;
+            sparks[i].y = 90.0f * LUTTrig_CosDeg(ang) + cy;
+            sparks[i].life = 0;
             return;
         }
     }
