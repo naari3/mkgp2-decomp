@@ -3,8 +3,8 @@
 
 #include "game/types/Vec.h"
 
-/* Merged from 14 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* An effect model slot of VfxSlot.cpp: the layout of SpriteSlot up to
+ * 0x64, then its draw callback and a fixed position. */
 typedef struct VfxSlot VfxSlot;
 struct VfxSlot {
     /* 0x000 */ unsigned char active;  /* also: flags */

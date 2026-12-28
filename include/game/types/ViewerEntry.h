@@ -3,8 +3,8 @@
 
 #include "game/types/stCSItemData.h"
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* One row of g_itemViewerEntries (ItemViewer.cpp): a model file and its
+ * transform. */
 typedef struct ViewerEntry ViewerEntry;
 struct ViewerEntry {
     /* 0x000 */ const char *file;

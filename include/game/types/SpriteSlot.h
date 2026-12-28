@@ -1,8 +1,9 @@
 #ifndef GAME_TYPES_SPRITESLOT_H
 #define GAME_TYPES_SPRITESLOT_H
 
-/* Merged from 14 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* An item or effect model with its animation state, colour, UV offset
+ * and bound matrix (SpriteSlot.cpp). VfxSlot has the same first 0x64
+ * bytes. */
 struct clNormal3D;
 typedef struct SpriteSlot SpriteSlot;
 
