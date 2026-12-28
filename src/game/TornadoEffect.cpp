@@ -983,7 +983,7 @@ void TornadoEffect_RenderCallback(void *e) {
 }
 
 /* TornadoEffect::TornadoEffect @ 0x80056EC0 (size 0x5C). The three Vec3c members have
- * an empty destructor (the shared Vec3c_Dtor), which gives the exception
+ * an empty destructor (the shared Vec3c::~Vec3c), which gives the exception
  * table its destroy-member actions. */
 TornadoEffect::TornadoEffect(unsigned char kind, KartDriver *drv, float x, float y, int character,
                              unsigned char tireEffects, float z) {

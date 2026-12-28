@@ -9,14 +9,14 @@
 #include "game/clLineManager.h"
 #include "game/GameIds.h"
 #include "game/PathCursor.h"
+#include "game/types/operator_new.h"
+#include "game/PathData.h"
 /* The path given for a round outside the course table: one point. */
 int kDummyOnePointPath[8] = {
     1, 0, 0, 0, -1, 0, 0, 0
 };
 /* clLineManager::GetPath (clLineManager.cpp) takes two arguments; this caller
  * passes the reverse flag as a third one, so it keeps its own prototype. */
-#include "game/types/operator_new.h"
-#include "game/PathData.h"
 PathData *g_pathFollowerGlobalAlloc;
 
 /* AISystem::RenderAll calls this after clEnemyThink::Render for each kart, with

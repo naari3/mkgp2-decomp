@@ -50,11 +50,9 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
 - **Files the PC port patches** (naari3/mkgp2-pc `port/patches/`): a change
   there breaks the next upstream sync of the port unless it is needed. Look
   for the file in the port's patches first.
-- **Marks we recommend keeping; naari3 has not decided yet**: the uncalled
-  stand-in functions that only place strings
-  (`include/game/types/StrippedHeaderFunction.h`, used by clResultType00/01/02,
-  resultscene and clGame.cpp) and LavaSplash's stand-in classes. Gone since:
-  the stand-ins of clMiyazaki and clMnYesNoWindow (12-24), clCSSceneAccoladeTA
+- **Marks we recommend keeping; naari3 has not decided yet**: LavaSplash's
+  stand-in classes. Gone since: StrippedHeaderFunction.h (12-28, not needed
+  with the real headers), the stand-ins of clMiyazaki and clMnYesNoWindow (12-24), clCSSceneAccoladeTA
   (12-25), csSceneCoinMilage (1c51a283e, a0d848c08) and CardCreate_Page
   (c3e01daf7, 617f3b8c7): every string had a real place, see
   docs/thread_tips.md. The evidence is in `docs/notes/open_work_history.md`
@@ -620,8 +618,8 @@ used to force an order.
   a same-unit function, hand unrolled loop, value class); it reads as the
   older compiler's unroller.
 - **clRsCard.cpp + CardPrintFlow.cpp**: joined 12-27 (docs/thread_tips.md,
-  "clRsCard.cpp and CardPrintFlow.cpp joined"). Open: clRsCardT1::Finish
-  still sits in clRsContinue.cpp.
+  "clRsCard.cpp and CardPrintFlow.cpp joined").
+  clRsCardT1::Finish joined it 12-28.
 - **The caption strings at the head of sdata2_806DBFE0.c (RsContinue00)**
   (" ", "%d00円", "作る", "する", "しない", "Please") are the short literals of
   the caption tables, as in clFlowCard.cpp, which owns its pool since 12-25
@@ -735,9 +733,7 @@ compiler. Method for all of them: read the target's extab (generation order)
 next to its text order; under `-sym on` each file gets its own .text in the
 order its first function was generated (thread_tips "car.cpp under -sym on").
 
-| Unit | What is declared | Entries |
-|---|---|---|
-| clResultType00, clResultType01, clResultType02, resultscene, clGame.cpp | StrippedHeaderFunction stand-in (thunk / static initializer placement) | 5 units |
+None left since 12-28.
 
 ## Pool order above 0x801D0000 (lane 1, 12-23; checked 12-27, lane 3)
 

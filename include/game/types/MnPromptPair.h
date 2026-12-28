@@ -22,7 +22,7 @@ struct MnPromptPair {
      * type 0 (resource 0x88D, the yes/no window) or type 1 (0x88E, the
      * message window). */
     void ShowPedal();
-    void ShowPedalAlt();
+    void ShowPedalForMessage();
     void Draw();
     void Update();
 };

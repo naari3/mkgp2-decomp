@@ -14,18 +14,17 @@
 #include "game/types/operator_new.h"
 #include "game/types/clMenuInput.h"
 #include "game/types/FlowPanel.h"
+#include "game/types/clSceneInterface.h"
+#include "game/RankLog.h"
+#include "game/clGame.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
 
 extern "C" {
 #include "game/RoundResult.h"
 #include "game/PlayStats.h"
 }
 
-#include "game/types/clSceneInterface.h"
-#include "game/RankLog.h"
-#include "game/clGame.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clRankLog.h"
-#include "game/types/clMenuInput.h"
 class clRankLog;
 
 struct clCSSceneNextRaceGP : clSceneInterface {

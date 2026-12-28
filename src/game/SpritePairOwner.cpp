@@ -2,6 +2,7 @@
  * drawn as one, positioned together and faded in or out. */
 #include "game/SpritePairOwner.h"
 #include "game/types/ResCtrl.h"
+#include "game/types/SpritePairOwner.h"
 extern "C" {
 void SpritePairOwner::SetBackHandleActive(unsigned char on) {
     if (handles[0] >= 0) {
@@ -46,7 +47,6 @@ void SpritePairOwner::Draw() {
 }
 }
 
-#include "game/SpritePairOwner.h"
 void SpritePairOwner::Tick() {
     alpha += speed;
     if (alpha > 1.0f) {
@@ -77,7 +77,6 @@ void SpritePairOwner::Reset() {
 }
 
 /* SpritePairOwner: alpha fade speed per tick. */
-#include "game/types/SpritePairOwner.h"
 
 extern "C" {
 void SpritePairOwner::FadeOut() { speed = -0.1f; }

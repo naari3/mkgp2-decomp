@@ -8,6 +8,7 @@
 #include "game/types/PlayerData.h"
 #include "game/types/clCardErrCheck.h"
 #include "game/clCardErrCheck.h"
+#include "game/types/clMnCardClasses.h"
 
 extern "C" {
 extern int g_cardErrorCode;
@@ -15,8 +16,6 @@ extern int g_cardErrorAction;
 #include "game/Debug.h"
 #include "game/Sci2CardRW.h"
 }
-
-#include "game/types/clMnCardClasses.h"
 
 void clCardErrCheck::DrawScenes() {
     list->Draw();
@@ -185,7 +184,7 @@ extern "C" int CardErr_CheckRead(int code) {
     return g_cardErrorAction;
 }
 
-extern "C" int CardErr_CheckPing(void) {
+extern "C" int CardErr_CheckCancel(void) {
     int code = Sci2Card_GetPrintErrorCode();
     g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
@@ -198,7 +197,7 @@ extern "C" int CardErr_CheckPing(void) {
         return g_cardErrorAction;
     }
     if (code != CARDRW_OK) {
-        card_send_ping_cmd_init();
+        card_send_cancel_cmd_init();
         g_cardErrorAction = CARDACT_RETRY;
     }
     return g_cardErrorAction;

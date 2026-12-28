@@ -6,12 +6,12 @@
 #include "game/DisplayBuffer.h"
 #include "game/types/TEXDescriptor.h"
 #include "game/types/TEXHeader.h"
+#include "game/clGame.h"
 extern "C" {
 TEXPalette g_displayBufferEntries[4];
 TEXDescriptor g_displayBufferLinks[4];
 TEXHeader g_displayBufferStates[4];
 }
-#include "game/clGame.h"
 
 /* Out of range [0, 3]: the current display buffer. */
 extern "C" TEXPalette *DisplayBuffer_GetByIndex(int idx) {

@@ -10,6 +10,9 @@
 #include "game/clNormal3D.h"
 #include "game/types/clMnPedalTasks.h"
 #include "game/GameIds.h"
+#include "game/types/clCamera.h"
+#include "game/types/LObjList.h"
+#include "game/types/clNormal3D.h"
 
 extern "C" {
 /* The background files, the wheel and pedal animation steps and the time
@@ -110,13 +113,6 @@ struct clMnHandleFont {
         y = py;
     }
 };
-
-
-
-
-#include "game/types/clCamera.h"
-#include "game/types/LObjList.h"
-#include "game/types/clNormal3D.h"
 
 /* Character-class 3D badge (vtable __vt__12clMnBackTask). */
 struct clMnBackTask : clMnTaskInterface {
@@ -526,8 +522,6 @@ extern "C" clMnPedalSprTask *clMnPedalSprTask_Create(int type, int layer, int id
  * clMnTimeSprTask timer display tasks @ 0x801FEBD8..0x801FF670.
  */
 
-
-
 /* Reuse the original RTTI records through the CW cast runtime. */
 
 static inline clMnTimeLightsSpr *CastCountdownDot(clMnTaskInterface *task) {
@@ -545,7 +539,6 @@ static inline clMnTimeNumSpr *CastCountdownDigit(clMnTaskInterface *task) {
         }                                           \
         res = kPedalAnimSteps[i].resId;                \
     }
-
 
 /* Deferred definitions follow reverse target address order. */
 void clMnPedalSprTask::Finish() { delete this; }

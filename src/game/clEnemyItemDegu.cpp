@@ -8,6 +8,10 @@
 #include "game/types/KartDriver.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
+#include "game/types/clEnemyItemDegu.h"
+#include "game/clNormal3D.h"
+#include "game/AIItemSlot.h"
+#include "game/clGame.h"
 extern "C" {
 #include "game/RaceContext.h"
 int g_deguItemIndex;
@@ -16,10 +20,6 @@ int g_deguItemIndex;
 #include <dolphin/mtx.h>
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
-#include "game/types/clEnemyItemDegu.h"
-#include "game/clNormal3D.h"
-#include "game/AIItemSlot.h"
-#include "game/clGame.h"
 inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, int c) {
     kart = (KartDriver *)o;
     tornado = a;

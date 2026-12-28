@@ -72,23 +72,6 @@ struct NamCamSessionHolder {
 };
 
 
-/* Plain access view of clEzNamCam2 for the helper functions. */
-struct NamCamFlow {
-    void *vptr;
-    unsigned char finished;
-    char pad05[3];
-    NamCamSession *capture;
-    int player;
-    clIntCounter *fade;
-    int color;
-    int timer;
-    unsigned char camera;
-    char pad1D[3];
-    int state;
-    clMnTaskManager *list;
-    TextManager *text;
-};
-
 struct NamCamScaleHolder {
     clFloatCounter *p;
     NamCamScaleHolder(clFloatCounter *q) : p(q) {}
@@ -129,7 +112,7 @@ struct NamCamText : TextManager {
 /* The photo-taking scene. */
 class clEzNamCam2 : public clNamcamMenuInterface {
 public:
-    /* state: Update's steps (clEzNamCam2, the helpers' view, has it too) */
+    /* state: Update's steps */
     enum State {
         STATE_FADE_IN = 0,
         STATE_COUNTDOWN = 1,   /* TickCountdown; without a camera it skips to REVIEW */

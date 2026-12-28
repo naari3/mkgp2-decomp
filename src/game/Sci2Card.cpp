@@ -4,7 +4,7 @@
  * singleton, Tick (the link state machine), then the command senders and
  * the reply tests. The method names are guesses; the senders are named after
  * how the game uses each command (the list in types/Sci2Card.h).
- * The file is built -use_lmw_stmw on (SendCmdRegister and
+ * The file is built -use_lmw_stmw on (SendCmdPrintLine and
  * SendTrackData save five or more registers with stmw; the other functions
  * save four or fewer and get single stores either way).
  */
@@ -226,30 +226,30 @@ void Sci2Card::Tick()
 
 /* The command senders. Each builds its frame into m_txBuf and queues it for
  * Tick (StartCommand); they refuse while a command is still running. */
-unsigned char Sci2Card::SendCmdPing()
+unsigned char Sci2Card::SendCmdCancel()
 {
-    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_PING, 0, 0) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_CANCEL, 0, 0) == 1) {
         StartCommand();
         return 1;
     }
     return 0;
 }
 
-unsigned char Sci2Card::SendCmdPrint(int len, const void *text)
+unsigned char Sci2Card::SendCmdRegisterFont(int page, const void *glyphs)
 {
     unsigned char *buf;
 
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    if (len < 1 || len > 150) {
+    if (page < 1 || page > 150) {
         return 0;
     }
     buf = new unsigned char[0x49];
     memset(buf, 0, 0x49);
-    buf[0] = len;
-    memcpy(buf + 1, text, 0x48);
-    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_PRINT, buf, 0x49) == 1) {
+    buf[0] = page;
+    memcpy(buf + 1, glyphs, 0x48);
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_REGISTER_FONT, buf, 0x49) == 1) {
         StartCommand();
         delete[] buf;
         return 1;
@@ -292,8 +292,8 @@ unsigned char Sci2Card::SendCmdErase(int last, int first)
     return 0;
 }
 
-unsigned char Sci2Card::SendCmdRegister(const char *name, unsigned char kind, unsigned char flagA,
-                                        unsigned char flagB)
+unsigned char Sci2Card::SendCmdPrintLine(const char *text, unsigned char line, unsigned char last,
+                                         unsigned char highlight)
 {
     int len;
     unsigned char *buf;
@@ -302,25 +302,25 @@ unsigned char Sci2Card::SendCmdRegister(const char *name, unsigned char kind, un
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    len = strlen(name) + 3;
+    len = strlen(text) + 3;
     if (len > 0xF6) {
         return 0;
     }
     buf = new unsigned char[len + 1];
     memset(buf, 0, len + 1);
-    if (flagA == 1) {
+    if (last == 1) {
         buf[0] = '0';
     } else {
         buf[0] = '1';
     }
-    if (flagB == 1) {
+    if (highlight == 1) {
         buf[1] = '0';
     } else {
         buf[1] = '1';
     }
-    buf[2] = kind;
-    memcpy(buf + 3, name, strlen(name));
-    ok = BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_REGISTER, buf, len);
+    buf[2] = line;
+    memcpy(buf + 3, text, strlen(text));
+    ok = BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_PRINT_LINE, buf, len);
     delete[] buf;
     if (ok == 1) {
         StartCommand();

@@ -12,16 +12,15 @@
 #include "game/types/ItemHolders.h"
 #include "game/types/clCSAnim.h"
 #include "game/types/stCSItemData.h"
-
-extern "C" {
-#include "game/csAnim.h"
-}
-
 #include "game/types/ItemShowcase.h"
 #include "game/SpriteHandle.h"
 #include "game/KartPreview.h"
 #include "game/ItemTables.h"
 #include "game/clGame.h"
+
+extern "C" {
+#include "game/csAnim.h"
+}
 
 ItemShowcase::~ItemShowcase() {
     if (model != 0) {

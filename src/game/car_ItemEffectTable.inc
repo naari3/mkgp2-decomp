@@ -429,168 +429,134 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
     }
 }
 
-inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__15ItemEffectTableFv */
-    clCarObject *own2;
-    clCarObject *own;
-    struct clEffectSteering *est2;
-    struct clEffectSteering *est;
-    struct clEffectSpeed *speed2;
-    struct clEffectSpeed *speed1;
-    unsigned char kc;
-    ItemLaneRunCursor *cursor;
-    int id;
-    ItemLaneRunCursor *other;
-    unsigned int expired;
-    unsigned int i;
-
-    if (this->hitGuardFrames > 0) {
-        this->hitGuardFrames = this->hitGuardFrames - 1;
+/* Count the lane down by one frame. */
+inline int ItemEffectLane::Tick() {
+    if (itemId < 0) return LANE_EMPTY;
+    if (timer > 0) {
+        timer--;
+        if (timer <= 0) return LANE_ENDED;
     }
-    this->TickStatus();
-    /* fakematch (byte offset): the lanes are walked through a view based at the table, 0x28 bytes before lanes[0], stepped by 0x18. natural: &this->lanes[i] / &this->lanes[n], or a cursor started at lanes and incremented. 12-27, lane 1: both change the code. this->lanes[i] / this->lanes[n] written out at every use (no row pointer) differs only in registers: the walker lands in r31 where the target has r27; the same with int i or i and expired declared first. */
-    cursor = (ItemLaneRunCursor *)this;
-    expired = 0;
-    for (i = 0; i < 2; i++) {
-        int state;
+    return LANE_RUNNING;
+}
 
-        if (cursor->itemId < 0) {
-            state = 0;
-        } else if (cursor->timer > 0 && (cursor->timer = cursor->timer - 1, cursor->timer <= 0)) {
-            state = 2;
-        } else {
-            state = 1;
-        }
-        if (state != 1) {
-            expired += 1;
-        }
-        if (state == 2) {
-            id = cursor->itemId;
-            speed1 = this->speed;
-            est = this->steering;
-            own = this->owner;
-            if (id >= 0) {
-                own->tornado.get()->ClearItemVisual(id);
-                own->audio.get()->StopSEByItemId(id);
-                own->driver->itemBus->ApplyItemEventClear(id);
-                est->ReleaseAndClear();
-                speed1->Stop();
-                own->camera.get()->SetHeightOffset(0.0f);
-                cursor->itemId = -1;
-                cursor->timer = -1;
-                cursor->desc = 0;
-                cursor->itemObj = 0;
-                cursor->mode = 0;
-                cursor->blend = 1.0f;
+/* Start what the lane's descriptor does to the kart: steering, speed, camera
+ * and its own function. isPrimary is 0 when the lane starts again because the
+ * lane above it ended. ItemEffect_Dispatch has the same statements written out:
+ * with this call in it, two registers of the steering part swap (23 lines). */
+inline void ItemEffectLane::ApplyEffects(clCarObject *owner, struct clEffectSteering *steering,
+                                         struct clEffectSpeed *speed, unsigned char kind, int isPrimary) {
+    if (timer >= 0 && itemId >= 0) {
+        float scale;
+        const ItemEffectDesc *effect = desc;
+        float side = blend;
+        int steer = effect->steerKind;
+        if (steer != 0 && kind != 0) {
+            scale = effect->steerScale;
+            float amount = scale * side;
+            switch (steer) {
+            case ITEMSTEER_LOCK:
+                steering->InitForLock(effect->steerDuration, amount);
+                break;
+            case ITEMSTEER_VIBRATE:
+                steering->InitForVibrate(effect->steerDuration, amount, effect->steerArg1);
+                break;
+            case ITEMSTEER_VIBRATE_UNTIMED:
+                steering->InitForVibrate_Untimed(effect->steerDuration, amount);
+                break;
+            case ITEMSTEER_VISCOSITY_UNIFORM:
+                steering->InitForViscosity_Uniform(effect->steerDuration, amount, effect->steerArg1);
+                break;
+            case ITEMSTEER_VISCOSITY:
+                steering->InitForViscosity(effect->steerDuration, amount, effect->steerArg1, effect->steerArg2, effect->steerArg3, effect->steerArg4);
+                break;
+            case ITEMSTEER_SPLIT:
+                steering->InitForSplit((int)scale, effect->steerDuration);
+                break;
+            case ITEMSTEER_SHAKE:
+                steering->InitForShake(effect->steerDuration, amount, effect->steerArg1, effect->steerArg2);
+                break;
+            case ITEMSTEER_SCALE:
+                steering->InitForScale(effect->steerDuration, scale);
+                break;
+            case ITEMSTEER_DELAY:
+                steering->InitForDelay((int)scale, effect->steerDuration);
+                break;
             }
-            {
-                int n = i - 1;
-                if (n >= 0) {
-                    kc = this->laneKindC;
-                    speed2 = this->speed;
-                    est2 = this->steering;
-                    other = (ItemLaneRunCursor *)((char *)this + n * 0x18);
-                    own2 = this->owner;
-                    if (other->itemId >= 0) {
-                        if (other->timer >= 0 && other->itemId >= 0) {
-                            const ItemEffectDesc *d2;
-                            float blendv;
-                            int steer;
-
-                            d2 = other->desc;
-                            blendv = other->blend;
-                            steer = d2->steerKind;
-                            if (steer != 0 && kc != 0) {
-                                float scale = d2->steerScale;
-                                float prod = scale * blendv;
-                                switch (steer) {
-                                case ITEMSTEER_LOCK:
-                                    est2->InitForLock(d2->steerDuration, prod);
-                                    break;
-                                case ITEMSTEER_VIBRATE:
-                                    est2->InitForVibrate(d2->steerDuration, prod, d2->steerArg1);
-                                    break;
-                                case ITEMSTEER_VIBRATE_UNTIMED:
-                                    est2->InitForVibrate_Untimed(d2->steerDuration, prod);
-                                    break;
-                                case ITEMSTEER_VISCOSITY_UNIFORM:
-                                    est2->InitForViscosity_Uniform(d2->steerDuration, prod, d2->steerArg1);
-                                    break;
-                                case ITEMSTEER_VISCOSITY:
-                                    est2->InitForViscosity(d2->steerDuration, prod, d2->steerArg1, d2->steerArg2, d2->steerArg3, d2->steerArg4);
-                                    break;
-                                case ITEMSTEER_SPLIT:
-                                    est2->InitForSplit((int)scale, d2->steerDuration);
-                                    break;
-                                case ITEMSTEER_SHAKE:
-                                    est2->InitForShake(d2->steerDuration, prod, d2->steerArg1, d2->steerArg2);
-                                    break;
-                                case ITEMSTEER_SCALE:
-                                    est2->InitForScale(d2->steerDuration, scale);
-                                    break;
-                                case ITEMSTEER_DELAY:
-                                    est2->InitForDelay((int)scale, d2->steerDuration);
-                                    break;
-                                }
-                            }
-                            d2 = other->desc;
-                            if (d2->speedKind != 0) {
-                                switch (d2->speedKind) {
-                                case ITEMSPEED_SPEED:
-                                    speed2->ApplySpeedScale(d2->speedSeconds, d2->speedValue);
-                                    break;
-                                case ITEMSPEED_GRIP:
-                                    speed2->ApplyGripScale(d2->speedSeconds, d2->speedValue);
-                                    break;
-                                }
-                            }
-                            {
-                                const ItemEffectDesc *d4 = other->desc;
-                                int camk = d4->camKind;
-                                if (camk != 0 && kc != 0) {
-                                    float fxTime = d4->camDuration;
-                                    switch (camk) {
-                                    case ITEMCAM_SPIN:
-                                        own2->camera.get()->TriggerSpinFlash();
-                                        own2->tornado.get()->SetSquashY(0.5f);
-                                        break;
-                                    case ITEMCAM_FADE: {
-                                        clScreenEffect *cam;
-                                        if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
-                                            cam = 0;
-                                        }
-                                        cam->Start(fxTime, SCREENFX_FADE);
-                                        break;
-                                    }
-                                    case ITEMCAM_FLASH: {
-                                        clScreenEffect *cam;
-                                        if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
-                                            cam = 0;
-                                        }
-                                        cam->Start(fxTime, SCREENFX_FLASH);
-                                        break;
-                                    }
-                                    }
-                                }
-                            }
-                            {
-                                const ItemEffectDesc *d5 = other->desc;
-                                void *io = other->itemObj;
-                                ItemEffectApplyFn fnp = d5->onApply;
-                                if (fnp != 0) {
-                                    fnp(d5, own2, est2, speed2, io, kc, 0);
-                                }
-                            }
-                        }
-                        own2->tornado.get()->SetSecondaryItemVisual(other->itemId, 1);
+        }
+        effect = desc;
+        if (effect->speedKind != 0) {
+            switch (effect->speedKind) {
+            case ITEMSPEED_SPEED:
+                speed->ApplySpeedScale(effect->speedSeconds, effect->speedValue);
+                break;
+            case ITEMSPEED_GRIP:
+                speed->ApplyGripScale(effect->speedSeconds, effect->speedValue);
+                break;
+            }
+        }
+        {
+            const ItemEffectDesc *d4 = desc;
+            int camk = d4->camKind;
+            if (camk != 0 && kind != 0) {
+                float fxTime = d4->camDuration;
+                switch (camk) {
+                case ITEMCAM_SPIN:
+                    owner->camera.p->TriggerSpinFlash();
+                    owner->tornado.p->SetSquashY(0.5f);
+                    break;
+                case ITEMCAM_FADE: {
+                    clScreenEffect *cam;
+                    if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
+                        cam = 0;
                     }
+                    cam->Start(fxTime, SCREENFX_FADE);
+                    break;
+                }
+                case ITEMCAM_FLASH: {
+                    clScreenEffect *cam;
+                    if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
+                        cam = 0;
+                    }
+                    cam->Start(fxTime, SCREENFX_FLASH);
+                    break;
+                }
                 }
             }
         }
-        cursor = (ItemLaneRunCursor *)((char *)cursor + 0x18);
+        {
+            const ItemEffectDesc *d5 = desc;
+            void *io = itemObj;
+            ItemEffectApplyFn onApply = d5->onApply;
+            if (onApply != 0) {
+                onApply(d5, owner, steering, speed, io, kind, isPrimary);
+            }
+        }
     }
-    if (expired == 2) {
-        this->effectItemId = -1;
+}
+
+/* The lane above this one ended: show and apply this one's item again. */
+inline void ItemEffectLane::Resume(clCarObject *owner, struct clEffectSteering *steering,
+                                   struct clEffectSpeed *speed, unsigned char kind) {
+    if (itemId >= 0) {
+        ApplyEffects(owner, steering, speed, kind, 0);
+        owner->tornado.p->SetSecondaryItemVisual(itemId, 1);
     }
+}
+
+inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__15ItemEffectTableFv */
+    if (hitGuardFrames > 0) hitGuardFrames--;
+    TickStatus();
+    unsigned int ended = 0;
+    for (unsigned int i = 0; i < 2; i++) {
+        int state = lanes[i].Tick();
+        if (state != LANE_RUNNING) ended++;
+        if (state == LANE_ENDED) {
+            lanes[i].Clear(owner, steering, speed);
+            int below = i - 1;
+            if (below >= 0) lanes[below].Resume(owner, steering, speed, laneKindC);
+        }
+    }
+    if (ended == 2) effectItemId = -1;
 }
 
 static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {

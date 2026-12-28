@@ -1,5 +1,8 @@
-/* clKPBubble (0x8016CC04..0x8016D79C): placed bubbles and their shadow
- * particles. Deferred compilation emits the definitions in reverse source
+/* clKPBubble (0x8016CC04..0x8016D79C): the fireballs of the Bowser castle
+ * course. Each child of the course's KP_castle_KP_fb_null_joint gives one
+ * fireball its three points; it leaps out of the lava and back (a lava
+ * splash at both ends), drawn as red_sphere.dat inside an animated
+ * bubble_fire.dat, with a trail of bubble_fire_drop.dat billboards. Deferred compilation emits the definitions in reverse source
  * order. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
@@ -70,7 +73,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     if (count == 0) {
         return;
     }
-    slots = new BoxSlot[count];
+    slots = new FireballSlot[count];
     if (!slots) {
         count = 0;
         return;
@@ -111,10 +114,10 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
         slots[i].cooldown = 0;
         slots[i].randIdx = 0;
         for (k = 0; k < 10; ++k) {
-            slots[i].shadows[k].pos.x = 0.0f;
-            slots[i].shadows[k].pos.y = 0.0f;
-            slots[i].shadows[k].pos.z = 0.0f;
-            slots[i].shadows[k].scale = 0.0f;
+            slots[i].drops[k].pos.x = 0.0f;
+            slots[i].drops[k].pos.y = 0.0f;
+            slots[i].drops[k].pos.z = 0.0f;
+            slots[i].drops[k].scale = 0.0f;
         }
     }
 }
@@ -136,7 +139,7 @@ clKPBubble::~clKPBubble() {
 }
 
 void clKPBubble::Update() {
-    BoxSlot *it;
+    FireballSlot *it;
     int i;
     int spawned;
     Vec d;
@@ -176,25 +179,25 @@ void clKPBubble::Update() {
 
         spawned = 0;
         for (i = 0; i < 10; i++) {
-            if (it->shadows[i].scale > 0.0f) {
-                it->shadows[i].scale = it->shadows[i].scale - 0.1f;
-                if (it->shadows[i].scale < 0.0f) {
-                    it->shadows[i].scale = 0.0f;
+            if (it->drops[i].scale > 0.0f) {
+                it->drops[i].scale = it->drops[i].scale - 0.1f;
+                if (it->drops[i].scale < 0.0f) {
+                    it->drops[i].scale = 0.0f;
                 }
             } else if (it->delay == 0 && spawned < 1 && it->cooldown == 0) {
-                it->shadows[i].scale = 0.5f * g_randTable48[it->randIdx] + 1.0f;
+                it->drops[i].scale = 0.5f * g_randTable48[it->randIdx] + 1.0f;
                 if (++it->randIdx >= 48) {
                     it->randIdx = 0;
                 }
-                it->shadows[i].pos.x = 20.0f * g_randTable48[it->randIdx] + it->pos.x - 10.0f;
+                it->drops[i].pos.x = 20.0f * g_randTable48[it->randIdx] + it->pos.x - 10.0f;
                 if (++it->randIdx >= 48) {
                     it->randIdx = 0;
                 }
-                it->shadows[i].pos.y = 20.0f * g_randTable48[it->randIdx] + it->pos.y - 10.0f;
+                it->drops[i].pos.y = 20.0f * g_randTable48[it->randIdx] + it->pos.y - 10.0f;
                 if (++it->randIdx >= 48) {
                     it->randIdx = 0;
                 }
-                it->shadows[i].pos.z = 20.0f * g_randTable48[it->randIdx] + it->pos.z - 10.0f;
+                it->drops[i].pos.z = 20.0f * g_randTable48[it->randIdx] + it->pos.z - 10.0f;
                 if (++it->randIdx >= 48) {
                     it->randIdx = 0;
                 }
@@ -212,7 +215,7 @@ void clKPBubble::Update() {
 
 void clKPBubble::Draw() {
     int n;
-    BoxSlot *it;
+    FireballSlot *it;
     HSD_DObj *node;
     int i;
 
@@ -259,12 +262,12 @@ void clKPBubble::Draw() {
 
     for (it = slots; it <= &slots[count - 1]; it++) {
         for (i = 0; i < 10; i++) {
-            if (it->shadows[i].scale > 0.0f && Cull_SphereVisible(&it->shadows[i].pos, 10.0f)) {
+            if (it->drops[i].scale > 0.0f && Cull_SphereVisible(&it->drops[i].pos, 10.0f)) {
                 Mtx m;
-                PSMTXScale(m, it->shadows[i].scale, it->shadows[i].scale, it->shadows[i].scale);
-                m[0][3] = it->shadows[i].pos.x;
-                m[1][3] = it->shadows[i].pos.y;
-                m[2][3] = it->shadows[i].pos.z;
+                PSMTXScale(m, it->drops[i].scale, it->drops[i].scale, it->drops[i].scale);
+                m[0][3] = it->drops[i].pos.x;
+                m[1][3] = it->drops[i].pos.y;
+                m[2][3] = it->drops[i].pos.z;
                 ch.PushTransform(m);
             }
         }

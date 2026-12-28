@@ -3,14 +3,16 @@
 #include "game/FlowScene.h"
 #include "game/types/clYTaskInterface.h"
 #include "game/GameIds.h"
+#include "game/types/clCDispInterface.h"
+#include "game/types/CountPos.h"
+#include "game/types/clCoinDisp.h"
+#include "game/SpriteHandle.h"
+#include "game/clGame.h"
 
 extern "C" {
 #include "game/clFloatCntScheduler.h"
 #include "game/Tachometer.h"
 }
-
-#include "game/types/clCDispInterface.h"
-#include "game/types/CountPos.h"
 
 static const CountPos countPos[2][6] = {
     {
@@ -30,10 +32,6 @@ static const CountPos countPos[2][6] = {
         { 607.0f, 450.0f, 1.0f },
     },
 };
-
-#include "game/types/clCoinDisp.h"
-#include "game/SpriteHandle.h"
-#include "game/clGame.h"
 
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)

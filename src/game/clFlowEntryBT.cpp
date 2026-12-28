@@ -15,10 +15,16 @@
 #include "game/types/Sprite.h"
 #include "game/types/ChoicePanel.h"
 #include "game/types/clInputInterface.h"
+#include "game/types/clFlowProcess.h"
+#include "game/types/clFlowEntryBT.h"
+#include "game/BootDispatcher.h"
+#include "game/clFlow.h"
+#include "game/clGame.h"
+#include "game/ChoicePanelInline.h"
+#include "game/MenuInputEnable.h"
 typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
-#include "game/types/clFlowProcess.h"
 
 extern "C" {
 #include "game/types/BackupData.h"
@@ -30,13 +36,6 @@ struct InputManager;
 #include "game/PCBCheck.h"
 #include "game/Sci2CardRW.h"
 }
-
-#include "game/types/clFlowEntryBT.h"
-#include "game/BootDispatcher.h"
-#include "game/clFlow.h"
-#include "game/clGame.h"
-#include "game/ChoicePanelInline.h"
-#include "game/MenuInputEnable.h"
 
 int clFlowEntryBT::Step() {
     SetSyncTarget(FLOW_ENTRY_BT + 1);

@@ -43,10 +43,10 @@ enum Sci2CardCmd {
     SCI2CMD_INIT = 0x10,        /* SendCmdInit: the hardware init page sends it, and the font transfer first */
     SCI2CMD_STATUS = 0x20,      /* SendCmdStatus: asks whether a card is inside (after an eject, at boot) */
     SCI2CMD_OPTIONS = 0x33,     /* SendCmdOptions: (1, 0) reads the card, (0, 1) takes in an inserted card */
-    SCI2CMD_PING = 0x40,        /* SendCmdPing (status) */
+    SCI2CMD_CANCEL = 0x40,      /* SendCmdCancel: stops waiting for a card to be inserted */
     SCI2CMD_TRACK_WRITE = 0x53, /* SendTrackData */
-    SCI2CMD_PRINT = 0x7A,       /* SendCmdPrint */
-    SCI2CMD_REGISTER = 0x7C,    /* SendCmdRegister */
+    SCI2CMD_REGISTER_FONT = 0x7A, /* SendCmdRegisterFont: one page of the receipt font */
+    SCI2CMD_PRINT_LINE = 0x7C,  /* SendCmdPrintLine: one line of the receipt */
     SCI2CMD_ERASE = 0x7D,       /* SendCmdErase: clears printed lines first..last (1..23) */
     SCI2CMD_EJECT = 0x80,       /* Eject */
     SCI2CMD_CLEAN = 0xA0,       /* SendCmdClean */
@@ -60,12 +60,12 @@ typedef struct Sci2Card {
     unsigned char BuildPacket(unsigned char *buf, int *outLen, unsigned char frameType,
                               unsigned char subCmd, unsigned char *data, int dataLen);
     void Tick();
-    unsigned char SendCmdPing();
-    unsigned char SendCmdPrint(int len, const void *text);
+    unsigned char SendCmdCancel();
+    unsigned char SendCmdRegisterFont(int page, const void *glyphs);
     unsigned char SendCmdClean();
     unsigned char SendCmdErase(int last, int first);
-    unsigned char SendCmdRegister(const char *name, unsigned char kind, unsigned char flagA,
-                                  unsigned char flagB);
+    unsigned char SendCmdPrintLine(const char *text, unsigned char line, unsigned char last,
+                                   unsigned char highlight);
     int SendTrackData(const void *data, int len, unsigned char track);
     void GetResponsePayload(void *payload);
     unsigned char ForceFailState();

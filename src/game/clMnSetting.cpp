@@ -3,8 +3,11 @@
 #include "game/singleton.h"
 #include "game/types/clMenuInput.h"
 #include "game/types/operator_new.h"
-typedef unsigned char u8;
 #include "game/clYokome.h"
+#include "game/types/clMnSetting.h"
+#include "game/clMnSetting.h"
+#include "game/BootDispatcher.h"
+typedef unsigned char u8;
 extern "C" {
 #include "game/CupRoundTable.h"
 /* MSL <wchar.h>, which game units do not see; declared with the types this unit passes. */
@@ -12,9 +15,6 @@ void wcsncpy(void *, const void *, int);
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 }
-#include "game/types/clMnSetting.h"
-#include "game/clMnSetting.h"
-#include "game/BootDispatcher.h"
 
 extern "C" { clMnSetting *g_mnSetting; }
 

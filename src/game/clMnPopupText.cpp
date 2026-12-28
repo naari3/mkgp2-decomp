@@ -90,7 +90,7 @@ extern "C" const char kNamCamHintJpLine1[] = "アイテムボタンで好きな�
 
 extern "C" const char kNamCamHintJpLine2[] = "シャッターをきることもできます。";
 
-/* NamCamFlow's shutter hint, two lines (Japanese and English). */
+/* clEzNamCam2's shutter hint, two lines (Japanese and English). */
 extern "C" const char *const g_namCamHintJp[2] = { kNamCamHintJpLine1, kNamCamHintJpLine2 };
 
 extern "C" const char *const g_difficultyNameTextJp[4] = {

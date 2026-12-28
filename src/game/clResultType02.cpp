@@ -1,7 +1,5 @@
 /* clResultType02, the battle result flow:
  * accolade, coin mileage, continue (clRsContinueBT), game over. */
-#define STRIPPED_HEADER_FUNCTION HudAlternate_StrippedHeaderFunction
-#include "game/types/StrippedHeaderFunction.h"
 #include "game/GameIds.h"
 /* Deferred generation: definitions are in reverse target-address order. */
 #include "game/HudFlowPrivate.h"

@@ -13,6 +13,24 @@
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/KartItem.h"
+#include "game/types/KartTuningEntry.h"
+#include "game/types/size_t.h"
+#include "game/types/AIPairRecord.h"
+#include "game/types/AIItemSlot.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/KartDriver.h"
+#include "game/types/operator_new.h"
+#include "game/AIItemSlot.h"
+#include "game/PathCursor.h"
+#include "game/types/clEnemyThink.h"
+#include "game/types/AISystem.h"
+#include "game/EnemyParamAux.h"
+#include "game/types/Vec.h"
+#include "game/types/MtxTypes.h"
+#include "game/types/mtx_fns.h"
+#include "game/types/Vec3c.h"
+#include "game/clNormal3D.h"
+#include "game/car.h"
 class clEnemyThinkBoxInterface {
 public:
     clEnemyThinkBoxInterface();
@@ -61,7 +79,6 @@ public:
 /* 19 TUs merged by tools/merge_tus.py, .text 0x801e93ac..0x801ec404.
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
-#include "game/types/KartTuningEntry.h"
 extern "C" {
 #include "game/EnemyParamAux.h"
 int g_aiStartPhaseFrames;
@@ -72,14 +89,6 @@ int g_pseudoRandomCounter;
 __declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = __sinit_ThinkBoxCreate_cpp;
 }
 
-#include "game/types/size_t.h"
-#include "game/types/AIPairRecord.h"
-#include "game/types/AIItemSlot.h"
-#include "game/ItemEffectBusPrivate.h"
-#include "game/types/KartDriver.h"
-#include "game/types/operator_new.h"
-#include "game/AIItemSlot.h"
-#include "game/PathCursor.h"
 extern "C"{
 AIItemSlot g_aiItemSlots[8];
 AIPairRecord g_aiPairRecords[8];
@@ -123,7 +132,6 @@ extern "C" clEnemyThinkBoxInterface *ThinkBox_Create() {
     return new clEnemyThinkBoxVScli;
 }
 
-#include "game/types/clEnemyThink.h"
 extern "C"{
 #include "game/ThinkBoxCreate.h"
 #include "game/PathData.h"
@@ -132,7 +140,6 @@ extern "C"{
 #include "game/clEnemyParam.h"
 #include "game/clGameMain.h"
 }
-#include "game/types/AISystem.h"
 static inline void ResetPairRecords()
 {
     for (int i = 0; i < 8; i++) {
@@ -226,7 +233,6 @@ AISystem::~AISystem()
     g_pathSystem = 0;
 }
 
-#include "game/EnemyParamAux.h"
 extern "C"{
 #include "game/RaceClock.h"
 static inline void SetSpeed(struct clEnemyThink *ctrl, float min, float max) {
@@ -328,10 +334,6 @@ int PseudoRandom_NextIndex(void) {
 }
 }
 
-#include "game/types/Vec.h"
-#include "game/types/MtxTypes.h"
-#include "game/types/mtx_fns.h"
-#include "game/types/Vec3c.h"
 static inline void FrameVecSubtract(Vec *v, const Vec *p) {
     v->x -= p->x;
     v->y -= p->y;
@@ -530,7 +532,6 @@ void clEnemyThinkBoxGrandPrix::Update() {
     }
 }
 
-#include "game/types/AIItemSlot.h"
 static inline float TuningFactor(int kart) {
     int cup;
     int round;
@@ -808,8 +809,6 @@ float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float ma
 }
 }
 
-#include "game/clNormal3D.h"
-#include "game/car.h"
 extern "C"{
 #include "game/ItemUnlockGrid.h"
 }

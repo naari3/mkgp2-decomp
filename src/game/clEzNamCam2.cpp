@@ -10,6 +10,8 @@
 #include "game/GameIds.h"
 #include "game/NamCamFlow_layout_private.h"
 #include "game/NamCamFlow_missing_private.h"
+#include "game/types/GXStateSaver.h"
+#include "game/Profiler.h"
 
 /* Vertex texture coordinates and positions of the photo quad (written by
  * NamCamImage::Draw), and the photo position and scale. */
@@ -20,8 +22,6 @@ short g_namCamQuadPos[8] __attribute__((aligned(32))) = {0};
 short g_namCamPhotoPosX = 305;
 short g_namCamPhotoPosY = 140;
 float g_namCamFrameScale = 1.0f;
-
-#include "game/types/GXStateSaver.h"
 
 static inline void NamCamAddCountdown(clMnTaskManager *list, int id, int number) {
     list->Add(new clEzNamCamCount(id, number), 0);
@@ -53,7 +53,7 @@ static inline void NamCamDrawBorders() {
     }
 }
 
-static inline void NamCamCopyCapture(NamCamFlow *self) {
+static inline void NamCamCopyCapture(clEzNamCam2 *self) {
     if (self->camera == 1) {
         G2D_End();
         GXTexModeSync();
@@ -61,7 +61,7 @@ static inline void NamCamCopyCapture(NamCamFlow *self) {
         int height = g_backupData.namCamOffsetY;
         void *context = GetDisplayContext(GetDisplayBufferIndex());
         DrawNamCamImage(context,
-            self->capture->buffers.p->pixels, 320, 240, 6,
+            self->capture.p->buffers.p->pixels, 320, 240, 6,
             (unsigned short)((int)lbl_806DA5B4 - width),
             (unsigned short)((int)lbl_806DA5B8 - height),
             (unsigned short)((int)lbl_806DA5BC - width),
@@ -239,15 +239,12 @@ clEzNamCam2::~clEzNamCam2() {
     CardName_ReleaseTexture();
 }
 
-extern "C" NamCamFlow *clEzNamCam2_Create(int player, int mode) {
-    return (NamCamFlow *)new clEzNamCam2(player, mode);
+extern "C" clSceneInterface *clEzNamCam2_Create(int player, int mode) {
+    return new clEzNamCam2(player, mode);
 }
 
 void clEzNamCam2::Destroy() { delete this; }
 
-/* The helpers and Update use the plain view through a cast of this (a local
- * alias moves the first mr below the first load). */
-#define self ((NamCamFlow *)this)
 void clEzNamCam2::DrawLabels() {
     ResCtrl rc;
     int player = GetDisplayBufferIndex();
@@ -255,7 +252,7 @@ void clEzNamCam2::DrawLabels() {
     if (g_localPcbRole >= 2)
         role = ((signed char *)SyncSlot_GetRecv())[player + 0x11];
     rc.Clear();
-    rc.resId = kNamCamIcons[self->player][role];
+    rc.resId = kNamCamIcons[this->player][role];
     rc.Show(lbl_806DA588, lbl_806DA598, lbl_806DA590);
     rc.SetScale(0.75f);
     rc.DrawOnce(1);
@@ -273,23 +270,23 @@ void clEzNamCam2::DrawLabels() {
     rc.Show(kNamCamLabels[2], kNamCamLabels[3], lbl_806DA590);
     rc.DrawOnce(1);
     rc.Clear();
-    if (isEnglishVersion() == 0) rc.resId = kNamCamModes[self->player][0];
-    else rc.resId = kNamCamModes[self->player][1];
+    if (isEnglishVersion() == 0) rc.resId = kNamCamModes[this->player][0];
+    else rc.resId = kNamCamModes[this->player][1];
     rc.Show(lbl_806DA578[0], lbl_806DA578[1], lbl_806DA590);
     rc.DrawOnce(1);
-    TextRenderer_Draw(TextRenderer_GetInstance(), self->text, 1);
+    TextRenderer_Draw(TextRenderer_GetInstance(), text, 1);
 }
 
 void clEzNamCam2::TickCountdown() {
     int time;
     int id;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
-    if (!self->camera) {
-        if (--self->timer <= 0) {
-            self->state = clEzNamCam2::STATE_FLASH;
-            self->timer = g_namCamReviewTime;
-            self->state = clEzNamCam2::STATE_REVIEW;
-            self->color = 0;
+    if (!camera) {
+        if (--timer <= 0) {
+            state = clEzNamCam2::STATE_FLASH;
+            timer = g_namCamReviewTime;
+            state = clEzNamCam2::STATE_REVIEW;
+            color = 0;
         }
         return;
     }
@@ -297,16 +294,16 @@ void clEzNamCam2::TickCountdown() {
     time = 180;
     id = 6;
     do {
-        if (self->timer == time) {
-            NamCamAddCountdown(self->list, id, number);
-            clMnTaskInterface *task = self->list->Find(id);
+        if (timer == time) {
+            NamCamAddCountdown(list.p, id, number);
+            clMnTaskInterface *task = list.p->Find(id);
             if (task) {
                 clEzNamCamCount *counter = dynamic_cast<clEzNamCamCount *>(task);
                 counter->x = lbl_806DA5CC;
                 counter->y = lbl_806DA5D0;
             }
-            NamCamAddCountdown(self->list, id + 1, number);
-            task = self->list->Find(id + 1);
+            NamCamAddCountdown(list.p, id + 1, number);
+            task = list.p->Find(id + 1);
             if (task) {
                 clEzNamCamCount *counter = dynamic_cast<clEzNamCamCount *>(task);
                 counter->x = lbl_806DA5D4;
@@ -317,10 +314,10 @@ void clEzNamCam2::TickCountdown() {
         time -= 60;
         id -= 2;
     } while (number > 0);
-    --self->timer;
+    --timer;
     /* fakematch (regalloc): the time is added to a zero, which gives self one more
      * interference edge. Plain C, but not shown to be the original's wording.
-     * natural: UiSE_TimeVoice(self->timer);
+     * natural: UiSE_TimeVoice(timer);
      * Measured 12-24: the natural call has the target's instructions, the
      * reload of the timer included; only the saved registers are permuted
      * (self in r26 and the list in r31 where the target has self in r31 and
@@ -346,24 +343,24 @@ void clEzNamCam2::TickCountdown() {
      * 12-25 (fable thread): a local that is assigned twice is not folded into
      * the call (docs/thread_tips.md), so the volatile read is gone. `|=` works
      * as `+=` does; `t = t`, `t += 0` and a helper with an unused adjustment
-     * do not. `UiSE_TimeVoice(--self->timer)` also gives every register, but
+     * do not. `UiSE_TimeVoice(--timer)` also gives every register, but
      * passes the value on without the reload (5 lines). No effect: the scene
      * as clEzNamCam2 with its holders, `n * 60` and `n * 2` for time and id,
      * helpers for the end test, and other wordings of clEzNamCamCount's
      * constructor. */
     int voiceTime = 0;
-    voiceTime += self->timer;
+    voiceTime += timer;
     UiSE_TimeVoice(voiceTime);
     bool finish = false;
-    if (self->capture->ready && self->timer <= g_namCamSkipTime && input->IsPressed(0x2000))
+    if (capture.p->ready && timer <= g_namCamSkipTime && input->IsPressed(0x2000))
         finish = true;
-    if (self->timer <= 0) finish = true;
+    if (timer <= 0) finish = true;
     if (finish) {
-        self->state = clEzNamCam2::STATE_FLASH;
-        self->fade->Set(255, 0, 8);
-        self->color = 0xFFFFFF00;
+        state = clEzNamCam2::STATE_FLASH;
+        fade->Set(255, 0, 8);
+        color = 0xFFFFFF00;
         UiSE_NamCamDone();
-        self->list->KillAll();
+        list.p->KillAll();
     }
 }
 
@@ -373,7 +370,6 @@ void clEzNamCam2::TickCountdown() {
  * linker drops its code, table and record; its coordinates, strings and
  * class name stay in the unit's .rodata (0x803BE5A4..0x803BE658). The bodies
  * are ours. */
-#include "game/Profiler.h"
 class clEzNamCamDebug : public clNamcamMenuInterface {
 public:
     clEzNamCamDebug(int player) : clNamcamMenuInterface(player) {}
@@ -401,7 +397,7 @@ void clEzNamCamDebug::Update() {}
  * statement rule). */
 void clEzNamCam2::DrawPrompt() {
     ResCtrl rc;
-    if (self->camera == 1) {
+    if (camera == 1) {
         rc.Clear();
         int japanese = isEnglishVersion();
         int resource = 0x1A8;
@@ -413,7 +409,7 @@ void clEzNamCam2::DrawPrompt() {
         rc.z = lbl_806DA590;
         rc.DrawOnce(1);
     }
-    if (self->camera == 0) {
+    if (camera == 0) {
         rc.Clear();
         int japanese = isEnglishVersion();
         int resource = 0x1A7;
@@ -424,9 +420,9 @@ void clEzNamCam2::DrawPrompt() {
         rc.y = lbl_806DA594;
         rc.z = lbl_806DA590;
         rc.DrawOnce(1);
-    } else if (self->timer <= g_namCamSkipTime) {
-        TextRenderer_Draw(TextRenderer_GetInstance(), self->text + 1, 1);
-        TextRenderer_Draw(TextRenderer_GetInstance(), self->text + 2, 1);
+    } else if (timer <= g_namCamSkipTime) {
+        TextRenderer_Draw(TextRenderer_GetInstance(), text + 1, 1);
+        TextRenderer_Draw(TextRenderer_GetInstance(), text + 2, 1);
     }
 }
 
@@ -437,15 +433,15 @@ void clEzNamCam2::Update() {
     NamCamBuffers *source;
     void *sourcePixels;
     NamCamBuffers *buffer;
-    if (self->finished) return;
+    if (done) return;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     clButtonLamp *sync;
-    switch (self->state) {
+    switch (state) {
     case clEzNamCam2::STATE_FADE_IN:
         sync = clButtonLamp::GetInstance();
         sync->mode[0] = 1;
-        self->fade->Step();
-        if (self->fade->Done()) self->state = clEzNamCam2::STATE_COUNTDOWN;
+        fade->Step();
+        if (fade->Done()) state = clEzNamCam2::STATE_COUNTDOWN;
         break;
     case clEzNamCam2::STATE_COUNTDOWN:
         TickCountdown();
@@ -453,44 +449,44 @@ void clEzNamCam2::Update() {
     case clEzNamCam2::STATE_FLASH:
         sync = clButtonLamp::GetInstance();
         sync->mode[0] = 4;
-        self->fade->Step();
-        if (self->fade->Done()) {
-            self->timer = g_namCamReviewTime;
-            self->state = clEzNamCam2::STATE_REVIEW;
-            self->color = 0;
+        fade->Step();
+        if (fade->Done()) {
+            timer = g_namCamReviewTime;
+            state = clEzNamCam2::STATE_REVIEW;
+            this->color = 0;
         }
         break;
     case clEzNamCam2::STATE_REVIEW:
         sync = clButtonLamp::GetInstance();
         sync->mode[0] = 0;
-        if (self->timer > 0) --self->timer;
-        if (input->IsPressed(0x2500) || self->timer <= 0) {
+        if (timer > 0) --timer;
+        if (input->IsPressed(0x2500) || timer <= 0) {
             SetSyncTarget(FLOW_NAMCAM + 1); /* the photo step's second wait */
-            self->state = clEzNamCam2::STATE_SYNC;
+            state = clEzNamCam2::STATE_SYNC;
         }
         break;
     case clEzNamCam2::STATE_SYNC:
-        if (IsSyncReached()) self->state = clEzNamCam2::STATE_COPY;
+        if (IsSyncReached()) state = clEzNamCam2::STATE_COPY;
         break;
     case clEzNamCam2::STATE_COPY:
-        NamCamCopyCapture(self);
-        self->fade->Set(0, 255, 22);
-        self->state = clEzNamCam2::STATE_FADE_OUT;
+        NamCamCopyCapture(this);
+        fade->Set(0, 255, 22);
+        state = clEzNamCam2::STATE_FADE_OUT;
         break;
     case clEzNamCam2::STATE_FADE_OUT:
-        self->fade->Step();
-        if (self->fade->Done()) self->state = clEzNamCam2::STATE_FINISH;
+        fade->Step();
+        if (fade->Done()) state = clEzNamCam2::STATE_FINISH;
         break;
     case clEzNamCam2::STATE_FINISH:
-        self->finished = 1;
-        self->state = -1;
+        done = 1;
+        state = -1;
         break;
     }
     NamCamDrawBorders();
     DrawLabels();
     DrawPrompt();
-    if (self->state >= clEzNamCam2::STATE_FADE_IN && self->state <= clEzNamCam2::STATE_FLASH) {
-        capture = self->capture;
+    if (state >= clEzNamCam2::STATE_FADE_IN && state <= clEzNamCam2::STATE_FLASH) {
+        capture = this->capture.p;
         static int loadDelay = 0; /* frames to wait before the next capture is loaded */
         if (loadDelay > 0) --loadDelay;
         if (loadDelay <= 0) {
@@ -518,9 +514,9 @@ void clEzNamCam2::Update() {
             loadDelay = 0;
         }
     }
-    self->list->Update();
+    list.p->Update();
     ResCtrl overlay;
-    unsigned int color = self->color | (unsigned char)self->fade->Value();
+    unsigned int color = this->color | (unsigned char)fade->Value();
     overlay.Clear();
     overlay.mode = RESCTRL_TEV_COLOR;
     overlay.SetSize(lbl_806DA580, lbl_806DA584);
@@ -528,7 +524,6 @@ void clEzNamCam2::Update() {
     overlay.SetColor(color);
     overlay.DrawOnce(7);
 }
-#undef self
 
 void clEzNamCam2::Draw() {
     if (!done) {

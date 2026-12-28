@@ -25,26 +25,26 @@ unsigned char Sci2Card_IsCardInReader(void);
 /* 0 while the card R/W is off, idle, halted or out of retries, else 2 (a
  * command is under way). 1 would mean no status bytes, which cannot happen
  * with the pointers it passes. */
-int Sci2Card_PollResponseStatusTri(void);
+int Sci2Card_GetCommandRunning(void);
 void Sci2Card_ResetRetryAndStatus(void);
 unsigned char card_insert_state_machine(void);
 unsigned char card_eject_init(void);
 void card_force_backup_now(void);
 unsigned char card_eject_state_machine(void);
 void card_clear_insert_force_reset(void);
-unsigned char card_ping_state_machine(void);
+unsigned char card_cancel_state_machine(void);
 unsigned char card_read_tick(void);
 int card_rw_get_substate(void);          /* a CardCmdSubStep */
 unsigned char card_rw_kick_state_machine(void);
 unsigned char card_rw_state_machine(void);
 unsigned char card_rw_state_machine_short(void);
 unsigned char card_send_insert_cmd_init(void);
-unsigned char card_send_ping_cmd_init(void);
+unsigned char card_send_cancel_cmd_init(void);
 unsigned char card_send_read_cmd_init(void);
-void Sci2Card_PollAndAdvanceState(void);
-unsigned char CardSession_OnServiceTriggerAbort(void);
-void CardRegister_Session_Tick(void);
-void CardRegister_KickoffArm(void);
+void CardPrint_TickResults(void);
+unsigned char CardPrint_QueueResults(void);
+void CardPrint_TickName(void);
+void CardPrint_QueueName(void);
 unsigned char Sci2Card_WaitStatus(void);
 unsigned char Sci2Card_BeginStatus(void);
 unsigned char Sci2Card_WaitCleanComplete(void);

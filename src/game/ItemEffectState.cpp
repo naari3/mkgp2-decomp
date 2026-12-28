@@ -13,9 +13,10 @@
  * type and kept as a pointer to member function; every frame the test runs
  * over the eight kart slots and the nearest hit becomes the current target.
  *
- * The three `&RearTargetPicker::FindRearTarget_vN` constants of
- * the RearTargetPicker constructor are the 12-byte records at .data 0x803FE078
- * (the compiler writes them in the order the function names them). */
+ * The three member pointers the constructor picks from
+ * (`&RearTargetPicker::FindRangedTarget`, FindTongueTarget and
+ * FindMeleeTarget) are the 12-byte records at .data 0x803FE078 (the
+ * compiler writes them in the order the function names them). */
 
 #include "game/PathCursor.h"
 #include "game/clGame.h"

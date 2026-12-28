@@ -31,17 +31,18 @@
 #include "game/InputJumpMode.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
+#include "game/ItemSelectChildSprite.h"
+#include "game/CreditHud.h"
+#include "game/clEzTopInterface.h"
 
 extern "C" {
 #include "game/speed_curves.h"
 }
 
-#include "game/ItemSelectChildSprite.h"
 static inline void SetWidgetPosition(ItemSelectChildSprite *w, float x, float y) {
     w->x = x;
     w->baseY = y;
 }
-#include "game/CreditHud.h"
 
 extern "C" {
 /* Not from clGame.h: the race setup below writes g_raceCounter twice in a row, which
@@ -81,8 +82,6 @@ const char *DebugOverlay_GetLongRoundLabel(int);
 const char *DebugOverlay_GetDaytimeLabel(int);
 const char *GetCharacterName(int);
 }
-
-#include "game/clEzTopInterface.h"
 
 class clEzTopForText : public clEzTopInterface {
 public:

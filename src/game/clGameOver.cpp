@@ -11,6 +11,7 @@
 #include "game/types/clGameOver.h"
 #include "game/types/clInputInterface.h"
 #include "game/RankLog.h"
+#include "game/clGame.h"
 extern "C" {
 #include "game/RoundResult.h"
 extern int g_gameMode;
@@ -29,7 +30,6 @@ class clRankLog;
 #include "game/PlayStats.h"
 #include "game/types/mem_fns.h"
 }
-#include "game/clGame.h"
 
 clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     SetSyncTarget(SYNC_PLAY_END);

@@ -10,6 +10,8 @@
 #include "game/types/PlayerData.h"
 #include "game/types/Sprite.h"
 #include "game/singleton.h"
+#include "game/TextRenderer.h"
+#include "game/ChoicePanelInline.h"
 extern "C" {
 #include "game/clMnSetting.h"
 #include "game/CardSave_Tick.h"
@@ -19,8 +21,6 @@ extern "C" {
 #include "game/clMnPopup.h"
 #include "game/ContinueScene.h"
 }
-#include "game/TextRenderer.h"
-#include "game/ChoicePanelInline.h"
 static inline void BuyFadeTick(clIntCounter *f) {
     f->Step();
 }

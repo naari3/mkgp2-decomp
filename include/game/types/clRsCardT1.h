@@ -18,7 +18,7 @@ struct clRsCardT1 : clMnTaskInterface {
         PHASE_CLOSE = 14
     };
     virtual ~clRsCardT1(); /* key function: the table is in clRsCard.cpp */
-    virtual void Finish(); /* in clRsContinue.cpp, see there */
+    virtual void Finish() { delete this; }
     virtual void Update();
     virtual void Draw();
     std::auto_ptr<clMnTaskManager> list;

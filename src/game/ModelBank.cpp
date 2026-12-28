@@ -1,6 +1,12 @@
 /* Frees the global model bank and every model pair it holds. */
 #include "game/types/clNormal3D.h"
 #include "game/types/ModelBank.h"
+#include "game/mapobject/mapobject.h"
+#include "game/types/shared_data.h"
+#include "game/types/ObjEntry.h"
+#include "sysdolphin/baselib/aobj.h"
+#include "game/types/ItemModelSet.h"
+#include "game/types/operator_new.h"
 inline ModelPair::~ModelPair() {
     int i;
 
@@ -44,7 +50,6 @@ extern "C" void ModelBank_Destroy(void) {
     }
 }
 
-#include "game/mapobject/mapobject.h"
 /* Shared animation and model resource pool. */
 static const float animationScale[3] = {1.0f, 0.7f, 0.9f};
 struct AnimationKey { float frame, value; };
@@ -71,13 +76,11 @@ static const AnimationKey animationKeys[18][7] = {
 static const char *const characterNames[13] = {"MARIO", "LUIGI", "WARIO", "PEACH", "KOOPA", "KINOPIO", "DONKEY", "YOSHI", "PACMAN", "MSPACMAN", "MONSTER", "WALUIGI", "MAMETCH"};
 static const char *const demoModels[13] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
 static const char *const selectModels[13] = {"select_mario.dat", "select_luigi.dat", "select_wario.dat", "select_peach.dat", "select_koopa.dat", "select_kinopio.dat", "select_donkey.dat", "select_yoshi.dat", "select_pacman.dat", "select_mspacman.dat", "select_monster.dat", "select_waluigi.dat", "select_mametch.dat"};
-#include "game/types/shared_data.h"
 #ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
 #define destroyLog lbl_803BFB08
 #endif
 SHARED_STATIC const char destroyLog[] = "clCharSelTank _dt\n";
 
-#include "game/types/ModelBank.h"
 inline ModelPair::ModelPair(int n) : id(n) {
     models[0] = 0;
     models[1] = 0;
@@ -123,7 +126,6 @@ extern "C" ModelBank *ModelBank_GetInstance() {
 /* --- .data 0x804EB6B0..0x804EBD68: the item id to table index map, and the
  * models (item id, count) of the item boxes, ending with { -1, -1 }: three
  * sets for the service mode and three for normal play. --- */
-#include "game/types/ObjEntry.h"
 extern "C" {
 unsigned int g_itemIdToIndexTable[328] = {
     0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7,
@@ -178,9 +180,6 @@ static ObjEntry sDefaultModels2[] = { { 50, 14 }, { 105, 13 }, { 74, 13 }, { 64,
 extern "C" ObjEntry *g_itemModelSetsService[3] = { sServiceModels0, sServiceModels1, sServiceModels2 };
 extern "C" ObjEntry *g_itemModelSetsDefault[3] = { sDefaultModels0, sDefaultModels1, sDefaultModels2 };
 
-#include "sysdolphin/baselib/aobj.h"
-#include "game/types/ObjEntry.h"
-#include "game/types/ItemModelSet.h"
 extern "C" {
 #include "game/clNormal3D.h"
 #include "game/BootDispatcher.h"
@@ -213,8 +212,6 @@ extern "C" {
 extern ItemModelSet *g_itemModelSet;
 }
 
-#include "game/types/operator_new.h"
-
 extern "C" void ItemModelSet_Destroy(void) {
     if (g_itemModelSet != 0) {
         delete g_itemModelSet;
@@ -222,12 +219,9 @@ extern "C" void ItemModelSet_Destroy(void) {
     }
 }
 
-#include "game/mapobject/mapobject.h"
-#include "game/types/ObjEntry.h"
 extern "C" {
 #include "game/ItemUnlockGrid.h"
 }
-#include "game/types/ItemModelSet.h"
 inline ItemModelSet::ItemModelSet() {
     for (int i = 0; i < 3; i++) {
         clNormal3D **o;

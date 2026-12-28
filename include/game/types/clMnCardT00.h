@@ -14,7 +14,7 @@ struct clMnCardT00 : clMnCardT0Interface {
         STATE_FADE_IN,
         STATE_INSERT,          /* the choice while the reader waits for the card (InsertCard) */
         STATE_FINISH_INSERT,   /* no or time-out: let the insert command end */
-        STATE_PING,            /* then ask whether a card is in the reader */
+        STATE_CANCEL,          /* then stop the wait and see whether a card got in */
         STATE_CHOOSE_YES,      /* move the choice to yes (cursor 0), then resumeState */
         STATE_CHOOSE_NO,       /* move it to no (cursor 1), then resumeState */
         STATE_START_READ,

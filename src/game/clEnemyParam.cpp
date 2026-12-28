@@ -9,6 +9,22 @@
 #include "game/GameIds.h"
 #include "game/types/clEnemyParam.h"
 #include "game/types/operator_new.h"
+#include "game/ThinkBoxCreate.h"
+#include "game/types/PathCond.h"
+#include "game/types/KartCond.h"
+#include "game/types/LateralOffsetEntry.h"
+#include "game/types/RivalPatternEntry.h"
+#include "game/types/EnemyRunChance.h"
+#include "game/types/ItemSuppressionEntry.h"
+#include "game/types/RangeEntry.h"
+#include "game/types/ItemTargeting.h"
+#include "game/types/ItemUseProbEntry.h"
+#include "game/types/DistanceBonusEntry.h"
+#include "game/types/GroupBonusRule.h"
+#include "game/types/PathVariantEntry.h"
+#include "game/types/HitCooldownEntry.h"
+#include "game/types/ItemList.h"
+#include "game/types/EnemyItemListEntry.h"
 
 extern "C" {
 #include "game/Debug.h"
@@ -25,7 +41,6 @@ clEnemyParam4Player *g_enemyParam4Player;
 int g_tableVariant;
 }
 
-#include "game/ThinkBoxCreate.h"
 extern "C" {
 #include "game/types/GroupBonusRule.h"
 #include "game/types/KartCond.h"
@@ -130,7 +145,6 @@ int PathRule_FindNext(int kart, int prev) {
 extern int g_PathVariantTableCount;
 extern PathVariantEntry g_PathVariantTable[];
 
-
 int PathVariant_Select(int kart) {
     int i;
 
@@ -201,7 +215,6 @@ int GroupBonusRule_Find(void) {
 
 extern int g_distanceSpeedBonusCount;
 extern DistanceBonusEntry g_aiDistanceBonusTable[];
-
 
 float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
     int i;
@@ -469,7 +482,6 @@ float LateralOffset_GetMagnitude(int kart) {
 
 /* clEnemyParam4Player: per-course enemy tuning for GP, indexed by cup, cc
  * class and round. */
-
 
 static inline int CourseTuning_Index(void) {
     int cup = g_cupId;
@@ -3842,21 +3854,6 @@ extern "C" clEnemyParam *GetEnemyParam(void) {
 /* The AI parameter tables (.data 0x804E21B0..0x804E4828): lateral offsets,
  * rival patterns, run chances, item rules, path variants and rules, hit
  * cooldowns and the item lists. Each table's count follows it. */
-#include "game/types/PathCond.h"
-#include "game/types/KartCond.h"
-#include "game/types/LateralOffsetEntry.h"
-#include "game/types/RivalPatternEntry.h"
-#include "game/types/EnemyRunChance.h"
-#include "game/types/ItemSuppressionEntry.h"
-#include "game/types/RangeEntry.h"
-#include "game/types/ItemTargeting.h"
-#include "game/types/ItemUseProbEntry.h"
-#include "game/types/DistanceBonusEntry.h"
-#include "game/types/GroupBonusRule.h"
-#include "game/types/PathVariantEntry.h"
-#include "game/types/HitCooldownEntry.h"
-#include "game/types/ItemList.h"
-#include "game/types/EnemyItemListEntry.h"
 
 LateralOffsetEntry g_lateralOffsetTable[1] = {
     { { -1, -1, -1, -1, 0xFF }, -1, 10.0f, 120 }

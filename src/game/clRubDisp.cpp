@@ -12,6 +12,7 @@
 #include "game/FlowCountdown.h"
 #include "game/SpriteHandle.h"
 #include "game/GameIds.h"
+#include "game/types/clRubDisp.h"
 
 extern "C" {
 extern const int kItemBannerResIds[4][2];
@@ -68,8 +69,6 @@ struct clRubMark {
     void Update();
     void Show(int item);
 };
-
-#include "game/types/clRubDisp.h"
 
 clRubMark::clRubMark()
     : active(0), x(320.0f), y(118.0f), item(0), kind(-1), frame(0), loop(0), scale(new clFloatCounter),

@@ -120,7 +120,7 @@ int clGameMain::Update() {
     if (scene == 0) {
         return 0;
     }
-    CardRegister_Session_Tick();
+    CardPrint_TickName();
     SprSlot_ClearAll();
     ret = scene->Update();
     log = teSingleton<clRankLog>::GetInstance();

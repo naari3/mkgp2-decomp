@@ -4647,7 +4647,8 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   follow, and `__sinit` sits behind them in AIOwn.h's section.
 - So the original generated something last, from an included file, that is
   not in the image. Under deferred inlining that is the first function
-  read. include/game/types/StrippedHeaderFunction.h stands in for it (marked
+  read. (Gone 12-28, see below: the real headers' inlines do it now.)
+  include/game/types/StrippedHeaderFunction.h stood in for it (marked
   fakematch: which function it was is not known). MWLD strips an
   unreferenced GLOBAL function symbol by symbol and keeps an unreferenced
   STATIC one, and it only strips at all when the object still has its
@@ -5443,6 +5444,13 @@ helpers, Bitset, Quat), or the reverse. Start there: make the helper classes
 real ones and watch which functions stop moving.
 
 ## StrippedHeaderFunction stand-ins reviewed with the generation rules (12-23)
+
+**Overtaken 12-28: all five stand-ins are deleted and the image is identical.**
+Since 12-23 the units took the real headers instead of private views, and an
+inline function of those headers, whose weak copy the linker drops, is now
+generated last. That was reading 3 below ("a weak copy the linker dropped").
+Lesson: a stand-in for "something unknown" has to be tried without again after
+each round of real headers; `tools/restoration.py` counts it for ever otherwise.
 
 The five stand-ins stay (clGame, resultscene, HudFlow, HudResultFlow,
 HudAlternate). What the rules above say about them, tested on clGame.c:
@@ -13875,10 +13883,8 @@ three open points of the earlier tries go away with two changes:
 The same sign elsewhere: a base class's name alone in front of the function
 strings, its derived class's name behind them.
 
-Not solved: clRsCardT1::Finish follows the static initialiser. As an inline of
-its header it gets a .text section of its own (-sym on), which comes out in
-front of the initialiser; that one joins the section of the function generated
-last (a std::vector<KeyGroup> helper here). It stays in clRsContinue.cpp.
+clRsCardT1::Finish follows the static initialiser: solved 12-28, see "A wrong
+file boundary can look like a dropped function".
 
 How to list such units: every section start in config/GNLJ82/splits.txt that
 is not 8-aligned and does not follow an autodata file. That gave
@@ -14459,12 +14465,71 @@ with -sym on the header functions get sections after the unit's own .text, and
 __sinit comes after those. DbgScene_InitAnimSlotArray.cpp was DbgMenu.cpp's and
 clMnCardFadeLength.cpp was clMnCardT02.cpp's; both match with the definitions
 at the end of the big file.
-Left: PlayerData_FromLegacyCard.cpp, and
-clRsCardT1::Finish (first of clRsContinue.cpp). With Finish inline in
-types/clRsCardT1.h (-sym on: a section of its own) only the order is wrong:
-__sinit goes into the section of the last header that got one, here
-`<vector>`'s (__vector_deleter<KeyGroup>, asked for by ~NameEntry), and
-Finish's section is made just before that one. The target needs the deleter
-generated before clRsCardT1's table asks for Finish. ItemBoxSpawn.cpp is a unit
+clRsCardT1::Finish was the first function of clRsContinue.cpp but is the inline
+of types/clRsCardT1.h, generated in clRsCard.cpp behind its __sinit. How -sym on
+places __sinit:
+- It is generated last and joins the section of the last template member
+  generated (here __vector_deleter<KeyGroup>'s, <vector>); with none it gets a
+  section of its own at the end (DbgMenu, clMnCardT02).
+- Sections stand in the order they were created. Template members come at the
+  very end, but a plain inline of the same header creates the section early:
+  ~__vector_pod, which a constructor with a std::vector member needs for its
+  exception table. clRsCard.cpp's dropped scene class has such a constructor
+  now, and Finish follows the initializer. A push_back alone, or a vector used
+  through a pointer, does not do it.
+- An inline function a unit only calls costs nothing in the image: the linker
+  drops its weak copy, and the literals and tables only it uses one by one. So
+  look for the header a call comes from, and include it. What stays visible is
+  the order: name_entry.hpp's NameEntry(int) in clRsCard.cpp puts 320 and 300 in
+  front of DrawError's 640, so only its tables (name_tables.h) are included.
+Left: PlayerData_FromLegacyCard.cpp. ItemBoxSpawn.cpp is a unit
 of its own (clItemBox.cpp's __sinit stands in front of it); its two functions
 are SpawnRow's.
+
+## clEzNamCam2 without its NamCamFlow view (lane 3, 12-28)
+
+- The helpers and Update used to read the scene through `#define self
+  ((NamCamFlow *)this)`, a plain struct copy of the layout (the comment said
+  a local alias moved the first `mr`). Written against the real members
+  (`capture.p`, `list.p`, `done`, `fade->`) the object is unchanged, so the
+  view struct is gone. Where a local shadows a member (`player` in
+  DrawLabels, `capture` and `color` in Update) the member is written
+  `this->`; a bare name there silently reads the local.
+
+## Retry the natural form of an old fakematch first (12-28, fable thread)
+
+A note "the natural form is N lines off" ages: member conversions, real headers
+and new inline functions change the registers around it. Two marks fell just by
+writing the plain form again (ItemAliasSprite::Draw, the StrippedHeaderFunction
+stand-ins). `tools/helpers/natdiff.py UNIT 'edit of s'` does the retry in under
+a second: it compiles the unit as it is and edited, outside the tree, and lists
+the functions whose instructions differ.
+
+When only two registers are swapped (an array's byte offset against some other
+local), look at the *other* local instead of the loop. In DList_GetPObjWorldQuads
+the plain `out[count].vertex[i]` matched once the matrix came from the inline
+function's return value, `matrix = DListGetMatrix(jobj)`, and not from
+`jobj->mtx` after the call.
+
+ItemEffectTable::TickLanes (car.cpp) walked its lanes through a view of the
+table, and `lanes[i].field` at every use left the walker in another register.
+Nearly every statement of it exists a second time in the file, as
+ItemEffectLane::Clear and as the end of ItemEffect_Dispatch. With the loop body
+written as member functions of the element (`lanes[i].Tick()`, `.Clear(...)`,
+`lanes[below].Resume(...)`) it was 11 of 219 off at once, and the rest was read
+from the diff: the order in which the arguments are loaded gives the parameter
+order (last parameter first), and `ended = 0` stands after TickStatus(). So
+before permuting a loop, look for its body elsewhere in the unit.
+
+Still open with this, best plain form so far:
+- KartFx_TripleStreakTick: 3 of 284, with the function's own `childIndex` passed
+  to FreeBoostChildren by reference. The registers agree; the target copies the
+  null from the index (`mr`) where the plain form has a second `li 0`. With
+  `DrawEffect **c = payload->children` walked beside i the copy is there, but
+  the displacement 16 moves into the pointer.
+- CoinSystem_Init: 16 of 343, with `g_coinRows[i]` and `table[i]` in the function
+  itself: table and the byte offset swap r29 and r30, and the offset is `li 0`
+  instead of a copy of i. Where table comes from (a local, an inline function's
+  result) and how the rows are counted do not help.
+- Terrain_GetGroundHeightWithPenetration: 330 more forms (g_collisionData.grid
+  used directly, the two cell indices from inline functions), none closer.

@@ -4,18 +4,13 @@
 /* -inline deferred -sym on. ~auto_ptr<Sprite> and the
  * inline half of clCSSceneEnding::clTaskInterface (types/clCSSceneEnding.h)
  * are generated behind clCSSceneEnding::Update, which names them, and sit
- * in their headers' .text behind this file's. The static initializer
- * follows them: see types/StrippedHeaderFunction.h (fakematch, a stand-in
- * for whatever the original generated last). Tried instead: the weak
- * clSceneInterface table (its destructor is generated behind
- * clCSSceneEnding_Create, not last). */
+ * in their headers' .text behind this file's; the static initializer follows
+ * them. */
 #include <vector>
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
-#define STRIPPED_HEADER_FUNCTION resultscene_StrippedHeaderFunction
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
-#include "game/types/StrippedHeaderFunction.h"
 #include "game/resultscene_shared.h"
 
 #include "game/speed_curves.h"

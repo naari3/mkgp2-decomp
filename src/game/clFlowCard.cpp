@@ -256,15 +256,15 @@ struct InputManager;
 /* 0x30: card insert / read step (main flow +0x0C). */
 struct CardRead {
     /* Steps: wait for the panel to open, have the reader take in a card,
-     * read it, take it in again and ping when it is not there, eject an unusable
-     * card, then close. NOTICE shows a message (service mode) first; ERROR
+     * read it; when no card got in, cancel the wait, ask the status and try
+     * the take-in again (three tries), eject an unusable card, then close. NOTICE shows a message (service mode) first; ERROR
      * shows an E5x code. */
     enum State {
         STATE_OPEN = 0,
         STATE_INSERT = 1,
         STATE_READ = 2,
-        STATE_INSERT_THEN_PING = 3,
-        STATE_PING = 4,
+        STATE_INSERT_THEN_CANCEL = 3,
+        STATE_CANCEL = 4,
         STATE_EJECT = 5,
         STATE_FINISH = 6,
         STATE_DONE = 7,
@@ -283,16 +283,16 @@ struct CardRead {
     unsigned char readOk;
     unsigned char prompted;
     unsigned char skip;
-    unsigned char pinged;
+    unsigned char statusAsked; /* the status was asked once after the cancel */
     const char *errTex;
     int errCode;
-    int pingFails;
+    int cancelFails;           /* cancels that still found no card */
     CardRead(unsigned char mode);
     ~CardRead();
     void TickInsert();
     void TickRead();
-    void TickPing();
-    void TickInsertThenPing();
+    void TickCancel();
+    void TickInsertThenCancel();
     unsigned char ConsumeRetry();
     void TickEject();
     void Finish();
@@ -453,7 +453,7 @@ clFlowCard::~clFlowCard() {
     delete buy;
     delete entry;
     if (Sci2Card_IsCardInReader() == 1) {
-        CardRegister_KickoffArm();
+        CardPrint_QueueName();
     }
 }
 

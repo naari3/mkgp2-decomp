@@ -1,7 +1,6 @@
 /* The continue scenes after a result: clRsContinue and its GP, TA and
  * battle variants. */
 #include "game/ItemDisplay.h"
-#include "game/types/clRsCardT1.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clRsContinue.h"
 #include "game/SceneRoleTransitions.h"
@@ -34,7 +33,7 @@ inline clRsContinue::clRsContinue()
         fader->Set(255, 0, 15);
     }
     card_force_backup_now();
-    CardSession_AbortForService();
+    CardSession_PrintResults();
 }
 inline clRsContinueBT::clRsContinueBT() {
     if (g_continueAfterGpClear) {
@@ -290,8 +289,3 @@ void clRsContinueBT::Finish(int route) {
         }
     }
 }
-
-/* The code of this function follows clRsCard.cpp's static initialiser, so it
- * belongs to this file or to a header's inline copy; as an inline of
- * types/clRsCardT1.h it came out in front of the initialiser. */
-void clRsCardT1::Finish() { delete this; }

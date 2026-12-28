@@ -5,11 +5,11 @@
 #include "game/types/clButtonLamp.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clInputInterface.h"
+#include "game/clMnSetting.h"
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
 }
-#include "game/clMnSetting.h"
 extern "C" {
 unsigned char g_cardT02PopupAlt;
 int g_cardT02WaitStep;

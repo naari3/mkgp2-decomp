@@ -13,10 +13,10 @@ inline CardRead::CardRead(unsigned char m)
     readOk = 0;
     prompted = 0;
     skip = 0;
-    pinged = 0;
+    statusAsked = 0;
     errTex = "";
     errCode = 0;
-    pingFails = 0;
+    cancelFails = 0;
     msg->showBg = 1;
     msg.p->SetLayer(5);
     if (CardRwOff_Get() || !CardRwAvailable_Get()) {
@@ -94,7 +94,7 @@ inline void CardRead::TickInsert() {
     }
     if (this->panel->Choice() == 1 || this->timeLeft <= 0.0f) {
         ChoicePanel_Choose(this->panel.p, 1, 1);
-        this->state = CardRead::STATE_INSERT_THEN_PING;
+        this->state = CardRead::STATE_INSERT_THEN_CANCEL;
         return;
     }
     if (this->panel->Choice() == 0 && !Sci2Card_IsCardInReader()) {
@@ -162,9 +162,9 @@ inline void CardRead::TickRead() {
     }
 }
 
-inline void CardRead::TickPing() {
-    if (this->pinged == 0) {
-        if (!card_ping_state_machine()) {
+inline void CardRead::TickCancel() {
+    if (this->statusAsked == 0) {
+        if (!card_cancel_state_machine()) {
             return;
         }
     } else if (!Sci2Card_WaitStatus()) {
@@ -172,19 +172,19 @@ inline void CardRead::TickPing() {
     }
     if (Sci2Card_GetPrintErrorCode() >= CARDRW_ERR_LINK) {
         if (!ConsumeRetry()) {
-            card_send_ping_cmd_init();
+            card_send_cancel_cmd_init();
         }
         return;
     }
     switch (Sci2Card_GetPrintErrorCode()) {
     case CARDRW_NO_CARD:
     case CARDRW_ERR_EJECT_JAM:
-        if (++this->pingFails >= 3) {
+        if (++this->cancelFails >= 3) {
             this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
         } else {
             Sci2Card_ResetRetryAndStatus();
             card_send_insert_cmd_init();
-            this->state = CardRead::STATE_INSERT_THEN_PING;
+            this->state = CardRead::STATE_INSERT_THEN_CANCEL;
         }
         break;
     case CARDRW_OK:
@@ -193,8 +193,8 @@ inline void CardRead::TickPing() {
             this->state = CardRead::STATE_READ;
             Sci2Card_ResetRetryAndStatus();
             card_send_read_cmd_init();
-        } else if (this->pinged == 0) {
-            this->pinged = 1;
+        } else if (this->statusAsked == 0) {
+            this->statusAsked = 1;
             Sci2Card_BeginStatus();
         } else {
             Finish();
@@ -209,14 +209,14 @@ inline void CardRead::TickPing() {
     }
 }
 
-inline void CardRead::TickInsertThenPing() {
+inline void CardRead::TickInsertThenCancel() {
     if (card_insert_state_machine()) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case CARDRW_NO_CARD:
         case CARDRW_ERR_EJECT_JAM:
-            this->pinged = 0;
-            card_send_ping_cmd_init();
-            this->state = CardRead::STATE_PING;
+            this->statusAsked = 0;
+            card_send_cancel_cmd_init();
+            this->state = CardRead::STATE_CANCEL;
             break;
         case CARDRW_ERR_JAM:
             this->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
@@ -234,9 +234,9 @@ inline void CardRead::TickInsertThenPing() {
                 this->state = CardRead::STATE_READ;
                 card_send_read_cmd_init();
             } else {
-                this->pinged = 0;
-                card_send_ping_cmd_init();
-                this->state = CardRead::STATE_PING;
+                this->statusAsked = 0;
+                card_send_cancel_cmd_init();
+                this->state = CardRead::STATE_CANCEL;
             }
             break;
         }
@@ -321,11 +321,11 @@ inline void CardRead::Update() {
     case CardRead::STATE_READ:
         TickRead();
         break;
-    case CardRead::STATE_PING:
-        TickPing();
+    case CardRead::STATE_CANCEL:
+        TickCancel();
         break;
-    case CardRead::STATE_INSERT_THEN_PING:
-        TickInsertThenPing();
+    case CardRead::STATE_INSERT_THEN_CANCEL:
+        TickInsertThenCancel();
         break;
     case CardRead::STATE_EJECT:
         TickEject();

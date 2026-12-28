@@ -4393,9 +4393,7 @@ RankSlot g_rankSlots[8];
 /* clGame: the race context singleton. */
 #include "game/types/teSingleton.h"
 /* -sym on: ~teSingleton is the header's .text, behind this file's, and
- * the static initializer follows it (types/StrippedHeaderFunction.h). */
-#define STRIPPED_HEADER_FUNCTION clGame_StrippedHeaderFunction
-#include "game/types/StrippedHeaderFunction.h"
+ * the static initializer follows it. */
 #include "game/types/clGame.h"
 static inline void SetDefaultCourseParams(void);
 extern "C" {

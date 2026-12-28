@@ -8,7 +8,7 @@
  *
  * One file in the original: the callers carry whole copies of functions that
  * stand elsewhere in this range (Sci2Card_PrintReceipt_StartFlow, PollState,
- * card_send_ping_cmd_init ...), which -inline deferred,auto makes from plain
+ * card_send_cancel_cmd_init ...), which -inline deferred,auto makes from plain
  * calls. The functions are written last address first, because deferred
  * inlining emits them in reverse. The file name is a guess.
  */
@@ -133,8 +133,8 @@ sItemGetEn_Count, sItemGetEn_Basic, sItemGetEn_Gold, sItemGetEn_Plus, sItemGetEn
 int g_cardCmdSubStep = CARDCMD_DONE;
 unsigned char g_receiptSkipHeader = 1;
 int g_cardRwSubState = CARDRWSUB_EJECTING;
-int g_registerReceiptStep = -1;
-int g_abortReceiptStep = -1;
+int g_namePrintStep = -1;
+int g_resultsPrintStep = -1;
 int g_cardCmdRetriesLeft = 2;
 int g_receiptPartAtSave = RECEIPT_FULL;
 int g_cardReceiptMode = RECEIPT_FULL;
@@ -151,8 +151,8 @@ unsigned char g_cardInReader;
 unsigned char g_cardSaveRewrite;
 unsigned char g_cardDispenserEmpty;
 unsigned char g_cardEjected;
-unsigned char g_abortReceiptPending;
-unsigned char g_registerReceiptPending;
+unsigned char g_resultsPrintPending;
+unsigned char g_namePrintPending;
 unsigned char g_cardCmdBusy;
 unsigned char g_cardReceiptTestPrint;
 Stopwatch g_cardSaveStartTick;
@@ -166,7 +166,7 @@ char g_itemGetReceiptText[64];
 Stopwatch g_cardFontTransferStartTick;
 unsigned char g_cardSaveRestock; /* the save sent its second dispense command, after the new card was in; its failure only marks the dispenser empty */
 int g_cardSaveStep;
-unsigned char g_cardRegisterWaitRw;
+unsigned char g_namePrintWaitWrite;
 /* 16 bytes of .bss that nothing in the image reads or writes
  * (the next unit's .bss is only 8-aligned, so it is not padding). */
 #pragma force_active on
@@ -531,8 +531,8 @@ int Sci2Card_GetPrintErrorCode(void)
     return g_cardPrintErrorCode;
 }
 
-/* 0: no command running, 1: no reply yet, 2: a reply came in. */
-int Sci2Card_PollResponseStatusTri(void)
+/* 2 while a card command is under way, else 0 (see Sci2CardRW.h). */
+int Sci2Card_GetCommandRunning(void)
 {
     Sci2Card *card;
     unsigned char status1;
@@ -721,7 +721,9 @@ void card_clear_insert_force_reset(void)
     }
 }
 
-unsigned char card_send_ping_cmd_init(void)
+/* Stops the reader waiting for a card (command 0x40); nothing to do when a
+ * card is already in. */
+unsigned char card_send_cancel_cmd_init(void)
 {
     Command_Begin();
     if (!CardRw_IsOn()) {
@@ -732,11 +734,11 @@ unsigned char card_send_ping_cmd_init(void)
         return 1;
     }
     g_cardCmdStep = 0;
-    g_cardCmdResult = Sci2Card_Singleton_Get()->SendCmdPing();
+    g_cardCmdResult = Sci2Card_Singleton_Get()->SendCmdCancel();
     return 1;
 }
 
-unsigned char card_ping_state_machine(void)
+unsigned char card_cancel_state_machine(void)
 {
     Sci2Card *card;
     if (!CardRw_IsOn() || g_cardInReader == 1) {
@@ -749,7 +751,7 @@ unsigned char card_ping_state_machine(void)
     }
     card = Sci2Card_Singleton_Get();
     if (g_cardCmdResult == 0) {
-        g_cardCmdResult = card_send_ping_cmd_init();
+        g_cardCmdResult = card_send_cancel_cmd_init();
     }
     if (card->IsIdleOrExhausted() == 1) {
         if (!card->IsReplyOk()) {
@@ -774,6 +776,7 @@ unsigned char card_is_ejected(void)
     return g_cardEjected != 0;
 }
 
+/* Sends the read (command 0x33 with options 1, 0). */
 unsigned char card_send_read_cmd_start(void)
 {
     Command_Begin();
@@ -785,6 +788,8 @@ unsigned char card_send_read_cmd_start(void)
     return 1;
 }
 
+/* Waits for the read, unpacks the track into g_playerData and sets
+ * g_cardUnpackStatus; the result says whether the card can be played. */
 unsigned char card_read_state_machine(void)
 {
     Sci2Card *card;
@@ -837,6 +842,8 @@ unsigned char card_read_state_machine(void)
     return 0;
 }
 
+/* Sends the read like card_send_read_cmd_start and also drops a queued
+ * name print. */
 unsigned char card_send_read_cmd_init(void)
 {
     Command_Begin();
@@ -846,10 +853,12 @@ unsigned char card_send_read_cmd_init(void)
         Sci2Card *card = Sci2Card_Singleton_Get();
         g_cardCmdResult = card->SendCmdOptions(1, 0);
     }
-    g_registerReceiptStep = -1;
+    g_namePrintStep = -1;
     return 1;
 }
 
+/* card_read_state_machine; a good read of a card with plays left lets the
+ * name print start again. */
 unsigned char card_read_tick(void)
 {
     if (!CardRw_IsOn()) {
@@ -857,16 +866,17 @@ unsigned char card_read_tick(void)
     }
     if (card_read_state_machine() == 1) {
         if (g_cardPrintErrorCode == CARDRW_OK && g_cardUnpackStatus != CARDREAD_NO_PLAYS) {
-            g_registerReceiptStep = 0;
+            g_namePrintStep = 0;
         }
         return 1;
     }
     return 0;
 }
 
+/* Starts card_rw_state_machine; not while the results print is queued. */
 unsigned char card_rw_kick_state_machine(void)
 {
-    if (g_abortReceiptPending == 1) {
+    if (g_resultsPrintPending == 1) {
         return 0;
     }
     g_cardSaveStartTick.m_start = OSGetTick();
@@ -1270,7 +1280,7 @@ int Sci2Card_BuildScoreReceiptLine(int line)
     default:
         return line;
     }
-    card->SendCmdRegister(output, (unsigned char)(sScoreReceiptFormats[line - 1].line + 1), final, highlight);
+    card->SendCmdPrintLine(output, (unsigned char)(sScoreReceiptFormats[line - 1].line + 1), final, highlight);
     return line;
 }
 
@@ -1399,7 +1409,7 @@ int Sci2Card_BuildTestReceiptLine(int line)
     }
     default: return line;
     }
-    card->SendCmdRegister(output,
+    card->SendCmdPrintLine(output,
         (unsigned char)(sScoreReceiptFormats[line - 1].line + 1),
         finish, update);
     return line;
@@ -1516,7 +1526,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
             return 1;
         }
         g_cardFontTransferStartTick.m_start = OSGetTick();
-        card->SendCmdPrint(g_printFontPage + 1, payload);
+        card->SendCmdRegisterFont(g_printFontPage + 1, payload);
         g_cardCmdStep++;
         break;
     case 3:
@@ -1661,8 +1671,8 @@ unsigned char CardSave_Tick_PollDispenseResult(void)
         g_cardCmdResult = card->SendCmdDispense();
         g_cardSaveRestock = 1;
         g_cardPrintErrorCode = CARDRW_PENDING;
-        CardRegister_KickoffArm();
-        g_registerReceiptStep = 0;
+        CardPrint_QueueName();
+        g_namePrintStep = 0;
     }
     return 0;
 }
@@ -1805,49 +1815,50 @@ unsigned char Sci2Card_WaitStatus(void)
     return 1;
 }
 
-/* arm the card registration once the service latch fires. */
-void CardRegister_KickoffArm(void)
+/* Queues the print of the name (lines 0-1) on the card face. */
+void CardPrint_QueueName(void)
 {
     if (CardRw_IsOn()) {
-        g_registerReceiptPending = 1;
+        g_namePrintPending = 1;
     }
 }
 
-/* print the registration receipt after a card session. */
-void CardRegister_Session_Tick(void)
+/* Prints the queued name lines once the card write is over and the
+ * results are not being printed. */
+void CardPrint_TickName(void)
 {
-    if (!CardRw_IsOn() || g_abortReceiptPending == 1 ||
-        g_registerReceiptStep < 0 || g_registerReceiptPending == 0) {
+    if (!CardRw_IsOn() || g_resultsPrintPending == 1 ||
+        g_namePrintStep < 0 || g_namePrintPending == 0) {
         return;
     }
-    if (g_registerReceiptStep == 0) {
-        g_cardRegisterWaitRw = 1;
+    if (g_namePrintStep == 0) {
+        g_namePrintWaitWrite = 1;
     }
-    if (g_cardRegisterWaitRw == 1 && !card_rw_state_machine_short()) {
+    if (g_namePrintWaitWrite == 1 && !card_rw_state_machine_short()) {
         return;
     }
     if (g_playerData.cardState != CARDVER_CURRENT) {
         return;
     }
-    if (++g_registerReceiptStep == 5) {
+    if (++g_namePrintStep == 5) {
         int saved = g_cardUnpackStatus;
         bool flag = g_receiptSkipHeader != 1;
         Sci2Card_PrintReceipt_StartFlow(RECEIPT_HEADER, flag, 0);
         g_cardUnpackStatus = saved;
-        g_cardRegisterWaitRw = 0;
-    } else if (g_registerReceiptStep > 5) {
+        g_namePrintWaitWrite = 0;
+    } else if (g_namePrintStep > 5) {
         if (Sci2Card_PrintReceipt_PollState() == 1) {
             if (g_cardPrintErrorCode == CARDRW_OK) {
                 g_receiptPartAtSave = RECEIPT_BODY;
             }
-            g_registerReceiptStep = 0;
-            g_registerReceiptPending = 0;
+            g_namePrintStep = 0;
+            g_namePrintPending = 0;
         }
     }
 }
 
-/* abort a pending card session when the service latch fires. */
-unsigned char CardSession_OnServiceTriggerAbort(void)
+/* Queues the print of the race results (lines 2-8) when a card is in. */
+unsigned char CardPrint_QueueResults(void)
 {
     if (!CardRw_IsOn()) {
         return 1;
@@ -1855,28 +1866,28 @@ unsigned char CardSession_OnServiceTriggerAbort(void)
     if (g_cardInReader == 0) {
         return 1;
     }
-    g_abortReceiptPending = 1;
-    g_abortReceiptStep = 0;
+    g_resultsPrintPending = 1;
+    g_resultsPrintStep = 0;
     return 1;
 }
 
-/* drive the receipt print job: start it on the first tick, then
- * poll the printer and emit receipt lines until the job is finished. */
-void Sci2Card_PollAndAdvanceState(void)
+/* Prints the queued results lines, then queues the name lines when the card
+ * holds current, played data. */
+void CardPrint_TickResults(void)
 {
-    if (CardRw_IsOn() && g_abortReceiptPending != 0) {
-        if (++g_abortReceiptStep == 1) {
+    if (CardRw_IsOn() && g_resultsPrintPending != 0) {
+        if (++g_resultsPrintStep == 1) {
             Sci2Card_PrintReceipt_StartFlow(RECEIPT_BODY, 0, 0);
-        } else if (g_abortReceiptStep > 1) {
+        } else if (g_resultsPrintStep > 1) {
             if (Sci2Card_PrintReceipt_PollState() == 1) {
                 if (g_cardPrintErrorCode == CARDRW_OK) {
                     g_receiptPartAtSave = RECEIPT_RECORDS;
                 }
-                g_abortReceiptStep = -1;
-                g_abortReceiptPending = 0;
+                g_resultsPrintStep = -1;
+                g_resultsPrintPending = 0;
                 if (g_cardUnpackStatus != CARDREAD_NO_PLAYS && g_playerData.cardState == CARDVER_CURRENT) {
-                    g_registerReceiptStep = 0;
-                    g_registerReceiptPending = 1;
+                    g_namePrintStep = 0;
+                    g_namePrintPending = 1;
                 }
             }
         }

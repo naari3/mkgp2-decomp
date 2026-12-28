@@ -383,7 +383,7 @@ class clRankLog;
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0) {
     ItemDisplay_GetOrCreate()->Start(0x1ADC);
     MenuInput_SetEnabled(1);
-    CardSession_AbortForService();
+    CardSession_PrintResults();
     CardSession_Start(0);
     if (g_gameMode == GAMEMODE_VS) {
         SetSyncTarget(FLOW_ENTRY_BT);

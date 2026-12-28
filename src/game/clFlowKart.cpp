@@ -23,6 +23,10 @@
 #include "game/types/TextManager.h"
 #include "game/types/LObjList.h"
 #include "game/types/clFlowKart.h"
+#include "game/types/clFlowProcess.h"
+#include "game/types/clMenuInput.h"
+#include "game/types/Sprite.h"
+#include "game/types/ResCtrl.h"
 /* .rodata 0x8039E508..0x8039E9F8 */
 extern "C" {
 /* tables used by other clFlowKart functions */
@@ -85,11 +89,6 @@ extern const int lbl_8039E9A0[3] = {
 };
 }
 static const Vec s_position = { 10.0f, -5.5f, 3.0f };
-
-#include "game/types/clFlowProcess.h"
-#include "game/types/clMenuInput.h"
-#include "game/types/Sprite.h"
-#include "game/types/ResCtrl.h"
 
 extern "C" {
 #include "game/clGame.h"

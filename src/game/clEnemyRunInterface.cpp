@@ -37,6 +37,7 @@
 #include "game/EnemyRunInitPrivate.h"
 #include "game/types/clEnemyRunInterface.h"
 #include "game/clGame.h"
+#include "game/clEnemyParam.h"
 
 /* The TU's .rodata (0x803BD920..0x803BDED4), in the order the compiler
  * emits it: these four tables (no code reads the first two, and only the
@@ -73,7 +74,6 @@ const Vec g_enemyRunGroundCorners[4] = {
 };
 }
 
-
 /* The free functions of this TU that call each other, with their real
  * parameter types, and the path helpers that two parts read through
  * different views. */
@@ -81,8 +81,6 @@ extern "C" {
 #include "game/PathCursor.h"
 #include "game/MathInline.h"
 }
-
-#include "game/clEnemyParam.h"
 
 extern "C" {
 /* A call keeps these seven initialised at startup (__sinit) instead of
@@ -287,7 +285,6 @@ extern "C" {
 #include "game/PathCursor.h"
 #include "game/EnemyParamAux.h"
 }
-
 
 static inline void groundedAngle(float &a) {
     while (3.1415927f <= a) a-=6.2831855f;
@@ -617,9 +614,7 @@ void clEnemyRunInterface::GroundedMovement() {
     TravelForward(this);
 }
 
-
 #undef Vec3_Lerp
-
 
 /* 0x801EE7F0..0x801EECD8 */
 extern "C" {
@@ -737,7 +732,6 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
  * constant and coloured first (docs/mwcc_internals.md, "Vreg numbering").
  * The extra weak Vec destructor is unowned. */
 
-
 template <class V> static inline float MovementLength(const V &v)
 {
     return MathInline_sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
@@ -815,8 +809,6 @@ void clEnemyRunInterface::ApplyMovementForce() {
 }
 
 /* 0x801EDFEC..0x801EE36C */
-
-
 
 static inline float vector_length(const Vec3c &v) {
     return MathInline_sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
@@ -991,7 +983,6 @@ static inline void ApplyYaw(PhysicsGroundMatrix &original, float yaw)
     MultiplyGroundMatrix(rotation, original);
     original = rotation;
 }
-
 
 void clEnemyRunInterface::AlignToGround(struct Vec *position, struct PhysicsGroundMatrix *orientation, float yaw) {
     airborne = 0;
@@ -1200,7 +1191,6 @@ void clEnemyRunInterface::WallCollisionCheck() {
 
 /* 0x801ECB88..0x801ED0E8 */
 
-
 static inline void WrapHitDegrees(float &yaw)
 {
     while (yaw >= 360.0f) yaw -= 360.0f;
@@ -1335,7 +1325,6 @@ bool clEnemyRunInterface::KartCollisionCheck() {
 /* 0x801ECB04..0x801ECB88 */
 extern "C" {
 
-
 void clEnemyRunInterface::StartSpin() {
     unsigned char busy;
 
@@ -1354,7 +1343,6 @@ void clEnemyRunInterface::StartSpin() {
         }
     }
 }
-
 
 }
 
@@ -1379,7 +1367,6 @@ void clEnemyRunInterface::RenewLine() {
     point = path->GetWaypointAhead(path->GetWaypointIndex());
     DebugPrintf("%d %f %f %f\n", this->path->GetWaypointIndex(), point->x, point->y, point->z);
 }
-
 
 }
 
@@ -1412,7 +1399,6 @@ void clEnemyRunInterface::PickRunChance() {
         this->runChanceRate = ((value / 60.0f) / 60.0f) / 60.0f;
     }
 }
-
 
 }
 
@@ -1460,7 +1446,6 @@ void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
     }
     this->targetMaximumSpeed = maxSpeed;
 }
-
 
 }
 
@@ -1535,7 +1520,6 @@ int clEnemyRunInterface::GetPath() {
     return -1;
 }
 
-
 }
 
 /* 0x801EC6CC..0x801EC700 */
@@ -1547,7 +1531,6 @@ int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
     }
     return -1;
 }
-
 
 }
 
@@ -1561,9 +1544,7 @@ int clEnemyRunInterface::GetWaypointIndex() const {
     return -1;
 }
 
-
 }
-
 
 /* 0x801EC65C */
 clEnemyRunType1::clEnemyRunType1(KartDriver *owner, TornadoEffect *tornado, int kart, int pathIndex, int character)

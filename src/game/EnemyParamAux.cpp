@@ -7,12 +7,12 @@
  * before it and belongs to the previous unit).
  */
 #include "game/types/operator_new.h"
+#include "game/clEnemyParam.h"
+#include "game/EnemyParamAux.h"
 void *g_enemyParamAux;
 
 /* Constant getters of the enemy parameters. The slip scale (60, a percent)
  * scales the AI kart's drift slip in clEnemyRunInterface. */
-#include "game/clEnemyParam.h"
-#include "game/EnemyParamAux.h"
 
 float EnemyParam_GetSlipScalePercent(void) { return 60.0f; }
 float *EnemyParam_GetKartSpeedScales(void) { return (float *)kAIKartSpeedScales; }

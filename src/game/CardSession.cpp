@@ -1,13 +1,13 @@
 /*
  * 0x8020F220..0x8020F44C: the card session of a race: flag reset and
  * getters, the step (start the card write, poll it, then eject when asked)
- * and the abort when the service button is pressed.
+ * and the one print of the race results on the card face.
  */
 
 #include "game/types/PlayerData.h"
 
 extern "C" {
-unsigned char g_cardSessionAborted;
+unsigned char g_cardSessionResultsQueued;
 unsigned char g_cardSessionActive;
 unsigned char g_cardSessionRwStarted;
 unsigned char g_cardSessionRwDone;
@@ -19,7 +19,7 @@ int g_cardSessionEjectError;
 #include "game/Sci2CardRW.h"
 
 void CardSession_Reset(void) {
-    g_cardSessionAborted = 0;
+    g_cardSessionResultsQueued = 0;
     g_cardSessionActive = 0;
     g_cardSessionRwDone = 0;
     g_cardSessionRwStarted = 0;
@@ -90,15 +90,16 @@ void CardSession_Start(unsigned char force) {
     }
 }
 
-int CardSession_AbortForService(void) {
-    if (g_cardSessionAborted == 1) {
+/* Queues the results print once per session; 0 when it was already queued. */
+int CardSession_PrintResults(void) {
+    if (g_cardSessionResultsQueued == 1) {
         return 0;
     }
     if (g_playerData.cardState != CARDVER_CURRENT) {
         return 1;
     }
-    g_cardSessionAborted = 1;
-    CardSession_OnServiceTriggerAbort();
+    g_cardSessionResultsQueued = 1;
+    CardPrint_QueueResults();
     return 1;
 }
 }

@@ -24,10 +24,11 @@
 #include "game/types/clCTaskManager.h"
 #include "game/FlowScene.h"
 #include "game/types/clFloatCntScheduler.h"
+#include "game/types/clTimeupDisp.h"
+#include "game/SpriteHandle.h"
 
 /* The "time up" logo. */
 enum TimeupResource { RES_TIMEUP_LOGO = 0x2AFA };
-
 
 class clTimeupInterface : public clCTaskInterface {
 public:
@@ -52,8 +53,6 @@ public:
     std::auto_ptr<clFloatCntSchedule> key3;
     std::auto_ptr<clFloatCntScheduler> seq3;
 };
-
-#include "game/types/clTimeupDisp.h"
 
 inline clTimeupDisp::clTimeupDisp(int layer_, int id_)
     : clCTaskInterface(id_), layer(layer_), list(new clCTaskManager) {
@@ -87,7 +86,6 @@ clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_)
 /* The key function, in a file of its own: under -sym on its .text section
  * is created when it is generated, after clCTaskManager.h's. */
 #include "src/game/clTimeupDisp_dtor.inc"
-#include "game/SpriteHandle.h"
 
 void clTimeupTime::Finish() { delete this; }
 

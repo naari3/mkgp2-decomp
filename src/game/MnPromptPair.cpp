@@ -43,7 +43,7 @@ void MnPromptPair::ShowPedal() {
     this->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 
-void MnPromptPair::ShowPedalAlt() {
+void MnPromptPair::ShowPedalForMessage() {
     if (this->pedal) {
         this->pedal->Finish();
     }

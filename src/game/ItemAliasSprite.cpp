@@ -28,71 +28,36 @@ static inline void DrawPrimarySprite(ItemAliasSprite *self) {
     SpriteHandle_RecomputeCull(self->handles[0]);
 }
 
-/* fakematch (register allocation): drawing a one-element range makes the
- * receiver survive the primary draw in r31. Natural: DrawPrimarySprite(this).
- * Tried 12-24 (target: this r31, colour r30, show r29): every natural form
- * keeps the instructions and gives this r29, with colour and show in r31 and
- * r30 either way round. Forms: the helper on this before or after a local
- * alias, no alias at all, the primary draw written in the body (colour
- * shared, in its own block, show declared first or last, bool), the whole
- * body or only the alias half in an inline taking the receiver, and the
- * primary draw as a member of another type reached by a cast. The receiver
- * needs to be a value made after the two locals, as the range helper's
- * `last` is.
- * 12-25 (fable thread): 1200 more forms (types and double assignments of
- * colour, show and the final flag, constant pointer and reference
- * receivers): 92 lines, the same three registers.
- * 12-25 (lane 3): one more call level for the colour (a helper taking the
- * handle and the colour, or the sprite), the primary draw nested one level
- * deeper, a `T *const` receiver, bool/int/unsigned char show and three
- * spellings of the final flag (432 forms): 86 lines at best.
- * 12-25 17:30Z (lane 3, colouring trace): the receiver has to be a
- * temporary of an inline that copy propagation cannot fold into `this`
- * (here the loop's `last`). A getter or a helper returning its argument,
- * with or without a local, is folded (92 lines); `p = 0; if (s) p = s;`
- * gives the target's registers but keeps the test (14 lines).
- * 12-27: `this ? this : 0`, a skipped or taken draw flag, `&s[i]` with i 0,
- * an auto_ptr, a cast through int (all this in r29); an index loop that runs
- * once (`self = this + i;`) puts this in r30. */
-static inline ItemAliasSprite *DrawPrimarySprites(ItemAliasSprite *sprites, int count) {
-    ItemAliasSprite *last = 0;
-    while (count-- > 0) {
-        last = sprites++;
-        DrawPrimarySprite(last);
-    }
-    return last;
-}
-
 void ItemAliasSprite::Draw() {
-    ItemAliasSprite *self = DrawPrimarySprites(this, 1);
+    DrawPrimarySprite(this);
     unsigned int color;
     unsigned char show = 0;
-    if (self->alias) {
+    if (this->alias) {
         int resource;
         float x, y;
         show = 1;
-        if (self->style == 0) {
+        if (this->style == 0) {
             resource = 0x7C5;
-            x = 20.0f * self->scaleX + self->x;
-            y = -14.0f * self->scaleY + self->y;
+            x = 20.0f * this->scaleX + this->x;
+            y = -14.0f * this->scaleY + this->y;
         } else {
             resource = 0xB69;
-            x = 19.0f * self->scaleX + self->x;
-            y = -13.0f * self->scaleY + self->y;
+            x = 19.0f * this->scaleX + this->x;
+            y = -13.0f * this->scaleY + this->y;
         }
-        SpriteLayer_SetResource(self->handles[1], resource);
-        SpriteHandle_SetPos(self->handles[1], x, y);
-        SpriteHandle_SetScale(self->handles[1], self->scaleX, self->scaleY);
-        color = self->color;
-        SpriteHandle_SetRGB(self->handles[1], color >> 24, (color >> 16) & 255, (color >> 8) & 255);
-        SpriteHandle_SetCornerAlpha(self->handles[1], color & 255);
+        SpriteLayer_SetResource(this->handles[1], resource);
+        SpriteHandle_SetPos(this->handles[1], x, y);
+        SpriteHandle_SetScale(this->handles[1], this->scaleX, this->scaleY);
+        color = this->color;
+        SpriteHandle_SetRGB(this->handles[1], color >> 24, (color >> 16) & 255, (color >> 8) & 255);
+        SpriteHandle_SetCornerAlpha(this->handles[1], color & 255);
     }
     unsigned char on = 0;
-    if (self->active && show) {
+    if (this->active && show) {
         on = 1;
     }
-    SpriteHandle_SetActiveFlag(self->handles[1], on);
-    SpriteHandle_RecomputeCull(self->handles[1]);
+    SpriteHandle_SetActiveFlag(this->handles[1], on);
+    SpriteHandle_RecomputeCull(this->handles[1]);
 }
 #pragma pop
 extern "C" {

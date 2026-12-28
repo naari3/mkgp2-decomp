@@ -16,42 +16,9 @@
 #include "game/types/PrintErrorCaption.h"
 #include "game/CardRwResult.h"
 
-/* Name-entry keyboard pages, 60 two-byte Shift-JIS cells each: hiragana
- * and katakana, each with a dakuten (voiced) and a handakuten page that
- * hold only the cells that take the mark, then upper- and lower-case Latin
- * with symbols. */
-extern "C" const char g_nameKeysHiragana[0x78] = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよ゛°らりるれろわをんっ　ぁぃぅぇぉゃゅょー";
-extern "C" const char g_nameKeysHiraganaDakuten[0x78] = "　　　　　がぎぐげござじずぜぞだぢづでど　　　　　ばびぶべぼ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char g_nameKeysHiraganaHandakuten[0x78] = "　　　　　　　　　　　　　　　　　　　　　　　　　ぱぴぷぺぽ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char g_nameKeysKatakana[0x78] = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨ゛°ラリルレロワヲンッ　ァィゥェォャュョー";
-extern "C" const char g_nameKeysKatakanaDakuten[0x78] = "　　　　　ガギグゲゴザジズゼゾダヂヅデド　　　　　バビブベボ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char g_nameKeysKatakanaHandakuten[0x78] = "　　　　　　　　　　　　　　　　　　　　　　　　　パピプペポ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char g_nameKeysUpper[0x78] = "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
-extern "C" const char g_nameKeysLower[0x78] = "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
-/* The pages by address. */
-extern const char *const g_nameKeysHiraganaPtr = g_nameKeysHiragana;
-extern const char *const g_nameKeysHiraganaDakutenPtr = g_nameKeysHiraganaDakuten;
-extern const char *const g_nameKeysHiraganaHandakutenPtr = g_nameKeysHiraganaHandakuten;
-extern const char *const g_nameKeysKatakanaPtr = g_nameKeysKatakana;
-extern const char *const g_nameKeysKatakanaDakutenPtr = g_nameKeysKatakanaDakuten;
-extern const char *const g_nameKeysKatakanaHandakutenPtr = g_nameKeysKatakanaHandakuten;
-extern const char *const g_nameKeysUpperPtr = g_nameKeysUpper;
-extern const char *const g_nameKeysLowerPtr = g_nameKeysLower;
-/* The pages of the name entry keyboard, three per mode (base, dakuten,
- * handakuten): hiragana, katakana, upper- and lower-case Latin. Filled by
- * the static initialiser, like the four Latin page pointers in front of
- * them, which nothing reads (their names are guesses). */
+#include "game/flowcard/name_tables.h"
+
 extern "C" {
-const char *g_nameKeyLatinPageA = g_nameKeysUpperPtr;
-const char *g_nameKeyLatinPageB = g_nameKeysUpperPtr;
-const char *g_nameKeyLatinPageC = g_nameKeysLowerPtr;
-const char *g_nameKeyLatinPageD = g_nameKeysLowerPtr;
-const char *g_nameKeyPages[4][3] = {
-    { g_nameKeysHiraganaPtr, g_nameKeysHiraganaDakutenPtr, g_nameKeysHiraganaHandakutenPtr },
-    { g_nameKeysKatakanaPtr, g_nameKeysKatakanaDakutenPtr, g_nameKeysKatakanaHandakutenPtr },
-    { g_nameKeysUpperPtr, g_nameKeysUpperPtr, g_nameKeysUpperPtr },
-    { g_nameKeysLowerPtr, g_nameKeysLowerPtr, g_nameKeysLowerPtr }
-};
 #include "game/clMnSetting.h"
 extern const int g_cardFadeFrames = g_mnFadeFrames;
 }
@@ -154,7 +121,7 @@ inline clRsCardT1::clRsCardT1() :
     } else {
         message.get()->SetLayout(FLOWMSG_SAVING);
     }
-    CardSession_AbortForService();
+    CardSession_PrintResults();
     CardSession_Start(1);
     CardSession_RequestEject();
 }
@@ -462,7 +429,7 @@ void clRsCard::Name() {
         this->state = STATE_PRINT;
         card_force_backup_now();
         ItemDisplay_GetOrCreate()->Hide();
-        CardSession_AbortForService();
+        CardSession_PrintResults();
     }
 }
 
@@ -601,21 +568,28 @@ void clRsCard::Draw() {
     }
 }
 
-/* FAKEMATCH: a scene class the linker dropped whole; its name is ASSUMED. The
- * last class whose destructor a deferred file defines has its type names
- * written before the function strings; in the target that place holds only
- * "clSceneInterface", so the class was a clSceneInterface of its own whose
- * name went with it. Its code used 1.0f before any other float: DrawError's
- * 1.0 stands first in .sdata2. */
+/* FAKEMATCH: a scene class the linker dropped whole; its name and its members
+ * are ASSUMED. What the target keeps of it:
+ * - The last class whose destructor a deferred file defines has its type names
+ *   written before the function strings; in the target that place holds only
+ *   "clSceneInterface", so the class was a clSceneInterface of its own whose
+ *   name went with it.
+ * - Its code used 1.0f before any other float: DrawError's 1.0 stands first in
+ *   .sdata2. The name entry's fade nodes start with Set(0.0f, 1.0f, 0.1f).
+ * - It had a constructor with a std::vector member: that generates code from
+ *   <vector> early, whose .text section the static initializer joins, and only
+ *   then does clRsCardT1::Finish follow the initializer. */
 struct clDroppedScene : clSceneInterface {
+    std::vector<FadeObj *> nodes;
+    clDroppedScene();
     ~clDroppedScene();
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
 };
 clDroppedScene::~clDroppedScene() {}
-void clDroppedScene::Draw() {
-    ResCtrl ctrl;
-    ctrl.SetScale(1.0f);
-    ctrl.DrawOnce(6);
+clDroppedScene::clDroppedScene() {
+    FadeObj *node = new FadeObj(new Sprite(0x3F, 1, 0), 30);
+    node->tracks[0].Set(0.0f, 1.0f, 0.1f);
+    nodes.push_back(node);
 }

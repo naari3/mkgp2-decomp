@@ -4472,6 +4472,11 @@ Same day, sources:
   (they were second names of functions the callers can name directly).
 - `kVoiceMidRaceCheckpointByTotalLaps` and `kVoiceFinalLap...` are local arrays of
   `VoiceSystem_SetCheckpointsForTotalLaps`.
+
+More members of 2026-12-28:
+
+| Address | Old | New |
+| --- | --- | --- |
 | 0x801DABFC | `StatusOutput_Update` | `Update__12clButtonLampFv` |
 | 0x801DAE54 | `clButtonLamp_Destroy` | `Destroy__12clButtonLampFv` |
 | 0x801DAEC0 | `clButtonLamp_GetInstance` | `GetInstance__12clButtonLampFv` |
@@ -4487,7 +4492,6 @@ Same day, sources:
 | 0x80239D6C | `ItemGrid_InitSprites` | `InitSprites__13ItemGridStateFv` |
 | 0x8023A148 | `ItemGrid_Update` | `Update__13ItemGridStateFv` |
 | 0x801F93F8 | `TexMgr_Init` | `Init__11TextManagerFv` |
-||||||| base
 
 ## 2026-12-28 03:20Z: C functions with a `self` argument are members
 
@@ -4722,6 +4726,11 @@ left and gates the "no new cards" messages.
 Also: `SCI2CMD_RESET`/`SCI2CMD_CLEANING` are `SCI2CMD_CLEAN`/`SCI2CMD_DISPENSE`,
 `CARDCMD_CLEANING` and `CARDSAVE_CLEANING` end in `_DISPENSE`, and
 `BackupData::card.receiptTest` is `dispenserEmpty`.
+
+Members of clEzNamCam2, TerrainStepper and ResourceSlot (2026-12-28):
+
+| Address | Old | New |
+| --- | --- | --- |
 | 0x801B7B64 | `PlayCourseNameVoice` | `PlayCharacterNameVoice` |
 | 0x801F3198 | `NamCam_DrawPrompt` | `DrawPrompt__11clEzNamCam2Fv` |
 | 0x801F32BC | `NamCam_TickCountdown` | `TickCountdown__11clEzNamCam2Fv` |
@@ -4732,7 +4741,6 @@ Also: `SCI2CMD_RESET`/`SCI2CMD_CLEANING` are `SCI2CMD_CLEAN`/`SCI2CMD_DISPENSE`,
 | 0x800364D8 | `Terrain_StepAndResolve` | `StepAndResolve__14TerrainStepperFv` |
 | 0x80036710 | `Terrain_WallEdgeTest` | `WallEdgeTest__14TerrainStepperFv` |
 | 0x8011DCA4 | `ResourceSlot_Load` | `Load__12ResourceSlotFi` |
-||||||| base
 
 ## 2026-12-28 03:30Z: clEffectSteering and clEffectSpeed
 
@@ -4829,3 +4837,42 @@ it and then tests IsCardInside / IsNoCard): `SendCmdSpace__8Sci2CardFv`
 (0x80077AFC) is `SendCmdStatus__8Sci2CardFv`, `SCI2CMD_SPACE` is
 `SCI2CMD_STATUS`, `Sci2Card_BeginSpace` is `Sci2Card_BeginStatus` and
 `Sci2Card_WaitPingStatus` is `Sci2Card_WaitStatus`.
+clRsCardT1::Finish is inline in types/clRsCardT1.h (was in clRsContinue.cpp);
+clRsCard.cpp takes its key pages from game/flowcard/name_tables.h (its own
+g_nameKeys* objects are gone from the source; symbols.txt keeps the names).
+Commands 0x7A and 0x7C had each other's names: 0x7A carries one page of the
+receipt font (the font transfer sends page and glyphs) and 0x7C one receipt
+line (text, line number, last-line and highlight flags).
+`SendCmdPrint__8Sci2CardFiPCv` (0x800772D0) is `SendCmdRegisterFont__8Sci2CardFiPCv`,
+`SendCmdRegister__8Sci2CardFPCcUcUcUc` (0x80077574) is
+`SendCmdPrintLine__8Sci2CardFPCcUcUcUc`, `SCI2CMD_PRINT` is
+`SCI2CMD_REGISTER_FONT` and `SCI2CMD_REGISTER` is `SCI2CMD_PRINT_LINE`.
+Command 0x40 stops the wait for an inserted card: it is sent only while no
+card is in the reader, after the player declines or the wait times out, and
+the flows then ask for the status to see whether a card got in (the debug
+command list has CANCEL). `SendCmdPing__8Sci2CardFv` (0x8007723C) is
+`SendCmdCancel__8Sci2CardFv`, `SCI2CMD_PING` is `SCI2CMD_CANCEL`,
+`card_send_ping_cmd_init` is `card_send_cancel_cmd_init`,
+`card_ping_state_machine` is `card_cancel_state_machine`, `CardErr_CheckPing`
+is `CardErr_CheckCancel`, and `clMnCardT00::STATE_PING` is `STATE_CANCEL`.
+In CardRead the same step is named for the cancel too:
+`TickPing__8CardReadFv` is `TickCancel__8CardReadFv`,
+`TickInsertThenPing__8CardReadFv` is `TickInsertThenCancel__8CardReadFv`,
+`STATE_PING`/`STATE_INSERT_THEN_PING` are `STATE_CANCEL`/
+`STATE_INSERT_THEN_CANCEL`, and the members `pinged`/`pingFails` are
+`statusAsked`/`cancelFails`.
+The card-face print after a race was named as a service-button abort and a
+registration. `CardSession_PrintResults` (was `CardSession_AbortForService`)
+runs at the result and continue screens and, once per session, has
+`CardPrint_QueueResults` (was `CardSession_OnServiceTriggerAbort`) queue the
+results lines 2-8; `CardPrint_TickResults` (was `Sci2Card_PollAndAdvanceState`)
+prints them and then queues the name lines 0-1, which `CardPrint_QueueName`
+(was `CardRegister_KickoffArm`) also queues after a new card is dispensed and
+`CardPrint_TickName` (was `CardRegister_Session_Tick`) prints. Data:
+`g_cardSessionAborted` is `g_cardSessionResultsQueued`,
+`g_abortReceiptPending`/`Step` are `g_resultsPrintPending`/`Step`,
+`g_registerReceiptPending`/`Step` are `g_namePrintPending`/`Step`, and
+`g_cardRegisterWaitRw` is `g_namePrintWaitWrite`.
+`Sci2Card_PollResponseStatusTri` is `Sci2Card_GetCommandRunning`: 2 while a card command is under way, else 0 (the 1 it could return never happens).
+`RaceSound_SetDuckLoopA8` is `RaceSound_SetSpeakerLoop` (SE 0xA8 loops while the tone-deaf speaker item is out) and `RaceSound_SetDuckLoopCA` is `RaceSound_SetPowerUpLoop` (SE 0xCA loops under the star, the princess drink, the body items and the other power-ups); the RaceSound members and commands follow.
+`MnPromptPair::ShowPedalAlt` is `ShowPedalForMessage`: the pedal prompt with the message-window label (type 1), where `ShowPedal` has the yes/no one.
