@@ -67,7 +67,7 @@ public:
     int unkEC, prevRank;                       /* 0xec (unkEC: 0 in the constructor; nothing reads it) */
     unsigned char inWarpZone;                  /* 0xf4 */
     int rumbleCooldown;                            /* 0xf8 */
-    unsigned char fellOff, coinSePending, coinBonusEnabled, firstPersonView;   /* 0xfc */
+    unsigned char fellOff, losesCoins, coinBonusEnabled, firstPersonView;   /* 0xfc */
     int unk100;                           /* 0x100: 0 in the constructor; nothing reads it */
     struct ItemSelect *itemSelect;            /* 0x104: the kart's ItemSelect */
     bool autoDrive;
@@ -83,7 +83,7 @@ public:
     unsigned char IsAirborne();
     unsigned char IsJumping();
     void ResetWheel();
-    void SetWheelPosition(float speed);
+    void SetWheelPosition(float offset);
     void SetWheelVibration(float value);
     void SetWheelDamper(float value);
     void SetWheelForce(float value);
@@ -92,7 +92,7 @@ public:
     void SetGripScale(float v);
     void SetSpeedScale(float v);
     void SetVelocity(Vec *v);
-    void SetTireColorY(float y);
+    void SetSquashY(float y);
     unsigned char TryHop(unsigned char spin);
     void SetMaxFallSpeed(float v);
     void SetYaw(float v);
@@ -100,7 +100,7 @@ public:
     void SetMatrix(float *mtx) const;
     void SetRotation(float *m) const;
     unsigned char UseItem(int item, float distance);
-    void ApplyImpact(int mode, float x, float y, float z);
+    void ApplyImpact(int heavyResists, float x, float y, float z);
     void Tick();
     void PerFrameStep(unsigned int buttons);
     void MainUpdate(unsigned int buttons);

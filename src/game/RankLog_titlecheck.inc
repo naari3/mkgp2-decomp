@@ -258,9 +258,9 @@ unsigned char TitleCheck_RoundCountMilestone(void)
     return 0;
 }
 
-unsigned char TitleCheck_UndefeatedStreak15(void)
+unsigned char TitleCheck_FifteenLadyBumps(void)
 {
-    if (g_undefeatedStreak >= 15) {
+    if (g_ladyBumps >= 15) {
         SetTitle(0x46, 0);
         return 1;
     }
@@ -282,9 +282,9 @@ unsigned char TitleCheck_ResultRightAfterJump(void)
     return 0;
 }
 
-unsigned char TitleCheck_ThreePerfects(void)
+unsigned char TitleCheck_ThreeShieldBlocks(void)
 {
-    if (g_perfectCount >= 3) {
+    if (g_shieldBlocks >= 3) {
         SetTitle(0x49, 0);
         return 1;
     }
@@ -311,9 +311,9 @@ unsigned char TitleCheck_HazardPasses(void)
     return 0;
 }
 
-unsigned char TitleCheck_AllCoursesCleared(void)
+unsigned char TitleCheck_LongDrift(void)
 {
-    if (g_allCoursesCleared == 1) {
+    if (g_longDriftDone == 1) {
         SetTitle(0x4B, 0);
         return 1;
     }
@@ -329,77 +329,77 @@ unsigned char TitleCheck_SecondPlay(void)
     return 0;
 }
 
-unsigned char TitleCheck_FiftyRaces(void)
+unsigned char TitleCheck_FiftyJumps(void)
 {
-    if (g_totalRaces >= 50) {
+    if (g_jumpCount >= 50) {
         SetTitle(0x4D, 0);
         return 1;
     }
     return 0;
 }
 
-unsigned char TitleCheck_PrevScoreZero(void)
+unsigned char TitleCheck_NoItemUsed(void)
 {
-    if (g_prevRaceScore == 0) {
+    if (g_itemsUsed == 0) {
         SetTitle(0x4E, 0);
         return 1;
     }
     return 0;
 }
 
-unsigned char TitleCheck_SixSpecificDefeats(void)
+unsigned char TitleCheck_SixKartGearHits(void)
 {
-    if (g_specificDefeatCount >= 6) {
+    if (g_kartGearHits >= 6) {
         SetTitle(0x4F, 0);
         return 1;
     }
     return 0;
 }
 
-unsigned char TitleCheck_NoMatchesNoDefeats(void)
+unsigned char TitleCheck_NoBumpsNoWalls(void)
 {
-    if (g_matchCount + g_defeatCount == 0) {
+    if (g_kartBumps + g_wallHits == 0) {
         SetTitle(0x50, 0);
         return 1;
     }
     return 0;
 }
 
-unsigned char TitleCheck_Distance900(void)
+unsigned char TitleCheck_WrongWay900(void)
 {
-    if (g_totalDistance >= 900) {
+    if (g_wrongWayFrames >= 900) {
         SetTitle(0x51, 0);
         return 1;
     }
     return 0;
 }
 
-unsigned char TitleCheck_TenGpWinsNoLoss(void)
+unsigned char TitleCheck_TenThrowsNoHit(void)
 {
-    if (g_gpWinCount >= 10 && g_gpLossCount == 0) {
+    if (g_throwItemsUsed >= 10 && g_throwItemHits == 0) {
         SetTitle(0x52, 0);
         return 1;
     }
     return 0;
 }
 
-unsigned char TitleCheck_SixGhostDefeats(void)
+unsigned char TitleCheck_SixHammerHits(void)
 {
-    if (g_ghostDefeatCount >= 6) {
+    if (g_hammerHits >= 6) {
         SetTitle(0x53, 0);
         return 1;
     }
     return 0;
 }
 
-unsigned char TitleCheck_HeavyLossWithWin(void)
+unsigned char TitleCheck_NineThrowHits(void)
 {
     int target = TargetScore();
 
     if (target <= 0) {
         return 0;
     }
-    if (g_gpWinCount > 0 && g_gpLossCount >= 9) {
+    if (g_throwItemsUsed > 0 && g_throwItemHits >= 9) {
         SetTitle(0x54, 0);
         return 1;
     }
@@ -434,32 +434,32 @@ unsigned char TitleCheck_UpgradedKartVsWin(void)
     return 0;
 }
 
-unsigned char TitleCheck_ScoreUpLowRank(void)
+unsigned char TitleCheck_ItemsLeftLowRank(void)
 {
-    if (g_currentRaceScore > g_prevRaceScore && g_raceResult >= 4) {
+    if (g_boxItems > g_itemsUsed && g_raceResult >= 4) {
         SetTitle(0x58, 0);
         return 1;
     }
     return 0;
 }
 
-unsigned char TitleCheck_SevenHits(void)
+unsigned char TitleCheck_HitSevenTimes(void)
 {
-    if (g_hitCount >= 7) {
+    if (g_timesHit >= 7) {
         SetTitle(0x59, 0);
         return 1;
     }
     return 0;
 }
 
-unsigned char TitleCheck_ScoreOverQuarterTarget(void)
+unsigned char TitleCheck_FewBoxItems(void)
 {
     int target = TargetScore();
 
     if (target <= 0) {
         return 0;
     }
-    if (g_currentRaceScore <= target / 4) {
+    if (g_boxItems <= target / 4) {
         SetTitle(0x5A, 0);
         return 1;
     }

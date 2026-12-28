@@ -791,9 +791,9 @@ static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
     m->velocity.y = v.y;
     m->velocity.z = v.z;
 }
-/* clCarObject::MainUpdate: the function is C++ (the quaternion has a constructor
- * and an empty destructor, which is why its four zero stores and its stack
- * slot survive). What each helper below pins down is in
+/* clCarObject::MainUpdate: the quaternion has a constructor and an empty
+ * destructor, which is why its four zero stores and its stack slot
+ * survive. What each helper below pins down is in
  * docs/regalloc_patterns.md sections 118, 124 and 129. */
 struct CmuMtx { float f[16]; };
 static inline void CmuSlotTick(ItemSecondaryLane *slot) {
@@ -803,7 +803,7 @@ static inline void CmuSlotTick(ItemSecondaryLane *slot) {
         slot->blend = slot->blend - 0.016666668f;
         id = slot->itemId;
         switch (id) {
-        case 0x9b: {
+        case ITEM_BANANA_TRAIN: {
             unsigned char hit = ItemEffectBus_HasFlag(slot->owner->driver->itemBus, ITEMFX_BANANA_TRAIN_DONE);
             if (hit == 1) {
                 expired = 1;
@@ -1054,7 +1054,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
     }
     tracker = teSingleton<clRankLog>::GetInstance();
     if (tracker) {
-        tracker->IncTotalRaces(kartSlot);
+        tracker->IncJumpCount(kartSlot);
     }
     audio.get()->PlaySE(0x56);
     if (spin == 1) {
@@ -1065,7 +1065,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
     return 1;
 }
 
-void clCarObject::SetTireColorY(float y) { /* 0x8004F560 size:0x24 */
+void clCarObject::SetSquashY(float y) { /* 0x8004F560 size:0x24 */
     visual.get()->SetSquashY(y);
 }
 
@@ -1131,9 +1131,10 @@ void clCarObject::SetWheelVibration(float value) { /* 0x8004F238 size:0x58 */
     }
 }
 
-void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C */
+/* Moves the wheel's centre position: offset -1 .. 1, 0 = straight (StrPcb). */
+void clCarObject::SetWheelPosition(float offset) { /* 0x8004F1CC size:0x6C */
     if (isPlayer) {
-        float s = Saturate<float>(speed, -1.0f, 1.0f);
+        float s = Saturate<float>(offset, -1.0f, 1.0f);
         StrPcb_GetInstance()->SetPositionOffset((int)(1023.0f * s / 2.0f));
     }
 }
@@ -1271,7 +1272,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     airTime(0.0f), airTimeLimit(1.0f), wallHitCooldown(0x3c), kartHitCooldown(0), coinCount(0),
     coinBonusSmoothed(0.0f), itemHitCooldown(0), physicsOn(1), rocketStart(0), startFrames(0), boosting(0),
     boostBlend(0), rumbleSign(1.0f), shownSteering(0.0f), unkEC(0), prevRank(-1), inWarpZone(0),
-    rumbleCooldown(0), fellOff(0), coinSePending(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
+    rumbleCooldown(0), fellOff(0), losesCoins(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
     autoDrive(autoRunMode(pathId)), resultSePlayed(0), engineVolume(0.78f), postFxU(0.0f), postFxV(0.0f) {
     if (isPlayer == 1 && keepWheelState == 0) {
         if (g_ezTopUseMenuSystem == 0) {
@@ -1492,7 +1493,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
                 if (this->movement.p->TryJump(1.0f) != 0) {
                     clRankLog *t = teSingleton<clRankLog>::GetInstance(); /* title stats singleton */
                     if (t != 0) {
-                        t->IncTotalRaces(this->kartSlot);
+                        t->IncJumpCount(this->kartSlot);
                     }
                     this->audio.p->PlaySE(0x56);
                     this->driver.p->SetAnimSpin();
@@ -1714,7 +1715,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 this->audio.p->PlayVoice(0x11);
                 this->audio.p->PlaySE(0x59);
                 this->EndDrift();
-                if (this->coinSePending != 0) {
+                if (this->losesCoins != 0) {
                     if (this->kartSlot != RACESLOT_TA_GHOST) {
                         CoinSystem_RemoveCoins(this->driver.p, 1);
                     } else {
@@ -1729,7 +1730,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 RaceVoice_MarkAnnounced(this->driver.p);
                 t = teSingleton<clRankLog>::GetInstance();
                 if (t != 0) {
-                    t->OnPlayerDefeated(this->kartSlot);
+                    t->OnWallHit(this->kartSlot);
                 }
                 this->driver.p->itemBus->RegisterBonkPosition(v_pos.x, v_pos.y, v_pos.z);
             }
@@ -2009,7 +2010,7 @@ void clCarObject::EndDrift() {
         if (this->driftTime >= 5.0f) {
             t = teSingleton<clRankLog>::GetInstance();
             if (t != 0) {
-                t->MarkAllCoursesClearedIfDistance(this->kartSlot, this->driftTime);
+                t->OnDriftEnd(this->kartSlot, this->driftTime);
             }
         }
     }
@@ -2077,7 +2078,10 @@ void clCarObject::StartDrift() {
     this->visual.p->SetTargetLean((this->steerInput < 0.0f) ? 7.0f : -7.0f);
 }
 
-void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B49C size:0x520 */
+/* Pushes the kart away from the point (x, y, z) and pulses the wheel.
+ * With heavyResists set (every caller passes 1) a kart under
+ * ITEMFX_HEAVY_KINOKO skips the first push. */
+void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 0x8004B49C size:0x520 */
     float mtx[16];
     Vec3c dv;
     float *const d = &dv.x;
@@ -2113,7 +2117,7 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
         d[1] *= inv;
         d[2] *= inv;
     }
-    if (!(this->driver.p->itemBus->mask & ITEMFX_HEAVY_KINOKO) || !(unsigned char)mode) {
+    if (!(this->driver.p->itemBus->mask & ITEMFX_HEAVY_KINOKO) || !(unsigned char)heavyResists) {
         float s = 0.2f * len;
         d[0] *= s;
         d[1] *= s;
@@ -2182,9 +2186,10 @@ int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
     return ret;
 }
 
-/* A hit costs one coin while coinSePending is set. */
+/* A hit costs one coin while losesCoins is set (from the start until the
+ * result voice plays; never in clCGameYI). */
 void clCarObject::LoseHitCoin() {
-    if (this->coinSePending != 0) {
+    if (this->losesCoins != 0) {
         if (this->kartSlot != RACESLOT_TA_GHOST) {
             CoinSystem_RemoveCoins(this->driver.get(), 1);
         } else {
@@ -2249,7 +2254,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     if (itemSelect != 0 && itemSelect->StartRouletteSpin(driver.get(), 1, 0) >= 0) {
         stats = teSingleton<clRankLog>::GetInstance();
         if (stats != 0) {
-            stats->IncCurrentRaceScore(kartSlot, 0);
+            stats->OnBoxItem(kartSlot, 0);
         }
     }
     RaceVoice_SilenceEntry(GetKartStartSlot(kartSlot));
@@ -2342,7 +2347,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
             if (ItemEffectBus_HasFlag(bus, ITEMFX_SHIELD) == 1) {
                 stats = rank_log();
                 if (stats != 0 && id < 0x115) {
-                    stats->IncPerfectCount(this->kartSlot, (signed char)ItemClass_GetCategory(id));
+                    stats->OnShieldBlock(this->kartSlot, (signed char)ItemClass_GetCategory(id));
                 }
             }
         }
@@ -2464,7 +2469,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                     fresh = 1;
                     rank = teSingleton<clRankLog>::GetInstance();
                     if (rank != 0) {
-                        rank->OnMatchEnd(this->kartSlot, this->driver.p, victim);
+                        rank->OnKartBump(this->kartSlot, this->driver.p, victim);
                     }
                 }
             }
@@ -2475,7 +2480,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         }
         bus->nextTarget = victim;
         if (fresh == 1) {
-            if (this->coinSePending != 0) {
+            if (this->losesCoins != 0) {
                 if (this->kartSlot != RACESLOT_TA_GHOST) {
                     CoinSystem_RemoveCoins(this->driver.p, 1);
                 } else {
@@ -2580,7 +2585,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     }
     log = rank_log();
     if (log != 0 && item < 0x115) {
-        log->OnPlayerVictory(this->kartSlot, (signed char)ItemClass_GetCategory(item));
+        log->OnItemUsed(this->kartSlot, (signed char)ItemClass_GetCategory(item));
     }
     return 1;
 }
@@ -2621,7 +2626,7 @@ void clCarObject::PlayCoinResultSE(int result) { /* PlayCoinResultSE__11clCarObj
     }
     this->audio.get()->PlayVoice(se);
     this->resultSePlayed = 1;
-    this->coinSePending = 0;
+    this->losesCoins = 0;
 }
 void clCarObject::SetReverse(int v) { /* SetReverse__11clCarObjectFi */
     this->movement->SetReverse(v);

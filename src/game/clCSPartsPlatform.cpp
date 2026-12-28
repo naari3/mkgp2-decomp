@@ -68,54 +68,10 @@ int g_podiumPropRefs;
 
 #include "game/JObjInline.h"
 
-static inline void JObjSetMtxDirty(HSD_JObj *jobj) {
-    if (jobj && !HSD_JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
-
 static inline void JObjCopyMtx(HSD_JObj *jobj, MtxPtr mtx) {
-    if (!jobj) {
-        __assert("jobj.h", 0x495, "jobj");
-    }
-    if (!mtx) {
-        __assert("jobj.h", 0x496, "mtx");
-    }
-    PSMTXCopy(mtx, jobj->mtx);
+    HSD_JObjCopyMtx(jobj, mtx);
     jobj->flags |= 0x03800000;
-    JObjSetMtxDirty(jobj);
-}
-
-static inline float JObjGetScaleX(HSD_JObj *jobj) {
-    if (!jobj) {
-        __assert("jobj.h", 0x383, "jobj");
-    }
-    return jobj->scale.x;
-}
-
-static inline float JObjGetScaleY(HSD_JObj *jobj) {
-    if (!jobj) {
-        __assert("jobj.h", 0x38F, "jobj");
-    }
-    return jobj->scale.y;
-}
-
-static inline float JObjGetScaleZ(HSD_JObj *jobj) {
-    if (!jobj) {
-        __assert("jobj.h", 0x39B, "jobj");
-    }
-    return jobj->scale.z;
-}
-
-static inline HSD_JObj *JObjGetParent(HSD_JObj *jobj) {
-    return !jobj ? 0 : jobj->parent;
-}
-
-static inline float JObjGetRotationY(HSD_JObj *jobj) {
-    if (!jobj) {
-        __assert("jobj.h", 0x2FA, "jobj");
-    }
-    return jobj->rotate.y;
+    HSD_JObjSetMtxDirty(jobj);
 }
 
 /* Inverse of the accumulated joint scale, so a prop keeps its own size. */
@@ -124,10 +80,10 @@ static inline void InvWorldScale(HSD_JObj *jobj, Mtx m) {
         float sx, sy, sz;
         sx = sy = sz = 1.0f;
         do {
-            sx *= JObjGetScaleX(jobj);
-            sy *= JObjGetScaleY(jobj);
-            sz *= JObjGetScaleZ(jobj);
-            jobj = JObjGetParent(jobj);
+            sx *= HSD_JObjGetScaleX(jobj);
+            sy *= HSD_JObjGetScaleY(jobj);
+            sz *= HSD_JObjGetScaleZ(jobj);
+            jobj = HSD_JObjGetParent(jobj);
         } while (jobj);
         PSMTXIdentity(m);
         PSMTXScale(m, 1.0f / sx, 1.0f / sy, 1.0f / sz);
@@ -462,7 +418,7 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
         scale = 0.9f;
     }
     if (place == -1) {
-        rot.y = JObjGetRotationY(joint) - 3.1415927f;
+        rot.y = HSD_JObjGetRotationY(joint) - 3.1415927f;
     }
     chars[slot] = new PoseChar(kind, place, &pos, &rot, &scale);
     return 1;

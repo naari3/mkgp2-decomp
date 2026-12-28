@@ -56,20 +56,10 @@ extern "C" {
 #include "game/KartItem.h"
 #include "game/clPlaneHitManager.h"
 }
-#include "game/JObjTree.h"
+#include "game/JObjNav.h"
 
-
-#include "game/JObjMtxDirty.h"
-
-static inline void HSD_JObjSetScaleY(HSD_JObj *jobj, float y) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x333, "jobj");
-    }
-    jobj->scale.y = y;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-        JObj_SetMtxDirtyAsserted(jobj);
-    }
-}
+#include "game/JObjInline.h"
+#include "game/JObjInline.h"
 
 /* Sets up the walls the round uses (by number: 1, 2, 4 on the short round,
  * 2, 4, 8 reversed; 1, 3, 5, 6, 7 on the long round, 3, 5, 6, 7, 8
@@ -262,7 +252,7 @@ void clKPTrap::Draw() {
         e = &entries[i];
 
         if (e->state >= GROW_GROWING) {
-            for (jobj = JObjChild(e->jobj); jobj != 0; jobj = JObjNext(jobj)) {
+            for (jobj = HSD_JObjGetChild(e->jobj); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {
                 HSD_JObjSetScaleY(jobj, e->scale);
             }
             HSD_JObjDispAll(e->jobj, 0, 7, 0);

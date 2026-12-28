@@ -9,7 +9,7 @@
  * emits the class name, RTTI, base list and vtable.
  */
 #include "game/types/clMapEffectParts.h"
-#include "game/JObjTree.h"
+#include "game/JObjNav.h"
 #include "game/types/HSD_JObj.h"
 
 extern "C" {
@@ -20,22 +20,10 @@ void __assert(char *, int, char *);
 #include "sysdolphin/baselib/jobj.h"
 }
 
-#include "game/JObjMtxDirty.h"
-
-static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x2B8, "jobj");
-    }
-    if (jobj->flags & 0x20000) {
-        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.y = y;
-    if (!(jobj->flags & 0x02000000) && jobj != 0) {
-        JObj_SetMtxDirtyAsserted(jobj);
-    }
-}
+#include "game/JObjInline.h"
 
 #include "game/types/clRBSatellite.h"
+#include "game/JObjInline.h"
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
@@ -49,7 +37,7 @@ void clRBSatellite::Update() {
     if (angle >= 6.2831855f) {
         angle -= 6.2831855f;
     }
-    for (j = JObjChild(root); j != 0; j = JObjNext(j)) {
+    for (j = HSD_JObjGetChild(root); j != 0; j = HSD_JObjGetNext(j)) {
         HSD_JObjSetRotationY(j, angle);
     }
 }

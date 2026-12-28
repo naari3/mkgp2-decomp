@@ -116,7 +116,7 @@ clDNFlash::clDNFlash(HSD_JObj *) {
     HSD_JObj *next = 0;
     for (; jobj; jobj = next) {
         Vec p;
-        GetTranslation(jobj, &p);
+        HSD_JObjGetTranslation(jobj, &p);
         PSMTXMultVec(lm, &p, &p);
         int area = AreaIndexV(p);
         if (area < 0) {
@@ -129,9 +129,9 @@ clDNFlash::clDNFlash(HSD_JObj *) {
             points[area][counts[area]].used = 0;
             counts[area]++;
         }
-        next = JObjNext(jobj);
+        next = HSD_JObjGetNext(jobj);
         if (next == 0) {
-            next = JObjChild(jobj);
+            next = HSD_JObjGetChild(jobj);
         }
     }
     delete path;

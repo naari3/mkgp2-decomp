@@ -14,66 +14,7 @@
 #include "game/types/ZoneVisibility.h"
 #include "game/types/clModelMgr.h"
 
-#include "game/JObjMtxDirty.h"
-
-static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec *translate) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3E4, "jobj");
-    }
-    *translate = jobj->translate;
-}
-
-static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x2A4, "jobj");
-    }
-    if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2A5, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.x = x;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-        JObj_SetMtxDirtyAsserted(jobj);
-    }
-}
-
-static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x2B8, "jobj");
-    }
-    if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.y = y;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-        JObj_SetMtxDirtyAsserted(jobj);
-    }
-}
-
-static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x2CC, "jobj");
-    }
-    if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2CD, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.z = z;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-        JObj_SetMtxDirtyAsserted(jobj);
-    }
-}
-
-static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, const Vec *translate) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3A9, "jobj");
-    }
-    if (translate == 0) {
-        __assert("jobj.h", 0x3AA, "translate");
-    }
-    jobj->translate = *translate;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-        JObj_SetMtxDirtyAsserted(jobj);
-    }
-}
+#include "game/JObjInline.h"
 
 /* The course's placed models. The classes live in this unit's unnamed
  * namespace: their RTTI names read "@unnamed@mapobject_cpp@::clModel". */

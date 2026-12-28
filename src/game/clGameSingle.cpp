@@ -633,14 +633,14 @@ int clGameSingle::Update() {
             RaceVoice_TickOvertakeTimer(g_carObjects[0]->GetDriver()->raceSlot);
             clRankLog *stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
-                stats->AccumDistanceCounter(GetDisplayBufferIndex(), 1);
+                stats->TickWrongWay(GetDisplayBufferIndex(), 1);
             }
         } else {
             this->jyugemuReverse->SetReversing(0);
             RaceVoice_ResetOvertakeCountdown(g_carObjects[0]->GetDriver()->raceSlot);
             clRankLog *stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
-                stats->AccumDistanceCounter(GetDisplayBufferIndex(), 0);
+                stats->TickWrongWay(GetDisplayBufferIndex(), 0);
             }
         }
     }

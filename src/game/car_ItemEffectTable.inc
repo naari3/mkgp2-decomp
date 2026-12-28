@@ -567,7 +567,7 @@ static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
     }
     stats = teSingleton<clRankLog>::GetInstance();
     if (stats) {
-        stats->IncTotalRaces(owner->kartSlot);
+        stats->IncJumpCount(owner->kartSlot);
     }
     owner->audio.get()->PlaySE(0x56);
     return 1;
@@ -689,7 +689,7 @@ int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *o
                 stats = 0;
             }
             if (stats != 0) {
-                stats->IncTotalRaces(owner->kartSlot);
+                stats->IncJumpCount(owner->kartSlot);
             }
             owner->audio.get()->PlaySE(0x56);
         }

@@ -225,24 +225,3 @@ void *clRom::GetCurrent() {
 unsigned int clRom_GetPeakCount() {
     return g_romActiveCountPeak;
 }
-
-extern "C" HSD_DObj *DObj_GetNext(HSD_DObj *self) {
-    if (self != 0) {
-        return self->next;
-    }
-    return 0;
-}
-
-HSD_JObj *JObj_GetChild(HSD_JObj *self) {
-    if (self == 0) {
-        return 0;
-    }
-    return self->child;
-}
-
-extern "C" HSD_JObj *JObj_GetNext(HSD_JObj *self) {
-    if (self == 0) {
-        return 0;
-    }
-    return self->next;
-}

@@ -21,6 +21,7 @@ extern "C" {
 #include "sysdolphin/baselib/aobj.h"
 #include "sysdolphin/baselib/mtx.h"
 #include "sysdolphin/baselib/debug.h"
+#include "game/JObjInline.h"
 /* model.cpp has no header of its own. */
 void MJObj_SetColorRGBA_Float(struct MJObj *self, float r, float g, float b, float a);
 /* quatlib.c (sysdolphin) has no header here; it takes Vec3 and Quaternion,
@@ -49,34 +50,12 @@ extern "C" {
  * offset and recursive render-mode flag set. */
 #include "game/types/MtxTypes.h"
 
-
 extern unsigned int HSD_JObjGetFlags(HSD_JObj *);
 HSD_TObj *HSD_TObjGetNext(HSD_TObj *tobj); /* tobj.h does not declare it */
 #include "game/types/mtx_fns.h"
-HSD_JObj *JObj_GetNext(HSD_JObj *jobj);
-HSD_JObj *JObj_GetChild(HSD_JObj *jobj);
-HSD_DObj *DObj_GetNext(HSD_DObj *dobj);
 
-#include "game/JObjTree.h"
-
-
-static inline HSD_DObj *dobj_next(HSD_DObj *dobj) {
-    HSD_DObj *n;
-    if (dobj != 0) {
-        n = dobj->next;
-    } else {
-        n = 0;
-    }
-    return n;
-}
-
-static inline HSD_MObj *dobj_mobj(HSD_DObj *dobj) {
-    if (dobj != 0) {
-        return dobj->mobj;
-    }
-    return 0;
-}
-
+#include "game/JObjNav.h"
+#include "game/DObjNav.h"
 
 void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
 {
@@ -88,8 +67,8 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
         HSD_DObj *dobj = HSD_JObjGetDObj(jobj);
 
         PSMTXTrans(m, x, y, 0.0f);
-        for (; dobj != 0; dobj = dobj_next(dobj)) {
-            HSD_MObj *mobj = dobj_mobj(dobj);
+        for (; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
+            HSD_MObj *mobj = HSD_DObjGetMObj(dobj);
             if (mobj != 0) {
                 HSD_TObj *tobj;
                 for (tobj = HSD_MObjGetTObj(mobj); tobj != 0; tobj = HSD_TObjGetNext(tobj)) {
@@ -99,11 +78,11 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
                 }
             }
         }
-        if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && JObjChild(jobj) != 0) {
-            TranslateAndMul(x, y, JObjChild(jobj));
+        if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && HSD_JObjGetChild(jobj) != 0) {
+            TranslateAndMul(x, y, HSD_JObjGetChild(jobj));
         }
-        if (JObjNext(jobj) != 0) {
-            TranslateAndMul(x, y, JObjNext(jobj));
+        if (HSD_JObjGetNext(jobj) != 0) {
+            TranslateAndMul(x, y, HSD_JObjGetNext(jobj));
         }
     } else {
         int i;
@@ -112,8 +91,8 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
             HSD_DObj *dobj = HSD_JObjGetDObj(this->table[i]);
 
             PSMTXTrans(m, x, y, 0.0f);
-            for (; dobj != 0; dobj = dobj_next(dobj)) {
-                HSD_MObj *mobj = dobj_mobj(dobj);
+            for (; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
+                HSD_MObj *mobj = HSD_DObjGetMObj(dobj);
                 if (mobj != 0) {
                     HSD_TObj *tobj;
                     for (tobj = HSD_MObjGetTObj(mobj); tobj != 0; tobj = HSD_TObjGetNext(tobj)) {
@@ -127,44 +106,6 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
     }
 }
 
-
-/* Third level: the target calls the out-of-line accessors here. */
-static inline void SetFlags_L3(clNormal3D *self, unsigned int flags, HSD_JObj *jobj)
-{
-    HSD_DObj *dobj;
-
-    if (jobj == 0) {
-        jobj = self->root;
-    }
-    for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = DObj_GetNext(dobj)) {
-        dobj->mobj->rendermode |= flags;
-    }
-    if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && JObj_GetChild(jobj) != 0) {
-        self->SetFlags(flags, JObj_GetChild(jobj));
-    }
-    if (JObj_GetNext(jobj) != 0) {
-        self->SetFlags(flags, JObj_GetNext(jobj));
-    }
-}
-
-static inline void SetFlags_L2(clNormal3D *self, unsigned int flags, HSD_JObj *jobj)
-{
-    HSD_DObj *dobj;
-
-    if (jobj == 0) {
-        jobj = self->root;
-    }
-    for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = dobj_next(dobj)) {
-        dobj->mobj->rendermode |= flags;
-    }
-    if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && JObjChild(jobj) != 0) {
-        SetFlags_L3(self, flags, JObj_GetChild(jobj));
-    }
-    if (JObjNext(jobj) != 0) {
-        SetFlags_L3(self, flags, JObj_GetNext(jobj));
-    }
-}
-
 void clNormal3D::SetFlags(unsigned int flags, HSD_JObj *jobj)
 {
     HSD_DObj *dobj;
@@ -172,19 +113,16 @@ void clNormal3D::SetFlags(unsigned int flags, HSD_JObj *jobj)
     if (jobj == 0) {
         jobj = this->root;
     }
-    for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = dobj_next(dobj)) {
+    for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
         dobj->mobj->rendermode |= flags;
     }
-    if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && JObjChild(jobj) != 0) {
-        SetFlags_L2(this, flags, JObjChild(jobj));
+    if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && HSD_JObjGetChild(jobj) != 0) {
+        SetFlags(flags, HSD_JObjGetChild(jobj));
     }
-    if (JObjNext(jobj) != 0) {
-        SetFlags_L2(this, flags, JObjNext(jobj));
+    if (HSD_JObjGetNext(jobj) != 0) {
+        SetFlags(flags, HSD_JObjGetNext(jobj));
     }
 }
-
-
-
 
 void clNormal3D::SetColorRGBA(HSD_JObj *model, float r, float g, float b, float a)
 {
@@ -214,9 +152,6 @@ void clNormal3D::SetColorAlphaOnly(float a, HSD_JObj *model)
     }
 }
 
-
-
-#include "game/JObjInline.h"
 void JObj_SetScale(void *object, HSD_JObj *jobj, float x, float y, float z) {
     if (jobj != 0) {
         HSD_JObjSetScaleX(jobj, x);
@@ -255,7 +190,6 @@ void clNormal3D::HideJObj(HSD_JObj *jobj, unsigned int flags)
 
 /* Small Object wrappers around the HSD_JObj flag update helpers. */
 
-
 void clNormal3D::ClearJObjFlagsAll(unsigned int flags) {
     ShowJObj(this->root, flags);
 }
@@ -263,9 +197,6 @@ void clNormal3D::ClearJObjFlagsAll(unsigned int flags) {
 void clNormal3D::SetJObjFlagsAll(unsigned int flags) {
     HideJObj(this->root, flags);
 }
-
-
-#include "game/JObjMtxDirty.h"
 
 void clNormal3D::SetRotationQuat(float x, float y, float z)
 {
@@ -277,41 +208,16 @@ void clNormal3D::SetRotationQuat(float x, float y, float z)
         quat.x = x;
         quat.y = y;
         quat.z = z;
-        if (jobj == 0) {
-            __assert("jobj.h", 0x290, "jobj");
-        }
-        jobj->rotate.x = quat.x;
-        jobj->rotate.y = quat.y;
-        jobj->rotate.z = quat.z;
-        jobj->rotate.w = quat.w;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetRotation(jobj, &quat);
     }
 }
-
 
 void clNormal3D::SetJObjRotationZ(float rotation)
 {
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x2CC, "jobj");
-        }
-        if (jobj->flags & JOBJ_USE_QUATERNION) {
-            __assert("jobj.h", 0x2CD, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-        }
-        jobj->rotate.z = rotation;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetRotationZ(jobj, rotation);
     }
 }
 
@@ -320,19 +226,7 @@ void clNormal3D::SetJObjRotationY(float rotation)
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x2B8, "jobj");
-        }
-        if (jobj->flags & JOBJ_USE_QUATERNION) {
-            __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-        }
-        jobj->rotate.y = rotation;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetRotationY(jobj, rotation);
     }
 }
 
@@ -341,19 +235,7 @@ void clNormal3D::SetJObjRotationX(float rotation)
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x2A4, "jobj");
-        }
-        if (jobj->flags & JOBJ_USE_QUATERNION) {
-            __assert("jobj.h", 0x2A5, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-        }
-        jobj->rotate.x = rotation;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetRotationX(jobj, rotation);
     }
 }
 
@@ -363,18 +245,11 @@ void clNormal3D::SetJObjScaleXYZ(float scale_x, float scale_y,
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x316, "jobj");
-        }
-        jobj->scale.x = scale_x;
-        jobj->scale.y = scale_y;
-        jobj->scale.z = scale_z;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        Vec scale;
+        scale.x = scale_x;
+        scale.y = scale_y;
+        scale.z = scale_z;
+        HSD_JObjSetScale(jobj, &scale);
     }
 }
 
@@ -382,21 +257,7 @@ void clNormal3D::SetJObjScaleVec(float *scale) {
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x316, "jobj");
-        }
-        if (scale == 0) {
-            __assert("jobj.h", 0x317, "scale");
-        }
-        jobj->scale.x = scale[0];
-        jobj->scale.y = scale[1];
-        jobj->scale.z = scale[2];
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetScale(jobj, (const Vec *)scale);
     }
 }
 
@@ -404,16 +265,7 @@ void clNormal3D::SetJObjPositionZ(float value) {
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x3D4, "jobj");
-        }
-        jobj->translate.z = value;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetTranslateZ(jobj, value);
     }
 }
 
@@ -421,16 +273,7 @@ void clNormal3D::SetJObjPositionY(float position) {
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x3C6, "jobj");
-        }
-        jobj->translate.y = position;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetTranslateY(jobj, position);
     }
 }
 
@@ -438,16 +281,7 @@ void clNormal3D::SetJObjPositionX(float position) {
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x3B8, "jobj");
-        }
-        jobj->translate.x = position;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetTranslateX(jobj, position);
     }
 }
 
@@ -457,42 +291,20 @@ void clNormal3D::SetJObjPositionXYZ(float position_x,
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x3A9, "jobj");
-        }
-        jobj->translate.x = position_x;
-        jobj->translate.y = position_y;
-        jobj->translate.z = position_z;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        Vec translate;
+        translate.x = position_x;
+        translate.y = position_y;
+        translate.z = position_z;
+        HSD_JObjSetTranslate(jobj, &translate);
     }
 }
-
 
 void clNormal3D::SetJObjPositionVec(const Vec *position)
 {
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x3A9, "jobj");
-        }
-        if (position == 0) {
-            __assert("jobj.h", 0x3AA, "translate");
-        }
-        jobj->translate.x = position->x;
-        jobj->translate.y = position->y;
-        jobj->translate.z = position->z;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetTranslate(jobj, position);
     }
 }
 
@@ -502,10 +314,7 @@ float clNormal3D::GetJObjRotationZ() {
     if (jobj == 0) {
         return 0.0f;
     }
-    if (jobj == 0) {
-        __assert("jobj.h", 0x308, "jobj");
-    }
-    return jobj->rotate.z;
+    return HSD_JObjGetRotationZ(jobj);
 }
 
 float clNormal3D::GetJObjRotationY()
@@ -515,10 +324,7 @@ float clNormal3D::GetJObjRotationY()
     if (jobj == 0) {
         return 0.0f;
     }
-    if (jobj == 0) {
-        __assert("jobj.h", 0x2FA, "jobj");
-    }
-    return jobj->rotate.y;
+    return HSD_JObjGetRotationY(jobj);
 }
 
 float clNormal3D::GetJObjRotationX() {
@@ -527,19 +333,13 @@ float clNormal3D::GetJObjRotationX() {
     if (jobj == 0) {
         return 0.0f;
     }
-    if (jobj == 0) {
-        __assert("jobj.h", 0x2EC, "jobj");
-    }
-    return jobj->rotate.x;
+    return HSD_JObjGetRotationX(jobj);
 }
-
 
 void clNormal3D::SetEnabled(unsigned char value)
 {
     this->enabled = value;
 }
-
-
 
 int clNormal3D::GetJObjPositionVec(Vec *position)
 {
@@ -551,15 +351,7 @@ int clNormal3D::GetJObjPositionVec(Vec *position)
     if (this->mtx != 0) {
         HSD_MtxGetTranslate(this->mtx, &position->x);
     } else {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x3E4, "jobj");
-        }
-        if (position == 0) {
-            __assert("jobj.h", 0x3E5, "translate");
-        }
-        position->x = jobj->translate.x;
-        position->y = jobj->translate.y;
-        position->z = jobj->translate.z;
+        HSD_JObjGetTranslation(jobj, position);
     }
     return 1;
 }
@@ -573,13 +365,7 @@ float (*clNormal3D::GetJObjLocalMatrix())[4] {
     if (this->mtx != 0) {
         return this->mtx;
     }
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0 && HSD_JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetupMatrixSub(jobj);
-    }
-    return jobj->mtx;
+    return HSD_JObjGetMtxPtr(jobj);
 }
 
 int clNormal3D::SetAnimSpeed(float speed) {
@@ -639,15 +425,6 @@ float clNormal3D::GetAnimFrame() {
  * Automatic EH references the canonical cross-TU ScopedTimer destructor;
  * the compiler's weak destructor copy is discarded by the linker. */
 
-
-static inline void JObj_RequestMatrixDirty(HSD_JObj *jobj)
-{
-    if (jobj != 0) {
-        if (!HSD_JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
-    }
-}
 extern "C" inline void Object_CopyFieldsRotPosScale(clNormal3D *object, HSD_JObj *src, HSD_JObj *dst)
 {
     dst->translate.x = src->translate.x;
@@ -697,7 +474,7 @@ void clNormal3D::BlendOrCopyTimed(HSD_JObj *source, HSD_JObj *destination, float
     ScopedTimer timer(9);
     ObjectTree_BlendOrCopy(this, source, destination, blend, weight);
     if (blend != 0 && !(blend->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        JObj_RequestMatrixDirty(blend);
+        HSD_JObjSetMtxDirty(blend);
     }
 }
 #ifdef __MWERKS__
@@ -743,7 +520,6 @@ void clNormal3D::BlendQuatLerp(HSD_JObj *src, HSD_JObj *dst,
     C_QUATLerp(&q0, &q1, &blend->rotate, weight);
 }
 
-
 int clNormal3D::CountJObjs(HSD_JObj *jobj, int count)
 {
     HSD_JObj *child;
@@ -759,7 +535,6 @@ int clNormal3D::CountJObjs(HSD_JObj *jobj, int count)
     return count;
 }
 
-
 /* 0x80032A70: set three float fields if the object is bound and a >= min. */
 int clNormal3D::StartAnim(float frame, float speed, float endFrame)
 {
@@ -774,7 +549,6 @@ int clNormal3D::StartAnim(float frame, float speed, float endFrame)
     this->endFrame = endFrame;
     return 1;
 }
-
 
 /* ---- clNormal3D::Exec ---- */
 /* clNormal3D::Exec (0x80032AAC): per-frame update of a clNormal3D model.
@@ -799,29 +573,6 @@ static inline unsigned char Dirty(HSD_JObj *j) {
     if (!(j->flags & JOBJ_USER_DEFINED_MTX) && (j->flags & JOBJ_MTX_DIRTY)) result=1;
     return result;
 }
-static inline void SetDirty(HSD_JObj *j) {
-    if (j) {
-        if (!j) __assert("jobj.h",0x25D,"jobj");
-        if (!Dirty(j)) HSD_JObjSetMtxDirtySub(j);
-    }
-}
-static inline void GetRotation(HSD_JObj *j, Quat *q) {
-    if (!j) __assert("jobj.h",0x2DD,"jobj");
-    if (!q) __assert("jobj.h",0x2DE,"rotate");
-    q->x=j->rotate.x;
-    q->y=j->rotate.y;
-    q->z=j->rotate.z;
-    q->w=j->rotate.w;
-}
-static inline void SetRotation(HSD_JObj *j, Quat *q) {
-    if (!j) __assert("jobj.h",0x290,"jobj");
-    if (!q) __assert("jobj.h",0x291,"rotate");
-    j->rotate.x=q->x;
-    j->rotate.y=q->y;
-    j->rotate.z=q->z;
-    j->rotate.w=q->w;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) SetDirty(j);
-}
 }
 
 /* The loops over the joint table. An animation sets a joint's rotation as
@@ -837,19 +588,19 @@ static inline void RestoreRotations(clNormal3D *self) {
     self->quatRotations = 0;
     Quat *rotation = self->savedRotation;
     for (int index = 0; index < self->count; ++index) {
-        SetRotation(self->table[index], &rotation[index]);
+        HSD_JObjSetRotation(self->table[index], &rotation[index]);
     }
 }
 static inline void ConvertRotation(HSD_JObj *joint) {
     if (joint) {
         Vec angles;
         Quat rotation;
-        GetRotation(joint, &rotation);
+        HSD_JObjGetRotation(joint, &rotation);
         angles.x = rotation.x;
         angles.y = rotation.y;
         angles.z = rotation.z;
         EulerToQuat(&angles, &rotation);
-        SetRotation(joint, &rotation);
+        HSD_JObjSetRotation(joint, &rotation);
         HSD_JObjSetFlags(joint, JOBJ_USE_QUATERNION);
     }
 }
@@ -926,12 +677,11 @@ int clNormal3D::Exec()
 }
 }
 
-
 static inline void SaveRotations(clNormal3D *self) {
     if (self->savedRotation) {
         Quat *rotation = self->savedRotation;
         for (int index = 0; index < self->count; ++index) {
-            GetRotation(self->table[index], &rotation[index]);
+            HSD_JObjGetRotation(self->table[index], &rotation[index]);
         }
     }
 }
@@ -1019,7 +769,6 @@ int clNormal3D::SetAnimLoop(float frame,
 }
 }
 
-
 #include "game/clRom.h"
 #include "sysdolphin/baselib/archive.h"
 extern "C" HSD_JObj *HSD_JObjFindByJoint(void *symbol, void *root, HSD_JObj *jobj);
@@ -1047,7 +796,6 @@ HSD_JObj *clNormal3D::ResolveJointByName(const char *name)
     return result;
 }
 
-
 /* The model's root joint (the argument is the model, not an archive). */
 HSD_JObj *clNormal3D::GetRootJObj()
 {
@@ -1059,9 +807,6 @@ HSD_JObj *clNormal3D::GetRootJObj()
 /* Object JObj binding helpers, 0x80033F10..0x80034508: animation/matrix
  * source binding, JObj display, and the per-frame matrix drive (timed). */
 
-
-
-
 static inline void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
 {
     if (jobj == 0) {
@@ -1072,13 +817,7 @@ static inline void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
 
 static inline void jobj_copy_mtx(HSD_JObj *jobj, float (*mtx)[4])
 {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x495, "jobj");
-    }
-    if (mtx == 0) {
-        __assert("jobj.h", 0x496, "mtx");
-    }
-    PSMTXCopy(mtx, jobj->mtx);
+    HSD_JObjCopyMtx(jobj, mtx);
     jobj->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
     HSD_JObjSetMtxDirty(jobj);
 }
@@ -1244,7 +983,6 @@ extern "C" {
  * unconverted (KartPreview, clCSOrgKartModel, clNormal3DNodeManager::AcquireSlot)
  * and Load tests its low byte. */
 
-
 clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
     float defaultF = -1.0f;
 
@@ -1291,7 +1029,6 @@ int clNormal3D_FlattenJObjTree(HSD_JObj* jobj, HSD_JObj** table, int index)
 }
 
 extern "C" {
-
 
 void clNormal3D::ReleaseAnimResource()
 {

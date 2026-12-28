@@ -272,11 +272,7 @@ static inline void JObjSetupMatrix(HSD_JObj *jobj) {
 }
 
 static inline float JObjGetWorldY(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    JObjSetupMatrix(jobj);
-    return jobj->mtx[1][3];
+    return HSD_JObjGetMtxPtr(jobj)[1][3];
 }
 
 KartPreview::KartPreview(int id, float (*follow)[4]) {

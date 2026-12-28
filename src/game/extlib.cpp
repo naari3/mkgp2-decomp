@@ -333,9 +333,7 @@ void GXChannel_PushChannelColors(TECnst *clist) {
     }
 }
 
-static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
-    return dobj ? dobj->next : 0;
-}
+#include "game/DObjNav.h"
 
 int GXChannel::PushTransform(Mtx mtx) {
     HSD_JObj *jobj;

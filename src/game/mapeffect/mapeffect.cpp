@@ -176,75 +176,6 @@ static const ZoneSrc sReverbDNLong[1] = {
     {{{3100.0f, 0.0f, -3600.0f}, {4300.0f, 0.0f, -3600.0f}, {4300.0f, 0.0f, -2000.0f}, {3100.0f, 0.0f, -2000.0f}}, 0, 0.0f, 0.0f},
 };
 
-static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
-    unsigned char result;
-
-    if (!jobj) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    result = 0;
-    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
-        result = 1;
-    }
-    return result;
-}
-
-static inline void JObjSetupMatrix(HSD_JObj *jobj) {
-    if (!jobj) {
-        return;
-    }
-    if (JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetupMatrixSub(jobj);
-    }
-}
-
-static inline void JObjSetMtxDirty(HSD_JObj *jobj) {
-    if (jobj && !JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
-
-static inline void JObjSetRotationY(HSD_JObj *jobj, float y) {
-    if (!jobj) {
-        __assert("jobj.h", 0x2B8, "jobj");
-    }
-    if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.y = y;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        JObjSetMtxDirty(jobj);
-    }
-}
-
-static inline void JObjSetScaleX(HSD_JObj *jobj, float x) {
-    if (!jobj) {
-        __assert("jobj.h", 0x325, "jobj");
-    }
-    jobj->scale.x = x;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        JObjSetMtxDirty(jobj);
-    }
-}
-
-static inline void JObjSetScaleZ(HSD_JObj *jobj, float z) {
-    if (!jobj) {
-        __assert("jobj.h", 0x341, "jobj");
-    }
-    jobj->scale.z = z;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        JObjSetMtxDirty(jobj);
-    }
-}
-
-static inline float (*JObjGetMtxPtr(HSD_JObj *jobj))[4] {
-    if (!jobj) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    JObjSetupMatrix(jobj);
-    return jobj->mtx;
-}
-
 #include "game/types/Vec.h"
 
 #include "game/types/clMapEffectParts.h"
@@ -368,6 +299,7 @@ struct clMoveTex : clMapEffectParts {
 #include "game/types/clMapEffectPCC.h"
 
 #include "game/types/clMapEffectDKC.h"
+#include "game/JObjInline.h"
 
 /* The three ground rectangles of Bowser's castle where the fog closes in
  * (clMapEffectKP::Update). */
@@ -565,7 +497,7 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
 
         p = root->ResolveJointByName("KP_castle_Ef_M2_06_isekifire_joint");
         for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-            DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, JObjGetMtxPtr(j));
+            DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, HSD_JObjGetMtxPtr(j));
         }
     }
     SceneFog_Create(0);
@@ -673,23 +605,23 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
 
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, JObjGetMtxPtr(j)))->SetVariant(0);
+        (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, HSD_JObjGetMtxPtr(j)))->SetVariant(0);
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_a_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, JObjGetMtxPtr(j)))->SetVariant(1);
+        (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, HSD_JObjGetMtxPtr(j)))->SetVariant(1);
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_b_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, JObjGetMtxPtr(j)))->SetVariant(2);
+        (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, HSD_JObjGetMtxPtr(j)))->SetVariant(2);
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_kiri_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        DrawEffect_SpawnWithMatrix(7 /* DRAWFX_FOG */, JObjGetMtxPtr(j));
+        DrawEffect_SpawnWithMatrix(7 /* DRAWFX_FOG */, HSD_JObjGetMtxPtr(j));
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_08_noroshi_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        DrawEffect_SpawnWithMatrix(10 /* DRAWFX_SMOKE_SMALL */, JObjGetMtxPtr(j));
+        DrawEffect_SpawnWithMatrix(10 /* DRAWFX_SMOKE_SMALL */, HSD_JObjGetMtxPtr(j));
     }
 }
 
@@ -727,7 +659,7 @@ inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
     }
     j = root->ResolveJointByName("MR_highway_volcano_joint");
     if (j) {
-        DrawEffect_SpawnWithMatrix(0xB /* DRAWFX_SMOKE_LARGE */, JObjGetMtxPtr(j));
+        DrawEffect_SpawnWithMatrix(0xB /* DRAWFX_SMOKE_LARGE */, HSD_JObjGetMtxPtr(j));
     }
 }
 
@@ -1017,8 +949,8 @@ inline void clMapEffectKP::Update() {
         sx = 1.0f - 0.2f * (s < 0.0f ? -s : s);
         HSD_JObj *p = fragJoint;
         for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-            JObjSetScaleZ(j, s);
-            JObjSetScaleX(j, sx);
+            HSD_JObjSetScaleZ(j, s);
+            HSD_JObjSetScaleX(j, sx);
         }
     }
     if (skydome) {
@@ -1026,14 +958,14 @@ inline void clMapEffectKP::Update() {
         if (skydomeYaw >= 6.283184f) {
             skydomeYaw -= 6.283184f;
         }
-        JObjSetRotationY(skydome, skydomeYaw);
+        HSD_JObjSetRotationY(skydome, skydomeYaw);
     }
     if (skycloud) {
         skycloudYaw += 0.0005817763f;
         if (skycloudYaw >= 6.283184f) {
             skycloudYaw -= 6.283184f;
         }
-        JObjSetRotationY(skycloud, skycloudYaw);
+        HSD_JObjSetRotationY(skycloud, skycloudYaw);
     }
     if (GetCourseScene3D()) {
         Vec pos;

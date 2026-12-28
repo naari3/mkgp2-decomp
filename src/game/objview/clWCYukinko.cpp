@@ -162,12 +162,7 @@ static inline YukinkoParticle *FindFree(Owner *o) {
  * a frame at first, random x and y drift), at a random size that keeps
  * growing. */
 static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
-    if (j == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (j != 0 && HSD_JObjMtxIsDirty(j)) {
-        HSD_JObjSetupMatrixSub(j);
-    }
+    HSD_JObjGetMtxPtr(j);
     p->pos.x = j->mtx[0][3];
     p->pos.y = j->mtx[1][3];
     p->pos.z = j->mtx[2][3];

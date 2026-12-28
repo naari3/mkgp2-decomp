@@ -42,63 +42,6 @@ int rand(void);
 
 extern const float g_dnStartCameraArea[4];
 
-static inline float JObjGetTranslationX(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3F1, "jobj");
-    }
-    return jobj->translate.x;
-}
-
-static inline float JObjGetTranslationY(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3FD, "jobj");
-    }
-    return jobj->translate.y;
-}
-
-static inline float JObjGetTranslationZ(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x409, "jobj");
-    }
-    return jobj->translate.z;
-}
-
-static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    unsigned int flags = jobj->flags;
-    unsigned char dirty = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        dirty = 1;
-    }
-    return dirty;
-}
-
-static inline void JObjSetupMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        if (JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
-}
-
-static inline void JObjSetRotationY(HSD_JObj *jobj, float y) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x2B8, "jobj");
-    }
-    if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.y = y;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        if (jobj != 0 && !JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
-    }
-}
+#include "game/JObjInline.h"
 
 #endif

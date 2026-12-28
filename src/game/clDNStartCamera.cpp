@@ -21,9 +21,9 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     HSD_JObjSetFlags(flash->GetRootJObj(), 0x200);
     cam->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     if (at) {
-        cam->SetJObjPositionX(JObjGetTranslationX(at));
-        cam->SetJObjPositionY(JObjGetTranslationY(at));
-        cam->SetJObjPositionZ(JObjGetTranslationZ(at));
+        cam->SetJObjPositionX(HSD_JObjGetTranslationX(at));
+        cam->SetJObjPositionY(HSD_JObjGetTranslationY(at));
+        cam->SetJObjPositionZ(HSD_JObjGetTranslationZ(at));
     }
     char c = 'a';
     for (int i = 0; i < 10; i++) {
@@ -62,7 +62,7 @@ static inline void UpdateFlash(clDNStartCamera *self, int i) {
             return;
         }
         HSD_JObj *j = self->flashJoints[i];
-        JObjSetupMatrix(j);
+        HSD_JObjSetupMatrix(j);
         self->flashes[i].pt.pos.x = j->mtx[0][3];
         self->flashes[i].pt.pos.y = j->mtx[1][3];
         self->flashes[i].pt.pos.z = j->mtx[2][3];
@@ -90,9 +90,9 @@ void clDNStartCamera::Update() {
         z <= g_dnStartCameraArea[3]) {
         hidden = 0;
         for (int i = 0; i < 10; i++) {
-            a = JObjGetTranslationX(men[i]) - x;
-            a = atan2(a, JObjGetTranslationZ(men[i]) - z);
-            JObjSetRotationY(men[i], 3.141592f + a);
+            a = HSD_JObjGetTranslationX(men[i]) - x;
+            a = atan2(a, HSD_JObjGetTranslationZ(men[i]) - z);
+            HSD_JObjSetRotationY(men[i], 3.141592f + a);
         }
     }
     for (int i = 0; i < 6; i++) {

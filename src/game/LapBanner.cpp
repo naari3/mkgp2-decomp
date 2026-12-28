@@ -39,7 +39,7 @@ struct HSD_JObj;
  * RenderIfActive, UpdateAndDriveAnim, destructor, constructor). The
  * constructor's scale template is made when it is read, so it stands in
  * front of every string of the file. */
-#include "game/JObjMtxDirty.h"
+#include "game/JObjInline.h"
 
 static inline void advance_timer(FinalLapBanner *self) {
     self->timer += 1.0f;
@@ -49,56 +49,20 @@ static inline void advance_timer(FinalLapBanner *self) {
     }
 }
 
-static inline void set_mtx_dirty(HSD_JObj *jobj) {
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        JObj_SetMtxDirtyUnchecked(jobj);
-    }
-}
-
 static inline void set_position_x(struct clNormal3D *obj, float v) {
-    HSD_JObj *jobj = obj->GetRootJObj();
-
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3B8, "jobj");
-    }
-    jobj->translate.x = v;
-    set_mtx_dirty(jobj);
+    HSD_JObjSetTranslateX(obj->GetRootJObj(), v);
 }
 
 static inline void set_position_y(struct clNormal3D *obj, float v) {
-    HSD_JObj *jobj = obj->GetRootJObj();
-
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3C6, "jobj");
-    }
-    jobj->translate.y = v;
-    set_mtx_dirty(jobj);
+    HSD_JObjSetTranslateY(obj->GetRootJObj(), v);
 }
 
 static inline void set_position_z(struct clNormal3D *obj, float v) {
-    HSD_JObj *jobj = obj->GetRootJObj();
-
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3D4, "jobj");
-    }
-    jobj->translate.z = v;
-    set_mtx_dirty(jobj);
+    HSD_JObjSetTranslateZ(obj->GetRootJObj(), v);
 }
 
 static inline void set_rotation_y(struct clNormal3D *obj, float v) {
-    HSD_JObj *jobj = obj->GetRootJObj();
-
-    if (jobj == 0) {
-        __assert("jobj.h", 0x2B8, "jobj");
-    }
-    if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.y = v;
-    set_mtx_dirty(jobj);
+    HSD_JObjSetRotationY(obj->GetRootJObj(), v);
 }
 
 /* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner
@@ -109,7 +73,6 @@ static inline void set_rotation_y(struct clNormal3D *obj, float v) {
 #include "game/types/operator_new.h"
 
 
-#include "game/JObjInline.h"
 
 FinalLapBanner::FinalLapBanner(KartDriver *drv)
 {

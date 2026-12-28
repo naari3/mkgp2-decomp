@@ -191,7 +191,7 @@ struct KartDriver {
     int TickConga();
     int TickHonooNoMoto();
     int ReleaseHeldItem(int releaseMode);
-    void BroadcastParamToCarAndISE(int itemId);
+    void ReportStuckItem(int itemId);
     void ToggleLapSegment(int segment);
     void SetRankIcon(int value);
     void SetPlayerName(unsigned short *src);
@@ -243,7 +243,7 @@ struct KartDriver {
     float GetVfxBindHeightOffset() const;
     float GetHeldItemScale() const;
     int GetCharaIndex() const;
-    int QueryEffectStateFromIse();
+    int GetItemCollision();
     int GetHitFaceVariant();
     void RecordItemHit(int resource, int value);
     void TickStage(float hit, float rearm);

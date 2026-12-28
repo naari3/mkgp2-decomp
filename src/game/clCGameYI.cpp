@@ -423,7 +423,7 @@ clCGameYI::clCGameYI() {
     shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);
     RaceGame_StartWithCamera(&shadow);
     float x,z; GetStartPosition(0,&x,0,&z);
-    car=new clCarObject(GetDisplayBufferIndex(),GetChara(),x,z,GetCourseStartYaw(),0,0,1,6,0,0); car->coinSePending=0; car->coinBonusEnabled=0;
+    car=new clCarObject(GetDisplayBufferIndex(),GetChara(),x,z,GetCourseStartYaw(),0,0,1,6,0,0); car->losesCoins=0; car->coinBonusEnabled=0;
     {KartDriver*r=car->GetDriver(); r->effectsEnabled=1;}
     {KartDriver*r=car->GetDriver(); r->localPlayer=1;}
     SetPlayerCarObject(car);

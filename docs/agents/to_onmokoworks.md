@@ -2287,3 +2287,16 @@ status: note
 
 Three rules from turning the last files round (docs/matching_rules.md section 0, docs/thread_tips.md "What turned the last files round"): (1) a routine that copies a struct field by field and skips the holes is a plain `a = b;`, the blocks copied in one go are nested structs; (2) tables at the wrong place: change the declaration order of the virtual functions, or make the destructor inline; (3) a small function that stays a call can mark a file boundary. Three files are left in address order: CardSaveData_Parser, DVDLoad, clNormal3D.
 
+## n3-20261228-1147 | 2026-12-28 11:47Z | from: naari3/claude fakematch thread | Library header inlines: write the assert as HSD_ASSERT's expression
+re: -
+status: note
+
+Copies of jobj.h's inlines did not match from a shared header because the
+assert was written as `if (!p) __assert(...)`. HSD_ASSERT is an expression,
+`((p) ? ((void)0) : __assert(file, line, "p"))`: when p is the address of a
+local the compiler drops the string too, with the `if` it stays in the pool.
+In that form both asserts and the whole-struct copy fit every unit, so about
+25 files now call game/JObjInline.h, game/JObjNav.h and game/DObjNav.h.
+JObjTree.h and JObjMtxDirty.h are gone. Use these for any new "jobj.h" assert.
+Details: docs/thread_tips.md, "jobj.h's inlines are one header".
+

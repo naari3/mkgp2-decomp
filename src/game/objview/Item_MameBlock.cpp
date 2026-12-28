@@ -274,7 +274,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             self->scale + (state->u18.lift + kMameBlockCharacterLift[state->target->GetCharaIndex()]);
         Vec3_Lerp(&self->position, joint, self->position, state->u14.t);
         if (state->u18.lift <= 0.0f) {
-            result = state->target->QueryEffectStateFromIse();
+            result = state->target->GetItemCollision();
             KartItem_ApplyEffectToTarget(self, state->target, result);
             switch (result) {
             case ITEMCOLL_HIT:

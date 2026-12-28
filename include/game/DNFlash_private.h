@@ -86,13 +86,8 @@ static inline int AreaIndexV(const Vec &p) {
     return ix + iz * 3;
 }
 
-static inline void GetTranslation(HSD_JObj *jobj, Vec *out) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3E4, "jobj");
-    }
-    *out = jobj->translate;
-}
+#include "game/JObjInline.h"
 
-#include "game/JObjTree.h"
+#include "game/JObjNav.h"
 
 #endif

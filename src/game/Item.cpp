@@ -188,9 +188,7 @@ static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
 /* ---- ItemCollision_Check ---- */
 /* ItemCollision_Check (0x800DD1EC): resolve the item's hit-registry slot to
  * the kart it touched and classify the contact from the kart's status flags.
- * Returns 0 (no contact), 1 (hit), 2 (blocked/guarded), 3, or 5 (lost).
- * C++ for the virtual-call sequence (lwz r12; lwz r12, 0xC(r12)).
- * The team accessor mirrors the inline getter used by the hit path. */
+ * Returns an ItemCollisionResult (never ITEMCOLL_HELD). */
 static inline int ItemCollision_IsContactActive(ItemObject *self)
 {
     ItemWorkCommon *w;
@@ -264,7 +262,7 @@ static inline void ItemCollision_LogDefeat(ItemObject *self, int team)
 
     if (log != 0 && team >= 0 && team <= 3) {
         int t = w->driver->slot;
-        log->OnOpponentDefeated(t, ItemClass_GetCategory(self->kind));
+        log->OnItemHitKart(t, ItemClass_GetCategory(self->kind));
     }
 }
 
@@ -341,11 +339,11 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     return result;
 }
 
-/* Apply a hit item's effect to its target kart: mode 2/3 raise the
- * target's effect-bus spin flag (2 also plays the positional hit SE),
- * mode 1 knocks the target down, notifies the owner's item handler and
- * logs the defeat for rank tracking. */
-extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *target, int mode)
+/* Apply a hit item's effect to its target kart by the collision result:
+ * ITEMCOLL_BLOCKED and ITEMCOLL_DEFLECTED set ITEMFX_HIT_BLOCKED (a block
+ * by ITEMFX_SHIELD also plays SE 0xD4); ITEMCOLL_HIT knocks the
+ * target down, plays the owner's hit SE and logs the hit (clRankLog). */
+extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *target, int collision)
 {
     ItemEffectBus *bus;
 
@@ -353,17 +351,17 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         return;
     }
     bus = target->itemBus;
-    switch (mode) {
-    case 2:
+    switch (collision) {
+    case ITEMCOLL_BLOCKED:
         if (bus->mask & ITEMFX_SHIELD) {
             SoundMgr_PlaySE_Positional(0xD4, item->position, 0);
         }
-    case 3:
+    case ITEMCOLL_DEFLECTED:
         if (bus != 0) {
             bus->OrMask(ITEMFX_HIT_BLOCKED);
         }
         break;
-    case 1: {
+    case ITEMCOLL_HIT: {
         int ownerTeam;
         KartDriver *owner;
         int team;
@@ -384,35 +382,37 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         log = teSingleton<clRankLog>::GetInstance();
         if (log != 0 && team >= 0 && team <= 3) {
             ownerTeam = item->common.driver->slot;
-            log->OnOpponentDefeated(ownerTeam, ItemClass_GetCategory(item->kind));
+            log->OnItemHitKart(ownerTeam, ItemClass_GetCategory(item->kind));
         }
         break;
     }
     }
 }
 
-/* ---- KartDriver::QueryEffectStateFromIse ---- */
-int KartDriver::QueryEffectStateFromIse()
+/* How an item that reaches this kart meets it (enum ItemCollisionResult):
+ * blocked while unhittable, already hit or shielded, deflected by the
+ * reflecting shield, no hit as a ghost (ITEMFX_REIKONKA). */
+int KartDriver::GetItemCollision()
 {
     ItemEffectBus *ise = this->itemBus;
     unsigned char hit = ItemEffectBus_HasFlag(ise, ITEMFX_UNHITTABLE);
 
     if (hit) {
-        return 2;
+        return ITEMCOLL_BLOCKED;
     }
     if (ise->mask & ITEMFX_ITEM_HIT) {
-        return 2;
+        return ITEMCOLL_BLOCKED;
     }
     if (ise->mask & ITEMFX_SHIELD) {
-        return 2;
+        return ITEMCOLL_BLOCKED;
     }
     if (ise->mask & ITEMFX_HANSYA_SHIELD) {
-        return 3;
+        return ITEMCOLL_DEFLECTED;
     }
     if (ise->mask & ITEMFX_REIKONKA) {
-        return 5;
+        return ITEMCOLL_NO_HIT;
     }
-    return 1;
+    return ITEMCOLL_HIT;
 }
 
 static inline int Kart_EffectsEnabled(KartDriver *kart)
@@ -442,8 +442,7 @@ static inline unsigned char Kart_InFirstPersonView(KartDriver *kart)
 
 /* ItemHit_Dispatch (0x800DCA70): deliver an item hit to the kart it touched
  * (explicit kart, or the one in the item's hit-registry slot), show the hit
- * message, work out the impact point and spawn the hit effect there.
- * C++ for the virtual-call sequence on the kart's hit sink (vtable +0x8). */
+ * message, work out the impact point and spawn the hit effect there. */
 extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, KartDriver *kart)
 {
     ItemWorkCommon *w;

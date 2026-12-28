@@ -35,25 +35,14 @@ void __assert(char *, int, char *);
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-/* miyazakishare.cpp's */
-void MObj_SetRenderModeFlags(struct HSD_MObj *mobj, unsigned int flags);
 /* baselib/dobj.h would redefine types/HSD_DObj.h */
 void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
 #include "game/clGame.h"
 /* SDK and C library prototypes; see the note above */
 #include "game/types/mtx_fns.h"
+#include "game/JObjInline.h"
 double atan2(double, double);
-}
-
-static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec *translate) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3E4, "jobj");
-    }
-    if (translate == 0) {
-        __assert("jobj.h", 0x3E5, "translate");
-    }
-    *translate = jobj->translate;
 }
 
 static inline void *HSD_DObjGetMObj(HSD_DObj *dobj) {

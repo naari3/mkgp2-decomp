@@ -3081,7 +3081,7 @@ sits in front of the first function's own constants is a dropped function.
   small vectors and tables); those stay in autodata, declared non-const.
 - When an autodata file loses its last object that another unit names, the
   linker drops the whole file. An object nothing references (the card pack
-  messages, `kCardPackMessages` in CardSaveData_Parser.cpp) needs a config.yml
+  messages that stood in CardSaveData_Parser.cpp until 12-28) needs a config.yml
   `force_active` line. Sign: one section of main.dol is shorter by exactly the
   object's size. In a .cpp the definition also needs `extern const`, since a
   namespace-scope const has internal linkage there.
@@ -7171,7 +7171,7 @@ before), then tools/fix_at_keys.py on the users and a full link:
   CoinChallenge share fifteen lines), so it is left written out.
 - `DrawManager_FlushFrame()` (game/DrawManagerFrame.h): EndFrame_NoOp and
   Buckets_Dispatch on the draw manager, 22 places in 17 units.
-- game/JObjTree.h's JObjChild / JObjNext replace the file-local copies
+- game/JObjNav.h's accessors replace the file-local copies
   in clRBShootingStar, clPCGrass and clRBSatellite; clRBBubble's copies
   stay (its text changes with the header).
 - 04:20Z: `Item_BeginReturnToOwner(item, &w->u14.tether, &w->u18.tetherScale)`
@@ -7238,7 +7238,7 @@ before), then tools/fix_at_keys.py on the users and a full link:
   the file-local `Bus_TestFlag` / `Ise_HasFlag` (ItemEffectBus_HasFlag),
   `ItemBoxMgr` / `Transition` (game/singleton ItemBoxManager_Get /
   ScreenEffect_Get), `RotMtx` (game/FaceRotMtx.h) and the jobj dirty
-  copies (game/JObjMtxDirty.h). What is left from the pair count is mostly
+  copies (then in game/JObjMtxDirty.h, now game/JObjInline.h). What is left from the pair count is mostly
   runs whose operands differ per item (ground probes through differently
   named copies, RaceVoice result calls followed by different fields).
 - 08:00Z, globals at 0x801D0000 and up: the local extern lines that a
@@ -8025,14 +8025,12 @@ Same day, no luck: clEnemyRunInterface.cpp SetScaledWallVector, 16 forms
 three-argument constructor, scaled in place member by member or through
 Set, with and without the same form for the corner offset).
 
-## Joint tree accessors with an early return: game/JObjTree.h (12-25 03:10Z, fable thread)
+## Joint tree accessors: game/JObjNav.h (12-28 11:45Z)
 
-`JObjNext` / `JObjChild` written as `if (jobj == 0) return 0; return
-jobj->next;` were copied under four names in clDNFlash's private header,
-clKPThunder, clKPTrap, clNormal3D and objview/clPCFruit. They are now one
-pair in `game/JObjTree.h`, same object everywhere. The `?:` spelling of
-`game/JObjNav.h` does not match in these units (tried 12-25), so the two
-headers stay apart.
+`if (jobj == 0) { return 0; } return jobj->next;` is the form that matches in
+every unit. The `?:` spelling the header had before did not, which is why
+there was a second header (JObjTree.h) for a while. game/DObjNav.h has the
+DObj pair as `dobj != 0 ? dobj->next : 0`.
 
 ## HSD unref copies: game/HsdRefInline.h (12-25 02:45Z, fable thread)
 
@@ -8271,12 +8269,8 @@ o->fx = 0;` (13, 5 files).
 - game/JObjNav.h has `return jobj == 0 ? 0 : jobj->child;` (next, parent
   the same). ShadowTree.cpp and DListUtil.c had that form under their own
   names and use the header now.
-- Seven units (clKPThunder, clKPTrap, clPCFruit, clPCGrass, clRBBubble,
-  clRBSatellite, clRBShootingStar) write `if (jobj == 0) return 0;
-  return jobj->child;`. That is another inline: with the header's form
-  every one of them differs. They keep their copies; do not retry
-  JObjNav.h there. A second header with the if form would be the way to
-  fold those.
+- The units that did not match with it needed the early return form, which the
+  header has now for all (12-28).
 
 ## By-value helpers in one header each (12-24 23:05Z, fable thread)
 
@@ -14830,8 +14824,7 @@ of address order. The functions come out in the order the class declares them.
 
 `python3 -I tools/helpers/reverse_check.py UNIT` shows whether a file turns.
 Its verdict on RTTI names is stricter than main.dol, so build before giving up.
-Still in address order (3, 12-28 11:20Z): CardSaveData_Parser, DVDLoad,
-clNormal3D. clFloatCntSchedule was one, with its two destructors as
+Still in address order (2, 12-28 11:30Z): DVDLoad, clNormal3D. clFloatCntSchedule was one, with its two destructors as
 strong functions; both are inline, and its own functions (a constructor and a
 destructor of an owner) are dropped.
 clNormal3D turns once Object_CopyFieldsRotPosScale is a plain function behind
@@ -14949,3 +14942,35 @@ Sprite were turned after these were known:
   function; its other callers call the exported one and get it expanded.
 - After turning a file, the "@N" keys in tools/extab_user_renames.json have
   other numbers.
+- Strings that nothing uses, behind the strings of the last function: the file
+  had one more function, which the linker dropped. Written as a function (after
+  the version of it that is still in the image, if there is one) it puts them
+  there without a table (card_pack_legacy in CardSaveData_Parser.cpp).
+- Tiny accessors behind a file's own functions, or at the start of the next
+  unit's range (HSD_JObjGetNext, HSD_JObjGetChild and HSD_DObjGetNext at
+  0x80034A24, taken for clRom's), are the out-of-line copies of a header's
+  `static inline` functions. The compiler still calls them where the inline
+  depth runs out, for example in a recursive function that expands itself.
+  Several levels of a walk written out by hand next to such accessors are plain
+  recursion (clNormal3D's SetFlags).
+
+## jobj.h's inlines are one header: game/JObjInline.h (12-28 11:45Z)
+
+- Many units had their own copies, because the header's forms did not
+  match there. What was wrong was the assert: HSD_ASSERT is an expression,
+  `((cond) ? ((void)0) : __assert(file, line, #cond))`. With an `if` the
+  compiler keeps the string even where the condition is known to hold (the
+  address of a local), so the second assert ("translate", "scale",
+  "rotate") left strings in units that do not have them, and
+  was left out of the header. As an expression both asserts fit everywhere.
+- The vectors and the quaternion are copied whole (`jobj->translate =
+  *translate;`).
+- Before you keep a local copy of a library inline, try the library's own
+  text, assert macro included.
+- With it every written-out copy matched as a call: clNormal3D's setters and
+  getters, KartItem, KartTireFX, KartPreview, LapBanner, mapobject,
+  mapeffect, clMapAnim, clMRAirShip, clCSPartsPlatform, clFlowChara,
+  clKPBubble, clWCYukinko, clDNStartDino and the DN start camera. A setter
+  that takes three floats fills a local Vec and passes it
+  (`Vec v; v.x = x; ...; HSD_JObjSetTranslate(jobj, &v);`).
+  JObjMtxDirty.h is gone.

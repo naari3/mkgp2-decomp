@@ -470,18 +470,18 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                 bus->heldItemType = item->kind;
                 KartDriver *effectTarget = context->target;
                 if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG) {
-                    if (effectTarget->QueryEffectStateFromIse() == 2)
+                    if (effectTarget->GetItemCollision() == ITEMCOLL_BLOCKED)
                         RaceVoice_SetSpeaker(context->target, context->timers[0], 1);
-                    else if (context->target->QueryEffectStateFromIse() == 4)
+                    else if (context->target->GetItemCollision() == ITEMCOLL_HELD)
                         RaceVoice_SetSpeaker(context->target, context->timers[0], 1);
-                    else if (context->target->QueryEffectStateFromIse() == 3)
+                    else if (context->target->GetItemCollision() == ITEMCOLL_DEFLECTED)
                         RaceVoice_SetSpeaker(context->target, context->timers[0], 1);
                     else RaceVoice_SetSpeaker(context->target, context->timers[0], 0);
                 }
                 if (context->timers[0] == 0) {
                     if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG) {
-                        int state = context->target->QueryEffectStateFromIse();
-                        if (state == 1 || state == 2) ItemHit_Dispatch(item, 0, &item->position, context->target);
+                        int state = context->target->GetItemCollision();
+                        if (state == ITEMCOLL_HIT || state == ITEMCOLL_BLOCKED) ItemHit_Dispatch(item, 0, &item->position, context->target);
                     }
                     bus = context->target->itemBus;
                     if (item->kind == ITEM_MEMAI_KIN) bus->ClearMask(ITEMFX_MEMAI_KIN);
@@ -638,7 +638,7 @@ void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
             SoundMgr_PlaySE_Positional(0x87, item->position, 0);
         } else {
             SpawnSmallExplosion(item, context);
-            if (context->target && context->target->QueryEffectStateFromIse() == 1) {
+            if (context->target && context->target->GetItemCollision() == ITEMCOLL_HIT) {
                 ItemObject hit;
                 memset(&hit, 0, sizeof(hit));
                 hit.kind = ITEM_JIGEN_BAKUDAN_SMALL;

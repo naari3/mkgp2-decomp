@@ -6,17 +6,26 @@
 
 static inline HSD_JObj *HSD_JObjGetNext(HSD_JObj *jobj)
 {
-    return jobj == 0 ? 0 : jobj->next;
+    if (jobj == 0) {
+        return 0;
+    }
+    return jobj->next;
 }
 
 static inline HSD_JObj *HSD_JObjGetChild(HSD_JObj *jobj)
 {
-    return jobj == 0 ? 0 : jobj->child;
+    if (jobj == 0) {
+        return 0;
+    }
+    return jobj->child;
 }
 
 static inline HSD_JObj *HSD_JObjGetParent(HSD_JObj *jobj)
 {
-    return jobj == 0 ? 0 : jobj->parent;
+    if (jobj == 0) {
+        return 0;
+    }
+    return jobj->parent;
 }
 
 #endif /* GAME_JOBJNAV_H */
