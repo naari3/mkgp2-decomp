@@ -187,12 +187,6 @@ extern "C" {
 void WarpDashMgr_Cleanup();
 
 } /* extern "C" */
-struct WarpVec {
-    float x, y, z;
-    WarpVec(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-    ~WarpVec() {}
-};
-
 extern "C" void WarpZone_GetOBBSpeed(WarpDashMgr *mgr, int zone, float *speed);
 
 WarpZone::WarpZone(const WarpNode *n) : node(n) {
@@ -355,7 +349,7 @@ extern "C" void WarpDashMgr_Cleanup() {
 }
 
 
-static inline bool WarpZone_Contains(const WarpZone &zone, const WarpVec &p) {
+static inline bool WarpZone_Contains(const WarpZone &zone, const Vec3c &p) {
     float dx = p.x - zone.node->corner[1].x;
     float dz = p.z - zone.node->corner[1].z;
     if (-dz * zone.edge[0].x + dx * zone.edge[0].z > 0.0f) {
@@ -376,7 +370,7 @@ static inline bool WarpZone_Contains(const WarpZone &zone, const WarpVec &p) {
 }
 
 
-static inline float WarpVec_Dot(const WarpVec &a, const Vec &b) {
+static inline float WarpVec_Dot(const Vec3c &a, const Vec &b) {
     float x = a.x * b.x;
     float y = a.y * b.y;
     float z = a.z * b.z;
@@ -384,7 +378,7 @@ static inline float WarpVec_Dot(const WarpVec &a, const Vec &b) {
 }
 
 static inline float WarpZone_PlaneDistance(const WarpZone &zone, float x, float y, float z) {
-    WarpVec p(x, y, z);
+    Vec3c p(x, y, z);
     p.x -= zone.node->corner[0].x;
     p.y -= zone.node->corner[0].y;
     p.z -= zone.node->corner[0].z;
@@ -399,7 +393,7 @@ extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float
     if ((int)mgr->zones.size() <= 0) {
         return -1;
     }
-    WarpVec p(x, y, z);
+    Vec3c p(x, y, z);
     for (int i = 0; i < (int)mgr->zones.size(); i++) {
         if (WarpZone_Contains(mgr->zones[i], p) == true) {
             return i;
@@ -415,7 +409,7 @@ extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox,
         } else {
             const WarpZone *wz = &mgr->zones[zone];
             float t = WarpZone_PlaneDistance(*wz, x, y, z);
-            WarpVec d(wz->dir.x, wz->dir.y, wz->dir.z);
+            Vec3c d(wz->dir.x, wz->dir.y, wz->dir.z);
             d.x *= t;
             d.y *= t;
             d.z *= t;
@@ -434,7 +428,7 @@ extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, fl
     if ((int)mgr->obbs.size() <= 0) {
         return -1;
     }
-    WarpVec p(x, y, z);
+    Vec3c p(x, y, z);
     for (int i = 0; i < (int)mgr->obbs.size(); i++) {
         if (WarpZone_Contains(mgr->obbs[i], p) == true) {
             return i;
