@@ -8,7 +8,7 @@ struct KartMovement;
 struct KartVisual;
 struct clPlayCamera;
 struct KartBoost {
-    KartBoost(struct KartMovement *kart, struct KartVisual *body, struct clPlayCamera *shadow, unsigned char isPlayer);
+    KartBoost(struct KartMovement *kart, struct KartVisual *body, struct clPlayCamera *camera, unsigned char isPlayer);
     ~KartBoost();
     void Reset();
     void Tick();
@@ -25,7 +25,7 @@ struct KartBoost {
     /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ struct KartMovement *kart;
     /* 0x008 */ struct KartVisual *body;
-    /* 0x00C */ struct clPlayCamera *shadow;  /* the kart's camera billboard */
+    /* 0x00C */ struct clPlayCamera *camera;  /* the kart's play camera (boost zoom, height offset) */
     /* 0x010 */ float duration;  /* seconds */
     /* 0x014 */ float elapsed;
     /* 0x018 */ int level;       /* speed class while boosted, 0 = idle */
