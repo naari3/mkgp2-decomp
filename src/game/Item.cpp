@@ -813,6 +813,12 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
     return e;
 }
 
+/* The item-set hand model (ItemObject_AllocItemSetEffect) at the kart's
+ * joint 12, raised and scaled for the character, with its animation held in
+ * step with the kart's (frame 10 waits until the kart's animation comes
+ * round); dst gets its "gabyou_motion_EX_center_joint" matrix, where the
+ * held item sits. Without an item, dst is the raised, scaled joint
+ * transform itself. */
 void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart)
 {
     float m[4][4];
@@ -894,7 +900,10 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     JointByName_GetMatrix4x4Transposed(dst, &item->sprite, "gabyou_motion_EX_center_joint");
 }
 
-/* ==== Item_BendVelocityByGroundProbe (0x800dbd48) ==== */
+/* Item_BendVelocityByGroundProbe (0x800dbd48): a velocity of `speed`
+ * along yaw that follows the ground: aimed at the point 20 ahead at the
+ * same height over the ground as pos (when there is ground under both),
+ * then tilted by pitch. */
 static inline void BendInYawFrame(Vec *vel, float pitch, float *yaw)
 {
     *yaw = Vec3_ToYaw(vel);

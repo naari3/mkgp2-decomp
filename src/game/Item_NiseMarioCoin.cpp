@@ -149,6 +149,10 @@ inline float BobItemWork::Bob() {
     return 5.0f + 5.0f * s;
 }
 
+/* The fake coin let go: slides on for 10 frames and stops, then hovers 8
+ * over the ground, bobbing up to 10 higher every 120 frames and swaying
+ * side to side every 240, for up to 900 frames. A kart that touches it is
+ * hit (or blocked). */
 extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 {
     float groundY;
