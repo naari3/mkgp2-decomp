@@ -274,9 +274,6 @@ static inline int ShieldCharacter(KartDriver *kart) {
     return c;
 }
 
-/* ---- KartFx_DriftBlurTick (0x800BD1BC): drift blur (drift_blur.dat) ---- */
-
-
 static inline int CharacterIndex(KartDriver *kart) {
     int index;
     if (!kart) return -1;
@@ -291,10 +288,6 @@ static inline int CharacterIndex(KartDriver *kart) {
     if (index < 0 || index >= 15) return -1;
     return index;
 }
-
-/* ---- KartFx_DriftGlowTick (0x800BD900) ---- */
-/* KartFx_MasterTick passes the owner's payload to the Group E dispatcher;
- * the master effect keeps its KartFxState from +0xCC (target) on. */
 
 /* The driver's character for the per-character trail, drift spark and
  * star aura effects, or -1: only for slots 0-3 driving an original kart
@@ -2358,6 +2351,10 @@ void KartFx_DriftGlowTick(DrawEffect *self)
 }
 
 
+/* 0x800BD1BC: the drift blur (FXMODEL_DRIFT_BLUR) under the front
+ * (variant 0) or rear (variant 1) tire pair, trailing after the kart and
+ * kept on the ground. Fades over five frames; per-character colours for
+ * original karts. */
 void KartFx_DriftBlurTick(DrawEffect *effect) {
     float offsetMatrix[4][4], root[4][4], matrix[4][4];
     Vec second, first, center, translation;
@@ -2721,6 +2718,8 @@ const ChargePlacement g_boostChargePlacements[11] = {
     { { 0.5f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } }
 };
 
+/* The swing arc (FXMODEL_SWING_EFFECT) when the driver throws an item
+ * (KartDriver::chargeIconPending), coloured per character. */
 void KartFx_SwingTick(DrawEffect *effect) {
     float base[4][4], local[4][4];
     switch (effect->state) {
@@ -2765,6 +2764,8 @@ void KartFx_SwingTick(DrawEffect *effect) {
     Mtx44_GetTranslation_RowMajor(&effect->pos, effect->slot.mtx);
 }
 
+/* One speed line (FXMODEL_LINE_DASH_W) in front of the camera while the
+ * kart dashes faster than 5; KartFx_MasterTick spawns more with speed. */
 void KartFx_DashLineTick(DrawEffect *effect) {
     float matrix[4][4];
     Vec screen, cameraOffset, kartOffset;
@@ -2902,7 +2903,7 @@ void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBu
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_CreamSpawnerTick);
         if (effect) effect->work.driver = payload->kart;
     }
-    if ((ItemEffectBus_HasFlag(motion, ITEMFX_ENRAKU) || (motion->mask & 0x200000000ULL) != 0 ||
+    if ((ItemEffectBus_HasFlag(motion, ITEMFX_ENRAKU) || (motion->mask & ITEMFX_ONARA) != 0 ||
          (motion->mask & ITEMFX_BIKUURI_BALL) != 0) && payload->kart->effectsEnabled && !payload->tint) {
         payload->tint = DrawEffect_SpawnDirect(KartFx_KartTintTick);
         if (payload->tint) {
@@ -2957,7 +2958,7 @@ void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBu
         payload->onchiSound = DrawEffect_SpawnDirect(DrawEffect_Cb_OnchiSound);
         if (payload->onchiSound) payload->onchiSound->work.driver = payload->kart;
     }
-    if ((ItemEffectBus_HasFlag(motion, ITEMFX_ENRAKU) || (motion->mask & 0x200000000ULL) != 0 ||
+    if ((ItemEffectBus_HasFlag(motion, ITEMFX_ENRAKU) || (motion->mask & ITEMFX_ONARA) != 0 ||
          (motion->mask & ITEMFX_KINOKO_NO_KONA) != 0) && payload->kart->effectsEnabled == 0) {
         DrawEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_SmokePiece_Spawner);
         if (effect) {
@@ -2969,6 +2970,8 @@ void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBu
     }
 }
 
+/* The spin swirl (FXMODEL_KART_SPIN) while the kart slides
+ * (ItemEffectBus::slipYawRate), with its sound 0x61. */
 void KartFx_SpinTick(DrawEffect *effect) {
     float base[4][4], rotation[4][4];
     switch (effect->state) {
@@ -3127,6 +3130,8 @@ void KartFx_ElecSparkTick(DrawEffect *effect) {
 
 const float g_flashOrbitParams[4] = { 0.3f, -0.3f, -1.0f, 1.0f };
 
+/* One flame (FXMODEL_FIRE) on the burning kart (ITEMFX_FIRE), one of four
+ * positions round it (variant). */
 void KartFx_FireTick(DrawEffect *effect) {
     Vec displacement;
     Vec *camera;
@@ -3168,6 +3173,7 @@ void KartFx_FireTick(DrawEffect *effect) {
     DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
+/* After the fire goes out: five smoke puffs, one every three frames. */
 void KartFx_SmokePieceSpawnerTick(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -3203,6 +3209,7 @@ void KartFx_SmokePieceSpawnerTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
+/* One smoke puff (FXMODEL_SMOKE_NORMAL_W) that grows and fades. */
 void KartFx_SmokePieceTick(DrawEffect *effect) {
     float matrix[4][4];
     Vec root, translation;
@@ -3244,6 +3251,8 @@ void KartFx_SmokePieceTick(DrawEffect *effect) {
     DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
+/* The burst tire (FXMODEL_TIRE_CRASH) on the left (variant 0) or right
+ * side when ITEMFX_PUNCTURE starts. */
 void KartFx_TireCrashTick(DrawEffect *effect) {
     Vec position;
     Vec direction;
@@ -3277,6 +3286,8 @@ void KartFx_TireCrashTick(DrawEffect *effect) {
     DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
+/* Three stars (FXMODEL_STAR1) circling the dizzy driver's head
+ * (ITEMFX_DIZZY). */
 void KartFx_StarTick(DrawEffect *effect) {
     int i;
     DrawEffectWork *payload = &effect->work;
@@ -3355,6 +3366,8 @@ void KartFx_StarTick(DrawEffect *effect) {
     ItemObject_TickTimers(payload->timers);
 }
 
+/* The klaxon's sound wave (FXMODEL_KLAXON_WAVE) on a kart it hit
+ * (ITEMFX_KLAXON_HIT), spawning notes and a spark. */
 void KartFx_KlaxonWaveTick(DrawEffect *effect) {
     Vec towardCamera;
     float magnitude;
@@ -3401,6 +3414,7 @@ void KartFx_KlaxonWaveTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
+/* One note (FXMODEL_KLAXON_NOTE1..3) of KartFx_KlaxonWaveTick. */
 void KartFx_KlaxonWaveNoteTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
@@ -3442,6 +3456,7 @@ void KartFx_KlaxonWaveNoteTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
+/* The spark (FXMODEL_KLAXON_SPARK) of KartFx_KlaxonWaveTick. */
 void KartFx_KlaxonWaveSparkTick(DrawEffect *effect) {
     Vec towardCamera;
     float magnitude;
@@ -3473,6 +3488,8 @@ void KartFx_KlaxonWaveSparkTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
+/* Spawns one note and one spark over a kart the klaxon hit, then frees
+ * itself. */
 void KartFx_KlaxonNoteSpawner(DrawEffect *effect) {
     Vec position;
     DrawEffect *child;
@@ -3492,6 +3509,7 @@ void KartFx_KlaxonNoteSpawner(DrawEffect *effect) {
     effect->Free();
 }
 
+/* One note (FXMODEL_KLAXON_NOTE1..3) of KartFx_KlaxonNoteSpawner. */
 void KartFx_KlaxonNoteTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
@@ -3537,6 +3555,7 @@ void KartFx_KlaxonNoteTick(DrawEffect *effect) {
     else effect->slot.visible = 1;
 }
 
+/* The spark (FXMODEL_KLAXON_SPARK) of KartFx_KlaxonNoteSpawner. */
 void KartFx_KlaxonSparkTick(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -3686,6 +3705,8 @@ void KartFx_CreamTick(DrawEffect *effect)
     DrawEffect_TickTimers(effect->work.timers);
 }
 
+/* Tints the kart red (ITEMFX_ENRAKU), green (ITEMFX_ONARA) or blue
+ * (ITEMFX_BIKUURI_BALL), fading in and out, and restores it at the end. */
 void KartFx_KartTintTick(DrawEffect *e) {
     ItemEffectBus *s = e->work.driver->itemBus;
     int red = 0;
@@ -3781,6 +3802,8 @@ void KartFx_KartTintTick(DrawEffect *e) {
     ItemObject_TickTimers(e->work.timers);
 }
 
+/* One curse wisp (FXMODEL_NOROI) rising from the kart, every 15 frames
+ * while KartFxState::drawSpecial is set (KartVisual state 6). */
 void KartFx_CurseTick(DrawEffect *effect) {
     Vec root, joint, displacement, currentRoot;
     switch (effect->state) {
@@ -3790,7 +3813,7 @@ void KartFx_CurseTick(DrawEffect *effect) {
         effect->work.flags[0] = Rand_RangeIntMax(15) % 2;
         Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
         Vec2_RotateX(&effect->vel, &effect->vel, -0.785398f);
-        if ((effect->work.driver->itemBus->mask & 2) != 0) {
+        if ((effect->work.driver->itemBus->mask & ITEMFX_TERESA) != 0) {
             Vec2_RotateY(&effect->vel, &effect->vel,
                 0.017453289f * Rand_RangeFloat(-90.0f, 90.0f));
             effect->work.flags[0] = 0;
