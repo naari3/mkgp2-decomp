@@ -666,6 +666,11 @@ int clFlowChara::Update() {
     return -1;
 }
 
+/* While the screen is open: the CHARAsel02 panel and the selected
+ * character's icon. Then the character sprites (the selected one last, on
+ * top), the header, and with display set the arrows, the three stat bars
+ * and the selected kart in 3D. Last the second CHARAsel02 part, the weight
+ * class text and, for a kart at level 2, the Coin_prize badge. */
 void clFlowChara::Draw() {
     int i;
     if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_DECIDED) {
