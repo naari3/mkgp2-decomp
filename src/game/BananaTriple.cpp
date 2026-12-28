@@ -500,18 +500,18 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
             Vec3_Copy(&state->delta, &item->velocity);
             Item_Stop(item);
             Vec3_Subtract_DestFirst(&state->offset, &item->position, &root);
-            item->step = 2;
+            item->step = ITEM_REBOUND_FADE;
             item->subStep = 0;
         }
         break;
-    case ITEM_STEP_RUN:
+    case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(item, &state->offset, state->delta);
         if (state->timers[0] == 0) {
-            item->step = 2;
+            item->step = ITEM_REBOUND_FADE;
             item->subStep = 0;
         }
         break;
-    case 2:
+    case ITEM_REBOUND_FADE:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             if (state->directHit) {

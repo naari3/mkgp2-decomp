@@ -230,11 +230,11 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             self->step = ITEM_STEP_RUN;
             self->subStep = 0;
         } else {
-            self->step = 2;
+            self->step = ITEM_REBOUND_FADE;
             self->subStep = 0;
         }
         break;
-    case 1:
+    case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
@@ -243,11 +243,11 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 ItemHit_Dispatch(self, 0, 0, sub->target);
             }
             Vec3_Copy(&self->velocity, &sub->anchor);
-            self->step = 2;
+            self->step = ITEM_REBOUND_FADE;
             self->subStep = 0;
         }
         break;
-    case 2:
+    case ITEM_REBOUND_FADE:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             for (i = 0; i < 6; i++) {

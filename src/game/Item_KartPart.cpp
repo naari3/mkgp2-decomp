@@ -428,7 +428,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
     case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &w->offset, &w->anchor, &w->timers[0]);
         self->step++;
-    case ITEM_STEP_RUN:
+    case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
         if (w->timers[0] == 0) {
             if (w->bounces) {
@@ -442,7 +442,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
             }
         }
         break;
-    case 2:
+    case ITEM_REBOUND_FADE:
         Vec3_Scale(0.9f, &w->offset, &w->offset);
         if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);

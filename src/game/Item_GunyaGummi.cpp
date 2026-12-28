@@ -349,7 +349,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->offset, &sub->anchor, &sub->timers[0]);
         self->step++;
-    case ITEM_STEP_RUN:
+    case ITEM_REBOUND_SLIDE:
         if (sub->timers[0] == 0) {
             if (sub->directHit) {
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
@@ -374,7 +374,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
             self->step++;
         }
         break;
-    case 2:
+    case ITEM_REBOUND_FADE:
         if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;

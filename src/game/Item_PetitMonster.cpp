@@ -259,7 +259,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[1]);
         self->step++;
-    case ITEM_STEP_RUN:
+    case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         if (sub->timers[1] == 0) {
             if (sub->directHit) {
@@ -270,7 +270,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             Item_NextStep(self);
         }
         break;
-    case 2:
+    case ITEM_REBOUND_FADE:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             sub->anchor.y = 2.0f;

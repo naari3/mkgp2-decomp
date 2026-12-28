@@ -151,4 +151,11 @@ enum ItemHandStep {
     ITEM_STEP_LET_GO = 1
 };
 
+/* The steps of an item bouncing off the kart it hit (Item_PrepareHitRebound
+ * at step 0): it slides off along the hit, then fades out. */
+enum ItemReboundStep {
+    ITEM_REBOUND_SLIDE = 1,
+    ITEM_REBOUND_FADE = 2
+};
+
 #endif /* GAME_TYPES_ITEMOBJECT_H */
