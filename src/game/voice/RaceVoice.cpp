@@ -5096,6 +5096,11 @@ static int VoiceCallTimedOut(void) {
     return (float)(OSTicksToMilliseconds(OSGetTime() - g_voiceCallStateTime)) / 1000.0f > 8.0f;
 }
 
+/* Ends the item-use call with how the rank changed since the item was
+ * used (g_itemCallAttackerRank): the user took the lead (Z091/Z092), stayed
+ * second with a larger RaceEntry::distance (Z093/Z094), or from third or
+ * lower got ahead of the target (Z114/Z092 with the user's name, Z115/Z116
+ * with the target's). Nothing without a target. */
 void RaceVoice_TickItemUseCall(void) {
     RaceEntry *current;
     g_voiceCallState = VOICECALL_NONE;
@@ -5138,6 +5143,9 @@ void RaceVoice_TickItemUseCall(void) {
     }
 }
 
+/* Once the queue is empty and no voice plays, the hit call ends with the
+ * rank change: the attacker moved up (its name, Z114 or Z092), or else the
+ * target dropped back (its name, Z115 or Z116). */
 void RaceVoice_TickHitCall(void) {
     if (g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
         if (g_itemCallAttackerRank > g_raceEntryArray[g_itemCallAttacker].rank) {
