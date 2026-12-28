@@ -329,7 +329,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     }
 }
 
-static inline float LerpF(float a, float b, float t) {
+static float LerpF(float a, float b, float t) {
     b = t * b;
     t = 1.0f - t;
     t = a * t + b;

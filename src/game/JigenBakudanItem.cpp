@@ -243,7 +243,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
     ItemObject_TickTimers(context->timers);
 }
 
-static inline void Recover(ItemObject *item, int reaction)
+static void Recover(ItemObject *item, int reaction)
 {
     Item_React(item, reaction);
 }
@@ -551,7 +551,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
     }
 }
 
-static inline void InitializeImpactScale(ItemObject *item, ItemWorkCommon *context, float scale)
+static void InitializeImpactScale(ItemObject *item, ItemWorkCommon *context, float scale)
 {
     context->timers[0] = 0;
     Vec3_Set((Vec *)&item->sprite.r, scale, scale, scale);
