@@ -58,6 +58,8 @@ struct SpriteHandle {
     void Draw();
     void UpdateCorners();
     void UpdateCull();
+
+    void DrawDefault();
 };
 
 #endif /* GAME_TYPES_SPRITEHANDLE_H */

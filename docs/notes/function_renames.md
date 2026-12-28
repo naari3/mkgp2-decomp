@@ -5369,3 +5369,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `BiribiriLand_UpdateObstacles` -> `BiribiriObstacles::Update` (0x80134A8C, clCGamePC.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `Shell_UpdateState` -> `BlackShell::Update` (0x8012F45C, clCGameKP.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `SpriteHandle_DrawDefault` -> `SpriteHandle::DrawDefault` (0x8011E31C, SpriteHandle.cpp): member instead of a free function taking the object.
