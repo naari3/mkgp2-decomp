@@ -350,10 +350,12 @@ struct CoinIcons {
 #include "game/types/clCGame.h"
 #include "game/types/clCGameYI.h"
 
-/* Read by CoinIcons::CoinIcons and UpdateIcons below. */
-extern "C" const float g_coinChallengeHudPos[18] = {
-    320.0f, 71.25f, 250.0f, 69.25f, 320.0f, 33.25f, 285.0f, 71.25f, 315.0f, 69.25f,
-    345.0f, 69.25f, 365.0f, 76.25f, 380.0f, 83.25f, 398.0f, 83.25f
+#include "game/types/Vec2.h"
+/* The screen positions of CoinIcons' nine sprites, in icons[] order. Read
+ * by CoinIcons::CoinIcons and UpdateIcons below. */
+extern "C" const Vec2 g_coinChallengeHudPos[9] = {
+    {320.0f, 71.25f}, {250.0f, 69.25f}, {320.0f, 33.25f}, {285.0f, 71.25f}, {315.0f, 69.25f},
+    {345.0f, 69.25f}, {365.0f, 76.25f}, {380.0f, 83.25f}, {398.0f, 83.25f}
 };
 
 #include "game/FlowScene.h"
@@ -369,41 +371,41 @@ CoinIcons::CoinIcons(int n) {
     PreloadResource(RES_CHALLENGE_COIN);
     ResCtrl rc;
     rc.resId = RES_CH_COUNTER_PLATE;
-    rc.Show(g_coinChallengeHudPos[0], g_coinChallengeHudPos[1], 1.0f);
+    rc.Show(g_coinChallengeHudPos[0].x, g_coinChallengeHudPos[0].y, 1.0f);
     icons[0] = rc.CreateHandle(0);
     rc.Clear();
     rc.resId = RES_CHALLENGE_COIN;
-    rc.Show(g_coinChallengeHudPos[2], g_coinChallengeHudPos[3], 1.0f);
+    rc.Show(g_coinChallengeHudPos[1].x, g_coinChallengeHudPos[1].y, 1.0f);
     icons[1] = rc.CreateHandle(0);
     rc.Clear();
     rc.resId = RES_CH_COUNTER_COIN_CAPTION;
-    rc.Show(g_coinChallengeHudPos[4], g_coinChallengeHudPos[5], 1.0f);
+    rc.Show(g_coinChallengeHudPos[2].x, g_coinChallengeHudPos[2].y, 1.0f);
     icons[2] = rc.CreateHandle(0);
     rc.Clear();
     rc.resId = RES_CH_COUNTER_TIMES;
-    rc.Show(g_coinChallengeHudPos[6], g_coinChallengeHudPos[7], 1.0f);
+    rc.Show(g_coinChallengeHudPos[3].x, g_coinChallengeHudPos[3].y, 1.0f);
     icons[3] = rc.CreateHandle(0);
     rc.Clear();
     rc.resId = RES_COIN_DIGIT_0;
-    rc.Show(g_coinChallengeHudPos[8], g_coinChallengeHudPos[9], 1.0f);
+    rc.Show(g_coinChallengeHudPos[4].x, g_coinChallengeHudPos[4].y, 1.0f);
     icons[4] = rc.CreateHandle(0);
     rc.Clear();
     rc.resId = RES_COIN_DIGIT_0;
-    rc.Show(g_coinChallengeHudPos[10], g_coinChallengeHudPos[11], 1.0f);
+    rc.Show(g_coinChallengeHudPos[5].x, g_coinChallengeHudPos[5].y, 1.0f);
     icons[5] = rc.CreateHandle(0);
     rc.Clear();
     rc.resId = RES_CH_COUNTER_SLASH;
-    rc.Show(g_coinChallengeHudPos[12], g_coinChallengeHudPos[13], 1.0f);
+    rc.Show(g_coinChallengeHudPos[6].x, g_coinChallengeHudPos[6].y, 1.0f);
     rc.SetScale(0.8f);
     icons[6] = rc.CreateHandle(0);
     rc.Clear();
     rc.resId = n / 10 + RES_COIN_DIGIT_0;
-    rc.Show(g_coinChallengeHudPos[14], g_coinChallengeHudPos[15], 1.0f);
+    rc.Show(g_coinChallengeHudPos[7].x, g_coinChallengeHudPos[7].y, 1.0f);
     rc.SetScale(0.6f);
     icons[7] = rc.CreateHandle(0);
     rc.Clear();
     rc.resId = n % 10 + RES_COIN_DIGIT_0;
-    rc.Show(g_coinChallengeHudPos[16], g_coinChallengeHudPos[17], 1.0f);
+    rc.Show(g_coinChallengeHudPos[8].x, g_coinChallengeHudPos[8].y, 1.0f);
     rc.SetScale(0.6f);
     icons[8] = rc.CreateHandle(0);
     exiting = 0;
@@ -486,11 +488,11 @@ inline void CoinIcons::UpdateIcons() {
     int i;
     if (exiting != 0) {
         if (slide >= 1.0f) return;
-        const float *positions = g_coinChallengeHudPos;
+        const Vec2 *positions = g_coinChallengeHudPos;
         cursor = icons;
         slide += 0.1f;
-        for (int j = 0; j < 9; ++j, positions += 2, ++cursor)
-            SpriteHandle_SetPos(*cursor, 640.0f * slide + positions[0], positions[1]);
+        for (int j = 0; j < 9; ++j, ++positions, ++cursor)
+            SpriteHandle_SetPos(*cursor, 640.0f * slide + positions->x, positions->y);
     }
     {
         for (i = 0; i < 9; ++i)
