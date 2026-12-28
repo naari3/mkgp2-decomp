@@ -1,5 +1,6 @@
 #include "game/MathLib.h"
 #include "game/types/KartFxState.h"
+#include "game/TerrainFlags.h"
 #include "game/ItemTimer.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/DrawEffectSlotInline.h"
@@ -1238,7 +1239,7 @@ void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload,
                                     ItemEffectBus *motion, int enabled) {
     if (enabled) {
         { int i; for (i = 0; i < 2; ++i) {
-            StatePair kinds = { { 3, 2 } };
+            StatePair kinds = { { TERRAIN_MUD, TERRAIN_SAND } };
             if (payload->terrain[0] == kinds.value[i] &&
                 payload->terrain[1] == kinds.value[i] &&
                 payload->tireStrength < 0.5f &&
@@ -1257,7 +1258,7 @@ void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload,
     if (payload->smokeCooldown) --payload->smokeCooldown;
     { int kind; for (kind = 0; kind < 3; ++kind) {
         { int side; for (side = 0; side < 2; ++side) {
-            signed char kinds[3] = { 1, 3, 2 };
+            signed char kinds[3] = { TERRAIN_ROAD, TERRAIN_MUD, TERRAIN_SAND };
             if (payload->terrain[side] == kinds[kind] &&
                 payload->kart->effectsEnabled &&
                 (kind != 0 || 0.1f <= payload->tireStrength) &&
@@ -1279,7 +1280,7 @@ void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload,
             }
         } }
     } }
-    if (enabled && payload->terrain[0] == 4 && payload->terrain[1] == 4 && !payload->sideWater) {
+    if (enabled && payload->terrain[0] == TERRAIN_WATER_SPLASH && payload->terrain[1] == TERRAIN_WATER_SPLASH && !payload->sideWater) {
         payload->sideWater = DrawEffect_SpawnDirect(KartFx_SideWaterPairTick);
         if (payload->sideWater) {
             payload->sideWater->work.driver = payload->kart;
@@ -1298,12 +1299,12 @@ void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload,
         state.value[0] = payload->terrain[0];
         state.value[1] = payload->terrain[1];
         if ((motion->mask & ITEMFX_AMA_GUMO) != 0) {
-            state.value[0] = 4;
-            state.value[1] = 4;
+            state.value[0] = TERRAIN_WATER_SPLASH;
+            state.value[1] = TERRAIN_WATER_SPLASH;
         }
         { int kind; for (kind = 0; kind < 2; ++kind) {
             { int side; for (side = 0; side < 2; ++side) {
-                StatePair kinds = { { 4, 5 } };
+                StatePair kinds = { { TERRAIN_WATER_SPLASH, TERRAIN_MUD_SPLASH } };
                 if (state.value[side] == kinds.value[kind] && 2.0f <= payload->speed) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_MudOrWaterTipTick);
                     if (effect) {
@@ -1319,25 +1320,25 @@ void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload,
     }
     if (enabled) {
         { int side; for (side = 0; side < 2; ++side) {
-            if (payload->terrain[side] == 5 && 2.0f <= payload->speed && !payload->mushroomCooldown) {
+            if (payload->terrain[side] == TERRAIN_MUD_SPLASH && 2.0f <= payload->speed && !payload->mudCooldown) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_MudTick);
                 if (effect) {
                     effect->variant = (unsigned char)side;
                     effect->work.driver = payload->kart;
                 }
-                payload->mushroomCooldown = 3;
+                payload->mudCooldown = 3;
             }
         } }
     }
-    if (payload->mushroomCooldown) --payload->mushroomCooldown;
-    if (enabled && payload->terrain[0] == 6 && payload->terrain[1] == 6 && !payload->grassAhead) {
+    if (payload->mudCooldown) --payload->mudCooldown;
+    if (enabled && payload->terrain[0] == TERRAIN_GRASS && payload->terrain[1] == TERRAIN_GRASS && !payload->grassAhead) {
         payload->grassAhead = DrawEffect_SpawnDirect(KartFx_GrassAheadTick);
         if (payload->grassAhead) {
             payload->grassAhead->work.driver = payload->kart;
             payload->grassAhead->work.children[0] = owner;
         }
     }
-    if (enabled && payload->terrain[0] == 6 && payload->terrain[1] == 6 &&
+    if (enabled && payload->terrain[0] == TERRAIN_GRASS && payload->terrain[1] == TERRAIN_GRASS &&
         2.0f < payload->speed && !payload->starCooldown) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_GrassBehindTick);
         if (effect) effect->work.driver = payload->kart;
@@ -1738,8 +1739,8 @@ void KartFx_SideWaterTick(DrawEffect *self)
 
     controller = self->work.children[0];
     active = 0;
-    if (controller != 0 && KartFx_StateOf(controller)->terrain[0] == 4 &&
-        KartFx_StateOf(controller)->terrain[1] == 4 && 2.0f <= KartFx_StateOf(controller)->speed) {
+    if (controller != 0 && KartFx_StateOf(controller)->terrain[0] == TERRAIN_WATER_SPLASH &&
+        KartFx_StateOf(controller)->terrain[1] == TERRAIN_WATER_SPLASH && 2.0f <= KartFx_StateOf(controller)->speed) {
         active = 1;
     }
     if (active && !self->work.flags[0]) {
@@ -2079,8 +2080,8 @@ void KartFx_GrassAheadTick(DrawEffect *self)
 
     if (self->work.children[0] != 0) {
         float speed;
-        if (KartFx_StateOf(self->work.children[0])->terrain[0] == 6 ||
-            KartFx_StateOf(self->work.children[0])->terrain[1] == 6) {
+        if (KartFx_StateOf(self->work.children[0])->terrain[0] == TERRAIN_GRASS ||
+            KartFx_StateOf(self->work.children[0])->terrain[1] == TERRAIN_GRASS) {
             self->slot.alpha += 0.1f;
             if (1.0f < self->slot.alpha) {
                 self->slot.alpha = 1.0f;
@@ -4991,7 +4992,7 @@ void KartFx_MasterTick(DrawEffect *self)
             fx->speed = 15.0f;
         }
         Vec3_Copy(&fx->prevRoot, &self->pos);
-        if (fx->terrain[0] == 0 || fx->terrain[1] == 0) {
+        if (fx->terrain[0] == TERRAIN_NONE || fx->terrain[1] == TERRAIN_NONE) {
             fx->tireStrength = 0.0f;
         }
         if (bus->slipYawRate) {
