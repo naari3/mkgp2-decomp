@@ -100,12 +100,18 @@ struct ItemSecondaryLane {
     inline ItemSecondaryLane(clCarObject *o, unsigned char act);
 };
 /* The kart's item state: the running item category effect (ItemEffect_*). */
+/* An entry of the item effect table (ItemEffectTable::Apply) to start: the
+ * item id it is filed under, -1 for none, and how long it lasts. */
+struct ItemEffectCall {
+    int itemId;
+    int duration;
+};
+
 struct ItemStateBlock {
     clCarObject *owner;
     AIOwn<C7ItemOwners> guard;  /* 0x4 */
     int curItemId;              /* 0x8 */
-    int activeId;               /* 0xc */
-    int activeFlag;             /* 0x10 */
+    ItemEffectCall effect;        /* 0xc */
     int TryStart(int itemId, ItemObject *source);
     int TryStartByCategory(int itemId, ItemObject *source);
     void Explosion(int idx, const ItemObject *source);
@@ -146,30 +152,21 @@ short g_itemsUsableUnderTibikkoGunya[14] = {
 };
 
 /* The item tables CarObject's item state block looks an item up in (by id,
- * ItemTable_Find); activeId / activeFlag go to ItemStateBlock::activeId and
- * activeFlag. */
+ * ItemTable_Find); effect goes to ItemStateBlock::effect. */
 struct ExplosionItem {
     int id;                            /* 0x0 */
-    int activeId;                      /* 0x4 */
-    int activeFlag;                    /* 0x8 */
+    ItemEffectCall effect;        /* 0x4 */
 };
 
 struct TornadoItem {
     int id;
-    int activeId;
-    int activeFlag;
+    ItemEffectCall effect;
 };
 
 struct BossGrabItem {
     int id;                            /* 0x0 */
     int duration;                      /* 0x4: C7ItemOwners::BossGrab's */
-    int activeId;                      /* 0x8 */
-    int activeFlag;                    /* 0xc */
-};
-
-/* 8-byte pair copied out of category tables into ItemStateBlock +0xc/+0x10 */
-struct IdFlagPair {
-    int v[2]; /* an array, so that C++ copies the pair as one block */
+    ItemEffectCall effect;        /* 0x8 */
 };
 
 /* What ItemEffectLane::Tick found. */
@@ -295,8 +292,7 @@ struct TrapFxEntry {
     float velocityScale;  /* 0x4: the kart's velocity, scaled for C7ItemOwners::TryArmDamp */
     float slipScale;      /* 0x8: the slip yaw rate's factor */
     int timer;            /* 0xc: C7ItemOwners::TryArmDamp's */
-    int activeId;         /* 0x10 */
-    int activeFlag;       /* 0x14 */
+    ItemEffectCall effect;        /* 0x10 */
 };
 
 /* projectile effect table entry (stride 0x14, sProjectileItems) */
@@ -304,8 +300,7 @@ struct ProjFxEntry {
     int id;               /* 0x0 */
     float velocityScale;  /* 0x4: the push, scaled for C7ItemOwners::TryArmImpact */
     int timer;            /* 0x8: C7ItemOwners::TryArmImpact's */
-    int activeId;         /* 0xc */
-    int activeFlag;       /* 0x10 */
+    ItemEffectCall effect;        /* 0xc */
 };
 
 struct KartDriver;
@@ -500,7 +495,10 @@ inline clPlayCamera *CameraArg(const AIOwn<clPlayCamera> &h) {
     return r;
 }
 inline ItemStateBlock::ItemStateBlock(clCarObject *o) :
-    owner(o), guard(new C7ItemOwners(o)), curItemId(-1), activeId(-1), activeFlag(0) {}
+    owner(o), guard(new C7ItemOwners(o)), curItemId(-1) {
+    effect.itemId = -1;
+    effect.duration = 0;
+}
 inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
     owner(o), active(act), itemId(-1), blend(0.0f) {}
 /* The two interfaces of a kart (keyed in clHitReaction.cpp; slot names as in clEnemyThink.cpp). */
@@ -579,8 +577,8 @@ inline void ItemEffectTable::Clear() {
     landingSeTimer = 0.0f;
 }
 inline void ItemStateBlock::ClearActive() {
-    activeId = -1;
-    activeFlag = 0;
+    effect.itemId = -1;
+    effect.duration = 0;
 }
 inline void ItemSecondaryLane::Clear() {
     if (itemId >= 0) {
@@ -1513,7 +1511,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         break;
     case CAR_EFFECT_ENDED:
         Car_ApplyWaitingItem(
-            this, bus, this->effectTable->Apply(this->stateBlock->activeId, 0, this->stateBlock->activeFlag));
+            this, bus, this->effectTable->Apply(this->stateBlock->effect.itemId, 0, this->stateBlock->effect.duration));
         break;
     case CAR_EFFECT_NONE: {
         /* Tilted by more than 45 degrees: turn the kart back upright, five

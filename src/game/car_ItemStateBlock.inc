@@ -55,8 +55,7 @@ static inline void TryStartBossGrab(ItemStateBlock *self, ItemObject *source, in
         m4->movementOffset.y = 0.0f;
         m4->movementOffset.z = 0.0f;
     }
-    self->activeId = sBossGrabItems[idx].activeId;
-    self->activeFlag = sBossGrabItems[idx].activeFlag;
+    self->effect = sBossGrabItems[idx].effect;
 }
 inline int ItemStateBlock::TryStartByCategory(int itemId, ItemObject *source) { /* 0x80051304 size:0x344 */
     int idx;
@@ -130,8 +129,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, ItemObject *source) { 
             vt.z = fz;
         }
         bb->SetFixedPosition(&vt);
-        this->activeId = sTornadoItems[idx].activeId;
-        this->activeFlag = sTornadoItems[idx].activeFlag;
+        this->effect = sTornadoItems[idx].effect;
         return 0;
     }
     idx = ItemTable_Find(sBossGrabItems, 0x1, itemId);
@@ -220,7 +218,7 @@ inline void ItemStateBlock::Explosion(int idx, const ItemObject *source) { /* 0x
         p.z = fz;
     }
     bb->SetFixedPosition(&p);
-    *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sExplosionItems[idx].activeId;
+    this->effect = sExplosionItems[idx].effect;
 }
 
 /* Trap__14ItemStateBlockFiPv / Projectile__14ItemStateBlockFiPv: matched 2026-11-10, see regalloc_patterns §83
@@ -267,7 +265,7 @@ inline void ItemStateBlock::Trap(int idx, ItemObject *source) { /* 0x80051834 si
     }
     {
         this->owner->driver->itemBus->slipYawRate = scale;
-        *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sTrapItems[idx].activeId;
+        this->effect = sTrapItems[idx].effect;
     }
 }
 
@@ -285,7 +283,7 @@ inline void ItemStateBlock::Projectile(int idx, ItemObject *source) { /* 0x80051
     Proj_scale(&d.x, sProjectileItems[idx].velocityScale);
     this->guard.get()->TryArmImpact(&d, &this->owner->movement->orientation, sProjectileItems[idx].timer);
     {
-        *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sProjectileItems[idx].activeId;
+        this->effect = sProjectileItems[idx].effect;
     }
 }
 
