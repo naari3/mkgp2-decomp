@@ -922,22 +922,13 @@ const char *g_jointNameHandNull = "chara_robo_mario_r_hand_null_joint";
 const char *g_jointNameHandGoo = "chara_robo_mario_hand_goo_joint";
 const char *g_jointNameHandPa = "chara_robo_mario_hand_pa_joint";
 const char *g_jointNameHead = "chara_robo_mario_head_null_joint";
-/* The strings of KartDriver::InitFull, file-local so that the function reaches
- * them through the unit's .rodata anchor. */
-static const char sBazookaModelFile[20] = "item_bazooka.dat";
-static const char sBazookaItemJoint[36] = "item_bazooka_item_position_joint";
-static const char sBazookaBananaJoint[28] = "item_bazooka_banana_joint";
-static const char sBazookaPoisonBananaJoint[32] = "item_bazooka_doku_banana_joint";
-static const char sBazookaDashMushroomJoint[32] = "item_bazooka_dash_kinoko_joint";
-static const char sBazookaKillerJoint[28] = "item_bazooka_killer_joint";
-extern const char sJObjNoQuatAssert[40] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
-static const char sMametchiHappyHeadJoint[32] = "hchara_mametch_haed_happy_joint";
-static const char sMametchiNormalHeadJoint[32] = "chara_mametch_haed_normal_joint";
-static const char sMametchiSadHeadJoint[32] = "chara_mametch_haed_sad_joint";
-static const char sWaluigiSuspensionJoint[32] = "waluigi_cart_Suspension_joint";
-static const char sMonsterKartPropellerJoint[32] = "monster_cart_propeller_joint";
-static const char sMonsterKartWingJoint[24] = "monster_cart_wing_joint";
-static const char sMametchiKartBarJoint[24] = "mametch_cart_bar_joint";
+/* The bazooka of KartDriver::InitFull. */
+static const char sBazookaModelFile[] = "item_bazooka.dat";
+static const char sBazookaItemJoint[] = "item_bazooka_item_position_joint";
+static const char sBazookaBananaJoint[] = "item_bazooka_banana_joint";
+static const char sBazookaPoisonBananaJoint[] = "item_bazooka_doku_banana_joint";
+static const char sBazookaDashMushroomJoint[] = "item_bazooka_dash_kinoko_joint";
+static const char sBazookaKillerJoint[] = "item_bazooka_killer_joint";
 
 
 #include "game/ItemClassTable.h"
@@ -1583,7 +1574,7 @@ static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
         __assert("jobj.h", 0x2b8, "jobj");
     }
     if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2b9, sJObjNoQuatAssert);
+        __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = y;
     if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
@@ -1689,7 +1680,7 @@ static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z) {
         __assert("jobj.h", 0x2cc, "jobj");
     }
     if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2cd, sJObjNoQuatAssert);
+        __assert("jobj.h", 0x2cd, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.z = z;
     if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
@@ -2144,7 +2135,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         steering = (float)bounce;
         HSD_JObj *joint = this->barJoint;
         if (!joint) __assert("jobj.h", 0x2A4, "jobj");
-        if (joint->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2A5, sJObjNoQuatAssert);
+        if (joint->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2A5, "!(jobj->flags & JOBJ_USE_QUATERNION)");
         joint->rotate.x = (float)(0.017453292519943295 * steering);
         if (!(joint->flags & JOBJ_MTX_INDEPEND_SRT) && joint && !HSD_JObjMtxIsDirty(joint)) HSD_JObjSetMtxDirtySub(joint);
     }
@@ -2276,9 +2267,9 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     if (this->chara == CHARA_MAMETCH) {
         this->handGoo = 0;
         this->handPa = 0;
-        this->headHappyJoint = this->driver->ResolveJointByName(sMametchiHappyHeadJoint);
-        this->headNormalJoint = this->driver->ResolveJointByName(sMametchiNormalHeadJoint);
-        this->headSadJoint = this->driver->ResolveJointByName(sMametchiSadHeadJoint);
+        this->headHappyJoint = this->driver->ResolveJointByName("hchara_mametch_haed_happy_joint");
+        this->headNormalJoint = this->driver->ResolveJointByName("chara_mametch_haed_normal_joint");
+        this->headSadJoint = this->driver->ResolveJointByName("chara_mametch_haed_sad_joint");
     } else {
         this->handGoo = this->driver->ResolveJointByName(chara_mario_hand_goo_joint[characterId]);
         this->handPa = this->driver->ResolveJointByName(chara_mario_hand_pa_joint[characterId]);
@@ -2293,15 +2284,15 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
         this->positionJoint = 0;
     if (this->chara == CHARA_WALUIGI) {
         if (mode == 2 || mode == 3)
-            this->suspensionJoint = this->model->ResolveJointByName(sWaluigiSuspensionJoint);
+            this->suspensionJoint = this->model->ResolveJointByName("waluigi_cart_Suspension_joint");
         else
             this->suspensionJoint = 0;
     } else
         this->suspensionJoint = 0;
     if (this->chara == CHARA_BLINKY) {
         if (mode == 2 || mode == 3) {
-            this->propellerJoint = this->model->ResolveJointByName(sMonsterKartPropellerJoint);
-            this->wingJoint = this->model->ResolveJointByName(sMonsterKartWingJoint);
+            this->propellerJoint = this->model->ResolveJointByName("monster_cart_propeller_joint");
+            this->wingJoint = this->model->ResolveJointByName("monster_cart_wing_joint");
         } else {
             this->wingJoint = 0;
             this->propellerJoint = 0;
@@ -2313,7 +2304,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     this->baseRotZ = 0.0f;
     if (this->chara == CHARA_MAMETCH) {
         if (mode == 2 || mode == 3)
-            this->barJoint = this->model->ResolveJointByName(sMametchiKartBarJoint);
+            this->barJoint = this->model->ResolveJointByName("mametch_cart_bar_joint");
         else
             this->barJoint = 0;
     } else
@@ -2441,9 +2432,9 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         if (this->chara==CHARA_MAMETCH) {
             this->handGoo=0;
             this->handPa=0;
-            this->headHappyJoint=this->driver->ResolveJointByName(sMametchiHappyHeadJoint);
-            this->headNormalJoint=this->driver->ResolveJointByName(sMametchiNormalHeadJoint);
-            this->headSadJoint=this->driver->ResolveJointByName(sMametchiSadHeadJoint);
+            this->headHappyJoint=this->driver->ResolveJointByName("hchara_mametch_haed_happy_joint");
+            this->headNormalJoint=this->driver->ResolveJointByName("chara_mametch_haed_normal_joint");
+            this->headSadJoint=this->driver->ResolveJointByName("chara_mametch_haed_sad_joint");
         } else {
             this->handGoo=this->driver->ResolveJointByName(chara_mario_hand_goo_joint[characterId]);
             this->handPa=this->driver->ResolveJointByName(chara_mario_hand_pa_joint[characterId]);
@@ -2456,18 +2447,18 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     if (mode==2 || mode==3) this->positionJoint=this->model->ResolveJointByName(mario_cart_position_joint[characterId]);
     else this->positionJoint=0;
     if (this->chara==CHARA_WALUIGI) {
-        if (mode==2 || mode==3) this->suspensionJoint=this->model->ResolveJointByName(sWaluigiSuspensionJoint);
+        if (mode==2 || mode==3) this->suspensionJoint=this->model->ResolveJointByName("waluigi_cart_Suspension_joint");
         else this->suspensionJoint=0;
     } else this->suspensionJoint=0;
     if (this->chara==CHARA_BLINKY) {
         if (mode==2 || mode==3) {
-            this->propellerJoint=this->model->ResolveJointByName(sMonsterKartPropellerJoint);
-            this->wingJoint=this->model->ResolveJointByName(sMonsterKartWingJoint);
+            this->propellerJoint=this->model->ResolveJointByName("monster_cart_propeller_joint");
+            this->wingJoint=this->model->ResolveJointByName("monster_cart_wing_joint");
         } else { this->wingJoint=0; this->propellerJoint=0; }
     } else { this->wingJoint=0; this->propellerJoint=0; }
     this->baseRotZ=0.0f;
     if (this->chara==CHARA_MAMETCH) {
-        if (mode==2 || mode==3) this->barJoint=this->model->ResolveJointByName(sMametchiKartBarJoint);
+        if (mode==2 || mode==3) this->barJoint=this->model->ResolveJointByName("mametch_cart_bar_joint");
         else this->barJoint=0;
     } else this->barJoint=0;
     this->bouncePhase=0.0f;
