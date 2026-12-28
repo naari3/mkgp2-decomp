@@ -9,8 +9,16 @@
 #include "game/clGame.h"
 #include "game/types/clFAllDisp.h"
 
-/* Called once per frame from the kart driver; empty. */
-void clFAllDisp::Update() {}
+clFAllDisp::clFAllDisp()
+    : visible(0), x(0.0f), y(0.0f), fade(new clIntCounter), slide(new clFloatCounter),
+      scale(new clFloatCounter) {
+    PreloadResource(0xC6F);
+    fade->Set(0, 0xFF, 15);
+    slide->Set(0.0f, 32.0f, 15);
+    scale->Set(0.6f, 1.08f, 15);
+}
+
+clFAllDisp::~clFAllDisp() { ReleaseResource(0xC6F); }
 
 void clFAllDisp::Draw() {
     if (g_firstPersonView == 1) {
@@ -45,13 +53,5 @@ void clFAllDisp::Draw() {
     }
 }
 
-clFAllDisp::~clFAllDisp() { ReleaseResource(0xC6F); }
-
-clFAllDisp::clFAllDisp()
-    : visible(0), x(0.0f), y(0.0f), fade(new clIntCounter), slide(new clFloatCounter),
-      scale(new clFloatCounter) {
-    PreloadResource(0xC6F);
-    fade->Set(0, 0xFF, 15);
-    slide->Set(0.0f, 32.0f, 15);
-    scale->Set(0.6f, 1.08f, 15);
-}
+/* Called once per frame from the kart driver; empty. */
+void clFAllDisp::Update() {}

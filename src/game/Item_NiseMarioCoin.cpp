@@ -27,49 +27,119 @@
 #include "game/ItemSpriteInline.h"
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
+#ifdef __MWERKS__
+#endif
+
+extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *sub);
+
+static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub);
+static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub);
+void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub);
+
+void Item_Tick_NiseMarioCoin(ItemObject *self) {
+    BobItemWork *sub = (BobItemWork *)self->work;
+    ItemObject *o;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x82); /* it_u_03_coin.dat */
+        Item_StartActiveWithPriority(self, 3);
+        self->subStep = 0;
+    case ITEM_STATE_ACTIVE:
+        switch (self->step) {
+        case ITEM_STEP_SETUP:
+            Item_NiseMarioCoin_Held(self, sub);
+            break;
+        case ITEM_STEP_RUN:
+            Item_NiseMarioCoin_FloatSine(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
+            if (o) {
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
+            }
+            Item_Finish(self);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
+            if (o) {
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
+            }
+            Item_Finish(self);
+            break;
+        case ITEM_REACT_PUSHED:
+            Item_NiseMarioCoin_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Item_NiseMarioCoin_BobFade(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
+    }
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(sub->timers);
+}
+
+void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
+    float m1[4][4];
+    float m0[4][4];
+
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        Item_ShowFadingIn(self);
+        sub->phase = 0.0f;
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        Item_BuildLocalTransformFromHandJoint(7.0f, 2.6179934f, 0.3f, self, 1);
+        sub->phase += 0.004166667f;
+        if (1.0f <= sub->phase) {
+            sub->phase = 0.0f;
+        }
+        self->rotation.y = 0.2f * (float)sin(0.017453289f * (360.0f * sub->phase)) + self->rotation.y;
+        if (self->rotation.y < 6.283184f) {
+            self->rotation.y += 6.283184f;
+        }
+        if (6.283184f <= self->rotation.y) {
+            self->rotation.y -= 6.283184f;
+        }
+        Mtx_TransposeToMtx44(m1, self->sprite.matrix);
+        Matrix4_Identity(m0);
+        Matrix4_PreMultiplyRotY(self->rotation.y, m0, m0);
+        Matrix4_Multiply(m1, m0, m1);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, m1);
+        Item_HideInFirstPerson(self, sub->driver);
+        switch (sub->launch) {
+        case 1:
+            self->sprite.animated = 1;
+            sub->launch = 0;
+            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+            Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+            Item_NextStep(self);
+            break;
+        case 2:
+            sub->launch = 0;
+            Item_Finish(self);
+            break;
+        }
+        break;
+    }
+}
 
 static inline float Bob(BobItemWork *w) {
     float s = (float)sin(0.017453289f * (720.0f * w->phase));
     return 5.0f + 5.0f * s;
-}
-
-static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
-    float s;
-
-    Item_EaseScale(self, 0.8f);
-    s = sin(0.017453289f * (720.0f * sub->phase));
-    self->position.y = self->position.y - (5.0f * s + 5.0f);
-    sub->phase += 0.004166667f;
-    if (1.0f <= sub->phase) {
-        sub->phase = 0.0f;
-    }
-    s = sin(0.017453289f * (720.0f * sub->phase));
-    self->position.y = self->position.y + (5.0f * s + 5.0f);
-    s = sin(0.017453289f * (360.0f * sub->phase));
-    self->rotation.y = 0.2f * s + self->rotation.y;
-    if (self->rotation.y < 6.283184f) {
-        self->rotation.y += 6.283184f;
-    }
-    if (6.283184f <= self->rotation.y) {
-        self->rotation.y -= 6.283184f;
-    }
-    if (Item_FadeStep(self, 0.1f)) {
-        Item_Finish(self);
-    }
-}
-
-static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 0.8f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
 }
 
 extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
@@ -163,108 +233,42 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         Item_Dispose(self);
     }
 }
-#ifdef __MWERKS__
-#endif
 
-void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
-    float m1[4][4];
-    float m0[4][4];
-
-    switch (self->subStep) {
+static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
+    switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_ShowFadingIn(self);
-        sub->phase = 0.0f;
-        self->subStep++;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        self->step++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(7.0f, 2.6179934f, 0.3f, self, 1);
-        sub->phase += 0.004166667f;
-        if (1.0f <= sub->phase) {
-            sub->phase = 0.0f;
-        }
-        self->rotation.y = 0.2f * (float)sin(0.017453289f * (360.0f * sub->phase)) + self->rotation.y;
-        if (self->rotation.y < 6.283184f) {
-            self->rotation.y += 6.283184f;
-        }
-        if (6.283184f <= self->rotation.y) {
-            self->rotation.y -= 6.283184f;
-        }
-        Mtx_TransposeToMtx44(m1, self->sprite.matrix);
-        Matrix4_Identity(m0);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m0, m0);
-        Matrix4_Multiply(m1, m0, m1);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, m1);
-        Item_HideInFirstPerson(self, sub->driver);
-        switch (sub->launch) {
-        case 1:
-            self->sprite.animated = 1;
-            sub->launch = 0;
-            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
-            Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-            Item_NextStep(self);
-            break;
-        case 2:
-            sub->launch = 0;
-            Item_Finish(self);
-            break;
-        }
         break;
+    }
+    Item_EaseScale(self, 0.8f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
     }
 }
 
-extern void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *sub);
+static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
+    float s;
 
-void Item_Tick_NiseMarioCoin(ItemObject *self) {
-    BobItemWork *sub = (BobItemWork *)self->work;
-    ItemObject *o;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x82); /* it_u_03_coin.dat */
-        Item_StartActiveWithPriority(self, 3);
-        self->subStep = 0;
-    case ITEM_STATE_ACTIVE:
-        switch (self->step) {
-        case ITEM_STEP_SETUP:
-            Item_NiseMarioCoin_Held(self, sub);
-            break;
-        case ITEM_STEP_RUN:
-            Item_NiseMarioCoin_FloatSine(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
-            Item_Finish(self);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
-            Item_Finish(self);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_NiseMarioCoin_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_NiseMarioCoin_BobFade(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
+    Item_EaseScale(self, 0.8f);
+    s = sin(0.017453289f * (720.0f * sub->phase));
+    self->position.y = self->position.y - (5.0f * s + 5.0f);
+    sub->phase += 0.004166667f;
+    if (1.0f <= sub->phase) {
+        sub->phase = 0.0f;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    s = sin(0.017453289f * (720.0f * sub->phase));
+    self->position.y = self->position.y + (5.0f * s + 5.0f);
+    s = sin(0.017453289f * (360.0f * sub->phase));
+    self->rotation.y = 0.2f * s + self->rotation.y;
+    if (self->rotation.y < 6.283184f) {
+        self->rotation.y += 6.283184f;
+    }
+    if (6.283184f <= self->rotation.y) {
+        self->rotation.y -= 6.283184f;
+    }
+    if (Item_FadeStep(self, 0.1f)) {
+        Item_Finish(self);
+    }
 }

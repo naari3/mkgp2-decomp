@@ -106,40 +106,62 @@ public:
     virtual ~clGameMain();
 };
 
-/* Same singleton accessor as TitleNameHud and RsContinue00. */
+/* Race scene per-player slot tables (car object, item select and slot id
+ * for each of the 4 players). */
+extern "C" {
+clCarObject *g_carObjects[4];
+ItemSelect *g_itemSelects[4];
+int g_carPathIds[4];
+}
 
-void clGameMain::Draw() {
-    if (scene != 0) {
-        scene->Draw();
+extern "C" BuiltinLightDesc *GetCourseLightDesc() {
+    return &g_courseLightDesc;
+}
+
+extern "C" struct Waypoint *CourseData_GetDefaultPathKey_Safe() {
+    struct clLineManager *ptr;
+    if ((ptr = teSingleton<clLineManager>::ms_instance) == 0) {
+        ptr = 0;
+    }
+    return ptr->GetDefaultPathKey();
+}
+
+extern "C" void RaceScene_ClearPlayerSlotPointers() {
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        g_carObjects[i] = 0;
+        g_itemSelects[i] = 0;
+        g_carPathIds[i] = 0;
     }
 }
 
-int clGameMain::Update() {
-    int ret;
-    clRankLog *log;
-    if (scene == 0) {
+extern "C" clCarObject *GetPlayerCarBySlot(int slot) {
+    if (slot < 0 || slot >= 4) {
         return 0;
     }
-    CardPrint_TickName();
-    SprSlot_ClearAll();
-    ret = scene->Update();
-    log = teSingleton<clRankLog>::GetInstance();
-    if (log != 0) {
-        log->UpdatePerFrame();
-    }
-    return ret;
+    return g_carObjects[slot];
 }
 
-clGameMain::~clGameMain() {
-    delete scene;
-    scene = 0;
-    g_objCollChecker = 0;
-    ZoneTable_Destroy();
-    Backup_PublishShadowCopy_Inline();
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
-    HSD_FObjForceLinearInterp(0);
-    PlayerData_UsePlay(&g_playerData);
+extern "C" KartDriver *CarObjects_FindBySlot(int type, int *outIndex) {
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        if (g_carObjects[i] != 0) {
+            KartDriver *render = g_carObjects[i]->GetDriver();
+
+            if (type == render->slot) {
+                if (outIndex != 0) {
+                    *outIndex = g_carPathIds[i];
+                }
+                return render;
+            }
+        }
+    }
+    if (outIndex != 0) {
+        *outIndex = -1;
+    }
+    return 0;
 }
 
 /* GameMode_DispatchSceneInit (0x800A0950): builds the race game mode.
@@ -170,60 +192,37 @@ extern "C" struct clJobRunner *GameMode_DispatchSceneInit() {
     return new clGameMain;
 }
 
-/* Race scene per-player slot tables (car object, item select and slot id
- * for each of the 4 players). */
-extern "C" {
-clCarObject *g_carObjects[4];
-ItemSelect *g_itemSelects[4];
-int g_carPathIds[4];
+clGameMain::~clGameMain() {
+    delete scene;
+    scene = 0;
+    g_objCollChecker = 0;
+    ZoneTable_Destroy();
+    Backup_PublishShadowCopy_Inline();
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
+    HSD_FObjForceLinearInterp(0);
+    PlayerData_UsePlay(&g_playerData);
 }
 
-extern "C" KartDriver *CarObjects_FindBySlot(int type, int *outIndex) {
-    int i;
-
-    for (i = 0; i < 4; i++) {
-        if (g_carObjects[i] != 0) {
-            KartDriver *render = g_carObjects[i]->GetDriver();
-
-            if (type == render->slot) {
-                if (outIndex != 0) {
-                    *outIndex = g_carPathIds[i];
-                }
-                return render;
-            }
-        }
-    }
-    if (outIndex != 0) {
-        *outIndex = -1;
-    }
-    return 0;
-}
-
-extern "C" clCarObject *GetPlayerCarBySlot(int slot) {
-    if (slot < 0 || slot >= 4) {
+int clGameMain::Update() {
+    int ret;
+    clRankLog *log;
+    if (scene == 0) {
         return 0;
     }
-    return g_carObjects[slot];
-}
-
-extern "C" void RaceScene_ClearPlayerSlotPointers() {
-    int i;
-
-    for (i = 0; i < 4; i++) {
-        g_carObjects[i] = 0;
-        g_itemSelects[i] = 0;
-        g_carPathIds[i] = 0;
+    CardPrint_TickName();
+    SprSlot_ClearAll();
+    ret = scene->Update();
+    log = teSingleton<clRankLog>::GetInstance();
+    if (log != 0) {
+        log->UpdatePerFrame();
     }
+    return ret;
 }
 
-extern "C" struct Waypoint *CourseData_GetDefaultPathKey_Safe() {
-    struct clLineManager *ptr;
-    if ((ptr = teSingleton<clLineManager>::ms_instance) == 0) {
-        ptr = 0;
+/* Same singleton accessor as TitleNameHud and RsContinue00. */
+void clGameMain::Draw() {
+    if (scene != 0) {
+        scene->Draw();
     }
-    return ptr->GetDefaultPathKey();
-}
-
-extern "C" BuiltinLightDesc *GetCourseLightDesc() {
-    return &g_courseLightDesc;
 }
