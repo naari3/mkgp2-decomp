@@ -22,11 +22,11 @@ extern const int g_pathFollowerCooldown;
 }
 
 inline void PathFollower::ResetFollower() {
-    void *pathData = PathData::Get()->GetByContext(path);
+    Waypoint *pathData = PathData::Get()->GetByContext(path);
     if (cursor.get()) {
-        cursor.get()->ResetToPath((Waypoint *)pathData);
+        cursor->ResetToPath(pathData);
     } else {
-        cursor.reset(new FollowerCursor(pathData));
+        cursor.reset(new PathCursor(pathData));
     }
     Vec position;
     Mtx44_GetTranslation_RowMajor(&position, driver->GetKartRootMtx());
@@ -168,10 +168,10 @@ int PathFollower::GetPath() { return path; }
 
 int PathFollower::GetWaypointIndex() const { return cursor->GetCurrentIndex(); }
 
-FollowerCursor *PathFollower::GetCursor() { return cursor.get(); }
+PathCursor *PathFollower::GetCursor() { return cursor.get(); }
 
 Waypoint *PathFollower::GetWaypointAhead(int offset) {
-    FollowerCursor *path = cursor.get();
+    PathCursor *path = cursor.get();
     int total = path->GetTotalCount();
     return path->GetWaypointPtr((offset + path->GetTotalCount()) % total);
 }

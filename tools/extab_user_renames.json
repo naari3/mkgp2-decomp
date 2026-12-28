@@ -23,11 +23,7 @@
     "__dt__Q23std22auto_ptr<10clNormal3D>Fv": "__dt__44TransitionModelOwnerT<19TransitionModelInit>Fv"
   },
   "src/game/clMnSystem.cpp": {
-    "__dt__26VHolder<15clMnTaskManager>Fv": "__dt__Q23std27auto_ptr<15clMnTaskManager>Fv",
-    "@92@__dt__10clMnSystemFv": "clMnSystem_DtorThunk"
-  },
-  "src/game/clStartNum.cpp": {
-    "__dt__16clYTaskInterfaceFv": "__dt__9PopupRootFv"
+    "__dt__26VHolder<15clMnTaskManager>Fv": "__dt__Q23std27auto_ptr<15clMnTaskManager>Fv"
   },
   "src/triforce/jvsio.c": {
     "cmd": "g_jvsCmd",
@@ -105,10 +101,6 @@
   },
   "src/game/clRecDisp.cpp": {
     "__sinit_clRecDisp_cpp": "RaceDigits_BuildPositions"
-  },
-  "src/game/PathFollower.cpp": {
-    "__ct__14FollowerCursorFPv": "__ct__10PathCursorFP8Waypoint",
-    "__dt__14FollowerCursorFv": "__dt__10PathCursorFv"
   },
   "src/game/ItemShowcase.cpp": {
     "...rodata.0": "ItemShowcase_rodata_803C2E50"

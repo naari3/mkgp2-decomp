@@ -5409,3 +5409,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: clCSModel.cpp's preview layers are `std::list<clCSModelInterface *>`; the hand-written ListBase/ListMid/PreviewList are gone, `__ct__11PreviewListFv` / `__dt__11PreviewListFv` (0x8013DD08, 0x8013D8C8) are the list's own constructor and destructor, and `PreviewModel_Queue` takes a `clCSModelInterface *`.
 
 - 2026-12-28 fakematch thread: `Sprite_SetAnimParam` -> `Sprite::SetAnimParam` (Sprite.cpp, 0x801A0374), returning int; the 24 per-unit symbol renames that joined the two names are gone.
+
+- 2026-12-28 fakematch thread: PathFollower owns a `PathCursor` (the stand-in FollowerCursor is gone); `PathData::GetByContext` returns `Waypoint *`; `clMnSystem_DtorThunk` (0x8020D1B8) is the compiler thunk `@92@__dt__10clMnSystemFv`.
