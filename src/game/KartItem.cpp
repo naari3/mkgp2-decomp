@@ -244,17 +244,17 @@ int KartDriver::UpdateEquipped() {
             Vec dir;
 
             if (this->currentItemId == ITEM_BANANA_HOU_2) {
-                id = 0x35;
-                alias = 0x35;
+                id = ITEM_BANANA_HOU_2_HIT;
+                alias = ITEM_BANANA_HOU_2_HIT;
             } else if (this->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
-                id = 0x36;
-                alias = 0x36;
+                id = ITEM_DOKU_BANANA_HOU_2_HIT;
+                alias = ITEM_DOKU_BANANA_HOU_2_HIT;
             } else if (this->currentItemId == ITEM_KINOKO_HOU_2) {
-                id = 0x49;
-                alias = 0x49;
+                id = ITEM_KINOKO_HOU_2_HIT;
+                alias = ITEM_KINOKO_HOU_2_HIT;
             } else if (this->currentItemId == ITEM_KILLER_2) {
-                id = 0x70;
-                alias = 0x70;
+                id = ITEM_KILLER_2_HIT;
+                alias = ITEM_KILLER_2_HIT;
             }
             obj = ItemObject_SpawnWithAlias(id, alias);
             jobj = this->bazookaItemJoint;

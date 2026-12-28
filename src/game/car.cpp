@@ -2382,8 +2382,10 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     }
     id = itemIdArg < 0 ? itemObj->kind : itemIdArg;
     if (blocked == 1) {
-        if (id == 0x6b) {
-            this->driver->itemBus->ClearMask(0x6bULL);
+        if (id == ITEM_BOSS_GARAGA) {
+            /* The item id itself is passed as the mask (bits 0, 1, 3, 5 and
+             * 6), not ITEMFX_BOSS_GARAGA. */
+            this->driver->itemBus->ClearMask(ITEM_BOSS_GARAGA);
         }
         return 0;
     }
