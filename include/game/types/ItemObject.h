@@ -143,4 +143,11 @@ enum ItemHeldStep {
     ITEM_STEP_THROWN = 2
 };
 
+/* The same two for the items whose tick holds them from step 0 on (the
+ * bag, the surprise box, the mask and the mouse bomb). */
+enum ItemHandStep {
+    ITEM_STEP_IN_HAND = 0,
+    ITEM_STEP_LET_GO = 1
+};
+
 #endif /* GAME_TYPES_ITEMOBJECT_H */

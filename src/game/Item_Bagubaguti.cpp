@@ -48,7 +48,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case ITEM_STEP_SETUP:
+        case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 self->sprite.SetMatrixSourceEnabled(1);
@@ -69,7 +69,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
                 break;
             }
             break;
-        case ITEM_STEP_RUN:
+        case ITEM_STEP_LET_GO:
             Item_Bagubaguti_Dropped(self, sub);
             break;
         }

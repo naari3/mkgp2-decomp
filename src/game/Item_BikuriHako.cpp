@@ -62,7 +62,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case ITEM_STEP_SETUP:
+        case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 Item_ShowFadingIn(self);
@@ -81,7 +81,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
                 break;
             }
             break;
-        case ITEM_STEP_RUN:
+        case ITEM_STEP_LET_GO:
             Item_BikuriHako_Fly(self, sub);
             break;
         }
