@@ -7,6 +7,7 @@
  * host PCB through a clCSPartsContPlayerBT.
  */
 #include "game/ItemDisplay.h"
+#include "game/InputButtons.h"
 #include "game/GameIds.h"
 #include "game/ChoicePanelClass.h"
 #include "game/ChoicePanel.h"
@@ -163,6 +164,10 @@ extern "C" clMnTaskInterface *clRsContinueTaskBT_Create(int id) { return new clR
 
 void clRsContinueTaskBT::Finish() { delete this; }
 
+/* The linked game's continue choice. The countdown is the one shared by the
+ * linked cabinets. A coin that completes a credit continues at once; yes with
+ * credit continues and waits for the others (SYNC_NEXT_RACE); no, or the end
+ * of the countdown with autoQuit, leaves the link (SYNC_PLAY_END). */
 void clRsContinueTaskBT::Select() {
     clMenuInput *in;
     bool ready;
@@ -312,7 +317,7 @@ void clRsContinueTaskBT::Update() {
         Select();
         break;
     case STATE_WAIT_OTHERS:
-        if (GetInputManager()->GetPlayer(0)->GetPressed(0x2000)) {
+        if (GetInputManager()->GetPlayer(0)->GetPressed(INPUT_ITEM)) {
             PCBComm_SetEntryPressed();
         }
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);

@@ -119,10 +119,10 @@ void clItemViewer::Update() {
             field = 0;
         }
     }
-    if (pad->IsPressed(0x2000)) {
+    if (pad->IsPressed(INPUT_ITEM)) {
         showInfo = showInfo != 1;
     }
-    if (pad->IsPressed(0x400)) {
+    if (pad->IsPressed(INPUT_CANCEL)) {
         done = 1;
     }
     if (printWait > 0) {

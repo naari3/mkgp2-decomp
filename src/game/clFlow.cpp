@@ -394,6 +394,13 @@ extern short g_flowCaptionParam;
 extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, *g_flowCostUnitsDigit;
 }
 
+/* One frame of the menu flow: coin input, the card session and the button
+ * lamp, then the current step (child). When the step returns the id of the
+ * next one (FLOW_*), deletes it, frees the sprites and loaded files, and
+ * makes the next step; FLOW_FINISHED ends the flow. Then the shared parts the
+ * steps leave running: the background banner, the guide and caption sprites,
+ * the countdown digits, the coin and credit counts and the hint's fade.
+ * Returns 4 once finished, else -2. */
 int clFlow::Update() {
     if (finished) return 4;
     if (teSingleton<clMenuInput>::GetInstance()) CGameCoin_ProcessInput(teSingleton<clMenuInput>::GetInstance());

@@ -384,6 +384,9 @@ clCGameDN::~clCGameDN() {
 #include "game/types/mem_fns.h"
 static inline float MultiplySpeed(float factor, float speed) { return factor * speed; }
 
+/* The slow motion of a small hop: the kart's physics runs once every div
+ * frames and its matrix, tyre spin and sway are interpolated in between
+ * (step = 1 / div); it ends when the kart lands. */
 void JumpGauge::Update(clCarObject *car) {
     if ((running || start) && car != 0) {
         Vec3c pos;
@@ -490,6 +493,9 @@ static inline void TickSlot(GridSlot *s, float rise) {
     }
 }
 
+/* The coins won: one more cell appears every 10 frames (with a sound) while
+ * pending > 0, sparkles and then turns into a spinning coin. Only when card
+ * play is available. */
 void LandingGrid::Update() {
     if (IsCardPlayAvailable()) {
         float rise = 0.3f;
@@ -570,6 +576,9 @@ inline float JDCamera::Wave() const { return LUTTrig_CosRad(0.017453292f * t); }
 /* Takes a reference: by value, z * z lands in f1 and x * x in f2. */
 static inline float Square(const float &a) { return a * a; }
 
+/* HOP: the eye swings out to the side of the kart; FLIGHT: it waits at the
+ * point PredictLanding chose; LANDED: it drifts on for 30 frames (easing out)
+ * unless a wall is in the way. */
 inline void JDCamera::UpdateJumpCamera() {
     Vec eye, at, pos, d;
     Vec save, hit, normal;
@@ -617,6 +626,8 @@ inline void JDCamera::UpdateJumpCamera() {
     }
 }
 
+/* Shows value (the distance, up to 999) without leading zeros, and slides the
+ * panel off to the left once exiting. */
 inline void TimerDisplay::UpdateDigits() {
     int i;
     if (exiting == 1) {
@@ -658,6 +669,9 @@ inline void TimerDisplay::UpdateDigits() {
     }
 }
 
+/* The mode's frame. The time limit runs only until the flight and runs slow
+ * during a hop. After the end: the result and coins are shown and saved, and
+ * the mode returns the next scene once the result overlay is done (-2 until then). */
 int clCGameDN::Update() {
     int i;
     Vec eye, interest;
@@ -830,6 +844,7 @@ static inline float WrapAngle(float a) {
     return a;
 }
 
+/* Whether the kart is on the far side of the goal line (along its normal). */
 static inline unsigned char IsInFront(GoalLine *goal, float (*mtx)[4]) {
     Vec pos = {0.0f, 0.0f, 0.0f};
     Vec d;
@@ -864,6 +879,10 @@ static inline unsigned char InStartZone(float (*mtx)[4]) {
     return g_jumpDistanceStartZone.InRect(p);
 }
 
+/* The kart's input: the player drives until the hop; in the air nothing; after
+ * landing it is steered straight on (toward 180 degrees, or 0 on the reverse
+ * course) speeding up; past the last line it rolls to a stop. An item press
+ * gives a boost. Note: every goalSteer branch gives 0. */
 void clCGameDN::HandlePhysics() {
     bool braking;
     int buttons;
@@ -978,6 +997,8 @@ void clCGameDN::HandlePhysics() {
     }
 }
 
+/* Whether the airborne kart has left the start zone or is going backward:
+ * then it is not a jump. */
 inline unsigned char clCGameDN::IsLeaving() {
     KartDriver *ro = car->GetDriver();
     GoalLine *goal = lines[0];
@@ -989,6 +1010,11 @@ inline unsigned char clCGameDN::IsLeaving() {
 
 static unsigned char AddDistance(clCGameDN *self);
 
+/* DRIVE: a kart 6 above the ground inside the start zone hops (slow motion);
+ * crossing the first goal line from the start zone starts the flight.
+ * FLIGHT: the distance counts until it lands; LANDED -> STOPPING at the
+ * second line; the game ends when the kart stands still. Without card play
+ * the challenge is reached only when the distance beats the target. */
 void clCGameDN::UpdateGameplay() {
     switch (state) {
     case STATE_DRIVE:
@@ -1103,7 +1129,9 @@ static inline float DistXZ(const Vec *a, const Vec *b) {
 
 /* Expanded in both places of UpdateGameplay that call it; the
  * stand-alone copy is still emitted (it numbers the sqrt doubles, 3.6f and 100.0f
- * in the float pool before the caller's 6.0f) and dropped by the linker. */
+ * in the float pool before the caller's 6.0f) and dropped by the linker.
+ * Adds this frame's ground distance (3.6 / 100 per unit) and pays the next
+ * coin step of the table once it is reached; 1 when it did. */
 static unsigned char AddDistance(clCGameDN *self) {
     float (*mtx)[4] = self->car->GetDriver()->GetKartRootMtx();
     Vec pos;
@@ -1132,6 +1160,9 @@ static unsigned char AddDistance(clCGameDN *self) {
     return 0;
 }
 
+/* Runs a copy of the kart's movement until it lands, and puts the flight
+ * camera 50 to the side of that point (the other side if a wall is between).
+ * Note: both branches give the camera the same drift. */
 void clCGameDN::PredictLanding() {
     Vec land;
     Vec root;

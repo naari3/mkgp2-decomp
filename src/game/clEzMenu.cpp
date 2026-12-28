@@ -215,7 +215,7 @@ void clEzMenu::TickTitleFadeIn() {
 }
 
 void clEzMenu::TickTitleWait() {
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
         fade->Set(255, 0, 22);
         sprites[18].SetCenter((Vec2f *)&menuSelectRects[selection], 1.0f);
         state = STATE_TITLE_TO_SELECT;

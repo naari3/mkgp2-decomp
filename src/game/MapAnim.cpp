@@ -521,6 +521,7 @@ clMapAnim::~clMapAnim() {
 
 static float StepTrack(const TrackKey *keys, TrackState *state);
 
+/* Steps the joint's nine key tracks (translation, rotation in degrees, scale). */
 void clMapAnim::Update() {
     if (tracks->channels[0]) {
         float v = StepTrack(tracks->channels[0], &state[0]);
@@ -565,7 +566,9 @@ void clMapAnim::Update() {
 
 /* An ordinary function after Update: compiled before it (deferred order), so the
  * conversion constant precedes Update's 0.017453292; expanded into Update, and
- * the linker drops the copy. */
+ * the linker drops the copy.
+ * The value of a key track this frame, linear between keys; at the end (a key
+ * with frame -1) it loops back to frame 1. */
 static float StepTrack(const TrackKey *keys, TrackState *state) {
     int start;
     if (state->frame > keys[state->key].frame) {
@@ -592,6 +595,7 @@ static float StepTrack(const TrackKey *keys, TrackState *state) {
     return (float)elapsed / (float)(next->frame - start) * (next->value - previous->value) + previous->value;
 }
 
+/* Draws the copies of a shared model at each child joint (the original stays hidden). */
 void clMapAnim::Draw() {
     if (!children.empty()) {
         HSD_JObjClearFlagsAll(joint, JOBJ_HIDDEN);
@@ -617,6 +621,7 @@ static inline int TrackLength(const TrackKey *keys) {
     return length;
 }
 
+/* Moves a track to frame (taken modulo its length). */
 static inline void SeekTrack(const TrackKey *keys, TrackState *state, int frame) {
     if (keys) {
         int i;
@@ -663,6 +668,8 @@ clMapAnimManager::~clMapAnimManager() {
     }
 }
 extern "C" {
+/* The course animations of Yoshi Island and Dino Dino Jungle (and their
+ * challenges); 0 elsewhere. */
 int clMapAnimManager::LoadCupGroup(const char *name, int group, clNormal3D *model) {
     const TrackGroup *groups;
     switch (g_cupId) {
@@ -686,6 +693,8 @@ int clMapAnimManager::LoadCupGroup(const char *name, int group, clNormal3D *mode
 static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group, clNormal3D *model);
 static void AddAnimated(clMapAnimManager *self, const char *const *animated, int group, clNormal3D *model);
 
+/* Adds the key-track, HSD-animated and instanced joints of the named entry to
+ * bucket group; 0 if the name is not in groups. */
 int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model, const TrackGroup *groups) {
     if (!name) {
         return 0;
@@ -731,6 +740,7 @@ static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group
     }
 }
 
+/* A task per instanced joint, drawing that joint's model at each named child. */
 void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNormal3D *model) {
     const char *const *name;
     const ChildBinding *cursor;

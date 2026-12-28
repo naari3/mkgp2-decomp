@@ -3,6 +3,7 @@
 #include "game/types/clMnCardClasses.h"
 #include "game/types/FlowPanel.h"
 
+/* The card print screen of the card setup scene (clRsCard.cpp). */
 struct clRsCardT1 : clMnTaskInterface {
     /* Steps of the card print screen: wait for the card R/W to start, show
      * its progress and check for errors, wait for the card to come out, fade,

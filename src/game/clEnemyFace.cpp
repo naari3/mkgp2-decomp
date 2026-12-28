@@ -29,6 +29,8 @@ inline void clCamera::FaceDepthRange() {
     HSD_CObjGetFar(cobj);
 }
 
+/* The floating faces over the linked cabinets' karts: a face, name and rank
+ * badge for each of the first four path entries that is another cabinet's player. */
 clEnemyFace::clEnemyFace(PathManager *path, int p) : state(1), prio(p), tasks(0) {
     for (int i = 0; i < 4; i++) {
         karts[i] = 0;
@@ -84,6 +86,10 @@ void EnemyFace_Preload() {
     PreloadResource(RES_CP_MARIO_CAP);
 }
 
+/* Projects each face to the screen, sizes it by its distance from the camera
+ * (hidden nearer than 60 or farther than 3000) and orders them far to near
+ * from the player. Bug: the sort swaps order[] but compares dist[] by
+ * position, so the order is not fully sorted. */
 void clEnemyFace::Sort() {
     clCamera *scene = GetCourseScene3D();
     if (scene == 0) {
@@ -147,6 +153,8 @@ void clEnemyFace::Sort() {
     }
 }
 
+/* Passes the queued face reactions (EnemyFace_Request) to their karts and
+ * updates the faces; hidden karts get a face of size 0. Stops after Start. */
 void clEnemyFace::Update() {
     if (!IsRaceStarted()) {
         return;
@@ -227,6 +235,7 @@ void clEnemyFace::Start(int delay) {
     }
 }
 
+/* Queues a face reaction (the item hit) for another cabinet's kart; up to four a frame. */
 void EnemyFace_Request(KartDriver *kart, int resource) {
     if (kart == 0) {
         return;

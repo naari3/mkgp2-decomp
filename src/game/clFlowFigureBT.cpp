@@ -7,6 +7,7 @@
  */
 
 #include "game/sprite/Sprite.h"
+#include "game/InputButtons.h"
 #include "game/GameIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
@@ -161,7 +162,7 @@ int clFlowFigureBT::Step() {
         return state;
     }
     in = GetInputManager()->GetPlayer(0);
-    if (in->IsHeld(0x400)) {
+    if (in->IsHeld(INPUT_CANCEL)) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     go = 0;
@@ -190,7 +191,7 @@ int clFlowFigureBT::Step() {
         }
         if (ok) {
             SetRumbleMode(0, RUMBLE_FLASH, 1);
-            if (sync <= 0.5f || in->GetHeld(0x400)) {
+            if (sync <= 0.5f || in->GetHeld(INPUT_CANCEL)) {
                 SetLocalPcbRole(0);
                 g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);

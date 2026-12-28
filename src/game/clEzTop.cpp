@@ -518,7 +518,7 @@ void clEzTopForText::Update() {
         }
     }
     row = WrapInRange(row, ROW_STAGE, ROW_ITEM_2);
-    if (input->IsPressed(0x400) == 1) {
+    if (input->IsPressed(INPUT_CANCEL) == 1) {
         done = 1;
     }
 }

@@ -103,6 +103,10 @@ ItemSelectChildSprite::~ItemSelectChildSprite() {
     delete fade;
 }
 
+/* The held-item frame: slides in during the countdown, pops at "GO", slides
+ * out at the end of the race. A new item blinks three times (25-frame
+ * phases, darker for the first 5 frames of each); the roulette dims the
+ * frame; the seal overlay shows while the item seal (ITEMFX_ITEM_FUUIN) is on. */
 void ItemSelectChildSprite::Update(unsigned char active) {
     switch (state) {
     case STATE_WAIT:
@@ -217,6 +221,8 @@ void ItemSelectChildSprite::Draw() {
     SpriteHandle_DrawSingleLayer(3);
 }
 
+/* Shows an item (ids 1-0x114 and 0x116-0x12F); others make the frame's
+ * light bars fade back in. changed starts the blink. */
 void ItemSelectChildSprite::SetItem(int item, unsigned char changed) {
     if (!((item > 0 && item < 0x115) || (item > 0x115 && item < 0x130))) {
         ItemSelectChildEffect *effect = this->effect;

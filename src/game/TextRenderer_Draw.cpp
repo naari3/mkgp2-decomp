@@ -10,6 +10,7 @@
 #include "game/TextRendererPrivate.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/SpriteHandle.h"
+#include "game/GameIds.h"
 #include "game/GlyphTable.h"
 #include "game/types/math_fns.h"
 
@@ -908,6 +909,8 @@ int Glyph_GetFont64Resource(unsigned short c) {
     return 0x3F6;
 }
 
+/* The picture of character c in the large font (Glyph_GetNormalResource: the
+ * normal one); unknown characters get the font's blank. */
 int Glyph_GetLargeResource(unsigned short c) {
     int i;
     if ((c & GLYPH_WIDE_BIT) == 0) {
@@ -934,14 +937,14 @@ int Glyph_GetNormalResource(unsigned short c) {
                 return sGlyphTable[i].normalResource;
             }
         }
-        return 0x1ECD;
+        return RES_BLANK;
     }
     for (i = 0; i < GLYPH_WIDE_COUNT; i++) {
         if (c == sGlyphTable[i].code) {
             return sGlyphTable[i].normalResource;
         }
     }
-    return 0x1ECD;
+    return RES_BLANK;
 }
 
 static inline void ReleaseNormalGlyph(unsigned short id) {
@@ -949,6 +952,7 @@ static inline void ReleaseNormalGlyph(unsigned short id) {
     ReleaseResource(glyph->normalResource);
 }
 
+/* Releases the normal-font picture of every glyph the text holds and empties it. */
 extern "C" void TextDraw_ReleaseNormalGlyphs(void *text) {
     TextManager *self = (TextManager *)text;
     for (int i = 0; i < 256; ++i) {
@@ -998,6 +1002,7 @@ void TexMgr_Apply(void *arg) {
     }
 }
 
+/* Resets position, scale, font, alignment and colour, and empties the text. */
 void TextManager::Init() {
     SetPos(0.0f, 0.0f);
     cursorX = 0.0f;
@@ -1074,6 +1079,7 @@ inline void TextManager::DecodeText(char *cursor) {
     }
 }
 
+/* Sets the text from a printf format. */
 void TextManager::SetTexture(const char *format, ...) {
     char buffer[0x200];
     va_list args;
@@ -1085,6 +1091,8 @@ void TextManager::SetTexture(const char *format, ...) {
     DecodeText(buffer);
 }
 
+/* The same from a card-name string (two-byte SJIS characters in shorts),
+ * which is read back as bytes. */
 void TextManager::SetTextureW(const void *format, ...) {
     unsigned short narrowFormat[0x200];
     char buffer[0x200];
@@ -1171,10 +1179,11 @@ void *TextRenderer_GetInstance(void) {
 
 void CardName_ReleaseTexture(void) {}
 
+/* The card's character code of an SJIS character (0 if none). */
 unsigned short wchar_to_card_char(const unsigned short *text) {
     unsigned short result = 0;
     int i;
-    for (i = 0; i < 0x28E; ++i) {
+    for (i = 0; i < GLYPH_WIDE_COUNT; ++i) {
         if (*text == sGlyphTable[i].code) {
             result = sGlyphTable[i].card;
             break;
@@ -1183,10 +1192,12 @@ unsigned short wchar_to_card_char(const unsigned short *text) {
     return result;
 }
 
+/* The SJIS code of a card character code (a full-width space if none);
+ * CardChar_ToSjis does the same with the card's own table. */
 unsigned short CardChar_ToGlyphCode(unsigned short c) {
     unsigned short ret = 0x8140;
     int i;
-    for (i = 0; i < 0x2E3; i++) {
+    for (i = 0; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
         if (c == sGlyphTable[i].card) {
             ret = sGlyphTable[i].code;
             break;

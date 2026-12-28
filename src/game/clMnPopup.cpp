@@ -148,6 +148,8 @@ extern "C" void clMnPopupManager_Free(void) {
     DebugPrintf("clMnPopupManager::free()\n");
 }
 
+/* Opens message popup msg (POPUP_*). With one already open the message waits
+ * (one only); 0 when that place is taken too. */
 extern "C" int MsgPopup_Open(int msg) {
     if (g_popupTasks == 0) {
         return 0;
@@ -180,6 +182,7 @@ extern "C" int MsgPopup_Open(int msg) {
     return 0;
 }
 
+/* Plays the closing animation of the open popup. */
 extern "C" int MsgPopup_Close(void) {
     if (g_popupTasks == 0) {
         return 0;
@@ -221,6 +224,7 @@ extern "C" int MsgPopup_GetCurrent(void) {
     return state->cur;
 }
 
+/* Once a frame: a waiting message first closes the open popup, then opens. */
 extern "C" void clMnPopupManager_Update(void) {
     clMnTaskInterface *t = g_popupTasks->FindTask(0);
     if (t == 0) {
@@ -273,6 +277,7 @@ void clMnPopup::Finish() {
     delete this;
 }
 
+/* The picture beside the text; while saving it is a 4-frame writing animation. */
 void clMnPopup::UpdatePicture() {
     ResCtrl unused;
     float s = scale.get()->Value();
@@ -288,15 +293,15 @@ void clMnPopup::UpdatePicture() {
         int res;
         int c = counter;
         if (c >= 0 && c < 12) {
-            res = 0x748;
+            res = RES_SEL_PIC_WRITING_0;
         } else if (c >= 12 && c < 24) {
-            res = 0x749;
+            res = RES_SEL_PIC_WRITING_0 + 1;
         } else if (c >= 24 && c < 36) {
-            res = 0x74A;
+            res = RES_SEL_PIC_WRITING_0 + 2;
         } else if (c >= 36 && c < 48) {
-            res = 0x74B;
+            res = RES_SEL_PIC_WRITING_0 + 3;
         } else {
-            res = 0x749;
+            res = RES_SEL_PIC_WRITING_0 + 1;
         }
         ctrls[3].resId = res;
         ctrls[3].SetScale(s);
@@ -308,6 +313,7 @@ void clMnPopup::UpdatePicture() {
     }
 }
 
+/* The popup pops open (overshoot and back), stays, and pops shut, then fades. */
 void clMnPopup::Update() {
     int line;
     switch (state) {

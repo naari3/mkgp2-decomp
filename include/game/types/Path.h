@@ -3,6 +3,8 @@
 
 #include "game/types/Vec.h"
 
+/* One of clMRPukupuku's jump arcs (g_pukupukuArcs): start, top and end point.
+ * */
 typedef struct Path {
     Vec p0;
     Vec p1;

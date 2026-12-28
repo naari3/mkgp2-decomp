@@ -13,6 +13,7 @@ extern const TriggerBox g_dnFlashTriggerBoxes[4] = {
     {{3150.0f, 0.0f, -3577.0f}, {3220.0f, 0.0f, -3683.0f}},
 };
 
+/* The cell of a 3 x 3 grid over the course that (x, z) is in, or -1. */
 static inline int SpawnArea(const float *xLimits, const float *zLimits, float x, float z) {
     int ix = -1;
     int iz = ix;
@@ -145,6 +146,8 @@ clDNFlash::~clDNFlash() {
     DebugPrintf(" DeleteMapEffect : clDNFlash\n");
 }
 
+/* A flash at a random interval (0-9 frames), and one every frame for 180
+ * frames after the player crosses the trigger line; then ages the 20 flashes. */
 void clDNFlash::Update() {
     if (Check() == 1) {
         burst = 180;
@@ -177,6 +180,8 @@ void clDNFlash::Update() {
     }
 }
 
+/* A camera flash at a free point in the player's row or column of the grid
+ * (the five cells of that cross, starting at a random one). */
 void clDNFlash::Spawn() {
     int list[5];
 
@@ -236,6 +241,8 @@ void clDNFlash::Spawn() {
     }
 }
 
+/* 1 on the frame the player enters the course's trigger area driving across
+ * its line (the box depends on the long and reverse flags). */
 unsigned char clDNFlash::Check() {
     if (burst > 0) {
         return 0;

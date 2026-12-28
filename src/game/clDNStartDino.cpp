@@ -1322,6 +1322,9 @@ clDNStartDino::~clDNStartDino() {
     DebugPrintf(" DeleteMapEffect : clDNStartDino\n");
 }
 
+/* Before the start only the gate animates. After it, outside linked games,
+ * the start dinosaur breathes fire from both nostrils while the camera can
+ * see it: 180 frames of fire, then a rest of 125. */
 void clDNStartDino::Update() {
     Vec local;
     if (gate == 0 || fire == 0) {
@@ -1464,6 +1467,10 @@ void clDNStartDino::MovePuff(FirePuff *p) {
     }
 }
 
+/* Whether the camera is where the fire and the gate can be seen. In the
+ * challenge cups both always show, and the fire joints switch by the camera's z.
+ * Note: jointSet is never written, so the joints are looked up by name every
+ * frame. */
 void clDNStartDino::UpdateVisible() {
     Vec eye;
     Vec challengeEye;

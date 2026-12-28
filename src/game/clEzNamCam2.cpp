@@ -5,6 +5,7 @@
  * template and inline members land in their headers' .text sections.
  * docs/notes/rtti_classes.md, "clEzNamCam2 family". */
 #include "game/NamCamFlow_private.h"
+#include "game/InputButtons.h"
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
@@ -27,6 +28,7 @@ inline void clMnTaskManager::AddCountdown(int id, int number) {
     Add(new clEzNamCamCount(id, number), 0);
 }
 
+/* The blue checked frame round the camera picture. */
 static inline void NamCamDrawBorders() {
     ResCtrl rc;
     rc.mode = RESCTRL_TEV_COLOR;
@@ -267,6 +269,10 @@ void clEzNamCam2::DrawLabels() {
     TextRenderer_Draw(TextRenderer_GetInstance(), text, 1);
 }
 
+/* The photo countdown: the "3", "2", "1" pairs appear at 180, 120 and 60
+ * frames left. The photo is taken when the time is up, or earlier with the
+ * item button once a picture has arrived. Without a camera the step only
+ * waits and goes on to the review. */
 void clEzNamCam2::TickCountdown() {
     int time;
     int id;
@@ -350,7 +356,7 @@ void clEzNamCam2::TickCountdown() {
     voiceTime += timer;
     UiSE_TimeVoice(voiceTime);
     bool finish = false;
-    if (capture.p->ready && timer <= g_namCamSkipTime && input->IsPressed(0x2000))
+    if (capture.p->ready && timer <= g_namCamSkipTime && input->IsPressed(INPUT_ITEM))
         finish = true;
     if (timer <= 0) finish = true;
     if (finish) {
@@ -397,9 +403,9 @@ void clEzNamCam2::DrawPrompt() {
     ResCtrl rc;
     if (camera == 1) {
         rc.Clear();
-        int japanese = isEnglishVersion();
-        int resource = 0x1A8;
-        if (!japanese) resource = 0x50E;
+        int english = isEnglishVersion();
+        int resource = RES_NAMCAM_ALIGN_FACE_E;
+        if (!english) resource = RES_NAMCAM_ALIGN_FACE;
         rc.resId = resource;
         rc.flag = 1;
         rc.x = kNamCamConfirm[0];
@@ -409,9 +415,9 @@ void clEzNamCam2::DrawPrompt() {
     }
     if (camera == 0) {
         rc.Clear();
-        int japanese = isEnglishVersion();
-        int resource = 0x1A7;
-        if (!japanese) resource = 0x50D;
+        int english = isEnglishVersion();
+        int resource = RES_NAMCAM_UNAVAILABLE_E;
+        if (!english) resource = RES_NAMCAM_UNAVAILABLE;
         rc.resId = resource;
         rc.flag = 1;
         rc.x = lbl_806DA588;
@@ -424,6 +430,9 @@ void clEzNamCam2::DrawPrompt() {
     }
 }
 
+/* The name-camera photo step: fade in, countdown, flash, review (ends on a
+ * press or after g_namCamReviewTime), wait for the linked cabinets, keep the
+ * photo, fade out. Until the flash the latest camera picture is loaded each frame. */
 void clEzNamCam2::Update() {
     NamCamImage *image;
     void *pixels;
@@ -458,7 +467,7 @@ void clEzNamCam2::Update() {
         sync = clButtonLamp::GetInstance();
         sync->mode[0] = 0;
         if (timer > 0) --timer;
-        if (input->IsPressed(0x2500) || timer <= 0) {
+        if (input->IsPressed(INPUT_ITEM | INPUT_CANCEL | INPUT_ACCEL) || timer <= 0) {
             SetSyncTarget(FLOW_NAMCAM + 1); /* the photo step's second wait */
             state = clEzNamCam2::STATE_SYNC;
         }

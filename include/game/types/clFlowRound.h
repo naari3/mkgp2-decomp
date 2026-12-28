@@ -19,6 +19,8 @@ struct RoundSlot {
     Sprite *spr;
 };
 
+/* The round select flow of a cup: a tile per round, cleared, next or locked
+ * (clFlowRound.cpp). */
 struct clFlowRound : clFlowProcess {
     /* phase: Update's steps; nextPhase moves to the next one. */
     enum Phase {

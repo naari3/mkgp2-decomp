@@ -3,6 +3,8 @@
 
 #include "game/types/Vec.h"
 
+/* Where a placed course model stands and how it is rotated (mapobject.cpp's
+ * sPlace_* tables). */
 typedef struct ModelParam {
     Vec pos;
     float rotX;

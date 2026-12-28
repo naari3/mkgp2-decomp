@@ -185,6 +185,8 @@ struct RankKey {
     int value;
 };
 
+/* The win-streak emblems by tier: the score it takes, the name-plate picture
+ * and the photo frame (tpl2_namCAMshot_frame*). */
 static EmblemRes sEmblems[10] = {
     {0x46, 0xC44, 0x1CC9},  {0x136, 0xC40, 0x1CC5}, {0x226, 0xC3F, 0x1CC4}, {0x316, 0xC41, 0x1CC6},
     {0x406, 0xC42, 0x1CC7}, {0x4F6, 0xC45, 0x1CCA}, {0x5E6, 0xC47, 0x1CCC}, {0x6D6, 0xC43, 0x1CC8},
@@ -218,6 +220,7 @@ extern const float kGlowOffset[2] = {0.0f, 10.0f};
 #include "game/FaceRotMtx.h"
 #include "game/types/clCamera.h"
 
+/* Whether cabinet slot 0-3 is linked and confirmed. */
 static inline unsigned char IsSlotActive(int slot) {
     unsigned char r;
     if (slot < 0 || slot > 3) {
@@ -237,6 +240,10 @@ static inline int ClampSlot(int slot) {
     return slot;
 }
 
+/* The name plate of a kart: for a player slot the character's name, or the
+ * emblem of its win streak once it has a tier (the slot's own wins, or this
+ * cabinet's); for a computer kart its CPU name, with the special names 13 and
+ * 14 in the Rainbow challenge. */
 static inline int NameResOf(int chara, int slot, unsigned char useSlotWins) {
     if ((slot < 0 || slot > 3) && slot != 6) {
         slot = 0;
@@ -318,6 +325,7 @@ unsigned char FaceEffect_IsEmblemId(int id) {
     return r;
 }
 
+/* The tier index of an emblem picture, -1 if it is not one. */
 int FaceEffect_EmblemIndex(int id) {
     if (FaceEffect_IsEmblemId(id) == 0) {
         return -1;
@@ -338,6 +346,9 @@ short FaceEffect_GetEmblemId(int idx) {
     return sEmblems[idx].id;
 }
 
+/* The photo, name and emblem pictures of a kart's face panel, when the name
+ * camera is fitted, on and a photo was taken (and, for this cabinet's own
+ * player, the card allows the photo). 0 and all -1 otherwise. */
 unsigned char FaceEffect_GetRes(int *photo, int *name, int *emblem, int slot, int chara, unsigned char useSlotWins) {
     unsigned char ok;
     if (useSlotWins == 1) {
@@ -373,6 +384,7 @@ unsigned char FaceEffect_GetRes(int *photo, int *name, int *emblem, int slot, in
     return 0;
 }
 
+/* The same for a linked cabinet's slot, when that slot is confirmed. */
 unsigned char FaceEffect_GetSlotRes(int *photo, int *name, int *emblem, int slot, int chara) {
     if (IsSlotActive(slot) == 1) {
         *photo = kPhotoRes[slot];
@@ -442,6 +454,8 @@ clFaceEffect::~clFaceEffect() {
     }
 }
 
+/* The mark of an item effect on another kart's face (scribble, nose, beard,
+ * pencil, pie, pump, mask), shown 600 frames from when it starts or is hit again. */
 void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     ItemEffectBus *st = kart->itemBus;
     int prev = mode;
@@ -493,6 +507,8 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     }
 }
 
+/* The face panel's frame: this cabinet's player gets the animated item
+ * effects (UpdateSpecial), other karts the sprites and a still mark. */
 void clFaceEffect::Update(unsigned char draw) {
     KartDriver *k = kart;
     float px = scale * kIconOffset[k->chara].x + x;
@@ -513,6 +529,9 @@ void clFaceEffect::Update(unsigned char draw) {
 
 void clFaceEffect::Dummy(unsigned char) {}
 
+/* The animated item effects on this cabinet's own face panel: the pencil
+ * draws, the pie and pump show at once, the others glow in; then they stay
+ * and fade out. */
 void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
     if (mode == FACEMARK_NONE) {
         UpdateSprites(draw, px, py);

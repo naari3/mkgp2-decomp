@@ -7,6 +7,7 @@
  */
 
 #include "game/DemoKartScene.h"
+#include "game/InputButtons.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
@@ -134,7 +135,7 @@ int clCGameDemoYI::Update() {
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) ? 0xF : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? 0xF : -2;
 }
 
 void clCGameDemoYI::Draw() {

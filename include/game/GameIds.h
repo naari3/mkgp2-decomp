@@ -351,6 +351,7 @@ enum GameSprite {
     RES_SEL_PIC_KART = 0x747,        /* Mario in his kart */
     RES_SEL_PIC_RENEW_CARD = 0x73B,  /* an old card becoming a new one (popups) */
     RES_SEL_PIC_CARD_TROUBLE = 0x741, /* Mario thinking of a card (popups) */
+    RES_SEL_PIC_WRITING_0 = 0x748,   /* the four frames of a pen writing on a card */
     RES_SEL_NEXT_ROUND_QUESTION = 0x8A9, /* "次のラウンドに挑戦しますか？" */
     RES_SEL_150CC_BAND = 0x8C5,
     RES_RESULT_SPARKLE = 0x96A,
@@ -480,6 +481,10 @@ enum FlowSprite {
     RES_NAMCAM_BG_TALL = 0x50B,        /* namCAM_bg.tpl 192x288: blue checks */
     RES_NAMCAM_BG_SQUARE = 0x50C,      /* namCAM_bg.tpl 192x192 */
     RES_NAMCAM_ICON = 0x540,           /* namCAM_Icon.tpl: small swirl */
+    RES_NAMCAM_ALIGN_FACE = 0x50E,     /* "顔をフレームにあわせてください" */
+    RES_NAMCAM_ALIGN_FACE_E = 0x1A8,
+    RES_NAMCAM_UNAVAILABLE = 0x50D,    /* "ただいまカメラは使えません" */
+    RES_NAMCAM_UNAVAILABLE_E = 0x1A7,
     RES_CARDINFO_ROUND_STARS = 0x15C8, /* the stars 1-4 of a cup's rounds */
     RES_CARDINFO_ROUND_STARS_ON = 0x15FD, /* the same in orange: every round cleared */
     RES_CARDINFO_CHOICE_FRAME = 0x15D2,

@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_CLSOUNDDEF_H
 #define GAME_TYPES_CLSOUNDDEF_H
 
+/* One sound effect's settings in g_soundDefs, by sound id (ClSound.cpp). */
 typedef struct ClSoundDef {
     unsigned int effect;
     unsigned char group;

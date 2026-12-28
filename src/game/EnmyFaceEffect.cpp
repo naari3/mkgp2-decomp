@@ -142,6 +142,9 @@ static inline void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec &p, const
 
 #include "game/types/clEFacePoly.h"
 
+/* Frees the face palettes and buffers once the last face is gone.
+ * Note: a PalSlot is released only when its free flag is already set, and
+ * nothing in this file ever clears it, so those slots are never released here. */
 static inline void ReleaseFacePalettes() {
     if (sLoaded) {
         sLoaded = 0;
@@ -176,6 +179,10 @@ static inline void ReleaseFacePalettes() {
 /* Built with -inline deferred: functions are emitted in reverse source order. */
 clEFacePolyEffect::~clEFacePolyEffect() {}
 
+/* Picks the face animation for an item hit: by the item's posture, then a
+ * picture on the face for the pie, pump, scribble pen, giant pencil, beard
+ * missile, nose bomb and mask. A kart already struck (bus bit 4) starts the
+ * squash at once. */
 void clEFacePolyEffect::Start(int item) {
     Clear();
     switch (EnemyItemTable::Get()->GetPosture(item)) {
@@ -272,6 +279,7 @@ inline void clEFacePolyEffect::FadeInAndHold() {
     }
 }
 
+/* One frame of the face animation. The pictures fade in, stay 600 frames and go. */
 void clEFacePolyEffect::Update() {
     switch (type) {
     case TYPE_DROP_SMALL:
@@ -435,6 +443,7 @@ void clEFacePolyEffect::Update() {
     }
 }
 
+/* The face tips forward 60 degrees, shakes 40 frames (medium: 60) and tips back. */
 void clEFacePolyEffect::UpdDrop() {
     switch (state) {
     case 0:
@@ -491,6 +500,7 @@ void clEFacePolyEffect::UpdDrop() {
     pos.y = y;
 }
 
+/* Somersaults for 120 frames, then rights itself. */
 void clEFacePolyEffect::UpdBounce() {
     switch (state) {
     case 0:
@@ -540,6 +550,7 @@ void clEFacePolyEffect::UpdBounce() {
     MakeMtx(mtx[1], scale, pos, rot);
 }
 
+/* Spins round for 90 frames, then to the next full turn. */
 void clEFacePolyEffect::UpdSpin() {
     switch (state) {
     case 0:
@@ -564,6 +575,7 @@ void clEFacePolyEffect::UpdSpin() {
     MakeMtx(mtx[1], scale, pos, rot);
 }
 
+/* UpdDrop, then rolls until the kart is no longer struck. */
 void clEFacePolyEffect::UpdSquash() {
     if (state >= 10) {
         rot.z += 8.0f;
@@ -582,6 +594,7 @@ void clEFacePolyEffect::UpdSquash() {
     }
 }
 
+/* Shrinks and spins 120 frames, then bounces 30 frames. */
 void clEFacePolyEffect::UpdStar() {
     switch (state) {
     case 0:
@@ -636,6 +649,7 @@ void clEFacePolyEffect::UpdStar() {
     MakeMtx(mtx[1], scale, pos, rot);
 }
 
+/* Tips forward 65 degrees, shakes 60 frames, then tips back growing. */
 void clEFacePolyEffect::UpdBanana() {
     switch (state) {
     case 0:
@@ -694,6 +708,7 @@ void clEFacePolyEffect::UpdBanana() {
     MakeMtx(mtx[1], scale, pos, rot);
 }
 
+/* Shakes 50 frames, then rears back growing and settles. */
 void clEFacePolyEffect::UpdWobble() {
     switch (state) {
     case 0:
@@ -740,6 +755,9 @@ static void FadeOutSlow(clEFacePolyEffect *e) { e->alpha -= 0.033333335f; }
 
 static void FadeOutFast(clEFacePolyEffect *e) { e->alpha -= 0.04f; }
 
+/* The scribble pen or the giant pencil draws on the face, which then keeps
+ * the scribble for 600 frames. Bug: the pen's tilt, 210 or 150, is given in
+ * degrees to PSMTXRotRad, which takes radians. */
 void clEFacePolyEffect::UpdSlide() {
     switch (state) {
     case 0:
@@ -846,6 +864,8 @@ clEFacePoly::~clEFacePoly() {
             models[i] = 0;
         }
     }
+    /* Bug: releases sFaceSprites[12] (an empty entry) 12 times, where
+     * sFaceSprites[i] was surely meant, so the face sprites stay loaded. */
     for (i = 0; i < 12; i++) {
         ReleaseResource(sFaceSprites[12]);
     }

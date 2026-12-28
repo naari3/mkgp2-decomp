@@ -42,6 +42,7 @@ extern "C" {
  * interface does not have its non-virtual helpers. */
 static inline clEnemyItemDegu *ItemDegu(const clEnemyThink *self) { return (clEnemyItemDegu *)self->item.p; }
 
+/* Clears every item effect timer; effectItem becomes the given item. */
 inline void clEnemyThink::ResetEffects(int effectItem) {
     highBeamTimer = 0;
     nurunuruTimer = 0;
@@ -210,6 +211,13 @@ static inline void TransformPoint(const Matrix44 &mat, float x, float y, float z
 
 static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat);
 static void HalfStep(clEnemyThink *self, Vec &velocity);
+/* A computer kart's frame: the posture and drive step set the speed range,
+ * yaw bias and whether it may turn; warp zones are taken (on Yoshi Island
+ * any, elsewhere only the one of the kart's lap segment); then movement,
+ * collisions, the model matrix (posture rotation, drive scale, ground
+ * orientation, posture lift, all 1.2 times larger) and the collision box.
+ * Bug: the debug line's arguments are out of order (speed is printed from
+ * the path number); it is never shown in this build. */
 void clEnemyThink::Update() {
     if (!this->path) {
         return;
@@ -323,6 +331,7 @@ void clEnemyThink::Update() {
 
 /* 0x801E6E4C .. 0x801E6B0C: accessors */
 extern "C" {
+/* Draws the kart and its effects (the driver in two passes). */
 void clEnemyThink::Render(int arg) {
     if (path != 0) {
         visual.p->DispatchEffectRenderByState();
@@ -431,6 +440,7 @@ void clEnemyThink::SetItemTarget(KartDriver *target) {
     }
 }
 
+/* Places the kart (the client side of a linked game copies the host's position). */
 void clEnemyThink::SetPosition(float *pos) {
     clEnemyRunInterface *phys;
     position.x = pos[0];
@@ -587,6 +597,8 @@ int clEnemyThink::CancelItem() {
     return result;
 }
 
+/* Gives the kart an item, unless it already holds one (force overrides);
+ * ends a running KYUUSYUU_KINOKO effect. */
 unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     if (itemId <= 0) {
         return 0;
@@ -767,6 +779,7 @@ static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat) 
     return visual;
 }
 
+/* Half of this frame's motion, which the collision box is moved ahead by. */
 static void HalfStep(clEnemyThink *self, Vec &velocity) {
     float half = 0.5f;
     float dx = self->position.x - self->previous.x;
@@ -777,6 +790,10 @@ static void HalfStep(clEnemyThink *self, Vec &velocity) {
     velocity.z = dz * half;
 }
 
+/* An item box asks whether the kart takes it: no after the goal, while its
+ * drive step locks items, or while it has a banana train, unibo, magnet or
+ * pump; otherwise the box hit is noted (UpdateKart then picks the item).
+ * The three outputs are always 0. */
 int clEnemyThink::Respond(float *a, float *b, float *c) {
     int current;
 

@@ -3773,6 +3773,9 @@ bool clEnemyParam::IsDebugTextOn() {
     return false;
 }
 
+/* The base speed range of a computer kart. GP has an entry per cup, cc class
+ * and round; the other modes one per cup and class (round is not used). An
+ * unknown cup reads entry 0. */
 static inline const AIBaseSpeed *BaseSpeedEntry(int cup, int round) {
     int mode = g_gameMode;
     const AIBaseSpeed *p;
@@ -3827,6 +3830,8 @@ GPSpeedParams *clEnemyParam::GetKartTuningGPSpeedParams(int cup, int round, int 
     return &TuningEntry(cup, round, kart)->gpSpeed;
 }
 
+/* The item list FillItemListIds chose for this kart (list 0 if none); mode,
+ * cup and round are not used. */
 int *clEnemyParam::GetItemList(int mode, int cup, int round, int kart) {
     int idx = g_clEnemyParam->itemListIds[kart];
     if (idx < 0) {
@@ -3835,6 +3840,9 @@ int *clEnemyParam::GetItemList(int mode, int cup, int round, int kart) {
     return g_aiItemLists[idx].ids;
 }
 
+/* The rule tables below are searched in order and the first entry wins. A
+ * condition field of -1 matches anything; the others must equal the current
+ * mode, cup, cc class and round (and kart, unless either is -1). */
 static inline unsigned char KartCond_Matches(KartCond c, int kart) {
     if (c.mode != -1 && c.mode != g_gameMode) {
         return 0;
@@ -3854,6 +3862,8 @@ static inline unsigned char KartCond_Matches(KartCond c, int kart) {
     return 1;
 }
 
+/* One of the up to 8 lists of the first matching entry, at random.
+ * Bug: an entry with all 8 ids -1 would divide by zero. */
 static inline int EnemyItemList_Pick(int kart) {
     int i;
 
@@ -3873,6 +3883,7 @@ static inline int EnemyItemList_Pick(int kart) {
     return 0;
 }
 
+/* Picks each computer kart's item list for the race. */
 void clEnemyParam::FillItemListIds(int mode, int cup, int round) {
     int kart;
 
@@ -3953,6 +3964,8 @@ float clEnemyParam4Player::GetTrailGap() {
     return 0.0f;
 }
 
+/* This and the three below read the second set of values once
+ * g_nonFirstFinishFlag is set. */
 float clEnemyParam4Player::GetBonkPenalty() {
     const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
@@ -4013,6 +4026,7 @@ static inline unsigned char PathCond_Matches(PathCond c) {
     return 1;
 }
 
+/* How far a kart of this rank keeps to the side of the path (0 if no rule). */
 extern "C" float LateralOffset_GetMagnitude(int rank) {
     int i;
 
@@ -4026,6 +4040,7 @@ extern "C" float LateralOffset_GetMagnitude(int rank) {
     return 0.0f;
 }
 
+/* KartCond_Matches without the kart. */
 static inline unsigned char KartCond_MatchesRace(KartCond c) {
     if (c.mode != -1 && c.mode != g_gameMode) {
         return 0;
@@ -4042,6 +4057,8 @@ static inline unsigned char KartCond_MatchesRace(KartCond c) {
     return 1;
 }
 
+/* The rival-pattern row for a kart of this rank whose rival (a player's kart
+ * or a computer kart) is closer than the row's distance; -1 if none. */
 extern "C" int RivalAvoidance_CalcPattern(int rank, int rivalDriver, float distance) {
     int group;
     int i;
@@ -4093,6 +4110,8 @@ extern "C" float RivalPattern_GetMagnitude(int idx) {
     return g_rivalPatterns[idx].magnitude;
 }
 
+/* The start-dash row for this kart, or -1: the first matching row is rolled
+ * once against its chance, and a failed roll gives no dash. */
 extern "C" int EnemyStartDash_Pick(int kart) {
     int i;
 
@@ -4124,6 +4143,8 @@ extern "C" float EnemyStartDash_GetSpeed(int idx) {
 /* `table` is a const pointer: the array passed for the common rules is then
  * converted at the call, which makes that copy read the bonus through an
  * index with the member offset added (`addi; lfsx`), as the target does. */
+/* The first row of a lap-bonus table (ended by cc -100) that matches; writes
+ * its bonus and returns 1. remainingLaps and excludedRank are stored one too high. */
 static inline unsigned char FindBonus(signed char cc, const AILapRule *const table, signed char round,
                                      int kart, signed char laps, int difference, signed char rank, float *bonus) {
     int i = 0;
@@ -4146,6 +4167,11 @@ static inline unsigned char FindBonus(signed char cc, const AILapRule *const tab
  * (docs/regalloc_patterns.md section 134). `course` is a block local each
  * time: with `cup - 1` written inside the subscript the constant is folded
  * into the load displacement. */
+/* The speed bonus of a computer kart from its laps left, its waypoint index
+ * (difference; rows give a min / max) and rank. GP looks in the course's table, then the round's
+ * fallback; the other modes in the common table, then the class's. Cups past 9
+ * (the challenge cups) use the table of cup - 9; set 0 is used while
+ * g_raceCounter is 0. */
 extern "C" float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
     signed char rank = rankArg;
     signed char laps = lapsArg;
@@ -4174,6 +4200,9 @@ extern "C" float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int
     return bonus;
 }
 
+/* 0 when a rule forbids this kart to use items now; 1 otherwise. The callers
+ * pass the laps left as item (the row's value is one too high, -1 for any)
+ * and the waypoint index as value. */
 extern "C" unsigned char AI_CheckItemSuppression(int kart, int item, int value) {
     int i;
 
@@ -4189,6 +4218,8 @@ extern "C" unsigned char AI_CheckItemSuppression(int kart, int item, int value) 
     return 1;
 }
 
+/* A random whole number in the first matching row's range. In a linked game
+ * the shared seed of the sync packet is used, so every cabinet gets the same. */
 extern "C" int EnemyParam_RollRandRange(clEnemyThink *self) {
     int i;
 
@@ -4204,6 +4235,9 @@ extern "C" int EnemyParam_RollRandRange(clEnemyThink *self) {
     return 0;
 }
 
+/* Whether a kart at from can hit to with this item: mode -1 only checks the
+ * range (a negative range always hits), mode 0 also needs to within the
+ * item's angle ahead of heading, mode 1 within it behind. */
 extern "C" unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float heading) {
     float diff;
 
@@ -4236,6 +4270,7 @@ extern "C" unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float
     return 0;
 }
 
+/* Rolls the first matching row's chance of using an item; 0 if no row. */
 extern "C" unsigned char AI_RollItemUseProbability(int rank) {
     int i;
 
@@ -4252,6 +4287,7 @@ extern "C" unsigned char AI_RollItemUseProbability(int rank) {
     return 0;
 }
 
+/* bonus[row][col] of the first row that matches the kart. */
 extern "C" float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
     int i;
 
@@ -4263,6 +4299,7 @@ extern "C" float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
     return 0.0f;
 }
 
+/* The row of the bunched-up bonus (clEnemyThinkBox) for this race, or -1. */
 extern "C" int GroupBonusRule_Find(void) {
     int i;
 
@@ -4295,6 +4332,7 @@ extern "C" float GroupBonusRule_GetBonus(int idx) {
     return g_groupBonusRules[idx].bonus;
 }
 
+/* One of the two path variants of the first row for this rank, at even odds. */
 extern "C" int PathVariant_Select(int rank) {
     int i;
 
@@ -4311,6 +4349,7 @@ extern "C" int PathVariant_Select(int rank) {
     return 0;
 }
 
+/* The next path rule after prev (pass -1 to start) for this rank, or -1. */
 extern "C" int PathRule_FindNext(int rank, int prev) {
     int i;
 
@@ -4341,6 +4380,7 @@ extern "C" int PathRule_GetPath(int idx) {
     return g_pathRules[idx].variantB;
 }
 
+/* The least hitTimer (frames) a struck computer kart is given; 0 if no rule. */
 extern "C" int AI_GetHitCooldown(int kart) {
     int i;
 

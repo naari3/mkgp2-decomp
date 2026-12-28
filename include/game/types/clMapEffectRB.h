@@ -7,6 +7,8 @@ struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/clMapEffect.h"
 
+/* The Rainbow cup courses' map effects: CreateMapEffect makes one for CUP_RB
+ * and CUP_RB_CHALLENGE. */
 struct clMapEffectRB : clMapEffect {
     PartsList *parts;
     PartsCtx *ctx;
