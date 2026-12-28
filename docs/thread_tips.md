@@ -14468,3 +14468,13 @@ Finish's section is made just before that one. The target needs the deleter
 generated before clRsCardT1's table asks for Finish. ItemBoxSpawn.cpp is a unit
 of its own (clItemBox.cpp's __sinit stands in front of it); its two functions
 are SpawnRow's.
+
+## clEzNamCam2 without its NamCamFlow view (lane 3, 12-28)
+
+- The helpers and Update used to read the scene through `#define self
+  ((NamCamFlow *)this)`, a plain struct copy of the layout (the comment said
+  a local alias moved the first `mr`). Written against the real members
+  (`capture.p`, `list.p`, `done`, `fade->`) the object is unchanged, so the
+  view struct is gone. Where a local shadows a member (`player` in
+  DrawLabels, `capture` and `color` in Update) the member is written
+  `this->`; a bare name there silently reads the local.
