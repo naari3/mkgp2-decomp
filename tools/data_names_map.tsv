@@ -6550,7 +6550,7 @@ lbl_805985A8	Metrics_bss_805985A8
 lbl_80598678	g_clRomTable
 lbl_805987B8	g_sceneCleanupHead
 lbl_805987CC	g_sceneCleanupTail
-lbl_805987E0	g_transparentDrawSlots
+lbl_805987E0	g_sceneLightSlots
 lbl_8059F480	g_backupShadowCopy
 lbl_805A5EA0	g_operationClock
 lbl_805A5EB0	g_backupReadDesc
@@ -7586,7 +7586,7 @@ lbl_806D10C8	g_itemBoxDebrisModel
 lbl_806D10CC	g_itemBoxDebrisJoint
 lbl_806D10D8	g_miyoshiState
 lbl_806D10E0	g_courseBgmLeadingZeroWords
-lbl_806D10F4	g_sceneDrawListNextId
+lbl_806D10F4	g_sceneLightsNextId
 lbl_806D1100	CardCreate_Page_bss_806D1100
 lbl_806D1104	CameraTest_Page_bss_806D1104
 lbl_806D1108	CardRW_TestTopMenu_Page_bss_806D1108
