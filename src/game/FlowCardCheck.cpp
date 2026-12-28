@@ -896,6 +896,14 @@ void clFlowCCCharaItem::Draw() {
     }
 }
 
+/* Moves the cursor delta places over the six groups (kCharaGroups)
+ * of five item slots, in reading order and wrapping, to the next unlocked
+ * item; the second page's sixth group (-1) holds only the
+ * star (unlock index 60) in its first slot. Shows the item's icon, name,
+ * description lines and overlay icon, moves the cursor sprites to the slot
+ * and, when the group changed, moves the highlight to the new group's
+ * tile. With no unlocked item found, only the first call (oldSlot < 0)
+ * blanks the texts. */
 void clFlowCCCharaItem::Select(int delta) {
     if (delta != 0 && unlockedCount != 0) {
         int oldGroup = cursorGroup;
