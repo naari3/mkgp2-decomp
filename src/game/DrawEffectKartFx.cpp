@@ -81,7 +81,7 @@ const float g_boostRayCharScales[15] = {
     0.0f
 };
 
-const float g_burnoutChargeFactors[15] = {
+const float g_shieldCharacterScales[15] = {
     1.06f, /* CHARA_MARIO */
     1.1f, /* CHARA_LUIGI */
     1.0f, /* CHARA_WARIO */
@@ -156,7 +156,7 @@ static inline void ReleaseTrailGroup(KartFxState *fx)
 
 #include "game/types/math_fns.h"
 
-extern void KartFx_BurnoutChargeTick(DrawEffect *effect);
+extern void KartFx_ShieldTick(DrawEffect *effect);
 
 static inline unsigned char KartState_IsDamaged(ItemEffectBus *bus)
 {
@@ -211,7 +211,7 @@ static inline int Expired(DrawEffect *effect, float decay)
     return 0;
 }
 
-extern void KartFx_DustStreamerPieceTick(DrawEffect *effect);
+extern void KartFx_CreamTick(DrawEffect *effect);
 
 static inline int Decay(float *value, float step) {
     *value -= step;
@@ -219,9 +219,9 @@ static inline int Decay(float *value, float step) {
     return 0;
 }
 
-extern void KartFx_JumpRingGlowTick(DrawEffect *effect);
+extern void KartFx_KlaxonSparkTick(DrawEffect *effect);
 
-extern void KartFx_JumpDustSmokeTick(DrawEffect *effect);
+extern void KartFx_KlaxonNoteTick(DrawEffect *effect);
 
 static inline void GrowToLimit(float *value, float step, float limit) {
     float maximum = limit;
@@ -230,9 +230,9 @@ static inline void GrowToLimit(float *value, float step, float limit) {
     if (maximum < *value) *value = maximum;
 }
 
-extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
+extern void KartFx_KlaxonWaveSparkTick(DrawEffect *effect);
 
-extern void KartFx_DriftPuffParticleTick(DrawEffect *effect);
+extern void KartFx_ElectricTick(DrawEffect *effect);
 
 static inline unsigned char DriftFlag(ItemEffectBus *state) {
     unsigned char result;
@@ -243,41 +243,41 @@ static inline unsigned char DriftFlag(ItemEffectBus *state) {
 
 typedef struct DispatchFlames { unsigned char side[2]; } DispatchFlames;
 
-extern void KartFx_HornBlastTick(DrawEffect *effect);
+extern void KartFx_SpinTick(DrawEffect *effect);
 
-extern void KartFx_DriftPuffTick(DrawEffect *effect);
+extern void KartFx_ElecTick(DrawEffect *effect);
 
-extern void KartFx_FlashOrbitTick(DrawEffect *effect);
+extern void KartFx_FireTick(DrawEffect *effect);
 
-extern void KartFx_JumpLandPuffTick(DrawEffect *effect);
+extern void KartFx_SmokePieceSpawnerTick(DrawEffect *effect);
 
-extern void KartFx_BoostFlameTick(DrawEffect *effect);
+extern void KartFx_TireCrashTick(DrawEffect *effect);
 
-extern void KartFx_TripleStreakTick(DrawEffect *effect);
+extern void KartFx_StarTick(DrawEffect *effect);
 
-extern void KartFx_RingExplodeTick(DrawEffect *effect);
+extern void KartFx_KlaxonWaveTick(DrawEffect *effect);
 
-extern void KartFx_JumpDustSpawner(DrawEffect *effect);
+extern void KartFx_KlaxonNoteSpawner(DrawEffect *effect);
 
-extern void KartFx_DustStreamerSpawnerTick(DrawEffect *effect);
+extern void KartFx_CreamSpawnerTick(DrawEffect *effect);
 
 extern void KartFx_DriftSparkTick(DrawEffect *effect);
 
-extern void KartFx_AuxAccelBurstTick(DrawEffect *effect);
+extern void KartFx_CurseTick(DrawEffect *effect);
 
 extern void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *effect);
 
 extern void DrawEffect_Cb_DualBurstSpawner_2x4(DrawEffect *effect);
 
-extern void DrawEffect_Cb_WheelSpark_Bind4D(DrawEffect *effect);
+extern void DrawEffect_Cb_OilSplash(DrawEffect *effect);
 
 extern void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *effect);
 
-extern void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *effect);
+extern void DrawEffect_Cb_FreezeKart(DrawEffect *effect);
 
-extern void DrawEffect_Cb_MatrixSourced_Bind63(DrawEffect *effect);
+extern void DrawEffect_Cb_ItemSeal(DrawEffect *effect);
 
-extern void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *effect);
+extern void DrawEffect_Cb_OnchiSound(DrawEffect *effect);
 
 extern void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *effect);
 
@@ -288,10 +288,10 @@ static inline unsigned char Flag(ItemEffectBus *motion, unsigned long long mask)
     return result;
 }
 
-typedef struct BurnChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } BurnChildCursor;
+typedef struct ShieldChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } ShieldChildCursor;
 
 
-static inline int BurnCharacter(KartDriver *kart) {
+static inline int ShieldCharacter(KartDriver *kart) {
     int c;
     if (!kart) return -1;
     if (kart->slot < 0 || kart->slot > 3) return -1;
@@ -306,7 +306,7 @@ static inline int BurnCharacter(KartDriver *kart) {
     return c;
 }
 
-/* ---- KartFx_BoostExhaustRayTick (0x800BD1BC): boost exhaust ray ---- */
+/* ---- KartFx_DriftBlurTick (0x800BD1BC): drift blur (drift_blur.dat) ---- */
 
 
 static inline int CharacterIndex(KartDriver *kart) {
@@ -495,27 +495,27 @@ static inline void Chain_Link(DrawEffect *cur, DrawEffect *prev)
 /* These adjacent symbols are copied into a three-byte local aggregate. */
 
 
-void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *);
+void KartFx_SmokeTick(DrawEffect *);
 
 void EffectItemChainIndicator_Tick(DrawEffect *);
 
 void EffectItem4SpawnSubFlamePair_Tick(DrawEffect *);
 
-void EffectVfx134_KartHitBurst_Tick(DrawEffect *);
+void KartFx_WaterRingWakeTick(DrawEffect *);
 
-void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *);
+void KartFx_MudOrWaterTipTick(DrawEffect *);
 
-void EffectVfx13or14_MushroomDust_Tick(DrawEffect *);
+void KartFx_MudTick(DrawEffect *);
 
-void EffectVfx15_StarItemAura_Tick(DrawEffect *);
+void KartFx_GrassAheadTick(DrawEffect *);
 
-void EffectVfx16_StarItemBurst_Tick(DrawEffect *);
+void KartFx_GrassBehindTick(DrawEffect *);
 
 void EffectVfx9_DriftSpark_Tick(DrawEffect *);
 
 void EffectVfx10_KartTrail_Tick(DrawEffect *);
 
-void KartFx_BoostExhaustRayTick(DrawEffect *);
+void KartFx_DriftBlurTick(DrawEffect *);
 
 #include "game/LUT_Trig.h"
 
@@ -523,11 +523,11 @@ typedef struct RingColor { float value[3]; } RingColor;
 
 typedef struct RingOrder { int value[8]; } RingOrder;
 
-void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *);
+void KartFx_LandSmokeTick(DrawEffect *);
 
-void EffectVfx84_85_BoostChargeRing_Tick(DrawEffect *);
+void KartFx_WaterTipTick(DrawEffect *);
 
-void EffectVfx86_BoostRingCenter_Tick(DrawEffect *);
+void KartFx_WaterRingTick(DrawEffect *);
 
 extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 
@@ -551,14 +551,14 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
     return pitch;
 }
 
-/* KartFx_DispatchGroupB_AuxStarBurst: star aura, wing burst and horn blast
+/* KartFx_DispatchGroupB_AuxStarBurst: the flame tip, grain and bazooka blast
  * effects of the kart effect controller (KartFxState). The timer only enables the star variant; a zero timer does not clear it.
  */
-void EffectVfx72_ItemStarAura_Tick(DrawEffect *);
+void KartFx_TipFireTick(DrawEffect *);
 
-void EffectVfx83_ItemWingBurst_Tick(DrawEffect *);
+void KartFx_TubuTick(DrawEffect *);
 
-void EffectVfx55_HornBlastTrio_Tick(DrawEffect *);
+void KartFx_BazookaBlastTick(DrawEffect *);
 
 
 #include "game/cLNormal3DWrap.h"
@@ -590,64 +590,64 @@ static inline void RenderIfUnmasked(VfxSlot *self)
 struct DrawEffect;
 struct DrawEffect;
 void FinalLapCoinJump_Tick(DrawEffect *self);
-void DrawEffect_Cb_KartVfx_Bind6_YawZ(DrawEffect *self);
-void DrawEffect_Cb_KartVfx_Bind4or5_Variant(DrawEffect *self);
-void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self);
+void DrawEffect_Cb_RefreshBand(DrawEffect *self);
+void DrawEffect_Cb_Refresh(DrawEffect *self);
+void DrawEffect_Cb_RefreshSpawner(DrawEffect *self);
 void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self);
 void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self);
 void DrawEffect_Cb_KartVfx_Bind1_Damage(DrawEffect *self);
 void KartFx_DispatchByStateBits(DrawEffect *owner, KartFxState *fx, ItemEffectBus *bus, int active);
 void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self);
-void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *self);
-void DrawEffect_Cb_MatrixSourced_Bind63(DrawEffect *self);
-void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *self);
+void DrawEffect_Cb_OnchiSound(DrawEffect *self);
+void DrawEffect_Cb_ItemSeal(DrawEffect *self);
+void DrawEffect_Cb_FreezeKart(DrawEffect *self);
 void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self);
-void DrawEffect_Cb_WheelSpark_Bind4D(DrawEffect *self);
+void DrawEffect_Cb_OilSplash(DrawEffect *self);
 void DrawEffect_Cb_KartItem_Bind6E_3Phase(DrawEffect *self);
 void DrawEffect_Cb_DualBurstSpawner_2x4(DrawEffect *self);
 void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self);
-void KartFx_AuxAccelBurstTick(DrawEffect *effect);
+void KartFx_CurseTick(DrawEffect *effect);
 void KartFx_DriftSparkTick(DrawEffect *e);
-void KartFx_DustStreamerPieceTick(DrawEffect *effect);
-void KartFx_DustStreamerSpawnerTick(DrawEffect *effect);
-void KartFx_JumpRingGlowTick(DrawEffect *effect);
-void KartFx_JumpDustSmokeTick(DrawEffect *effect);
-void KartFx_JumpDustSpawner(DrawEffect *effect);
-void KartFx_RingExplodeRayTick(DrawEffect *effect);
-void KartFx_RingExplodeSparkTick(DrawEffect *effect);
-void KartFx_RingExplodeTick(DrawEffect *effect);
-void KartFx_TripleStreakTick(DrawEffect *effect);
-void KartFx_BoostFlameTick(DrawEffect *effect);
-void KartFx_JumpLandPuffPieceTick(DrawEffect *effect);
-void KartFx_JumpLandPuffTick(DrawEffect *effect);
-void KartFx_FlashOrbitTick(DrawEffect *effect);
-void KartFx_DriftPuffParticleTick(DrawEffect *effect);
-void KartFx_DriftPuffTick(DrawEffect *effect);
-void KartFx_HornBlastTick(DrawEffect *effect);
+void KartFx_CreamTick(DrawEffect *effect);
+void KartFx_CreamSpawnerTick(DrawEffect *effect);
+void KartFx_KlaxonSparkTick(DrawEffect *effect);
+void KartFx_KlaxonNoteTick(DrawEffect *effect);
+void KartFx_KlaxonNoteSpawner(DrawEffect *effect);
+void KartFx_KlaxonWaveSparkTick(DrawEffect *effect);
+void KartFx_KlaxonWaveNoteTick(DrawEffect *effect);
+void KartFx_KlaxonWaveTick(DrawEffect *effect);
+void KartFx_StarTick(DrawEffect *effect);
+void KartFx_TireCrashTick(DrawEffect *effect);
+void KartFx_SmokePieceTick(DrawEffect *effect);
+void KartFx_SmokePieceSpawnerTick(DrawEffect *effect);
+void KartFx_FireTick(DrawEffect *effect);
+void KartFx_ElectricTick(DrawEffect *effect);
+void KartFx_ElecTick(DrawEffect *effect);
+void KartFx_SpinTick(DrawEffect *effect);
 void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
-void KartFx_DriftSparkParticleTick(DrawEffect *effect);
-void KartFx_BoostChargeIconTick(DrawEffect *effect);
-void KartFx_BurnoutChargeTick(DrawEffect *e);
-void KartFx_BoostExhaustRayTick(DrawEffect *effect);
+void KartFx_DashLineTick(DrawEffect *effect);
+void KartFx_SwingTick(DrawEffect *effect);
+void KartFx_ShieldTick(DrawEffect *e);
+void KartFx_DriftBlurTick(DrawEffect *effect);
 void EffectVfx10_KartTrail_Tick(DrawEffect *self);
 void EffectVfx9_DriftSpark_Tick(DrawEffect *self);
-void EffectVfx16_StarItemBurst_Tick(DrawEffect *self);
-void EffectVfx15_StarItemAura_Tick(DrawEffect *self);
-void EffectVfx13or14_MushroomDust_Tick(DrawEffect *self);
-void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self);
-void EffectVfx134_KartHitBurst_Tick(DrawEffect *self);
+void KartFx_GrassBehindTick(DrawEffect *self);
+void KartFx_GrassAheadTick(DrawEffect *self);
+void KartFx_MudTick(DrawEffect *self);
+void KartFx_MudOrWaterTipTick(DrawEffect *self);
+void KartFx_WaterRingWakeTick(DrawEffect *self);
 void EffectVfx29_30_Item4SubFlame_Tick(DrawEffect *self);
 void EffectItem4SpawnSubFlamePair_Tick(DrawEffect *self);
 void EffectItemChainIndicator_Tick(DrawEffect *self);
-void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self);
+void KartFx_SmokeTick(DrawEffect *self);
 void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
-void EffectVfx86_BoostRingCenter_Tick(DrawEffect *self);
-void EffectVfx84_85_BoostChargeRing_Tick(DrawEffect *self);
-void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self);
+void KartFx_WaterRingTick(DrawEffect *self);
+void KartFx_WaterTipTick(DrawEffect *self);
+void KartFx_LandSmokeTick(DrawEffect *self);
 void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *motion, int enabled);
-void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self);
-void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self);
-void EffectVfx72_ItemStarAura_Tick(DrawEffect *self);
+void KartFx_BazookaBlastTick(DrawEffect *self);
+void KartFx_TubuTick(DrawEffect *self);
+void KartFx_TipFireTick(DrawEffect *self);
 void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void *motion, int enabled);
 void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
@@ -675,7 +675,7 @@ void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void 
     if (payload->timer != 0) --payload->timer;
     if (enabled && payload->active) {
         { int i; for (i = 0; i < 2; ++i) {
-            DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx72_ItemStarAura_Tick);
+            DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TipFireTick);
             if (effect) {
                 effect->variant = (unsigned char)i;
                 effect->work.driver = payload->kart;
@@ -689,7 +689,7 @@ void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void 
             if (variant != 0 && payload->kart->effectsEnabled == 0) continue;
             { int side; for (side = 0; side < 2; ++side) {
                 { int count; for (count = 0; count < 8; ++count) {
-                    DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx83_ItemWingBurst_Tick);
+                    DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TubuTick);
                     if (effect) {
                         effect->variant = (unsigned char)side;
                         effect->work.driver = payload->kart;
@@ -701,7 +701,7 @@ void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void 
     }
     if (enabled && edge) {
         { int i; for (i = 0; i < 2; ++i) {
-            DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx55_HornBlastTrio_Tick);
+            DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_BazookaBlastTick);
             if (effect) {
                 effect->variant = (unsigned char)i;
                 effect->work.driver = payload->kart;
@@ -710,11 +710,11 @@ void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void 
     }
 }
 
-/* EffectVfx72_ItemStarAura_Tick (0x800C2124): star aura (resource 0x72 [eff_tip_fire.dat]) at
+/* KartFx_TipFireTick (0x800C2124): a flame tip (resource 0x72 [eff_tip_fire.dat]) at
  * a kart hand joint; its size comes from a per-character table and it
  * fades out once its timer runs out. */
 
-void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
+void KartFx_TipFireTick(DrawEffect *self)
 {
     float root[4][4];
     Vec trans;
@@ -787,12 +787,12 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
     }
 }
 
-/* EffectVfx83_ItemWingBurst_Tick (0x800C1BAC): feather burst (resource
- * 0x83) from a kart hand joint. Normal feathers fly out in a random cone
+/* KartFx_TubuTick (0x800C1BAC): grains (resource 0x83
+ * [ef_ch_a_02_tubu.dat]) from a kart hand joint. Normal grains fly out in a random cone
  * and fall; the 0x190 variant flies toward the camera. The sprite is
  * rotated to face its screen-space velocity. */
 
-void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
+void KartFx_TubuTick(DrawEffect *self)
 {
     float root[4][4];
     float inv[4][4];
@@ -898,11 +898,11 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
     }
 }
 
-/* EffectVfx55_HornBlastTrio_Tick (0x800C1860): horn blast made of three
- * child effects (resources 0x5C-0x5E) pinned to a kart hand joint; each
+/* KartFx_BazookaBlastTick (0x800C1860): a bazooka blast made of three
+ * child effects (resources 0x5C-0x5E [bazooka_exp_l/_s, bazooka_flash]) pinned to a kart hand joint; each
  * child's scale/alpha follow a 3-key curve over the timer. */
 
-void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
+void KartFx_BazookaBlastTick(DrawEffect *self)
 {
     DrawEffectWork *ext;
     HornBlastCurve *curve;
@@ -986,7 +986,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
 }
 
 /* KartFx_DispatchGroupD_RingBurst: the kart effect controller (KartFxState)
- * bursts a ring of drift sparks or boost charge rings. Local declaration order preserves the target stack layout. Native EH is
+ * bursts a ring of smoke puffs, or water drops and a water ring. Local declaration order preserves the target stack layout. Native EH is
  * compiler-generated; no resource is owned here.
  */
 
@@ -1026,7 +1026,7 @@ void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *mo
                 order.value[i*3+4] = 3 - a - b;
             } }
             { int i; for (i = 0; i < 8; ++i) {
-                DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx1C_DriftSparkRing_Tick);
+                DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_LandSmokeTick);
                 if (effect) {
                     effect->variant = (unsigned char)kind;
                     effect->work.driver = payload->kart;
@@ -1043,7 +1043,7 @@ void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *mo
         if (enabled) {
             float angle = 0.0f;
             { int i; for (i = 0; i < 24; ++i) {
-                DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx84_85_BoostChargeRing_Tick);
+                DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_WaterTipTick);
                 if (effect) {
                     effect->work.driver = payload->kart;
                     effect->work.turn.yaw = angle;
@@ -1052,18 +1052,18 @@ void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *mo
             } }
         }
         if (g_cupId != CUP_DN && enabled) {
-            DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx86_BoostRingCenter_Tick);
+            DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_WaterRingTick);
             if (effect) effect->work.driver = payload->kart;
         }
         break;
     }
 }
 
-/* EffectVfx1C_DriftSparkRing_Tick (0x800C0F80): drift spark (resource
- * 0x1C) thrown out from the kart at a jittered yaw. The sprite faces its
+/* KartFx_LandSmokeTick (0x800C0F80): a smoke puff (resource
+ * 0x1C [land_smoke.dat]) thrown out from the kart at a jittered yaw. The sprite faces its
  * screen-space velocity and spins while it flies and fades. */
 
-void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
+void KartFx_LandSmokeTick(DrawEffect *self)
 {
     float root[4][4];
     Vec trans;
@@ -1166,12 +1166,12 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* EffectVfx84_85_BoostChargeRing_Tick (0x800C0C7C): boost-charge spark
+/* KartFx_WaterTipTick (0x800C0C7C): a water drop
  * (resource 0x84 [eff_tip_water1.dat]/0x85) placed behind the kart around yaw +0x150, thrown
  * upward/backward in kart space; it rides with the kart, sinks and fades
  * after 10 frames. */
 
-void EffectVfx84_85_BoostChargeRing_Tick(DrawEffect *self)
+void KartFx_WaterTipTick(DrawEffect *self)
 {
     float kart[4][4];
     Vec origin;
@@ -1224,7 +1224,7 @@ void EffectVfx84_85_BoostChargeRing_Tick(DrawEffect *self)
     }
 }
 
-void EffectVfx86_BoostRingCenter_Tick(DrawEffect *self)
+void KartFx_WaterRingTick(DrawEffect *self)
 {
     float root[4][4];
     float local[4][4];
@@ -1272,7 +1272,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
                 payload->state[1] == kinds.value[i] &&
                 payload->charge < 0.5f &&
                 2.0f <= payload->speed && !payload->smokeCooldown) {
-                DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx6D_KartSmokeSpark_Tick);
+                DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_SmokeTick);
                 if (effect) {
                     Mtx44_GetTranslation_RowMajor(&effect->pos,
                         payload->kart->GetKartRootMtx());
@@ -1317,7 +1317,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
     }
     if (enabled && (motion->mask & 0x100000ULL) != 0 &&
         2.0f <= payload->speed && !payload->hitCooldown) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx134_KartHitBurst_Tick);
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_WaterRingWakeTick);
         if (effect) effect->work.driver = payload->kart;
         payload->hitCooldown = 5;
     }
@@ -1334,7 +1334,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
             { int side; for (side = 0; side < 2; ++side) {
                 StatePair kinds = { { 4, 5 } };
                 if (state.value[side] == kinds.value[kind] && 2.0f <= payload->speed) {
-                    DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx13_14_84_85_BoostSpark_Tick);
+                    DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_MudOrWaterTipTick);
                     if (effect) {
                         effect->work.driver = payload->kart;
                         Vec3_Copy(&effect->vel, &payload->travel);
@@ -1349,7 +1349,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
     if (enabled) {
         { int side; for (side = 0; side < 2; ++side) {
             if (payload->state[side] == 5 && 2.0f <= payload->speed && !payload->mushroomCooldown) {
-                DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx13or14_MushroomDust_Tick);
+                DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_MudTick);
                 if (effect) {
                     effect->variant = (unsigned char)side;
                     effect->work.driver = payload->kart;
@@ -1360,7 +1360,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
     }
     if (payload->mushroomCooldown) --payload->mushroomCooldown;
     if (enabled && payload->state[0] == 6 && payload->state[1] == 6 && !payload->starAura) {
-        payload->starAura = DrawEffect_SpawnDirect(EffectVfx15_StarItemAura_Tick);
+        payload->starAura = DrawEffect_SpawnDirect(KartFx_GrassAheadTick);
         if (payload->starAura) {
             payload->starAura->work.driver = payload->kart;
             payload->starAura->work.child = (unsigned char *)owner;
@@ -1368,7 +1368,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
     }
     if (enabled && payload->state[0] == 6 && payload->state[1] == 6 &&
         2.0f < payload->speed && !payload->starCooldown) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx16_StarItemBurst_Tick);
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_GrassBehindTick);
         if (effect) effect->work.driver = payload->kart;
         payload->starCooldown = 15;
     }
@@ -1405,7 +1405,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
     }
     if (enabled && payload->exhaustGrowth) {
         { int side; for (side = 0; side < 2; ++side) {
-            DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_BoostExhaustRayTick);
+            DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_DriftBlurTick);
             if (effect) {
                 effect->variant = (unsigned char)side;
                 effect->work.driver = payload->kart;
@@ -1415,7 +1415,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
     }
 }
 
-/* EffectVfx6D_KartSmokeSpark_Tick (0x800C0004): smoke spark (resource 0x6D [eff_smoke_normal_w.dat])
+/* KartFx_SmokeTick (0x800C0004): a smoke puff (resource 0x6D [eff_smoke_normal_w.dat])
  * spawned at a jittered point behind the kart; it fades in, follows the
  * kart with growing slack, then grows and fades out. */
 
@@ -1423,7 +1423,7 @@ const Vec g_smokeSparkOffset = { 0.0f, 0.0f, -10.0f };
 const Vec g_unusedOffsetLeft = { -2.0f, 0.0f, 0.0f };
 const Vec g_unusedOffsetRight = { 2.0f, 0.0f, 0.0f };
 
-void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
+void KartFx_SmokeTick(DrawEffect *self)
 {
     float root[4][4];
     Vec kartPos;
@@ -1816,11 +1816,11 @@ void EffectVfx29_30_Item4SubFlame_Tick(DrawEffect *self)
     }
 }
 
-/* EffectVfx134_KartHitBurst_Tick (0x800BEF18): smoke burst (resource 0x86 [eff_plate_waterring.dat])
+/* KartFx_WaterRingWakeTick (0x800BEF18): a water ring (resource 0x86 [eff_plate_waterring.dat])
  * thrown backward in kart space; it grows by a random rate while it fades
  * and is drawn through an explicit model matrix offset 5 units up. */
 
-void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
+void KartFx_WaterRingWakeTick(DrawEffect *self)
 {
     float m[4][4];
     float t[4][4];
@@ -1872,11 +1872,11 @@ void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
     }
 }
 
-/* EffectVfx13_14_84_85_BoostSpark_Tick (0x800BE8E4): boost spark (resources
- * 0x13/0x14, or 0x84/0x85 for the type-4 variant) thrown from a wheel
- * joint. Sparks burst out, slow down, drop and fade. */
+/* KartFx_MudOrWaterTipTick (0x800BE8E4): mud (resources 0x13/0x14
+ * [doro_l/_s.dat]) or, for the type-4 variant, water drops (0x84/0x85)
+ * thrown from a wheel joint. They burst out, slow down, drop and fade. */
 
-void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self)
+void KartFx_MudOrWaterTipTick(DrawEffect *self)
 {
     int i;
     float root[4][4];
@@ -2007,10 +2007,10 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self)
     }
 }
 
-/* EffectVfx13or14_MushroomDust_Tick (0x800BE5A0): mushroom boost dust puff
+/* KartFx_MudTick (0x800BE5A0): a mud clod
  * (resource 0x13 [doro_l.dat] or 0x14) spinning around one of the kart's rear joints. */
 
-void EffectVfx13or14_MushroomDust_Tick(DrawEffect *self)
+void KartFx_MudTick(DrawEffect *self)
 {
     Vec trans;
     Vec joint;
@@ -2078,11 +2078,12 @@ void EffectVfx13or14_MushroomDust_Tick(DrawEffect *self)
     }
 }
 
-/* EffectVfx15_StarItemAura_Tick (0x800BE3A0): star-item aura (resource 0xF)
+/* KartFx_GrassAheadTick (0x800BE3A0): grass thrown ahead (resource 0xF
+ * [grass_ahead.dat])
  * on the kart root, turned 180 degrees about Y. It fades in while the
  * linked item is in state 6 and plays faster with the item's speed. */
 
-void EffectVfx15_StarItemAura_Tick(DrawEffect *self)
+void KartFx_GrassAheadTick(DrawEffect *self)
 {
     float root[4][4];
     float rot[4][4];
@@ -2148,7 +2149,7 @@ void EffectVfx15_StarItemAura_Tick(DrawEffect *self)
     }
 }
 
-void EffectVfx16_StarItemBurst_Tick(DrawEffect *self)
+void KartFx_GrassBehindTick(DrawEffect *self)
 {
     float root[4][4];
     float local[4][4];
@@ -2386,7 +2387,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
 
 const Vec g_boostRayOffset = { 0.0f, 0.0f, -7.0f };
 
-void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
+void KartFx_DriftBlurTick(DrawEffect *effect) {
     float offsetMatrix[4][4], root[4][4], matrix[4][4];
     Vec second, first, center, translation;
     Vec offset;
@@ -2481,25 +2482,30 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
-void KartFx_BurnoutChargeTick(DrawEffect *e) {
+/* KartFx_ShieldTick: the shield around the kart while item-effect bit
+ * 0x40 is set (variant 0: resources 0x2D-0x30, sield_*.dat) or the reflect
+ * shield while bit 0x400 is set (variant 1: 0x32/0x33,
+ * ef_it_g_01_reflect_shield*.dat). It opens over 30 frames and closes when
+ * bit 63 is set; its size comes from g_shieldCharacterScales. */
+void KartFx_ShieldTick(DrawEffect *e) {
     float root[4][4], matrix[4][4];
     Vec rotated, offset, world;
     KartFxState *owner=KartFx_StateOf(e->work.children[0]);  /* the kart effect controller */
-    int charging=0;
+    int active=0;
     Vec *camera;
-    BurnChildCursor *cursor;
+    ShieldChildCursor *cursor;
     int i;
-    int released;
+    int ending;
     float distance;
     int character;
     float factor;
     float scale;
     ItemEffectBus *motion=e->work.driver->itemBus;
-    if (e->variant==0 && (motion->mask & 0x40ULL)!=0) charging=1;
-    if (e->variant==0 && (motion->mask & 0x400ULL)!=0) charging=0;
-    if (e->variant!=0 && (motion->mask & 0x400ULL)!=0) charging=1;
-    released=0;
-    if ((motion->mask & 0x8000000000000000ULL)!=0) released=1;
+    if (e->variant==0 && (motion->mask & 0x40ULL)!=0) active=1;
+    if (e->variant==0 && (motion->mask & 0x400ULL)!=0) active=0;
+    if (e->variant!=0 && (motion->mask & 0x400ULL)!=0) active=1;
+    ending=0;
+    if ((motion->mask & 0x8000000000000000ULL)!=0) ending=1;
     switch(e->state) {
     case 0:
         if (e->variant==0) e->slot.BindResourceEx(0x2F, 0);
@@ -2545,23 +2551,23 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
         if(e->work.children[3]) e->work.children[3]->rot.z=BuildOrientationFromYaw(6.283184f*e->work.charge.t+-0.785398f);
         e->work.charge.t+=0.033333335f;
         if(1.0f<e->work.charge.t) { e->state=2; e->step=0; }
-        else if(e->work.flags[0] && released) { e->state=3; e->step=0; }
+        else if(e->work.flags[0] && ending) { e->state=3; e->step=0; }
         break;
     case 2:
         switch(e->step) {
         case DRAWEFFECT_STATE_SETUP:
             e->slot.visible=1;
-            if(charging) e->slot.alpha=1.0f; else e->slot.alpha=0.0f;
+            if(active) e->slot.alpha=1.0f; else e->slot.alpha=0.0f;
             e->rot.z=0.0f;
             if(e->work.children[1]) {
                 e->work.children[1]->slot.visible=1;
-                if(charging) e->work.children[1]->slot.alpha=1.0f; else e->work.children[1]->slot.alpha=0.0f;
+                if(active) e->work.children[1]->slot.alpha=1.0f; else e->work.children[1]->slot.alpha=0.0f;
                 e->work.children[1]->rot.z=-0.785398f;
             }
             if(e->work.children[2]) e->work.children[2]->slot.visible=0;
             if(e->work.children[3]) {
                 e->work.children[3]->slot.visible=1;
-                if(charging) e->work.children[3]->slot.alpha=1.0f; else e->work.children[3]->slot.alpha=0.0f;
+                if(active) e->work.children[3]->slot.alpha=1.0f; else e->work.children[3]->slot.alpha=0.0f;
                 e->work.children[3]->rot.z=-0.785398f;
             }
             if(e->work.children[4]) { e->work.children[4]->slot.visible=1; e->work.children[4]->slot.alpha=0.0f; }
@@ -2569,7 +2575,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
             break;
         case DRAWEFFECT_STATE_RUN: break;
         }
-        if(charging) {
+        if(active) {
             if(!e->work.flags[0]) { e->slot.alpha=1.0f; e->work.flags[0]=1; e->state=1; e->step=0; break; }
         } else {
             if(e->variant==0 && e->work.flags[1]>=0) e->work.flags[1]=-1;
@@ -2598,7 +2604,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
         if(e->work.children[1]) { e->work.children[1]->slot.alpha-=0.1f; if(e->work.children[1]->slot.alpha<0.0f) e->work.children[1]->slot.alpha=0.0f; }
         if(e->work.children[3]) { e->work.children[3]->slot.alpha-=0.1f; if(e->work.children[3]->slot.alpha<0.0f) e->work.children[3]->slot.alpha=0.0f; }
         if(e->work.children[4]) {
-            if(charging && 0.5f<=owner->charge) {
+            if(active && 0.5f<=owner->charge) {
                 e->work.children[4]->slot.alpha+=0.1f;
                 if(1.0f<e->work.children[4]->slot.alpha) e->work.children[4]->slot.alpha=1.0f;
             } else {
@@ -2606,7 +2612,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
                 if(e->work.children[4]->slot.alpha<0.0f) e->work.children[4]->slot.alpha=0.0f;
             }
         }
-        if(e->work.flags[0] && released) { e->state=3; e->step=0; }
+        if(e->work.flags[0] && ending) { e->state=3; e->step=0; }
         break;
     case 3:
         switch(e->step) {
@@ -2627,7 +2633,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
         if(e->work.children[3]) e->work.children[3]->rot.z=BuildOrientationFromYaw(6.283184f*e->work.charge.t+-0.785398f);
         e->work.charge.t+=0.125f;
         if(1.0f<e->work.charge.t) { e->state=1; e->step=0; }
-        else if(e->work.flags[0] && released) { e->state=3; e->step=0; }
+        else if(e->work.flags[0] && ending) { e->state=3; e->step=0; }
         break;
     }
     if(e->finished) {
@@ -2648,8 +2654,8 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     distance=e->scale*distance;
     Vec3_Scale(distance, &offset, &offset);
     Vec3_Add_DestFirst(&e->pos,&world,&offset);
-    character=BurnCharacter(e->work.driver);
-    factor=character<0 ? 1.0f : g_burnoutChargeFactors[character];
+    character=ShieldCharacter(e->work.driver);
+    factor=character<0 ? 1.0f : g_shieldCharacterScales[character];
     scale=1.3f*e->work.driver->GetFxSizeFactor();
     scale=e->work.charge.scale*scale;
     scale=scale*factor;
@@ -2672,8 +2678,8 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
      * lines off (the walker is based at e, not at e->work); `work` in a block
      * of its own, with or without `i` declared there, gives the early `i = 1`
      * again; i from 0 with children[i + 1] is 40 lines off. */
-    cursor=(BurnChildCursor *)((unsigned char *)e+0xD0);
-    for(i=1;i<5;++i,cursor=(BurnChildCursor *)((unsigned char *)cursor+4)) {
+    cursor=(ShieldChildCursor *)((unsigned char *)e+0xD0);
+    for(i=1;i<5;++i,cursor=(ShieldChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {
             if(FinalLapCoinJump_CheckActiveForObject(e->work.driver)) cursor->child->slot.active|=2;
             else cursor->child->slot.active&=~2;
@@ -2739,7 +2745,7 @@ const ChargePlacement g_boostChargePlacements[11] = {
     { { 0.5f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } }
 };
 
-void KartFx_BoostChargeIconTick(DrawEffect *effect) {
+void KartFx_SwingTick(DrawEffect *effect) {
     float base[4][4], local[4][4];
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -2783,7 +2789,7 @@ void KartFx_BoostChargeIconTick(DrawEffect *effect) {
     Mtx44_GetTranslation_RowMajor(&effect->pos, effect->slot.mtx);
 }
 
-void KartFx_DriftSparkParticleTick(DrawEffect *effect) {
+void KartFx_DashLineTick(DrawEffect *effect) {
     float matrix[4][4];
     Vec screen, cameraOffset, kartOffset;
     switch (effect->state) {
@@ -2858,17 +2864,17 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
         /* Keep the double result named: this also preserves compare direction. */
         float magnitude = FAbs_FloatAsDouble(motion->slipYawRate);
         if (magnitude && !payload->horn) {
-            payload->horn = DrawEffect_SpawnDirect(KartFx_HornBlastTick);
+            payload->horn = DrawEffect_SpawnDirect(KartFx_SpinTick);
             if (payload->horn) payload->horn->work.driver = payload->kart;
         }
     }
     if (enabled && (Flag(motion, 0x20000ULL) ||
                     (motion->mask & 0x4000000000000000ULL) != 0) && !payload->drift) {
-        payload->drift = DrawEffect_SpawnDirect(KartFx_DriftPuffTick);
+        payload->drift = DrawEffect_SpawnDirect(KartFx_ElecTick);
         if (payload->drift) payload->drift->work.driver = payload->kart;
     }
     if (enabled && (motion->mask & 0x80000ULL) != 0 && payload->flashDelay == 0) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_FlashOrbitTick);
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_FireTick);
         if (effect) {
             effect->work.driver = payload->kart;
             effect->variant = payload->flashIndex;
@@ -2879,7 +2885,7 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
     if (payload->flashDelay) --payload->flashDelay;
     if ((motion->mask & 0x80000ULL) != 0) payload->landDelay = 30;
     else if (payload->landDelay && enabled && payload->kart->effectsEnabled) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_JumpLandPuffTick);
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_SmokePieceSpawnerTick);
         if (effect) effect->work.driver = payload->kart;
     }
     if (payload->landDelay) --payload->landDelay;
@@ -2894,7 +2900,7 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
         }
         { int i; for (i = 0; i < 2; ++i) {
             if (payload->boostPrevious[i] == 0 && flames.side[i] != 0) {
-                DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_BoostFlameTick);
+                DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TireCrashTick);
                 if (effect) {
                     effect->work.driver = payload->kart;
                     effect->variant = i;
@@ -2905,19 +2911,19 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
         payload->boostPrevious[1] = flames.side[1];
     }
     if (enabled && (motion->mask & 0x0200000000000000ULL) != 0 && !payload->streak) {
-        payload->streak = DrawEffect_SpawnDirect(KartFx_TripleStreakTick);
+        payload->streak = DrawEffect_SpawnDirect(KartFx_StarTick);
         if (payload->streak) payload->streak->work.driver = payload->kart;
     }
     if (enabled && (motion->mask & 0x2000ULL) != 0) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_RingExplodeTick);
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_KlaxonWaveTick);
         if (effect) effect->work.driver = payload->kart;
     }
     if ((motion->mask & 0x2000ULL) != 0 && payload->kart->effectsEnabled) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_JumpDustSpawner);
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_KlaxonNoteSpawner);
         if (effect) effect->work.driver = payload->kart;
     }
     if ((motion->mask & 0x200ULL) != 0 && payload->kart->effectsEnabled) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_DustStreamerSpawnerTick);
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_CreamSpawnerTick);
         if (effect) effect->work.driver = payload->kart;
     }
     if ((Flag(motion, 0x800ULL) || (motion->mask & 0x200000000ULL) != 0 ||
@@ -2929,7 +2935,7 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
         }
     }
     if (enabled && payload->auxAccel && payload->auxDelay == 0) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_AuxAccelBurstTick);
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_CurseTick);
         if (effect) effect->work.driver = payload->kart;
         payload->auxDelay = 15;
     }
@@ -2950,7 +2956,7 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
     if (enabled && (motion->mask & 0x40000ULL) != 0 &&
         2.0f <= payload->speed && payload->wheelDelay == 0) {
         { int i; for (i = 0; i < 2; ++i) {
-            DrawEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_WheelSpark_Bind4D);
+            DrawEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_OilSplash);
             if (effect) {
                 effect->variant = (unsigned char)i;
                 effect->work.driver = payload->kart;
@@ -2964,15 +2970,15 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
         if (payload->fire) payload->fire->work.driver = payload->kart;
     }
     if ((motion->mask & 0x400000ULL) != 0 && !payload->status) {
-        payload->status = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemStatus_Bind0C);
+        payload->status = DrawEffect_SpawnDirect(DrawEffect_Cb_FreezeKart);
         if (payload->status) payload->status->work.driver = payload->kart;
     }
     if (enabled && (motion->mask & 0x40000000ULL) != 0 && !payload->matrix) {
-        payload->matrix = DrawEffect_SpawnDirect(DrawEffect_Cb_MatrixSourced_Bind63);
+        payload->matrix = DrawEffect_SpawnDirect(DrawEffect_Cb_ItemSeal);
         if (payload->matrix) payload->matrix->work.driver = payload->kart;
     }
     if ((motion->mask & 0x2000000ULL) != 0 && !payload->trail) {
-        payload->trail = DrawEffect_SpawnDirect(DrawEffect_Cb_KartTrail_Bind3E);
+        payload->trail = DrawEffect_SpawnDirect(DrawEffect_Cb_OnchiSound);
         if (payload->trail) payload->trail->work.driver = payload->kart;
     }
     if ((Flag(motion, 0x800ULL) || (motion->mask & 0x200000000ULL) != 0 ||
@@ -2987,7 +2993,7 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
     }
 }
 
-void KartFx_HornBlastTick(DrawEffect *effect) {
+void KartFx_SpinTick(DrawEffect *effect) {
     float base[4][4], rotation[4][4];
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -3045,7 +3051,7 @@ void KartFx_HornBlastTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
-void KartFx_DriftPuffTick(DrawEffect *effect) {
+void KartFx_ElecTick(DrawEffect *effect) {
     ItemEffectBus *kartState = effect->work.driver->itemBus;
     float transform[4][4], base[4][4];
     switch (effect->state) {
@@ -3063,7 +3069,7 @@ void KartFx_DriftPuffTick(DrawEffect *effect) {
     if (effect->finished) { effect->Free(); return; }
     if (effect->work.flags[0]) {
         if (effect->work.timers[0] == 0) {
-            DrawEffect *piece = DrawEffect_SpawnDirect(KartFx_DriftPuffParticleTick);
+            DrawEffect *piece = DrawEffect_SpawnDirect(KartFx_ElectricTick);
             if (piece) piece->work.driver = effect->work.driver;
             effect->work.timers[0] = Rand_RangeInt(10, 30);
         }
@@ -3095,7 +3101,7 @@ void KartFx_DriftPuffTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
-void KartFx_DriftPuffParticleTick(DrawEffect *effect) {
+void KartFx_ElectricTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0: {
         effect->slot.BindResourceEx(0x71, 0);
@@ -3139,7 +3145,7 @@ void KartFx_DriftPuffParticleTick(DrawEffect *effect) {
 
 const float g_flashOrbitParams[4] = { 0.3f, -0.3f, -1.0f, 1.0f };
 
-void KartFx_FlashOrbitTick(DrawEffect *effect) {
+void KartFx_FireTick(DrawEffect *effect) {
     Vec displacement;
     Vec *camera;
     switch (effect->state) {
@@ -3180,7 +3186,7 @@ void KartFx_FlashOrbitTick(DrawEffect *effect) {
     DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
 }
 
-void KartFx_JumpLandPuffTick(DrawEffect *effect) {
+void KartFx_SmokePieceSpawnerTick(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         Vec3_Set(&effect->work.offset, 0.0f, 5.0f, 6.0f);
@@ -3198,7 +3204,7 @@ void KartFx_JumpLandPuffTick(DrawEffect *effect) {
         ++effect->state;
     case DRAWEFFECT_STATE_RUN:
         if (effect->work.timers[0] == 0) {
-            DrawEffect *child = DrawEffect_SpawnDirect(KartFx_JumpLandPuffPieceTick);
+            DrawEffect *child = DrawEffect_SpawnDirect(KartFx_SmokePieceTick);
             if (child) {
                 Vec3_Copy(&child->work.offset, &effect->work.offset);
                 child->work.driver = effect->work.driver;
@@ -3215,7 +3221,7 @@ void KartFx_JumpLandPuffTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
-void KartFx_JumpLandPuffPieceTick(DrawEffect *effect) {
+void KartFx_SmokePieceTick(DrawEffect *effect) {
     float matrix[4][4];
     Vec root, translation;
     switch (effect->state) {
@@ -3256,7 +3262,7 @@ void KartFx_JumpLandPuffPieceTick(DrawEffect *effect) {
     DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
 }
 
-void KartFx_BoostFlameTick(DrawEffect *effect) {
+void KartFx_TireCrashTick(DrawEffect *effect) {
     Vec position;
     Vec direction;
     switch (effect->state) {
@@ -3289,7 +3295,7 @@ void KartFx_BoostFlameTick(DrawEffect *effect) {
     DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
 }
 
-void KartFx_TripleStreakTick(DrawEffect *effect) {
+void KartFx_StarTick(DrawEffect *effect) {
     int i;
     DrawEffectWork *payload = &effect->work;
     switch (effect->state) {
@@ -3367,7 +3373,7 @@ void KartFx_TripleStreakTick(DrawEffect *effect) {
     ItemObject_TickTimers(payload->timers);
 }
 
-void KartFx_RingExplodeTick(DrawEffect *effect) {
+void KartFx_KlaxonWaveTick(DrawEffect *effect) {
     Vec towardCamera;
     float magnitude;
     DrawEffect *ray;
@@ -3387,7 +3393,7 @@ void KartFx_RingExplodeTick(DrawEffect *effect) {
             float yaw;
             yaw = Mtx44_GetYawOfPosZ_Padded(effect->work.driver->GetKartRootMtx());
             { int i; for (i = 0; i < 4; ++i) {
-                DrawEffect *spark = DrawEffect_SpawnDirect(KartFx_RingExplodeSparkTick);
+                DrawEffect *spark = DrawEffect_SpawnDirect(KartFx_KlaxonWaveNoteTick);
                 if (spark) {
                     spark->work.driver = effect->work.driver;
                     spark->rot.y = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw);
@@ -3395,7 +3401,7 @@ void KartFx_RingExplodeTick(DrawEffect *effect) {
                 yaw = BuildOrientationFromYaw(1.570796f + yaw);
             } }
         }
-        ray = DrawEffect_SpawnDirect(KartFx_RingExplodeRayTick);
+        ray = DrawEffect_SpawnDirect(KartFx_KlaxonWaveSparkTick);
         if (ray) ray->work.driver = effect->work.driver;
         effect->Free();
         return;
@@ -3413,7 +3419,7 @@ void KartFx_RingExplodeTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
-void KartFx_RingExplodeSparkTick(DrawEffect *effect) {
+void KartFx_KlaxonWaveNoteTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
         switch (Rand_RangeIntMax(15) % 3) {
@@ -3454,7 +3460,7 @@ void KartFx_RingExplodeSparkTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
-void KartFx_RingExplodeRayTick(DrawEffect *effect) {
+void KartFx_KlaxonWaveSparkTick(DrawEffect *effect) {
     Vec towardCamera;
     float magnitude;
     switch (effect->state) {
@@ -3485,18 +3491,18 @@ void KartFx_RingExplodeRayTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
-void KartFx_JumpDustSpawner(DrawEffect *effect) {
+void KartFx_KlaxonNoteSpawner(DrawEffect *effect) {
     Vec position;
     DrawEffect *child;
     position.x = 13.58f * Rand_RangeFloat(-1.0f, 1.0f);
     position.y = 10.955f * Rand_RangeFloat(-1.0f, 1.0f);
     position.z = 20.0f;
-    child = DrawEffect_SpawnDirect(KartFx_JumpDustSmokeTick);
+    child = DrawEffect_SpawnDirect(KartFx_KlaxonNoteTick);
     if (child) {
         child->work.driver = effect->work.driver;
         Vec3_Copy(&child->pos, &position);
     }
-    child = DrawEffect_SpawnDirect(KartFx_JumpRingGlowTick);
+    child = DrawEffect_SpawnDirect(KartFx_KlaxonSparkTick);
     if (child) {
         child->work.driver = effect->work.driver;
         Vec3_Copy(&child->pos, &position);
@@ -3504,7 +3510,7 @@ void KartFx_JumpDustSpawner(DrawEffect *effect) {
     effect->Free();
 }
 
-void KartFx_JumpDustSmokeTick(DrawEffect *effect) {
+void KartFx_KlaxonNoteTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
         switch (Rand_RangeIntMax(15) % 3) {
@@ -3549,7 +3555,7 @@ void KartFx_JumpDustSmokeTick(DrawEffect *effect) {
     else effect->slot.visible = 1;
 }
 
-void KartFx_JumpRingGlowTick(DrawEffect *effect) {
+void KartFx_KlaxonSparkTick(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         effect->slot.BindResourceEx(0x3B, 0);
@@ -3581,10 +3587,10 @@ void KartFx_JumpRingGlowTick(DrawEffect *effect) {
     else effect->slot.visible = 1;
 }
 
-void KartFx_DustStreamerSpawnerTick(DrawEffect *effect)
+void KartFx_CreamSpawnerTick(DrawEffect *effect)
 {
     { int i; for (i = 0; i < 7; ++i) {
-        DrawEffect *piece = DrawEffect_SpawnDirect(KartFx_DustStreamerPieceTick);
+        DrawEffect *piece = DrawEffect_SpawnDirect(KartFx_CreamTick);
         if (piece) {
             piece->variant = (unsigned char)i;
             piece->work.driver = effect->work.driver;
@@ -3603,7 +3609,7 @@ const Vec g_dustStreamerPositions[7] = {
     { 0.63f, -0.55f, 0.06f }
 };
 
-void KartFx_DustStreamerPieceTick(DrawEffect *effect)
+void KartFx_CreamTick(DrawEffect *effect)
 {
     DustPositions positions = *(const DustPositions *)g_dustStreamerPositions;
     Vec transformed;
@@ -3794,7 +3800,7 @@ void KartFx_DriftSparkTick(DrawEffect *e) {
     ItemObject_TickTimers(e->work.timers);
 }
 
-void KartFx_AuxAccelBurstTick(DrawEffect *effect) {
+void KartFx_CurseTick(DrawEffect *effect) {
     Vec root, joint, displacement, currentRoot;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -3863,7 +3869,7 @@ void KartFx_AuxAccelBurstTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
-/* DrawEffect::Cb_KartWheel_DualSpawn (0x800B7C9C): parent of two wheel
+/* DrawEffect_Cb_KartWheel_DualSpawn (0x800B7C9C): parent of two wheel
  * children (DrawEffect_KartWheel_TripleChildSpawn), one per rear wheel.
  * It fades in while the driver has status flag 8 or 0x10 set, spins at a
  * random rate and drives both children each frame. */
@@ -3974,7 +3980,7 @@ void DrawEffect_Cb_DualBurstSpawner_2x4(DrawEffect *self)
     self->Free();
 }
 
-/* DrawEffect::Cb_KartItem_Bind6E_3Phase (0x800B7864): puff (resource 0x6E [eff_smoke_curse_purple.dat])
+/* DrawEffect_Cb_KartItem_Bind6E_3Phase (0x800B7864): puff (resource 0x6E [eff_smoke_curse_purple.dat])
  * thrown off one rear wheel (self->variant picks the side), drifting in the
  * kart's local frame. Phase 1 fades it in, phase 2 fades it out. */
 
@@ -4053,7 +4059,7 @@ void DrawEffect_Cb_KartItem_Bind6E_3Phase(DrawEffect *self)
     }
 }
 
-/* DrawEffect::Cb_WheelSpark_Bind4D (0x800B75B8): wheel spark (resource 0x4D [oil_hane.dat])
+/* DrawEffect_Cb_OilSplash (0x800B75B8): an oil splash (resource 0x4D [oil_hane.dat])
  * shot out behind a rear wheel joint (2 or 3 by variant) in kart space,
  * with a little random drift; it sinks and fades out after 10 frames.
  *
@@ -4061,7 +4067,7 @@ void DrawEffect_Cb_KartItem_Bind6E_3Phase(DrawEffect *self)
  * (4 mod 8), and the 0.0f literal is redirected to the shared pool's 0.0f
  * by postprocess_sdata2.py. */
 
-void DrawEffect_Cb_WheelSpark_Bind4D(DrawEffect *self)
+void DrawEffect_Cb_OilSplash(DrawEffect *self)
 {
     float m[4][4];
     Vec origin;
@@ -4110,7 +4116,7 @@ void DrawEffect_Cb_WheelSpark_Bind4D(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect::Cb_KartFire_WithSE99 (0x800B72FC): kart fire effect. It keeps
+/* DrawEffect_Cb_KartFire_WithSE99 (0x800B72FC): kart fire effect. It keeps
  * a two-child flame on the kart's joint 15, pulled toward the camera, and
  * loops SE 0x99 while the kart's 0x1000000000000000 state bit is set. */
 
@@ -4185,8 +4191,8 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
     }
 }
 
-/* DrawEffect::Cb_KartItemStatus_Bind0C (0x800B6FA0): per-character item
- * status overlay (resource 0xC) on the kart's root matrix. It scrolls its
+/* DrawEffect_Cb_FreezeKart (0x800B6FA0): the frozen-kart overlay
+ * (resource 0xC [freeze_kart.dat]) on the kart's root matrix. It scrolls its
  * UVs in bursts with random pauses and fades in while the driver's 0x400000
  * status flag is set. */
 
@@ -4204,7 +4210,7 @@ Vec g_itemStatusScales[11] = {
     { 0.9f, 0.9f, 0.9f }
 };
 
-void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *self)
+void DrawEffect_Cb_FreezeKart(DrawEffect *self)
 {
     float root[4][4];
     float scale[4][4];
@@ -4282,7 +4288,7 @@ void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *self)
     }
 }
 
-void DrawEffect_Cb_MatrixSourced_Bind63(DrawEffect *self)
+void DrawEffect_Cb_ItemSeal(DrawEffect *self)
 {
     float root[4][4];
 
@@ -4330,12 +4336,12 @@ void DrawEffect_Cb_MatrixSourced_Bind63(DrawEffect *self)
     }
 }
 
-/* DrawEffect::Cb_KartTrail_Bind3E (0x800B6C24): scrolling trail (resource
- * 0x3E) on kart joint 15. It fades in while the driver's item-effect flag
+/* DrawEffect_Cb_OnchiSound (0x800B6C24): the Onchi Speaker's scrolling
+ * sound waves (resource 0x3E [ef_it_j_02_onchi_sound.dat]) on kart joint 15. It fades in while the driver's item-effect flag
  * 0x02000000 is set and fades out otherwise. It is pulled 10 units towards
  * the camera. */
 
-void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *self)
+void DrawEffect_Cb_OnchiSound(DrawEffect *self)
 {
     Vec d;
 
@@ -4384,7 +4390,7 @@ void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *self)
     self->slot.SetScaleUniform(self->scale);
 }
 
-/* DrawEffect::Cb_BurstSpawner_30Frame (0x800B69C4): over 30 frames, spawns
+/* DrawEffect_Cb_BurstSpawner_30Frame (0x800B69C4): over 30 frames, spawns
  * a burst of explosion pieces at the kart's joint 15 every 5 frames (four
  * on the first wave, one afterwards), coloured by variant. */
 
@@ -4447,7 +4453,7 @@ void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
 }
 
 /* KartFx_DispatchByStateBits (0x800B6700): spawns the per-kart state
- * effects (damage, star, burst, coin jump, burnout charges) for the state
+ * effects (damage, star, burst, coin jump, the two shields) for the state
  * bits set in the kart's 64-bit flag word. */
 
 void KartFx_DispatchByStateBits(DrawEffect *owner, KartFxState *fx, ItemEffectBus *bus, int active)
@@ -4480,7 +4486,7 @@ void KartFx_DispatchByStateBits(DrawEffect *owner, KartFxState *fx, ItemEffectBu
         fx->mutekiCooldown--;
     }
     if (active && (bus->mask & 0x100ULL)) {
-        e = DrawEffect_SpawnDirect(DrawEffect_Cb_BurstSpawner_Bind6Then4or5);
+        e = DrawEffect_SpawnDirect(DrawEffect_Cb_RefreshSpawner);
         if (e != 0) {
             e->work.driver = fx->kart;
         }
@@ -4491,24 +4497,24 @@ void KartFx_DispatchByStateBits(DrawEffect *owner, KartFxState *fx, ItemEffectBu
             fx->coinJump->work.driver = fx->kart;
         }
     }
-    if ((bus->mask & 0x40ULL) && fx->burnoutA == 0) {
-        fx->burnoutA = DrawEffect_SpawnDirect(KartFx_BurnoutChargeTick);
-        if (fx->burnoutA != 0) {
-            fx->burnoutA->work.driver = fx->kart;
-            fx->burnoutA->work.child = (unsigned char *)owner;
+    if ((bus->mask & 0x40ULL) && fx->shield == 0) {
+        fx->shield = DrawEffect_SpawnDirect(KartFx_ShieldTick);
+        if (fx->shield != 0) {
+            fx->shield->work.driver = fx->kart;
+            fx->shield->work.child = (unsigned char *)owner;
         }
     }
-    if ((bus->mask & 0x400ULL) && fx->burnoutB == 0) {
-        fx->burnoutB = DrawEffect_SpawnDirect(KartFx_BurnoutChargeTick);
-        if (fx->burnoutB != 0) {
-            fx->burnoutB->variant = 1;
-            fx->burnoutB->work.driver = fx->kart;
-            fx->burnoutB->work.child = (unsigned char *)owner;
+    if ((bus->mask & 0x400ULL) && fx->reflectShield == 0) {
+        fx->reflectShield = DrawEffect_SpawnDirect(KartFx_ShieldTick);
+        if (fx->reflectShield != 0) {
+            fx->reflectShield->variant = 1;
+            fx->reflectShield->work.driver = fx->kart;
+            fx->reflectShield->work.child = (unsigned char *)owner;
         }
     }
 }
 
-/* DrawEffect::Cb_KartVfx_Bind1_Damage (0x800B6534): kart-attached damage
+/* DrawEffect_Cb_KartVfx_Bind1_Damage (0x800B6534): kart-attached damage
  * billboard (resource 1) floated 5 units above the kart root and pulled
  * 2.5*scale towards the camera. */
 
@@ -4546,7 +4552,7 @@ void DrawEffect_Cb_KartVfx_Bind1_Damage(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect::Cb_MutekiStar_VfxB (0x800B61D4): companion sparkle that orbits
+/* DrawEffect_Cb_MutekiStar_VfxB (0x800B61D4): companion sparkle that orbits
  * the kart in a random direction while rising, breathing in and out. */
 void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self)
 {
@@ -4606,7 +4612,7 @@ void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect::Cb_MutekiStar_VfxA (0x800B5E68): star-power sparkle (resource
+/* DrawEffect_Cb_MutekiStar_VfxA (0x800B5E68): star-power sparkle (resource
  * 3) bound to one of three random joints. It rises from a lagging anchor
  * that chases the kart, spinning, and scales in and out over its life. */
 
@@ -4680,14 +4686,14 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self)
+void DrawEffect_Cb_RefreshSpawner(DrawEffect *self)
 {
     DrawEffect *child;
     int i;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        child = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind6_YawZ);
+        child = DrawEffect_SpawnDirect(DrawEffect_Cb_RefreshBand);
         if (child != 0) {
             child->work.driver = self->work.driver;
         }
@@ -4696,7 +4702,7 @@ void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self)
     case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {
             for (i = 0; i < 2; i++) {
-                child = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind4or5_Variant);
+                child = DrawEffect_SpawnDirect(DrawEffect_Cb_Refresh);
                 if (child != 0) {
                     child->variant = (unsigned char)i;
                     child->work.driver = self->work.driver;
@@ -4710,11 +4716,11 @@ void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect::Cb_KartVfx_Bind4or5_Variant (0x800B5B00): short kart flash
- * (resource 4 or 5 by variant) that fades in/out over 21 frames and sits
+/* DrawEffect_Cb_Refresh (0x800B5B00): a short refresh flash
+ * (resource 4 or 5 [refresh1/2.dat] by variant) that fades in/out over 21 frames and sits
  * slightly in front of the kart toward the camera. */
 
-void DrawEffect_Cb_KartVfx_Bind4or5_Variant(DrawEffect *self)
+void DrawEffect_Cb_Refresh(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -4771,11 +4777,11 @@ void DrawEffect_Cb_KartVfx_Bind4or5_Variant(DrawEffect *self)
     }
 }
 
-/* DrawEffect::Cb_KartVfx_Bind6_YawZ (0x800B5930): one-shot kart ring
- * (resource 6) that grows, spins around the kart yaw and rises over 45
+/* DrawEffect_Cb_RefreshBand (0x800B5930): the one-shot refresh band
+ * (resource 6 [refresh_obi.dat]) that grows, spins around the kart yaw and rises over 45
  * frames, fading in over the first 10% and out over the last 30%. */
 
-void DrawEffect_Cb_KartVfx_Bind6_YawZ(DrawEffect *self)
+void DrawEffect_Cb_RefreshBand(DrawEffect *self)
 {
     float s;
 
@@ -4917,8 +4923,8 @@ void DrawEffect::ReleaseCallbackResources()
     KartFx_Release(&fx->trail, 1);
     KartFx_Release(&fx->coinJump, 1);
     KartFx_Release(&fx->effect88, 1);
-    KartFx_Release(&fx->burnoutA, 1);
-    KartFx_Release(&fx->burnoutB, 1);
+    KartFx_Release(&fx->shield, 1);
+    KartFx_Release(&fx->reflectShield, 1);
     ReleaseTrailGroup(fx);
     KartFx_Release(&fx->flamePair, 1);
     KartFx_Release(&fx->starAura, 1);
@@ -4975,7 +4981,7 @@ void DrawEffect::SetPendingTireStrength(float value)
  * KartFx_MasterTick, 0x800B510C..0x800B53BC: per-frame driver of the kart
  * effect block at kart+0xCC. State 0 seeds the previous root position; state 1
  * computes the local-space offset and per-frame travel, gates the effects on
- * distance/height, spawns the boost-charge icon and the drift sparks and runs
+ * distance/height, spawns the swing effect and the dash lines and runs
  * the five effect dispatch groups.
  */
 
@@ -5022,7 +5028,7 @@ void KartFx_MasterTick(DrawEffect *self)
         }
         if (enabled && fx->kart->chargeIconPending != 0) {
             fx->kart->chargeIconPending = 0;
-            eff = DrawEffect_SpawnDirect(KartFx_BoostChargeIconTick);
+            eff = DrawEffect_SpawnDirect(KartFx_SwingTick);
             if (eff != 0) {
                 eff->work.driver = fx->kart;
             }
@@ -5032,7 +5038,7 @@ void KartFx_MasterTick(DrawEffect *self)
                 fx->sparkAccum += 0.2f * fx->speed;
                 while (1.0f <= fx->sparkAccum) {
                     fx->sparkAccum -= 1.0f;
-                    eff = DrawEffect_SpawnDirect(KartFx_DriftSparkParticleTick);
+                    eff = DrawEffect_SpawnDirect(KartFx_DashLineTick);
                     if (eff != 0) {
                         eff->work.driver = fx->kart;
                     }
