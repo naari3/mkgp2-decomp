@@ -153,31 +153,31 @@ int clCSPartsYNWindow::GetCursor() {
     return this->cur;
 }
 
-void clCSPartsYNWindow::DrawSprite(int idx, int id, int flags, float x, float y, float sx, float sy, float c0,
-                                   float c1, float c2, float c3) {
-    if (idx < 0 || idx >= 2) {
+void clCSPartsYNWindow::DrawSprite(int slot, int id, int flags, float x, float y, float sx, float sy, float red,
+                                   float green, float blue, float alpha) {
+    if (slot < 0 || slot >= 2) {
         return;
     }
-    Draw2D_SpriteScaledRGBA(this->obj, x * this->slots[idx].scx + this->slots[idx].ox,
-                            y * this->slots[idx].scy + this->slots[idx].oy, sx * this->slots[idx].scx,
-                            sy * this->slots[idx].scy, c0 * this->slots[idx].red, c1 * this->slots[idx].green,
-                            c2 * this->slots[idx].blue, c3 * this->slots[idx].alpha, id, flags);
+    Draw2D_SpriteScaledRGBA(this->obj, x * this->slots[slot].scx + this->slots[slot].ox,
+                            y * this->slots[slot].scy + this->slots[slot].oy, sx * this->slots[slot].scx,
+                            sy * this->slots[slot].scy, red * this->slots[slot].red, green * this->slots[slot].green,
+                            blue * this->slots[slot].blue, alpha * this->slots[slot].alpha, id, flags);
 }
 
-void clCSPartsYNWindow::DrawText(int idx, const char *fmt, float x, float y, float sx, float sy, float c0,
-                                 float c1, float c2, float c3, ...) {
-    if (idx < 0 || idx >= 2) {
+void clCSPartsYNWindow::DrawText(int slot, const char *fmt, float x, float y, float sx, float sy, float red,
+                                 float green, float blue, float alpha, ...) {
+    if (slot < 0 || slot >= 2) {
         return;
     }
     char buf[256] = { 0 };
     va_list ap;
-    va_start(ap, c3);
+    va_start(ap, alpha);
     vsprintf(buf, fmt, ap);
     va_end(ap);
-    Draw2D_TextF1ScaledRGBA(this->obj, x * this->slots[idx].scx + this->slots[idx].ox,
-                            y * this->slots[idx].scy + this->slots[idx].oy, sx * this->slots[idx].scx,
-                            sy * this->slots[idx].scy, c0 * this->slots[idx].red, c1 * this->slots[idx].green,
-                            c2 * this->slots[idx].blue, c3 * this->slots[idx].alpha, buf);
+    Draw2D_TextF1ScaledRGBA(this->obj, x * this->slots[slot].scx + this->slots[slot].ox,
+                            y * this->slots[slot].scy + this->slots[slot].oy, sx * this->slots[slot].scx,
+                            sy * this->slots[slot].scy, red * this->slots[slot].red, green * this->slots[slot].green,
+                            blue * this->slots[slot].blue, alpha * this->slots[slot].alpha, buf);
 }
 
 /* One frame of the window by mode (YNWindowMode above): the buttons grow in
