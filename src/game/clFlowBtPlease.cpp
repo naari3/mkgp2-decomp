@@ -333,6 +333,9 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
 
 static int WaitSync(clFlowBtPlease *self);
 
+/* The versus "please wait" screen: course backdrop and title, mirror mark for
+ * reverse rounds, and a name plate with the driver for every linked cabinet
+ * in this machine's group. */
 clFlowBtPlease::clFlowBtPlease() {
     world = new clCamera("cone.dat");
     lights = new LObjList("cone.dat", 0);
@@ -421,12 +424,15 @@ clFlowBtPlease::~clFlowBtPlease() {
     delete lights;
 }
 
+/* A plate's waiting mark goes away once that cabinet has reached this step.
+ * Waits 300 frames, then for every cabinet to sync, then fades out and
+ * starts the race timer. */
 int clFlowBtPlease::Update() {
     int i;
     for (i = 0; i < 4; ++i) {
         PcbLinkSlot *slot = PcbSlot_GetByIndex(i);
         if ((int)slot->hdr.bytes.head.role == g_localPcbRole &&
-            (PCB_HDR_SCENE(slot->hdr.word) == 0x27 || PCB_HDR_SCENE(slot->hdr.word) == 0x28)) {
+            (PCB_HDR_SCENE(slot->hdr.word) == FLOW_BT_PLEASE || PCB_HDR_SCENE(slot->hdr.word) == FLOW_BT_PLEASE + 1)) {
             if (players[i]) {
                 players[i]->hideMark = 1;
             }
