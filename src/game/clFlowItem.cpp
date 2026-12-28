@@ -50,6 +50,7 @@ struct ItemGridState {
     ~ItemGridState();
     void Update();
     void InitSprites();
+    void InitializeItem(PlayerData *player, int *ids, int i);
     void PresentationParams();
     void SetTextAlpha(int alpha);
     void DrawGrid();
@@ -259,7 +260,7 @@ inline void ItemGridState::SetTextAlpha(int alpha) {
         texts[i][3]->color = color;
     }
 }
-static inline void InitializeGridItem(ItemGridState *self, PlayerData *player, int *ids, int i) {
+inline void ItemGridState::InitializeItem(PlayerData *player, int *ids, int i) {
     int id;
     unsigned char found;
     if(ItemUnlock_Contains(player->selected[i])==1) {
@@ -280,8 +281,8 @@ static inline void InitializeGridItem(ItemGridState *self, PlayerData *player, i
         }
     } else id=player->selected[i];
     ids[i]=id;
-    self->itemIndices[i]=id;
-    self->resources[i]=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,id),0);
+    itemIndices[i]=id;
+    resources[i]=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,id),0);
 }
 inline unsigned char RefillChoice::ChoiceOccupied() {
     unsigned char occupied = 0;
@@ -607,7 +608,7 @@ ItemGridState::ItemGridState() {
     PlayerData *player=&g_playerData;
     ids[0]=player->selected[0]; ids[1]=player->selected[1]; ids[2]=player->selected[2];
     for(i=0;i<3;++i) {
-        InitializeGridItem(this,player,ids,i);
+        InitializeItem(player,ids,i);
     }
 }
 
