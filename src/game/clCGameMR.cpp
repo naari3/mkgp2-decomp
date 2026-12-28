@@ -316,13 +316,6 @@ inline void ShotVec::Zero() { x = y = z = 0.0f; }
 #define CGAMECOIN_MR
 #include "game/CGameCoin.hpp"
 
-struct JointSet {
-    clNormal3D *a;
-    clNormal3D *b;
-    void **ja;
-    void **jb;
-    int count;
-};
 #include "game/types/clSea.h"
 #include "game/types/clRipple.h"
 #include "game/BootDispatcher.h"
@@ -435,19 +428,19 @@ clCGameMR::clCGameMR() {
     sea = new clSea;
     ripple = new clRipple;
     goalLine = new GoalSegment(-150.37912f, -195.0f, 752.06f, -184.21106f, -195.0f, 842.5418f);
-    slots = (SuikaSlot *)AllocArray(sizeof(JointSet) * 3);
+    slots = (SuikaSlot *)AllocArray(sizeof(SuikaSlot) * 3);
     for (unsigned int i = 0; i < 3; i++) {
-        JointSet *s = (JointSet *)&slots[i];
-        s->a = new clNormal3D(s_jointSets[i].model, 0);
-        s->a->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-        s->b = new clNormal3D(s_jointSets[i].setModel, 0);
-        s->b->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        SuikaSlot *s = &slots[i];
+        s->objA = new clNormal3D(s_jointSets[i].model, 0);
+        s->objA->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        s->objB = new clNormal3D(s_jointSets[i].setModel, 0);
+        s->objB->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         s->count = s_jointSets[i].count;
-        s->ja = (void **)AllocArray(s->count * 4);
-        s->jb = (void **)AllocArray(s->count * 4);
+        s->bufA = (HSD_JObj **)AllocArray(s->count * 4);
+        s->bufB = (HSD_JObj **)AllocArray(s->count * 4);
         for (int j = 0; j < s->count; j++) {
-            s->ja[j] = s->a->ResolveJointByName(s_jointSets[i].joints[j * 2]);
-            s->jb[j] = s->b->ResolveJointByName(s_jointSets[i].joints[j * 2 + 1]);
+            s->bufA[j] = s->objA->ResolveJointByName(s_jointSets[i].joints[j * 2]);
+            s->bufB[j] = s->objB->ResolveJointByName(s_jointSets[i].joints[j * 2 + 1]);
         }
     }
     coinBurst = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
