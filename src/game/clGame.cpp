@@ -4330,7 +4330,9 @@ typedef struct RaceKartSlot {
 }
 #include "game/bitread/TaPassword.h"
 extern "C" {
-RaceKartSlot g_raceKartSlots[8];
+/* The karts of a race. */
+enum { RACE_KART_SLOTS = 8 };
+RaceKartSlot g_raceKartSlots[RACE_KART_SLOTS];
 /* The unit's small zero data, 0x806D1258..0x806D12E8, in address order; the
  * rest of the game reads most of it. The singleton pointer and the last
  * three follow the class below. */
@@ -6059,7 +6061,7 @@ void RaceSlot_ResetAll(void)
 {
     int i;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < RACE_KART_SLOTS; i++) {
         g_raceKartSlots[i].driverId = -1;
         g_raceKartSlots[i].charId = -1;
         g_raceKartSlots[i].unused08 = 1;
@@ -6086,7 +6088,7 @@ void RaceSlot_ResetAll(void)
 
 int RaceSlot_InitSlot(int i, int driver, int chara, int unused08, int unused0C)
 {
-    if (i < 0 || i >= 8) {
+    if (i < 0 || i >= RACE_KART_SLOTS) {
         return 0;
     }
     if (driver < 0 || driver >= 8) {
@@ -6105,7 +6107,7 @@ int RaceSlot_InitSlot(int i, int driver, int chara, int unused08, int unused0C)
 
 int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v)
 {
-    if (i < 0 || i >= 8) {
+    if (i < 0 || i >= RACE_KART_SLOTS) {
         return 0;
     }
     if (slot < 0 || slot >= 3) {
@@ -6117,7 +6119,7 @@ int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v)
 
 int RaceSlot_SetDriverPtr(int i, struct KartDriver *driver)
 {
-    if (i < 0 || i >= 8) {
+    if (i < 0 || i >= RACE_KART_SLOTS) {
         return 0;
     }
     g_raceKartSlots[i].driver = driver;
@@ -6126,7 +6128,7 @@ int RaceSlot_SetDriverPtr(int i, struct KartDriver *driver)
 
 struct KartDriver *RaceSlot_GetDriverPtr(int i)
 {
-    if (i < 0 || i >= 8) {
+    if (i < 0 || i >= RACE_KART_SLOTS) {
         return 0;
     }
     return g_raceKartSlots[i].driver;
@@ -6134,7 +6136,7 @@ struct KartDriver *RaceSlot_GetDriverPtr(int i)
 
 int RaceSlot_GetDriverId(int i)
 {
-    if (i < 0 || i >= 8) {
+    if (i < 0 || i >= RACE_KART_SLOTS) {
         return -1;
     }
     return g_raceKartSlots[i].driverId;
@@ -6142,7 +6144,7 @@ int RaceSlot_GetDriverId(int i)
 
 int GetKartSlotCharId(int i)
 {
-    if (i < 0 || i >= 8) {
+    if (i < 0 || i >= RACE_KART_SLOTS) {
         return -1;
     }
     return g_raceKartSlots[i].charId;
@@ -6188,7 +6190,7 @@ int GetKartStartSlot(int driver)
     if (driver <= -1 || driver >= 6) {
         return -1;
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < RACE_KART_SLOTS; i++) {
         if (driver == g_raceKartSlots[i].driverId) {
             return i;
         }
@@ -6489,7 +6491,7 @@ void *GetDisplayContext(int i)
 
 static inline void KartSlot_Set(int i, int driver, int chr)
 {
-    if (i < 0 || i >= 8 || chr < 0 || chr >= 15) {
+    if (i < 0 || i >= RACE_KART_SLOTS || chr < 0 || chr >= 15) {
         return;
     }
     g_raceKartSlots[i].driverId = driver;
