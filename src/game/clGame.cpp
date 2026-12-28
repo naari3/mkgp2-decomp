@@ -4479,7 +4479,7 @@ clGame::clGame() {
     g_roundItemChoices[2] = ITEM_BANANA;
     g_lakituStartAnimDone = 0;
     g_autoAccelerate = 0;
-    g_itemChoiceMode = 1;
+    g_itemChoiceMode = ITEMCHOICE_THREE;
     g_gameMode = GAMEMODE_GP;
     g_isCommHost = 0;
     g_currentSceneState = 2;
@@ -5907,7 +5907,7 @@ static const NameCharacterSets sCharacterSets[10] = {
 /* --- owned .sdata 0x806CF100..0x806CF130 --- */
 int g_cupId = CUP_MR;
 int SetCourseParams_data_806CF10C = -1;
-int g_itemChoiceMode = 1;
+int g_itemChoiceMode = ITEMCHOICE_THREE;
 int g_currentSceneState = 2;
 int g_kartVariant = -1;
 int g_kartStartSlot = -1;

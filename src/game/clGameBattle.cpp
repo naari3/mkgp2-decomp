@@ -345,7 +345,7 @@ void VSMode_Init(void* self_)
             g_carObjects[i]->itemSelect = g_itemSelects[i];
             ItemSelect* select = g_itemSelects[i];
             g_carObjects[i]->GetDriver()->itemSelect = select;
-            if (g_itemChoiceMode == 1) {
+            if (g_itemChoiceMode == ITEMCHOICE_THREE) {
                 g_itemSelects[i]->AddSlotItem(peer->info.items[0], 1);
                 g_itemSelects[i]->AddSlotItem(peer->info.items[1], 1);
                 g_itemSelects[i]->AddSlotItem(peer->info.items[2], 1);
@@ -411,7 +411,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
     for (int i = 0; i < 4; ++i) {
         if (g_itemSelects[i])
-            for (int slot = 0; slot < (g_itemChoiceMode == 1 ? 3 : 5); ++slot) {
+            for (int slot = 0; slot < (g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5); ++slot) {
                 unsigned char item = g_itemSelects[i]->GetSlotItemId(slot);
                 if (item) {
                     PreloadItemResources(item);

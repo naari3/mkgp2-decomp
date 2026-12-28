@@ -86,7 +86,10 @@ extern int g_gameMode;
 extern unsigned char g_gameOverReturned;
 extern int g_raceRewardItem;
 extern unsigned char g_isCommHost;
-extern int g_itemChoiceMode; /* 1: three item choices (always, outside the debug menu); else five */
+/* g_itemChoiceMode: ITEMCHOICE_THREE (always, outside the debug menu)
+ * gives three item choices, anything else five. */
+enum { ITEMCHOICE_THREE = 1 };
+extern int g_itemChoiceMode;
 extern int g_kartStartSlot;
 extern int g_kartVariant; /* enum KartType of the player's kart */
 extern unsigned char g_lakituStartAnimDone;
