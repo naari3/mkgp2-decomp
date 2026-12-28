@@ -37,8 +37,6 @@ struct HSD_JObj;
 #include "game/TextRenderer_Draw.h"
 #include "game/BootDispatcher.h"
 }
-/* Declaration order below is load-bearing: it decides the register colouring of the three stat loops. */
-
 /* .data 0x8049AA58..0x8049ACB0 (the last 0x20 bytes are the switch table
  * the compiler generates for clFlowChara::Update). */
 struct FrameParam {
