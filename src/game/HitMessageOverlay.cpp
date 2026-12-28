@@ -22,6 +22,7 @@
 #include "game/types/PhotoResTable.h"
 
 #include "game/types/KartDriver.h"
+#include "game/types/RaceContextSlot.h"
 #include "game/types/clCounters.h"
 #include "game/types/ResCtrl.h"
 
@@ -104,6 +105,9 @@ inline void clFloatCounter::TickTween() {
     }
 }
 
+/* Draws the message while one is shown: it slides down over 16 frames and
+ * sways, its glow and photo, emblem and name in front, the burst blinking
+ * every 20 frames; at frame 166 it slides back up and is gone at 182. */
 extern "C" int HitMessageOverlay_FrameUpdate()
 {
     ResCtrl c;
@@ -203,6 +207,12 @@ extern "C" int HitMessageOverlay_FrameUpdate()
     return 1;
 }
 
+/* src hit this cabinet's player dst (another cabinet's kart or a CPU, not
+ * the player itself): shows who it was. In a grand prix that is the
+ * player's camera photo, name and emblem once a photo was taken, in versus
+ * the entry of that cabinet's player (FaceEffect_GetSlotRes); otherwise,
+ * and for a CPU, the character's name. With playSe, src's character sound
+ * plays. 1 when shown. */
 extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned char playSe)
 {
     int nameRes;
@@ -227,30 +237,30 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
     PhotoResTable photos = { { 11008, 11009, 11010, 11011 } };
     set = src->slot;
     if (g_gameMode == GAMEMODE_GP) {
-        if (set != 6 && g_namCamPhotoTaken == 1) {
+        if (set != RACESLOT_CPU_KART && g_namCamPhotoTaken == 1) {
             nameRes = FaceEffect_GetNameRes(set, src->chara, 1);
             g_hitMessagePhotoRes = photos.res[set];
             g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(set);
             g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(nameRes) == 1 ? 1 : 0) + 1;
         } else {
-            nameRes = FaceEffect_GetNameRes(6, src->chara, 1);
+            nameRes = FaceEffect_GetNameRes(RACESLOT_CPU_KART, src->chara, 1);
             g_hitMessagePhotoRes = -1;
             g_hitMessageEmblemRes = -1;
             g_hitMessageScaleIndex = 0;
         }
     }
     if (g_gameMode == GAMEMODE_VS) {
-        if (set != 6) {
+        if (set != RACESLOT_CPU_KART) {
             if (FaceEffect_GetSlotRes(&g_hitMessagePhotoRes, &nameRes, &g_hitMessageEmblemRes, set,
                                       src->chara) == 0) {
-                nameRes = FaceEffect_GetNameRes(6, src->chara, 0);
+                nameRes = FaceEffect_GetNameRes(RACESLOT_CPU_KART, src->chara, 0);
                 g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(src->slot);
                 g_hitMessageScaleIndex = 0;
             } else {
                 g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(nameRes) == 1 ? 1 : 0) + 1;
             }
         } else {
-            nameRes = FaceEffect_GetNameRes(6, src->chara, 1);
+            nameRes = FaceEffect_GetNameRes(RACESLOT_CPU_KART, src->chara, 1);
             g_hitMessagePhotoRes = -1;
             g_hitMessageEmblemRes = -1;
             g_hitMessageScaleIndex = 0;

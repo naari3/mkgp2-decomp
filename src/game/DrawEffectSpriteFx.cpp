@@ -5,6 +5,7 @@
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
 #include "game/types/Matrix44.h"
+#include "game/types/RaceContextSlot.h"
 #include "game/types/math_fns.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
@@ -702,11 +703,11 @@ static inline void NameSprites_Select(int *ids, KartDriver *driver) {
         int slot = driver->slot;
         if (g_gameMode == GAMEMODE_GP) {
             if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamPhotoTaken &&
-                slot != 6) {
+                slot != RACESLOT_CPU_KART) {
                 ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 0);
                 ids[1] = lines[slot];
             }
-        } else if (g_gameMode == GAMEMODE_VS && slot != 6 &&
+        } else if (g_gameMode == GAMEMODE_VS && slot != RACESLOT_CPU_KART &&
                    PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed) {
             ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 1);
             ids[1] = lines[slot];
