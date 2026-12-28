@@ -1293,11 +1293,11 @@ unsigned char JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
     }
     depth = 0;
     for (jobj = root; jobj; jobj = next) {
-        if (!(HSD_JObjGetFlags(jobj) & 0x10)) {
+        if (!(HSD_JObjGetFlags(jobj) & JOBJ_HIDDEN)) {
             for (dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DNext__DList_Bounds(dobj)) {
                 DObj_ExtendBounds(jobj, dobj, min, max);
             }
-            if (!(HSD_JObjGetFlags(jobj) & 0x1000)) {
+            if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE)) {
                 next = HSD_JObjGetChild(jobj);
                 if (next) {
                     ++depth;
