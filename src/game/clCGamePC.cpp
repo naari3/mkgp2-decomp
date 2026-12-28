@@ -320,29 +320,6 @@ clCGamePC::clCGamePC() {
     SetResourceLoadingFlag(1);
 }
 
-/* ref_DEC follows the canonical HSD object.h inline. */
-static inline int BiribiriRefDec(BiribiriLight *obj) {
-    unsigned char unreferenced;
-    if ((unreferenced = (obj->references == (unsigned short)0xFFFF))) {
-        return unreferenced;
-    }
-    return obj->references-- == 0;
-}
-
-static inline void BiribiriLightDelete(BiribiriLight *obj) {
-    if (obj) {
-        obj->info->release(obj);
-        obj->info->destroy(obj);
-    }
-}
-
-static inline void BiribiriLightUnref(BiribiriLight *obj) {
-    if (obj && BiribiriRefDec(obj)) {
-        BiribiriLightDelete(obj);
-    }
-}
-
-
 static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
     if (obstacles) {
         int i;
@@ -372,7 +349,7 @@ clCGamePC::~clCGamePC() {
             delete this->shadow;
         }
         if (this->lights) {
-            BiribiriLightUnref(this->lights);
+            HsdRef_Unref(this->lights);
         }
         delete this->environment;
         delete this->hud;
