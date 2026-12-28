@@ -93,6 +93,8 @@ public:
     void SetSpeed(float min, float max);
     void Notify();
     float LapBonus(int kart);
+
+    KartVisual *UpdateTerrainColors(const Matrix44 &mat);
 };
 }
 

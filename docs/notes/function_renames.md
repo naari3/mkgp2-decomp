@@ -5493,3 +5493,5 @@ its kind (2 or 3, from the request's flags) and its error code.
 - 2026-12-28 fakematch thread: `CatchUpBonus` -> `clEnemyThinkBoxGrandPrix::CatchUpBonus` (?, clEnemyThinkBox.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `HoldBackBonus` -> `clEnemyThinkBoxGrandPrix::HoldBackBonus` (?, clEnemyThinkBox.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `UpdateTerrainColors` -> `clEnemyThink::UpdateTerrainColors` (?, clEnemyThink.cpp): member instead of a free function taking the object.

@@ -200,7 +200,6 @@ static inline void TransformPoint(const Matrix44 &mat, float x, float y, float z
     *dst++ = mat.m[3][2] + (z * mat.m[2][2] + (x * mat.m[0][2] + y * mat.m[1][2]));
 }
 
-static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat);
 static void HalfStep(clEnemyThink *self, Vec &velocity);
 /* A computer kart's frame: the posture and drive step set the speed range,
  * yaw bias and whether it may turn; warp zones are taken (on Yoshi Island
@@ -299,7 +298,7 @@ void clEnemyThink::Update() {
     float angular = this->run->GetAngularVelocity();
     this->driver->ItemStateMachine_Timed(0, angular, speed);
     Vec offset;
-    KartVisual *visual = UpdateTerrainColors(this, mat);
+    KartVisual *visual = UpdateTerrainColors(mat);
     const Vec *offsetData = &sKartAttachOffset;
     offset = *offsetData;
     TransformOffset(&mat, &offset);
@@ -746,11 +745,11 @@ void clEnemyThink::UpdateItemEffects() {
  * deferred inliner expands into their caller, but each is still compiled
  * here, so their literals (0.5f, then 1.0f and 10.0f) are pooled right
  * after Respond's, as in the target. */
-static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat) {
+KartVisual *clEnemyThink::UpdateTerrainColors(const Matrix44 &mat) {
     Vec left, right, normal;
     unsigned int color;
     float ground;
-    KartVisual *visual = self->visual.get();
+    KartVisual *visual = this->visual.get();
     visual->SetTireStrengthAndRate(0.0f, 1.0f);
     int leftColor = 0;
     int rightColor = 0;
