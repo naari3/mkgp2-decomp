@@ -411,6 +411,15 @@ void UpdateRemoteIcons(clFlowCourse *self, float &pageX);
 }
 #include "game/clFlowCourseBanner.h"
 void TickDecision(clFlowCourse *self);
+/* One frame of the course select (16 courses on two pages of 8, only the
+ * first page while firstHalfOnly): STATE_INTRO brings the rows in;
+ * STATE_SELECT moves the choice with the wheel (the page scrolls between the
+ * eighth and ninth course, STATE_SCROLL_NEXT / PREV), holding the CANCEL
+ * button picks the reverse course, and TickDecision decides; in versus
+ * STATE_VS_SYNC then waits for the linked cabinets, takes the course they
+ * agreed on and goes on to FLOW_ITEM with a card or FLOW_ROULETTE without,
+ * and STATE_VS_SHOW_PICK moves the chosen row to the middle; STATE_EXIT
+ * returns the next flow. Returns -1 until then. */
 int clFlowCourse::Update() {
     using course_update::CourseLayout;
     using course_update::g_playerData;
