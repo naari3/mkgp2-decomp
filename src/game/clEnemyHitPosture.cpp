@@ -180,7 +180,7 @@ void clEnemyHitSmall::Update() {
     }
     ang = g_enemyHitSmallAngle * f;
     m.SetRotationX(ang);
-    m.Mul(rot);
+    m *= rot;
     rot = m;
     LiftForRoll(ang);
 }
@@ -200,7 +200,7 @@ void clEnemyHitMedium::Update() {
     Matrix44 m;
     float ang = g_enemyHitMediumAngle * ((float)(60 - timer) / 60.0f);
     m.SetRotationX(ang);
-    m.Mul(rot);
+    m *= rot;
     rot = m;
     LiftForRoll(ang);
 }
@@ -220,7 +220,7 @@ void clEnemyHitLarge::Update() {
     Matrix44 m;
     float ang = g_enemyHitLargeAngle * ((float)(90 - timer) / 90.0f);
     m.SetRotationX(ang);
-    m.Mul(rot);
+    m *= rot;
     rot = m;
     LiftForRoll(ang);
 }
@@ -243,7 +243,7 @@ void clEnemyHitFuttobi::Update() {
     angle = g_enemyHitFuttobiAngle;
     f = (1.0f / 60.0f) * (float)(60 - timer);
     m.SetRotationX(angle * f);
-    m.Mul(rot);
+    m *= rot;
     rot = m;
     {
         float s = sinf(Scaled(f, 3.1415927f));
@@ -286,7 +286,7 @@ void clEnemyHitGaraga::Update() {
         scale -= 0.8f * (h / 16.0f);
     }
     m.SetRotationY(ang);
-    m.Mul(rot);
+    m *= rot;
     rot = m;
     rot.m[0][0] *= scale;
     rot.m[0][1] *= scale;
@@ -366,7 +366,7 @@ unsigned char clEnemyHitSlip::IsDone() { return 1; }
 void clEnemyHitSlip::Update() {
     Matrix44 m;
     m.SetRotationY((1.0f / 60.0f) * (g_enemyHitSlipAngle * (float)(60 - timer)));
-    m.Mul(rot);
+    m *= rot;
     rot = m;
 }
 

@@ -68,27 +68,34 @@ struct Matrix44 {
         m[2][0] = s;
         m[2][2] = c;
     }
-    /* this = this * b */
-    void Mul(const Matrix44 &b)
+    static float RowTimesColumn(const float *row, const float *column)
     {
-        float r[16];
-        float *t = r;
-        int j;
+        float value = row[0] * column[0];
+        value += row[1] * column[4];
+        value += row[2] * column[8];
+        value += row[3] * column[12];
+        return value;
+    }
+    /* this = this * b */
+    Matrix44 &operator*=(const Matrix44 &b)
+    {
+        Matrix44 result;
+        float *output = result.v;
+        const float *right = b.v;
         int n = 0;
-        int i;
-        for (i = 0; i < 4; i++) {
-            for (j = 0; j < 4; j++) {
-                float s = v[n + 0] * b.v[j];
-                s += v[n + 1] * b.v[4 + j];
-                s += v[n + 2] * b.v[8 + j];
-                s += v[n + 3] * b.v[12 + j];
-                t[n + j] = s;
+        for (int i = 0; i < 4; i++) {
+            const float *row = &v[n];
+            const float *column = right;
+            for (int j = 0; j < 4; j++, column++) {
+                float value = RowTimesColumn(row, column);
+                output[n + j] = value;
             }
             n += 4;
         }
-        for (i = 0; i < 16; i++) {
-            v[i] = t[i];
+        for (int i = 0; i < 16; i++) {
+            v[i] = result.v[i];
         }
+        return *this;
     }
 #endif
 };
