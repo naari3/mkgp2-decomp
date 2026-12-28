@@ -3,6 +3,7 @@
 
 #include "game/ItemOrbitInline.h"
 #include "game/Item.h"
+#include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
 #include "game/types/ItemWorkCommon.h"
 
@@ -35,6 +36,23 @@ static inline void Item_ReturnToOwner(ItemObject *item, float *tether, float *te
     }
     if (Item_AdvanceTetherToJoint13(*tetherScale, yaw, pitch, item, tether)) {
         Item_Finish(item);
+    }
+}
+
+/* A reaction that drops the item to `targetHeight` above the ground while it
+ * fades; `height` is kept across the frames. */
+static inline void Item_DropAndFade(ItemObject *item, float *height, float scale, float targetHeight)
+{
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        ItemObject_GetGroundTypeAt(item->position, height, 0);
+        *height = item->position.y - *height;
+        item->step++;
+    case ITEM_STEP_RUN:
+        Item_EaseScale(item, scale);
+        Item_AdvanceProjectileSimple(targetHeight, 1.0f, item, height);
+        Item_FadeOut(item, 0.1f);
+        break;
     }
 }
 

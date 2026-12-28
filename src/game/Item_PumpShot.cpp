@@ -1,5 +1,6 @@
 /* 0x80113F30..0x80115474: the pump (ITEM_PUMP, it_w_09_pump.dat) and its
  * shot. */
+#include "game/ItemReactInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
@@ -600,15 +601,5 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Time is up: drops to the ground and fades. */
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
-        self->step++;
-    case ITEM_STEP_RUN:
-        Item_EaseScale(self, 3.0f);
-        Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY);
-        Item_FadeOut(self, 0.1f);
-        break;
-    }
+    Item_DropAndFade(self, &sub->u14.groundY, 3.0f, 15.0f);
 }

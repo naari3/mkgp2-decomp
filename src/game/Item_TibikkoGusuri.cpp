@@ -269,15 +269,5 @@ static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub) 
 
 /* Out of time: settles on the ground and fades. */
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
-        self->step++;
-    case ITEM_STEP_RUN:
-        Item_EaseScale(self, 2.0f);
-        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
-        Item_FadeOut(self, 0.1f);
-        break;
-    }
+    Item_DropAndFade(self, &sub->u14.groundY, 2.0f, 7.0f);
 }
