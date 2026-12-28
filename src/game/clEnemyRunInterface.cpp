@@ -839,9 +839,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
         turn *= turn;
         set_vector(callVec, dx, dy, dz);
         PSVECScale(&callVec, &callVec, turn * gain);
-        this->push.x += callVec.x;
-        this->push.y += callVec.y;
-        this->push.z += callVec.z;
+        this->push.Add(callVec);
     }
 
     len = this->push.Length();
@@ -982,9 +980,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
         if (Terrain_RaycastWall(&position, ep, &correction, &normal)) {
             correction.Sub(endpoint);
             correction.y = 0.0f;
-            position.x += correction.x;
-            position.y += correction.y;
-            position.z += correction.z;
+            position.Add(correction);
             original.SetTranslation(position.x, position.y, position.z);
             if (!applied) {
                 float length = correction.Length();
@@ -994,9 +990,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
                 else force *= 0.3f;
                 Vec3c push;
                 SetScaledWallVector(push, &normal, force);
-                collision.x += push.x;
-                collision.y += push.y;
-                collision.z += push.z;
+                collision.Add(push);
                 applied = 1;
             }
             wallHit = 1;
@@ -1112,9 +1106,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     reaction->SpawnHitEffect(this->previous.x, this->previous.y, this->previous.z, centerX, centerY, centerZ, 1.0f);
     if (!wallHit) {
         direction.Scale(-1.6f);
-        this->collision.x += direction.x;
-        this->collision.y += direction.y;
-        this->collision.z += direction.z;
+        this->collision.Add(direction);
     }
     {
         ApplyHitMovement(movement, this->position, this->previous, 1.0f);

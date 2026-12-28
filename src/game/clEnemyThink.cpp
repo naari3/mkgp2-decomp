@@ -493,9 +493,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         direction.x = 0.0f;
     } else {
         float scale = 1.0f / length;
-        direction.x *= scale;
-        direction.y *= scale;
-        direction.z *= scale;
+        direction.Scale(scale);
     }
     if (item == ITEM_NAZO_NO_TAMAGO) {
         int variants[3] = { ITEM_KINOKO_HOU_2_HIT, ITEM_TERESA, ITEM_BLACK_KOURA }; /* what the egg hatched into */

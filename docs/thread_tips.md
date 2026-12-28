@@ -15263,6 +15263,18 @@ cup selection (fits in Update, not in RefreshUnlocks, so it stays written out).
   bottom; clFlowNamcam's and clCSSceneAttract's rectangles; clScreenEffect;
   ApplyCollisionForce gain; DrawNamCamImage halfFovy, z.
 
+`tools/helpers/written_out_calls.py` lists functions whose whole body stands
+inside another function of the file, whatever the receiver and the arguments
+are called. On 12-28 about 80 of its hits, nearly every one tried, were calls:
+the Setup of G2DLoad's nodes in TPLHolder::Draw, StrPcb's level setters,
+clEffectSteering's uniform viscosity, setters in constructors, a debris spawn.
+Run it again after renaming or typing a file, since it compares member names.
+Vec3c's Set, Add, Sub and Scale fit where the statements are plain, not where
+the operands are other members of the same object (clEnemyRunInterface).
+Left: KartDriver::BlendRoots (4 lines), G2DSprite::SetCenter through SetPos
+(10), NokoNoko::SpawnHitEffect in TryHit (58), Mtx44_Translate through
+Matrix4_PreMultiplyTranslation (144).
+
 Tried with these and left (best line count): KartFx_ShieldTick with null tests
 (614 forms, 2), clCGame CupIndexAt (5,400, 9), LoadCam_ (12 more, 83),
 clMnCardT0::Start's const locals (13, 23), clEnemyRunInterface `previous.x` as a

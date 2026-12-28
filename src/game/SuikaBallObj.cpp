@@ -21,9 +21,7 @@ struct HSD_JObj;
  * its bounding box. */
 SuikaBallObj::SuikaBallObj(const char *file) {
     obj = 0;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
+    SetPos(0.0f, 0.0f, 0.0f);
     velocity.x = 0.0f;
     velocity.y = 0.0f;
     velocity.z = 0.0f;

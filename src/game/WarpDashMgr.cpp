@@ -270,9 +270,7 @@ int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
     float step;
     mgr = WarpDashMgr_GetInstance(this->mgrId);
     if (mgr == 0 || this->timer <= 0.0f || this->zone == -1) {
-        this->vel.x = 0.0f;
-        this->vel.y = 0.0f;
-        this->vel.z = 0.0f;
+        this->vel.Set(0.0f, 0.0f, 0.0f);
         if (this->state == WARPRUN_DRIVING) {
             this->state = WARPRUN_ENDED;
         } else {
@@ -321,9 +319,7 @@ clWarpAutoRun::clWarpAutoRun(bool id) {
     zone = -1;
     timer = 0.0f;
     mgrId = id;
-    vel.x = 0.0f;
-    vel.y = 0.0f;
-    vel.z = 0.0f;
+    vel.Set(0.0f, 0.0f, 0.0f);
 }
 
 clWarpAutoRun::~clWarpAutoRun() {}
@@ -379,9 +375,7 @@ static inline float WarpVec_Dot(const Vec3c &a, const Vec &b) {
 
 inline float WarpZone::PlaneDistance(float x, float y, float z) const {
     Vec3c p(x, y, z);
-    p.x -= node->corner[0].x;
-    p.y -= node->corner[0].y;
-    p.z -= node->corner[0].z;
+    p.Sub(node->corner[0]);
     return WarpVec_Dot(p, normal);
 }
 
@@ -414,9 +408,7 @@ extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox,
             const WarpZone *wz = &mgr->zones[zone];
             float t = wz->PlaneDistance(x, y, z);
             Vec3c d(wz->dir.x, wz->dir.y, wz->dir.z);
-            d.x *= t;
-            d.y *= t;
-            d.z *= t;
+            d.Scale(t);
             *ox = d.x + wz->node->exitPos.x;
             *oy = d.y + wz->node->exitPos.y;
             *oz = d.z + wz->node->exitPos.z;

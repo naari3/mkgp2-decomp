@@ -614,9 +614,7 @@ static inline void Car_ScaleSpeed(KartMovement *mv, float s) {
     float limit;
     float progress;
 
-    mv->velocity.x *= s;
-    mv->velocity.y *= s;
-    mv->velocity.z *= s;
+    mv->velocity.Scale(s);
     progress = s * mv->speedCurve.progress;
     limit = mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress;
     if (progress > limit) {
