@@ -147,11 +147,11 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     if (r > 0) {
         angle = (float)(3.14159265358979323846 / 180.0 * (360.0f * ((float)r / 60.0f)));
     }
-    float amp = 45.0f * Mtx44Sin(3.1415927f * Saturate<float>((float)timer / 60.0f, 0.0f, 1.0f));
+    float amp = 45.0f * sinf(3.1415927f * Saturate<float>((float)timer / 60.0f, 0.0f, 1.0f));
     angle = 2.0f * angle;
-    start.v[12] = amp * Mtx44Cos(angle) + base.x;
+    start.v[12] = amp * cosf(angle) + base.x;
     start.v[13] += axis.y;
-    start.v[14] = amp * Mtx44Sin(angle) + base.z;
+    start.v[14] = amp * sinf(angle) + base.z;
     clPlaneHitManager *mesh;
     mesh = teSingleton<clPlaneHitManager>::GetInstance();
     if (mesh != 0) {
@@ -450,7 +450,7 @@ static inline void ArmAxisAngle(Quatc *q, const Vec3c *axis) {
     ay = axis->y;
     ax = axis->x;
     float half = 0.1256637f;
-    float sine = (float)sin(half);
+    float sine = sinf(half);
     q->x = ax * sine;
     q->y = ay * sine;
     q->z = az * sine;
@@ -685,12 +685,12 @@ static inline void Subtract(Vec3c *a, const Vec3c *b) {
 
 static inline float HalfCos() {
     float half = 0.08975979f;
-    return (float)cos(half);
+    return cosf(half);
 }
 
 static inline void AxisAngle(Quatc *q, float x, float y, float z) {
     float half = 0.08975979f;
-    float sine = (float)sin(half);
+    float sine = sinf(half);
     q->x = x * sine;
     q->y = y * sine;
     q->z = z * sine;

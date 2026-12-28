@@ -68,7 +68,7 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/types/mtx_fns.h"
-double asin(double x);
+#include "game/types/math_fns.h"
 #include "sysdolphin/baselib/jobj.h"
 void HSD_StateInvalidate(int state);
 void SetResourceLoadingFlag(unsigned char on);

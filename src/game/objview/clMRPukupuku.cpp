@@ -8,6 +8,7 @@
 #include "game/types/Path.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
+#include "game/types/math_fns.h"
 extern "C" {
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
@@ -15,7 +16,6 @@ extern "C" {
 #include "game/Cull_SphereInFrustum.h"
 struct clNormal3D;
 /* An SDK or C library function that no game header declares. */
-double atan2(double, double);
 }
 
 extern const Path g_pukupukuArcs[3] = {
@@ -78,7 +78,7 @@ void clMRPukupuku::Update() {
             oz = s->pos.z;
             Curve_SinArcPoint(&g_pukupukuArcs[i].p0, &g_pukupukuArcs[i].p1, &g_pukupukuArcs[i].p2, &s->pos,
                               s->t);
-            s->yaw = atan2(s->pos.x - ox, s->pos.z - oz);
+            s->yaw = atan2f(s->pos.x - ox, s->pos.z - oz);
             s->bob = 3.1415927f * LookupSin(1.5707964f * s->t) - 1.5707964f;
             s->yaw = 0.5235988f * LookupSin(6.0f * (6.2831855f * s->t)) + s->yaw;
             if (s->t > 1.0f) {

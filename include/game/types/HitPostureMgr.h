@@ -1,15 +1,11 @@
 #ifndef GAME_TYPES_HITPOSTUREMGR_H
 #define GAME_TYPES_HITPOSTUREMGR_H
 
+#include "game/types/math_fns.h"
 /* A computer kart's hit-posture manager (clEnemyHitPosture.cpp): it owns one
  * of each posture and plays the one an item hit asks for. C++ only. */
 
 #include <memory>
-
-extern "C" {
-double sin(double);
-double cos(double);
-}
 
 struct KartDriver;
 struct KartVisual;
@@ -66,8 +62,8 @@ struct Mtx44f {
         float c;
         float s;
         Identity();
-        c = cos(a);
-        s = sin(a);
+        c = cosf(a);
+        s = sinf(a);
         m[2][2] = c;
         m[2][1] = -s;
         m[1][2] = s;
@@ -79,7 +75,7 @@ struct Mtx44f {
         float s;
         Identity();
         c = cos(a);
-        s = sin(a);
+        s = sinf(a);
         m[0][0] = c;
         m[0][2] = -s;
         m[2][0] = s;

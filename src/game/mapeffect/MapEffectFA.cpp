@@ -8,6 +8,7 @@
 #include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
 #include "game/MapEffectFAPrivate.h"
+#include "game/types/math_fns.h"
 
 /* The model and joint the effects share, and how many effects use them. */
 extern "C" {
@@ -213,7 +214,7 @@ void MapEffectFA::Update() {
         Vec camera;
         scene->GetEyePosition(&camera);
         PSVECSubtract(&camera, &this->position, &delta);
-        this->yaw = atan2(delta.x, delta.z);
+        this->yaw = atan2f(delta.x, delta.z);
     }
     if (this->state == STATE_CAST && this->phase > 30.0f && !this->soundPlayed) {
         if (delta.x * delta.x + delta.z * delta.z <= 1280000.0f) {

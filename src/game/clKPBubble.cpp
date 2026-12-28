@@ -29,7 +29,6 @@ void __assert(char *,int,char *);
 extern "C" {
 /* on Vec and the local Mtx typedef; see above */
 #include "game/types/mtx_fns.h"
-double atan2(double, double);
 
 /* as above */
 void HSD_DObjClearFlags(HSD_DObj *, int);

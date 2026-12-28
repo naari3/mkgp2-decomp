@@ -59,8 +59,8 @@ static inline void ScreenProjection(Mtx44 projection) {
 static inline void IrisCamera(Mtx view, double angle) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     Vec up = { 0.0f, 0.0f, 0.0f };
-    up.x = (float)cos(angle);
-    up.y = -(float)sin(angle);
+    up.x = cosf(angle);
+    up.y = -sinf(angle);
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
@@ -69,8 +69,8 @@ static inline void FadeCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
-    up.x = (float)cos((float)(0.017453292519943295 * angle));
-    up.y = -(float)sin((float)(0.017453292519943295 * angle));
+    up.x = cosf(0.017453292519943295 * angle);
+    up.y = -sinf(0.017453292519943295 * angle);
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
@@ -79,8 +79,8 @@ static inline void ShakeCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
-    up.x = (float)cos((float)(0.017453292519943295 * angle));
-    up.y = -(float)sin((float)(0.017453292519943295 * angle));
+    up.x = cosf(0.017453292519943295 * angle);
+    up.y = -sinf(0.017453292519943295 * angle);
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
@@ -88,8 +88,8 @@ static inline void ShakeCamera(Mtx view) {
 static inline void FlashCamera(Mtx view, double angle) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     Vec up = { 0.0f, 0.0f, 0.0f };
-    up.x = (float)cos(angle);
-    up.y = -(float)sin(angle);
+    up.x = cosf(angle);
+    up.y = -sinf(angle);
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
@@ -97,8 +97,8 @@ static inline void FlashCamera(Mtx view, double angle) {
 static inline void RouletteQuadCamera(Mtx view, double angle) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     Vec up = { 0.0f, 0.0f, 0.0f };
-    up.x = (float)cos(angle);
-    up.y = -(float)sin(angle);
+    up.x = cosf(angle);
+    up.y = -sinf(angle);
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
@@ -107,8 +107,8 @@ static inline void RouletteOverlayCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
-    up.x = (float)cos((float)(0.017453292519943295 * angle));
-    up.y = -(float)sin((float)(0.017453292519943295 * angle));
+    up.x = cosf(0.017453292519943295 * angle);
+    up.y = -sinf(0.017453292519943295 * angle);
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);

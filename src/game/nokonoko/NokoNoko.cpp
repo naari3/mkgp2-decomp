@@ -9,6 +9,7 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/NokoNoko.h"
+#include "game/types/math_fns.h"
 extern "C" {
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"
@@ -297,7 +298,7 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
         this->pos.x = pos->x - d.x * r;
         this->pos.y = pos->y - d.y * r;
         this->pos.z = pos->z - d.z * r;
-        this->yaw = atan2(d.x, d.z);
+        this->yaw = atan2f(d.x, d.z);
         SoundMgr_PlaySE(0xCB);
         d = this->pos;
         d.y += 10.0f;
@@ -437,7 +438,7 @@ NokoNoko::NokoNoko(Vec *pos) {
     rel.y = 0.0f;
     rel.z = nearest.z - this->pos.z;
     PSVECNormalize(&rel, &rel);
-    this->yaw = atan2(rel.x, rel.z);
+    this->yaw = atan2f(rel.x, rel.z);
     if (Terrain_GetGroundHeight(&this->pos, &h, 0, 0)) {
         this->pos.y = h;
     }

@@ -41,17 +41,14 @@ static inline void Mtx44Concat(Matrix44 *out, const Matrix44 *a, const Matrix44 
     }
 }
 
-static inline float Mtx44Cos(float angle) { return cosf(angle); }
-static inline float Mtx44Sin(float angle) { return sinf(angle); }
-
 /* out = RotY(angle) * in */
 static inline void Mtx44RotateY(Matrix44 *out, const Matrix44 *in, float angle)
 {
     Matrix44 rot;
     float c, s;
     Mtx44Identity(&rot);
-    c = Mtx44Cos(angle);
-    s = Mtx44Sin(angle);
+    c = cosf(angle);
+    s = sinf(angle);
     rot.v[0] = c; rot.v[8] = s; rot.v[10] = c; rot.v[2] = -s;
     Mtx44Concat(&rot, &rot, in);
     STRUCT_COPY(out, &rot);
@@ -63,8 +60,8 @@ static inline void Mtx44RotateX(Matrix44 *out, const Matrix44 *in, float angle)
     Matrix44 rot;
     float c, s;
     Mtx44Identity(&rot);
-    c = Mtx44Cos(angle);
-    s = Mtx44Sin(angle);
+    c = cosf(angle);
+    s = sinf(angle);
     rot.v[10] = c; rot.v[6] = s; rot.v[5] = c; rot.v[9] = -s;
     Mtx44Concat(&rot, &rot, in);
     STRUCT_COPY(out, &rot);

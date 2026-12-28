@@ -7,6 +7,7 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMRAirShip_inlines.h"
 #include "game/types/clMapEffectParts.h"
+#include "game/types/math_fns.h"
 extern "C" {
 #include "game/clGame.h"
 #include "game/Cull_SphereInFrustum.h"
@@ -156,7 +157,7 @@ void clMRAirShip::Update() {
         Vec delta;
         Curve_QuadBezier(&p->control[0], &p->control[1], &p->control[2], &p->position, p->time);
         PSVECSubtract(&p->position, &old, &delta);
-        p->yaw = (float)atan2(delta.x, delta.z);
+        p->yaw = atan2f(delta.x, delta.z);
     }
     rotation += 0.2617993950843811f;
     if (rotation >= 6.2831854820251465f) {

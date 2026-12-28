@@ -655,13 +655,11 @@ static inline void SubtractScaled(RivalVector *out, RivalVector *direction, floa
     scaled.Scale(amount);
     out->Sub(scaled);
 }
-static inline float AngleSin(double angle) { return sinf(angle); }
-static inline float AngleCos(double angle) { return cosf(angle); }
 static inline float RotatedAngle(float ax, float az, float bx, float bz, double angle) {
     float x = ax - bx;
     float z = az - bz;
-    float s = AngleSin(angle);
-    float c = AngleCos(angle);
+    float s = sinf(angle);
+    float c = cosf(angle);
     return atan2f(x * c - z * s, x * s + z * c);
 }
 static inline PathManager *PathOf(clMrrDisp2 *self) { return self->path; }

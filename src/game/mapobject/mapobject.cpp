@@ -13,6 +13,7 @@
 #include "game/types/ModelParam.h"
 #include "game/types/ZoneVisibility.h"
 #include "game/types/clModelMgr.h"
+#include "game/types/math_fns.h"
 
 #include "game/JObjInline.h"
 
@@ -101,7 +102,7 @@ public:
         Curve_QuadBezier(&p0, &p1, &p2, &pos, t);
         PSVECSubtract(&pos, &prevPos, &d);
         if (0.0f != d.x || 0.0f != d.y || 0.0f != d.z) {
-            heading = atan2(d.x, d.z);
+            heading = atan2f(d.x, d.z);
         }
         UpdateFrame();
     }

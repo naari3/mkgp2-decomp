@@ -24,7 +24,6 @@
 extern "C" {
 #include "game/clGame.h"
 /* An SDK or C library function that no game header declares. */
-double tan(double);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"

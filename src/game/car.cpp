@@ -795,11 +795,11 @@ static inline void CmuQuatAxisAngle(Quatc *q, const Vec3c *axis, float angle) {
     float az = axis->z;
     float ay = axis->y;
     float ax = axis->x;
-    float s = Mtx44Sin(half);
+    float s = sinf(half);
     q->x = ax * s;
     q->y = ay * s;
     q->z = az * s;
-    q->w = Mtx44Cos(half);
+    q->w = cosf(half);
 }
 
 /* Quaternion to matrix (docs/regalloc_patterns.md sections 124 and 129):

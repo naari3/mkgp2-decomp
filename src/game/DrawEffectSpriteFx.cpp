@@ -442,8 +442,8 @@ void ParticleBurst_Update(DrawEffect *self) {
                 speed = Rand_RangeFloat(8.0f, 15.0f);
             }
             angle = 0.017453289f * (180.0f + Rand_RangeFloat(-90.0f, 90.0f));
-            self->work.particles[i].vx = speed * Mtx44Sin(angle);
-            self->work.particles[i].vy = speed * Mtx44Cos(angle);
+            self->work.particles[i].vx = speed * sinf(angle);
+            self->work.particles[i].vy = speed * cosf(angle);
             self->work.particles[i].rot = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(360.0f));
             self->work.particles[i].vrot = Rand_RangeFloat(0.087266445f, 0.17453289f);
             if (0.0f < self->work.particles[i].vx) {

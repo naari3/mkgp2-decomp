@@ -43,7 +43,6 @@ void HSD_DObjClearFlags(HSD_DObj *, int);
 /* SDK and C library prototypes; see the note above */
 #include "game/types/mtx_fns.h"
 #include "game/JObjInline.h"
-double atan2(double, double);
 }
 
 static inline void *HSD_DObjGetMObj(HSD_DObj *dobj) {

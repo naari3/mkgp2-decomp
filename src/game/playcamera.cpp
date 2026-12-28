@@ -204,8 +204,8 @@ static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
         rot.v[i] = 0.0f;
     }
     rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
-    c = Mtx44Cos(0.017453292519943295 * deg);
-    s = Mtx44Sin(0.017453292519943295 * deg);
+    c = cosf(0.017453292519943295 * deg);
+    s = sinf(0.017453292519943295 * deg);
     rot.v[0] = c;
     rot.v[8] = s;
     rot.v[10] = c;
@@ -362,8 +362,8 @@ static inline void Mtx44S_RotX(Mtx44S *dst, float deg) {
         rot.v[i] = 0.0f;
     }
     rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
-    c = Mtx44Cos(rad);
-    s = Mtx44Sin(rad);
+    c = cosf(rad);
+    s = sinf(rad);
     rot.v[10] = c;
     rot.v[6] = s;
     rot.v[5] = c;
@@ -589,12 +589,12 @@ float clPlayCamera::FadedDistance(float lo, float hi) {
             fade = 0.0f;
         }
         if (fadeMode == 1) {
-            v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
+            v = 1.0f - sinf(0.017453292519943295 * SB_FadeAngle(fade));
             if (fade <= 0.0f) {
                 fadeMode = 0;
             }
         } else {
-            v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
+            v = sinf(0.017453292519943295 * SB_FadeAngle(fade));
         }
         hi = lo * v + hi * (1.0f - v);
     }

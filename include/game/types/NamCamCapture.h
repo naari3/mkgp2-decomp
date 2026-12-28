@@ -14,11 +14,6 @@
 #include "sysdolphin/baselib/state.h"
 #include "game/types/math_fns.h"
 
-/* MSL's inline cosf and sinf (<math.h> is not on the game units' include
- * path). */
-static inline float NamCam_cosf(float x) { return cosf(x); }
-static inline float NamCam_sinf(float x) { return (float)sin(x); }
-
 struct NamCamCapture {
     unsigned char active; /* 0x00: the camera is running */
     unsigned char ready;  /* 0x01: tex holds a frame */
@@ -84,8 +79,8 @@ struct NamCamCapture {
             Vec eye = {0.0f, 0.0f, -300.0f};
             static float angle = 90.0f;
             Vec up = {0.0f, 0.0f, 0.0f};
-            up.x = NamCam_cosf(0.017453292519943295 * angle);
-            up.y = -NamCam_sinf(0.017453292519943295 * angle);
+            up.x = cosf(0.017453292519943295 * angle);
+            up.y = -sinf(0.017453292519943295 * angle);
             Vec target = {0.0f, 0.0f, 0.0f};
             C_MTXLookAt(view, &eye, &up, &target);
             GXLoadPosMtxImm(view, GX_PNMTX0);

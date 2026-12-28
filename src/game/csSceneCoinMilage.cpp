@@ -831,7 +831,7 @@ void ItemWnd::Open() {
     }
     case 1: {
         float f = timer / 15.0f;
-        float c = 1.0f - (float)cos(0.017453292f * (90.0f * f));
+        float c = 1.0f - cosf(0.017453292f * (90.0f * f));
         c = c * c;
         spr[0]->scaleX = c;
         spr[0]->scaleY = c;
@@ -1285,7 +1285,7 @@ void ItemWnd::Update() {
             float a = 144.0f * (f * f);
             fade.SetColor((unsigned char)(int)a);
             spr[0]->alpha = f;
-            float c = 1.0f - (float)cos(0.017453292f * (90.0f * f));
+            float c = 1.0f - cosf(0.017453292f * (90.0f * f));
             c = c * c;
             spr[0]->scaleX = c;
             spr[0]->scaleY = c;

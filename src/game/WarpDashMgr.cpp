@@ -249,14 +249,6 @@ void clWarpAutoRun::OnEnter(float x, float y, float z, float yaw, float vx, floa
     this->state = WARPRUN_DRIVING;
 }
 
-static inline float WarpAutoRun_sinf(float x) {
-    return sinf(x);
-}
-
-static inline float WarpAutoRun_cosf(float x) {
-    return cosf(x);
-}
-
 int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
     WarpDashMgr *mgr;
     int zone;
@@ -269,8 +261,8 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
     }
     mgr = WarpDashMgr_GetInstance(this->mgrId);
     if (mgr != 0) {
-        this->vel.x += WarpAutoRun_sinf(0.017453292519943295 * this->yawTarget);
-        this->vel.z += WarpAutoRun_cosf(0.017453292519943295 * this->yawTarget);
+        this->vel.x += sinf(0.017453292519943295 * this->yawTarget);
+        this->vel.z += cosf(0.017453292519943295 * this->yawTarget);
     } else {
         DebugPrintf("error clWarpAutoRun::getParam %d\n", zone);
         return 0;
