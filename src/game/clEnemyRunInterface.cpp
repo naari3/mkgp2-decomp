@@ -167,6 +167,10 @@ clEnemyRunInterface::~clEnemyRunInterface() {
 /* Native reconstruction. */
 
 static void TravelForward(clEnemyRunInterface *self);
+/* A computer kart's frame of movement after the start: drive along the path
+ * (or fly on while airborne), apply the knock-back, resolve walls and karts,
+ * stand on the ground, and move the speed range toward its target by at most
+ * the tuning's accelRate. */
 void clEnemyRunInterface::UpdateSmoothing() {
     if(!path.get()) return;
     if(!IsRaceStarted()) return;
@@ -588,6 +592,7 @@ static inline float normalizeRivalAngle(float angle) {
     angle=reduceRivalAngle(angle,3.1415927f,6.2831855f);
     return raiseRivalAngle(angle,-3.1415927f,6.2831855f);
 }
+/* The nearest kart, if it is within g_enemyAvoidAngle of this kart's heading. */
 inline unsigned char clEnemyRunInterface::FindRival(RivalAvoidanceCandidate &candidate) {
     AIPairRecord *tracking=&g_aiPairRecords[kartId];
     if(tracking->nearestKart<0) return 0;
@@ -614,6 +619,12 @@ struct RivalProbeOffset {
     RivalProbeOffset(float distance, float sine, float cosine)
         : x(distance * sine), z(distance * cosine) {}
 };
+/* The steering that takes a computer kart round the kart in front (squared
+ * distance 192 to 270000), stronger the closer it is. A kart well off to one
+ * side is passed on the other; for one straight ahead, walls are probed 1000 to
+ * both sides of the path at that kart. Note: both probes write the same
+ * distance, so only the second counts, and that squared distance is compared
+ * with 1000. */
 float clEnemyRunInterface::CalcRivalAvoidance() {
     PathEntry *entry=g_pathSystem->GetEntry(pathId);
     if(!entry || entry->node<0) return 0.0f;
@@ -691,6 +702,9 @@ static inline float MovementInverseLength(const Vec3c &v)
     return 1.0f / MovementLength(v);
 }
 
+/* The start dash (startDashSpeed added along the motion for startDashFrames,
+ * then fading by 0.8 a frame) and the item boost: 120 frames of motion scaled
+ * up by 2.5 at first, falling to 1. */
 void clEnemyRunInterface::ApplyMovementForce() {
     if (startDashFrames > 0) {
         Vec3c delta(position.x, position.y, position.z);
@@ -754,6 +768,7 @@ static inline void set_scaled(Vec &dest, float ax, float ay, float az, float fac
     dest.z = az * factor;
 }
 
+/* Moves the kart by the push, damped to 0.6 and, while collisionTimer runs, eased in. */
 inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
     float dx;
     float dy;
@@ -780,6 +795,9 @@ inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
     position.Sub(*push);
 }
 
+/* The knock-back: wall and kart hits (collision, capped and decaying by 0.92
+ * a frame) and a push that grows with how far the heading is turned from the
+ * motion (capped, decaying by 0.88). */
 void clEnemyRunInterface::ApplyCollisionForce() {
     float gain;
     float turn;
@@ -935,6 +953,9 @@ static inline Vec3c *WallEndpoint(Vec3c &value) {
     return result;
 }
 
+/* Stops the kart at a wall it crossed, then pushes each of its four corners
+ * out of walls; the first corner that hits also adds a knock-back along the
+ * wall's normal (front corners half, rear 0.3 of the overlap, at most 2.9). */
 void clEnemyRunInterface::WallCollisionCheck() {
     Vec hitPosition;
     Vec hitNormal;
@@ -1019,6 +1040,11 @@ struct ItemEffectFlags {
     bool Has(unsigned long long mask) const { return bus->HasFlag(mask); }
 };
 
+/* 1 when the kart touches another computer kart (from the collision checker)
+ * or a player kart (an 8 x 15 x 10 box); then a hit effect, a knock-back and,
+ * for a deep hit, the side, front or rear reaction. A kart with the heavy
+ * mushroom is not moved; with REIKONKA on either kart there is no hit.
+ * Note: ApplyHitMovement with scale 1 leaves the position as it is. */
 bool clEnemyRunInterface::KartCollisionCheck() {
     collidedKart = 0;
     unsigned char hit = 0;
@@ -1053,7 +1079,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
                 position.x = matrix[12];
                 position.y = matrix[13];
                 position.z = matrix[14];
-                CollisionObject shape(-1, 0);
+                CollisionObject shape(COLL_NONE, 0); /* SetBox makes it a box */
                 shape.SetBox(&position, &angles, 8.0f, 15.0f, 10.0f);
                 if (0.0f < g_objCollChecker->CalcPenetration(&shape, collidedObject)) {
                     hit = 1;
@@ -1105,6 +1131,8 @@ bool clEnemyRunInterface::KartCollisionCheck() {
 /* 0x801ECB04..0x801ECB88 */
 extern "C" {
 
+/* Starts a hop (upward speed 2.5, the jump animation) unless the kart is off
+ * the ground, already hopping (spinning) or was just hit. */
 void clEnemyRunInterface::StartSpin() {
     unsigned char busy;
 
