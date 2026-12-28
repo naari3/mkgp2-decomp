@@ -3280,8 +3280,8 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
     rank = g_raceEntryArray[g_voiceTopParticipantEntry].rank;
     switch (rank) {
     case 0: {
-        int d1 = g_voiceRankEntries[1]->distance;
-        if (d1 >= 7) {
+        int secondDistance = g_voiceRankEntries[1]->distance;
+        if (secondDistance >= 7) {
             {
                 unsigned int variant = g_voiceTickCounter % 3;
                 if (variant == 0) {
@@ -3308,7 +3308,7 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
                 }
             }
         } else {
-            if (d1 + g_voiceRankEntries[2]->distance + g_voiceRankEntries[3]->distance <= 2) {
+            if (secondDistance + g_voiceRankEntries[2]->distance + g_voiceRankEntries[3]->distance <= 2) {
                 if ((g_voiceTickCounter & 1) == 0) {
                     VoiceQueue_Push(VOICE_LIVE_Z163, -1, 0, 1);
                     VoiceQueue_Push(VOICE_LIVE_Z164, -1, 0, 1);
@@ -3316,7 +3316,7 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
                     VoiceQueue_Push(VOICE_LIVE_Z163, -1, 0, 1);
                     VoiceQueue_Push(VOICE_LIVE_Z169, -1, 0, 1);
                 }
-            } else if (d1 <= 0 || d1 + g_voiceRankEntries[2]->distance <= 0) {
+            } else if (secondDistance <= 0 || secondDistance + g_voiceRankEntries[2]->distance <= 0) {
                 VoiceQueue_Push(VOICE_LIVE_Z166, -1, 0, 1);
                 {
                     unsigned int variant = g_voiceTickCounter % 3;
@@ -3330,7 +3330,7 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
                         VoiceQueue_Push(VOICE_LIVE_Z170, -1, 0, 1);
                     }
                 }
-            } else if (d1 < 3) {
+            } else if (secondDistance < 3) {
                 VoiceQueue_Push(VOICE_LIVE_Z158, -1, 0, 1);
                 {
                     unsigned int variant = g_voiceTickCounter % 3;

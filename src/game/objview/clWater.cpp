@@ -273,10 +273,10 @@ void clWater::Update() {
             }
         }
     } else {
-        WaterItem *e2;
-        WaterGroup *g2;
-        for (g2 = groups; g2 != 0; g2 = g2->next) {
-            for (e2 = g2->items; e2 != 0; e2 = e2->next) {
+        WaterItem *item;
+        WaterGroup *group;
+        for (group = groups; group != 0; group = group->next) {
+            for (item = group->items; item != 0; item = item->next) {
             }
         }
     }
