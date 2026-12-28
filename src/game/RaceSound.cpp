@@ -398,11 +398,8 @@ static void KartPosition(KartDriver *k, Vec *p) {
     p->y = k->GetKartRootMtx()[1][3];
     p->z = k->GetKartRootMtx()[2][3];
 }
-/* Each frame: the engine sound (SE 0x40000050, its pitch from the speed) and
- * the skid sound (0x40000051, while the kart moves off its heading) of the
- * kart nearest this cabinet's player, placed at that kart; the fades of the
- * three item loops, with the BGM ducked under them; then the BGM request
- * Command left in mode / phase. The first call only records the karts. */
+/* Update's BGM steps: stop, fade out, or set the (ducked) volume of BGM
+ * stream i while it plays. */
 void RaceSound::StopBgm(int i) {
     if (clStream_IsPlaying(this->bgm[i])) {
         clStream_stop(this->bgm[i]);

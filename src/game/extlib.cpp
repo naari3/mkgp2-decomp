@@ -195,7 +195,7 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
     changed = 0;
     while (clist != 0) {
         if (!(clist->type == 4)) {
-            __assert("extlib.cpp", 0x368, "clist->type == HSD_TE_CNST");
+            __assert(__FILE__, 0x368, "clist->type == HSD_TE_CNST");
         }
         if (clist->reg < 8) {
             changed |= 1 << clist->reg;

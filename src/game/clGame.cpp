@@ -5940,10 +5940,10 @@ int g_itemTripleTable[49][3] = {
     { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
     { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
 };
-/* Race/course data accessors (0x8009BEF4..0x8009CBFC): display buffers,
+/* Race/course data accessors (0x8009BDC0..0x8009CBFC): display buffers,
  * race result ranking, the per-course data table (g_courseParamTable, indexed
  * [cup][longRound], with per-reverse and per-variant sub-arrays), kart
- * slots and debug overlay labels. */
+ * slots, the random CPU fill and debug overlay labels. */
 
 extern int g_timerModeEnabled;
 extern struct clCarObject *g_playerCarObj;
@@ -6537,7 +6537,8 @@ int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int charac
     return slot;
 }
 
-/* Race/session accessors and setters (0x8009BAC4..0x8009BD04). */
+/* Rank slots, PCB role and session setters, the item button test and the
+ * course far plane (0x8009B9D0..0x8009BDC0). */
 
 RankSlot *RankSlot_GetByIndex(int i)
 {
@@ -6632,9 +6633,8 @@ float GetCourseFarPlane(void)
     }
     return 65535.0f;
 }
-
-/* Race/session accessors and setters (0x8009B98C..0x8009B9D0). */
-
+/* The time attack demo camera's eye and target for the current course. */
+/* The time attack demo camera's bookend pair of the current course. */
 struct TaBookend *TaMode_GetDemoCameraBookend(void)
 {
     if (g_cupId < 0) {

@@ -688,7 +688,7 @@ int clGameBattle::Update()
 
     RaceVoice_PlaySyncRecvVoice();
     if (SyncSlot_GetHostSend() != 0) {
-        Race_PerFrameTickAndAudio();
+        RaceVoice_Update();
     }
     if (!g_vsReadySent && RaceVoice_IsSilent()) {
         g_vsReadySent = 1;

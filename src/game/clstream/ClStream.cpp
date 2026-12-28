@@ -31,7 +31,9 @@ extern int OSRestoreInterrupts(int);
 
 extern "C" int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s);
 
-/* MusyX, see the note above sndStreamMixParameter.
+/* Its MusyX stream calls are declared in game/clsound_s25_private.h:
+ * musyx/musyx.h needs the MSL C headers (math.h, stdint.h), which this
+ * unit builds without.
  * The gotos stay: breaking out of the loop and testing i < 5 after it gives
  * different code (tried 12-28). */
 extern "C" void ClStream_Init(void) {
@@ -77,7 +79,7 @@ fail:
     g_ClStream_Initialized = 0;
 }
 
-/* MusyX, see the note above sndStreamMixParameter */
+/* MusyX calls: see ClStream_Init. */
 extern "C" void ClStream_Shutdown(void) {
     int i;
     if (!g_ClStream_Initialized) {
@@ -340,7 +342,6 @@ extern "C" unsigned char ClStream_IsActive(unsigned int i) {
     return g_ClStreams[i].state != CLSTREAM_IDLE;
 }
 
-/* MSL string.h is not available to this unit */
 /* Reads the rest of the head buffer of the ring (0x35A0 bytes) from disc
  * when that buffer is free, and marks it read once full. At the end of the
  * file it goes back to the loop start, or, without a loop, fills the
@@ -384,8 +385,6 @@ void ClStream::FillChunk() {
     }
 }
 
-/* MusyX stream calls: musyx/musyx.h needs the MSL C headers (math.h,
- * stdint.h), which this unit builds without. */
 inline unsigned char ClStream::GetVolume() {
     unsigned int volume;
     if (g_clStreamAttractMode) {

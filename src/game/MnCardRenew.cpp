@@ -273,23 +273,23 @@ void clMnCardRenew::Create() {
                 this->state = STATE_DONE;
                 break;
             }
-        } else if (card_rw_get_substate() == CARDCMD_EJECT_START && this->mode == 1) {
+        } else if (CardCmd_GetSubStep() == CARDCMD_EJECT_START && this->mode == 1) {
             if (this->text->IsClosed() == 1) {
                 this->text->SetLayout(FLOWMSG_TAKE_OLD_CARD);
             }
-        } else if (card_rw_get_substate() == CARDCMD_EJECT) {
+        } else if (CardCmd_GetSubStep() == CARDCMD_EJECT) {
             if (this->text->layout != FLOWMSG_TAKE_CARD) {
                 this->text->Close();
                 this->text->SetLayout(FLOWMSG_TAKE_CARD);
             }
         } else if (g_cardRenewWriteStep == 0) {
-            if (CardRW_GetSubState() == CARDRWSUB_EJECTING) {
+            if (CardRW_GetEjectState() == CARDRWSUB_EJECTING) {
                 this->text->Close();
                 this->text->SetLayout(FLOWMSG_TAKE_CARD);
                 g_cardRenewWriteStep = 1;
             }
         } else if (g_cardRenewWriteStep == 1) {
-            if (CardRW_GetSubState() == CARDRWSUB_EJECTED) {
+            if (CardRW_GetEjectState() == CARDRWSUB_EJECTED) {
                 this->text->Close();
                 g_cardRenewWriteStep = 2;
             }
@@ -421,10 +421,10 @@ void clMnCardRenew::Update() {
             }
             this->mark->FadeIn();
         }
-        DebugPrintf("%s SCN_START\n", "MnCardRenew.cpp");
+        DebugPrintf("%s SCN_START\n", __FILE__);
         break;
     case STATE_MAIN:
-        DebugPrintf("%s SCN_MAIN\n", "MnCardRenew.cpp");
+        DebugPrintf("%s SCN_MAIN\n", __FILE__);
         Select();
         break;
     case STATE_CHOOSE_YES:
@@ -439,16 +439,16 @@ void clMnCardRenew::Update() {
         }
         break;
     case STATE_EJECT:
-        DebugPrintf("%s SCN_EJECT\n", "MnCardRenew.cpp");
+        DebugPrintf("%s SCN_EJECT\n", __FILE__);
         clButtonLamp::GetInstance()->SetLamp0(0);
         Eject();
         break;
     case STATE_CREATE:
-        DebugPrintf("%s SCN_CREATE\n", "MnCardRenew.cpp");
+        DebugPrintf("%s SCN_CREATE\n", __FILE__);
         Create();
         break;
     case STATE_FINISH:
-        DebugPrintf("%s SCN_FINISH\n", "MnCardRenew.cpp");
+        DebugPrintf("%s SCN_FINISH\n", __FILE__);
         if (this->choice) {
             this->choice->Close();
         }

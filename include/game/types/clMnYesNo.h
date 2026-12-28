@@ -54,6 +54,7 @@ struct clMnYesNoInterface : clMnTaskInterface {
     ~clMnYesNoInterface();
 
     void Animate();
+    void Close();
 
     unsigned int Color() {
         int c = 0x7FFFFF;
@@ -147,6 +148,7 @@ struct clMnSelYes : clMnYesNoInterface {
     std::auto_ptr<clFloatCounter> fader78;
     TextManager *texts;
     bool creditReady; /* no more coins needed: the button shows its own text */
+    void FadePrompt(unsigned char on);
     clMnSelYes(int kind_, int layer_) : clMnYesNoInterface(kind_, 1, layer_, 0), promptActive(0), showText(1),
         fader70(new clIntCounter), fader74(new clFloatCounter), fader78(new clFloatCounter) {
         PreloadResource(RES_SEL3_YES);

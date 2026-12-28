@@ -1,6 +1,7 @@
 /* HomingMarker (0x8017218C..0x80173FA4): the lock-on marker a homing item
  * shows over its target. EffectHandle and HomingReticle draw its layers,
- * HomingMarker follows and locks the target. */
+ * HomingMarker follows and locks the target. The effect resource is shared:
+ * the first HomingReticle creates it, the last one frees it. */
 #include "game/HomingMarker.h"
 #include "game/RaceSound.h"
 #include "game/Scene3D.h"
@@ -80,12 +81,6 @@ struct SharedEffect {
     void DrawLayer(HomingReticleLayer *sub, int marker, int slotIndex, float x, float y, int drawMode, int blend);
 };
 
-/*
- * 0x801721B0..0x80172844: homing target marker draw: each active layer of
- * the marker is pushed to its shared sprite slot (position, scale, rotation,
- * color) and drawn.
- */
-
 extern "C" {
 SharedEffect *g_homingSharedEffect;
 int g_homingSharedEffectRefs;
@@ -124,12 +119,6 @@ extern "C" {
 extern const Vec2f kWobbleAmplitude[];
 }
 
-/* ---- HomingReticle::Draw ---- */
-
-/*
- * 0x80172844..0x80172948: homing target handle update: projects the world
- * anchor to the screen and eases the marker toward it.
- */
 inline void HomingReticle::SetPos(float x, float y, float z) {
     pos.x = x;
     pos.y = y;
@@ -184,16 +173,8 @@ HomingMarker::~HomingMarker() {
     SoundMgr_Stop(0x6B);
 }
 
-/*
- * 0x801734B0..0x80173F5C: homing target markers. Small helpers (cached
- * position update, handle reset and arm), the destructor and constructor of
- * a handle that holds a reference on a shared effect resource (created by
- * its first user and freed with its last), its draw, and the lock-on marker
- * that tracks a kart on screen: update, target set, state queries, stop,
- * start, destructor and constructor.
- * Real C++ for the inlined deletes; mangled names are bridged in
- * tools/extab_user_renames.json.
- */
+/* Real C++ for the inlined deletes; mangled names are bridged in
+ * tools/extab_user_renames.json. */
 inline void HomingReticle::SetActive(unsigned char on) {
     if (active != on) {
         active = on;
@@ -618,6 +599,7 @@ void HomingReticle::Update() {
     }
 }
 
+/* Projects the world anchor to the screen and eases the marker toward it. */
 void EffectHandle::Update() {
     clCamera *scene;
     Vec screen = { 0.0f, 0.0f, 0.0f };
@@ -661,25 +643,7 @@ inline void SharedEffect::DrawLayerAt(HomingReticleLayer *sub, int marker, G2DSp
 
 inline void SharedEffect::DrawLayer(HomingReticleLayer *sub, int marker, int slotIndex, float x, float y,
                              int drawMode, int blend) {
-    if (sub->on) {
-        float rot = sub->rot;
-        int obj = kMarkerSlots[marker].obj;
-
-        if (objs[obj]) {
-            G2DSprite *slot = &slots[slotIndex];
-
-            slot->SetPos(x, y, 1.0f);
-            slot->SetScale(sub->sx / kMarkerSlots[marker].rect.width, sub->sy / kMarkerSlots[marker].rect.height);
-            slot->SetAngle(rot);
-            slot->SetRGBA((int)ClampRange<float>(255.0f * sub->color[0], 0.0f, 255.0f),
-                          (int)ClampRange<float>(255.0f * sub->color[1], 0.0f, 255.0f),
-                          (int)ClampRange<float>(255.0f * sub->color[2], 0.0f, 255.0f),
-                          (int)ClampRange<float>(255.0f * sub->color[3], 0.0f, 255.0f));
-            slots[slotIndex].drawMode = drawMode;
-            slot->SetBlend(4, blend);
-            objs[obj]->DrawAtZ(slot, -1.0f);
-        }
-    }
+    DrawLayerAt(sub, marker, &slots[slotIndex], x, y, drawMode, blend);
 }
 
 /* Draws the five layers at the marker's screen position, unless it is off

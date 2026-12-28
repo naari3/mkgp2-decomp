@@ -544,7 +544,7 @@ void card_force_backup_now(void)
     card_backup();
 }
 
-int card_rw_get_substate(void)
+int CardCmd_GetSubStep(void)
 {
     return g_cardCmdSubStep;
 }
@@ -1682,7 +1682,7 @@ unsigned char CardSave_Tick(void)
     return ret;
 }
 
-int CardRW_GetSubState(void)
+int CardRW_GetEjectState(void)
 {
     return g_cardRwSubState;
 }

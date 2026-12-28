@@ -29,7 +29,6 @@ struct MiyoshiCardCmd sMiyCardCmds[4] = {
     { card_send_read_cmd_start, card_read_state_machine, "read" },
     { Sci2Card_WriteTrackData_StartFlow, Sci2Card_WriteTrackData_PollState, "write" },
 };
-/* Only observed lifetime/layout: 4B mode, 44B state, 216B display context. */
 } /* extern "C" */
 #include "game/types/operator_new.h"
 struct MiyoshiState;

@@ -1872,7 +1872,7 @@ void ItemWnd::Setup(int n, CoinMilestone *e) {
         if (e->type == MILESTONE_ITEM) {
             itemId = CoinMilestone_PopUnlocked();
             if (itemId <= 0) {
-                DebugPrintf("Get Item Scene Error!!, %s - %d\n", "csSceneCoinMilage.cpp", 950);
+                DebugPrintf("Get Item Scene Error!!, %s - %d\n", __FILE__, 950);
                 state = STATE_IDLE;
                 return;
             }

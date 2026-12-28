@@ -62,45 +62,10 @@ void TCPConn::Init(int channel, int socket, int mode)
     address.addr = PcbIdToIp_GetCached(this->channel);
 }
 
-/* Closes the socket (a failed close is tried again on the next calls, 4
- * tries in all), moves to the next lower port (5008 down to 5000, then
- * round again) and waits 5 polls before connecting again; the 16th close
- * gives up (PCBCONN_OVER). */
-inline void TCPConn::CloseSocket()
-{
-    int result;
-    if (active != 0) {
-        if (socket >= 0) {
-            result = acClosesocket(socket);
-            if (result < 0) {
-                TCPConn_LogError(result, socket, "close");
-                ++retry;
-                if (retry < 4) {
-                    return;
-                }
-            }
-            if (cycleEnabled != 0) {
-                if (--portCycle < 0) {
-                    portCycle = 8;
-                }
-                address.port = 5000 + portCycle;
-            }
-            cycleEnabled = 1;
-            socket = -1;
-            retry = 0;
-            countdown = 5;
-            state = PCBCONN_WAIT;
-            if (++closeCount >= 16) {
-                state = PCBCONN_OVER;
-            }
-        }
-    }
-}
-
 void TCPConn::Close()
 {
     if (active != 0) {
-        CloseSocket();
+        PollClose();
         TCPConn_FreeTxBuffer(buffer);
         buffer = 0;
         active = 0;
@@ -398,7 +363,10 @@ unsigned char TCPConn::PollOpen()
     return 1;
 }
 
-/* CloseSocket, with a result: 1 once closed (or with no socket), 0 while a
+/* Closes the socket (a failed close is tried again on the next calls, 4
+ * tries in all), moves to the next lower port (5008 down to 5000, then
+ * round again) and waits 5 polls before connecting again; the 16th close
+ * gives up (PCBCONN_OVER). 1 once closed (or with no socket), 0 while a
  * failed close is retried, after the 16th close or when not set up. */
 unsigned char TCPConn::PollClose()
 {

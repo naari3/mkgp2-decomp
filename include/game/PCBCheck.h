@@ -28,7 +28,7 @@ unsigned char PCBComm_PackAndTriggerCardSnapshot();
 int PCBComm_PromoteToClientConfirmed(void);
 int PCBComm_Process(unsigned char receive, unsigned char send);
 void PCBComm_SetEntryPressed(void);
-int PcbComm_Shutdown(void);
+int PCBComm_Shutdown(void);
 void SyncSlot_Reset(void);
 int PCBComm_ResendDisplayContext(void);
 struct PcbLinkSlot *PcbSlot_GetByIndex(int pcbIdx);

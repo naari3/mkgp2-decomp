@@ -221,12 +221,12 @@ void clMnCardT02::Save() {
             }
         } else {
             if (g_cardT02WaitStep == 0) {
-                if (CardRW_GetSubState() == CARDRWSUB_EJECTING) {
+                if (CardRW_GetEjectState() == CARDRWSUB_EJECTING) {
                     MsgPopup_Open(POPUP_TAKE_CARD);
                     g_cardT02WaitStep = 1;
                 }
             } else if (g_cardT02WaitStep == 1) {
-                if (CardRW_GetSubState() == CARDRWSUB_EJECTED) {
+                if (CardRW_GetEjectState() == CARDRWSUB_EJECTED) {
                     MsgPopup_Finish();
                     g_cardT02WaitStep = 2;
                 }

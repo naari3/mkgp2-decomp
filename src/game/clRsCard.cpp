@@ -201,7 +201,7 @@ void clRsCardT1::CheckErrors() {
     } else if (CardSession_IsRwDone() == 1) {
         SetError(CardSession_GetRwError());
     }
-    switch (card_rw_get_substate()) {
+    switch (CardCmd_GetSubStep()) {
     case CARDCMD_WRITE:
     case CARDCMD_PRINT:
         if (message->layout != FLOWMSG_SAVING) {
@@ -273,7 +273,7 @@ void clRsCardT1::Update() {
         CheckErrors();
         break;
     case PHASE_WAIT_EJECT:
-        if (card_rw_get_substate() == CARDCMD_DONE) {
+        if (CardCmd_GetSubStep() == CARDCMD_DONE) {
             this->message->Close();
             this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
             this->phase = PHASE_FADE_OUT;

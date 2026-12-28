@@ -1,6 +1,7 @@
 /* 0x800EE120..0x800EF2DC: the tone-deaf speaker item (ITEM_ONCHI_SPEAKER,
  * it_j_02_onchi_speaker.dat). */
 #include "game/ItemTimer.h"
+#include "game/ItemReactInline.h"
 #include "game/MathLib.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -397,20 +398,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(item);
-        Item_StartSpriteAnim(item, 0);
-        state->u14.height = 0.0f;
-        state->u18.lift = item->scale;
-        item->step++;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(state->u18.lift, 0.087266445f, 0.087266445f, item, &state->u14.height)) {
-        Item_Finish(item);
-    }
+    Item_ReturnToOwnerStopAnim(item, &state->u14.height, &state->u18.lift, 0, 0.087266445f, 0.087266445f);
 }
 
 /* DrawEffectItemFx.h declares these two, but it gives

@@ -537,7 +537,7 @@ int clGameSingle::Update() {
     unsigned int held;
     unsigned char started;
 
-    Race_PerFrameTickAndAudio();
+    RaceVoice_Update();
     if (!g_lakituDropOrderIssued && RaceVoice_IsSilent()) {
         g_lakituDropOrderIssued = 1;
         if (this->lakitu != 0) {

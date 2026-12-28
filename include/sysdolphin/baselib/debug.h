@@ -13,4 +13,8 @@ void __assert(const char *file, int line, const char *cond);
 }
 #endif
 
+/* As in sysdolphin: an expression. The compiler gives __FILE__ without its
+ * folder, so the strings come out as in the target. */
+#define HSD_ASSERT(line, cond) ((cond) ? ((void)0) : __assert(__FILE__, line, #cond))
+
 #endif /* GAME_INCLUDE_SYSDOLPHIN_BASELIB_DEBUG_H */

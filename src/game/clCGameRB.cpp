@@ -761,7 +761,7 @@ clCGameRB::clCGameRB() {
     SetResourceLoadingFlag(1);
 }
 
-static void RRDestroyRival(RIRival *rival) {
+static void RR_DestroyRival(RIRival *rival) {
     if (rival) {
         if (rival->path && rival->pathSlot >= 0) {
             rival->path->ResetCursorForKart(rival->pathSlot);
@@ -789,7 +789,7 @@ clCGameRB::~clCGameRB() {
         delete goalCamera;
         SetPlayerCarObject(0);
         delete car;
-        RRDestroyRival(rival);
+        RR_DestroyRival(rival);
         g_raceCamera = 0;
         if (shadow) {
             delete shadow;
@@ -887,7 +887,7 @@ float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
 /* The follower comes in untyped: the conversion makes a copy of the pointer,
  * so a caller that has already read f->lane reads it again here (as the
  * target does in RIRival::Tactics). */
-static void RivalRun_SetLane(void *follower, int lane) {
+static void RR_SetLane(void *follower, int lane) {
     RRPathFollower *f = (RRPathFollower *)follower;
     if (lane >= 0 && lane < 3 && f->lane != lane) {
         f->lane = lane;
@@ -895,7 +895,7 @@ static void RivalRun_SetLane(void *follower, int lane) {
     }
 }
 
-static float RivalRun_RandF() {
+static float RR_RandF() {
     return g_randTable64[OSTicksToMilliseconds(OSGetTick()) % 64];
 }
 
@@ -969,7 +969,7 @@ void RIRival::Tactics() {
         lane = f->lane;
         if (dist > 300.0f || dist < -300.0f) {
             if (this->laneCooldown == 0) {
-                RivalRun_SetLane(f, 1);
+                RR_SetLane(f, 1);
                 this->laneCooldown = 120;
             }
         } else if (dist > 0.0f) {
@@ -992,7 +992,7 @@ void RIRival::Tactics() {
     if (this->laneCooldown > 0) {
         this->laneCooldown--;
     } else if (lane != this->follower->lane) {
-        RivalRun_SetLane(this->follower, lane);
+        RR_SetLane(this->follower, lane);
         this->laneCooldown = 120;
     }
 
@@ -1044,7 +1044,7 @@ void RIRival::Tactics() {
         this->car->GetDriver()->CancelHeldItem();
         this->car->GetDriver()->ResetHoldPose();
         this->item = 0;
-        this->itemCooldown = this->info->itemCooldown + (int)(60.0f * RivalRun_RandF());
+        this->itemCooldown = this->info->itemCooldown + (int)(60.0f * RR_RandF());
     } else if (this->aimFrames > 0) {
         this->aimFrames--;
         fwd.x = mtx[0][2];
@@ -1060,7 +1060,7 @@ void RIRival::Tactics() {
         }
     } else if (this->car->GetDriver()->UseItem(0, 0)) {
         this->item = 0;
-        this->itemCooldown = this->info->itemCooldown + (int)(60.0f * RivalRun_RandF());
+        this->itemCooldown = this->info->itemCooldown + (int)(60.0f * RR_RandF());
     }
 }
 

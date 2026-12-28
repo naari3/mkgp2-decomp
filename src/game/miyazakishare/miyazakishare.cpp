@@ -26,26 +26,6 @@ extern "C" {
 #include "game/types/size_t.h"
 #include <game/dlistutil_extract_private.h>
 
-/* miyazakishare.cpp's face walk: reads a vertex's position (attribute 9,
- * GX_VA_POS) through the vertex layout. */
-
-static inline void ReadPosition__Faces(unsigned char *p, Vec *out) {
-    int i;
-    for (i = 0; i < 22; ++i) {
-        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 255) break;
-        if (g_dlistVtxAttrs[i].desc->attr == 9) {
-            DListVtxDesc *desc;
-            unsigned int index;
-            float *v;
-            if (g_dlistVtxAttrs[i].desc->type == 3) index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
-            else index = *(unsigned char *)(p + g_dlistVtxAttrs[i].offset);
-            desc = g_dlistVtxAttrs[i].desc;
-            v = desc->array + index * (desc->stride / 4);
-            out->x = GXDATA_F32(v); out->y = GXDATA_F32(v + 1); out->z = GXDATA_F32(v + 2);
-            break;
-        }
-    }
-}
 
 /* .rodata 0x80376F60..0x80377030, in the compiler's order: the zero vectors
  * of DObj_ExtendBounds and DObj_GetBoundingSphere (made while the functions
@@ -606,7 +586,6 @@ static void GXPosition3f32__DebugDraw(float x, float y, float z) {
     GXFIFO.f32 = y;
     GXFIFO.f32 = z;
 }
-/* on Vec, as above */
 
 }
 #include "game/miyazakishare/DListUtil.h"
@@ -665,40 +644,6 @@ static unsigned char SetIndex__DList_Indices(int attr, unsigned char *vtx, int i
     }
     return 0;
 }
-/* The size of the display list command at p, 0 for a primitive (whose
- * vertices follow its 3-byte header). An unknown command stops the game. */
-static unsigned int CmdSize__DList_Indices(unsigned char *p) {
-    switch (*p) {
-    case 0x00:
-        return 1;
-    case 0x61:
-        return 5;
-    case 0x08:
-        return 6;
-    case 0x10:
-        return ((unsigned int)(GXDATA_U16(p + 1) + 1) * 32 + 40) / 8;
-    case 0x20:
-        return 5;
-    case 0x28:
-        return 5;
-    case 0x30:
-        return 5;
-    case 0x38:
-        return 5;
-    }
-    switch (*p & 0xf8) {
-    case GX_QUADS:
-    case GX_TRIANGLES:
-    case GX_TRIANGLESTRIP:
-    case GX_TRIANGLEFAN:
-    case GX_LINES:
-    case GX_LINESTRIP:
-    case GX_POINTS:
-        return 0;
-    }
-    OSPanic(g_miyazakishareFileName, 0x103, g_dlistUnknownCommandMsg);
-    return 0;
-}
 /* Reads vertex vtx's index of attribute attr into out. 0 when the layout has
  * no attr. */
 static unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx, unsigned short *out) {
@@ -719,59 +664,6 @@ static unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx, unsig
     }
     return 0;
 }
-/* The position (GX_VA_POS) of the vertex at p, from its index into the
- * position array. 0 when the layout has none. */
-static unsigned char ReadBoundsPosition__DList_Bounds(unsigned char *p, Vec *out) {
-    int i;
-    for (i = 0; i < 22; ++i) {
-        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 255) {
-            break;
-        }
-        if (g_dlistVtxAttrs[i].desc->attr == 9) {
-            VtxAttrEntry *entry = &g_dlistVtxAttrs[i];
-            VtxDesc *d = entry->desc;
-            unsigned int index;
-            float *v;
-            if (d->type == 3) {
-                index = GXDATA_U16(p + entry->offset);
-            } else {
-                index = p[entry->offset];
-            }
-            v = d->array;
-            v += index * (d->stride / 4);
-            out->x = GXDATA_F32(v);
-            out->y = GXDATA_F32(v + 1);
-            out->z = GXDATA_F32(v + 2);
-            return 1;
-        }
-    }
-    return 0;
-}
-static unsigned char ReadQuadPosition__DList_WorldQuads(unsigned char *p, Vec *out,
-                                                               VtxAttrEntry *entries) {
-    int i;
-    for (i = 0; i < 22; ++i) {
-        if (!entries[i].desc || entries[i].desc->attr == 0xff) {
-            break;
-        }
-        if (entries[i].desc->attr == 9) {
-            unsigned int index;
-            float *src;
-            if (g_dlistVtxAttrs[i].desc->type == 3) {
-                index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
-            } else {
-                index = p[g_dlistVtxAttrs[i].offset];
-            }
-            src = g_dlistVtxAttrs[i].desc->array;
-            src += index * (g_dlistVtxAttrs[i].desc->stride / 4);
-            out->x = GXDATA_F32(src);
-            out->y = GXDATA_F32(src + 1);
-            out->z = GXDATA_F32(src + 2);
-            return 1;
-        }
-    }
-    return 0;
-}
 /* Drops the oldest of the strip's last three corners. */
 static void ShiftWindow__DList_WorldQuads(Vec *pos) {
     int i;
@@ -784,31 +676,6 @@ static void ShiftWindow__DList_WorldQuads(Vec *pos) {
 #include "game/JObjInline.h"
 #include "game/JObjNav.h"
 
-static void QuadReadPosition__DList_WorldFaces(unsigned char *p, Vec *out) {
-    int i;
-    for (i = 0; i < 22; ++i) {
-        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 255) {
-            break;
-        }
-        if (g_dlistVtxAttrs[i].desc->attr == 9) {
-            DListVtxDesc *desc;
-            unsigned int index;
-            float *v;
-            if (g_dlistVtxAttrs[i].desc->type == 3) {
-                index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
-            } else {
-                index = p[g_dlistVtxAttrs[i].offset];
-            }
-            desc = g_dlistVtxAttrs[i].desc;
-            v = desc->array;
-            v += index * (desc->stride / 4);
-            out->x = GXDATA_F32(v);
-            out->y = GXDATA_F32(v + 1);
-            out->z = GXDATA_F32(v + 2);
-            break;
-        }
-    }
-}
 #include "game/Debug.h"
 #include "game/types/clCamera.h"
 
@@ -976,7 +843,7 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *cor
         }
         for (i = 0; i < n; ++i) {
             if (collected < 4) {
-                QuadReadPosition__DList_WorldFaces(p, &v[collected]);
+                DListGetPosition(p, &v[collected]);
                 ++collected;
             }
             p += g_dlistVtxSize;
@@ -1067,7 +934,7 @@ int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource
         collected = 0;
         parity = 0;
         for (i = 0; i < n; ++i) {
-            ReadPosition__Faces(p, &v[collected++]);
+            DListGetPosition(p, &v[collected++]);
             if (collected >= needed) {
                 face = &faces[count];
                 switch (primitive) {
@@ -1250,10 +1117,10 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DLi
         if (primitive == GX_TRIANGLESTRIP) {
             for (i = 0; i < n; ++i) {
                 if (i < 3) {
-                    ReadQuadPosition__DList_WorldQuads(p, &pos[i], g_dlistVtxAttrs);
+                    DListGetPosition(p, &pos[i]);
                 } else {
                     ShiftWindow__DList_WorldQuads(pos);
-                    ReadQuadPosition__DList_WorldQuads(p, &pos[2], g_dlistVtxAttrs);
+                    DListGetPosition(p, &pos[2]);
                 }
                 if (i >= 2) {
                     if (!half) {
@@ -1275,7 +1142,7 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DLi
         } else {
             for (j = 0; j < n; ++j) {
                 half = j & 3;
-                ReadQuadPosition__DList_WorldQuads(p, &pos[half], g_dlistVtxAttrs);
+                DListGetPosition(p, &pos[half]);
                 if (half == 3) {
                     /* Written out one by one: the four corners.
                      * not matching: a loop over the corners (12-27, lane 2:
@@ -1375,7 +1242,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi) {
             n = GXDATA_U16(p + 1);
             p += 3;
             for (i = 0; i < n; ++i) {
-                if (ReadBoundsPosition__DList_Bounds(p, &v)) {
+                if (DListGetPosition(p, &v)) {
                     if (j) {
                         HSD_JObjSetupMatrix(j);
                         PSMTXMultVec(j->mtx, &v, &v);
@@ -1421,7 +1288,7 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
             n = GXDATA_U16(p + 1);
             p += 3;
             for (i = 0; i < n; ++i) {
-                if (ReadBoundsPosition__DList_Bounds(p, &v)) {
+                if (DListGetPosition(p, &v)) {
                     Extend__Bounds(&lo, &hi, &v);
                 }
                 p += g_dlistVtxSize;
@@ -1500,7 +1367,7 @@ unsigned int DList_CountFaces(struct HSD_PObj *pobj) {
     p = start;
     end = start + pobj->n_display * 32;
     while (p < end) {
-        size = CmdSize__DList_Indices(p);
+        size = DListCmdSize(p);
         if (size != 0) {
             p += size;
             continue;
@@ -1547,7 +1414,7 @@ int DList_CountVertices(struct HSD_PObj *pobj) {
     p = pobj->display;
     end = p + pobj->n_display * 32;
     while (p < end) {
-        size = CmdSize__DList_Indices(p);
+        size = DListCmdSize(p);
         if (size != 0) {
             p += size;
             continue;
@@ -1583,7 +1450,7 @@ unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *
     p = pobj->display;
     end = p + pobj->n_display * 32;
     while (p < end) {
-        size = CmdSize__DList_Indices(p);
+        size = DListCmdSize(p);
         if (size != 0) {
             p += size;
             continue;
@@ -1630,7 +1497,7 @@ int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, i
     p = pobj->display;
     end = p + pobj->n_display * 32;
     while (p < end) {
-        size = CmdSize__DList_Indices(p);
+        size = DListCmdSize(p);
         if (size != 0) {
             p += size;
             continue;
@@ -1677,7 +1544,7 @@ unsigned char DList_SetSequentialIndices(struct HSD_PObj *pobj, int attr) {
     p = pobj->display;
     end = p + pobj->n_display * 32;
     while (p < end) {
-        size = CmdSize__DList_Indices(p);
+        size = DListCmdSize(p);
         if (size != 0) {
             p += size;
             continue;

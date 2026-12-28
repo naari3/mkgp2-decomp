@@ -539,32 +539,11 @@ inline void G2DSprite::LoadMatrix() {
     GXLoadTexMtxImm(matrix, GX_TEXMTX0, GX_MTX2x4);
 }
 
-/* 0x801F7344: SelectSpriteTexture's body for texture 0. InitSprite calling
- * SelectSpriteTexture(s, 0) swaps the registers of index and count and
- * nothing else (13 lines; about 60 forms of the parameter, a local copy, the
- * check in a helper of its own, 12-28). */
-inline void TPLHolder::SelectSpriteTextureU43(G2DSprite *s) {
-    unsigned int count = p->count;
-    unsigned int index = 0;
-    if ((unsigned char)(index >= count) > 0) {
-        __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
-    }
-    unsigned int last = count - 1;
-    while (index >= count) {
-        index = last;
-    }
-    s->texIndex = index;
-    TPLTexture *entries = p->textures;
-    s->texWidth = entries[s->texIndex].width;
-    s->texHeight = entries[s->texIndex].height;
-    s->SetRect(0.0f, 0.0f, s->texWidth, s->texHeight, 0, 0);
-}
-
 /* A fresh sprite on texture 0 of this bank: screen centre, no rotation,
  * scale 1, white. The wrap and angle loops run on these constants, so they
  * never change anything here. */
 void TPLHolder::InitSprite(G2DSprite *s) {
-    SelectSpriteTextureU43(s);
+    SelectTexture(s, 0);
     s->drawMode = 0;
     s->SetPos(320.0f, 240.0f, 1.0f);
     s->SetAngle(0.0f);
@@ -573,14 +552,14 @@ void TPLHolder::InitSprite(G2DSprite *s) {
     s->SetColor(-1);
 }
 
-/* 0x801F7198: selects texture `index` of the owner's bank. */
-inline void TPLHolder::SelectSpriteTexture(G2DSprite *s, unsigned int index) {
-    unsigned int count = p->count;
-    if ((unsigned char)(index >= count) > 0) {
-        __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
-    }
-    unsigned int last = count - 1;
-    while (index >= count) {
+/* 0x801F7198: selects texture `grp` of this bank, the last one when the bank
+ * has fewer (grp and texmax are the original names, from the assert). */
+void TPLHolder::SelectTexture(G2DSprite *s, unsigned int grp) {
+    unsigned int texmax = p->count;
+    unsigned int index = grp;
+    HSD_ASSERT(0x476, !(grp >= texmax));
+    unsigned int last = texmax - 1;
+    while (index >= texmax) {
         index = last;
     }
     s->texIndex = index;
@@ -589,7 +568,6 @@ inline void TPLHolder::SelectSpriteTexture(G2DSprite *s, unsigned int index) {
     s->texHeight = entries[s->texIndex].height;
     s->SetRect(0.0f, 0.0f, s->texWidth, s->texHeight, 0, 0);
 }
-void TPLHolder::SelectTexture(G2DSprite *s, unsigned int index) { SelectSpriteTexture(s, index); }
 
 /* Scroll offsets, wrapped into the screen extent (0x801F6F7C..0x801F7198). */
 inline void G2DSprite::Wrap() {

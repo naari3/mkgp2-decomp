@@ -56,5 +56,6 @@ void clFAllDisp::Draw() {
     }
 }
 
-/* Called once per frame from the kart driver; empty. */
+/* Called once per frame from the kart driver; empty: in this class Draw
+ * does the drawing (clMslDisp is the other way round). */
 void clFAllDisp::Update() {}

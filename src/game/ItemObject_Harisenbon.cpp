@@ -1,6 +1,7 @@
 /* 0x800E5380..0x800E69E8: the harisenbon item (ITEM_HARISENBON,
  * it_c_04_harisenbon_A..C.dat). */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -500,20 +501,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Item_StartSpriteAnim(self, 3);
-        sub->groundY = 0.0f;
-        sub->u18.tetherScale = self->scale;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY) !=
-        0) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwnerStopAnim(self, &sub->groundY, &sub->u18.tetherScale, 3, 0.087266445f, 0.087266445f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

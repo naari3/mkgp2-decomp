@@ -39,15 +39,6 @@ class clCSPartsYNWindow;
 
 }
 
-/* SetCursor and TickTimer as IsReady expands them. */
-inline bool CountDown(clCSPartsYNWindow *self) {
-    if (self->timer > 0) {
-        self->timer--;
-        UiSE_CountdownTick(self->timer);
-        return 1;
-    }
-    return 0;
-}
 /* clCSPartsYNWindow::mode: the window grows in, takes input, waits for the
  * picked button's press animation, lets YES's slot finish, bursts the picked
  * button out and fades the other, then stays hidden. */
@@ -486,7 +477,7 @@ void clCSPartsYNWindow::Render() {
 /* Counts the time down and moves the choice with the wheel. True once the
  * time has run out. */
 bool clCSPartsYNWindow::IsReady() {
-    if (!CountDown(this)) {
+    if (!TickTimer()) {
         return 1;
     }
     if (this->cur == 0) {

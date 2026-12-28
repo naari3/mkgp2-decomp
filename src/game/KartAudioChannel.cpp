@@ -160,13 +160,13 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
  *   KartAudioChannel::PlayHitConfirmSE   @ 0x8005A314 (size 0x324)
  *   KartAudioChannel::PlayItemConfirmSE @ 0x8005A638 (size 0x3CC)
  *
- * All three take (KartAudioChannel *self, int itemId). itemIds < 0x115 are
+ * All three are members taking an itemId. itemIds < 0x115 are
  * canonicalized through ItemAlias_DestToSource first. The SE id is built as
- * ((self->channel & 0xF) << 27) | <seBase> (clrlslwi + ori in the target).
+ * ((channel & 0xF) << 27) | <seBase> (clrlslwi + ori in the target).
  *
- * If self->muted == 0 and self->mtx != NULL, every played SE is
+ * If muted == 0 and mtx != NULL, every played SE is
  * followed by a positional update (SoundMgr_SetPos) using the translation
- * column of the 3x4 matrix at self->mtx ([3], [7], [11]). The Vec is
+ * column of the 3x4 matrix at mtx ([3], [7], [11]). The Vec is
  * KartAudioChannel::PlaySE's local, initialised with zeroes (one image in .rodata,
  * kKartAudioZeroPos in symbols.txt, shared by every expansion) and then
  * overwritten component-wise.

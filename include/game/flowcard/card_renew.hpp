@@ -115,13 +115,13 @@ inline void CardRenew::TickCreate() {
             this->state = CardRenew::STATE_CLOSE;
             break;
         }
-    } else if (CardRW_GetSubState() == CARDRWSUB_EJECTING) {
+    } else if (CardRW_GetEjectState() == CARDRWSUB_EJECTING) {
         if (this->msg->layout != FLOWMSG_TAKE_OLD_CARD) {
             this->msg->Close();
             this->msg->SetLayout(FLOWMSG_TAKE_OLD_CARD);
             this->msg->autoClose = 0;
         }
-    } else if (CardRW_GetSubState() == CARDRWSUB_EJECTED) {
+    } else if (CardRW_GetEjectState() == CARDRWSUB_EJECTED) {
         if (this->msg->state != 0) {
             this->msg->Close();
         }
@@ -129,7 +129,7 @@ inline void CardRenew::TickCreate() {
 }
 
 inline void CardRenew::TickRewrite() {
-    switch (card_rw_get_substate()) {
+    switch (CardCmd_GetSubStep()) {
     case CARDCMD_WRITE:
     case CARDCMD_PRINT:
         if (this->msg->layout != FLOWMSG_SAVING) {

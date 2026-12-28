@@ -20,6 +20,8 @@ typedef Vec Vec;
 /* Private views of the display-list descriptors used by these extractors. */
 #include "game/types/DListVtxDesc.h"
 
+/* The size of the display list command at p, 0 for a primitive (whose
+ * vertices follow its 3-byte header). An unknown command stops the game. */
 static inline unsigned int DListCmdSize(unsigned char *p) {
     switch (*p) {
     case 0: return 1;
@@ -39,18 +41,26 @@ static inline unsigned int DListCmdSize(unsigned char *p) {
     return 0;
 }
 
+/* The position (GX_VA_POS) of the vertex at p, from its index into the
+ * position array. 0 when the layout has none. */
 static inline unsigned char DListGetPosition(unsigned char *p, Vec *out) {
     int i;
     for (i = 0; i < 22; ++i) {
-        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 0xff) break;
+        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 0xff) {
+            break;
+        }
         if (g_dlistVtxAttrs[i].desc->attr == 9) {
+            DListVtxDesc *desc;
             unsigned int index;
             float *src;
-            if (g_dlistVtxAttrs[i].desc->type == 3)
+            if (g_dlistVtxAttrs[i].desc->type == 3) {
                 index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
-            else
-                index = *(unsigned char *)(p + g_dlistVtxAttrs[i].offset);
-            src = g_dlistVtxAttrs[i].desc->array + index * (g_dlistVtxAttrs[i].desc->stride / 4);
+            } else {
+                index = p[g_dlistVtxAttrs[i].offset];
+            }
+            desc = g_dlistVtxAttrs[i].desc;
+            src = desc->array;
+            src += index * (desc->stride / 4);
             out->x = GXDATA_F32(src);
             out->y = GXDATA_F32(src + 1);
             out->z = GXDATA_F32(src + 2);

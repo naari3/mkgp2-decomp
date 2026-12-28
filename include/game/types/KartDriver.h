@@ -250,7 +250,7 @@ struct KartDriver {
     float GetVfxBindHeightOffset() const;
     float GetHeldItemScale() const;
     int GetCharaIndex() const;
-    int GetItemCollision();
+    int GetItemCollision() const;
     int GetMaskVariant();
     void RecordItemHit(int item, int modelIndex);
     void TickStage(float hit, float rearm);
@@ -259,7 +259,6 @@ struct KartDriver {
     void BlendRoots(struct HSD_JObj *to);
     void StepLoop();
     void StepTransition();
-    int CheckItemCollision();
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */

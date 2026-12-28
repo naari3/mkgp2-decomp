@@ -21,9 +21,9 @@
 /* Eight row heights nothing reads (38 apart). */
 static const float sUnusedRowY[8] = { 37.0f, 75.0f, 113.0f, 151.0f, 189.0f, 227.0f, 265.0f, 303.0f };
 
-/* clCSPartsGoal, included without CLYTASK_CLASS_DELETE: this unit's
- * `new` must see no class operator delete, or the constructor's EH cleanup
- * calls a weak clCTaskInterface::operator delete the target does not have. */
+/* clCSPartsGoal: the constructor's EH cleanup deletes through the global
+ * operator delete (a class operator delete would make it call a weak one
+ * the target does not have). */
 #include "game/types/clCSPartsGoal.h"
 
 struct clCSPartsAppearGhost;

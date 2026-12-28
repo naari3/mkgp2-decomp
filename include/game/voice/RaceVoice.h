@@ -25,7 +25,7 @@ int VoiceSystem_BindKartCarObject(int kart, struct clCarObject *carObject);
 void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps);
 void VoiceSystem_CountCoinStreak(void);
 void VoiceSystem_StartGoalFanfare(void);
-int Race_PerFrameTickAndAudio(void);
+int RaceVoice_Update(void);
 
 /* Queue and stream. */
 int RaceVoice_RestartIntro(int unused);

@@ -984,7 +984,7 @@ extern int g_voiceQueueTail;
 
 extern int g_currentVoiceDispatchId;
 extern signed char g_itemCallAttacker, g_itemCallAttackerRank;
-/* g_voiceCallState: the announcer call Race_PerFrameTickAndAudio ticks each frame. */
+/* g_voiceCallState: the announcer call RaceVoice_Update ticks each frame. */
 enum VoiceCallState {
     VOICECALL_NONE = 0,
     VOICECALL_ITEM_ATTACK = 7,          /* RaceVoice_TickItemAttackCall */
@@ -1156,7 +1156,7 @@ static void VoiceQueue_Append(short id, short priority, unsigned char samePriori
 #include "game/voice/RaceVoice.h"
 /* The rest, which no other file calls; some are called above their
  * definitions. */
-short RaceVoice_RemapVoiceId(short id);
+short RaceVoice_SingleItemOf(short item);
 float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other);
 float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other);
 unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry);
@@ -1170,7 +1170,7 @@ void RaceVoice_TickGoalFanfare(void);
 void RaceVoice_TickFinalStretchCall(void);
 void RaceVoice_TickReactionCalls(void);
 void RaceVoice_TickCountdownCall(void);
-unsigned char RaceAnnouncer_TickAndEnqueue(void);
+unsigned char RaceVoice_TickLeaderCall(void);
 void RaceVoice_TickMidRaceCall(void);
 void RaceVoice_TickFinalLapCall(void);
 void RaceVoice_TickFirstLapCall(void);
@@ -1330,7 +1330,7 @@ static void StopVoice(void) {
     g_voiceStreamLastPollTime = 0;
 }
 /* The clip at the front of the queue, -1 when it is empty. */
-static short TickPeek(void) {
+static short QueuePeek(void) {
     if (g_voiceQueueTail >= g_voiceQueueHead) {
         return -1;
     }
@@ -1338,7 +1338,7 @@ static short TickPeek(void) {
 }
 /* Drops the clip at the front; an emptied queue starts over at 0 and notes
  * the time. */
-static void TickPop(void) {
+static void QueuePop(void) {
     if (g_voiceQueueTail < g_voiceQueueHead) {
         g_voiceQueueTail++;
     }
@@ -1348,12 +1348,12 @@ static void TickPop(void) {
         g_voiceLastTime = OSGetTime();
     }
 }
-static signed char TickRankOf(const RaceEntry *entry) {
+static signed char RankOf(const RaceEntry *entry) {
     return entry->rank;
 }
 /* RaceVoice_FindEntryByPlayer(0) with the caller's table pointer; the call
  * itself reads the array through another register. */
-static RaceEntry *TickFindLeader(RaceEntry *entries) {
+static RaceEntry *FindLeader(RaceEntry *entries) {
     int i;
     for (i = 0; i < 8; i++) {
         if (entries[i].id != -1 && entries[i].rank == 0) {
@@ -1365,13 +1365,13 @@ static RaceEntry *TickFindLeader(RaceEntry *entries) {
 /* Starts the goal fanfare (mutes the queue) when the fanfare player
  * finishes (variant 0) or, in versus, when the leader finishes while that
  * player is not first (variant 1). Returns 1 once muted, else 0. */
-static unsigned char TickFanfare(RaceEntry *entries) {
+static unsigned char CheckGoalFanfare(RaceEntry *entries) {
     if (g_voiceQueueMuted) {
         return 1;
     }
     if (!g_raceEntryArray[g_goalFanfarePlayerIndex].kart->IsGoalReached()) {
         if (g_gameMode == GAMEMODE_VS && g_raceEntryArray[g_goalFanfarePlayerIndex].rank != 0) {
-            if (TickFindLeader(entries)->kart->IsGoalReached()) {
+            if (FindLeader(entries)->kart->IsGoalReached()) {
                 g_voiceQueueMuted = 1;
                 g_goalFanfareStartTime = OSGetTime();
                 g_goalFanfareSubState = 0;
@@ -1392,7 +1392,7 @@ static unsigned char TickFanfare(RaceEntry *entries) {
 /* 1 once the leader, on the last lap, crosses the course's goal fanfare line
  * (by class, cup, long or short and reverse course); the first time it ends
  * any call under way. */
-static unsigned char TickGoalCheck(void) {
+static unsigned char CheckGoalLine(void) {
     if (g_goalFanfareTriggered) {
         return 1;
     }
@@ -1549,7 +1549,7 @@ int VoiceSystem_Shutdown(void) {
  * laps left, rank and gap to the kart ahead, runs the call for the current
  * state (opening, laps, items, hits, goal), and plays the next queued voice
  * when the stream is free. Returns 0 before VoiceSystem_Init, else 1. */
-int Race_PerFrameTickAndAudio(void) {
+int RaceVoice_Update(void) {
     RaceEntry *entries;
     RaceEntry *entry;
     int scalar, minRank, minIndex;
@@ -1596,7 +1596,7 @@ int Race_PerFrameTickAndAudio(void) {
         for (i = 0, entry = entries; i < 8; entry++, i++) {
             if (entry->id != -1 && entry->rank != 0) {
                 for (j = 0; j < 8; j++) {
-                    if (entries[j].id != -1 && entries[j].rank == TickRankOf(entry) - 1) {
+                    if (entries[j].id != -1 && entries[j].rank == RankOf(entry) - 1) {
                         entry->distance = g_raceRankingPathObject->CompareKartProgress(
                             g_raceEntryArray[j].kart->participantIndex, entry->kart->participantIndex);
                         if (entry->rank != entry->previousRank) {
@@ -1629,7 +1629,7 @@ int Race_PerFrameTickAndAudio(void) {
             }
         }
     }
-    if (!RaceAnnouncer_TickAndEnqueue()) {
+    if (!RaceVoice_TickLeaderCall()) {
         if (!VoiceEvent_PushRace()) {
             if (g_voiceCallState != VOICECALL_NONE) {
                 if (g_voiceCallState == VOICECALL_ITEM_ATTACK) {
@@ -1672,7 +1672,7 @@ int Race_PerFrameTickAndAudio(void) {
             }
         }
     } else {
-        goal = TickGoalCheck();
+        goal = CheckGoalLine();
         if (!goal) {
             if (!VoiceEvent_PushRace()) {
                 if (g_voiceCallState != VOICECALL_NONE) {
@@ -1716,7 +1716,7 @@ int Race_PerFrameTickAndAudio(void) {
                 }
             }
         } else if (RaceVoice_CheckGoalTrigger()) {
-            goal = TickFanfare(entries);
+            goal = CheckGoalFanfare(entries);
             if (!goal) {
                 RaceVoice_TickFinalStretchCall();
             } else {
@@ -1757,9 +1757,9 @@ int Race_PerFrameTickAndAudio(void) {
             ready = 1;
         }
         if (ready) {
-            if (TickPeek() != -1) {
-                g_vsHostVoiceId = TickPeek();
-                TickPop();
+            if (QueuePeek() != -1) {
+                g_vsHostVoiceId = QueuePeek();
+                QueuePop();
             } else {
                 g_vsHostVoiceId = -1;
             }
@@ -1771,11 +1771,11 @@ int Race_PerFrameTickAndAudio(void) {
     } else {
         VoiceStream_Poll();
         if (g_currentVoiceStreamHandle == -1) {
-            int id = TickPeek();
+            int id = QueuePeek();
             if (id != -1) {
                 VoiceStream_Play(id);
                 g_currentVoiceDispatchId = id;
-                TickPop();
+                QueuePop();
             } else {
                 g_currentVoiceDispatchId = -1;
             }
@@ -1964,7 +1964,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
                     g_voiceCallState = VOICECALL_ITEM_ATTACK;
                     now = OSGetTime();
                     g_voiceCallStateTime = now;
-                    g_itemCallItem = RaceVoice_RemapVoiceId(item);
+                    g_itemCallItem = RaceVoice_SingleItemOf(item);
                     g_itemCallAttacker = g_voiceTopParticipantEntry;
                     g_itemCallTarget = nearest;
 #ifdef __MWERKS__
@@ -2000,7 +2000,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
                     g_voiceCallStateTime = now;
                     g_itemCallVoiceLength =
                         2.0f + (g_voiceClipTable[VOICE_LIVE_Z077].length + g_voiceClipTable[voice].length);
-                    g_itemCallItem = RaceVoice_RemapVoiceId(item);
+                    g_itemCallItem = RaceVoice_SingleItemOf(item);
                     g_itemCallAttacker = kart;
                     g_itemCallAttackerRank = g_raceEntryArray[(signed char)(unsigned char)kart].rank;
                     g_itemCallAttackerDistance = g_raceEntryArray[(signed char)(unsigned char)kart].distance;
@@ -2068,7 +2068,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
             }
         }
         if (g_voiceCallState != VOICECALL_NONE) {
-            g_itemCallItem = RaceVoice_RemapVoiceId(item);
+            g_itemCallItem = RaceVoice_SingleItemOf(item);
             g_itemCallAttacker = kart;
             g_itemCallAttackerRank = g_raceEntryArray[(signed char)(unsigned char)kart].rank;
             g_itemCallAttackerDistance = g_raceEntryArray[(signed char)(unsigned char)kart].distance;
@@ -2415,7 +2415,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
         g_voiceCallState = VOICECALL_NONE;
         return 0;
     }
-    voice = RaceVoice_RemapVoiceId(item);
+    voice = RaceVoice_SingleItemOf(item);
     g_raceEntryArray[target->raceSlot].state = RACEVOICE_HIT_BY;
     g_raceEntryArray[kart->raceSlot].state = RACEVOICE_HIT;
     g_raceEntryArray[kart->raceSlot].driver = target;
@@ -4220,7 +4220,7 @@ void RaceVoice_TickMidRaceCall(void) {
 /* The call once the leader has g_goalTriggerCheckpoint laps left, made once
  * (g_raceAnnouncerDone): who leads and by how much. Returns 1 once it has
  * been made, else 0. */
-unsigned char RaceAnnouncer_TickAndEnqueue(void) {
+unsigned char RaceVoice_TickLeaderCall(void) {
     RaceEntry *byRank[8];
     int second;
     int third;
@@ -5365,7 +5365,7 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
 }
 
 /* The single item behind a triple one: the item calls name that one. */
-short RaceVoice_RemapVoiceId(short item) {
+short RaceVoice_SingleItemOf(short item) {
     switch (item) {
     case ITEM_TRIPLE_SHELL:
         item = ITEM_MIDORI_KOURA;

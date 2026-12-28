@@ -235,48 +235,17 @@ static int ClampSlot(int slot) {
  * emblem of its win streak once it has a tier (the slot's own wins, or this
  * cabinet's); for a computer kart its CPU name, with the special names 13 and
  * 14 in the Rainbow challenge. */
-static int NameResOf(int chara, int slot, unsigned char useSlotWins) {
-    if ((slot < 0 || slot > 3) && slot != RACESLOT_CPU_KART) {
-        slot = 0;
-    }
-    if (chara <= -1 || chara >= CHARA_COUNT) {
-        chara = CHARA_MARIO;
-    }
-    if (slot >= 0 && slot <= 3) {
-        int res = kNameRes[chara];
-        int tier;
-        if (useSlotWins == 1) {
-            tier = PCB_SLOT_WINS(PcbSlot_GetByIndex(slot), info.classes.half.wins);
-        } else {
-            tier = g_consecutiveWinsTier;
-        }
-        if (tier > 0) {
-            res = sEmblems[tier - 1].id;
-        }
-        return res;
-    }
-    if (g_cupId == CUP_RB_CHALLENGE) {
-        if (g_roundIndex < ROUND_INDEX_URA_FIRST) {
-            chara = 13;
-        } else {
-            chara = 14;
-        }
-    }
-    return kCpuNameRes[chara];
-}
-
-/* Same body as NameResOf; calling it instead keeps `res` in another
- * register, so the copy stays. */
 int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins) {
     int res;
+    int who = chara;
     if ((slot < 0 || slot > 3) && slot != RACESLOT_CPU_KART) {
         slot = 0;
     }
-    if (chara <= -1 || chara >= CHARA_COUNT) {
-        chara = CHARA_MARIO;
+    if (who <= -1 || who >= CHARA_COUNT) {
+        who = CHARA_MARIO;
     }
     if (slot >= 0 && slot <= 3) {
-        res = kNameRes[chara];
+        res = kNameRes[who];
         int tier;
         if (useSlotWins == 1) {
             tier = PCB_SLOT_WINS(PcbSlot_GetByIndex(slot), info.classes.half.wins);
@@ -290,12 +259,12 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins) {
     }
     if (g_cupId == CUP_RB_CHALLENGE) {
         if (g_roundIndex < ROUND_INDEX_URA_FIRST) {
-            chara = 13;
+            who = 13;
         } else {
-            chara = 14;
+            who = 14;
         }
     }
-    return kCpuNameRes[chara];
+    return kCpuNameRes[who];
 }
 
 int FaceEffect_GetEmblemRes(int slot) {
@@ -365,7 +334,7 @@ unsigned char FaceEffect_GetRes(int *photo, int *name, int *emblem, int slot, in
     }
     if (ok == 1 && slot != RACESLOT_CPU_KART) {
         *photo = kPhotoRes[slot];
-        *name = NameResOf(chara, slot, useSlotWins);
+        *name = FaceEffect_GetNameRes(slot, chara, useSlotWins);
         *emblem = FaceEffect_GetEmblemRes(slot);
         return 1;
     }
@@ -379,7 +348,7 @@ unsigned char FaceEffect_GetRes(int *photo, int *name, int *emblem, int slot, in
 unsigned char FaceEffect_GetSlotRes(int *photo, int *name, int *emblem, int slot, int chara) {
     if (IsSlotActive(slot) == 1) {
         *photo = kPhotoRes[slot];
-        *name = NameResOf(chara, slot, 1);
+        *name = FaceEffect_GetNameRes(slot, chara, 1);
         *emblem = FaceEffect_GetEmblemRes(slot);
         return 1;
     }

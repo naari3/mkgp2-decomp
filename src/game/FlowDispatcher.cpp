@@ -199,7 +199,7 @@ FlowDispatcher::~FlowDispatcher()
     }
 }
 
-/* The debug overlay chosen with self->overlay (0: none): 1 job, draw and
+/* The debug overlay chosen with overlay (0: none): 1 job, draw and
  * render times (averaged over 60 frames), 2 to 6 and 8 profiler bars (the
  * main systems, karts, effects, items, the map, the programmers' own
  * timers), 7 heap use, 9 the main bars with their sum, 10 sound events,

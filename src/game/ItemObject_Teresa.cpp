@@ -1,6 +1,7 @@
 /* 0x800E3C30..0x800E4F18: the Teresa (Boo) item (ITEM_TERESA,
  * it_c_00_teresa.dat). */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
@@ -328,20 +329,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Item_StartSpriteAnim(self, 1);
-        sub->u14.groundY = 0.0f;
-        sub->tetherScale = self->scale;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.groundY) !=
-        0) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwnerStopAnim(self, &sub->u14.groundY, &sub->tetherScale, 1, 0.087266445f, 0.087266445f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

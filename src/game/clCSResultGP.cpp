@@ -10,9 +10,9 @@
 #include "game/CSParts.h"
 #include "game/types/clCSKartModel.h"
 
-/* clCSPartsGoal, included without CLYTASK_CLASS_DELETE: this unit's
- * `new` must see no class operator delete, or the constructor's EH cleanup
- * calls a weak clCTaskInterface::operator delete the target does not have. */
+/* clCSPartsGoal: the constructor's EH cleanup deletes through the global
+ * operator delete (a class operator delete would make it call a weak one
+ * the target does not have). */
 #include "game/types/clCSPartsGoal.h"
 
 #include "game/types/clCSPartsResultRank.h"

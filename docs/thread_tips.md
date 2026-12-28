@@ -13203,7 +13203,7 @@ called in others. While a caller's expanded size is above 7000
 an estimate of 276 is over the limit of 256 and stays a call. RaceVoice.cpp had
 over 15 hand-written copies of VoiceQueue_Push, VoiceQueue_PushSimple,
 Voice_LookupCharacterLine, VoiceQueue_GetRemainingSeconds,
-RaceVoice_FindEntryByPlayer, RaceVoice_RemapVoiceId, VoiceStream_Play and
+RaceVoice_FindEntryByPlayer, RaceVoice_RemapVoiceId (now `RaceVoice_SingleItemOf`), VoiceStream_Play and
 VoiceStream_Poll next to calls of them. With the real functions called everywhere,
 `-inline deferred,auto` and the file in reverse order, the compiler makes the
 same choice in every place, and the constant argument (`variant`) of
@@ -15140,7 +15140,7 @@ helper on one class this way from the start.
   parameter.
 - These did not match as members: ResetRankSlot (clGame), midpoint (QuadFrame),
   NkFireShot (clCGameDK), also Col_GetType (clObjCollChecker),
-  ItemVoiceCharacterForEntry and TickRankOf (RaceVoice).
+  ItemVoiceCharacterForEntry and TickRankOf (RaceVoice; now `RankOf`).
 
 ## Statements written out identically in several functions (12-28 15:45Z)
 
@@ -15582,3 +15582,79 @@ copy declared its locals in another order; with that order in the one helper
 (120 orders by script, a minute) both users match. Before a body is written
 out a second time, run the declaration orders of the shared helper.
 
+## A second copy of a helper usually is not needed (12-28 22:35Z)
+
+Many units had a private copy of a function they already own, with a note like
+"calling it instead swaps two registers". Those notes are older than what we
+know about automatic inlining. `python3 -I tools/helpers/dup_bodies.py same`
+lists the pairs; of the pairs tried, all but three went away:
+
+- **MathLib.cpp**: seven private helpers (identity, product, translate, point
+  transform, length, absolute value) were the unit's own global functions. The
+  calls give the same code. The product and the point transform are also
+  written in plain order now (`v.x * m[0][0] + v.y * m[1][0] + ...`).
+- **miyazakishare.cpp**: five functions that read a vertex position are one
+  `DListGetPosition`. The form that fits all five users takes the descriptor
+  and the array into locals and adds the index in a second statement.
+- **HomingMarker, KartMovement, clCSPartsYNWindow, RaceContext**: a plain call.
+- **G2DLoad, FaceEffect**: a plain call once the shared function copies a
+  parameter into a local (next section).
+
+### Copy the parameter that is changed into a local
+
+When the called form differs only in the order in which arguments are moved to
+their registers, or in which register holds a value, give the shared function a
+local for the parameter it changes and use the local from there on:
+
+```
+int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins) {
+    int res;
+    int who = chara;      /* the order of these two matters */
+    ...
+```
+
+In the out-of-line function the copy costs nothing; where it is expanded it
+decides the order. The place of the copy counts as well: in
+`TPLHolder::SelectTexture` the count is read first, then `index = grp`, and the
+assert still tests `grp`. InitSprite then expands it with no second function.
+
+### Assert texts give names and the form of the test
+
+`"!(grp >= texmax)"` names the parameter and the local. The test is sysdolphin's
+macro, an expression: `HSD_ASSERT(0x476, !(grp >= texmax));` (debug.h). Written
+as an `if` it needed `(unsigned char)(a >= b) > 0`.
+
+### `__FILE__` is the file name without its folder
+
+MWCC gives `"car.cpp"` for src/game/car.cpp, so a string that is the unit's own
+file name is `__FILE__`. Done for all of src/game but flow_course.cpp.
+
+### Still two copies
+
+- KartVisual: ReapplyCompact and SetPrimaryItemVisual (about 350 forms). The
+  copy in ClearItemVisual tests a plain flag, the global function turns the
+  comparison into a bool first (`neg/or/srwi`); 71 words with the plain flag,
+  74 with the bool.
+- FlowCardCheck: SetPageCharaGroup and SetCharaGroupForPlayer (145 forms, 184).
+
+### Computed z, y, x but stored x, y, z: a setter that copies its parameters
+
+`KartMovement::ApplyYaw` had its quaternion and rotation matrix written out,
+with chains such as `z = qz = target.z*scale;` to get the order. It is three
+small functions now. What each one decides (350 words):
+
+- `SetQuat(q, x, y, z, w)` first copies y and z into locals, then stores. The
+  caller then computes z, y, x and the function stores x, y, z. A setter
+  without copies (`Quatc::Set`) computes in the order of the stores (11 words).
+  ItemSelectChildSprite's SetItemPos is the same thing.
+- `Sum(target)` for `target.x + target.y + target.z`: written in place, a call
+  result saved over another call takes f30 instead of f31 (4 words). A
+  value that is only an operand can decide the number of a register that has
+  nothing to do with it, so try helpers on the neighbouring statements too.
+- `QuatToMatrix` needs the nine products as locals: with the products in the
+  nine assignments it is over the size limit and is called.
+- The same copy replaces the assumed class ItemEffectFlags of
+  clEnemyRunInterface.cpp (out of tree, not applied, for the lane that has the
+  file): `static bool HasEffect(const ItemEffectBus *b, unsigned long long mask)
+  { const ItemEffectBus *bus = b; return bus->HasFlag(mask); }`, called with the
+  local `effects`, gives distance 0. Without the copy 9 words differ.

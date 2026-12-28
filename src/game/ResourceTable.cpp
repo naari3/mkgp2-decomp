@@ -15969,7 +15969,7 @@ void ResourceTable_GetOffsetXY(int id, float *outX, float *outY) {
 }
 
 /* The resource's size ((1, 1) when it is not in the table). */
-void ResourceTable_GetSizeXY(int id, float *out_x, float *out_y) {
+void ResourceTable_GetSizeXY(int id, float *outX, float *outY) {
     ResourceTableEntry *entry;
     float x;
     float y;
@@ -15982,8 +15982,8 @@ void ResourceTable_GetSizeXY(int id, float *out_x, float *out_y) {
         x = entry->size_x;
         y = entry->size_y;
     }
-    *out_x = x;
-    *out_y = y;
+    *outX = x;
+    *outY = y;
 }
 
 extern "C" int ResourceTable_GetChainNextId(int id) {

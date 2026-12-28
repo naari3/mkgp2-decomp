@@ -131,7 +131,7 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
                            unsigned char isPlayer, unsigned char firstPersonView_, float yaw)
     : active(active_), owner(owner_), viewIndex(viewIndex_), multiView(viewIndex_ > 1), scene(scene_),
       src(src_), firstPersonView(firstPersonView_), snapNext(1),
-      view(new ("playcamera.cpp", 0x8E) Matrix44),
+      view(new (__FILE__, 0x8E) Matrix44),
       fade(0.0f), fadeStep(0.0f), fadeMode(0), holdMode(CAMHOLD_FOLLOW),
       targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightOffset(0.0f), groundBump(0.0f) {
     if (isPlayer == 1) {

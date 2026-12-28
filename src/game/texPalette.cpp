@@ -44,7 +44,7 @@ static void UnpackTexPalette(TEXPalette *pal)
     unsigned short i;
 
     if (pal->versionNumber != 0x20af30) {
-        OSPanic("texPalette.cpp", 0xd2, "invalid version number for texture palette");
+        OSPanic(__FILE__, 0xd2, "invalid version number for texture palette");
     }
     pal->descriptorArray = (TEXDescriptor *)((unsigned int)pal->descriptorArray + (unsigned int)pal);
     for (i = 0; i < pal->numDescriptors; i++) {

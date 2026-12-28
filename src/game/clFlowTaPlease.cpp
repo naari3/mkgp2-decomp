@@ -160,8 +160,7 @@ clFlowTaPlease::~clFlowTaPlease() {
 }
 
 extern "C" {
-/* SpritePairOwner.h cannot be included here (the unit no longer builds
- * with it), so its tick is declared locally */
+/* The player's kart slot for the time trial. */
 static void InitPlayerSlot(int seed, int character) {
     RaceSlot_InitSlot(seed, GetDisplayBufferIndex(), character, 1, 0);
 }

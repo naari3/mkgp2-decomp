@@ -570,7 +570,9 @@ static inline void ResetDevClear(u32 addr, NetDev* dev) {
     }
 }
 
-/* Keep aligned transfer storage inside the transport helpers. */
+/* Device memory through a 32-byte aligned buffer on the stack. Callers go
+ * through the one-line wrappers below: without that second inline level
+ * the buffers land elsewhere in the callers' frames (tried 12-28). */
 static inline void ReadDeviceInfoImpl(u32 addr, void* info) {
     u8 raw[0x40];
     void* buf = ALIGN32(raw);
@@ -636,6 +638,8 @@ static inline void InitializeDevClear(u32 addr, NetDev* dev) {
     DevSend(buf, addr, id);
 }
 
+/* InitializeDevClear for the command mailbox, written out again: calling
+ * InitializeDevClear(dev->cmdAddr, dev) changes the code (tried 12-28). */
 static inline void InitializeDevCommand(NetDev* dev) {
     u8 raw[0x40];
     void* buf;

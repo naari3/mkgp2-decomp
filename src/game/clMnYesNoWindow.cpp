@@ -146,17 +146,17 @@ clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int laye
 }
 
 /* The closing animation: the chosen button pops, the other shrinks away. */
-static void CloseButton(clMnYesNoInterface *b) {
-    if (b && b->state <= 1) {
-        if (b->selected) {
-            b->appear->Set(1.0f, 0.8f, 5);
-            b->offX->Set(0.0f, 0.0f, 0xA);
-            b->offY->Set(0.0f, 0.0f, 0xA);
-            b->alphaF->Set(0xFF, 0xFF, 0xA);
+inline void clMnYesNoInterface::Close() {
+    if (state <= 1) {
+        if (selected) {
+            appear->Set(1.0f, 0.8f, 5);
+            offX->Set(0.0f, 0.0f, 0xA);
+            offY->Set(0.0f, 0.0f, 0xA);
+            alphaF->Set(0xFF, 0xFF, 0xA);
         } else {
-            b->appear->Set(1.0f, 0.0f, 0xA);
+            appear->Set(1.0f, 0.0f, 0xA);
         }
-        b->state = 2;
+        state = 2;
     }
 }
 
@@ -203,7 +203,7 @@ int YesNo_SetChoice(int choice) {
     return 0;
 }
 
-/* Whether the yes button's glowing prompt is shown (see SetButtonPrompt). */
+/* Whether the yes button's glowing prompt is shown (see clMnSelYes::FadePrompt). */
 unsigned char YesNo_GetPromptActive(void) {
     if (g_yesNoTasks == 0) {
         return 0;
@@ -214,8 +214,6 @@ unsigned char YesNo_GetPromptActive(void) {
     }
     return 0;
 }
-
-static void SetButtonPrompt(clMnSelYes *l, unsigned char v);
 
 /* Turns the "yes" side's highlight of the open yes/no window on or off.
  * Returns 0 when no window is open. */
@@ -230,7 +228,7 @@ int YesNo_SetPromptActive(unsigned char v) {
         clMnSelYes *l = CastYesNoButtonL(task->list->Find(0));
         if (l) {
             if (l->promptActive != v) {
-                SetButtonPrompt(l, v);
+                l->FadePrompt(v);
             }
             l->promptActive = v;
         }
@@ -254,8 +252,12 @@ int YesNo_Close(void) {
         clMnYesNoWindow *task = CastYesNoTask(t);
         clMnSelYes *l = CastYesNoButtonL(task->list->Find(0));
         clMnSelNo *r = dynamic_cast<clMnSelNo *>(task->list->Find(1));
-        CloseButton(l);
-        CloseButton(r);
+        if (l) {
+            l->Close();
+        }
+        if (r) {
+            r->Close();
+        }
         task->list->Kill(0xA);
         return 1;
     }
@@ -791,19 +793,19 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
 }
 
 /* Fades the yes button's "insert card" prompt in or out (YesNo_SetPromptActive).
- * A plain static defined here, between the constructor and the destructor:
- * -inline deferred generates it just before the constructor, which is where
- * the target pools its 2.5 / 2.65 / 2.6 / 0.5; it is inlined and the
- * out-of-line copy is dropped at link. */
-static void SetButtonPrompt(clMnSelYes *l, unsigned char v) {
-    if (v) {
-        l->fader70->Set(0, 0xFF, 0x14);
-        l->fader74->Set(2.5f, 2.65f, 0xF);
-        l->fader78->Set(2.5f, 2.6f, 0xF);
+ * Defined here, between the constructor and the destructor: -inline deferred
+ * generates it just before the constructor, which is where the target pools
+ * its 2.5 / 2.65 / 2.6 / 0.5; it is inlined, and the out-of-line copy is
+ * dropped at link. */
+void clMnSelYes::FadePrompt(unsigned char on) {
+    if (on) {
+        fader70->Set(0, 0xFF, 0x14);
+        fader74->Set(2.5f, 2.65f, 0xF);
+        fader78->Set(2.5f, 2.6f, 0xF);
     } else {
-        l->fader70->Set(0, 0, 1);
-        l->fader74->Set(0.5f, 0.5f, 1);
-        l->fader78->Set(0.5f, 0.5f, 1);
+        fader70->Set(0, 0, 1);
+        fader74->Set(0.5f, 0.5f, 1);
+        fader78->Set(0.5f, 0.5f, 1);
     }
 }
 

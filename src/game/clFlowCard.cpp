@@ -340,7 +340,6 @@ struct KeyLabel {
 
 #include "game/types/KeyGroup.h"
 
-/* 0x154: card name entry keyboard (main flow +0x14). */
 /* .rodata 0x80399870..0x8039A300: the tables this TU defines, in address order. */
 
 #include "game/unused_zero.h"
