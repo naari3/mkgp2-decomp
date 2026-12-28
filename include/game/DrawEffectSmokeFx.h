@@ -24,9 +24,9 @@ extern "C" {
 void Effect_OilPool_Tick(DrawEffect *self);
 void Effect_Kira2_Tick(DrawEffect *self);
 void Effect_PeachFeather_Tick(DrawEffect *self);
-void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale, float opacity);
+void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale, float opacity);
 void Effect_SurpriseBall_Update(DrawEffect *self);
-void Effect_KartAuraCompound_Update(DrawEffect *effect);
+void Effect_HeartCompound_Update(DrawEffect *effect);
 void Effect_Heart_Update(DrawEffect *self);
 void Effect_WarioGas_Update(DrawEffect *effect);
 void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha);

@@ -172,7 +172,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitNonLoop(g_heartCompoundAnimId);
         self->sprite.flags = 4;
-        sub->fx = DrawEffect_SpawnDirect(Effect_KartAuraCompound_Update);
+        sub->fx = DrawEffect_SpawnDirect(Effect_HeartCompound_Update);
         Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -202,9 +202,9 @@ void HeartCompoundItem_Update(ItemObject *self) {
     if (sub->fx != 0) {
         JointByName_GetLocalMatrix4x3(jm, &self->sprite, "heart_k_center_joint");
         if (self->sprite.animated) {
-            Effect_CompoundRing_PlaceChildren(sub->fx, jm, self->rotation.y, self->scale, self->sprite.alpha);
+            Effect_HeartCompound_PlaceChildren(sub->fx, jm, self->rotation.y, self->scale, self->sprite.alpha);
         } else {
-            Effect_CompoundRing_PlaceChildren(sub->fx, jm, self->rotation.y, self->scale, 0.0f);
+            Effect_HeartCompound_PlaceChildren(sub->fx, jm, self->rotation.y, self->scale, 0.0f);
         }
     }
     if (sub->timers[0] != 0) {

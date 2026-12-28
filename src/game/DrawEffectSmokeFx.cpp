@@ -203,7 +203,7 @@ void Effect_WarioGas_Update(DrawEffect *effect) {
     DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
-void Effect_KartAuraCompound_Update(DrawEffect *effect) {
+void Effect_HeartCompound_Update(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     int i;
     switch (effect->state) {
@@ -279,7 +279,7 @@ void Effect_HeartChild_Update(DrawEffect *effect) {
     }
 }
 
-void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale,
+void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale,
                                        float opacity) {
     Vec translation;
     Vec temp;

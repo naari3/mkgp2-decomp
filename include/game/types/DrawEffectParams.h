@@ -32,7 +32,7 @@ struct DrawEffectParams_roll {
 };  /* Effect_SpinBurst_Update, InkTip_Update */
 struct DrawEffectParams_turn {
     float yaw;  /* an angle: turned a step each frame, or set once by the spawner */
-};  /* Effect_CompoundRing_PlaceChildren, Effect_Heart_Update, Effect_KartAuraCompound_Update and 8 more */
+};  /* Effect_HeartCompound_PlaceChildren, Effect_Heart_Update, Effect_HeartCompound_Update and 8 more */
 struct DrawEffectParams_ramp {
     float t;  /* grows a step each frame (some wrap or clamp at 1); scale, alpha or a frame index follow it */
 };  /* DrawEffect_Cb_FlameTip_Init, DrawEffect_Cb_FreezeKart, DrawEffect_Cb_Kakukaku_Spawner and 15 more */
@@ -119,7 +119,7 @@ struct DrawEffectParams_orbAbsorb {
 };  /* DrawEffect_Cb_ItemSmoke_4Phase */
 struct DrawEffectParams_shrink {
     float step;  /* taken off the scale each frame (a twentieth of the start scale) */
-};  /* DrawEffect_Cb_RalySmokeVariant_Tick */
+};  /* DrawEffect_Cb_RallyXSmoke_Tick */
 struct DrawEffectParams_wave {
     float phase;  /* angle of the scale's sine pulse */
 };  /* Effect_KillerFire_FollowItem, Effect_KillerFire_Init */
