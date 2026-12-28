@@ -48,7 +48,7 @@ extern "C++" {
 
 #include "game/types/clCSOrgKartModel.h"
 
-struct ItemPose {
+struct KartPose {
     float x, y;
     float rot[3];
     float scale;
@@ -97,7 +97,7 @@ static const float kOrigin[3] = {
 static const float kLineY[5] = {
     102.5f, 161.5f, 221.5f, 299.5f, 265.5f,
 };
-static const ItemPose kItemPoses[13] = {
+static const KartPose kKartPoses[13] = {
     {335.0f, 272.0f, {28.0f, -31.0f, -12.0f}, 0.0125f},
     {340.0f, 281.0f, {30.0f, -40.0f, -14.0f}, 0.013f},
     {346.0f, 257.0f, {26.0f, -28.0f, -8.0f}, 0.014f},
@@ -226,7 +226,8 @@ struct clGetCoinSum : FadeObj {
     }
 };
 
-/* Window that shows one unlocked item (0x1190). */
+/* Window that shows one coin mileage prize (0x1190): a ticket, an item, the
+ * view button, or the original kart and its tune-up (CoinMilestoneType). */
 struct ItemWnd {
     /* state: what Update runs */
     enum State {
@@ -241,8 +242,8 @@ struct ItemWnd {
     int sub;
     CoinMilestone *entry;
     int itemId;
-    clCSModel *kart;
-    clCSOrgKartModel *item;
+    clCSModel *itemModel;
+    clCSOrgKartModel *kartModel;
     Sprite *spr[3];
     TextManager texts[7];
     ResCtrl label;
@@ -257,13 +258,13 @@ struct ItemWnd {
                 spr[i] = 0;
             }
         }
-        if (kart) {
-            delete kart;
-            kart = 0;
+        if (itemModel) {
+            delete itemModel;
+            itemModel = 0;
         }
-        if (item) {
-            delete item;
-            item = 0;
+        if (kartModel) {
+            delete kartModel;
+            kartModel = 0;
         }
     }
     void LoadItem();
@@ -619,7 +620,7 @@ void clGetCoinLine::Update() {
         }
     }
 ItemWnd::ItemWnd()
-    : state(0), timer(0), sub(0), entry(0), itemId(0), kart(0), item(0), labelLayer(5) {
+    : state(0), timer(0), sub(0), entry(0), itemId(0), itemModel(0), kartModel(0), labelLayer(5) {
     spr[0] = 0;
     spr[1] = 0;
     spr[2] = 0;
@@ -1014,9 +1015,9 @@ void ItemWnd::ShowItem() {
         break;
     }
     }
-    if (kart != 0) {
-        kart->SetAlpha(f);
-        PreviewModel_Queue(kart, 5);
+    if (itemModel != 0) {
+        itemModel->SetAlpha(f);
+        PreviewModel_Queue(itemModel, 5);
     }
 }
 void ItemWnd::ShowTicket() {
@@ -1109,8 +1110,8 @@ void ItemWnd::ShowKart() {
             spr[1]->layer = 6;
             spr[1]->alpha = 1.0f;
         }
-        if (item != 0) {
-            item->SetColor(1.0f, 1.0f, 1.0f, 0.0f);
+        if (kartModel != 0) {
+            kartModel->SetColor(1.0f, 1.0f, 1.0f, 0.0f);
         }
         texts[0].ApplyAlign();
         texts[1].ApplyAlign();
@@ -1124,16 +1125,16 @@ void ItemWnd::ShowKart() {
     case 1: {
         float f = timer / 15.0f;
         spr[2]->alpha = f;
-        if (item != 0) {
-            item->SetAlpha(f);
+        if (kartModel != 0) {
+            kartModel->SetAlpha(f);
         }
         SetTextAlpha(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 15) {
             spr[2]->alpha = 1.0f;
             timer = 0;
             sub++;
-            if (item != 0) {
-                item->SetAlpha(1.0f);
+            if (kartModel != 0) {
+                kartModel->SetAlpha(1.0f);
             }
         }
         break;
@@ -1144,8 +1145,8 @@ void ItemWnd::ShowKart() {
         if (entry->type == MILESTONE_KART_TUNE) {
             s = s - 0.4f * f;
         }
-        if (item != 0) {
-            item->SetColor(s, s, s, 1.0f);
+        if (kartModel != 0) {
+            kartModel->SetColor(s, s, s, 1.0f);
         }
         label.SetColor(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 15) {
@@ -1167,11 +1168,11 @@ void ItemWnd::ShowKart() {
         unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
         label.SetColor(c);
         SetTextAlpha(c);
-        if (item != 0) {
+        if (kartModel != 0) {
             if (entry->type == MILESTONE_KART_TUNE) {
-                item->SetColor(0.6f, 0.6f, 0.6f, f);
+                kartModel->SetColor(0.6f, 0.6f, 0.6f, f);
             } else {
-                item->SetColor(1.0f, 1.0f, 1.0f, f);
+                kartModel->SetColor(1.0f, 1.0f, 1.0f, f);
             }
         }
         if (timer >= 10) {
@@ -1190,8 +1191,8 @@ void ItemWnd::ShowKart() {
         break;
     }
     }
-    if (item != 0) {
-        PreviewModel_Queue((clCSModel *)item, 5);
+    if (kartModel != 0) {
+        PreviewModel_Queue((clCSModel *)kartModel, 5);
     }
 }
 void ItemWnd::ShowViewUnlock() {
@@ -1814,17 +1815,17 @@ void clCSSceneCoinMilage::StateSum() {
 }
 inline void ItemWnd::LoadItem() {
     stCSItemData *pose = Item_GetDisplayXform(itemId);
-    if (kart) {
-        delete kart;
-        kart = 0;
+    if (itemModel) {
+        delete itemModel;
+        itemModel = 0;
     }
-    kart = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
-    kart->SetScreenScale(0.0f, 1.0f);
-    kart->SetScreenPos(200.0f, 262.0f);
-    kart->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);
-    kart->SetRotation(0.017453292f * pose->rot.x, 0.017453292f * pose->rot.y, 0.017453292f * pose->rot.z);
+    itemModel = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
+    itemModel->SetScreenScale(0.0f, 1.0f);
+    itemModel->SetScreenPos(200.0f, 262.0f);
+    itemModel->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);
+    itemModel->SetRotation(0.017453292f * pose->rot.x, 0.017453292f * pose->rot.y, 0.017453292f * pose->rot.z);
     float s = 0.02f * pose->scale;
-    kart->SetScale(s, s, s);
+    itemModel->SetScale(s, s, s);
     TextManager tmp;
     tmp.font = 0;
     tmp.SetTexture(Item_GetLocalizedName(itemId));
@@ -1838,15 +1839,15 @@ inline void ItemWnd::LoadItem() {
 }
 inline void ItemWnd::LoadKart() {
     int k = CoinMilestone_GetChara(entry->param);
-    if (item) {
-        delete item;
-        item = 0;
+    if (kartModel) {
+        delete kartModel;
+        kartModel = 0;
     }
-    item = new clCSOrgKartModel(k, 2, 0, 1);
-    item->SetViewOffset(kItemPoses[k].x, kItemPoses[k].y);
-    item->SetRotation(0.017453292f * kItemPoses[k].rot[0], 0.017453292f * kItemPoses[k].rot[1], 0.017453292f * kItemPoses[k].rot[2]);
-    item->SetScale(kItemPoses[k].scale, kItemPoses[k].scale, kItemPoses[k].scale);
-    item->SetAlpha(0.0f);
+    kartModel = new clCSOrgKartModel(k, 2, 0, 1);
+    kartModel->SetViewOffset(kKartPoses[k].x, kKartPoses[k].y);
+    kartModel->SetRotation(0.017453292f * kKartPoses[k].rot[0], 0.017453292f * kKartPoses[k].rot[1], 0.017453292f * kKartPoses[k].rot[2]);
+    kartModel->SetScale(kKartPoses[k].scale, kKartPoses[k].scale, kKartPoses[k].scale);
+    kartModel->SetAlpha(0.0f);
 }
 void ItemWnd::Setup(int n, CoinMilestone *e) {
     if (e != 0) {
@@ -1855,7 +1856,7 @@ void ItemWnd::Setup(int n, CoinMilestone *e) {
         state = STATE_OPEN;
         timer = 0;
         sub = 0;
-        if (e->type == 1) {
+        if (e->type == MILESTONE_ITEM) {
             itemId = CoinMilestone_PopUnlocked();
             if (itemId <= 0) {
                 DebugPrintf("Get Item Scene Error!!, %s - %d\n", "csSceneCoinMilage.cpp", 950);
@@ -1863,7 +1864,7 @@ void ItemWnd::Setup(int n, CoinMilestone *e) {
                 return;
             }
             LoadItem();
-        } else if (e->type == 3 || e->type == 4) {
+        } else if (e->type == MILESTONE_ORIGINAL_KART || e->type == MILESTONE_KART_TUNE) {
             LoadKart();
         }
     }
