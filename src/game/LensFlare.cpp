@@ -58,7 +58,6 @@ static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
     return 0;
 }
 
-static void SetScreenSize(clLensFlare *self);
 
 clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale, float spread) {
     HSD_DObj *dobj;
@@ -85,7 +84,7 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
     pos.z = z;
     this->scale = scale;
     this->spread = spread;
-    SetScreenSize(this);
+    SetScreenSize();
     MObjDefaultClass_Override();
     model = new clNormal3D(res, 0);
     MObjDefaultClass_Restore();
@@ -127,7 +126,7 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
     this->spread = spread;
     if (at) {
         HSD_JObjGetTranslation(at, &pos);
-        SetScreenSize(this);
+        SetScreenSize();
         MObjDefaultClass_Override();
         model = new clNormal3D(res, 0);
         MObjDefaultClass_Restore();
@@ -151,9 +150,9 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
  * stand-alone copy is generated between the destructor and the second
  * constructor (and dropped by the linker): that pools the unsigned
  * int-to-float double ahead of the "jobj.h" assertion strings. */
-static void SetScreenSize(clLensFlare *self) {
-    self->screenW = HSD_VIData.fbWidth;
-    self->screenH = HSD_VIData.xfbHeight;
+void clLensFlare::SetScreenSize() {
+    screenW = HSD_VIData.fbWidth;
+    screenH = HSD_VIData.xfbHeight;
 }
 
 clLensFlare::~clLensFlare() {
