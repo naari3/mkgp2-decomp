@@ -692,10 +692,6 @@ void HSD_MObjAddShadowTexture(HSD_TObj* tobj)
     tobj_shadows = tobj;
 }
 
-#ifndef MUST_MATCH
-static char unused2[] = "mobj->rendermode&RENDER_SPECULAR";
-#endif
-
 void HSD_MObjDeleteShadowTexture(HSD_TObj* tobj)
 {
     if (tobj != NULL) {
