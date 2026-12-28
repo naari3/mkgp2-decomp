@@ -184,6 +184,8 @@ extern "C" {
 #include "game/CardSave_Tick.h"
 }
 
+/* Shows the error of the card reader's last job (the eject jams and unknown
+ * failures as a system error). False when the job succeeded. */
 inline bool CardRenew::RWError() {
     switch (Sci2Card_GetJobResult()) {
     case CARDRW_ERR_WRITE:
