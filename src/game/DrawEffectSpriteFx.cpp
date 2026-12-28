@@ -114,18 +114,12 @@ AnimEntry g_twinOverlayAnimB[6] = {
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 
 
-/* ---- VfxBannerSequence_Tick ---- */
-
-
 void CelebPop17_Update(DrawEffect *e);
-/* ---- CelebPop17_Update ---- */
 /* CelebPop17_Update. Its per-pop tables are file statics, read from the
  * first static object of .rodata (the speed table) with addi+lwzx. The pop
  * number is the effect's variant and its countdown timers[0].
  */
-/* ---- CharaPop12_SpawnAll ---- */
 void CharaPop12_Update(ItemObject *self);
-/* ---- TwinSpriteOverlay ---- */
 /*
  * TwinSpriteOverlay @ 0x800B1670..0x800B1C88.
  *
@@ -144,8 +138,6 @@ typedef struct TwinOffsets {
 #include "game/DrawEffectPool.h"
 #include "game/singleton/DrawManager.h"
 #include "game/DrawEffectPool.h"
-/* ---- KartBurstShard_SpawnSet ---- */
-/* ---- CarrotItemEffect_Render ---- */
 #include "sysdolphin/baselib/cobj.h"
 #include "sysdolphin/baselib/state.h"
 /* state.h leaves it out: the GX enum header does not go with every unit that
@@ -207,7 +199,6 @@ static inline void Carrot_Billboard(float m[4][4])
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotY(yaw, m, m);
 }
-/* ---- KartPair3ArmUpdate ---- */
 typedef struct Carrots {
     KartDriver *kart;      /* 0x00 */
     KartDriver *owner;     /* 0x04 */
@@ -246,7 +237,6 @@ static inline int Ribbon_GetKind(int id)
     }
 }
 typedef struct RibbonTexIds { int id[4]; } RibbonTexIds;
-/* ---- ParticleBurst ---- */
 /*
  * ParticleBurst @ 0x800B4164..0x800B4804.
  *
@@ -295,7 +285,6 @@ static inline clDrawManager *GetDrawManager() {
  if ((p = g_drawManager) == 0) p = 0;
  return p;
 }
-/* ---- DebrisArray ---- */
 
 #include "game/types/operator_new.h"
 #include "game/DrawEffectSpriteFx.h"
@@ -687,7 +676,6 @@ void TripleBladeRing_DrawCb(TripleBladeRing *self)
     mgr->AddSorted_DepthRange((void (*)(void *))TripleBladeRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 
-/* ---- TripleBladeRing ---- */
 /*
  * TripleBladeRing_Draw (0x800B3C8C size:0x1AC) +
  * TripleBladeRing_DrawCb (0x800B3E38 size:0x9C)
