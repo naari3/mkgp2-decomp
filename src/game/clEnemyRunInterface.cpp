@@ -853,23 +853,6 @@ void clEnemyRunInterface::ApplyCollisionForce() {
 
 /* 0x801ED798..0x801EDFEC */
 
-static inline void CopyGroundMatrix(Matrix44 &to, const Matrix44 &from)
-{
-    for (int i = 0; i < 16; ++i) ((float *)to.m)[i] = ((const float *)from.m)[i];
-}
-
-static inline void AccumulateGroundProduct(float &value, float right, float left)
-{
-    value += left * right;
-}
-
-static inline void WallApplyYaw(Matrix44 &matrix, float yaw) {
-    Matrix44 rotation;
-    rotation.SetRotationY(yaw);
-    rotation *= matrix;
-    matrix = rotation;
-}
-
 void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, float yaw) {
     airborne = 0;
     unsigned char wasAirborne = spinning;
@@ -882,8 +865,8 @@ void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, fl
     else collisionTimer = 0;
 
     Matrix44 original;
-    CopyGroundMatrix(original, *orientation);
-    WallApplyYaw(original, yaw);
+    original.Set(*orientation);
+    original.RotateY(yaw);
     original.SetTranslation(position->x, position->y, position->z);
     float penetration = 10.0f * scale;
     float fallbackPenetration = 100.0f * scale;
@@ -974,8 +957,8 @@ void clEnemyRunInterface::WallCollisionCheck() {
         position.z = hitPosition.z;
     }
     Matrix44 original;
-    for (int i = 0; i < 16; ++i) original.v[i] = world.v[i];
-    WallApplyYaw(original, matrixYaw);
+    original.Set(world);
+    original.RotateY(matrixYaw);
     original.SetTranslation(position.x, position.y, position.z);
     Vec3c endpoint;
     Vec3c *ep = WallEndpoint(endpoint);

@@ -42,6 +42,12 @@ struct Matrix44 {
             }
         }
     }
+    void Set(const Matrix44 &o)
+    {
+        for (int i = 0; i < 16; ++i) {
+            v[i] = o.v[i];
+        }
+    }
     void SetTranslation(float x, float y, float z)
     {
         m[3][0] = x;
@@ -98,6 +104,14 @@ struct Matrix44 {
             v[i] = result.v[i];
         }
         return *this;
+    }
+    /* Turned by `angle` about the y axis first: this = RotY(angle) * this */
+    void RotateY(float angle)
+    {
+        Matrix44 rotation;
+        rotation.SetRotationY(angle);
+        rotation *= *this;
+        *this = rotation;
     }
 #endif
 };
