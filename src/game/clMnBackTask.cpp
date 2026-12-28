@@ -528,11 +528,6 @@ static inline clMnTimeLightsSpr *CastCountdownDot(clMnTaskInterface *task) {
     return dynamic_cast<clMnTimeLightsSpr *>(task);
 }
 
-static inline clMnTimeNumSpr *CastCountdownDigit(clMnTaskInterface *task) {
-    return dynamic_cast<clMnTimeNumSpr *>(task);
-}
-
-
 /* Deferred definitions follow reverse target address order. */
 void clMnPedalSprTask::Finish() { delete this; }
 
@@ -822,7 +817,7 @@ void clMnTimeSprTask::Update() {
                 list->Add(new clMnTimeNumSpr(id, layer, secs), 0);
                 clMnTaskInterface *t = this->list->Find(id);
                 if (t) {
-                    CastCountdownDigit(t)->SetPos(x, y);
+                    (dynamic_cast<clMnTimeNumSpr *>(t))->SetPos(x, y);
                 }
             }
         }
