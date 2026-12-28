@@ -48,6 +48,11 @@ static inline int ReleasedButtons(volatile unsigned short *p) {
     return previous & ~current;
 }
 
+/* Reads the JVS boards once a frame: the operator switches (test, service,
+ * from the base status and each board's system byte), up to 4 players' two
+ * switch bytes, 8 analog channels and 4 coin counters, from the last node
+ * and the one before it; then each player's and the operator's pressed and
+ * released edges, and steps the UART. */
 int JvsInput_Poll() {
     unsigned short *operatorEdges;
     unsigned short operatorBits;
