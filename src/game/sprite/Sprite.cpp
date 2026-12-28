@@ -278,6 +278,11 @@ static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw
     }
 }
 
+/* Draws the frame list at the animation's current time, layer by layer
+ * from the lowest layer number: each layer's latest key shows a resource
+ * or a child list (drawn in turn), with its matrix, alpha and colour
+ * offsets combined with the parents'. Draws nothing for 120 layers or
+ * more. SpriteAnim_SampleTree walks the list the same way. */
 void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix,
                    short r, short g, short b, short a, float alpha) {
     int sorted[120], ids[120];
