@@ -1,8 +1,10 @@
 #ifndef GAME_TYPES_SCOPEDTIMER_H
 #define GAME_TYPES_SCOPEDTIMER_H
 
+#include "game/types/MetricSlot.h"
+
 /* Profiles the enclosing block: adds the elapsed time in seconds to
- * profiler slot `slot` when it goes out of scope. */
+ * profiler slot `slot` (a MetricId) when it goes out of scope. */
 extern "C" {
 unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int slot, float seconds);

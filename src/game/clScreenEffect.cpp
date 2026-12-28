@@ -358,7 +358,7 @@ void clScreenEffect::RenderPass(int pass) {
     Mtx44 projection4;
     Mtx view5;
     Mtx44 projection5;
-    ScopedTimer timer(0x2C);
+    ScopedTimer timer(METRIC_SCREFF_DRAW);
     if (mode != pass) {
         return;
     }
@@ -519,7 +519,7 @@ extern "C" clScreenEffect *TransitionEffect_GetOrCreate()
 }
 
 void clScreenEffect::Tick() {
-    ScopedTimer timer(0x2B);
+    ScopedTimer timer(METRIC_SCREFF_EXEC);
     unsigned char fadeActive;
     TransitionFade *fade = this->fade.p;
     if (fade->delay <= 0.0f && fade->remaining <= 0.0f) {

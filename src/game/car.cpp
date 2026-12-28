@@ -1269,7 +1269,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
         l->list.push_back(me);
     }
     {
-        ScopedTimer timer(0x28);
+        ScopedTimer timer(METRIC_PLAYER);
         this->MainUpdate(0);
         clRankLog *tracker =
             teSingleton<clRankLog>::GetInstance();
@@ -1353,7 +1353,7 @@ void clCarObject::ApplyInputAI(unsigned char active, float steer, float shownSte
 }
 void clCarObject::FrameUpdate(
     unsigned int buttons) { /* 0x8004DECC size:0x114 */
-    ScopedTimer timer(0x28);
+    ScopedTimer timer(METRIC_PLAYER);
     clRankLog *t;
 
     this->MainUpdate(buttons);

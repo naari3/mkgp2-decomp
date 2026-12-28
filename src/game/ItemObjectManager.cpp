@@ -227,7 +227,7 @@ extern "C" void ItemObjectManager_Init() {
 }
 
 extern "C" void ItemObjectManager_Update() {
-    ScopedTimer timer(0x1C);
+    ScopedTimer timer(METRIC_ITEM_EXEC);
     g_itemObjectManager.TickActiveItems();
 }
 
@@ -251,7 +251,7 @@ extern "C" void ItemObjectManager_Reset() {
 
 extern "C" void ItemObjectManager_Render()
 {
-    ScopedTimer timer(0x1D);
+    ScopedTimer timer(METRIC_ITEM_DRAW);
     g_itemObjectManager.RenderImpl();
 }
 

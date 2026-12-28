@@ -309,7 +309,7 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
  * constructor, so exception cleanup starts after it completes. */
 extern "C" unsigned char Terrain_RaycastWall(const Vec *from, const Vec *to, Vec *outPos, Vec *outNormal)
 {
-    ScopedTimer timer(0x10);
+    ScopedTimer timer(METRIC_GRCHK);
     struct clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
 
     if (mesh != 0) {
@@ -369,7 +369,7 @@ static inline TerrainGrid *Terrain_ReadGrid(const volatile float *pos, float &z)
 
 extern "C" unsigned char Terrain_GetGroundHeight(Vec *pos, float *outHeight, Vec *outNormal, unsigned int *outAttr)
 {
-    ScopedTimer timer(0x10);
+    ScopedTimer timer(METRIC_GRCHK);
     TerrainGrid *grid = g_collisionData.grid;
     int col;
     int row;
@@ -421,7 +421,7 @@ extern "C" unsigned char Terrain_GetGroundHeight(Vec *pos, float *outHeight, Vec
 extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(Vec *pos, float *outHeight, Vec *outNormal,
                                                                 unsigned int *outAttr, float penetration)
 {
-    ScopedTimer timer(0x10);
+    ScopedTimer timer(METRIC_GRCHK);
     TerrainGrid *grid;
     float x;
     int col;
@@ -549,7 +549,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(Vec *pos, float 
  * did. Its name and the rest of its body are not known. */
 extern "C" void Terrain_Unused(TerrainStepper *stepper)
 {
-    ScopedTimer timer(0x10);
+    ScopedTimer timer(METRIC_GRCHK);
     stepper->pos.x = 2.0f;
     stepper->pos.y = 0.0f;
     stepper->pos.z = 1.0f;

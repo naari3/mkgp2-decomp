@@ -15,8 +15,8 @@
 #include "game/clGame.h"
 
 inline void DrawBucket::Dispatch() {
-    ScopedTimer total(20);
-    ScopedTimer draw(42);
+    ScopedTimer total(METRIC_DRAWMAN);
+    ScopedTimer draw(METRIC_DRAWMAN_DRAW);
     DrawNode *node = head.next;
     DrawNode *end = &tail;
     while (node != end) {
@@ -33,8 +33,8 @@ inline void DrawBucket::Dispatch() {
 
 int clDrawManager::AddSorted_DepthRange(DrawCallback callback, void *object, float x, float y, float z,
                                         float bias) {
-    ScopedTimer total(20);
-    ScopedTimer sort(41);
+    ScopedTimer total(METRIC_DRAWMAN);
+    ScopedTimer sort(METRIC_DRAWMAN_ENTRY);
     if (!GetCourseScene3D()) {
         return 0;
     }
@@ -49,8 +49,8 @@ int clDrawManager::AddSorted_DepthRange(DrawCallback callback, void *object, flo
 
 int clDrawManager::AddSorted_NoDepthBias(DrawCallback callback, void *object, float x, float y, float z,
                                          float bias) {
-    ScopedTimer total(20);
-    ScopedTimer sort(41);
+    ScopedTimer total(METRIC_DRAWMAN);
+    ScopedTimer sort(METRIC_DRAWMAN_ENTRY);
     if (!GetCourseScene3D()) {
         return 0;
     }
@@ -64,8 +64,8 @@ int clDrawManager::AddSorted_NoDepthBias(DrawCallback callback, void *object, fl
 }
 
 int clDrawManager::AddSorted(DrawCallback callback, void *object, float x, float y, float z, float bias) {
-    ScopedTimer total(20);
-    ScopedTimer sort(41);
+    ScopedTimer total(METRIC_DRAWMAN);
+    ScopedTimer sort(METRIC_DRAWMAN_ENTRY);
     if (!GetCourseScene3D()) {
         return 0;
     }

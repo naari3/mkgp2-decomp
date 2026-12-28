@@ -87,7 +87,7 @@ static inline void UpdateSlots(DrawEffect *slot) {
 }
 
 extern "C" void VfxSlotMgr_Update(Vec position,Vec target) {
-    ScopedTimer timer(25);
+    ScopedTimer timer(METRIC_EFFECT_EXEC);
     Vec eye=position;
     Vec lookAt=target;
     BuildCamera(eye,lookAt);
@@ -136,7 +136,7 @@ static inline void TickDrawEffectPool() {
 
 /* Timed into profiler slot 26. */
 void DrawEffect_TickAndCull() {
-    ScopedTimer timer(26);
+    ScopedTimer timer(METRIC_EFFECT_DRAW);
     TickDrawEffectPool();
 }
 

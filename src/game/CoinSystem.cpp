@@ -205,7 +205,7 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
  */
 extern "C" void CoinSystem_TimedUpdate()
 {
-    ScopedTimer t(0x25);
+    ScopedTimer t(METRIC_COIN);
     CoinSystem_UpdateAll();
 }
 
@@ -522,7 +522,7 @@ static void StartCollect(Coin *coin)
 
 extern "C" void CoinRows_DrawTimed()
 {
-    ScopedTimer t(0x25);
+    ScopedTimer t(METRIC_COIN);
     CoinRows_Draw();
 }
 

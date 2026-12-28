@@ -903,7 +903,7 @@ HSD_JObj *CourseEnvironment::ResolveJointInSlot0(const char *name) {
 }
 
 void CourseEnvironment::UpdateAndCullZones_Timed() {
-    ScopedTimer timer(0x1F);
+    ScopedTimer timer(METRIC_MAP_EXEC);
     UpdateAndCullZones();
 }
 
@@ -1003,7 +1003,7 @@ void CourseEnvironment::UpdateAndCullZones() {
 }
 
 void CourseEnvironment::RenderObjects_Timed() {
-    ScopedTimer timer(0x20);
+    ScopedTimer timer(METRIC_MAP_DRAW);
     RenderObjects();
 }
 
@@ -1071,14 +1071,14 @@ void CourseEnvironment::RenderObjects() {
 }
 
 void CourseEnvironment::RenderSubsystemPass2_Timed() {
-    ScopedTimer timer(0x21);
+    ScopedTimer timer(METRIC_MAP_EFFECT);
     if (this->subsystem) {
         this->subsystem->Draw(2);
     }
 }
 
 void CourseEnvironment::RenderSubsystemPass4_Timed() {
-    ScopedTimer timer(0x21);
+    ScopedTimer timer(METRIC_MAP_EFFECT);
     if (this->subsystem) this->subsystem->Draw(4);
 }
 
