@@ -21,10 +21,10 @@ struct OldCardRewrite;
 
 /* The card step of the game flow (clFlowCard.cpp). */
 struct clFlowCard : clFlowProcess {
-    /* Steps of the card flow: read the card, then wait for coins, take a
-     * name, buy a card (CardBuy) or rewrite a GP 1 card (OldCardRewrite) and
-     * show the card check pages (clFlowCardCheck); DONE goes on to
-     * FLOW_CLASS. */
+    /* Steps of the card flow: read the card, then buy a new card (CoinWait),
+     * take a name, renew a used-up card (CardBuy) or rewrite a GP 1 card
+     * (OldCardRewrite) and show the card check pages (clFlowCardCheck);
+     * DONE goes on to FLOW_CLASS. */
     enum State {
         STATE_READ = 0,
         STATE_COIN = 1,

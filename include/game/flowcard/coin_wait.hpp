@@ -1,10 +1,11 @@
 #ifndef GAME_FLOWCARD_COIN_WAIT_HPP
 #define GAME_FLOWCARD_COIN_WAIT_HPP
 
-/* CoinWait: the "insert coins" step of the card flow. Members are inline: the target has
- * them in a .text group of their own behind clFlowCard's (a header's section
- * under -sym on), each generated behind its first user. Included by
- * game/clFlowCard.cpp after the class definitions. */
+/* CoinWait: the card flow step that sells a new card when none was read.
+ * Members are inline: the target has them in a .text group of their own
+ * behind clFlowCard's (a header's section under -sym on), each generated
+ * behind its first user. Included by game/clFlowCard.cpp after the class
+ * definitions. */
 
 inline CoinWait::CoinWait()
     : panel(new ChoicePanel(1, 0, 4)), state(STATE_CHOICE), timeLeft(20.0f), coins(CreditMgr_GetCoinCount(0, -1)),

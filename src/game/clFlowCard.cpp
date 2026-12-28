@@ -1,7 +1,8 @@
 /* clFlowCard (0x801BA9A0..0x801C1F88): the card step of the game flow and
  * the flow pieces it runs in turn: the card read (CardRead), then by the
- * result the rewrite of a GP 1 card (OldCardRewrite), a card purchase (CardBuy),
- * a coin wait (CoinWait) and the name entry (NameEntry) for a new card, and
+ * result the rewrite of a GP 1 card (OldCardRewrite), the renewal of a
+ * used-up card (CardBuy), the purchase of a new card (CoinWait) and the name
+ * entry (NameEntry) for a new card, and
  * the pages of what the card holds (clFlowCardCheck) before the flow goes
  * on. */
 #include "game/ItemDisplay.h"
@@ -130,7 +131,8 @@ typedef nsMenuUtil::clStringNode TextNode;
 #include "game/types/OldCardRewrite.h"
 
 
-/* 0x24: "buy a new card" step (main flow +0x20). */
+/* 0x24: the renewal of a used-up card, or of a GP 1 card once rewritten
+ * (main flow +0x20; coins on CREDIT_SLOT_CARD_RENEW). */
 struct CardBuy {
     /* Steps: wait for the panel, let the player pay or skip (CHOICE), then
      * write a new card (CREATE), rewrite the old one (REWRITE) or eject it,
@@ -206,7 +208,8 @@ inline bool CardBuy::RWError() {
     return false;
 }
 
-/* 0x20: "insert coins" step (main flow +0x10). */
+/* 0x20: the purchase of a new card from the dispenser when none was read
+ * (main flow +0x10; coins on CREDIT_SLOT_CARD_BUY). */
 struct CoinWait {
     /* Steps: wait for the panel, let the player pay or skip (CHOICE; CREDIT
      * while the coins are counted), save the card, close. NOTICE shows a

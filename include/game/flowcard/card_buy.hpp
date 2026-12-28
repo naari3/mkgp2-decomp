@@ -1,10 +1,10 @@
 #ifndef GAME_FLOWCARD_CARD_BUY_HPP
 #define GAME_FLOWCARD_CARD_BUY_HPP
 
-/* CardBuy: the card purchase / rewrite step of the card flow. Members are inline: the target has
- * them in a .text group of their own behind clFlowCard's (a header's section
- * under -sym on), each generated behind its first user. Included by
- * game/clFlowCard.cpp after the class definitions. */
+/* CardBuy: the card flow step that renews a used-up card. Members are
+ * inline: the target has them in a .text group of their own behind
+ * clFlowCard's (a header's section under -sym on), each generated behind its
+ * first user. Included by game/clFlowCard.cpp after the class definitions. */
 
 inline CardBuy::CardBuy(unsigned char rw)
     : coins(CreditMgr_GetCoinCount(0, -1)), state(STATE_OPEN), timeLeft(20.0f), msg(new FlowPanel()),
