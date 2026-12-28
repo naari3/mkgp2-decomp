@@ -1581,6 +1581,10 @@ int VoiceSystem_Shutdown(void) {
     return 0;
 }
 
+/* The announcer's frame (clGameSingle / clGameBattle): refreshes each kart's
+ * laps left, rank and gap to the kart ahead, runs the call for the current
+ * state (opening, laps, items, hits, goal), and plays the next queued voice
+ * when the stream is free. Returns 0 before VoiceSystem_Init, else 1. */
 int Race_PerFrameTickAndAudio(void) {
     RaceEntry *entries;
     RaceEntry *entry;
