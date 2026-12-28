@@ -144,8 +144,7 @@ static inline void InvWorldScale(HSD_JObj *jobj, Mtx m) {
 
 /* .rodata 0x803608D0..0x80360C70 (TU-owned). The PoseChar ctor addresses the
  * scale table (+0x164), the joint-name format table (+0x2B4) and the two
- * prop file names (+0x384/+0x394) from the section start, so they are statics.
- * A C ctor draft that is 13 FPR instructions off is in the gave_up notes. */
+ * prop file names (+0x384/+0x394) from the section start, so they are statics. */
 static const float sPoseScale[13] = {
     0.9f, 0.9f, 0.9f, 0.9f, 1.0f, 1.0f, 1.0f, 0.9f, 0.9f, 0.9f, 1.0f, 0.87f, 1.0f,
 };
