@@ -95,10 +95,6 @@ inline void clCSSceneCardBrowse::DrawPage(int page, int layer, float x, float y,
     }
 }
 
-static inline void DrawSpriteScaled(int layer, int id, float x, float y, float scale, float alpha) {
-    Draw2D_SpriteScaledAlpha(layer, x, y, scale, scale, alpha, id, 0);
-}
-
 static inline void DrawDigits(int layer, signed char *digits, float x, float y, float alpha) {
     int i;
     for (i = 0; i < 3; i++) {
@@ -755,13 +751,13 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
     for (i = 0; i < 4; i++) {
         px = 60.0f + (120.0f * (float)i + (80.0f + x));
         by = 238.0f + y;
-        DrawSpriteScaled(layer, 0x7db, px, by, 0.85f, alpha);
+        Draw2D_SpriteScaledAlpha(layer, px, by, 0.85f, 0.85f, alpha, 0x7db, 0);
         if (this->time[i] > 0.0f) {
             Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, RES_CARD_SLOT, 0);
             Draw2D_SpriteAlpha(layer, 33.0f + px, by - 52.0f, alpha, i + RES_CARD_SLOT_DIGIT_1, 0);
-            DrawSpriteScaled(layer, this->course[i] + 0x76c, px - 1.0f, by - 15.0f, 0.5f, alpha);
+            Draw2D_SpriteScaledAlpha(layer, (px - 1.0f), (by - 15.0f), 0.5f, 0.5f, alpha, (this->course[i] + 0x76c), 0);
             if (this->kind[i] == 2) {
-                DrawSpriteScaled(layer, 0x7b0, 30.0f + px, by - 5.0f, 0.4f, alpha);
+                Draw2D_SpriteScaledAlpha(layer, (30.0f + px), (by - 5.0f), 0.4f, 0.4f, alpha, 0x7b0, 0);
             }
             Draw2D_SpriteAlpha(layer, px - 1.0f, 15.0f + by, alpha,
                                0x7e4 + this->course[i] * 2 + this->mode[i], 0);
