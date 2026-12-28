@@ -141,105 +141,340 @@ const char *g_spriteAnimNames[492] = {
     "tab_VS_IDicon_ID3.bin", "tab_VS_IDicon_ID4.bin", "tab_white_BG.bin", "test.bin"
 };
 
-static inline float SpriteAnim_RotateX(float x, float y, float angle) {
-    float c = Mtx44Cos(angle);
-    float sn = Mtx44Sin(angle);
-    return x * c - y * sn;
+Remap g_spriteAnimRegionRemap[1] = { { -1, -1 } };
+
+/* The live sprite count and the sprite system's state, then Sprite's
+ * destructor (0x801A0684): it frees the animation data and counts the sprite
+ * out of g_liveSpriteCount; the deleting form the compiler adds frees the
+ * storage. */
+unsigned char g_spriteSystemActive;
+int g_liveSpriteCount;            /* .sbss live-sprite counter */
 }
 
-static inline float SpriteAnim_RotateY(float x, float y, float angle) {
-    float c = Mtx44Cos(angle);
-    float sn = Mtx44Sin(angle);
-    return x * sn + y * c;
+int SpriteSystem_Begin(void) {
+    if (g_spriteSystemActive) {
+        return 1;
+    }
+    g_spriteSystemActive = 1;
+    g_liveSpriteCount = 0;
+    return 1;
 }
 
-static inline double SpriteAnim_Magnitude(float scale) { return __fabs(scale); }
-
-static inline float SpriteAnim_ScaleTranslate(float value, float scale, float translation) {
-    double magnitude = SpriteAnim_Magnitude(scale);
-    return value * (float)magnitude + translation;
+int SpriteSystem_End(unsigned char force) {
+    if (!g_spriteSystemActive) {
+        return 1;
+    }
+    if (!force && g_liveSpriteCount != 0) {
+        return 0;
+    }
+    g_spriteSystemActive = 0;
+    g_liveSpriteCount = 0;
+    return 1;
 }
 
-static inline void SpriteAnim_InitLayers(int *ids, int *sorted) {
+Sprite::Sprite(int anim, unsigned char preload, short *params) {
+    name = 0;
+    data = 0;
+    if (Load(anim, preload, params)) {
+        x = 0.0f;
+        y = 0.0f;
+        scaleX = 1.0f;
+        scaleY = 1.0f;
+        rot = 0.0f;
+        alpha = 1.0f;
+        layer = 4;
+    }
+    g_liveSpriteCount++;
+}
+
+Sprite::Sprite(int anim, int loop, float x, float y) {
+    name = 0;
+    data = 0;
+    if (Load(anim, 1, 0)) {
+        this->x = x;
+        this->y = y;
+        scaleX = 1.0f;
+        scaleY = 1.0f;
+        rot = 0.0f;
+        alpha = 1.0f;
+        this->loop = loop;
+        layer = 4;
+    }
+    g_liveSpriteCount++;
+}
+
+Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha) {
+    name = 0;
+    data = 0;
+    if (Load(anim, 1, 0)) {
+        this->x = x;
+        this->y = y;
+        this->scaleX = scaleX;
+        this->scaleY = scaleY;
+        this->rot = rot;
+        this->alpha = alpha;
+        this->loop = loop;
+        layer = 4;
+    }
+    g_liveSpriteCount++;
+}
+
+Sprite::~Sprite() {
+    void *handle;
+    handle = data;
+    if (handle != 0) {
+        SpriteAnimData_Free((SpriteAnimData *)handle);
+        data = 0;
+        name = 0;
+    }
+    g_liveSpriteCount = g_liveSpriteCount - 1;
+}
+
+static int Remap_(int id) {
     int i;
-    for (i = 0; i < 120; i++) { ids[i] = -1; sorted[i] = -1; }
+    if (!g_backupData.options.region) {
+        return id;
+    }
+    for (i = 0; g_spriteAnimRegionRemap[i].from != -1; i++) {
+        if (id == g_spriteAnimRegionRemap[i].from) {
+            return g_spriteAnimRegionRemap[i].to;
+        }
+    }
+    return id;
 }
 
-/* Finds, at the animation's current time, the first layer (lowest layer
- * number first, children searched in place) that shows resource parameter
- * wanted, and fills out with its position, scale, rotation and colours
- * combined with those of its parents. 1 when found; 0 when not, or when the
- * frame list has 120 layers or more. */
-unsigned char SpriteAnim_SampleTree(SpriteAnim *s, SpriteAnimFrame *frames,
-                             short r, short g, short b, short a, int wanted, SpriteAnimSample *out,
-                             float x, float y, float sx, float sy, float angle, float alpha) {
-    int sorted[120], ids[120];
-    struct {
-        SpriteAnimFrame *frame;
-        int *next;
-    } walk;
-    int count = 0, i, j, rank;
-    SpriteAnim_InitLayers(ids, sorted);
-    walk.frame = frames;
-    walk.next = &ids[count];
-    for (;; walk.frame++) {
-        for (i = 0; i < count; i++) {
-            int id = ids[i];
-            if (id == walk.frame->layer) break;
-        }
-        if (i == count) {
-            *walk.next++ = walk.frame->layer;
-            count++;
-        }
-        if (walk.frame->flags & 1) break;
-        if (count >= 120) return 0;
+unsigned char Sprite::Load(int id, unsigned char preload, short *params) {
+    if (data != 0) {
+        return 0;
     }
-    for (i = 0; i < count; i++) {
-        rank = 0;
-        for (j = 0; j < count; j++) { if (ids[j] < ids[i]) rank++; }
-        sorted[rank] = ids[i];
+    if (id >= 0x1ec) {
+        return 0;
     }
-    for (i = 0; i < count; i++) {
-        SpriteAnimFrame *f;
-        int layer = sorted[i];
-        int resource = -1, child = -1, last = 0, index = 0;
-        float px, py, scaleX, scaleY, rotation, newAlpha;
-        short rr, gg, bb, aa;
-        for (f = frames;; f++, index++) {
-            if (f->layer == layer) {
-                if (f->time > s->time) break;
-                if (f->flags & 2) { resource = -1; child = -1; }
-                if (f->resource != -1) { resource = index; child = -1; }
-                if (f->child != 0) { resource = -1; child = index; }
-                last = index;
+    id = Remap_(id);
+    name = g_spriteAnimNames[id];
+    if (name == 0) {
+        return 0;
+    }
+    data = SpriteAnimData_Load(name, preload, params);
+    if (data == 0) {
+        return 0;
+    }
+    time = 0.0f;
+    loop = 0;
+    return 1;
+}
+
+int Sprite::Preload() {
+    SpriteAnimData *d = data;
+    if (d != 0) {
+        return 0;
+    }
+    return SpriteAnimData_Preload(d);
+}
+
+int Sprite::Release() {
+    if (data == 0) {
+        return 0;
+    }
+    SpriteAnimData_Free(data);
+    data = 0;
+    name = 0;
+    return 1;
+}
+
+void Sprite::SetupAnim(int id, unsigned char preload, short *params) {
+    if (data != 0) {
+        SpriteAnimData_Free(data);
+        data = 0;
+        name = 0;
+    }
+    if (data == 0 && id < 0x1ec) {
+        name = g_spriteAnimNames[Remap_(id)];
+        if (name != 0) {
+            data = SpriteAnimData_Load(name, preload, params);
+            if (data != 0) {
+                time = 0.0f;
+                loop = 0;
             }
-            if (f->flags & 1) break;
         }
-        if (resource == -1 && child == -1) continue;
-        px = SpriteAnim_ScaleTranslate(SpriteAnim_RotateX(frames[last].x, frames[last].y, angle), sx, x);
-        py = SpriteAnim_ScaleTranslate(SpriteAnim_RotateY(frames[last].x, frames[last].y, angle), sy, y);
-        scaleX = sx * frames[last].scaleX; scaleY = sy * frames[last].scaleY;
-        rotation = angle + frames[last].rotation;
-        newAlpha = alpha * frames[last].alpha;
-        rr = r + frames[last].redOffset; gg = g + frames[last].greenOffset;
-        bb = b + frames[last].blueOffset; aa = a + frames[last].alphaOffset;
-        if (resource != -1) {
-            if ((short)wanted != s->data->params[frames[resource].resource]) continue;
-            out->x = px; out->y = py; out->scaleX = scaleX; out->scaleY = scaleY;
-            out->red = frames[last].red; out->green = frames[last].green; out->blue = frames[last].blue;
-            out->alpha = newAlpha; out->rotation = rotation;
-            out->redOffset = rr; out->greenOffset = gg;
-            out->blueOffset = bb; out->alphaOffset = aa;
-            return 1;
-        } else if (SpriteAnim_SampleTree(s, frames[child].child, rr, gg, bb, aa, wanted, out,
-                               px, py, scaleX, scaleY, rotation, newAlpha)) {
+    }
+}
+
+int Sprite_SetAnimParam(struct Sprite *s, short key, const short val) {
+    int i;
+    SpriteAnimData *d = s->data;
+    if (d == 0) {
+        return 0;
+    }
+    for (i = 0; d->params[i] != -1; i++) {
+        if (key == d->params[i]) {
+            d->params[i] = val;
             return 1;
         }
     }
     return 0;
 }
 
-static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw,
+short * Sprite::FindParam(short key) {
+    int i;
+    SpriteAnimData *d = data;
+    if (d == 0) {
+        return 0;
+    }
+    for (i = 0; d->params[i] != -1; i++) {
+        if (key == d->params[i]) {
+            return &d->params[i];
+        }
+    }
+    return 0;
+}
+
+unsigned char Sprite::AdvanceAnim(float dt) {
+    if (data == 0) {
+        return 0;
+    }
+    if (loop == 0) {
+        if (time >= data->length) {
+            time = data->length;
+            return 0;
+        }
+        time += dt;
+    } else {
+        time += dt;
+        if (time >= data->length) {
+            time -= data->length;
+        }
+    }
+    return 1;
+}
+
+unsigned char Sprite::IsRunning() {
+    if (data == 0) {
+        return 0;
+    }
+    if (loop == 0 && time >= data->length) {
+        return 0;
+    }
+    return 1;
+}
+
+static void SpriteAnim_Rotate(float *matrix, float angle) {
+    float transform[6];
+    float c = Mtx44Cos(angle);
+    float sn = Mtx44Sin(angle);
+    transform[0] = c; transform[1] = sn; transform[2] = 0.0f;
+    transform[3] = -sn; transform[4] = c; transform[5] = 0.0f;
+    SpriteAnim_Concat(matrix, matrix, transform);
+}
+
+static void SpriteAnim_Scale(float *matrix, float sx, float sy) {
+    float scale[6];
+    scale[0] = sx; scale[1] = 0.0f; scale[2] = 0.0f;
+    scale[3] = 0.0f; scale[4] = sy; scale[5] = 0.0f;
+    SpriteAnim_Concat(matrix, matrix, scale);
+}
+
+int Sprite::Draw() {
+    float matrix[6];
+    float transform[6];
+    float x;
+    if (data == 0) {
+        return 0;
+    }
+    matrix[0] = 1.0f; matrix[1] = 0.0f; matrix[2] = 0.0f;
+    matrix[3] = 0.0f; matrix[4] = 1.0f; matrix[5] = 0.0f;
+    x = this->x;
+    transform[0] = 1.0f; transform[1] = 0.0f; transform[2] = x;
+    transform[3] = 0.0f; transform[4] = 1.0f; transform[5] = y;
+    SpriteAnim_Concat(matrix, matrix, transform);
+    SpriteAnim_Rotate(matrix, rot);
+    SpriteAnim_Scale(matrix, scaleX, scaleY);
+    SpriteAnim_DrawFrames(this, data->frames, matrix, 0, 0, 0, 0, alpha);
+    return 1;
+}
+
+unsigned char Sprite::Sample(int wanted, SpriteAnimSample *out) {
+    if (data == 0) {
+        return 0;
+    }
+    if (out == 0) {
+        return 0;
+    }
+    return SpriteAnim_SampleTree(this, data->frames, 0, 0, 0, 0, wanted, out,
+                       x, y, scaleX, scaleY, rot, alpha);
+}
+
+int Sprite::SetFlag(int flag) {
+    if (data == 0) {
+        return 0;
+    }
+    loop = flag;
+    return 1;
+}
+
+unsigned char Sprite::IsLooping() {
+    if (data == 0) {
+        return 0;
+    }
+    return loop;
+}
+
+int Sprite::SetAnimTime(float t) {
+    if (data == 0) {
+        return 0;
+    }
+    if (t >= data->length) {
+        return 0;
+    }
+    time = t;
+    return 1;
+}
+
+int Sprite::SeekEnd() {
+    if (data == 0) {
+        return 0;
+    }
+    time = data->length;
+    return 1;
+}
+
+float Sprite::GetTime() {
+    if (data == 0) {
+        return 0.0f;
+    }
+    return time;
+}
+
+float Sprite::GetLength() {
+    if (data == 0) {
+        return 0.0f;
+    }
+    return data->length;
+}
+
+unsigned char Sprite::IsPlaying() {
+    if (data == 0) {
+        return 0;
+    }
+    if (loop == 0 && time >= data->length) {
+        return 0;
+    }
+    return 1;
+}
+
+const char * Sprite::GetName() {
+    if (data == 0) {
+        return "No-Flash";
+    }
+    return name;
+}
+
+static void SpriteAnim_InitLayers(int *ids, int *sorted) {
+    int i;
+    for (i = 0; i < 120; i++) { ids[i] = -1; sorted[i] = -1; }
+}
+
+static void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw,
     float *composed, short rr, short gg, short bb, short aa,
     float cr, float cg, float cb, float newAlpha) {
     int n = draw->count;
@@ -326,330 +561,95 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
     }
 }
 
-extern "C++" const char * Sprite::GetName() {
-    if (data == 0) {
-        return "No-Flash";
-    }
-    return name;
-}
-
-extern "C++" unsigned char Sprite::IsPlaying() {
-    if (data == 0) {
-        return 0;
-    }
-    if (loop == 0 && time >= data->length) {
-        return 0;
-    }
-    return 1;
-}
-
-extern "C++" float Sprite::GetLength() {
-    if (data == 0) {
-        return 0.0f;
-    }
-    return data->length;
-}
-
-extern "C++" float Sprite::GetTime() {
-    if (data == 0) {
-        return 0.0f;
-    }
-    return time;
-}
-
-extern "C++" int Sprite::SeekEnd() {
-    if (data == 0) {
-        return 0;
-    }
-    time = data->length;
-    return 1;
-}
-
-extern "C++" int Sprite::SetAnimTime(float t) {
-    if (data == 0) {
-        return 0;
-    }
-    if (t >= data->length) {
-        return 0;
-    }
-    time = t;
-    return 1;
-}
-
-extern "C++" unsigned char Sprite::IsLooping() {
-    if (data == 0) {
-        return 0;
-    }
-    return loop;
-}
-
-extern "C++" int Sprite::SetFlag(int flag) {
-    if (data == 0) {
-        return 0;
-    }
-    loop = flag;
-    return 1;
-}
-
-extern "C++" unsigned char Sprite::Sample(int wanted, SpriteAnimSample *out) {
-    if (data == 0) {
-        return 0;
-    }
-    if (out == 0) {
-        return 0;
-    }
-    return SpriteAnim_SampleTree(this, data->frames, 0, 0, 0, 0, wanted, out,
-                       x, y, scaleX, scaleY, rot, alpha);
-}
-
-static inline void SpriteAnim_Rotate(float *matrix, float angle) {
-    float transform[6];
+static float SpriteAnim_RotateX(float x, float y, float angle) {
     float c = Mtx44Cos(angle);
     float sn = Mtx44Sin(angle);
-    transform[0] = c; transform[1] = sn; transform[2] = 0.0f;
-    transform[3] = -sn; transform[4] = c; transform[5] = 0.0f;
-    SpriteAnim_Concat(matrix, matrix, transform);
+    return x * c - y * sn;
 }
 
-static inline void SpriteAnim_Scale(float *matrix, float sx, float sy) {
-    float scale[6];
-    scale[0] = sx; scale[1] = 0.0f; scale[2] = 0.0f;
-    scale[3] = 0.0f; scale[4] = sy; scale[5] = 0.0f;
-    SpriteAnim_Concat(matrix, matrix, scale);
+static float SpriteAnim_RotateY(float x, float y, float angle) {
+    float c = Mtx44Cos(angle);
+    float sn = Mtx44Sin(angle);
+    return x * sn + y * c;
 }
 
-extern "C++" int Sprite::Draw() {
-    float matrix[6];
-    float transform[6];
-    float x;
-    if (data == 0) {
-        return 0;
-    }
-    matrix[0] = 1.0f; matrix[1] = 0.0f; matrix[2] = 0.0f;
-    matrix[3] = 0.0f; matrix[4] = 1.0f; matrix[5] = 0.0f;
-    x = this->x;
-    transform[0] = 1.0f; transform[1] = 0.0f; transform[2] = x;
-    transform[3] = 0.0f; transform[4] = 1.0f; transform[5] = y;
-    SpriteAnim_Concat(matrix, matrix, transform);
-    SpriteAnim_Rotate(matrix, rot);
-    SpriteAnim_Scale(matrix, scaleX, scaleY);
-    SpriteAnim_DrawFrames(this, data->frames, matrix, 0, 0, 0, 0, alpha);
-    return 1;
+static double SpriteAnim_Magnitude(float scale) { return __fabs(scale); }
+
+static float SpriteAnim_ScaleTranslate(float value, float scale, float translation) {
+    double magnitude = SpriteAnim_Magnitude(scale);
+    return value * (float)magnitude + translation;
 }
 
-extern "C++" unsigned char Sprite::IsRunning() {
-    if (data == 0) {
-        return 0;
-    }
-    if (loop == 0 && time >= data->length) {
-        return 0;
-    }
-    return 1;
-}
-
-extern "C++" unsigned char Sprite::AdvanceAnim(float dt) {
-    if (data == 0) {
-        return 0;
-    }
-    if (loop == 0) {
-        if (time >= data->length) {
-            time = data->length;
-            return 0;
+/* Finds, at the animation's current time, the first layer (lowest layer
+ * number first, children searched in place) that shows resource parameter
+ * wanted, and fills out with its position, scale, rotation and colours
+ * combined with those of its parents. 1 when found; 0 when not, or when the
+ * frame list has 120 layers or more. */
+unsigned char SpriteAnim_SampleTree(SpriteAnim *s, SpriteAnimFrame *frames,
+                             short r, short g, short b, short a, int wanted, SpriteAnimSample *out,
+                             float x, float y, float sx, float sy, float angle, float alpha) {
+    int sorted[120], ids[120];
+    struct {
+        SpriteAnimFrame *frame;
+        int *next;
+    } walk;
+    int count = 0, i, j, rank;
+    SpriteAnim_InitLayers(ids, sorted);
+    walk.frame = frames;
+    walk.next = &ids[count];
+    for (;; walk.frame++) {
+        for (i = 0; i < count; i++) {
+            int id = ids[i];
+            if (id == walk.frame->layer) break;
         }
-        time += dt;
-    } else {
-        time += dt;
-        if (time >= data->length) {
-            time -= data->length;
+        if (i == count) {
+            *walk.next++ = walk.frame->layer;
+            count++;
         }
+        if (walk.frame->flags & 1) break;
+        if (count >= 120) return 0;
     }
-    return 1;
-}
-
-extern "C++" short * Sprite::FindParam(short key) {
-    int i;
-    SpriteAnimData *d = data;
-    if (d == 0) {
-        return 0;
+    for (i = 0; i < count; i++) {
+        rank = 0;
+        for (j = 0; j < count; j++) { if (ids[j] < ids[i]) rank++; }
+        sorted[rank] = ids[i];
     }
-    for (i = 0; d->params[i] != -1; i++) {
-        if (key == d->params[i]) {
-            return &d->params[i];
+    for (i = 0; i < count; i++) {
+        SpriteAnimFrame *f;
+        int layer = sorted[i];
+        int resource = -1, child = -1, last = 0, index = 0;
+        float px, py, scaleX, scaleY, rotation, newAlpha;
+        short rr, gg, bb, aa;
+        for (f = frames;; f++, index++) {
+            if (f->layer == layer) {
+                if (f->time > s->time) break;
+                if (f->flags & 2) { resource = -1; child = -1; }
+                if (f->resource != -1) { resource = index; child = -1; }
+                if (f->child != 0) { resource = -1; child = index; }
+                last = index;
+            }
+            if (f->flags & 1) break;
         }
-    }
-    return 0;
-}
-
-int Sprite_SetAnimParam(struct Sprite *s, short key, const short val) {
-    int i;
-    SpriteAnimData *d = s->data;
-    if (d == 0) {
-        return 0;
-    }
-    for (i = 0; d->params[i] != -1; i++) {
-        if (key == d->params[i]) {
-            d->params[i] = val;
+        if (resource == -1 && child == -1) continue;
+        px = SpriteAnim_ScaleTranslate(SpriteAnim_RotateX(frames[last].x, frames[last].y, angle), sx, x);
+        py = SpriteAnim_ScaleTranslate(SpriteAnim_RotateY(frames[last].x, frames[last].y, angle), sy, y);
+        scaleX = sx * frames[last].scaleX; scaleY = sy * frames[last].scaleY;
+        rotation = angle + frames[last].rotation;
+        newAlpha = alpha * frames[last].alpha;
+        rr = r + frames[last].redOffset; gg = g + frames[last].greenOffset;
+        bb = b + frames[last].blueOffset; aa = a + frames[last].alphaOffset;
+        if (resource != -1) {
+            if ((short)wanted != s->data->params[frames[resource].resource]) continue;
+            out->x = px; out->y = py; out->scaleX = scaleX; out->scaleY = scaleY;
+            out->red = frames[last].red; out->green = frames[last].green; out->blue = frames[last].blue;
+            out->alpha = newAlpha; out->rotation = rotation;
+            out->redOffset = rr; out->greenOffset = gg;
+            out->blueOffset = bb; out->alphaOffset = aa;
+            return 1;
+        } else if (SpriteAnim_SampleTree(s, frames[child].child, rr, gg, bb, aa, wanted, out,
+                               px, py, scaleX, scaleY, rotation, newAlpha)) {
             return 1;
         }
     }
     return 0;
-}
-
-Remap g_spriteAnimRegionRemap[1] = { { -1, -1 } };
-
-static inline int Remap_(int id) {
-    int i;
-    if (!g_backupData.options.region) {
-        return id;
-    }
-    for (i = 0; g_spriteAnimRegionRemap[i].from != -1; i++) {
-        if (id == g_spriteAnimRegionRemap[i].from) {
-            return g_spriteAnimRegionRemap[i].to;
-        }
-    }
-    return id;
-}
-
-extern "C++" void Sprite::SetupAnim(int id, unsigned char preload, short *params) {
-    if (data != 0) {
-        SpriteAnimData_Free(data);
-        data = 0;
-        name = 0;
-    }
-    if (data == 0 && id < 0x1ec) {
-        name = g_spriteAnimNames[Remap_(id)];
-        if (name != 0) {
-            data = SpriteAnimData_Load(name, preload, params);
-            if (data != 0) {
-                time = 0.0f;
-                loop = 0;
-            }
-        }
-    }
-}
-
-extern "C++" int Sprite::Release() {
-    if (data == 0) {
-        return 0;
-    }
-    SpriteAnimData_Free(data);
-    data = 0;
-    name = 0;
-    return 1;
-}
-
-extern "C++" int Sprite::Preload() {
-    SpriteAnimData *d = data;
-    if (d != 0) {
-        return 0;
-    }
-    return SpriteAnimData_Preload(d);
-}
-
-extern "C++" unsigned char Sprite::Load(int id, unsigned char preload, short *params) {
-    if (data != 0) {
-        return 0;
-    }
-    if (id >= 0x1ec) {
-        return 0;
-    }
-    id = Remap_(id);
-    name = g_spriteAnimNames[id];
-    if (name == 0) {
-        return 0;
-    }
-    data = SpriteAnimData_Load(name, preload, params);
-    if (data == 0) {
-        return 0;
-    }
-    time = 0.0f;
-    loop = 0;
-    return 1;
-}
-
-/* The live sprite count and the sprite system's state, then Sprite's
- * destructor (0x801A0684): it frees the animation data and counts the sprite
- * out of g_liveSpriteCount; the deleting form the compiler adds frees the
- * storage. */
-unsigned char g_spriteSystemActive;
-int g_liveSpriteCount;            /* .sbss live-sprite counter */
-
-extern "C++" Sprite::~Sprite() {
-    void *handle;
-    handle = data;
-    if (handle != 0) {
-        SpriteAnimData_Free((SpriteAnimData *)handle);
-        data = 0;
-        name = 0;
-    }
-    g_liveSpriteCount = g_liveSpriteCount - 1;
-}
-
-extern "C++" Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha) {
-    name = 0;
-    data = 0;
-    if (Load(anim, 1, 0)) {
-        this->x = x;
-        this->y = y;
-        this->scaleX = scaleX;
-        this->scaleY = scaleY;
-        this->rot = rot;
-        this->alpha = alpha;
-        this->loop = loop;
-        layer = 4;
-    }
-    g_liveSpriteCount++;
-}
-
-extern "C++" Sprite::Sprite(int anim, int loop, float x, float y) {
-    name = 0;
-    data = 0;
-    if (Load(anim, 1, 0)) {
-        this->x = x;
-        this->y = y;
-        scaleX = 1.0f;
-        scaleY = 1.0f;
-        rot = 0.0f;
-        alpha = 1.0f;
-        this->loop = loop;
-        layer = 4;
-    }
-    g_liveSpriteCount++;
-}
-
-extern "C++" Sprite::Sprite(int anim, unsigned char preload, short *params) {
-    name = 0;
-    data = 0;
-    if (Load(anim, preload, params)) {
-        x = 0.0f;
-        y = 0.0f;
-        scaleX = 1.0f;
-        scaleY = 1.0f;
-        rot = 0.0f;
-        alpha = 1.0f;
-        layer = 4;
-    }
-    g_liveSpriteCount++;
-}
-
-int SpriteSystem_End(unsigned char force) {
-    if (!g_spriteSystemActive) {
-        return 1;
-    }
-    if (!force && g_liveSpriteCount != 0) {
-        return 0;
-    }
-    g_spriteSystemActive = 0;
-    g_liveSpriteCount = 0;
-    return 1;
-}
-
-int SpriteSystem_Begin(void) {
-    if (g_spriteSystemActive) {
-        return 1;
-    }
-    g_spriteSystemActive = 1;
-    g_liveSpriteCount = 0;
-    return 1;
-}
 }

@@ -31,171 +31,44 @@ int g_spriteAnimDataRefCount;
 SprMgr g_sprSlotState; /* the sprite being built by the SprSlot_ calls */
 int g_sprSlotHandles[200];
 short g_spritePreloadIds[50];
-
-/* Turn the file-relative child pointers of a frame list into addresses. */
-void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n) {
-    int i;
-    if (n == 0) return;
-    for (i = 0;; i++) {
-        if (n[i].child != 0 && (unsigned int)n[i].child < 0x80000000) {
-            n[i].child = (SpriteAnimFrame *)((char *)base + (unsigned int)n[i].child);
-            SprFile_RelocateNodes(base, n[i].child);
-        }
-        if (n[i].flags & 1) break;
-    }
 }
 
-/* Turns the file's offsets into pointers; params, when given, replaces the
- * file's own parameter table. 0 without a file, else 1. */
-int SprFile_Relocate(SpriteAnimData *f, short *params) {
-    if (f == 0) {
-        return 0;
+extern "C" void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n);
+extern "C" int SprFile_Relocate(SpriteAnimData *f, short *params);
+
+int SpriteSystem_EnsureInit(void) {
+    if (g_spriteSystemInited != -1) {
+        return 1;
     }
-    f->frames = (SpriteAnimFrame *)((unsigned int)f->frames + (unsigned int)f);
-    if (params != 0) {
-        f->params = params;
-    } else {
-        f->params = (short *)((unsigned int)f->params + (unsigned int)f);
-    }
-    SprFile_RelocateNodes(f, f->frames);
+    g_spriteSystemInited = 0;
     return 1;
 }
 
-void SprSlot_Commit(void) {
-    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
-        SpriteHandle_SetActiveFlag(g_sprSlotHandles[g_sprSlotCount], 1);
-        SpriteHandle_RecomputeCull(g_sprSlotHandles[g_sprSlotCount]);
-        g_sprSlotCount++;
-    }
-}
-
-static inline void OffsetChannel(short &value, float base, short offset) {
-    value = (int)(255.0f * base) + offset;
-    if (value > 255) value -= 255;
-    if (value < 0) value = 0;
-}
-
-void SprSlot_SetColorOffset(short r, short g, short b, short a) {
-    short red, green, blue, alpha;
-    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
-        g_sprSlotState.redOffset = r;
-        g_sprSlotState.greenOffset = g;
-        g_sprSlotState.blueOffset = b;
-        g_sprSlotState.alphaOffset = a;
-        OffsetChannel(red, g_sprSlotState.red, r);
-        OffsetChannel(green, g_sprSlotState.green, g);
-        OffsetChannel(blue, g_sprSlotState.blue, b);
-        OffsetChannel(alpha, g_sprSlotState.alpha, a);
-        SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], red, green, blue);
-        SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], alpha);
-    }
-}
-
-void SprSlot_SetColor(float r, float g, float b, float a) {
-    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
-        g_sprSlotState.red = r;
-        g_sprSlotState.green = g;
-        g_sprSlotState.blue = b;
-        g_sprSlotState.alpha = a;
-        SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], 255.0f * r, 255.0f * g, 255.0f * b);
-        SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], 255.0f * a);
-    }
-}
-
-void SprSlot_SetUV(void *uv) {
-    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
-        SpriteHandle_SetUV(g_sprSlotHandles[g_sprSlotCount], (float *)uv);
-    }
-}
-
-void SprSlot_SetScale(float x, float y) {
-    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
-        g_sprSlotState.scaleX = x;
-        g_sprSlotState.scaleY = y;
-        SpriteHandle_SetScale(g_sprSlotHandles[g_sprSlotCount], x, y);
-    }
-}
-
-void SprSlot_SetPos(float x, float y) {
-    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
-        g_sprSlotState.x = x;
-        g_sprSlotState.y = y;
-        SpriteHandle_SetPos(g_sprSlotHandles[g_sprSlotCount], x, y);
-    }
-}
-
-/* Listed sprites are drawn additively, the others with a plain blend. */
-static inline void SetSlotBlend(int id) {
+int SpriteSystem_ReleaseResources(void) {
     int i;
-    for (i = 0; i < 24; i++) {
-        if (id == g_sprSlotSpecialIds[i]) {
-            g_sprSlotState.rc.blendMode = 1;
-            g_sprSlotState.rc.blendSrc = 4;
-            g_sprSlotState.rc.blendDst = 1;
-            return;
-        }
-    }
-    g_sprSlotState.rc.blendMode = 1;
-    g_sprSlotState.rc.blendSrc = 4;
-    g_sprSlotState.rc.blendDst = 5;
-}
-
-/* addR, addG, addB: any above 0 makes the slot additive (RESCTRL_TEV_ADD);
- * the values themselves are not kept. */
-void SprSlot_Create(int id, int layer, short addR, short addG, short addB) {
-    ResCtrl *rc;
-    if (g_sprSlotCount < 199) {
-        g_sprSlotState.id = id;
-        rc = &g_sprSlotState.rc;
-        rc->Clear();
-        rc->resId = id;
-        if (addR > 0 || addG > 0 || addB > 0) {
-            g_sprSlotState.rc.mode = RESCTRL_TEV_ADD;
-        }
-        SetSlotBlend(id);
-        g_sprSlotHandles[g_sprSlotCount] = rc->CreateHandle(layer);
-    }
-}
-
-void SprSlot_ClearAll(void) {
-    int i;
-    for (i = 0; i < 200; i++) {
-        if (g_sprSlotHandles[i] != -1) {
-            SpriteHandle_Destroy(g_sprSlotHandles[i]);
-        }
-        g_sprSlotHandles[i] = -1;
-    }
-    g_sprSlotCount = 0;
-}
-
-static inline void ReleaseParams(SpriteAnimData *d) {
-    int i;
-    if (d != 0 && g_spriteSystemInited == -1) {
-        for (i = 0; d->params[i] != -1; i++) {
-            ReleaseResource(d->params[i]);
-        }
-    }
-}
-
-/* Frees d and, unless a preload list is kept, releases its resources; the
- * last free also destroys every SprSlot handle. 0 for no d. */
-int SpriteAnimData_Free(SpriteAnimData *d) {
-    if (d == 0) {
+    if (g_spriteSystemInited == -1) {
         return 0;
     }
-    ReleaseParams(d);
-    delete[] d;
-    if (--g_spriteAnimDataRefCount == 0) {
+    for (i = 0; i < g_spriteSystemInited; i++) {
+        ReleaseResource(g_spritePreloadIds[i]);
+    }
+    g_spriteSystemInited = -1;
+    return 1;
+}
+
+SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params) {
+    SpriteAnimData *d;
+    if (g_spriteAnimDataRefCount == 0) {
         int i;
-        for (i = 0; i < 200; i++) {
-            if (g_sprSlotHandles[i] != -1) {
-                SpriteHandle_Destroy(g_sprSlotHandles[i]);
-            }
-            g_sprSlotHandles[i] = -1;
-        }
+        for (i = 0; i < 200; i++) g_sprSlotHandles[i] = -1;
         g_sprSlotCount = 0;
     }
-    return 1;
+    g_spriteAnimDataRefCount++;
+    if (name == 0) return 0;
+    d = (SpriteAnimData *)DVDFile_LoadSync(name);
+    SprFile_Relocate(d, params);
+    if (preload) SpriteAnimData_Preload(d);
+    return d;
 }
 
 /* Preloads d's resources; while a preload list is kept, each resource is
@@ -228,38 +101,168 @@ int SpriteAnimData_Preload(SpriteAnimData *d) {
     return 1;
 }
 
-SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params) {
-    SpriteAnimData *d;
-    if (g_spriteAnimDataRefCount == 0) {
-        int i;
-        for (i = 0; i < 200; i++) g_sprSlotHandles[i] = -1;
-        g_sprSlotCount = 0;
+static void ReleaseParams(SpriteAnimData *d) {
+    int i;
+    if (d != 0 && g_spriteSystemInited == -1) {
+        for (i = 0; d->params[i] != -1; i++) {
+            ReleaseResource(d->params[i]);
+        }
     }
-    g_spriteAnimDataRefCount++;
-    if (name == 0) return 0;
-    d = (SpriteAnimData *)DVDFile_LoadSync(name);
-    SprFile_Relocate(d, params);
-    if (preload) SpriteAnimData_Preload(d);
-    return d;
 }
 
-int SpriteSystem_ReleaseResources(void) {
-    int i;
-    if (g_spriteSystemInited == -1) {
+/* Frees d and, unless a preload list is kept, releases its resources; the
+ * last free also destroys every SprSlot handle. 0 for no d. */
+int SpriteAnimData_Free(SpriteAnimData *d) {
+    if (d == 0) {
         return 0;
     }
-    for (i = 0; i < g_spriteSystemInited; i++) {
-        ReleaseResource(g_spritePreloadIds[i]);
+    ReleaseParams(d);
+    delete[] d;
+    if (--g_spriteAnimDataRefCount == 0) {
+        int i;
+        for (i = 0; i < 200; i++) {
+            if (g_sprSlotHandles[i] != -1) {
+                SpriteHandle_Destroy(g_sprSlotHandles[i]);
+            }
+            g_sprSlotHandles[i] = -1;
+        }
+        g_sprSlotCount = 0;
     }
-    g_spriteSystemInited = -1;
     return 1;
 }
 
-int SpriteSystem_EnsureInit(void) {
-    if (g_spriteSystemInited != -1) {
-        return 1;
+void SprSlot_ClearAll(void) {
+    int i;
+    for (i = 0; i < 200; i++) {
+        if (g_sprSlotHandles[i] != -1) {
+            SpriteHandle_Destroy(g_sprSlotHandles[i]);
+        }
+        g_sprSlotHandles[i] = -1;
     }
-    g_spriteSystemInited = 0;
+    g_sprSlotCount = 0;
+}
+
+/* Listed sprites are drawn additively, the others with a plain blend. */
+static void SetSlotBlend(int id) {
+    int i;
+    for (i = 0; i < 24; i++) {
+        if (id == g_sprSlotSpecialIds[i]) {
+            g_sprSlotState.rc.blendMode = 1;
+            g_sprSlotState.rc.blendSrc = 4;
+            g_sprSlotState.rc.blendDst = 1;
+            return;
+        }
+    }
+    g_sprSlotState.rc.blendMode = 1;
+    g_sprSlotState.rc.blendSrc = 4;
+    g_sprSlotState.rc.blendDst = 5;
+}
+
+/* addR, addG, addB: any above 0 makes the slot additive (RESCTRL_TEV_ADD);
+ * the values themselves are not kept. */
+void SprSlot_Create(int id, int layer, short addR, short addG, short addB) {
+    ResCtrl *rc;
+    if (g_sprSlotCount < 199) {
+        g_sprSlotState.id = id;
+        rc = &g_sprSlotState.rc;
+        rc->Clear();
+        rc->resId = id;
+        if (addR > 0 || addG > 0 || addB > 0) {
+            g_sprSlotState.rc.mode = RESCTRL_TEV_ADD;
+        }
+        SetSlotBlend(id);
+        g_sprSlotHandles[g_sprSlotCount] = rc->CreateHandle(layer);
+    }
+}
+
+void SprSlot_SetPos(float x, float y) {
+    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
+        g_sprSlotState.x = x;
+        g_sprSlotState.y = y;
+        SpriteHandle_SetPos(g_sprSlotHandles[g_sprSlotCount], x, y);
+    }
+}
+
+void SprSlot_SetScale(float x, float y) {
+    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
+        g_sprSlotState.scaleX = x;
+        g_sprSlotState.scaleY = y;
+        SpriteHandle_SetScale(g_sprSlotHandles[g_sprSlotCount], x, y);
+    }
+}
+
+void SprSlot_SetUV(void *uv) {
+    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
+        SpriteHandle_SetUV(g_sprSlotHandles[g_sprSlotCount], (float *)uv);
+    }
+}
+
+void SprSlot_SetColor(float r, float g, float b, float a) {
+    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
+        g_sprSlotState.red = r;
+        g_sprSlotState.green = g;
+        g_sprSlotState.blue = b;
+        g_sprSlotState.alpha = a;
+        SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], 255.0f * r, 255.0f * g, 255.0f * b);
+        SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], 255.0f * a);
+    }
+}
+
+static void OffsetChannel(short &value, float base, short offset) {
+    value = (int)(255.0f * base) + offset;
+    if (value > 255) value -= 255;
+    if (value < 0) value = 0;
+}
+
+void SprSlot_SetColorOffset(short r, short g, short b, short a) {
+    short red, green, blue, alpha;
+    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
+        g_sprSlotState.redOffset = r;
+        g_sprSlotState.greenOffset = g;
+        g_sprSlotState.blueOffset = b;
+        g_sprSlotState.alphaOffset = a;
+        OffsetChannel(red, g_sprSlotState.red, r);
+        OffsetChannel(green, g_sprSlotState.green, g);
+        OffsetChannel(blue, g_sprSlotState.blue, b);
+        OffsetChannel(alpha, g_sprSlotState.alpha, a);
+        SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], red, green, blue);
+        SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], alpha);
+    }
+}
+
+void SprSlot_Commit(void) {
+    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
+        SpriteHandle_SetActiveFlag(g_sprSlotHandles[g_sprSlotCount], 1);
+        SpriteHandle_RecomputeCull(g_sprSlotHandles[g_sprSlotCount]);
+        g_sprSlotCount++;
+    }
+}
+
+/* Turns the file's offsets into pointers; params, when given, replaces the
+ * file's own parameter table. 0 without a file, else 1. */
+int SprFile_Relocate(SpriteAnimData *f, short *params) {
+    if (f == 0) {
+        return 0;
+    }
+    f->frames = (SpriteAnimFrame *)((unsigned int)f->frames + (unsigned int)f);
+    if (params != 0) {
+        f->params = params;
+    } else {
+        f->params = (short *)((unsigned int)f->params + (unsigned int)f);
+    }
+    SprFile_RelocateNodes(f, f->frames);
     return 1;
 }
+
+/* Turn the file-relative child pointers of a frame list into addresses. */
+void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n) {
+    int i;
+    if (n == 0) return;
+    for (i = 0;; i++) {
+        if (n[i].child != 0 && (unsigned int)n[i].child < 0x80000000) {
+            n[i].child = (SpriteAnimFrame *)((char *)base + (unsigned int)n[i].child);
+            SprFile_RelocateNodes(base, n[i].child);
+        }
+        if (n[i].flags & 1) break;
+    }
 }
