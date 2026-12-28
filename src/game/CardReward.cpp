@@ -33,6 +33,10 @@ static inline int *MakeShuffledItems(int *table, int count) {
     return items;
 }
 
+/* The item character chara's card earns: the star while the player lacks
+ * it, else one of the character's five items not yet owned, else any
+ * character's item not yet owned, each in random order; -1 when every one
+ * is owned or chara is out of range. Kept in g_cardRewardPicked. */
 int CardReward_PickForCharacter(int chara) {
     if (chara < 0 || chara >= CHARA_COUNT) {
         return -1;
@@ -90,6 +94,11 @@ static inline int CountOwners(PlayerData **snaps, int item) {
     return count;
 }
 
+/* Loads each of the up to four cards into a scratch PlayerData and drops
+ * the unreadable ones and those that own every reward item. Of the round
+ * items (the late list from round 5 on), in random order, returns one that
+ * the fewest of the remaining cards own and at least one lacks; -1 when no
+ * card remains or none qualifies, 0 when the card system is not usable. */
 int CardSnapshot_ResolveCommonItems(CardRow **cards) {
     if (!CardOK()) {
         return 0;
@@ -159,6 +168,11 @@ int CardReward_GetItem(void) {
 
 extern "C" int g_cardRewardRoundItems[32];
 
+/* The reward for round (0-7, 4-7 the ura rounds) of cup, kept in
+ * g_cardRewardItem. 50/100cc front rounds give the round's own item, or the
+ * random roll when that round was reached before or the item is owned;
+ * 150cc front rounds always give the random roll; ura rounds give the
+ * random roll only for a first clear of round 7. 0 for none. */
 int CardReward_Pick(int cup, int round) {
     if (!CardOK()) {
         return 0;
@@ -241,6 +255,7 @@ int g_cardRewardCharaItems[65] = {
 static int specialItems[4] = {
     ITEM_BANANA_TRAIN, ITEM_NEZUMI_BAKUDAN, ITEM_HANDLE_KIN, ITEM_DOKU_BANANA_HOU_2
 };
+/* The cup (CupId) and round that unlock each special item. */
 static int specialRows[4] = {
     2, 4, 4, 5
 };
@@ -271,6 +286,11 @@ RewardItemList g_rewardItemLists[2] = {
 };
 }
 
+/* Rolls g_cardRewardRandomItem for the current round: an item not yet
+ * owned, drawn from the late list from round 5 on, else from the round
+ * items in 150cc, else from the four special items whose round the player
+ * has reached in both 50cc and 100cc; -1 when none is left. Also sets
+ * g_cardRewardCommonItems from this card alone. */
 void CardReward_RollRandomItem(void) {
     CardRow buf;
     CardRow *cards[4] = { 0, 0, 0, 0 };
