@@ -351,6 +351,11 @@ clFlowChara::~clFlowChara() {
     SpriteSystem_ReleaseResources();
 }
 
+/* Runs the character select: the first frames load the select and kart
+ * models one file a frame, the frames open, the cursor moves over the 13
+ * characters (wrapping) until HandleConfirm picks one, and the other frames
+ * slide out a pair at a time. Returns the next flow (result) once done,
+ * else -1. */
 int clFlowChara::Update() {
     short captions[CHARA_COUNT] = { 7486, 7487, 7488, 7489, 7490, 7491, 7492, 7493, 7494, 7495, 7496, 5785, 5786 };
     RumbleUpdate();
