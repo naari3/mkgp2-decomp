@@ -1810,9 +1810,9 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     drv = this->driver.p;
     drv->SetWheel3TranslateY(-this->movement.p->GetWheelDrop(3));
     drv = this->driver.p;
-    drv->SetTirePitchAndPropeller(this->visual.p->GetSpinAngle());
+    drv->SetFrontTireSpinAndPropeller(this->visual.p->GetSpinAngle());
     drv = this->driver.p;
-    drv->SetTireYaw(this->visual.p->GetSpinAngle());
+    drv->SetRearTireSpin(this->visual.p->GetSpinAngle());
     if (this->isPlayer == 1) {
         HSD_FObjForceLinearInterp(0);
     }

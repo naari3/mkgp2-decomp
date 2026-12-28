@@ -31,7 +31,9 @@
 #include "game/clNormal3D.h"
 extern "C" {
 
-float g_kartTireFxScaleByKind[13] = {
+/* Wheel scale per CharacterId on the shared cart_tire.dat (Mametchi's are
+ * smaller); a character's own tire set is not scaled. */
+float g_kartTireScaleByCharacter[CHARA_COUNT] = {
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.75f
 };
 }
@@ -115,9 +117,9 @@ static inline void HSD_JObjSetUserMtxP(HSD_JObj *jobj, float *mtx) {
     HSD_JObjSetUserMtx(jobj, (float(*)[4])mtx);
 }
 
-KartTireFX::KartTireFX(int kind, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
+KartTireFX::KartTireFX(int characterId, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
                        HSD_JObj *srcRR) {
-    this->loaded = this->ResolveJoints(kind, mode);
+    this->loaded = this->ResolveJoints(characterId, mode);
     this->leftStage = 0;
     this->rightStage = 0;
     this->frontSpin = 0.0f;
@@ -127,7 +129,7 @@ KartTireFX::KartTireFX(int kind, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD
     this->src[2] = srcRL;
     this->src[3] = srcRR;
     /* Never true; the target keeps both compares. */
-    if (kind < 0 && kind >= 13) {
+    if (characterId < 0 && characterId >= CHARA_COUNT) {
         this->scale.x = 1.0f;
         this->scale.y = 1.0f;
         this->scale.z = 1.0f;
@@ -136,9 +138,9 @@ KartTireFX::KartTireFX(int kind, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD
         this->scale.y = 1.0f;
         this->scale.z = 1.0f;
     } else {
-        this->scale.x = g_kartTireFxScaleByKind[kind];
-        this->scale.y = g_kartTireFxScaleByKind[kind];
-        this->scale.z = g_kartTireFxScaleByKind[kind];
+        this->scale.x = g_kartTireScaleByCharacter[characterId];
+        this->scale.y = g_kartTireScaleByCharacter[characterId];
+        this->scale.z = g_kartTireScaleByCharacter[characterId];
     }
 }
 
@@ -186,20 +188,20 @@ int KartTireFX::ApplyAndRender() {
     this->model->RenderJObjTree(7);
     return 1;
 }
-void KartTireFX::SetPitch(float value) {
+void KartTireFX::SetFrontSpin(float value) {
     this->frontSpin = value;
 }
-void KartTireFX::SetYaw(float value) {
+void KartTireFX::SetRearSpin(float value) {
     this->rearSpin = value;
 }
-void KartTireFX::AddSpinBoth(float delta) {
+void KartTireFX::AddSpin(float delta) {
     this->frontSpin += delta;
     this->rearSpin += delta;
 }
-void KartTireFX::AddPitch(float delta) {
+void KartTireFX::AddFrontSpin(float delta) {
     this->frontSpin += delta;
 }
-void KartTireFX::AddYaw(float delta) {
+void KartTireFX::AddRearSpin(float delta) {
     this->rearSpin += delta;
 }
 void KartTireFX::SetVisibleAll4Wheels(int stage) {
@@ -272,7 +274,7 @@ void KartTireFX::SetRightStage(int stage) {
         }
     }
 }
-unsigned char KartTireFX::ResolveJoints(int kind, int mode) {
+unsigned char KartTireFX::ResolveJoints(int characterId, int mode) {
     const char *tireSets[CHARA_COUNT] = {
         "sp_tire_set_mario.dat",    "sp_tire_set_luigi.dat",   "sp_tire_set_wario.dat",
         "sp_tire_set_peach.dat",    "sp_tire_set_koopa.dat",   "sp_tire_set_kinopio.dat",
@@ -282,7 +284,7 @@ unsigned char KartTireFX::ResolveJoints(int kind, int mode) {
     };
 
     if (mode == 2 || mode == 3) {
-        this->model = new clNormal3D(tireSets[kind], 0);
+        this->model = new clNormal3D(tireSets[characterId], 0);
     } else {
         this->model = new clNormal3D("cart_tire.dat", 0);
     }

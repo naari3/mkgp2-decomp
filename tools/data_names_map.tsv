@@ -5254,7 +5254,7 @@ lbl_803FDFAC	data_803FDF28_data_803FDFAC
 lbl_803FDFC8	data_803FDF28_data_803FDFC8
 lbl_803FDFDC	data_803FDF28_data_803FDFDC
 lbl_803FDFF8	g_sceneDefaultLightDesc
-lbl_803FE018	g_kartTireFxScaleByKind
+lbl_803FE018	g_kartTireScaleByCharacter
 lbl_803FE068	__vt__28teSingleton<13clDrawManager>
 lbl_803FE078	g_itemEffectTickTable
 lbl_803FE0A0	SpecialFaceMesh_data_803FE0A0

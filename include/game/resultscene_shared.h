@@ -638,8 +638,8 @@ static inline void Slot_Place(ResultKartSlot *k) {
 }
 
 static inline void Slot_Tick(ResultKartSlot *k) {
-    k->driver->AddTireYaw(0.15f);
-    k->driver->AddTirePitch(0.15f);
+    k->driver->AddRearTireSpin(0.15f);
+    k->driver->AddFrontTireSpin(0.15f);
     k->driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
 }
 

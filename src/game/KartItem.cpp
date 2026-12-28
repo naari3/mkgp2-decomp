@@ -1076,7 +1076,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     swayY = 0.08f * swayY;
     steering = swayY + this->bodyRestY;
     HSD_JObjSetTranslateY(this->body, steering);
-    if (this->model && this->driver && this->tireFX) this->tireFX->AddSpinBoth(spin);
+    if (this->model && this->driver && this->tireFX) this->tireFX->AddSpin(spin);
     this->SetSteerYaw(0.6f * this->steering);
     signed char itemType = ItemClass_LookupBounded(this->currentItemId)->targetPick;
     if (this->currentItemId == ITEM_BANANA_HOU_2)
@@ -1349,13 +1349,13 @@ static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z) {
     }
 }
 
-int KartDriver::SetTirePitchAndPropeller(float pitch) {
+int KartDriver::SetFrontTireSpinAndPropeller(float pitch) {
     HSD_JObj *jobj;
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }
     if (this->tireFX != 0) {
-        this->tireFX->SetPitch(pitch);
+        this->tireFX->SetFrontSpin(pitch);
     }
     jobj = this->propellerJoint;
     if (jobj != 0) {
@@ -1364,12 +1364,12 @@ int KartDriver::SetTirePitchAndPropeller(float pitch) {
     return 1;
 }
 
-int KartDriver::SetTireYaw(float value) {
+int KartDriver::SetRearTireSpin(float value) {
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }
     if (this->tireFX != 0) {
-        this->tireFX->SetYaw(value);
+        this->tireFX->SetRearSpin(value);
     }
     return 1;
 }
@@ -1379,27 +1379,27 @@ int KartDriver::AddTireSpin(float value) {
         return 0;
     }
     if (this->tireFX != 0) {
-        this->tireFX->AddSpinBoth(value);
+        this->tireFX->AddSpin(value);
     }
     return 1;
 }
 
-int KartDriver::AddTirePitch(float value) {
+int KartDriver::AddFrontTireSpin(float value) {
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }
     if (this->tireFX != 0) {
-        this->tireFX->AddPitch(value);
+        this->tireFX->AddFrontSpin(value);
     }
     return 1;
 }
 
-int KartDriver::AddTireYaw(float value) {
+int KartDriver::AddRearTireSpin(float value) {
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }
     if (this->tireFX != 0) {
-        this->tireFX->AddYaw(value);
+        this->tireFX->AddRearSpin(value);
     }
     return 1;
 }

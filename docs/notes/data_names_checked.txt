@@ -1266,7 +1266,7 @@ g_sceneKeyLightDesc
 g_sceneFillLightPos
 g_sceneFillLightDesc
 g_sceneDefaultLightDesc
-g_kartTireFxScaleByKind
+g_kartTireScaleByCharacter
 g_tevKColorIds
 g_pcbConnStateNames
 g_kartModelFileNames
