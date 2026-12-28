@@ -56,10 +56,10 @@ static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
         Item_Finish(item);
     }
 }
-static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int kind) {
+static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        if (kind != 5) {
+        if (reactMode != ITEM_REACT_TIMEOUT) {
             context->timers[0] = 10;
         } else {
             context->timers[0] = 0;
