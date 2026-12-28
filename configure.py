@@ -733,7 +733,7 @@ config.libs = [
             Object(Matching, "game/UISeHelpers.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/PathCursor.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/LakituStart.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
-            MslObject(Matching, "game/CourseEnvironment.cpp", extra_cflags=[*cflags_msl_cpp], extab_padding=b""),
+            MslObject(Matching, "game/CourseEnvironment.cpp", extra_cflags=["-inline deferred", *cflags_msl_cpp], extab_padding=b""),
             Object(Matching, "game/Rand.cpp", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/ItemObjectManager.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/HighBeamItem.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
