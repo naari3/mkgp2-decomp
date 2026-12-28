@@ -1,8 +1,9 @@
 #ifndef GAME_TYPES_COINCOUNTERS_H
 #define GAME_TYPES_COINCOUNTERS_H
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* The coin and credit counters AmCoin_GetStats fills (the triforce coin
+ * library): coins per chute, all coins, paid, service and all credits. The
+ * game does not read the rest. */
 typedef struct CoinCounters CoinCounters;
 struct CoinCounters {
     /* 0x000 */ unsigned int coins[4];
