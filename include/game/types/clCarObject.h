@@ -111,7 +111,7 @@ public:
     void PlayCoinMissSE();
     void PlayItemDecidedVoice();
     int CancelEffects();
-    unsigned char ApplyBoost(int id, float amount);
+    unsigned char ApplyBoost(int level, float seconds);  /* KartBoost::Apply: speed class `level` for `seconds`; 0 while damaged */
     void OnFallOff();
     void UpdateCamera(struct clCamera *lineCam, struct clCamera *worldObj); /* worldObj: a second camera that gets the kart root matrix view; every caller passes 0 */
     void ApplyInputAI(unsigned char active, float steer, float shownSteer, float accel, float brake);

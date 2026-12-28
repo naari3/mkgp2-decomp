@@ -1092,14 +1092,14 @@ void clCarObject::SetGripScale(float v) { /* 0x8004F4F4 size:0xC */
     movement.get()->gripScale = v;
 }
 
-unsigned char clCarObject::ApplyBoost(int id,
-                                      float amount) { /* 0x8004F450 size:0xA4 */
+unsigned char clCarObject::ApplyBoost(int level,
+                                      float seconds) { /* 0x8004F450 size:0xA4 */
     if (this->stateBlock->damage.get()->IsActive() == 1) {
         return 0;
     }
     this->audio.get()->PlayVoice(0x5);
     this->audio.get()->PlaySE(0x55);
-    this->boost.get()->Apply(id, amount);
+    this->boost.get()->Apply(level, seconds);
     this->boosting = 1;
     this->engineVolume = 0.858f;
     return 1;
