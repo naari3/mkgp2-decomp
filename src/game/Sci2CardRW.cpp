@@ -1,8 +1,9 @@
 /*
  * The card reader and receipt printer flow, 0x80091FD4..0x80099958: the
  * commands the card pages start and poll (ping, space, taking in an inserted
- * card, reading, dispensing a new card, cleaning, eject, font transfer), the write and print state machines, the save after a race,
- * and the text of the printed receipts. All of it works on one set of globals
+ * card, reading, dispensing a new card, cleaning, eject, font transfer),
+ * the write and print state machines, the save after a race, and the text
+ * of the printed receipts. All of it works on one set of globals
  * through the reader link Sci2Card.
  *
  * One file in the original: the callers carry whole copies of functions that
