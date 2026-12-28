@@ -7,6 +7,7 @@
  * Built with -inline deferred: the functions stand in the reverse of their
  * .text order. */
 #include "game/FlowPanelMsg.h"
+#include "game/GameIds.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/ResCtrl.h"
 #include "game/ChoicePanelClass.h"
@@ -126,7 +127,7 @@ void NetJoinPopup::Update() {
 
 inline SpriteBox *ResCtrl::MakeTitle() {
     Clear();
-    resId = 0x1AEA;
+    resId = RES_SOLO_PLAY_QUESTION;
     Show(320.0f, 130.0f, 1.0f);
     return new SpriteBox(this, 2);
 }

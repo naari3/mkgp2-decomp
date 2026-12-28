@@ -114,11 +114,11 @@ void clFlowFigure::Draw() {
         SprSlot_Create(0x1E86, 4, 0, 0, 0);
         SprSlot_SetPos(320.0f, 223.0f);
         SprSlot_Commit();
-        SprSlot_Create(0x1B4C, 4, 0, 0, 0);
+        SprSlot_Create(RES_VS_ENTRY_OPEN, 4, 0, 0, 0);
         SprSlot_SetPos(320.0f, 226.0f);
         SprSlot_Commit();
         if (sprites[4] != 0) {
-            SprSlot_Create(0x1597, 4, 0, 0, 0);
+            SprSlot_Create(RES_VS_SKIP_ENTRY_HINT, 4, 0, 0, 0);
             SprSlot_SetPos(160.0f, 403.0f);
             SprSlot_Commit();
             sprites[4]->Draw();

@@ -430,6 +430,18 @@ enum FlowSprite {
     RES_ROUND_BANNER_GLOW = 0x197C,
     RES_CARDINFO_URA_STAR = 0x15F4, /* a star reading "ウラ" */
     RES_CARDINFO_URA_STAR_GLOW = 0x15FE,
+    RES_CARDINFO_WINDOW = 0x1599,      /* the card info page's frame */
+    RES_CARDINFO_ROUND_STARS = 0x15C8, /* the stars 1-4 of a cup's rounds */
+    RES_CARDINFO_ROUND_STARS_ON = 0x15FD, /* the same in orange: every round cleared */
+    RES_CARDINFO_CHOICE_FRAME = 0x15D2,
+    RES_CARDINFO_ARI = 0x15F6,         /* "あり" */
+    RES_CARDINFO_NASHI = 0x15F7,       /* "なし" */
+    RES_CARDINFO_ARI_ON = 0x15F8,      /* "あり" in red: the one chosen */
+    RES_CARDINFO_NASHI_ON = 0x15F9,
+    RES_VS_SKIP_ENTRY_HINT = 0x1597,   /* "対戦キャンセルボタンを押しながらコインをいれると対戦エントリーをスキップできます。" */
+    RES_SOLO_PLAY_QUESTION = 0x1AEA,   /* "ひとりで遊びますか？" */
+    RES_DN_DISTANCE_PANEL = 0x1B72,    /* "目標 / 現在の飛距離 / 合計" */
+    RES_DN_DISTANCE_DIGIT_0 = 0x1B73,  /* digits 0..9 */
     /* Versus and the rest of the flow. */
     RES_VS_ID_ICON_1 = 0x1EC5, /* .. 3 = 0x1EC8: the cabinet numbers 1 .. 4 */
     RES_VS_ID_ICON_GLOW = 0x1EC9,

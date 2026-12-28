@@ -202,7 +202,7 @@ inline TimerDisplay::TimerDisplay(int input) {
     exiting = 0;
     slide = 0.0f;
     ResCtrl desc;
-    desc.resId = 0x1b72;
+    desc.resId = RES_DN_DISTANCE_PANEL;
     desc.Show(g_jumpDistanceHudPos[0], g_jumpDistanceHudPos[1], 1.0f);
     digits[0] = desc.CreateHandle(4);
     ResetDesc(&desc);
@@ -212,14 +212,14 @@ inline TimerDisplay::TimerDisplay(int input) {
     desc.Show(g_jumpDistanceHudPos[4], g_jumpDistanceHudPos[5], 1.0f);
     digits[2] = desc.CreateHandle(4);
     ResetDesc(&desc);
-    desc.resId = 0x1b73;
+    desc.resId = RES_DN_DISTANCE_DIGIT_0;
     desc.Show(g_jumpDistanceHudPos[6], g_jumpDistanceHudPos[7], 1.0f);
     digits[3] = desc.CreateHandle(4);
     int digit = (input / 100) % 10;
     ResetDesc(&desc);
     int id = 0x1ecd;
     if (digit != 0) {
-        id = digit + 0x1b73;
+        id = digit + RES_DN_DISTANCE_DIGIT_0;
     }
     desc.resId = id;
     desc.Show(g_jumpDistanceHudPos[8], g_jumpDistanceHudPos[9], 1.0f);
@@ -227,12 +227,12 @@ inline TimerDisplay::TimerDisplay(int input) {
     digits[4] = desc.CreateHandle(4);
     int tens = (input / 10) % 10;
     ResetDesc(&desc);
-    desc.resId = tens + 0x1b73;
+    desc.resId = tens + RES_DN_DISTANCE_DIGIT_0;
     desc.Show(g_jumpDistanceHudPos[10], g_jumpDistanceHudPos[11], 1.0f);
     desc.scaleY = desc.scaleX = 0.7f;
     digits[5] = desc.CreateHandle(4);
     ResetDesc(&desc);
-    desc.resId = input % 10 + 0x1b73;
+    desc.resId = input % 10 + RES_DN_DISTANCE_DIGIT_0;
     desc.Show(g_jumpDistanceHudPos[12], g_jumpDistanceHudPos[13], 1.0f);
     desc.scaleY = desc.scaleX = 0.7f;
     digits[6] = desc.CreateHandle(4);
@@ -641,14 +641,14 @@ inline void TimerDisplay::UpdateDigits() {
         int tensRes = hundredsRes;
 
         if (hundreds != 0) {
-            hundredsRes = hundreds + 0x1B73;
-            tensRes = tens + 0x1B73;
+            hundredsRes = hundreds + RES_DN_DISTANCE_DIGIT_0;
+            tensRes = tens + RES_DN_DISTANCE_DIGIT_0;
         } else if (tens != 0) {
-            tensRes = tens + 0x1B73;
+            tensRes = tens + RES_DN_DISTANCE_DIGIT_0;
         }
         SpriteLayer_SetResource(digits[1], hundredsRes);
         SpriteLayer_SetResource(digits[2], tensRes);
-        SpriteLayer_SetResource(digits[3], ones + 0x1B73);
+        SpriteLayer_SetResource(digits[3], ones + RES_DN_DISTANCE_DIGIT_0);
     }
     {
         int j;
