@@ -15,8 +15,8 @@
  * radius around the anchor, and leaves the tracking state on a kart hit, a
  * kart-held drop or when its hit-registry lifetime expires. A two-child
  * effect follows it and is released together with it.
- * Compiled as C++: the hit call's last parameter is a bool, and the int
- * ternary argument is normalised (neg/or/srwi) at the call. */
+ * The hit call's last parameter is a bool, so the int ternary argument
+ * is normalised (neg/or/srwi) at the call. */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"

@@ -217,8 +217,8 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
 /* BananaTriple_Tick_HeldAndHoming (0x800E8CAC): banana variants
  * 0x32..0x36 while held on the kart (state 1) and while thrown/homing or
  * lying on the ground (state 2). w is the item's work area (BananaWork).
- * Compiled as C++: the hit call's last parameter is a bool, and the int
- * ternary argument is normalised (neg/or/srwi) at the call. */
+ * The hit call's last parameter is a bool, so the int ternary argument
+ * is normalised (neg/or/srwi) at the call. */
 
 extern "C" {
 

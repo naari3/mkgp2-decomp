@@ -33,14 +33,7 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self) {
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
-/* MSL sqrtf: three Newton refinements and a single-precision spill. */
-
-/* Both status callees copy three words into the second argument. */
-
-/* clCamera: 0x80030A48..0x80030D24.
- * Keep the SDK reference-counting helpers in C mode: their comparison result
- * type affects the inlined IR and the deleting destructor register allocation. */
-/* Scene3D: camera scene loaded from an archive, 0x80030AF0..0x80030D24. */
+/* The camera scene loaded from an archive. */
 
 static const Vec s_cameraOrigin = { 0.0f, 0.0f, 0.0f };
 
