@@ -194,6 +194,10 @@ static inline void ScreenFlashSetup() {
     FlashCamera(view3, 1.5707963705062866);
 }
 
+/* Start a timed effect (seconds): a fade after `duration`, an iris that
+ * closes and opens again over `duration`, a flash, a shake, or the roulette
+ * (restarting it only refreshes its time). The colour quad has no time: it
+ * takes SetQuadColor, and Start returns 0 for it. */
 int clScreenEffect::Start(float duration, int mode) {
     switch (mode) {
     case SCREENFX_NONE:
@@ -240,6 +244,8 @@ int clScreenEffect::Start(float duration, int mode) {
     return 1;
 }
 
+/* Turn on the full-screen colour quad (SCREENFX_QUAD only; 0 for the timed
+ * effects). */
 int clScreenEffect::SetQuadColor(int mode, float r, float g, float b, float alpha) {
     switch (mode) {
     case SCREENFX_NONE:
@@ -345,6 +351,8 @@ extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRouletteInit *
     RestoreScreenChannel();
 }
 
+/* Draw the current effect if it is `pass`; every effect but the flash draws
+ * in the 2D overlay view and restores the render state afterwards. */
 void clScreenEffect::RenderPass(int pass) {
     unsigned int fadeAlpha;
     unsigned int r, g, b, a;
@@ -518,6 +526,10 @@ extern "C" clScreenEffect *TransitionEffect_GetOrCreate()
     return clScreenEffect::Create();
 }
 
+/* Advance every effect one frame (1/60 s): the fade waits out its delay and
+ * then counts down, the iris shrinks and grows back, the white flash fades
+ * from 0.9, the roulette fades in, speeds up and fades out over its last
+ * second. Once nothing runs, mode goes back to SCREENFX_NONE. */
 void clScreenEffect::Tick() {
     ScopedTimer timer(METRIC_SCREFF_EXEC);
     unsigned char fadeActive;
