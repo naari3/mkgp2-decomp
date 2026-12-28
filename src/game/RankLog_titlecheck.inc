@@ -231,7 +231,7 @@ unsigned char TitleCheck_CoinMilage(void)
         SetTitle(id + 0x3C, 0);
         return 1;
     }
-    if (g_kartVariant != 2) {
+    if (g_kartVariant != KART_ORIGINAL) {
         return 0;
     }
     if (g_characterId < 0 || g_characterId >= CHARA_COUNT) {
@@ -426,7 +426,7 @@ unsigned char TitleCheck_WinAfterNonWin(void)
 
 unsigned char TitleCheck_UpgradedKartVsWin(void)
 {
-    if (g_kartVariant == 3 && g_gameMode == GAMEMODE_VS && g_raceResult == 0 &&
+    if (g_kartVariant == KART_ORIGINAL_ENHANCED && g_gameMode == GAMEMODE_VS && g_raceResult == 0 &&
         g_totalScore >= g_scoreThreshold + 5) {
         SetTitle(0x57, 0);
         return 1;
