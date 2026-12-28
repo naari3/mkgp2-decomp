@@ -9,7 +9,7 @@
  * std::auto_ptr<PrintState>.
  *
  * Members, from their uses: `stage` picks the overlay's text in
- * DrawErrorOverlay (2 inserting, 3 cleaning, 4 complete); `errorCode` is the
+ * DrawErrorOverlay (CleaningStage); `errorCode` is the
  * Sci2Card status code of a failed job and 0 after a good one (IsSuccess).
  * The method names are guesses that follow the names the functions had as C
  * functions (Step was IsRunning, the opposite of what it returns). The
@@ -19,6 +19,14 @@
  * 0` compiles differently). Fail() is the error transition the three waiting
  * states share (inlined; its name is a guess). */
 #include "game/types/pmf.h"
+
+/* PrintState::stage: the cleaning overlay's text. */
+enum CleaningStage {
+    CLEANSTAGE_NONE = 0,
+    CLEANSTAGE_INSERT = 2,    /* "PLASE INSERT CLEANING CARD" */
+    CLEANSTAGE_CLEANING = 3,  /* "NOW CLEANING" */
+    CLEANSTAGE_COMPLETE = 4   /* "PLEASE REMOVE CLEANING CARD" */
+};
 
 class PrintState;
 PMF_TYPE(PrintStateStep, PrintState, bool, ());
