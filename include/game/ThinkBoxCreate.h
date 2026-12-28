@@ -9,9 +9,6 @@ struct AISystem;
 
 extern "C" {
 
-void AISystem_RenderAll(void *p, int flag);
-void RankingMgr_UpdatePositions(struct AISystem *self);
-
 float PseudoRandom_Next(void);
 int PseudoRandom_NextIndex(void);
 }

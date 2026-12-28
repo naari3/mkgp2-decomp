@@ -793,7 +793,7 @@ int clGameBattle::Update()
         }
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
-    RankingMgr_UpdatePositions(ai);
+    ai->Update();
     collision->Update();
     if (g_isCommHost == 1) {
         /* host: publish the CPU karts */

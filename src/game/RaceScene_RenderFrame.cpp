@@ -31,6 +31,7 @@ extern "C" {
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 #include "game/ThinkBoxCreate.h"
+#include "game/types/AISystem.h"
 #include "game/clObjCollChecker.h"
 #include "game/CalcSoundDirection.h"
 #include "game/DrawEffectPoolFns.h"
@@ -82,7 +83,7 @@ void clGameBattle::Draw()
             environment->RenderObjects_Timed();
             environment->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
-            AISystem_RenderAll(ai, 1);
+            ai->RenderAll(1);
             CollisionMgr_Render(collision);
             AutoDrive_DebugDraw();
             DrawEffect_TickAndCull();

@@ -374,7 +374,7 @@ unsigned char DemoRace::Tick() {
     g_carObjects[0]->ApplyInput(steer, pedal, brake, IsRaceStarted());
     g_carObjects[0]->FrameUpdate(0);
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, buttons, 0, brake);
-    RankingMgr_UpdatePositions(this->ai);
+    this->ai->Update();
     if ((unsigned char)IsRaceStarted() == 1) {
         Waypoint *a = Path_LookupCheckpointOffset(this->paths, 0, 0);
         Waypoint *b = Path_LookupCheckpointOffset(this->paths, 0, 1);
@@ -472,7 +472,7 @@ void DemoRace::Draw() {
             this->banner->RenderIfActive();
             this->environment->RenderObjects_Timed();
             this->environment->RenderSubsystemPass2_Timed();
-            AISystem_RenderAll(this->ai, 1);
+            this->ai->RenderAll(1);
             CollisionMgr_Render(this->collision);
             AutoDrive_DebugDraw();
             ItemObjectManager_Render();

@@ -5,7 +5,7 @@
  * address order. The parts are the old units (tools/merge_tus.py); their
  * part suffixes are gone and each extern has one prototype. The members
  * and the C helpers (AI_CalcItemSpeedBonus, AI_UpdateItemUseLogic,
- * AI_DecideAndUseItem_PairTracking, RankingMgr_UpdatePositions) take the
+ * AI_DecideAndUseItem_PairTracking) and AISystem::Update take the
  * think box classes below; the sizes follow from ThinkBox_Create's new
  * (GrandPrix 0x30, the others 0x14).
  */
@@ -19,7 +19,7 @@ public:
     virtual void Update() = 0;
     virtual void UpdateKart(int kart) = 0;
     virtual void CalcTargetSpeed(int kart) = 0;
-    clCarObject *car;         /* the human player's car ranked last (RankingMgr_UpdatePositions) */
+    clCarObject *car;         /* the human player's car ranked last (AISystem::Update) */
     clCarObject *partnerCar;  /* and the one ranked first */
     int frame, characterCount;
 };
@@ -279,22 +279,22 @@ static inline void UpdateAll(AISystem *self) {
 static inline clEnemyThinkBoxInterface *GetThinkBox(AISystem *self) {
     return self->box.get();
 }
-void RankingMgr_UpdatePositions(AISystem *self) {
+void AISystem::Update() {
     if (g_gameMode == GAMEMODE_TA) return;
     if (IsRaceStarted()) {
-        clEnemyThinkBoxInterface *box = GetThinkBox(self);
-        box->car = FindLast();
-        box->partnerCar = FindFirst();
-        self->box->Update();
+        clEnemyThinkBoxInterface *tb = GetThinkBox(this);
+        tb->car = FindLast();
+        tb->partnerCar = FindFirst();
+        box->Update();
         AIItemSlot_UpdateAll();
     }
-    UpdateAll(self);
+    UpdateAll(this);
 }
 }
 
 extern "C" {
 #include "game/PathData.h"
-void AISystem_RenderAll(void *self, int arg) {
+void AISystem::RenderAll(int arg) {
     int i;
     if (g_gameMode != GAMEMODE_TA) {
         for (i = 0; i < 8; i++) {

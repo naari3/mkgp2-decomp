@@ -18,7 +18,7 @@ int kDummyOnePointPath[8] = {
 #include "game/PathData.h"
 PathData *g_pathFollowerGlobalAlloc;
 
-/* AISystem_RenderAll calls this after clEnemyThink::Render for each kart, with
+/* AISystem::RenderAll calls this after clEnemyThink::Render for each kart, with
  * 0. Empty in this build (a path debug draw). */
 void PathData::Render(int arg) {}
 

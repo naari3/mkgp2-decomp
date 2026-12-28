@@ -4428,3 +4428,5 @@ Same day, sources:
 | 0x801DC5F8 | `PathFollower_EnsureGlobalAlloc` | `Get__8PathDataFv` |
 | 0x801DC630 | `PathFollower_ReleaseAuxAlloc` | `Release__11PathDataAuxFv` |
 | 0x801DC664 | `PathFollower_EnsureAuxAlloc` | `Get__11PathDataAuxFv` |
+| 0x801EB91C | `AISystem_RenderAll` | `RenderAll__8AISystemFi` |
+| 0x801EB99C | `RankingMgr_UpdatePositions` | `Update__8AISystemFv` |

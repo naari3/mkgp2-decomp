@@ -25,7 +25,6 @@ extern class clCarObject *g_carObjects[4];
 extern struct ItemSelect *g_itemSelects[4];
 extern struct clScreenEffect *g_screenEffect;
 #include "game/RaceClock.h"
-void AISystem_RenderAll(void *, int);
 void CollisionMgr_Render(void *);
 void AutoDrive_DebugDraw();
 struct KartDriver *RaceSlot_GetDriverPtr(int);

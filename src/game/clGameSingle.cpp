@@ -619,7 +619,7 @@ int clGameSingle::Update() {
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
         CarObject_ToggleCoinJump(g_carObjects[0]);
     }
-    RankingMgr_UpdatePositions(this->ai);
+    this->ai->Update();
 
     if (IsRaceStarted() == 1) {
         Waypoint *cp0 = Path_LookupCheckpointOffset(g_pathManager, 0, 0);
@@ -795,7 +795,7 @@ void clGameSingle::Draw() {
         this->lapBanner->RenderIfActive();
         this->environment->RenderObjects_Timed();
         this->environment->RenderSubsystemPass2_Timed();
-        AISystem_RenderAll(this->ai, 1);
+        this->ai->RenderAll(1);
         CollisionMgr_Render(this->coll);
         AutoDrive_DebugDraw();
         ItemObjectManager_Render();
