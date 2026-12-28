@@ -38,7 +38,7 @@ clFlowClass::clFlowClass() {
     SetSyncTarget(FLOW_CLASS);
     SpriteSystem_EnsureInit();
     PreloadResource(0x1B13);
-    PreloadResource(0x1B12);
+    PreloadResource(RES_VS_WAIT_BAR);
     PreloadResource(0x1666);
     PreloadResource(0x1ADE);
     PreloadResource(0x1ADF);
@@ -106,7 +106,7 @@ clFlowClass::~clFlowClass() {
     ReleaseResource(0x1ADF);
     ReleaseResource(0x1ADE);
     ReleaseResource(0x1666);
-    ReleaseResource(0x1B12);
+    ReleaseResource(RES_VS_WAIT_BAR);
     ReleaseResource(0x1B13);
     /* fakematch (unrolled): the three class sprites are deleted last
          * to first, one by one.

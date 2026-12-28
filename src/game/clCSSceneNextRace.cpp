@@ -15,6 +15,7 @@
 #include "game/types/clRankLog.h"
 #include "game/types/clMenuInput.h"
 #include "game/CupRoundTable.h"
+#include "game/GameIds.h"
 #include "game/Rumble.h"
 #include "game/types/clSceneInterface.h"
 #include "game/CSParts.h"
@@ -260,7 +261,7 @@ static inline void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
         ItemClassColor *color = ItemClass_GetColor(descriptor);
         Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetIconSprite(s->item, 0), 0);
         if (special) {
-            Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, 0x7c5, 0);
+            Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, RES_CARD_PLUS, 0);
         }
         Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, GetLangText(LANG_WINNERS_PRIZE, -1));
         if (color) {

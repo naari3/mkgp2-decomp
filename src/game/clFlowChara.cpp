@@ -204,7 +204,7 @@ clFlowChara::clFlowChara() {
     PreloadResource(0x16af);
     PreloadResource(0x16a8);
     PreloadResource(0x1d55);
-    PreloadResource(0x1d3e);
+    PreloadResource(RES_CHARA_PORTRAIT_MARIO);
     PreloadResource(0x186c);
     PreloadResource(0x16b0);
     PreloadResource(0x16cc);
@@ -335,7 +335,7 @@ clFlowChara::~clFlowChara() {
     owner = 0;
     lightList = 0;
     display = 0;
-    ReleaseResource(0x167F);
+    ReleaseResource(RES_CHARA_NAME);
     ReleaseResource(0x169B);
     ReleaseResource(0x16AC);
     ReleaseResource(0x16AE);

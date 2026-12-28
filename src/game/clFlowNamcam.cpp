@@ -374,7 +374,7 @@ void clFlowNamcam::Draw() {
         }
     }
     if (skip != 0) {
-        SprSlot_Create(0x50d, 5, 0, 0, 0);
+        SprSlot_Create(RES_NAMCAM_CAMERA_UNAVAILABLE, 5, 0, 0, 0);
         SprSlot_SetPos(320.0f, 160.0f);
         SprSlot_Commit();
     }
