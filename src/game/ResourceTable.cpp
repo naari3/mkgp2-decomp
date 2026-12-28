@@ -15876,7 +15876,7 @@ extern "C" unsigned char IsValidResourceId(int id) {
 /* The lookup every getter below inlines: entries 0..0x2AFF are indexed
    directly, the four extension entries are searched by id, and the last
    hit is cached. */
-static inline ResourceTableEntry *ResourceTable_Find(int id) {
+static ResourceTableEntry *ResourceTable_Find(int id) {
     ResourceTableEntry *p;
     int i;
 

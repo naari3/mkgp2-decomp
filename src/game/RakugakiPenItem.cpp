@@ -322,11 +322,11 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
     Item_HideInFirstPerson(item, work->target);
 }
 
-static inline float RakugakiPenItem_Blend(float a, float b, float t) {
+static float RakugakiPenItem_Blend(float a, float b, float t) {
     return a * (1.0f - t) + b * t;
 }
 
-static inline float RakugakiPenItem_Add(float a, float b) {
+static float RakugakiPenItem_Add(float a, float b) {
     return a + b;
 }
 

@@ -111,7 +111,7 @@ RearTarget *RearTargetPicker::GetTarget() {
 
 /* Where the kart is seen: 0 within `limit` of straight behind, 1 to the
  * right, 2 to the left. */
-static inline void SetSide(RearTarget *result, float dot, float limit) {
+static void SetSide(RearTarget *result, float dot, float limit) {
     if (fabsf(dot) < limit) {
         result->side = 0;
     } else if (dot < 0.0f) {
@@ -123,7 +123,7 @@ static inline void SetSide(RearTarget *result, float dot, float limit) {
 
 /* Makes *delta, the target's position, the way to it from the kart at matrix on
  * the ground plane, and its length the result's distance. */
-static inline void SetDistance(RearTarget *result, float (*matrix)[4], Vec *delta) {
+static void SetDistance(RearTarget *result, float (*matrix)[4], Vec *delta) {
     delta->x -= matrix[0][3];
     delta->y = 0.0f;
     delta->z -= matrix[2][3];
