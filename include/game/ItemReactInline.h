@@ -6,6 +6,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
 #include "game/types/ItemWorkCommon.h"
+#include "game/ItemSpriteAnim.h"
 
 /* A reaction to being pushed: circles the kart that hit it for 30 frames,
  * spinning by spinX and spinY, then ends. */
@@ -30,6 +31,57 @@ static inline void Item_ReturnToOwner(ItemObject *item, float *tether, float *te
     switch (item->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(item, tether, tetherScale);
+        item->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(*tetherScale, spinX, spinY, item, tether)) {
+        Item_Finish(item);
+    }
+}
+
+/* Item_ReturnToOwner that also starts the item's sprite animation `anim`. */
+static inline void Item_ReturnToOwnerAnim(ItemObject *item, float *tether, float *tetherScale, int anim, float spinX, float spinY)
+{
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginReturnToOwner(item, tether, tetherScale);
+        Item_StartSpriteAnim(item, anim);
+        item->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(*tetherScale, spinX, spinY, item, tether)) {
+        Item_Finish(item);
+    }
+}
+
+/* The same with the animation started first. */
+static inline void Item_ReturnToOwnerAnimFirst(ItemObject *item, float *tether, float *tetherScale, int anim, float spinX, float spinY)
+{
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        Item_StartSpriteAnim(item, anim);
+        Item_BeginReturnToOwner(item, tether, tetherScale);
+        item->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(*tetherScale, spinX, spinY, item, tether)) {
+        Item_Finish(item);
+    }
+}
+
+/* The same with the animation started between stopping the item and
+ * clearing the tether. */
+static inline void Item_ReturnToOwnerStopAnim(ItemObject *item, float *tether, float *tetherScale, int anim, float spinX, float spinY)
+{
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(item);
+        Item_StartSpriteAnim(item, anim);
+        *tether = 0.0f;
+        *tetherScale = item->scale;
         item->step++;
     case ITEM_STEP_RUN:
         break;

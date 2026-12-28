@@ -4,6 +4,7 @@
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/JointByName.h"
@@ -528,17 +529,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale);
-        Item_StartSpriteAnim(self, 0);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwnerAnim(self, &w->u14.tether, &w->u18.tetherScale, 0, 0.087266445f, 0.087266445f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

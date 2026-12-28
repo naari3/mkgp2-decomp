@@ -1197,6 +1197,26 @@ disagree, and the caller's type is what produces its code:
 | `GetDisplayBufferIndex` | `(void)` | none since 12-28 (checked 21:10Z, lane 1): clEnemyFace.h no longer declares it, clGameOver casts the result to `char` at its one call |
 | signedness / volatile of data | `g_raceCounter` (volatile in clEzTop: its race setup writes it twice in a row) | clEzTop only (12-28 21:10Z; clCSSceneAccolade and clFlowItem take clGame.h's declarations now). clCSSceneAttract takes clGame.h since 12-24 15:05Z (its `unsigned` g_courseVariantIdx / g_longRoundFlag views gave the same DOL as `int`) |
 
+## Copies of one item reaction left (lane 1, 12-28 22:50Z)
+
+The reaction that pulls an item into the kart it reached (`*_TetherToKart`,
+ITEMCOLL_HELD) is written in 33 item files. 30 call the shared inlines of
+game/ItemReactInline.h: Item_ReturnToOwner, and since 12-28 the three that
+also start a sprite animation (Item_ReturnToOwnerAnim, _AnimFirst,
+_StopAnim; each order of the set-up statements is its own inline, as
+swapping two of them changes the build). Left with their own copy:
+
+- Item_Pooka.cpp: it goes on with Item_CheckOpenAnim after the reaction.
+  A shared inline that returns 1 when the item is finished (tried 12-28)
+  keeps a result flag the target does not have (`li r4,1` ... `cmpwi r4,0`)
+  and makes the reaction small enough to be expanded into its caller,
+  where the target keeps it a function; copying the arguments to locals
+  first keeps it a function, but the flag stays (0x108 bytes, target 0xFC).
+- ItemObject_Enraku.cpp: its set-up also kills the smoke effect
+  (EnrakuWork::KillSmoke) between the tether fields and the step.
+- TornadoFlight.cpp: a three-step state machine of its own (shrink, then
+  hidden for 120 frames), not the shared reaction.
+
 ## .c units whose original was C++ (2026-12-27, lane 3)
 
 - Scene3D.cpp is C++ since 12-28.

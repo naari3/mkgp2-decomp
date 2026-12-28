@@ -1,6 +1,7 @@
 /* 0x8010BF20..0x8010DA90: the cloud missiles (ITEM_RAI_UN, ITEM_YUKI_GUMO,
  * ITEM_AMA_GUMO). */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
@@ -583,19 +584,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StartSpriteAnim(self, 2);
-        Item_StopNoShadow(self);
-        sub->u14.grow = 0.0f;
-        sub->tetherScale = self->scale;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.grow)) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwnerAnimFirst(self, &sub->u14.grow, &sub->tetherScale, 2, 0.087266445f, 0.087266445f);
 }
 
 /* Pushed by a kart: circles it for 30 frames. */
