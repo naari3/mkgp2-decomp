@@ -37,6 +37,7 @@ static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w);
 static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w);
 void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* The powder's states, by the reaction its flight ends in. */
 void Item_Tick_KinokoNoKona(ItemObject *self) {
     int i;
     ItemWorkCommon *w = &self->common;
@@ -88,6 +89,9 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
     }
 }
 
+/* Held, then tossed (launch 1) or dropped (launch 2); falls and spins at
+ * its target, and turns into the reaction its collision or the ground
+ * gives. */
 void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     int hit;
@@ -207,6 +211,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Off the course: falls and fades after 10 frames. */
 static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -223,6 +228,8 @@ static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w) {
     }
 }
 
+/* Lets out its powder cloud (ITEM_KINOKO_NO_KONA_HIT) where it is, and
+ * fades. */
 static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w) {
     ItemObject *p;
 
