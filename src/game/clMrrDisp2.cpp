@@ -657,13 +657,9 @@ static inline float RotatedAngle(float ax, float az, float bx, float bz, double 
     float c = cosf(angle);
     return atan2f(x * c - z * s, x * s + z * c);
 }
-/* The waypoint behind `index`; the path is a ring. */
-static inline int NextWaypointIndex(PathManager *path, int index) {
-    return (index + 1) % path->cursor.GetTotalCount();
-}
 float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
     PathManager *path = this->GetPath();
-    int next = NextWaypointIndex(path, index);
+    int next = (index + 1) % path->cursor.GetTotalCount();
     Waypoint *a = path->cursor.GetWaypointPtr(index);
     Waypoint *b = path->cursor.GetWaypointPtr(next);
     if (!a || !b) {
