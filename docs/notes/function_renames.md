@@ -5349,3 +5349,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `WarpZone_FindContaining` / `WarpZone_FindContainingOBB` / `WarpZone_CalcExitPosition` / `WarpZone_GetOBBYaw` (WarpDashMgr.cpp, 0x800A8F4C-0x800A919C; first parameter the manager) -> members `WarpDashMgr::FindWarpZone` / `FindDashZone` / `CalcExitPosition` / `GetDashYaw`; its list `obbs` is `dashZones`; game/WarpZoneQuery.h is gone (include game/WarpDashMgr.h).
 
 - 2026-12-28 fakematch thread: `KartBoost_CheckDriftShake` -> `KartBoost::CheckDriftShake` (0x8005623C, KartBoost.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `ResEntry_Release` -> `ResourceSlot::Release` (0x8011DC20, SpriteHandle.cpp): member instead of a free function taking the object.

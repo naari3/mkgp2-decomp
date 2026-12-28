@@ -7,7 +7,7 @@
 extern "C" {
 /*
  * Sprite handle TU, 0x8011D890..0x801223E8: texture slot loading
- * (Resource_LoadTexUV, ResEntry_Release, ResourceSlot::Load,
+ * (Resource_LoadTexUV, ResourceSlot::Release, ResourceSlot::Load,
  * ResourceSlot::ResourceSlot), the handle pool's draw functions and the handle API.
  * One float pool (0x806D6D88..) proves the four former units are one file.
  * Most of the file is C; the parts that need classes are C++ regions.
@@ -260,7 +260,6 @@ extern "C" int SpriteResId_Resolve(int x);
 #include "game/types/ScopedTimer.h"
 
 
-extern "C" void ResEntry_Release(ResourceSlot *slot);
 static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned int id);
 static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo, unsigned int tlut, unsigned int id);
 
@@ -565,7 +564,7 @@ extern "C" unsigned char PreloadResource(int id) {
 /*
  * ReleaseResource is a self-recursive inline: MWCC expands it into itself three
  * levels deep and only calls itself at the fourth. SpriteResId_Resolve (an
- * identity) and ResEntry_Release (the slot release, defined above) hit the
+ * identity) and ResourceSlot::Release (the slot release, defined above) hit the
  * depth limit in the inner levels and are called there.
  * PreloadResource (0x80120D80) is the same pattern. Both are ordinary
  * functions that -inline auto expands into themselves.
@@ -582,7 +581,7 @@ extern "C" int ReleaseResource(int id) {
         if (key == e->group) {
             g_spriteResRefCounts[i]--;
             if (g_spriteResRefCounts[i] == 0) {
-                ResEntry_Release(&g_spriteResSlots[i]);
+                g_spriteResSlots[i].Release();
             }
             return 1;
         }
@@ -594,7 +593,7 @@ extern "C" void ResEntry_ReleaseAll(void) {
     int i;
     for (i = 0; i < 600; i++) {
         ResourceSlot *e = &g_spriteResSlots[i];
-        ResEntry_Release(e);
+        e->Release();
         g_spriteResRefCounts[i] = 0;
     }
 }
@@ -1486,20 +1485,20 @@ static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned in
 
 /* Releases the slot's palette (not a display buffer's) and its texture
  * objects and empties it. */
-void ResEntry_Release(ResourceSlot *slot) {
-    if (slot->palette && SpriteResId_Resolve(slot->id) < 0x2B00) {
-        TEXReleasePalette(&slot->palette);
+void ResourceSlot::Release() {
+    if (palette && SpriteResId_Resolve(id) < 0x2B00) {
+        TEXReleasePalette(&palette);
     }
-    delete[] slot->texObjs;
-    delete[] slot->tlutObjs;
-    delete[] slot->tlutNames;
-    slot->id = 0;
-    slot->group = -1;
-    slot->palette = 0;
-    slot->count = 0;
-    slot->texObjs = 0;
-    slot->tlutObjs = 0;
-    slot->tlutNames = 0;
+    delete[] texObjs;
+    delete[] tlutObjs;
+    delete[] tlutNames;
+    id = 0;
+    group = -1;
+    palette = 0;
+    count = 0;
+    texObjs = 0;
+    tlutObjs = 0;
+    tlutNames = 0;
 }
 
 /* Loads sprite resource id's texture (and palette) into GX_TEXMAP0 and
