@@ -382,11 +382,7 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
+        Item_SetFadeDelay(self, &sub->timers[0]);
         if (sub->target != 0) {
             Mtx44_GetTranslation_RowMajor(&kartTrans, sub->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartTrans);

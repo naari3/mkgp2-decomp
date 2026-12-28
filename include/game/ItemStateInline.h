@@ -21,6 +21,27 @@ static inline void Item_React(ItemObject *item, int mode)
     item->mode = mode;
 }
 
+/* The item met a kart (`hit`, ITEMCOLL_*): the reaction for it. */
+static inline void Item_ReactToKart(ItemObject *item, int hit)
+{
+    if (hit != ITEMCOLL_HELD) {
+        Item_React(item, ITEM_REACT_HIT_KART);
+    } else {
+        Item_React(item, ITEM_REACT_TETHER);
+    }
+}
+
+/* How long the fade out of a reaction waits: 10 frames, none after a
+ * timeout. */
+static inline void Item_SetFadeDelay(ItemObject *item, unsigned int *timer)
+{
+    if (item->mode != ITEM_REACT_TIMEOUT) {
+        *timer = 10;
+    } else {
+        *timer = 0;
+    }
+}
+
 /* Go on to the next step of the current state, at its first sub-step. */
 static inline void Item_NextStep(ItemObject *item)
 {

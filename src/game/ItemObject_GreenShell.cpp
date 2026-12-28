@@ -346,11 +346,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            w->timers[0] = 10;
-        } else {
-            w->timers[0] = 0;
-        }
+        Item_SetFadeDelay(self, &w->timers[0]);
         if (self->mode == ITEM_REACT_TIMEOUT) {
             self->velocity.y = 0.0f;
         }

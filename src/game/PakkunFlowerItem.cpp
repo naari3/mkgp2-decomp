@@ -402,11 +402,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
 static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            w->timers[0] = 10;
-        } else {
-            w->timers[0] = 0;
-        }
+        Item_SetFadeDelay(self, &w->timers[0]);
         if (w->hand != 0) {
             w->hand->sprite.SetAnim(0, 0.0f);
         }

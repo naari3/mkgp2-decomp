@@ -234,11 +234,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
 static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        if (item->mode != ITEM_REACT_TIMEOUT) {
-            work->timers[0] = 10;
-        } else {
-            work->timers[0] = 0;
-        }
+        Item_SetFadeDelay(item, &work->timers[0]);
         item->step++;
         /* fall through */
     case ITEM_STEP_RUN:

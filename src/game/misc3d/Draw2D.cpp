@@ -29,13 +29,8 @@ static inline unsigned int PackColor(unsigned char r, unsigned char g, unsigned 
     return Color_PackRGBA(r, g, b, a);
 }
 
-extern "C" void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int flags) {
-    if (id < 0) {
-        return;
-    }
-    ResCtrl r;
-    r.resId = id;
-    r.Show(x, y, 1.0f);
+/* flags: 1 the sprite is added to the picture, 2 the TEV tint. */
+static inline void SetDrawFlags(ResCtrl &r, unsigned int flags) {
     if (flags & 1) {
         r.blendMode = 1; /* GX_BM_BLEND */
         r.blendSrc = 4;  /* GX_BL_SRCALPHA */
@@ -44,6 +39,16 @@ extern "C" void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int 
     if (flags & 2) {
         r.mode = RESCTRL_TEV_TINT;
     }
+}
+
+extern "C" void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int flags) {
+    if (id < 0) {
+        return;
+    }
+    ResCtrl r;
+    r.resId = id;
+    r.Show(x, y, 1.0f);
+    SetDrawFlags(r, flags);
     r.DrawOnce(layer);
 }
 
@@ -55,14 +60,7 @@ extern "C" void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float
     r.resId = id;
     r.Show(x, y, 1.0f);
     r.SetScaleXY(sx, sy);
-    if (flags & 1) {
-        r.blendMode = 1; /* GX_BM_BLEND */
-        r.blendSrc = 4;  /* GX_BL_SRCALPHA */
-        r.blendDst = 1;  /* GX_BL_ONE: added */
-    }
-    if (flags & 2) {
-        r.mode = RESCTRL_TEV_TINT;
-    }
+    SetDrawFlags(r, flags);
     r.DrawOnce(layer);
 }
 
@@ -74,14 +72,7 @@ extern "C" void Draw2D_SpriteRotated(int layer, float x, float y, float rotation
     r.resId = id;
     r.Show(x, y, 1.0f);
     r.rotation = rotation;
-    if (flags & 1) {
-        r.blendMode = 1; /* GX_BM_BLEND */
-        r.blendSrc = 4;  /* GX_BL_SRCALPHA */
-        r.blendDst = 1;  /* GX_BL_ONE: added */
-    }
-    if (flags & 2) {
-        r.mode = RESCTRL_TEV_TINT;
-    }
+    SetDrawFlags(r, flags);
     r.DrawOnce(layer);
 }
 

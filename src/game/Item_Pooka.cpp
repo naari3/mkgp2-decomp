@@ -247,11 +247,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             } else {
                 sub->u00.directHit = 0;
             }
-            if (hit != ITEMCOLL_HELD) {
-                Item_React(self, ITEM_REACT_HIT_KART);
-            } else {
-                Item_React(self, ITEM_REACT_TETHER);
-            }
+            Item_ReactToKart(self, hit);
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
@@ -300,11 +296,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
+        Item_SetFadeDelay(self, &sub->timers[0]);
         if (self->mode == ITEM_REACT_TIMEOUT) {
             self->velocity.y = 0.0f;
         }

@@ -167,11 +167,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             Item_HitOffKeepTarget(self, &w->target);
             Item_ApplyHitImpulse(self);
             Vec3_Scale(0.2f, &self->velocity, &self->velocity);
-            if (hit != ITEMCOLL_HELD) {
-                Item_React(self, ITEM_REACT_HIT_KART);
-            } else {
-                Item_React(self, ITEM_REACT_TETHER);
-            }
+            Item_ReactToKart(self, hit);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);

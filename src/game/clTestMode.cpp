@@ -2593,13 +2593,18 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
 }
 }
 
+/* Entering a card test page: the cursor on the second line, no test running. */
+static inline void ResetCardTest(TestPage *self) {
+    self->sub = 1;
+    self->step = 0;
+    self->tick = 0;
+    self->error = CARDRW_OK;
+}
+
 extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        self->sub = 1;
-        self->step = 0;
-        self->tick = 0;
-        self->error = CARDRW_OK;
+        ResetCardTest(self);
     }
     if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
@@ -2679,10 +2684,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
 extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        self->sub = 1;
-        self->step = 0;
-        self->tick = 0;
-        self->error = CARDRW_OK;
+        ResetCardTest(self);
         BackupData *backup = self->data;
         self->keptCard = backup->card;
     }
@@ -2769,10 +2771,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
 extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        self->sub = 1;
-        self->step = 0;
-        self->tick = 0;
-        self->error = CARDRW_OK;
+        ResetCardTest(self);
     }
     if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
@@ -2846,10 +2845,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
 extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        self->sub = 1;
-        self->step = 0;
-        self->tick = 0;
-        self->error = CARDRW_OK;
+        ResetCardTest(self);
     }
     if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
@@ -2931,10 +2927,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     if (phase == TESTPHASE_ENTER) {
-        self->sub = 1;
-        self->step = 0;
-        self->tick = 0;
-        self->error = CARDRW_OK;
+        ResetCardTest(self);
         BackupData *backup = self->data;
         self->keptCard = backup->card;
     }
@@ -3057,10 +3050,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     if (phase == TESTPHASE_ENTER) {
-        self->sub = 1;
-        self->step = 0;
-        self->tick = 0;
-        self->error = CARDRW_OK;
+        ResetCardTest(self);
         self->failed = 0;
         PlayerData_ResetForFlow();
     }
@@ -3198,10 +3188,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
 extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        self->sub = 1;
-        self->step = 0;
-        self->tick = 0;
-        self->error = CARDRW_OK;
+        ResetCardTest(self);
         self->failed = 0;
     }
     if (phase == TESTPHASE_INPUT) {
@@ -3324,10 +3311,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
 extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        self->sub = 1;
-        self->step = 0;
-        self->tick = 0;
-        self->error = CARDRW_OK;
+        ResetCardTest(self);
         self->failed = 0;
     }
     if (phase == TESTPHASE_INPUT) {
@@ -3528,10 +3512,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
 extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        self->sub = 1;
-        self->step = 0;
-        self->tick = 0;
-        self->error = CARDRW_OK;
+        ResetCardTest(self);
         self->failed = 0;
     }
     if (phase == TESTPHASE_INPUT) {

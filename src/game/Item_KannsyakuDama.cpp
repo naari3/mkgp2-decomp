@@ -318,11 +318,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
 static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
+        Item_SetFadeDelay(self, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
