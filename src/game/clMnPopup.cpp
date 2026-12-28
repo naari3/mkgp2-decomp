@@ -7,6 +7,7 @@
  */
 #include "game/FlowScene.h"
 #include "game/clMnPopup.h"
+#include "game/GameIds.h"
 #include "game/clMnPopupText.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/types/clMnTaskInterface.h"
@@ -129,8 +130,8 @@ extern "C" void clMnPopupManager_Load(int layer) {
         g_popupTasks = new clMnTaskManager;
     }
     g_popupLayer = layer;
-    PreloadResource(0x72F);
-    PreloadResource(0x731);
+    PreloadResource(RES_SEL3_SHADOW);
+    PreloadResource(RES_SEL3_WINDOW_WIDE);
 }
 
 /* clMnPopupManager::free() */
@@ -142,8 +143,8 @@ extern "C" void clMnPopupManager_Free(void) {
         g_popupTasks = 0;
     }
     g_popupLayer = 0;
-    ReleaseResource(0x72F);
-    ReleaseResource(0x731);
+    ReleaseResource(RES_SEL3_SHADOW);
+    ReleaseResource(RES_SEL3_WINDOW_WIDE);
     DebugPrintf("clMnPopupManager::free()\n");
 }
 
@@ -259,8 +260,8 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
     ctrls[0].mode = RESCTRL_TEV_COLOR;
     ctrls[0].SetSize(640.0f, 480.0f);
     ctrls[0].Show(320.0f, 240.0f, 1.0f);
-    ctrls[1].resId = 0x72F;
-    ctrls[2].resId = 0x731;
+    ctrls[1].resId = RES_SEL3_SHADOW;
+    ctrls[2].resId = RES_SEL3_WINDOW_WIDE;
     texts = new TextManager[4];
     for (i = 0; i < 4; i++) {
         texts[i].font = 1;

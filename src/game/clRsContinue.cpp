@@ -25,7 +25,7 @@ clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header 
 inline clRsContinue::clRsContinue()
     : child(0), route(ROUTE_CONTINUE), list(new clMnTaskManager), fader(new clIntCounter) {
     PreloadResource(RES_BLANK);
-    PreloadResource(0x72F);
+    PreloadResource(RES_SEL3_SHADOW);
     PreloadResource(RES_SEL_CARD_MARIO);
     PreloadResource(RES_SEL3_GLOW);
     /* the `== 1` on the comparison is in the code (a cror and a test) */
@@ -62,7 +62,7 @@ inline clRsContinueGP::clRsContinueGP() {
 clRsContinue::~clRsContinue() {
     list->KillAll();
     ItemDisplay_GetOrCreate()->Hide();
-    ReleaseResource(0x72F);
+    ReleaseResource(RES_SEL3_SHADOW);
     ReleaseResource(RES_SEL_CARD_MARIO);
     ReleaseResource(RES_SEL3_GLOW);
 }

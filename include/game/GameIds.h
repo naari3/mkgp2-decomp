@@ -174,7 +174,10 @@ enum ChallengeCounterSprite {
 enum YesNoSprite {
     RES_SEL3_YES = 0x729,         /* "Yes" */
     RES_SEL3_NO = 0x72A,          /* "No" */
+    RES_SEL3_WINDOW = 0x72E,      /* the white dotted window */
+    RES_SEL3_SHADOW = 0x72F,      /* its soft shadow, drawn first */
     RES_SEL3_GLOW = 0x730,        /* the glow behind the chosen button */
+    RES_SEL3_WINDOW_WIDE = 0x731, /* the wide window (clMnPopup) */
     RES_SEL3_CARD_INSERT = 0x735  /* a hand putting a card in */
 };
 
