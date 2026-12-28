@@ -20,8 +20,7 @@
 
 /* ---- RaceContextSlot ---- */
 
-RaceContextSlot::RaceContextSlot()
-{
+inline void RaceContextSlot::Clear() {
     type = RACESLOT_FREE;
     id = -1;
     phase = RACESLOT_PHASE_NONE;
@@ -32,6 +31,11 @@ RaceContextSlot::RaceContextSlot()
     word8C = 0;
     target = -1;
     lockedBy = -1;
+}
+
+RaceContextSlot::RaceContextSlot()
+{
+    Clear();
 }
 
 RaceContextSlot::~RaceContextSlot() {}
@@ -113,19 +117,6 @@ RaceContextArray::RaceContextArray() {
 RaceContextArray::~RaceContextArray() {}
 
 /* ---- kart slots ---- */
-
-inline void RaceContextSlot::Clear() {
-    type = RACESLOT_FREE;
-    id = -1;
-    phase = RACESLOT_PHASE_NONE;
-    modeTimer = 0;
-    srcMtx = 0;
-    driverIndex = 0;
-    word88 = 0;
-    word8C = 0;
-    target = -1;
-    lockedBy = -1;
-}
 
 void RaceContextArray::ClearSlots() {
     int index;
