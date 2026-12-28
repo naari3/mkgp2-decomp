@@ -12,23 +12,11 @@
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include <dolphin/gx/GXEnum.h>
+#include "game/BootDispatcher_private.h"
 #include "game/TestMenuPage.h"
 #include "game/SpriteHandle.h"
 #include "game/types/clTestMode.h"
 #include <dolphin/gx.h>
-#include "triforce/amsys.h"
-#include "game/types/BootTimer.h"
-#include "game/types/BackupData.h"
-#include "game/types/clCallback.h"
-#include "game/types/BootHooks.h"
-#include "game/types/BootColor.h"
-
-struct BootError {
-    unsigned char code[3]; unsigned char pad03;
-    unsigned int pad04, enabled;
-    unsigned char pad0C[12];
-};
-struct BootVI { unsigned char pad00[0x48]; BootColor color; };
 
 extern "C" {
 #include "game/types/operator_new.h"

@@ -29,7 +29,6 @@
 /* Looking an item id up in the alias table (g_itemAliasTable, 155 rows).
  * In its own header so that only its users carry the inline. */
 
-
 /* The source item of alias `id`, with *found (when given) set to whether
  * `id` is an alias; `id` itself when it is not. */
 static inline int ItemAlias_FindSource(int id, signed char *found)

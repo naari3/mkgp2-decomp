@@ -246,7 +246,6 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
     data->unused17F = 0;
 }
 
-
 inline int LegacyCardData::OwnedAlias(const AliasRow* row, int item) {
     if (row->source == item && getItemList[row->ownedIndex] == 1) return row->result;
     return -1;

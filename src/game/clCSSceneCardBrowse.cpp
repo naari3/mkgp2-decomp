@@ -111,7 +111,6 @@ static unsigned int Item_NameSprite(int n) {
 
 struct OptionDrawPoint { float x, y; };
 
-
 /* A count's hundreds, tens and ones. */
 static void SplitDigits3(signed char *digits, const unsigned short &count) {
     digits[0] = (int)count / 100;

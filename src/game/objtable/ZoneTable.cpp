@@ -9,7 +9,6 @@
 #include "game/types/operator_new.h"
 #include "game/clGame.h"
 
-
 ZoneTable *g_zoneTable;
 
 // Course geometry arrays share the original compiler-managed constant pool.
