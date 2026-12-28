@@ -565,7 +565,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         scale = 10.0f * charaScale;
         Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
-        Mtx44_GetTranslation_RowMajor(&kartCenter, KartDriver_GetJointByIdx(target, 0xD));
+        Mtx44_GetTranslation_RowMajor(&kartCenter, KartDriver_GetJointByIdx(target, KARTJOINT_TERESA));
         Vec3_Subtract_DestFirst(&fromKart, &g_drawEffectCamera.eye, &kartCenter);
         dist = Vec3_Magnitude(&fromKart);
         Vec3_Scale(scale * (1.0f / dist), &fromKart, &fromKart);
@@ -735,7 +735,7 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, struct KartDriver *
 /* ==== KartDriver_GetJoint13_WorldPos (0x800dc690) ==== */
 void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
 {
-    Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, 0xd));
+    Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, KARTJOINT_TERESA));
 }
 
 /* ==== Kart_IsFirstPersonViewer (0x800dc638) ==== */
@@ -836,7 +836,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     float x;
     Vec pos = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
-        Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(kart, 0xC));
+        Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(kart, KARTJOINT_HAND));
         pos.y += Item_HeldHeightForChara(kart->chara);
     }
     Vec rot = { 0.0f, 0.0f, 0.0f };
@@ -863,7 +863,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     Vec rootPos;
     Mtx44_GetTranslation_ColMajor(&rootPos, root);
     Vec handPos;
-    Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(kart, 0xC));
+    Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(kart, KARTJOINT_HAND));
     Matrix4_Copy(mtx, root);
     Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, mtx, mtx);
     Mtx44_Translate(mtx, mtx, handPos);
@@ -1303,7 +1303,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         Vec rootPos;
         Mtx44_GetTranslation_ColMajor(&rootPos, root);
         Vec handPos;
-        Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(item->common.driver, 12));
+        Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(item->common.driver, KARTJOINT_HAND));
         Matrix4_Copy(local, root);
         Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, local, local);
         Mtx44_Translate(local, local, handPos);
@@ -1355,7 +1355,7 @@ int mode, float baseScale)
     Mtx_TransposeToMtx44(root, *(Mtx *)item->common.driver->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&rootPosition, root);
     Mtx44_GetTranslation_RowMajor(&jointPosition,
-        *(Mtx *)KartDriver_GetJointByIdx(item->common.driver, 12));
+        *(Mtx *)KartDriver_GetJointByIdx(item->common.driver, KARTJOINT_HAND));
     Matrix4_Copy(work, root);
     Matrix4_PreMultiplyTranslation(-rootPosition.x, -rootPosition.y, -rootPosition.z, work, work);
     Mtx44_Translate(work, work, jointPosition);
@@ -1484,7 +1484,7 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
         self->rotation.y = Vec3_ToYaw(&self->common.dir);
         if (origin != 0) {
             Mtx44_GetTranslation_RowMajor(&jointRelative,
-                KartDriver_GetJointByIdx(self->common.driver, 12));
+                KartDriver_GetJointByIdx(self->common.driver, KARTJOINT_HAND));
             Vec3_Subtract_DestFirst(&jointRelative, &jointRelative, origin);
             Vec2_RotateY(&jointRelative, &jointRelative, -self->rotation.y);
             if (jointRelative.z < 0.0f)
@@ -1819,7 +1819,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
         return 1;
     }
     Mtx44_GetTranslation_RowMajor(
-        &jointPosition, KartDriver_GetJointByIdx(item->common.target, 13));
+        &jointPosition, KartDriver_GetJointByIdx(item->common.target, KARTJOINT_TERESA));
     Vec3_Subtract_DestFirst(&item->velocity, &jointPosition, &item->position);
     Vec3_Scale(*progress, &item->velocity, &item->velocity);
     item->scale = tetherScale * (1.0f - *progress);

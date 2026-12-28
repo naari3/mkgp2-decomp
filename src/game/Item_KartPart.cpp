@@ -244,7 +244,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 Item_SetState(self, ITEM_STATE_DONE);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 0xC));
+                Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
                 break;
             }
             break;

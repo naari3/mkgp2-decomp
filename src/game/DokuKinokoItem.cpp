@@ -150,7 +150,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                 Item_Finish(self);
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xc));
+            Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
             break;
         }
         break;

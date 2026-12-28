@@ -210,7 +210,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             self->sprite.animated = 1;
             self->sprite.alpha = 1.0f;
             self->scale = 0.8f * sub->driver->GetItemSizeFactor();
-            Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, 0xC));
+            Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
             KartDriver_TransformWorldToLocalY0(&self->position, self->position, sub->driver);
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&sub->dir), 5.0f,
                                            g_kannsyakuDamaPieceBends[self->variant].pitch);

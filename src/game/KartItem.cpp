@@ -82,7 +82,8 @@ extern "C" {
 /* 118 item kinds (ITEM_*) in an order of their own, green shell, banana,
  * tornado, ..., then two zeros. Nothing reads it. */
 static unsigned char s_unreadItemOrder[120] = { 0x3D, 0x32, 0x4E, 0x3E, 0x6D, 0x3F, 0x33, 0x6C, 0x52, 0x50, 0x39, 0x40, 0x3A, 0x2B, 0x5D, 0x5C, 0x5B, 0x2D, 0x2C, 0x46, 0x4A, 0x08, 0x71, 0x72, 0x69, 0x5A, 0x2E, 0x2F, 0x30, 0x31, 0x74, 0x54, 0x6E, 0x73, 0x29, 0x59, 0x17, 0x1A, 0x1C, 0x1B, 0x19, 0x1D, 0x22, 0x23, 0x55, 0x5E, 0x3C, 0x24, 0x5F, 0x60, 0x02, 0x01, 0x44, 0x43, 0x26, 0x25, 0x4D, 0x15, 0x78, 0x0A, 0x56, 0x0C, 0x42, 0x1F, 0x41, 0x12, 0x6F, 0x14, 0x3B, 0x1E, 0x75, 0x0B, 0x51, 0x0D, 0x4C, 0x20, 0x38, 0x09, 0x77, 0x11, 0x7A, 0x16, 0x47, 0x03, 0x58, 0x18, 0x48, 0x10, 0x37, 0x06, 0x34, 0x13, 0x2A, 0x0E, 0x76, 0x04, 0x05, 0x61, 0x27, 0x6B, 0x28, 0x6A, 0x07, 0x79, 0x0F, 0x21, 0x4F, 0x53, 0x65, 0x4B, 0x57, 0x45, 0x70, 0x67, 0x66, 0x62, 0x68, 0x63, 0x00, 0x00 };
-static const char *mario_shadow_dat[CHARA_COUNT] = {
+/* Each character's shadow model, and the one of its original kart. */
+static const char *sShadowFiles[CHARA_COUNT] = {
     "mario_shadow.dat",
     "luigi_shadow.dat",
     "wario_shadow.dat",
@@ -97,7 +98,7 @@ static const char *mario_shadow_dat[CHARA_COUNT] = {
     "waluigi_shadow.dat",
     "mametch_shadow.dat"
 };
-static const char *mario_sp_shadow_dat[CHARA_COUNT] = {
+static const char *sSpShadowFiles[CHARA_COUNT] = {
     "mario_sp_shadow.dat",
     "luigi_sp_shadow.dat",
     "wario_sp_shadow.dat",
@@ -112,7 +113,9 @@ static const char *mario_sp_shadow_dat[CHARA_COUNT] = {
     "waluigi_sp_shadow.dat",
     "mametch_sp_shadow.dat"
 };
-static const char *mario_b_handle_dat[CHARA_COUNT][4] = {
+/* Each character's handlebar and its three tambourine parts, which take
+ * the place of parts 0, 5, 10 and 15 in the WC challenge (KartDriver::InitFull). */
+static const char *sHandleFiles[CHARA_COUNT][4] = {
     "mario_b_handle.dat",
     "mario_b_tamb_cen.dat",
     "mario_b_tamb_l.dat",
@@ -166,7 +169,8 @@ static const char *mario_b_handle_dat[CHARA_COUNT][4] = {
     "mametch_b_tamb_l.dat",
     "mametch_b_tamb_r.dat"
 };
-static const char *robo_mario_handle_dat[49] = {
+/* The robot driver's motion models (s_specialCharacterEntries). */
+static const char *sRoboMarioMotionFiles[49] = {
     "robo_mario_handle.dat",
     "robo_mario_item_handle.dat",
     "robo_mario_item_handle.dat",
@@ -218,8 +222,8 @@ static const char *robo_mario_handle_dat[49] = {
     0
 };
 static CharacterData s_specialCharacterEntries[2] = {
-    { 0, "robo_mario_hyouji_b.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, robo_mario_handle_dat, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
-    { 0, "robo_mario_hyouji_w.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, robo_mario_handle_dat, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
+    { 0, "robo_mario_hyouji_b.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, sRoboMarioMotionFiles, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
+    { 0, "robo_mario_hyouji_w.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, sRoboMarioMotionFiles, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
 };
 /* The robot driver's joint names KartDriver::InitFull looks up. */
 const char *g_jointNameInfo = "chara_robo_mario_info_null_joint";
@@ -518,8 +522,8 @@ inline void KartDriver::FindSpecialJoints(int characterId, int kartType) {
     if (this->headHappyJoint) this->driver->HideJObj(this->headHappyJoint, JOBJ_HIDDEN);
     if (this->headNormalJoint) this->driver->ShowJObj(this->headNormalJoint, JOBJ_HIDDEN);
     if (this->headSadJoint) this->driver->HideJObj(this->headSadJoint, JOBJ_HIDDEN);
-    this->engineRestY = KartDriver_GetJointByIdx(this, 8)[1][3];
-    this->bodyRestY = KartDriver_GetJointByIdx(this, 9)[1][3];
+    this->engineRestY = KartDriver_GetJointByIdx(this, KARTJOINT_ENGINE)[1][3];
+    this->bodyRestY = KartDriver_GetJointByIdx(this, KARTJOINT_BODY)[1][3];
     this->sway = 1.0f;
     this->swayPhase = 0.0f;
 }
@@ -585,13 +589,13 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
                 this->parts[i] = 0;
         } else {
             if (i == 0)
-                this->parts[i] = new clNormal3D(mario_b_handle_dat[characterId][0], 0);
+                this->parts[i] = new clNormal3D(sHandleFiles[characterId][0], 0);
             else if (i == 5)
-                this->parts[i] = new clNormal3D(mario_b_handle_dat[characterId][1], 0);
+                this->parts[i] = new clNormal3D(sHandleFiles[characterId][1], 0);
             else if (i == 10)
-                this->parts[i] = new clNormal3D(mario_b_handle_dat[characterId][2], 0);
+                this->parts[i] = new clNormal3D(sHandleFiles[characterId][2], 0);
             else if (i == 15)
-                this->parts[i] = new clNormal3D(mario_b_handle_dat[characterId][3], 0);
+                this->parts[i] = new clNormal3D(sHandleFiles[characterId][3], 0);
             else if (character->anims[i])
                 this->parts[i] = new clNormal3D(character->anims[i], 0);
             else
@@ -640,9 +644,9 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
     FindSpecialJoints(characterId, kartType);
     if (g_raceCamera) {
         if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED)
-            this->shadow = new clNormal3D(mario_sp_shadow_dat[characterId], 0);
+            this->shadow = new clNormal3D(sSpShadowFiles[characterId], 0);
         else
-            this->shadow = new clNormal3D(mario_shadow_dat[characterId], 0);
+            this->shadow = new clNormal3D(sShadowFiles[characterId], 0);
         clShadow *camera = g_raceCamera;
         camera->AddObject(this->shadow->GetRootJObj());
     } else
@@ -760,7 +764,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     this->itemBus = new ItemEffectBus(this);
     FindSpecialJoints(characterId, kartType);
     if (g_raceCamera) {
-        this->shadow = new clNormal3D(mario_shadow_dat[characterId], 0);
+        this->shadow = new clNormal3D(sShadowFiles[characterId], 0);
         clShadow *camera = g_raceCamera;
         camera->AddObject(this->shadow->GetRootJObj());
     } else
@@ -801,11 +805,13 @@ int KartDriver::ItemStateMachine_Timed(int input, float steering, float spin) {
     return ItemStateMachine(input, steering, spin);
 }
 
-/* KartDriver::UpdateEquipped @ 0x8003DF8C: pose the equipped item on the
- * kart (with its draw-in spin) and fire it when the equip timer hits 30. */
 #include "game/JObjInline.h"
 
-/* ScopedTimer: the class of the KartDriver::RenderTimed section (one weak destructor per unit) */
+/* Each frame: the driver's animation (win and lose poses, item motions,
+ * steering banks blended in and out), the hand and engine sway, the tyre
+ * spin, the homing marker of a ranged item, the held item's own step, the
+ * sound slots and the shadow. The steering argument is used again as a
+ * scratch value for the engine and body heights. */
 int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     float neutralFrame;
     if (!this->model || !this->driver) return 0;
@@ -864,7 +870,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->returnBlend, this->driver->GetRootJObj());
             } else {
                 BlendRoots(this->driver->GetRootJObj());
-            };
+            }
             if ((this->returnBlend += this->speed) >= 1.0f) {
                 this->currentState = KARTANIM_HANDLE;
                 this->animLoop = 1;
@@ -881,7 +887,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                         this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->stateBlend, this->driver->GetRootJObj());
                     } else {
                         BlendRoots(this->driver->GetRootJObj());
-                    };
+                    }
                     this->stateBlend += this->blendStep;
                 } else {
                     ScopedTimer copyTimer(METRIC_KART_MOTION);
@@ -897,7 +903,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                     this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->returnBlend, this->driver->GetRootJObj());
                 } else {
                     BlendRoots(this->driver->GetRootJObj());
-                };
+                }
                 this->returnBlend += this->speed;
                 if (this->returnBlend >= 1.0f) {
                     this->currentState = KARTANIM_HANDLE;
@@ -917,7 +923,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                         this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->turnTransition, this->driver->GetRootJObj());
                     } else {
                         BlendRoots(this->driver->GetRootJObj());
-                    };
+                    }
                     StepTransition();
                 } else {
                     ScopedTimer copyTimer(METRIC_KART_MOTION);
@@ -935,7 +941,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                         this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->turnTransition, this->driver->GetRootJObj());
                     } else {
                         BlendRoots(this->driver->GetRootJObj());
-                    };
+                    }
                     StepTransition();
                 } else {
                     ScopedTimer copyTimer(METRIC_KART_MOTION);
@@ -953,7 +959,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                         this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->turnTransition, this->driver->GetRootJObj());
                     } else {
                         BlendRoots(this->driver->GetRootJObj());
-                    };
+                    }
                     StepTransition();
                 } else {
                     ScopedTimer copyTimer(METRIC_KART_MOTION);
@@ -969,7 +975,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                         this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), 1.0f - this->turnTransition, this->driver->GetRootJObj());
                     } else {
                         this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
-                    };
+                    }
                     if ((this->turnTransition -= 0.1f) <= 0.0f) {
                         this->turnTransition = 0.0f;
                         this->turnBank = KARTANIM_HANDLE;
@@ -1443,55 +1449,55 @@ static float (*JointMatrix(HSD_JObj *jobj))[4] {
 }
 
 float (*KartDriver_GetJointByIdx(KartDriver *driver, int idx))[4] {
-    if (idx == 0) {
+    if (idx == KARTJOINT_TIRE_FL) {
         return JointMatrix(driver->wheel[0]);
     }
-    if (idx == 1) {
+    if (idx == KARTJOINT_TIRE_FR) {
         return JointMatrix(driver->wheel[1]);
     }
-    if (idx == 2) {
+    if (idx == KARTJOINT_TIRE_RL) {
         return JointMatrix(driver->wheel[2]);
     }
-    if (idx == 3) {
+    if (idx == KARTJOINT_TIRE_RR) {
         return JointMatrix(driver->wheel[3]);
     }
-    if (idx == 4) {
+    if (idx == KARTJOINT_GROUND_FL) {
         return JointMatrix(driver->ground[0]);
     }
-    if (idx == 5) {
+    if (idx == KARTJOINT_GROUND_FR) {
         return JointMatrix(driver->ground[1]);
     }
-    if (idx == 6) {
+    if (idx == KARTJOINT_GROUND_RL) {
         return JointMatrix(driver->ground[2]);
     }
-    if (idx == 7) {
+    if (idx == KARTJOINT_GROUND_RR) {
         return JointMatrix(driver->ground[3]);
     }
-    if (idx == 8) {
+    if (idx == KARTJOINT_ENGINE) {
         return JointMatrix(driver->engine);
     }
-    if (idx == 9) {
+    if (idx == KARTJOINT_BODY) {
         return JointMatrix(driver->body);
     }
-    if (idx == 12) {
+    if (idx == KARTJOINT_HAND) {
         return JointMatrix(driver->handNull);
     }
-    if (idx == 13) {
+    if (idx == KARTJOINT_TERESA) {
         return JointMatrix(driver->teresa);
     }
-    if (idx == 14) {
+    if (idx == KARTJOINT_INFO) {
         return JointMatrix(driver->info);
     }
-    if (idx == 15) {
+    if (idx == KARTJOINT_HEAD) {
         return JointMatrix(driver->head);
     }
-    if (idx == 16 && driver->fireJoint != 0) {
+    if (idx == KARTJOINT_FIRE && driver->fireJoint != 0) {
         return JointMatrix(driver->fireJoint);
     }
-    if (idx == 10) {
+    if (idx == KARTJOINT_MUFFLER_L) {
         return JointMatrix(driver->mufflerL);
     }
-    if (idx == 11) {
+    if (idx == KARTJOINT_MUFFLER_R) {
         return JointMatrix(driver->mufflerR);
     }
     return 0;
@@ -2071,7 +2077,9 @@ int KartDriver::GetAnimState() {
     return currentState;
 }
 
-/* The kart's movement side is the KartDriver itself. */
+/* 0 while the kart cannot take an item: no animation state, in an item
+ * attack, refusing items, or (with checkNoItems) under noItems. The first
+ * test is made twice in the original. */
 unsigned char KartDriver::CanReceiveItem(unsigned char checkNoItems) {
     int state = currentState;
     if (state == KARTANIM_NONE) return 0;
@@ -2083,7 +2091,6 @@ unsigned char KartDriver::CanReceiveItem(unsigned char checkNoItems) {
     return 1;
 }
 
-/* The kart item side is the KartDriver itself. */
 void KartDriver::UpdateHomingMarker() {
     homingMarker->Update();
 }
@@ -2107,8 +2114,6 @@ int KartDriver::SetVelocity(Vec *vec) {
     return 1;
 }
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 Vec *KartDriver::GetVelocityPtr() {
     return (Vec *)velocity;
 }
@@ -2117,7 +2122,7 @@ float KartDriver::GetVelocityMagnitude() {
     return PSVECMag((Vec *)velocity);
 }
 
-/* The kart's movement side is the KartDriver itself. */
+/* The laps still to go (never below 0). */
 void KartDriver::SetRemainingLaps(int laps) {
     lap = (laps < 0) ? 0 : laps;
 }
@@ -2174,7 +2179,7 @@ void KartDriver::SetRankIcon(int value) {
 }
 
 /*
- * Small KartItem / RenderObj field accessors, 0x8003F364..0x8003F418.
+ * Small field accessors, 0x8003F364..0x8003F418.
  */
 void KartDriver::ToggleLapSegment(int segment) {
     if (segment == -1) {

@@ -198,7 +198,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                     InitializeParticle(effect, item, context, 0, 0.0f);
                 }
             }
-            Mtx44_GetTranslation_RowMajor(&hand,KartDriver_GetJointByIdx(context->target,15));
+            Mtx44_GetTranslation_RowMajor(&hand,KartDriver_GetJointByIdx(context->target,KARTJOINT_HEAD));
             if(Vec3_DistanceSqrt(&item->position,&hand)<20.0f) {PieItem_React(item, ITEM_REACT_HIT_KART); return;}
             Item_PopUp(item, 0.2f);
             PieItem_React(item, ITEM_REACT_BLOCKED);
@@ -411,7 +411,7 @@ void PieItem_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
     PieReturnTable radius;
     Vec hand;
     float yaw;
-    Mtx_TransposeToMtx44(world.m, KartDriver_GetJointByIdx(context->target, 15));
+    Mtx_TransposeToMtx44(world.m, KartDriver_GetJointByIdx(context->target, KARTJOINT_HEAD));
     Mtx44_GetTranslation_ColMajor(&hand, world.m);
     switch (item->step) {
     case ITEM_STEP_SETUP: {

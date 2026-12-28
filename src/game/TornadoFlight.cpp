@@ -126,7 +126,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
                 shot->common.aliased = sub->common.aliased;
                 shot->common.aliasKind = sub->common.aliasKind;
                 Mtx44_GetTranslation_RowMajor(&shot->position,
-                                              KartDriver_GetJointByIdx(sub->common.driver, 12));
+                                              KartDriver_GetJointByIdx(sub->common.driver, KARTJOINT_HAND));
                 Vec3_Copy(&shot->common.dir, &sub->common.dir);
                 shot->common.owner = sub->common.owner;
                 shot->common.driver = sub->common.driver;
@@ -141,7 +141,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
         return;
     }
 
-    Mtx44_GetTranslation_RowMajor(&sub->common.anchor, KartDriver_GetJointByIdx(sub->common.driver, 12));
+    Mtx44_GetTranslation_RowMajor(&sub->common.anchor, KartDriver_GetJointByIdx(sub->common.driver, KARTJOINT_HAND));
     Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, 1);
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;

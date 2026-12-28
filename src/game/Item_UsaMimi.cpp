@@ -223,7 +223,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 ears = ItemObject_AllocFromPool(UsaMimiEars_Update);
                 ears->common.target = sub->target;
             }
-            Mtx44_GetTranslation_RowMajor(&head, KartDriver_GetJointByIdx(sub->target, 0xF));
+            Mtx44_GetTranslation_RowMajor(&head, KartDriver_GetJointByIdx(sub->target, KARTJOINT_HEAD));
             for (i = 0; i < 5; i++) {
                 e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {

@@ -135,7 +135,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
                 Item_Discard(item, &work->launch);
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, 12));
+            Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, KARTJOINT_HAND));
             break;
         }
         }
@@ -349,7 +349,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         item->sprite.castShadow = 0;
         Item_NextStep(item);
     case ITEM_STEP_RUN: {
-        Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(work->target, 15));
+        Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(work->target, KARTJOINT_HEAD));
         Vec endpoint = { 0.0f, 0.0f, 0.0f };
         switch (item->subStep) {
         case ITEM_STEP_SETUP: {
@@ -409,7 +409,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         }
         Vec localPosition = work->anchor;
         Mtx44_TransformVec3(&item->position, joint, localPosition);
-        Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, 15));
+        Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, KARTJOINT_HEAD));
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y =
             Angle_Wrap(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));

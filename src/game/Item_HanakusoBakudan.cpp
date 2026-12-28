@@ -1,6 +1,7 @@
 /* 0x8010EA84..0x8010F40C: Wario's nose bomb (ITEM_HANAKUSO_BAKUDAN,
  * it_o_01_hanakuso_bom.dat). */
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
@@ -97,7 +98,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
                 sub->launch = 0;
-                Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, 12));
+                Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
                 Item_NextStep(self);
                 break;
@@ -105,7 +106,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
                 Item_Discard(self, &sub->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 12));
+                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
                 break;
             }
             break;

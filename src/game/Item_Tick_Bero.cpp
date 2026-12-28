@@ -1,5 +1,6 @@
 /* 0x80112738..0x8011297C: Yoshi's tongue (ITEM_BERO). */
 #include "game/types/ItemObject.h"
+#include "game/GameIds.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
@@ -57,7 +58,7 @@ void Item_Tick_Bero(ItemObject *self) {
             ItemTracker_SetTrackPhase(self, 0);
         }
         if (self->sprite.animated) {
-            Mtx_Copy(self->sprite.matrix, KartDriver_GetJointByIdx(w->driver, 0xF));
+            Mtx_Copy(self->sprite.matrix, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HEAD));
             Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
             self->scale = 1.0f;
         }

@@ -192,7 +192,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
         Item_SetState(self, ITEM_STATE_DONE);
         break;
     default:
-        Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
+        Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
         break;
     }
 }

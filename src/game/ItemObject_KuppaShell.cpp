@@ -122,7 +122,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
                 Item_Discard(self, &w->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&w->launchPos, KartDriver_GetJointByIdx(w->driver, 12));
+                Mtx44_GetTranslation_RowMajor(&w->launchPos, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
                 break;
             }
             break;

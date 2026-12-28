@@ -116,7 +116,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
                         Work(c)->aliased = sub->aliased;
                         Work(c)->aliasKind = sub->aliasKind;
                         Mtx44_GetTranslation_RowMajor(&c->position,
-                                                      KartDriver_GetJointByIdx(sub->driver, 0xC));
+                                                      KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
                         Vec3_Copy(&Work(c)->dir, &sub->launchDir);
                         Work(c)->owner = sub->owner;
                         Work(c)->driver = sub->driver;

@@ -465,7 +465,7 @@ void ItemObject_Tick_Food(ItemObject *self) {
     self->scale =
         g_handheldItemPoses[self->variant].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (g_handheldItemPoses[self->variant].onKart) {
-        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
+        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
         Vec3_Copy(&ofs, &g_handheldItemPoses[self->variant].ofs);
         rot.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
         rot.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
@@ -577,7 +577,7 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
         self->sprite.alpha = 0.0f;
         w->u14.fade = 0.0f;
         w->phase = 0.0f;
-        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
+        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
         switch (self->kind) {
         case ITEM_MIRACLE_KINOKO:
             w->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);

@@ -173,7 +173,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
                 Item_Discard(item, &state->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
+                Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, KARTJOINT_HAND));
                 break;
             }
             break;
@@ -312,7 +312,7 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             float heights[11] = {
                 2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f
             };
-            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
+            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, KARTJOINT_HEAD));
             joint.y += state->u18.lift + heights[state->target->GetCharaIndex()];
         }
         state->u14.groundY += 0.20000000298023224f;

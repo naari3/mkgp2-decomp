@@ -1,6 +1,7 @@
 /* Sprite slots (types/SpriteSlot.h), 0x800D6568..0x800D748C: an item or
  * effect model with its animation, scale and draw flags. */
 #include "game/types/size_t.h"
+#include "game/GameIds.h"
 #include "game/MathLib.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/SpriteSlot.h"
@@ -248,7 +249,7 @@ void SpriteSlot::BuildJoint12EulerTransform(KartDriver *driver, Vec offset, Vec 
     Vec t;
 
     scale /= driver->GetItemSizeFactor();
-    driver->GetJointMatrixTransposed(12, joint);
+    driver->GetJointMatrixTransposed(KARTJOINT_HAND, joint);
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotY(euler.y, m, m);
     Matrix4_PreMultiplyRotZ(euler.z, m, m);

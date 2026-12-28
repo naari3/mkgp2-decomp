@@ -3,6 +3,7 @@
  * notes, flame tips, the dengeki stick glow, the Rally-X smoke, bomb rings,
  * explosions, bazooka blasts, rain and snow and the thunder. */
 #include "game/DrawEffectAccess.h"
+#include "game/GameIds.h"
 #include "game/ItemTimer.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/Item.h"
@@ -161,7 +162,7 @@ void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
         Mtx_TransposeToMtx44(inv, self->work.driver->GetKartRootMtx());
         Mtx44_Inverse_GaussJordan(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, 0xF));
+        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_HEAD));
         Mtx_TransposeToMtx44(inv2, self->work.driver->GetKartRootMtx());
         Mtx44_Inverse_GaussJordan(inv2, inv2);
         Mtx44_TransformVec3(&joint, inv2, joint);
@@ -1335,7 +1336,7 @@ void Effect_BombRing_Update(DrawEffect *effect) {
         effect->rot.x = 3.141592f;
         effect->scale *= 0.12f;
         effect->work.ramp.t = 0.0f;
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(effect->work.driver, 15));
+        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(effect->work.driver, KARTJOINT_HEAD));
         effect->pos.y = 4.0f * effect->work.driver->GetItemSizeFactor() + joint.y;
         Vec3_Subtract_DestFirst(&effect->work.offset, &effect->pos, &root);
         effect->work.timers[0] = 5;
