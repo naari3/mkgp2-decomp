@@ -441,6 +441,9 @@ clMnSelYes::~clMnSelYes() { delete[] texts; }
 
 void clMnSelYes::Finish() { delete this; }
 
+/* The "yes" side: a glow while it is the selected answer, the label (in
+ * Japanese "I have it" / "make one" for those two questions instead of a
+ * plain yes) and the button picture of this kind. */
 void clMnSelYes::DrawLabel() {
     ResCtrl c;
     int lay = layer;
@@ -623,6 +626,8 @@ clMnSelNo::~clMnSelNo() { delete[] texts; }
 
 void clMnSelNo::Finish() { delete this; }
 
+/* The "no" side as clMnSelYes::DrawLabel (in Japanese "I don't have it" /
+ * "don't make one"), plus its two text lines when showText. */
 void clMnSelNo::DrawLabel() {
     ResCtrl c;
     int lay = layer;

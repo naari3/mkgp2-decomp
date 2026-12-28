@@ -1,6 +1,10 @@
 #ifndef GAME_FLOW_CARD_CHECK_INTERFACE_H
 #define GAME_FLOW_CARD_CHECK_INTERFACE_H
 
+/* The base of the card check pages (clFlowCCBattle, clFlowCCGP,
+ * clFlowCCCharaItem and the rest in FlowCardCheckPages_private.h) that
+ * clFlowCardCheck slides in and out. */
+
 class clFlowCCInterface {
 public:
     clFlowCCInterface() : dir(0), inTimer(0), outTimer(0), active(0) {

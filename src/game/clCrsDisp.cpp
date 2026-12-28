@@ -134,6 +134,8 @@ extern "C" clCrsDisp *clCrsDisp_Create(int unused, int layer) { return new clCrs
 
 static inline bool IsDisplayPlayer(int playerId) { return playerId == GetDisplayBufferIndex(); }
 
+/* Collects the karts the course map shows (up to 8, playable characters
+ * only) and remembers the one on this screen. */
 void clCrsDisp::SetPath(PathManager *pm) {
     if (pm == 0) {
         return;
@@ -174,6 +176,8 @@ static inline void RotateMapPoint(float angle, float *px, float *pz, float *rx, 
     }
 }
 
+/* World x/z to screen position on the map: course rotation, per-course scale
+ * and offset, clamped to +-500 before the offset. */
 inline void clCrsDisp::WorldToMap(float *ppx, float *ppz) {
     float &px = *ppx;
     float &pz = *ppz;
@@ -211,6 +215,11 @@ static inline void SetMarkerVisible(int sprite, int showAll, bool sameSegment) {
     SpriteHandle_SetActiveFlag(sprite, visible);
 }
 
+/* Places a marker per kart: this screen's own (with the blinking halo in
+ * sprites[1]), other players smaller, CPUs plain; a CPU that has finished is
+ * hidden. Outside Yoshi Island only karts on the same map part are shown.
+ * Note: SetPath packs kart indices into order[], but this tests order[i]
+ * and then reads entry i itself. */
 void clCrsDisp::UpdateMarkers() {
     float px = 0.0f;
     float pz = 0.0f;
@@ -271,6 +280,10 @@ void clCrsDisp::UpdateMarkers() {
     }
 }
 
+/* Slides the map in during the countdown, pops it at "GO", and slides it out
+ * when hideTimer runs out. Courses with several map parts (Pac-Man long,
+ * Rainbow Road) switch picture by the own kart's lapSegment. Once hidden it
+ * releases the map picture again on every later frame. */
 void clCrsDisp::Update() {
     int res;
     switch (state) {

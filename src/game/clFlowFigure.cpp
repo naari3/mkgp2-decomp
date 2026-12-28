@@ -71,6 +71,9 @@ clFlowFigure::~clFlowFigure() {
     FlowTimer_Set(-1.0f);
 }
 
+/* The "challenger wanted" screen of a cabinet that is not playing while a
+ * linked one waits for opponents (role 1). Plays sound 0x271 every 4 seconds
+ * and shows how many have joined and the time left. */
 int clFlowFigure::Update() {
     OSTime now;
     int peers;
@@ -139,6 +142,10 @@ void clFlowFigure::Draw() {
 #include "game/TestMenuPage.h"
 extern "C" {
 #include "game/PlayStats.h"
+/* Start (or a coin going in) pays for a play and joins the versus entry;
+ * with cancel held, or under half a second left, the player starts a GP game
+ * alone instead. Back to the title when the time runs out or nobody is
+ * waiting any more. A coin that does not start a play sets g_pcbCreditChanged. */
 int clFlowFigure::PollJoin() {
     if (next != -1) {
         return next;

@@ -34,6 +34,9 @@ extern "C" {
 #include "game/clGame.h"
 }
 
+/* The intro of the Yoshi Island challenge game: the camera run with the
+ * player's kart on a joint, and the 50 coins placed on the
+ * g_demoYICoinJointPrefix joints. */
 clCGameDemoYI::clCGameDemoYI() {
     first = 1;
     time = 0.0f;
@@ -93,6 +96,8 @@ clCGameDemoYI::~clCGameDemoYI() {
     DemoScene_ReleaseManagers();
 }
 
+/* As clCGameDemoDN::Update, over 300 frames and with the kart scaled 1.45;
+ * the same thrown-away asin is here too. */
 int clCGameDemoYI::Update() {
     if (first) {
         first = 0;

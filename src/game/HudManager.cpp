@@ -390,6 +390,9 @@ void HudManager::DrawAll() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
+/* Draws the HUD parts whose bit is set in mask (bit = HUD part index), then
+ * the sprite layers those parts use, and with bit 16 the result task and
+ * its models. */
 void HudManager::DrawMasked(unsigned int mask) {
     int flags;
     for (int i = 0; i < HUD_PART_COUNT; i++) {
@@ -432,6 +435,10 @@ void HudManager::DrawMasked(unsigned int mask) {
     }
 }
 
+/* The display for HUD part idx in this game mode, or 0 where the mode has
+ * none (rivals' faces only in versus, no rank or rivals in time attack, the
+ * title only with a card); force creates the faces, rank and rivals
+ * whatever the mode. */
 clCDispInterface *HudManager::CreatePart(int idx, unsigned char force) {
     int gm = g_gameMode;
     switch (idx) {

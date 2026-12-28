@@ -56,10 +56,10 @@ clENo3D::clENo3D(KartDriver *k, int p) {
     enabled = 1;
     resId = -1;
     int slot = k->slot;
-    if (slot != 6) {
+    if (slot != RACESLOT_CPU_KART) {
         PcbLinkSlot *s = PcbSlot_GetByIndex(slot);
         if (s->hdr.bytes.head.role == g_localPcbRole) {
-            resId = slot + 0xC29;
+            resId = slot + RES_CP_RANK_BADGE_1;
         }
     }
     if (resId < 0) {
@@ -76,6 +76,8 @@ void clENo3D::SetPos(const float *p) {
     pos.Set(p[0], p[1], p[2]);
 }
 
+/* Not drawn while the kart is invisible or the icon is drawn small (scale
+ * under 0.5). */
 void clENo3D::Draw() {
     if (enabled) {
         unsigned char hidden;

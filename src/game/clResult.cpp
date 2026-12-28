@@ -38,6 +38,9 @@ clResult::~clResult() {
         PlayStats_TickActiveSessionSeconds();
     }
 }
+/* Runs the result scene; when it is done, frees the race's sprites and
+ * resources and returns 4 if the cup's challenge game follows (g_cupId is
+ * moved to it), else 3. -2 while running. */
 int clResult::Update() {
     SprSlot_ClearAll();
     if (scene->done) {

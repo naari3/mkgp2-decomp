@@ -49,6 +49,12 @@ PathFollower::PathFollower(KartDriver *owner, int id) {
 
 PathFollower::~PathFollower() {}
 
+/* GP only: picks the racing line a CPU kart follows. A course rule can
+ * force a path while its condition holds (behind or ahead of the player,
+ * first, second-to-last or final lap); otherwise the path is the one for the
+ * kart's current rank. After a switch it waits g_pathFollowerCooldown frames.
+ * A rule that stops holding only clears the mode; the rank path comes back
+ * on the next frame. */
 void PathFollower::Update() {
     if (g_gameMode != GAMEMODE_GP) {
         return;

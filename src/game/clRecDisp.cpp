@@ -126,6 +126,11 @@ DigitPanel::DigitPanel(int layer_)
     SpriteHandle_SetActiveFlag(sprites[0], 0);
 }
 
+/* A time readout (m'ss"mmm): the digits slide in one after another during the
+ * countdown, pop at "GO" and slide out the same way. Sprite 0 (the tens of
+ * minutes) is never shown; in time attack's variant 1 the thousandths side
+ * is drawn at 0.7. Bug: the slide-out hides only sprites 0-3 and leaves the
+ * other six active where the slide left them. */
 void DigitPanel::Update() {
     switch (state) {
     case STATE_WAIT:
@@ -295,6 +300,8 @@ clRecDisp::~clRecDisp() {
 
 extern "C" clRecDisp *clRecDisp_Create(int mode, int layer) { return new clRecDisp(mode, layer); }
 
+/* Sets the running time of lap (clamped to 0-599.999); a new lap is pushed
+ * to the front of lapTimes and gets its own panel (up to 5). */
 void clRecDisp::SetLapTime(int lap, float input) {
     float value = input;
     if (lap >= g_totalLaps) {
@@ -343,6 +350,10 @@ inline void clRecDisp::ShowHudSprites(int variant) {
         SpriteHandle_SetPos(sprites[renderIndex], x, y);
     }
 }
+/* The race time panel: the total of lapTimes and a panel per lap. Panel i
+ * shows the i-th newest time, so the top row is always the current lap.
+ * Note: STATE_HIDDEN does not return, so the four label sprites are made
+ * active again every frame at the slid-out position. */
 void clRecDisp::Update() {
     int cullIndex;
     switch (state) {

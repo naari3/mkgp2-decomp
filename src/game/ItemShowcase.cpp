@@ -82,6 +82,9 @@ static const ShowAnimCommand sparkleC[11] = {
     {3, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 
+/* Shows the item won this race (g_raceRewardItem) as a turning 3D model
+ * with sparkles for t frames; nothing if no item was won. Banana train and
+ * pump have their own multi-model holders. */
 ItemShowcase::ItemShowcase(int t) {
     timer = 0;
     itemId = 0;
@@ -130,6 +133,9 @@ ItemShowcase::ItemShowcase(int t) {
     anim->PlayTrack(-1);
 }
 
+/* Fades in, then out over the last 20 frames. Returns true once the time is
+ * up (or there was nothing to show). SetAlpha keeps the triple Boo's
+ * brighter colour from the constructor. */
 bool ItemShowcase::Update() {
     if (timer == 0) {
         return true;

@@ -270,7 +270,7 @@ struct clMoveTex : clMapEffectParts {
 
 #include "game/types/PartsList.h"
 
-#include "game/types/PartsCtx.h"
+#include "game/types/ZoneVisibility.h"
 
 #include "game/types/clMapEffect.h"
 
@@ -416,10 +416,10 @@ inline clMapEffectYI::clMapEffectYI(clNormal3D *root, int zones) {
 
 inline clMapEffectRB::clMapEffectRB(clNormal3D *root, int zones) {
     parts = 0;
-    ctx = 0;
+    zoneVis = 0;
     done = 0;
     parts = new PartsList();
-    ctx = (PartsCtx *)zones;
+    zoneVis = (ZoneVisibility *)zones;
     if (parts) {
         parts->Add(1, 1, new clRBShootingStar(root));
         parts->Add(2, 2, new clRBBubble(root));
@@ -521,9 +521,9 @@ inline clMapEffectParts *PartsNode::Find(unsigned int kind) {
 
 inline clMapEffectPC::clMapEffectPC(clNormal3D *root, int zones) {
     parts = 0;
-    ctx = 0;
+    zoneVis = 0;
     parts = new PartsList();
-    ctx = (PartsCtx *)zones;
+    zoneVis = (ZoneVisibility *)zones;
     done = 0;
     if (parts) {
         parts->Add(4, 2, new clPCGrass());
@@ -856,8 +856,8 @@ inline void clMapEffectPC::Update() {
         SoundMgr_FadeOut(0x31, 1);
         done = 0;
     }
-    if (ctx) {
-        if (ctx->mode == 0) {
+    if (zoneVis) {
+        if (zoneVis->cur == 0) {
             if (!SoundMgr_IsActive(0x32)) {
                 SoundMgr_PlaySE(0x32);
             }
@@ -866,11 +866,11 @@ inline void clMapEffectPC::Update() {
         }
     }
     if (parts) {
-        if (ctx) {
-            if (ctx->mode == 1) {
+        if (zoneVis) {
+            if (zoneVis->cur == 1) {
                 parts->SetHidden(7, 0);
                 parts->SetHidden(8, 1);
-            } else if (ctx->mode == 0) {
+            } else if (zoneVis->cur == 0) {
                 parts->SetHidden(7, 1);
                 parts->SetHidden(8, 0);
             } else {
@@ -1023,8 +1023,8 @@ inline clMapEffectRB::~clMapEffectRB() {
 
 inline void clMapEffectRB::Update() {
     if (parts) {
-        if (ctx) {
-            if (ctx->mode == 0) {
+        if (zoneVis) {
+            if (zoneVis->cur == 0) {
                 parts->SetHidden(5, 0);
                 parts->SetHidden(2, 1);
             } else {
@@ -1257,7 +1257,7 @@ inline void clMapEffectDKC::Update() {
     }
 }
 
-/* zones: the course's ZoneVisibility (CourseEnvironment), passed as an int; the RB and PC effects keep it as their PartsCtx. */
+/* zones: the course's ZoneVisibility (CourseEnvironment), passed as an int; the RB and PC effects keep it (zoneVis). */
 extern "C" clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones) {
     if (!root) {
         return 0;

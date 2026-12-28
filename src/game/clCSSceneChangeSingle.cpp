@@ -64,6 +64,8 @@ clCSSceneChangeSingle::~clCSSceneChangeSingle() {
     MenuInput_Disable();
 }
 
+/* Shows the "no challenger" message; once it is closed the cabinet leaves
+ * the versus group (role 0) and carries on as a single player. */
 void clCSSceneChangeSingle::Update() {
     if (done == 1) {
         return;

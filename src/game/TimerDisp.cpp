@@ -73,6 +73,9 @@ clTimerDisp::~clTimerDisp() {
     }
 }
 
+/* The seconds-left dial of the menus; t < 0 hides it. Digits change colour
+ * below 10 and again below 6 (the "last" digits); the ring switches to its
+ * hurry animation at 5 and a tick sounds for each of the last seconds. */
 void clTimerDisp::SetTime(float t) {
     if (t < 0.0f) {
         time = -1.0f;

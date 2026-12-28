@@ -160,6 +160,9 @@ inline void clFaceRank::HideFaceRank() {
         SpriteHandle_RecomputeCull(sprites[i]);
     }
 }
+/* The player's face with the rank in the HUD: slides in during the countdown,
+ * pops at "GO". A slide-out just hides it at once (the slide set for it is
+ * never shown). */
 void clFRnkDisp::Update() {
     switch (phase) {
     case PHASE_WAIT:
@@ -261,6 +264,11 @@ inline unsigned char ItemEffectBus::ReactionChanged(int reaction) {
     }
     return changed;
 }
+/* When the player is newly struck by a face item (graffiti, Wario's nose,
+ * pie, pump, Waluigi missile, giant pencil, mask) the face flies to the
+ * middle of the screen (g_faceRankCenterPos), plays that reaction and flies
+ * back; another hit on the way back sends it in again. A rain, thunder or
+ * snow cloud cancels the reaction and hides the face effect. */
 void clFRnkDisp::UpdateReaction() {
     ItemEffectBus *status = render->itemBus;
     int reaction = clFaceEffect::FACEMARK_NONE;

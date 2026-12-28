@@ -57,6 +57,11 @@ void clRnkDisp::SetPosition(int newPosition) {
     }
     position = p;
 }
+/* The race position: slides in during the countdown and pops at "GO" and on
+ * every change of place (with a flash on sprite 1). At the end it spins once
+ * while growing to 1.5, shrinks to 0.95 and is hidden. Bug: the last step
+ * sets slide (0.95 to 0.1) where scale was meant, and then tests scale,
+ * which is already done, so the final shrink never shows. */
 void clRnkDisp::Update() {
     switch (state) {
     case STATE_WAIT:

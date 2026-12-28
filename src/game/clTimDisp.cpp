@@ -161,6 +161,9 @@ void clTimDisp::SetTimeLeft(float v) {
     timeLeft = v;
 }
 
+/* The race time-left counter (on the other side of the screen in time
+ * attack): three digits from 100 up, two below, and for the last 6 seconds
+ * the big countdown mark instead, with the icon switched to its "last" look. */
 void clTimDisp::Update() {
     int side;
     int j;

@@ -235,11 +235,7 @@ clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
 extern void ChoicePanel_Draw(ChoicePanel *p);
 
-
-void ChoicePanel_Draw(ChoicePanel *o) ;
-
 extern PopupInfo *g_popupInfoByLang[2];
-extern const PopupAnim g_titlePopupAnims[];
 #include "game/BootDispatcher.h"
 extern void ChoicePanel_RefreshLayout(ChoicePanel *o);
 

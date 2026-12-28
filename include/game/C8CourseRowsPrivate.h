@@ -3,10 +3,11 @@
 
 #include "game/sprite/Sprite.h"
 #include "game/CreditHud.h"
-/* One course row of the course select: a, b and c are the resources that
- * stand in for 0x19AC, 0x19B0 and 0x19AE in the row sprite's animation
- * (SetAnimParam; a and a + 6 are preloaded), then its position. */
-struct RowLayout { short a,b,c,pad; float x,y,alternateY; };
+/* One course row of the course select: the course's thumbnail, map and
+ * name resources, which stand in for Mario Beach's (RES_COURSE_THUMB_,
+ * _MAP_ and _NAME_MARIO_BEACH) in the row sprite's animation (SetAnimParam;
+ * thumb and thumb + 6 are preloaded), then its position. */
+struct RowLayout { short thumb,map,name,pad; float x,y,alternateY; };
 struct RowAnimation { int resource; float scale; };
 extern "C" {
 extern RowLayout g_courseRowLayouts[];

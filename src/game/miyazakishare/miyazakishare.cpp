@@ -727,7 +727,7 @@ static inline unsigned char ReadBoundsPosition__DList_Bounds(unsigned char *p, V
     return 0;
 }
 static inline unsigned char ReadQuadPosition__DList_WorldQuads(unsigned char *p, Vec *out,
-                                                               DListVtxEntry *entries) {
+                                                               VtxAttrEntry *entries) {
     int i;
     for (i = 0; i < 22; ++i) {
         if (!entries[i].desc || entries[i].desc->attr == 0xff) {

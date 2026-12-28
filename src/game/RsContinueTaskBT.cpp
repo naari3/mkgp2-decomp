@@ -296,6 +296,11 @@ void clRsContinueTaskBT::Confirm() {
     }
 }
 
+/* The versus "continue?" step after a race: choose (Select), pay (the coin
+ * count window), then wait for the other cabinets; once none is still
+ * choosing and the host confirms, the next battle goes ahead (as a guest
+ * unless this is the host). Note: counter->Update runs twice a frame, in
+ * STATE_COIN_COUNT and again below, so its window animates at double speed. */
 void clRsContinueTaskBT::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     if (in->held == 1) {

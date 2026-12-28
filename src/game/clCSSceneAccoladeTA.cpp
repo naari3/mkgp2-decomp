@@ -208,6 +208,8 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     rc.SetColor(0);
     back = new SpriteBox(&rc, 5);
 }
+/* Darkens the screen and opens the banner, shows the text for 240 frames (or
+ * until the button), then closes; done is set at the end. */
 inline void RecordBanner::Update() {
     clMenuInput *in = GetInput();
     switch (state) {

@@ -39,6 +39,8 @@ struct InputManager;
 #include "game/Sci2CardRW.h"
 }
 
+/* The versus entry wait: shows how many cabinets have joined and the time
+ * left, and takes a card if the card reader is fitted and turned on. */
 clFlowEntryBT::clFlowEntryBT() {
     SetSyncTarget(FLOW_ENTRY_BT + 1);
     SetLocalPcbRole(5);
@@ -87,6 +89,10 @@ clFlowEntryBT::~clFlowEntryBT() {
     FlowTimer_Set(-1.0f);
 }
 
+/* The item button tells the others this cabinet is in. With more than 3
+ * seconds left, cancel opens the "play by yourself?" popup; yes leaves the
+ * group and goes on as a GP player, and under 1.5 seconds left the popup is
+ * answered no and closed. Returns the next flow once Step decides it. */
 int clFlowEntryBT::Update() {
     InputPlayer *in;
     int n;
@@ -200,6 +206,8 @@ void clFlowEntryBT::Draw() {
     }
 }
 
+/* When no cabinet is still entering, waits half a second for the host's go
+ * and starts versus (or GP for a cabinet that is alone, role 0). */
 int clFlowEntryBT::Step() {
     SetSyncTarget(FLOW_ENTRY_BT + 1);
     if (waiting) {

@@ -276,6 +276,8 @@ inline void ItemAliasSprite::DrawPrimary() {
     SpriteHandle_RecomputeCull(handles[0]);
 }
 
+/* The item icon, and while alias is set a small mark at its top right: the "+" in style 0, picture 0xB69 (the first
+ * of the yellow coin digits) in style 1. */
 void ItemAliasSprite::Draw() {
     DrawPrimary();
     unsigned int color;
@@ -285,7 +287,7 @@ void ItemAliasSprite::Draw() {
         float x, y;
         show = 1;
         if (this->style == 0) {
-            resource = 0x7C5;
+            resource = RES_CARD_PLUS;
             x = 20.0f * this->scaleX + this->x;
             y = -14.0f * this->scaleY + this->y;
         } else {

@@ -100,6 +100,9 @@ clRubMark::~clRubMark() {
     }
 }
 
+/* Shown while the player carries an item that is passed on by bumping
+ * another kart (the dimension bombs, the handle and dizzy germs): the item
+ * banner zooms in from 3.5x. Any other item hides it. */
 void clRubMark::Show(int id) {
     signed char tmp;
     int src = ItemAlias_DestToSource((unsigned char)id, &tmp);
@@ -159,6 +162,8 @@ void clRubMark::Show(int id) {
     }
 }
 
+/* Blinks the banner's highlight, a longer first cycle then 6 short ones, and
+ * then hides it. */
 void clRubMark::Update() {
     int i;
     if (!active) {
@@ -233,6 +238,7 @@ void clRubMark::Update() {
 
 clRubBack::~clRubBack() { SpriteHandle_Destroy(sprite); }
 
+/* The flash behind the mark: pulses with it for loops cycles, then hides. */
 void clRubBack::Update() {
     if (active) {
         float px = x;

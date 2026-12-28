@@ -59,6 +59,7 @@ static const Vec2 sBase = { 320.0f, 118.0f };
 #include "game/types/SpriteBox.h"
 #include "game/types/TextManager.h"
 #include "game/clGame.h"
+#include "game/types/RaceContextSlot.h"
 
 
 #include "game/types/clRubStar.h"
@@ -95,6 +96,9 @@ clRubStar::~clRubStar() {
 
 static void StarRestart(clRubStar *self);
 
+/* The "super star" alert is put on hold while the player carries a
+ * bump-to-pass item, and comes back when the hold times out (154 frames) or
+ * the item is gone. */
 void clRubStar::OnItem(int id, KartDriver *k) {
     if (k) {
         KartDriver *pl = g_playerRenderObj;
@@ -135,6 +139,7 @@ static void StarRestart(clRubStar *self) {
     DebugPrintf("Super Star Restart\n");
 }
 
+/* Fades the alert in and out and draws the name; hidden while on hold. */
 void clRubStar::Update() {
     unsigned char vis = 1;
     Refresh();
@@ -164,6 +169,10 @@ void clRubStar::Update() {
     }
 }
 
+/* Finds a kart with the super star and shows its alert: the live window,
+ * the cabinet slot picture for a kart of this group, and the card name (or
+ * the character's name). Fades out when no kart has the star any more.
+ * Note: wcsncpy copies up to 12 characters into the 6-character name. */
 void clRubStar::Refresh() {
     unsigned char found = 0;
     KartDriver *k;
@@ -195,7 +204,7 @@ void clRubStar::Refresh() {
         hidden = 0;
         local = 0;
         slot = kart->slot;
-        if (slot != 6) {
+        if (slot != RACESLOT_CPU_KART) {
             int role = PcbSlot_GetByIndex(slot)->hdr.bytes.head.role;
             if (role == g_localPcbRole) {
                 local = 1;

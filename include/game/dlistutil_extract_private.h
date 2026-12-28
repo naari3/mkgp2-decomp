@@ -13,7 +13,6 @@ typedef Vec Vec;
 #include "game/types/DListVtxDesc.h"
 
 #include "game/types/VtxAttrEntry.h"
-typedef VtxAttrEntry DListVtxEntry;
 
 #include "game/types/DListPObj.h"
 
@@ -21,12 +20,7 @@ typedef VtxAttrEntry DListVtxEntry;
 
 #include "game/types/DListQuadInfo.h"
 
-extern DListVtxEntry g_dlistVtxAttrs[22];
-extern unsigned int g_dlistVtxSize;
-extern void DList_SetupVtxLayout(VtxDesc *verts);
-extern const char g_miyazakishareFileName[], g_dlistUnknownCommandMsg[];
-extern void OSPanic(const char *, int, const char *, ...);
-extern void __assert(const char *, int, const char *);
+#include "game/DListBoundsPrivate.h"
 #include "sysdolphin/baselib/jobj.h"
 
 static inline unsigned int DListCmdSize(unsigned char *p) {

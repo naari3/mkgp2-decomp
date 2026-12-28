@@ -7,7 +7,8 @@
 #include "game/types/TextManager.h"
 #include "game/types/clCDispInterface.h"
 
-/* The player's name over the kart. */
+/* The player's name in the race HUD: the card name with a card in the
+ * reader, else the character's name. */
 class clNameDisp : public clCDispInterface {
 public:
     /* state: the race HUD panel's steps, as in clCrsDisp */
@@ -24,7 +25,7 @@ public:
     int state;
     int index;
     std::auto_ptr<clFloatCounter> slide;
-    std::auto_ptr<clFloatCounter> fade;
+    std::auto_ptr<clFloatCounter> pop; /* the text scale */
     TextManager *text;
     void *context;
     clNameDisp(int layer_);

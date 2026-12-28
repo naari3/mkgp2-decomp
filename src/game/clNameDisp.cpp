@@ -159,11 +159,11 @@ void clNoDisp::Start(int delay) {
 }
 
 clNameDisp::clNameDisp(int layer_)
-    : layer(layer_), state(STATE_WAIT), index(1), slide(new clFloatCounter), fade(new clFloatCounter) {
+    : layer(layer_), state(STATE_WAIT), index(1), slide(new clFloatCounter), pop(new clFloatCounter) {
     text = new TextManager;
     context = TextRenderer_GetInstance();
     slide->Set(220.0f, 0.0f, 7);
-    fade->Set(1.0f, 1.0f, 1);
+    pop->Set(1.0f, 1.0f, 1);
     if (Sci2Card_IsCardInReader() == 1) {
         text->SetTextureW(g_playerData.name);
     } else {
@@ -194,6 +194,8 @@ clNameDisp::~clNameDisp() {
 
 extern "C" clNameDisp *clNameDisp_Create(int layer) { return new clNameDisp(layer); }
 
+/* Slides in during the countdown, pops at "GO", slides out when hideTimer
+ * runs out; the text is drawn from here. */
 void clNameDisp::Update() {
     switch (state) {
     case STATE_WAIT:
@@ -210,12 +212,12 @@ void clNameDisp::Update() {
         break;
     case STATE_READY:
         if (g_countdownPhase <= 2) {
-            fade->Set(1.0f, 1.2f, 4);
+            pop->Set(1.0f, 1.2f, 4);
             state = STATE_POP;
         }
         break;
     case STATE_POP:
-        if (fade->Done() && fade->Value() == 1.0f) {
+        if (pop->Done() && pop->Value() == 1.0f) {
             state = STATE_SHOWN;
         }
         break;
@@ -242,11 +244,11 @@ void clNameDisp::Update() {
     }
     float value = slide->Value();
     text->SetPos(g_nameDispTextPos[index].x - value, g_nameDispTextPos[index].y);
-    float alpha = fade->Value();
-    text->SetScale(alpha, alpha);
+    float scale = pop->Value();
+    text->SetScale(scale, scale);
     TextRenderer_Draw(context, text, layer);
-    fade->Step();
-    ScaleCounter_ContinuePop(fade);
+    pop->Step();
+    ScaleCounter_ContinuePop(pop);
 }
 
 void clNameDisp::Draw() {}

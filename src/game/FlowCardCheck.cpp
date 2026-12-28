@@ -1027,6 +1027,9 @@ void clFlowCCCharaItem::OnHidden() {}
 
 void clFlowCCCharaItem::Unused14() {}
 
+/* The card check page of GP progress at class cc (page cc + 5 of 8): a star
+ * per round cleared in each cup, and the cup lit once all are cleared;
+ * Rainbow Road stays blank until every other cup is complete. */
 clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     PlayerData *pd = &g_playerData;
     for (int k = 0; k < 9; k++) {
@@ -1218,6 +1221,8 @@ void clFlowCCGP::OnHidden() {}
 
 void clFlowCCGP::Unused14() {}
 
+/* The last card check page (8/8): versus races and wins; the animation's
+ * losses counter is blanked. */
 clFlowCCBattle::clFlowCCBattle() : blink(0) {
     PlayerData *pd = &g_playerData;
     grp[0] = 0;

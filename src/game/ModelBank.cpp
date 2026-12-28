@@ -118,6 +118,9 @@ inline ItemModelSet::~ItemModelSet() {
     DebugPrintf("Destroy item model...\n");
 }
 
+/* The item models of the 3 item sets, from the card-play lists when the card
+ * reader is fitted and on, else the default lists, each with an item box
+ * (its broken-shell joint hidden). */
 inline ItemModelSet::ItemModelSet() {
     for (int i = 0; i < 3; i++) {
         clNormal3D **o;
@@ -182,6 +185,7 @@ inline ModelBank::~ModelBank() {
     DebugPrintf("clCharSelTank _dt\n");
 }
 
+/* Character n's demo and select-screen models (character 0's for a bad n). */
 inline ModelPair::ModelPair(int n) : id(n) {
     models[0] = 0;
     models[1] = 0;

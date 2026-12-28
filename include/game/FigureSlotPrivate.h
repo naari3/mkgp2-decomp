@@ -3,7 +3,8 @@
 
 #include "game/sprite/Sprite.h"
 #include "game/types/size_t.h"
-/* TickSlot: one cup icon of clFlowCup. */
+/* What clFlowCup::TickSlot, which animates one cup icon, needs: clFlowCup and
+ * the icon table g_cupIconIds. */
 extern "C++" {
 #include "game/types/operator_new.h"
 }

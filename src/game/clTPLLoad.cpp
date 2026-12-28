@@ -31,6 +31,9 @@ clTPLexp::~clTPLexp() {
 
 /* Deferred code generation: the functions are in reverse address order. */
 static float InvSize(unsigned short n);
+/* Loads a TPL and binds a texture object for every texture in it (with its
+ * palette for colour-index ones), keeping each one's size and the UVs of
+ * its texel centres. */
 clTPLLoad::clTPLLoad(const char *name) : clTPLexp(name) {
     textures = 0;
     int i;
@@ -123,6 +126,9 @@ OverlayView g_overlayView;
 RotData g_overlayRotation;
 float g_overlayViewMtx[3][4];
 }
+/* Sets up the 640x480 screen-space view for 2D overlays: an orthographic
+ * projection (depth 100-1000, or the thin 300-301 when mode's low byte is
+ * set) looking down +z from z = -300 with y going down the screen. */
 extern "C" void OverlayView_Setup(unsigned int mode) {
     float projection[4][4];
     GXSetCullMode(GX_CULL_BACK);

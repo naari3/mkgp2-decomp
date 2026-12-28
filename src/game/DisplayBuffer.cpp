@@ -13,6 +13,8 @@ TEXDescriptor g_displayBufferLinks[4];
 TEXHeader g_displayBufferStates[4];
 }
 
+/* Wraps each of the 4 screens' 128x128 RGB565 buffers (GetDisplayContext)
+ * in a one-texture TPL so they can be drawn like any other texture. */
 extern "C" void DisplayBuffers_Reset(void) {
     TEXHeader *header;
     TEXDescriptor *descriptor;

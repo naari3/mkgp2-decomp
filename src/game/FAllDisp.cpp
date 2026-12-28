@@ -21,6 +21,8 @@ clFAllDisp::clFAllDisp()
 
 clFAllDisp::~clFAllDisp() { ReleaseResource(RES_DROP_POINT); }
 
+/* The drop-point mark: bobs 32 pixels up and down, growing and fading as it
+ * goes; not drawn in the first-person view. */
 void clFAllDisp::Draw() {
     if (g_firstPersonView == 1) {
         return;

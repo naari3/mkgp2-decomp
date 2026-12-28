@@ -62,6 +62,8 @@ void TextRow::AddText(const char *text, unsigned char r, unsigned char g, unsign
     this->sprites.push_back(t);
 }
 
+/* Lays the pieces out side by side from (x, y), left, centred (align 1) or
+ * right (align 2) as a whole; pieces are spaced by Advance(16 or 24 by font). */
 void TextRow::Layout() {
     float gap;
     float width = 0.0f;

@@ -28,6 +28,8 @@ clResultInterface::~clResultInterface() {
     FlashFx_Destroy();
     ItemDisplay_Destroy();
 }
+/* Runs the current child scene, entering the next one from Leave's choice;
+ * a card eject request cuts in and takes over (RESULT_CARD_EJECT). */
 void clResultInterface::Update() {
     if (teSingleton<clMenuInput>::GetInstance()) {
         clMenuInput *in = teSingleton<clMenuInput>::ms_instance;
