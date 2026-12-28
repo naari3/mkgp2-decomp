@@ -6,8 +6,8 @@
  * its real type: `unk32` was 32-bit words in the disassembly (it may be a struct with
  * narrower fields), `unk16` 16-bit words, `unk8` bytes. `python3 tools/autodata.py report`
  * counts what is left. */
-typedef unsigned int unk32;
-typedef unsigned short unk16;
-typedef unsigned char unk8;
+typedef unsigned int unk32;   /* 32-bit words */
+typedef unsigned short unk16; /* 16-bit words */
+typedef unsigned char unk8;   /* bytes */
 
 #endif
