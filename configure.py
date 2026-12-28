@@ -685,7 +685,7 @@ config.libs = [
             MslObject(Matching, "game/clFlowItem.cpp", extab_padding=b"\xc7\x02" * 7, extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/LapBanner.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clMenu.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/playcamera.cpp", extab_padding=b""),
+            Object(Matching, "game/playcamera.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/JyugemuFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/JyugemuReverseFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/CreditMgr.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
