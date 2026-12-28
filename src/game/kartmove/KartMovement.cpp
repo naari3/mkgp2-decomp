@@ -90,7 +90,7 @@ static void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
 
 extern SuspParam g_suspParams[2];
 
-extern "C" void Mtx34_Orthonormalize(float (*m)[4]);
+#include "game/types/Mtx34Orthonormalize.h"
 
 /* Car object / speed curve code, .text 0x8019E1A8..0x8019F5BC.
  * The exception tables are shared across this span. */
