@@ -4928,6 +4928,13 @@ void RaceVoice_TickHitVictimCall(void) {
     }
 }
 
+/* The goal call, once, half a second after the goal (the queue is cleared
+ * first). When another kart won a versus race before this cabinet's kart
+ * finished (g_goalFanfareVariant 1): the winner and this driver (Z209) if
+ * the winner is ahead, else the finishing order (Z210, Z211). Otherwise by
+ * this kart's rank: its own win (Z204, Z205-Z207, or Z208 when the second
+ * kart is close), the winner and this driver (Z203, Z209), or its place
+ * (Z210 with Z212 for 2nd-3rd, Z213 below; not in versus). */
 void RaceVoice_TickGoalFanfare(void) {
     RaceEntry *entry;
     int player, comparison;
