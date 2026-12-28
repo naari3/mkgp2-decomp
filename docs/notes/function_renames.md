@@ -5024,3 +5024,13 @@ parity, not a mirror flag. Data: g_courseShortIds -> g_courseNameSprites.
 | Address | Old | New |
 |---|---|---|
 | 0x801D8D5C | `GetCourseShortIdByCupAndMirror` | `Course_GetNameSprite` |
+
+## 2026-12-28 07:15Z: Course_GetBgImage (lane 3)
+
+The "preview animation" ids are the two halves of each course's background
+picture (tpl2_BGimg_*_Na 512x480 and _Nb 128x480). Data:
+g_coursePreviewAnimIds -> g_courseBgImages.
+
+| Address | Old | New |
+|---|---|---|
+| 0x801D8DB4 | `Course_GetPreviewAnimId` | `Course_GetBgImage` |

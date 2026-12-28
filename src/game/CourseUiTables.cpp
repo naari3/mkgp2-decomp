@@ -1,8 +1,8 @@
-/* The course screens' id tables: course preview animations, cup panels,
+/* The course screens' id tables: course background images, cup panels,
  * round labels, course name sprites and the record cursor's x position. */
 #include "game/CourseUiTables.h"
 /* --- owned .rodata 0x8039EA10..0x8039ECC8 (tools/own_data.py) --- */
-const short g_coursePreviewAnimIds[17][8][2] = {
+const short g_courseBgImages[17][8][2] = {
     { { 2708, 2709 }, { 2710, 2711 }, { 2712, 2713 }, { 2714, 2715 }, { 2708, 2709 }, { 2716, 2717 }, { 2718, 2719 }, { 2714, 2715 } },
     { { 2708, 2709 }, { 2710, 2711 }, { 2712, 2713 }, { 2714, 2715 }, { 2708, 2709 }, { 2716, 2717 }, { 2718, 2719 }, { 2714, 2715 } }, /* CUP_MR */
     { { 2680, 2681 }, { 2682, 2683 }, { 2684, 2685 }, { 2686, 2687 }, { 2684, 2685 }, { 2686, 2687 }, { 2688, 2689 }, { 2690, 2691 } }, /* CUP_DK */
@@ -36,9 +36,12 @@ short Round_GetLabelAnimId(int round) { return g_roundLabelAnimIds[round]; }
 
 short Cup_GetPanelSpriteId(int cup) { return g_cupPanelSpriteIds[cup]; }
 
-short Course_GetPreviewAnimId(int cup, int round, int second) {
-    if (second == 0) {
-        return g_coursePreviewAnimIds[cup][round][0];
+/* The two halves (512 and 128 pixels wide) of the course's background picture
+ * (tpl2_BGimg_*_Na/b), which the please-wait and time attack result screens
+ * put in place of images 0xA9C/0xA9D. */
+short Course_GetBgImage(int cup, int round, int half) {
+    if (half == 0) {
+        return g_courseBgImages[cup][round][0];
     }
-    return g_coursePreviewAnimIds[cup][round][1];
+    return g_courseBgImages[cup][round][1];
 }

@@ -64,8 +64,8 @@ clFlowGpPlease::clFlowGpPlease() {
     Sprite *sprite = new Sprite(0x14f, 0, 0);
     sprite->x = 320.0f;
     sprite->y = 240.0f;
-    sprite->SetAnimParam(0xa9c, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 0));
-    sprite->SetAnimParam(0xa9d, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 1));
+    sprite->SetAnimParam(0xa9c, Course_GetBgImage(g_cupId, g_roundIndex, 0));
+    sprite->SetAnimParam(0xa9d, Course_GetBgImage(g_cupId, g_roundIndex, 1));
     sprite->Preload();
     sprite->layer = 0;
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);

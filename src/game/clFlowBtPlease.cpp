@@ -355,8 +355,8 @@ clFlowBtPlease::clFlowBtPlease() {
     state = -1;
     Sprite *sprite = new Sprite(0x14F, 1, 0);
     bool longRound = g_longRoundFlag != 0;
-    Sprite_SetAnimParam(sprite, 0xA9C, Course_GetPreviewAnimId(g_cupId, longRound, 0));
-    Sprite_SetAnimParam(sprite, 0xA9D, Course_GetPreviewAnimId(g_cupId, longRound, 1));
+    Sprite_SetAnimParam(sprite, 0xA9C, Course_GetBgImage(g_cupId, longRound, 0));
+    Sprite_SetAnimParam(sprite, 0xA9D, Course_GetBgImage(g_cupId, longRound, 1));
     sprite->x = 320.0f;
     sprite->y = 240.0f;
     sprite->layer = 0;

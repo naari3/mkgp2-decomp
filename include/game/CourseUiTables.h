@@ -7,7 +7,7 @@
 
 extern "C" {
 
-short Course_GetPreviewAnimId(int cup, int round, int second);
+short Course_GetBgImage(int cup, int round, int half);
 float Course_GetRecordCursorX(int cup, int longRound);
 short Cup_GetPanelSpriteId(int cup);
 short Round_GetLabelAnimId(int round);

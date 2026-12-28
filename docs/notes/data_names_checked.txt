@@ -64,7 +64,7 @@ g_contPlayerIconKeyByState
 g_continueCreditFormats
 g_continueTimerStart
 g_countdownFrames
-g_coursePreviewAnimIds
+g_courseBgImages
 g_courseRecordCursorX
 g_courseNameSprites
 g_creditHudMode
