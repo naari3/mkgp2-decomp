@@ -135,8 +135,9 @@ typedef nsMenuUtil::clStringNode TextNode;
  * (main flow +0x20; coins on CREDIT_SLOT_CARD_RENEW). */
 struct CardRenew {
     /* Steps: wait for the panel, let the player pay or skip (CHOICE), then
-     * write a new card (CREATE), rewrite the old one (REWRITE) or eject it,
-     * close. NOTICE shows a message (cards off, or no new cards in the
+     * renew the card (CREATE: card_save_trigger(1), the old card written as
+     * updated, then a new one) or, when skipped, write the rewritten GP 1
+     * card (REWRITE) or eject the card, close. NOTICE shows a message (cards off, or no new cards in the
      * dispenser); ERROR an E5x code. */
     enum State {
         STATE_OPEN = 0,
