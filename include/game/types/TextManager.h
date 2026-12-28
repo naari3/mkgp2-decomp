@@ -6,16 +6,14 @@
  * members below (SetPos, SetPosZ, SetScale, SetAngle, SetAlign, SetMode,
  * SetTexture / SetTextureW = glyphs).
  *
- * The constructor is inline: TexMgr_Init (0x801F93F8, a plain function: it
- * does not return this) fills the fields. Where a unit needs it out of line
+ * The constructor is inline: Init (0x801F93F8, a plain member: it does not
+ * return this) fills the fields. Where a unit needs it out of line
  * (new[], arrays) it emits a weak copy; the one kept is clCSResultChallenge's.
  *
  * The empty destructor is inline; units that use it emit a weak copy.
  * With TEXTMANAGER_STRINGNODE_DTOR the inline definition is in
  * game/flowcard/string_node.hpp (clFlowCard: see there).
  */
-extern "C" void TexMgr_Init(void *self);
-
 struct TextManager {
     float x, y;                 /* 0x000 TextManager::SetPos */
     float cursorX;              /* 0x008 line start offset */
@@ -28,12 +26,13 @@ struct TextManager {
     float z;                    /* 0x224 TextManager::SetPosZ, used when mode == 1 */
     int mode;                   /* 0x228 0 or 1 */
     float advance;              /* 0x22C extra advance per glyph */
-    TextManager() { TexMgr_Init(this); }
+    TextManager() { Init(); }
 #ifdef TEXTMANAGER_STRINGNODE_DTOR
     ~TextManager();
 #else
     ~TextManager() {}
 #endif
+    void Init();
     /* The setters (TextRenderer_Draw.cpp). */
     void ApplyAlign();
     void SetAlign(int align);

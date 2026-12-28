@@ -11,7 +11,6 @@ struct TextManager;
 extern "C" {
 
 void TexMgr_Apply(void *mgr);
-void TexMgr_Init(void *self);
 void TextRenderer_Draw(void *a, struct TextManager *tm, int layer);
 void *TextRenderer_GetInstance(void);
 

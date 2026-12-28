@@ -4486,3 +4486,4 @@ Same day, sources:
 | 0x80238D9C | `ItemSelect_Update` | `Update__15ItemSelectStateFv` |
 | 0x80239D6C | `ItemGrid_InitSprites` | `InitSprites__13ItemGridStateFv` |
 | 0x8023A148 | `ItemGrid_Update` | `Update__13ItemGridStateFv` |
+| 0x801F93F8 | `TexMgr_Init` | `Init__11TextManagerFv` |
