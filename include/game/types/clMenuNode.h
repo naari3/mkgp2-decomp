@@ -101,8 +101,8 @@ struct clMenuNode {
  * and delay 20 (flow menus) or 30 (clFlowCard). */
 class clSpriteNode : public clMenuNode {
 public:
-    clSpriteNode(float x, float y, short id, int layer_, int delay = 0, unsigned char flip_ = 0)
-        : clMenuNode(0, delay), resId(id), layer(layer_), flip(flip_) {
+    clSpriteNode(float x, float y, short id, int layer_, int delay = 0, unsigned char additive_ = 0)
+        : clMenuNode(0, delay), resId(id), layer(layer_), additive(additive_) {
         tracks[3].SetAll(x, x, 1.0f, 0.0f, x);
         tracks[4].SetAll(y, y, 1.0f, 0.0f, y);
     }
@@ -123,17 +123,19 @@ public:
         }
         rc.scaleX = sx;
         rc.scaleY = sy;
-        if (flip) {
-            rc.blendMode = 1;
-            rc.blendSrc = 4;
-            rc.blendDst = 1;
+        if (additive) {
+            /* GXEnum.h names; the header is not included here, its types
+             * clash with MSL's in clCSPartsTARanking.cpp. */
+            rc.blendMode = 1; /* GX_BM_BLEND */
+            rc.blendSrc = 4;  /* GX_BL_SRCALPHA */
+            rc.blendDst = 1;  /* GX_BL_ONE */
         }
         rc.DrawOnce(layer);
     }
     short resId;
     char pad8A[2];
     int layer;
-    unsigned char flip;
+    unsigned char additive; /* blend additively (GX_BL_ONE) */
 };
 
 /* One line of text. Callers pass delay 20 (clFlowBtPlease,
