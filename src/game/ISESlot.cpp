@@ -44,8 +44,8 @@ ISESlot::~ISESlot() {
  *   ISESlot::~ISESlot @ 0x80049E40 (size 0x84) -- deleting-dtor shaped
  *       teardown: same disarm sequence as ISESlot::Deactivate (notify
  *       the bound ItemObject with byte 2 unless type 0x51), then
- *       optionally operator delete(self) when the short flag
- *       is > 0. Returns self in r3.
+ *       optionally operator delete(this) when the short flag
+ *       is > 0. Returns this in r3.
  *   ISESlot::ISESlot @ 0x80049EC4 (size 0x18) -- zero the pointer/flag
  *       fields.
  */
