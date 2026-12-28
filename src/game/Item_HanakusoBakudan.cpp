@@ -37,7 +37,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x70); /* it_o_01_hanakuso_bom.dat */
+        self->sprite.Init(ITEMMODEL_IT_O_01_HANAKUSO_BOM);
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
         Item_HanakusoBakudan_HeldAndThrown(self, sub);

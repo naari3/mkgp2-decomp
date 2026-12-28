@@ -1094,7 +1094,7 @@ void clHidaka_test02::UpdateCamera() {
         this->dist = 100.0f;
         OrbitOffset(&this->target, this, this->dist);
         Vec3_Add_DestFirst(&this->target, &this->pos, &this->target);
-        this->obj = new clNormal3D(g_itemDescriptorTable[14].model, 1);
+        this->obj = new clNormal3D(g_itemDescriptorTable[ITEMMODEL_IT_S_00_POWER_ESA].model, 1);
         this->mode = MODE_MOVE_ALL;
         Vec3_Copy(&this->c, &this->target);
         Vec3_Copy(&this->a, &this->pos);

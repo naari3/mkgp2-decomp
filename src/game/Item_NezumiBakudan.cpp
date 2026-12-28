@@ -51,7 +51,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
-        self->sprite.Init(0x8F); /* it_w_03_nezumi.dat */
+        self->sprite.Init(ITEMMODEL_IT_W_03_NEZUMI);
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;

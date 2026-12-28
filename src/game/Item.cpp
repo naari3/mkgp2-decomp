@@ -802,7 +802,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
 {
     ItemObject *e = ItemObject_AllocFromPool(ItemObject_NullTick);
     if (e != 0) {
-        e->sprite.Init(0x9C); /* item_set_pa.dat */
+        e->sprite.Init(ITEMMODEL_ITEM_SET_PA);
         e->sprite.flags = 4;
         e->sprite.SetMatrixSourceEnabled(1);
         if (e->variant == 0) {

@@ -89,7 +89,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
-        self->sprite.Init(0x72); /* it_p_03_mystery_egg.dat */
+        self->sprite.Init(ITEMMODEL_IT_P_03_MYSTERY_EGG);
         self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
         self->hitPriority = 3;

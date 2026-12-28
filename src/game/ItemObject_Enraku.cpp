@@ -57,7 +57,7 @@ void ItemObject_Tick_Enraku(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x44); /* it_b_04_enmaku.dat */
+        self->sprite.Init(ITEMMODEL_IT_B_04_ENMAKU);
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:

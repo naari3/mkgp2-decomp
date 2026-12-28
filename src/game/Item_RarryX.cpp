@@ -46,7 +46,7 @@ void Item_Tick_RarryX(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x60); /* it_s_03_rarry_x.dat */
+        self->sprite.Init(ITEMMODEL_IT_S_03_RARRY_X);
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;

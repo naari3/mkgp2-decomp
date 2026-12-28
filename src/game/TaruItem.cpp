@@ -46,7 +46,7 @@ void TaruItem_Dispatch(ItemObject *item) {
     float matrix[4][4];
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        item->sprite.Init(0x3b); /* it_r_01_taru.dat */
+        item->sprite.Init(ITEMMODEL_IT_R_01_TARU);
         item->sprite.SetJointVisibilityByName("item_taru_joint", JOBJ_HIDDEN, 0);
         item->sprite.SetJointVisibilityByName("item_hahen_taru_joint", JOBJ_HIDDEN, 1);
         item->sprite.SetMatrixSourceEnabled(1);

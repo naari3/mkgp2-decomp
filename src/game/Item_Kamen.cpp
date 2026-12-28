@@ -64,13 +64,13 @@ void Item_Tick_Kamen(ItemObject *self) {
         }
         switch (self->variant) {
         case 0:
-            self->sprite.Init(0x8A); /* it_w_00_mask_01.dat */
+            self->sprite.Init(ITEMMODEL_IT_W_00_MASK_01);
             break;
         case 1:
-            self->sprite.Init(0x8B); /* it_w_00_mask_02.dat */
+            self->sprite.Init(ITEMMODEL_IT_W_00_MASK_02);
             break;
         case 2:
-            self->sprite.Init(0x8C); /* it_w_00_mask_03.dat */
+            self->sprite.Init(ITEMMODEL_IT_W_00_MASK_03);
             break;
         }
         self->sprite.SetMatrixSourceEnabled(1);

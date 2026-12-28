@@ -60,7 +60,7 @@ void Item_Tick_HigeMissile(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x80); /* it_u_01_hige.dat */
+        self->sprite.Init(ITEMMODEL_IT_U_01_HIGE);
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

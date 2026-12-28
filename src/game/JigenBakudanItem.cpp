@@ -92,10 +92,10 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         switch (item->kind) {
-        case ITEM_JIGEN_BAKUDAN_SMALL: item->sprite.Init(0x30); break;
-        case ITEM_JIGEN_BAKUDAN_BIG: item->sprite.Init(0x32); break;
-        case ITEM_HANDLE_KIN: item->sprite.Init(0x34); break;
-        case ITEM_MEMAI_KIN: item->sprite.Init(0x36); break;
+        case ITEM_JIGEN_BAKUDAN_SMALL: item->sprite.Init(ITEMMODEL_IT_D_00_TIME_BOMB_S); break;
+        case ITEM_JIGEN_BAKUDAN_BIG: item->sprite.Init(ITEMMODEL_IT_D_01_TIME_BOMB_L); break;
+        case ITEM_HANDLE_KIN: item->sprite.Init(ITEMMODEL_IT_D_02_HANDLE_VIRUS); break;
+        case ITEM_MEMAI_KIN: item->sprite.Init(ITEMMODEL_IT_D_03_MEMAI_VIRUS); break;
         }
         item->sprite.flags = 4;
         switch (item->kind) {
@@ -104,7 +104,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
             for (int i = 0; i < 2; ++i) {
                 context->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
                 if (context->children[i]) {
-                    context->children[i]->sprite.Init(0x31); /* it_d_00_time_bomb_s_time.dat */
+                    context->children[i]->sprite.Init(ITEMMODEL_IT_D_00_TIME_BOMB_S_TIME);
                     context->children[i]->sprite.SetMatrixSourceEnabled(1);
                     context->children[i]->sprite.flags = 4;
                 }
@@ -113,7 +113,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
         case ITEM_HANDLE_KIN:
             context->children[0] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (context->children[0]) {
-                context->children[0]->sprite.Init(0x35); /* it_d_02_handle_virus_handole.dat */
+                context->children[0]->sprite.Init(ITEMMODEL_IT_D_02_HANDLE_VIRUS_HANDOLE);
                 context->children[0]->sprite.SetMatrixSourceEnabled(1);
                 context->children[0]->sprite.flags = 4;
             }

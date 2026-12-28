@@ -38,7 +38,7 @@ void HandOverItem_Tick(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x53); /* it_e_01_magic_hand.dat */
+        self->sprite.Init(ITEMMODEL_IT_E_01_MAGIC_HAND);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         HandOverItem_HandToHandTick(self, sub);

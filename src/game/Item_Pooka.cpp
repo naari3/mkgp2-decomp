@@ -57,7 +57,7 @@ void Item_Tick_Pooka(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x71); /* it_s_01_pooka.dat */
+        self->sprite.Init(ITEMMODEL_IT_S_01_POOKA);
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         sub->u14.size = 1.0f;
