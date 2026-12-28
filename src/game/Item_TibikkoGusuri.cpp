@@ -42,6 +42,7 @@ static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
 
+/* Bursts into three puffs of pale smoke with sound 0x87 and is gone. */
 static inline void Item_Explode(ItemObject *self) {
     int i;
     DrawEffect *e;
@@ -64,6 +65,9 @@ static inline void Item_Explode(ItemObject *self) {
     Item_Finish(self);
 }
 
+/* The shrinking medicine: homes in; it rebounds off and shrinks the kart
+ * it hits, bursts on an item or a wall, circles a kart that pushes it, or
+ * sinks when its time is up. */
 void Item_Tick_TibikkoGusuri(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
@@ -135,6 +139,8 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* Flies at its target for 300 frames and turns into the reaction its
+ * collision gives. */
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int collision;
@@ -210,6 +216,8 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
+/* After a kart hit: bounces off that kart, hits it, and bursts in smoke
+ * with sound 0x87. */
 void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
     Vec pos;
@@ -268,6 +276,7 @@ static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub) 
     }
 }
 
+/* Out of time: settles on the ground and fades. */
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
