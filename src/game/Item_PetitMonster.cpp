@@ -294,11 +294,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
     Item_EaseScale(self, 5.0f);
-    if (Kart_IsFirstPersonViewer(sub->target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(self, sub->target);
 }
 
 static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {

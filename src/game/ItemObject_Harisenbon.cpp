@@ -480,11 +480,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
     Item_EaseScale(self, 1.0f);
-    if (Kart_IsFirstPersonViewer(w->target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(self, w->target);
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the

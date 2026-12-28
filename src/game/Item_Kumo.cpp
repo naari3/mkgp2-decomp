@@ -439,11 +439,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         break;
     }
 
-    if (Kart_IsFirstPersonViewer(sub->target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(self, sub->target);
 
     if (1.0f == sub->u14.grow && (bus = sub->target->itemBus) != 0) {
         if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {

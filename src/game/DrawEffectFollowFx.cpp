@@ -231,11 +231,7 @@ void Effect_KlaxonWave_Update(DrawEffect *effect) {
     Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
     Mtx44_Translate(matrix, matrix, effect->pos);
     Mtx_TransposeFromMtx44(effect->slot.mtx, matrix);
-    if (Kart_IsFirstPersonViewer(effect->work.driver)) {
-        effect->slot.visible = 0;
-    } else {
-        effect->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     DrawEffect_TickTimers(effect->work.timers);
 }
 
@@ -291,11 +287,7 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
     if (group->driver) {
         Vec3_Add_DestFirst(&effect->pos, &root, &group->offset);
     }
-    if (Kart_IsFirstPersonViewer(group->driver)) {
-        effect->slot.visible = 0;
-    } else {
-        effect->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(effect, group->driver);
     for (i = 0; i < 4; ++i) {
         if (group->children[i]) {
             switch ((unsigned char)group->children[i]->slot.resource) {
@@ -861,9 +853,5 @@ void Effect_InkSplat_Update(DrawEffect *effect) {
     effect->slot.SetPositionFromVec(effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     DrawEffect_TickTimers(effect->work.timers);
-    if (Kart_IsFirstPersonViewer(effect->work.driver)) {
-        effect->slot.visible = 0;
-    } else {
-        effect->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }

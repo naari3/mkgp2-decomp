@@ -389,11 +389,7 @@ void Effect_Heart_Update(DrawEffect *self) {
     }
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetScaleUniform(self->scale);
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -892,9 +888,5 @@ void Effect_PeachFeather_Tick(DrawEffect *self) {
     if (self->work.timers[0] != 0) {
         self->work.timers[0]--;
     }
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }

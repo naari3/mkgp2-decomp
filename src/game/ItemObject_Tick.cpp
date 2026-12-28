@@ -296,11 +296,7 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
     }
     if (w->grow < 1.0f) {
         self->sprite.animated = 1;
-    } else if (Kart_IsFirstPersonViewer(w->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    } else Item_HideInFirstPerson(self, w->driver);
     self->scale =
         g_hammerPoses[self->variant][0].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (w->grow < 1.0f) {

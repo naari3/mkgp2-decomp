@@ -545,11 +545,7 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
     } else {
         Item_EaseScale(item, 8.0f);
     }
-    if (Kart_IsFirstPersonViewer(state->target)) {
-        item->sprite.animated = 0;
-    } else {
-        item->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(item, state->target);
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the

@@ -126,11 +126,7 @@ void OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             item->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(3.0f, 2.8797927f, 1.2f, item, 1);
-            if (Kart_IsFirstPersonViewer(state->driver)) {
-                item->sprite.animated = 0;
-            } else {
-                item->sprite.animated = 1;
-            }
+            Item_HideInFirstPerson(item, state->driver);
             switch (state->launch) {
             case 1:
                 Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
@@ -330,11 +326,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         case ITEM_STEP_RUN:
             break;
         }
-        if (Kart_IsFirstPersonViewer(state->target)) {
-            item->sprite.animated = 0;
-        } else {
-            item->sprite.animated = 1;
-        }
+        Item_HideInFirstPerson(item, state->target);
         if (state->timers[0] == 0) {
             if (Item_FadeStep(item, 0.05f)) {
                 item->sprite.animated = 0;

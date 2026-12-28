@@ -283,11 +283,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     Item_EaseScale(self, 0.6f);
-    if (Kart_IsFirstPersonViewer(sub->target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(self, sub->target);
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the

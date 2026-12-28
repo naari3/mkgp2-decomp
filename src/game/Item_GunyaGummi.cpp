@@ -383,11 +383,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec3_AddNormalizedXZ(self, &sub->offset, sub->anchor);
     Vec3_Add_DestFirst(&self->position, &root, &sub->offset);
     Item_EaseScale(self, 2.0f);
-    if (Kart_IsFirstPersonViewer(sub->target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(self, sub->target);
 }
 
 /* Tips over flat as it falls; on the ground it squashes and fades, with

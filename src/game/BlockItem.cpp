@@ -126,11 +126,7 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
             ++item->subStep;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
-            if (Kart_IsFirstPersonViewer(context->driver)) {
-                item->sprite.animated = 0;
-            } else {
-                item->sprite.animated = 1;
-            }
+            Item_HideInFirstPerson(item, context->driver);
             switch (context->launch) {
             case 1:
                 item->sprite.animated = 1;

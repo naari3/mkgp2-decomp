@@ -124,11 +124,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec renderRot = sRenderRotation;
             Vec renderPos = sRenderOffset;
             Item_RenderCharacterScaledFromJoint12(item, renderPos, renderRot, 1, 1.0f);
-            if (Kart_IsFirstPersonViewer(work->driver)) {
-                item->sprite.animated = 0;
-            } else {
-                item->sprite.animated = 1;
-            }
+            Item_HideInFirstPerson(item, work->driver);
             switch (work->launch) {
             case 1:
                 Item_Throw(item, &work->launch, 5.0f, 0.0f, &work->anchor);
@@ -325,11 +321,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
         break;
     }
     Item_EaseScale(item, 1.0f);
-    if (Kart_IsFirstPersonViewer(work->target)) {
-        item->sprite.animated = 0;
-    } else {
-        item->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(item, work->target);
 }
 
 static inline float RakugakiPenItem_Blend(float a, float b, float t) {
@@ -455,11 +447,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         break;
     }
     }
-    if (Kart_IsFirstPersonViewer(work->target)) {
-        item->sprite.animated = 0;
-    } else {
-        item->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(item, work->target);
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the

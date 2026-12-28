@@ -506,11 +506,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         break;
     }
     Item_EaseScale(self, 0.8f * w->target->GetItemSizeFactor());
-    if (Kart_IsFirstPersonViewer(w->target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(self, w->target);
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the

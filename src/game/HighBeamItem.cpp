@@ -34,6 +34,7 @@
 #include "game/ItemStateInline.h"
 #include "game/DrawEffectPool.h"
 #include "game/types/MtxTypes.h"
+#include "game/DrawEffectSlotInline.h"
 const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 
 void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]);
@@ -243,11 +244,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
         Mtx44_GetTranslation_RowMajor(&e->pos, e->slot.mtx);
         e->scale = HighBeam_Scale(self);
         e->slot.visible = 1;
-        if (Kart_IsFirstPersonViewer(w->driver)) {
-            e->slot.visible = 0;
-        } else {
-            e->slot.visible = 1;
-        }
+        DrawEffect_HideInFirstPerson(e, w->driver);
         e->slot.TickAnim(1);
     }
 

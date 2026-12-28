@@ -356,11 +356,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
         }
         break;
     case 2:
-        if (Kart_IsFirstPersonViewer(w->target)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideInFirstPerson(self, w->target);
         Vec3_Set(&probe, 0.0f, -3.0f, -10.0f);
         Vec2_RotateX(&probe, &probe, self->rotation.x);
         Vec2_RotateY(&probe, &probe, self->rotation.y);
@@ -543,11 +539,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         }
         break;
     case 2:
-        if (Kart_IsFirstPersonViewer(w->target)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideInFirstPerson(self, w->target);
         for (i = 0; i < 3; i++) {
             char names[3][0x40] = { "item_center_aka_joint", "item_center_midori_joint",
                                     "item_center_ao_joint" };

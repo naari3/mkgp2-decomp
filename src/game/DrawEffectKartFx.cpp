@@ -739,11 +739,7 @@ void KartFx_TipFireTick(DrawEffect *self)
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->work.timers);
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* KartFx_TubuTick (0x800C1BAC): grains (FXMODEL_CH_A_02_TUBU
@@ -850,11 +846,7 @@ void KartFx_TubuTick(DrawEffect *self)
         }
     }
     DrawEffect_TickTimers(self->work.timers);
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* KartFx_BazookaBlastTick (0x800C1860): a bazooka blast made of three
@@ -912,11 +904,7 @@ void KartFx_BazookaBlastTick(DrawEffect *self)
     } else {
         Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(ext->driver, 0xB));
     }
-    if (Kart_IsFirstPersonViewer(ext->driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, ext->driver);
 
     for (i = 0; i < 3; i++) {
         if (ext->children[i] != 0) {
@@ -1116,11 +1104,7 @@ void KartFx_LandSmokeTick(DrawEffect *self)
         self->slot.SetPositionFromVec(self->pos);
         self->slot.SetRotationZ(self->rot.z);
         self->slot.SetScaleVec3(self->scale, self->scale, self->scale);
-        if (Kart_IsFirstPersonViewer(self->work.driver)) {
-            self->slot.visible = 0;
-        } else {
-            self->slot.visible = 1;
-        }
+        DrawEffect_HideInFirstPerson(self, self->work.driver);
     } else {
         self->slot.visible = 0;
     }
@@ -1178,11 +1162,7 @@ void KartFx_WaterTipTick(DrawEffect *self)
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetScaleUniform(self->scale);
     DrawEffect_TickTimers(self->work.timers);
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 void KartFx_WaterRingTick(DrawEffect *self)
@@ -1217,11 +1197,7 @@ void KartFx_WaterRingTick(DrawEffect *self)
     Matrix4_Multiply(root, local, root);
     Mtx_TransposeFromMtx44(self->slot.mtx, root);
     Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload,
@@ -1462,11 +1438,7 @@ void KartFx_SmokeTick(DrawEffect *self)
     } else {
         self->slot.alpha = 0.8f * self->work.smokeSpark.alpha;
     }
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetScaleUniform(self->scale);
 }
@@ -1657,11 +1629,7 @@ void KartFx_TireMarkTick(DrawEffect *self)
     if (c->flags[2]) {
         if (c->driver->effectsEnabled == 0) {
             self->slot.visible = 0;
-        } else if (Kart_IsFirstPersonViewer(c->driver)) {
-            self->slot.visible = 0;
-        } else {
-            self->slot.visible = 1;
-        }
+        } else DrawEffect_HideInFirstPerson(self, c->driver);
     }
 }
 
@@ -1749,11 +1717,7 @@ void KartFx_SideWaterTick(DrawEffect *self)
     }
     if (self->work.flame.height) {
         self->slot.visible = 1;
-        if (Kart_IsFirstPersonViewer(self->work.driver)) {
-            self->slot.visible = 0;
-        } else {
-            self->slot.visible = 1;
-        }
+        DrawEffect_HideInFirstPerson(self, self->work.driver);
     } else {
         self->slot.visible = 0;
     }
@@ -1827,11 +1791,7 @@ void KartFx_WaterRingWakeTick(DrawEffect *self)
         break;
     }
 
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* KartFx_MudOrWaterTipTick (0x800BE8E4): mud (resources 0x13/0x14
@@ -1962,11 +1922,7 @@ void KartFx_MudOrWaterTipTick(DrawEffect *self)
     for (i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);
     }
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* KartFx_MudTick (0x800BE5A0): a mud clod
@@ -2033,11 +1989,7 @@ void KartFx_MudTick(DrawEffect *self)
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->work.timers);
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* KartFx_GrassAheadTick (0x800BE3A0): grass thrown ahead (FXMODEL_GRASS_AHEAD
@@ -2095,11 +2047,7 @@ void KartFx_GrassAheadTick(DrawEffect *self)
 
     if (self->slot.alpha < 0.0f) {
         self->slot.visible = 0;
-    } else if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    } else DrawEffect_HideInFirstPerson(self, self->work.driver);
 
     if (self->slot.visible && self->work.driver != 0) {
         Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
@@ -2150,11 +2098,7 @@ void KartFx_GrassBehindTick(DrawEffect *self)
         Mtx_TransposeFromMtx44(self->slot.mtx, root);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* KartFx_DriftSparkTick (0x800BDD74): drift spark flare (resource 9)
@@ -2195,11 +2139,7 @@ void KartFx_DriftSparkTick(DrawEffect *self)
         break;
     }
 
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
     self->work.streak.t += 0.1f;
     if (1.0f < self->work.streak.t) {
         self->Free();
@@ -2301,11 +2241,7 @@ void KartFx_DriftGlowTick(DrawEffect *self)
     }
     self->slot.alpha = self->work.trail.alpha;
     if (self->work.flags[0]) {
-        if (Kart_IsFirstPersonViewer(self->work.driver)) {
-            self->slot.visible = 0;
-        } else {
-            self->slot.visible = 1;
-        }
+        DrawEffect_HideInFirstPerson(self, self->work.driver);
     } else {
         self->slot.visible = 0;
     }
@@ -3930,11 +3866,7 @@ void DrawEffect_Cb_Kakukaku_Spawner(DrawEffect *self)
         d->timers[0] = Rand_RangeInt(30, 60);
     }
     d->kakukaku.angle = BuildOrientationFromYaw(d->kakukaku.angle + d->kakukaku.speed);
-    if (Kart_IsFirstPersonViewer(d->driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, d->driver);
     for (i = 0; i < 2; i++) {
         if (d->children[i] != 0) {
             Vec wheel;
@@ -4050,11 +3982,7 @@ void DrawEffect_Cb_CurseSmoke(DrawEffect *self)
     self->slot.alpha = self->work.piece.alpha;
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* DrawEffect_Cb_OilSplash (0x800B75B8): an oil splash (FXMODEL_OIL_HANE)
@@ -4152,11 +4080,7 @@ void DrawEffect_Cb_GuruSwirl_Tick(DrawEffect *self)
     if (self->work.driver->itemBus->mask & ITEMFX_MEMAI_KIN) {
         on = 1;
     }
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
     if (self->work.children[0] != 0) {
         Vec pos;
         Vec d;
@@ -4280,11 +4204,7 @@ void DrawEffect_Cb_FreezeKart(DrawEffect *self)
     Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     self->scale = 1.0f;
     DrawEffect_TickTimers(self->work.timers);
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 void DrawEffect_Cb_ItemSeal(DrawEffect *self)
@@ -4328,11 +4248,7 @@ void DrawEffect_Cb_ItemSeal(DrawEffect *self)
         Mtx_TransposeFromMtx44(self->slot.mtx, root);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* DrawEffect_Cb_OnchiSound (0x800B6C24): the Onchi Speaker's scrolling
@@ -4378,11 +4294,7 @@ void DrawEffect_Cb_OnchiSound(DrawEffect *self)
     Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&d)), &d, &d);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
 
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
     {
         self->slot.SetPositionFromVec(self->pos);
     }
@@ -4601,11 +4513,7 @@ void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self)
         s = (1.0f - t) / 0.2f;
     }
     self->scale = 0.8f * (self->work.flash.size * s);
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->work.timers);
@@ -4675,11 +4583,7 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
         s = 0.8f * ((1.0f - t) / 0.2f);
     }
     self->scale = 0.8f * (0.8f * (self->work.starTrail.size * s));
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->work.timers);
@@ -4737,11 +4641,7 @@ void DrawEffect_Cb_Refresh(DrawEffect *self)
         break;
     }
 
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
     self->work.ramp.t += 0.04761905f;
     if (1.0f < self->work.ramp.t) {
         self->Free();
@@ -4793,11 +4693,7 @@ void DrawEffect_Cb_RefreshBand(DrawEffect *self)
         break;
     }
 
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 
     self->work.ramp.t += 0.022222223f;
     if (1.0f < self->work.ramp.t) {
@@ -4888,11 +4784,7 @@ void KartFx_KyuusyuuTick(DrawEffect *self)
 
     KartDriver_GetJoint13_WorldPos(&self->pos, self->work.driver);
     self->scale = 0.6f * self->work.driver->GetItemSizeFactor();
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
     if (self->slot.visible) {
         KyuusyuuFx_Update(self->work.children[0], self->pos, self->scale, self->slot.alpha);
     } else {

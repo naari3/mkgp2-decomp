@@ -193,11 +193,7 @@ void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
     if (1.0f < self->slot.alpha) {
         self->slot.alpha = 1.0f;
     }
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* Dossun landing on a kart: one press flash (FXMODEL_PRESS1)
@@ -740,11 +736,7 @@ void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetScaleUniform(self->scale);
     DrawEffect_TickTimers(self->work.timers);
-    if (Kart_IsFirstPersonViewer(self->work.driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
 /* Binds FXMODEL_FIRE_KILLER with its own matrix and hides it; the owner drives it. */
