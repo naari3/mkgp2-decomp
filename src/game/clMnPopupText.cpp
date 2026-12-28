@@ -238,7 +238,38 @@ static const char kPopupBlank[] = " ";
 
 /* the 184x128 picture beside each message (sprite_sel_3_2: Mario holding a
  * card, a hand putting a card in, ...); 0 none */
-extern "C" const int g_popupPictureRes[30] = { 0x735, 0x735, 0x736, 0x737, 0x734, 0x73b, 0x73b, 0x73b, 0x734, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x0, 0x738, 0x734, 0x73b, 0x73b, 0x0, 0x0 };
+extern "C" const int g_popupPictureRes[30] = {
+    RES_SEL3_CARD_INSERT,
+    RES_SEL3_CARD_INSERT,
+    RES_SEL_PIC_INSERT_CARD,
+    RES_SEL_PIC_INSERT_COIN,
+    RES_SEL_CARD_MARIO,
+    RES_SEL_PIC_RENEW_CARD,
+    RES_SEL_PIC_RENEW_CARD,
+    RES_SEL_PIC_RENEW_CARD,
+    RES_SEL_CARD_MARIO,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL3_CARD_INSERT,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL3_CARD_INSERT,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL3_CARD_INSERT,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL3_CARD_INSERT,
+    RES_SEL_PIC_CARD_TROUBLE,
+    RES_SEL_PIC_CARD_TROUBLE,
+    0,
+    RES_SEL_PIC_WRITE_CARD,
+    RES_SEL_CARD_MARIO,
+    RES_SEL_PIC_RENEW_CARD,
+    RES_SEL_PIC_RENEW_CARD,
+    0,
+    0,
+};
 
 extern "C" const char *const g_popupTextJp[120] = {
     "　", "カードが払い出されます。", "　", "　",
