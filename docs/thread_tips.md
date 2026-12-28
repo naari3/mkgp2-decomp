@@ -15564,4 +15564,21 @@ through, on `this`, and small accessors that take a const reference. A
 prototype of an `extern "C"` function has to change with it (the header).
 Tried with the same idea and no change: clEzNamCam2's voice call (404 forms),
 dnBress's smoke boxes, KartMovement's bounce (380 forms),
-clDNStartDino's ember (1,323 forms, 10 words at best).
+clDNStartDino's ember (about 9,000 forms, 10 words at best; 12 with its
+floats as literals).
+
+### An array passed by reference to its length (12-28 22:15Z)
+
+`static void Load(T *(&slots)[21], int i, ...) { T *&slot = slots[i]; ...}`
+called with a member array gives `add rN, this, i*4` and the member's offset in
+each load (`lwz 0x28(rN)`). `&self->slots[i]`, `self->slots[i]` and a plain `T **`
+parameter all put the offset into the pointer or give other registers.
+clCSSceneAttract's LoadCam_ needed a hand-stepped `this` until this form.
+
+### Two copies of a helper that differ only in their locals
+
+EnmyFaceEffect had a UV helper twice, "calling it does not match". The second
+copy declared its locals in another order; with that order in the one helper
+(120 orders by script, a minute) both users match. Before a body is written
+out a second time, run the declaration orders of the shared helper.
+
