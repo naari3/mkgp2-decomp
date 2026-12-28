@@ -787,11 +787,11 @@ float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float ma
             boostPenalty = 0.0f;
         }
     }
-    if (KartStatus_HasFlag(status, 0x10000) && hitTimer <= 0) {
+    if (KartStatus_HasFlag(status, ITEMFX_ITEM_STRUCK) && hitTimer <= 0) {
         hitTimer = param->GetHitPenaltyFrames();
         hitPenalty = param->GetHitPenalty();
     }
-    if (KartStatus_HasFlag(status, 0x10000)) {
+    if (KartStatus_HasFlag(status, ITEMFX_ITEM_STRUCK)) {
         int cooldown = AI_GetHitCooldown(kart);
         if (cooldown > 0 && kartObj->hitTimer < cooldown) {
             kartObj->hitTimer = cooldown;

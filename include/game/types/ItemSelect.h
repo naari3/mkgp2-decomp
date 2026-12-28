@@ -31,7 +31,7 @@ struct ItemSelect {
     void Reset(unsigned char newValue);
     unsigned char IsBusy(KartDriver *kart);
     void RollSlot();
-    void DrawUIHelperIfActive();
+    void DrawHud();
     void ProcessPickup(struct clCarObject *car, int unused, unsigned int buttons, unsigned char active, float value);
 };
 

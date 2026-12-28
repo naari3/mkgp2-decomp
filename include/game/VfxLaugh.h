@@ -12,7 +12,7 @@ extern "C" {
 #endif
 
 void VfxLaugh_Tick(DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha);
-void VfxLaughInner_Tick(DrawEffect *self);
+void DrawEffect_Cb_WaraiLine(DrawEffect *self);
 
 #ifdef __cplusplus
 }

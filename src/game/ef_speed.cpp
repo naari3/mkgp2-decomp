@@ -9,7 +9,6 @@
 #include "game/car.h"
 
 
-extern "C" const char g_efSpeedSourceFile[] = "ef_speed.cpp";
 
 
 /* What a speed effect does to the kart while it runs. The three classes are
@@ -100,8 +99,8 @@ void clEffectSpeed::Stop() {
 
 clEffectSpeed::clEffectSpeed(clCarObject *p) :
     kart(p), mode(0), active(0),
-    scale(new(g_efSpeedSourceFile, 0x95) nsEffectSpeed::clActionSpeedScale(this)),
-    mue(new(g_efSpeedSourceFile, 0x96) nsEffectSpeed::clActionMueScale(this)) {
+    scale(new("ef_speed.cpp", 0x95) nsEffectSpeed::clActionSpeedScale(this)),
+    mue(new("ef_speed.cpp", 0x96) nsEffectSpeed::clActionMueScale(this)) {
     if (active) {
         active->Reset();
     }

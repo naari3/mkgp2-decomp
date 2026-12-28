@@ -2647,7 +2647,10 @@ void KartFx_ShieldTick(DrawEffect *e) {
      * Lane 1, 12-27: e->work.children[i] at every use, no `work`, is 30
      * lines off (the walker is based at e, not at e->work); `work` in a block
      * of its own, with or without `i` declared there, gives the early `i = 1`
-     * again; i from 0 with children[i + 1] is 40 lines off. */
+     * again; i from 0 with children[i + 1] is 40 lines off.
+     * 12-28: a pointer to children (at [0] or [1], indexed or stepped) is 13
+     * to 18 off; a reference to the slot, `work` set in the loop header after
+     * `i = 1`, `i` counted from a variable: the early `i = 1` every time. */
     cursor=(ShieldChildCursor *)((unsigned char *)e+0xD0);
     for(i=1;i<5;++i,cursor=(ShieldChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {
@@ -3856,8 +3859,8 @@ void DrawEffect_Cb_Kakukaku_Spawner(DrawEffect *self)
         d->children[0] = DrawEffect_SpawnDirect(DrawEffect_Kakukaku_SpawnChildren);
         d->children[1] = DrawEffect_SpawnDirect(DrawEffect_Kakukaku_SpawnChildren);
         self->slot.alpha = 0.0f;
-        d->wheelPair.angle = 0.0f;
-        d->wheelPair.speed = 0.0f;
+        d->kakukaku.angle = 0.0f;
+        d->kakukaku.speed = 0.0f;
         d->timers[0] = 0;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -3898,10 +3901,10 @@ void DrawEffect_Cb_Kakukaku_Spawner(DrawEffect *self)
         }
     }
     if (d->timers[0] == 0) {
-        d->wheelPair.speed = 0.017453289f * Rand_RangeFloat(1.0f, 6.0f);
+        d->kakukaku.speed = 0.017453289f * Rand_RangeFloat(1.0f, 6.0f);
         d->timers[0] = Rand_RangeInt(30, 60);
     }
-    d->wheelPair.angle = BuildOrientationFromYaw(d->wheelPair.angle + d->wheelPair.speed);
+    d->kakukaku.angle = BuildOrientationFromYaw(d->kakukaku.angle + d->kakukaku.speed);
     if (Kart_IsFirstPersonViewer(d->driver)) {
         self->slot.visible = 0;
     } else {
@@ -3918,11 +3921,11 @@ void DrawEffect_Cb_Kakukaku_Spawner(DrawEffect *self)
                 Mtx44_GetTranslation_RowMajor(&wheel, KartDriver_GetJointByIdx(d->driver, 3));
             }
             offs = g_wheelSpawnPhases;
-            k = 0.8f * ((1.0f + sinf(BuildOrientationFromYaw(d->wheelPair.angle + offs.v[i]))) / 2.0f) + 0.2f;
+            k = 0.8f * ((1.0f + sinf(BuildOrientationFromYaw(d->kakukaku.angle + offs.v[i]))) / 2.0f) + 0.2f;
             if (self->slot.visible) {
-                DrawEffect_KartWheel_TripleChildUpdate(d->children[i], wheel, 0.9f, self->slot.alpha * k);
+                DrawEffect_Kakukaku_Update(d->children[i], wheel, 0.9f, self->slot.alpha * k);
             } else {
-                DrawEffect_KartWheel_TripleChildUpdate(d->children[i], wheel, 0.9f, 0.0f);
+                DrawEffect_Kakukaku_Update(d->children[i], wheel, 0.9f, 0.0f);
             }
             d->children[i]->work.ramp.t += 0.007142857f;
             if (1.0f < d->children[i]->work.ramp.t) {

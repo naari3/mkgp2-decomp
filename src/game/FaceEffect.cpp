@@ -458,24 +458,24 @@ clFaceEffect::~clFaceEffect() {
 void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     ItemEffectBus *st = kart->itemBus;
     int prev = mode;
-    if (TestBits(st, 0x10000) == 1) {
+    if (TestBits(st, ITEMFX_ITEM_STRUCK) == 1) {
         mode = -1;
         prev = -1;
         timer = 0;
     }
-    if (TestBits(st, 0x800000000ULL)) {
+    if (TestBits(st, ITEMFX_RAKUGAKI)) {
         mode = 0;
-    } else if (st->mask & 0x1000000000ULL) {
+    } else if (st->mask & ITEMFX_HANAKUSO) {
         mode = 4;
-    } else if (st->mask & 0x4000000000000ULL) {
+    } else if (st->mask & ITEMFX_HIGE_MISSILE) {
         mode = 5;
-    } else if (st->mask & 0x8000000000000ULL) {
+    } else if (st->mask & ITEMFX_DODEKA_ENPITU) {
         mode = 6;
-    } else if (st->mask & 0x200ULL) {
+    } else if (st->mask & ITEMFX_PIE) {
         mode = 2;
-    } else if (st->mask & 0x80000000000ULL) {
+    } else if (st->mask & ITEMFX_PUMP_HIT) {
         mode = 3;
-    } else if (st->mask & 0x10000000000000ULL) {
+    } else if (st->mask & ITEMFX_KAMEN) {
         int n = kart->GetHitFaceVariant();
         if (n < 0) {
             mode = 7;
@@ -488,7 +488,7 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     if (mode != -1) {
         if (prev != mode) {
             timer = 600;
-        } else if (TestBits(st, 0x10000) == 1) {
+        } else if (TestBits(st, ITEMFX_ITEM_STRUCK) == 1) {
             timer = 600;
         }
         resId = kModeRes[mode];

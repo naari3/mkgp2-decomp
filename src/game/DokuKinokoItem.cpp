@@ -37,7 +37,6 @@
 #include "game/ItemTicks.h"
 struct KartDriver;
 
-static const Vec sZeroVec = { 0.0f, 0.0f, 0.0f };
 
 static inline void DokuKinokoItem_Fall(float *v, float g) {
     *v = *v + g;
@@ -262,7 +261,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             if (sub->homing != 0) {
                 Vec kartPos;
                 Mtx44_GetTranslation_RowMajor(&kartPos, sub->homing->GetKartRootMtx());
-                Vec relPos = sZeroVec;
+                Vec relPos = { 0.0f, 0.0f, 0.0f };
                 relPos.x = kartPos.x - self->position.x;
                 relPos.z = kartPos.z - self->position.z;
                 dist = Vec3_HorizontalMagnitude(&relPos);

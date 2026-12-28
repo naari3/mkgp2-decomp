@@ -536,8 +536,8 @@ void Effect_GuruSwirl_Init(DrawEffect *effect) {
                 group->children[i]->slot.visible = 0;
             }
         }
-        group->twoChild.fade = 0.0f;
-        group->twoChild.turn = 0.0f;
+        group->guruSwirl.fade = 0.0f;
+        group->guruSwirl.turn = 0.0f;
         group->flags[0] = 0;
         ++effect->state;
         break;
@@ -557,19 +557,19 @@ void Effect_GuruSwirl_FollowItem(DrawEffect *effect, Vec position, float scale, 
     if (effect) {
         DrawEffectWork *group = &effect->work;
         if (group->flags[0]) {
-            group->twoChild.fade += 0.05f;
-            if (1.0f < group->twoChild.fade) {
-                group->twoChild.fade = 1.0f;
+            group->guruSwirl.fade += 0.05f;
+            if (1.0f < group->guruSwirl.fade) {
+                group->guruSwirl.fade = 1.0f;
             }
         } else {
-            group->twoChild.fade -= 0.05f;
-            if (group->twoChild.fade < 0.0f) {
-                group->twoChild.fade = 0.0f;
+            group->guruSwirl.fade -= 0.05f;
+            if (group->guruSwirl.fade < 0.0f) {
+                group->guruSwirl.fade = 0.0f;
             }
         }
-        group->twoChild.turn += 0.0033333334f;
-        if (1.0f < group->twoChild.turn) {
-            group->twoChild.turn -= 1.0f;
+        group->guruSwirl.turn += 0.0033333334f;
+        if (1.0f < group->guruSwirl.turn) {
+            group->guruSwirl.turn -= 1.0f;
         }
         {
             int i;
@@ -577,12 +577,12 @@ void Effect_GuruSwirl_FollowItem(DrawEffect *effect, Vec position, float scale, 
                 if (group->children[i]) {
                     Vec3_Copy(&group->children[i]->pos, &position);
                     if (i == 0) {
-                        group->children[i]->rot.z = -18.849552f * group->twoChild.turn;
+                        group->children[i]->rot.z = -18.849552f * group->guruSwirl.turn;
                     } else {
-                        group->children[i]->rot.z = -31.41592f * group->twoChild.turn;
+                        group->children[i]->rot.z = -31.41592f * group->guruSwirl.turn;
                     }
                     group->children[i]->scale = scale;
-                    group->children[i]->slot.alpha = group->twoChild.fade * alpha;
+                    group->children[i]->slot.alpha = group->guruSwirl.fade * alpha;
                     group->children[i]->slot.visible = 1;
                     group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
                     group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);

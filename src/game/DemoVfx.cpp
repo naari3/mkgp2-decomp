@@ -151,12 +151,11 @@ DemoVfx::~DemoVfx() {
 }
 
 /* TU-owned .rodata 0x8036D920: CW addresses it through one hoisted base. */
-static const char sHinokoModel[0x10] = "ef_hinokos.dat";
 
 DemoVfx::DemoVfx() {
     int i;
 
-    model = new clNormal3D(sHinokoModel, 1);
+    model = new clNormal3D("ef_hinokos.dat", 1);
     JObjTree_SetMObjBufferPreset(model->GetRootJObj(), 1);
     roots[0] = model->ResolveJointByName("_hinoko_o_joint");
     roots[1] = model->ResolveJointByName("_hinoko_r_joint");

@@ -642,7 +642,7 @@ config.libs = [
             Object(Matching, "game/Terrain_FlagsToTypeId.cpp", extra_cflags=["-Cpp_exceptions on", "-rostr"]),  #g2
             Object(Matching, "game/Item_FireBall.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/KartImpactRingItem_Update.cpp", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/ItemObject_Harisenbon.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/ItemObject_Harisenbon.cpp", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/HitMessageOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),  #g2
             Object(Matching, "game/PakkunFlowerItem.cpp", extra_cflags=["-rostr", "-Cpp_exceptions on"]),
             Object(Matching, "game/main.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"]),  #g2

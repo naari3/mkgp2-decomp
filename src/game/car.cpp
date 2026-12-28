@@ -235,7 +235,7 @@ struct ItemEffectDesc;
 /* per-desc apply hook at +0x50, invoked indirectly by ItemEffect_Dispatch
  * (isPrimary=1) and TickLanes__15ItemEffectTableFv (isPrimary=0) */
 typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, clCarObject *owner,
-                                  void *effectState, void *speedEffect, ItemObject *itemObj,
+                                  void *steering, void *speedEffect, ItemObject *itemObj,
                                   unsigned char kind, int isPrimary);
 
 /* ItemEffectDesc::steerKind: the clEffectSteering::InitFor* call a lane makes. */
@@ -320,10 +320,10 @@ static inline unsigned char Flags_Test(unsigned long long flags, unsigned long l
 extern "C" {
 struct clCarObject;
 /* defined further down in this unit */
-void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct clEffectSteering *effectState, struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration, float intensity);
-int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
-int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
-int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
+void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct clEffectSteering *steering, struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration, float intensity);
+int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
+int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
+int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
 
 /* .rodata 0x802EBA18..0x802EDB20 is owned by this TU: the tables are
  * file-local, so functions that touch two or more of them address them off

@@ -920,7 +920,7 @@ int clGameBattle::Update()
         Vec b = {0.0f, 0.0f, 0.0f};
         b.x = cp1->x;
         b.z = cp1->z;
-        if (g_playerRenderObj->IsForwardDotBelowThreshold(&a, &b) == 1) {
+        if (g_playerRenderObj->IsBehind(&a, &b) == 1) {
             reverseFlag->SetReversing(1);
             stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
@@ -945,7 +945,7 @@ int clGameBattle::Update()
                     Vec q = {0.0f, 0.0f, 0.0f};
                     q.x = c1->x;
                     q.z = c1->z;
-                    if (render->IsForwardDotBelowThreshold(&p, &q) == 1) {
+                    if (render->IsBehind(&p, &q) == 1) {
                         RaceVoice_TickOvertakeTimer(render->raceSlot);
                     } else {
                         RaceVoice_ResetOvertakeCountdown(render->raceSlot);
@@ -1204,7 +1204,7 @@ void clGameBattle::Draw()
             }
             hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_currentLap < g_totalLaps + 1) {
-                g_itemSelects[g_vsMyPcb]->DrawUIHelperIfActive();
+                g_itemSelects[g_vsMyPcb]->DrawHud();
             }
             hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);

@@ -71,7 +71,6 @@ static const float amplitude[BUBBLE_SIZES] = {2.0f, 1.5f, 1.0f};
 static const float fadeStart[BUBBLE_SIZES] = {60.0f, 90.0f, 120.0f};
 static const float fadeEnd[BUBBLE_SIZES] = {90.0f, 120.0f, 150.0f};
 static const char *sJointName = "RB_road_rb_bubble_joint";
-static const Vec origin = {0.0f, 0.0f, 0.0f};
 
 struct BubbleEmitter {
     HSD_JObj *joint;
@@ -216,7 +215,7 @@ void clRBBubble::Update() {
         return;
     }
     camera->GetEyePosition(&eye);
-    Vec nearest = origin;
+    Vec nearest = {0.0f, 0.0f, 0.0f};
     best = -1.0f;
     for (int i = 0; i < count; i++) {
         BubbleEmitter *e = &emitters[i];

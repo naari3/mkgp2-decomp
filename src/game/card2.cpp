@@ -5,7 +5,7 @@
  * stand in reverse address order (Reset first, GetCoinMilage last). The data
  * keeps its parse order: the item grant tables with the unit's pool (.rodata
  * 0x8039C718), the default player names, PlayerData::Construct's {0,0,0}
- * template, then the card field tables. The functions keep C linkage.
+ * template, then the card field tables. The free functions keep C linkage.
  * PlayerDataCard.cpp before it reads the same pools, but the GC/1.2.5n unit
  * PlayerData_AllCupsCleared3rd sits between the two.
  */
@@ -17,6 +17,10 @@ extern "C" {
 
 #define PAIR(a, b) (p->unlockFlags[a] == 1 && p->unlockFlags[b] == 1)
 
+/* Counts each item that has two unlock slots once when both are set: the
+ * slots 0x3D/0x3E, 0x3F/0x40, 0x41/0x42, 0x43/0x44 and 0x64/0x65 hold the
+ * M and L forms of the hammer, block, special coin, fire ball and the
+ * plain and W pikopiko hammer (kItemBaseIdTable). */
 static inline int ExcludePairs(PlayerData *p, int n) {
     if (PAIR(0x3D, 0x3E)) {
         n--;
@@ -159,133 +163,134 @@ extern const int kItemBaseIdTable[PLAYERDATA_ITEM_COUNT] = {
     ITEM_TIBIKKO_GUSURI,
 };
 extern const UnlockRemap kItemUnlockRemap[3] = {
-    {61, 0, 63},
-    {50, 1, 51},
-    {57, 2, 58},
+    { ITEM_MIDORI_KOURA, 0, ITEM_GOLD_KOURA },
+    { ITEM_BANANA, 1, ITEM_GOLD_BANANA },
+    { ITEM_TARAI, 2, ITEM_GOLD_TARAI },
 };
 SHARED_STATIC const UnlockGrant kItemUnlockGrants[120] = {
-    {36, 60, 49, -1, -1},
-    {95, 67, 53, -1, -1},
-    {96, 67, 53, -1, -1},
-    {96, 68, 53, -1, -1},
-    {95, 68, 53, -1, -1},
-    {2, 61, 50, -1, -1},
-    {1, 61, 50, -1, -1},
-    {1, 62, 50, -1, -1},
-    {2, 62, 50, -1, -1},
-    {68, 63, 51, -1, -1},
-    {67, 63, 51, -1, -1},
-    {67, 64, 51, -1, -1},
-    {68, 64, 51, -1, -1},
-    {38, 65, 52, -1, -1},
-    {37, 65, 52, -1, -1},
-    {37, 66, 52, -1, -1},
-    {38, 66, 52, -1, -1},
-    {77, 69, 54, -1, -1},
-    {117, 73, 58, -1, -1},
-    {11, 70, 55, -1, -1},
-    {81, 71, 56, -1, -1},
-    {13, 72, 57, -1, -1},
-    {76, 74, 59, -1, -1},
-    {120, 78, 63, -1, -1},
-    {10, 75, 60, -1, -1},
-    {86, 76, 61, -1, -1},
-    {12, 77, 62, -1, -1},
-    {66, 79, 64, -1, -1},
-    {65, 83, 68, -1, -1},
-    {18, 80, 65, -1, -1},
-    {111, 81, 66, -1, -1},
-    {20, 82, 67, -1, -1},
-    {59, 84, 69, -1, -1},
-    {71, 88, 73, -1, -1},
-    {3, 85, 70, -1, -1},
-    {88, 86, 71, -1, -1},
-    {24, 87, 72, -1, -1},
-    {72, 89, 74, -1, -1},
-    {55, 93, 78, -1, -1},
-    {6, 90, 75, -1, -1},
-    {52, 91, 76, -1, -1},
-    {19, 92, 77, -1, -1},
-    {42, 94, 79, -1, -1},
-    {56, 98, 83, -1, -1},
-    {9, 95, 80, -1, -1},
-    {119, 96, 81, -1, -1},
-    {17, 97, 82, -1, -1},
-    {122, 99, 84, -1, -1},
-    {118, 104, 88, -1, -1},
-    {4, 100, 85, -1, -1},
-    {5, 100, 85, -1, -1},
-    {5, 101, 85, -1, -1},
-    {4, 101, 85, -1, -1},
-    {97, 102, 86, -1, -1},
-    {39, 103, 87, -1, -1},
-    {107, 105, 89, -1, -1},
-    {106, 109, 93, -1, -1},
-    {7, 106, 90, -1, -1},
-    {121, 107, 91, -1, -1},
-    {15, 108, 92, -1, -1},
-    {33, 110, 94, -1, -1},
-    {136, 111, 95, -1, -1},
-    {137, 112, 96, -1, -1},
-    {138, 113, 97, -1, -1},
-    {139, 114, 98, -1, -1},
-    {140, 115, 99, -1, -1},
-    {142, 116, 100, -1, -1},
-    {143, 117, 101, -1, -1},
-    {144, 118, 102, -1, -1},
-    {145, 119, 103, -1, -1},
-    {146, 120, 104, -1, -1},
-    {63, 6, 0, -1, -1},
-    {51, 8, 1, -1, -1},
-    {58, 0, 2, -1, -1},
-    {115, 14, 3, -1, -1},
-    {113, 15, 4, -1, -1},
-    {60, 16, 5, -1, -1},
-    {44, 17, 6, -1, -1},
-    {62, 18, 7, -1, -1},
-    {34, 19, 8, -1, -1},
-    {155, 20, 9, -1, -1},
-    {29, 21, 10, -1, -1},
-    {105, 22, 11, -1, -1},
-    {64, 23, 12, -1, -1},
-    {108, 24, 13, -1, -1},
-    {82, 25, 14, -1, -1},
-    {49, 26, 15, -1, -1},
-    {150, 27, 16, -1, -1},
-    {25, 28, 17, -1, -1},
-    {48, 29, 18, -1, -1},
-    {114, 30, 19, -1, -1},
-    {109, 31, 20, -1, -1},
-    {28, 32, 21, -1, -1},
-    {89, 33, 22, -1, -1},
-    {116, 34, 23, -1, -1},
-    {110, 35, 24, -1, -1},
-    {35, 36, 25, -1, -1},
-    {85, 37, 26, -1, -1},
-    {148, 38, 27, -1, -1},
-    {147, 39, 28, -1, -1},
-    {149, 40, 29, -1, -1},
-    {153, 41, 30, -1, -1},
-    {152, 42, 31, -1, -1},
-    {157, 43, 32, -1, -1},
-    {151, 44, 33, -1, -1},
-    {154, 45, 34, -1, -1},
-    {123, 46, 35, -1, -1},
-    {124, 47, 36, -1, -1},
-    {127, 48, 37, -1, -1},
-    {128, 49, 38, -1, -1},
-    {129, 50, 39, -1, -1},
-    {126, 51, 40, -1, -1},
-    {130, 52, 41, -1, -1},
-    {131, 53, 42, -1, -1},
-    {132, 54, 43, -1, -1},
-    {134, 55, 44, -1, -1},
-    {135, 56, 45, -1, -1},
-    {133, 57, 46, -1, -1},
-    {94, 58, 47, -1, -1},
-    {47, 59, 48, -1, -1},
+    { ITEM_STAR, 60, 49, -1, -1 },
+    { ITEM_FIRE_BALL_M, 67, 53, -1, -1 },
+    { ITEM_FIRE_BALL_L, 67, 53, -1, -1 },
+    { ITEM_FIRE_BALL_L, 68, 53, -1, -1 },
+    { ITEM_FIRE_BALL_M, 68, 53, -1, -1 },
+    { ITEM_HAMMER_M, 61, 50, -1, -1 },
+    { ITEM_HAMMER_L, 61, 50, -1, -1 },
+    { ITEM_HAMMER_L, 62, 50, -1, -1 },
+    { ITEM_HAMMER_M, 62, 50, -1, -1 },
+    { ITEM_BLOCK_M, 63, 51, -1, -1 },
+    { ITEM_BLOCK_L, 63, 51, -1, -1 },
+    { ITEM_BLOCK_L, 64, 51, -1, -1 },
+    { ITEM_BLOCK_M, 64, 51, -1, -1 },
+    { ITEM_SPECIAL_COIN_M, 65, 52, -1, -1 },
+    { ITEM_SPECIAL_COIN_L, 65, 52, -1, -1 },
+    { ITEM_SPECIAL_COIN_L, 66, 52, -1, -1 },
+    { ITEM_SPECIAL_COIN_M, 66, 52, -1, -1 },
+    { ITEM_WANWAN, 69, 54, -1, -1 },
+    { ITEM_HANAKUSO_BAKUDAN, 73, 58, -1, -1 },
+    { ITEM_BIYOYON_PUNCH, 70, 55, -1, -1 },
+    { ITEM_ONARA, 71, 56, -1, -1 },
+    { ITEM_NINNIKU, 72, 57, -1, -1 },
+    { ITEM_BOM_HEI, 74, 59, -1, -1 },
+    { ITEM_PRINCESS_BIRD, 78, 63, -1, -1 },
+    { ITEM_FRYING_PAN, 75, 60, -1, -1 },
+    { ITEM_PAKKUN_FLOWER, 76, 61, -1, -1 },
+    { ITEM_CAKE, 77, 62, -1, -1 },
+    { ITEM_HEART, 79, 64, -1, -1 },
+    { ITEM_KUPPA_NO_KOURA, 83, 68, -1, -1 },
+    { ITEM_HONOO_NO_MOTO, 80, 65, -1, -1 },
+    { ITEM_KILLER_2, 81, 66, -1, -1 },
+    { ITEM_NIKU, 82, 67, -1, -1 },
+    { ITEM_DOSSUN, 84, 69, -1, -1 },
+    { ITEM_DOKU_KINOKO, 88, 73, -1, -1 },
+    { ITEM_KINOKO_HAMMER, 85, 70, -1, -1 },
+    { ITEM_KINOKO_NO_KONA, 86, 71, -1, -1 },
+    { ITEM_GENKI_KINOKO, 87, 72, -1, -1 },
+    { ITEM_GENKAKU_KINOKO, 89, 74, -1, -1 },
+    { ITEM_TARU, 93, 78, -1, -1 },
+    { ITEM_10T_HAMMER, 90, 75, -1, -1 },
+    { ITEM_JUMBO_BANANA, 91, 76, -1, -1 },
+    { ITEM_OISII_BANANA, 92, 77, -1, -1 },
+    { ITEM_CONGA, 94, 79, -1, -1 },
+    { ITEM_GOROGOR_TAMAGO, 98, 83, -1, -1 },
+    { ITEM_HARISEN, 95, 80, -1, -1 },
+    { ITEM_NAZO_NO_TAMAGO, 96, 81, -1, -1 },
+    { ITEM_MELON, 97, 82, -1, -1 },
+    { ITEM_BERO, 99, 84, -1, -1 },
+    { ITEM_POOKA, 104, 88, -1, -1 },
+    { ITEM_PIKOPIKO_HAMMER, 100, 85, -1, -1 },
+    { ITEM_PIKOPIKO_HAMMER_W, 100, 85, -1, -1 },
+    { ITEM_PIKOPIKO_HAMMER_W, 101, 85, -1, -1 },
+    { ITEM_PIKOPIKO_HAMMER, 101, 85, -1, -1 },
+    { ITEM_RARRY_X, 102, 86, -1, -1 },
+    { ITEM_FAIRY, 103, 87, -1, -1 },
+    { ITEM_BOSS_GARAGA, 105, 89, -1, -1 },
+    { ITEM_PETIT_MONSTER, 109, 93, -1, -1 },
+    { ITEM_MONSTER_HAMMER, 106, 90, -1, -1 },
+    { ITEM_BIKUURI_BALL, 107, 91, -1, -1 },
+    { ITEM_MONSTER_ESA, 108, 92, -1, -1 },
+    { ITEM_REIKONKA, 110, 94, -1, -1 },
+    { ITEM_HIGE_MISSILE, 111, 95, -1, -1 },
+    { ITEM_SPANNER, 112, 96, -1, -1 },
+    { ITEM_NISE_MARIO_COIN, 113, 97, -1, -1 },
+    { ITEM_EIYO_DRINK, 114, 98, -1, -1 },
+    { ITEM_UNIBO, 115, 99, -1, -1 },
+    { ITEM_MAME_BLOCK, 116, 100, -1, -1 },
+    { ITEM_DODEKA_ENPITU, 117, 101, -1, -1 },
+    { ITEM_BAGUBAGUTI, 118, 102, -1, -1 },
+    { ITEM_MAME_DRINK, 119, 103, -1, -1 },
+    { ITEM_TIBIKKO_GUSURI, 120, 104, -1, -1 },
+    { ITEM_GOLD_KOURA, 6, 0, -1, -1 },
+    { ITEM_GOLD_BANANA, 8, 1, -1, -1 },
+    { ITEM_GOLD_TARAI, 0, 2, -1, -1 },
+    { ITEM_AMA_GUMO, 14, 3, -1, -1 },
+    { ITEM_RAI_UN, 15, 4, -1, -1 },
+    { ITEM_ONCHI_SPEAKER, 16, 5, -1, -1 },
+    { ITEM_KLAXON, 17, 6, -1, -1 },
+    { ITEM_BLACK_KOURA, 18, 7, -1, -1 },
+    { ITEM_SHIELD, 19, 8, -1, -1 },
+    { ITEM_BANANA_TRAIN, 20, 9, -1, -1 },
+    { ITEM_HEAVY_KINOKO, 21, 10, -1, -1 },
+    { ITEM_KANNSYAKU_DAMA, 22, 11, -1, -1 },
+    { ITEM_ENRAKU, 23, 12, -1, -1 },
+    { ITEM_BANANA_HOU_2, 24, 13, -1, -1 },
+    { ITEM_HIGH_BEAM, 25, 14, -1, -1 },
+    { ITEM_MEMAI_KIN, 26, 15, -1, -1 },
+    { ITEM_NEZUMI_BAKUDAN, 27, 16, -1, -1 },
+    { ITEM_KYODAIKA_KINOKO, 28, 17, -1, -1 },
+    { ITEM_HANDLE_KIN, 29, 18, -1, -1 },
+    { ITEM_YUKI_GUMO, 30, 19, -1, -1 },
+    { ITEM_DOKU_BANANA_HOU_2, 31, 20, -1, -1 },
+    { ITEM_TOUMEI_KINOKO, 32, 21, -1, -1 },
+    { ITEM_JUMP_FUUIN_MISILE, 33, 22, -1, -1 },
+    { ITEM_ITEM_FUUIN_MISILE, 34, 23, -1, -1 },
+    { ITEM_KINOKO_HOU_2, 35, 24, -1, -1 },
+    { ITEM_HANSYA_SHIELD, 36, 25, -1, -1 },
+    { ITEM_RAKUGAKI_PEN, 37, 26, -1, -1 },
+    { ITEM_OJAMA_FRAME, 38, 27, -1, -1 },
+    { ITEM_KAMEN, 39, 28, -1, -1 },
+    { ITEM_USA_MIMI, 40, 29, -1, -1 },
+    { ITEM_SUPER_STAR, 41, 30, -1, -1 },
+    { ITEM_GUNYA_GUMMI, 42, 31, -1, -1 },
+    { ITEM_PUMP, 43, 32, -1, -1 },
+    { ITEM_BIKURI_HAKO, 44, 33, -1, -1 },
+    { ITEM_MAGNET, 45, 34, -1, -1 },
+    { ITEM_TRIPLE_SHELL, 46, 35, -1, -1 },
+    { ITEM_TRIPLE_BANANA, 47, 36, -1, -1 },
+    { ITEM_TRIPLE_TARAI, 48, 37, -1, -1 },
+    { ITEM_TRIPLE_ENMAKU, 49, 38, -1, -1 },
+    { ITEM_TRIPLE_TERESA, 50, 39, -1, -1 },
+    { ITEM_TRIPLE_PIE, 51, 40, -1, -1 },
+    { ITEM_TRIPLE_GABYOU, 52, 41, -1, -1 },
+    { ITEM_TRIPLE_KAKUKAKU_TIYA, 53, 42, -1, -1 },
+    { ITEM_TRIPLE_HARISENBON, 54, 43, -1, -1 },
+    { ITEM_TRIPLE_TATUMAKI, 55, 44, -1, -1 },
+    { ITEM_TRIPLE_KURO_KOURA, 56, 45, -1, -1 },
+    { ITEM_TRIPLE_RAKUGAKI_PEN, 57, 46, -1, -1 },
+    { ITEM_WARAI_BUKURO, 58, 47, -1, -1 },
+    { ITEM_JIGEN_BAKUDAN_BIG, 59, 48, -1, -1 },
 };
 #include "game/PlayStats.h"
+/* ExcludePairs above, written out. */
 static inline int ExcludePairsFlags(PlayerData *p, int n) {
     if (p->unlockFlags[0x3D] == 1 && p->unlockFlags[0x3E] == 1) {
         n--;
@@ -353,6 +358,9 @@ static inline int CheckRemapBytes(PlayerData *self, const UnlockRemap *r, int id
 #include "game/clGame.h"
 #include "game/types/BackupData.h"
 
+/* How far the current class (g_ccClass) is through all eight cup rows:
+ * 1 once every row has its round 3 cleared (cupRank 4), 2 once every row
+ * has round 7 cleared (cupRank 9), else 0. */
 static inline int CompletionStage(void) {
     int stage = 0;
     int count = 0;
@@ -378,6 +386,8 @@ static inline int CompletionStage(void) {
     }
     return stage;
 }
+/* The cup's round 3, its last front round, is cleared (cupRank 4), as
+ * PlayerData_HasReachedRound(p, cc, cup, 3). */
 static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
     int rank;
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
@@ -397,6 +407,8 @@ static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
     }
     return 0;
 }
+/* Every cup but CUP_RB has its round 3 cleared in class cc; the callers
+ * then set g_allCupsComplete[cc]. */
 static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
     unsigned char all = 1;
     int cup;
@@ -776,7 +788,8 @@ void PlayerData::SetMissGp() {
 }
 
 /* The course index runs over the whole [cup][reverse * 2 + long] table of the
- * class, so the cup is left at 0 below. */
+ * class, so the cup is left at 0 below. Only 100cc and 150cc have a row
+ * (row = cc - 1); a 50cc race marks nothing. MarkCourseVisited is the same. */
 void PlayerData::MarkCourseCompleted() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;

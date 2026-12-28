@@ -211,20 +211,20 @@ inline int ItemEffectTable::ApplyTableEffect(int itemId, ItemObject *itemObj, in
 /* GC/2.6 (TU setting) hoists the desc->laneIdx load into the prologue. */
 inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration) { /* 0x800502F0 size:0x120 */
     clCarObject *owner;
-    struct clEffectSteering *effectState;
+    struct clEffectSteering *steering;
     struct clEffectSpeed *speedEffect;
     int id;
     ItemEffectLane *lane;
     speedEffect = this->speed;
     lane = &this->lanes[desc->laneIdx];
-    effectState = this->steering;
+    steering = this->steering;
     owner = this->owner;
     id = lane->itemId;
     if (id >= 0) {
         owner->tornado.get()->ClearItemVisual(id);
         owner->audio.get()->StopSEByItemId(id);
         owner->driver->itemBus->ApplyItemEventClear(id);
-        effectState->ReleaseAndClear();
+        steering->ReleaseAndClear();
         speedEffect->Stop();
         owner->camera.get()->SetHeightOffset(0.0f);
         lane->itemId = -1;
@@ -243,7 +243,7 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
     return 0;
 }
 
-inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned char kind, struct clEffectSteering *effectState, struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration, float intensity) { /* 0x80050410 size:0x53C */
+inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned char kind, struct clEffectSteering *steering, struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration, float intensity) { /* 0x80050410 size:0x53C */
     ItemEffectLane *lane = lane_;
 
     lane->itemId = itemId;
@@ -328,31 +328,31 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
             float prod = scale * blendv;
             switch (steer) {
             case ITEMSTEER_LOCK:
-                effectState->InitForLock(d2->steerDuration, prod);
+                steering->InitForLock(d2->steerDuration, prod);
                 break;
             case ITEMSTEER_VIBRATE:
-                effectState->InitForVibrate(d2->steerDuration, prod, d2->steerArg1);
+                steering->InitForVibrate(d2->steerDuration, prod, d2->steerArg1);
                 break;
             case ITEMSTEER_VIBRATE_UNTIMED:
-                effectState->InitForVibrate_Untimed(d2->steerDuration, prod);
+                steering->InitForVibrate_Untimed(d2->steerDuration, prod);
                 break;
             case ITEMSTEER_VISCOSITY_UNIFORM:
-                effectState->InitForViscosity_Uniform(d2->steerDuration, prod, d2->steerArg1);
+                steering->InitForViscosity_Uniform(d2->steerDuration, prod, d2->steerArg1);
                 break;
             case ITEMSTEER_VISCOSITY:
-                effectState->InitForViscosity(d2->steerDuration, prod, d2->steerArg1, d2->steerArg2, d2->steerArg3, d2->steerArg4);
+                steering->InitForViscosity(d2->steerDuration, prod, d2->steerArg1, d2->steerArg2, d2->steerArg3, d2->steerArg4);
                 break;
             case ITEMSTEER_SPLIT:
-                effectState->InitForSplit((int)scale, d2->steerDuration);
+                steering->InitForSplit((int)scale, d2->steerDuration);
                 break;
             case ITEMSTEER_SHAKE:
-                effectState->InitForShake(d2->steerDuration, prod, d2->steerArg1, d2->steerArg2);
+                steering->InitForShake(d2->steerDuration, prod, d2->steerArg1, d2->steerArg2);
                 break;
             case ITEMSTEER_SCALE:
-                effectState->InitForScale(d2->steerDuration, scale);
+                steering->InitForScale(d2->steerDuration, scale);
                 break;
             case ITEMSTEER_DELAY:
-                effectState->InitForDelay((int)scale, d2->steerDuration);
+                steering->InitForDelay((int)scale, d2->steerDuration);
                 break;
             }
         }
@@ -401,7 +401,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
             ItemObject *io = lane->itemObj;
             ItemEffectApplyFn fnp = d5->onApply;
             if (fnp != 0) {
-                fnp(d5, owner, effectState, speedEffect, io, kind, 1);
+                fnp(d5, owner, steering, speedEffect, io, kind, 1);
             }
         }
     }
@@ -640,7 +640,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
     }
 }
 
-int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x8005125C size:0x88 */
+int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x8005125C size:0x88 */
     if (isPrimary == 0) {
         return desc->itemId;
     }
@@ -654,7 +654,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
     /* target falls off without a return value on this path (r3 garbage) */
 }
 
-int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
+int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
     if (isPrimary == 0) {
         return desc->itemId;
     }
@@ -680,7 +680,7 @@ int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCa
 }
 
 /* The klaxon (ITEM_KLAXON) makes the kart jump. */
-int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
+int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
     if (isPrimary == 1) {
         if (owner->movement.get()->TryJump(1.0f) != 0) {
             clRankLog *stats;

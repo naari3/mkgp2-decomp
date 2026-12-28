@@ -4,6 +4,7 @@
  * clFaceEffect plays that reaction. Built with -inline deferred, so the
  * functions come out in reverse source order: clFRnkDisp::UpdateReaction,
  * the first in .text, is the last function of the file. */
+#include "game/ItemEffectFlags.h"
 #include "game/types/clFRnkDisp.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/clCarObject.h"
@@ -267,7 +268,7 @@ static inline unsigned char TestBusFlag(ItemEffectBus *status, unsigned long lon
     return hit;
 }
 static inline unsigned char ReactionChanged(ItemEffectBus *status, int reaction) {
-    unsigned char changed = TestBusFlag(status, 0x10000ULL);
+    unsigned char changed = TestBusFlag(status, ITEMFX_ITEM_STRUCK);
     if (changed) {
         changed = reaction != -1;
     }
@@ -276,30 +277,30 @@ static inline unsigned char ReactionChanged(ItemEffectBus *status, int reaction)
 void clFRnkDisp::UpdateReaction() {
     ItemEffectBus *status = render->itemBus;
     int reaction = -1;
-    if (TestBusFlag(status, 0x800000000ULL)) {
+    if (TestBusFlag(status, ITEMFX_RAKUGAKI)) {
         reaction = 0;
-    } else if (status->mask & 0x1000000000ULL) {
+    } else if (status->mask & ITEMFX_HANAKUSO) {
         reaction = 4;
-    } else if (status->mask & 0x200ULL) {
+    } else if (status->mask & ITEMFX_PIE) {
         reaction = 2;
-    } else if (status->mask & 0x80000000000ULL) {
+    } else if (status->mask & ITEMFX_PUMP_HIT) {
         reaction = 3;
-    } else if (status->mask & 0x4000000000000ULL) {
+    } else if (status->mask & ITEMFX_HIGE_MISSILE) {
         reaction = 5;
-    } else if (status->mask & 0x8000000000000ULL) {
+    } else if (status->mask & ITEMFX_DODEKA_ENPITU) {
         reaction = 6;
-    } else if (status->mask & 0x10000000000000ULL) {
+    } else if (status->mask & ITEMFX_KAMEN) {
         int n = render->GetHitFaceVariant();
         if (n < 0) {
             reaction = 7;
         } else {
             reaction = n + 7;
         }
-    } else if (status->mask & 0x100000ULL) {
+    } else if (status->mask & ITEMFX_AMA_GUMO) {
         reaction = -2;
-    } else if (status->mask & 0x200000ULL) {
+    } else if (status->mask & ITEMFX_RAI_UN) {
         reaction = -2;
-    } else if (status->mask & 0x400000ULL) {
+    } else if (status->mask & ITEMFX_YUKI_GUMO) {
         reaction = -2;
     }
     unsigned char changed = ReactionChanged(status, reaction);

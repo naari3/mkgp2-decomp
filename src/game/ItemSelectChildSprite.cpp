@@ -1,4 +1,5 @@
 /* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
+#include "game/ItemEffectFlags.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
@@ -200,7 +201,7 @@ void ItemSelectChildSprite::Draw() {
 }
 
 static inline unsigned char HasOverlayFlag(ItemEffectBus *status) {
-    if ((status->mask & 0x40000000ULL) == 0) {
+    if ((status->mask & ITEMFX_ITEM_FUUIN) == 0) {
         return 0;
     }
     return 1;

@@ -7956,6 +7956,7 @@ const pointer / const reference / value for parameters and locals):
 | ClSound SoundQueue_Push | 324 | 84 lines |
 | KartMovement_Init without the unroll limit: product as a function, a member, with the source pointer passed in | 4600 | 20 lines: the row pointer is set after the two trig calls (r7), the target has it before them (r30) |
 | clDNStartDino Hinoko::Spawn: the step per component as an inline (value, reference and pointer parameters) | 3800 | 12 lines: the product takes the velocity's register, not the scale's |
+| clDNStartDino Hinoko::Spawn, random forms compiled alone (12-28, about 100,000: vector class operators, references, by-value copies of the scale, helpers with value and `const float &` parameters, order of the loads and stores) | as in the unit | literals: 16 words at best (`r = Rand(); r -= 0.5f; velocityZ = r * 0.7f + dir.z`, the constants take f1/f2 where the target has f4/f5); named constants without the cast: 11 |
 | car.cpp MainUpdate without inline_max_size | 6000 | 8 lines (order of three adds) or 20 (one register), see the comment on the mark |
 | EnmyFaceEffect DrawPoly without its two pragmas, one vertex inline | 160 | same length; 144 lines with the registers masked (the loads of one vertex move ahead of the stores of the one before) |
 | clMrrDisp2 CalcCenter projection copy (lane 1) | 1556 | 12 lines (end.y / end.z in f6/f7 swapped) |
@@ -14692,3 +14693,36 @@ Still open with this, best plain form so far:
   table defined there: move the table's definition to the strings (clGame's
   daytime labels, clFlowBtPlease's and CoinMilage's names, each nsWakeup
   checker's texts in its own header).
+
+### A const table copied whole into a local is the local's initializer (12-28)
+
+`static const Vec sZero = {..};` with one use, `Vec pos = sZero;` (or
+`*(const X *)table`), is a local array or struct with its own initializer.
+Written that way the compiler places the data at the same address when the
+function comes in the right order: done in clFlowChara (captions; the stat
+cells behind them are a function-local `static const int[]`), clCSScenePlayDemo,
+DokuKinokoItem and clRBBubble. It does not fit where the unit's strings follow
+the table (Item_KartPart, Item_Kumo, RakugakiPenItem, Item, CoinMilage: the
+initializers come out behind them) nor in playcamera (Tick's zero stands in
+front of GetOffset's), TaraiItem and Item_WaraiBukuro (another table of a
+different function is on the wrong side): those stay at file scope.
+
+### One local used again for the next call is not the same as two (12-28)
+
+clEzNamCam2's constructor places two labels, `SetPos(table[0], table[1])` and
+`SetPos(table[2], table[3])`; the target loads Y before X for the first. One
+`float y;` assigned before each of the two calls gives it; a new local per
+call, or one assigned once, is folded into the call and X comes first. A load
+that needs `y = y;` or a volatile read to keep its place is a sign of a local
+that the original assigned again further down: look for the second assignment.
+
+### Measure an old natural form again before looking for a new one (12-28)
+
+RIRival's constructor carried a permuter form with two volatile accesses and
+several thousand recorded tries. Today the plain statements (`holdFrames =
+info->holdFrames; itemCooldown = info->itemCooldown; if (course->driftBoost >
+0.0f) ...`) give the target's code: what decided it changed in the meantime
+with the types and headers around it (the exact change was not looked for).
+With the zero a literal again the unit owns its pool, 0x806D7380..0x806D73E0.
+So `natural:` lines in fakematch comments go stale; run them through
+tools/helpers/natdiff.py first.

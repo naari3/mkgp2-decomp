@@ -339,14 +339,13 @@ clEzTopForText::clEzTopForText() {
 void clEzTopForText::Destroy() { delete this; }
 
 extern "C" {
-/* fakematch (assumed object): the .sdata2 run puts "BATTLE" right after
- * "REVERSE", ahead of the class names, while kEzGameModeNames, which uses
- * it, comes after the item names. Literals are pooled, so an object
- * between the direction and the class tables named "BATTLE" first; nothing
- * reads that object and the linker dropped it. kEzBattleName stands in for
- * it (name and type are not known). natural: that object as it was. */
 const char *kEzDirectionNames[2] = {"STRAIGHT", "REVERSE"};
-const char *kEzBattleName = "BATTLE";
+/* ASSUMED: a table nothing reads. "BATTLE" stands in .sdata2 between the
+ * directions and the classes, although the game modes further down are the
+ * first to use it, so a table here named it before them. The compiler drops an
+ * unused static table; its other entries, if any, are strings that stand
+ * further down too or are not kept. */
+static const char *kEzBattleNames[1] = {"BATTLE"};
 const char *kEzClassNames[3] = {" 50cc", "100cc", "150cc"};
 const char *kEzKartTypeNames[4] = {"NORMAL", "GOLD", "ORIGINAL", "ORIGINAL ENHANCED"};
 const char *kEzTimeCountNames[2] = {"OFF", "ON"};

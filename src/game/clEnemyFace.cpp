@@ -2,6 +2,7 @@
  * .text is TireSprite.cpp.
  * Built with -inline deferred: the definitions are in the reverse of their
  * .text order. */
+#include "game/ItemEffectFlags.h"
 #include "game/types/clEnemyFace.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCamera.h"
@@ -11,7 +12,7 @@
 clEFace3D::~clEFace3D() { delete model; }
 
 FaceRequest g_enemyFaceRequests[4];
-static inline unsigned char FaceHidden(KartDriver *k) { return (k->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1; }
+static inline unsigned char FaceHidden(KartDriver *k) { return (k->itemBus->mask & ITEMFX_INVISIBLE) == 0 ? 0 : 1; }
 
 static inline void FaceScale(clEFacePoly *model, float scale) {
     model->scale = scale;

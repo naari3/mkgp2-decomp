@@ -88,6 +88,7 @@ struct PlayerData {
     void SetLastCharacter(int character); /* out of range (0..12) stores 0 */
     void IncStreak();
     int GetCupRank(int cc, int cup);
+    /* 150cc: the cup's round 3 (round 7 with ura set) is cleared */
     unsigned char IsCupCleared150(int cup, int ura);
     unsigned char FromLegacyCard(struct LegacyCardData *card);
     void Reset(unsigned char updateCardUse);

@@ -2486,7 +2486,7 @@ static const DemoPhase g_salesCameraKeys[10] = {
     {240.0f, 9},
 };
 /* Nothing reads it. */
-static const char sDemoArchive[] = "DN_stadium_short_a.dat";
+static const char *sDemoArchive = "DN_stadium_short_a.dat";
 
 inline void clCSPartsSales::Draw() {
     if (this->active && this->cam->Ready()) {

@@ -82,7 +82,7 @@ void clENo3D::SetPos(const float *p) {
 void clENo3D::Draw() {
     if (enabled) {
         unsigned char hidden;
-        if ((kart->itemBus->mask & 0x8000000000ULL) == 0) {
+        if ((kart->itemBus->mask & ITEMFX_INVISIBLE) == 0) {
             hidden = 0;
         } else {
             hidden = 1;
@@ -165,7 +165,7 @@ void clEName3D::SetPos(const float *v) {
 void clEName3D::Draw() {
     unsigned char hidden;
     float s = 1.5300002f * scale;
-    if ((kart->itemBus->mask & 0x8000000000ULL) == 0) {
+    if ((kart->itemBus->mask & ITEMFX_INVISIBLE) == 0) {
         hidden = 0;
     } else {
         hidden = 1;

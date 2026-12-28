@@ -10,7 +10,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata2_806D51BC | 73 | 0 | DrawEffectKartFx 73 |
 | sdata2_806D52E0 | 56 | 0 | DrawEffectKartFx 56 |
 | sdata2_806D7048 | 28 | 0 | clCGameDK 28 |
-| sdata2_806D7380 | 22 | 0 | RivalRun 22 |
 | sdata2_806D8798 | 50 | 0 | resultscene/resultscene_nm1 50, BattleContinueScene 26, CardCreditFlow 26, clCSSceneAccoladeTA 26, clCSSceneNextRaceBT 26, clFlowCard 26 |
 | sdata2_806D9960 | 82 | 0 | clFlowCard 73, clFlowEntry 9 |
 | sdata2_806DA080 | 21 | 0 | PlayerData 18, PlayerDataCard 13 |

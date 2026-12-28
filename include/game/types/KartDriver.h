@@ -87,8 +87,8 @@ struct KartDriver {
     /* 0x1E0 */ float animFrame;  /* GabyouItem takes it as the hand animation frame (60 per cycle); the item effect stages advance it by dt */
     /* 0x1E4 */ float frameEnd;  /* 60 at Init; animFrame + 2 when an item stage starts */
     /* 0x1E8 */ int visible;  /* -1 at Init */
-    /* 0x1EC */ int previousState;
-    /* 0x1F0 */ int currentState;
+    /* 0x1EC */ int previousState;  /* enum KartAnimId, the animation before currentState */
+    /* 0x1F0 */ int currentState;  /* enum KartAnimId (SetAnimState) */
     /* 0x1F4 */ int slot;  /* also: eventType, id */
     /* 0x1F8 */ int chara;  /* also: characterId, chr, kind */
     /* 0x1FC */ unsigned char pad_1FC[0x8];
@@ -108,12 +108,12 @@ struct KartDriver {
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
     /* 0x24C */ int lapSegment;  /* which of the two alternating paths (cup 7) the kart is on; KartDriver::ToggleLapSegment flips it, PathManager, clCGameRB and clCrsDisp read it */
     /* 0x250 */ unsigned char pad_250[0x40];
-    /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and KartDriver::HandleStar also count it down */
-    /* 0x294 */ float stageLength;  /* item effect stage length (KartDriver::TickEffectStage_b) */
+    /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and KartDriver::TickKlaxon also count it down */
+    /* 0x294 */ float stageLength;  /* item effect stage length (KartDriver::TickHammerAttack) */
     /* 0x298 */ unsigned char stageArmed;
     /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */
     /* 0x2A0 */ float stageTimer;  /* item effect stage timer, advanced by dt */
-    /* 0x2A4 */ int hitDir;
+    /* 0x2A4 */ int holdPose;  /* how the held item is held, an offset into the KartAnimId groups: 0 empty hands, 1 open hand (PA, items with throwType 0), 2 fist (GOO), 3 the FART poses (Wario fart, DK jumbo banana, Yoshi tongue), 4 the PICK poses (Wario nose bomb) */
     /* 0x2A8 */ signed char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */
     /* 0x2A9 */ signed char lastFace;  /* -1 at Init */
     /* 0x2AC */ int participantIndex;
@@ -131,19 +131,19 @@ struct KartDriver {
     /* 0x2CC */ int coins;  /* also: section */
     /* 0x2D0 */ unsigned char localPlayer;  /* 1: the kart this cabinet drives (raceSlot == g_kartStartSlot); was forceDraw. Coin.h: human, RaceSound: player */
     /* 0x2D4 */ float turnTransition;  /* 1 at Init; turnTransition/turnBank: KartDriver::ItemStateMachine */
-    /* 0x2D8 */ int turnBank;    /* 5 at Init */
+    /* 0x2D8 */ int turnBank;  /* the steering pose group last drawn: KARTANIM_TAMB_CEN (Init), _TAMB_L, _TAMB_R or HANDLE */
     /* 0x2DC */ struct ISESlot *seSlots[10];  /* item effect (ISE) slots */
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
     /* 0x308 */ struct clHitReaction *hitReaction;  /* the owner's hit interface */
     /* 0x30C */ struct KartTireFX *tireFX;
-    /* 0x310 */ float starTime;  /* KartDriver::HandleStar */
-    /* 0x314 */ unsigned char starLocked;
+    /* 0x310 */ float klaxonTime;  /* frames of the klaxon left once it is first sounded (60; KartDriver::TickKlaxon) */
+    /* 0x314 */ unsigned char starLocked;  /* 1 from EquipItem until the klaxon is first sounded; TickKlaxon waits while set (a mkgp2-pc patch quotes the name) */
     /* 0x318 */ float bouncePhase;
     /* 0x31C */ float sway;
     /* 0x320 */ float swayPhase;
     /* 0x324 */ float engineRestY;  /* the engine joint's Y translation after Init (joint 8) */
     /* 0x328 */ float bodyRestY;  /* the body joint's Y translation after Init (joint 9) */
-    /* 0x32C */ struct RearTargetPicker *effectState;
+    /* 0x32C */ struct RearTargetPicker *targetPicker;
     /* 0x330 */ unsigned char pad_330[0x8];
     /* 0x338 */ float velocity[3];
     /* 0x344 */ struct ItemUseStats *itemStats;
@@ -172,7 +172,7 @@ struct KartDriver {
     int AddTireSpin(float value);
     unsigned char IsHidden();
     int Render(int mode, int context);
-    int SetEulerY_4Joints_LastMirrored(float y);
+    int SetSteerYaw(float y);
     int AddTireYaw(float value);
     int SetWheel0TranslateY(float y);
     int SetWheel1TranslateY(float y);
@@ -181,16 +181,16 @@ struct KartDriver {
     int SetTireYaw(float value);
     int SetTirePitchAndPropeller(float pitch);
     int InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int mode);
-    unsigned char IsForwardDotBelowThreshold(struct Vec *from, struct Vec *to);
-    int SetExpressionByIndex(int index);
+    unsigned char IsBehind(struct Vec *from, struct Vec *to);
+    int ShowCannonAmmo(int ammo);
     int UpdateEquipped();
-    int HandleStar(int buttons);
-    int TickEffectStage_a();
-    int HandleShell();
-    int TickEffectStage_b();
-    int TickStunStateMachine();
-    int TickTrailingFx();
-    int CleanupItem(int cleanupMode);
+    int TickKlaxon(int buttons);
+    int TickBeroAttack();
+    int TickBiyoyonPunch();
+    int TickHammerAttack();
+    int TickConga();
+    int TickHonooNoMoto();
+    int ReleaseHeldItem(int releaseMode);
     void BroadcastParamToCarAndISE(int itemId);
     void ToggleLapSegment(int segment);
     void SetRankIcon(int value);

@@ -627,7 +627,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     if (HasFlag(DriverItemBus(ThinkDriver(this))->mask, 0x80) == 1) {
         return 0;
     }
-    if (HasFlag(status->mask, 0x80) == 1) {
+    if (HasFlag(status->mask, ITEMFX_REIKONKA) == 1) {
         return 0;
     }
     DriverItemBus(ThinkDriver(this))->nextTarget = other;
@@ -649,7 +649,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     position.x += dx;
     position.y += dy;
     position.z += dz;
-    if (((status->mask & 0x20000000) != 0)) {
+    if (((status->mask & ITEMFX_INVINCIBLE) != 0)) {
         steering->ForcePosture(2);
     }
     return 1;
@@ -728,9 +728,9 @@ void clEnemyThink::UpdateItemEffects() {
     bus = this->driver->itemBus;
     if (this->cooldown > 0) {
         --this->cooldown;
-        bus->OrMask(0x80000000000000ULL);
+        bus->OrMask(ITEMFX_UNHITTABLE);
     } else {
-        bus->ClearMask(0x80000000000000ULL);
+        bus->ClearMask(ITEMFX_UNHITTABLE);
     }
     ItemDegu(this)->Tick();
     bus = this->driver->itemBus;

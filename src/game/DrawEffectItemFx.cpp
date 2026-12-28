@@ -82,7 +82,7 @@ static inline int Flash_AnimDone(DrawEffect *self) {
     return self->slot.animDone;
 }
 
-void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self);
+void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self);
 void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self);
 void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self);
 void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self);
@@ -658,7 +658,7 @@ void DrawEffect_Cb_RalySmokeSpawner_4Wheel(DrawEffect *self) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        DrawEffect *e = DrawEffect_SpawnDirect(DrawEffect_Cb_RalySmokeVariant_Tick);
+        DrawEffect *e = DrawEffect_SpawnDirect(DrawEffect_Cb_RallyXSmoke_Tick);
         if (e != 0) {
             e->variant = (signed char)i;
             Vec3_Copy(&e->pos, &self->pos);
@@ -669,12 +669,12 @@ void DrawEffect_Cb_RalySmokeSpawner_4Wheel(DrawEffect *self) {
     self->Free();
 }
 
-/* DrawEffect_Cb_RalySmokeVariant_Tick (0x800C80C0): smoke puff (resource
+/* DrawEffect_Cb_RallyXSmoke_Tick (0x800C80C0): smoke puff (resource
  * 0x70) on one of four joints (self->variant). It drifts along that joint's
  * direction in camera space, rides along with the kart's motion, and
  * shrinks away once its 10-frame hold runs out. */
 
-void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self) {
+void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self) {
     float inv[4][4];
     /* Local aggregate initializers supply the copied direction and joint tables. */
     Vec dirs[4] = {

@@ -362,7 +362,6 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
  * out). Every frame the children follow the parent's null joint, scaled by
  * a keyframe curve of the parent's animation. */
 
-static const char sNullJointName[] = "item_null_joint_joint"; /* .rodata */
 /* Scale curves of the two child parts (.data). */
 HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
     { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
@@ -474,7 +473,7 @@ void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self) {
     Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
-    JointByName_GetMatrix4x4Transposed(m, &self->sprite, sNullJointName);
+    JointByName_GetMatrix4x4Transposed(m, &self->sprite, "item_null_joint_joint");
     for (i = 0; i < 2; i++) {
         if (sub->children[i] != 0) {
             sub->children[i]->sprite.animated = self->sprite.animated;

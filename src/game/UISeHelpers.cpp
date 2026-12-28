@@ -17,17 +17,20 @@ const int g_cardMenuRetryTimeouts[5] = {
     1200, 1200, 1200, 600, 1200
 };
 
-void UI_PlaySeToggle(int flag) {
-    if (flag == 0) {
+/* The item roulette (clFlowRoulette): the reels' spin loop, started while
+ * the reels drop in and stopped with the first reel, and the click of a reel
+ * stopping (clFlowRoulette passes 0; 1 plays the other click). */
+void UI_PlayRouletteStopSE(int other) {
+    if (other == 0) {
         SoundMgr_Play(0x4E);
     } else {
         SoundMgr_Play(0x4F);
     }
 }
 
-void UI_StopSeDecide(void) { ClSound_Stop(0x4D); }
+void UI_StopRouletteSpinSE(void) { ClSound_Stop(0x4D); }
 
-void UI_PlaySeDecide(void) { SoundMgr_Play(0x4D); }
+void UI_PlayRouletteSpinSE(void) { SoundMgr_Play(0x4D); }
 
 /* Hooks with no sound left in them. */
 void UiSE_PanelClose(void) {}

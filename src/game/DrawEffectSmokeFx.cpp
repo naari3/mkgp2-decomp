@@ -203,7 +203,7 @@ void Effect_WarioGas_Update(DrawEffect *effect) {
     DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
-void Effect_KartAuraCompound_Update(DrawEffect *effect) {
+void Effect_HeartCompound_Update(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     int i;
     switch (effect->state) {
@@ -279,7 +279,7 @@ void Effect_HeartChild_Update(DrawEffect *effect) {
     }
 }
 
-void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale,
+void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale,
                                        float opacity) {
     Vec translation;
     Vec temp;
@@ -746,13 +746,13 @@ void DrawEffect_Kakukaku_SpawnChildren(DrawEffect *self) {
     }
 }
 
-/* DrawEffect_KartWheel_TripleChildUpdate (0x800C2AAC): drives one wheel
- * effect and its three sub-children. The parent trails `pos` on a 0.1
- * leash, and each child sits on the parent-to-camera line, scaled per
+/* DrawEffect_Kakukaku_Update (0x800C2AAC): drives one kakukaku tyre
+ * effect (kakukaku_glow/_smoke.dat) and its three sub-children. The parent
+ * trails `pos` on a 0.1 leash, and each child sits on the parent-to-camera line, scaled per
  * resource type (self->variant = 0x5B..0x5D). Children 1 and 2 also cycle a
  * flicker phase. */
 
-void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec pos, float scale, float alpha) {
+void DrawEffect_Kakukaku_Update(DrawEffect *self, Vec pos, float scale, float alpha) {
     Vec diff;
     Vec dir;
     DrawEffectWork *d;

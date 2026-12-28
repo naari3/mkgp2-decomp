@@ -48,8 +48,6 @@ static const DemoEntry demoEntries[4] = {
     {11, 8, 1, 0, 0, "playlog8_long.bin"},
 };
 #include "game/types/shared_data.h"
-extern "C" const Vec demoZero1 = {0.0f, 0.0f, 0.0f};
-extern "C" const Vec demoZero2 = {0.0f, 0.0f, 0.0f};
 
 static inline void FillDemoItemList() {
     int mode, cup, round;
@@ -378,13 +376,13 @@ unsigned char DemoRace::Tick() {
     if ((unsigned char)IsRaceStarted() == 1) {
         Waypoint *a = this->paths->LookupCheckpointOffset(0, 0);
         Waypoint *b = this->paths->LookupCheckpointOffset(0, 1);
-        Vec v = demoZero1;
+        Vec v = {0.0f, 0.0f, 0.0f};
         v.x = a->x;
         v.z = a->z;
-        Vec w = demoZero2;
+        Vec w = {0.0f, 0.0f, 0.0f};
         w.x = b->x;
         w.z = b->z;
-        if (g_carObjects[0]->GetDriver()->IsForwardDotBelowThreshold(&v, &w) == 1)
+        if (g_carObjects[0]->GetDriver()->IsBehind(&v, &w) == 1)
             this->reverseFlag->SetReversing(1);
         else this->reverseFlag->SetReversing(0);
     }
@@ -491,7 +489,7 @@ void DemoRace::Draw() {
             this->environment->RenderSubsystemPass4_Timed();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);
-            if (g_currentLap < g_totalLaps + 1) g_itemSelects[0]->DrawUIHelperIfActive();
+            if (g_currentLap < g_totalLaps + 1) g_itemSelects[0]->DrawHud();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);

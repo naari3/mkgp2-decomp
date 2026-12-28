@@ -23,12 +23,12 @@
  * Both use AimItem, which FrameUpdate's stack layout needs: the item gets
  * its direction by value (a word copy of vec below vec's own slot). */
 /* The launch step: aim the item along the kart's heading (reversed for
- * a backward throw, state 6). */
+ * a backward throw, releaseMode 6). */
 static inline void AimItem(ISESlot *self) {
     Vec vec;
     ISE_ScaleColumnDirectionByMagnitude(GetRaceContextPtr()->GetIfAlive(self->kartIdx), self->target, &vec,
                                         8.0f);
-    if (self->state == 6) {
+    if (self->releaseMode == 6) {
         vec.x *= -1.0f;
         vec.y *= -1.0f;
         vec.z *= -1.0f;
@@ -88,7 +88,9 @@ extern "C" void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
     slot->subState++;
 }
 
-int ISESlot::TickIfActiveNotBattle6(KartDriver *target, KartDriver *kart) {
+/* Points the held item's homing at target; not for the kart in slot 6 in
+ * versus mode. */
+int ISESlot::SetHomingTarget(KartDriver *target, KartDriver *kart) {
     if (!this->active) {
         return 0;
     }
@@ -115,12 +117,12 @@ int ISESlot::StopEffect(int idx, unsigned char value) {
     return 1;
 }
 
-int ISESlot::StartCleanup(int mode) {
+int ISESlot::RequestRelease(int mode) {
     if (this->active == 0) {
         return 0;
     }
-    this->pending = 1;
-    this->state = mode;
+    this->releaseRequested = 1;
+    this->releaseMode = mode;
     return 1;
 }
 
@@ -147,13 +149,13 @@ int ISESlot::FrameUpdate() {
         ItemSpawner_TimedRemapAndSpawn(this);
         break;
     case 1:
-        if (this->pending != 0) {
+        if (this->releaseRequested != 0) {
             this->timer = 0.0f;
             if (this->typeId == ITEM_HONOO_NO_MOTO) {
                 if (this->item != 0) {
                     ItemObject_SetLaunch(this->item, 2);
                 }
-                this->item = ItemObject_SpawnWithAlias(0x45, 0xFF);
+                this->item = ItemObject_SpawnWithAlias(ITEM_HONOO_NO_MOTO_HIT, 0xFF);
                 ItemObject_SetOwner(this->item, this->kartIdx, this->owner);
             } else {
                 AimItem(this);
@@ -180,7 +182,7 @@ int ISESlot::SetItemLaunch(char val) {
     return 1;
 }
 
-/* An active slot releases its item unless kind 0x51 manages its own lifetime. */
+/* An active slot releases its item unless it is ITEM_ONARA, which manages its own lifetime. */
 
 int ISESlot::Deactivate() {
     if (this->active == 0) {
@@ -201,7 +203,7 @@ int ISESlot::Deactivate() {
  *       already armed. For mode 6 the slot resolves a secondary race
  *       context slot via the +0x90 link index of the slot indexed by
  *       the owner; a negative link index aborts the init. On success fills
- *       the parameter fields, resets state to 5 and raises the armed
+ *       the parameter fields, resets releaseMode to 5 and raises the armed
  *       flag.
  *   ISESlot::~ISESlot @ 0x80049E40 (size 0x84) -- deleting-dtor shaped
  *       teardown: same disarm sequence as ISESlot::Deactivate (notify
@@ -237,8 +239,8 @@ int ISESlot::Init(KartDriver *owner, int mode, int ownerSlot, int type) {
     this->kartIdx = ownerSlot;
     this->typeId = type;
     this->timer = 0.0f;
-    this->pending = 0;
-    this->state = 5;
+    this->releaseRequested = 0;
+    this->releaseMode = 5;
     this->active = 1;
     this->subState = 0;
     return 1;

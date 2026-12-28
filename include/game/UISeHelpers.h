@@ -13,7 +13,7 @@ void UiSE_Decide(void);
 void UiSE_Decide2(void);
 void UiSE_KeyPress(void);
 void UiSE_SelectChange(void);
-void UI_StopSeDecide(void);
+void UI_StopRouletteSpinSE(void);
 
 }
 
@@ -30,8 +30,8 @@ extern const int g_cardMenuRetryTimeouts[];
 
 extern "C" {
 
-void UI_PlaySeDecide(void);
-void UI_PlaySeToggle(int);
+void UI_PlayRouletteSpinSE(void);
+void UI_PlayRouletteStopSE(int);
 void UiSE_Backspace(void);
 void UiSE_NameRejected(void);
 void UiSE_PanelClose(void);
