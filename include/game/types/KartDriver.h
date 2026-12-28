@@ -68,7 +68,7 @@ struct KartDriver {
     /* 0x16C */ struct HSD_JObj *wingJoint;  /* Monster kart wing */
     /* 0x170 */ float baseRotZ;
     /* 0x174 */ unsigned char showAccessory;
-    /* 0x178 */ int equipTimer;  /* the equip timer AnimState_UpdateEquipped counts down */
+    /* 0x178 */ int equipTimer;  /* the equip timer KartDriver::UpdateEquipped counts down */
     /* 0x17C */ float (*matrixSource)[4];  /* also: matrix */
     /* 0x180 */ float matrix[3][4];  /* RenderObj_ItemStateMachine's world matrix copy */
     /* 0x1B0 */ int gapToNext;  /* progress behind the next human (VS) */
@@ -82,7 +82,7 @@ struct KartDriver {
     /* 0x1D0 */ float blendStep;
     /* 0x1D4 */ float stateBlend;
     /* 0x1D8 */ float speed;  /* the jump gauge scales it by its step (clCGameDN) */
-    /* 0x1DC */ float returnBlend;  /* set when the equip timer runs out (AnimState_UpdateEquipped) */
+    /* 0x1DC */ float returnBlend;  /* set when the equip timer runs out (KartDriver::UpdateEquipped) */
     /* 0x1E0 */ float animFrame;  /* GabyouItem takes it as the hand animation frame (60 per cycle); the item effect stages advance it by dt */
     /* 0x1E4 */ float frameEnd;  /* 60 at Init; animFrame + 2 when an item stage starts */
     /* 0x1E8 */ int visible;  /* -1 at Init */
@@ -107,8 +107,8 @@ struct KartDriver {
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
     /* 0x24C */ int lapSegment;  /* which of the two alternating paths (cup 7) the kart is on; RenderObj_ToggleLapSegment flips it, PathManager, clCGameRB and clCrsDisp read it */
     /* 0x250 */ unsigned char pad_250[0x40];
-    /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and ItemHandler_Star also count it down */
-    /* 0x294 */ float stageLength;  /* item effect stage length (KartItem_TickEffectStage_b) */
+    /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and KartDriver::HandleStar also count it down */
+    /* 0x294 */ float stageLength;  /* item effect stage length (KartDriver::TickEffectStage_b) */
     /* 0x298 */ unsigned char stageArmed;
     /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */
     /* 0x2A0 */ float stageTimer;  /* item effect stage timer, advanced by dt */
@@ -135,7 +135,7 @@ struct KartDriver {
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
     /* 0x308 */ struct clHitReaction *hitReaction;  /* the owner's hit interface */
     /* 0x30C */ struct KartTireFX *tireFX;
-    /* 0x310 */ float starTime;  /* ItemHandler_Star */
+    /* 0x310 */ float starTime;  /* KartDriver::HandleStar */
     /* 0x314 */ unsigned char starLocked;
     /* 0x318 */ float bouncePhase;
     /* 0x31C */ float sway;
@@ -153,7 +153,7 @@ struct KartDriver {
     /* 0x360 */ struct clMslDisp *mslDisp;  /* localPlayer == 1 only */
     /* 0x364 */ struct ItemSelect *itemSelect;  /* the kart's ItemSelect */
     /* 0x368 */ unsigned char freezeAnim;
-    /* 0x36C */ float spinAngle;  /* AnimState_UpdateEquipped spins the held item */
+    /* 0x36C */ float spinAngle;  /* KartDriver::UpdateEquipped spins the held item */
     /* 0x370 */ int spinFrame;
     /* 0x374 */ int rubDispId;
     /* 0x378 */ struct clRubDisp *rubDisp;  /* drawn while rubDispId != -1 */

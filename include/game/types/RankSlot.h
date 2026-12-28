@@ -18,7 +18,7 @@ struct RankSlot {
     /* 0x01C */ int icon;
     /* 0x020 */ float value20;
     /* 0x024 */ float value24;
-    /* 0x028 */ unsigned char finished;     /* 1 once the kart crossed the goal (KartDriver_RecordFinishRank) */
+    /* 0x028 */ unsigned char finished;     /* 1 once the kart crossed the goal (KartDriver::RecordFinishRank) */
     /* 0x029 */ unsigned char pad_029[0x3];
 };
 

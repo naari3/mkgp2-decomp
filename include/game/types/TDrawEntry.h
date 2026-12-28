@@ -42,7 +42,7 @@ typedef struct TDrawEntry {
     BuiltinLightSpotDesc spot;       /* 0x58, desc.u of a spot light */
     unsigned char pad_6C[0x18];
 #ifdef __cplusplus
-    TDrawEntry(); /* TransparentDraw.cpp; linked as TransparentDraw_ResetEntry */
+    TDrawEntry(); /* TransparentDraw.cpp */
 #endif
 } TDrawEntry;
 

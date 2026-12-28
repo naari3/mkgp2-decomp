@@ -1174,25 +1174,25 @@ int clCarObject::CancelEffects() { /* 0x8004F340 size:0x110  CancelEffects__11cl
     return 1;
 }
 
-void clCarObject::SetWheelForce(float value) { /* 0x8004F2E8 size:0x58 KartItem_SetStrPcbForceLevel */
+void clCarObject::SetWheelForce(float value) { /* 0x8004F2E8 size:0x58 */
     if (isPlayer) {
         StrPcb_GetInstance()->SetForceLevel((unsigned char)(127.0f * value));
     }
 }
 
-void clCarObject::SetWheelDamper(float value) { /* 0x8004F290 size:0x58 KartItem_SetStrPcbDamperLevel */
+void clCarObject::SetWheelDamper(float value) { /* 0x8004F290 size:0x58 */
     if (isPlayer) {
         StrPcb_GetInstance()->SetDamperLevel((unsigned char)(127.0f * value));
     }
 }
 
-void clCarObject::SetWheelVibration(float value) { /* 0x8004F238 size:0x58 KartItem_SetStrPcbVibrationLevel */
+void clCarObject::SetWheelVibration(float value) { /* 0x8004F238 size:0x58 */
     if (isPlayer) {
         StrPcb_GetInstance()->SetVibrationLevel((unsigned char)(127.0f * value));
     }
 }
 
-void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C KartItem_SetStrPcbIntensityFromSpeed */
+void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C */
     if (isPlayer) {
         float s = Saturate_Double(speed, -1.0f, 1.0f);
         StrPcb_GetInstance()->SetPositionOffset((int)(1023.0f * s / 2.0f));
@@ -1200,7 +1200,7 @@ void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C KartIt
 }
 
 /* The steering wheel feedback (StrPcb) follows only a human kart. */
-void clCarObject::ResetWheel() { /* 0x8004F174 size:0x58 KartItem_ResetStrPcbToIdle */
+void clCarObject::ResetWheel() { /* 0x8004F174 size:0x58 */
     if (isPlayer) {
         StrPcb_GetInstance()->SetForceLevel(0x28);
         StrPcb_GetInstance()->SetDamperLevel(0x1e);
