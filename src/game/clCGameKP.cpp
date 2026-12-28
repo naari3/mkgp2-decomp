@@ -249,6 +249,7 @@ struct BlackShell {
     void UpdateAim(const float *target);
 };
 
+/* Draws the shell at its matrix and alpha, and its effect. */
 inline void BlackShell::Draw() {
     if (this->state == BlackShell::SHELL_NONE) {
         return;
@@ -263,6 +264,9 @@ inline void BlackShell::Draw() {
     this->effect->Draw();
 }
 
+/* Draws each live flame twice, an outer and an inner billboard, scaled
+ * and faded by g_koopaFlameOuter* / Inner*; the inner one fades out over its
+ * last 10 frames. */
 inline void KoopaFireball::Draw() {
     float(*proj)[4];
     int i;
@@ -387,6 +391,8 @@ static inline void CoinScene3D_UpdateAnim(clACamera *scene) {
 
 #include "game/types/CoinInput.h"
 
+/* Holds the shell in the driver's hand: the joint's matrix turned a
+ * quarter round Z, 2.5 along its Y axis. */
 static inline void Shell_AttachToJoint(BlackShell *self) {
     float(*jm)[4];
     float m[3][4];
@@ -407,6 +413,8 @@ static inline void Shell_AttachToJoint(BlackShell *self) {
 /* Coin game update and its inline helpers. */
 #include "game/types/clInputInterface.h"
 
+/* Throws a coin of kind (0, 1 or 2: slower, flatter or higher with a
+ * trail) from pos in direction angle, when card play is on. */
 static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec &pos, float angle) {
     int idx;
 
@@ -503,6 +511,8 @@ inline void BlackShell::Arm(const float *target) {
     }
 }
 
+/* Whether a live flame is within 20 of pos across the ground. The height
+ * test reads d.y after it was zeroed, so it compares pos.y itself with 5. */
 inline unsigned char KoopaFireball::HitsPlayer(const Vec &pos) {
     Vec d;
     float dy;
@@ -535,6 +545,7 @@ inline void BlackShell::EndFlight() {
     }
 }
 
+/* Starts the throw from the hand joint, heading for aim. */
 inline void BlackShell::LaunchFromJoint() {
     float m[3][4];
     HSD_JObj *j = this->joint;
@@ -602,6 +613,8 @@ inline float KoopaFireball::Rand48() {
     return g_randTable48[this->rnd48++];
 }
 
+/* Rolls the thrown shell on, spinning; once it has reached the ground
+ * area it fades when it leaves it or falls below -110. */
 static inline void Shell_UpdateRolling(BlackShell *self) {
     Vec pos;
     float m[3][4];
@@ -665,6 +678,8 @@ class clScreenEffect;
 class clDrawManager;
 #include "game/QuantizeInput.h"
 
+/* The black shell (it_a_03_black_shell.dat) thrown from hand at speed
+ * spd, with its effect and the ground area it may roll on. */
 inline BlackShell::BlackShell(HSD_JObj *hand, float spd) {
     effect = 0;
     model = 0;
@@ -836,6 +851,9 @@ inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
 
 #include "game/SceneDrawInline.h"
 
+/* Builds the Koopa challenge: the course, the player's kart and driver,
+ * Bowser and his fireball, the shell, the castle debris, the coins, Lakitu,
+ * the cameras, the defeat demo and the sound. */
 clCGameKP::clCGameKP() {
     float x, y, z;
 
