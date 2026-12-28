@@ -244,9 +244,9 @@ static void PlaySE(ItemObject *self) {
 }
 
 static void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
-    float m2[4][4];
-    Mtx_TransposeToMtx44(m2, sub->target->GetKartRootMtx());
-    Mtx44_TransformVec3(&self->position, m2, sub->anchor);
+    float kartMtx[4][4];
+    Mtx_TransposeToMtx44(kartMtx, sub->target->GetKartRootMtx());
+    Mtx44_TransformVec3(&self->position, kartMtx, sub->anchor);
 }
 
 /* The steps of the mask on the kart it hit (0 is ITEM_STEP_SETUP). */
@@ -260,13 +260,13 @@ enum KamenStep {
  * in front of the driver, plays its animation for 20 frames, then after 5
  * more hits the kart in a puff of smoke and is gone. */
 void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Vec tgt = { 0.0f, 20.0f, 10.0f };
-    float m[4][4];
-    float l1;
-    float l2;
-    float s;
-    float yaw;
-    float yaw2;
+    Vec target = { 0.0f, 20.0f, 10.0f };
+    float kartMtx[4][4];
+    float startDist;
+    float targetDist;
+    float dist;
+    float startYaw;
+    float targetYaw;
     int i;
     DrawEffect *e;
 
@@ -274,24 +274,24 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         Item_Stop(self);
         sub->u14.t = 0.0f;
-        Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
-        Mtx44_Inverse_GaussJordan(m, m);
-        Mtx44_TransformVec3(&sub->anchor, m, self->position);
+        Mtx_TransposeToMtx44(kartMtx, sub->target->GetKartRootMtx());
+        Mtx44_Inverse_GaussJordan(kartMtx, kartMtx);
+        Mtx44_TransformVec3(&sub->anchor, kartMtx, self->position);
         self->step++;
     case KAMEN_MOVE_IN:
         sub->u14.t += 0.1f;
-        l1 = sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
-        l2 = sqrtf(tgt.x * tgt.x + tgt.z * tgt.z);
-        s = l2 * sub->u14.t + l1 * (1.0f - sub->u14.t);
-        sub->anchor.x = s * (sub->anchor.x / l1);
-        sub->anchor.z = s * (sub->anchor.z / l1);
-        yaw = Vec3_ToYaw(&sub->anchor);
-        yaw2 = Vec3_ToYaw(&tgt);
-        Vec2_RotateY(&sub->anchor, &sub->anchor, (yaw2 * sub->u14.t + yaw * (1.0f - sub->u14.t)) - yaw);
-        sub->anchor.y = tgt.y * sub->u14.t + sub->anchor.y * (1.0f - sub->u14.t);
+        startDist = sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
+        targetDist = sqrtf(target.x * target.x + target.z * target.z);
+        dist = targetDist * sub->u14.t + startDist * (1.0f - sub->u14.t);
+        sub->anchor.x = dist * (sub->anchor.x / startDist);
+        sub->anchor.z = dist * (sub->anchor.z / startDist);
+        startYaw = Vec3_ToYaw(&sub->anchor);
+        targetYaw = Vec3_ToYaw(&target);
+        Vec2_RotateY(&sub->anchor, &sub->anchor, (targetYaw * sub->u14.t + startYaw * (1.0f - sub->u14.t)) - startYaw);
+        sub->anchor.y = target.y * sub->u14.t + sub->anchor.y * (1.0f - sub->u14.t);
         if (1.0f < sub->u14.t) {
             sub->u14.t = 1.0f;
-            Vec3_Copy(&sub->anchor, &tgt);
+            Vec3_Copy(&sub->anchor, &target);
             sub->timers[0] = 20;
             self->sprite.SetAnim(9, 0.0f);
             self->sprite.SetSpeed(5.0f);

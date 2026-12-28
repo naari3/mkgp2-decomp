@@ -100,8 +100,8 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
 
 /* In the hand, swaying, until dropped behind the kart or discarded. */
 void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
-    float m1[4][4];
-    float m0[4][4];
+    float spriteMtx[4][4];
+    float rotMtx[4][4];
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -121,11 +121,11 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         if (6.283184f <= self->rotation.y) {
             self->rotation.y -= 6.283184f;
         }
-        Mtx_TransposeToMtx44(m1, self->sprite.matrix);
-        Matrix4_Identity(m0);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m0, m0);
-        Matrix4_Multiply(m1, m0, m1);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, m1);
+        Mtx_TransposeToMtx44(spriteMtx, self->sprite.matrix);
+        Matrix4_Identity(rotMtx);
+        Matrix4_PreMultiplyRotY(self->rotation.y, rotMtx, rotMtx);
+        Matrix4_Multiply(spriteMtx, rotMtx, spriteMtx);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, spriteMtx);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:

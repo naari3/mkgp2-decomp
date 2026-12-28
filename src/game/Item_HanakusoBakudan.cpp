@@ -191,7 +191,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
 /* Sticks to the kart it hit, 6 out from its centre on the ground plane (or
  * falls on its own), and fades out after 10 frames. */
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
-    float m1[4][4];
+    float kartMtx[4][4];
     float inv[4][4];
     float m[4][4];
 
@@ -200,8 +200,8 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[0] = 10;
         if (sub->target) {
             Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-            Mtx_TransposeToMtx44(m1, sub->target->GetKartRootMtx());
-            Mtx44_Inverse_GaussJordan(inv, m1);
+            Mtx_TransposeToMtx44(kartMtx, sub->target->GetKartRootMtx());
+            Mtx44_Inverse_GaussJordan(inv, kartMtx);
             Mtx44_TransformVec3(&sub->anchor, inv, self->position);
             Vec3_ScaleXZ(&sub->anchor, &sub->anchor, 6.0f * (1.0f / Vec3_HorizontalMagnitude(&sub->anchor)));
             Item_Stop(self);
