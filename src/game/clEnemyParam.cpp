@@ -4200,8 +4200,9 @@ extern "C" float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int
     return bonus;
 }
 
-/* 0 when a rule forbids this kart to use the item (item is stored one too
- * high, -1 for any) with value in the rule's range; 1 otherwise. */
+/* 0 when a rule forbids this kart to use items now; 1 otherwise. The callers
+ * pass the laps left as item (the row's value is one too high, -1 for any)
+ * and the waypoint index as value. */
 extern "C" unsigned char AI_CheckItemSuppression(int kart, int item, int value) {
     int i;
 

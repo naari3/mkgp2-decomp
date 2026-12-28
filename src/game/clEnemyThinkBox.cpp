@@ -163,6 +163,9 @@ static inline KartTuningEntry *GetSlotTuning(int i) {
     cup = g_cupId;
     return GetEnemyParam()->GetKartTuningEntry(cup, round, i);
 }
+/* Sets up race slot i: a clEnemyThink for a computer kart (driver 6), with
+ * avoidance off when the GP tuning's avoidMode is 1 and a start dash picked;
+ * for a player kart (driver 0-3) only its pair record. */
 static inline void InitializeSlot(int i, int flag) {
     ProcessSystemTick(0);
     g_enemyThinks[i] = 0;
@@ -190,6 +193,7 @@ static inline void InitializeSlot(int i, int flag) {
     g_aiPairRecords[i].paceState = AI_PACE_FREE;
     g_aiPairRecords[i].paceTimer = -1;
 }
+/* No computer karts in time attack: then nothing is loaded and box stays empty. */
 AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
     g_pseudoRandomCounter = 0;
     g_pathSystem = path;
@@ -241,6 +245,7 @@ inline void clEnemyThink::SetSpeed(float min, float max) {
 }
 }
 extern "C"{
+/* The player kart in last place (FindFirst: in first place) among slots 0-3. */
 static inline clCarObject *FindLast() {
     clCarObject *last = 0;
     int worst = 0;
@@ -288,6 +293,8 @@ inline void AISystem::UpdateAll() {
 inline clEnemyThinkBoxInterface *AISystem::GetThinkBox() {
     return box.get();
 }
+/* Once a frame. The think box paces the computer karts against the last
+ * player kart (car) and, in linked games, the first one (partnerCar). */
 void AISystem::Update() {
     if (g_gameMode == GAMEMODE_TA) return;
     if (IsRaceStarted()) {
@@ -318,6 +325,9 @@ void AISystem::RenderAll(int arg) {
 
 extern "C" {
 #include "game/types/PcbLinkSlot.h"
+/* The AI's random numbers: a fixed 16-step sequence. In a linked game every
+ * call returns the seed of this frame's sync packet, so all cabinets agree
+ * (and two calls in one frame give the same value). */
 float PseudoRandom_Next(void) {
     float tbl[16] = {0.625f, 0.25f, 1.0f, 0.0625f, 0.125f, 0.75f, 0.4375f, 0.9375f,
         0.375f, 0.6875f, 0.1875f, 0.875f, 0.5625f, 0.8125f, 0.3125f, 0.5f};
@@ -344,6 +354,8 @@ static inline float FrameVecSquare(const Vec *v) {
     float x = v->x * v->x, y = v->y * v->y, z = v->z * v->z;
     return (x + y) + z;
 }
+/* Refreshes every pair record against the player kart: rank difference,
+ * nearest waypoint, nearest other kart and the squared ground distance. */
 static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float py, float pz) {
     KartDriver *driver;
     AIPairRecord *p;
@@ -399,6 +411,7 @@ static inline void FrameFindRank(int &index, int rank, KartDriver *&driver, AIPa
         }
     }
 }
+/* Both karts' progress as waypoint + (total laps - lap) * waypoints per lap. */
 static inline void FrameRaceProgress(KartDriver *player, int waypoint, KartDriver *rival,
     AIPairRecord *record, int &playerProgress, int &rivalProgress) {
     int count = g_pathSystem->cursor.GetTotalCount();
@@ -414,6 +427,11 @@ static inline void FrameRaceProgress(KartDriver *player, int waypoint, KartDrive
     playerProgress += playerRemaining;
     rivalProgress += rivalRemaining;
 }
+/* Once a frame in GP, against the last-placed player kart (car): starts the
+ * near-player timer of the kart closest to it, sets useBoost when that player
+ * leads 2nd place by GetLeadGap or more and useBrake when it is 6th and
+ * GetTrailGap or more behind 5th, and gives the group bonus to the karts that
+ * just came within the rule's radius when more than its minCount are there. */
 void clEnemyThinkBoxGrandPrix::Update() {
     float distance;
     int maxFrames = g_aiStartPhaseFrames;
@@ -557,6 +575,8 @@ static inline int *ItemList(int kart) {
     items = GetEnemyParam()->GetItemList(mode, cup, round, kart);
     return items;
 }
+/* Before the start a computer kart holds its tuning's start speed; after it,
+ * CalcTargetSpeed. An item box hit gives it an item from its list. */
 void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     if (ctrl == 0) return;
@@ -606,6 +626,10 @@ inline float clEnemyThinkBoxInterface::DistanceBonus(clEnemyThink *ctrl, int kar
     int rank = ctrl->GetDriver()->rank;
     return AI_CalcDistanceSpeedBonus(kart, car->GetDriver()->rank, rank);
 }
+/* While the kart's near-player timer runs it gets the "ahead" bonus when it is
+ * ahead of the player and within aheadDistance, the "behind" one when behind.
+ * Once the ahead timer runs out the kart rests for a quarter of the duration
+ * (the timer counts up from minus that). */
 static inline float NearPlayerBonus(AIPairRecord *record, int kart) {
     if (record->nearPlayerTimer > 0) {
         GPSpeedParams *params = GetEnemyParam()->GetKartTuningGPSpeedParams(g_cupId, g_roundIndex, kart);
@@ -630,6 +654,12 @@ static inline float NearPlayerBonus(AIPairRecord *record, int kart) {
 static float CatchUpBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other);
 static float HoldBackBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other);
 }
+/* The kart's speed range this frame: the base range during the start phase,
+ * then the base range plus the near-player, pacing, lap, item, distance and
+ * group bonuses. Pacing is against the first computer kart ahead (player karts
+ * in between are skipped); with only players ahead it catches up to the leader.
+ * Note: CatchUpBonus / HoldBackBonus add their bonus only on the frame the pace
+ * state starts; for the rest of paceTimer they give 0. */
 void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
     AIPairRecord *record = &g_aiPairRecords[kart];
     if (this->frame < g_aiStartPhaseFrames) {
@@ -726,7 +756,11 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
  * functions defined after it (-inline deferred compiles the file from the
  * bottom up, automatic inlining expands them, the linker drops the copies).
  * The catch-up factor has the bits of 2.4f * 1.75f, not of 4.2f; that product is
- * ASSUMED too. */
+ * ASSUMED too.
+ *
+ * CatchUpBonus starts catching up for 240 frames: + 4.2 per waypoint past
+ * followDistance. HoldBackBonus starts holding back for 120 frames: - 2.4 per
+ * waypoint. */
 static float CatchUpBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other) {
     int delta;
     float bonus;
@@ -751,6 +785,11 @@ static float HoldBackBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record,
 }
 
 extern "C" {
+/* Rubber-banding on the last player kart's state: + boost bonus while that
+ * player leads, - brake penalty while it trails; slower for a while after it
+ * bonks or is struck by an item (and the kart holds its items at least
+ * AI_GetHitCooldown frames). Note: boostTimer and hitTimer belong to the think
+ * box, so with several computer karts they count down once per kart a frame. */
 float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float max) {
     ItemEffectBus *status;
     clEnemyThink *kartObj;
@@ -807,6 +846,11 @@ static inline void Decrement(int timer, int &result) {
     result = timer;
     if (timer > 0) result = timer - 1;
 }
+/* Whether a GP computer kart uses its item now: when its item timer has run
+ * out (any target), or when the last player kart is in the item's reach and the
+ * rank's chance roll succeeds (a failed roll waits 120 frames). Nothing while
+ * a rule (laps left, waypoint index) forbids items or after a hit. Item
+ * categories 1-4 are used on the kart itself. */
 void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     int rank;
@@ -867,6 +911,7 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
 
 extern "C" {
 /* With the zero vector defined here, Update matches only with this. */
+/* FrameUpdatePairs for the linked games, without the rank difference. */
 static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *player, float pz) {
     if (record && record->driver) {
         float (*m)[4] = record->driver->GetKartRootMtx();
@@ -952,6 +997,7 @@ static inline void UpdateRecords(int &i, AIPairRecord *base, Vec *position, floa
 }
 static inline float GetRangeSq(int setting) { float range = GroupBonusRule_GetRadius(setting); range *= range; return range; }
 }
+/* The hosting cabinet's frame: refresh the pair records and hand out the group bonus. */
 void clEnemyThinkBoxVSsvr::Update() {
     KartDriver *player;
     AIPairRecord *base;
@@ -997,6 +1043,9 @@ void clEnemyThinkBoxVSsvr::Update() {
 static inline int ItemAt(const int *items, unsigned int index) {
     return items[index];
 }
+/* The host runs the computer karts and writes their position, yaw, item use
+ * and granted item to g_aiItemSlots for the other cabinets. Note: every kart
+ * draws from kart 0's item list. */
 void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     if (!ctrl) return;
@@ -1031,6 +1080,9 @@ void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
     AIItemSlot_SetGrantedItem(kart, item);
 }
 
+/* Like the GP version without pacing and item bonuses, against the last player
+ * kart, or the first one if another computer DK is ahead (meant so).
+ * Bug: the check compares the kart's own rank with itself, so it is never true. */
 void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
     clEnemyThink *ctrl;
     AIPairRecord *record;
@@ -1081,6 +1133,8 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
 }
 
 extern "C"{
+/* UpdateItemUseLogic for the host: the target is the nearest kart, and the
+ * use and target are published in g_aiItemSlots. */
 void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     AIPairRecord *record = &g_aiPairRecords[kart];
@@ -1145,6 +1199,7 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
 
 extern "C" {
 typedef Vec AIVec;
+/* The nearest other kart of record (into record), with p as scratch. */
 static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, const AIVec *pos, AIVec *p) {
     AIPairRecord *other;
     int j;
@@ -1177,6 +1232,7 @@ static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, con
     }
 }
 }
+/* A client cabinet's frame: only waypoints and nearest karts; the host decides the rest. */
 void clEnemyThinkBoxVScli::Update() {
     AIPairRecord *record;
     AIPairRecord *base;
@@ -1203,6 +1259,8 @@ void clEnemyThinkBoxVScli::Update() {
     }
 }
 
+/* A client copies each computer kart's position, yaw and granted item from
+ * the host's g_aiItemSlots. */
 void clEnemyThinkBoxVScli::UpdateKart(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     int target;
@@ -1225,6 +1283,7 @@ void clEnemyThinkBoxVScli::UpdateKart(int kart) {
     }
 }
 
+/* The client's speed range (distance and lap bonuses), and the item target the host chose. */
 void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
     clEnemyThink *ctrl;
     AIPairRecord *record;
