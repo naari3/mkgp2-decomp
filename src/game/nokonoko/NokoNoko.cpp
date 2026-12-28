@@ -496,6 +496,8 @@ unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
     return hit;
 }
 
+/* How many NokoNoko are knocked out (state NOKO_KNOCKED or later); 0 while
+ * they are disabled. */
 int NokoNoko_CountDefeated(void) {
     int count;
     NokoNoko *p;
