@@ -39,7 +39,7 @@ struct KartFxState {
     /* 0x057 */ unsigned char boostPrevious[2];
     /* 0x059 */ unsigned char pad_059[0x3];
     /* 0x05C */ DrawEffect *streak;
-    /* 0x060 */ DrawEffect *spark;
+    /* 0x060 */ DrawEffect *tint;  /* KartFx_KartTintTick: red, green or blue kart tint */
     /* 0x064 */ unsigned char auxDelay;
     /* 0x065 */ unsigned char pad_065[0x3];
     /* 0x068 */ DrawEffect *wheel;
@@ -71,7 +71,7 @@ struct KartFxState {
     /* 0x0BE */ unsigned char driftSide;
     /* 0x0BF */ unsigned char pad_0BF[0x1];
     /* 0x0C0 */ float driftGrowth;
-    /* 0x0C4 */ DrawEffect *chargeTrail;  /* EffectVfx10_KartTrail_Tick while charged */
+    /* 0x0C4 */ DrawEffect *chargeTrail;  /* KartFx_DriftGlowTick while charged */
     /* 0x0C8 */ float exhaustGrowth;  /* KartFx_DriftBlurTick strength */
     /* 0x0CC */ unsigned char pad_0CC[0x34];
 };

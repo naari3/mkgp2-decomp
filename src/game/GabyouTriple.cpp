@@ -350,7 +350,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                 self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
                 if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
                     Item_Stop(self);
-                    sub->fx = DrawEffect_SpawnDirect(EffectVfx7F_PulseFan_Tick);
+                    sub->fx = DrawEffect_SpawnDirect(Effect_Kira2_Tick);
                     self->subStep = self->subStep + 1;
                 }
                 break;
