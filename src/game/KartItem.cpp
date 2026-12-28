@@ -2441,6 +2441,10 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
     }
 }
 
+/* Each frame while an accessory is shown (the cannon, the Killer): places it
+ * at the hand, turning it for the Killer's swing, and runs the cannon's
+ * timer: at 30 frames left the shot (the *_HIT item) leaves the muzzle,
+ * homing on the locked target for the ranged ones; at 0 the item is gone. */
 int KartDriver::UpdateEquipped() {
     float (*bodyMtx)[4];
     HSD_JObj *jobj;
