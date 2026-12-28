@@ -97,7 +97,7 @@ struct KartDriver {
     /* 0x206 */ unsigned char pad_206[0x12];
     /* 0x218 */ int contextSlot;
     /* 0x21C */ unsigned char pad_21C[0x10];
-    /* 0x22C */ int a22C;
+    /* 0x22C */ int a22C;  /* the constructor's fifth argument: every caller passes 0, nothing reads it */
     /* 0x230 */ unsigned char unk230;  /* 1 at Init; nothing else reads it */
     /* 0x231 */ unsigned char pad_231[0x3];
     /* 0x234 */ int animParam;  /* SetAnimState */
@@ -106,7 +106,7 @@ struct KartDriver {
     /* 0x240 */ int lap;
     /* 0x244 */ unsigned char rankFixed;  /* 1 once the finish rank is recorded (KartDriver::RecordRank) */
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
-    /* 0x24C */ int lapSegment;  /* which of the two alternating paths (cup 7) the kart is on; KartDriver::ToggleLapSegment flips it, PathManager, clCGameRB and clCrsDisp read it */
+    /* 0x24C */ int lapSegment;  /* which of the two alternating paths (CUP_YI) the kart is on; KartDriver::ToggleLapSegment flips it, PathManager, clCGameRB and clCrsDisp read it */
     /* 0x250 */ unsigned char pad_250[0x40];
     /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and KartDriver::TickKlaxon also count it down */
     /* 0x294 */ float stageLength;  /* item effect stage length (KartDriver::TickHammerAttack) */
@@ -123,7 +123,7 @@ struct KartDriver {
     /* 0x2B3 */ unsigned char iseActive;  /* the current item effect slot is running */
     /* 0x2B4 */ int effectPhase;
     /* 0x2B8 */ unsigned char goalReached;  /* clCrsDisp hides the marker of kart slot 4 while it is set */
-    /* 0x2BC */ float a2BC;  /* set when an item is equipped (KartDriver::EquipItem) */
+    /* 0x2BC */ float a2BC;  /* -1 when an item is equipped (KartDriver::EquipItem); nothing reads it */
     /* 0x2C0 */ long currentItemId;
     /* 0x2C4 */ signed char itemKind;  /* enum ItemTargetPick of the held item (game/types/ItemClassRow.h) */
     /* 0x2C5 */ unsigned char finished;
