@@ -38,7 +38,7 @@ struct KartDriver;
 struct ItemObject;
 typedef struct RaceContextSlot RaceContextSlot;
 struct RaceContextSlot {
-    /* 0x000 */ int type;  /* also: kind */
+    /* 0x000 */ int type;
     /* 0x004 */ int id;
     /* 0x008 */ int phase;
     /* 0x00C */ int modeTimer;

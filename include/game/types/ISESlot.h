@@ -13,7 +13,7 @@ struct ISESlot {
     /* 0x008 */ int releaseMode;  /* 5 thrown forward (Init), 6 backwards, 3 eaten: KartDriver::ReleaseHeldItem */
     /* 0x00C */ int subState;
     /* 0x010 */ int kartIdx;
-    /* 0x014 */ int typeId;  /* also: kind */
+    /* 0x014 */ int typeId;
     /* 0x018 */ struct ItemObject *item;
     /* 0x01C */ struct KartDriver *owner;
     /* 0x020 */ struct RaceContextSlot *target;
