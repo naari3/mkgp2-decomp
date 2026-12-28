@@ -76,7 +76,12 @@ struct JumpGauge {
     void Update(clCarObject *car);
 };
 
-struct GridSlot { int age; float x,y; int pad; };
+struct GridSlot {
+    int age;
+    float x, y;
+    int pad;
+    void Tick(float rise);
+};
 
 struct GridCell {
     float x,y,rot,alpha;

@@ -484,11 +484,11 @@ extern "C" {
 #include "game/SpriteGroupCreate.h"
 }
 
-static inline void TickSlot(GridSlot *s, float rise) {
-    if (s->age >= 0) {
-        s->y += rise;
-        if (++s->age >= 10) {
-            s->age = -1;
+inline void GridSlot::Tick(float rise) {
+    if (age >= 0) {
+        y += rise;
+        if (++age >= 10) {
+            age = -1;
         }
     }
 }
@@ -500,7 +500,7 @@ void LandingGrid::Update() {
     if (IsCardPlayAvailable()) {
         for (int i = 0; i < 15; i++) {
             for (int j = 0; j < 5; j++) {
-                TickSlot(&cells[i].slots[j], 0.3f);
+                cells[i].slots[j].Tick(0.3f);
             }
             if (cells[i].visible > 0) {
                 cells[i].y -= 0.5f * LUTTrig_SinDeg(2.25f * cells[i].frame);
