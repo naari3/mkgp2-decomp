@@ -322,7 +322,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state) {
             Item_HitOffAndReact(item, ITEM_REACT_HIT_KART);
             return;
         }
-        case 2:
+        case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(item));
             Item_HitOffKeepTarget(item, &state->target);
             Item_PopUp(item, 0.1f);

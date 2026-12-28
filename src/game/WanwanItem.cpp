@@ -184,7 +184,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
             self->sprite.SetScale(0.5f);
@@ -314,7 +314,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
@@ -326,9 +326,9 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
         if (work->timers[2] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if (self->hitState == 2) {
+        if (self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.y = 2.0f;
@@ -354,7 +354,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             self->velocity.y = 2.0f;
             self->rotation.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&self->velocity));
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
@@ -373,7 +373,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&self->velocity),
                                                Vec3_Magnitude(&self->velocity), (-0.5235987f));
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 5;
@@ -381,7 +381,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             }
         } else {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
@@ -397,7 +397,7 @@ void WanwanItem_Tick(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitNonLoop(0x4e);
         self->hitPriority = 4;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         /* fall through */
