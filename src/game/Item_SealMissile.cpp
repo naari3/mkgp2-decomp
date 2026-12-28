@@ -316,6 +316,14 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     }
 }
 
+/* The steps of the cans on the kart they hit (0 is ITEM_STEP_SETUP), in
+ * both clamp ticks. */
+enum SealMissileClampStep {
+    SEALMISSILE_MOVE_ON = 1, /* drawn onto the clamp point */
+    SEALMISSILE_CLAMPED = 2, /* held there for 1200 frames */
+    SEALMISSILE_DROP = 3     /* dropped and faded out */
+};
+
 /* Item_SealMissile_ClampOn for ITEM_JUMP_FUUIN_MISILE (0x59). */
 void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
     float m[4][4];
@@ -339,7 +347,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
         Item_Stop(self);
         self->step++;
         self->subStep++;
-    case ITEM_STEP_RUN:
+    case SEALMISSILE_MOVE_ON:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(self, 2);
@@ -358,7 +366,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             Item_NextStep(self);
         }
         break;
-    case 2:
+    case SEALMISSILE_CLAMPED:
         Item_HideInFirstPerson(self, w->target);
         Vec3_Set(&probe, 0.0f, -3.0f, -10.0f);
         Vec2_RotateX(&probe, &probe, self->rotation.x);
@@ -466,7 +474,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             SoundMgr_PlaySE_WithChannel(0x9D, self->position, w->seCh);
         }
         break;
-    case 3:
+    case SEALMISSILE_DROP:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
@@ -525,7 +533,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         Item_Stop(self);
         self->step++;
         self->subStep++;
-    case ITEM_STEP_RUN:
+    case SEALMISSILE_MOVE_ON:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(self, 2);
@@ -544,7 +552,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             Item_NextStep(self);
         }
         break;
-    case 2:
+    case SEALMISSILE_CLAMPED:
         Item_HideInFirstPerson(self, w->target);
         for (i = 0; i < 3; i++) {
             char names[3][0x40] = { "item_center_aka_joint", "item_center_midori_joint",
@@ -705,7 +713,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             SoundMgr_PlaySE_WithChannel(0x96, self->position, w->seCh);
         }
         break;
-    case 3:
+    case SEALMISSILE_DROP:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
