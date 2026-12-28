@@ -5473,3 +5473,5 @@ its kind (2 or 3, from the request's flags) and its error code.
 - 2026-12-28 fakematch thread: `clCGameKP_DrawDefeat` -> `clCGameKP::DrawDefeat` (?, clCGameKP.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `AddDistance` -> `clCGameDN::AddDistance` (?, clCGameDN.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `AddTracks` -> `clMapAnimManager::AddTracks` (?, MapAnim.cpp): member instead of a free function taking the object.

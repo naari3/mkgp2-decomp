@@ -25,6 +25,8 @@ struct clMapAnimManager {
     unsigned char UpdateGroup(int group);
     void DrawGroup(int group);
     void SeekMapAnims(int group, int value);
+
+    void AddTracks(const TrackGroup *entry, int group, clNormal3D *model);
 };
 
 #endif /* GAME_TYPES_CLMAPANIMMANAGER_H */
