@@ -35,19 +35,13 @@ class clRankLog;
 #include "game/CardFieldTags.h"
 }
 
-/* card_unpack and card_pack test the rank through a byte: with the int
- * result used directly, card_unpack's code changes. */
-static inline unsigned char RankReached(PlayerData *p, int cc, int cup, int round) {
-    return PlayerData_HasReachedRound(p, cc, cup, round);
-}
-
 static inline unsigned char AllCupsCleared(PlayerData *p, int cc) {
     unsigned char ok = 1;
     for (int cup = CUP_MR; cup <= CUP_DN; cup++) {
         if (cup == CUP_RB) {
             continue;
         }
-        if (!RankReached(p, cc, cup, 3)) {
+        if (!PlayerData_HasReachedRound(p, cc, cup, 3)) {
             ok = 0;
             break;
         }
@@ -336,7 +330,7 @@ extern "C" int card_pack(PlayerData *self, unsigned char *out, int mode) {
     bitpack_write_field(&pack, self->kart, messages + 0x1638, 0);
     int count = 0;
     for (int cup = 1; cup < 8; cup++) {
-        if (RankReached(self, g_ccClass, cup, 0) == 1) {
+        if (PlayerData_HasReachedRound(self, g_ccClass, cup, 0) == 1) {
             count++;
         }
     }
