@@ -56,6 +56,10 @@ clCardErrCheck::~clCardErrCheck() {
 
 clCardErrCheck::clCardErrCheck() : list(new clMnTaskManager) {}
 
+/* The device errors every CardErr_Check* shares: sets g_cardErrorCode and
+ * g_cardErrorAction (a link error or a jam: CARDACT_ERROR_LINK; a write,
+ * printer or system error: CARDACT_ERROR_DEVICE) and returns 1; 0 for any
+ * other code. */
 static inline int MapCommonCardError(int code) {
     int handled;
     switch (code) {
@@ -92,6 +96,9 @@ static inline int MapCommonCardError(int code) {
     return handled;
 }
 
+/* The result of a card rewrite (renew): a device error, the reader out of
+ * cards, or for any other failure the write sent again (CARDACT_RETRY).
+ * CardErr_CheckNewCardSave is the same for a new card's first write. */
 extern "C" int CardErr_CheckRewrite(int code) {
     g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
