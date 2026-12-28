@@ -101,7 +101,7 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
 }
 
 /* FlowDispatcher_Create (0x8002CB80). ~ScopedTimer stays inline (inlined in
- * MainGameLoop); MainGameLoop's cleanup actions reference it, so its one
+ * FlowDispatcher::MainLoop); FlowDispatcher::MainLoop's cleanup actions reference it, so its one
  * out-of-line copy (0x8002CCD8) is emitted after FlowDispatcher_Create. */
 extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start) {
     if (g_flowDispatcher == 0) {
@@ -117,11 +117,10 @@ extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int sta
  * overlays. It leaves for test mode on the service button; on a link or
  * steering board error it shows the error until TEST is pressed. Then
  * Game_Shutdown. */
-extern "C" void MainGameLoop(FlowDispatcher *self)
-{
+void FlowDispatcher::MainLoop() {
     unsigned char error = 0;
     while (!error) {
-        self->DrawDebugOverlay();
+        DrawDebugOverlay();
         MetricsTable_ResetAll();
         CardPrint_TickResults();
         {
@@ -129,22 +128,22 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             Frame_Begin();
             {
                 ScopedTimer draw(METRIC_DRAW);
-                Scene_Draw(self->current);
+                Scene_Draw(current);
                 SpriteHandlePool_GC();
-                if (!self) DebugPrintf("draw after 0\n");
+                if (!this) DebugPrintf("draw after 0\n");
             }
             Frame_PostDraw_BackupBuffer();
             {
                 ScopedTimer update(METRIC_NOWJOB);
-                int next = Scene_Update(self->current);
-                if (!self) DebugPrintf("run after 0\n");
+                int next = Scene_Update(current);
+                if (!this) DebugPrintf("run after 0\n");
                 if (next != FLOWJUMP_STAY) {
                     if (next == FLOWJUMP_END) {
                         DebugPrintf("end of application\n");
                         break;
                     }
                     GXDrawDone();
-                    self->TransitionTo(next);
+                    TransitionTo(next);
                 }
             }
             Timer_Decrement();
@@ -168,7 +167,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
                 int change = 0;
                 if (input->IsPressed(0x40) == 1) change = -1;
                 else if (input->IsPressed(0x80) == 1) change = 1;
-                self->overlay = WrapInRange(self->overlay + change, 0, 13);
+                overlay = WrapInRange(overlay + change, 0, 13);
             }
         }
         StrPcb *pcb = StrPcb_GetInstance();

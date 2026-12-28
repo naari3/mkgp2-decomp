@@ -6,7 +6,7 @@
  * time, with the sequence menu as the fallback scene.
  *
  *   FlowDispatcher_Create   the constructor is inline there
- *   MainGameLoop            each frame: the debug overlay, Draw and Update
+ *   FlowDispatcher::MainLoop            each frame: the debug overlay, Draw and Update
  *                           of the current runner, the PCB link and the
  *                           service button; it ends on Update's -3, the
  *                           service button (test mode) or a link or
@@ -43,11 +43,12 @@ struct FlowDispatcher {
     void TransitionTo(int index);
 
     void DrawDebugOverlay();
+
+    void MainLoop();
 };
 
 extern "C" {
 FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start);
-void MainGameLoop(FlowDispatcher *self);
 }
 
 #endif /* GAME_TYPES_FLOWDISPATCHER_H */

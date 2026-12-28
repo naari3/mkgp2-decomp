@@ -1,5 +1,5 @@
 /* clJobRunner (0x8002CD7C..0x8002CE4C): the base class of everything the flow
- * table runs, and the two calls MainGameLoop makes on the current one. Built
+ * table runs, and the two calls FlowDispatcher::MainLoop makes on the current one. Built
  * with -inline deferred: the functions are generated from the last to the
  * first, so the source runs against the addresses. */
 #include "game/clJobRunner.h"
