@@ -5044,3 +5044,5 @@ g_coursePreviewAnimIds -> g_courseBgImages.
 2026-12-28 (lane 2): `CardSavedata_LoadShadow_TriggerUnused` -> `card_rw_rewrite_from_backup`: it copies the backup's player record back and starts the card write. g_cardRwTopSteps (CardCreate_Page.cpp) lists it, but that service page starts the table at its eject step, so nothing reaches it.
 
 2026-12-28 (lane 2): RaceVoice.cpp: `VoiceIntro_PushForRaceMode` -> `RaceVoice_PushGpCourseIntro` (the announcer's course line at a GP race start) and `RaceVoice_PushCourseIntro` -> `RaceVoice_PushVsCourseIntro` (the same for a versus race).
+
+2026-12-28 (lane 2): HomingMarker.cpp's `SharedRef` is `HomingReticle` (the lock-on reticle; `Draw__9SharedRefFv` -> `Draw__13HomingReticleFv`, `Update__9SharedRefFv` -> `Update__13HomingReticleFv`) and `RefSub` is `HomingReticleLayer`; headers types/HomingReticle.h and types/HomingReticleLayer.h. HomingMarker::ref and EffectHandle::ref are `reticle`.
