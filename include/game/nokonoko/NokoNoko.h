@@ -17,8 +17,8 @@ void NokoNoko_UpdateAll(void);
 void NokoNoko_Render(void);
 void NokoNoko_StopAllAlive(void);
 int NokoNoko_CountDefeated(void);
-/* Defined returning int (NokoNoko.cpp); clCGameDK's target masks the
- * result to a byte, so its callers see unsigned char. */
+/* The position of the live NokoNoko nearest to pos goes to out; 0 when
+ * none is left (or pos or out is null). */
 unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out);
 unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius);
 
