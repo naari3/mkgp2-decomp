@@ -187,6 +187,9 @@ inline void PcbLinkSlot::InitSlot(int i) {
     ClearSlotData(i);
 }
 
+/* Starts the link once: this cabinet's id is its cabinet number, a listener
+ * and a send and receive connection for each other cabinet, fresh link
+ * slots, entry timers and sync table. 0 when it already runs. */
 int PCBComm_Init(void)
 {
     if (g_pcbCommEnabled == 1) return 0;
@@ -296,6 +299,10 @@ static inline void PCBComm_UpdateSync(void)
     }
 }
 
+/* The link's frame: every frame in a versus race, else at most every
+ * 15 ms, it accepts connections, polls the links, runs the sync, fills the
+ * sync snapshot and (with send) sends to every cabinet; every frame it
+ * takes the others' input. Nothing after a link error. */
 int PCBComm_Process(unsigned char receive, unsigned char send)
 {
     if (g_pcbCommEnabled == 0) return 0;
@@ -329,6 +336,8 @@ int PCBComm_Process(unsigned char receive, unsigned char send)
     return 1;
 }
 
+/* After a link error: "Please call an attendant" / "Link error occurred"
+ * (in Japanese unless the English version). 0 without an error. */
 int DrawLinkErrorOverlay(void)
 {
     if (g_pcbLinkError == 0) {
@@ -816,6 +825,9 @@ int BootPCBCheck_Exit(void) {
     return 1;
 }
 
+/* The boot link check's frame: 1 while it goes on, until every cabinet is
+ * linked, its time runs out, or ITEM and CANCEL are held together (then
+ * 0); 0 at once when the check is not shown. */
 unsigned char BootPCBCheck_Poll(void)
 {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
