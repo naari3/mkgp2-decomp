@@ -12,6 +12,8 @@
 #include "game/types/clMnTaskInterface.h"
 #include "game/types/clYTaskManager.h"
 #include "game/types/MsgPopupState.h"
+#include "game/types/clMnTaskManager.h"
+#include "game/SpriteHandle.h"
 #include <list>
 
 extern "C" {
@@ -25,9 +27,6 @@ int g_popupLayer;
 int g_popupCoinValue;
 #include "game/types/BackupData.h"
 }
-
-#include "game/types/clMnTaskManager.h"
-#include "game/SpriteHandle.h"
 
 static inline clMnTaskInterface *TaskFind(clMnTaskManager *list, int id) {
     return list->Find(id);

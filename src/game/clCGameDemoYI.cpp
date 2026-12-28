@@ -16,17 +16,17 @@
 #include "game/Scene3D.h"
 #include "game/Terrain.h"
 #include "game/types/clCGameDemo.h"
-/* The model file, the camera path joint and the coin joint prefix. */
-char *g_demoYIDatName = "challenge_demo_YI.dat";
-char *g_demoYIPlayerJointName = "YI_challengete_player_set_joint";
-char *g_demoYICoinJointPrefix = "YI_challengete_coin";
-
 #include "game/types/CollisionFile.h"
 #include "game/types/clCGameDemoYI.h"
 #include "game/JObjInline.h"
 #include "game/types/str_fns.h"
 #include "game/types/clCamera.h"
 #include "game/Cull_SphereInFrustum.h"
+/* The model file, the camera path joint and the coin joint prefix. */
+char *g_demoYIDatName = "challenge_demo_YI.dat";
+char *g_demoYIPlayerJointName = "YI_challengete_player_set_joint";
+char *g_demoYICoinJointPrefix = "YI_challengete_coin";
+
 extern "C" {
 #include "game/CoinSystem.h"
 #include "game/types/clCSPlayDemoDeleteView.h"

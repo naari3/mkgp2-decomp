@@ -9,6 +9,14 @@
 #include "game/types/clMrrItem.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
+#include "game/types/clMrrFace.h"
+#include "game/types/VObject.h"
+#include "game/types/clCDispInterface.h"
+#include "game/types/clMrrDisp2.h"
+#include "game/ItemPanelDrawPrivate.h"
+#include "game/FlowScene.h"
+#include "game/types/clMrrCaution.h"
+#include "game/MathInline.h"
 
 /* The burst marker a clMrrItem spawns; only this file builds one. */
 struct clMrrItemEffect {
@@ -311,23 +319,16 @@ draw:
     Update();
 }
 
-#include "game/types/clMrrFace.h"
-
 extern "C" {
 #include "game/clGame.h"
 
 }
-
-#include "game/types/VObject.h"
-#include "game/types/clCDispInterface.h"
 
 extern "C" {
 #include "game/Debug.h"
 #include "game/types/math_fns.h"
 }
 
-#include "game/types/clMrrDisp2.h"
-#include "game/ItemPanelDrawPrivate.h"
 static inline void DrawPanelItem(clMrrFace *self, float x, float y, float scale) {
     unsigned char visible = self->active;
     int item = self->render->itemStats->GetEquippedItemId();
@@ -357,9 +358,6 @@ extern "C" const float g_itemPanelFacePartOffsets[12] = {
     0.0f, 0.0f, 0.0f, -49.0f, 0.0f, -49.0f, 0.0f, -49.0f,
     27.0f, -24.0f, 0.0f, -49.0f
 };
-
-#include "game/FlowScene.h"
-#include "game/types/clMrrCaution.h"
 
 clMrrCaution::~clMrrCaution() {}
 
@@ -626,7 +624,6 @@ void clMrrDisp2::UpdateFaces() {
     }
 }
 
-#include "game/MathInline.h"
 struct RivalVector {
     float x,y,z;
     RivalVector(float a, float b, float c) : x(a), y(b), z(c) {}

@@ -1,14 +1,13 @@
 /* clAdjustment's Draw, Update and Select (the test menu's lamp tester): a
  * file of their own behind clAdjustment.cpp. */
 #include "game/types/clAdjustment.h"
+#include "game/types/ResCtrl.h"
 
 extern "C" {
 #include "game/SpriteHandle.h"
 } /* extern "C" */
 
 void clAdjustment::Draw() { SpriteHandle_DrawAllLayersThunk2(); }
-
-#include "game/types/ResCtrl.h"
 
 extern "C" {
 #include "game/clAdjustment.h"

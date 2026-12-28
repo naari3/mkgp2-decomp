@@ -1,14 +1,14 @@
 /* clLapDisp, the race HUD's lap counter (current lap / total laps). */
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
+#include "game/types/clLapDisp.h"
+#include "game/SpriteHandle.h"
+#include "game/GameIds.h"
 extern "C" {
 #include "game/clGame.h"
 }
 static const float sLapDispBasePos[3][2] = {{530.0f,145.0f},{530.0f,145.0f},{530.0f,145.0f}};
 static const float sLapDispSpriteOffsets[3][2] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};
-#include "game/types/clLapDisp.h"
-#include "game/SpriteHandle.h"
-#include "game/GameIds.h"
 clLapDisp::clLapDisp(int mode_, int layer_)
     : layer(layer_), state(STATE_WAIT), position(mode_), fade(new clFloatCounter),
       scale(new clFloatCounter), currentLap(0), currentLapFloor(1) {

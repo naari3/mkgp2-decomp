@@ -21,9 +21,15 @@
 #include "game/types/clTimerDisp.h"
 #include "game/types/clCSPartsContPlayerBT.h"
 #include "game/types/clInputInterface.h"
-typedef clInputInterface InputPlayer;
-
 #include "game/types/CourseBanner.h"
+#include "game/SpritePairOwner.h"
+#include "game/RankLog.h"
+#include "game/SpriteHandle.h"
+#include "game/clGame.h"
+#include "game/ChoicePanelInline.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
+typedef clInputInterface InputPlayer;
 
 /* The countdown length constant (see RsContinue00.cpp, g_continueTimerStart):
  * a dynamic const, so the file ends with its static initializer. Nothing in
@@ -42,7 +48,6 @@ extern "C" {
 #include "game/clFlow.h"
 #include "game/CreditMgr.h"
 }
-#include "game/SpritePairOwner.h"
 extern "C" {
 #include "game/TimerDisp.h"
 #include "game/UISeHelpers.h"
@@ -69,10 +74,6 @@ static inline bool HasEnoughCredit() {
     return 0;
 }
 
-#include "game/RankLog.h"
-#include "game/SpriteHandle.h"
-#include "game/clGame.h"
-
 inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     main.mode = RESCTRL_TEV_COLOR;
     main.SetSize(640.0f, 480.0f);
@@ -86,10 +87,7 @@ inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     labels[1].SetColor(0xFFFFFF00);
 }
 
-#include "game/ChoicePanelInline.h"
-#include "game/types/teSingleton.h"
 class clRankLog;
-#include "game/types/clRankLog.h"
 
 struct clRsContinueTaskBT : clMnCardT0Interface {
     /* state: Update's steps of the battle continue prompt */

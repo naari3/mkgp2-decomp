@@ -6,13 +6,13 @@
  */
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
+#include "game/types/clRnkDisp.h"
+#include "game/SpriteHandle.h"
+#include "game/clGame.h"
 extern "C" {
 #include "game/SpriteHandle.h"
 
 }
-#include "game/types/clRnkDisp.h"
-#include "game/SpriteHandle.h"
-#include "game/clGame.h"
 /* Where the rank sits on screen. */
 static const float sRankPos[2] = { 582.5f, 58.5f };
 

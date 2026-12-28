@@ -11,10 +11,17 @@
 #include "game/os_time.h"
 #include "game/types/Sprite.h"
 #include "game/types/clInputInterface.h"
+#include "game/types/clFlowProcess.h"
+#include "game/types/clFlowFigureBT.h"
+#include "game/PCBCheck.h"
+#include "game/SpriteHandle.h"
+#include "game/CreditMgr.h"
+#include "game/clFlow.h"
+#include "game/clGame.h"
+#include "game/MenuInputEnable.h"
 typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
-#include "game/types/clFlowProcess.h"
 
 extern "C" {
 int g_figureBTPeerAnimIds[5] = {
@@ -25,14 +32,6 @@ struct InputManager;
 #include "game/PCBCheck.h"
 #include "game/PlayStats.h"
 }
-
-#include "game/types/clFlowFigureBT.h"
-#include "game/PCBCheck.h"
-#include "game/SpriteHandle.h"
-#include "game/CreditMgr.h"
-#include "game/clFlow.h"
-#include "game/clGame.h"
-#include "game/MenuInputEnable.h"
 
 inline void clFlowFigureBT::CheckCoins() {
     if (coins != CreditMgr_GetCoinCount(0, -1)) {

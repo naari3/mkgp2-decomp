@@ -24,6 +24,8 @@
 #include "game/types/ResCtrl.h"
 #include "game/FlowPanelNative.h"
 #include "game/SpriteHandle.h"
+#include "game/UISeHelpers.h"
+#include "game/types/operator_new.h"
 
 static inline void InitIcons(FlowPanel *panel) {
     panel->state = FlowPanel::STATE_CLOSED;
@@ -99,7 +101,6 @@ FlowPanel::~FlowPanel() {
     }
 }
 
-#include "game/UISeHelpers.h"
 static inline void ClosePanel(FlowPanel *self) {
     if (self->state != FlowPanel::STATE_CLOSED && self->state != FlowPanel::STATE_CLOSING) {
         self->state = FlowPanel::STATE_CLOSING;
@@ -436,8 +437,6 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     UiSE_PanelOpen();
     return 1;
 }
-
-#include "game/types/operator_new.h"
 
 void FlowPanel::Close() {
     int i;

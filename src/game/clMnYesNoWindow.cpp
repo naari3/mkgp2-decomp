@@ -6,14 +6,18 @@
 #include "game/types/clMnYesNo.h"
 #include "game/types/ResCtrl.h"
 #include "game/TextRenderer_Draw.h"
+#include "game/shared_param_table.h"
+#include "game/GameIds.h"
+#include "game/types/BackupData.h"
+#include "game/CreditMgr.h"
+#include "game/clMnPopup.h"
+#include "game/clMnYesNoWindow.h"
 /* clMnCdAllow's start position, and the x / y offsets of the two button
  * sprites (0x72F, then 0x72E): named objects, the head of the .sdata2 pool
  * (0x806DAAF8..0x806DAB10). */
 const YesNoPos g_yesNoArrowStartPos = { 314.0f, 242.0f };
 const float g_yesNoButtonSpriteX[2] = { 10.0f, 0.0f };
 const float g_yesNoButtonSpriteY[2] = { 10.0f, 0.0f };
-#include "game/shared_param_table.h"
-#include "game/GameIds.h"
 static inline clMnYesNoWindow *CastYesNoTask(clMnTaskInterface *task) { return dynamic_cast<clMnYesNoWindow *>(task); }
 extern "C" {
 extern const float kYesLabelOffsetX[3] = {
@@ -114,9 +118,6 @@ static inline float TextRow(float row, float origin) { return row + origin; }
  * Left-hand selector button background and update (0x80205DCC..0x8020615C).
  */
 
-#include "game/types/BackupData.h"
-#include "game/CreditMgr.h"
-
 static inline float SlidingX(const clMnYesNoInterface *button, float offset, float slide) {
     return button->scaleX * (offset + slide) + (button->x + button->slideX);
 }
@@ -149,7 +150,6 @@ static inline void DrawBackground(clMnSelYes *button) {
  * open/close entry points, option queries and service init/shutdown.
  */
 
-#include "game/clMnPopup.h"
 extern "C" {
 #include "game/Debug.h"
 clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id);
@@ -172,8 +172,6 @@ static inline void CloseButton(clMnYesNoInterface *b) {
 
 /* The yes/no popup service. -inline deferred emits the functions in
  * reverse order of definition. */
-
-#include "game/clMnYesNoWindow.h"
 
 extern "C" {
 clMnTaskManager *g_yesNoTasks;

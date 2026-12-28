@@ -26,6 +26,12 @@
 #include "game/types/Vec2f.h"
 #include "game/types/G2DSprite.h"
 #include <dolphin/gx.h>
+#include "game/types/clTPLLoad.h"
+#include "game/types/TPLHolder.h"
+#include "game/types/GXStateSaver.h"
+#include "game/types/TEXDescriptor.h"
+#include "game/texPalette.h"
+#include "game/types/operator_new.h"
 
 extern "C" {
 #include "sysdolphin/baselib/debug.h"
@@ -34,12 +40,6 @@ extern "C" {
 #include "game/clTPLLoad.h"
 #include "sysdolphin/baselib/state.h"
 }
-
-#include "game/types/clTPLLoad.h"
-#include "game/types/TPLHolder.h"
-#include "game/types/GXStateSaver.h"
-#include "game/types/TEXDescriptor.h"
-#include "game/texPalette.h"
 
 /* ---- GX vertex descriptor and attribute format tables (0x803BEDC0) ---- */
 /* Vertex descriptions and attribute formats: position and colour, position
@@ -428,8 +428,6 @@ G2DSprite &G2DSprite::operator=(const G2DSprite &o) {
     PSMTXCopy(o.matrix, matrix);
     return *this;
 }
-
-#include "game/types/operator_new.h"
 
 TPLHolder::TPLHolder(const char *name) { p = new clTPLLoad(name); }
 

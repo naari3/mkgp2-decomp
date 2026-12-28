@@ -5,12 +5,11 @@
 #include "game/ItemSelectChildSprite.h"
 #include "game/KartChoiceOwnerPrivate.h"
 #include "game/clGame.h"
-
+#include "game/SpriteHandle.h"
 
 extern "C" {
 #include "game/ItemTables.h"
 }
-#include "game/SpriteHandle.h"
 
 /* Original shared animation curves and child layout pool at 0x803E5878. */
 extern const float childScales[3] = {1.0f, 0.7f, 0.9f};

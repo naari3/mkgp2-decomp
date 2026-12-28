@@ -13,6 +13,9 @@
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
 #include "game/clMnYesNoWindow.h"
+#include "game/types/clInputInterface.h"
+#include "game/clMnLabel.h"
+#include "game/clMnBackTask.h"
 extern "C" {
 int g_cardMenuStep;
 #include "game/clGame.h"
@@ -64,9 +67,6 @@ struct clMnCardT0 : clMnTaskInterface {
     }
 };
 
-#include "game/types/clInputInterface.h"
-#include "game/clMnLabel.h"
-#include "game/clMnBackTask.h"
 extern "C" {
 #include "game/clMnSetting.h"
 struct InputManager;

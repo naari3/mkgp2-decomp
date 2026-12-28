@@ -20,16 +20,19 @@
 #include "game/types/clEnemyItemDegu.h"
 #include "game/types/operator_new.h"
 #include "game/clGame.h"
+#include "game/types/clEnemyThink.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/MathInline.h"
+#include "game/clEnemyRunInterface.h"
+#include "game/types/ScopedTimer.h"
+#include "game/DegToRad.h"
 extern "C" {
 #include "game/Mtx4x4_TransposeTo4x3.h"
 }
 
 /* ---- the object's parts -------------------------------------------------- */
 
-#include "game/types/clEnemyThink.h"
-
 /* ==== declarations ==================================================== */
-
 
 extern "C" {
 #include "game/EnemyItemTable.h"
@@ -57,20 +60,17 @@ extern "C" {
 #include "game/types/KartAudioChannel.h"
 
 }
-#include "game/ItemEffectBusPrivate.h"
 static inline unsigned char HasFlag(unsigned long long flags, unsigned long long mask) {
     if ((flags & mask) == 0) {
         return 0;
     }
     return 1;
 }
-#include "game/MathInline.h"
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
 struct ItemVariants { int items[3]; };
 extern "C" const int kEnemyItemVariants[3];
 
-#include "game/clEnemyRunInterface.h"
 extern "C" {
 
 }
@@ -148,8 +148,6 @@ extern "C" {
 #include "game/clEnemyParam.h"
 }
 
-#include "game/types/ScopedTimer.h"
-
 /* ==== definitions, last first ============================================
  * The TU is built with -inline deferred, which generates the functions in the
  * reverse of their source order; so they are written here from the end of
@@ -157,7 +155,6 @@ extern "C" {
 
 /* 0x801E8C7C: __sinit_clEnemyThink_cpp. Nothing in the game reads these. */
 static inline float Tuned(float v) { return v; }
-#include "game/DegToRad.h"
 extern "C" {
 float clEnemyThink_bss_806D1910 = Tuned(1000000.0f);
 float clEnemyThink_bss_806D1914 = DegToRad(6.5f);

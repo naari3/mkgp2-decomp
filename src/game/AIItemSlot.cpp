@@ -2,6 +2,9 @@
  * and speed for each kart) and the enemy parameter table variant. */
 #include "game/ThinkBoxCreate.h"
 #include "game/AIItemSlot.h"
+#include "game/types/AIItemSlot.h"
+#include "game/types/mem_fns.h"
+#include "game/clEnemyParam.h"
 
 int AIItemSlot_GetItemUse(int idx) { return g_aiItemSlots[idx].itemUse; }
 void AIItemSlot_SetItemUse(int idx, int v) { g_aiItemSlots[idx].itemUse = v; }
@@ -11,13 +14,7 @@ int AIItemSlot_GetGrantedItem(int idx) { return g_aiItemSlots[idx].grantedItem; 
 void AIItemSlot_SetGrantedItem(int idx, int v) { g_aiItemSlots[idx].grantedItem = v; }
 AIItemSlot *AIItemSlot_GetEntry(int idx) { return &g_aiItemSlots[idx]; }
 
-#include "game/types/AIItemSlot.h"
-#include "game/types/mem_fns.h"
-
 void AIItemSlot_SetPosition(int idx, const void *src) { memcpy(&g_aiItemSlots[idx], src, 0xC); }
-
-#include "game/types/AIItemSlot.h"
-#include "game/clEnemyParam.h"
 
 void AIItemSlot_UpdateAll(void) {}
 

@@ -9,6 +9,8 @@
 #include "game/types/operator_new.h"
 #include "game/types/clMenuInput.h"
 #include "game/types/FlowPanel.h"
+#include "game/types/clSceneInterface.h"
+#include "game/MenuInputEnable.h"
 
 extern "C" {
 #include "game/clGame.h"
@@ -16,9 +18,6 @@ extern "C" {
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 }
-
-#include "game/types/clSceneInterface.h"
-#include "game/MenuInputEnable.h"
 
 struct clCSSceneChangeSingle : clSceneInterface {
     /* state: shows one FlowPanel message, then is done */

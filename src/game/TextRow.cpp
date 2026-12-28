@@ -11,14 +11,13 @@
 #include "game/FlowScene.h"
 #include "game/types/TextManager.h"
 #include "game/types/TextRow.h"
+#include "game/ColorPack.h"
 
 /* FlowScene.h declares these on TextManager; same object. */
 static inline void SetText(TextManager *t, const char *s) { t->SetTexture(s); }
 
 
 static inline void SetAlign(TextManager *t, int mode) { t->SetAlign(mode); }
-
-#include "game/ColorPack.h"
 
 static inline float Advance(TextManager *t, float gap) {
     float delta = gap - t->cursorX;

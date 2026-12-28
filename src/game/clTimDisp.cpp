@@ -13,6 +13,8 @@
 #include "game/FlowScene.h"
 #include "game/GameIds.h"
 #include "game/types/Vec2.h"
+#include "game/types/clCDispInterface.h"
+#include "game/types/clTimDisp.h"
 
 extern "C" {
 #include "game/clGame.h"
@@ -59,8 +61,6 @@ static const Vec2 sTimerDigitPos[2][9] = {
         { -1.0f, 42.0f }
     }
 };
-
-#include "game/types/clCDispInterface.h"
 
 struct LastSecondsDigit {
     int sprite;
@@ -118,8 +118,6 @@ struct LastSecondsDigit {
         }
     }
 };
-
-#include "game/types/clTimDisp.h"
 
 clTimDisp::clTimDisp(int layer_)
     : layer(layer_), state(STATE_WAIT), slide(new clFloatCounter), digitScale(new clFloatCounter),

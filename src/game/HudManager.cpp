@@ -36,6 +36,19 @@
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
 #include "game/clGame.h"
+#include "game/clEnemyFace.h"
+#include "game/LapDispControls.h"
+#include "game/clRnkDisp.h"
+#include "game/clRecDisp.h"
+#include "game/SpeedHud.h"
+#include "game/clCoinDisp.h"
+#include "game/clCrsDisp.h"
+#include "game/KartChoice.h"
+#include "game/clMrrDisp2.h"
+#include "game/clNameDisp.h"
+#include "game/RacePopups.h"
+#include "game/clRaceCountNum.h"
+#include "game/clCpop.h"
 
 /* One bit per part slot, for DrawMasked; the race scenes combine them. */
 extern "C" const unsigned int g_hudPartMask0 = 0x1;
@@ -56,24 +69,11 @@ extern "C" const unsigned int g_hudPartMask14 = 0x4000;
 extern "C" const unsigned int g_hudPartMask15 = 0x8000;
 extern "C" const unsigned int g_hudPartMask16 = 0x10000;
 
-#include "game/clEnemyFace.h"
-#include "game/LapDispControls.h"
-#include "game/clRnkDisp.h"
-#include "game/clRecDisp.h"
-#include "game/SpeedHud.h"
-#include "game/clCoinDisp.h"
-#include "game/clCrsDisp.h"
-#include "game/KartChoice.h"
-#include "game/clMrrDisp2.h"
-#include "game/clNameDisp.h"
 extern "C" {
 #include "game/TitleNameHudUpdate.h"
 #include "game/Sci2CardRW.h"
 }
 
-#include "game/RacePopups.h"
-#include "game/clRaceCountNum.h"
-#include "game/clCpop.h"
 extern "C" {
 #include "game/clItemBoxManager.h"
 #include "libc/string.h"

@@ -10,6 +10,8 @@
 #include "game/GameIds.h"
 #include "game/NamCamFlow_layout_private.h"
 #include "game/NamCamFlow_missing_private.h"
+#include "game/types/GXStateSaver.h"
+#include "game/Profiler.h"
 
 /* Vertex texture coordinates and positions of the photo quad (written by
  * NamCamImage::Draw), and the photo position and scale. */
@@ -20,8 +22,6 @@ short g_namCamQuadPos[8] __attribute__((aligned(32))) = {0};
 short g_namCamPhotoPosX = 305;
 short g_namCamPhotoPosY = 140;
 float g_namCamFrameScale = 1.0f;
-
-#include "game/types/GXStateSaver.h"
 
 static inline void NamCamAddCountdown(clMnTaskManager *list, int id, int number) {
     list->Add(new clEzNamCamCount(id, number), 0);
@@ -370,7 +370,6 @@ void clEzNamCam2::TickCountdown() {
  * linker drops its code, table and record; its coordinates, strings and
  * class name stay in the unit's .rodata (0x803BE5A4..0x803BE658). The bodies
  * are ours. */
-#include "game/Profiler.h"
 class clEzNamCamDebug : public clNamcamMenuInterface {
 public:
     clEzNamCamDebug(int player) : clNamcamMenuInterface(player) {}

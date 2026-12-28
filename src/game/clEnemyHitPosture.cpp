@@ -20,6 +20,11 @@
 #include "game/MathLib.h"
 #include "game/types/Vec.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/KartDriver.h"
+#include "game/types/SteerMgr.h"
+#include "game/types/DriveBehavior.h"
+#include "game/DegToRad.h"
 
 extern "C" {
 
@@ -37,16 +42,10 @@ extern const float g_enemyUnusedAngle0_8, g_enemyDriveType5Speed, g_enemyDriveTy
 /* Hit postures                                                             */
 /* ------------------------------------------------------------------------ */
 
-#include "game/ItemEffectBusPrivate.h"
-#include "game/types/KartDriver.h"
-
 extern "C" {
 
 extern const float kEnemyKartExtent[3] = {9.6f, 9.6f, 12.0f};
 }
-
-#include "game/types/SteerMgr.h"
-
 
 class clEnemyHitPostureInterface {
 public:
@@ -127,7 +126,6 @@ class clEnemyHitTornado : public clEnemyHitPostureInterface {
 };
 
 ENEMY_HIT_POSTURE(clEnemyHitJump)
-
 
 static inline float Mul2(float a, float b) { return a * b; }
 
@@ -663,8 +661,6 @@ void SteerMgr::ClearItem() {
 /* Waypoint behaviour                                                       */
 /* ------------------------------------------------------------------------ */
 
-#include "game/types/DriveBehavior.h"
-
 extern "C" {
 extern const int kEnemyPostureDurations[POSTURE_COUNT] = {0, 30, 60, 90, 60, 0, 30, 0, 1, 120, 0};
 
@@ -883,8 +879,6 @@ void DriveBehavior::ApplyDriveType(int item) {
 /* g_enemyUnusedAngle*: set up like the others, never read. Every value is a round number of degrees (45, 360, 720, 15, 0.8, ...).
  * Going through an inline function is what makes the compiler initialise
  * them at run time; the product itself is folded. */
-
-#include "game/DegToRad.h"
 
 extern "C" {
 

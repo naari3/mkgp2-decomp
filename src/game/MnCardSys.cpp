@@ -8,6 +8,7 @@
 #include "game/types/PlayerData.h"
 #include "game/types/clCardErrCheck.h"
 #include "game/clCardErrCheck.h"
+#include "game/types/clMnCardClasses.h"
 
 extern "C" {
 extern int g_cardErrorCode;
@@ -15,8 +16,6 @@ extern int g_cardErrorAction;
 #include "game/Debug.h"
 #include "game/Sci2CardRW.h"
 }
-
-#include "game/types/clMnCardClasses.h"
 
 void clCardErrCheck::DrawScenes() {
     list->Draw();

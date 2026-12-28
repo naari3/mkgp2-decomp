@@ -15,6 +15,8 @@
 #include "game/SpriteAnimHandle_private.h"
 #include "game/PCBCheck.h"
 #include "game/GameIds.h"
+#include "game/types/clCSPartsContPlayerBT.h"
+#include "game/SpriteHandle.h"
 
 /* Images of the icon animation, one of each per slot (+ slot 0..3). The
  * animation keys its two parts by slot 0's images. State 0 is a slot that
@@ -63,9 +65,6 @@ struct SlotIcon {
         }
     }
 };
-
-#include "game/types/clCSPartsContPlayerBT.h"
-#include "game/SpriteHandle.h"
 
 static inline int QuerySlotState(int i) {
     int role = g_localPcbRole;

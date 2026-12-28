@@ -10,6 +10,15 @@
 #include "game/GameIds.h"
 #include "game/types/clMnSystem.h"
 #include "game/MenuInputEnable.h"
+#include "game/FlowScene.h"
+#include "game/types/clMnSystem01.h"
+#include "game/types/clMnSetting.h"
+#include "game/clMnLabel.h"
+#include "game/ModelBank.h"
+#include "game/PCBCheck.h"
+#include "game/types/clMnSystem01Single.h"
+#include "game/types/clMnSystem01Battle.h"
+#include "game/clGame.h"
 
 int g_cardMode;
 
@@ -225,12 +234,6 @@ void clMnSystem::OnTaskDone(int st) {
     }
 }
 
-#include "game/FlowScene.h"
-#include "game/types/clMnSystem01.h"
-#include "game/types/clMnSetting.h"
-#include "game/clMnLabel.h"
-#include "game/ModelBank.h"
-#include "game/PCBCheck.h"
 extern "C" {
 clSceneInterface *clMnSystem01Battle_Create(void);
 clSceneInterface *clMnSystem01Single_Create(void);
@@ -292,8 +295,6 @@ void clMnSystem01::Draw() {
     }
     SpriteHandle_DrawAllLayersThunk2();
 }
-
-#include "game/types/clMnSystem01Single.h"
 
 static inline void AddInitialTask(clMnTaskManager *l) { l->Add(clMnBackTask_Create(0), 2); }
 
@@ -452,8 +453,6 @@ void clMnSystem01Single::Draw() {
 }
 
 /* Same menuFactory machine for the battle menu. */
-#include "game/types/clMnSystem01Battle.h"
-#include "game/clGame.h"
 
 clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new clIntCounter), task(0), state(0) {
     clMnLabelManager_Load(0);

@@ -15,6 +15,9 @@
 #include "game/FlowScene.h"
 #include "game/types/clYTaskInterface.h"
 #include "game/types/CoinTimeTable.h"
+#include "game/types/PlayerData.h"
+#include "game/types/RoundResult.h"
+#include "game/types/RankSlot.h"
 
 /* The reward tables and the time trial records (the constant pool of
  * CalcEarnedCoins), defined first: the debug string of CheckCoinMilestones
@@ -120,7 +123,6 @@ extern "C" const char *g_coinTicketTexts[10][2] = {
 };
 } /* extern "C" */
 
-#include "game/types/PlayerData.h"
 extern "C" {
 
 /* The bonuses of the last race; -1 = not awarded. */
@@ -141,9 +143,6 @@ extern int g_coinMilestoneRewards[57];
 #include "game/Debug.h"
 
 } /* extern "C" */
-
-#include "game/types/RoundResult.h"
-#include "game/types/RankSlot.h"
 
 extern "C" {
 
@@ -171,7 +170,6 @@ static inline unsigned char IsCourseCleared(int index) { return (&g_playerData.c
 
 /* The coin ticket and milestone tables and their lookups. */
 /* --- owned .data 0x804EDB40..0x804EDB90 (tools/own_data.py) --- */
-#include "game/types/CoinTimeTable.h"
 
 extern "C" {
 

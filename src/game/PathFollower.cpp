@@ -8,6 +8,8 @@
 #include "game/GameIds.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/types/AIPairRecord.h"
+#include "game/clEnemyParam.h"
+#include "game/EnemyParamAux.h"
 
 extern "C" {
 #include "game/PathCursor.h"
@@ -34,7 +36,6 @@ int PathFollower::GetPath() { return path; }
 void PathFollower::SetWaypointIndex(int index) { cursor->SetIndex(index); }
 
 void PathFollower::AdvanceWaypoint() { cursor->Advance(); }
-#include "game/clEnemyParam.h"
 extern "C" {
 #include "game/clGame.h"
 #include "game/RaceClock.h"
@@ -188,7 +189,6 @@ PathFollower::PathFollower(KartDriver *owner, int id) {
  * const object allows: constants initialised from calls the compiler could
  * not fold. Nothing reads the second.
  */
-#include "game/EnemyParamAux.h"
 
 extern const int g_pathFollowerCooldown = PathFollower_GetCooldownSeconds() * 60;
 extern const int g_pathFollowerCooldown2 = PathFollower_GetCooldown2Seconds() * 60;
