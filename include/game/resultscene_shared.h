@@ -355,7 +355,6 @@ void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
 
 void ChoicePanel_UpdateCredits(ChoicePanel *o) ;
 
-extern int Clamp_Int(int v, int lo, int hi);
 extern void UiSE_SelectChange(void);
 
 static inline int Popup_CountIdle(ChoicePanel *o) {
@@ -604,7 +603,6 @@ inline ResultFlakes::ResultFlakes() {
 
 extern "C" {
 
-extern float Saturate_Double(float v, float lo, float hi);
 
 static inline void Slot_ResetPose(ResultKartSlot *k) {
     float s[3][4];

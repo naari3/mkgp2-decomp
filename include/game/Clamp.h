@@ -1,30 +1,24 @@
 #ifndef GAME_CLAMP_H
 #define GAME_CLAMP_H
 
-/* Saturate_Double, Saturate_Int, Clamp_Int (0x80038778..0x800387D8): defined
- * in a header in the original. StrPcbDevice.cpp is built with -sym on, so they
- * go to this header's .text after that file's functions; the whole game
- * calls these copies. The file includes this
- * header after its own functions, so automatic inlining has not seen them
- * there and the callers keep their calls. */
+/* Function templates: every file that uses one instantiates it at its own end,
+ * after the functions that call it (so the calls are never expanded inline),
+ * and the linker keeps the first copy, StrPcbDevice.cpp's
+ * (0x80038778..0x800387D8). The copies stand in the reverse order of the
+ * definitions here. */
 
-float Saturate_Double(float v, float lo, float hi) {
+template <class T>
+T Clamp(T v, T lo, T hi) {
     if (v > hi) return hi;
     if (v < lo) return lo;
     return v;
 }
 
-int Saturate_Int(int v, int lo, int hi) {
+template <class T>
+T Saturate(T v, T lo, T hi) {
     if (v > hi) return hi;
     if (v < lo) return lo;
     return v;
 }
-
-int Clamp_Int(int v, int lo, int hi) {
-    if (v > hi) return hi;
-    if (v < lo) return lo;
-    return v;
-}
-
 
 #endif /* GAME_CLAMP_H */

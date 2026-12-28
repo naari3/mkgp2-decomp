@@ -84,14 +84,37 @@ SharedEffect *g_homingSharedEffect;
 int g_homingSharedEffectRefs;
 #include "game/G2DLoad.h"
 }
-#include "game/FloatRange.h"
+
+/* Generated behind the functions that call it, being templates. */
+template <class T>
+T WrapRange(T v, T lo, T hi) {
+    T range = hi - lo;
+
+    for (;;) {
+        if (v > hi) {
+            v -= range;
+        } else if (v < lo) {
+            v += range;
+        } else {
+            return v;
+        }
+    }
+}
+
+template <class T>
+T ClampRange(T v, T lo, T hi) {
+    if (v > hi) {
+        return hi;
+    }
+    if (v < lo) {
+        return lo;
+    }
+    return v;
+}
 
 
 extern "C" {
 #include "game/clGame.h"
-}
-extern "C" {
-float WrapFloat(float, float, float);
 }
 extern const float kColorCyan[4], kColorWhite[4], kColorRed[4];
 
@@ -432,11 +455,11 @@ inline void HomingReticleLayer::Blend(float scale, float rotation, const float *
 }
 
 static inline float Clamp(float v) {
-    return ClampFloat(v, 0.0f, 1.0f);
+    return ClampRange<float>(v, 0.0f, 1.0f);
 }
 
 static inline float Pulse(float v) {
-    v = WrapFloat(v, 0.0f, 10.0f);
+    v = WrapRange<float>(v, 0.0f, 10.0f);
     if (v >= 5.0f) {
         v = 1.0f - (v - 5.0f) / 5.0f;
     } else {
@@ -491,7 +514,7 @@ void HomingReticle::Update() {
     }
     case PHASE_LOCKING: {
         if (this->t < 15.0f) {
-            float t = WrapFloat(this->t, 0.0f, 10.0f);
+            float t = WrapRange<float>(this->t, 0.0f, 10.0f);
             if (t >= 5.0f) {
                 t = 1.0f - (t - 5.0f) / 5.0f;
             } else {
@@ -529,7 +552,7 @@ void HomingReticle::Update() {
         break;
     }
     case PHASE_LOCKED: {
-        float t = WrapFloat(this->t, 0.0f, 10.0f);
+        float t = WrapRange<float>(this->t, 0.0f, 10.0f);
         if (t < 5.0f) {
             t = Clamp(t / 5.0f);
             subs[0].SetInterpolated(86.0f, 0.0f, kColorWhite, kColorRed, t, 1.0f);
@@ -538,7 +561,7 @@ void HomingReticle::Update() {
             subs[0].SetInterpolated(86.0f, 0.0f, kColorRed, kColorWhite, t, 1.0f);
         }
         subs[1].Set(120.0f, 0.0f, kColorRed, 1.0f);
-        t = WrapFloat(this->t, 0.0f, 15.0f);
+        t = WrapRange<float>(this->t, 0.0f, 15.0f);
         subs[2].SetRGBA(-30.0f * Clamp(t / 10.0f) + 150.0f, 0.0f, kColorWhite);
         if (t < 7.0f) {
             subs[2].color[3] = 1.0f;
@@ -550,13 +573,13 @@ void HomingReticle::Update() {
         subs[3].on = 1;
         subs[3].sy = 56.0f;
         subs[3].sx = 56.0f;
-        t = WrapFloat(this->t, 0.0f, 30.0f) / 30.0f;
+        t = WrapRange<float>(this->t, 0.0f, 30.0f) / 30.0f;
         subs[3].rot = 0.7853982f * t;
         subs[3].color[0] = kColorRed[0];
         subs[3].color[1] = kColorRed[1];
         subs[3].color[2] = kColorRed[2];
         subs[3].color[3] = kColorRed[3];
-        t = WrapFloat(this->t, 0.0f, 30.0f);
+        t = WrapRange<float>(this->t, 0.0f, 30.0f);
         if (t < 15.0f) {
             subs[3].color[3] = 1.0f - Clamp(t / 15.0f);
         } else {
@@ -621,10 +644,10 @@ static inline void DrawLayerAt(SharedEffect *fx, HomingReticleLayer *sub, int k,
             slot->SetPos(x, y, 1.0f);
             slot->SetScale(sub->sx / kMarkerSlots[k].rect.width, sub->sy / kMarkerSlots[k].rect.height);
             slot->SetAngle(rot);
-            slot->SetRGBA((int)ClampFloat(255.0f * sub->color[0], 0.0f, 255.0f),
-                          (int)ClampFloat(255.0f * sub->color[1], 0.0f, 255.0f),
-                          (int)ClampFloat(255.0f * sub->color[2], 0.0f, 255.0f),
-                          (int)ClampFloat(255.0f * sub->color[3], 0.0f, 255.0f));
+            slot->SetRGBA((int)ClampRange<float>(255.0f * sub->color[0], 0.0f, 255.0f),
+                          (int)ClampRange<float>(255.0f * sub->color[1], 0.0f, 255.0f),
+                          (int)ClampRange<float>(255.0f * sub->color[2], 0.0f, 255.0f),
+                          (int)ClampRange<float>(255.0f * sub->color[3], 0.0f, 255.0f));
             slot->drawMode = mode;
             slot->SetBlend(4, blend);
             fx->objs[o]->DrawAtZ(slot, -1.0f);
@@ -644,10 +667,10 @@ static inline void DrawLayer(SharedEffect *fx, HomingReticleLayer *sub, int k, i
             slot->SetPos(x, y, 1.0f);
             slot->SetScale(sub->sx / kMarkerSlots[k].rect.width, sub->sy / kMarkerSlots[k].rect.height);
             slot->SetAngle(rot);
-            slot->SetRGBA((int)ClampFloat(255.0f * sub->color[0], 0.0f, 255.0f),
-                          (int)ClampFloat(255.0f * sub->color[1], 0.0f, 255.0f),
-                          (int)ClampFloat(255.0f * sub->color[2], 0.0f, 255.0f),
-                          (int)ClampFloat(255.0f * sub->color[3], 0.0f, 255.0f));
+            slot->SetRGBA((int)ClampRange<float>(255.0f * sub->color[0], 0.0f, 255.0f),
+                          (int)ClampRange<float>(255.0f * sub->color[1], 0.0f, 255.0f),
+                          (int)ClampRange<float>(255.0f * sub->color[2], 0.0f, 255.0f),
+                          (int)ClampRange<float>(255.0f * sub->color[3], 0.0f, 255.0f));
             fx->slots[si].drawMode = mode;
             slot->SetBlend(4, blend);
             fx->objs[o]->DrawAtZ(slot, -1.0f);

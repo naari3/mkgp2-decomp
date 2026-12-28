@@ -7,6 +7,7 @@
 /* The scene classes under their real names; the inline clACamera dtor makes
  * the unit emit (and the linker fold) clACamera's table, leaving its names at
  * the end of the pool as in the target. */
+#include "game/Clamp.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
@@ -143,7 +144,7 @@ int clCGameDemoKP::Update() {
             HSD_JObjSetFlagsAll(effectJoints[0], JOBJ_HIDDEN);
         } else {
             HSD_JObjClearFlagsAll(effectJoints[0], JOBJ_HIDDEN);
-            float k = Saturate_Double((time - 85.0f) / 15.0f, 0.0f, 1.0f);
+            float k = Saturate<float>((time - 85.0f) / 15.0f, 0.0f, 1.0f);
             HSD_JObjSetScaleX(effectJoints[0], 1.2f * k + 1.0f);
             HSD_JObjSetScaleY(effectJoints[0], 0.5f * k + 1.0f);
             HSD_JObjSetScaleZ(effectJoints[0], 1.2f * k + 1.0f);
@@ -155,7 +156,7 @@ int clCGameDemoKP::Update() {
             HSD_JObjSetFlagsAll(effectJoints[1], JOBJ_HIDDEN);
         } else {
             HSD_JObjClearFlagsAll(effectJoints[1], JOBJ_HIDDEN);
-            float k = Saturate_Double((time - 90.0f) / 15.0f, 0.0f, 1.0f);
+            float k = Saturate<float>((time - 90.0f) / 15.0f, 0.0f, 1.0f);
             HSD_JObjSetScaleX(effectJoints[1], 1.2f * k + 1.0f);
             HSD_JObjSetScaleY(effectJoints[1], 0.5f * k + 1.0f);
             HSD_JObjSetScaleZ(effectJoints[1], 1.2f * k + 1.0f);
@@ -173,7 +174,7 @@ int clCGameDemoKP::Update() {
             pos.z += -28.0f;
             HSD_JObjSetTranslate(effectJoints[2], &pos);
             if (time >= 70.0f) {
-                float k = Saturate_Double((time - 70.0f) / 10.0f, 0.0f, 1.0f);
+                float k = Saturate<float>((time - 70.0f) / 10.0f, 0.0f, 1.0f);
                 HSD_JObjSetScaleX(effectJoints[2], 0.8f * k + 1.0f);
                 HSD_JObjSetScaleY(effectJoints[2], 1.0f - 0.9f * k);
             }
@@ -182,7 +183,7 @@ int clCGameDemoKP::Update() {
     }
     if (effectJoints[3] && effectJoints[4]) {
         if (time >= 90.0f || time <= 125.0f) {
-            float k = Saturate_Double((time - 120.0f) / 5.0f, 0.0f, 1.0f);
+            float k = Saturate<float>((time - 120.0f) / 5.0f, 0.0f, 1.0f);
             unsigned char level = 255.0f * k;
             JObjTree_SetAdjustColorAlpha(effectJoints[3], 255 - level);
             JObjTree_SetAdjustColorAlpha(effectJoints[4], 255 - level);

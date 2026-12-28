@@ -8,8 +8,6 @@ struct StrPcb;
 
 extern "C" {
 
-int Clamp_Int(int, int, int);
-float Saturate_Double(float v, float lo, float hi);
 
 StrPcb *StrPcb_GetInstance();
 void StrPcb_Shutdown();

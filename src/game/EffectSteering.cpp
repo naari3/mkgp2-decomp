@@ -18,6 +18,7 @@
  * the constructor in extab and sit in AIOwn.h's .text after this file's
  * functions.
  */
+#include "game/Clamp.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/nsEffectSteering_clAction.h"
@@ -455,7 +456,7 @@ void clActionInputViscosity::Reset() {
     s->force = 0.0f;
 }
 void clActionInputViscosity::Step() {
-    value = Saturate_Double(value + (target > value ? 0.01f : -0.01f), lo, hi);
+    value = Saturate<float>(value + (target > value ? 0.01f : -0.01f), lo, hi);
     ESSetDamper(owner, value);
     owner->speed = owner->owner->steerInput;
     owner->force = 0.0f;
@@ -485,7 +486,7 @@ void clActionSplit::Step() {
     } else {
         s->speed = 0.0f;
     }
-    if (SetValue(Clamp_Int(speed * steps, -steps, steps)) == 1) {
+    if (SetValue(Clamp<int>(speed * steps, -steps, steps)) == 1) {
         timer = 2;
         ESSetDamper(owner, 0.0f);
         owner->force = 0.0f;

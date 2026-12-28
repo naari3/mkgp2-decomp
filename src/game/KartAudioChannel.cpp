@@ -1,3 +1,4 @@
+#include "game/Clamp.h"
 #include "game/types/SoundSource.h"
 #include "game/GameIds.h"
 #include "game/types/Vec.h"
@@ -418,7 +419,7 @@ void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
  * past its yaw threshold on the ground, else 0). */
 void KartAudioChannel::SetLoopVolume(float value) {
     this->loopTarget =
-        Saturate_Double(value, 0.0f, 1.0f);
+        Saturate<float>(value, 0.0f, 1.0f);
 }
 
 /* Change the channel's engine state; leaving state 0 or 1 stops that
@@ -443,7 +444,7 @@ void KartAudioChannel::SetMode(int state)
 
 void KartAudioChannel::SetEngineVolume(float volume) {
     this->engineTarget =
-        Saturate_Double(volume, 0.0f, 1.0f);
+        Saturate<float>(volume, 0.0f, 1.0f);
 }
 
 /* Plays an SE on the kart's channel; every kart but the player's own also
@@ -566,7 +567,7 @@ void KartAudioChannel::Update()
     if (!SoundMgr_IsActive(CHANNEL_SE(this, 0x50)) && this->enabled == 1) {
         PlaySE(0x50);
     }
-    pitch = Clamp_Int((int)(8192.0f * this->engineLevel) + 0x2000, 0x2000, 0x3F80);
+    pitch = Clamp<int>((int)(8192.0f * this->engineLevel) + 0x2000, 0x2000, 0x3F80);
     if (SoundMgr_IsActive(CHANNEL_SE(this, 0x50)) == 1 && this->enabled == 1) {
         SoundMgr_SetPitch(CHANNEL_SE(this, 0x50), (unsigned short)pitch);
     }

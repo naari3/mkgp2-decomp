@@ -1,3 +1,4 @@
+#include "game/Clamp.h"
 #include "game/TerrainFlags.h"
 #include "game/types/Matrix44.h"
 #include "game/GameIds.h"
@@ -545,7 +546,7 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
 
     st = TE_GetItemBus(this);
     TE_MtxIdentity(&a);
-    ang = 0.017453292519943295 * Saturate_Double(this->lean, -10.0f, 10.0f);
+    ang = 0.017453292519943295 * Saturate<float>(this->lean, -10.0f, 10.0f);
     TE_MtxRotationZ(&r, ang);
     TE_MtxMul(&r, &a, t2);
 
@@ -658,8 +659,8 @@ void KartVisual::ResetTireStrength(float a, float b) {
 
 /* 0x800577FC size:0x60 */
 void KartVisual::SetTireStrengthAndRate(float a, float b) {
-    this->initialTireStrength = Saturate_Double(a, 0.0f, 1.0f);
-    this->tireRate = Saturate_Double(b, 0.0f, 1.0f);
+    this->initialTireStrength = Saturate<float>(a, 0.0f, 1.0f);
+    this->tireRate = Saturate<float>(b, 0.0f, 1.0f);
 }
 
 /* 0x800577C8 size:0x34 */
@@ -737,7 +738,7 @@ void KartVisual::Tick(int display) {
     if (this->renderFrames > 0) {
         this->renderFrames--;
         this->model->SetJObjRotationY(this->model->GetJObjRotationY() - 3.0f);
-        this->model->SetColorAlphaOnly(Saturate_Double(2.0f * ((float)this->renderFrames / 60.0f), 0.0f,
+        this->model->SetColorAlphaOnly(Saturate<float>(2.0f * ((float)this->renderFrames / 60.0f), 0.0f,
                                                        this->tireEffectsEnabled == 1 ? 0.3f : 0.7f),
                                        0);
     }
@@ -782,7 +783,7 @@ void KartVisual::Tick(int display) {
         if (v > 1.25f || v < 0.75f) {
             this->wheelScaleStep = -d;
         }
-        this->wheelScale = Saturate_Double(v, 0.75f, 1.25f);
+        this->wheelScale = Saturate<float>(v, 0.75f, 1.25f);
         break;
     }
     }
@@ -814,7 +815,7 @@ void KartVisual::Tick(int display) {
         if (this->fullTireStrength == 1) {
             max = 1.0f;
         }
-        this->tireStrength = Saturate_Double(this->tireStrength + inc, 0.0f, max);
+        this->tireStrength = Saturate<float>(this->tireStrength + inc, 0.0f, max);
     }
     {
         float steer = this->steer;
@@ -878,7 +879,7 @@ void KartVisual::Tick(int display) {
                 add = 10.0f;
             }
         }
-        this->lean = this->lean + Saturate_Double(this->targetLean + add - this->lean, (-1.5f), 1.5f);
+        this->lean = this->lean + Saturate<float>(this->targetLean + add - this->lean, (-1.5f), 1.5f);
         st->timer48 = 0.017453292519943295 * this->lean;
     }
     if (this->drawSpecialEffect == 1) {

@@ -13,6 +13,7 @@
  * Commands 6 to 8 start and stop the looping SEs 0xA8 (the speaker item),
  * 0xCA (the power-up items) and 0xBF, which SoundMgr_PlaySE_Positional and
  * SoundMgr_StopSE_OrSpecial route here as a count. */
+#include "game/Clamp.h"
 #include "game/types/RaceSound.h"
 #include "dolphin/mtx.h"
 #include "game/GameIds.h"
@@ -467,7 +468,7 @@ void RaceSound::Update() {
                     q.y = this->matrix[nearest][1][3];
                     q.z = this->matrix[nearest][2][3];
                     PSVECSubtract(&p, &q, &delta);
-                    speed = Saturate_Double(PSVECMag(&delta) / 18.0f, 0.0f, 1.0f);
+                    speed = Saturate<float>(PSVECMag(&delta) / 18.0f, 0.0f, 1.0f);
                     pitch = (int)(8191.0f * speed) + 0x2000;
                     if (!SoundMgr_IsActive(0x40000050)) {
                         SoundMgr_PlaySE(0x40000050);
@@ -562,7 +563,7 @@ void RaceSound::Update() {
                 SoundMgr_SetVolume(0xbf, 127.0f * this->loopBFFade);
             }
             this->duck =
-                1.0f - Saturate_Double(this->loopBFFade + (this->speakerLoopFade + this->powerUpLoopFade), 0.0f, 1.0f);
+                1.0f - Saturate<float>(this->loopBFFade + (this->speakerLoopFade + this->powerUpLoopFade), 0.0f, 1.0f);
         }
         if (old != this->duck) {
             UpdateBgmVolume(0);

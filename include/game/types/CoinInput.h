@@ -1,5 +1,6 @@
 #ifndef GAME_TYPES_COININPUT_H
 #define GAME_TYPES_COININPUT_H
+#include "game/Clamp.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/clMenuInput.h"
 /* The menu input's per-frame step (game/types/clMenuInput.h) as an inline
@@ -42,7 +43,7 @@ extern "C" inline void CGameCoin_ProcessInput(clMenuInput *s)
     }
     pl = GetInputManager()->GetPlayer(0);
     s->dir = INPUT_STEP_NONE;
-    target = Clamp_Int((int)(3.0f * pl->GetSteering()), -3, 3);
+    target = Clamp<int>((int)(3.0f * pl->GetSteering()), -3, 3);
     notch = s->notch;
     moved = 0;
     flipped = 0;

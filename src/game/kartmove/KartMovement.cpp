@@ -5,6 +5,7 @@
  * are inline functions of types/Vec3c.h, kartmove/KartMatrix.h and
  * kartmove/SpeedCurve.h: PhysicsStep is too long to expand them, so the
  * compiler generates one copy of each behind it. */
+#include "game/Clamp.h"
 #include "game/KartMovement.h"
 #include "game/GameIds.h"
 #include "game/types/SuspParam.h"
@@ -15,7 +16,6 @@
 extern "C" {
 /* game/Clamp.h defines it: only StrPcbDevice.cpp includes that header,
  * every other unit declares the function. */
-float Saturate_Double(float, float, float);
 }
 #include "game/kartmove/KartMatrix.h"
 #include "game/kartmove/SpeedCurve.h"
@@ -490,7 +490,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         if (alignment > 0.0f)
         {
             float correction = alignment*this->config->alignResponse;
-            targetResponse = Saturate_Double(targetResponse + correction, MinimumResponse(this), 1.0f);
+            targetResponse = Saturate<float>(targetResponse + correction, MinimumResponse(this), 1.0f);
         }
         if (this->response > targetResponse) {
             this->response -= this->config->responseFall;
@@ -530,10 +530,10 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             Add(this->velocity, velocity);
         }
     }
-    brake = Saturate_Double(this->spdScale * LUTTrig_SinRad(1.5707964f*(this->currentSpeed/160.0f)+4.712389f)+1.0f, 0.3f, 1.0f);
+    brake = Saturate<float>(this->spdScale * LUTTrig_SinRad(1.5707964f*(this->currentSpeed/160.0f)+4.712389f)+1.0f, 0.3f, 1.0f);
     if (this->jumpBoost == 1 || this->unk2FD == 1) brake *= 0.9f*this->config->drag;
     else {
-        Saturate_Double(0.3f+this->response, 0.0f, 1.0f);
+        Saturate<float>(0.3f+this->response, 0.0f, 1.0f);
         float response = this->response;
         float drag = this->config->drag;
         brake *= 0.82f * (1.0f - response) + 0.85f * (drag * response);
@@ -587,9 +587,9 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         desired.y = 0.0f;
         Car_Vec3Normalize(&desired);
         float angle = Car_Vec3CrossInPlace(&velocity, &desired);
-        angle = Saturate_Double(angle, -1.0f, 1.0f);
+        angle = Saturate<float>(angle, -1.0f, 1.0f);
         angle = (float)(57.29577951308232*(float)asin(angle));
-        angle = Saturate_Double(angle, -this->config->yawLimit, this->config->yawLimit);
+        angle = Saturate<float>(angle, -this->config->yawLimit, this->config->yawLimit);
         float yawCorrection = angle;
         if (Abs(angle) > this->config->yawThreshold) {
             this->yawThresholdExceeded = 1;
@@ -624,7 +624,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         forward.y = 0.0f;
         Car_Vec3Normalize(&forward);
         float speed = Car_Vec3Length(&this->velocity);
-        float factor = Saturate_Double(ScaleOffset(1.0f + Dot(velocity, forward), 0.5f, 0.3f), 0.5f, 1.0f);
+        float factor = Saturate<float>(ScaleOffset(1.0f + Dot(velocity, forward), 0.5f, 0.3f), 0.5f, 1.0f);
         SpeedCurve_UpdateSpeedCap(&this->speedCurve, (float)(3.6*(speed*factor)));
     }
     }
@@ -1041,7 +1041,7 @@ void KartMovement::CollisionUpdate() {
             this->posXYZ.x += hitPoint.x; this->posXYZ.y += hitPoint.y; this->posXYZ.z += hitPoint.z;
             this->orientation.v[12] = this->posXYZ.x; this->orientation.v[14] = this->posXYZ.z;
             if (corner < 2) {
-                Saturate_Double(PlainDot(forward, hitNormal), 0.5f, 1.0f);
+                Saturate<float>(PlainDot(forward, hitNormal), 0.5f, 1.0f);
                 float yawChange = 1.5f * this->steerTurn;
                 float c, s;
                 double angle = 0.017453292519943295 * yawChange;

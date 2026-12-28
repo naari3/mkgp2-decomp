@@ -1,6 +1,7 @@
 /* clCSResultTA, the time attack result board (0x80149D90..0x8014ADB4):
  * the race time in clock digits and the rank it took in the time attack
  * records (TaRecord_GetLastInsertedRank), with that record's entry. */
+#include "game/Clamp.h"
 #include "game/types/RaceHud_support.h"
 #include "game/GameIds.h"
 #include "game/types/clRankLog.h"
@@ -60,12 +61,12 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float alpha) {
     float t;
     LUT_Sin12Bit(3.0f * self->blinkT);
     if (self->slideT > 10.0f) {
-        t = 1.0f - Saturate_Double((self->slideT - 10.0f) / 25.0f, 0.0f, 1.0f);
+        t = 1.0f - Saturate<float>((self->slideT - 10.0f) / 25.0f, 0.0f, 1.0f);
         Draw2D_SpriteRGBA(self->layer, 173.0f - 320.0f * t, 112.0f, 1.0f, 1.0f, 1.0f, alpha, 0x9A4, 0);
     }
     for (i = 0; i < 9; i++) {
         if (!(self->slideT < 10.0f + 2.0f * (float)i)) {
-            t = Saturate_Double((self->slideT - (8.0f + 2.0f * (float)i)) / 25.0f, 0.0f, 1.0f);
+            t = Saturate<float>((self->slideT - (8.0f + 2.0f * (float)i)) / 25.0f, 0.0f, 1.0f);
             if (0.0f == t) {
                 self->digits[i]->Start();
             }

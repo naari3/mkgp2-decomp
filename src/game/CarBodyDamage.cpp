@@ -21,6 +21,7 @@
  *
  * -sym on: the four weak DamageOwner destructors are the .text of
  * game/DamageOwner.h, so they land behind the Tick functions. */
+#include "game/Clamp.h"
 #include "game/types/clPlaneHitManager.h"
 #include "game/types/Quatc.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -146,7 +147,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     if (r > 0) {
         angle = (float)(3.14159265358979323846 / 180.0 * (360.0f * ((float)r / 60.0f)));
     }
-    float amp = 45.0f * Mtx44Sin(3.1415927f * Saturate_Double((float)timer / 60.0f, 0.0f, 1.0f));
+    float amp = 45.0f * Mtx44Sin(3.1415927f * Saturate<float>((float)timer / 60.0f, 0.0f, 1.0f));
     angle = 2.0f * angle;
     start.v[12] = amp * Mtx44Cos(angle) + base.x;
     start.v[13] += axis.y;
@@ -188,7 +189,7 @@ inline void nsCarBodyDamage::clFlyDamage::Snap() {
 
 /* 0x80054C00 */
 inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
-    t = Saturate_Double(0.05f + t, 0.0f, 1.0f);
+    t = Saturate<float>(0.05f + t, 0.0f, 1.0f);
     if (timer <= 0) {
         owner->kart->SetMaxFallSpeed(14.0f);
         owner->kart->physicsOn = 1;

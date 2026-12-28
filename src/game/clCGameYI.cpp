@@ -9,6 +9,7 @@
  * created before 1.0f; inside an inline helper it is created after.
  * CoinIcons::CoinIcons is last in .text (0x802151C8..0x80215508).
  */
+#include "game/Clamp.h"
 #include "game/GameIds.h"
 #include "game/types/KartModelFiles.h"
 #include "game/SceneFog.h"
@@ -544,7 +545,7 @@ int clCGameYI::Update() {
     CoinSystem_TimedUpdate();
     if (g_raceEnded != 1) {
         after = car->GetDriver()->coins;
-        SetCoinIcons(icons, Clamp_Int(after, 0, targetCoins));
+        SetCoinIcons(icons, Clamp<int>(after, 0, targetCoins));
         if (after != before && IsCardPlayAvailable() == 1) {
             if (divisor - 1 == after % divisor) g_coinChallengeBonusPending[0] = 1;
             if (before / divisor != after / divisor) ++awards;

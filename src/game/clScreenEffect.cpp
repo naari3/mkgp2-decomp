@@ -11,6 +11,7 @@
  * -sym on their out-of-line destructors follow the file's .text; the dead
  * out-of-line constructor at the end generates them where the target has
  * them (docs/notes/rtti_classes.md, "clScreenEffect"). */
+#include "game/Clamp.h"
 #include "game/TransitionEffect.h"
 #include "game/types/clCamera.h"
 #include "game/types/size_t.h"
@@ -290,11 +291,11 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *
     RouletteQuadCamera(view, 1.5707963705062866);
     ScreenFlatMaterial(GX_BL_ONE);
     unsigned int a, b, g, r;
-    r = (int)Saturate_Double(0.0f, 0.0f, 255.0f);
+    r = (int)Saturate<float>(0.0f, 0.0f, 255.0f);
     c = 255.0f * alpha;
-    g = (int)Saturate_Double(c, 0.0f, 255.0f);
-    b = (int)Saturate_Double(c, 0.0f, 255.0f);
-    a = (int)Saturate_Double(255.0f * (0.7f * alpha), 0.0f, 255.0f);
+    g = (int)Saturate<float>(c, 0.0f, 255.0f);
+    b = (int)Saturate<float>(c, 0.0f, 255.0f);
+    a = (int)Saturate<float>(255.0f * (0.7f * alpha), 0.0f, 255.0f);
     ScreenFlatQuad(r, g, b, a);
     RestoreScreenChannel();
 }
@@ -389,7 +390,7 @@ void clScreenEffect::RenderPass(int pass) {
         GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
         GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
         ScreenVertexFormat(true);
-        fadeAlpha = (int)Saturate_Double(200.0f * payload->remaining, 0.0f, 200.0f);
+        fadeAlpha = (int)Saturate<float>(200.0f * payload->remaining, 0.0f, 200.0f);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         float y1, t1, x1, t0, y0, x0;
         x0 = -320.0f;
@@ -455,10 +456,10 @@ void clScreenEffect::RenderPass(int pass) {
         GXSetCullMode(GX_CULL_BACK);
         ScreenFlashSetup();
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
-        r = (int)Saturate_Double(255.0f * payload->r, 0.0f, 255.0f);
-        g = (int)Saturate_Double(255.0f * payload->g, 0.0f, 255.0f);
-        b = (int)Saturate_Double(255.0f * payload->b, 0.0f, 255.0f);
-        a = (int)Saturate_Double(255.0f * payload->alpha, 0.0f, 255.0f);
+        r = (int)Saturate<float>(255.0f * payload->r, 0.0f, 255.0f);
+        g = (int)Saturate<float>(255.0f * payload->g, 0.0f, 255.0f);
+        b = (int)Saturate<float>(255.0f * payload->b, 0.0f, 255.0f);
+        a = (int)Saturate<float>(255.0f * payload->alpha, 0.0f, 255.0f);
         ScreenFlatQuad(r, g, b, a);
         RestoreScreenChannel();
         break;
@@ -493,10 +494,10 @@ void clScreenEffect::RenderPass(int pass) {
         ScreenProjection(projection5);
         FlashCamera(view5, 1.5707963705062866);
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
-        quadR = (int)Saturate_Double(255.0f * payload->r, 0.0f, 255.0f);
-        quadG = (int)Saturate_Double(255.0f * payload->g, 0.0f, 255.0f);
-        quadB = (int)Saturate_Double(255.0f * payload->b, 0.0f, 255.0f);
-        quadA = (int)Saturate_Double(255.0f * payload->alpha, 0.0f, 255.0f);
+        quadR = (int)Saturate<float>(255.0f * payload->r, 0.0f, 255.0f);
+        quadG = (int)Saturate<float>(255.0f * payload->g, 0.0f, 255.0f);
+        quadB = (int)Saturate<float>(255.0f * payload->b, 0.0f, 255.0f);
+        quadA = (int)Saturate<float>(255.0f * payload->alpha, 0.0f, 255.0f);
         ScreenFlatQuad(quadR, quadG, quadB, quadA);
         RestoreScreenChannel();
         break;

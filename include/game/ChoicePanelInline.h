@@ -11,6 +11,7 @@
  * game/resultscene/resultscene_nm1.cpp.
  */
 
+#include "game/Clamp.h"
 #ifndef GAME_RESULTSCENE_SHARED_H
 /* What the bodies name, for the units that do not include
  * game/resultscene_shared.h (which declares the same things). */
@@ -34,7 +35,6 @@ extern BackupData g_backupData;
 #include "game/BootDispatcher.h"
 extern void UiSE_Decide2(void);
 extern void UiSE_SelectChange(void);
-extern int Clamp_Int(int v, int lo, int hi);
 #include "game/CreditMgr.h"
 void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm);
 void ChoicePanel_StartConfirm(ChoicePanel *o);
@@ -419,7 +419,7 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
             }
         } else {
             int old = o->mode;
-            o->mode = Clamp_Int(old + step, 0, 1);
+            o->mode = Clamp<int>(old + step, 0, 1);
             if (old != o->mode) UiSE_SelectChange();
         }
     } else if (o->state == 2) {

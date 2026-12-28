@@ -2,6 +2,7 @@
  * The functions stand in reverse: the unit is built with -inline deferred,
  * which generates them from the last to the first, so the image has them the
  * other way round (docs/thread_tips.md, "car.cpp: the source runs backwards"). */
+#include "game/Clamp.h"
 #include "game/car.h"
 #include "game/Matrix44Inline.h"
 #include "game/types/RaceContextSlot.h"
@@ -720,7 +721,7 @@ static inline float TickEngineVolume(clCarObject *self) {
     if (gate == 1) {
         if (mv->airborne == 1 && self->airTime > 0.06666667f) {
             drift *= 1.1f;
-            vol = Saturate_Double(drift * (mv->speedCurve.progress /
+            vol = Saturate<float>(drift * (mv->speedCurve.progress /
                                            mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress),
                                   0.0f, drift);
         } else if (mv->speedCurve.capped == 1) {
@@ -730,17 +731,17 @@ static inline float TickEngineVolume(clCarObject *self) {
                     best = 55.555557f;
                 }
             }
-            vol = Saturate_Double(drift * (self->movement.p->CalcSpeedWithCoinBonus(0) / (3.6f * best)), 0.0f,
+            vol = Saturate<float>(drift * (self->movement.p->CalcSpeedWithCoinBonus(0) / (3.6f * best)), 0.0f,
                                   drift);
         } else {
             float rr2 =
                 mv->speedCurve.progress / mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress -
                 0.1f;
-            vol = Saturate_Double(rr2 * drift, 0.0f, drift);
+            vol = Saturate<float>(rr2 * drift, 0.0f, drift);
         }
     } else {
         float rr = mv->speedCurve.progress / mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress;
-        vol = Saturate_Double(rr * drift, 0.0f, drift);
+        vol = Saturate<float>(rr * drift, 0.0f, drift);
     }
     return vol;
 }
@@ -1133,7 +1134,7 @@ void clCarObject::SetWheelVibration(float value) { /* 0x8004F238 size:0x58 */
 
 void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C */
     if (isPlayer) {
-        float s = Saturate_Double(speed, -1.0f, 1.0f);
+        float s = Saturate<float>(speed, -1.0f, 1.0f);
         StrPcb_GetInstance()->SetPositionOffset((int)(1023.0f * s / 2.0f));
     }
 }
@@ -1225,7 +1226,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
     } else {
         mv = this->movement.get();
         keySpeed = KartItem_CalcKeySpeedFromTable(mv);
-        ratio = Saturate_Double(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), 0.0f, 1.0f);
+        ratio = Saturate<float>(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), 0.0f, 1.0f);
         bus = this->driver->itemBus;
         sel = 0.0f;
         if ((bus->mask & ITEMFX_BANANA_TRAIN) == 0) {
@@ -1237,7 +1238,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
             sel = 1.5f;
         }
         bb = this->camera.get();
-        bb->SetTargetSaturation(Saturate_Double(sel + (float)this->coinCount / 15.0f, 0.0f, ratio + sel));
+        bb->SetTargetSaturation(Saturate<float>(sel + (float)this->coinCount / 15.0f, 0.0f, ratio + sel));
         this->camera.get()->Tick(lineCam, worldObj);
         g_raceCamera->SetViewport(this->movement->orientation.m[3][0], this->movement->orientation.m[3][1],
                                   this->movement->orientation.m[3][2], this->movement->orientation.m[2][0],
@@ -1415,7 +1416,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     }
     this->coinCount = this->driver->coins;
     this->steerInput = this->steering.p->TickAndGet();
-    this->steerInput = Saturate_Double(this->steerInput, -1.0f, 1.0f);
+    this->steerInput = Saturate<float>(this->steerInput, -1.0f, 1.0f);
     this->speed.p->TickTimer();
     if (this->itemHitCooldown > 0 || this->stateBlock->damage.p->IsActive() == 1) {
         if (this->itemHitCooldown > 0) {
@@ -1594,7 +1595,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
         }
     }
     this->movement->wallDamping = 0.7f;
-    bonus = Saturate_Double(0.026666667f * (float)this->coinCount, 0.0f, 0.4f);
+    bonus = Saturate<float>(0.026666667f * (float)this->coinCount, 0.0f, 0.4f);
     if (g_gameMode == GAMEMODE_VS) {
         KartMovement_UpdateBoostVisualBlend(this->driver.get(), this->movement.get(), &outA, &outB,
                                             &this->boostBlend);

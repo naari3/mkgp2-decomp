@@ -22,7 +22,7 @@ extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovemen
     } else {
         float sat, s, inv, r, g, b, a;
         *counter = 120;
-        sat = Saturate_Double((float)ticks - 1.0f, 0.0f, 2.0f);
+        sat = Saturate<float>((float)ticks - 1.0f, 0.0f, 2.0f);
         s = sat / 2.0f;
         inv = 1.0f - s;
         a = inv * sBoostVisualBlend[0] + s * sBoostVisualBlend[4];

@@ -1,6 +1,7 @@
 /* ClSound (0x80190768..0x80194184): the sound front end: the BGM streams,
  * the SE table and its groups, the card volume, and SoundHeap_Alloc /
  * SoundHeap_Free at the end. */
+#include "game/Clamp.h"
 #include "game/clstream/ClStream.h"
 #include "game/Scene3D.h"
 #include "game/types/ClStreamSlot.h"
@@ -838,9 +839,9 @@ void ClSound_UpdateVoices(void) {
                 unsigned int volume;
                 unsigned char scaled = (g_soundSystemVolume * (voice->volume * voice->scale)) >> 14;
                 if (g_soundDefs[id].mode == 0) {
-                    volume = (unsigned char)Clamp_Int(scaled, 0, 127);
+                    volume = (unsigned char)Clamp<int>(scaled, 0, 127);
                 } else {
-                    volume = (unsigned char)Clamp_Int(scaled, 0, 127);
+                    volume = (unsigned char)Clamp<int>(scaled, 0, 127);
                 }
                 if (voice->id != 1 && voice->id != 2 && (voice->category == 0 || voice->category == 1)) {
                     float gain, level, setting, product;
@@ -891,7 +892,7 @@ void ClSound_UpdateVoices(void) {
 /* A 0..1 volume scale as a 0..128 volume. Its constants stand in front of the
  * 3D voice ones in the pool, so it is defined here, ahead of them. */
 static unsigned char VolumeFromScale(float f) {
-    return 128.0f * Saturate_Double(f, 0.0f, 1.0f);
+    return 128.0f * Saturate<float>(f, 0.0f, 1.0f);
 }
 
 /* the listener: camera right and forward axes, and the eye pushed 50 units forward */

@@ -1,3 +1,4 @@
+#include "game/Clamp.h"
 #include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartModelFiles.h"
@@ -969,7 +970,7 @@ extern "C" inline void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0
         Shell_AttachToJoint(self);
         if (self->t < 60.0f) {
             self->t += 1.0f;
-            self->alpha = Saturate_Double(self->t / 60.0f, 0.0f, 1.0f);
+            self->alpha = Saturate<float>(self->t / 60.0f, 0.0f, 1.0f);
         }
         break;
     case CoinShell::SHELL_DROPPING:
@@ -1232,15 +1233,15 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
         HSD_JObjSetFlagsAll(this->flash, JOBJ_HIDDEN);
     } else {
         HSD_JObjClearFlagsAll(this->flash, JOBJ_HIDDEN);
-        s = Saturate_Double((this->frame - 192.0f) / 3.0f, 0.0f, 1.0f);
+        s = Saturate<float>((this->frame - 192.0f) / 3.0f, 0.0f, 1.0f);
         HSD_JObjSetScaleX(this->flash, 0.5f * s + 0.5f);
         HSD_JObjSetScaleZ(this->flash, 0.5f * s + 0.5f);
         if (this->frame < 198.0f) {
             HSD_JObjSetScaleY(this->flash,
-                              8.0f * Saturate_Double((this->frame - 192.0f) / 6.0f, 0.0f, 1.0f) + 1.0f);
+                              8.0f * Saturate<float>((this->frame - 192.0f) / 6.0f, 0.0f, 1.0f) + 1.0f);
         } else {
             HSD_JObjSetScaleY(this->flash,
-                              9.0f - 8.8f * Saturate_Double((this->frame - 198.0f) / 32.0f, 0.0f, 1.0f));
+                              9.0f - 8.8f * Saturate<float>((this->frame - 198.0f) / 32.0f, 0.0f, 1.0f));
         }
     }
 }

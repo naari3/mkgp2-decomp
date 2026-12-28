@@ -23,6 +23,7 @@
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
+#include "game/Clamp.h"
 #include "game/TerrainFlags.h"
 #include "game/clstream/ClStream.h"
 #include "game/G2DLoad.h"
@@ -1644,7 +1645,7 @@ inline void clCSPartsNamcam::Update() {
     case 0:
         t += 1.0f;
         if (t < fade) {
-            alpha = Saturate_Double(1.0f - t / fade, 0.0f, 1.0f);
+            alpha = Saturate<float>(1.0f - t / fade, 0.0f, 1.0f);
         } else {
             alpha = 0.0f;
         }
@@ -1663,7 +1664,7 @@ inline void clCSPartsNamcam::Update() {
         break;
     case 2:
         t += 1.0f;
-        alpha = Saturate_Double(t / fade, 0.0f, 1.0f);
+        alpha = Saturate<float>(t / fade, 0.0f, 1.0f);
         if (t >= fade) {
             state = STATE_DONE;
         }
@@ -1953,9 +1954,9 @@ inline void clCSPartsExplain::Update() {
     {
         const float fadeLen = g_attractFadeFrames;
         if (this->t < fadeLen) {
-            this->alpha = Saturate_Double(1.0f - this->t / fadeLen, 0.0f, 1.0f);
+            this->alpha = Saturate<float>(1.0f - this->t / fadeLen, 0.0f, 1.0f);
         } else if (this->t > 900.0f - fadeLen) {
-            this->alpha = Saturate_Double((this->t - (900.0f - fadeLen)) / fadeLen, 0.0f, 1.0f);
+            this->alpha = Saturate<float>((this->t - (900.0f - fadeLen)) / fadeLen, 0.0f, 1.0f);
         } else {
             this->alpha = 0.0f;
         }
@@ -2104,9 +2105,9 @@ inline unsigned char clCSPartsNintendo::IsDone() {
 inline void clCSPartsNintendo::Update() {
     if (state != STATE_DONE) {
         if (t < 30.0f) {
-            alpha = 255.0f * Saturate_Double(t / 30.0f, 0.0f, 1.0f);
+            alpha = 255.0f * Saturate<float>(t / 30.0f, 0.0f, 1.0f);
         } else if (t >= 90.0f) {
-            alpha = 255.0f * (1.0f - Saturate_Double((t - 90.0f) / 28.0f, 0.0f, 1.0f));
+            alpha = 255.0f * (1.0f - Saturate<float>((t - 90.0f) / 28.0f, 0.0f, 1.0f));
         } else {
             alpha = 0xFF;
         }
@@ -2186,9 +2187,9 @@ inline unsigned char clCSPartsNamco::IsDone() {
 inline void clCSPartsNamco::Update() {
     if (state != STATE_DONE) {
         if (t < 30.0f) {
-            alpha = 255.0f * Saturate_Double(t / 30.0f, 0.0f, 1.0f);
+            alpha = 255.0f * Saturate<float>(t / 30.0f, 0.0f, 1.0f);
         } else if (t >= 90.0f) {
-            alpha = 255.0f * (1.0f - Saturate_Double((t - 90.0f) / 28.0f, 0.0f, 1.0f));
+            alpha = 255.0f * (1.0f - Saturate<float>((t - 90.0f) / 28.0f, 0.0f, 1.0f));
         } else {
             alpha = 0xFF;
         }
@@ -2250,7 +2251,7 @@ inline void VObjPair::Update() {
                     scale[i].x = 0.0f;
                     scale[i].y = 0.0f;
                 } else if (t < kPairStartTimes[i] + 10.0f) {
-                    float s = 0.03f * Saturate_Double((t - kPairStartTimes[i]) / 3.0f, 0.0f, 1.0f);
+                    float s = 0.03f * Saturate<float>((t - kPairStartTimes[i]) / 3.0f, 0.0f, 1.0f);
                     scale[i].x = s;
                     scale[i].y = s;
                 } else {
@@ -2264,7 +2265,7 @@ inline void VObjPair::Update() {
         }
         if (aOn) {
             if (t < 10.0f) {
-                float s = 0.055f * Saturate_Double(t / 3.0f, 0.0f, 1.0f);
+                float s = 0.055f * Saturate<float>(t / 3.0f, 0.0f, 1.0f);
                 aScale.x = s;
                 aScale.y = s;
             } else {
@@ -2418,9 +2419,9 @@ inline void clCSPartsRanking::Update() {
     fade = g_attractFadeFrames;
     now = t;
     if (now < fade) {
-        alpha = Saturate_Double(1.0f - now / fade, 0.0f, 1.0f);
+        alpha = Saturate<float>(1.0f - now / fade, 0.0f, 1.0f);
     } else if (now > 300.0f - fade) {
-        alpha = Saturate_Double((now - (300.0f - fade)) / fade, 0.0f, 1.0f);
+        alpha = Saturate<float>((now - (300.0f - fade)) / fade, 0.0f, 1.0f);
     } else {
         alpha = 0.0f;
     }
@@ -2728,7 +2729,7 @@ inline void clCSPartsSales::Update() {
         }
     }
     if (this->t >= 1715.0f) {
-        float a = Saturate_Double((this->t - 1715.0f) / 5.0f, 0.0f, 1.0f);
+        float a = Saturate<float>((this->t - 1715.0f) / 5.0f, 0.0f, 1.0f);
         switch (this->variant) {
         case 1:
             Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x55, 0);
@@ -2765,7 +2766,7 @@ inline void clCSPartsSales::Update() {
     {
         const float fadeLen = g_attractFadeFrames;
         if (this->t > 2100.0f - fadeLen) {
-            this->alpha = Saturate_Double((this->t - (2100.0f - fadeLen)) / fadeLen, 0.0f, 1.0f);
+            this->alpha = Saturate<float>((this->t - (2100.0f - fadeLen)) / fadeLen, 0.0f, 1.0f);
         } else {
             this->alpha = 0.0f;
         }
@@ -3772,7 +3773,7 @@ void clCSPartsNamcam2::Update() {
     case 0:
         t += 1.0f;
         if (t < fade) {
-            alpha = Saturate_Double(1.0f - t / fade, 0.0f, 1.0f);
+            alpha = Saturate<float>(1.0f - t / fade, 0.0f, 1.0f);
         } else {
             alpha = 0.0f;
         }
@@ -3791,7 +3792,7 @@ void clCSPartsNamcam2::Update() {
         break;
     case 2:
         t += 1.0f;
-        alpha = Saturate_Double(t / fade, 0.0f, 1.0f);
+        alpha = Saturate<float>(t / fade, 0.0f, 1.0f);
         if (t >= fade) {
             state = STATE_DONE;
         }
@@ -3961,11 +3962,11 @@ void clCSPartsTitle::Update() {
     timer++;
     fade = g_attractFadeFrames;
     if (alpha && timer < (int)fade) {
-        alpha = Saturate_Double(1.0f - timer / fade, 0.0f, 1.0f);
+        alpha = Saturate<float>(1.0f - timer / fade, 0.0f, 1.0f);
     }
     start = duration - (int)fade;
     if (timer > start) {
-        alpha = Saturate_Double((timer - start) / fade, 0.0f, 1.0f);
+        alpha = Saturate<float>((timer - start) / fade, 0.0f, 1.0f);
     } else {
         alpha = 0.0f;
     }
@@ -4157,7 +4158,7 @@ void clCSSceneAttract::Draw() {
         }
         SpriteHandle_DrawSingleLayer(0);
         if (g_attractStatusEntries[index].showCredits) {
-            float s = LUT_Sin12Bit(Saturate_Double(1.5f * bannerT, 0.0f, 180.0f));
+            float s = LUT_Sin12Bit(Saturate<float>(1.5f * bannerT, 0.0f, 180.0f));
             int n = PcbSync_CountJoinedPcbsAdvancedKarts();
             CreditMgr_DrawCoinCreditBanner(0, 0xFFFFFF00 | ((unsigned int)(255.0f * s) & 0xFF), n);
             if ((bannerT += 1.0f) >= 120.0f) {

@@ -137,7 +137,6 @@ int TaRecord_GetLastInsertedRank(void);
 float TaRecord_GetTime_Current(int idx);
 RecName *TaRecord_GetEntry_Current(int rank);
 unsigned char has_title_changed();
-float Saturate_Double(float x, float lo, float hi);
 }
 
 static inline void SetCourseAnim(Sprite *s, int key, int idx) {

@@ -1,3 +1,4 @@
+#include "game/Clamp.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/RaceSound.h"
 #include "game/types/clItemBoxManager.h"
@@ -1261,12 +1262,12 @@ void RIRival::Update() {
                 side = -1.0f;
             }
         }
-        steer = Saturate_Double(-side * g_rivalAiSteerGain, -1.0f, 1.0f);
+        steer = Saturate<float>(-side * g_rivalAiSteerGain, -1.0f, 1.0f);
         t = (speed - g_rivalAiSpeedBase) / g_rivalAiSpeedRange;
         if (steer > g_rivalAiSteerDeadzone) {
-            accel = Saturate_Double(1.0f - t * (steer - g_rivalAiSteerDeadzone), 0.0f, 1.0f);
+            accel = Saturate<float>(1.0f - t * (steer - g_rivalAiSteerDeadzone), 0.0f, 1.0f);
         } else if (steer < -g_rivalAiSteerDeadzone) {
-            accel = Saturate_Double(t * (steer + g_rivalAiSteerDeadzone) + 1.0f, 0.0f, 1.0f);
+            accel = Saturate<float>(t * (steer + g_rivalAiSteerDeadzone) + 1.0f, 0.0f, 1.0f);
         } else {
             accel = 1.0f;
         }

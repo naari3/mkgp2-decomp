@@ -8,6 +8,7 @@
  * generated first (first extab entry) while its text goes to the header's
  * .text after this file's.
  */
+#include "game/Clamp.h"
 #include "game/types/clPlayCamera.h"
 #include "game/Matrix44Inline.h"
 #include "game/types/Vec3c.h"
@@ -135,7 +136,7 @@ void clPlayCamera::LerpView(const float *target, float t)
 {
     int i;
 
-    t = Saturate_Double(70.0f * t, 0.6f, 1.0f);
+    t = Saturate<float>(70.0f * t, 0.6f, 1.0f);
     for (i = 0; i < 3; i++) {
         int row = i * 4;
         LerpRow(this, target, t, sShadowLerpRates[i], row);
