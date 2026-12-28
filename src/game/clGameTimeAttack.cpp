@@ -17,7 +17,7 @@
 #include "game/HudManager.h"
 #include "game/RaceSelection.h"
 
-static inline void Render_SetReady(void *p) { ((KartDriver *)p)->effectsEnabled = 1; }
+static inline void Render_SetReady(KartDriver *driver) { driver->effectsEnabled = 1; }
 
 static inline int RegisterGhost(float *matrix, void *render) {
     return g_taPathManager->RegisterCarObject(matrix + 12, matrix + 13, matrix + 14, g_taGhostCar, render, 1);

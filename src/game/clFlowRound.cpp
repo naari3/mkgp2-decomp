@@ -116,9 +116,9 @@ static inline void input_reset(void) {
 }
 
 extern "C" {
-static inline void DrawSprite(void *spr) {
+static inline void DrawSprite(Sprite *spr) {
     if (spr != 0) {
-        ((Sprite *)spr)->Draw();
+        spr->Draw();
     }
 }
 

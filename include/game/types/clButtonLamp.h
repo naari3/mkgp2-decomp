@@ -48,6 +48,7 @@ struct clButtonLamp {
         status = 0;
         DebugPrintf("clButtonLamp _ct\n");
     }
+    inline ~clButtonLamp(); /* lamps off; clButtonLamp.cpp */
     void Update();
     static void Destroy(void);
     static clButtonLamp *GetInstance(void);

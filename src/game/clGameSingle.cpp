@@ -220,8 +220,8 @@ static inline int RoundIndex_Get(void) {
     return g_roundIndex;
 }
 
-static inline void KartRender_SetItemSelect(void *render, ItemSelect *sel) {
-    ((KartDriver *)render)->itemSelect = sel;
+static inline void KartRender_SetItemSelect(KartDriver *render, ItemSelect *sel) {
+    render->itemSelect = sel;
 }
 
 clGameSingle::clGameSingle() {

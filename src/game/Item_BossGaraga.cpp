@@ -35,9 +35,9 @@
 #include "game/Item_WaraiBukuro.h"
 #include "game/ItemTicks.h"
 
-#define KART_FLAGS(k) (((KartDriver *)(k))->itemBus->mask)
+#define KART_FLAGS(k) ((k)->itemBus->mask)
 
-static inline unsigned char Kart_IsFlag200(void *kart) {
+static inline unsigned char Kart_IsFlag200(KartDriver *kart) {
     unsigned char result;
     if ((KART_FLAGS(kart) & 0x20000000000ULL) == 0) {
         result = 0;

@@ -49,16 +49,9 @@ void *PathData::GetByContext(int variant) {
     return GetCourseData()->GetPath(variant);
 }
 
-static inline void FreeIfSet(void *p) {
-    if (p != 0) {
-        delete p;
-    }
-}
-
 void PathData::Release(void) {
-    void *p = g_pathFollowerGlobalAlloc;
-    if (p != 0) {
-        FreeIfSet(p);
+    if (g_pathFollowerGlobalAlloc != 0) {
+        delete g_pathFollowerGlobalAlloc;
     }
     g_pathFollowerGlobalAlloc = 0;
 }

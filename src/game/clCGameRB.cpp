@@ -981,8 +981,8 @@ extern "C++" void RRPathFollower::Update(const Vec *pos) {
     RR_Follow(this, pts, count - 1, pos, &rel);
 }
 
-static inline int RR_Lap(void *r) {
-    return ((KartDriver *)r)->lapSegment;
+static inline int RR_Lap(KartDriver *driver) {
+    return driver->lapSegment;
 }
 
 static inline void RivalRun_CopyVec(Vec *dst, Vec *src) {

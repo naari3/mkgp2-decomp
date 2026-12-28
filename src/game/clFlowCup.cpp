@@ -42,12 +42,6 @@ extern CupName g_cupNames[];
 
 #include "game/BootDispatcher.h"
 
-static inline void DrawSprite(void *spr) {
-    if (spr != 0) {
-        ((Sprite *)spr)->Draw();
-    }
-}
-
 inline void clFlowCup::DrawSide() {
     if (this->arrowLeft != 0 && this->showArrowLeft != 0) {
         this->arrowLeft->Draw();
@@ -662,7 +656,9 @@ void clFlowCup::Draw() {
     }
     for (i = 0; i < 9; i++) {
         if (i != this->round && this->slots[i].sprite != 0) {
-            DrawSprite(this->slots[i].sprite);
+            if (this->slots[i].sprite != 0) {
+                this->slots[i].sprite->Draw();
+            }
         }
     }
     if (this->state != clFlowCup::STATE_PAGE_TURN && this->round % 2 == 1) {

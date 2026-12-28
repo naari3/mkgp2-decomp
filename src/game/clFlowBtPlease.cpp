@@ -162,7 +162,6 @@ static inline void SetTrack(FadeTrack *t, float from, float to, float speed) { t
 static inline void RankingStartFade(nsMenuUtil::clMenuNode *p) {
     p->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
 }
-static inline bool RankingIsLongRound() { return g_longRoundFlag != 0; }
 static inline float RankingPlacementY(const RankingPlacement *p) { return p->y; }
 static inline float RankingPlacementZ(const RankingPlacement *p) { return p->z; }
 
@@ -375,7 +374,7 @@ clFlowBtPlease::clFlowBtPlease() {
     SetupBgSprites(0);
     state = -1;
     Sprite *sprite = new Sprite(0x14F, 1, 0);
-    bool longRound = RankingIsLongRound();
+    bool longRound = g_longRoundFlag != 0;
     Sprite_SetAnimParam(sprite, 0xA9C, Course_GetPreviewAnimId(g_cupId, longRound, 0));
     Sprite_SetAnimParam(sprite, 0xA9D, Course_GetPreviewAnimId(g_cupId, longRound, 1));
     sprite->x = 320.0f;

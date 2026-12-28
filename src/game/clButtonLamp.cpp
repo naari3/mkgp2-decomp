@@ -94,20 +94,16 @@ void clButtonLamp::Update() {
 
 extern "C" { clButtonLamp *g_buttonLamp; }
 
-/* The destructor (expanded here): lamps off, then the "_dt" message. */
-static inline void DeleteButtonLamp(void *p) {
-    if (p != 0) {
-        if (StrPcb_GetInstance() != 0) {
-            StrPcb_GetInstance()->ClearStatusBits(s_lamp0StatusBit | s_lamp1StatusBit);
-        }
-        DebugPrintf("clButtonLamp _dt\n");
-        delete p;
+inline clButtonLamp::~clButtonLamp() {
+    if (StrPcb_GetInstance() != 0) {
+        StrPcb_GetInstance()->ClearStatusBits(s_lamp0StatusBit | s_lamp1StatusBit);
     }
+    DebugPrintf("clButtonLamp _dt\n");
 }
 
 void clButtonLamp::Destroy(void) {
     if (g_buttonLamp != 0) {
-        DeleteButtonLamp(g_buttonLamp);
+        delete g_buttonLamp;
         g_buttonLamp = 0;
     }
 }
