@@ -14,7 +14,7 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/GameIds.h"
 #include "game/types/clNormal3D.h"
-#include "game/types/clKPCharaData.h"
+#include "game/types/CoursePropData.h"
 #include "game/types/CoursePropResource.h"
 #include "game/types/Vec.h"
 #include "game/types/KartDriver.h"
@@ -64,6 +64,43 @@ static const CoursePropData *sReverseProps[7] = {
 };
 static const CoursePropData *sLongProps[3] = { &sNokoPata0Long, &sNokoPata1Long, 0 };
 static const CoursePropData *sLongReverseProps[3] = { &sNokoPata0LongRev, &sNokoPata1LongRev, 0 };
+
+/* One animated character of clKPChara:
+ * a list node with its course placement and animation frame. */
+class clKPCharaData {
+public:
+    /* state (clKPCharaData_NokoPata::Update): idle loop until a kart comes
+     * within 500, a turn towards it, a watching loop while it stays near,
+     * and a turn back once it has gone. */
+    enum State {
+        STATE_IDLE = 0,
+        STATE_NOTICE = 1,
+        STATE_WATCH = 2,
+        STATE_RETURN = 3
+    };
+    clKPCharaData *next;
+    int state; /* State */
+    const CoursePropData *data;
+    float frame;
+    virtual void Update() {}
+    clKPCharaData(const CoursePropData *d) : next(0), state(STATE_IDLE), data(d), frame(0.0f) {}
+    ~clKPCharaData() {
+        if (next) {
+            delete next;
+        }
+    }
+    void Append(clKPCharaData *item);
+};
+class clKPCharaData_MKoopa : public clKPCharaData {
+public:
+    virtual void Update();
+    clKPCharaData_MKoopa(const CoursePropData *d) : clKPCharaData(d) {}
+};
+class clKPCharaData_NokoPata : public clKPCharaData {
+public:
+    virtual void Update();
+    clKPCharaData_NokoPata(const CoursePropData *d) : clKPCharaData(d) {}
+};
 
 #include "game/types/clKPChara.h"
 

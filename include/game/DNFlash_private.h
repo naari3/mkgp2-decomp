@@ -63,6 +63,7 @@ extern const TriggerBox g_dnFlashTriggerBoxes[4];
 template <class T> T Min(const T &a, const T &b) {
     return a < b ? a : b;
 }
+template <class T> T Max(const T &a, const T &b) { return a > b ? a : b; }
 
 static inline int AreaIndexV(const Vec &p) {
     int ix = -1;

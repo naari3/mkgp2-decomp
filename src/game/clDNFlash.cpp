@@ -47,8 +47,6 @@ static inline void StartPart(FlashPart *p, FlashPoint *pt) {
 /* Deferred code generation: the definitions below are in reverse address
  * order (docs/notes/rtti_classes.md, clDNFlash). */
 
-template <class T> T Max(const T &a, const T &b) { return a > b ? a : b; }
-
 #define BOX(i) g_dnFlashTriggerBoxes[i]
 /* Bounds of the trigger boxes. Dynamically initialized: the compiler's
  * static initializer is __sinit_clDNFlash_cpp, Min<float> / Max<float> follow it. */

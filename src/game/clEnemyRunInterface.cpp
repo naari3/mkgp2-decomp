@@ -28,7 +28,10 @@
 #include "game/types/clObjCollChecker.h"
 #include "game/PhysicsGroundPrivate.h"
 #include "game/types/Vec.h"
-#include "game/RivalAvoidanceUnlockPrivate.h"
+#include "game/PhysicsCollisionPrivate.h"
+#include "game/types/AIPairRecord.h"
+#include "game/types/PathEntry.h"
+#include "game/types/PathCursor.h"
 #include <stddef.h>
 #include "game/GroundedMovementPrivate.h"
 #include "game/singleton.h"
@@ -596,6 +599,21 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/types/PathManager.h"
 }
+/* The kart that AvoidRivals steers around, filled by findRival. */
+struct RivalAvoidanceCandidate {
+    int id;
+    float distance, angle;
+    Vec position;
+    RivalAvoidanceCandidate() {
+        id=-1;
+        distance=1200000000.0f;
+        position.x=20000.0f;
+        position.y=20000.0f;
+        position.z=20000.0f;
+        angle=0.0f;
+    }
+    ~RivalAvoidanceCandidate() {}
+};
 static inline float rivalSegmentYaw(const Waypoint *a, const Waypoint *b) {
     float angle=(float)atan2(b->x-a->x,b->z-a->z);
     return angle;

@@ -78,7 +78,12 @@ below say the same thing.
   `cflags_game` in configure.py (`-RTTI on -Cpp_exceptions on -use_lmw_stmw on
   -rostr`). Do not repeat them in `extra_cflags`, do not switch them off for a
   file, and do not write `#pragma exceptions`: 466 units keep the image without.
-  A line adds only `-inline deferred...`, `-sym on` and include paths. Extra
+  08:00Z: `-sym on` is in the set too. It puts functions from headers behind the
+  file's own ones, so a class whose inline functions stand between the others
+  belongs in the .cpp file (clKPCharaData, RivalAvoidanceCandidate), and one at
+  the end in a header (Max<float>, clDNFlash). Only clCGameDemoWC.cpp and
+  CardCreate_Page.cpp need `-sym off`.
+  A line adds only `-inline deferred...` and include paths. Extra
   exception entries or type records in our object belong to functions the
   linker drops (weak copies, expanded statics).
 - 2026-12-27 20:10Z: no `force_active` for data nothing reads. The list in
