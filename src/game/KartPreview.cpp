@@ -363,6 +363,26 @@ KartPreview::~KartPreview()
     }
 }
 
+/* Plays the lean animation of the given set (5, 10 or 15 behind animBase),
+ * blending into it while leanBlend is below 1. */
+void KartPreview::DriveLean(int set) {
+    this->leanSet = set;
+    if ((this->frame += 1.0f) > 60.0f) {
+        this->frame = 0.0f;
+    }
+    this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animBase + set]);
+    if (this->leanBlend < 1.0f) {
+        this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animBase]);
+        this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
+                                     this->leanBlend, this->body->GetRootJObj());
+        if ((this->leanBlend += 0.1f) >= 1.0f) {
+            this->leanBlend = 1.0f;
+        }
+    } else {
+        this->body->BlendOrCopyTimed(this->hand->GetRootJObj(), this->body->GetRootJObj(), 0.0f, 0);
+    }
+}
+
 int KartPreview::Update(float target) {
     float leanFrame;
     float end;
@@ -451,53 +471,11 @@ int KartPreview::Update(float target) {
             }
         }
     } else if (-0.26f < this->lean && this->lean < 0.26f) {
-        this->leanSet = 5;
-        if ((this->frame += 1.0f) > 60.0f) {
-            this->frame = 0.0f;
-        }
-        this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animBase + 5]);
-        if (this->leanBlend < 1.0f) {
-            this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animBase]);
-            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
-                                         this->leanBlend, this->body->GetRootJObj());
-            if ((this->leanBlend += 0.1f) >= 1.0f) {
-                this->leanBlend = 1.0f;
-            }
-        } else {
-            this->body->BlendOrCopyTimed(this->hand->GetRootJObj(), this->body->GetRootJObj(), 0.0f, 0);
-        }
+        DriveLean(5);
     } else if (0.9f < this->lean) {
-        this->leanSet = 10;
-        if ((this->frame += 1.0f) > 60.0f) {
-            this->frame = 0.0f;
-        }
-        this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animBase + 10]);
-        if (this->leanBlend < 1.0f) {
-            this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animBase]);
-            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
-                                         this->leanBlend, this->body->GetRootJObj());
-            if ((this->leanBlend += 0.1f) >= 1.0f) {
-                this->leanBlend = 1.0f;
-            }
-        } else {
-            this->body->BlendOrCopyTimed(this->hand->GetRootJObj(), this->body->GetRootJObj(), 0.0f, 0);
-        }
+        DriveLean(10);
     } else if (this->lean < -0.9f) {
-        this->leanSet = 15;
-        if ((this->frame += 1.0f) > 60.0f) {
-            this->frame = 0.0f;
-        }
-        this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animBase + 15]);
-        if (this->leanBlend < 1.0f) {
-            this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animBase]);
-            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
-                                         this->leanBlend, this->body->GetRootJObj());
-            if ((this->leanBlend += 0.1f) >= 1.0f) {
-                this->leanBlend = 1.0f;
-            }
-        } else {
-            this->body->BlendOrCopyTimed(this->hand->GetRootJObj(), this->body->GetRootJObj(), 0.0f, 0);
-        }
+        DriveLean(15);
     } else {
         this->hand->DriveAnimAndSkin(leanFrame, 0.0f, this->parts[this->animBase]);
         if (this->leanBlend > 0.0f) {

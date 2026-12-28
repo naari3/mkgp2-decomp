@@ -943,14 +943,7 @@ extern "C++" void clRankLog::Reset()
     g_prevPrevRaceResult = 0;
     g_raceResult = -1;
     g_consecutiveWins = 0;
-    g_titleResultDetermined = 0;
-    g_stagingTitleId = 0;
-    g_titleParam = 0;
-    g_nameId = 0;
-    g_rankingPosition = -1;
-    g_titleStagingFlag0 = 0;
-    g_titleStagingFlag1 = 0;
-    initStartRace();
+    ResetRaceStagingState();
 }
 
 extern "C++" void clRankLog::ResetRaceStagingState()
@@ -967,12 +960,17 @@ extern "C++" void clRankLog::ResetRaceStagingState()
 
 void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot) {}
 
-void clRankLog::FinalizeRaceWithRankSnapshot() {
+/* The play count class from the total score: 0, or 1 up to a score of 3. */
+static void UpdatePlayCount() {
     if (g_totalScore <= 0) {
         g_playCount = 0;
     } else if (g_totalScore <= 3) {
         g_playCount = 1;
     }
+}
+
+void clRankLog::FinalizeRaceWithRankSnapshot() {
+    UpdatePlayCount();
     if (RaceResult_GetRankEntry(1) != 0) {
         g_scoreThreshold = RaceResult_GetRankEntry(1)->time;
     }
@@ -981,11 +979,7 @@ void clRankLog::FinalizeRaceWithRankSnapshot() {
 }
 
 void clRankLog::FinalizeRacePlayCountThenTitle() {
-    if (g_totalScore <= 0) {
-        g_playCount = 0;
-    } else if (g_totalScore <= 3) {
-        g_playCount = 1;
-    }
+    UpdatePlayCount();
     DetermineTitle(0);
 }
 

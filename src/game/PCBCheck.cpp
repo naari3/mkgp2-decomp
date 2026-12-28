@@ -571,13 +571,9 @@ int PcbSync_AnyPeerConfirmed(void)
     return 0;
 }
 
-unsigned char PCBComm_ConfirmHostLobby(void)
+/* Takes over the role; the cabinet whose number is role - 1 is the host. */
+static void ApplyRole(unsigned char role)
 {
-    int scene = g_currentSceneState;
-    unsigned char role = g_pcbSyncTable.roles[g_myPcbId - 1];
-    if (scene != 8) return 0;
-    if (role == 1) return 0;
-    if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != 8) return 0;
     if (role == 0) {
         SetLocalPcbRole(0);
         g_isCommHost = 0;
@@ -586,6 +582,16 @@ unsigned char PCBComm_ConfirmHostLobby(void)
         if (g_myPcbId == role - 1) g_isCommHost = 1;
         else g_isCommHost = 0;
     }
+}
+
+unsigned char PCBComm_ConfirmHostLobby(void)
+{
+    int scene = g_currentSceneState;
+    unsigned char role = g_pcbSyncTable.roles[g_myPcbId - 1];
+    if (scene != 8) return 0;
+    if (role == 1) return 0;
+    if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != 8) return 0;
+    ApplyRole(role);
     return 1;
 }
 
@@ -596,14 +602,7 @@ unsigned char PCBComm_ConfirmHostBattle(void)
     if (scene != 50) return 0;
     if (role == 5) return 0;
     if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != 50) return 0;
-    if (role == 0) {
-        SetLocalPcbRole(0);
-        g_isCommHost = 0;
-    } else {
-        SetLocalPcbRole(role);
-        if (g_myPcbId == role - 1) g_isCommHost = 1;
-        else g_isCommHost = 0;
-    }
+    ApplyRole(role);
     return 1;
 }
 

@@ -164,6 +164,15 @@ inline float PathManager::Distance(int a, int b)
 /* An accessor: compared directly, `slot` takes the register of `own`'s walker. */
 static inline int PathEntry_Slot(PathEntry *e) { return e->kart->slot; }
 
+/* Puts the kart on the first node of its lap segment (1, or the other one). */
+static void SetSegmentNode(PathEntry *e, int segment, int first, int second, int reverseFirst, int reverseSecond) {
+    if (g_reverseRoundFlag == 0) {
+        if (segment == 1) e->node = first; else e->node = second;
+    } else {
+        if (segment == 1) e->node = reverseFirst; else e->node = reverseSecond;
+    }
+}
+
 int PathManager::UpdateAll()
 {
     int node;
@@ -191,25 +200,13 @@ int PathManager::UpdateAll()
         if (e->pathVariant != e->kart->lapSegment) {
             int variant = e->kart->lapSegment;
             if (g_cupId == CUP_PC && g_longRoundFlag == 1) {
-                if (g_reverseRoundFlag == 0) {
-                    if (variant == 1) e->node = 0x2E; else e->node = 0x65;
-                } else {
-                    if (variant == 1) e->node = 0xE; else e->node = 0x47;
-                }
+                SetSegmentNode(e, variant, 0x2E, 0x65, 0xE, 0x47);
             }
             if (g_cupId == CUP_RB_CHALLENGE || (g_cupId == CUP_RB && g_longRoundFlag == 0)) {
-                if (g_reverseRoundFlag == 0) {
-                    if (variant == 1) e->node = 0x38; else e->node = 0xB7;
-                } else {
-                    if (variant == 1) e->node = 0x47; else e->node = 0x141;
-                }
+                SetSegmentNode(e, variant, 0x38, 0xB7, 0x47, 0x141);
             }
             if (g_cupId == CUP_RB && g_longRoundFlag == 1) {
-                if (g_reverseRoundFlag == 0) {
-                    if (variant == 1) e->node = 0x3B; else e->node = 0xA3;
-                } else {
-                    if (variant == 1) e->node = 0x24; else e->node = 0x82;
-                }
+                SetSegmentNode(e, variant, 0x3B, 0xA3, 0x24, 0x82);
             }
             e->pathVariant = variant;
         }

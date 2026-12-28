@@ -86,6 +86,7 @@ public:
     void ResetCommandsZero(u8 resetValues);
     void ResetCommandsNeutral(u8 resetValues);
     int WaitForState1();
+    int WaitForLinkState(int state);
     int RunAndWaitIdle();
     void ResetCommandsNeutralDefault();
     void ForceRunNeutral();

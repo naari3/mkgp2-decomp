@@ -357,6 +357,17 @@ int TCPConn::TryReceiveAck()
     return 1;
 }
 
+/* Back to an empty receive and send state, for a new connection. */
+void TCPConn::ResetTransfer() {
+    unused1C = 1;
+    recvRetries = -1;
+    readPosition = 0;
+    recvWritePosition = 0;
+    sendWritePosition = 0;
+    headerPosition = 0;
+    headerActive = 0;
+}
+
 /* The three steps of Poll. Their error strings lie in .sdata2 in the
  * reverse of this order (connect, close, open; after "select", before "send"),
  * because the functions are generated last to first. They are ordinary
@@ -373,13 +384,7 @@ unsigned char TCPConn::PollOpen()
     acSetTimeOuts(socket, 6000, 6000, 6000);
     connectPhase = 0;
     retry = 0;
-    unused1C = 1;
-    recvRetries = -1;
-    readPosition = 0;
-    recvWritePosition = 0;
-    sendWritePosition = 0;
-    headerPosition = 0;
-    headerActive = 0;
+    ResetTransfer();
     return 1;
 }
 
@@ -430,13 +435,7 @@ unsigned char TCPConn::PollConnect()
             acSetTimeOuts(socket, 80000, 80000, 80000);
             state = PCBCONN_ACTIVE;
             cycleEnabled = 0;
-            unused1C = 1;
-            recvRetries = -1;
-            readPosition = 0;
-            recvWritePosition = 0;
-            sendWritePosition = 0;
-            headerPosition = 0;
-            headerActive = 0;
+            ResetTransfer();
             return 1;
         }
     }

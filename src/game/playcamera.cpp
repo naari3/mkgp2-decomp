@@ -407,6 +407,29 @@ float SB_FadeAngle(float t) {
     return 90.0f * t;
 }
 
+/* Steps the distance fade and returns the camera distance between lo and hi. */
+float clPlayCamera::FadedDistance(float lo, float hi) {
+    float v;
+    if (fadeMode == 0) {
+        hi = lo;
+    } else {
+        fade -= fadeStep;
+        if (fade < 0.0f) {
+            fade = 0.0f;
+        }
+        if (fadeMode == 1) {
+            v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
+            if (fade <= 0.0f) {
+                fadeMode = 0;
+            }
+        } else {
+            v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
+        }
+        hi = lo * v + hi * (1.0f - v);
+    }
+    return hi;
+}
+
 void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
     float d;
 
@@ -485,7 +508,6 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             float y;
             float lo;
             float hi;
-            float v;
             if (courseCamWeight) {
                 CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 courseCamWeight = 0.0f;
@@ -503,23 +525,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             y = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][1] - heightOffset;
             lo = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][2] + 0.8333333f * (15.0f * saturation);
             hi = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][3] + lo;
-            if (fadeMode == 0) {
-                hi = lo;
-            } else {
-                fade -= fadeStep;
-                if (fade < 0.0f) {
-                    fade = 0.0f;
-                }
-                if (fadeMode == 1) {
-                    v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
-                    if (fade <= 0.0f) {
-                        fadeMode = 0;
-                    }
-                } else {
-                    v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
-                }
-                hi = lo * v + hi * (1.0f - v);
-            }
+            hi = FadedDistance(lo, hi);
             {
                 Mtx44S m;
                 float out[3][4];
@@ -559,7 +565,6 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             float y;
             float lo;
             float hi;
-            float v;
             if (courseCamWeight) {
                 CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 courseCamWeight = 0.0f;
@@ -608,23 +613,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 y = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][1] - heightOffset;
                 lo = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][2] + 0.8333333f * (15.0f * saturation);
                 hi = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][3] + lo;
-                if (fadeMode == 0) {
-                    hi = lo;
-                } else {
-                    fade -= fadeStep;
-                    if (fade < 0.0f) {
-                        fade = 0.0f;
-                    }
-                    if (fadeMode == 1) {
-                        v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
-                        if (fade <= 0.0f) {
-                            fadeMode = 0;
-                        }
-                    } else {
-                        v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
-                    }
-                    hi = lo * v + hi * (1.0f - v);
-                }
+                hi = FadedDistance(lo, hi);
                 lineCam->LinePath_Step(out[0], x, y, hi);
                 PSMTXInverse(out, out);
                 lineCam->SetViewMatrix(out);
@@ -652,7 +641,6 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     float x;
     float lo;
     float hi;
-    float v;
     KartMovement *src;
 
     if (shake.IsActive() != 0) {
@@ -668,23 +656,7 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
         if (holdMode == CAMHOLD_FOLLOW) {
             Vec sh = shake.GetOffset();
             Mtx44_SetTrans(view.m, sh.x + src->matrixD8.v[12], sh.y + src->matrixD8.v[13], sh.z + src->matrixD8.v[14]);
-            if (fadeMode == 0) {
-                hi = lo;
-            } else {
-                fade -= fadeStep;
-                if (fade < 0.0f) {
-                    fade = 0.0f;
-                }
-                if (fadeMode == 1) {
-                    v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
-                    if (fade <= 0.0f) {
-                        fadeMode = 0;
-                    }
-                } else {
-                    v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(fade)));
-                }
-                hi = lo * v + hi * (1.0f - v);
-            }
+            hi = FadedDistance(lo, hi);
             {
                 float out[3][4];
                 Mtx4x4_TransposeTo4x3(view.m, out);
@@ -786,24 +758,7 @@ static inline void Mtx44_Identity(float *m) {
 }
 
 void clPlayCamera::RotateByYaw(float yaw) {
-    Mtx44S rot;
-    Mtx44S *dst = (Mtx44S *)view.m;
-    float c;
-    float s;
-    int i;
-
-    for (i = 0; i < 16; i++) {
-        rot.v[i] = 0.0f;
-    }
-    rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
-    c = cosf(0.017453292519943295 * yaw);
-    s = sinf(0.017453292519943295 * yaw);
-    rot.v[0] = c;
-    rot.v[8] = s;
-    rot.v[10] = c;
-    rot.v[2] = -s;
-    Mtx44S_Mul(&rot, &rot, dst);
-    *dst = rot;
+    Mtx44S_RotY((Mtx44S *)view.m, yaw);
 }
 
 /* The deleting destructor: the view matrix buffer is a PlayCamMtxBuf. */

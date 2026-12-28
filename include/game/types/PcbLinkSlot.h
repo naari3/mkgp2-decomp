@@ -66,6 +66,7 @@ private:
     unsigned char PollConnect(); /* the steps of Poll */
     unsigned char PollClose();
     unsigned char PollOpen();
+    void ResetTransfer();
     unsigned short *PeekHeader();
     void CloseSocket();
 };

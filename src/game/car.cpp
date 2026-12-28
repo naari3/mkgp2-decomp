@@ -1017,25 +1017,10 @@ static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
 
 static inline float KartItem_CalcMaxSpeedWithBonus_inl(clCarObject *self) {
     KartMovement *mv;
-    int i;
-    float keySpeed;
     float max;
 
     mv = self->movement.p;
-    keySpeed = 0.0f;
-    for (i = 0; i < mv->speedCurve.speedTable[mv->speedCurve.speedClass].count; i++) {
-        if ((float)__fabs(mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key -
-                          mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress) < 1.0f) {
-            keySpeed = mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].speed;
-            break;
-        }
-    }
-    if (mv->speedCurve.clamp == 1) {
-        if (keySpeed >= 55.555557f) {
-            keySpeed = 55.555557f;
-        }
-    }
-    max = 3.6f * keySpeed;
+    max = 3.6f * KartItem_CalcKeySpeedFromTable(mv);
     max = max * (1.0f + mv->coinBonus);
     return max;
 }
@@ -1405,36 +1390,7 @@ void clCarObject::ApplyInput(
 
 void clCarObject::ApplyInputAI(unsigned char active, float steer, float shownSteer, float accel,
                                float brake) { /* 0x8004DFE0 size:0x174 */
-    this->shownSteering = steer;
-    this->steerInput = steer;
-    this->accelInput = accel;
-    this->brakeInput = brake;
-    if (this->raceStarted != 1) {
-        if (g_lakituDropStarted == 1) {
-            this->startFrames++;
-        }
-        if (this->startFrames % 15 == 0) {
-            this->progressSnap = this->movement->speedCurve.progress;
-            this->rocketStart = 0;
-        }
-        if (this->startFrames > 0xf0 && this->startFrames < 0x14a) {
-            if (this->movement->speedCurve.progress - this->progressSnap > 0.0f) {
-                this->rocketStart = 1;
-            }
-        }
-        if (this->raceStarted == 0 && active == 1) {
-            if (this->rocketStart == 1) {
-                this->movement.get()->SetTravelProgress(10000.0f);
-                this->fade.get()->Apply(4, 1.0f);
-                this->audio.get()->PlayVoice(6);
-                this->audio.get()->PlaySE(0x54);
-            } else {
-                this->movement.get()->SetTravelProgress(0.0f);
-            }
-            this->tornado.get()->ResetTireStrength(0.0f, 0.0f);
-        }
-        this->raceStarted = active;
-    }
+    ApplyInput(steer, accel, brake, active);
     this->shownSteering = shownSteer;
 }
 void clCarObject::FrameUpdate(
@@ -2240,6 +2196,18 @@ int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
     return ret;
 }
 
+/* A hit costs one coin while coinSePending is set. */
+void clCarObject::LoseHitCoin() {
+    if (this->coinSePending != 0) {
+        if (this->kartSlot != 4) {
+            CoinSystem_RemoveCoins(this->driver.get(), 1);
+        } else {
+            KartDriver_TakeCoins(this->driver.get(), 1);
+        }
+        this->coinCount = this->driver->coins;
+    }
+}
+
 unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004B394 size:0x9C */
     if (count <= 0) {
         return 0;
@@ -2345,14 +2313,7 @@ int clCarObject::HandleObstacleHit(
         this->tornado.get()->SetSecondaryItemVisual(id, 1);
         this->audio.get()->PlayHitConfirmSE(id);
         this->secondary->Clear();
-        if (this->coinSePending != 0) {
-            if (this->kartSlot != 4) {
-                CoinSystem_RemoveCoins(this->driver.get(), 1);
-            } else {
-                KartDriver_TakeCoins(this->driver.get(), 1);
-            }
-            this->coinCount = this->driver->coins;
-        }
+        LoseHitCoin();
         return 1;
     default:
         return 1;
@@ -2415,14 +2376,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         bus->ApplyItemEventSet(id, 0);
         this->tornado.get()->SetSecondaryItemVisual(id, 1);
         this->audio.get()->PlayHitConfirmSE(id);
-        if (this->coinSePending != 0) {
-            if (this->kartSlot != 4) {
-                CoinSystem_RemoveCoins(this->driver.get(), 1);
-            } else {
-                KartDriver_TakeCoins(this->driver.get(), 1);
-            }
-            this->coinCount = this->driver->coins;
-        }
+        LoseHitCoin();
         this->itemHitCooldown = 0x2d;
         mv = this->movement.get();
         Car_ScaleSpeed(mv, 0.0f);
@@ -2441,14 +2395,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         bus->ApplyItemEventSet(id2, eventMode);
         this->tornado.get()->SetSecondaryItemVisual(id2, 1);
         this->audio.get()->PlayHitConfirmSE(id2);
-        if (this->coinSePending != 0) {
-            if (this->kartSlot != 4) {
-                CoinSystem_RemoveCoins(this->driver.get(), 1);
-            } else {
-                KartDriver_TakeCoins(this->driver.get(), 1);
-            }
-            this->coinCount = this->driver->coins;
-        }
+        LoseHitCoin();
         return 1;
     default:
         return 0;
