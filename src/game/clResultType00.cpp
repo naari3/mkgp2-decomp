@@ -6,6 +6,9 @@
 #include "game/ItemDisplay.h"
 #include "game/GameIds.h"
 #include "game/types/clResultType00.h"
+/* The first step: the accolade after a finished race, else (challenge
+ * games, or a race that did not reach the goal) the new title or the coin
+ * mileage. A race that did not reach the goal also selects lap bonus set 1. */
 clResultType00::clResultType00() {
     int cup = g_cupId;
     AI_SetLapBonusSet(0);
