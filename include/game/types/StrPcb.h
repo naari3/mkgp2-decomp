@@ -1,6 +1,13 @@
 #ifndef GAME_TYPES_STRPCB_H
 #define GAME_TYPES_STRPCB_H
 
+/* The item button lamps in StrPcb::status (SetStatusBits lights one only
+ * where the backup's panel settings have that button). */
+enum StrPcbLamp {
+    STRPCB_LAMP_BLUE = 0x04, /* g_backupData.panel.itemButtonBlue */
+    STRPCB_LAMP_RED = 0x08   /* g_backupData.panel.itemButtonRed */
+};
+
 /* StrPcb: the steering wheel board (force feedback), driven over the serial
  * port and the JVS outputs (StrPcbDevice.cpp). */
 #include "game/types/bitfields.h"
@@ -43,7 +50,7 @@ public:
     u8 pad_19[7];
     int linkState;             /* 0 board ready (C01 / E00: the gain ramps), 1 after C06 (position held),
                                 * 3 ForceRun or gain ramped down to 0, 4 error: nothing more is sent */
-    u8 status;                 /* the JVS output byte (StateTick): 0x80 run, 4 / 8 item button lamps */
+    u8 status;                 /* the JVS output byte (StateTick): 0x80 run, enum StrPcbLamp */
     u8 statusSent;
     u8 commError;              /* the JVS output failed or counted 10 errors */
     u8 positionAck;            /* an H response came since the last output; else position falls back */

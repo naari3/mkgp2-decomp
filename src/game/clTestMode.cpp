@@ -1978,8 +1978,8 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
         self->cursor = 2;
         self->itemLamp = 0;
         self->cancelLamp = 0;
-        StrPcb_GetInstance()->ClearStatusBits(4);
-        StrPcb_GetInstance()->ClearStatusBits(8);
+        StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
+        StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
     }
     if (phase == TESTPHASE_INPUT) {
         pl = GetInputManager()->GetPlayer(0);
@@ -1993,24 +1993,24 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
             if (self->cursor == 0) {
                 if (self->itemLamp == 0) {
                     self->itemLamp = 1;
-                    StrPcb_GetInstance()->SetStatusBits(4, 1);
+                    StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 1);
                 } else {
                     self->itemLamp = 0;
-                    StrPcb_GetInstance()->ClearStatusBits(4);
+                    StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
                 }
             }
             if (self->cursor == 1) {
                 if (self->cancelLamp == 0) {
                     self->cancelLamp = 1;
-                    StrPcb_GetInstance()->SetStatusBits(8, 1);
+                    StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 1);
                 } else {
                     self->cancelLamp = 0;
-                    StrPcb_GetInstance()->ClearStatusBits(8);
+                    StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
                 }
             }
             if (self->cursor == 2) {
-                StrPcb_GetInstance()->ClearStatusBits(4);
-                StrPcb_GetInstance()->ClearStatusBits(8);
+                StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
+                StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
                 self->next = TESTPAGE_IO_TEST;
                 IoTest_Page(self, 0, 2);
             }

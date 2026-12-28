@@ -99,7 +99,7 @@ int clCab::Update() {
     }
     posData = StrPcb_GetInstance()->GetReceivedPosData();
     if (pad->IsPressed(0x40) == 1) {
-        StrPcb_GetInstance()->SetStatusBits(0xC, 0);
+        StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE | STRPCB_LAMP_RED, 0);
     }
     return -2;
 }

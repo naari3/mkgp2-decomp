@@ -348,8 +348,8 @@ clGameTimeAttack::clGameTimeAttack() {
     g_carObjects[0]->GetDriver()->EquipItem(ITEM_DASH_KINOKO);
     g_taItemIcon = new ItemSelectChildSprite(0);
     if (g_taItemIcon) g_taItemIcon->SetItem(TA_ICON_DASH_KINOKO_3, 0);
-    StrPcb_GetInstance()->SetStatusBits(4, 0);
-    StrPcb_GetInstance()->SetStatusBits(8, 0);
+    StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
+    StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
     ProcessSystemTick("OK ENEMY Item Model load!");
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;
@@ -541,18 +541,18 @@ int clGameTimeAttack::Update()
     if (g_taItemUseCooldown != 0) {
         if (--g_taItemUseCooldown == 0) {
             if (g_taBoostItemsLeft != 0) {
-                StrPcb_GetInstance()->SetStatusBits(4, 0);
-                StrPcb_GetInstance()->SetStatusBits(8, 0);
+                StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
+                StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
             } else {
-                StrPcb_GetInstance()->ClearStatusBits(4);
-                StrPcb_GetInstance()->ClearStatusBits(8);
+                StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
+                StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
             }
         } else if (!(g_taItemUseCooldown & 1)) {
-            StrPcb_GetInstance()->SetStatusBits(4, 0);
-            StrPcb_GetInstance()->SetStatusBits(8, 0);
+            StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
+            StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
         } else {
-            StrPcb_GetInstance()->ClearStatusBits(4);
-            StrPcb_GetInstance()->ClearStatusBits(8);
+            StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
+            StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
         }
     }
     if (!g_taFirstFrameDone) g_taFirstFrameDone = 1;

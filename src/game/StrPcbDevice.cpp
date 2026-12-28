@@ -261,11 +261,11 @@ void StrPcb::StartPulse(float level, int frames) {
 }
 
 void StrPcb::SetStatusBits(u8 bits, u8 force) {
-    if (!force && (bits & 4) && g_backupData.panel.itemButtonBlue == 0) {
-        bits &= ~4;
+    if (!force && (bits & STRPCB_LAMP_BLUE) && g_backupData.panel.itemButtonBlue == 0) {
+        bits &= ~STRPCB_LAMP_BLUE;
     }
-    if (!force && (bits & 8) && g_backupData.panel.itemButtonRed == 0) {
-        bits &= ~8;
+    if (!force && (bits & STRPCB_LAMP_RED) && g_backupData.panel.itemButtonRed == 0) {
+        bits &= ~STRPCB_LAMP_RED;
     }
     status |= bits;
 }
