@@ -253,6 +253,9 @@ clCSSceneNextRace::~clCSSceneNextRace() {
     }
     DestroyRumbleController();
 }
+/* The next race's course picture and its round and course names; with a card,
+ * the item the winner gets (its icon, a plus for the special items from 159,
+ * and its name in its class colour). */
 static inline void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
     Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(s->cup, s->course, s->variant), 0);
     Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(s->round, -1),
