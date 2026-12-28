@@ -15235,6 +15235,12 @@ TexMgr_Apply and TextDraw_Release*Glyphs do not match as members, with or
 without a glyph getter (16 forms). ItemEffectLane::Start calling ApplyEffects:
 14 forms of its head, best 35 lines.
 
+`tools/helpers/shared_bodies.py` lists the functions of one file that share a
+run of statements. From its list: SpriteList's Release and Alloc are Unlink and
+Append of two chains {head, tail}. Left: clFlowCourse's rows (6 forms of a
+PlayRow, all longer), CreditMgr's free-slot test (8 forms), clFlowCup's round to
+cup selection (fits in Update, not in RefreshUnlocks, so it stays written out).
+
 Tried with these and left (best line count): KartFx_ShieldTick with null tests
 (614 forms, 2), clCGame CupIndexAt (5,400, 9), LoadCam_ (12 more, 83),
 clMnCardT0::Start's const locals (13, 23), clEnemyRunInterface `previous.x` as a
