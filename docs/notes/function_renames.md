@@ -5341,3 +5341,5 @@ header renamed with it.
 | 0x801D5C88 | PlayerData_AllCupsCleared3rd | PlayerData_IsUraUnlocked |
 
 - 2026-12-28 fakematch thread: `CalcDistance__14RRPathFollowerFP3VecP3Vec` -> `CalcDistance__14RRPathFollowerFPC3VecPC3Vec` (0x801367F4): both positions are only read, so the parameters are const.
+
+- 2026-12-28 fakematch thread: `ItemEffect_Dispatch` -> `ItemEffectLane::Start` (car.cpp, 0x80050410): it only copied its lane parameter to a local, which is `this`.
