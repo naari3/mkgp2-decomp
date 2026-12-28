@@ -141,6 +141,7 @@ inline void HudResSet_Draw(HudResSet *res) {
     }
 }
 
+/* Draws the live sparks, shrinking and fading over their 10 frames. */
 inline void Record_DrawSparks(clCSResultChallenge *self) {
     int i;
     for (i = 0; i < 5; i++) {
@@ -401,6 +402,9 @@ void clCSResultChallenge::Draw() {
     Record_DrawSparks(this);
 }
 
+/* The coin drops in from above the screen over 60 frames, spinning and
+ * throwing sparks, slows its spin, then glows; after 138 frames the record
+ * panel opens. */
 static void Record_Rise(clCSResultChallenge *self) {
     float t = self->t;
     int frame = (int)t;
@@ -440,6 +444,8 @@ inline void HudResSet::SetColor(int first, int end, unsigned int color) {
     }
 }
 
+/* The extra line pops in (20 frames, growing and fading in), its flash fades
+ * out from frame 30 to 45, and at 90 the result follows. */
 inline void HudResSet::AnimExtra() {
     if (timer < 20) {
         float t = timer / 20.0f;
@@ -466,6 +472,8 @@ inline void HudResSet::AnimExtra() {
     }
 }
 
+/* The same for the result line, with sound 0x71; at 90 the panel is finished.
+ * */
 inline void HudResSet::AnimResult() {
     if (1 == timer) {
         SoundMgr_Play(0x71);
@@ -544,6 +552,7 @@ inline void HudResSet::Update() {
     timer++;
 }
 
+/* Runs the record panel until it is done, then waits to leave. */
 void clCSResultChallenge::TickHud() {
     this->step.p->Update();
     if (this->step.p->state == HudResState::HUD_DONE) {
@@ -586,6 +595,8 @@ static void Record_WaitExit(clCSResultChallenge *self) {
     }
 }
 
+/* Starts a spark at a random point 90 from the coin, in the first free of the
+ * five. */
 static void Record_SpawnSpark(clCSResultChallenge *self) {
     int i;
     for (i = 0; i < 5; i++) {
