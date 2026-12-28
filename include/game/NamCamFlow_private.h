@@ -29,7 +29,6 @@ struct NamCamImage {
     std::auto_ptr<NamCamByte> scratch;
     GXTexObj texture;
     NamCamImage();
-    ~NamCamImage() {}
     void Draw();
 };
 struct NamCamBuffers {

@@ -6497,12 +6497,7 @@ Other holders checked the same day (each was a struct with `T *p` and
   destructor means that what it owns has an empty destructor of its own.
 - AIOwn (clCarObject, clEnemyThink) became `std::auto_ptr` on 2026-12-28,
   see "clCarObject's owners as std::auto_ptr" at the end of this file.
-- C7Owner (CarBodyDamage.cpp, `-sym on`): with auto_ptr the four destructors
-  land where the target has them and everything matches except one swap:
-  `clSlipDamage::Init` (0x80053E68) is emitted before ItemEffectDamp_TryArm
-  (0x80053D80), which is defined just before it and calls it after
-  `owners->damp.get()`. The other four TryArm functions use `get()` too and
-  stay in place. Left as it is.
+- C7Owner (CarBodyDamage.cpp) is std::auto_ptr since 2026-12-28.
 - clFlowCard's Own and OwnX became std::auto_ptr on 2026-12-28. The four
   destructors had landed in front of ~KeyBoard; the cause was an empty
   `~KeyBoard() {}` that somebody had written out. An explicit destructor is a
