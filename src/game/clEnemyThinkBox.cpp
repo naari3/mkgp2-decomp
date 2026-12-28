@@ -187,7 +187,7 @@ AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
     if (g_gameMode != GAMEMODE_TA) {
         g_aiCollisionMgr = coll;
         GetEnemyParam();
-        clEnemyParam4Player_Get();
+        clEnemyParam4Player::Get();
         PathFollower_EnsureGlobalAlloc();
         PathFollower_EnsureAuxAlloc();
         EnemyItemTableAux::Get();
@@ -217,7 +217,7 @@ AISystem::~AISystem()
     EnemyItemTableAux::Release();
     PathFollower_ReleaseAuxAlloc();
     PathFollower_ReleaseGlobalAlloc();
-    clEnemyParam4Player_Release();
+    clEnemyParam4Player::Release();
     clEnemyParam_Release();
     EnemyItemTable::Release();
     g_aiCollisionMgr = 0;
@@ -467,7 +467,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
         if (behind) {
             int playerProgress, rivalProgress;
             FrameRaceProgress(player, waypoint, behind, behindRecord, playerProgress, rivalProgress);
-            if (clEnemyParam4Player_GetLeadGap(clEnemyParam4Player_Get()) <= 10.0f * (float)playerProgress -
+            if (clEnemyParam4Player::Get()->GetLeadGap() <= 10.0f * (float)playerProgress -
                     10.0f * (float)rivalProgress) {
                 this->useBoost = 1;
             }
@@ -482,7 +482,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
         if (ahead) {
             int playerProgress, rivalProgress;
             FrameRaceProgress(player, waypoint, ahead, aheadRecord, playerProgress, rivalProgress);
-            if (clEnemyParam4Player_GetTrailGap(clEnemyParam4Player_Get()) <= 10.0f * (float)rivalProgress -
+            if (clEnemyParam4Player::Get()->GetTrailGap() <= 10.0f * (float)rivalProgress -
                     10.0f * (float)playerProgress) {
                 this->useBrake = 1;
             }
@@ -762,21 +762,21 @@ static inline int KartStatus_HasFlag(ItemEffectBus *s, unsigned long long mask) 
 float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *self, int kart, float min, float max) {
     ItemEffectBus *status;
     struct clEnemyThink *kartObj;
-    struct clEnemyParam4Player *param;
+    clEnemyParam4Player *param;
     float bonus;
     kartObj = g_enemyThinks[kart];
-    param = clEnemyParam4Player_Get();
+    param = clEnemyParam4Player::Get();
     status = self->car->GetDriver()->itemBus;
     bonus = 0.0f;
     if (self->useBoost) {
-        bonus += clEnemyParam4Player_GetBoostBonus(param);
+        bonus += param->GetBoostBonus();
     }
     if (self->useBrake) {
-        bonus -= clEnemyParam4Player_GetBrakePenalty(param);
+        bonus -= param->GetBrakePenalty();
     }
     if (status->bonkPending && self->boostTimer <= 0) {
-        self->boostTimer = clEnemyParam4Player_GetBonkPenaltyFrames(param);
-        self->boostPenalty = clEnemyParam4Player_GetBonkPenalty(param);
+        self->boostTimer = param->GetBonkPenaltyFrames();
+        self->boostPenalty = param->GetBonkPenalty();
     }
     if (self->boostTimer > 0) {
         bonus -= self->boostPenalty;
@@ -787,8 +787,8 @@ float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *self, int kart, flo
         }
     }
     if (KartStatus_HasFlag(status, 0x10000) && self->hitTimer <= 0) {
-        self->hitTimer = clEnemyParam4Player_GetHitPenaltyFrames(param);
-        self->hitPenalty = clEnemyParam4Player_GetHitPenalty(param);
+        self->hitTimer = param->GetHitPenaltyFrames();
+        self->hitPenalty = param->GetHitPenalty();
     }
     if (KartStatus_HasFlag(status, 0x10000)) {
         int cooldown = AI_GetHitCooldown(kart);

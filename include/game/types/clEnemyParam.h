@@ -18,4 +18,23 @@ struct clEnemyParam {
     int itemListIds[6];
 };
 
+/* clEnemyParam4Player (the name is in its _ct/_dt debug strings): an empty
+ * singleton whose getters read the per-course GP tuning for the current cup,
+ * cc class and round. The constructor is defined in clEnemyParam.cpp. */
+struct clEnemyParam4Player {
+    unsigned char dummy;
+
+    inline clEnemyParam4Player();
+    int GetHitPenaltyFrames();
+    float GetHitPenalty();
+    int GetBonkPenaltyFrames();
+    float GetBonkPenalty();
+    float GetTrailGap();
+    float GetBrakePenalty();
+    float GetLeadGap();
+    float GetBoostBonus();
+    static void Release(void);
+    static clEnemyParam4Player *Get(void);
+};
+
 #endif /* GAME_TYPES_CLENEMYPARAM_H */

@@ -4409,3 +4409,13 @@ Same day, sources:
   `types/FaceSprite.h` are gone.
 - `Sprite_CreateWithParams(...)` calls are `new Sprite(...)` with all eight
   arguments, `Sprite_Destroy` is `delete`.
+| 0x801DDD6C | `clEnemyParam4Player_GetHitPenaltyFrames` | `GetHitPenaltyFrames__19clEnemyParam4PlayerFv` |
+| 0x801DDDF4 | `clEnemyParam4Player_GetHitPenalty` | `GetHitPenalty__19clEnemyParam4PlayerFv` |
+| 0x801DDE7C | `clEnemyParam4Player_GetBonkPenaltyFrames` | `GetBonkPenaltyFrames__19clEnemyParam4PlayerFv` |
+| 0x801DDF04 | `clEnemyParam4Player_GetBonkPenalty` | `GetBonkPenalty__19clEnemyParam4PlayerFv` |
+| 0x801DDF8C | `clEnemyParam4Player_GetTrailGap` | `GetTrailGap__19clEnemyParam4PlayerFv` |
+| 0x801DE000 | `clEnemyParam4Player_GetBrakePenalty` | `GetBrakePenalty__19clEnemyParam4PlayerFv` |
+| 0x801DE074 | `clEnemyParam4Player_GetLeadGap` | `GetLeadGap__19clEnemyParam4PlayerFv` |
+| 0x801DE0E8 | `clEnemyParam4Player_GetBoostBonus` | `GetBoostBonus__19clEnemyParam4PlayerFv` |
+| 0x801DE15C | `clEnemyParam4Player_Release` | `Release__19clEnemyParam4PlayerFv` |
+| 0x801DE1B0 | `clEnemyParam4Player_Get` | `Get__19clEnemyParam4PlayerFv` |

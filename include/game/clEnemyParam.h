@@ -13,7 +13,6 @@ extern "C" {
 /* The parameter object is a singleton; these read the tables and ignore it. */
 clEnemyParam *GetEnemyParam(void);
 void clEnemyParam_Release(void);
-void clEnemyParam4Player_Release(void); /* the four-player parameter singleton */
 
 }
 
@@ -47,15 +46,6 @@ int RivalAvoidance_CalcPattern(int kart, int rank, float distance);
 int RivalPattern_GetAvoidMode(int);
 int RivalPattern_GetAvoidTimer(int);
 float RivalPattern_GetMagnitude(int);
-struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
-float clEnemyParam4Player_GetBonkPenalty(struct clEnemyParam4Player *self);
-int clEnemyParam4Player_GetBonkPenaltyFrames(struct clEnemyParam4Player *self);
-float clEnemyParam4Player_GetBoostBonus(struct clEnemyParam4Player *self);
-float clEnemyParam4Player_GetBrakePenalty(struct clEnemyParam4Player *self);
-float clEnemyParam4Player_GetHitPenalty(struct clEnemyParam4Player *self);
-int clEnemyParam4Player_GetHitPenaltyFrames(struct clEnemyParam4Player *self);
-float clEnemyParam4Player_GetLeadGap(struct clEnemyParam4Player *self);
-float clEnemyParam4Player_GetTrailGap(struct clEnemyParam4Player *self);
 
 }
 
