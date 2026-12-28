@@ -11939,6 +11939,13 @@ every if/for/while, and leaves file-scope tables, struct bodies and comments
 alone. Lane 2 ran it on 24 files in 0x80140000..0x801D0000 on 12-28 with the
 dol unchanged; the same PC-patch caution applies (ClSound.c was skipped).
 
+A sprite view whose own inline constructor calls Sprite_CreateWithParams
+with constants can be a plain `Sprite` built with Sprite's four-argument
+constructor, `new Sprite(anim, loop, x, y)`, when the unit defines that
+inline as clFlow.cpp does (scale 1, rotation and alpha 0). On 12-28 this
+replaced clFlowTaPlease's C8ParamSprite (kept on 12-03 for its two-argument
+constructor) and resultscene's ResultParamsSprite with the dol unchanged.
+
 ## Free functions left as they are, and why (lane 2, 12-23)
 
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
