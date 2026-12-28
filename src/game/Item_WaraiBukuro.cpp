@@ -526,7 +526,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's joint 13, and the target gets the item. */
+ * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

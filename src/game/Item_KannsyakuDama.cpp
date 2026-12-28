@@ -36,7 +36,7 @@ struct KartDriver;
  * firecracker balls. The held item (Item_Tick_KannsyakuDama) shows over the
  * kart's item-set effect; used (launch 1), it splits into five pieces
  * (Item_KannsyakuDama_PieceTick, variant 0..4), each thrown from the kart's
- * joint 12 with its own bend (g_kannsyakuDamaPieceBends), falling and
+ * hand joint (KARTJOINT_HAND) with its own bend (g_kannsyakuDamaPieceBends), falling and
  * steering by Item_HomingScanAndSteer. A piece that hits a kart or an item
  * bursts (Effect_Kansyakudama_Update); pushed, it circles the pusher; a fall
  * or the hit registry dropping it make it fall and fade. */

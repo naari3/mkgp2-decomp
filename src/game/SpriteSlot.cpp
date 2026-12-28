@@ -239,7 +239,7 @@ void SpriteSlot::SetMatrixSourceEnabled(signed char enabled) {
 }
 
 /* SpriteSlot::BuildJoint12EulerTransform (0x800D68D4): build the world matrix
- * of an attachment from driver joint 12: rotate by an Euler triple (Y, Z, X),
+ * of an attachment from driver hand joint (KARTJOINT_HAND): rotate by an Euler triple (Y, Z, X),
  * translate by an offset scaled by 1/KartDriver::GetItemSizeFactor, compose with the
  * joint matrix, then apply a uniform scale. */
 void SpriteSlot::BuildJoint12EulerTransform(KartDriver *driver, Vec offset, Vec euler, float scale)

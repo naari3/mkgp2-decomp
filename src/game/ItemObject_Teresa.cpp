@@ -249,7 +249,7 @@ enum TeresaBoundStep {
 };
 
 /* ItemObject_Teresa_BoundToVictimTick: Teresa (Boo) item that flies to the
- * target kart's joint 13 and follows it. It plays its laugh animations, then
+ * target kart's teresa joint (KARTJOINT_TERESA) and follows it. It plays its laugh animations, then
  * fades out. If the target becomes invincible (status flag 0x10000) it
  * bursts into six pieces and vanishes; while the target is not in the stolen
  * state its lifetime is cut short. */
@@ -326,7 +326,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's joint 13, and the target gets the item. */
+ * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

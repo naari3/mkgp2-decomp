@@ -395,7 +395,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's joint 13, and the target gets the item. */
+ * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:

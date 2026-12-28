@@ -159,7 +159,7 @@ void ItemObject_Tick_AwaitInitThenFree(ItemObject *self) {
 /* ItemObject_Tick_Hammer (0x800E33C4): the hammers and other
  * swung items held on the kart (ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH,
  * ITEM_SPANNER, ITEM_DODEKA_ENPITU). The item is attached to the
- * kart's joint 12, grows in with a sine pulse after being fired, hits the
+ * kart's hand joint (KARTJOINT_HAND), grows in with a sine pulse after being fired, hits the
  * kart that touches it and fades out on the hold flag 0x18C. ITEM_DENGEKI_STICK
  * also drives a trail effect with a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
 void ItemObject_Tick_Hammer(ItemObject *self) {
@@ -339,7 +339,7 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
 
 /* ItemObject_Tick_Food (0x800E2CF0): the food items
  * (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either by the character's hand or by the
- * kart's joint 12 with a per-kind offset/rotation, scaled by the driver's
+ * kart's hand joint (KARTJOINT_HAND) with a per-kind offset/rotation, scaled by the driver's
  * boost bonus, and drives a child effect until the release flag is set
  * (ITEM_NIKU and ITEM_PRINCESS_DRINK play an SE when dropped). */
 void ItemObject_Tick_Food(ItemObject *self) {

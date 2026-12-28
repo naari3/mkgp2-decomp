@@ -817,7 +817,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
 }
 
 /* The item-set hand model (ItemObject_AllocItemSetEffect) at the kart's
- * joint 12, raised and scaled for the character, with its animation held in
+ * hand joint (KARTJOINT_HAND), raised and scaled for the character, with its animation held in
  * step with the kart's (frame 10 waits until the kart's animation comes
  * round); dst gets its "gabyou_motion_EX_center_joint" matrix, where the
  * held item sits. Without an item, dst is the raised, scaled joint
@@ -1280,7 +1280,7 @@ inline void ItemObject::FadeIn(float rate) {
     if (1.0f < sprite.alpha) sprite.alpha = 1.0f;
 }
 
-/* Places a held item at its driver's hand (joint 12): scaled by scale and
+/* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)): scaled by scale and
  * the character's hand scale, raised by height (scaled) plus the
  * character's hand height, turned by yaw. Mode 1 also fades it in. */
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
@@ -1321,7 +1321,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
 }
 
 /* ==== Item_HoldInHand (0x800da890) ==== */
-/* Puts a held item in its driver's hand (joint 12): offset and turned by
+/* Puts a held item in its driver's hand (hand joint (KARTJOINT_HAND)): offset and turned by
  * rotation, scaled by baseScale and the character's hand scale. Mode 1
  * fades it in, mode 2 grows it to full size over ten frames. */
 void Item_HoldInHand(ItemObject *item,
@@ -1472,7 +1472,7 @@ float matrix[4][4], float inverse[4][4]) {
 
 /* Starts an item thrown from its driver's kart: turned along its
  * direction, its velocity bent to land distance ahead (plus how far the
- * hand, joint 12, is in front of origin), its position kept clear of the
+ * hand, hand joint (KARTJOINT_HAND), is in front of origin), its position kept clear of the
  * kart. */
 void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin)
 {
@@ -1798,7 +1798,7 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float sp
     return 0;
 }
 
-/* Pulls the item into joint 13 of the kart common.target, *progress
+/* Pulls the item into teresa joint (KARTJOINT_TERESA) of the kart common.target, *progress
  * rising by 0.02 a frame: it moves that part of the way, shrinks from
  * tetherScale and spins by spinX / spinY. At the end the kart is given the
  * item (its hit alias) and the result is 1, as it is with no item. */

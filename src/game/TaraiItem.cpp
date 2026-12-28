@@ -252,7 +252,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
  * sub steps of that one (0 is ITEM_STEP_SETUP in both). */
 enum TaraiStep {
     TARAI_RETREAT = 2, /* falls off the kart and fades */
-    TARAI_TETHER = 3   /* ITEMCOLL_HELD: shrinks into the kart's joint 13 */
+    TARAI_TETHER = 3   /* ITEMCOLL_HELD: shrinks into the kart's teresa joint (KARTJOINT_TERESA) */
 };
 enum TaraiDropSubStep {
     TARAI_WOBBLE = 1, /* 20 frames over the head */

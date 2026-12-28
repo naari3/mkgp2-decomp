@@ -482,7 +482,7 @@ void DrawEffect_Cb_ItemSmoke_Swarm(DrawEffect *self) {
 /* DrawEffect_Cb_ItemSmoke_4Phase (0x800C8490): item smoke puff
  * (FXMODEL_SMOKE_NORMAL_W) with a colour per item type (self->variant = 0x65..0x67).
  * Phase 1 pulses outward, 2 scatters and fades, 3 is pulled into the
- * kart's joint 13 and 4 homes onto the tracked item at self->target. self->finished
+ * kart's teresa joint (KARTJOINT_TERESA) and 4 homes onto the tracked item at self->target. self->finished
  * picks the next phase. With self->flags[1] set, it also fades by distance from
  * the camera. */
 

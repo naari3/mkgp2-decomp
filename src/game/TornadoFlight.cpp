@@ -60,7 +60,7 @@ enum TornadoFlightSubStep {
     TORNADO_ON_GROUND = 2 /* grows and runs at its target */
 };
 enum TornadoEndStep {
-    TORNADO_SHRINK = 1, /* fades out, or shrinks into the kart's joint 13 */
+    TORNADO_SHRINK = 1, /* fades out, or shrinks into the kart's teresa joint (KARTJOINT_TERESA) */
     TORNADO_HIDDEN = 2  /* invisible, done 120 frames later */
 };
 
@@ -470,7 +470,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's joint 13, and the target gets the item. */
+ * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
