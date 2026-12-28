@@ -14769,3 +14769,19 @@ instead, a constant became zero after the pass that would have removed it:
 
 Seen in src/triforce/acsocket.c (GC/1.3.2, `-O4,p`); its natural source is
 still unknown.
+
+## The compiler never unrolls a loop with a call in it (2026-12-28)
+
+`for (i = 4; i < 8; i++) t[i]->f(" ");` stays a loop with GC/1.3.2, 2.0, 2.5,
+2.6 and 2.7 at `-O4,p`, also with `ppc_unroll_instructions_limit 200`,
+`ppc_unroll_factor_limit 16`, `ppc_unroll_speculative on`, `opt_unroll_count 8`
+or `opt_unroll_instr_count 200`. So a run of the same call with rising indices
+in the target was written out in the source (or came from a macro); it is not
+an unrolled loop. This holds for the places marked "fakematch (unrolled)".
+
+## Functions left out of line in a file that inlines (2026-12-28)
+
+`-inline deferred,noauto` gives HomingMarker.cpp and DVDLoad.cpp the same
+object with their functions reversed; plain `-inline deferred` does not. Both
+also match in address order with the default. The four files that need `noauto`
+are clRsCard, clMnTaskInterface, cLNormal3DWrap and clPCGrass.

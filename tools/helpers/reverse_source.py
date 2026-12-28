@@ -95,8 +95,9 @@ def items(s):
             continue
         if s[i] == '}':
             linkage.pop()
-            out.append(Item('close', lead, '}', in_c))
-            i += 1
+            j = re.compile(r'\}[ \t]*(/\*[^\n]*?\*/|//[^\n]*)?[ \t]*\n?').match(s, i).end()
+            out.append(Item('close', lead, s[i:j].rstrip() + '\n', in_c))
+            i = j
             continue
         j, depth, parens, seen_paren, assigned, brace = i, 0, 0, False, False, -1
         is_function = False
@@ -191,6 +192,18 @@ def reverse(s, linkage=(), protos=()):
             heading[group] = title
             x.lead = rest
         x.group = group
+    # a function's comment that stands in front of its includes stays with it
+    waiting = ''
+    for x in all_items[first + 1:]:
+        if x.kind == 'pre' and x.text.startswith('#include') and x.lead.strip():
+            waiting += x.lead.rstrip('\n') + '\n'
+            x.lead = '\n'
+        elif x.kind in ('function', 'inline') and waiting:
+            x.lead = waiting + x.lead.lstrip('\n')
+            waiting = ''
+        elif waiting and x.kind == 'decl':
+            x.lead = waiting + x.lead.lstrip('\n')
+            waiting = ''
     functions = [x for x in all_items if x.kind == 'function']
     helpers = [x for x in all_items if x.kind == 'inline']
     front = [x for x in all_items if x.kind not in ('function', 'inline')]
@@ -228,10 +241,10 @@ def reverse(s, linkage=(), protos=()):
             text.append('\n')
         text.append(x.lead + x.text)
     out.clear()
-    result = re.sub(r'(?m)^extern\s+"C"\s*\{\s*\}[ \t]*(/\*[^\n]*?\*/)?', '', ''.join(text)).rstrip('\n') + '\n'
+    result = re.sub(r'(?m)^extern\s+"C"\s*\{\s*\}[ \t]*(/\*[^\n]*?\*/)?\n?', '', ''.join(text)).rstrip('\n') + '\n'
     declared = [x for x in functions if x.name in protos]
     if declared:
-        result += '\n' + ''.join('%s%s;\n' % ('extern "C" ' if x.name in linkage and 'extern' not in x.head else '',
+        result += '\n' + ''.join('%s%s;\n' % ('extern "C" ' if x.name in linkage and not re.match('extern|static', x.head) else '',
                                               re.sub(r'\s+', ' ', x.head)) for x in declared)
     last = None
     for x in reversed(functions):
@@ -243,7 +256,7 @@ def reverse(s, linkage=(), protos=()):
             last = x.group
         for h in out[n:]:
             blocks.append((h.lead.strip('\n') + '\n' + h.text).strip('\n') if h.lead.strip() else h.text.strip('\n'))
-        needs = x.name in linkage and x.name not in protos and not x.text.startswith('extern "C"')
+        needs = x.name in linkage and x.name not in protos and not x.text.startswith(('extern "C"', 'static'))
         prefix = 'extern "C" ' if needs else ''
         body = prefix + re.sub(r'^extern "C\+\+" ', '', x.text)
         blocks.append((x.lead.strip('\n') + '\n' + body).strip('\n') if x.lead.strip() else body.strip('\n'))
