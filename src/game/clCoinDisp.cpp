@@ -8,6 +8,7 @@
 #include "game/types/clCoinDisp.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
+#include "game/CounterPop.h"
 
 extern "C" {
 #include "game/clFloatCntScheduler.h"
@@ -175,14 +176,7 @@ void clCoinDisp::Update() {
     Tachometer_SetSlideX(off);
     Tachometer_SetMaxSpeedRef(zoom->Value());
     zoom->Step();
-    if (zoom->Done()) {
-        float v = zoom->Value();
-        if (1.2f == v) {
-            zoom->Set(1.2f, 1.0f, 4);
-        } else if (1.0f == v) {
-            zoom->Set(1.0f, 1.0f, 1);
-        }
-    }
+    ScaleCounter_ContinuePop(zoom);
 }
 
 void clCoinDisp::Draw() {}

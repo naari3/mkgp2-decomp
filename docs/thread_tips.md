@@ -15013,6 +15013,9 @@ Sprite were turned after these were known:
   called `sqrtf`.
 - ResCtrl's `Show`, `SetSize`, `SetScale`, `SetScaleXY`, `SetColor` and
   `Vec3c::Set` for the member stores they are made of, about 27 files.
+- `ScaleCounter_ContinuePop(scale)` (game/CounterPop.h): the 1.2-and-back pop
+  of seven HUD displays; it takes the auto_ptr by reference, so the pointer is
+  read again after each call as in the target.
 - Challenge and demo scenes: `ChallengeGame_WidenView`,
   `ChallengeGame_CreateHud` (game/ChallengeSetup.h) and `DemoScene_DrawFade`
   (game/DemoKartScene.h). The order of the two floats declared in WidenView

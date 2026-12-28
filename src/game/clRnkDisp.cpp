@@ -9,6 +9,7 @@
 #include "game/types/clRnkDisp.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
+#include "game/CounterPop.h"
 extern "C" {
 #include "game/SpriteHandle.h"
 
@@ -151,14 +152,7 @@ void clRnkDisp::Update() {
     }
     scale->Step();
     rotation->Step();
-    if (scale->Done()) {
-        float value = scale->Value();
-        if (1.2f == value) {
-            scale->Set(1.2f, 1.0f, 4);
-        } else if (1.0f == value) {
-            scale->Set(1.0f, 1.0f, 1);
-        }
-    }
+    ScaleCounter_ContinuePop(scale);
     alpha->Step();
     if (alpha->Done()) {
         unsigned char value = (unsigned char)alpha->Value();

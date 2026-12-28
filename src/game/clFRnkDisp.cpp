@@ -10,6 +10,7 @@
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/KartChoiceOwnerPrivate.h"
+#include "game/CounterPop.h"
 
 extern "C" const float g_faceRankHudPos[2][2] = {
     {64.399994f, 372.8f},
@@ -233,14 +234,7 @@ void clFRnkDisp::Update() {
         this->faceEffect->Update(1);
     }
     scale->Step();
-    if (scale->Done()) {
-        value = scale->Value();
-        if (1.2f == value) {
-            scale->Set(1.2f, 1.0f, 4);
-        } else if (1.0f == value) {
-            scale->Set(1.0f, 1.0f, 1);
-        }
-    }
+    ScaleCounter_ContinuePop(scale);
 }
 
 void clFRnkDisp::Draw() {

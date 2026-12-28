@@ -23,6 +23,7 @@
 #include "game/types/HudSelectionPosition.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
+#include "game/CounterPop.h"
 
 extern "C" {
 #include "game/TextRenderer_Draw.h"
@@ -146,14 +147,7 @@ void clNoDisp::Update() {
     SpriteHandle_SetActiveFlag(sprite, 1);
     SpriteHandle_RecomputeCull(sprite);
     scale->Step();
-    if (scale->Done()) {
-        float value = scale->Value();
-        if (1.2f == value) {
-            scale->Set(1.2f, 1.0f, 4);
-        } else if (1.0f == value) {
-            scale->Set(1.0f, 1.0f, 1);
-        }
-    }
+    ScaleCounter_ContinuePop(scale);
 }
 
 void clNoDisp::Draw() {}
@@ -252,14 +246,7 @@ void clNameDisp::Update() {
     text->SetScale(alpha, alpha);
     TextRenderer_Draw(context, text, layer);
     fade->Step();
-    if (fade->Done()) {
-        float v = fade->Value();
-        if (1.2f == v) {
-            fade->Set(1.2f, 1.0f, 4);
-        } else if (1.0f == v) {
-            fade->Set(1.0f, 1.0f, 1);
-        }
-    }
+    ScaleCounter_ContinuePop(fade);
 }
 
 void clNameDisp::Draw() {}

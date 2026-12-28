@@ -5,6 +5,7 @@
 #include "game/GameIds.h"
 #include "game/types/PathManager.h"
 #include "game/types/math_fns.h"
+#include "game/CounterPop.h"
 
 /* Minimap markers. The map images themselves (0xC00.., one per course and
  * round length) are picked in the constructor. */
@@ -385,14 +386,7 @@ void clCrsDisp::Update() {
         }
     }
     zoom->Step();
-    if (zoom->Done()) {
-        float v = zoom->Value();
-        if (1.2f == v) {
-            zoom->Set(1.2f, 1.0f, 4);
-        } else if (1.0f == v) {
-            zoom->Set(1.0f, 1.0f, 1);
-        }
-    }
+    ScaleCounter_ContinuePop(zoom);
     float z = zoom->Value();
     for (int i = 0; i < 3; i++) {
         SpriteHandle_SetScale(sprites[i], z, z);

@@ -5,6 +5,7 @@
 #include "game/types/sjis_word.h"
 #include "game/GameIds.h"
 #include "game/types/clTitleDisp2.h"
+#include "game/CounterPop.h"
 
 /* FlowScene.h sees the TextManager destructor out of line; the stack
  * TextManager in Update emits it. */
@@ -182,14 +183,7 @@ void clTitleDisp2::Update() {
         SpriteHandle_RecomputeCull(sprites[j]);
     }
     scale->Step();
-    if (scale->Done()) {
-        float v = scale->Value();
-        if (1.2f == v) {
-            scale->Set(1.2f, 1.0f, 4);
-        } else if (1.0f == v) {
-            scale->Set(1.0f, 1.0f, 1);
-        }
-    }
+    ScaleCounter_ContinuePop(scale);
 }
 
 void clTitleDisp2::Draw() {}
