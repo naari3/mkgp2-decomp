@@ -372,12 +372,12 @@ static inline int VfxSlot_GetDoneFlag(DrawEffect *self)
 
 /* rear-wheel joint table {2, 3} */
 
-/* A two-row window: the value row is five floats after the key row. */
-static inline void FlameCurve_Segment(float (*k)[5], float t, float *out)
+/* Interpolates between keys i and i + 1 when t lies between them. */
+static inline void FlameCurve_Segment(FlameCurve *curve, int i, float t, float *out)
 {
-    float k0 = k[0][0];
-    if (k0 <= t && t < k[0][1]) {
-        *out = (t - k0) * ((k[1][1] - k[1][0]) / (k[0][1] - k0)) + k[1][0];
+    const FlameCurve *c = curve;
+    if (c->keys[i] <= t && t < c->keys[i + 1]) {
+        *out = (t - c->keys[i]) * ((c->values[i + 1] - c->values[i]) / (c->keys[i + 1] - c->keys[i])) + c->values[i];
     }
 }
 
@@ -391,7 +391,7 @@ static inline float FlameCurve_Evaluate(FlameCurve *curve, float t)
         int i;
 
         for (i = 0; i < 4; i++) {
-            FlameCurve_Segment((float (*)[5])((char *)curve + i * sizeof(float)), t, &height);
+            FlameCurve_Segment(curve, i, t, &height);
         }
     }
     return height;
