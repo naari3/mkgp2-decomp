@@ -696,18 +696,18 @@ void KartVisual::SetTerrainTypes(unsigned int leftFlags, unsigned int rightFlags
 }
 
 /* 0x8005771C size:0x1C */
-void KartVisual::SetWarpTransit(unsigned char on) {
-    this->warpTransit = on;
-    if (this->warpTransit == 1) {
-        this->warpFrames = -1;
+void KartVisual::SetDashFx(unsigned char on) {
+    this->dashFx = on;
+    if (this->dashFx == 1) {
+        this->dashFxFrames = -1;
     }
 }
 
 /* 0x800576D8 size:0x44 */
-void KartVisual::StartWarpTransit() {
-    this->effect->SetWarpTransit(0);
-    this->warpTransit = 1;
-    this->warpFrames = 15;
+void KartVisual::PulseDashFx() {
+    this->effect->SetDashFx(0);
+    this->dashFx = 1;
+    this->dashFxFrames = 15;
 }
 
 void KartVisual::Tick(int display) {
@@ -834,24 +834,24 @@ void KartVisual::Tick(int display) {
             }
         }
     }
-    if (this->tireEffectsEnabled == 0 || this->suppressTireEffect == 1 || this->warpTransit == 1) {
+    if (this->tireEffectsEnabled == 0 || this->suppressTireEffect == 1 || this->dashFx == 1) {
         l = 0.0f;
         r = l;
     }
     this->effect->SetAverageTireStrength(l, r);
 
-    if (this->warpTransit == 1) {
-        this->effect->SetWarpTransit(1);
-        if (this->warpFrames > 0) {
-            this->warpFrames--;
-            if (this->warpFrames == 0) {
-                this->effect->SetWarpTransit(0);
-                this->warpTransit = 0;
+    if (this->dashFx == 1) {
+        this->effect->SetDashFx(1);
+        if (this->dashFxFrames > 0) {
+            this->dashFxFrames--;
+            if (this->dashFxFrames == 0) {
+                this->effect->SetDashFx(0);
+                this->dashFx = 0;
             }
         }
     } else {
-        this->effect->SetWarpTransit(0);
-        this->warpFrames = 0;
+        this->effect->SetDashFx(0);
+        this->dashFxFrames = 0;
     }
 
     if (this->suppressTireEffect == 1) {
@@ -1016,8 +1016,8 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     this->rightTerrainType = TERRAIN_NONE;
     this->flagD0 = 0;
     this->flagD1 = 0;
-    this->warpTransit = 0;
-    this->warpFrames = 0;
+    this->dashFx = 0;
+    this->dashFxFrames = 0;
     this->scaleMode = 0;
     this->scale.x = 1.0f;
     this->scale.y = 1.0f;

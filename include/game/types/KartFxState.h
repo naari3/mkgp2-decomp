@@ -10,7 +10,7 @@
  * dispatch groups (KartFxDispatchA/B, KartFx_DispatchByStateBits, D, E),
  * which spawn the kart's effects into these slots;
  * DrawEffect::ReleaseCallbackResources ends them all. KartVisual fills
- * terrain, drawSpecial, tireStrength, warpTransit and pendingTireStrength
+ * terrain, drawSpecial, tireStrength, dashFx and pendingTireStrength
  * through the DrawEffect setters of the same names. */
 typedef struct KartFxState KartFxState;
 struct KartFxState {
@@ -26,7 +26,7 @@ struct KartFxState {
     /* 0x038 */ signed char drawSpecial;  /* SetDrawSpecialEffect */
     /* 0x039 */ unsigned char pad_039[0x3];
     /* 0x03C */ float tireStrength;  /* average of both wheels (SetAverageTireStrength) */
-    /* 0x040 */ signed char warpTransit;  /* SetWarpTransit */
+    /* 0x040 */ signed char dashFx;  /* SetDashFx: flames, dash lines (KartFx_DispatchDash) */
     /* 0x041 */ unsigned char pad_041[0x3];
     /* 0x044 */ float pendingTireStrength;  /* SetPendingTireStrength; the ring burst reads and clears it */
     /* 0x048 */ float sparkAccum;  /* drift spark spawn accumulator */
@@ -50,7 +50,7 @@ struct KartFxState {
     /* 0x078 */ DrawEffect *itemSeal;
     /* 0x07C */ DrawEffect *onchiSound;
     /* 0x080 */ unsigned char timer;
-    /* 0x081 */ unsigned char previousWarpTransit;
+    /* 0x081 */ unsigned char previousDashFx;
     /* 0x082 */ unsigned char mutekiCooldown;
     /* 0x083 */ unsigned char pad_083[0x1];
     /* 0x084 */ DrawEffect *kyuusyuu;

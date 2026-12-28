@@ -51,7 +51,7 @@ void KartEffectFadeTransit::Apply(int level, float duration) {
         this->elapsed = 0.0f;
         this->kart->response = 0.6f;
         kart_set_level(this->kart, this->level, 0.0f);
-        this->body->SetWarpTransit(1);
+        this->body->SetDashFx(1);
         this->shadow->BeginBoostScale();
         if (this->isPlayer == 1) {
             camera_effect()->Start(0.25f, SCREENFX_SHAKE);
@@ -88,7 +88,7 @@ void KartEffectFadeTransit::Tick() {
                 }
                 owner->speedCurve.speedClass = 0;
             }
-            this->body->SetWarpTransit(0);
+            this->body->SetDashFx(0);
             this->shadow->BeginFadeCleanup();
         }
     }

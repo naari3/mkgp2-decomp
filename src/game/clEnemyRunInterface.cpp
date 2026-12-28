@@ -754,7 +754,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
             position.y = delta.y + position.y;
             position.z = delta.z + position.z;
             --startDashFrames;
-            visual->SetWarpTransit(1);
+            visual->SetDashFx(1);
             return;
         }
     } else if (0.0f < startDashSpeed) {
@@ -791,8 +791,8 @@ void clEnemyRunInterface::ApplyMovementForce() {
     } else if (itemBoost != 0) {
         boostTimer = 120;
     }
-    if (itemBoost == 2) visual->SetWarpTransit(1);
-    else visual->SetWarpTransit(0);
+    if (itemBoost == 2) visual->SetDashFx(1);
+    else visual->SetDashFx(0);
 }
 
 /* 0x801EDFEC..0x801EE36C */

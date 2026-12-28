@@ -524,7 +524,7 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
     return pitch;
 }
 
-/* KartFx_DispatchBoost: the flame tip, grain and bazooka blast
+/* KartFx_DispatchDash: the flame tip, grain and bazooka blast
  * effects of the kart effect controller (KartFxState). The timer only enables the star variant; a zero timer does not clear it.
  */
 void KartFx_TipFireTick(DrawEffect *);
@@ -621,7 +621,7 @@ void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *payload, ItemEffectB
 void KartFx_BazookaBlastTick(DrawEffect *self);
 void KartFx_TubuTick(DrawEffect *self);
 void KartFx_TipFireTick(DrawEffect *self);
-void KartFx_DispatchBoost(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchDash(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
@@ -641,16 +641,16 @@ void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self)
     RenderIfUnmasked(self);
 }
 
-/* During a speed boost (warpTransit, set by KartEffectFadeTransit::Apply
- * through KartVisual::SetWarpTransit): two flame tips at the hands; on the
- * frame it starts also grains (ef_ch_a_02_tubu.dat) on both sides and the two
- * bazooka blasts, those two not for a remote kart in versus mode. */
-void KartFx_DispatchBoost(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
+/* While dashFx is on (KartVisual::SetDashFx: a speed boost, a warp run, a
+ * short pulse after a coin): two flame tips at the hands; on the frame it turns
+ * on also grains (ef_ch_a_02_tubu.dat) on both sides and the two bazooka
+ * blasts, those two not for a remote kart in versus mode. */
+void KartFx_DispatchDash(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     int edge = 0;
-    if (payload->previousWarpTransit == 0 && payload->warpTransit != 0) edge = 1;
-    payload->previousWarpTransit = payload->warpTransit;
+    if (payload->previousDashFx == 0 && payload->dashFx != 0) edge = 1;
+    payload->previousDashFx = payload->dashFx;
     if (payload->timer != 0) --payload->timer;
-    if (enabled && payload->warpTransit) {
+    if (enabled && payload->dashFx) {
         { int i; for (i = 0; i < 2; ++i) {
             DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TipFireTick);
             if (effect) {
@@ -4955,10 +4955,10 @@ void DrawEffect::SetDrawSpecialEffect(unsigned char value)
     }
 }
 
-void DrawEffect::SetWarpTransit(unsigned char value)
+void DrawEffect::SetDashFx(unsigned char value)
 {
     if (this != 0) {
-        KartFx_StateOf(this)->warpTransit = value;
+        KartFx_StateOf(this)->dashFx = value;
     }
 }
 
@@ -5025,7 +5025,7 @@ void KartFx_MasterTick(DrawEffect *self)
                 eff->work.driver = fx->kart;
             }
         }
-        if (5.0f < fx->speed && fx->warpTransit != 0) {
+        if (5.0f < fx->speed && fx->dashFx != 0) {
             if (fx->kart->effectsEnabled != 0) {
                 fx->sparkAccum += 0.2f * fx->speed;
                 while (1.0f <= fx->sparkAccum) {
@@ -5040,7 +5040,7 @@ void KartFx_MasterTick(DrawEffect *self)
             fx->sparkAccum = 0.0f;
         }
         KartFx_DispatchGroupA(self, fx, bus, enabled);
-        KartFx_DispatchBoost(self, fx, bus, enabled);
+        KartFx_DispatchDash(self, fx, bus, enabled);
         KartFx_DispatchByStateBits(self, fx, bus, enabled);
         KartFx_DispatchLanding(self, fx, bus, enabled);
         KartFx_DispatchByTerrain(self, fx, bus, enabled);

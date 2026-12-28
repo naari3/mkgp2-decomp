@@ -1411,7 +1411,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     bus->SnapshotAndFullReset();
     this->ProcessWarp();
     if (this->coinCount < this->driver->coins) {
-        this->visual.p->StartWarpTransit();
+        this->visual.p->PulseDashFx();
     }
     this->coinCount = this->driver->coins;
     this->steerInput = this->steering.p->TickAndGet();
@@ -1556,9 +1556,9 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
         this->steerInput = 0.0f;
         this->accelInput = 1.0f;
         this->brakeInput = 0.0f;
-        this->visual.get()->SetWarpTransit(1);
+        this->visual.get()->SetDashFx(1);
     } else if (dash == WARPRUN_ENDED) {
-        this->visual.get()->SetWarpTransit(0);
+        this->visual.get()->SetDashFx(0);
     }
     mgr = WarpDashMgr_GetInstance(this->autoDrive);
     zone = WarpZone_FindContaining(mgr, mv->orientation.m[3][0], mv->orientation.m[3][1],
