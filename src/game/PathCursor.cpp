@@ -250,7 +250,7 @@ void PathCursor::ResetToPath(Waypoint *path) {
     cursor = -1;
     points = path;
     if (path != 0) {
-        count = (teSingleton<clLineManager>::ms_instance == 0 ? 0 : teSingleton<clLineManager>::ms_instance)->ResolveByKey(path);
+        count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(path);
     }
 }
 
@@ -262,7 +262,7 @@ PathCursor::PathCursor(Waypoint *path) {
     cursor = -1;
     points = path;
     if (path != 0) {
-        count = (teSingleton<clLineManager>::ms_instance == 0 ? 0 : teSingleton<clLineManager>::ms_instance)->ResolveByKey(path);
+        count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(path);
     }
     progress = 0;
 }

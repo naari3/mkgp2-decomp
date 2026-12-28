@@ -971,7 +971,7 @@ void TornadoEffect::SubmitRender() {
 
     if (FinalLapCoinJump_CheckActiveForObject(this->driver) == 0 && this->renderFrames > 0) {
         this->model->GetJObjPositionVec(&pos);
-        (teSingleton<clDrawManager>::ms_instance == 0 ? 0 : teSingleton<clDrawManager>::ms_instance)
+        teSingleton<clDrawManager>::GetInstance()
             ->AddSorted(TornadoEffect_RenderCallback, this->model, pos.x, pos.y, pos.z, 30.0f);
     }
 }

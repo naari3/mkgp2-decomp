@@ -1351,7 +1351,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         ScopedTimer timer(0x28);
         this->MainUpdate(0);
         clRankLog *tracker =
-            teSingleton<clRankLog>::ms_instance == 0 ? (clRankLog *)0 : teSingleton<clRankLog>::ms_instance;
+            teSingleton<clRankLog>::GetInstance();
         if (tracker) {
             TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, kartSlot);
         }
