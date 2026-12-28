@@ -586,7 +586,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     case 1:
         bus->ApplyItemConfirm(item);
         tornado.p->SetPrimaryItemVisual(item, 1);
-        run->SetItemHitMode(1);
+        run->SetItemBoost(1);
         return 1;
     case 2:
         ItemDegu(this)->Cancel();
@@ -785,7 +785,7 @@ void clEnemyThink::UpdateItemEffects() {
             ResetEffects(this, -1);
             bus->ApplyItemConfirm(ITEM_DASH_KINOKO);
             this->tornado.p->SetPrimaryItemVisual(ITEM_DASH_KINOKO, 1);
-            this->run->SetItemHitMode(1);
+            this->run->SetItemBoost(1);
             break;
         case 24:
             this->steering->ClearItem();

@@ -92,8 +92,8 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornad
     targetMaximumSpeed=0.0f;
     targetMinimumSpeed=0.0f;
     wallHit=0;
-    itemHitMode=0;
-    transitTimer=0;
+    itemBoost=0;
+    boostTimer=0;
     scale=1.0f;
     slipStrength=0.0f;
     yawBias=0.0f;
@@ -759,8 +759,8 @@ void clEnemyRunInterface::ApplyMovementForce() {
             if (runChanceRate < 0.1f) runChanceRate = 0.0f;
         }
     }
-    if (transitTimer > 0) {
-        float s = 0.0125f * (float)transitTimer + 1.0f;
+    if (boostTimer > 0) {
+        float s = 0.0125f * (float)boostTimer + 1.0f;
         Vec3c delta(position.x, position.y, position.z);
         delta.x -= previous.x;
         delta.y -= previous.y;
@@ -769,15 +769,15 @@ void clEnemyRunInterface::ApplyMovementForce() {
         position.x = delta.x + ((float*)&previous)[0];
         position.y = delta.y + previous.y;
         position.z = delta.z + previous.z;
-        --transitTimer;
-        if (transitTimer <= 0) {
-            itemHitMode = 0;
-            transitTimer = 0;
+        --boostTimer;
+        if (boostTimer <= 0) {
+            itemBoost = 0;
+            boostTimer = 0;
         }
-    } else if (itemHitMode != 0) {
-        transitTimer = 120;
+    } else if (itemBoost != 0) {
+        boostTimer = 120;
     }
-    if (itemHitMode == 2) tornado->SetWarpTransit(1);
+    if (itemBoost == 2) tornado->SetWarpTransit(1);
     else tornado->SetWarpTransit(0);
 }
 
@@ -1444,11 +1444,11 @@ void clEnemyRunInterface::SetYaw(float v) { this->yaw = v; }
 void clEnemyRunInterface::SetMatrixYaw(float v) { this->matrixYaw = v; }
 void clEnemyRunInterface::SetCollidedObject(CollisionObject *obj) { this->collidedObject = obj; }
 void clEnemyRunInterface::SetAvoidance(unsigned char v) { this->avoidanceEnabled = v; }
-void clEnemyRunInterface::SetItemHitMode(unsigned char flag) {
+void clEnemyRunInterface::SetItemBoost(unsigned char flag) {
     if (flag) {
-        this->itemHitMode = 2;
+        this->itemBoost = 2;
     } else {
-        this->itemHitMode = 0;
+        this->itemBoost = 0;
     }
 }
 void clEnemyRunInterface::SetScale(float v) { this->scale = v; }

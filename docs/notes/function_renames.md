@@ -5068,3 +5068,15 @@ DegToRad(40). Fields speedScale/acceleration are now yawBias/turnStep.
 | 0x806D18F4 | g_enemyDriveType5Speed | g_enemyVeer20Yaw |
 | 0x806D18F8 | g_enemyDriveType6Speed | g_enemyVeer40Yaw |
 | 0x806D18FC | g_enemyDriveType34Accel | g_enemyDriveTurnStep |
+
+## clEnemyRunInterface::SetItemBoost (lane 3)
+
+It does not set a hit mode: itemBoost 2 starts boostTimer at 120, and each
+frame the kart's movement is scaled by 1 + 0.0125 * boostTimer with the
+tornado's warp look on. clEnemyThink calls it after the dash mushroom and
+after an incoming item whose reaction is 1. itemHitMode/transitTimer are now
+itemBoost/boostTimer.
+
+| Address | Old | New |
+|---|---|---|
+| 0x801EC7F0 | SetItemHitMode__19clEnemyRunInterfaceFUc | SetItemBoost__19clEnemyRunInterfaceFUc |
