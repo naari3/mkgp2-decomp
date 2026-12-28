@@ -1545,6 +1545,9 @@ void ClSound_DrawDebugEvents(void) {
     }
 }
 
+/* A pending event waits out its countdown and becomes active; a released
+ * one waits out its countdown and is removed, the rest of the queue moving
+ * up a place. */
 static inline void UpdateSoundEvents(void) {
     SoundEvent *next;
     int i, j;
@@ -1602,6 +1605,8 @@ void ClSound_Update(void) {
 
 #include "game/OSAlloc_Game.h"
 
+/* Stops the streams and MusyX, resets ARAM and the audio interface, frees
+ * the sound data files and clears the voices and stream slots. */
 void ClSound_Shutdown(void) {
     int i;
     if (ClSound_Initialized) {
@@ -1643,6 +1648,9 @@ ClStreamSlot ClSound_ActiveStreams[4];
 #include "game/DVDLoad.h"
 #include "game/types/mem_fns.h"
 
+/* Reads file name whole into a heap buffer rounded up to 32 bytes (filled
+ * with 0xE0 first) and stores it in *output, or 0 when the open, the
+ * allocation or the read fails; the file is closed only after a good read. */
 static inline void LoadSoundFile(const char *name, void **output) {
     DVDFileInfo file;
     unsigned long size; /* u32 */
