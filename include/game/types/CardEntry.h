@@ -19,7 +19,7 @@ namespace nsMenuUtil { struct clMenuNode; }
 struct CardEntry {
     /* Steps: wait for the panel, let the player keep the card or not
      * (CHOICE), show the accepted message or eject the card, close. NOTICE
-     * shows a message (service mode, receipt test); ERROR an E5x code. */
+     * shows a message (service mode, no new card for a used-up card); ERROR an E5x code. */
     enum State {
         STATE_OPEN = 0,
         STATE_CHOICE = 1,
