@@ -24,7 +24,6 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/Item_WaraiBukuro.h"
 #include "game/ItemTicks.h"
 
 static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
@@ -296,11 +295,11 @@ void Item_Tick_PetitMonster(ItemObject *self) {
     if (sub->timers[0] == 0) {
         sub->u00.directHit ^= 1;
         if (sub->u00.directHit) {
-            self->sprite.SetJointVisibilityByName(g_itemEye1JointName, JOBJ_HIDDEN, 0);
-            self->sprite.SetJointVisibilityByName(g_itemEye2JointName, JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("item_eye1_joint", JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName("item_eye2_joint", JOBJ_HIDDEN, 1);
         } else {
-            self->sprite.SetJointVisibilityByName(g_itemEye1JointName, JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName(g_itemEye2JointName, JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName("item_eye1_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("item_eye2_joint", JOBJ_HIDDEN, 0);
         }
         sub->timers[0] = 30;
     }

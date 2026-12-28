@@ -24,7 +24,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/types/math_fns.h"
 #include "game/DrawEffectItemFx.h"
-#include "game/BananaTriple.h"
 #include "game/ItemTicks.h"
 
 /* Enter the retreat phase with the requested number of remaining tethers. */
@@ -50,9 +49,11 @@ static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
+static const Vec sBindOffset = { 0.0f, 0.0f, -0.8f };
+static const Vec sBindRotation = { 1.9198618f, 0.0f, 0.0f };
+
 void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
 {
-    struct Heights { float values[11]; } heights;
     Vec root, joint;
     Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
     if (Kart_IsFirstPersonViewer(state->target)) item->sprite.animated = 0;
@@ -87,9 +88,12 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
             state->u18.lift += state->u1C.gravity;
             if (state->u18.lift <= 0.0f) state->u18.lift = 0.0f;
         }
-        heights = *(const struct Heights *)g_taraiHeadHeights;
+        /* How far above the head joint it rides, by character. */
+        float heights[11] = {
+            2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f
+        };
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
-        joint.y += state->u18.lift + heights.values[state->target->GetIdentityIndex()];
+        joint.y += state->u18.lift + heights[state->target->GetIdentityIndex()];
         state->u14.groundY += 0.20000000298023224f;
         if (1.0f < state->u14.groundY) state->u14.groundY = 1.0f;
         {
@@ -214,10 +218,10 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
         case ITEM_STEP_RUN: {
             if (Kart_IsFirstPersonViewer(state->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;
-            Vec bind = g_taraiBindOffset;
+            Vec bind = sBindOffset;
             bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
             {
-                Item_RenderCharacterScaledFromJoint12(item, bind, g_taraiBindRotation, 1, 3.0f);
+                Item_RenderCharacterScaledFromJoint12(item, bind, sBindRotation, 1, 3.0f);
             }
             switch (state->launch) {
             case 1:

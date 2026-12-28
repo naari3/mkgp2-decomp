@@ -1,4 +1,3 @@
-#include "game/Item_WaraiBukuro.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -34,21 +33,7 @@
 #include "game/ItemTicks.h"
 struct SpriteSlot;
 
-/* .rodata 0x803311D0..0x80331692, after the shared speed table. The tail is
- * the data of the item units that follow (Item_FireBall.cpp to
- * Item_BossGaraga.cpp), which have no .rodata of their own. */
 static const Vec sScaleInit = { 1.0f, 1.0f, 1.0f };
-static const Vec sHomeOffset = { 0.0f, 12.0f, 15.0f };
-static const char sChain6Joint[16] = "item_chn6_joint";
-static const char sEffectJoint[28] = "item_warai_effect_joint";
-const Vec g_rarryXHeldOffset = { 0.0f, 1.0f, 0.0f };
-const Vec g_rarryXHeldRotation = { 0.26179934f, 2.530727f, 0.0f };
-const char g_kansakuPurpleJointName[] = "kansaku_motion_80f_purple_joint";
-const char g_itemEye1JointName[] = "item_eye1_joint";
-const char g_itemEye2JointName[] = "item_eye2_joint";
-const Vec g_bossGaragaHeldOffset = { 0.0f, 2.0f, 0.0f };
-const Vec g_bossGaragaHeldRotation = { 0.785398f, 2.356194f, 0.0f };
-const char g_itemCenterJointName[] = "item_center_joint";
 
 /* Scale keyframes of the two laugh-bag animations (.data, ahead of the
  * jump tables of the functions below). */
@@ -100,7 +85,7 @@ static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w) {
 }
 
 void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
-    Vec home = sHomeOffset;
+    Vec home = { 0.0f, 12.0f, 15.0f };
     float m[4][4];
     float inv[4][4];
     Vec root;
@@ -464,7 +449,6 @@ struct DrawEffect;
 
 void Item_Tick_WaraiBukuro(ItemObject *self) {
     StickyItemWork *w = (StickyItemWork *)self->work;
-    Vec jp;
     WaraiBukuroScaleKeys *key;
     float *out;
     float x;
@@ -532,11 +516,11 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
             }
         }
     }
-    self->sprite.SetJointScaleByName(sChain6Joint, scale.x, scale.y, scale.z);
+    self->sprite.SetJointScaleByName("item_chn6_joint", scale.x, scale.y, scale.z);
     self->sprite.TickAnim();
     if (w->fx != 0) {
         Vec jp;
-        JointByName_GetWorldPosition(&jp, &self->sprite, sEffectJoint);
+        JointByName_GetWorldPosition(&jp, &self->sprite, "item_warai_effect_joint");
         if (self->sprite.anim == 2 || self->sprite.anim == 3) {
             vis = self->sprite.animated;
         } else {

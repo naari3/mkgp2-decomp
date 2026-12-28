@@ -31,7 +31,6 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/BananaTriple.h"
 #include "game/ItemTicks.h"
 struct KartDriver;
 
@@ -154,6 +153,9 @@ static inline void TaruItem_StopRollSE(ItemWorkCommon *sub) {
     }
 }
 
+static const Vec sHeldOffset = { 1.0f, 1.5f, 0.0f };
+static const Vec sHeldRotation = { 0.0f, -0.785398f, 0.0f };
+
 void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
@@ -173,7 +175,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep = (unsigned char)self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
-            Item_RenderCharacterScaledFromJoint12(self, g_taruHeldOffset, g_taruHeldRotation, 1, 2.5f);
+            Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1, 2.5f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
@@ -336,8 +338,8 @@ void TaruItem_Dispatch(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.InitNonLoop(0x3b);
-        item->sprite.SetJointVisibilityByName(g_taruJointName, JOBJ_HIDDEN, 0);
-        item->sprite.SetJointVisibilityByName(g_taruShardJointName, JOBJ_HIDDEN, 1);
+        item->sprite.SetJointVisibilityByName("item_taru_joint", JOBJ_HIDDEN, 0);
+        item->sprite.SetJointVisibilityByName("item_hahen_taru_joint", JOBJ_HIDDEN, 1);
         item->sprite.SetMatrixSourceEnabled_WithReseed(1);
         state->u00.matrixEnabled = 1;
         Item_StartActiveWithPriority(item, 4);

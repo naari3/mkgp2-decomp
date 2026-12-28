@@ -21,7 +21,6 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/BananaTriple.h"
 #include "game/ItemTicks.h"
 
 /* Enraku_State1_Held (0x800F091C): held and flying states of the Enraku
@@ -30,8 +29,6 @@
  * and leaves the flying state on a kart hit, a wall, a landing or a
  * timeout. */
 
-extern const Vec g_enrakuHeldOffset;
-extern const Vec g_enrakuHeldRotation;
 struct SpriteSlot;
 struct KartDriver;
 struct Vec;
@@ -114,6 +111,9 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
     }
 }
 
+static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
+static const Vec sHeldRotation = { 0.0f, 0.0f, -1.570796f };
+
 void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
     int hit;
     int landed;
@@ -132,7 +132,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_RenderCharacterScaledFromJoint12(self, g_enrakuHeldOffset, g_enrakuHeldRotation, 1, 1.2f);
+            Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1, 1.2f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
@@ -281,7 +281,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     if (w->eff != 0) {
-        JointByName_GetWorldPosition(&jp, &self->sprite, g_enrakuEffectJointName);
+        JointByName_GetWorldPosition(&jp, &self->sprite, "enmaku_effect_joint");
         Vec3_Subtract_DestFirst(&d, &jp, &self->position);
         Vec3_Scale(1.0f / Vec3_Magnitude(&d), &d, &d);
         if (self->sprite.animated) {

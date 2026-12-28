@@ -24,7 +24,6 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/DrawEffectItemFx.h"
-#include "game/Item_WaraiBukuro.h"
 #include "game/ItemTicks.h"
 struct SpriteSlot;
 
@@ -166,6 +165,9 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
+static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
+static const Vec sHeldRotation = { 0.26179934f, 2.530727f, 0.0f };
+
 void Item_Tick_RarryX(ItemObject *self) {
     int i;
     ItemWorkCommon *w = &self->common;
@@ -184,7 +186,7 @@ void Item_Tick_RarryX(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP: {
-            Item_RenderHandheldByCharacter(self, g_rarryXHeldOffset, g_rarryXHeldRotation, 2, 0.8f);
+            Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 2, 0.8f);
         }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {

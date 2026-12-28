@@ -27,7 +27,6 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/types/SpriteSlot.h"
 #include "game/DrawEffectPool.h"
-#include "game/Item_WaraiBukuro.h"
 #include "game/ItemTicks.h"
 
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
@@ -221,7 +220,7 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
     Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
-    JointByName_GetLocalMatrix4x3(m, &self->sprite, g_itemCenterJointName);
+    JointByName_GetLocalMatrix4x3(m, &self->sprite, "item_center_joint");
     Effect_KillerFire_FollowItem(sub->fx, m);
     ItemObject_TickTimers(sub->timers);
 }

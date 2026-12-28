@@ -32,7 +32,6 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
-#include "game/Item_WaraiBukuro.h"
 #include "game/ItemTicks.h"
 
 #define KART_FLAGS(k) ((k)->itemBus->mask)
@@ -274,6 +273,9 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 3.0f);
 }
 
+static const Vec sHeldOffset = { 0.0f, 2.0f, 0.0f };
+static const Vec sHeldRotation = { 0.785398f, 2.356194f, 0.0f };
+
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
 
@@ -289,7 +291,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->scale = 0.0f;
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_RenderHandheldByCharacter(self, g_bossGaragaHeldOffset, g_bossGaragaHeldRotation, 2, 1.6f);
+            Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 2, 1.6f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
