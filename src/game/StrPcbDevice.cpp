@@ -351,8 +351,7 @@ int StrPcb::WaitForLinkState(int state) {
             return 0;
         }
         if (timeout-- < 0) {
-            stickyError = 1;
-            linkState = 4;
+            SetCommError();
             return 0;
         }
     }
@@ -730,8 +729,7 @@ void StrPcb::StateTick() {
     AmJvs_GetErrorStats(node, &chanStatus);
     if (AmJvs_SetGpOut(node, 1, &status) != 0 || chanStatus.errorCount >= 10) {
         commError = 1;
-        stickyError = 1;
-        linkState = 4;
+        SetCommError();
         g_strPcbRespBuf[0] = 'E';
         g_strPcbRespBuf[1] = '2';
         g_strPcbRespBuf[2] = '0';

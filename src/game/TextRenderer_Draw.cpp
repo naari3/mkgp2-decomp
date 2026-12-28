@@ -1006,8 +1006,7 @@ void TexMgr_Apply(void *arg) {
 void TextManager::Init() {
     SetPos(0.0f, 0.0f);
     cursorX = 0.0f;
-    scaleX = 1.0f;
-    scaleY = 1.0f;
+    SetScale(1.0f, 1.0f);
     font = 0;
     angle = 0.0f;
     align = 0;

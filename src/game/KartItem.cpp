@@ -406,13 +406,13 @@ void KartDriver::Init()
     noItems = 0;
     noItemsClearPending = 0;
     effectPhase = 0;
-    goalReached = 0;
+    SetGoalReached(0);
     currentISESlot = -1;
     currentItemId = -1;
     throwBack = 0;
     itemKind = ITEMTARGET_NONE;
     finished = 0;
-    participantIndex = -1;
+    SetParticipantIndex(-1);
     lap = 0x3E7;
     rankFixed = 0;
     rank = 0;
@@ -433,7 +433,7 @@ void KartDriver::Init()
     targetPicker = 0;
     itemStats = 0;
     playerName[0] = 0;
-    rankIcon = -1;
+    SetRankIcon(-1);
     fAllDisp = 0;
     mslDisp = 0;
     itemSelect = 0;

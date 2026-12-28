@@ -123,8 +123,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     kartId = id;
     characterId = character % 10;
     this->slot = slot;
-    maxSpeed = 0.0f;
-    minSpeed = 0.0f;
+    SetTargetSpeed(0.0f, 0.0f);
     itemBoxHit = 0;
     pendingTimer = 0;
     pendingItem = 0;
@@ -572,9 +571,7 @@ inline void clEnemyThink::StartEffectTimer(ItemEffectBus *bus, int &timer, int d
 /* Start an item effect that is remembered by its number; the caller sets the
  * timer. */
 inline void clEnemyThink::StartEffectItem(ItemEffectBus *bus, int effect, int id) {
-    effectItem = effect;
-    bus->ApplyItemConfirm(id);
-    visual.p->SetPrimaryItemVisual(id, 1);
+    StartEffectTimer(bus, effectItem, effect, id);
 }
 
 /* Count an item effect's timer down; when it runs out, clear the effect

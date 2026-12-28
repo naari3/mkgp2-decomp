@@ -135,7 +135,7 @@ DrawNode::DrawNode() {
  * (which would otherwise put 0 first). The constructor inlines it, nothing
  * else calls it and the linker drops the copy. Name is a guess. */
 void clDrawManager::SetDefaultRange() {
-    maxClipZ = 1000.0f;
+    SetMaxClipZ(1000.0f);
     minClipZ = 0.0f;
     depthStep = 10.0f;
     inverseStep = 1.0f / depthStep;

@@ -255,7 +255,7 @@ inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
 void clItemBox::TransitionToDebris(float hx, float hy, float hz) {
     state = ITEMBOX_DEBRIS;
     step = g_itemBoxStepTable[state];
-    timer = 0.0f;
+    ResetTimer();
     debris->Burst(&position, hx, hy, hz);
 }
 
@@ -327,7 +327,7 @@ int clItemBox::Idle() {
     }
     rotation = 0.0f;
     phase = 0.0f;
-    timer = 0.0f;
+    ResetTimer();
     scale = 0.0f;
     state = ITEMBOX_POP_OUT;
     return ITEMBOX_POP_OUT;

@@ -53,7 +53,7 @@ InputCmd::InputCmd(int count) {
     readIndex = 0;
     writeIndex = 0;
     detected = 0;
-    cooldown = 0;
+    SetCooldown(0);
 }
 
 InputCmd::~InputCmd() {

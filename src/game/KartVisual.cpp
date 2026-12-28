@@ -575,7 +575,7 @@ void KartVisual::SuppressTireEffect() {
 void KartVisual::SetFullTireStrength(unsigned char on) {
     this->fullTireStrength = on;
     if (!on) {
-        this->targetLean = 0.0f;
+        this->SetTargetLean(0.0f);
     }
 }
 
@@ -898,7 +898,7 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     this->effect->SetTarget((int)drv);
     SetMatrixRow(0.0f, 0.0f, 0.0f);
     this->localMatrix.Identity();
-    this->steer = 0.0f;
+    this->SetSteer(0.0f);
     this->initialTireStrength = 0.0f;
     this->fullTireStrength = 0;
     this->tireStrength = 0.0f;
@@ -922,7 +922,7 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     this->previousSpinAngle = 0.0f;
     this->spinAngle = 0.0f;
     this->renderFrames = -1;
-    this->targetLean = 0.0f;
+    this->SetTargetLean(0.0f);
     this->lean = 0.0f;
     this->visualState = 0;
     this->secondaryVisualState = 0;

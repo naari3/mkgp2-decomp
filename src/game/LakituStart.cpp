@@ -69,7 +69,7 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
     x = px;
     y = py;
     z = pz;
-    holdFrames = 0;
+    SetCountdownHoldFrames(0);
 }
 
 /*

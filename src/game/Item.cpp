@@ -1316,8 +1316,7 @@ int mode, float baseScale)
     switch (mode) {
     case 0: item->scale = scale; break;
     case 1:
-        item->sprite.alpha += 0.1f;
-        if (1.0f < item->sprite.alpha) item->sprite.alpha = 1.0f;
+        item->FadeIn(0.1f);
         item->scale = scale;
         break;
     case 2:

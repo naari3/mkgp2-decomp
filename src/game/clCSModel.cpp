@@ -182,8 +182,7 @@ extern "C++" clCSModel::clCSModel(const char *file, unsigned char flag) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
     model = 0;
-    x = 0.0f;
-    y = 0.0f;
+    SetScreenPos(0.0f, 0.0f);
     r = 1.0f;
     g = 1.0f;
     b = 1.0f;
