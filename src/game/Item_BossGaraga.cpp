@@ -162,7 +162,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
             if (!(fl->mask & ITEMFX_BOSS_GARAGA)) {
                 sub->timers[0] = 0;
             }
-            if (fl->mask & ITEMFX_TORNADO) {
+            if (fl->mask & ITEMFX_ITEM_STRUCK) {
                 if (sub->fx) {
                     sub->fx->finished = 1;
                 }

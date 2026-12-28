@@ -1784,7 +1784,7 @@ inline void clCSPartsExplain::Update() {
         }
         this->objs[i]->robj->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         this->objs[i]->effect->Tick(0);
-        this->objs[i]->robj->itemBus->TickTornadoCooldown();
+        this->objs[i]->robj->itemBus->TickStruckFrames();
     }
 
     t = this->t;
@@ -2677,7 +2677,7 @@ inline void clCSPartsSales::Update() {
         }
     }
     for (n = 0; n < 6; n++) {
-        this->drivers[n]->itemBus->TickTornadoCooldown();
+        this->drivers[n]->itemBus->TickStruckFrames();
     }
     for (i = 0; this->tracks[i].keys != 0; i++) {
         const CourseSprKey *k = this->tracks[i].keys;
@@ -3227,7 +3227,7 @@ void clCSPartsSales2::Update() {
     }
     for (i = 0; i < 11; i++) {
         if (this->drivers[i] != 0) {
-            this->drivers[i]->itemBus->TickTornadoCooldown();
+            this->drivers[i]->itemBus->TickStruckFrames();
         }
     }
     if (this->objs[this->mode] != 0 && this->env != 0) {

@@ -1648,7 +1648,7 @@ kItemConfirmMask_SuperStar
 kItemConfirmMask_Magnet
 kItemConfirmMask_Unibo
 kItemConfirmMask_Pump
-kTornadoCooldownClearMask
+kItemStruckClearMask
 twinYaws
 g_glyphClipMinXY
 g_glyphClipMaxX

@@ -404,7 +404,7 @@ void clEnemyThink::Update() {
         this->tornado.p->TriggerShadowArea();
     }
     UpdateItemEffects();
-    bus->TickTornadoCooldown();
+    bus->TickStruckFrames();
     if (GetEnemyParam()->IsDebugTextOn()) {
         int row = this->kartId + 0x14;
         float s = this->run->GetSpeed() / 1000.0f / 10.0f;
@@ -554,7 +554,7 @@ void clEnemyThink::SetMatrixYaw(float v) {
 unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     ItemEffectBus *bus = driver->itemBus;
     int item = itemObj->kind;
-    if (!(unsigned char)bus->ArmTornadoAndQuery(item)) {
+    if (!(unsigned char)bus->MarkItemStruck(item)) {
         return 0;
     }
     if (cooldown > 0) {

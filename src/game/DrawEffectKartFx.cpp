@@ -3638,7 +3638,7 @@ void KartFx_CreamTick(DrawEffect *effect)
         }
         {
             ItemEffectBus *state = effect->work.driver->itemBus;
-            if (effect->work.timers[1] == 0 && (state->mask & ITEMFX_TORNADO) != 0) {
+            if (effect->work.timers[1] == 0 && (state->mask & ITEMFX_ITEM_STRUCK) != 0) {
                 effect->state = 2;
                 effect->step = 0;
             }
@@ -3686,7 +3686,7 @@ void KartFx_KartTintTick(DrawEffect *e) {
     blue = 0;
     if ((s->mask & ITEMFX_BIKUURI_BALL) != 0) blue = 1;
     interrupt = 0;
-    if ((s->mask & ITEMFX_TORNADO) != 0) interrupt = 1;
+    if ((s->mask & ITEMFX_ITEM_STRUCK) != 0) interrupt = 1;
     if (e->finished) { ResetShadow(e); e->Free(); return; }
     switch (e->state) {
     case 0:

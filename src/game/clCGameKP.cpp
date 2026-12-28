@@ -1501,7 +1501,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         tornado->Tick(GetDisplayBufferIndex());
         audio->Update();
         rival->Update(-steer);
-        driver->itemBus->TickTornadoCooldown();
+        driver->itemBus->TickStruckFrames();
 
         at.x = eye.x = 0.0f;
         at.y = eye.y = 0.0f;

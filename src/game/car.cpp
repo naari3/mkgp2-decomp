@@ -1566,7 +1566,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     this->Tick();
     GetInputManager()->GetPlayer(0);
     { clCollPlayer::GetInstance()->RunCollisionSweep(); }
-    bus->TickTornadoCooldown();
+    bus->TickStruckFrames();
 }
 
 void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
@@ -2331,7 +2331,7 @@ int clCarObject::HandleObstacleHit(
         return 0;
     }
     bus = Car_GetItemBus(this);
-    if (!(unsigned char)bus->ArmTornadoAndQuery(id)) {
+    if (!(unsigned char)bus->MarkItemStruck(id)) {
         return 0;
     }
     switch (this->stateBlock->TryStart(id, &copy)) {
@@ -2388,7 +2388,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         return 0;
     }
     bus = Car_GetItemBus(this);
-    if (!(unsigned char)bus->ArmTornadoAndQuery(id)) {
+    if (!(unsigned char)bus->MarkItemStruck(id)) {
         if (this->drifting == 1) {
             if (ItemEffectBus_HasFlag(bus, ITEMFX_SHIELD) == 1) {
                 stats = rank_log();

@@ -259,7 +259,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     }
 
     if (1.0f == sub->u14.grow && (bus = sub->target->itemBus) != 0) {
-        if (ItemEffectBus_HasFlag(bus, ITEMFX_TORNADO)) {
+        if (ItemEffectBus_HasFlag(bus, ITEMFX_ITEM_STRUCK)) {
             Item_Kumo_Burst(self, sub);
             DrawEffect_FreeAndClear(&sub->fx);
             if (self->kind == ITEM_RAI_UN) {

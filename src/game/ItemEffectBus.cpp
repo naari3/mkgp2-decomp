@@ -59,7 +59,7 @@ ItemEffectBus::ItemEffectBus(KartDriver *driver) {
     slipYawRate = 0.0f;
     timer48 = 0.0f;
     heldItemType = 0;
-    tornadoCooldown = 0;
+    struckFrames = 0;
 }
 
 /* The effect masks and event bits the functions below use, in pool order
@@ -105,7 +105,7 @@ extern const ItemEffectMask kItemConfirmMask_SuperStar = ITEMFX_SUPER_STAR;
 extern const ItemEffectMask kItemConfirmMask_Magnet = ITEMFX_MAGNET;
 extern const ItemEffectMask kItemConfirmMask_Unibo = ITEMFX_UNIBO;
 extern const ItemEffectMask kItemConfirmMask_Pump = ITEMFX_PUMP;
-extern const ItemEffectMask kTornadoCooldownClearMask = ITEMFX_TORNADO;
+extern const ItemEffectMask kItemStruckClearMask = ITEMFX_ITEM_STRUCK;
 
 
 /* Native body; exception tables are compiler emitted. */
@@ -477,9 +477,11 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     Commit(add);
 }
 
-/* Native body; exception tables are compiler emitted. */
-int ItemEffectBus::ArmTornadoAndQuery(int id) {
-    this->tornadoCooldown = 1;
+/* An item reached the kart: sets ITEMFX_ITEM_STRUCK (and bit 0x1) for this
+ * frame and returns whether the hit lands, 0 under a shield, the hansya
+ * shield, reikonka or ITEMFX_ITEM_HIT. */
+int ItemEffectBus::MarkItemStruck(int id) {
+    this->struckFrames = 1;
     Commit(this->mask | 0x10001ULL);
     if (this->mask & ITEMFX_SHIELD) {
         return 0;
@@ -595,13 +597,13 @@ void ItemEffectBus::OrMask(unsigned long long mask) {
 }
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus::TickTornadoCooldown() {
+void ItemEffectBus::TickStruckFrames() {
     ItemEffectMask clear = (ITEMFX_THUNDER_SHOCK | ITEMFX_HIT_BLOCKED);
 
-    if (this->tornadoCooldown > 0) {
-        this->tornadoCooldown--;
+    if (this->struckFrames > 0) {
+        this->struckFrames--;
     } else {
-        clear |= kTornadoCooldownClearMask;
+        clear |= kItemStruckClearMask;
     }
     Commit(this->mask & ~clear);
 }

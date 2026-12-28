@@ -152,7 +152,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             if ((input->mask & ITEMFX_ONCHI_HIT) == 0) {
                 state->timers[0] = 0;
             }
-            if (input->mask & ITEMFX_TORNADO) {
+            if (input->mask & ITEMFX_ITEM_STRUCK) {
                 DrawEffect_FreeAndClear(&state->effect);
                 Item_SetStep(item, 2);
             }

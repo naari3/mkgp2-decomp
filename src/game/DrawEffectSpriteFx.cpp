@@ -1024,7 +1024,7 @@ void KartPair3ArmUpdate(ItemObject *self) {
         }
     }
 
-    if (c->skipDelay == 0 && (c->owner->itemBus->mask & ITEMFX_TORNADO)) {
+    if (c->skipDelay == 0 && (c->owner->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
         c->timer = 0;
     }
     if (c->holdDelay == 0 && !(c->owner->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
@@ -1172,7 +1172,7 @@ void CarrotItemEffect_Update(ItemObject *self) {
 
     if (self->common.timers[1] == 0) {
         bus = self->common.target->itemBus;
-        if ((bus->mask & ITEMFX_TORNADO) != 0) {
+        if ((bus->mask & ITEMFX_ITEM_STRUCK) != 0) {
             self->common.timers[0] = 0;
             bus->ClearMask(ITEMFX_USA_MIMI);
         }
@@ -1342,7 +1342,7 @@ void PompInkDrip_Update(DrawEffect *self) {
         break;
     }
 
-    if (self->work.timers[0] == 0 && (self->work.driver->itemBus->mask & ITEMFX_TORNADO) != 0) {
+    if (self->work.timers[0] == 0 && (self->work.driver->itemBus->mask & ITEMFX_ITEM_STRUCK) != 0) {
         self->work.flags[0] = 1;
     }
     if (self->work.timers[1] == 0 && (self->work.driver->itemBus->mask & ITEMFX_PUMP_HIT) == 0) {

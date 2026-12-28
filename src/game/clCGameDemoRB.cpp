@@ -116,7 +116,7 @@ int clCGameDemoRB::Update() {
     driver->itemBus->SnapshotAndFullReset();
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
     tornado->Tick(GetDisplayBufferIndex());
-    driver->itemBus->TickTornadoCooldown();
+    driver->itemBus->TickStruckFrames();
     Vec eye;
     Vec target;
     scene->GetEyePosition(&eye);
