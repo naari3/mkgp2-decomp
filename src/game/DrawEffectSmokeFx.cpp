@@ -98,16 +98,16 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
             if (group->children[i]) {
                 switch (i) {
                 case 0:
-                    group->children[i]->slot.BindResourceEx(0x69, 0); /* surpriseball_flash1.dat */
+                    group->children[i]->slot.BindResourceEx(FXMODEL_SURPRISEBALL_FLASH1, 0);
                     break;
                 case 1:
-                    group->children[i]->slot.BindResourceEx(0x6B, 0); /* surpriseball_circle.dat */
+                    group->children[i]->slot.BindResourceEx(FXMODEL_SURPRISEBALL_CIRCLE, 0);
                     break;
                 case 2:
-                    group->children[i]->slot.BindResourceEx(0x6A, 0); /* surpriseball_flash2.dat */
+                    group->children[i]->slot.BindResourceEx(FXMODEL_SURPRISEBALL_FLASH2, 0);
                     break;
                 case 3:
-                    group->children[i]->slot.BindResourceEx(0x6C, 0); /* surpriseball_sphere.dat */
+                    group->children[i]->slot.BindResourceEx(FXMODEL_SURPRISEBALL_SPHERE, 0);
                     break;
                 }
                 Vec3_Copy(&group->children[i]->pos, &self->pos);
@@ -143,7 +143,7 @@ void Effect_StarRing_Update(DrawEffect *effect) {
         for (i = 0; i < 3; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
-                group->children[i]->slot.BindResourceEx(0x11, 0); /* star1.dat */
+                group->children[i]->slot.BindResourceEx(FXMODEL_STAR1, 0);
                 group->children[i]->scale = 0.3f;
                 group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
             }
@@ -185,7 +185,7 @@ void Effect_WarioGas_Update(DrawEffect *effect) {
             effect->Free();
             return;
         }
-        effect->slot.BindResourceEx(0x64, 0); /* wario_gas.dat */
+        effect->slot.BindResourceEx(FXMODEL_WARIO_GAS, 0);
         effect->slot.SetAnimSpeed(0.5f);
         effect->scale = 1.0f;
         effect->slot.SetScaleUniform(effect->scale);
@@ -247,7 +247,7 @@ void Effect_HeartCompound_Update(DrawEffect *effect) {
 void Effect_HeartChild_Update(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
-        effect->slot.BindResourceEx(0x49, 0); /* heart.dat */
+        effect->slot.BindResourceEx(FXMODEL_HEART, 0);
         effect->slot.visible = 0;
         ++effect->state;
     case 1:
@@ -348,7 +348,7 @@ void Effect_Heart_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x49, 0); /* heart.dat */
+        self->slot.BindResourceEx(FXMODEL_HEART, 0);
         self->slot.alpha = 0.0f;
         self->scale = 1.5f;
         self->state++;
@@ -414,7 +414,7 @@ void Effect_SmokeCloud_Update(DrawEffect *e) {
                 set->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
                 p = set->children[i];
                 if (p != 0) {
-                    p->slot.BindResourceEx(0x6D, 0); /* eff_smoke_normal_w.dat */
+                    p->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
                     Vec3_Copy(&p->pos, &e->pos);
                     p->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
                     p->slot.SetRotationZ(p->rot.z);
@@ -508,7 +508,7 @@ void Effect_Kira2_Tick(DrawEffect *self) {
 
     switch (self->state) {
     case 0:
-        self->slot.BindResourceEx(0x7F, 0); /* eff_kira2.dat */
+        self->slot.BindResourceEx(FXMODEL_KIRA2, 0);
         self->state++;
         self->step = 0;
     case 1:
@@ -571,7 +571,7 @@ void Effect_OilPool_Tick(DrawEffect *self) {
 
     switch (self->state) {
     case 0:
-        self->slot.BindResource(0x4E); /* oil_base.dat */
+        self->slot.BindResource(FXMODEL_OIL_BASE);
         self->slot.SetMatrixSourceEnabled(1);
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
@@ -660,7 +660,7 @@ void Effect_OilPool_Tick(DrawEffect *self) {
 void Effect_RakugakiInk_Tick(DrawEffect *self) {
     switch (self->state) {
     case 0:
-        self->slot.BindResource(0x82); /* it_j_00_rakugaki_pen_ink.dat */
+        self->slot.BindResource(FXMODEL_IT_J_00_RAKUGAKI_PEN_INK);
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
         self->scale = 0.0f;
@@ -706,9 +706,9 @@ void DrawEffect_Kakukaku_SpawnChildren(DrawEffect *self) {
             links->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (links->children[i] != 0) {
                 if (i == 0) {
-                    links->children[i]->slot.BindResourceEx(0x55, 0); /* kakukaku_smoke.dat */
+                    links->children[i]->slot.BindResourceEx(FXMODEL_KAKUKAKU_SMOKE, 0);
                 } else {
-                    links->children[i]->slot.BindResourceEx(0x54, 0); /* kakukaku_glow.dat */
+                    links->children[i]->slot.BindResourceEx(FXMODEL_KAKUKAKU_GLOW, 0);
                 }
                 links->children[i]->slot.visible = 0;
                 if (i == 2) {
@@ -829,7 +829,7 @@ void DrawEffect_Kakukaku_Update(DrawEffect *self, Vec pos, float scale, float al
 void Effect_PeachFeather_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(0x88); /* peach_feather.dat */
+        self->slot.BindResource(FXMODEL_PEACH_FEATHER);
         self->scale = 0.8f;
         if (self->work.driver == 0) {
             self->work.timers[0] = 120;

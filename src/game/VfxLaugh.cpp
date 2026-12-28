@@ -11,7 +11,7 @@ extern "C" void DrawEffect_Cb_WaraiLine(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x56, 0) /* ef_warai_line.dat */;
+        self->slot.BindResourceEx(FXMODEL_WARAI_LINE, 0);
         self->slot.visible = 1;
         self->work.flags[0] = 0;
         self->state++;

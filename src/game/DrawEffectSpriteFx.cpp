@@ -571,8 +571,8 @@ void MagnetRing_Update(DrawEffect *self) {
     if (self->state == DRAWEFFECT_STATE_SETUP) {
         self->ring.slotA = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->ring.slotB = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-        self->ring.slotA->slot.BindResource(0x90); /* ef_magnet_glow.dat */
-        self->ring.slotB->slot.BindResource(0x91); /* ef_magnet_ring.dat */
+        self->ring.slotA->slot.BindResource(FXMODEL_MAGNET_GLOW);
+        self->ring.slotB->slot.BindResource(FXMODEL_MAGNET_RING);
         self->ring.slotA->slot.visible = 0;
         self->ring.slotB->slot.visible = 0;
         self->ring.masterPhase = 0.0f;
@@ -1248,7 +1248,7 @@ void PompSplat_Spawn(DrawEffect *self) {
 void InkTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x81, 0); /* eff_tip_ink.dat */
+        self->slot.BindResourceEx(FXMODEL_TIP_INK, 0);
         self->scale = 0.5f * Rand_RangeFloat(0.7f, 1.3f);
         self->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
         self->work.roll.step = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
@@ -1289,7 +1289,7 @@ void PompSquash_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x92, 0); /* ef_pomp_squash.dat */
+        self->slot.BindResourceEx(FXMODEL_POMP_SQUASH, 0);
         self->work.ramp.t = 0.0f;
         Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.offset);
@@ -1321,7 +1321,7 @@ void PompInkDrip_Update(DrawEffect *self) {
         self->slot.flags = 1;
         self->work.children[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->work.children[1] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-        self->work.children[1]->slot.BindResource(0x94); /* ef_pomp_ink_tare.dat */
+        self->work.children[1]->slot.BindResource(FXMODEL_POMP_INK_TARE);
         self->work.children[0]->slot.visible = 0;
         self->work.children[1]->slot.visible = 0;
         self->work.animations[0] = AnimStatePool_Alloc(g_twinOverlayAnimA);
@@ -1618,9 +1618,9 @@ void ToonSmoke_Update(DrawEffect *e) {
     switch (e->state) {
     case 0:
         if (celebAnim[e->variant] == 0) {
-            e->slot.BindResourceEx(0x95, 0); /* at_ef_toonsmoke.dat */
+            e->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE, 0);
         } else {
-            e->slot.BindResourceEx(0x96, 0); /* at_ef_toonsmoke_s.dat */
+            e->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE_S, 0);
         }
         e->work.timers[0] = celebDelay[e->variant] - 1;
         e->slot.alpha = 1.0f;

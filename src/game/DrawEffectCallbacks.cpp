@@ -350,7 +350,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
 void DrawEffect_ShellHit_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x1B, 0); /* koura_hit.dat */
+        self->slot.BindResourceEx(FXMODEL_KOURA_HIT, 0);
         switch (self->work.flags[0]) {
         case 1:
             self->work.flash.size = 1.5f;
@@ -392,14 +392,14 @@ void DrawEffect_MudOrWaterTier_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         if ((int)(unsigned char)self->work.flags[1] == TERRAIN_WATER_SPLASH) {
             if (Rand_RangeIntMax(16) % 2) {
-                self->slot.BindResourceEx(0x84, 0); /* eff_tip_water1.dat */
+                self->slot.BindResourceEx(FXMODEL_TIP_WATER1, 0);
             } else {
-                self->slot.BindResourceEx(0x85, 0); /* eff_tip_water2.dat */
+                self->slot.BindResourceEx(FXMODEL_TIP_WATER2, 0);
             }
         } else if (Rand_RangeIntMax(16) % 4) {
-            self->slot.BindResourceEx(0x14, 0); /* doro_s.dat */
+            self->slot.BindResourceEx(FXMODEL_DORO_S, 0);
         } else {
-            self->slot.BindResourceEx(0x13, 0); /* doro_l.dat */
+            self->slot.BindResourceEx(FXMODEL_DORO_L, 0);
         }
         if ((int)(unsigned char)self->work.flags[1] == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
@@ -474,7 +474,7 @@ void DrawEffect_WaterRingTimed_Update(DrawEffect *self) {
         }
         break;
     case 1:
-        self->slot.BindResource(0x86); /* eff_plate_waterring.dat */
+        self->slot.BindResource(FXMODEL_PLATE_WATERRING);
         self->slot.alpha = 1.0f;
         switch (self->work.flags[0]) {
         case 1:
@@ -530,7 +530,7 @@ void DrawEffect_KartSmokeRing_Update(DrawEffect *self) {
             self->Free();
             return;
         }
-        self->slot.BindResourceEx(0x6D, 0); /* eff_smoke_normal_w.dat */
+        self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
         switch (self->work.flags[0]) {
         case TERRAIN_ROAD:
             Vec3_Copy(&self->slot.color, &g_groundTintRoad);
@@ -585,14 +585,14 @@ void DrawEffect_MudOrWater_Update(DrawEffect *self) {
         }
         if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             if (Rand_RangeIntMax(15) < 10) {
-                self->slot.BindResourceEx(0x84, 0); /* eff_tip_water1.dat */
+                self->slot.BindResourceEx(FXMODEL_TIP_WATER1, 0);
             } else {
-                self->slot.BindResourceEx(0x85, 0); /* eff_tip_water2.dat */
+                self->slot.BindResourceEx(FXMODEL_TIP_WATER2, 0);
             }
         } else if (Rand_RangeIntMax(16) % 4) {
-            self->slot.BindResourceEx(0x14, 0); /* doro_s.dat */
+            self->slot.BindResourceEx(FXMODEL_DORO_S, 0);
         } else {
-            self->slot.BindResourceEx(0x13, 0); /* doro_l.dat */
+            self->slot.BindResourceEx(FXMODEL_DORO_L, 0);
         }
         self->slot.visible = 1;
         if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
