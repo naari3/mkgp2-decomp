@@ -43,6 +43,16 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 
 static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub);
 
+/* Leaves a small explosion where the item is. */
+static inline void SpawnSmallExplosion(ItemObject *self, OrbitItemWork *sub) {
+    ItemObject *o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
+    if (o) {
+        Vec3_Copy(&o->position, &self->position);
+        o->common.owner = sub->owner;
+        o->common.driver = sub->driver;
+    }
+}
+
 void Item_Tick_NezumiBakudan(ItemObject *self) {
     OrbitItemWork *sub = (OrbitItemWork *)self->work;
     ItemObject *o;
@@ -87,33 +97,18 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
+            SpawnSmallExplosion(self, sub);
             Item_Finish(self);
             break;
         case ITEM_REACT_ITEM_HIT:
-            o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
+            SpawnSmallExplosion(self, sub);
             Item_Finish(self);
             break;
         case ITEM_REACT_PUSHED:
             Item_NezumiBakudan_OrbitBack(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
+            SpawnSmallExplosion(self, sub);
             Item_Finish(self);
             break;
         }

@@ -171,11 +171,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             }
             Item_HitOffKeepTarget(self, &sub->target);
             sub->StopRollSE();
-            if (collision == ITEMCOLL_HIT) {
-                sub->u00.directHit = 1;
-            } else {
-                sub->u00.directHit = 0;
-            }
+            Item_NoteDirectHit(&sub->u00.directHit, collision);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:

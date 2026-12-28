@@ -181,11 +181,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            if (hit == ITEMCOLL_HIT) {
-                sub->u00.directHit = 1;
-            } else {
-                sub->u00.directHit = 0;
-            }
+            Item_NoteDirectHit(&sub->u00.directHit, hit);
             Item_ReactToKart(self, hit);
             return;
         case ITEMCOLL_DEFLECTED:

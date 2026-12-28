@@ -168,11 +168,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
             RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
         }
         Item_HitOffKeepTarget(self, &sub->target);
-        if (collision == ITEMCOLL_HIT) {
-            sub->u00.directHit = 1;
-        } else {
-            sub->u00.directHit = 0;
-        }
+        Item_NoteDirectHit(&sub->u00.directHit, collision);
         if (collision != ITEMCOLL_HELD) {
             Item_React(self, ITEM_REACT_HIT_KART);
             return;

@@ -69,4 +69,15 @@ static inline void Item_ReportHitKeepTarget(ItemObject *item, struct KartDriver 
     Item_HitOffKeepTarget(item, target);
 }
 
+/* Notes in `*directHit` whether the item hit the kart itself (1) or was
+ * stopped by what the kart held (0). `hit` is an ITEMCOLL_*. */
+static inline void Item_NoteDirectHit(unsigned char *directHit, int hit)
+{
+    if (hit == ITEMCOLL_HIT) {
+        *directHit = 1;
+    } else {
+        *directHit = 0;
+    }
+}
+
 #endif /* GAME_ITEMHITINLINE_H */

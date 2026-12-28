@@ -141,11 +141,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                                 ItemAlias_HitRemapLookup(self->kind), 0);
         Item_HitOffKeepTarget(self, &sub->target);
-        if (collision == ITEMCOLL_HIT) {
-            sub->u00.directHit = 1;
-        } else {
-            sub->u00.directHit = 0;
-        }
+        Item_NoteDirectHit(&sub->u00.directHit, collision);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:

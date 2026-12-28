@@ -207,11 +207,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            if (collision == ITEMCOLL_HIT) {
-                sub->u00.directHit = 1;
-            } else {
-                sub->u00.directHit = 0;
-            }
+            Item_NoteDirectHit(&sub->u00.directHit, collision);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
