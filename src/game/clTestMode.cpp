@@ -31,7 +31,7 @@ extern "C" {
 /* The "WINS" figure the card debug page shows for each rank. */
 
 
-struct MenuItem g_gameTestItems[16] = {
+struct TestMenuLine g_gameTestItems[16] = {
     {3, 1, "               GAME TEST        "},
     {3, 2, "                 MENU           "},
     {3, 4, "GAME OPTIONS                    "},
@@ -50,7 +50,7 @@ struct MenuItem g_gameTestItems[16] = {
     {0, 0, 0},
 };
 /* The game test menu without the card lines (region 2, Eng). */
-struct MenuItem g_gameTestItemsEng[13] = {
+struct TestMenuLine g_gameTestItemsEng[13] = {
     {3, 1, "               GAME TEST        "},
     {3, 2, "                 MENU           "},
     {3, 4, "GAME OPTIONS                    "},
@@ -65,7 +65,7 @@ struct MenuItem g_gameTestItemsEng[13] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_gameSettingItems[29] = {
+struct TestMenuLine g_gameSettingItems[29] = {
     {3, 1, "              GAME OPTIONS      "},
     {3, 2, "           [DEFAULT IN      ]   "},
     {3, 4, "              LINK :            "},
@@ -96,7 +96,7 @@ struct MenuItem g_gameSettingItems[29] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_gameSettingItemsEngA[31] = {
+struct TestMenuLine g_gameSettingItemsEngA[31] = {
     {3, 1, "              GAME OPTIONS      "},
     {3, 2, "           [DEFAULT IN      ]   "},
     {3, 4, "              LINK :            "},
@@ -129,7 +129,7 @@ struct MenuItem g_gameSettingItemsEngA[31] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_gameSettingItemsEng[27] = {
+struct TestMenuLine g_gameSettingItemsEng[27] = {
     {3, 1, "              GAME OPTIONS      "},
     {3, 2, "           [DEFAULT IN      ]   "},
     {3, 4, "              LINK :            "},
@@ -158,7 +158,7 @@ struct MenuItem g_gameSettingItemsEng[27] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_ioTestItems[9] = {
+struct TestMenuLine g_ioTestItems[9] = {
     {3, 1, "               I/O TEST         "},
     {3, 4, "GO TO [I/F] INITIALIZE          "},
     {3, 5, "SWITCH TEST                     "},
@@ -169,7 +169,7 @@ struct MenuItem g_ioTestItems[9] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_handleInitItems[8] = {
+struct TestMenuLine g_handleInitItems[8] = {
     {3, 1, "               I/O TEST         "},
     {3, 2, "            I/F INITIALIZE      "},
     {3, 4, "         STEERING               "},
@@ -179,7 +179,7 @@ struct MenuItem g_handleInitItems[8] = {
     {2, 11, "PRESS SERVICE BUTTON TO STORE THE RESULT"},
     {0, 0, 0},
 };
-struct MenuItem g_switchTestMenuItems[15] = {
+struct TestMenuLine g_switchTestMenuItems[15] = {
     { 3, 1, "               I/O TEST         " },
     { 3, 2, "              SWITCH TEST       " },
     { 3, 3, "               [ON:   ]         " },
@@ -196,7 +196,7 @@ struct MenuItem g_switchTestMenuItems[15] = {
     { 3, 18, "               TO EXIT          " },
     { 0, 0, 0x0 },
 };
-struct MenuItem g_lampTestIndivItems[8] = {
+struct TestMenuLine g_lampTestIndivItems[8] = {
     {3, 1, "               I/O TEST         "},
     {3, 2, "               LAMP TEST        "},
     {3, 5, "ITEM BUTTON                     "},
@@ -206,7 +206,7 @@ struct MenuItem g_lampTestIndivItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_cameraTestItems[6] = {
+struct TestMenuLine g_cameraTestItems[6] = {
     {3, 1, "I/O TEST         "},
     {3, 2, "CAMERA CHECK       "},
     {3, 12, "  TAKE A PHOTO AND RELEASE:ITEM BUTTON"},
@@ -214,7 +214,7 @@ struct MenuItem g_cameraTestItems[6] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_monitorTestItems[9] = {
+struct TestMenuLine g_monitorTestItems[9] = {
     {3, 1, "              MONITOR TEST      "},
     {3, 3, "GRADATION PATTERN               "},
     {3, 4, "CROSSHATCH PATTERN              "},
@@ -225,7 +225,7 @@ struct MenuItem g_monitorTestItems[9] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_speakerTestItems[13] = {
+struct TestMenuLine g_speakerTestItems[13] = {
     {3, 1, "             SOUND SETTING      "},
     {3, 2, "           [DEFAULT IN      ]   "},
     {3, 4, "          GAME    (0- 15)       "},
@@ -240,7 +240,7 @@ struct MenuItem g_speakerTestItems[13] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_cardRwTopItems[30] = {
+struct TestMenuLine g_cardRwTopItems[30] = {
     {3, 1, "               CARD TEST        "},
     {3, 3, "CLEANING                        "},
     {3, 4, "READ/WRITE TEST                 "},
@@ -272,7 +272,7 @@ struct MenuItem g_cardRwTopItems[30] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_cleaningTestItems[8] = {
+struct TestMenuLine g_cleaningTestItems[8] = {
     {3, 1, "               CARD TEST        "},
     {3, 2, "               CLEANING         "},
     {3, 3, "    RPS:                        "},
@@ -282,7 +282,7 @@ struct MenuItem g_cleaningTestItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_readWriteTestItems[8] = {
+struct TestMenuLine g_readWriteTestItems[8] = {
     {3, 1, "               CARD TEST        "},
     {3, 2, "            READ/WRITE TEST     "},
     {3, 3, "    RPS:                        "},
@@ -292,7 +292,7 @@ struct MenuItem g_readWriteTestItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_dispenseTestItems[8] = {
+struct TestMenuLine g_dispenseTestItems[8] = {
     {3, 1, "               CARD TEST        "},
     {3, 2, "          CARD DISPENSER TEST   "},
     {3, 3, "    RPS:                        "},
@@ -302,7 +302,7 @@ struct MenuItem g_dispenseTestItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_printTestItems[8] = {
+struct TestMenuLine g_printTestItems[8] = {
     {3, 1, "               CARD TEST        "},
     {3, 2, "              PRINT TEST        "},
     {3, 3, "    RPS:                        "},
@@ -312,7 +312,7 @@ struct MenuItem g_printTestItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_cardDataCheckItems[8] = {
+struct TestMenuLine g_cardDataCheckItems[8] = {
     {3, 1, "               CARD TEST        "},
     {3, 2, "            CHECK CARD DATA     "},
     {3, 3, "    RPS:                        "},
@@ -322,7 +322,7 @@ struct MenuItem g_cardDataCheckItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_cardDataTransferItems[8] = {
+struct TestMenuLine g_cardDataTransferItems[8] = {
     {3, 1, "               CARD TEST        "},
     {3, 2, "          TRANSFER CARD DATA    "},
     {3, 3, "    RPS:                        "},
@@ -332,7 +332,7 @@ struct MenuItem g_cardDataTransferItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_dataRepairItems[9] = {
+struct TestMenuLine g_dataRepairItems[9] = {
     {3, 1, "               CARD TEST        "},
     {3, 2, "           RESTORE CARD DATA    "},
     {3, 3, "    RPS:                        "},
@@ -343,7 +343,7 @@ struct MenuItem g_dataRepairItems[9] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_reprintItems[8] = {
+struct TestMenuLine g_reprintItems[8] = {
     {3, 1, "               CARD TEST        "},
     {3, 2, "          RESTORE CARD PRINT    "},
     {3, 3, "    RPS:                        "},
@@ -353,7 +353,7 @@ struct MenuItem g_reprintItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_cardRwInitItems[8] = {
+struct TestMenuLine g_cardRwInitItems[8] = {
     {3, 1, "               CARD TEST        "},
     {3, 2, "              INITIALIZE        "},
     {3, 3, "    RPS:                        "},
@@ -363,7 +363,7 @@ struct MenuItem g_cardRwInitItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_renewItems[8] = {
+struct TestMenuLine g_renewItems[8] = {
     {3, 1, "               CARD TEST        "},
     {3, 2, "                 RENEW          "},
     {3, 3, "    RPS:                        "},
@@ -373,7 +373,7 @@ struct MenuItem g_renewItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_cardCostItems[8] = {
+struct TestMenuLine g_cardCostItems[8] = {
     {3, 1, "           CARD COST SETTING    "},
     {3, 2, "           [DEFAULT IN      ]   "},
     {3, 4, "  BUY A CARD          FREE      "},
@@ -383,14 +383,14 @@ struct MenuItem g_cardCostItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_closeSettingItems[5] = {
+struct TestMenuLine g_closeSettingItems[5] = {
     {3, 1, "             CLOSE SETTING      "},
     {3, 3, "  CLOCK                         "},
     {3, 17, "      SELECT WITH SERVICE BUTTON"},
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_operationTimeItems[13] = {
+struct TestMenuLine g_operationTimeItems[13] = {
     {3, 0, "           BOOKKEEPING [1/7]    "},
     {3, 2, "POWER ON TIME                   "},
     {3, 3, "TOTAL PLAY TIME                 "},
@@ -409,7 +409,7 @@ struct MenuItem g_operationTimeItems[13] = {
  * BackupData::options.region: Jpn (0), EngA (1, English with the card
  * reader) and Eng (2, no card lines); a page with two uses the first for
  * every region but Eng (the staff ghost page: but Jpn). */
-struct MenuItem g_bookkeepingCardItems[20] = {
+struct TestMenuLine g_bookkeepingCardItems[20] = {
     {3, 0, "           BOOKKEEPING [2/7]    "},
     {3, 2, "CARD PLAY COUNT                 "},
     {3, 3, "CARD PLAY RATIO                 "},
@@ -431,7 +431,7 @@ struct MenuItem g_bookkeepingCardItems[20] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingCardItemsEng[15] = {
+struct TestMenuLine g_bookkeepingCardItemsEng[15] = {
     {3, 0, "           BOOKKEEPING [2/7]    "},
     {2, 2, "MODE RATIO                      "},
     {3, 3, "GRAND PRIX   50cc               "},
@@ -448,7 +448,7 @@ struct MenuItem g_bookkeepingCardItemsEng[15] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingGpItems[15] = {
+struct TestMenuLine g_bookkeepingGpItems[15] = {
     {3, 0, "           BOOKKEEPING [3/7]    "},
     {3, 1, "           *GRAND PRIX MODE*    "},
     {3, 3, "PLAY COUNT                      "},
@@ -465,7 +465,7 @@ struct MenuItem g_bookkeepingGpItems[15] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingGpItemsEng[14] = {
+struct TestMenuLine g_bookkeepingGpItemsEng[14] = {
     {3, 0, "           BOOKKEEPING [3/7]    "},
     {3, 1, "           *GRAND PRIX MODE*    "},
     {3, 3, "PLAY COUNT                      "},
@@ -481,7 +481,7 @@ struct MenuItem g_bookkeepingGpItemsEng[14] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingVersusItemsJpn[18] = {
+struct TestMenuLine g_bookkeepingVersusItemsJpn[18] = {
     {3, 0, "           BOOKKEEPING [4/7]    "},
     {3, 1, "             *VERSUS MODE*      "},
     {3, 3, "PLAY COUNT                      "},
@@ -501,7 +501,7 @@ struct MenuItem g_bookkeepingVersusItemsJpn[18] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingVersusItemsEngA[18] = {
+struct TestMenuLine g_bookkeepingVersusItemsEngA[18] = {
     {3, 0, "           BOOKKEEPING [4/7]    "},
     {3, 1, "             *VERSUS MODE*      "},
     {3, 3, "PLAY COUNT                      "},
@@ -521,7 +521,7 @@ struct MenuItem g_bookkeepingVersusItemsEngA[18] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingVersusItemsEng[17] = {
+struct TestMenuLine g_bookkeepingVersusItemsEng[17] = {
     {3, 0, "           BOOKKEEPING [4/7]    "},
     {3, 1, "             *VERSUS MODE*      "},
     {3, 3, "PLAY COUNT                      "},
@@ -540,7 +540,7 @@ struct MenuItem g_bookkeepingVersusItemsEng[17] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingTaItemsJpn[18] = {
+struct TestMenuLine g_bookkeepingTaItemsJpn[18] = {
     {3, 0, "           BOOKKEEPING [5/7]    "},
     {3, 1, "          *TIME ATTACK MODE*    "},
     {3, 3, "PLAY COUNT                      "},
@@ -560,7 +560,7 @@ struct MenuItem g_bookkeepingTaItemsJpn[18] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingTaItemsEngA[18] = {
+struct TestMenuLine g_bookkeepingTaItemsEngA[18] = {
     {3, 0, "           BOOKKEEPING [5/7]    "},
     {3, 1, "          *TIME ATTACK MODE*    "},
     {3, 3, "PLAY COUNT                      "},
@@ -580,7 +580,7 @@ struct MenuItem g_bookkeepingTaItemsEngA[18] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingTaItemsEng[17] = {
+struct TestMenuLine g_bookkeepingTaItemsEng[17] = {
     {3, 0, "           BOOKKEEPING [5/7]    "},
     {3, 1, "          *TIME ATTACK MODE*    "},
     {3, 3, "PLAY COUNT                      "},
@@ -599,7 +599,7 @@ struct MenuItem g_bookkeepingTaItemsEng[17] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingStaffGhostItems[16] = {
+struct TestMenuLine g_bookkeepingStaffGhostItems[16] = {
     {3, 0, "           BOOKKEEPING [6/7]    "},
     {3, 1, "          *TIME ATTACK MODE*    "},
     {3, 3, "STAFF GHOST PLAY NUMBER  S, L, SR, LR"},
@@ -617,7 +617,7 @@ struct MenuItem g_bookkeepingStaffGhostItems[16] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingStaffGhostItemsEng[16] = {
+struct TestMenuLine g_bookkeepingStaffGhostItemsEng[16] = {
     {3, 0, "           BOOKKEEPING [6/7]    "},
     {3, 1, "          *TIME ATTACK MODE*    "},
     {3, 3, "STAFF GHOST PLAY NUMBER  S, L, SR, LR"},
@@ -635,7 +635,7 @@ struct MenuItem g_bookkeepingStaffGhostItemsEng[16] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingCharaItemsJpn[16] = {
+struct TestMenuLine g_bookkeepingCharaItemsJpn[16] = {
     {3, 0, "           BOOKKEEPING [7/7]    "},
     {1, 2, "CHARACTER                       "},
     {2, 4, "CARD BUYING                     "},
@@ -653,7 +653,7 @@ struct MenuItem g_bookkeepingCharaItemsJpn[16] = {
     {3, 19, "          PRESS TEST BUTTON     "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingCharaItemsEngA[16] = {
+struct TestMenuLine g_bookkeepingCharaItemsEngA[16] = {
     {3, 0, "           BOOKKEEPING [7/7]    "},
     {1, 2, "CHARACTER                       "},
     {2, 4, "CARD BUYING                     "},
@@ -671,7 +671,7 @@ struct MenuItem g_bookkeepingCharaItemsEngA[16] = {
     {3, 19, "          PRESS TEST BUTTON     "},
     {0, 0, 0},
 };
-struct MenuItem g_bookkeepingCharaItemsEng[10] = {
+struct TestMenuLine g_bookkeepingCharaItemsEng[10] = {
     {3, 0, "           BOOKKEEPING [7/7]    "},
     {1, 2, "CHARACTER                       "},
     {4, 4, "MA        LU        PE        BO"},
@@ -683,7 +683,7 @@ struct MenuItem g_bookkeepingCharaItemsEng[10] = {
     {3, 19, "          PRESS TEST BUTTON     "},
     {0, 0, 0},
 };
-struct MenuItem g_systemInfoItems[7] = {
+struct TestMenuLine g_systemInfoItems[7] = {
     {3, 1, "                OTHERS          "},
     {3, 3, "CLOCK                           "},
     {3, 4, "VER                             "},
@@ -692,7 +692,7 @@ struct MenuItem g_systemInfoItems[7] = {
     {3, 19, "          PRESS TEST BUTTON     "},
     {0, 0, 0},
 };
-struct MenuItem g_backupInitItems[4] = {
+struct TestMenuLine g_backupInitItems[4] = {
     {3, 1, "              DATA CLEAR        "},
     {3, 17, "      SELECT WITH SERVICE BUTTON"},
     {3, 18, "        AND PRESS TEST BUTTON   "},
@@ -901,7 +901,7 @@ extern "C"{
 extern "C"{
 
 
-inline void TestPage::DrawMenu(MenuItem *items) {
+inline void TestPage::DrawMenu(TestMenuLine *items) {
     int selected = cursor + 11;
     int i;
     for (i = 0; items[i].text != 0; i++) {
@@ -1045,7 +1045,7 @@ inline int TestPage::BeginCardDataTransfer(int st) {
     return st;
 }
 inline void TestPage::DrawItems(int sel) {
-    MenuItem *it = g_cardDataTransferItems;
+    TestMenuLine *it = g_cardDataTransferItems;
     int i;
     for (i = 0; it[i].text != 0; i++) {
         if (i != sel || blink <= 0x1E) {
@@ -1060,7 +1060,7 @@ inline void TestPage::DrawItems(int sel) {
 inline void TestPage::DrawCardDataCheckItems() {
     int i;
     int sel = sub + 3;
-    MenuItem *it;
+    TestMenuLine *it;
     for (it = g_cardDataCheckItems, i = 0; it->text != 0; ++it, ++i) {
         if (i != sel || blink <= 0x1E) {
             if (text != 0) {
@@ -1135,7 +1135,7 @@ extern "C"{
 
 /* Draws a page's menu rows with the cursor row blinking; row 6 is greyed
  * (colour 8) while the card reader is off or not fitted. */
-inline void TestPage::DrawStandardItems(MenuItem *items) {
+inline void TestPage::DrawStandardItems(TestMenuLine *items) {
     int i;
     int selected = pageCursor + 2;
     for (i = 0; items[i].text != 0; i++) {

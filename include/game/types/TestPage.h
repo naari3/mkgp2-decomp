@@ -22,11 +22,11 @@ struct CardRWStep {
 };
 
 /* Menu text table entry, in 14x24 character cells; ends at text == 0. */
-typedef struct MenuItem {
+typedef struct TestMenuLine {
     int x;
     int y;
     const char *text;
-} MenuItem;
+} TestMenuLine;
 
 /* The phase UI_PageDispatcher passes to a page. */
 enum TestPhase {
@@ -112,7 +112,7 @@ typedef struct TestPage {
     struct CardCreateState *createState; /* 0x280 */
     int error; /* 0x284 */
     int status; /* 0x288 */
-    void DrawMenu(MenuItem *items);
+    void DrawMenu(TestMenuLine *items);
     unsigned int VersusPlayCount();
     void DrawHMS(int y, unsigned int secs);
     unsigned char HasFatalError();
@@ -120,7 +120,7 @@ typedef struct TestPage {
     int BeginCardDataTransfer(int st);
     void DrawItems(int sel);
     void DrawCardDataCheckItems();
-    void DrawStandardItems(MenuItem *items);
+    void DrawStandardItems(TestMenuLine *items);
 } TestPage;
 
 typedef char TestPage_size_check[sizeof(TestPage) == 0x28C ? 1 : -1];

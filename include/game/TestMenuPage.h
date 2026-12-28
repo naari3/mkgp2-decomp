@@ -18,7 +18,7 @@ struct InputManager *GetInputManager(void);
 }
 
 /* Draws a menu table; entry `sel` blinks. */
-static inline void TestPage_DrawItems(TestPage *self, MenuItem *it, int sel)
+static inline void TestPage_DrawItems(TestPage *self, TestMenuLine *it, int sel)
 {
     int i;
 
