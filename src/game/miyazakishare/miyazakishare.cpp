@@ -716,9 +716,6 @@ static inline unsigned char ReadBoundsPosition__DList_Bounds(unsigned char *p, V
     }
     return 0;
 }
-static inline HSD_DObj *DNext__DList_Bounds(HSD_DObj *p) {
-    return p ? p->next : 0;
-}
 static inline unsigned char ReadQuadPosition__DList_WorldQuads(unsigned char *p, Vec *out,
                                                                DListVtxEntry *entries) {
     int i;
@@ -1284,7 +1281,7 @@ unsigned char JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
     depth = 0;
     for (jobj = root; jobj; jobj = next) {
         if (!(HSD_JObjGetFlags(jobj) & JOBJ_HIDDEN)) {
-            for (dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DNext__DList_Bounds(dobj)) {
+            for (dobj = HSD_JObjGetDObj(jobj); dobj; dobj = HSD_DObjGetNext(dobj)) {
                 DObj_ExtendBounds(jobj, dobj, min, max);
             }
             if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE)) {

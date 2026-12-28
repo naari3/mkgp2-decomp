@@ -182,9 +182,7 @@ static inline HSD_PObj *PObjNext(HSD_PObj *p) {
     return p != 0 ? p->next : 0;
 }
 
-static inline HSD_DObj *DObjNext(HSD_DObj *d) {
-    return d != 0 ? d->next : 0;
-}
+#include "game/DObjNav.h"
 
 extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
 {
@@ -196,7 +194,7 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
         HSD_JObj *next;
 
         for (jobj = root; jobj; jobj = next) {
-            for (HSD_DObj *dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DObjNext(dobj)) {
+            for (HSD_DObj *dobj = HSD_JObjGetDObj(jobj); dobj; dobj = HSD_DObjGetNext(dobj)) {
                 for (HSD_PObj *pobj = DObjPObj(dobj); pobj; pobj = PObjNext(pobj)) {
                     if (DList_GetWorldQuad(jobj, pobj, &v[0], &v[1], &v[2], &v[3])) {
                         Occluder *o = new Occluder(&v[0], &v[1], &v[2], &v[3]);

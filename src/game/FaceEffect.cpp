@@ -214,15 +214,7 @@ extern const float kGlowOffset[2] = {0.0f, 10.0f};
 #include "game/BootDispatcher.h"
 #include "game/clGame.h"
 
-static inline unsigned char TestBits(ItemEffectBus *st, unsigned long long mask) {
-    unsigned char hit;
-    if ((st->mask & mask) == 0) {
-        hit = 0;
-    } else {
-        hit = 1;
-    }
-    return hit;
-}
+#include "game/ItemEffectBusInline.h"
 
 #include "game/FaceRotMtx.h"
 #include "game/types/clCamera.h"
@@ -454,12 +446,12 @@ clFaceEffect::~clFaceEffect() {
 void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     ItemEffectBus *st = kart->itemBus;
     int prev = mode;
-    if (TestBits(st, ITEMFX_ITEM_STRUCK) == 1) {
+    if (ItemEffectBus_HasFlag(st, ITEMFX_ITEM_STRUCK) == 1) {
         mode = FACEMARK_NONE;
         prev = -1;
         timer = 0;
     }
-    if (TestBits(st, ITEMFX_RAKUGAKI)) {
+    if (ItemEffectBus_HasFlag(st, ITEMFX_RAKUGAKI)) {
         mode = FACEMARK_PEN;
     } else if (st->mask & ITEMFX_HANAKUSO) {
         mode = FACEMARK_WARIO;
@@ -484,7 +476,7 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     if (mode != FACEMARK_NONE) {
         if (prev != mode) {
             timer = 600;
-        } else if (TestBits(st, ITEMFX_ITEM_STRUCK) == 1) {
+        } else if (ItemEffectBus_HasFlag(st, ITEMFX_ITEM_STRUCK) == 1) {
             timer = 600;
         }
         resId = kModeRes[mode];

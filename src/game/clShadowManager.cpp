@@ -26,9 +26,8 @@
 static inline HSD_PObj *DObjGetPObj(HSD_DObj *p) {
     return p ? p->pobj : 0;
 }
-static inline HSD_DObj *DObjNext(HSD_DObj *p) {
-    return p ? p->next : 0;
-}
+#include "game/DObjNav.h"
+
 static inline HSD_PObj *PObjNext(HSD_PObj *p) {
     return p ? p->next : 0;
 }
@@ -152,7 +151,7 @@ int clShadowManager::BuildFromArchive(const char *archive) {
                     }
                 }
             }
-            node = DObjNext(node);
+            node = HSD_DObjGetNext(node);
         }
         root = root == 0 ? 0 : root->next;
     }

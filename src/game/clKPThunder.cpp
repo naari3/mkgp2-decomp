@@ -11,12 +11,7 @@ extern "C" {
 #include "game/clNormal3D.h"
 }
 
-static inline HSD_JObj *GetChild(HSD_JObj *j) {
-    if (j == 0) {
-        return 0;
-    }
-    return j->child;
-}
+#include "game/JObjNav.h"
 
 clKPThunder::clKPThunder(HSD_JObj *at) {
     DebugPrintf(" CreateMapEffect : clKPThunder\n");
@@ -32,7 +27,7 @@ clKPThunder::clKPThunder(HSD_JObj *at) {
     randomIndex = 0;
     root = at;
     count = 0;
-    for (HSD_JObj *j = GetChild(root); j; j = j->next) {
+    for (HSD_JObj *j = HSD_JObjGetChild(root); j; j = j->next) {
         count++;
     }
     MObjDefaultClass_Override();
