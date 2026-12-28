@@ -47,6 +47,8 @@ union ConfettiColor {
 #include <dolphin/gx/GXVert.h>
 #include <dolphin/gx/GXEnum.h>
 
+/* Pieces in the pieces array. */
+enum { CONFETTI_PIECES = 72 };
 ConfettiField::ConfettiField() {
     int i;
 
@@ -57,8 +59,8 @@ ConfettiField::ConfettiField() {
     spinSpeed = 0.017453292f;
     swaySpeed = 0.1f;
     fallSpeed = 0.05f;
-    pieces = new Confetti[72];
-    for (i = 0; i < 72; i++) {
+    pieces = new Confetti[CONFETTI_PIECES];
+    for (i = 0; i < CONFETTI_PIECES; i++) {
         pieces[i].active = 0;
     }
     timer = 0;
@@ -110,7 +112,7 @@ void ConfettiField::Update() {
         timer--;
     }
     tx = t * aspect;
-    for (i = 0; i < 72; i++) {
+    for (i = 0; i < CONFETTI_PIECES; i++) {
         if (pieces[i].active) {
             bottom = t * pieces[i].mtx[2][3];
             PSMTXRotRad(rot, 'X', spinSpeed * pieces[i].rot[0]);
@@ -181,7 +183,7 @@ void ConfettiField::Draw() {
     HSD_StateInitDirect(0, 0x40000002);
     HSD_CObjGetViewingMtx(HSD_CObjGetCurrent(), view);
     GXSetCurrentMtx(GX_PNMTX0);
-    for (i = 0; i < 72; i++) {
+    for (i = 0; i < CONFETTI_PIECES; i++) {
         if (pieces[i].active) {
             PSMTXConcat(view, pieces[i].mtx, m);
             GXLoadPosMtxImm(m, GX_PNMTX0);

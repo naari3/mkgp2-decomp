@@ -16,8 +16,10 @@ extern "C" {
 }
 /* Petals in the particles array. */
 enum { BLOSSOM_PETALS = 70 };
+/* Emitters (kBlossomEmitters) and their winds. */
+enum { BLOSSOM_EMITTERS = 7 };
 /* The lines petals start from. */
-static const BlossomEmitter kBlossomEmitters[7] = {
+static const BlossomEmitter kBlossomEmitters[BLOSSOM_EMITTERS] = {
     {{222.0f, 130.0f, -1600.0f}, {100.0f, 70.0f, -1700.0f}},
     {{222.0f, 130.0f, -1300.0f}, {100.0f, 70.0f, -1300.0f}},
     {{222.0f, 130.0f, -998.0f}, {100.0f, 70.0f, -900.0f}},
@@ -57,9 +59,9 @@ clWCBlossom::clWCBlossom() {
         break;
     }
     model->SetFlags(0x40000000, 0);
-    directions = new BlossomWind[7];
+    directions = new BlossomWind[BLOSSOM_EMITTERS];
     particles = new BlossomPetal[BLOSSOM_PETALS];
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BLOSSOM_EMITTERS; i++) {
         PSVECSubtract(&kBlossomEmitters[i].end, &kBlossomEmitters[i].start, &directions[i].direction);
         PSVECNormalize(&directions[i].direction, &directions[i].direction);
         directions[i].cooldown = 0;
@@ -126,7 +128,7 @@ void clWCBlossom::Update() {
     Vec delta;
     Mtx rotation;
     scene->GetEyePosition(&camera);
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < BLOSSOM_EMITTERS; i++) {
         if (this->directions[i].cooldown > 0) {
             this->directions[i].cooldown--;
             continue;

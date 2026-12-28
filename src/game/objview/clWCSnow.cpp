@@ -15,6 +15,8 @@ extern "C" {
 #include "game/clNormal3D.h"
 #include "game/types/operator_new.h"
 }
+/* Flakes in the particles array. */
+enum { SNOW_PARTICLES = 50 };
 static const ZoneSrc sSnowZones[2] = {
     {{{154.16258f, 0.0f, -3856.4094f}, {2851.6177f, 0.0f, -3856.4097f}, {2851.6174f, 0.0f, -2856.4097f}, {154.16261f, 0.0f, -2856.4094f}}, 0, 0.0f, 0.0f},
     {{{2431.5332f, 0.0f, -3633.7336f}, {3803.7332f, 0.0f, -4088.4663f}, {4258.466f, 0.0f, -2716.2664f}, {2886.2659f, 0.0f, -2261.5337f}}, 0, 0.0f, 0.0f},
@@ -38,8 +40,8 @@ clWCSnow::clWCSnow() {
     model = new clNormal3D("ef_snow.dat", 1);
     model->SetFlags(0x40000000, 0);
     table = new ZoneVolume(sSnowZones, 2);
-    particles = new SnowParticle[50];
-    for (i = 0; i < 50; i++) {
+    particles = new SnowParticle[SNOW_PARTICLES];
+    for (i = 0; i < SNOW_PARTICLES; i++) {
         particles[i].active = 0;
     }
 }
@@ -51,7 +53,7 @@ clWCSnow::~clWCSnow() {
 }
 static inline SnowParticle *FindFree(clWCSnow *o) {
     int i;
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < SNOW_PARTICLES; i++) {
         if (o->particles[i].active == 0) {
             return &o->particles[i];
         }
@@ -215,7 +217,7 @@ void clWCSnow::Update() {
             }
         }
     }
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < SNOW_PARTICLES; i++) {
         if (particles[i].active) {
             UpdateParticle(this, &particles[i], motion);
         }
@@ -239,7 +241,7 @@ void clWCSnow::Draw() {
         width = height * aspect;
         GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), 0x40000000, 1);
         Mtx m;
-        for (i = 0; i < 50; i++) {
+        for (i = 0; i < SNOW_PARTICLES; i++) {
             p = &particles[i];
             if (p->active != 0 && 0.0f != p->alpha) {
                 float y = -p->depth * height;

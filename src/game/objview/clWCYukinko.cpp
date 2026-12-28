@@ -51,6 +51,8 @@ static const YukinkoPlacement sLongPositions[4] = {
     {{3750.0f, 63.0f, -2830.179931640625f}, 0.9075711965560913f},
 };
 
+/* Particles in the particles array. */
+enum { YUKINKO_PARTICLES = 60 };
 clWCYukinko::clWCYukinko() {
     int i;
     const char *resource;
@@ -107,8 +109,8 @@ clWCYukinko::clWCYukinko() {
         items[i].delay = 0;
     }
     model = new clNormal3D("ef_snowmark.dat", 1);
-    particles = new YukinkoParticle[60];
-    for (i = 0; i < 60; i++) {
+    particles = new YukinkoParticle[YUKINKO_PARTICLES];
+    for (i = 0; i < YUKINKO_PARTICLES; i++) {
         particles[i].alpha = -1.0f;
     }
 }
@@ -147,7 +149,7 @@ static inline float NextDelay(Owner *o) {
 }
 static inline YukinkoParticle *FindFree(Owner *o) {
     int i;
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < YUKINKO_PARTICLES; i++) {
         if (-1.0f == o->particles[i].alpha) {
             return &o->particles[i];
         }
@@ -246,7 +248,7 @@ void clWCYukinko::Update() {
             SoundMgr_PlaySE(0x2D);
         }
         SoundMgr_SetPos(0x2D, &nearest);
-        for (i = 0; i < 60; i++) {
+        for (i = 0; i < YUKINKO_PARTICLES; i++) {
             UpdateParticle(&particles[i]);
         }
     }
@@ -256,7 +258,7 @@ static inline void DrawParticles(Owner *o, float (*view)[4], int &i) {
     YukinkoParticle *p;
     GXChannel ch(o->model->GetRootJObj(), HSD_JObjGetDObj(o->model->GetRootJObj()), 0x40000000, 1);
     Mtx m;
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < YUKINKO_PARTICLES; i++) {
         p = &o->particles[i];
         if (-1.0f != p->alpha && Cull_SphereVisible(&p->pos, 5.0f)) {
             PSMTXScale(m, p->scale, p->scale, p->scale);

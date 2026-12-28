@@ -34,6 +34,8 @@ const Vec kShootingStarPoints[12] = {
     { -650.0f, -724.0f, 0.0f }
 };
 
+/* Sparkles in the particles array. */
+enum { SHOOTINGSTAR_SPARKLES = 60 };
 clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     DebugPrintf(" CreateMapEffect : clRBShootingStar\n");
     model = 0;
@@ -65,8 +67,8 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     for (i = 0; i < count; i++) {
         matrices[i].age = -1.0f;
     }
-    particles = new StarSparkle[60];
-    for (i = 0; i < 60; i++) {
+    particles = new StarSparkle[SHOOTINGSTAR_SPARKLES];
+    for (i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {
         particles[i].age = -1.0f;
     }
 }
@@ -100,7 +102,7 @@ static inline float variation(clRBShootingStar *o) {
 #include "game/JObjInline.h"
 
 static inline void freeParticle(clRBShootingStar *o, StarSparkle *&out) {
-    for (int i = 0; i < 60; i++) {
+    for (int i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {
         if (o->particles[i].age < 0.0f) {
             out = &o->particles[i];
             return;
@@ -184,7 +186,7 @@ void clRBShootingStar::Update() {
         }
     }
     updateMatrices(this, i);
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {
         if (!(particles[i].age < 0.0f)) {
             updateParticle(&particles[i]);
         }
@@ -218,7 +220,7 @@ void clRBShootingStar::Draw() {
     }
     GXChannel ch(billboard->GetRootJObj(), HSD_JObjGetDObj(billboard->GetRootJObj()), 0x40000000, 1);
     Mtx m;
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {
         q = &particles[i];
         /* regalloc_patterns 73: the age test spells the element out again, so
          * the address becomes a CSE temp that is coloured before the split
