@@ -657,9 +657,9 @@ void KartItem_RenderCb_Shadow_Post(GXTevStageID stage) {
     static const GXColor color1 = { 0x00, 0x00, 0x00, 0x00 };
     static const GXColor color2 = { 0x64, 0x64, 0x64, 0x00 };
     GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
-    GXColor tmp = color2;
+    GXColor c1Color = color2;
     GXSetTevColor(GX_TEVREG0, color1);
-    GXSetTevColor(GX_TEVREG1, tmp);
+    GXSetTevColor(GX_TEVREG1, c1Color);
     GXSetTevColorIn(stage, GX_CC_CPREV, GX_CC_C0, GX_CC_C1, GX_CC_ZERO);
     GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
 }
