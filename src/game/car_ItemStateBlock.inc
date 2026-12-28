@@ -21,7 +21,7 @@ inline int ItemStateBlock::TryStart(int itemId, ItemObject *source) { /* 0x80051
  * top), so the table walk is addressed off the section anchor
  * (addi r0,r31,K; add; lwz 4/8). The boss-grab branch is an inline: inlining
  * it makes MWCC give the idx<<4 offset r29 and the billboard r27. */
-static inline void TryStartBossGrab(ItemStateBlock *self, ItemObject *source, int idx) {
+static void TryStartBossGrab(ItemStateBlock *self, ItemObject *source, int idx) {
     clPlayCamera *bb2;
     self->damage->BossGrab(&self->owner->movement->orientation, source, sBossGrabItems[idx].duration);
     bb2 = self->owner->camera.get();
@@ -106,10 +106,10 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, ItemObject *source) { 
     return 1;
 }
 
-static inline void ItemVec3Set(Vec *const v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
+static void ItemVec3Set(Vec *const v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 
 /* The kart's velocity, through a plain copy. */
-static inline void ItemGetVelocity(Vec3c *const out, const KartMovement *mv) {
+static void ItemGetVelocity(Vec3c *const out, const KartMovement *mv) {
     Vec velocity;
     ItemVec3Set(&velocity, mv->velocity.x, mv->velocity.y, mv->velocity.z);
     out->Set(velocity.x, velocity.y, velocity.z);

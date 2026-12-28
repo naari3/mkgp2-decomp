@@ -1,6 +1,6 @@
 /* ItemSecondaryLane::Handle and ItemEffectTable: what an item does to the kart
  * that uses it or is hit by it. Included by car.cpp. */
-static inline unsigned char HIE_IsTibikkoOrGunyaRunning(ItemEffectTable *tbl) {
+static unsigned char HIE_IsTibikkoOrGunyaRunning(ItemEffectTable *tbl) {
     if (tbl->effectItemId == ITEM_GUNYA_GUMMI) {
         return 1;
     }
@@ -131,7 +131,7 @@ inline int ItemEffectTable::Apply(int itemId, ItemObject *itemObj, int duration)
  * returning the pick (keeps the sel<0 branch pair), the ignore-list scan is
  * `while (p--, n-- > 0)` over a 1-entry table, and the owner message send
  * is a real virtual call (slot 0x34) so the vtable temp is r12/r12. */
-static inline int RemapPick(const ItemRemapEntry *e, int itemId, ItemObject *itemObj) {
+static int RemapPick(const ItemRemapEntry *e, int itemId, ItemObject *itemObj) {
     if (itemId != e->itemId) return -1;
     switch (e->type) {
     case 0:
@@ -147,7 +147,7 @@ static inline int RemapPick(const ItemRemapEntry *e, int itemId, ItemObject *ite
         return e->values[0];
     }
 }
-static inline int RemapItem(int itemId, ItemObject *itemObj) {
+static int RemapItem(int itemId, ItemObject *itemObj) {
     const ItemRemapEntry *e = sItemRemapTable;
     int n = 7;
     do {
@@ -157,7 +157,7 @@ static inline int RemapItem(int itemId, ItemObject *itemObj) {
     } while (--n > 0);
     return itemId;
 }
-static inline int FindIgnored(int id) {
+static int FindIgnored(int id) {
     static const int kIgnored[1] = {ITEM_BLACK_KOURA};
     const int *p = &kIgnored[1];
     int n = 1;
@@ -243,7 +243,7 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
     return 0;
 }
 
-static inline void ApplyDescImpact(clCarObject *owner, const ItemEffectDesc *desc, ItemObject *itemObj) {
+static void ApplyDescImpact(clCarObject *owner, const ItemEffectDesc *desc, ItemObject *itemObj) {
         if (desc->impactKind != 0 && itemObj != 0) {
             switch (desc->impactKind) {
             case ITEMIMPACT_STOP:
@@ -509,7 +509,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4 */
     if (ended == 2) effectItemId = -1;
 }
 
-static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
+static unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
     clRankLog *stats;
 
     if (!owner->movement->TryJump(1.0f)) {

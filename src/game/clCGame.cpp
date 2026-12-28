@@ -449,7 +449,7 @@ const void *g_miniGameCourseData[8][3][2] = {
  * emits the card-valid table before the card-invalid table.
  */
 
-static inline int course_index() {
+static int course_index() {
     int course = g_cupId;
     if (course >= 9) {
         course -= 9;
@@ -464,7 +464,7 @@ static inline int course_index() {
 /* clCGame: the mini-game base class (coin challenges, rival run, ...). Its
  * destructor is the key function; Update and Draw are empty. */
 
-static inline int CupIndex() {
+static int CupIndex() {
     int cup = g_cupId;
     ToCupRankColumn(cup);
     return cup;
@@ -590,7 +590,7 @@ int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */
 }
 
 /* Cup number -> index within its group (cups 9+ are the second group). */
-static inline int CupIndexOf(int cup) {
+static int CupIndexOf(int cup) {
     ToCupRankColumn(cup);
     return cup;
 }
@@ -598,7 +598,7 @@ static inline int CupIndexOf(int cup) {
  * untyped: the conversion keeps this read apart from the caller's own reads
  * of the cup (the target loads g_cupId again right after the test) and the
  * index is computed in a second register, both arms kept. */
-static inline int CupIndexAt(const void *cup) {
+static int CupIndexAt(const void *cup) {
     int idx = *(const int *)cup;
     if (idx >= 9) {
         idx -= 9;
@@ -607,7 +607,7 @@ static inline int CupIndexAt(const void *cup) {
     }
     return idx;
 }
-static inline void CheckCard(int round, int cc, int cup) {
+static void CheckCard(int round, int cc, int cup) {
     if (cup >= 0 && round >= 0 && cc >= 0) {
         IsCardPlayAvailable();
     }

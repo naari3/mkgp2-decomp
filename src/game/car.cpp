@@ -311,7 +311,7 @@ struct ProjFxEntry {
 
 struct KartDriver;
 
-static inline unsigned char Flags_Test(unsigned long long flags, unsigned long long mask) {
+static unsigned char Flags_Test(unsigned long long flags, unsigned long long mask) {
     unsigned char result;
 
     if ((flags & mask) == 0) {
@@ -601,7 +601,7 @@ inline void ItemSecondaryLane::Clear() {
 }
 
 /* Take coins from a kart without the coin system's effects. */
-static inline void KartDriver_TakeCoins(KartDriver *driver, int count) {
+static void KartDriver_TakeCoins(KartDriver *driver, int count) {
     int left = driver->coins - count;
 
     if (left < 0) {
@@ -613,7 +613,7 @@ static inline void KartDriver_TakeCoins(KartDriver *driver, int count) {
 /* The item effects and the state block: inline functions in files of their
  * own. They are too large to be expanded, so each is generated behind its
  * first user (docs/thread_tips.md, "car.cpp: tables in the original order"). */
-static inline void Car_ScaleSpeed(KartMovement *mv, float s) {
+static void Car_ScaleSpeed(KartMovement *mv, float s) {
     float limit;
     float progress;
 
@@ -718,11 +718,11 @@ inline float clCarObject::TickEngineVolume() {
 /* The source is a const pointer parameter: as a plain pointer (or with the
  * members read directly) the three loads are forwarded from v_vb's stores
  * and lose PfsVecSet's parameter registers (thread_tips 12-24, const locals). */
-static inline void PfsVecCopy(Vec3c *d, const Vec3c *const s) {
+static void PfsVecCopy(Vec3c *d, const Vec3c *const s) {
     d->Set(s->x, s->y, s->z);
 }
 
-static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
+static void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     float x = a->y * b->z - a->z * b->y;
     float y = a->z * b->x - a->x * b->z;
     float z = a->x * b->y - a->y * b->x;
