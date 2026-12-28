@@ -6,6 +6,10 @@ extern "C" {
  * slots read from DVD into a ring buffer (g_ClStreams). */
 #include "game/types/ClStream.h"
 
+/* The MusyX stream callback: frees, from the head of the ring, each buffer
+ * that is in ARAM while avail + extra still covers 0x5DD8 bytes of it, and
+ * returns the bytes freed. A stream that has played four silent buffers
+ * after its end is stopped. */
 int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s) {
     unsigned int total = avail + extra;
     int freed = 0;

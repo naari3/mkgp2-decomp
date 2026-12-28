@@ -4,7 +4,8 @@
 /* game/clstream/ClStream.cpp: the streamed music and voice channels. A stream
  * is named by its slot index; the Play functions return it (the left one of
  * a stereo pair), or -1 when no slot is free or a file does not open.
- * SetVolume, Stop and FadeOut return 0 only for a slot number above 5. */
+ * SetVolume, Stop and FadeOut return 0 only for a slot number above 5
+ * (they let 5 through, though g_ClStreams has slots 0 to 4 only). */
 
 extern "C" {
 
