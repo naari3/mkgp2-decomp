@@ -1262,8 +1262,8 @@ extern "C" {
 
 /* Test mode: the top menu. SERVICE moves down the eleven entries (the card
  * entry is skipped when the reader is not fitted or is off, region 2 skips
- * the three card entries), TEST opens page pageCursor + 1, the last entry
- * leaves test mode. */
+ * the three card entries), TEST opens the page TESTPAGE_GAME_OPTIONS +
+ * pageCursor, the last entry leaves test mode. */
 int GameTestTopMenu_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *player;
@@ -1292,7 +1292,7 @@ int GameTestTopMenu_Page(TestPage *self, int phase, int startCursor)
                 Game_Shutdown();
                 return 0;
             }
-            self->next = self->pageCursor + 1;
+            self->next = self->pageCursor + TESTPAGE_GAME_OPTIONS;
             self->cursor = 0;
             UI_PageDispatcher(self, TESTPHASE_ENTER);
         }
@@ -1798,7 +1798,7 @@ extern "C" int IoTest_Page(TestPage *self, int phase, int startCursor)
             if (self->cursor == 4) {
                 self->next = TESTPAGE_TOP;
             } else {
-                self->next = self->cursor + 11;
+                self->next = self->cursor + TESTPAGE_IF_INIT;
                 UI_PageDispatcher(self, TESTPHASE_ENTER);
             }
         }
@@ -2457,8 +2457,9 @@ extern "C" {
 
 /* Test mode: the card reader menu. On entry it sends the print font to the
  * reader once (g_printFontSent) and asks its status; a card left inside is
- * ejected first (g_cardRwTopSteps from step 5). TEST opens test page
- * cursor + 15, the last entry goes back to the top menu. */
+ * ejected first (g_cardRwTopSteps from step 5). TEST opens the page
+ * TESTPAGE_CARDRW_CLEANING + cursor, the last entry goes back to the top
+ * menu. */
 int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2526,7 +2527,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
             else {
                 self->step = 0;
                 int selected = self->cursor;
-                self->next = selected + 15;
+                self->next = selected + TESTPAGE_CARDRW_CLEANING;
                 UI_PageDispatcher(self, 0);
             }
         }
