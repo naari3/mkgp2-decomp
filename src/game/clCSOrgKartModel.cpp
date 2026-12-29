@@ -244,9 +244,9 @@ void clCSOrgKartModel::SetViewOffset(float x, float y) {
     viewY = y;
 }
 
-/* 0x8021A430..0x8021A7BC: the setters that apply a
- * colour or a transform to every model of the kart (kart and tires, then
- * the driver pair, then the pony). Emitted first, so written last. */
+/* The setters that apply a colour or a transform to every model of the kart
+ * (kart and tires, then the driver pair, then the pony). Emitted first, so
+ * written last. */
 void clCSOrgKartModel::SetPos(float x, float y, float z) {
     if (kart != 0) {
         kart->SetJObjPositionXYZ(x, y, z);

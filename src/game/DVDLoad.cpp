@@ -287,7 +287,7 @@ int DVDLoad_WaitIfSamePage(unsigned int offset)
     return spins;
 }
 
-/* 0x8007E344: length of a disc file, or -1 if it cannot be opened. */
+/* Length of a disc file, or -1 if it cannot be opened. */
 int DVDLoad_GetFileLength(const char *path)
 {
     DVDFileInfo info;

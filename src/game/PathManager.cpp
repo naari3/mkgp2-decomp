@@ -110,7 +110,7 @@ int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject 
     return slot;
 }
 
-/* 0x8003CEE4: forget the path node of kart `kart` (0..7). */
+/* Forget the path node of kart `kart` (0..7). */
 void PathManager::ResetCursorForKart(int kart)
 {
     if (cursor.HasPathLoaded() && kart >= 0 && kart < PATH_KARTS) {
@@ -118,7 +118,7 @@ void PathManager::ResetCursorForKart(int kart)
     }
 }
 
-/* 0x8003CDD8: progress of kart a minus kart b, in path nodes. */
+/* Progress of kart a minus kart b, in path nodes. */
 int PathManager::CompareKartProgress(int a, int b)
 {
     int lapA;

@@ -2053,10 +2053,9 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
     }
 }
 
-/* 0x800BD1BC: the drift blur (FXMODEL_DRIFT_BLUR) under the front
- * (variant 0) or rear (variant 1) tire pair, trailing after the kart and
- * kept on the ground. Fades over five frames; per-character colours for
- * original karts. */
+/* The drift blur (FXMODEL_DRIFT_BLUR) under the front (variant 0) or rear
+ * (variant 1) tire pair, trailing after the kart and kept on the ground.
+ * Fades over five frames; per-character colours for original karts. */
 void KartFx_DriftBlur_Update(DrawEffect *self) {
     float offsetMatrix[4][4], root[4][4], matrix[4][4];
     Vec second, first, center, translation;

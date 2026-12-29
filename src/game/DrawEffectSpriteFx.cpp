@@ -604,8 +604,8 @@ void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
     }
 }
 
-/* 0x800B3E38: queues Effect_MagnetRing_Draw with the draw manager, sorted at the
- * ring's position one unit toward the camera. */
+/* Queues Effect_MagnetRing_Draw with the draw manager, sorted at the ring's
+ * position one unit toward the camera. */
 void Effect_MagnetRing_DrawCb(DrawEffect *self) {
     Vec pos;
     Vec toCamera;

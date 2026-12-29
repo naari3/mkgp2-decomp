@@ -197,7 +197,7 @@ unsigned char LakituStart::UpdateCountdown() {
     return 1;
 }
 
-/* 0x8003D304: draw Lakitu while the countdown animation is still running. */
+/* Draw Lakitu while the countdown animation is still running. */
 int LakituStart::RenderJObjIfWithinRange() {
     if (model == 0) {
         return 0;

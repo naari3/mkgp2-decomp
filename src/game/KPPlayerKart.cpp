@@ -211,9 +211,9 @@ int KPPlayerKart::AnimDropShell() {
     return 1;
 }
 
-/* 0x8012B48C..0x8012B924: loads the kart, driver and animation models of
- * character id, binds them to follow and finds the tire, engine and hand
- * joints. Peach also gets her pony tail (pony.dat). */
+/* Loads the kart, driver and animation models of character id, binds them to
+ * follow and finds the tire, engine and hand joints. Peach also gets her pony
+ * tail (pony.dat). */
 KPPlayerKart::KPPlayerKart(int id, float (*follow)[4]) {
     Clear();
     characterId = id;

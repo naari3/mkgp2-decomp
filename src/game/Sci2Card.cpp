@@ -371,8 +371,8 @@ unsigned char Sci2Card::SendCmdCancel()
     return 0;
 }
 
-/* 0x80076BBC: the link state machine. Sends the pending frame and ENQ,
- * waits for the card reader, then receives and verifies its reply. */
+/* The link state machine. Sends the pending frame and ENQ, waits for the card
+ * reader, then receives and verifies its reply. */
 void Sci2Card::Tick()
 {
     unsigned char c;

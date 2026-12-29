@@ -329,7 +329,7 @@ nsCarBodyDamage::clDamage::~clDamage() {}
 /* 0x80054660 */
 CarDamageActions::~CarDamageActions() {}
 
-/* 0x8005453C: reset the impact effect state. */
+/* Reset the impact effect state. */
 void nsCarBodyDamage::clDamage::Init() {
     vel.Set(0.0f, 0.0f, 0.0f);
     start.Identity();
@@ -390,7 +390,7 @@ void nsCarBodyDamage::clDamage::Start(const Vec3c*velocity, const FxMatrix*pose,
     vel.Scale(60.0f);
 }
 
-/* 0x80053E8C: arm the impact action if none is running. */
+/* Arm the impact action if none is running. */
 int CarDamageActions::TryArmImpact(Vec3c *velocity, Matrix44 *pose, int timer) {
     if (active != 0) {
         return 0;
@@ -423,8 +423,8 @@ int CarDamageActions::TryArmSlip(const Vec3c *velocity, int timer, float value, 
     return 1;
 }
 
-/* 0x80053C70: reset the tornado lift and let the car fall (fall speed
- * limit 35, physics on). */
+/* Reset the tornado lift and let the car fall (fall speed limit 35, physics
+ * on). */
 void nsCarBodyDamage::clTornadoDamage::Init() {
     base.Set(0.0f, 0.0f, 0.0f);
     axis.Set(0.0f, 0.0f, 0.0f);
@@ -457,7 +457,7 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     return 1;
 }
 
-/* 0x8005399C: reset the fly (explosion tumble) effect state. */
+/* Reset the fly (explosion tumble) effect state. */
 void nsCarBodyDamage::clFlyDamage::Init() {
     vel.Set(0.0f, 0.0f, 0.0f);
     start.Identity();
@@ -501,8 +501,7 @@ void nsCarBodyDamage::clFlyDamage::Start(const Vec3c*position, const Vec3c*veloc
     rot.SetRotation(q);
 }
 
-/* 0x80053290: arm the fly action with the explosion tumble if none is
- * running. */
+/* Arm the fly action with the explosion tumble if none is running. */
 int CarDamageActions::TryArmFly(Vec3c *position, Vec3c *velocity, Matrix44 *pose) {
     if (active != 0) {
         return 0;
@@ -512,7 +511,7 @@ int CarDamageActions::TryArmFly(Vec3c *position, Vec3c *velocity, Matrix44 *pose
     return 1;
 }
 
-/* 0x80053168: reset the keyframe buffers and arm the owner's car. */
+/* Reset the keyframe buffers and arm the owner's car. */
 void nsCarBodyDamage::clTractorBeamDamage::Init() {
     pos.Set(0.0f, 0.0f, 0.0f);
     start.Identity();

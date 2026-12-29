@@ -22,7 +22,7 @@
 #include "game/clGame.h"
 #include "game/FlatAxes.h"
 
-/* 0x8007B74C: the constructor. */
+/* The constructor. */
 RearTargetPicker::RearTargetPicker(KartDriver *kart) {
     this->kart = kart;
     type = -1;
@@ -75,7 +75,7 @@ int RearTargetPicker::PickNearest() {
     return 1;
 }
 
-/* 0x8007B468: start over for an item type and choose its range test. */
+/* Start over for an item type and choose its range test. */
 void RearTargetPicker::Init(int type) {
     cur.Reset();
     this->type = type;

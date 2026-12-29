@@ -512,8 +512,8 @@ void TPLHolder::InitSprite(G2DSprite *s) {
     s->SetColor(-1);
 }
 
-/* 0x801F7198: selects texture `grp` of this bank, the last one when the bank
- * has fewer (grp and texmax are the original names, from the assert). */
+/* Selects texture `grp` of this bank, the last one when the bank has fewer
+ * (grp and texmax are the original names, from the assert). */
 void TPLHolder::SelectTexture(G2DSprite *s, unsigned int grp) {
     unsigned int texmax = p->count;
     unsigned int index = grp;
@@ -638,7 +638,7 @@ void G2DSprite::SetRect(G2DRect *rect, unsigned char flipX, unsigned char flipY)
 }
 }
 
-/* 0x801F6C2C: the same for a rectangle with two leading words. */
+/* The same for a rectangle with two leading words. */
 void G2DSprite::SetRect(G2DRectEntry *rect, unsigned char flipX, unsigned char flipY) {
     SetRect(rect->x, rect->y, rect->width, rect->height, flipX, flipY);
 }

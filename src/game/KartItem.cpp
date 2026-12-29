@@ -330,7 +330,7 @@ KartDriver::KartDriver(int disp, int chara, void *start, int slot, int a22C, int
     InitFull(disp, chara, (float (*)[4])start, slot, a22C, kartType);
 }
 
-/* 0x80045B50: clears the members; both constructors above run it first. */
+/* Clears the members; both constructors above run it first. */
 void KartDriver::Init()
 {
     int i;
@@ -2168,9 +2168,9 @@ void KartDriver::ToggleLapSegment(int segment) {
     }
 }
 
-/* 0x8003F2D8: tells the player's super star panel (clRubStar::OnItem) and
- * this kart's rubDisp which item sticks to the kart (ITEMFX_KIN_STUCK), or
- * -1 for none; KartVisual calls it every frame. */
+/* Tells the player's super star panel (clRubStar::OnItem) and this kart's
+ * rubDisp which item sticks to the kart (ITEMFX_KIN_STUCK), or -1 for none;
+ * KartVisual calls it every frame. */
 void KartDriver::ReportStuckItem(int itemId) {
     clCarObject *car = GetPlayerCarObject();
 
@@ -2382,9 +2382,9 @@ int KartDriver::TickBeroAttack() {
     return 1;
 }
 
-/* 0x8003E540: per-frame handler while the kart holds the klaxon: each
- * item-button press sounds it again, the sound stops when itemResult counts
- * down to 10000, and the item is dropped once klaxonTime runs out. */
+/* Per-frame handler while the kart holds the klaxon: each item-button press
+ * sounds it again, the sound stops when itemResult counts down to 10000, and
+ * the item is dropped once klaxonTime runs out. */
 int KartDriver::TickKlaxon(int buttons) {
     KARTITEM_ASSERT(this != 0);
     KARTITEM_ASSERT(buttons != 0);
@@ -2409,8 +2409,8 @@ int KartDriver::TickKlaxon(int buttons) {
     return 1;
 }
 
-/* 0x8003E41C: switch to animation state `state` (-1 = none) and play the
- * sound effect tied to states 0x17 and 0x1C. */
+/* Switch to animation state `state` (-1 = none) and play the sound effect
+ * tied to states 0x17 and 0x1C. */
 void SetAnimState(void *obj, int state, int param, unsigned char loop,
                   float speed, float blendIn, float blendOut, float weight)
 {
@@ -2579,9 +2579,8 @@ int KartDriver::ShowCannonAmmo(int index) {
     return 1;
 }
 
-/* 0x8003DCD4: true if from->to points behind the kart: its XZ cosine
- * with the kart's forward axis is below -0.4 (more than about 114 degrees
- * apart). */
+/* True if from->to points behind the kart: its XZ cosine with the kart's
+ * forward axis is below -0.4 (more than about 114 degrees apart). */
 unsigned char KartDriver::IsBehind(Vec *from, Vec *to) {
     float(*m)[4] = GetKartRootMtx();
     Vec fwd;

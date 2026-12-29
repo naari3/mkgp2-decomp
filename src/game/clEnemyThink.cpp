@@ -163,7 +163,7 @@ clEnemyThink::~clEnemyThink() {
     }
 }
 
-/* 0x801E8140: per-frame update with a profiler slot */
+/* Per-frame update with a profiler slot */
 void clEnemyThink::TimedUpdate() {
     ScopedTimer timer(METRIC_ENEMY);
     Update();
@@ -192,13 +192,13 @@ static void TransformPoint(const Matrix44 &mat, float x, float y, float z, Vec &
     *dst++ = mat.m[3][2] + (z * mat.m[2][2] + (x * mat.m[0][2] + y * mat.m[1][2]));
 }
 
-/* 0x801E6ED4: a computer kart's frame: the posture and drive step set the
- * speed range, yaw bias and whether it may turn; warp zones are taken (on
- * Yoshi Island any, elsewhere only the one of the kart's lap segment); then
- * movement, collisions, the model matrix (posture rotation, drive scale,
- * ground orientation, posture lift, all 1.2 times larger) and the collision
- * box. Bug: the debug line's arguments are out of order (speed is printed
- * from the path number); it is never shown in this build. */
+/* A computer kart's frame: the posture and drive step set the speed range,
+ * yaw bias and whether it may turn; warp zones are taken (on Yoshi Island
+ * any, elsewhere only the one of the kart's lap segment); then movement,
+ * collisions, the model matrix (posture rotation, drive scale, ground
+ * orientation, posture lift, all 1.2 times larger) and the collision box.
+ * Bug: the debug line's arguments are out of order (speed is printed from the
+ * path number); it is never shown in this build. */
 void clEnemyThink::Update() {
     if (!path) {
         return;
@@ -447,7 +447,7 @@ void clEnemyThink::SetMatrixYaw(float v) {
 }
 }
 
-/* 0x801E68B4: an item hits this kart */
+/* An item hits this kart */
 unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     ItemEffectBus *bus = driver->itemBus;
     int item = itemObj->kind;
@@ -497,7 +497,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     return 1;
 }
 
-/* 0x801E66B4: pushed by another kart */
+/* Pushed by another kart */
 unsigned char clEnemyThink::Collide(KartDriver *other) {
     float (*m)[4];
     if (!other) {
@@ -596,7 +596,7 @@ extern "C" {
 unsigned char clEnemyThink::IsItemIdle() { return ItemDegu(this)->IsIdle(); }
 }
 
-/* 0x801E5B50: item effect timers */
+/* Item effect timers */
 void clEnemyThink::UpdateItemEffects() {
     if (!item.get()) {
         return;
