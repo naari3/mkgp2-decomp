@@ -28,11 +28,11 @@ int g_brakeRange;
 }
 
 RawButtonMap kRawGameMap_Raw0[5] = {
-    { 0x200, 0x8400 },
-    { 0x8000, 0x40 },
-    { 0x4000, 0x80 },
-    { 0x2000, 0x6001 },
-    { 0x1000, 0x6002 }
+    { 0x200, INPUT_ITEM_RED | INPUT_CANCEL },
+    { 0x8000, INPUT_UP },
+    { 0x4000, INPUT_DOWN },
+    { 0x2000, INPUT_ITEM_BLUE | INPUT_ITEM | INPUT_DECIDE },
+    { 0x1000, INPUT_ITEM_BLUE | INPUT_ITEM | INPUT_BUTTON2 }
 };
 
 /* Default analog calibration values. */
