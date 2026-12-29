@@ -154,6 +154,12 @@ void clMessageTask::Draw() {
     }
 }
 
+inline void clMessageTask::SetAlpha(float t) {
+    sprite->alpha = t;
+    unsigned int c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
+    message.SetColor(c);
+}
+
 void clMessageTask::Update() {
     if (done == 1) {
         return;
@@ -162,9 +168,7 @@ void clMessageTask::Update() {
     switch (phase) {
     case 0: {
         float t = (float)timer / 30.0f;
-        sprite->alpha = t;
-        unsigned int c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
-        message.SetColor(c);
+        SetAlpha(t);
         if (timer >= 30) {
             timer = 0;
             phase++;
@@ -179,9 +183,7 @@ void clMessageTask::Update() {
         break;
     case 2: {
         float t = 1.0f - (float)timer / 30.0f;
-        sprite->alpha = t;
-        unsigned int c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
-        message.SetColor(c);
+        SetAlpha(t);
         if (timer >= 30) {
             timer = 0;
             done = 1;
