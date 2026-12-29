@@ -41,6 +41,7 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/ItemKartHoldInline.h"
+#include "game/ItemHitVoice.h"
 
 /* Defined below. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
@@ -173,13 +174,13 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             return;
         }
         case ITEMCOLL_BLOCKED:
-            RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(item));
+            Item_SayBlocked(item, state->driver);
             Item_HitOffKeepTarget(item, &state->target);
             Item_PopUp(item, 0.1f);
             Item_React(item, ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(item));
+            Item_SayDeflected(item, state->driver);
             state->counter = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position,
                                             item->velocity);

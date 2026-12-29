@@ -164,14 +164,14 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_BLOCKED:
-            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+            Item_SayBlocked(self, sub->driver);
             Item_HitOffKeepTarget(self, &sub->target);
             Item_PopUp(self, 0.2f);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_React(self, ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+            Item_SayDeflected(self, sub->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);

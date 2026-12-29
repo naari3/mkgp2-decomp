@@ -223,13 +223,13 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_SayHit(self, sub->driver);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
-            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+            Item_SayBlocked(self, sub->driver);
         }
         Item_EndHit(self, &sub->target, &sub->u00.directHit, collision);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+        Item_SayDeflected(self, sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);

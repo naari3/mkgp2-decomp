@@ -31,6 +31,7 @@
 #include "game/DrawEffectCallbacks.h"
 #include "game/RaceClock.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 
 /* The nazo no tamago (ITEM_NAZO_NO_TAMAGO, it_p_03_mystery_egg.dat), the
  * mystery egg. Held until used, then thrown; it rolls and bounces off walls,
@@ -203,15 +204,15 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, sub->driver);
             }
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+                Item_SayDeflected(self, sub->driver);
             }
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HELD) {
-                RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
+                Item_SayHeld(self, sub->driver);
             }
             if (hit == ITEMCOLL_DEFLECTED && self->subStep == ITEM_TOSS_FLY) {
                 sub->homing = 0;

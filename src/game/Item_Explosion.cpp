@@ -156,11 +156,11 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             Item_SayHit(self, w->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, w->driver);
             }
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
+                Item_SayDeflected(self, w->driver);
             }
         case ITEMCOLL_HELD:
             Item_StrikeAndEnd(self, hit, &w->target);

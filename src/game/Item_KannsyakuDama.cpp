@@ -230,11 +230,11 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             Item_SayHit(self, sub->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, sub->driver);
             }
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+                Item_SayDeflected(self, sub->driver);
             }
             if (self->subStep == ITEM_TOSS_FLY && hit == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;

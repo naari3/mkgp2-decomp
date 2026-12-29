@@ -232,11 +232,11 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             Item_SayHit(self, sub->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, sub->driver);
             }
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HELD) {
-                RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
+                Item_SayHeld(self, sub->driver);
             }
             Item_StrikeAndEnd(self, hit, &sub->target);
             if (hit == ITEMCOLL_HIT) {
@@ -248,7 +248,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             }
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+            Item_SayDeflected(self, sub->driver);
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);

@@ -278,7 +278,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             Item_SayHit(self, w->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, w->driver);
             }
             Item_HitOffKeepTarget(self, &w->target);
             if (hit == ITEMCOLL_HIT) {
@@ -289,7 +289,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
+            Item_SayDeflected(self, w->driver);
             w->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);

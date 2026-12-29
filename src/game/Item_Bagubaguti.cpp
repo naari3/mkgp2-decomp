@@ -157,7 +157,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         Item_SayHit(self, sub->driver);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
-            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+            Item_SayBlocked(self, sub->driver);
         }
         if (collision == ITEMCOLL_HIT) {
             ItemTracker_GetTargetKart(self)->CancelItem();
@@ -168,7 +168,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[1] = 30;
         break;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+        Item_SayDeflected(self, sub->driver);
         sub->u14.angle = Angle_Wrap(DEG_TO_RAD(180.0f) + sub->u14.angle);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;

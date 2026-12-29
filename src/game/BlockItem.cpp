@@ -174,11 +174,11 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
         }
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));
+                Item_SayBlocked(item, context->driver);
             }
         case ITEMCOLL_DEFLECTED:
             if (collision == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemDeflected(context->driver, ItemTracker_GetTargetKart(item));
+                Item_SayDeflected(item, context->driver);
             }
             if (item->subStep == ITEM_TOSS_FLY && collision == ITEMCOLL_DEFLECTED) {
                 context->counter = 0;

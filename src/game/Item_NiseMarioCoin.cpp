@@ -25,6 +25,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 
 extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w);
 
@@ -179,7 +180,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
                                 ItemAlias_HitRemapLookup(self->kind), self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
     case ITEMCOLL_BLOCKED:
         if (hit == ITEMCOLL_BLOCKED) {
-            RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
+            Item_SayBlocked(self, w->driver);
         }
         if (hit == ITEMCOLL_HIT) {
             self->DispatchHit(0, &self->position, 0);
@@ -187,7 +188,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         Item_StopAndReact(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
+        Item_SayDeflected(self, w->driver);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
         break;

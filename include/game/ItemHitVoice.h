@@ -13,4 +13,20 @@ static inline void Item_SayHit(ItemObject *&item, KartDriver *&driver) {
     RaceVoice_OnItemHitKart(driver, ItemTracker_GetTargetKart(item), ItemAlias_HitRemapLookup(item->kind));
 }
 
+
+/* The other kart was shielded. */
+static inline void Item_SayBlocked(ItemObject *&item, KartDriver *&driver) {
+    RaceVoice_OnItemBlocked(driver, ItemTracker_GetTargetKart(item));
+}
+
+/* It was thrown back. */
+static inline void Item_SayDeflected(ItemObject *&item, KartDriver *&driver) {
+    RaceVoice_OnItemDeflected(driver, ItemTracker_GetTargetKart(item));
+}
+
+/* The other kart keeps it. */
+static inline void Item_SayHeld(ItemObject *&item, KartDriver *&driver) {
+    RaceVoice_OnItemHeld(driver, ItemTracker_GetTargetKart(item));
+}
+
 #endif /* GAME_ITEMHITVOICE_H */

@@ -17,6 +17,7 @@
 #include "game/ItemStateInline.h"
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 /* This unit's .data, 0x804220C8..0x80422188. */
 char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_yura2_joint", "item_banana_yura1_joint" };
 
@@ -211,11 +212,10 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         int hit = sub->items[i]->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, sub->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, sub->driver);
             }
             sub->hitKart = ItemTracker_GetTargetKart(sub->items[i]);
             sub->items[i]->DispatchHit(0, 0, 0);
@@ -233,7 +233,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             self->state = ITEM_STATE_DONE;
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+            Item_SayDeflected(self, sub->driver);
             ItemTracker_SetTrackPhase(sub->items[i], 0);
             sub->items[i]->common.timers[0] = 5;
             break;

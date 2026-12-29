@@ -30,6 +30,7 @@
 #include "game/types/SpriteSlot.h"
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 
 /* Defined below. */
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
@@ -154,15 +155,14 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
     collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind));
+        Item_SayHit(self, sub->driver);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
-            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+            Item_SayBlocked(self, sub->driver);
         }
     case ITEMCOLL_HELD:
         if (collision == ITEMCOLL_HELD) {
-            RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
+            Item_SayHeld(self, sub->driver);
         }
         Item_EndHit(self, &sub->target, &sub->u00.directHit, collision);
         if (collision != ITEMCOLL_HELD) {
@@ -172,7 +172,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         Item_React(self, ITEM_REACT_TETHER);
         return;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+        Item_SayDeflected(self, sub->driver);
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
         Item_FlyFreeFor(self, &sub->timers[0], 5);

@@ -38,6 +38,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemSmokeInline.h"
 #include "game/ItemKartHoldInline.h"
+#include "game/ItemHitVoice.h"
 
 /* Defined below. */
 extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
@@ -324,20 +325,19 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         collision = item->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT: {
-            RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
-                ItemAlias_HitRemapLookup(item->kind));
+            Item_SayHit(item, context->driver);
         }
         case ITEMCOLL_BLOCKED:
-            if (collision == ITEMCOLL_BLOCKED) RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));
+            if (collision == ITEMCOLL_BLOCKED) Item_SayBlocked(item, context->driver);
         case ITEMCOLL_HELD:
-            if (collision == ITEMCOLL_HELD) RaceVoice_OnItemHeld(context->driver, ItemTracker_GetTargetKart(item));
+            if (collision == ITEMCOLL_HELD) Item_SayHeld(item, context->driver);
             Item_HitOffKeepTarget(item, &context->target);
             if (collision == ITEMCOLL_HIT) { Item_SetStep(item, JIGEN_ON_KART); return; }
             if (collision == ITEMCOLL_BLOCKED) { Recover(item, ITEM_REACT_BLOCKED); return; }
             Recover(item, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_DEFLECTED: {
-            RaceVoice_OnItemDeflected(context->driver, ItemTracker_GetTargetKart(item));
+            Item_SayDeflected(item, context->driver);
             context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
             Item_FlyFreeFor(item, &context->timers[2], 5);

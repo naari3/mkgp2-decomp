@@ -33,6 +33,7 @@
 #include "game/DrawEffectSpriteFx.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 
 /* The bikuri hako (ITEM_BIKURI_HAKO, it_w_04_bikkuri.dat): a surprise box
  * held in the hand, then thrown or dropped. It hovers 8 units above the
@@ -204,11 +205,11 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
-        RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+        Item_SayBlocked(self, sub->driver);
         Item_StopAndReact(self, ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+        Item_SayDeflected(self, sub->driver);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;
