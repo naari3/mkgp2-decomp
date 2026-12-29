@@ -115,7 +115,7 @@ void clResultType00::Leave(unsigned int state) {
             }
             break;
         case RESULT_ENDING:
-            ResultBgm_Play();
+            ClSound_PlayBgm(BGM_SYS_SLT);
             self->state = RESULT_CONTINUE;
             break;
         case RESULT_GAME_OVER:
