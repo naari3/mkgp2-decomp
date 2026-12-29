@@ -41,6 +41,7 @@ extern void Effect_TipFire_Update(DrawEffect *self);
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
 #include "game/RandAngleInline.h"
+#include "game/KartPosition.h"
 
 static float stageFraction(float start, float end, float age) {
     return (age - start) * (1.0f / (end - start));
@@ -156,11 +157,11 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
             self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE3);
             break;
         }
-        Mtx_TransposeToMtx44(inv, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(inv, self->work.driver);
         Mtx44_Inverse_GaussJordan(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
         KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_HEAD);
-        Mtx_TransposeToMtx44(inv2, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(inv2, self->work.driver);
         Mtx44_Inverse_GaussJordan(inv2, inv2);
         Mtx44_TransformVec3(&joint, inv2, joint);
         Vec3_Subtract_DestFirst(&self->vel, &joint, &self->work.offset);
@@ -182,7 +183,7 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
         return;
     }
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
-    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(root, self->work.driver);
     Mtx44_TransformVec3(&self->pos, root, self->work.offset);
     self->scale = self->work.flash.t * self->work.flash.size;
     DrawEffect_PlaceSlotUnturned(self);
@@ -857,7 +858,7 @@ void Effect_BazookaBlast_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    Mtx_TransposeToMtx44(matrix, group->driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(matrix, group->driver);
     Mtx44_TransformVec3(&self->pos, matrix, group->offset);
     for (int i = 0; i < 3; ++i) {
         updateChild(&kBazookaBlastCurves[i], group, self, i);

@@ -28,6 +28,7 @@
 #include "game/FloatStep.h"
 #include "game/RandAngleInline.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartPosition.h"
 
 #define CH (d->children[i])
 
@@ -202,7 +203,7 @@ void Effect_WarioGas_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    Mtx_TransposeToMtx44(matrix, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(matrix, self->work.driver);
     {
         Vec offset = { 0.0f, 10.0f, -10.0f };
         Mtx44_TransformVec3(&self->pos, matrix, offset);
@@ -372,7 +373,7 @@ void Effect_Heart_Update(DrawEffect *self) {
     }
 
     if (self->work.driver != 0) {
-        Mtx_TransposeToMtx44(m, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(m, self->work.driver);
         Vec3_Set(&self->pos, 0.0f, 8.0f, 8.0f);
         Vec2_RotateY(&self->pos, &self->pos, self->work.turn.yaw);
         Mtx44_TransformVec3(&self->pos, m, self->pos);

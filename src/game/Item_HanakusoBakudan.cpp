@@ -22,6 +22,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/KartJointPosition.h"
+#include "game/KartPosition.h"
 
 /* The hanakuso bakudan (ITEM_HANAKUSO_BAKUDAN, it_o_01_hanakuso_bom.dat).
  * Held at the kart's hand joint (KARTJOINT_HAND) until used, then thrown
@@ -191,7 +192,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[0] = 10;
         if (sub->target) {
             Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-            Mtx_TransposeToMtx44(kartMtx, sub->target->GetKartRootMtx());
+            KartDriver_ReadMatrix(kartMtx, sub->target);
             Mtx44_Inverse_GaussJordan(inv, kartMtx);
             Mtx44_TransformVec3(&sub->anchor, inv, self->position);
             Vec3_ScaleXZ(&sub->anchor, &sub->anchor, 6.0f * (1.0f / Vec3_HorizontalMagnitude(&sub->anchor)));
@@ -220,7 +221,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         } else {
             self->sprite.animated = 1;
         }
-        Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
+        KartDriver_ReadMatrix(m, sub->target);
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
     }
     self->EaseScale(1.0f);

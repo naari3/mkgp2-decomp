@@ -44,6 +44,7 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/KartPosition.h"
 
 /* Defined below. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
@@ -333,7 +334,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         item->EaseScale(1.5f * state->target->GetItemSizeFactor());
         Float_StepUp(&state->u14.t, 0.05f, 1.0f);
         Angle_TurnBy(state->u18.angle, 2.0f);
-        Mtx_TransposeToMtx44(m, state->target->GetKartRootMtx());
+        KartDriver_ReadMatrix(m, state->target);
         Mtx44_GetTranslation_ColMajor(&root, m);
         Vec local = { 0.0f, 20.0f, 15.0f };
         Vec2_RotateY(&local, &local, DEG_TO_RAD(60.0f) * sinf(state->u18.angle));

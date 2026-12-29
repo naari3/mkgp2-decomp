@@ -37,6 +37,7 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/KartPosition.h"
 
 /* .rodata 0x803307E8..0x80330D10, after the shared speed table: where the
  * jump seal missile and the cans sit in the hand and on the kart they clamp. */
@@ -326,7 +327,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
     float gy;
     float dist;
 
-    Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
+    KartDriver_ReadMatrix(m, w->target);
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
     Mtx44_TransformVec3(&target, m, sJumpSealClampOffset);
     switch (self->step) {
@@ -498,7 +499,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
     float gy2;
     float dist;
 
-    Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
+    KartDriver_ReadMatrix(m, w->target);
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
     Mtx44_TransformVec3(&target, m, sCansClampOffset);
     switch (self->step) {

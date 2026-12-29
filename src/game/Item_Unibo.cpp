@@ -19,6 +19,7 @@
 #include "game/ItemMotionInline.h"
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartPosition.h"
 
 /* The unibo (ITEM_UNIBO, it_u_05_uni.dat): held in the hand until used
  * (Item_Tick_Unibo); a use (ITEM_LAUNCH_RELEASE) spawns three ITEM_UNIBO_HIT
@@ -119,7 +120,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     Angle_TurnBy(w->u18.angle, -5.0f);
     Vec3_Set(&self->position, 0.0f, 5.0f, 10.0f * w->u14.t);
     Vec2_RotateY(&self->position, &self->position, w->u18.angle);
-    Mtx_TransposeToMtx44(m, w->driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(m, w->driver);
     Mtx44_TransformVec3(&self->position, m, self->position);
     Angle_TurnBy(self->rotation.y, -10.0f);
     self->scale = 0.8f * w->u14.t;

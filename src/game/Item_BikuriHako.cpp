@@ -34,6 +34,7 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartPosition.h"
 
 /* The bikuri hako (ITEM_BIKURI_HAKO, it_w_04_bikkuri.dat): a surprise box
  * held in the hand, then thrown or dropped. It hovers 8 units above the
@@ -134,7 +135,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     Mtx44 m;
     Mtx44 inv;
 
-    Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
+    KartDriver_ReadMatrix(m, sub->target);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Mtx44_Inverse_GaussJordan(inv, m);

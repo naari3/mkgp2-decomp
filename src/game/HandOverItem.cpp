@@ -25,6 +25,7 @@
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/KartPosition.h"
 
 /* The magic hand (ITEM_MAGIC_HAND), step by step: held at the kart's hand
  * until it is used; then it sways ahead of the kart for 600 frames (780 with
@@ -112,7 +113,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         }
         break;
     case ITEM_STEP_THROWN: {
-        Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(m, sub->driver);
         Mtx44_GetTranslation_ColMajor(&pos, m);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:

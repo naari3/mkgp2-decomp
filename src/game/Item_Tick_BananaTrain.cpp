@@ -18,6 +18,7 @@
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartPosition.h"
 /* This unit's .data, 0x804220C8..0x80422188. */
 char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_yura2_joint", "item_banana_yura1_joint" };
 
@@ -284,7 +285,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         if (i != 0 && sub->items[i - 1] != 0) {
             Vec3_Copy(&tgt, &sub->items[i - 1]->position);
         } else {
-            Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
+            KartDriver_ReadMatrix(m, sub->driver);
             Vec3_Set(&tgt, 0.0f, 0.0f, -3.0f);
             { Mtx44_TransformVec3(&tgt, m, tgt); }
         }

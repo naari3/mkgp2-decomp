@@ -52,6 +52,7 @@
 #include "game/DrawEffectScatter.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/KartPosition.h"
 
 /* The effect callbacks of this file, in the order they are first named. */
 void KartFx_Shield_Update(DrawEffect *self);
@@ -734,7 +735,7 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
     if (strength < 0.1f) return;
     signed char kind = 0;
     if (fx->terrain[0] == fx->terrain[1]) kind = fx->terrain[0];
-    Mtx_TransposeToMtx44(base, fx->kart->GetKartRootMtx());
+    KartDriver_ReadMatrix(base, fx->kart);
     Mtx44_GetTranslation_ColMajor(&position, base);
     switch (kind) {
     case TERRAIN_ROAD: case TERRAIN_SAND: case TERRAIN_MUD:
@@ -807,7 +808,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
     Vec side;
     Vec pos;
 
-    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(root, self->work.driver);
     Mtx44_GetTranslation_ColMajor(&trans, root);
 
     switch (self->state) {
@@ -903,7 +904,7 @@ void KartFx_WaterTip_Update(DrawEffect *self)
     Vec origin;
     float yaw;
 
-    Mtx_TransposeToMtx44(kart, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(kart, self->work.driver);
     Mtx44_GetTranslation_ColMajor(&origin, kart);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -971,7 +972,7 @@ void KartFx_WaterRing_Update(DrawEffect *self)
     }
     self->work.swell.grow += self->work.swell.rate;
     self->scale = self->work.swell.base * self->work.swell.grow;
-    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(root, self->work.driver);
     Matrix4_Identity(local);
     Mtx44_Scale_Uniform(self->scale, local, local);
     Matrix4_PreMultiplyTranslation(0.0f, 2.0f, 0.0f, local, local);
@@ -1150,7 +1151,7 @@ void KartFx_Smoke_Update(DrawEffect *self)
     Vec pos;
 
     if (self->work.driver != 0) {
-        Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(root, self->work.driver);
         Mtx44_TransformVec3(&kartPos, root, g_smokeSparkOffset);
     }
 
@@ -1497,7 +1498,7 @@ void KartFx_SideWater_Update(DrawEffect *self)
             self->slot.visible = 0;
             return;
         }
-        Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(root, self->work.driver);
         Matrix4_Identity(scale);
         Mtx44_Scale_PerAxis(scale, scale, 1.0f, height * self->work.flame.height, 1.0f);
         Matrix4_Multiply(root, scale, root);
@@ -1515,7 +1516,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
     float kart[4][4];
     Vec origin;
 
-    Mtx_TransposeToMtx44(kart, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(kart, self->work.driver);
     Mtx44_GetTranslation_ColMajor(&origin, kart);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1617,7 +1618,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
             self->work.spark.size *= 0.1f;
             break;
         }
-        Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(root, self->work.driver);
         Mtx44_GetTranslation_ColMajor(&trans, root);
         yaw = Mtx44_GetYawOfPosZ(root);
         if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
@@ -1726,7 +1727,7 @@ void KartFx_Mud_Update(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->work.offset);
     Vec3_Scale(self->work.driver->GetBoostFxSizeFactor(), &self->pos, &self->pos);
     Vec2_RotateX(&self->pos, &self->pos, self->work.orbit.angle);
-    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(root, self->work.driver);
     Mtx44_TransformVec3(&self->pos, root, self->pos);
     Mtx44_GetTranslation_ColMajor(&trans, root);
     Vec3_Subtract_DestFirst(&self->pos, &self->pos, &trans);
@@ -1794,7 +1795,7 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
     } else DrawEffect_HideInFirstPerson(self, self->work.driver);
 
     if (self->slot.visible && self->work.driver != 0) {
-        Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(root, self->work.driver);
         Matrix4_Identity(rot);
         Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), rot, rot);
         Matrix4_Multiply(root, rot, root);
@@ -1834,7 +1835,7 @@ void KartFx_GrassBehind_Update(DrawEffect *self)
         float y;
         float z;
 
-        Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(root, self->work.driver);
         x = 5.0f * self->work.offset.x;
         y = self->work.offset.y;
         z = self->work.offset.z - 12.0f;
@@ -1861,7 +1862,7 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
     float sx;
     float yaw;
 
-    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(root, self->work.driver);
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1943,7 +1944,7 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
 
     KartFxState *payload = KartFx_StateOf(self->work.children[0]);
 
-    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(root, self->work.driver);
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
@@ -2027,7 +2028,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     Vec3_Lerp(&center, first, second, 0.5f);
     center.y -= 2.0f;
     if (self->variant != 0) {
-        Mtx_TransposeToMtx44(offsetMatrix, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(offsetMatrix, self->work.driver);
         Mtx44_GetTranslation_ColMajor(&translation, offsetMatrix);
         Vec offset = { 0.0f, 0.0f, -7.0f };
         Mtx44_TransformVec3(&offset, offsetMatrix, offset);
@@ -2035,7 +2036,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
         Vec3_Add_DestFirst(&center, &center, &offset);
     }
     if (self->state == DRAWEFFECT_STATE_SETUP) {
-        Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(root, self->work.driver);
         self->rot.x = Mtx44_GetPitchOfPosZ(root);
         self->rot.y = Mtx44_GetYawOfPosZ(root);
         self->rot.z = Mtx44_GetPitchOfNegX(root);
@@ -2409,7 +2410,7 @@ void KartFx_Swing_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    Mtx_TransposeToMtx44(base, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(base, self->work.driver);
     Matrix4_Identity(local);
     Matrix4_PreMultiplyTranslation(self->work.offset.x, self->work.offset.y, self->work.offset.z, local, local);
     Matrix4_Multiply(base, local, base);
@@ -2432,7 +2433,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
         Mtx44_TransformVec3(&cameraOffset, g_drawEffectCamera.world, cameraOffset);
         Vec3_Subtract_DestFirst(&cameraOffset, &cameraOffset, &g_drawEffectCamera.eye);
         Vec3_Set(&kartOffset, 0.0f, 20.0f, 0.0f);
-        Mtx_TransposeToMtx44(matrix, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(matrix, self->work.driver);
         Mtx44_TransformVec3(&kartOffset, matrix, kartOffset);
         Vec3_Add_DestFirst(&self->pos, &kartOffset, &cameraOffset);
         Mtx44_TransformVec3(&screen, g_drawEffectCamera.view, self->pos);
@@ -2665,7 +2666,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
         }
         self->rot.y = Angle_Wrap(self->rot.y + self->work.steer.spin);
     }
-    Mtx_TransposeToMtx44(base, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(base, self->work.driver);
     Matrix4_Identity(rotation);
     Matrix4_PreMultiplyRotY(self->rot.y, rotation, rotation);
     Matrix4_Multiply(base, rotation, base);
@@ -2710,7 +2711,7 @@ void KartFx_ElecAura_Update(DrawEffect *self) {
     if (self->work.flags[0]) {
         DrawEffect_HideInFirstPerson(self, self->work.driver);
     } else self->slot.visible = 0;
-    Mtx_TransposeToMtx44(base, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(base, self->work.driver);
     Matrix4_Identity(transform);
     Matrix4_PreMultiplyTranslation(0.0f, 8.0f, 0.0f, transform, transform);
     Matrix4_Multiply(base, transform, base);
@@ -2856,7 +2857,7 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
         Vec3_Set(&self->slot.color, 0.5f, 0.5f, 0.5f);
         self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        Mtx_TransposeToMtx44(matrix, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(matrix, self->work.driver);
         Mtx44_TransformVec3(&self->pos, matrix, self->work.offset);
         Mtx44_GetTranslation_ColMajor(&translation, matrix);
         Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &translation);
@@ -3628,9 +3629,9 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
         if (self->variant != 0) {
             self->vel.x *= -1.0f;
         }
-        Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(root, self->work.driver);
         Mtx44_GetTranslation_ColMajor(&trans, root);
-        Mtx_TransposeToMtx44(inv, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(inv, self->work.driver);
         Mtx44_Inverse_GaussJordan(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
         self->work.offset.z -= 3.0f;
@@ -3662,7 +3663,7 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.003f;
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
-    Mtx_TransposeToMtx44(m, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(m, self->work.driver);
     Mtx44_TransformVec3(&self->pos, m, self->work.offset);
     self->rot.z = Angle_Wrap(self->rot.z + self->work.piece.spin);
     self->scale = 3.0f * (self->work.piece.grow * self->work.piece.size);
@@ -3693,7 +3694,7 @@ void Effect_OilSplash_Update(DrawEffect *self)
         Vec3_Set(&self->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.8f, 1.2f));
         Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(-50.0f, -45.0f)));
         Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f + Rand_RangeFloat(-10.0f, 10.0f)));
-        Mtx_TransposeToMtx44(m, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(m, self->work.driver);
         Mtx44_TransformVec3(&self->vel, m, self->vel);
         Mtx44_GetTranslation_ColMajor(&origin, m);
         Vec3_Subtract_DestFirst(&self->vel, &self->vel, &origin);
@@ -3856,7 +3857,7 @@ void Effect_FreezeKart_Update(DrawEffect *self)
             self->slot.alpha = 0.0f;
         }
     }
-    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(root, self->work.driver);
     Matrix4_Identity(scale);
     Mtx44_Scale_PerAxis(scale, scale, g_itemStatusScales[self->variant].x, g_itemStatusScales[self->variant].y,
                         g_itemStatusScales[self->variant].z);
@@ -3903,7 +3904,7 @@ void Effect_ItemSeal_Update(DrawEffect *self)
         self->slot.visible = 0;
     }
     if (self->slot.visible) {
-        Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(root, self->work.driver);
         FollowMatrix(self, root);
     }
     DrawEffect_HideInFirstPerson(self, self->work.driver);
@@ -4094,7 +4095,7 @@ void Effect_ChangeSmoke_Update(DrawEffect *self)
     }
 
     self->scale = 4.0f * self->work.driver->GetItemSizeFactor();
-    Mtx_TransposeToMtx44(m, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(m, self->work.driver);
     Vec3_Set(&off, 0.0f, 5.0f, 0.0f);
     Mtx44_TransformVec3(&world, m, off);
     Vec3_Subtract_DestFirst(&off, &world, &g_drawEffectCamera.eye);
@@ -4133,7 +4134,7 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
         self->Free();
         return;
     }
-    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(root, self->work.driver);
     if (self->work.flags[0]) {
         Vec2_RotateY(&r, &self->work.offset, DEG_TO_RAD(180.0f * self->work.flash.t));
     } else {
@@ -4193,7 +4194,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
         return;
     }
     self->work.offset.y += 1.0f;
-    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+    KartDriver_ReadMatrix(root, self->work.driver);
     Mtx44_GetTranslation_ColMajor(&trans, root);
     if (0.0f == self->work.starTrail.reach) {
         Vec3_Copy(&follow, &trans);

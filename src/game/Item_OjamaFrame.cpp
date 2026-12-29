@@ -41,6 +41,7 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/KartPosition.h"
 
 /* Defined below. */
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub);
@@ -277,7 +278,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float t = sinf(2.0f * sub->u14.angle);
     v.y = 5.0f * t + 5.0f;
     v.z = 10.0f * sinf(sub->u14.angle);
-    Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
+    KartDriver_ReadMatrix(m, sub->target);
     Mtx44_TransformVec3(&self->position, m, v);
     self->EaseScale(2.0f);
 }

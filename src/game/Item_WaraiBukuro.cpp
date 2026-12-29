@@ -39,6 +39,7 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/KartPosition.h"
 
 static const Vec sScaleInit = { 1.0f, 1.0f, 1.0f };
 
@@ -353,7 +354,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     float startMag;
     float mag;
 
-    Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
+    KartDriver_ReadMatrix(m, w->target);
     Mtx44_GetTranslation_ColMajor(&root, m);
     int boost = 0;
     ItemEffectBus *bus = w->target->itemBus;

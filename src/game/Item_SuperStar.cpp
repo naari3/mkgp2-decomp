@@ -19,6 +19,7 @@
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
+#include "game/KartPosition.h"
 
 /* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
 unsigned int g_superStarModelIndex = ITEMMODEL_IT_W_06_MICROPHONE;
@@ -52,7 +53,7 @@ static void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offset
         self->sprite.alpha = 1.0f;
         if (sub->driver) {
             float m[4][4];
-            Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
+            KartDriver_ReadMatrix(m, sub->driver);
             Mtx44_Inverse_GaussJordan(m, m);
             Mtx44_TransformVec3(&sub->anchor, m, self->position);
         }
@@ -161,7 +162,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->driver) {
         Vec3_Copy(&v, &sub->anchor);
         v.y += sub->u14.height;
-        Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(m, sub->driver);
         Mtx44_TransformVec3(&self->position, m, v);
         self->rotation.y = Angle_Wrap(sub->u18.f + (DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(m)));
     }

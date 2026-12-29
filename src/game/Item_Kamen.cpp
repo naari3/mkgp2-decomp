@@ -42,6 +42,7 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/KartPosition.h"
 
 /* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
  * in versus mode, else a random one). Held until used, then thrown (speed
@@ -243,7 +244,7 @@ static void PlaySE(ItemObject *self) {
 
 static void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
     float kartMtx[4][4];
-    Mtx_TransposeToMtx44(kartMtx, sub->target->GetKartRootMtx());
+    KartDriver_ReadMatrix(kartMtx, sub->target);
     Mtx44_TransformVec3(&self->position, kartMtx, sub->anchor);
 }
 
@@ -270,7 +271,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         Item_Stop(self);
         sub->u14.t = 0.0f;
-        Mtx_TransposeToMtx44(kartMtx, sub->target->GetKartRootMtx());
+        KartDriver_ReadMatrix(kartMtx, sub->target);
         Mtx44_Inverse_GaussJordan(kartMtx, kartMtx);
         Mtx44_TransformVec3(&sub->anchor, kartMtx, self->position);
         self->step++;

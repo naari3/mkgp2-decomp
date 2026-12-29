@@ -55,6 +55,7 @@
 #include "game/DrawEffectScatter.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/KartPosition.h"
 
 /* The items currently registered against a kart, with per-kind counters. */
 typedef struct ItemHitEntry {
@@ -685,7 +686,7 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
     float inv[4][4];
     Vec v;
     Vec3_Copy(&v, &world);
-    Mtx_TransposeToMtx44(m, kart->GetKartRootMtx());
+    KartDriver_ReadMatrix(m, kart);
     Mtx44_Inverse_GaussJordan(inv, m);
     Mtx44_TransformVec3(&v, inv, v);
     v.x = 0.0f;
@@ -805,7 +806,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     pos.y += -1.5f * item->scale;
     Vec3_Copy(&item->position, &pos);
     Vec3_Copy(&item->rotation, &rot);
-    Mtx_TransposeToMtx44(root, kart->GetKartRootMtx());
+    KartDriver_ReadMatrix(root, kart);
     Vec rootPos;
     Mtx44_GetTranslation_ColMajor(&rootPos, root);
     Vec handPos;
@@ -1061,7 +1062,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
         }
         effect = DrawEffect_SpawnDirect(Effect_BazookaBlast_Update);
         if (effect != 0) {
-            Mtx_TransposeToMtx44(inverseMatrix, common.driver->GetKartRootMtx());
+            KartDriver_ReadMatrix(inverseMatrix, common.driver);
             Mtx44_Inverse_GaussJordan(inverseMatrix, inverseMatrix);
             Mtx44_TransformVec3(&effect->work.offset, inverseMatrix, position);
             effect->work.driver = common.driver;
@@ -1129,7 +1130,7 @@ void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
             if (excluded != 0 && excluded == driver) {
                 continue;
             }
-            Mtx_TransposeToMtx44(matrix.m, driver->GetKartRootMtx());
+            KartDriver_ReadMatrix(matrix.m, driver);
             Vec position = { 0.0f, 5.0f, 0.0f };
             Mtx44_TransformVec3(&position, matrix.m, position);
             if (Vec3_Distance(&this->position, &position) < radius) {
@@ -1211,7 +1212,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         }
         factor = Item_HeldScaleForChara(item->common.driver->chara);
         item->scale = scale * factor;
-        Mtx_TransposeToMtx44(root, item->common.driver->GetKartRootMtx());
+        KartDriver_ReadMatrix(root, item->common.driver);
         Vec rootPos;
         Mtx44_GetTranslation_ColMajor(&rootPos, root);
         Vec handPos;
@@ -1359,7 +1360,7 @@ inline void ItemObject::ClampLaunchPosition(KartDriver *kart, Vec position,
 float matrix[4][4], float inverse[4][4]) {
     Vec localPosition;
     Vec3_Copy(&localPosition, &position);
-    Mtx_TransposeToMtx44(matrix, kart->GetKartRootMtx());
+    KartDriver_ReadMatrix(matrix, kart);
     Mtx44_Inverse_GaussJordan(inverse, matrix);
     Mtx44_TransformVec3(&localPosition, inverse, localPosition);
     localPosition.x = 0.0f;

@@ -33,6 +33,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 #include "game/ItemReactInline.h"
+#include "game/KartPosition.h"
 
 /* The pakkun flower tick addresses its joints relative to this table. */
 const PaceKey g_pakkunHandPaceKeys = {
@@ -464,7 +465,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
                     Vec pos;
                     KartDriver *kart = slot->ownerKart;
 
-                    Mtx_TransposeToMtx44(m, kart->GetKartRootMtx());
+                    KartDriver_ReadMatrix(m, kart);
                     Mtx44_GetTranslation_ColMajor(&pos, m);
                     float yaw = Mtx44_GetYawOfPosZ(m);
                     Angle_Wrap(Vec3_HorizontalYawTo(&pos, &hand->position) - yaw);
