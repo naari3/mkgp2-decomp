@@ -65,6 +65,7 @@
 #include "game/speed_curves.h"
 #include "game/Scene3D.h"
 #include "game/DrawManagerFrame.h"
+#include "game/RaceFrame.h"
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
@@ -425,10 +426,7 @@ clGameTimeAttack::~clGameTimeAttack()
         HsdRef_Unref(g_taShadowLight);
         g_taShadowLight = 0;
     }
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    GetRaceContextPtr()->ClearSlots();
-    ClRomTable_PurgeAll();
+    Race_FreeObjects();
     lakitu = 0;
     jyugemuFlag = 0;
     jyugemuReverse = 0;
@@ -438,10 +436,7 @@ clGameTimeAttack::~clGameTimeAttack()
     scene = 0;
     environment = 0;
     g_taItemIcon = 0;
-    SetPlayerCarObject(0);
-    teSingleton<clItemBoxManager>::DeleteInstance();
-    CoinSystem_Shutdown();
-    g_raceCamera = 0;
+    Race_FreePlayerAndCoins();
     AutoDrivePath_Free();
     SceneLights_Reset();
     teSingleton<clScreenEffect>::DeleteInstance();
@@ -741,28 +736,15 @@ void clGameTimeAttack::Draw()
             AutoDrive_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            CoinRows_DrawTimed();
-            teSingleton<clItemBoxManager>::GetInstance()->Draw();
-            DrawManager_FlushFrame();
-            environment->RenderSubsystemPass4_Timed();
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
+            Race_DrawCoinsAndTransparent(environment);
             hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_taItemIcon != 0) {
                 g_taItemIcon->Draw();
             }
             hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15 | g_hudPartMask16);
-            for (int i = 0; i < 8; i++) {
-                KartDriver *kart = RaceSlot_GetDriverPtr(i);
-                if (kart != 0) {
-                    kart->UpdateHomingMarker();
-                    kart->DrawHomingMarker();
-                }
-            }
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
-            scene->Render();
+            Race_DrawHomingMarkers();
+            Race_FinishScene(scene);
         }
         hud->DrawAll();
         HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);

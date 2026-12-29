@@ -112,6 +112,7 @@
 #include "game/SceneDrawInline.h"
 #include "sysdolphin/baselib/random.h"
 #include "game/DrawManagerFrame.h"
+#include "game/RaceFrame.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[CAR_SLOTS];
@@ -522,10 +523,7 @@ clGameBattle::~clGameBattle() {
             HsdRef_Unref(g_vsShadowLight);
             g_vsShadowLight = 0;
         }
-        ItemObjectManager_Reset();
-        VfxSlotMgr_Shutdown();
-        GetRaceContextPtr()->ClearSlots();
-        ClRomTable_PurgeAll();
+        Race_FreeObjects();
         lakitu = 0;
         flag = 0;
         reverseFlag = 0;
@@ -533,10 +531,7 @@ clGameBattle::~clGameBattle() {
         g_vsPathManager = 0;
         scene = 0;
         environment = 0;
-        SetPlayerCarObject(0);
-        teSingleton<clItemBoxManager>::DeleteInstance();
-        CoinSystem_Shutdown();
-        g_raceCamera = 0;
+        Race_FreePlayerAndCoins();
         teSingleton<clScreenEffect>::DeleteInstance();
         AutoDrivePath_Free();
         SceneLights_Reset();
@@ -1157,11 +1152,7 @@ void clGameBattle::Draw()
                 }
             }
             g_carObjects[g_vsMyPcb]->Render(0);
-            CoinRows_DrawTimed();
-            teSingleton<clItemBoxManager>::GetInstance()->Draw();
-            DrawManager_FlushFrame();
-            environment->RenderSubsystemPass4_Timed();
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
+            Race_DrawCoinsAndTransparent(environment);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);
             if (IsRaceStarted() == 1) {
                 hud->DrawMasked(g_hudPartMask0);
@@ -1173,10 +1164,7 @@ void clGameBattle::Draw()
             hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
             hud->DrawMasked(g_hudPartMask12);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
-            scene->Render();
+            Race_FinishScene(scene);
         }
         hud->DrawMasked(g_hudPartMask16);
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
