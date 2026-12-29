@@ -146,7 +146,7 @@ DemoRace::DemoRace(int demo, int record) {
     g_longRoundFlag = demoEntries[index].round;
     SetReverseRoundFlag(demoEntries[index].reverse);
     g_courseVariantIdx = demoEntries[index].variant;
-    g_roundIndex = 0;
+    g_roundIndex = ROUND_INDEX_FIRST;
     g_roundItemChoices[0] = 0x3d;
     g_roundItemChoices[1] = 0x2b;
     g_roundItemChoices[2] = 0x32;
@@ -211,7 +211,7 @@ DemoRace::DemoRace(int demo, int record) {
     g_raceCamera = shadow;
     GetRaceContextPtr()->ClearSlots();
     ProcessSystemTick(0);
-    if (g_cupId == CUP_RB && g_roundIndex == 0) clItemBoxManager_GetOrCreate(0);
+    if (g_cupId == CUP_RB && g_roundIndex == ROUND_INDEX_FIRST) clItemBoxManager_GetOrCreate(0);
     else clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
     ProcessSystemTick(0);
     CoinSystem_Init(0, 2);

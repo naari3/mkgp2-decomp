@@ -135,7 +135,7 @@ inline void clCSPartsChallenge::OpenPedal() {
     if (pedal) {
         pedal->Finish();
     }
-    pedal = clMnPedalSprTask_Create(1, obj, 0);
+    pedal = clMnPedalSprTask_Create(PEDALS_SKIP, obj, 0);
     pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 

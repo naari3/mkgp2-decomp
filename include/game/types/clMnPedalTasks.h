@@ -20,6 +20,17 @@ struct clMnPedalFontLeft;
 struct clMnPedalFontRight;
 struct clMnHandleFont;
 
+/* What the pedals do, for the caption under them: the accelerator's on the
+ * right for the first three, the brake's on the left for the others. */
+enum PedalPrompt {
+    PEDALS_OK,     /* RES_SEL_CAPTION_OK, and so on */
+    PEDALS_SKIP,
+    PEDALS_DONE,
+    PEDALS_CANCEL,
+    PEDALS_BACK,
+    PEDALS_ERASE
+};
+
 /* Sprite overlay drawn on top of clMnPedalSprTask (types 0..2). */
 struct clMnPedalFontRight {
     void Draw();

@@ -80,7 +80,7 @@ clFlowGpPlease::clFlowGpPlease() {
     panel = new nsMenuUtil::clSpriteNode(320.0f, 90.0f, Cup_GetNameSprite(g_cupId), 7, 20);
     FadeNodeIn(panel);
     list.push_back(panel);
-    if (g_roundIndex >= 4) {
+    if (g_roundIndex >= ROUND_INDEX_URA_FIRST) {
         panel->tracks[3].SetAll(350.0f, 350.0f, 1.0e39f, 0.0f, 350.0f);
         panel = new nsMenuUtil::clSpriteNode(220.0f, 90.0f, RES_CARDINFO_URA_STAR, 7, 20);
         FadeNodeIn(panel);

@@ -324,9 +324,9 @@ void clMnPedalFontRight::Draw() {
     float offY = -4.0f * s;
     offX = 0.0f;
     int res = RES_SEL_CAPTION_OK;
-    if (type == 1) {
+    if (type == PEDALS_SKIP) {
         res = RES_SEL_CAPTION_SKIP;
-    } else if (type == 2) {
+    } else if (type == PEDALS_DONE) {
         res = RES_SEL_CAPTION_DONE;
     }
     if (res == RES_SEL_CAPTION_CANCEL) {
@@ -353,7 +353,7 @@ void clMnPedalFontRight::Draw() {
         counter = 0;
     }
     bool repeat = 0;
-    if (type == 0 || type == 1 || type == 2) {
+    if (type == PEDALS_OK || type == PEDALS_SKIP || type == PEDALS_DONE) {
         repeat = 1;
     }
     fade->Step();
@@ -418,7 +418,7 @@ void clMnPedalFontLeft::Draw() {
     int type;
     bool visible = 0;
     type = this->type;
-    if (type == 3 || type == 4 || type == 5) {
+    if (type == PEDALS_CANCEL || type == PEDALS_BACK || type == PEDALS_ERASE) {
         visible = 1;
     }
     ResCtrl ctrl;
@@ -428,9 +428,9 @@ void clMnPedalFontLeft::Draw() {
     float offY = -4.0f * s;
     offX = 0.0f;
     int res = RES_SEL_CAPTION_CANCEL;
-    if (type == 4) {
+    if (type == PEDALS_BACK) {
         res = RES_SEL_CAPTION_BACK;
-    } else if (type == 5) {
+    } else if (type == PEDALS_ERASE) {
         res = RES_SEL_CAPTION_ERASE;
     }
     if (res == RES_SEL_CAPTION_CANCEL) {
@@ -539,7 +539,7 @@ void clMnPedalSprTask::Update() {
     type = this->type;
     count = counter;
     switch (type) {
-    case 0:
+    case PEDALS_OK:
         for (int i = 0; i < 14; i++) {
             if (count < kPedalAnimSteps[i].threshold) {
                 break;
@@ -547,9 +547,9 @@ void clMnPedalSprTask::Update() {
             res = kPedalAnimSteps[i].resId;
         }
         break;
-    case 3:
-    case 4:
-    case 5:
+    case PEDALS_CANCEL:
+    case PEDALS_BACK:
+    case PEDALS_ERASE:
         for (int i = 0; i < 14; i++) {
             if (count < kPedalAnimSteps[i].threshold) {
                 break;
@@ -557,7 +557,7 @@ void clMnPedalSprTask::Update() {
             res = kPedalAnimSteps[i].resId;
         }
         break;
-    case 1:
+    case PEDALS_SKIP:
         for (int i = 0; i < 14; i++) {
             if (count < kPedalAnimSteps[i].threshold) {
                 break;
@@ -565,7 +565,7 @@ void clMnPedalSprTask::Update() {
             res = kPedalAnimSteps[i].resId;
         }
         break;
-    case 2:
+    case PEDALS_DONE:
         for (int i = 0; i < 14; i++) {
             if (count < kPedalAnimSteps[i].threshold) {
                 break;
@@ -629,7 +629,7 @@ void clMnPedalSprTask::Update() {
         int limit = 60;
         counter++;
         int c = counter;
-        if (type == 3 || type == 4 || type == 5) {
+        if (type == PEDALS_CANCEL || type == PEDALS_BACK || type == PEDALS_ERASE) {
             limit = 120;
         }
         if (c >= limit) {

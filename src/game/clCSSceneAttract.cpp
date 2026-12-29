@@ -1074,8 +1074,16 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
 
 #include "game/types/KartVisual.h"
 
+/* What a SceneCacheEntry holds. */
+enum CachedKind {
+    CACHED_MODEL,   /* clNormal3D */
+    CACHED_CAMERA,  /* clCamera */
+    CACHED_ACAMERA, /* clACamera */
+    CACHED_LIGHTS   /* LObjList */
+};
+
 struct SceneCacheEntry {
-    unsigned int key;  /* id | type << 29 */
+    unsigned int key;  /* id | CachedKind << 29 */
     int refCount;
     void *obj;
 };
@@ -1441,6 +1449,13 @@ public:
     Sprite *sprite;
 };
 
+/* The steps of the two NamCam pages (state). */
+enum NamcamPageStep {
+    NAMCAM_SHOW,    /* fades in and stays 600 frames */
+    NAMCAM_SYNC,    /* until the linked cabinets are as far */
+    NAMCAM_FADE_OUT
+};
+
 /* The keyed NamCam page: the camera picture with a banner and a
  * scrolling ticker. */
 class clCSPartsNamcam2 : public clCSSceneAttract::clTaskInterface {
@@ -1461,6 +1476,20 @@ public:
     Sprite *banner;
     Sprite *ticker;     /* the scrolling text line (region-specific sprite) */
     float width;        /* the ticker's length in pixels */
+};
+
+/* The logos clCSPartsRogo2 shows (which). */
+enum RogoLogo {
+    LOGO_NINTENDO,
+    LOGO_BNG_NAME,
+    LOGO_NAMCO,
+    LOGO_BNG
+};
+/* What the board ids under the logo do (state). */
+enum RogoText {
+    ROGO_FADE_IN,
+    ROGO_HOLD,
+    ROGO_FADE_OUT /* after 180 frames */
 };
 
 class clCSPartsRogo2 : public clCSSceneAttract::clTaskInterface {
@@ -1678,7 +1707,7 @@ inline void clCSPartsNamcam::Update() {
     }
     float fade = g_attractFadeFrames;
     switch (state) {
-    case 0:
+    case NAMCAM_SHOW:
         t += 1.0f;
         if (t < fade) {
             alpha = Saturate<float>(1.0f - t / fade, 0.0f, 1.0f);
@@ -1687,18 +1716,18 @@ inline void clCSPartsNamcam::Update() {
         }
         if (t >= 600.0f) {
             SetSyncTarget(5);
-            state = 1;
+            state = NAMCAM_SYNC;
             t = 0.0f;
         }
         break;
-    case 1:
+    case NAMCAM_SYNC:
         alpha = 0.0f;
         if (PcbSync_AllKartsInValidSelectState()) {
-            state = 2;
+            state = NAMCAM_FADE_OUT;
             t = 0.0f;
         }
         break;
-    case 2:
+    case NAMCAM_FADE_OUT:
         t += 1.0f;
         alpha = Saturate<float>(t / fade, 0.0f, 1.0f);
         if (t >= fade) {
@@ -2796,16 +2825,16 @@ inline void SprScene::FreeScenes() {
         void *obj = n.obj;
         if (obj != 0) {
             switch (n.key >> 29) {
-            case 0:
+            case CACHED_MODEL:
                 delete (clNormal3D *)obj;
                 break;
-            case 1:
+            case CACHED_CAMERA:
                 delete (clCamera *)obj;
                 break;
-            case 2:
+            case CACHED_ACAMERA:
                 delete (clACamera *)obj;
                 break;
-            case 3:
+            case CACHED_LIGHTS:
                 delete (LObjList *)obj;
                 break;
             default:
@@ -3600,13 +3629,13 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     state = st;
     timer = 0;
     switch (st) {
-    case 0:
+    case ROGO_FADE_IN:
         alpha = 0.0f;
         break;
-    case 1:
+    case ROGO_HOLD:
         alpha = 1.0f;
         break;
-    case 2:
+    case ROGO_FADE_OUT:
         alpha = 1.0f;
         break;
     }
@@ -3622,15 +3651,15 @@ void clCSPartsRogo2::Update() {
     }
     timer++;
     switch (state) {
-    case 0:
+    case ROGO_FADE_IN:
         alpha += 1.0f / 60.0f;
         if (1.0f < alpha) {
             alpha = 1.0f;
         }
         break;
-    case 1:
+    case ROGO_HOLD:
         break;
-    case 2:
+    case ROGO_FADE_OUT:
         if (timer > 180) {
             alpha -= 1.0f / 60.0f;
             if (alpha < 0.0f) {
@@ -3764,7 +3793,7 @@ void clCSPartsNamcam2::Update() {
     }
     float fade = g_attractFadeFrames;
     switch (state) {
-    case 0:
+    case NAMCAM_SHOW:
         t += 1.0f;
         if (t < fade) {
             alpha = Saturate<float>(1.0f - t / fade, 0.0f, 1.0f);
@@ -3773,18 +3802,18 @@ void clCSPartsNamcam2::Update() {
         }
         if (t >= 600.0f) {
             SetSyncTarget(5);
-            state = 1;
+            state = NAMCAM_SYNC;
             t = 0.0f;
         }
         break;
-    case 1:
+    case NAMCAM_SYNC:
         alpha = 0.0f;
         if (PcbSync_AllKartsInValidSelectState()) {
-            state = 2;
+            state = NAMCAM_FADE_OUT;
             t = 0.0f;
         }
         break;
-    case 2:
+    case NAMCAM_FADE_OUT:
         t += 1.0f;
         alpha = Saturate<float>(t / fade, 0.0f, 1.0f);
         if (t >= fade) {
@@ -4100,20 +4129,20 @@ void clCSSceneAttract::Update() {
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
             if (rogoShown) {
-                scene = new clCSPartsRogo2(0, 0);
+                scene = new clCSPartsRogo2(LOGO_NINTENDO, ROGO_FADE_IN);
             } else {
-                scene = new clCSPartsRogo2(0, 1);
+                scene = new clCSPartsRogo2(LOGO_NINTENDO, ROGO_HOLD);
             }
             rogoShown = 1;
             break;
         case ATTRACT_BNG_NAME:
-            scene = new clCSPartsRogo2(1, 0);
+            scene = new clCSPartsRogo2(LOGO_BNG_NAME, ROGO_FADE_IN);
             break;
         case ATTRACT_NAMCO_LOGO:
-            scene = new clCSPartsRogo2(2, 2);
+            scene = new clCSPartsRogo2(LOGO_NAMCO, ROGO_FADE_OUT);
             break;
         case ATTRACT_BNG_LOGO:
-            scene = new clCSPartsRogo2(3, 1);
+            scene = new clCSPartsRogo2(LOGO_BNG, ROGO_HOLD);
             break;
         case ATTRACT_NAMCAM2:
             Frame_PostDrawOverlay();
@@ -4252,15 +4281,14 @@ extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int n
     return new clCSPartsSales(noBgm);
 }
 inline clACamera *SprScene::AcquireACamera(int id) {
-    return (clACamera *)Acquire(id, 2);
+    return (clACamera *)Acquire(id, CACHED_ACAMERA);
 }
 inline LObjList *SprScene::AcquireLights(int id) {
-    return (LObjList *)Acquire(id, 3);
+    return (LObjList *)Acquire(id, CACHED_LIGHTS);
 }
 /* Returns the cached object for (id, type), bumping its reference count, or
- * builds it from g_attractModelFiles[id] and appends it to the cache: type 0
- * clNormal3D, 1 clCamera, 2 clACamera (started), 3 LObjList. Returns 0 if the
- * allocation fails. */
+ * builds it from g_attractModelFiles[id] and appends it to the cache (a
+ * clACamera is started). Returns 0 if the allocation fails. */
 inline void *SprScene::Acquire(unsigned int id, unsigned int type)
 {
     SceneCacheEntry entry;
@@ -4283,19 +4311,19 @@ inline void *SprScene::Acquire(unsigned int id, unsigned int type)
     entry.key = key;
     entry.refCount = 1;
     switch (type) {
-    case 0:
+    case CACHED_MODEL:
         entry.obj = new clNormal3D(g_attractModelFiles[id], 0);
         if (entry.obj == 0) {
             return 0;
         }
         break;
-    case 1:
+    case CACHED_CAMERA:
         entry.obj = new clCamera(g_attractModelFiles[id]);
         if (entry.obj == 0) {
             return 0;
         }
         break;
-    case 2: {
+    case CACHED_ACAMERA: {
         clACamera *scene = new clACamera(g_attractModelFiles[id]);
         entry.obj = scene;
         if (scene == 0) {
@@ -4304,7 +4332,7 @@ inline void *SprScene::Acquire(unsigned int id, unsigned int type)
         scene->Start(0.0f, 1.0f);
         break;
     }
-    case 3:
+    case CACHED_LIGHTS:
         entry.obj = new LObjList(g_attractModelFiles[id], 1);
         if (entry.obj == 0) {
             return 0;
@@ -4318,7 +4346,7 @@ inline void *SprScene::Acquire(unsigned int id, unsigned int type)
     return entry.obj;
 }
 inline clNormal3D *SprScene::AcquireModel(int id) {
-    return (clNormal3D *)Acquire(id, 0);
+    return (clNormal3D *)Acquire(id, CACHED_MODEL);
 }
 inline clCSPartsExplain::clCSPartsExplain()
 {
@@ -4420,31 +4448,31 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *variant)
     CreditMgr_SetActiveSlot(0);
     ClSound_SetAttractMode(1);
     switch (mode) {
-    case 0:
+    case ATTRACTPAGE_SALES:
         scene = clCSPartsSales_Create(1);
         break;
-    case 1:
+    case ATTRACTPAGE_SALES2:
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();
         scene = new clCSPartsSales2(1, (int)variant);
         break;
-    case 2:
-        scene = new clCSPartsRogo2((int)variant, 2);
+    case ATTRACTPAGE_LOGO:
+        scene = new clCSPartsRogo2((int)variant, ROGO_FADE_OUT);
         break;
-    case 3:
+    case ATTRACTPAGE_NAMCAM:
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();
         scene = new clCSPartsNamcam;
         break;
-    case 4:
+    case ATTRACTPAGE_NAMCAM2:
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();
         scene = new clCSPartsNamcam2;
         break;
-    case 5:
+    case ATTRACTPAGE_PLAYDEMO:
         scene = (clTaskInterface *)clCSPartsPlayDemo_Create((int)variant);
         break;
-    case 6:
+    case ATTRACTPAGE_EXPLAIN:
         scene = clCSPartsExplain_Create();
         break;
     }

@@ -354,23 +354,23 @@ void clEFacePolyEffect::Update() {
         break;
     case TYPE_KAMEN:
         switch (state) {
-        case 0:
+        case KAMENFACE_START:
             RiseStart(riseOffset);
             riseOffset.x = 0.0f;
             alpha = 1.0f;
-            state = 1;
+            state = KAMENFACE_RISE;
             timer = 0;
             break;
-        case 1:
+        case KAMENFACE_RISE:
             RiseStep(riseOffset);
             if (++timer >= 40) {
-                state = 2;
+                state = KAMENFACE_HOLD;
                 timer = 0;
                 riseOffset.y = 0.0f;
                 riseOffset.z = 0.0f;
             }
             break;
-        case 2:
+        case KAMENFACE_HOLD:
             if (++timer >= 600) {
                 Clear();
             }
@@ -378,38 +378,38 @@ void clEFacePolyEffect::Update() {
         }
         break;
     case TYPE_HIGE_MISSILE:
-        if (state < 10) {
+        if (state < HIGEFACE_START) {
             UpdDrop();
             if (type == TYPE_NONE) {
-                state = 10;
+                state = HIGEFACE_START;
                 type = TYPE_HIGE_MISSILE;
             }
             break;
         }
         switch (state) {
-        case 10:
+        case HIGEFACE_START:
             RiseStart(pos2);
             anim = 7;
-            state = 11;
+            state = HIGEFACE_RISE;
             break;
-        case 11:
+        case HIGEFACE_RISE:
             RiseStep(pos2);
             FadeIn();
             if (alpha >= 1.0f) {
                 alpha = 1.0f;
-                state = 12;
+                state = HIGEFACE_HOLD;
                 timer = 0;
                 pos2.y = 0.0f;
                 pos2.z = 0.0f;
             }
             break;
-        case 12:
+        case HIGEFACE_HOLD:
             if (++timer >= 600) {
-                state = 13;
+                state = HIGEFACE_END;
                 timer = 0;
             }
             break;
-        case 13:
+        case HIGEFACE_END:
             alpha = 0.0f;
             Clear();
             break;
@@ -573,7 +573,7 @@ void clEFacePolyEffect::UpdSpin() {
 
 /* UpdDrop, then rolls until the kart is no longer struck. */
 void clEFacePolyEffect::UpdSquash() {
-    if (state >= 10) {
+    if (state >= HIGEFACE_START) {
         rot.z += 8.0f;
         if (rot.z >= 360.0f) {
             rot.z -= 360.0f;
@@ -586,7 +586,7 @@ void clEFacePolyEffect::UpdSquash() {
     }
     UpdDrop();
     if (type == TYPE_NONE) {
-        state = 10;
+        state = HIGEFACE_START;
     }
 }
 

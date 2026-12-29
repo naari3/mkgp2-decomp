@@ -73,7 +73,7 @@ void MnPromptPair::ShowPedalForMessage() {
     if (pedal) {
         pedal->Finish();
     }
-    pedal = clMnPedalSprTask_Create(1, layer, 0);
+    pedal = clMnPedalSprTask_Create(PEDALS_SKIP, layer, 0);
     pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 
@@ -81,7 +81,7 @@ void MnPromptPair::ShowPedal() {
     if (pedal) {
         pedal->Finish();
     }
-    pedal = clMnPedalSprTask_Create(0, layer, 0);
+    pedal = clMnPedalSprTask_Create(PEDALS_OK, layer, 0);
     pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 

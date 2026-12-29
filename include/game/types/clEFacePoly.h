@@ -36,14 +36,17 @@ public:
         TYPE_HANAKUSO_BAKUDAN = 15
     };
     /* state of the item faces that fade in, stay 600 frames and fade out
-     * (TYPE_PIE, TYPE_PUMP, TYPE_HANAKUSO_BAKUDAN); the Upd* steps, TYPE_KAMEN
-     * and TYPE_HIGE_MISSILE (10-13) number their own steps. */
+     * (TYPE_PIE, TYPE_PUMP, TYPE_HANAKUSO_BAKUDAN); the Upd* steps number
+     * their own. */
     enum ItemFaceStep {
         ITEMFACE_START = 0,
         ITEMFACE_FADE_IN = 1,
         ITEMFACE_HOLD = 2,
         ITEMFACE_FADE_OUT = 3
     };
+    enum KamenFaceStep { KAMENFACE_START, KAMENFACE_RISE, KAMENFACE_HOLD };
+    /* Below these the face still drops as the UpdDrop types do. */
+    enum HigeFaceStep { HIGEFACE_START = 10, HIGEFACE_RISE, HIGEFACE_HOLD, HIGEFACE_END };
     /* clEFacePoly::models, the one drawn over the face */
     enum Pen {
         PEN_NONE = -1,

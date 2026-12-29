@@ -191,7 +191,7 @@ void PlayStats_OnRaceSceneInit_Stub() {
     if (g_playStatsEnabled == 0) {
         return;
     }
-    if (g_roundIndex == 4) {
+    if (g_roundIndex == ROUND_INDEX_URA_FIRST) {
         return;
     }
 }
@@ -200,7 +200,7 @@ void PlayStats_OnRace1stPlace_Stub() {
     if (g_playStatsEnabled == 0) {
         return;
     }
-    if (g_roundIndex == 4) {
+    if (g_roundIndex == ROUND_INDEX_URA_FIRST) {
         return;
     }
 }
@@ -209,7 +209,7 @@ void PlayStats_OnMissionSceneInit_Stub() {
     if (g_playStatsEnabled == 0) {
         return;
     }
-    if (g_roundIndex == 4) {
+    if (g_roundIndex == ROUND_INDEX_URA_FIRST) {
         return;
     }
 }
@@ -218,7 +218,7 @@ void PlayStats_OnMissionResult_Stub() {
     if (g_playStatsEnabled == 0) {
         return;
     }
-    if (g_roundIndex == 4) {
+    if (g_roundIndex == ROUND_INDEX_URA_FIRST) {
         return;
     }
 }

@@ -487,7 +487,7 @@ extern "C" int MiniGame_GetTargetDistance() {
 }
 
 extern "C" int IsUraCourseFromSubMode() {
-    return g_roundIndex > 3 ? 1 : 0;
+    return g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
 }
 
 /* The mini-game of the current challenge cup (short course, variant 0). */
@@ -528,7 +528,7 @@ extern "C" {
  * play table when cards are in use. */
 const void *MiniGame_GetCourseData() {
     int course = course_index();
-    int half = g_roundIndex > 3 ? 1 : 0;
+    int half = g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
     int cc = g_ccClass;
 
     if (course < 0 || half < 0 || cc < 0) {
@@ -543,7 +543,7 @@ const void *MiniGame_GetCourseData() {
 
 union CoinTable *MiniGame_GetCoinTable() {
     int course = course_index();
-    int half = g_roundIndex > 3 ? 1 : 0;
+    int half = g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
     int cc = g_ccClass;
 
     if (course < 0 || half < 0 || cc < 0) {
@@ -597,7 +597,7 @@ static void CheckCard(int round, int cc, int cup) {
 int clCGame::CalcResultText(unsigned char goal, int text) {
     clRankLog *hook = teSingleton<clRankLog>::GetInstance();
     int result = 0;
-    int afterFinal = g_roundIndex > 3 ? 1 : 0;
+    int afterFinal = g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
     if (goal) {
         if (CupIndexAt(&g_cupId) >= 0) {
             if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, afterFinal) == 1) {
@@ -606,7 +606,7 @@ int clCGame::CalcResultText(unsigned char goal, int text) {
             PlayerData_RecordCupClear(&g_playerData, g_cupId, afterFinal, 1);
         }
         PlayStats_OnMissionResult_Stub();
-        CheckCard(g_roundIndex > 3, g_ccClass, CupIndexOf(g_cupId));
+        CheckCard(g_roundIndex > ROUND_INDEX_LAST_NORMAL, g_ccClass, CupIndexOf(g_cupId));
         if (hook != 0) {
             Empty_NokoNokoHook((int)hook, 0, text);
         }

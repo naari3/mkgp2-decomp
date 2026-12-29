@@ -556,7 +556,7 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
     int special = -1;
     if (g_cupId == CUP_RB_CHALLENGE && id == RACESLOT_CPU_KART) {
         characterId = CHARA_MARIO;
-        special = (g_roundIndex >= 4) ? 1 : 0;
+        special = (g_roundIndex >= ROUND_INDEX_URA_FIRST) ? 1 : 0;
     }
     int heap = HeapStats_DumpForTag("driver", 0);
     KartModelFiles *model;
