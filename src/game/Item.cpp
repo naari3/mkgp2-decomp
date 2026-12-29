@@ -694,22 +694,12 @@ void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
 }
 
 /* ==== KartDriver::IsFirstPersonViewer (0x800dc638) ==== */
-/* KartDriver::InFirstPersonView written out (a call to it builds other
- * code). */
 unsigned char KartDriver::IsFirstPersonViewer()
 {
-    int active;
     if (this == 0) {
         return 0;
     }
-    if (this == 0) {
-        active = 0;
-    } else if (effectsEnabled != 0) {
-        active = 1;
-    } else {
-        active = 0;
-    }
-    if (active) {
+    if (EffectsEnabled()) {
         return g_firstPersonView != 0;
     }
     return 0;
@@ -1725,8 +1715,6 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
 void ItemObject::PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int *state)
 {
     Vec kartPosition;
-    int allowed;
-    int firstPerson;
     if (this == 0) {
         return;
     }
@@ -1739,45 +1727,12 @@ void ItemObject::PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int 
         0.0f);
     Vec3_Subtract_DestFirst(rebound, &position, &kartPosition);
     Vec3_SetLength(rebound, rebound, 13.0f);
-    if (common.target == 0) {
-        allowed = 0;
-    } else {
-        switch (common.target->slot) {
-        case 0: allowed = 1; break;
-        case 1: allowed = 1; break;
-        case 2: allowed = 1; break;
-        case 3: allowed = 1; break;
-        default:
-            allowed = 0;
-            break;
-        }
-    }
-    if (allowed != 0) {
+    if (common.target->IsRacer()) {
         *state = 6;
     } else {
         *state = 0;
     }
-    if (common.target == 0) {
-        firstPerson = 0;
-    } else {
-        if (common.target == 0) {
-            firstPerson = 0;
-        } else if (common.target->effectsEnabled != 0) {
-            firstPerson = 1;
-        } else {
-            firstPerson = 0;
-        }
-        if (firstPerson != 0) {
-            if (g_firstPersonView != 0) {
-                firstPerson = 1;
-            } else {
-                firstPerson = 0;
-            }
-        } else {
-            firstPerson = 0;
-        }
-    }
-    if ((unsigned char)firstPerson != 0) {
+    if (common.target->InFirstPersonView()) {
         *state = 0;
     }
 }
