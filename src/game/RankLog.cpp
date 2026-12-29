@@ -515,20 +515,26 @@ const int g_clearedCountSteps[16] = {
     0, 2, 4, 7, 9, 14, 19, 24,
     29, 34, 39, 44, 49, 54, 59, 63
 };
-const int g_originalKartCoinMilage[13][2] = {
-    { 30, 70 },
-    { 1470, 1510 },
-    { 1230, 1270 },
-    { 150, 190 },
-    { 750, 790 },
-    { 1350, 1390 },
-    { 270, 310 },
-    { 630, 670 },
-    { 990, 1030 },
-    { 390, 430 },
-    { 1110, 1150 },
-    { 510, 550 },
-    { 870, 920 }
+/* The coin mileage range (inclusive) that gives a character's original kart
+ * its title. */
+struct CoinMilageRange {
+    int min;
+    int max;
+};
+const CoinMilageRange g_originalKartCoinMilage[CHARA_COUNT] = {
+    { 30, 70 }, /* CHARA_MARIO */
+    { 1470, 1510 }, /* CHARA_LUIGI */
+    { 1230, 1270 }, /* CHARA_WARIO */
+    { 150, 190 }, /* CHARA_PEACH */
+    { 750, 790 }, /* CHARA_BOWSER */
+    { 1350, 1390 }, /* CHARA_TOAD */
+    { 270, 310 }, /* CHARA_DK */
+    { 630, 670 }, /* CHARA_YOSHI */
+    { 990, 1030 }, /* CHARA_PACMAN */
+    { 390, 430 }, /* CHARA_MSPACMAN */
+    { 1110, 1150 }, /* CHARA_BLINKY */
+    { 510, 550 }, /* CHARA_WALUIGI */
+    { 870, 920 } /* CHARA_MAMETCH */
 };
 /* Read this table at runtime while keeping its original section. */
 const char *g_rankLogEmptyText = "";
