@@ -4,9 +4,9 @@
 /* Functions of clCSSceneAttract.cpp that other units call
  * (clCSSceneAttract_Create: game/clCSSceneCreators.h). */
 
+void clCSSceneAttract_DebugPrint(void);
 extern "C" {
 
-void clCSSceneAttract_DebugPrint(void);
 
 }
 

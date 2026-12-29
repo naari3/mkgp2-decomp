@@ -15873,7 +15873,7 @@ ResourceTableEntry kResourceTableExt[4] = {
 unsigned int gResTableCacheKey = 0xFFFFFFFF;
 unsigned int gResTableCacheIdx = 0xFFFFFFFF;
 
-extern "C" unsigned char IsValidResourceId(int id) {
+unsigned char IsValidResourceId(int id) {
     if (id > -1 && id < RES_ID_COUNT) {
         return 1;
     }
@@ -15905,7 +15905,7 @@ static ResourceTableEntry *ResourceTable_Find(int id) {
     return 0;
 }
 
-extern "C" int ResourceTable_GetGroupKey(int id) {
+int ResourceTable_GetGroupKey(int id) {
     ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
         return entry->pathIndex;
@@ -15936,7 +15936,7 @@ const char *ResourceTable_GetName(int id) {
     return g_namcamPhotoNames[id - RES_MAIN_COUNT];
 }
 
-extern "C" int ResourceTable_GetSlotIndex(int id) {
+int ResourceTable_GetSlotIndex(int id) {
     ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
         return entry->slotIndex;
@@ -15972,7 +15972,7 @@ void ResourceTable_GetSizeXY(int id, float *outX, float *outY) {
     *outY = y;
 }
 
-extern "C" int ResourceTable_GetChainNextId(int id) {
+int ResourceTable_GetChainNextId(int id) {
     ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
         return entry->chainNextId;
@@ -15994,7 +15994,7 @@ void ResourceTable_GetScaleXY(int id, float *outX, float *outY) {
     *outY = sy;
 }
 
-extern "C" unsigned char ResourceTable_GetFlagsByte(int id) {
+unsigned char ResourceTable_GetFlagsByte(int id) {
     ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
         return entry->flags;

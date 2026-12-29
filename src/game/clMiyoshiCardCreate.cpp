@@ -81,7 +81,7 @@ public:
     virtual void Draw();
     virtual ~clMiyoshi();
 };
-extern "C" clJobRunner *clMiyoshi_Create() { return new clMiyoshi; }
+clJobRunner *clMiyoshi_Create() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {
     delete g_miyoshiState;
     g_miyoshiState = 0;

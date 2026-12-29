@@ -6,10 +6,10 @@
 /* Declarations of this unit's functions that other units call (the
  * definitions' types; typedefs written as the builtins they name). */
 
-extern "C" {
 void DisplayBuffers_Reset(void);
-
 TEXPalette *DisplayBuffer_GetByIndex(int index);
+extern "C" {
+
 
 }
 

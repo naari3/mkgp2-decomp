@@ -299,7 +299,7 @@ void ItemUseStats::Decrement(int category)
     DecrementCategory(category);
 }
 
-extern "C" ItemClassRow *GetItemDataEntry_Bounded(int id)
+ItemClassRow *GetItemDataEntry_Bounded(int id)
 {
     return ItemClass_LookupBounded(id);
 }

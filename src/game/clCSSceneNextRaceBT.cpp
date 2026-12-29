@@ -244,7 +244,7 @@ void NetJoinPopup::Draw() {
     }
 }
 
-extern "C" clSceneInterface *clCSSceneNextRaceBT_Create(void) { return new clCSSceneNextRaceBT; }
+clSceneInterface *clCSSceneNextRaceBT_Create(void) { return new clCSSceneNextRaceBT; }
 
 void clCSSceneNextRaceBT::Destroy() { delete this; }
 

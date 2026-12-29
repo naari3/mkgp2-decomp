@@ -143,7 +143,7 @@ static inline void LoadModel(int i, int clone) {
 /* Frees any earlier Koopas, loads the four models and makes a Koopa at
  * each row of the spawn table; value scales their speed. The random index
  * starts from the clock's seconds. */
-extern "C" void NokoNoko_Init(float value) {
+void NokoNoko_Init(float value) {
     if (g_nokonokoEnable) {
         while (g_nokonokoHead) {
             NokoNoko *p = g_nokonokoHead;
@@ -189,7 +189,7 @@ extern "C" void NokoNoko_Init(float value) {
 
 /* Frees every NokoNoko and the four models when enabled, then clears the
  * state and seeds the random table index from the clock (seconds mod 64). */
-extern "C" void NokoNoko_Shutdown(void) {
+void NokoNoko_Shutdown(void) {
     if (g_nokonokoEnable) {
         while (g_nokonokoHead != 0) {
             NokoNoko *n = g_nokonokoHead;
@@ -212,7 +212,7 @@ extern "C" void NokoNoko_Shutdown(void) {
     g_nokonokoRandIndex = (int)t % 64;
 }
 
-extern "C" void NokoNoko_UpdateAll(void) {
+void NokoNoko_UpdateAll(void) {
     if (g_nokonokoEnable == 0) {
         return;
     }
@@ -223,7 +223,7 @@ extern "C" void NokoNoko_UpdateAll(void) {
 
 /* Stops every Koopa Troopa that has not been knocked over: standing, no
  * timer, no speed or turning. */
-extern "C" void NokoNoko_StopAllAlive(void) {
+void NokoNoko_StopAllAlive(void) {
     if (g_nokonokoEnable == 0) {
         return;
     }
@@ -240,7 +240,7 @@ extern "C" void NokoNoko_StopAllAlive(void) {
 }
 
 /* Draws every visible NokoNoko, blending the secondary animation. */
-extern "C" void NokoNoko_Render(void) {
+void NokoNoko_Render(void) {
     if (g_nokonokoEnable == 0) {
         return;
     }
@@ -251,7 +251,7 @@ extern "C" void NokoNoko_Render(void) {
 
 /* How many NokoNoko are knocked out (state NOKO_KNOCKED or later); 0 while
  * they are disabled. */
-extern "C" int NokoNoko_CountDefeated(void) {
+int NokoNoko_CountDefeated(void) {
     if (g_nokonokoEnable == 0) {
         return 0;
     }
@@ -304,7 +304,7 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
 /* Knocks out every NokoNoko inside the sphere; returns 1 if any was hit, and
  * out (if given) gets the last hit point. With NokoNoko disabled or no sphere
  * the return value is undefined. */
-extern "C" unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
+unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
     if (g_nokonokoEnable == 0 || pos == 0 || radius <= 0.0f) {
 #ifdef __MWERKS__
         return; /* sic: original returns whatever is in r3 */
@@ -325,7 +325,7 @@ extern "C" unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radi
 }
 
 /* Nearest live NokoNoko (state < 4) to a point. */
-extern "C" unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
+unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
     float bestDist;
     Vec diff;
 

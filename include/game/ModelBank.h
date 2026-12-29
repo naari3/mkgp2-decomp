@@ -4,12 +4,12 @@
 struct ItemModelSet;
 struct clCharSelTank;
 
-extern "C" {
-
 void ItemModelSet_Destroy(void);
 struct ItemModelSet *ItemModelSet_GetInstance(void);
 void ModelBank_Destroy(void);
 struct clCharSelTank *ModelBank_GetInstance(void);
+extern "C" {
+
 
 }
 

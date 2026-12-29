@@ -1,6 +1,8 @@
 #ifndef GAME_PLAYSTATS_H
 #define GAME_PLAYSTATS_H
 
+void PlayStats_IncTaBestRecord();
+void PlayStats_IncTaPlay();
 extern "C" {
 
 void PlayStats_CountCardPlay(unsigned char catchUp);
@@ -32,8 +34,6 @@ int PlayStats_PublishStatsBlockShadow();
 
 void PlayStats_LoadOrInitForBoot();
 void PlayStats_ShutdownStub();
-void PlayStats_IncTaBestRecord();
-void PlayStats_IncTaPlay();
 
 }
 

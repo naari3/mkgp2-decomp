@@ -9,7 +9,7 @@
 
 /* The effect's callback: binds ef_warai_line.dat;
  * DrawEffect::WaraiLine_FollowItem moves it. */
-extern "C" void Effect_WaraiLine_Update(DrawEffect *self)
+void Effect_WaraiLine_Update(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:

@@ -57,7 +57,7 @@ static inline void ClearCardError() {
 
 /* The result of waiting for a card: a device error, or without a card the
  * insert command sent again (with retry set) and CARDACT_RETRY. */
-extern "C" int CardErr_CheckInsert(int code, unsigned char retry) {
+int CardErr_CheckInsert(int code, unsigned char retry) {
     ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
@@ -80,7 +80,7 @@ extern "C" int CardErr_CheckInsert(int code, unsigned char retry) {
 /* The result of cancelling a card command: an eject jam is retried
  * silently, a device error is reported, any other failure sends the
  * cancel again. */
-extern "C" int CardErr_CheckCancel(void) {
+int CardErr_CheckCancel(void) {
     int code = Sci2Card_GetJobResult();
     ClearCardError();
     if (code == CARDRW_ERR_EJECT_JAM) {
@@ -101,7 +101,7 @@ extern "C" int CardErr_CheckCancel(void) {
 /* The result of reading a card: unreadable, unusable or waiting for an
  * update are reported; a used-up card with no update pending passes as
  * read; an empty card, no card or anything else reads again. */
-extern "C" int CardErr_CheckRead(int code) {
+int CardErr_CheckRead(int code) {
     ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
@@ -136,7 +136,7 @@ extern "C" int CardErr_CheckRead(int code) {
 
 /* The result of ejecting a card: a device error, or with the card still
  * inside the eject sent again. */
-extern "C" int CardErr_CheckEject(int code) {
+int CardErr_CheckEject(int code) {
     ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
@@ -155,7 +155,7 @@ extern "C" int CardErr_CheckEject(int code) {
 
 /* The result of writing a new card: a device error, the reader out of
  * blank cards, or the write sent again. */
-extern "C" int CardErr_CheckNewCardSave(int code) {
+int CardErr_CheckNewCardSave(int code) {
     ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
@@ -178,7 +178,7 @@ extern "C" int CardErr_CheckNewCardSave(int code) {
 /* The result of a card rewrite (renew): a device error, the reader out of
  * cards, or for any other failure the write sent again (CARDACT_RETRY).
  * CardErr_CheckNewCardSave is the same for a new card's first write. */
-extern "C" int CardErr_CheckRewrite(int code) {
+int CardErr_CheckRewrite(int code) {
     ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;

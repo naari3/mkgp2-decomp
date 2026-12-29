@@ -27,7 +27,7 @@ int g_dbgMenuY;
 
 /* Opens a menu called name on top of the current one (as the root when none
  * is open). */
-extern "C" Menu *DbgMenu_Push(const char *name) {
+Menu *DbgMenu_Push(const char *name) {
     Menu *m = new Menu(name);
     if (g_dbgMenuRoot != 0) {
         g_dbgMenuTop->child = m;
@@ -42,7 +42,7 @@ extern "C" Menu *DbgMenu_Push(const char *name) {
 
 /* Closes the popup and the top menu, going back to its parent; at the
  * root it frees the whole menu. */
-extern "C" void DbgMenu_Pop(void) {
+void DbgMenu_Pop(void) {
     SAFE_DELETE(g_dbgMenuPopup);
     if (g_dbgMenuTop != g_dbgMenuRoot) {
         g_dbgMenuTop = g_dbgMenuTop->parent;
@@ -57,7 +57,7 @@ extern "C" void DbgMenu_Pop(void) {
 }
 
 /* Closes the popup and frees every open menu. */
-extern "C" void DbgMenu_CloseAll(void) {
+void DbgMenu_CloseAll(void) {
     SAFE_DELETE(g_dbgMenuPopup);
     if (g_dbgMenuRoot != 0) {
         g_dbgMenuRoot->DeleteChildren();
@@ -72,7 +72,7 @@ extern "C" void DbgMenu_CloseAll(void) {
  * (DBGMENU_MSG_POPUP), cancel just closes it, and nothing else runs that
  * frame. Otherwise a key goes to the top menu's callback (DBGMENU_MSG_KEY),
  * and that callback then gets DBGMENU_MSG_UPDATE. */
-extern "C" void DbgMenu_Update(void) {
+void DbgMenu_Update(void) {
     if (g_dbgMenuRoot == 0) {
         return;
     }
@@ -216,7 +216,7 @@ unsigned int Menu::ReadInput() {
 
 /* Draws the top menu (dimmed under a popup) and the popup, beside the
  * cursor line or at the top, then lets each open menu's callback draw. */
-extern "C" void DbgMenu_DrawAll(void) {
+void DbgMenu_DrawAll(void) {
     if (g_dbgMenuRoot == 0) {
         return;
     }
@@ -325,7 +325,7 @@ void Menu::Draw(int x, int y, unsigned char dim) {
 
 /* Replaces the popup with a new one called name, placed at the cursor when
  * atCursor; 0 when no menu is open. */
-extern "C" Menu *DbgMenu_OpenPopup(const char *name, unsigned char atCursor) {
+Menu *DbgMenu_OpenPopup(const char *name, unsigned char atCursor) {
     if (g_dbgMenuRoot == 0) {
         return 0;
     }

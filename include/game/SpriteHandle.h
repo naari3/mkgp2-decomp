@@ -5,6 +5,15 @@
 
 struct ResCtrl;
 
+void ResEntry_ReleaseAll(void);
+void SpriteHandle_TeardownHook(void);
+void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char b);
+void SpriteHandle_SetScale(int h, float x, float y);
+void SpriteLayer_SetResource(int h, int id);
+void SpriteHandle_DrawAllLayersThunk1(void);
+void SpriteHandle_DrawLayerMask(unsigned int mask);
+void SpriteHandle_SetRot(int h, float r);
+void SpriteHandle_SetUV(int h, float *uv);
 extern "C" {
 
 unsigned char PreloadResource(int id);
@@ -17,19 +26,10 @@ void SpriteHandle_DrawSingleLayer(int);
 void SpriteHandle_InitSystem(void);
 void SpriteHandle_RecomputeCull(int h);
 void SpriteHandle_ResetAll(void);
-void ResEntry_ReleaseAll(void);
-void SpriteHandle_TeardownHook(void);
 void SpriteHandle_SetActiveFlag(int h, unsigned char on);
 void SpriteHandle_SetCornerAlpha(int h, unsigned char a);
 void SpriteHandle_SetPos(int h, float x, float y);
-void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char b);
-void SpriteHandle_SetScale(int h, float x, float y);
-void SpriteLayer_SetResource(int h, int id);
 
-void SpriteHandle_DrawAllLayersThunk1(void);
-void SpriteHandle_DrawLayerMask(unsigned int mask);
-void SpriteHandle_SetRot(int h, float r);
-void SpriteHandle_SetUV(int h, float *uv);
 
 }
 

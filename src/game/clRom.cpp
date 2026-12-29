@@ -79,7 +79,7 @@ static clRom *FileLoader_Find(const char *name) {
 /* The archive at `name`: the loaded one with one more reference, or a new
  * load (0 if it fails). While the resource loading flag is set a new load
  * takes an extra reference, so those archives stay until clRom_PurgeAll. */
-extern "C" clRom *FileLoader_Open(const char *name)
+clRom *FileLoader_Open(const char *name)
 {
     clRom *p = FileLoader_Find(name);
 
@@ -121,12 +121,12 @@ extern "C" int clRom_PurgeAll()
     return count;
 }
 
-extern "C" void SetResourceLoadingFlag(unsigned char flag) {
+void SetResourceLoadingFlag(unsigned char flag) {
     g_resourceLoadingFlag = flag;
 }
 
 /* Debug overlay: one line per loaded archive (references and path). */
-extern "C" void clRom_DumpListOverlay()
+void clRom_DumpListOverlay()
 {
     int index = 0;
     clRom *node = g_romListHead;

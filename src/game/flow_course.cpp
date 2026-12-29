@@ -231,7 +231,7 @@ static inline int FadeOutAlpha(int timer) {
 }
 /* With -inline deferred CW generates the functions at the end of the TU in
  * reverse source order, so they are defined here from last to first. */
-extern "C" int FlowCourse_GetCup(int i) {
+int FlowCourse_GetCup(int i) {
     switch (i) {
     case 0:
         return CUP_YI;

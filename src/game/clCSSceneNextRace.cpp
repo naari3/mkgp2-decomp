@@ -204,7 +204,7 @@ struct clCSSceneNextRace : clSceneInterface {
     clCSSceneNextRace();
 };
 
-extern "C" clSceneInterface *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
+clSceneInterface *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
 /* The next race screen: the cup and round from the round result, their
  * course and variant, and the card's prize item for them (none without
  * the card reader). */

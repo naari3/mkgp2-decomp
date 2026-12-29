@@ -44,17 +44,15 @@ struct KartTuningEntry;
 struct GPSpeedParams;
 typedef struct clEnemyParam clEnemyParam;
 
+clEnemyParam *GetEnemyParam(void);
+void clEnemyParam_Release(void);
 extern "C" {
 
 /* The parameter object is a singleton; these read the tables and ignore it. */
-clEnemyParam *GetEnemyParam(void);
-void clEnemyParam_Release(void);
 
 }
 
 class clEnemyThink;
-
-extern "C" {
 
 float AI_CalcDistanceSpeedBonus(int, int, int);
 float AI_CalcLapSpeedBonus(int, int, int, int);
@@ -79,6 +77,8 @@ int RivalAvoidance_CalcPattern(int rank, int rivalDriver, float distance);
 int RivalPattern_GetAvoidMode(int);
 int RivalPattern_GetAvoidTimer(int);
 float RivalPattern_GetMagnitude(int);
+extern "C" {
+
 
 extern int g_aiLapBonusSet;
 extern const float kAIKartSpeedScales[8]; /* the eight karts' speed scales (AI_CalcLapSpeedBonus_pool.h) */

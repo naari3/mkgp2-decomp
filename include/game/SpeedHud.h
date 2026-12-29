@@ -3,9 +3,9 @@
 
 struct clTimDisp;
 
+clTimDisp *clTimDisp_Create(int layer);
 extern "C" {
 
-clTimDisp *clTimDisp_Create(int layer);
 
 }
 

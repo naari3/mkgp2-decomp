@@ -698,7 +698,7 @@ Particle::Particle() : anim(0) {
 /* Preload what a resource script names. A script is an array of tagged
  * records ending with type 0xD: type 0 counts the ids of a list ending with
  * -1 or -2, type 1 preloads that many ids, type 0xC runs a nested script. */
-extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)
+void DbgScene_PreloadResourceTree(ResNode *tree)
 {
     int j;
 
@@ -1581,77 +1581,77 @@ void clHidaka_test99::Draw() {}
 
 clHidaka_test99::~clHidaka_test99() {}
 
-extern "C" clHidaka_base *clHidaka_test13_Create()
+clHidaka_base *clHidaka_test13_Create()
 {
     return new clHidaka_test13;
 }
 
-extern "C" clHidaka_base *clHidaka_test12_Create()
+clHidaka_base *clHidaka_test12_Create()
 {
     return new clHidaka_test12;
 }
 
-extern "C" clHidaka_base *clHidaka_test11_Create()
+clHidaka_base *clHidaka_test11_Create()
 {
     return new clHidaka_test11;
 }
 
-extern "C" clHidaka_base *clHidaka_test10_Create()
+clHidaka_base *clHidaka_test10_Create()
 {
     return new clHidaka_test10;
 }
 
-extern "C" clHidaka_base *clHidaka_test09_Create()
+clHidaka_base *clHidaka_test09_Create()
 {
     return new clHidaka_test09;
 }
 
-extern "C" clHidaka_base *clHidaka_test08_Create()
+clHidaka_base *clHidaka_test08_Create()
 {
     return new clHidaka_test08;
 }
 
-extern "C" clHidaka_base *clHidaka_test07_Create()
+clHidaka_base *clHidaka_test07_Create()
 {
     return new clHidaka_test07;
 }
 
-extern "C" clHidaka_base *clHidaka_test06_Create()
+clHidaka_base *clHidaka_test06_Create()
 {
     return new clHidaka_test06;
 }
 
-extern "C" clHidaka_base *clHidaka_test05_Create()
+clHidaka_base *clHidaka_test05_Create()
 {
     return new clHidaka_test05;
 }
 
-extern "C" clHidaka_base *clHidaka_test04_Create()
+clHidaka_base *clHidaka_test04_Create()
 {
     return new clHidaka_test04;
 }
 
-extern "C" clHidaka_base *clHidaka_test03_Create()
+clHidaka_base *clHidaka_test03_Create()
 {
     return new clHidaka_test03;
 }
 
-extern "C" clHidaka_base *clHidaka_test02_Create()
+clHidaka_base *clHidaka_test02_Create()
 {
     return new clHidaka_test02;
 }
 
-extern "C" clHidaka_base *clHidaka_test01_Create()
+clHidaka_base *clHidaka_test01_Create()
 {
     return new clHidaka_test01;
 }
 
-extern "C" clHidaka_base *clHidaka_test00_Create()
+clHidaka_base *clHidaka_test00_Create()
 {
     return new clHidaka_test00;
 }
 
-extern "C" clJobRunner *clHidaka_Create()
+clJobRunner *clHidaka_Create()
 {
     return new clHidaka;
 }

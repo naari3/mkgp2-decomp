@@ -40,7 +40,7 @@ static void TransformVelocity(Vec *v, float m[4][4]) {
 /* The flash of an item hitting a wall (Item_BounceOffWall): a
  * Effect_ShellHit_Update effect of size `kind` (0: none) facing away
  * from the wall normal `dir`, only within 500 of the camera; vel is unused. */
-extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
+void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
 {
     if (kind != 0) {
         if (!(500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &pos))) {
@@ -294,7 +294,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
 /* The dust or splash of an item landing at `at` (within 500 of the camera):
  * a smoke ring on road, sand and mud, four drops on water and mud
  * splashes, by the ground under it. */
-extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
+void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
 {
     Vec pos;
     DrawEffect *e;

@@ -33,10 +33,10 @@ struct WarpDashMgr {
     void GetDashYaw(int zone, float *yaw);
 };
 
+WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char shortRound, unsigned char reverse, unsigned char id);
 extern "C" {
 
 WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
-WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char shortRound, unsigned char reverse, unsigned char id);
 
 }
 

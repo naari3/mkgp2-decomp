@@ -33,7 +33,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/DrawEffectFreeInline.h"
 
-extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
+void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 
 static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub);
 
@@ -135,7 +135,7 @@ static void PullToRadius(Vec *p, Vec *c, float d, float r) {
  * blocked); a reflector shield turns it around. A two-child effect follows
  * it and goes with it. The hit call's last parameter is a bool, so the int
  * ternary argument is normalised (neg/or/srwi) at the call. */
-extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
+void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
 {
     int landed;
     Vec normal;

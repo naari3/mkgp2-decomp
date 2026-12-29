@@ -9,14 +9,14 @@ enum MnLabel {
     MNLABEL_HAVE_CARD = 18    /* "マリオカードを持っていますか？" */
 };
 
-extern "C" {
-
 void clMnLabelManager_Draw(void);
 int clMnLabel_Select(int sel);
 int clMnLabel_Add(int cur);
 void clMnLabelManager_Update(void);
 void clMnLabelManager_Free(void);
 void clMnLabelManager_Load(int layer);
+extern "C" {
+
 
 struct clMnTaskManager;
 extern int g_labelLayer;

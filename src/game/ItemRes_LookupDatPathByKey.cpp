@@ -558,7 +558,7 @@ static int ItemRes_FindKey(int key) {
     return 0xF5;
 }
 
-extern "C" const char *ItemRes_LookupDatPathByKey(int key)
+const char *ItemRes_LookupDatPathByKey(int key)
 {
     return g_itemResPaths[ItemRes_FindKey(key)].path;
 }

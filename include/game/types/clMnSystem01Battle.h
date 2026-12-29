@@ -20,8 +20,8 @@ extern "C++" {
 /* Scene object with a done flag (base vtable __vt__16clSceneInterface). */
 #include "game/types/clSceneInterface.h"
 
-extern "C" {
 clMnTaskInterface *clMnBackTask_Create(int id);
+extern "C" {
 struct clSceneInterface;
 }
 

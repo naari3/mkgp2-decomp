@@ -3,11 +3,11 @@
 
 struct clRom;
 
-extern "C" {
-
 void SceneLights_Init();
 int SceneLights_RegisterArchive(struct clRom *archive, int mode);
 void SceneLights_Reset();
+extern "C" {
+
 
 }
 

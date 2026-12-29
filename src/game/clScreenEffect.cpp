@@ -518,7 +518,7 @@ void clScreenEffect::RenderPass(int pass) {
     }
 }
 
-extern "C" clScreenEffect *TransitionEffect_GetOrCreate()
+clScreenEffect *TransitionEffect_GetOrCreate()
 {
     return clScreenEffect::Create();
 }

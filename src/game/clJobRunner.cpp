@@ -11,13 +11,13 @@ clJobRunner::~clJobRunner() {}
 
 /* Run one frame of the current flow object: its Update returns the next flow
  * index, or FLOWJUMP_STAY to stay. */
-extern "C" int Scene_Update(clJobRunner *scene)
+int Scene_Update(clJobRunner *scene)
 {
     return scene->Update();
 }
 
 /* Draw the current flow object. */
-extern "C" void Scene_Draw(clJobRunner *scene)
+void Scene_Draw(clJobRunner *scene)
 {
     scene->Draw();
 }

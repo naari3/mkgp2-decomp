@@ -1,9 +1,9 @@
 #ifndef GAME_CLCSRESULTGP_H
 #define GAME_CLCSRESULTGP_H
 
+void clCSResultGP_Load(void);
 extern "C" {
 
-void clCSResultGP_Load(void);
 
 }
 

@@ -4577,7 +4577,7 @@ const char *g_mutekiStarJointNames[3] = {
  * eight first; no surviving function uses them in that order, and its name
  * and body are not known. With it the unit owns its whole pool (.sdata2 to
  * 0x806D53E0) instead of reading 129 literals from two data-only units. */
-extern "C" void KartFx_Unused(float *params) {
+void KartFx_Unused(float *params) {
     params[0] = 2.0f;
     params[1] = 0.0f;
     params[2] = 1.0f;

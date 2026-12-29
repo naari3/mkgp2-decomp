@@ -48,11 +48,11 @@ extern Vec g_playDemoEye, g_playDemoInterest;
 
 }
 struct DemoEntry { int character, cup, round, variant, reverse; const char *file; };
+void EnemyItemDegu_ResetItemCycle();
 extern "C" {
 extern unsigned long *HSD_RandSeedPtr;
 extern unsigned char g_roundItemChoices[3], g_isCommHost;
 extern int __OSCurrHeap, g_itemChoiceMode, g_spawnedKartCount, g_vsPeerLap, g_kartStartSlot, g_sceneTransitionTimer;
-void EnemyItemDegu_ResetItemCycle();
 void srand(unsigned int seed);
 void *OSAllocFromHeap(int heap, unsigned long size);
 void OSFreeToHeap(int, void *);

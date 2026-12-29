@@ -104,9 +104,11 @@ public:
 
 clFlowProcess::clFlowProcess() {}
 clFlowProcess::~clFlowProcess() {}
-extern "C" struct clJobRunner *clFlow_Create(void) {
+} /* extern "C" */
+struct clJobRunner *clFlow_Create(void) {
     return new clFlow;
 }
+extern "C" {
 
 extern "C" {
 
@@ -154,6 +156,7 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 
 }
 
+void FlowCoinDisplay_Show(int);
 extern "C" {
 /* g_flowGuideState: the guide bar at the top. */
 enum FlowGuideState {
@@ -226,7 +229,6 @@ unsigned char g_screenFadeOut;
 float g_screenFadeY;
 signed char g_screenFadeLevel;
 int FlowTimer_Set(float);
-void FlowCoinDisplay_Show(int);
 }
 
 /* Puts the coins inserted and the coins a credit costs on the coin display;
@@ -647,7 +649,7 @@ void clFlow::Draw() {
 }
 
 /* ==== SetupBgSprites (0x801B8A80) ==== */
-extern "C" int SetupBgSprites(unsigned char enable) {
+int SetupBgSprites(unsigned char enable) {
     if (g_flowBannerState >= 0 && enable == 1) {
         return 0;
     }
@@ -710,7 +712,7 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
 } /* extern "C" */
 
 /* ==== FlowGuide_Open (0x801B8918) ==== */
-extern "C" int FlowGuide_Open(int value) {
+int FlowGuide_Open(int value) {
     if (!g_flowActive) {
         return 0;
     }
@@ -998,7 +1000,7 @@ int FlowTimer_UpdateDigits(void) {
 
 } /* extern "C" */
 
-extern "C" void FlowCoinDisplay_Show(int player) {
+void FlowCoinDisplay_Show(int player) {
     if (player != -1 && g_flowCoinSprite != 0) return;
     if (player == -1 && g_flowCoinSprite == 0) return;
     if (player != -1) {

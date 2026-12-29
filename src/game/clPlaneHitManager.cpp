@@ -47,7 +47,7 @@ struct FaceRaySegment {
 };
 struct FaceRayBounds { float minZ, maxZ, minX, maxX; };
 
-extern "C" void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
+void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
     clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
     if (!mesh) new clPlaneHitManager(src, extra);
 }

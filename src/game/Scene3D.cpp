@@ -324,7 +324,7 @@ int clCamera::SetMode(unsigned char value) {
 int g_enabledDisplayMode;
 
 /* Profiler.cpp asks before it writes debug text to a channel. */
-extern "C" unsigned char IsDisplayModeEnabled(int mode) {
+unsigned char IsDisplayModeEnabled(int mode) {
     if (mode == 1) {
         return 1;
     }

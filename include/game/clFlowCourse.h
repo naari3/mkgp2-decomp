@@ -92,7 +92,7 @@ private:
     inline void SetupExitSprites();
 };
 
-extern "C" int FlowCourse_GetCup(int);
+int FlowCourse_GetCup(int);
 
 typedef char CourseSpriteSizeCheck[sizeof(void *) != 4 || sizeof(Sprite) == 0x30 ? 1 : -1];
 typedef char CourseIconSizeCheck[sizeof(CourseIcon) == 0x60 ? 1 : -1];

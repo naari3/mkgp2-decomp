@@ -12,19 +12,19 @@ enum CoinKind {
     COIN_KIND_MARIO = 2  /* mario_coin.dat */
 };
 
-extern "C" {
-
 void CoinRows_DrawTimed();
 void CoinSystem_RespawnWaitingCoins();
-struct SpawnRow;
 int CoinSystem_Init(const struct SpawnRow *table, int kind);
 void CoinSystem_Shutdown();
 void CoinSystem_TimedUpdate();
+void CoinRows_CollectAll();
+extern "C" {
+
+struct SpawnRow;
 
 extern unsigned char g_coinChallengeBonusPending[8];
 extern int g_coinsCollectedBySlot[4];
 
-void CoinRows_CollectAll();
 int CoinSystem_RemoveCoins(KartDriver *owner, int n);
 
 }

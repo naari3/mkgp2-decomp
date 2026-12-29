@@ -7,7 +7,7 @@ extern "C" {
 ZProbe *g_zProbeList;
 }
 
-extern "C" void ZProbe_SampleAll(void) {
+void ZProbe_SampleAll(void) {
     for (ZProbe *p = g_zProbeList; p != 0; p = p->next) {
         p->z = 0;
         if (p->active) {

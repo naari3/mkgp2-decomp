@@ -382,7 +382,7 @@ extern "C" const char *const g_popupFallbackText[5] = {
 
 /* ---- message tables ---- */
 
-extern "C" int MsgPopup_GetPicture(int msg) {
+int MsgPopup_GetPicture(int msg) {
     if (msg <= -1 || msg >= 30) {
         return 0;
     }
@@ -392,7 +392,7 @@ extern "C" int MsgPopup_GetPicture(int msg) {
 /* Line 0..3 of popup message msg in the board's language; a bad line
  * reads line 0, a bad message the fallback text. The yes and no texts
  * below do the same with two lines. */
-extern "C" const char *MsgPopup_GetText(int msg, int line) {
+const char *MsgPopup_GetText(int msg, int line) {
     int checkedLine = line;
     if (line > 3 || line < 0) {
         checkedLine = 0;
@@ -406,21 +406,21 @@ extern "C" const char *MsgPopup_GetText(int msg, int line) {
     return ((const char *const (*)[4])g_popupTextEn)[msg][checkedLine];
 }
 
-extern "C" int YesNo_GetYesButtonRes(int msg) {
+int YesNo_GetYesButtonRes(int msg) {
     if (msg <= -1 || msg >= YESNO_KIND_COUNT) {
         return RES_SEL_CARD_MARIO;
     }
     return g_yesButtonRes[msg];
 }
 
-extern "C" int YesNo_GetNoButtonRes(int msg) {
+int YesNo_GetNoButtonRes(int msg) {
     if (msg <= -1 || msg >= YESNO_KIND_COUNT) {
         return RES_SEL_CARD_MARIO;
     }
     return g_noButtonRes[msg];
 }
 
-extern "C" const char *YesNo_GetYesText(int msg, int line) {
+const char *YesNo_GetYesText(int msg, int line) {
     int checkedLine = line;
     if (line > 1 || line < 0) {
         checkedLine = 0;
@@ -434,7 +434,7 @@ extern "C" const char *YesNo_GetYesText(int msg, int line) {
     return g_yesTextEn[msg][checkedLine];
 }
 
-extern "C" const char *YesNo_GetNoText(int msg, int line) {
+const char *YesNo_GetNoText(int msg, int line) {
     int checkedLine = line;
     if (line > 1 || line < 0) {
         checkedLine = 0;

@@ -785,7 +785,7 @@ clCSSceneCoinMilage::~clCSSceneCoinMilage() {
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
 }
-extern "C" clSceneInterface *clCSSceneCoinMilage_Create(void) {
+clSceneInterface *clCSSceneCoinMilage_Create(void) {
     return new clCSSceneCoinMilage;
 }
 

@@ -552,7 +552,7 @@ const char *g_langTextFallback = g_emptyString;
 
 /* g_langTexts by (id, lang); an id past the table gives the fallback, a
  * negative lang the machine's language (0 = JP, 1 = EN). (0x8013C2D4.) */
-extern "C" const char *GetLangText(unsigned int id, int lang) {
+const char *GetLangText(unsigned int id, int lang) {
     if (id >= 0xA0) {
         return g_langTextFallback;
     }
@@ -574,7 +574,7 @@ const char *Chara_GetName(int chara, int lang) {
 }
 
 /* "Round1" .. "Round4" for round 0-3; 4-7 give the same four texts again. */
-extern "C" const char *Round_GetName(int id, int lang) {
+const char *Round_GetName(int id, int lang) {
     if (id < 0 || id >= 8) {
         return g_langTextFallback;
     }
@@ -670,7 +670,7 @@ int Cup_GetModelResource(int cup, int mode) {
 
 /* The sprite resource of cup (the challenge cup shares the row) for kind
  * 0..1 and variant 0..3; -1 when out of range. */
-extern "C" int Cup_GetSpriteResource(int cup, int kind, int variant) {
+int Cup_GetSpriteResource(int cup, int kind, int variant) {
     int idx;
     if (cup <= 0 || cup >= CUP_COUNT) {
         return -1;

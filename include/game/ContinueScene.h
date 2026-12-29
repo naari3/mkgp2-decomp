@@ -3,10 +3,10 @@
 
 struct clSceneInterface;
 
+struct clSceneInterface *clRsContinue00_Create(void);
 extern "C" {
 
 /* The continue scene's factory; it returns the new scene as the scene interface. */
-struct clSceneInterface *clRsContinue00_Create(void);
 
 }
 

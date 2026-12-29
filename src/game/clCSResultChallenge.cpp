@@ -539,7 +539,7 @@ void clCSResultChallenge::TickHud() {
 }
 
 /* Loads the record panel's sprites and texts ahead. */
-extern "C" void clCSResultChallenge_Load(void) {
+void clCSResultChallenge_Load(void) {
     PreloadResource(RES_MILEAGE_COIN);
     PreloadResource(RES_COIN_DIGIT_0);
     PreloadResource(RES_MILEAGE_PLATE);

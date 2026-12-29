@@ -294,7 +294,7 @@ clRecDisp::~clRecDisp() {
     lapTimes.clear();
 }
 
-extern "C" clRecDisp *clRecDisp_Create(int mode, int layer) { return new clRecDisp(mode, layer); }
+clRecDisp *clRecDisp_Create(int mode, int layer) { return new clRecDisp(mode, layer); }
 
 /* Sets the running time of lap (clamped to 0-599.999); a new lap is pushed
  * to the front of lapTimes and gets its own panel (up to 5). */

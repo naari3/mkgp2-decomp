@@ -3,9 +3,9 @@
 
 class clRecDisp;
 
+clRecDisp *clRecDisp_Create(int mode, int layer);
 extern "C" {
 
-clRecDisp *clRecDisp_Create(int mode, int layer);
 
 }
 
@@ -19,11 +19,11 @@ clRecDisp *clRecDisp_Create(int mode, int layer);
 extern "C++" {
 #include <list>
 }
+unsigned int RecTime_GetDigit(int pos, float time);
 extern "C" {
 extern Vec2 g_recDigitOffsets[3][10];
 extern const RecPanelPositions g_recDigitPanelPositions[2];
 /* Defined in clFloatCntScheduler.cpp, which has no header. */
-unsigned int RecTime_GetDigit(int pos, float time);
 }
 struct DigitPanel {
     /* state: the race HUD panel's steps (the same in clRecDisp, DigitPanel,

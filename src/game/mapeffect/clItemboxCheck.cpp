@@ -19,17 +19,17 @@ inline clItemboxCheck::~clItemboxCheck() {
     pts = 0;
 }
 
-extern "C" void clItemboxCheck_Create(const SpawnRow *table) {
+void clItemboxCheck_Create(const SpawnRow *table) {
     if (g_itemboxCheck == 0) {
         g_itemboxCheck = new clItemboxCheck(table);
     }
 }
 
-extern "C" void clItemboxCheck_Destroy(void) {
+void clItemboxCheck_Destroy(void) {
     SAFE_DELETE(g_itemboxCheck);
 }
 
-extern "C" clItemboxCheck *clItemboxCheck_Get(void) {
+clItemboxCheck *clItemboxCheck_Get(void) {
     return g_itemboxCheck;
 }
 

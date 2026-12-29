@@ -119,11 +119,11 @@ clCGameDemoWC::~clCGameDemoWC() {
 /* Empty debug hooks (called from clEzMenu with arguments); the original
  * bodies were compiled out. Last in the file, so -inline deferred emits
  * them first, at 0x800ADDA0. */
-extern "C" void DebugHook_SetPhase(int phase) {
+void DebugHook_SetPhase(int phase) {
 }
 
-extern "C" void DebugHook_Flush() {
+void DebugHook_Flush() {
 }
 
-extern "C" void DebugHook_EzMenuDone(struct clEzMenu *) {
+void DebugHook_EzMenuDone(struct clEzMenu *) {
 }

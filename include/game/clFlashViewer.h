@@ -1,9 +1,9 @@
 #ifndef GAME_CLFLASHVIEWER_H
 #define GAME_CLFLASHVIEWER_H
 
+struct clJobRunner *clFlashViewer_Create(void);
 extern "C" {
 
-struct clJobRunner *clFlashViewer_Create(void);
 
 }
 

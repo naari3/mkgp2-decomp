@@ -17,6 +17,7 @@
 #include <dolphin/mtx.h>
 #include "game/Debug.h"
 #include "game/Lerp.h"
+void MJObj_SetColorRGBA_Float(struct MJObj *self, float r, float g, float b, float a);
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
@@ -26,7 +27,6 @@ extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "game/JObjInline.h"
 /* model.cpp has no header of its own. */
-void MJObj_SetColorRGBA_Float(struct MJObj *self, float r, float g, float b, float a);
 /* quatlib.c (sysdolphin) has no header here; it takes Vec3 and Quaternion,
  * the same layouts as Vec and Quat. */
 void EulerToQuat(Vec *, Quat *);

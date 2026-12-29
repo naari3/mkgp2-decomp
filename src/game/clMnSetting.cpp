@@ -38,7 +38,7 @@ extern const float g_handlePromptY = 458.0f;
 extern const float g_pedalPromptX = 315.0f;
 extern const float g_pedalPromptY = 457.0f;
 /* The input is not read: the direction comes from the shared input state. */
-extern "C" int MenuInput_GetDir(clInputInterface *input) {
+int MenuInput_GetDir(clInputInterface *input) {
     return teSingleton<clMenuInput>::GetInstance()->dir;
 }
 
@@ -130,14 +130,14 @@ clMnSetting::~clMnSetting() {
     CupRoundTable::Destroy();
     DebugPrintf("clMnSetting _dt\n");
 }
-extern "C" clMnSetting *clMnSetting_GetInstance(void) {
+clMnSetting *clMnSetting_GetInstance(void) {
     if (g_mnSetting == 0) {
         g_mnSetting = new clMnSetting;
     }
     return g_mnSetting;
 }
 
-extern "C" void clMnSetting_Destroy(void) {
+void clMnSetting_Destroy(void) {
     SAFE_DELETE(g_mnSetting);
 }
 

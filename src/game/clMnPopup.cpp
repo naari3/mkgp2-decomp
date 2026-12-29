@@ -145,7 +145,7 @@ void clMnPopupManager::free(void) {
 
 /* Opens message popup msg (POPUP_*). With one already open the message waits
  * (one only); 0 when that place is taken too. */
-extern "C" int MsgPopup_Open(int msg) {
+int MsgPopup_Open(int msg) {
     if (g_popupTasks == 0) {
         return 0;
     }
@@ -178,7 +178,7 @@ extern "C" int MsgPopup_Open(int msg) {
 }
 
 /* Plays the closing animation of the open popup. */
-extern "C" int MsgPopup_Close(void) {
+int MsgPopup_Close(void) {
     if (g_popupTasks == 0) {
         return 0;
     }
@@ -197,7 +197,7 @@ extern "C" int MsgPopup_Close(void) {
 }
 
 /* Asks the open popup (task 0) to close; 0 when there is none. */
-extern "C" int MsgPopup_Finish(void) {
+int MsgPopup_Finish(void) {
     if (g_popupTasks == 0) {
         return 0;
     }
@@ -212,7 +212,7 @@ extern "C" int MsgPopup_Finish(void) {
 /* The state is read through a const pointer: by name the compiler folds the
  * early `li -1; blr` exit into the other return (docs/thread_tips.md, "A
  * const pointer local"). */
-extern "C" int MsgPopup_GetCurrent(void) {
+int MsgPopup_GetCurrent(void) {
     if (g_popupTasks == 0) {
         return -1;
     }

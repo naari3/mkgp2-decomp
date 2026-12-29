@@ -36,13 +36,13 @@ struct clRaceCountNum : clCTaskInterface {
 
 clRaceCountNum::~clRaceCountNum() {}
 
-extern "C" clCTaskInterface *clRaceCountNum_Create(int kind, int layer, int id) {
+clCTaskInterface *clRaceCountNum_Create(int kind, int layer, int id) {
     return new clRaceCountNum(kind, layer, id);
 }
 
 void clRaceCountNum::Finish() { delete this; }
 
-extern "C" void clRaceCountNum_Load(void) {
+void clRaceCountNum_Load(void) {
     PreloadResource(RES_COUNT_1);
     PreloadResource(RES_COUNT_1 + 1);
     PreloadResource(RES_COUNT_1 + 2);
@@ -50,7 +50,7 @@ extern "C" void clRaceCountNum_Load(void) {
     PreloadResource(RES_COUNT_1 + 4);
 }
 
-extern "C" void clRaceCountNum_Unload(void) {
+void clRaceCountNum_Unload(void) {
     ReleaseResource(RES_COUNT_1);
     ReleaseResource(RES_COUNT_1 + 1);
     ReleaseResource(RES_COUNT_1 + 2);

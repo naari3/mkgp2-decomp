@@ -28,7 +28,7 @@ int g_creditHudMode;
 int g_creditHudSlot;
 }
 
-extern "C" void CreditHud_Load(void) { PreloadResource(RES_CREDIT_LABEL); }
+void CreditHud_Load(void) { PreloadResource(RES_CREDIT_LABEL); }
 
 CreditHud::CreditHud(int mode) : sprite(new Sprite(SPR_TAB_CREDIT)) {
     sprite->layer = 7;
@@ -48,7 +48,7 @@ CreditHud::CreditHud(int mode) : sprite(new Sprite(SPR_TAB_CREDIT)) {
 
 CreditHud::~CreditHud() { ReleaseResource(RES_CREDIT_LABEL); }
 
-extern "C" void CreditHud_SetActiveSlot(int slot) { g_creditHudSlot = slot; }
+void CreditHud_SetActiveSlot(int slot) { g_creditHudSlot = slot; }
 
 /* The "coins / coins per credit" readout. The price shows 0 when the card
  * action of the active slot (buy, renew, rewrite) is set free in the

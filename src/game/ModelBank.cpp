@@ -137,14 +137,14 @@ inline ItemModelSet::ItemModelSet() {
     DebugPrintf("Create item model...\n");
 }
 
-extern "C" ItemModelSet *ItemModelSet_GetInstance() {
+ItemModelSet *ItemModelSet_GetInstance() {
     if (!g_itemModelSet) {
         g_itemModelSet = new ItemModelSet;
     }
     return g_itemModelSet;
 }
 
-extern "C" void ItemModelSet_Destroy(void) {
+void ItemModelSet_Destroy(void) {
     SAFE_DELETE(g_itemModelSet);
 }
 
@@ -202,13 +202,13 @@ inline clCharSelTank::clCharSelTank() {
     }
 }
 
-extern "C" clCharSelTank *ModelBank_GetInstance() {
+clCharSelTank *ModelBank_GetInstance() {
     if (!g_modelBank) {
         g_modelBank = new clCharSelTank;
     }
     return g_modelBank;
 }
 
-extern "C" void ModelBank_Destroy(void) {
+void ModelBank_Destroy(void) {
     SAFE_DELETE(g_modelBank);
 }

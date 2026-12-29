@@ -3,10 +3,10 @@
 
 class clMrrDisp2;
 
-extern "C" {
-
 clMrrDisp2 *clMrrDisp2_Create(int layer);
 void clMrrDisp2_Load(void);
+extern "C" {
+
 
 }
 

@@ -104,17 +104,17 @@ inline ZoneTable::~ZoneTable() {
     count = 0;
 }
 
-extern "C" void ZoneTable_Create(void) {
+void ZoneTable_Create(void) {
     if (g_zoneTable == 0) {
         g_zoneTable = new ZoneTable();
     }
 }
 
-extern "C" void ZoneTable_Destroy(void) {
+void ZoneTable_Destroy(void) {
     SAFE_DELETE(g_zoneTable);
 }
 
-extern "C" ZoneTable *ZoneTable_Get(void) {
+ZoneTable *ZoneTable_Get(void) {
     return g_zoneTable;
 }
 

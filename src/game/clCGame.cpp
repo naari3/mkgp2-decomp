@@ -467,7 +467,7 @@ int clCGame::Update() {}
 
 /* The challenge time limit by cup, class and ura course, from the card
  * table when playing with a card. 0 when any of them is unknown. */
-extern "C" int MiniGame_GetTimerValue() {
+int MiniGame_GetTimerValue() {
     int cup = CupIndex();
     int ura = IsUraCourseFromSubMode();
     int cc = g_ccClass;
@@ -482,14 +482,14 @@ extern "C" int MiniGame_GetTimerValue() {
 
 /* The distance the jump-distance game (clCGameDN) must reach; the table
  * lookup is gone in this build, so it is always 0. */
-extern "C" int MiniGame_GetTargetDistance() {
+int MiniGame_GetTargetDistance() {
     if (CupIndex() < 0 || IsUraCourseFromSubMode() < 0) {
         return 0;
     }
     return 0;
 }
 
-extern "C" int IsUraCourseFromSubMode() {
+int IsUraCourseFromSubMode() {
     return g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
 }
 

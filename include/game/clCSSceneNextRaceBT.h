@@ -6,9 +6,9 @@
 
 struct clSceneInterface;
 
+struct clSceneInterface *clCSSceneNextRaceBT_Create(void);
 extern "C" {
 
-struct clSceneInterface *clCSSceneNextRaceBT_Create(void);
 
 }
 

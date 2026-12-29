@@ -121,7 +121,7 @@ void RumbleState::Tick() {
     Apply();
 }
 
-extern "C" void RumbleUpdate(void) {
+void RumbleUpdate(void) {
     if (g_rumble) {
         g_rumble->Tick();
     }

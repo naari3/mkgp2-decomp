@@ -86,25 +86,25 @@ int PreviewModel_InitLists() {
     return 1;
 }
 
-extern "C" void PreviewModel_FreeLists() {
+void PreviewModel_FreeLists() {
     SAFE_DELETE(g_previewLists);
 }
 
-extern "C" void PreviewModel_ClearLists() {
+void PreviewModel_ClearLists() {
     if (g_previewLists) {
         g_previewLists->clearAll();
     }
 }
 
-extern "C" void PreviewModel_Queue(clCSModelInterface *m, int layer) {
+void PreviewModel_Queue(clCSModelInterface *m, int layer) {
     if (g_previewLists) g_previewLists->Add(m, layer);
 }
 
-extern "C" void PreviewModel_RenderAll() {
+void PreviewModel_RenderAll() {
     if (g_previewLists) g_previewLists->RenderAll();
 }
 
-extern "C" void PreviewModel_RenderLayer(int layer) {
+void PreviewModel_RenderLayer(int layer) {
     if (g_previewLists) g_previewLists->Render(layer);
 }
 

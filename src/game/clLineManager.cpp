@@ -33,7 +33,7 @@ static const CoursePathSource pathSources[9][2][2] = {
  {{{0,0},{0,0}},{{0,0},{0,0}}},
  {{{0,0},{0,0}},{{0,0},{0,0}}},
 };
-extern "C" void *CourseData_GetOrCreate(int first, int second, int third) {
+void *CourseData_GetOrCreate(int first, int second, int third) {
     DebugPrintf("create line manager\n");
     if (teSingleton<clLineManager>::GetInstance() == 0) {
         new clLineManager(first, second, third);

@@ -132,7 +132,7 @@ static const int sRankSpriteIds[5] = {RES_RESULT_PLACE_2ND, RES_RESULT_PLACE_2ND
 /* Loads the result rank's sprites ahead: the laurel, the places (2nd to
  * 4th in versus, to 6th otherwise), the sparkle outside versus, and the
  * cup model. */
-extern "C" void clCSPartsResultRank_Preload(void) {
+void clCSPartsResultRank_Preload(void) {
     int cup;
 
     bool mode = g_gameMode != GAMEMODE_GP;

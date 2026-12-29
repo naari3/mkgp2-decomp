@@ -68,20 +68,20 @@ inline StrPcb::~StrPcb() {
     AmUart_Close0();
 }
 
-extern "C" void StrPcb_EnsureInstance()
+void StrPcb_EnsureInstance()
 {
     if (g_strPcbInstance == 0) {
         g_strPcbInstance = new StrPcb(STRPCB_POS_CENTER);
     }
 }
 
-extern "C" void StrPcb_Shutdown()
+void StrPcb_Shutdown()
 {
     delete g_strPcbInstance;
     g_strPcbInstance = 0;
 }
 
-extern "C" StrPcb *StrPcb_GetInstance()
+StrPcb *StrPcb_GetInstance()
 {
     return g_strPcbInstance;
 }

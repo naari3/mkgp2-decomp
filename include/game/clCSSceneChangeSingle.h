@@ -6,9 +6,9 @@
 
 struct clSceneInterface;
 
+struct clSceneInterface *clCSSceneChangeSingle_Create(void);
 extern "C" {
 
-struct clSceneInterface *clCSSceneChangeSingle_Create(void);
 
 }
 

@@ -107,7 +107,7 @@ struct clCSSceneCardBrowse : clSceneInterface {
     void DrawPage(int page, int layer, float x, float y, float alpha);
 };
 
-extern "C" clSceneInterface *clCSSceneCardBrowse_Create(void) {
+clSceneInterface *clCSSceneCardBrowse_Create(void) {
     return new clCSSceneCardBrowse;
 }
 

@@ -49,7 +49,7 @@ unsigned char IsCardPlayAvailable(void) {
     return 1;
 }
 
-extern "C" void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resource, int enabled, float x, float y) {
+void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resource, int enabled, float x, float y) {
     if (!*self) {
         *self = new Sprite(resource->id);
         (*self)->SetPos(x, y);

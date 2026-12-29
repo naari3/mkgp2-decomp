@@ -150,24 +150,24 @@ signed char g_nextTlutName;
 SpriteList *g_spriteList;
 }
 
+void SpriteHandle_Begin2D(unsigned char posMode);
 extern "C" {
 /* Defined below. */
-void SpriteHandle_Begin2D(unsigned char posMode);
 extern SavedGXState g_spriteSavedGXState; /* defined further down in this file */
 }
 
+void SpriteHandle_DrawLayer(int type);
+signed char ResourceTable_GetFlagsByte(int id);
 extern "C" {
 /* ---- handle API ---- */
 /*
  * 0x8011EB1C..0x801223E8: sprite handles (creation, per-handle setters,
  * resource preload and pool GC) and the ResCtrl resource list.
  */
-void SpriteHandle_DrawLayer(int type);
 extern unsigned int g_spriteCachedTexSlots[];
 extern int g_spriteResRefCounts[600];
 /* The definition returns unsigned char; declared as such the unit's code
  * changes. */
-signed char ResourceTable_GetFlagsByte(int id);
 /* .bss 0x80657228..0x80677C58 is owned by this unit (definition order). */
 }
 struct SpriteListHolder {
@@ -176,6 +176,7 @@ struct SpriteListHolder {
 };
 std::list<int> g_spriteLists[8];
 SpriteListHolder g_spriteListHolder;
+void SpriteHandle_DrawAllLayers(void);
 extern "C" {
 unsigned int g_spriteCachedTexSlots[0x10];
 SavedGXState g_spriteSavedGXState;
@@ -184,7 +185,6 @@ int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
 int g_spriteHandleTypeCounts[8];
 /* Defined below; not in game/SpriteHandle.h. */
-void SpriteHandle_DrawAllLayers(void);
 extern "C" int SpriteResId_Resolve(int x);
 
 }
@@ -500,14 +500,14 @@ extern "C" int ReleaseResource(int id) {
     return 0;
 }
 
-extern "C" void ResEntry_ReleaseAll(void) {
+void ResEntry_ReleaseAll(void) {
     for (int i = 0; i < 600; i++) {
         g_spriteResSlots[i].Release();
         g_spriteResRefCounts[i] = 0;
     }
 }
 
-extern "C" void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
+void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
     if (!IsValidResourceId(id)) {
         *y = 0.0f;
         *x = 0.0f;
@@ -729,7 +729,7 @@ extern "C" void SpriteHandle_DrawAllLayersThunk2(void) {
     SpriteHandle_DrawAllLayers();
 }
 
-extern "C" void SpriteHandle_DrawAllLayersThunk1(void) {
+void SpriteHandle_DrawAllLayersThunk1(void) {
     SpriteHandle_DrawAllLayers();
 }
 
@@ -757,7 +757,7 @@ extern "C" void SpriteHandle_DrawSingleLayer(int type) {
 }
 
 /* Draws the layers whose bits are set in mask, in one 2D pass. */
-extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
+void SpriteHandle_DrawLayerMask(unsigned int mask) {
     if (mask == 0) {
         return;
     }
@@ -772,7 +772,7 @@ extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
 
 /* Empty in the game; the scene destructors call it before they reset the
  * sprite handles. */
-extern "C" void SpriteHandle_TeardownHook(void) {
+void SpriteHandle_TeardownHook(void) {
 }
 
 static SpriteHandle *GetHandle(int h) {
@@ -790,7 +790,7 @@ extern "C" void SpriteHandle_SetPos(int h, float x, float y) {
     }
 }
 
-extern "C" void SpriteHandle_SetRot(int h, float r) {
+void SpriteHandle_SetRot(int h, float r) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         if (s->rot != r) {
@@ -800,7 +800,7 @@ extern "C" void SpriteHandle_SetRot(int h, float r) {
     }
 }
 
-extern "C" void SpriteHandle_SetScale(int h, float x, float y) {
+void SpriteHandle_SetScale(int h, float x, float y) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         if (s->scaleX != x || s->scaleY != y) {
@@ -811,7 +811,7 @@ extern "C" void SpriteHandle_SetScale(int h, float x, float y) {
     }
 }
 
-extern "C" void SpriteHandle_SetUV(int h, float *uv) {
+void SpriteHandle_SetUV(int h, float *uv) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         s->hasUV = 1;
@@ -822,7 +822,7 @@ extern "C" void SpriteHandle_SetUV(int h, float *uv) {
     }
 }
 
-extern "C" void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char b) {
+void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char b) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         for (int i = 0; i < 4; i++) {
@@ -842,7 +842,7 @@ extern "C" void SpriteHandle_SetCornerAlpha(int h, unsigned char a) {
 
 /* Changes handle h's texture to resource id, keeping its place, and
  * recomputes its corners and UVs. */
-extern "C" void SpriteLayer_SetResource(int h, int id) {
+void SpriteLayer_SetResource(int h, int id) {
     if (h != 0) {
         SpriteHandle *s = &g_SpriteHandlePool[(h - 1) % 500];
         if (s->tevMode != RESCTRL_TEV_COLOR && s->resId != id && IsValidResourceId(id)) {
@@ -1000,7 +1000,7 @@ extern "C" void SpriteHandle_Destroy(int h) {
 /* Saves the GX state and sets up the 2D pass: a 640x480 orthographic
  * projection, no culling, alpha test; posMode 1 also depth-tests the
  * sprites' z. */
-extern "C" void SpriteHandle_Begin2D(unsigned char posMode) {
+void SpriteHandle_Begin2D(unsigned char posMode) {
     float proj[4][4];
     float view[3][4];
     Vec pos;
@@ -1056,7 +1056,7 @@ extern "C" void SpriteHandle_Begin2D(unsigned char posMode) {
     g_spriteCachedTexSlots[15] = 0;
 }
 
-extern "C" void SpriteHandle_DrawAllLayers(void) {
+void SpriteHandle_DrawAllLayers(void) {
     SpriteHandle_Begin2D(g_spriteCachedPosMode);
     for (int i = 0; i < 8; i++) {
         SpriteHandle_DrawLayer(i);
@@ -1065,7 +1065,7 @@ extern "C" void SpriteHandle_DrawAllLayers(void) {
 }
 
 /* Draws every live handle on layer type. */
-extern "C" void SpriteHandle_DrawLayer(int type) {
+void SpriteHandle_DrawLayer(int type) {
     AccumTimer accum(1);
     ScopedTimer timer(METRIC_SPRITE);
     SpriteNode *next;

@@ -122,7 +122,7 @@ float g_overlayViewMtx[3][4];
 /* Sets up the 640x480 screen-space view for 2D overlays: an orthographic
  * projection (depth 100-1000, or the thin 300-301 when mode's low byte is
  * set) looking down +z from z = -300 with y going down the screen. */
-extern "C" void OverlayView_Setup(unsigned int mode) {
+void OverlayView_Setup(unsigned int mode) {
     float projection[4][4];
     GXSetCullMode(GX_CULL_BACK);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
@@ -168,13 +168,13 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
  * the linker removed. (Also unexplained: the unsigned conversion constant
  * comes before the constructor's 0.5 in the pool, so the unit cannot own its
  * pool yet.) */
-extern "C" void G2DSprite_GetWrapSize(float *w, float *h) {
+void G2DSprite_GetWrapSize(float *w, float *h) {
     *w = 2048.0f;
     *h = 1024.0f;
 }
 
 /* The screen-size twin of G2DSprite_GetWrapSize: no caller, the linker drops it. */
-extern "C" void G2DSprite_GetScreenSize(float *w, float *h) {
+void G2DSprite_GetScreenSize(float *w, float *h) {
     *w = 640.0f;
     *h = 480.0f;
 }

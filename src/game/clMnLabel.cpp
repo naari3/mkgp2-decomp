@@ -45,7 +45,7 @@ static void HoldOne(clFloatCounter *c);
 static void HoldZero(clFloatCounter *c);
 static void DimBackground(clFloatCounter *c);
 
-extern "C" void clMnLabelManager_Load(int layer) {
+void clMnLabelManager_Load(int layer) {
     if (g_labelTasks == 0) {
         g_labelTasks = new clMnTaskManager;
     }
@@ -55,7 +55,7 @@ extern "C" void clMnLabelManager_Load(int layer) {
     PreloadResource(RES_SEL_NEXT_ROUND_QUESTION);
 }
 
-extern "C" void clMnLabelManager_Free(void) {
+void clMnLabelManager_Free(void) {
     SAFE_DELETE(g_labelTasks);
     g_labelLayer = 0;
     ReleaseResource(RES_SEL_MARIO_KART_GLOW);
@@ -63,7 +63,7 @@ extern "C" void clMnLabelManager_Free(void) {
     ReleaseResource(RES_SEL_NEXT_ROUND_QUESTION);
 }
 
-extern "C" int clMnLabel_Add(int cur) {
+int clMnLabel_Add(int cur) {
     if (g_labelTasks == 0) {
         return 0;
     }
@@ -75,7 +75,7 @@ extern "C" int clMnLabel_Add(int cur) {
 /* Switches the title to label sel, sliding the old one out. The range
  * check tests the old label, not sel (original_bugs.md); every caller
  * passes a valid label. */
-extern "C" int clMnLabel_Select(int sel) {
+int clMnLabel_Select(int sel) {
     if (g_labelTasks == 0) {
         return 0;
     }
@@ -99,13 +99,13 @@ extern "C" int clMnLabel_Select(int sel) {
     return 0;
 }
 
-extern "C" void clMnLabelManager_Update(void) {
+void clMnLabelManager_Update(void) {
     if (g_labelTasks) {
         g_labelTasks->Update();
     }
 }
 
-extern "C" void clMnLabelManager_Draw(void) {
+void clMnLabelManager_Draw(void) {
     if (g_labelTasks) {
         g_labelTasks->Draw();
     }

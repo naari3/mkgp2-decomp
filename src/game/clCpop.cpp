@@ -97,7 +97,7 @@ clCpopFail::clCpopFail(int layer_, int id_) : clCTaskInterface(id_), list(new cl
 
 clCpopFail::~clCpopFail() {}
 
-extern "C" void clCpopFail_Preload(void) {
+void clCpopFail_Preload(void) {
     if (g_cupId == CUP_RB_CHALLENGE) {
         PreloadResource(RES_POP_MISS);
     } else if (IsCardPlayAvailable() == 1) {
@@ -136,7 +136,7 @@ clCpopSuccess::~clCpopSuccess() {
     delete[] alpha;
 }
 
-extern "C" void clCpopSuccess_Preload(void) {
+void clCpopSuccess_Preload(void) {
     if (IsCardPlayAvailable() == 1) {
         PreloadResource(RES_POP_FINISH);
     } else {

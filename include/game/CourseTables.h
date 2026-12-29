@@ -4,6 +4,8 @@
 struct stCSItemData;
 struct ItemClassColor;
 
+int Cup_GetSpriteResource(int cup, int kind, int variant);
+const char *Round_GetName(int id, int lang);
 extern "C" {
 
 int Chara_GetIconId(int id);
@@ -17,8 +19,6 @@ struct stCSItemData *Item_GetDisplayXform(int item);
 extern const char *g_langTextFallback;
 extern const char *g_langTexts[0xA0][2];
 const char *Course_GetName(int cup, int round, int lang);
-int Cup_GetSpriteResource(int cup, int kind, int variant);
-const char *Round_GetName(int id, int lang);
 
 }
 

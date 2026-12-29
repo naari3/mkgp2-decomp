@@ -72,7 +72,7 @@ int g_registeredKannsyakuDamaCount;
 
 /* In no header (DrawEffectCallbacks.cpp, which defines it, declares it
  * itself); the velocity passed is not used. */
-extern "C" void DrawEffect_WallHitFlash_Spawn(Vec position, Vec velocity,
+void DrawEffect_WallHitFlash_Spawn(Vec position, Vec velocity,
 signed char effect, Vec normal);
 
 static float ItemHoming_GetTargetYaw(const Vec *origin, KartDriver *driver)

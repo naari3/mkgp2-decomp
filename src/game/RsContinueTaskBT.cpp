@@ -134,7 +134,7 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
     SAFE_DELETE(counter);
 }
 
-extern "C" clMnTaskInterface *clRsContinueTaskBT_Create(int id) { return new clRsContinueTaskBT(id); }
+clMnTaskInterface *clRsContinueTaskBT_Create(int id) { return new clRsContinueTaskBT(id); }
 
 void clRsContinueTaskBT::Finish() { delete this; }
 

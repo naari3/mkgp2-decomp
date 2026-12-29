@@ -112,10 +112,10 @@ clTitleDisp2::~clTitleDisp2() {
     }
 }
 
-extern "C" clTitleDisp2 *clTitleDisp2_Create(int layer) { return new clTitleDisp2(layer); }
+clTitleDisp2 *clTitleDisp2_Create(int layer) { return new clTitleDisp2(layer); }
 
-extern "C" void clTitleDisp2_Load() { PreloadResource(RES_CP_TITLE_BAR); }
-extern "C" void clTitleDisp2_Unload() { ReleaseResource(RES_CP_TITLE_BAR); }
+void clTitleDisp2_Load() { PreloadResource(RES_CP_TITLE_BAR); }
+void clTitleDisp2_Unload() { ReleaseResource(RES_CP_TITLE_BAR); }
 
 /* The player's title in the race HUD (none when title < 0): slides in during
  * the countdown, pops at "GO", slides out when hideTimer runs out. */

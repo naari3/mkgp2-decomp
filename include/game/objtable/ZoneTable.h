@@ -15,10 +15,10 @@ struct ZoneTable {
     int FindContaining(Vec *pos);
 };
 
-extern "C" {
 ZoneTable *ZoneTable_Get(void);
 void ZoneTable_Destroy(void);
 void ZoneTable_Create(void);
+extern "C" {
 }
 
 #endif /* GAME_OBJTABLE_ZONETABLE_H */

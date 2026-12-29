@@ -39,7 +39,7 @@ clLapDisp::~clLapDisp() {
         SpriteHandle_Destroy(sprites[i]);
     }
 }
-extern "C" clLapDisp *clLapDisp_Create(int mode, int layer) { return new clLapDisp(mode, layer); }
+clLapDisp *clLapDisp_Create(int mode, int layer) { return new clLapDisp(mode, layer); }
 /* Shows the lap (clamped between minLap and the total), changing the
  * picture only when it changes. */
 void clLapDisp::SetCurrentLap(int currentLap) {

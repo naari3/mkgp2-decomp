@@ -99,9 +99,9 @@ void clDrawManager::ResetBuckets() {
     Reset();
 }
 
-extern "C" void clDrawMan_EndFrame_NoOp(clDrawManager *) {}
+void clDrawMan_EndFrame_NoOp(clDrawManager *) {}
 
-extern "C" clDrawManager *DrawManager_GetOrCreate()
+clDrawManager *DrawManager_GetOrCreate()
 {
     if (!teSingleton<clDrawManager>::GetInstance()) new DrawManager;
     return teSingleton<clDrawManager>::GetInstance();

@@ -468,7 +468,7 @@ DemoRace::~DemoRace() {
     ProcessSystemTick(0);
 }
 
-extern "C" clSceneInterface *clCSScenePlayDemo_Create(int demo, int record) {
+clSceneInterface *clCSScenePlayDemo_Create(int demo, int record) {
     return new clCSScenePlayDemo(demo, record);
 }
 
@@ -489,7 +489,7 @@ void clCSScenePlayDemo::Draw() {
     if (!done && loader) loader->Draw();
 }
 
-extern "C" clCSPartsPlayDemo *clCSPartsPlayDemo_Create(int demo) {
+clCSPartsPlayDemo *clCSPartsPlayDemo_Create(int demo) {
     return new clCSPartsPlayDemo(demo);
 }
 

@@ -17,7 +17,7 @@ struct clRom;
  * natural: a loop over each run (12-27, lane 2: the loops change the
  * function). Lane 1, 12-29: a loop over a table of the ids would be a loop
  * with a call in it too, which the compiler never unrolls (thread_tips). */
-extern "C" void PreloadEffectResources(int set) {
+void PreloadEffectResources(int set) {
     switch (set) {
     case FXSET_CUP_MR:
         FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_NORMAL_W].archive);

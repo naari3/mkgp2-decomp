@@ -50,7 +50,7 @@ inline CamView::CamView() {
     }
 }
 
-extern "C" int OrthoCam_Acquire() {
+int OrthoCam_Acquire() {
     if (g_orthoCamRefCount == 0) {
         CamView *v = new CamView;
         g_orthoCamView = v;

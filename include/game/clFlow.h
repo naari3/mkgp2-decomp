@@ -11,16 +11,17 @@ struct CourseSelectEntry;
 
 struct clJobRunner;
 
+struct clJobRunner *clFlow_Create(void);
+int SetupBgSprites(unsigned char enable);
+int FlowGuide_Open(int value);
+void FlowCoinDisplay_Show(int player);
 extern "C" {
 
-struct clJobRunner *clFlow_Create(void);
 struct CupCourseEntry *CupCourse_GetRoundEntry(int round);
 struct CourseSelectEntry *GetCourseSelectEntry(int idx);
 
-int SetupBgSprites(unsigned char enable);
 int FlowModeBanner_SetAnim(unsigned char flag);
 
-int FlowGuide_Open(int value);
 int FlowGuide_SetText(int value);
 int FlowGuide_Close(void);
 unsigned char FlowGuide_IsActive(void);
@@ -34,7 +35,6 @@ int FlowCaption_Close(short value);
 int InitBGM(void);
 int FlowTimer_Set(float value);
 int FlowTimer_UpdateDigits(void);
-void FlowCoinDisplay_Show(int player);
 
 void PlaySelectChangeSE(void);
 void PlayCursorMoveSE(void);

@@ -1,10 +1,10 @@
 #ifndef GAME_TACHOMETER_H
 #define GAME_TACHOMETER_H
 
+int Tachometer_Init();
 extern "C" {
 
 int Tachometer_Destroy();
-int Tachometer_Init();
 int Tachometer_RenderDigits();
 int Tachometer_SetCoinCount(int count);
 int Tachometer_SetSlideX(float value);

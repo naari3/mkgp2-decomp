@@ -339,7 +339,7 @@ clRsCard::~clRsCard() {
     list->KillAll();
 }
 
-extern "C" clSceneInterface *clRsCard_Create() {
+clSceneInterface *clRsCard_Create() {
     return new clRsCard;
 }
 

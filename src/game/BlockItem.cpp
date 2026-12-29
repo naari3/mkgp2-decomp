@@ -41,7 +41,7 @@ static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context);
 
 /* The block's tick: held and thrown, then its reaction (shatter on a kart
  * or item, else fade). */
-extern "C" void Item_Tick_Block(ItemObject *item) {
+void Item_Tick_Block(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     float matrix[4][4];
     switch (item->state) {

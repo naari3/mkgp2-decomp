@@ -3,9 +3,9 @@
 
 #include "game/types/clSceneInterface.h"
 
+clSceneInterface *clItemViewer_Create(void);
 extern "C" {
 
-clSceneInterface *clItemViewer_Create(void);
 
 }
 

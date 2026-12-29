@@ -19,9 +19,9 @@ enum ScreenEffectKind {
     SCREENFX_ROULETTE = 6  /* the car roulette overlay */
 };
 
+struct clScreenEffect *TransitionEffect_GetOrCreate(void);
 extern "C" {
 
-struct clScreenEffect *TransitionEffect_GetOrCreate(void);
 
 }
 

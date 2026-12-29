@@ -19,9 +19,9 @@ struct CamView {
     unsigned char Begin();
 };
 
+int OrthoCam_Acquire();
 extern "C" {
 
-int OrthoCam_Acquire();
 CamView *OrthoCam_GetView();
 void OrthoCam_Release();
 

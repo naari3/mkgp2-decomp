@@ -20,9 +20,9 @@ struct ZProbe {
     ~ZProbe();
 };
 
+void ZProbe_SampleAll(void);
 extern "C" {
 extern ZProbe *g_zProbeList;
-void ZProbe_SampleAll(void);
 }
 
 #endif /* GAME_TYPES_ZPROBE_H */

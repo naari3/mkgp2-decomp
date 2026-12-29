@@ -25,7 +25,7 @@
  * the game's operator delete. */
 #include "game/types/clCSPartsGoal.h"
 
-extern "C" void clCSPartsGoal_Load(void) {
+void clCSPartsGoal_Load(void) {
     PreloadResource(RES_GOAL);
 }
 

@@ -3,9 +3,9 @@
 
 /* Functions of clTestMode.cpp that other units call: the service menu's
  * card-face prints, with the full flow and as a test. */
-extern "C" {
 void Sci2Card_StartFullCardFace(void);
 void Sci2Card_StartTestCardFace(void);
+extern "C" {
 }
 
 #include "game/clJobRunner.h"

@@ -65,7 +65,7 @@ static inline void ResetSwing(float speed) {
 
 /* Sets the hit message up once (its tweens, nothing shown yet) and loads
  * the cut-in burst sprites. 0 when it is already set up. */
-extern "C" int HitMessageOverlay_Init()
+int HitMessageOverlay_Init()
 {
     if (g_hitMessageActive == 1) {
         return 0;
@@ -85,7 +85,7 @@ extern "C" int HitMessageOverlay_Init()
 
 /* Frees the two tweens and releases the three cut-in textures
  * HitMessageOverlay_Init loaded; 0 when it was not set up. */
-extern "C" int HitMessageOverlay_Destroy()
+int HitMessageOverlay_Destroy()
 {
     if (g_hitMessageActive == 0) {
         return 0;
@@ -117,7 +117,7 @@ static inline void DrawTurned(ResCtrl &c) {
 /* Draws the message while one is shown: it slides down over 16 frames and
  * sways, its glow and photo, emblem and name in front, the burst blinking
  * every 20 frames; at frame 166 it slides back up and is gone at 182. */
-extern "C" int HitMessageOverlay_FrameUpdate()
+int HitMessageOverlay_FrameUpdate()
 {
     ResCtrl c;
 
@@ -221,7 +221,7 @@ static void ShowNoPhoto(void) {
  * the entry of that cabinet's player (FaceEffect_GetSlotRes); otherwise,
  * and for a CPU, the character's name. With playSe, src's character sound
  * plays. 1 when shown. */
-extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned char playSe)
+int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned char playSe)
 {
     if (src == 0 || dst == 0) {
         return 0;

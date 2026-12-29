@@ -19,7 +19,7 @@
 
 clMnCardT00::~clMnCardT00() {}
 
-extern "C" clMnCardT00 *clMnCardT00_Create(int id) { return new clMnCardT00(id); }
+clMnCardT00 *clMnCardT00_Create(int id) { return new clMnCardT00(id); }
 
 void clMnCardT00::Finish() {
     delete this;

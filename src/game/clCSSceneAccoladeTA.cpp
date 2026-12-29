@@ -105,7 +105,7 @@ static void StoreTaRun(PlayerData &card, const TaRun &run) {
     card.kart = run.kart;
 }
 #include "game/CoinContinueInline.h"
-extern "C" clSceneInterface *clCSSceneAccoladeTA_Create(void) { return new clCSSceneAccoladeTA; }
+clSceneInterface *clCSSceneAccoladeTA_Create(void) { return new clCSSceneAccoladeTA; }
 void clCSSceneAccoladeTA::Destroy() { delete this; }
 /* The time attack result: course, time, ranking, own record and (above 50cc)
  * the cabinet record, new records pulsing red, and the course record banner

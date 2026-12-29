@@ -3,11 +3,11 @@
 
 #include "game/types/cLNormal3DWrap_Slot.h"
 
+int cLNormal3DWrap_Mgr_GetPeakActiveCount();
 extern "C" {
 
 struct cLNormal3DWrap_Slot;
 
-int cLNormal3DWrap_Mgr_GetPeakActiveCount();
 
 }
 

@@ -51,12 +51,12 @@ static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
 static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
 extern "C" void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context);
 extern "C" void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context);
-extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *context);
+void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *context);
 
 /* The pie's tick: thrown and locking on, then its reaction (in the face of
  * the kart it hit, spin down at a wall, circle back when pushed, else fall
  * and fade). */
-extern "C" void Item_Tick_Pie(ItemObject *item) {
+void Item_Tick_Pie(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
@@ -109,7 +109,7 @@ enum PieThrownSubStep {
  * homes in on karts for 30 frames and falls. On the ground it turns face down
  * and slides to a stop. It splashes (SE_PIE_HIT) on a kart, a block, an item
  * hit or a wall, and reacts to each; a reflector shield turns it aside. */
-extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *context)
+void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *context)
 {
     Vec hand,wall;
     int alive,hitGround,i;

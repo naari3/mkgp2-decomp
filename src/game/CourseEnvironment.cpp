@@ -463,12 +463,12 @@ static CourseObject g_courseObjects_vs[] = {
     { 0, { 0, 0, 0 }, 0.0f, 0.0f, 0, 0, 0, 0 }
 };
 
+void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
+clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect.cpp has no header of its own */
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
-void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
 #include "libc/string.h"
 struct FaceSourceGroup;
-clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect.cpp has no header of its own */
 struct WarpDashMgr;
 extern FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.cpp */
 extern int g_bboxNodeCount, g_bboxEntryCount;
@@ -1114,6 +1114,6 @@ void clMap::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3D *obj, floa
  * in front of the "jobj.h" strings, but RenderChainInZRange reaches
  * the strings first. Something generated in front of it used 0.0f; its name
  * and body are not known. */
-extern "C" void ObjectChain_Unused(float *out) {
+void ObjectChain_Unused(float *out) {
     *out = 0.0f;
 }

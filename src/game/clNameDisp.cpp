@@ -90,7 +90,7 @@ clNoDisp::~clNoDisp() {
     SpriteHandle_Destroy(sprite);
 }
 
-extern "C" clNoDisp *clNoDisp_Create(int layer) { return new clNoDisp(layer); }
+clNoDisp *clNoDisp_Create(int layer) { return new clNoDisp(layer); }
 
 /* Slides the cabinet-number panel in when the countdown reaches 3, pops it
  * to 1.2x at 2, then slides it out once hideTimer runs out. */
@@ -185,7 +185,7 @@ clNameDisp::~clNameDisp() {
     context = 0;
 }
 
-extern "C" clNameDisp *clNameDisp_Create(int layer) { return new clNameDisp(layer); }
+clNameDisp *clNameDisp_Create(int layer) { return new clNameDisp(layer); }
 
 /* Slides in during the countdown, pops at "GO", slides out when hideTimer
  * runs out; the text is drawn from here. */

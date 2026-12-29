@@ -1340,17 +1340,17 @@ extern unsigned int AmJvs_GetBaseStatus(void);
  * code literal, in the order this reversed source parses them, and why the
  * clTestMode base list comes before the jump tables. */
 /* The three entry points of the service menu close the unit's .text. */
-extern "C" void Sci2Card_StartTestCardFace(void)
+void Sci2Card_StartTestCardFace(void)
 {
     Sci2Card_PrintCardFace_StartFlow(3, 1, 1);
 }
 
-extern "C" void Sci2Card_StartFullCardFace(void)
+void Sci2Card_StartFullCardFace(void)
 {
     Sci2Card_PrintCardFace_StartFlow(3, 1, 0);
 }
 
-extern "C" clJobRunner *OpenFullServiceMenu(void)
+clJobRunner *OpenFullServiceMenu(void)
 {
     ServiceMenuOpen_Set(1);
     SetSyncTarget(SYNC_SERVICE_MENU);

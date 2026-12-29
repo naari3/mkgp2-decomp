@@ -4,9 +4,9 @@
 struct clLineManager;
 struct Waypoint;
 
+void *CourseData_GetOrCreate(int first, int second, int third);
 extern "C" {
 
-void *CourseData_GetOrCreate(int first, int second, int third);
 
 }
 

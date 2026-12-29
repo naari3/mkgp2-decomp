@@ -18,6 +18,6 @@ template <> clMenuInput *teSingleton<clMenuInput>::ms_instance;
  * returns the clFlow job. (Written without the return, MWCC gives the same
  * code, since clFlow_Create leaves it in r3, but other compilers return
  * garbage: the PC port called through a null vtable.) */
-extern "C" clJobRunner *YamanaScene_Create() {
+clJobRunner *YamanaScene_Create() {
     return clFlow_Create();
 }

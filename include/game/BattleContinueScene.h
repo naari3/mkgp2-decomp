@@ -1,9 +1,9 @@
 #ifndef GAME_BATTLECONTINUESCENE_H
 #define GAME_BATTLECONTINUESCENE_H
 
+clMnTaskInterface *clRsContinueTaskBT_Create(int);
 extern "C" {
 
-clMnTaskInterface *clRsContinueTaskBT_Create(int);
 
 }
 

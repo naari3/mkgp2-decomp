@@ -450,12 +450,12 @@ void Sci2Card::Tick()
     }
 }
 
-extern "C" Sci2Card *Sci2Card_Singleton_Get(void)
+Sci2Card *Sci2Card_Singleton_Get(void)
 {
     return g_sci2CardInstance.p;
 }
 
-extern "C" Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused)
+Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused)
 {
     if (g_sci2CardInstance.p == 0) {
         g_sci2CardInstance.p = new Sci2Card();
@@ -463,7 +463,7 @@ extern "C" Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused)
     return g_sci2CardInstance.p;
 }
 
-extern "C" void Sci2Card_Shutdown(void)
+void Sci2Card_Shutdown(void)
 {
     SAFE_DELETE(g_sci2CardInstance.p);
 }

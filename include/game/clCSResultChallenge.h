@@ -1,9 +1,9 @@
 #ifndef GAME_CLCSRESULTCHALLENGE_H
 #define GAME_CLCSRESULTCHALLENGE_H
 
+void clCSResultChallenge_Load(void);
 extern "C" {
 
-void clCSResultChallenge_Load(void);
 
 }
 

@@ -62,7 +62,7 @@ struct clResult : clJobRunner {
     }
 };
 
-extern "C" clJobRunner *clResult_Create() { return new clResult; }
+clJobRunner *clResult_Create() { return new clResult; }
 clResult::~clResult() {
     CupRoundTable::Destroy();
     JobRunner_Destroy();

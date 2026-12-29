@@ -77,9 +77,9 @@ struct clEzMenu : clSceneInterface {
  * while being generated first. */
 PMF_TYPE(clEzMenuMethod, clEzMenu, void, ());
 typedef clEzMenuMethod MenuMethod801F;
-extern "C" {
 void DebugHook_EzMenuDone(clEzMenu *menu);
 void DebugHook_Flush();
 void DebugHook_SetPhase(int phase);
+extern "C" {
 }
 #endif

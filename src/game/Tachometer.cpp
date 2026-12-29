@@ -126,7 +126,7 @@ void Tach_PlaceFrame();
 
 /* The three ResCtrl locals have an empty inline dtor (__dt__7ResCtrlFv),
  * which gives the extab its destroy-local actions. */
-extern "C" int Tachometer_Init()
+int Tachometer_Init()
 {
     if (g_tachometer_isInitialized == 1) {
         return 0;

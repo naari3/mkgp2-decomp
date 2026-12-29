@@ -303,7 +303,7 @@ void Effect_DebrisArray_DrawCb(DrawEffect *self);
  * spawns it where the box breaks, at its position and velocity. A
  * DebrisResponder owns and moves the pieces; the effect is freed when they
  * are done. */
-extern "C" void Effect_DebrisArray_Update(DrawEffect *self)
+void Effect_DebrisArray_Update(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1586,7 +1586,7 @@ const int g_fireMovieFrames[68] = {
  * fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two
  * frames ahead and releasing the previous one, then fades in a full-screen
  * overlay after frame 110 and tears both sprites down after frame 190. */
-extern "C" void Effect_FireMovie_Update(DrawEffect *self)
+void Effect_FireMovie_Update(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
@@ -1680,10 +1680,10 @@ static void FadeToBlack(DrawEffect *self) {
 }
 
 /* Effect types 15 and 16 (DRAWFX_FADE_TO_BLACK_A / _B): two identical fades. */
-extern "C" void Effect_FadeToBlackA_Update(DrawEffect *self) {
+void Effect_FadeToBlackA_Update(DrawEffect *self) {
     FadeToBlack(self);
 }
 
-extern "C" void Effect_FadeToBlackB_Update(DrawEffect *self) {
+void Effect_FadeToBlackB_Update(DrawEffect *self) {
     FadeToBlack(self);
 }

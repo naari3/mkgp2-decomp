@@ -61,9 +61,9 @@ struct clRsContinueGP : clRsContinue {
     virtual void Start(int);
     virtual void Finish(int);
 };
+clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
 extern "C" {
 struct clSceneInterface;
-clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
 }
 /* Starts on the continue route, fading in from black when the backdrop is
  * not up, and saves the card. */
@@ -153,7 +153,7 @@ void clRsContinue::Draw() {
 
 clRsContinueGP::~clRsContinueGP() {}
 
-extern "C" clSceneInterface *clRsContinueGP_Create() { return new clRsContinueGP; }
+clSceneInterface *clRsContinueGP_Create() { return new clRsContinueGP; }
 
 void clRsContinueGP::Destroy() { delete this; }
 
@@ -213,7 +213,7 @@ void clRsContinueGP::Finish(int route) {
 
 clRsContinueTA::~clRsContinueTA() {}
 
-extern "C" clSceneInterface *clRsContinueTA_Create() { return new clRsContinueTA; }
+clSceneInterface *clRsContinueTA_Create() { return new clRsContinueTA; }
 
 void clRsContinueTA::Destroy() { delete this; }
 
@@ -267,7 +267,7 @@ void clRsContinueTA::Finish(int route) {
 
 clRsContinueBT::~clRsContinueBT() {}
 
-extern "C" clSceneInterface *clRsContinueBT_Create() { return new clRsContinueBT; }
+clSceneInterface *clRsContinueBT_Create() { return new clRsContinueBT; }
 
 void clRsContinueBT::Destroy() { delete this; }
 

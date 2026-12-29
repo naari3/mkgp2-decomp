@@ -138,7 +138,7 @@ inline clEnemyThinkBoxVSsvr::clEnemyThinkBoxVSsvr() { AIItemSlot_ResetAll(); }
 inline clEnemyThinkBoxVScli::clEnemyThinkBoxVScli() { AIItemSlot_ResetAll(); }
 /* The grand prix think box, also for a hosting cabinet outside versus; the
  * versus host's or, on a client cabinet, the client's. */
-extern "C" clEnemyThinkBoxInterface *ThinkBox_Create() {
+clEnemyThinkBoxInterface *ThinkBox_Create() {
     if (g_gameMode == GAMEMODE_GP) return new clEnemyThinkBoxGrandPrix;
     if (g_isCommHost) {
         if (g_gameMode == GAMEMODE_VS) return new clEnemyThinkBoxVSsvr;

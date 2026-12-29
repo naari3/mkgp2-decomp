@@ -42,7 +42,7 @@ void UiSE_CountdownTick(int time) {
 
 /* The time-left voice at 300, 180, 120 and 60 (the first in two languages);
  * nothing at other values. */
-extern "C" void UiSE_TimeVoice(int time) {
+void UiSE_TimeVoice(int time) {
     if (time == 300) {
         if (isEnglishVersion() == 0) {
             SoundMgr_Play(SE_TIME_VOICE_300);
@@ -58,9 +58,9 @@ extern "C" void UiSE_TimeVoice(int time) {
     }
 }
 
-extern "C" void UiSE_NamCamDone(void) { SoundMgr_Play(SE_NAMCAM_CONFIRM); }
+void UiSE_NamCamDone(void) { SoundMgr_Play(SE_NAMCAM_CONFIRM); }
 
-extern "C" void UiSE_PanelOpen(void) {}
+void UiSE_PanelOpen(void) {}
 
 /* Hooks with no sound left in them. */
 void UiSE_PanelClose(void) {}

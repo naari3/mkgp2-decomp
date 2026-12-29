@@ -1,9 +1,9 @@
 #ifndef GAME_CLFLOATCNTSCHEDULER_H
 #define GAME_CLFLOATCNTSCHEDULER_H
 
+int Fraction_GetDigit(int value, int pos);
 extern "C" {
 
-int Fraction_GetDigit(int value, int pos);
 
 }
 

@@ -402,7 +402,7 @@ void PairHolder::SetAlpha(float t) {
         parts[i]->SetAlpha(t);
     }
 }
-extern "C" clSceneInterface *clCSSceneAccolade_Create(void) {
+clSceneInterface *clCSSceneAccolade_Create(void) {
     return new clCSSceneAccolade();
 }
 

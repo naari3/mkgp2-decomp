@@ -14,11 +14,11 @@ struct PreviewLight {
     int Apply();
 };
 
+int PreviewLight_Acquire(void);
 extern "C" {
 
 PreviewLight *PreviewLight_Get(void);
 void PreviewLight_Release(void);
-int PreviewLight_Acquire(void);
 
 }
 

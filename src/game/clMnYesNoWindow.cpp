@@ -142,8 +142,8 @@ inline void clMnSelYes::DrawBackground() {
  * open/close entry points, option queries and service init/shutdown.
  */
 
-extern "C" {
 clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id);
+extern "C" {
 
 }
 
@@ -798,7 +798,7 @@ void clMnSelYes::FadePrompt(unsigned char on) {
 
 clMnYesNoWindow::~clMnYesNoWindow() {}
 
-extern "C" clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id) {
+clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id) {
     return new clMnYesNoWindow(kind, defYes, layer, id);
 }
 

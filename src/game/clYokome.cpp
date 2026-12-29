@@ -125,7 +125,7 @@ static clSceneInterface *CreateJob(int type) {
     }
 }
 
-extern "C" clJobRunner *clYokome_Create(void) { return new clYokome; }
+clJobRunner *clYokome_Create(void) { return new clYokome; }
 
 clYokome::~clYokome() {}
 
@@ -186,14 +186,14 @@ void clYokome::Draw() {
     OverlayText_SetColor(7);
 }
 
-extern "C" JobRunner *JobRunner_GetInstance(void) {
+JobRunner *JobRunner_GetInstance(void) {
     if (g_jobRunner == 0) {
         g_jobRunner = &g_jobRunnerStorage;
     }
     return g_jobRunner;
 }
 
-extern "C" void JobRunner_Destroy(void) {
+void JobRunner_Destroy(void) {
     if (g_jobRunner != 0) {
         if (g_jobRunner != 0) {
             memset(&g_jobRunnerStorage, 0, sizeof(JobRunner));

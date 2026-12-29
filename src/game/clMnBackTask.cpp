@@ -170,7 +170,7 @@ clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCoun
 
 clMnBackTask::~clMnBackTask() {}
 
-extern "C" clMnTaskInterface *clMnBackTask_Create(int id) { return new clMnBackTask(id); }
+clMnTaskInterface *clMnBackTask_Create(int id) { return new clMnBackTask(id); }
 
 void clMnBackTask::Finish() { delete this; }
 
@@ -274,7 +274,7 @@ clMnHandleTask::clMnHandleTask(int layer_, int id)
 
 clMnHandleTask::~clMnHandleTask() {}
 
-extern "C" clMnHandleTask *clMnHandleTask_Create(int layer, int id) { return new clMnHandleTask(layer, id); }
+clMnHandleTask *clMnHandleTask_Create(int layer, int id) { return new clMnHandleTask(layer, id); }
 
 void clMnHandleTask::Finish() { delete this; }
 
@@ -519,7 +519,7 @@ clMnPedalSprTask::clMnPedalSprTask(int type_, int layer_, int id)
 
 clMnPedalSprTask::~clMnPedalSprTask() {}
 
-extern "C" clMnPedalSprTask *clMnPedalSprTask_Create(int type, int layer, int id) {
+clMnPedalSprTask *clMnPedalSprTask_Create(int type, int layer, int id) {
     return new clMnPedalSprTask(type, layer, id);
 }
 
@@ -754,7 +754,7 @@ clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
 
 clMnTimeSprTask::~clMnTimeSprTask() { list->KillAll(); }
 
-extern "C" clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id) { return new clMnTimeSprTask(layer, id); }
+clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id) { return new clMnTimeSprTask(layer, id); }
 
 void clMnTimeSprTask::Finish() { delete this; }
 

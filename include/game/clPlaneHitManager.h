@@ -5,9 +5,9 @@ struct SpecialFaceSource;
 struct clPlaneHitManager;
 struct FaceSourceGroup;
 
+void clPlaneHitManager_Create(FaceSourceGroup *src, int extra);
 extern "C" {
 
-void clPlaneHitManager_Create(FaceSourceGroup *src, int extra);
 
 class clPlaneHitManager;
 }

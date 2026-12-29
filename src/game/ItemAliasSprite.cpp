@@ -20,7 +20,7 @@ enum { ITEM_LOOKUP_COUNT = 0x147, ITEM_DESC_UNKNOWN = 0x146 };
  * The same lookup for the icon sprite. outAliasByte, when given, receives the
  * alias flag byte that ItemAlias_DestToSource writes (0 for item id 0).
  */
-extern "C" int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
+int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     unsigned int descriptorIndex;
     signed char aliasScratch;
 
@@ -40,7 +40,7 @@ extern "C" int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
 }
 
 /* The same lookup for the item's resource. */
-extern "C" int Item_GetResourceId(int itemDestId) {
+int Item_GetResourceId(int itemDestId) {
     unsigned int descriptorIndex;
     signed char aliasScratch;
 
@@ -54,7 +54,7 @@ extern "C" int Item_GetResourceId(int itemDestId) {
 }
 
 /* The same lookup for the item's tier. */
-extern "C" int Item_GetTier(int itemDestId) {
+int Item_GetTier(int itemDestId) {
     unsigned int descriptorIndex;
     signed char aliasScratch;
 
@@ -72,7 +72,7 @@ extern "C" int Item_GetTier(int itemDestId) {
  * the last row (0x146); other ids are first mapped from alias to source item
  * (ItemAlias_DestToSource), then through g_itemIdToIndexTable to a row.
  */
-extern "C" unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
+unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
     unsigned int descriptorIndex;
     signed char aliasScratch;
 
@@ -86,7 +86,7 @@ extern "C" unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
 }
 
 /* The item's name in the board's language (no alias mapping here). */
-extern "C" const char *Item_GetLocalizedName(int id) {
+const char *Item_GetLocalizedName(int id) {
     int index;
     if (id < 0 || id >= ITEM_LOOKUP_COUNT) {
         index = ITEM_DESC_UNKNOWN;
@@ -112,7 +112,7 @@ static inline int ItemDesc_Row(int id) {
 
 /* An item's short description (three lines; the item screens and
  * ItemInfoPanel show it), in Japanese while isEnglishVersion() is 0. */
-extern "C" const char *Item_GetShortDescription(int id, int variant) {
+const char *Item_GetShortDescription(int id, int variant) {
     int index = ItemDesc_Row(id);
 
     if (variant < 0 || variant > 2) {
@@ -127,7 +127,7 @@ extern "C" const char *Item_GetShortDescription(int id, int variant) {
 
 /* An item's description (three lines), in Japanese while
  * isEnglishVersion() is 0. Unknown ids show row 0x146. */
-extern "C" const char *Item_GetDescription(int id, int variant) {
+const char *Item_GetDescription(int id, int variant) {
     int index = ItemDesc_Row(id);
 
     if (variant < 0 || variant > 2) {
@@ -143,7 +143,7 @@ extern "C" const char *Item_GetDescription(int id, int variant) {
 /* Two entry points to ItemRes_LookupDatPathByKey: the item resource .dat
  * path for a key. The C one is what the item models (clCSModel) are loaded
  * from. */
-extern "C" char *ItemRes_GetModelPathByKey(int key) { return (char *)ItemRes_LookupDatPathByKey(key); }
+char *ItemRes_GetModelPathByKey(int key) { return (char *)ItemRes_LookupDatPathByKey(key); }
 
 const char *ItemRes_GetDatPathByKey(int key) { return ItemRes_LookupDatPathByKey(key); }
 
@@ -159,7 +159,7 @@ unsigned char ItemUnlock_Contains(int id) {
     return id == g_itemUnlockGrid[0][0];
 }
 
-extern "C" int ItemUnlock_Get(int row, int column) { return g_itemUnlockGrid[row][column]; }
+int ItemUnlock_Get(int row, int column) { return g_itemUnlockGrid[row][column]; }
 
 /* The column of item id in the unlock grid (13 rows of 6), 0 if absent. */
 int ItemUnlock_FindColumn(int id) {

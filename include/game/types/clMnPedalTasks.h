@@ -152,8 +152,8 @@ struct clMnHandleTask : clMnTaskInterface {
     virtual void Draw();
 };
 
-extern "C" {
 clMnHandleTask *clMnHandleTask_Create(int layer, int id);
+extern "C" {
 }
 
 #endif

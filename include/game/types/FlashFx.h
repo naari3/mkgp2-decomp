@@ -23,7 +23,7 @@ struct FlashFx {
 };
 
 extern "C" FlashFx *g_flashFx;
-extern "C" void FlashFx_Destroy(void);
-extern "C" FlashFx *FlashFx_GetInstance(void);
+void FlashFx_Destroy(void);
+FlashFx *FlashFx_GetInstance(void);
 
 #endif /* GAME_TYPES_FLASHFX_H */

@@ -3,9 +3,9 @@
 
 struct clCrsDisp;
 
+clCrsDisp *clCrsDisp_Create(int unused, int layer);
 extern "C" {
 
-clCrsDisp *clCrsDisp_Create(int unused, int layer);
 
 }
 
@@ -30,10 +30,10 @@ clCrsDisp *clCrsDisp_Create(int unused, int layer);
 
 struct PathManager;
 
+void SpriteHandle_GetResourceSize(int id, float *x, float *y);
 extern "C" {
 extern const Vec2 g_crsDispPosByMode[3];
 extern const MapInfo kCourseMapInfo[][3];
-void SpriteHandle_GetResourceSize(int id, float *x, float *y);
 }
 
 static inline int CupIndex() {

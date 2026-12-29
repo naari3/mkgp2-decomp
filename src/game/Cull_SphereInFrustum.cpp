@@ -153,7 +153,7 @@ void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
 
 /* Adds an occluder for every quad of the model tree under root (not
  * descending into instances) to g_occluders. */
-extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
+void Occluder_CollectFromJObj(HSD_JObj *root)
 {
     Vec quad[4];
 
@@ -200,7 +200,7 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
     }
 }
 
-extern "C" void Occluder_FreeAll()
+void Occluder_FreeAll()
 {
     Occluder *p = g_occluders;
     while (p) {
@@ -293,7 +293,7 @@ static unsigned char SphereInViewFrustum(Vec *center, Vec *viewCenter, float rad
 
 /* This frame's view matrix and frustum, and the list of occluders in view
  * that can hide something (g_activeOccluders). */
-extern "C" void Cull_BeginFrame(float (*viewMtx)[4], CameraFrustum *frustum)
+void Cull_BeginFrame(float (*viewMtx)[4], CameraFrustum *frustum)
 {
     Occluder *o;
     g_cullViewMtx = viewMtx;
@@ -385,7 +385,7 @@ static unsigned char SphereInViewFrustumGlobal(Vec *center, float radius) {
 /* Inside the frustum and behind no active occluder; the occluders test
  * the view-space centre SphereInViewFrustumGlobal leaves in
  * g_cullViewCenter. */
-extern "C" unsigned char Cull_SphereVisible(Vec *center, float radius)
+unsigned char Cull_SphereVisible(Vec *center, float radius)
 {
     if (!SphereInViewFrustumGlobal(center, radius)) {
         return 0;
@@ -401,7 +401,7 @@ extern "C" unsigned char Cull_SphereVisible(Vec *center, float radius)
 /* 1 when the sphere (center, radius) touches the view frustum and no active
  * occluder hides it; out (g_cullViewCenter when 0) gets its view-space
  * centre. */
-extern "C" unsigned char Cull_SphereVisibleEx(Vec *center, Vec *out, float radius)
+unsigned char Cull_SphereVisibleEx(Vec *center, Vec *out, float radius)
 {
     if (out == 0) {
         out = &g_cullViewCenter;
@@ -417,7 +417,7 @@ extern "C" unsigned char Cull_SphereVisibleEx(Vec *center, Vec *out, float radiu
     return 1;
 }
 
-extern "C" unsigned char Cull_SphereInFrustum(Vec *p, float r)
+unsigned char Cull_SphereInFrustum(Vec *p, float r)
 {
     return SphereInViewFrustumGlobal(p, r);
 }

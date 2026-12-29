@@ -485,11 +485,11 @@ clMrrDisp2::~clMrrDisp2() {
     }
 }
 
-extern "C" clMrrDisp2 *clMrrDisp2_Create(int layer) { return new clMrrDisp2(layer); }
+clMrrDisp2 *clMrrDisp2_Create(int layer) { return new clMrrDisp2(layer); }
 
 /* Loads the mirror's pictures and, outside time attack, the items of the
  * computer karts' five item lists for this round. */
-extern "C" void clMrrDisp2_Load(void) {
+void clMrrDisp2_Load(void) {
     int round, cup, mode;
     int *items;
     PreloadResource(RES_CP_FACE_MARIO);

@@ -3,9 +3,9 @@
 
 struct clLapDisp;
 
+clLapDisp *clLapDisp_Create(int mode, int layer);
 extern "C" {
 
-clLapDisp *clLapDisp_Create(int mode, int layer);
 
 }
 

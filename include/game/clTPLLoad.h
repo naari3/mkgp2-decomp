@@ -1,11 +1,11 @@
 #ifndef GAME_CLTPLLOAD_H
 #define GAME_CLTPLLOAD_H
 
+void OverlayView_Setup(unsigned int mode);
+void G2DSprite_GetWrapSize(float *, float *);
 extern "C" {
 
-void OverlayView_Setup(unsigned int mode);
 
-void G2DSprite_GetWrapSize(float *, float *);
 
 }
 

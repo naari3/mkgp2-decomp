@@ -175,6 +175,7 @@ struct ListPos {
 
 class clDrawManager;
 
+void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 extern "C" {
 #include "sound/SoundChannels.h"
 #include "triforce/amsys.h"
@@ -335,7 +336,6 @@ struct AttractScriptEntry {
 class clCSPartsSales2;
 
 struct clSceneInterface;
-void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 
 }
 
@@ -1699,8 +1699,8 @@ inline void clCSPartsKart::SetMatrix(const float (*m)[4]) {
 #define COURSE_DRAW(id, flags, x, y, a) \
     this->cache->Draw(0, id, flags, x, y, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, a)
 
-extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void);
-extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int playBgm);
+inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void);
+inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int playBgm);
 
 inline SprInst::~SprInst() {}
 
@@ -2076,7 +2076,7 @@ inline clCSPartsKart::~clCSPartsKart() {
 }
 
 /* An untextured r, g, b, a rectangle in screen pixels. */
-extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h) {
+void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h) {
     float proj[4][4];
     float view[3][4];
 
@@ -3874,10 +3874,10 @@ extern const AttractStep g_attractStatusEntries[12] = {
     {ATTRACT_KINDS + 1, 0, 0},
 };
 
-extern "C" clSceneInterface *clCSSceneAttract_Create(void) {
+clSceneInterface *clCSSceneAttract_Create(void) {
     return new clCSSceneAttract;
 }
-extern "C" void clCSSceneAttract_DebugPrint(void) {
+void clCSSceneAttract_DebugPrint(void) {
     if (g_attractScene != 0) {
         OverlayText(1, 1, 2, "LoopCount : %d", g_attractScene->loopCount);
         OverlayText(1, 1, 3, "TaskIndex : %d", g_attractScene->index);
@@ -4286,7 +4286,7 @@ inline clCSPartsSales::clCSPartsSales(int playBgm)
     PreloadItemResources(ITEM_TARAI);
     PreloadItemResources(ITEM_DENGEKI_STICK);
 }
-extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int playBgm) {
+inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int playBgm) {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(playBgm);
@@ -4427,7 +4427,7 @@ inline clCSPartsExplain::clCSPartsExplain()
         }
     }
 }
-extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void)
+inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void)
 {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();

@@ -130,7 +130,7 @@ clCrsDisp::~clCrsDisp() {
     }
 }
 
-extern "C" clCrsDisp *clCrsDisp_Create(int unused, int layer) { return new clCrsDisp(unused, layer); }
+clCrsDisp *clCrsDisp_Create(int unused, int layer) { return new clCrsDisp(unused, layer); }
 
 static bool IsDisplayPlayer(int playerId) { return playerId == GetDisplayBufferIndex(); }
 

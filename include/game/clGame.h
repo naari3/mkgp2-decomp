@@ -121,7 +121,7 @@ extern int g_syncCupId;
 /* teSingleton<clGame>::ms_instance; the class is defined further down. */
 extern "C++" { class clGame; }
 class clGame;
-extern "C" clGame *clGame_GetOrCreate(void);
+clGame *clGame_GetOrCreate(void);
 
 extern "C" {
 extern float g_pcbSendInfoValue;

@@ -103,7 +103,7 @@ unsigned char g_ezTopUseMenuSystem = 1;
 int g_ezTopDefaultItems[3] = {114, 115, 115};
 }
 
-extern "C" clJobRunner *clEzTop_Create() {
+clJobRunner *clEzTop_Create() {
     if (g_ezTopFirstCreate == 1) {
         g_ezTopUseMenuSystem = 0;
         g_ezTopFirstCreate = 0;

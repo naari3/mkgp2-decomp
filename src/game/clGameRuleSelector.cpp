@@ -33,7 +33,7 @@ struct clGameRuleSelector : clJobRunner {
     virtual ~clGameRuleSelector();
 };
 
-extern "C" clJobRunner *VSModeIntro_Ctor()
+clJobRunner *VSModeIntro_Ctor()
 {
     return new clGameRuleSelector;
 }

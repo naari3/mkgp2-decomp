@@ -5,9 +5,9 @@
 
 struct clMnCardT01;
 
+clMnCardT01 *clMnCardT01_Create(int id);
 extern "C" {
 
-clMnCardT01 *clMnCardT01_Create(int id);
 
 }
 
@@ -23,9 +23,9 @@ clMnCardT01 *clMnCardT01_Create(int id);
 
 struct ChoicePanel;
 
+void CreditHud_SetActiveSlot(int slot);
 extern "C" {
 extern const char *g_noCardWarningText[][3];
-void CreditHud_SetActiveSlot(int slot);
 
 }
 

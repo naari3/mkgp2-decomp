@@ -1,6 +1,9 @@
 #ifndef GAME_TCPCONN_H
 #define GAME_TCPCONN_H
 
+int TCPConn_LogError(int result, unsigned int socket, const char *context);
+void *TCPConn_AllocTxBuffer(int *out_size);
+int TCPConn_GetChannelDest(int channel, int index);
 extern "C" {
 
 void FreeMediaBuffers();
@@ -9,10 +12,7 @@ const char *PcbConnStateIdToName(int state);
 void Timer_Decrement();
 
 unsigned int GlobalTimer_IsRunning();
-int TCPConn_LogError(int result, unsigned int socket, const char *context);
 int TCPConn_FreeTxBuffer(void *buffer);
-void *TCPConn_AllocTxBuffer(int *out_size);
-int TCPConn_GetChannelDest(int channel, int index);
 
 }
 

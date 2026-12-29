@@ -21,7 +21,7 @@ unsigned int g_sceneLightsUnreadLimit = 8; /* set to 8 here and in Init, never r
 
 /* Set up the 32 light slots (stride 0x14): each gets a
  * `new SceneLightEntry`. */
-extern "C" void SceneLights_Init() {
+void SceneLights_Init() {
     if (g_sceneLightsActive == 1) {
         return;
     }
@@ -40,7 +40,7 @@ extern "C" void SceneLights_Init() {
 
 /* Frees every slot's entry, marks the slots free and turns the
  * pool off. */
-extern "C" void SceneLights_Reset() {
+void SceneLights_Reset() {
     if (g_sceneLightsActive) {
         for (int i = 0; i < SCENE_LIGHT_SLOTS; i++) {
             SceneLightSlot *slot = &g_sceneLightSlots[i];
@@ -72,7 +72,7 @@ static SceneLightSlot *FindSlot() {
  * one new owner id, which it returns (-1 if nothing fitted; the owner goes to
  * SceneLights_RemoveByOwner). With SCENELIGHT_LOCAL the ambient lights (type 0)
  * get SCENELIGHT_AMBIENT; with any other state they are skipped. */
-extern "C" int SceneLights_RegisterArchive(clRom *archive, int mode) {
+int SceneLights_RegisterArchive(clRom *archive, int mode) {
     if (!archive) return -1;
     BuiltinSceneDesc *desc = (BuiltinSceneDesc *)HSD_ArchiveGetPublicAddress(archive->GetCurrent(), "scene_data");
     if (!desc) return -1;

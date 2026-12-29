@@ -129,7 +129,7 @@ clRsContinueTask::~clRsContinueTask() {
     }
 }
 
-extern "C" clRsContinueTask *clRsContinueTask_Create(int id) { return new clRsContinueTask(id); }
+clRsContinueTask *clRsContinueTask_Create(int id) { return new clRsContinueTask(id); }
 
 void clRsContinueTask::Finish() { delete this; }
 
@@ -367,7 +367,7 @@ clRsContinue00::~clRsContinue00() {
     ItemDisplay_GetOrCreate()->Hide();
 }
 
-extern "C" clSceneInterface *clRsContinue00_Create() { return new clRsContinue00; }
+clSceneInterface *clRsContinue00_Create() { return new clRsContinue00; }
 void clRsContinue00::Destroy() { delete this; }
 
 /* Follows the continue task's cursor into result until the task is gone, then

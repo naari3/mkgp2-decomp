@@ -13,10 +13,10 @@ enum HitFxStrength {
 
 struct Vec;
 
+void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner);
 extern "C" {
 
 void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength);
-void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner);
 void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char strength);
 
 }

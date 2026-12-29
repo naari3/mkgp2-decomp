@@ -37,7 +37,7 @@ extern "C" clRsInfomation *RoundResult_GetInstance(void) {
     return g_roundResult;
 }
 
-extern "C" void RoundResult_Destroy(void) {
+void RoundResult_Destroy(void) {
     SAFE_DELETE(g_roundResult);
 }
 

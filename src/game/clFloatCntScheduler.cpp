@@ -26,7 +26,7 @@ const unsigned int kYokomeDigitUnits[7] = {
 
 /* Digit pos of time (seconds) shown as mm:ss.mmm, from the tens of minutes
  * (0) to the thousandths (6). An hour or more shows 59:59.999. */
-extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
+unsigned int RecTime_GetDigit(int pos, float time) {
     unsigned int r = 0;
     unsigned int v;
 
@@ -53,7 +53,7 @@ extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
 
 /* Decimal digit pos of value (0 the ones, up to 3), 0 for any other pos;
  * written with shifts and subtraction instead of multiply and divide. */
-extern "C" int Fraction_GetDigit(int value, int pos) {
+int Fraction_GetDigit(int value, int pos) {
     unsigned int digit = 0;
     if ((pos & ~3) == 0) {
         unsigned int p = 10;

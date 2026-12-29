@@ -148,7 +148,7 @@ clFRnkDisp::~clFRnkDisp() {
     SAFE_DELETE(faceRank);
 }
 
-extern "C" clFRnkDisp *clFRnkDisp_Create(int layer) { return new clFRnkDisp(layer); }
+clFRnkDisp *clFRnkDisp_Create(int layer) { return new clFRnkDisp(layer); }
 
 inline void clFaceRank::HideFaceRank() {
     hidden = 1;

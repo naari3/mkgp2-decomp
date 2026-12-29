@@ -283,7 +283,7 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
 /* Wall raycast between two positions: special-face mesh first, then the
  * terrain grid stepper. The first triangle query belongs to the stepper's
  * constructor, so exception cleanup starts after it completes. */
-extern "C" unsigned char Terrain_RaycastWall(const Vec *from, const Vec *to, Vec *outPos, Vec *outNormal)
+unsigned char Terrain_RaycastWall(const Vec *from, const Vec *to, Vec *outPos, Vec *outNormal)
 {
     ScopedTimer timer(METRIC_GRCHK);
     clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
@@ -324,7 +324,7 @@ static float GetX(const Vec &v) { return v.x; }
  * pos's grid cell that pos lies over gives the height of its plane at pos's
  * x and z, its normal and its attribute. 0 outside the grid or with no
  * triangle there. */
-extern "C" unsigned char Terrain_GetGroundHeight(const Vec *pos, float *outHeight, Vec *outNormal, unsigned int *outAttr)
+unsigned char Terrain_GetGroundHeight(const Vec *pos, float *outHeight, Vec *outNormal, unsigned int *outAttr)
 {
     ScopedTimer timer(METRIC_GRCHK);
     TerrainGrid *grid = g_collisionData.grid;
@@ -373,7 +373,7 @@ extern "C" unsigned char Terrain_GetGroundHeight(const Vec *pos, float *outHeigh
  * on or above gives the height, normal and attribute; with none, the one
  * whose plane is nearest to the probe point. Returns 0 with the height at
  * -1e5 off the grid or with no triangle under pos. Timed as METRIC_GRCHK. */
-extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, float *outHeight, Vec *outNormal,
+unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, float *outHeight, Vec *outNormal,
                                                                 unsigned int *outAttr, float penetration)
 {
     ScopedTimer timer(METRIC_GRCHK);
@@ -460,7 +460,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, 
  * with 2.0f, 0.0f, 1.0f and a ScopedTimer's constants (1e6f and 2^52), which
  * no function that survives uses in that order; the function in front of them
  * did. Its name and the rest of its body are not known. */
-extern "C" void Terrain_Unused(TerrainStepper *stepper)
+void Terrain_Unused(TerrainStepper *stepper)
 {
     ScopedTimer timer(METRIC_GRCHK);
     stepper->pos.x = 2.0f;

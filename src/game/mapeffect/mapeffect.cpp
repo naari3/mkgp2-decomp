@@ -1248,7 +1248,7 @@ inline void clMapEffectDKC::Update() {
 }
 
 /* zones: the course's ZoneVisibility (clMap), passed as an int; the RB and PC effects keep it (zoneVis). */
-extern "C" clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones) {
+clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones) {
     if (!root) {
         return 0;
     }

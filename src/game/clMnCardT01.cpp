@@ -95,7 +95,7 @@ clMnCardT01::~clMnCardT01() {
     ButtonLamp_SetMode(LAMP_OFF);
 }
 
-extern "C" clMnCardT01 *clMnCardT01_Create(int id) { return new clMnCardT01(id); }
+clMnCardT01 *clMnCardT01_Create(int id) { return new clMnCardT01(id); }
 
 void clMnCardT01::Finish() {
     delete this;

@@ -3,14 +3,14 @@
 
 struct clCSModelInterface;
 
-extern "C" {
-
 void PreviewModel_ClearLists();
 void PreviewModel_FreeLists();
-int PreviewModel_InitLists();
 void PreviewModel_Queue(clCSModelInterface *m, int layer);
 void PreviewModel_RenderAll();
 void PreviewModel_RenderLayer(int layer);
+extern "C" {
+
+int PreviewModel_InitLists();
 
 }
 

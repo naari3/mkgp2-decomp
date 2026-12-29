@@ -39,12 +39,12 @@ enum PopupMsg {
     POPUP_INSERT_N_YEN = 29         /* "%d00 yen" */
 };
 
-extern "C" {
-
 int MsgPopup_GetCurrent(void);
 int MsgPopup_Close(void);
 int MsgPopup_Finish(void);
 int MsgPopup_Open(int id);
+extern "C" {
+
 
 }
 

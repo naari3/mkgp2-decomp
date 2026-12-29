@@ -1,10 +1,10 @@
 #ifndef GAME_CLCPOP_H
 #define GAME_CLCPOP_H
 
-extern "C" {
-
 void clCpopFail_Preload(void);
 void clCpopSuccess_Preload(void);
+extern "C" {
+
 
 }
 

@@ -95,7 +95,7 @@ static float WrapUnit(float v) {
     return v;
 }
 
-extern "C" clSceneInterface *clItemViewer_Create(void) { return new clItemViewer; }
+clSceneInterface *clItemViewer_Create(void) { return new clItemViewer; }
 
 void clItemViewer::Destroy() { delete this; }
 

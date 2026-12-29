@@ -41,6 +41,7 @@
 #include "game/unused_zero.h"
 #include "game/KartPosition.h"
 #include "game/SoundOnceInline.h"
+void CoinRows_Draw();
 extern "C" {
 clNormal3D *g_itemCoinModel;
 clNormal3D *g_marioCoinModel;
@@ -52,7 +53,6 @@ int g_coinSparkAngleIdx;
 int g_coinSparkYIdx;
 
 /* Defined below. */
-void CoinRows_Draw();
 }
 
 unsigned char g_coinChallengeBonusPending[8];
@@ -68,7 +68,7 @@ void CoinSystem_UpdateAll();
  * are `new`ed, so the extab (-Cpp_exceptions on) carries the operator
  * delete cleanups. Every failure jumps to one shared Shutdown-and-return
  * tail (written out at each exit instead, main.dol no longer matches). */
-extern "C" int CoinSystem_Init(const SpawnRow *table, int kind)
+int CoinSystem_Init(const SpawnRow *table, int kind)
 {
     int i;
     if (g_coinRowCount != 0) CoinSystem_Shutdown();
@@ -130,7 +130,7 @@ fail:
 }
 
 /* Frees the models and the coin rows. */
-extern "C" void CoinSystem_Shutdown()
+void CoinSystem_Shutdown()
 {
     if (g_itemCoinModel) delete g_itemCoinModel;
     if (g_marioCoinModel) delete g_marioCoinModel;
@@ -194,7 +194,7 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
 }
 
 /* CoinSystem_UpdateAll under the coin timer (METRIC_COIN). */
-extern "C" void CoinSystem_TimedUpdate()
+void CoinSystem_TimedUpdate()
 {
     ScopedTimer t(METRIC_COIN);
     CoinSystem_UpdateAll();
@@ -483,7 +483,7 @@ inline void Coin::StartCollect() {
 }
 
 /* CoinRows_Draw under the coin timer (METRIC_COIN). */
-extern "C" void CoinRows_DrawTimed()
+void CoinRows_DrawTimed()
 {
     ScopedTimer t(METRIC_COIN);
     CoinRows_Draw();
@@ -493,7 +493,7 @@ extern "C" void CoinRows_DrawTimed()
  * spin and position, then the item coins, the Mario coins (two parts) and
  * the sparks of coins being collected are drawn, each model in one batch,
  * faded by the coin's scale. */
-extern "C" void CoinRows_Draw()
+void CoinRows_Draw()
 {
     if (g_coinRowCount == 0) {
         return;
@@ -579,7 +579,7 @@ extern "C" void CoinRows_Draw()
     }
 }
 
-extern "C" void CoinRows_CollectAll()
+void CoinRows_CollectAll()
 {
     for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == COIN_RESPAWN_WAIT || o->state == COIN_RISE) {
@@ -590,7 +590,7 @@ extern "C" void CoinRows_CollectAll()
     }
 }
 
-extern "C" void CoinSystem_RespawnWaitingCoins()
+void CoinSystem_RespawnWaitingCoins()
 {
     for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == COIN_RESPAWN_WAIT) {

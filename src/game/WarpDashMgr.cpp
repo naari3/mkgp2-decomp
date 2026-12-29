@@ -184,7 +184,7 @@ static const WarpZoneSource *const warpTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {
 static const WarpZoneSource *const dashTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSetsPC, g_dashSetsPC}, {0, 0}, {g_dashSetsRB, g_dashSetsRBGhost}, {g_dashSetsYI, g_dashSetsYI}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSetsRB, g_dashSetsRBGhost}, {g_dashSetsYI, g_dashSetsYI}, {0, 0}};
 
 /* Defined below. */
-extern "C" void WarpDashMgr_Cleanup();
+void WarpDashMgr_Cleanup();
 
 /* Precompute the zone's edge vectors, `normal` (the first edge as a unit
  * vector, the axis PlaneDistance measures along) and the unit exit
@@ -314,7 +314,7 @@ clWarpAutoRun::clWarpAutoRun(bool id) {
 
 clWarpAutoRun::~clWarpAutoRun() {}
 
-extern "C" WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char shortRound, unsigned char reverse, unsigned char id) {
+WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char shortRound, unsigned char reverse, unsigned char id) {
     if (g_warpDashMgrs[id != 0] == 0) {
         g_warpDashMgrs[id != 0] = new WarpDashMgr(cup, shortRound, reverse, id);
     }
@@ -325,7 +325,7 @@ WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id) {
     return g_warpDashMgrs[id != 0];
 }
 
-extern "C" void WarpDashMgr_Cleanup() {
+void WarpDashMgr_Cleanup() {
     for (int i = 0; i < 2; i++) {
         delete g_warpDashMgrs[i];
         g_warpDashMgrs[i] = 0;

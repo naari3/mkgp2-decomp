@@ -4,11 +4,11 @@
 #include "game/types/ItemAliasEntry.h"
 #include "game/types/ItemClassRow.h"
 
+ItemClassRow *GetItemDataEntry_Bounded(int id);
 extern "C" {
 extern ItemClassRow g_itemClassTable[278];
 extern ItemAliasEntry g_itemAliasTable[156];
 ItemClassRow *GetItemDataEntry(int id);
-ItemClassRow *GetItemDataEntry_Bounded(int id);
 }
 
 static inline ItemClassRow *ItemClass_LookupBounded(int id)

@@ -78,9 +78,9 @@ clCoinDisp::~clCoinDisp() {
     }
 }
 
-extern "C" clCoinDisp *clCoinDisp_Create(int layer) { return new clCoinDisp(layer); }
+clCoinDisp *clCoinDisp_Create(int layer) { return new clCoinDisp(layer); }
 
-extern "C" void clCoinDisp_Load(void) {
+void clCoinDisp_Load(void) {
     PreloadResource(RES_CP_COIN_ICON);
     PreloadResource(RES_CP_COINS);
     PreloadResource(RES_CP_COIN_PANEL);

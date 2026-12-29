@@ -43,9 +43,9 @@ struct ItemDisplay {
     void Update();
 };
 
-extern "C" {
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Destroy(void);
+extern "C" {
 }
 
 #endif /* GAME_ITEMDISPLAY_H */

@@ -3,9 +3,9 @@
 
 struct clRnkDisp;
 
+clRnkDisp *clRnkDisp_Create(int layer);
 extern "C" {
 
-clRnkDisp *clRnkDisp_Create(int layer);
 
 }
 

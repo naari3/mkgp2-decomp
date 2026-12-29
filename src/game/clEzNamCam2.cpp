@@ -707,7 +707,7 @@ clEzNamCam2::~clEzNamCam2() {
     CardName_ReleaseTexture();
 }
 
-extern "C" clSceneInterface *clEzNamCam2_Create(int player, int mode) {
+clSceneInterface *clEzNamCam2_Create(int player, int mode) {
     return new clEzNamCam2(player, mode);
 }
 

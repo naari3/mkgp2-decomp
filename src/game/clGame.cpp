@@ -4414,7 +4414,7 @@ unsigned char g_gameOverReturned; /* 806D12E2 */
 unsigned char g_allCupsComplete[3]; /* 806D12E4 */
 }
 
-extern "C" clGame *clGame_GetOrCreate(void)
+clGame *clGame_GetOrCreate(void)
 {
     clGame *instance = teSingleton<clGame>::GetInstance();
     if (instance == 0) {

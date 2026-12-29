@@ -46,7 +46,7 @@ int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaFaces *src) {
     return 1;
 }
 
-extern "C" int ShadowAreaMgr_GetOrCreate(const char *archive)
+int ShadowAreaMgr_GetOrCreate(const char *archive)
 {
     if (teSingleton<clShadowManager>::ms_instance == 0) {
         teSingleton<clShadowManager>::ms_instance = new clShadowManager(archive);
@@ -54,7 +54,7 @@ extern "C" int ShadowAreaMgr_GetOrCreate(const char *archive)
     return 1;
 }
 
-extern "C" int ShadowAreaMgr_Destroy()
+int ShadowAreaMgr_Destroy()
 {
     teSingleton<clShadowManager>::DeleteInstance();
     return 1;

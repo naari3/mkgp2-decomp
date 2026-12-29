@@ -4,10 +4,10 @@
 class clNameDisp;
 class clNoDisp;
 
-extern "C" {
-
 clNameDisp *clNameDisp_Create(int layer);
 clNoDisp *clNoDisp_Create(int layer);
+extern "C" {
+
 
 }
 

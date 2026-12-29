@@ -41,7 +41,7 @@ inline PreviewLight::PreviewLight() {
     lobj = HSD_LObjLoadDesc(&g_previewLightAmbientDesc);
 }
 
-extern "C" int PreviewLight_Acquire() {
+int PreviewLight_Acquire() {
     if (g_previewLightRefCount == 0) {
         PreviewLight *h = new PreviewLight;
         g_previewLight = h;

@@ -24,12 +24,12 @@ inline ItemDisplay::~ItemDisplay() {
     if (sprite) delete sprite;
 }
 
-extern "C" ItemDisplay *ItemDisplay_GetOrCreate(void) {
+ItemDisplay *ItemDisplay_GetOrCreate(void) {
     if (g_pItemDisplay == 0) g_pItemDisplay = new ItemDisplay;
     return g_pItemDisplay;
 }
 
-extern "C" void ItemDisplay_Destroy(void) {
+void ItemDisplay_Destroy(void) {
     SAFE_DELETE(g_pItemDisplay);
 }
 

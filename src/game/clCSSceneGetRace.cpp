@@ -31,8 +31,8 @@
 extern "C++" {
 }
 
-extern "C" {
 void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y); /* SpriteAnimHandle.cpp; no header declares it yet */
+extern "C" {
 }
 
 static inline void DeleteSprite(Sprite *&s) {
@@ -64,7 +64,7 @@ struct clCSSceneGetRace : clSceneInterface {
 
 static SpriteResourceId sBannerSprite = { 0x68 };
 
-extern "C" clSceneInterface *clCSSceneGetRace_Create(void) { return new clCSSceneGetRace; }
+clSceneInterface *clCSSceneGetRace_Create(void) { return new clCSSceneGetRace; }
 
 void clCSSceneGetRace::Destroy() { delete this; }
 

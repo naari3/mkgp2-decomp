@@ -31,14 +31,14 @@ extern "C" {
 FlashFx *g_flashFx;
 }
 
-extern "C" FlashFx *FlashFx_GetInstance(void) {
+FlashFx *FlashFx_GetInstance(void) {
     if (g_flashFx == 0) {
         g_flashFx = new FlashFx;
     }
     return g_flashFx;
 }
 
-extern "C" void FlashFx_Destroy(void) {
+void FlashFx_Destroy(void) {
     SAFE_DELETE(g_flashFx);
 }
 

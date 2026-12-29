@@ -27,7 +27,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 
-extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w);
+void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w);
 
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub);
 static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub);
@@ -154,7 +154,7 @@ inline float BobItemWork::Bob() {
  * side to side every 240, until the item-hit registry drops it. A kart that
  * touches it is hit (or blocked). The hit call's last parameter is a bool,
  * so the int ternary argument is normalised (neg/or/srwi) at the call. */
-extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
+void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 {
     float groundY;
     Vec normal;

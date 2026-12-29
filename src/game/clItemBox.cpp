@@ -362,7 +362,7 @@ unsigned char DebrisResponder::TickDebris() {
     return DebrisBurst_Tick(debris) == 0;
 }
 
-extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
+void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
 {
     float transform[3][4];
     Matrix44 m;

@@ -39,9 +39,9 @@ enum EffectPreloadSet {
     FXSET_TIP_SPARK = 32
 };
 
+void PreloadEffectResources(int set); /* set: EffectPreloadSet */
 extern "C" {
 
-void PreloadEffectResources(int set); /* set: EffectPreloadSet */
 
 }
 

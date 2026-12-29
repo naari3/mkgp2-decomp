@@ -65,7 +65,7 @@ static void EaseToKindScale(ItemObject *item)
 }
 
 /* This unit's .rodata, 0x8032EAB0..0x8032EEAC. */
-extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
+void Item_Tick_JigenBakudan(ItemObject *item)
 {
     unsigned int ones, tens;
     int childIndex;

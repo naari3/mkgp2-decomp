@@ -3,10 +3,10 @@
 
 class clCoinDisp;
 
-extern "C" {
-
 clCoinDisp *clCoinDisp_Create(int layer);
 void clCoinDisp_Load(void);
+extern "C" {
+
 
 }
 

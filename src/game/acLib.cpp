@@ -39,6 +39,8 @@ struct MediaRequestSlot {
  * the results through other types than triforce/am*.h gives (AmCoin_PopEvent
  * as a MediaRequest, AmJvs_GetCoins' counters as ints), so the unit keeps
  * its own declarations. */
+int acLibUpdateMedia(void);
+int AcLib_PollBoardCoins(int board, int id);
 extern "C" {
 NetResetState *Net_GetResetState(void);
 void DVDCmd67Sync(void *info, int hot);
@@ -49,8 +51,6 @@ void AmCoin_UpdateChute(int id, unsigned char b, int a, unsigned int pressed);
 MediaRequest *AmCoin_PopEvent(void);
 int AmSys_IsReady(void); /* amsys.c returns u32; acLib tests it signed (cmpwi) */
 int AmJvs_DecCoin(unsigned char port, unsigned char arg, unsigned short len);
-int acLibUpdateMedia(void);
-int AcLib_PollBoardCoins(int board, int id);
 
 extern MediaConfig g_mediaConfig;
 extern unsigned int g_coinHistory[8];
@@ -75,12 +75,12 @@ int g_acLibCoinInputDisabled;
 int g_coinHistoryPos;
 }
 
-extern "C" void AcLib_DisableCoinInput(void) { g_acLibCoinInputDisabled = 1; }
+void AcLib_DisableCoinInput(void) { g_acLibCoinInputDisabled = 1; }
 
 /* Starts the AM system and the JVS chain (polling until it is up) and sets
  * the coin chutes by the number of I/O boards: one board, or two with the
  * second board's chute on port 1. Returns 0, or AmSys_Init's error. */
-extern "C" int AcLib_Init(int a, int b, AmOptions *opts) {
+int AcLib_Init(int a, int b, AmOptions *opts) {
     g_acLibCoinInputDisabled = 0;
     for (int i = 0; i < 8; i++) {
         g_coinHistory[i] = 0;
@@ -158,7 +158,7 @@ static void AcLib_RunMediaRequest(void) {
 /* Once a frame: JVS, coin switches of up to two boards, one queued coin
  * request (decrementing a board's coin counter), the coin backup, and the
  * reset check. */
-extern "C" int AcLib_Update(void) {
+int AcLib_Update(void) {
     if (AmSys_IsReady()) {
         AmJvs_Update();
         if (g_mediaConfig.busy == 0) {
@@ -198,7 +198,7 @@ static void ReadCoinPulse(unsigned int service, unsigned int *counts, int channe
  * into bits 4 and up. A coin switch that was on for the last 7 samples and
  * is now off counts as one coin, reported to the chute as 8 frames of
  * pulse unless the player's service switch is on. */
-extern "C" int AcLib_PollBoardCoins(int board, int id) {
+int AcLib_PollBoardCoins(int board, int id) {
     int a;
     unsigned char *data;
     unsigned char b;
@@ -270,7 +270,7 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
  * onReset hook, then shuts everything down, blacks the screen and resets.
  * Both arms of the kind == 3 test reset the same way; only the DVD command
  * before differs. */
-extern "C" int acLibUpdateMedia(void) {
+int acLibUpdateMedia(void) {
     NetResetState *rs = Net_GetResetState();
     int reset = 0;
     unsigned int error;

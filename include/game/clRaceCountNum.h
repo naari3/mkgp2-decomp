@@ -3,11 +3,11 @@
 
 struct clCTaskInterface;
 
-extern "C" {
-
 struct clCTaskInterface *clRaceCountNum_Create(int kind, int layer, int id);
 void clRaceCountNum_Load(void);
 void clRaceCountNum_Unload(void);
+extern "C" {
+
 
 }
 

@@ -443,7 +443,7 @@ public:
     virtual void Draw();
 };
 
-extern "C" clSceneInterface *clCSSceneTest_Create(unsigned int id, unsigned int value) {
+clSceneInterface *clCSSceneTest_Create(unsigned int id, unsigned int value) {
     return new clCSSceneTest(id, value);
 }
 

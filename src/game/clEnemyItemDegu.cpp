@@ -36,7 +36,7 @@ inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, 
         }
     }
 }
-extern "C" void EnemyItemDegu_ResetItemCycle() { g_deguItemIndex = 0; }
+void EnemyItemDegu_ResetItemCycle() { g_deguItemIndex = 0; }
 
 /* Once a frame after the start: tries to use the held item; once used and
  * the kart can take a new one, the item slot is free again and the target

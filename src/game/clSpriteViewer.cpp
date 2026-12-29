@@ -52,7 +52,7 @@ struct clSpriteViewer : clJobRunner {
     }
 };
 
-extern "C" clJobRunner *clSpriteViewer_Create() { return new clSpriteViewer; }
+clJobRunner *clSpriteViewer_Create() { return new clSpriteViewer; }
 
 clSpriteViewer::~clSpriteViewer() { delete sprite; }
 

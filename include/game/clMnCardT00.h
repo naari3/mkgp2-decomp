@@ -5,9 +5,9 @@
 
 struct clMnCardT00;
 
+struct clMnCardT00 *clMnCardT00_Create(int id);
 extern "C" {
 
-struct clMnCardT00 *clMnCardT00_Create(int id);
 
 }
 

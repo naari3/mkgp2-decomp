@@ -46,7 +46,7 @@ DrawEffect g_drawEffectSlots[0x200];
 }
 
 /* Pool start-up: every slot free, a new model manager. */
-extern "C" void VfxSlotMgr_Init() {
+void VfxSlotMgr_Init() {
     for (int i = 0; i < 0x200; i++) {
         g_drawEffectSlots[i].active = 0;
     }
@@ -88,7 +88,7 @@ static void UpdateSlots(DrawEffect *slot) {
 }
 
 /* The effect camera and the per-frame slot update. */
-extern "C" void VfxSlotMgr_Update(Vec position, Vec target) {
+void VfxSlotMgr_Update(Vec position, Vec target) {
     ScopedTimer timer(METRIC_EFFECT_EXEC);
     Vec eye = position;
     Vec lookAt = target;
@@ -97,7 +97,7 @@ extern "C" void VfxSlotMgr_Update(Vec position, Vec target) {
 }
 
 /* Pool shutdown: release every slot, then the model manager. */
-extern "C" void VfxSlotMgr_Shutdown() {
+void VfxSlotMgr_Shutdown() {
     for (int i = 0; i < 512; ++i) {
         DrawEffect *slot = &g_drawEffectSlots[i];
         slot->slot.Release();

@@ -83,7 +83,7 @@ clMnSystem::~clMnSystem() {
     teSingleton<clMenuInput>::DeleteInstance();
 }
 
-extern "C" clSceneInterface *clMnSystem_Create(void) { return new clMnSystem; }
+clSceneInterface *clMnSystem_Create(void) { return new clMnSystem; }
 
 void clMnSystem::Destroy() { delete this; }
 
@@ -233,9 +233,9 @@ void clMnSystem::OnTaskDone(int st) {
     }
 }
 
-extern "C" {
 clSceneInterface *clMnSystem01Battle_Create(void);
 clSceneInterface *clMnSystem01Single_Create(void);
+extern "C" {
 }
 
 clMnSystem01::clMnSystem01() : task(0) {
@@ -260,7 +260,7 @@ clMnSystem01::~clMnSystem01() {
     ModelBank_Destroy();
 }
 
-extern "C" clMnSystem01 *clMnSystem01_Create(void) { return new clMnSystem01; }
+clMnSystem01 *clMnSystem01_Create(void) { return new clMnSystem01; }
 
 void clMnSystem01::Destroy() { delete this; }
 
@@ -331,7 +331,7 @@ clMnSystem01Single::~clMnSystem01Single() {
     clMnLabelManager_Free();
 }
 
-extern "C" clSceneInterface *clMnSystem01Single_Create(void) { return new clMnSystem01Single; }
+clSceneInterface *clMnSystem01Single_Create(void) { return new clMnSystem01Single; }
 
 void clMnSystem01Single::Destroy() { delete this; }
 
@@ -476,7 +476,7 @@ clMnSystem01Battle::~clMnSystem01Battle() {
     clMnLabelManager_Free();
 }
 
-extern "C" clSceneInterface *clMnSystem01Battle_Create(void) { return new clMnSystem01Battle; }
+clSceneInterface *clMnSystem01Battle_Create(void) { return new clMnSystem01Battle; }
 
 void clMnSystem01Battle::Destroy() { delete this; }
 

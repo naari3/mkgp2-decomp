@@ -29,7 +29,7 @@ static void ClRomTable_Remove(const char *path) {
     }
 }
 
-extern "C" int ClRomTable_PurgeAll()
+int ClRomTable_PurgeAll()
 {
     int count = 0;
     for (int i = 0; i < 40; i++) {

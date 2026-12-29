@@ -64,6 +64,8 @@ static inline DrawEffect *DrawEffect_SpawnInline(DrawEffectCallback callback)
     return e;
 }
 
+void VfxSlotMgr_Init();
+void VfxSlotMgr_Shutdown();
 extern "C" {
 struct DrawEffect;
 void Effect_Noop_Update(DrawEffect *self);
@@ -72,8 +74,6 @@ DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos);
 DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback);
 void DrawEffect_TickAndCull();
-void VfxSlotMgr_Init();
-void VfxSlotMgr_Shutdown();
 }
 
 #endif

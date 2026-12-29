@@ -26,7 +26,7 @@ extern "C" {
 MetricSlot g_metricsTable[METRIC_SLOT_COUNT];
 }
 
-extern "C" void Profiler_RecordFrame(int slot, float value) {
+void Profiler_RecordFrame(int slot, float value) {
     if (MetricSlot_IsOutOfRange(slot) == 1) {
         return;
     }

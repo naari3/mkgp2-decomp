@@ -42,8 +42,8 @@ struct BootVI { unsigned char pad00[0x48]; BootColor color; };
 #include "game/clGame.h"
 #include "game/TCPConn.h"
 #include "game/PCBCheck.h"
-extern "C" {
 void BootStateStruct_RefreshIfDue(); /* defined below */
+extern "C" {
 #include "dolphin/base/PPCArch.h"
 #include "triforce/amboot.h"
 unsigned int AmJvs_GetBaseStatus(); /* triforce/amjvs.h returns unsigned char, and with it the code changes */
@@ -129,7 +129,7 @@ static void DebugLog_MemoryReport(int allKb, int maxKb, int blocks)
     DebugPrintf("memory block     %d", blocks);
 }
 
-extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg)
+void DebugLog_LvIdMsg(int lv, int id, const char *msg)
 {
     DebugPrintf("lv %d id %d msg:%s\n", lv, id, msg);
 }
@@ -142,7 +142,7 @@ extern "C" int isEnglishVersion(void)
 /* Prints the size, peak use and block count of the current heap. The
  * first line's arguments are in the wrong order for its format (the tag
  * goes to %f). */
-extern "C" int HeapStats_DumpForTag(const char *tag, int previous)
+int HeapStats_DumpForTag(const char *tag, int previous)
 {
     long total;
     long used;
@@ -173,7 +173,7 @@ static unsigned char BootState_IsDue(void)
  * constructor puts the guard first). Nothing reads the word. */
 static void RefreshBootState();
 
-extern "C" void BootStateStruct_RefreshIfDue(void)
+void BootStateStruct_RefreshIfDue(void)
 {
     static int count = 0;
     if (BootState_IsDue() == 1) {
@@ -406,7 +406,7 @@ extern "C" void Game_Shutdown(void)
     AmBoot_Reboot(0,tail);
 }
 
-extern "C" void Frame_Begin(void)
+void Frame_Begin(void)
 {
     if (g_frameHooks[FRAME_HOOK_BEGIN]) g_frameHooks[FRAME_HOOK_BEGIN]->Exec();
     HSD_StartRender(0);
@@ -455,7 +455,7 @@ extern "C" void Frame_PostDrawOverlay(void)
 /* The per-frame updates before the scene: the card reader (when present
  * and on), the boot state, input, the cabinet outputs, sound, the delayed
  * backup write and frame counters (FrameUpdate) and the coins. */
-extern "C" void Frame_UpdatePerFrameState(void)
+void Frame_UpdatePerFrameState(void)
 {
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (card) {
@@ -491,12 +491,12 @@ extern "C" GXTexObj *BackupBuffer_InitAsTexture(void) {
  * with a ScopedTimer (Frame_PostDraw_BackupBuffer) comes after it. A timed
  * function generated here explains that order; a dropped function leaves no
  * code and no exception table. Its name and body are not known. */
-extern "C" void BackupBuffer_Unused(void) {
+void BackupBuffer_Unused(void) {
     ScopedTimer timer(METRIC_BACKUPBUFFER);
 }
 
 /* Sets frame hook `idx` (FRAME_HOOK_*) and returns the old one. */
-extern "C" clCallback *Frame_SetHook(int idx, clCallback *hook) {
+clCallback *Frame_SetHook(int idx, clCallback *hook) {
     clCallback *old = g_frameHooks[idx];
     g_frameHooks[idx] = hook;
     return old;
@@ -535,7 +535,7 @@ extern "C" unsigned char ServiceButton_Handler() {
     return 0;
 }
 
-extern "C" void ServiceMenuOpen_Set(unsigned char value) {
+void ServiceMenuOpen_Set(unsigned char value) {
     g_serviceMenuOpen = value;
 }
 
@@ -563,7 +563,7 @@ void CardRwAvailable_Set(unsigned char enable) {
 }
 
 /* Set when the boot card reader check fails; nothing reads it. */
-extern "C" void CardRwCheckFailed_Set(unsigned char value) {
+void CardRwCheckFailed_Set(unsigned char value) {
     g_cardRwCheckFailed = value;
 }
 
@@ -587,7 +587,7 @@ void CameraAvailable_Set(unsigned char enable) {
 }
 
 /* Set when the boot camera check times out; nothing reads it. */
-extern "C" void CameraCheckFailed_Set(unsigned char value) {
+void CameraCheckFailed_Set(unsigned char value) {
     g_cameraCheckFailed = value;
 }
 
@@ -604,7 +604,7 @@ unsigned char CardRw_IsOn(void) {
     return g_cardRwOff != 1;
 }
 
-extern "C" unsigned char BootDeviceCheck_Get(void) {
+unsigned char BootDeviceCheck_Get(void) {
     return g_bootDeviceCheck;
 }
 
