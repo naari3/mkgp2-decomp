@@ -803,9 +803,7 @@ void ClSound_Shutdown(void) {
             g_soundVoices[i].ResetVoice();
         }
         ClSound_Initialized = 0;
-        for (int i = 0; i < 4; i++) {
-            ClSound_ActiveStreams[i].id = -1;
-        }
+        ResetStreams(ClSound_ActiveStreams);
     }
 }
 
