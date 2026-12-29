@@ -33,8 +33,8 @@ int CreditMgr_ResetState(int initialized) {
     return 1;
 }
 
-/* CreditMgr_PollInsertAndPlay: what came in since the last poll. A coin
- * that completes a credit counts as a credit (the credit sound plays). */
+/* What CreditMgr_PollInsertAndPlay found since the last poll. A coin that
+ * completes a credit counts as a credit (the credit sound plays). */
 enum InsertEvent {
     INSERT_NONE = 0,
     INSERT_COIN = 1,

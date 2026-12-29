@@ -47,17 +47,11 @@ static inline int ItemAlias_FindSource(int id, signed char *found)
     return id;
 }
 
-/* Item-object slot pool initialization, 0x800D81E0 (168 bytes).
- * clNormal3D allocation cleanup is emitted by the C++ new expression.
- */
-
 extern "C" {
 ItemObjectManager g_itemObjectManager;
 
 int g_itemPoolCursor;
 } /* extern "C" */
-
-/* ---- reset, update and render ---- */
 
 /* Per-frame update of the 256 item objects: run each live item's tick
  * callbacks and sprite anim, refresh its world position (optionally from a
@@ -137,7 +131,7 @@ void ItemObjectManager::TickActiveItems() {
     frame++;
     ItemHitRegistry_PruneStale();
 }
-/* Item object manager: draw every active item slot and its ground shadow. */
+/* The ground type and height under pos, for the shadow. */
 static signed char ItemGround_RenderType(Vec pos, float *height) {
     return ItemObject_GetGroundTypeAt(pos, height, 0);
 }
@@ -326,9 +320,8 @@ extern "C" unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, V
     return Terrain_RaycastWall(&from, &to, outPos, outNormal);
 }
 
-/* 0x800D7ACC->CheckPairCollision(): sphere test between two item
- * objects; on overlap the lower-priority one (or both on a tie) is pushed out
- * along the centre line and flagged as hit. */
+/* Sphere test between two item objects; on overlap the lower-priority one (or
+ * both on a tie) is pushed out along the centre line and flagged as hit. */
 void ItemObject::CheckPairCollision(ItemObject *b) {
     ItemObject *obj[2];
     Vec d;
