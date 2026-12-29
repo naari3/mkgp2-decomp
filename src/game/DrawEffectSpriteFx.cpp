@@ -1164,7 +1164,7 @@ void Effect_InkTip_Update(DrawEffect *self) {
         self->rot.z = DEG_TO_RAD(Rand_RangeFloat((-180.0f), 180.0f));
         self->work.roll.step = DEG_TO_RAD(Rand_RangeFloat((-10.0f), 10.0f));
         self->work.timers[0] = 20;
-        self->work.timers[1] = Rand_RangeInt(5, 0xF);
+        self->work.timers[1] = Rand_RangeInt(5, 15);
         if (self->work.driver != 0) {
             Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
         }

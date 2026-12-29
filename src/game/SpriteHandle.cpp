@@ -257,7 +257,7 @@ inline void ResCtrl::Reset() {
     blendSrc = GX_BL_SRCALPHA;
     blendDst = GX_BL_INVSRCALPHA;
     blendOp = GX_LO_SET;
-    memset(colors, -1, 0x10);
+    memset(colors, -1, sizeof(colors));
 }
 
 ResCtrl::ResCtrl() {

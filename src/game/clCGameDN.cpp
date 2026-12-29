@@ -392,7 +392,7 @@ void JumpGauge::Update(clCarObject *car) {
         if (++count >= div) {
             count = 0;
             float h = car->GetVisual()->GetSpinAngle();
-            memcpy(&mtx, car->GetTransformMatrix(), 0x40);
+            memcpy(&mtx, car->GetTransformMatrix(), sizeof(mtx));
             car->physicsOn = 1;
             car->FrameUpdate(0);
             car->physicsOn = 0;
@@ -407,7 +407,7 @@ void JumpGauge::Update(clCarObject *car) {
             float y = m[1][3];
             float z = m[2][3];
             Matrix44 cur;
-            memcpy(&cur, car->GetTransformMatrix(), 0x40);
+            memcpy(&cur, car->GetTransformMatrix(), sizeof(cur));
             for (int i = 0; i < 16; i++) {
                 delta.v[i] = step * (cur.v[i] - mtx.v[i]);
             }

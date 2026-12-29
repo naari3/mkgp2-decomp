@@ -1644,29 +1644,29 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
     item->rotation.y = Angle_Wrap(item->rotation.y + spinY);
     return 0;
 }
-
-void ItemObject::PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int *state)
+/* The item hit its target kart and rebounds: steps it back two frames, stops
+ * it (its velocity goes to oldVelocity) and puts it 13 units from the kart, where
+ * it slides for 6 frames (not on a CPU kart, nor in first person view). */
+void ItemObject::PrepareHitRebound(Vec *offset, Vec *oldVelocity, unsigned int *slideTimer)
 {
     Vec kartPosition;
     if (this == 0) {
         return;
     }
-    Mtx44_GetTranslation_RowMajor(
-        &kartPosition, common.target->GetKartRootMtx());
+    Mtx44_GetTranslation_RowMajor(&kartPosition, common.target->GetKartRootMtx());
     Vec3_Subtract_DestFirst(&position, &position, &velocity);
     Vec3_Subtract_DestFirst(&position, &position, &velocity);
-    Vec3_Copy(oldPosition, &velocity);
-    Vec3_Set(&velocity, 0.0f, 0.0f,
-        0.0f);
-    Vec3_Subtract_DestFirst(rebound, &position, &kartPosition);
-    Vec3_SetLength(rebound, rebound, 13.0f);
+    Vec3_Copy(oldVelocity, &velocity);
+    Vec3_Set(&velocity, 0.0f, 0.0f, 0.0f);
+    Vec3_Subtract_DestFirst(offset, &position, &kartPosition);
+    Vec3_SetLength(offset, offset, 13.0f);
     if (common.target->IsRacer()) {
-        *state = 6;
+        *slideTimer = 6;
     } else {
-        *state = 0;
+        *slideTimer = 0;
     }
     if (common.target->InFirstPersonView()) {
-        *state = 0;
+        *slideTimer = 0;
     }
 }
 

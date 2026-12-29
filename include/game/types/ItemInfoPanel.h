@@ -28,10 +28,13 @@ struct ItemInfoEntry {
     char pad12[2];
 };
 
+/* Characters of a text line, the closing 0 included. */
+enum { ITEMINFO_TEXT_LENGTH = 33 };
+
 /* A text line: the string and its position from the sprite's text node. */
 struct ItemInfoLabel {
     const char *text;
-    ItemInfoChar buf[0x21];
+    ItemInfoChar buf[ITEMINFO_TEXT_LENGTH];
     char pad46[2];
     float x;
     float y;

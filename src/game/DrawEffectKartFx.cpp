@@ -1664,7 +1664,7 @@ void KartFx_Mud_Update(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (Rand_RangeIntMax(0x10) % 16 != 0) {
+        if (Rand_RangeIntMax(16) % 16 != 0) {
             self->slot.BindResourceEx(FXMODEL_DORO_S);
         } else {
             self->slot.BindResourceEx(FXMODEL_DORO_L);
@@ -4132,13 +4132,13 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_MUTEKI);
-        self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(0xF) % 3]);
+        self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(15) % 3]);
         self->work.flash.t = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
         Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
         self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         self->work.flash.size = Rand_RangeFloat(0.5f, 1.2f);
-        self->work.orbitStar.reverse = Rand_RangeIntMax(0xF) % 2;
+        self->work.orbitStar.reverse = Rand_RangeIntMax(15) % 2;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         break;
@@ -4190,7 +4190,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_MUTEKI);
-        self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(0xF) % 3]);
+        self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(15) % 3]);
         self->work.starTrail.t = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
         Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));

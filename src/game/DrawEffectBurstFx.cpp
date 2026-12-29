@@ -283,9 +283,9 @@ void Effect_SmokeSpawner_Update(DrawEffect *self) {
             e->variant = self->variant;
         }
         if (self->variant == 0) {
-            self->work.timers[0] = (unsigned char)Rand_RangeInt(0x1E, 0x32);
+            self->work.timers[0] = (unsigned char)Rand_RangeInt(30, 50);
         } else {
-            self->work.timers[0] = (unsigned char)Rand_RangeInt(0x5A, 0x96);
+            self->work.timers[0] = (unsigned char)Rand_RangeInt(90, 150);
         }
     }
     DrawEffect_TickTimers(self->work.timers);

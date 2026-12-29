@@ -144,7 +144,7 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
     default:
         break;
     case DRAWEFFECT_STATE_SETUP:
-        switch (Rand_RangeIntMax(0xF) % 3) {
+        switch (Rand_RangeIntMax(15) % 3) {
         case 0:
             self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE1);
             break;

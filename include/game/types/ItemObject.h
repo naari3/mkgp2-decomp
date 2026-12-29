@@ -94,7 +94,7 @@ struct ItemObject {
     int AdvanceFallingDrop(float clearance, int *landed, float *outGroundY);
     void AccelClampVelocity(float maxSpeed, float increment);
     int OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float spinY);
-    void PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int *state);
+    void PrepareHitRebound(Vec *offset, Vec *oldVelocity, unsigned int *slideTimer);
     void HoldInHand(Vec offset, Vec rotation, int mode, float baseScale);
     void HoldInHandEuler(Vec offset, Vec euler, int mode, float scale);
     void HoldOnItemSetHand(ItemObject *attachment, int mode, float height, float yaw, float scale);
