@@ -319,6 +319,7 @@ public:
     virtual ~clCSSceneAccolade();
     virtual void Destroy();
     virtual void Update();
+    void RunBothScenes();
     virtual void Draw();
     void DrawPrize(float alpha);
     void DrawItem(float alpha);
@@ -727,6 +728,13 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     }
     this->itemFader->alpha = alpha;
 }
+inline void clCSSceneAccolade::RunBothScenes() {
+    resultStage->Update();
+    resultStage->Draw();
+    titleScene->Update();
+    titleScene->Draw();
+}
+
 void clCSSceneAccolade::Update() {
     if (this->done != 0) {
         return;
@@ -854,10 +862,7 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case STATE_TITLE_SCENE:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        this->titleScene->Update();
-        this->titleScene->Draw();
+        RunBothScenes();
         if (this->titleScene->done == 1) {
             DrawScreenFill(7, 0.0f, 0.0f, 0.0f, 1.0f);
             this->state = STATE_DONE;
@@ -866,10 +871,7 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case STATE_TITLE_SCENE_HOLD:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        this->titleScene->Update();
-        this->titleScene->Draw();
+        RunBothScenes();
         if (this->t >= 20.0f) {
             this->state = STATE_DONE;
             this->done = 1;
