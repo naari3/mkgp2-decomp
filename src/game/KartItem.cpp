@@ -469,9 +469,9 @@ void KartDriver::Init()
     localPlayer = 0;
     turnTransition = 1.0f;
     turnBank = KARTANIM_TAMB_CEN;
-    for (int k = 0; k < 3; k++) {
-        velocity[k] = 0.0f;
-    }
+    velocity.x = 0.0f;
+    velocity.y = 0.0f;
+    velocity.z = 0.0f;
     chargeIconPending = 0;
     itemBus = 0;
     hitReaction = 0;
@@ -1165,7 +1165,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     if (ponytailJoint && ponytail) {
         if ((int)ponytail->GetAnimFrame() % 30 == 0) {
             int frame = 0;
-            float speed = PSVECMag((Vec *)&velocity);
+            float speed = PSVECMag(&velocity);
             if (speed > 0.6f)
                 frame = 90;
             else if (speed > 0.4f)
@@ -2095,18 +2095,18 @@ int KartDriver::SetVelocity(Vec *vec) {
     if (vec == 0) {
         return 0;
     }
-    velocity[0] = vec->x;
-    velocity[1] = vec->y;
-    velocity[2] = vec->z;
+    velocity.x = vec->x;
+    velocity.y = vec->y;
+    velocity.z = vec->z;
     return 1;
 }
 
 Vec *KartDriver::GetVelocityPtr() {
-    return (Vec *)velocity;
+    return &velocity;
 }
 
 float KartDriver::GetVelocityMagnitude() {
-    return PSVECMag((Vec *)velocity);
+    return PSVECMag(&velocity);
 }
 
 /* The laps still to go (never below 0). */

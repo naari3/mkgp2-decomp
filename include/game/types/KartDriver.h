@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_KARTDRIVER_H
 #define GAME_TYPES_KARTDRIVER_H
 
+#include "game/types/Vec.h"
+
 struct HomingMarker;
 struct ISESlot;
 struct ItemUseStats;
@@ -159,7 +161,7 @@ struct KartDriver {
     /* 0x328 */ float bodyRestY;  /* the body joint's Y translation after Init (joint 9) */
     /* 0x32C */ struct RearTargetPicker *targetPicker;
     /* 0x330 */ unsigned char pad_330[0x8];
-    /* 0x338 */ float velocity[3];
+    /* 0x338 */ Vec velocity;
     /* 0x344 */ struct ItemUseStats *itemStats;
     /* 0x348 */ unsigned char chargeIconPending;  /* KartFx_Master_Update pops the boost charge icon and clears it */
     /* 0x34A */ unsigned short playerName[6];  /* from PlayerData or the peer's info; copied into the rank slot */
