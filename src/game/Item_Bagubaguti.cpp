@@ -94,9 +94,9 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* On the ground for up to 900 frames (counted in the item-hit registry):
- * after 10 frames it walks in a turning circle, turned back when it strays
- * 100 from where it stopped, and reacts to karts and walls. */
+/* On the ground: after 10 frames it walks in a turning circle, turned back
+ * when it strays 100 from where it stopped, and reacts to karts and walls.
+ * It goes once the item-hit registry marks it. */
 void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallN;
     Vec wallPos;
@@ -170,7 +170,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
             self->DispatchHit(0, 0, 0);
         }
         ItemTracker_SetTrackPhase(self, 0);
-        sub->timers[1] = 5;
+        sub->timers[1] = 5; /* overwritten at once, as in the target */
         sub->timers[1] = 30;
         break;
     case ITEMCOLL_DEFLECTED:
