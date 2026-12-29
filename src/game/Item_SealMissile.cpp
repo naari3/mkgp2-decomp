@@ -80,6 +80,37 @@ static inline void SealMissile_TurnToward(ItemObject *self, const Vec &target) {
 }
 
 /* Defined below. */
+/* Keeps the missile within 60 degrees of the way the kart (`m`) faces. */
+static inline void SealMissile_LimitTurn(ItemObject *self, float (*m)[4]) {
+    float yaw = Mtx44_GetYawOfPosZ(m);
+    float d = Angle_Wrap(yaw - self->rotation.y);
+    if (DEG_TO_RAD(60.0f) < Math_FAbs(d)) {
+        if (0.0f < d) {
+            self->rotation.y = Angle_Wrap(yaw - DEG_TO_RAD(60.0f));
+        } else {
+            self->rotation.y = Angle_Wrap(DEG_TO_RAD(60.0f) + yaw);
+        }
+    }
+}
+
+/* Turns the point (x, y, z) with the missile and places it in the world. */
+static inline void SealMissile_PlacePoint(ItemObject *self, Vec &point, float x, float y, float z) {
+    Vec3_Set(&point, x, y, z);
+    Vec2_RotateX(&point, &point, self->rotation.x);
+    Vec2_RotateY(&point, &point, self->rotation.y);
+    Vec3_Add_DestFirst(&point, &self->position, &point);
+}
+
+/* How far it was carried since the last frame, 2 at most. */
+static inline float SealMissile_DistanceMoved(ItemObject *self, SealMissileWork *w) {
+    float dist = Vec3_Distance(&w->anchor, &self->position);
+    if (2.0f < dist) {
+        dist = 2.0f;
+    }
+    Vec3_Copy(&w->anchor, &self->position);
+    return dist;
+}
+
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w);
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w);
 void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);
@@ -385,14 +416,8 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
         break;
     case SEALMISSILE_CLAMPED:
         self->HideInFirstPerson(w->target);
-        Vec3_Set(&probe, 0.0f, -3.0f, -10.0f);
-        Vec2_RotateX(&probe, &probe, self->rotation.x);
-        Vec2_RotateY(&probe, &probe, self->rotation.y);
-        Vec3_Add_DestFirst(&probe, &self->position, &probe);
-        Vec3_Set(&fwd, 0.0f, 0.0f, -1.0f);
-        Vec2_RotateX(&fwd, &fwd, self->rotation.x);
-        Vec2_RotateY(&fwd, &fwd, self->rotation.y);
-        Vec3_Add_DestFirst(&fwd, &self->position, &fwd);
+        SealMissile_PlacePoint(self, probe, 0.0f, -3.0f, -10.0f);
+        SealMissile_PlacePoint(self, fwd, 0.0f, 0.0f, -1.0f);
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
@@ -407,26 +432,14 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             w->seCh = -1;
             self->subStep++;
         case ITEM_STEP_RUN:
-            dist = Vec3_Distance(&w->anchor, &self->position);
-            if (2.0f < dist) {
-                dist = 2.0f;
-            }
-            Vec3_Copy(&w->anchor, &self->position);
+            dist = SealMissile_DistanceMoved(self, w);
             self->sprite.SetSpeed(dist / 2.0f);
             if (0.1f < dist) {
                 self->rotation.y = AngleStepTowards_Shortest(
                     self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), DEG_TO_RAD(1.0f));
                 Vec3_Copy(&w->motion, &fwd);
             }
-            float yaw = Mtx44_GetYawOfPosZ(m);
-            float d = Angle_Wrap(yaw - self->rotation.y);
-            if (DEG_TO_RAD(60.0f) < Math_FAbs(d)) {
-                if (0.0f < d) {
-                    self->rotation.y = Angle_Wrap(yaw - DEG_TO_RAD(60.0f));
-                } else {
-                    self->rotation.y = Angle_Wrap(DEG_TO_RAD(60.0f) + yaw);
-                }
-            }
+            SealMissile_LimitTurn(self, m);
             if (ItemObject_GetGroundTypeAt(probe, &gy)) {
                 if (probe.y < gy) {
                     if (w->pitchVel < 0.0f) {
@@ -539,10 +552,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             JointByName_GetWorldPosition(&pts[i], &self->sprite, names[i]);
             pts[i].y -= 3.0f * self->scale;
         }
-        Vec3_Set(&fwd, 0.0f, 0.0f, -1.0f);
-        Vec2_RotateX(&fwd, &fwd, self->rotation.x);
-        Vec2_RotateY(&fwd, &fwd, self->rotation.y);
-        Vec3_Add_DestFirst(&fwd, &self->position, &fwd);
+        SealMissile_PlacePoint(self, fwd, 0.0f, 0.0f, -1.0f);
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
@@ -563,25 +573,13 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             w->seCh = -1;
             self->subStep++;
         case ITEM_STEP_RUN:
-            dist = Vec3_Distance(&w->anchor, &self->position);
-            if (2.0f < dist) {
-                dist = 2.0f;
-            }
-            Vec3_Copy(&w->anchor, &self->position);
+            dist = SealMissile_DistanceMoved(self, w);
             if (0.1f < dist) {
                 self->rotation.y = AngleStepTowards_Shortest(
                     self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), DEG_TO_RAD(3.0f));
                 Vec3_Copy(&w->motion, &fwd);
             }
-            float yaw = Mtx44_GetYawOfPosZ(m);
-            float d = Angle_Wrap(yaw - self->rotation.y);
-            if (DEG_TO_RAD(60.0f) < Math_FAbs(d)) {
-                if (0.0f < d) {
-                    self->rotation.y = Angle_Wrap(yaw - DEG_TO_RAD(60.0f));
-                } else {
-                    self->rotation.y = Angle_Wrap(DEG_TO_RAD(60.0f) + yaw);
-                }
-            }
+            SealMissile_LimitTurn(self, m);
             if (ItemObject_GetGroundTypeAt(pts[1], &gy)) {
                 if (pts[1].y < gy) {
                     if (w->pitchVel < 0.0f) {
