@@ -12,6 +12,14 @@ extern "C" {
 /* ClStream (0x80194184..0x801954F4): the streamed audio players, five
  * slots read from DVD into a ring buffer (g_ClStreams). */
 
+/* The ring of each slot: four ADPCM buffers of 0x35A0 bytes, 0x5DD8
+ * samples each (14 samples to 8 bytes). */
+enum {
+    CLSTREAM_BUF_BYTES = 0x35A0,
+    CLSTREAM_BUF_SAMPLES = 0x5DD8,
+    CLSTREAM_BUFS = 4
+};
+
 ClStream g_ClStreams[5];
 unsigned char g_ClStream_Initialized;
 unsigned char g_clStreamAttractMode;
@@ -53,7 +61,7 @@ extern "C" void ClStream_Init(void) {
     for (i = 0; i < 5; i++) {
         g_ClStreams[i].info = (StreamInfo *)OSAllocFromHeap(__OSCurrHeap, 0x60);
         if (g_ClStreams[i].info == 0) goto fail;
-        g_ClStreams[i].base = (unsigned char *)OSAllocFromHeap(__OSCurrHeap, 0xd680);
+        g_ClStreams[i].base = (unsigned char *)OSAllocFromHeap(__OSCurrHeap, CLSTREAM_BUFS * CLSTREAM_BUF_BYTES);
         if (g_ClStreams[i].base == 0) goto fail;
         g_ClStreams[i].handle = sndStreamAllocEx(0xff, g_ClStreams[i].base,
             0x17760, 0xbb80, 0x7f, 0x40, 0x40, 0, 0, 0, 0x30001,
@@ -345,7 +353,7 @@ void ClStream::FillChunk() {
     unsigned int aligned;
     unsigned int len;
     if (((mask >> (head * 2)) & 3) != 0) return;
-    unsigned int rem = 0x35a0 - fill;
+    unsigned int rem = CLSTREAM_BUF_BYTES - fill;
     unsigned int n = rem;
     if (pos + rem > size) n = size - pos;
     if (n != 0) {
@@ -360,17 +368,17 @@ void ClStream::FillChunk() {
             }
             DebugPrintf(" *** streaning error request:%d response:%d\n", len, r);
         }
-        memcpy((void *)((unsigned int)base + head * 0x35a0 + fill), g_clStreamReadBuffer + (pos - aligned), n);
+        memcpy((void *)((unsigned int)base + head * CLSTREAM_BUF_BYTES + fill), g_clStreamReadBuffer + (pos - aligned), n);
         pos += n;
         fill += n;
-        if (fill >= 0x35a0) {
+        if (fill >= CLSTREAM_BUF_BYTES) {
             mask |= 1 << (head * 2);
             fill = 0;
         }
     } else if (info->loop != 0) {
         pos = info->loopStart >> 1;
     } else {
-        memset(base + head * 0x35a0 + fill, 0, rem);
+        memset(base + head * CLSTREAM_BUF_BYTES + fill, 0, rem);
         mask |= 1 << (head * 2);
         fill = 0;
         if ((flags & 0x1c0) != 0x100) flags += 0x40;
@@ -468,7 +476,7 @@ extern "C" void ClStream_UpdateAll(void) {
             case CLSTREAM_PLAY:
                 s->FillChunk();
                 if (((s->mask >> (s->head * 2)) & 3) == 1) {
-                    sndStreamARAMUpdate(s->handle, s->head * 0x5dd8, 0x5dd8, 0, 0);
+                    sndStreamARAMUpdate(s->handle, s->head * CLSTREAM_BUF_SAMPLES, CLSTREAM_BUF_SAMPLES, 0, 0);
                     s->mask |= 2 << (s->head * 2);
                     if (++s->head >= 4) s->head = 0;
                 }
@@ -510,10 +518,10 @@ extern "C" void ClStream_UpdateAll(void) {
 int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s) {
     unsigned int total = avail + extra;
     int freed = 0;
-    if (total < 0x5dd8) {
+    if (total < CLSTREAM_BUF_SAMPLES) {
         return 0;
     }
-    for (int i = 0; i < 4 && total >= 0x5dd8; i++) {
+    for (int i = 0; i < 4 && total >= CLSTREAM_BUF_SAMPLES; i++) {
         int idx = s->head + i;
         if (idx >= 4) {
             idx -= 4;
@@ -522,8 +530,8 @@ int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned
             break;
         }
         s->mask &= ~(3 << (idx * 2));
-        total -= 0x5dd8;
-        freed += 0x5dd8;
+        total -= CLSTREAM_BUF_SAMPLES;
+        freed += CLSTREAM_BUF_SAMPLES;
     }
     if (s->flags & 0x100) {
         s->state = CLSTREAM_STOP;
