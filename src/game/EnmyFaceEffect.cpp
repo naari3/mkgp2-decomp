@@ -294,6 +294,14 @@ inline void clEFacePolyEffect::Settle(float shrink, float turn) {
     }
 }
 
+/* Ends the picture once it has faded out. */
+inline void clEFacePolyEffect::ClearIfFaded() {
+    if (alpha < 0.0f) {
+        alpha = 0.0f;
+        Clear();
+    }
+}
+
 /* One frame of the face animation. The pictures fade in, stay 600 frames and go. */
 void clEFacePolyEffect::Update() {
     switch (type) {
@@ -333,10 +341,7 @@ void clEFacePolyEffect::Update() {
             break;
         case ITEMFACE_FADE_OUT:
             FadeOutSlow();
-            if (alpha < 0.0f) {
-                alpha = 0.0f;
-                Clear();
-            }
+            ClearIfFaded();
             break;
         }
         break;
@@ -354,10 +359,7 @@ void clEFacePolyEffect::Update() {
             break;
         case ITEMFACE_FADE_OUT:
             FadeOutFast();
-            if (alpha < 0.0f) {
-                alpha = 0.0f;
-                Clear();
-            }
+            ClearIfFaded();
             break;
         }
         break;
@@ -509,6 +511,14 @@ void clEFacePolyEffect::UpdDrop() {
     pos.y = y;
 }
 
+/* Turns angle on by 10 degrees, kept below 360. */
+static inline void RollForward(float &angle) {
+    angle += 10.0f;
+    if (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+}
+
 /* state in UpdBounce. */
 enum FaceFlipStep {
     FACEFLIP_ROLL,
@@ -521,10 +531,7 @@ enum FaceFlipStep {
 void clEFacePolyEffect::UpdBounce() {
     switch (state) {
     case FACEFLIP_ROLL:
-        rot.x += 10.0f;
-        if (rot.x >= 360.0f) {
-            rot.x -= 360.0f;
-        }
+        RollForward(rot.x);
         if (++timer >= 120) {
             if (rot.x >= 60.0f) {
                 rot.x -= 360.0f;
@@ -533,10 +540,7 @@ void clEFacePolyEffect::UpdBounce() {
         }
         break;
     case FACEFLIP_ROLL_TO_TIP:
-        rot.x += 10.0f;
-        if (rot.x >= 360.0f) {
-            rot.x -= 360.0f;
-        }
+        RollForward(rot.x);
         if (rot.x >= 60.0f) {
             state = FACEFLIP_TIP_BACK;
         }

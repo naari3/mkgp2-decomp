@@ -148,6 +148,7 @@ public:
     void FadeOutSlow();
 
     void FadeOutFast();
+    void ClearIfFaded();
 };
 
 struct clEFace3D;

@@ -818,6 +818,13 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
     BendInYawFrame(vel, pitch, &groundY);
 }
 
+/* The pitch from origin to probe, probe lifted by heightAdjustment. */
+static inline float PitchBetween(Vec &probe, Vec &origin, float heightAdjustment) {
+    probe.y += heightAdjustment;
+    Vec3_Subtract_DestFirst(&probe, &origin, &probe);
+    return Vec3_ToPitch(&probe);
+}
+
 /* The ground's pitch along yaw: from origin to the ground `distance` ahead
  * (raised by heightAdjustment), or from the ground as far behind when there
  * is none ahead; 0 with neither. */
@@ -836,9 +843,7 @@ float Item_ProbeForwardGroundPitch(Vec origin, float yaw,
         Vec3_Set(&probe, 0.0f, 0.0f, -distance);
         TurnAndMove(probe, yaw, origin);
         if (ItemObject_GetGroundTypeAt(probe, &probe.y) != 0) {
-            probe.y += heightAdjustment;
-            Vec3_Subtract_DestFirst(&probe, &origin, &probe);
-            pitch = Vec3_ToPitch(&probe);
+            pitch = PitchBetween(probe, origin, heightAdjustment);
         }
     }
     return pitch;
@@ -861,9 +866,7 @@ float Item_ProbeLateralGroundPitch(Vec origin, float yaw,
         Vec3_Set(&probe, distance, 0.0f, 0.0f);
         TurnAndMove(probe, yaw, origin);
         if (ItemObject_GetGroundTypeAt(probe, &probe.y) != 0) {
-            probe.y += heightAdjustment;
-            Vec3_Subtract_DestFirst(&probe, &origin, &probe);
-            pitch = Vec3_ToPitch(&probe);
+            pitch = PitchBetween(probe, origin, heightAdjustment);
         }
     }
     return pitch;
