@@ -441,6 +441,11 @@ RefillChoice::RefillChoice() {
     }
 }
 
+static inline void PlaceText(SpriteAnimHandle *&group, int id, TextManager *&text, SpriteAnimSample &pos) {
+    group->sprite->Sample(id, &pos);
+    text->SetPos(pos.x, pos.y);
+}
+
 void RefillChoice::Update() {
     if (!active) return;
     if (count >= 3) return;
@@ -473,17 +478,13 @@ void RefillChoice::Update() {
                 // `group` (named, low vreg) and the named row/column locals are pushed
                 // before `player` in the first simplify sweep, so `player` is coloured
                 // after AdvanceRow's `resource` and resource keeps r28.
-                groups[0]->sprite->Sample(0x1ecd, &pos);
-                text[0]->SetPos(pos.x, pos.y);
+                PlaceText(groups[0], 0x1ecd, text[0], pos);
                 SpriteAnimHandle *group = groups[0];
-                group->sprite->Sample(0x1ecf, &pos);
-                text[1]->SetPos(pos.x, pos.y);
+                PlaceText(group, 0x1ecf, text[1], pos);
                 group = groups[0];
-                group->sprite->Sample(0x1ed1, &pos);
-                text[2]->SetPos(pos.x, pos.y);
+                PlaceText(group, 0x1ed1, text[2], pos);
                 group = groups[0];
-                group->sprite->Sample(0x1ed3, &pos);
-                text[3]->SetPos(pos.x, pos.y);
+                PlaceText(group, 0x1ed3, text[3], pos);
                 int row = this->row;
                 int column = this->column;
                 int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, column, row));
@@ -714,14 +715,10 @@ void ItemGridState::InitSprites() {
         groups[group]->SetAnimParamCached(0x1e1d, field < 0 ? -1 : field + 0x1e1d);
         field = Item_GetTier(item);
         groups[group]->SetAnimParamCached(0x17a4, field < 0 ? -1 : field + 0x17a3);
-        groups[group]->sprite->Sample(0x1ecd, &pos);
-        texts[i][0]->SetPos(pos.x, pos.y);
-        groups[group]->sprite->Sample(0x1ecf, &pos);
-        texts[i][1]->SetPos(pos.x, pos.y);
-        groups[group]->sprite->Sample(0x1ed1, &pos);
-        texts[i][2]->SetPos(pos.x, pos.y);
-        groups[group]->sprite->Sample(0x1ed3, &pos);
-        texts[i][3]->SetPos(pos.x, pos.y);
+        PlaceText(groups[group], 0x1ecd, texts[i][0], pos);
+        PlaceText(groups[group], 0x1ecf, texts[i][1], pos);
+        PlaceText(groups[group], 0x1ed1, texts[i][2], pos);
+        PlaceText(groups[group], 0x1ed3, texts[i][3], pos);
         texts[i][0]->SetTexture(Item_GetLocalizedName(item));
         texts[i][1]->SetTexture(Item_GetShortDescription(item, 0));
         texts[i][2]->SetTexture(Item_GetShortDescription(item, 1));
