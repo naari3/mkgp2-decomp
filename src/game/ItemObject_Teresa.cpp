@@ -206,17 +206,14 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             return;
         }
         if (self->CheckWallCollision(0, 0) != 0) {
-            Item_HitOffAndStop(self);
-            Item_React(self, ITEM_REACT_WALL);
+            Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.groundY) == 0 && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (sub->timers[0] == 0 && self->subStep == ITEM_CHASE_RUN) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
-        }
+        Item_TimeOutChase(self, sub->timers[0]);
         break;
     }
 }

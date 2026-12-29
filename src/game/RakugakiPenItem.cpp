@@ -250,9 +250,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             Item_HitOffAndReact(item, ITEM_REACT_FELL);
             return;
         }
-        if (work->timers[0] == 0 && item->subStep == ITEM_CHASE_RUN) {
-            Item_HitOffAndReact(item, ITEM_REACT_TIMEOUT);
-        }
+        Item_TimeOutChase(item, work->timers[0]);
         break;
     }
 }

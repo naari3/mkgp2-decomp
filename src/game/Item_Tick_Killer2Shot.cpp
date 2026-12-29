@@ -187,13 +187,11 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         self->hitState = ITEMHIT_ACTIVE;
     }
     if (self->hitState == ITEMHIT_HIT) {
-        Item_HitOffAndStop(self);
-        Item_React(self, ITEM_REACT_ITEM_HIT);
+        Item_StopAndReact(self, ITEM_REACT_ITEM_HIT);
         return;
     }
     if (self->CheckWallCollision(0, 0) != 0) {
-        Item_HitOffAndStop(self);
-        Item_React(self, ITEM_REACT_WALL);
+        Item_StopAndReact(self, ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {

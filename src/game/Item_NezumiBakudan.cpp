@@ -194,8 +194,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         if (hit == ITEMCOLL_HIT) {
             self->DispatchHit(0, &self->position, 0);
         }
-        Item_HitOffAndStop(self);
-        Item_React(self, ITEM_REACT_HIT_KART);
+        Item_StopAndReact(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));

@@ -186,8 +186,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         if (hit == ITEMCOLL_HIT) {
             self->DispatchHit(0, &self->position, 0);
         }
-        Item_HitOffAndStop(self);
-        Item_React(self, ITEM_REACT_HIT_KART);
+        Item_StopAndReact(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));

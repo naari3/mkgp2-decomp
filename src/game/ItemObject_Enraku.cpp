@@ -199,14 +199,12 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             return;
         }
         if (self->CheckWallCollision(0, 0)) {
-            Item_HitOffAndStop(self);
-            Item_React(self, ITEM_REACT_WALL);
+            Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
             if (landed != 0) {
-                Item_HitOffAndStop(self);
-                Item_React(self, ITEM_REACT_LANDED);
+                Item_StopAndReact(self, ITEM_REACT_LANDED);
                 return;
             }
         } else {

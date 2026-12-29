@@ -236,9 +236,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (w->timers[0] == 0 && self->subStep == ITEM_CHASE_RUN) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
-        }
+        Item_TimeOutChase(self, w->timers[0]);
         break;
     }
 }

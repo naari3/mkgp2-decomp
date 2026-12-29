@@ -206,8 +206,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         return;
     case ITEMCOLL_BLOCKED:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
-        Item_HitOffAndStop(self);
-        Item_React(self, ITEM_REACT_BLOCKED);
+        Item_StopAndReact(self, ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
