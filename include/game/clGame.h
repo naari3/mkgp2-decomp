@@ -79,7 +79,7 @@ extern unsigned char g_autoAccelerate;
 extern unsigned char g_cardHasUra;
 extern enum CcClass g_ccClass;
 extern enum CharacterId g_characterId;
-extern int g_consecutiveWinsTier;
+extern int g_namCamFrameChoice;
 extern int g_countdownPhase;
 extern int g_courseVariantIdx;
 extern int g_cupId;

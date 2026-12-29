@@ -11,7 +11,7 @@
  * predefines them. With b = (unsigned char *)&(the union or word):
  *
  *   scene  header bytes 1-2    get: (b[1] & 0x7F) << 1 | b[2] >> 7
- *   wins   class bytes 0-1     get: (b[0] & 0x01) << 3 | b[1] >> 5
+ *   frame  class bytes 0-1     get: (b[0] & 0x01) << 3 | b[1] >> 5
  *   track  choice bytes 0-1    get: (b[0] & 0x07) << 4 | b[1] >> 4
  *   id     flags bytes 0-1     get: (b[0] & 0x03) << 1 | b[1] >> 7
  *
@@ -26,13 +26,13 @@
 #define PCB_HDR_SET_SCENE(h, v) ((h).fields.scene = (v))
 #endif
 /* c: the class union (ClassHeader) */
-/* s: pointer to a whole slot; field: the name its view gives the wins bit-field
+/* s: pointer to a whole slot; field: the name its view gives the frame bit-field
  * (bytes 6-7 of the slot) */
-#ifndef PCB_SLOT_WINS
-#define PCB_SLOT_WINS(s, field) ((s)->field)
+#ifndef PCB_SLOT_FRAME
+#define PCB_SLOT_FRAME(s, field) ((s)->field)
 #endif
-#ifndef PCB_CLASS_SET_WINS
-#define PCB_CLASS_SET_WINS(c, v) ((c).half.wins = (v))
+#ifndef PCB_CLASS_SET_FRAME
+#define PCB_CLASS_SET_FRAME(c, v) ((c).half.frame = (v))
 #endif
 /* c: the vote result union (SyncOutput.choice) */
 #ifndef PCB_CHOICE_SET_TRACK

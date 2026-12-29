@@ -36,7 +36,7 @@ typedef union PcbLinkHeader {
 
 /* The 0x28 bytes after the header word, as PCBComm_BuildBroadcastSlot fills
  * them. Offsets are from the slot.
- * classes.half.wins crosses a byte: read it with PCB_SLOT_WINS. */
+ * classes.half.frame crosses a byte: read it with PCB_SLOT_FRAME. */
 typedef struct PcbLinkInfo {
     /* 0x04 */ struct { BITFIELDS2(unsigned char character:4 /* g_characterId */, unsigned char screen:4 /* display buffer index */) } display;
     /* 0x05 */ struct { BITFIELDS2(unsigned char round:7 /* g_syncCupId */, unsigned char reverse:1 /* g_reverseRoundFlag */) } round;
@@ -45,7 +45,7 @@ typedef struct PcbLinkInfo {
             BITFIELDS5(unsigned char mode:2, unsigned char cc:2 /* g_ccClass */, unsigned char allCleared:1, unsigned char kart:2 /* g_kartVariant, enum KartType */, unsigned char low:1)
             unsigned char second;
         } bytes;
-        struct { BITFIELDS3(unsigned short upper:7, unsigned short wins:4 /* g_consecutiveWinsTier */, unsigned short low:5) } half;
+        struct { BITFIELDS3(unsigned short upper:7, unsigned short frame:4 /* g_namCamFrameChoice */, unsigned short low:5) } half;
     } classes;
     /* 0x08 */ unsigned char pad_08[4];
     /* 0x0C */ float value;

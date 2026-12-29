@@ -1436,7 +1436,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->info.classes.bytes.cc = g_ccClass;
     slot->info.classes.bytes.allCleared = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass);
     slot->info.classes.bytes.kart = g_kartVariant;
-    PCB_CLASS_SET_WINS(slot->info.classes, g_consecutiveWinsTier);
+    PCB_CLASS_SET_FRAME(slot->info.classes, g_namCamFrameChoice);
     slot->info.value = g_pcbSendInfoValue;
     slot->info.items[0] = g_roundItemChoices[0];
     slot->info.items[1] = g_roundItemChoices[1];

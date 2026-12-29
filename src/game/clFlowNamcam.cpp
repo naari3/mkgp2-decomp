@@ -145,7 +145,7 @@ clFlowNamcam::clFlowNamcam() {
         labels[i]->SetLoop(1);
     }
     background = new Sprite(0x1ad, 0, 320.0f, 240.0f);
-    title = new Sprite(0x5e, 1, 65.0f, 308.0f);
+    frameCursor = new Sprite(0x5e, 1, 65.0f, 308.0f);
     frameA = new Sprite(0x5f, 1, 320.0f, 240.0f);
     frameB = new Sprite(0x63, 1, 320.0f, 240.0f);
     slots[0] = new Sprite(0x60, 0, 320.0f, 440.0f);
@@ -155,8 +155,8 @@ clFlowNamcam::clFlowNamcam() {
     slot = 0;
     selection = 0;
     counter = 0;
-    cursorL = 0;
-    cursorR = 0;
+    countdownL = 0;
+    countdownR = 0;
     syncWait = 0;
     namcam = new NamCamCapture;
     next = -1;
@@ -178,7 +178,7 @@ clFlowNamcam::clFlowNamcam() {
         }
         skip = 1;
         prompt = 0;
-        ticks = 0xd2;
+        ticks = 210;
     } else {
         skip = 0;
         prompt = new Sprite(0xcd, 0, 0.0f, 0.0f);
@@ -203,10 +203,10 @@ clFlowNamcam::~clFlowNamcam() {
     delete slots[1];
     delete frameB;
     delete frameA;
-    delete title;
+    delete frameCursor;
     delete background;
-    delete cursorL;
-    delete cursorR;
+    delete countdownL;
+    delete countdownR;
     delete namcam;
     for (int i = 0; i < NAMCAM_FRAMES; i++) {
         delete icons[i];
@@ -220,13 +220,17 @@ clFlowNamcam::~clFlowNamcam() {
 /* ------------------------------------------------------------------ */
 /* Update (0x801C5890)                                                */
 /* ------------------------------------------------------------------ */
+/* While ticks run (the camera prompt, or the 80 frames after the photo)
+ * only the prompt animates; then the next flow is returned, or in versus
+ * the cabinets are synchronised first (FLOW_COURSE_BT). Otherwise moves the
+ * choice over the open frames and runs the countdown (Confirm). */
 int clFlowNamcam::Update() {
     int prev;
 
     RumbleUpdate();
     if (ticks != 0) {
         background->AdvanceAnim(0.0165f);
-        title->AdvanceAnim(0.0165f);
+        frameCursor->AdvanceAnim(0.0165f);
         if (prompt != 0) {
             prompt->AdvanceAnim(0.033f);
         }
@@ -260,8 +264,8 @@ int clFlowNamcam::Update() {
     if (input != 0) {
         prev = selection;
         if (teSingleton<clMenuInput>::GetInstance()->dir > 0) {
-            for (int n = 0xb; n != 0; n--) {
-                if (++selection >= 0xb) {
+            for (int n = NAMCAM_FRAMES; n != 0; n--) {
+                if (++selection >= NAMCAM_FRAMES) {
                     selection = 0;
                 }
                 if (available[selection] != 0) {
@@ -269,9 +273,9 @@ int clFlowNamcam::Update() {
                 }
             }
         } else if (teSingleton<clMenuInput>::GetInstance()->dir < 0) {
-            for (int n = 0xb; n != 0; n--) {
+            for (int n = NAMCAM_FRAMES; n != 0; n--) {
                 if (--selection < 0) {
-                    selection = 0xa;
+                    selection = NAMCAM_FRAMES - 1;
                 }
                 if (available[selection] != 0) {
                     break;
@@ -285,16 +289,16 @@ int clFlowNamcam::Update() {
             icons[selection]->alpha = 1.0f;
             spr = icons[selection];
             spr->SetScale(1.0f);
-            spr = title;
+            spr = frameCursor;
             spr->SetPos(51.0f * (float)selection + 65.0f, 308.0f);
             PlayCursorMoveSE();
         }
     }
-    for (int i = 0; i < 0xb; i++) {
+    for (int i = 0; i < NAMCAM_FRAMES; i++) {
         icons[i]->AdvanceAnim(0.0165f);
         labels[i]->AdvanceAnim(0.0165f);
     }
-    title->AdvanceAnim(0.0165f);
+    frameCursor->AdvanceAnim(0.0165f);
     if (slots[slot] != 0) {
         if (slots[slot]->AdvanceAnim(0.0165f) == 0) {
             slot = (slot + 1) % 2;
@@ -322,12 +326,12 @@ void clFlowNamcam::Draw() {
     if (skip == 0) {
         namcam->Draw(98.0f, 2.0f, 542.0f, 286.0f, dw, dh);
     }
-    for (int i = 0; i < 0xb; i++) {
+    for (int i = 0; i < NAMCAM_FRAMES; i++) {
         if (i != selection) {
             icons[i]->Draw();
         }
     }
-    title->Draw();
+    frameCursor->Draw();
     labels[selection]->Draw();
     icons[selection]->Draw();
     SprSlot_Create(0x18dd, 5);
@@ -343,11 +347,11 @@ void clFlowNamcam::Draw() {
         if (frameB != 0) {
             frameB->Draw();
         }
-        if (cursorL != 0) {
-            cursorL->Draw();
+        if (countdownL != 0) {
+            countdownL->Draw();
         }
-        if (cursorR != 0) {
-            cursorR->Draw();
+        if (countdownR != 0) {
+            countdownR->Draw();
         }
     }
     if (ticks != 0) {
@@ -370,11 +374,13 @@ void DrawNamCamFrame(void *ctx, void *tex, int x, int y);
 
 /* The photo countdown: the countdown sprites come at frame 360 and sounds
  * 0x276-0x278 play at 480, 540 and 600. When the countdown animation ends,
- * or the camera is ready and button 0x2000 is pressed, the photo is taken
+ * or the camera is ready and the item button is pressed, the photo is taken
  * (if the camera is ready: the camera frame is drawn into the display
  * buffer, shifted by the operator's offsets) and the next flow is picked:
  * the cup select for a Grand Prix, the course select for time attack.
- * Returns -1 until then (also on that frame), then the next flow. */
+ * The frame picked goes to g_namCamFrameChoice (the name plate and the
+ * title of a wig frame). Returns -1 until then (also on that frame), then
+ * the next flow. */
 int clFlowNamcam::Confirm() {
     clInputInterface *player;
 
@@ -383,10 +389,10 @@ int clFlowNamcam::Confirm() {
     }
     counter++;
     if (counter == 360) {
-        cursorL = new Sprite(0x5b);
-        cursorR = new Sprite(0x5b);
-        cursorL->SetPos(124.0f, 148.0f);
-        cursorR->SetPos(514.0f, 148.0f);
+        countdownL = new Sprite(0x5b);
+        countdownR = new Sprite(0x5b);
+        countdownL->SetPos(124.0f, 148.0f);
+        countdownR->SetPos(514.0f, 148.0f);
     }
     if (counter == 480) {
         PlaySoundDSP(0x276);
@@ -399,8 +405,8 @@ int clFlowNamcam::Confirm() {
     }
     unsigned char confirmed = 0;
     player = GetInputManager()->GetPlayer(0);
-    if (cursorL != 0) {
-        if (cursorL->AdvanceAnim(0.0165f) == 0) {
+    if (countdownL != 0) {
+        if (countdownL->AdvanceAnim(0.0165f) == 0) {
             confirmed = 1;
         }
     }
@@ -409,15 +415,15 @@ int clFlowNamcam::Confirm() {
             confirmed = 1;
         }
     }
-    if (cursorR != 0) {
-        cursorR->AdvanceAnim(0.0165f);
+    if (countdownR != 0) {
+        countdownR->AdvanceAnim(0.0165f);
     }
     if (confirmed != 0) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
-        delete cursorL;
-        delete cursorR;
-        cursorL = 0;
-        cursorR = 0;
+        delete countdownL;
+        delete countdownR;
+        countdownL = 0;
+        countdownR = 0;
         if (namcam->ready != 0) {
             /* cfgY before cfgX: the order decides whether `this` or cfgX is
              * given r31. */
@@ -435,13 +441,13 @@ int clFlowNamcam::Confirm() {
             g_namCamPhotoTaken = 1;
             g_confirmFlag = 1;
         }
-        g_consecutiveWinsTier = selection;
+        g_namCamFrameChoice = selection;
         if (g_gameMode == GAMEMODE_GP) {
             next = FLOW_CUP;
         } else if (g_gameMode == GAMEMODE_TA) {
             next = FLOW_COURSE;
         }
-        ticks = 0x50;
+        ticks = 80;
         return -1;
     }
     return next;
@@ -456,6 +462,6 @@ void DrawNamCamFrame(void *ctx, void *tex, int x, int y) {
     float right = 239.25f;
     float bottom = 207.625f;
 
-    DrawNamCamImage(ctx, tex, 0x140, 0xf0, 6, (int)left - x - 7, (int)top - y - 0xa, (int)right - x - 7,
-                    (int)bottom - y - 0xa, 0x80, 0x80, 4);
+    DrawNamCamImage(ctx, tex, 320, 240, 6, (int)left - x - 7, (int)top - y - 10, (int)right - x - 7,
+                    (int)bottom - y - 10, 128, 128, 4);
 }
