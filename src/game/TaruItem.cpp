@@ -292,11 +292,11 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* The barrel rolling loose on the ground.  After an optional linger time
- * (none after ITEM_REACT_TIMEOUT) it fades out and hands over to state 3.
- * Otherwise it falls, accelerates (class- dependent), spins, steers its yaw
- * towards the velocity, bounces off walls and, on landing, tilts with the
- * ground and veers down steep slopes. */
+/* The barrel rolling loose on the ground. After an optional linger time (none
+ * after ITEM_REACT_TIMEOUT) it fades out and hands over to state 3. Otherwise
+ * it falls, accelerates (by class), spins, steers its yaw towards the
+ * velocity, bounces off walls and, on landing, tilts with the ground and
+ * veers down steep slopes. */
 void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     Vec normal;
     int landed;
