@@ -10,6 +10,7 @@
  * 0x806D94C0..0x806D94F0; the compiler emits the class name, RTTI, base list
  * and vtable.
  */
+#include <dolphin/gx/GXEnum.h>
 #include "game/miyazakishare/DListUtil.h"
 #include "game/GameIds.h"
 #include "game/types/clMapEffectParts.h"
@@ -49,7 +50,7 @@ struct WaveTex {
     WaveTex(HSD_JObj *joint);
     ~WaveTex() {
         if (handle != 0) {
-            DList_SetIndices(handle, 13, indices, count);
+            DList_SetIndices(handle, GX_VA_TEX0, indices, count);
             handle->verts = original;
         }
         if (copy != 0) HSD_Free(copy);
@@ -149,10 +150,10 @@ WaveTex::WaveTex(HSD_JObj *joint) {
     if (!output) {
         goto fail;
     }
-    if (!DList_GetIndices(handle, 13, indices, count)) {
+    if (!DList_GetIndices(handle, GX_VA_TEX0, indices, count)) {
         goto fail;
     }
-    if (!DList_SetSequentialIndices(handle, 13)) {
+    if (!DList_SetSequentialIndices(handle, GX_VA_TEX0)) {
         goto fail;
     }
     handle->verts = copy;
