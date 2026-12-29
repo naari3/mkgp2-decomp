@@ -330,6 +330,9 @@ enum WaraiClingSubStep {
     WARAI_SWAY = 2
 };
 
+/* What the bag laughs at this frame. */
+enum WaraiLaugh { LAUGH_NONE, LAUGH_RANK_LOST, LAUGH_BONK };
+
 /* On the kart it hit: slides round to (0, 12, 15) in kart space, then sways
  * there laughing (SE_WARAI_BUKURO_LAUGH or _2, faster swings while the kart
  * loses a place or bonks) for 480 frames (660 for the long one), and fades
@@ -356,12 +359,12 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         boost = 1;
     }
     flags = bus->mask;
-    int mode = 0;
+    int laugh = LAUGH_NONE;
     if (flags & ITEMFX_RANK_LOST) {
-        mode = 1;
+        laugh = LAUGH_RANK_LOST;
     }
     if (flags & ITEMFX_BONK) {
-        mode = 2;
+        laugh = LAUGH_BONK;
     }
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -411,14 +414,14 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             }
             break;
         case WARAI_SWAY:
-            switch (mode) {
-            case 1:
+            switch (laugh) {
+            case LAUGH_RANK_LOST:
                 if (self->sprite.anim != 3) {
                     self->sprite.SetAnim(2, 0.0f);
                     SoundMgr_PlaySE_Positional(SE_WARAI_BUKURO_LAUGH, self->position, 0);
                 }
                 break;
-            case 2:
+            case LAUGH_BONK:
                 self->sprite.SetAnim(3, 0.0f);
                 SoundMgr_PlaySE_Positional(SE_WARAI_BUKURO_LAUGH_2, self->position, 0);
                 break;

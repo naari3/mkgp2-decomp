@@ -214,6 +214,9 @@ public:
     }
 };
 
+/* clHidaka_test02::state */
+enum MapViewState { MAPVIEW_SELECT, MAPVIEW_SHOW };
+
 class clHidaka_test02 : public clHidaka_base {
 public:
     virtual unsigned char Update();
@@ -841,14 +844,14 @@ clHidaka_test01::~clHidaka_test01() {
     SpriteHandle_ResetAll();
 }
 
-/* 02:Map Viewer: state 0 picks a stage, state 1 shows it with a free camera. */
+/* 02:Map Viewer: pick a stage, then see it with a free camera. */
 unsigned char clHidaka_test02::Update() {
     PollInput();
     switch (state) {
-    case 0:
+    case MAPVIEW_SELECT:
         SelectStage();
         break;
-    case 1:
+    case MAPVIEW_SHOW:
         UpdateCamera();
         break;
     }
@@ -1052,7 +1055,7 @@ void clHidaka_test02::SelectStage() {
         break;
     }
     if (quit) {
-        state = 1;
+        state = MAPVIEW_SHOW;
         inited = 0;
     }
 }

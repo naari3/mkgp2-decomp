@@ -166,7 +166,7 @@ void clMessageTask::Update() {
     }
     InputPlayer *pl = GetInputManager()->GetPlayer(0);
     switch (phase) {
-    case 0: {
+    case MESSAGE_FADE_IN: {
         float t = (float)timer / 30.0f;
         SetAlpha(t);
         if (timer >= 30) {
@@ -175,13 +175,13 @@ void clMessageTask::Update() {
         }
         break;
     }
-    case 1:
+    case MESSAGE_HOLD:
         if (timer >= 600 || pl->GetPressed(INPUT_ITEM) || pl->GetAccelerator() >= 0.7f) {
             timer = 0;
             phase++;
         }
         break;
-    case 2: {
+    case MESSAGE_FADE_OUT: {
         float t = 1.0f - (float)timer / 30.0f;
         SetAlpha(t);
         if (timer >= 30) {

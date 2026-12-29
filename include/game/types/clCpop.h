@@ -12,6 +12,9 @@ class clCTaskManager;
 class clIntCounter;
 class clFloatCounter;
 
+/* clCpopSuccess::state */
+enum CpopState { CPOP_INTRO, CPOP_HOLD };
+
 /* Card logo that zooms in, pulses and then glows (vtable __vt__13clCpopSuccess). */
 struct clCpopSuccess : clCTaskInterface {
     int layer;

@@ -26,6 +26,15 @@ extern const YesNoPos g_yesNoArrowStartPos;
 }
 
 struct ResCtrl;
+/* clMnYesNoInterface::state */
+enum YesNoState {
+    YESNO_GONE = -1, /* finishState is set */
+    YESNO_OPENING = 0,
+    YESNO_OPEN = 1,
+    YESNO_CLOSING = 2,
+    YESNO_CLOSED = 3
+};
+
 struct clMnYesNoInterface : clMnTaskInterface {
     int layer;
     int kind;

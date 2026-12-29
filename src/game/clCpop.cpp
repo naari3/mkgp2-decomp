@@ -118,7 +118,7 @@ void clCpopFail::Update() {
 
 void clCpopFail::Draw() {}
 
-clCpopSuccess::clCpopSuccess(int layer_, int id_) : clCTaskInterface(id_), layer(layer_), state(0) {
+clCpopSuccess::clCpopSuccess(int layer_, int id_) : clCTaskInterface(id_), layer(layer_), state(CPOP_INTRO) {
     alpha = new clIntCounter[4];
     scale = new clFloatCounter[5];
     alpha[0].Set(0, 0, 6);
@@ -221,7 +221,7 @@ void clCpopSuccess::Intro() {
             scale[2].Set(0.95f, 0.95f, 5);
             scale[3].Set(1.15f, 1.15f, 5);
             scale[4].Set(0.0f, 0.0f, 5);
-            state = 1;
+            state = CPOP_HOLD;
         }
     }
 }
@@ -271,10 +271,10 @@ void clCpopSuccess::Hold() {
 
 void clCpopSuccess::Update() {
     switch (state) {
-    case 0:
+    case CPOP_INTRO:
         Intro();
         break;
-    case 1:
+    case CPOP_HOLD:
         Hold();
         break;
     }

@@ -145,7 +145,7 @@ clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int laye
 
 /* The closing animation: the chosen button pops, the other shrinks away. */
 inline void clMnYesNoInterface::Close() {
-    if (state <= 1) {
+    if (state <= YESNO_OPEN) {
         if (selected) {
             appear->Set(1.0f, 0.8f, 5);
             offX->Set(0.0f, 0.0f, 0xA);
@@ -154,7 +154,7 @@ inline void clMnYesNoInterface::Close() {
         } else {
             appear->Set(1.0f, 0.0f, 0xA);
         }
-        state = 2;
+        state = YESNO_CLOSING;
     }
 }
 
@@ -299,7 +299,7 @@ void YesNo_ShowButtonText(bool show) {
 }
 
 clMnYesNoInterface::clMnYesNoInterface(int kind_, bool yes, int layer_, int id)
-    : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new clFloatCounter), x(0.0f), y(-10.0f),
+    : clMnTaskInterface(id), layer(layer_), kind(kind_), state(YESNO_OPENING), fade(new clFloatCounter), x(0.0f), y(-10.0f),
       slideX(0.0f), slideY(0.0f), scale(1.0f), scaleX(1.0f), scaleY(1.0f), alpha(0xFF), selected(0),
       appear(new clFloatCounter), offX(new clFloatCounter), offY(new clFloatCounter),
       alphaF(new clIntCounter), pulse(new clFloatCounter), zoomX(new clFloatCounter),
@@ -403,15 +403,15 @@ void clMnYesNoInterface::Animate() {
     if (appear->Done()) {
         float v = appear->Value();
         switch (state) {
-        case 0:
+        case YESNO_OPENING:
             if (1.1f == v) {
                 appear->Set(1.1f, 1.0f, 5);
                 return;
             }
             appear->Set(1.0f, 1.0f, 1);
-            state = 1;
+            state = YESNO_OPEN;
             return;
-        case 2:
+        case YESNO_CLOSING:
             if (0.8f == v) {
                 appear->Set(0.8f, 0.75f, 5);
                 return;
@@ -423,11 +423,11 @@ void clMnYesNoInterface::Animate() {
                 alphaF->Set(0xFF, 0, 0xF);
                 return;
             }
-            state = 3;
+            state = YESNO_CLOSED;
             return;
-        case 3:
+        case YESNO_CLOSED:
             finishState = 1;
-            state = -1;
+            state = YESNO_GONE;
             break;
         }
     }
@@ -449,7 +449,7 @@ void clMnSelYes::DrawLabel() {
     if (kind == YESNO_MAKE_CARD) {
         oy = 16.0f;
     }
-    if (promptActive && state <= 1) {
+    if (promptActive && state <= YESNO_OPEN) {
         c.Clear();
         c.resId = RES_SEL3_GLOW;
         c.SetColor((col & ~0xFF) | fader70->Value());

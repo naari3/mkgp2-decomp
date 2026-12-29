@@ -105,6 +105,9 @@ static inline void SetCourseAnim(Sprite *s, int key, int idx) {
 /* NameEntry's sprite owner. */
 typedef std::auto_ptr<Sprite> OwnedSprite;
 
+/* RecordBanner::state */
+enum RecordBannerState { RECORDBANNER_OPENING, RECORDBANNER_SHOWN, RECORDBANNER_CLOSING, RECORDBANNER_CLOSED };
+
 /* "New record" banner with two text rows (0x70C bytes). */
 struct RecordBanner {
     TextManager text[3];

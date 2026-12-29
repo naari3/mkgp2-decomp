@@ -221,7 +221,7 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
 inline void RecordBanner::Update() {
     clMenuInput *in = GetInput();
     switch (state) {
-    case 0: {
+    case RECORDBANNER_OPENING: {
         int a = 128.0f * (timer / 6.0f);
         if (a >= 128) {
             a = 128;
@@ -236,7 +236,7 @@ inline void RecordBanner::Update() {
         }
         break;
     }
-    case 1:
+    case RECORDBANNER_SHOWN:
         if (timer <= 10) {
             unsigned char a = 255.0f * (timer / 10.0f);
             rows[0].SetAlpha(a);
@@ -250,7 +250,7 @@ inline void RecordBanner::Update() {
             (flash.get())->SetupAnim(0x48, 1, 0);
         }
         break;
-    case 2: {
+    case RECORDBANNER_CLOSING: {
         if (timer <= 10) {
             unsigned char a = 255.0f * (1.0f - timer / 10.0f);
             rows[0].SetAlpha(a);
@@ -268,7 +268,7 @@ inline void RecordBanner::Update() {
         }
         break;
     }
-    case 3:
+    case RECORDBANNER_CLOSED:
         return;
     }
     label->Cull();

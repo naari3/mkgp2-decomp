@@ -428,6 +428,9 @@ enum PakkunFlowerState {
     PAKKUN_PICK = 1,
     PAKKUN_BITE = 2
 };
+/* flowerReturn.step in PAKKUN_PICK and in PAKKUN_BITE. */
+enum PakkunPickStep { PAKKUN_PICK_START, PAKKUN_PICK_SEARCH };
+enum PakkunBiteStep { PAKKUN_BITE_START, PAKKUN_BITE_TURN, PAKKUN_BITE_SNAP };
 
 /* Pakkun flower homing state machine. PICK takes the nearest racer within
  * 300 units, BITE turns toward it (5 deg/frame) until within 100 units or
@@ -447,10 +450,10 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
         hand->flowerReturn.step = 0;
     case PAKKUN_PICK: {
         switch (hand->flowerReturn.step) {
-        case 0:
+        case PAKKUN_PICK_START:
             hand->common.target = 0;
             hand->flowerReturn.step++;
-        case 1:
+        case PAKKUN_PICK_SEARCH:
             for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
                 RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
                 if (slot != 0 &&
@@ -487,10 +490,10 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
         float dist = Vec3_HorizontalDistance(&hand->position, &target);
         float yaw = Vec3_HorizontalYawTo(&hand->position, &target);
         switch (hand->flowerReturn.step) {
-        case 0:
+        case PAKKUN_BITE_START:
             hand->common.timers[0] = 30;
             hand->flowerReturn.step++;
-        case 1:
+        case PAKKUN_BITE_TURN:
             hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, DEG_TO_RAD(5.0f));
             if (dist < 100.0f) {
                 hand->sprite.SetAnim(2, 0.0f);
@@ -502,7 +505,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
                 hand->flowerReturn.step = 0;
             }
             break;
-        case 2:
+        case PAKKUN_BITE_SNAP:
             hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, DEG_TO_RAD(10.0f));
             if (hand->sprite.state == SPRITE_ANIM_DONE) {
                 ItemTracker_SetTrackPhase(hand, 0);
