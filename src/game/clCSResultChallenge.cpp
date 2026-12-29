@@ -146,11 +146,6 @@ inline void HudResSet::Draw() {
 
 inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     int i;
-    /* The record digits go through an int: a short temporary would add a sign
-     * extension after each table load, the backend's constant propagation
-     * would then run its dead-load pass, and the loop counter's unused
-     * "li 0" would be gone before scheduling (docs/regalloc_patterns.md,
-     * HudResSet section). */
     DebugPrintf("Param : %d, Coin : %d\n", score, coins);
     int idx = g_cupId - 8;
     tail.res[0].resId = 0x1D56;
@@ -179,6 +174,11 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     res[4].resId = v;
     res[4].Show(450.0f, 375.0f, 1.0f);
     res[4].mode = RESCTRL_TEV_TINT;
+    /* The record digits go through an int: a short temporary would add a sign
+     * extension after each table load, the backend's constant propagation
+     * would then run its dead-load pass, and the loop counter's unused
+     * "li 0" would be gone before scheduling (docs/regalloc_patterns.md,
+     * HudResSet section). */
     int t = sRecordDigitTex[score / 100];
     if (score / 100 == 0) {
         t = RES_BLANK;
