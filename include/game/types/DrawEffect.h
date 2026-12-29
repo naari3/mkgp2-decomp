@@ -166,7 +166,7 @@ struct MagnetRingWork {
     /* 0x08 */ float masterPhase;  /* counts 0..90 by one a frame */
     /* 0x0C */ float phaseSin;     /* sin-shaped phase */
     /* 0x10 */ float phases[3];    /* per-arm phases */
-    /* 0x1C */ float mtx[16];      /* the item's matrix (4x4) */
+    /* 0x1C */ float mtx[4][4];    /* the item's matrix (4x4) */
 };
 
 struct DustCurve;

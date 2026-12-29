@@ -1045,12 +1045,12 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         }
     }
     if (positionJoint) {
-        const float(*matrix)[4];
+        float(*matrix)[4];
         if (!positionJoint)
             matrix = 0;
         else
             matrix = HSD_JObjGetMtxPtr(positionJoint);
-        driver->SetAnimBinding((float(*)[4])matrix);
+        driver->SetAnimBinding(matrix);
     }
     driver->DriveAnimMatrix();
     if (lastFace != face) {

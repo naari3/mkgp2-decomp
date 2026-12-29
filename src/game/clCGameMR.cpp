@@ -429,7 +429,7 @@ int clCGameMR::Update() {
     }
     Challenge_UpdateSurroundings(lakitu, environment);
 
-    mtx = (float(*)[4])car->GetDriver()->GetKartRootMtx();
+    mtx = car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&pos, mtx);
     PSVECSubtract(&pos, &prevPos, &delta);
     prevPos = pos;
@@ -449,7 +449,7 @@ int clCGameMR::Update() {
     ripple->Update();
 
     if (finished == 0) {
-        mtx = (float(*)[4])car->GetDriver()->GetKartRootMtx();
+        mtx = car->GetDriver()->GetKartRootMtx();
         float kx = mtx[0][3];
         float kz = mtx[2][3];
         pos = suikaBall->pos;

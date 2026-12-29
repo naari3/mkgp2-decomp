@@ -570,9 +570,9 @@ void Effect_MagnetRing_Update(DrawEffect *self) {
  * the 1.0 and the wrap test's 90.0. */
 void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
     if (this != 0) {
-        Mtx_TransposeToMtx44((float(*)[4])ring.mtx, itemMtx);
+        Mtx_TransposeToMtx44(ring.mtx, itemMtx);
         slot.alpha = alpha;
-        Mtx44_GetTranslation_ColMajor(&pos, (float(*)[4])ring.mtx);
+        Mtx44_GetTranslation_ColMajor(&pos, ring.mtx);
 
         ring.masterPhase++;
         if (90.0f < ring.masterPhase) {
@@ -636,7 +636,7 @@ void Effect_MagnetRing_Draw(void *arg) {
             Matrix4_PreMultiplyTranslation((-3.0f), 0.0f, 0.0f, m, m);
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation(1.2f, 5.5f, (-0.5f), m, m);
-            Matrix4_Multiply(m, m, (float(*)[4])fx->mtx);
+            Matrix4_Multiply(m, m, fx->mtx);
             Mtx_TransposeFromMtx44(xf, m);
             slot->SetMatrixSource(xf);
             slot->Render();
@@ -646,7 +646,7 @@ void Effect_MagnetRing_Draw(void *arg) {
             Matrix4_PreMultiplyRotZ(DEG_TO_RAD(180.0f), m, m);
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation((-1.2f), 5.5f, (-0.5f), m, m);
-            Matrix4_Multiply(m, m, (float(*)[4])fx->mtx);
+            Matrix4_Multiply(m, m, fx->mtx);
             Mtx_TransposeFromMtx44(xf, m);
             slot->SetMatrixSource(xf);
             slot->Render();

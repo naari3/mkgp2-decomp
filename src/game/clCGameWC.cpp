@@ -219,7 +219,7 @@ int clCGameWC::Update() {
         Challenge_RollPastGoal(car, 0.5f, goalCam, scene);
     }
     Challenge_UpdateSurroundings(lakitu, environment);
-    float(*m)[4] = (float(*)[4])car->GetDriver()->GetKartRootMtx();
+    float(*m)[4] = car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&cur, m);
     PSVECSubtract(&cur, &prevPos, &delta);
     prevPos = cur;

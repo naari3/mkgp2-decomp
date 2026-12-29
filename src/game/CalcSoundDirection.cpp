@@ -72,7 +72,7 @@ float AutoDrive_CalcInput(KartDriver *kart, PathManager *path, float *outAccel, 
     vec.x = point->x;
     vec.y = 0.0f;
     vec.z = point->z;
-    PSMTXCopy((float (*)[4])kart->GetKartRootMtx(), mtx);
+    PSMTXCopy(kart->GetKartRootMtx(), mtx);
     vec.x = -(vec.x - mtx[0][3]);
     vec.z -= mtx[2][3];
     for (int i = 0; i < 3; i++) {
