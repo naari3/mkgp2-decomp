@@ -293,6 +293,9 @@ inline void PaletteSet::NextColor() {
     }
 }
 
+/* Loads a palette file and makes a texture object for each entry: CI
+ * entries take the next of the 16 TLUT names in g_dbgPaletteColors, the
+ * rest are RGB. */
 static void LoadPaletteSet(PaletteSet &set, const char *name) {
     TEXLoadPalette_Retry(&set.pal, name);
     if (set.pal != 0) {

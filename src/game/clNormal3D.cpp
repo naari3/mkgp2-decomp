@@ -272,6 +272,8 @@ HSD_JObj *clNormal3D::GetRootJObj()
     return 0;
 }
 
+/* The joint whose descriptor the current archive exports as `name`; 0
+ * with no model, and 0 when the search lands on the root. */
 HSD_JObj *clNormal3D::ResolveJointByName(const char *name)
 {
     void *archive;
