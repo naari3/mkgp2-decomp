@@ -21,19 +21,14 @@
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
 
-/* clFlowCup (0x801C64DC..0x801C9288): the cup select page of the flow, with
- * the figure screen's per-cup round availability (RefreshUnlocks). */
-/* Figure screen: the first label of each cup (+8 for the second page). */
-extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7847, 7848, 7849};
+/* clFlowCup (0x801C64DC..0x801C9288): the cup select page of the flow. Built
+ * with -inline deferred: the functions are in reverse address order. */
 
-/*
- * clFlowCup::Draw    @ 0x801C7360 (0x3CC)
- * clFlowCup::Update  @ 0x801C772C (0x11C8)
- * clFlowCup::~clFlowCup @ 0x801C88F4 (0x1C0)
- * clFlowCup::clFlowCup @ 0x801C8AB4 (0x7D4)
- *
- * Keep fragment order equal to target extab/extabindex and .text order.
- */
+/* The first trophy of each cup; the next trophy sheets are 8 and 16 on. */
+extern "C" const short g_figureCupLabelIds[8] = {
+    RES_TROPHY_1, RES_TROPHY_1 + 1, RES_TROPHY_1 + 2, RES_TROPHY_1 + 3,
+    RES_TROPHY_1 + 4, RES_TROPHY_1 + 5, RES_TROPHY_1 + 6, RES_TROPHY_1 + 7
+};
 
 struct CupName {
     short id0;
@@ -84,9 +79,6 @@ CupName g_cupNames[9] = {
     { 0, 0, 0.0f, 0.0f },
 };
 
-/* === clFlowCup::Update === */
-struct InputManager;
-
 const CupSide g_cupArrowPositions[8] = {
     { 52.0f, 192.0f, -130.0f, 132.0f, 192.0f, -50.0f },
     { 114.0f, 195.0f, 130.0f, 210.0f, 195.0f, 50.0f },
@@ -97,7 +89,6 @@ const CupSide g_cupArrowPositions[8] = {
     { 446.0f, 192.0f, -130.0f, 526.0f, 192.0f, -50.0f },
     { 508.0f, 195.0f, 130.0f, 604.0f, 195.0f, 50.0f }
 };
-extern short g_cupBannerIds[];
 
 /* Sets the alpha of the four next/open marks and the message. */
 inline void clFlowCup::SetMarkAlpha(float a) {
@@ -174,9 +165,6 @@ inline int clFlowCup::GetRound() {
     }
     return round;
 }
-
-/* === clFlowCup::clFlowCup === */
-/* === .data 0x8049AD58..0x8049AE70 (owned by this TU) === */
 
 }
 
@@ -856,9 +844,6 @@ unsigned char clFlowCup::TickSlot(int index) {
     return 1;
 }
 
-/* Figure flow round availability, 801C64DC: which rounds of the cup page are
- * open. Under -inline deferred it is generated last, so it comes first in
- * .text. */
 /* Sets the course to the cursor's cup and works out its rounds: open (1),
  * the first locked one (0, shown as the next) and hidden (-1); then the
  * message shows the fourth round's label or the cup's. The argument is

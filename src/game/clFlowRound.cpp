@@ -127,7 +127,7 @@ short g_cupBannerRes[8] = {
 short g_roundMirrorLabels[4] = { RES_ROUND_MIRROR_1, RES_ROUND_MIRROR_2, RES_ROUND_MIRROR_3, RES_ROUND_MIRROR_4 };
 
 /* === .rodata 0x8039B308..0x8039B3C8 (class names and the debug string follow) === */
-extern const short kCupPanelResIds[8][3];
+/* The arrows beside a round tile: left and right. */
 struct RoundArrow {
     float lx;
     float ly;
@@ -136,9 +136,8 @@ struct RoundArrow {
     float ry;
     float rrot;
 };
-extern const RoundArrow kRoundArrows[4];
 /* Cup panel resource per cup, by how far the cup is cleared (locked, unlocked, completed). */
-const short kCupPanelResIds[8][3] = {
+extern const short kCupPanelResIds[8][3] = {
     { RES_ROUND_CHALLENGE_MR_LOCKED, RES_ROUND_CHALLENGE_MR_OPEN, RES_ROUND_CHALLENGE_MR_CLEARED }, /* CUP_MR */
     { RES_ROUND_CHALLENGE_DK_LOCKED, RES_ROUND_CHALLENGE_DK_OPEN, RES_ROUND_CHALLENGE_DK_CLEARED }, /* CUP_DK */
     { RES_ROUND_CHALLENGE_WC_LOCKED, RES_ROUND_CHALLENGE_WC_OPEN, RES_ROUND_CHALLENGE_WC_CLEARED }, /* CUP_WC */
@@ -149,7 +148,7 @@ const short kCupPanelResIds[8][3] = {
     { RES_ROUND_CHALLENGE_DN_LOCKED, RES_ROUND_CHALLENGE_DN_OPEN, RES_ROUND_CHALLENGE_DN_CLEARED } /* CUP_DN */
 };
 /* Left and right arrow position and angle around each round tile. */
-const RoundArrow kRoundArrows[4] = {
+extern const RoundArrow kRoundArrows[4] = {
     { 0.0f, 0.0f, 0.0f, 144.0f, 204.0f, -40.0f }, { 124.0f, 195.0f, 150.0f, 260.0f, 195.0f, 40.0f },
     { 254.0f, 204.0f, -150.0f, 388.0f, 204.0f, -40.0f }, { 384.0f, 195.0f, 150.0f, 0.0f, 0.0f, 0.0f },
 };

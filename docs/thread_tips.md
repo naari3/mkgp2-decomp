@@ -16075,3 +16075,12 @@ changes, a host compiler may need them), `space_operators.py`,
 `ItemEffectTable`'s constructor in car.cpp: about 60 forms with constructor
 parameters or an initializer list tried; the nearest swaps r5 and r7. The three
 locals stay.
+
+A helper that replaces repeated blocks can fail only because the function that
+uses it becomes small enough to be inlined into its own caller (the size
+estimate drops). Try the helper in some of the functions before giving it up:
+clFlowCourse's `StartRow` fits in SetRowState and not in AdvanceRow.
+
+When comparing trial builds with branch targets stripped, 0 differences does
+not prove a match: `switch (nextScene)` in clFlowCup::Update differs only in
+one branch's target. Compare the raw listing too, or build main.dol.
