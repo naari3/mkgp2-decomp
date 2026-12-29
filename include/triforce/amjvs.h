@@ -22,6 +22,8 @@ unsigned char AmJvs_GetBaseStatus(void);
 unsigned char AmJvs_GetNodeCount(void);
 long AmJvs_GetErrorStats(long node, struct JvsStats* out);
 long AmJvs_Init(void);
+long AmJvs_InitStep(void);
+long AmJvs_Update(void);
 long AmJvs_Shutdown(void);
 
 #ifdef __cplusplus

@@ -48,11 +48,8 @@ extern "C" {
 void BootStateStruct_RefreshIfDue(); /* defined below */
 #include "dolphin/base/PPCArch.h"
 #include "triforce/amboot.h"
-int AcLib_Init(int, int, AmOptions *); /* acLib.cpp takes three ints; the third is AmSys_Init's options */
 unsigned int AmJvs_GetBaseStatus(); /* triforce/amjvs.h returns unsigned char, and with it the code changes */
-const GXRenderModeObj* AmBoot_GetRenderMode(unsigned long i); /* triforce/amboot.h leaves it out */
 #include "triforce/amcoin.h"
-int AmSys_IsStarted(); /* triforce/amsys.c; triforce/amsys.h leaves it out */
 #include "dolphin/os/OSAlloc.h"
 void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 #include <dolphin/vi.h>

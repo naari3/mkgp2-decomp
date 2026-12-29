@@ -44,6 +44,11 @@ extern "C" {
 #endif
 
 struct AmInfo *AmSys_GetInfo(void);
+long AmSys_Init(long mode, long netArg, AmOptions *opt);
+int AmSys_IsStarted(void);
+long AmSys_Update(void);
+long AmSys_SaveCoinBackup(void);
+long AmSys_Shutdown(void);
 #ifdef __cplusplus
 }
 #endif

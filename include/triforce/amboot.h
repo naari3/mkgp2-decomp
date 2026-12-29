@@ -9,6 +9,7 @@ extern "C" {
 #endif
 int AmBoot_Reboot(unsigned long mode, void *save);
 int AmBoot_GetSavedRegion(void *buf);
+const struct _GXRenderModeObj *AmBoot_GetRenderMode(unsigned long i);
 #ifdef __cplusplus
 }
 #endif

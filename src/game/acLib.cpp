@@ -2,6 +2,9 @@
 #include "game/acLib.h"
 #include "game/types/struct_copy.h"
 #include "triforce/net_reset_state.h"
+#include "triforce/amsys.h"
+#include "triforce/amjvs.h"
+#include "triforce/amcoin.h"
 #include <dolphin/os.h>
 #include <dolphin/vi.h>
 #include <dolphin/gx/GXManage.h>
@@ -40,19 +43,13 @@ struct MediaRequestSlot {
 extern "C" {
 NetResetState *Net_GetResetState(void);
 void DVDCmd67Sync(void *info, int hot);
-int AmSys_Shutdown(void);
 void DIKey_Restore(void);
 int AmJvs_GetCoins(unsigned char board, int *a, unsigned char *b);
 int AmJvs_GetSwitches(unsigned char board, unsigned char **data, unsigned char *players, unsigned char *bits);
 void AmCoin_UpdateChute(int id, unsigned char b, int a, unsigned int pressed);
-int AmSys_IsReady(void);
-int AmJvs_Update(void);
-unsigned char AmJvs_GetNodeCount(void);
 MediaRequest *AmCoin_PopEvent(void);
+int AmSys_IsReady(void); /* amsys.c returns u32; acLib tests it signed (cmpwi) */
 int AmJvs_DecCoin(unsigned char port, unsigned char arg, unsigned short len);
-int AmSys_SaveCoinBackup(void);
-int AmSys_IsStarted(void);
-int AmSys_Update(void);
 int acLibUpdateMedia(void);
 int AcLib_PollBoardCoins(int board, int id);
 
@@ -63,9 +60,6 @@ extern MediaRequestSlot g_mediaRequestSlot;
 extern int g_acLibCoinInputDisabled;
 extern int g_coinHistoryPos;
 extern const char *g_acLibVersion;
-int AmSys_Init(int a, int b, int c);
-int AmJvs_InitStep(void);
-int AmCoin_SetChuteModes(unsigned long mode1, unsigned long mode2);
 }
 
 extern "C" {
@@ -89,7 +83,7 @@ extern "C" void AcLib_DisableCoinInput(void) { g_acLibCoinInputDisabled = 1; }
 /* Starts the AM system and the JVS chain (polling until it is up) and sets
  * the coin chutes by the number of I/O boards: one board, or two with the
  * second board's chute on port 1. Returns 0, or AmSys_Init's error. */
-extern "C" int AcLib_Init(int a, int b, int c) {
+extern "C" int AcLib_Init(int a, int b, AmOptions *opts) {
     g_acLibCoinInputDisabled = 0;
     for (int i = 0; i < 8; i++) {
         g_coinHistory[i] = 0;
@@ -101,7 +95,7 @@ extern "C" int AcLib_Init(int a, int b, int c) {
     }
     memset(&g_mediaConfig, 0, sizeof(g_mediaConfig));
     g_mediaConfig.busy = a;
-    int ret = AmSys_Init(a, b, c);
+    int ret = AmSys_Init(a, b, opts);
     if (ret != 0) {
         return ret;
     }
