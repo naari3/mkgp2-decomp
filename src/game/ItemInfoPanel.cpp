@@ -146,11 +146,11 @@ inline void ItemInfoPanel::DrawLabel(ItemInfoLabel *part, unsigned char r, unsig
 /* The panel, the item's name in red and its up to three lines in white. */
 void ItemInfoPanel::Draw() {
     sprite->Draw();
-    if ((unsigned char)(g_itemInfoPanelEntries[kind].name >= 0) == 1) {
+    if (HasText(g_itemInfoPanelEntries[kind].name) == 1) {
         DrawLabel(&name, 0xE0, 0x20, 0x20); /* red */
     }
     for (int i = 0; i < 3; ++i) {
-        if ((unsigned char)(g_itemInfoPanelEntries[kind].text[i] >= 0) == 1) {
+        if (HasText(g_itemInfoPanelEntries[kind].text[i]) == 1) {
             DrawLabel(&subs[i], 0xFF, 0xFF, 0xFF); /* white */
         }
     }
