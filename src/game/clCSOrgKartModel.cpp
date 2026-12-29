@@ -26,7 +26,6 @@ extern "C" {
 }
 
 #include "game/JObjInline.h"
-#define CLCSORGKARTMODEL_IMPL
 #include "game/types/clCSOrgKartModel.h"
 
 #include "game/KartPreviewAnims.h"
@@ -42,6 +41,18 @@ inline void clCSOrgKartModel::PlaceTire(HSD_JObj *&tire, const char *name) {
 
 inline void clCSOrgKartModel::HideTire(const char *joint) {
     HSD_JObjSetFlagsAll(tires->ResolveJointByName(joint), JOBJ_HIDDEN);
+}
+
+inline void clCSOrgKartModel::DrawPony() {
+    if (pony != 0) {
+        HSD_JObj *j = ponyJoint;
+        if (j != 0) {
+            HSD_JObjSetupMatrix(j);
+            pony->SetAnimBinding(j->mtx);
+            pony->DriveAnimMatrix();
+            pony->RenderJObjTree(7);
+        }
+    }
 }
 
 /* A kart for the select screens, optionally with its driver (and Peach's

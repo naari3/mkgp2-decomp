@@ -6,9 +6,6 @@
  * model on the 2D screens (character select, coin mileage items, result
  * screens). Code in game/clCSOrgKartModel.cpp; the setters are the
  * ObjGroup_* and clCSOrgKartModel::SetViewOffset functions there.
- *
- * CLCSORGKARTMODEL_IMPL: the inline DrawPony, for the unit that sees the
- * complete clNormal3D and HSD_JObj.
  */
 #include "game/types/clCSModelInterface.h"
 
@@ -43,19 +40,7 @@ struct clCSOrgKartModel : clCSModelInterface {
     void HideTire(const char *joint);
     virtual void Draw();
     void Update();
-#ifdef CLCSORGKARTMODEL_IMPL
-    void DrawPony() {
-        if (pony != 0) {
-            HSD_JObj *j = ponyJoint;
-            if (j != 0) {
-                HSD_JObjSetupMatrix(j);
-                pony->SetAnimBinding(j->mtx);
-                pony->DriveAnimMatrix();
-                pony->RenderJObjTree(7);
-            }
-        }
-    }
-#endif
+    void DrawPony();
     void SetViewOffset(float x, float y);
 
     void SetPos(float x, float y, float z);
