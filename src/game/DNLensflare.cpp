@@ -15,9 +15,15 @@
 
 struct KartDriver;
 
-/* The area where the four flares are not drawn: x and z maxima, then the
- * minima ({xMax, zMax, xMin, zMin}). */
-extern const float g_dnLensflareHideArea[4] = {5000.0f, -3000.0f, 2000.0f, -8000.0f};
+/* The area where the four flares are not drawn: the x and z maxima, then
+ * the minima. */
+struct LensflareHideArea {
+    float maxX;
+    float maxZ;
+    float minX;
+    float minZ;
+};
+extern const LensflareHideArea g_dnLensflareHideArea = {5000.0f, -3000.0f, 2000.0f, -8000.0f};
 
 clDNLensflare::clDNLensflare() {
     flares[0] = new clLensFlare("halation.dat", 458.3421f, 909.9976f, -7634.53f, 0.5f, 0.35f);
@@ -46,16 +52,16 @@ void clDNLensflare::Draw() {
     float x = m[0][3];
     float z = m[2][3];
     unsigned char away = 0;
-    if (g_dnLensflareHideArea[0] < x) {
+    if (g_dnLensflareHideArea.maxX < x) {
         away = 1;
     }
-    if (g_dnLensflareHideArea[2] > x) {
+    if (g_dnLensflareHideArea.minX > x) {
         away = 1;
     }
-    if (g_dnLensflareHideArea[1] < z) {
+    if (g_dnLensflareHideArea.maxZ < z) {
         away = 1;
     }
-    if (g_dnLensflareHideArea[3] > z) {
+    if (g_dnLensflareHideArea.minZ > z) {
         away = 1;
     }
     if (away) {
