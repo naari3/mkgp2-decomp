@@ -33,7 +33,6 @@
 #include "game/ItemTicks.h"
 
 /* The pakkun flower tick addresses its joints relative to this table. */
-
 const PaceKey g_pakkunHandPaceKeys = {
     { 0.0f, 25.0f, 40.0f, 60.0f },
     { 1.0f, 0.8f, 1.2f, 1.0f }

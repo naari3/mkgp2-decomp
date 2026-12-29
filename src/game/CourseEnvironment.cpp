@@ -59,8 +59,6 @@ struct CourseZone {
     ZoneObject *objects;
 };
 
-/* Each external constructor is bridged to its existing unmangled symbol. */
-
 /* Map objects of a test course. Nothing reads the table (it is in the image
  * because a static table of a used .data pool is kept), so the member names
  * are guesses. */

@@ -21,7 +21,6 @@ extern int g_creditActiveSlot;
 extern int g_creditQueriedSlot;
 
 /* Sprite draw request (ResCtrl). */
-
 static void DrawBannerSprite(int id, float x, float y, unsigned int color);
 
 extern "C" {

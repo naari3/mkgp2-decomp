@@ -141,8 +141,6 @@ void ItemObjectManager::TickActiveItems() {
     frame++;
     ItemHitRegistry_PruneStale();
 }
-/* Defined below. */
-
 /* Item object manager: draw every active item slot and its ground shadow. */
 static signed char ItemGround_RenderType(Vec pos, float *height) {
     return ItemObject_GetGroundTypeAt(pos, height, 0);

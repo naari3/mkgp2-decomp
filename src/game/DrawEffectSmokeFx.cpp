@@ -24,8 +24,6 @@
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
 
-/* rear-wheel joint table {2, 3} */
-
 #define CH (d->children[i])
 
 /* Keep the offset and child-size products separate: each rounds to float. */
@@ -76,8 +74,6 @@ inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
         group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
     }
 }
-
-/* joints of the shock ring (Effect_ExplosionDrops_Update), in order */
 
 void Effect_HeartChild_Update(DrawEffect *self);
 

@@ -182,8 +182,6 @@ inline void BiribiriObstacles::Update() {
     }
 }
 
-/* === clCGamePC::Update === */
-
 /* clCGame.cpp's challenge helpers, as MiniGame.h declares them, except that
  * the brake flag is a bool here: this unit passes its condition directly
  * (no mask before the call), the others pass an int. */
@@ -217,8 +215,6 @@ struct BLGoalLine {
 extern "C" {
 /* --- Lakitu archive (tail of the scene's .rodata) --- */
 } /* extern "C" */
-
-/* === clCGamePC::clCGamePC: C++ ctor (same template as clCGameWC::clCGameWC / clCGameRB::clCGameRB) === */
 
 extern "C" {
 extern const char *g_biribiriObjFiles[];

@@ -151,8 +151,6 @@ inline KartDriver *clCGameDK::GetRender() {
     return car->GetDriver();
 }
 
-/* HSD joint accessors keep their own assertions when inlined by callers. */
-
 /* Shows count shown (at most 99) in the counter's two digit icons, the tens
  * blank below 10. */
 inline void IconSet::SetCounter(int shown) {

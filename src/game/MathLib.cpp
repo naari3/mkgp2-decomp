@@ -100,13 +100,11 @@ static float Lerp1(float a, float b, float t) {
 }
 
 /* Uniform random float in [0, max). */
-
 float Rand_RangeFloatMax(float max) {
     return max * ((float)Rand15() / 32767.0f);
 }
 
 /* Uniform random float in [min, max). */
-
 float Rand_RangeFloat(float min, float max) {
     return (max - min) * ((float)Rand15() / 32767.0f) + min;
 }
