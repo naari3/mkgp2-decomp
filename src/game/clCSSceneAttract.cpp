@@ -2684,7 +2684,7 @@ inline void clCSPartsSales::Update() {
                     drivers[kDemoItemEvents[i].kart]->itemBus->ApplyItemEventSet(kDemoItemEvents[i].item, 1);
                     effects[kDemoItemEvents[i].kart]->SetSecondaryItemVisual(kDemoItemEvents[i].item, 1);
                     if (kDemoItemEvents[i].item == ITEM_BANANA) {
-                        drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.20943947f;
+                        drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 2.0f * GAME_PI / 30.0f;
                     }
                 } else {
                     drivers[kDemoItemEvents[i].kart]->itemBus->ApplyItemEventClear(kDemoItemEvents[i].item);
@@ -3325,7 +3325,7 @@ void clCSPartsSales2::Update() {
         if (mode == SALES_CUT16) {
             int t = timer;
             if (t >= 0 && t <= 40) {
-                rot = 0.6283184f * (float)t;
+                rot = 2.0f * GAME_PI / 10.0f * (float)t;
             } else if (t >= 40 && t <= 58) {
                 rot = DEG_TO_RAD(20.0f) * ((float)t - 40.0f);
             }

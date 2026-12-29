@@ -488,7 +488,7 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
         }
         break;
     case RAKUGAKI_TIP_OVER:
-        work->u18.spin -= 0.0026179934f;
+        work->u18.spin -= DEG_TO_RAD(0.15f);
         if (work->timers[0] == 0) {
             if (Item_FadeStep(item, 0.1f)) {
                 Item_Finish(item);

@@ -3627,7 +3627,7 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
             } else {
                 d->children[i]->Kakukaku_FollowItem(wheel, 0.9f, 0.0f);
             }
-            d->children[i]->work.ramp.t += 0.007142857f;
+            d->children[i]->work.ramp.t += 1.0f / 140.0f;
             if (1.0f < d->children[i]->work.ramp.t) {
                 d->children[i]->work.ramp.t -= 1.0f;
             }

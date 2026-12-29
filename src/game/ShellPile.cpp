@@ -286,7 +286,7 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
     Vec3_Scale(-1.0f, &half, &self->position);
     Mtx44_Translate(m, m, half);
     Matrix4_PreMultiplyRotY(-w->u18.angle, m, m);
-    Matrix4_PreMultiplyRotX(0.005235987f * w->u14.spin, m, m);
+    Matrix4_PreMultiplyRotX(DEG_TO_RAD(0.3f) * w->u14.spin, m, m);
     Matrix4_PreMultiplyRotY(w->u18.angle, m, m);
     Mtx44_Translate(m, m, self->position);
     Mtx_TransposeFromMtx44(self->sprite.matrix, m);

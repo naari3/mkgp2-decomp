@@ -143,10 +143,10 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                         Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
                         if (0.0f <= group->kyuusyuu.childPhase[index] &&
                             group->kyuusyuu.childPhase[index] <= 30.0f) {
-                            child->scale *= -0.003333334f * group->kyuusyuu.childPhase[index] + 1.0f;
+                            child->scale *= (0.9f - 1.0f) / 30.0f * group->kyuusyuu.childPhase[index] + 1.0f;
                         } else {
                             child->scale *=
-                                -0.026666665f * (group->kyuusyuu.childPhase[index] - 30.0f) + 0.9f;
+                                (0.1f - 0.9f) / 30.0f * (group->kyuusyuu.childPhase[index] - 30.0f) + 0.9f;
                         }
                         if (0.0f <= group->kyuusyuu.childPhase[index] &&
                             group->kyuusyuu.childPhase[index] <= 15.0f) {
@@ -581,7 +581,7 @@ void DrawEffect::GuruSwirl_FollowItem(Vec position, float scale, float alpha) {
                     if (i == 0) {
                         group->children[i]->rot.z = DEG_TO_RAD(-1080.0f) * group->guruSwirl.turn;
                     } else {
-                        group->children[i]->rot.z = -31.41592f * group->guruSwirl.turn;
+                        group->children[i]->rot.z = -10.0f * GAME_PI * group->guruSwirl.turn;
                     }
                     group->children[i]->scale = scale;
                     group->children[i]->slot.alpha = group->guruSwirl.fade * alpha;

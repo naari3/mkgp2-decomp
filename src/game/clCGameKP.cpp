@@ -1144,11 +1144,11 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     JObjTree_TranslateTObjs(spinA, 0.0f, 0.002f);
     JObjTree_TranslateTObjs(spinB, 0.0f, -0.002f);
     JObjTree_TranslateTObjs(spinC, 0.0f, -0.002f);
-    wheelAngleA += 0.00087266444f;
+    wheelAngleA += DEG_TO_RAD(1.0f) / 20.0f;
     if (wheelAngleA >= DEG_TO_RAD(360.0f)) {
         wheelAngleA -= DEG_TO_RAD(360.0f);
     }
-    wheelAngleB += 0.0005817763f;
+    wheelAngleB += DEG_TO_RAD(1.0f) / 30.0f;
     if (wheelAngleB >= DEG_TO_RAD(360.0f)) {
         wheelAngleB -= DEG_TO_RAD(360.0f);
     }
@@ -1452,11 +1452,11 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     JObjTree_TranslateTObjs(lavaJointA, 0.0f, 0.002f);
     JObjTree_TranslateTObjs(lavaJointB, 0.0f, -0.002f);
     JObjTree_TranslateTObjs(lavaJointC, 0.0f, -0.002f);
-    skydomeAngle += 0.00087266444f;
+    skydomeAngle += DEG_TO_RAD(1.0f) / 20.0f;
     if (skydomeAngle >= DEG_TO_RAD(360.0f)) {
         skydomeAngle -= DEG_TO_RAD(360.0f);
     }
-    skycloudAngle += 0.0005817763f;
+    skycloudAngle += DEG_TO_RAD(1.0f) / 30.0f;
     if (skycloudAngle >= DEG_TO_RAD(360.0f)) {
         skycloudAngle -= DEG_TO_RAD(360.0f);
     }

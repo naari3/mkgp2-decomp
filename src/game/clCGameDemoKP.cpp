@@ -217,11 +217,11 @@ int clCGameDemoKP::Update() {
     JObjTree_TranslateTObjs(sceneJoints[0], 0.0f, 0.002f);
     JObjTree_TranslateTObjs(sceneJoints[1], 0.0f, -0.002f);
     JObjTree_TranslateTObjs(sceneJoints[2], 0.0f, -0.002f);
-    skyDomeYaw += 0.00087266444f;
+    skyDomeYaw += DEG_TO_RAD(1.0f) / 20.0f;
     if (skyDomeYaw >= DEG_TO_RAD(360.0f)) {
         skyDomeYaw -= DEG_TO_RAD(360.0f);
     }
-    skyCloudYaw += 0.0005817763f;
+    skyCloudYaw += DEG_TO_RAD(1.0f) / 30.0f;
     if (skyCloudYaw >= DEG_TO_RAD(360.0f)) {
         skyCloudYaw -= DEG_TO_RAD(360.0f);
     }

@@ -187,7 +187,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         if (self->kind == ITEM_DEKATIBI_TIYA) {
             w->fx->work.ramp.t = w->frame / 140.0f;
         } else {
-            w->fx->work.ramp.t += 0.007142857f;
+            w->fx->work.ramp.t += 1.0f / 140.0f;
             if (1.0f < w->fx->work.ramp.t) {
                 w->fx->work.ramp.t -= 1.0f;
             }

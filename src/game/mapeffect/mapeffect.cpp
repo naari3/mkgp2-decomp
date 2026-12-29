@@ -943,14 +943,14 @@ inline void clMapEffectKP::Update() {
         }
     }
     if (skydome) {
-        skydomeYaw += 0.00087266444f;
+        skydomeYaw += DEG_TO_RAD(1.0f) / 20.0f;
         if (skydomeYaw >= DEG_TO_RAD(360.0f)) {
             skydomeYaw -= DEG_TO_RAD(360.0f);
         }
         HSD_JObjSetRotationY(skydome, skydomeYaw);
     }
     if (skycloud) {
-        skycloudYaw += 0.0005817763f;
+        skycloudYaw += DEG_TO_RAD(1.0f) / 30.0f;
         if (skycloudYaw >= DEG_TO_RAD(360.0f)) {
             skycloudYaw -= DEG_TO_RAD(360.0f);
         }
