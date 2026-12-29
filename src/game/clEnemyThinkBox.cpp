@@ -664,17 +664,17 @@ static float NearPlayerBonus(AIPairRecord *record, int kart) {
     }
 }
 }
+static inline void AddBonus(float &min, float &max, float bonus) {
+    min += bonus;
+    max += bonus;
+}
+
 /* The kart's speed range this frame: the base range during the start phase,
  * then the base range plus the near-player, pacing, lap, item, distance and
  * group bonuses. Pacing is against the first computer kart ahead (player karts
  * in between are skipped); with only players ahead it catches up to the leader.
  * Note: CatchUpBonus / HoldBackBonus add their bonus only on the frame the pace
  * state starts; for the rest of paceTimer they give 0. */
-static inline void AddBonus(float &min, float &max, float bonus) {
-    min += bonus;
-    max += bonus;
-}
-
 void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
     AIPairRecord *record = &g_aiPairRecords[kart];
     if (this->frame < g_aiStartPhaseFrames) {

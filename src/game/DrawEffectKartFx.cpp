@@ -858,17 +858,17 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
     }
 }
 
+static inline void FollowMatrix(DrawEffect *self, Mtx44 root) {
+    Mtx_TransposeFromMtx44(self->slot.mtx, root);
+    Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+}
+
 /* DrawEffect::DispatchLandingFx: the kart effect controller (KartFxState) on a
  * landing. pendingTireStrength comes from KartVisual::ResumeTireEffect (car.cpp
  * passes 2.3 x air time after a hop); at half of it 0.1 or more both wheels on
  * the same terrain give a ring of smoke puffs (road, sand, mud) or water drops
  * and a water ring (water). Local declaration order preserves the target stack
  * layout. */
-
-static inline void FollowMatrix(DrawEffect *self, Mtx44 root) {
-    Mtx_TransposeFromMtx44(self->slot.mtx, root);
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
-}
 
 void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     Vec position;

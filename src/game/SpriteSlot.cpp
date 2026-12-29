@@ -34,8 +34,7 @@ inline float SpriteSlot::GetFrame() {
     return e->start + frame;
 }
 
-/* Initialize the sprite slot with model modelIndex (g_itemDescriptorTable)
- * and start its first animation. */
+/* Opaque, full size, playing the first animation from its start. */
 inline void SpriteSlot::StartFirstAnim() {
     ClearAnimSpeed();
     speed = 1.0f;
@@ -45,6 +44,8 @@ inline void SpriteSlot::StartFirstAnim() {
     SetAnim(0, 0.0f);
 }
 
+/* Initialize the sprite slot with model modelIndex (g_itemDescriptorTable)
+ * and start its first animation. */
 void SpriteSlot::Init(unsigned char modelIndex) {
     flags = 0;
     mode = 1;

@@ -136,6 +136,14 @@ inline void HudResSet::Draw() {
     }
 }
 
+static inline void ShowDigit(ResCtrl &digit, ResCtrl &flash, short v, float x) {
+    digit.resId = v;
+    digit.Show(x, 375.0f, 1.0f);
+    flash.resId = v;
+    flash.Show(x, 375.0f, 1.0f);
+    flash.mode = RESCTRL_TEV_TINT;
+}
+
 /* ASSUMED function boundaries: the steps of Update. The float pool starts
  * with 90 and the int-to-float constant (clCSResultChallenge::SpawnRecordSpark), then 180, 0
  * (clCSResultChallenge::WaitRecordExit) and 160 (clCSResultChallenge::WaitRecordIntro), in front of the HudManager
@@ -144,14 +152,6 @@ inline void HudResSet::Draw() {
  * compiles the file from the bottom up, so these were ordinary functions at
  * those places, expanded into Update by automatic inlining and dropped by
  * the linker. The names are ours. */
-
-static inline void ShowDigit(ResCtrl &digit, ResCtrl &flash, short v, float x) {
-    digit.resId = v;
-    digit.Show(x, 375.0f, 1.0f);
-    flash.resId = v;
-    flash.Show(x, 375.0f, 1.0f);
-    flash.mode = RESCTRL_TEV_TINT;
-}
 
 inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     int i;

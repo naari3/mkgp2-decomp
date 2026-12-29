@@ -282,15 +282,15 @@ inline void BlackShell::Draw() {
     effect->Draw();
 }
 
-/* Draws each live flame twice, an outer and an inner billboard, scaled
- * and faded by g_koopaFlameOuter* / Inner*; the inner one fades out over its
- * last 10 frames. */
 static inline void SetTranslation(float (*m)[4], const Vec &pos) {
     m[0][3] = pos.x;
     m[1][3] = pos.y;
     m[2][3] = pos.z;
 }
 
+/* Draws each live flame twice, an outer and an inner billboard, scaled
+ * and faded by g_koopaFlameOuter* / Inner*; the inner one fades out over its
+ * last 10 frames. */
 inline void KoopaFireball::Draw() {
     float(*proj)[4];
     float scale;
