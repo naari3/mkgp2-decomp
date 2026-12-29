@@ -154,6 +154,11 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     }
 }
 
+/* How high the item bobs at `phase` (0 to 1). */
+static inline double Bob(float phase) {
+    return 1.8000001f * (double)sinf(DEG_TO_RAD(360.0f * phase)) + 1.8000001f;
+}
+
 /* On the course for up to 900 frames (counted in the item-hit registry),
  * sliding to a stop after 10 frames, and reacting to karts, blocks and
  * items. */
@@ -231,8 +236,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         self->position.z = wallPos.z;
     }
     self->AdvanceFallingDrop(0.0f, 0, &groundY);
-    float s = sinf(DEG_TO_RAD(360.0f * sub->phase));
-    self->position.y -= (1.8000000715255737 * s + 1.8000000715255737);
+    self->position.y -= Bob(sub->phase);
     if (self->position.y + self->velocity.y < 8.0f + groundY) {
         self->position.y = 8.0f + groundY;
         self->velocity.y = 0.0f;
@@ -241,8 +245,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     if (1.0f <= sub->phase) {
         sub->phase = 0.0f;
     }
-    s = sinf(DEG_TO_RAD(360.0f * sub->phase));
-    self->position.y += (1.8000000715255737 * s + 1.8000000715255737);
+    self->position.y += Bob(sub->phase);
     if (self->RemoveHitEntry(sub->timers[0], 0)) {
         Item_HitOffAndStop(self);
         Item_Dispose(self);
