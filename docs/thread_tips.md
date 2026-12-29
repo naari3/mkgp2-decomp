@@ -16117,6 +16117,12 @@ runs written out more than once. What decided whether a helper fits:
 - Before writing a new helper, `python3 -I tools/helpers/inline_calls.py
   <file regex>` tries the bodies of the inline functions that exist already
   and prints where the call matches (`--apply` writes those).
+- The compiler inlines plain functions of the same file too, also ones
+  defined further down. So a long switch or block that repeats the body of a
+  target function is a call to it (three 13-character switches were
+  `KartDriver::GetBoostFxSizeFactor`), and an inline helper that a one-line
+  target function only wraps is usually that function's own body. `--own`
+  tries the first; it found about 60 places on 12-29.
 - A call that takes a Vec by value never moves into a helper in the item
   ticks: its copy lands elsewhere in the frame. That rules out wrappers for
   `Item_ComputeYawRelativeApproach` (33 files tried) and for the height above

@@ -530,7 +530,7 @@ clCGame::~clCGame() {
  * play table when cards are in use. */
 const void *MiniGame_GetCourseData() {
     int course = course_index();
-    int half = g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
+    int half = IsUraCourseFromSubMode();
     int cc = g_ccClass;
 
     if (course < 0 || half < 0 || cc < 0) {
@@ -604,7 +604,7 @@ static void CheckCard(int round, int cc, int cup) {
 int clCGame::CalcResultText(unsigned char goal, int text) {
     clRankLog *hook = teSingleton<clRankLog>::GetInstance();
     int result = 0;
-    int afterFinal = g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
+    int afterFinal = IsUraCourseFromSubMode();
     if (goal) {
         if (CupIndexAt(&g_cupId) >= 0) {
             if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, afterFinal) == 1) {
