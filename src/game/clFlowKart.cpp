@@ -426,7 +426,9 @@ void clFlowKart::UpdateDisplay(int kart) {
     accelBar = new Sprite(0x16B, 1, 220.0f, 272.0f);
     weightBar = new Sprite(0x16B, 1, 220.0f, 295.0f);
     topSpeedBar = new Sprite(0x16B, 1, 220.0f, 318.0f);
-    int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};
+    int arr[5] = {
+        RES_CHARASEL_STAR + 4, RES_CHARASEL_STAR + 3, RES_CHARASEL_STAR + 2, RES_CHARASEL_STAR + 1, RES_CHARASEL_STAR
+    };
     for (int a = 0; a < 5 - g_kartSelectStatTable[level][kart][0]; a++) {
         accelBar->SetAnimParam(arr[a], -1);
     }

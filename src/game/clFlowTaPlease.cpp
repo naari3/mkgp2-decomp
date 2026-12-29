@@ -31,24 +31,24 @@ static const int taLabels[8][2][2] = {
     { {0xac2, 0xac3}, {0xac4, 0xac5} } /* CUP_DN */
 };
 static const int taSymbols[8][2] = {
-    {0x1ab6, 0x1ab7}, /* CUP_MR */
-    {0x1aba, 0x1abb}, /* CUP_DK */
-    {0x1ac4, 0x1ac5}, /* CUP_WC */
-    {0x1ac6, 0x1ac7}, /* CUP_PC */
-    {0x1ac8, 0x1ac9}, /* CUP_KP */
-    {0x1aca, 0x1acb}, /* CUP_RB */
-    {0x1ab4, 0x1ab5}, /* CUP_YI */
-    {0x1ab8, 0x1ab9} /* CUP_DN */
+    {RES_TAINFO_COURSE_MR_1, RES_TAINFO_COURSE_MR_2}, /* CUP_MR */
+    {RES_TAINFO_COURSE_DK_1, RES_TAINFO_COURSE_DK_2}, /* CUP_DK */
+    {RES_TAINFO_COURSE_WC_1, RES_TAINFO_COURSE_WC_2}, /* CUP_WC */
+    {RES_TAINFO_COURSE_PC_1, RES_TAINFO_COURSE_PC_2}, /* CUP_PC */
+    {RES_TAINFO_COURSE_KP_1, RES_TAINFO_COURSE_KP_2}, /* CUP_KP */
+    {RES_TAINFO_COURSE_RB_1, RES_TAINFO_COURSE_RB_2}, /* CUP_RB */
+    {RES_TAINFO_COURSE_YI_1, RES_TAINFO_COURSE_YI_2}, /* CUP_YI */
+    {RES_TAINFO_COURSE_DN_1, RES_TAINFO_COURSE_DN_2} /* CUP_DN */
 };
 static const int taRounds[8][2] = {
-    {0x1e5b, 0x1e5d}, /* CUP_MR */
-    {0x1e53, 0x1e55}, /* CUP_DK */
-    {0x1e4f, 0x1e51}, /* CUP_WC */
-    {0x1e5f, 0x1e61}, /* CUP_PC */
-    {0x1e57, 0x1e59}, /* CUP_KP */
-    {0x1e63, 0x1e65}, /* CUP_RB */
-    {0x1e6b, 0x1e6d}, /* CUP_YI */
-    {0x1e67, 0x1e69} /* CUP_DN */
+    {RES_COURSE_MAP_MR_1, RES_COURSE_MAP_MR_2}, /* CUP_MR */
+    {RES_COURSE_MAP_DK_1, RES_COURSE_MAP_DK_2}, /* CUP_DK */
+    {RES_COURSE_MAP_WC_1, RES_COURSE_MAP_WC_2}, /* CUP_WC */
+    {RES_COURSE_MAP_PC_1, RES_COURSE_MAP_PC_2}, /* CUP_PC */
+    {RES_COURSE_MAP_KP_1, RES_COURSE_MAP_KP_2}, /* CUP_KP */
+    {RES_COURSE_MAP_RB_1, RES_COURSE_MAP_RB_2}, /* CUP_RB */
+    {RES_COURSE_MAP_YI_1, RES_COURSE_MAP_YI_2}, /* CUP_YI */
+    {RES_COURSE_MAP_DN_1, RES_COURSE_MAP_DN_2} /* CUP_DN */
 };
 
 /* Shows the two course labels, round number and course symbol of cup's

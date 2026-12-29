@@ -92,7 +92,8 @@ struct IconPos { float x, y; };
 /* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no
  * code in this file reads the array. */
 static const int sUnusedIds[10] = {
-    0x14BA, 0x14BB, 0x14BC, 0x14BD, 0x14BE, 0x14BF, 0x14C0, 0x14C1, 0x14C2, 0x14C3
+    RES_COIN_DIGIT_0, RES_COIN_DIGIT_0 + 1, RES_COIN_DIGIT_0 + 2, RES_COIN_DIGIT_0 + 3, RES_COIN_DIGIT_0 + 4,
+    RES_COIN_DIGIT_0 + 5, RES_COIN_DIGIT_0 + 6, RES_COIN_DIGIT_0 + 7, RES_COIN_DIGIT_0 + 8, RES_COIN_DIGIT_0 + 9
 };
 /* The counter of shells kicked: the plate, a shell, "x", the count, "/" and
  * the number to reach. */

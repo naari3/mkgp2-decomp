@@ -45,7 +45,10 @@ static const char *s_trophyFiles[8][2] = {
     {"trpy_KP_A.dat", "trpy_KP_B.dat"},
     {"trpy_SP_A.dat", "trpy_SP_B.dat"},
 };
-static const int s_cupAnim[8] = {0x1529, 0x1521, 0x1527, 0x151B, 0x1519, 0x1523, 0x151F, 0x1525};
+static const int s_cupAnim[8] = {
+    RES_CONQUER_YI, RES_CONQUER_MR, RES_CONQUER_DN, RES_CONQUER_DK, RES_CONQUER_WC, RES_CONQUER_PC,
+    RES_CONQUER_KP, RES_CONQUER_RB
+};
 static const int s_cupParam[8][3] = {
     {0x1EA2, 0x1EAA, 0x1EB2}, {0x1EA3, 0x1EAB, 0x1EB3}, {0x1EA4, 0x1EAC, 0x1EB4}, {0x1EA5, 0x1EAD, 0x1EB5},
     {0x1EA6, 0x1EAE, 0x1EB6}, {0x1EA7, 0x1EAF, 0x1EB7}, {0x1EA8, 0x1EB0, 0x1EB8}, {0x1EA9, 0x1EB1, 0x1EB9},

@@ -774,7 +774,9 @@ void clFlowChara::SetupModelMatrix() {
  * showing its value out of 5 marks (the other marks of statAnims are
  * hidden). A character out of range sets cursor 0. */
 void clFlowChara::SetupCharacterDisplay(int character) {
-    static const int statAnims[5] = { 5812, 5811, 5810, 5809, 5808 };
+    static const int statAnims[5] = {
+        RES_CHARASEL_STAR + 4, RES_CHARASEL_STAR + 3, RES_CHARASEL_STAR + 2, RES_CHARASEL_STAR + 1, RES_CHARASEL_STAR
+    };
     const int *cursor;
     signed char *stat3;
     if (character <= -1 || character >= CHARA_COUNT) {

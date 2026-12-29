@@ -239,7 +239,9 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
         SoundMgr_PlaySE(g_hitCharaSE[src->chara]);
     }
     int nameRes = -1;
-    int photos[4] = { 11008, 11009, 11010, 11011 };
+    int photos[4] = {
+        RES_NAMCAM_PHOTO_0, RES_NAMCAM_PHOTO_0 + 1, RES_NAMCAM_PHOTO_0 + 2, RES_NAMCAM_PHOTO_0 + 3
+    };
     int set = src->slot;
     if (g_gameMode == GAMEMODE_GP) {
         if (set != RACESLOT_CPU_KART && g_namCamPhotoTaken == 1) {

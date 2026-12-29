@@ -1,5 +1,6 @@
 /* The course screens' id tables: course background images, cup names,
  * round labels, course name sprites and the record cursor's x position. */
+#include "game/GameIds.h"
 #include "game/CourseUiTables.h"
 const short g_courseBgImages[17][8][2] = {
     { { 2708, 2709 }, { 2710, 2711 }, { 2712, 2713 }, { 2714, 2715 }, { 2708, 2709 }, { 2716, 2717 }, { 2718, 2719 }, { 2714, 2715 } },
@@ -20,17 +21,23 @@ const short g_courseBgImages[17][8][2] = {
     { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } }, /* CUP_YI_CHALLENGE */
     { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } } /* CUP_DN_CHALLENGE */
 };
-const short g_cupNameSprites[18] = { 0x1729, 0x172A, 0x172C, 0x172D, 0x172E, 0x172F, 0x1730, 0x1729, 0x172B, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-const short g_roundLabelAnimIds[8] = { 0x1732, 0x1733, 0x1734, 0x1735, 0x1732, 0x1733, 0x1734, 0x1735 };
+const short g_cupNameSprites[18] = {
+    RES_CUP_NAME_YI, RES_CUP_NAME_MR, RES_CUP_NAME_DK, RES_CUP_NAME_WC, RES_CUP_NAME_PC, RES_CUP_NAME_KP,
+    RES_CUP_NAME_RB, RES_CUP_NAME_YI, RES_CUP_NAME_DN, 0, 0, 0, 0, 0, 0, 0, 0, 0
+};
+const short g_roundLabelAnimIds[8] = {
+    RES_ROUND_DIGIT_1, RES_ROUND_DIGIT_1 + 1, RES_ROUND_DIGIT_1 + 2, RES_ROUND_DIGIT_1 + 3,
+    RES_ROUND_DIGIT_1, RES_ROUND_DIGIT_1 + 1, RES_ROUND_DIGIT_1 + 2, RES_ROUND_DIGIT_1 + 3
+};
 const short g_courseNameSprites[8][2] = {
-    { 0x16E8, 0x16E7 }, /* CUP_MR */
-    { 0x16EB, 0x16EC }, /* CUP_DK */
-    { 0x16FD, 0x16FE }, /* CUP_WC */
-    { 0x16FF, 0x1700 }, /* CUP_PC */
-    { 0x1701, 0x1702 }, /* CUP_KP */
-    { 0x1703, 0x1704 }, /* CUP_RB */
-    { 0x16E5, 0x16E6 }, /* CUP_YI */
-    { 0x16E9, 0x16EA } /* CUP_DN */
+    { RES_COURSE_NAME_MR_1, RES_COURSE_NAME_MR_2 }, /* CUP_MR */
+    { RES_COURSE_NAME_DK_1, RES_COURSE_NAME_DK_2 }, /* CUP_DK */
+    { RES_COURSE_NAME_WC_1, RES_COURSE_NAME_WC_2 }, /* CUP_WC */
+    { RES_COURSE_NAME_PC_1, RES_COURSE_NAME_PC_2 }, /* CUP_PC */
+    { RES_COURSE_NAME_KP_1, RES_COURSE_NAME_KP_2 }, /* CUP_KP */
+    { RES_COURSE_NAME_RB_1, RES_COURSE_NAME_RB_2 }, /* CUP_RB */
+    { RES_COURSE_NAME_YI_1, RES_COURSE_NAME_YI_2 }, /* CUP_YI */
+    { RES_COURSE_NAME_DN_1, RES_COURSE_NAME_DN_2 } /* CUP_DN */
 };
 const float g_courseRecordCursorX[17] = { 450.0f, 420.0f, 376.0f, 460.0f, 430.0f, 386.0f, 430.0f, 460.0f, 490.0f, 418.0f, 500.0f, 516.0f, 410.0f, 415.0f, 460.0f, 510.0f, 0.0f };
 

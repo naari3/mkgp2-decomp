@@ -46,12 +46,19 @@ struct Sprite;
 #include "game/SafeDelete.h"
 /* The cup and course title sprites, the values of CSPartsResultStage.cpp's
  * kStageCupSprites and kStageCourseSprites (normal cups, challenge cups). */
-static const int sCupTitleRes[8] = { 0x16EE, 0x16F0, 0x1705, 0x1706, 0x1707, 0x1708, 0x16ED, 0x16EF };
+static const int sCupTitleRes[8] = {
+    RES_CUP_LOGO_MR, RES_CUP_LOGO_DK, RES_CUP_LOGO_WC, RES_CUP_LOGO_PC, RES_CUP_LOGO_KP, RES_CUP_LOGO_RB,
+    RES_CUP_LOGO_YI, RES_CUP_LOGO_DN
+};
 static const int sCourseTitleRes[2][8][2] = {
-    { { 0x1A7A, 0x1A7B }, { 0x1A7E, 0x1A7F }, { 0x1A80, 0x1A81 }, { 0x1A82, 0x1A83 },
-      { 0x1A84, 0x1A85 }, { 0x1A86, 0x1A87 }, { 0x1A78, 0x1A79 }, { 0x1A7C, 0x1A7D } },
-    { { 0x1A7A, 0x1A7B }, { 0x1A7E, 0x1A7F }, { 0x1A80, 0x1A81 }, { 0x1A82, 0x1A83 },
-      { 0x1A84, 0x1A85 }, { 0x1A86, 0x1A87 }, { 0x1A78, 0x1A79 }, { 0x1A7C, 0x1A7D } }
+    { { RES_COURSE_LABEL_MR_1, RES_COURSE_LABEL_MR_2 }, { RES_COURSE_LABEL_DK_1, RES_COURSE_LABEL_DK_2 },
+      { RES_COURSE_LABEL_WC_1, RES_COURSE_LABEL_WC_2 }, { RES_COURSE_LABEL_PC_1, RES_COURSE_LABEL_PC_2 },
+      { RES_COURSE_LABEL_KP_1, RES_COURSE_LABEL_KP_2 }, { RES_COURSE_LABEL_RB_1, RES_COURSE_LABEL_RB_2 },
+      { RES_COURSE_LABEL_YI_1, RES_COURSE_LABEL_YI_2 }, { RES_COURSE_LABEL_DN_1, RES_COURSE_LABEL_DN_2} },
+    { { RES_COURSE_LABEL_MR_1, RES_COURSE_LABEL_MR_2 }, { RES_COURSE_LABEL_DK_1, RES_COURSE_LABEL_DK_2 },
+      { RES_COURSE_LABEL_WC_1, RES_COURSE_LABEL_WC_2 }, { RES_COURSE_LABEL_PC_1, RES_COURSE_LABEL_PC_2 },
+      { RES_COURSE_LABEL_KP_1, RES_COURSE_LABEL_KP_2 }, { RES_COURSE_LABEL_RB_1, RES_COURSE_LABEL_RB_2 },
+      { RES_COURSE_LABEL_YI_1, RES_COURSE_LABEL_YI_2 }, { RES_COURSE_LABEL_DN_1, RES_COURSE_LABEL_DN_2 } }
 };
 static const float s_partX[9] = { 165.0f, 206.0f, 243.0f, 274.0f, 315.0f, 361.0f, 399.0f, 440.0f, 483.0f };
 #include "game/CourseNameAnims.h"

@@ -43,14 +43,14 @@ extern const int g_resultCupModelRes[8][2] = {
     { 2762, 2763 } /* CUP_DN */
 };
 extern const int g_resultCupSpriteRes[8] = {
-    5286, /* CUP_MR */
-    5284, /* CUP_DK */
-    5283, /* CUP_WC */
-    5287, /* CUP_PC */
-    5285, /* CUP_KP */
-    5288, /* CUP_RB */
-    5290, /* CUP_YI */
-    5289 /* CUP_DN */
+    RES_CHALLENGE_RULES_MR, /* CUP_MR */
+    RES_CHALLENGE_RULES_DK, /* CUP_DK */
+    RES_CHALLENGE_RULES_WC, /* CUP_WC */
+    RES_CHALLENGE_RULES_PC, /* CUP_PC */
+    RES_CHALLENGE_RULES_KP, /* CUP_KP */
+    RES_CHALLENGE_RULES_RB, /* CUP_RB */
+    RES_CHALLENGE_RULES_YI, /* CUP_YI */
+    RES_CHALLENGE_RULES_DN /* CUP_DN */
 };
 } /* extern "C" */
 

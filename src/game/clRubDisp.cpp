@@ -30,7 +30,10 @@ enum RubItemKind {
 extern const int kItemBannerResIds[4][2];
 extern const Vec2 kItemBannerOffsets[4];
 const int kItemBannerResIds[4][2] = {
-    { 5464, 3448 }, { 5465, 3449 }, { 5466, 3450 }, { 5467, 3451 },
+    { RES_ITEM_POP_BOMB_SMALL, RES_ITEM_POP_BOMB_SMALL_E },
+    { RES_ITEM_POP_BOMB_BIG, RES_ITEM_POP_BOMB_BIG_E },
+    { RES_ITEM_POP_MEMAI_KIN, RES_ITEM_POP_MEMAI_KIN_E },
+    { RES_ITEM_POP_HANDLE_KIN, RES_ITEM_POP_HANDLE_KIN_E },
 };
 const Vec2 kItemBannerOffsets[4] = {
     { 81.0f, 9.0f }, { 84.0f, 10.0f }, { 81.0f, 16.0f }, { 86.0f, 4.0f },

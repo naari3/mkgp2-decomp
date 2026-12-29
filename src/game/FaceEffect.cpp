@@ -68,7 +68,9 @@ static const int kNameRes[13] = {
     RES_CP_CAP_WALUIGI, /* CHARA_WALUIGI */
     RES_CP_CAP_MAMETCH /* CHARA_MAMETCH */
 };
-static const int kPhotoRes[4] = {0x2B00, 0x2B01, 0x2B02, 0x2B03};
+static const int kPhotoRes[4] = {
+    RES_NAMCAM_PHOTO_0, RES_NAMCAM_PHOTO_0 + 1, RES_NAMCAM_PHOTO_0 + 2, RES_NAMCAM_PHOTO_0 + 3
+};
 static const int kEmblemRes[4] = {
     RES_CP_FACE_FRAME_RED, RES_CP_FACE_FRAME_YELLOW, RES_CP_FACE_FRAME_GREEN, RES_CP_FACE_FRAME_BLUE
 };

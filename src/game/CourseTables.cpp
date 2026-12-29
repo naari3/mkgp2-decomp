@@ -535,8 +535,9 @@ const stCSItemData CSData_ItemData[277] = {
     { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 0.3f }
 };
 const int g_charaIconIds[CHARA_COUNT] = {
-    7459, 7460, 7469, 7463, 7471, 7468, 7470, 7464,
-    7461, 7467, 7465, 7462, 7466
+    RES_HEAD_MARIO, RES_HEAD_LUIGI, RES_HEAD_WARIO, RES_HEAD_PEACH, RES_HEAD_BOWSER, RES_HEAD_TOAD,
+    RES_HEAD_DK, RES_HEAD_YOSHI, RES_HEAD_PACMAN, RES_HEAD_MSPACMAN, RES_HEAD_BLINKY, RES_HEAD_WALUIGI,
+    RES_HEAD_MAMETCH
 };
 
 const char *g_langTextFallback = g_emptyString;

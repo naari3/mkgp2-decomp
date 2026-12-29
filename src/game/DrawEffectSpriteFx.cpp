@@ -654,7 +654,9 @@ void Effect_MagnetRing_Draw(DrawEffect *self) {
 static void NameSprites_Select(int *ids, KartDriver *driver) {
     ids[0] = -1;
     ids[1] = -1;
-    int lines[4] = { 0x2B00, 0x2B01, 0x2B02, 0x2B03 };
+    int lines[4] = {
+        RES_NAMCAM_PHOTO_0, RES_NAMCAM_PHOTO_0 + 1, RES_NAMCAM_PHOTO_0 + 2, RES_NAMCAM_PHOTO_0 + 3
+    };
     int slot = driver->slot;
     if (g_gameMode == GAMEMODE_GP) {
         if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamPhotoTaken &&
@@ -1021,10 +1023,10 @@ void Item_OjamaScreen_Render(ItemObject *self) {
     }
 
     if (SpriteFx_SetupGX()) {
-        Vec pts[8] = { { -1.61452f, 1.54501f, 0.18735999f },  { 1.58029f, 1.54501f, 0.18735999f },
+        Vec pts[8] = { { -1.61452f, 1.54501f, 0.18735999f }, { 1.58029f, 1.54501f, 0.18735999f },
                        { 1.58029f, 5.03625f, 0.18735999f },   { -1.61452f, 5.03625f, 0.18735999f },
                        { -1.61452f, 1.54501f, 0.087359995f }, { 1.58029f, 1.54501f, 0.087359995f },
-                       { 1.58029f, 5.03625f, 0.087359995f },  { -1.61452f, 5.03625f, 0.087359995f } };
+                       { 1.58029f, 5.03625f, 0.087359995f }, { -1.61452f, 5.03625f, 0.087359995f } };
         int uvIdx[4][2] = { { 0, 1 }, { 1, 1 }, { 1, 0 }, { 0, 0 } };
         float uv[2][2];
         if (carrots->names[1] != -1) {

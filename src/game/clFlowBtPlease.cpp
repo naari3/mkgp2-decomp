@@ -110,10 +110,10 @@ static const RankingPlacement rankingPlacements[4] = {
     { 14.5f, -10.0f, 3.0f, 48.5f, -10.0f, 3.0f, 10.0f, -40.0f },
 };
 static const short rankingScreenParams[4][3] = {
-    { 6896, 6900, 3108 },
-    { 6897, 6901, 3109 },
-    { 6898, 6902, 3110 },
-    { 6899, 6903, 3111 },
+    { RES_VS_INFO_PANEL, RES_VS_INFO_BAR_1, RES_CP_FACE_FRAME_RED },
+    { RES_VS_INFO_PANEL + 1, RES_VS_INFO_BAR_1 + 1, RES_CP_FACE_FRAME_YELLOW },
+    { RES_VS_INFO_PANEL + 2, RES_VS_INFO_BAR_1 + 2, RES_CP_FACE_FRAME_GREEN },
+    { RES_VS_INFO_PANEL + 3, RES_VS_INFO_BAR_1 + 3, RES_CP_FACE_FRAME_BLUE },
 };
 
 /* `const` on the result is needed: it decides the registers of the
