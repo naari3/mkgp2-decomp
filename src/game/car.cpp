@@ -878,7 +878,7 @@ void clCarObject::SetWheelDamper(float value) { /* 0x8004F290 size:0x58 */
 
 void clCarObject::SetWheelVibration(float value) { /* 0x8004F238 size:0x58 */
     if (isPlayer) {
-        StrPcb_GetInstance()->SetVibrationLevel((unsigned char)(127.0f * value));
+        StrPcb_GetInstance()->SetVibrationLevel((signed char)(127.0f * value));
     }
 }
 

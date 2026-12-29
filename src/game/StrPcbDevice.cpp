@@ -223,7 +223,7 @@ void StrPcb::SetDamperLevel(u8 value) {
     damperLevel = value;
 }
 
-void StrPcb::SetVibrationLevel(u8 value) {
+void StrPcb::SetVibrationLevel(signed char value) {
     dirty = 1;
     vibrationLevel = value;
 }
@@ -500,7 +500,7 @@ void StrPcb::OutputTick() {
     } else {
         g_strPcbOutputPacket[6] = damperLevel * gain;
     }
-    g_strPcbOutputPacket[8] = intensityScale * ((signed char)vibrationLevel * gain);
+    g_strPcbOutputPacket[8] = intensityScale * (vibrationLevel * gain);
     StateTick();
     if (linkState != STRPCB_ERROR && dirty != 0) {
         SendPacket(g_strPcbOutputPacket, 10);
