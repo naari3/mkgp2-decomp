@@ -154,9 +154,7 @@ clCGameWC::clCGameWC() {
     Vec pos;
 
     RaceGame_InitManagers();
-    environment = new CourseEnvironment;
-    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
-    shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
+    ChallengeGame_CreateCourse(environment, lights, shadow);
     RaceGame_StartWithCamera(&shadow);
     Vec3_Set(&pos, 0.0f, 0.0f, 0.0f);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z,

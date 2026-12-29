@@ -411,9 +411,7 @@ CoinIcons::CoinIcons(int n) {
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
     RaceGame_InitManagers(); SetReverseRoundFlag(0);
-    env=new CourseEnvironment;
-    lights=HSD_LObjLoadDesc(GetCourseLightDesc());
-    shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);
+    ChallengeGame_CreateCourse(env, lights, shadow);
     RaceGame_StartWithCamera(&shadow);
     float x,z; GetStartPosition(0,&x,0,&z);
     car=new clCarObject(GetDisplayBufferIndex(),GetChara(),x,z,GetCourseStartYaw(),0,0,1,6,0,0); car->losesCoins=0; car->coinBonusEnabled=0;

@@ -279,9 +279,7 @@ clCGameDN::clCGameDN() {
     unused78 = 0;
     pastGoal = 0;
     RaceGame_InitManagers();
-    env = new CourseEnvironment;
-    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
-    shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
+    ChallengeGame_CreateCourse(env, lights, shadow);
     RaceGame_StartWithCamera(&shadow);
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
