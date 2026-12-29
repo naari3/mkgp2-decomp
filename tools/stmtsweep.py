@@ -27,7 +27,7 @@ first-improvement hill-climb over single-statement moves (--max builds).
 Run from the repo root after a build. Claim the TU before applying.
 Status 11-08: rediscovers TextRenderer_DrawEntry (99.54 -> 100 in 73 builds).
 """
-import argparse, itertools, json, re, subprocess, sys
+import argparse, os, itertools, json, re, subprocess, sys
 
 OBJDIFF = os.path.normpath('build/tools/objdiff-cli' + ('.exe' if os.name == 'nt' else ''))
 CTRL = re.compile(r'^\s*(if|else|for|while|do|switch|case|default|return|break|continue|goto|\{|\}|#|//|/\*)')
