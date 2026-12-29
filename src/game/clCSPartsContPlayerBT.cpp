@@ -174,6 +174,8 @@ clCSPartsContPlayerBT::~clCSPartsContPlayerBT() {
     ReleaseResource(RES_SLOT_FRAME_ABSENT_0);
 }
 
+/* Keeps each of the four slot icons on its slot's state; once closing,
+ * stops after 15 frames. The icons animate in every state. */
 void clCSPartsContPlayerBT::Update() {
     switch (state) {
     case STATE_INIT:

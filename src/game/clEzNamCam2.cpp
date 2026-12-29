@@ -535,12 +535,15 @@ static void NamCamDrawBorders() {
     }
 }
 
+/* With the camera on, puts the 320x240 camera picture into the display
+ * context at its screen rectangle (moved by the operator offsets), then
+ * resends the context. */
 inline void clEzNamCam2::CopyCapture() {
     if (camera == 1) {
         G2D_End();
         GXTexModeSync();
-        int width = g_backupData.panel.namCamOffsetX;
-        int height = g_backupData.panel.namCamOffsetY;
+        int offsetX = g_backupData.panel.namCamOffsetX;
+        int offsetY = g_backupData.panel.namCamOffsetY;
         /* The picture's rectangle on the screen, moved by the operator's offsets. */
         float left = 100.75f;
         float top = 38.0f;
@@ -549,10 +552,10 @@ inline void clEzNamCam2::CopyCapture() {
         void *context = GetDisplayContext(GetDisplayBufferIndex());
         DrawNamCamImage(context,
             capture->buffers->pixels, 320, 240, 6,
-            (unsigned short)((int)left - width),
-            (unsigned short)((int)top - height),
-            (unsigned short)((int)right - width),
-            (unsigned short)((int)bottom - height), 128, 128, 4);
+            (unsigned short)((int)left - offsetX),
+            (unsigned short)((int)top - offsetY),
+            (unsigned short)((int)right - offsetX),
+            (unsigned short)((int)bottom - offsetY), 128, 128, 4);
         G2D_Begin(0);
         if (camera == 1) PCBComm_ResendDisplayContext();
     }
@@ -622,6 +625,8 @@ void NamCamImage::Draw() {
 
 clEzNamCamCount::~clEzNamCamCount() {}
 
+/* Draws the countdown digit: a small bounce at frame 15, a squeeze at 40,
+ * then it grows and fades out from 45; done after 60 frames. */
 void clEzNamCamCount::Update() {
     ResCtrl rc;
     rc.resId = digit + RES_NAMCAM_DIGIT_0;

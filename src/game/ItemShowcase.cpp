@@ -171,6 +171,9 @@ bool ItemShowcase::Update() {
     return false;
 }
 
+/* While shown: the sprites, then whichever model set is loaded (one, three
+ * or two models) in layer 7, then the animation track, and the sprites once
+ * more. */
 void ItemShowcase::Draw() {
     if (timer != 0) {
         if (loaded) {

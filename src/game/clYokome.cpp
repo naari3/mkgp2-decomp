@@ -165,6 +165,8 @@ int clYokome::Update() {
     return FLOWJUMP_STAY;
 }
 
+/* Lists the 14 jobs with a cursor while none runs, otherwise draws the
+ * running one; then the time Update and Draw took, in microseconds. */
 void clYokome::Draw() {
     const JobEntry *e;
     int i;
@@ -185,8 +187,8 @@ void clYokome::Draw() {
     unsigned int runUs = OSTicksToMicroseconds(updateEnd - updateStart);
     unsigned int drawUs = OSTicksToMicroseconds(drawEnd - drawStart);
     OverlayText_SetColor(4);
-    OverlayText(1, 5, 0x1C, "run proc  : %d(us)", runUs);
-    OverlayText(1, 5, 0x1D, "draw proc : %d(us)", drawUs);
+    OverlayText(1, 5, 28, "run proc  : %d(us)", runUs);
+    OverlayText(1, 5, 29, "draw proc : %d(us)", drawUs);
     OverlayText_SetColor(7);
 }
 

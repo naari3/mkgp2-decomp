@@ -245,6 +245,7 @@ void clLightSpr::Setup() {
     }
 }
 
+/* One textured quad, rotated, flat or at the sprite's depth. */
 void clLightSpr::Draw() {
     RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);

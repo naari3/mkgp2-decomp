@@ -47,6 +47,8 @@ void clDNLensflare::Update() {
     }
 }
 
+/* Draws the four flares unless the player's kart is inside the hiding
+ * area (x and z within g_dnLensflareHideArea). */
 void clDNLensflare::Draw() {
     const float (*m)[4] = g_playerRenderObj->GetKartRootMtx();
     float x = m[0][3];

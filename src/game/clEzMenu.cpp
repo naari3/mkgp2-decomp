@@ -271,6 +271,8 @@ void clEzMenu::TickSelectFadeIn() {
     }
 }
 
+/* The two-choice page: steering picks a choice; button 2 fades back to the
+ * title, the accelerator goes on to the option page. */
 void clEzMenu::TickSelect() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     if (input->IsPressed(INPUT_STEER_MINUS) == 1) {
@@ -324,6 +326,8 @@ void clEzMenu::DrawSelectAndOption() {
     DrawRange(12, 19, -1.0f);
 }
 
+/* The option page: steering picks one of two options; button 2 goes back
+ * to the choice page, the accelerator on to the level page. */
 void clEzMenu::TickOption() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     if (input->IsPressed(INPUT_STEER_MINUS) == 1) {
@@ -350,6 +354,8 @@ void clEzMenu::DrawOption() {
     DrawRange(19, 26, -1.0f);
 }
 
+/* Fades the option page (sprites 6..26) out and the level page (26..35) in,
+ * then waits on the level page. */
 void clEzMenu::TickOptionToLevel() {
     unsigned int c;
     unsigned int c2;
@@ -370,6 +376,7 @@ void clEzMenu::TickOptionToLevel() {
     }
 }
 
+/* The reverse of TickOptionToLevel. */
 void clEzMenu::TickLevelToOption() {
     unsigned int c;
     unsigned int c2;
