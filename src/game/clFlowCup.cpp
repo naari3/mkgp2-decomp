@@ -727,7 +727,7 @@ void clFlowCup::StopTimer() {
 }
 
 void clFlowCup::CountDown() {
-    timeLeft -= 0.016666668f;
+    timeLeft -= 1.0f / 60.0f;
 }
 
 /* Puts a cup tile's sprite on its animation, labels it and places it. The

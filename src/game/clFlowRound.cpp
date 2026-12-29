@@ -612,7 +612,7 @@ int clFlowRound::CheckDecide() {
 
     switch (next) {
     case -1:
-        timeLeft -= 0.016666668f;
+        timeLeft -= 1.0f / 60.0f;
         GetInputManager()->GetPlayer(0);
         if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
             MenuInput_Disable();

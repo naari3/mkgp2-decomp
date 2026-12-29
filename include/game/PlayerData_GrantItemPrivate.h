@@ -3,8 +3,7 @@
 
 #include "game/PlayerDataProgressPrivate.h"
 
-/* The unlock table records; cardPool is not declared here because this
- * TU owns the actual constant pool. */
+/* The unlock table records. */
 #include "game/types/UnlockRemap.h"
 #include "game/types/UnlockGrant.h"
 

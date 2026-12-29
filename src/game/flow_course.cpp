@@ -837,7 +837,7 @@ void clFlowCourse::TickDecision() {
     using course_update::PulseAlpha;
     using course_update::SetupExitSprites;
     using course_update::UpdateRemoteIcons;
-    timeLeft -= 0.016666668f;
+    timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
     if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
