@@ -29,6 +29,7 @@
 #include "game/types/Mtx34Orthonormalize.h"
 #include "game/Lerp.h"
 #include "game/FloatStep.h"
+#include "game/GameIds.h"
 
 /* .rodata 0x802EE320..0x802EE50B. The chase camera per character and kart
  * type row: two offsets, the near distance and how much farther the far

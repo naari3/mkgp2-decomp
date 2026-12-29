@@ -4401,7 +4401,7 @@ unsigned char RaceVoice_TickLeaderCall(void) {
     if (g_voiceLeaderEntry == -1) {
         return 0;
     }
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         if (g_voiceLeaderLapsLeft != g_goalTriggerCheckpoint) {
             return 0;
         }

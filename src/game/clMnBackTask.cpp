@@ -159,7 +159,7 @@ clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCoun
     name = kSelectBgFiles[1];
     model1.reset(new clNormal3D(name, 1));
     model1->SetAnimLoop(0.0f, 0, 0.5f);
-    if (ccClass != 0) {
+    if (ccClass != CCCLASS_50) {
         fade->Set(1.0f, 1.0f, 1);
         model1->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
     } else {
