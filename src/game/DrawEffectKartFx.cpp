@@ -972,6 +972,9 @@ void KartFx_WaterTip_Update(DrawEffect *self)
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
+/* A ripple (FXMODEL_PLATE_WATERRING) under a kart in water: it spreads at
+ * a random rate from a random size, 2 above the kart's root, and fades out
+ * over 10 frames. */
 void KartFx_WaterRing_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -4312,6 +4315,8 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
+/* The refresh effect (ITEMFX_REFRESH): the band at once, then after 14 frames
+ * the two refresh effects (variants 0 and 1), and it frees itself. */
 void Effect_RefreshSpawner_Update(DrawEffect *self)
 {
     DrawEffect *child;
