@@ -295,12 +295,7 @@ void VSMode_Init(void* self_)
     HitMessageOverlay_Init();
     self->hud = new HudManager(g_vsPathManager);
     g_raceHud = self->hud;
-    self->hud->RegisterOverlay(HUD_TIMER);
-    self->hud->RegisterOverlay(HUD_LAP);
-    self->hud->RegisterOverlay(HUD_RECORD);
-    self->hud->RegisterOverlay(HUD_UNUSED_1);
-    self->hud->RegisterOverlay(HUD_UNUSED_2);
-    self->hud->RegisterOverlay(HUD_COURSE);
+    Race_RegisterHud(self->hud);
     self->hud->RegisterOverlay(HUD_RIVALS);
     self->hud->RegisterOverlay(HUD_FACE_RANK);
     self->hud->RegisterOverlay(HUD_UNUSED_7);

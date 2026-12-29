@@ -324,12 +324,7 @@ clGameSingle::clGameSingle() {
     HitMessageOverlay_Init();
     hud = new HudManager(g_pathManager);
     g_raceHud = hud;
-    hud->RegisterOverlay(HUD_TIMER);
-    hud->RegisterOverlay(HUD_LAP);
-    hud->RegisterOverlay(HUD_RECORD);
-    hud->RegisterOverlay(HUD_UNUSED_1);
-    hud->RegisterOverlay(HUD_UNUSED_2);
-    hud->RegisterOverlay(HUD_COURSE);
+    Race_RegisterHud(hud);
     hud->RegisterOverlay(HUD_RIVALS);
     hud->RegisterOverlay(HUD_FACE_RANK);
     hud->RegisterOverlay(HUD_UNUSED_7);
@@ -407,10 +402,7 @@ clGameSingle::~clGameSingle() {
     scene = 0;
     environment = 0;
     Race_FreePlayerAndCoins();
-    AutoDrivePath_Free();
-    SceneLights_Reset();
-    teSingleton<clScreenEffect>::DeleteInstance();
-    teSingleton<clLineManager>::DeleteInstance();
+    Race_FreeEffects();
     ProcessSystemTick("effect autorun light free!");
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
@@ -615,10 +607,7 @@ int clGameSingle::Update() {
             }
         } else if (g_lapChangePending) {
             Race_AnnounceLap(lapBanner);
-            clRankLog *stats = teSingleton<clRankLog>::GetInstance();
-            if (stats != 0) {
-                stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
-            }
+            Race_StartLapCounters();
             g_lapChangePending = 0;
         }
     } else if (g_raceEndExitTimer != 0 && g_currentSceneState != SYNC_RACE_EXIT) {

@@ -9,6 +9,7 @@
 #include "game/types/JyugemuReverseFlag.h"
 #include "game/types/FinalLapBanner.h"
 #include "game/types/LakituStart.h"
+#include "game/CalcSoundDirection.h"
 #include "game/car.h"
 #include "game/clDrawManager.h"
 #include "game/clItemBoxManager.h"
@@ -22,8 +23,11 @@
 #include "game/KartItem.h"
 #include "game/PreloadEffectResources.h"
 #include "game/Scene3D.h"
+#include "game/SceneDrawList.h"
 #include "game/types/clCamera.h"
 #include "game/types/clItemBoxManager.h"
+#include "game/types/clLineManager.h"
+#include "game/types/clRankLog.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/KartDriver.h"
 #include "game/types/teSingleton.h"
@@ -179,6 +183,32 @@ static inline void Race_ShowStatus(HudManager *&hud, clCarObject *&car) {
     hud->SetLapTime(g_currentLapTime);
     hud->SetBestLapTime(g_bestLapTime);
     hud->SetRacePosition(g_finalRacePosition);
+}
+
+/* The HUD parts that every race shows. */
+static inline void Race_RegisterHud(HudManager *&hud) {
+    hud->RegisterOverlay(HUD_TIMER);
+    hud->RegisterOverlay(HUD_LAP);
+    hud->RegisterOverlay(HUD_RECORD);
+    hud->RegisterOverlay(HUD_UNUSED_1);
+    hud->RegisterOverlay(HUD_UNUSED_2);
+    hud->RegisterOverlay(HUD_COURSE);
+}
+
+/* Frees the path, the lights, the screen effects and the line drawer. */
+static inline void Race_FreeEffects() {
+    AutoDrivePath_Free();
+    SceneLights_Reset();
+    teSingleton<clScreenEffect>::DeleteInstance();
+    teSingleton<clLineManager>::DeleteInstance();
+}
+
+/* Starts the title counters of a new lap. */
+static inline void Race_StartLapCounters() {
+    clRankLog *stats = teSingleton<clRankLog>::GetInstance();
+    if (stats != 0) {
+        stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
+    }
 }
 
 #endif /* GAME_RACEFRAME_H */

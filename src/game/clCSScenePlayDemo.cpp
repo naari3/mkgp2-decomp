@@ -465,10 +465,7 @@ DemoRace::~DemoRace() {
     environment = 0;
     Race_FreePlayerAndCoins();
     ProcessSystemTick(0);
-    AutoDrivePath_Free();
-    SceneLights_Reset();
-    teSingleton<clScreenEffect>::DeleteInstance();
-    teSingleton<clLineManager>::DeleteInstance();
+    Race_FreeEffects();
     ProcessSystemTick(0);
     SetResourceLoadingFlag(0);
     HSD_FObjForceLinearInterp(0);
