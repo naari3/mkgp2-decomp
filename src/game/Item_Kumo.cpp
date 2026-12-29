@@ -43,7 +43,7 @@
 #include "game/KartJointPosition.h"
 #include "game/Lerp.h"
 
-/* The animations of the clouds's model. */
+/* The animations of the clouds' models. */
 enum KumoAnim {
     KUMOANIM_HELD = 0,
     KUMOANIM_WIND_UP = 1,

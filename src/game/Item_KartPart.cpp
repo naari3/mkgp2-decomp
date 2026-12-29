@@ -37,7 +37,7 @@
 #include "game/KartJointPosition.h"
 #include "game/DrawEffectFreeInline.h"
 
-/* The animations of the kart parts's model. */
+/* The animations of the kart parts' models. */
 enum KartPartAnim {
     PARTANIM_HELD = 0,
     PARTANIM_WIND_UP = 1,

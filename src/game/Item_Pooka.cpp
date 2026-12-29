@@ -38,8 +38,8 @@
 /* The animations of the Pooka's model. */
 enum PookaAnim {
     POOKAANIM_HELD = 0,
-    POOKAANIM_WIND_UP = 1,
-    POOKAANIM_FLY = 2
+    POOKAANIM_OPEN = 1,
+    POOKAANIM_ROLL = 2
 };
 
 /* The pooka (ITEM_POOKA, it_s_01_pooka.dat). Held until used, then thrown
@@ -131,7 +131,7 @@ static void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k) {
 
 static void Item_CheckOpenAnim(ItemObject *self) {
     if (self->sprite.state == SPRITE_ANIM_DONE) {
-        self->StartSpriteAnim(POOKAANIM_FLY);
+        self->StartSpriteAnim(POOKAANIM_ROLL);
     }
 }
 
@@ -207,7 +207,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            self->sprite.SetAnim(POOKAANIM_WIND_UP);
+            self->sprite.SetAnim(POOKAANIM_OPEN);
             self->sprite.SetSpeed(2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->floorY);
             sub->floorY = self->position.y - sub->floorY;
@@ -216,7 +216,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[1] = 0;
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
-            self->StartAnimAfter(POOKAANIM_FLY);
+            self->StartAnimAfter(POOKAANIM_ROLL);
             break;
         case ITEM_CHASE_RUN:
             self->AccelForClass(12.0f, 17.0f);

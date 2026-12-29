@@ -43,7 +43,7 @@
 #include "game/KartJointPosition.h"
 #include "game/DrawEffectFreeInline.h"
 
-/* The animations of the time bombs and the viruses's model. */
+/* The animations of the models of the time bombs and the viruses. */
 enum JigenAnim {
     JIGENANIM_HELD = 0,
     JIGENANIM_ON_KART = 1,
