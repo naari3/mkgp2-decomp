@@ -525,6 +525,23 @@ inline void KartDriver::FindSpecialJoints(int characterId, int kartType) {
     this->swayPhase = 0.0f;
 }
 
+inline void KartDriver::FindHandJoints(int characterId) {
+    if (this->chara == CHARA_MAMETCH) {
+        this->handGoo = 0;
+        this->handPa = 0;
+        this->headHappyJoint = this->driver->ResolveJointByName("hchara_mametch_haed_happy_joint");
+        this->headNormalJoint = this->driver->ResolveJointByName("chara_mametch_haed_normal_joint");
+        this->headSadJoint = this->driver->ResolveJointByName("chara_mametch_haed_sad_joint");
+    } else {
+        this->handGoo = this->driver->ResolveJointByName(chara_mario_hand_goo_joint[characterId]);
+        this->handPa = this->driver->ResolveJointByName(chara_mario_hand_pa_joint[characterId]);
+        this->headHappyJoint = 0;
+        this->headNormalJoint = 0;
+        this->headSadJoint = 0;
+    }
+}
+
+
 /* Loads everything a racing kart needs: kart (with its middle and far
  * models unless an original kart), driver, bones, all 49 animations, the
  * joints, item effects, shadow, the bazooka, tyre effects, the rear-target
@@ -623,19 +640,7 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
             this->fireJoint = this->driver->ResolveJointByName("chara_koopa_fire_null_joint");
         else
             this->fireJoint = 0;
-        if (this->chara == CHARA_MAMETCH) {
-            this->handGoo = 0;
-            this->handPa = 0;
-            this->headHappyJoint = this->driver->ResolveJointByName("hchara_mametch_haed_happy_joint");
-            this->headNormalJoint = this->driver->ResolveJointByName("chara_mametch_haed_normal_joint");
-            this->headSadJoint = this->driver->ResolveJointByName("chara_mametch_haed_sad_joint");
-        } else {
-            this->handGoo = this->driver->ResolveJointByName(chara_mario_hand_goo_joint[characterId]);
-            this->handPa = this->driver->ResolveJointByName(chara_mario_hand_pa_joint[characterId]);
-            this->headHappyJoint = 0;
-            this->headNormalJoint = 0;
-            this->headSadJoint = 0;
-        }
+        FindHandJoints(characterId);
     }
     this->itemBus = new ItemEffectBus(this);
     FindSpecialJoints(characterId, kartType);
@@ -745,19 +750,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     this->wingJoint = 0;
     this->barJoint = 0;
     this->bouncePhase = 0.0f;
-    if (this->chara == CHARA_MAMETCH) {
-        this->handGoo = 0;
-        this->handPa = 0;
-        this->headHappyJoint = this->driver->ResolveJointByName("hchara_mametch_haed_happy_joint");
-        this->headNormalJoint = this->driver->ResolveJointByName("chara_mametch_haed_normal_joint");
-        this->headSadJoint = this->driver->ResolveJointByName("chara_mametch_haed_sad_joint");
-    } else {
-        this->handGoo = this->driver->ResolveJointByName(chara_mario_hand_goo_joint[characterId]);
-        this->handPa = this->driver->ResolveJointByName(chara_mario_hand_pa_joint[characterId]);
-        this->headHappyJoint = 0;
-        this->headNormalJoint = 0;
-        this->headSadJoint = 0;
-    }
+    FindHandJoints(characterId);
     this->itemBus = new ItemEffectBus(this);
     FindSpecialJoints(characterId, kartType);
     if (g_raceCamera) {

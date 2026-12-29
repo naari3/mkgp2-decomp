@@ -257,6 +257,7 @@ struct KartDriver {
     void RecordItemHit(int item, int modelIndex);
     void TickStage(float hit, float rearm);
     void FindSpecialJoints(int characterId, int kartType);
+    void FindHandJoints(int characterId);
     void FindModelJoints(int characterId);
     void BlendRoots(struct HSD_JObj *to);
     void StepLoop();
