@@ -680,12 +680,7 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
 
     ext->clock.time += 0.5f;
     if (7.0f < ext->clock.time) {
-        ext->children[0]->Free();
-        ext->children[1]->Free();
-        ext->children[2]->Free();
-        ext->children[0] = 0;
-        ext->children[1] = 0;
-        ext->children[2] = 0;
+        DrawEffect_FreeThreeChildren(ext);
         self->Free();
         return;
     }

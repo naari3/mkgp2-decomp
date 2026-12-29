@@ -379,10 +379,7 @@ void Effect_DengekiStickGlow_Init(DrawEffect *self) {
         break;
     }
     if (self->finished) {
-        links->children[0]->Free();
-        links->children[1]->Free();
-        links->children[0] = 0;
-        links->children[1] = 0;
+        DrawEffect_FreeTwoChildren(links);
         self->Free();
     }
 }
@@ -854,12 +851,7 @@ void Effect_BazookaBlast_Update(DrawEffect *self) {
     }
     group->clock.time += 0.5f;
     if (7.0f < group->clock.time) {
-        group->children[0]->Free();
-        group->children[1]->Free();
-        group->children[2]->Free();
-        group->children[0] = 0;
-        group->children[1] = 0;
-        group->children[2] = 0;
+        DrawEffect_FreeThreeChildren(group);
         self->Free();
         return;
     }
@@ -1143,10 +1135,7 @@ void Effect_TipSparkPair_Update(DrawEffect *self) {
         break;
     }
     if (self->finished) {
-        group->children[0]->Free();
-        group->children[1]->Free();
-        group->children[0] = 0;
-        group->children[1] = 0;
+        DrawEffect_FreeTwoChildren(group);
         if (group->flags[0] >= 0) {
             SoundMgr_StopSE_OrSpecial(SE_TIP_SPARK, group->flags[0]);
             group->flags[0] = -1;

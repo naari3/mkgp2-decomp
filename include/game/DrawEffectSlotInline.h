@@ -72,4 +72,36 @@ static inline void DrawEffect_FadeIn(DrawEffect *const &e, float step)
     if (1.0f < e->slot.alpha) e->slot.alpha = 1.0f;
 }
 
+/* Moves the piece along with the kart it was thrown off; `work.offset` keeps
+ * where that kart stood last. */
+static inline void DrawEffect_MoveWithKart(DrawEffect *&self, Vec &now, Vec &delta)
+{
+    Mtx44_GetTranslation_RowMajor(&now, self->work.driver->GetKartRootMtx());
+    Vec3_Subtract_DestFirst(&delta, &now, &self->work.offset);
+    Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
+    Vec3_Copy(&self->work.offset, &now);
+}
+
+/* Frees the effect's three children. */
+template <class G>
+static inline void DrawEffect_FreeThreeChildren(G *&group)
+{
+    group->children[0]->Free();
+    group->children[1]->Free();
+    group->children[2]->Free();
+    group->children[0] = 0;
+    group->children[1] = 0;
+    group->children[2] = 0;
+}
+
+/* Frees the effect's two children. */
+template <class G>
+static inline void DrawEffect_FreeTwoChildren(G *&group)
+{
+    group->children[0]->Free();
+    group->children[1]->Free();
+    group->children[0] = 0;
+    group->children[1] = 0;
+}
+
 #endif /* GAME_DRAWEFFECTSLOTINLINE_H */

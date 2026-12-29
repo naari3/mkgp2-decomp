@@ -582,10 +582,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.driver) {
-        Mtx44_GetTranslation_RowMajor(&translation, self->work.driver->GetKartRootMtx());
-        Vec3_Subtract_DestFirst(&delta, &translation, &self->work.offset);
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
-        Vec3_Copy(&self->work.offset, &translation);
+        DrawEffect_MoveWithKart(self, translation, delta);
     }
     if (self->work.item) {
         if (self->work.item->AdvanceTrackedHomingState(&self->work.offset,

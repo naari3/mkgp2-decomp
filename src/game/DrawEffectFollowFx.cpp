@@ -379,12 +379,7 @@ void Effect_MutekiRings_Init(DrawEffect *self) {
         break;
     }
     if (self->finished) {
-        group->children[0]->Free();
-        group->children[1]->Free();
-        group->children[2]->Free();
-        group->children[0] = 0;
-        group->children[1] = 0;
-        group->children[2] = 0;
+        DrawEffect_FreeThreeChildren(group);
         self->Free();
     }
 }
@@ -545,10 +540,7 @@ void Effect_GuruSwirl_Init(DrawEffect *self) {
         break;
     }
     if (self->finished) {
-        group->children[0]->Free();
-        group->children[1]->Free();
-        group->children[0] = 0;
-        group->children[1] = 0;
+        DrawEffect_FreeTwoChildren(group);
         self->Free();
     }
 }

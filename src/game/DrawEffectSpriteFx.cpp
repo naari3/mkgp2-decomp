@@ -1221,10 +1221,7 @@ void Effect_InkTip_Update(DrawEffect *self) {
     if (self->work.driver != 0) {
         Vec now;
         Vec delta;
-        Mtx44_GetTranslation_RowMajor(&now, self->work.driver->GetKartRootMtx());
-        Vec3_Subtract_DestFirst(&delta, &now, &self->work.offset);
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
-        Vec3_Copy(&self->work.offset, &now);
+        DrawEffect_MoveWithKart(self, now, delta);
     }
     { self->slot.SetPositionFromVec(self->pos); }
     DrawEffect_UpdateSlotRotScale(self);
