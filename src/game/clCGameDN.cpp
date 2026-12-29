@@ -34,12 +34,12 @@
 #include "game/types/ResCtrl.h"
 #include "game/types/operator_new.h"
 
+#include "game/ChallengeFrame.h"
 extern "C" {
 /* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
 #include "game/types/GoalLinePair.h"
-#include "game/ChallengeFrame.h"
 static const GoalLinePair sGoalLine0 = {
     { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
     { { 480.0f, 0.0f, -2140.0f }, { 720.0f, 0.0f, -2140.0f } },
