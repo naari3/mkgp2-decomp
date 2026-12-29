@@ -139,7 +139,7 @@ their own line or above their block); every mark is its own reason.
    - other forms:
      TextRenderer_Draw.cpp, clRsCard.cpp (2),
      clDNStartDino.cpp, clEzNamCam2.cpp, dnBress.cpp, DrawEffectKartFx.cpp,
-     clFlowBtPlease.cpp, EnmyFaceEffect.cpp, LavaSplash.cpp (stand-ins; see
+     clFlowBtPlease.cpp, KartMovement.cpp, EnmyFaceEffect.cpp, LavaSplash.cpp (stand-ins; see
      above), include/triforce/acsocket_staging.h, src/thp/THPDec.c
 3. **clDNStartDino's two named constants** (12-29; the other 25 are plain
    literals again and the `lbl_` names are gone): 0.5 (kEmberRandCenter) and
