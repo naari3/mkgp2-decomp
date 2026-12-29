@@ -54,6 +54,9 @@ static void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
     }
 }
 
+/* Child i of a dust group: inside its curve's time range its size and
+ * alpha follow the curve's two segments, outside it is hidden; child 3
+ * also sits 1 unit from the parent towards globalPosition. */
 inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
                                const DustCurve *curve, const Vec *globalPosition) {
     if (group->children[i]) {

@@ -1631,6 +1631,8 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }
 
+/* The race scene: course, kart, Lakitu, castle pieces, particles, the
+ * black shell, items, Bowser and the effects, then the iris and shake. */
 void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
     if (scene->Ready() == 1) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
