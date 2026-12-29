@@ -156,7 +156,7 @@ float g_dnBressBreathDirX = 0.0f;
 float g_dnBressBreathDirY = 0.0f;
 float g_dnBressBreathDirZ = -1.0f;
 
-float g_dnBressSmokeSpread[2][3] = {
+Vec g_dnBressSmokeSpread[2] = {
     { SmokeEnd()[2].x - SmokeStart()[2].x, SmokeEnd()[2].y - SmokeStart()[2].y, SmokeEnd()[2].z - SmokeStart()[2].z },
     { SmokeEnd()[3].x - SmokeStart()[3].x, SmokeEnd()[3].y - SmokeStart()[3].y, SmokeEnd()[3].z - SmokeStart()[3].z }
 };
@@ -478,12 +478,12 @@ void clDNBress::Tick() {
             p->delay--;
         } else {
             p->v.y = 0.4f * g_randTable48[randIdx] + 0.7f;
-            p->pos.x = g_dnBressSmokeSpread[type][0] * g_randTable48[randIdx] + g_dnBressSmokeOrigin[type].x;
+            p->pos.x = g_dnBressSmokeSpread[type].x * g_randTable48[randIdx] + g_dnBressSmokeOrigin[type].x;
             if (++randIdx >= 48) {
                 randIdx = 0;
             }
             p->pos.y = g_dnBressSmokeOrigin[type].y;
-            p->pos.z = g_dnBressSmokeSpread[type][2] * g_randTable48[randIdx] + g_dnBressSmokeOrigin[type].z;
+            p->pos.z = g_dnBressSmokeSpread[type].z * g_randTable48[randIdx] + g_dnBressSmokeOrigin[type].z;
             p->scale = 3.0f;
             p->alpha = 0.5f;
             p->speed = 0.5f * g_randTable48[randIdx] + 1.0f;

@@ -1,6 +1,7 @@
 /* clCGameKP, 0x8012BF5C..0x801313D0: the Koopa coin challenge
  * (CUP_KP_CHALLENGE): the coin game, boss Koopa and his fireballs, the coin
  * shells and the coin particles. */
+#include "game/types/Vec.h"
 #include "game/Clamp.h"
 #include "game/MenuInputReset.h"
 #include "game/TerrainFlags.h"
@@ -358,7 +359,7 @@ static const ZoneSrc s_shellPathData = {
     { { -78.0f, 0.0f, -198.0f }, { 54.0f, 0.0f, -198.0f }, { 305.0f, 0.0f, 325.0f }, { -267.0f, 0.0f, 318.0f } },
     4, 0.0f, 0.0f,
 };
-static const float s_shellStart[3] = { 0.0f, 0.0f, 365.0f };
+static const Vec s_shellStart = { 0.0f, 0.0f, 365.0f };
 static const float s_laneTargets[15] = { -70.5f, -55.0f, 70.5f, -43.5f, -55.0f, -4.0f, 0.0f, -55.0f, -4.0f, 40.0f, -55.0f, -5.5f, 68.5f, -55.0f, 72.0f };
 static const float s_laneYaw[5] = { 12.0f, 6.0f, 0.0f, -8.0f, -16.0f };
 /* The course parameters used when the mini game has none (KPCourseData). */
@@ -1251,9 +1252,9 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     PSMTXRotRad(shell.active->mtx, 'Y', -1.5707964f);
                     PSMTXScale(spawnMtx, 0.8f, 0.8f, 0.8f);
                     PSMTXConcat(shell.active->mtx, spawnMtx, shell.active->mtx);
-                    shell.active->mtx[0][3] = s_shellStart[0];
-                    shell.active->mtx[1][3] = 50.0f + s_shellStart[1];
-                    shell.active->mtx[2][3] = s_shellStart[2];
+                    shell.active->mtx[0][3] = s_shellStart.x;
+                    shell.active->mtx[1][3] = 50.0f + s_shellStart.y;
+                    shell.active->mtx[2][3] = s_shellStart.z;
                 }
                 break;
             case BlackShell::SHELL_DROPPING:

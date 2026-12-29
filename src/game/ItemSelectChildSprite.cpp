@@ -14,7 +14,7 @@
 /* The child layout tables, behind the shared curves in .rodata. */
 extern const Vec2 childOrigins[4] = {{162.0f, 40.0f}, {260.0f, 40.0f}, {162.0f, 40.0f}, {147.0f, 40.0f}};
 extern const Vec2 childEffectPositions[2] = {{0.0f, -8.5f}, {0.0f, 11.5f}};
-extern const float childOffsets[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+extern const Vec2 childOffsets[2] = {{0.0f, 0.0f}, {0.0f, 0.0f}};
 
 inline ItemSelectChildOverlay::~ItemSelectChildOverlay() {
     for (int i = 0; i < 2; ++i) {
@@ -347,24 +347,24 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     scale = this->scale;
     x = this->x;
     scale += fade->Value();
-    item->SetItemPos(y + (childOffsets[3] + childOrigins[variant].y), x + (childOffsets[2] + childOrigins[variant].x));
+    item->SetItemPos(y + (childOffsets[1].y + childOrigins[variant].y), x + (childOffsets[1].x + childOrigins[variant].x));
     item->SetItemScale(scale);
     item->color = color;
     item->active = active;
     if (active) {
         item->Draw();
     }
-    effect->SetPos(y + (childOffsets[1] + childOrigins[variant].y),
-                   x + (childOffsets[0] + childOrigins[variant].x));
+    effect->SetPos(y + (childOffsets[0].y + childOrigins[variant].y),
+                   x + (childOffsets[0].x + childOrigins[variant].x));
     effect->scale = scale;
     DrawEffect(active);
-    SpriteHandle_SetPos(handle, x + (childOffsets[0] + childOrigins[variant].x),
-                        y + (childOffsets[1] + childOrigins[variant].y));
+    SpriteHandle_SetPos(handle, x + (childOffsets[0].x + childOrigins[variant].x),
+                        y + (childOffsets[0].y + childOrigins[variant].y));
     SpriteHandle_SetScale(handle, scale, scale);
     SpriteHandle_SetActiveFlag(handle, active);
     SpriteHandle_RecomputeCull(handle);
-    overlay->SetPos(y + (childOffsets[1] + childOrigins[variant].y),
-                    x + (childOffsets[0] + childOrigins[variant].x));
+    overlay->SetPos(y + (childOffsets[0].y + childOrigins[variant].y),
+                    x + (childOffsets[0].x + childOrigins[variant].x));
     overlay->scale = scale;
     DrawOverlay(active);
 }

@@ -5,6 +5,7 @@
  * sprite set (HudResSet) and the ResTrio holder it draws with.
  */
 
+#include "game/types/Vec.h"
 #include "game/InputButtons.h"
 #include "game/Clamp.h"
 #include "game/GameIds.h"
@@ -82,7 +83,7 @@ struct ScoreTextIds {
 
 /* .rodata 0x80362778..0x80362858 (record HUD). */
 #include "game/unused_zero.h"
-static const float sRecordModelPos[3] = {0.0f, 0.0f, -5.0f};
+static const Vec sRecordModelPos = {0.0f, 0.0f, -5.0f};
 extern const ScoreTextIds g_challengeScoreTextIds[8] = {
     {0, 0},
     {LANG_SCORE_DEFEATED, LANG_UNIT_CREATURES},
@@ -275,10 +276,10 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int score, i
     }
     coinModel->SetScreenScale(0.0f, 1.0f);
     coinModel->SetScale(0.1f, 0.1f, 0.1f);
-    coinModel->SetPos(sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
+    coinModel->SetPos(sRecordModelPos.x, sRecordModelPos.y, sRecordModelPos.z);
     sparkModel->SetScreenScale(0.0f, 1.0f);
     sparkModel->SetScale(0.1f, 0.1f, 0.1f);
-    sparkModel->SetPos(sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
+    sparkModel->SetPos(sRecordModelPos.x, sRecordModelPos.y, sRecordModelPos.z);
     cx = 320.0f;
     cy = 700.0f;
     rot = 0.0f;

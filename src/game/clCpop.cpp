@@ -5,6 +5,7 @@
  * the functions are generated in the reverse of this order, and the two
  * Finish of types/clCpop.h get a .text section of their own after them.
  */
+#include "game/types/Vec2.h"
 #include "game/clCpop.h"
 #include "game/CoinMilestone.h"
 #include "game/TextRenderer_Draw.h"
@@ -23,7 +24,7 @@
 /* Deferred generation: out-of-line definitions follow reverse target order. */
 
 /* Where the prompt sprites sit: the unit's first .rodata object. */
-static const float sPromptPos[6] = { 320.0f, 250.0f, 275.0f, 134.0f, 387.0f, 240.0f };
+static const Vec2 sPromptPos[3] = { { 320.0f, 250.0f }, { 275.0f, 134.0f }, { 387.0f, 240.0f } };
 
 extern "C" {
 #include <dolphin/gx/GXEnum.h>
@@ -156,7 +157,7 @@ void clCpopSuccess::Intro() {
     ResCtrl rc;
     rc.resId = PromptRes();
     rc.SetScaleXY(sx, sy);
-    rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
+    rc.Show(sPromptPos[0].x, sPromptPos[0].y, 1.0f);
     rc.SetColor(a0 | 0xFFFFFF00);
     rc.DrawOnce(layer);
     rc.mode = RESCTRL_TEV_TINT;
@@ -170,7 +171,7 @@ void clCpopSuccess::Intro() {
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
-    rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
+    rc.Show(sPromptPos[0].x, sPromptPos[0].y, 1.0f);
     rc.SetColor((g << 24) | (g << 16) | (g << 8) | 0xFF);
     rc.DrawOnce(layer);
     alpha[2].Step();
@@ -228,7 +229,7 @@ void clCpopSuccess::Hold() {
     ResCtrl rc;
     rc.resId = PromptRes();
     rc.SetScaleXY(sx, sy);
-    rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
+    rc.Show(sPromptPos[0].x, sPromptPos[0].y, 1.0f);
     rc.SetColor(a0 | 0xFFFFFF00);
     rc.DrawOnce(layer);
     rc.mode = RESCTRL_TEV_TINT;
@@ -244,10 +245,10 @@ void clCpopSuccess::Hold() {
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
-    rc.Show(sPromptPos[0] + off, sPromptPos[1], 1.0f);
+    rc.Show(sPromptPos[0].x + off, sPromptPos[0].y, 1.0f);
     rc.SetColor((g << 24) | (g << 16) | (g << 8) | 0xFF);
     rc.DrawOnce(layer);
-    rc.Show(sPromptPos[0] - off, sPromptPos[1], 1.0f);
+    rc.Show(sPromptPos[0].x - off, sPromptPos[0].y, 1.0f);
     rc.DrawOnce(layer);
     alpha[0].Step();
     alpha[1].Step();
