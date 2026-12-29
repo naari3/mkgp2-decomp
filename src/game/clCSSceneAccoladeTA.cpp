@@ -381,7 +381,7 @@ void clCSSceneAccoladeTA::Update() {
         }
         break;
     case STATE_NAME_ENTRY_START:
-        entry = new NameEntry(IsAsciiKeyboard());
+        entry = new NameEntry(HasKanaKeyboard());
         ItemDisplay_GetOrCreate()->Start(0x1AD8);
         state = STATE_NAME_ENTRY;
         break;

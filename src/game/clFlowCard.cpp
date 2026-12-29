@@ -521,7 +521,7 @@ int clFlowCard::Update() {
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NEW_CARD) {
-                name = new NameEntry(IsAsciiKeyboard());
+                name = new NameEntry(HasKanaKeyboard());
                 sprites->show = 0;
                 state = STATE_NAME;
             } else {
