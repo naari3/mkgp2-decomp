@@ -39,12 +39,10 @@ static const char *kNamesE[13] = {
 
 static const Vec2 kOffset[2] = {{7.0f, 0.0f}, {14.0f, 0.0f}};
 
-/*
- * clENo3D (0x80230400..0x80230644): the player-number badge drawn next to a
- * rival's face icon in network battle mode.
- */
 static const float kBadgeOffsetX[2] = {-35.0f, -51.0f};
 
+/* clENo3D (0x80230400..0x80230644): the player-number badge drawn next to a
+ * rival's face icon in network battle mode. */
 clENo3D::clENo3D(KartDriver *k, int p) {
     kart = k;
     pos.Set(0.0f, 0.0f, 0.0f);

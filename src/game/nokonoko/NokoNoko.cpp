@@ -95,9 +95,8 @@ const char *g_nokoNokoAnimFiles[5] = {
 /* .sdata */
 float g_nokoNokoSpeedScale = 1.0f;
 
-/* NokoNoko::Update (0x80187D2C): walks / turns / falls one NokoNoko, makes it
- * turn back on contact with another NokoNoko, the player or a wall, and keeps
- * it on the ground. */
+/* Walks / turns / falls one NokoNoko, makes it turn back on contact with
+ * another NokoNoko, the player or a wall, and keeps it on the ground. */
 
 /* in reverse: .sbss definitions are emitted last first */
 NokoNoko *g_nokonokoHead;

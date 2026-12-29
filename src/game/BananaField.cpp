@@ -107,8 +107,8 @@ SpawnRow g_bananaSpawnsCourse1[39] = {
 /* .sdata */
 SpawnRow *g_bananaSpawnTables[2] = { g_bananaSpawnsCourse0, g_bananaSpawnsCourse1 };
 
-/* BananaField_TestHitBox (0x80196F60): oriented-box test of a point against the kart
- * matrix, using the per-character half extents in g_bananaKartHalfExtents. */
+/* Oriented-box test of a point against the kart matrix, using the
+ * per-character half extents in g_bananaKartHalfExtents. */
 bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
     const Vec *ext = &g_bananaKartHalfExtents[chara];
     Vec rel;
@@ -192,8 +192,7 @@ BananaField::BananaField(int course) {
     }
 }
 
-/* BananaField::CheckCollision (0x80196C5C): tests each idle banana against the kart
- * and starts its hit animation. */
+/* Tests each idle banana against the kart and starts its hit animation. */
 void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
     Vec pos;
 

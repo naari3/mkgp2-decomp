@@ -1068,11 +1068,10 @@ static const char *const sCupRankTags[3][8] = {
 
 
 /* ---- 0x801D5C88..0x801D5D68 (was PlayerData_IsUraUnlocked.cpp) ---- */
-/* PlayerData_IsUraUnlocked (0x801D5C88..0x801D5D68): 1 when every cup of
- * one cc class has cupRank 4 or more, that is, its fourth round (round 3)
- * cleared, which opens the class's reverse (URA) rounds: FlowCardCheck then
- * counts the URA stars and shows RES_CARDINFO_URA_STAR, RoundResult passes
- * it on as the ura flag. */
+/* 1 when every cup of one cc class has cupRank 4 or more, that is, its fourth
+ * round (round 3) cleared, which opens the class's reverse (URA) rounds:
+ * FlowCardCheck then counts the URA stars and shows RES_CARDINFO_URA_STAR,
+ * RoundResult passes it on as the ura flag. */
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/PlayerData_IsUraUnlocked.h"
 

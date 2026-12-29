@@ -189,8 +189,8 @@ extern "C" {
 #include "game/SpriteHandle.h"
 }
 
-/* TimerDisplay::TimerDisplay (0x80213A64): builds the seven digit/label sprites
- * from one local ResCtrl descriptor, resetting it between sprites. */
+/* Builds the seven digit/label sprites from one local ResCtrl descriptor,
+ * resetting it between sprites. */
 /* The descriptor is reset through a null-checking helper. The check folds
  * away, but it splits the block, so the tens digit stays computed before
  * the reset call instead of being substituted into its use. */
