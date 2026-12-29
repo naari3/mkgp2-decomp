@@ -2,6 +2,7 @@
  * Deferred generation uses reverse source order.
  * clMiyazaki owns its compiler-emitted vtable, base list and RTTI records.
  */
+#include "game/types/SceneLightSlot.h"
 #include "game/clsound/ClSound.h"
 #include "game/DegToRad.h"
 #include "game/InputButtons.h"

@@ -7,6 +7,7 @@
 /* The scene classes under their real names; the inline clACamera dtor makes
  * the unit emit (and the linker fold) clACamera's table, leaving its names at
  * the end of the pool as in the target. */
+#include "game/types/SceneLightSlot.h"
 #include "game/Clamp.h"
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"

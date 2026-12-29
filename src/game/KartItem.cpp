@@ -1973,7 +1973,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
             starLocked = 0;
             klaxonTime = 60.0f;
         }
-        usesLeft = KLAXON_SE_STOPPED + 22;
+        usesLeft = KLAXON_SE_STOPPED + 6;
     } else {
         holdPose = HOLDPOSE_EMPTY;
     }
