@@ -118,6 +118,12 @@ FlowPanel::~FlowPanel() {
     }
 }
 
+inline void FlowPanel::SetTextColor(unsigned int c) {
+    texts[0]->color = c;
+    texts[1]->color = c;
+    texts[2]->color = c;
+}
+
 /* Starts the closing animation (the same as Close). */
 inline void FlowPanel::ClosePanel() {
     if (state != FlowPanel::STATE_CLOSED && state != FlowPanel::STATE_CLOSING) {
@@ -165,18 +171,14 @@ void FlowPanel::Update(bool pressed) {
             /* White with alpha 255*t. */
             unsigned int c = (int)(255.0f * t);
             c = 0xFFFFFF00 | (c & 0xFF);
-            texts[0]->color = c;
-            texts[1]->color = c;
-            texts[2]->color = c;
+            SetTextColor(c);
         }
         if (!frame->IsPlaying()) {
             state = STATE_OPEN;
             timer = 0;
             frame->Release();
             icons[0]->resId = RES_PLATE_BLUE;
-            texts[0]->color = -1;
-            texts[1]->color = -1;
-            texts[2]->color = -1;
+            SetTextColor(-1);
         }
         break;
     case STATE_OPEN:
@@ -195,9 +197,7 @@ void FlowPanel::Update(bool pressed) {
             }
             unsigned int c = (int)(255.0f * t);
             c = 0xFFFFFF00 | (c & 0xFF);
-            texts[0]->color = c;
-            texts[1]->color = c;
-            texts[2]->color = c;
+            SetTextColor(c);
         }
         if (!frame->IsPlaying() || timer >= 20) {
             state = STATE_CLOSED;
