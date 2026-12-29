@@ -1460,23 +1460,21 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
         Vec3c forward; /* sp+0x3c */
         unsigned char flag = 0;
         driftTime += 1.0f / 60.0f;
-        {
-            KartMovement *mv2 = movement.get();
-            forward.Set(mv2->orientation.m[2][0], mv2->orientation.m[2][1], mv2->orientation.m[2][2]);
-            if (mv2->response >= 0.2f) {
+        KartMovement *mv2 = movement.get();
+        forward.Set(mv2->orientation.m[2][0], mv2->orientation.m[2][1], mv2->orientation.m[2][2]);
+        if (mv2->response >= 0.2f) {
+            flag = 1;
+        } else {
+            Vec3c velDir; /* sp+0x30 */
+            Vec3c forwardDir; /* sp+0x24 */
+            velDir.Set(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
+            velDir.y = 0.0f;
+            velDir.Normalize();
+            SetVec(&forwardDir, forward.x, forward.y, forward.z);
+            forwardDir.y = 0.0f;
+            forwardDir.Normalize();
+            if (fabsf(velDir.Cross(forwardDir)) < MTXDegToRad(10.0f)) {
                 flag = 1;
-            } else {
-                Vec3c velDir; /* sp+0x30 */
-                Vec3c forwardDir; /* sp+0x24 */
-                velDir.Set(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
-                velDir.y = 0.0f;
-                velDir.Normalize();
-                SetVec(&forwardDir, forward.x, forward.y, forward.z);
-                forwardDir.y = 0.0f;
-                forwardDir.Normalize();
-                if (fabsf(velDir.Cross(forwardDir)) < MTXDegToRad(10.0f)) {
-                    flag = 1;
-                }
             }
         }
         if (flag == 1) {
@@ -1564,37 +1562,35 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     }
     visual->SetModelMatrix(matrix.v);
     visual->SetSteer(steerInput);
-    {
-        KartMovement *mv3 = movement.get();
-        const unsigned int &terrainL = mv3->terrainL;
-        const unsigned int &terrainR = mv3->terrainR;
-        if (mv3->jumping == 0 && mv3->airborne == 0) {
-            if (stateBlock->damage->IsActive() == 0) {
-                visual->SetTerrainTypes(terrainL, terrainR);
-            }
-            audio.get()->SetSurfaceSE(terrainL, terrainR, movement->CalcSpeedWithCoinBonus(0));
-            if (movement->landed == 1) {
-                visual->ResumeTireEffect(2.3f * airTime);
-                ShakeWheel();
-            }
-            KartMovement *mv4 = movement.get();
-            cond = (mv4->airborne == 1) ? 0 : mv4->yawThresholdExceeded;
-            if (cond == 1) {
-                audio->SetLoopVolume(1.0f);
-                visual->SetTireStrengthAndRate(1.0f, 0.0f);
-            } else {
-                audio->SetLoopVolume(0.0f);
-                visual->SetTireStrengthAndRate(0.0f, 1.0f);
-            }
-        } else {
-            if (stateBlock->damage->IsActive() == 1) {
-                visual->SetTerrainTypes(0, 0);
-            }
-            audio->SetLoopVolume(0.0f);
-            audio->SetSurfaceSE(0, 0, 0.0f);
-            visual->ResetTireStrength(0.0f, 0.0f);
-            visual->SuppressTireEffect();
+    KartMovement *mv3 = movement.get();
+    const unsigned int &terrainL = mv3->terrainL;
+    const unsigned int &terrainR = mv3->terrainR;
+    if (mv3->jumping == 0 && mv3->airborne == 0) {
+        if (stateBlock->damage->IsActive() == 0) {
+            visual->SetTerrainTypes(terrainL, terrainR);
         }
+        audio.get()->SetSurfaceSE(terrainL, terrainR, movement->CalcSpeedWithCoinBonus(0));
+        if (movement->landed == 1) {
+            visual->ResumeTireEffect(2.3f * airTime);
+            ShakeWheel();
+        }
+        KartMovement *mv4 = movement.get();
+        cond = (mv4->airborne == 1) ? 0 : mv4->yawThresholdExceeded;
+        if (cond == 1) {
+            audio->SetLoopVolume(1.0f);
+            visual->SetTireStrengthAndRate(1.0f, 0.0f);
+        } else {
+            audio->SetLoopVolume(0.0f);
+            visual->SetTireStrengthAndRate(0.0f, 1.0f);
+        }
+    } else {
+        if (stateBlock->damage->IsActive() == 1) {
+            visual->SetTerrainTypes(0, 0);
+        }
+        audio->SetLoopVolume(0.0f);
+        audio->SetSurfaceSE(0, 0, 0.0f);
+        visual->ResetTireStrength(0.0f, 0.0f);
+        visual->SuppressTireEffect();
     }
     if (movement->airborne == 1) {
         airTime += 1.0f / 60.0f;
@@ -2047,17 +2043,15 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         if (!driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) {
             Matrix44 mtx;
             mtx.Set(movement->orientation);
-            {
-                Vec3c d; /* sp+0x8 */
-                float x = rm[0][3], y = rm[1][3], z = rm[2][3];
-                d.x = x - mtx.m[3][0];
-                d.y = y - mtx.m[3][1];
-                d.z = z - mtx.m[3][2];
-                if (d.x * mtx.v[0] + d.y * mtx.v[1] + d.z * mtx.v[2] > 0.0f) {
-                    driver->ReactHitL();
-                } else {
-                    driver->ReactHitR();
-                }
+            Vec3c d; /* sp+0x8 */
+            float x = rm[0][3], y = rm[1][3], z = rm[2][3];
+            d.x = x - mtx.m[3][0];
+            d.y = y - mtx.m[3][1];
+            d.z = z - mtx.m[3][2];
+            if (d.x * mtx.v[0] + d.y * mtx.v[1] + d.z * mtx.v[2] > 0.0f) {
+                driver->ReactHitL();
+            } else {
+                driver->ReactHitR();
             }
         }
         unsigned char fresh = 0;

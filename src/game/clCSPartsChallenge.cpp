@@ -91,17 +91,15 @@ clCSPartsChallenge::clCSPartsChallenge() {
     sprite = 0;
     PreloadResource(RES_AWARD_BANNER);
     PreloadResource(RES_INVITE_LETTER);
-    {
-        TextManager tm;
-        tm.SetTexture(GetLangText(LANG_INVITE_CLEARED), Cup_GetName(cup, -1));
-        TexMgr_Apply(&tm);
-        tm.SetTexture(GetLangText(LANG_INVITE_FROM));
-        TexMgr_Apply(&tm);
-        tm.SetTexture(GetLangText(LANG_INVITE_LETTER));
-        TexMgr_Apply(&tm);
-        tm.SetTexture(GetLangText(LANG_INVITE_ARRIVED));
-        TexMgr_Apply(&tm);
-    }
+    TextManager tm;
+    tm.SetTexture(GetLangText(LANG_INVITE_CLEARED), Cup_GetName(cup, -1));
+    TexMgr_Apply(&tm);
+    tm.SetTexture(GetLangText(LANG_INVITE_FROM));
+    TexMgr_Apply(&tm);
+    tm.SetTexture(GetLangText(LANG_INVITE_LETTER));
+    TexMgr_Apply(&tm);
+    tm.SetTexture(GetLangText(LANG_INVITE_ARRIVED));
+    TexMgr_Apply(&tm);
 }
 
 /* Closes the pedal prompt, frees the sprite groups and gives back the

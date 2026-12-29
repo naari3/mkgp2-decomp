@@ -209,107 +209,105 @@ int AnimState::Step() {
     if (entries == 0) {
         return 0;
     }
-    {
-        signed char posCount[3] = { 0 };
-        signed char rotCount[3] = { 0 };
-        signed char scaleCount[3] = { 0 };
+    signed char posCount[3] = { 0 };
+    signed char rotCount[3] = { 0 };
+    signed char scaleCount[3] = { 0 };
 
-        AnimEntry *e = entries;
-        int k = 0;
-        i = 0;
-        valueCount = 0;
-        res = -1;
-        while (e->type != ANIMTRACK_END) {
-            if (e->type == ANIMTRACK_KEYS) {
-                switch (timerOn[i]) {
-                case ANIMTIMER_OFF:
+    AnimEntry *e = entries;
+    int k = 0;
+    i = 0;
+    valueCount = 0;
+    res = -1;
+    while (e->type != ANIMTRACK_END) {
+        if (e->type == ANIMTRACK_KEYS) {
+            switch (timerOn[i]) {
+            case ANIMTIMER_OFF:
+                t = 0.0f;
+                key = 0;
+                break;
+            case ANIMTIMER_ENDED:
+                t = 0.0f;
+                key = keyCount[i] - 1;
+                break;
+            case ANIMTIMER_RUN:
+                timer[i] += speed;
+                n = keyCount[i];
+                for (int m = 0; m < n; m++) {
+                    if ((float)e->ints[m] <= timer[i]) {
+                        key = m;
+                    }
+                }
+                if (n - 1 <= key) {
                     t = 0.0f;
-                    key = 0;
-                    break;
-                case ANIMTIMER_ENDED:
-                    t = 0.0f;
-                    key = keyCount[i] - 1;
-                    break;
-                case ANIMTIMER_RUN:
-                    timer[i] += speed;
-                    n = keyCount[i];
-                    for (int m = 0; m < n; m++) {
-                        if ((float)e->ints[m] <= timer[i]) {
-                            key = m;
-                        }
-                    }
-                    if (n - 1 <= key) {
-                        t = 0.0f;
-                        if (lastKey[i] == -2) {
-                            timerOn[i] = ANIMTIMER_RESTART;
-                        } else {
-                            timerOn[i] = ANIMTIMER_ENDED;
-                        }
+                    if (lastKey[i] == -2) {
+                        timerOn[i] = ANIMTIMER_RESTART;
                     } else {
-                        const int *data = e->ints;
-                        int first = data[key];
-                        t = (timer[i] - (float)first) * (1.0f / (float)(data[key + 1] - first));
+                        timerOn[i] = ANIMTIMER_ENDED;
                     }
-                    break;
-                case ANIMTIMER_RESTART:
-                    timerOn[i] = ANIMTIMER_RUN;
-                    key = 0;
-                    t = timer[i] = 0.0f;
-                    break;
-                }
-                if (res == -1) {
-                    if (timerOn[i] == ANIMTIMER_RUN) {
-                        res = 0;
-                    } else {
-                        res = 1;
-                    }
-                }
-                i++;
-            }
-            if (i == 0) {
-                switch (e->type) {
-                case ANIMTRACK_POS_X:
-                    posCount[0]++;
-                    break;
-                case ANIMTRACK_POS_Y:
-                    posCount[1]++;
-                    break;
-                case ANIMTRACK_POS_Z:
-                    posCount[2]++;
-                    break;
-                case ANIMTRACK_ROT_X:
-                    rotCount[0]++;
-                    break;
-                case ANIMTRACK_ROT_Y:
-                    rotCount[1]++;
-                    break;
-                case ANIMTRACK_ROT_Z:
-                    rotCount[2]++;
-                    break;
-                case ANIMTRACK_SCALE_X:
-                    scaleCount[0]++;
-                    break;
-                case ANIMTRACK_SCALE_Y:
-                    scaleCount[1]++;
-                    break;
-                case ANIMTRACK_SCALE_Z:
-                    scaleCount[2]++;
-                    break;
-                case ANIMTRACK_VALUE:
-                    valueCount++;
-                    break;
-                }
-            } else if (e->type != ANIMTRACK_VALUE4) {
-                if (e->type == ANIMTRACK_CURRENT) {
-                    current = e->ints[key];
                 } else {
-                    Apply(e, e->type, key, t, posCount, rotCount, scaleCount, &valueCount);
+                    const int *data = e->ints;
+                    int first = data[key];
+                    t = (timer[i] - (float)first) * (1.0f / (float)(data[key + 1] - first));
+                }
+                break;
+            case ANIMTIMER_RESTART:
+                timerOn[i] = ANIMTIMER_RUN;
+                key = 0;
+                t = timer[i] = 0.0f;
+                break;
+            }
+            if (res == -1) {
+                if (timerOn[i] == ANIMTIMER_RUN) {
+                    res = 0;
+                } else {
+                    res = 1;
                 }
             }
-            k++;
-            /* The address is computed as a 32-bit integer, as in the target. */
-            e = (AnimEntry *)((unsigned int)entries + k * sizeof(AnimEntry));
+            i++;
         }
+        if (i == 0) {
+            switch (e->type) {
+            case ANIMTRACK_POS_X:
+                posCount[0]++;
+                break;
+            case ANIMTRACK_POS_Y:
+                posCount[1]++;
+                break;
+            case ANIMTRACK_POS_Z:
+                posCount[2]++;
+                break;
+            case ANIMTRACK_ROT_X:
+                rotCount[0]++;
+                break;
+            case ANIMTRACK_ROT_Y:
+                rotCount[1]++;
+                break;
+            case ANIMTRACK_ROT_Z:
+                rotCount[2]++;
+                break;
+            case ANIMTRACK_SCALE_X:
+                scaleCount[0]++;
+                break;
+            case ANIMTRACK_SCALE_Y:
+                scaleCount[1]++;
+                break;
+            case ANIMTRACK_SCALE_Z:
+                scaleCount[2]++;
+                break;
+            case ANIMTRACK_VALUE:
+                valueCount++;
+                break;
+            }
+        } else if (e->type != ANIMTRACK_VALUE4) {
+            if (e->type == ANIMTRACK_CURRENT) {
+                current = e->ints[key];
+            } else {
+                Apply(e, e->type, key, t, posCount, rotCount, scaleCount, &valueCount);
+            }
+        }
+        k++;
+        /* The address is computed as a 32-bit integer, as in the target. */
+        e = (AnimEntry *)((unsigned int)entries + k * sizeof(AnimEntry));
     }
     return res != 0;
 }

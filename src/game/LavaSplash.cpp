@@ -199,16 +199,14 @@ void clLavaSplash::Draw() {
             fluidOut->RenderJObjTree(7);
         }
     }
-    {
-        GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), RENDER_XLU, 1);
+    GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), RENDER_XLU, 1);
 
-        for (b = bursts; b <= &bursts[29]; b++) {
-            if (b->visible) {
-                for (int j = 0; j < 10; j++) {
-                    PSMTXScale(m, b->sparks[j].scale, b->sparks[j].scale, b->sparks[j].scale);
-                    Mtx_SetTranslation(m, b->sparks[j].pos);
-                    ch.PushTransform(m);
-                }
+    for (b = bursts; b <= &bursts[29]; b++) {
+        if (b->visible) {
+            for (int j = 0; j < 10; j++) {
+                PSMTXScale(m, b->sparks[j].scale, b->sparks[j].scale, b->sparks[j].scale);
+                Mtx_SetTranslation(m, b->sparks[j].pos);
+                ch.PushTransform(m);
             }
         }
     }

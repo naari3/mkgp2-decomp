@@ -559,11 +559,9 @@ void LegacyCardData::InitDefaults(unsigned char applyVolume) {
     memset(this, 0, 0xC);
     ura = 0;
     camera = 1;
-    {
-        unsigned char *item = items;
-        for (int i = 0; i < 12; i++) {
-            *item++ = 1;
-        }
+    unsigned char *item = items;
+    for (int i = 0; i < 12; i++) {
+        *item++ = 1;
     }
     items[23] = 1;
     items[22] = 1;

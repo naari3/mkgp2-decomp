@@ -480,10 +480,8 @@ int clMiyazaki_MenuCallback(int msg, void *, int cursor, int, unsigned int value
             g_miyazakiViewerFilter=0;
             g_miyazakiAccelHeldFrames=0;
             g_miyazakiBrakeHeldFrames=0;
-            {
-                Menu *streamMenu;
-                if (ListStreamFiles(streamMenu)) SceneLights_Init();
-            }
+            Menu *streamMenu;
+            if (ListStreamFiles(streamMenu)) SceneLights_Init();
             break;
         case MAINMENU_CONSOLE:
             OpenCharacterConsole(value,menu);
@@ -574,12 +572,10 @@ static inline void SoundMenuDraw() {
     DbgConsole_Printf(g_dbgMenuX+15,g_dbgMenuY+5,"+--------------------+");
     DbgConsole_Printf(g_dbgMenuX+16,g_dbgMenuY+3," Volume:%d",g_miyazakiSoundVolume);
     DbgConsole_Printf(g_dbgMenuX+16,g_dbgMenuY+4," Pitch :%d",g_miyazakiSoundPitch);
-    {
-        int line=g_miyazakiSoundParamLine;
-        int y=g_dbgMenuY;
-        int x=g_dbgMenuX;
-        DbgConsole_Printf(x+16,line+(y+3),">");
-    }
+    int line=g_miyazakiSoundParamLine;
+    int y=g_dbgMenuY;
+    int x=g_dbgMenuX;
+    DbgConsole_Printf(x+16,line+(y+3),">");
     {
         Menu *m=g_dbgMenuTop;
         int x=g_dbgMenuX;

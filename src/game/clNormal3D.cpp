@@ -466,17 +466,13 @@ int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
     if (!source) {
         if (frame>=0.0f) this->frame=frame;
         { ScopedTimer timer(METRIC_YAMANA); Attach(row); }
-        {
-            ScopedTimer timer(METRIC_MIYAZAKI);
-            RequestJointAnims(this->frame);
-        }
+        ScopedTimer timer(METRIC_MIYAZAKI);
+        RequestJointAnims(this->frame);
     } else {
         if (frame>=0.0f) source->frame=frame;
         { ScopedTimer timer(METRIC_YAMANA); Attach(source->row); }
-        {
-            ScopedTimer timer(METRIC_MIYAZAKI);
-            RequestJointAnims(source->frame);
-        }
+        ScopedTimer timer(METRIC_MIYAZAKI);
+        RequestJointAnims(source->frame);
     }
     {
         ScopedTimer timer(METRIC_MIYOSHI);

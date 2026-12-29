@@ -204,10 +204,8 @@ void Effect_WarioGas_Update(DrawEffect *self) {
         return;
     }
     KartDriver_ReadMatrix(matrix, self->work.driver);
-    {
-        Vec offset = { 0.0f, 10.0f, -10.0f };
-        Mtx44_TransformVec3(&self->pos, matrix, offset);
-    }
+    Vec offset = { 0.0f, 10.0f, -10.0f };
+    Mtx44_TransformVec3(&self->pos, matrix, offset);
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
@@ -301,45 +299,43 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
     DrawEffect *child;
 
     Mtx44_GetTranslation_RowMajor(&translation, source);
-    {
-        RingVec scales = { { 0.8f, 0.6f, 0.4f } };
-        RingVec offsets = { { 0.0f, DEG_TO_RAD(30.0f), DEG_TO_RAD(50.0f) } };
-        float signs[2] = { -1.0f, 1.0f };
-        DrawEffectWork *ring = &work;
-        Vec3_Copy(&pos, &translation);
-        rot.y = angle;
-        this->scale = scale;
-        slot.alpha = opacity;
-        Angle_TurnBy(ring->turn.yaw, 5.0f);
-        for (int i = 0; i < 6; ++i) {
-            if (ring->children[i]) {
-                switch (ring->flags[0]) {
-                case 0:
-                    orientation = Angle_Wrap(
-                        (ring->turn.yaw - offsets.value[i % 3]) * (tilt = signs[i / 3]) + rot.y);
-                    tilt *= DEG_TO_RAD(10.0f) * sinf(2.0f * orientation);
-                    break;
-                case 1:
-                    orientation = Angle_Wrap(
-                        (DEG_TO_RAD(90.0f) * (tilt = signs[i / 3]) + rot.y) - 1.5f * offsets.value[i % 3]);
-                    tilt *= DEG_TO_RAD(10.0f) * sinf(2.0f * orientation);
-                    break;
-                }
-                child = ring->children[i];
-                Vec3_Set(&childPos, 0.0f, 0.0f, 4.0f);
-                Vec3_Scale(this->scale, &childPos, &childPos);
-                Vec2_RotateX(&childPos, &childPos, tilt);
-                Vec2_RotateY(&childPos, &childPos, orientation);
-                childPos.y += -1.5f * this->scale;
-                Vec3_Copy(&child->work.offset, &child->work.origin);
-                Vec3_Copy(&child->work.origin, &childPos);
-                Vec3_Add_DestFirst(&childPos, &pos, &childPos);
-                Vec3_Copy(&ring->children[i]->pos, &childPos);
-                ring->children[i]->scale = 1.1f * (this->scale * scales.value[i % 3]);
-                ring->children[i]->slot.alpha = slot.alpha;
-                DrawEffect_PlaceSlotUnturned(ring->children[i]);
-                ring->children[i]->slot.visible = 1;
+    RingVec scales = { { 0.8f, 0.6f, 0.4f } };
+    RingVec offsets = { { 0.0f, DEG_TO_RAD(30.0f), DEG_TO_RAD(50.0f) } };
+    float signs[2] = { -1.0f, 1.0f };
+    DrawEffectWork *ring = &work;
+    Vec3_Copy(&pos, &translation);
+    rot.y = angle;
+    this->scale = scale;
+    slot.alpha = opacity;
+    Angle_TurnBy(ring->turn.yaw, 5.0f);
+    for (int i = 0; i < 6; ++i) {
+        if (ring->children[i]) {
+            switch (ring->flags[0]) {
+            case 0:
+                orientation = Angle_Wrap(
+                    (ring->turn.yaw - offsets.value[i % 3]) * (tilt = signs[i / 3]) + rot.y);
+                tilt *= DEG_TO_RAD(10.0f) * sinf(2.0f * orientation);
+                break;
+            case 1:
+                orientation = Angle_Wrap(
+                    (DEG_TO_RAD(90.0f) * (tilt = signs[i / 3]) + rot.y) - 1.5f * offsets.value[i % 3]);
+                tilt *= DEG_TO_RAD(10.0f) * sinf(2.0f * orientation);
+                break;
             }
+            child = ring->children[i];
+            Vec3_Set(&childPos, 0.0f, 0.0f, 4.0f);
+            Vec3_Scale(this->scale, &childPos, &childPos);
+            Vec2_RotateX(&childPos, &childPos, tilt);
+            Vec2_RotateY(&childPos, &childPos, orientation);
+            childPos.y += -1.5f * this->scale;
+            Vec3_Copy(&child->work.offset, &child->work.origin);
+            Vec3_Copy(&child->work.origin, &childPos);
+            Vec3_Add_DestFirst(&childPos, &pos, &childPos);
+            Vec3_Copy(&ring->children[i]->pos, &childPos);
+            ring->children[i]->scale = 1.1f * (this->scale * scales.value[i % 3]);
+            ring->children[i]->slot.alpha = slot.alpha;
+            DrawEffect_PlaceSlotUnturned(ring->children[i]);
+            ring->children[i]->slot.visible = 1;
         }
     }
 }
@@ -472,12 +468,10 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
         puff->work.puff.reach += 0.5f;
         Vec3_Add_DestFirst(&anchor, &pos, &puff->work.offset);
         Vec3_Subtract_DestFirst(&offset, &puff->pos, &anchor);
-        {
-            float mag = Vec3_Magnitude(&offset);
-            if (puff->work.puff.reach < mag) {
-                Vec3_Scale(1.0f / mag * puff->work.puff.reach, &offset, &offset);
-                Vec3_Add_DestFirst(&puff->pos, &anchor, &offset);
-            }
+        float mag = Vec3_Magnitude(&offset);
+        if (puff->work.puff.reach < mag) {
+            Vec3_Scale(1.0f / mag * puff->work.puff.reach, &offset, &offset);
+            Vec3_Add_DestFirst(&puff->pos, &anchor, &offset);
         }
         puff->scale += 0.05f;
         if (puff->work.timers[0] == 0) {
@@ -592,10 +586,8 @@ void Effect_OilPool_Update(DrawEffect *self) {
         }
         if (1.0f != self->work.splash.t) {
             Float_StepUp(&self->work.splash.t, 0.01f, 1.0f);
-            {
-                float grow = sinf(DEG_TO_RAD(90.0f * self->work.splash.t));
-                self->scale = 4.5f * grow;
-            }
+            float grow = sinf(DEG_TO_RAD(90.0f * self->work.splash.t));
+            self->scale = 4.5f * grow;
             dirty = 1;
         }
         switch (self->finished) {
@@ -779,34 +771,32 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                     lineFactor = 10.0f;
                     break;
                 }
-                {
-                    ChildOffsets offs = { { -1.0f, -1.0f, -1.0f } };
-                    Vec3_Subtract_DestFirst(&dir, &this->pos, &g_drawEffectCamera.eye);
-                    len = Vec3_Magnitude(&dir);
-                    len = 1.0f / len;
-                    Vec3_Scale(ChildLineScale(len, offs.v[i], CH->scale, lineFactor), &dir, &dir);
-                    Vec3_Add_DestFirst(&CH->pos, &this->pos, &dir);
-                    if (i != 0) {
-                        float phase = CH->work.ramp.t;
-                        phase += 1.0f / 120.0f;
-                        if (1.0f < phase) {
-                            phase = 0.0f;
-                            CH->rot.z = Rand_Angle(-180.0f, 180.0f);
-                        }
-                        CH->work.ramp.t = phase;
-                        CH->pos.y += riseHeight * phase + -1.0f;
-                        CH->rot.z = Angle_Wrap(DEG_TO_RAD(0.375f) + CH->rot.z);
-                        float wave = sinf(DEG_TO_RAD(360.0f * phase + 270.0f));
-                        CH->slot.alpha *= ((1.0f + wave) / 2.0f);
+                ChildOffsets offs = { { -1.0f, -1.0f, -1.0f } };
+                Vec3_Subtract_DestFirst(&dir, &this->pos, &g_drawEffectCamera.eye);
+                len = Vec3_Magnitude(&dir);
+                len = 1.0f / len;
+                Vec3_Scale(ChildLineScale(len, offs.v[i], CH->scale, lineFactor), &dir, &dir);
+                Vec3_Add_DestFirst(&CH->pos, &this->pos, &dir);
+                if (i != 0) {
+                    float phase = CH->work.ramp.t;
+                    phase += 1.0f / 120.0f;
+                    if (1.0f < phase) {
+                        phase = 0.0f;
+                        CH->rot.z = Rand_Angle(-180.0f, 180.0f);
                     }
-                    if (i != 0) {
-                        CH->slot.alpha = 0.0f;
-                    }
-                    CH->slot.SetPositionFromVec(CH->pos);
-                    CH->slot.SetRotationZ(CH->rot.z);
-                    CH->slot.SetScaleUniform(CH->scale);
-                    CH->slot.visible = 1;
+                    CH->work.ramp.t = phase;
+                    CH->pos.y += riseHeight * phase + -1.0f;
+                    CH->rot.z = Angle_Wrap(DEG_TO_RAD(0.375f) + CH->rot.z);
+                    float wave = sinf(DEG_TO_RAD(360.0f * phase + 270.0f));
+                    CH->slot.alpha *= ((1.0f + wave) / 2.0f);
                 }
+                if (i != 0) {
+                    CH->slot.alpha = 0.0f;
+                }
+                CH->slot.SetPositionFromVec(CH->pos);
+                CH->slot.SetRotationZ(CH->rot.z);
+                CH->slot.SetScaleUniform(CH->scale);
+                CH->slot.visible = 1;
             }
         }
     }

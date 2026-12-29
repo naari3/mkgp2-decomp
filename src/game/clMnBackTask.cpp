@@ -167,10 +167,8 @@ void clMnBackTask::Update() {
         }
         ccClass = cc;
     }
-    {
-        clNormal3D *m = model1.get();
-        m->SetModelAlpha(fade->Value());
-    }
+    clNormal3D *m = model1.get();
+    m->SetModelAlpha(fade->Value());
     model0->Exec();
     model1->Exec();
     model0->DriveAnimMatrix();
@@ -213,11 +211,9 @@ void clMnHandleFont::Draw() {
     int col = fade->Value() | ~0xFF;
     ctrl.Clear();
     ctrl.resId = RES_SEL_CAPTION_SELECT;
-    {
-        float px = 60.0f * s + x;
-        float py = -4.0f * s + y;
-        ctrl.Show(px, py);
-    }
+    float px = 60.0f * s + x;
+    float py = -4.0f * s + y;
+    ctrl.Show(px, py);
     ctrl.SetScale(s);
     ctrl.SetColor(col);
     ctrl.DrawOnce(layer);
@@ -584,67 +580,63 @@ void clMnPedalSprTask::Update() {
         }
         break;
     }
-    {
-        ResCtrl ctrl;
-        float s = scale->Value();
-        int col;
-        ctrl.Clear();
-        ctrl.resId = res;
-        ctrl.Show(x, y);
-        ctrl.SetScale(s);
-        ctrl.DrawOnce(layer);
-        switch (count) {
-        case 18:
-            resId = RES_SEL_PEDALS_ACCEL_LIT;
-            fade->Set(0, 255, 12);
+    ResCtrl ctrl;
+    float s = scale->Value();
+    int col;
+    ctrl.Clear();
+    ctrl.resId = res;
+    ctrl.Show(x, y);
+    ctrl.SetScale(s);
+    ctrl.DrawOnce(layer);
+    switch (count) {
+    case 18:
+        resId = RES_SEL_PEDALS_ACCEL_LIT;
+        fade->Set(0, 255, 12);
+        break;
+    case 78:
+        resId = RES_SEL_PEDALS_BRAKE_LIT;
+        fade->Set(0, 255, 12);
+        break;
+    }
+    col = fade->Value() | ~0xFF;
+    ctrl.Clear();
+    ctrl.resId = resId;
+    ctrl.Show(x, y);
+    ctrl.SetScale(s);
+    ctrl.SetColor(col);
+    ctrl.DrawOnce(layer);
+    partA->SetPos(x, y);
+    partB->SetPos(x, y);
+    partA->mul = s;
+    partB->mul = s;
+    partA->Draw();
+    partB->Draw();
+    fade->Step();
+    if (fade->Done() && fade->Value() == 0xFF) {
+        fade->Set(255, 0, 14);
+    }
+    scale->Step();
+    if (scale->Done()) {
+        switch (state) {
+        case STATE_OPENING:
+            state = STATE_OPEN;
             break;
-        case 78:
-            resId = RES_SEL_PEDALS_BRAKE_LIT;
-            fade->Set(0, 255, 12);
+        case STATE_OPEN:
             break;
-        }
-        col = fade->Value() | ~0xFF;
-        ctrl.Clear();
-        ctrl.resId = resId;
-        ctrl.Show(x, y);
-        ctrl.SetScale(s);
-        ctrl.SetColor(col);
-        ctrl.DrawOnce(layer);
-        partA->SetPos(x, y);
-        partB->SetPos(x, y);
-        partA->mul = s;
-        partB->mul = s;
-        partA->Draw();
-        partB->Draw();
-        fade->Step();
-        if (fade->Done() && fade->Value() == 0xFF) {
-            fade->Set(255, 0, 14);
-        }
-        scale->Step();
-        if (scale->Done()) {
-            switch (state) {
-            case STATE_OPENING:
-                state = STATE_OPEN;
-                break;
-            case STATE_OPEN:
-                break;
-            case STATE_CLOSING:
-                finishState = 1;
-                state = STATE_CLOSED;
-                break;
-            }
+        case STATE_CLOSING:
+            finishState = 1;
+            state = STATE_CLOSED;
+            break;
         }
     }
-    {
-        int limit = 60;
-        counter++;
-        int c = counter;
-        if (type == PEDALS_CANCEL || type == PEDALS_BACK || type == PEDALS_ERASE) {
-            limit = 120;
-        }
-        if (c >= limit) {
-            counter = 0;
-        }
+    int limit = 60;
+    counter++;
+    int c = counter;
+    if (type == PEDALS_CANCEL || type == PEDALS_BACK || type == PEDALS_ERASE) {
+        limit = 120;
+    }
+    if (c >= limit) {
+        counter = 0;
     }
 }
 
@@ -663,11 +655,9 @@ void clMnTimeNumSpr::Update() {
     int d = Fraction_GetDigit(seconds, 1);
     ctrl.Clear();
     ctrl.resId = kCountdownDigitResIds[d];
-    {
-        float px = kCountdownDigitOffsets[0].x * s + x;
-        float py = kCountdownDigitOffsets[0].y * s + y;
-        ctrl.Show(px, py);
-    }
+    float px = kCountdownDigitOffsets[0].x * s + x;
+    float py = kCountdownDigitOffsets[0].y * s + y;
+    ctrl.Show(px, py);
     ctrl.SetScale(s);
     ctrl.SetColor(col);
     ctrl.DrawOnce(layer);

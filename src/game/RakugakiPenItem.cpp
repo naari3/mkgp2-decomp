@@ -105,10 +105,8 @@ void Item_Tick_RakugakiPen(ItemObject *item) {
     }
 
     Item_Move(item);
-    {
-        Vec pos, rot;
-        item->sprite.SetTransform(item->position, item->rotation, item->scale);
-    }
+    Vec pos, rot;
+    item->sprite.SetTransform(item->position, item->rotation, item->scale);
     ItemObject_TickTimers(work->timers);
 }
 

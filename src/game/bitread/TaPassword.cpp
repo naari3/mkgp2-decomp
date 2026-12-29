@@ -176,12 +176,10 @@ extern "C" void TaPassword_Build(const unsigned short *name, int chara, int kart
     unsigned char schedule = seed % 6;
     ShufflePacked(schedule);
     unsigned char rotation = seed % 5;
-    {
-        unsigned char *p = g_taPasswordBits;
-        for (int i = 1; i < 24; i++) {
-            unsigned short value = p[i] << rotation;
-            p[i] = (value | ((value & 0x3E0) >> 5)) & 31;
-        }
+    unsigned char *p = g_taPasswordBits;
+    for (int i = 1; i < 24; i++) {
+        unsigned short value = p[i] << rotation;
+        p[i] = (value | ((value & 0x3E0) >> 5)) & 31;
     }
     WriteField(23, rotation);
     WriteField(24, schedule);

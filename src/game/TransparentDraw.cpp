@@ -71,13 +71,11 @@ int SceneLights_SelectNearest() {
 
     g_sceneLightsHead = 0;
 
-    {
-        for (int n = 0; n < SCENE_LIGHT_SLOTS; n++) {
-            if (g_sceneLightSlots[n].owner != -1 && g_sceneLightSlots[n].state == SCENELIGHT_AMBIENT) {
-                g_sceneLightsHead = g_sceneLightSlots[n].entry->handle;
-                chain = g_sceneLightsHead;
-                break;
-            }
+    for (int n = 0; n < SCENE_LIGHT_SLOTS; n++) {
+        if (g_sceneLightSlots[n].owner != -1 && g_sceneLightSlots[n].state == SCENELIGHT_AMBIENT) {
+            g_sceneLightsHead = g_sceneLightSlots[n].entry->handle;
+            chain = g_sceneLightsHead;
+            break;
         }
     }
 
@@ -108,23 +106,21 @@ int SceneLights_SelectNearest() {
         }
     }
 
-    {
-        for (int k = 0; k < SCENE_LIGHT_SLOTS - 1; k++) {
-            SceneLightSlot *a = &g_sceneLightSlots[k];
-            if (a->rank != -1) {
-                if (a->state == SCENELIGHT_LOCAL_2 || a->state == SCENELIGHT_LOCAL_3 || a->state == SCENELIGHT_LOCAL) {
-                    for (int j = k + 1; j < SCENE_LIGHT_SLOTS; j++) {
-                        if (g_sceneLightSlots[j].rank != -1) {
-                            if (a->dist > g_sceneLightSlots[j].dist) {
-                                a->rank++;
-                            } else {
-                                g_sceneLightSlots[j].rank++;
-                            }
+    for (int k = 0; k < SCENE_LIGHT_SLOTS - 1; k++) {
+        SceneLightSlot *a = &g_sceneLightSlots[k];
+        if (a->rank != -1) {
+            if (a->state == SCENELIGHT_LOCAL_2 || a->state == SCENELIGHT_LOCAL_3 || a->state == SCENELIGHT_LOCAL) {
+                for (int j = k + 1; j < SCENE_LIGHT_SLOTS; j++) {
+                    if (g_sceneLightSlots[j].rank != -1) {
+                        if (a->dist > g_sceneLightSlots[j].dist) {
+                            a->rank++;
+                        } else {
+                            g_sceneLightSlots[j].rank++;
                         }
                     }
-                } else {
-                    a->rank = -1;
                 }
+            } else {
+                a->rank = -1;
             }
         }
     }
@@ -137,19 +133,17 @@ int SceneLights_SelectNearest() {
         }
     }
 
-    {
-        int count = 1;
-        for (int order = 0; order < 7; order++) {
-            if (order >= count) {
+    int count = 1;
+    for (int order = 0; order < 7; order++) {
+        if (order >= count) {
+            break;
+        }
+        for (int i = 0; i < SCENE_LIGHT_SLOTS; i++) {
+            if (g_sceneLightSlots[i].owner != -1 && order == g_sceneLightSlots[i].rank) {
+                count++;
+                chain->next = g_sceneLightSlots[i].entry->handle;
+                chain = g_sceneLightSlots[i].entry->handle;
                 break;
-            }
-            for (int i = 0; i < SCENE_LIGHT_SLOTS; i++) {
-                if (g_sceneLightSlots[i].owner != -1 && order == g_sceneLightSlots[i].rank) {
-                    count++;
-                    chain->next = g_sceneLightSlots[i].entry->handle;
-                    chain = g_sceneLightSlots[i].entry->handle;
-                    break;
-                }
             }
         }
     }

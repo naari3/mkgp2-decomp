@@ -315,17 +315,15 @@ void clMrrItem::Draw(unsigned char visible) {
             burst = 0;
         }
     }
-    {
-        float size = scale * zoom->Value();
-        r.Clear();
-        r.resId = RES_CP_ROUND_FRAME;
-        offset *= scale;
-        r.Show(x, y + offset);
-        r.SetScale(size);
-        r.SetColor(MaskColor(alpha->Value()));
-        if (visible) {
-            r.DrawOnce(layer);
-        }
+    float size = scale * zoom->Value();
+    r.Clear();
+    r.resId = RES_CP_ROUND_FRAME;
+    offset *= scale;
+    r.Show(x, y + offset);
+    r.SetScale(size);
+    r.SetColor(MaskColor(alpha->Value()));
+    if (visible) {
+        r.DrawOnce(layer);
     }
     {
         float size = scale * this->size->Value();

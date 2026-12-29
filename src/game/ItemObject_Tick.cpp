@@ -1224,15 +1224,13 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     sub->offset.y += 0.15f;
     float h = Vec3_HorizontalMagnitude(&sub->offset);
     Vec3_ScaleXZ(&sub->offset, &sub->offset, 1.0f / h);
-    {
-        if (self->step == FAIRY_SPIRAL_OUT) {
-            h += 0.15f;
-        } else {
-            h -= 0.1f;
-        }
-        Vec *p = &sub->offset;
-        Vec3_ScaleXZ(p, p, h);
+    if (self->step == FAIRY_SPIRAL_OUT) {
+        h += 0.15f;
+    } else {
+        h -= 0.1f;
     }
+    Vec *p = &sub->offset;
+    Vec3_ScaleXZ(p, p, h);
     Vec2_RotateY(&sub->offset, &sub->offset, DEG_TO_RAD(10.0f));
     sub->u14.angle += DEG_TO_RAD(10.0f);
     if (sub->driver != 0) {
@@ -1311,22 +1309,18 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     if (self->sprite.alpha < 0.0f) {
         self->sprite.alpha = 0.0f;
     }
-    {
-        float span = w->angleStart - DEG_TO_RAD(180.0f);
-        t = (span - (w->u14.angle - DEG_TO_RAD(180.0f))) / span;
-    }
+    float span = w->angleStart - DEG_TO_RAD(180.0f);
+    t = (span - (w->u14.angle - DEG_TO_RAD(180.0f))) / span;
     if (1.0f < t) {
         t = 1.0f;
     }
-    {
-        float radius = 5.0f * w->driver->GetItemSizeFactor();
-        float len = Vec3_HorizontalMagnitude(&w->offset);
-        Vec3_ScaleXZ(&w->offset, &w->offset, 1.0f / len);
-        u = 1.0f - t;
-        Vec3_ScaleXZ(&w->offset, &w->offset, radius * t + len * u);
-        radius = 3.0f * w->driver->GetItemSizeFactor();
-        w->offset.y = radius * t + w->offset.y * u;
-    }
+    float radius = 5.0f * w->driver->GetItemSizeFactor();
+    float len = Vec3_HorizontalMagnitude(&w->offset);
+    Vec3_ScaleXZ(&w->offset, &w->offset, 1.0f / len);
+    u = 1.0f - t;
+    Vec3_ScaleXZ(&w->offset, &w->offset, radius * t + len * u);
+    radius = 3.0f * w->driver->GetItemSizeFactor();
+    w->offset.y = radius * t + w->offset.y * u;
     if (w->driver != 0) {
         float m[4][4];
         KartDriver_ReadMatrix(m, w->driver);

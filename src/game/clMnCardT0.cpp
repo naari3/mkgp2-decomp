@@ -100,10 +100,8 @@ void clMnCardT0::Start() {
      * r30), where a plain local is replaced by get()'s temporary, which is
      * numbered above mode (docs/thread_tips.md, "A const local is not
      * replaced by the value it copies"). */
-    {
-        clMnTaskManager *const tasks = seq.get();
-        tasks->Add(clMnTimeSprTask_Create(0, TASK_TIMER), 0);
-    }
+    clMnTaskManager *const tasks = seq.get();
+    tasks->Add(clMnTimeSprTask_Create(0, TASK_TIMER), 0);
     clMnTaskInterface *p = seq->Find(TASK_TIMER);
     if (p != 0) {
         dynamic_cast<clMnTimeSprTask *>(p)->SetTimer(g_cardMenuTimeouts[0] + 1);

@@ -221,11 +221,9 @@ clGameSingle::clGameSingle() {
     heap = HeapStats_DumpForTag("player car", heap);
     ProcessSystemTick("OK Player car");
     SetPlayerCarObject(g_carObjects[0]);
-    {
-        float *m = g_carObjects[0]->GetTransformMatrix();
-        g_pathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0],
-                                        g_carObjects[0]->GetDriver(), &m[12], &m[13], &m[14]);
-    }
+    float *m = g_carObjects[0]->GetTransformMatrix();
+    g_pathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0],
+                                    g_carObjects[0]->GetDriver(), &m[12], &m[13], &m[14]);
     heap = HeapStats_DumpForTag("center", heap);
     lakitu = new LakituStart("jyugemu_start.dat", g_playerKartSlot);
     lakitu->SetCountdownHoldFrames(10000);
@@ -236,13 +234,11 @@ clGameSingle::clGameSingle() {
     heap = HeapStats_DumpForTag("jugemu camera", heap);
     g_lakituDropOrderIssued = 0;
     ProcessSystemTick("OK jugemu & etc!!");
-    {
-        float x;
-        float y;
-        scene->GetPerspective(&x, &y);
-        x += 10.0f;
-        scene->SetPerspective(x, y);
-    }
+    float x;
+    float y;
+    scene->GetPerspective(&x, &y);
+    x += 10.0f;
+    scene->SetPerspective(x, y);
     scene->SetFarClip(GetCourseFarPlane());
     g_lakituStartAnimDone = 0;
     coll = new clObjCollChecker;
@@ -339,10 +335,8 @@ clGameSingle::clGameSingle() {
     long long t = OSGetTime();
     g_prevFrameTimestampLo = (unsigned int)t;
     g_prevFrameTimestampHi = (unsigned int)(t >> 32);
-    {
-        int texSize = TEXPalette_GetTotalLoadedSize();
-        DebugPrintf("spr size is %d\n", texSize);
-    }
+    int texSize = TEXPalette_GetTotalLoadedSize();
+    DebugPrintf("spr size is %d\n", texSize);
     ProcessSystemTick("OK live setting");
     g_raceRewardItem = CardReward_GetItem();
     overlay = new ItemShowcase(0x168);

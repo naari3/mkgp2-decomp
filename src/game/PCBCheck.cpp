@@ -1287,11 +1287,9 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
                 if (slot->secondary->PollRecvComplete() > 0) {
                     PCBCheck_HandleMessages(i);
                 }
-                {
-                    int next = (slot->readIndex + 1) % 64;
-                    if (next != slot->writeIndex) {
-                        slot->readIndex = next;
-                    }
+                int next = (slot->readIndex + 1) % 64;
+                if (next != slot->writeIndex) {
+                    slot->readIndex = next;
                 }
                 if (g_isCommHost == 1) {
                     int cursor;

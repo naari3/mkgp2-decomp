@@ -100,11 +100,9 @@ int clFlowEntryBT::Update() {
     }
     sync = PcbSyncTable_GetMyValue();
     FlowTimer_Set(sync);
-    {
-        float s = sync;
-        if (s < 6.0f && fade != 0) {
-            fade->SetAnimTime(6.0f - s);
-        }
+    float s = sync;
+    if (s < 6.0f && fade != 0) {
+        fade->SetAnimTime(6.0f - s);
     }
     if (icon != 0) {
         icon->AdvanceAnim(0.0165f);

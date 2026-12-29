@@ -363,11 +363,9 @@ void clMnPopup::Update() {
     ctrls[0].SetColor(fade->Value());
     float off = 10.0f * s;
     ctrls[1].SetScaleXY(sx, sy);
-    {
-        float px = x + off;
-        float py = y + off;
-        ctrls[1].Show(px, py);
-    }
+    float px = x + off;
+    float py = y + off;
+    ctrls[1].Show(px, py);
     ctrls[2].SetScale(s);
     {
         float px = x;

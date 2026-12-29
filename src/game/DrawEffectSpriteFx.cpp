@@ -388,12 +388,10 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
         break;
     }
 
-    {
-        Vec pos;
-        ScreenToWorld(&pos, self->position);
-        float sc = 0.02f * self->scale;
-        self->sprite.SetTransform(pos, self->rotation, sc);
-    }
+    Vec pos;
+    ScreenToWorld(&pos, self->position);
+    float sc = 0.02f * self->scale;
+    self->sprite.SetTransform(pos, self->rotation, sc);
     DrawEffect_TickTimers(w->timers);
 }
 
@@ -591,17 +589,15 @@ void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
         ring.phaseSin /= 30.0f;
         ring.phaseSin = sinf(DEG_TO_RAD(360.0f) * ring.phaseSin);
 
-        {
-            float stag[3] = { 0.0f, 15.0f, 30.0f };
+        float stag[3] = { 0.0f, 15.0f, 30.0f };
 
-            for (int i = 0; i < 3; ++i) {
-                ring.phases[i] = ring.masterPhase + stag[i];
-                while (45.0f < ring.phases[i]) {
-                    ring.phases[i] -= 45.0f;
-                }
-                ring.phases[i] /= 45.0f;
-                ring.phases[i] = 1.5f * (1.0f - ring.phases[i]);
+        for (int i = 0; i < 3; ++i) {
+            ring.phases[i] = ring.masterPhase + stag[i];
+            while (45.0f < ring.phases[i]) {
+                ring.phases[i] -= 45.0f;
             }
+            ring.phases[i] /= 45.0f;
+            ring.phases[i] = 1.5f * (1.0f - ring.phases[i]);
         }
     }
 }
@@ -666,30 +662,28 @@ void Effect_MagnetRing_Draw(DrawEffect *self) {
 static void NameSprites_Select(int *ids, KartDriver *driver) {
     ids[0] = -1;
     ids[1] = -1;
-    {
-        int lines[4] = { 0x2B00, 0x2B01, 0x2B02, 0x2B03 };
-        int slot = driver->slot;
-        if (g_gameMode == GAMEMODE_GP) {
-            if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamPhotoTaken &&
-                slot != RACESLOT_CPU_KART) {
-                ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 0);
-                ids[1] = lines[slot];
-            }
-        } else if (g_gameMode == GAMEMODE_VS && slot != RACESLOT_CPU_KART &&
-                   PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed) {
-            ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 1);
+    int lines[4] = { 0x2B00, 0x2B01, 0x2B02, 0x2B03 };
+    int slot = driver->slot;
+    if (g_gameMode == GAMEMODE_GP) {
+        if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamPhotoTaken &&
+            slot != RACESLOT_CPU_KART) {
+            ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 0);
             ids[1] = lines[slot];
         }
-        if (ids[0] == -1 && ids[1] == -1) {
-            ids[0] = FaceEffect_GetNameRes(6, driver->chara, 0);
-            ids[1] = -1;
-        }
-        if (ids[0] != -1) {
-            PreloadResource(ids[0]);
-        }
-        if (ids[1] != -1) {
-            PreloadResource(ids[1]);
-        }
+    } else if (g_gameMode == GAMEMODE_VS && slot != RACESLOT_CPU_KART &&
+               PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed) {
+        ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 1);
+        ids[1] = lines[slot];
+    }
+    if (ids[0] == -1 && ids[1] == -1) {
+        ids[0] = FaceEffect_GetNameRes(6, driver->chara, 0);
+        ids[1] = -1;
+    }
+    if (ids[0] != -1) {
+        PreloadResource(ids[0]);
+    }
+    if (ids[1] != -1) {
+        PreloadResource(ids[1]);
     }
 }
 
@@ -1511,15 +1505,13 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
     self->rotation.x = Angle_Wrap(self->rotation.x + (w->vel.x));
     self->rotation.y = Angle_Wrap(self->rotation.y + (w->vel.y));
     self->rotation.z = Angle_Wrap(self->rotation.z + (w->vel.z));
-    {
-        float m[4][4];
-        Matrix4_Identity(m);
-        Mtx44_Translate(m, m, *(&w->anchor));
-        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
-        Mtx44_Translate(m, m, self->position);
-        self->sprite.SetMatrix(m);
-    }
+    float m[4][4];
+    Matrix4_Identity(m);
+    Mtx44_Translate(m, m, *(&w->anchor));
+    Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
+    Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
+    Mtx44_Translate(m, m, self->position);
+    self->sprite.SetMatrix(m);
     DrawEffect_TickTimers(w->timers);
 }
 
@@ -1650,16 +1642,14 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
             self->work.handle[0] = movie.CreateHandle(6);
             SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }
-        {
-            ResCtrl overlay;
-            overlay.Clear();
-            overlay.mode = RESCTRL_TEV_COLOR;
-            overlay.Show(320.0f, 240.0f);
-            overlay.SetSize(640.0f, 480.0f);
-            overlay.SetColor(0);
-            self->work.handle[1] = overlay.CreateHandle(0);
-            SpriteHandle_SetActiveFlag(self->work.handle[1], 0);
-        }
+        ResCtrl overlay;
+        overlay.Clear();
+        overlay.mode = RESCTRL_TEV_COLOR;
+        overlay.Show(320.0f, 240.0f);
+        overlay.SetSize(640.0f, 480.0f);
+        overlay.SetColor(0);
+        self->work.handle[1] = overlay.CreateHandle(0);
+        SpriteHandle_SetActiveFlag(self->work.handle[1], 0);
 
         self->work.fade.level = 0.0f;
         self->work.timers[0] = 0;

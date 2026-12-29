@@ -116,14 +116,12 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
                         Vec3_Copy(&Work(c)->dir, &sub->launchDir);
                         Work(c)->owner = sub->owner;
                         Work(c)->driver = sub->driver;
-                        {
-                            /* launch yaw and speed of each shell */
-                            FloatTriple angles = { { DEG_TO_RAD(5.0f), DEG_TO_RAD(30.0f), DEG_TO_RAD(-30.0f) } };
-                            FloatTriple speeds = { { 0.0f, DEG_TO_RAD(-5.0f), DEG_TO_RAD(-15.0f) } };
+                        /* launch yaw and speed of each shell */
+                        FloatTriple angles = { { DEG_TO_RAD(5.0f), DEG_TO_RAD(30.0f), DEG_TO_RAD(-30.0f) } };
+                        FloatTriple speeds = { { 0.0f, DEG_TO_RAD(-5.0f), DEG_TO_RAD(-15.0f) } };
 
-                            Item_InitLaunchFromKart(1.0f, speeds.v[self->variant], c, 0);
-                            Vec2_RotateY(&c->velocity, &c->velocity, angles.v[c->variant]);
-                        }
+                        Item_InitLaunchFromKart(1.0f, speeds.v[self->variant], c, 0);
+                        Vec2_RotateY(&c->velocity, &c->velocity, angles.v[c->variant]);
                     }
                 }
             }

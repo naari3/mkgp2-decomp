@@ -788,12 +788,10 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &delta);
         Vec3_Copy(&self->work.kartPos, &kartPosition);
     }
-    {
-        Vec worldDelta;
-        Mtx44_TransformVec3(&worldDelta, g_drawEffectCamera.world, self->work.origin);
-        Vec3_Subtract_DestFirst(&worldDelta, &worldDelta, &g_drawEffectCamera.eye);
-        Vec3_Add_DestFirst(&self->pos, &self->work.offset, &worldDelta);
-    }
+    Vec worldDelta;
+    Mtx44_TransformVec3(&worldDelta, g_drawEffectCamera.world, self->work.origin);
+    Vec3_Subtract_DestFirst(&worldDelta, &worldDelta, &g_drawEffectCamera.eye);
+    Vec3_Add_DestFirst(&self->pos, &self->work.offset, &worldDelta);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     DrawEffect_PlaceSlot(self);
     DrawEffect_TickTimers(self->work.timers);

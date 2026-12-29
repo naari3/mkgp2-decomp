@@ -53,12 +53,10 @@ struct clRubBack {
           fade(new clIntCounter) {
         scale->Set(0.0f, 1.4f, 13);
         fade->Set(0, 255, 13);
-        {
-            ResCtrl rc;
-            rc.resId = isEnglishVersion() == 0 ? RES_POP_BURST : RES_POP_BURST_E;
-            rc.SetColor(0xFFFFFF00);
-            sprite = rc.CreateHandle(3);
-        }
+        ResCtrl rc;
+        rc.resId = isEnglishVersion() == 0 ? RES_POP_BURST : RES_POP_BURST_E;
+        rc.SetColor(0xFFFFFF00);
+        sprite = rc.CreateHandle(3);
     }
     void Update();
 };
@@ -87,19 +85,17 @@ clRubMark::clRubMark()
     scale->Set(3.5f, 1.0f, 13);
     fade0->Set(0, 255, 13);
     fade1->Set(0, 0, 9);
-    {
-        ResCtrl rc;
-        rc.Clear();
-        rc.SetColor(0xFFFFFF00);
-        rc.resId = isEnglishVersion() == 0 ? RES_POP_HIT_THE_RIVAL : RES_POP_HIT_THE_RIVAL_E;
-        sprites[0] = rc.CreateHandle(3);
-        sprites[2] = rc.CreateHandle(3);
-        rc.mode = RESCTRL_TEV_TINT;
-        sprites[1] = rc.CreateHandle(3);
-        sprites[3] = rc.CreateHandle(3);
-        for (int i = 0; i < 4; i++) {
-            SpriteHandle_Hide(sprites[i]);
-        }
+    ResCtrl rc;
+    rc.Clear();
+    rc.SetColor(0xFFFFFF00);
+    rc.resId = isEnglishVersion() == 0 ? RES_POP_HIT_THE_RIVAL : RES_POP_HIT_THE_RIVAL_E;
+    sprites[0] = rc.CreateHandle(3);
+    sprites[2] = rc.CreateHandle(3);
+    rc.mode = RESCTRL_TEV_TINT;
+    sprites[1] = rc.CreateHandle(3);
+    sprites[3] = rc.CreateHandle(3);
+    for (int i = 0; i < 4; i++) {
+        SpriteHandle_Hide(sprites[i]);
     }
 }
 
@@ -179,29 +175,27 @@ void clRubMark::Update() {
         }
         return;
     }
-    {
-        float py, px;
-        float t = scale->Value();
-        px = -18.0f * t + x;
-        py = -2.0f * t + y;
-        unsigned char alpha[2] = {0, 0};
-        alpha[0] = fade0->Value();
-        alpha[1] = fade1->Value();
-        for (i = 0; i <= 1; i++) {
-            SpriteHandle_SetPos(sprites[i], px, py);
+    float py, px;
+    float t = scale->Value();
+    px = -18.0f * t + x;
+    py = -2.0f * t + y;
+    unsigned char alpha[2] = {0, 0};
+    alpha[0] = fade0->Value();
+    alpha[1] = fade1->Value();
+    for (i = 0; i <= 1; i++) {
+        SpriteHandle_SetPos(sprites[i], px, py);
+        SpriteHandle_SetScale(sprites[i], t, t);
+        SpriteHandle_SetCornerAlpha(sprites[i], alpha[i]);
+        SpriteHandle_SetActiveFlag(sprites[i], 1);
+    }
+    if (kind >= 0) {
+        float qy;
+        float qx = t * kItemBannerOffsets[kind].x + x;
+        qy = t * kItemBannerOffsets[kind].y + y;
+        for (i = 2; i <= 3; i++) {
+            SpriteHandle_SetPos(sprites[i], qx, qy);
             SpriteHandle_SetScale(sprites[i], t, t);
-            SpriteHandle_SetCornerAlpha(sprites[i], alpha[i]);
-            SpriteHandle_SetActiveFlag(sprites[i], 1);
-        }
-        if (kind >= 0) {
-            float qy;
-            float qx = t * kItemBannerOffsets[kind].x + x;
-            qy = t * kItemBannerOffsets[kind].y + y;
-            for (i = 2; i <= 3; i++) {
-                SpriteHandle_SetPos(sprites[i], qx, qy);
-                SpriteHandle_SetScale(sprites[i], t, t);
-                SpriteHandle_SetCornerAlpha(sprites[i], alpha[i - 2]);
-            }
+            SpriteHandle_SetCornerAlpha(sprites[i], alpha[i - 2]);
         }
     }
     scale->Step();

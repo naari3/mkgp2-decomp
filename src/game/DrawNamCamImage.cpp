@@ -56,19 +56,17 @@ extern "C" void DrawNamCamImage(void *dst, void *src, unsigned short width, unsi
     PSMTXScale(model, 1.0f, 1.0f, 1.0f);
     GXLoadPosMtxImm(model, GX_PNMTX0);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    {
-        float negX = -x;
-        float z = -1.0f;
-        float negY = -y;
-        GXPosition3f32(negX, y, z);
-        GXTexCoord2f32(s0, t0);
-        GXPosition3f32(x, y, z);
-        GXTexCoord2f32(s1, t0);
-        GXPosition3f32(x, negY, z);
-        GXTexCoord2f32(s1, t1);
-        GXPosition3f32(negX, negY, z);
-        GXTexCoord2f32(s0, t1);
-    }
+    float negX = -x;
+    float z = -1.0f;
+    float negY = -y;
+    GXPosition3f32(negX, y, z);
+    GXTexCoord2f32(s0, t0);
+    GXPosition3f32(x, y, z);
+    GXTexCoord2f32(s1, t0);
+    GXPosition3f32(x, negY, z);
+    GXTexCoord2f32(s1, t1);
+    GXPosition3f32(negX, negY, z);
+    GXTexCoord2f32(s0, t1);
     GXDrawDone();
     GXSetTexCopySrc(0, 0, outWidth, outHeight);
     GXSetTexCopyDst(outWidth, outHeight, outFormat, 0);

@@ -432,17 +432,15 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     scaled.Scale(1.0f / 60.0f);
     if (active == 1) { speedCurve.brake = 4.0f*(1.0f-grip); speedCurve.accelScale = 1.0f; }
     else { speedCurve.brake = 0.0f; speedCurve.accelScale = 3.0f; }
-    {
-        Vec3c velocity = this->velocity;
-        velocity.y = 0.0f;
-        velocity.Normalize();
-        Vec3c forward(orientation.m[2][0], orientation.m[2][1], orientation.m[2][2]);
-        forward.y = 0.0f;
-        forward.Normalize();
-        float speed = this->velocity.Length();
-        float factor = Saturate<float>(ScaleOffset(1.0f + velocity.Dot(forward), 0.5f, 0.3f), 0.5f, 1.0f);
-        speedCurve.UpdateSpeedCap((float)(3.6*(speed*factor)));
-    }
+    Vec3c velocity = this->velocity;
+    velocity.y = 0.0f;
+    velocity.Normalize();
+    Vec3c forward(orientation.m[2][0], orientation.m[2][1], orientation.m[2][2]);
+    forward.y = 0.0f;
+    forward.Normalize();
+    float speed = this->velocity.Length();
+    float factor = Saturate<float>(ScaleOffset(1.0f + velocity.Dot(forward), 0.5f, 0.3f), 0.5f, 1.0f);
+    speedCurve.UpdateSpeedCap((float)(3.6*(speed*factor)));
     }
     currentSpeed = CalcSpeedWithCoinBonus(0);
     {

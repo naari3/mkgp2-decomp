@@ -1256,13 +1256,11 @@ void KartFx_TireMark_Update(DrawEffect *self)
             Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, KARTJOINT_GROUND_FR));
             break;
         }
-        {
-            float groundY;
+        float groundY;
 
-            Mtx44_GetTranslation_ColMajor(&pos, m);
-            if (ItemObject_GetGroundTypeAt(pos, &groundY)) {
-                pos.y = 0.85f + groundY;
-            }
+        Mtx44_GetTranslation_ColMajor(&pos, m);
+        if (ItemObject_GetGroundTypeAt(pos, &groundY)) {
+            pos.y = 0.85f + groundY;
         }
     }
 
@@ -1731,10 +1729,8 @@ void KartFx_Mud_Update(DrawEffect *self)
     Mtx44_TransformVec3(&self->pos, root, self->pos);
     Mtx44_GetTranslation_ColMajor(&trans, root);
     Vec3_Subtract_DestFirst(&self->pos, &self->pos, &trans);
-    {
-        int joints[2] = { 2, 3 };
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, joints[self->variant]));
-    }
+    int joints[2] = { 2, 3 };
+    Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, joints[self->variant]));
     Vec3_Add_DestFirst(&self->pos, &joint, &self->pos);
     self->pos.y += 0.5f;
     self->rot.z = Angle_Wrap(self->rot.z + self->work.orbit.spin);
@@ -1892,14 +1888,12 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
 
     self->scale = 0.4f * self->work.driver->GetBoostFxSizeFactor();
     sx = self->scale;
-    {
-        float s = sinf(DEG_TO_RAD(180.0f) * self->work.streak.t);
-        float sy = self->work.streak.height * (4.0f * (self->scale * ((1.0f + s) / 2.0f)));
-        if (self->variant != 0) {
-            sy *= 0.5f;
-        }
-        self->slot.SetScaleVec3(sx, sy, self->scale);
+    float s = sinf(DEG_TO_RAD(180.0f) * self->work.streak.t);
+    float sy = self->work.streak.height * (4.0f * (self->scale * ((1.0f + s) / 2.0f)));
+    if (self->variant != 0) {
+        sy *= 0.5f;
     }
+    self->slot.SetScaleVec3(sx, sy, self->scale);
     yaw = DEG_TO_RAD(45.0f * self->work.streak.t + 135.0f);
     if (self->work.flags[0]) {
         yaw *= -1.0f;
@@ -3168,11 +3162,9 @@ void KartFx_KlaxonNote_Update(DrawEffect *self) {
         break;
     }
     }
-    {
-        Vec transformed;
-        Mtx44_TransformVec3(&transformed, g_drawEffectCamera.world, self->pos);
-        self->slot.SetPositionFromVec(transformed);
-    }
+    Vec transformed;
+    Mtx44_TransformVec3(&transformed, g_drawEffectCamera.world, self->pos);
+    self->slot.SetPositionFromVec(transformed);
     self->slot.SetScaleUniform(self->scale);
     if (self->work.driver->effectsEnabled == 0) self->slot.visible = 0;
     else self->slot.visible = 1;
@@ -3195,13 +3187,11 @@ void KartFx_KlaxonSpark_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    {
-        Vec transformed;
-        Mtx44_TransformVec3(&transformed, g_drawEffectCamera.world, self->pos);
-        self->slot.SetPositionFromVec(transformed);
-        self->scale += 0.1f;
-        if (1.0f < self->scale) self->scale = 1.0f;
-    }
+    Vec transformed;
+    Mtx44_TransformVec3(&transformed, g_drawEffectCamera.world, self->pos);
+    self->slot.SetPositionFromVec(transformed);
+    self->scale += 0.1f;
+    if (1.0f < self->scale) self->scale = 1.0f;
     self->slot.SetScaleUniform(3.0f * self->scale);
     if (self->work.driver->effectsEnabled == 0) self->slot.visible = 0;
     else self->slot.visible = 1;
@@ -3537,21 +3527,19 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
         self->Free();
         return;
     }
-    {
-        ItemEffectBus *st = d->driver->itemBus;
-        int active = 0;
-        if (st->HasFlag(ITEMFX_DEKATIBI_TIYA)) {
-            active = 1;
-        }
-        if (st->HasFlag(ITEMFX_KAKUKAKU_TIYA)) {
-            active = 1;
-        }
-        if (active != 0) {
-            DrawEffect_FadeIn(self, 0.1f);
-        } else {
-            if (DrawEffect_FadeStep(self, 0.1f)) {
-                self->slot.alpha = 0.0f;
-            }
+    ItemEffectBus *st = d->driver->itemBus;
+    int active = 0;
+    if (st->HasFlag(ITEMFX_DEKATIBI_TIYA)) {
+        active = 1;
+    }
+    if (st->HasFlag(ITEMFX_KAKUKAKU_TIYA)) {
+        active = 1;
+    }
+    if (active != 0) {
+        DrawEffect_FadeIn(self, 0.1f);
+    } else {
+        if (DrawEffect_FadeStep(self, 0.1f)) {
+            self->slot.alpha = 0.0f;
         }
     }
     if (d->timers[0] == 0) {
@@ -3718,11 +3706,9 @@ void Effect_OilSplash_Update(DrawEffect *self)
     }
     self->vel.y -= 0.07f;
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
-    {
-        int joints[2] = {2, 3};
-        Mtx44_GetTranslation_RowMajor(&wheel, KartDriver_GetJointByIdx(self->work.driver, joints[self->variant]));
-        Vec3_Add_DestFirst(&self->pos, &wheel, &self->work.offset);
-    }
+    int joints[2] = {2, 3};
+    Mtx44_GetTranslation_RowMajor(&wheel, KartDriver_GetJointByIdx(self->work.driver, joints[self->variant]));
+    Vec3_Add_DestFirst(&self->pos, &wheel, &self->work.offset);
     self->scale = self->work.fadeOut.level * self->work.fadeOut.size;
     self->slot.SetPosV(self->pos);
     self->slot.SetScaleUniform(self->scale);
@@ -3846,10 +3832,8 @@ void Effect_FreezeKart_Update(DrawEffect *self)
             self->work.ramp.t += 1.0f / 15.0f;
             self->slot.SetUVScroll(-(1.0f / 15.0f), -(1.0f / 15.0f));
         }
-        {
-            float k = 0.6f * sinf(DEG_TO_RAD(180.0f * self->work.ramp.t)) + 1.0f;
-            Vec3_Set(&self->slot.color, k, k, k);
-        }
+        float k = 0.6f * sinf(DEG_TO_RAD(180.0f * self->work.ramp.t)) + 1.0f;
+        Vec3_Set(&self->slot.color, k, k, k);
     }
     if (self->work.driver->itemBus->HasFlag(ITEMFX_YUKI_GUMO)) {
         DrawEffect_FadeIn(self, 0.05f);
@@ -4302,12 +4286,10 @@ void Effect_Refresh_Update(DrawEffect *self)
         self->slot.SetScaleVec3(self->scale * (1.0f - 0.5f * self->work.ramp.t), self->scale * ((1.8f - 0.2f) * self->work.ramp.t + 0.2f), self->scale);
     }
     Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
-    {
-        Vec d;
-        Vec3_Subtract_DestFirst(&d, &self->pos, &g_drawEffectCamera.eye);
-        Vec3_Scale(-10.0f * (self->scale * (1.0f / Vec3_Magnitude(&d))), &d, &d);
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
-    }
+    Vec d;
+    Vec3_Subtract_DestFirst(&d, &self->pos, &g_drawEffectCamera.eye);
+    Vec3_Scale(-10.0f * (self->scale * (1.0f / Vec3_Magnitude(&d))), &d, &d);
+    Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
     self->pos.y -= 4.0f;
     self->slot.SetPositionFromVec(self->pos);
 }

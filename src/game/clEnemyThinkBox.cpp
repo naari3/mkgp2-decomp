@@ -637,10 +637,8 @@ inline float clEnemyThink::LapBonus(int kart) {
     int lap;
     int rank = GetDriver()->rank;
     lap = GetDriver()->lap;
-    {
-        int difference = GetWaypointIndex();
-        return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
-    }
+    int difference = GetWaypointIndex();
+    return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
 }
 inline float clEnemyThinkBoxInterface::DistanceBonus(clEnemyThink *ctrl, int kart) {
     int rank = ctrl->GetDriver()->rank;
@@ -952,11 +950,9 @@ static inline void UpdateRecord(AIPairRecord *record, Vec *player, float pz) {
                 }
             }
         }
-        {
-            float dz = z - pz;
-            float dx = x - player->x;
-            record->playerDistance = dx * dx + dz * dz;
-        }
+        float dz = z - pz;
+        float dx = x - player->x;
+        record->playerDistance = dx * dx + dz * dz;
     }
 }
 /* ClassifyRecord's result: whether the kart gets the group bonus this frame.
@@ -1017,26 +1013,24 @@ void clEnemyThinkBoxVSsvr::Update() {
         position.y = 0.0f;
     }
     UpdateRecords(i, &position, 0.0f, position.z);
-    {
-        int setting = GroupBonusRule_Find();
-        if (setting >= 0) {
-            int states[8];
-            int count = 0;
-            float range = GetRangeSq(setting);
+    int setting = GroupBonusRule_Find();
+    if (setting >= 0) {
+        int states[8];
+        int count = 0;
+        float range = GetRangeSq(setting);
+        for (i = 0; i < 8; ++i) {
+            record = &g_aiPairRecords[i];
+            ClassifyRecord(record, range, &count, &states[i]);
+        }
+        if (count > GroupBonusRule_GetMinCount(setting)) {
+            float bonus = GroupBonusRule_GetBonus(setting);
             for (i = 0; i < 8; ++i) {
                 record = &g_aiPairRecords[i];
-                ClassifyRecord(record, range, &count, &states[i]);
+                if (record && states[i] == GROUP_BONUS) record->speedBonus = bonus;
             }
-            if (count > GroupBonusRule_GetMinCount(setting)) {
-                float bonus = GroupBonusRule_GetBonus(setting);
-                for (i = 0; i < 8; ++i) {
-                    record = &g_aiPairRecords[i];
-                    if (record && states[i] == GROUP_BONUS) record->speedBonus = bonus;
-                }
-            }
-        } else {
-            for (i = 0; i < 8; ++i) ResetSpeedBonus(&g_aiPairRecords[i]);
         }
+    } else {
+        for (i = 0; i < 8; ++i) ResetSpeedBonus(&g_aiPairRecords[i]);
     }
 }
 

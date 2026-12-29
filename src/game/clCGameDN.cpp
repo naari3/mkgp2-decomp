@@ -577,24 +577,22 @@ inline void TimerDisplay::UpdateDigits() {
                                 g_jumpDistanceHudPos[i].y);
         }
     }
-    {
-        int value = this->value;
-        int hundreds = value / 100 % 10;
-        int tens = value / 10 % 10;
-        int ones = value % 10;
-        int hundredsRes = RES_BLANK;
-        int tensRes = hundredsRes;
+    int value = this->value;
+    int hundreds = value / 100 % 10;
+    int tens = value / 10 % 10;
+    int ones = value % 10;
+    int hundredsRes = RES_BLANK;
+    int tensRes = hundredsRes;
 
-        if (hundreds != 0) {
-            hundredsRes = hundreds + RES_DN_DISTANCE_DIGIT_0;
-            tensRes = tens + RES_DN_DISTANCE_DIGIT_0;
-        } else if (tens != 0) {
-            tensRes = tens + RES_DN_DISTANCE_DIGIT_0;
-        }
-        SpriteLayer_SetResource(digits[1], hundredsRes);
-        SpriteLayer_SetResource(digits[2], tensRes);
-        SpriteLayer_SetResource(digits[3], ones + RES_DN_DISTANCE_DIGIT_0);
+    if (hundreds != 0) {
+        hundredsRes = hundreds + RES_DN_DISTANCE_DIGIT_0;
+        tensRes = tens + RES_DN_DISTANCE_DIGIT_0;
+    } else if (tens != 0) {
+        tensRes = tens + RES_DN_DISTANCE_DIGIT_0;
     }
+    SpriteLayer_SetResource(digits[1], hundredsRes);
+    SpriteLayer_SetResource(digits[2], tensRes);
+    SpriteLayer_SetResource(digits[3], ones + RES_DN_DISTANCE_DIGIT_0);
     for (int i = 0; i < 7; i++) {
         SpriteHandle_RecomputeCull(digits[i]);
     }
@@ -663,11 +661,9 @@ int clCGameDN::Update() {
                     car->GetDriver()->ResetOnTimeout();
                 }
                 SaveResult(coinCount, reached);
-                {
-                    TimerDisplay *t = timer;
-                    t->slide = 0.0f;
-                    t->exiting = 1;
-                }
+                TimerDisplay *t = timer;
+                t->slide = 0.0f;
+                t->exiting = 1;
                 scene->SetMode(CAMERA_ORBIT);
                 g_lakituStartAnimDone = 0;
             } else if (hud->ResultOverlayDone()) {
@@ -893,14 +889,12 @@ void clCGameDN::HandlePhysics() {
         goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
     mtx = car->GetDriver()->GetKartRootMtx();
-    {
-        XZ p = {0.0f, 0.0f};
+    XZ p = {0.0f, 0.0f};
 
-        p.x = mtx[0][3];
-        p.z = mtx[2][3];
-        if (g_jumpDistanceGoalZone.rect.InRect(p) == 1) {
-            pastGoal = 1;
-        }
+    p.x = mtx[0][3];
+    p.z = mtx[2][3];
+    if (g_jumpDistanceGoalZone.rect.InRect(p) == 1) {
+        pastGoal = 1;
     }
 }
 
@@ -946,34 +940,6 @@ void clCGameDN::UpdateGameplay() {
                 }
             }
         } else {
-            {
-                KartDriver *ro;
-                GoalLine *goal;
-
-                if (pastGoal == 0) {
-                    ro = car->GetDriver();
-                    goal = lines[0];
-                    if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
-                        if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
-                            speed = car->GetDriver()->GetVelocityMagnitude();
-                            PredictLanding();
-                            jumpCam->state = JDCAM_FLIGHT_START;
-                            state = STATE_FLIGHT;
-                        }
-                    }
-                }
-            }
-        }
-        break;
-    case STATE_HOP:
-        AddDistance();
-        launchTimer += 1.0f / 60.0f;
-        if (gauge->running == 0) {
-            jumpCam->state = JDCAM_FOLLOW;
-            launchTimer = 0.0f;
-            state = STATE_DRIVE;
-        }
-        {
             KartDriver *ro;
             GoalLine *goal;
 
@@ -987,6 +953,30 @@ void clCGameDN::UpdateGameplay() {
                         jumpCam->state = JDCAM_FLIGHT_START;
                         state = STATE_FLIGHT;
                     }
+                }
+            }
+        }
+        break;
+    case STATE_HOP:
+        AddDistance();
+        launchTimer += 1.0f / 60.0f;
+        if (gauge->running == 0) {
+            jumpCam->state = JDCAM_FOLLOW;
+            launchTimer = 0.0f;
+            state = STATE_DRIVE;
+        }
+        KartDriver *ro;
+        GoalLine *goal;
+
+        if (pastGoal == 0) {
+            ro = car->GetDriver();
+            goal = lines[0];
+            if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
+                if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
+                    speed = car->GetDriver()->GetVelocityMagnitude();
+                    PredictLanding();
+                    jumpCam->state = JDCAM_FLIGHT_START;
+                    state = STATE_FLIGHT;
                 }
             }
         }

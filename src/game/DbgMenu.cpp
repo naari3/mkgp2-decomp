@@ -695,14 +695,12 @@ void PaletteSet::DrawTexturedQuad(ResCtrl *r, int idx) {
     x = r->x;
     y = r->y;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    {
-        float zero = 0.0f;
-        float one = 1.0f;
-        QuadVtx(x, y, zero, zero);
-        QuadVtx(x + w, y, one, zero);
-        QuadVtx(x + w, y + h, one, one);
-        QuadVtx(x, y + h, zero, one);
-    }
+    float zero = 0.0f;
+    float one = 1.0f;
+    QuadVtx(x, y, zero, zero);
+    QuadVtx(x + w, y, one, zero);
+    QuadVtx(x + w, y + h, one, one);
+    QuadVtx(x, y + h, zero, one);
 }
 
 Particle::Particle() : anim(0) {

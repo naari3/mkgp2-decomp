@@ -266,12 +266,10 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
                 if (0.0f != b) {
                     inv = 1.0f / b;
                 }
-                {
-                    float h = inv * (tri->plane[3] + (tri->plane[2] * z + (tri->plane[0] * x + b * y)));
+                float h = inv * (tri->plane[3] + (tri->plane[2] * z + (tri->plane[0] * x + b * y)));
 
-                    samples[index].x = x;
-                    samples[index].y = y - h;
-                }
+                samples[index].x = x;
+                samples[index].y = y - h;
                 samples[index].z = z;
                 samples[index].triangle = tri;
                 return 1;
@@ -301,23 +299,21 @@ extern "C" unsigned char Terrain_RaycastWall(const Vec *from, const Vec *to, Vec
             return 1;
         }
     }
-    {
-        TerrainStepper st(from->x, from->y, from->z);
-        st.Advance(to->x, to->y, to->z);
-        if (st.samples[st.index].onTriangle == 1) {
-            return 0;
-        }
-        if (!st.WallEdgeTest()) {
-            return 0;
-        }
-        if (!st.StepAndResolve()) {
-            return 0;
-        }
-        *outPos = st.pos;
-        *outNormal = st.normal;
-        Terrain_GetGroundHeightWithPenetration(outPos, &outPos->y, 0, 0, 0.0f);
-        return 1;
+    TerrainStepper st(from->x, from->y, from->z);
+    st.Advance(to->x, to->y, to->z);
+    if (st.samples[st.index].onTriangle == 1) {
+        return 0;
     }
+    if (!st.WallEdgeTest()) {
+        return 0;
+    }
+    if (!st.StepAndResolve()) {
+        return 0;
+    }
+    *outPos = st.pos;
+    *outNormal = st.normal;
+    Terrain_GetGroundHeightWithPenetration(outPos, &outPos->y, 0, 0, 0.0f);
+    return 1;
 }
 
 /* Read through this, x is loaded after the no-ground height and before its

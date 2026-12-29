@@ -20,16 +20,14 @@ clStartGo::clStartGo(int layer_, int id_)
       fade2(new clIntCounter) {
     PreloadResource(RES_START_GO);
     scale->Set(GO_SCALE_ONE / 4, GO_SCALE_ONE, 10);
-    {
-        ResCtrl rc;
-        rc.resId = RES_START_GO;
-        rc.Show(sStartCenter.x, sStartCenter.y);
-        sprites[0] = rc.CreateHandle(layer);
-        rc.mode = RESCTRL_TEV_TINT;
-        sprites[1] = rc.CreateHandle(layer);
-        SetVisible(0, 0);
-        SetVisible(1, 0);
-    }
+    ResCtrl rc;
+    rc.resId = RES_START_GO;
+    rc.Show(sStartCenter.x, sStartCenter.y);
+    sprites[0] = rc.CreateHandle(layer);
+    rc.mode = RESCTRL_TEV_TINT;
+    sprites[1] = rc.CreateHandle(layer);
+    SetVisible(0, 0);
+    SetVisible(1, 0);
 }
 
 clStartGo::~clStartGo() {

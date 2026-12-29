@@ -158,19 +158,17 @@ void CardReward_RollRandomItem(void) {
         tbl = g_cardRewardLateRoundItems;
         n = 14;
     } else {
-        {
-            PlayerData *pd;
-            pd = &g_playerData;
-            const int *items = specialItems;
-            const int *cols = specialCols;
-            const int *rows = specialRows;
-            int k = 0;
-            for (int i = 0; i < 4; i++) {
-                if (!pd->HasItem(items[i]) &&
-                    PlayerData_HasReachedRound(pd, 0, rows[i], cols[i]) &&
-                    PlayerData_HasReachedRound(pd, 1, rows[i], cols[i])) {
-                    list[k++] = items[i];
-                }
+        PlayerData *pd;
+        pd = &g_playerData;
+        const int *items = specialItems;
+        const int *cols = specialCols;
+        const int *rows = specialRows;
+        int k = 0;
+        for (int i = 0; i < 4; i++) {
+            if (!pd->HasItem(items[i]) &&
+                PlayerData_HasReachedRound(pd, 0, rows[i], cols[i]) &&
+                PlayerData_HasReachedRound(pd, 1, rows[i], cols[i])) {
+                list[k++] = items[i];
             }
         }
         tbl = list;

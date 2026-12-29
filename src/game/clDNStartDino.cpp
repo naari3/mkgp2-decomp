@@ -1291,82 +1291,80 @@ void clDNStartDino::Update() {
     if (gate == 0 || fire == 0) {
         return;
     }
-    {
-        if (!IsRaceStarted()) {
-            hideGate = 0;
-            hideFire = 1;
-            Animate();
-            return;
-        }
-        UpdateVisible();
-        if (g_gameMode == GAMEMODE_VS) {
-            Animate();
-            return;
-        }
-        if (hideFire == 0) {
-            if (fireOn == 0) {
-                fireOn = 1;
-                hinoko->active = 1;
-            }
-        } else if (fireOn != 0) {
-            SoundMgr_Stop(SE_FIRE_BREATH);
-            fireOn = 0;
-            hinoko->active = 0;
-        }
-        if (timer < 0) {
-            SoundMgr_Stop(SE_FIRE_BREATH);
-            fireOn = 0;
-            hinoko->active = 0;
-        }
-        if (fireOn == 1) {
-            local.x = g_dnStartDinoFireDirX;
-            local.y = g_dnStartDinoFireDirY;
-            local.z = g_dnStartDinoFireDirZ;
-            float(*mm)[4] = HSD_JObjGetMtxPtr(fireL);
-            PSMTXMultVecSR(mm, &local, &fireDir[0]);
-            Mtx_GetTranslation(&firePos[0], mm);
-            mm = HSD_JObjGetMtxPtr(fireR);
-            PSMTXMultVecSR(mm, &local, &fireDir[1]);
-            Mtx_GetTranslation(&firePos[1], mm);
-            SoundMgr_SetPos(SE_FIRE_BREATH, firePos);
-            hinoko->SetPos(firePos);
-            hinoko->SetDir(fireDir);
-        }
-        int nfree = 0;
-        for (int i = 0; i < 20; i++) {
-            if (!puffs[i].active) {
-                if (nfree < 2) {
-                    freePuffs[nfree++] = &puffs[i];
-                }
-            } else {
-                FirePuff *p = &puffs[i];
-                MovePuff(p);
-            }
-        }
-        if (hideFire == 0) {
-            if (cooldown == 0 && fireOn == 1) {
-                SpawnFire();
-            }
-            if (++timer > 180) {
-                f1C = 0.0f;
-                timer = -125;
-            }
-            Animate();
-        } else {
-            if (timer < 0) {
-                timer++;
-            }
-            if (timer > 0) {
-                if (++timer > 180) {
-                    timer = 0;
-                }
-            }
-        }
-        if (cooldown != 0) {
-            cooldown--;
-        }
-        hinoko->Update();
+    if (!IsRaceStarted()) {
+        hideGate = 0;
+        hideFire = 1;
+        Animate();
+        return;
     }
+    UpdateVisible();
+    if (g_gameMode == GAMEMODE_VS) {
+        Animate();
+        return;
+    }
+    if (hideFire == 0) {
+        if (fireOn == 0) {
+            fireOn = 1;
+            hinoko->active = 1;
+        }
+    } else if (fireOn != 0) {
+        SoundMgr_Stop(SE_FIRE_BREATH);
+        fireOn = 0;
+        hinoko->active = 0;
+    }
+    if (timer < 0) {
+        SoundMgr_Stop(SE_FIRE_BREATH);
+        fireOn = 0;
+        hinoko->active = 0;
+    }
+    if (fireOn == 1) {
+        local.x = g_dnStartDinoFireDirX;
+        local.y = g_dnStartDinoFireDirY;
+        local.z = g_dnStartDinoFireDirZ;
+        float(*mm)[4] = HSD_JObjGetMtxPtr(fireL);
+        PSMTXMultVecSR(mm, &local, &fireDir[0]);
+        Mtx_GetTranslation(&firePos[0], mm);
+        mm = HSD_JObjGetMtxPtr(fireR);
+        PSMTXMultVecSR(mm, &local, &fireDir[1]);
+        Mtx_GetTranslation(&firePos[1], mm);
+        SoundMgr_SetPos(SE_FIRE_BREATH, firePos);
+        hinoko->SetPos(firePos);
+        hinoko->SetDir(fireDir);
+    }
+    int nfree = 0;
+    for (int i = 0; i < 20; i++) {
+        if (!puffs[i].active) {
+            if (nfree < 2) {
+                freePuffs[nfree++] = &puffs[i];
+            }
+        } else {
+            FirePuff *p = &puffs[i];
+            MovePuff(p);
+        }
+    }
+    if (hideFire == 0) {
+        if (cooldown == 0 && fireOn == 1) {
+            SpawnFire();
+        }
+        if (++timer > 180) {
+            f1C = 0.0f;
+            timer = -125;
+        }
+        Animate();
+    } else {
+        if (timer < 0) {
+            timer++;
+        }
+        if (timer > 0) {
+            if (++timer > 180) {
+                timer = 0;
+            }
+        }
+    }
+    if (cooldown != 0) {
+        cooldown--;
+    }
+    hinoko->Update();
 }
 
 /* Puts a fire puff at each free nozzle with a random spread from the

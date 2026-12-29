@@ -512,10 +512,8 @@ void HomingReticle::Update() {
         } else {
             float t = Clamp((this->t - 15.0f) / 10.0f);
             subs[0].SetInterpolated(54.0f * t + 32.0f, 0.0f, kColorCyan, kColorWhite, t, 1.0f);
-            {
-                float alpha = Clamp(2.0f * (t - 0.5f));
-                subs[1].SetInterpolated(78.0f * t + 42.0f, 0.0f, kColorCyan, kColorRed, t, alpha);
-            }
+            float alpha = Clamp(2.0f * (t - 0.5f));
+            subs[1].SetInterpolated(78.0f * t + 42.0f, 0.0f, kColorCyan, kColorRed, t, alpha);
             subs[2].on = 0;
         }
         if (this->t >= 13.0f) {

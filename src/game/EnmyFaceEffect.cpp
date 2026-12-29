@@ -1284,14 +1284,12 @@ void clEFacePoly::DrawPoly() {
     Resource_LoadTexUV(nameRes, rect);
     uvBase = uv;
     FillDisplacedFaceUV(uvBase, rect, &offset);
-    {
-        FaceDrawVec *draw = vertexBase;
-        float *tex = uvBase;
-        for (int i = 0; i < 2; ++i) {
-            DrawFaceQuad(draw, tex, &offset, 0xffffffff);
-            tex += 8;
-            draw += 4;
-        }
+    FaceDrawVec *draw = vertexBase;
+    float *tex = uvBase;
+    for (int i = 0; i < 2; ++i) {
+        DrawFaceQuad(draw, tex, &offset, 0xffffffff);
+        tex += 8;
+        draw += 4;
     }
     if (kart->rank == 0) {
         FaceDrawVec *q = vertexBase;

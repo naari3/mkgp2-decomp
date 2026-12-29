@@ -115,10 +115,8 @@ clCSPartsConquer::clCSPartsConquer() {
     anims[0]->SetAnimParamCached(RES_CONQUER_YI, s_cupAnim[slot]);
     anims[3]->sprite->alpha = 0.0f;
     anims[4]->sprite->alpha = 0.0f;
-    {
-        SpriteAnimSample pos;
-        anims[1]->sprite->Sample((short)s_cupParam[slot][frameOff], &pos);
-    }
+    SpriteAnimSample pos;
+    anims[1]->sprite->Sample((short)s_cupParam[slot][frameOff], &pos);
     for (int i = 0; i < 8; i++) {
         if (cleared[i] == 1) {
             anims[1]->SetAnimParamCached(s_cupParam[i][0], s_cupParam[i][frameOn]);

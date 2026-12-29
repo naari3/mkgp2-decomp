@@ -139,17 +139,15 @@ void clRubStar::Update() {
     if (timer != 0) {
         timer--;
     }
-    {
-        unsigned char alpha = 255.0f * fader->Value();
-        for (int i = 0; i < 2; i++) {
-            sprites[i]->SetAlpha(alpha);
-            sprites[i]->SetActive(vis);
-            sprites[i]->Cull();
-        }
-        text->color = 0xFFFFFF00 | (alpha & 0xFF);
-        if (vis == 1) {
-            TextRenderer::GetInstance()->Draw(text, 4);
-        }
+    unsigned char alpha = 255.0f * fader->Value();
+    for (int i = 0; i < 2; i++) {
+        sprites[i]->SetAlpha(alpha);
+        sprites[i]->SetActive(vis);
+        sprites[i]->Cull();
+    }
+    text->color = 0xFFFFFF00 | (alpha & 0xFF);
+    if (vis == 1) {
+        TextRenderer::GetInstance()->Draw(text, 4);
     }
 }
 
@@ -191,10 +189,8 @@ void clRubStar::Refresh() {
                 local = 1;
             }
         }
-        {
-            int chr = kart->chara;
-            tex = isEnglishVersion() == 0 ? g_alertPanelKanaNames[chr] : g_alertPanelRomanNames[chr];
-        }
+        int chr = kart->chara;
+        tex = isEnglishVersion() == 0 ? g_alertPanelKanaNames[chr] : g_alertPanelRomanNames[chr];
         unsigned short name[6] = {0xFFFF, 0, 0, 0, 0, 0};
         if (local) {
             PcbLinkSlot *p = PcbSlot_GetByIndex(slot);

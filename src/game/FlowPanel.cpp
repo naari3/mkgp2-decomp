@@ -177,15 +177,13 @@ void FlowPanel::Update(bool pressed) {
         if (timer <= 15) {
             alpha = (int)(128.0f * (1.0f - timer / 15.0f));
         }
-        {
-            float t = 1.0f - timer / 15.0f;
-            if (t < 0.0f) {
-                t = 0.0f;
-            }
-            unsigned int c = (int)(255.0f * t);
-            c = 0xFFFFFF00 | (c & 0xFF);
-            SetTextColor(c);
+        float t = 1.0f - timer / 15.0f;
+        if (t < 0.0f) {
+            t = 0.0f;
         }
+        unsigned int c = (int)(255.0f * t);
+        c = 0xFFFFFF00 | (c & 0xFF);
+        SetTextColor(c);
         if (!frame->IsPlaying() || timer >= 20) {
             state = STATE_CLOSED;
             timer = 0;
@@ -233,11 +231,9 @@ void FlowPanel::Draw() {
             icon->DrawOnce(layer);
         }
     }
-    {
-        TextRenderer *mgr = TextRenderer::GetInstance();
-        for (i = 0; i < 3; i++) {
-            mgr->Draw(texts[i], layer);
-        }
+    TextRenderer *mgr = TextRenderer::GetInstance();
+    for (i = 0; i < 3; i++) {
+        mgr->Draw(texts[i], layer);
     }
 }
 

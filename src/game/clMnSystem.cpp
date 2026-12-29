@@ -191,10 +191,8 @@ void clMnSystem::OnTaskDone(int st) {
             if (clMnSetting_GetInstance()->standalone) {
                 role = 0;
                 SetLocalPcbRole(PCBROLE_NONE);
-                {
-                    clMnSetting *setting = clMnSetting_GetInstance(); /* the scope matters */
-                    setting->role = 0;
-                }
+                clMnSetting *setting = clMnSetting_GetInstance();
+                setting->role = 0;
                 StrPcb_GetInstance()->ForceRunNeutral();
                 StrPcb_GetInstance()->ResetCommandsNeutral(1);
                 state = MNSYSTEM_MENU;

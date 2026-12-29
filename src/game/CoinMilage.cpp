@@ -210,11 +210,9 @@ int CalcEarnedCoins(void) {
     int cc = g_ccClass;
     g_baseCoins = RoundResult_GetInstance()->coins;
     g_coinGoalBonus = 0;
-    {
-        RoundResult *r = RoundResult_GetInstance();
-        if (r->coins >= r->coinGoal) {
-            g_coinGoalBonus = kCoinGoalBonus[cc];
-        }
+    RoundResult *r = RoundResult_GetInstance();
+    if (r->coins >= r->coinGoal) {
+        g_coinGoalBonus = kCoinGoalBonus[cc];
     }
     int rank = 3;
     for (int i = 0; i < 3; i++) {

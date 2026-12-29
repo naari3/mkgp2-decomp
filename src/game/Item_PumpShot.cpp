@@ -373,12 +373,10 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         ScaleJointsByAnim(self, a, b);
     }
 
-    {
-        int visible = self->sprite.animated;
-        self->sprite.animated = 1;
-        self->sprite.TickAnim();
-        self->sprite.animated = visible;
-    }
+    int visible = self->sprite.animated;
+    self->sprite.animated = 1;
+    self->sprite.TickAnim();
+    self->sprite.animated = visible;
 
     if (sub->fire) {
         it = ItemObject_SpawnWithAlias(ITEM_PUMP_HIT);

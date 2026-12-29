@@ -219,17 +219,15 @@ void clCSSceneCourceAdj::Update() {
     if (!g_adjViewerScene || !g_adjViewerModel) {
         return;
     }
-    {
-        g_adjViewerModel->SetJObjPositionX(g_adjModelX);
-        g_adjViewerModel->SetJObjPositionZ(g_adjModelZ);
-        Draw2D_SpriteScaledRotAlpha(0, 320.0f, 240.0f, 2.0f * g_adjCourseModels[g_adjCourse].iconScale,
-                                    2.0f * g_adjCourseModels[g_adjCourse].iconScale,
-                                    MTXDegToRad(-g_adjCourseModels[g_adjCourse].iconAngle), 0.4f,
-                                    g_adjCourseModels[g_adjCourse].icon, 0);
-        HSD_CObj *camera = g_adjViewerScene->cobj;
-        if (camera) {
-            HSD_CObjSetEyePosition(camera, &g_adjEyePos);
-        }
+    g_adjViewerModel->SetJObjPositionX(g_adjModelX);
+    g_adjViewerModel->SetJObjPositionZ(g_adjModelZ);
+    Draw2D_SpriteScaledRotAlpha(0, 320.0f, 240.0f, 2.0f * g_adjCourseModels[g_adjCourse].iconScale,
+                                2.0f * g_adjCourseModels[g_adjCourse].iconScale,
+                                MTXDegToRad(-g_adjCourseModels[g_adjCourse].iconAngle), 0.4f,
+                                g_adjCourseModels[g_adjCourse].icon, 0);
+    HSD_CObj *camera = g_adjViewerScene->cobj;
+    if (camera) {
+        HSD_CObjSetEyePosition(camera, &g_adjEyePos);
     }
 }
 

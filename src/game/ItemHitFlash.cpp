@@ -114,18 +114,16 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    {
-        int k = hitFlashKeyIdx[BANK][ROLE][SLOT];
-        t0 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[0];
-        t1 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[1];
-        t2 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[2];
-        s0 = hitFlashKeys[k].scale[0];
-        s1 = hitFlashKeys[k].scale[1];
-        s2 = hitFlashKeys[k].scale[2];
-        a0 = hitFlashKeys[k].alpha[0];
-        a1 = hitFlashKeys[k].alpha[1];
-        a2 = hitFlashKeys[k].alpha[2];
-    }
+    int k = hitFlashKeyIdx[BANK][ROLE][SLOT];
+    t0 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[0];
+    t1 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[1];
+    t2 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[2];
+    s0 = hitFlashKeys[k].scale[0];
+    s1 = hitFlashKeys[k].scale[1];
+    s2 = hitFlashKeys[k].scale[2];
+    a0 = hitFlashKeys[k].alpha[0];
+    a1 = hitFlashKeys[k].alpha[1];
+    a2 = hitFlashKeys[k].alpha[2];
     if (phase < t0) {
         self->scale = 0.0f;
         self->slot.alpha = 0.0f;
@@ -167,11 +165,9 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     DrawEffect_UpdateSlotRotScale(self);
     if ((unsigned char)self->slot.resource == 0x22) {
         Vec3_Subtract_DestFirst(&delta, &self->pos, camera);
-        {
-            float inv = 1.0f / Vec3_Magnitude(&delta);
-            Vec3_Scale(0.1f * inv, &delta, &delta);
-            Vec3_Add_DestFirst(&delta, &self->pos, &delta);
-        }
+        float inv = 1.0f / Vec3_Magnitude(&delta);
+        Vec3_Scale(0.1f * inv, &delta, &delta);
+        Vec3_Add_DestFirst(&delta, &self->pos, &delta);
         Vec attractor = delta;
         self->slot.SetPositionFromVec(attractor);
     }

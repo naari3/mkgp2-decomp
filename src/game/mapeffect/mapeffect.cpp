@@ -497,11 +497,9 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
     skydome = root->ResolveJointByName("KP_castle_kp01_skydome_joint");
     skycloud = root->ResolveJointByName("KP_castle_kp03_skycloud_joint");
     zone = NewKPZone();
-    {
-        HSD_JObj *p = root->ResolveJointByName("KP_castle_Ef_M2_06_isekifire_joint");
-        for (HSD_JObj *j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-            DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, HSD_JObjGetMtxPtr(j));
-        }
+    HSD_JObj *p = root->ResolveJointByName("KP_castle_Ef_M2_06_isekifire_joint");
+    for (HSD_JObj *j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
+        DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, HSD_JObjGetMtxPtr(j));
     }
     SceneFog_Create(0);
     SceneFog_SetType(0 /* GX_FOG_NONE */);

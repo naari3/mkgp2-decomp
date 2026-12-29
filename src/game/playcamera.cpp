@@ -249,11 +249,9 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
             Vec sh = shake.GetOffset();
             view.m->SetTranslation( sh.x + src->cameraOrientation.v[12], sh.y + src->cameraOrientation.v[13], sh.z + src->cameraOrientation.v[14]);
             hi = FadedDistance(lo, hi);
-            {
-                float out[3][4];
-                Mtx4x4_TransposeTo4x3(view.m, out);
-                lineCam->LinePath_Step(out[0], y, x, hi);
-            }
+            float out[3][4];
+            Mtx4x4_TransposeTo4x3(view.m, out);
+            lineCam->LinePath_Step(out[0], y, x, hi);
         } else {
             Vec sh = shake.GetOffset();
             Vec pos;
@@ -267,11 +265,9 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
                 pos.y = y + src->cameraOrientation.v[13];
                 pos.z = src->cameraOrientation.v[14];
                 camPos.y = 20.0f + pos.y;
-                {
-                    Vec at = ZeroVec();
-                    at = camPos;
-                    lineCam->SetEyePosition(&at);
-                }
+                Vec at = ZeroVec();
+                at = camPos;
+                lineCam->SetEyePosition(&at);
             } else if (mode == CAMHOLD_FIXED) {
                 pos.x = fixedPosition.x;
                 pos.y = fixedPosition.y + y;
@@ -361,15 +357,13 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 idx = 2;
             }
             int rem = (int)((float)t - 120.0f * (float)idx);
-            {
-                Vec out;
-                Vec at;
-                Vec3_Lerp(&out, g_pcCourseCams[courseCam].seg[idx].b,
-                            g_pcCourseCams[courseCam].seg[idx].a, (float)rem / 120.0f);
-                lineCam->SetEyePosition(&out);
-                Vec3_Copy(&at, &g_pcCourseCams[courseCam].seg[idx].c);
-                lineCam->SetInterest(&at);
-            }
+            Vec out;
+            Vec at;
+            Vec3_Lerp(&out, g_pcCourseCams[courseCam].seg[idx].b,
+                        g_pcCourseCams[courseCam].seg[idx].a, (float)rem / 120.0f);
+            lineCam->SetEyePosition(&out);
+            Vec3_Copy(&at, &g_pcCourseCams[courseCam].seg[idx].c);
+            lineCam->SetInterest(&at);
             if (rem < 20) {
                 courseCamWeight -= 0.05f;
                 if (courseCamWeight < 0.0f) {
@@ -388,11 +382,9 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 courseCamWeight = 0.0f;
             }
-            {
-                HSD_CObj *cobj = lineCam->cobj;
-                if (cobj != 0) {
-                    CObj_ClearFlag2(cobj);
-                }
+            HSD_CObj *cobj = lineCam->cobj;
+            if (cobj != 0) {
+                CObj_ClearFlag2(cobj);
             }
             if (groundBump > 0.0f) {
                 groundBump *= 0.8f;
@@ -402,38 +394,34 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
             float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
             hi = FadedDistance(lo, hi);
+            Matrix44 m;
+            float out[3][4];
+            int i;
+            m.Set(src->cameraOrientation);
+            Mtx44S_RotY180(&m);
+            m.RotateX(PlayCam_Radians(70.0f * -spin.angle));
+            LerpView(m.v, src->response);
+            Mtx4x4_TransposeTo4x3(view.m, out);
+            Vec sh = shake.GetOffset();
+            out[0][3] += sh.x;
+            out[1][3] += sh.y;
+            out[2][3] += sh.z;
             {
-                Matrix44 m;
-                float out[3][4];
-                int i;
-                m.Set(src->cameraOrientation);
-                Mtx44S_RotY180(&m);
-                m.RotateX(PlayCam_Radians(70.0f * -spin.angle));
-                LerpView(m.v, src->response);
-                Mtx4x4_TransposeTo4x3(view.m, out);
-                {
-                    Vec sh = shake.GetOffset();
-                    out[0][3] += sh.x;
-                    out[1][3] += sh.y;
-                    out[2][3] += sh.z;
+            float ground = 0.0f;
+            Vec p = {0.0f, 0.0f, 0.0f};
+            p.y = y + groundBump;
+            p.z = hi - groundBump;
+            PSMTXMultVec(out, &p, &p);
+            if (Terrain_GetGroundHeightWithPenetration(&p, &ground, 0, 0, 10.0f) == 1 && p.y < ground) {
+                if (Math_FAbs(ground - p.y) >= 2.0f) {
+                    groundBump = 2.0f;
+                } else {
+                    groundBump += 1.2f * (ground - p.y);
                 }
-                {
-                float ground = 0.0f;
-                Vec p = {0.0f, 0.0f, 0.0f};
-                p.y = y + groundBump;
-                p.z = hi - groundBump;
-                PSMTXMultVec(out, &p, &p);
-                if (Terrain_GetGroundHeightWithPenetration(&p, &ground, 0, 0, 10.0f) == 1 && p.y < ground) {
-                    if (Math_FAbs(ground - p.y) >= 2.0f) {
-                        groundBump = 2.0f;
-                    } else {
-                        groundBump += 1.2f * (ground - p.y);
-                    }
-                }
-                }
-                y += groundBump;
-                lineCam->LinePath_Step(out[0], x, y, hi - groundBump);
             }
+            }
+            y += groundBump;
+            lineCam->LinePath_Step(out[0], x, y, hi - groundBump);
         } else {
             float x;
             float y;
@@ -442,46 +430,42 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 courseCamWeight = 0.0f;
             }
-            {
-                Matrix44 m;
-                Matrix44 m2;
-                float out[3][4];
-                m.Set(src->cameraOrientation);
-                Mtx44S_RotY180(&m);
-                m.RotateX(PlayCam_Radians(70.0f * -spin.angle));
-                LerpView(m.v, src->response);
-                m2.Set(src->orientation);
-                m2.RotateY(DEG_TO_RAD_D(180.0f));
-                m2.v[13] += 8.0f;
-                float dx = m2.v[12] - mtx.v[12];
-                float dz = m2.v[14] - mtx.v[14];
-                if (dx * dx + dz * dz >= 3000.0f) {
-                    snapNext = 1;
-                }
-                if (snapNext == 0) {
-                    for (int i = 0; i < 16; i++) {
-                        m2.v[i] = mtx.v[i] + (m2.v[i] - mtx.v[i]) / 3.0f;
-                    }
-                } else {
-                    snapNext = 0;
-                }
-                mtx.Set(m2);
-                Mtx4x4_TransposeTo4x3(&m2, out);
-                {
-                    Vec sh = shake.GetOffset();
-                    out[0][0] += sh.x;
-                    out[1][0] += sh.y;
-                    out[2][0] += sh.z;
-                }
-                x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
-                y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
-                lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
-                float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
-                hi = FadedDistance(lo, hi);
-                lineCam->LinePath_Step(out[0], x, y, hi);
-                PSMTXInverse(out, out);
-                lineCam->SetViewMatrix(out);
+            Matrix44 m;
+            Matrix44 m2;
+            float out[3][4];
+            m.Set(src->cameraOrientation);
+            Mtx44S_RotY180(&m);
+            m.RotateX(PlayCam_Radians(70.0f * -spin.angle));
+            LerpView(m.v, src->response);
+            m2.Set(src->orientation);
+            m2.RotateY(DEG_TO_RAD_D(180.0f));
+            m2.v[13] += 8.0f;
+            float dx = m2.v[12] - mtx.v[12];
+            float dz = m2.v[14] - mtx.v[14];
+            if (dx * dx + dz * dz >= 3000.0f) {
+                snapNext = 1;
             }
+            if (snapNext == 0) {
+                for (int i = 0; i < 16; i++) {
+                    m2.v[i] = mtx.v[i] + (m2.v[i] - mtx.v[i]) / 3.0f;
+                }
+            } else {
+                snapNext = 0;
+            }
+            mtx.Set(m2);
+            Mtx4x4_TransposeTo4x3(&m2, out);
+            Vec sh = shake.GetOffset();
+            out[0][0] += sh.x;
+            out[1][0] += sh.y;
+            out[2][0] += sh.z;
+            x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
+            y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
+            lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
+            float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
+            hi = FadedDistance(lo, hi);
+            lineCam->LinePath_Step(out[0], x, y, hi);
+            PSMTXInverse(out, out);
+            lineCam->SetViewMatrix(out);
         }
     }
 

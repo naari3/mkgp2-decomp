@@ -1392,10 +1392,8 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
             BendLaunchVelocity(&self->velocity, self->position, self->rotation.y,
                 distance, bend);
         }
-        {
-            KartDriver *kart = self->common.driver;
-            self->ClampLaunchPosition(kart, self->position, matrix, inverse);
-        }
+        KartDriver *kart = self->common.driver;
+        self->ClampLaunchPosition(kart, self->position, matrix, inverse);
     }
 }
 

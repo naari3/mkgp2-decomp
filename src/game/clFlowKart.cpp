@@ -441,16 +441,14 @@ void clFlowKart::UpdateDisplay(int kart) {
     sprites[3] = new Sprite(0x16B, 1, 220.0f, 272.0f);
     sprites[4] = new Sprite(0x16B, 1, 220.0f, 295.0f);
     sprites[5] = new Sprite(0x16B, 1, 220.0f, 318.0f);
-    {
-        int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};
-        for (int a = 0; a < 5 - g_kartSelectStatTable[level][kart][0]; a++) {
-            sprites[3]->SetAnimParam(arr[a], -1);
-        }
-        for (int b = 0; b < 5 - g_kartSelectStatTable[level][kart][1]; b++) {
-            sprites[4]->SetAnimParam(arr[b], -1);
-        }
-        for (int d = 0; d < 5 - g_kartSelectStatTable[level][kart][2]; d++) {
-            sprites[5]->SetAnimParam(arr[d], -1);
-        }
+    int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};
+    for (int a = 0; a < 5 - g_kartSelectStatTable[level][kart][0]; a++) {
+        sprites[3]->SetAnimParam(arr[a], -1);
+    }
+    for (int b = 0; b < 5 - g_kartSelectStatTable[level][kart][1]; b++) {
+        sprites[4]->SetAnimParam(arr[b], -1);
+    }
+    for (int d = 0; d < 5 - g_kartSelectStatTable[level][kart][2]; d++) {
+        sprites[5]->SetAnimParam(arr[d], -1);
     }
 }

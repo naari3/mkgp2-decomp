@@ -65,11 +65,9 @@ int JvsInput_Poll() {
     unsigned char analogIndex = 0;
     unsigned char counterIndex = 0;
     unsigned int invertedOperatorBits = ~operatorBits;
-    {
-        volatile unsigned short *p = g_jvsPlayerButtons;
-        for (int player = 0; player < 4; ++player, p += PLAYER_STRIDE) {
-            p[PREVIOUS] = p[CURRENT];
-        }
+    volatile unsigned short *p = g_jvsPlayerButtons;
+    for (int player = 0; player < 4; ++player, p += PLAYER_STRIDE) {
+        p[PREVIOUS] = p[CURRENT];
     }
     unsigned short *operatorEdges = g_jvsOperatorBits;
     operatorEdges[PREVIOUS] = operatorEdges[CURRENT];
@@ -112,18 +110,16 @@ int JvsInput_Poll() {
         }
         --node;
     }
-    {
-        unsigned short previous = operatorEdges[PREVIOUS];
-        for (int player = 0; player < 4; ++player) {
-            g_jvsPlayerButtons[player * PLAYER_STRIDE + PRESSED] =
-                PressedButtons(&g_jvsPlayerButtons[player * PLAYER_STRIDE]);
-            g_jvsPlayerButtons[player * PLAYER_STRIDE + RELEASED] =
-                ReleasedButtons(&g_jvsPlayerButtons[player * PLAYER_STRIDE]);
-        }
-        g_jvsOperatorBits[CURRENT] = operatorBits;
-        g_jvsOperatorBits[PRESSED] = operatorBits & ~previous;
-        g_jvsOperatorBits[RELEASED] = previous & ~operatorBits;
+    unsigned short previous = operatorEdges[PREVIOUS];
+    for (int player = 0; player < 4; ++player) {
+        g_jvsPlayerButtons[player * PLAYER_STRIDE + PRESSED] =
+            PressedButtons(&g_jvsPlayerButtons[player * PLAYER_STRIDE]);
+        g_jvsPlayerButtons[player * PLAYER_STRIDE + RELEASED] =
+            ReleasedButtons(&g_jvsPlayerButtons[player * PLAYER_STRIDE]);
     }
+    g_jvsOperatorBits[CURRENT] = operatorBits;
+    g_jvsOperatorBits[PRESSED] = operatorBits & ~previous;
+    g_jvsOperatorBits[RELEASED] = previous & ~operatorBits;
     AmUart_Update();
     return 1;
 }

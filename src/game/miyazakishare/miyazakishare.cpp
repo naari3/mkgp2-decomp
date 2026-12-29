@@ -1090,70 +1090,68 @@ int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int 
     if (!out || capacity <= 0) {
         return 0;
     }
-    {
-        unsigned char *start = pobj->display;
-        p = start;
-        unsigned char *end = start + pobj->n_display * 32;
-        used = 0;
-        int count = 0;
-        DList_SetupVtxLayout(pobj->verts);
-        if (!g_dlistVtxSize) {
-            return 0;
+    unsigned char *start = pobj->display;
+    p = start;
+    unsigned char *end = start + pobj->n_display * 32;
+    used = 0;
+    int count = 0;
+    DList_SetupVtxLayout(pobj->verts);
+    if (!g_dlistVtxSize) {
+        return 0;
+    }
+    while (p < end) {
+        unsigned int size = DListCmdSize(p);
+        if (size) {
+            p += size;
+            continue;
         }
-        while (p < end) {
-            unsigned int size = DListCmdSize(p);
-            if (size) {
-                p += size;
-                continue;
-            }
-            n = GXDATA_U16(p + 1);
-            primitive = *p & 0xf8;
-            p += 3;
-            if (n < 4 || (primitive != GX_QUADS && primitive != GX_TRIANGLESTRIP)) {
-                p += g_dlistVtxSize * n;
-                continue;
-            }
-            for (int j = 0; j < n; ++j) {
-                DListGetPosition(p, &pos[used++]);
-                if (used >= 4) {
-                    if (primitive == GX_TRIANGLESTRIP) {
-                        MtxPtr matrix = HSD_JObjGetMtxPtr(jobj);
-                        quad = &out[count];
-                        PSMTXMultVec(matrix, &pos[0], &quad->vertex[0]);
-                        ToWorld(jobj, &pos[1], &quad->vertex[1]);
-                        ToWorld(jobj, &pos[2], &quad->vertex[3]);
-                        ToWorld(jobj, &pos[3], &quad->vertex[2]);
-                        quad->flags = 0;
-                        quad->top = 0.0f;
-                        quad->bottom = 0.0f;
-                        ++count;
-                        used = 0;
-                        if (count >= capacity) {
-                            return count;
-                        }
-                    } else if (primitive == GX_QUADS) {
-                        MtxPtr matrix = HSD_JObjGetMtxPtr(jobj);
-                        quad = &out[count];
-                        PSMTXMultVec(matrix, &pos[0], &quad->vertex[0]);
-                        ToWorld(jobj, &pos[1], &quad->vertex[1]);
-                        ToWorld(jobj, &pos[2], &quad->vertex[2]);
-                        ToWorld(jobj, &pos[3], &quad->vertex[3]);
-                        quad->flags = 0;
-                        quad->top = 0.0f;
-                        quad->bottom = 0.0f;
-                        ++count;
-                        used = 0;
-                        if (count >= capacity) {
-                            return count;
-                        }
+        n = GXDATA_U16(p + 1);
+        primitive = *p & 0xf8;
+        p += 3;
+        if (n < 4 || (primitive != GX_QUADS && primitive != GX_TRIANGLESTRIP)) {
+            p += g_dlistVtxSize * n;
+            continue;
+        }
+        for (int j = 0; j < n; ++j) {
+            DListGetPosition(p, &pos[used++]);
+            if (used >= 4) {
+                if (primitive == GX_TRIANGLESTRIP) {
+                    MtxPtr matrix = HSD_JObjGetMtxPtr(jobj);
+                    quad = &out[count];
+                    PSMTXMultVec(matrix, &pos[0], &quad->vertex[0]);
+                    ToWorld(jobj, &pos[1], &quad->vertex[1]);
+                    ToWorld(jobj, &pos[2], &quad->vertex[3]);
+                    ToWorld(jobj, &pos[3], &quad->vertex[2]);
+                    quad->flags = 0;
+                    quad->top = 0.0f;
+                    quad->bottom = 0.0f;
+                    ++count;
+                    used = 0;
+                    if (count >= capacity) {
+                        return count;
+                    }
+                } else if (primitive == GX_QUADS) {
+                    MtxPtr matrix = HSD_JObjGetMtxPtr(jobj);
+                    quad = &out[count];
+                    PSMTXMultVec(matrix, &pos[0], &quad->vertex[0]);
+                    ToWorld(jobj, &pos[1], &quad->vertex[1]);
+                    ToWorld(jobj, &pos[2], &quad->vertex[2]);
+                    ToWorld(jobj, &pos[3], &quad->vertex[3]);
+                    quad->flags = 0;
+                    quad->top = 0.0f;
+                    quad->bottom = 0.0f;
+                    ++count;
+                    used = 0;
+                    if (count >= capacity) {
+                        return count;
                     }
                 }
-                p += g_dlistVtxSize;
             }
-            used = 0;
+            p += g_dlistVtxSize;
         }
-        return count;
+        used = 0;
     }
+    return count;
 }
 
 /* The same for exactly six quads (a triangle strip gives one quad per two
@@ -1877,18 +1875,16 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
     if (p0 == 0) {
         return;
     }
-    {
-        GXColor color = { r, g, b, a };
-        DebugDraw_Begin(color, zalways);
-        HSD_CObj *cobj = HSD_CObjGetCurrent();
-        if (cobj == 0) {
-            return;
-        }
-        DebugDraw_LoadView(cobj);
-        GXBegin(GX_POINTS, GX_VTXFMT0, 1);
-        GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
+    GXColor color = { r, g, b, a };
+    DebugDraw_Begin(color, zalways);
+    HSD_CObj *cobj = HSD_CObjGetCurrent();
+    if (cobj == 0) {
+        return;
     }
+    DebugDraw_LoadView(cobj);
+    GXBegin(GX_POINTS, GX_VTXFMT0, 1);
+    GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
 }
 
 /* DebugDraw_Point for a line. */
@@ -1897,19 +1893,17 @@ void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned
     if (p0 == 0 || p1 == 0) {
         return;
     }
-    {
-        GXColor color = { r, g, b, a };
-        DebugDraw_Begin(color, zalways);
-        HSD_CObj *cobj = HSD_CObjGetCurrent();
-        if (cobj == 0) {
-            return;
-        }
-        DebugDraw_LoadView(cobj);
-        GXBegin(GX_LINES, GX_VTXFMT0, 2);
-        GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
-        GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
+    GXColor color = { r, g, b, a };
+    DebugDraw_Begin(color, zalways);
+    HSD_CObj *cobj = HSD_CObjGetCurrent();
+    if (cobj == 0) {
+        return;
     }
+    DebugDraw_LoadView(cobj);
+    GXBegin(GX_LINES, GX_VTXFMT0, 2);
+    GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
+    GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
 }
 
 /* DebugDraw_Point for a quad. */
@@ -1918,21 +1912,19 @@ void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigne
     if (p0 == 0 || p1 == 0 || p2 == 0 || p3 == 0) {
         return;
     }
-    {
-        GXColor color = { r, g, b, a };
-        DebugDraw_Begin(color, zalways);
-        HSD_CObj *cobj = HSD_CObjGetCurrent();
-        if (cobj == 0) {
-            return;
-        }
-        DebugDraw_LoadView(cobj);
-        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-        GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
-        GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
-        GXPosition3f32__DebugDraw(p2->x, p2->y, p2->z);
-        GXPosition3f32__DebugDraw(p3->x, p3->y, p3->z);
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
+    GXColor color = { r, g, b, a };
+    DebugDraw_Begin(color, zalways);
+    HSD_CObj *cobj = HSD_CObjGetCurrent();
+    if (cobj == 0) {
+        return;
     }
+    DebugDraw_LoadView(cobj);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+    GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
+    GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
+    GXPosition3f32__DebugDraw(p2->x, p2->y, p2->z);
+    GXPosition3f32__DebugDraw(p3->x, p3->y, p3->z);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
 }
 
 /* Covers the screen with a quad of colour (r, g, b, a) at depth in front
@@ -1947,42 +1939,38 @@ void DebugDraw_ScreenFill(clCamera *scene, unsigned char r, unsigned char g, uns
     if (scene == 0) {
         return;
     }
-    {
-        GXColor color = { r, g, b, a };
-        scene->GetPerspective(&fov, &aspect);
-        float h = depth * tanf(MTXDegToRad((0.5f * fov)));
-        w = h * aspect;
-        GXClearVtxDesc();
-        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
-        GXSetNumChans(1);
-        GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-        GXSetChanMatColor(GX_COLOR0A0, color);
-        GXSetNumTexGens(0);
-        GXSetNumTevStages(1);
-        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
-        GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
-        GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
-        if (additive) {
-            GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
-        } else {
-            GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
-        }
-        PSMTXScale(mtx, 1.0f, 1.0f, 1.0f);
-        GXSetCurrentMtx(GX_PNMTX0);
-        GXLoadPosMtxImm(mtx, GX_PNMTX0);
-        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-        {
-            float nd = -depth;
-            float nw = -w;
-            float nh = -h;
-            GXPosition3f32__DebugDraw(nw, h, nd);
-            GXPosition3f32__DebugDraw(w, h, nd);
-            GXPosition3f32__DebugDraw(w, nh, nd);
-            GXPosition3f32__DebugDraw(nw, nh, nd);
-        }
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
+    GXColor color = { r, g, b, a };
+    scene->GetPerspective(&fov, &aspect);
+    float h = depth * tanf(MTXDegToRad((0.5f * fov)));
+    w = h * aspect;
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanMatColor(GX_COLOR0A0, color);
+    GXSetNumTexGens(0);
+    GXSetNumTevStages(1);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
+    if (additive) {
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
+    } else {
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     }
+    PSMTXScale(mtx, 1.0f, 1.0f, 1.0f);
+    GXSetCurrentMtx(GX_PNMTX0);
+    GXLoadPosMtxImm(mtx, GX_PNMTX0);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+    float nd = -depth;
+    float nw = -w;
+    float nh = -h;
+    GXPosition3f32__DebugDraw(nw, h, nd);
+    GXPosition3f32__DebugDraw(w, h, nd);
+    GXPosition3f32__DebugDraw(w, nh, nd);
+    GXPosition3f32__DebugDraw(nw, nh, nd);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
 }
 
 /* After every function, so that they follow the zero vectors in .rodata. */

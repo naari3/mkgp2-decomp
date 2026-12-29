@@ -438,19 +438,17 @@ void clStaffrollTask::Update() {
         flakes->stopped = 1;
     }
     flakes->Update();
-    {
-        float base = 1.2785f * (timer - 20.0f) + -332.0f;
-        for (int i = 0;; i++) {
-            const char *text = g_resultMessageRecords[i].text;
-            float y;
-            if (!text) {
-                break;
-            }
-            y = g_resultMessageRecords[i].y - base;
-            if (y > -32.0f && y < 332.0f) {
-                float x = g_resultMessageRecords[i].big == 1 ? 280.0f : 312.0f;
-                EndingText_Draw(this, x, y, g_resultMessageRecords[i].color, text);
-            }
+    float base = 1.2785f * (timer - 20.0f) + -332.0f;
+    for (int i = 0;; i++) {
+        const char *text = g_resultMessageRecords[i].text;
+        float y;
+        if (!text) {
+            break;
+        }
+        y = g_resultMessageRecords[i].y - base;
+        if (y > -32.0f && y < 332.0f) {
+            float x = g_resultMessageRecords[i].big == 1 ? 280.0f : 312.0f;
+            EndingText_Draw(this, x, y, g_resultMessageRecords[i].color, text);
         }
     }
     if (3042.2917f == timer) {

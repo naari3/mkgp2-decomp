@@ -385,10 +385,8 @@ NokoNoko::NokoNoko(Vec *pos) {
     if (g_nokonokoRandIndex >= 0x40) {
         g_nokonokoRandIndex = 0;
     }
-    {
-        float r = g_randTable64[g_nokonokoRandIndex++];
-        kindTable = 3.0f * r;
-    }
+    float r = g_randTable64[g_nokonokoRandIndex++];
+    kindTable = 3.0f * r;
     kindIndex = 0;
     StartStep();
     frame = 0.0f;
@@ -533,46 +531,42 @@ void NokoNoko::Update() {
             model = NOKO_MODEL_NONE;
         }
     }
-    {
-        Quad from = { 0 };
-        from.v[0].x = 8.5f + x0;
-        from.v[0].y = y0;
-        from.v[0].z = z0;
-        from.v[1].x = x0 - 8.5f;
-        from.v[1].y = y0;
-        from.v[1].z = z0;
-        from.v[2].x = x0;
-        from.v[2].y = y0;
-        from.v[2].z = 8.5f + z0;
-        from.v[3].x = x0;
-        from.v[3].y = y0;
-        from.v[3].z = z0 - 8.5f;
-        {
-            Quad to = { 0 };
-            to.v[0].x = 8.5f + pos.x;
-            to.v[0].y = pos.y;
-            to.v[0].z = pos.z;
-            to.v[1].x = pos.x - 8.5f;
-            to.v[1].y = pos.y;
-            to.v[1].z = pos.z;
-            to.v[2].x = pos.x;
-            to.v[2].y = pos.y;
-            to.v[2].z = 8.5f + pos.z;
-            to.v[3].x = pos.x;
-            to.v[3].y = pos.y;
-            to.v[3].z = pos.z - 8.5f;
-            hitWall = 0;
-            for (i = 0; i < 4; i++) {
-                if (Terrain_RaycastWall(&from.v[i], &to.v[i], &fwd, &normal)) {
-                    PSVECSubtract(&fwd, &to.v[i], &d);
-                    d.y = 0.0f;
-                    PSVECAdd(&pos, &d, &pos);
-                    for (int j = i; j < 4; j++) {
-                        PSVECAdd(&to.v[j], &d, &to.v[j]);
-                    }
-                    hitWall = 1;
-                }
+    Quad from = { 0 };
+    from.v[0].x = 8.5f + x0;
+    from.v[0].y = y0;
+    from.v[0].z = z0;
+    from.v[1].x = x0 - 8.5f;
+    from.v[1].y = y0;
+    from.v[1].z = z0;
+    from.v[2].x = x0;
+    from.v[2].y = y0;
+    from.v[2].z = 8.5f + z0;
+    from.v[3].x = x0;
+    from.v[3].y = y0;
+    from.v[3].z = z0 - 8.5f;
+    Quad to = { 0 };
+    to.v[0].x = 8.5f + pos.x;
+    to.v[0].y = pos.y;
+    to.v[0].z = pos.z;
+    to.v[1].x = pos.x - 8.5f;
+    to.v[1].y = pos.y;
+    to.v[1].z = pos.z;
+    to.v[2].x = pos.x;
+    to.v[2].y = pos.y;
+    to.v[2].z = 8.5f + pos.z;
+    to.v[3].x = pos.x;
+    to.v[3].y = pos.y;
+    to.v[3].z = pos.z - 8.5f;
+    hitWall = 0;
+    for (i = 0; i < 4; i++) {
+        if (Terrain_RaycastWall(&from.v[i], &to.v[i], &fwd, &normal)) {
+            PSVECSubtract(&fwd, &to.v[i], &d);
+            d.y = 0.0f;
+            PSVECAdd(&pos, &d, &pos);
+            for (int j = i; j < 4; j++) {
+                PSVECAdd(&to.v[j], &d, &to.v[j]);
             }
+            hitWall = 1;
         }
     }
     if (hitWall && state < NOKO_KNOCKED) {

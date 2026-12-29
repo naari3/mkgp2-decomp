@@ -194,29 +194,27 @@ void clRsContinueTask::Select() {
 confirmed:
     detail->Close();
     g_continueChosen = 1;
-    {
-        RoundResult *res = RoundResult_GetInstance();
-        if (g_gameMode == GAMEMODE_GP) {
-            int cup = g_cupId;
-            bool clear = 0;
-            DebugPrintf("GPContinue : %d, imamura/RsContinue00.cpp - %d\n", ++g_raceCounter, 0x244);
-            if (!res->done && cup >= CUP_MR && cup <= CUP_DN) {
-                unsigned char all = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass);
-                int m = ROUND_INDEX_LAST_NORMAL;
-                if (all == 1) {
-                    m = ROUND_INDEX_LAST;
-                }
-                if (!PlayerData_HasReachedRound(&g_playerData, g_ccClass, g_cupId, m)) {
-                    clear = 1;
-                }
+    RoundResult *res = RoundResult_GetInstance();
+    if (g_gameMode == GAMEMODE_GP) {
+        int cup = g_cupId;
+        bool clear = 0;
+        DebugPrintf("GPContinue : %d, imamura/RsContinue00.cpp - %d\n", ++g_raceCounter, 0x244);
+        if (!res->done && cup >= CUP_MR && cup <= CUP_DN) {
+            unsigned char all = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass);
+            int m = ROUND_INDEX_LAST_NORMAL;
+            if (all == 1) {
+                m = ROUND_INDEX_LAST;
             }
-            if (clear == 1 && !g_continueAfterGpClear) {
-                int round = g_roundIndex;
-                res->SetNext(cup, round);
+            if (!PlayerData_HasReachedRound(&g_playerData, g_ccClass, g_cupId, m)) {
+                clear = 1;
             }
-        } else if (g_gameMode == GAMEMODE_VS) {
-            g_continueAsBattleGuest = 1;
         }
+        if (clear == 1 && !g_continueAfterGpClear) {
+            int round = g_roundIndex;
+            res->SetNext(cup, round);
+        }
+    } else if (g_gameMode == GAMEMODE_VS) {
+        g_continueAsBattleGuest = 1;
     }
     state = STATE_CLOSE;
     RankLog_FinishRound();

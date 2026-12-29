@@ -296,25 +296,19 @@ void clEnemyHitPress::Update() {
     int e = 30 - timer;
     if (e < 30) {
         rot.m[1][1] = Lerp(0.2f, 1.0f, (1.0f / 30.0f) * (float)(30 - e));
-        {
-            float v = Lerp(1.0f, 1.2f, Mul2((float)e, 1.0f / 30.0f));
-            rot.m[0][0] = v;
-            rot.m[2][2] = v;
-        }
+        float v = Lerp(1.0f, 1.2f, Mul2((float)e, 1.0f / 30.0f));
+        rot.m[0][0] = v;
+        rot.m[2][2] = v;
     } else if (e < 50) {
         rot.m[1][1] = Lerp(0.2f, 1.2f, 0.05f * (float)(e - 30));
-        {
-            float v = Lerp(0.8f, 1.2f, 0.05f * (float)(50 - e));
-            rot.m[0][0] = v;
-            rot.m[2][2] = v;
-        }
+        float v = Lerp(0.8f, 1.2f, 0.05f * (float)(50 - e));
+        rot.m[0][0] = v;
+        rot.m[2][2] = v;
     } else if (e < 30) {
         rot.m[1][1] = Lerp(1.0f, 1.2f, -0.05f * (float)(30 - e));
-        {
-            float v = Lerp(0.8f, 1.0f, -0.05f * (float)(e - 50));
-            rot.m[0][0] = v;
-            rot.m[2][2] = v;
-        }
+        float v = Lerp(0.8f, 1.0f, -0.05f * (float)(e - 50));
+        rot.m[0][0] = v;
+        rot.m[2][2] = v;
     }
 }
 

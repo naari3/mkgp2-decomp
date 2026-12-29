@@ -212,13 +212,11 @@ int Caster::Setup(HSD_JObj *root, unsigned char proxy) {
     if (proxy) {
         CollectProxies();
     }
-    {
-        Vec min = { 0.0f, 0.0f, 0.0f };
-        Vec max = { 0.0f, 0.0f, 0.0f };
+    Vec min = { 0.0f, 0.0f, 0.0f };
+    Vec max = { 0.0f, 0.0f, 0.0f };
 
-        if (JObjTree_GetBounds(this->root, &min, &max)) {
-            sub.SetBounds(&min, &max);
-        }
+    if (JObjTree_GetBounds(this->root, &min, &max)) {
+        sub.SetBounds(&min, &max);
     }
     InsertDObjs();
     return 1;

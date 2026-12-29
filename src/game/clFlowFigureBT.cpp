@@ -101,11 +101,9 @@ int clFlowFigureBT::Update() {
     }
     sync = PcbSyncTable_GetMyValue();
     FlowTimer_Set(sync);
-    {
-        float s = sync;
-        if (s < 6.0f && sprites[2] != 0) {
-            sprites[2]->SetAnimTime(6.0f - s);
-        }
+    float s = sync;
+    if (s < 6.0f && sprites[2] != 0) {
+        sprites[2]->SetAnimTime(6.0f - s);
     }
     return Step();
 }

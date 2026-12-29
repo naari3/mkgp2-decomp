@@ -194,10 +194,8 @@ void Effect_Fog_Update(DrawEffect *self) {
 
     self->scale = 8.0f * (2.0f * (self->work.scaled.base * self->work.scaled.grow));
     { self->slot.SetPositionFromVec(self->pos); }
-    {
-        float w = 3.0f * self->scale;
-        self->slot.SetScaleVec3(w, self->scale, w);
-    }
+    float w = 3.0f * self->scale;
+    self->slot.SetScaleVec3(w, self->scale, w);
     DrawEffect_TickTimers(self->work.timers);
 }
 

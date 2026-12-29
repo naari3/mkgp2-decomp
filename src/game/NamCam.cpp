@@ -307,30 +307,28 @@ int NamCam_PollImage(char **outData, unsigned int *outSize) {
             if (n != 0) {
                 return 0;
             }
-            {
-                NamCam *cam = g_namCam;
-                char *end = cam->frame + cam->sock.received;
-                if (end[-2] == -1 && end[-1] == -0x27) {
-                    for (*outData = cam->frame + 3; (*outData)[0] != '\n' || (*outData)[-1] != '\r' ||
-                                                    (*outData)[-2] != '\n' || (*outData)[-3] != '\r';
-                         (*outData)++) {
-                    }
-                    (*outData)++;
-                    NAMCAM_CONN->ready = 1;
-                    NAMCAM_CONN->state = NAMCAM_SOCK_CLOSE;
-                    if (outSize != 0) {
-                        *outSize = NAMCAM_CONN->received;
-                        if (*outSize > NAMCAM_BUFFER_SIZE) {
-                            DebugPrintf("error empty\n");
-                            for (;;) {
-                            }
+            NamCam *cam = g_namCam;
+            char *end = cam->frame + cam->sock.received;
+            if (end[-2] == -1 && end[-1] == -0x27) {
+                for (*outData = cam->frame + 3; (*outData)[0] != '\n' || (*outData)[-1] != '\r' ||
+                                                (*outData)[-2] != '\n' || (*outData)[-3] != '\r';
+                     (*outData)++) {
+                }
+                (*outData)++;
+                NAMCAM_CONN->ready = 1;
+                NAMCAM_CONN->state = NAMCAM_SOCK_CLOSE;
+                if (outSize != 0) {
+                    *outSize = NAMCAM_CONN->received;
+                    if (*outSize > NAMCAM_BUFFER_SIZE) {
+                        DebugPrintf("error empty\n");
+                        for (;;) {
                         }
                     }
-                    return 1;
                 }
-                cam->sock.state = NAMCAM_SOCK_CLOSE;
-                return 0;
+                return 1;
             }
+            cam->sock.state = NAMCAM_SOCK_CLOSE;
+            return 0;
         }
         }
         break;

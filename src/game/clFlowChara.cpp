@@ -236,13 +236,11 @@ clFlowChara::clFlowChara() {
     resCtrl.resId = RES_COIN_PRIZE_TUNE;
     resCtrl.SetScale(0.5f);
     resCtrl.Show(330.0f, 276.0f);
-    {
-        clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
 
-        if (in != 0) {
-            in = teSingleton<clMenuInput>::GetInstance();
-            in->SetEnabled(1);
-        }
+    if (in != 0) {
+        in = teSingleton<clMenuInput>::GetInstance();
+        in->SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
     InitBGM();
@@ -281,10 +279,8 @@ clFlowChara::~clFlowChara() {
     ReleaseResource(RES_CHARASEL_BAR);
     ReleaseResource(RES_CHARASEL_STARS_EMPTY);
     ReleaseResource(RES_CHARASEL_FRAME);
-    {
-        for (int i = 0; i < CHARA_COUNT; i++) {
-            delete sprites[i];
-        }
+    for (int i = 0; i < CHARA_COUNT; i++) {
+        delete sprites[i];
     }
     delete header;
     SpriteSystem_ReleaseResources();

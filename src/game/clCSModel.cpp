@@ -295,73 +295,71 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     if (chara < 0 || chara >= CHARA_COUNT) {
         return;
     }
-    {
-        km = GetKartModelNameEntry(chara);
-        cd = GetCharacterDataEntry(chara);
-        kart = new clNormal3D(km->full, flag);
-        driver = new clNormal3D(cd->driver_model, flag);
-        bonePose = new clNormal3D(cd->bone_model, 0);
-        driver->SetAnimLoop();
-        switch (chara) {
-        case CHARA_PEACH:
-            ponytailJoint = driver->ResolveJointByName("chara_peach_pony_null_joint");
-            ponytail = new clNormal3D("pony.dat", flag);
-            ponytail->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 30.0f);
-            break;
-        }
-        sprintf(buf, "chara_%s_hand_goo_joint", g_kartPreviewCharaNames[chara]);
-        handGooJoint = driver->ResolveJointByName(buf);
-        sprintf(buf, "chara_%s_hand_pa_joint", g_kartPreviewCharaNames[chara]);
-        handPaJoint = driver->ResolveJointByName(buf);
-        sprintf(buf, "chara_%s_hand_fin_joint", g_kartPreviewCharaNames[chara]);
-        handFinJoint = driver->ResolveJointByName(buf);
-        HSD_JObjSetFlags(handPaJoint, JOBJ_HIDDEN);
-        HSD_JObjSetFlags(handFinJoint, JOBJ_HIDDEN);
-        tires = new clNormal3D("cart_tire.dat", flag);
-        tireSetFL = tires->ResolveJointByName("cart_tireset_fl_joint");
-        tireSetFR = tires->ResolveJointByName("cart_tireset_fr_joint");
-        tireSetRL = tires->ResolveJointByName("cart_tireset_rl_joint");
-        tireSetRR = tires->ResolveJointByName("cart_tireset_rr_joint");
+    km = GetKartModelNameEntry(chara);
+    cd = GetCharacterDataEntry(chara);
+    kart = new clNormal3D(km->full, flag);
+    driver = new clNormal3D(cd->driver_model, flag);
+    bonePose = new clNormal3D(cd->bone_model, 0);
+    driver->SetAnimLoop();
+    switch (chara) {
+    case CHARA_PEACH:
+        ponytailJoint = driver->ResolveJointByName("chara_peach_pony_null_joint");
+        ponytail = new clNormal3D("pony.dat", flag);
+        ponytail->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 30.0f);
+        break;
+    }
+    sprintf(buf, "chara_%s_hand_goo_joint", g_kartPreviewCharaNames[chara]);
+    handGooJoint = driver->ResolveJointByName(buf);
+    sprintf(buf, "chara_%s_hand_pa_joint", g_kartPreviewCharaNames[chara]);
+    handPaJoint = driver->ResolveJointByName(buf);
+    sprintf(buf, "chara_%s_hand_fin_joint", g_kartPreviewCharaNames[chara]);
+    handFinJoint = driver->ResolveJointByName(buf);
+    HSD_JObjSetFlags(handPaJoint, JOBJ_HIDDEN);
+    HSD_JObjSetFlags(handFinJoint, JOBJ_HIDDEN);
+    tires = new clNormal3D("cart_tire.dat", flag);
+    tireSetFL = tires->ResolveJointByName("cart_tireset_fl_joint");
+    tireSetFR = tires->ResolveJointByName("cart_tireset_fr_joint");
+    tireSetRL = tires->ResolveJointByName("cart_tireset_rl_joint");
+    tireSetRR = tires->ResolveJointByName("cart_tireset_rr_joint");
 
-        sprintf(buf, "%s_cart_tire_fl_joint", g_kartPreviewCharaNames[chara]);
-        PlaceTire(tireSetFL, buf);
-        sprintf(buf, "%s_cart_tire_fr_joint", g_kartPreviewCharaNames[chara]);
-        PlaceTire(tireSetFR, buf);
-        sprintf(buf, "%s_cart_tire_rl_joint", g_kartPreviewCharaNames[chara]);
-        PlaceTire(tireSetRL, buf);
-        sprintf(buf, "%s_cart_tire_rr_joint", g_kartPreviewCharaNames[chara]);
-        PlaceTire(tireSetRR, buf);
+    sprintf(buf, "%s_cart_tire_fl_joint", g_kartPreviewCharaNames[chara]);
+    PlaceTire(tireSetFL, buf);
+    sprintf(buf, "%s_cart_tire_fr_joint", g_kartPreviewCharaNames[chara]);
+    PlaceTire(tireSetFR, buf);
+    sprintf(buf, "%s_cart_tire_rl_joint", g_kartPreviewCharaNames[chara]);
+    PlaceTire(tireSetRL, buf);
+    sprintf(buf, "%s_cart_tire_rr_joint", g_kartPreviewCharaNames[chara]);
+    PlaceTire(tireSetRR, buf);
 
-        HideTire("cart_big_tire_fl_joint");
-        HideTire("cart_big_tire_fr_joint");
-        HideTire("cart_big_tire_rl_joint");
-        HideTire("cart_big_tire_rr_joint");
-        HideTire("cart_kaku_tire_fl_joint");
-        HideTire("cart_kaku_tire_fr_joint");
-        HideTire("cart_kaku_tire_rl_joint");
-        HideTire("cart_kaku_tire_rr_joint");
-        HideTire("cart_oil_tire_fl_joint");
-        HideTire("cart_oil_tire_fr_joint");
-        HideTire("cart_oil_tire_rl_joint");
-        HideTire("cart_oil_tire_rr_joint");
-        HideTire("cart_punk_grid_fl_joint");
-        HideTire("cart_punk_grid_fr_joint");
-        HideTire("cart_punk_grid_rl_joint");
-        HideTire("cart_punk_grid_rr_joint");
-        HideTire("cart_punk_tire_fl_joint");
-        HideTire("cart_punk_tire_fr_joint");
-        HideTire("cart_punk_tire_rl_joint");
-        HideTire("cart_punk_tire_rr_joint");
+    HideTire("cart_big_tire_fl_joint");
+    HideTire("cart_big_tire_fr_joint");
+    HideTire("cart_big_tire_rl_joint");
+    HideTire("cart_big_tire_rr_joint");
+    HideTire("cart_kaku_tire_fl_joint");
+    HideTire("cart_kaku_tire_fr_joint");
+    HideTire("cart_kaku_tire_rl_joint");
+    HideTire("cart_kaku_tire_rr_joint");
+    HideTire("cart_oil_tire_fl_joint");
+    HideTire("cart_oil_tire_fr_joint");
+    HideTire("cart_oil_tire_rl_joint");
+    HideTire("cart_oil_tire_rr_joint");
+    HideTire("cart_punk_grid_fl_joint");
+    HideTire("cart_punk_grid_fr_joint");
+    HideTire("cart_punk_grid_rl_joint");
+    HideTire("cart_punk_grid_rr_joint");
+    HideTire("cart_punk_tire_fl_joint");
+    HideTire("cart_punk_tire_fr_joint");
+    HideTire("cart_punk_tire_rl_joint");
+    HideTire("cart_punk_tire_rr_joint");
 
-        for (i = 0; i < 4; i++) {
-            anims[i] = new clNormal3D(cd->anims[kKartPreviewAnims[i]], 0);
-        }
-        bonePose->SetAnimLoop(30.0f, anims[0], 0.0f);
-        driver->BlendOrCopyTimed(bonePose->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);
-        if (flag) {
-            kart->SetFlags(RENDER_XLU, 0);
-            driver->SetFlags(RENDER_XLU, 0);
-        }
+    for (i = 0; i < 4; i++) {
+        anims[i] = new clNormal3D(cd->anims[kKartPreviewAnims[i]], 0);
+    }
+    bonePose->SetAnimLoop(30.0f, anims[0], 0.0f);
+    driver->BlendOrCopyTimed(bonePose->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);
+    if (flag) {
+        kart->SetFlags(RENDER_XLU, 0);
+        driver->SetFlags(RENDER_XLU, 0);
     }
     return;
 }

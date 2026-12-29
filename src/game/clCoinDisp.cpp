@@ -44,11 +44,9 @@ clCoinDisp::clCoinDisp(int layer_)
             a.resId = RES_CP_COIN_PANEL;
             sprites[4] = a.CreateHandle(layer);
         }
-        {
-            ResCtrl b;
-            b.resId = RES_CP_COIN_PANEL_END;
-            sprites[5] = b.CreateHandle(layer);
-        }
+        ResCtrl b;
+        b.resId = RES_CP_COIN_PANEL_END;
+        sprites[5] = b.CreateHandle(layer);
     } else {
         sprites[4] = 0;
         sprites[5] = 0;

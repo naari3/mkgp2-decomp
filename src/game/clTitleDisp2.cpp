@@ -59,18 +59,16 @@ clTitleDisp2::clTitleDisp2(int layer_)
     for (i = 0; i < 24; i++) {
         sprites[i] = 0;
     }
-    {
-        char *p = name;
-        int n = 0;
-        while (*p != 0) {
-            if (SJIS_WORD(p) & 0x8000) {
-                p++;
-            }
+    char *p = name;
+    int n = 0;
+    while (*p != 0) {
+        if (SJIS_WORD(p) & 0x8000) {
             p++;
-            n++;
         }
-        count = n + 1;
+        p++;
+        n++;
     }
+    count = n + 1;
     {
         ResCtrl rc;
         rc.resId = RES_CP_TITLE_BAR;
@@ -82,34 +80,30 @@ clTitleDisp2::clTitleDisp2(int layer_)
         }
         sprites[0] = rc.CreateHandle(layer);
     }
-    {
-        ResCtrl rc;
-        const float *ps = &sCharScale[isEnglishVersion()];
-        const float *pw = &sCharWidth[isEnglishVersion()];
-        float w = *pw;
-        float span = 0.5f * (float)(count - 1);
-        float x = (sTitlePos.x - span * w) + 0.5f * w;
-        {
-            TextManager text;
-            int j;
-            text.SetTexture(name);
-            for (i = 1, j = 0; i < count; i++, j++) {
-                rc.Clear();
-                int code = text.glyphs[j];
-                if (code == 0xFFFF) {
-                    break;
-                }
-                float s = *ps;
-                rc.resId = sGlyphTable[code].largeResource;
-                rc.SetScale(s);
-                xs[j] = x;
-                x += *pw;
-                sprites[i] = rc.CreateHandle(layer);
-            }
-            for (j = 0; j < count; j++) {
-                SpriteHandle_Hide(sprites[j]);
-            }
+    ResCtrl rc;
+    const float *ps = &sCharScale[isEnglishVersion()];
+    const float *pw = &sCharWidth[isEnglishVersion()];
+    float w = *pw;
+    float span = 0.5f * (float)(count - 1);
+    float x = (sTitlePos.x - span * w) + 0.5f * w;
+    TextManager text;
+    int j;
+    text.SetTexture(name);
+    for (i = 1, j = 0; i < count; i++, j++) {
+        rc.Clear();
+        int code = text.glyphs[j];
+        if (code == 0xFFFF) {
+            break;
         }
+        float s = *ps;
+        rc.resId = sGlyphTable[code].largeResource;
+        rc.SetScale(s);
+        xs[j] = x;
+        x += *pw;
+        sprites[i] = rc.CreateHandle(layer);
+    }
+    for (j = 0; j < count; j++) {
+        SpriteHandle_Hide(sprites[j]);
     }
 }
 

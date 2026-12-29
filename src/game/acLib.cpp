@@ -139,24 +139,22 @@ static void AcLib_RunMediaRequest(void) {
         }
         g_mediaRequestSlot.req.CopyFrom(req);
     }
-    {
-        MediaRequest *cur = &g_mediaRequestSlot.req;
-        switch (cur->state) {
-        case 1: {
-            int port;
-            if (cur->params.port == 2) {
-                port = g_mediaConfig.port1;
-            } else {
-                port = g_mediaConfig.port0;
-            }
-            if (AmJvs_DecCoin(port, cur->params.arg, cur->len) == 0) {
-                cur->state = 0;
-            }
-            break;
+    MediaRequest *cur = &g_mediaRequestSlot.req;
+    switch (cur->state) {
+    case 1: {
+        int port;
+        if (cur->params.port == 2) {
+            port = g_mediaConfig.port1;
+        } else {
+            port = g_mediaConfig.port0;
         }
-        case 2:
-            break;
+        if (AmJvs_DecCoin(port, cur->params.arg, cur->len) == 0) {
+            cur->state = 0;
         }
+        break;
+    }
+    case 2:
+        break;
     }
 }
 
@@ -236,12 +234,10 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
         g_coinHistoryPos = 0;
     }
     long cur = g_coinHistoryPos;
-    {
-        int t = cur - 1;
-        prev = 7;
-        if (t >= 0) {
-            prev = t;
-        }
+    int t = cur - 1;
+    prev = 7;
+    if (t >= 0) {
+        prev = t;
     }
     cur -= 2;
     for (int i = 0; i < 32; i++) {

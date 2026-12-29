@@ -303,10 +303,8 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             sub->items[i]->velocity.y *= 0.8f;
         }
 
-        {
-            sub->items[i]->sprite.SetTransform(sub->items[i]->position, sub->items[i]->rotation,
-                                               sub->items[i]->scale);
-        }
+        sub->items[i]->sprite.SetTransform(sub->items[i]->position, sub->items[i]->rotation,
+                                           sub->items[i]->scale);
     }
 
     if (sub->timers[1] == 0 && !sub->driver->itemBus->HasFlag(ITEMFX_BANANA_TRAIN)) {

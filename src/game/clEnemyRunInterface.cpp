@@ -589,21 +589,19 @@ static float normalizeRivalAngle(float angle) {
 inline unsigned char clEnemyRunInterface::FindRival(RivalAvoidanceCandidate &candidate) {
     AIPairRecord *tracking=&g_aiPairRecords[kartId];
     if(tracking->nearestKart<0) return 0;
-    {
-        PathEntry *rival=g_pathSystem->GetEntry(tracking->nearestKart);
-        if(rival->node<0) return 0;
-        else {
-            PathEntry *entry=g_pathSystem->GetEntry(pathId);
-            float yaw=this->yaw;
-            float angle=normalizeRivalAngle(atan2f(*rival->px-*entry->px, *rival->pz-*entry->pz)-yaw);
-            if(-g_enemyAvoidAngle<angle && angle<g_enemyAvoidAngle) {
-                candidate.distance=tracking->distanceSquared;
-                set_vector(candidate.position, *rival->px, *rival->py, *rival->pz);
-                candidate.id=tracking->nearestKart;
-                candidate.angle=angle;
-                return 1;
-            } else return 0;
-        }
+    PathEntry *rival=g_pathSystem->GetEntry(tracking->nearestKart);
+    if(rival->node<0) return 0;
+    else {
+        PathEntry *entry=g_pathSystem->GetEntry(pathId);
+        float yaw=this->yaw;
+        float angle=normalizeRivalAngle(atan2f(*rival->px-*entry->px, *rival->pz-*entry->pz)-yaw);
+        if(-g_enemyAvoidAngle<angle && angle<g_enemyAvoidAngle) {
+            candidate.distance=tracking->distanceSquared;
+            set_vector(candidate.position, *rival->px, *rival->py, *rival->pz);
+            candidate.id=tracking->nearestKart;
+            candidate.angle=angle;
+            return 1;
+        } else return 0;
     }
     return 0;
 }

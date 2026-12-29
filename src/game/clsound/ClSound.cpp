@@ -730,58 +730,56 @@ void ClSound_InitSoundSystem(void) {
         DebugPrintf("******** Initialize SoundSystem ********\n");
         ResetEvents(g_soundQueue);
         void *samples = 0;
-        {
-            SND_HOOKS hooks = s_soundHooks;
-            unsigned int aramBase = ARInit(g_aramBlockLengths, 2);
-            DebugPrintf("Base ARAMAddress : 0x%X\n", aramBase);
-            ARQInit();
-            AIInit(0);
-            sndSetHooks(&hooks);
-            sndInit(64, 0, 64, 1, 0, 0xc00000);
-            LoadSoundFile("sounddata.pool", &g_sndPoolData);
-            if (g_sndPoolData) {
-                LoadSoundFile("sounddata.proj", &g_sndProjectData);
-                if (g_sndProjectData) {
-                    LoadSoundFile("sounddata.sdir", &g_sndSampleDir);
-                    if (g_sndSampleDir) {
-                        LoadSoundFile("sounddata.samp", &samples);
-                        if (samples) {
-                            for (int i = 0; i < 22; i++) {
-                                int group = sSoundGroups[i];
-                                if (group >= 0) {
-                                    sndPushGroup(g_sndProjectData, group, samples,
-                                                 g_sndSampleDir, g_sndPoolData);
-                                }
+        SND_HOOKS hooks = s_soundHooks;
+        unsigned int aramBase = ARInit(g_aramBlockLengths, 2);
+        DebugPrintf("Base ARAMAddress : 0x%X\n", aramBase);
+        ARQInit();
+        AIInit(0);
+        sndSetHooks(&hooks);
+        sndInit(64, 0, 64, 1, 0, 0xc00000);
+        LoadSoundFile("sounddata.pool", &g_sndPoolData);
+        if (g_sndPoolData) {
+            LoadSoundFile("sounddata.proj", &g_sndProjectData);
+            if (g_sndProjectData) {
+                LoadSoundFile("sounddata.sdir", &g_sndSampleDir);
+                if (g_sndSampleDir) {
+                    LoadSoundFile("sounddata.samp", &samples);
+                    if (samples) {
+                        for (int i = 0; i < 22; i++) {
+                            int group = sSoundGroups[i];
+                            if (group >= 0) {
+                                sndPushGroup(g_sndProjectData, group, samples,
+                                             g_sndSampleDir, g_sndPoolData);
                             }
-                            OSFreeToHeap(__OSCurrHeap, samples);
-                            PrepareEffects(&ClSound_ReverbHI, &ClSound_Chorus);
-                            sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &ClSound_ReverbHI,
-                                                         255, 0, sndAuxCallbackChorus,
-                                                         &ClSound_Chorus, 255, 0);
-                            sndVolume(127, 0, 255);
-                            for (int i = 0; i < 32; i++) {
-                                g_soundVoices[i].ResetVoice();
-                            }
-                            ResetStreams(ClSound_ActiveStreams);
-                            ClStream_Init();
-                            ClStream_SetGameVolume(g_soundGameVolume);
-                            ClStream_SetAttractVolume(g_soundAttractVolume);
-                            ClStream_SetAttractMode(g_soundAttractMode);
-                            ClSound_Initialized = 1;
-                            return;
                         }
+                        OSFreeToHeap(__OSCurrHeap, samples);
+                        PrepareEffects(&ClSound_ReverbHI, &ClSound_Chorus);
+                        sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &ClSound_ReverbHI,
+                                                     255, 0, sndAuxCallbackChorus,
+                                                     &ClSound_Chorus, 255, 0);
+                        sndVolume(127, 0, 255);
+                        for (int i = 0; i < 32; i++) {
+                            g_soundVoices[i].ResetVoice();
+                        }
+                        ResetStreams(ClSound_ActiveStreams);
+                        ClStream_Init();
+                        ClStream_SetGameVolume(g_soundGameVolume);
+                        ClStream_SetAttractVolume(g_soundAttractVolume);
+                        ClStream_SetAttractMode(g_soundAttractMode);
+                        ClSound_Initialized = 1;
+                        return;
                     }
                 }
             }
-            FreeSoundFile(g_sndPoolData);
-            FreeSoundFile(g_sndProjectData);
-            FreeSoundFile(g_sndSampleDir);
-            FreeSoundFile(samples);
-            g_sndPoolData = 0;
-            g_sndProjectData = 0;
-            g_sndSampleDir = 0;
-            ClSound_Initialized = 0;
         }
+        FreeSoundFile(g_sndPoolData);
+        FreeSoundFile(g_sndProjectData);
+        FreeSoundFile(g_sndSampleDir);
+        FreeSoundFile(samples);
+        g_sndPoolData = 0;
+        g_sndProjectData = 0;
+        g_sndSampleDir = 0;
+        ClSound_Initialized = 0;
     }
 }
 
@@ -1556,16 +1554,14 @@ void ClSound_UpdateVoices(void) {
                 voice->ResetVoice();
                 continue;
             }
-            {
-                unsigned int step = (voice->flags >> CLVOICE_FADE_STEP_SHIFT) & 7;
-                if (voice->volume > step) {
-                    voice->volume -= step;
-                    voice->flags |= CLVOICE_DIRTY_VOLUME;
-                } else {
-                    voice->volume = 0;
-                    voice->flags |= CLVOICE_DIRTY_VOLUME;
-                    voice->flags = (voice->flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
-                }
+            unsigned int step = (voice->flags >> CLVOICE_FADE_STEP_SHIFT) & 7;
+            if (voice->volume > step) {
+                voice->volume -= step;
+                voice->flags |= CLVOICE_DIRTY_VOLUME;
+            } else {
+                voice->volume = 0;
+                voice->flags |= CLVOICE_DIRTY_VOLUME;
+                voice->flags = (voice->flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
             }
         } else if ((voice->flags & CLVOICE_STATE) == CLVOICE_STOPPING) {
             if (voice->handle == -1 || sndFXCheck(voice->handle) == -1) {

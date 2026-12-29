@@ -199,16 +199,14 @@ extern "C" int HitMessageOverlay_FrameUpdate()
         DrawTurned(c);
     }
 
-    {
-        float blink = g_hitMessageBlinkTween->Value();
-        unsigned int col = (unsigned int)(255.0f * blink) | 0xFFFFFF00;
-        c.Clear();
-        c.resId = RES_CUTIN_POP_BURST;
-        c.Show(450.0f, 56.0f + (34.0f - g_hitMessageSlideTween->Value()));
-        c.SetScale(0.4f * blink + 0.8f);
-        c.SetColor(col);
-        c.DrawOnce(4);
-    }
+    float blink = g_hitMessageBlinkTween->Value();
+    unsigned int col = (unsigned int)(255.0f * blink) | 0xFFFFFF00;
+    c.Clear();
+    c.resId = RES_CUTIN_POP_BURST;
+    c.Show(450.0f, 56.0f + (34.0f - g_hitMessageSlideTween->Value()));
+    c.SetScale(0.4f * blink + 0.8f);
+    c.SetColor(col);
+    c.DrawOnce(4);
     return 1;
 }
 

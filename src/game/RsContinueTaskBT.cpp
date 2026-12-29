@@ -234,12 +234,10 @@ confirmed_:
     cursor = 0;
     detail->Choose(0, 1);
     DebugPrintf("Continue  - RsContinueTaskBT.cpp\n");
-    {
-        CourseBanner *p = panel.get();
-        if (p->state == CourseBanner::STATE_HIDDEN) {
-            p->state = CourseBanner::STATE_FADE_IN;
-            p->timer = 0;
-        }
+    CourseBanner *p = panel.get();
+    if (p->state == CourseBanner::STATE_HIDDEN) {
+        p->state = CourseBanner::STATE_FADE_IN;
+        p->timer = 0;
     }
     confirmed = 1;
     state = STATE_WAIT_OTHERS;
@@ -384,12 +382,10 @@ void clRsContinueTaskBT::Draw() {
     if (counter) {
         counter->Draw();
     }
-    {
-        CourseBanner *p = panel.get();
-        if (p->state != CourseBanner::STATE_HIDDEN) {
-            p->main.DrawOnce(6);
-            p->labels[0].DrawOnce(6);
-            p->labels[1].DrawOnce(6);
-        }
+    CourseBanner *p = panel.get();
+    if (p->state != CourseBanner::STATE_HIDDEN) {
+        p->main.DrawOnce(6);
+        p->labels[0].DrawOnce(6);
+        p->labels[1].DrawOnce(6);
     }
 }

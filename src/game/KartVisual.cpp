@@ -666,35 +666,29 @@ void KartVisual::Tick(int display) {
     }
     driver->SetUniformScale_4Wheels(wheelScale);
 
-    {
-        float inc;
-        if (tireRate < 0.7f) {
-            inc = 0.1f;
-        } else {
-            inc = -0.1f;
-        }
-        float max = 0.49f;
-        if (fullTireStrength == 1) {
-            max = 1.0f;
-        }
-        tireStrength = Saturate<float>(tireStrength + inc, 0.0f, max);
+    float inc;
+    if (tireRate < 0.7f) {
+        inc = 0.1f;
+    } else {
+        inc = -0.1f;
     }
-    {
-        float steer = this->steer;
-        float a;
-        l = tireStrength;
-        r = l;
-        {
-            double d = __fabs(steer);
-            a = d;
-        }
-        if (a > 0.2f) {
-            float k = 0.5f * (1.0f - a) + 0.5f;
-            if (steer < 0.0f) {
-                l *= k;
-            } else {
-                r = l * k;
-            }
+    float max = 0.49f;
+    if (fullTireStrength == 1) {
+        max = 1.0f;
+    }
+    tireStrength = Saturate<float>(tireStrength + inc, 0.0f, max);
+    float steer = this->steer;
+    float a;
+    l = tireStrength;
+    r = l;
+    double d = __fabs(steer);
+    a = d;
+    if (a > 0.2f) {
+        float k = 0.5f * (1.0f - a) + 0.5f;
+        if (steer < 0.0f) {
+            l *= k;
+        } else {
+            r = l * k;
         }
     }
     if (tireEffectsEnabled == 0 || suppressTireEffect == 1 || dashFx == 1) {
@@ -731,19 +725,17 @@ void KartVisual::Tick(int display) {
         pendingTireStrength = 0.0f;
     }
 
-    {
-        float add = 0.0f;
-        st = driver->itemBus;
-        if (st->HasFlag(ITEMFX_PUNCTURE) == 1) {
-            if (st->actionMode == 1) {
-                add = (-10.0f);
-            } else {
-                add = 10.0f;
-            }
+    float add = 0.0f;
+    st = driver->itemBus;
+    if (st->HasFlag(ITEMFX_PUNCTURE) == 1) {
+        if (st->actionMode == 1) {
+            add = (-10.0f);
+        } else {
+            add = 10.0f;
         }
-        lean += Saturate<float>(targetLean + add - lean, (-1.5f), 1.5f);
-        st->timer48 = DEG_TO_RAD_D(lean);
     }
+    lean += Saturate<float>(targetLean + add - lean, (-1.5f), 1.5f);
+    st->timer48 = DEG_TO_RAD_D(lean);
     if (drawSpecialEffect == 1) {
         effect->SetDrawSpecialEffect(1);
     } else {

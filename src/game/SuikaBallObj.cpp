@@ -93,56 +93,52 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
             work.x = delta.x * radius;
             work.y = delta.y * radius;
             work.z = delta.z * radius;
-            {
-                float forward_dot = PSVECDotProduct(&work, &forward);
-                if (forward_dot) {
-                    float side = PSVECDotProduct(&work, &right);
+            float forward_dot = PSVECDotProduct(&work, &forward);
+            if (forward_dot) {
+                float side = PSVECDotProduct(&work, &right);
+                if (side < 0.0f) {
+                    side_abs = -side;
+                } else {
+                    side_abs = side;
+                }
+                float speed = PSVECMag(kart_velocity);
+                if (side_abs <= this->radius * inner) {
+                    velocity.x += 2.0f * (kart[0][2] * speed);
+                    velocity.y += 2.0f * (kart[1][2] * speed) + 1.0f;
+                    velocity.z += 2.0f * (kart[2][2] * speed);
+                    spin = 0.0f;
+                } else if (side_abs <= this->radius * (inner + outer)) {
+                    float ratio = (side_abs - this->radius * inner) / (this->radius * outer);
                     if (side < 0.0f) {
-                        side_abs = -side;
-                    } else {
-                        side_abs = side;
+                        ratio *= -1.0f;
                     }
-                    float speed = PSVECMag(kart_velocity);
-                    if (side_abs <= this->radius * inner) {
-                        velocity.x += 2.0f * (kart[0][2] * speed);
-                        velocity.y += 2.0f * (kart[1][2] * speed) + 1.0f;
-                        velocity.z += 2.0f * (kart[2][2] * speed);
-                        spin = 0.0f;
-                    } else if (side_abs <= this->radius * (inner + outer)) {
-                        float ratio = (side_abs - this->radius * inner) / (this->radius * outer);
-                        if (side < 0.0f) {
-                            ratio *= -1.0f;
-                        }
-                        PSMTXRotRad(kick_rotation, 'Y', MTXDegToRad((45.0f * ratio)));
-                        PSMTXConcat(kart, kick_rotation, kick_rotation);
-                        velocity.x += 1.5f * (kick_rotation[0][2] * speed);
-                        velocity.y += 1.5f * (kick_rotation[1][2] * speed) + 1.0f;
-                        velocity.z += 1.5f * (kick_rotation[2][2] * speed);
-                        spin = 0.0f;
+                    PSMTXRotRad(kick_rotation, 'Y', MTXDegToRad((45.0f * ratio)));
+                    PSMTXConcat(kart, kick_rotation, kick_rotation);
+                    velocity.x += 1.5f * (kick_rotation[0][2] * speed);
+                    velocity.y += 1.5f * (kick_rotation[1][2] * speed) + 1.0f;
+                    velocity.z += 1.5f * (kick_rotation[2][2] * speed);
+                    spin = 0.0f;
+                } else {
+                    spin = speed;
+                    if (side > 0.0f) {
+                        spinAxis.y = 1.0f;
                     } else {
-                        spin = speed;
-                        if (side > 0.0f) {
-                            spinAxis.y = 1.0f;
-                        } else {
-                            spinAxis.y = -1.0f;
-                        }
-                        spinAxis.x = 0.0f;
-                        spinAxis.z = 0.0f;
-                        velocity.x = 0.0f;
-                        velocity.z = 0.0f;
+                        spinAxis.y = -1.0f;
                     }
+                    spinAxis.x = 0.0f;
+                    spinAxis.z = 0.0f;
+                    velocity.x = 0.0f;
+                    velocity.z = 0.0f;
                 }
             }
         }
     }
-    {
-        float speed = PSVECMag(&velocity);
-        if (speed > 10.0f) {
-            float scale = 10.0f / speed;
-            velocity.x *= scale;
-            velocity.y *= scale;
-            velocity.z *= scale;
-        }
+    float speed = PSVECMag(&velocity);
+    if (speed > 10.0f) {
+        float scale = 10.0f / speed;
+        velocity.x *= scale;
+        velocity.y *= scale;
+        velocity.z *= scale;
     }
     PSVECAdd(&pos, &velocity, &pos);
     BallProbes old_points = {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}};

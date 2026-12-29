@@ -992,37 +992,35 @@ clFlowItem::clFlowItem() {
     SpriteGroup_CreateOrInit(&bgSpr[0], &sFlowItemBg0Id, 1, 346.0f, 454.0f);
     bgSpr[1]->sprite->layer = 6;
     bgSpr[0]->sprite->layer = 6;
-    {
-        ResCtrl desc;
-        desc.resId = RES_JOU_CAPTION_SELECT;
-        desc.Show(244.0f, 450.0f);
-        hudSpr[1] = desc.CreateHandle(6);
-        desc.Clear();
-        desc.resId = RES_JOU_CAPTION_OK;
-        desc.Show(400.0f, 450.0f);
-        hudSpr[0] = desc.CreateHandle(6);
-        desc.Clear();
-        desc.mode = 2;
-        desc.SetSize(640.0f, 480.0f);
-        desc.Show(320.0f, 240.0f);
-        for (int k = 0; k < 4; k++) desc.colors[k] = 0;
-        hudSpr[2] = desc.CreateHandle(5);
-        SpriteHandle_SetActiveFlag(hudSpr[2], 0);
-        SpriteHandle_RecomputeCull(hudSpr[2]);
-        desc.Clear();
-        desc.mode = 2;
-        desc.SetSize(640.0f, 480.0f);
-        desc.Show(320.0f, 240.0f);
-        for (int k = 0; k < 4; k++) desc.colors[k] = 0;
-        hudSpr[3] = desc.CreateHandle(7);
-        SpriteHandle_SetActiveFlag(hudSpr[3], 0);
-        SpriteHandle_RecomputeCull(hudSpr[3]);
-        TimerDisp_GetOrCreate();
-        TimerDisp_GetOrCreate()->prio = 6;
-        ItemDisplay_GetOrCreate();
-        ItemDisplay_GetOrCreate()->Start(RES_TITLE_ITEM_SELECT);
-        InitRumbleController(1);
-    }
+    ResCtrl desc;
+    desc.resId = RES_JOU_CAPTION_SELECT;
+    desc.Show(244.0f, 450.0f);
+    hudSpr[1] = desc.CreateHandle(6);
+    desc.Clear();
+    desc.resId = RES_JOU_CAPTION_OK;
+    desc.Show(400.0f, 450.0f);
+    hudSpr[0] = desc.CreateHandle(6);
+    desc.Clear();
+    desc.mode = 2;
+    desc.SetSize(640.0f, 480.0f);
+    desc.Show(320.0f, 240.0f);
+    for (int k = 0; k < 4; k++) desc.colors[k] = 0;
+    hudSpr[2] = desc.CreateHandle(5);
+    SpriteHandle_SetActiveFlag(hudSpr[2], 0);
+    SpriteHandle_RecomputeCull(hudSpr[2]);
+    desc.Clear();
+    desc.mode = 2;
+    desc.SetSize(640.0f, 480.0f);
+    desc.Show(320.0f, 240.0f);
+    for (int k = 0; k < 4; k++) desc.colors[k] = 0;
+    hudSpr[3] = desc.CreateHandle(7);
+    SpriteHandle_SetActiveFlag(hudSpr[3], 0);
+    SpriteHandle_RecomputeCull(hudSpr[3]);
+    TimerDisp_GetOrCreate();
+    TimerDisp_GetOrCreate()->prio = 6;
+    ItemDisplay_GetOrCreate();
+    ItemDisplay_GetOrCreate()->Start(RES_TITLE_ITEM_SELECT);
+    InitRumbleController(1);
 }
 
 /* clFlowItem::~clFlowItem @ 0x802381B8: shut the message window and item

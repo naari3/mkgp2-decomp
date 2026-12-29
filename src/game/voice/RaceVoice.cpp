@@ -3231,10 +3231,8 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
     g_goalFanfarePlayerIndex = g_voiceTopParticipantEntry;
     g_goalTriggerPlayerIndex = g_voiceLeaderEntry;
     g_goalFanfarePlayerId = g_raceEntryArray[g_voiceTopParticipantEntry].rank;
-    {
-        OSTime time = OSGetTime();
-        g_goalFanfarePhaseTime = time;
-    }
+    OSTime time = OSGetTime();
+    g_goalFanfarePhaseTime = time;
     {
         OSTime time = OSGetTime();
         g_goalCloseCallTime = time;
@@ -3247,27 +3245,25 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
     case 0: {
         int secondDistance = g_voiceRankEntries[1]->distance;
         if (secondDistance >= 7) {
-            {
-                unsigned int variant = g_voiceTickCounter % 3;
-                if (variant == 0) {
-                    VoiceQueue_Push(VOICE_LIVE_Z158, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    VoiceQueue_Push(
-                        RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
-                        VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    VoiceQueue_Push(VOICE_LIVE_Z159, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                } else if (variant == 1) {
-                    VoiceQueue_Push(
-                        RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
-                        VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    VoiceQueue_Push(VOICE_LIVE_Z160, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    VoiceQueue_Push(VOICE_LIVE_Z161, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                } else {
-                    VoiceQueue_Push(
-                        RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
-                        VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    VoiceQueue_Push(VOICE_LIVE_Z160, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    VoiceQueue_Push(VOICE_LIVE_Z162, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                }
+            unsigned int variant = g_voiceTickCounter % 3;
+            if (variant == 0) {
+                VoiceQueue_Push(VOICE_LIVE_Z158, VOICE_PRIORITY_ANY_TIME, 0, 1);
+                VoiceQueue_Push(
+                    RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
+                    VOICE_PRIORITY_ANY_TIME, 0, 1);
+                VoiceQueue_Push(VOICE_LIVE_Z159, VOICE_PRIORITY_ANY_TIME, 0, 1);
+            } else if (variant == 1) {
+                VoiceQueue_Push(
+                    RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
+                    VOICE_PRIORITY_ANY_TIME, 0, 1);
+                VoiceQueue_Push(VOICE_LIVE_Z160, VOICE_PRIORITY_ANY_TIME, 0, 1);
+                VoiceQueue_Push(VOICE_LIVE_Z161, VOICE_PRIORITY_ANY_TIME, 0, 1);
+            } else {
+                VoiceQueue_Push(
+                    RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
+                    VOICE_PRIORITY_ANY_TIME, 0, 1);
+                VoiceQueue_Push(VOICE_LIVE_Z160, VOICE_PRIORITY_ANY_TIME, 0, 1);
+                VoiceQueue_Push(VOICE_LIVE_Z162, VOICE_PRIORITY_ANY_TIME, 0, 1);
             }
         } else {
             if (secondDistance + g_voiceRankEntries[2]->distance + g_voiceRankEntries[3]->distance <= 2) {
@@ -3280,38 +3276,34 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
                 }
             } else if (secondDistance <= 0 || secondDistance + g_voiceRankEntries[2]->distance <= 0) {
                 VoiceQueue_Push(VOICE_LIVE_Z166, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                {
-                    unsigned int variant = g_voiceTickCounter % 3;
-                    if (variant == 0) {
-                        VoiceQueue_Push(VOICE_LIVE_Z167, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    } else if (variant == 1) {
-                        VoiceQueue_Push(VOICE_LIVE_Z168, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                        VoiceQueue_Push(VOICE_LIVE_Z169, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    } else {
-                        VoiceQueue_Push(VOICE_LIVE_Z168, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                        VoiceQueue_Push(VOICE_LIVE_Z170, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    }
+                unsigned int variant = g_voiceTickCounter % 3;
+                if (variant == 0) {
+                    VoiceQueue_Push(VOICE_LIVE_Z167, VOICE_PRIORITY_ANY_TIME, 0, 1);
+                } else if (variant == 1) {
+                    VoiceQueue_Push(VOICE_LIVE_Z168, VOICE_PRIORITY_ANY_TIME, 0, 1);
+                    VoiceQueue_Push(VOICE_LIVE_Z169, VOICE_PRIORITY_ANY_TIME, 0, 1);
+                } else {
+                    VoiceQueue_Push(VOICE_LIVE_Z168, VOICE_PRIORITY_ANY_TIME, 0, 1);
+                    VoiceQueue_Push(VOICE_LIVE_Z170, VOICE_PRIORITY_ANY_TIME, 0, 1);
                 }
             } else if (secondDistance < 3) {
                 VoiceQueue_Push(VOICE_LIVE_Z158, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                {
-                    unsigned int variant = g_voiceTickCounter % 3;
-                    if (variant == 0) {
-                        VoiceQueue_Push(
-                            RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
-                            VOICE_PRIORITY_ANY_TIME, 0, 1);
-                        VoiceQueue_Push(VOICE_LIVE_Z171, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    } else if (variant == 1) {
-                        VoiceQueue_Push(
-                            RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
-                            VOICE_PRIORITY_ANY_TIME, 0, 1);
-                        VoiceQueue_Push(VOICE_LIVE_Z172, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    } else {
-                        VoiceQueue_Push(Voice_LookupCharacterLine((g_voiceRankEntries[1])->character,
-                                                                  (g_voiceRankEntries[1])->id, 1),
-                                        VOICE_PRIORITY_ANY_TIME, 0, 1);
-                        VoiceQueue_Push(VOICE_LIVE_Z173, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    }
+                unsigned int variant = g_voiceTickCounter % 3;
+                if (variant == 0) {
+                    VoiceQueue_Push(
+                        RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
+                        VOICE_PRIORITY_ANY_TIME, 0, 1);
+                    VoiceQueue_Push(VOICE_LIVE_Z171, VOICE_PRIORITY_ANY_TIME, 0, 1);
+                } else if (variant == 1) {
+                    VoiceQueue_Push(
+                        RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
+                        VOICE_PRIORITY_ANY_TIME, 0, 1);
+                    VoiceQueue_Push(VOICE_LIVE_Z172, VOICE_PRIORITY_ANY_TIME, 0, 1);
+                } else {
+                    VoiceQueue_Push(Voice_LookupCharacterLine((g_voiceRankEntries[1])->character,
+                                                              (g_voiceRankEntries[1])->id, 1),
+                                    VOICE_PRIORITY_ANY_TIME, 0, 1);
+                    VoiceQueue_Push(VOICE_LIVE_Z173, VOICE_PRIORITY_ANY_TIME, 0, 1);
                 }
             } else {
                 VoiceQueue_Push(VOICE_LIVE_Z158, VOICE_PRIORITY_ANY_TIME, 0, 1);
@@ -3337,17 +3329,15 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
         if (rank != 3 && (g_voiceRankEntries[1]->distance <= 0 ||
                           g_voiceRankEntries[1]->distance + g_voiceRankEntries[2]->distance <= 0)) {
             VoiceQueue_Push(VOICE_LIVE_Z166, VOICE_PRIORITY_ANY_TIME, 0, 1);
-            {
-                unsigned int variant = g_voiceTickCounter % 3;
-                if (variant == 0) {
-                    VoiceQueue_Push(VOICE_LIVE_Z167, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                } else if (variant == 1) {
-                    VoiceQueue_Push(VOICE_LIVE_Z168, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    VoiceQueue_Push(VOICE_LIVE_Z169, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                } else {
-                    VoiceQueue_Push(VOICE_LIVE_Z168, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                    VoiceQueue_Push(VOICE_LIVE_Z170, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                }
+            unsigned int variant = g_voiceTickCounter % 3;
+            if (variant == 0) {
+                VoiceQueue_Push(VOICE_LIVE_Z167, VOICE_PRIORITY_ANY_TIME, 0, 1);
+            } else if (variant == 1) {
+                VoiceQueue_Push(VOICE_LIVE_Z168, VOICE_PRIORITY_ANY_TIME, 0, 1);
+                VoiceQueue_Push(VOICE_LIVE_Z169, VOICE_PRIORITY_ANY_TIME, 0, 1);
+            } else {
+                VoiceQueue_Push(VOICE_LIVE_Z168, VOICE_PRIORITY_ANY_TIME, 0, 1);
+                VoiceQueue_Push(VOICE_LIVE_Z170, VOICE_PRIORITY_ANY_TIME, 0, 1);
             }
             break;
         }
@@ -3360,29 +3350,25 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
             VoiceQueue_Push(VOICE_LIVE_Z158, VOICE_PRIORITY_ANY_TIME, 0, 1);
             VoiceQueue_Push(RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                             VOICE_PRIORITY_ANY_TIME, 0, 1);
-            {
-                unsigned int variant = g_voiceTickCounter % 3;
-                if (variant == 0) {
-                    VoiceQueue_Push(VOICE_LIVE_Z174, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                } else if (variant == 1) {
-                    VoiceQueue_Push(VOICE_LIVE_Z175, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                } else {
-                    VoiceQueue_Push(VOICE_LIVE_Z176, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                }
+            unsigned int variant = g_voiceTickCounter % 3;
+            if (variant == 0) {
+                VoiceQueue_Push(VOICE_LIVE_Z174, VOICE_PRIORITY_ANY_TIME, 0, 1);
+            } else if (variant == 1) {
+                VoiceQueue_Push(VOICE_LIVE_Z175, VOICE_PRIORITY_ANY_TIME, 0, 1);
+            } else {
+                VoiceQueue_Push(VOICE_LIVE_Z176, VOICE_PRIORITY_ANY_TIME, 0, 1);
             }
         } else if (diff >= 3) {
             VoiceQueue_Push(VOICE_LIVE_Z177, VOICE_PRIORITY_ANY_TIME, 0, 1);
             VoiceQueue_Push(RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                             VOICE_PRIORITY_ANY_TIME, 0, 1);
-            {
-                unsigned int variant = g_voiceTickCounter % 3;
-                if (variant == 0) {
-                    VoiceQueue_Push(VOICE_LIVE_Z178, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                } else if (variant == 1) {
-                    VoiceQueue_Push(VOICE_LIVE_Z179, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                } else {
-                    VoiceQueue_Push(VOICE_LIVE_Z180, VOICE_PRIORITY_ANY_TIME, 0, 1);
-                }
+            unsigned int variant = g_voiceTickCounter % 3;
+            if (variant == 0) {
+                VoiceQueue_Push(VOICE_LIVE_Z178, VOICE_PRIORITY_ANY_TIME, 0, 1);
+            } else if (variant == 1) {
+                VoiceQueue_Push(VOICE_LIVE_Z179, VOICE_PRIORITY_ANY_TIME, 0, 1);
+            } else {
+                VoiceQueue_Push(VOICE_LIVE_Z180, VOICE_PRIORITY_ANY_TIME, 0, 1);
             }
         } else {
             VoiceQueue_Push(VOICE_LIVE_Z177, VOICE_PRIORITY_ANY_TIME, 0, 1);
@@ -4500,11 +4486,9 @@ void RaceVoice_TickReactionCalls(void) {
                     break;
                 }
             }
-            {
-                int i;
-                for (i = 0; i < 8; i++) {
-                    g_voiceRivalNearFlags[i] = 0;
-                }
+            int i;
+            for (i = 0; i < 8; i++) {
+                g_voiceRivalNearFlags[i] = 0;
             }
             g_voiceRivalNearWindowStart = now;
             g_voiceRivalNearCount++;
@@ -4525,40 +4509,36 @@ void RaceVoice_TickReactionCalls(void) {
         }
     }
     if (g_voiceCupLongRoundTable != 0 && !g_raceEntryArray[g_voiceTopParticipantEntry].car->IsInWarpZone()) {
-        {
-            int i;
-            for (i = 0;; i++) {
-                if (RaceVoice_EntryCrossedSegment(g_voiceCupLongRoundTable[i].line,
-                                                  &g_raceEntryArray[g_voiceTopParticipantEntry]) &&
-                    VoiceQueue_Push(
-                        RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
-                        VOICE_PRIORITY_COURSE_POINT_NAME, 0, 1)) {
-                    if (g_voiceTickCounter % 2 == 0) {
-                        VoiceQueue_Push(VOICE_LIVE_Z143, VOICE_PRIORITY_COURSE_POINT, 0, 0);
-                    } else {
-                        VoiceQueue_Push(VOICE_LIVE_Z144, VOICE_PRIORITY_COURSE_POINT, 0, 0);
-                    }
-                    break;
+        int i;
+        for (i = 0;; i++) {
+            if (RaceVoice_EntryCrossedSegment(g_voiceCupLongRoundTable[i].line,
+                                              &g_raceEntryArray[g_voiceTopParticipantEntry]) &&
+                VoiceQueue_Push(
+                    RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
+                    VOICE_PRIORITY_COURSE_POINT_NAME, 0, 1)) {
+                if (g_voiceTickCounter % 2 == 0) {
+                    VoiceQueue_Push(VOICE_LIVE_Z143, VOICE_PRIORITY_COURSE_POINT, 0, 0);
+                } else {
+                    VoiceQueue_Push(VOICE_LIVE_Z144, VOICE_PRIORITY_COURSE_POINT, 0, 0);
                 }
-                if (g_voiceCupLongRoundTable[i].last == 1) {
-                    break;
-                }
+                break;
+            }
+            if (g_voiceCupLongRoundTable[i].last == 1) {
+                break;
             }
         }
     }
     pushed = 0;
-    {
-        int i;
-        for (i = 0; i < 8; i++) {
-            entry = &g_raceEntryArray[i];
-            if (entry->overtaken) {
-                if (!pushed) {
-                    VoiceQueue_Push(VOICE_LIVE_Z087, VOICE_PRIORITY_OVERTAKEN, 0, 1);
-                }
-                VoiceQueue_Push(ItemVoiceCharacterForEntry(entry), VOICE_PRIORITY_OVERTAKEN, 0, 0);
-                pushed = 1;
-                entry->overtaken = 0;
+    int i;
+    for (i = 0; i < 8; i++) {
+        entry = &g_raceEntryArray[i];
+        if (entry->overtaken) {
+            if (!pushed) {
+                VoiceQueue_Push(VOICE_LIVE_Z087, VOICE_PRIORITY_OVERTAKEN, 0, 1);
             }
+            VoiceQueue_Push(ItemVoiceCharacterForEntry(entry), VOICE_PRIORITY_OVERTAKEN, 0, 0);
+            pushed = 1;
+            entry->overtaken = 0;
         }
     }
     if (pushed) {
@@ -4647,49 +4627,43 @@ void RaceVoice_TickReactionCalls(void) {
         case 0:
             first = RaceVoice_FindEntryByPlayer(1);
             if (first == 0 || first->distance >= 7) {
-                {
-                    int i;
-                    for (i = 0; i < 6; i++) {
-                        short farCur[6] = { VOICE_LIVE_Z243, VOICE_LIVE_Z244, VOICE_LIVE_Z245, VOICE_LIVE_X015, VOICE_LIVE_X016, VOICE_LIVE_X017 };
-                        short voice = farCur[(g_voicePhraseRotation + i) % 6];
-                        if (g_voiceClipTable[voice].playCount == 0) {
-                            VoiceQueue_Push(ItemVoiceCharacterForEntry(entry),
-                                            VOICE_PRIORITY_FILLER, 0, 1);
-                            pushed2 = VoiceQueue_Push(voice, VOICE_PRIORITY_FILLER, 0, 0);
-                            break;
-                        }
+                int i;
+                for (i = 0; i < 6; i++) {
+                    short farCur[6] = { VOICE_LIVE_Z243, VOICE_LIVE_Z244, VOICE_LIVE_Z245, VOICE_LIVE_X015, VOICE_LIVE_X016, VOICE_LIVE_X017 };
+                    short voice = farCur[(g_voicePhraseRotation + i) % 6];
+                    if (g_voiceClipTable[voice].playCount == 0) {
+                        VoiceQueue_Push(ItemVoiceCharacterForEntry(entry),
+                                        VOICE_PRIORITY_FILLER, 0, 1);
+                        pushed2 = VoiceQueue_Push(voice, VOICE_PRIORITY_FILLER, 0, 0);
+                        break;
                     }
                 }
             } else if (first->distance >= 2) {
-                {
-                    int i;
-                    for (i = 0; i < 5; i++) {
-                        short nearCur[5] = { VOICE_LIVE_Z246, VOICE_LIVE_Z247, VOICE_LIVE_Z248, VOICE_LIVE_X018, VOICE_LIVE_X019 };
-                        short voice = nearCur[(g_voicePhraseRotation + i) % 5];
-                        if (g_voiceClipTable[voice].playCount == 0) {
-                            VoiceQueue_Push(ItemVoiceCharacterForEntry(entry),
-                                            VOICE_PRIORITY_FILLER, 0, 1);
-                            pushed2 = VoiceQueue_Push(voice, VOICE_PRIORITY_FILLER, 0, 0);
-                            break;
-                        }
+                int i;
+                for (i = 0; i < 5; i++) {
+                    short nearCur[5] = { VOICE_LIVE_Z246, VOICE_LIVE_Z247, VOICE_LIVE_Z248, VOICE_LIVE_X018, VOICE_LIVE_X019 };
+                    short voice = nearCur[(g_voicePhraseRotation + i) % 5];
+                    if (g_voiceClipTable[voice].playCount == 0) {
+                        VoiceQueue_Push(ItemVoiceCharacterForEntry(entry),
+                                        VOICE_PRIORITY_FILLER, 0, 1);
+                        pushed2 = VoiceQueue_Push(voice, VOICE_PRIORITY_FILLER, 0, 0);
+                        break;
                     }
                 }
             } else {
-                {
-                    int i;
-                    for (i = 0; i < 5; i++) {
-                        short closeCur[5] = { VOICE_LIVE_Z249, VOICE_LIVE_Z250, VOICE_LIVE_Z251, VOICE_LIVE_X020, VOICE_LIVE_Z254 };
-                        short voice = closeCur[(g_voicePhraseRotation + i) % 5];
-                        if (g_voiceClipTable[voice].playCount == 0) {
-                            if (voice == VOICE_LIVE_Z249 || voice == VOICE_LIVE_Z250) {
-                                VoiceQueue_Push(ItemVoiceCharacterForEntry(entry),
-                                                VOICE_PRIORITY_FILLER, 0, 1);
-                                pushed2 = VoiceQueue_Push(voice, VOICE_PRIORITY_FILLER, 0, 0);
-                            } else {
-                                pushed2 = VoiceQueue_Push(voice, VOICE_PRIORITY_FILLER, 0, 1);
-                            }
-                            break;
+                int i;
+                for (i = 0; i < 5; i++) {
+                    short closeCur[5] = { VOICE_LIVE_Z249, VOICE_LIVE_Z250, VOICE_LIVE_Z251, VOICE_LIVE_X020, VOICE_LIVE_Z254 };
+                    short voice = closeCur[(g_voicePhraseRotation + i) % 5];
+                    if (g_voiceClipTable[voice].playCount == 0) {
+                        if (voice == VOICE_LIVE_Z249 || voice == VOICE_LIVE_Z250) {
+                            VoiceQueue_Push(ItemVoiceCharacterForEntry(entry),
+                                            VOICE_PRIORITY_FILLER, 0, 1);
+                            pushed2 = VoiceQueue_Push(voice, VOICE_PRIORITY_FILLER, 0, 0);
+                        } else {
+                            pushed2 = VoiceQueue_Push(voice, VOICE_PRIORITY_FILLER, 0, 1);
                         }
+                        break;
                     }
                 }
             }

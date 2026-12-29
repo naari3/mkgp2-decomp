@@ -75,13 +75,11 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
         }
     }
     if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
-    {
-        float height;
-        Vec pos = item->position;
-        if (ItemObject_GetGroundTypeAt(pos, &height)) {
-            item->position.y += height - state->u14.groundY;
-            state->u14.groundY = height;
-        }
+    float height;
+    Vec pos = item->position;
+    if (ItemObject_GetGroundTypeAt(pos, &height)) {
+        item->position.y += height - state->u14.groundY;
+        state->u14.groundY = height;
     }
     if (item->mode != ITEM_REACT_TIMEOUT) Angle_TurnBy(item->rotation.x, 3.0f);
     item->EaseScale(3.0f);

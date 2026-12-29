@@ -744,12 +744,10 @@ void clMnCdAllow::Draw() { list->Draw(); }
 
 /* Puts the two buttons in place and shows the preset choice. */
 inline void clMnYesNoWindow::InitButtons(int kind_) {
-    {
-        clMnYesNoInterface *b = CastYesNoButton(list->Find(0));
-        if (b) {
-            b->Place(kind_, 216.0f);
-            b->SetSelected(choice == 0);
-        }
+    clMnYesNoInterface *b = CastYesNoButton(list->Find(0));
+    if (b) {
+        b->Place(kind_, 216.0f);
+        b->SetSelected(choice == 0);
     }
     {
         clMnYesNoInterface *b = CastYesNoButton(list->Find(1));
@@ -763,10 +761,8 @@ inline void clMnYesNoWindow::InitButtons(int kind_) {
 clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, int id)
     : clMnTaskInterface(id), list(new clMnTaskManager), layer(layer_), kind(kind_), choice(defYes ? 0 : 1),
       promptActive(0) {
-    {
-        clMnTaskManager *l = list.get();
-        l->Add(new clMnSelYes(kind_, layer_), 0);
-    }
+    clMnTaskManager *l = list.get();
+    l->Add(new clMnSelYes(kind_, layer_), 0);
     {
         clMnTaskManager *l = list.get();
         l->Add(new clMnSelNo(kind_, layer_), 0);

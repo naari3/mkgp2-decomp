@@ -909,28 +909,26 @@ void RIRival::Tactics() {
         accelScale = info->accelFar;
     }
 
-    {
-        f = follower;
-        lane = f->lane;
-        if (dist > 300.0f || dist < -300.0f) {
-            if (laneCooldown == 0) {
-                RR_SetLane(f, 1);
-                laneCooldown = 120;
+    f = follower;
+    lane = f->lane;
+    if (dist > 300.0f || dist < -300.0f) {
+        if (laneCooldown == 0) {
+            RR_SetLane(f, 1);
+            laneCooldown = 120;
+        }
+    } else if (dist > 0.0f) {
+        if (dot > 0.0f && dot < 50.0f) {
+            if (f->lane == 2) {
+                lane = f->lane - 1;
+            } else {
+                lane = f->lane + 1;
             }
-        } else if (dist > 0.0f) {
-            if (dot > 0.0f && dot < 50.0f) {
-                if (f->lane == 2) {
-                    lane = f->lane - 1;
-                } else {
-                    lane = f->lane + 1;
-                }
-            }
-            if (dot < 0.0f && dot > -50.0f) {
-                if (lane == 0) {
-                    lane++;
-                } else {
-                    lane--;
-                }
+        }
+        if (dot < 0.0f && dot > -50.0f) {
+            if (lane == 0) {
+                lane++;
+            } else {
+                lane--;
             }
         }
     }
@@ -1154,15 +1152,13 @@ int clCGameRB::Update() {
         active = 1;
     }
     GetRaceContextPtr()->PerFrameUpdate();
-    {
-        bool flag;
-        clInputInterface *input = GetInputManager()->GetPlayer(0);
-        if (g_raceEnded != 1) {
-            Challenge_DriveKart(this, input, car, scene);
-        } else {
-            Challenge_CoastKart(car, 0.5f);
-            goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
-        }
+    bool flag;
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
+    if (g_raceEnded != 1) {
+        Challenge_DriveKart(this, input, car, scene);
+    } else {
+        Challenge_CoastKart(car, 0.5f);
+        goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
     this->rival->Update();
     ClSound_UpdateListenerFromCourseCamera();

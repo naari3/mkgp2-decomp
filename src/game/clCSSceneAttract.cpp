@@ -1214,14 +1214,12 @@ static TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key) 
             }
         }
     }
-    {
-        SprCacheVal v;
-        v.key = key;
-        v.ref = 1;
-        v.res = new TPLHolder(g_attractSpriteFiles[key]);
-        cache->push_back(v);
-        return v.res;
-    }
+    SprCacheVal v;
+    v.key = key;
+    v.ref = 1;
+    v.res = new TPLHolder(g_attractSpriteFiles[key]);
+    cache->push_back(v);
+    return v.res;
 }
 
 
@@ -1534,17 +1532,15 @@ static void RaceDrawLogo(float alpha) {
     if (alpha <= 0.0f) {
         return;
     }
-    {
-        ResCtrl c;
-        float h;
-        float w = kLogoSize[0];
-        h = kLogoSize[1];
-        c.mode = RESCTRL_TEV_COLOR;
-        c.SetSize(w, h);
-        c.SetColor(0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha));
-        c.Show(0.5f * w + 99.0f, 0.5f * h + 309.0f);
-        c.DrawOnce(6);
-    }
+    ResCtrl c;
+    float h;
+    float w = kLogoSize[0];
+    h = kLogoSize[1];
+    c.mode = RESCTRL_TEV_COLOR;
+    c.SetSize(w, h);
+    c.SetColor(0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha));
+    c.Show(0.5f * w + 99.0f, 0.5f * h + 309.0f);
+    c.DrawOnce(6);
 }
 
 #include "game/JObjInline.h"
@@ -2032,14 +2028,12 @@ inline void clCSPartsExplain::Update() {
     if (this->t >= 600.0f) {
         CoinSystem_TimedUpdate();
     }
-    {
-        Vec eye;
-        Vec target;
-        cam->GetEyePosition(&eye);
-        cam->GetInterest(&target);
-        ItemObjectManager_Update();
-        VfxSlotMgr_Update(eye, target);
-    }
+    Vec eye;
+    Vec target;
+    cam->GetEyePosition(&eye);
+    cam->GetInterest(&target);
+    ItemObjectManager_Update();
+    VfxSlotMgr_Update(eye, target);
     GXDrawDone();
     cache->ReleaseUnused();
     Attract_FadeInOut(alpha, this->t, 900.0f);
@@ -2165,22 +2159,20 @@ inline void clCSPartsNintendo::Draw() {
     GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    {
-        float left = 117.0f;
-        float top = 154.0f;
-        float right = 493.0f;
-        float bottom = 258.0f;
-        float u0 = 0.0f;
-        float u1 = 1.0f;
-        GXPosition2f32(left, top);
-        GXTexCoord2f32(u0, u0);
-        GXPosition2f32(right, top);
-        GXTexCoord2f32(u1, u0);
-        GXPosition2f32(right, bottom);
-        GXTexCoord2f32(u1, u1);
-        GXPosition2f32(left, bottom);
-        GXTexCoord2f32(u0, u1);
-    }
+    float left = 117.0f;
+    float top = 154.0f;
+    float right = 493.0f;
+    float bottom = 258.0f;
+    float u0 = 0.0f;
+    float u1 = 1.0f;
+    GXPosition2f32(left, top);
+    GXTexCoord2f32(u0, u0);
+    GXPosition2f32(right, top);
+    GXTexCoord2f32(u1, u0);
+    GXPosition2f32(right, bottom);
+    GXTexCoord2f32(u1, u1);
+    GXPosition2f32(left, bottom);
+    GXTexCoord2f32(u0, u1);
     tex.Restore();
 }
 inline unsigned char clCSPartsNintendo::IsDone() {
@@ -2251,22 +2243,20 @@ inline void clCSPartsNamco::Draw() {
     GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    {
-        float left = 117.0f;
-        float top = 154.0f;
-        float right = 493.0f;
-        float bottom = 258.0f;
-        float u0 = 0.0f;
-        float u1 = 1.0f;
-        GXPosition2f32(left, top);
-        GXTexCoord2f32(u0, u0);
-        GXPosition2f32(right, top);
-        GXTexCoord2f32(u1, u0);
-        GXPosition2f32(right, bottom);
-        GXTexCoord2f32(u1, u1);
-        GXPosition2f32(left, bottom);
-        GXTexCoord2f32(u0, u1);
-    }
+    float left = 117.0f;
+    float top = 154.0f;
+    float right = 493.0f;
+    float bottom = 258.0f;
+    float u0 = 0.0f;
+    float u1 = 1.0f;
+    GXPosition2f32(left, top);
+    GXTexCoord2f32(u0, u0);
+    GXPosition2f32(right, top);
+    GXTexCoord2f32(u1, u0);
+    GXPosition2f32(right, bottom);
+    GXTexCoord2f32(u1, u1);
+    GXPosition2f32(left, bottom);
+    GXTexCoord2f32(u0, u1);
     tex.Save();
 }
 inline unsigned char clCSPartsNamco::IsDone() {
@@ -2833,14 +2823,12 @@ inline void clCSPartsSales::Update() {
         arr[1].SetScale(1.0f, 1.0f);
         TextRenderer::GetInstance()->Draw(&arr[1], 0);
     }
-    {
-        Vec eye;
-        Vec target;
-        cam->GetEyePosition(&eye);
-        cam->GetInterest(&target);
-        ItemObjectManager_Update();
-        VfxSlotMgr_Update(eye, target);
-    }
+    Vec eye;
+    Vec target;
+    cam->GetEyePosition(&eye);
+    cam->GetInterest(&target);
+    ItemObjectManager_Update();
+    VfxSlotMgr_Update(eye, target);
     GXDrawDone();
     list->ReleaseUnused();
     t += 1.0f;
@@ -3131,21 +3119,19 @@ void clCSPartsSales2::Update() {
                     delete coin;
                 }
                 coin = 0;
-                {
-                    int k = mode - 1;
-                    if (objs[k] != 0) {
-                        delete objs[k];
-                    }
-                    if (lists[k] != 0) {
-                        delete lists[k];
-                    }
-                    if (models[k] != 0) {
-                        delete models[k];
-                    }
-                    objs[k] = 0;
-                    lists[k] = 0;
-                    models[k] = 0;
+                int k = mode - 1;
+                if (objs[k] != 0) {
+                    delete objs[k];
                 }
+                if (lists[k] != 0) {
+                    delete lists[k];
+                }
+                if (models[k] != 0) {
+                    delete models[k];
+                }
+                objs[k] = 0;
+                lists[k] = 0;
+                models[k] = 0;
             } else {
                 done = 1;
             }
@@ -3153,27 +3139,21 @@ void clCSPartsSales2::Update() {
             done = 1;
         }
     }
-    {
-        int st = PcbSyncTable_Ptr()->ready;
-        if (mode == SALES_CUT1 && g_currentSceneState == SYNC_MOVIE_START) {
-            if (g_pcbSyncReady && st == 2) {
-                SetSyncTarget(SYNC_ATTRACT);
-            } else if (st == 1) {
-                SetSyncTarget(SYNC_ATTRACT);
-            } else {
-                return;
-            }
+    int st = PcbSyncTable_Ptr()->ready;
+    if (mode == SALES_CUT1 && g_currentSceneState == SYNC_MOVIE_START) {
+        if (g_pcbSyncReady && st == 2) {
+            SetSyncTarget(SYNC_ATTRACT);
+        } else if (st == 1) {
+            SetSyncTarget(SYNC_ATTRACT);
+        } else {
+            return;
         }
     }
-    {
-        int k = g_salesPages[mode].clearColor * 3;
-        Frame_SetClearColor(kClearColors[k], kClearColors[k + 1], kClearColors[k + 2], 0);
-    }
-    {
-        int next = mode + 1;
-        if (next < SALES_CUTS && g_salesPages[mode].time - 15 <= timer) {
-            LoadModeModel(next);
-        }
+    int k = g_salesPages[mode].clearColor * 3;
+    Frame_SetClearColor(kClearColors[k], kClearColors[k + 1], kClearColors[k + 2], 0);
+    int next = mode + 1;
+    if (next < SALES_CUTS && g_salesPages[mode].time - 15 <= timer) {
+        LoadModeModel(next);
     }
     if (g_salesPages[mode].id != -1) {
         if (objs[mode] != 0) {
@@ -3288,40 +3268,38 @@ void clCSPartsSales2::Update() {
             drivers[i]->itemBus->SnapshotAndFullReset();
         }
     }
-    {
-        Vec from;
-        Vec to;
-        for (i = 0; i < 11; i++) {
-            if (drivers[i] != 0) {
-                HSD_JObj *jobj = 0;
-                if (models[mode] != 0) {
-                    jobj = models[mode]->ResolveJointByName((char *)g_salesKarts[i].joint);
+    Vec from;
+    Vec to;
+    for (i = 0; i < 11; i++) {
+        if (drivers[i] != 0) {
+            HSD_JObj *jobj = 0;
+            if (models[mode] != 0) {
+                jobj = models[mode]->ResolveJointByName((char *)g_salesKarts[i].joint);
+            }
+            if (jobj != 0) {
+                Mtx44_GetTranslation_RowMajor(&from, mtx[i]);
+                float yaw0 = Mtx_GetYawOfPosZ(mtx[i]);
+                HSD_JObjSetupMatrix(jobj);
+                PSMTXCopy(jobj->mtx, mtx[i]);
+                Mtx44_GetTranslation_RowMajor(&to, mtx[i]);
+                float yaw1 = Mtx_GetYawOfPosZ(mtx[i]);
+                float dist = Vec3_Distance(&from, &to);
+                drivers[i]->ItemStateMachine_Timed(0, Angle_Wrap(yaw1 - yaw0) / DEG_TO_RAD(1.0f) / 90.0f, dist);
+                int col = 0;
+                if (timer < g_salesPages[mode].tintUntil) {
+                    col = 0x20;
                 }
-                if (jobj != 0) {
-                    Mtx44_GetTranslation_RowMajor(&from, mtx[i]);
-                    float yaw0 = Mtx_GetYawOfPosZ(mtx[i]);
-                    HSD_JObjSetupMatrix(jobj);
-                    PSMTXCopy(jobj->mtx, mtx[i]);
-                    Mtx44_GetTranslation_RowMajor(&to, mtx[i]);
-                    float yaw1 = Mtx_GetYawOfPosZ(mtx[i]);
-                    float dist = Vec3_Distance(&from, &to);
-                    drivers[i]->ItemStateMachine_Timed(0, Angle_Wrap(yaw1 - yaw0) / DEG_TO_RAD(1.0f) / 90.0f, dist);
-                    int col = 0;
-                    if (timer < g_salesPages[mode].tintUntil) {
-                        col = 0x20;
-                    }
-                    effects[i]->SetTireStrengthAndRate(0.0f, 1.0f);
-                    effects[i]->SetFullTireStrength(0);
-                    effects[i]->SetTerrainTypes(col, col);
-                    effects[i]->Tick(0);
-                    if (drivers[i]->chara == CHARA_BLINKY) {
-                        drivers[i]->SetFrontTireSpinAndPropeller(-Mtx_GetPitchOfPosZ(KartDriver_GetJointByIdx(drivers[i], KARTJOINT_TIRE_FL)));
-                    }
-                    active[i] = 1;
-                } else {
-                    active[i] = 0;
-                    effects[i]->SetTerrainTypes(0, 0);
+                effects[i]->SetTireStrengthAndRate(0.0f, 1.0f);
+                effects[i]->SetFullTireStrength(0);
+                effects[i]->SetTerrainTypes(col, col);
+                effects[i]->Tick(0);
+                if (drivers[i]->chara == CHARA_BLINKY) {
+                    drivers[i]->SetFrontTireSpinAndPropeller(-Mtx_GetPitchOfPosZ(KartDriver_GetJointByIdx(drivers[i], KARTJOINT_TIRE_FL)));
                 }
+                active[i] = 1;
+            } else {
+                active[i] = 0;
+                effects[i]->SetTerrainTypes(0, 0);
             }
         }
     }
@@ -3333,17 +3311,15 @@ void clCSPartsSales2::Update() {
     if (objs[mode] != 0 && env != 0) {
         env->UpdateAndCullZones_Timed();
     }
-    {
-        Vec eye = { 0.0f, 0.0f, -1.0f };
-        Vec target = { 0.0f, 0.0f, 0.0f };
-        if (objs[mode] != 0) {
-            objs[mode]->GetEyePosition(&eye);
-            objs[mode]->GetInterest(&target);
-        }
-        ItemObjectManager_Update();
-        VfxSlotMgr_Update(eye, target);
-        SprSlot_ClearAll();
+    Vec eye = { 0.0f, 0.0f, -1.0f };
+    Vec target = { 0.0f, 0.0f, 0.0f };
+    if (objs[mode] != 0) {
+        objs[mode]->GetEyePosition(&eye);
+        objs[mode]->GetInterest(&target);
     }
+    ItemObjectManager_Update();
+    VfxSlotMgr_Update(eye, target);
+    SprSlot_ClearAll();
     for (i = 0; i < 48; i++) {
         if (sprites[i] != 0 && spriteOn[i] == 2 && !sprites[i]->AdvanceAnim(0.0165f) && mode != SALES_CUT20) {
             delete sprites[i];
@@ -3385,10 +3361,8 @@ void clCSPartsSales2::Update() {
         coin->SetScreenPos(x, y);
         coin->SetPos(0.0f, -0.16f, 0.0f);
         coin->SetRotation(0.0f, rot, 0.0f);
-        {
-            float k = 0.02f;
-            coin->SetScale(s * k, s * k, s * k);
-        }
+        float k = 0.02f;
+        coin->SetScale(s * k, s * k, s * k);
         coin->SetAlpha(1.0f);
         coin->Exec();
         PreviewModel_Queue(coin, 7);
@@ -3845,12 +3819,10 @@ void clCSPartsNamcam2::Update() {
         if (640.0f + width < scroll) {
             scroll = 0.0f;
         }
-        {
-            float ofs = 0.0f;
-            float left = 640.0f + width - scroll - width;
-            ticker->SetPos(left + ofs, 409.0f);
-            ticker->rot = ofs;
-        }
+        float ofs = 0.0f;
+        float left = 640.0f + width - scroll - width;
+        ticker->SetPos(left + ofs, 409.0f);
+        ticker->rot = ofs;
         ticker->AdvanceAnim(0.0165f);
         ticker->Draw();
     }
@@ -4473,17 +4445,15 @@ inline clCSPartsExplain::clCSPartsExplain()
     cache->AcquireLights(ATTRACT_DK_01);
     cache->AcquireLights(ATTRACT_DK_02);
     cache->AcquireLights(ATTRACT_DK_03);
-    {
-        clNormal3D *o;
-        if ((o = cache->AcquireModel(ATTRACT_DK_01)) != 0) {
-            o->SetAnimLoop();
-        }
-        if ((o = cache->AcquireModel(ATTRACT_DK_02)) != 0) {
-            o->SetAnimLoop();
-        }
-        if ((o = cache->AcquireModel(ATTRACT_DK_03)) != 0) {
-            o->SetAnimLoop();
-        }
+    clNormal3D *o;
+    if ((o = cache->AcquireModel(ATTRACT_DK_01)) != 0) {
+        o->SetAnimLoop();
+    }
+    if ((o = cache->AcquireModel(ATTRACT_DK_02)) != 0) {
+        o->SetAnimLoop();
+    }
+    if ((o = cache->AcquireModel(ATTRACT_DK_03)) != 0) {
+        o->SetAnimLoop();
     }
     PreloadEffectResources(FXSET_CUP_DK);
     PreloadEffectResources(FXSET_KART);
