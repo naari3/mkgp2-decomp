@@ -29,7 +29,10 @@ downloaded.
    offset of the DOL (the Python lines in `tools/cloud_setup.sh` step 1 cut
    it out and check the hash), or extract `sys/main.dol` with Dolphin.
 3. `python3 configure.py` then `ninja`. The first configure downloads the
-   compilers, dtk, wibo, binutils, objdiff-cli and sjiswrap into `build/`.
+   compilers (from `files.decomp.dev`), dtk, wibo, binutils, objdiff-cli and
+   sjiswrap (GitHub releases) into `build/`. If only the compilers are blocked,
+   unpack `compilers_<tag>.zip` into `build/compilers` and configure with
+   `--compilers build/compilers`.
    On a machine where those downloads are blocked, fill `build/compilers`,
    `build/binutils` and `build/tools` yourself and ALWAYS configure with
    `python3 configure.py --binutils build/binutils --compilers build/compilers --wrapper build/tools/wibo`

@@ -65,9 +65,12 @@ shared folder on 2026-11-09):
   `workqueue.py snapshot` copies it to `docs/sweeps/queue/` for the repo.
 - `land.sh`: verify (clean main.dol + no regressions), commit, rebase, push one match.
 - `flipcheck.py`: TUs whose functions are all 100% but still marked NonMatching.
-- `declsweep.py`, `psweep.py`, `probe.py`, `vt.py`, `try.py`, `cmp.py`, `mxident.py`, `lit.py`,
-  `fd.py`, `doldiff.py`, `asmr.py`, `seqmap.py`, `mksplit.py`, `addtu.py`, `rep.py`, `runs.py`:
-  small one-purpose probes from rounds 1-2, kept as they were (paths fixed to the repo).
+- `declsweep.py`, `psweep.py`, `probe.py`, `vt.py`, `try.py`, `cmp.py`, `lit.py`,
+  `fd.py`, `doldiff.py`, `rep.py`, `runs.py`: small one-purpose probes from rounds 1-2.
+  `fd.py`, `lit.py`, `cmp.py` and `declsweep.py` find the repo from their own path and write
+  under `build/` (fd, cmp, declsweep). `cmp.py` needs pyelftools. `asmr.py`, `seqmap.py`,
+  `mksplit.py`, `addtu.py`, `mxident.py` and `mxc.sh` were removed on 2026-12-29 (still
+  hard-wired to an old checkout path, and nothing used them); git history has them.
 
 Run python helpers with `python3 -I` (the old name `queue.py` shadowed stdlib `queue`).
 

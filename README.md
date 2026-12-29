@@ -27,7 +27,7 @@ decomp.dev への登録はまだ行っていない。登録手順は `docs/githu
 
 ## Status
 
-Late-stage matching: most of the DOL links from matched C/C++; the remaining work is near-miss functions and data ownership. See the dashboard above for live numbers.
+Every function (7612 of 7612) is matched and `main.dol` links byte-identical from C/C++ source. The work now is readability: names, types and the original unit layout. See the dashboard above for live numbers.
 
 | | Value |
 | --- | --- |
@@ -36,7 +36,7 @@ Late-stage matching: most of the DOL links from matched C/C++; the remaining wor
 | Entry point | `0x80003154` |
 | `.text` ranges | `0x80003100..0x80005600` (boot, 9.5 KB), `0x8002BCA0..0x802E88E0` (main, 2.8 MB) |
 | BSS | `0x804FE060..0x806DCF90` (1.96 MB) |
-| Toolchain (guess) | CodeWarrior for GameCube 2.7 (`mw_comment_version: 11`) — to be re-verified |
+| Toolchain | CodeWarrior for GameCube: the game uses several compiler versions (GC/1.0 to GC/2.7, per library in `configure.py`); linker GC/1.3.2 |
 
 ## Setup
 
@@ -47,19 +47,27 @@ Late-stage matching: most of the DOL links from matched C/C++; the remaining wor
    orig/GNLJ82/sys/main.dol
    ```
 
-3. CodeWarrior `mwcceppc.exe` and friends are downloaded automatically by
-   `configure.py` from the [`decompals/wii-tools`](https://github.com/decompals/wii-tools)
-   archive (see `config.compilers_tag` in `configure.py`).
-4. Configure and build:
+3. CodeWarrior `mwcceppc.exe` and friends are downloaded by the first `ninja`
+   from `files.decomp.dev` (`compilers_<tag>.zip`, see `config.compilers_tag`
+   in `configure.py`); dtk, binutils, wibo, objdiff-cli and sjiswrap come from
+   GitHub releases. If a download is blocked, see `AGENTS.md` section 1.
+4. Fetch the Metrowerks MSL C++ headers (never committed; about 150 units
+   need them):
+
+   ```
+   python tools/fetch_msl.py
+   ```
+
+5. Configure and build:
 
    ```
    python configure.py
    ninja
    ```
 
-   On a fresh bring-up this will run analyzer-only and emit disassembly into
-   `build/GNLJ82/asm/`. Once any C/C++ object matches, it begins replacing the
-   corresponding asm in the link.
+   The build ends with `build/GNLJ82/main.dol: OK`. Before a change goes to
+   `main`, also run `python3 -I tools/host_check.py` (the PC port's clang
+   check; it clones mkgp2-pc into `build/` on first use).
 
 ## Layout
 

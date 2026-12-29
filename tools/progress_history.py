@@ -28,12 +28,14 @@ import argparse
 import io
 import json
 import subprocess
+import os
 import sys
 import zipfile
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling modules, also under python3 -I
 from progress_metrics import source_metrics
 
 MEASURE_KEYS = [

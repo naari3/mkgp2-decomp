@@ -78,9 +78,6 @@ matches over 51 fns, the wins came from diagnosis + a hand rewrite):
 Helper scripts in tools/helpers/ (run from the repo root; see tools/README.md):
 - `b.sh` full configure+build, prints SHA-1 result and matched function counts
 - `runs.py LO HI` list runs of still-unsplit (auto_*) functions in an address range, with sizes and EH-action flags
-- `asmr.py LO HI` print target asm for every function in a range
-- `mksplit.py TU LO HI` print the splits.txt block incl. extab/extabindex ranges
-- `addtu.py TU LO HI [Matching|NonMatching] ['extra_cflags=[...]']` insert splits block + configure.py Object line in address order
 - `fd.py game/Foo FnName` diff my compiled function vs target (labels normalized)
 - `try.py src/game/Foo.c game/Foo FnName < variants` try source variants (blocks separated by `====`, first block = text to replace)
 - `rep.py Unit` per-function fuzzy % from report.json
@@ -120,7 +117,7 @@ If an inline function (e.g. an inline base dtor) gets a weak out-of-line copy in
 ## MusyX (0x80298988..0x802BD07C) tools (group 8)
 - Source: `git clone --depth 1 https://github.com/AxioDL/musyx.git` (older version than upstream: some functions need adapting).
 - Flags: GC/1.3.2 + game cflags_base, `-DMUSY_TARGET=1`, `-i <musyx>/include -i <musyx>/src/musyx/runtime -i include/libc` (NOT include/MSL_C: sqrt clash).
-- `tools/helpers/`: `cmp.py` (compile + per-function compare vs main.dol; `MKROOT` env = repo root, outputs to /home/claude/work/out), `mxc.sh file.c [-D...]` (cmp with musyx flags; set MUSYX=clone path), `mxident.py obj.o [lo hi]` (for every function in obj, list same-size target functions whose masked bytes match), `seqmap.py obj.o 0xSTART` (pair obj functions in order with target functions from START to spot size drift).
+- `tools/helpers/cmp.py` (compile + per-function compare vs main.dol; `MKROOT` env overrides the repo root, outputs to build/cmp). `mxc.sh`, `mxident.py` and `seqmap.py` were removed 2026-12-29 (git history).
 - cmp.py expects build/tools/wibo, build/compilers and build/binutils from the normal setup.
 
 ## Group 7 (finished 2026-10-25)
@@ -248,7 +245,7 @@ Remaining in range (not done, why), as of PR #247:
 - Upstream 2.0.2 sources mostly match as-is. Unused functions can stay in the file: MWLD dead-strips them.
 - A file with several static arrays (snd_midictrl, hw_aramdma) must OWN its .bss/.sbss/.data: with `extern` arrays each one gets its own lis/addi and the function grows (one `...bss.0` base register in the original). Derive ranges from `nm -n -S obj` sizes + the target symbol of the first variable.
 - `-fp_contract off` per object for snd_math, hardware, reverb (fmadds/fnmsub otherwise).
-- Tail-call-only tiny functions (hwInitStream, hwFrameDone, salStartAi...) are byte-identical duplicates: name them by source order, not by mxident.
+- Tail-call-only tiny functions (hwInitStream, hwFrameDone, salStartAi...) are byte-identical duplicates: name them by source order, not by byte-matching against the target.
 - (SDK sweep, 2026-10-25, later) Matched: __ppc_eabi_init (GC/1.0 + `#pragma peephole off` gives the odd `b;b;b`), OSExec (dolsdk2004 verbatim), fn_8026031C = DEMOPuts (`-char signed`), Pad.c (__PADDisableRecalibration only), Gecko_ExceptionPPC (PR #249: pikmin2 source, GC/2.6 `-RTTI on -str nopool`, weak std::exception copies renamed to game's __dt__Q23std9exceptionFv/fn_80038E1C/lbl_803F5710, `extab_padding=b"\x02\x55"` for uninitialized catch(...) padding; `dtk extab clean` wipes any patch you make in postprocess, so padding must come from extab_padding). Also: postprocess_extab_user.py only looks up `.c`/`.cpp` keys, so a `.cp` TU never gets its renames.
 - Still open: MWRTTI __dynamic_cast (__dynamic_cast, + bad_cast dtor/what __dt__Q23std8bad_castFv/fn_80271600, TU 0x80271340..0x8027160C, rodata 0x803F1C78..0x803F1CC8, sdata 0x806D0B68..0x806D0B78, data 0x804F47A8..0x804F47C8). Draft at docs/wip/notes/MWRTTI.draft.cpp is structurally identical; only 2 register swaps left (rtti r11<->r12, base offset r12<->r31). Local declaration order matters a lot here (d_offset before bases, a `name` local): brute-forcing decl permutations got it from 187 to 48 diff lines.
 
@@ -261,7 +258,7 @@ Remaining in range (not done, why), as of PR #247:
 - Sci2Card_Tick (separate NonMatching TU): it was 98.9% while it sat inside the pool-owning TU. Strings addressed from a pool base only get the shared `r31` base when the pool is defined in the same TU.
 - (G3) Item tick leaf TUs (0x80107xxx..0x8011Dxxx, `game/fn_XXXX.c`, `-Cpp_exceptions on`): sdata2 (r2) floats as `extern const float` (non-const blocks load hoisting); sdata (r13) as plain `extern float`. If a const is held in f31 across a call or loads are scheduled differently, use float literals (postprocess_sdata2 renames them back) — fixed 4 more fns. A C switch's jumptable: add `.data start:jt end:jt+4*n` to the leaf's split; if jt%8==4 also add the TU to DATA_ALIGN4_TUS. Case order in source = order of case bodies by address (duplicated bodies aren't merged, e.g. `case 0,4,6,9,5,7,8`).
 - (G3) `lbz; cmpwi r0,1` (no extsb) = `*(char *)(p + off) == 1`; `lbz; extsb; cmpwi` = `(signed char)`; `cmplwi` = unsigned char.
-- (NonMatching r1-3, PR #255) `tools/helpers/lit.py src/game/Foo.c game/Foo FnName [k]` (needs fd.py beside it; fd.py writes to /tmp/claude-0/d) tries every subset (up to k) of `lbl_806Dxxxx` float uses in one function as literals (value read from the DOL) and keeps a 0-diff result. It fixed 17 of 88 FPR-allocation residuals in one unattended run (effects/KartFx ticks). Run it first on any NonMatching that only differs in FPR numbers. decomp-permuter (C only) works with notes' mkperm-style compile.sh but is slow (~1 it/s) and its score is misleading here.
+- (NonMatching r1-3, PR #255) `tools/helpers/lit.py src/game/Foo.c game/Foo FnName [k]` (needs fd.py beside it; fd.py writes to build/fd) tries every subset (up to k) of `lbl_806Dxxxx` float uses in one function as literals (value read from the DOL) and keeps a 0-diff result. It fixed 17 of 88 FPR-allocation residuals in one unattended run (effects/KartFx ticks). Run it first on any NonMatching that only differs in FPR numbers. decomp-permuter (C only) works with notes' mkperm-style compile.sh but is slow (~1 it/s) and its score is misleading here.
 
 ## MusyX part 1 + THP (0x80298988..0x802A36F0): seq/synth DONE (PR #232), THP 20/26 (PR #251)
 - seq.c/synth.c: upstream 2.0.2 with per-object `-fp_contract off`. seq.c SetTickDelta needs `(float)fmod(...)`/`(float)floor(...)` and an explicit `double fmod(double,double);` prototype.

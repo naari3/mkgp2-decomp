@@ -1,6 +1,6 @@
 # usage: fd.py <src-relative obj path e.g. game/StrPcb_Commands> <fn>
 import subprocess,sys,re,os,glob
-os.chdir('/home/claude/mkgp2-decomp')
+os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # repo root
 obj,fn=sys.argv[1],sys.argv[2]
 def body(path):
     out=[];on=False
@@ -12,7 +12,8 @@ def body(path):
             if m: out.append(m.group(2))
             elif l.strip().startswith('.L'): out.append(l.strip())
     return out
-o='/tmp/claude-0/d/mine.s'
+os.makedirs('build/fd',exist_ok=True)
+o='build/fd/mine.s'
 subprocess.run(['build/tools/dtk','elf','disasm','build/GNLJ82/src/'+obj+'.o',o],check=True,capture_output=True)
 t=None
 for p in glob.glob('build/GNLJ82/asm/**/*.s',recursive=True):

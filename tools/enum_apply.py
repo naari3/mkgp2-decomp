@@ -119,6 +119,8 @@ def add_include(text):
 
 
 def main():
+    if len(sys.argv) < 4 or sys.argv[1] in ('-h', '--help'):
+        sys.exit(__doc__)
     var, prefix, files = sys.argv[1], sys.argv[2], sys.argv[3:]
     names = constants(prefix)
     total = 0

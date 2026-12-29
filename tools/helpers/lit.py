@@ -3,7 +3,7 @@
 # lit.py src obj fn [maxk]: try replacing extern float labels with literals (per occurrence, subsets up to maxk)
 import sys,re,struct,subprocess,itertools,os
 __file__=os.path.abspath(__file__)
-R='/home/claude/mkgp2-decomp';os.chdir(R)
+R=os.path.dirname(os.path.dirname(os.path.dirname(__file__)));os.chdir(R)  # repo root
 path,obj,fn=sys.argv[1:4];maxk=int(sys.argv[4]) if len(sys.argv)>4 else 2
 dol=open('orig/GNLJ82/sys/main.dol','rb').read()
 offs=struct.unpack('>18I',dol[:72]);addrs=struct.unpack('>18I',dol[72:144]);sz=struct.unpack('>18I',dol[144:216])
