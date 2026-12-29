@@ -89,10 +89,9 @@ static float ItemHoming_GetTargetYaw(const Vec *origin, KartDriver *driver)
  * and 300 units of scanOrigin, or 0. */
 static KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, float currentYaw)
 {
-    KartDriver *bestDriver;
     float bestAngle;
     Vec candidatePosition;
-    bestDriver = 0;
+    KartDriver *bestDriver = 0;
     int index = 0;
     for (; index < RACE_CONTEXT_SLOTS; index++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(index);

@@ -75,12 +75,10 @@ void clFlowTitle::Draw() {
 /* The entry check: a start press with the coins in, or a linked host that
  * has started. */
 int clFlowTitle::PollEntry() {
-    unsigned char ready;
-
     if (next != -1) {
         return next;
     }
-    ready = 0;
+    unsigned char ready = 0;
     if (PcbSync_AnyJoinedIsHost() && PcbSyncTable_GetMyValue() > 1.5f) {
         ready = 1;
     }

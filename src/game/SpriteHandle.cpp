@@ -314,7 +314,6 @@ static void SortPair(float &a, float &b) {
  * rectangle) touches the 640x480 screen. */
 unsigned char ResCtrl::IsOnScreen() {
     float sx;
-    float sy;
     float hh;
     float x;
     float y;
@@ -324,7 +323,7 @@ unsigned char ResCtrl::IsOnScreen() {
         id = resId;
     }
     sx = scaleX;
-    sy = scaleY;
+    float sy = scaleY;
     float w = width;
     float h = height;
     if (resId != 2) {

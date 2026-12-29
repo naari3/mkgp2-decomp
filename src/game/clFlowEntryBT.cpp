@@ -208,17 +208,15 @@ int clFlowEntryBT::Step() {
             finished = 0;
             dialog = 0;
         }
-    } else {
-        if (OSTicksToMilliseconds(OSGetTime() - startTime) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle()) {
-            if (g_localPcbRole != PCBROLE_NONE) {
-                g_gameMode = GAMEMODE_VS;
-                SetTimerModeEnabled(1);
-            } else {
-                g_gameMode = GAMEMODE_GP;
-                SetTimerModeEnabled(0);
-            }
-            state = FLOW_CARD;
+    } else if (OSTicksToMilliseconds(OSGetTime() - startTime) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle()) {
+        if (g_localPcbRole != PCBROLE_NONE) {
+            g_gameMode = GAMEMODE_VS;
+            SetTimerModeEnabled(1);
+        } else {
+            g_gameMode = GAMEMODE_GP;
+            SetTimerModeEnabled(0);
         }
+        state = FLOW_CARD;
     }
     return state;
 }
