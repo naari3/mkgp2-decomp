@@ -76,7 +76,7 @@ struct clMnYesNoInterface : clMnTaskInterface {
     void Place(ResCtrl &c, unsigned int col, float ox, float oy) {
         c.SetColor(col);
         c.SetScaleXY(scaleX, scaleY);
-        c.Show(ox * scaleX + (x + slideX), oy * scaleY + (y + slideY), 1.0f);
+        c.Show(ox * scaleX + (x + slideX), oy * scaleY + (y + slideY));
     }
     /* Draws resource res at the absolute position (px, py). */
     void PutAbs(ResCtrl &c, int res, unsigned int col, float px, float py, int lay) {
@@ -84,7 +84,7 @@ struct clMnYesNoInterface : clMnTaskInterface {
         c.resId = res;
         c.SetColor(col);
         c.SetScaleXY(scaleX, scaleY);
-        c.Show(px, py, 1.0f);
+        c.Show(px, py);
         c.DrawOnce(lay);
     }
 

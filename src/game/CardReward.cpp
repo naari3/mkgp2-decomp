@@ -167,7 +167,7 @@ void CardReward_RollRandomItem(void) {
             const int *rows = specialRows;
             int k = 0;
             for (int i = 0; i < 4; i++) {
-                if (!pd->HasItem(items[i], 0) &&
+                if (!pd->HasItem(items[i]) &&
                     PlayerData_HasReachedRound(pd, 0, rows[i], cols[i]) &&
                     PlayerData_HasReachedRound(pd, 1, rows[i], cols[i])) {
                     list[k++] = items[i];
@@ -180,7 +180,7 @@ void CardReward_RollRandomItem(void) {
     int *ids = new int[n];
     Shuffle(ids, tbl, n);
     for (int i = 0; i < n; i++) {
-        if (!pd->HasItem(ids[i], 0)) {
+        if (!pd->HasItem(ids[i])) {
             result = ids[i];
             break;
         }
@@ -216,7 +216,7 @@ int CardReward_Pick(int cup, int round) {
             result = g_cardRewardRandomItem;
         } else {
             result = (g_cardRewardRoundItems + row * 4)[round];
-            if (g_playerData.HasItem(result, 0) == 1) {
+            if (g_playerData.HasItem(result) == 1) {
                 result = g_cardRewardRandomItem;
             }
         }
@@ -368,14 +368,14 @@ int CardReward_PickForCharacter(int chara) {
     }
     PlayerData *pd = &g_playerData;
     int result = -1;
-    if (!pd->HasItem(ITEM_STAR, 0)) {
+    if (!pd->HasItem(ITEM_STAR)) {
         result = ITEM_STAR;
     }
     if (result < 0) {
         int *ids = new int[5];
         Shuffle(ids, g_cardRewardCharaItems + chara * 5, 5);
         for (int i = 0; i < 5; i++) {
-            if (!pd->HasItem(ids[i], 0)) {
+            if (!pd->HasItem(ids[i])) {
                 result = ids[i];
                 break;
             }
@@ -385,7 +385,7 @@ int CardReward_PickForCharacter(int chara) {
     if (result < 0) {
         int *ids = MakeShuffledItems(g_cardRewardCharaItems, 65);
         for (int i = 0; i < 65; i++) {
-            if (!pd->HasItem(ids[i], 0)) {
+            if (!pd->HasItem(ids[i])) {
                 result = ids[i];
                 break;
             }

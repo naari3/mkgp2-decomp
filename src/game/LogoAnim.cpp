@@ -60,16 +60,16 @@ void clCSPartsGoal::Update() {
             s = 1.08f - 0.08f * ((t - 18.0f) / 3.0f);
             Draw2D_SpriteScaledRGBA(layer, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 1.0f, RES_GOAL, DRAW2D_TINT);
         } else if (t < 35.0f) {
-            Draw2D_Sprite(layer, 320.0f, 300.0f, RES_GOAL, 0);
+            Draw2D_Sprite(layer, 320.0f, 300.0f, RES_GOAL);
             Draw2D_SpriteRGBA(layer, 320.0f, 300.0f, 1.0f, 1.0f, 1.0f, 1.0f - (t - 21.0f) / 14.0f,
                               0x139F, DRAW2D_TINT);
         } else if (t < 100.0f) {
-            Draw2D_Sprite(layer, 320.0f, 300.0f, RES_GOAL, 0);
+            Draw2D_Sprite(layer, 320.0f, 300.0f, RES_GOAL);
         } else if (t < 105.0f) {
             float outT = (t - 100.0f) / 5.0f;
             outSx = 1.0f - 0.05f * outT;
             outSy = 0.15f * outT + 1.0f;
-            Draw2D_SpriteScaled(layer, 320.0f, 300.0f, outSx, outSy, RES_GOAL, 0);
+            Draw2D_SpriteScaled(layer, 320.0f, 300.0f, outSx, outSy, RES_GOAL);
             Draw2D_SpriteScaledRGBA(layer, 320.0f, 300.0f, outSx, outSy, 1.0f, 1.0f, 1.0f, outT, RES_GOAL,
                                     2);
         }

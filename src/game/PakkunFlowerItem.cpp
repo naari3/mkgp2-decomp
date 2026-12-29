@@ -99,7 +99,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
                 w->tether = 0.0f;
                 w->tetherScale = self->scale;
                 if (w->hand != 0) {
-                    w->hand->sprite.SetAnim(0, 0.0f);
+                    w->hand->sprite.SetAnim(0);
                 }
                 w->pace = 1.0f;
                 self->step++;
@@ -184,7 +184,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
         case ITEM_STEP_SETUP:
             w->thrown = 0;
             if (w->hand != 0) {
-                w->hand->sprite.SetAnim(0, 0.0f);
+                w->hand->sprite.SetAnim(0);
             }
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -241,7 +241,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 if (w->hand != 0) {
                     w->hand->hitState = ITEMHIT_OFF;
                 }
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 Item_ApplyHitImpulse(self);
                 Item_Bounce(self, 1.0f, 0.1f);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
@@ -252,7 +252,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             }
             if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
                 if (landed != 0) {
-                    SoundMgr_PlaySE_Positional(SE_ITEM_LAND, self->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_ITEM_LAND, self->position);
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_SMALL);
                     Item_Stop(self);
                     Item_NextStep(self);
@@ -278,7 +278,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             }
             w->timers[0] = 120;
             if (w->hand != 0) {
-                w->hand->sprite.SetAnim(3, 0.0f);
+                w->hand->sprite.SetAnim(3);
             }
             self->subStep++;
             self->mode = 0;
@@ -295,7 +295,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 w->timers[0] = 900;
                 w->pace = 1.0f;
                 if (w->hand != 0) {
-                    w->hand->sprite.SetAnim(1, 0.0f);
+                    w->hand->sprite.SetAnim(1);
                 }
                 w->hits = 0;
                 self->subStep++;
@@ -377,7 +377,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             if (w->hand != 0) {
                 w->hand->hitState = ITEMHIT_OFF;
             }
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
             Item_ApplyHitImpulse(self);
             Item_Bounce(self, 1.0f, 0.1f);
             Item_React(self, ITEM_REACT_ITEM_HIT);
@@ -405,7 +405,7 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     case ITEM_STEP_SETUP:
         Item_SetFadeDelay(self, &w->timers[0]);
         if (w->hand != 0) {
-            w->hand->sprite.SetAnim(0, 0.0f);
+            w->hand->sprite.SetAnim(0);
         }
         w->pace = 1.0f;
         self->step++;
@@ -445,7 +445,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
     }
     switch (hand->flowerReturn.state) {
     case PAKKUN_IDLE:
-        hand->sprite.SetAnim(1, 0.0f);
+        hand->sprite.SetAnim(1);
         hand->flowerReturn.state++;
         hand->flowerReturn.step = 0;
     case PAKKUN_PICK: {
@@ -496,9 +496,9 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
         case PAKKUN_BITE_TURN:
             hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, DEG_TO_RAD(5.0f));
             if (dist < 100.0f) {
-                hand->sprite.SetAnim(2, 0.0f);
+                hand->sprite.SetAnim(2);
                 ItemTracker_SetTrackPhase(hand, 1);
-                SoundMgr_PlaySE_Positional(SE_PAKKUN_BITE, item->position, 0);
+                SoundMgr_PlaySE_Positional(SE_PAKKUN_BITE, item->position);
                 hand->flowerReturn.step++;
             } else if (300.0f < dist || hand->common.timers[0] == 0) {
                 hand->flowerReturn.state = PAKKUN_PICK;

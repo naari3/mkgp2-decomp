@@ -215,7 +215,7 @@ void clRBShootingStar::Draw() {
             m[0][3] = q->pos.x;
             m[1][3] = q->pos.y;
             m[2][3] = q->pos.z;
-            billboard->SetColorAlphaOnly(q->alpha, 0);
+            billboard->SetColorAlphaOnly(q->alpha);
             ch.PushTransform(m);
         }
     }

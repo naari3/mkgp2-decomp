@@ -379,6 +379,6 @@ static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
     Item_ShellPile_Spawn(item, state);
-    SoundMgr_PlaySE_Positional(SE_TARU_SHATTER, item->position, 0);
+    SoundMgr_PlaySE_Positional(SE_TARU_SHATTER, item->position);
     Item_Finish(item);
 }

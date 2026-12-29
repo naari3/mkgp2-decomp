@@ -215,7 +215,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
-            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetAnim(0);
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -253,13 +253,13 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->u18.groundY = self->position.y - w->u18.groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
-            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetAnim(1);
             w->fx2 = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             w->fx2->GlowTrail_SetVariantAndColor(GLOWTRAIL_BLUR, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
-                self->sprite.SetAnim(2, 0.0f);
+                self->sprite.SetAnim(2);
                 self->subStep++;
             }
             break;
@@ -391,7 +391,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
             e->work.smoke.shade = SMOKE_FULL;
         }
     }
-    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
     Item_SetState(self, ITEM_STATE_DONE);
 }
 

@@ -238,7 +238,7 @@ clFlowChara::clFlowChara() {
     TexMgr_Apply(&tm);
     resCtrl.resId = RES_COIN_PRIZE_TUNE;
     resCtrl.SetScale(0.5f);
-    resCtrl.Show(330.0f, 276.0f, 1.0f);
+    resCtrl.Show(330.0f, 276.0f);
     {
         clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
 
@@ -615,10 +615,10 @@ int clFlowChara::Update() {
  * class text and, for a kart at level 2, the Coin_prize badge. */
 void clFlowChara::Draw() {
     if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_DECIDED) {
-        SprSlot_Create(0x16ac, 4, 0, 0, 0);
+        SprSlot_Create(0x16ac, 4);
         SprSlot_SetPos(428.0f, 214.0f);
         SprSlot_Commit();
-        SprSlot_Create(g_charaFrameParams[selection].icon, 5, 0, 0, 0);
+        SprSlot_Create(g_charaFrameParams[selection].icon, 5);
         SprSlot_SetPos(207.0f, 276.0f);
         SprSlot_Commit();
     }
@@ -667,7 +667,7 @@ void clFlowChara::Draw() {
         }
     }
     if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_DECIDED) {
-        SprSlot_Create(RES_CHARASEL_BAR, 5, 0, 0, 0);
+        SprSlot_Create(RES_CHARASEL_BAR, 5);
         SprSlot_SetPos(260.0f, 388.0f);
         SprSlot_Commit();
         TextRenderer::GetInstance()->Draw(texMgr, 6);
@@ -733,7 +733,7 @@ void clFlowChara::SetFrameSprite(int slot, int anim, int index, float scale) {
     if (sprites[slot] == 0) {
         sprites[slot] = new Sprite(anim, 0, 0);
     } else {
-        sprites[slot]->SetupAnim(anim, 0, 0);
+        sprites[slot]->SetupAnim(anim, 0);
     }
     sprites[slot]->SetAnimParam(RES_CHARASEL_MARIO, g_charaFrameParams[slot].animA);
     sprites[slot]->SetAnimParam(RES_CHARASEL_FRAME, g_charaFrameParams[slot].animB);

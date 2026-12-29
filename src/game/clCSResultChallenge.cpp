@@ -134,9 +134,9 @@ inline void HudResSet::Draw() {
 
 static inline void ShowDigit(ResCtrl &digit, ResCtrl &flash, short v, float x) {
     digit.resId = v;
-    digit.Show(x, 375.0f, 1.0f);
+    digit.Show(x, 375.0f);
     flash.resId = v;
-    flash.Show(x, 375.0f, 1.0f);
+    flash.Show(x, 375.0f);
     flash.mode = RESCTRL_TEV_TINT;
 }
 
@@ -156,14 +156,14 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     tail.res[0].resId = RES_MILEAGE_PLATE_LARGE;
     tail.res[1].resId = RES_MILEAGE_PLATE_LARGE_MIDDLE;
     tail.res[2].resId = RES_MILEAGE_PLATE_LARGE_END;
-    tail.res[0].Show(156.5f, 360.0f, 1.0f);
-    tail.res[1].Show(412.5f, 360.0f, 1.0f);
-    tail.res[2].Show(576.0f, 360.0f, 1.0f);
+    tail.res[0].Show(156.5f, 360.0f);
+    tail.res[1].Show(412.5f, 360.0f);
+    tail.res[2].Show(576.0f, 360.0f);
     tail.res[0].SetScaleXY(1.0f, 0.0f);
     tail.res[1].SetScaleXY(1.0f, 0.0f);
     tail.res[2].SetScaleXY(1.0f, 0.0f);
     res[0].resId = RES_MILEAGE_COIN;
-    res[0].Show(535.0f, 380.0f, 1.0f);
+    res[0].Show(535.0f, 380.0f);
     short v = coins / 10 + RES_COIN_DIGIT_0;
     if (coins / 10 == 0) {
         v = RES_BLANK;
@@ -207,11 +207,11 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
             res[i].resId = RES_BLANK;
         }
         texts[0].SetPos(80.0f, 360.0f);
-        res[1].Show(400.0f, 355.0f, 1.0f);
-        res[3].Show(400.0f, 355.0f, 1.0f);
-        res[2].Show(450.0f, 355.0f, 1.0f);
-        res[4].Show(450.0f, 355.0f, 1.0f);
-        res[0].Show(535.0f, 360.0f, 1.0f);
+        res[1].Show(400.0f, 355.0f);
+        res[3].Show(400.0f, 355.0f);
+        res[2].Show(450.0f, 355.0f);
+        res[4].Show(450.0f, 355.0f);
+        res[0].Show(535.0f, 360.0f);
     } else {
         float w = isEnglishVersion() == 0 ? 12.0f : 20.0f;
         skipCheck = 1;
@@ -233,16 +233,16 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
         float x = (float)(len1 + 1) * w + x0;
         switch (n) {
         case 3:
-            res[5].Show(x, 330.0f, 1.0f);
-            res[8].Show(x, 330.0f, 1.0f);
+            res[5].Show(x, 330.0f);
+            res[8].Show(x, 330.0f);
             x += (float)m * w / (float)n;
         case 2:
-            res[6].Show(x, 330.0f, 1.0f);
-            res[9].Show(x, 330.0f, 1.0f);
+            res[6].Show(x, 330.0f);
+            res[9].Show(x, 330.0f);
             x += (float)m * w / (float)n;
         case 1:
-            res[7].Show(x, 330.0f, 1.0f);
-            res[10].Show(x, 330.0f, 1.0f);
+            res[7].Show(x, 330.0f);
+            res[10].Show(x, 330.0f);
             x += (float)m * w / (float)n;
         }
         texts[2].SetPos(x, 330.0f);
@@ -351,7 +351,7 @@ void clCSResultChallenge::Draw() {
     rc.SetColor(glow);
     rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f, 1.0f);
+    rc.Show(320.0f, 240.0f);
     rc.DrawOnce(layer);
     SpriteHandle_DrawSingleLayer(layer);
     if (state == STATE_COUNT && counter->CanDraw() == 1) {

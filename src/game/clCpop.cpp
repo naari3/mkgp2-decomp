@@ -78,7 +78,7 @@ void clCpopFail1::Update() {
     } else {
         rc.resId = RES_POP_FAILURE_E;
     }
-    rc.Show(320.0f, yAnim->tween->Value(), 1.0f);
+    rc.Show(320.0f, yAnim->tween->Value());
     rc.SetScaleXY(scaleXAnim->tween->Value(), scaleYAnim->tween->Value());
     rc.DrawOnce(layer);
     yAnim->Update();
@@ -148,7 +148,7 @@ extern "C" void clCpopSuccess_Preload(void) {
 static inline void DrawFlashingWord(ResCtrl &rc, float &sx, float &sy, int &a0, int &a1, int &layer) {
     rc.resId = PromptRes();
     rc.SetScaleXY(sx, sy);
-    rc.Show(sPromptPos[0].x, sPromptPos[0].y, 1.0f);
+    rc.Show(sPromptPos[0].x, sPromptPos[0].y);
     rc.SetColor(a0 | 0xFFFFFF00);
     rc.DrawOnce(layer);
     rc.mode = RESCTRL_TEV_TINT;
@@ -181,7 +181,7 @@ void clCpopSuccess::Intro() {
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
-    rc.Show(sPromptPos[0].x, sPromptPos[0].y, 1.0f);
+    rc.Show(sPromptPos[0].x, sPromptPos[0].y);
     rc.SetColor((g << 24) | (g << 16) | (g << 8) | 0xFF);
     rc.DrawOnce(layer);
     alpha[2].Step();
@@ -245,10 +245,10 @@ void clCpopSuccess::Hold() {
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
-    rc.Show(sPromptPos[0].x + off, sPromptPos[0].y, 1.0f);
+    rc.Show(sPromptPos[0].x + off, sPromptPos[0].y);
     rc.SetColor((g << 24) | (g << 16) | (g << 8) | 0xFF);
     rc.DrawOnce(layer);
-    rc.Show(sPromptPos[0].x - off, sPromptPos[0].y, 1.0f);
+    rc.Show(sPromptPos[0].x - off, sPromptPos[0].y);
     rc.DrawOnce(layer);
     StepWord();
     alpha[2].Step();

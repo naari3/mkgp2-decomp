@@ -161,7 +161,7 @@ static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
         e->scale = self->scale;
         e->work.driver = sub->target;
     }
-    SoundMgr_PlaySE_Positional(SE_ITEM_SHATTER, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_SHATTER, self->position);
     Item_Finish(self);
 }
 
@@ -199,7 +199,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetAnim(1);
             self->sprite.SetSpeed(2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY);
             sub->u18.groundY = self->position.y - sub->u18.groundY;

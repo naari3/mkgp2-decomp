@@ -225,7 +225,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.1f);
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
@@ -264,7 +264,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 self->DispatchHit(0, 0, sub->target);
             }
             Vec pos = self->position;
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, pos, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, pos);
             Item_NextStep(self);
         }
         break;

@@ -222,7 +222,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             item->hitState = ITEMHIT_OFF;
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 Vec pos = item->position;
-                SoundMgr_PlaySE_Positional(SE_TARAI_KNOCKED, pos, 0);
+                SoundMgr_PlaySE_Positional(SE_TARAI_KNOCKED, pos);
                 Item_KnockUp(item, 0.1f);
                 Item_React(item, ITEM_REACT_ITEM_HIT);
             } else {
@@ -333,7 +333,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
                 RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind), 0);
                 item->DispatchHit(0, &item->position, state->target);
                 {
-                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position);
                 }
                 {
                     DrawEffect *fx = DrawEffect_SpawnDirect(Effect_BombRing_Update);
@@ -349,7 +349,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             case ITEMCOLL_DEFLECTED:
                 if (effect == ITEMCOLL_DEFLECTED) RaceVoice_OnItemDeflected(state->driver, state->target);
                 {
-                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position);
                 }
                 break;
             case ITEMCOLL_HELD:

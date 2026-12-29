@@ -176,10 +176,10 @@ struct clCoinPerfect : FadeObj {
     clCoinPerfect(int n) {
         tracks[0].Set(0.0f, 1.0f, 0.2f);
         r[0].resId = (short)(n % 10 + RES_COIN_DIGIT_0);
-        r[0].Show(584.5f, 138.0f, 1.0f);
+        r[0].Show(584.5f, 138.0f);
         r[0].SetScale(0.6f);
         r[2].resId = RES_DK_COIN_PLUS;
-        r[2].Show(560.5f, 138.0f, 1.0f);
+        r[2].Show(560.5f, 138.0f);
         r[2].SetScale(0.4f);
         text.SetTexture("%s ", GetLangText(LANG_PERFECT));
         text.font = 1;
@@ -517,7 +517,7 @@ void clGetCoinSum::Layout() {
     float y = 8.5f + py;
     for (int i = 0; i < 5; i++) {
         digits[i].Clear();
-        digits[i].Show(x, y, 1.0f);
+        digits[i].Show(x, y);
         digits[i].SetScale(1.1f);
         digits[i].resId = i >= n ? RES_BLANK : d[i] + RES_COIN_DIGIT_0;
         x -= 42.0f;
@@ -550,11 +550,11 @@ void clGetCoinSum::Update() {
         float x = tracks[3].value;
         float y = tracks[4].value;
         if (isEnglishVersion() == 0) {
-            r[0].Show(x - 201.0f, y - 28.5f, 1.0f);
+            r[0].Show(x - 201.0f, y - 28.5f);
         } else {
             text.SetPos(x - 250.0f, y - 28.5f);
         }
-        r[1].Show(215.0f + x, 8.5f + y, 1.0f);
+        r[1].Show(215.0f + x, 8.5f + y);
         Layout();
         spr->SetPos(tracks[3].value, tracks[4].value);
         (spr.get())->AdvanceAnim(0.0165f);
@@ -589,9 +589,9 @@ void clGetSumLine::Draw() {
         }
         (bar.get())->Draw();
         if (isEnglishVersion() == 0) {
-            label.Show(43.0f + x, y - 1.0f, 1.0f);
+            label.Show(43.0f + x, y - 1.0f);
         } else {
-            label.Show(27.0f + x, y - 1.0f, 1.0f);
+            label.Show(27.0f + x, y - 1.0f);
         }
         label.DrawOnce(1);
     }
@@ -650,7 +650,7 @@ ItemWnd::ItemWnd()
     label.resId = RES_BLANK;
     fade.mode = RESCTRL_TEV_COLOR;
     fade.SetSize(640.0f, 480.0f);
-    fade.Show(320.0f, 240.0f, 1.0f);
+    fade.Show(320.0f, 240.0f);
     fade.SetColor(0);
     for (int i = 0; i < 3; i++) {
         texts[i].advance = -3.0f;
@@ -684,9 +684,9 @@ NextWnd::NextWnd() : coinsLeft(0), state(STATE_IDLE), timer(0) {
     back.mode = RESCTRL_TEV_COLOR;
     back.width = 640.0f;
     back.height = 480.0f;
-    back.Show(320.0f, 240.0f, 1.0f);
+    back.Show(320.0f, 240.0f);
     back.SetColor(0);
-    label.Show(320.0f, 260.0f, 1.0f);
+    label.Show(320.0f, 260.0f);
     label.resId = RES_PLATE_BLUE_LARGE;
     label.SetColor(0xFFFFFF00);
 }
@@ -906,7 +906,7 @@ void ItemWnd::Open() {
                 } else {
                     digits[i].resId = (short)(d[i] + RES_MILEAGE_DIGIT_0);
                 }
-                digits[i].Show(xs[i], 146.0f, 1.0f);
+                digits[i].Show(xs[i], 146.0f);
                 digits[i].SetColor(0xFFFFFF00);
             }
         }
@@ -963,7 +963,7 @@ void ItemWnd::ShowItem() {
         texts[6].color = 0xFFFFFF00;
         label.Clear();
         label.resId = RES_COIN_PRIZE_ITEM;
-        label.Show(200.0f, 260.0f, 1.0f);
+        label.Show(200.0f, 260.0f);
         label.SetColor(0xFFFFFF00);
         labelLayer = 5;
         sub++;
@@ -1134,7 +1134,7 @@ void ItemWnd::ShowKart() {
         texts[0].ApplyAlign();
         texts[1].ApplyAlign();
         label.SetColor(0xFFFFFF00);
-        label.Show(320.0f, 260.0f, 1.0f);
+        label.Show(320.0f, 260.0f);
         labelLayer = 6;
         sub++;
         timer = 0;
@@ -1218,7 +1218,7 @@ void ItemWnd::ShowViewUnlock() {
         label.Clear();
         label.resId = RES_COIN_PRIZE_VIEW;
         label.SetColor(0xFFFFFF00);
-        label.Show(320.0f, 260.0f, 1.0f);
+        label.Show(320.0f, 260.0f);
         labelLayer = 5;
         texts[0].SetTexture(GetLangText(LANG_VIEW_UNLOCKED_1));
         texts[0].ApplyAlign();
@@ -1340,7 +1340,7 @@ void NextWnd::Count() {
     if (timer >= 260) {
         state = STATE_OUTRO;
         timer = 0;
-        spr[0]->SetupAnim(0x11, 1, 0);
+        spr[0]->SetupAnim(0x11);
         spr[1]->alpha = 0.0f;
         label.SetColor(0xFFFFFF00);
         SetDigitColor(0xFFFFFF00);
@@ -1356,7 +1356,7 @@ void NextWnd::Update() {
         if (timer >= 10) {
             state = STATE_INTRO;
             timer = 0;
-            spr[0]->SetupAnim(0x12, 1, 0);
+            spr[0]->SetupAnim(0x12);
             spr[0]->alpha = 1.0f;
         }
         break;
@@ -1584,16 +1584,16 @@ void clGetCoinLine::Layout(float y) {
     }
     int h = value / 100 % 10;
     digits[2].resId = h != 0 ? (short)(h + RES_COIN_DIGIT_0) : RES_BLANK;
-    digits[2].Show(520.5f, y - 1.0f, 1.0f);
+    digits[2].Show(520.5f, y - 1.0f);
     int t = value / 10 % 10;
     unsigned char blank = 0;
     if (t == 0 && h == 0) {
         blank = 1;
     }
     digits[1].resId = !blank ? (short)(t + RES_COIN_DIGIT_0) : RES_BLANK;
-    digits[1].Show(552.5f, y - 1.0f, 1.0f);
+    digits[1].Show(552.5f, y - 1.0f);
     digits[0].resId = (short)(value % 10 + RES_COIN_DIGIT_0);
-    digits[0].Show(584.5f, y - 1.0f, 1.0f);
+    digits[0].Show(584.5f, y - 1.0f);
     if (flash == 1) {
         Flash(a);
         SetGlow(a);
@@ -1621,9 +1621,9 @@ clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
     label.Clear();
     label.resId = RES_MILEAGE_TOTAL;
     if (isEnglishVersion() == 0) {
-        label.Show(393.0f, 298.0f, 1.0f);
+        label.Show(393.0f, 298.0f);
     } else {
-        label.Show(377.0f, 284.0f, 1.0f);
+        label.Show(377.0f, 284.0f);
     }
 }
 void clCSSceneCoinMilage::StateLines() {
@@ -1921,22 +1921,22 @@ void NextWnd::Start(int n) {
         SetDigits();
         if (coinsLeft < 100) {
             if (isEnglishVersion() == 0) {
-                digits[0].Show(323.5f, 295.0f, 1.0f);
-                digits[1].Show(258.0f, 295.0f, 1.0f);
+                digits[0].Show(323.5f, 295.0f);
+                digits[1].Show(258.0f, 295.0f);
             } else {
-                digits[0].Show(282.5f, 198.0f, 1.0f);
-                digits[1].Show(217.5f, 198.0f, 1.0f);
+                digits[0].Show(282.5f, 198.0f);
+                digits[1].Show(217.5f, 198.0f);
             }
             digits[2].Clear();
             digits[2].resId = RES_BLANK;
         } else if (isEnglishVersion() == 0) {
-            digits[0].Show(344.5f, 295.0f, 1.0f);
-            digits[1].Show(289.5f, 295.0f, 1.0f);
-            digits[2].Show(234.5f, 295.0f, 1.0f);
+            digits[0].Show(344.5f, 295.0f);
+            digits[1].Show(289.5f, 295.0f);
+            digits[2].Show(234.5f, 295.0f);
         } else {
-            digits[0].Show(303.5f, 198.0f, 1.0f);
-            digits[1].Show(248.5f, 198.0f, 1.0f);
-            digits[2].Show(193.5f, 198.0f, 1.0f);
+            digits[0].Show(303.5f, 198.0f);
+            digits[1].Show(248.5f, 198.0f);
+            digits[2].Show(193.5f, 198.0f);
         }
     }
 }

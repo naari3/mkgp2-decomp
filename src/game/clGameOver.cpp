@@ -42,7 +42,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     ResCtrl res;
     res.mode = RESCTRL_TEV_COLOR;
     res.SetSize(640.0f, 480.0f);
-    res.Show(320.0f, 240.0f, 1.0f);
+    res.Show(320.0f, 240.0f);
     res.SetColor(0);
     fade = res.CreateHandle(5);
     SpriteHandle_SetActiveFlag(fade, 0);

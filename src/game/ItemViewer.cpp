@@ -194,7 +194,7 @@ void clItemViewer::Draw() {
     ResCtrl rc;
     rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f, 1.0f);
+    rc.Show(320.0f, 240.0f);
     rc.SetColor(Color_PackRGBA((int)(255.0f * color[0]), (int)(255.0f * color[1]), (int)(255.0f * color[2]), 0xFF));
     rc.DrawOnce(0);
     SpriteHandle_DrawSingleLayer(0);

@@ -118,7 +118,7 @@ struct PlayerData {
     /* round of the current cup and class is cleared: the round screens
      * offer the cleared rounds and the first one after them. */
     unsigned char RoundIsUnlocked(int round);
-    unsigned char HasItem(int id, unsigned char aliases);
+    unsigned char HasItem(int id, unsigned char aliases = 0);
     void SetLastKart(int kart);      /* lastKart, 0 outside 0..3 */
     void AddCoinMilage(int coins);   /* capped at 99999 */
 };

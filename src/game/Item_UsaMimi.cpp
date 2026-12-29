@@ -64,7 +64,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
         case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(0, 0.0f);
+                self->sprite.SetAnim(0);
                 Item_ShowFadingIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -125,7 +125,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnim(1, 0.0f);
+        self->sprite.SetAnim(1);
         Item_HitOnWithShadow(self);
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
@@ -151,7 +151,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         Item_HitOff(self);
         Item_SlowAndThrowUp(self, 0.6f, 2.0f);
-        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         Item_React(self, ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
@@ -170,7 +170,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_HitOff(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_KnockUp(self, 0.1f);
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -234,7 +234,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                     e->work.smoke.shade = SMOKE_FULL;
                 }
             }
-            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
             self->step++;
         }
         break;

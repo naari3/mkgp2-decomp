@@ -189,7 +189,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }

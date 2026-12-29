@@ -234,7 +234,7 @@ static void DrawParticles(Owner *o, float (*view)[4], int &i) {
             m[0][3] = p->pos.x;
             m[1][3] = p->pos.y;
             m[2][3] = p->pos.z;
-            o->model->SetColorAlphaOnly(p->alpha, 0);
+            o->model->SetColorAlphaOnly(p->alpha);
             ch.PushTransform(m);
         }
     }

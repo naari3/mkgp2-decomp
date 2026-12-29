@@ -174,7 +174,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_ApplyHitImpulse(self);
             Item_SlowAndThrowUp(self, 0.2f, 2.0f);
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -184,7 +184,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     if (self->CheckWallCollision(&wall)) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, HITFX_NONE);
-        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
@@ -261,7 +261,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 alias = ItemAlias_HitRemapLookup(self->kind);
                 RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), alias, 0);
                 self->DispatchHit(0, &self->position, state->target);
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 effect = DrawEffect_SpawnDirect(Effect_BombRing_Update);
                 if (effect != 0) {
                     Vec3_Copy(&effect->pos, &self->position);
@@ -275,7 +275,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 if (result == ITEMCOLL_DEFLECTED) {
                     RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(self));
                 }
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 break;
             case ITEMCOLL_NO_HIT:
                 Item_SetStep(self, MAME_FALL_OFF);

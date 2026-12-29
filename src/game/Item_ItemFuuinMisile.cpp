@@ -197,7 +197,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
@@ -237,7 +237,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 self->DispatchHit(0, &self->position, sub->target);
             }
             Vec pos = self->position;
-            SoundMgr_PlaySE_Positional(SE_SEAL_MISSILE_HIT, pos, 0);
+            SoundMgr_PlaySE_Positional(SE_SEAL_MISSILE_HIT, pos);
             self->step = ITEM_REBOUND_FADE;
             self->subStep = 0;
         }

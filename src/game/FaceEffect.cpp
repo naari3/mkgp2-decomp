@@ -475,7 +475,7 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
         ResCtrl r;
         r.Clear();
         r.resId = resId;
-        r.Show(px, py, 1.0f);
+        r.Show(px, py);
         r.SetScale(scale);
         r.DrawOnce(prio);
     }
@@ -639,7 +639,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         if (state == STATE_GLOW_IN) {
             r.Clear();
             r.resId = RES_CUTIN_POP_BURST;
-            r.Show(x + kGlowOffset[0], y + kGlowOffset[1], 1.0f);
+            r.Show(x + kGlowOffset[0], y + kGlowOffset[1]);
             r.SetScale(0.4f * glow + 0.8f);
             r.SetColor((unsigned int)(255.0f * glow) | 0xFFFFFF00);
             r.DrawOnce(4);
@@ -661,7 +661,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             s[0][0] = 0.05f;
             PSMTXConcat(s, m, m);
             model->SetAnimBinding(m, 0);
-            model->SetColorAlphaOnly(penAlpha, 0);
+            model->SetColorAlphaOnly(penAlpha);
             model->DriveAnimMatrix();
             model->RenderJObjTree(7);
         }
@@ -670,7 +670,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         float py2 = y;
         r.Clear();
         r.resId = kModeRes[mode];
-        r.Show(px2, py2, 1.0f);
+        r.Show(px2, py2);
         r.SetScale(scale);
         r.SetColor((unsigned int)(255.0f * alpha) | 0xFFFFFF00);
         r.DrawOnce(prio);

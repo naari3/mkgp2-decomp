@@ -129,7 +129,7 @@ static void Item_RarryX_Smoke(ItemObject *self) {
             e->scale = self->scale;
             e->work.driver = w->target;
         }
-        SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
         self->step++;
     case ITEM_STEP_RUN:
         self->scale -= 0.4f;
@@ -162,7 +162,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             self->scale = 0.0f;
             w->timers[0] = 900;
             self->sprite.castShadow = 1;
-            SoundMgr_PlaySE_Positional(SE_RARRY_X, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_RARRY_X, self->position);
             self->step++;
         case ITEM_STEP_RUN:
             break;
@@ -200,7 +200,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             Item_ReactToHit(self);
         } else if (self->RemoveHitEntry(w->timers[0], 0)) {
             Item_HitOff(self);
-            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
             self->FreeToPool();
         }
         break;

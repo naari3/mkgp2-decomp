@@ -19,10 +19,10 @@ static inline void ChallengeGame_WidenView(clCamera **scene)
 static inline void ChallengeGame_CreateHud(HudManager **hud)
 {
     *hud = new HudManager(0);
-    (*hud)->RegisterOverlay(HUD_TIMER, 0);
-    (*hud)->RegisterOverlay(HUD_UNUSED_17, 0);
-    (*hud)->RegisterOverlay(HUD_UNUSED_18, 0);
-    (*hud)->RegisterOverlay(HUD_UNUSED_14, 0);
+    (*hud)->RegisterOverlay(HUD_TIMER);
+    (*hud)->RegisterOverlay(HUD_UNUSED_17);
+    (*hud)->RegisterOverlay(HUD_UNUSED_18);
+    (*hud)->RegisterOverlay(HUD_UNUSED_14);
 }
 
 #endif

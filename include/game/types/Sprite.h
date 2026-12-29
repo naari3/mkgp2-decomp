@@ -47,7 +47,7 @@ struct Sprite {
     unsigned char IsRunning();
     unsigned char AdvanceAnim(float dt);
     short * FindParam(short key);
-    void SetupAnim(int id, unsigned char preload, short *params);
+    void SetupAnim(int id, unsigned char preload = 1, short *params = 0);
     int Release();
     int Preload();
     unsigned char Load(int id, unsigned char preload, short *params);

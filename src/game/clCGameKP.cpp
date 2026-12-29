@@ -275,7 +275,7 @@ inline void BlackShell::Draw() {
     }
     model->SetAnimBinding(mtx, 0);
     model->DriveAnimMatrix();
-    model->SetColorAlphaOnly(alpha, 0);
+    model->SetColorAlphaOnly(alpha);
     model->RenderJObjTree(7);
     effect->Draw();
 }
@@ -312,7 +312,7 @@ inline void KoopaFireball::Draw() {
         PSMTXRotRad(rot, 'X', MTXDegToRad(-45.0f));
         PSMTXConcat(m, rot, m);
         SetTranslation(m, flames[i].pos);
-        model->SetColorAlphaOnly(alpha, 0);
+        model->SetColorAlphaOnly(alpha);
         channel.PushTransform(m);
         scale = flames[i].scale * g_koopaFlameInnerScale;
         alpha = flames[i].alpha * g_koopaFlameInnerAlpha;
@@ -322,7 +322,7 @@ inline void KoopaFireball::Draw() {
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
         SetTranslation(m, flames[i].pos);
-        model->SetColorAlphaOnly(alpha, 0);
+        model->SetColorAlphaOnly(alpha);
         channel.PushTransform(m);
     }
 }

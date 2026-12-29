@@ -179,7 +179,7 @@ clFlowRoulette::clFlowRoulette() :
     ResCtrl local;
     local.Clear();
     local.resId = RES_ITEMINFO_HOW_TO_GET;
-    local.Show(320.0f, 360.0f, 1.0f);
+    local.Show(320.0f, 360.0f);
     sprite[0] = local.CreateHandle(5);
     if ((character = g_characterId) < 0 || character >= CHARA_COUNT) {
         character = 0;

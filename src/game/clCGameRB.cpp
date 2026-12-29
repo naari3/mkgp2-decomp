@@ -721,12 +721,12 @@ clCGameRB::clCGameRB() {
     ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);
     hud = new HudManager(participants);
-    hud->RegisterOverlay(HUD_TIMER, 0);
-    hud->RegisterOverlay(HUD_COURSE, 0);
-    hud->RegisterOverlay(HUD_RIVALS, 0);
-    hud->RegisterOverlay(HUD_UNUSED_17, 0);
-    hud->RegisterOverlay(HUD_UNUSED_18, 0);
-    hud->RegisterOverlay(HUD_UNUSED_14, 0);
+    hud->RegisterOverlay(HUD_TIMER);
+    hud->RegisterOverlay(HUD_COURSE);
+    hud->RegisterOverlay(HUD_RIVALS);
+    hud->RegisterOverlay(HUD_UNUSED_17);
+    hud->RegisterOverlay(HUD_UNUSED_18);
+    hud->RegisterOverlay(HUD_UNUSED_14);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;

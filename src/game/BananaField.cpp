@@ -228,7 +228,7 @@ void BananaField::Render() {
     }
     model->SetJObjRotationX(0.0f);
     model->SetJObjRotationZ(0.0f);
-    model->SetColorAlphaOnly(1.0f, 0);
+    model->SetColorAlphaOnly(1.0f);
     Banana *b = items;
     for (; b < items + count; b++) {
         if (b->state == BANANA_IDLE) {
@@ -242,7 +242,7 @@ void BananaField::Render() {
                                             b->pos.z);
             model->SetJObjRotationX(MTXDegToRad((5.0f * b->timer)) * LookupCos(b->angle));
             model->SetJObjRotationZ(MTXDegToRad((5.0f * b->timer)) * LookupSin(b->angle));
-            model->SetColorAlphaOnly(1.0f - 0.05f * b->timer, 0);
+            model->SetColorAlphaOnly(1.0f - 0.05f * b->timer);
             model->RenderJObjTree(7);
         }
     }

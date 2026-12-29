@@ -306,12 +306,12 @@ void clCSOrgKartModel::SetColor(float r, float gr, float b, float a) {
 
 void clCSOrgKartModel::SetAlpha(float a) {
     if (kart != 0) {
-        kart->SetColorAlphaOnly(a, 0);
-        tires->SetColorAlphaOnly(a, 0);
+        kart->SetColorAlphaOnly(a);
+        tires->SetColorAlphaOnly(a);
         if (driver != 0) {
-            driver->SetColorAlphaOnly(a, 0);
+            driver->SetColorAlphaOnly(a);
             if (pony != 0) {
-                pony->SetColorAlphaOnly(a, 0);
+                pony->SetColorAlphaOnly(a);
             }
         }
     }

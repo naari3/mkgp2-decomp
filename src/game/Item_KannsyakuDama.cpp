@@ -83,7 +83,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.SetJointVisibilityByName("kansaku_motion_80f_purple_joint", JOBJ_HIDDEN, 1);
         Item_BeginFadeIn(self);
-        self->sprite.SetAnim(1, 0.0f);
+        self->sprite.SetAnim(1);
         self->sprite.SetSpeed(0.0f);
         w->child = ItemObject_AllocItemSetEffect();
         if (w->child) {
@@ -176,7 +176,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
 /* Pops (Effect_Kansyakudama_Update, variant 1 on a kart) with
  * SE_KANSYAKUDAMA_POP and is gone. */
 static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
-    SoundMgr_PlaySE_Positional(SE_KANSYAKUDAMA_POP, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_KANSYAKUDAMA_POP, self->position);
     DrawEffect *e = DrawEffect_SpawnDirect(Effect_Kansyakudama_Update);
     if (e) {
         Vec3_Copy(&e->pos, &self->position);

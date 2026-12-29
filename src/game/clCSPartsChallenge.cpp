@@ -250,7 +250,7 @@ void clCSPartsChallenge::DrawTitle(float fade) {
     int len;
 
     Draw2D_SpriteScaledRGBA(obj, 320.0f, 373.0f, 1.25f, 1.0f, 1.0f, 1.0f, 1.0f, fade, RES_AWARD_BANNER, 0);
-    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, fade, RES_INVITE_LETTER, 0);
+    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, fade, RES_INVITE_LETTER);
     float letterGlow = 0.0f;
     if (letterTimer >= 90.0f) {
         letterTimer = 0.0f;
@@ -345,7 +345,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
     int alpha = (int)(255.0f * fade);
     ResCtrl rc;
     rc.resId = g_resultCupSpriteRes[cup - 1];
-    rc.Show(320.0f, 238.0f, 1.0f);
+    rc.Show(320.0f, 238.0f);
     rc.SetColor((unsigned char)alpha | 0xFFFFFF00);
     rc.DrawOnce(5);
     TextManager line0;

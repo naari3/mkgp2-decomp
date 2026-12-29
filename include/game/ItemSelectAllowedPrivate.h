@@ -33,7 +33,7 @@ static inline int SelectRoundItem(const int (*table)[4][3], int cup, int round, 
         if (item == ITEM_TARAI) replacement = ITEM_GOLD_TARAI;
         else if (item == ITEM_BANANA) replacement = ITEM_GOLD_BANANA;
         else if (item == ITEM_MIDORI_KOURA) replacement = ITEM_GOLD_KOURA;
-        if (replacement != 0 && player->HasItem(replacement, 0) == 1)
+        if (replacement != 0 && player->HasItem(replacement) == 1)
             item = replacement;
     }
     return item;

@@ -106,7 +106,7 @@ void Item_Tick_OnchiSpeaker(ItemObject *item) {
 
 /* Held/launch/homing state for the Onchi Speaker item. */
 static void PlayImpactSound(ItemObject *item) {
-    SoundMgr_PlaySE_Positional(SE_ITEM_HIT, item->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_HIT, item->position);
 }
 
 static void BounceSpeaker(ItemObject *item, Vec *wall) {

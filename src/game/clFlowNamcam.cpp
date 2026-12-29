@@ -330,7 +330,7 @@ void clFlowNamcam::Draw() {
     title->Draw();
     labels[selection]->Draw();
     icons[selection]->Draw();
-    SprSlot_Create(0x18dd, 5, 0, 0, 0);
+    SprSlot_Create(0x18dd, 5);
     SprSlot_SetPos(320.0f, 388.0f);
     SprSlot_Commit();
     if (ticks == 0 && complete == 0) {
@@ -356,7 +356,7 @@ void clFlowNamcam::Draw() {
         }
     }
     if (skip != 0) {
-        SprSlot_Create(RES_NAMCAM_CAMERA_UNAVAILABLE, 5, 0, 0, 0);
+        SprSlot_Create(RES_NAMCAM_CAMERA_UNAVAILABLE, 5);
         SprSlot_SetPos(320.0f, 160.0f);
         SprSlot_Commit();
     }

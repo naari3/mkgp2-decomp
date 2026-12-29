@@ -95,7 +95,7 @@ int clFlashViewer::Update() {
         }
     }
     if (changed) {
-        sprite->SetupAnim(animation, 1, 0);
+        sprite->SetupAnim(animation);
         sprite->SetLoop(1);
         dt = 0.0f;
     }

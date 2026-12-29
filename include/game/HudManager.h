@@ -72,7 +72,7 @@ struct HudManager {
     void SetSpeedPercent(float);
     void SetKartSpeed(float);
     void FrameUpdate();
-    void RegisterOverlay(int kind, unsigned char flag);
+    void RegisterOverlay(int kind, unsigned char flag = 0);
     void SetRacePosition(int pos);
     void SetTotalLaps(int laps);
     void SetCurrentLap(int lap);

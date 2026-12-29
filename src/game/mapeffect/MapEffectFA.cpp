@@ -284,7 +284,7 @@ void MapEffectFA::Draw() {
     g_mapEffectFASharedModel->SetJObjPositionVec(&this->position);
     g_mapEffectFASharedModel->SetJObjRotationY(yaw);
     g_mapEffectFASharedModel->SetJObjScaleXYZ(radius, radius, radius);
-    g_mapEffectFASharedModel->SetColorAlphaOnly(this->alpha, 0);
+    g_mapEffectFASharedModel->SetColorAlphaOnly(this->alpha);
     g_mapEffectFASharedModel->SetAnimFrame(phase);
     g_mapEffectFASharedModel->Exec();
     g_mapEffectFASharedModel->RenderJObjTree(7);

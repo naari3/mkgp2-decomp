@@ -1519,7 +1519,7 @@ static void RaceDrawLogo(float alpha) {
         c.mode = RESCTRL_TEV_COLOR;
         c.SetSize(w, h);
         c.SetColor(0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha));
-        c.Show(0.5f * w + 99.0f, 0.5f * h + 309.0f, 1.0f);
+        c.Show(0.5f * w + 99.0f, 0.5f * h + 309.0f);
         c.DrawOnce(6);
     }
 }
@@ -1674,19 +1674,19 @@ inline void clCSPartsNamcam::Update() {
     float y1 = 758.0f - 879.0f * u;
     float y2 = 876.0f - 1120.0f * u;
     if (japanese == 1) {
-        Draw2D_Sprite(0, 320.0f, 240.0f, 0x72, 0);
+        Draw2D_Sprite(0, 320.0f, 240.0f, 0x72);
         Draw2D_Sprite(0, x, 95.0f, 0x71, DRAW2D_ADD);
         Draw2D_Sprite(0, y1, 288.0f, 0x71, DRAW2D_ADD);
-        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x70, 0);
+        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x70);
     } else {
-        Draw2D_Sprite(0, 320.0f, 240.0f, 0x9, 0);
+        Draw2D_Sprite(0, 320.0f, 240.0f, 0x9);
         Draw2D_Sprite(0, x, 95.0f, 0x8, DRAW2D_ADD);
         Draw2D_Sprite(0, y1, 288.0f, 0x8, DRAW2D_ADD);
-        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x7, 0);
+        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x7);
     }
-    Draw2D_SpriteScaled(1, 320.0f, 144.0f, 0.75f, 0.75f, RES_NAMCAM_GUIDE_MARIO, 0);
+    Draw2D_SpriteScaled(1, 320.0f, 144.0f, 0.75f, 0.75f, RES_NAMCAM_GUIDE_MARIO);
     if (noCam) {
-        Draw2D_Sprite(1, 320.0f, 160.0f, RES_NAMCAM_CAMERA_UNAVAILABLE, 0);
+        Draw2D_Sprite(1, 320.0f, 160.0f, RES_NAMCAM_CAMERA_UNAVAILABLE);
     }
     cam = this->cam;
     if (cam != 0 && CameraAvailable_Get() && cam->active) {
@@ -2398,32 +2398,32 @@ inline void clCSPartsRanking::Update() {
         idR = RES_CREDITS;
         break;
     }
-    Draw2D_Sprite(0, 256.0f, 240.0f, idL, 0);
-    Draw2D_Sprite(0, 576.0f, 240.0f, idR, 0);
-    Draw2D_Sprite(0, 320.0f, 45.0f, RES_SEL_BAR_ORANGE, 0);
-    Draw2D_Sprite(0, 110.0f + slideL, 60.0f, course + RES_CARD_STAGE_MARIO, 0);
+    Draw2D_Sprite(0, 256.0f, 240.0f, idL);
+    Draw2D_Sprite(0, 576.0f, 240.0f, idR);
+    Draw2D_Sprite(0, 320.0f, 45.0f, RES_SEL_BAR_ORANGE);
+    Draw2D_Sprite(0, 110.0f + slideL, 60.0f, course + RES_CARD_STAGE_MARIO);
     if (isEnglishVersion() == 1) {
         Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "TIME ATTACK　RANKING");
     } else {
         Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "タイムアタック　ランキング");
     }
-    Draw2D_Sprite(0, 320.0f + slideL, 137.0f, RES_TITLE_LINE, 0);
-    Draw2D_Sprite(0, 144.0f + slideL, 127.0f, course * 2 + RES_SEL4_COURSE_NAME_0, 0);
-    Draw2D_Sprite(0, slideL + sx, 127.0f, RES_SEL4_RANK_1ST, 0);
-    Draw2D_Sprite(0, 101.0f + slideR, 157.0f, RES_SEL4_NORMAL, 0);
-    Draw2D_Sprite(0, 101.0f + slideR, 214.0f, RES_SEL4_REVERSE, 0);
-    Draw2D_Sprite(0, 320.0f + slideL, 317.0f, RES_TITLE_LINE, 0);
-    Draw2D_Sprite(0, 144.0f + slideL, 307.0f, course * 2 + RES_COURSE_LOGO_0, 0);
-    Draw2D_Sprite(0, slideL + sx, 307.0f, RES_SEL4_RANK_1ST, 0);
-    Draw2D_Sprite(0, 101.0f + slideR, 337.0f, RES_SEL4_NORMAL, 0);
-    Draw2D_Sprite(0, 101.0f + slideR, 394.0f, RES_SEL4_REVERSE, 0);
+    Draw2D_Sprite(0, 320.0f + slideL, 137.0f, RES_TITLE_LINE);
+    Draw2D_Sprite(0, 144.0f + slideL, 127.0f, course * 2 + RES_SEL4_COURSE_NAME_0);
+    Draw2D_Sprite(0, slideL + sx, 127.0f, RES_SEL4_RANK_1ST);
+    Draw2D_Sprite(0, 101.0f + slideR, 157.0f, RES_SEL4_NORMAL);
+    Draw2D_Sprite(0, 101.0f + slideR, 214.0f, RES_SEL4_REVERSE);
+    Draw2D_Sprite(0, 320.0f + slideL, 317.0f, RES_TITLE_LINE);
+    Draw2D_Sprite(0, 144.0f + slideL, 307.0f, course * 2 + RES_COURSE_LOGO_0);
+    Draw2D_Sprite(0, slideL + sx, 307.0f, RES_SEL4_RANK_1ST);
+    Draw2D_Sprite(0, 101.0f + slideR, 337.0f, RES_SEL4_NORMAL);
+    Draw2D_Sprite(0, 101.0f + slideR, 394.0f, RES_SEL4_REVERSE);
 
     time = TaRecord_GetTime_Indexed(0, 1, cup, 0, 0);
     e = TaRecord_GetEntry_Indexed(0, 1, cup, 0, 0);
     Draw2D_WTextF1(0, 68.0f + slideR, 180.0f, e->name);
-    Draw2D_Sprite(0, 209.0f + slideR, 177.0f, Chara_GetIconId(e->chara), 0);
+    Draw2D_Sprite(0, 209.0f + slideR, 177.0f, Chara_GetIconId(e->chara));
     for (i = 0; i < 8; i++) {
-        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 180.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0, 0);
+        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 180.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0);
     }
     if (db != 0) {
         name = db->GetTitleName(e->title, e->titleCount, e->chara, 0);
@@ -2437,27 +2437,27 @@ inline void clCSPartsRanking::Update() {
     }
 
     Draw2D_WTextF1(0, 68.0f + slideR, 236.0f, e->name);
-    Draw2D_Sprite(0, 209.0f + slideR, 233.0f, Chara_GetIconId(e->chara), 0);
+    Draw2D_Sprite(0, 209.0f + slideR, 233.0f, Chara_GetIconId(e->chara));
     for (i = 0; i < 8; i++) {
-        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 236.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0, 0);
+        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 236.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0);
     }
     TaDrawTitle(db, e, 422.0f + slideR, 240.0f);
 
     time = TaRecord_GetTime_Indexed(0, 1, cup, 1, 0);
     e = TaRecord_GetEntry_Indexed(0, 1, cup, 1, 0);
     Draw2D_WTextF1(0, 68.0f + slideR, 360.0f, e->name);
-    Draw2D_Sprite(0, 209.0f + slideR, 357.0f, Chara_GetIconId(e->chara), 0);
+    Draw2D_Sprite(0, 209.0f + slideR, 357.0f, Chara_GetIconId(e->chara));
     for (i = 0; i < 8; i++) {
-        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 360.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0, 0);
+        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 360.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0);
     }
     TaDrawTitle(db, e, 422.0f + slideR, 364.0f);
 
     time = TaRecord_GetTime_Indexed(0, 1, cup, 1, 1);
     e = TaRecord_GetEntry_Indexed(0, 1, cup, 1, 1);
     Draw2D_WTextF1(0, 68.0f + slideR, 416.0f, e->name);
-    Draw2D_Sprite(0, 209.0f + slideR, 412.0f, Chara_GetIconId(e->chara), 0);
+    Draw2D_Sprite(0, 209.0f + slideR, 412.0f, Chara_GetIconId(e->chara));
     for (i = 0; i < 8; i++) {
-        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 416.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0, 0);
+        Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 416.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0);
     }
     TaDrawTitle(db, e, 422.0f + slideR, 420.0f);
 
@@ -2497,10 +2497,10 @@ inline void clCSPartsTitle::Draw() {
             c.mode = RESCTRL_TEV_COLOR;
             c.SetSize(w, h);
             c.SetColor(0xFFFFFFFF);
-            c.Show(0.5f * w + 98.0f, 0.5f * h + 309.0f, 1.0f);
+            c.Show(0.5f * w + 98.0f, 0.5f * h + 309.0f);
             c.DrawOnce(6);
         }
-        Draw2D_SpriteAlpha(6, 49.0f, 445.5f, 1.0f, RES_TITLE_YEAR_2007_E, 0);
+        Draw2D_SpriteAlpha(6, 49.0f, 445.5f, 1.0f, RES_TITLE_YEAR_2007_E);
         SpriteHandle_DrawAllLayersThunk2();
         SprSlot_ClearAll();
         SpriteHandle_DrawSingleLayer(0);
@@ -2770,17 +2770,17 @@ inline void clCSPartsSales::Update() {
         float a = Saturate<float>((t - 1715.0f) / 5.0f, 0.0f, 1.0f);
         switch (variant) {
         case REGION_ENG_A:
-            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x55, 0);
-            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x56, 0);
+            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x55);
+            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x56);
             break;
         case REGION_ENG:
-            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_LOGO_E, 0);
-            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_STRIP_E, 0);
+            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_LOGO_E);
+            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_STRIP_E);
             break;
         default:
-            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_LOGO, 0);
-            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_STRIP, 0);
-            Draw2D_SpriteRGBA(0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a, RES_RANK_2ND, 0);
+            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_LOGO);
+            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_STRIP);
+            Draw2D_SpriteRGBA(0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a, RES_RANK_2ND);
             break;
         }
         arr->SetPos(280.0f, 16.0f);
@@ -3461,7 +3461,7 @@ void clCSPartsSales2::Draw() {
         if (a >= 1.0f) {
             a = 1.0f;
         }
-        Draw2D_SpriteAlpha(6, 49.0f, 445.5f, a, RES_TITLE_YEAR_2007_E, 0);
+        Draw2D_SpriteAlpha(6, 49.0f, 445.5f, a, RES_TITLE_YEAR_2007_E);
     }
     SpriteHandle_DrawSingleLayer(0);
     SpriteHandle_DrawSingleLayer(4);
@@ -3777,11 +3777,11 @@ void clCSPartsNamcam2::Update() {
     if (state == STATE_DONE) {
         return;
     }
-    Draw2D_Sprite(0, 320.0f, 240.0f, RES_AT_NAMCAM_FRAME, 0);
-    Draw2D_Sprite(5, 97.0f, 284.0f, RES_AT_NAMCAM_MARIO, 0);
-    Draw2D_Sprite(5, 544.0f, 284.0f, RES_AT_NAMCAM_PACMAN, 0);
+    Draw2D_Sprite(0, 320.0f, 240.0f, RES_AT_NAMCAM_FRAME);
+    Draw2D_Sprite(5, 97.0f, 284.0f, RES_AT_NAMCAM_MARIO);
+    Draw2D_Sprite(5, 544.0f, 284.0f, RES_AT_NAMCAM_PACMAN);
     if (logo) {
-        Draw2D_Sprite(6, 320.0f, 160.0f, RES_NAMCAM_CAMERA_UNAVAILABLE, 0);
+        Draw2D_Sprite(6, 320.0f, 160.0f, RES_NAMCAM_CAMERA_UNAVAILABLE);
     }
     SprSlot_ClearAll();
     if (banner != 0) {
@@ -3845,7 +3845,7 @@ void clCSPartsNamcam2::Update() {
         ResCtrl c;
         c.Clear();
         c.mode = RESCTRL_TEV_COLOR;
-        c.Show(320.0f, 240.0f, 1.0f);
+        c.Show(320.0f, 240.0f);
         c.SetSize(640.0f, 480.0f);
         c.SetColor((unsigned char)(255.0f * alpha));
         c.DrawOnce(7);
@@ -4186,11 +4186,11 @@ void clCSSceneAttract::Draw() {
         ServiceMode_UpdateScheduleGate();
         if (Backup_IsCardRwAvailable() && IsCardPlayAvailable() == 1) {
             if (!CardRwAvailable_Get() || CardRwOff_Get()) {
-                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, RES_CARD_ERROR_NO_PLAY, 0);
+                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, RES_CARD_ERROR_NO_PLAY);
             } else if (Sci2Card_IsDispenserEmpty()) {
-                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, RES_CARD_ERROR_NO_NEW_CARD, 0);
+                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, RES_CARD_ERROR_NO_NEW_CARD);
             } else {
-                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f, RES_CARD_ERROR_NO_NEW_CARD, 0);
+                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f, RES_CARD_ERROR_NO_NEW_CARD);
             }
         }
         SpriteHandle_DrawSingleLayer(0);

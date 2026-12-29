@@ -500,7 +500,7 @@ clFlowCCItem::clFlowCCItem() :
             float y;
             float x = kItemX[col];
             y = kItemY[row];
-            cards[i].Show(x, y, 1.0f);
+            cards[i].Show(x, y);
             for (int c = 0; c < 4; c++) {
                 cards[i].colors[c] = 0xC3CDF0FF;
             }
@@ -513,7 +513,7 @@ clFlowCCItem::clFlowCCItem() :
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
     rc.resId = RES_ITEMSEL_BAR;
-    rc.Show(320.0f, 154.0f, 1.0f);
+    rc.Show(320.0f, 154.0f);
     rc.SetScaleXY(1.2f, 1.0f);
     handle = rc.CreateHandle(4);
     for (i = 0; i < 8; i++) {
@@ -607,7 +607,7 @@ int clFlowCCItem::Update() {
             rc.blendSrc = GX_BL_ONE;
             rc.blendDst = GX_BL_ONE;
             rc.resId = RES_ITEMSEL_BAR;
-            rc.Show(320.0f, 154.0f, 1.0f);
+            rc.Show(320.0f, 154.0f);
             rc.SetScaleXY(1.2f, 1.0f);
             SpriteHandle_Destroy(handle);
             handle = rc.CreateHandle(6);
@@ -1066,7 +1066,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     {
         ResCtrl rc;
         rc.resId = RES_CARDINFO_WINDOW;
-        rc.Show(kGPHandlePos[0].x, kGPHandlePos[0].y, 1.0f);
+        rc.Show(kGPHandlePos[0].x, kGPHandlePos[0].y);
         handles[0] = rc.CreateHandle(4);
     }
     for (i = 0; i < 4; i++) {
@@ -1193,7 +1193,7 @@ void clFlowCCGP::Draw() {
     }
     ResCtrl rc;
     rc.resId = PlayerData_IsUraUnlocked(&g_playerData, cc) == 1 ? RES_CARDINFO_URA_STAR : RES_BLANK;
-    rc.Show(kGPHandlePos[1].x + slide, kGPHandlePos[1].y, 1.0f);
+    rc.Show(kGPHandlePos[1].x + slide, kGPHandlePos[1].y);
     rc.DrawOnce(4);
 }
 

@@ -540,7 +540,7 @@ extern "C" void CoinRows_Draw()
             HSD_JObjGetDObj(g_itemCoinModel->GetFirstChildJObj(0)), RENDER_XLU, 1);
         for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_ITEM) {
-                g_itemCoinModel->SetColorAlphaOnly(o->scale, 0);
+                g_itemCoinModel->SetColorAlphaOnly(o->scale);
                 ch.PushTransform(o->mtx);
             }
         }
@@ -550,7 +550,7 @@ extern "C" void CoinRows_Draw()
             HSD_JObjGetDObj(g_marioCoinModel->GetFirstChildJObj(0)), RENDER_XLU, 1);
         for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_MARIO) {
-                g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
+                g_marioCoinModel->SetColorAlphaOnly(o->scale);
                 ch.PushTransform(o->mtx);
             }
         }
@@ -560,7 +560,7 @@ extern "C" void CoinRows_Draw()
         GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0))), RENDER_XLU, 1);
         for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_MARIO) {
-                g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
+                g_marioCoinModel->SetColorAlphaOnly(o->scale);
                 ch.PushTransform(o->mtx);
             }
         }
@@ -586,7 +586,7 @@ extern "C" void CoinRows_Draw()
                         m *= sc;
                         m.SetTranslation(pos.x, pos.y, pos.z);
                         Mtx4x4_TransposeTo4x3(&m, mtx);
-                        g_coinSparkleModel->SetColorAlphaOnly(alpha, 0);
+                        g_coinSparkleModel->SetColorAlphaOnly(alpha);
                         ch.PushTransform(mtx);
                     }
                 }

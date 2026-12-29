@@ -119,7 +119,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->sprite.SetMatrixSourceEnabled(1);
-            item->sprite.SetAnim(0, 0.0f);
+            item->sprite.SetAnim(0);
             item->sprite.SetSpeed(2.0f);
             Item_BeginFadeIn(item);
             item->scale = 0.6f;
@@ -149,7 +149,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             Vec groundPos = item->position;
             ItemObject_GetGroundTypeAt(groundPos, &work->u14.groundY);
             work->u14.groundY = item->position.y - work->u14.groundY;
-            item->sprite.SetAnim(1, 0.0f);
+            item->sprite.SetAnim(1);
             item->sprite.SetSpeed(2.0f);
             work->timers[0] = 300;
             work->timers[1] = 0;
@@ -157,7 +157,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         }
         case ITEM_CHASE_WIND_UP:
             if (item->sprite.state == SPRITE_ANIM_DONE) {
-                item->sprite.SetAnim(2, 0.0f);
+                item->sprite.SetAnim(2);
                 item->sprite.SetSpeed(2.0f);
                 item->subStep++;
             }
@@ -186,9 +186,9 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             Item_HitOffKeepTarget(item, &work->target);
             Item_PopUp(item, 0.1f);
             Vec3_Copy(&item->position, &joint);
-            item->sprite.SetAnim(0, 0.0f);
+            item->sprite.SetAnim(0);
             item->sprite.SetSpeed(0.0f);
-            SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position);
             Item_React(item, ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -201,7 +201,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(item, &work->driver, &work->target);
             Vec3_Copy(&item->position, &joint);
-            item->sprite.SetAnim(0, 0.0f);
+            item->sprite.SetAnim(0);
             item->sprite.SetSpeed(0.0f);
             Item_React(item, ITEM_REACT_TETHER);
             return;
@@ -213,12 +213,12 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             Vec3_Copy(&item->position, &joint);
-            item->sprite.SetAnim(0, 0.0f);
+            item->sprite.SetAnim(0);
             item->sprite.SetSpeed(0.0f);
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(item, 0.2f);
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
-                SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position, 0);
+                SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position);
                 Item_React(item, ITEM_REACT_ITEM_HIT);
                 return;
             }
@@ -234,7 +234,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
                        &correction, &item->velocity);
             Vec3_Add_DestFirst(&item->position, &joint, &correction);
             Item_Stop(item);
-            item->sprite.SetAnim(0, 0.0f);
+            item->sprite.SetAnim(0);
             item->sprite.SetSpeed(0.0f);
             work->u14.angle = Vec3_ToYaw(&wallNormal);
             Item_SpawnHitBurstParticles(item, work, 1, work->u14.angle);
@@ -354,7 +354,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             if (0.03f < work->u18.step) {
                 work->u18.step = 0.03f;
             }
-            item->sprite.SetAnim(3, 0.0f);
+            item->sprite.SetAnim(3);
             item->sprite.SetSpeed(60.0f / (1.0f / work->u18.step));
             work->timers[1] = 0;
             work->timers[2] = 10;
@@ -418,7 +418,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             item->rotation.x = Mtx44_GetPitchOfPosZ(spriteMtx);
             item->rotation.y = Mtx44_GetYawOfPosZ(spriteMtx);
             item->rotation.z = 0.0f;
-            item->sprite.SetAnim(0, 0.0f);
+            item->sprite.SetAnim(0);
             item->sprite.SetSpeed(0.0f);
             Vec root;
             Mtx44_GetTranslation_RowMajor(&root, work->target->GetKartRootMtx());

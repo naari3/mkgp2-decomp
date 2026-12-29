@@ -1246,7 +1246,7 @@ inline void Hinoko::DrawHinoko() {
                     em[0][3] = embers[i].pos.x;
                     em[1][3] = embers[i].pos.y;
                     em[2][3] = embers[i].pos.z;
-                    model->SetColorAlphaOnly(embers[i].alpha, 0);
+                    model->SetColorAlphaOnly(embers[i].alpha);
                     ch.PushTransform(em);
                 }
             }
@@ -1531,7 +1531,7 @@ void clDNStartDino::Draw() {
                 m[0][3] = puffs[i].pos.x;
                 m[1][3] = puffs[i].pos.y;
                 m[2][3] = puffs[i].pos.z;
-                fire->SetColorAlphaOnly(puffs[i].alpha, 0);
+                fire->SetColorAlphaOnly(puffs[i].alpha);
                 ch.PushTransform(m);
             }
         }

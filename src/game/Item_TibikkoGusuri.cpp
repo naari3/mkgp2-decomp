@@ -61,7 +61,7 @@ static void Item_Explode(ItemObject *self) {
             e->work.smoke.shade = SMOKE_FULL;
         }
     }
-    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
     Item_Finish(self);
 }
 
@@ -239,7 +239,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 Vec3_Set(&e->work.offset, 0.5f, 1.0f, 1.0f);
                 e->work.smoke.shade = SMOKE_FULL;
             }
-            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
         }
         Item_Finish(self);
     }

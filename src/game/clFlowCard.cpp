@@ -98,7 +98,7 @@ typedef nsMenuUtil::clStringNode TextNode;
         ResCtrl rc;                                                     \
         rc.mode = RESCTRL_TEV_COLOR;                                    \
         rc.SetSize(640.0f, 480.0f);                         \
-        rc.Show(320.0f, 240.0f, 1.0f);              \
+        rc.Show(320.0f, 240.0f);              \
         rc.SetColor(0xFF);                                              \
         rc.DrawOnce(6);                                            \
         TextManager t;                                                  \
@@ -388,7 +388,7 @@ const float g_cardEntryCaptionSpacing[2] = { -4.0f, -2.5f };
 inline ResCtrl KeyLabel::MakeResCtrl() const {
     ResCtrl r;
     r.resId = res;
-    r.Show(x, y, 1.0f);
+    r.Show(x, y);
     return r;
 }
 

@@ -609,7 +609,7 @@ void NokoNoko::Draw() {
             blend, g_nokonokoModels[model]->GetRootJObj());
     }
     if (model == NOKO_MODEL_KNOCKED) {
-        g_nokonokoModels[model]->SetColorAlphaOnly(1.0f - frame / 60.0f, 0);
+        g_nokonokoModels[model]->SetColorAlphaOnly(1.0f - frame / 60.0f);
     }
     g_nokonokoModels[model]->SetJObjPositionVec(&pos);
     g_nokonokoModels[model]->SetJObjRotationY(yaw);

@@ -443,7 +443,7 @@ static void DrawBannerSprite(int id, float x, float y, unsigned int color) {
     ResCtrl ctrl;
     ctrl.Clear();
     ctrl.resId = id;
-    ctrl.Show(x, y, 1.0f);
+    ctrl.Show(x, y);
     ctrl.SetColor(color);
     ctrl.DrawOnce(6);
 }

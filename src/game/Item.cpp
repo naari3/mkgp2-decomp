@@ -266,7 +266,7 @@ int ItemObject::CheckCollision()
         switch (result) {
         case ITEMCOLL_BLOCKED:
             if (st->HasFlag(ITEMFX_SHIELD)) {
-                SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position, 0);
+                SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position);
             }
         case ITEMCOLL_DEFLECTED:
             if (st != 0) {
@@ -308,7 +308,7 @@ void ItemObject::ApplyEffectToTarget(KartDriver *target, int collision)
     switch (collision) {
     case ITEMCOLL_BLOCKED:
         if (bus->HasFlag(ITEMFX_SHIELD)) {
-            SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position, 0);
+            SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position);
         }
     case ITEMCOLL_DEFLECTED:
         if (bus != 0) {
@@ -750,9 +750,9 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
         e->sprite.flags = SPRITE_OWN_ANIM;
         e->sprite.SetMatrixSourceEnabled(1);
         if (e->variant == 0) {
-            e->sprite.SetAnim(1, 0.0f);
+            e->sprite.SetAnim(1);
         } else {
-            e->sprite.SetAnim(0, 0.0f);
+            e->sprite.SetAnim(0);
         }
         e->sprite.SetSpeed(1.3000001f);
         e->sprite.animated = 0;
@@ -1064,7 +1064,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
             Mtx44_TransformVec3(&effect->work.offset, inverseMatrix, position);
             effect->work.driver = common.driver;
         }
-        SoundMgr_PlaySE_Positional(SE_GROUND_EXPLOSION, position, 0);
+        SoundMgr_PlaySE_Positional(SE_GROUND_EXPLOSION, position);
     }
 }
 
@@ -1495,7 +1495,7 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     if (item == 0) {
         return;
     }
-    SoundMgr_PlaySE_Positional(sound, item->position, 0);
+    SoundMgr_PlaySE_Positional(sound, item->position);
     DrawEffect_WallHitFlash_Spawn(item->position, item->velocity, effect,
         normal);
     Vec3_ReflectKeepLength(&item->velocity, item->velocity, normal);

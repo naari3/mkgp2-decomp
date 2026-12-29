@@ -122,7 +122,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetAnim(0);
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -143,7 +143,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetAnim(1);
             w->fx[0] = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
             w->timers[0] = 900;
             w->timers[1] = 0;
@@ -205,7 +205,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     Item_Stop(self);
-                    self->sprite.SetAnim(2, 0.0f);
+                    self->sprite.SetAnim(2);
                     if (self->subStep == ITEM_TOSS_FLY) {
                         self->subStep = ITEM_TOSS_LANDED;
                     }

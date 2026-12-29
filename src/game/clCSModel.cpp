@@ -535,10 +535,10 @@ void clCSKartModel::SetAlpha(float a) {
     if (kart == 0 || driver == 0) {
         return;
     }
-    kart->SetColorAlphaOnly(a, 0);
-    tires->SetColorAlphaOnly(a, 0);
-    driver->SetColorAlphaOnly(a, 0);
+    kart->SetColorAlphaOnly(a);
+    tires->SetColorAlphaOnly(a);
+    driver->SetColorAlphaOnly(a);
     if (ponytail) {
-        ponytail->SetColorAlphaOnly(a, 0);
+        ponytail->SetColorAlphaOnly(a);
     }
 }

@@ -205,7 +205,7 @@ static void ResetDesc(ResCtrl *rc) {
 }
 inline void TimerDisplay::CreateDigit(ResCtrl &desc, int i, int resId) {
     desc.resId = resId;
-    desc.Show(g_jumpDistanceHudPos[i].x, g_jumpDistanceHudPos[i].y, 1.0f);
+    desc.Show(g_jumpDistanceHudPos[i].x, g_jumpDistanceHudPos[i].y);
     desc.scaleY = desc.scaleX = 0.7f;
     digits[i] = desc.CreateHandle(4);
 }
@@ -217,17 +217,17 @@ inline TimerDisplay::TimerDisplay(int input) {
     slide = 0.0f;
     ResCtrl desc;
     desc.resId = RES_DN_DISTANCE_PANEL;
-    desc.Show(g_jumpDistanceHudPos[0].x, g_jumpDistanceHudPos[0].y, 1.0f);
+    desc.Show(g_jumpDistanceHudPos[0].x, g_jumpDistanceHudPos[0].y);
     digits[0] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = RES_BLANK;
-    desc.Show(g_jumpDistanceHudPos[1].x, g_jumpDistanceHudPos[1].y, 1.0f);
+    desc.Show(g_jumpDistanceHudPos[1].x, g_jumpDistanceHudPos[1].y);
     digits[1] = desc.CreateHandle(4);
-    desc.Show(g_jumpDistanceHudPos[2].x, g_jumpDistanceHudPos[2].y, 1.0f);
+    desc.Show(g_jumpDistanceHudPos[2].x, g_jumpDistanceHudPos[2].y);
     digits[2] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = RES_DN_DISTANCE_DIGIT_0;
-    desc.Show(g_jumpDistanceHudPos[3].x, g_jumpDistanceHudPos[3].y, 1.0f);
+    desc.Show(g_jumpDistanceHudPos[3].x, g_jumpDistanceHudPos[3].y);
     digits[3] = desc.CreateHandle(4);
     int digit = (input / 100) % 10;
     ResetDesc(&desc);

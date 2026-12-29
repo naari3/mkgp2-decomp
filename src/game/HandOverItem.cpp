@@ -195,7 +195,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
                     sub->u14.angle = 1.0f;
                     sub->takerState = sub->target->CancelItem();
                     self->DispatchHit(0, &self->position, sub->target);
-                    SoundMgr_PlaySE_Positional(SE_HAND_OVER, self->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_HAND_OVER, self->position);
                     self->subStep++;
                     self->mode = ITEM_STEP_SETUP;
                 }

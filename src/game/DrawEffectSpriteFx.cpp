@@ -359,7 +359,7 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitBillboard(ITEMMODEL_IT_W_04_EFFECT);
         self->sprite.flags = SPRITE_ALWAYS_VISIBLE;
-        self->sprite.SetAnim(3, 0.0f);
+        self->sprite.SetAnim(3);
         Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
         self->velocity.y = g_risingTextVelocityY;
         self->scale = 0.0f;
@@ -1116,7 +1116,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_02_RABBIT_JUMP);
-        self->sprite.SetAnim(1, 0.0f);
+        self->sprite.SetAnim(1);
         self->sprite.SetJointVisibilityByName("item_carrot_1_joint", JOBJ_HIDDEN, 1);
         self->sprite.SetMatrixSourceEnabled(1);
         self->common.timers[0] = 600;
@@ -1649,7 +1649,7 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
 
             movie.Clear();
             movie.resId = g_fireMovieFrames[0];
-            movie.Show(320.0f, 240.0f, 1.0f);
+            movie.Show(320.0f, 240.0f);
             movie.SetScale(2.0f);
             movie.blendMode = 1;
             movie.blendSrc = 4;
@@ -1661,7 +1661,7 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
             ResCtrl overlay;
             overlay.Clear();
             overlay.mode = RESCTRL_TEV_COLOR;
-            overlay.Show(320.0f, 240.0f, 1.0f);
+            overlay.Show(320.0f, 240.0f);
             overlay.SetSize(640.0f, 480.0f);
             overlay.SetColor(0);
             self->work.handle[1] = overlay.CreateHandle(0);
@@ -1714,7 +1714,7 @@ static void FadeToBlack(DrawEffect *self) {
         ResCtrl r;
         r.Clear();
         r.mode = RESCTRL_TEV_COLOR;
-        r.Show(320.0f, 240.0f, 1.0f);
+        r.Show(320.0f, 240.0f);
         r.SetSize(640.0f, 480.0f);
         r.SetColor(0);
         self->work.handle[0] = r.CreateHandle(0);

@@ -214,7 +214,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 self->rotation.y = DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity);
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }

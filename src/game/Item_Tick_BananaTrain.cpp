@@ -44,7 +44,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_95);
         self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.SetAnim(3, 0.0f);
+        self->sprite.SetAnim(3);
         self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.animated = 0;
         for (i = 0; i < TRIPLE_ITEMS; i++) {

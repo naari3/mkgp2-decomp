@@ -361,31 +361,31 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
     for (unsigned int i = 0; i < length; ++i, ++text) {
         if (!*text) return;
         if (*text == 'i') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_SMALL_I, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_SMALL_I);
         } else if (*text >= 'A' && *text <= 'Z') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, *text + (RES_ENDING_FONT_A - 'A'), 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, *text + (RES_ENDING_FONT_A - 'A'));
         } else if (*text >= 'a' && *text <= 'z') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, *text + (RES_ENDING_FONT_A - 'a'), 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, *text + (RES_ENDING_FONT_A - 'a'));
         } else if (*text == '.') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_DOT, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_DOT);
         } else if (*text == '<') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_LEFT_QUOTE, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_LEFT_QUOTE);
         } else if (*text == '>') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_RIGHT_QUOTE, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_RIGHT_QUOTE);
         } else if (*text == '(') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_LEFT_PAREN, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_LEFT_PAREN);
         } else if (*text == ')') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_RIGHT_PAREN, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_RIGHT_PAREN);
         } else if (*text == '2') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_2, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_2);
         } else if (*text == '?') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_COPYRIGHT, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_COPYRIGHT);
         } else if (*text == '+') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_PLUS, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_PLUS);
         } else if (*text == '-') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_MINUS, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_MINUS);
         } else if (*text == '&') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_AMPERSAND, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_AMPERSAND);
         }
     }
 }
@@ -442,13 +442,13 @@ void clStaffrollTask::Update() {
             fade = 0.0f;
         }
         if (region != REGION_JPN) {
-            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, RES_ED_PRODUCED_BY_BNG_E, 0);
-            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, RES_ED_TRADEMARKS_E, 0);
-            Draw2D_SpriteAlpha(5, 96.0f, 418.0f + a, 1.0f, RES_ED_YEAR_2007_E, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, RES_ED_PRODUCED_BY_BNG_E);
+            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, RES_ED_TRADEMARKS_E);
+            Draw2D_SpriteAlpha(5, 96.0f, 418.0f + a, 1.0f, RES_ED_YEAR_2007_E);
         } else {
-            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, RES_ED_PRODUCED_BY_BNG, 0);
-            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, RES_ED_TRADEMARKS, 0);
-            Draw2D_SpriteScaledAlpha(5, 100.5f, 419.5f + a, 1.05f, 1.0f, 1.0f, RES_ED_YEAR_2007_E, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, RES_ED_PRODUCED_BY_BNG);
+            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, RES_ED_TRADEMARKS);
+            Draw2D_SpriteScaledAlpha(5, 100.5f, 419.5f + a, 1.05f, 1.0f, 1.0f, RES_ED_YEAR_2007_E);
         }
     }
     if ((GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM) ||
@@ -522,14 +522,14 @@ clStaffrollTask::clStaffrollTask(int cup) {
     flakes = new ResultFlakes;
     backdrop.mode = RESCTRL_TEV_COLOR;
     backdrop.SetSize(370.0f, 38.0f);
-    backdrop.Show(455.0f, 322.0f, 1.0f);
+    backdrop.Show(455.0f, 322.0f);
     backdrop.colors[1] = 0;
     backdrop.colors[2] = 0;
     backdrop.colors[0] = 0xff;
     backdrop.colors[3] = 0xff;
     fadeQuad.mode = RESCTRL_TEV_COLOR;
     fadeQuad.SetSize(640.0f, 480.0f);
-    fadeQuad.Show(320.0f, 240.0f, 1.0f);
+    fadeQuad.Show(320.0f, 240.0f);
     fadeQuad.SetColor(0);
     for (int i = 0; i < 13; i++) {
         PreloadResource(g_resultFrameAnimBase[half] + i);
@@ -559,7 +559,7 @@ void GXDrawDone();
 }
 inline clMessageTask::clMessageTask(int i) :
     idx(i), timer(0), phase(0), done(0), sprite(new Sprite(0x99, 1, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 0.0f)) {
-    message.Show(320.0f, 240.0f, 1.0f);
+    message.Show(320.0f, 240.0f);
     if (idx % 2 == 0) {
         message.resId = RES_ENDING_URA_CUP;
         SoundMgr_Play(SE_RESULT_MESSAGE_1);
@@ -583,11 +583,11 @@ inline clAccoladeTask::clAccoladeTask(int i) {
     sprite = new Sprite(EndingIntroSpriteIds[i], 1, 0);
     dim.mode = RESCTRL_TEV_COLOR;
     dim.SetSize(640.0f, 480.0f);
-    dim.Show(320.0f, 240.0f, 1.0f);
+    dim.Show(320.0f, 240.0f);
     dim.SetColor(0);
     fade.mode = RESCTRL_TEV_COLOR;
     fade.SetSize(640.0f, 480.0f);
-    fade.Show(320.0f, 240.0f, 1.0f);
+    fade.Show(320.0f, 240.0f);
     fade.SetColor(0xff);
 }
 /* Run the tasks of the ending one after another (see types/clCSSceneEnding.h). */

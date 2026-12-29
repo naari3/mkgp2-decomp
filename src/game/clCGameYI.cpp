@@ -361,13 +361,13 @@ extern "C" const Vec2 g_coinChallengeHudPos[9] = {
 
 inline void CoinIcons::CreateIcon(ResCtrl &rc, int i, int resId) {
     rc.resId = resId;
-    rc.Show(g_coinChallengeHudPos[i].x, g_coinChallengeHudPos[i].y, 1.0f);
+    rc.Show(g_coinChallengeHudPos[i].x, g_coinChallengeHudPos[i].y);
     icons[i] = rc.CreateHandle(0);
 }
 
 inline void CoinIcons::CreateScaledIcon(ResCtrl &rc, int i, int resId, float scale) {
     rc.resId = resId;
-    rc.Show(g_coinChallengeHudPos[i].x, g_coinChallengeHudPos[i].y, 1.0f);
+    rc.Show(g_coinChallengeHudPos[i].x, g_coinChallengeHudPos[i].y);
     rc.SetScale(scale);
     icons[i] = rc.CreateHandle(0);
 }

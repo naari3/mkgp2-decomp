@@ -150,7 +150,7 @@ void clDNStartCamera::Draw() {
             m[0][3] = flashes[i].fp.owner->pos.x;
             m[1][3] = flashes[i].fp.owner->pos.y;
             m[2][3] = flashes[i].fp.owner->pos.z;
-            flash->SetColorAlphaOnly(flashes[i].fp.alpha, 0);
+            flash->SetColorAlphaOnly(flashes[i].fp.alpha);
             ch.PushTransform(m);
         }
     }

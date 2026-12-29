@@ -99,7 +99,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
                 } else {
                     self->common.timers[0] = 600;
                 }
-                SoundMgr_PlaySE_Positional(SE_HIGH_BEAM, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_HIGH_BEAM, self->position);
                 self->subStep++;
             case HIGHBEAM_MOUNT:
                 self->common.u14.tether += 0.1f;
@@ -418,7 +418,7 @@ void Item_Tick_Onara(ItemObject *self) {
                 glow->work.driver = self->common.driver;
             }
             Mtx44_GetTranslation_RowMajor(&pos, self->common.driver->GetKartRootMtx());
-            SoundMgr_PlaySE_Positional(SE_ONARA, pos, 0);
+            SoundMgr_PlaySE_Positional(SE_ONARA, pos);
             self->common.timers[0] = 10;
             self->state++;
         }

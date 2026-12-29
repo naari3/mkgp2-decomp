@@ -166,7 +166,7 @@ void clKPThunder::Draw() {
                 thunder->RenderJObjTree(7);
                 unsigned char alpha = alphaA > alphaB ? alphaA : alphaB;
                 float opacity = (float)alpha / 255.0f;
-                volcano->SetColorAlphaOnly(opacity, 0);
+                volcano->SetColorAlphaOnly(opacity);
                 volcano->RenderJObjTree(7);
             }
         }

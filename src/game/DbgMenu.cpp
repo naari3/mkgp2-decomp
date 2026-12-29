@@ -360,7 +360,7 @@ public:
         ResCtrl r;
         r.Clear();
         r.resId = RES_SEL_SPARKLE;
-        r.Show(320.0f, 240.0f, 1.0f);
+        r.Show(320.0f, 240.0f);
         r.CreateHandle(0);
     }
 };
@@ -806,7 +806,7 @@ unsigned char clHidaka_test00::Update() {
     ResCtrl r;
     r.Clear();
     r.resId = g_dbgSprMng2TestResId;
-    r.Show(320.0f, 240.0f, 1.0f);
+    r.Show(320.0f, 240.0f);
     r.DrawOnce(1);
     return 0;
 }
@@ -827,11 +827,11 @@ unsigned char clHidaka_test01::Update() {
     ResCtrl r;
     r.Clear();
     r.resId = RES_CP_DEMO_PRIZE;
-    r.Show(150.0f, 240.0f, 1.0f);
+    r.Show(150.0f, 240.0f);
     r.DrawOnce(0);
     r.Clear();
     r.resId = RES_RESULT_LAUREL;
-    r.Show(300.0f, 240.0f, 1.0f);
+    r.Show(300.0f, 240.0f);
     r.DrawOnce(0);
     return 0;
 }
@@ -1361,7 +1361,7 @@ void clHidaka_test05::Draw() {
     DbgScene_Setup2D();
     ResCtrl r;
     r.Clear();
-    r.Show(0.0f, 0.0f, 1.0f);
+    r.Show(0.0f, 0.0f);
     g_dbgJoutyuuPalette[0].DrawTexturedQuad(&r, 0);
 }
 
@@ -1524,7 +1524,7 @@ unsigned char clHidaka_test11::Update() {
             ResCtrl r;
             r.Clear();
             r.resId = g_scrollListEntries[i].id;
-            r.Show(g_scrollListEntries[i].x, g_scrollListY + g_scrollListEntries[i].y, 1.0f);
+            r.Show(g_scrollListEntries[i].x, g_scrollListY + g_scrollListEntries[i].y);
             r.rotation = g_scrollListEntries[i].w;
             r.DrawOnce(7);
         }
@@ -1548,13 +1548,13 @@ unsigned char clHidaka_test12::Update() {
         return 1;
     }
     if (flags & 1) {
-        Draw2D_SpriteAlpha(0, 113.0f, 374.0f, 1.0f, RES_AWARD_PRIZE_WREATH, 0);
+        Draw2D_SpriteAlpha(0, 113.0f, 374.0f, 1.0f, RES_AWARD_PRIZE_WREATH);
         model->SetAlpha(1.0f);
         PreviewModel_Queue(model, 7);
     }
     if (flags & 2) {
-        Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, RES_AWARD_PRIZE_WREATH, 0);
-        Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, Item_GetIconSprite(item), 0);
+        Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, RES_AWARD_PRIZE_WREATH);
+        Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, Item_GetIconSprite(item));
     }
     return 0;
 }

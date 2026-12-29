@@ -35,7 +35,7 @@ static void NamCamDrawBorders() {
     ResCtrl rc;
     rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f, 1.0f);
+    rc.Show(320.0f, 240.0f);
     rc.SetColor(0x1BFFFF);
     rc.DrawOnce(0);
     const Vec2 *a = kNamCamBorderA;
@@ -45,14 +45,14 @@ static void NamCamDrawBorders() {
         rc.resId = RES_NAMCAM_BG_TALL;
         float firstX = a->x;
         float firstY = a->y;
-        rc.Show(firstX, firstY, 1.0f);
+        rc.Show(firstX, firstY);
         rc.DrawOnce(0);
         rc.Clear();
         rc.resId = RES_NAMCAM_BG_SQUARE;
         float y;
         float x = b->x;
         y = b->y;
-        rc.Show(x, y, 1.0f);
+        rc.Show(x, y);
         rc.DrawOnce(0);
     }
 }
@@ -147,7 +147,7 @@ clEzNamCamCount::~clEzNamCamCount() {}
 void clEzNamCamCount::Update() {
     ResCtrl rc;
     rc.resId = digit + RES_NAMCAM_DIGIT_0;
-    rc.Show(x, y, 1.0f);
+    rc.Show(x, y);
     rc.SetColor(0xFFFFFF00 | (unsigned char)fade->Value());
     rc.SetScale(scale->Value());
     rc.DrawOnce(layer);
@@ -256,7 +256,7 @@ void clEzNamCam2::DrawLabels() {
         role = ((signed char *)SyncSlot_GetRecv())[player + 0x11];
     rc.Clear();
     rc.resId = kNamCamIcons[this->player][role];
-    rc.Show(320.0f, 144.0f, 1.0f);
+    rc.Show(320.0f, 144.0f);
     rc.SetScale(0.75f);
     rc.DrawOnce(1);
     rc.Clear();
@@ -264,18 +264,18 @@ void clEzNamCam2::DrawLabels() {
     int resource = RES_NAMCAM_FACE_LABEL_E;
     if (!english) resource = RES_NAMCAM_FACE_LABEL;
     rc.resId = resource;
-    rc.Show(kNamCamLabels[0].x, kNamCamLabels[0].y, 1.0f);
+    rc.Show(kNamCamLabels[0].x, kNamCamLabels[0].y);
     rc.DrawOnce(1);
     rc.Clear();
     if (isEnglishVersion() == 0) resource = kNamCamPlayerLabels[player].jp;
     else resource = kNamCamPlayerLabels[player].en;
     rc.resId = resource;
-    rc.Show(kNamCamLabels[1].x, kNamCamLabels[1].y, 1.0f);
+    rc.Show(kNamCamLabels[1].x, kNamCamLabels[1].y);
     rc.DrawOnce(1);
     rc.Clear();
     if (isEnglishVersion() == 0) rc.resId = kNamCamModes[this->player].jp;
     else rc.resId = kNamCamModes[this->player].en;
-    rc.Show(kNamCamModePos[0], kNamCamModePos[1], 1.0f);
+    rc.Show(kNamCamModePos[0], kNamCamModePos[1]);
     rc.DrawOnce(1);
     TextRenderer::GetInstance()->Draw(text, 1);
 }
@@ -518,7 +518,7 @@ void clEzNamCam2::Update() {
     overlay.Clear();
     overlay.mode = RESCTRL_TEV_COLOR;
     overlay.SetSize(640.0f, 480.0f);
-    overlay.Show(320.0f, 240.0f, 1.0f);
+    overlay.Show(320.0f, 240.0f);
     overlay.SetColor(color);
     overlay.DrawOnce(7);
 }
@@ -583,7 +583,7 @@ clEzNamCamDebug::clEzNamCamDebug(int player) : clNamcamMenuInterface(player) {
 void clEzNamCamDebug::Draw() {
     ResCtrl rc;
     rc.resId = kNamCamIcons[player][0];
-    rc.Show(320.0f, 144.0f, 1.0f);
+    rc.Show(320.0f, 144.0f);
     rc.SetScale(0.75f);
     rc.DrawOnce(1);
     OverlayText(0, 0, 0, "PHOTO SCALE = %7.3f％", g_namCamFrameScale);
@@ -596,13 +596,13 @@ void clEzNamCamDebug::Update() {
     NamCamDrawBorders();
     ResCtrl rc;
     rc.resId = RES_NAMCAM_UNAVAILABLE;
-    rc.Show(320.0f, 160.0f, 1.0f);
+    rc.Show(320.0f, 160.0f);
     rc.DrawOnce(1);
     rc.Clear();
     rc.resId = RES_NAMCAM_FACE_LABEL;
     rc.Show(320.0f, 144.0f, 0.0f);
     rc.DrawOnce(1);
     rc.Clear();
-    rc.Show(g_namCamPhotoPosX, g_namCamPhotoPosY, 1.0f);
+    rc.Show(g_namCamPhotoPosX, g_namCamPhotoPosY);
     rc.DrawOnce(1);
 }

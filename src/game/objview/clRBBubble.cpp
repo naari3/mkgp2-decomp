@@ -271,7 +271,7 @@ void clRBBubble::Draw() {
                 m[0][3] = p->offset * inv[0][0] + p->pos.x;
                 m[1][3] = p->pos.y;
                 m[2][3] = p->offset * inv[2][0] + p->pos.z;
-                models[i]->SetColorAlphaOnly(p->alpha, 0);
+                models[i]->SetColorAlphaOnly(p->alpha);
                 ch.PushTransform(m);
             }
         }

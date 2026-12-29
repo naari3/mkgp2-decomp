@@ -39,7 +39,7 @@ inline void SpriteSlot::StartFirstAnim() {
     animated = 1;
     alpha = 1.0f;
     Vec3_Set((Vec *)&r, 1.0f, 1.0f, 1.0f);
-    SetAnim(0, 0.0f);
+    SetAnim(0);
 }
 
 /* Initialize the sprite slot with model modelIndex (g_itemDescriptorTable)
@@ -93,7 +93,7 @@ void SpriteSlot::AdvanceFrame() {
         }
         break;
     case SPRITE_ANIM_WRAP:
-        SetAnim(anim, 0.0f);
+        SetAnim(anim);
         break;
     }
     if (animated) {

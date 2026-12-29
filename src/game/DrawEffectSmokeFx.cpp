@@ -580,7 +580,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
         self->scale = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, 0.0f, 0.0f);
         self->work.splash.t = 0.0f;
-        SoundMgr_PlaySE_Positional(SE_OIL_SPREAD, self->pos, 0);
+        SoundMgr_PlaySE_Positional(SE_OIL_SPREAD, self->pos);
         self->state++;
         dirty = 1;
     case DRAWEFFECT_STATE_RUN:

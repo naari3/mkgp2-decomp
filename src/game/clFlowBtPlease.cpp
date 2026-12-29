@@ -197,7 +197,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     }
     ResCtrl ctrl;
     ctrl.resId = resource;
-    ctrl.Show(labelPos[3][0] + tracks[3].value, y + labelPos[3][1], 1.0f);
+    ctrl.Show(labelPos[3][0] + tracks[3].value, y + labelPos[3][1]);
     if (noPhoto == 0) {
         ctrl.SetScaleXY(g_faceIconScaleX, g_faceIconScaleY);
     }
@@ -205,7 +205,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     if (labelB >= 0) {
         ctrl.Clear();
         ctrl.resId = labelB;
-        ctrl.Show(labelPos[3][0] + tracks[3].value, y + labelPos[3][1], 1.0f);
+        ctrl.Show(labelPos[3][0] + tracks[3].value, y + labelPos[3][1]);
         ctrl.SetScaleXY(310.0f / 450.0f, 380.0f / 545.0f);
         ctrl.DrawOnce(6);
     }
@@ -216,7 +216,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
         if (emblemLabel == 0) {
             offset = 10.0f * (310.0f / 450.0f);
         }
-        ctrl.Show(labelPos[3][0] + tracks[3].value, (y + labelPos[3][1]) - offset, 1.0f);
+        ctrl.Show(labelPos[3][0] + tracks[3].value, (y + labelPos[3][1]) - offset);
         ctrl.SetScale(310.0f / 450.0f);
         ctrl.DrawOnce(6);
     }

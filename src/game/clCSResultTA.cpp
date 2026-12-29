@@ -55,7 +55,7 @@ inline void clCSResultTA::DrawRank(float alpha) {
     LUT_Sin12Bit(3.0f * blinkT);
     if (slideT > 10.0f) {
         t = 1.0f - Saturate<float>((slideT - 10.0f) / 25.0f, 0.0f, 1.0f);
-        Draw2D_SpriteRGBA(layer, 173.0f - 320.0f * t, 112.0f, 1.0f, 1.0f, 1.0f, alpha, RES_RESULT_TIME, 0);
+        Draw2D_SpriteRGBA(layer, 173.0f - 320.0f * t, 112.0f, 1.0f, 1.0f, 1.0f, alpha, RES_RESULT_TIME);
     }
     for (int i = 0; i < 9; i++) {
         if (!(slideT < 10.0f + 2.0f * (float)i)) {
@@ -208,7 +208,7 @@ void clCSResultTA::Update() {
         } else if (t < 30.0f) {
             x += -20.0f + 21.0f * (t - 25.0f) / 5.0f;
         }
-        Draw2D_Sprite(layer, x, 60.0f, RES_TITLE_ENTER_NAME, 0);
+        Draw2D_Sprite(layer, x, 60.0f, RES_TITLE_ENTER_NAME);
         unused6C = 0;
         TaEntry *e = TaRecord_GetEntry_Current(rank);
         wcscpy((unsigned short *)e, (const unsigned short *)name);
@@ -240,7 +240,7 @@ void clCSResultTA::Update() {
         } else {
             x = -356.0f;
         }
-        Draw2D_Sprite(layer, x, 60.0f, RES_TITLE_ENTER_NAME, 0);
+        Draw2D_Sprite(layer, x, 60.0f, RES_TITLE_ENTER_NAME);
         if (timer > 20.0f) {
             state = STATE_WAIT;
             timer = 0.0f;

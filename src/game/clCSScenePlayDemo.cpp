@@ -263,13 +263,13 @@ DemoRace::DemoRace(int demo, int record) {
     (g_carObjects[0])->itemSelect = select;
     g_carObjects[0]->GetDriver()->itemSelect = g_itemSelects[0];
     if (g_itemChoiceMode == 1) {
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0], 1);
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1], 1);
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2], 1);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0]);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1]);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2]);
     } else {
-        g_itemSelects[0]->AddSlotItem(ITEM_MIDORI_KOURA, 1);
-        g_itemSelects[0]->AddSlotItem(ITEM_TERESA, 1);
-        g_itemSelects[0]->AddSlotItem(ITEM_BANANA, 1);
+        g_itemSelects[0]->AddSlotItem(ITEM_MIDORI_KOURA);
+        g_itemSelects[0]->AddSlotItem(ITEM_TERESA);
+        g_itemSelects[0]->AddSlotItem(ITEM_BANANA);
     }
     g_raceEnded = 0;
     g_finalRacePosition = 6;

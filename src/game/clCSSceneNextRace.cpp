@@ -255,7 +255,7 @@ clCSSceneNextRace::~clCSSceneNextRace() {
  * the item the winner gets (its icon, a plus for the special items from 159,
  * and its name in its class colour). */
 static void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
-    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(s->cup, s->course, s->variant), 0);
+    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(s->cup, s->course, s->variant));
     Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(s->round, -1),
                        Course_GetName(s->cup, s->course, -1));
     if (s->cardRw && s->item != 0) {
@@ -263,9 +263,9 @@ static void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
         int descriptor = Item_GetTier(s->item);
         Item_GetOverlayIcon(s->item);
         ItemClassColor *color = ItemClass_GetColor(descriptor);
-        Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetIconSprite(s->item), 0);
+        Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetIconSprite(s->item));
         if (special) {
-            Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, RES_CARD_PLUS, 0);
+            Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, RES_CARD_PLUS);
         }
         Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, GetLangText(LANG_WINNERS_PRIZE));
         if (color) {
@@ -292,7 +292,7 @@ void clCSSceneNextRace::Update() {
     }
     switch (phase) {
     case PHASE_TITLE_IN:
-        Draw2D_Sprite(0, 640.0f * (1.0f - timer / 30.0f) + 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
+        Draw2D_Sprite(0, 640.0f * (1.0f - timer / 30.0f) + 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION);
         if (timer >= 30.0f) {
             phase = PHASE_INFO_IN;
             timer = 0.0f;
@@ -302,7 +302,7 @@ void clCSSceneNextRace::Update() {
         t = timer / 30.0f;
         DrawNextRaceInfo(this, t);
     }
-        Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
+        Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION);
         if (timer >= 30.0f) {
             phase = PHASE_ASK;
             timer = 0.0f;
@@ -315,7 +315,7 @@ void clCSSceneNextRace::Update() {
     case PHASE_ASK: {
         DrawNextRaceInfo(this, 1.0f);
     }
-        Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
+        Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION);
         if (panel) {
             panel->Update();
             if (panel->finished) {
@@ -330,7 +330,7 @@ void clCSSceneNextRace::Update() {
     case PHASE_LEAVE: {
         t = timer / 30.0f;
         DrawNextRaceInfo(this, 1.0f - t);
-        Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
+        Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, RES_SEL_NEXT_ROUND_QUESTION);
         if (timer >= 30.0f) {
             phase = PHASE_DONE;
             timer = 0.0f;

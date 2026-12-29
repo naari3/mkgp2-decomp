@@ -119,7 +119,7 @@ void Item_Tick_FireBall(ItemObject *self) {
             self->sprite.InitBillboard(ITEMMODEL_FIREBALL_LUIGI);
         }
         w->applyTransform = 0;
-        self->sprite.SetAnim(6, 0.0f);
+        self->sprite.SetAnim(6);
         self->sprite.SetSpeed(0.5f);
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
@@ -260,7 +260,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 }
                 Vec3_Set(&w->fx->slot.color, 1.0f, 1.0f, 1.0f);
             }
-            SoundMgr_PlaySE_Positional(SE_FIREBALL_THROW, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_FIREBALL_THROW, self->position);
             self->subStep++;
         case FIREBALL_BOUNCE:
             self->velocity.y += -0.5f;

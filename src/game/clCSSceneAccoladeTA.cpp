@@ -113,9 +113,9 @@ void clCSSceneAccoladeTA::Destroy() { delete this; }
 void clCSSceneAccoladeTA::DrawResult(float alpha) {
     float k;
     float pulse = 1.0f - LUT_Sin12Bit(3.0f * x14);
-    Draw2D_SpriteScaledAlpha(1, 320.0f, 154.0f, 1.25f, 1.0f, alpha, RES_TA_BAND, 0);
-    Draw2D_SpriteAlpha(1, 254.0f, 32.0f, alpha, s_courseRes[g_cupId - 1][g_longRoundFlag], 0);
-    Draw2D_SpriteAlpha(1, 173.0f, 132.0f, alpha, RES_TA_TIME, 0);
+    Draw2D_SpriteScaledAlpha(1, 320.0f, 154.0f, 1.25f, 1.0f, alpha, RES_TA_BAND);
+    Draw2D_SpriteAlpha(1, 254.0f, 32.0f, alpha, s_courseRes[g_cupId - 1][g_longRoundFlag]);
+    Draw2D_SpriteAlpha(1, 173.0f, 132.0f, alpha, RES_TA_TIME);
     for (int i = 0; i < 9; i++) {
         if (0.0f == k) {
             digits[i]->Start();
@@ -173,9 +173,9 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         }
     }
     if (rank == 0) {
-        Draw2D_SpriteAlpha(1, 298.0f, 363.0f, alpha, RES_TA_BANNER, 0);
-        Draw2D_SpriteAlpha(1, 504.0f, 363.0f, alpha, RES_TA_BANNER_TIP, 0);
-        Draw2D_SpriteAlpha(1, 320.0f, 362.0f, alpha, RES_TA_NEW_COURSE_RECORD, 0);
+        Draw2D_SpriteAlpha(1, 298.0f, 363.0f, alpha, RES_TA_BANNER);
+        Draw2D_SpriteAlpha(1, 504.0f, 363.0f, alpha, RES_TA_BANNER_TIP);
+        Draw2D_SpriteAlpha(1, 320.0f, 362.0f, alpha, RES_TA_NEW_COURSE_RECORD);
     }
 }
 /* The "staff ghost is now available" banner. */
@@ -201,18 +201,18 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     flash->layer = 5;
     ResCtrl rc;
     rc.resId = RES_PLATE_GREEN;
-    rc.Show(320.0f, 230.0f, 1.0f);
+    rc.Show(320.0f, 230.0f);
     label = new SpriteBox(&rc, 6);
     label->SetActive(0);
     rc.Clear();
     rc.resId = RES_CARD_IMG_01;
-    rc.Show(190.0f, 228.0f, 1.0f);
+    rc.Show(190.0f, 228.0f);
     glow = new SpriteBox(&rc, 6);
     glow->SetActive(0);
     rc.Clear();
     rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f, 1.0f);
+    rc.Show(320.0f, 240.0f);
     rc.SetColor(0);
     back = new SpriteBox(&rc, 5);
 }
@@ -247,7 +247,7 @@ inline void RecordBanner::Update() {
             timer = 0;
             glow->SetActive(0);
             label->SetActive(0);
-            (flash.get())->SetupAnim(0x48, 1, 0);
+            (flash.get())->SetupAnim(0x48);
         }
         break;
     case RECORDBANNER_CLOSING: {
@@ -551,7 +551,7 @@ void clCSSceneAccoladeTA::Draw() {
         unsigned int c = 255.0f * fade;
         bg.mode = RESCTRL_TEV_COLOR;
         bg.SetSize(640.0f, 480.0f);
-        bg.Show(320.0f, 240.0f, 1.0f);
+        bg.Show(320.0f, 240.0f);
         bg.SetColor(c);
         bg.DrawOnce(7);
     }
@@ -562,7 +562,7 @@ void clCSSceneAccoladeTA::Draw() {
             unsigned int c2 = Color_PackRGBA(0x3C, 0x28, 0x0A, (int)(64.0f * course->alpha));
             band.mode = RESCTRL_TEV_COLOR;
             band.SetSize(640.0f, 480.0f);
-            band.Show(320.0f, 240.0f, 1.0f);
+            band.Show(320.0f, 240.0f);
             band.SetColor(c2);
             band.DrawOnce(0);
         }

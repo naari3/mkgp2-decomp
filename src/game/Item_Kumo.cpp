@@ -392,7 +392,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             if (sub->fx != 0) {
                 sub->fx->work.flags[1] = 1;
             }
-            SoundMgr_PlaySE_Positional(SE_THUNDER_SHOCK, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_THUNDER_SHOCK, self->position);
             sub->timers[1] = 60;
         }
         if (sub->timers[0] == 0) {
@@ -618,5 +618,5 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
             e->work.smoke.shade = SMOKE_FULL;
         }
     }
-    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
 }

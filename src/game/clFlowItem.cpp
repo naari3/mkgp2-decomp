@@ -935,7 +935,7 @@ void ItemSelectState::InitSprites() {
     choice->groups[2]->sprite->layer = 6;
     choice->groups[3]->sprite->layer = 6;
     choice->groups[0]->sprite->layer = 6;
-    if (g_playerData.HasItem(63, 0) == 1) {
+    if (g_playerData.HasItem(63) == 1) {
         choice->groups[1]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_GOLD_KOURA);
         choice->resource = RES_ITEM_TILE_GOLD_KOURA;
     }
@@ -1012,16 +1012,16 @@ clFlowItem::clFlowItem() {
     {
         ResCtrl desc;
         desc.resId = RES_JOU_CAPTION_SELECT;
-        desc.Show(244.0f, 450.0f, 1.0f);
+        desc.Show(244.0f, 450.0f);
         hudSpr[1] = desc.CreateHandle(6);
         desc.Clear();
         desc.resId = RES_JOU_CAPTION_OK;
-        desc.Show(400.0f, 450.0f, 1.0f);
+        desc.Show(400.0f, 450.0f);
         hudSpr[0] = desc.CreateHandle(6);
         desc.Clear();
         desc.mode = 2;
         desc.SetSize(640.0f, 480.0f);
-        desc.Show(320.0f, 240.0f, 1.0f);
+        desc.Show(320.0f, 240.0f);
         for (int k = 0; k < 4; k++) desc.colors[k] = 0;
         hudSpr[2] = desc.CreateHandle(5);
         SpriteHandle_SetActiveFlag(hudSpr[2], 0);
@@ -1029,7 +1029,7 @@ clFlowItem::clFlowItem() {
         desc.Clear();
         desc.mode = 2;
         desc.SetSize(640.0f, 480.0f);
-        desc.Show(320.0f, 240.0f, 1.0f);
+        desc.Show(320.0f, 240.0f);
         for (int k = 0; k < 4; k++) desc.colors[k] = 0;
         hudSpr[3] = desc.CreateHandle(7);
         SpriteHandle_SetActiveFlag(hudSpr[3], 0);
@@ -1107,7 +1107,7 @@ int clFlowItem::Update() {
             i = 0;
             do {
                 id = PlayerData_ResolveUnlockedIdByIndex(pd, pd->selected[0]);
-                ok = pd->HasItem(id, 0);
+                ok = pd->HasItem(id);
                 if (ok == 0) {
                     break;
                 }

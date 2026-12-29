@@ -109,7 +109,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
             e->work.driver = w->driver;
             Effect_KlaxonWave_Update(e);
         }
-        SoundMgr_PlaySE_Positional(SE_KLAXON, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_KLAXON, self->position);
         w->blast = 0;
     }
     if (self->sprite.anim == 1 && self->sprite.state == SPRITE_ANIM_DONE) {

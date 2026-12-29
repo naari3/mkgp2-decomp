@@ -64,7 +64,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 self->sprite.SetMatrixSourceEnabled(1);
-                self->sprite.SetAnim(0, 0.0f);
+                self->sprite.SetAnim(0);
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -151,7 +151,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        self->sprite.SetAnim(3, 0.0f);
+        self->sprite.SetAnim(3);
         w->fx = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
         w->timers[0] = 900;
         w->timers[1] = 0;

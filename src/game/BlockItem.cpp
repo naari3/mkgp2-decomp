@@ -102,7 +102,7 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
 
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
     Item_ShellPile_Spawn(item, context);
-    SoundMgr_PlaySE_Positional(SE_BLOCK_SHATTER, item->position, 0);
+    SoundMgr_PlaySE_Positional(SE_BLOCK_SHATTER, item->position);
     Item_Finish(item);
 }
 
@@ -216,7 +216,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             if (landed) {
                 if (item->subStep == ITEM_TOSS_FLY) {
                     DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, HITFX_LARGE);
-                    SoundMgr_PlaySE_Positional(SE_ITEM_LAND, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_ITEM_LAND, item->position);
                     item->subStep = ITEM_TOSS_LANDED;
                 }
                 Item_Stop(item);

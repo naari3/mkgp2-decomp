@@ -35,7 +35,7 @@ struct ResCtrl {
     int blendOp;
     ResCtrl();
     ~ResCtrl() {}
-    void Show(float px, float py, float pz) {
+    void Show(float px, float py, float pz = 1.0f) {
         flag = 1;
         x = px;
         y = py;

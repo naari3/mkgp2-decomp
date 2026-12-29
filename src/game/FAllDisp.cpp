@@ -33,7 +33,7 @@ void clFAllDisp::Draw() {
         r.resId = RES_DROP_POINT;
         float px = x;
         float dy = -19.2f;
-        r.Show(px, (y + dy) + slide->Value(), 1.0f);
+        r.Show(px, (y + dy) + slide->Value());
         r.SetScale(s);
         r.DrawOnce(3);
         r.mode = RESCTRL_TEV_TINT;

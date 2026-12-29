@@ -179,8 +179,8 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
                 unsigned int digit = ones;
                 if (i != 0) digit = tens;
                 if (context->children[i]->sprite.anim != digit) {
-                    context->children[i]->sprite.SetAnim(digit, 0.0f);
-                    if (i == 0) SoundMgr_PlaySE_Positional(SE_TIME_BOMB_COUNT, item->position, 0);
+                    context->children[i]->sprite.SetAnim(digit);
+                    if (i == 0) SoundMgr_PlaySE_Positional(SE_TIME_BOMB_COUNT, item->position);
                 }
                 Vec3_Copy(&context->children[i]->position, &item->position);
                 context->children[i]->scale = item->scale;
@@ -403,7 +403,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             context->timers[1] = 10;
             if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG)
                 context->effect = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
-            SoundMgr_PlaySE_Positional(SE_TIME_BOMB_SET, item->position, 0);
+            SoundMgr_PlaySE_Positional(SE_TIME_BOMB_SET, item->position);
             ++item->subStep;
             item->mode = 0;
         }
@@ -506,7 +506,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                     } else {
                         Item_StartSpriteAnim(item, 4);
                     }
-                    SoundMgr_PlaySE_Positional(SE_TIME_BOMB_SET, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_TIME_BOMB_SET, item->position);
                 }
                 if (item->sprite.state == SPRITE_ANIM_DONE) {
                     Item_StartSpriteAnim(item, 2);
@@ -551,7 +551,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
             Mtx44_GetTranslation_RowMajor(&initialTranslation, context->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialTranslation);
             Vec3_Set(&context->vel, 0.0f, 2.0f, 0.0f);
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, item->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, item->position);
         }
         InitializeImpactScale(item, context, 1.0f);
         ++item->step;
@@ -624,7 +624,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
                     effect->work.smoke.shade = SMOKE_FULL;
                 }
             }
-            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, item->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, item->position);
         } else {
             SpawnSmallExplosion(item, context);
             if (context->target && context->target->GetItemCollision() == ITEMCOLL_HIT) {

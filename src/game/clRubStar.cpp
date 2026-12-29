@@ -57,7 +57,7 @@ static const Vec2 sBase = { 320.0f, 118.0f };
 
 static inline void CreateBox(SpriteBox *&sprite, ResCtrl &rc, const Vec2 &offset) {
     rc.resId = RES_BLANK;
-    rc.Show(sBase.x + offset.x, sBase.y + offset.y, 1.0f);
+    rc.Show(sBase.x + offset.x, sBase.y + offset.y);
     sprite = new SpriteBox(&rc, 4);
     sprite->SetActive(0);
 }

@@ -1257,7 +1257,7 @@ void TextRenderer::Draw(TextManager *manager, int layer) {
             if (draw.text->mode == 1) {
                 ctrl.Show(px, py, draw.text->z);
             } else {
-                ctrl.Show(px, py, 1.0f);
+                ctrl.Show(px, py);
             }
             ctrl.DrawOnce(draw.layer);
             if (glyph < 0x28E) {

@@ -88,7 +88,7 @@ void Item_Tick_Kamen(ItemObject *self) {
         case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(0, 0.0f);
+                self->sprite.SetAnim(0);
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -188,7 +188,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         Item_HitOff(self);
         Item_SlowAndThrowUp(self, 0.2f, 2.0f);
-        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         Item_React(self, ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
@@ -208,7 +208,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_ApplyHitImpulse(self);
             Item_SlowAndThrowUp(self, 0.2f, 2.0f);
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -218,7 +218,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     if (self->CheckWallCollision(&wallResult) != 0) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, HITFX_NONE);
-        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
@@ -237,7 +237,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void PlaySE(ItemObject *self) {
-    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
 }
 
 static void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
@@ -288,7 +288,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
             sub->u14.t = 1.0f;
             Vec3_Copy(&sub->anchor, &target);
             sub->timers[0] = 20;
-            self->sprite.SetAnim(9, 0.0f);
+            self->sprite.SetAnim(9);
             self->sprite.SetSpeed(5.0f);
             self->step++;
         }
@@ -296,7 +296,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     case KAMEN_SHOW:
         if (sub->timers[0] == 0) {
             sub->timers[0] = 5;
-            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetAnim(0);
             self->step++;
         }
         break;

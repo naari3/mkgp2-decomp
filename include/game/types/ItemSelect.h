@@ -28,7 +28,7 @@ struct ItemSelect {
     unsigned char GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue);
     int StartRouletteSpin(KartDriver *kart, int unused, int hostSlot);
     int GetSlotItemId(int idx);
-    int AddSlotItem(int itemId, int uses);
+    int AddSlotItem(int itemId, int uses = 1);
     void Reset(unsigned char newValue);
     unsigned char IsBusy(KartDriver *kart);
     void GiveItem(struct clCarObject *car, int item);

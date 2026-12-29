@@ -157,13 +157,13 @@ inline void ChoicePanel::StartConfirm() {
     } else {
         anim = g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].otherLoop;
     }
-    sprites.at(0)->SetupAnim(anim, 1, 0);
+    sprites.at(0)->SetupAnim(anim);
     if (mode == 1) {
         anim = g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].chosenDecide;
     } else {
         anim = g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].otherLoop;
     }
-    sprites.at(1)->SetupAnim(anim, 1, 0);
+    sprites.at(1)->SetupAnim(anim);
     RefreshLayout();
     state = STATE_CONFIRM;
 }
@@ -172,11 +172,11 @@ inline void ChoicePanel::TickConfirm() {
     if (active) {
         UiSE_Decide2();
         if (mode == 0) {
-            sprites.at(1)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].otherOut, 1, 0);
+            sprites.at(1)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].otherOut);
             labels.at(2)->SetTexture("");
             labels.at(3)->SetTexture("");
         } else {
-            sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].otherOut, 1, 0);
+            sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].otherOut);
             labels.at(0)->SetTexture("");
             labels.at(1)->SetTexture("");
         }
@@ -201,16 +201,16 @@ inline void ChoicePanel::TickHide() {
     }
     if (cnt == 2) {
         if (mode == 0) {
-            sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenOut, 1, 0);
+            sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenOut);
         } else {
-            sprites.at(1)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].chosenOut, 1, 0);
+            sprites.at(1)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].chosenOut);
         }
         RefreshLayout();
         fadeAlpha = 0x80;
         fadeFrame = 0;
         state = STATE_FADING_OUT;
         showPrompts = 0;
-        frame->SetupAnim(0x11, 1, 0);
+        frame->SetupAnim(0x11);
     }
 }
 
@@ -269,9 +269,9 @@ inline void ChoicePanel::UpdateCredits() {
             labels.at(0)->ApplyAlign();
             labels.at(1)->ApplyAlign();
             if (state == STATE_OPENING) {
-                sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenIn, 1, 0);
+                sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenIn);
             } else {
-                sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenLoop, 1, 0);
+                sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenLoop);
                 sprites.at(0)->SetLoop(1);
             }
             if (teSingleton<clMenuInput>::GetInstance()) {
@@ -336,7 +336,7 @@ inline void ChoicePanel::Update(int step, bool confirm) {
             fadeFrame++;
         }
         if (CountIdle() == 2 && cursor->IsRunning() != 1) {
-            cursor->SetupAnim(0x9c, 1, 0);
+            cursor->SetupAnim(0x9c);
             cursor->SetLoop(1);
             state = STATE_CHOOSING;
             if (teSingleton<clMenuInput>::GetInstance()) {
@@ -372,9 +372,9 @@ inline void ChoicePanel::Update(int step, bool confirm) {
     }
     if (shownMode != mode && state < STATE_CONFIRM && state > STATE_OPENING) {
         int anim = mode == 0 ? g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenLoop : g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].otherLoop;
-        sprites.at(0)->SetupAnim(anim, 1, 0);
+        sprites.at(0)->SetupAnim(anim);
         anim = mode == 1 ? g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].chosenLoop : g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].otherLoop;
-        sprites.at(1)->SetupAnim(anim, 1, 0);
+        sprites.at(1)->SetupAnim(anim);
         sprites.at(0)->SetLoop(1);
         sprites.at(1)->SetLoop(1);
         cursor->rot = mode == 0 ? 0.0f : DEG_TO_RAD(180.0f);
@@ -400,24 +400,24 @@ inline void ChoicePanel::Draw() {
         ResCtrl r;
         r.mode = 2;
         r.SetSize(640.0f, 480.0f);
-        r.Show(320.0f, 240.0f, 1.0f);
+        r.Show(320.0f, 240.0f);
         r.SetColor(0x80);
         r.Draw(4);
         frame->Draw();
         if (showPrompts) {
             r.Clear();
             r.resId = 0x1aea;
-            r.Show(320.0f, 130.0f, 1.0f);
+            r.Show(320.0f, 130.0f);
             r.Draw(4);
             prompt0->Draw();
             r.Clear();
             r.resId = 0x1875;
-            r.Show(244.0f, 450.0f, 1.0f);
+            r.Show(244.0f, 450.0f);
             r.Draw(4);
             prompt1->Draw();
             r.Clear();
             r.resId = 0x1874;
-            r.Show(400.0f, 450.0f, 1.0f);
+            r.Show(400.0f, 450.0f);
             r.Draw(4);
         }
     }

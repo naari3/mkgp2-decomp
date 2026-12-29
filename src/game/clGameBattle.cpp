@@ -339,26 +339,26 @@ void VSMode_Init(void* self_)
     HitMessageOverlay_Init();
     self->hud = new HudManager(g_vsPathManager);
     g_raceHud = self->hud;
-    self->hud->RegisterOverlay(HUD_TIMER, 0);
-    self->hud->RegisterOverlay(HUD_LAP, 0);
-    self->hud->RegisterOverlay(HUD_RECORD, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_1, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_2, 0);
-    self->hud->RegisterOverlay(HUD_COURSE, 0);
-    self->hud->RegisterOverlay(HUD_RIVALS, 0);
-    self->hud->RegisterOverlay(HUD_FACE_RANK, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_7, 0);
-    self->hud->RegisterOverlay(HUD_ENEMY_FACE, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_15, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_16, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_14, 0);
-    if (IsTimerModeEnabled() == 1) self->hud->RegisterOverlay(HUD_RANK, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_13, 0);
+    self->hud->RegisterOverlay(HUD_TIMER);
+    self->hud->RegisterOverlay(HUD_LAP);
+    self->hud->RegisterOverlay(HUD_RECORD);
+    self->hud->RegisterOverlay(HUD_UNUSED_1);
+    self->hud->RegisterOverlay(HUD_UNUSED_2);
+    self->hud->RegisterOverlay(HUD_COURSE);
+    self->hud->RegisterOverlay(HUD_RIVALS);
+    self->hud->RegisterOverlay(HUD_FACE_RANK);
+    self->hud->RegisterOverlay(HUD_UNUSED_7);
+    self->hud->RegisterOverlay(HUD_ENEMY_FACE);
+    self->hud->RegisterOverlay(HUD_UNUSED_15);
+    self->hud->RegisterOverlay(HUD_UNUSED_16);
+    self->hud->RegisterOverlay(HUD_UNUSED_14);
+    if (IsTimerModeEnabled() == 1) self->hud->RegisterOverlay(HUD_RANK);
+    self->hud->RegisterOverlay(HUD_UNUSED_13);
     self->hud->SetScale(100.0f);
-    self->hud->RegisterOverlay(HUD_COIN, 0);
-    self->hud->RegisterOverlay(HUD_TITLE, 0);
-    self->hud->RegisterOverlay(HUD_NAME, 0);
-    self->hud->RegisterOverlay(HUD_CARD_NO, 0);
+    self->hud->RegisterOverlay(HUD_COIN);
+    self->hud->RegisterOverlay(HUD_TITLE);
+    self->hud->RegisterOverlay(HUD_NAME);
+    self->hud->RegisterOverlay(HUD_CARD_NO);
     ProcessSystemTick("OK sprite cdisp()");
 
     for (int i = 0; i < 4; ++i) {
@@ -372,20 +372,20 @@ void VSMode_Init(void* self_)
             ItemSelect* select = g_itemSelects[i];
             g_carObjects[i]->GetDriver()->itemSelect = select;
             if (g_itemChoiceMode == ITEMCHOICE_THREE) {
-                g_itemSelects[i]->AddSlotItem(peer->info.items[0], 1);
-                g_itemSelects[i]->AddSlotItem(peer->info.items[1], 1);
-                g_itemSelects[i]->AddSlotItem(peer->info.items[2], 1);
+                g_itemSelects[i]->AddSlotItem(peer->info.items[0]);
+                g_itemSelects[i]->AddSlotItem(peer->info.items[1]);
+                g_itemSelects[i]->AddSlotItem(peer->info.items[2]);
                 if (i == g_vsMyPcb) {
                     g_roundItemChoices[0] = peer->info.items[0];
                     g_roundItemChoices[1] = peer->info.items[1];
                     g_roundItemChoices[2] = peer->info.items[2];
                 }
             } else {
-                g_itemSelects[i]->AddSlotItem(peer->info.items[0], 1);
-                g_itemSelects[i]->AddSlotItem(ITEM_MIDORI_KOURA, 1);
-                g_itemSelects[i]->AddSlotItem(ITEM_TERESA, 1);
-                g_itemSelects[i]->AddSlotItem(ITEM_DASH_KINOKO, 1);
-                g_itemSelects[i]->AddSlotItem(ITEM_BANANA, 1);
+                g_itemSelects[i]->AddSlotItem(peer->info.items[0]);
+                g_itemSelects[i]->AddSlotItem(ITEM_MIDORI_KOURA);
+                g_itemSelects[i]->AddSlotItem(ITEM_TERESA);
+                g_itemSelects[i]->AddSlotItem(ITEM_DASH_KINOKO);
+                g_itemSelects[i]->AddSlotItem(ITEM_BANANA);
             }
         } else {
             g_itemSelects[i] = 0;

@@ -39,7 +39,7 @@ void ItemDisplay::Update() {
         break;
     case STATE_OPEN:
         if (!sprite->IsPlaying()) {
-            sprite->SetupAnim(0x1DD, 1, 0);
+            sprite->SetupAnim(0x1DD);
             sprite->SetAnimParam(RES_TITLE_CARD_QUESTION, currentItemId);
             state = STATE_SHOWN;
         }
@@ -83,7 +83,7 @@ void ItemDisplay::Start(int item) {
         sprite->SetAnimParam(RES_TITLE_CARD_QUESTION, item);
         sprite->Preload();
     } else {
-        sprite->SetupAnim(0xC8, 1, 0);
+        sprite->SetupAnim(0xC8);
         sprite->SetAnimParam(RES_TITLE_CARD_QUESTION, item);
     }
     currentItemId = item;
@@ -97,7 +97,7 @@ void ItemDisplay::Hide() {
         return;
     }
     state = STATE_CLOSE;
-    sprite->SetupAnim(0xC7, 1, 0);
+    sprite->SetupAnim(0xC7);
     sprite->SetAnimParam(RES_TITLE_CARD_QUESTION, currentItemId);
 }
 

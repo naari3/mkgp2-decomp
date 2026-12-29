@@ -167,14 +167,14 @@ extern "C" int HitMessageOverlay_FrameUpdate()
     c.blendMode = GX_BM_BLEND;
     c.blendSrc = GX_BL_SRCALPHA;
     c.blendDst = GX_BL_ONE;
-    c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
+    c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()));
     c.SetScaleXY(0.78999996f, 0.85f);
     DrawTurned(c);
 
     if (g_hitMessagePhotoRes != -1) {
         c.Clear();
         c.resId = g_hitMessagePhotoRes;
-        c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
+        c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()));
         c.SetScaleXY(0.56f, 0.62f);
         DrawTurned(c);
     }
@@ -182,7 +182,7 @@ extern "C" int HitMessageOverlay_FrameUpdate()
     if (g_hitMessageEmblemRes != -1) {
         c.Clear();
         c.resId = g_hitMessageEmblemRes;
-        c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
+        c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()));
         c.scaleY = c.scaleX = 0.9f;
         DrawTurned(c);
     }
@@ -194,7 +194,7 @@ extern "C" int HitMessageOverlay_FrameUpdate()
         if (g_hitMessageScaleIndex == 1) {
             off = -10.0f;
         }
-        c.Show(450.0f, off + (36.0f + (34.0f - g_hitMessageSlideTween->Value())), 1.0f);
+        c.Show(450.0f, off + (36.0f + (34.0f - g_hitMessageSlideTween->Value())));
         c.SetScale(g_hitMessageScales[g_hitMessageScaleIndex]);
         DrawTurned(c);
     }
@@ -204,7 +204,7 @@ extern "C" int HitMessageOverlay_FrameUpdate()
         unsigned int col = (unsigned int)(255.0f * blink) | 0xFFFFFF00;
         c.Clear();
         c.resId = RES_CUTIN_POP_BURST;
-        c.Show(450.0f, 56.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
+        c.Show(450.0f, 56.0f + (34.0f - g_hitMessageSlideTween->Value()));
         c.SetScale(0.4f * blink + 0.8f);
         c.SetColor(col);
         c.DrawOnce(4);

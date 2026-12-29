@@ -149,7 +149,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetAnim(0);
             self->sprite.SetSpeed(1.5f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
@@ -259,14 +259,14 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         sub->timers[0] = 1800;
         sub->timers[2] = 10;
         sub->u14.blend = 0.0f;
-        SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position);
         self->step++;
     case TERESA_BOUND_LAUGH:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 3);
         }
         if (sub->timers[0] == 0 && self->sprite.state == SPRITE_ANIM_WRAP) {
-            SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position);
             Item_StartSpriteAnim(self, 4);
             sub->timers[1] = 40;
             self->step++;
@@ -357,6 +357,6 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
             e->work.smoke.shade = SMOKE_FULL;
         }
     }
-    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
     Item_Finish(self);
 }

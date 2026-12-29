@@ -411,7 +411,7 @@ static inline void DrawFade(std::auto_ptr<clIntCounter> &fade) {
     unsigned char a = fade->Value();
     ctrl.mode = RESCTRL_TEV_COLOR;
     ctrl.SetSize(640.0f, 480.0f);
-    ctrl.Show(320.0f, 240.0f, 1.0f);
+    ctrl.Show(320.0f, 240.0f);
     ctrl.SetColor(a);
     ctrl.DrawOnce(7);
     fade->Step();

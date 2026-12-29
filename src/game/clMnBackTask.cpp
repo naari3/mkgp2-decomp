@@ -213,7 +213,7 @@ void clMnHandleFont::Draw() {
     {
         float px = 60.0f * s + x;
         float py = -4.0f * s + y;
-        ctrl.Show(px, py, 1.0f);
+        ctrl.Show(px, py);
     }
     ctrl.SetScale(s);
     ctrl.SetColor(col);
@@ -284,7 +284,7 @@ void clMnHandleTask::Update() {
     ResCtrl ctrl;
     float s = scale->Value();
     ctrl.resId = res;
-    ctrl.Show(x, y, 1.0f);
+    ctrl.Show(x, y);
     ctrl.SetScale(s);
     ctrl.DrawOnce(layer);
     part->SetPos(x, y);
@@ -344,7 +344,7 @@ void clMnPedalFontRight::Draw() {
     }
     ctrl.Clear();
     ctrl.resId = res;
-    ctrl.Show(x + offX, y + offY, 1.0f);
+    ctrl.Show(x + offX, y + offY);
     ctrl.SetScale(s);
     ctrl.SetColor(col);
     ctrl.DrawOnce(layer);
@@ -449,7 +449,7 @@ void clMnPedalFontLeft::Draw() {
     if (visible) {
         ctrl.Clear();
         ctrl.resId = res;
-        ctrl.Show(x + offX, y + offY, 1.0f);
+        ctrl.Show(x + offX, y + offY);
         ctrl.SetScale(s);
         ctrl.SetColor(col);
         ctrl.DrawOnce(layer);
@@ -580,7 +580,7 @@ void clMnPedalSprTask::Update() {
         int col;
         ctrl.Clear();
         ctrl.resId = res;
-        ctrl.Show(x, y, 1.0f);
+        ctrl.Show(x, y);
         ctrl.SetScale(s);
         ctrl.DrawOnce(layer);
         switch (count) {
@@ -596,7 +596,7 @@ void clMnPedalSprTask::Update() {
         col = fade->Value() | ~0xFF;
         ctrl.Clear();
         ctrl.resId = resId;
-        ctrl.Show(x, y, 1.0f);
+        ctrl.Show(x, y);
         ctrl.SetScale(s);
         ctrl.SetColor(col);
         ctrl.DrawOnce(layer);
@@ -654,7 +654,7 @@ void clMnTimeNumSpr::Update() {
     {
         float px = kCountdownDigitOffsets[0].x * s + x;
         float py = kCountdownDigitOffsets[0].y * s + y;
-        ctrl.Show(px, py, 1.0f);
+        ctrl.Show(px, py);
     }
     ctrl.SetScale(s);
     ctrl.SetColor(col);
@@ -665,7 +665,7 @@ void clMnTimeNumSpr::Update() {
     {
         float px = kCountdownDigitOffsets[1].x * s + x;
         float py = kCountdownDigitOffsets[1].y * s + y;
-        ctrl.Show(px, py, 1.0f);
+        ctrl.Show(px, py);
     }
     ctrl.SetScale(s);
     ctrl.SetColor(col);
@@ -702,8 +702,8 @@ void clMnTimeLightsSpr::Update() {
     c[1].SetScale(s);
     float px = s * kCountdownLightOffsets[index][0] + x;
     float py = s * kCountdownLightOffsets[index][1] + y;
-    c[0].Show(px, py, 1.0f);
-    c[1].Show(px, py, 1.0f);
+    c[0].Show(px, py);
+    c[1].Show(px, py);
     switch (active) {
     case TIMELIGHT_POP:
         c[1].SetColor(col);
@@ -783,7 +783,7 @@ void clMnTimeSprTask::Update() {
     ResCtrl ctrl;
     if (timer > 0) {
         ctrl.resId = RES_SEL_TIMER_RING;
-        ctrl.Show(x, y, 1.0f);
+        ctrl.Show(x, y);
         ctrl.DrawOnce(this->layer);
         int frac = timer % 60;
         if (frac % 4 == 0) {

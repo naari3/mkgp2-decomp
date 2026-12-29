@@ -251,7 +251,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetAnim(1);
             self->sprite.SetSpeed(2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u18.height);
             sub->u18.height = self->position.y - sub->u18.height;
@@ -288,7 +288,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         case HARISENBON_FALL:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(4, 0.0f);
+                self->sprite.SetAnim(4);
                 self->sprite.SetSpeed(2.0f);
                 sub->phase = HARISENBON_PHASE_FALLING;
                 self->mode++;
@@ -339,7 +339,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 break;
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
             if (sub->smoke != 0) {
                 sub->smoke->finished = 1;
             }
@@ -376,7 +376,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             sub->smoke = 0;
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 Item_KnockUp(self, 0.2f);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
             } else {

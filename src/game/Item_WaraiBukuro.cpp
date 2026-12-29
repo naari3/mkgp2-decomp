@@ -234,7 +234,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 Item_StartSpriteAnim(self, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
@@ -417,13 +417,13 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             switch (laugh) {
             case LAUGH_RANK_LOST:
                 if (self->sprite.anim != 3) {
-                    self->sprite.SetAnim(2, 0.0f);
-                    SoundMgr_PlaySE_Positional(SE_WARAI_BUKURO_LAUGH, self->position, 0);
+                    self->sprite.SetAnim(2);
+                    SoundMgr_PlaySE_Positional(SE_WARAI_BUKURO_LAUGH, self->position);
                 }
                 break;
             case LAUGH_BONK:
-                self->sprite.SetAnim(3, 0.0f);
-                SoundMgr_PlaySE_Positional(SE_WARAI_BUKURO_LAUGH_2, self->position, 0);
+                self->sprite.SetAnim(3);
+                SoundMgr_PlaySE_Positional(SE_WARAI_BUKURO_LAUGH_2, self->position);
                 break;
             }
             break;
@@ -447,7 +447,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
                 w->u18.amplitude = Angle_Wrap(w->u18.amplitude - DEG_TO_RAD(1.0f));
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                self->sprite.SetAnim(4, 0.0f);
+                self->sprite.SetAnim(4);
             }
             break;
         case 3:
@@ -455,7 +455,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
                 w->u18.amplitude = Angle_Wrap(DEG_TO_RAD(2.0f) + w->u18.amplitude);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                self->sprite.SetAnim(4, 0.0f);
+                self->sprite.SetAnim(4);
             }
             break;
         }
@@ -488,7 +488,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             w->timers[0] = 10;
             Vec3_Set(&w->vel, 0.0f, 2.0f, -1.0f);
             Vec2_RotateY(&w->vel, &w->vel, self->rotation.y);
-            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetAnim(0);
             self->sprite.SetSpeed(0.0f);
             self->subStep++;
         case ITEM_STEP_RUN:

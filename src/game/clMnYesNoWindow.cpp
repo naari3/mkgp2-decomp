@@ -62,7 +62,7 @@ inline void clMnYesNoInterface::PlaceButton(ResCtrl &c, unsigned int col, float 
     c.SetScaleXY(scaleX, scaleY);
     float px = ButtonX(ox);
     float py = ButtonY(oy);
-    c.Show(px, py, 1.0f);
+    c.Show(px, py);
 }
 
 inline float clMnYesNoInterface::SpriteX(float offset) const {
@@ -78,7 +78,7 @@ inline void clMnYesNoInterface::PlaceButtonSprite(ResCtrl &c, unsigned int col, 
     c.SetScaleXY(scaleX, scaleY);
     float px = SpriteX(ox);
     float py = SpriteY(oy);
-    c.Show(px, py, 1.0f);
+    c.Show(px, py);
 }
 
 inline void clMnSelNo::DrawButtonSprites() {
@@ -96,7 +96,7 @@ inline void clMnSelNo::DrawButtonSprites() {
     c.SetScaleXY(scaleX, scaleY);
     float px = ButtonX(g_yesNoButtonSpriteX[1] + f);
     float py = SpriteY(g_yesNoButtonSpriteY[1]);
-    c.Show(px, py, 1.0f);
+    c.Show(px, py);
     c.DrawOnce(lay);
 }
 
@@ -121,7 +121,7 @@ inline void clMnSelYes::DrawBackground() {
     c.SetScaleXY(scaleX, scaleY);
     float px = SpriteX(g_yesNoButtonSpriteX[0]);
     float py = SpriteY(g_yesNoButtonSpriteY[0]);
-    c.Show(px, py, 1.0f);
+    c.Show(px, py);
     c.DrawOnce(lay);
     c.Clear();
     c.resId = RES_SEL3_WINDOW;
@@ -129,7 +129,7 @@ inline void clMnSelYes::DrawBackground() {
     c.SetScaleXY(scaleX, scaleY);
     float px2 = SlidingX(g_yesNoButtonSpriteX[1], f);
     float py2 = SpriteY(g_yesNoButtonSpriteY[1]);
-    c.Show(px2, py2, 1.0f);
+    c.Show(px2, py2);
     c.DrawOnce(lay);
 }
 
@@ -458,7 +458,7 @@ void clMnSelYes::DrawLabel() {
         c.SetScaleXY(sx, sy);
         float px = scaleX * (kYesLabelOffsetX[0] + f) + (x + slideX);
         float py = scaleY * (kYesLabelOffsetY[0] + oy) + (y + slideY);
-        c.Show(px, py, 1.0f);
+        c.Show(px, py);
         c.DrawOnce(lay);
     }
     if (!isEnglishVersion()) {
@@ -486,7 +486,7 @@ void clMnSelYes::DrawLabel() {
     c.SetScaleXY(scaleX, scaleY);
     float px = ButtonX(kYesLabelOffsetX[2] + f);
     float py = ButtonY(kYesLabelOffsetY[2] + oy);
-    c.Show(px, py, 1.0f);
+    c.Show(px, py);
     c.DrawOnce(lay);
 }
 
@@ -692,7 +692,7 @@ void clMnCdAllowDraw::Update() {
         px = x - off;
     }
     c.resId = RES_SEL_ARROW_RIGHT_ORANGE;
-    c.Show(px, y, 1.0f);
+    c.Show(px, y);
     c.SetColor(col);
     c.SetScale(s);
     c.flipX = toRight == 0;

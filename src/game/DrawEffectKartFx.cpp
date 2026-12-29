@@ -2256,7 +2256,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
             if(self->work.children[3]) { self->work.children[3]->slot.visible=1; self->work.children[3]->slot.alpha=1.0f; self->work.children[3]->rot.z=0.0f; }
             if(self->work.children[4]) self->work.children[4]->slot.visible=0;
             self->work.charge.scale=1.0f; self->work.charge.t=0.0f;
-            if(self->variant!=0) SoundMgr_PlaySE_Positional(SE_HANSYA_SHIELD,self->pos,0);
+            if(self->variant!=0) SoundMgr_PlaySE_Positional(SE_HANSYA_SHIELD,self->pos);
             ++self->step;
             break;
         case DRAWEFFECT_STATE_RUN: break;
