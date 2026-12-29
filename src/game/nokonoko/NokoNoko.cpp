@@ -450,6 +450,17 @@ inline void NokoNoko::TurnBack() {
     this->turnRate = 0.026179934f;
 }
 
+/* Turns back when what lies in the direction d is ahead. */
+inline void NokoNoko::TurnBackFrom(Vec &d, Vec &fwd) {
+    PSVECNormalize(&d, &d);
+    fwd.x = LookupSin(this->yaw);
+    fwd.y = 0.0f;
+    fwd.z = LookupCos(this->yaw);
+    if (PSVECDotProduct(&d, &fwd) > 0.4f) {
+        TurnBack();
+    }
+}
+
 /* One frame of a walking Koopa: turns and moves it along its heading,
  * steps its behaviour table (g_nokoNokoKindTables) when its timer runs out,
  * and turns it back from another Koopa or the hit position
@@ -500,26 +511,14 @@ void NokoNoko::Update() {
                 if (n != this) {
                     PSVECSubtract(&n->pos, &this->pos, &d);
                     if (PSVECMag(&d) < 20.0f) {
-                        PSVECNormalize(&d, &d);
-                        fwd.x = LookupSin(this->yaw);
-                        fwd.y = 0.0f;
-                        fwd.z = LookupCos(this->yaw);
-                        if (PSVECDotProduct(&d, &fwd) > 0.4f) {
-                            TurnBack();
-                        }
+                        TurnBackFrom(d, fwd);
                     }
                 }
             }
             if (g_nokonokoHitRadius > 0.0f && (this->state == NOKO_WALK || this->state == NOKO_RUN)) {
                 PSVECSubtract(&g_nokonokoHitPos, &this->pos, &d);
                 if (PSVECMag(&d) < 1.5f * (8.5f + g_nokonokoHitRadius)) {
-                    PSVECNormalize(&d, &d);
-                    fwd.x = LookupSin(this->yaw);
-                    fwd.y = 0.0f;
-                    fwd.z = LookupCos(this->yaw);
-                    if (PSVECDotProduct(&d, &fwd) > 0.4f) {
-                        TurnBack();
-                    }
+                    TurnBackFrom(d, fwd);
                 }
             }
         }
