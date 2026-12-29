@@ -79,8 +79,7 @@ typedef struct JvsCmd {
     /* 0x010B */ u8 qwr;
     /* 0x010C */ JvsEvent queue[256];
     /* 0x050C */ JvsNode node[16];
-    /* 0x130C */ JvsReq req[2][16];
-    /* 0x3B8C */ u8 pad3B8C[0x4FCC - 0x3B8C];
+    /* 0x130C */ JvsReq req[3][16]; /* cur[] and next[] pick the bank, 0 to 2 */
     /* 0x4FCC */ JvsReq* curReq;
     /* 0x4FD0 */ u8 pad4FD0[0x10];
 } JvsCmd;
