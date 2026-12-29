@@ -127,7 +127,7 @@ inline void Sprite::SetX(float x) {
     this->x = x;
 }
 
-static void TurnArrow(Sprite **arrow, float deg);
+static void TurnArrow(Sprite *&arrow, float deg);
 
 /* Refreshes the cup's rounds and puts the page arrows beside the cursor:
  * the left one hides on the first cup of the first page, the right one on
@@ -141,7 +141,7 @@ inline void clFlowCup::UpdateSides() {
     spr = arrowLeft;
     if (spr != 0) {
         spr->SetPos(g_cupArrowPositions[cursor].x0, g_cupArrowPositions[cursor].y0);
-        TurnArrow(&arrowLeft, g_cupArrowPositions[cursor].rot0);
+        TurnArrow(arrowLeft, g_cupArrowPositions[cursor].rot0);
         if (cursor != 0 || mode == clFlowCup::PAGE_SECOND) {
             showArrowLeft = 1;
         }
@@ -149,8 +149,9 @@ inline void clFlowCup::UpdateSides() {
     showArrowRight = 0;
     spr = arrowRight;
     if (spr != 0) {
-        { float x = g_cupArrowPositions[cursor].x1; spr->SetPos(x, g_cupArrowPositions[cursor].y1); }
-        TurnArrow(&arrowRight, g_cupArrowPositions[cursor].rot1);
+        float x = g_cupArrowPositions[cursor].x1;
+        spr->SetPos(x, g_cupArrowPositions[cursor].y1);
+        TurnArrow(arrowRight, g_cupArrowPositions[cursor].rot1);
         if (cursor != 7) {
             showArrowRight = 1;
         }
@@ -827,21 +828,7 @@ unsigned char clFlowCup::TickSlot(int index) {
         return 0;
     case TILE_CHOSEN:
         if (slot->phase == 0) {
-            if (!slot->sprite) {
-                slot->sprite = new Sprite(SPR_TAB_CUPFIG_SEL_STD, 0, 0);
-            } else {
-                slot->sprite->SetupAnim(SPR_TAB_CUPFIG_SEL_STD, 0, 0);
-            }
-            if (mode == clFlowCup::PAGE_FIRST && index == 7 && !lastCupOpen) {
-                slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[index + 1].label);
-            } else if (mode == clFlowCup::PAGE_SECOND && index == 7 && !lastCupOpenSecond) {
-                slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[index + 1].label);
-            } else {
-                slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[index].label);
-            }
-            slot->sprite->SetAnimParam(RES_CUPSEL_NAME_YI, g_cupIconIds[index].sub);
-            slot->sprite->Preload();
-            slot->sprite->SetPos(g_cupIconIds[index].x, 15.0f + g_cupIconIds[index].y);
+            ShowTile(slot, index, SPR_TAB_CUPFIG_SEL_STD, 15.0f);
             slot->sprite->SetScale(1.0f);
             slot->phase++;
         } else if (slot->phase == 1) {
@@ -876,16 +863,6 @@ unsigned char clFlowCup::TickSlot(int index) {
 /* Figure flow round availability, 801C64DC: which rounds of the cup page are
  * open. Under -inline deferred it is generated last, so it comes first in
  * .text. */
-/* Cup labels and their page/completion variants form blocks of eight IDs. */
-typedef enum {
-    FIGURE_LABEL_CUP_FIRST = RES_TROPHY_1,
-    FIGURE_LABEL_VARIANT_LAST = RES_TROPHY_3_RB
-} FigureLabelId;
-static inline FigureLabelId FigureLabel(clFlowCup *self) {
-    int label = g_figureCupLabelIds[self->cursor];
-    int page = self->mode == clFlowCup::PAGE_SECOND ? 8 : 0;
-    return (FigureLabelId)(label + page);
-}
 /* Sets the course to the cursor's cup and works out its rounds: open (1),
  * the first locked one (0, shown as the next) and hidden (-1); then the
  * message shows the fourth round's label or the cup's. The argument is
@@ -933,9 +910,10 @@ void clFlowCup::RefreshUnlocks(int) {
         }
     }
     if (message) {
+        /* Gold from the page's last round on, with the gold trophy. */
         if (g_playerData.RoundIsUnlocked(mode == clFlowCup::PAGE_FIRST ? 3 : 7) == 1) {
             *labelParam = RES_CUPSEL_LAUREL_GOLD;
-            *valueParam = FigureLabel(this) + 8;
+            *valueParam = g_figureCupLabelIds[cursor] + 8 + (mode == PAGE_SECOND ? 8 : 0);
         } else {
             *labelParam = RES_CUPSEL_LAUREL_BLUE;
             *valueParam = g_figureCupLabelIds[cursor];
@@ -955,7 +933,7 @@ void clFlowCup::CreateBanner() {
     }
 }
 
-static void TurnArrow(Sprite **arrow, float deg) {
-    (*arrow)->rot = 0.017453292519943295 * deg;
-    (*arrow)->SetScale(0.7f, 0.7f);
+static void TurnArrow(Sprite *&arrow, float deg) {
+    arrow->rot = 0.017453292519943295 * deg;
+    arrow->SetScale(0.7f, 0.7f);
 }
