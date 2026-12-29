@@ -68,6 +68,7 @@ last section.
 | `clCGameDemoKP::Update` | clCGameDemoKP.cpp | The time test of the winds' fade-out is always true. | asm |
 | operator new / new[] messages | MemoryManager_Alloc.cpp | The debug messages of the two plain operator new are swapped. | asm |
 | `clFaceEffect::~clFaceEffect` | FaceEffect.cpp | Releases RES_NAMCAM_ICON (0x540), which the class never loads: the release is the only use of 0x540 in FaceEffect's code. | asm |
+| `clFlowCourse::Update` | flow_course.cpp | STATE_VS_SHOW_PICK tests the local `selection > 8` to decide whether the agreed row starts from the second page. Course 8 is on the second page, so a cabinet whose own choice was course 8 (page already scrolled) starts the chosen row 640 pixels to the right of where it was drawn (the target compares this+0x8, selection, with 8 and branches on ble; UpdateRemoteIcons tests `selection >= 8` for the same page). | asm |
 
 ## Reads and writes outside an array
 
