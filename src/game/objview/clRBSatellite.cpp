@@ -15,9 +15,6 @@
 #include "game/JObjInline.h"
 #include "game/types/clRBSatellite.h"
 
-extern "C" {
-}
-
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
 clRBSatellite::clRBSatellite(HSD_JObj *root) : root(root), angle(0.0f) {}

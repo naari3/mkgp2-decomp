@@ -6,9 +6,4 @@
 
 struct ItemObject;
 
-extern "C" {
-
-
-}
-
 #endif /* GAME_ITEMHITREGISTRY_H */

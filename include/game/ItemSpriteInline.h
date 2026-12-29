@@ -7,8 +7,6 @@
 #include "game/types/ItemObject.h"
 
 #include "game/types/KartDriver.h"
-extern "C" {
-}
 
 /* Start fading the sprite in: transparent now, alpha animated from here. */
 static inline void Item_BeginFadeIn(ItemObject *item)

@@ -8,9 +8,6 @@
 
 #include "game/types/ItemObject.h"
 
-extern "C" {
-}
-
 static inline void Item_Finish(ItemObject *item)
 {
     item->sprite.animated = 0;
