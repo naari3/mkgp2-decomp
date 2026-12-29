@@ -14,7 +14,7 @@
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include <stddef.h>
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/pcb_link.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/clFlowCourse.h"

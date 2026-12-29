@@ -7,7 +7,7 @@
 #include "game/FlowPanelMsg.h"
 #include "game/CardRwResult.h"
 #include "game/clGame.h"
-#include "game/types/clMnCardT01.h"
+#include "game/clMnCardT01.h"
 #include "game/CreditIds.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/clMnCardRenew.h"

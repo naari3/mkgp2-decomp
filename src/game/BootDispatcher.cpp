@@ -21,7 +21,7 @@
 struct BootVI { unsigned char pad00[0x48]; BootColor color; };
 #include "game/TestMenuPage.h"
 #include "game/SpriteHandle.h"
-#include "game/types/clTestMode.h"
+#include "game/clTestMode.h"
 #include <dolphin/gx.h>
 
 #include "game/types/operator_new.h"
@@ -42,7 +42,6 @@ struct BootVI { unsigned char pad00[0x48]; BootColor color; };
 #include "game/CreditMgr.h"
 #include "game/Sci2Card_Status.h"
 #include "game/clGame.h"
-#include "game/types/clGame.h"
 #include "game/TCPConn.h"
 #include "game/PCBCheck.h"
 extern "C" {

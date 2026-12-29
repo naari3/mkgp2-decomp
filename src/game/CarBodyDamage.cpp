@@ -22,7 +22,7 @@
  * they land behind the Tick functions. */
 #include "game/Clamp.h"
 #include "game/DegToRad.h"
-#include "game/types/clPlaneHitManager.h"
+#include "game/clPlaneHitManager.h"
 #include "game/types/Matrix44.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/clCarObject.h"
@@ -35,7 +35,6 @@
 
 #include "game/StrPcbDevice.h"
 #include "game/car.h"
-#include "game/clPlaneHitManager.h"
 #include "game/types/math_fns.h"
 
 /* A 4x4 matrix, read as rows (m) or as one array (v). */

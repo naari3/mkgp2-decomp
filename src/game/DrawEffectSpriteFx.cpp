@@ -32,7 +32,7 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/types/TwinYaws.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/Vec2.h"
 #include "game/DrawEffectSpriteFx.h"

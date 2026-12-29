@@ -14,4 +14,6 @@ void clRaceCountNum_Unload(void);
 
 }
 
+#include "game/types/clYTaskInterface.h"
+
 #endif /* GAME_CLRACECOUNTNUM_H */

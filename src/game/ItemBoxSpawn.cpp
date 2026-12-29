@@ -2,7 +2,7 @@
  * clItemBoxManager's constructor (game/clItemBoxManager.cpp). A unit of its
  * own: the manager's unit inlines every small function it holds, and it
  * calls these two. -inline deferred: reverse address order. */
-#include "game/types/clItemBox.h"
+#include "game/clItemBox.h"
 #include "game/types/SpawnRow.h"
 #include "game/types/size_t.h"
 

@@ -1,10 +1,9 @@
 /* clAdjustment's Draw, Update and Select (the test menu's monitor test, its
  * full-screen patterns from adjust.tpl): a file of their own behind
  * clAdjustment.cpp. */
-#include "game/types/clAdjustment.h"
+#include "game/clAdjustment.h"
 #include "game/types/ResCtrl.h"
 #include "game/SpriteHandle.h"
-#include "game/clAdjustment.h"
 
 /* The selected pattern (g_monitorTestItems' order: gradation, crosshatch,
  * view angle, full white): Update shows its resource. */

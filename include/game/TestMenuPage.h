@@ -2,7 +2,7 @@
 #define GAME_TESTMENUPAGE_H
 
 #include "game/types/clInputInterface.h"
-#include "game/types/clTestMode.h"
+#include "game/clTestMode.h"
 #include "game/InputMgr.h"
 #include "game/DisplayContext.h"
 

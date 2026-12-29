@@ -21,7 +21,7 @@
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/SpriteAnimSample.h"
 
 #include "game/types/operator_new.h"
@@ -36,7 +36,6 @@
 #include "game/SpriteHandle.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/ItemTables.h"
-#include "game/PlayerData.h"
 #include "game/Rand.h"
 #include "dolphin/os.h"
 struct WeightedEntry { int id, weight; };

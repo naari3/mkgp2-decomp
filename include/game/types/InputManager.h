@@ -3,7 +3,7 @@
 
 /* The input manager (InputMgr.cpp): owns the one player input object and
  * ticks the JVS board once a frame. g_inputManager / GetInputManager. */
-#include "game/types/clInputJAMMA.h"
+#include "game/clInputJAMMA.h"
 
 struct InputManager {
     clInputJAMMA *input;

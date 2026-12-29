@@ -11,7 +11,7 @@
 #include "game/types/size_t.h"
 #include "game/PlayerDataCard.h"
 #include "game/RaceClock.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/Debug.h"
 #include "game/types/mem_fns.h"
 #include "game/PlayerData_IsUraUnlocked.h"

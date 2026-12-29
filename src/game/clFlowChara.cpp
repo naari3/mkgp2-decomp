@@ -12,7 +12,7 @@
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 
 /* .rodata 0x8039AA40..0x8039B1F4: the speed curve copy, then the tables below. */
 #include "game/speed_curves.h"
@@ -27,12 +27,10 @@
 #include "game/InputMgr.h"
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
-#include "game/PlayerData.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/TextManager.h"
 #include "game/types/clCamera.h"
-#include "game/types/LObjList.h"
 #include "game/types/operator_new.h"
 #include "game/types/clFlowChara.h"
 #include "game/types/clCSOrgKartModel.h"

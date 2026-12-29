@@ -1,7 +1,6 @@
-/* clCrsDisp, the course minimap HUD (layout in game/types/clCrsDisp.h). */
+/* clCrsDisp, the course minimap HUD (layout in game/clCrsDisp.h). */
 #include "game/clCrsDisp.h"
 #include "game/DegToRad.h"
-#include "game/types/clCrsDisp.h"
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 #include "game/PathManager.h"

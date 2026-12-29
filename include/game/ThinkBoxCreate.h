@@ -1,7 +1,7 @@
 #ifndef GAME_THINKBOXCREATE_H
 #define GAME_THINKBOXCREATE_H
 
-#include "game/types/AIItemSlot.h"
+#include "game/AIItemSlot.h"
 #include "game/types/AIPairRecord.h"
 
 /* Declarations of this unit's functions that other units call (written

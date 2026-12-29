@@ -30,7 +30,7 @@
 #include "game/types/VoiceQueueEntry.h"
 #include "game/ItemClassTable.h"
 #include "game/ItemAlias.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/BackupData.h"
 extern "C" {
 static short g_charGoalVoices[14] = {

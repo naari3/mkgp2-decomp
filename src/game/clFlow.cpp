@@ -12,7 +12,7 @@
 #include "game/clGame.h"
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/clButtonLamp.h"
 /* Made from 18 units by tools/merge_tus.py (they held .text
  * 0x801B7EF8..0x801BA034). */
@@ -155,7 +155,7 @@ extern "C"{
 #include "game/types/clFlowRound.h"
 #include "game/clFlowCourse.h"
 #include "game/types/clFlowRoulette.h"
-#include "game/types/clFlowItem.h"
+#include "game/clFlowItem.h"
 #include "game/types/clFlowGpPlease.h"
 #include "game/types/clFlowTaPlease.h"
 #include "game/types/clFlowBtPlease.h"

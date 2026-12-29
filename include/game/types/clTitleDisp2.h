@@ -3,7 +3,7 @@
 
 #include "game/Debug.h"
 #include "game/FlowScene.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/Vec2.h"
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"

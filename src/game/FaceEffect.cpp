@@ -21,7 +21,7 @@
 #include "game/types/Vec.h"
 #include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/ResCtrl.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"

@@ -2,7 +2,7 @@
 #define GAME_TYPES_TESTPAGE_H
 
 /* The types of the operator test menu's pages (clTestMode,
- * game/types/clTestMode.h): the page ids, the phases and the menu tables. */
+ * game/clTestMode.h): the page ids, the phases and the menu tables. */
 
 #include "game/types/BackupData.h"
 

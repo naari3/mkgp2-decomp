@@ -22,7 +22,7 @@
 #include "game/types/TextManager.h"
 #include "game/types/BackupData.h"
 #include "game/TextRenderer_Draw.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 
 #include "game/types/PopupInfo.h"
 
@@ -67,7 +67,7 @@ extern "C" {
 #include "game/singleton/TimerDisp.h"
 
 /* clYTaskInterface, clCTaskInterface: their tables stay in the interface unit. */
-#include "game/types/clRaceCountNum.h"
+#include "game/clRaceCountNum.h"
 
 struct clCSPartsGetTitle : clCTaskInterface {
     /* Update's steps: the title appears (rumble), stays for 300 frames or a
@@ -140,7 +140,6 @@ extern PopupInfo *g_popupInfoByLang[2];
 }
 
 #include "game/types/clCamera.h"
-#include "game/types/LObjList.h"
 
 struct ResultSparkle {
     int n;

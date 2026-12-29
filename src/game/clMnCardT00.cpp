@@ -3,14 +3,12 @@
  * unreadable or unusable card gets its message and is ejected, and the read
  * is tried again. */
 #include "game/types/size_t.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/InputPlayer.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/operator_new.h"
-#include "game/types/clMnSetting.h"
-#include "game/types/clMnCardT00.h"
-#include "game/clMnCardT00.h"
 #include "game/clMnSetting.h"
+#include "game/clMnCardT00.h"
 #include "game/main.h"
 #include "game/clMnYesNoWindow.h"
 #include "game/clCardErrCheck.h"

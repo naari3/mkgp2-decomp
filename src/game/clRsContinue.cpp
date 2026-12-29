@@ -1,7 +1,7 @@
 /* The continue scenes after a result: clRsContinue and its GP, TA and
  * battle variants. */
 #include "game/ItemDisplay.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/clRsContinue.h"
 #include "game/SceneRoleTransitions.h"
 #include "game/SpriteHandle.h"

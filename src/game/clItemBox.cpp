@@ -13,7 +13,6 @@
  */
 #include "game/Clamp.h"
 #include "game/DegToRad.h"
-#include "game/types/clItemBox.h"
 #include "game/clItemBox.h"
 #include "game/clNormal3D.h"
 #include "game/types/HSD_JObj.h"

@@ -7,7 +7,7 @@
 #include "game/DrawManagerFrame.h"
 /* clCSScenePlayDemo (0x801634C4..0x8016504C): the attract play demo, a
  * one-kart DemoRace that replays recorded inputs (types/DemoRace.h). */
-#include "game/types/RaceSound.h"
+#include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/types/clCarObject.h"
 #include "game/clCSScenePlayDemoPrivate.h"
@@ -19,7 +19,7 @@
 #include "game/types/clScreenEffect.h"
 
 #include "game/speed_curves.h"
-#include "game/types/clCSPartsPlayDemo.h"
+#include "game/clCSPartsPlayDemo.h"
 #include "game/SceneDrawInline.h"
 #include "game/RaceFrame.h"
 #include "game/RaceShadow.h"

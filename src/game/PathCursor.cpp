@@ -1,9 +1,8 @@
 /* PathCursor, 0x800461F0..0x80046960: a cursor over a course path's waypoint
  * list (game/PathCursor.h). */
-#include "game/types/clLineManager.h"
+#include "game/clLineManager.h"
 #include "game/PathCursor.h"
 #include "game/types/teSingleton.h"
-#include "game/clLineManager.h"
 #include "game/types/operator_new.h"
 static float PathCursor_Sqrt(float x);
 

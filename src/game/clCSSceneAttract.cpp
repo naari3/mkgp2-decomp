@@ -1286,7 +1286,6 @@ public:
 /* clACamera: the 3D scene that plays its camera animation. */
 #include "game/types/clACamera.h"
 
-#include "game/types/LObjList.h"
 
 #include "game/types/clLensFlare.h"
 

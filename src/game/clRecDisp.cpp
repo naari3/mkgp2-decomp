@@ -8,10 +8,8 @@
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 #include "game/Sci2CardRW.h"
-#include "game/types/clRecDisp.h"
 #include "game/RaceClock.h"
 #include "game/types/clCDispInterface.h"
-#include "game/types/clRecDisp.h"
 #include "game/SpriteShowInline.h"
 
 extern "C" {

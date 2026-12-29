@@ -446,7 +446,7 @@ static CourseObject g_courseObjects_vs[] = {
     { 0, { 0, 0, 0 }, 0.0f, 0.0f, 0, 0, 0, 0 }
 };
 
-#include "game/types/clPlaneHitManager.h"
+#include "game/clPlaneHitManager.h"
 #include "game/types/operator_new.h"
 #include "game/PCBCheck.h"
 #include "game/PathManager.h"
@@ -458,7 +458,6 @@ static CourseObject g_courseObjects_vs[] = {
 #include "game/clGame.h"
 #include "game/TransparentDraw.h"
 #include "game/SceneDrawList.h"
-#include "game/clPlaneHitManager.h"
 #include "game/Terrain.h"
 #include "game/Cull_SphereInFrustum.h"
 #include <dolphin/os/OSTime.h>

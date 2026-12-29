@@ -27,7 +27,7 @@ extern "C++" {
 
 #include "game/ItemEffectBusPrivate.h"
 
-#include "game/types/TireSprite.h"
+#include "game/TireSprite.h"
 
 #include "game/EnemyFaceClasses.h"
 

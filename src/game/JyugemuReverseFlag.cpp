@@ -12,10 +12,9 @@
 #include "game/clGame.h"
 #include <dolphin/mtx.h>
 #include "game/types/math_fns.h"
-#include "game/types/JyugemuReverseFlag.h"
+#include "game/JyugemuReverseFlag.h"
 #include "game/JObjInline.h"
 #include "game/types/clCamera.h"
-#include "game/JyugemuReverseFlag.h"
 extern "C" {
 unsigned char g_jyugemuReverseFlagEnabled = 1;
 }

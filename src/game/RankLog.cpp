@@ -82,7 +82,7 @@ extern int g_rankLogPrevZone;
 extern int g_rankLogStandstillFrames;
 extern int g_longestLeadStandstill;
 
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 
 PlayerData g_playerDataAtRaceStart;
 
@@ -507,7 +507,6 @@ static int CupSlot(int cup) {
 }
 
 #include "game/CoinSystem.h"
-#include "game/PlayerData.h"
 
 /* How many item boxes the race's laps pass in all. The tables start at the
  * first cup, but the cup number (from 1) is used as it is, so this reads the

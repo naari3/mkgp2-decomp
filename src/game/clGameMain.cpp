@@ -4,7 +4,7 @@
  * the per-player slot tables. kRaceParamsGp comes right after the vtable
  * in .data, so it is not this unit's (clGameSingle.cpp, the next unit,
  * defines it). */
-#include "game/types/clLineManager.h"
+#include "game/clLineManager.h"
 #include "game/clGameMain.h"
 #include "game/RaceClock.h"
 #include "game/objtable/ZoneTable.h"
@@ -16,7 +16,7 @@
 #include "game/types/hsd_desc.h"
 #include "game/types/KartDriver.h"
 #include "game/clDrawManager.h"
-#include "game/types/clGameBattle.h"
+#include "game/clGameBattle.h"
 #include "game/types/clGameTimeAttack.h"
 #include "game/types/clGameSingle.h"
 #include "game/car.h"
@@ -31,8 +31,7 @@
 #include "game/RankLog.h"
 #include "game/PlayStats.h"
 #include "game/PathCursor.h"
-#include "game/clLineManager.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 
 /* A game used one play of the card: REMAIN (PlayerData::playsLeft) goes
  * down when the game mode ends, never below 0. */

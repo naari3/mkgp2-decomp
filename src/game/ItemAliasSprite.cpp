@@ -6,7 +6,6 @@
 #include "game/GameIds.h"
 #include "game/types/ResCtrl.h"
 #include "game/ItemAlias.h"
-#include "game/types/PlayerData.h"
 #include "game/PlayerData.h"
 #include "game/BootDispatcher.h"
 extern "C" {

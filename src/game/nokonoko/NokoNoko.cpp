@@ -10,7 +10,6 @@
 #include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clNormal3D.h"
-#include "game/types/NokoNoko.h"
 #include "game/types/math_fns.h"
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"

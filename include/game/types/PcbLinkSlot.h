@@ -4,7 +4,7 @@
 #include "game/PCBCheck.h"
 
 #include "game/types/bitfields.h"
-#include "game/types/TCPConn.h"
+#include "game/TCPConn.h"
 
 /* What the host tells the linked cabinets of where it is: they start the
  * menu's and the race's music by it. */

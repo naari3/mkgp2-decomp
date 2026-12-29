@@ -16,7 +16,7 @@
  * SoundMgr_StopSE_OrSpecial route here as a count. */
 #include "game/SoundIds.h"
 #include "game/Clamp.h"
-#include "game/types/RaceSound.h"
+#include "game/RaceSound.h"
 #include "dolphin/mtx.h"
 #include "game/GameIds.h"
 
@@ -26,7 +26,6 @@
 #include "game/StrPcbDevice.h"
 #include "game/clGame.h"
 #include "game/clsound/ClSound.h"
-#include "game/RaceSound.h"
 #include "game/types/operator_new.h"
 #include "game/MtxTranslationInline.h"
 #include "game/SoundOnceInline.h"

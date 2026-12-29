@@ -14,7 +14,7 @@
 #include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
 #include "game/HudPartMask.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/LakituStart.h"
 #include "game/RaceParamsGp.h"
 
@@ -27,9 +27,9 @@
 
 #include "game/types/clCamera.h"
 
-#include "game/types/JyugemuFlag.h"
+#include "game/JyugemuFlag.h"
 
-#include "game/types/JyugemuReverseFlag.h"
+#include "game/JyugemuReverseFlag.h"
 
 #include "game/types/FinalLapBanner.h"
 
@@ -39,14 +39,13 @@
 
 #include "game/types/ItemSelect.h"
 
-#include "game/types/RaceSound.h"
 
 #include "game/HudManager.h"
 
 #include "game/types/ItemShowcase.h"
 
 #include "game/types/Vec.h"
-#include "game/types/clLineManager.h"
+#include "game/clLineManager.h"
 #include "game/types/HSD_LObj.h"
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
@@ -83,7 +82,6 @@ extern int g_vsPeerLap;
 #include "game/TransitionEffect.h"
 #include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
-#include "game/clLineManager.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/RaceContext.h"
 #include "game/car.h"
@@ -108,11 +106,9 @@ Vec g_raceCamInterest;
 #include "game/ItemShowcase.h"
 #include "libc/stdlib.h"
 #include "game/InputMgr.h"
-#include "game/PlayerData.h"
 #include "game/types/ISESlot.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
-#include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
 
 #include "game/CoinSystem.h"

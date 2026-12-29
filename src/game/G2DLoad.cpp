@@ -26,7 +26,7 @@
 #include "game/types/size_t.h"
 #include "game/types/Vec2f.h"
 #include "game/types/G2DSprite.h"
-#include "game/types/clTPLLoad.h"
+#include "game/clTPLLoad.h"
 #include "game/types/TPLHolder.h"
 #include "game/types/GXStateSaver.h"
 #include "game/types/TEXDescriptor.h"
@@ -36,7 +36,6 @@
 #include "game/ColorPack.h"
 #include "sysdolphin/baselib/debug.h"
 #include "dolphin/mtx.h"
-#include "game/clTPLLoad.h"
 #include "sysdolphin/baselib/state.h"
 #include <dolphin/gx.h>
 

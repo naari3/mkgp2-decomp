@@ -14,7 +14,7 @@
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include "game/misc3d/Draw2D.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/RoundResult.h"
 #include "game/ColorPack.h"
 

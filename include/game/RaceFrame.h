@@ -5,8 +5,8 @@
  * and the attract scene's demo race) share in their frame. In their own
  * header so that only their users carry the inlines. */
 
-#include "game/types/JyugemuFlag.h"
-#include "game/types/JyugemuReverseFlag.h"
+#include "game/JyugemuFlag.h"
+#include "game/JyugemuReverseFlag.h"
 #include "game/types/FinalLapBanner.h"
 #include "game/types/LakituStart.h"
 #include "game/CalcSoundDirection.h"
@@ -26,7 +26,7 @@
 #include "game/Scene3D.h"
 #include "game/SceneDrawList.h"
 #include "game/types/clCamera.h"
-#include "game/types/clLineManager.h"
+#include "game/clLineManager.h"
 #include "game/types/clRankLog.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/KartDriver.h"

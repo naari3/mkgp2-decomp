@@ -2,7 +2,6 @@
 #include "game/ModelBank.h"
 #include "game/clNormal3D.h"
 #include "game/types/HSD_JObj.h"
-#include "game/types/ModelBank.h"
 #include "game/GameIds.h"
 #include "game/mapobject/mapobject.h"
 #include "game/types/ObjEntry.h"

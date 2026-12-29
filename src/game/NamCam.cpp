@@ -10,14 +10,13 @@
 #include "triforce/acsocket.h"
 #include "thp/THPDecHandle.h"
 #include "game/types/NamCamSocket.h"
-#include "game/types/NamCam.h"
+#include "game/NamCam.h"
 #include "game/OSAlloc_Game.h"
 #include "thp/THPDec.h"
 #include "game/types/mem_fns.h"
 #include "game/types/operator_new.h"
 #include "game/BootDispatcher.h"
 #include "game/Backup.h"
-#include "game/NamCam.h"
 
 NamCam *g_namCam;
 int g_namCamUnreadImage; /* cleared on the first poll, never read */

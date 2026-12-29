@@ -22,7 +22,7 @@
 
 #include "game/types/Vec.h"
 
-#include "game/types/JyugemuReverseFlag.h"
+#include "game/JyugemuReverseFlag.h"
 #include "game/clGame.h"
 #include <dolphin/mtx.h>
 #include "game/types/math_fns.h"

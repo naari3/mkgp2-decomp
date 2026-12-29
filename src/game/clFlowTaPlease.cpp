@@ -11,7 +11,7 @@
 #include "game/ItemTables.h"
 #include "game/Backup.h"
 #include "game/CourseUiTables.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/clFlow.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/SpriteHandle.h"

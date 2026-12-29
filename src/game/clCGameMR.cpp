@@ -21,7 +21,7 @@
 #include "game/types/Vec.h"
 #include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
-#include "game/types/ChallengeGoalCamera.h"
+#include "game/ChallengeGoalCamera.h"
 
 #include "game/clItemBoxManager.h"
 
@@ -51,7 +51,6 @@
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
-#include "game/ChallengeGoalCamera.h"
 #include "game/Debug.h"
 #include "game/InputMgr.h"
 #include "game/RaceContext.h"
@@ -82,7 +81,6 @@
 #include "game/types/clShadow.h"
 #include "game/RaceSelection.h"
 #include "game/types/clCamera.h"
-#include "game/types/RaceSound.h"
 #include "game/types/ShotVec.h"
 #include "game/types/clSea.h"
 #include "game/types/clRipple.h"

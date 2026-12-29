@@ -98,7 +98,7 @@ struct clCamera;
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
-#include "game/types/ChallengeGoalCamera.h"
+#include "game/ChallengeGoalCamera.h"
 /* PredictLanding steps a copy of the kart movement. */
 #include "game/KartMovement.h"
 struct SpriteHandle;
@@ -108,7 +108,6 @@ inline TimerDisplay::~TimerDisplay() {
         SpriteHandle_Destroy(digits[i]);
     }
 }
-#include "game/types/RaceSound.h"
 #include "game/types/clCSModel.h"
 
 inline JDCamera::JDCamera(clCamera *s) {
@@ -744,7 +743,6 @@ void clCGameDN::Draw() {
 /* Per-frame physics (0x80211550), gameplay state machine (0x80210CD4) and
  * landing prediction (0x80210A50). */
 #include "game/InputMgr.h"
-#include "game/ChallengeGoalCamera.h"
 #include "game/MtxTranslationInline.h"
 extern "C" {
 struct InputManager;

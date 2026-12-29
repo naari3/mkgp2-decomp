@@ -8,7 +8,7 @@ struct PlayerData;
 
 extern "C" {
 
-/* The round tests below read PlayerData::cupRank (types/PlayerData.h):
+/* The round tests below read PlayerData::cupRank (game/PlayerData.h):
  * round r of a cup counts as cleared once cupRank reaches r + 1 (r + 2 for
  * the URA rounds 4-7), which RecordRoundClear sets when the round is won.
  * Each returns 1 or 0, and 0 for a class or cup out of range. */

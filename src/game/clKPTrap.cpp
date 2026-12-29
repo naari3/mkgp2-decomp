@@ -5,7 +5,7 @@
  * overshoot. Draw, update, destructor and constructor: deferred code
  * generation emits the definitions in reverse source order. */
 #include "sysdolphin/baselib/debug.h"
-#include "game/types/clPlaneHitManager.h"
+#include "game/clPlaneHitManager.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPTrap.h"
 #include "game/Debug.h"
@@ -15,7 +15,6 @@
 #include "game/RaceClock.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
-#include "game/clPlaneHitManager.h"
 #include "game/JObjNav.h"
 #include "game/JObjInline.h"
 #include "libc/stdio.h"

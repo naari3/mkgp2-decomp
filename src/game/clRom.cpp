@@ -3,7 +3,7 @@
  * ("%s retry %d") is one string for the out-of-line constructor and for the
  * copy expanded into FileLoader_Open, and the destructor is expanded into the
  * three deletes. */
-#include "game/types/clPlaneHitManager.h"
+#include "game/clPlaneHitManager.h"
 #include "game/clRom.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
@@ -11,7 +11,6 @@
 
 
 #include "game/types/SpecialFaceSource.h"
-#include "game/clPlaneHitManager.h"
 #include "game/DVDLoad.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"

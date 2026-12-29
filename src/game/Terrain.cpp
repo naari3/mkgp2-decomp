@@ -5,7 +5,7 @@
  * the first, so the source runs against the addresses and ~TerrainStepper, the
  * unit's last function, comes first. Indexed cell and triangle traversal keeps
  * the original array bases. */
-#include "game/types/clPlaneHitManager.h"
+#include "game/clPlaneHitManager.h"
 #include "game/types/TerrainTri.h"
 #include "game/types/TerrainCell.h"
 #include "game/types/TerrainGrid.h"
@@ -16,7 +16,6 @@
 #include "game/types/Vec.h"
 #include "game/Terrain.h"
 #include "game/MathInline.h"
-#include "game/clPlaneHitManager.h"
 #include "game/types/math_fns.h"
 #include "game/types/Vec3c.h"
 

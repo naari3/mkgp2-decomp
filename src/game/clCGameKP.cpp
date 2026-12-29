@@ -30,7 +30,7 @@
 #include "game/types/ZoneVolume.h"
 #include "game/speed_curves.h"
 #include "game/types/LakituStart.h"
-#include "game/types/ChallengeGoalCamera.h"
+#include "game/ChallengeGoalCamera.h"
 
 #include "game/singleton.h"
 
@@ -47,7 +47,6 @@
 #include "game/SceneFog.h"
 #include "game/types/clScreenEffect.h"
 #include "sysdolphin/baselib/state.h"
-#include "game/ChallengeGoalCamera.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
 #include "game/cmd.h"
@@ -82,7 +81,6 @@
 #include "game/InputCmd.h"
 #include "game/types/KartVisual.h"
 #include "game/types/KartAudioChannel.h"
-#include "game/types/RaceSound.h"
 #include "game/types/teSingleton.h"
 #include "game/QuantizeInput.h"
 #include <dolphin/os/OSTime.h>

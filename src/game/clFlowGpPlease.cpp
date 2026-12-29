@@ -12,7 +12,7 @@
  */
 #include <list>
 #include "game/GameIds.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/clFlowCourse.h"
 #include "game/FlowCardCheckScene.h"
 

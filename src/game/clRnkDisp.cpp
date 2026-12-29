@@ -8,7 +8,6 @@
 #include "game/DegToRad.h"
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
-#include "game/types/clRnkDisp.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/CounterPop.h"

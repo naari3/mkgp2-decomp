@@ -12,7 +12,7 @@
 #include "game/types/InputManager.h"
 #include "game/GameIds.h"
 #include "game/FlowScene.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "dolphin/dvd.h"
 
 #include "game/types/Vec.h"
@@ -45,7 +45,7 @@
 
 #include "libc/stdio.h"
 #include "game/types/operator_new.h"
-#include "game/types/clMnSystem.h"
+#include "game/clMnSystem.h"
 #include "game/clMnLabel.h"
 #include "game/SpriteHandle.h"
 #include "game/types/clCamera.h"

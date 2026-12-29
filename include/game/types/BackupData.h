@@ -1,10 +1,10 @@
 #ifndef GAME_TYPES_BACKUPDATA_H
 #define GAME_TYPES_BACKUPDATA_H
 
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/HiScoreName.h"
 #include <dolphin/os/OSTime.h>
-#include "game/types/PlayStats.h"
+#include "game/PlayStats.h"
 
 /* BackupData::options.region, named as the test menu prints it. */
 enum Region {

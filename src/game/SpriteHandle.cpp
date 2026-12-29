@@ -71,7 +71,6 @@ extern signed char g_nextTlutName;
 extern float g_spriteProfileTimes[];
 }
 
-#include "game/types/SpriteHandle.h"
 extern "C" SpriteHandle g_SpriteHandlePool[]; /* defined further down in this file */
 
 extern "C" {

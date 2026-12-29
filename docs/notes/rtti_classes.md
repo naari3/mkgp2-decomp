@@ -2791,7 +2791,7 @@ pieces 0x806D02F8..0308, 0x804EC808..0828 and 0x803C2DA8..2E4C are one TU,
 blob follows the address order, so the definitions run in reverse address
 order and no `extab_order`/`text_order` entry is needed.
 
-- The real classes are in `game/types/clFloatCntScheduler.h`:
+- The real classes are in `game/clFloatCntScheduler.h`:
   `clCntSchedulerInterface` (inline ctor and virtual dtor, pure `Done`/`Update`,
   `bool loop`) and `clFloatCntScheduler` (`head`, `cur`, `VHolder<Tween>
   tween`; inline dtor; `Done`/`Update` out of line, so the vtable 0x804EC814,

@@ -6,7 +6,7 @@
 #include "game/clGame.h"
 #include "game/RaceGameSetup.h"
 #include "game/RaceSelection.h"
-#include "game/types/ChallengeGoalCamera.h"
+#include "game/ChallengeGoalCamera.h"
 #include "game/clGameMain.h"
 #include "game/types/clCamera.h"
 #include "game/types/clShadow.h"

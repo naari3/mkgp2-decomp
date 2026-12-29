@@ -127,7 +127,7 @@ extern int g_spawnedKartCount;
 extern int g_syncCupId;
 }
 
-/* teSingleton<clGame>::ms_instance; the class is in game/types/clGame.h */
+/* teSingleton<clGame>::ms_instance; the class is defined further down. */
 extern "C++" { class clGame; }
 class clGame;
 extern "C" clGame *clGame_GetOrCreate(void);
@@ -180,6 +180,18 @@ const char *GetCourseModelFilename(void);
 CourseObject *GetCourseObjectTable(void);
 const char **GetJointNameTable(void);
 
+}
+
+/* clGame: the race context singleton (teSingleton<clGame>, clGame.cpp). Its
+ * instance is teSingleton<clGame>::ms_instance. */
+#include "game/types/teSingleton.h"
+
+extern "C++" {
+class clGame : public teSingleton<clGame> {
+public:
+    clGame();
+    virtual ~clGame();
+};
 }
 
 #endif /* GAME_CLGAME_H */

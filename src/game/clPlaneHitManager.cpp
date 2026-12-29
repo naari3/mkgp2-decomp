@@ -20,9 +20,8 @@
  * functions, ahead of <vector>'s insert and reserve. */
 #include "game/types/Vec3c.h"
 #include "game/types/operator_new.h"
-#include "game/types/clPlaneHitManager.h"
-#include <vector>
 #include "game/clPlaneHitManager.h"
+#include <vector>
 struct FaceRayBounds;
 struct FaceRaySegment;
 struct SpecialFaceNative {

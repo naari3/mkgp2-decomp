@@ -4,13 +4,12 @@
 #include "game/GameIds.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/CountPos.h"
-#include "game/types/clCoinDisp.h"
+#include "game/clCoinDisp.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/CounterPop.h"
 #include "game/clFloatCntScheduler.h"
 #include "game/Tachometer.h"
-#include "game/clCoinDisp.h"
 #include "game/SpriteShowInline.h"
 
 static const CountPos countPos[2][6] = {

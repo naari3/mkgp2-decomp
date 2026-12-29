@@ -21,7 +21,7 @@
 #include "game/types/clCGameRB.h"
 #include "game/types/clCGameYI.h"
 #include "game/types/clCGameDN.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/RoundResult.h"
 #include "game/PlayerDataCard.h"
 #include "game/types/teSingleton.h"

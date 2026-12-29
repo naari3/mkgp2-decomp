@@ -29,7 +29,6 @@
 
 #include "game/types/clCamera.h"
 
-#include "game/types/LObjList.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/LUT_Trig.h"
 #include <dolphin/mtx.h>

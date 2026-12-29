@@ -10,7 +10,6 @@
  * are in reverse address order. docs/notes/rtti_classes.md, "clTPLLoad". */
 #include "game/clTPLLoad.h"
 #include "game/types/size_t.h"
-#include "game/types/clTPLLoad.h"
 #include "game/types/operator_new.h"
 #include "game/types/TEXHeader.h"
 #include "game/types/TEXDescriptor.h"

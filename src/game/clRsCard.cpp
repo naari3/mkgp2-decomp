@@ -116,7 +116,7 @@ inline clRsCardT1::clRsCardT1() :
     CardSession_RequestEject();
 }
 
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/clMnCardT01.h"
 extern "C" {
 extern int g_cardMenuStep;
@@ -125,7 +125,6 @@ extern int g_cardMenuStep;
 #include "game/GetLangText.h"
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
-#include "game/types/clMnCardT01.h"
 inline void clMnTaskInterface::SetTaskTimer(int timer) {
     dynamic_cast<clMnTimeSprTask *>(this)->SetTimer(timer);
 }

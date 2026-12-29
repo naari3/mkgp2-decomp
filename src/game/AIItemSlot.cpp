@@ -2,7 +2,6 @@
  * and speed for each kart) and the enemy parameter table variant. */
 #include "game/ThinkBoxCreate.h"
 #include "game/AIItemSlot.h"
-#include "game/types/AIItemSlot.h"
 #include "game/types/mem_fns.h"
 #include "game/clEnemyParam.h"
 

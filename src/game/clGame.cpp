@@ -4379,7 +4379,7 @@ int g_rankSlotCount; /* 806D12D8 */
  * destructor (0x800A4D34 / 0x800A4CD4, another unit): the unit's static
  * initializer constructs it and registers it for destruction. */
 #include "game/types/RaceContextArray.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 extern "C" {
 RaceContextArray g_raceContexts;
 RankEntry g_raceResultRankEntries[2][5];          /* best five per round length */
@@ -4394,7 +4394,6 @@ RankSlot g_rankSlots[8];
 #include "game/types/teSingleton.h"
 /* -sym on: ~teSingleton is the header's .text, behind this file's, and
  * the static initializer follows it. */
-#include "game/types/clGame.h"
 inline void RankEntry::Clear(int position) {
     charId = 0;
     this->position = position;
@@ -4592,7 +4591,6 @@ void PlayerData_ResetForFlow(void)
     g_playerData.Reset(1);
 }
 
-#include "game/PlayerData.h"
 
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
 {

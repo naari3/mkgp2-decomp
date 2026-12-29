@@ -13,7 +13,6 @@
 #include "game/GameIds.h"
 #include "game/types/clMrrFace.h"
 #include "game/types/clCDispInterface.h"
-#include "game/types/clMrrDisp2.h"
 #include "game/FlowScene.h"
 #include "game/types/clMrrCaution.h"
 #include "game/MathInline.h"

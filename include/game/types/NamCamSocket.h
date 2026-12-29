@@ -2,7 +2,7 @@
 #define GAME_TYPES_NAMCAMSOCKET_H
 
 /* Connection state of the NAM camera receiver, after its 0x80000-byte
- * frame buffer (types/NamCam.h). NamCam_Init fills the sockaddr for port
+ * frame buffer (game/NamCam.h). NamCam_Init fills the sockaddr for port
  * 80 on PCB 0; NamCam_PollImage runs the HTTP GET (state/step);
  * NamCam_End and NamCam_PollEnd wait for state to settle. */
 /* NamCamSocket::state: close the socket (and wait out the retry count),

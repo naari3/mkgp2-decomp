@@ -7,7 +7,6 @@
 
 #include "game/KartItem.h"
 #include "game/types/clCamera.h"
-#include "game/types/JyugemuFlag.h"
 #include "game/JObjInline.h"
 extern "C" {
 float g_jyugemuFlagAnimSpeed = 1.0f;

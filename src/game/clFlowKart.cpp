@@ -15,13 +15,13 @@
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/clCamera.h"
 #include "game/types/KartDriver.h"
 #include "game/types/TextManager.h"
-#include "game/types/LObjList.h"
+#include "game/LObjList.h"
 #include "game/types/clFlowKart.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
@@ -43,12 +43,10 @@ extern "C" {
 #include "game/KartItem.h"
 #include "game/GetLangText.h"
 #include "game/BootDispatcher.h"
-#include "game/PlayerData.h"
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/types/teSingleton.h"
-#include "game/LObjList.h"
 }
 inline void clFlowKart::ApplyInput(clMenuInput *state) { selection += state->dir; }
 struct FKParams { int v[5]; };

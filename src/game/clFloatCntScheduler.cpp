@@ -1,6 +1,6 @@
 /*
  * clFloatCntScheduler.cpp, 0x8020A454..0x8020AA98: clFloatCntScheduler
- * (game/types/clFloatCntScheduler.h; Done is its key function, so the table
+ * (game/clFloatCntScheduler.h; Done is its key function, so the table
  * and record are here), clFloatCntSchedule::Append, the float/int tween
  * helpers and the decimal digit helpers. The definitions run in reverse
  * address order (deferred code generation reverses them).
@@ -13,7 +13,6 @@
  */
 
 #include "game/clFloatCntScheduler.h"
-#include "game/types/clFloatCntScheduler.h"
 #include "game/types/clCounters.h"
 
 /* ---- decimal digit helpers ---- */
