@@ -51,9 +51,12 @@ extern "C" {
 }
 }
 
+/* jobj.c's joint search; jobj.h does not declare it. Declared with the
+ * untyped pointers this file passes (the archive symbol and descriptor). */
 extern "C" HSD_JObj *HSD_JObjFindByJoint(void *symbol, void *root, HSD_JObj *jobj);
 
 extern "C" {
+/* model.cpp, which has no header. */
 extern void clModelM_Construct(AnimRow*, HSD_JObj**, HSD_JObj**);
 extern int lGetJObjList(HSD_JObj *, HSD_JObj**, int);
 #include "game/Debug.h"
