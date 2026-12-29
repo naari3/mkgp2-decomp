@@ -760,6 +760,16 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
     }
 }
 
+inline void clCSSceneCardBrowse::ApplyVolume() {
+    this->player->volume = this->volume;
+    this->fade50 = 0.0f;
+    this->fade54 = 0.0f;
+    unsigned char v = this->volume;
+    if (clStream_IsPlaying(BGM_SYS_SLT)) {
+        clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
+    }
+}
+
 void clCSSceneCardBrowse::UpdatePage(int mode) {
     switch (mode) {
     case clCSSceneCardBrowse::PAGE_BASIC:
@@ -769,25 +779,13 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
                 if (this->volume < 4) {
                     UiSE_CursorMove();
                     this->volume++;
-                    this->player->volume = this->volume;
-                    this->fade50 = 0.0f;
-                    this->fade54 = 0.0f;
-                    unsigned char v = this->volume;
-                    if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                        clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
-                    }
+                    ApplyVolume();
                 }
             } else if (dir == INPUT_STEP_PREV) {
                 if (this->volume != 0) {
                     UiSE_CursorMove();
                     this->volume--;
-                    this->player->volume = this->volume;
-                    this->fade50 = 0.0f;
-                    this->fade54 = 0.0f;
-                    unsigned char v = this->volume;
-                    if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                        clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
-                    }
+                    ApplyVolume();
                 }
             }
         }
