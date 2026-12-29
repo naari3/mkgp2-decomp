@@ -218,7 +218,6 @@ unsigned char TerrainStepper::SegmentIntersection2D(float ax, float az, float bx
     float abz = bz - az;
     float cdx = dx - cx;
     float cdz = dz - cz;
-    float t;
 
     if (ax == bx && az == bz) {
         return 0;
@@ -232,7 +231,7 @@ unsigned char TerrainStepper::SegmentIntersection2D(float ax, float az, float bx
     }
     float ex = ax - cx;
     float ez = az - cz;
-    t = abx * ez - abz * ex;
+    float t = abx * ez - abz * ex;
     float u = cdx * ez - cdz * ex;
     if ((den > 0.0f && 0.0f <= u && u <= den) || (den < 0.0f && den <= u && u <= 0.0f)) {
         if ((den > 0.0f && 0.0f <= t && t <= den) || (den < 0.0f && den <= t && t <= 0.0f)) {
@@ -252,7 +251,6 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
     int col = (x + g_collisionData.grid->offsetX) / g_collisionData.grid->cellWidth;
     int row = (z + g_collisionData.grid->offsetZ) / g_collisionData.grid->cellDepth;
     TerrainTri *tri;
-    TerrainTri *triangles;
 
     samples[index].cell = 0;
     samples[index].triangle = 0;
@@ -260,7 +258,7 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
         return 0;
     }
     samples[index].cell = &g_collisionData.grid->cells[row * g_collisionData.grid->width + col];
-    triangles = g_collisionData.grid->cells[row * g_collisionData.grid->width + col].tris;
+    TerrainTri *triangles = g_collisionData.grid->cells[row * g_collisionData.grid->width + col].tris;
     int count = g_collisionData.grid->cells[row * g_collisionData.grid->width + col].triCount;
     for (int i = 0; i < count; i++) {
         tri = &triangles[i];
@@ -338,19 +336,17 @@ extern "C" unsigned char Terrain_GetGroundHeight(const Vec *pos, float *outHeigh
 {
     ScopedTimer timer(METRIC_GRCHK);
     TerrainGrid *grid = g_collisionData.grid;
-    int col;
     TerrainTri *tri;
-    TerrainTri *triangles;
 
     if (grid == 0) {
         return 0;
     }
-    col = (pos->x + grid->offsetX) / grid->cellWidth;
+    int col = (pos->x + grid->offsetX) / grid->cellWidth;
     int row = (pos->z + grid->offsetZ) / grid->cellDepth;
     if (col < 0 || row < 0 || col >= grid->width || row >= grid->height) {
         return 0;
     }
-    triangles = grid->cells[row * grid->width + col].tris;
+    TerrainTri *triangles = grid->cells[row * grid->width + col].tris;
     int count = grid->cells[row * grid->width + col].triCount;
     for (int i = 0; i < count; i++) {
         tri = &triangles[i];
@@ -386,9 +382,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, 
 {
     ScopedTimer timer(METRIC_GRCHK);
     TerrainGrid *grid;
-    int col;
     TerrainTri *tri;
-    TerrainTri *triangles;
     unsigned char found;
     float bestHeight;
     float bestNormal[3];
@@ -400,7 +394,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, 
     float x = GetX(*pos);
     *outHeight = -1e+05f; /* no ground */
     grid = g_collisionData.grid;
-    col = (x + grid->offsetX) / grid->cellWidth;
+    int col = (x + grid->offsetX) / grid->cellWidth;
     int row = (pos->z + grid->offsetZ) / grid->cellDepth;
     if (col < 0 || row < 0 || col >= grid->width || row >= grid->height) {
         return 0;
@@ -408,7 +402,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, 
     float best = 1e+12f;
     found = 0;
     unsigned char haveBest = 0;
-    triangles = grid->cells[row * grid->width + col].tris;
+    TerrainTri *triangles = grid->cells[row * grid->width + col].tris;
     int count = grid->cells[row * grid->width + col].triCount;
     for (int i = 0; i < count; i++) {
         tri = &triangles[i];

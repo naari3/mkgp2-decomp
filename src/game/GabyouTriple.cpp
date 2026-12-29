@@ -146,11 +146,10 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
  * launch tables: deferred inlining emits those first). */
 
 void Item_GabyouTripleChild_Update(ItemObject *self) {
-    ItemWorkCommon *sub;
     Mtx44 m44;
     Mtx44 m44b;
 
-    sub = &self->common;
+    ItemWorkCommon *sub = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;

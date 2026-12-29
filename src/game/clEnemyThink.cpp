@@ -500,7 +500,6 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
 /* 0x801E66B4: pushed by another kart */
 unsigned char clEnemyThink::Collide(KartDriver *other) {
     float (*m)[4];
-    float dx, dy;
     if (!other) {
         return 0;
     }
@@ -513,8 +512,8 @@ unsigned char clEnemyThink::Collide(KartDriver *other) {
     }
     this->driver->GetItemBus()->nextTarget = other;
     m = other->GetKartRootMtx();
-    dx = m[0][3] - position.x;
-    dy = m[1][3] - position.y;
+    float dx = m[0][3] - position.x;
+    float dy = m[1][3] - position.y;
     float dz = m[2][3] - position.z;
     float distance = sqrtf(dx * dx + dy * dy + dz * dz);
     dx /= distance;

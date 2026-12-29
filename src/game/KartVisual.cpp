@@ -84,13 +84,12 @@ inline void KartVisual::SetVisualState2(int r, int restart) {
 inline void KartVisual::ReapplyCompact(int item, int restart) {
     int prev = primaryItem;
     unsigned char same = item == prev;
-    int r;
 
     if (prev != -1) {
         ClearItemVisual(prev);
     }
     primaryItem = item;
-    r = 0;
+    int r = 0;
     int r2 = 0;
     switch (item) {
     case ITEM_KYODAIKA_KINOKO:
@@ -156,13 +155,12 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     int prev = this->primaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
-    int r;
 
     if (prev != -1) {
         ClearItemVisual(prev);
     }
     this->primaryItem = item;
-    r = 0;
+    int r = 0;
     int r2 = 0;
     switch (item) {
     case ITEM_KYODAIKA_KINOKO:
@@ -814,9 +812,8 @@ void KartVisual::Tick(int display) {
     case KARTSCALE_PER_AXIS: {
         float *tgt[3] = { &this->targetScale.x, &this->targetScale.y, &this->targetScale.z };
         float *cur[3] = { &this->scale.x, &this->scale.y, &this->scale.z };
-        float **tp;
         int done = 0;
-        tp = tgt;
+        float **tp = tgt;
         float **cp = cur;
         for (int i = 0; i < 3; i++) {
             float t = **tp;

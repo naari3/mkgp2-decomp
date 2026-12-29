@@ -78,12 +78,11 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
     Mtx kick_rotation;
     Vec contact, normal, delta, work, center, right, forward;
     float ground;
-    float old_x, old_y;
-    unsigned char wall_hit;
+    float old_x;
     hit = 0;
     float distance = radius + this->radius;
     old_x = pos.x;
-    old_y = pos.y;
+    float old_y = pos.y;
     float old_z = pos.z;
     if (kart && kart_velocity) {
         Mtx_GetAxisX(&right, kart);
@@ -184,7 +183,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
     new_points.v[3].x = pos.x;
     new_points.v[3].y = pos.y;
     new_points.v[3].z = pos.z - this->radius;
-    wall_hit = 0;
+    unsigned char wall_hit = 0;
     for (int i = 0; i < 4; i++) {
         if (Terrain_RaycastWall(&old_points.v[i], &new_points.v[i], &contact, &normal) == 1) {
             PSVECSubtract(&contact, &new_points.v[i], &delta);

@@ -160,11 +160,10 @@ void DisplayContext::DrawEntry(TextEntry *entry)
     char *text;
     int dx;
     int dy;
-    int height;
 
     OSFontHeader *font = this->font;
     if (entry->color > 8) entry->color = 8;
-    height = font->cellHeight;
+    int height = font->cellHeight;
     text = entry->text;
     dx = 0;
     dy = 0;

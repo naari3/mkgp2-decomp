@@ -71,8 +71,7 @@ struct ObjTrio {
         }
     }
     void Apply() {
-        int i;
-        for (i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             PreviewModel_Queue(objs[i], layer);
         }
     }

@@ -364,11 +364,10 @@ void clEnemyHitTornado::Update() {
     int e = 120 - timer;
     if (phase == 0) {
         float f;
-        float spin;
         f = (float)e / 90.0f;
         float a = 3.1415927f;
         a *= f;
-        spin = 37.699112f;
+        float spin = 37.699112f;
         spin *= f;
         float r = 20.0f * sinf(a);
         float sn = sinf(spin);
@@ -575,7 +574,6 @@ void HitPostureMgr::ForcePosture(int state) {
  * object's velocity. While held the kart only waits in POSTURE_AIR.
  * Ignored unless the kart is in POSTURE_NORMAL. */
 void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
-    ItemEffectBus *bus;
     if (state != POSTURE_NORMAL) {
         return;
     }
@@ -587,7 +585,7 @@ void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
         this->item = 0;
         return;
     }
-    bus = kart->itemBus;
+    ItemEffectBus *bus = kart->itemBus;
     bus->ApplyItemEventSet(this->item, 0);
     effect->SetSecondaryItemVisual(this->item, 1);
     /* 0x102 is ITEM_BOSS_GARAGA's third value in g_itemAliasTable */
@@ -777,8 +775,7 @@ inline float DriveBehavior::Weave(float limit, float step) {
  * (the weave steps build on it). */
 void DriveBehavior::ApplyDriveType(int item) {
     float yaw;
-    float turnStep;
-    turnStep = g_enemyDriveTurnStep;
+    float turnStep = g_enemyDriveTurnStep;
     yaw = 0.0f;
     float limit = g_enemyWeaveLimit;
     float step = g_enemyWeaveStep;

@@ -1146,14 +1146,13 @@ void clCGameDN::PredictLanding() {
     Vec hitPos;
     Vec hitN;
     float (*m)[4];
-    unsigned char grounded;
     float camX;
     float camZ;
     float camY;
     const float off = 50.0f;
 
     memcpy(sim, car->GetMovement(), sizeof(KartMovement));
-    grounded = 0;
+    unsigned char grounded = 0;
     for (int i = 0; i < 0xFFFF; i++) {
         if (launchTimer < 1.0f) {
             launchTimer += 0.016666668f;

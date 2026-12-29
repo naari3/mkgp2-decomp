@@ -826,9 +826,8 @@ void ClSound_Shutdown(void) {
  * up a place. */
 static void UpdateSoundEvents(void) {
     SoundEvent *next;
-    int i;
 
-    i = 0;
+    int i = 0;
     while (i < SOUND_QUEUE_LEN) {
         if (g_soundQueue[i].id == 0xffffffff) {
             break;
@@ -881,9 +880,8 @@ void ClSound_Update(void) {
  * category, coloured by whether it waits, plays or ended. */
 static void DrawSoundEvents(void) {
     SoundEvent *event;
-    int row;
     char text[64];
-    row = 0;
+    int row = 0;
     event = g_soundQueue;
     for (int i = row; i < SOUND_QUEUE_LEN; i++, event++) {
         if (event->id == 0xffffffff) {

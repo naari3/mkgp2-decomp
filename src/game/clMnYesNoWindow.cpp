@@ -463,8 +463,7 @@ void clMnSelYes::DrawLabel() {
     }
     if (!isEnglishVersion()) {
         int res = RES_SEL3_YES;
-        float px;
-        px = scaleX * (kYesLabelOffsetX[1] + f) + (x + slideX);
+        float px = scaleX * (kYesLabelOffsetX[1] + f) + (x + slideX);
         float py = scaleY * (kYesLabelOffsetY[1] + oy) + (y + slideY);
         if (kind == YESNO_HAVE_CARD) {
             res = RES_SEL_HAVE_IT;

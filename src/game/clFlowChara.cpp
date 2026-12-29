@@ -813,8 +813,6 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     signed char *stat3;
     signed char *stat;
     const int *cursor2;
-    int j;
-    const int *anims;
     if (character <= -1 || character >= CHARA_COUNT) {
         this->cursor = 0;
     } else {
@@ -833,7 +831,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     this->stats[0] = new Sprite(0x16B, 1, 240.0f, 314.0f);
     this->stats[1] = new Sprite(0x16B, 1, 240.0f, 337.0f);
     this->stats[2] = new Sprite(0x16B, 1, 240.0f, 360.0f);
-    anims = statAnims;
+    const int *anims = statAnims;
     cursor = anims;
     stat = g_charaStatTable[this->variants[this->cursor]][character];
     int i = 0;
@@ -844,7 +842,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     }
     cursor2 = anims;
     stat2 = stat + 1;
-    j = 0;
+    int j = 0;
     while (j < 5 - *stat2) {
         this->stats[1]->SetAnimParam((short)*cursor2, -1);
         ++cursor2;

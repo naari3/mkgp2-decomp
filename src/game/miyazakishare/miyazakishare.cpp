@@ -880,7 +880,6 @@ int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource
     int collected;
     int needed;
     int parity;
-    unsigned char *p;
     unsigned char *display;
     if (!jobj || !pobj) {
         return 0;
@@ -889,7 +888,7 @@ int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource
         return 0;
     }
     display = pobj->display;
-    p = display;
+    unsigned char *p = display;
     unsigned char *end = display + pobj->n_display * 32;
     int count = 0;
     DList_SetupVtxLayout(pobj->verts);
@@ -1067,7 +1066,6 @@ int DList_GetWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuadInfo *ou
 unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuad *out) {
     Vec pos[4];
     int n;
-    unsigned char *p;
     unsigned int size;
     int primitive;
     int half;
@@ -1079,7 +1077,7 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DLi
         return 0;
     }
     MtxPtr matrix = DListGetMatrix(jobj);
-    p = pobj->display;
+    unsigned char *p = pobj->display;
     unsigned char *end = pobj->display + pobj->n_display * 32;
     int count = 0;
     DList_SetupVtxLayout(pobj->verts);
@@ -1333,7 +1331,6 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
  * fans not counted). */
 unsigned int DList_CountFaces(struct HSD_PObj *pobj) {
     unsigned int count;
-    unsigned char *p;
     unsigned int size;
     unsigned int n;
     int prim;
@@ -1347,7 +1344,7 @@ unsigned int DList_CountFaces(struct HSD_PObj *pobj) {
     }
     count = 0;
     unsigned char *start = pobj->display;
-    p = start;
+    unsigned char *p = start;
     unsigned char *end = start + pobj->n_display * 32;
     while (p < end) {
         size = DListCmdSize(p);
@@ -1410,7 +1407,6 @@ int DList_CountVertices(struct HSD_PObj *pobj) {
  * order. Returns 0 when the layout has no attr or count is too small. */
 unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
-    unsigned char *p;
     unsigned int size;
     unsigned int n;
 
@@ -1425,7 +1421,7 @@ unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *
         return 0;
     }
     idx = 0;
-    p = pobj->display;
+    unsigned char *p = pobj->display;
     unsigned char *end = p + pobj->n_display * 32;
     while (p < end) {
         size = DListCmdSize(p);
@@ -1455,7 +1451,6 @@ unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *
  * list order. Returns 0 when the layout has no attr or count is too small. */
 int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
-    unsigned char *p;
     unsigned int size;
     unsigned int n;
 
@@ -1470,7 +1465,7 @@ int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, i
         return 0;
     }
     idx = 0;
-    p = pobj->display;
+    unsigned char *p = pobj->display;
     unsigned char *end = p + pobj->n_display * 32;
     while (p < end) {
         size = DListCmdSize(p);
@@ -1500,7 +1495,6 @@ int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, i
  * order, so that each vertex has its own entry. */
 unsigned char DList_SetSequentialIndices(struct HSD_PObj *pobj, int attr) {
     int idx;
-    unsigned char *p;
     unsigned int size;
     unsigned int n;
 
@@ -1515,7 +1509,7 @@ unsigned char DList_SetSequentialIndices(struct HSD_PObj *pobj, int attr) {
         return 0;
     }
     idx = 0;
-    p = pobj->display;
+    unsigned char *p = pobj->display;
     unsigned char *end = p + pobj->n_display * 32;
     while (p < end) {
         size = DListCmdSize(p);

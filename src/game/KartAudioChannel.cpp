@@ -371,7 +371,6 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
 void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
 {
     int idx0;
-    int idx1;
     SoundSource *src;
 
     if (this->enabled == 0) {
@@ -385,7 +384,7 @@ void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
     unsigned int type1 = Terrain_ApplyCup2FlagPatch(ground1);
 
     idx0 = 12;
-    idx1 = 12;
+    int idx1 = 12;
     for (int i = 0; i < 13; i++) {
         if (type0 == kSurfaceSeTable[i].ground) {
             idx0 = i;

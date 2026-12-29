@@ -25,14 +25,13 @@ int g_globalTimer;
  * of 0xE000, 0x1C000 apart. */
 void TCPConn_InitBuffers() {
     int addr;
-    int skip;
 
     for (int i = 0; i < MEDIA_BUFFERS; i++) {
         g_mediaBuffers[i].busy = 0;
         g_mediaBuffers[i].data = new char[0xA000];
     }
     addr = 0xE000;
-    skip = g_backupData.options.cabinet - 1;
+    int skip = g_backupData.options.cabinet - 1;
     for (int j = 0; j < 4; j++) {
         if (j == skip) {
             g_channelAddrRanges[j][0] = 0;

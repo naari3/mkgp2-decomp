@@ -385,9 +385,8 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
     } else {
         int k = data->lastClearCupClass;
         unsigned char m = data->lastClearCupUra;
-        int r;
         *key = k;
-        for (r = 1; r <= 8; r++) {
+        for (int r = 1; r <= 8; r++) {
             if (PlayerData_HasReachedRound(data, k, r, m == 0 ? 3 : 7) == 1) {
                 ranks[r - 1] = 1;
             }
@@ -400,7 +399,6 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
 char *Sci2Card_BuildItemGetCardFaceLine(void)
 {
     unsigned char ordinary;
-    unsigned char special;
     const char *hundreds;
     const char *tens;
     const char *ones;
@@ -414,7 +412,7 @@ char *Sci2Card_BuildItemGetCardFaceLine(void)
     }
     unsigned char extra = player->HasExtraItem();
     ordinary = 0;
-    special = 0;
+    unsigned char special = 0;
     int remaining = player->GetItemTotal() - count;
     if (player->lastGetItem != PLAYERDATA_NO_LAST_ITEM) {
         int itemClass = CardFace_ItemClass(g_playerData.lastGetItem);
@@ -1193,21 +1191,15 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
     case 8:
         memset(row, 0, sizeof(row));
         {
-            unsigned char mode;
             unsigned char ranks[8];
-            const char *a;
-            const char *b;
-            const char *c;
-            const char *d;
-            int i;
             key8 = 0;
-            mode = 0;
-            for (i = 0; i < 8; i++) ranks[i] = 0;
+            unsigned char mode = 0;
+            for (int i = 0; i < 8; i++) ranks[i] = 0;
             Sci2Card_PopulateRankRowByMode(&key8, ranks, &mode);
-            a = CardFace_RankText(ranks[2], mode, 2);
-            b = CardFace_RankText(ranks[3], mode, 3);
-            c = CardFace_RankText(ranks[4], mode, 4);
-            d = CardFace_RankText(ranks[5], mode, 5);
+            const char *a = CardFace_RankText(ranks[2], mode, 2);
+            const char *b = CardFace_RankText(ranks[3], mode, 3);
+            const char *c = CardFace_RankText(ranks[4], mode, 4);
+            const char *d = CardFace_RankText(ranks[5], mode, 5);
             sprintf(row, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(key8 * 2 + 17), a, b, c, d);
         }
         if (g_cardFaceHighlightLine == line) highlight = 1;
@@ -1337,12 +1329,11 @@ int Sci2Card_BuildTestCardFaceLine(int line)
         break;
     }
     case 8: {
-        const char *a, *b, *c, *d;
         memset(scratch, 0, sizeof(scratch));
-        a = CardFace_String(2);
-        b = CardFace_String(3);
-        c = CardFace_String(4);
-        d = CardFace_String(5);
+        const char *a = CardFace_String(2);
+        const char *b = CardFace_String(3);
+        const char *c = CardFace_String(4);
+        const char *d = CardFace_String(5);
         sprintf(scratch, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(19), a, b, c, d);
         if (g_cardFaceHighlightLine == line) update = 1;
         strcat(output, scratch);
@@ -1447,8 +1438,6 @@ unsigned char CardPrintJob_KickFontTransfer(void)
 /* send the card-face font to the printer one page at a time. */
 unsigned char CardPrintJob_TickFontTransfer(void)
 {
-    Sci2Card *card;
-
     if (!CardRw_IsOn()) {
         g_cardJobResult = CARDRW_OK;
         return 1;
@@ -1456,7 +1445,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
     if (g_cardJobResult != CARDRW_PENDING) {
         return 1;
     }
-    card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     void *payload = CardPrintJob_GetFontPagePayload(g_printFontPage);
     switch (g_cardCmdStep) {
     case 0:
@@ -1520,12 +1509,11 @@ unsigned char card_save_trigger(unsigned char rewrite)
         g_cardSaveStep = CARDSAVE_START;
         g_cardFaceSkipHeader = 1;
     } else {
-        unsigned char goldTarai;
         g_cardCmdResult = card->SendCmdDispense();
         g_cardSaveStep = CARDSAVE_DISPENSE;
         g_cardCmdSubStep = CARDCMD_DISPENSE;
         g_cardFaceSkipHeader = 1;
-        goldTarai = OneIn(20);
+        unsigned char goldTarai = OneIn(20);
         unsigned char goldKoura = OneIn(20);
         unsigned char goldBanana = OneIn(20);
         if (goldTarai == 1 || goldKoura == 1 || goldBanana == 1) {

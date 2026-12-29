@@ -137,9 +137,8 @@ inline void clWCSnow::UpdateParticle(SnowParticle *q, float motion) {
 void clWCSnow::Update() {
     int i;
     SnowParticle *p;
-    unsigned char wasEnabled;
     float motion = 0.0f;
-    wasEnabled = enabled;
+    unsigned char wasEnabled = enabled;
     clCamera *scene = GetCourseScene3D();
     if (scene == 0) {
         return;

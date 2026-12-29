@@ -217,11 +217,10 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
         res[0].Show(535.0f, 360.0f, 1.0f);
     } else {
         float w = isEnglishVersion() == 0 ? 12.0f : 20.0f;
-        int n;
         skipCheck = 1;
         int len1 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].before, -1));
         int len2 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].after, -1));
-        n = 1;
+        int n = 1;
         if (score / 10 > 0) {
             n = 2;
         }

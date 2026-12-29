@@ -715,7 +715,6 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
     float by;
     float px;
     float dy;
-    int i;
 
     if (isEnglishVersion() == 1) {
         float rowY;
@@ -728,7 +727,7 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
         Draw2D_TextF1Alpha(layer, 366.0f + x, rowY, alpha, "5/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "ページ");
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         px = 60.0f + (120.0f * (float)i + (80.0f + x));
         by = 238.0f + y;
         Draw2D_SpriteScaledAlpha(layer, px, by, 0.85f, 0.85f, alpha, 0x7db, 0);

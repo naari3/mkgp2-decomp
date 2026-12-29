@@ -434,11 +434,10 @@ void clScreenEffect::RenderPass(int pass) {
         IrisCamera(view2, 1.5707963705062866);
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-        float y1, x1, y0, x0;
-        x0 = -320.0f;
-        y0 = -240.0f;
-        x1 = 320.0f;
-        y1 = 240.0f;
+        float x0 = -320.0f;
+        float y0 = -240.0f;
+        float x1 = 320.0f;
+        float y1 = 240.0f;
         GXPosition2f32(x0, y0);
         GXColor1u32(255);
         GXPosition2f32(x1, y0);

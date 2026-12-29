@@ -85,11 +85,10 @@ struct WaveTex {
     void UpdateUV() {
         UV *src;
         UV *dst;
-        int i;
-        float fu, fv;
+        float fu;
         fu = 360.0f * freqU;
-        fv = 360.0f * freqV;
-        for (i = 0; i < count; i++) {
+        float fv = 360.0f * freqV;
+        for (int i = 0; i < count; i++) {
             dst = &output[i];
             src = &input[indices[i]];
             GXDATA_SET_F32(&dst->u, ampU * LUT_CosineDeg(GXDATA_F32(&src->u) * fu + phaseV) + GXDATA_F32(&src->u));
@@ -179,13 +178,11 @@ fail:
 }
 
 clSea::clSea() {
-    const char *name;
-    const char *joint;
     DebugPrintf(" CreateMapEffect : clSea\n");
     model = 0;
     wave = 0;
-    name = 0;
-    joint = 0;
+    const char *name = 0;
+    const char *joint = 0;
     switch (g_cupId) {
     case CUP_MR:
         switch (g_courseVariantIdx) {

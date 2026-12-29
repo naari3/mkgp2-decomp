@@ -4042,8 +4042,7 @@ void RaceVoice_TickMidRaceCall(void) {
                 }
             }
             if (count == 3) {
-                int first;
-                first = -1;
+                int first = -1;
                 int second = -1;
                 int third = -1;
                 for (int j = 0; j < 8; j++) {
@@ -4455,8 +4454,7 @@ void RaceVoice_TickReactionCalls(void) {
             g_voiceRivalNearWindowStart = now;
             g_voiceRivalNearCount = 0;
             {
-                int i;
-                for (i = 0; i < 8; i++) {
+                for (int i = 0; i < 8; i++) {
                     g_voiceRivalNearFlags[i] = 0;
                 }
             }
@@ -4695,9 +4693,8 @@ void RaceVoice_TickReactionCalls(void) {
                 {
                     int i;
                     for (i = 0; i < 5; i++) {
-                        short voice;
                         short nearCur[5] = { 612, 613, 614, 384, 385 };
-                        voice = nearCur[(g_voicePhraseRotation + i) % 5];
+                        short voice = nearCur[(g_voicePhraseRotation + i) % 5];
                         if (g_voiceClipTable[voice].playCount == 0) {
                             VoiceQueue_Push(Voice_LookupCharacterLine((entry)->character, (entry)->id, 1),
                                             0x1F, 0, 1);
@@ -4797,7 +4794,6 @@ void RaceVoice_TickReactionCalls(void) {
 void RaceVoice_TickFinalStretchCall(void) {
     unsigned char pushed = 0;
     OSTime now = OSGetTime();
-    int next;
     if (g_currentVoiceStreamHandle == -1) {
         for (int i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].active && g_raceEntryArray[i].state == RACEVOICE_HIT_BY) {
@@ -4901,7 +4897,7 @@ void RaceVoice_TickFinalStretchCall(void) {
             }
         }
     }
-    next = g_raceEntryArray[g_goalFanfarePlayerIndex].rank + 1;
+    int next = g_raceEntryArray[g_goalFanfarePlayerIndex].rank + 1;
     if (g_gameMode == GAMEMODE_GP) {
         if (next > 4) {
             next = -1;
@@ -5201,7 +5197,7 @@ unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry) {
     float pz = m[2][3];
     float qx = entry->lastX;
     float qz = entry->lastZ;
-    float sx, dx, sz, dz, t;
+    float sx, dx, sz;
     if (s->x1 == s->x2 && s->z1 == s->z2) {
         return 0;
     }
@@ -5210,7 +5206,7 @@ unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry) {
     }
     dx = qx - px;
     sx = s->x2 - s->x1;
-    dz = qz - pz;
+    float dz = qz - pz;
     sz = s->z2 - s->z1;
     float den = sx * dz - dx * sz;
     if (0.0f == den) {
@@ -5218,7 +5214,7 @@ unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry) {
     }
     float ox = s->x1 - px;
     float oz = s->z1 - pz;
-    t = sx * oz - sz * ox;
+    float t = sx * oz - sz * ox;
     float u = dx * oz - dz * ox;
     if (WITHIN_SPAN(u, den)) {
         if (WITHIN_SPAN(t, den)) {

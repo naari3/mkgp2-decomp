@@ -241,7 +241,6 @@ inline void RaceContextSlot::TryLock(int index, RaceContextSlot *other, float ra
  * RACESLOT_PHASE_NONE. */
 void RaceContextArray::PerFrameUpdate() {
     int k;
-    int i;
     int type;
     int otherType;
     RaceContextSlot *slot;
@@ -277,7 +276,7 @@ void RaceContextArray::PerFrameUpdate() {
         return;
     }
 
-    for (i = 0; i < RACE_CONTEXT_SLOTS - 1; i++) {
+    for (int i = 0; i < RACE_CONTEXT_SLOTS - 1; i++) {
         slot = &this->slots[i];
         if (slot->IsAlive() == 1) {
             for (int j = 0; j < RACE_CONTEXT_SLOTS; j++) {

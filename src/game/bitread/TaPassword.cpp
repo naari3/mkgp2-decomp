@@ -98,8 +98,7 @@ static unsigned char PackedChecksum(void) {
 /* The 25 characters as text (g_taPasswordAlphabet), ended by a 0. */
 static void EncodeText(unsigned char *dst) {
     unsigned char text[26];
-    int i;
-    for (i = 0; i < 25; i++) {
+    for (int i = 0; i < 25; i++) {
         for (int j = 0; j < 32; j++) {
             if (j == g_taPasswordBits[i]) {
                 text[i] = g_taPasswordAlphabet[j];
@@ -181,8 +180,7 @@ extern "C" void TaPassword_Build(const unsigned short *name, int chara, int kart
     ShufflePacked(schedule);
     unsigned char rotation = seed % 5;
     {
-        unsigned char *p;
-        p = g_taPasswordBits;
+        unsigned char *p = g_taPasswordBits;
         for (int i = 1; i < 24; i++) {
             unsigned short value = p[i] << rotation;
             p[i] = (value | ((value & 0x3E0) >> 5)) & 31;

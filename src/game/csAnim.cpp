@@ -186,8 +186,7 @@ void clCSAnim::update(float x, float y, float alpha) {
             float g0;
             float b0;
             float a0;
-            float qx;
-            qx = key->x + progress * (nextKey->x - key->x);
+            float qx = key->x + progress * (nextKey->x - key->x);
             float qy = key->y + progress * (nextKey->y - key->y);
             r0 = key->r;
             g0 = key->g;

@@ -6862,8 +6862,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                 }
                 if (invalid == 1) break;
                 {
-                    NameCode *p;
-                    for (p = open + 1; *p != *close; p++) {
+                    for (NameCode *p = open + 1; *p != *close; p++) {
                         for (int j = 0; (unsigned int)j < 5; j++) {
                             if (NAMECODE_STRNCMP(p, g_bannedNameWords[j], 2) == 0) return 1;
                         }
@@ -6876,13 +6875,12 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     open = (NameCode *)NAMECODE_STRSTR(buf, "Ｓ");
     if (open) {
         NameCode *p;
-        int count;
         const NameCode *q;
         NameBool found;
         int j;
         const NameCode *set;
         int bcount;
-        count = 0;
+        int count = 0;
         NameBool prefix_found = 0;
         for (p = buf; *p != *open; p++) {
             for (j = 0; j < 3; j++) {
@@ -6918,14 +6916,13 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     if (open) {
         NameCode *p;
         int count;
-        NameBool prefix_found;
         const NameCode *q;
         NameBool found;
         int j;
         const NameCode *set;
         int bcount;
         count = 0;
-        prefix_found = 0;
+        NameBool prefix_found = 0;
         for (p = buf; *p != *open; p++) {
             for (j = 0; j < 3; j++) {
                 if (*p == sNameMarks[j]) { count++; break; }
@@ -7014,7 +7011,6 @@ unsigned char NameCheck_CardName(const unsigned short *name)
 {
     unsigned short buf[6];
     int leading;
-    int i;
     if (wcslen(name) > NAME_CHARS) {
         DebugPrintf("checkCardName over name string %d\n", wcslen(name));
         return 0;
@@ -7026,15 +7022,15 @@ unsigned char NameCheck_CardName(const unsigned short *name)
         if (buf[leading] != 0x8140) break;
     }
     if (leading > 0) {
-        for (i = leading; i < 6; i++) buf[i - leading] = buf[i];
+        for (int i = leading; i < 6; i++) buf[i - leading] = buf[i];
     }
-    for (i = 4; i >= 0; i--) {
+    for (int i = 4; i >= 0; i--) {
         if (buf[i] != 0x8140 && buf[i] != 0) break;
         buf[i] = 0;
     }
     if (NameCheck_ScanBannedWords(buf) == 1) return 1;
     /* full-width katakana -> hiragana */
-    for (i = 0; i < NAME_CHARS; i++) {
+    for (int i = 0; i < NAME_CHARS; i++) {
         for (int j = 0; j < KANA_CODES; j++) {
             if (cursor[i] == sKatakana[j]) {
                 cursor[i] = sHiragana[j];
@@ -7044,7 +7040,7 @@ unsigned char NameCheck_CardName(const unsigned short *name)
     }
     if (NameCheck_ScanBannedWords(buf) == 1) return 1;
     /* full-width lower case -> upper case */
-    for (i = 0; i < NAME_CHARS; i++) {
+    for (int i = 0; i < NAME_CHARS; i++) {
         for (int j = 0; j < LETTER_CODES; j++) {
             if (*cursor == sLower[j]) {
                 *cursor = sUpper[j];

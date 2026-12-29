@@ -1193,9 +1193,8 @@ Vec g_emberScale = {30.0f * kEmberScaleBase[0], 80.0f * kEmberScaleBase[1], 0.0f
 
 inline void Ember::SetPosition(const Vec *position, float velocityZ) {
     float vx, vy, vz;
-    float sx;
     float half = lbl_806DB508;
-    sx = g_emberScale.x;
+    float sx = g_emberScale.x;
     float sy = g_emberScale.y;
     float sz = g_emberScale.z;
     vel.z = velocityZ;

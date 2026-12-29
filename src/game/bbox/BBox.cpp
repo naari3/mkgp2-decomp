@@ -180,7 +180,6 @@ void BBox::EnsureChild(int oct) {
     Vec lo;
     Vec hi;
     float hx, hy, hz;
-    float cx;
     for (c = this->child; c != 0; c = c->next) {
         int o = c->oct & 0xf;
         if (o == oct) {
@@ -190,7 +189,7 @@ void BBox::EnsureChild(int oct) {
     hx = 0.25f * (this->max.x - this->min.x);
     hy = 0.25f * (this->max.y - this->min.y);
     hz = 0.25f * (this->max.z - this->min.z);
-    cx = hx * g_bboxOctantDirs[oct].x + this->center.x;
+    float cx = hx * g_bboxOctantDirs[oct].x + this->center.x;
     float cy = hy * g_bboxOctantDirs[oct].y + this->center.y;
     float cz = hz * g_bboxOctantDirs[oct].z + this->center.z;
     lo.x = cx - hx;

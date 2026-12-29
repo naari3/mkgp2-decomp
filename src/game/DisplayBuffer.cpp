@@ -18,10 +18,9 @@ TEXHeader g_displayBufferStates[4];
 extern "C" void DisplayBuffers_Reset(void) {
     TEXHeader *header;
     TEXDescriptor *descriptor;
-    TEXPalette *palette;
     header = g_displayBufferStates;
     descriptor = g_displayBufferLinks;
-    palette = g_displayBufferEntries;
+    TEXPalette *palette = g_displayBufferEntries;
     for (int i = 0; i <= 3; i++) {
         header->height = 128;
         header->width = 128;

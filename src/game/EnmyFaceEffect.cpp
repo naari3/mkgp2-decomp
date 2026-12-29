@@ -954,8 +954,7 @@ static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, co
 }
 static void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, FaceMtx *world, int &i, int &j) {
     FaceMtx *matrix;
-    const FaceDrawVec *src;
-    src = quads;
+    const FaceDrawVec *src = quads;
     matrix = world;
     FaceDrawVec *out = vertices;
     for (i = 0; i < 2; ++i) {

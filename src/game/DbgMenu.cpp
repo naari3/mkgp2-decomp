@@ -669,7 +669,6 @@ int g_dbgSceneCount = 14;
 void PaletteSet::DrawTexturedQuad(ResCtrl *r, int idx) {
     float x;
     float y;
-    float w;
 
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     GXSetNumTexGens(1);
@@ -701,7 +700,7 @@ void PaletteSet::DrawTexturedQuad(ResCtrl *r, int idx) {
     } else {
         GXLoadTexObj(rgb + idx * 0x20, GX_TEXMAP0);
     }
-    w = e->tex->width;
+    float w = e->tex->width;
     float h = e->tex->height;
     x = r->x;
     y = r->y;
@@ -861,8 +860,6 @@ unsigned char clHidaka_test02::Update() {
 void clHidaka_test02::PollInput() {
     float x;
     unsigned char hasPos;
-    unsigned char useY;
-    float vn;
 
     this->quit = 0;
     this->next = 0;
@@ -893,7 +890,7 @@ void clHidaka_test02::PollInput() {
     }
     unsigned char hasNeg = 0;
     hasPos = 0;
-    useY = 0;
+    unsigned char useY = 0;
     unsigned char useZ = 0;
     if (0.2f < neg) {
         hasNeg = 1;
@@ -907,7 +904,7 @@ void clHidaka_test02::PollInput() {
     if (0.2f < z) {
         useZ = 1;
     }
-    vn = 0.0f;
+    float vn = 0.0f;
     float vp = vn;
     if (hasNeg) {
         vn = 1.25f * (neg - 0.2f);
@@ -1498,13 +1495,11 @@ clHidaka_test10::~clHidaka_test10() {}
 /* "11:Ttl Test": the title animation, with the g_scrollListEntries sprites
  * while button 1 is held. */
 unsigned char clHidaka_test11::Update() {
-    InputPlayer *pad;
-
     if (!g_scrollListInit) {
         g_scrollListInit = 1;
         g_scrollListY = -0.2f;
     }
-    pad = GetInputManager()->GetPlayer(0);
+    InputPlayer *pad = GetInputManager()->GetPlayer(0);
     if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }

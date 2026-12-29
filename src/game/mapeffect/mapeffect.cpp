@@ -759,10 +759,8 @@ inline void clMapEffectDK::Update() {
     if (seDelay > 0) {
         seDelay--;
     } else if (!SoundMgr_IsActive(0x27)) {
-        unsigned char vol;
-
         seDelay = (int)(1000.0f * g_randTable64[volumeRand]) + 60;
-        vol = (int)(64.0f * g_randTable64[volumeRand]) + 64;
+        unsigned char vol = (int)(64.0f * g_randTable64[volumeRand]) + 64;
         unsigned char pan = 127.0f * g_randTable48[panRand];
         SoundMgr_PlaySE(0x27);
         SoundMgr_SetVolume(0x27, vol);
@@ -932,13 +930,11 @@ inline void clMapEffectKP::Update() {
         parts->Update();
     }
     if (fragJoint) {
-        float s;
-
         fragPhase += 30.0f;
         if (fragPhase >= 360.0f) {
             fragPhase = 0.0f;
         }
-        s = LUT_Sin12Bit(fragPhase);
+        float s = LUT_Sin12Bit(fragPhase);
         float sx = 1.0f - 0.2f * (s < 0.0f ? -s : s);
         HSD_JObj *p = fragJoint;
         for (HSD_JObj *j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
@@ -1221,10 +1217,8 @@ inline void clMapEffectDKC::Update() {
         if (wait > 0) {
             wait--;
         } else if (!SoundMgr_IsActive(0x27)) {
-            unsigned char vol;
-
             wait = (int)(1000.0f * g_randTable64[volIdx]) + 60;
-            vol = (int)(64.0f * g_randTable64[volIdx]) + 64;
+            unsigned char vol = (int)(64.0f * g_randTable64[volIdx]) + 64;
             unsigned char pan = 127.0f * g_randTable48[panIdx];
             SoundMgr_PlaySE(0x27);
             SoundMgr_SetVolume(0x27, vol);

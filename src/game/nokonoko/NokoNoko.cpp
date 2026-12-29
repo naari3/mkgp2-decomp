@@ -305,8 +305,6 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
  * sphere; returns 1 if any was hit, and out (if given) gets the last hit point.
  * With NokoNoko disabled or no sphere the return value is undefined. */
 extern "C" unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
-    unsigned char hit;
-
     if (g_nokonokoEnable == 0 || pos == 0 || radius <= 0.0f) {
 #ifdef __MWERKS__
         return; /* sic: original returns whatever is in r3 */
@@ -314,7 +312,7 @@ extern "C" unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radi
         return (unsigned char)(unsigned long)pos;
 #endif
     }
-    hit = 0;
+    unsigned char hit = 0;
     g_nokonokoHitPos = *pos;
     float r = 8.5f + radius;
     g_nokonokoHitRadius = radius;
@@ -328,7 +326,6 @@ extern "C" unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radi
 
 /* NokoNoko_FindNearest (0x801887BC): nearest live NokoNoko (state < 4) to a point. */
 extern "C" unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
-    NokoNoko *best;
     float bestDist;
     float d;
     Vec diff;
@@ -336,7 +333,7 @@ extern "C" unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
     if (pos == 0 || out == 0) {
         return 0;
     }
-    best = 0;
+    NokoNoko *best = 0;
     for (NokoNoko *n = g_nokonokoHead; n != 0; n = n->next) {
         if (n->state < NOKO_KNOCKED) {
             PSVECSubtract(pos, &n->pos, &diff);
@@ -462,12 +459,12 @@ void NokoNoko::Update() {
     Vec fwd;
     Vec normal;
     float h;
-    float x0, y0;
+    float x0;
     int i;
     unsigned char hitWall;
 
     x0 = this->pos.x;
-    y0 = this->pos.y;
+    float y0 = this->pos.y;
     float z0 = this->pos.z;
     if (this->state < NOKO_KNOCKED) {
         this->yaw += this->turnRate;

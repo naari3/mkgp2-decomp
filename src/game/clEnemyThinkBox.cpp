@@ -777,8 +777,7 @@ extern "C" {
  * box, so with several computer karts they count down once per kart a frame. */
 float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float max) {
     ItemEffectBus *status;
-    clEnemyThink *kartObj;
-    kartObj = g_enemyThinks[kart];
+    clEnemyThink *kartObj = g_enemyThinks[kart];
     clEnemyParam4Player *param = clEnemyParam4Player::Get();
     status = car->GetDriver()->itemBus;
     float bonus = 0.0f;
@@ -837,8 +836,7 @@ static void Decrement(int timer, int &result) {
 void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     int rank;
-    int laps;
-    laps = g_totalLaps - ctrl->GetDriver()->lap;
+    int laps = g_totalLaps - ctrl->GetDriver()->lap;
     int difference = ctrl->GetWaypointIndex();
     rank = ctrl->GetDriver()->rank;
     if (!AI_CheckItemSuppression(kart, laps, difference)) return;
@@ -1124,10 +1122,9 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
         ctrl->itemTimer = timer;
         if (decisionValue <= 0) {
             int laps = g_totalLaps - ctrl->GetDriver()->lap;
-            int use;
             int difference = ctrl->GetWaypointIndex();
             decisionValue = ctrl->GetDriver()->rank;
-            use = 0;
+            int use = 0;
             KartDriver *target = ctrl->GetDriver();
             if (AI_CheckItemSuppression(kart, laps, difference)) {
                 if (timer <= 0)
@@ -1186,10 +1183,9 @@ static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *p) {
     for (int j = 0; j < 8; ++j) {
         other = &g_aiPairRecords[j];
         if (record != other && other->driver) {
-            float py;
             m = other->driver->GetKartRootMtx();
             float px = m[0][3];
-            py = m[1][3];
+            float py = m[1][3];
             float pz = m[2][3];
             p->x = px;
             p->y = py;
