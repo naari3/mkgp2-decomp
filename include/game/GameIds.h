@@ -193,9 +193,9 @@ enum SceneSprite {
      * sprite_sel_title.tpl, sp_ceremony.tpl, sp_res_no_s.tpl,
      * sp_res_time.tpl) */
     RES_MSG_WINDOW = 0x57F,
-    RES_COURSE_LOGO_0 = 0x751,           /* "ããªãªãã¼ã"; course n is + 2 * n */
+    RES_COURSE_LOGO_0 = 0x751,           /* "マリオビーチ"; course n is + 2 * n */
     RES_TITLE_LINE = 0x76A,              /* the fading gold line */
-    RES_TITLE_ENTER_NAME = 0x8AE,        /* "ååãå¥åãã¦ãã ãã" */
+    RES_TITLE_ENTER_NAME = 0x8AE,        /* "名前を入力してください" */
     RES_CEREMONY_BAND = 0x8C7,
     RES_CEREMONY_ARROW = 0x8CD,
     RES_RESULT_RANK_0 = 0x96B,           /* the small "1st"; place n is + n */
@@ -217,16 +217,16 @@ enum SceneSprite {
     RES_AWARD_WINDOW_MIDDLE = 0x14E8,
     RES_AWARD_LINE = 0x14E9,
     RES_AWARD_PLATE_SILVER = 0x14EA,
-    RES_CONQUER_YI = 0x1529,             /* "ã¨ãã·ã¼ã«ããå¶è¦" */
-    RES_TITLE_PLATE = 0x152C,            /* "ç¾å¨ã®ç§°å·" */
+    RES_CONQUER_YI = 0x1529,             /* "ヨッシーカップ制覇" */
+    RES_TITLE_PLATE = 0x152C,            /* "現在の称号" */
     /* Class and character select (tpl2_JP_sp_CCsel.tpl,
      * tpl2_JP_sp_CHARAsel02*.tpl, tpl2_JP_sp_joutyuu.tpl) */
     RES_CCSEL_50CC = 0x1666,
-    RES_CCSEL_TA_HINT = 0x166F,          /* "å¯¾æ¦ã­ã£ã³ã»ã«ãã¿ã³ãæ¼ããªãã..." */
+    RES_CCSEL_TA_HINT = 0x166F,          /* "対戦キャンセルボタンを押しながら..." */
     RES_CHARASEL_MARIO = 0x169B,         /* the face */
     RES_CHARASEL_FRAME = 0x16A8,
-    RES_CHARASEL_EXPERT = 0x16AC,        /* "ä¸ç´èåã" */
-    RES_CHARASEL_STAT_NAMES = 0x16AE,    /* "ããã / ããã / ãããããã" */
+    RES_CHARASEL_EXPERT = 0x16AC,        /* "上級者向き" */
+    RES_CHARASEL_STAT_NAMES = 0x16AE,    /* "かそく / おもさ / さいこうそく" */
     RES_CHARASEL_STARS_EMPTY = 0x16AF,
     RES_CHARASEL_STAR = 0x16B0,
     RES_CHARASEL_STAR_ALPHA = 0x16CC,
@@ -237,17 +237,17 @@ enum SceneSprite {
     RES_DK_COIN_PLUS = 0x14C9,           /* "+" of the RES_DK_COIN_DIGIT_0 font */
     RES_MILEAGE_PLATE = 0x16D1,
     RES_MILEAGE_PLATE_END = 0x16D2,
-    RES_MILEAGE_TOTAL_SO_FAR = 0x16D6,   /* "ãã¾ã¾ã§ã®åè¨" */
-    RES_MILEAGE_TOTAL = 0x16D7,          /* "åè¨" */
-    RES_MILEAGE_COIN = 0x16D8,           /* "ã³ã¤ã³" */
-    RES_NEXT_GOODS = 0x1924,             /* "æ¬¡ã®è³åã¾ã§" */
+    RES_MILEAGE_TOTAL_SO_FAR = 0x16D6,   /* "いままでの合計" */
+    RES_MILEAGE_TOTAL = 0x16D7,          /* "合計" */
+    RES_MILEAGE_COIN = 0x16D8,           /* "コイン" */
+    RES_NEXT_GOODS = 0x1924,             /* "次の賞品まで" */
     RES_MILEAGE_PLATE_LARGE = 0x1D56,
     RES_MILEAGE_PLATE_LARGE_MIDDLE = 0x1D57,
     RES_MILEAGE_PLATE_LARGE_END = 0x1D58,
     /* Ending (tpl2_JP_sp_ed_allclear*.tpl, tpl2_sp_ed_font.tpl: A..Z, then
      * the signs) */
-    RES_ENDING_URA_CUP = 0x179F,         /* "ããã«ãããé¸ã¹ãããã«ãªãã¾ãã!" */
-    RES_ENDING_4000_COINS = 0x17A0,      /* "ããªãªã³ã¤ã³ã4,000æéããã¨..." */
+    RES_ENDING_URA_CUP = 0x179F,         /* "うらカップが選べるようになりました!" */
+    RES_ENDING_4000_COINS = 0x17A0,      /* "マリオコインを4,000枚集めると..." */
     RES_ENDING_FONT_A = 0x1DA1,
     RES_ENDING_FONT_DOT = 0x1DBB,
     RES_ENDING_FONT_LEFT_QUOTE = 0x1DBC, /* written < */
@@ -266,30 +266,30 @@ enum SceneSprite {
     RES_ITEMINFO_PANEL_RED = 0x17A3,
     RES_ITEMINFO_PANEL_GREEN = 0x17A4,
     RES_ITEMINFO_PANEL_BLUE = 0x17A6,
-    RES_ITEMINFO_HOW_TO_GET = 0x17AB,    /* "æ±ºå®ããã¢ã¤ãã ã¯ã¬ã¼ã¹ä¸­ã«..." */
+    RES_ITEMINFO_HOW_TO_GET = 0x17AB,    /* "決定したアイテムはレース中に..." */
     RES_ITEMSEL_FRAME_TOP = 0x17BC,      /* Mario's red; character n is + n */
     RES_ITEMSEL_FRAME_MIDDLE = 0x17BD,
     RES_ITEMSEL_FRAME_BOTTOM = 0x17BE,
     RES_ITEMSEL_SLOT_1 = 0x17E4,
     RES_ITEMSEL_SLOT_2 = 0x17E5,
     RES_ITEMSEL_SLOT_3 = 0x17E6,
-    RES_ITEMSEL_CHOOSE_NEW = 0x192B,     /* "æ°ããã¢ã¤ãã ãããã¶" */
+    RES_ITEMSEL_CHOOSE_NEW = 0x192B,     /* "新しくアイテムをえらぶ" */
     RES_TAINFO_DIGIT_0 = 0x1A9A,         /* digit n is + n */
-    RES_TAINFO_COURSE_YI_1 = 0x1AB4,     /* "ã¨ãã·ã¼ãã¼ã¯1" */
+    RES_TAINFO_COURSE_YI_1 = 0x1AB4,     /* "ヨッシーパーク1" */
     RES_ITEM_OVERLAY_0 = 0x1E1D,         /* the streak behind an item picture; overlay n is + n */
     RES_COURSE_MAP_MR_1 = 0x1E5B,
     /* Title lines and waiting for the others (tpl2_JP_sp_titleFONT_*.tpl,
      * tpl2_JP_sp_VSwait*.tpl, tpl2_JP_sp_namCAMshot.tpl) */
-    RES_NAMCAM_ALIGN_FACE_CAPTION = 0x18DD, /* "é¡ããã¬ã¼ã ã«ãããã¦ãã ãã" */
-    RES_TITLE_NEW_TITLE_WON = 0x1AD9,    /* "æ°ããç§°å·ãæã«å¥ãã¾ãã" */
-    RES_TITLE_REPLACE_TITLE = 0x1ADA,    /* "æ°ããç§°å·ã«æ¸ãããã¾ãã?" */
-    RES_TITLE_CLASS_VS = 0x1ADE,         /* "å¯¾æ¦ã¢ã¼ã ã¯ã©ã¹ã»ã¬ã¯ã" */
+    RES_NAMCAM_ALIGN_FACE_CAPTION = 0x18DD, /* "顔をフレームにあわせてください" */
+    RES_TITLE_NEW_TITLE_WON = 0x1AD9,    /* "新しい称号を手に入れました" */
+    RES_TITLE_REPLACE_TITLE = 0x1ADA,    /* "新しい称号に書きかえますか?" */
+    RES_TITLE_CLASS_VS = 0x1ADE,         /* "対戦モード クラスセレクト" */
     RES_TITLE_CLASS_GP = 0x1ADF,
     RES_TITLE_CLASS_TA = 0x1AE0,
-    RES_VS_WAIT_CANCEL = 0x1B1E,         /* "å¯¾æ¦ã­ã£ã³ã»ã«" */
-    RES_VS_WAIT_TIME_SKIP = 0x1B1F,      /* "ã¿ã¤ã ã¹ã­ãã" */
-    RES_VS_WAIT_FOR_OTHERS = 0x1B20,     /* "ä»ã®åå èãå¾ã£ã¦ãã¾ã" */
-    RES_VS_WAIT_INSERT_CARD = 0x1B21    /* "ããªãªã«ã¼ããå¥ãããã¾ã" */
+    RES_VS_WAIT_CANCEL = 0x1B1E,         /* "対戦キャンセル" */
+    RES_VS_WAIT_TIME_SKIP = 0x1B1F,      /* "タイムスキップ" */
+    RES_VS_WAIT_FOR_OTHERS = 0x1B20,     /* "他の参加者を待っています" */
+    RES_VS_WAIT_INSERT_CARD = 0x1B21    /* "マリオカードを入れられます" */
 };
 
 /* The NamCam dressing-up pictures: the caps and wigs laid on a photo in a race
