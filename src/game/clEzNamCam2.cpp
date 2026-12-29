@@ -673,26 +673,26 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     if (Sci2Card_IsCardInReader()) text->SetTextureW(g_playerData.name);
     else text->SetTexture("　");
     text[1].color = 0xFFFFFFBF;
-    (text + 1)->SetScale(1.25f, 1.25f);
+    text[1].SetScale(1.25f, 1.25f);
     text[2].color = 0xFFFFFFBF;
-    (text + 2)->SetScale(1.25f, 1.25f);
+    text[2].SetScale(1.25f, 1.25f);
     /* One height for all the labels: with a local that is assigned only once,
      * or with both coordinates passed from the table, X is loaded first. */
     float y;
     if (!isEnglishVersion()) {
         y = kNamCamEnglish[0].y;
-        (text + 1)->SetPos(kNamCamEnglish[0].x, y);
-        (text + 1)->SetTexture(g_namCamHintJp[0]);
+        text[1].SetPos(kNamCamEnglish[0].x, y);
+        text[1].SetTexture(g_namCamHintJp[0]);
         y = kNamCamEnglish[1].y;
-        (text + 2)->SetPos(kNamCamEnglish[1].x, y);
-        (text + 2)->SetTexture(g_namCamHintJp[1]);
+        text[2].SetPos(kNamCamEnglish[1].x, y);
+        text[2].SetTexture(g_namCamHintJp[1]);
     } else {
         y = kNamCamJapanese[0].y;
-        (text + 1)->SetPos(kNamCamJapanese[0].x, y);
-        (text + 1)->SetTexture(g_namCamHintEn[0]);
+        text[1].SetPos(kNamCamJapanese[0].x, y);
+        text[1].SetTexture(g_namCamHintEn[0]);
         y = kNamCamJapanese[1].y;
-        (text + 2)->SetPos(kNamCamJapanese[1].x, y);
-        (text + 2)->SetTexture(g_namCamHintEn[1]);
+        text[2].SetPos(kNamCamJapanese[1].x, y);
+        text[2].SetTexture(g_namCamHintEn[1]);
     }
 }
 

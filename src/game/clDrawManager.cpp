@@ -94,7 +94,7 @@ void clDrawManager::SetMaxClipZ(float z) {
 void clDrawManager::Dispatch() {
     int i = bucketCount;
     while (i-- > 0) {
-        (&buckets[i])->Dispatch();
+        buckets[i].Dispatch();
     }
 }
 

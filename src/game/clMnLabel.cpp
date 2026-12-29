@@ -118,7 +118,7 @@ clMnLabel::clMnLabel(int cur_, int layer_, int id)
     }
     bg = new clFloatCounter[2];
     bg->Set(320.0f, -320.0f, 480);
-    (bg + 1)->Set(960.0f, 320.0f, 480);
+    bg[1].Set(960.0f, 320.0f, 480);
     DimBackground(fade.get());
     HoldZero(slideOut.get());
     HoldZero(slideIn.get());

@@ -1488,7 +1488,7 @@ void KartFx_SideWater_Update(DrawEffect *self)
     if (self->slot.visible) {
         int idx = self->variant;
 
-        float height = (g_subFlameCurves + idx)->Evaluate(self->work.flame.frame);
+        float height = g_subFlameCurves[idx].Evaluate(self->work.flame.frame);
 
         height /= 100.0f;
         if (!height) {

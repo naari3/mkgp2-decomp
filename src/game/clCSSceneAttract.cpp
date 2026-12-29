@@ -1158,11 +1158,11 @@ public:
             std::list<SprCacheVal>::iterator n = cache.begin();
             std::list<SprCacheVal>::iterator e = cache.end();
             while (n != e) {
-                if ((*n).ref > 0) {
-                    (*n).ref = 0;
+                if (n->ref > 0) {
+                    n->ref = 0;
                 } else {
-                    if ((*n).res != 0) {
-                        delete (*n).res;
+                    if (n->res != 0) {
+                        delete n->res;
                     }
                     n = cache.erase(n);
                     continue;
