@@ -97,6 +97,7 @@
 #include "game/ChallengeSetup.h"
 #include "game/RaceGameTeardown.h"
 #include "game/SceneDrawInline.h"
+#include "game/ChallengeFrame.h"
 
 struct SuikaSlot {
     clNormal3D *objA;
@@ -292,7 +293,6 @@ inline void ShotVec::Zero() {
 #define CGAMECOIN_ZERO 0.0f
 #define CGAMECOIN_MR
 #include "game/CGameCoin.hpp"
-#include "game/ChallengeFrame.h"
 
 inline void clCGameMR::AddBallToCamera(clShadow *cam) {
     if (cam != 0 && suikaBall->obj != 0) {

@@ -88,6 +88,7 @@
 #include "game/RaceGameTeardown.h"
 #include "game/MtxTranslationInline.h"
 #include "game/SceneDrawInline.h"
+#include "game/ChallengeFrame.h"
 struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
 
 struct RaceSound; extern RaceSound *g_raceSound;
@@ -194,7 +195,6 @@ inline void ShotVec::Zero() {
 
 #define CGAMECOIN_DK
 #include "game/CGameCoin.hpp"
-#include "game/ChallengeFrame.h"
 
 inline int clCGameCoinBase::FindFreeShot() {
     int idx = 0;

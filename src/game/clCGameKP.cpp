@@ -94,6 +94,7 @@
 #include "game/ChallengeSetup.h"
 #include "game/SceneDrawInline.h"
 #include "game/RaceGameTeardown.h"
+#include "game/ChallengeFrame.h"
 struct CoinVObj {
     virtual ~CoinVObj();
     virtual unsigned char Begin();
@@ -418,7 +419,6 @@ inline void BlackShell::AttachToJoint() {
 
 /* Coin game update and its inline helpers. */
 #include "game/types/clInputInterface.h"
-#include "game/ChallengeFrame.h"
 
 /* Throws a coin of kind (0, 1 or 2: slower, flatter or higher with a
  * trail) from pos in direction angle, when card play is on. */

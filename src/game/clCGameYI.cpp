@@ -25,6 +25,7 @@
 
 #include "game/types/SpawnRow.h"
 #include "game/ChallengeFrame.h"
+#include "game/DrawManagerFrame.h"
 /* --- owned .data 0x804ECC20..0x804EDA78 (tools/own_data.py) --- */
 extern "C" SpawnRow g_coinChallengeCoinsClass0[76] = {
     {-541.5566f, 0.0f, -4344.612f, 1},
@@ -586,7 +587,6 @@ int clCGameYI::Update() {
 }
 
 #include "game/SceneDrawInline.h"
-#include "game/DrawManagerFrame.h"
 
 void clCGameYI::Draw() {
     if (active) {
