@@ -112,6 +112,11 @@ inline void clFloatCounter::TickTween() {
     }
 }
 
+static inline void DrawTurned(ResCtrl &c) {
+    c.rotation = 0.017453292f * g_hitMessageSwing;
+    c.DrawOnce(4);
+}
+
 /* Draws the message while one is shown: it slides down over 16 frames and
  * sways, its glow and photo, emblem and name in front, the burst blinking
  * every 20 frames; at frame 166 it slides back up and is gone at 182. */
@@ -166,16 +171,14 @@ extern "C" int HitMessageOverlay_FrameUpdate()
     c.blendDst = GX_BL_ONE;
     c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
     c.SetScaleXY(0.78999996f, 0.85f);
-    c.rotation = 0.017453292f * g_hitMessageSwing;
-    c.DrawOnce(4);
+    DrawTurned(c);
 
     if (g_hitMessagePhotoRes != -1) {
         c.Clear();
         c.resId = g_hitMessagePhotoRes;
         c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
         c.SetScaleXY(0.56f, 0.62f);
-        c.rotation = 0.017453292f * g_hitMessageSwing;
-        c.DrawOnce(4);
+        DrawTurned(c);
     }
 
     if (g_hitMessageEmblemRes != -1) {
@@ -183,8 +186,7 @@ extern "C" int HitMessageOverlay_FrameUpdate()
         c.resId = g_hitMessageEmblemRes;
         c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
         c.scaleY = c.scaleX = 0.9f;
-        c.rotation = 0.017453292f * g_hitMessageSwing;
-        c.DrawOnce(4);
+        DrawTurned(c);
     }
 
     if (g_hitMessageNameRes != -1) {
@@ -196,8 +198,7 @@ extern "C" int HitMessageOverlay_FrameUpdate()
         }
         c.Show(450.0f, off + (36.0f + (34.0f - g_hitMessageSlideTween->Value())), 1.0f);
         c.SetScale(g_hitMessageScales[g_hitMessageScaleIndex]);
-        c.rotation = 0.017453292f * g_hitMessageSwing;
-        c.DrawOnce(4);
+        DrawTurned(c);
     }
 
     {
