@@ -414,7 +414,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
     } else {
         unsigned char alias = ItemAlias_SourceToDest((unsigned char)ItemAlias_HitRemapLookup(this->kind));
         if (this->kind == ITEM_BOMB_EXPLOSION) {
-            alias = (unsigned char)ITEM_BOMB_EXPLOSION_ALIAS;
+            alias = ITEM_BOMB_EXPLOSION_ALIAS;
         }
         memcpy(&copy, this, sizeof(copy));
         copy.kind = alias;

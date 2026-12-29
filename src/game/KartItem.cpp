@@ -534,7 +534,7 @@ KartDriver::~KartDriver()
     }
     delete accessory;
     accessory = 0;
-    RaceSlot_SetDriverPtr((int)raceSlot, 0);
+    RaceSlot_SetDriverPtr(raceSlot, 0);
 }
 
 /* Shows or hides one of the driver's heads (happy, normal, sad), when the
@@ -673,7 +673,7 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
         lodFar = new clNormal3D(model->low, 0);
     }
     RaceSlot_SetDriverPtr(raceSlot, this);
-    if ((int)raceSlot == g_kartStartSlot)
+    if (raceSlot == g_kartStartSlot)
         localPlayer = 1;
     else
         localPlayer = 0;
@@ -819,7 +819,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     raceSlot = slot;
     if (!this->model || !driver || !animation || !other) return 0;
     RaceSlot_SetDriverPtr(raceSlot, this);
-    if ((int)raceSlot == g_kartStartSlot)
+    if (raceSlot == g_kartStartSlot)
         localPlayer = 1;
     else
         localPlayer = 0;

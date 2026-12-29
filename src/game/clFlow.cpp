@@ -739,7 +739,7 @@ int FlowGuide_SetText(int value) {
     }
     g_flowGuideMsgId = value;
     g_flowGuideSprite->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
-    g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)value);
+    g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, value);
     g_flowGuideSprite->Preload();
     g_flowGuideSprite->SetPos(-26.0f, 45.0f);
     g_flowGuideSprite->SetLoop(1);

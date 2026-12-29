@@ -300,7 +300,7 @@ inline void ItemSelectChildSprite::DrawEffect(unsigned char active) {
 static inline void PlaceOverlay(ItemSelectChildOverlay *overlay, int &handle, float scale, std::auto_ptr<clIntCounter> &alpha, unsigned char active) {
     SpriteHandle_SetPos(handle, overlay->x, overlay->y);
     SpriteHandle_SetScale(handle, scale, scale);
-    SpriteHandle_SetCornerAlpha(handle, (unsigned char)alpha->Value());
+    SpriteHandle_SetCornerAlpha(handle, alpha->Value());
     SpriteHandle_SetActiveFlag(handle, active);
     SpriteHandle_RecomputeCull(handle);
 }

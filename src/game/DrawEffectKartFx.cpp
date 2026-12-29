@@ -1205,7 +1205,7 @@ void KartFx_Smoke_Update(DrawEffect *self)
     }
 
     self->scale = self->work.smokeSpark.grow * self->work.smokeSpark.size;
-    if ((int)self->work.spray.ground != TERRAIN_MUD) {
+    if (self->work.spray.ground != TERRAIN_MUD) {
         self->slot.alpha = 0.5f * self->work.smokeSpark.alpha;
     } else if (self->work.driver == 0) {
         self->slot.alpha = 0.8f * self->work.smokeSpark.alpha;
@@ -1566,19 +1566,19 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->BindEither(FXMODEL_TIP_WATER1, FXMODEL_TIP_WATER2);
         } else {
             self->BindEither(FXMODEL_DORO_S, FXMODEL_DORO_L);
         }
-        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
         } else {
             self->slot.alpha = 0.8f;
         }
         self->work.spark.size = Rand_RangeFloat(0.6f, 1.4f);
         self->work.spark.life = 1.0f;
-        switch ((int)(unsigned char)self->slot.resource) {
+        switch ((unsigned char)self->slot.resource) {
         case FXMODEL_TIP_WATER1:
             self->work.spark.size *= 0.4f;
             break;
@@ -1595,7 +1595,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         KartDriver_ReadMatrix(root, self->work.driver);
         Mtx44_GetTranslation_ColMajor(&trans, root);
         float yaw = Mtx44_GetYawOfPosZ(root);
-        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             if (!self->work.spray.fromTire) {
                 Vec3_Set(&dir, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
                 Vec2_RotateX(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-60.0f, -45.0f)));
@@ -1631,7 +1631,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         }
         break;
     case DRAWEFFECT_STATE_OUT:
-        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->vel.y -= 0.07f;
         } else {
             self->vel.y -= 0.11f;

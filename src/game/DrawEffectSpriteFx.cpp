@@ -1637,7 +1637,7 @@ void Effect_FireMovie_Update(DrawEffect *self)
         if (self->work.timers[0] > 110) {
             Float_StepUp(&self->work.fade.level, 0.1f, 1.0f);
             SpriteHandle_SetCornerAlpha(self->work.handle[1],
-                                        (unsigned char)(int)(255.0f * self->work.fade.level));
+                                        (int)(255.0f * self->work.fade.level));
             SpriteHandle_Show(self->work.handle[1]);
         }
         if (self->work.timers[0] > 190) {
@@ -1675,7 +1675,7 @@ static void FadeToBlack(DrawEffect *self) {
         self->Free();
     } else {
         Float_StepUp(&self->work.fade.level, 0.05f, 1.0f);
-        SpriteHandle_SetCornerAlpha(self->work.handle[0], (unsigned char)(int)(255.0f * self->work.fade.level));
+        SpriteHandle_SetCornerAlpha(self->work.handle[0], (int)(255.0f * self->work.fade.level));
         SpriteHandle_RecomputeCull(self->work.handle[0]);
     }
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find pointer casts in src/game that change nothing, and drop them.
 
-    python3 tools/helpers/cast_sweep.py [--apply] [src/game/X.cpp ...]
+    python3 tools/helpers/cast_sweep.py [--apply] [--arith] [src/game/X.cpp ...]
 
 Every pointer or reference cast is removed on its own and the unit compiled
 in a temporary directory; when the object file stays byte-identical the cast
@@ -10,6 +10,10 @@ Afterwards build main.dol and run tools/host_check.py: some casts are only
 needed by the host compiler (function pointer to void *), and code that is
 dead in this build (`if (sizeof(void *) != 4)`) can lose a cast it needs
 without any trace in the object, so read the diff.
+
+With --arith the casts to char, short, int and long are tried instead. Keep
+those that say something (a value cut to a byte on purpose, a float cut to a
+whole number, the unsigned compare that stands for a range check).
 """
 import os
 import re
@@ -25,6 +29,9 @@ TMP = tempfile.mkdtemp(prefix='cast_sweep')
 
 CAST = re.compile(r'\((?:const |struct |unsigned |signed |volatile )*[A-Za-z_][A-Za-z0-9_:]*(?: const)?'
                   r' ?(?:\*+|&)(?: ?const)? ?\) ?(?=[A-Za-z_&(*"])')
+ARITH = re.compile(r'\((?:(?:un)?signed )?(?:char|short|int|long)\) ?(?=[A-Za-z_(-])')
+if '--arith' in sys.argv:
+    CAST = ARITH
 OPERAND = re.compile(r'[A-Za-z_]\w*(?:(?:->|\.)\w+|\[[^\[\]]*\]|\(\))*')
 HIDDEN = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"', re.S)
 
@@ -99,7 +106,7 @@ def cut(source, cast):
 def main():
     args = sys.argv[1:]
     apply = '--apply' in args
-    args = [a for a in args if a != '--apply']
+    args = [a for a in args if a not in ('--apply', '--arith')]
     jobs = []
     for u in sorted(args or COMMANDS):
         s = open(u, encoding='latin-1', newline='').read()

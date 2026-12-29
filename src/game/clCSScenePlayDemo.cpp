@@ -307,7 +307,7 @@ unsigned char DemoRace::Tick() {
     g_carObjects[0]->FrameUpdate(0);
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, buttons, 0, brake);
     ai->Update();
-    if ((unsigned char)IsRaceStarted() == 1) {
+    if (IsRaceStarted() == 1) {
         Waypoint *a = paths->LookupCheckpointOffset(0, 0);
         Waypoint *b = paths->LookupCheckpointOffset(0, 1);
         Vec v = {0.0f, 0.0f, 0.0f};
@@ -331,7 +331,7 @@ unsigned char DemoRace::Tick() {
     scene->GetInterest(&g_playDemoInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_playDemoEye, g_playDemoInterest);
-    if (g_raceTimerOn == 1 && (unsigned char)IsRaceStarted() == 1 && !g_raceEnded) {
+    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && !g_raceEnded) {
         if (g_raceTimeRemaining > 0.0f) {
             g_raceTimeRemaining -= 1.0f / 60.0f;
             if (g_raceTimeRemaining < 0.0f) {

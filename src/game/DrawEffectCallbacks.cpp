@@ -383,7 +383,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
         } else {
             self->slot.BindResourceEx(FXMODEL_DORO_L);
         }
-        if ((int)self->work.impact.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.impact.ground == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
         } else {
             self->slot.alpha = 0.4f;
@@ -399,7 +399,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
             self->work.scaled.base = 3.0f * Rand_RangeFloat(0.8f, 1.2f);
             break;
         }
-        if ((int)self->work.impact.ground == TERRAIN_MUD_SPLASH) {
+        if (self->work.impact.ground == TERRAIN_MUD_SPLASH) {
             self->work.scaled.base *= 0.5f;
         }
         self->work.scaled.grow = 1.0f;
@@ -581,12 +581,12 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
             self->slot.BindResourceEx(FXMODEL_DORO_L);
         }
         self->slot.visible = 1;
-        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
         } else {
             self->slot.alpha = 0.4f;
         }
-        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->work.scaled.base = 2.0f * Rand_RangeFloat(0.5f, 1.5f);
         } else {
             self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);

@@ -121,7 +121,7 @@ static const ArrowLayout courseArrows[16] = {
     };
 
 static inline void SetWhiteAlpha(ResCtrl *ctrl, float a) {
-    unsigned char alpha = (unsigned char)(int)(255.0f*a);
+    unsigned char alpha = (unsigned char)(255.0f*a);
     ctrl->SetColor(0xFFFFFF00u|alpha);
 }
 
