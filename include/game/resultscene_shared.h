@@ -182,9 +182,7 @@ extern "C" {
 
 static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
         if (e->on >= 0) {
-            int j;
-            float sc;
-            for (j = 0; j < 10; j++) {
+            for (int j = 0; j < 10; j++) {
                 if (e->subs[j].n >= 0) {
                     float t;
                     float ssc = 0.035f * (t = 1.0f - (float)e->subs[j].n / 15.0f);
@@ -195,7 +193,7 @@ static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
                     p->b->Draw();
                 }
             }
-            sc = 0.05f * e->scale;
+            float sc = 0.05f * e->scale;
             p->a->SetScreenPos(e->x, e->y);
             p->a->SetRotation(MTXDegToRad(e->rx), MTXDegToRad(e->ry), MTXDegToRad(e->rz));
             p->a->SetScale(sc, sc, sc);
@@ -204,8 +202,7 @@ static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
 }
 
 static inline void ResultFlakes_Draw(ResultFlakes *p) {
-    int i;
-    for (i = 0; i < 3; i++) ResultStar_Draw(p, &p->e[i]);
+    for (int i = 0; i < 3; i++) ResultStar_Draw(p, &p->e[i]);
 }
 
 #include "game/types/clRankLog.h"
@@ -337,16 +334,14 @@ struct ResultKartSlot {
 
 static inline void KartSlot_Init2(ResultKartSlot **karts, int i) {
     float t[3][4];
-    ResultKartSlot *k;
     karts[i] = new ResultKartSlot(kResultKartOrder[i]);
     karts[i]->x = 30.0f * (float)i + 70.0f;
-    k = karts[i];
+    ResultKartSlot *k = karts[i];
     PSMTXTrans(t, k->x, -33.0f, -40.0f);
     PSMTXConcat(t, k->m, k->out);
 }
 struct ResultKartSet {
     ResultKartSet() {
-        int i;
         Vec v;
         cam = new clCamera("cone.dat");
         model = new LObjList("cone.dat", 0);
@@ -358,16 +353,15 @@ struct ResultKartSet {
         cam->SetEyePosition(&v);
         v.z = 0.0f;
         cam->SetInterest(&v);
-        for (i = 0; i < 13; i++) {
+        for (int i = 0; i < 13; i++) {
             KartSlot_Init2(karts, i);
             ProcessSystemTick(0);
         }
     }
     ~ResultKartSet() {
-        int i;
         delete cam;
         delete model;
-        for (i = 0; i < 13; i++) delete karts[i];
+        for (int i = 0; i < 13; i++) delete karts[i];
     }
     clCamera *cam;
     LObjList *model;
@@ -379,10 +373,9 @@ static inline void KartSet_Draw(ResultKartSet *k) {
     if (k->on) {
         SetCourseScene3D(k->cam);
         if (k->cam->Ready()) {
-            int i;
             k->model->ApplyForCObj();
             k->cam->DebugFlush();
-            for (i = 0; i < 13; i++) {
+            for (int i = 0; i < 13; i++) {
                 ResultKartSlot *kt = k->karts[i];
                 if (!(kt->x < -70.0f || kt->x > 70.0f)) {
                     kt->driver->RenderTimed(0, 1);
@@ -431,7 +424,6 @@ static inline void Fade_Draw(ResultFade *f) {
 }
 
 inline ResultFlakes::ResultFlakes() {
-    int i;
     stopped = 0;
     timer = 0;
     interval = 0x78;
@@ -443,7 +435,7 @@ inline ResultFlakes::ResultFlakes() {
     b->SetScreenScale(0.0f, 1.0f);
     { const Vec *v = (const Vec *)kResultModelPosB; b->SetPos(kResultModelPosB[0], v->y, v->z); }
     b->SetScale(0.035f, 0.035f, 0.035f);
-    for (i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
+    for (int i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
 }
 
 extern "C" {
@@ -488,13 +480,11 @@ static inline void Slot_Tick(ResultKartSlot *k) {
 }
 
 static inline void KartSet_Update(ResultKartSet *ks) {
-    int i;
     if (ks->on) {
-        for (i = 0; i < 13; i++) {
-            ResultKartSlot *k;
+        for (int i = 0; i < 13; i++) {
             if (ks->on2 == 1 && ks->karts[i]->x >= 70.0f) continue;
             ks->karts[i]->x -= 0.3f;
-            k = ks->karts[i];
+            ResultKartSlot *k = ks->karts[i];
             if (k->x < -70.0f && ks->on2 == 0) {
                 int j = i - 1;
                 if (j < 0) j = 12;

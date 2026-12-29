@@ -206,10 +206,9 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
 
 /* Six item ids have no voice line. */
 unsigned char KartAudioChannel::IsVoicedItem(int id) {
-    const int *p = kUnvoicedItems;
 
-    for (int i = 0; i < 6; i++, p++) {
-        if (id == *p) {
+    for (int i = 0; i < 6; i++) {
+        if (id == kUnvoicedItems[i]) {
             return 0;
         }
     }

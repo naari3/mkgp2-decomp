@@ -933,7 +933,6 @@ unsigned char MiyazakiConsole_AddPathNode() {
  * button 2 steps to the node's next corner, holding decide moves the corner
  * with the stick, and anything else moves the camera. */
 static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char left) {
-    Vec *point;
     clPathNode *sel;
     clPathNode *node;
     int i;
@@ -944,8 +943,8 @@ static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char le
                 node = g_miyazakiPathHead;
                 while (node) {
                     DebugPrintf("  {\n");
-                    for (i = 0, point = node->points; i < 4; i++, point++) {
-                        DebugPrintf("    { %ff, %ff, %ff },\n", point->x, point->y, point->z);
+                    for (i = 0; i < 4; i++) {
+                        DebugPrintf("    { %ff, %ff, %ff },\n", node->points[i].x, node->points[i].y, node->points[i].z);
                     }
                     DebugPrintf("    AREA_FLAG_EXACT, 0.0f, 0.0f\n");
                     DebugPrintf("  },\n");

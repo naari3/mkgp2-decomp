@@ -15,8 +15,11 @@ Rules:
             nothing outside its loops reads i.
     elseif  `} else { if (...) {...} }` becomes `} else if (...) {...}`.
     compound  `x = x + y;` becomes `x += y;`.
-    truth   `(a < b) ? 1 : 0` becomes `(a < b)`.
-    return  `if (a < b) return 1; return 0;` becomes `return a < b;`.
+    index   a pointer that steps through an array next to a counter
+            (`for (i = 0; i < 4; i++, p++) p->x`) becomes `array[i].x`.
+
+`(a < b) ? 1 : 0` to `a < b` and `if (a < b) return 1; return 0;` to
+`return a < b;` were tried the same way (12-29): none of 33 places match.
 
 `try` rewrites one place per file in each round, builds once, compares the
 whole object (code, data, exception tables) with the one from before and puts
@@ -212,13 +215,78 @@ def compound(m):
     return '%s%s %s= %s;' % (m[1], m[2], m[3], m[4])
 
 
+FOR = re.compile(r'^(\s*)for \((?:(int |unsigned int )?(\w+) = 0(?:, (\w+) = ([^,;]+))?)?; ([^;]*); ([^;]*)\)(.*)$')
+
+
+def index(text):
+    lines, found = text.split('\n'), []
+    for i, line in enumerate(lines):
+        m = FOR.match(line)
+        if not m or not m[3]:
+            continue
+        steps, count = m[7].split(', '), m[3]
+        if not any(x in (count + '++', '++' + count) for x in steps):
+            continue
+        ind, end = len(m[1]), i + 1
+        while end < len(lines) and (not lines[end].strip() or indent(lines[end]) > ind):
+            end += 1
+        limit = block_end(lines, i, ind)
+        inside = end  # steps written as the last statements of the body count too
+        while not re.search(r'\bcontinue\b', ' '.join(lines[i:end])) and inside > i + 1:
+            last = re.match(r'^\s*(\w+)\+\+;$', lines[inside - 1])
+            if not last or indent(lines[inside - 1]) != ind + 4:
+                break
+            steps.append(last[1] + '++')
+            inside -= 1
+        for step in steps:
+            p = step.replace('++', '')
+            if p == count or '++' not in step or not re.match(r'\w+$', p):
+                continue
+            word, base, new = re.compile(r'\b%s\b' % p), None, list(lines)
+            for k in range(i - 1, max(i - 12, 0), -1):
+                d = re.match(r'^\s*(?:(?:const |struct )*[A-Za-z_][\w:]* \*)?%s = ([^;]+);\s*$' % p, lines[k])
+                if d and not (m[4] == p):
+                    base, new[k] = d[1], None
+                    break
+                if word.search(lines[k]) and not (m[4] == p):
+                    break
+            if m[4] == p:
+                base = m[5]
+            if not base or '=' in base:
+                continue
+            base = re.sub(r'^&([\w.>\[\]-]+)\[0\]$', r'\1', base)
+            if not re.match(r'[\w.>\[\]-]+$', base):
+                continue
+            if base == 'this' or word.search(m[6]):
+                continue
+            body = '\n'.join(l for l in lines[i + 1:end] if l.strip() != p + '++;')
+            kind = d and re.match(r'\s*((?:const |struct )*[A-Za-z_][\w:]* \*)', d[0])
+            if len(word.findall(body)) > 3:  # often used: the pointer stays, set from the counter
+                if not kind or not m[8].endswith('{') or re.search(r'\b%s(\+\+| [+-]?= )' % p, body):
+                    continue
+                body = '%s    %s%s = &%s[%s];\n%s' % (m[1], kind[1], p, base, count, body)
+            else:
+                body = re.sub(r'\b%s->' % p, lambda x: '%s[%s].' % (base, count), body)
+                body = re.sub(r'\*%s\b(?!\+\+)' % p, lambda x: '%s[%s]' % (base, count), body)
+                body = re.sub(r'(?<=[(,] )%s(?=[,)])|(?<=\()%s(?=[,)])' % (p, p),
+                              lambda x: '&%s[%s]' % (base, count), body)
+                if word.search(body):
+                    continue
+            if any(l is not None and word.search(l) for l in new[end:limit]) and p != count:
+                rest = '\n'.join(l for l in new[end:limit])
+                if not re.match(r'(?s).*?\b%s = ' % p, rest) or word.search(re.split(r'\b%s = ' % p, rest)[0]):
+                    continue
+            new[i] = '%sfor (%s%s = 0; %s; %s)%s' % (m[1], m[2] or '', count, m[6],
+                                                   ', '.join(x for x in m[7].split(', ') if x != step), m[8])
+            new[i + 1:end] = [body]
+            found.append((i, '\n'.join(l for l in new if l is not None), i))
+    return found
+
+
 RULES = {
     'blocks': blocks, 'decls': decls, 'fors': fors, 'elseif': elseif,
     'compound': by_pattern(r'^(\s*)([\w.>\[\]-]+) = \2 ([-+*/|&^]) ([^;\n]+);', compound),
-    'truth': by_pattern(r'\(([^()?;\n]*(?:\([^()]*\)[^()?;\n]*)* (?:[<>]=?|[!=]=) [^()?;\n]*(?:\([^()]*\))?)\) \? 1 : 0',
-                        lambda m: '(' + m[1] + ')'),
-    'return': by_pattern(r'^( *)if \((.*)\) (?:\{\s*)?return 1;\s*(?:\}\s*)?return 0;',
-                         lambda m: m[1] + 'return ' + m[2] + ';'),
+    'index': index,
 }
 
 

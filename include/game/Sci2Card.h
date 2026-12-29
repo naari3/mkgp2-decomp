@@ -148,9 +148,7 @@ typedef struct Sci2Card {
     /* Sends n bytes, each repeated until the port takes it. */
     inline void SendRaw(int n, unsigned char *p)
     {
-        int i;
-
-        for (i = 0; n > 0;) {
+        for (int i = 0; n > 0;) {
             if (SendByte(p[i]) == 0) {
                 i++;
                 n--;
@@ -207,21 +205,16 @@ typedef struct Sci2Card {
      * 3 for a bad sum. Receive writes the same test out. */
     inline int CheckFrame(unsigned char *rx, int rxLen)
     {
-        int len;
-        unsigned char *q;
-        int sum;
-        int i;
-
         if (rxLen < 2) {
             return 1;
         }
-        len = rx[1];
+        int len = rx[1];
         if (rxLen != len + 2) {
             return 1;
         }
-        sum = len;
-        q = rx + 2;
-        for (i = len - 1; i > 0; i--) {
+        int sum = len;
+        unsigned char *q = rx + 2;
+        for (int i = len - 1; i > 0; i--) {
             sum ^= *q++;
         }
         if ((unsigned char)sum != rx[len + 1]) {
@@ -242,7 +235,6 @@ typedef struct Sci2Card {
         unsigned char *q;
         int sum;
         int len;
-        int i;
 
         if (Available(&count) == 0 && count > 0) {
             while (RecvByte(&c) == 0) {
@@ -261,7 +253,7 @@ typedef struct Sci2Card {
                     } else {
                         sum = len;
                         q = rx + 2;
-                        for (i = len - 1; i > 0; i--) {
+                        for (int i = len - 1; i > 0; i--) {
                             sum ^= *q++;
                         }
                         if ((unsigned char)sum != rx[len + 1]) {

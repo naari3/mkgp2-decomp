@@ -29,10 +29,9 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 static inline unsigned char HSD_JObjMtxIsDirty(HSD_JObj *jobj)
 {
     unsigned int flags;
-    unsigned char dirty;
     HSD_JOBJ_ASSERT(0x25D, jobj);
     flags = jobj->flags;
-    dirty = 0;
+    unsigned char dirty = 0;
     if (!(flags & JOBJ_USER_DEFINED_MTX) && (flags & JOBJ_MTX_DIRTY)) {
         dirty = 1;
     }

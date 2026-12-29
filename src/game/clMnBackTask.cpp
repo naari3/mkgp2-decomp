@@ -276,13 +276,12 @@ void clMnHandleTask::Close() {
  * (the turn the other way) never show (original_bugs.md); +5 is shown
  * without being preloaded. */
 void clMnHandleTask::Update() {
-    const AnimResStep *e = kHandleAnimSteps;
     int res = 0;
-    for (int i = 0; i < 13; i++, e++) {
-        if (counter < e->threshold) {
+    for (int i = 0; i < 13; i++) {
+        if (counter < kHandleAnimSteps[i].threshold) {
             break;
         }
-        res = e->resId;
+        res = kHandleAnimSteps[i].resId;
     }
     ResCtrl ctrl;
     float s = scale->Value();

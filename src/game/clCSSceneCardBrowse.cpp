@@ -378,7 +378,6 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     float nameX, rowY;
     OptionDrawPoint tp;
     float pulseScale, pulseAlpha;
-    const float *positions;
     int i;
     if (isEnglishVersion() == 1) {
         Draw2D_TextF1Alpha(layer, 388.0f + x, 112.0f + y, alpha, "1/5");
@@ -435,12 +434,11 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     rowY = 356.0f + y;
     Draw2D_SpriteAlpha(layer, rowOrigin.x, rowY, alpha, RES_CARD_ROW_BGM_VOLUME);
     rowOrigin.y = 33.0f + rowY;
-    positions = optionPositions;
-    for (i = 0; i < 5; i++, positions++) {
+    for (i = 0; i < 5; i++) {
         if (volume == i) {
-            Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0 + i);
+            Draw2D_SpriteAlpha(layer, rowOrigin.x + optionPositions[i], rowOrigin.y, alpha, RES_CARD_VOLUME_0 + i);
         } else {
-            Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0_GREY + i);
+            Draw2D_SpriteAlpha(layer, rowOrigin.x + optionPositions[i], rowOrigin.y, alpha, RES_CARD_VOLUME_0_GREY + i);
         }
     }
     if (volumeNoticeTimer < 60.0f) {
@@ -767,9 +765,8 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
             if (row & 1) {
                 id = RES_CARD_WIN_EMPTY_ALT;
             }
-            const int *p = winMilestones;
-            for (int j = 0; j < 17; j++, p++) {
-                if (i + 1 == *p) {
+            for (int j = 0; j < 17; j++) {
+                if (i + 1 == winMilestones[j]) {
                     id--;
                     if ((i + 1) % 10 == 0) {
                         id = i / 10 + RES_CARD_WIN_10;

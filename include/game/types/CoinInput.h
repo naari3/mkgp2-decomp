@@ -26,12 +26,10 @@ extern "C" int abs(int);
  * coin pulses, then latches the button command for this frame. */
 inline void clMenuInput::ProcessInput() {
     clInputInterface *pl;
-    int target;
     unsigned char flipped;
     int notch;
     int oldAbs;
     unsigned char moved;
-    int cmd;
 
     if (!(CoinPcbGain() < 1.0f)) {
         if (--idleTimer <= 0) {
@@ -46,7 +44,7 @@ inline void clMenuInput::ProcessInput() {
     }
     pl = GetInputManager()->GetPlayer(0);
     dir = INPUT_STEP_NONE;
-    target = Clamp<int>((int)(3.0f * pl->GetSteering()), -3, 3);
+    int target = Clamp<int>((int)(3.0f * pl->GetSteering()), -3, 3);
     notch = this->notch;
     moved = 0;
     flipped = 0;
@@ -110,16 +108,15 @@ inline void clMenuInput::ProcessInput() {
     if (flipped == 1) {
         idleTimer = 0;
         if (!(CoinPcbGain() < 1.0f)) {
-            StrPcb *pcb;
             idleTimer = 2;
-            pcb = StrPcb_GetInstance();
+            StrPcb *pcb = StrPcb_GetInstance();
             if (pcb != 0) {
                 pcb->ResetCommandsZero(0);
             }
         }
     }
     buttons = 0;
-    cmd = MENUCMD_NONE;
+    int cmd = MENUCMD_NONE;
     if (pl->GetHeld(INPUT_ITEM)) {
         buttons |= g_kpHeldButtonBit;
     }

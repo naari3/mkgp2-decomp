@@ -168,7 +168,6 @@ int clYokome::Update() {
 /* Lists the 14 jobs with a cursor while none runs, otherwise draws the
  * running one; then the time Update and Draw took, in microseconds. */
 void clYokome::Draw() {
-    const JobEntry *e;
     int i;
     char buf[0x40];
 
@@ -176,8 +175,8 @@ void clYokome::Draw() {
     if (task == 0) {
         OverlayText(1, 3, 5, "Select ID Number %d", sel);
         OverlayText(1, 3, sel + 7, ">");
-        for (i = 0, e = g_yokomeJobs; i < 14; i++, e++) {
-            sprintf(buf, "%2d. %s", i, e->name);
+        for (i = 0; i < 14; i++) {
+            sprintf(buf, "%2d. %s", i, g_yokomeJobs[i].name);
             OverlayText(1, 5, i + 7, buf);
         }
     } else if (!task->done) {

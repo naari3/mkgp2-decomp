@@ -52,11 +52,9 @@ inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
     sprites.at(0)->SetPos(ax, ay);
     sprites.at(1)->SetPos(bx, by);
 
-    TextManager *label;
-    float x, y;
-    label = labels.at(0);
-    x = ax + offs[0][0];
-    y = ay + offs[0][1];
+    TextManager *label = labels.at(0);
+    float x = ax + offs[0][0];
+    float y = ay + offs[0][1];
     label->SetPos(x, y);
     label = labels.at(1);
     x = ax + offs[1][0];
@@ -245,9 +243,8 @@ inline void ChoicePanel::RefreshLayout() {
 
 inline void ChoicePanel::UpdateCredits() {
     if (state < STATE_START_CONFIRM && creditOn == 1) {
-        bool unavailable;
         int needed = CreditMgr_GetCoinsNeeded(creditMgr);
-        unavailable = needed <= 0 || CreditMgr_GetCoinsPerCredit(creditMgr) == -1;
+        bool unavailable = needed <= 0 || CreditMgr_GetCoinsPerCredit(creditMgr) == -1;
         if (!unavailable && credits != needed) {
             credits = needed;
             if (!isEnglishVersion()) {
@@ -293,11 +290,9 @@ inline void ChoicePanel::PlaceTexts() {
     labels.at(0)->SetPos((12.0f + joint.x) + offset, 12.0f + joint.y);
     labels.at(0)->SetScale(joint.scaleX * scale, joint.scaleY * scale);
     labels.at(0)->SetAngle(joint.rotation);
-    {
-        unsigned int c = labels.at(0)->color;
-        c = ((int)(255.0f * joint.alpha) & 0xFF) | (c & 0xFFFFFF00);
-        labels.at(0)->color = c;
-    }
+    unsigned int c = labels.at(0)->color;
+    c = ((int)(255.0f * joint.alpha) & 0xFF) | (c & 0xFFFFFF00);
+    labels.at(0)->color = c;
     sprites.at(0)->Sample(0x1ecd, &joint);
     labels.at(1)->SetPos(joint.x + offset, joint.y);
     labels.at(1)->SetScale(joint.scaleX * scale, joint.scaleY * scale);
@@ -393,7 +388,6 @@ inline void ChoicePanel::Update(int step, bool confirm) {
 /* Draw the control once on a layer . */
 inline void ResCtrl::Draw(int layer) { DrawOnce(layer); }
 inline void ChoicePanel::Draw() {
-    TextRenderer *mgr;
     if (showFrame) {
         ResCtrl r;
         r.mode = 2;
@@ -420,7 +414,7 @@ inline void ChoicePanel::Draw() {
         }
     }
     for (std::vector<Sprite *>::iterator it = sprites.begin(); it != sprites.end(); ++it) (*it)->Draw();
-    mgr = TextRenderer::GetInstance();
+    TextRenderer *mgr = TextRenderer::GetInstance();
     for (std::vector<TextManager *>::iterator jt = labels.begin(); jt != labels.end(); ++jt) mgr->Draw(*jt, 5);
     cursor->Draw();
 }

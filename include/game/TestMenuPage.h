@@ -21,9 +21,7 @@ struct InputManager;
  * number of title rows above the first choice. */
 static inline void TestPage_DrawItems(clTestMode *self, TestMenuLine *it, int sel)
 {
-    int i;
-
-    for (i = 0; it[i].text != 0; i++) {
+    for (int i = 0; it[i].text != 0; i++) {
         if (i != sel || self->blink <= 0x1E) {
             if (self->text != 0) {
                 DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);

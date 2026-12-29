@@ -167,12 +167,12 @@ inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float a
  * draw callback if it has one, and its ground shadow, smaller and fainter
  * the higher it is (none past 200). */
 void ItemObjectManager::RenderImpl() {
-    ItemObject *slot = slots;
     float scale;
     float alpha;
     float y;
 
-    for (int i = 0; i < ITEM_OBJECT_SLOTS; i++, slot++) {
+    for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
+        ItemObject *slot = &slots[i];
         if (!slot->inUse) {
             continue;
         }

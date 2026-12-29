@@ -1165,17 +1165,15 @@ void Effect_PompSplat_Spawn(DrawEffect *self) {
     Vec3_Copy(&child->pos, &pos);
     child->work.driver = self->work.driver;
 
-    float *angle = angles;
     for (int i = 0; i < 6; i++) {
         child = DrawEffect_SpawnDirect(Effect_InkTip_Update);
         Vec3_Copy(&child->pos, &pos);
         Vec3_Set(&child->vel, 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
         Vec2_RotateX(&child->vel, &child->vel, DEG_TO_RAD(45.0f));
-        Vec2_RotateZ(&child->vel, &child->vel, DEG_TO_RAD(*angle + Rand_RangeFloat(-18.0f, 18.0f)));
+        Vec2_RotateZ(&child->vel, &child->vel, DEG_TO_RAD(angles[i] + Rand_RangeFloat(-18.0f, 18.0f)));
         Vec2_RotateY(&child->vel, &child->vel, DEG_TO_RAD(-90.0f));
         Mtx44_TransformVec3(&child->vel, m, child->vel);
         child->work.driver = self->work.driver;
-        angle++;
     }
     self->Free();
 }

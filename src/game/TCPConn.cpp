@@ -64,10 +64,9 @@ unsigned int GlobalTimer_IsRunning() {
  * its size, or 0 when all six are in use. */
 extern "C" void *TCPConn_AllocTxBuffer(int *out_size)
 {
-    MediaBuffer *buf = g_mediaBuffers;
 
-    for (int i = 0; i < MEDIA_BUFFERS; buf++, i++) {
-        if (buf->busy == 0 && buf->data != 0) {
+    for (int i = 0; i < MEDIA_BUFFERS; i++) {
+        if (g_mediaBuffers[i].busy == 0 && g_mediaBuffers[i].data != 0) {
             g_mediaBuffers[i].busy = 1;
             if (out_size) {
                 *out_size = 0xA000;

@@ -6846,10 +6846,8 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             if (prefix_found == 1) { set = sLower; bcount = LETTER_CODES; }
             found = 0;
             if (open + 1) {
-                q = set;
                 for (int i = 0; i < bcount; i++) {
-                    if (open[1] == *q) { found = 1; break; }
-                    q++;
+                    if (open[1] == set[i]) { found = 1; break; }
                 }
             }
             if (!found) return 1;
@@ -6887,10 +6885,8 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             if (prefix_found == 1) { set = sLower; bcount = LETTER_CODES; }
             found = 0;
             if (open + 2) {
-                q = set;
                 for (int i = 0; i < bcount; i++) {
-                    if (open[2] == *q) { found = 1; break; }
-                    q++;
+                    if (open[2] == set[i]) { found = 1; break; }
                 }
             }
             if (!found) return 1;

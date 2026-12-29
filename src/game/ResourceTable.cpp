@@ -15892,14 +15892,12 @@ static ResourceTableEntry *ResourceTable_Find(int id) {
         gResTableCacheKey = id;
         return &kResourceTableMain[id];
     }
-    ResourceTableEntry *p = kResourceTableExt;
     for (int i = 0; i < 4; i++) {
-        if (id == p->id) {
+        if (id == kResourceTableExt[i].id) {
             gResTableCacheKey = id;
             gResTableCacheIdx = i;
             return &kResourceTableExt[i];
         }
-        p++;
     }
     return 0;
 }

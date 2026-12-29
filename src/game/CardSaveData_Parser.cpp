@@ -934,8 +934,8 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
         dest->getItemList[unlockIndex] = CardFlag(unlock);
     }
     }
-    const CardUnlockRule *rule = sCardUnlockTable.rules;
-    for (i = 0; i < 203; i++, rule++) {
+    for (i = 0; i < 203; i++) {
+        const CardUnlockRule *rule = &sCardUnlockTable.rules[i];
         if (rule->savedFlag >= 0 && dest->getItemList[rule->savedFlag] == 1 && rule->category >= 0)
             dest->items[rule->category] = 1;
         if (rule->group >= 0 && rule->savedFlag >= 0 && dest->getItemList[rule->savedFlag] == 1)

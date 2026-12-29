@@ -82,15 +82,14 @@ inline void SpeedCurve::UpdateSpeedCap(float v) {
         }
     } else {
         float target;
-        float a;
         float maxSpeed;
         float brake = this->brake;
         capped = 1;
-        a = accelScale * speedTable[speedClass].accel;
+        float a = accelScale * speedTable[speedClass].accel;
         maxSpeed = speedTable[speedClass].maxProgress;
         target = throttle * maxSpeed;
         brake *= a;
-        progress = progress - brake;
+        progress -= brake;
         if (progress < 0.0f) progress = 0.0f;
         if (progress > target) {
             progress -= a;

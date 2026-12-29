@@ -495,18 +495,16 @@ void RefillChoice::Update() {
         groups[0]->sprite->alpha = 0.0f;
         for (int k = 0; k < 4; k++) text[k]->color = 0xffffff00;
     }
-    SpriteAnimHandle **group;
     const float *xs;
-    group = groups;
     const float *ys = choiceY;
     xs = choiceX;
-    for (int i = 0; i < 4; ++i, ++group) {
-        if (*group) {
-            Sprite *sprite = (*group)->sprite;
+    for (int i = 0; i < 4; ++i) {
+        if (groups[i]) {
+            Sprite *sprite = groups[i]->sprite;
             float y = ys[row];
             float x = xs[column];
             sprite->SetPos(x, y);
-            (*group)->sprite->AdvanceAnim(0.0165f);
+            groups[i]->sprite->AdvanceAnim(0.0165f);
         }
     }
 }

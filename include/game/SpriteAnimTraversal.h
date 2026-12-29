@@ -17,14 +17,13 @@ extern void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float 
 /* Compose two affine 2D transforms, permitting the output to alias either input. */
 static inline void SpriteAnim_Concat(float *out, const float *a, const float *b) {
     float t[6];
-    int i;
     t[0] = a[0] * b[0] + a[1] * b[3];
     t[1] = a[0] * b[1] + a[1] * b[4];
     t[2] = a[2] + (a[0] * b[2] + a[1] * b[5]);
     t[3] = a[3] * b[0] + a[4] * b[3];
     t[4] = a[3] * b[1] + a[4] * b[4];
     t[5] = a[5] + (a[3] * b[2] + a[4] * b[5]);
-    for (i = 0; i < 6; i++) out[i] = t[i];
+    for (int i = 0; i < 6; i++) out[i] = t[i];
 }
 
 #endif

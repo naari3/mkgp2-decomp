@@ -31,9 +31,7 @@ struct PathManager {
 
     void DetachAll()
     {
-        int i;
-
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             entries[i].node = -1;
             active[i] = 0;
         }

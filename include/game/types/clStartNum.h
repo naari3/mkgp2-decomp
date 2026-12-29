@@ -58,15 +58,13 @@ struct clStartNum : clCTaskInterface {
             kind = 3;
         }
         fade->Set(0x190, 0, 10);
-        {
-            ResCtrl rc;
-            rc.resId = kind + RES_START_NUMBER_0;
-            sprites[0] = rc.CreateHandle(layer);
-            sprites[1] = rc.CreateHandle(layer);
-            rc.mode = RESCTRL_TEV_TINT;
-            sprites[2] = rc.CreateHandle(layer);
-            SpriteHandle_SetActiveFlag(sprites[2], 0);
-        }
+        ResCtrl rc;
+        rc.resId = kind + RES_START_NUMBER_0;
+        sprites[0] = rc.CreateHandle(layer);
+        sprites[1] = rc.CreateHandle(layer);
+        rc.mode = RESCTRL_TEV_TINT;
+        sprites[2] = rc.CreateHandle(layer);
+        SpriteHandle_SetActiveFlag(sprites[2], 0);
     }
     ~clStartNum();
     void Finish() { delete this; }

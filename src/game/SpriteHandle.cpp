@@ -507,9 +507,8 @@ extern "C" int ReleaseResource(int id) {
         ReleaseResource(n);
     }
     int key = ResourceTable_GetGroupKey(SpriteResId_Resolve(a));
-    ResourceSlot *e = g_spriteResSlots;
-    for (int i = 0; i < 600; e++, i++) {
-        if (key == e->group) {
+    for (int i = 0; i < 600; i++) {
+        if (key == g_spriteResSlots[i].group) {
             g_spriteResRefCounts[i]--;
             if (g_spriteResRefCounts[i] == 0) {
                 g_spriteResSlots[i].Release();

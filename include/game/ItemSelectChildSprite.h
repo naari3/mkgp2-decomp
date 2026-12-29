@@ -13,10 +13,8 @@ struct ItemSelectChildEffect {
     std::auto_ptr<clFloatCounter> fade;
     ItemSelectChildEffect();
     void SetPos(float y_, float x_) {
-        float px;
-        float py;
-        px = x_;
-        py = y_;
+        float px = x_;
+        float py = y_;
         x = px;
         y = py;
     }
@@ -32,10 +30,8 @@ struct ItemSelectChildOverlay {
     std::auto_ptr<clIntCounter> alpha, pulse;
     ItemSelectChildOverlay();
     void SetPos(float y_, float x_) {
-        float px;
-        float py;
-        px = x_;
-        py = y_;
+        float px = x_;
+        float py = y_;
         x = px;
         y = py;
     }

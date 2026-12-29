@@ -38,8 +38,7 @@ extern "C" CameraView g_drawEffectCamera;
 static inline int DrawEffect_AllocSlot()
 {
     DrawEffect *e;
-    int i;
-    for (i = 0; i < 0x200; i++) {
+    for (int i = 0; i < 0x200; i++) {
         if (g_drawEffectSlots[i].active == 0) {
             e = &g_drawEffectSlots[i];
             memset(e, 0, sizeof(DrawEffect));
@@ -52,17 +51,14 @@ static inline int DrawEffect_AllocSlot()
 
 static inline DrawEffect *DrawEffect_SpawnInline(DrawEffectCallback callback)
 {
-    int i;
-    DrawEffect *e;
-
     if (callback == 0) {
         return 0;
     }
-    i = DrawEffect_AllocSlot();
+    int i = DrawEffect_AllocSlot();
     if (i < 0) {
         return 0;
     }
-    e = &g_drawEffectSlots[i];
+    DrawEffect *e = &g_drawEffectSlots[i];
     e->callback = callback;
     return e;
 }

@@ -41,14 +41,13 @@ public:
     inline void ScrollUV(float du, float dv)
     {
         float u;
-        float v;
 
         if (uvMtxValid == 0) {
             PSMTXIdentity(uvMtx);
             uvMtxValid = 1;
         }
         u = uvMtx[0][3] + du;
-        v = uvMtx[1][3] + dv;
+        float v = uvMtx[1][3] + dv;
         if (u > 0.0f) {
             while (u > 1.0f) {
                 u -= 1.0f;
