@@ -773,6 +773,17 @@ int MiyazakiConsole_OnNumberMenu(int msg, void *, int id, int, unsigned int valu
     return 0;
 }
 
+static void DeleteViewerModel(void) {
+    if (g_miyazakiViewerModel != 0) {
+        delete g_miyazakiViewerModel;
+        g_miyazakiViewerModel = 0;
+    }
+    if (g_miyazakiViewerDrawId >= 0) {
+        SceneLights_RemoveByOwner(g_miyazakiViewerDrawId);
+        g_miyazakiViewerDrawId = -1;
+    }
+}
+
 void MiyazakiConsole_LoadCamera(const char *name) {
     GXDrawDone();
     while (g_miyazakiPathCurrent != 0) {
@@ -783,14 +794,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
         g_miyazakiViewerCamera = 0;
     }
     SetCourseScene3D(0);
-    if (g_miyazakiViewerModel != 0) {
-        delete g_miyazakiViewerModel;
-        g_miyazakiViewerModel = 0;
-    }
-    if (g_miyazakiViewerDrawId >= 0) {
-        SceneLights_RemoveByOwner(g_miyazakiViewerDrawId);
-        g_miyazakiViewerDrawId = -1;
-    }
+    DeleteViewerModel();
     if (name == 0) {
         return;
     }
@@ -1173,14 +1177,7 @@ int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection
     case 2:
         GXDrawDone();
         while (g_miyazakiPathCurrent) MapDebugRemoveNode(g_miyazakiPathCurrent);
-        if (g_miyazakiViewerModel) {
-            delete g_miyazakiViewerModel;
-            g_miyazakiViewerModel = 0;
-        }
-        if (g_miyazakiViewerDrawId >= 0) {
-            SceneLights_RemoveByOwner(g_miyazakiViewerDrawId);
-            g_miyazakiViewerDrawId = -1;
-        }
+        DeleteViewerModel();
         SceneLights_Reset();
         if (g_miyazakiViewerCamera) {
             delete g_miyazakiViewerCamera;
