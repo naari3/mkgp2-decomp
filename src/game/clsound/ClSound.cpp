@@ -715,6 +715,12 @@ static void ResetStreams(ClStreamSlot *streams) {
     }
 }
 
+static void FreeSoundFile(void *data) {
+    if (data) {
+        OSFreeToHeap(__OSCurrHeap, data);
+    }
+}
+
 /* Once: starts ARAM, the audio interface and MusyX, loads the four
  * sounddata files, pushes the sound groups of sSoundGroups, sets up the
  * reverb and chorus, clears the voice slots and starts the streams. If a
@@ -767,18 +773,10 @@ void ClSound_InitSoundSystem(void) {
                     }
                 }
             }
-            if (g_sndPoolData) {
-                OSFreeToHeap(__OSCurrHeap, g_sndPoolData);
-            }
-            if (g_sndProjectData) {
-                OSFreeToHeap(__OSCurrHeap, g_sndProjectData);
-            }
-            if (g_sndSampleDir) {
-                OSFreeToHeap(__OSCurrHeap, g_sndSampleDir);
-            }
-            if (samples) {
-                OSFreeToHeap(__OSCurrHeap, samples);
-            }
+            FreeSoundFile(g_sndPoolData);
+            FreeSoundFile(g_sndProjectData);
+            FreeSoundFile(g_sndSampleDir);
+            FreeSoundFile(samples);
             g_sndPoolData = 0;
             g_sndProjectData = 0;
             g_sndSampleDir = 0;
@@ -795,15 +793,9 @@ void ClSound_Shutdown(void) {
         sndQuit();
         ARReset();
         AIReset();
-        if (g_sndPoolData) {
-            OSFreeToHeap(__OSCurrHeap, g_sndPoolData);
-        }
-        if (g_sndProjectData) {
-            OSFreeToHeap(__OSCurrHeap, g_sndProjectData);
-        }
-        if (g_sndSampleDir) {
-            OSFreeToHeap(__OSCurrHeap, g_sndSampleDir);
-        }
+        FreeSoundFile(g_sndPoolData);
+        FreeSoundFile(g_sndProjectData);
+        FreeSoundFile(g_sndSampleDir);
         g_sndPoolData = 0;
         g_sndProjectData = 0;
         g_sndSampleDir = 0;
