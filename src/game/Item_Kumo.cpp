@@ -351,6 +351,12 @@ enum KumoStep {
     KUMO_FADE = 3
 };
 
+static inline void ScaleCloud(ItemObject *self, const char *body, float scaleA, Vec &scaleB, float scaleC) {
+    self->sprite.SetJointScaleByName("item_model_joint", scaleA, scaleA, scaleA);
+    self->sprite.SetJointScaleByName(body, scaleB.x, scaleB.y, scaleB.z);
+    self->sprite.SetJointScaleByName("item_me_chn6_joint", scaleC, scaleC, 1.0f);
+}
+
 /* Over the kart it hit for up to 1800 frames: the thunder cloud shocks it
  * (ITEMFX_THUNDER_SHOCK, sound 0x93), the snow and rain clouds start their
  * weather effect, with their looping sounds; it leaves when the kart's
@@ -533,19 +539,13 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
 
     switch (self->kind) {
     case ITEM_RAI_UN:
-        self->sprite.SetJointScaleByName("item_model_joint", scaleA, scaleA, scaleA);
-        self->sprite.SetJointScaleByName("item_raiun_joint", scaleB.x, scaleB.y, scaleB.z);
-        self->sprite.SetJointScaleByName("item_me_chn6_joint", scaleC, scaleC, 1.0f);
+        ScaleCloud(self, "item_raiun_joint", scaleA, scaleB, scaleC);
         break;
     case ITEM_YUKI_GUMO:
-        self->sprite.SetJointScaleByName("item_model_joint", scaleA, scaleA, scaleA);
-        self->sprite.SetJointScaleByName("item_yukigumo_joint", scaleB.x, scaleB.y, scaleB.z);
-        self->sprite.SetJointScaleByName("item_me_chn6_joint", scaleC, scaleC, 1.0f);
+        ScaleCloud(self, "item_yukigumo_joint", scaleA, scaleB, scaleC);
         break;
     case ITEM_AMA_GUMO:
-        self->sprite.SetJointScaleByName("item_model_joint", scaleA, scaleA, scaleA);
-        self->sprite.SetJointScaleByName("item_amagumo_joint", scaleB.x, scaleB.y, scaleB.z);
-        self->sprite.SetJointScaleByName("item_me_chn6_joint", scaleC, scaleC, 1.0f);
+        ScaleCloud(self, "item_amagumo_joint", scaleA, scaleB, scaleC);
         break;
     }
 
