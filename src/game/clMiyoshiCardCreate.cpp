@@ -1,11 +1,11 @@
 #include "game/types/operator_new.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/clInputInterface.h"
-/* clMiyoshi (0x80061054..0x8006178C): a debug
- * job that writes a made-up card. A menu picks the character, the clears of
- * each class, used / gold / location-test flags, the wins, the mileage and
- * the items; its last row builds g_playerData from them (Construct) and
- * saves it to the card. Also the card command and test-word name tables. */
+/* clMiyoshi (0x80061054..0x8006178C): a debug job that writes a made-up card.
+ * A menu picks the character, the clears of each class, used / gold /
+ * location-test flags, the wins, the mileage and the items; its last row
+ * builds g_playerData from them (Construct) and saves it to the card. Also
+ * the card command and test-word name tables. */
 extern "C" {
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
@@ -64,7 +64,7 @@ struct MiyoshiState {
         status = STATUS_MENU;
         counter = 0;
     }
-    bool MiyoshiState_IsDone() const;
+    bool IsDone() const;
 };
 /* clMiyoshi, the card-create test mode. Built with -RTTI on -rostr
  * -inline deferred: the compiler emits the names, base list, table and the
@@ -97,7 +97,7 @@ clMiyoshi::~clMiyoshi() {
         g_displayContext = 0;
     }
 }
-inline bool MiyoshiState::MiyoshiState_IsDone() const {
+inline bool MiyoshiState::IsDone() const {
     if (status != MiyoshiState::STATUS_DONE) {
         return false;
     }
@@ -177,7 +177,7 @@ int clMiyoshi::Update() {
         }
     }
     state->counter++;
-    if (state->MiyoshiState_IsDone()) {
+    if (state->IsDone()) {
         return -4;
     }
     return -2;
