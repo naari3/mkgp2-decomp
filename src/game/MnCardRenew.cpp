@@ -149,7 +149,7 @@ void clMnCardRenew::Select() {
     if (timer > 0) {
         --timer;
     }
-    clTimerDisp *message = g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
+    clTimerDisp *message = TimerDisp_GetOrCreate();
     message->SetTime((float)timer / 60.0f);
     UiSE_CountdownTick(timer);
     if (oldCursor != this->cursor) {
@@ -172,7 +172,7 @@ void clMnCardRenew::Select() {
             }
         }
         g_cardRenewSaving = 0;
-        clTimerDisp *message = g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
+        clTimerDisp *message = TimerDisp_GetOrCreate();
         message->SetTime(-1.0f);
         mark->FadeOut();
     }

@@ -646,8 +646,8 @@ void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
             } else {
                 award = 0;
             }
-            if (g_backupData.options.region == 2 ||
-                (g_backupData.options.region == 1 && g_backupData.options.cardRw == 0)) {
+            if (g_backupData.options.region == REGION_ENG ||
+                (g_backupData.options.region == REGION_ENG_A && g_backupData.options.cardRw == 0)) {
                 if (round == ROUND_INDEX_LAST_NORMAL) {
                     if (CompletionStage() == 1) {
                         PlayStats_IncAllCupsCleared3rdMilestone();
@@ -838,7 +838,7 @@ void PlayerData::GrantItem(int id, unsigned char select) {
             }
         }
         after = CountUnlocked();
-        if (before != after && after == ExcludePairs(PLAYERDATA_ITEM_COUNT)) {
+        if (before != after && after == GetItemTotal()) {
             allItems = 1;
             PlayStats_OnAllItemsUnlocked_Stub();
         }
@@ -1155,7 +1155,7 @@ unsigned char PlayerData::RoundIsUnlocked(int round) {
 }
 
 unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
-    return PlayerData_HasReachedRound(p, g_ccClass, g_cupId, g_roundIndex >= 4 ? 7 : 3);
+    return p->RoundIsUnlocked(g_roundIndex >= ROUND_INDEX_URA_FIRST ? 7 : 3);
 }
 
 /* Whether the cup's last round (the ura one with ura) is open in 150cc:
