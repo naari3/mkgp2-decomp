@@ -14,7 +14,5 @@ extern struct clEnemyThink *g_enemyThinks[];
 extern struct clObjCollChecker *g_objCollChecker;
 struct clCarObject *GetPlayerCarBySlot(int slot);
 struct KartDriver;
-double cos(double);
-double sin(double);
 }
 #endif

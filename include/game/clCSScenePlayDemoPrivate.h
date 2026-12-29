@@ -40,6 +40,7 @@
 #include "game/types/DemoRaceLimits.h"
 #include "game/Rand.h"
 #include "game/types/operator_new.h"
+#include "game/types/mem_fns.h"
 
 /* Declarations for clCSScenePlayDemo.cpp (the attract-mode demo race scene
  * and its DemoRace): the race globals and functions the unit uses. */
@@ -69,8 +70,6 @@ extern int __OSCurrHeap, g_itemChoiceMode, g_spawnedKartCount, g_vsPeerLap, g_ka
 extern DemoRaceLimits DEMO[8][6];
 void EnemyItemDegu_ResetItemCycle();
 void srand(unsigned int seed);
-void *memset(void *, int, size_t);
-void *memcpy(void *, const void *, size_t);
 void *OSAllocFromHeap(int heap, unsigned long size);
 void OSFreeToHeap(int, void *);
 void RaceScene_ClearPlayerSlotPointers();

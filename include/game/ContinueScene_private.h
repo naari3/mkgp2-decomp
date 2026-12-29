@@ -33,12 +33,12 @@ extern "C" {
 extern const int g_continueTimerStart;
 extern const char *g_continueCreditFormats[2];
 
-int sprintf(char *buf, const char *fmt, ...);
 struct PlayerData;
 }
 
 extern "C++" {
 #include <memory>
+#include "game/types/str_fns.h"
 }
 
 struct ContinueScene : clMnCardT0Interface {
