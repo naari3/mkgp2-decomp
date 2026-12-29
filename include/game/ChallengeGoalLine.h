@@ -3,6 +3,15 @@
 
 #include "dolphin/mtx.h"
 
+/* The direction from a to b, and its normal in the ground plane. */
+static inline void GoalLine_FindNormal(const Vec *a, const Vec *b, Vec &dir, Vec &normal) {
+    PSVECSubtract(b, a, &dir);
+    PSVECNormalize(&dir, &dir);
+    normal.x = -dir.z;
+    normal.y = dir.y;
+    normal.z = dir.x;
+}
+
 /* The goal line of a challenge: two end points, the direction from the first
  * to the second and its normal in the ground plane, which points past the
  * goal. ASSUMED: the name; clCGamePC and clCGameWC share it. */
@@ -18,11 +27,7 @@ struct ChallengeGoalLine {
         b.x = bx;
         b.y = by;
         b.z = bz;
-        PSVECSubtract(&b, &a, &dir);
-        PSVECNormalize(&dir, &dir);
-        normal.x = -dir.z;
-        normal.y = dir.y;
-        normal.z = dir.x;
+        GoalLine_FindNormal(&a, &b, dir, normal);
     }
     bool IsPassed(Vec *pos) {
         Vec rel;

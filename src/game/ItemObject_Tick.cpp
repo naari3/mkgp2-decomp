@@ -678,11 +678,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             }
             *out = 0.5f * *out + 0.5f;
         }
-        Mtx_TransposeToMtx44(m, self->sprite.matrix);
-        Matrix4_Identity(sm);
-        Mtx44_Scale_PerAxis(sm, sm, s[0], s[1], s[2]);
-        Matrix4_Multiply(m, sm, m);
-        self->sprite.SetMatrix(m);
+        self->Stretch(m, sm, s);
         w->phase += 1.0f;
         if (101.0f <= w->phase) {
             w->phase = 101.0f;

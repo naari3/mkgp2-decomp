@@ -5,6 +5,7 @@
  * line, for coins. */
 
 #include "game/DegToRad.h"
+#include "game/ChallengeGoalLine.h"
 #include "game/ChallengeDrive.h"
 #include "game/SoundIds.h"
 #include "game/MtxTranslationInline.h"
@@ -229,11 +230,7 @@ struct GoalSegment {
     void Set(Vec a, Vec b) {
         p0 = a;
         p1 = b;
-        PSVECSubtract(&p1, &p0, &dir);
-        PSVECNormalize(&dir, &dir);
-        normal.x = -dir.z;
-        normal.y = dir.y;
-        normal.z = dir.x;
+        GoalLine_FindNormal(&p0, &p1, dir, normal);
     }
     float Side(Vec *pos);
     bool IsPassed(Vec *pos);

@@ -18,6 +18,16 @@ inline void ItemObject::PlaceScaled(float (*mtx)[4], float (*work)[4])
     Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
 }
 
+/* Stretches the item's sprite where it is by `stretch`, one factor an axis. */
+inline void ItemObject::Stretch(float (*mtx)[4], float (*work)[4], const float *stretch)
+{
+    Mtx_TransposeToMtx44(mtx, sprite.matrix);
+    Matrix4_Identity(work);
+    Mtx44_Scale_PerAxis(work, work, stretch[0], stretch[1], stretch[2]);
+    Matrix4_Multiply(mtx, work, mtx);
+    sprite.SetMatrix(mtx);
+}
+
 /* Draws the item at its own place, turned by pitch and yaw. */
 inline void ItemObject::PlaceTurned(float (*work)[4], float pitch, float yaw)
 {

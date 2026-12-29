@@ -7,6 +7,7 @@
  * and the landing prediction.
  */
 #include "game/DegToRad.h"
+#include "game/ChallengeGoalLine.h"
 #include "game/ChallengeDrive.h"
 #include "game/InputButtons.h"
 #include "game/SoundIds.h"
@@ -138,11 +139,7 @@ inline JDCamera::JDCamera(clCamera *s) {
 
 inline GoalLine::GoalLine(const GoalLinePair *pair) {
     pts = g_reverseRoundFlag == 0 ? pair->fwd : pair->rev;
-    PSVECSubtract(&pts[1], &pts[0], &dir);
-    PSVECNormalize(&dir, &dir);
-    normal.x = -dir.z;
-    normal.y = dir.y;
-    normal.z = dir.x;
+    GoalLine_FindNormal(&pts[0], &pts[1], dir, normal);
 }
 
 inline JumpGauge::~JumpGauge() {

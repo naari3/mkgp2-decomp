@@ -168,6 +168,7 @@ struct ItemObject {
     /* game/ItemPlaceInline.h */
     void Place(float (*work)[4]);
     void PlaceScaled(float (*mtx)[4], float (*work)[4]);
+    void Stretch(float (*mtx)[4], float (*work)[4], const float *stretch);
     void PlaceTurned(float (*work)[4], float pitch, float yaw);
     /* game/ItemOrbitInline.h */
     void StopNoShadow();

@@ -12,9 +12,6 @@
 
 #include "game/types/KartDriver.h"
 
-/* Where the game's code reads a parent's `children[i]` again for each step,
- * the steps are written out in the effect instead of calling these. */
-
 /* Copy the effect's roll and uniform scale into its slot. */
 inline void DrawEffect::UpdateSlotRotScale()
 {
@@ -34,6 +31,20 @@ inline void DrawEffect::PlaceSlotUnturned()
 {
     slot.SetPositionFromVec(pos);
     slot.SetScaleUniform(scale);
+}
+
+/* The same two for a parent's `children[i]`, which the game reads again for
+ * each step: the pointer goes by reference. */
+static inline void DrawEffect_PlaceChild(DrawEffect *&child)
+{
+    child->slot.SetPositionFromVec(child->pos);
+    child->slot.SetRotationZ(child->rot.z);
+    child->slot.SetScaleUniform(child->scale);
+}
+static inline void DrawEffect_PlaceChildUnturned(DrawEffect *&child)
+{
+    child->slot.SetPositionFromVec(child->pos);
+    child->slot.SetScaleUniform(child->scale);
 }
 
 /* Hide the slot while the race is seen from `kart`'s driver seat (the

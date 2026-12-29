@@ -72,8 +72,7 @@ static void updateChild(BazookaBlastCurve *curve, DrawEffectWork *group, DrawEff
             group->children[i]->scale = 0.0f;
             group->children[i]->slot.alpha = 0.0f;
         }
-        group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-        group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
+        DrawEffect_PlaceChildUnturned(group->children[i]);
     }
 }
 
@@ -1155,9 +1154,7 @@ void DrawEffect::TipSparkPair_FollowItem(Vec position, float scale, float alpha)
                     group->children[i]->scale *= 0.2f * pulse + 1.0f;
                 }
                 group->children[i]->slot.alpha = alpha;
-                group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-                group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
-                group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
+                DrawEffect_PlaceChild(group->children[i]);
                 group->children[i]->slot.visible = 1;
             }
         }

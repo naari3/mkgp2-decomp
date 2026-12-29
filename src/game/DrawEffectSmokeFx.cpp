@@ -77,8 +77,7 @@ inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
                 Vec3_Add_DestFirst(&group->children[i]->pos, &pos, delta);
             }
         }
-        group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-        group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
+        DrawEffect_PlaceChildUnturned(group->children[i]);
     }
 }
 
@@ -331,8 +330,7 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
             Vec3_Copy(&ring->children[i]->pos, &childPos);
             ring->children[i]->scale = 1.1f * (this->scale * scales[i % 3]);
             ring->children[i]->slot.alpha = slot.alpha;
-            ring->children[i]->slot.SetPositionFromVec(ring->children[i]->pos);
-            ring->children[i]->slot.SetScaleUniform(ring->children[i]->scale);
+            DrawEffect_PlaceChildUnturned(ring->children[i]);
             ring->children[i]->slot.visible = 1;
         }
     }
@@ -783,9 +781,7 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                 if (i != 0) {
                     d->children[i]->slot.alpha = 0.0f;
                 }
-                d->children[i]->slot.SetPositionFromVec(d->children[i]->pos);
-                d->children[i]->slot.SetRotationZ(d->children[i]->rot.z);
-                d->children[i]->slot.SetScaleUniform(d->children[i]->scale);
+                DrawEffect_PlaceChild(d->children[i]);
                 d->children[i]->slot.visible = 1;
             }
         }

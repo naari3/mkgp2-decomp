@@ -232,9 +232,7 @@ void Effect_KlaxonWave_Update(DrawEffect *self) {
 }
 
 static inline void ShowChild(DrawEffect *&child, DrawEffect *&self) {
-    child->slot.SetPositionFromVec(child->pos);
-    child->slot.SetRotationZ(child->rot.z);
-    child->slot.SetScaleUniform(child->scale);
+    DrawEffect_PlaceChild(child);
     child->slot.visible = self->slot.visible;
 }
 
@@ -558,9 +556,7 @@ void DrawEffect::GuruSwirl_FollowItem(Vec position, float scale, float alpha) {
                 group->children[i]->scale = scale;
                 group->children[i]->slot.alpha = group->guruSwirl.fade * alpha;
                 group->children[i]->slot.visible = 1;
-                group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-                group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
-                group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
+                DrawEffect_PlaceChild(group->children[i]);
             }
         }
     }
@@ -664,8 +660,7 @@ void DrawEffect::UsoAlarmLights_FollowItem(float matrix[4][4], float alpha) {
             work.children[1]->scale = Mtx44_GetZAxisScale(matrix);
             work.children[1]->slot.alpha = alpha;
             work.children[1]->slot.visible = 1;
-            work.children[1]->slot.SetPositionFromVec(work.children[1]->pos);
-            work.children[1]->slot.SetScaleUniform(work.children[1]->scale);
+            DrawEffect_PlaceChildUnturned(work.children[1]);
         }
     }
 }
