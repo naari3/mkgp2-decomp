@@ -41,6 +41,18 @@
 #include "game/types/clFlowGpPlease.h"
 #include "game/types/clFlowTaPlease.h"
 #include "game/types/clFlowBtPlease.h"
+#include "game/types/CupCourseEntry.h"
+#include "game/types/CourseSelectEntry.h"
+#include "game/CupRoundTable.h"
+#include "game/SpriteHandle.h"
+#include "game/clRom.h"
+#include "game/BootDispatcher.h"
+#include "game/PCBCheck.h"
+#include "game/PlayerDataCard.h"
+#include "game/SpriteBrowser.h"
+#include "game/CardSession.h"
+#include "game/CreditMgr.h"
+#include <dolphin/gx/GXManage.h>
 extern "C" {
 Sprite *g_flowTimerDigitSprites[3];
 Sprite *g_flowTimerRingSprites[4];
@@ -48,8 +60,6 @@ short *g_flowTimerDigitParams[5];
 
 /* .sdata: reset to -1 when the flow ends (clFlow::~clFlow). */
 int g_flowBannerState = -1;
-#include "game/types/CupCourseEntry.h"
-#include "game/types/CourseSelectEntry.h"
 CupCourseEntry g_cupCourseEntries[9][8] = {
     { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 1 }, { 1, 0, 1 }, { 0, 0, 0 }, { 1, 0, 0 } },
     { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 1, 0 }, { 1, 2, 0 }, { 0, 0, 1 }, { 1, 1, 1 }, { 0, 2, 0 }, { 1, 2, 0 } },
@@ -103,9 +113,6 @@ extern "C" struct clJobRunner *clFlow_Create(void) {
 
 extern "C" {
 
-extern CourseSelectEntry g_courseSelectEntries[];
-extern CupCourseEntry g_cupCourseEntries[][8];
-
 /* The course entry of round (-1: the current one) of the current cup;
  * an unknown cup counts as the first. */
 CupCourseEntry *CupCourse_GetRoundEntry(int round) {
@@ -150,18 +157,8 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 
 }
 
-/* ==== clFlow::clFlow (0x801B9928) ==== */
-extern "C"{
-#include "game/CupRoundTable.h"
-/* the int views SpritePairOwner.h and ItemAliasSprite.h already give here */
-#include "game/SpriteHandle.h"
-#include "game/clRom.h"
-}
-/* The flow scenes (each defined in its own unit), seen here only to be
- * created; the constructors are in those units. */
 
 extern "C"{
-extern "C" { extern Sprite *g_flowTimerDigitSprites[3]; extern Sprite *g_flowTimerRingSprites[4]; extern short *g_flowTimerDigitParams[5]; }
 /* The flow's zero data (.sbss 0x806D17F0..0x806D1860), in address order;
  * the continue flags are read by the continue scenes and the HUD. */
 unsigned char g_continueChosen;
@@ -201,21 +198,7 @@ unsigned char g_screenFadeIn;
 unsigned char g_screenFadeOut;
 float g_screenFadeY;
 signed char g_screenFadeLevel;
-extern unsigned char g_continueChosen, g_continueAsBattleGuest, g_continueAfterGpClear, g_flowActive, g_flowBgmStarted;
-extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer;
-extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
-extern unsigned char g_flowCaptionAlt, g_screenFadeIn, g_screenFadeOut;
-extern signed char g_screenFadeLevel;
-extern signed char g_flowCaptionState;
-extern Sprite *g_flowCoinSprite;
-extern float g_screenFadeY, g_flowHintAlpha;
-extern signed char g_flowHintVariant;
-extern signed char g_flowHintFade;
-extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
-#include "game/BootDispatcher.h"
-#include "game/PCBCheck.h"
 int FlowTimer_Set(float);
-#include "game/PlayerDataCard.h"
 void FlowCoinDisplay_Show(int);
 }
 
@@ -313,10 +296,6 @@ clFlow::clFlow() {
 }
 
 /* ==== clFlow::~clFlow (0x801B9740) ==== */
-extern "C"{
-extern Sprite *g_flowTimerDigitSprites[3];
-extern Sprite *g_flowTimerRingSprites[4];
-}
 clFlow::~clFlow() {
     ReleaseResource(RES_JOU_CAPTION_CANCEL);
     ReleaseResource(RES_JOU_CAPTION_CANCEL_WIDE);
@@ -366,19 +345,7 @@ clFlow::~clFlow() {
 
 /* ==== clFlow::Update (0x801B8EC0) ==== */
 extern "C"{
-extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
-#include "game/SpriteBrowser.h"
-}
-extern "C"{
-/* types/CoinInput.h defines it inline; the flow calls it out of line */
-#include "game/CardSession.h"
-#include <dolphin/gx/GXManage.h>
-
 int FlowTimer_UpdateDigits();
-#include "game/CreditMgr.h"
-extern int g_flowCaptionKind, g_flowCoinPlayer;
-extern short g_flowCaptionParam;
-extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, *g_flowCostUnitsDigit;
 }
 
 /* One frame of the menu flow: coin input, the card session and the button
@@ -728,7 +695,6 @@ extern "C" int FlowGuide_Open(int value) {
 
 /* ==== FlowGuide_SetText (0x801B8874) ==== */
 extern "C" {
-#include "game/types/operator_new.h"
 /* Changes the open guide bar's text to title line value (the loop
  * animation); 0 when the bar is not open. */
 int FlowGuide_SetText(int value) {
@@ -1026,9 +992,9 @@ extern "C" void FlowCoinDisplay_Show(int player) {
         int costUnits = cost % 10;
         g_flowCoinSprite = new Sprite(SPR_TAB_CREDIT, 1, 0);
         g_flowCoinTensDigit = g_flowCoinSprite->FindParam(RES_CREDITS_DIGIT_0);
-        g_flowCoinUnitsDigit = g_flowCoinSprite->FindParam(0x1D64);
-        g_flowCostTensDigit = g_flowCoinSprite->FindParam(0x1D65);
-        g_flowCostUnitsDigit = g_flowCoinSprite->FindParam(0x1D66);
+        g_flowCoinUnitsDigit = g_flowCoinSprite->FindParam(RES_CREDITS_DIGIT_1);
+        g_flowCostTensDigit = g_flowCoinSprite->FindParam(RES_CREDITS_DIGIT_2);
+        g_flowCostUnitsDigit = g_flowCoinSprite->FindParam(RES_CREDITS_DIGIT_3);
         g_flowCoinSprite->SetPos(560.0f, 453.0f);
         g_flowCoinSprite->SetLoop(1);
         g_flowCoinSprite->layer = 7;
@@ -1090,48 +1056,48 @@ void PlayCharacterNameVoice(unsigned int chara) {
 
     switch (chara) {
     case CHARA_LUIGI:
-        id = 0xEC;
+        id = SE_VOICE_LUIGI;
         break;
     case CHARA_WARIO:
-        id = 0x101;
+        id = SE_VOICE_WARIO;
         break;
     case CHARA_PEACH:
-        id = 0x116;
+        id = SE_VOICE_PEACH;
         break;
     case CHARA_BOWSER:
-        id = 0x12B;
+        id = SE_VOICE_BOWSER;
         break;
     case CHARA_TOAD:
-        id = 0x141;
+        id = SE_VOICE_TOAD;
         break;
     case CHARA_DK:
-        id = 0x156;
+        id = SE_VOICE_DK;
         break;
     case CHARA_YOSHI:
-        id = 0x16B;
+        id = SE_VOICE_YOSHI;
         break;
     case CHARA_PACMAN:
-        id = 0x180;
+        id = SE_VOICE_PACMAN;
         break;
     case CHARA_MSPACMAN:
-        id = 0x195;
+        id = SE_VOICE_MSPACMAN;
         break;
     case CHARA_BLINKY:
         if (isEnglishVersion() == 0) {
-            id = 0x1AA;
+            id = SE_VOICE_BLINKY;
         } else {
-            id = 0x1BF;
+            id = SE_VOICE_BLINKY_E;
         }
         break;
     case CHARA_WALUIGI:
-        id = 0x1C0;
+        id = SE_VOICE_WALUIGI;
         break;
     case CHARA_MAMETCH:
-        id = 0x1D5;
+        id = SE_VOICE_MAMETCH;
         break;
     case CHARA_MARIO:
     default:
-        id = 0xD7;
+        id = SE_VOICE_MARIO;
         break;
     }
     SoundMgr_Play(id);

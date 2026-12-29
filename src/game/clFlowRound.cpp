@@ -14,13 +14,17 @@
 #include "game/PlayerData.h"
 
 #include "game/types/size_t.h"
-#include "game/types/clMenuInput.h"
 
 #include "game/types/ResCtrl.h"
 #include "game/types/clFlowRound.h"
 #include "game/types/operator_new.h"
 #include "game/types/CupCourseEntry.h"
 #include "game/ItemSelectAllowed.h"
+#include "game/Debug.h"
+#include "game/SpriteHandle.h"
+#include "game/clGame.h"
+#include "game/CourseUiTables.h"
+#include "game/InputMgr.h"
 
 struct SprFlag {
     Sprite *spr;
@@ -33,13 +37,6 @@ struct SprFlag {
 };
 
 extern "C" {
-#include "game/Debug.h"
-#include "game/SpriteHandle.h"
-#include "game/clGame.h"
-#include "game/CourseUiTables.h"
-#include "game/types/operator_new.h"
-#include "game/types/clMenuInput.h"
-
 /* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {
     short id0;
@@ -48,25 +45,68 @@ struct RoundPos {
     float y;
 };
 
-RoundPos g_roundTilePos[4] = { { 6481, 6476, 84.0f, 200.0f }, { 6482, 6477, 208.0f, 260.0f }, { 6483, 6478, 323.0f, 200.0f }, { 6484, 6479, 456.0f, 260.0f } };
+RoundPos g_roundTilePos[4] = {
+    { RES_ROUND_1_SELECTED, RES_ROUND_1, 84.0f, 200.0f },
+    { RES_ROUND_2_SELECTED, RES_ROUND_2, 208.0f, 260.0f },
+    { RES_ROUND_3_SELECTED, RES_ROUND_3, 323.0f, 200.0f },
+    { RES_ROUND_4_SELECTED, RES_ROUND_4, 456.0f, 260.0f }
+};
 struct RoundResPair {
     short a;
     short b;
 };
 
 static RoundResPair s_roundRes[8][4] = {
-    { { 6758, 6624 }, { 6759, 6625 }, { 6758, 6624 }, { 6759, 6625 } },
-    { { 6686, 6576 }, { 6687, 6577 }, { 6686, 6576 }, { 6687, 6577 } },
-    { { 6741, 6612 }, { 6740, 6613 }, { 6741, 6612 }, { 6740, 6613 } },
-    { { 6650, 6552 }, { 6651, 6553 }, { 6650, 6552 }, { 6651, 6553 } },
-    { { 6632, 6540 }, { 6633, 6541 }, { 6632, 6540 }, { 6633, 6541 } },
-    { { 6704, 6588 }, { 6705, 6589 }, { 6704, 6588 }, { 6705, 6589 } },
-    { { 6668, 6564 }, { 6669, 6565 }, { 6668, 6564 }, { 6669, 6565 } },
-    { { 6722, 6600 }, { 6723, 6601 }, { 6722, 6600 }, { 6723, 6601 } }
+    { { RES_ROUND_THUMB_YI_1, RES_COURSE_MAPSEL_YI_1 },
+      { RES_ROUND_THUMB_YI_2, RES_COURSE_MAPSEL_YI_2 },
+      { RES_ROUND_THUMB_YI_1, RES_COURSE_MAPSEL_YI_1 },
+      { RES_ROUND_THUMB_YI_2, RES_COURSE_MAPSEL_YI_2 } },
+    { { RES_ROUND_THUMB_MR_1, RES_COURSE_MAPSEL_MR_1 },
+      { RES_ROUND_THUMB_MR_2, RES_COURSE_MAPSEL_MR_2 },
+      { RES_ROUND_THUMB_MR_1, RES_COURSE_MAPSEL_MR_1 },
+      { RES_ROUND_THUMB_MR_2, RES_COURSE_MAPSEL_MR_2 } },
+    { { RES_ROUND_THUMB_DN_1, RES_COURSE_MAPSEL_DN_1 },
+      { RES_ROUND_THUMB_DN_2, RES_COURSE_MAPSEL_DN_2 },
+      { RES_ROUND_THUMB_DN_1, RES_COURSE_MAPSEL_DN_1 },
+      { RES_ROUND_THUMB_DN_2, RES_COURSE_MAPSEL_DN_2 } },
+    { { RES_ROUND_THUMB_DK_1, RES_COURSE_MAPSEL_DK_1 },
+      { RES_ROUND_THUMB_DK_2, RES_COURSE_MAPSEL_DK_2 },
+      { RES_ROUND_THUMB_DK_1, RES_COURSE_MAPSEL_DK_1 },
+      { RES_ROUND_THUMB_DK_2, RES_COURSE_MAPSEL_DK_2 } },
+    { { RES_ROUND_THUMB_WC_1, RES_COURSE_MAPSEL_WC_1 },
+      { RES_ROUND_THUMB_WC_2, RES_COURSE_MAPSEL_WC_2 },
+      { RES_ROUND_THUMB_WC_1, RES_COURSE_MAPSEL_WC_1 },
+      { RES_ROUND_THUMB_WC_2, RES_COURSE_MAPSEL_WC_2 } },
+    { { RES_ROUND_THUMB_PC_1, RES_COURSE_MAPSEL_PC_1 },
+      { RES_ROUND_THUMB_PC_2, RES_COURSE_MAPSEL_PC_2 },
+      { RES_ROUND_THUMB_PC_1, RES_COURSE_MAPSEL_PC_1 },
+      { RES_ROUND_THUMB_PC_2, RES_COURSE_MAPSEL_PC_2 } },
+    { { RES_ROUND_THUMB_KP_1, RES_COURSE_MAPSEL_KP_1 },
+      { RES_ROUND_THUMB_KP_2, RES_COURSE_MAPSEL_KP_2 },
+      { RES_ROUND_THUMB_KP_1, RES_COURSE_MAPSEL_KP_1 },
+      { RES_ROUND_THUMB_KP_2, RES_COURSE_MAPSEL_KP_2 } },
+    { { RES_ROUND_THUMB_RB_1, RES_COURSE_MAPSEL_RB_1 },
+      { RES_ROUND_THUMB_RB_2, RES_COURSE_MAPSEL_RB_2 },
+      { RES_ROUND_THUMB_RB_1, RES_COURSE_MAPSEL_RB_1 },
+      { RES_ROUND_THUMB_RB_2, RES_COURSE_MAPSEL_RB_2 } }
 };
 static int s_roundB0[4] = { 0, 0, 0, 0 };
+/* The first animation of each look of a tile; a look has one per variant. */
+enum {
+    ROUND_ANIM_IDLE = 0,
+    ROUND_ANIM_LEAVE = 3,
+    ROUND_ANIM_CHOSEN = 6,
+    ROUND_ANIM_SELECTED = 9,
+    ROUND_ANIM_DISMISS = 12,
+    ROUND_ANIM_UNSELECTED = 15
+};
 static int s_roundAnim[18] = {
-    401, 446, 442, 60, 128, 60, 62, 130, 62, 61, 129, 61, 59, 127, 114, 400, 445, 441
+    SPR_TAB_C_ROUNDIMG_STD, SPR_TAB_ROUNDIMG_STD, SPR_TAB_N_ROUNDIMG_STD,
+    SPR_ANI_C_ROUNDIMG_SEL_END, SPR_ANI_ROUNDIMG_SEL_END, SPR_ANI_C_ROUNDIMG_SEL_END,
+    SPR_ANI_C_ROUNDIMG_SEL_OK, SPR_ANI_ROUNDIMG_SEL_OK, SPR_ANI_C_ROUNDIMG_SEL_OK,
+    SPR_ANI_C_ROUNDIMG_SEL_LOOP, SPR_ANI_ROUNDIMG_SEL_LOOP, SPR_ANI_C_ROUNDIMG_SEL_LOOP,
+    SPR_ANI_C_ROUNDIMG_NONSEL_END, SPR_ANI_ROUNDIMG_NONSEL_END, SPR_ANI_N_ROUNDIMG_NONSEL_END,
+    SPR_TAB_C_ROUNDIMG_NONSEL_LOOP, SPR_TAB_ROUNDIMG_NONSEL_LOOP, SPR_TAB_N_ROUNDIMG_NONSEL_LOOP
 };
 static short s_roundTitle[10] = {
     RES_ROUND_BANNER_YI, RES_ROUND_BANNER_MR, RES_ROUND_BANNER_DN, RES_ROUND_BANNER_DK, RES_ROUND_BANNER_WC,
@@ -119,11 +159,6 @@ static inline void DrawSprite(Sprite *spr) {
 }
 
 }
-extern "C" {
-struct InputManager;
-#include "game/InputMgr.h"
-}
-
 /* ASSUMED function boundaries. The file is written from the constructor down
  * and -inline deferred compiles it from the bottom up, which gives the .text
  * order (SetTileState, Draw, Update, destructor, constructor). The
@@ -652,40 +687,45 @@ int clFlowRound::CheckDecide() {
     return next;
 }
 
-extern "C" {
 /* Sets one round tile's state and (re)creates its sprite; APPEAR only on
  * an empty tile, the others only on a shown one (0 otherwise). */
 int clFlowRound::SetTileState(int index, int state) {
     RoundSlot *slot = &slots[index];
-    if (state == TILE_APPEAR) { if (slot->state != TILE_NONE) return 0; }
-    else { if (slot->state == TILE_NONE) return 0; }
+    if (state == TILE_APPEAR) {
+        if (slot->state != TILE_NONE) {
+            return 0;
+        }
+    } else {
+        if (slot->state == TILE_NONE) {
+            return 0;
+        }
+    }
     slot->state = state;
     slot->step = 0;
     slot->frame = 0;
     switch (state) {
     case TILE_APPEAR:
-        CreateTile(index, 0, 0.0f, 0.7f);
+        CreateTile(index, ROUND_ANIM_IDLE, 0.0f, 0.7f);
         break;
     case TILE_UNSELECTED:
-        CreateTile(index, 15, 0.0f, 0.7f);
+        CreateTile(index, ROUND_ANIM_UNSELECTED, 0.0f, 0.7f);
         slot->spr->SetLoop(1);
         break;
     case TILE_DISMISS:
-        CreateTile(index, 12, 0.0f, 0.7f);
+        CreateTile(index, ROUND_ANIM_DISMISS, 0.0f, 0.7f);
         break;
     case TILE_SELECTED:
-        CreateTile(index, 9, 10.0f, 1.0f);
+        CreateTile(index, ROUND_ANIM_SELECTED, 10.0f, 1.0f);
         slot->spr->SetLoop(1);
         break;
     case TILE_CHOSEN:
-        CreateTile(index, 6, 10.0f, 1.0f);
+        CreateTile(index, ROUND_ANIM_CHOSEN, 10.0f, 1.0f);
         break;
     case TILE_LEAVE:
-        CreateTile(index, 3, 0.0f, 0.7f);
+        CreateTile(index, ROUND_ANIM_LEAVE, 0.0f, 0.7f);
         break;
     }
     return 1;
-}
 }
 
 /* (Re)creates tile j's sprite with animation base (+ the tile's variant)
@@ -744,7 +784,7 @@ void clFlowRound::UpdateTile(int j) {
             }
             break;
         case TILE_CHOSEN:
-            CreateTile(j, 0, 15.0f, 1.0f);
+            CreateTile(j, ROUND_ANIM_IDLE, 15.0f, 1.0f);
             slot->spr->SetLoop(1);
             break;
         case TILE_DISMISS:

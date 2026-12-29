@@ -18,6 +18,9 @@
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
+#include "game/SpriteHandle.h"
+#include "game/BootDispatcher.h"
+
 /* clFlowCup (0x801C64DC..0x801C9288): the cup select page of the flow, with
  * the figure screen's per-cup round availability (RefreshUnlocks). */
 /* Figure screen: the first label of each cup (+8 for the second page). */
@@ -40,10 +43,6 @@ struct CupName {
 };
 
 extern "C" {
-extern CupName g_cupNames[];
-#include "game/SpriteHandle.h"
-
-#include "game/BootDispatcher.h"
 
 inline void clFlowCup::DrawSide() {
     if (arrowLeft != 0 && showArrowLeft != 0) {
@@ -266,7 +265,7 @@ clFlowCup::clFlowCup() {
         roundState[i] = -1;
     }
     message = new Sprite(SPR_TAB_TROPHY, 1, 553.0f, 370.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    labelParam = message->FindParam(0x175B);
+    labelParam = message->FindParam(RES_CUPSEL_LAUREL_BLUE);
     valueParam = message->FindParam(RES_TROPHY_1_MR);
     RefreshUnlocks(cursor);
     for (int k = 0; k < 9; k++) {
@@ -772,25 +771,25 @@ int clFlowCup::SetTileState(int index, int state) {
     slot->ticks = 0;
     switch (state) {
     case TILE_APPEAR:
-        ShowTile(slot, index, 52, 0.0f);
+        ShowTile(slot, index, SPR_ANI_CUPFIG_START, 0.0f);
         slot->sprite->SetScale(0.7f);
         break;
     case TILE_UNSELECTED:
-        ShowTile(slot, index, 384, 0.0f);
+        ShowTile(slot, index, SPR_TAB_CUPFIG_NONSEL_STD, 0.0f);
         slot->sprite->SetScale(0.7f);
         slot->sprite->SetLoop(1);
         break;
     case TILE_DISMISS:
-        ShowTile(slot, index, 49, 0.0f);
+        ShowTile(slot, index, SPR_ANI_CUPFIG_NONSEL_END, 0.0f);
         slot->sprite->SetScale(0.7f);
         break;
     case TILE_SELECTED:
-        ShowTile(slot, index, 50, 15.0f);
+        ShowTile(slot, index, SPR_ANI_CUPFIG_SEL_LOOP, 15.0f);
         slot->sprite->SetScale(1.0f);
         slot->sprite->SetLoop(1);
         break;
     case TILE_CHOSEN:
-        ShowTile(slot, index, 51, 15.0f);
+        ShowTile(slot, index, SPR_ANI_CUPFIG_SEL_OK, 15.0f);
         slot->sprite->SetScale(1.0f);
         break;
     case TILE_LEAVE:
@@ -798,14 +797,6 @@ int clFlowCup::SetTileState(int index, int state) {
         break;
     }
     return 1;
-}
-
-/* What clFlowCup::TickSlot, which animates one cup icon, needs: clFlowCup and
- * the icon table g_cupIconIds. */
-extern "C++" {
-}
-extern "C" {
-extern CupIcon g_cupIconIds[];
 }
 
 static inline float InterpolateFigurePosition(float start, float delta, int ticks) {
@@ -825,7 +816,7 @@ unsigned char clFlowCup::TickSlot(int index) {
     }
     switch (slot->state) {
     case TILE_APPEAR:
-        ShowTile(slot, index, 386, 0.0f);
+        ShowTile(slot, index, SPR_TAB_CUPFIG_STD, 0.0f);
         slot->sprite->SetScale(0.7f);
         slot->sprite->SetLoop(1);
         break;
@@ -943,10 +934,10 @@ void clFlowCup::RefreshUnlocks(int) {
     }
     if (message) {
         if (g_playerData.RoundIsUnlocked(mode == clFlowCup::PAGE_FIRST ? 3 : 7) == 1) {
-            *labelParam = 0x175c;
+            *labelParam = RES_CUPSEL_LAUREL_GOLD;
             *valueParam = FigureLabel(this) + 8;
         } else {
-            *labelParam = 0x175b;
+            *labelParam = RES_CUPSEL_LAUREL_BLUE;
             *valueParam = g_figureCupLabelIds[cursor];
         }
     }

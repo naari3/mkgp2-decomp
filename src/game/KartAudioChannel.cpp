@@ -42,21 +42,21 @@ typedef struct SurfaceSE {
 } SurfaceSE;
 
 /* .rodata 0x802EDC70..0x802EDD54 */
-/* per-character voice base */
+/* The first voice of each character. */
 const int kCharVoiceSeBase[CHARA_COUNT] = {
-    0xD7, /* CHARA_MARIO */
-    0xEC, /* CHARA_LUIGI */
-    0x101, /* CHARA_WARIO */
-    0x116, /* CHARA_PEACH */
-    0x12B, /* CHARA_BOWSER */
-    0x141, /* CHARA_TOAD */
-    0x156, /* CHARA_DK */
-    0x16B, /* CHARA_YOSHI */
-    0x180, /* CHARA_PACMAN */
-    0x195, /* CHARA_MSPACMAN */
-    0x1AA, /* CHARA_BLINKY */
-    0x1C0, /* CHARA_WALUIGI */
-    0x1D5 /* CHARA_MAMETCH */
+    SE_VOICE_MARIO, /* CHARA_MARIO */
+    SE_VOICE_LUIGI, /* CHARA_LUIGI */
+    SE_VOICE_WARIO, /* CHARA_WARIO */
+    SE_VOICE_PEACH, /* CHARA_PEACH */
+    SE_VOICE_BOWSER, /* CHARA_BOWSER */
+    SE_VOICE_TOAD, /* CHARA_TOAD */
+    SE_VOICE_DK, /* CHARA_DK */
+    SE_VOICE_YOSHI, /* CHARA_YOSHI */
+    SE_VOICE_PACMAN, /* CHARA_PACMAN */
+    SE_VOICE_MSPACMAN, /* CHARA_MSPACMAN */
+    SE_VOICE_BLINKY, /* CHARA_BLINKY */
+    SE_VOICE_WALUIGI, /* CHARA_WALUIGI */
+    SE_VOICE_MAMETCH /* CHARA_MAMETCH */
 };
 
 /* The ids past ITEM_NO_EQUIP have no names yet. */

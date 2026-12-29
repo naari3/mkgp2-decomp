@@ -173,6 +173,22 @@ enum SoundId {
     SE_SHIELD_BLOCK = 0xD4,        /* an item blocked by ITEMFX_SHIELD */
     SE_MR_CHALLENGE_LOOP = 0xD5,  /* the MR challenge until its end */
     SE_MR_CHALLENGE_CLEAR = 0xD6, /* the MR challenge cleared */
+    /* The voices of each character begin with the name line
+     * (PlayCharacterNameVoice, kCharVoiceSeBase). */
+    SE_VOICE_MARIO = 0xD7,
+    SE_VOICE_LUIGI = 0xEC,
+    SE_VOICE_WARIO = 0x101,
+    SE_VOICE_PEACH = 0x116,
+    SE_VOICE_BOWSER = 0x12B,
+    SE_VOICE_TOAD = 0x141,
+    SE_VOICE_DK = 0x156,
+    SE_VOICE_YOSHI = 0x16B,
+    SE_VOICE_PACMAN = 0x180,
+    SE_VOICE_MSPACMAN = 0x195,
+    SE_VOICE_BLINKY = 0x1AA,
+    SE_VOICE_BLINKY_E = 0x1BF, /* the name line, English version */
+    SE_VOICE_WALUIGI = 0x1C0,
+    SE_VOICE_MAMETCH = 0x1D5,
     SE_KP_DEFEAT = 0x13B          /* the KP challenge's defeat scene, unless Bowser drives */
 };
 
