@@ -95,6 +95,9 @@ void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const c
     }
 }
 
+/* Draws the queued text lines with the IPL font on a 640x480 screen and
+ * empties the queue, saving the cull mode, projection, viewport and scissor
+ * first and setting them back after. */
 void DisplayContext::Flush()
 {
     Mtx texture;
@@ -152,6 +155,10 @@ void DisplayContext::Flush()
     }
 }
 
+/* Draws one line glyph by glyph, loading the font sheet a glyph is on when
+ * it changes; '\n' starts a new line and a space only advances. The case
+ * 0x8140 (the full-width space) can never match a char, so that space is
+ * drawn as a glyph (original_bugs.md). */
 void DisplayContext::DrawEntry(TextEntry *entry)
 {
     GXTexObj texture;

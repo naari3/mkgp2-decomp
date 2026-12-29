@@ -51,8 +51,8 @@ struct clRubBack {
     clRubBack()
         : active(0), x(320.0f), y(118.0f), frame(0), loop(0), loops(6), scale(new clFloatCounter),
           fade(new clIntCounter) {
-        scale->Set(0.0f, 1.4f, 0xD);
-        fade->Set(0, 0xFF, 0xD);
+        scale->Set(0.0f, 1.4f, 13);
+        fade->Set(0, 255, 13);
         {
             ResCtrl rc;
             rc.resId = isEnglishVersion() == 0 ? RES_POP_BURST : RES_POP_BURST_E;
@@ -84,8 +84,8 @@ struct clRubMark {
 clRubMark::clRubMark()
     : active(0), x(320.0f), y(118.0f), item(0), kind(RUBITEM_NONE), frame(0), loop(0), scale(new clFloatCounter),
       fade0(new clIntCounter), fade1(new clIntCounter) {
-    scale->Set(3.5f, 1.0f, 0xD);
-    fade0->Set(0, 0xFF, 0xD);
+    scale->Set(3.5f, 1.0f, 13);
+    fade0->Set(0, 255, 13);
     fade1->Set(0, 0, 9);
     {
         ResCtrl rc;
@@ -126,8 +126,8 @@ void clRubMark::Show(int id) {
         item = src;
         frame = 0;
         loop = 0;
-        scale->Set(3.5f, 1.0f, 0xD);
-        fade0->Set(0, 0xFF, 0xD);
+        scale->Set(3.5f, 1.0f, 13);
+        fade0->Set(0, 255, 13);
         fade1->Set(0, 0, 9);
         kind = RUBITEM_NONE;
         switch (item) {
@@ -210,26 +210,26 @@ void clRubMark::Update() {
     if (loop == 0) {
         if (fade1->Done()) {
             if (frame == 9) {
-                fade1->Set(0, 0xFF, 4);
-            } else if (frame == 0xD) {
-                fade1->Set(0xFF, 0, 4);
+                fade1->Set(0, 255, 4);
+            } else if (frame == 13) {
+                fade1->Set(255, 0, 4);
             }
         }
         frame++;
-        if (frame >= 0x18) {
+        if (frame >= 24) {
             frame = 0;
             loop++;
         }
     } else {
         if (fade1->Done()) {
             if (frame == 3) {
-                fade1->Set(0, 0xFF, 5);
+                fade1->Set(0, 255, 5);
             } else if (frame == 8) {
-                fade1->Set(0xFF, 0, 4);
+                fade1->Set(255, 0, 4);
             }
         }
         frame++;
-        if (frame >= 0x14) {
+        if (frame >= 20) {
             frame = 0;
             loop++;
         }
@@ -256,26 +256,26 @@ void clRubBack::Update() {
         scale->Step();
         fade->Step();
         if (loop == 0) {
-            if (frame == 0xD) {
+            if (frame == 13) {
                 scale->Set(1.4f, 1.0f, 7);
-            } else if (frame == 0x14) {
-                fade->Set(0xFF, 0, 4);
+            } else if (frame == 20) {
+                fade->Set(255, 0, 4);
             }
             frame++;
-            if (frame >= 0x18) {
+            if (frame >= 24) {
                 frame = 0;
                 loop++;
             }
         } else {
             if (frame == 0) {
                 scale->Set(1.0f, 1.4f, 7);
-                fade->Set(0, 0xFF, 7);
+                fade->Set(0, 255, 7);
             } else if (frame == 7) {
                 scale->Set(1.4f, 1.0f, 7);
-                fade->Set(0xFF, 0, 4);
+                fade->Set(255, 0, 4);
             }
             frame++;
-            if (frame >= 0x14) {
+            if (frame >= 20) {
                 frame = 0;
                 loop++;
             }
@@ -304,6 +304,8 @@ clRubDisp::~clRubDisp() {
     }
 }
 
+/* Shows the rival-hit mark of item id behind its flash (restarting the
+ * flash for 6 pulses if it was off), or hides both for -1. */
 void clRubDisp::Show(int id) {
     clRubBack *f = flash.get();
     if (id == -1) {
@@ -315,8 +317,8 @@ void clRubDisp::Show(int id) {
             f->frame = 0;
             f->loop = 0;
             f->loops = 6;
-            f->scale->Set(0.0f, 1.4f, 0xD);
-            f->fade->Set(0, 0xFF, 0xD);
+            f->scale->Set(0.0f, 1.4f, 13);
+            f->fade->Set(0, 255, 13);
         }
         SpriteHandle_SetActiveFlag(f->sprite, f->active);
     }

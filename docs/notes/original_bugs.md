@@ -144,3 +144,4 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | clMrrFace::DrawItemPanel | clMrrDisp2.cpp | calls DrawCaution twice with the same arguments, so the caution mark is drawn and stepped twice a frame | asm (two calls) |
 | clMrrDisp2_Load / ReleaseRivalResources | clMrrDisp2.cpp | the release leaves out RES_CP_FACE_MARIO, the only picture the load adds that it does not release | reading |
 | clSpriteViewer::Update | clSpriteViewer.cpp | The service button sets the id back to 0 without reloading the sprite, so the text says 00000 while the old picture stays. | asm (matched code) |
+| DisplayContext::DrawEntry | DisplayContext.cpp | `case 0x8140` (the Shift-JIS full-width space) on a `char` never matches, so that space goes through the default branch and is drawn as an empty glyph instead of only advancing. Same width, so nothing shows. | reading (the compiler drops the case) |

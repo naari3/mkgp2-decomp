@@ -94,6 +94,8 @@ clNoDisp::~clNoDisp() {
 
 extern "C" clNoDisp *clNoDisp_Create(int layer) { return new clNoDisp(layer); }
 
+/* Slides the cabinet-number panel in when the countdown reaches 3, pops it
+ * to 1.2x at 2, then slides it out once hideTimer runs out. */
 void clNoDisp::Update() {
     switch (state) {
     case STATE_WAIT:

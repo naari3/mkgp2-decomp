@@ -23,7 +23,7 @@ extern "C" const Vec2 g_faceRankHudPos[2] = {
 extern "C" const Vec2 g_faceRankCenterPos = { 320.0f, 100.0f };
 
 clFaceRank::clFaceRank(KartDriver *render_, int layer_)
-    : hidden(0), render(render_), layer(layer_), x(0.0f), y(0.0f), variant(render_->slot), texture(0xc24), photo(-1),
+    : hidden(0), render(render_), layer(layer_), x(0.0f), y(0.0f), variant(render_->slot), texture(RES_CP_FACE_FRAME_RED), photo(-1),
       scale(1.0f) {
     unsigned char special = 0;
     if (g_gameMode == GAMEMODE_VS) {
@@ -77,6 +77,9 @@ clFaceRank::~clFaceRank() {
     }
 }
 
+/* Places the face panel: the card photo if there is one, the frame, the
+ * face or emblem (larger without a photo, 10 higher over a photo when it is
+ * not an emblem) and, outside time attack, the crown over first place. */
 void clFaceRank::Draw() {
     if (hidden == 1) {
         return;

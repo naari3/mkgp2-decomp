@@ -395,6 +395,9 @@ void clEzMenu::DrawOptionAndLevel() {
     DrawLevel();
 }
 
+/* The steering wheel's position picks one of the six levels (each a sixth
+ * of its travel); button 2 goes back to the options, the accelerator
+ * confirms and fades out. */
 void clEzMenu::TickLevel() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     float v = input->GetSteering();

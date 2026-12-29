@@ -89,6 +89,9 @@ void TireSprite_Queue(TireSprite *s) {
     }
 }
 
+/* Loads the two tire-mark texture palettes and makes a texture (and a TLUT
+ * for colour-indexed ones) for each picture in them; stops at the first one
+ * already loaded or missing. */
 static inline void LoadTireSpriteResources() {
     DebugPrintf("Start LoadEffect - tire sprite\012");
     GXTlutObj **tluts;
