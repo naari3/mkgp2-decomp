@@ -86,9 +86,9 @@ void Item_Tick_HeartCompound(ItemObject *self) {
     if (sub->fx != 0) {
         JointByName_GetMatrix(jm, &self->sprite, "heart_k_center_joint");
         if (self->sprite.animated) {
-            Effect_HeartCompound_PlaceChildren(sub->fx, jm, self->rotation.y, self->scale, self->sprite.alpha);
+            sub->fx->HeartCompound_PlaceChildren(jm, self->rotation.y, self->scale, self->sprite.alpha);
         } else {
-            Effect_HeartCompound_PlaceChildren(sub->fx, jm, self->rotation.y, self->scale, 0.0f);
+            sub->fx->HeartCompound_PlaceChildren(jm, self->rotation.y, self->scale, 0.0f);
         }
     }
     if (sub->timers[0] != 0) {

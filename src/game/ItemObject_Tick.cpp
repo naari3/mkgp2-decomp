@@ -317,9 +317,9 @@ void Item_Tick_Hammer(ItemObject *self) {
     }
     if (self->kind == ITEM_DENGEKI_STICK) {
         if (self->sprite.animated) {
-            Effect_DengekiStickGlow_FollowItem(w->trail, self->sprite.matrix, self->sprite.alpha);
+            w->trail->DengekiStickGlow_FollowItem(self->sprite.matrix, self->sprite.alpha);
         } else {
-            Effect_DengekiStickGlow_FollowItem(w->trail, self->sprite.matrix, 0.0f);
+            w->trail->DengekiStickGlow_FollowItem(self->sprite.matrix, 0.0f);
         }
         if (w->driver->localPlayer != 0) {
             if (w->seCh < 0) {
@@ -500,9 +500,9 @@ void Item_Tick_Food(ItemObject *self) {
     case ITEM_STAR_BANANA:
     case ITEM_PRINCESS_DRINK:
         if (self->sprite.animated) {
-            Effect_MutekiRings_FollowItem(w->fx, v, k, self->sprite.alpha);
+            w->fx->MutekiRings_FollowItem(v, k, self->sprite.alpha);
         } else {
-            Effect_MutekiRings_FollowItem(w->fx, v, k, 0.0f);
+            w->fx->MutekiRings_FollowItem(v, k, 0.0f);
         }
         break;
     case ITEM_CAKE:
@@ -512,9 +512,9 @@ void Item_Tick_Food(ItemObject *self) {
     case ITEM_OISII_BANANA:
     case ITEM_NIKU:
         if (self->sprite.animated) {
-            Effect_RefreshStandby_FollowItem(w->fx, v, k, self->sprite.alpha);
+            w->fx->RefreshStandby_FollowItem(v, k, self->sprite.alpha);
         } else {
-            Effect_RefreshStandby_FollowItem(w->fx, v, k, 0.0f);
+            w->fx->RefreshStandby_FollowItem(v, k, 0.0f);
         }
         break;
     }
@@ -664,9 +664,9 @@ void Item_Tick_Mushroom(ItemObject *self) {
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&v, &self->sprite, "it_q_00_center_joint");
             if (self->sprite.animated) {
-                Effect_MutekiRings_FollowItem(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
+                w->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_MutekiRings_FollowItem(w->fx, v, 2.0f * self->scale, 0.0f);
+                w->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, 0.0f);
             }
         }
         break;
@@ -674,9 +674,9 @@ void Item_Tick_Mushroom(ItemObject *self) {
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&itemCenter, &self->sprite, "item_center_joint");
             if (self->sprite.animated) {
-                Effect_RefreshStandby_FollowItem(w->fx, itemCenter, 2.5f * self->scale, self->sprite.alpha);
+                w->fx->RefreshStandby_FollowItem(itemCenter, 2.5f * self->scale, self->sprite.alpha);
             } else {
-                Effect_RefreshStandby_FollowItem(w->fx, itemCenter, 2.5f * self->scale, 0.0f);
+                w->fx->RefreshStandby_FollowItem(itemCenter, 2.5f * self->scale, 0.0f);
             }
         }
         break;
@@ -684,9 +684,9 @@ void Item_Tick_Mushroom(ItemObject *self) {
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&f01Center, &self->sprite, "it_f_01_center_joint");
             if (self->sprite.animated) {
-                Effect_Kyuusyuu_FollowItem(w->fx, f01Center, 0.7f * self->scale, self->sprite.alpha);
+                w->fx->Kyuusyuu_FollowItem(f01Center, 0.7f * self->scale, self->sprite.alpha);
             } else {
-                Effect_Kyuusyuu_FollowItem(w->fx, f01Center, 0.7f * self->scale, 0.0f);
+                w->fx->Kyuusyuu_FollowItem(f01Center, 0.7f * self->scale, 0.0f);
             }
         }
         break;
@@ -826,35 +826,35 @@ void Item_Tick_KartGear(ItemObject *self) {
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_MutekiRings_FollowItem(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
+                w->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_MutekiRings_FollowItem(w->fx, v, 2.0f * self->scale, 0.0f);
+                w->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, 0.0f);
             }
             break;
         case ITEM_SHELL_BODY:
             if (self->sprite.animated) {
-                Effect_MutekiRings_FollowItem(w->fx, self->position, 2.6f * self->scale,
+                w->fx->MutekiRings_FollowItem(self->position, 2.6f * self->scale,
                                                      self->sprite.alpha);
             } else {
-                Effect_MutekiRings_FollowItem(w->fx, self->position, 2.6f * self->scale, 0.0f);
+                w->fx->MutekiRings_FollowItem(self->position, 2.6f * self->scale, 0.0f);
             }
             break;
         case ITEM_TAMAGO_BODY:
             Vec3_Set(&v, 0.0f, 4.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_MutekiRings_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale),
+                w->fx->MutekiRings_FollowItem(v, 1.1f * (4.0f * self->scale),
                                                      self->sprite.alpha);
             } else {
-                Effect_MutekiRings_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale), 0.0f);
+                w->fx->MutekiRings_FollowItem(v, 1.1f * (4.0f * self->scale), 0.0f);
             }
             break;
         case ITEM_SHIELD:
         case ITEM_HANSYA_SHIELD:
             if (self->sprite.animated) {
-                Effect_ShieldSphere_FollowItem(w->fx, self->position, 1.3 * self->scale, self->sprite.alpha);
+                w->fx->ShieldSphere_FollowItem(self->position, 1.3 * self->scale, self->sprite.alpha);
             } else {
-                Effect_ShieldSphere_FollowItem(w->fx, self->position, 1.3 * self->scale, 0.0f);
+                w->fx->ShieldSphere_FollowItem(self->position, 1.3 * self->scale, 0.0f);
             }
             break;
         }
@@ -1025,9 +1025,9 @@ void Item_Tick_Powerup(ItemObject *self) {
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_MutekiRings_FollowItem(sub->fx, v, 2.0f * self->scale, self->sprite.alpha);
+                sub->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_MutekiRings_FollowItem(sub->fx, v, 2.0f * self->scale, 0.0f);
+                sub->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, 0.0f);
             }
             break;
         case ITEM_SPECIAL_COIN_L:
@@ -1035,35 +1035,35 @@ void Item_Tick_Powerup(ItemObject *self) {
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_RefreshStandby_FollowItem(sub->fx, v, 2.5f * self->scale, self->sprite.alpha);
+                sub->fx->RefreshStandby_FollowItem(v, 2.5f * self->scale, self->sprite.alpha);
             } else {
-                Effect_RefreshStandby_FollowItem(sub->fx, v, 2.5f * self->scale, 0.0f);
+                sub->fx->RefreshStandby_FollowItem(v, 2.5f * self->scale, 0.0f);
             }
             break;
         case ITEM_FAIRY:
             Vec3_Set(&v, 0.0f, 1.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_RefreshStandby_FollowItem(sub->fx, v, 1.3f * self->scale, self->sprite.alpha);
+                sub->fx->RefreshStandby_FollowItem(v, 1.3f * self->scale, self->sprite.alpha);
             } else {
-                Effect_RefreshStandby_FollowItem(sub->fx, v, 1.3f * self->scale, 0.0f);
+                sub->fx->RefreshStandby_FollowItem(v, 1.3f * self->scale, 0.0f);
             }
             break;
         case ITEM_MONSTER_SHIELD:
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_MutekiRings_FollowItem(sub->fx, v, self->scale, self->sprite.alpha);
+                sub->fx->MutekiRings_FollowItem(v, self->scale, self->sprite.alpha);
             } else {
-                Effect_MutekiRings_FollowItem(sub->fx, v, self->scale, 0.0f);
+                sub->fx->MutekiRings_FollowItem(v, self->scale, 0.0f);
             }
             break;
         case ITEM_USO_ALARM:
             JointByName_GetMatrix4x4Transposed(jm, &self->sprite, "item_light_joint");
             if (self->sprite.animated) {
-                Effect_UsoAlarmLights_FollowItem(sub->fx, jm, self->sprite.alpha);
+                sub->fx->UsoAlarmLights_FollowItem(jm, self->sprite.alpha);
             } else {
-                Effect_UsoAlarmLights_FollowItem(sub->fx, jm, 0.0f);
+                sub->fx->UsoAlarmLights_FollowItem(jm, 0.0f);
             }
             break;
         }

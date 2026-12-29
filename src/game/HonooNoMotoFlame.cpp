@@ -47,7 +47,7 @@ void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
         Mtx44_TransformVec3(&self->position, w->mtx, self->position);
         Mtx44_GetTranslation_ColMajor(&w->anchor, w->mtx);
         Mtx_TransposeFromMtx44(m34, w->mtx);
-        Effect_FlameTip_FollowItem(w->fx, m34);
+        w->fx->FlameTip_FollowItem(m34);
         self->PropagateHitToDriversInRadius(w->driver);
         if (w->launch) {
             w->timers[0] = 0;

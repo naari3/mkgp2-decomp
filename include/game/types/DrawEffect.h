@@ -122,6 +122,19 @@ struct DrawEffect {
     void DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int active);
     void DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int active);
     void DispatchStateBitFx(KartFxState *fx, ItemEffectBus *bus, int active);
+    void BossGaraga_FollowItem(float matrix[4][4], float phase);
+    void DengekiStickGlow_FollowItem(float (*mtx)[4], float alpha);
+    void FlameTip_FollowItem(float (*mtx)[4]);
+    void GuruSwirl_FollowItem(Vec position, float scale, float alpha);
+    void HeartCompound_PlaceChildren(float (*source)[4], float angle, float scale, float opacity);
+    void KillerFire_FollowItem(float (*matrix)[4]);
+    void Kyuusyuu_FollowItem(Vec position, float scale, float alpha);
+    void MagnetRing_FollowItem(float itemMtx[3][4], float alpha);
+    void MutekiRings_FollowItem(Vec position, float scale, float alpha);
+    void RefreshStandby_FollowItem(Vec position, float scale, float alpha);
+    void ShieldSphere_FollowItem(Vec position, float scale, float alpha);
+    void UsoAlarmLights_FollowItem(float matrix[4][4], float alpha);
+    void WaraiLine_FollowItem(Vec pos, unsigned char visible, float scale, float alpha);
 };
 
 /* The first two values of DrawEffect::state (and step): the first case of an

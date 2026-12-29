@@ -81,7 +81,7 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     JointByName_GetMatrix(m, &self->sprite, "item_center_joint");
-    Effect_KillerFire_FollowItem(sub->fx, m);
+    sub->fx->KillerFire_FollowItem(m);
     ItemObject_TickTimers(sub->timers);
 }
 

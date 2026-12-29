@@ -571,34 +571,34 @@ void Effect_MagnetRing_Update(DrawEffect *self) {
  * the 90.0 of the wrap test swap their registers (f0 / f1), which used to
  * be worked around with `#pragma opt_common_subs off`.
  */
-void Effect_MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
-    if (self != 0) {
-        Mtx_TransposeToMtx44((float(*)[4])self->ring.mtx, itemMtx);
-        self->slot.alpha = alpha;
-        Mtx44_GetTranslation_ColMajor(&self->pos, (float(*)[4])self->ring.mtx);
+void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
+    if (this != 0) {
+        Mtx_TransposeToMtx44((float(*)[4])ring.mtx, itemMtx);
+        slot.alpha = alpha;
+        Mtx44_GetTranslation_ColMajor(&pos, (float(*)[4])ring.mtx);
 
-        self->ring.masterPhase++;
-        if (90.0f < self->ring.masterPhase) {
-            self->ring.masterPhase -= 90.0f;
+        ring.masterPhase++;
+        if (90.0f < ring.masterPhase) {
+            ring.masterPhase -= 90.0f;
         }
 
-        self->ring.phaseSin = self->ring.masterPhase;
-        while (30.0f < self->ring.phaseSin) {
-            self->ring.phaseSin -= 30.0f;
+        ring.phaseSin = ring.masterPhase;
+        while (30.0f < ring.phaseSin) {
+            ring.phaseSin -= 30.0f;
         }
-        self->ring.phaseSin /= 30.0f;
-        self->ring.phaseSin = sinf(6.283184f * self->ring.phaseSin);
+        ring.phaseSin /= 30.0f;
+        ring.phaseSin = sinf(6.283184f * ring.phaseSin);
 
         {
             float stag[3] = { 0.0f, 15.0f, 30.0f };
 
             for (int i = 0; i < 3; ++i) {
-                self->ring.phases[i] = self->ring.masterPhase + stag[i];
-                while (45.0f < self->ring.phases[i]) {
-                    self->ring.phases[i] -= 45.0f;
+                ring.phases[i] = ring.masterPhase + stag[i];
+                while (45.0f < ring.phases[i]) {
+                    ring.phases[i] -= 45.0f;
                 }
-                self->ring.phases[i] /= 45.0f;
-                self->ring.phases[i] = 1.5f * (1.0f - self->ring.phases[i]);
+                ring.phases[i] /= 45.0f;
+                ring.phases[i] = 1.5f * (1.0f - ring.phases[i]);
             }
         }
     }

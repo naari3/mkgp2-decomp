@@ -3842,9 +3842,9 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
         Vec3_Add_DestFirst(&pos, &pos, &d);
         float size = self->work.driver->GetFxSizeFactor();
         if (self->slot.visible) {
-            Effect_GuruSwirl_FollowItem(self->work.children[0], pos, size, 1.0f);
+            self->work.children[0]->GuruSwirl_FollowItem(pos, size, 1.0f);
         } else {
-            Effect_GuruSwirl_FollowItem(self->work.children[0], pos, size, 0.0f);
+            self->work.children[0]->GuruSwirl_FollowItem(pos, size, 0.0f);
         }
         Vec3_Copy(&self->pos, &pos);
     }
@@ -4519,9 +4519,9 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
     self->scale = 0.6f * self->work.driver->GetItemSizeFactor();
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     if (self->slot.visible) {
-        Effect_Kyuusyuu_FollowItem(self->work.children[0], self->pos, self->scale, self->slot.alpha);
+        self->work.children[0]->Kyuusyuu_FollowItem(self->pos, self->scale, self->slot.alpha);
     } else {
-        Effect_Kyuusyuu_FollowItem(self->work.children[0], self->pos, self->scale, 0.0f);
+        self->work.children[0]->Kyuusyuu_FollowItem(self->pos, self->scale, 0.0f);
     }
 }
 

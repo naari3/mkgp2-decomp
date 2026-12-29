@@ -227,8 +227,8 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
             magnitude = item->scale * magnitude;
             Vec3_Scale(magnitude, &cameraOffset, &cameraOffset);
             Vec3_Add_DestFirst(&cameraEffectPosition, &cameraEffectPosition, &cameraOffset);
-            if (item->sprite.animated) Effect_GuruSwirl_FollowItem(context->effect, cameraEffectPosition, 1.2f * item->scale, item->sprite.alpha);
-            else Effect_GuruSwirl_FollowItem(context->effect, cameraEffectPosition, 1.2f * item->scale, 0.0f);
+            if (item->sprite.animated) context->effect->GuruSwirl_FollowItem(cameraEffectPosition, 1.2f * item->scale, item->sprite.alpha);
+            else context->effect->GuruSwirl_FollowItem(cameraEffectPosition, 1.2f * item->scale, 0.0f);
         }
         break;
     }

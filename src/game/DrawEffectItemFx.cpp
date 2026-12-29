@@ -273,7 +273,7 @@ void Effect_DossunPressPuff_Update(DrawEffect *self) {
 /* The fire breath flame's effect (Item_Tick_HonooNoMotoFlame in
  * HonooNoMotoFlame.cpp): binds
  * FXMODEL__FLAME_TIP hidden; the item drives it each frame with
- * Effect_FlameTip_FollowItem, which grows it in and spawns a
+ * DrawEffect::FlameTip_FollowItem, which grows it in and spawns a
  * Effect_KoopaFire_Update flame. */
 void Effect_FlameTip_Init(DrawEffect *self) {
     switch (self->state) {
@@ -290,34 +290,34 @@ void Effect_FlameTip_Init(DrawEffect *self) {
 
 /* Puts the flame tip on the item's matrix, grows it in, and each frame
  * spawns a Koopa fire flame flying along it. */
-void Effect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
+void DrawEffect::FlameTip_FollowItem(float (*mtx)[4]) {
     Vec pos;
 
-    if (self != 0) {
-        Mtx44_GetTranslation_RowMajor(&self->pos, mtx);
-        self->rot.x = Mtx44_GetPitchOfPosZ_Padded(mtx);
-        self->rot.y = Mtx44_GetYawOfPosZ_Padded(mtx);
-        self->work.ramp.t += 0.05f;
-        if (1.0f < self->work.ramp.t) {
-            self->work.ramp.t = 1.0f;
+    if (this != 0) {
+        Mtx44_GetTranslation_RowMajor(&this->pos, mtx);
+        rot.x = Mtx44_GetPitchOfPosZ_Padded(mtx);
+        rot.y = Mtx44_GetYawOfPosZ_Padded(mtx);
+        work.ramp.t += 0.05f;
+        if (1.0f < work.ramp.t) {
+            work.ramp.t = 1.0f;
         }
-        self->scale = self->work.ramp.t;
-        self->slot.alpha = 0.2f * self->work.ramp.t;
-        self->slot.SetPositionFromVec(self->pos);
-        self->slot.SetRotationXYZ(Angle_Wrap(3.141592f + self->rot.x), self->rot.y, 0.0f);
-        self->slot.SetScaleUniform(self->scale);
-        self->slot.visible = 1;
+        scale = work.ramp.t;
+        slot.alpha = 0.2f * work.ramp.t;
+        slot.SetPositionFromVec(this->pos);
+        slot.SetRotationXYZ(Angle_Wrap(3.141592f + rot.x), rot.y, 0.0f);
+        slot.SetScaleUniform(scale);
+        slot.visible = 1;
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_KoopaFire_Update);
         if (e != 0) {
-            e->work.driver = self->work.driver;
-            Vec3_Copy(&e->pos, &self->pos);
+            e->work.driver = work.driver;
+            Vec3_Copy(&e->pos, &this->pos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.8f * Rand_RangeFloat(0.8f, 1.2f));
             Vec2_RotateX(
                 &e->vel, &e->vel,
-                Angle_Wrap(0.017453289f * (10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + self->rot.x));
+                Angle_Wrap(0.017453289f * (10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + rot.x));
             Vec2_RotateY(
                 &e->vel, &e->vel,
-                Angle_Wrap(0.017453289f * (10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + self->rot.y));
+                Angle_Wrap(0.017453289f * (10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + rot.y));
         }
     }
 }
@@ -365,7 +365,7 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
 
 /* The electric stick's effect (Item_Tick_Hammer): two
  * hidden matrix-driven children (resources 0x29 and 0x28) that
- * Effect_DengekiStickGlow_FollowItem turns toward the camera on the
+ * DrawEffect::DengekiStickGlow_FollowItem turns toward the camera on the
  * item's matrix each frame. */
 void Effect_DengekiStickGlow_Init(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
@@ -401,12 +401,12 @@ void Effect_DengekiStickGlow_Init(DrawEffect *self) {
 
 /* Puts the glow and its two children on the stick's matrix, turned round
  * its axis toward the camera, at alpha. */
-void Effect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], float alpha) {
+void DrawEffect::DengekiStickGlow_FollowItem(float (*mtx)[4], float alpha) {
     float m[4][4];
     float inv[4][4];
     Vec local;
 
-    if (self != 0) {
+    if (this != 0) {
         Mtx_TransposeToMtx44(m, mtx);
         Mtx44_Inverse_GaussJordan(inv, m);
         Mtx44_TransformVec3(&local, inv, g_drawEffectCamera.eye);
@@ -414,15 +414,15 @@ void Effect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], float
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.0001f, inv, inv);
         Matrix4_PreMultiplyRotY(Angle_Wrap(atan2(local.x, local.z)), inv, inv);
         Matrix4_Multiply(m, inv, m);
-        Mtx_TransposeFromMtx44(self->slot.mtx, m);
-        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
-        self->slot.alpha = alpha;
-        DrawEffectWork *links = &self->work;
+        Mtx_TransposeFromMtx44(slot.mtx, m);
+        Mtx44_GetTranslation_RowMajor(&pos, slot.mtx);
+        slot.alpha = alpha;
+        DrawEffectWork *links = &work;
         for (int i = 0; i < 2; i++) {
             if (links->children[i] != 0) {
-                Mtx_Copy(links->children[i]->slot.mtx, self->slot.mtx);
-                Vec3_Copy(&links->children[i]->pos, &self->pos);
-                links->children[i]->slot.alpha = self->slot.alpha;
+                Mtx_Copy(links->children[i]->slot.mtx, slot.mtx);
+                Vec3_Copy(&links->children[i]->pos, &pos);
+                links->children[i]->slot.alpha = slot.alpha;
                 links->children[i]->slot.visible = 1;
             }
         }
@@ -742,23 +742,23 @@ void Effect_KillerFire_Init(DrawEffect *self) {
 /* Called by the missile items (Item_HigeMissile, Item_Tick_Killer2Shot)
  * each frame: hands the item's matrix to its Effect_KillerFire_Init
  * effect. */
-void Effect_KillerFire_FollowItem(DrawEffect *self, float (*matrix)[4]) {
+void DrawEffect::KillerFire_FollowItem(float (*matrix)[4]) {
     float world[4][4];
     float spin[4][4];
 
-    if (self != 0) {
-        self->rot.z = Angle_Wrap(0.17453289f + self->rot.z);
-        self->work.wave.phase = Angle_Wrap(0.5235987f + self->work.wave.phase);
-        float pulse = sinf(self->work.wave.phase);
+    if (this != 0) {
+        rot.z = Angle_Wrap(0.17453289f + rot.z);
+        work.wave.phase = Angle_Wrap(0.5235987f + work.wave.phase);
+        float pulse = sinf(work.wave.phase);
         Mtx_TransposeToMtx44(world, matrix);
         Matrix4_Identity(spin);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, -3.2f, spin, spin);
-        Matrix4_PreMultiplyRotZ(self->rot.z, spin, spin);
+        Matrix4_PreMultiplyRotZ(rot.z, spin, spin);
         Mtx44_Scale_Uniform(0.05f * pulse + 1.0f, spin, spin);
         Matrix4_Multiply(world, spin, world);
-        Mtx_TransposeFromMtx44(self->slot.mtx, world);
-        Mtx44_GetTranslation_ColMajor(&self->pos, world);
-        self->slot.visible = 1;
+        Mtx_TransposeFromMtx44(slot.mtx, world);
+        Mtx44_GetTranslation_ColMajor(&pos, world);
+        slot.visible = 1;
     }
 }
 

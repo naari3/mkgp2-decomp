@@ -32,7 +32,7 @@ struct DrawEffectParams_roll {
 };  /* Effect_ShellShard_Update, Effect_InkTip_Update */
 struct DrawEffectParams_turn {
     float yaw;  /* an angle: turned a step each frame, or set once by the spawner */
-};  /* Effect_HeartCompound_PlaceChildren, Effect_Heart_Update, Effect_HeartCompound_Update and 8 more */
+};  /* DrawEffect::HeartCompound_PlaceChildren, Effect_Heart_Update, Effect_HeartCompound_Update and 8 more */
 struct DrawEffectParams_ramp {
     float t;  /* grows a step each frame (some wrap or clamp at 1); scale, alpha or a frame index follow it */
 };  /* Effect_FlameTip_Init, Effect_FreezeKart_Update, Effect_KakukakuSpawner_Update and 15 more */
@@ -45,11 +45,11 @@ struct DrawEffectParams_sparkle {
 struct DrawEffectParams_kyuusyuu {
     float childPhase[4];  /* per child ring: frame of its 90 / 60 frame cycle */
     float spin;           /* the fifth child's rot.z, degrees */
-};  /* Effect_Kyuusyuu_Init, Effect_Kyuusyuu_FollowItem */
+};  /* Effect_Kyuusyuu_Init, DrawEffect::Kyuusyuu_FollowItem */
 struct DrawEffectParams_guruSwirl {
     float fade;  /* 0 to 1: the children's alpha factor */
     float turn;  /* 0 to 1: rotation phase of the children */
-};  /* Effect_GuruSwirl_FollowItem, Effect_GuruSwirl_Init */
+};  /* DrawEffect::GuruSwirl_FollowItem, Effect_GuruSwirl_Init */
 struct DrawEffectParams_pulse {
     float size;
     float t;       /* 0 to 1; the scale is size times a half sine of it */
@@ -122,7 +122,7 @@ struct DrawEffectParams_shrink {
 };  /* Effect_RallyXSmoke_Update */
 struct DrawEffectParams_wave {
     float phase;  /* angle of the scale's sine pulse */
-};  /* Effect_KillerFire_FollowItem, Effect_KillerFire_Init */
+};  /* DrawEffect::KillerFire_FollowItem, Effect_KillerFire_Init */
 struct DrawEffectParams_aura {
     float size;
     float charScale;  /* per-character scale; drops 0.15 a frame when ending */

@@ -6,7 +6,7 @@
 #include "game/types/VfxSlot.h"
 #include "game/VfxLaugh.h"
 
-/* The effect's callback: binds ef_warai_line.dat; Effect_WaraiLine_FollowItem moves it. */
+/* The effect's callback: binds ef_warai_line.dat; DrawEffect::WaraiLine_FollowItem moves it. */
 extern "C" void Effect_WaraiLine_Update(DrawEffect *self)
 {
     switch (self->state) {
@@ -23,29 +23,29 @@ extern "C" void Effect_WaraiLine_Update(DrawEffect *self)
 
 /* Places the laugh lines (ef_warai_line.dat) at pos each frame and steps
  * their three-pose wobble; Item_WaraiBukuro calls it for its effect. */
-extern "C" void Effect_WaraiLine_FollowItem(DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha)
+void DrawEffect::WaraiLine_FollowItem(Vec pos, unsigned char visible, float scale, float alpha)
 {
-    if (self != 0 && self->state) {
-        self->slot.visible = visible;
-        if (self->slot.visible) {
+    if (this != 0 && state) {
+        slot.visible = visible;
+        if (slot.visible) {
             int frames[3] = { 0, 1, 2 };
             float angles[3] = { -0.5235987f, 0.0f, 0.0f };
             unsigned char shown[3] = { 1, 1, 0 };
 
-            self->work.flags[0]++;
-            if (self->work.flags[0] >= 15) {
-                self->work.flags[0] = 0;
+            work.flags[0]++;
+            if (work.flags[0] >= 15) {
+                work.flags[0] = 0;
             }
-            signed char k = frames[self->work.flags[0] / 5];
-            Vec3_Copy(&self->pos, &pos);
-            self->rot.z = angles[k];
-            self->scale = scale;
-            self->slot.alpha = alpha;
-            self->slot.SetPositionFromVec(self->pos);
-            DrawEffect_UpdateSlotRotScale(self);
-            self->slot.visible = shown[k];
+            signed char k = frames[work.flags[0] / 5];
+            Vec3_Copy(&this->pos, &pos);
+            rot.z = angles[k];
+            this->scale = scale;
+            slot.alpha = alpha;
+            slot.SetPositionFromVec(this->pos);
+            DrawEffect_UpdateSlotRotScale(this);
+            slot.visible = shown[k];
         } else {
-            self->work.flags[0] = 0;
+            work.flags[0] = 0;
         }
     }
 }

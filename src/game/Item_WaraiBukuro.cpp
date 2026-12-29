@@ -142,7 +142,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
         } else {
             vis = 0;
         }
-        Effect_WaraiLine_FollowItem(w->fx, jp, vis, self->scale, self->sprite.alpha);
+        w->fx->WaraiLine_FollowItem(jp, vis, self->scale, self->sprite.alpha);
     }
     for (int i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);

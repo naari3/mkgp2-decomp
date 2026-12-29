@@ -24,7 +24,6 @@ extern "C" {
 void Effect_OilPool_Update(DrawEffect *self);
 void Effect_Kira2_Update(DrawEffect *self);
 void Effect_PeachFeather_Update(DrawEffect *self);
-void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale, float opacity);
 void Effect_SurpriseBall_Update(DrawEffect *self);
 void Effect_HeartCompound_Update(DrawEffect *self);
 void Effect_Heart_Update(DrawEffect *self);

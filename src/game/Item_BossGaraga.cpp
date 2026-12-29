@@ -403,9 +403,9 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
             Mtx44_Translate(m, m, self->position);
             if (self->sprite.animated != 0) {
-                Effect_BossGaraga_FollowItem(sub->fx, m, sub->u18.animSpeed);
+                sub->fx->BossGaraga_FollowItem(m, sub->u18.animSpeed);
             } else {
-                Effect_BossGaraga_FollowItem(sub->fx, m, 0.0f);
+                sub->fx->BossGaraga_FollowItem(m, 0.0f);
             }
         }
         break;

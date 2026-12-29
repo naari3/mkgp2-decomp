@@ -284,8 +284,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
     }
 }
 
-void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale,
-                                       float opacity) {
+void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, float scale, float opacity) {
     Vec translation;
     Vec childPos;
     float orientation;
@@ -297,38 +296,38 @@ void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], 
         RingVec scales = { { 0.8f, 0.6f, 0.4f } };
         RingVec offsets = { { 0.0f, 0.5235987f, 0.87266445f } };
         float signs[2] = { -1.0f, 1.0f };
-        DrawEffectWork *ring = &effect->work;
-        Vec3_Copy(&effect->pos, &translation);
-        effect->rot.y = angle;
-        effect->scale = scale;
-        effect->slot.alpha = opacity;
+        DrawEffectWork *ring = &work;
+        Vec3_Copy(&pos, &translation);
+        rot.y = angle;
+        this->scale = scale;
+        slot.alpha = opacity;
         ring->turn.yaw = Angle_Wrap(0.087266445f + ring->turn.yaw);
         for (int i = 0; i < 6; ++i) {
             if (ring->children[i]) {
                 switch (ring->flags[0]) {
                 case 0:
                     orientation = Angle_Wrap(
-                        (ring->turn.yaw - offsets.value[i % 3]) * (tilt = signs[i / 3]) + effect->rot.y);
+                        (ring->turn.yaw - offsets.value[i % 3]) * (tilt = signs[i / 3]) + rot.y);
                     tilt *= 0.17453289f * sinf(2.0f * orientation);
                     break;
                 case 1:
                     orientation = Angle_Wrap(
-                        (1.570796f * (tilt = signs[i / 3]) + effect->rot.y) - 1.5f * offsets.value[i % 3]);
+                        (1.570796f * (tilt = signs[i / 3]) + rot.y) - 1.5f * offsets.value[i % 3]);
                     tilt *= 0.17453289f * sinf(2.0f * orientation);
                     break;
                 }
                 child = ring->children[i];
                 Vec3_Set(&childPos, 0.0f, 0.0f, 4.0f);
-                Vec3_Scale(effect->scale, &childPos, &childPos);
+                Vec3_Scale(this->scale, &childPos, &childPos);
                 Vec2_RotateX(&childPos, &childPos, tilt);
                 Vec2_RotateY(&childPos, &childPos, orientation);
-                childPos.y += -1.5f * effect->scale;
+                childPos.y += -1.5f * this->scale;
                 Vec3_Copy(&child->work.offset, &child->work.origin);
                 Vec3_Copy(&child->work.origin, &childPos);
-                Vec3_Add_DestFirst(&childPos, &effect->pos, &childPos);
+                Vec3_Add_DestFirst(&childPos, &pos, &childPos);
                 Vec3_Copy(&ring->children[i]->pos, &childPos);
-                ring->children[i]->scale = 1.1f * (effect->scale * scales.value[i % 3]);
-                ring->children[i]->slot.alpha = effect->slot.alpha;
+                ring->children[i]->scale = 1.1f * (this->scale * scales.value[i % 3]);
+                ring->children[i]->slot.alpha = slot.alpha;
                 ring->children[i]->slot.SetPositionFromVec(ring->children[i]->pos);
                 ring->children[i]->slot.SetScaleUniform(ring->children[i]->scale);
                 ring->children[i]->slot.visible = 1;
