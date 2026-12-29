@@ -277,26 +277,26 @@ void SpriteLists_Add(int k, int v) {
 /* The defaults: no resource, at (0, 0) with scale 1, alpha blending and
  * white corners. */
 inline void ResCtrl::Reset() {
-    this->resId = -1;
-    this->chainId = -1;
-    this->mode = 0;
-    this->textMode = 0;
-    this->flag = 1;
-    this->z = 0.0f;
-    this->y = 0.0f;
-    this->x = 0.0f;
-    this->height = 1.0f;
-    this->width = 1.0f;
-    this->rotation = 0.0f;
-    this->scaleY = 1.0f;
-    this->scaleX = 1.0f;
-    this->flipY = 0;
-    this->flipX = 0;
-    this->blendMode = GX_BM_BLEND;
-    this->blendSrc = GX_BL_SRCALPHA;
-    this->blendDst = GX_BL_INVSRCALPHA;
-    this->blendOp = GX_LO_SET;
-    memset(this->colors, -1, 0x10);
+    resId = -1;
+    chainId = -1;
+    mode = 0;
+    textMode = 0;
+    flag = 1;
+    z = 0.0f;
+    y = 0.0f;
+    x = 0.0f;
+    height = 1.0f;
+    width = 1.0f;
+    rotation = 0.0f;
+    scaleY = 1.0f;
+    scaleX = 1.0f;
+    flipY = 0;
+    flipX = 0;
+    blendMode = GX_BM_BLEND;
+    blendSrc = GX_BL_SRCALPHA;
+    blendDst = GX_BL_INVSRCALPHA;
+    blendOp = GX_LO_SET;
+    memset(colors, -1, 0x10);
 }
 
 ResCtrl::ResCtrl() {
@@ -311,7 +311,7 @@ inline void SpriteList::Release(SpriteNode *n) {
 }
 
 inline void SpriteList::Clear() {
-    if (this->count != 0) {
+    if (count != 0) {
         SpriteNode *n = live.head;
         while (n != 0) {
             SpriteNode *next = n->next;
@@ -344,14 +344,14 @@ unsigned char ResCtrl::IsOnScreen() {
     float y;
 
     int id = 0x1B8C;
-    if (this->mode != 2) {
-        id = this->resId;
+    if (mode != 2) {
+        id = resId;
     }
-    sx = this->scaleX;
-    sy = this->scaleY;
-    float w = this->width;
-    float h = this->height;
-    if (this->resId != 2) {
+    sx = scaleX;
+    sy = scaleY;
+    float w = width;
+    float h = height;
+    if (resId != 2) {
         ResourceTable_GetSizeXY(id, &w, &h);
     }
     x = this->x;
@@ -360,13 +360,13 @@ unsigned char ResCtrl::IsOnScreen() {
     float maxX = x;
     float minY = y;
     float maxY = y;
-    float sn = LUTTrig_SinRad(this->rotation);
-    float c = LUTTrig_CosRad(this->rotation);
+    float sn = LUTTrig_SinRad(rotation);
+    float c = LUTTrig_CosRad(rotation);
     float hw = w * sx;
     hh = h * sy;
     float ex = 0.5f * (c * hw - sn * hh);
     float ey = 0.5f * (sn * hw + c * hh);
-    if (!this->flag) {
+    if (!flag) {
         minX += 0.5f * hw;
         minY += 0.5f * hh;
         maxX += 0.5f * hw;
@@ -400,39 +400,39 @@ int SpriteResId_Resolve(int x) { return x; }
 void SpriteHandle::UpdateCorners() {
     float sx;
     float sy;
-    ResourceTable_GetScaleXY(this->resId, &sx, &sy);
-    signed char kind = ResourceTable_GetFlagsByte(this->resId);
-    this->uvFlip = 0;
-    if (this->scaleX < 0.0f) {
-        this->uvFlip |= 1;
+    ResourceTable_GetScaleXY(resId, &sx, &sy);
+    signed char kind = ResourceTable_GetFlagsByte(resId);
+    uvFlip = 0;
+    if (scaleX < 0.0f) {
+        uvFlip |= 1;
     }
-    if (this->scaleY < 0.0f) {
-        this->uvFlip |= 2;
+    if (scaleY < 0.0f) {
+        uvFlip |= 2;
     }
-    float w = sx * (this->texW * (float)__fabs(this->scaleX));
-    float h = sy * (this->texH * (float)__fabs(this->scaleY));
-    float sn = LUTTrig_SinRad(this->rot);
-    float cs = LUTTrig_CosRad(this->rot);
+    float w = sx * (texW * (float)__fabs(scaleX));
+    float h = sy * (texH * (float)__fabs(scaleY));
+    float sn = LUTTrig_SinRad(rot);
+    float cs = LUTTrig_CosRad(rot);
     if (kind == 9) {
         float centeredCorners[4][2] = { { -0.5f, 0.5f }, { -0.5f, -0.5f }, { 0.5f, -0.5f }, { 0.5f, 0.5f } };
         for (int i = 0; i < 4; i++) {
-            this->corner[i][0] = cs * (w * centeredCorners[i][0]) - sn * (h * centeredCorners[i][1]);
-            this->corner[i][1] = sn * (w * centeredCorners[i][0]) + cs * (h * centeredCorners[i][1]);
-            if (this->posMode_026 == 1) {
-                this->corner[i][0] += this->x;
-                this->corner[i][1] += this->y;
+            corner[i][0] = cs * (w * centeredCorners[i][0]) - sn * (h * centeredCorners[i][1]);
+            corner[i][1] = sn * (w * centeredCorners[i][0]) + cs * (h * centeredCorners[i][1]);
+            if (posMode_026 == 1) {
+                corner[i][0] += x;
+                corner[i][1] += y;
             } else {
-                this->corner[i][0] += this->texW / 2.0f + this->x;
-                this->corner[i][1] += this->texH / 2.0f + this->y;
+                corner[i][0] += texW / 2.0f + x;
+                corner[i][1] += texH / 2.0f + y;
             }
         }
-    } else if (this->hasUV) {
+    } else if (hasUV) {
         float cm[4][2] = { { -0.5f, 0.5f }, { -0.5f, -0.5f }, { 0.5f, -0.5f }, { 0.5f, 0.5f } };
         for (int i = 0; i < 4; i++) {
             float xx = w * cm[i][0];
             float yy = h * cm[i][1];
-            this->corner[i][0] = xx * this->uv[0] + yy * this->uv[1] + this->uv[2];
-            this->corner[i][1] = xx * this->uv[3] + yy * this->uv[4] + this->uv[5];
+            corner[i][0] = xx * uv[0] + yy * uv[1] + uv[2];
+            corner[i][1] = xx * uv[3] + yy * uv[4] + uv[5];
         }
     } else {
         float cb[4][2] = { { 0.0f, 1.0f }, { 0.0f, 0.0f }, { 1.0f, 0.0f }, { 1.0f, 1.0f } };
@@ -447,10 +447,10 @@ void SpriteHandle::UpdateCorners() {
             float yy = h * cb[i][1];
             xx += w * o[0];
             yy += h * o[1];
-            this->corner[i][0] = xx * cs - yy * sn;
-            this->corner[i][1] = xx * sn + yy * cs;
-            this->corner[i][0] += this->x;
-            this->corner[i][1] += this->y;
+            corner[i][0] = xx * cs - yy * sn;
+            corner[i][1] = xx * sn + yy * cs;
+            corner[i][0] += x;
+            corner[i][1] += y;
         }
     }
 }
@@ -596,13 +596,13 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     if (this == 0) {
         return 0;
     }
-    if (!keep && !this->IsOnScreen()) {
+    if (!keep && !IsOnScreen()) {
         return 0;
     }
     int id = this->resId;
     int resId = id;
     int baseId = id;
-    if (this->mode == 2) {
+    if (mode == 2) {
         resId = 0x1B8C;
         baseId = 0x1B8C;
     }
@@ -637,29 +637,29 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
         h->tlut = 0;
     }
     h->texFmt = e->tlutNames[slot];
-    h->tevMode = this->mode;
-    h->posMode = this->textMode != 0;
-    h->posMode_026 = this->flag;
-    h->x = this->x;
-    h->y = this->y;
-    h->z = this->z;
-    h->rot = this->rotation;
+    h->tevMode = mode;
+    h->posMode = textMode != 0;
+    h->posMode_026 = flag;
+    h->x = x;
+    h->y = y;
+    h->z = z;
+    h->rot = rotation;
     if (h->tevMode == 2) {
-        h->texW = this->width;
-        h->texH = this->height;
+        h->texW = width;
+        h->texH = height;
     } else {
         ResourceTable_GetSizeXY(baseId, &h->texW, &h->texH);
     }
-    h->scaleX = this->scaleX;
-    h->scaleY = this->scaleY;
+    h->scaleX = scaleX;
+    h->scaleY = scaleY;
     for (int i = 0; i < 4; i++) {
-        h->color[i] = this->colors[i];
+        h->color[i] = colors[i];
     }
     h->flip = 0;
-    if (this->flipX) {
+    if (flipX) {
         h->flip |= 1;
     }
-    if (this->flipY) {
+    if (flipY) {
         h->flip |= 2;
     }
     h->hasUV = 0;
@@ -669,13 +669,13 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     h->uv[3] = 0.0f;
     h->uv[4] = 1.0f;
     h->uv[5] = 0.0f;
-    if (this->blendMode == 1) {
+    if (blendMode == 1) {
         h->blendType = 1;
-        h->blendSrc = this->blendSrc;
-        h->blendDst = this->blendDst;
+        h->blendSrc = blendSrc;
+        h->blendDst = blendDst;
     } else {
         h->blendType = 2;
-        h->blendOp = this->blendOp;
+        h->blendOp = blendOp;
     }
     h->UpdateCorners();
     if (h->tevMode != 2) {
@@ -703,12 +703,12 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
             h->texUV[1][1] = t;
         }
     }
-    if (this->chainId == -1) {
-        this->chainId = ResourceTable_GetChainNextId(baseId);
+    if (chainId == -1) {
+        chainId = ResourceTable_GetChainNextId(baseId);
     }
     h->hasTex2 = 0;
     if (h->tevMode != 2) {
-        resId = this->chainId;
+        resId = chainId;
         if (resId != -1) {
             ResourceSlot *e2 = FindSlot(ResourceTable_GetGroupKey(resId));
             if (e2 == 0) {
@@ -741,12 +741,12 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
                 uv[0][1] = ih2 * uv[0][1];
                 uv[1][0] = iw2 * (w2 - 1.0f) + uv[0][0];
                 uv[1][1] = ih2 * (h2 - 1.0f) + uv[0][1];
-                if (this->flipX) {
+                if (flipX) {
                     float t = uv[0][0];
                     uv[0][0] = uv[1][0];
                     uv[1][0] = t;
                 }
-                if (this->flipY) {
+                if (flipY) {
                     float t = uv[0][1];
                     uv[0][1] = uv[1][1];
                     uv[1][1] = t;
@@ -1307,21 +1307,21 @@ void SpriteHandle::DrawDefault() {
 /* Draws the handle once per frame (its callback or SpriteHandle::DrawDefault)
  * while it is on screen, then the handles chained after it. */
 void SpriteHandle::Draw() {
-    if (this && this->active && !this->released) {
-        if (this->hasCallback == 1 && this->callbackOn == 1) {
-            if (this->callback) {
-                this->callback(this->callbackArg);
+    if (this && active && !released) {
+        if (hasCallback == 1 && callbackOn == 1) {
+            if (callback) {
+                callback(callbackArg);
             } else {
                 DrawDefault();
             }
         }
-        this->released = 1;
-        if (!this->keep) {
-            this->active = 0;
-            g_spriteHandleTypeCounts[this->type]--;
+        released = 1;
+        if (!keep) {
+            active = 0;
+            g_spriteHandleTypeCounts[type]--;
         }
-        if (this->next != -1) {
-            g_SpriteHandlePool[this->next].Draw();
+        if (next != -1) {
+            g_SpriteHandlePool[next].Draw();
         }
     }
 }

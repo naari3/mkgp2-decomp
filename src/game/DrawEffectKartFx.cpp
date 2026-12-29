@@ -4698,7 +4698,7 @@ void DrawEffect::ReleaseCallbackResources()
 DrawEffect *DrawEffect::SetTarget(int value)
 {
     if (this != 0) {
-        this->work.target = (void *)value;
+        work.target = (void *)value;
     }
     return this;
 }

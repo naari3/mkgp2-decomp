@@ -179,9 +179,9 @@ int clItemBox::Tick() {
  * screen and in front of the camera. */
 
 inline void clItemBox::DrawModel() {
-    g_itemBoxModel->SetColorAlphaOnly(this->scale, 0);
-    g_itemBoxModel->SetJObjPositionXYZ(this->position.x, 8.0f + this->position.y, this->position.z);
-    g_itemBoxModel->SetJObjRotationY(0.017453292519943295 * (360.0f * this->rotation));
+    g_itemBoxModel->SetColorAlphaOnly(scale, 0);
+    g_itemBoxModel->SetJObjPositionXYZ(position.x, 8.0f + position.y, position.z);
+    g_itemBoxModel->SetJObjRotationY(0.017453292519943295 * (360.0f * rotation));
     if (g_itemBoxBoundChannel == 0) {
         g_itemBoxChannelA->PushTransform(g_itemBoxModel->GetJObjLocalMatrix());
     } else {
@@ -218,9 +218,9 @@ inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
     float ry;
     float rz;
 
-    this->active = 1;
+    active = 1;
     for (unsigned int i = 0; i < DEBRIS_PIECES; i++) {
-        BoxParticle &particle = this->particles[i];
+        BoxParticle &particle = particles[i];
         particle.x = pos->x;
         particle.y = pos->y;
         particle.z = pos->z;
@@ -266,11 +266,11 @@ clItemBoxStep g_itemBoxStepTable[4] = {
 /* Step functions, debris burst and its responder (0x8005D954..0x8005EA94). */
 
 bool clItemBox::IsPickedUp() {
-    return this->state == ITEMBOX_GONE;
+    return state == ITEMBOX_GONE;
 }
 
 void clItemBox::ResetTimer() {
-    this->timer = 0.0f;
+    timer = 0.0f;
 }
 
 int clItemBox::PopOut() {
@@ -330,12 +330,12 @@ inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
     dz = direction.z;
     dy = direction.y;
     float dx = direction.x;
-    this->active = 1;
+    active = 1;
     bz = 1.5f * dz;
     by = 1.5f * dy;
     bx = 1.5f * dx;
     for (unsigned int i = 0; i < DEBRIS_PIECES; ++i) {
-        BoxParticle &p = this->particles[i];
+        BoxParticle &p = particles[i];
         p.x = pos.x;
         p.y = pos.y;
         p.z = pos.z;
@@ -364,7 +364,7 @@ DebrisResponder::DebrisResponder(Vec position, Vec direction) {
 }
 
 unsigned char DebrisResponder::TickDebris() {
-    return DebrisBurst_Tick(this->debris) == 0;
+    return DebrisBurst_Tick(debris) == 0;
 }
 
 extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
@@ -399,7 +399,7 @@ void DebrisResponder::Rebind() {
     }
     g_itemBoxDebrisChannel->Bind();
     g_itemBoxBoundChannel = 2;
-    this->debris->Draw();
+    debris->Draw();
     clItemBoxManager_UnbindCurrent();
 }
 

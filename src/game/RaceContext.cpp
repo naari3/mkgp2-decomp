@@ -118,7 +118,7 @@ RaceContextArray::~RaceContextArray() {}
 
 void RaceContextArray::ClearSlots() {
     for (int index = 0; index < RACE_CONTEXT_SLOTS; index++) {
-        this->slots[index].Clear();
+        slots[index].Clear();
     }
 }
 
@@ -148,8 +148,8 @@ static void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id,
 int RaceContextArray::AllocDriver(int type, int id, float (*srcMtx)[3][4], KartDriver *ownerKart,
                                   int driverIndex) {
     for (int index = 0; index < RACE_CONTEXT_SLOTS; index++) {
-        if (this->slots[index].type == RACESLOT_FREE) {
-            Slot_InitDriver(this->slots, index, type, id, srcMtx, ownerKart, driverIndex);
+        if (slots[index].type == RACESLOT_FREE) {
+            Slot_InitDriver(slots, index, type, id, srcMtx, ownerKart, driverIndex);
             return index;
         }
     }
@@ -182,8 +182,8 @@ static void Slot_InitItem(RaceContextSlot *slots, int index, int id, ItemObject 
 int RaceContextArray::AllocItem(int id, ItemObject *item, int ownerIndex,
                                 KartDriver *ownerKart) {
     for (int index = 0; index < RACE_CONTEXT_SLOTS; index++) {
-        if (this->slots[index].type == RACESLOT_FREE) {
-            Slot_InitItem(this->slots, index, id, item, ownerIndex, ownerKart);
+        if (slots[index].type == RACESLOT_FREE) {
+            Slot_InitItem(slots, index, id, item, ownerIndex, ownerKart);
             return index;
         }
     }
@@ -194,7 +194,7 @@ int RaceContextArray::Free(int index) {
     if (index < 0 || index >= RACE_CONTEXT_SLOTS) {
         return index;
     }
-    RaceContextSlot *slot = &this->slots[index];
+    RaceContextSlot *slot = &slots[index];
     if (slot->IsAlive() == 1) {
         slot->Clear();
     }
@@ -244,7 +244,7 @@ void RaceContextArray::PerFrameUpdate() {
     RaceContextSlot *slot;
 
     for (int k = 0; k < RACE_CONTEXT_SLOTS - 1; k++) {
-        slot = &this->slots[k];
+        slot = &slots[k];
         if (slot->IsAlive() == 1) {
             if (slot->srcMtx != 0) {
                 PSMTXCopy(*slot->srcMtx, slot->srcCopy);
@@ -274,10 +274,10 @@ void RaceContextArray::PerFrameUpdate() {
     }
 
     for (int i = 0; i < RACE_CONTEXT_SLOTS - 1; i++) {
-        slot = &this->slots[i];
+        slot = &slots[i];
         if (slot->IsAlive() == 1) {
             for (int j = 0; j < RACE_CONTEXT_SLOTS; j++) {
-                RaceContextSlot *other = &this->slots[j];
+                RaceContextSlot *other = &slots[j];
                 if (i == j || other->IsAlive() != 1) {
                     continue;
                 }
@@ -325,7 +325,7 @@ RaceContextSlot *RaceContextArray::GetIfAlive(int index) {
     if (index < 0 || index >= RACE_CONTEXT_SLOTS) {
         return 0;
     }
-    RaceContextSlot *slot = &this->slots[index];
+    RaceContextSlot *slot = &slots[index];
     if (slot->IsAlive() & 1) {
         return slot;
     }

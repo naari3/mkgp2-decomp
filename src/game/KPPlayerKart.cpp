@@ -41,77 +41,77 @@ extern "C" {
 
 /* KPPlayerKart::Clear: clears the player kart before its models are loaded. */
 void KPPlayerKart::Clear() {
-    this->kart = 0;
-    this->tireFx = 0;
-    this->body = 0;
-    this->hand = 0;
-    this->effect = 0;
-    this->unkD8 = 0;
-    this->vel.x = 0.0f;
-    this->vel.y = 0.0f;
-    this->vel.z = 0.0f;
+    kart = 0;
+    tireFx = 0;
+    body = 0;
+    hand = 0;
+    effect = 0;
+    unkD8 = 0;
+    vel.x = 0.0f;
+    vel.y = 0.0f;
+    vel.z = 0.0f;
     for (int i = 0; i < 49; i++) {
-        this->parts[i] = 0;
+        parts[i] = 0;
     }
-    this->characterId = -1;
-    this->animNext = 0;
-    this->animCur = this->animNext;
-    this->animBase = 0;
-    this->steer = 0.0f;
-    this->lean = 0.0f;
-    this->leanBlend = 1.0f;
-    this->leanSet = 0;
-    this->frame = 0.0f;
-    this->speed = 0.0f;
-    this->frameEnd = 0.0f;
-    this->inBlend = 0.0f;
-    this->inBlendStep = 0.0f;
-    this->outBlend = 0.0f;
-    this->outBlendStep = 0.0f;
-    this->attach = 0;
-    this->attachJoint = 0;
-    this->tireFL = 0;
-    this->tireFR = 0;
-    this->tireRL = 0;
-    this->tireRR = 0;
-    this->pose = 0;
-    this->handGoo = 0;
-    this->handPa = 0;
-    this->handFin = 0;
-    this->rHandNull = 0;
+    characterId = -1;
+    animNext = 0;
+    animCur = animNext;
+    animBase = 0;
+    steer = 0.0f;
+    lean = 0.0f;
+    leanBlend = 1.0f;
+    leanSet = 0;
+    frame = 0.0f;
+    speed = 0.0f;
+    frameEnd = 0.0f;
+    inBlend = 0.0f;
+    inBlendStep = 0.0f;
+    outBlend = 0.0f;
+    outBlendStep = 0.0f;
+    attach = 0;
+    attachJoint = 0;
+    tireFL = 0;
+    tireFR = 0;
+    tireRL = 0;
+    tireRR = 0;
+    pose = 0;
+    handGoo = 0;
+    handPa = 0;
+    handFin = 0;
+    rHandNull = 0;
 }
 
 /* The result pose (KARTANIM_LOSES, looped to CharacterData::placedAnimEnd)
  * with the character's hand pose. */
 void KPPlayerKart::StartPose() {
-    this->animNext = KARTANIM_LOSES;
-    this->frame = 0.0f;
-    this->speed = 1.0f;
-    this->pose = GetCharacterDataEntry(this->characterId)->pose;
+    animNext = KARTANIM_LOSES;
+    frame = 0.0f;
+    speed = 1.0f;
+    pose = GetCharacterDataEntry(characterId)->pose;
 }
 
 inline void KPPlayerKart::SetAnim(int anim) {
-    int cur = this->animNext;
+    int cur = animNext;
     if (cur == 0) {
-        this->animCur = cur + this->animBase;
+        animCur = cur + animBase;
     } else if (cur == -1) {
-        this->animCur = cur + this->animBase;
+        animCur = cur + animBase;
     } else {
-        this->animCur = cur;
+        animCur = cur;
     }
-    this->animNext = anim;
+    animNext = anim;
 }
 
 /* Start an animation at its first frame, blended in and out by the steps. */
 inline void KPPlayerKart::StartAnim(int anim, const float &speed, const float &inStep, const float &outStep, const float &end) {
     SetAnim(anim);
     this->speed = speed;
-    this->inBlendStep = inStep;
-    this->outBlendStep = outStep;
-    this->frameEnd = end;
-    this->inBlend = 0.0f;
-    this->outBlend = 0.0f;
-    this->frame = 0.0f;
+    inBlendStep = inStep;
+    outBlendStep = outStep;
+    frameEnd = end;
+    inBlend = 0.0f;
+    outBlend = 0.0f;
+    frame = 0.0f;
 }
 
 int KPPlayerKart::AnimFireballHit() {
@@ -122,14 +122,14 @@ int KPPlayerKart::AnimFireballHit() {
 /* The jump (clCGameKP, when the lane command detects a jump): the jump of
  * the current hand pose. Returns 0 while another request still plays. */
 int KPPlayerKart::AnimJump() {
-    if (this->animNext != 0) {
+    if (animNext != 0) {
         return 0;
     }
-    if (this->animBase == 0) {
+    if (animBase == 0) {
         StartAnim(KARTANIM_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
-    } else if (this->animBase == HOLDPOSE_FART) {
+    } else if (animBase == HOLDPOSE_FART) {
         StartAnim(KARTANIM_FART_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
-    } else if (this->animBase == HOLDPOSE_PICK) {
+    } else if (animBase == HOLDPOSE_PICK) {
         StartAnim(KARTANIM_PICK_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
     } else {
         StartAnim(KARTANIM_ITEM_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
@@ -140,10 +140,10 @@ int KPPlayerKart::AnimJump() {
 /* The cheer when the thrown shell hits a block (KARTANIM_JOY), only with
  * empty hands. */
 int KPPlayerKart::AnimShellHit() {
-    if (this->animNext != 0) {
+    if (animNext != 0) {
         return 0;
     }
-    if (this->animBase != 0) {
+    if (animBase != 0) {
         return 0;
     }
     StartAnim(KARTANIM_JOY, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyWeight);
@@ -152,65 +152,65 @@ int KPPlayerKart::AnimShellHit() {
 
 /* Takes the landed shell in an open hand (HOLDPOSE_PA). */
 unsigned char KPPlayerKart::AnimHoldShell() {
-    if (this->animNext != 0) {
+    if (animNext != 0) {
         return 0;
     }
     StartAnim(KARTANIM_ITEM_HANDLE, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
-    this->animBase = HOLDPOSE_PA;
-    this->pose = 1;
+    animBase = HOLDPOSE_PA;
+    pose = 1;
     return 1;
 }
 
 /* Throws the held shell forward and empties the hands. Returns 0 with
  * nothing held. */
 unsigned char KPPlayerKart::AnimThrowShell() {
-    int base = this->animBase;
+    int base = animBase;
     if (base == 0) {
         return 0;
     }
-    int cur = this->animNext;
+    int cur = animNext;
     if (cur == 0) {
-        this->animCur = cur + base;
+        animCur = cur + base;
     } else if (cur == -1) {
-        this->animCur = cur + base;
+        animCur = cur + base;
     } else {
-        this->animCur = cur;
+        animCur = cur;
     }
-    this->animNext = KARTANIM_ITEM_ATTACK;
-    this->speed = g_kartAnimUseItemSpeed;
-    this->inBlendStep = g_kartAnimUseItemBlendIn;
-    this->outBlendStep = g_kartAnimUseItemBlendOut;
-    this->frameEnd = g_kartAnimUseItemWeight;
-    this->inBlend = 0.0f;
-    this->outBlend = 0.0f;
-    this->frame = 0.0f;
-    this->animBase = 0;
+    animNext = KARTANIM_ITEM_ATTACK;
+    speed = g_kartAnimUseItemSpeed;
+    inBlendStep = g_kartAnimUseItemBlendIn;
+    outBlendStep = g_kartAnimUseItemBlendOut;
+    frameEnd = g_kartAnimUseItemWeight;
+    inBlend = 0.0f;
+    outBlend = 0.0f;
+    frame = 0.0f;
+    animBase = 0;
     return 1;
 }
 
 /* Drops the held shell (time ran out): back to steering, empty hands. */
 int KPPlayerKart::AnimDropShell() {
-    int base = this->animBase;
+    int base = animBase;
     if (base == 0) {
         return 0;
     }
-    int cur = this->animNext;
+    int cur = animNext;
     if (cur == 0) {
-        this->animCur = cur + base;
+        animCur = cur + base;
     } else if (cur == -1) {
-        this->animCur = cur + base;
+        animCur = cur + base;
     } else {
-        this->animCur = cur;
+        animCur = cur;
     }
-    this->animNext = -1;
-    this->speed = 1.0f;
-    this->inBlendStep = 1.0f;
-    this->outBlendStep = 0.1f;
-    this->frameEnd = -1.0f;
-    this->inBlend = 0.0f;
-    this->outBlend = 0.0f;
-    this->frame = 0.0f;
-    this->animBase = 0;
+    animNext = -1;
+    speed = 1.0f;
+    inBlendStep = 1.0f;
+    outBlendStep = 0.1f;
+    frameEnd = -1.0f;
+    inBlend = 0.0f;
+    outBlend = 0.0f;
+    frame = 0.0f;
+    animBase = 0;
     return 1;
 }
 
@@ -298,20 +298,20 @@ KPPlayerKart::~KPPlayerKart()
 /* Plays the steering pose set (KARTANIM_TAMB_CEN, _L or _R) for animBase,
  * blending into it while leanBlend is below 1. */
 void KPPlayerKart::DriveLean(int set) {
-    this->leanSet = set;
-    if ((this->frame += 1.0f) > 60.0f) {
-        this->frame = 0.0f;
+    leanSet = set;
+    if ((frame += 1.0f) > 60.0f) {
+        frame = 0.0f;
     }
-    this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animBase + set]);
-    if (this->leanBlend < 1.0f) {
-        this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animBase]);
-        this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
-                                     this->leanBlend, this->body->GetRootJObj());
-        if ((this->leanBlend += 0.1f) >= 1.0f) {
-            this->leanBlend = 1.0f;
+    hand->DriveAnimAndSkin(frame, 0.0f, parts[animBase + set]);
+    if (leanBlend < 1.0f) {
+        effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[animBase]);
+        body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(),
+                                     leanBlend, body->GetRootJObj());
+        if ((leanBlend += 0.1f) >= 1.0f) {
+            leanBlend = 1.0f;
         }
     } else {
-        this->body->BlendOrCopyTimed(this->hand->GetRootJObj(), this->body->GetRootJObj(), 0.0f, 0);
+        body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
     }
 }
 
@@ -322,151 +322,151 @@ void KPPlayerKart::DriveLean(int set) {
 int KPPlayerKart::Update(float target) {
     float end;
 
-    if (this->kart == 0 || this->body == 0) {
+    if (kart == 0 || body == 0) {
         return 0;
     }
-    this->kart->DriveAnimMatrix();
+    kart->DriveAnimMatrix();
 
-    if (this->steer > target) {
-        if ((this->steer -= g_kartSteerStep) < target) {
-            this->steer = target;
+    if (steer > target) {
+        if ((steer -= g_kartSteerStep) < target) {
+            steer = target;
         }
     } else {
-        if ((this->steer += g_kartSteerStep) > target) {
-            this->steer = target;
+        if ((steer += g_kartSteerStep) > target) {
+            steer = target;
         }
     }
 
-    if (-0.26f < this->steer && this->steer < 0.26f) {
-        if (this->lean < 0.0f) {
-            if ((this->lean += 0.045f) > 0.0f) {
-                this->lean = 0.0f;
+    if (-0.26f < steer && steer < 0.26f) {
+        if (lean < 0.0f) {
+            if ((lean += 0.045f) > 0.0f) {
+                lean = 0.0f;
             }
-        } else if (this->lean > 0.0f) {
-            if ((this->lean -= 0.045f) < 0.0f) {
-                this->lean = 0.0f;
+        } else if (lean > 0.0f) {
+            if ((lean -= 0.045f) < 0.0f) {
+                lean = 0.0f;
             }
         }
-    } else if (this->steer < 0.0f) {
-        if ((this->lean -= 0.045f) < -1.0f) {
-            this->lean = -1.0f;
+    } else if (steer < 0.0f) {
+        if ((lean -= 0.045f) < -1.0f) {
+            lean = -1.0f;
         }
     } else {
-        if ((this->lean += 0.045f) > 1.0f) {
-            this->lean = 1.0f;
+        if ((lean += 0.045f) > 1.0f) {
+            lean = 1.0f;
         }
     }
 
-    float leanFrame = 30.0f * (2.0f - (1.0f + this->lean));
-    int action = this->animNext;
+    float leanFrame = 30.0f * (2.0f - (1.0f + lean));
+    int action = animNext;
     if (action == KARTANIM_WIN || action == KARTANIM_LOSES) {
-        this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[action]);
-        this->body->BlendOrCopyTimed(this->hand->GetRootJObj(), this->body->GetRootJObj(), 0.0f, 0);
-        if (this->animNext == KARTANIM_WIN) {
-            end = GetCharacterDataEntry(this->characterId)->winAnimEnd;
+        hand->DriveAnimAndSkin(frame, 0.0f, parts[action]);
+        body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
+        if (animNext == KARTANIM_WIN) {
+            end = GetCharacterDataEntry(characterId)->winAnimEnd;
         } else {
-            end = GetCharacterDataEntry(this->characterId)->placedAnimEnd;
+            end = GetCharacterDataEntry(characterId)->placedAnimEnd;
         }
-        if ((this->frame += this->speed) >= end) {
-            this->frame = 0.0f;
+        if ((frame += speed) >= end) {
+            frame = 0.0f;
         }
     } else if (action == KARTANIM_ITEM_HANDLE) {
-        this->hand->DriveAnimAndSkin(leanFrame, 0.0f, this->parts[this->animBase]);
-        this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[0]);
-        this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(), this->outBlend,
-                                     this->body->GetRootJObj());
-        if ((this->outBlend += this->outBlendStep) >= 1.0f) {
-            this->animNext = 0;
+        hand->DriveAnimAndSkin(leanFrame, 0.0f, parts[animBase]);
+        effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[0]);
+        body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(), outBlend,
+                                     body->GetRootJObj());
+        if ((outBlend += outBlendStep) >= 1.0f) {
+            animNext = 0;
         }
     } else if (action != 0) {
-        if (action != -1 && this->frame < this->frameEnd) {
-            this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[action]);
-            this->frame += this->speed;
-            if (this->inBlend < 1.0f) {
-                this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animCur]);
-                this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
-                                             this->inBlend, this->body->GetRootJObj());
-                this->inBlend += this->inBlendStep;
+        if (action != -1 && frame < frameEnd) {
+            hand->DriveAnimAndSkin(frame, 0.0f, parts[action]);
+            frame += speed;
+            if (inBlend < 1.0f) {
+                effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[animCur]);
+                body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(),
+                                             inBlend, body->GetRootJObj());
+                inBlend += inBlendStep;
             } else {
-                this->parts[this->animNext]->Exec();
-                this->effect->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animNext]);
-                this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->body->GetRootJObj(), 0.0f, 0);
+                parts[animNext]->Exec();
+                effect->DriveAnimAndSkin(frame, 0.0f, parts[animNext]);
+                body->BlendOrCopyTimed(effect->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
             }
         } else {
-            this->hand->DriveAnimAndSkin(leanFrame, 0.0f, this->parts[this->leanSet + this->animBase]);
-            this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animNext]);
-            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
-                                         this->outBlend, this->body->GetRootJObj());
-            this->outBlend += this->outBlendStep;
-            if (this->outBlend >= 1.0f) {
-                this->animNext = 0;
+            hand->DriveAnimAndSkin(leanFrame, 0.0f, parts[leanSet + animBase]);
+            effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[animNext]);
+            body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(),
+                                         outBlend, body->GetRootJObj());
+            outBlend += outBlendStep;
+            if (outBlend >= 1.0f) {
+                animNext = 0;
             }
         }
-    } else if (-0.26f < this->lean && this->lean < 0.26f) {
+    } else if (-0.26f < lean && lean < 0.26f) {
         DriveLean(KARTANIM_TAMB_CEN);
-    } else if (0.9f < this->lean) {
+    } else if (0.9f < lean) {
         DriveLean(KARTANIM_TAMB_L);
-    } else if (this->lean < -0.9f) {
+    } else if (lean < -0.9f) {
         DriveLean(KARTANIM_TAMB_R);
     } else {
-        this->hand->DriveAnimAndSkin(leanFrame, 0.0f, this->parts[this->animBase]);
-        if (this->leanBlend > 0.0f) {
-            this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->leanSet + this->animBase]);
-            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
-                                         1.0f - this->leanBlend, this->body->GetRootJObj());
-            if ((this->leanBlend -= 0.1f) <= 0.0f) {
-                this->leanBlend = 0.0f;
-                this->leanSet = 0;
+        hand->DriveAnimAndSkin(leanFrame, 0.0f, parts[animBase]);
+        if (leanBlend > 0.0f) {
+            effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[leanSet + animBase]);
+            body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(),
+                                         1.0f - leanBlend, body->GetRootJObj());
+            if ((leanBlend -= 0.1f) <= 0.0f) {
+                leanBlend = 0.0f;
+                leanSet = 0;
             }
         } else {
-            this->body->BlendOrCopyTimed(this->hand->GetRootJObj(), this->body->GetRootJObj(), 0.0f, 0);
+            body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
         }
     }
 
-    this->body->DriveAnimMatrix();
-    if (this->pose == 2) {
-        if (this->handGoo != 0) {
-            this->body->HideJObj(this->handGoo, JOBJ_HIDDEN);
+    body->DriveAnimMatrix();
+    if (pose == 2) {
+        if (handGoo != 0) {
+            body->HideJObj(handGoo, JOBJ_HIDDEN);
         }
-        if (this->handPa != 0) {
-            this->body->HideJObj(this->handPa, JOBJ_HIDDEN);
+        if (handPa != 0) {
+            body->HideJObj(handPa, JOBJ_HIDDEN);
         }
-        if (this->handFin != 0) {
-            this->body->ShowJObj(this->handFin, JOBJ_HIDDEN);
+        if (handFin != 0) {
+            body->ShowJObj(handFin, JOBJ_HIDDEN);
         }
-    } else if (this->pose == 1) {
-        if (this->handGoo != 0) {
-            this->body->HideJObj(this->handGoo, JOBJ_HIDDEN);
+    } else if (pose == 1) {
+        if (handGoo != 0) {
+            body->HideJObj(handGoo, JOBJ_HIDDEN);
         }
-        if (this->handPa != 0) {
-            this->body->ShowJObj(this->handPa, JOBJ_HIDDEN);
+        if (handPa != 0) {
+            body->ShowJObj(handPa, JOBJ_HIDDEN);
         }
-        if (this->handFin != 0) {
-            this->body->HideJObj(this->handFin, JOBJ_HIDDEN);
+        if (handFin != 0) {
+            body->HideJObj(handFin, JOBJ_HIDDEN);
         }
     } else {
-        if (this->handGoo != 0) {
-            this->body->ShowJObj(this->handGoo, JOBJ_HIDDEN);
+        if (handGoo != 0) {
+            body->ShowJObj(handGoo, JOBJ_HIDDEN);
         }
-        if (this->handPa != 0) {
-            this->body->HideJObj(this->handPa, JOBJ_HIDDEN);
+        if (handPa != 0) {
+            body->HideJObj(handPa, JOBJ_HIDDEN);
         }
-        if (this->handFin != 0) {
-            this->body->HideJObj(this->handFin, JOBJ_HIDDEN);
+        if (handFin != 0) {
+            body->HideJObj(handFin, JOBJ_HIDDEN);
         }
     }
 
-    this->bobPhase += 98.67f;
-    float bob = 0.2f * (this->bobAmp * LUT_Sin12Bit(this->bobPhase));
-    HSD_JObjSetTranslateY(this->engine, bob + this->engineY);
-    bob = 0.08f * (this->bobAmp * LUT_Sin12Bit(this->bobPhase));
-    HSD_JObjSetTranslateY(this->cartBody, bob + this->bodyY);
+    bobPhase += 98.67f;
+    float bob = 0.2f * (bobAmp * LUT_Sin12Bit(bobPhase));
+    HSD_JObjSetTranslateY(engine, bob + engineY);
+    bob = 0.08f * (bobAmp * LUT_Sin12Bit(bobPhase));
+    HSD_JObjSetTranslateY(cartBody, bob + bodyY);
 
-    if (this->attach != 0 && this->attachJoint != 0) {
-        this->attach->Exec();
-        if ((int)this->attach->GetAnimFrame() % 30 == 0) {
+    if (attach != 0 && attachJoint != 0) {
+        attach->Exec();
+        if ((int)attach->GetAnimFrame() % 30 == 0) {
             int t = 0;
-            float mag = PSVECMag(&this->vel);
+            float mag = PSVECMag(&vel);
             if (mag > 0.6f) {
                 t = 90;
             } else if (mag > 0.4f) {
@@ -474,13 +474,13 @@ int KPPlayerKart::Update(float target) {
             } else if (mag > 0.2f) {
                 t = 30;
             }
-            this->attach->StartAnim(t, 1.0f, t + 30);
+            attach->StartAnim(t, 1.0f, t + 30);
         }
-        HSD_JObj *joint = this->attachJoint;
+        HSD_JObj *joint = attachJoint;
         HSD_JObjSetupMatrix(joint);
-        this->attach->SetAnimBinding(joint->mtx, 0);
-        this->attach->Exec();
-        this->attach->DriveAnimMatrix();
+        attach->SetAnimBinding(joint->mtx, 0);
+        attach->Exec();
+        attach->DriveAnimMatrix();
     }
     return 1;
 }
@@ -489,16 +489,16 @@ int KPPlayerKart::Update(float target) {
 void KPPlayerKart::Draw() {
     HSD_JObj *j;
 
-    if (this->kart == 0 || this->body == 0) {
+    if (kart == 0 || body == 0) {
         return;
     }
-    this->kart->RenderJObjTree(7);
-    this->tireFx->ApplyAndRender();
-    this->body->RenderJObjTree(7);
-    if (this->attach != 0 && (j = this->attachJoint) != 0) {
+    kart->RenderJObjTree(7);
+    tireFx->ApplyAndRender();
+    body->RenderJObjTree(7);
+    if (attach != 0 && (j = attachJoint) != 0) {
         HSD_JObjSetupMatrix(j);
-        this->attach->SetAnimBinding(j->mtx, 0);
-        this->attach->DriveAnimMatrix();
-        this->attach->RenderJObjTree(7);
+        attach->SetAnimBinding(j->mtx, 0);
+        attach->DriveAnimMatrix();
+        attach->RenderJObjTree(7);
     }
 }

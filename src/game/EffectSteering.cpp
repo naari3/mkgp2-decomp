@@ -361,7 +361,7 @@ int clEffectSteering::InitForLock(float duration, float value) {
     if (!InitStandard(ESINPUT_LOCK, duration)) {
         return 0;
     }
-    clActionLock *input = this->lock.get();
+    clActionLock *input = lock.get();
     input->Reset();
     input->offset = value;
     return 1;
@@ -372,7 +372,7 @@ int clEffectSteering::InitForVibrate(float duration, float value, float input_du
     if (!InitStandard(ESINPUT_VIBRATE, duration)) {
         return 0;
     }
-    clActionVibrate *input = this->vibrate.get();
+    clActionVibrate *input = vibrate.get();
     input->Reset();
     input->amp = value;
     input->frames = (int)(60.0f * input_duration);
@@ -386,7 +386,7 @@ int clEffectSteering::InitForVibrate_Untimed(float duration, float value) {
     if (!InitStandard(ESINPUT_VIBRATE_UNTIMED, duration)) {
         return 0;
     }
-    clActionVibrate *input = this->vibrate.get();
+    clActionVibrate *input = vibrate.get();
     input->Reset();
     input->amp = value;
     input->counter.Restart(10000);
@@ -405,7 +405,7 @@ int clEffectSteering::InitForViscosity(float duration, float value, float lo, fl
     if (!InitStandard(ESINPUT_VISCOSITY, duration)) {
         return 0;
     }
-    clActionViscosity *input = this->viscosity.get();
+    clActionViscosity *input = viscosity.get();
     input->value = value;
     input->hi = hi;
     input->lo = lo;
@@ -415,7 +415,7 @@ int clEffectSteering::InitForViscosity(float duration, float value, float lo, fl
 }
 
 void clEffectSteering::SetInputViscosityTarget(float value) {
-    this->inputViscosity->target = value;
+    inputViscosity->target = value;
 }
 
 /* The steering in value steps a side, with a jolt at each new step (force
@@ -424,7 +424,7 @@ int clEffectSteering::InitForSplit(int value, float duration) {
     if (!InitStandard(ESINPUT_SPLIT, duration)) {
         return 0;
     }
-    clActionSplit *input = this->split.get();
+    clActionSplit *input = split.get();
     input->Reset();
     input->steps = value;
     input->owner->SetForce(0.7f);
@@ -453,7 +453,7 @@ int clEffectSteering::InitForScale(float duration, float value) {
     if (!InitStandard(ESINPUT_SCALE, duration)) {
         return 0;
     }
-    this->scale->scale = value;
+    scale->scale = value;
     return 1;
 }
 
@@ -462,7 +462,7 @@ int clEffectSteering::InitForDelay(int sample_count, float duration) {
     if (!InitStandard(ESINPUT_DELAY, duration)) {
         return 0;
     }
-    clActionDelay *input = this->delay.get();
+    clActionDelay *input = delay.get();
     input->sampleCount = sample_count;
     if (input->sampleCount >= 13) {
         input->sampleCount = 12;
@@ -474,26 +474,26 @@ int clEffectSteering::InitForDelay(int sample_count, float duration) {
 /* The steering the kart reads (car.cpp's steerInput): its own input, or what
  * the running action made of it (`steer`) until the effect's frames are up. */
 float clEffectSteering::TickAndGet() {
-    if (this->inputMode == ESINPUT_NONE) {
-        return this->owner->steerInput;
+    if (inputMode == ESINPUT_NONE) {
+        return owner->steerInput;
     }
-    this->input->Step();
-    if (!this->counter.Tick()) {
+    input->Step();
+    if (!counter.Tick()) {
         ReleaseAndClear();
-        return this->owner->steerInput;
+        return owner->steerInput;
     }
-    return this->steer;
+    return steer;
 }
 
 unsigned char clEffectSteering::HasContent() {
-    return this->inputMode != ESINPUT_NONE;
+    return inputMode != ESINPUT_NONE;
 }
 
 /* Drop the input listener. */
 void clEffectSteering::ReleaseAndClear() {
-    if (this->input != 0) {
-        this->input->Reset();
+    if (input != 0) {
+        input->Reset();
     }
-    this->input = 0;
-    this->inputMode = ESINPUT_NONE;
+    input = 0;
+    inputMode = ESINPUT_NONE;
 }

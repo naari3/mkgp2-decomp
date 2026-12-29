@@ -838,8 +838,8 @@ static void RR_Direction(const Vec *pts, int last, int i, Vec *dir) {
 /* The distance from to to from along the current route: positive when
  * from is ahead. */
 float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
-    const Vec *pts = g_rivalRoutes[this->lane][this->route].pts;
-    int count = g_rivalRoutes[this->lane][this->route].count;
+    const Vec *pts = g_rivalRoutes[lane][route].pts;
+    int count = g_rivalRoutes[lane][route].count;
     Vec rel;
     Vec dir;
 
@@ -908,57 +908,57 @@ void RIRival::Tactics() {
     int lane;
     int r;
 
-    if (this->info == 0 || !IsRaceStarted() || this->holdFrames > 0) {
+    if (info == 0 || !IsRaceStarted() || holdFrames > 0) {
         return;
     }
-    if (this->fast) {
-        if (this->car->ApplyBoost(4, this->info->driftBoost)) {
-            this->fast = 0;
+    if (fast) {
+        if (car->ApplyBoost(4, info->driftBoost)) {
+            fast = 0;
         }
     }
-    this->aim = this->follower->target;
-    dir = this->follower->dir;
+    aim = follower->target;
+    dir = follower->dir;
     side.x = dir.z;
     side.y = dir.y;
     side.z = -dir.x;
-    if (this->render == 0) {
+    if (render == 0) {
         return;
     }
-    if (this->render->GetLapSegment() != this->car->GetDriver()->GetLapSegment()) {
+    if (render->GetLapSegment() != car->GetDriver()->GetLapSegment()) {
         return;
     }
-    mtx = this->car->GetDriver()->GetKartRootMtx();
+    mtx = car->GetDriver()->GetKartRootMtx();
     {
-        float (*o)[4] = this->render->GetKartRootMtx();
+        float (*o)[4] = render->GetKartRootMtx();
         Mtx_GetTranslation(&me, mtx);
         Mtx_GetTranslation(&other, o);
     }
-    float dist = this->follower->CalcDistance(&other, &me);
+    float dist = follower->CalcDistance(&other, &me);
     PSVECSubtract(&other, &me, &dir);
     PSVECNormalize(&dir, &n);
     float dot = PSVECDotProduct(&dir, &side);
 
     if (dist > 800.0f) {
-        this->accelScale = this->info->accelNear;
+        accelScale = info->accelNear;
     } else if (dist > 500.0f) {
-        this->accelScale =
-            (dist - 500.0f) / 300.0f * (this->info->accelNear - this->info->accelMid) + this->info->accelMid;
+        accelScale =
+            (dist - 500.0f) / 300.0f * (info->accelNear - info->accelMid) + info->accelMid;
     } else if (dist > -500.0f) {
-        this->accelScale = this->info->accelMid;
+        accelScale = info->accelMid;
     } else if (dist > -800.0f) {
-        this->accelScale =
-            (800.0f + dist) / 300.0f * (this->info->accelMid - this->info->accelFar) + this->info->accelFar;
+        accelScale =
+            (800.0f + dist) / 300.0f * (info->accelMid - info->accelFar) + info->accelFar;
     } else {
-        this->accelScale = this->info->accelFar;
+        accelScale = info->accelFar;
     }
 
     {
-        f = this->follower;
+        f = follower;
         lane = f->lane;
         if (dist > 300.0f || dist < -300.0f) {
-            if (this->laneCooldown == 0) {
+            if (laneCooldown == 0) {
                 RR_SetLane(f, 1);
-                this->laneCooldown = 120;
+                laneCooldown = 120;
             }
         } else if (dist > 0.0f) {
             if (dot > 0.0f && dot < 50.0f) {
@@ -977,78 +977,78 @@ void RIRival::Tactics() {
             }
         }
     }
-    if (this->laneCooldown > 0) {
-        this->laneCooldown--;
-    } else if (lane != this->follower->lane) {
-        RR_SetLane(this->follower, lane);
-        this->laneCooldown = 120;
+    if (laneCooldown > 0) {
+        laneCooldown--;
+    } else if (lane != follower->lane) {
+        RR_SetLane(follower, lane);
+        laneCooldown = 120;
     }
 
     if (g_raceEnded) {
         return;
     }
-    if (this->itemCooldown > 0) {
-        this->itemCooldown--;
+    if (itemCooldown > 0) {
+        itemCooldown--;
         return;
     }
-    if (this->item == 0) {
+    if (item == 0) {
         if (dist < -50.0f) {
-            this->item = ITEM_BANANA;
+            item = ITEM_BANANA;
         } else if (dist > 50.0f) {
             if (dist < 500.0f) {
                 r = (int)OSTicksToMilliseconds(OSGetTick()) %
-                    (this->info->nearWeight[0] + this->info->nearWeight[1] + this->info->nearWeight[2]);
-                if (r < this->info->nearWeight[0]) {
-                    this->item = ITEM_BLACK_KOURA;
-                } else if (r - this->info->nearWeight[0] < this->info->nearWeight[1]) {
-                    this->item = ITEM_BANANA_HOU_2;
+                    (info->nearWeight[0] + info->nearWeight[1] + info->nearWeight[2]);
+                if (r < info->nearWeight[0]) {
+                    item = ITEM_BLACK_KOURA;
+                } else if (r - info->nearWeight[0] < info->nearWeight[1]) {
+                    item = ITEM_BANANA_HOU_2;
                 } else {
-                    this->item = ITEM_MIDORI_KOURA;
+                    item = ITEM_MIDORI_KOURA;
                 }
             } else {
                 r = (int)OSTicksToMilliseconds(OSGetTick()) %
-                    (this->info->farWeight[0] + this->info->farWeight[1] + this->info->farWeight[2]);
-                if (r < this->info->farWeight[0]) {
-                    this->item = ITEM_BLACK_KOURA;
-                } else if (r - this->info->farWeight[0] < this->info->farWeight[1]) {
-                    this->item = ITEM_BANANA_HOU_2;
+                    (info->farWeight[0] + info->farWeight[1] + info->farWeight[2]);
+                if (r < info->farWeight[0]) {
+                    item = ITEM_BLACK_KOURA;
+                } else if (r - info->farWeight[0] < info->farWeight[1]) {
+                    item = ITEM_BANANA_HOU_2;
                 } else {
-                    this->item = ITEM_MIDORI_KOURA;
+                    item = ITEM_MIDORI_KOURA;
                 }
             }
         }
-        if (this->item != 0) {
+        if (item != 0) {
             {
-                RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(this->raceSlot);
+                RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(raceSlot);
                 slot->target = 0;
             }
-            if (this->car->GetDriver()->EquipItem(this->item)) {
-                this->aimFrames = this->info->aimFrames;
+            if (car->GetDriver()->EquipItem(item)) {
+                aimFrames = info->aimFrames;
             } else {
-                this->item = 0;
+                item = 0;
             }
         }
     } else if (dist < 50.0f && dist > -50.0f) {
-        this->car->GetDriver()->CancelHeldItem();
-        this->car->GetDriver()->ResetHoldPose();
-        this->item = 0;
-        this->itemCooldown = this->info->itemCooldown + (int)(60.0f * RR_RandF());
-    } else if (this->aimFrames > 0) {
-        this->aimFrames--;
+        car->GetDriver()->CancelHeldItem();
+        car->GetDriver()->ResetHoldPose();
+        item = 0;
+        itemCooldown = info->itemCooldown + (int)(60.0f * RR_RandF());
+    } else if (aimFrames > 0) {
+        aimFrames--;
         fwd.x = mtx[0][2];
         fwd.y = 0.0f;
         fwd.z = mtx[2][2];
         PSVECNormalize(&fwd, &fwd);
         if (PSVECDotProduct(&n, &fwd) > 0.98f) {
-            this->aimFrames = 0;
-        } else if (this->item != ITEM_BANANA && dist > 50.0f) {
+            aimFrames = 0;
+        } else if (item != ITEM_BANANA && dist > 50.0f) {
             if (!Terrain_RaycastWall(&other, &me, &hit, &nrm)) {
-                this->aim = other;
+                aim = other;
             }
         }
-    } else if (this->car->GetDriver()->UseItem(0, 0)) {
-        this->item = 0;
-        this->itemCooldown = this->info->itemCooldown + (int)(60.0f * RR_RandF());
+    } else if (car->GetDriver()->UseItem(0, 0)) {
+        item = 0;
+        itemCooldown = info->itemCooldown + (int)(60.0f * RR_RandF());
     }
 }
 
@@ -1085,13 +1085,13 @@ inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec
 }
 
 void RRPathFollower::Update(const Vec *pos) {
-    const Vec *pts = g_rivalRoutes[this->lane][this->route].pts;
-    int count = g_rivalRoutes[this->lane][this->route].count;
+    const Vec *pts = g_rivalRoutes[lane][route].pts;
+    int count = g_rivalRoutes[lane][route].count;
     Vec rel;
 
-    if (this->needsSearch) {
-        this->needsSearch = 0;
-        this->seg = RR_FindNearest(pts, count, pos);
+    if (needsSearch) {
+        needsSearch = 0;
+        seg = RR_FindNearest(pts, count, pos);
     }
     Follow(pts, count - 1, pos, &rel);
 }
@@ -1111,10 +1111,10 @@ void RIRival::Update() {
 
     accel = steer = 0.0f;
 
-    mtx = this->car->GetDriver()->GetKartRootMtx();
-    float speed = this->car->GetCurrentSpeed();
-    this->Tactics();
-    PSVECSubtract(&this->aim, &this->pos, &toAim);
+    mtx = car->GetDriver()->GetKartRootMtx();
+    float speed = car->GetCurrentSpeed();
+    Tactics();
+    PSVECSubtract(&aim, &pos, &toAim);
     toAim.y = 0.0f;
     PSVECNormalize(&toAim, &toAim);
     right.x = mtx[0][0];
@@ -1127,8 +1127,8 @@ void RIRival::Update() {
     PSVECNormalize(&fwd, &fwd);
 
     if (IsRaceStarted() == 1) {
-        if (this->holdFrames > 0) {
-            this->holdFrames--;
+        if (holdFrames > 0) {
+            holdFrames--;
         }
         side = PSVECDotProduct(&toAim, &right);
         if (PSVECDotProduct(&toAim, &fwd) <= 0.0f) {
@@ -1147,38 +1147,38 @@ void RIRival::Update() {
         } else {
             accel = 1.0f;
         }
-        accel *= this->accelScale;
-        if (this->driftDir == 0) {
-            if (speed > 80.0f && !this->car->IsAirborne()) {
+        accel *= accelScale;
+        if (driftDir == 0) {
+            if (speed > 80.0f && !car->IsAirborne()) {
                 if (steer >= g_rivalAiSteerFull || steer <= -g_rivalAiSteerFull) {
-                    this->car->TryHop(1);
+                    car->TryHop(1);
                     if (steer > 0.0f) {
-                        this->driftDir = 1;
+                        driftDir = 1;
                     } else {
-                        this->driftDir = -1;
+                        driftDir = -1;
                     }
                 }
             }
         } else {
-            if (this->driftDir == 1 && steer <= 0.0f) {
-                this->driftDir = 0;
+            if (driftDir == 1 && steer <= 0.0f) {
+                driftDir = 0;
             }
-            if (this->driftDir == -1 && steer >= 0.0f) {
-                this->driftDir = 0;
+            if (driftDir == -1 && steer >= 0.0f) {
+                driftDir = 0;
             }
         }
     }
 
-    if (this->holdFrames != 0) {
+    if (holdFrames != 0) {
         unsigned char started = IsRaceStarted();
-        this->car->ApplyInput(0.0f, 0.0f, 0.0f, started);
+        car->ApplyInput(0.0f, 0.0f, 0.0f, started);
     } else {
-        this->car->ApplyInput(steer, accel, 0.0f, IsRaceStarted());
+        car->ApplyInput(steer, accel, 0.0f, IsRaceStarted());
     }
-    this->car->FrameUpdate(0);
-    (this->car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
-    Mtx_GetTranslation(&this->pos, mtx);
-    if (WarpDashMgr_GetInstance(0)->FindWarpZone(this->pos.x, this->pos.y, this->pos.z) != -1) {
+    car->FrameUpdate(0);
+    (car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
+    Mtx_GetTranslation(&pos, mtx);
+    if (WarpDashMgr_GetInstance(0)->FindWarpZone(pos.x, pos.y, pos.z) != -1) {
         RRPathFollower *follower = this->follower;
         if (++follower->route >= 2) {
             follower->route = 0;
@@ -1186,7 +1186,7 @@ void RIRival::Update() {
         follower->seg = 0;
     } else {
         this->follower->endDist = speed;
-        this->follower->Update(&this->pos);
+        this->follower->Update(&pos);
     }
 }
 

@@ -399,8 +399,8 @@ inline unsigned char BLGoalLine::CheckGoal(Vec *pos) {
  * bar, and at the goal or when time runs out pays the coins for the time
  * taken and shows the result. */
 int clCGamePC::Update() {
-    if (this->visible == 0) {
-        this->visible = 1;
+    if (visible == 0) {
+        visible = 1;
     }
     GetRaceContextPtr()->PerFrameUpdate();
     clInputInterface *input = GetInputManager()->GetPlayer(0);
@@ -415,64 +415,64 @@ int clCGamePC::Update() {
         if (HandleBrakeInput(accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) == 1) {
             accelerator = 1.0f;
         }
-        this->car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
-        this->car->FrameUpdate(0);
-        this->car->UpdateCamera(this->scene, 0);
+        car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
+        car->FrameUpdate(0);
+        car->UpdateCamera(scene, 0);
     } else {
-        this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        this->car->SetSpeedScale(0.5f);
-        this->car->FrameUpdate(0);
-        this->goalCamera->Update(this->scene, this->car->GetDriver()->GetKartRootMtx());
+        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
+        car->SetSpeedScale(0.5f);
+        car->FrameUpdate(0);
+        goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();
-    this->lakitu->UpdateCountdown();
-    this->environment->UpdateAndCullZones_Timed();
-    this->obstacles->Update();
-    if (this->finished == 0) {
+    lakitu->UpdateCountdown();
+    environment->UpdateAndCullZones_Timed();
+    obstacles->Update();
+    if (finished == 0) {
         Vec pos;
-        float(*mtx)[4] = this->car->GetDriver()->GetKartRootMtx();
+        float(*mtx)[4] = car->GetDriver()->GetKartRootMtx();
         Mtx_GetTranslation(&pos, mtx);
-        if (this->obstacles->CheckHit(&pos)) {
+        if (obstacles->CheckHit(&pos)) {
             ItemObject info;
-            this->car->GetDriver()->ReactRear();
+            car->GetDriver()->ReactRear();
             memset(&info, 0, sizeof(info));
             info.position = pos;
             info.kind = ITEM_DENGEKI_STICK;
-            this->car->HandleObstacleHit(
+            car->HandleObstacleHit(
                 &info);
         }
-        if (this->goal->CheckGoal(&pos)) {
-            this->success = 1;
-            this->finished = 1;
-            this->car->CancelEffects();
-            this->car->GetDriver()->ResetOnGoal();
+        if (goal->CheckGoal(&pos)) {
+            success = 1;
+            finished = 1;
+            car->CancelEffects();
+            car->GetDriver()->ResetOnGoal();
         }
     }
-    this->scene->GetEyePosition(&g_biribiriCamEye);
-    this->scene->GetInterest(&g_biribiriCamInterest);
+    scene->GetEyePosition(&g_biribiriCamEye);
+    scene->GetInterest(&g_biribiriCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_biribiriCamEye, g_biribiriCamInterest);
-    if (IsRaceStarted() && this->finished == 0 && g_raceTimeRemaining >= 0.0f) {
+    if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
         g_raceTimeRemaining -= 0.016666668f;
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
-            this->finished = 1;
-            this->car->CancelEffects();
-            this->car->GetDriver()->ResetOnTimeout();
+            finished = 1;
+            car->CancelEffects();
+            car->GetDriver()->ResetOnTimeout();
         }
     }
-    this->hud->SetTimeLeft(g_raceTimeRemaining);
-    this->hud->SetSpeedPercent(100.0f * this->car->GetSpeedRatio());
-    this->hud->SetKartSpeed(this->car->GetCurrentSpeed());
-    this->hud->FrameUpdate();
+    hud->SetTimeLeft(g_raceTimeRemaining);
+    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
+    hud->SetKartSpeed(car->GetCurrentSpeed());
+    hud->FrameUpdate();
     teSingleton<clScreenEffect>::GetInstance()->Tick();
-    if (this->finished) {
-        if (this->resultTimer == 0) {
+    if (finished) {
+        if (resultTimer == 0) {
             int time;
             time = (int)(MiniGame_GetTimerValue() - g_raceTimeRemaining);
             int coins = 0;
             CoinTable *ranks = NokoNokoChallenge_GetCoinDivisor();
-            if (ranks != 0 && this->success == 1) {
+            if (ranks != 0 && success == 1) {
                 for (int i = 0; ranks->steps[i].coins > 0; i++) {
                     if (time <= ranks->steps[i].threshold) {
                         coins = ranks->steps[i].coins;
@@ -481,20 +481,20 @@ int clCGamePC::Update() {
                 }
             }
             SetChallengeCoins(coins);
-            if (this->success) {
-                this->hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
-                this->scene->SetMode(CAMERA_ORBIT);
+            if (success) {
+                hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
+                scene->SetMode(CAMERA_ORBIT);
             } else {
-                this->hud->ShowChallengeResult(0, CalcResultText(0, 0), (int)g_raceTimeRemaining);
-                this->scene->SetMode(CAMERA_ORBIT);
+                hud->ShowChallengeResult(0, CalcResultText(0, 0), (int)g_raceTimeRemaining);
+                scene->SetMode(CAMERA_ORBIT);
             }
-            SaveResult(coins, this->success);
+            SaveResult(coins, success);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
-        } else if (this->hud->ResultOverlayDone()) {
+        } else if (hud->ResultOverlayDone()) {
             return TransitionToResult();
         }
-        this->resultTimer++;
+        resultTimer++;
     }
     if (g_raceSound) {
         g_raceSound->Update();
@@ -541,25 +541,25 @@ inline void BiribiriObstacles::DrawObstacles() {
 
 /* Draws the course, kart, Lakitu, gates and items, then the HUD. */
 void clCGamePC::Draw() {
-    if (this->visible == 0) {
+    if (visible == 0) {
         return;
     }
-    if (this->scene->Ready() == 1) {
+    if (scene->Ready() == 1) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        Scene_DrawTransparentAndFog(&this->scene);
-        this->car->Render(0);
-        this->lakitu->RenderJObjIfWithinRange();
-        this->environment->RenderObjects_Timed();
-        this->environment->RenderSubsystemPass2_Timed();
-        this->obstacles->DrawObstacles();
+        Scene_DrawTransparentAndFog(&scene);
+        car->Render(0);
+        lakitu->RenderJObjIfWithinRange();
+        environment->RenderObjects_Timed();
+        environment->RenderSubsystemPass2_Timed();
+        obstacles->DrawObstacles();
         Scene_DrawItemsAndFlush();
-        this->environment->RenderSubsystemPass4_Timed();
+        environment->RenderSubsystemPass4_Timed();
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
-        this->scene->Render();
+        scene->Render();
     }
-    this->hud->DrawMasked(g_hudPartMask16);
-    this->hud->DrawAll();
+    hud->DrawMasked(g_hudPartMask16);
+    hud->DrawAll();
     teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
     HSD_StateInvalidate(0x7f);
 }

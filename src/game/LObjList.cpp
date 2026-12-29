@@ -94,13 +94,13 @@ LObjList::~LObjList() {
 }
 
 int LObjList::ApplyForCObj() {
-    if (!this->archive) {
+    if (!archive) {
         return 0;
     }
     HSD_LObjDeleteCurrentAll(0);
     for (int i = 0; i < LOBJ_LIST_LIGHTS; ++i) {
-        if (this->lights[i]) {
-            HSD_LObjAddCurrent(this->lights[i]);
+        if (lights[i]) {
+            HSD_LObjAddCurrent(lights[i]);
         }
     }
     return 1;

@@ -178,11 +178,11 @@ inline void IconSet::UpdateIcons() {
         }
         slide += 0.1f;
         for (int i = 0; i < 8; i++) {
-            this->icons[i].Show(640.0f * slide + s_iconPos[i].x, s_iconPos[i].y, 1.0f);
+            icons[i].Show(640.0f * slide + s_iconPos[i].x, s_iconPos[i].y, 1.0f);
         }
     }
     for (int i = 0; i < 8; i++) {
-        this->icons[i].DrawOnce(0);
+        icons[i].DrawOnce(0);
     }
 }
 
@@ -387,7 +387,7 @@ int clCGameDK::Update() {
     }
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
-    this->environment->UpdateAndCullZones_Timed();
+    environment->UpdateAndCullZones_Timed();
     water->Update();
 
     mtx = car->GetDriver()->GetKartRootMtx();

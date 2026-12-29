@@ -201,10 +201,10 @@ clAreaDataSimple::clAreaDataSimple(const ZoneSrc *src) {
 }
 
 void clAreaData::Append(clAreaData *add) {
-    if (this->next) {
-        this->next->Append(add);
+    if (next) {
+        next->Append(add);
     } else {
-        this->next = add;
+        next = add;
     }
 }
 

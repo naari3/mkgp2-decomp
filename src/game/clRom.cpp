@@ -70,13 +70,13 @@ extern "C" int Collision_RegisterSpecialFaces()
 /* Keeps only the archive's data block (HSD_ArchiveTakeData) and frees the
  * archive around it; rawBlock marks the rom as holding the bare block. */
 void clRom::TakeArchiveData() {
-    if (this->archive == 0 || this->rawBlock == 1) {
+    if (archive == 0 || rawBlock == 1) {
         return;
     }
-    this->rawBlock = 1;
-    void *data = HSD_ArchiveTakeData((Archive *)this->archive);
-    HSD_ArchiveFree((Archive *)this->archive);
-    this->archive = data;
+    rawBlock = 1;
+    void *data = HSD_ArchiveTakeData((Archive *)archive);
+    HSD_ArchiveFree((Archive *)archive);
+    archive = data;
 }
 
 static clRom *FileLoader_Find(const char *name) {
@@ -112,8 +112,8 @@ extern "C" clRom *FileLoader_Open(const char *name)
 
 void clRom::Release() {
     if (this != 0) {
-        --this->references;
-        if (this->references <= 0) {
+        --references;
+        if (references <= 0) {
             delete this;
         }
     }

@@ -71,7 +71,7 @@ void ItemObjectManager::TickActiveItems() {
     ItemObject *a;
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
-        a = &this->slots[i];
+        a = &slots[i];
         if (a->inUse) {
             if (a->tick) {
                 a->tick(a);
@@ -86,7 +86,7 @@ void ItemObjectManager::TickActiveItems() {
     }
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
-        a = &this->slots[i];
+        a = &slots[i];
         if (a->inUse) {
             const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.modelIndex];
             if (desc->hasJoint) {
@@ -104,12 +104,12 @@ void ItemObjectManager::TickActiveItems() {
     }
 
     for (int i = 0; i < 255; i++) {
-        a = &this->slots[i];
+        a = &slots[i];
         if (!a->inUse || !a->hitPriority || !a->hitState) {
             continue;
         }
         for (int j = i + 1; j < ITEM_OBJECT_SLOTS; j++) {
-            ItemObject *b = &this->slots[j];
+            ItemObject *b = &slots[j];
             if (!b->inUse || !b->hitPriority || !b->hitState) {
                 continue;
             }
@@ -138,7 +138,7 @@ void ItemObjectManager::TickActiveItems() {
         }
     }
 
-    this->frame++;
+    frame++;
     ItemHitRegistry_PruneStale();
 }
 /* Defined below. */
@@ -181,7 +181,7 @@ inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float a
  * draw callback if it has one, and its ground shadow, smaller and fainter
  * the higher it is (none past 200). */
 void ItemObjectManager::RenderImpl() {
-    ItemObject *slot = this->slots;
+    ItemObject *slot = slots;
     float scale;
     float alpha;
     float y;
@@ -206,7 +206,7 @@ void ItemObjectManager::RenderImpl() {
                 slot->sprite.RegisterDraw();
             }
         }
-        if (this->shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
+        if (shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
             y = slot->center.y;
             if (ItemGround_RenderType(slot->center, &slot->center.y)) {
                 scale = 0.5f * slot->radius * ((200.0f - (y - slot->center.y)) / 200.0f);
@@ -349,7 +349,7 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
     }
     obj[0] = this;
     obj[1] = b;
-    if (this->hitPriority == 1 && b->hitPriority == 1) {
+    if (hitPriority == 1 && b->hitPriority == 1) {
         return;
     }
 
@@ -402,9 +402,9 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
         return;
     }
 
-    Vec3_Copy(&kartPos, &this->position);
+    Vec3_Copy(&kartPos, &position);
     scale = this->scale;
-    radiusScale = this->kartCollision.radiusScale;
+    radiusScale = kartCollision.radiusScale;
     height = 60.0f * scale;
     baseR = (10.0f * scale) * radiusScale;
     topR = (40.0f * scale) * radiusScale;
@@ -439,8 +439,8 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
         Vec3_Set(&item->hitImpulse, 0.0f, 1.0f, 0.0f);
         item->hitBy = this;
     } else if (item->hitPriority == 4) {
-        this->hitState = ITEMHIT_HIT;
-        this->hitSource = ITEMHIT_SRC_ITEM;
-        Vec3_Set(&this->hitImpulse, 0.0f, 0.0f, 0.0f);
+        hitState = ITEMHIT_HIT;
+        hitSource = ITEMHIT_SRC_ITEM;
+        Vec3_Set(&hitImpulse, 0.0f, 0.0f, 0.0f);
     }
 }

@@ -335,7 +335,7 @@ void ItemObject::ApplyEffectToTarget(KartDriver *target, int collision)
  * reflecting shield, no hit as a ghost (ITEMFX_REIKONKA). */
 int KartDriver::GetItemCollision() const
 {
-    const ItemEffectBus *ise = this->itemBus;
+    const ItemEffectBus *ise = itemBus;
 
     if (ise->HasFlag(ITEMFX_UNHITTABLE)) {
         return ITEMCOLL_BLOCKED;
@@ -546,7 +546,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
 /* The character as an index into per-character tables (an unknown id gives 0). */
 int KartDriver::GetCharaIndex() const
 {
-    switch (this->chara) {
+    switch (chara) {
     case CHARA_MARIO: return 0;
     case CHARA_LUIGI: return 1;
     case CHARA_WARIO: return 2;
@@ -587,7 +587,7 @@ static float Item_HeldScaleForChara(int chara)
 
 float KartDriver::GetHeldItemScale() const
 {
-    return Item_HeldScaleForChara(this->chara);
+    return Item_HeldScaleForChara(chara);
 }
 
 /* How far above the hand joint a held item sits, by character (0.2 to 0.5). */
@@ -613,14 +613,14 @@ static float Item_HeldHeightForChara(int chara)
 
 float KartDriver::GetVfxBindHeightOffset() const
 {
-    return Item_HeldHeightForChara(this->chara);
+    return Item_HeldHeightForChara(chara);
 }
 
 /* The scale of the effects drawn on a kart (DrawEffectKartFx), by
  * character: 0.9 for the small ones up to 1.15 for Bowser and DK. */
 float KartDriver::GetFxSizeFactor() const
 {
-    switch (this->chara) {
+    switch (chara) {
     case CHARA_MARIO: return 1.0f;
     case CHARA_LUIGI: return 1.05f;
     case CHARA_WARIO: return 1.1f;
@@ -647,7 +647,7 @@ float KartDriver::GetItemSizeFactor()
 /* The boost flame's size by character: 1.2 for Bowser and DK, 1.1 for Wario. */
 float KartDriver::GetBoostFxSizeFactor() const
 {
-    switch (this->chara) {
+    switch (chara) {
     case CHARA_MARIO: return 1.0f;
     case CHARA_LUIGI: return 1.0f;
     case CHARA_WARIO: return 1.1f;
@@ -990,7 +990,7 @@ Vec position, Vec direction)
 
 int KartDriver::CancelItem() {
     if (this != 0) {
-        return this->hitReaction->CancelItem();
+        return hitReaction->CancelItem();
     }
     return -1;
 }
@@ -998,7 +998,7 @@ int KartDriver::CancelItem() {
 void KartDriver::GrantItemIfBounded(int id, unsigned char force) {
     if (this != 0 && id != -1) {
         if ((unsigned char)ItemAliasTable_LookupSlotIndex((unsigned char)ItemAlias_DestToSource(id, 0)) < 0x44) {
-            this->hitReaction->GrantItem(id, force);
+            hitReaction->GrantItem(id, force);
         }
     }
 }

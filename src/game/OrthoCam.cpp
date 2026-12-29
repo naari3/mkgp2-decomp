@@ -65,8 +65,8 @@ extern "C" int OrthoCam_Acquire() {
 
 inline void CamView::Free() {
     if (this) {
-        if (this->cobj) {
-            HsdRef_Unref((HSD_Obj *)this->cobj);
+        if (cobj) {
+            HsdRef_Unref((HSD_Obj *)cobj);
         }
         delete this;
     }
@@ -90,48 +90,48 @@ unsigned char CamView::Begin() {
     if (cobj == 0) {
         return 0;
     }
-    if (this->active) {
+    if (active) {
         return 1;
     }
     HSD_CObjSetCurrent(cobj);
-    this->active = 1;
+    active = 1;
     return 1;
 }
 
 void CamView::SetupLights() {
-    if (this->cobj && this->active) {
-        HSD_LObjSetupInit(this->cobj);
+    if (cobj && active) {
+        HSD_LObjSetupInit(cobj);
     }
 }
 
 void CamView::End() {
-    if (this->active) {
+    if (active) {
         HSD_CObjEndCurrent();
-        if (this->cobj) {
-            HSD_CObjSetFrustum(this->cobj, this->top, this->bottom, this->left, this->right);
+        if (cobj) {
+            HSD_CObjSetFrustum(cobj, top, bottom, left, right);
         }
-        this->active = 0;
+        active = 0;
     }
 }
 
 void CamView::ShiftFrustum(float x, float y) {
-    if (this->cobj) {
-        float dx = ((x - 320.0f) / 640.0f) * (this->left - this->right);
-        float dy = ((y - 240.0f) / 480.0f) * (this->top - this->bottom);
-        HSD_CObjSetFrustum(this->cobj, this->top + dy, this->bottom + dy, this->left + dx, this->right + dx);
+    if (cobj) {
+        float dx = ((x - 320.0f) / 640.0f) * (left - right);
+        float dy = ((y - 240.0f) / 480.0f) * (top - bottom);
+        HSD_CObjSetFrustum(cobj, top + dy, bottom + dy, left + dx, right + dx);
     }
 }
 
 float CamView::GetAspect() {
-    if (this->cobj == 0) {
+    if (cobj == 0) {
         return 0.0f;
     }
-    return (this->left - this->right) / (this->bottom - this->top);
+    return (left - right) / (bottom - top);
 }
 
 float CamView::GetFov() {
-    if (this->cobj == 0) {
+    if (cobj == 0) {
         return 0.0f;
     }
-    return 2.0f * atanf(this->top / HSD_CObjGetNear(this->cobj));
+    return 2.0f * atanf(top / HSD_CObjGetNear(cobj));
 }

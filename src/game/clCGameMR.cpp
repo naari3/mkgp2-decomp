@@ -487,23 +487,23 @@ int clCGameMR::Update() {
     Vec delta;
     Vec pos;
 
-    if (this->active == 0) {
-        this->active = 1;
+    if (active == 0) {
+        active = 1;
     }
     if (!IsRaceStarted()) {
-        if (this->bgmOn == 0) {
+        if (bgmOn == 0) {
             SoundMgr_Play(0x24);
             SoundMgr_Play(0xd5);
-            this->bgmOn = 1;
+            bgmOn = 1;
         }
-    } else if (this->bgmOn == 1) {
+    } else if (bgmOn == 1) {
         ClSound_FadeOut(0x24, 1);
         ClSound_FadeOut(0xd5, 1);
-        this->bgmOn = 0;
+        bgmOn = 0;
     }
     GetRaceContextPtr()->PerFrameUpdate();
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
-    if (g_raceEnded != 1 && this->state >= 0) {
+    if (g_raceEnded != 1 && state >= 0) {
         float accel;
         if (g_autoAccelerate == 0) {
             accel = pad->GetAccelerator();
@@ -518,120 +518,120 @@ int clCGameMR::Update() {
         if (HandleBrakeInput(braking) == 1) {
             accel = 1.0f;
         }
-        this->car->ApplyInput(pad->GetSteering(), accel, brake, IsRaceStarted());
-        this->car->FrameUpdate(0);
-        this->car->UpdateCamera(this->scene, 0);
-    } else if (this->state < 0) {
-        this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        this->car->SetSpeedScale(0.5f);
-        this->car->FrameUpdate(0);
-        this->car->UpdateCamera(this->scene, 0);
+        car->ApplyInput(pad->GetSteering(), accel, brake, IsRaceStarted());
+        car->FrameUpdate(0);
+        car->UpdateCamera(scene, 0);
+    } else if (state < 0) {
+        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
+        car->SetSpeedScale(0.5f);
+        car->FrameUpdate(0);
+        car->UpdateCamera(scene, 0);
     } else {
-        this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        this->car->SetSpeedScale(0.5f);
-        this->car->FrameUpdate(0);
-        this->goalCamera->Update(this->scene, this->car->GetDriver()->GetKartRootMtx());
+        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
+        car->SetSpeedScale(0.5f);
+        car->FrameUpdate(0);
+        goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();
-    this->lakitu->UpdateCountdown();
-    this->environment->UpdateAndCullZones_Timed();
+    lakitu->UpdateCountdown();
+    environment->UpdateAndCullZones_Timed();
 
-    mtx = (float(*)[4])this->car->GetDriver()->GetKartRootMtx();
+    mtx = (float(*)[4])car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&pos, mtx);
-    PSVECSubtract(&pos, &this->prevPos, &delta);
-    this->prevPos = pos;
-    this->suikaBall->UpdatePhysics(mtx, &delta, 12.0f);
-    if (this->suikaBall->hit) {
-        this->car->GetDriver()->ReactRear();
+    PSVECSubtract(&pos, &prevPos, &delta);
+    prevPos = pos;
+    suikaBall->UpdatePhysics(mtx, &delta, 12.0f);
+    if (suikaBall->hit) {
+        car->GetDriver()->ReactRear();
         SoundMgr_PlaySE(0x5d);
-        this->speedScale = 0.3f;
+        speedScale = 0.3f;
     } else {
-        this->speedScale += 0.01f;
-        if (this->speedScale > 1.0f) {
-            this->speedScale = 1.0f;
+        speedScale += 0.01f;
+        if (speedScale > 1.0f) {
+            speedScale = 1.0f;
         }
     }
-    this->car->SetSpeedScale(this->speedScale);
-    this->sea->Update();
-    this->ripple->Update();
+    car->SetSpeedScale(speedScale);
+    sea->Update();
+    ripple->Update();
 
-    if (this->finished == 0) {
+    if (finished == 0) {
         float kx;
 
-        mtx = (float(*)[4])this->car->GetDriver()->GetKartRootMtx();
+        mtx = (float(*)[4])car->GetDriver()->GetKartRootMtx();
         kx = mtx[0][3];
         float kz = mtx[2][3];
-        pos = this->suikaBall->pos;
-        if (this->goalLine->Side(&pos) > 0.0f) {
-            this->suikaBall->goal = 1;
-            this->goalReached = 1;
-            this->finished = 1;
-            this->state = -50;
-            this->coins += 5;
-            this->coinBurst->Launch(&pos, kx, kz, 0.0f);
-            this->coinBurst->Launch(&pos, kx, kz, 0.5235987f);
-            this->coinBurst->Launch(&pos, kx, kz, -0.5235987f);
-            this->coinBurst->Launch(&pos, kx, kz, 1.570796f);
-            this->coinBurst->Launch(&pos, kx, kz, -1.570796f);
+        pos = suikaBall->pos;
+        if (goalLine->Side(&pos) > 0.0f) {
+            suikaBall->goal = 1;
+            goalReached = 1;
+            finished = 1;
+            state = -50;
+            coins += 5;
+            coinBurst->Launch(&pos, kx, kz, 0.0f);
+            coinBurst->Launch(&pos, kx, kz, 0.5235987f);
+            coinBurst->Launch(&pos, kx, kz, -0.5235987f);
+            coinBurst->Launch(&pos, kx, kz, 1.570796f);
+            coinBurst->Launch(&pos, kx, kz, -1.570796f);
         }
-        if (this->checkpoints->UpdateGates(&pos) == true) {
-            if (this->checkpoints->next <= 3) {
-                this->coinBurst->Launch(&pos, kx, kz, 0.5235987f);
-                this->coinBurst->Launch(&pos, kx, kz, -0.5235987f);
-                this->coins += 2;
+        if (checkpoints->UpdateGates(&pos) == true) {
+            if (checkpoints->next <= 3) {
+                coinBurst->Launch(&pos, kx, kz, 0.5235987f);
+                coinBurst->Launch(&pos, kx, kz, -0.5235987f);
+                coins += 2;
             } else {
-                this->coinBurst->Launch(&pos, kx, kz, 0.5235987f);
-                this->coinBurst->Launch(&pos, kx, kz, -0.5235987f);
-                this->coinBurst->Launch(&pos, kx, kz, 1.570796f);
-                this->coinBurst->Launch(&pos, kx, kz, -1.570796f);
-                this->coins += 4;
+                coinBurst->Launch(&pos, kx, kz, 0.5235987f);
+                coinBurst->Launch(&pos, kx, kz, -0.5235987f);
+                coinBurst->Launch(&pos, kx, kz, 1.570796f);
+                coinBurst->Launch(&pos, kx, kz, -1.570796f);
+                coins += 4;
             }
         }
     }
 
     for (unsigned int i = 0; i < 3; i++) {
-        SuikaSlot *slot = &this->slots[i];
+        SuikaSlot *slot = &slots[i];
         slot->objA->Exec();
         slot->objB->Exec();
     }
-    this->coinBurst->Update();
-    this->scene->GetEyePosition(&g_suikaCamEye);
-    this->scene->GetInterest(&g_suikaCamInterest);
+    coinBurst->Update();
+    scene->GetEyePosition(&g_suikaCamEye);
+    scene->GetInterest(&g_suikaCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_suikaCamEye, g_suikaCamInterest);
-    if (IsRaceStarted() && this->finished == 0 && g_raceTimeRemaining >= 0.0f) {
+    if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
         g_raceTimeRemaining -= 0.016666668f;
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
-            this->finished = 1;
-            this->car->GetDriver()->ResetOnTimeout();
+            finished = 1;
+            car->GetDriver()->ResetOnTimeout();
         }
     }
-    this->hud->SetTimeLeft(g_raceTimeRemaining);
-    this->hud->SetSpeedPercent(100.0f * this->car->GetSpeedRatio());
-    this->hud->SetKartSpeed(this->car->GetCurrentSpeed());
-    this->hud->FrameUpdate();
+    hud->SetTimeLeft(g_raceTimeRemaining);
+    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
+    hud->SetKartSpeed(car->GetCurrentSpeed());
+    hud->FrameUpdate();
     teSingleton<clScreenEffect>::GetInstance()->Tick();
-    if (this->finished != 0) {
-        if (this->state == 0) {
-            SetChallengeCoins(this->coins);
+    if (finished != 0) {
+        if (state == 0) {
+            SetChallengeCoins(coins);
             ClSound_FadeOut(0xd5, 2);
-            if (this->goalReached != 0) {
-                this->car->GetDriver()->ResetOnGoal();
-                this->hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
-                this->scene->SetMode(CAMERA_ORBIT);
+            if (goalReached != 0) {
+                car->GetDriver()->ResetOnGoal();
+                hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
+                scene->SetMode(CAMERA_ORBIT);
                 SoundMgr_Play(0xd6);
             } else {
-                this->hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
-                this->scene->SetMode(CAMERA_ORBIT);
+                hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
+                scene->SetMode(CAMERA_ORBIT);
             }
-            SaveResult(this->coins, this->goalReached);
+            SaveResult(coins, goalReached);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
-        } else if (this->state > 0 && this->hud->ResultOverlayDone()) {
+        } else if (state > 0 && hud->ResultOverlayDone()) {
             return TransitionToResult();
         }
-        this->state++;
+        state++;
     }
     if (g_raceSound != 0) {
         g_raceSound->Update();
@@ -642,22 +642,22 @@ int clCGameMR::Update() {
 /* Draws the course, kart, Lakitu, items, ball, sea, the figures (posed from
  * their animated copies) and the coin bursts, then the HUD. */
 void clCGameMR::Draw() {
-    if (this->active == 0) {
+    if (active == 0) {
         return;
     }
-    if (this->scene->Ready() == 1) {
+    if (scene->Ready() == 1) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        Scene_DrawTransparentAndFog(&this->scene);
-        this->car->Render(0);
-        this->lakitu->RenderJObjIfWithinRange();
-        this->environment->RenderObjects_Timed();
-        this->environment->RenderSubsystemPass2_Timed();
+        Scene_DrawTransparentAndFog(&scene);
+        car->Render(0);
+        lakitu->RenderJObjIfWithinRange();
+        environment->RenderObjects_Timed();
+        environment->RenderSubsystemPass2_Timed();
         ItemObjectManager_Render();
-        this->suikaBall->Render();
-        this->sea->Draw();
-        this->ripple->Draw();
+        suikaBall->Render();
+        sea->Draw();
+        ripple->Draw();
         for (unsigned int i = 0; i < 3; i++) {
-            SuikaSlot *slot = &this->slots[i];
+            SuikaSlot *slot = &slots[i];
             for (int j = 0; j < slot->count; j++) {
                 if (slot->bufB[j] != 0 && slot->bufA[j] != 0) {
                     Vec v;
@@ -672,21 +672,21 @@ void clCGameMR::Draw() {
                 }
             }
         }
-        this->hud->DrawMasked(g_hudPartMask6);
+        hud->DrawMasked(g_hudPartMask6);
         DrawEffect_TickAndCull();
         if (IsCardPlayAvailable()) {
             DrawCheckpointBands();
         }
-        this->coinBurst->Draw();
+        coinBurst->Draw();
         DrawManager_FlushFrame();
-        this->environment->RenderSubsystemPass4_Timed();
+        environment->RenderSubsystemPass4_Timed();
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
-        this->hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
-        this->scene->Render();
+        hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
+        scene->Render();
     }
-    this->hud->DrawMasked(g_hudPartMask16);
-    this->hud->DrawAll();
+    hud->DrawMasked(g_hudPartMask16);
+    hud->DrawAll();
     teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
     HSD_StateInvalidate(0x7f);
 }

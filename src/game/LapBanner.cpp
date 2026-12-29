@@ -101,23 +101,23 @@ int FinalLapBanner::UpdateAndDriveAnim() {
     Vec eye;
     Vec dir;
 
-    if (this->obj == 0) {
+    if (obj == 0) {
         return 0;
     }
-    if (this->driver == 0) {
+    if (driver == 0) {
         return 0;
     }
-    if (this->active == 0) {
+    if (active == 0) {
         return 0;
     }
 
     AdvanceTimer();
 
-    mtx = this->driver->GetKartRootMtx();
+    mtx = driver->GetKartRootMtx();
 
-    this->obj->SetPositionX(mtx[0][3]);
-    this->obj->SetPositionY(28.0f + mtx[1][3]);
-    this->obj->SetPositionZ(mtx[2][3]);
+    obj->SetPositionX(mtx[0][3]);
+    obj->SetPositionY(28.0f + mtx[1][3]);
+    obj->SetPositionZ(mtx[2][3]);
 
     clCamera *cobj = GetCourseScene3D();
     if (cobj != 0) {
@@ -126,11 +126,11 @@ int FinalLapBanner::UpdateAndDriveAnim() {
         PSVECSubtract(&at, &eye, &dir);
         dir.y = 0.0f;
         PSVECNormalize(&dir, &dir);
-        this->obj->SetRotationY(3.1415927f + atan2f(dir.x, dir.z));
+        obj->SetRotationY(3.1415927f + atan2f(dir.x, dir.z));
     }
 
-    this->obj->Exec();
-    this->obj->DriveAnimMatrix();
+    obj->Exec();
+    obj->DriveAnimMatrix();
     return 1;
 }
 
@@ -140,7 +140,7 @@ int FinalLapBanner::RenderIfActive() {
     if (obj == 0) {
         return 0;
     }
-    if (this->active == 0) {
+    if (active == 0) {
         return 0;
     }
     obj->RenderJObjTree(7);
@@ -148,8 +148,8 @@ int FinalLapBanner::RenderIfActive() {
 }
 
 void FinalLapBanner::TriggerBannerAnim() {
-    this->active = 1;
-    this->timer = 0.0f;
-    this->obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 150.0f);
+    active = 1;
+    timer = 0.0f;
+    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 150.0f);
     JyugemuReverseFlag::SetEnable(0);
 }

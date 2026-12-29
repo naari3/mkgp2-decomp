@@ -571,35 +571,35 @@ CourseEnvironment::~CourseEnvironment() {
 
 /* Every pointer and joint 0, before Load. */
 void CourseEnvironment::ZeroInit() {
-    this->objects = 0;
-    this->secondaryModel = 0;
-    this->shareRoadJoint = 0;
-    this->shortRoadJoint = 0;
-    this->longRoadJoint = 0;
-    this->shortBranchJoint = 0;
-    this->longBranchJoint = 0;
-    this->secondShortBranchJoint = 0;
-    this->secondLongBranchJoint = 0;
-    this->secondaryRenderer = 0;
-    this->zoneVisibility = 0;
-    this->effects = 0;
-    this->subsystem = 0;
-    this->objectManager = 0;
-    this->opacJoint = 0;
-    this->alphaJoint = 0;
-    this->noFogJoint = 0;
-    this->unused378 = 0;
+    objects = 0;
+    secondaryModel = 0;
+    shareRoadJoint = 0;
+    shortRoadJoint = 0;
+    longRoadJoint = 0;
+    shortBranchJoint = 0;
+    longBranchJoint = 0;
+    secondShortBranchJoint = 0;
+    secondLongBranchJoint = 0;
+    secondaryRenderer = 0;
+    zoneVisibility = 0;
+    effects = 0;
+    subsystem = 0;
+    objectManager = 0;
+    opacJoint = 0;
+    alphaJoint = 0;
+    noFogJoint = 0;
+    unused378 = 0;
     for (int i = 0; i < COURSE_MODELS; ++i) {
-        this->models[i] = 0;
-        this->renderers[i] = 0;
+        models[i] = 0;
+        renderers[i] = 0;
     }
-    this->zones = 0;
+    zones = 0;
     for (int j = 0; j < COURSE_ZONE_SLOTS; ++j) {
-        this->slots[j].references = 0;
-        this->slots[j].filename = 0;
-        this->slots[j].jointName = 0;
-        this->slots[j].model = 0;
-        this->slots[j].joint = 0;
+        slots[j].references = 0;
+        slots[j].filename = 0;
+        slots[j].jointName = 0;
+        slots[j].model = 0;
+        slots[j].joint = 0;
     }
 }
 
@@ -684,11 +684,11 @@ int CourseEnvironment::Load(int course) {
     }
     const char **names = GetJointNameTable();
     if (GetCourseModelFilename()) {
-        this->models[0] = new clNormal3D(GetCourseModelFilename(), 0);
+        models[0] = new clNormal3D(GetCourseModelFilename(), 0);
     }
     ProcessSystemTick(0);
-    this->archive = new clRom(GetCollisionBinFilename());
-    this->lightsOwner = SceneLights_RegisterArchive(this->archive, 4);
+    archive = new clRom(GetCollisionBinFilename());
+    lightsOwner = SceneLights_RegisterArchive(archive, 4);
     if (g_cupId == CUP_PC) {
         this->objects = GetCourseObjectTable();
     } else if (g_cupId == CUP_RB) {
@@ -702,185 +702,185 @@ int CourseEnvironment::Load(int course) {
         for (int i = 0; this->objects[i].filename; ++i) {
             ProcessSystemTick(0);
             this->objects[i].model = new clNormal3D(this->objects[i].filename, 0);
-            this->objects[i].joint = this->models[0]->ResolveJointByName(this->objects[i].jointName);
+            this->objects[i].joint = models[0]->ResolveJointByName(this->objects[i].jointName);
             if (this->objects[i].model && g_gameMode != GAMEMODE_VS) {
                 this->objects[i].model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
             }
         }
     }
     ProcessSystemTick(0);
-    this->zoneManager = new clMapAnimManager;
+    zoneManager = new clMapAnimManager;
     ProcessSystemTick(0);
     if (g_cupId == CUP_YI || g_cupId == CUP_DN || g_cupId == CUP_YI_CHALLENGE) {
         if (g_cupId == CUP_DN) {
             if (!g_longRoundFlag) {
                 if (!g_reverseRoundFlag) {
-                    this->zones = g_courseZones_DN_short;
+                    zones = g_courseZones_DN_short;
                 } else {
-                    this->zones = g_courseZones_DN_short_reverse;
+                    zones = g_courseZones_DN_short_reverse;
                 }
             } else if (g_gameMode != GAMEMODE_VS) {
                 if (!g_reverseRoundFlag) {
-                    this->zones = g_courseZones_DN_long;
+                    zones = g_courseZones_DN_long;
                 } else {
-                    this->zones = g_courseZones_DN_long_reverse;
+                    zones = g_courseZones_DN_long_reverse;
                 }
             } else {
                 if (!g_reverseRoundFlag) {
-                    this->zones = g_courseZones_DN_long_vs;
+                    zones = g_courseZones_DN_long_vs;
                 } else {
-                    this->zones = g_courseZones_DN_long_vs_reverse;
+                    zones = g_courseZones_DN_long_vs_reverse;
                 }
             }
         }
         if (g_cupId == CUP_YI) {
             if (!g_longRoundFlag) {
                 if (!g_reverseRoundFlag) {
-                    this->zones = g_courseZones_YI_short;
+                    zones = g_courseZones_YI_short;
                 } else {
-                    this->zones = g_courseZones_YI_short_reverse;
+                    zones = g_courseZones_YI_short_reverse;
                 }
             } else {
                 if (!g_reverseRoundFlag) {
-                    this->zones = g_courseZones_YI_long;
+                    zones = g_courseZones_YI_long;
                 } else {
-                    this->zones = g_courseZones_YI_long_reverse;
+                    zones = g_courseZones_YI_long_reverse;
                 }
             }
         }
         if (g_cupId == CUP_YI_CHALLENGE) {
-            this->zones = g_courseZones_YI_short;
+            zones = g_courseZones_YI_short;
         }
         int slotCount = 0;
         int slot;
-        for (int i = 0; this->zones[i].kind != ZONE_END; ++i) {
-            ZoneObject *objects = this->zones[i].objects;
+        for (int i = 0; zones[i].kind != ZONE_END; ++i) {
+            ZoneObject *objects = zones[i].objects;
             if (objects) {
                 LoadZoneObjects(objects, slotCount, slot);
             }
         }
     } else {
-        this->zones = 0;
+        zones = 0;
     }
     ProcessSystemTick(0);
-    this->shareRoadJoint = this->models[0]->ResolveJointByName(names[0]);
-    this->shortRoadJoint = this->models[0]->ResolveJointByName(names[1]);
-    this->longRoadJoint = this->models[0]->ResolveJointByName(names[2]);
-    this->shortBranchJoint = this->models[0]->ResolveJointByName(names[3]);
-    this->longBranchJoint = this->models[0]->ResolveJointByName(names[4]);
-    HSD_JObj *shortOcclusion = this->models[0]->ResolveJointByName(names[5]);
-    HSD_JObj *longOcclusion = this->models[0]->ResolveJointByName(names[6]);
-    this->opacJoint = this->models[0]->ResolveJointByName(names[9]);
-    this->alphaJoint = this->models[0]->ResolveJointByName(names[10]);
-    this->shortAlphaJoint = this->models[0]->ResolveJointByName(names[11]);
-    this->longAlphaJoint = this->models[0]->ResolveJointByName(names[12]);
-    this->shortNormalJoint = this->models[0]->ResolveJointByName(names[14]);
-    this->longNormalJoint = this->models[0]->ResolveJointByName(names[15]);
-    this->shortReverseJoint = this->models[0]->ResolveJointByName(names[16]);
-    this->longReverseJoint = this->models[0]->ResolveJointByName(names[17]);
+    shareRoadJoint = models[0]->ResolveJointByName(names[0]);
+    shortRoadJoint = models[0]->ResolveJointByName(names[1]);
+    longRoadJoint = models[0]->ResolveJointByName(names[2]);
+    shortBranchJoint = models[0]->ResolveJointByName(names[3]);
+    longBranchJoint = models[0]->ResolveJointByName(names[4]);
+    HSD_JObj *shortOcclusion = models[0]->ResolveJointByName(names[5]);
+    HSD_JObj *longOcclusion = models[0]->ResolveJointByName(names[6]);
+    opacJoint = models[0]->ResolveJointByName(names[9]);
+    alphaJoint = models[0]->ResolveJointByName(names[10]);
+    shortAlphaJoint = models[0]->ResolveJointByName(names[11]);
+    longAlphaJoint = models[0]->ResolveJointByName(names[12]);
+    shortNormalJoint = models[0]->ResolveJointByName(names[14]);
+    longNormalJoint = models[0]->ResolveJointByName(names[15]);
+    shortReverseJoint = models[0]->ResolveJointByName(names[16]);
+    longReverseJoint = models[0]->ResolveJointByName(names[17]);
     if (names[13]) {
-        this->noFogJoint = this->models[0]->ResolveJointByName(names[13]);
+        noFogJoint = models[0]->ResolveJointByName(names[13]);
     }
-    if (!this->secondaryModel) {
-        this->secondShortBranchJoint = 0;
-        this->secondLongBranchJoint = 0;
+    if (!secondaryModel) {
+        secondShortBranchJoint = 0;
+        secondLongBranchJoint = 0;
     } else {
-        this->secondShortBranchJoint = this->secondaryModel->ResolveJointByName(names[7]);
-        this->secondLongBranchJoint = this->secondaryModel->ResolveJointByName(names[8]);
+        secondShortBranchJoint = secondaryModel->ResolveJointByName(names[7]);
+        secondLongBranchJoint = secondaryModel->ResolveJointByName(names[8]);
     }
     ProcessSystemTick(0);
-    if (this->models[0]) {
-        if (this->shareRoadJoint) {
-            this->models[0]->SetFlags(0x4000000, this->shareRoadJoint);
+    if (models[0]) {
+        if (shareRoadJoint) {
+            models[0]->SetFlags(0x4000000, shareRoadJoint);
         }
         if (!g_longRoundFlag) {
-            if (this->shortRoadJoint) {
-                this->models[0]->SetFlags(0x4000000, this->shortRoadJoint);
+            if (shortRoadJoint) {
+                models[0]->SetFlags(0x4000000, shortRoadJoint);
             }
-            ShowJoint(this->shortBranchJoint);
-            ShowJoint(this->shortRoadJoint);
-            ShowJoint(this->shortAlphaJoint);
-            if (this->secondShortBranchJoint) {
-                this->secondaryModel->ShowJObj(this->secondShortBranchJoint, JOBJ_HIDDEN);
+            ShowJoint(shortBranchJoint);
+            ShowJoint(shortRoadJoint);
+            ShowJoint(shortAlphaJoint);
+            if (secondShortBranchJoint) {
+                secondaryModel->ShowJObj(secondShortBranchJoint, JOBJ_HIDDEN);
             }
-            HideJoint(this->longBranchJoint);
-            HideJoint(this->longRoadJoint);
-            HideJoint(this->longAlphaJoint);
-            if (this->secondLongBranchJoint) {
-                this->secondaryModel->HideJObj(this->secondLongBranchJoint, JOBJ_HIDDEN);
+            HideJoint(longBranchJoint);
+            HideJoint(longRoadJoint);
+            HideJoint(longAlphaJoint);
+            if (secondLongBranchJoint) {
+                secondaryModel->HideJObj(secondLongBranchJoint, JOBJ_HIDDEN);
             }
             if (!g_reverseRoundFlag) {
-                ShowJoint(this->shortNormalJoint);
-                HideJoint(this->longNormalJoint);
-                HideJoint(this->shortReverseJoint);
-                HideJoint(this->longReverseJoint);
+                ShowJoint(shortNormalJoint);
+                HideJoint(longNormalJoint);
+                HideJoint(shortReverseJoint);
+                HideJoint(longReverseJoint);
             } else {
-                HideJoint(this->shortNormalJoint);
-                HideJoint(this->longNormalJoint);
-                ShowJoint(this->shortReverseJoint);
-                HideJoint(this->longReverseJoint);
+                HideJoint(shortNormalJoint);
+                HideJoint(longNormalJoint);
+                ShowJoint(shortReverseJoint);
+                HideJoint(longReverseJoint);
             }
         } else {
-            if (this->longRoadJoint) {
-                this->models[0]->SetFlags(0x4000000, this->longRoadJoint);
+            if (longRoadJoint) {
+                models[0]->SetFlags(0x4000000, longRoadJoint);
             }
-            ShowJoint(this->longBranchJoint);
-            ShowJoint(this->longRoadJoint);
-            ShowJoint(this->longAlphaJoint);
-            if (this->secondLongBranchJoint) {
-                this->secondaryModel->ShowJObj(this->secondLongBranchJoint, JOBJ_HIDDEN);
+            ShowJoint(longBranchJoint);
+            ShowJoint(longRoadJoint);
+            ShowJoint(longAlphaJoint);
+            if (secondLongBranchJoint) {
+                secondaryModel->ShowJObj(secondLongBranchJoint, JOBJ_HIDDEN);
             }
-            HideJoint(this->shortBranchJoint);
-            HideJoint(this->shortRoadJoint);
-            HideJoint(this->shortAlphaJoint);
-            if (this->secondShortBranchJoint) {
-                this->secondaryModel->ShowJObj(this->secondShortBranchJoint, JOBJ_HIDDEN);
+            HideJoint(shortBranchJoint);
+            HideJoint(shortRoadJoint);
+            HideJoint(shortAlphaJoint);
+            if (secondShortBranchJoint) {
+                secondaryModel->ShowJObj(secondShortBranchJoint, JOBJ_HIDDEN);
             }
             if (!g_reverseRoundFlag) {
-                HideJoint(this->shortNormalJoint);
-                ShowJoint(this->longNormalJoint);
-                HideJoint(this->shortReverseJoint);
-                HideJoint(this->longReverseJoint);
+                HideJoint(shortNormalJoint);
+                ShowJoint(longNormalJoint);
+                HideJoint(shortReverseJoint);
+                HideJoint(longReverseJoint);
             } else {
-                HideJoint(this->shortNormalJoint);
-                HideJoint(this->longNormalJoint);
-                HideJoint(this->shortReverseJoint);
-                ShowJoint(this->longReverseJoint);
+                HideJoint(shortNormalJoint);
+                HideJoint(longNormalJoint);
+                HideJoint(shortReverseJoint);
+                ShowJoint(longReverseJoint);
             }
         }
     }
     ProcessSystemTick(0);
-    this->collision = new CollisionFile(GetCollisionFilename());
-    Collision_SetGlobalData(this->collision->collision, 0);
+    collision = new CollisionFile(GetCollisionFilename());
+    Collision_SetGlobalData(collision->collision, 0);
     ProcessSystemTick(0);
     clPlaneHitManager_Create(g_specialFaceGroupsByCup[g_cupId][g_longRoundFlag], 0);
     Collision_RegisterSpecialFaces();
     ProcessSystemTick(0);
-    this->zoneVisibility = new ZoneVisibility(this->models[0]);
-    this->effects = new clModelMgr(this->models[0]);
-    if (this->effects) {
-        this->effects->zones = this->zoneVisibility;
+    zoneVisibility = new ZoneVisibility(models[0]);
+    effects = new clModelMgr(models[0]);
+    if (effects) {
+        effects->zones = zoneVisibility;
     }
     ProcessSystemTick(0);
-    this->subsystem = clMapEffect_CreateForCup(this->models[0], (int)this->zoneVisibility);
+    subsystem = clMapEffect_CreateForCup(models[0], (int)zoneVisibility);
     ProcessSystemTick(0);
-    this->objectManager = new SwitchList(this->models[0]);
-    if (this->models[0]) {
+    objectManager = new SwitchList(models[0]);
+    if (models[0]) {
         if (!g_longRoundFlag) {
             Occluder_CollectFromJObj(shortOcclusion);
         } else {
             Occluder_CollectFromJObj(longOcclusion);
         }
-        this->models[0]->HideJObj(shortOcclusion, JOBJ_HIDDEN);
-        this->models[0]->HideJObj(longOcclusion, JOBJ_HIDDEN);
+        models[0]->HideJObj(shortOcclusion, JOBJ_HIDDEN);
+        models[0]->HideJObj(longOcclusion, JOBJ_HIDDEN);
     }
     ProcessSystemTick(0);
     OSGetTime();
-    if (this->models[0]) {
-        this->renderers[0] = new Caster(this->models[0]->GetRootJObj(), 1);
+    if (models[0]) {
+        renderers[0] = new Caster(models[0]->GetRootJObj(), 1);
     }
-    if (this->secondaryModel) {
-        this->secondaryRenderer = new Caster(this->secondaryModel->GetRootJObj(), 1);
+    if (secondaryModel) {
+        secondaryRenderer = new Caster(secondaryModel->GetRootJObj(), 1);
     }
     OSGetTime();
     DebugPrintf("Octree\n");
@@ -901,8 +901,8 @@ int CourseEnvironment::Load(int course) {
 }
 
 HSD_JObj *CourseEnvironment::ResolveJointInSlot0(const char *name) {
-    if (this->models[0]) {
-        return this->models[0]->ResolveJointByName(name);
+    if (models[0]) {
+        return models[0]->ResolveJointByName(name);
     }
     return 0;
 }
@@ -930,13 +930,13 @@ static int InsideLastEdge(float ax, float az, float bx, float bz, float x, float
  * run their models, joint-only slots are shown or hidden. */
 void CourseEnvironment::UpdateAndCullZones() {
     int i;
-    PSMTXCopy(GetCourseScene3D()->GetViewMatrix_Cached(), this->view);
-    this->view[2][3] = 0.0f;
-    this->view[1][3] = 0.0f;
-    this->view[0][3] = 0.0f;
-    GetCourseScene3D()->GetEyePosition(&this->eye);
-    for (i = 0; i < COURSE_MODELS; ++i) if (this->models[i]) this->models[i]->DriveAnimMatrix();
-    if (this->secondaryModel) this->secondaryModel->DriveAnimMatrix();
+    PSMTXCopy(GetCourseScene3D()->GetViewMatrix_Cached(), view);
+    view[2][3] = 0.0f;
+    view[1][3] = 0.0f;
+    view[0][3] = 0.0f;
+    GetCourseScene3D()->GetEyePosition(&eye);
+    for (i = 0; i < COURSE_MODELS; ++i) if (models[i]) models[i]->DriveAnimMatrix();
+    if (secondaryModel) secondaryModel->DriveAnimMatrix();
     if (g_gameMode != GAMEMODE_VS && this->objects) {
         for (int j = 0; this->objects[j].filename; ++j) {
             if (this->objects[j].model) {
@@ -944,14 +944,14 @@ void CourseEnvironment::UpdateAndCullZones() {
             }
         }
     }
-    if (this->zoneVisibility) this->zoneVisibility->Update();
-    if (this->effects) this->effects->Update();
-    if (this->subsystem) this->subsystem->Update();
-    if (this->zones) {
+    if (zoneVisibility) zoneVisibility->Update();
+    if (effects) effects->Update();
+    if (subsystem) subsystem->Update();
+    if (zones) {
         Vec camera;
         GetCourseScene3D()->GetEyePosition(&camera);
         for (int reset = 0; reset < COURSE_ZONE_SLOTS; ++reset) {
-            CourseZoneSlot *s = &this->slots[reset];
+            CourseZoneSlot *s = &slots[reset];
             if (!s->filename && s->model) {
                 if (s->references == 100) {
                     s->references = 0;
@@ -961,8 +961,8 @@ void CourseEnvironment::UpdateAndCullZones() {
             }
             s->references = 0;
         }
-        for (int zone = 0; this->zones[zone].kind != ZONE_END; zone++) {
-            CourseZone *z = &this->zones[zone];
+        for (int zone = 0; zones[zone].kind != ZONE_END; zone++) {
+            CourseZone *z = &zones[zone];
             int kind = z->kind;
             ZoneObject *objects = z->objects;
             if (kind != ZONE_ALWAYS) {
@@ -986,23 +986,23 @@ void CourseEnvironment::UpdateAndCullZones() {
                 for (int n = 0; objects[n].kind != ZONEOBJ_END; ++n) {
                     ZoneObject *o = &objects[n];
                     if (o->variant == -1 || o->variant == g_courseObjectLap) {
-                        ++this->slots[o->slot].references;
+                        ++slots[o->slot].references;
                     }
                 }
             }
         }
         for (i = 0; i < COURSE_ZONE_SLOTS; ++i) {
-            CourseZoneSlot *s = &this->slots[i];
+            CourseZoneSlot *s = &slots[i];
             if (s->references) {
                 if (s->filename) {
-                    if (s->model && !this->zoneManager->UpdateGroup(i)) {
+                    if (s->model && !zoneManager->UpdateGroup(i)) {
                         s->model->Exec();
                     }
                 } else if (s->joint) {
                     if (s->references == 100) {
-                        this->models[0]->HideJObj(s->joint, JOBJ_HIDDEN);
+                        models[0]->HideJObj(s->joint, JOBJ_HIDDEN);
                     } else if (s->references < 100) {
-                        this->models[0]->ShowJObj(s->joint, JOBJ_HIDDEN);
+                        models[0]->ShowJObj(s->joint, JOBJ_HIDDEN);
                     }
                 }
             }
@@ -1020,76 +1020,76 @@ void CourseEnvironment::RenderObjects_Timed() {
  * by depth range, the zone slots in use and the effects. */
 void CourseEnvironment::RenderObjects() {
     for (int i = 0; i < COURSE_MODELS; ++i) {
-        if (this->renderers[i]) {
-            this->renderers[i]->Cull();
+        if (renderers[i]) {
+            renderers[i]->Cull();
         }
     }
-    if (this->objectManager) {
-        this->objectManager->Update();
+    if (objectManager) {
+        objectManager->Update();
     }
-    if (this->noFogJoint) {
-        HSD_JObjSetFlags(this->noFogJoint, JOBJ_HIDDEN);
+    if (noFogJoint) {
+        HSD_JObjSetFlags(noFogJoint, JOBJ_HIDDEN);
     }
-    if (this->models[0]) {
-        if (this->opacJoint && this->alphaJoint) {
-            this->models[0]->RenderJObjEx(this->opacJoint, 7);
-            if (this->subsystem) {
-                this->subsystem->Draw(1);
+    if (models[0]) {
+        if (opacJoint && alphaJoint) {
+            models[0]->RenderJObjEx(opacJoint, 7);
+            if (subsystem) {
+                subsystem->Draw(1);
             }
-            this->models[0]->RenderJObjEx(this->alphaJoint, 7);
+            models[0]->RenderJObjEx(alphaJoint, 7);
         } else {
-            this->models[0]->RenderJObjTree(7);
-            if (this->subsystem) {
-                this->subsystem->Draw(1);
+            models[0]->RenderJObjTree(7);
+            if (subsystem) {
+                subsystem->Draw(1);
             }
         }
     }
-    if (this->noFogJoint) {
+    if (noFogJoint) {
         SceneFog_Disable();
-        HSD_JObjClearFlags(this->noFogJoint, JOBJ_HIDDEN);
-        this->models[0]->RenderJObjEx(this->noFogJoint, 7);
+        HSD_JObjClearFlags(noFogJoint, JOBJ_HIDDEN);
+        models[0]->RenderJObjEx(noFogJoint, 7);
         SceneFog_Apply();
     }
-    if (this->objects) {
-        for (int j = 0; this->objects[j].filename; ++j) {
-            CourseObject *o = &this->objects[j];
+    if (objects) {
+        for (int j = 0; objects[j].filename; ++j) {
+            CourseObject *o = &objects[j];
             if (o->model && o->joint) {
                 HSD_JObj *joint = o->model->GetFirstChildJObj(o->joint);
                 if (joint) {
-                    o = &this->objects[j];
+                    o = &objects[j];
                     RenderChainInZRange((void *)o->mode, joint, o->model,
                                                o->nearZ, o->farZ);
                 }
             }
         }
     }
-    if (this->zones) {
+    if (zones) {
         for (int i = 0; i < COURSE_ZONE_SLOTS; ++i) {
-            CourseZoneSlot *s = &this->slots[i];
+            CourseZoneSlot *s = &slots[i];
             if (s->references && s->model) {
                 HSD_JObj *joint = s->model->GetFirstChildJObj(s->joint);
                 if (joint) {
                     RenderChainInZRange(0, joint, s->model, -1.0f, -1.0f);
                 }
-                this->zoneManager->DrawGroup(i);
+                zoneManager->DrawGroup(i);
             }
         }
     }
-    if (this->effects) {
-        this->effects->Draw();
+    if (effects) {
+        effects->Draw();
     }
 }
 
 void CourseEnvironment::RenderSubsystemPass2_Timed() {
     ScopedTimer timer(METRIC_MAP_EFFECT);
-    if (this->subsystem) {
-        this->subsystem->Draw(2);
+    if (subsystem) {
+        subsystem->Draw(2);
     }
 }
 
 void CourseEnvironment::RenderSubsystemPass4_Timed() {
     ScopedTimer timer(METRIC_MAP_EFFECT);
-    if (this->subsystem) this->subsystem->Draw(4);
+    if (subsystem) subsystem->Draw(4);
 }
 
 /* Renders a joint chain: every joint whose depth from the camera (the

@@ -672,43 +672,43 @@ void KartItem_RenderCb_Shadow_Pre() {
  * while in a shadow area. Then the heavy (9) or invisible (10) mushroom's
  * material override. */
 void KartVisual::DispatchEffectRenderByState() {
-    if (this->secondaryVisualState != KARTVIS_INVISIBLE) {
-        if (this->itemCooldown > 0) {
-            if (this->itemCooldown % 6 <= 3) {
+    if (secondaryVisualState != KARTVIS_INVISIBLE) {
+        if (itemCooldown > 0) {
+            if (itemCooldown % 6 <= 3) {
                 TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Red_Post,
-                                   (TevStageHookFunc)KartItem_RenderCb_Red_Pre, this->characterId);
+                                   (TevStageHookFunc)KartItem_RenderCb_Red_Pre, characterId);
             }
         } else {
-            switch (this->visualState) {
+            switch (visualState) {
             case KARTVIS_SHOCK_BLINK:
-                if (this->visualStateFrames % 8 <= 4) {
+                if (visualStateFrames % 8 <= 4) {
                     TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Teal_Post,
-                                       (TevStageHookFunc)KartItem_RenderCb_Teal_Pre, this->characterId);
+                                       (TevStageHookFunc)KartItem_RenderCb_Teal_Pre, characterId);
                 }
                 break;
             case KARTVIS_POWER_GLOW:
                 TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Yellow_Post,
-                                   (TevStageHookFunc)KartItem_RenderCb_Yellow_Pre, this->characterId);
+                                   (TevStageHookFunc)KartItem_RenderCb_Yellow_Pre, characterId);
                 break;
             case KARTVIS_GREEN:
                 TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Green_Post,
-                                   (TevStageHookFunc)KartItem_RenderCb_Green_Pre, this->characterId);
+                                   (TevStageHookFunc)KartItem_RenderCb_Green_Pre, characterId);
                 break;
             case KARTVIS_SLIPPERY:
                 TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Yellow_Post,
-                                   (TevStageHookFunc)KartItem_RenderCb_Yellow_Pre, this->characterId);
+                                   (TevStageHookFunc)KartItem_RenderCb_Yellow_Pre, characterId);
                 break;
             case KARTVIS_WHITE_GLOW:
                 TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_White_Post,
-                                   (TevStageHookFunc)KartItem_RenderCb_White_Pre, this->characterId);
+                                   (TevStageHookFunc)KartItem_RenderCb_White_Pre, characterId);
                 break;
             case KARTVIS_HIT:
                 TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Violet_Post,
-                                   (TevStageHookFunc)KartItem_RenderCb_Violet_Pre, this->characterId);
+                                   (TevStageHookFunc)KartItem_RenderCb_Violet_Pre, characterId);
                 break;
             default:
-                if (this->shadowAreaFrames > 0) {
-                    this->visualState = KARTVIS_IN_SHADOW;
+                if (shadowAreaFrames > 0) {
+                    visualState = KARTVIS_IN_SHADOW;
                     TevStageHook_Begin((TevStageHookFunc)KartItem_RenderCb_Shadow_Post,
                                        (TevStageHookFunc)KartItem_RenderCb_Shadow_Pre, 0);
                 }
@@ -716,7 +716,7 @@ void KartVisual::DispatchEffectRenderByState() {
             }
         }
     }
-    switch (this->secondaryVisualState) {
+    switch (secondaryVisualState) {
     case KARTVIS_HEAVY:
         HSD_MObjSetOverride(&g_kartItemFlashMObjDesc);
         break;
@@ -724,36 +724,36 @@ void KartVisual::DispatchEffectRenderByState() {
         HSD_MObjSetOverride(&g_kartItemFadeMObjDesc);
         break;
     default:
-        this->secondaryVisualState = 0;
+        secondaryVisualState = 0;
         break;
     }
 }
 
 void KartVisual::EndRenderOverride() {
-    if (this->secondaryVisualState != KARTVIS_INVISIBLE && (this->visualState != 0 || this->itemCooldown % 6 <= 3)) {
+    if (secondaryVisualState != KARTVIS_INVISIBLE && (visualState != 0 || itemCooldown % 6 <= 3)) {
         TevStageHook_End();
     }
-    if (this->secondaryVisualState != 0) {
+    if (secondaryVisualState != 0) {
         HSD_MObjSetOverride(0);
     }
 }
 
 void KartVisual::FlushRenderIfReady() {
-    int state = this->secondaryVisualState;
+    int state = secondaryVisualState;
 
-    if ((state == KARTVIS_INVISIBLE || this->visualState == 0) && state != KARTVIS_HEAVY) {
+    if ((state == KARTVIS_INVISIBLE || visualState == 0) && state != KARTVIS_HEAVY) {
         DispatchEffectRenderByState();
     }
 }
 
 void KartVisual::FlushPendingRender() {
-    int state = this->secondaryVisualState;
+    int state = secondaryVisualState;
 
-    if ((state == KARTVIS_INVISIBLE || this->visualState == 0) && state != KARTVIS_HEAVY) {
-        if (state != KARTVIS_INVISIBLE && (this->visualState != 0 || this->itemCooldown % 6 <= 3)) {
+    if ((state == KARTVIS_INVISIBLE || visualState == 0) && state != KARTVIS_HEAVY) {
+        if (state != KARTVIS_INVISIBLE && (visualState != 0 || itemCooldown % 6 <= 3)) {
             TevStageHook_End();
         }
-        if (this->secondaryVisualState != 0) {
+        if (secondaryVisualState != 0) {
             HSD_MObjSetOverride(0);
         }
     }

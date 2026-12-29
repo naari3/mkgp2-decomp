@@ -394,11 +394,11 @@ void nsCarBodyDamage::clDamage::Start(const Vec3c*velocity, const FxMatrix*pose,
 
 /* 0x80053E8C: arm the impact action if none is running. */
 int CarDamageActions::TryArmImpact(Vec3c *velocity, Matrix44 *pose, int timer) {
-    if (this->active != 0) {
+    if (active != 0) {
         return 0;
     }
-    this->active = this->impact.get();
-    this->impact->Start(velocity, pose, timer);
+    active = impact.get();
+    impact->Start(velocity, pose, timer);
     return 1;
 }
 
@@ -411,10 +411,10 @@ void nsCarBodyDamage::clSlipDamage::Init() {
 
 /* Built with GC/2.6 (constant load scheduling). */
 int CarDamageActions::TryArmSlip(const Vec3c *velocity, int timer, float value, float step) {
-    if (this->active != 0) {
+    if (active != 0) {
         return 0;
     }
-    this->active = this->slip.get();
+    active = this->slip.get();
     nsCarBodyDamage::clSlipDamage *slip = this->slip.get();
     slip->Init();
     slip->vel = *velocity;
@@ -443,11 +443,11 @@ void nsCarBodyDamage::clTornadoDamage::Init() {
  * Built with GC/2.6: with a const pose, the compiler keeps pose[8..15]
  * in registers across both matrix copies as in the target. */
 int CarDamageActions::TornadoLift(const Matrix44 *pose) {
-    if (this->active != 0) {
+    if (active != 0) {
         return 0;
     }
-    this->active = this->tornado.get();
-    nsCarBodyDamage::clTornadoDamage *st = this->tornado.get();
+    active = tornado.get();
+    nsCarBodyDamage::clTornadoDamage *st = tornado.get();
     st->Init();
     st->count = 0;
     st->axis.Set(0.0f, 10.0f, 0.0f);
@@ -505,11 +505,11 @@ void nsCarBodyDamage::clFlyDamage::Start(const Vec3c*position, const Vec3c*veloc
 
 /* 0x80053290: arm the fly action with the explosion tumble if none is running. */
 int CarDamageActions::TryArmFly(Vec3c *position, Vec3c *velocity, Matrix44 *pose) {
-    if (this->active != 0) {
+    if (active != 0) {
         return 0;
     }
-    this->active = this->fly.get();
-    this->fly->Start(position, velocity, pose);
+    active = fly.get();
+    fly->Start(position, velocity, pose);
     return 1;
 }
 
@@ -527,11 +527,11 @@ void nsCarBodyDamage::clTractorBeamDamage::Init() {
 
 /* Boss grab item effect: copies the pose into the grab state. */
 int CarDamageActions::BossGrab(const Matrix44 *pose, const ItemObject *item, int duration) {
-    if (this->active != 0) {
+    if (active != 0) {
         return 0;
     }
-    this->active = this->tractorBeam.get();
-    nsCarBodyDamage::clTractorBeamDamage *spin = this->tractorBeam.get();
+    active = tractorBeam.get();
+    nsCarBodyDamage::clTractorBeamDamage *spin = tractorBeam.get();
     spin->Init();
     spin->count = 0;
     spin->t = 0.0f;
@@ -547,18 +547,18 @@ int CarDamageActions::BossGrab(const Matrix44 *pose, const ItemObject *item, int
 
 /* No exception table entry in the binary for this one. */
 unsigned char CarDamageActions::IsActive() {
-    return this->active != 0;
+    return active != 0;
 }
 
 /* 0x80052F20..0x80052FB0 (was ItemStateGuard.cpp): the item state's hold on
  * the running damage action, dropped once its Tick reports it over. */
 unsigned char CarDamageActions::PruneIfDeadAndReport() {
-    if (this->active == 0) {
+    if (active == 0) {
         return 0;
     }
-    if (!this->active->Tick()) {
-        this->active->Init();
-        this->active = 0;
+    if (!active->Tick()) {
+        active->Init();
+        active = 0;
         return 0;
     }
     return 1;

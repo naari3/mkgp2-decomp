@@ -37,31 +37,31 @@ inline float SpriteSlot::GetFrame() {
 /* Initialize the sprite slot with model modelIndex (g_itemDescriptorTable)
  * and start its first animation. */
 void SpriteSlot::Init(unsigned char modelIndex) {
-    this->flags = 0;
-    this->mode = 1;
+    flags = 0;
+    mode = 1;
     this->modelIndex = modelIndex;
-    this->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
+    object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
     ClearAnimSpeed();
-    this->speed = 1.0f;
-    this->animated = 1;
-    this->alpha = 1.0f;
-    Vec3_Set((Vec *)&this->r, 1.0f, 1.0f, 1.0f);
+    speed = 1.0f;
+    animated = 1;
+    alpha = 1.0f;
+    Vec3_Set((Vec *)&r, 1.0f, 1.0f, 1.0f);
     SetAnim(0, 0.0f);
 }
 
 /* Init, with every joint of the model a billboard (JOBJ_RBILLBOARD):
  * fireball_mario.dat, it_g_00_shield.dat, smoke_poly.dat and a few more. */
 void SpriteSlot::InitBillboard(unsigned char modelIndex) {
-    this->flags = 0;
-    this->mode = 0;
+    flags = 0;
+    mode = 0;
     this->modelIndex = modelIndex;
-    this->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
-    this->object->SetJObjFlagsAll(JOBJ_RBILLBOARD);
+    object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
+    object->SetJObjFlagsAll(JOBJ_RBILLBOARD);
     ClearAnimSpeed();
-    this->speed = 1.0f;
-    this->animated = 1;
-    this->alpha = 1.0f;
-    Vec3_Set((Vec *)&this->r, 1.0f, 1.0f, 1.0f);
+    speed = 1.0f;
+    animated = 1;
+    alpha = 1.0f;
+    Vec3_Set((Vec *)&r, 1.0f, 1.0f, 1.0f);
     SetAnim(0, 0.0f);
 }
 
@@ -70,47 +70,47 @@ void SpriteSlot::InitBillboard(unsigned char modelIndex) {
 void SpriteSlot::AdvanceFrame() {
     float len;
 
-    if (this->object == 0) {
+    if (object == 0) {
         return;
     }
     SpriteAnimEntry *e = GetAnim();
-    switch (this->state) {
+    switch (state) {
     case SPRITE_ANIM_PLAYING:
-        this->frame += this->speed;
+        frame += speed;
         len = e->end - e->start;
-        if (this->frame < 0.0f) {
+        if (frame < 0.0f) {
             if (e->once == 0) {
-                this->frame += len;
+                frame += len;
             } else {
-                this->frame = 0.0f;
+                frame = 0.0f;
             }
         }
-        if (len <= this->frame) {
-            this->frame = len;
+        if (len <= frame) {
+            frame = len;
             if (e->once == 0) {
-                this->state = SPRITE_ANIM_WRAP;
+                state = SPRITE_ANIM_WRAP;
             } else {
-                this->state = SPRITE_ANIM_DONE;
+                state = SPRITE_ANIM_DONE;
             }
         }
         break;
     case SPRITE_ANIM_WRAP:
-        SetAnim(this->anim, 0.0f);
+        SetAnim(anim, 0.0f);
         break;
     }
-    if (this->animated) {
-        this->object->StartAnim(e->start + this->frame, 0.0f, e->start + this->frame);
-        this->object->Exec();
+    if (animated) {
+        object->StartAnim(e->start + frame, 0.0f, e->start + frame);
+        object->Exec();
     }
 }
 
 void SpriteSlot::TickAnim() {
-    if (this->object == 0) {
+    if (object == 0) {
         return;
     }
     AdvanceFrame();
-    if (this->animated) {
-        this->object->DriveAnimMatrix();
+    if (animated) {
+        object->DriveAnimMatrix();
     }
 }
 
@@ -124,17 +124,17 @@ void SpriteSlot::RegisterDraw() {
     Vec pos;
     clNormal3D *object;
 
-    if (this->object == 0 || !this->animated || (this->flags & 2)) {
+    if (this->object == 0 || !animated || (flags & 2)) {
         return;
     }
-    if (this->alpha <= 0.0f) {
+    if (alpha <= 0.0f) {
         return;
     }
-    this->object->SetColorRGBA(0, this->r, this->g, this->b, this->alpha);
-    this->object->TranslateAndMul(this->translate_dx, this->translate_dy, 0);
+    this->object->SetColorRGBA(0, r, g, b, alpha);
+    this->object->TranslateAndMul(translate_dx, translate_dy, 0);
     object = this->object;
     object->GetJObjPositionVec(&pos);
-    if (!(this->flags & 1)) {
+    if (!(flags & 1)) {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
     } else {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
@@ -143,17 +143,17 @@ void SpriteSlot::RegisterDraw() {
 
 /* Destroy a sprite slot's object. */
 void SpriteSlot::Destroy() {
-    if (this->object != 0) {
-        delete this->object;
-        this->object = 0;
+    if (object != 0) {
+        delete object;
+        object = 0;
     }
 }
 
 /* ASSUMED: the counterpart of SetRotationQuat; only its inline copies are
  * in the image. */
 void SpriteSlot::SetPosition(float x, float y, float z) {
-    if (this->object != 0) {
-        this->object->SetJObjPositionXYZ(x, y, z);
+    if (object != 0) {
+        object->SetJObjPositionXYZ(x, y, z);
     }
 }
 
@@ -162,8 +162,8 @@ void SpriteSlot::SetPositionFromVec(Vec v) {
 }
 
 void SpriteSlot::SetRotationQuat(float x, float y, float z) {
-    if (this->object != 0) {
-        this->object->SetRotationQuat(x, y, z);
+    if (object != 0) {
+        object->SetRotationQuat(x, y, z);
     }
 }
 
@@ -174,8 +174,8 @@ void SpriteSlot::SetRotationQuatFromVec(Vec v)
 
 void SpriteSlot::SetScaleXYZ(float x, float y, float z)
 {
-    if (this->object != 0) {
-        this->object->SetJObjScaleXYZ(x, y, z);
+    if (object != 0) {
+        object->SetJObjScaleXYZ(x, y, z);
     }
 }
 
@@ -192,12 +192,12 @@ void SpriteSlot::SetTransform(Vec position, Vec rotation, float scale) {
 /* Show or hide a named joint of the slot's object. */
 void SpriteSlot::SetJointVisibilityByName(const char *name, int flag, signed char hide) {
     if (this != 0) {
-        HSD_JObj *jobj = this->object->ResolveJointByName(name);
+        HSD_JObj *jobj = object->ResolveJointByName(name);
         if (jobj != 0) {
             if (hide) {
-                this->object->HideJObj(jobj, flag);
+                object->HideJObj(jobj, flag);
             } else {
-                this->object->ShowJObj(jobj, flag);
+                object->ShowJObj(jobj, flag);
             }
         }
     }
@@ -206,9 +206,9 @@ void SpriteSlot::SetJointVisibilityByName(const char *name, int flag, signed cha
 /* Scale a named joint of the slot's object. */
 void SpriteSlot::SetJointScaleByName(const char *name, float x, float y, float z) {
     if (this != 0) {
-        HSD_JObj *jobj = this->object->ResolveJointByName(name);
+        HSD_JObj *jobj = object->ResolveJointByName(name);
         if (jobj != 0) {
-            this->object->SetJointScale(jobj, x, y, z);
+            object->SetJointScale(jobj, x, y, z);
         }
     }
 }
@@ -217,8 +217,8 @@ void SpriteSlot::SetTranslateDxDy(float dx, float dy) {
     if (this == 0) {
         return;
     }
-    this->translate_dx = dx;
-    this->translate_dy = dy;
+    translate_dx = dx;
+    translate_dy = dy;
 }
 
 /* Pose the model from this->matrix (enabled) or from its own transform again,
@@ -226,11 +226,11 @@ void SpriteSlot::SetTranslateDxDy(float dx, float dy) {
  * VfxSlot::SetMatrixSourceEnabled). */
 void SpriteSlot::SetMatrixSourceEnabled(signed char enabled) {
     if (enabled) {
-        this->object->BindMatrixSource(this->matrix, 0);
+        object->BindMatrixSource(matrix, 0);
     } else {
-        this->object->ClearAnimBinding();
+        object->ClearAnimBinding();
     }
-    SetAnim(this->anim, this->frame);
+    SetAnim(anim, frame);
 }
 
 /* SpriteSlot::BuildJoint12EulerTransform (0x800D68D4): build the world matrix
@@ -252,9 +252,9 @@ void SpriteSlot::BuildJoint12EulerTransform(KartDriver *driver, Vec offset, Vec 
     Vec3_Scale(scale, &t, &offset);
     Mtx44_Translate(m, m, t);
     Matrix4_Multiply(joint, m, joint);
-    Mtx_TransposeFromMtx44(this->matrix, joint);
+    Mtx_TransposeFromMtx44(matrix, joint);
     PSMTXScale(m, scale, scale, scale);
-    PSMTXConcat(this->matrix, m, this->matrix);
+    PSMTXConcat(matrix, m, matrix);
 }
 
 /* The world position of the holder's joint `name`; 0 when it has none. */
@@ -326,24 +326,24 @@ void JointByName_GetMatrix(Mtx dst, SpriteSlot *holder, const char *name) {
  * a sprite slot, clamp the requested frame to the animation's end, and push
  * the resulting frame to the model. */
 void SpriteSlot::SetAnim(signed char anim, float frame) {
-    if (this->object == 0) {
+    if (object == 0) {
         return;
     }
     this->anim = anim;
-    float t = frame + g_itemDescriptorTable[this->modelIndex].anims[this->anim].start;
-    if (g_itemDescriptorTable[this->modelIndex].anims[this->anim].end < t) {
-        t = g_itemDescriptorTable[this->modelIndex].anims[this->anim].end;
+    float t = frame + g_itemDescriptorTable[modelIndex].anims[this->anim].start;
+    if (g_itemDescriptorTable[modelIndex].anims[this->anim].end < t) {
+        t = g_itemDescriptorTable[modelIndex].anims[this->anim].end;
     }
-    this->state = SPRITE_ANIM_PLAYING;
-    this->frame = t - g_itemDescriptorTable[this->modelIndex].anims[this->anim].start;
-    this->object->SetAnimLoop(GetFrame(), 0, 1.0f, 0.0f, 0.0f);
+    state = SPRITE_ANIM_PLAYING;
+    this->frame = t - g_itemDescriptorTable[modelIndex].anims[this->anim].start;
+    object->SetAnimLoop(GetFrame(), 0, 1.0f, 0.0f, 0.0f);
     ClearAnimSpeed();
 }
 
 /* Frames the animation advances per tick (1 after Init; negative plays it
  * backwards). */
 void SpriteSlot::SetSpeed(float speed) {
-    if (this->object == 0) {
+    if (object == 0) {
         return;
     }
     this->speed = speed;
@@ -353,5 +353,5 @@ void SpriteSlot::SetSpeed(float speed) {
  * itself. It is the last one of the file, and its 0.0f comes first in
  * .sdata2. */
 void SpriteSlot::ClearAnimSpeed() {
-    this->object->SetAnimSpeed(0.0f);
+    object->SetAnimSpeed(0.0f);
 }

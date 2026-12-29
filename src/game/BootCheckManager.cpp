@@ -29,15 +29,15 @@ BootCheckFactory g_bootCheckFactories[BOOTCHECK_COUNT] = {
 };
 }
 inline void BootCheckManager::AddTask(clInterface *task, int kind) {
-    this->entries[this->count].task = task;
-    this->entries[this->count].kind = kind;
-    this->count++;
+    entries[count].task = task;
+    entries[count].kind = kind;
+    count++;
 }
 inline void BootCheckManager::Initialize() {
-    this->count = 0;
-    this->entries = new BootCheckEntry[4];
+    count = 0;
+    entries = new BootCheckEntry[4];
     for (int i = 0; i < 4; i++) {
-        this->entries[i].task = 0;
+        entries[i].task = 0;
     }
 }
 /* Queues the boot checks: the wheel (when fitted), the buttons, the card
@@ -78,12 +78,12 @@ int BootCheckManager::Tick() {
     int state;
     clInterface *task;
 
-    this->frame++;
-    if (this->current >= this->count) {
-        this->linger--;
-        return this->linger <= 0 ? (int)BOOTRUN_DONE : BOOTRUN_RUNNING;
+    frame++;
+    if (current >= count) {
+        linger--;
+        return linger <= 0 ? (int)BOOTRUN_DONE : BOOTRUN_RUNNING;
     }
-    task = this->entries[this->current].task;
+    task = entries[current].task;
     task->state = task->Tick();
     state = task->state;
     if (state == CHECK_OK || state == CHECK_NG || state == CHECK_ABORT) {
@@ -92,9 +92,9 @@ int BootCheckManager::Tick() {
         if (state == CHECK_ABORT) {
             return BOOTRUN_TEST_MODE;
         }
-        this->current++;
-        if (this->current < this->count) {
-            this->entries[this->current].task->Init();
+        current++;
+        if (current < count) {
+            entries[current].task->Init();
         }
     }
     return BOOTRUN_RUNNING;
@@ -111,10 +111,10 @@ inline void nsWakeup::clInterface::Draw() {}
  * for every row. */
 void BootCheckManager::RenderOverlay() {
     static const char spinner[] = "|\\-/";
-    if (this->current < this->count) {
-        clInterface *t = this->entries[this->current].task;
+    if (current < count) {
+        clInterface *t = entries[current].task;
         if (t != 0) {
-            TexMgr_DrawText_Format_Variant2(1, 612.0f, 444.0f, "%c", spinner[(this->frame >> 4) % 4U]);
+            TexMgr_DrawText_Format_Variant2(1, 612.0f, 444.0f, "%c", spinner[(frame >> 4) % 4U]);
             if (t->Ready() == 1) {
                 t->Draw();
                 for (int i = 0; i < 8; i++) {
@@ -125,19 +125,19 @@ void BootCheckManager::RenderOverlay() {
         }
     }
 
-    for (int i = 0; i < this->count; i++) {
-        BootCheckEntry *e = &this->entries[i];
+    for (int i = 0; i < count; i++) {
+        BootCheckEntry *e = &entries[i];
         clInterface *t = e->task;
         const char *desc = g_bootCheckFactories[e->kind].text;
         const char *name = g_bootCheckStateNames[t->state];
-        if (i > this->current) {
+        if (i > current) {
             name = "CHECK";
         }
         TexMgr_DrawText_Format_Variant2(1, 60.0f, 0x3C + i * 0x26, "%s", desc);
         TexMgr_DrawText_Format_Variant2(1, 250.0f, 0x3C + i * 0x26, "%s", name);
         TexMgr_DrawText_Format_Variant2(1, 32.0f, 32.0f, "Device Check");
         TexMgr_DrawText_Format_Variant2(1, 32.0f, 444.0f, "MK2100-1-NA-MPR0-A36");
-        if (i == this->current) {
+        if (i == current) {
             t->Draw();
         }
         for (int j = 0; j < 8; j++) {

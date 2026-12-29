@@ -64,8 +64,8 @@ extern "C" int PreviewLight_Acquire() {
 
 inline void PreviewLight::Free() {
     if (this) {
-        if (this->lobj) {
-            HSD_LObjRemoveAll(this->lobj);
+        if (lobj) {
+            HSD_LObjRemoveAll(lobj);
         }
         delete this;
     }
@@ -85,20 +85,20 @@ PreviewLight *PreviewLight_Get() {
 }
 
 int PreviewLight::Apply() {
-    if (!this->lobj) {
+    if (!lobj) {
         return 0;
     }
-    if (this->active) {
+    if (active) {
         return 1;
     }
     HSD_LObjDeleteCurrentAll(0);
-    HSD_LObjAddCurrent(this->lobj);
-    this->active = 1;
+    HSD_LObjAddCurrent(lobj);
+    active = 1;
     return 1;
 }
 
 void PreviewLight::Deactivate() {
-    if (this->active) {
-        this->active = 0;
+    if (active) {
+        active = 0;
     }
 }

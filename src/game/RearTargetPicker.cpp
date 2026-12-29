@@ -37,19 +37,19 @@ RearTargetPicker::RearTargetPicker(KartDriver *kart) {
 int RearTargetPicker::PickNearest() {
     RearTarget entries[8];
 
-    if (this->kart == 0) {
+    if (kart == 0) {
         return 0;
     }
     for (int i = 0; i < 8; i++) {
-        this->ResetEntry(&entries[i]);
-        if (PMF_IS_SET(this->find)) {
-            PMF_CALL(this, this->find)(RaceSlot_GetDriverPtr(i), &entries[i]);
+        ResetEntry(&entries[i]);
+        if (PMF_IS_SET(find)) {
+            PMF_CALL(this, find)(RaceSlot_GetDriverPtr(i), &entries[i]);
         }
     }
     int best = -1;
     for (int i = 0; i < 8; i++) {
         if (entries[i].side >= 0) {
-            if (i == this->picked) {
+            if (i == picked) {
                 best = i;
                 break;
             }
@@ -61,48 +61,48 @@ int RearTargetPicker::PickNearest() {
         }
     }
     if (best != -1) {
-        if (this->cur.kart == entries[best].kart) {
-            this->cur.repeat++;
+        if (cur.kart == entries[best].kart) {
+            cur.repeat++;
         } else {
-            this->cur.repeat = 1;
+            cur.repeat = 1;
         }
-        this->cur.kart = entries[best].kart;
-        this->cur.distance = entries[best].distance;
-        this->cur.side = entries[best].side;
+        cur.kart = entries[best].kart;
+        cur.distance = entries[best].distance;
+        cur.side = entries[best].side;
     } else {
-        this->ResetEntry(0);
+        ResetEntry(0);
     }
-    this->picked = best;
+    picked = best;
     return 1;
 }
 
 /* 0x8007B468: start over for an item type and choose its range test. */
 void RearTargetPicker::Init(int type) {
-    this->cur.Reset();
+    cur.Reset();
     this->type = type;
-    this->picked = -1;
+    picked = -1;
     switch (this->type) {
     case ITEMTARGET_MELEE:
-        this->find = PMF_OF(&RearTargetPicker::FindMeleeTarget);
+        find = PMF_OF(&RearTargetPicker::FindMeleeTarget);
         break;
     case ITEMTARGET_TONGUE:
-        this->find = PMF_OF(&RearTargetPicker::FindTongueTarget);
+        find = PMF_OF(&RearTargetPicker::FindTongueTarget);
         break;
     case ITEMTARGET_RANGED:
-        this->find = PMF_OF(&RearTargetPicker::FindRangedTarget);
+        find = PMF_OF(&RearTargetPicker::FindRangedTarget);
         break;
     default:
-        PMF_CLEAR(this->find);
+        PMF_CLEAR(find);
         break;
     }
 }
 
 /* 0x8007B44C */
 RearTarget *RearTargetPicker::GetTarget() {
-    if (this->cur.kart == 0) {
+    if (cur.kart == 0) {
         return 0;
     }
-    return &this->cur;
+    return &cur;
 }
 
 /* Where the kart is seen: 0 within `limit` of straight behind, 1 to the

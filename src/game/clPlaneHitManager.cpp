@@ -60,14 +60,14 @@ extern "C" void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
 
 unsigned char clPlaneHitManager::AddFace(const SpecialFaceSource *src) {
     SpecialFaceNative *face = new SpecialFaceNative(src);
-    this->faces.push_back(face);
+    faces.push_back(face);
     return 1;
 }
 
 /* Forwards to Raycast; a function of its own in the binary, which
  * CarBodyDamage.cpp and Terrain.cpp call. */
 unsigned char clPlaneHitManager::RaycastFaces(const Vec *from, const Vec *to, Vec *out, Vec *normal) {
-    return this->Raycast(from, to, out, normal);
+    return Raycast(from, to, out, normal);
 }
 
 FaceRaySegment::~FaceRaySegment() {}
@@ -85,16 +85,16 @@ static void CrossRayEdge(Vec3c &cross, const Vec3c &edge, float dx, float dy, fl
 
 unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, const FaceRaySegment *ray,
                                                 Vec *out, Vec *normal) {
-    if (bounds->minZ > this->maxZ) {
+    if (bounds->minZ > maxZ) {
         return 0;
     }
-    if (bounds->maxZ < this->minZ) {
+    if (bounds->maxZ < minZ) {
         return 0;
     }
-    if (bounds->maxX < this->minX) {
+    if (bounds->maxX < minX) {
         return 0;
     }
-    if (bounds->minX > this->maxX) {
+    if (bounds->minX > maxX) {
         return 0;
     }
     float normalX = this->normal.x, normalY = this->normal.y, normalZ = this->normal.z;
@@ -104,16 +104,16 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     float startY = ray->endpoints[0].y, startZ = ray->endpoints[0].z;
     Vec3c a;
     a.Set(ray->endpoints[0].x, startY, startZ);
-    a.x -= this->source.vertices[0].x;
-    a.y -= this->source.vertices[0].y;
-    a.z -= this->source.vertices[0].z;
+    a.x -= source.vertices[0].x;
+    a.y -= source.vertices[0].y;
+    a.z -= source.vertices[0].z;
     float endY = ray->endpoints[1].y, endZ = ray->endpoints[1].z;
     Vec3c b;
     b.Set(ray->endpoints[1].x, endY, endZ);
 
-    b.x -= this->source.vertices[0].x;
-    b.y -= this->source.vertices[0].y;
-    b.z -= this->source.vertices[0].z;
+    b.x -= source.vertices[0].x;
+    b.y -= source.vertices[0].y;
+    b.z -= source.vertices[0].z;
     float ax = a.x * normalX, ay = a.y * normalY, az = a.z * normalZ;
     float bx = b.x * normalX, by = b.y * normalY, bz = b.z * normalZ;
     float da = az + (ax + ay), db = bz + (bx + by);
@@ -123,9 +123,9 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     if (da < 0.0f && db < 0.0f) {
         return 0;
     }
-    int count = this->source.count;
+    int count = source.count;
     while (count-- > 0) {
-        const Vec *vertex = &this->source.vertices[count];
+        const Vec *vertex = &source.vertices[count];
         float originY, originZ, dirX;
         float dirZ = ray->delta.z;
         dirX = ray->delta.x;
@@ -133,7 +133,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
         originZ = ray->endpoints[0].z;
         originY = ray->endpoints[0].y;
         Vec3c cross;
-        CrossRayEdge(cross, this->edges[count], dirX, dirY, dirZ);
+        CrossRayEdge(cross, edges[count], dirX, dirY, dirZ);
         Vec3c relative;
         relative.Set(ray->endpoints[0].x, originY, originZ);
         relative.Sub(*vertex);
@@ -162,7 +162,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     float planeX = nx * origin.x;
     float planeY = ny * origin.y;
     float planeZ = nz * origin.z;
-    reciprocal *= -(planeZ + (planeX + planeY) - this->distance);
+    reciprocal *= -(planeZ + (planeX + planeY) - distance);
     Vec3c offset;
     float offsetY = ray->delta.y;
     float offsetX = ray->delta.x;
@@ -227,8 +227,8 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
     bounds.maxZ = maxZ;
     bounds.minX = minX;
     bounds.maxX = maxX;
-    SpecialFaceNative **p = this->faces.begin();
-    int count = this->faces.size();
+    SpecialFaceNative **p = faces.begin();
+    int count = faces.size();
     while (count-- > 0) {
         if (*p && (*p)->RaycastSegment(&bounds, &ray, out, normal) == 1) {
             return 1;

@@ -858,21 +858,21 @@ unsigned char clHidaka_test02::Update() {
 /* Read pad 0 into this frame's button flags (quit, next, save, inc/dec,
  * pitch, zoom) and stick values. */
 void clHidaka_test02::PollInput() {
-    this->quit = 0;
-    this->next = 0;
-    this->save = 0;
-    this->inc = 0;
-    this->dec = 0;
-    this->pitchInc = 0;
-    this->pitchDec = 0;
-    this->zoomInc = 0;
-    this->zoomDec = 0;
-    this->yawP = 0.0f;
-    this->yawN = 0.0f;
-    this->pitchP = 0.0f;
-    this->pitchN = 0.0f;
-    this->zoomP = 0.0f;
-    this->zoomN = 0.0f;
+    quit = 0;
+    next = 0;
+    save = 0;
+    inc = 0;
+    dec = 0;
+    pitchInc = 0;
+    pitchDec = 0;
+    zoomInc = 0;
+    zoomDec = 0;
+    yawP = 0.0f;
+    yawN = 0.0f;
+    pitchP = 0.0f;
+    pitchN = 0.0f;
+    zoomP = 0.0f;
+    zoomN = 0.0f;
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
     float x = pad->GetSteering();
     float y = pad->GetBrake();
@@ -911,41 +911,41 @@ void clHidaka_test02::PollInput() {
     }
     if (useZ) {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            this->zoomInc = 1;
+            zoomInc = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            this->zoomDec = 1;
+            zoomDec = 1;
         }
-        this->zoomP = vn;
-        this->zoomN = vp;
+        zoomP = vn;
+        zoomN = vp;
     } else if (useY) {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            this->pitchInc = 1;
+            pitchInc = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            this->pitchDec = 1;
+            pitchDec = 1;
         }
-        this->pitchP = vn;
-        this->pitchN = vp;
+        pitchP = vn;
+        pitchN = vp;
     } else {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            this->inc = 1;
+            inc = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            this->dec = 1;
+            dec = 1;
         }
-        this->yawP = vn;
-        this->yawN = vp;
+        yawP = vn;
+        yawN = vp;
     }
     if (pad->IsPressed(INPUT_ITEM) == 1) {
         if (pad->IsHeld(INPUT_ACCEL) == 1 && pad->IsHeld(INPUT_BRAKE) == 1) {
-            this->save = 1;
+            save = 1;
         } else {
-            this->next = 1;
+            next = 1;
         }
     }
     if (pad->IsPressed(INPUT_CANCEL) == 1) {
-        this->quit = 1;
+        quit = 1;
     }
 }
 
@@ -955,44 +955,44 @@ void clHidaka_test02::PollInput() {
 void clHidaka_test02::SelectStage() {
     int row;
 
-    if (this->next) {
-        this->sel = (this->sel + 1) % 4;
+    if (next) {
+        sel = (sel + 1) % 4;
     }
-    if (this->inc) {
-        switch (this->sel) {
+    if (inc) {
+        switch (sel) {
         case 0:
-            this->cup = (this->cup + 8) % 9;
+            cup = (cup + 8) % 9;
             break;
         case 1:
-            this->lr = (this->lr + 1) % 2;
+            lr = (lr + 1) % 2;
             break;
         case 2:
-            this->rev = (this->rev + 1) % 2;
+            rev = (rev + 1) % 2;
             break;
         case 3:
-            this->variant = (this->variant + 3) % 4;
+            variant = (variant + 3) % 4;
             break;
         }
-    } else if (this->dec) {
-        switch (this->sel) {
+    } else if (dec) {
+        switch (sel) {
         case 0:
-            this->cup = (this->cup + 10) % 9;
+            cup = (cup + 10) % 9;
             break;
         case 1:
-            this->lr = (this->lr + 3) % 2;
+            lr = (lr + 3) % 2;
             break;
         case 2:
-            this->rev = (this->rev + 3) % 2;
+            rev = (rev + 3) % 2;
             break;
         case 3:
-            this->variant = (this->variant + 5) % 4;
+            variant = (variant + 5) % 4;
             break;
         }
     }
     row = 0;
     OverlayText(2, 0, row++, "[select]");
-    OverlayText(2, 0, this->sel + 1, ">>");
-    switch (this->cup) {
+    OverlayText(2, 0, sel + 1, ">>");
+    switch (cup) {
     case CUP_TEST:
         OverlayText(2, 2, row++, "stage:TEST");
         break;
@@ -1021,7 +1021,7 @@ void clHidaka_test02::SelectStage() {
         OverlayText(2, 2, row++, "stage:DN_STADIUM");
         break;
     }
-    switch (this->lr) {
+    switch (lr) {
     case 0:
         OverlayText(2, 2, row++, "type:SHORT");
         break;
@@ -1029,7 +1029,7 @@ void clHidaka_test02::SelectStage() {
         OverlayText(2, 2, row++, "type:LONG");
         break;
     }
-    switch (this->rev) {
+    switch (rev) {
     case 0:
         OverlayText(2, 2, row++, "direction:STRAIGHT");
         break;
@@ -1037,7 +1037,7 @@ void clHidaka_test02::SelectStage() {
         OverlayText(2, 2, row++, "direction:REVERSE");
         break;
     }
-    switch (this->variant) {
+    switch (variant) {
     case 0:
         OverlayText(2, 2, row, "timezone:DAYTIME");
         break;
@@ -1051,9 +1051,9 @@ void clHidaka_test02::SelectStage() {
         OverlayText(2, 2, row, "timezone:MIDNIGHT");
         break;
     }
-    if (this->quit) {
-        this->state = 1;
-        this->inited = 0;
+    if (quit) {
+        state = 1;
+        inited = 0;
     }
 }
 
@@ -1063,58 +1063,58 @@ void clHidaka_test02::SelectStage() {
  * `save` flies the camera between a and b in 120 frames and comes back. `quit`
  * frees it all and returns to the [select] page. */
 void clHidaka_test02::UpdateCamera() {
-    if (this->inited == 0) {
-        g_cupId = this->cup;
-        g_longRoundFlag = this->lr;
-        SetReverseRoundFlag(this->rev);
-        g_courseVariantIdx = this->variant;
-        this->env = new CourseEnvironment;
-        this->scene = new clCamera(GetKartModelNameEntry(0, -1)->full);
-        GetStartPosition(0, &this->pos.x, &this->pos.y, &this->pos.z);
-        this->pos.y += 20.0f;
-        this->yaw = 0.017453289f * GetCourseStartYaw();
-        this->pitch = 0.0f;
-        this->dist = 100.0f;
-        OrbitOffset(&this->target, this, this->dist);
-        Vec3_Add_DestFirst(&this->target, &this->pos, &this->target);
-        this->obj = new clNormal3D(g_itemDescriptorTable[ITEMMODEL_IT_S_00_POWER_ESA].model, 1);
-        this->mode = MODE_MOVE_ALL;
-        Vec3_Copy(&this->c, &this->target);
-        Vec3_Copy(&this->a, &this->pos);
-        Vec3_Copy(&this->b, &this->pos);
+    if (inited == 0) {
+        g_cupId = cup;
+        g_longRoundFlag = lr;
+        SetReverseRoundFlag(rev);
+        g_courseVariantIdx = variant;
+        env = new CourseEnvironment;
+        scene = new clCamera(GetKartModelNameEntry(0, -1)->full);
+        GetStartPosition(0, &pos.x, &pos.y, &pos.z);
+        pos.y += 20.0f;
+        yaw = 0.017453289f * GetCourseStartYaw();
+        pitch = 0.0f;
+        dist = 100.0f;
+        OrbitOffset(&target, this, dist);
+        Vec3_Add_DestFirst(&target, &pos, &target);
+        obj = new clNormal3D(g_itemDescriptorTable[ITEMMODEL_IT_S_00_POWER_ESA].model, 1);
+        mode = MODE_MOVE_ALL;
+        Vec3_Copy(&c, &target);
+        Vec3_Copy(&a, &pos);
+        Vec3_Copy(&b, &pos);
         clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
-        this->inited = 1;
+        inited = 1;
     }
-    if (this->next) {
-        this->mode = (this->mode + 1) % 4;
-        if (this->mode == MODE_MOVE_START) {
-            Vec3_Copy(&this->pos, &this->a);
+    if (next) {
+        mode = (mode + 1) % 4;
+        if (mode == MODE_MOVE_START) {
+            Vec3_Copy(&pos, &a);
         }
-        if (this->mode == MODE_MOVE_END) {
-            Vec3_Copy(&this->pos, &this->b);
+        if (mode == MODE_MOVE_END) {
+            Vec3_Copy(&pos, &b);
         }
-        this->yaw = Vec3_HorizontalYawTo(&this->pos, &this->target);
-        this->pitch = Vec3_PitchTo(&this->pos, &this->target);
-        this->dist = Vec3_DistanceSqrt(&this->pos, &this->target);
+        yaw = Vec3_HorizontalYawTo(&pos, &target);
+        pitch = Vec3_PitchTo(&pos, &target);
+        dist = Vec3_DistanceSqrt(&pos, &target);
     }
-    switch (this->mode) {
+    switch (mode) {
     case MODE_MOVE_ALL: {
         int changed = TurnYawPitch();
-        if (0.1f < this->zoomP || 0.1f < this->zoomN) {
+        if (0.1f < zoomP || 0.1f < zoomN) {
             Vec v;
-            OrbitOffset(&v, this, 3.0f * this->zoomP);
-            Vec3_Add_DestFirst(&this->pos, &this->pos, &v);
-            OrbitOffset(&v, this, -3.0f * this->zoomN);
-            Vec3_Add_DestFirst(&this->pos, &this->pos, &v);
+            OrbitOffset(&v, this, 3.0f * zoomP);
+            Vec3_Add_DestFirst(&pos, &pos, &v);
+            OrbitOffset(&v, this, -3.0f * zoomN);
+            Vec3_Add_DestFirst(&pos, &pos, &v);
             changed = 1;
         }
         if (changed) {
             Vec v;
-            OrbitOffset(&v, this, this->dist);
-            Vec3_Add_DestFirst(&this->target, &this->pos, &v);
-            Vec3_Copy(&this->c, &this->target);
-            Vec3_Copy(&this->a, &this->pos);
-            Vec3_Copy(&this->b, &this->pos);
+            OrbitOffset(&v, this, dist);
+            Vec3_Add_DestFirst(&target, &pos, &v);
+            Vec3_Copy(&c, &target);
+            Vec3_Copy(&a, &pos);
+            Vec3_Copy(&b, &pos);
         }
         break;
     }
@@ -1122,9 +1122,9 @@ void clHidaka_test02::UpdateCamera() {
         int changed = Zoom(TurnYawPitch());
         if (changed) {
             Vec v;
-            OrbitOffset(&v, this, this->dist);
-            Vec3_Add_DestFirst(&this->target, &this->pos, &v);
-            Vec3_Copy(&this->c, &this->target);
+            OrbitOffset(&v, this, dist);
+            Vec3_Add_DestFirst(&target, &pos, &v);
+            Vec3_Copy(&c, &target);
         }
         break;
     }
@@ -1133,35 +1133,35 @@ void clHidaka_test02::UpdateCamera() {
         int changed = Zoom(TurnYawPitch());
         if (changed) {
             Vec v;
-            OrbitOffset(&v, this, this->dist);
-            Vec3_Subtract_DestFirst(&this->pos, &this->target, &v);
-            if (this->mode == MODE_MOVE_START) {
-                Vec3_Copy(&this->a, &this->pos);
+            OrbitOffset(&v, this, dist);
+            Vec3_Subtract_DestFirst(&pos, &target, &v);
+            if (mode == MODE_MOVE_START) {
+                Vec3_Copy(&a, &pos);
             } else {
-                Vec3_Copy(&this->b, &this->pos);
+                Vec3_Copy(&b, &pos);
             }
         }
         break;
     }
     case MODE_TEST: {
-        Vec3_Lerp(&this->pos, this->b, this->a, this->t);
-        this->t += 0.008333334f;
-        if (1.0f < this->t) {
-            this->mode = this->savedMode;
-            Vec3_Copy(&this->pos, &this->saved);
+        Vec3_Lerp(&pos, b, a, t);
+        t += 0.008333334f;
+        if (1.0f < t) {
+            mode = savedMode;
+            Vec3_Copy(&pos, &saved);
         }
         break;
     }
     }
-    if (this->mode != MODE_TEST && this->save) {
-        this->savedMode = this->mode;
-        Vec3_Copy(&this->saved, &this->pos);
-        this->mode = MODE_TEST;
-        this->t = 0.0f;
+    if (mode != MODE_TEST && save) {
+        savedMode = mode;
+        Vec3_Copy(&saved, &pos);
+        mode = MODE_TEST;
+        t = 0.0f;
     }
     int row = 0;
     OverlayText(2, 0, row++, "[viewer]");
-    switch (this->mode) {
+    switch (mode) {
     case MODE_MOVE_ALL:
         OverlayText(2, 0, row++, "move all");
         break;
@@ -1179,27 +1179,27 @@ void clHidaka_test02::UpdateCamera() {
         break;
     }
     row++;
-    OverlayText(2, 0, row++, "target:%f, %f, %f", this->c.x, this->c.y, this->c.z);
-    OverlayText(2, 0, row++, " start:%f, %f, %f", this->a.x, this->a.y, this->a.z);
-    OverlayText(2, 0, row, "   end:%f, %f, %f", this->b.x, this->b.y, this->b.z);
+    OverlayText(2, 0, row++, "target:%f, %f, %f", c.x, c.y, c.z);
+    OverlayText(2, 0, row++, " start:%f, %f, %f", a.x, a.y, a.z);
+    OverlayText(2, 0, row, "   end:%f, %f, %f", b.x, b.y, b.z);
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_SERVICE)) {
-        DebugPrintf("\t%f, %f, %f, %f\n\n", this->c.x, this->c.z, this->a.x, this->a.z);
+        DebugPrintf("\t%f, %f, %f, %f\n\n", c.x, c.z, a.x, a.z);
     }
-    this->scene->SetEyePosition(&this->pos);
-    this->scene->SetInterest(&this->target);
-    SetCourseScene3D(this->scene);
+    scene->SetEyePosition(&pos);
+    scene->SetInterest(&target);
+    SetCourseScene3D(scene);
     teSingleton<clItemBoxManager>::GetInstance()->Update();
-    this->env->UpdateAndCullZones_Timed();
-    if (this->quit) {
+    env->UpdateAndCullZones_Timed();
+    if (quit) {
         teSingleton<clItemBoxManager>::DeleteInstance();
-        delete this->env;
-        this->env = 0;
-        delete this->scene;
-        this->scene = 0;
-        delete this->obj;
-        this->obj = 0;
-        this->state = 0;
-        this->inited = 0;
+        delete env;
+        env = 0;
+        delete scene;
+        scene = 0;
+        delete obj;
+        obj = 0;
+        state = 0;
+        inited = 0;
     }
 }
 

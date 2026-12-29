@@ -12065,6 +12065,11 @@ constructor) and resultscene's ResultParamsSprite with the dol unchanged.
   Slot_InitItem), clDrawMan_EndFrame_NoOp, CardRw_IsOn, and the asm-held
   clNormal3D RequestJoints/AnimateJoints and Car_ScaleSpeed.
 
+- `python3 -I tools/helpers/drop_this.py [--write] files`: in member
+  definitions, `this->x` becomes `x` unless the function also names a
+  bare `x` (parameter, local, global, call). 12-29 (lane 1): about 4900
+  in 66 files, main.dol and patch dry-runs unchanged.
+
 ## Free functions left as they are, and why (lane 2, 12-23)
 
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the

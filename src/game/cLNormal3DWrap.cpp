@@ -260,19 +260,19 @@ cLNormal3DWrap_Slot *clNormal3DNodeManager::AcquireSlot(int index, unsigned char
         return 0;
     }
     archive = g_effectModelTable[index].archive;
-    if (this->m_handles[index]->GetInstance() != 0) {
-        slot = this->PopFreeSlot();
+    if (m_handles[index]->GetInstance() != 0) {
+        slot = PopFreeSlot();
         if (slot == 0) {
             return 0;
         }
-        this->m_handles[index]->IncRefcount();
-        slot->Activate(this->m_handles[index], index);
+        m_handles[index]->IncRefcount();
+        slot->Activate(m_handles[index], index);
         return slot;
     }
-    this->m_handles[index]->SetInstance(new clNormal3D(archive, flags));
-    this->m_handles[index]->IncRefcount();
-    slot = this->PopFreeSlot();
-    slot->Activate(this->m_handles[index], index);
+    m_handles[index]->SetInstance(new clNormal3D(archive, flags));
+    m_handles[index]->IncRefcount();
+    slot = PopFreeSlot();
+    slot->Activate(m_handles[index], index);
     return slot;
 }
 
@@ -280,9 +280,9 @@ void clNormal3DNodeManager::ReleaseSlot(cLNormal3DWrap_Slot *slot) {
     if (slot != 0) {
         slot->model->GetArchive();
         slot->Deactivate();
-        if (this->m_freeCount < 0x200) {
-            this->m_freeList[this->m_freeCount] = slot;
-            this->m_freeCount++;
+        if (m_freeCount < 0x200) {
+            m_freeList[m_freeCount] = slot;
+            m_freeCount++;
         }
     }
 }

@@ -56,33 +56,33 @@ JyugemuReverseFlag::~JyugemuReverseFlag() {
 int JyugemuReverseFlag::Tick() {
     float(*matrix)[4];
     Vec target, eye, direction;
-    if (!this->model) {
+    if (!model) {
         return 0;
     }
-    if (!this->driver) {
+    if (!driver) {
         return 0;
     }
     if (!g_jyugemuReverseFlagEnabled) {
         return 0;
     }
-    if (this->state == 1) {
-        if (this->phase > 0.0f) {
-            if ((this->phase -= 0.018f) < 0.0f) {
-                this->phase = 0.0f;
+    if (state == 1) {
+        if (phase > 0.0f) {
+            if ((phase -= 0.018f) < 0.0f) {
+                phase = 0.0f;
             }
         }
     } else {
-        if (this->phase < 1.0f) {
-            if ((this->phase += 0.012f) > 1.0f) {
-                this->phase = 1.0f;
+        if (phase < 1.0f) {
+            if ((phase += 0.012f) > 1.0f) {
+                phase = 1.0f;
             }
         }
     }
-    float bob = 40.0f * sinf(this->phase);
-    matrix = this->driver->GetKartRootMtx();
-    HSD_JObjSetTranslateX(this->model->GetRootJObj(), matrix[0][3]);
-    HSD_JObjSetTranslateY(this->model->GetRootJObj(), 28.0f + matrix[1][3] + bob);
-    HSD_JObjSetTranslateZ(this->model->GetRootJObj(), matrix[2][3]);
+    float bob = 40.0f * sinf(phase);
+    matrix = driver->GetKartRootMtx();
+    HSD_JObjSetTranslateX(model->GetRootJObj(), matrix[0][3]);
+    HSD_JObjSetTranslateY(model->GetRootJObj(), 28.0f + matrix[1][3] + bob);
+    HSD_JObjSetTranslateZ(model->GetRootJObj(), matrix[2][3]);
     clCamera *camera = GetCourseScene3D();
     if (camera) {
         camera->GetEyePosition(&eye);
@@ -90,10 +90,10 @@ int JyugemuReverseFlag::Tick() {
         PSVECSubtract(&target, &eye, &direction);
         direction.y = 0.0f;
         PSVECNormalize(&direction, &direction);
-        HSD_JObjSetRotationY(this->model->GetRootJObj(), 3.1415927f + atan2f(direction.x, direction.z));
+        HSD_JObjSetRotationY(model->GetRootJObj(), 3.1415927f + atan2f(direction.x, direction.z));
     }
-    this->model->Exec();
-    this->model->DriveAnimMatrix();
+    model->Exec();
+    model->DriveAnimMatrix();
     return 1;
 }
 
@@ -103,7 +103,7 @@ int JyugemuReverseFlag::Render() {
     if (model == 0) {
         return 0;
     }
-    if (this->phase >= 1.0f) {
+    if (phase >= 1.0f) {
         return 0;
     }
     if (g_jyugemuReverseFlagEnabled == 0) {
@@ -118,13 +118,13 @@ int JyugemuReverseFlag::Render() {
  * once. */
 void JyugemuReverseFlag::SetReversing(unsigned char reversing) {
     if (reversing == 1) {
-        if (--this->timer <= 0) {
+        if (--timer <= 0) {
             /* transition now */
         } else {
             return;
         }
     } else {
-        this->timer = 180;
+        timer = 180;
     }
 
     if (reversing == 1) {
@@ -132,5 +132,5 @@ void JyugemuReverseFlag::SetReversing(unsigned char reversing) {
     } else {
         RaceSound_SetReverseWarning(0);
     }
-    this->state = reversing;
+    state = reversing;
 }

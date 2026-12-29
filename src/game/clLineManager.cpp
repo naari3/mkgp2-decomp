@@ -60,7 +60,7 @@ int clLineManager::ResolveByKey(const Waypoint *path) {
     Waypoint **keys = this->keys;
     for (int i = 0; keys[i] != 0; i++) {
         if (keys[i] == path) {
-            return this->values[i];
+            return values[i];
         }
     }
     return -1;

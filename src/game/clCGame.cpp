@@ -678,12 +678,12 @@ void clCGame::SaveResult(int coins, unsigned int won) { /* SaveResult__7clCGameF
 
 unsigned char clCGame::HandleBrakeInput(bool brake) { /* HandleBrakeInput__7clCGameFb */
     if (!brake || g_ccClass == CCCLASS_150) {
-        this->brakeHoldTime = 0.0f;
+        brakeHoldTime = 0.0f;
         return 0;
     }
-    this->brakeHoldTime += 0.016666668f;
-    if (this->brakeHoldTime >= 4.0f) {
-        this->brakeHoldTime = 4.0f;
+    brakeHoldTime += 0.016666668f;
+    if (brakeHoldTime >= 4.0f) {
+        brakeHoldTime = 4.0f;
         return 1;
     }
     return 0;

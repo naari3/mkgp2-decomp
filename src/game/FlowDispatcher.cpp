@@ -346,7 +346,7 @@ void FlowDispatcher::TransitionTo(int index) {
     if (index == FLOWJUMP_MENU) {
         DebugPrintf("return main menu\n");
         currentIndex = FLOWJUMP_MENU;
-        current = this->menu;
+        current = menu;
     } else {
         if (index == FLOWJUMP_NEXT) {
             int next = currentIndex + 1;
