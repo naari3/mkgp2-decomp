@@ -1684,7 +1684,7 @@ void KartFx_Mud_Update(DrawEffect *self)
     }
 
     if (self->work.timers[0] == 0) {
-        if (self->FadeStep(0.060000002f)) {
+        if (self->FadeStep(0.6f / 10.0f)) {
             self->Free();
             return;
         }
@@ -2928,7 +2928,7 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN: break;
     }
     if (self->work.timers[0] == 0) {
-        if (self->FadeStepToZero(0.015000001f)) {
+        if (self->FadeStepToZero(0.3f / 20.0f)) {
             self->Free();
             return;
         }

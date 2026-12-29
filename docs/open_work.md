@@ -212,7 +212,7 @@ agreed yet.
 | unused locals / file constants (clang) | 73 / 39 | lane 1 |
 | one-statement scope blocks `{ f(); }` | 20 in 9 | asm thread (match forms) |
 | module state as prefixed globals (Tachometer 33, CourseEnvironment zone objects 36) | 2 files | lane 1 |
-| float literals like `1.3000001f` in code | 12 in 7 | asm thread |
+| float literals like `1.8000001f` in code | 6 in 6 | asm thread |
 | non-void function returning nothing (clang -Wreturn-type) | 11 | lane 1 |
 | the same test nested twice (an inline written out) | 3 in 2 | lane 1 |
 

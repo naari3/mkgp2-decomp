@@ -14963,8 +14963,11 @@ them out.
 A constant that is a digit off is usually a product: 0.017453289 is
 `DEG_TO_RAD(1)`, 0.010471974 `DEG_TO_RAD(0.6f)`, 0.2617993298918009
 `DEG_TO_RAD(15.0)`, 0.006283186 `0.001f * MTXDegToRad(360.0f)`, 1.8199999
-`0.7f * 2.6f`. Still open, because several products fit: 1.3000001, 1.8000001,
-0.060000002, 0.015000001, 0.42000002, 0.59999996, 0.78999996.
+`0.7f * 2.6f`. A step per frame is often a range over a number of frames that
+the same code names: 0.060000002 is `0.6f / 10.0f` (the alpha was raised to
+0.6), 0.015000001 `0.3f / 20.0f`, 1.3000001 `78.0f * (1.0f / 60.0f)` (78 frames
+of animation; `78.0f / 60.0f` rounds differently). Still open, because several
+products fit: 1.8000001, 0.072000004, 0.42000002, 0.59999996, 0.78999996.
 `t * (b - a) + a` is `Lerp(a, b, t)` of game/Lerp.h, whose ends are references;
 `a * (1.0f - t) + b * t` is `Blend`, whose ends are values. Two constants
 subtracted in a formula, `-hw - hw`, were the sign of such a call. A list of

@@ -742,7 +742,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
         } else {
             e->sprite.SetAnim(0);
         }
-        e->sprite.SetSpeed(1.3000001f);
+        e->sprite.SetSpeed(78.0f * (1.0f / 60.0f));
         e->sprite.animated = 0;
         e->common.frame = 0.0f;
         e->state = ITEM_STATE_ACTIVE;
@@ -816,8 +816,8 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
         if (39.0f < x) {
             t -= 39.0f;
         }
-        if (Math_FAbs(10.0f - t) < 1.3000001f) {
-            if (Math_FAbs(b - (1.3000001f + t)) < 1.3000001f) {
+        if (Math_FAbs(10.0f - t) < 78.0f * (1.0f / 60.0f)) {
+            if (Math_FAbs(b - (78.0f * (1.0f / 60.0f) + t)) < 78.0f * (1.0f / 60.0f)) {
                 item->sprite.SetAnim(item->sprite.anim, a);
                 item->sprite.SetSpeed(0.0f);
             } else {
@@ -825,7 +825,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
                 item->sprite.SetSpeed(0.0f);
             }
         } else {
-            item->sprite.SetSpeed(1.3000001f);
+            item->sprite.SetSpeed(78.0f * (1.0f / 60.0f));
         }
         item->common.frame = frame;
     }
