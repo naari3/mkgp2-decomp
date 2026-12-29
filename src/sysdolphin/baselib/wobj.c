@@ -60,10 +60,10 @@ static void WObjUpdateFunc(void* obj, enum_t type, HSD_ObjData* val)
                 val->fv = 1.0;
             }
 
-            HSD_ASSERT(0x98, wobj->aobj);
+            HSD_ASSERT(152, wobj->aobj);
             jp = wobj->aobj->jobj;
-            HSD_ASSERT(0x9A, jp);
-            HSD_ASSERT(0x9B, jp->u.spline);
+            HSD_ASSERT(154, jp);
+            HSD_ASSERT(155, jp->u.spline);
 
             splArcLengthPoint(&p, jp->u.spline, val->fv);
             HSD_WObjSetPosition(wobj, &p);
@@ -141,7 +141,7 @@ HSD_WObj* HSD_WObjLoadDesc(HSD_WObjDesc* desc)
             wobj = HSD_WObjAlloc();
         } else {
             wobj = hsdNew(info);
-            HSD_ASSERT(0x104, wobj);
+            HSD_ASSERT(260, wobj);
         }
         HSD_WOBJ_METHOD(wobj)->load(wobj, desc);
         return wobj;
@@ -236,7 +236,7 @@ HSD_WObj* HSD_WObjAlloc(void)
 {
     HSD_WObj* wobj =
         hsdNew(default_class ? default_class : &hsdWObj.parent.parent);
-    HSD_ASSERT(0x257, wobj);
+    HSD_ASSERT(599, wobj);
     return wobj;
 }
 

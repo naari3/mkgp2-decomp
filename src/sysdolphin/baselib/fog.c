@@ -131,14 +131,14 @@ void HSD_FogSet(HSD_Fog* fog)
 HSD_Fog* HSD_FogAlloc(void)
 {
     HSD_Fog* fog = hsdNew(HSD_OBJECT_INFO(&hsdFog));
-    HSD_ASSERT(0xA1, fog);
+    HSD_ASSERT(161, fog);
     return fog;
 }
 
 HSD_Fog* HSD_FogLoadDesc(HSD_FogDesc* desc)
 {
     HSD_Fog* fog = HSD_FogAlloc();
-    HSD_ASSERT(0xAE, fog);
+    HSD_ASSERT(174, fog);
     HSD_FogInit(fog, desc);
     if (desc->fogadjdesc != NULL) {
         fog->fog_adj = HSD_FogAdjLoadDesc(desc->fogadjdesc);
@@ -171,14 +171,14 @@ void HSD_FogInit(HSD_Fog* fog, HSD_FogDesc* desc)
 HSD_FogAdj* HSD_FogAdjAlloc(void)
 {
     HSD_FogAdj* adj = hsdNew(&hsdFogAdj);
-    HSD_ASSERT(0xF9, adj);
+    HSD_ASSERT(249, adj);
     return adj;
 }
 
 HSD_FogAdj* HSD_FogAdjLoadDesc(HSD_FogAdjDesc* desc)
 {
     HSD_FogAdj* adj = HSD_FogAdjAlloc();
-    HSD_ASSERT(0x109, adj);
+    HSD_ASSERT(265, adj);
     HSD_FogAdjInit(adj, desc);
     return adj;
 }

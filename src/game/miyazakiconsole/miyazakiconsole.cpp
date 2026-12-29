@@ -85,7 +85,7 @@ void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     va_start(ap, fmt);
     int n = vsprintf(g_dbgConsolePrintBuf, fmt, ap);
     if (n >= 0x100) {
-        OSPanic(__FILE__, 0x4c, "buffer over!!\n");
+        OSPanic(__FILE__, 76, "buffer over!!\n");
     }
     Console_PutRow(g_dbgConsoleBuf + y * g_dbgConsoleCols, x, g_dbgConsolePrintBuf, n);
 }

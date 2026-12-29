@@ -218,7 +218,7 @@ static s32 parseWait(u8** adp)
 static u32 FObjLoadWait(HSD_FObj* fobj)
 {
     u32 st = HSD_FObjGetState(fobj);
-    HSD_ASSERT(0x170, st == FOBJ_LOAD_WAIT);
+    HSD_ASSERT(368, st == FOBJ_LOAD_WAIT);
 
     if ((unsigned) (fobj->ad - fobj->ad_head) >= fobj->length) {
         return 6;
@@ -232,7 +232,7 @@ static u32 FObjLoadWait(HSD_FObj* fobj)
 static u32 FObjAnimCON(HSD_FObj* fobj)
 {
     u32 st = HSD_FObjGetState(fobj);
-    HSD_ASSERT(0x183, st == FOBJ_LOAD_DATA0 || st == FOBJ_LOAD_DATA);
+    HSD_ASSERT(387, st == FOBJ_LOAD_DATA0 || st == FOBJ_LOAD_DATA);
 
     fobj->p0 = fobj->p1;
     fobj->p1 = parseFloat(&fobj->ad, fobj->frac_value);
@@ -247,7 +247,7 @@ static u32 FObjAnimCON(HSD_FObj* fobj)
 static u32 FObjAnimLinear(HSD_FObj* fobj)
 {
     u32 st = HSD_FObjGetState(fobj);
-    HSD_ASSERT(0x197, st == FOBJ_LOAD_DATA0 || st == FOBJ_LOAD_DATA);
+    HSD_ASSERT(407, st == FOBJ_LOAD_DATA0 || st == FOBJ_LOAD_DATA);
 
     fobj->p0 = fobj->p1;
     fobj->p1 = parseFloat(&fobj->ad, fobj->frac_value);
@@ -262,7 +262,7 @@ static u32 FObjAnimLinear(HSD_FObj* fobj)
 static u32 FObjAnimSPL0(HSD_FObj* fobj)
 {
     u32 st = HSD_FObjGetState(fobj);
-    HSD_ASSERT(0x1AB, st == FOBJ_LOAD_DATA0 || st == FOBJ_LOAD_DATA);
+    HSD_ASSERT(427, st == FOBJ_LOAD_DATA0 || st == FOBJ_LOAD_DATA);
 
     fobj->p0 = fobj->p1;
     fobj->d0 = fobj->d1;
@@ -275,7 +275,7 @@ static u32 FObjAnimSPL0(HSD_FObj* fobj)
 static u32 FObjAnimSPL(HSD_FObj* fobj)
 {
     u32 st = HSD_FObjGetState(fobj);
-    HSD_ASSERT(0x1BD, st == FOBJ_LOAD_DATA0 || st == FOBJ_LOAD_DATA);
+    HSD_ASSERT(445, st == FOBJ_LOAD_DATA0 || st == FOBJ_LOAD_DATA);
 
     fobj->p0 = fobj->p1;
     fobj->p1 = parseFloat(&fobj->ad, fobj->frac_value);
@@ -288,7 +288,7 @@ static u32 FObjAnimSPL(HSD_FObj* fobj)
 static u32 FObjAnimSLP(HSD_FObj* fobj)
 {
     u32 st = HSD_FObjGetState(fobj);
-    HSD_ASSERT(0x1D0, st == FOBJ_LOAD_DATA0 || st == FOBJ_LOAD_DATA);
+    HSD_ASSERT(464, st == FOBJ_LOAD_DATA0 || st == FOBJ_LOAD_DATA);
 
     fobj->d0 = fobj->d1;
     fobj->d1 = parseFloat(&fobj->ad, fobj->frac_slope);
@@ -299,7 +299,7 @@ static u32 FObjAnimSLP(HSD_FObj* fobj)
 static u32 FObjAnimKey(HSD_FObj* fobj)
 {
     u32 st = HSD_FObjGetState(fobj);
-    HSD_ASSERT(0x1ED, st == FOBJ_LOAD_DATA0 || st == FOBJ_LOAD_DATA);
+    HSD_ASSERT(493, st == FOBJ_LOAD_DATA0 || st == FOBJ_LOAD_DATA);
 
     FObjLaunchKeyData(fobj);
     fobj->p1 = parseFloat(&fobj->ad, fobj->frac_value);
@@ -520,7 +520,7 @@ HSD_FObj* HSD_FObjLoadDesc(HSD_FObjDesc* desc)
 HSD_FObj* HSD_FObjAlloc(void)
 {
     HSD_FObj* new = HSD_ObjAlloc(HSD_FObjGetAllocData());
-    HSD_ASSERT(0x324, new);
+    HSD_ASSERT(804, new);
     memset(new, 0, sizeof(HSD_FObj));
     return new;
 }
