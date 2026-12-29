@@ -163,6 +163,13 @@ public:
     }
 };
 
+static inline void PlaceJoint(HSD_JObj *&jobj, const ModelParam *&param) {
+    HSD_JObjSetTranslate(jobj, &param->pos);
+    HSD_JObjSetRotationX(jobj, param->rotX);
+    HSD_JObjSetRotationY(jobj, param->rotY);
+    HSD_JObjSetRotationZ(jobj, param->rotZ);
+}
+
 class clModelPR : public clModel {
 public:
     const ModelParam *param;
@@ -176,10 +183,7 @@ public:
             if (def->flags & 1) {
                 Animate();
             }
-            HSD_JObjSetTranslate(jobj, &param->pos);
-            HSD_JObjSetRotationX(jobj, param->rotX);
-            HSD_JObjSetRotationY(jobj, param->rotY);
-            HSD_JObjSetRotationZ(jobj, param->rotZ);
+            PlaceJoint(jobj, param);
             HSD_JObjDispAll(jobj, 0, 7, 0);
             return;
         }
@@ -189,10 +193,7 @@ public:
             if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
                 Animate();
             }
-            HSD_JObjSetTranslate(jobj, &param->pos);
-            HSD_JObjSetRotationX(jobj, param->rotX);
-            HSD_JObjSetRotationY(jobj, param->rotY);
-            HSD_JObjSetRotationZ(jobj, param->rotZ);
+            PlaceJoint(jobj, param);
             HSD_JObjDispAll(jobj, 0, 7, 0);
         }
     }
