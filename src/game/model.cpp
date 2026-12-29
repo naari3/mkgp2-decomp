@@ -124,7 +124,7 @@ void MObj1_ClassInit() {
 /* Makes the model root and loads row's joint tree under it with its
  * joint, material and shape animations, its materials of the tinting class
  * above (owned by this model). */
-extern "C" void clModelM_Construct(AnimRow *row, HSD_JObj **outModel, HSD_JObj **outJObj) {
+void clModelM_Construct(AnimRow *row, HSD_JObj **outModel, HSD_JObj **outJObj) {
     HSD_JObj *jobj;
     void *heap;
 

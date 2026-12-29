@@ -56,7 +56,7 @@ void CardSession_RequestEject(void) {
  * result in g_cardSessionRwError; then, once CardSession_RequestEject asked
  * for it, ejects the card (result in g_cardSessionEjectError) and ends the
  * session. */
-extern "C" void CardSession_Step(void) {
+void CardSession_Step(void) {
     if (g_cardSessionActive && g_cardSessionFinished != 1) {
         if (!g_cardSessionRwStarted) {
             if (card_rw_kick_state_machine()) {

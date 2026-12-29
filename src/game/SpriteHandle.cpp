@@ -419,7 +419,7 @@ void SpriteHandle_InitSystem(void) {
     DisplayBuffers_Reset();
 }
 
-extern "C" void SpriteHandle_ResetAll(void) {
+void SpriteHandle_ResetAll(void) {
     ScopedTimer timer(METRIC_SPRITE);
     ResEntry_ReleaseAll();
     g_spriteList->Clear();
@@ -444,7 +444,7 @@ void SpriteHandlePool_GC(void) {
 /* Loads the texture file of resource id (and of its chain) into a free
  * slot of g_spriteResSlots, or counts one more user of the slot that has
  * it. Returns 0 when it cannot. */
-extern "C" unsigned char PreloadResource(int id) {
+unsigned char PreloadResource(int id) {
     int a = SpriteResId_Resolve(id);
     if (!IsValidResourceId(a)) {
         return 0;
@@ -481,7 +481,7 @@ extern "C" unsigned char PreloadResource(int id) {
  * PreloadResource (0x80120D80) is the same pattern. Both are ordinary
  * functions that -inline auto expands into themselves.
  */
-extern "C" int ReleaseResource(int id) {
+int ReleaseResource(int id) {
     int a = SpriteResId_Resolve(id);
     int n = ResourceTable_GetChainNextId(a);
     if (n != -1) {
@@ -725,7 +725,7 @@ int ResCtrl::CreateHandle(int layer) {
 
 /* Two identical wrappers of SpriteHandle_DrawAllLayers: the scenes call
  * this one, the viewers, the test mode and clFlow the next. */
-extern "C" void SpriteHandle_DrawAllLayersThunk2(void) {
+void SpriteHandle_DrawAllLayersThunk2(void) {
     SpriteHandle_DrawAllLayers();
 }
 
@@ -746,7 +746,7 @@ static void SpriteHandle_End2D(void) {
     HSD_StateInvalidate(HSD_STATE_ALL);
 }
 
-extern "C" void SpriteHandle_DrawSingleLayer(int type) {
+void SpriteHandle_DrawSingleLayer(int type) {
     int t = type;
     if (type < 0 || type >= 8) {
         t = 0;
@@ -779,7 +779,7 @@ static SpriteHandle *GetHandle(int h) {
     return &g_SpriteHandlePool[(h - 1) % 500];
 }
 
-extern "C" void SpriteHandle_SetPos(int h, float x, float y) {
+void SpriteHandle_SetPos(int h, float x, float y) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         if (s->x != x || s->y != y) {
@@ -831,7 +831,7 @@ void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char 
     }
 }
 
-extern "C" void SpriteHandle_SetCornerAlpha(int h, unsigned char a) {
+void SpriteHandle_SetCornerAlpha(int h, unsigned char a) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         for (int i = 0; i < 4; i++) {
@@ -934,13 +934,13 @@ void SpriteLayer_SetResource(int h, int id) {
     }
 }
 
-extern "C" void SpriteHandle_SetActiveFlag(int h, unsigned char on) {
+void SpriteHandle_SetActiveFlag(int h, unsigned char on) {
     if (h != 0) {
         GetHandle(h)->hasCallback = on;
     }
 }
 
-extern "C" void SpriteHandle_RecomputeCull(int h) {
+void SpriteHandle_RecomputeCull(int h) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         if (s->dirty) {
@@ -989,7 +989,7 @@ void SpriteHandle::UpdateCull() {
     }
 }
 
-extern "C" void SpriteHandle_Destroy(int h) {
+void SpriteHandle_Destroy(int h) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         s->keep = 0;

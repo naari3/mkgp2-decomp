@@ -67,10 +67,10 @@ struct clRsInfomation {
 };
 
 void RoundResult_Destroy(void);
+clRsInfomation *RoundResult_GetInstance(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-clRsInfomation *RoundResult_GetInstance(void);
 #ifdef __cplusplus
 }
 #endif

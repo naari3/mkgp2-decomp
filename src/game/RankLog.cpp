@@ -26,7 +26,9 @@ extern "C" {
 
 /* The name lookups share the read-only table of 187 bilingual titles. */
 
+}
 #include "game/types/RoundResult.h"
+extern "C" {
 #include "game/types/KartDriver.h"
 
 #include "game/clGame.h"
@@ -90,7 +92,9 @@ PlayerData g_playerDataAtRaceStart;
 void DetermineTitle(unsigned char mode); /* defined below */
 extern const char *g_rankLogEmptyText;
 char g_titleTextBuf[0x200];
+}
 #include "game/BootDispatcher.h"
+extern "C" {
 #include "game/types/str_fns.h"
 #include "game/types/mem_fns.h"
 #include "game/types/operator_new.h"

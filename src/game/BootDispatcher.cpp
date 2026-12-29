@@ -134,7 +134,7 @@ void DebugLog_LvIdMsg(int lv, int id, const char *msg)
     DebugPrintf("lv %d id %d msg:%s\n", lv, id, msg);
 }
 
-extern "C" int isEnglishVersion(void)
+int isEnglishVersion(void)
 {
     return 0;
 }

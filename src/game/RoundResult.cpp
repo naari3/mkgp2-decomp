@@ -30,7 +30,7 @@ extern "C" { clRsInfomation *g_roundResult; int g_cc150RaceCount; }
  * data puts the definition in this file. */
 extern "C" { int g_pendingEnding = -1; }
 
-extern "C" clRsInfomation *RoundResult_GetInstance(void) {
+clRsInfomation *RoundResult_GetInstance(void) {
     if (g_roundResult == 0) {
         g_roundResult = new clRsInfomation;
     }

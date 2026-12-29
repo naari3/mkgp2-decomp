@@ -25,10 +25,10 @@ struct clRom *FileLoader_Open(const char *name);
 void SetResourceLoadingFlag(unsigned char flag);
 void *DVDFile_LoadSync(const char *path);
 int Collision_RegisterSpecialFaces();
+int clRom_PurgeAll();
 extern "C" {
 
 struct clRom;
-int clRom_PurgeAll();
 unsigned int clRom_GetPeakCount();
 
 }

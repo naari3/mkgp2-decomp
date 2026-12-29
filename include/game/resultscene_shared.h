@@ -57,9 +57,7 @@ extern const PopupAnim g_titlePopupAnims[4];
 
 #include "game/types/ChoicePanel.h"
 
-extern "C" {
 #include "game/SpriteHandle.h"
-}
 
 #include "game/singleton/TimerDisp.h"
 
@@ -126,7 +124,9 @@ extern "C" {
 
 #include "game/types/operator_new.h"
 
+}
 #include "game/BootDispatcher.h"
+extern "C" {
 
 #include "game/PopupInline.h"
 

@@ -108,7 +108,7 @@ void clRom::Release() {
 }
 
 /* Deletes every loaded archive, whatever its references; returns how many. */
-extern "C" int clRom_PurgeAll()
+int clRom_PurgeAll()
 {
     int count = 0;
     clRom* cursor = g_romListHead;
