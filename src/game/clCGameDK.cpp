@@ -393,7 +393,7 @@ int clCGameDK::Update() {
 
     {
         ISESlot *slot = car->GetDriver()->GetCurrentISESlot();
-        ItemObject *obj = slot != 0 ? slot->item : SCENE_TITLE;
+        ItemObject *obj = slot != 0 ? slot->item : 0;
         if (obj != 0 && obj->sprite.object != 0) {
             HSD_JObj *joint = obj->sprite.object->ResolveJointByName("item_center_joint");
             if (joint != 0) {

@@ -610,7 +610,7 @@ int clGameBattle::Update()
             PlayStats_IncVsPeerCount();
             RaceVoice_RestartIntro(0);
             g_vsNoInputFrames = 7;
-            g_vsSeedDelay = g_isCommHost ? 0 : SCENE_GAME;
+            g_vsSeedDelay = g_isCommHost ? 0 : 2;
             DebugPrintf("---RACE ----------------------------------------\n");
         }
         return FLOWJUMP_STAY;

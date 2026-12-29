@@ -149,7 +149,7 @@ int clYokome::Update() {
         } else if (in->IsPressed(INPUT_DOWN) == 1) {
             sel = (sel + 1) % 14;
         } else if (in->IsPressed(INPUT_UP) == 1) {
-            sel = sel > 0 ? sel - 1 : SCENE_RESULT;
+            sel = sel > 0 ? sel - 1 : 13;
         }
     } else if (!task->done) {
         task->Update();
