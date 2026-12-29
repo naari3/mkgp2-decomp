@@ -40,6 +40,8 @@ clLapDisp::~clLapDisp() {
     }
 }
 extern "C" clLapDisp *clLapDisp_Create(int mode, int layer) { return new clLapDisp(mode, layer); }
+/* Shows the lap (clamped between minLap and the total), changing the
+ * picture only when it changes. */
 void clLapDisp::SetCurrentLap(int currentLap) {
     int clamped = currentLap;
     if (currentLap > totalLaps) {
@@ -53,6 +55,7 @@ void clLapDisp::SetCurrentLap(int currentLap) {
         SpriteLayer_SetResource(sprites[1], this->currentLap + RES_CP_LAP);
     }
 }
+/* Shows the lap total, clamped to 1..9. */
 void clLapDisp::SetTotalLaps(int totalLaps) {
     int clamped = totalLaps;
     if (totalLaps > 9) {

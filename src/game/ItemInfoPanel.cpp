@@ -128,6 +128,8 @@ void ItemInfoPanel::SetAlpha(float v) {
     alpha = v;
 }
 
+/* One text line at its place in the panel, in the colour given and the
+ * panel's alpha. */
 inline void ItemInfoPanel::DrawLabel(ItemInfoLabel *part, unsigned char r, unsigned char g,
                              unsigned char b) {
     float y = this->y + part->y;
@@ -142,6 +144,7 @@ inline void ItemInfoPanel::DrawLabel(ItemInfoLabel *part, unsigned char r, unsig
     TextRenderer::GetInstance()->Draw(&t, layer);
 }
 
+/* The panel, the item's name in red and its up to three lines in white. */
 void ItemInfoPanel::Draw() {
     sprite->Draw();
     if ((unsigned char)(g_itemInfoPanelEntries[kind].name >= 0) == 1) {

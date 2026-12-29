@@ -43,6 +43,7 @@ clRnkDisp::~clRnkDisp() {
     }
 }
 extern "C" clRnkDisp *clRnkDisp_Create(int layer) { return new clRnkDisp(layer); }
+/* Sets the place (clamped to 0..7), popping the number when it changes. */
 void clRnkDisp::SetPosition(int newPosition) {
     int p = newPosition;
     if (p >= 8) {

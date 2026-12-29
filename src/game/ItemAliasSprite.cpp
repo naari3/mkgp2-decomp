@@ -13,6 +13,10 @@ extern "C" {
 #include "src/game/ItemAliasSprite_tables.inc"
 } /* extern "C" */
 
+/* The ids the lookups below take, and the descriptor (the last) that the
+ * ids outside them get. */
+enum { ITEM_LOOKUP_COUNT = 0x147, ITEM_DESC_UNKNOWN = 0x146 };
+
 /*
  * The same lookup for the icon sprite. outAliasByte, when given, receives the
  * alias flag byte that ItemAlias_DestToSource writes (0 for item id 0).
@@ -24,8 +28,8 @@ extern "C" int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     if (outAliasByte != 0) {
         *outAliasByte = 0;
     }
-    if ((itemDestId < 0) || (itemDestId >= 0x147)) {
-        descriptorIndex = 0x146;
+    if ((itemDestId < 0) || (itemDestId >= ITEM_LOOKUP_COUNT)) {
+        descriptorIndex = ITEM_DESC_UNKNOWN;
     } else {
         int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         if ((outAliasByte != 0) && (itemDestId != 0)) {
@@ -36,12 +40,13 @@ extern "C" int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     return g_itemDescriptors[descriptorIndex].spriteId;
 }
 
+/* The same lookup for the item's resource. */
 extern "C" int Item_GetResourceId(int itemDestId) {
     unsigned int descriptorIndex;
     signed char aliasScratch;
 
-    if ((itemDestId < 0) || (itemDestId >= 0x147)) {
-        descriptorIndex = 0x146;
+    if ((itemDestId < 0) || (itemDestId >= ITEM_LOOKUP_COUNT)) {
+        descriptorIndex = ITEM_DESC_UNKNOWN;
     } else {
         int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
@@ -49,12 +54,13 @@ extern "C" int Item_GetResourceId(int itemDestId) {
     return g_itemDescriptors[descriptorIndex].resourceId;
 }
 
+/* The same lookup for the item's tier. */
 extern "C" int Item_GetTier(int itemDestId) {
     unsigned int descriptorIndex;
     signed char aliasScratch;
 
-    if ((itemDestId < 0) || (itemDestId >= 0x147)) {
-        descriptorIndex = 0x146;
+    if ((itemDestId < 0) || (itemDestId >= ITEM_LOOKUP_COUNT)) {
+        descriptorIndex = ITEM_DESC_UNKNOWN;
     } else {
         int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
@@ -71,8 +77,8 @@ extern "C" unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
     unsigned int descriptorIndex;
     signed char aliasScratch;
 
-    if (((int)itemDestId < 0) || ((int)itemDestId >= 0x147)) {
-        descriptorIndex = 0x146;
+    if (((int)itemDestId < 0) || ((int)itemDestId >= ITEM_LOOKUP_COUNT)) {
+        descriptorIndex = ITEM_DESC_UNKNOWN;
     } else {
         int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
@@ -80,10 +86,11 @@ extern "C" unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
     return g_itemDescriptors[descriptorIndex].overlayIcon;
 }
 
+/* The item's name in the board's language (no alias mapping here). */
 extern "C" const char *Item_GetLocalizedName(int id) {
     int index;
-    if (id < 0 || id >= 0x147) {
-        index = 0x146;
+    if (id < 0 || id >= ITEM_LOOKUP_COUNT) {
+        index = ITEM_DESC_UNKNOWN;
     } else {
         index = g_itemIdToIndexTable[id];
     }
@@ -98,8 +105,8 @@ extern "C" const char *Item_GetLocalizedName(int id) {
 static inline int ItemDesc_Row(int id) {
     signed char aliasScratch;
 
-    if (id < 0 || id >= 0x147) {
-        return 0x146;
+    if (id < 0 || id >= ITEM_LOOKUP_COUNT) {
+        return ITEM_DESC_UNKNOWN;
     }
     return g_itemIdToIndexTable[ItemAlias_DestToSource((unsigned char)id, &aliasScratch)];
 }
@@ -199,8 +206,8 @@ static int ResolveItem(int item, signed char *alias) {
     }
     unsigned int index;
     signed char scratch;
-    if (item < 0 || item >= 0x147) {
-        index = 0x146;
+    if (item < 0 || item >= ITEM_LOOKUP_COUNT) {
+        index = ITEM_DESC_UNKNOWN;
     } else {
         int source = ItemAlias_DestToSource((unsigned char)item, &scratch);
         if (alias && item != 0) {
@@ -237,6 +244,8 @@ ItemAliasSprite::~ItemAliasSprite() {
     }
 }
 
+/* Sets the item shown: ids past ITEM_COUNT up to 0x136 use their own
+ * sprites, other ids out of range show item 0. */
 void ItemAliasSprite::SetItem(int item) {
     this->item = item;
     if (!((item > 0 && item < ITEM_COUNT) || (item > ITEM_COUNT && item < 0x137))) {

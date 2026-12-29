@@ -134,6 +134,7 @@ static void TirePosition(float x, float y, float z) {
     GXFIFO.f32 = z;
 }
 
+/* The quad's four corners in one colour, the texture moved by (u, v). */
 inline void TireSprite::DrawVertices(unsigned int color, float u, float v) {
     const Vec2 *uv = kEnemyFaceUVs;
     for (int i = 0; i < 4; ++i) {
