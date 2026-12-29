@@ -313,9 +313,9 @@ clCGameDN::clCGameDN() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     last.x = last.y = last.z = 0.0f;
-    PreloadEffectResources(1);
-    PreloadEffectResources(9);
-    PreloadEffectResources(0xA);
+    PreloadEffectResources(FXSET_CUP_MR);
+    PreloadEffectResources(FXSET_KART);
+    PreloadEffectResources(FXSET_ITEM_HIT);
     const float *course = (const float *)MiniGame_GetCourseData();
     if (course != 0) {
         target = *course;
