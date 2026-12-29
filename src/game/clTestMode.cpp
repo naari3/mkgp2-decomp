@@ -4644,6 +4644,12 @@ inline void clTestMode::DrawCardError(const char *code, const char *message) {
 
 extern "C" {
 
+/* Whether the card reader's last error stops the test page, and with `draw`
+ * its message: E51..E55 for link, write, jam, printer and system errors; an
+ * empty card, no card, a card still inside and an unknown error ask for the
+ * TEST button; an unusable card asks to take it, only when `retry` is set (an
+ * unreadable one only with `recover` too). 0 when there is no error or the
+ * error is not shown here; 1 while there is no text sprite. */
 unsigned char clTestMode::CardRW_ErrorDisplay(unsigned char draw,
                                   unsigned char retry, unsigned char recover)
 {
