@@ -530,6 +530,8 @@ inline unsigned char TransitionFade::Tick() {
     }
 }
 
+/* The iris shrinks from 480 to nothing as the screen darkens, then opens
+ * again as it clears; `step` is the share of each half per frame. */
 inline unsigned char TransitionIris::Tick() {
     if (remaining <= 0.0f) {
         return 0;
@@ -550,6 +552,7 @@ inline unsigned char TransitionIris::Tick() {
     }
 }
 
+/* The white flash: alpha 0.9 x the time left (at most 0.9), gone at 0. */
 inline unsigned char TransitionFlash::Tick() {
     remaining -= 1.0f / 60.0f;
     if (remaining <= 0.0f) {
