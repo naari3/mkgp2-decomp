@@ -234,8 +234,8 @@ clFlowRound::clFlowRound() {
     phase = clFlowRound::PHASE_OPEN;
     nextPhase = 0;
     phaseTimer = 0;
-    spr28 = 0;
-    sprEC = 0;
+    roundLine = 0;
+    challengeMsg = 0;
     modeFlag = 0;
     title = 0;
     titleState = 0;
@@ -244,7 +244,7 @@ clFlowRound::clFlowRound() {
     cupBannerAlpha = 0.0f;
     courseAlpha = 0.0f;
     mirrorLabelAlpha = 0.0f;
-    spr28 = new Sprite(0x1C0, 1, 275.0f, 211.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    roundLine = new Sprite(0x1C0, 1, 275.0f, 211.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     for (i = 3; i >= 0; i--) {
         if (g_playerData.RoundIsUnlocked(base + i) == 1) {
             round = i == 3 ? 3 : i + 1;
@@ -262,7 +262,7 @@ clFlowRound::clFlowRound() {
     cupPanel.Show(1212.0f, 187.0f, 1.0f);
     cupPanel.SetColor(-1);
     if (g_playerData.RoundIsUnlocked(mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
-        sprEC = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+        challengeMsg = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
     guide = new Sprite(0x1DD, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
@@ -307,9 +307,9 @@ clFlowRound::~clFlowRound() {
     ReleaseResource(g_roundMirrorLabels[0]);
     delete arrowRight;
     delete arrowLeft;
-    delete sprEC;
+    delete challengeMsg;
     delete title;
-    delete spr28;
+    delete roundLine;
     delete guide;
     {
         owned = modeFlag;
@@ -363,14 +363,14 @@ int clFlowRound::Update() {
         }
         if (phaseTimer >= 20 && phaseTimer <= 25) {
             t = ((float)phaseTimer - 20.0f) / 5.0f;
-            if (spr28 != 0) {
-                spr28->alpha = t;
+            if (roundLine != 0) {
+                roundLine->alpha = t;
             }
         }
         if (phaseTimer >= 25) {
             t = (float)(phaseTimer - 25) / 5.0f;
-            if (sprEC != 0) {
-                sprEC->alpha = t;
+            if (challengeMsg != 0) {
+                challengeMsg->alpha = t;
             }
             courseAlpha = t;
             mirrorLabelAlpha = t;
@@ -429,10 +429,10 @@ int clFlowRound::Update() {
                     SetTileState(i, TILE_DISMISS);
                 }
             }
-            delete spr28;
+            delete roundLine;
             FlowGuide_Close();
             g_flowHintFade = -1;
-            spr28 = 0;
+            roundLine = 0;
             phaseTimer = 0;
             timerOn = 0;
             nextPhase = 1;
@@ -441,11 +441,11 @@ int clFlowRound::Update() {
     case PHASE_DECIDED:
         if (phaseTimer <= 5) {
             t = 1.0f - (float)phaseTimer / 5.0f;
-            if (sprEC != 0) {
-                sprEC->alpha = t;
+            if (challengeMsg != 0) {
+                challengeMsg->alpha = t;
             }
-            if (spr28 != 0) {
-                spr28->alpha = t;
+            if (roundLine != 0) {
+                roundLine->alpha = t;
             }
             {
                 unsigned char al = (int)(255.0f * t);
@@ -526,11 +526,11 @@ int clFlowRound::Update() {
     if (guide != 0) {
         guide->AdvanceAnim(0.0165f);
     }
-    if (sprEC != 0) {
-        sprEC->AdvanceAnim(0.0165f);
+    if (challengeMsg != 0) {
+        challengeMsg->AdvanceAnim(0.0165f);
     }
-    if (spr28 != 0) {
-        spr28->AdvanceAnim(0.0165f);
+    if (roundLine != 0) {
+        roundLine->AdvanceAnim(0.0165f);
     }
     for (int j = 0; j < 4; j++) {
         UpdateTile(j);
@@ -559,14 +559,14 @@ void clFlowRound::Draw() {
     if (guide != 0) {
         guide->Draw();
     }
-    if (spr28 != 0) {
-        spr28->Draw();
+    if (roundLine != 0) {
+        roundLine->Draw();
     }
     if (title != 0) {
         title->Draw();
     }
-    if (sprEC != 0) {
-        sprEC->Draw();
+    if (challengeMsg != 0) {
+        challengeMsg->Draw();
     }
     cupPanel.DrawOnce(5);
     modePanel.DrawOnce(5);
