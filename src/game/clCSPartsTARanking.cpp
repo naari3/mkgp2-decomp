@@ -45,7 +45,7 @@ class clRankLog;
 #include "game/CourseNameAnims.h"
 /* .rodata 0x80361D60..0x80361ED0 is owned by this TU. */
 extern "C" {
-extern const short g_taRankingColumnNodes[0x26] = {
+extern const short g_taRankingColumnNodes[38] = {
     0x1CDE, 0x1D23, 0x2467, 0x2469, 0x246B, 0x246D, 0x246F,
     0x1F4D, 0x1F4F, 0x1F51, 0x1F53, 0x1F55, 0x1F57, 0x1F59, 0x1F5B, 0x1F5D, 0x1F5F, 0x1F61,
     0x1F4D, 0x1F4F, 0x1F51, 0x1F53, 0x1F55, 0x1F57, 0x1F59, 0x1F5B, 0x1F5D, 0x1F5F, 0x1F61,
@@ -110,7 +110,7 @@ using namespace std;
  * title's glyphs, then the nine time digits. */
 enum {
     TACOL_TITLE = 7,
-    TACOL_TITLE_GLYPHS = 0x16,
+    TACOL_TITLE_GLYPHS = 22,
     TACOL_TIME = TACOL_TITLE + TACOL_TITLE_GLYPHS
 };
 
@@ -127,7 +127,7 @@ clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f),
             x += 9.0f;
         }
     } else {
-        xs[0x12] = 16.0f + xs[0x11];
+        xs[TACOL_TITLE + 11] = 16.0f + xs[TACOL_TITLE + 10];
     }
     delete s;
 }
@@ -143,7 +143,7 @@ clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f), state(STATE_
             x += 9.0f;
         }
     } else {
-        xs[0x12] = 16.0f + xs[0x11];
+        xs[TACOL_TITLE + 11] = 16.0f + xs[TACOL_TITLE + 10];
     }
     delete s;
 }
@@ -162,7 +162,7 @@ void clCSPartsTARanking::AdjustColumns()
             x += 9.0f;
         }
     } else {
-        xs[0x12] = 16.0f + xs[0x11];
+        xs[TACOL_TITLE + 11] = 16.0f + xs[TACOL_TITLE + 10];
     }
 }
 

@@ -1684,7 +1684,7 @@ void clCarObject::EndDrift() {
     }
     drifting = 0;
     driftTime = 0.0f;
-    movement->unk2D0 = 0;
+    movement->unused2D0 = 0;
     movement->jumpBoost = 0;
     visual->SetFullTireStrength(0);
     visual->SetTargetLean(0.0f);

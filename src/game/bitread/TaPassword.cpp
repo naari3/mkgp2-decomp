@@ -50,7 +50,7 @@ static void FillBytes(unsigned char *p, unsigned char v, int n) {
 extern "C" void TaPassword_Clear(void) {
     g_taPasswordValid = 0;
     FillBytes(g_taPasswordBits, 0, 25);
-    FillBytes(g_taPasswordText, 0, 0x1a);
+    FillBytes(g_taPasswordText, 0, 26);
 }
 
 /* n bits from bit start of the 125-bit password, which is kept as 25
@@ -213,7 +213,7 @@ extern "C" char *TaPassword_GetSavedText(void) {
 }
 
 extern "C" void TaPassword_ClearSavedText(void) {
-    FillBytes(g_taPasswordSavedText, 0, 0x1a);
+    FillBytes(g_taPasswordSavedText, 0, 26);
     g_taPasswordSaved = 0;
 }
 
@@ -255,7 +255,7 @@ extern "C" int TaPassword_GetType(void) {
 
 extern "C" int TaPassword_GetDir(void) {
     if (g_taPasswordValid) {
-        return ReadBits(g_taPasswordFieldStart[0xa], g_taPasswordFieldBits[0xa]);
+        return ReadBits(g_taPasswordFieldStart[10], g_taPasswordFieldBits[10]);
     }
     return -1;
 }
@@ -263,7 +263,8 @@ extern "C" int TaPassword_GetDir(void) {
 /* The getters read the fields of g_taPasswordBits as TaPassword_Build left
  * them, after the shuffle and the rotation, so most values come back
  * scrambled; -1 (0.0f, nothing for the name) without a password. The
- * record also reads fields 12-17, one later than the time digits (11-16).
+ * record also reads fields 12-17, one later than the time digits (11-16)
+ * (original_bugs.md).
  * Only clCSSceneAccoladeTA's debug print calls them. */
 extern "C" float TaPassword_GetRecord(void) {
     if (g_taPasswordValid) {

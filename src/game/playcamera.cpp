@@ -247,7 +247,7 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
         src = this->src;
         if (holdMode == CAMHOLD_FOLLOW) {
             Vec sh = shake.GetOffset();
-            view.m->SetTranslation( sh.x + src->matrixD8.v[12], sh.y + src->matrixD8.v[13], sh.z + src->matrixD8.v[14]);
+            view.m->SetTranslation( sh.x + src->cameraOrientation.v[12], sh.y + src->cameraOrientation.v[13], sh.z + src->cameraOrientation.v[14]);
             hi = FadedDistance(lo, hi);
             {
                 float out[3][4];
@@ -259,13 +259,13 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
             Vec pos;
             int mode = holdMode;
             if (mode == CAMHOLD_KART) {
-                pos.x = src->matrixD8.v[12];
-                pos.y = y + src->matrixD8.v[13];
-                pos.z = src->matrixD8.v[14];
+                pos.x = src->cameraOrientation.v[12];
+                pos.y = y + src->cameraOrientation.v[13];
+                pos.z = src->cameraOrientation.v[14];
             } else if (mode == CAMHOLD_RISE) {
-                pos.x = src->matrixD8.v[12];
-                pos.y = y + src->matrixD8.v[13];
-                pos.z = src->matrixD8.v[14];
+                pos.x = src->cameraOrientation.v[12];
+                pos.y = y + src->cameraOrientation.v[13];
+                pos.z = src->cameraOrientation.v[14];
                 camPos.y = 20.0f + pos.y;
                 {
                     Vec at = ZeroVec();
@@ -278,7 +278,7 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
                 pos.z = fixedPosition.z;
             } else {
                 pos.x = fixedPosition.x;
-                pos.y = y + src->matrixD8.v[13];
+                pos.y = y + src->cameraOrientation.v[13];
                 pos.z = fixedPosition.z;
             }
             pos.x += sh.x;
@@ -292,7 +292,7 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
         Matrix44 m;
         float out[3][4];
         src = this->src;
-        m.Set(src->matrixD8);
+        m.Set(src->cameraOrientation);
         m.m[3][1] += 8.0f;
         Mtx4x4_TransposeTo4x3(&m, out);
         PSMTXInverse(out, out);
@@ -406,7 +406,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 Matrix44 m;
                 float out[3][4];
                 int i;
-                m.Set(src->matrixD8);
+                m.Set(src->cameraOrientation);
                 Mtx44S_RotY180(&m);
                 m.RotateX(PlayCam_Radians(70.0f * -spin.angle));
                 LerpView(m.v, src->response);
@@ -446,7 +446,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 Matrix44 m;
                 Matrix44 m2;
                 float out[3][4];
-                m.Set(src->matrixD8);
+                m.Set(src->cameraOrientation);
                 Mtx44S_RotY180(&m);
                 m.RotateX(PlayCam_Radians(70.0f * -spin.angle));
                 LerpView(m.v, src->response);
@@ -488,7 +488,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
     if (worldObj != 0) {
         Matrix44 m;
         float out[3][4];
-        m.Set(this->src->matrixD8);
+        m.Set(this->src->cameraOrientation);
         m.m[3][1] += 4.0f;
         Mtx4x4_TransposeTo4x3(&m, out);
         PSMTXInverse(out, out);
@@ -548,7 +548,7 @@ void clPlayCamera::SetHoldMode(int value) {
     holdMode = value;
     GetCourseScene3D()->GetEyePosition(&cam);
     SetVec(&camPos, cam.x, cam.y, cam.z);
-    SetVec(&axis, src->matrixD8.v[8], 0.0f, src->matrixD8.v[10]);
+    SetVec(&axis, src->cameraOrientation.v[8], 0.0f, src->cameraOrientation.v[10]);
     axis.Normalize();
     unused94 = 0.0f;
 }

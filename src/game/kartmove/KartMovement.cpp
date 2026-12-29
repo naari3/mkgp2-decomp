@@ -122,7 +122,7 @@ KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChanne
     orientation.Identity();
     orientation.RotateY(DEG_TO_RAD_D(yaw));
     previous.Set(orientation);
-    matrixD8.Identity();
+    cameraOrientation.Identity();
     heading.Set(0.0f, 0.0f, 0.0f);
     velocityDelta.Set(0.0f, 0.0f, 0.0f);
     desiredVelocity.Set(0.0f, 0.0f, 0.0f);
@@ -131,11 +131,11 @@ KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChanne
     fallVelocity.Set(0.0f, 0.0f, 0.0f);
     yawDelta = 0.0f; prevYaw = yaw;
     response = 0.0f; damping = 0.0f; currentSpeed = 0.0f; wheelSpin = 0.0f; driveWheelSpin = 0.0f;
-    unk1EC.Set(0.0f, 0.0f, 0.0f);
+    unused1EC.Set(0.0f, 0.0f, 0.0f);
     impulse.Set(0.0f, 0.0f, 0.0f);
-    matrix204.Identity();
-    hit = 0; frontHit = 0; rearHit = 0; hitTimer = 0; unk24C = 1.0f; unk250 = 0.0f;
-    unk1C0 = 0.0f; landed = 0;
+    unused204.Identity();
+    hit = 0; frontHit = 0; rearHit = 0; hitTimer = 0; unused24C = 1.0f; unused250 = 0.0f;
+    unused1C0 = 0.0f; landed = 0;
     groundNormal.Set(0.0f, 1.0f, 0.0f);
     wheelGrounded[0] = 1; wheelCompression[0] = g_suspParams[0].target;
     wheelGrounded[1] = 1; wheelCompression[1] = g_suspParams[0].target;
@@ -144,10 +144,10 @@ KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChanne
     supportPoint.Set(0.0f, 0.0f, 0.0f);
     liftVelocity.Set(0.0f, 0.0f, 0.0f);
     jumping = 0; airborne = 0;
-    unk2C0 = 1; terrainL = 1; terrainR = 1;
+    unused2C0 = 1; terrainL = 1; terrainR = 1;
     maxFallSpeed = 35.0f; speedScale = 1.0f; yawThresholdExceeded = 0;
     coinBonus = 0.0f; spdScale = 1.0f; mueScale = 1.0f;
-    jumpBoost = 0; unk2FD = 0; atTargetSpeed = 0;
+    jumpBoost = 0; spareBoost = 0; atTargetSpeed = 0;
     boostSpeed = 0.0f; boostAccel = 0.0f; boostGrip = 0.0f;
     gripScale = 1.0f; scale = 1.0f;
     positionOffset.Set(0.0f, 0.0f, 0.0f);
@@ -346,9 +346,9 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         }
     }
     brake = Saturate<float>(spdScale * LUTTrig_SinRad(MTXDegToRad(90.0f)*(currentSpeed/160.0f)+MTXDegToRad(270.0f))+1.0f, 0.3f, 1.0f);
-    if (jumpBoost == 1 || unk2FD == 1) brake *= 0.9f*config->drag;
+    if (jumpBoost == 1 || spareBoost == 1) brake *= 0.9f*config->drag;
     else {
-        Saturate<float>(0.3f+this->response, 0.0f, 1.0f);
+        Saturate<float>(0.3f+this->response, 0.0f, 1.0f);  /* result unused */
         float response = this->response;
         float drag = config->drag;
         brake *= 0.82f * (1.0f - response) + 0.85f * (drag * response);
@@ -408,7 +408,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         float yawCorrection = angle;
         if (fabsf(angle) > config->yawThreshold) {
             yawThresholdExceeded = 1;
-            if (jumpBoost == 1 || unk2FD == 1) {
+            if (jumpBoost == 1 || spareBoost == 1) {
                 float basis = angle;
                 basis *= config->yawBoostBasis;
                 yawCorrection -= 0.5f * angle;
@@ -490,14 +490,14 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             supportPoint.y = height;
         }
     }
-    matrixD8.Set(orientation);
+    cameraOrientation.Set(orientation);
     positionOffset.Set(0.0f, 0.0f, 0.0f);
 }
 
 /* ---- KartMovement::SyncPrevMatrices ---- */
 
 void KartMovement::SyncPrevMatrices() {
-    matrixD8.Set(orientation);
+    cameraOrientation.Set(orientation);
     previous.Set(orientation);
 }
 
@@ -991,7 +991,7 @@ void KartMovement::RotateByYaw(float angle) {
     transform.TransformPoint(&velocity, velocity);
     transform.TransformPoint(&impulse, impulse);
     orientation *= transform;
-    matrixD8 *= transform;
+    cameraOrientation *= transform;
 }
 
 /* ---- KartMovement::CalcSpeedWithCoinBonus, CalcCurrentSpeed ---- */

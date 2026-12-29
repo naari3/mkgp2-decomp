@@ -76,6 +76,7 @@ last section.
 | `clFlow::Draw` | clFlow.cpp | The screen fade passes 255 and 255 - level * 25 to SprSlot_SetColor, which takes 0-1 and multiplies by 255; converted to a byte, the colour becomes 1 (black) and the alpha 1, 26, 51, ... 126 as the fade level rises, instead of the white the arguments ask for (the low-8-bit conversion is our reading of fctiwz + stb). | reading |
 | `clLiveTest::~clLiveTest` | clLiveTest.cpp | Tests `g_displayContext == 0` before deleting it, as clMiyoshi does, so it deletes only a null pointer and the context stays. | asm |
 | clCSSceneCardBrowse::DrawBasicData | clCSSceneCardBrowse.cpp | the first ring after a volume change sets its scale and alpha only below 20 frames; on frames 20 to 24 of the 25 it is drawn with uninitialised values | asm: the 20..25 path skips both writes and passes f29 / f28 as they came in |
+| `TaPassword_GetRecord` | bitread/TaPassword.cpp | reads the time from fields 12-17, but TaPassword_Build writes its six digits to fields 11-16; and like the other getters it reads the bits after the shuffle and rotation, so the debug print's values are scrambled | asm |
 
 ## Reads and writes outside an array
 

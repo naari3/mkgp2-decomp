@@ -37,15 +37,15 @@ struct KartMovement {
     /* +0x008 */ SpeedCurve speedCurve;
     /* +0x02C */ float wallDamping;
     /* +0x030 */ unsigned char reverseSteer; /* SetReverse writes it with reverse */
-    /* +0x034 */ float unk34;
+    /* +0x034 */ float unused34;   /* never used */
     /* +0x038 */ float gripLimit;    /* config->gripLimit: the force limit before the kart slides */
     /* +0x03C */ float responseScale;
     /* +0x040 */ Vec3c posXYZ;
     /* +0x04C */ Vec3c prevPos;
     /* +0x058 */ Matrix44 orientation; /* row 3 is the translation */
     /* +0x098 */ Matrix44 previous;
-    /* +0x0D8 */ Matrix44 matrixD8;
-    /* +0x118 */ Matrix44 matrix118;
+    /* +0x0D8 */ Matrix44 cameraOrientation; /* orientation as of the last ground update (and turns); only the play camera reads it */
+    /* +0x118 */ Matrix44 unused118; /* never used */
     /* +0x158 */ Vec3c heading;
     /* +0x164 */ Vec3c velocityDelta;
     /* +0x170 */ Vec3c desiredVelocity;
@@ -54,26 +54,26 @@ struct KartMovement {
     /* +0x194 */ Vec3c fallVelocity;
     /* +0x1A0 */ Vec3c groundNormal;
     /* +0x1AC */ MovementOffset movementOffset;
-    /* +0x1C0 */ float unk1C0;
+    /* +0x1C0 */ float unused1C0;  /* cleared in Init, never read */
     /* +0x1C4 */ float steerTurn;    /* the quantized steering input PhysicsStep stores */
     /* +0x1C8 */ float yaw;
     /* +0x1CC */ float yawDelta;
     /* +0x1D0 */ float prevYaw;
-    /* +0x1D4 */ float unk1D4;
+    /* +0x1D4 */ float unused1D4;  /* never used */
     /* +0x1D8 */ float response;
     /* +0x1DC */ float damping;
     /* +0x1E0 */ float currentSpeed;
     /* +0x1E4 */ float wheelSpin;      /* speed / config->wheelRadius (PhysicsStep) */
     /* +0x1E8 */ float driveWheelSpin; /* drive speed / config->driveWheelRadius */
-    /* +0x1EC */ Vec3c unk1EC;
+    /* +0x1EC */ Vec3c unused1EC;  /* cleared in Init, never read */
     /* +0x1F8 */ Vec3c impulse;       /* KartForceState.impulse (speed_private.h) */
-    /* +0x204 */ Matrix44 matrix204;
+    /* +0x204 */ Matrix44 unused204; /* set to identity in Init, never read */
     /* +0x244 */ unsigned char hit;  /* set on a collision (KartMovement.cpp), read and cleared by the hit check */
     /* +0x245 */ unsigned char frontHit;
     /* +0x246 */ unsigned char rearHit;
     /* +0x248 */ int hitTimer;
-    /* +0x24C */ float unk24C;
-    /* +0x250 */ float unk250;
+    /* +0x24C */ float unused24C;  /* set to 1 in Init, never read */
+    /* +0x250 */ float unused250;  /* cleared in Init, never read */
     /* +0x254 */ unsigned char wheelGrounded[4]; /* KartMovement::UpdateGroundContact: 0 when a wheel is past its suspension limit (off the ground) */
     /* +0x258 */ Vec3c elems[4]; /* ground contact points of the corners */
     /* +0x288 */ float wheelCompression[4]; /* suspension compression per wheel, up to g_suspParams[].limit */
@@ -83,11 +83,11 @@ struct KartMovement {
     /* +0x2BC */ unsigned char jumping;
     /* +0x2BD */ unsigned char airborne;
     /* +0x2BE */ unsigned char landed;
-    /* +0x2C0 */ int unk2C0;
+    /* +0x2C0 */ int unused2C0;    /* set to 1 in Init, never read */
     /* +0x2C4 */ int terrainL;       /* terrain kind under the kart (KartMovement::UpdateGroundContact) */
     /* +0x2C8 */ int terrainR;
-    /* +0x2CC */ float unk2CC;
-    /* +0x2D0 */ unsigned char unk2D0; /* cleared by clCarObject; nothing reads it */
+    /* +0x2CC */ float unused2CC;  /* never used */
+    /* +0x2D0 */ unsigned char unused2D0; /* cleared by clCarObject; nothing reads it */
     /* +0x2D4 */ float maxFallSpeed; /* caps fallVelocity; 35 at rest, 80 for a jump (clCGameDN, car.cpp) */
     /* +0x2D8 */ float speedScale;   /* SetSpeedScale__11clCarObjectFf */
     /* +0x2DC */ unsigned char yawThresholdExceeded;
@@ -99,12 +99,12 @@ struct KartMovement {
     /* +0x2F4 */ float spdScale;     /* mean terrain traction factor */
     /* +0x2F8 */ float gripScale;
     /* +0x2FC */ unsigned char jumpBoost; /* car.cpp sets it when landed goes to 1 with the boost armed and clears it on a hit; PhysicsStep then adds config->boostExtraSpeed */
-    /* +0x2FD */ unsigned char unk2FD;
+    /* +0x2FD */ unsigned char spareBoost; /* never set: PhysicsStep tests it beside jumpBoost */
     /* +0x2FE */ unsigned char atTargetSpeed;
     /* +0x300 */ float scale;
     /* +0x304 */ Vec3c wallPoint;  /* where Terrain_RaycastWall hit (CollisionUpdate); car.cpp reads it for the hit sound */
     /* +0x310 */ Vec3c positionOffset;
-    /* +0x31C */ unsigned char unk31C;
+    /* +0x31C */ unsigned char unused31C; /* never used */
     /* +0x320 */ KartAudioChannel *audioChannel;
     /* No copy constructor of its own: clCGameDN's jump-distance mode copies
      * the kart with the compiler-generated one (__ct__12KartMovementFRC12KartMovement, emitted in clCGameDN.cpp). */
