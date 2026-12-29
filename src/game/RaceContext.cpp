@@ -124,6 +124,9 @@ inline unsigned char RaceContextSlot::IsAlive() {
     return type != RACESLOT_FREE;
 }
 
+/* Fills a free slot for a driver: its type, id, matrix source, owner kart
+ * and driver index, with no item, owner or target. A live slot is left
+ * alone. */
 static void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id, float (*srcMtx)[3][4],
                                    KartDriver *ownerKart, int driverIndex) {
     RaceContextSlot *slot = &slots[index];
