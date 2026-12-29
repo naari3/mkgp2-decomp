@@ -57,6 +57,7 @@ void KartBoost::Apply(int level, float duration) {
     }
 }
 
+/* Always 0: no drift shake in this build. */
 unsigned char KartBoost::CheckDriftShake(float driftTime) {
     return 0;
 }
