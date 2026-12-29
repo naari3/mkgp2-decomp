@@ -340,7 +340,7 @@ clFlowCourse::clFlowCourse() {
         teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
-    FlowGuide_Open(0x1AE5);
+    FlowGuide_Open(RES_TITLE_COURSE_SELECT);
     InitBGM();
     SetupBgSprites(1);
     g_syncCupId = 0;

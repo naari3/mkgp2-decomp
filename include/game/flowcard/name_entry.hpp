@@ -191,7 +191,7 @@ inline NameEntry::NameEntry(int withKana) : board(withKana), kana(withKana), fra
     Sprite *f = frame.get();
     f->x = 320.0f;
     f->y = 311.0f;
-    FlowGuide_Open(0x1AD8);
+    FlowGuide_Open(RES_TITLE_ENTER_NAME_GUIDE);
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 15; j++) {
             keys[i][j] = 0;

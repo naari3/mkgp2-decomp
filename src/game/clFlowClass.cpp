@@ -84,9 +84,9 @@ clFlowClass::clFlowClass() {
     FlowTimer_Set(-1.0f);
     InitRumbleController(1);
     if (g_gameMode == GAMEMODE_VS) {
-        FlowGuide_Open(0x1ADE);
+        FlowGuide_Open(RES_TITLE_CLASS_VS);
     } else {
-        FlowGuide_Open(0x1ADF);
+        FlowGuide_Open(RES_TITLE_CLASS_GP);
     }
     EndScreenFade(0);
 }
@@ -187,7 +187,7 @@ int clFlowClass::Update() {
                     sprites[1]->SetPos(208.0f, 204.0f);
                     sprites[2]->SetPos(431.0f, 204.0f);
                     g_gameMode = GAMEMODE_TA;
-                    FlowGuide_SetText(0x1AE0);
+                    FlowGuide_SetText(RES_TITLE_CLASS_TA);
                     FlowModeBanner_SetAnim(0);
                     mode = GAMEMODE_TA;
                     if (selection == CCCLASS_50) {
@@ -204,7 +204,7 @@ int clFlowClass::Update() {
                 sprites[1]->SetPos(320.0f, 204.0f);
                 sprites[2]->SetPos(491.0f, 204.0f);
                 g_gameMode = GAMEMODE_GP;
-                FlowGuide_SetText(0x1ADF);
+                FlowGuide_SetText(RES_TITLE_CLASS_GP);
                 FlowModeBanner_SetAnim(0);
                 mode = GAMEMODE_GP;
             }

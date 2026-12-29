@@ -353,7 +353,7 @@ extern "C" {
 }
 
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0) {
-    ItemDisplay_GetOrCreate()->Start(0x1ADC);
+    ItemDisplay_GetOrCreate()->Start(RES_TITLE_CONTINUE);
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     CardSession_PrintResults();
     CardSession_Start(0);

@@ -317,6 +317,13 @@ static void SetProceedLamp(int pressed) {
     }
 }
 
+/* The renew screen. The decide button lights the lamp for 10 frames. The
+ * intro picks the message (a test card, a card not saved (mode 1) or one
+ * due for renewal) and the credit slot, then waits for the fade or the
+ * button; with no blank cards left it says so for at least 180 frames and
+ * ejects the card. Otherwise the yes / no choice opens and runs Select,
+ * ChooseYes or ChooseNo, then Eject or Create, and closes once the panels
+ * are gone. */
 void clMnCardRenew::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = in->held == MENUCMD_DECIDE;
@@ -355,7 +362,7 @@ void clMnCardRenew::Update() {
                 text->SetLayout(FLOWMSG_TEST_NOT_SAVED);
             }
         }
-        ItemDisplay_GetOrCreate()->Start(0x1ad6);
+        ItemDisplay_GetOrCreate()->Start(RES_TITLE_RENEW_CARD);
         CreditMgr_SetActiveSlot(slot);
         fader->Set(0, g_cardRenewFadeLength, g_cardRenewFadeLength);
         state = STATE_INTRO_WAIT;

@@ -150,7 +150,7 @@ clFlowRoulette::clFlowRoulette() :
     InitBGM();
     SetupBgSprites(1);
     ItemDisplay_GetOrCreate();
-    ItemDisplay_GetOrCreate()->Start(0x1AE7);
+    ItemDisplay_GetOrCreate()->Start(RES_TITLE_ROULETTE);
     PreloadResource(RES_ITEMINFO_HOW_TO_GET);
     ticks = 0;
     stage = STAGE_SPIN;

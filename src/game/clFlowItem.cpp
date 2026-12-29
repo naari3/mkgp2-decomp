@@ -1037,7 +1037,7 @@ clFlowItem::clFlowItem() {
         TimerDisp_GetOrCreate();
         TimerDisp_GetOrCreate()->prio = 6;
         ItemDisplay_GetOrCreate();
-        ItemDisplay_GetOrCreate()->Start(0x1AE6);
+        ItemDisplay_GetOrCreate()->Start(RES_TITLE_ITEM_SELECT);
         InitRumbleController(1);
     }
 }

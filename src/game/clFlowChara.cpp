@@ -388,7 +388,7 @@ int clFlowChara::Update() {
             for (int i = 0; i < CHARA_COUNT; ++i) {
                 SetFrameSprite(i, 0x20, -1, 0.7f);
             }
-            FlowGuide_Open(0x1AE1);
+            FlowGuide_Open(RES_TITLE_CHARA_SELECT);
             SetupModelMatrix();
             SetupCharacterDisplay(CharacterAtSlot(selection));
             display = 1;

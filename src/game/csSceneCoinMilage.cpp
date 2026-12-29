@@ -1400,7 +1400,7 @@ void clCSSceneCoinMilage::Update() {
     switch (state) {
     case STATE_INTRO:
         if (timer == 30) {
-            ItemDisplay_GetOrCreate()->Start(0x1ADB);
+            ItemDisplay_GetOrCreate()->Start(RES_TITLE_MARIO_COIN);
         }
         if (ItemDisplay_GetOrCreate()->state == ItemDisplay::STATE_SHOWN) {
             timer = 0;

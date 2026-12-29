@@ -1371,8 +1371,8 @@ clFlowCardCheck::clFlowCardCheck() :
     }
     InitBGM();
     SetupBgSprites(1);
-    FlowGuide_Open(0x1AD7);
-    FlowGuide_SetText(0x1AD7);
+    FlowGuide_Open(RES_TITLE_CHECK_CARD);
+    FlowGuide_SetText(RES_TITLE_CHECK_CARD);
     FlowTimer_Set(timeLeft);
     for (int k = 0; k < 8; k++) {
         pages[k] = 0;

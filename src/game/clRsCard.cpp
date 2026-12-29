@@ -374,7 +374,7 @@ void clRsCard::Initial() {
         } else {
             g_cardMenuStep = 5;
             this->list->Add(clMnCardT01_Create(TASK_SELECT), 40);
-            ItemDisplay_GetOrCreate()->Start(0x1AD5);
+            ItemDisplay_GetOrCreate()->Start(RES_TITLE_MAKE_CARD);
             state = STATE_SELECT;
         }
     } else if (g_playerData.cardState != CARDVER_CURRENT) {
@@ -420,7 +420,7 @@ void clRsCard::Select() {
         PlayStats_CountCardPlay(1);
         if (selection == 0) {
             state = STATE_NAME;
-            ItemDisplay_GetOrCreate()->Start(0x1AD8);
+            ItemDisplay_GetOrCreate()->Start(RES_TITLE_ENTER_NAME_GUIDE);
         } else {
             state = STATE_CLOSE;
         }

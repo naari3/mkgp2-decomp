@@ -290,8 +290,14 @@ enum SceneSprite {
     /* Title lines and waiting for the others (tpl2_JP_sp_titleFONT_*.tpl,
      * tpl2_JP_sp_VSwait*.tpl, tpl2_JP_sp_namCAMshot.tpl) */
     RES_NAMCAM_ALIGN_FACE_CAPTION = 0x18DD, /* "顔をフレームにあわせてください" */
+    RES_TITLE_MAKE_CARD = 0x1AD5,        /* "マリオカードを作りますか？" */
+    RES_TITLE_RENEW_CARD = 0x1AD6,       /* "マリオカードを更新しますか？" */
+    RES_TITLE_CHECK_CARD = 0x1AD7,       /* "マリオカードのデータを確認します" */
+    RES_TITLE_ENTER_NAME_GUIDE = 0x1AD8, /* "名前を入力してください" (the title line font) */
     RES_TITLE_NEW_TITLE_WON = 0x1AD9,    /* "新しい称号を手に入れました" */
     RES_TITLE_REPLACE_TITLE = 0x1ADA,    /* "新しい称号に書きかえますか?" */
+    RES_TITLE_MARIO_COIN = 0x1ADB,       /* "マリオコイン" */
+    RES_TITLE_CONTINUE = 0x1ADC,         /* "コンティニューしますか？" */
     RES_TITLE_CLASS_VS = 0x1ADE,         /* "対戦モード クラスセレクト" */
     RES_TITLE_CLASS_GP = 0x1ADF,
     RES_TITLE_CLASS_TA = 0x1AE0,
@@ -660,8 +666,13 @@ enum FlowSprite {
     RES_JOU_CAPTION_SELECT = 0x1875, /* "選択" */
     /* tpl2_JP_sp_titleFONT_*.tpl: the screen's guide line. */
     RES_TITLE_CARD_QUESTION = 0x1AD4, /* "マリオカードを持っていますか？" */
+    RES_TITLE_CHARA_SELECT = 0x1AE1, /* "キャラクターセレクト" */
+    RES_TITLE_KART_SELECT = 0x1AE2, /* "カートセレクト" */
     RES_TITLE_CUP_SELECT = 0x1AE3, /* "カップセレクト" */
     RES_TITLE_ROUND_SELECT = 0x1AE4, /* "ラウンドセレクト" */
+    RES_TITLE_COURSE_SELECT = 0x1AE5, /* "コースセレクト" */
+    RES_TITLE_ITEM_SELECT = 0x1AE6, /* "アイテムセレクト" */
+    RES_TITLE_ROULETTE = 0x1AE7, /* "使用するアイテムを３つ決めます" */
     /* Cup selection (tpl2_JP_sp_CUPsel01/02.tpl, CUPname_a.tpl). */
     RES_CUPSEL_BANNER_YOSHI = 0x1744,
     RES_CUPSEL_BANNER_GLOW = 0x175E,
