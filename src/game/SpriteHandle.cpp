@@ -5,13 +5,11 @@
 #include "game/SpriteHandle.h"
 #include "game/DisplayBuffer.h"
 extern "C" {
-/*
- * Sprite handle TU, 0x8011D890..0x801223E8: texture slot loading
+/* Sprite handles, 0x8011D890..0x801223E8: texture slot loading
  * (Resource_LoadTexUV, ResourceSlot::Release, ResourceSlot::Load,
- * ResourceSlot::ResourceSlot), the handle pool's draw functions and the handle API.
- * One float pool (0x806D6D88..) proves the four former units are one file.
- * Most of the file is C; the parts that need classes are C++ regions.
- */
+ * ResourceSlot::ResourceSlot), the handle pool's draw functions and the
+ * handle API. One float pool (0x806D6D88..) shows they are one file. Most of
+ * the file is C; the parts that need classes are C++ regions. */
 /* This unit's .data, 0x804221C8..0x80422208. */
 /* The GX TLUT names (GX_TLUT0 + n) the sprite slots load their palettes to. */
 int g_tlutNameIds[16] = {
