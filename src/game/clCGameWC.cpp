@@ -152,7 +152,7 @@ clCGameWC::clCGameWC() {
  * a banana of the field hits it as an ITEM_BANANA would; the goal line or the
  * end of time ends it and pays coins for the time taken. Same frame as
  * clCGameYI::Update. */
-/* The idle test is an inline helper: written in Update's body, its 0.1f is
+/* The idle test is Input_IsIdle: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
 int clCGameWC::Update() {
     ItemObject info;

@@ -344,9 +344,7 @@ clFlowRound::clFlowRound() {
     if (mode == ROUNDS_URA) {
         modeFlag = new SprFlag;
     }
-    if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     FlowTimer_Set(-1.0f);
     FlowCaption_Open(FLOW_ROUND, mode, 0);
     FlowCaption_Decide(0);

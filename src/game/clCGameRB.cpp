@@ -1140,7 +1140,7 @@ void RIRival::Update() {
     }
 }
 
-/* The idle test is an inline helper: written in Update's body, its 0.1f is
+/* The idle test is Input_IsIdle: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
 int clCGameRB::Update() {
     int mine;

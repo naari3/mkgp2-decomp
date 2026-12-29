@@ -5,7 +5,7 @@
  * Flags: GC/2.6, -inline deferred (functions below are in reverse address
  * order), -RTTI on, -rostr.
  * It owns its whole .sdata2 pool. The 1.0f before 0.1f order comes from
- * IsIdleInput: a 0.1f compared twice in Update's own body is CSE'd early and
+ * Input_IsIdle: a 0.1f compared twice in Update's own body is CSE'd early and
  * created before 1.0f; inside an inline helper it is created after.
  * CoinIcons::CoinIcons is last in .text (0x802151C8..0x80215508).
  */

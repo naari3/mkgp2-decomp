@@ -363,9 +363,7 @@ clFlowCourse::clFlowCourse() {
     if (g_ccClass == CCCLASS_50 && g_gameMode == GAMEMODE_VS) {
         firstHalfOnly = 1;
     }
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     FlowTimer_Set(-1.0f);
     FlowGuide_Open(RES_TITLE_COURSE_SELECT);
     InitBGM();
@@ -798,10 +796,7 @@ void clFlowCourse::TickDecision() {
     GetInputManager()->GetPlayer(0);
     if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
-        if (teSingleton<clMenuInput>::GetInstance()) {
-            clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-            input->SetEnabled(0);
-        }
+        MenuInput_Disable();
         CourseSelectEntry *params = GetCourseSelectEntry(selection);
         g_syncCupId = selection;
         SetCourseParams(params->cup, params->longRound, params->variant, reverse);

@@ -398,18 +398,15 @@ inline void ItemSelectState::DrawItems() {
     refill->Draw();
 }
 
-/* The two selection-state updates are inline helpers taking the selection
- * pointer: a plain local `sel` gets its own web colored r24, while the
- * inlined parameter shares r31 with the &g_playerData cursor as in the
- * target. */
-static void ItemSel_Begin(ItemSelectState *sel) {
-    SpriteGroup_CreateOrInit(&sel->groups[ItemSelectState::SELECT_OPENING], &sFlowItemSelGroup0Id, 0, 322.0f, 290.0f);
-    sel->groups[ItemSelectState::SELECT_OPENING]->sprite->layer = 5;
-    sel->phaseFrames = 0;
-    sel->phase = ItemSelectState::PHASE_SLIDE_IN;
+/* Starts the item table sliding in. */
+void ItemSelectState::Begin() {
+    SpriteGroup_CreateOrInit(&groups[SELECT_OPENING], &sFlowItemSelGroup0Id, 0, 322.0f, 290.0f);
+    groups[SELECT_OPENING]->sprite->layer = 5;
+    phaseFrames = 0;
+    phase = PHASE_SLIDE_IN;
 }
 
-inline void ItemSelectState::ItemSel_Ready() {
+inline void ItemSelectState::Ready() {
     SpriteHandle_SetActiveFlag(sprites[SPRITE_DIM], 1);
     phaseFrames = 0;
     phase = ItemSelectState::PHASE_DIM_IN;
@@ -1186,7 +1183,7 @@ int clFlowItem::Update() {
     RumbleUpdate();
     switch (subState) {
     case ITEMFLOW_BEGIN:
-        ItemSel_Begin(itemSelection);
+        itemSelection->Begin();
         subState = ITEMFLOW_INTRO;
         frameCounter = 0;
         break;
@@ -1212,7 +1209,7 @@ int clFlowItem::Update() {
             } else {
                 subState = ITEMFLOW_GRID;
                 itemGrid->InitSprites();
-                itemSelection->ItemSel_Ready();
+                itemSelection->Ready();
                 timeLeft = 10.0f;
             }
             SetRumbleOutput(0, 1);
