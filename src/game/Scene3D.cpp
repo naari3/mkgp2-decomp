@@ -33,6 +33,17 @@ static Mtx *Scene3D_GetView(clCamera *self) {
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
+inline void clCamera::BuildFrustum() {
+    if (HSD_CObjGetProjectionType(cobj) == PROJ_PERSPECTIVE) {
+        float aspect = HSD_CObjGetAspect(cobj);
+        frustum.Build(0.017453292f * HSD_CObjGetFov(cobj), aspect, nearClip, farClip);
+    } else {
+        DebugPrintf("************************************** \n");
+        DebugPrintf("CObj ProjectionType is not PERSPECTIVE \n");
+        DebugPrintf("************************************** \n");
+    }
+}
+
 /* The camera scene loaded from an archive. */
 clCamera::clCamera(const char *name) {
     archive = 0;
@@ -51,14 +62,7 @@ clCamera::clCamera(const char *name) {
             cobj = HSD_CObjLoadDesc((HSD_CObjDesc *)desc->camera->desc);
             nearClip = HSD_CObjGetNear(cobj);
             farClip = HSD_CObjGetFar(cobj);
-            if (HSD_CObjGetProjectionType(cobj) == PROJ_PERSPECTIVE) {
-                float aspect = HSD_CObjGetAspect(cobj);
-                frustum.Build(0.017453292f * HSD_CObjGetFov(cobj), aspect, nearClip, farClip);
-            } else {
-                DebugPrintf("************************************** \n");
-                DebugPrintf("CObj ProjectionType is not PERSPECTIVE \n");
-                DebugPrintf("************************************** \n");
-            }
+            BuildFrustum();
         }
     }
 }
@@ -245,16 +249,7 @@ int clCamera::SetPerspective(float fov, float aspectIn) {
         return 0;
     }
     HSD_CObjSetPerspective(this->cobj, fov, aspectIn);
-    if (HSD_CObjGetProjectionType(this->cobj) == PROJ_PERSPECTIVE) {
-        float aspect = HSD_CObjGetAspect(this->cobj);
-        this->frustum.Build(0.017453292f * HSD_CObjGetFov(this->cobj), aspect, this->nearClip, this->farClip);
-    } else {
-        /* Block scope: declared at file scope before the definition in the
-         * clCamera part, the two strings would go to .data. */
-        DebugPrintf("************************************** \n");
-        DebugPrintf("CObj ProjectionType is not PERSPECTIVE \n");
-        DebugPrintf("************************************** \n");
-    }
+    BuildFrustum();
     return 1;
 }
 
@@ -318,16 +313,7 @@ int clCamera::SetFarClip(float farPlane) {
         return 0;
     }
     this->farClip = farPlane;
-    if (HSD_CObjGetProjectionType(this->cobj) == PROJ_PERSPECTIVE) {
-        float aspect = HSD_CObjGetAspect(this->cobj);
-        this->frustum.Build(0.017453292f * HSD_CObjGetFov(this->cobj), aspect, this->nearClip, this->farClip);
-    } else {
-        /* Block scope: declared at file scope before the definition in the
-         * clCamera part, the two strings would go to .data. */
-        DebugPrintf("************************************** \n");
-        DebugPrintf("CObj ProjectionType is not PERSPECTIVE \n");
-        DebugPrintf("************************************** \n");
-    }
+    BuildFrustum();
     return 1;
 }
 

@@ -36,6 +36,7 @@ struct clCamera {
     void UnprojectPoint(float x, float y, float z, float *outX, float *outY, float *outZ);
     void ProjectPoint(float *outX, float *outY, float *outZ, float *outDepth, float x, float y, float z);
     int SetFarClip(float farPlane);
+    void BuildFrustum();
     struct HSD_CObj *cobj; /* 0x04 */
     unsigned char recording; /* 0x08: LinePath_Step records the kart's path into points */
     unsigned char flag9; /* 0x09 */
