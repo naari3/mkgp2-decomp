@@ -12,7 +12,7 @@ static inline void DemoScene_Seek(clNormal3D *&normal, clACamera *&scene, float 
 {
     normal->SetAnimFrame(time);
     normal->Exec();
-    DemoScene_SeekCamera(scene, time);
+    scene->SetFrame(time);
     scene->Tick(-1.0f);
 }
 

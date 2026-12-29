@@ -50,10 +50,6 @@ clCGameDemoWC::clCGameDemoWC() {
     DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
 }
 
-inline void clACamera::SetSceneFrame(float frame) {
-    DemoScene_SeekCamera(this, frame);
-}
-
 /* One frame: the map, camera and blossoms at frame `frame`, the kart on the
  * joint with the hand pose due at this frame. Returns SCENE_CHALLENGE after
  * 270 frames or when INPUT_CANCEL skips the demo, FLOWJUMP_STAY otherwise. */
@@ -67,7 +63,7 @@ int clCGameDemoWC::Update() {
     }
     normal->SetAnimFrame(frame);
     normal->Exec();
-    scene->SetSceneFrame(frame);
+    scene->SetFrame(frame);
     scene->Tick(-1.0f);
     blossom->Update();
     Mtx_GetTranslation(&previous, matrix);

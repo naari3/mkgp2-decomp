@@ -39,14 +39,8 @@ void ChallengeGoalCamera::Update(clCamera *cam, float (*mtx)[4]) {
     PSVECNormalize((Vec *)m[0], (Vec *)m[0]);
     PSVECNormalize((Vec *)m[1], (Vec *)m[1]);
     PSVECNormalize((Vec *)m[2], (Vec *)m[2]);
-    clACamera *a = scene;
-    float t = this->t;
-    if (!(a->frame < 0.0f) && !(t < 0.0f)) {
-        a->restart = 1;
-        a->frame = t;
-    }
-    a = scene;
-    a->Tick(-1.0f);
+    scene->SetFrame(t);
+    scene->Tick(-1.0f);
     scene->GetEyePosition(&eye);
     scene->GetInterest(&interest);
     PSMTXMultVec(m, &eye, &eye);

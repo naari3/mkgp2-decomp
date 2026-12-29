@@ -366,27 +366,6 @@ float g_koopaFlameOuterAlpha = 0.8f;
 float g_koopaFlameInnerScale = 0.7f;
 float g_koopaFlameInnerAlpha = 1.0f;
 
-inline void clACamera::CoinScene3D_SetAnimFrame(float frame) {
-    if (this->frame < 0.0f || frame < 0.0f) {
-        return;
-    }
-    restart = 1;
-    this->frame = frame;
-}
-
-inline void clACamera::CoinScene3D_UpdateAnim() {
-    if (speed == -1.0f) {
-        return;
-    }
-    if (restart) {
-        restart = 0;
-    } else {
-        frame += speed;
-    }
-    HSD_CObjReqAnim(cobj, frame);
-    HSD_CObjAnim(cobj);
-}
-
 /* Holds the shell in the driver's hand: the joint's matrix turned a
  * quarter round Z, 2.5 along its Y axis. */
 inline void BlackShell::AttachToJoint() {
@@ -1114,8 +1093,8 @@ inline void DefeatDemo::Update() {
     if (frame == 180.0f && g_characterId != CHARA_BOWSER) {
         SoundMgr_Play(SE_KP_DEFEAT);
     }
-    scene->CoinScene3D_SetAnimFrame(frame);
-    scene->CoinScene3D_UpdateAnim();
+    scene->SetFrame(frame);
+    scene->Tick(-1.0f);
     body->SetAnimFrame(frame);
     body->Exec();
     hand->SetAnimFrame(frame);

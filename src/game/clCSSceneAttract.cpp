@@ -1618,15 +1618,6 @@ static inline void Demo_Glow(float &glow, float t) {
     }
 }
 
-/* clACamera has no setter for its frame; Tick(-1.0f) then shows it as is. */
-inline void clACamera::SetFrame(float f) {
-    if (frame < 0.0f || f < 0.0f) {
-        return;
-    }
-    restart = 1;
-    frame = f;
-}
-
 /* The keyed demo: up to 21 scenes (camera, lights and model each) played
  * in turn, with karts, sprites and a coin, driven by an AttractScriptEntry
  * script. */
