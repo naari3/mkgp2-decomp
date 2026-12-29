@@ -15756,6 +15756,14 @@ at a time and then all together. What is left as a private helper:
   - `{0.0f, 0.0f, 0.0f}` initialisers do not share: each written one has its
     own .rodata template, so the target's count says how often it was written
     (clScreenEffect, clEnemyRunInterface::GroundedMovement).
+  - same length but two registers swapped (20 to 35 words): change the order in
+    which the helper declares its locals. ItemEffectLane::ApplyEffects became
+    one function for both callers once `steer` and `scale` were declared before
+    the `effect` pointer they are read through (8 of 24 orders match);
+  - a routine that is in the image and also expanded in functions above it is
+    an inline function plus a one-line function that calls it (clGame's
+    ApplyCourse and SetCourseParams): an `inline` that is declared first and
+    defined after its callers is still expanded, a plain one is not.
 - **`goto fail` stays.** A constructor that jumps to a shared clean-up tail
   (clRipple, clSea, CoinSystem, ClStream) is not an inlined `if (!Init(..))
   { free; }`: MWCC keeps the result of an inlined function with several
