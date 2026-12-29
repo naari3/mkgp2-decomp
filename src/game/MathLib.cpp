@@ -629,17 +629,10 @@ void Vec3_ReflectKeepLength(Vec *out, Vec dir, Vec normal) {
 
 void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]) {
     PSMTX44Identity(dst);
-    for (int i = 0; i < 3; i++) {
-        dst[0][i] = src[i][0];
-    }
-    for (int i = 0; i < 3; i++) {
-        dst[1][i] = src[i][1];
-    }
-    for (int i = 0; i < 3; i++) {
-        dst[2][i] = src[i][2];
-    }
-    for (int i = 0; i < 3; i++) {
-        dst[3][i] = src[i][3];
+    for (int i = 0; i < 4; i++) {
+        dst[i][0] = src[0][i];
+        dst[i][1] = src[1][i];
+        dst[i][2] = src[2][i];
     }
 }
 
