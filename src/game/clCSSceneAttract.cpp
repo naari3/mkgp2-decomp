@@ -1695,6 +1695,33 @@ inline void clCSPartsKart::SetMatrix(const float (*m)[4]) {
     }
 }
 
+/* clCSPartsExplain's rows of g_attractSprites: the game instructions in
+ * Japanese (at_sp_tech01.tpl) and in English (e_at_sp_tech01.tpl). */
+enum ExplainSprite {
+    EXPLAIN_WHEEL = 0x14,  /* five frames, the button lights up */
+    EXPLAIN_TEXT_COINS = 0x19,
+    EXPLAIN_TEXT_ITEM_BOX,
+    EXPLAIN_TEXT_USE_ITEM,
+    EXPLAIN_FRAME_LEFT,
+    EXPLAIN_FRAME_MIDDLE,
+    EXPLAIN_FRAME_RIGHT,
+    EXPLAIN_POINTER,
+    EXPLAIN_POINTER_GLOW,
+    EXPLAIN_TITLE_LIT,
+    EXPLAIN_TITLE,
+    EXPLAIN_EN_WHEEL = 0x3E,
+    EXPLAIN_EN_TEXT_COINS = 0x43,
+    EXPLAIN_EN_TEXT_ITEM_BOX,
+    EXPLAIN_EN_TEXT_USE_ITEM,
+    EXPLAIN_EN_FRAME_LEFT,
+    EXPLAIN_EN_FRAME_MIDDLE,
+    EXPLAIN_EN_FRAME_RIGHT,
+    EXPLAIN_EN_POINTER,
+    EXPLAIN_EN_POINTER_GLOW,
+    EXPLAIN_EN_TITLE,
+    EXPLAIN_EN_TITLE_LIT,
+};
+
 /* An unscaled, unrotated, untinted layer-0 sprite of clCSPartsExplain. */
 #define COURSE_DRAW(id, flags, x, y, a) \
     this->cache->Draw(0, id, flags, x, y, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, a)
@@ -1909,29 +1936,29 @@ inline void clCSPartsExplain::Update() {
         Demo_FadeInOut(fade, t, 70.0f, 200.0f);
         Demo_Glow(s, t - 70.0f);
         if (mode == 1) {
-            COURSE_DRAW(0x46, 0, 169.5f, 121.5f, fade);
-            COURSE_DRAW(0x47, 0, 208.0f, 129.5f, fade);
-            COURSE_DRAW(0x47, 0, 240.0f, 129.5f, fade);
-            COURSE_DRAW(0x47, 0, 272.0f, 129.5f, fade);
-            COURSE_DRAW(0x47, 0, 304.0f, 129.5f, fade);
-            COURSE_DRAW(0x47, 0, 336.0f, 129.5f, fade);
-            COURSE_DRAW(0x48, 0, 372.0f, 129.5f, fade);
-            COURSE_DRAW(0x44, 0, 272.0f, 132.0f, fade);
-            COURSE_DRAW(0x49, 0, 281.5f, 207.5f, fade);
-            COURSE_DRAW(0x4A, 1, 313.0f, 239.0f, fade * s);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_LEFT, 0, 169.5f, 121.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 208.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 240.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 272.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 304.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 336.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_RIGHT, 0, 372.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_TEXT_ITEM_BOX, 0, 272.0f, 132.0f, fade);
+            COURSE_DRAW(EXPLAIN_EN_POINTER, 0, 281.5f, 207.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_POINTER_GLOW, 1, 313.0f, 239.0f, fade * s);
         } else {
-            COURSE_DRAW(0x1C, 0, 169.5f, 121.5f, fade);
-            COURSE_DRAW(0x1D, 0, 208.0f, 129.5f, fade);
-            COURSE_DRAW(0x1D, 0, 240.0f, 129.5f, fade);
-            COURSE_DRAW(0x1D, 0, 272.0f, 129.5f, fade);
-            COURSE_DRAW(0x1D, 0, 304.0f, 129.5f, fade);
-            COURSE_DRAW(0x1D, 0, 336.0f, 129.5f, fade);
-            COURSE_DRAW(0x1D, 0, 368.0f, 129.5f, fade);
-            COURSE_DRAW(0x1D, 0, 400.0f, 129.5f, fade);
-            COURSE_DRAW(0x1E, 0, 436.0f, 129.5f, fade);
-            COURSE_DRAW(0x1A, 0, 310.0f, 132.0f, fade);
-            COURSE_DRAW(0x1F, 0, 281.5f, 207.5f, fade);
-            COURSE_DRAW(0x20, 1, 313.0f, 239.0f, fade * s);
+            COURSE_DRAW(EXPLAIN_FRAME_LEFT, 0, 169.5f, 121.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 208.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 240.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 272.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 304.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 336.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 368.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 400.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_RIGHT, 0, 436.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_TEXT_ITEM_BOX, 0, 310.0f, 132.0f, fade);
+            COURSE_DRAW(EXPLAIN_POINTER, 0, 281.5f, 207.5f, fade);
+            COURSE_DRAW(EXPLAIN_POINTER_GLOW, 1, 313.0f, 239.0f, fade * s);
         }
     }
 
@@ -1943,31 +1970,31 @@ inline void clCSPartsExplain::Update() {
             n = 9 - n;
         }
         if (mode == 1) {
-            COURSE_DRAW(0x46, 0, 169.5f, 111.5f, fade);
-            COURSE_DRAW(0x47, 0, 208.0f, 119.5f, fade);
-            COURSE_DRAW(0x47, 0, 240.0f, 119.5f, fade);
-            COURSE_DRAW(0x47, 0, 272.0f, 119.5f, fade);
-            COURSE_DRAW(0x47, 0, 304.0f, 119.5f, fade);
-            COURSE_DRAW(0x47, 0, 336.0f, 119.5f, fade);
-            COURSE_DRAW(0x47, 0, 368.0f, 119.5f, fade);
-            COURSE_DRAW(0x47, 0, 400.0f, 119.5f, fade);
-            COURSE_DRAW(0x47, 0, 432.0f, 119.5f, fade);
-            COURSE_DRAW(0x48, 0, 468.0f, 119.5f, fade);
-            COURSE_DRAW(0x45, 0, 364.0f, 122.0f, fade);
-            COURSE_DRAW(n + 0x3E, 0, 213.0f, 121.0f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_LEFT, 0, 169.5f, 111.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 208.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 240.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 272.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 304.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 336.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 368.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 400.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 432.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_RIGHT, 0, 468.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_TEXT_USE_ITEM, 0, 364.0f, 122.0f, fade);
+            COURSE_DRAW(n + EXPLAIN_EN_WHEEL, 0, 213.0f, 121.0f, fade);
         } else {
-            COURSE_DRAW(0x1C, 0, 169.5f, 111.5f, fade);
-            COURSE_DRAW(0x1D, 0, 208.0f, 119.5f, fade);
-            COURSE_DRAW(0x1D, 0, 240.0f, 119.5f, fade);
-            COURSE_DRAW(0x1D, 0, 272.0f, 119.5f, fade);
-            COURSE_DRAW(0x1D, 0, 304.0f, 119.5f, fade);
-            COURSE_DRAW(0x1D, 0, 336.0f, 119.5f, fade);
-            COURSE_DRAW(0x1D, 0, 368.0f, 119.5f, fade);
-            COURSE_DRAW(0x1D, 0, 400.0f, 119.5f, fade);
-            COURSE_DRAW(0x1D, 0, 432.0f, 119.5f, fade);
-            COURSE_DRAW(0x1E, 0, 468.0f, 119.5f, fade);
-            COURSE_DRAW(0x1B, 0, 364.0f, 122.0f, fade);
-            COURSE_DRAW(n + 0x14, 0, 213.0f, 121.0f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_LEFT, 0, 169.5f, 111.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 208.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 240.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 272.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 304.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 336.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 368.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 400.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 432.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_RIGHT, 0, 468.0f, 119.5f, fade);
+            COURSE_DRAW(EXPLAIN_TEXT_USE_ITEM, 0, 364.0f, 122.0f, fade);
+            COURSE_DRAW(n + EXPLAIN_WHEEL, 0, 213.0f, 121.0f, fade);
         }
     }
 
@@ -1976,39 +2003,39 @@ inline void clCSPartsExplain::Update() {
         Demo_FadeInOut(fade, t, 670.0f, 800.0f);
         Demo_Glow(s, t - 670.0f);
         if (mode == 1) {
-            COURSE_DRAW(0x46, 0, 209.5f, 121.5f, fade);
-            COURSE_DRAW(0x47, 0, 248.0f, 129.5f, fade);
-            COURSE_DRAW(0x47, 0, 280.0f, 129.5f, fade);
-            COURSE_DRAW(0x47, 0, 312.0f, 129.5f, fade);
-            COURSE_DRAW(0x47, 0, 344.0f, 129.5f, fade);
-            COURSE_DRAW(0x47, 0, 376.0f, 129.5f, fade);
-            COURSE_DRAW(0x48, 0, 412.0f, 129.5f, fade);
-            COURSE_DRAW(0x43, 0, 312.5f, 132.0f, fade);
-            COURSE_DRAW(0x49, 0, 281.5f, 207.5f, fade);
-            COURSE_DRAW(0x4A, 1, 313.0f, 239.0f, fade * s);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_LEFT, 0, 209.5f, 121.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 248.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 280.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 312.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 344.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_MIDDLE, 0, 376.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_FRAME_RIGHT, 0, 412.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_TEXT_COINS, 0, 312.5f, 132.0f, fade);
+            COURSE_DRAW(EXPLAIN_EN_POINTER, 0, 281.5f, 207.5f, fade);
+            COURSE_DRAW(EXPLAIN_EN_POINTER_GLOW, 1, 313.0f, 239.0f, fade * s);
         } else {
-            COURSE_DRAW(0x1C, 0, 209.5f, 121.5f, fade);
-            COURSE_DRAW(0x1D, 0, 248.0f, 129.5f, fade);
-            COURSE_DRAW(0x1D, 0, 280.0f, 129.5f, fade);
-            COURSE_DRAW(0x1D, 0, 312.0f, 129.5f, fade);
-            COURSE_DRAW(0x1D, 0, 344.0f, 129.5f, fade);
-            COURSE_DRAW(0x1D, 0, 376.0f, 129.5f, fade);
-            COURSE_DRAW(0x1E, 0, 412.0f, 129.5f, fade);
-            COURSE_DRAW(0x19, 0, 313.0f, 132.0f, fade);
-            COURSE_DRAW(0x1F, 0, 281.5f, 207.5f, fade);
-            COURSE_DRAW(0x20, 1, 313.0f, 239.0f, fade * s);
+            COURSE_DRAW(EXPLAIN_FRAME_LEFT, 0, 209.5f, 121.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 248.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 280.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 312.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 344.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_MIDDLE, 0, 376.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_FRAME_RIGHT, 0, 412.0f, 129.5f, fade);
+            COURSE_DRAW(EXPLAIN_TEXT_COINS, 0, 313.0f, 132.0f, fade);
+            COURSE_DRAW(EXPLAIN_POINTER, 0, 281.5f, 207.5f, fade);
+            COURSE_DRAW(EXPLAIN_POINTER_GLOW, 1, 313.0f, 239.0f, fade * s);
         }
     }
 
     if (mode == 1) {
-        COURSE_DRAW(0x4B, 0, 506.0f, 400.0f, 1.0f);
+        COURSE_DRAW(EXPLAIN_EN_TITLE, 0, 506.0f, 400.0f, 1.0f);
         if (blink >= 30.0f) {
-            COURSE_DRAW(0x4C, 0, 532.0f, 401.0f, 1.0f);
+            COURSE_DRAW(EXPLAIN_EN_TITLE_LIT, 0, 532.0f, 401.0f, 1.0f);
         }
     } else if (blink < 30.0f) {
-        COURSE_DRAW(0x21, 0, 533.5f, 400.0f, 1.0f);
+        COURSE_DRAW(EXPLAIN_TITLE_LIT, 0, 533.5f, 400.0f, 1.0f);
     } else {
-        COURSE_DRAW(0x22, 0, 533.5f, 400.0f, 1.0f);
+        COURSE_DRAW(EXPLAIN_TITLE, 0, 533.5f, 400.0f, 1.0f);
     }
     if ((blink += 1.0f) >= 60.0f) {
         blink = 0.0f;
