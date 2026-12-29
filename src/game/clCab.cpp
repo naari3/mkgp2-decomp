@@ -1,11 +1,11 @@
-/* clCab (0x80039E10..0x8003A154): operator-menu "volume calibration" job.
- * Tracks the raw JVS analog channels (steering / accel / brake), records
- * the min/max excursion of each, and on teardown publishes the calibration
- * to the JVS input layer and the backup shadow block.
+/* clCab (0x80039E10..0x8003A154): the operator menu's volume calibration
+ * page. It follows the raw JVS analog channels (wheel, accelerator, brake),
+ * records each one's lowest and highest value, and when the page closes
+ * hands the calibration to the JVS input layer and the backup block.
  *
- * Built with RTTI: the clJobRunner / clCab type_info objects, the vtable
- * and the TU's string pool (pedal names, "clJobRunner", overlay formats)
- * are all owned here. */
+ * Built with RTTI: the type_info of clJobRunner and clCab, the vtable and
+ * the file's strings (pedal names, "clJobRunner", the page's formats) are
+ * all in this file. */
 
 #include "game/InputButtons.h"
 #include "game/types/InputPlayer.h"
@@ -79,9 +79,9 @@ clCab::~clCab() {
     Backup_PublishShadowCopy_Inline();
 }
 
-/* Reads the wheel and the two pedals and widens their ranges, takes the
- * position data the steering board sent; button 0x40 sends it status bits
- * 0xC. Returns -4 when the page is left (0x401), else -2. */
+/* Reads the wheel and the two pedals and widens their ranges, and takes
+ * the position data the steering board sent; INPUT_UP lights its blue and
+ * red lamps. Returns FLOWJUMP_MENU on DECIDE or CANCEL, else FLOWJUMP_STAY. */
 int clCab::Update() {
     int pedals[2] = { g_jvsOperatorBits[5], g_jvsOperatorBits[6] };
     int wheel = g_jvsOperatorBits[4];
