@@ -1385,48 +1385,31 @@ int KartDriver::SetSteerYaw(float y) {
     return 1;
 }
 
-int KartDriver::SetWheel0TranslateY(float y) {
-    if (model == 0 || driver == 0) {
+static inline int KartDriver_SetWheelTranslateY(KartDriver *kart, int index, float y) {
+    if (kart->model == 0 || kart->driver == 0) {
         return 0;
     }
-    HSD_JObj *jobj = wheel[0];
+    HSD_JObj *jobj = kart->wheel[index];
     if (jobj != 0) {
         HSD_JObjSetTranslateY(jobj, y);
     }
     return 1;
+}
+
+int KartDriver::SetWheel0TranslateY(float y) {
+    return KartDriver_SetWheelTranslateY(this, 0, y);
 }
 
 int KartDriver::SetWheel1TranslateY(float y) {
-    if (model == 0 || driver == 0) {
-        return 0;
-    }
-    HSD_JObj *jobj = wheel[1];
-    if (jobj != 0) {
-        HSD_JObjSetTranslateY(jobj, y);
-    }
-    return 1;
+    return KartDriver_SetWheelTranslateY(this, 1, y);
 }
 
 int KartDriver::SetWheel2TranslateY(float y) {
-    if (model == 0 || driver == 0) {
-        return 0;
-    }
-    HSD_JObj *jobj = wheel[2];
-    if (jobj != 0) {
-        HSD_JObjSetTranslateY(jobj, y);
-    }
-    return 1;
+    return KartDriver_SetWheelTranslateY(this, 2, y);
 }
 
 int KartDriver::SetWheel3TranslateY(float y) {
-    if (model == 0 || driver == 0) {
-        return 0;
-    }
-    HSD_JObj *jobj = wheel[3];
-    if (jobj != 0) {
-        HSD_JObjSetTranslateY(jobj, y);
-    }
-    return 1;
+    return KartDriver_SetWheelTranslateY(this, 3, y);
 }
 
 float (*KartDriver::GetKartRootMtx())[4] {
