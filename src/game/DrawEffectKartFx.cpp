@@ -325,7 +325,7 @@ inline void DrawEffect::ChainBuildMatrix(float m[4][4])
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, -1.0f, m, m);
         Matrix4_RotateZXY(m, rot);
         Mtx44_Translate(m, m, pos);
-        Mtx_TransposeFromMtx44(slot.mtx, m);
+        slot.SetMatrix(m);
     }
 }
 
@@ -724,7 +724,7 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
 }
 
 static inline void FollowMatrix(DrawEffect *self, Mtx44 root) {
-    Mtx_TransposeFromMtx44(self->slot.mtx, root);
+    self->slot.SetMatrix(root);
     Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
 }
 
@@ -2106,7 +2106,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     Matrix4_PreMultiplyRotZ(self->rot.z, matrix, matrix);
     Matrix4_PreMultiplyRotY(self->rot.y, matrix, matrix);
     Mtx44_Translate(matrix, matrix, self->pos);
-    Mtx_TransposeFromMtx44(self->slot.mtx, matrix);
+    self->slot.SetMatrix(matrix);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -2338,7 +2338,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
                 Matrix4_PreMultiplyRotZ(roll, matrix, matrix);
                 Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
                 Mtx44_Translate(matrix,matrix,self->work.children[4]->pos);
-                Mtx_TransposeFromMtx44(self->work.children[4]->slot.mtx,matrix);
+                self->work.children[4]->slot.SetMatrix(matrix);
             }
         }
     }

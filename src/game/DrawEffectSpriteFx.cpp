@@ -1151,7 +1151,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
         Mtx44_Scale_Uniform(2.0f, m, m);
         Mtx44_Translate(m, m, g_usaMimiEarsOffsets[self->common.target->GetCharaIndex()]);
         Matrix4_Multiply(m, m, joint);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+        self->sprite.SetMatrix(m);
         Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     }
 
@@ -1525,7 +1525,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
         Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+        self->sprite.SetMatrix(m);
     }
     DrawEffect_TickTimers(w->timers);
 }

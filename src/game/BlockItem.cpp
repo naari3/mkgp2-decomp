@@ -95,7 +95,7 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);
         Matrix4_RotateZXY(matrix, item->rotation);
         Mtx44_Translate(matrix, matrix, item->position);
-        Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
+        item->sprite.SetMatrix(matrix);
     }
     ItemObject_TickTimers(context->timers);
 }

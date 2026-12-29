@@ -296,7 +296,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             Matrix4_PreMultiplyRotZ(e->rot.z, splashMtx, splashMtx);
             Matrix4_PreMultiplyRotY(e->rot.y, splashMtx, splashMtx);
             Mtx44_Translate(splashMtx, splashMtx, e->pos);
-            Mtx_TransposeFromMtx44(e->slot.mtx, splashMtx);
+            e->slot.SetMatrix(splashMtx);
             e->slot.TickAnim(1);
             e->slot.visible = 1;
         } else {
@@ -341,7 +341,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                 Mtx44_Scale_PerAxis(ringMtx, ringMtx, e->scale, e->scale, e->scale * stretchZ);
                 Matrix4_RotateZXY(ringMtx, e->rot);
                 Mtx44_Translate(ringMtx, ringMtx, e->pos);
-                Mtx_TransposeFromMtx44(e->slot.mtx, ringMtx);
+                e->slot.SetMatrix(ringMtx);
                 e->slot.visible = 1;
             } else {
                 e->slot.visible = 0;
@@ -392,7 +392,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                     Mtx44_Scale_PerAxis(ring2Mtx, ring2Mtx, e->scale, e->scale, e->scale * stretchZ);
                     Matrix4_RotateZXY(ring2Mtx, e->rot);
                     Mtx44_Translate(ring2Mtx, ring2Mtx, e->pos);
-                    Mtx_TransposeFromMtx44(e->slot.mtx, ring2Mtx);
+                    e->slot.SetMatrix(ring2Mtx);
                     e->slot.visible = 1;
                 } else {
                     e->slot.visible = 0;

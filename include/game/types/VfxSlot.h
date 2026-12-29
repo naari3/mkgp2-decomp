@@ -8,6 +8,7 @@ enum VfxSlotKind {
 };
 
 #include "game/types/Vec.h"
+#include "game/MathLib.h"
 
 /* An effect model slot of VfxSlot.cpp: the layout of SpriteSlot up to
  * 0x64, then its draw callback and a fixed position. */
@@ -35,6 +36,8 @@ struct VfxSlot {
     /* 0x068 */ void *drawArg;  /* passed to draw instead of the slot */
     /* 0x06C */ Vec fixedPos;
 
+    /* Draws the model with the matrix `m` (4x4, rows and columns swapped). */
+    void SetMatrix(float m[4][4]) { Mtx_TransposeFromMtx44(mtx, m); }
     void SetVisible(unsigned char on) { visible = on; }
     void ResolveJoint(const char *joint);
     void SetUVScroll(float dx, float dy);

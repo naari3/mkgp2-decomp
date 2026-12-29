@@ -94,7 +94,7 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
         Mtx44_Scale_Uniform(self->scale, mtx, mtx);
         Matrix4_RotateZXY(mtx, self->rotation);
         Mtx44_Translate(mtx, mtx, self->position);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, mtx);
+        self->sprite.SetMatrix(mtx);
     }
     ItemObject_TickTimers(sub->timers);
 }

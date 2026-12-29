@@ -118,7 +118,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         Matrix4_Identity(rotMtx);
         Matrix4_PreMultiplyRotY(self->rotation.y, rotMtx, rotMtx);
         Matrix4_Multiply(spriteMtx, rotMtx, spriteMtx);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, spriteMtx);
+        self->sprite.SetMatrix(spriteMtx);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:

@@ -169,7 +169,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
         Matrix4_Identity(m);
         Matrix4_PreMultiplyRotY(sub->tornado.children[i]->common.u14.angle, m, m);
         Matrix4_Multiply(m, m, handMtx);
-        Mtx_TransposeFromMtx44(sub->tornado.children[i]->sprite.matrix, m);
+        sub->tornado.children[i]->sprite.SetMatrix(m);
         Mtx44_GetTranslation_ColMajor(&sub->tornado.children[i]->position, m);
         sub->tornado.children[i]->scale = self->scale;
         sub->tornado.children[i]->sprite.alpha = self->sprite.alpha;

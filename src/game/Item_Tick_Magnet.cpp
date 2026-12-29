@@ -40,7 +40,7 @@ void Item_Tick_Magnet(ItemObject *self) {
         Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+        self->sprite.SetMatrix(m);
         Item_HideInFirstPerson(self, w->driver);
         if (w->fx) {
             if (self->sprite.animated) {

@@ -815,7 +815,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     Mtx44_Scale_Uniform(item->scale, sm, sm);
     Matrix4_PreMultiplyTranslation(0.0f, Item_HeldHeightForChara(kart->chara), 0.0f, sm, sm);
     Matrix4_Multiply(mtx, sm, mtx);
-    Mtx_TransposeFromMtx44(item->sprite.matrix, mtx);
+    item->sprite.SetMatrix(mtx);
     if (kart != 0) {
         frame = kart->animFrame;
         a = 78.0f * (frame / 60.0f);
@@ -1225,7 +1225,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         Matrix4_Identity(adjust);
         Mtx44_Scale_Uniform(item->scale, adjust, adjust);
         Matrix4_Multiply(local, adjust, local);
-        Mtx_TransposeFromMtx44(item->sprite.matrix, local);
+        item->sprite.SetMatrix(local);
         Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
     }
 }
@@ -1275,7 +1275,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Matrix4_Identity(local);
     Mtx44_Scale_Uniform(this->scale, local, local);
     Matrix4_Multiply(work, local, work);
-    Mtx_TransposeFromMtx44(sprite.matrix, work);
+    sprite.SetMatrix(work);
     Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
 }
 
@@ -1324,7 +1324,7 @@ void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float heigh
     Matrix4_PreMultiplyRotY(yaw, localTransform, localTransform);
     Matrix4_PreMultiplyTranslation(0.0f, height * this->scale, 0.0f, localTransform, localTransform);
     Matrix4_Multiply(attachmentTransform, localTransform, attachmentTransform);
-    Mtx_TransposeFromMtx44(sprite.matrix, attachmentTransform);
+    sprite.SetMatrix(attachmentTransform);
     Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
 }
 

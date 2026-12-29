@@ -133,7 +133,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotY(yaw, m, m);
     Mtx44_Translate(m, m, self->position);
-    Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+    self->sprite.SetMatrix(m);
     if (sub->fx != 0) {
         Vec3_Copy(&sub->fx->pos, &self->position);
         Mtx_Copy(sub->fx->slot.mtx, self->sprite.matrix);

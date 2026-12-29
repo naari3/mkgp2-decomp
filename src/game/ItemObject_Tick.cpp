@@ -692,7 +692,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
         Matrix4_Identity(sm);
         Mtx44_Scale_PerAxis(sm, sm, s.x, s.y, s.z);
         Matrix4_Multiply(m, sm, m);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+        self->sprite.SetMatrix(m);
         w->phase += 1.0f;
         if (101.0f <= w->phase) {
             w->phase = 101.0f;
@@ -748,7 +748,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             Vec3_SetLength(&d, &d, 0.1f);
             Mtx_TransposeToMtx44(tm, w->child->sprite.matrix);
             Mtx44_Translate(tm, tm, d);
-            Mtx_TransposeFromMtx44(w->child->sprite.matrix, tm);
+            w->child->sprite.SetMatrix(tm);
         }
         if (w->timers[0] == 0) {
             w->timers[0] = 60;
@@ -1616,7 +1616,7 @@ void Item_Tick_Conga(ItemObject *self) {
             Matrix4_Identity(m);
             Mtx44_Scale_Uniform(self->scale, m, m);
             Matrix4_Multiply(root, m, root);
-            Mtx_TransposeFromMtx44(self->sprite.matrix, root);
+            self->sprite.SetMatrix(root);
             Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
             break;
         }

@@ -176,7 +176,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         Matrix4_Identity(mB);
         Mtx44_Scale_Uniform(s, mB, mB);
         Matrix4_Multiply(mA, mB, mA);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, mA);
+        self->sprite.SetMatrix(mA);
     }
     if (w->fx != 0) {
         Vec3_Copy(&w->fx->pos, &self->position);

@@ -176,7 +176,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
                 Matrix4_Identity(rotationMatrix);
                 Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), rotationMatrix, rotationMatrix);
                 Matrix4_Multiply(jointMatrix, rotationMatrix, jointMatrix);
-                Mtx_TransposeFromMtx44(context->children[i]->sprite.matrix, jointMatrix);
+                context->children[i]->sprite.SetMatrix(jointMatrix);
                 unsigned int digit = ones;
                 if (i != 0) digit = tens;
                 if (context->children[i]->sprite.anim != digit) {

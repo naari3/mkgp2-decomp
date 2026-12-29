@@ -2,6 +2,7 @@
 #define GAME_TYPES_SPRITESLOT_H
 
 #include "game/types/Vec.h"
+#include "game/MathLib.h"
 
 /* An item or effect model with its animation state, colour, UV offset
  * and bound matrix (SpriteSlot.cpp). VfxSlot has the same first 0x64
@@ -49,6 +50,8 @@ struct SpriteSlot {
     /* 0x030 */ float translate_dy;
     /* 0x034 */ float matrix[3][4];  /* SpriteSlot::SetMatrixSourceEnabled */
 
+    /* Draws the model with the matrix `m` (4x4, rows and columns swapped). */
+    void SetMatrix(float m[4][4]) { Mtx_TransposeFromMtx44(matrix, m); }
     void SetSpeed(float speed);
     void SetAnim(signed char anim, float frame = 0.0f);
     void ClearAnimSpeed();

@@ -199,7 +199,7 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
         Mtx44_Scale_Uniform(self->scale, m44, m44);
         Matrix4_RotateZXY(m44, self->rotation);
         Mtx44_Translate(m44, m44, self->position);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, m44);
+        self->sprite.SetMatrix(m44);
     }
     if (sub->fx != 0) {
         /* The trail effect, 4 above the tack in its own space (the

@@ -99,7 +99,7 @@ void Item_Tick_Taru(ItemObject *item) {
         Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
         Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
         Mtx44_Translate(matrix, matrix, item->position);
-        Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
+        item->sprite.SetMatrix(matrix);
     }
     ItemObject_TickTimers(state->timers);
 }
