@@ -188,8 +188,13 @@ void clRsContinueTask::Select() {
     creditReady = ready;
     return;
 
-/* Paid and confirmed. Kept after the return with a goto: written in place
- * of the goto, the block moves and main.dol no longer matches (tried 12-28). */
+/* Paid and confirmed.
+ * fakematch (goto): the choice jumps behind the return.
+ * natural: this block in place of the goto. 12-29: that, and the block in an
+ * inline member called there, put it in the middle of the function; a done
+ * flag, or the choice in an inline bool member with the block behind its
+ * call, keeps the flag in a register. `do { ... break; } while (0)` gives the
+ * same code as the goto. */
 confirmed:
     detail->Close();
     g_continueChosen = 1;

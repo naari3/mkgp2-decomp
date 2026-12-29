@@ -1198,8 +1198,9 @@ unsigned short CardChar_ToSjis(unsigned short c) {
  * space, 0xC000 a new line; full glyphs advance a full cell, narrow ones a
  * narrow cell (a full one in the large font). */
 void TextRenderer::Draw(TextManager *manager, int layer) {
-    /* Text and layer kept together in one local struct: as two plain locals
-     * the register use differs from the target. */
+    /* fakematch (register allocation): text and layer kept together in one
+     * local struct. natural: the parameters themselves, or two locals (12-29:
+     * plain and const, in either order), which use other registers. */
     struct {
         const TextManager *text;
         int layer;

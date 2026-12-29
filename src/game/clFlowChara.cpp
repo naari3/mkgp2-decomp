@@ -181,9 +181,9 @@ clFlowChara::clFlowChara() {
     display = 0;
     leftArrow = new Sprite(0x9c, 1, 82.0f, 135.0f, -0.7f, 0.7f, 0.0f, 1.0f);
     rightArrow = new Sprite(0x9c, 1, 182.0f, 135.0f, 0.7f, 0.7f, 0.0f, 1.0f);
-    for (int n = 0; n < 3; n++) {
-        stats[n] = 0;
-    }
+    accelBar = 0;
+    weightBar = 0;
+    topSpeedBar = 0;
     texMgr = new TextManager;
     for (int i = 0; i < CHARA_COUNT; i++) {
         int f = CharacterAtSlot(i);
@@ -248,12 +248,9 @@ clFlowChara::~clFlowChara() {
     DestroyRumbleController();
     delete leftArrow;
     delete rightArrow;
-    /* fakematch (unrolled): the three stat sprites are deleted one by one.
-     * natural: for (i = 0; i < 3; i++) delete stats[i]; (12-27, lane 2:
-     * the destructor's code changes). */
-    delete stats[0];
-    delete stats[1];
-    delete stats[2];
+    delete accelBar;
+    delete weightBar;
+    delete topSpeedBar;
     delete texMgr;
     for (int i = 0; i < CHARA_COUNT; i++) {
         delete normals[i];
@@ -472,12 +469,12 @@ int clFlowChara::Update() {
             display = 0;
             delete header;
             header = 0;
-            delete stats[0];
-            delete stats[1];
-            delete stats[2];
-            for (int j = 0; j < 3; j++) {
-                stats[j] = 0;
-            }
+            delete accelBar;
+            delete weightBar;
+            delete topSpeedBar;
+            accelBar = 0;
+            weightBar = 0;
+            topSpeedBar = 0;
             SetRumbleOutput(0, 0);
         }
         if (frame == 14) {
@@ -563,14 +560,14 @@ int clFlowChara::Update() {
         if (rightArrow) {
             rightArrow->AdvanceAnim(0.0165f);
         }
-        if (stats[0]) {
-            stats[0]->AdvanceAnim(0.0165f);
+        if (accelBar) {
+            accelBar->AdvanceAnim(0.0165f);
         }
-        if (stats[1]) {
-            stats[1]->AdvanceAnim(0.0165f);
+        if (weightBar) {
+            weightBar->AdvanceAnim(0.0165f);
         }
-        if (stats[2]) {
-            stats[2]->AdvanceAnim(0.0165f);
+        if (topSpeedBar) {
+            topSpeedBar->AdvanceAnim(0.0165f);
         }
         if (normals[selection]) {
             normals[selection]->Exec();
@@ -627,14 +624,14 @@ void clFlowChara::Draw() {
         if (rightArrow) {
             rightArrow->Draw();
         }
-        if (stats[0]) {
-            stats[0]->Draw();
+        if (accelBar) {
+            accelBar->Draw();
         }
-        if (stats[1]) {
-            stats[1]->Draw();
+        if (weightBar) {
+            weightBar->Draw();
         }
-        if (stats[2]) {
-            stats[2]->Draw();
+        if (topSpeedBar) {
+            topSpeedBar->Draw();
         }
         if (owner && owner->Ready()) {
             lightList->ApplyForCObj();
@@ -801,18 +798,18 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     }
     joint =
         normals[selection]->ResolveJointByName("demo_chara_kart_null_joint");
-    delete stats[0];
-    delete stats[1];
-    delete stats[2];
-    stats[0] = new Sprite(0x16B, 1, 240.0f, 314.0f);
-    stats[1] = new Sprite(0x16B, 1, 240.0f, 337.0f);
-    stats[2] = new Sprite(0x16B, 1, 240.0f, 360.0f);
+    delete accelBar;
+    delete weightBar;
+    delete topSpeedBar;
+    accelBar = new Sprite(0x16B, 1, 240.0f, 314.0f);
+    weightBar = new Sprite(0x16B, 1, 240.0f, 337.0f);
+    topSpeedBar = new Sprite(0x16B, 1, 240.0f, 360.0f);
     const int *anims = statAnims;
     cursor = anims;
     signed char *stat = g_charaStatTable[variants[this->cursor]][character];
     int i = 0;
     while (i < 5 - stat[0]) {
-        stats[0]->SetAnimParam((short)*cursor, -1);
+        accelBar->SetAnimParam((short)*cursor, -1);
         ++cursor;
         ++i;
     }
@@ -820,14 +817,14 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     signed char *stat2 = stat + 1;
     int j = 0;
     while (j < 5 - *stat2) {
-        stats[1]->SetAnimParam((short)*cursor2, -1);
+        weightBar->SetAnimParam((short)*cursor2, -1);
         ++cursor2;
         ++j;
     }
     int k = 0;
     stat3 = stat + 2;
     while (k < 5 - *stat3) {
-        stats[2]->SetAnimParam((short)*anims, -1);
+        topSpeedBar->SetAnimParam((short)*anims, -1);
         ++anims;
         ++k;
     }

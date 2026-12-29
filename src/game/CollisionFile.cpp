@@ -45,8 +45,10 @@ static const char *CollisionTypeName(const CollisionTypeEntry *types, int index)
     return types[index].name;
 }
 
-/* The unsigned index and the accessor above keep the table walked by offset
- * (lwzx) as in the target; types[i].name written here becomes a pointer. */
+/* fakematch (cast): the unsigned index and the accessor above keep the table
+ * walked by offset (lwzx). natural: `while (this[count].name != 0) count++;`,
+ * where the walk becomes a pointer (12-29; the same with an int index, with
+ * this[i].name, or as a for loop). */
 inline int CollisionTypeEntry::CountCollisionTypes() const {
     int count = 0;
     unsigned int i = 0;

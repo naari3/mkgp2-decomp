@@ -324,8 +324,9 @@ inline void ItemSelectChildSprite::DrawOverlay(unsigned char active) {
     }
 }
 
-/* (y, x) and the copies through px/py keep the stores in the original
- * order; plain `item->x = x` does not match. */
+/* fakematch (scheduling): (y, x) and the copies through px/py keep the
+ * stores in the target's order. natural: SetItemPos(x, y) with
+ * `this->x = x; this->y = y;`, which does not match. */
 inline void ItemAliasSprite::SetItemPos(float y, float x) {
     float px = x;
     float py = y;

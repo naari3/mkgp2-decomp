@@ -1406,8 +1406,10 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     if (rumbleCooldown > 0) {
         rumbleCooldown--;
     }
-    /* Bound as unsigned to int members, so each is a temporary with its own
-     * stack slot, kept across the call. */
+    /* fakematch (type): bound as unsigned to int members, so each is a
+     * temporary with its own stack slot, kept across the call; Tick below does
+     * the same. natural: a plain local, or a reference of the member's type
+     * (12-29: int, unsigned int, int & and const int & all differ). */
     const unsigned int &terrainL = movement->terrainL;
     const unsigned int &terrainR = movement->terrainR;
     if (movement->CalcSpeedWithCoinBonus(0) > 0.0f) {

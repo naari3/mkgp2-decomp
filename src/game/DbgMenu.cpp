@@ -149,8 +149,9 @@ extern PaletteSet g_dbgAkabeiPalette[4];
 extern PaletteSet g_dbgJoutyuuPalette[4];
 }
 
-/* The vertex writes below go to the FIFO by hand: GXPosition2f32 and the
- * other GXVert.h inlines in their place change the code. */
+/* fakematch (inlining): the vertex writes below go to the FIFO by hand.
+ * natural: GXPosition2f32 and the other GXVert.h inlines, which change the
+ * code. */
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
 /* Not from dolphin/gx/GXTexture.h: PaletteSet keeps its texture and TLUT

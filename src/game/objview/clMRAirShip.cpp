@@ -27,7 +27,7 @@ inline void AirShipPathState::BlendEnds() {
 }
 
 struct AirShipPathDef {
-    const char *joint[4];
+    const char *ship, *nightLight, *propellerLeft, *propellerRight;
     const Vec *points;
     int count;
 };
@@ -59,8 +59,8 @@ static const Vec sGreenShipPath[9] = {
 /* Airships, each on its own path. */
 enum { AIRSHIPS = 2 };
 static const AirShipPathDef sShipDefs[AIRSHIPS] = {
-    {{"MRA_red_joint", "MRA_nlight_red_joint", "MRA_npera_red_l_joint", "MRA_npera_red_r_joint"}, sRedShipPath, 12},
-    {{"MRA_green_joint", "MRA_nlight_green_joint", "MRA_npera_green_l_joint", "MRA_npera_green_r_joint"}, sGreenShipPath, 9}
+    {"MRA_red_joint", "MRA_nlight_red_joint", "MRA_npera_red_l_joint", "MRA_npera_red_r_joint", sRedShipPath, 12},
+    {"MRA_green_joint", "MRA_nlight_green_joint", "MRA_npera_green_l_joint", "MRA_npera_green_r_joint", sGreenShipPath, 9}
 };
 inline const Vec *AirShipPathState::CyclicPoint(int count, int index) {
     if (index >= count) {
@@ -94,12 +94,10 @@ clMRAirShip::clMRAirShip() {
     paths = new AirShipPathState[AIRSHIPS];
     for (int i = 0; i < AIRSHIPS; i++) {
         const AirShipPathDef *def = &sShipDefs[i];
-        /* fakematch (unrolled): a loop over the four joints changes the code.
-         * natural: `for (k = 0; k < 4; k++) paths[i].joint[k] = object->ResolveJointByName(def->joint[k]);` */
-        paths[i].joint[0] = object->ResolveJointByName(def->joint[0]);
-        paths[i].joint[1] = object->ResolveJointByName(def->joint[1]);
-        paths[i].joint[2] = object->ResolveJointByName(def->joint[2]);
-        paths[i].joint[3] = object->ResolveJointByName(def->joint[3]);
+        paths[i].ship = object->ResolveJointByName(def->ship);
+        paths[i].nightLight = object->ResolveJointByName(def->nightLight);
+        paths[i].propellerLeft = object->ResolveJointByName(def->propellerLeft);
+        paths[i].propellerRight = object->ResolveJointByName(def->propellerRight);
         paths[i].points = def->points;
         paths[i].count = def->count;
         paths[i].index = 0;
@@ -166,15 +164,15 @@ void clMRAirShip::Update() {
 }
 
 inline void AirShipPathState::Swing(float swing, float turn) {
-    HSD_JObj *joint = this->joint[1];
+    HSD_JObj *joint = this->nightLight;
     if (joint) {
         HSD_JObjSetRotationX(joint, swing);
-        HSD_JObjSetRotationY(this->joint[1], turn);
+        HSD_JObjSetRotationY(this->nightLight, turn);
     }
 }
 /* Draws each airship whose 400-unit sphere (150 above its path point) is in
- * view: sets the swing and turn of joint 1 from the two phases and the
- * propeller spin (joints 2 and 3), then draws the ships' opaque parts
+ * view: sets the swing and turn of the night light from the two phases and the
+ * propeller spin (both sides), then draws the ships' opaque parts
  * (pass mask 1) and after them the edged and translucent parts (6). */
 void clMRAirShip::Draw() {
     unsigned char visible[AIRSHIPS];
@@ -195,11 +193,11 @@ void clMRAirShip::Draw() {
         probe.z = p->position.z;
         if (Cull_SphereVisible(&probe, 400.0f)) {
             p->Swing(swing, turn);
-            joint = p->joint[2];
+            joint = p->propellerLeft;
             if (joint) {
                 HSD_JObjSetRotationZ(joint, rotation);
             }
-            joint = p->joint[3];
+            joint = p->propellerRight;
             if (joint) {
                 HSD_JObjSetRotationZ(joint, rotation);
             }
@@ -211,22 +209,22 @@ void clMRAirShip::Draw() {
     for (i = 0; i < AIRSHIPS; i++) {
         if (visible[i]) {
             p = &paths[i];
-            joint = p->joint[0];
+            joint = p->ship;
             if (joint) {
                 HSD_JObjSetTranslate(joint, &p->position);
-                HSD_JObjSetRotationY(p->joint[0], p->yaw);
-                HSD_JObjDispAll(p->joint[0], 0, 1, 0);
+                HSD_JObjSetRotationY(p->ship, p->yaw);
+                HSD_JObjDispAll(p->ship, 0, 1, 0);
             }
         }
     }
     for (i = 0; i < AIRSHIPS; i++) {
         if (visible[i]) {
             renderPath = &paths[i];
-            joint = renderPath->joint[0];
+            joint = renderPath->ship;
             if (joint) {
                 HSD_JObjSetTranslate(joint, &renderPath->position);
-                HSD_JObjSetRotationY(renderPath->joint[0], renderPath->yaw);
-                HSD_JObjDispAll(renderPath->joint[0], 0, 6, 0);
+                HSD_JObjSetRotationY(renderPath->ship, renderPath->yaw);
+                HSD_JObjDispAll(renderPath->ship, 0, 6, 0);
             }
         }
     }

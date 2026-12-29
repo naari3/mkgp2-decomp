@@ -139,8 +139,10 @@ inline void TireSprite::DrawVertices(unsigned int color, float u, float v) {
     for (int i = 0; i < 4; ++i) {
         TirePosition(vx[i], vy[i], vz[i]);
         GXFIFO.u32 = color;
-        /* Both texture stages get the same coordinates. Written straight to
-         * the FIFO: through a helper or a local the sums change registers. */
+        /* Both texture stages get the same coordinates.
+         * fakematch (register allocation): written straight to the FIFO.
+         * natural: GXTexCoord2f32 twice; through a helper or a local the sums
+         * change registers. */
         GXFIFO.f32 = u + uv[i].x;
         GXFIFO.f32 = v + uv[i].y;
         GXFIFO.f32 = u + uv[i].x;

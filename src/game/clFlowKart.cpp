@@ -119,14 +119,14 @@ clFlowKart::clFlowKart() {
     drivers[1] = 0;
     scene = new clCamera("cone.dat");
     lights = new LObjList("cone.dat", 0);
-    for (int i = 0; i < 3; i++) {
-        sprites[i] = 0;
-    }
+    nameplate = 0;
+    leftArrow = 0;
+    rightArrow = 0;
     timeLeft = 20.0f;
     frame = 0;
-    for (int i = 3; i < 6; i++) {
-        sprites[i] = 0;
-    }
+    accelBar = 0;
+    weightBar = 0;
+    topSpeedBar = 0;
     SetVec(&vector, 0.0f, 0.0f, 50.0f);
     scene->SetEyePosition(&vector);
     SetVec(&vector, 0.0f, 0.0f, 0.0f);
@@ -154,16 +154,16 @@ clFlowKart::~clFlowKart() {
     DestroyRumbleController();
     MenuInput_Disable();
     FlowTimer_Set(-1.0f);
-    delete sprites[0];
-    delete sprites[1];
-    delete sprites[2];
+    delete nameplate;
+    delete leftArrow;
+    delete rightArrow;
     delete drivers[0];
     delete drivers[1];
     delete scene;
     delete lights;
-    delete sprites[3];
-    delete sprites[4];
-    delete sprites[5];
+    delete accelBar;
+    delete weightBar;
+    delete topSpeedBar;
     delete classText;
     ReleaseResource(RES_CHARA_NAME);
 }
@@ -190,9 +190,9 @@ int clFlowKart::Update() {
     switch (state) {
     case STATE_OPEN:
         if (frame == 1) {
-            sprites[0] = new Sprite(0x16A, 1, 240.0f, 312.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-            sprites[1] = new Sprite(0x9C, 1, 305.0f, 260.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f);
-            sprites[2] = new Sprite(0x9C, 1, 556.0f, 260.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+            nameplate = new Sprite(0x16A, 1, 240.0f, 312.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+            leftArrow = new Sprite(0x9C, 1, 305.0f, 260.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f);
+            rightArrow = new Sprite(0x9C, 1, 556.0f, 260.0f, 1.0f, 1.0f, 0.0f, 1.0f);
             UpdateDisplay(g_characterId);
             FlowTimer_Set(timeLeft);
         }
@@ -224,10 +224,10 @@ int clFlowKart::Update() {
             drivers[selection]->ResetOnGoal();
             FlowGuide_Close();
             g_flowHintFade = -1;
-            delete sprites[1];
-            delete sprites[2];
-            sprites[1] = 0;
-            sprites[2] = 0;
+            delete leftArrow;
+            delete rightArrow;
+            leftArrow = 0;
+            rightArrow = 0;
         }
         break;
     }
@@ -237,21 +237,21 @@ int clFlowKart::Update() {
             FlowCaption_Close(0);
             delete drivers[0];
             delete drivers[1];
-            delete sprites[0];
-            delete sprites[1];
-            delete sprites[2];
-            delete sprites[3];
-            delete sprites[4];
-            delete sprites[5];
+            delete nameplate;
+            delete leftArrow;
+            delete rightArrow;
+            delete accelBar;
+            delete weightBar;
+            delete topSpeedBar;
             drivers[0] = 0;
             drivers[1] = 0;
-            for (int i = 0; i < 3; i++) {
-                sprites[i] = 0;
-            }
+            nameplate = 0;
+            leftArrow = 0;
+            rightArrow = 0;
             frame = 0;
-            for (int i = 3; i < 6; i++) {
-                sprites[i] = 0;
-            }
+            accelBar = 0;
+            weightBar = 0;
+            topSpeedBar = 0;
             pending = 1;
             SetRumbleOutput(0, 0);
         }
@@ -264,24 +264,24 @@ int clFlowKart::Update() {
     case STATE_DONE:
         return result;
     }
-    if (sprites[0]) {
-        sprites[0]->AdvanceAnim(0.0165f);
+    if (nameplate) {
+        nameplate->AdvanceAnim(0.0165f);
     }
-    if (sprites[1]) {
-        sprites[1]->AdvanceAnim(0.0165f);
+    if (leftArrow) {
+        leftArrow->AdvanceAnim(0.0165f);
     }
-    if (sprites[2]) {
-        sprites[2]->AdvanceAnim(0.0165f);
+    if (rightArrow) {
+        rightArrow->AdvanceAnim(0.0165f);
     }
     AnimateDrivers(drivers);
-    if (sprites[3]) {
-        sprites[3]->AdvanceAnim(0.0165f);
+    if (accelBar) {
+        accelBar->AdvanceAnim(0.0165f);
     }
-    if (sprites[4]) {
-        sprites[4]->AdvanceAnim(0.0165f);
+    if (weightBar) {
+        weightBar->AdvanceAnim(0.0165f);
     }
-    if (sprites[5]) {
-        sprites[5]->AdvanceAnim(0.0165f);
+    if (topSpeedBar) {
+        topSpeedBar->AdvanceAnim(0.0165f);
     }
     return -1;
 }
@@ -315,24 +315,24 @@ void clFlowKart::Draw() {
             enhancedMark.DrawOnce(5);
         }
     }
-    if (sprites[0] != 0) {
-        sprites[0]->Draw();
+    if (nameplate != 0) {
+        nameplate->Draw();
     }
     if (selection == 0) {
-        if (sprites[2] != 0) {
-            sprites[2]->Draw();
+        if (rightArrow != 0) {
+            rightArrow->Draw();
         }
-    } else if (sprites[1] != 0) {
-        sprites[1]->Draw();
+    } else if (leftArrow != 0) {
+        leftArrow->Draw();
     }
-    if (sprites[3] != 0) {
-        sprites[3]->Draw();
+    if (accelBar != 0) {
+        accelBar->Draw();
     }
-    if (sprites[4] != 0) {
-        sprites[4]->Draw();
+    if (weightBar != 0) {
+        weightBar->Draw();
     }
-    if (sprites[5] != 0) {
-        sprites[5]->Draw();
+    if (topSpeedBar != 0) {
+        topSpeedBar->Draw();
     }
 }
 
@@ -427,20 +427,20 @@ void clFlowKart::UpdateDisplay(int kart) {
             level = 1;
         }
     }
-    delete sprites[3];
-    delete sprites[4];
-    delete sprites[5];
-    sprites[3] = new Sprite(0x16B, 1, 220.0f, 272.0f);
-    sprites[4] = new Sprite(0x16B, 1, 220.0f, 295.0f);
-    sprites[5] = new Sprite(0x16B, 1, 220.0f, 318.0f);
+    delete accelBar;
+    delete weightBar;
+    delete topSpeedBar;
+    accelBar = new Sprite(0x16B, 1, 220.0f, 272.0f);
+    weightBar = new Sprite(0x16B, 1, 220.0f, 295.0f);
+    topSpeedBar = new Sprite(0x16B, 1, 220.0f, 318.0f);
     int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};
     for (int a = 0; a < 5 - g_kartSelectStatTable[level][kart][0]; a++) {
-        sprites[3]->SetAnimParam(arr[a], -1);
+        accelBar->SetAnimParam(arr[a], -1);
     }
     for (int b = 0; b < 5 - g_kartSelectStatTable[level][kart][1]; b++) {
-        sprites[4]->SetAnimParam(arr[b], -1);
+        weightBar->SetAnimParam(arr[b], -1);
     }
     for (int d = 0; d < 5 - g_kartSelectStatTable[level][kart][2]; d++) {
-        sprites[5]->SetAnimParam(arr[d], -1);
+        topSpeedBar->SetAnimParam(arr[d], -1);
     }
 }

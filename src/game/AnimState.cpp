@@ -299,9 +299,7 @@ int AnimState::Step() {
                 Apply(e, e->type, key, t, posCount, rotCount, scaleCount, &valueCount);
             }
         }
-        k++;
-        /* The address is computed as a 32-bit integer, as in the target. */
-        e = (AnimEntry *)((unsigned int)entries + k * sizeof(AnimEntry));
+        e = &entries[++k];
     }
     return res != 0;
 }

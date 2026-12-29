@@ -14,7 +14,7 @@
 /* One airship of clMRAirShip flying its closed Bezier path: its joints, the
  * path points and the current segment, and where it is and faces now. */
 struct AirShipPathState {
-    HSD_JObj *joint[4];
+    HSD_JObj *ship, *nightLight, *propellerLeft, *propellerRight;
     const Vec *points;
     int count, index;
     Vec control[3];

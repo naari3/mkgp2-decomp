@@ -127,9 +127,9 @@ unsigned char g_g2dDrawMode;
 G2DCachedDraw g_g2dCachedDraw;
 }
 
-/* Positions go through these two rather than GXPosition2f32 / GXPosition3f32:
- * with the dolphin/gx inlines clSprite::Draw takes its float registers in
- * another order (tried 2026-12-27). Colours and texture coordinates use the
+/* fakematch (register allocation): positions go through these two.
+ * natural: GXPosition2f32 / GXPosition3f32; with the dolphin/gx inlines
+ * clSprite::Draw takes its float registers in another order (12-27). Colours and texture coordinates use the
  * GX inlines. */
 static void FifoPosition2(float x, float y) {
     *(volatile float *)0xCC008000 = x;

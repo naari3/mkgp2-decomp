@@ -270,10 +270,7 @@ struct ItemWnd {
     void ShowTicket();
     void ShowKart();
     void SetTextAlpha(unsigned int c) {
-        digits[0].SetColor(c);
-        digits[1].SetColor(c);
-        digits[2].SetColor(c);
-        digits[3].SetColor(c);
+        for (int i = 0; i < 4; i++) digits[i].SetColor(c);
     }
     void Draw() {
         /* one counter for all three loops: its later ranges are split-off

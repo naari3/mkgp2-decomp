@@ -50,13 +50,13 @@ template <class Key> inline int CurveEval(Key *p, int n, float t, float *out) {
         *out = CurveTail(&p[n - 3], u);
     } else {
         i = 1;
-        do {
-            if (p[i].k > t) goto found;
-            i++;
-        } while (i < n);
-        *out = 0.0f;
-        return 0;
-    found:
+        while (true) {
+            if (p[i].k > t) break;
+            if (++i >= n) {
+                *out = 0.0f;
+                return 0;
+            }
+        }
         i--;
         *out = CurveMid(&p[i - 1], (t - p[i].k) / (p[i + 1].k - p[i].k));
     }

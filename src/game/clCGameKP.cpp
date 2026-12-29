@@ -744,6 +744,9 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC
         fireball->jobj = anims[1]->ResolveJointByName("_2challenge_koopa_flame_null_1_joint");
         fireball->angle = g_koopaFireballAngleOther;
     }
+    /* fakematch (unrolled): one call per model.
+     * natural: `for (i = 0; i < 4; i++) StartAnim(anims[i]);`, which stays a
+     * loop (12-29). */
     StartAnim(anims[0]);
     StartAnim(anims[1]);
     StartAnim(anims[2]);

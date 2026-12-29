@@ -215,9 +215,10 @@ void clRsContinueTaskBT::Select() {
     creditReady = ready;
     return;
 
-/* Paid and confirmed: two places jump here, and the block comes once,
- * after the return, as in RsContinue00 (where writing it in place of the
- * goto was tried and moves the block). */
+/* Paid and confirmed.
+ * fakematch (goto): two places jump behind the return, and the block comes
+ * once. natural and tried forms: see clRsContinueTask::Select
+ * (RsContinue00.cpp); none matches here either (12-29). */
 confirmed_:
     cursor = 0;
     detail->Choose(0, 1);

@@ -467,8 +467,9 @@ static const Vec2 kNamCamJapanese[2] = {
 #include <dolphin/gx.h>
 #include <dolphin/os/OSCache.h>
 #include "game/DrawNamCamImage.h"
-/* GXPosition2s16 and GXTexCoord1x8 written out: the SDK inlines from
- * dolphin/gx/GXVert.h change the code of clEzNamCam2's Draw. */
+/* fakematch (inlining): GXPosition2s16 and GXTexCoord1x8 written out.
+ * natural: the SDK inlines from dolphin/gx/GXVert.h, which change the code of
+ * clEzNamCam2's Draw. */
 static inline void NamCamPosition(short x, short y) {
     *(volatile short *)0xCC008000 = x;
     *(volatile short *)0xCC008000 = y;

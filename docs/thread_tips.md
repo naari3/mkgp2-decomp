@@ -14860,6 +14860,18 @@ an unrolled loop. This holds for the places marked "fakematch (unrolled)",
 which keep the mark all the same until a natural form matches (naari3,
 2026-12-29, docs/matching_rules.md).
 
+Look first whether the array is one at all. Where every use names a fixed
+index and the elements do different jobs (a title, two arrows, three stat
+bars), they were separate members, and then the calls written out are the
+natural form: clFlowChara, clFlowKart, clFlowFigure, clFlowFigureBT and
+clMRAirShip (12-29). A `for (i < 3) p[i] = 0;` in the constructor is no proof
+of an array: three assignments give the same code.
+
+Other marks that went the same day: a search that ends in a goto matched as
+`while (true) { if (found) break; if (++i >= n) return 0; }` (CurveEval.h),
+and an address that had to be computed as an integer as `e = &entries[++k];`
+instead of `k++; e = &entries[k];` (AnimState::Step).
+
 ## A small function that is called where it should be expanded (2026-12-28)
 
 With automatic inlining on, a small function stays a call for a reason, and

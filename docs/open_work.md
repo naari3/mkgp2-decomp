@@ -127,19 +127,23 @@ their own line or above their block); every mark is its own reason.
    or a declaration no header has yet. A line goes when the owner header
    takes the name in the definition's form (`tools/owner_header.py use`,
    `tools/data_header.py use`, each includer built against main.dol).
-2. **Fakematch marks, 20** (Pages' count, 12-29 13:20Z; nine came back: a
-   mark stays until a natural form matches, docs/matching_rules.md 2026-12-29
-   13:04Z). Calls written out where the loop does not match:
-   src/game/FlowCardCheck.cpp (2), src/game/PreloadItemResources.cpp (2),
-   src/game/clFlowChara.cpp, src/game/clFlowClass.cpp,
-   src/game/miyazakishare/miyazakishare.cpp, src/game/objview/clMRAirShip.cpp.
-   A goto: src/game/clCSSceneNextRace.cpp. The others:
-   src/game/clRsCard.cpp (2),
-   src/game/clDNStartDino.cpp, src/game/clEzNamCam2.cpp, src/game/dnBress.cpp,
-   src/game/DrawEffectKartFx.cpp, src/game/EnmyFaceEffect.cpp,
-   src/game/LavaSplash.cpp (stand-ins; see above),
-   src/game/kartmove/KartMovement.cpp, include/triforce/acsocket_staging.h,
-   src/thp/THPDec.c. Each comment names the natural form that was tried.
+2. **Fakematch marks, 34** (Pages' count, 12-29 13:50Z; a mark stays until a
+   natural form matches, docs/matching_rules.md 2026-12-29 13:04Z). `python3 -I
+   tools/restoration.py left` lists the files; each comment names the natural
+   form that was tried. By kind:
+   - calls written out where the loop does not match: FlowCardCheck.cpp (2),
+     PreloadItemResources.cpp (2), clFlowClass.cpp, miyazakishare.cpp (2),
+     MapAnim.cpp, clCGameKP.cpp
+   - a goto behind the return: clCSSceneNextRace.cpp, RsContinue00.cpp,
+     RsContinueTaskBT.cpp, clMnCardT01.cpp
+   - vertex writes that do not go through the SDK inlines: G2DLoad.cpp,
+     DbgMenu.cpp, EnmyFaceEffect.cpp, clEzNamCam2.cpp, TireSprite.cpp
+   - other forms: car.cpp, CollisionFile.cpp, ItemSelectChildSprite.cpp,
+     TextRenderer_Draw.cpp, clFlowBtPlease.cpp, clRsCard.cpp (2),
+     clDNStartDino.cpp, clEzNamCam2.cpp, dnBress.cpp, DrawEffectKartFx.cpp,
+     EnmyFaceEffect.cpp, LavaSplash.cpp (stand-ins; see above),
+     kartmove/KartMovement.cpp, include/triforce/acsocket_staging.h,
+     src/thp/THPDec.c
 3. **clDNStartDino's two named constants** (12-29; the other 25 are plain
    literals again and the `lbl_` names are gone): 0.5 (kEmberRandCenter) and
    0.7 (kEmberRandSpan) are objects defined behind their readers, because

@@ -641,7 +641,10 @@ static void SeekTrack(const TrackKey *keys, TrackState *state, int frame) {
 
 static const TrackKey *GetTrack(const TrackSet *tracks, int channel) { return tracks->channels[channel]; }
 
-/* Moves the nine tracks (position, rotation, scale) to frame. */
+/* Moves the nine tracks (position, rotation, scale) to frame.
+ * fakematch (unrolled): nine calls written out.
+ * natural: `for (int i = 0; i < 9; i++) SeekTrack(GetTrack(tracks, i),
+ * &state[i], frame);`, which stays a loop (12-29). */
 void clMapAnim::Seek(int frame) {
     SeekTrack(GetTrack(tracks, 0), &state[0], frame);
     SeekTrack(GetTrack(tracks, 1), &state[1], frame);

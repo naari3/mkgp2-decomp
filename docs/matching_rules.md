@@ -40,6 +40,11 @@ below say the same thing.
   to drop it, and neither is "the original probably wrote it this way".
   This corrects the rule of 2026-12-28 15:01Z (calls written out one after
   another were not to be marked); the marks taken off for it are back.
+  The same holds for places that never had a mark: a goto into the middle or
+  behind the return, four or more calls written out over one array, or a form
+  whose comment says that the plain one does not match gets one. Not marked:
+  the usual `goto fail` to one cleanup, three lines for three things, and x, y,
+  z or matrix elements written out.
 - 2026-12-28 03:45Z: before writing a function that nothing calls (or keeping
   a one-function file), check the unit's neighbours for a member of its class:
   `tools/helpers/boundary_owners.py` lists them. One invented function and
