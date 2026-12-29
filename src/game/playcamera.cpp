@@ -645,8 +645,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
             y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
             float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
-            float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
-            hi = FadedDistance(lo, hi);
+            float hi = FadedDistance(lo, (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo);
             lineCam->LinePath_Step(out[0], x, y, hi);
             PSMTXInverse(out, out);
             lineCam->SetViewMatrix(out);

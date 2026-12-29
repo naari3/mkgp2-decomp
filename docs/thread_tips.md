@@ -16137,6 +16137,9 @@ runs written out more than once. What decided whether a helper fits:
   ItemObject (`PlaceScaled`, `PlaceTurned`, `RollOn`, `BeginSlide`). When
   such a run misses by a few lines, pass the values the caller works out
   first (pitch, yaw) as parameters.
+- `python3 -I tools/helpers/join_steps.py [--list] <files>` joins
+  `x = A; x = f(x);` into one expression where the object stays the same
+  (12-29: 14 places in the item, effect and camera files).
 - `python3 -I tools/helpers/member_copies.py` lists locals that only copy a
   member pointer (`CourseBanner *banner = this->banner;`). They are mostly the
   `this` of a member function that was written out; put the function back.

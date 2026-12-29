@@ -2329,10 +2329,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
     Mtx44_TransformVec3(&world, root, offset);
     camera = &g_drawEffectCamera.eye;
     Vec3_Subtract_DestFirst(&offset, &world, camera);
-    distance = Vec3_Magnitude(&offset);
-    distance = 1.0f / distance;
-    distance = -8.0f * distance;
-    distance = self->scale * distance;
+    distance = self->scale * (-8.0f * (1.0f / Vec3_Magnitude(&offset)));
     Vec3_Scale(distance, &offset, &offset);
     Vec3_Add_DestFirst(&self->pos, &world, &offset);
     character = KartFx_GetCharacter(self->work.driver);

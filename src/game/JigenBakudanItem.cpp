@@ -222,10 +222,7 @@ void Item_Tick_JigenBakudan(ItemObject *item)
         if (context->effect) {
             JointByName_GetWorldPosition(&cameraEffectPosition, &item->sprite, "item_center_joint");
             Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, &g_drawEffectCamera.eye);
-            float magnitude = Vec3_Magnitude(&cameraOffset);
-            magnitude = 1.0f / magnitude;
-            magnitude = 2.0f * magnitude;
-            magnitude = item->scale * magnitude;
+            float magnitude = item->scale * (2.0f * (1.0f / Vec3_Magnitude(&cameraOffset)));
             Vec3_Scale(magnitude, &cameraOffset, &cameraOffset);
             Vec3_Add_DestFirst(&cameraEffectPosition, &cameraEffectPosition, &cameraOffset);
             if (item->sprite.animated) context->effect->GuruSwirl_FollowItem(cameraEffectPosition, 1.2f * item->scale, item->sprite.alpha);
@@ -439,10 +436,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 }
                 item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, targetValue, DEG_TO_RAD(5.0f));
             } else {
-                float yaw = Vec3_HorizontalYawTo(&item->position, &targetPosition);
-                yaw = progress * yaw;
-                progress = 1.0f - progress;
-                progress = progress * item->rotation.y + yaw;
+                float yaw = progress * Vec3_HorizontalYawTo(&item->position, &targetPosition);
+                progress = (1.0f - progress) * item->rotation.y + yaw;
                 item->rotation.y = Angle_Wrap(progress);
             }
             if (context->t == 1.0f) {

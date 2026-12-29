@@ -1069,12 +1069,10 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     }
     if (currentState != KARTANIM_WIN && currentState != KARTANIM_LOSES && holdPose == HOLDPOSE_EMPTY) handPose = HANDPOSE_GOO;
     swayPhase += 98.67f;
-    float swayY = sway * LUT_Sin12Bit(swayPhase);
-    swayY = 0.2f * swayY;
+    float swayY = 0.2f * (sway * LUT_Sin12Bit(swayPhase));
     steering = swayY + engineRestY;
     HSD_JObjSetTranslateY(engine, steering);
-    swayY = sway * LUT_Sin12Bit(swayPhase);
-    swayY = 0.08f * swayY;
+    swayY = 0.08f * (sway * LUT_Sin12Bit(swayPhase));
     steering = swayY + bodyRestY;
     HSD_JObjSetTranslateY(body, steering);
     if (model && driver && tireFX) tireFX->AddSpin(spin);

@@ -761,8 +761,7 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                 }
                 float offs[3] = { -1.0f, -1.0f, -1.0f };
                 Vec3_Subtract_DestFirst(&dir, &this->pos, &g_drawEffectCamera.eye);
-                len = Vec3_Magnitude(&dir);
-                len = 1.0f / len;
+                len = 1.0f / Vec3_Magnitude(&dir);
                 Vec3_Scale(ChildLineScale(len, offs[i], d->children[i]->scale, lineFactor), &dir, &dir);
                 Vec3_Add_DestFirst(&d->children[i]->pos, &this->pos, &dir);
                 if (i != 0) {

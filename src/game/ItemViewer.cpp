@@ -126,8 +126,7 @@ void clItemViewer::Update() {
         return;
     }
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
-    float d = pad->GetBrake();
-    d = pad->GetAccelerator() - d;
+    float d = pad->GetAccelerator() - pad->GetBrake();
     if (pad->IsPressed(INPUT_SERVICE)) {
         field++;
         if (field > FIELD_ITEM) {
