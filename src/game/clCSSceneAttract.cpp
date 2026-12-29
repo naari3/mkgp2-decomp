@@ -65,6 +65,7 @@ class clACamera;
 #include <dolphin/gx/GXVert.h>
 #include "game/clCSSceneAttract.h"
 #include "game/clCSSceneCreators.h"
+#include "game/RaceShadow.h"
 
 /* AttractStep::kind, by the names in g_attractKindNames (whose missing comma
  * joins PLAYDEMO and SALES2, so that every name after them is one off). */
@@ -1586,7 +1587,7 @@ public:
     int scriptIdx;
     CourseEnvironment *env;
     clShadow *camera;
-    HSD_Obj *lights;
+    HSD_LObj *lights;
     clACamera *objs[21];
     LObjList *lists[21];
     clNormal3D *models[21];
@@ -3062,10 +3063,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     g_longRoundFlag = 1;
     g_courseVariantIdx = 0;
     env = new CourseEnvironment;
-    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
-    camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, (HSD_LObj *)lights);
-    Frame_SetHook(0, camera);
-    g_raceCamera = camera;
+    Race_CreateShadow(lights, camera, 0x200);
     for (i = 0; i < 11; i++) {
         drivers[i] = 0;
         effects[i] = 0;

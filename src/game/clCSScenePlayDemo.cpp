@@ -22,6 +22,7 @@
 #include "game/types/clCSPartsPlayDemo.h"
 #include "game/SceneDrawInline.h"
 #include "game/RaceFrame.h"
+#include "game/RaceShadow.h"
 
 static const DemoEntry demoEntries[4] = {
     {12, 7, 0, 0, 0, "playlog7_short.bin"},

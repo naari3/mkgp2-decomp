@@ -76,6 +76,7 @@
 #include "game/LapBanner.h"
 #include "game/PathCursor.h"
 #include "game/types/operator_new.h"
+#include "game/RaceShadow.h"
 
 extern "C" {
 class clScreenEffect;

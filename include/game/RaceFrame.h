@@ -32,6 +32,9 @@
 #include "game/types/clScreenEffect.h"
 #include "game/types/KartDriver.h"
 #include "game/types/teSingleton.h"
+#include "game/clGame.h"
+#include "game/TransitionEffect.h"
+#include "game/types/RaceContextArray.h"
 
 /* The marker over the kart that each kart's homing item aims at. The versus
  * race and the demo race have this loop written out. */
@@ -226,16 +229,6 @@ static inline void Race_FreeShadowLight(HSD_LObj *&light) {
         HsdRef_Unref(light);
         light = 0;
     }
-}
-
-/* The course's light and the shadow it throws under the karts, drawn at the
- * start of each frame; `size` is the shadow picture's width and height. */
-static inline void Race_CreateShadow(HSD_LObj *&light, clShadow *&shadow, int size)
-{
-    light = HSD_LObjLoadDesc(GetCourseLightDesc());
-    shadow = new clShadow(1000.0f, 0.1f, size, size, light);
-    Frame_SetHook(0, shadow);
-    g_raceCamera = shadow;
 }
 
 #endif /* GAME_RACEFRAME_H */

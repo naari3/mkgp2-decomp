@@ -51,6 +51,7 @@
 #include "game/TransitionEffect.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/ItemSelectChildSprite.h"
+#include "game/RaceShadow.h"
 
 extern "C++" {
 }
