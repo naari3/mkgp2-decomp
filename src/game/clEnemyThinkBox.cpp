@@ -670,6 +670,11 @@ static float NearPlayerBonus(AIPairRecord *record, int kart) {
  * in between are skipped); with only players ahead it catches up to the leader.
  * Note: CatchUpBonus / HoldBackBonus add their bonus only on the frame the pace
  * state starts; for the rest of paceTimer they give 0. */
+static inline void AddBonus(float &min, float &max, float bonus) {
+    min += bonus;
+    max += bonus;
+}
+
 void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
     AIPairRecord *record = &g_aiPairRecords[kart];
     if (this->frame < g_aiStartPhaseFrames) {
@@ -691,8 +696,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
         int i;
         int distance;
         AIPairRecord *base;
-        min += bonus;
-        max += bonus;
+        AddBonus(min, max, bonus);
         rank = record->driver->rank;
         if (rank > 0) {
             AIPairRecord *other = 0;
@@ -706,8 +710,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
                     if (driver->slot < 0 || driver->slot > 3) break;
                     if (candidateRank == 0) {
                         bonus = CatchUpBonus(record, other);
-                        min += bonus;
-                        max += bonus;
+                        AddBonus(min, max, bonus);
                         break;
                     } else {
                         i = 0;
@@ -725,13 +728,11 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
                     int separation = abs(record->waypoint - other->waypoint);
                     if (separation < this->followDistance) {
                         bonus = HoldBackBonus(record, other);
-                        min += bonus;
-                        max += bonus;
+                        AddBonus(min, max, bonus);
                     }
                     if (this->followDistance < separation) {
                         bonus = CatchUpBonus(record, other);
-                        min += bonus;
-                        max += bonus;
+                        AddBonus(min, max, bonus);
                     }
                 } else
                     record->paceTimer = -1;
@@ -748,14 +749,11 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
         max += bonus;
         min += bonus;
         bonus = CalcItemSpeedBonus(kart, min, max);
-        min += bonus;
-        max += bonus;
+        AddBonus(min, max, bonus);
         bonus = DistanceBonus(ctrl, kart);
-        min += bonus;
-        max += bonus;
+        AddBonus(min, max, bonus);
         bonus = record->speedBonus;
-        min += bonus;
-        max += bonus;
+        AddBonus(min, max, bonus);
         UpdateItemUseLogic(kart);
         ctrl->SetSpeed(min, max);
     }
@@ -1104,15 +1102,12 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
         else
             reference = this->partnerCar->GetDriver();
         bonus = AI_CalcDistanceSpeedBonus(kart, reference->rank, drank);
-        min += bonus;
-        max += bonus;
+        AddBonus(min, max, bonus);
         bonus = ctrl->LapBonus(kart);
-        min += bonus;
-        max += bonus;
+        AddBonus(min, max, bonus);
         DecideAndUseItem(kart);
         bonus = record->speedBonus;
-        min += bonus;
-        max += bonus;
+        AddBonus(min, max, bonus);
         ctrl->SetSpeed(min, max);
     }
 }
@@ -1263,17 +1258,14 @@ void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
         min = param->GetBaseSpeedMin(cup = g_cupId, round = g_roundIndex);
         max = param->GetBaseSpeedMax(cup, round);
         bonus = DistanceBonus(ctrl, kart);
-        min += bonus;
-        max += bonus;
+        AddBonus(min, max, bonus);
         bonus = ctrl->LapBonus(kart);
-        min += bonus;
-        max += bonus;
+        AddBonus(min, max, bonus);
         if (AIItemSlot_GetItemUse(kart) != -1) {
             g_enemyThinks[kart]->SetItemTarget(RaceSlot_GetDriverPtr(AIItemSlot_GetItemTarget(kart)));
         }
         bonus = record->speedBonus;
-        min += bonus;
-        max += bonus;
+        AddBonus(min, max, bonus);
         ctrl->SetSpeed(min, max);
     }
 }
