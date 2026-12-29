@@ -14932,6 +14932,13 @@ clCSPartsMsgWindow, clEnemyHitPosture and Item_WaraiBukuro.
 Outside the effects and items `x += step; if (x > limit) x = limit;` is not
 `Float_StepUp` (18 places refused: that one tests `limit < x`), so those files
 wrote it out.
+The item's matrix (identity, scale, RotateZXY, translate, sprite.SetMatrix) is
+written out in 8 items: as an inline the Vec that Mtx44_Translate takes by
+value gets another stack slot in 5 of them. The same goes for the ground
+height (GetGroundTypeAt, then position.y minus it: 27 files, pointer or
+reference) and Item_Move with SetTransform (36 files).
+A helper compared by object needs the old object removed first: a file that
+does not compile keeps it and looks identical.
 Not solved: clRsCard (noauto). With `-inline deferred` alone four calls of the
 target are expanded (12-29, tools/inltrace.py): DrawError (29 statements, two
 short of staying a call), Select (23, estimate 210), the clRsCard constructor
