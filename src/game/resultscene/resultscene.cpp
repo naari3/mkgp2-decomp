@@ -553,9 +553,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
 
 extern "C" {
 unsigned char IsCardPlayAvailable(); bool PlayerData_IsUraUnlocked(const PlayerData *,int);
-/* Not dolphin/gx/GXManage.h: its dolphin/types.h brings libc/string.h, whose
- * strlen disagrees with game/types/str_fns.h's in the PC port's build. */
-void GXDrawDone();
+#include "dolphin/gx/GXManage.h"
 }
 inline clMessageTask::clMessageTask(int i) :
     idx(i), timer(0), phase(0), done(0), sprite(new Sprite(0x99, 1, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 0.0f)) {

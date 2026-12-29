@@ -65,9 +65,6 @@ short g_cupMapIds[8][2] = {
 
 namespace course_sel {
 }
-/* SpriteHandle.h takes a ResCtrl *; the course icons are passed as they are
- * (CourseIcon *), so this file keeps a void * view and cannot include
- * SpriteHandle.h (PreloadResource below comes from it too). */
 namespace course_update {
 
 /* clFlowCourse::Update, 801CF360..801D0C30 (6352 bytes). */
@@ -181,8 +178,7 @@ extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag; extern enum CcClass g_ccClass;
 #include "game/PCBCheck.h"
 #include "game/Debug.h"
-/* from SpriteHandle.h, which this file cannot include (see the note at the top) */
-unsigned char PreloadResource(int id);
+#include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/CourseUiTables.h"
 #include "game/types/teSingleton.h"
