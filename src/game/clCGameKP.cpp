@@ -660,6 +660,11 @@ inline BlackShell::BlackShell(HSD_JObj *hand, float spd) {
     ground = new ZoneVolume(&s_shellPathData, 1);
 }
 
+static inline void StartAnim(clNormal3D *&model) {
+    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetJObjPositionXYZ(0.0f, 15.0f, 40.0f);
+}
+
 inline BlackShell::~BlackShell() {
     delete effect;
     delete model;
@@ -757,14 +762,10 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC
         fireball->jobj = anims[1]->ResolveJointByName("_2challenge_koopa_flame_null_1_joint");
         fireball->angle = g_koopaFireballAngleOther;
     }
-    anims[0]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    anims[0]->SetJObjPositionXYZ(0.0f, 15.0f, 40.0f);
-    anims[1]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    anims[1]->SetJObjPositionXYZ(0.0f, 15.0f, 40.0f);
-    anims[2]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    anims[2]->SetJObjPositionXYZ(0.0f, 15.0f, 40.0f);
-    anims[3]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    anims[3]->SetJObjPositionXYZ(0.0f, 15.0f, 40.0f);
+    StartAnim(anims[0]);
+    StartAnim(anims[1]);
+    StartAnim(anims[2]);
+    StartAnim(anims[3]);
 }
 
 inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
