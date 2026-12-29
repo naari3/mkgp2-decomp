@@ -243,9 +243,9 @@ void HomingMarker::Update() {
         float(*m)[4] = this->kart->GetKartRootMtx();
 
         Mtx_GetTranslation(&this->target, m);
-        this->target.x = 5.0f * m[0][1] + this->target.x;
-        this->target.y = 5.0f * m[1][1] + this->target.y;
-        this->target.z = 5.0f * m[2][1] + this->target.z;
+        this->target.x += 5.0f * m[0][1];
+        this->target.y += 5.0f * m[1][1];
+        this->target.z += 5.0f * m[2][1];
         scene->ProjectPoint(&this->target.x, &this->target.y, &this->target.z, &depth, this->target.x,
                             this->target.y, this->target.z);
     }
@@ -286,8 +286,8 @@ void HomingMarker::Update() {
                     this->wobble = 0;
                 }
             }
-            this->cur.x = kWobbleAmplitude[this->wobble].x * LUT_Sin12Bit(6.0f * this->phase) + this->cur.x;
-            this->cur.y = kWobbleAmplitude[this->wobble].y * LUT_Sin12Bit(6.0f * this->phase) + this->cur.y;
+            this->cur.x += kWobbleAmplitude[this->wobble].x * LUT_Sin12Bit(6.0f * this->phase);
+            this->cur.y += kWobbleAmplitude[this->wobble].y * LUT_Sin12Bit(6.0f * this->phase);
         }
         break;
     case HomingReticle::PHASE_LOCKING:

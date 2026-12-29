@@ -449,7 +449,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
         if (Item_FadeStep(self, 0.05f)) {
             self->sprite.alpha = 0.0f;
             sub->common.timers[0] = 0x78;
-            self->step = self->step + 1;
+            self->step += 1;
             break;
         }
         Vec3_Scale(0.9f, &self->velocity, &self->velocity);
@@ -484,7 +484,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
             0) {
             self->sprite.alpha = 0.0f;
             sub->common.timers[0] = 0x78;
-            self->step = self->step + 1;
+            self->step += 1;
         }
         break;
     case TORNADO_HIDDEN:

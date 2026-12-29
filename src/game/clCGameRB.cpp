@@ -1073,8 +1073,8 @@ inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec
         if (seg == last) {
             if (dot < endDist) {
                 float t = 150.0f - dot;
-                target.x = dir.x * t + target.x;
-                target.z = dir.z * t + target.z;
+                target.x += dir.x * t;
+                target.z += dir.z * t;
             }
             return;
         }

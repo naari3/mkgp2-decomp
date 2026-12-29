@@ -4399,7 +4399,7 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
     }
     s = sinf(0.017453289f * (180.0f * self->work.flash.t));
     Vec3_ScaleXZ(&r, &r, 0.5f * s + 0.5f);
-    r.y = 10.0f * self->work.flash.t + r.y;
+    r.y += 10.0f * self->work.flash.t;
     Mtx44_TransformVec3(&self->pos, root, r);
     self->rot.z = Angle_Wrap(0.034906577f + self->rot.z);
     t = self->work.flash.t;
@@ -4615,7 +4615,7 @@ void Effect_RefreshBand_Update(DrawEffect *self)
     }
 
     Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
-    self->pos.y = (10.0f * (1.0f - self->work.ramp.t) + 5.0f) * self->scale + self->pos.y;
+    self->pos.y += (10.0f * (1.0f - self->work.ramp.t) + 5.0f) * self->scale;
     {
         self->slot.SetPositionFromVec(self->pos);
     }

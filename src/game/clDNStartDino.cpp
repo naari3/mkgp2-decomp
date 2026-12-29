@@ -1459,9 +1459,9 @@ void clDNStartDino::SpawnFire() {
  * as literals (docs/thread_tips.md, "Reading the source structure from the
  * float pool"); the names are ours. */
 void clDNStartDino::MovePuff(FirePuff *p) {
-    p->pos.x = p->vel.x * p->speed + p->pos.x;
-    p->pos.y = p->vel.y * p->speed + p->pos.y;
-    p->pos.z = p->vel.z * p->speed + p->pos.z;
+    p->pos.x += p->vel.x * p->speed;
+    p->pos.y += p->vel.y * p->speed;
+    p->pos.z += p->vel.z * p->speed;
     p->scale += p->dscale;
     p->vel.y += p->lift;
     p->speed -= lbl_806DB514;

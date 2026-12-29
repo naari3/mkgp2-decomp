@@ -642,7 +642,7 @@ inline int clHidaka_test02::TurnYawPitch() {
 
 inline int clHidaka_test02::Zoom(int changed) {
     if (0.1f < zoomP || 0.1f < zoomN) {
-        dist = 3.0f * zoomP + dist;
+        dist += 3.0f * zoomP;
         dist -= 3.0f * zoomN;
         changed = 1;
     }

@@ -961,7 +961,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             self->kind == ITEM_SPECIAL_COIN_M) {
             sub->u14.angle = Angle_Wrap(0.087266445f + sub->u14.angle);
             rot.y = Angle_Wrap(rot.y + sub->u14.angle);
-            ofs.y = (1.0f + sinf(sub->u14.angle)) / 2.0f + ofs.y;
+            ofs.y += (1.0f + sinf(sub->u14.angle)) / 2.0f;
         }
         Item_HoldInHand(self, ofs, rot, 0, g_powerupPoses[self->variant].scale);
         Item_HideInFirstPerson(self, sub->driver);
@@ -1217,9 +1217,9 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     if (sub->driver != 0) {
         Vec3_Copy(&v, &sub->offset);
         if (self->step != FAIRY_FADE_OUT) {
-            v.y = -10.0f * (FAbs_FloatAsDouble(Angle_Wrap(sub->u14.angle)) / 3.141592f) + v.y;
+            v.y += -10.0f * (FAbs_FloatAsDouble(Angle_Wrap(sub->u14.angle)) / 3.141592f);
         } else {
-            v.y = 5.0f * (FAbs_FloatAsDouble(Angle_Wrap(sub->u14.angle)) / 3.141592f) + v.y;
+            v.y += 5.0f * (FAbs_FloatAsDouble(Angle_Wrap(sub->u14.angle)) / 3.141592f);
         }
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, v);

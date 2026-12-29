@@ -405,9 +405,9 @@ NokoNoko::NokoNoko(Vec *pos) {
     PSVECNormalize(&d, &d);
     PSVECSubtract(&this->pos, &nearest, &rel);
     float t = PSVECDotProduct(&rel, &d);
-    nearest.x = d.x * t + nearest.x;
-    nearest.y = d.y * t + nearest.y;
-    nearest.z = d.z * t + nearest.z;
+    nearest.x += d.x * t;
+    nearest.y += d.y * t;
+    nearest.z += d.z * t;
     rel.x = nearest.x - this->pos.x;
     rel.y = 0.0f;
     rel.z = nearest.z - this->pos.z;

@@ -1304,7 +1304,7 @@ void ItemWnd::Update() {
             fade.SetColor((unsigned char)(int)a);
             spr[0]->alpha = f;
             float c = 1.0f - cosf(0.017453292f * (90.0f * f));
-            c = c * c;
+            c *= c;
             spr[0]->scaleX = c;
             spr[0]->scaleY = c;
             if (timer >= 20) {

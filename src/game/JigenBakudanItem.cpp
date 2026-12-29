@@ -402,7 +402,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             Mtx44_GetTranslation_RowMajor(&initialPosition, KartDriver_GetJointByIdx(context->target, KARTJOINT_HEAD));
             float radius = radii[context->target->GetCharaIndex()].y;
             float ownerScale = context->driver->GetItemSizeFactor();
-            initialPosition.y = ownerScale * radius + initialPosition.y;
+            initialPosition.y += ownerScale * radius;
             Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialPosition);
             switch (item->kind) {
             case ITEM_JIGEN_BAKUDAN_SMALL: context->timers[0] = 900; break;
@@ -431,7 +431,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             Mtx44_GetTranslation_RowMajor(&targetPosition, KartDriver_GetJointByIdx(context->target, KARTJOINT_HEAD));
             float radius = radii[context->target->GetCharaIndex()].y;
             float ownerScale = context->driver->GetItemSizeFactor();
-            targetPosition.y = ownerScale * radius + targetPosition.y;
+            targetPosition.y += ownerScale * radius;
             Vec scaledOffset;
             Vec3_Scale(1.0f - context->u14.t, &scaledOffset, &context->anchor);
             Vec3_Add_DestFirst(&item->position, &targetPosition, &scaledOffset);
@@ -515,7 +515,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                     Mtx44_GetTranslation_RowMajor(&newPosition, KartDriver_GetJointByIdx(context->target, KARTJOINT_HEAD));
                     targetValue = radii[context->target->GetCharaIndex()].y;
                     float nextScale = context->driver->GetItemSizeFactor();
-                    newPosition.y = nextScale * targetValue + newPosition.y;
+                    newPosition.y += nextScale * targetValue;
                     Vec3_Subtract_DestFirst(&context->anchor, &item->position, &newPosition);
                     Mtx44_GetTranslation_RowMajor(&newPosition, context->target->GetKartRootMtx());
                     float difference = Angle_Wrap(Vec3_HorizontalYawTo(&item->position, &newPosition) - item->rotation.y);

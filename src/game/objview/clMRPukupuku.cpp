@@ -77,7 +77,7 @@ void clMRPukupuku::Update() {
                               s->t);
             s->yaw = atan2f(s->pos.x - ox, s->pos.z - oz);
             s->bob = 3.1415927f * LookupSin(1.5707964f * s->t) - 1.5707964f;
-            s->yaw = 0.5235988f * LookupSin(6.0f * (6.2831855f * s->t)) + s->yaw;
+            s->yaw += 0.5235988f * LookupSin(6.0f * (6.2831855f * s->t));
             if (s->t > 1.0f) {
                 s->timer = 0x3c;
             }

@@ -93,7 +93,7 @@ inline void clWCSnow::UpdateParticle(SnowParticle *q, float motion) {
         q->depth += motion;
     }
     speed = q->speed;
-    q->x = q->amplitude * LUT_Sin12Bit(q->angle) + q->x;
+    q->x += q->amplitude * LUT_Sin12Bit(q->angle);
     if (q->x < 0.0f) {
         q->x += 1.0f;
     }

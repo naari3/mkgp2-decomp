@@ -357,9 +357,9 @@ void clDNBress::UpdFire2(BressParticle *p) {
     if (p == 0) {
         return;
     }
-    p->pos.x = p->v.x * p->speed + p->pos.x;
-    p->pos.y = p->v.y * p->speed + p->pos.y;
-    p->pos.z = p->v.z * p->speed + p->pos.z;
+    p->pos.x += p->v.x * p->speed;
+    p->pos.y += p->v.y * p->speed;
+    p->pos.z += p->v.z * p->speed;
     p->scale += p->grow;
     p->v.y += p->dvy;
     if (p->v.y > 0.05f) {
@@ -420,9 +420,9 @@ void clDNBress::UpdFire1(BressParticle *p) {
     if (p == 0) {
         return;
     }
-    p->pos.x = p->v.x * p->speed + p->pos.x;
-    p->pos.y = p->v.y * p->speed + p->pos.y;
-    p->pos.z = p->v.z * p->speed + p->pos.z;
+    p->pos.x += p->v.x * p->speed;
+    p->pos.y += p->v.y * p->speed;
+    p->pos.z += p->v.z * p->speed;
     p->scale += p->grow;
     p->v.y += p->dvy;
     if (p->v.y > 0.1f) {
@@ -466,7 +466,7 @@ void clDNBress::Tick() {
     for (int i = 0; i < 4; i++) {
         BressParticle *p = &smoke[i];
         if (p->active == 1) {
-            p->pos.y = p->v.y * p->speed + p->pos.y;
+            p->pos.y += p->v.y * p->speed;
             p->scale += p->grow;
             p->speed -= 0.01f;
             p->alpha -= 0.01f;

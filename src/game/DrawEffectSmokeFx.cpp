@@ -420,9 +420,9 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
                     puff->slot.SetRotationZ(puff->rot.z);
                     puff->scale = Rand_RangeFloat(0.6f, 0.8f);
                     Vec3_Scale(0.15f, &puff->vel, &self->vel);
-                    puff->vel.x = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + puff->vel.x;
-                    puff->vel.y = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + puff->vel.y;
-                    puff->vel.z = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + puff->vel.z;
+                    puff->vel.x += 0.045f * Rand_RangeFloat(-1.0f, 1.0f);
+                    puff->vel.y += 0.045f * Rand_RangeFloat(-1.0f, 1.0f);
+                    puff->vel.z += 0.045f * Rand_RangeFloat(-1.0f, 1.0f);
                     puff->slot.visible = 0;
                     puff->slot.alpha = 1.0f;
                     Vec3_Set(&puff->slot.color, 1.0f, 0.3f, 0.5f);

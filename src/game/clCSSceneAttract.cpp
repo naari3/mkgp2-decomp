@@ -3216,9 +3216,9 @@ void clCSPartsSales2::Update() {
         } else if (this->mode == 17) {
             int t = this->timer;
             if (t >= 0 && t <= 20) {
-                x = -13.3f * (float)t + x;
+                x += -13.3f * (float)t;
                 y = 6.4f * (float)t + 188.0f;
-                s = -3.25f * (float)t + s;
+                s += -3.25f * (float)t;
             } else if (t >= 20) {
                 x = 54.0f;
                 y = 316.0f;

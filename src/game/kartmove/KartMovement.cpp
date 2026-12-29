@@ -667,12 +667,12 @@ void KartMovement::UpdateSuspension() {
             float *tgt = &p->target;
             float d = *tgt - v;
             if (d < 0.0f) {
-                v = d * p->rateDown + v;
+                v += d * p->rateDown;
                 if (v < *tgt || fabsf(v - *tgt) < 0.1f) {
                     v = *tgt;
                 }
             } else {
-                v = d * p->rateUp + v;
+                v += d * p->rateUp;
                 if (v > *tgt || fabsf(v - *tgt) < 0.1f) {
                     v = *tgt;
                 }

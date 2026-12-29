@@ -112,7 +112,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         if (1.0f <= sub->phase) {
             sub->phase = 0.0f;
         }
-        self->rotation.y = 0.2f * sinf(0.017453289f * (360.0f * sub->phase)) + self->rotation.y;
+        self->rotation.y += 0.2f * sinf(0.017453289f * (360.0f * sub->phase));
         if (self->rotation.y < 6.283184f) {
             self->rotation.y += 6.283184f;
         }
@@ -260,7 +260,7 @@ static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
     s = sinf(0.017453289f * (720.0f * sub->phase));
     self->position.y += (5.0f * s + 5.0f);
     s = sinf(0.017453289f * (360.0f * sub->phase));
-    self->rotation.y = 0.2f * s + self->rotation.y;
+    self->rotation.y += 0.2f * s;
     if (self->rotation.y < 6.283184f) {
         self->rotation.y += 6.283184f;
     }

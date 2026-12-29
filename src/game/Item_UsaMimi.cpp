@@ -297,7 +297,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
         break;
     case USAMIMI_DROP_FALL_OFF:
         self->velocity.y += -0.1f;
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
+        self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;

@@ -570,7 +570,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         }
         Vec3_Scale(0.9f, &self->vel, &self->vel);
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-        self->work.orb.grow = 3.0f * self->work.orb.rate + self->work.orb.grow;
+        self->work.orb.grow += 3.0f * self->work.orb.rate;
         self->scale = self->work.orb.size * self->work.orb.grow;
         break;
     case 3:

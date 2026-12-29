@@ -172,7 +172,7 @@ void DisplayContext::DrawEntry(TextEntry *entry)
         switch (*text) {
         case '\n':
             dx = 0;
-            dy = height * entry->scale + dy;
+            dy += height * entry->scale;
             text++;
             break;
         case ' ':
@@ -180,7 +180,7 @@ void DisplayContext::DrawEntry(TextEntry *entry)
             /* The int * arguments: this code is C at heart, where they pass
              * for s32 * (long *); s32 locals change the register use. */
             text = OSGetFontTexture(text, &image, (s32 *)&s, (s32 *)&t, (s32 *)&width);
-            dx = width * entry->scale + dx;
+            dx += width * entry->scale;
             break;
         default:
             text = OSGetFontTexture(text, &image, (s32 *)&s, (s32 *)&t, (s32 *)&width);
@@ -192,7 +192,7 @@ void DisplayContext::DrawEntry(TextEntry *entry)
                 loaded = image;
             }
             DrawGlyph(entry, s, t, dx, dy);
-            dx = width * entry->scale + dx;
+            dx += width * entry->scale;
             break;
         }
     }
