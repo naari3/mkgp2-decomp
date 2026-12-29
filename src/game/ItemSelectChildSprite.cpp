@@ -324,15 +324,9 @@ inline void ItemSelectChildSprite::DrawOverlay(unsigned char active) {
     }
 }
 
-/* fakematch (scheduling): (y, x) and the copies through px/py keep the
- * stores in the target's order. natural: SetItemPos(x, y) with
- * `this->x = x; this->y = y;`. 12-29: either order of the parameters with
- * either order of the stores, with and without copies; only this one matches. */
-inline void ItemAliasSprite::SetItemPos(float y, float x) {
-    float px = x;
-    float py = y;
-    this->x = px;
-    this->y = py;
+inline void ItemAliasSprite::SetItemPos(float x, float y) {
+    this->x = x;
+    this->y = y;
 }
 
 inline void ItemAliasSprite::SetItemScale(float scale) {
@@ -340,6 +334,13 @@ inline void ItemAliasSprite::SetItemScale(float scale) {
     scaleY = scale;
 }
 
+
+/* The screen position of one part of the child (childOffsets) for this
+ * variant's origin, moved by (x, y). */
+inline void ItemSelectChildSprite::GetPosition(int part, float x, float y, float &outX, float &outY) const {
+    outX = childOffsets[part].x + childOrigins[variant].x + x;
+    outY = childOffsets[part].y + childOrigins[variant].y + y;
+}
 
 /* Places the item picture, the effect, the frame and the overlay at the
  * child's position (the variant's origin plus its offsets), all at the same
@@ -353,24 +354,26 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     scale = this->scale;
     x = this->x;
     scale += fade->Value();
-    item->SetItemPos(childOffsets[1].y + childOrigins[variant].y + y, childOffsets[1].x + childOrigins[variant].x + x);
+    float posX, posY;
+    GetPosition(1, x, y, posX, posY);
+    item->SetItemPos(posX, posY);
     item->SetItemScale(scale);
     item->color = color;
     item->active = active;
     if (active) {
         item->Draw();
     }
-    effect->SetPos(childOffsets[0].y + childOrigins[variant].y + y,
-                   x + (childOffsets[0].x + childOrigins[variant].x));
+    GetPosition(0, x, y, posX, posY);
+    effect->SetPos(posX, posY);
     effect->scale = scale;
     DrawEffect(active);
-    SpriteHandle_SetPos(handle, childOffsets[0].x + childOrigins[variant].x + x,
-                        y + (childOffsets[0].y + childOrigins[variant].y));
+    GetPosition(0, x, y, posX, posY);
+    SpriteHandle_SetPos(handle, posX, posY);
     SpriteHandle_SetScale(handle, scale, scale);
     SpriteHandle_SetActiveFlag(handle, active);
     SpriteHandle_RecomputeCull(handle);
-    overlay->SetPos(childOffsets[0].y + childOrigins[variant].y + y,
-                    x + (childOffsets[0].x + childOrigins[variant].x));
+    GetPosition(0, x, y, posX, posY);
+    overlay->SetPos(posX, posY);
     overlay->scale = scale;
     DrawOverlay(active);
 }

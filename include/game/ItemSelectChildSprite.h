@@ -12,13 +12,9 @@ struct ItemSelectChildEffect {
     int handles[2];
     std::auto_ptr<clFloatCounter> fade;
     ItemSelectChildEffect();
-    /* fakematch (scheduling): (y, x) and the copies; see
-     * ItemAliasSprite::SetItemPos (ItemSelectChildSprite.cpp). */
-    void SetPos(float y_, float x_) {
-        float px = x_;
-        float py = y_;
-        x = px;
-        y = py;
+    void SetPos(float x_, float y_) {
+        x = x_;
+        y = y_;
     }
     ~ItemSelectChildEffect() {
         for (int i=0; i<2; ++i) SpriteHandle_Destroy(handles[i]);
@@ -31,13 +27,9 @@ struct ItemSelectChildOverlay {
     std::auto_ptr<clFloatCounter> fade;
     std::auto_ptr<clIntCounter> alpha, pulse;
     ItemSelectChildOverlay();
-    /* fakematch (scheduling): (y, x) and the copies; see
-     * ItemAliasSprite::SetItemPos (ItemSelectChildSprite.cpp). */
-    void SetPos(float y_, float x_) {
-        float px = x_;
-        float py = y_;
-        x = px;
-        y = py;
+    void SetPos(float x_, float y_) {
+        x = x_;
+        y = y_;
     }
     ~ItemSelectChildOverlay();
 
@@ -71,6 +63,7 @@ struct ItemSelectChildSprite {
     float x, baseY;
     ItemSelectChildSprite(int mode);
     ~ItemSelectChildSprite();
+    void GetPosition(int part, float x, float y, float &outX, float &outY) const;
     void ApplyLayout(unsigned char active);
     void OnItemDecided();
     void OnRouletteStart();

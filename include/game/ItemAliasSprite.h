@@ -22,7 +22,7 @@ struct ItemAliasSprite {
 
     void Render();
     void DrawPrimary();
-    void SetItemPos(float y, float x);
+    void SetItemPos(float x, float y);
     void SetItemScale(float scale);
 };
 extern "C" {
