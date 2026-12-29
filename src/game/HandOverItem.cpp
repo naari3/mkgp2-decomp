@@ -65,7 +65,7 @@ void Item_Tick_HandOver(ItemObject *self) {
         return;
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The magic hand's step after ITEM_STEP_THROWN, and the sub steps of both

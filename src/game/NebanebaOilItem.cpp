@@ -94,7 +94,7 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
     if (sub->matrixEnabled != 0) {
         self->Place(mtx);
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and

@@ -206,7 +206,7 @@ void Effect_SparkSprayCompound_Update(DrawEffect *self) {
     if (self->finished) {
         self->ReleaseSprayChildren(group);
     } else {
-        ItemObject_TickTimers(group->timers);
+        Timers_Tick(group->timers);
     }
 }
 

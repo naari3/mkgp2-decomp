@@ -125,7 +125,7 @@ void Item_Tick_RakugakiPen(ItemObject *item) {
     item->Move();
     Vec pos, rot;
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
-    ItemObject_TickTimers(work->timers);
+    Timers_Tick(work->timers);
 }
 
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away

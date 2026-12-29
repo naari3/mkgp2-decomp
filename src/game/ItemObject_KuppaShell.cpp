@@ -82,7 +82,7 @@ void Item_Tick_KuppaShell(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 inline void KuppaShellWork::StopRollSE() {

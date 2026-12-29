@@ -154,7 +154,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
         self->Dispose();
         return;
     }
-    ItemObject_TickTimers(self->common.timers);
+    Timers_Tick(self->common.timers);
 }
 
 /* Sets up the high beam's beam effect and its three glows (hidden, the
@@ -433,5 +433,5 @@ void Item_Tick_Onara(ItemObject *self) {
         }
         break;
     }
-    ItemObject_TickTimers(self->common.timers);
+    Timers_Tick(self->common.timers);
 }

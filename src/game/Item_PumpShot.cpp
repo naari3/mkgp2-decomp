@@ -170,7 +170,7 @@ void Item_Tick_Pump(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The pump in the driver's hand: shows it when the driver uses it
@@ -447,7 +447,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Flies at the target for 300 frames; a hit kart gets the ink drip

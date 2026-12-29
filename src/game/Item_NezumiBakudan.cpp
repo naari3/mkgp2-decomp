@@ -116,7 +116,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
         Vec3_Copy(&fx->pos, &wp);
         Effect_TipSparkBurst_Update(fx);
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 static void PullToRadius(Vec *p, Vec *c, float d, float r) {

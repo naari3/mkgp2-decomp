@@ -134,7 +134,7 @@ void Item_Tick_PetitMonster(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* In the hand until thrown or dropped, then spins along at its target,

@@ -374,7 +374,7 @@ void Item_Tick_Hammer(ItemObject *self) {
             SoundMgr_LoopSE(SE_ELECTRIC_LOOP, self->position, w->seCh);
         }
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* The food items (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either
@@ -552,7 +552,7 @@ void Item_Tick_Food(ItemObject *self) {
         }
         break;
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* The mushrooms (ITEM_MIRACLE_KINOKO..ITEM_HEAVY_KINOKO) held by the
@@ -742,7 +742,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
         self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* The kart bodies and gear (ITEM_WARIO_CAR..ITEM_HANSYA_SHIELD). The item
@@ -1078,7 +1078,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             break;
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The star (ITEM_STAR) once released. Falls with decaying speed, follows the
@@ -1380,7 +1380,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
 
     self->HideInFirstPerson(w->driver);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 static void Vec_SetUniform(Vec *out, float value) {
@@ -1590,5 +1590,5 @@ void Item_Tick_Conga(ItemObject *self) {
     }
 
     self->HideInFirstPerson(w->driver);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }

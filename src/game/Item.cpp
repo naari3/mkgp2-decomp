@@ -244,7 +244,7 @@ int ItemObject::CheckCollision()
     if (this == 0) {
         return ITEMCOLL_NONE;
     }
-    DrawEffect_TickTimer(&common.hitCooldown);
+    Timer_Tick(&common.hitCooldown);
     if (!IsContactActive()) {
         return ITEMCOLL_NONE;
     }

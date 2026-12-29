@@ -131,7 +131,7 @@ void Item_Tick_Wanwan(ItemObject *self) {
 
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(work->timers);
+    Timers_Tick(work->timers);
 }
 
 /* The sub steps of the chomp's run (ITEM_STEP_THROWN; 0 is

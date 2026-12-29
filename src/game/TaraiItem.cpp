@@ -124,7 +124,7 @@ void Item_Tick_Tarai(ItemObject *item)
     }
     item->Move();
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
-    ItemObject_TickTimers(state->timers);
+    Timers_Tick(state->timers);
 }
 
 /* Held at the hand until used (with variant set it skips the hand and

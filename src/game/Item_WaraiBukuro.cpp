@@ -160,7 +160,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
         }
         w->fx->WaraiLine_FollowItem(jp, vis, self->scale, self->sprite.alpha);
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* In the hand until thrown or discarded; then it homes along the ground

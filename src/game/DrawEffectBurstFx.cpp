@@ -256,7 +256,7 @@ void Effect_Feather_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleUniform(self->scale);
-    DrawEffect_TickTimer(&self->work.timers[0]);
+    Timer_Tick(&self->work.timers[0]);
 }
 
 /* Course smoke: lets out a puff (Effect_Smoke_Update) every 30 to 50

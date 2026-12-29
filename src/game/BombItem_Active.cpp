@@ -92,7 +92,7 @@ void Item_Tick_Bomb(ItemObject *item) {
     item->sprite.TickAnim();
     JointByName_GetWorldPosition(&joint, &item->sprite, "item_effect_joint");
     work->fx->TipSparkPair_FollowItem(joint, item->scale, item->sprite.alpha);
-    ItemObject_TickTimers(work->timers);
+    Timers_Tick(work->timers);
 }
 
 /* Held and flying states of the bomb item. Sub-state 1 holds it in the

@@ -85,7 +85,7 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
     self->sprite.TickAnim();
     JointByName_GetMatrix(m, &self->sprite, "item_center_joint");
     sub->fx->KillerFire_FollowItem(m);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* After a kart hit: rides along with that kart for the rebound, then hits

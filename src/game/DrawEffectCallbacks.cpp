@@ -431,7 +431,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     self->PlaceSlotUnturned();
     for (int i = 0; i < 4; i++) {
-        DrawEffect_TickTimer(&self->work.timers[i]);
+        Timer_Tick(&self->work.timers[i]);
     }
 }
 
@@ -607,6 +607,6 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
     }
     ItemSpray_Place(self);
     for (int i = 0; i < 4; i++) {
-        DrawEffect_TickTimer(&self->work.timers[i]);
+        Timer_Tick(&self->work.timers[i]);
     }
 }

@@ -311,7 +311,7 @@ void Item_Tornado_Flight(ItemObject *self) {
         }
     }
 
-    ItemObject_TickTimers(sub->common.timers);
+    Timers_Tick(sub->common.timers);
 }
 
 /* The tornado's flight: fades in and runs at its target for 300 frames; a

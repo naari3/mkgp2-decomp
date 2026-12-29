@@ -116,7 +116,7 @@ void Item_Tick_HigeMissile(ItemObject *self) {
         Mtx_TransposeFromMtx44(m34, m);
         sub->fx->KillerFire_FollowItem(m34);
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub) {

@@ -229,7 +229,7 @@ void Item_Tick_JigenBakudan(ItemObject *item)
         }
         break;
     }
-    ItemObject_TickTimers(context->timers);
+    Timers_Tick(context->timers);
 }
 
 static inline void ClearStuck(ItemObject *item, ItemEffectBus *bus) {

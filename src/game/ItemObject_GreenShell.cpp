@@ -131,7 +131,7 @@ void Item_Tick_Shell(ItemObject *self) {
         }
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 inline void GreenShellWork::StopRollSE() {

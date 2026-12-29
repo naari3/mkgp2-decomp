@@ -141,7 +141,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
             sub->fx->slot.alpha = 0.0f;
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Flies at its target, bouncing off walls, and turns into the reaction its

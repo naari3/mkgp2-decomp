@@ -148,7 +148,7 @@ void Item_Tick_Kamen(ItemObject *self) {
     float pitch = Vec3_PitchTo(&self->position, cam);
     float yaw = Vec3_HorizontalYawTo(&self->position, cam);
     self->PlaceTurned(m, pitch, yaw);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Flies at its target, bouncing off walls, and turns into the reaction its

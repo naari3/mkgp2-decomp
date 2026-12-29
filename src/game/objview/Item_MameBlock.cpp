@@ -101,7 +101,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(state->timers);
+    Timers_Tick(state->timers);
 }
 
 static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {

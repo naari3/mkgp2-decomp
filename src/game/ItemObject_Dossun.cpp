@@ -88,7 +88,7 @@ void Item_Tick_Dossun(ItemObject *self) {
         float m[4][4];
         self->Place(m);
     }
-    DrawEffect_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 static float Dossun_ClampPitch(float p) {

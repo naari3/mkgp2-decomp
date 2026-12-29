@@ -105,7 +105,7 @@ void Item_Tick_Teresa(ItemObject *self) {
 
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Teresa (Boo) item held in the character's hand, then thrown. Once thrown it

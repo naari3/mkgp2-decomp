@@ -114,7 +114,7 @@ void Item_Tick_OnchiSpeaker(ItemObject *item) {
     } else {
         state->effect->OnchiSoundWave_FollowItem(item->position, item->scale, 0.0f);
     }
-    ItemObject_TickTimers(state->timers);
+    Timers_Tick(state->timers);
 }
 
 /* Held/launch/homing state for the Onchi Speaker item. */

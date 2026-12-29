@@ -103,7 +103,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
             sub->fx->SparkSpray_PlaceChildren(pos, self->scale * g_superStarSparkScale, 0.0f);
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The steps of the used super star (0 is ITEM_STEP_SETUP). */

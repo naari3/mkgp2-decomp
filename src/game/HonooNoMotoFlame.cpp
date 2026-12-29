@@ -58,5 +58,5 @@ void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    DrawEffect_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }

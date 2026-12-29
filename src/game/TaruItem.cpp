@@ -101,7 +101,7 @@ void Item_Tick_Taru(ItemObject *item) {
         Mtx44_Translate(matrix, matrix, item->position);
         item->sprite.SetMatrix(matrix);
     }
-    ItemObject_TickTimers(state->timers);
+    Timers_Tick(state->timers);
 }
 
 static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state) {

@@ -77,7 +77,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Hidden in the hand until thrown (from hand joint (KARTJOINT_HAND), speed

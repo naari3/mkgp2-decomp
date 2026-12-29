@@ -183,7 +183,7 @@ void Item_Tick_SealMissile(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 static inline void EaseToFlightScale(ItemObject *self) {

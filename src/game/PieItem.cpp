@@ -90,7 +90,7 @@ void Item_Tick_Pie(ItemObject *item) {
     }
     item->Move();
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
-    ItemObject_TickTimers(context->timers);
+    Timers_Tick(context->timers);
 }
 
 static void PieItem_React(ItemObject *item, int mode)

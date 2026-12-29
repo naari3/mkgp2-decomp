@@ -1637,7 +1637,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
     self->scale = self->work.spark.size * self->work.spark.life;
     self->PlaceSlot();
     for (int i = 0; i < 4; i++) {
-        DrawEffect_TickTimer(&self->work.timers[i]);
+        Timer_Tick(&self->work.timers[i]);
     }
     self->HideInFirstPerson();
 }
@@ -3041,7 +3041,7 @@ void KartFx_Star_Update(DrawEffect *self) {
         payload->children[i]->slot.visible = self->slot.visible;
         DrawEffect_PlaceChildUnturned(payload->children[i]);
     }
-    ItemObject_TickTimers(payload->timers);
+    Timers_Tick(payload->timers);
 }
 
 /* The klaxon's sound wave (FXMODEL_KLAXON_WAVE) on a kart it hit
@@ -3612,7 +3612,7 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
             }
         }
     }
-    DrawEffect_TickTimers(d->timers);
+    Timers_Tick(d->timers);
 }
 
 /* Spawns four curse puffs (Effect_CurseSmoke_Update) at each rear wheel

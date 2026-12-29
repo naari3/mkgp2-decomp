@@ -195,7 +195,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         }
     }
     w->fx2->GlowTrail_FollowItem(jp, self->scale, self->sprite.alpha);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* In the hand until thrown or dropped, then rolls at its target and turns

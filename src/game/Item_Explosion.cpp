@@ -83,7 +83,7 @@ void Item_Tick_Explosion(ItemObject *self) {
         }
         break;
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* ITEM_ENRAKU_HIT, ITEM_KINOKO_NO_KONA_HIT and ITEM_ONARA_HIT, which
@@ -228,7 +228,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
     if (w->fx) {
         Vec3_Copy(&w->fx->pos, &self->position);
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* The surprise ball's burst (radius 40, SE_BIKKURI_BALL_BURST): for 10 frames
@@ -272,5 +272,5 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
         }
         break;
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }

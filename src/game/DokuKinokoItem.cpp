@@ -103,7 +103,7 @@ void Item_Tick_DokuKinoko(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Held, then thrown (ITEM_LAUNCH_RELEASE) or taken away

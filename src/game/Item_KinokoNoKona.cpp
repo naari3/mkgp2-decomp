@@ -87,7 +87,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* Held, then tossed (ITEM_LAUNCH_RELEASE) or taken away

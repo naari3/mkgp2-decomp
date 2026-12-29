@@ -97,7 +97,7 @@ void Item_Tick_Block(ItemObject *item) {
         Mtx44_Translate(matrix, matrix, item->position);
         item->sprite.SetMatrix(matrix);
     }
-    ItemObject_TickTimers(context->timers);
+    Timers_Tick(context->timers);
 }
 
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {

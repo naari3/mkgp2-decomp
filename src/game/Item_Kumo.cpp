@@ -168,7 +168,7 @@ void Item_Tick_Kumo(ItemObject *self) {
             break;
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away

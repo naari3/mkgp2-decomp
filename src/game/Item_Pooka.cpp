@@ -112,7 +112,7 @@ void Item_Tick_Pooka(ItemObject *self) {
     self->sprite.SetJointScaleByName("item_left_reg_chn2_joint", s, s, s);
     self->sprite.SetJointScaleByName("item_light_reg_chn3_joint", s, s, s);
     self->sprite.SetJointScaleByName("item_tail_chn1_joint", s, s, s);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 static void Item_Pooka_HitWall(ItemObject *self, ItemWorkCommon *sub) {

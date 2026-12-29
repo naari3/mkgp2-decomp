@@ -209,7 +209,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
             }
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The sub steps of the thrown harisenbon (ITEM_STEP_THROWN; 0 is

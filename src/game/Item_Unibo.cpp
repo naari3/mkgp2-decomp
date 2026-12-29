@@ -122,5 +122,5 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     Angle_TurnBy(self->rotation.y, -10.0f);
     self->scale = 0.8f * w->t;
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }

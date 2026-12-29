@@ -153,7 +153,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
         w->hand->sprite.animated = self->sprite.animated;
         w->hand->sprite.SetTransform(w->hand->position, w->hand->rotation, w->hand->scale);
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* The value at x of the four-key piecewise linear curve, held at the ends. */

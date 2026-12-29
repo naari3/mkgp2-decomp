@@ -204,7 +204,7 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
         Mtx44_TransformVec3(&sub->fx->pos, m44b, trail);
         sub->fx->scale = self->scale;
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The sub steps of a thrown tack (0 is ITEM_STEP_SETUP). */

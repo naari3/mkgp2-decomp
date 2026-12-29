@@ -91,7 +91,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
             sub->items[i]->sprite.TickAnim();
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* In the hand: each car rides its sway joint of the train model (only the

@@ -106,7 +106,7 @@ void Item_Tick_Enraku(ItemObject *self) {
             w->eff->SmokeCloud_DriveSubslots(jp, d, 0.0f);
         }
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* Held and flying states of the Enraku item. Sub-state 1 holds it on the

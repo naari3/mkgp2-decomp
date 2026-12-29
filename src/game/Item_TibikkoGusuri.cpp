@@ -136,7 +136,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Flies at its target for 300 frames and turns into the reaction its

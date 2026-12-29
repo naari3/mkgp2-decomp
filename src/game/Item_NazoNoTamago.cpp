@@ -143,7 +143,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* In the hand until thrown or dropped, then flies at its target, bouncing

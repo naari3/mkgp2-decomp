@@ -432,7 +432,7 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
         }
         self->Free();
     } else {
-        DrawEffect_TickTimers(set->timers);
+        Timers_Tick(set->timers);
     }
 }
 

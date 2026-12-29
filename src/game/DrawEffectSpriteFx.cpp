@@ -392,7 +392,7 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
     ScreenToWorld(&pos, self->position);
     float sc = 0.02f * self->scale;
     self->sprite.SetTransform(pos, self->rotation, sc);
-    DrawEffect_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* The screen burst of Effect_RisingTextAndBurst_Spawn: 36 pieces thrown out
@@ -1129,7 +1129,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
         Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     }
 
-    ItemObject_TickTimers(self->common.timers);
+    Timers_Tick(self->common.timers);
 }
 
 /* One-shot DrawEffect callback that spawns a pump squash
@@ -1384,7 +1384,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    DrawEffect_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* A car of the banana train that stays with the kart the train hit
@@ -1408,7 +1408,7 @@ void Item_BananaTrainOrbit_Update(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 const char *g_charaPopJointNames[15] = {
@@ -1481,7 +1481,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
     Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
     Mtx44_Translate(m, m, self->position);
     self->sprite.SetMatrix(m);
-    DrawEffect_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* Effect type 12: breaks the pop model into its twelve parts. */

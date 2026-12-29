@@ -168,7 +168,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
             state->chained->SparkSpray_PlaceChildren(position, 1.5f * item->scale, 0.0f);
         }
     }
-    ItemObject_TickTimers(state->timers);
+    Timers_Tick(state->timers);
 }
 
 static void BananaTriple_Fall(ItemObject *self, float g) {

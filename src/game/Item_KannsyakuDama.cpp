@@ -119,7 +119,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         break;
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* Frees the item; the first of the set also gives its budget back. */
@@ -174,7 +174,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Pops (Effect_Kansyakudama_Update, variant 1 on a kart) with

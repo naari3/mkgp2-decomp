@@ -111,7 +111,7 @@ void Item_Tick_RarryX(ItemObject *self) {
         self->Dispose();
         return;
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* Puffs the Rally-X smoke with SE_ITEM_BURST, then shrinks away. */
@@ -224,5 +224,5 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }

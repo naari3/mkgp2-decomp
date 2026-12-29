@@ -291,5 +291,5 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
     Matrix4_PreMultiplyRotY(w->heading, m, m);
     Mtx44_Translate(m, m, self->position);
     self->sprite.SetMatrix(m);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
