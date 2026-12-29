@@ -53,38 +53,12 @@ extern "C" {
 float g_dnStartDinoFireDirX = -1.0f;
 float g_dnStartDinoFireDirY = 0.0f;
 float g_dnStartDinoFireDirZ = 0.0f;
-/* This unit's .sdata2 constants (0x806DB508..0x806DB574), defined at the end
- * of the file: written as literals, Hinoko::Spawn and MoveEmber change
- * registers (docs/open_work.md); read through these objects they do not. */
-extern const float lbl_806DB508; /* 0.5f */
-extern const float lbl_806DB50C; /* 0.7f */
-extern const float lbl_806DB510; /* -0.5f */
-extern const float lbl_806DB514; /* 0.02f */
-extern const float lbl_806DB518; /* 0.008f */
-extern const float lbl_806DB51C; /* 0.01f */
-extern const float lbl_806DB520; /* 0.975f */
-extern const float lbl_806DB524; /* 0.0f */
-extern const float lbl_806DB528; /* 3.0f */
-extern const float lbl_806DB52C; /* 2.5f */
-extern const float lbl_806DB530; /* 0.1f */
-extern const float lbl_806DB534; /* 1.0f */
-extern const float lbl_806DB538; /* -0.01f */
-extern const float lbl_806DB53C; /* 0.005f */
-extern const float lbl_806DB540; /* 800.0f */
-extern const float lbl_806DB544; /* -4400.0f */
-extern const float lbl_806DB548; /* 0.98f */
-extern const float lbl_806DB54C; /* 0.6f */
-extern const float lbl_806DB550; /* 4.0f */
-extern const float lbl_806DB554; /* 1.1f */
-extern const float lbl_806DB558; /* 0.9f */
-extern const float lbl_806DB55C; /* 2.4f */
-extern const float lbl_806DB560; /* 2.8f */
-extern const float lbl_806DB564; /* 0.15f */
-extern const float lbl_806DB568; /* 1.6f */
-extern const float lbl_806DB56C; /* 0.022f */
-extern const float lbl_806DB570; /* 0.05f */
-extern const char lbl_806DB574[7]; /* "jobj.h", the file name of jobj.h's asserts */
-extern const char lbl_806DB57C[5]; /* "jobj" */
+/* How an ember's random numbers are spread: around 0.5, and 0.7 wide. Defined
+ * at the end of the file: written as literals, Hinoko::Spawn and MoveEmber
+ * change registers (docs/open_work.md); read through these objects they do
+ * not. */
+extern const float kEmberRandCenter; /* 0.5f */
+extern const float kEmberRandSpan; /* 0.7f */
 #include "sysdolphin/baselib/debug.h"
 #include "game/SafeDelete.h"
 }
@@ -1192,7 +1166,7 @@ Vec g_emberScale = {30.0f * kEmberScaleBase[0], 80.0f * kEmberScaleBase[1], 0.0f
 /* Starts an ember at position, half a scaled velocity step along. */
 inline void Ember::SetPosition(const Vec *position, float velocityZ) {
     float vx, vy, vz;
-    float half = lbl_806DB508;
+    float half = kEmberRandCenter;
     float sx = g_emberScale.x;
     float sy = g_emberScale.y;
     float sz = g_emberScale.z;
@@ -1235,7 +1209,7 @@ inline void Ember::SetPosition(const Vec *position, float velocityZ) {
 /* Draws the live embers in view, each colour with its own joint, at their
  * place, size and alpha. */
 inline void Hinoko::DrawHinoko() {
-    if (model && joints[0] && joints[1] && joints[2] && Cull_SphereVisible(pos, lbl_806DB540)) {
+    if (model && joints[0] && joints[1] && joints[2] && Cull_SphereVisible(pos, 800.0f)) {
         for (int c = 0; c < 3; c++) {
             Mtx em;
             GXChannel ch(joints[c], HSD_JObjGetDObj(joints[c]), RENDER_XLU, 1);
@@ -1257,7 +1231,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
     anim = 0;
     unused = 0;
     fire = 0;
-    f1C = lbl_806DB524;
+    f1C = 0.0f;
     rnd = 0;
     fireOn = 0;
     cooldown = 0;
@@ -1278,7 +1252,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
     if (gate && at) {
         Model_MoveToJoint(gate, at);
     }
-    gate->SetAnimLoop(lbl_806DB524, 0, lbl_806DB534, lbl_806DB524, lbl_806DB524);
+    gate->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     if (gate) {
         fireL = gate->ResolveJointByName("DNA_FIRE_L_joint");
         fireR = gate->ResolveJointByName("DNA_FIRE_R_joint");
@@ -1292,8 +1266,8 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
         puffs[i].active = 0;
     }
     for (int i = 0; i < 2; i++) {
-        firePos[i].x = firePos[i].y = firePos[i].z = lbl_806DB524;
-        fireDir[i].x = fireDir[i].y = fireDir[i].z = lbl_806DB524;
+        firePos[i].x = firePos[i].y = firePos[i].z = 0.0f;
+        fireDir[i].x = fireDir[i].y = fireDir[i].z = 0.0f;
         freePuffs[0] = 0;
     }
     hinoko = new Hinoko;
@@ -1374,7 +1348,7 @@ void clDNStartDino::Update() {
                 SpawnFire();
             }
             if (++timer > 180) {
-                f1C = lbl_806DB524;
+                f1C = 0.0f;
                 timer = -125;
             }
             Animate();
@@ -1402,27 +1376,27 @@ void clDNStartDino::SpawnFire() {
     for (int i = 0; i < 2; i++) {
         FirePuff *p = freePuffs[i];
         if (p) {
-            float n = lbl_806DB54C * (g_randTable48[rnd] - lbl_806DB508);
+            float n = 0.6f * (g_randTable48[rnd] - kEmberRandCenter);
             p->vel.x = fireDir[i].x;
             p->vel.y = fireDir[i].y;
             p->vel.z = fireDir[i].z + n;
             p->pos.x = firePos[i].x;
             p->pos.y = firePos[i].y;
             p->pos.z = firePos[i].z;
-            p->scale = lbl_806DB550;
-            p->alpha = lbl_806DB534;
-            p->lift = lbl_806DB530 * n;
-            if (n < lbl_806DB524) {
+            p->scale = 4.0f;
+            p->alpha = 1.0f;
+            p->lift = 0.1f * n;
+            if (n < 0.0f) {
                 n = -n;
             }
-            n /= lbl_806DB54C;
-            float s = lbl_806DB534 - n;
-            if (g_randTable48[rnd] >= lbl_806DB558) {
-                s = lbl_806DB554;
+            n /= 0.6f;
+            float s = 1.0f - n;
+            if (g_randTable48[rnd] >= 0.9f) {
+                s = 1.1f;
             }
-            p->speed = lbl_806DB560 * s + lbl_806DB55C;
-            p->dscale = lbl_806DB568 * n + lbl_806DB564;
-            p->fade = lbl_806DB570 * n + lbl_806DB56C;
+            p->speed = 2.8f * s + 2.4f;
+            p->dscale = 1.6f * n + 0.15f;
+            p->fade = 0.05f * n + 0.022f;
             p->active = 1;
             freePuffs[i] = 0;
         }
@@ -1449,10 +1423,10 @@ void clDNStartDino::MovePuff(FirePuff *p) {
     p->pos.z += p->vel.z * p->speed;
     p->scale += p->dscale;
     p->vel.y += p->lift;
-    p->speed -= lbl_806DB514;
+    p->speed -= 0.02f;
     p->alpha -= p->fade;
-    p->dscale *= lbl_806DB548;
-    if (p->alpha <= lbl_806DB524) {
+    p->dscale *= 0.98f;
+    if (p->alpha <= 0.0f) {
         p->active = 0;
     }
 }
@@ -1472,7 +1446,7 @@ void clDNStartDino::UpdateVisible() {
         float z = challengeEye.z;
         hideGate = 0;
         hideFire = 0;
-        if (z >= lbl_806DB544) {
+        if (z >= -4400.0f) {
             if (jointSet != 0) {
                 fireL = gate->ResolveJointByName("DNA_FIRE_L_joint");
                 fireR = gate->ResolveJointByName("DNA_FIRE_R_joint");
@@ -1548,19 +1522,19 @@ void Hinoko::Spawn() {
         for (; k < 20; k++) {
             if (embers[k].active != 1) {
                 embers[k].active = 1;
-                embers[k].vel.x = dir[i].x * (lbl_806DB50C * Rand() + lbl_806DB508);
+                embers[k].vel.x = dir[i].x * (kEmberRandSpan * Rand() + kEmberRandCenter);
                 embers[k].vel.y = dir[i].y;
                 float sample = Rand();
-                float velocityZ = lbl_806DB50C;
-                velocityZ = velocityZ * (sample - lbl_806DB508) + dir[i].z;
+                float velocityZ = kEmberRandSpan;
+                velocityZ = velocityZ * (sample - kEmberRandCenter) + dir[i].z;
                 embers[k].SetPosition(&pos[i], velocityZ);
-                embers[k].color = lbl_806DB528 * Rand();
-                embers[k].speed = lbl_806DB52C;
-                embers[k].scale = lbl_806DB530;
-                embers[k].alpha = lbl_806DB534;
-                embers[k].accel.x = lbl_806DB524;
-                embers[k].accel.y = lbl_806DB538 * Rand() - lbl_806DB53C;
-                embers[k].accel.z = lbl_806DB530 * (Rand() - lbl_806DB508);
+                embers[k].color = 3.0f * Rand();
+                embers[k].speed = 2.5f;
+                embers[k].scale = 0.1f;
+                embers[k].alpha = 1.0f;
+                embers[k].accel.x = 0.0f;
+                embers[k].accel.y = -0.01f * Rand() - 0.005f;
+                embers[k].accel.z = 0.1f * (Rand() - kEmberRandCenter);
                 break;
             }
         }
@@ -1586,8 +1560,8 @@ Hinoko::Hinoko() {
         HSD_JObjSetFlags(joints[1], JOBJ_BILLBOARD);
         HSD_JObjSetFlags(joints[2], JOBJ_BILLBOARD);
         for (int i = 0; i < 2; i++) {
-            pos[i].x = pos[i].y = pos[i].z = lbl_806DB524;
-            dir[i].x = dir[i].y = dir[i].z = lbl_806DB524;
+            pos[i].x = pos[i].y = pos[i].z = 0.0f;
+            dir[i].x = dir[i].y = dir[i].z = 0.0f;
         }
         for (int i = 0; i < 20; i++) {
             embers[i].active = 0;
@@ -1597,49 +1571,23 @@ Hinoko::Hinoko() {
 
 /* ASSUMED boundary, see MovePuff: compiled first, its literals open the float pool. */
 void Hinoko::MoveEmber(Ember *e) {
-    e->pos.x += e->vel.x * e->speed * (lbl_806DB50C * Rand() + lbl_806DB508);
-    e->pos.y += e->vel.y * e->speed + lbl_806DB510 * Rand();
-    e->pos.z += e->vel.z * e->speed + (Rand() - lbl_806DB508);
+    e->pos.x += e->vel.x * e->speed * (kEmberRandSpan * Rand() + kEmberRandCenter);
+    e->pos.y += e->vel.y * e->speed + -0.5f * Rand();
+    e->pos.z += e->vel.z * e->speed + (Rand() - kEmberRandCenter);
     e->vel.x += e->accel.x;
     e->vel.y += e->accel.y;
     e->vel.z += e->accel.z;
-    e->speed -= lbl_806DB514;
-    e->scale += lbl_806DB518;
-    e->alpha -= lbl_806DB51C;
-    e->vel.y *= lbl_806DB520;
-    if (e->alpha <= lbl_806DB524) {
+    e->speed -= 0.02f;
+    e->scale += 0.008f;
+    e->alpha -= 0.01f;
+    e->vel.y *= 0.975f;
+    if (e->alpha <= 0.0f) {
         e->active = 0;
     }
 }
 
-/* The .sdata2 constants declared at the top. Defined after their readers so
- * that the compiler loads them instead of folding them into literals; they
- * come out after kDNStartDino_waterfallAnimated and before the literals
- * ("jobj.h", "jobj", 30.0f, 80.0f), as in the target. */
-extern const float lbl_806DB508 = 0.5f;
-extern const float lbl_806DB50C = 0.7f;
-extern const float lbl_806DB510 = -0.5f;
-extern const float lbl_806DB514 = 0.02f;
-extern const float lbl_806DB518 = 0.008f;
-extern const float lbl_806DB51C = 0.01f;
-extern const float lbl_806DB520 = 0.975f;
-extern const float lbl_806DB524 = 0.0f;
-extern const float lbl_806DB528 = 3.0f;
-extern const float lbl_806DB52C = 2.5f;
-extern const float lbl_806DB530 = 0.1f;
-extern const float lbl_806DB534 = 1.0f;
-extern const float lbl_806DB538 = -0.01f;
-extern const float lbl_806DB53C = 0.005f;
-extern const float lbl_806DB540 = 8e+02f;
-extern const float lbl_806DB544 = -4.4e+03f;
-extern const float lbl_806DB548 = 0.98f;
-extern const float lbl_806DB54C = 0.6f;
-extern const float lbl_806DB550 = 4.0f;
-extern const float lbl_806DB554 = 1.1f;
-extern const float lbl_806DB558 = 0.9f;
-extern const float lbl_806DB55C = 2.4f;
-extern const float lbl_806DB560 = 2.8f;
-extern const float lbl_806DB564 = 0.15f;
-extern const float lbl_806DB568 = 1.6f;
-extern const float lbl_806DB56C = 0.022f;
-extern const float lbl_806DB570 = 0.05f;
+/* Defined after their readers so that the compiler loads them instead of
+ * folding them into literals; they come out in front of the literal pool, as
+ * in the target. */
+extern const float kEmberRandCenter = 0.5f;
+extern const float kEmberRandSpan = 0.7f;
