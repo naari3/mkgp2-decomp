@@ -5,6 +5,7 @@
  * ctor reaches the vtable through the .data section anchor (target:
  * anchor+0x658). */
 #include "game/ItemEffectBusPrivate.h"
+#include "game/types/clJobRunner.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/StrPcb.h"
 #include "game/types/InputManager.h"
@@ -479,7 +480,7 @@ int clGameTimeAttack::Update()
         SetSyncTarget(SYNC_RACE_EXIT);
         clRankLog *stats = teSingleton<clRankLog>::GetInstance();
         if (stats) stats->FinalizeRacePlayCountThenTitle();
-        return 13;
+        return SCENE_RESULT;
     }
     float accel = 0.0f;
     float steer, brake;
@@ -693,14 +694,14 @@ int clGameTimeAttack::Update()
         if (++finishFrames > 300) demoCamera = 1;
         if (hud->ResultOverlayDone()) {
             SetSyncTarget(SYNC_RACE_EXIT);
-            return 13;
+            return SCENE_RESULT;
         }
     }
     hud->FrameUpdate();
     teSingleton<clItemBoxManager>::GetInstance()->Update();
     if (g_raceSound) g_raceSound->Update();
-    if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) return 2;
-    return -2;
+    if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) return SCENE_GAME;
+    return FLOWJUMP_STAY;
 }
 
 extern "C" {

@@ -486,7 +486,7 @@ int clCGamePC::Update() {
     if (g_raceSound) {
         g_raceSound->Update();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws each gate's two poles (with their glow on the gates that have one)

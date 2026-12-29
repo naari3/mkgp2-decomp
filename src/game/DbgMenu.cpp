@@ -1673,7 +1673,7 @@ int clHidaka::Update() {
         InputPlayer *pad = GetInputManager()->GetPlayer(0);
 
         if (pad->IsPressed(INPUT_CANCEL) == 1) {
-            return -4;
+            return FLOWJUMP_MENU;
         }
         if (pad->IsPressed(INPUT_UP) == 1) {
             sel = (sel + g_dbgSceneCount - 1) % g_dbgSceneCount;
@@ -1693,7 +1693,7 @@ int clHidaka::Update() {
         scene = 0;
         Frame_SetClearColor(0, 0, 0, 0);
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clHidaka::Draw() {

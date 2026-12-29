@@ -36,7 +36,7 @@ int clAttract::Update() {
             task->Update();
         }
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clAttract::Draw() {

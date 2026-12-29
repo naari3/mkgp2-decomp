@@ -10,6 +10,7 @@
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/RaceSound.h"
+#include "game/types/clJobRunner.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
@@ -549,7 +550,7 @@ int clGameSingle::Update() {
                 if (stats != 0) {
                     stats->FinalizeRaceWithRankSnapshot();
                 }
-                return 0xD;
+                return SCENE_RESULT;
             }
         } else {
             g_sceneTransitionTimer = 0xB4;
@@ -751,9 +752,9 @@ int clGameSingle::Update() {
         g_raceSound->Update();
     }
     if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) {
-        return 2;
+        return SCENE_GAME;
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the race: course, signs, CPU karts, items, effects, the player's

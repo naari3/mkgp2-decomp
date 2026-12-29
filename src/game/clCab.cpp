@@ -93,13 +93,13 @@ int clCab::Update() {
     }
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
     if (pad->IsPressed(INPUT_DECIDE | INPUT_CANCEL) == 1) {
-        return -4;
+        return FLOWJUMP_MENU;
     }
     posData = StrPcb_GetInstance()->GetReceivedPosData();
     if (pad->IsPressed(INPUT_UP) == 1) {
         StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE | STRPCB_LAMP_RED, 0);
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* The page: the wheel's current value (/64) and each pedal's highest value. */

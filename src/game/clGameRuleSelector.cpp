@@ -74,13 +74,13 @@ int clGameRuleSelector::Update() {
     cursor = WrapInRange(cursor, 0, 2);
 
     if (pad->IsPressed(INPUT_CANCEL) == 1) {
-        return -1;
+        return FLOWJUMP_NEXT;
     }
     OverlayText(2, 2, 4, "Select stage %d max %d", cup, 0x11);
     OverlayText(2, 2, 5, "Select type  0 is short 1 is long %d", longRound);
     OverlayText(2, 2, 6, "Select player %d", player);
     OverlayText(2, 0, cursor + 4, "=>");
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clGameRuleSelector::Draw() {}

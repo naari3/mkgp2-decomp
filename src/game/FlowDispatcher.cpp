@@ -52,14 +52,6 @@ void StrPcb_DrawErrorScreen(void); /* no header declares it */
 
 extern "C" { FlowDispatcher *g_flowDispatcher; }
 
-/* What a scene's Update returns besides the flow entry to go to. */
-enum FlowJump {
-    FLOWJUMP_NEXT = -1, /* the next entry with a scene */
-    FLOWJUMP_STAY = -2,
-    FLOWJUMP_END = -3,  /* end the application */
-    FLOWJUMP_MENU = -4  /* the debug sequence menu */
-};
-
 /* Runs flow table `table` from row start (FLOWJUMP_MENU: the debug sequence
  * menu first), counts its rows and clears the frame-time statistics. */
 inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {

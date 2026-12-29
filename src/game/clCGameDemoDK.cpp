@@ -4,6 +4,7 @@
  * sShellHitFrames. INPUT_CANCEL skips it. */
 #include "game/GameIds.h"
 #include "game/DemoKartScene.h"
+#include "game/types/clJobRunner.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
@@ -72,7 +73,7 @@ int clCGameDemoDK::Update() {
         first = 0;
     } else {
         if ((time += 1.0f) >= 260.0f) {
-            return 0xF;
+            return SCENE_CHALLENGE;
         }
     }
     normal->SetAnimFrame(time);
@@ -129,9 +130,9 @@ int clCGameDemoDK::Update() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
-        return 0xF;
+        return SCENE_CHALLENGE;
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the scene and shells, from frame 100 the kart and items, then the

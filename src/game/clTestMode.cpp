@@ -1203,7 +1203,7 @@ int clTestMode::Update()
     if (blink > 0x32) {
         blink = 0;
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clTestMode::Draw()

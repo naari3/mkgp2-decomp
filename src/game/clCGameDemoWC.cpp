@@ -5,6 +5,7 @@
  * two wall-hit animations); INPUT_CANCEL skips it. This unit also
  * emits the weak copy of clACamera's destructor. */
 #include "game/DemoKartScene.h"
+#include "game/types/clJobRunner.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
@@ -63,7 +64,7 @@ int clCGameDemoWC::Update() {
         first = 0;
     } else {
         if (270.0f <= (frame += 1.0f)) {
-            return 15;
+            return SCENE_CHALLENGE;
         }
     }
     normal->SetAnimFrame(frame);
@@ -100,7 +101,7 @@ int clCGameDemoWC::Update() {
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? 15 : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? SCENE_CHALLENGE : FLOWJUMP_STAY;
 }
 
 void clCGameDemoWC::Draw() {

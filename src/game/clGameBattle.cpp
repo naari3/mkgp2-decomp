@@ -17,6 +17,7 @@
 #include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
+#include "game/types/clJobRunner.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
@@ -597,7 +598,7 @@ int clGameBattle::Update()
             SetSyncTarget(SYNC_RACE_WAIT);
             DebugPrintf("---RACE WAIT -----------------------------------\n");
         }
-        return -2;
+        return FLOWJUMP_STAY;
     }
     if (g_currentSceneState == SYNC_RACE_WAIT) {
         if (IsSyncReached()) {
@@ -609,16 +610,16 @@ int clGameBattle::Update()
             PlayStats_IncVsPeerCount();
             RaceVoice_RestartIntro(0);
             g_vsNoInputFrames = 7;
-            g_vsSeedDelay = g_isCommHost ? 0 : 2;
+            g_vsSeedDelay = g_isCommHost ? 0 : SCENE_GAME;
             DebugPrintf("---RACE ----------------------------------------\n");
         }
-        return -2;
+        return FLOWJUMP_STAY;
     }
     if (g_vsSeedDelay != 0) {
         if (--g_vsSeedDelay == 0) {
             VsSeedRandom();
         }
-        return -2;
+        return FLOWJUMP_STAY;
     }
 
     clInputInterface *pad = GetInputManager()->GetPlayer(0);
@@ -654,7 +655,7 @@ int clGameBattle::Update()
             Timer_Decrement();
             PCBComm_Process(1, 0);
             if (g_pcbLinkError == 1) {
-                return -2;
+                return FLOWJUMP_STAY;
             }
         }
     } else if (!CommBroadcast_PendingCount()) {
@@ -667,7 +668,7 @@ int clGameBattle::Update()
             PCBComm_Process(0, 1);
             got = CommBroadcast_PendingCount();
             if (g_pcbLinkError == 1) {
-                return -2;
+                return FLOWJUMP_STAY;
             }
         } while (got <= 1);
     }
@@ -710,7 +711,7 @@ int clGameBattle::Update()
                     stats->HandleRaceResult(pos, 0);
                 }
             }
-            return 0xD;
+            return SCENE_RESULT;
         }
     } else if (g_sceneTransitionTimer > 0) {
         if (RaceVoice_IsSilent()) {
@@ -1092,9 +1093,9 @@ int clGameBattle::Update()
         }
     }
     if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) {
-        return 4;
+        return SCENE_GAME_MAIN;
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 #undef self
 #undef VfxSlotMgr_Update

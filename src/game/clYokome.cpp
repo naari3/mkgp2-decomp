@@ -125,11 +125,11 @@ int clYokome::Update() {
         if (in->IsPressed(INPUT_DECIDE) == 1) {
             task = CreateJob(g_yokomeJobs[sel].type);
         } else if (in->IsPressed(INPUT_CANCEL) == 1) {
-            return -4;
+            return FLOWJUMP_MENU;
         } else if (in->IsPressed(INPUT_DOWN) == 1) {
             sel = (sel + 1) % 14;
         } else if (in->IsPressed(INPUT_UP) == 1) {
-            sel = sel > 0 ? sel - 1 : 13;
+            sel = sel > 0 ? sel - 1 : SCENE_RESULT;
         }
     } else if (!task->done) {
         task->Update();
@@ -143,7 +143,7 @@ int clYokome::Update() {
         clRom_PurgeAll();
     }
     updateEnd = OSGetTick();
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clYokome::Draw() {

@@ -3,6 +3,7 @@
  * challenge object model (MH_challenge_obj.dat).
  */
 #include "game/DemoKartScene.h"
+#include "game/types/clJobRunner.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
@@ -62,7 +63,7 @@ int clCGameDemoMR::Update() {
         first = 0;
     } else {
         if ((time += 1.0f) >= 260.0f) {
-            return 0xF;
+            return SCENE_CHALLENGE;
         }
     }
     normal->SetAnimFrame(time);
@@ -100,7 +101,7 @@ int clCGameDemoMR::Update() {
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? 0xF : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? SCENE_CHALLENGE : FLOWJUMP_STAY;
 }
 
 void clCGameDemoMR::Draw() {

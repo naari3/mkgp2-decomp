@@ -13,7 +13,7 @@ struct clTitle : clJobRunner {
     virtual int Update()
     {
         counter++;
-        return counter > 180 ? -1 : -2;
+        return counter > 180 ? -1 : FLOWJUMP_STAY;
     }
     virtual void Draw()
     {

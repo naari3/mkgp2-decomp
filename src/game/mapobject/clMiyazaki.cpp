@@ -271,10 +271,10 @@ int clMiyazaki::Update() {
     if (g_miyazakiExitRequest != 0) {
         switch (g_miyazakiExitRequest) {
         case 1:
-            return -4;
+            return FLOWJUMP_MENU;
         }
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clMiyazaki::Draw() {

@@ -1269,7 +1269,7 @@ int clCGameRB::Update() {
     if (g_raceSound) {
         g_raceSound->Update();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the course, both karts, the items and effects, the HUD and the

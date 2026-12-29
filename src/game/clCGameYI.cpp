@@ -588,7 +588,7 @@ int clCGameYI::Update() {
         }
     }
     if (g_raceSound) g_raceSound->Update();
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 #include "game/SceneDrawInline.h"

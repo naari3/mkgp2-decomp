@@ -623,7 +623,7 @@ int clCGameMR::Update() {
     if (g_raceSound != 0) {
         g_raceSound->Update();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the course, kart, Lakitu, items, ball, sea, the figures (posed from

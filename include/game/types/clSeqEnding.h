@@ -35,9 +35,9 @@ struct clSeqEnding : clJobRunner {
             }
             break;
         case 2:
-            return -4;
+            return FLOWJUMP_MENU;
         }
-        return -2;
+        return FLOWJUMP_STAY;
     }
     virtual void Draw()
     {

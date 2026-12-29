@@ -573,7 +573,7 @@ extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, un
 
 int clCGame::TransitionToResult() {
     SetSyncTarget(SYNC_PLAY_END);
-    return 0xD;
+    return SCENE_RESULT;
 }
 
 /* Cup number -> index within its group (cups 9+ are the second group). */

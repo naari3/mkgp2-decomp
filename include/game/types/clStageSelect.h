@@ -12,7 +12,7 @@ struct clStageSelect : clJobRunner {
     virtual ~clStageSelect() {}
     virtual int Update()
     {
-        return -1;
+        return FLOWJUMP_NEXT;
     }
     virtual void Draw()
     {

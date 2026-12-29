@@ -9,6 +9,7 @@
 #include "game/DegToRad.h"
 #include "game/InputButtons.h"
 #include "game/SoundIds.h"
+#include "game/types/clJobRunner.h"
 #include "game/types/KartVisual.h"
 #include "game/LUT_Trig.h"
 #include "game/DrawManagerFrame.h"
@@ -742,7 +743,7 @@ int clCGameDN::Update() {
     if (g_raceSound) {
         g_raceSound->Update();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 struct DrawMan;

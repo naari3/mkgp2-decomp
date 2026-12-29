@@ -68,7 +68,7 @@ int clMenu::Update() {
             blink = 0;
         } while (entries[cursor].hidden != 0);
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* "SeqMenu" and the visible rows, with a blinking "=>" at the cursor. */

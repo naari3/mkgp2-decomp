@@ -11,6 +11,7 @@
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/SoundIds.h"
+#include "game/types/clJobRunner.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
@@ -149,7 +150,7 @@ int clCGameDemoKP::Update() {
     } else {
         time += 1.0f;
         if (time >= 380.0f) {
-            return 0xF;
+            return SCENE_CHALLENGE;
         }
     }
     if (75.0f == time) {
@@ -254,9 +255,9 @@ int clCGameDemoKP::Update() {
     VfxSlotMgr_Update(eye, target);
     vfx->Update();
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
-        return 0xF;
+        return SCENE_CHALLENGE;
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the scene, Bowser, kart, items and effects, then the fade at the

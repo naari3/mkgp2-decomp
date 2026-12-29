@@ -358,7 +358,7 @@ int clCGameWC::Update() {
     if (g_raceSound != 0) {
         g_raceSound->Update();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the course, kart, Lakitu, items and bananas, then the HUD. */

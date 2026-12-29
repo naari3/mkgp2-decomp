@@ -393,7 +393,7 @@ int clCGameDK::Update() {
 
     {
         ISESlot *slot = car->GetDriver()->GetCurrentISESlot();
-        ItemObject *obj = slot != 0 ? slot->item : 0;
+        ItemObject *obj = slot != 0 ? slot->item : SCENE_TITLE;
         if (obj != 0 && obj->sprite.object != 0) {
             HSD_JObj *joint = obj->sprite.object->ResolveJointByName("item_center_joint");
             if (joint != 0) {
@@ -499,7 +499,7 @@ int clCGameDK::Update() {
     if (g_raceSound != 0) {
         g_raceSound->Update();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the course, the kart, the Koopa Troopas, the coins, the items, the

@@ -155,7 +155,7 @@ clEzTop::~clEzTop() {
 
 int clEzTop::Update() {
     if (!scene) {
-        return 4;
+        return SCENE_GAME_MAIN;
     }
     if (!scene->done) {
         scene->Update();
@@ -186,7 +186,7 @@ int clEzTop::Update() {
         scene = 0;
     }
     display->Update();
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clEzTop::Draw() {

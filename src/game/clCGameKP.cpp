@@ -1542,7 +1542,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         g_raceSound->Update();
     }
     RumbleUpdate();
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 static inline void FlushWithEffects() {
