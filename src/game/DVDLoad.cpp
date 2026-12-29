@@ -58,13 +58,11 @@ int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg)
     return 1;
 }
 
-/*
- * DVDLoad_OpenAllocReadRelocSync, 0x8007DD00..0x8007DFD4: loads a relocatable
- * archive synchronously. It reads the 0x20-byte header, checks the file size,
- * reads the data block, the relocation/public/extern tables and the symbol
- * strings into separate 32-byte rounded buffers, keeps a copy of the path and
- * applies the relocations. The idle callback is told the current stage.
- */
+/* Loads a relocatable archive synchronously. It reads the 0x20-byte header,
+ * checks the file size, reads the data block, the relocation/public/extern
+ * tables and the symbol strings into separate 32-byte rounded buffers, keeps
+ * a copy of the path and applies the relocations. The idle callback is told
+ * the current stage. */
 
 typedef struct ArchiveHeader {
     u32 file_size;  /* 0x00 */
@@ -209,11 +207,9 @@ float DVDLoad_GetLastReadSec(void) {
     return g_dvdLastReadSec;
 }
 
-/*
- * DVDLoad_ReadFileTimed, 0x8007DFE4..0x8007E178: opens a DVD file, reads a range of
- * it with priority 2 while polling the callback, and records how long the
- * read took (DVDLoad_GetLastReadSec / DVDLoad_GetMaxReadSec).
- */
+/* Opens a DVD file, reads a range of it with priority 2 while polling the
+ * callback, and records how long the read took (DVDLoad_GetLastReadSec /
+ * DVDLoad_GetMaxReadSec). */
 unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage)
 {
     DVDFileInfo info;

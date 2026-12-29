@@ -267,10 +267,8 @@ void KartAudioChannel::StopTireSE(unsigned char clear)
     }
 }
 
-/*
- * KartAudioChannel::PlayVoice, 0x80059E70..0x80059F70: plays a character voice line
- * (voice base + offset) and its positional update.
- */
+/* Plays a character voice line (voice base + offset) and its positional
+ * update. */
 void KartAudioChannel::PlayVoice(int ofs)
 {
     if (voicesOn != 0) {

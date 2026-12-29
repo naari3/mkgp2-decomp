@@ -20,16 +20,13 @@
 #include "game/Backup.h"
 #include "game/NamCam.h"
 
-/* NamCam_LoadImage, 0x80048BEC: decode a NamCam still as RGBA8 (type 3,
- * alpha 0xFF) into the buffer `imageId` names. */
+/* Decode a NamCam still as RGBA8 (type 3, alpha 0xFF) into the buffer
+ * `imageId` names. */
 int Asset_LoadAndDecompressByType(unsigned char *data, THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
                                   signed char type, unsigned long width, unsigned long height,
                                   unsigned char alpha);
 
-/*
- * Asset_LoadAndDecompressByType, 0x80048C34..0x80048E0C: decodes a THP
- * still image into one of four output layouts.
- */
+/* Decodes a THP still image into one of four output layouts. */
 
 NamCam *g_namCam;
 int g_namCamUnreadImage; /* cleared on the first poll, never read */

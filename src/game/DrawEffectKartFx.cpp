@@ -4569,13 +4569,10 @@ void DrawEffect::SetPendingTireStrength(float value)
     }
 }
 
-/*
- * KartFx_Master_Update, 0x800B510C..0x800B53BC: per-frame driver of the kart
- * effect block at kart+0xCC. State 0 seeds the previous root position; state 1
- * computes the local-space offset and per-frame travel, gates the effects on
- * distance/height, spawns the swing effect and the dash lines and runs
- * the five effect dispatch groups.
- */
+/* Per-frame driver of the kart effect block at kart+0xCC. State 0 seeds the
+ * previous root position; state 1 computes the local-space offset and
+ * per-frame travel, gates the effects on distance/height, spawns the swing
+ * effect and the dash lines and runs the five effect dispatch groups. */
 void KartFx_Master_Update(DrawEffect *self)
 {
     float mtx[4][4];
