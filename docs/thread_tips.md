@@ -15705,6 +15705,20 @@ at a time and then all together. What is left as a private helper:
 - The same script has more modes (12-29): `compound` (`a = b + a;` is
   `a += b;`, 59 of 109 places), `struct`, `get`, `once` (one-use temporaries)
   and `alias`. Its docstring says which results have to be read.
+- **A block written out in several places is usually one inline function**
+  (12-29: 20 of about 35 tried blocks). When the object is compared, the
+  helper's own copy is an extra function that the linker drops, so compare
+  function by function, not the size of .text. What decides:
+  - parameter types: `bool`/`unsigned char on` matched for a byte setting, `int`
+    gave 5 words (a `cmpwi` for the `clrlwi.`);
+  - what the helper returns: `cells[grid->Index(row, col)]` matched, a
+    `Cell(row, col)` returning the address gave 3 to 9 words;
+  - a helper that calls seven functions passes the size limit and stays a call
+    (Draw2D's time digits), and a function that gets much shorter through the
+    helper may itself be inlined into its callers (SpriteAnimData_Load);
+  - `{0.0f, 0.0f, 0.0f}` initialisers do not share: each written one has its
+    own .rodata template, so the target's count says how often it was written
+    (clScreenEffect, clEnemyRunInterface::GroundedMovement).
 - **`goto fail` stays.** A constructor that jumps to a shared clean-up tail
   (clRipple, clSea, CoinSystem, ClStream) is not an inlined `if (!Init(..))
   { free; }`: MWCC keeps the result of an inlined function with several
