@@ -183,10 +183,8 @@ extern "C" const WarpZoneSource g_dashSetsYI[4] = {{g_dashZonesYI_S, 2}, {g_dash
 static const WarpZoneSource *const warpTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_warpSetsPC, g_warpSetsPC}, {0, 0}, {g_warpSetsRB, g_warpSetsRBGhost}, {g_warpSetsYI, g_warpSetsYI}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_warpSetsRB, g_warpSetsRBGhost}, {g_warpSetsYI, g_warpSetsYI}, {0, 0}};
 static const WarpZoneSource *const dashTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSetsPC, g_dashSetsPC}, {0, 0}, {g_dashSetsRB, g_dashSetsRBGhost}, {g_dashSetsYI, g_dashSetsYI}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSetsRB, g_dashSetsRBGhost}, {g_dashSetsYI, g_dashSetsYI}, {0, 0}};
 
-extern "C" {
-/* --- forward decls --- */
-void WarpDashMgr_Cleanup();
-} /* extern "C" */
+/* Defined below. */
+extern "C" void WarpDashMgr_Cleanup();
 
 /* Precompute the zone's edge vectors, `normal` (the first edge as a unit
  * vector, the axis PlaneDistance measures along) and the unit exit
