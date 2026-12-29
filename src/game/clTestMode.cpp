@@ -1267,11 +1267,7 @@ void clTestMode::DrawSteeringPower(int y) {
 
 void clTestMode::DrawItemButtonColor(int y) {
     if (data->panel.itemButtonBlue != 0) {
-        if (data->panel.itemButtonRed != 0) {
-            DrawText(text, 0x15e, y, 2, 1.0f, "BLUE&RED");
-        } else {
-            DrawText(text, 0x15e, y, 4, 1.0f, "BLUE");
-        }
+        DrawSetting(y, data->panel.itemButtonRed, "BLUE&RED", "BLUE");
     } else {
         DrawText(text, 0x15e, y, 4, 1.0f, "RED");
     }
@@ -1303,11 +1299,7 @@ void clTestMode::DrawCardRw(int y, int line) {
         if (cursor != line || blink <= 0x1E) {
             DrawText(text, 0x2a, y, 7, 1.0f, "CARD R/W");
         }
-        if (data->options.cardRw != 0) {
-            DrawText(text, 0x15e, y, 2, 1.0f, "ON");
-        } else {
-            DrawText(text, 0x15e, y, 4, 1.0f, "OFF");
-        }
+        DrawSetting(y, data->options.cardRw, "ON", "OFF");
     } else {
         if (data->options.cardRw != 0) {
             DrawText(text, 0x2a, y, 3, 1.0f, "CARD R/W              ON");
@@ -2347,8 +2339,7 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
             this->blink = 31;
             CardRW_ErrorDisplay(1, 1, 0);
             this->blink = blink;
-            if (this->blink <= 30)
-                DrawText(text, 84, 264, 7, 1.0f, "PLEASE PRESS TEST BUTTON");
+            DrawBlinking(264, "PLEASE PRESS TEST BUTTON");
         } else if (g_printFontSent == 0) {
             if (this->blink <= 30)
                 DrawText(text, 154, 216, 7, 1.0f, "CARD INITIALIZE WAIT");
