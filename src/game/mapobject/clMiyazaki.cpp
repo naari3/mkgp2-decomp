@@ -136,6 +136,8 @@ extern int g_miyazakiAccelHeldFrames, g_miyazakiBrakeHeldFrames;
 extern clPathNode *g_miyazakiPathHead, *g_miyazakiPathCurrent;
 extern Vec g_miyazakiViewerEye, g_miyazakiViewerDir;
 
+/* Unlinks and frees a node of the area list; the current node becomes the
+ * one before it (the new head when it was the head). */
 static inline void MapDebugRemoveNode(clPathNode *node) {
     if (node == 0) return;
     clPathNode *prev = g_miyazakiPathHead;
@@ -284,6 +286,9 @@ clMiyazaki::~clMiyazaki() {
     teSingleton<clMenuInput>::DeleteInstance();
 }
 
+/* Runs the scene the console opened, closing it when it ends or the cancel
+ * button is held for 60 frames, or else the console menus; leaves for the
+ * menu flow once an exit was asked for. */
 int clMiyazaki::Update() {
 
     DbgConsole_Clear();
@@ -363,6 +368,9 @@ static inline void CreateSoundKindMenu() {
     Menu *m=DbgMenu_OpenPopup("Chara Select",1);
     if (m!=0) m->AddSoundKinds();
 }
+/* Pushes the model viewer's file menu: every .dat file in the disc's root
+ * whose name starts with the filter's letter (1..26, either case) or digit
+ * (27..36), all of them with filter 0. */
 static inline bool ListStreamFiles(Menu *&m) {
     m=DbgMenu_Push("ModelViewer");
     if (m==0) return false;
@@ -376,12 +384,12 @@ static inline bool ListStreamFiles(Menu *&m) {
             int filter=g_miyazakiViewerFilter;
             if (filter!=0) {
                 if (filter<=26) {
-                    signed char upper=(signed char)(filter+64);
-                    signed char lower=(signed char)(filter+96);
+                    signed char upper=(signed char)(filter+('A'-1));
+                    signed char lower=(signed char)(filter+('a'-1));
                     signed char first=entry.name[0];
                     if (first!=upper && first!=lower) continue;
                 } else if (filter<=36) {
-                    if (entry.name[0]!=(signed char)(filter+21)) continue;
+                    if (entry.name[0]!=(signed char)(filter+('0'-27))) continue;
                 }
             }
             if (strstr(entry.name,".dat")!=0) m->AddItem(entry.name);
@@ -413,6 +421,9 @@ static const FxIdRange fxBankIdRanges[9] = {
     { 0, 0 }, { 1, 24 }, { 28, 33 }, { 36, 58 }, { 69, 79 },
     { 80, 107 }, { 115, 126 }, { 128, 203 }, { 213, 214 },
 };
+/* The console's main menu: decide opens the bank, character, stream or
+ * camera popup for its line (any other line exits), and the popup's choice
+ * opens that player, the model viewer or a character's console. */
 int clMiyazaki_MenuCallback(int msg, void *, int cursor, int, unsigned int value) {
     Menu *menu;
     switch(msg) {
@@ -556,6 +567,8 @@ static inline int MenuBottom(Menu *m) {
     if (m->count<9) return m->count+3;
     return 12;
 }
+/* The sound players' volume and pitch box with its cursor, and the key help
+ * under the menu. */
 static inline void SoundMenuDraw() {
     DbgConsole_Printf(g_dbgMenuX+15,g_dbgMenuY+2,"+--------------------+");
     DbgConsole_Printf(g_dbgMenuX+15,g_dbgMenuY+3,"|                    |");
@@ -616,6 +629,9 @@ static void OpenFxPlayer(unsigned int bank) {
     g_miyazakiSoundPitch=0x2000;
     g_miyazakiSoundParamLine=0;
 }
+/* One bank's effects: the pedal plays the line's effect at the set volume
+ * and pitch, decide switches between volume and pitch, left and right
+ * change it (see original_bugs.md for the pitch), moving resets both. */
 int MiyazakiConsole_FxPlayerMenu(int msg, void *, int id, int, unsigned int value) {
     id += fxBankIdRanges[g_miyazakiFxBank].first;
     switch (msg) {
@@ -673,6 +689,8 @@ int MiyazakiConsole_FxPlayerMenu(int msg, void *, int id, int, unsigned int valu
     return 0;
 }
 
+/* Pushes the 21 voice lines of a character (and Bowser's laugh), starting
+ * at half the first line's default volume. */
 void MiyazakiConsole_OpenVoicePlayer(unsigned int kind) {
     char title[64];
     g_miyazakiVoiceCharacter = kind;
@@ -700,6 +718,7 @@ void MiyazakiConsole_OpenVoicePlayer(unsigned int kind) {
     g_miyazakiSoundParamLine = 0;
 }
 
+/* Like the effect player, for the character's voice lines. */
 int MiyazakiConsole_VoicePlayerMenu(int msg, void *, int id, int, unsigned int value) {
     switch (msg) {
     case DBGMENU_MSG_KEY:
@@ -769,6 +788,7 @@ static void CreateNumberMenu() {
     }
 }
 
+/* The stream player: the pedal plays stream id, cancel goes back. */
 int MiyazakiConsole_OnNumberMenu(int msg, void *, int id, int, unsigned int value) {
     int ofs;
     Menu *menu;
@@ -829,6 +849,9 @@ static void DeleteViewerModel(void) {
     }
 }
 
+/* Clears the area list and the old model, then loads file name as the
+ * viewer's model and camera, looking from the front or (mode 1) from above,
+ * and prints the archive's public symbols. */
 void MiyazakiConsole_LoadCamera(const char *name) {
     GXDrawDone();
     while (g_miyazakiPathCurrent != 0) {
@@ -918,6 +941,9 @@ unsigned char MiyazakiConsole_AddPathNode() {
     return 0;
 }
 
+/* On a brake press prints the area list as a stAreaData table; otherwise
+ * button 2 steps to the node's next corner, holding decide moves the corner
+ * with the stick, and anything else moves the camera. */
 static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char left) {
     Vec *point;
     clPathNode *sel;
@@ -970,6 +996,8 @@ static void ScaledViewDir(Vec *delta, float amount) {
     delta->z = g_miyazakiViewerDir.z * amount;
 }
 
+/* The model viewer's controls for the current tool (pedal and brake presses
+ * are counted from their first frame). */
 void MapDebug_UpdateEdit() {
     if (g_miyazakiViewerCamera == 0 || g_miyazakiViewerModel == 0) return;
     unsigned char right = 0;
@@ -1036,6 +1064,8 @@ void MapDebug_UpdateEdit() {
     }
 }
 
+/* Refills the model viewer's file menu for the current filter (see
+ * ListStreamFiles). */
 static inline void MapDebugListFiles() {
                 Menu *menu = g_dbgMenuTop;
                 if (menu == 0) {
@@ -1052,11 +1082,11 @@ static inline void MapDebugListFiles() {
                         int filter = g_miyazakiViewerFilter;
             if (filter != 0) {
                 if (filter <= 26) {
-                    char upper = filter + 0x40;
-                    char lower = filter + 0x60;
+                    char upper = filter + ('A' - 1);
+                    char lower = filter + ('a' - 1);
                     if (entry.name[0] != upper && entry.name[0] != lower) continue;
                 } else if (filter <= 36) {
-                    char digit = filter + 0x15;
+                    char digit = filter + ('0' - 27);
                     if (entry.name[0] != digit) continue;
                 }
             }
@@ -1066,6 +1096,7 @@ static inline void MapDebugListFiles() {
                 DVDCloseDir(&dir);
 }
 
+/* Copies the name of the index'th file the filter lets through into dst. */
 static inline unsigned char MapDebugFindFile(char *dst, unsigned int index) {
     DVDDir dir;
     DVDDirEntry entry;
@@ -1077,11 +1108,11 @@ static inline unsigned char MapDebugFindFile(char *dst, unsigned int index) {
             int filter = g_miyazakiViewerFilter;
             if (filter != 0) {
                 if (filter <= 26) {
-                    char upper = filter + 0x40;
-                    char lower = filter + 0x60;
+                    char upper = filter + ('A' - 1);
+                    char lower = filter + ('a' - 1);
                     if (entry.name[0] != upper && entry.name[0] != lower) continue;
                 } else if (filter <= 36) {
-                    char digit = filter + 0x15;
+                    char digit = filter + ('0' - 27);
                     if (entry.name[0] != digit) continue;
                 }
             }
@@ -1114,6 +1145,10 @@ static inline void MapDebugDrawPath() {
                 }
 }
 
+/* The model viewer's file menu: the pedal loads the file, button 3 picks
+ * which symbols to draw, button 4 the file filter; it runs the viewer's
+ * controls and draws the model, the area list and the key help, and frees
+ * it all on close. */
 int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection) {
     switch (event) {
     case DBGMENU_MSG_KEY:
@@ -1261,6 +1296,10 @@ static inline void SelectCharacterMenu() {
     }
 }
 
+/* A popup choice on the character console: the ending to play, the play
+ * demo and its mode (play or logging), the cup, round, time of day and
+ * direction for the time attack and battle waits (which then open no
+ * scene), or the parts test and its state. */
 static inline int SelectSubmenu(int item, int selection) {
     switch (item) {
     case CONSOLE_ENDING: clCSSceneEnding_Create(selection)->SetScene(); return 0;
@@ -1381,6 +1420,8 @@ static void OpenCharacterConsole(unsigned int character,Menu *&m) {
     m->AddItem("PartsTest");
     g_playerData.Reset(1);
 }
+/* The character console: decide opens the line's scene (the accolade with
+ * the character first of six) or its popup; cancel goes back. */
 int MiyazakiConsole_OnCharacterMenu(int event, void *, int item, int, unsigned int selection) {
     switch (event) {
     case DBGMENU_MSG_KEY:

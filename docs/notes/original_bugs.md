@@ -77,6 +77,8 @@ last section.
 | `clLiveTest::~clLiveTest` | clLiveTest.cpp | Tests `g_displayContext == 0` before deleting it, as clMiyoshi does, so it deletes only a null pointer and the context stays. | asm |
 | clCSSceneCardBrowse::DrawBasicData | clCSSceneCardBrowse.cpp | the first ring after a volume change sets its scale and alpha only below 20 frames; on frames 20 to 24 of the 25 it is drawn with uninitialised values | asm: the 20..25 path skips both writes and passes f29 / f28 as they came in |
 | `TaPassword_GetRecord` | bitread/TaPassword.cpp | reads the time from fields 12-17, but TaPassword_Build writes its six digits to fields 11-16; and like the other getters it reads the bits after the shuffle and rotation, so the debug print's values are scrambled | asm |
+| MiyazakiConsole_FxPlayerMenu, MiyazakiConsole_VoicePlayerMenu | mapobject/clMiyazaki.cpp | the debug sound players start the pitch at 0x2000 but step it with `(pitch ± 0x40) & 0xff`: the first left or right press drops it to 0xC0 or 0x40 and it can never get back above 0xFF | asm (clrlwi 24) |
+| MapDebug_OnFileMenu | mapobject/clMiyazaki.cpp | the model viewer's "Symbol Select" list leaves out `scene_data`, but the choice is matched against the archive's symbol numbers with it counted: every symbol after `scene_data` shows the one before the chosen one | reading |
 
 ## Reads and writes outside an array
 
