@@ -33,24 +33,6 @@
 #include "game/DemoSceneInline.h"
 #include "sysdolphin/baselib/jobj.h"
 
-/* Deleting dispatch slot shared by scene and draw-manager objects. */
-struct DemoMode {
-    void *vtable;
-    unsigned char first;
-    unsigned char pad[3];
-    float frame;
-    clACamera *camera;
-    int owner;
-    clNormal3D *world, *extra, *effect;
-    HSD_JObj *joint;
-    HSD_JObj *joints[5];
-    KartDriver *driver;
-    KartVisual *visual;
-    Mtx matrix;
-    HSD_JObj *anchor;
-    void *vfx;
-};
-
 /* The model file and the camera path joint. */
 const char *g_demoKPDatName = "challenge_demo_KP.dat";
 const char *g_demoKPPlayerJointName = "KP_callenge_player_set_joint";

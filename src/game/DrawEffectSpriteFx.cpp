@@ -254,7 +254,6 @@ static int Ribbon_GetKind(int id) {
         return 2;
     }
 }
-struct RibbonTexIds { int id[4]; };
 /*
  * ParticleBurst @ 0x800B4164..0x800B4804.
  *

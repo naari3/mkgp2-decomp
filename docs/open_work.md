@@ -111,7 +111,7 @@ their own line or above their block); every mark is its own reason.
 | Accesses by byte offset (game) | 0 |
 | Source units named by address | 0 of 463 |
 | Data-only units | 0 (12-29: DrawEffectKartFx owns its pool) |
-| Marked fakematches | 12 comments in 11 files |
+| Marked fakematches | 24 comments in 21 files |
 | Units reordered after compiling / with a declared extab order | 0 / 0 |
 | Code-generation pragmas (restoration.py's count) | 1 |
 | Units still NonMatching | 0 |
@@ -127,10 +127,8 @@ their own line or above their block); every mark is its own reason.
    or a declaration no header has yet. A line goes when the owner header
    takes the name in the definition's form (`tools/owner_header.py use`,
    `tools/data_header.py use`, each includer built against main.dol).
-2. **Fakematch marks, 35** (Pages' count 36 at 12-29 13:50Z; 14:10Z lane 1:
-   DListQuad's corners are four members, so DList_GetPObjWorldQuads writes
-   them out naturally. A mark stays until a natural form matches,
-   docs/matching_rules.md 2026-12-29 13:04Z). `python3 -I
+2. **Fakematch marks, 24** (12-29 15:00Z). A mark stays until a natural form matches,
+   docs/matching_rules.md 2026-12-29 13:04Z. `python3 -I
    tools/restoration.py left` lists the files; each comment names the natural
    form that was tried. By kind:
    - calls written out where the loop does not match: FlowCardCheck.cpp (2),
@@ -141,9 +139,8 @@ their own line or above their block); every mark is its own reason.
    - other forms:
      TextRenderer_Draw.cpp, clRsCard.cpp (2),
      clDNStartDino.cpp, clEzNamCam2.cpp, dnBress.cpp, DrawEffectKartFx.cpp,
-     EnmyFaceEffect.cpp, LavaSplash.cpp (stand-ins; see above),
-     kartmove/KartMovement.cpp, include/triforce/acsocket_staging.h,
-     src/thp/THPDec.c
+     clFlowBtPlease.cpp, EnmyFaceEffect.cpp, LavaSplash.cpp (stand-ins; see
+     above), include/triforce/acsocket_staging.h, src/thp/THPDec.c
 3. **clDNStartDino's two named constants** (12-29; the other 25 are plain
    literals again and the `lbl_` names are gone): 0.5 (kEmberRandCenter) and
    0.7 (kEmberRandSpan) are objects defined behind their readers, because
