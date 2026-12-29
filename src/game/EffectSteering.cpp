@@ -307,7 +307,7 @@ clEffectSteering::clEffectSteering(clCarObject *p, unsigned char m) :
 }
 
 clEffectSteering::~clEffectSteering() {
-    if (inputMode != ESINPUT_NONE) {
+    if (HasContent()) {
         input->Reset();
     }
 }
@@ -317,7 +317,7 @@ clEffectSteering::~clEffectSteering() {
    it has run out, then pick the input for the mode. */
 inline unsigned char clEffectSteering::initStandard(ESInputMode mode,
                                                         float duration) {
-    if (inputMode != ESINPUT_NONE) {
+    if (HasContent()) {
         input->Reset();
     }
     inputMode = mode;

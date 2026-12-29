@@ -1010,13 +1010,7 @@ int clFlowCourse::AdvanceRow(int index) {
     case ROW_CHOSEN: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) {
-            row->sprite = new Sprite(animations[ROW_SELECTED].resource, 0, 0);
-        } else {
-            row->sprite->SetupAnim(animations[ROW_SELECTED].resource, 0, 0);
-        }
-        SetRowPictures(row, layout);
-        SetRowScale(row->sprite, animations[ROW_SELECTED].scale);
+        StartRow(row, layout, animations[ROW_SELECTED]);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         row->sprite->SetLoop(1);
         break;

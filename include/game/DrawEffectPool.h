@@ -37,34 +37,6 @@ enum DrawEffectType {
 #include "game/types/CameraView.h"
 extern "C" CameraView g_drawEffectCamera;
 
-static inline int DrawEffect_AllocSlot()
-{
-    DrawEffect *e;
-    for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
-        if (g_drawEffectSlots[i].active == 0) {
-            e = &g_drawEffectSlots[i];
-            memset(e, 0, sizeof(DrawEffect));
-            e->active = 1;
-            return i;
-        }
-    }
-    return -1;
-}
-
-static inline DrawEffect *DrawEffect_SpawnInline(DrawEffectCallback callback)
-{
-    if (callback == 0) {
-        return 0;
-    }
-    int i = DrawEffect_AllocSlot();
-    if (i < 0) {
-        return 0;
-    }
-    DrawEffect *e = &g_drawEffectSlots[i];
-    e->callback = callback;
-    return e;
-}
-
 void VfxSlotMgr_Init();
 void VfxSlotMgr_Shutdown();
 extern "C" {

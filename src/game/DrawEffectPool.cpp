@@ -142,12 +142,36 @@ void DrawEffect_TickAndCull() {
     TickDrawEffectPool();
 }
 
+/* Takes a free entry of the pool and clears it: its index, or -1. */
+static inline int DrawEffect_AllocSlot() {
+    DrawEffect *e;
+    for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
+        if (g_drawEffectSlots[i].active == 0) {
+            e = &g_drawEffectSlots[i];
+            memset(e, 0, sizeof(DrawEffect));
+            e->active = 1;
+            return i;
+        }
+    }
+    return -1;
+}
+
+/* A new effect run by callback, or 0. */
 DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback) {
-    return DrawEffect_SpawnInline(callback);
+    if (callback == 0) {
+        return 0;
+    }
+    int i = DrawEffect_AllocSlot();
+    if (i < 0) {
+        return 0;
+    }
+    DrawEffect *e = &g_drawEffectSlots[i];
+    e->callback = callback;
+    return e;
 }
 
 DrawEffect *DrawEffect_SpawnByType(unsigned char type) {
-    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
+    DrawEffect *e = DrawEffect_SpawnDirect(g_drawEffectTypeCallbacks[type]);
     if (e != 0) {
         e->type = type;
     }
@@ -155,10 +179,7 @@ DrawEffect *DrawEffect_SpawnByType(unsigned char type) {
 }
 
 DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos) {
-    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
-    if (e != 0) {
-        e->type = type;
-    }
+    DrawEffect *e = DrawEffect_SpawnByType(type);
     if (e != 0) {
         Vec3_Copy(&e->pos, &pos);
     }
@@ -169,10 +190,7 @@ DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos) {
  * axis. */
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]) {
     float m[4][4];
-    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
-    if (e != 0) {
-        e->type = type;
-    }
+    DrawEffect *e = DrawEffect_SpawnByType(type);
     if (e != 0) {
         Mtx_TransposeToMtx44(m, mtx);
         Mtx44_GetTranslation_ColMajor(&e->pos, m);

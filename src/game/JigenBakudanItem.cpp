@@ -493,9 +493,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 KartDriver *nextTarget = context->target->itemBus->nextTarget;
                 if (nextTarget) {
                     ItemEffectBus *const previousBus = context->target->itemBus;
-                    if (item->kind == ITEM_MEMAI_KIN) previousBus->ClearMask(ITEMFX_MEMAI_KIN);
-                    if (item->kind == ITEM_HANDLE_KIN) previousBus->ClearMask(ITEMFX_HANDLE_KIN);
-                    previousBus->ClearMask(ITEMFX_KIN_STUCK);
+                    ClearStuck(item, previousBus);
                     context->target = nextTarget;
                     context->t = 0.0f;
                     context->attached = 0;

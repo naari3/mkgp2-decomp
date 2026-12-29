@@ -523,7 +523,7 @@ int KartDriver::GetCharaIndex() const
 }
 
 /* How much a held item is scaled for each character. */
-static float Item_HeldScaleForChara(int chara)
+float KartDriver::GetHeldItemScale() const
 {
     switch (chara) {
     case CHARA_MARIO: return 1.0f;
@@ -543,13 +543,8 @@ static float Item_HeldScaleForChara(int chara)
     }
 }
 
-float KartDriver::GetHeldItemScale() const
-{
-    return Item_HeldScaleForChara(chara);
-}
-
 /* How far above the hand joint a held item sits, by character (0.2 to 0.5). */
-static float Item_HeldHeightForChara(int chara)
+float KartDriver::GetVfxBindHeightOffset() const
 {
     switch (chara) {
     case CHARA_MARIO: return 0.5f;
@@ -567,11 +562,6 @@ static float Item_HeldHeightForChara(int chara)
     case CHARA_MAMETCH: return 0.5f;
     default: return 0.0f;
     }
-}
-
-float KartDriver::GetVfxBindHeightOffset() const
-{
-    return Item_HeldHeightForChara(chara);
 }
 
 /* The scale of the effects drawn on a kart (DrawEffectKartFx), by
@@ -728,7 +718,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     Vec pos = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
         KartDriver_GetJointPosition(&pos, kart, KARTJOINT_HAND);
-        pos.y += Item_HeldHeightForChara(kart->chara);
+        pos.y += kart->GetVfxBindHeightOffset();
     }
     Vec rot = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
@@ -736,7 +726,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     }
     scale = 1.0f;
     if (kart != 0) {
-        scale = Item_HeldScaleForChara(kart->chara);
+        scale = kart->GetHeldItemScale();
     }
     if (item == 0) {
         Matrix4_Identity(m);
@@ -760,7 +750,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     Mtx44_Translate(mtx, mtx, handPos);
     Matrix4_Identity(sm);
     Mtx44_Scale_Uniform(item->scale, sm, sm);
-    Matrix4_PreMultiplyTranslation(0.0f, Item_HeldHeightForChara(kart->chara), 0.0f, sm, sm);
+    Matrix4_PreMultiplyTranslation(0.0f, kart->GetVfxBindHeightOffset(), 0.0f, sm, sm);
     Matrix4_Multiply(mtx, sm, mtx);
     item->sprite.SetMatrix(mtx);
     if (kart != 0) {
@@ -1144,7 +1134,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
             item->FadeIn(0.1f);
             break;
         }
-        factor = Item_HeldScaleForChara(item->common.driver->chara);
+        factor = item->common.driver->GetHeldItemScale();
         item->scale = scale * factor;
         KartDriver_ReadMatrix(root, item->common.driver);
         Vec rootPos;
@@ -1155,7 +1145,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, local, local);
         Mtx44_Translate(local, local, handPos);
         Matrix4_Identity(adjust);
-        offset = Item_HeldHeightForChara(item->common.driver->chara);
+        offset = item->common.driver->GetVfxBindHeightOffset();
         Matrix4_PreMultiplyTranslation(0.0f, height * item->scale + offset, 0.0f, adjust, adjust);
         Matrix4_PreMultiplyRotY(yaw, adjust, adjust);
         Matrix4_Multiply(local, adjust, local);
@@ -1179,7 +1169,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Vec jointPosition;
 
     if (this == 0) return;
-    float scale = baseScale * Item_HeldScaleForChara(common.driver->chara);
+    float scale = baseScale * common.driver->GetHeldItemScale();
     switch (mode) {
     case ITEMHOLD_AS_IS: this->scale = scale; break;
     case ITEMHOLD_FADE_IN:
@@ -1201,7 +1191,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Matrix4_PreMultiplyRotX(rotation.x, local, local);
     Matrix4_PreMultiplyRotZ(rotation.z, local, local);
     Matrix4_PreMultiplyRotY(rotation.y, local, local);
-    float height = Item_HeldHeightForChara(common.driver->chara);
+    float height = common.driver->GetVfxBindHeightOffset();
     float renderScale = this->scale;
     Matrix4_PreMultiplyTranslation(offset.x * renderScale, offset.y * renderScale + height, offset.z * renderScale, local, local);
     Matrix4_Multiply(work, local, work);
@@ -1226,7 +1216,7 @@ void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
         FadeIn(0.1f);
         break;
     }
-    this->scale = scale * Item_HeldScaleForChara(common.driver->chara);
+    this->scale = scale * common.driver->GetHeldItemScale();
     sprite.BuildJoint12EulerTransform(common.driver, offset, euler, this->scale);
     Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
 }

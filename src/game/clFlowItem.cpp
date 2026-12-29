@@ -940,7 +940,7 @@ void ItemSelectState::Update() {
     case ItemSelectState::PHASE_DIM_IN:
         fadeAlpha = 128.0f * (phaseFrames / 5.0f);
         if (phaseFrames >= 5) phase = ItemSelectState::PHASE_WAIT;
-        SpriteHandle_SetCornerAlpha(sprites[SPRITE_DIM], fadeAlpha);
+        SetSpriteAlpha(sprites[SPRITE_DIM], fadeAlpha);
         break;
     case ItemSelectState::PHASE_DIM_OUT:
         fadeAlpha = 128.0f * (1.0f - phaseFrames / 5.0f);
@@ -949,7 +949,7 @@ void ItemSelectState::Update() {
             phase = ItemSelectState::PHASE_PICK;
             SpriteHandle_SetActiveFlag(sprites[SPRITE_DIM], 0);
         }
-        SpriteHandle_SetCornerAlpha(sprites[SPRITE_DIM], fadeAlpha);
+        SetSpriteAlpha(sprites[SPRITE_DIM], fadeAlpha);
         break;
     case ItemSelectState::PHASE_PICK: {
         if (input->held == MENUCMD_DECIDE) {
@@ -1018,7 +1018,7 @@ void ItemSelectState::InitSprites() {
     SpriteGroup_CreateOrInit(&groups[SELECT_ARROW_R], &sItemSelectGroup7Id, 1, 583.0f, 245.0f);
     groups[SELECT_ARROW_L]->sprite->layer = 6;
     groups[SELECT_ARROW_R]->sprite->layer = 6;
-    SpriteHandle_SetCornerAlpha(sprites[SPRITE_BAR], 255);
+    SetSpriteAlpha(sprites[SPRITE_BAR], 255);
     SpriteHandle_SetActiveFlag(sprites[SPRITE_BAR], 1);
     RefillChoice *choice = refill;
     SpriteGroup_CreateOrInit(&choice->groups[RefillChoice::CHOICE_ICON], &sRefillChoiceGroup1Id, 1, 0.0f, 0.0f);
@@ -1241,8 +1241,7 @@ int clFlowItem::Update() {
         StopRumble();
         timeLeft = -1.0f;
         TimerDisp_GetOrCreate()->SetTime(-1.0f);
-        SpriteHandle_SetCornerAlpha(hudSpr[3],
-                                    255.0f * ((float)frameCounter / 40.0f));
+        SetSpriteAlpha(hudSpr[3], 255.0f * ((float)frameCounter / 40.0f));
         if (frameCounter >= 40) {
             if (g_gameMode == GAMEMODE_VS) {
                 nextSceneId = FLOW_BT_PLEASE;

@@ -12,12 +12,4 @@ extern ItemAliasEntry g_itemAliasTable[ITEM_ALIAS_ROWS + 1];
 ItemClassRow *GetItemDataEntry(int id);
 }
 
-static inline ItemClassRow *ItemClass_LookupBounded(int id)
-{
-    if (id >= 0x115) {
-        return 0;
-    }
-    return GetItemDataEntry(id);
-}
-
 #endif /* GAME_ITEMCLASSTABLE_H */

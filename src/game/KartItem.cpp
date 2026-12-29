@@ -267,12 +267,12 @@ extern const char *g_jointNameInfo, *g_jointNameHandNull, *g_jointNameHandGoo, *
 void ItemUseStats::RegisterUse()
 {
     used = 1;
-    IncrementCategory(ItemClass_LookupBounded(itemId)->category);
+    IncrementCategory(GetItemDataEntry_Bounded(itemId)->category);
 }
 
 void ItemUseStats::DecrementForItem(int itemId)
 {
-    DecrementCategory(ItemClass_LookupBounded(itemId)->category);
+    DecrementCategory(GetItemDataEntry_Bounded(itemId)->category);
 }
 
 int ItemUseStats::GetCountThrown()
@@ -323,7 +323,10 @@ void ItemUseStats::Decrement(int category)
 
 ItemClassRow *GetItemDataEntry_Bounded(int id)
 {
-    return ItemClass_LookupBounded(id);
+    if (id >= ITEM_COUNT) {
+        return 0;
+    }
+    return GetItemDataEntry(id);
 }
 
 /* The two constructors (empty and full). The full one then builds the models
@@ -1027,7 +1030,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     HSD_JObjSetTranslateY(body, steering);
     if (model && driver && tireFX) tireFX->AddSpin(spin);
     SetSteerYaw(0.6f * this->steering);
-    signed char itemType = ItemClass_LookupBounded(currentItemId)->targetPick;
+    signed char itemType = GetItemDataEntry_Bounded(currentItemId)->targetPick;
     if (currentItemId == ITEM_BANANA_HOU_2)
         itemType = ITEMTARGET_RANGED;
     else if (currentItemId == ITEM_DOKU_BANANA_HOU_2)
@@ -1720,7 +1723,7 @@ int KartDriver::CancelHeldItem() {
 }
 
 static int GetItemCategory(int id) {
-    return ItemClass_LookupBounded(id)->category;
+    return GetItemDataEntry_Bounded(id)->category;
 }
 
 /* Takes `item` into the hands (only while driving normally, not after the
@@ -1755,7 +1758,7 @@ unsigned char KartDriver::EquipItem(int item) {
         holdPose = HOLDPOSE_EMPTY;
         return 0;
     }
-    unsigned char effect = ItemClass_LookupBounded(item)->targetPick;
+    unsigned char effect = GetItemDataEntry_Bounded(item)->targetPick;
     if (item == ITEM_BANANA_HOU_2) {
         effect = ITEMTARGET_RANGED;
     } else if (item == ITEM_DOKU_BANANA_HOU_2) {
@@ -1789,7 +1792,7 @@ unsigned char KartDriver::EquipItem(int item) {
     } else if (chara == CHARA_YOSHI && currentItemId == ITEM_BERO) {
         holdPose = HOLDPOSE_FART;
         face = 0;
-    } else if (ItemClass_LookupBounded(currentItemId)->gripped == 0) {
+    } else if (GetItemDataEntry_Bounded(currentItemId)->gripped == 0) {
         holdPose = HOLDPOSE_PA;
         face = 1;
     } else {
@@ -1856,10 +1859,10 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
             return 0;
         }
     }
-    ItemClassRow *itemClass = ItemClass_LookupBounded(currentItemId);
+    ItemClassRow *itemClass = GetItemDataEntry_Bounded(currentItemId);
     ItemUseStats *stats = itemStats;
     stats->used = 1;
-    switch (ItemClass_LookupBounded(stats->itemId)->category) {
+    switch (GetItemCategory(stats->itemId)) {
     case ITEMCAT_HAMMER:
         stats->hammer++;
         break;
@@ -2223,7 +2226,7 @@ int KartDriver::TickConga() {
         return 0;
     }
     if (effectPhase == EFFECTPHASE_WAITING && animFrame >= 14.0f) {
-        seSlots[currentISESlot]->StopEffect(0, 1);
+        StopItemSound();
         effectPhase = EFFECTPHASE_RUNNING;
     }
     if (usesLeft != 0 && animFrame >= 190.0f) {

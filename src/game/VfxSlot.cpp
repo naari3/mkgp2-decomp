@@ -192,9 +192,7 @@ void VfxSlot::SetRotationZ(float rotation) {
 /* Uniform scale on a bound VfxSlot's model. */
 void VfxSlot::SetScaleUniform(float scale) {
 
-    if (slot != 0) {
-        slot->SetScale(scale, scale, scale);
-    }
+    SetScaleVec3(scale, scale, scale);
 }
 
 void VfxSlot::SetScaleVec3(float x, float y, float z) {
