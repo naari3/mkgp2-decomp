@@ -190,6 +190,9 @@ clFlowRound::clFlowRound() {
     PreloadResource(s_roundRes[cup][1].b + 6);
     PreloadResource(s_roundRes[cup][1].a);
     PreloadResource(s_roundRes[cup][1].a + 9);
+    /* Original slip: cup is the course-select row, but kCupPanelResIds
+     * goes by g_cupId - 1 (see cupPanel below), so this preloads another
+     * cup's locked panel (original_bugs.md). */
     PreloadResource(kCupPanelResIds[cup][0]);
     PreloadResource(kCupPanelResIds[cup][0] + 9);
     PreloadResource(RES_ROUND_1);
@@ -686,6 +689,8 @@ void clFlowRound::CreateTile(int j, int base, float dy, float scale) {
     RoundResPair *res = &s_roundRes[g_cupRoundResRow[g_cupId]][j];
     int anim = s_roundAnim[base + slot->variant];
 
+    /* Original bug: there is no tile 4, so of the upper tiles (0 and 2)
+     * only tile 2 is flipped (original_bugs.md). */
     if (j == 2 || j == 4) {
         dy = -dy;
     }

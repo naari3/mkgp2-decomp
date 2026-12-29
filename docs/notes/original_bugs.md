@@ -69,6 +69,7 @@ last section.
 | operator new / new[] messages | MemoryManager_Alloc.cpp | The debug messages of the two plain operator new are swapped. | asm |
 | `clFaceEffect::~clFaceEffect` | FaceEffect.cpp | Releases RES_NAMCAM_ICON (0x540), which the class never loads: the release is the only use of 0x540 in FaceEffect's code. | asm |
 | `clFlowCourse::Update` | flow_course.cpp | STATE_VS_SHOW_PICK tests the local `selection > 8` to decide whether the agreed row starts from the second page. Course 8 is on the second page, so a cabinet whose own choice was course 8 (page already scrolled) starts the chosen row 640 pixels to the right of where it was drawn (the target compares this+0x8, selection, with 8 and branches on ble; UpdateRemoteIcons tests `selection >= 8` for the same page). | asm |
+| `clFlowRound::CreateTile` | clFlowRound.cpp | Flips the selected tile's 10-pixel (chosen: 15) offset for `j == 2 \|\| j == 4`, but the tiles are 0-3, so only tile 2 is flipped: tiles 0 and 2, both in the upper row (y 200), move in opposite directions (the target compares j with 2 and then with 4). | asm |
 
 ## Reads and writes outside an array
 
@@ -115,3 +116,4 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | `BaseReq_UartConfig0` | triforce/jvsio.c | Puts 3 setting bytes in the packet but gives its length as 2 (the other baseboard commands give the real count). Whether the board reads 2 or 3 is not known. | asm (effect: reading) |
 | `DriveBehavior::ApplyDriveType` | clEnemyHitPosture.cpp | Sets the yaw bias again every frame, after the step set it when it started; for the veer steps it is the same value, and the weave steps build on it, so nothing changes. | asm |
 | `ReleaseFacePalettes`, `~clEFacePoly` | EnmyFaceEffect.cpp | Release a palette slot only when its free flag is set, and nothing sets it; but nothing fills the slots either (the only other code that touches the block is __sinit, for sPosA/sPosB), so nothing is lost. | asm |
+| `clFlowRound::clFlowRound` | clFlowRound.cpp | Preloads the cup panel `kCupPanelResIds[row][0]`, where row is the cup's place in the course select order (g_cupRoundResRow, which indexes the other tables), but shows `kCupPanelResIds[g_cupId - 1][level]`: the preload is another cup's locked panel, and the shown one is loaded when first drawn (the target indexes the table with the same register as s_roundRes, the row times 6). | asm |
