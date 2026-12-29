@@ -33,6 +33,7 @@
 
 #include "game/clMnSetting.h"
 #include "game/RankLogInline.h"
+#include "game/CreditMgr.h"
 extern "C" {
 /* "N more coins" / "N00 yen more", by the coin setting. */
 const char *g_continueCreditFormats[2] = { "コインをあと%d枚", "あと%d00円" };
@@ -135,11 +136,7 @@ void clRsContinueTask::Select() {
     bool active = mode != 0;
 
     Menu_MoveYesNo(cursor, in->dir);
-    int c = CreditMgr_GetCoinCount(0);
-    if (coins != c) {
-        timer = g_continueTimerStart + 1;
-    }
-    coins = c;
+    Menu_RestartTimerOnCoin(coins, timer, g_continueTimerStart + 1);
     bool ready = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
     if (timer > 0) {
         timer--;
@@ -259,11 +256,7 @@ void clRsContinueTask::Update() {
     case STATE_FADE_IN:
         fader->Step();
         if (fader->Done()) {
-            int coins = CreditMgr_GetCoinCount(0);
-            if (this->coins != coins) {
-                timer = g_continueTimerStart + 1;
-            }
-            this->coins = coins;
+            Menu_RestartTimerOnCoin(this->coins, timer, g_continueTimerStart + 1);
             creditReady = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
             state = STATE_SELECT;
             prompt->FadeIn();

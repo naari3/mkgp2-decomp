@@ -106,11 +106,7 @@ void clMnCardRenew::Select() {
     if (cursor > 1) {
         this->cursor = 1;
     }
-    int coins = CreditMgr_GetCoinCount(0);
-    if (this->coins != coins) {
-        timer = 1201;
-    }
-    this->coins = coins;
+    Menu_RestartTimerOnCoin(this->coins, timer, 1201);
     bool ready = CreditReady();
     if (ready && creditReady != ready && readyShown == 0 && this->cursor > 0) {
         fader->Set(0, 15, 15);
@@ -441,11 +437,7 @@ void clMnCardRenew::Update() {
     case STATE_START:
         fader->Step();
         if (fader->Done()) {
-            int coins = CreditMgr_GetCoinCount(0);
-            if (this->coins != coins) {
-                timer = 1201;
-            }
-            this->coins = coins;
+            Menu_RestartTimerOnCoin(this->coins, timer, 1201);
             unsigned char ready = CreditReady();
             creditReady = ready;
             state = STATE_MAIN;

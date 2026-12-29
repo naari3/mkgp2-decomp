@@ -79,11 +79,7 @@ void clMnCardT02::Select() {
         cursor = 1;
     }
     YesNo_SetChoice(cursor);
-    int coins = CreditMgr_GetCoinCount(0);
-    if (this->coins != coins) {
-        timer = 1201;
-    }
-    this->coins = coins;
+    Menu_RestartTimerOnCoin(this->coins, timer, 1201);
     unsigned char ready = CardCreditReady();
     if (ready && creditReady != ready && !readyShown && cursor > 0) {
         fader->Set(0, 15, 15);
@@ -352,11 +348,7 @@ void clMnCardT02::Update() {
     case STATE_START:
         fader->Step();
         if (fader->frame >= fader->duration) {
-            int coins = CreditMgr_GetCoinCount(0);
-            if (this->coins != coins) {
-                timer = 1201;
-            }
-            this->coins = coins;
+            Menu_RestartTimerOnCoin(this->coins, timer, 1201);
             creditReady = CardCreditReady();
             this->state = STATE_MAIN;
         }
