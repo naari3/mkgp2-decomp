@@ -605,6 +605,9 @@ void clFlow::Draw() {
         SprSlot_Create(2, 6, 0, 0, 0);
         SprSlot_SetScale(640.0f, 480.0f);
         SprSlot_SetPos(320.0f, 240.0f);
+        /* Original slip: SprSlot_SetColor takes 0-1 and multiplies by 255;
+         * the byte keeps the low 8 bits, so the colour is 1 (black) and the
+         * alpha 1, 26, ... 126 as the level rises (original_bugs.md). */
         SprSlot_SetColor(255.0f, 255.0f, 255.0f, (float)(255 - g_screenFadeLevel * 25));
         SprSlot_Commit();
         SprSlot_Create(0x1B12, 6, 0, 0, 0);
@@ -965,6 +968,9 @@ int FlowTimer_UpdateDigits(void) {
         phase = modf(g_flowTimerValue, &integral);
         if ((signed char)integral != g_flowTimerSecond) {
             if ((signed char)integral >= 6) {
+                /* Original slip: the second is -1 before the first one
+                 * shown, never below, so ring 0 is never used
+                 * (original_bugs.md). */
                 if (g_flowTimerSecond < -1)
                     g_flowTimerRingStyle = 0;
                 else
@@ -1057,8 +1063,6 @@ void PlayNameDecideSE(void) {
     SoundMgr_Play(SE_MENU_DECIDE);
 }
 
-/* Plays the course-name voice for a course index. */
-
 /* Says the chosen character's name (clFlowChara passes g_characterId; the
  * parameter stays unsigned, as the switch compares it). Blinky has a Japanese
  * and an English line. */
@@ -1114,11 +1118,12 @@ void PlayCharacterNameVoice(unsigned int chara) {
     SoundMgr_Play(id);
 }
 
-void StartScreenFade(float duration) {
+/* Fades the "please wait" screen in; y moves its two banners. */
+void StartScreenFade(float y) {
     if (g_screenFadeIn == 0) {
         g_screenFadeIn = 1;
         g_screenFadeOut = 0;
-        g_screenFadeY = duration;
+        g_screenFadeY = y;
     }
 }
 

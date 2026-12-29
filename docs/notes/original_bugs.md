@@ -72,6 +72,8 @@ last section.
 | `clFlowRound::CreateTile` | clFlowRound.cpp | Flips the selected tile's 10-pixel (chosen: 15) offset for `j == 2 \|\| j == 4`, but the tiles are 0-3, so only tile 2 is flipped: tiles 0 and 2, both in the upper row (y 200), move in opposite directions (the target compares j with 2 and then with 4). | asm |
 | `clFlowClass::TickConfirm` | clFlowClass.cpp | Passes the flags selectedSpecial (cursor on 150 cc) and indicatorStarted (set from frame 10 of a solo game) to SpriteHandle_Destroy as if they were handles, so with either set it clears keep and hasCallback of sprite handle 1, which belongs to whatever sprite took the first pool entry. | asm |
 | `OldCardRewrite::EjectFailed` | flowcard/old_card_rewrite.hpp | An empty dispenser during the eject sets the error text but not errCode, and the constructor never sets errCode (it stores +0x21 and +0x2C, not +0x24), so the error screen's "E" line shows whatever the allocation held, if not 0. CardRenew and NewCardBuy start errCode at 0. | asm |
+| `FlowTimer_UpdateDigits` | clFlow.cpp | Picks ring sprite 0 when the previous second is `< -1`, but it is -1 before the first second shown and never lower, so ring 0 (anim 0xA6) is never used (`cmpwi -1`, `bge` in the target). | asm |
+| `clFlow::Draw` | clFlow.cpp | The screen fade passes 255 and 255 - level * 25 to SprSlot_SetColor, which takes 0-1 and multiplies by 255; converted to a byte, the colour becomes 1 (black) and the alpha 1, 26, 51, ... 126 as the fade level rises, instead of the white the arguments ask for (the low-8-bit conversion is our reading of fctiwz + stb). | reading |
 
 ## Reads and writes outside an array
 

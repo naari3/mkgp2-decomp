@@ -1,7 +1,7 @@
 /* clFlowEntry (0x801BA1A4..0x801BA9A0): the entry countdown, in which
- * linked cabinets gather (button 0x2000 sends this one's entry). When it
+ * linked cabinets gather (the item button sends this one's entry). When it
  * ends the race is a versus while this cabinet keeps its link role
- * (g_localPcbRole), else a Grand Prix; button 0x400 opens a choice whose
+ * (g_localPcbRole), else a Grand Prix; the cancel button opens a choice whose
  * option 0 drops the role and leaves at once for a Grand Prix alone. Poll, then
  * Draw, Update, the destructor and the constructor.
  * Deferred compilation emits the definitions below in reverse source order.
@@ -84,7 +84,7 @@ clFlowEntry::~clFlowEntry() {
 }
 
 /* Follows the shared countdown and the number of linked cabinets, fading
- * in the last 6 seconds. Button 0x400, with more than 3 seconds left,
+ * in the last 6 seconds. The cancel button, with more than 3 seconds left,
  * opens the choice; under 1.5 seconds it closes on option 1. Once done,
  * waits for the host to confirm the lobby, sets versus or Grand Prix and
  * returns FLOW_CARD; returns -1 until then. */
