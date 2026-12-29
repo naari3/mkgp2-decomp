@@ -1070,6 +1070,13 @@ unsigned char Sci2Card_WriteTrackData_PollState(void)
     return 0;
 }
 
+/* Adds a finished line and its line end to the card face's text. */
+static inline void AddLine(char *output, const char *text, const char *end, int &line) {
+    strcat(output, text);
+    strcat(output, end);
+    line++;
+}
+
 /* Sends one line of the player's card face; returns the next line. */
 int Sci2Card_BuildScoreCardFaceLine(int line)
 {
@@ -1105,9 +1112,7 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
             sprintf(row, sScoreCardFaceFormats[line].format, text, scratch);
         }
         if (g_cardFaceHighlightLine == line) highlight = 1;
-        strcat(output, row);
-        strcat(output, "\r\r");
-        line++;
+        AddLine(output, row, "\r\r", line);
         break;
     case 2:
         memset(row, 0, sizeof(row));
@@ -1120,16 +1125,12 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
                 title = g_cardFaceUsedMark[isEnglishVersion()];
             sprintf(row, sScoreCardFaceFormats[line].format, title);
         }
-        strcat(output, row);
-        strcat(output, "\r");
-        line++;
+        AddLine(output, row, "\r", line);
     case 3:
         memset(row, 0, sizeof(row));
         if (g_cardFaceHighlightLine == line) highlight = 1;
         sprintf(row, sScoreCardFaceFormats[line].format, GetCoinMilage(&g_playerData));
-        strcat(output, row);
-        strcat(output, "\r");
-        line++;
+        AddLine(output, row, "\r", line);
     case 4:
         if (g_playerData.wins != 0) {
             memset(row, 0, sizeof(row));
@@ -1156,16 +1157,12 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
                 text = title->GetTitleNameGlobal();
             sprintf(row, sScoreCardFaceFormats[line].format, text);
         }
-        strcat(output, row);
-        strcat(output, "\r");
-        line++;
+        AddLine(output, row, "\r", line);
     case 6:
         memset(row, 0, sizeof(row));
         if (g_cardFaceHighlightLine == line) highlight = 1;
         sprintf(row, sScoreCardFaceFormats[line].format, Sci2Card_BuildItemGetCardFaceLine());
-        strcat(output, row);
-        strcat(output, "\r\r");
-        line++;
+        AddLine(output, row, "\r\r", line);
         break;
     case 7:
         memset(row, 0, sizeof(row));
@@ -1182,9 +1179,7 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
             sprintf(row, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(key7 * 2 + 16), a, b, c, d);
         }
         if (g_cardFaceHighlightLine == line) highlight = 1;
-        strcat(output, row);
-        strcat(output, "\r");
-        line++;
+        AddLine(output, row, "\r", line);
         break;
     case 8:
         memset(row, 0, sizeof(row));
@@ -1201,9 +1196,7 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
             sprintf(row, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(key8 * 2 + 17), a, b, c, d);
         }
         if (g_cardFaceHighlightLine == line) highlight = 1;
-        strcat(output, row);
-        strcat(output, "\r");
-        line++;
+        AddLine(output, row, "\r", line);
         break;
     case 9:
         final = 1;
@@ -1264,9 +1257,7 @@ int Sci2Card_BuildTestCardFaceLine(int line)
             text = Sci2Card_GetCardFaceStringEntry(23);
         sprintf(scratch, sScoreCardFaceFormats[line].format, text, "   ");
         if (g_cardFaceHighlightLine == line) update = 1;
-        strcat(output, scratch);
-        strcat(output, "\r\r");
-        ++line;
+        AddLine(output, scratch, "\r\r", line);
         break;
     }
     case 2:
@@ -1276,16 +1267,12 @@ int Sci2Card_BuildTestCardFaceLine(int line)
             const char *text = g_cardFaceUsedMark[isEnglishVersion()];
             sprintf(scratch, sScoreCardFaceFormats[line].format, text);
         }
-        strcat(output, scratch);
-        strcat(output, "\r");
-        ++line;
+        AddLine(output, scratch, "\r", line);
     case 3:
         memset(scratch, 0, sizeof(scratch));
         if (g_cardFaceHighlightLine == line) update = 1;
         sprintf(scratch, sScoreCardFaceFormats[line].format, 99999);
-        strcat(output, scratch);
-        strcat(output, "\r");
-        ++line;
+        AddLine(output, scratch, "\r", line);
     case 4: {
         memset(scratch, 0, sizeof(scratch));
         const char *label = CardFace_WinLabel();
@@ -1293,25 +1280,19 @@ int Sci2Card_BuildTestCardFaceLine(int line)
         const char *suffix = isEnglishVersion() == 0 ? "勝" : "Wins";
         sprintf(scratch, sScoreCardFaceFormats[line].format, label, digits, suffix);
         if (g_cardFaceHighlightLine == line) update = 1;
-        strcat(output, scratch);
-        strcat(output, "\r");
-        ++line;
+        AddLine(output, scratch, "\r", line);
         break;
     }
     case 5:
         memset(scratch, 0, sizeof(scratch));
         if (g_cardFaceHighlightLine == line) update = 1;
         sprintf(scratch, sScoreCardFaceFormats[line].format, "TEST PRINT");
-        strcat(output, scratch);
-        strcat(output, "\r");
-        ++line;
+        AddLine(output, scratch, "\r", line);
     case 6:
         memset(scratch, 0, sizeof(scratch));
         if (g_cardFaceHighlightLine == line) update = 1;
         sprintf(scratch, sScoreCardFaceFormats[line].format, "ＴＥＳＴ　ＰＲＩＮＴ");
-        strcat(output, scratch);
-        strcat(output, "\r\r");
-        ++line;
+        AddLine(output, scratch, "\r\r", line);
         break;
     case 7: {
         memset(scratch, 0, sizeof(scratch));
@@ -1321,9 +1302,7 @@ int Sci2Card_BuildTestCardFaceLine(int line)
         const char *d = CardFace_String(1);
         sprintf(scratch, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(18), a, b, c, d);
         if (g_cardFaceHighlightLine == line) update = 1;
-        strcat(output, scratch);
-        strcat(output, "\r");
-        ++line;
+        AddLine(output, scratch, "\r", line);
         break;
     }
     case 8: {
@@ -1334,9 +1313,7 @@ int Sci2Card_BuildTestCardFaceLine(int line)
         const char *d = CardFace_String(5);
         sprintf(scratch, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(19), a, b, c, d);
         if (g_cardFaceHighlightLine == line) update = 1;
-        strcat(output, scratch);
-        strcat(output, "\r");
-        ++line;
+        AddLine(output, scratch, "\r", line);
         break;
     }
     case 9: {
