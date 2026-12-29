@@ -28,6 +28,7 @@
 #include "game/ItemReactInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/DrawEffectFreeInline.h"
 
 static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, 0.0f, DEG_TO_RAD(-90.0f) };
@@ -40,10 +41,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w);
 void Item_Enraku_Held(ItemObject *self, EnrakuWork *w);
 
 inline void EnrakuWork::KillSmoke() {
-    if (eff != 0) {
-        eff->finished = 1;
-    }
-    eff = 0;
+    DrawEffect_FinishAndClear(&eff);
 }
 
 /* Per-frame tick of the Enraku item. State 1 is held/flying, state 2

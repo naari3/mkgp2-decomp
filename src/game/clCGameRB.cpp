@@ -71,6 +71,7 @@
 #include "game/ChallengeDrive.h"
 #include "game/RaceSoundInline.h"
 #include "game/SafeDelete.h"
+#include "game/RaceBeginInline.h"
 extern "C" {
 /* The computer rival of the rival run (clCGameRB): its car, its path
  * follower and the state of its tactics. */
@@ -713,9 +714,7 @@ clCGameRB::clCGameRB() {
     hud->RegisterOverlay(HUD_UNUSED_17);
     hud->RegisterOverlay(HUD_UNUSED_18);
     hud->RegisterOverlay(HUD_UNUSED_14);
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(scene);
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     g_totalLaps = 1;
     PreloadRaceEffects();

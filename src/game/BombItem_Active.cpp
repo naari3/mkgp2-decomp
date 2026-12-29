@@ -29,6 +29,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/DrawEffectFreeInline.h"
 
 static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
 static const Vec sHeldRotation = { DEG_TO_RAD(-30.0f), DEG_TO_RAD(165.0f), 0.0f };
@@ -215,10 +216,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
         }
         if (self->RemoveHitEntry(w->timers[0])) {
             Item_HitOff(self);
-            if (w->fx[0] != 0) {
-                w->fx[0]->finished = 1;
-            }
-            w->fx[0] = 0;
+            DrawEffect_FinishAndClear(&w->fx[0]);
             Item_Dispose(self);
         }
         break;

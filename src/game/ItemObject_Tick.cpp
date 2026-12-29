@@ -52,6 +52,7 @@
 #include "game/KartJointPosition.h"
 #include "game/KartPosition.h"
 #include "game/Lerp.h"
+#include "game/DrawEffectFreeInline.h"
 
 struct PulseKey {
     float t[9];
@@ -313,10 +314,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     }
     if (done) {
         if (self->kind == ITEM_DENGEKI_STICK) {
-            if (w->trail != 0) {
-                w->trail->finished = 1;
-            }
-            w->trail = 0;
+            DrawEffect_FinishAndClear(&w->trail);
             SoundMgr_EndSE(SE_ELECTRIC_LOOP, w->seCh);
         }
         ItemTracker_ReleaseLock(self);
@@ -491,10 +489,7 @@ void Item_Tick_Food(ItemObject *self) {
             SoundMgr_PlaySE_Positional(SE_PRINCESS_DRINK, self->position);
             break;
         }
-        if (w->fx != 0) {
-            w->fx->finished = 1;
-        }
-        w->fx = 0;
+        DrawEffect_FinishAndClear(&w->fx);
         Item_Dispose(self);
         return;
     }
@@ -648,10 +643,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
 
     if (w->launch) {
         Item_FreeAndClear(&w->child);
-        if (w->fx != 0) {
-            w->fx->finished = 1;
-        }
-        w->fx = 0;
+        DrawEffect_FinishAndClear(&w->fx);
         Item_Dispose(self);
         return;
     }
@@ -833,10 +825,7 @@ void Item_Tick_KartGear(ItemObject *self) {
     }
 
     if (w->launch) {
-        if (w->fx != 0) {
-            w->fx->finished = 1;
-        }
-        w->fx = 0;
+        DrawEffect_FinishAndClear(&w->fx);
         Item_Dispose(self);
         return;
     }
@@ -995,10 +984,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         case ITEM_LAUNCH_RELEASE:
             sub->launch = 0;
             self->sprite.SetMatrixSourceEnabled(0);
-            if (sub->fx != 0) {
-                sub->fx->finished = 1;
-            }
-            sub->fx = 0;
+            DrawEffect_FinishAndClear(&sub->fx);
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
                 KartDriver_ReadMatrix(inv, sub->driver);
@@ -1009,10 +995,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             break;
         case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
-            if (sub->fx != 0) {
-                sub->fx->finished = 1;
-            }
-            sub->fx = 0;
+            DrawEffect_FinishAndClear(&sub->fx);
             Item_SetState(self, ITEM_STATE_DONE);
             return;
         }
@@ -1448,10 +1431,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         break;
     case USOALARM_FADE_OUT:
         if (Item_FadeStep(self, 0.1f)) {
-            if (sub->fx != 0) {
-                sub->fx->finished = 1;
-            }
-            sub->fx = 0;
+            DrawEffect_FinishAndClear(&sub->fx);
             self->sprite.animated = 0;
             Item_SetState(self, ITEM_STATE_DONE);
             return;

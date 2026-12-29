@@ -37,6 +37,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
 #include "game/RandAngleInline.h"
+#include "game/DrawEffectFreeInline.h"
 
 /* The fire balls (ITEM_FIRE_BALL_M, ITEM_FIRE_BALL_L). Held until used, then
  * thrown with a glow trail; for 300 frames the ball hops along the ground
@@ -161,10 +162,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        if (w->fx != 0) {
-            w->fx->finished = 1;
-        }
-        w->fx = 0;
+        DrawEffect_FinishAndClear(&w->fx);
         Item_Dispose(self);
         return;
     }

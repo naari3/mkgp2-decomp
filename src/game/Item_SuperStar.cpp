@@ -20,6 +20,7 @@
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
 #include "game/KartPosition.h"
+#include "game/DrawEffectFreeInline.h"
 
 /* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
 unsigned int g_superStarModelIndex = ITEMMODEL_IT_W_06_MICROPHONE;
@@ -86,10 +87,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
         Item_SuperStar_OrbitKart(self, sub);
         break;
     case ITEM_STATE_DONE:
-        if (sub->fx) {
-            sub->fx->finished = 1;
-        }
-        sub->fx = 0;
+        DrawEffect_FinishAndClear(&sub->fx);
         self->FreeToPool();
         return;
     }

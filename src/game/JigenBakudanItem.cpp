@@ -40,6 +40,7 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/DrawEffectFreeInline.h"
 
 /* Defined below. */
 extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
@@ -139,16 +140,14 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
             context->children[1]->FreeToPool();
             context->children[0] = 0;
             context->children[1] = 0;
-            if (context->effect) context->effect->finished = 1;
-            context->effect = 0;
+            DrawEffect_FinishAndClear(&context->effect);
             break;
         case ITEM_HANDLE_KIN:
             context->children[0]->FreeToPool();
             context->children[0] = 0;
             break;
         case ITEM_MEMAI_KIN:
-            if (context->effect) context->effect->finished = 1;
-            context->effect = 0;
+            DrawEffect_FinishAndClear(&context->effect);
             break;
         }
         Item_Dispose(item);

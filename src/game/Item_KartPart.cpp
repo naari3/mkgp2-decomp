@@ -35,6 +35,7 @@
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
 #include "game/KartJointPosition.h"
+#include "game/DrawEffectFreeInline.h"
 
 /* The part model's base scale; the anim keys below scale it per axis. */
 static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
@@ -126,14 +127,8 @@ void Item_Tick_KartPart(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        if (w->fx != 0) {
-            w->fx->finished = 1;
-        }
-        w->fx = 0;
-        if (w->fx2 != 0) {
-            w->fx2->finished = 1;
-        }
-        w->fx2 = 0;
+        DrawEffect_FinishAndClear(&w->fx);
+        DrawEffect_FinishAndClear(&w->fx2);
         Item_Dispose(self);
         return;
     }

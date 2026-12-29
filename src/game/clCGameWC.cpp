@@ -58,10 +58,12 @@
 #include "game/ChallengeInput.h"
 #include "game/SceneDrawInline.h"
 #include "game/RaceGameTeardown.h"
+#include "game/ChallengeGoalLine.h"
 #include "game/ChallengeSetup.h"
 #include "game/ChallengeFrame.h"
 #include "game/RaceSoundInline.h"
 #include "game/SafeDelete.h"
+#include "game/RaceBeginInline.h"
 
 struct RaceSound; extern RaceSound *g_raceSound;
 
@@ -96,32 +98,6 @@ static unsigned char RC_InsideStartQuad(Vec *p, float *n) {
 }
 }
 
-struct RCDirLine {
-    Vec a;
-    Vec b;
-    Vec dir;
-    Vec normal;
-    RCDirLine() {
-        a.x = 150.0f;
-        a.y = 0.0f;
-        a.z = -3100.0f;
-        b.x = -150.0f;
-        b.y = 0.0f;
-        b.z = -3100.0f;
-        PSVECSubtract(&b, &a, &dir);
-        PSVECNormalize(&dir, &dir);
-        normal.x = -dir.z;
-        normal.y = dir.y;
-        normal.z = dir.x;
-    }
-};
-
-static int RC_PastGoal(Vec *p, RCDirLine *goal) {
-    Vec v;
-    PSVECSubtract(p, &goal->a, &v);
-    return PSVECDotProduct(&v, &goal->normal) > 0.0f;
-}
-
 struct RCQuadEdges {
     float e[4][2];
     RCQuadEdges() {
@@ -150,9 +126,7 @@ clCGameWC::clCGameWC() {
     SetPlayerCarObject(car);
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f);
     ChallengeGame_FinishView(&scene, &hud);
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(scene);
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_MR);
     PreloadRaceEffects();
@@ -166,7 +140,7 @@ clCGameWC::clCGameWC() {
     prevPos.y = 0.0f;
     prevPos.z = 0.0f;
     car->SetReverse(1);
-    dirLine = new RCDirLine;
+    dirLine = new ChallengeGoalLine(150.0f, 0.0f, -3100.0f, -150.0f, 0.0f, -3100.0f);
     edges = new RCQuadEdges;
     RaceSound_Create();
     SetResourceLoadingFlag(1);
@@ -266,7 +240,7 @@ int clCGameWC::Update() {
     }
     if (finished == 0) {
         Mtx44_GetTranslation_RowMajor(&p, car->GetDriver()->GetKartRootMtx());
-        if (RC_PastGoal(&p, dirLine)) {
+        if (dirLine->IsPassed(&p)) {
             cleared = 1;
             finished = 1;
             car->GetDriver()->ResetOnGoal();

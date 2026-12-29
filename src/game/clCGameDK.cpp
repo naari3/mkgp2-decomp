@@ -183,6 +183,8 @@ inline void ShotVec::Zero() {
 
 #define CGAMECOIN_DK
 #include "game/CGameCoin.hpp"
+#include "game/SoundOnceInline.h"
+#include "game/RaceBeginInline.h"
 
 inline int clCGameCoinBase::FindFreeShot() {
     int idx = 0;
@@ -199,10 +201,7 @@ inline int clCGameCoinBase::FindFreeShot() {
 inline void clCGameCoinBase::FireShot(Vec *pos, Vec *dir) {
     if (IsCardPlayAvailable()) {
         DebugPrintf("Start to DKCoin.  %s - %d\n", "CGameCoin.hpp", 0x386);
-        if (SoundMgr_IsActive(SE_COIN) == 1) {
-            SoundMgr_Stop(SE_COIN);
-        }
-        SoundMgr_PlaySE(SE_COIN);
+        SoundMgr_Restart(SE_COIN);
         int i = FindFreeShot();
         shots[i].active = 1;
         shots[i].timer = 0;
@@ -252,9 +251,7 @@ clCGameDK::clCGameDK() {
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 5.0f);
     water = new clWater;
     ChallengeGame_FinishView(&scene, &hud);
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(scene);
     active = 0;
     won = 0;
     endDelay = 0;

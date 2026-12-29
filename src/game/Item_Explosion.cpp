@@ -28,6 +28,7 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
+#include "game/DrawEffectFreeInline.h"
 
 /* The items that are only an effect and a hit area: the explosions
  * (ITEM_BOMB_EXPLOSION, which hits every kart in its radius for one frame,
@@ -77,10 +78,7 @@ void Item_Tick_Explosion(ItemObject *self) {
             self->PropagateHitToDriversInRadius(0);
         }
         if (w->timers[0] == 0) {
-            if (w->fx) {
-                w->fx->finished = 1;
-            }
-            w->fx = 0;
+            DrawEffect_FinishAndClear(&w->fx);
             self->FreeToPool();
             return;
         }

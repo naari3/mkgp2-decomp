@@ -385,6 +385,7 @@ CoinIcons::CoinIcons(int n) {
 
 #include "game/RaceGameSetup.h"
 #include "game/ChallengeSetup.h"
+#include "game/RaceBeginInline.h"
 
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
@@ -396,7 +397,7 @@ clCGameYI::clCGameYI() {
     car->GetDriver()->SetLocalPlayer();
     SetPlayerCarObject(car);
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f); ChallengeGame_FinishView(&scene, &hud);
-    g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;
+    RaceGame_BeginWithCamera(scene);
     g_courseObjectLap=1; active=0; won=0; endDelay=0; resultFrames=0;
     g_raceTimeRemaining=(float)MiniGame_GetTimerValue();
     PreloadRaceEffects();

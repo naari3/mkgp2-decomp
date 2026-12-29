@@ -43,6 +43,7 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/DrawEffectFreeInline.h"
 
 /* Held until used, then thrown (speed 5) and flying for 300 frames
  * (Item_BossGaraga_HeldThrown). A kart it hits is captured
@@ -326,10 +327,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             if (sub->u18.animSpeed < 0.0f) {
                 sub->u18.animSpeed = 0.0f;
                 if (Item_FadeStep(self, 0.05f)) {
-                    if (sub->fx) {
-                        sub->fx->finished = 1;
-                    }
-                    sub->fx = 0;
+                    DrawEffect_FinishAndClear(&sub->fx);
                     Item_Finish(self);
                     return;
                 }
@@ -355,10 +353,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
                 sub->timers[0] = 0;
             }
             if (fl->HasFlag(ITEMFX_ITEM_STRUCK)) {
-                if (sub->fx) {
-                    sub->fx->finished = 1;
-                }
-                sub->fx = 0;
+                DrawEffect_FinishAndClear(&sub->fx);
                 Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartPos);
                 Vec3_Set(&sub->vel, 0.0f, 1.0f, 1.0f);

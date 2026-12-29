@@ -163,6 +163,7 @@ struct TaGhostFrame {
     signed char started, item, coins, pad;
 };
 #include "game/RaceParamsTa.h"
+#include "game/RaceBeginInline.h"
 extern "C" TaRecord taFirstRecords[16] = {
     { 0, "ta_mr_short.bin", 7128, 117.0f },
     { 1, "ta_mr_long.bin", 7192, 118.0f },
@@ -357,9 +358,7 @@ clGameTimeAttack::clGameTimeAttack() {
     hud->RegisterOverlay(HUD_NAME);
     ProcessSystemTick("OK sprite cdisp()");
     g_sceneTransitionTimer = -1;
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(scene);
     finishFrames = 0;
     demoCamera = 0;
     g_bestLapTime = 0.0f;

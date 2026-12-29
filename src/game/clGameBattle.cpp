@@ -142,6 +142,7 @@ clGameBattle::clGameBattle()
 }
 
 #include "game/RaceParamsVs.h"
+#include "game/RaceBeginInline.h"
 
 extern "C" {
 extern unsigned char g_vsRandSeed[CAR_SLOTS];
@@ -327,9 +328,7 @@ void VSMode_Init(void* self_)
         }
     }
     ProcessSystemTick("OK sprite item!");
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(self->scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(self->scene);
     g_finalRacePosition = 0;
     Race_ResetProgress();
     g_vsUnreadA = 0;

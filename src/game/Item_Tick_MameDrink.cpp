@@ -16,6 +16,7 @@
 #include "game/DrawEffectFollowFx.h"
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
+#include "game/DrawEffectFreeInline.h"
 /* The unit's initialised small data (.sdata 0x806CF440..0x806CF458). */
 int g_mameDrinkModelIndex = ITEMMODEL_IT_V_04_MAMEDRINK;
 float g_mameDrinkHandYaw = DEG_TO_RAD(160.0f);
@@ -54,10 +55,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
         }
     }
     if (w->launch) {
-        if (w->fx) {
-            w->fx->finished = 1;
-        }
-        w->fx = 0;
+        DrawEffect_FinishAndClear(&w->fx);
         self->FreeToPool();
     }
 }

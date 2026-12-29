@@ -185,6 +185,7 @@ struct RankKey {
 };
 
 #include "game/NamcamWigs.h"
+#include "game/SoundOnceInline.h"
 
 static RankKey sRankKeys[26] = {
     {1, 0}, {4, sRankKeys[2].value},
@@ -506,10 +507,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             glowSpeed = 0.1f;
         }
         if (mode == FACEMARK_PEN || mode == FACEMARK_PEN_ALT) {
-            if (SoundMgr_IsActive(SE_FACE_PEN) == 1) {
-                SoundMgr_Stop(SE_FACE_PEN);
-            }
-            SoundMgr_PlaySE(SE_FACE_PEN);
+            SoundMgr_Restart(SE_FACE_PEN);
         }
         break;
     case STATE_GLOW_IN:
@@ -546,10 +544,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
                 penRot = 200.0f;
                 penStep = PEN_SCRIBBLE;
                 counter = 0;
-                if (SoundMgr_IsActive(SE_FACE_PEN) == 1) {
-                    SoundMgr_Stop(SE_FACE_PEN);
-                }
-                SoundMgr_PlaySE(SE_FACE_PEN);
+                SoundMgr_Restart(SE_FACE_PEN);
             }
             break;
         case PEN_SCRIBBLE:

@@ -47,6 +47,7 @@
 #include "game/clItemBoxManager.h"
 #include "libc/string.h"
 #include "game/SafeDelete.h"
+#include "game/SoundOnceInline.h"
 
 /* One bit per part slot, for DrawMasked; the race scenes combine them. */
 extern "C" const unsigned int g_hudPartMask0 = 0x1;
@@ -343,10 +344,7 @@ void HudManager::FrameUpdate() {
                 list->Add(clRaceCountNum_Create(warnSecond, 4, warnSecond + 60), 0);
                 warnSecond--;
             }
-            if (SoundMgr_IsActive(SE_TIME_WARNING) == 1) {
-                SoundMgr_Stop(SE_TIME_WARNING);
-            }
-            SoundMgr_PlaySE(SE_TIME_WARNING);
+            SoundMgr_Restart(SE_TIME_WARNING);
         }
     }
 

@@ -40,6 +40,7 @@
 #include "game/types/teSingleton.h"
 #include "game/unused_zero.h"
 #include "game/KartPosition.h"
+#include "game/SoundOnceInline.h"
 extern "C" {
 clNormal3D *g_itemCoinModel;
 clNormal3D *g_marioCoinModel;
@@ -332,15 +333,9 @@ void CoinSystem_UpdateAll() {
                 }
                 if (c->owner->localPlayer == 1) {
                     if (c->mode == COIN_KIND_MARIO) {
-                        if (SoundMgr_IsActive(SE_MARIO_COIN) == 1) {
-                            SoundMgr_Stop(SE_MARIO_COIN);
-                        }
-                        SoundMgr_PlaySE(SE_MARIO_COIN);
+                        SoundMgr_Restart(SE_MARIO_COIN);
                     } else {
-                        if (SoundMgr_IsActive(SE_COIN) == 1) {
-                            SoundMgr_Stop(SE_COIN);
-                        }
-                        SoundMgr_PlaySE(SE_COIN);
+                        SoundMgr_Restart(SE_COIN);
                     }
                 }
             }

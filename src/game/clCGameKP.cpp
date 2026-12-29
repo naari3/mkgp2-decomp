@@ -403,6 +403,7 @@ inline void BlackShell::AttachToJoint() {
 
 /* Coin game update and its inline helpers. */
 #include "game/types/clInputInterface.h"
+#include "game/RaceBeginInline.h"
 
 /* Throws a coin of kind (enum CoinShotKind) from pos in direction angle, when card play is on. */
 inline void clCGameCoinBase::Spawn(int kind, const Vec &pos, float angle) {
@@ -410,10 +411,7 @@ inline void clCGameCoinBase::Spawn(int kind, const Vec &pos, float angle) {
         return;
     }
     DebugPrintf("Start to KPCoin. Coin kind is %d.  %s - %d\n", kind, "CGameCoin.hpp", 0x1F2);
-    if (SoundMgr_IsActive(SE_COIN) == 1) {
-        SoundMgr_Stop(SE_COIN);
-    }
-    SoundMgr_PlaySE(SE_COIN);
+    SoundMgr_Restart(SE_COIN);
     int idx = 0;
     for (int i = 0; i < 6; i++) {
         if (shots[i].active == 0) {
@@ -822,9 +820,7 @@ clCGameKP::clCGameKP() {
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f);
     ProcessSystemTick(0);
     ChallengeGame_CreateHud(&hud);
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(scene);
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_KP);
     PreloadRaceEffects();

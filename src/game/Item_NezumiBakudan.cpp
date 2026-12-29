@@ -30,6 +30,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/DrawEffectFreeInline.h"
 
 extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 
@@ -106,10 +107,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        if (sub->fx) {
-            sub->fx->finished = 1;
-        }
-        sub->fx = 0;
+        DrawEffect_FinishAndClear(&sub->fx);
         Item_Dispose(self);
         return;
     }
@@ -222,10 +220,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     }
     if (self->RemoveHitEntry(w->timers[0])) {
         Item_HitOffAndStop(self);
-        if (w->fx != 0) {
-            w->fx->finished = 1;
-        }
-        w->fx = 0;
+        DrawEffect_FinishAndClear(&w->fx);
         Item_Dispose(self);
     }
 }

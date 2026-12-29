@@ -1363,10 +1363,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
         if (self->finished == TIREMARK_DETACH) {
             if (c->flags[0] == 0) {
                 for (i = 0; i < 5; i++) {
-                    if (c->children[i] != 0) {
-                        c->children[i]->finished = 1;
-                    }
-                    c->children[i] = 0;
+                    DrawEffect_FinishAndClear(&c->children[i]);
                 }
             }
             self->state++;
@@ -3717,10 +3714,7 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
 
     if (self->finished) {
         SoundMgr_EndSE(SE_GURU_SWIRL, self->work.flags[0]);
-        if (self->work.children[0] != 0) {
-            self->work.children[0]->finished = 1;
-        }
-        self->work.children[0] = 0;
+        DrawEffect_FinishAndClear(&self->work.children[0]);
         self->Free();
         return;
     }
@@ -4332,10 +4326,7 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
     }
 
     if (self->finished) {
-        if (self->work.children[0] != 0) {
-            self->work.children[0]->finished = 1;
-        }
-        self->work.children[0] = 0;
+        DrawEffect_FinishAndClear(&self->work.children[0]);
         SoundMgr_EndSE(SE_KYUUSYUU, self->work.flags[0]);
         self->Free();
         return;

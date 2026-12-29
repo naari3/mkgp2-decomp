@@ -15984,5 +15984,14 @@ getter each (`tracks->GetTranslateX()`); reading the member there swapped two
 registers, which had spoken for an array.
 Tables with a short and a long entry per course are flat: CollisionFile's
 names are `const char *names[]` read by `Name(count * 2)`, not a struct of two
-names or `[14][2]`, and clFlowBtPlease's `rankingMirrorX[16]` is the same.
+names or `[14][2]`. clFlowBtPlease's `rankingMirrorX[16]` looks the same but
+keeps its mark: a likeness to another table is not a match (naari3, 12-29).
 `tools/helpers/form_variants.py` compiles 50 forms in 2 s to try such things.
+More shared steps that fit every place (12-29): `DrawEffect_FinishAndClear`
+(27 of 27), `SoundMgr_Restart` (9 of 9, only with `== 1` in its test),
+`RaceGame_BeginWithCamera` (10 of 10, the scene as `clCamera *&`) and the
+struct `ChallengeGoalLine` of clCGameWC and clCGamePC (clCGameMR's sets its
+points by value and differs). Refused: `SetTransform(position, rotation, scale)`
+in 35 forms with by-value and by-reference getters, the race clock's count
+down as a function that returns whether it ran out, the clock digits of
+Draw2D_Time*, and the tambourine steps of KartItem.cpp.

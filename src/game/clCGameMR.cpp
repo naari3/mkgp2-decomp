@@ -283,6 +283,8 @@ inline void ShotVec::Zero() {
 #define CGAMECOIN_ZERO 0.0f
 #define CGAMECOIN_MR
 #include "game/CGameCoin.hpp"
+#include "game/SoundOnceInline.h"
+#include "game/RaceBeginInline.h"
 
 inline void clCGameMR::AddBallToCamera(clShadow *cam) {
     if (cam != 0 && suikaBall->obj != 0) {
@@ -294,10 +296,7 @@ inline void clCGameMR::AddBallToCamera(clShadow *cam) {
 inline void clCGameCoinBase::Launch(Vec *pos, float kx, float kz, float spread) {
     if (IsCardPlayAvailable()) {
         DebugPrintf("Start to MRCoin.  %s - %d\n", "CGameCoin.hpp", 0x2d8);
-        if (SoundMgr_IsActive(SE_COIN) == 1) {
-            SoundMgr_Stop(SE_COIN);
-        }
-        SoundMgr_PlaySE(SE_COIN);
+        SoundMgr_Restart(SE_COIN);
         int i = 0;
         for (int k = 0; k < 6; k++) {
             if (shots[k].active == 0) {
@@ -340,9 +339,7 @@ clCGameMR::clCGameMR() {
     SetPlayerCarObject(car);
     ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
     ChallengeGame_FinishView(&scene, &hud);
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(scene);
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_MR);
     PreloadRaceEffects();

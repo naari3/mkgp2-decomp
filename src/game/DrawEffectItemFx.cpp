@@ -43,6 +43,7 @@ extern void Effect_TipFire_Update(DrawEffect *self);
 #include "game/RandAngleInline.h"
 #include "game/KartPosition.h"
 #include "game/Lerp.h"
+#include "game/DrawEffectFreeInline.h"
 
 static float stageFraction(float start, float end, float age) {
     return (age - start) * (1.0f / (end - start));
@@ -909,10 +910,7 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
         ++self->state;
     case DRAWEFFECT_STATE_RUN:
         if (self->finished) {
-            if (self->work.children[0]) {
-                self->work.children[0]->finished = 1;
-            }
-            self->work.children[0] = 0;
+            DrawEffect_FinishAndClear(&self->work.children[0]);
             float angle = 0.0f;
             for (i = 0; i < 6; ++i) {
                 DrawEffect *piece = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);

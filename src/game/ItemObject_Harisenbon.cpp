@@ -36,6 +36,7 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/DrawEffectFreeInline.h"
 
 /* Scale curves of the two child parts (.data). */
 HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
@@ -341,10 +342,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             Item_HitOffKeepTarget(self, &sub->target);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-            if (sub->smoke != 0) {
-                sub->smoke->finished = 1;
-            }
-            sub->smoke = 0;
+            DrawEffect_FinishAndClear(&sub->smoke);
             if (sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) {
                 sub->rebound = 1;
             } else {
@@ -359,10 +357,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             return;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            if (sub->smoke != 0) {
-                sub->smoke->finished = 1;
-            }
-            sub->smoke = 0;
+            DrawEffect_FinishAndClear(&sub->smoke);
             Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
@@ -372,10 +367,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         Item_BackOnTrackAfter(self, sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if (sub->smoke != 0) {
-                sub->smoke->finished = 1;
-            }
-            sub->smoke = 0;
+            DrawEffect_FinishAndClear(&sub->smoke);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 Item_KnockUp(self, 0.2f);
@@ -419,10 +411,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         if (sub->phase == HARISENBON_PHASE_PLANTED) {
             if (self->RemoveHitEntry(sub->timers[0])) {
                 Item_HitOff(self);
-                if (sub->smoke != 0) {
-                    sub->smoke->finished = 1;
-                }
-                sub->smoke = 0;
+                DrawEffect_FinishAndClear(&sub->smoke);
                 Item_SetState(self, ITEM_STATE_DONE);
                 self->mode = ITEM_REACT_TIMEOUT;
             }

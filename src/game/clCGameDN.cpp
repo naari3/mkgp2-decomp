@@ -237,6 +237,7 @@ inline TimerDisplay::TimerDisplay(int input) {
 
 #include "game/RaceGameSetup.h"
 #include "game/ChallengeSetup.h"
+#include "game/RaceBeginInline.h"
 
 clCGameDN::clCGameDN() {
     Vec pos;
@@ -291,9 +292,7 @@ clCGameDN::clCGameDN() {
     lines[1] = new GoalLine(&sGoalLine1);
     lines[2] = new GoalLine(&sGoalLine2);
     ChallengeGame_FinishView(&scene, &hud);
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(scene);
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     last.x = last.y = last.z = 0.0f;
     PreloadEffectResources(FXSET_CUP_MR);
@@ -490,10 +489,7 @@ void LandingGrid::Update() {
             next++;
             pending--;
             delay = 10;
-            if (SoundMgr_IsActive(SE_COIN) == 1) {
-                SoundMgr_Stop(SE_COIN);
-            }
-            SoundMgr_PlaySE(SE_COIN);
+            SoundMgr_Restart(SE_COIN);
         }
         if (delay > 0) {
             delay--;

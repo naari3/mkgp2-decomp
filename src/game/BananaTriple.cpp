@@ -34,6 +34,7 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/DrawEffectFreeInline.h"
 
 extern unsigned char g_bananaTripleModelIndex[6];
 extern const char g_bananaHitJointName[];
@@ -152,10 +153,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
         break;
     case ITEM_STATE_DONE:
         if (item->kind == ITEM_GOLD_BANANA) {
-            if (state->chained) {
-                state->chained->finished = 1;
-            }
-            state->chained = 0;
+            DrawEffect_FinishAndClear(&state->chained);
         }
         if (item->kind != ITEM_BANANA_HOU_2_HIT && item->kind != ITEM_DOKU_BANANA_HOU_2_HIT) {
             item->DecrementCategoryBudget();
