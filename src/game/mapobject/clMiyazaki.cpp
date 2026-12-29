@@ -112,8 +112,8 @@ enum ConsoleLine {
     CONSOLE_PARTS_TEST
 };
 
-/* What the pad does in the model viewer (g_miyazakiViewerTool; START steps
- * it). */
+/* What the pad does in the model viewer (g_miyazakiViewerTool). The help
+ * line says START switches it, but nothing in this build does. */
 enum ViewerTool {
     VIEWER_FILES,  /* the file list has the pad */
     VIEWER_CAMERA, /* moves the camera */
