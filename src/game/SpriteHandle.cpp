@@ -1377,6 +1377,8 @@ unsigned char ResourceSlot::Load(int id) {
     return 1;
 }
 
+/* The SDK's texPalette helper: a CI texture object for entry `id` with its
+ * TLUT bound to `tlut`, mipmapped when the entry has a LOD range. */
 static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo, unsigned int tlut,
                                         unsigned int id) {
     TEXDescriptor *tdp = TEXGetPaletteEntry(pal, id);
