@@ -80,6 +80,7 @@ enum SoundId {
     SE_LAND = 0x57,               /* landing after a hop or jump */
     SE_KART_BUMP = 0x58,          /* kart against kart, with voice 0x11 */
     SE_WALL_HIT = 0x59,           /* with voice 0x11 and the wall-hit cooldown */
+    SE_HAMMER_KART_HIT = 0x5C,    /* the heavy hammers of g_hammerPoses, on a kart */
     SE_MR_WATERMELON_HIT = 0x5D,  /* clCGameMR: the watermelon hits the kart */
     SE_EXPLOSION = 0x60,          /* Item_Tick_Explosion */
     SE_KART_SPIN = 0x61,          /* KartFx_Spin while the kart yaws fast */

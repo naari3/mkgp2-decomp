@@ -113,19 +113,32 @@ enum PowerupKind {
 
 /* The hammers' held poses, by variant (.data 0x80420808..0x80420F28). */
 HammerPose g_hammerPoses[13][2] = {
-    { { 1, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } }, { 1, 92, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } }, /* it_l_02_hummer_l.dat */
-    { { 2, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } }, { 2, 92, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } }, /* it_l_02_hummer_m.dat */
-    { { 3, 203, 1.2f, { -1.2f, 0.5f, 0.0f }, { 0.0f, -60.0f, -90.0f } }, { 3, 203, 0.0f, { 1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_q_02_kinoko_hummer.dat */
-    { { 4, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 110.0f, -90.0f } }, { 4, 192, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_s_02_piko_hummer.dat */
-    { { 5, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 90.0f, -90.0f } }, { 5, 192, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_s_02_piko_hummer_ms.dat */
-    { { 6, 92, 0.72f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 20.0f, -90.0f } }, { 6, 92, 0.0f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f } } }, /* it_r_02_10t_hummer.dat */
-    { { 7, 187, 1.0f, { -2.5f, 0.5f, 0.0f }, { 180.0f, 90.0f, 0.0f } }, { 7, 187, 0.0f, { -2.5f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_t_02_momster_hummer.dat */
-    { { 9, 187, 2.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 150.0f, -90.0f } }, { 9, 187, 0.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 0.0f, 0.0f } } }, /* it_p_02_harisen.dat */
-    { { 10, 133, 1.2f, { -1.0f, 0.5f, 0.0f }, { 0.0f, -10.0f, -90.0f } }, { 10, 133, 0.0f, { -1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_m_02_furaipan.dat */
-    { { 8, 144, 1.2f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 60.0f, -90.0f } }, { 8, 144, 0.0f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_c_08_thunder_stick.dat */
-    { { 11, 203, 1.2f, { 0.0f, 0.0f, 0.0f }, { 180.0f, 30.0f, 0.0f } }, { 11, 203, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_o_02_biyo_punch.dat */
-    { { 129, 92, 1.2f, { 0.0f, 0.0f, 0.8f }, { 0.0f, 0.0f, -90.0f } }, { 129, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_u_02_spana.dat */
-    { { 134, 92, 1.2f, { -0.5f, 0.5f, 1.5f }, { 0.0f, 30.0f, -90.0f } }, { 134, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } } /* it_v_02_pencil.dat */
+    { { ITEMMODEL_IT_L_02_HUMMER_L, SE_HAMMER_KART_HIT, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } },
+      { ITEMMODEL_IT_L_02_HUMMER_L, SE_HAMMER_KART_HIT, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } },
+    { { ITEMMODEL_IT_L_02_HUMMER_M, SE_HAMMER_KART_HIT, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } },
+      { ITEMMODEL_IT_L_02_HUMMER_M, SE_HAMMER_KART_HIT, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } },
+    { { ITEMMODEL_IT_Q_02_KINOKO_HUMMER, SE_ITEM_HIT, 1.2f, { -1.2f, 0.5f, 0.0f }, { 0.0f, -60.0f, -90.0f } },
+      { ITEMMODEL_IT_Q_02_KINOKO_HUMMER, SE_ITEM_HIT, 0.0f, { 1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { ITEMMODEL_IT_S_02_PIKO_HUMMER, SE_PIKOPIKO_HAMMER, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 110.0f, -90.0f } },
+      { ITEMMODEL_IT_S_02_PIKO_HUMMER, SE_PIKOPIKO_HAMMER, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { ITEMMODEL_IT_S_02_PIKO_HUMMER_MS, SE_PIKOPIKO_HAMMER, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 90.0f, -90.0f } },
+      { ITEMMODEL_IT_S_02_PIKO_HUMMER_MS, SE_PIKOPIKO_HAMMER, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { ITEMMODEL_IT_R_02_10T_HUMMER, SE_HAMMER_KART_HIT, 0.72f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 20.0f, -90.0f } },
+      { ITEMMODEL_IT_R_02_10T_HUMMER, SE_HAMMER_KART_HIT, 0.0f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f } } },
+    { { ITEMMODEL_IT_T_02_MOMSTER_HUMMER, SE_ITEM_SHATTER, 1.0f, { -2.5f, 0.5f, 0.0f }, { 180.0f, 90.0f, 0.0f } },
+      { ITEMMODEL_IT_T_02_MOMSTER_HUMMER, SE_ITEM_SHATTER, 0.0f, { -2.5f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { ITEMMODEL_IT_P_02_HARISEN, SE_ITEM_SHATTER, 2.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 150.0f, -90.0f } },
+      { ITEMMODEL_IT_P_02_HARISEN, SE_ITEM_SHATTER, 0.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 0.0f, 0.0f } } },
+    { { ITEMMODEL_IT_M_02_FURAIPAN, SE_TARAI_HIT, 1.2f, { -1.0f, 0.5f, 0.0f }, { 0.0f, -10.0f, -90.0f } },
+      { ITEMMODEL_IT_M_02_FURAIPAN, SE_TARAI_HIT, 0.0f, { -1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { ITEMMODEL_IT_C_08_THUNDER_STICK, SE_ELECTRIC_GATE_HIT, 1.2f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 60.0f, -90.0f } },
+      { ITEMMODEL_IT_C_08_THUNDER_STICK, SE_ELECTRIC_GATE_HIT, 0.0f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { ITEMMODEL_IT_O_02_BIYO_PUNCH, SE_ITEM_HIT, 1.2f, { 0.0f, 0.0f, 0.0f }, { 180.0f, 30.0f, 0.0f } },
+      { ITEMMODEL_IT_O_02_BIYO_PUNCH, SE_ITEM_HIT, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { ITEMMODEL_IT_U_02_SPANA, SE_HAMMER_KART_HIT, 1.2f, { 0.0f, 0.0f, 0.8f }, { 0.0f, 0.0f, -90.0f } },
+      { ITEMMODEL_IT_U_02_SPANA, SE_HAMMER_KART_HIT, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { ITEMMODEL_IT_V_02_PENCIL, SE_HAMMER_KART_HIT, 1.2f, { -0.5f, 0.5f, 1.5f }, { 0.0f, 30.0f, -90.0f } },
+      { ITEMMODEL_IT_V_02_PENCIL, SE_HAMMER_KART_HIT, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }
 };
 
 /* Mametch's thunder stick offsets, in place of its pose's (the stick grows
@@ -135,16 +148,16 @@ Vec g_mametchStickOffsets[2] = {
     { -1.0f, 0.0f, 0.0f }
 };
 HandheldPose g_handheldItemPoses[10] = {
-    { 0, { 0 }, 1.3f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 30.0f, 0.0f } },
-    { 0, { 0 }, 0.5f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
-    { 0, { 0 }, 1.1f, { 0.0f, 3.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
-    { 0, { 0 }, 1.1f, { 0.0f, 3.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
-    { 0, { 0 }, 0.8f, { 0.0f, 2.0f, 0.0f }, { 0.0f, 120.0f, 0.0f } },
-    { 0, { 0 }, 1.1f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
-    { 0, { 0 }, 1.2f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
-    { 1, { 0 }, 1.0f, { -1.5f, 1.0f, 0.0f }, { -90.0f, 0.0f, -100.0f } },
-    { 0, { 0 }, 0.4f, { 0.0f, 4.0f, 0.0f }, { 0.0f, -50.0f, 0.0f } },
-    { 0, { 0 }, 0.8f, { 0.0f, 1.0f, 0.0f }, { 0.0f, -30.0f, 0.0f } }
+    { 0, 1.3f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 30.0f, 0.0f } },
+    { 0, 0.5f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, 1.1f, { 0.0f, 3.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, 1.1f, { 0.0f, 3.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, 0.8f, { 0.0f, 2.0f, 0.0f }, { 0.0f, 120.0f, 0.0f } },
+    { 0, 1.1f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, 1.2f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 1, 1.0f, { -1.5f, 1.0f, 0.0f }, { -90.0f, 0.0f, -100.0f } },
+    { 0, 0.4f, { 0.0f, 4.0f, 0.0f }, { 0.0f, -50.0f, 0.0f } },
+    { 0, 0.8f, { 0.0f, 1.0f, 0.0f }, { 0.0f, -30.0f, 0.0f } }
 };
 EffectAnchor g_foodEffectAnchors[10] = {
     { 1.0f, 2.0f },
@@ -159,20 +172,20 @@ EffectAnchor g_foodEffectAnchors[10] = {
     { 3.0f, 2.0f }
 };
 HandheldPose g_kartGearPoses[6] = {
-    { 0, { 0 }, 1.0f, { 0.0f, 2.0f, 0.0f }, { 20.0f, 125.0f, 0.0f } },
-    { 0, { 0 }, 0.9f, { 0.0f, 3.5f, 0.0f }, { 20.0f, 150.0f, 0.0f } },
-    { 0, { 0 }, 0.5f, { 0.0f, 2.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } },
-    { 0, { 0 }, 2.5f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
-    { 0, { 0 }, 0.8f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } },
-    { 0, { 0 }, 0.8f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } }
+    { 0, 1.0f, { 0.0f, 2.0f, 0.0f }, { 20.0f, 125.0f, 0.0f } },
+    { 0, 0.9f, { 0.0f, 3.5f, 0.0f }, { 20.0f, 150.0f, 0.0f } },
+    { 0, 0.5f, { 0.0f, 2.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } },
+    { 0, 2.5f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, 0.8f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } },
+    { 0, 0.8f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } }
 };
 HandheldPose g_powerupPoses[6] = {
-    { 0, { 0 }, 0.9f, { 0.0f, 1.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
-    { 0, { 0 }, 0.9f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
-    { 0, { 0 }, 0.9f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
-    { 0, { 0 }, 1.9f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 90.0f, 0.0f } },
-    { 0, { 0 }, 2.2f, { 0.0f, 0.7f, 0.0f }, { 0.0f, 180.0f, 0.0f } },
-    { 0, { 0 }, 1.0f, { 0.0f, 1.0f, 0.0f }, { 0.0f, -30.0f, 0.0f } }
+    { 0, 0.9f, { 0.0f, 1.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, 0.9f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, 0.9f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, 1.9f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 90.0f, 0.0f } },
+    { 0, 2.2f, { 0.0f, 0.7f, 0.0f }, { 0.0f, 180.0f, 0.0f } },
+    { 0, 1.0f, { 0.0f, 1.0f, 0.0f }, { 0.0f, -30.0f, 0.0f } }
 };
 ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.0f }, { 1.0f, 0.69324f, 1.3203f, 0.6579f, 1.0f }, { 1.0f, 0.985f, 0.8814f, 1.19209f, 1.0f }, { 80.0f, 97.0f, 108.0f, 115.0f, 120.0f } };
 

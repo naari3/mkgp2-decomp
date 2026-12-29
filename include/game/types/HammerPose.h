@@ -8,8 +8,8 @@
  * pose of a pair is the offset the hammer grows from. */
 typedef struct HammerPose HammerPose;
 struct HammerPose {
-    /* 0x000 */ int modelIndex;  /* g_itemDescriptorTable */
-    /* 0x004 */ int se;
+    /* 0x000 */ int modelIndex;  /* ITEMMODEL_* */
+    /* 0x004 */ int se;          /* SE_*, when it hits a kart */
     /* 0x008 */ float scale;
     /* 0x00C */ Vec pos;
     /* 0x018 */ Vec rot;
