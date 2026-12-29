@@ -544,10 +544,9 @@ void G2DSprite::SetPos(Vec2f *pos, float z) {
 }
 
 void G2DSprite::SetCenter(Vec2f *base, float z) {
-    float x = base->x;
     float y = base->y;
 
-    this->x = x + 0.5f * width;
+    this->x = base->x + 0.5f * width;
     this->y = y + 0.5f * height;
     this->z = z;
     Wrap();

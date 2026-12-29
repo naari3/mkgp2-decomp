@@ -77,8 +77,7 @@ void TEXLoadPalette(TEXPalette **pal, const char *path)
         OSFreeToHeap(__OSCurrHeap, header);
         return;
     }
-    unsigned int x = *header;
-    int size = LE32(x); /* uncompressed size, little-endian in the file */
+    int size = LE32(*header); /* uncompressed size, little-endian in the file */
     OSFreeToHeap(__OSCurrHeap, header);
     if (size <= 0) {
         DVDClose(&file);

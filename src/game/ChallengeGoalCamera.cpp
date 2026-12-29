@@ -40,9 +40,8 @@ void ChallengeGoalCamera::Update(clCamera *cam, float (*mtx)[4]) {
     PSVECNormalize((Vec *)m[1], (Vec *)m[1]);
     PSVECNormalize((Vec *)m[2], (Vec *)m[2]);
     clACamera *a = scene;
-    float f = a->frame;
     float t = this->t;
-    if (!(f < 0.0f) && !(t < 0.0f)) {
+    if (!(a->frame < 0.0f) && !(t < 0.0f)) {
         a->restart = 1;
         a->frame = t;
     }

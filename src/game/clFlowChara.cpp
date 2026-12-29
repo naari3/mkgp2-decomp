@@ -189,13 +189,11 @@ clFlowChara::clFlowChara() {
         }
     }
     if (leftArrow != 0) {
-        float x = g_charaArrowPos[selection].x;
-        leftArrow->SetPos(x, g_charaArrowPos[selection].y);
+        leftArrow->SetPos(g_charaArrowPos[selection].x, g_charaArrowPos[selection].y);
         leftArrow->layer = 5;
     }
     if (rightArrow != 0) {
-        float x = 100.0f + g_charaArrowPos[selection].x;
-        rightArrow->SetPos(x, g_charaArrowPos[selection].y);
+        rightArrow->SetPos(100.0f + g_charaArrowPos[selection].x, g_charaArrowPos[selection].y);
         rightArrow->layer = 5;
     }
     int mileage = GetCoinMilage(&g_playerData);

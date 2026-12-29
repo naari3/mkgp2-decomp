@@ -441,11 +441,8 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     if (item <= 0 || item >= ITEM_COUNT) {
         return 0;
     }
-    float y = itemObj->velocity.y;
-    float x = itemObj->velocity.x;
-    float z = itemObj->velocity.z;
     Vec3c velocity;
-    velocity.Set(x, y, z);
+    velocity.Set(itemObj->velocity.x, itemObj->velocity.y, itemObj->velocity.z);
     Vec3c direction(velocity.x, velocity.y, velocity.z);
     float length = sqrtf((float)direction.x * (float)direction.x + (float)direction.y * (float)direction.y +
                    (float)direction.z * (float)direction.z);

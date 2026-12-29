@@ -306,8 +306,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         }
         Float_StepUp(&state->u14.t, 0.2f, 1.0f);
         {
-            Vec b = item->position;
-            Vec3_Lerp(&item->position, joint, b, state->u14.t);
+            Vec3_Lerp(&item->position, joint, item->position, state->u14.t);
         }
         if (state->u18.lift <= 0.0f) {
             int effect = state->target->GetItemCollision();

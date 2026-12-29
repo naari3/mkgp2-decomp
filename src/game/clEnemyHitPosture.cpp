@@ -376,19 +376,17 @@ void clEnemyHitTornado::Update() {
             MoveTo(0.0f, 50.0f, 0.0f);
         }
     } else if (phase == TORNADO_DROP) {
-        float f = (float)(e - 90) / 15.0f;
         float a = MTXDegToRad(90.0f);
-        a *= f;
+        a *= (float)(e - 90) / 15.0f;
         MoveTo(0.0f, 50.0f * cosf(a), 0.0f);
         if (e >= 105) {
             phase = TORNADO_GROW;
             MoveTo(0.0f, 0.0f, 0.0f);
         }
     } else if (phase == TORNADO_GROW) {
-        float f = (float)(e - 105) / 15.0f;
         float v = 0.5f;
         float base = v;
-        v *= f;
+        v *= (float)(e - 105) / 15.0f;
         v += base;
         rot.m[1][1] = v;
         if (e >= 120) {

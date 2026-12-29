@@ -95,9 +95,8 @@ clTitleDisp2::clTitleDisp2(int layer_)
         if (code == 0xFFFF) {
             break;
         }
-        float s = *ps;
         rc.resId = sGlyphTable[code].largeResource;
-        rc.SetScale(s);
+        rc.SetScale(*ps);
         xs[j] = x;
         x += *pw;
         sprites[i] = rc.CreateHandle(layer);

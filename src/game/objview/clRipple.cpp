@@ -170,10 +170,8 @@ static void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend) {
  * second's. */
 inline void MorphNode::Blend(int side, float blend) {
     for (int i = 0; i < count; i++) {
-        Vec *a = &input[0][indices[0][i]];
-        Vec *b = &input[1][indices[1][i]];
         Vec *dst = &output[side][i];
-        BlendVector(dst, b, a, blend);
+        BlendVector(dst, &input[1][indices[1][i]], &input[0][indices[0][i]], blend);
     }
 }
 

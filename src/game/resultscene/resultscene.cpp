@@ -160,8 +160,7 @@ void clMessageTask::Draw() {
 
 inline void clMessageTask::SetAlpha(float t) {
     sprite->alpha = t;
-    unsigned int c = 0xFFFFFF00 | (unsigned char)((int)(255.0f * t));
-    message.SetColor(c);
+    message.SetColor(0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
 }
 
 /* The ending message: fades in over 30 frames, holds up to 600 frames or
@@ -173,8 +172,7 @@ void clMessageTask::Update() {
     InputPlayer *pl = GetInputManager()->GetPlayer(0);
     switch (phase) {
     case MESSAGE_FADE_IN: {
-        float t = (float)timer / 30.0f;
-        SetAlpha(t);
+        SetAlpha((float)timer / 30.0f);
         if (timer >= 30) {
             timer = 0;
             phase++;
@@ -188,8 +186,7 @@ void clMessageTask::Update() {
         }
         break;
     case MESSAGE_FADE_OUT: {
-        float t = 1.0f - (float)timer / 30.0f;
-        SetAlpha(t);
+        SetAlpha(1.0f - (float)timer / 30.0f);
         if (timer >= 30) {
             timer = 0;
             done = 1;

@@ -167,8 +167,7 @@ void BBox::EnsureChild(int oct) {
     Vec lo;
     Vec hi;
     for (c = child; c != 0; c = c->next) {
-        int o = c->oct & 0xf;
-        if (o == oct) {
+        if ((c->oct & 0xf) == oct) {
             return;
         }
     }

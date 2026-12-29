@@ -147,10 +147,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     float nx = planeNormal.x;
     ny = planeNormal.y;
     float nz = planeNormal.z;
-    float dx = direction.x;
-    float dy = direction.y;
-    float dz = direction.z;
-    float xx = nx * dx, yy = ny * dy, zz = nz * dz;
+    float xx = nx * direction.x, yy = ny * direction.y, zz = nz * direction.z;
     float denom = xx + yy + zz;
     float reciprocal = denom;
     if (denom != 0.0f) {
