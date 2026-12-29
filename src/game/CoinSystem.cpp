@@ -195,7 +195,7 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
     return removed;
 }
 
-/* CoinSystem_UpdateAll under the coin timer of the frame metrics. */
+/* CoinSystem_UpdateAll under the coin timer (METRIC_COIN). */
 extern "C" void CoinSystem_TimedUpdate()
 {
     ScopedTimer t(METRIC_COIN);
