@@ -3,9 +3,6 @@
 
 #include "game/types/ResCtrl.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct ResCtrl;
 
 extern "C" {
@@ -30,9 +27,6 @@ void SpriteHandle_SetScale(int h, float x, float y);
 void SpriteLayer_SetResource(int h, int id);
 
 }
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 extern "C" {
 

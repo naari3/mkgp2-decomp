@@ -95,8 +95,6 @@ void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char
 
 }
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 extern float g_randTable48[];
 extern float g_randTable64[64];

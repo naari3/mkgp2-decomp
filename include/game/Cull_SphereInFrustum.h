@@ -4,9 +4,6 @@
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct Vec;
 struct CameraFrustum;
 

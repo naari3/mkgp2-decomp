@@ -4,9 +4,6 @@
 #include "game/types/KartDriver.h"
 #include "game/types/clCarObject.h"
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations), and declarations of its functions that other
- * units call (tools/owner_header.py, from the callers' own declarations). */
 struct HSD_LightDesc;
 struct clObjCollChecker;
 struct clJobRunner;

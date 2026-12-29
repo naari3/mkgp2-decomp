@@ -4,17 +4,12 @@
 #include "game/AIItemSlot.h"
 #include "game/types/AIPairRecord.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 extern "C" {
 
 float PseudoRandom_Next(void);
 int PseudoRandom_NextIndex(void);
 }
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 struct PathManager;
 extern struct PathManager *g_pathSystem;

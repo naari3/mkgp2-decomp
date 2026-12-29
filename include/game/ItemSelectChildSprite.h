@@ -12,6 +12,8 @@ struct ItemSelectChildEffect {
     int handles[2];
     std::auto_ptr<clFloatCounter> fade;
     ItemSelectChildEffect();
+    /* fakematch (scheduling): (y, x) and the copies; see
+     * ItemAliasSprite::SetItemPos (ItemSelectChildSprite.cpp). */
     void SetPos(float y_, float x_) {
         float px = x_;
         float py = y_;
@@ -29,6 +31,8 @@ struct ItemSelectChildOverlay {
     std::auto_ptr<clFloatCounter> fade;
     std::auto_ptr<clIntCounter> alpha, pulse;
     ItemSelectChildOverlay();
+    /* fakematch (scheduling): (y, x) and the copies; see
+     * ItemAliasSprite::SetItemPos (ItemSelectChildSprite.cpp). */
     void SetPos(float y_, float x_) {
         float px = x_;
         float py = y_;
@@ -80,7 +84,5 @@ struct ItemSelectChildSprite {
 extern "C" {
 struct ItemAliasSprite;
 }
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 #endif

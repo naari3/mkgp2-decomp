@@ -1,9 +1,6 @@
 #ifndef GAME_FACEEFFECT_H
 #define GAME_FACEEFFECT_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 extern "C" {
 
 int FaceEffect_GetEmblemRes(int slot);
@@ -17,9 +14,6 @@ unsigned char FaceEffect_GetSlotRes(int *outPhoto, int *outName, int *outEmblem,
 unsigned char FaceEffect_IsEmblemId__Fi(int id);
 
 }
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 extern "C" {
 

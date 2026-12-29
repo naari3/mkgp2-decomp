@@ -1,9 +1,6 @@
 #ifndef GAME_MINIGAME_H
 #define GAME_MINIGAME_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 #include "game/types/CoinTable.h"
 
 /* What MiniGame_GetCourseData returns for the MR course (clCGameMR: the
@@ -56,9 +53,6 @@ int MiniGame_GetTimerValue(void);
 union CoinTable *MiniGame_GetCoinTable(void);
 
 }
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 extern "C" {
 

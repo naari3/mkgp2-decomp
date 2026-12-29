@@ -1,9 +1,6 @@
 #ifndef GAME_CLMNSETTING_H
 #define GAME_CLMNSETTING_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 class clInputInterface;
 struct clMnSetting;
 
@@ -15,8 +12,6 @@ void clMnSetting_Destroy(void);
 
 }
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 extern const int g_countdownFrames;
 extern const int g_mnFadeFrames;

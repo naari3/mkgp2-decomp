@@ -7,9 +7,6 @@
  * one clInputJAMMA; callers use it through its interface. */
 struct InputManager;
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 extern "C" {
 
 InputManager *GetInputManager();

@@ -40,8 +40,6 @@ unsigned char SoundMgr_Calc3DParams(unsigned int id, const struct Vec *position,
 
 }
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 extern struct RaceSound *g_raceSound;
 }

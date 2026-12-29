@@ -1,9 +1,6 @@
 #ifndef GAME_PRELOADEFFECTRESOURCES_H
 #define GAME_PRELOADEFFECTRESOURCES_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 /* The effect model sets PreloadEffectResources opens (PreloadItemResources.cpp).
  * 1 to 8 are the cups' own sets, in CUP_* order (WC, RB and YI have none);
  * the race scenes open their cup's set, then FXSET_KART and FXSET_ITEM_HIT.

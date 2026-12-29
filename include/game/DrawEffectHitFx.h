@@ -1,9 +1,6 @@
 #ifndef GAME_DRAWEFFECTHITFX_H
 #define GAME_DRAWEFFECTHITFX_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct DrawEffect;
 
 extern "C" {

@@ -58,8 +58,6 @@ int RaceVoice_OnItemHitWall(struct KartDriver *kart);
 
 }
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 struct PathManager;
 extern struct PathManager *g_raceRankingPathObject;

@@ -48,8 +48,6 @@ void EndScreenFade(unsigned char reset);
 
 }
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 extern unsigned char g_continueAfterGpClear;
 extern unsigned char g_continueAsBattleGuest;

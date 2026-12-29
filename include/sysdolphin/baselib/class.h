@@ -1,9 +1,6 @@
 #ifndef GAME_INCLUDE_SYSDOLPHIN_BASELIB_CLASS_H
 #define GAME_INCLUDE_SYSDOLPHIN_BASELIB_CLASS_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct MObjClassView;
 
 #ifdef __cplusplus

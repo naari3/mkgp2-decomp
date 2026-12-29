@@ -326,7 +326,8 @@ inline void ItemSelectChildSprite::DrawOverlay(unsigned char active) {
 
 /* fakematch (scheduling): (y, x) and the copies through px/py keep the
  * stores in the target's order. natural: SetItemPos(x, y) with
- * `this->x = x; this->y = y;`, which does not match. */
+ * `this->x = x; this->y = y;`. 12-29: either order of the parameters with
+ * either order of the stores, with and without copies; only this one matches. */
 inline void ItemAliasSprite::SetItemPos(float y, float x) {
     float px = x;
     float py = y;

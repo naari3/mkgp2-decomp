@@ -1,9 +1,6 @@
 #ifndef GAME_PLAYSTATS_H
 #define GAME_PLAYSTATS_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 extern "C" {
 
 void PlayStats_CountCardPlay(unsigned char catchUp);

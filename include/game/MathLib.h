@@ -3,9 +3,6 @@
 
 #include "game/types/Vec.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 extern "C" {
 
 float AngleStepForward_OrSnap(float cur, float target, float step);

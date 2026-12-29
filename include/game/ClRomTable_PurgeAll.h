@@ -1,9 +1,6 @@
 #ifndef GAME_CLROMTABLE_PURGEALL_H
 #define GAME_CLROMTABLE_PURGEALL_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 #include "game/types/ClRomEntry.h"
 
 #ifdef __cplusplus

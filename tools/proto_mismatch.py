@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""List prototypes in the owner headers (include/game/*.h written by
-tools/owner_header.py from the callers' own declarations) whose parameter
+"""List prototypes in the headers of units (include/game/*.h) whose parameter
 types differ from the one definition in src/game.
 
   python3 -I tools/proto_mismatch.py
@@ -33,7 +32,6 @@ def norm(params):
     return out
 for h in glob.glob('include/game/*.h'):
     s=open(h,errors='replace').read()
-    if 'owner_header.py' not in s: continue
     for m in re.finditer(r'^([A-Za-z_][\w \*]*?)\b(\w+)\s*\(([^;{)]*)\);',s,re.M):
         n=m.group(2)
         if n not in src or len(src[n])!=1: continue

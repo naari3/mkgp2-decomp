@@ -1,9 +1,6 @@
 #ifndef GAME_BOOTDISPATCHER_H
 #define GAME_BOOTDISPATCHER_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct clCallback;
 
 extern "C" {
@@ -31,8 +28,6 @@ unsigned char BootDeviceCheck_Get(void);
 
 }
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 extern unsigned char g_memoryManagerReady;
 void *BootStateStruct_Get(void);

@@ -1,9 +1,6 @@
 #ifndef GAME_JYUGEMUREVERSEFLAG_H
 #define GAME_JYUGEMUREVERSEFLAG_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct clNormal3D;
 
 /* Lakitu's "reverse" warning sign over the player's kart (0x14 bytes,

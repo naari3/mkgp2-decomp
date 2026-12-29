@@ -1,9 +1,6 @@
 #ifndef GAME_PCBCHECK_H
 #define GAME_PCBCHECK_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct PcbSyncSnapshot;
 struct CommRingEntry;
 struct CommKartSlot;
@@ -44,8 +41,6 @@ struct PcbSyncSnapshot *SyncSlot_GetRecv(void);
 
 }
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 extern unsigned int g_pcbCreditChanged;
 extern unsigned char g_pcbLinkError;

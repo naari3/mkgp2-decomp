@@ -127,7 +127,7 @@ their own line or above their block); every mark is its own reason.
    or a declaration no header has yet. A line goes when the owner header
    takes the name in the definition's form (`tools/owner_header.py use`,
    `tools/data_header.py use`, each includer built against main.dol).
-2. **Fakematch marks, 34** (Pages' count, 12-29 13:50Z; a mark stays until a
+2. **Fakematch marks, 36** (Pages' count, 12-29 13:50Z; a mark stays until a
    natural form matches, docs/matching_rules.md 2026-12-29 13:04Z). `python3 -I
    tools/restoration.py left` lists the files; each comment names the natural
    form that was tried. By kind:
@@ -138,7 +138,7 @@ their own line or above their block); every mark is its own reason.
      RsContinueTaskBT.cpp, clMnCardT01.cpp
    - vertex writes that do not go through the SDK inlines: G2DLoad.cpp,
      DbgMenu.cpp, EnmyFaceEffect.cpp, clEzNamCam2.cpp, TireSprite.cpp
-   - other forms: car.cpp, CollisionFile.cpp, ItemSelectChildSprite.cpp,
+   - other forms: car.cpp, CollisionFile.cpp, ItemSelectChildSprite.cpp (3),
      TextRenderer_Draw.cpp, clFlowBtPlease.cpp, clRsCard.cpp (2),
      clDNStartDino.cpp, clEzNamCam2.cpp, dnBress.cpp, DrawEffectKartFx.cpp,
      EnmyFaceEffect.cpp, LavaSplash.cpp (stand-ins; see above),

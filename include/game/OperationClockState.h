@@ -1,9 +1,6 @@
 #ifndef GAME_OPERATIONCLOCKSTATE_H
 #define GAME_OPERATIONCLOCKSTATE_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 /* The operation clock (g_operationClock, OperationClockState.cpp): times
  * a play in seconds for the play-time statistics (Backup.cpp adds
  * deltaSeconds to the total). */

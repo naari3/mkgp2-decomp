@@ -290,9 +290,6 @@ typedef struct Sci2Card {
     int m_replyTimeout;  /* frames left for the reply (120 after SetState) */
 } Sci2Card;
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct Sci2Card;
 
 extern "C" {

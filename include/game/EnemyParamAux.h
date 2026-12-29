@@ -1,9 +1,6 @@
 #ifndef GAME_ENEMYPARAMAUX_H
 #define GAME_ENEMYPARAMAUX_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 /* An empty class: the instance is made and deleted, nothing reads it. */
 class EnemyParamAux {};
 

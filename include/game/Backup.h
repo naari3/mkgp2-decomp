@@ -3,9 +3,6 @@
 
 #include "game/types/TaEntry.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 extern "C" {
 
 void Backup_PublishShadowCopy(void);

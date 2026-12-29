@@ -156,7 +156,7 @@ def header_text(guard, names):
             return re.sub(r"(?<!struct )(?<!class )\b([A-Za-z_][A-Za-z0-9_]*)(\s*[*&])", rep, s)
         body.append(tagify(ret) + n + tagify(params))
     out = ["#ifndef " + guard, "#define " + guard, "",
-           "/* Declarations of this unit's functions that other units call (written", " * by tools/owner_header.py from the callers' own declarations). */", ""]
+           "/* Declarations of this unit's functions that other units call. */", ""]
     out += ['#include "game/types/%s.h"' % t for t in sorted(incs)]
     out += ["struct %s;" % t for t in sorted(tags)]
     out += ["", "#ifdef __cplusplus", 'extern "C" {', "#endif", ""] + body + ["", "#ifdef __cplusplus", "}", "#endif", "", "#endif /* %s */" % guard, ""]

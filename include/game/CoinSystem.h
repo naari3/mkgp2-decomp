@@ -3,9 +3,6 @@
 
 #include "game/types/KartDriver.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 /* CoinSystem_Init's kind and Coin::mode: which coin the course shows. Only
  * Mario coins count for the card (g_coinsCollectedBySlot); without a valid
  * card the course gets item coins. */
@@ -26,8 +23,6 @@ void CoinSystem_TimedUpdate();
 
 }
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 extern unsigned char g_coinChallengeBonusPending[8];
 extern int g_coinsCollectedBySlot[4];

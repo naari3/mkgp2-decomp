@@ -1,10 +1,6 @@
 #ifndef GAME_CLITEMBOX_H
 #define GAME_CLITEMBOX_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
 /* The three materials the item boxes are drawn in, one pass each
  * (clItemBoxManager::Draw_Inner). */
 enum ItemBoxChannel {

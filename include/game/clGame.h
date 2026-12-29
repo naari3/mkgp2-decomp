@@ -7,9 +7,6 @@
 #include "game/types/RankEntry.h"
 #include "game/types/CourseObject.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct KartModelFiles;
 struct CharacterData;
 struct KartDriver;
@@ -71,8 +68,6 @@ int RaceSlot_FillRandomCpus(int, int, int);
 
 }
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 extern unsigned char g_allCupsComplete[3];
 extern unsigned char g_autoAccelerate;
@@ -131,8 +126,6 @@ extern "C++" { class clGame; }
 class clGame;
 extern "C" clGame *clGame_GetOrCreate(void);
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 extern float g_pcbSendInfoValue;
 extern unsigned char g_pcbSendHeadFlag2;
@@ -146,9 +139,6 @@ extern struct clCamera *g_courseScene3D;
 extern unsigned char g_lakituDropStarted;
 extern int g_battleRouletteCounter;
 }
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 extern "C" {
 
@@ -164,12 +154,6 @@ unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index);
 struct RankEntry *RaceResult_GetRankEntry(int i);
 
 }
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 extern "C" {
 

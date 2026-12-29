@@ -10,9 +10,6 @@ extern "C" {
 void DisplayBuffers_Reset(void);
 }
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 extern "C" {
 
 TEXPalette *DisplayBuffer_GetByIndex(int index);

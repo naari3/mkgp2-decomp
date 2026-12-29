@@ -53,12 +53,6 @@ static inline int PathCursor_Wrap(PathCursor *path, int delta)
     return index;
 }
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct Waypoint;
 
 extern "C" {
