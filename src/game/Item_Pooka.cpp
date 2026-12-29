@@ -209,10 +209,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[1] = 0;
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
-            if (self->sprite.state == SPRITE_ANIM_DONE) {
-                self->StartSpriteAnim(2);
-                self->subStep++;
-            }
+            self->StartAnimAfter(2);
             break;
         case ITEM_CHASE_RUN:
             self->AccelForClass(12.0f, 17.0f);

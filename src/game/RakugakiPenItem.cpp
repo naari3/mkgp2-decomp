@@ -174,10 +174,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         item->EaseScale(1.0f);
         switch (item->CheckCollision()) {
         case ITEMCOLL_HIT:
-            Item_SayHit(item, work->driver);
-            work->target = ItemTracker_GetTargetKart(item);
-            item->DispatchHit(0, 0, 0);
-            item->HitOffAndReact(ITEM_REACT_HIT_KART);
+            item->HitKart(work);
             return;
         case ITEMCOLL_BLOCKED:
             Item_SayBlocked(item, work->driver);
@@ -362,10 +359,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             break;
         }
         case RAKUGAKI_BEGIN:
-            if (item->sprite.state == SPRITE_ANIM_DONE) {
-                item->StartSpriteAnim(5);
-                item->subStep++;
-            }
+            item->StartAnimAfter(5);
             break;
         case RAKUGAKI_SCRIBBLE:
             if (item->sprite.state == SPRITE_ANIM_DONE) {

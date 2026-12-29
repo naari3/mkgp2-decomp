@@ -369,9 +369,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 return;
             }
         }
-        if (w->timers[0] == 0) {
-            self->HitOffAndReact(ITEM_REACT_TIMEOUT);
-        }
+        self->TimeOut(w->timers[0]);
         break;
     }
 }

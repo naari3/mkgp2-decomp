@@ -158,10 +158,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             sub->timers[1] = 0;
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
-            if (self->sprite.state == SPRITE_ANIM_DONE) {
-                self->StartSpriteAnim(1);
-                self->subStep++;
-            }
+            self->StartAnimAfter(1);
             break;
         case ITEM_CHASE_RUN:
             self->AccelClampVelocity((g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
@@ -174,10 +171,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
         self->EaseScale(1.0f);
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
-            sub->target = ItemTracker_GetTargetKart(self);
-            self->DispatchHit(0, 0, 0);
-            self->HitOffAndReact(ITEM_REACT_HIT_KART);
+            self->HitKart(sub);
             return;
         case ITEMCOLL_BLOCKED:
             Item_SayBlocked(self, sub->driver);

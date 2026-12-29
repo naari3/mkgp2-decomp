@@ -211,9 +211,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        if (w->timers[0] == 0) {
-            self->HitOffAndReact(ITEM_REACT_TIMEOUT);
-        }
+        self->TimeOut(w->timers[0]);
         break;
     }
 }

@@ -210,9 +210,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        if (sub->timers[0] == 0) {
-            self->HitOffAndReact(ITEM_REACT_TIMEOUT);
-        }
+        self->TimeOut(sub->timers[0]);
         break;
     }
 }

@@ -179,9 +179,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->HitOffAndReact(ITEM_REACT_LANDED);
             return;
         }
-        if (sub->timers[0] == 0) {
-            self->HitOffAndReact(ITEM_REACT_TIMEOUT);
-        }
+        self->TimeOut(sub->timers[0]);
         break;
     }
 }

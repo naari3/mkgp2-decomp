@@ -169,10 +169,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
         item->EaseScale(3.0f);
         switch (item->CheckCollision()) {
         case ITEMCOLL_HIT:
-            Item_SayHit(item, state->driver);
-            state->target = ItemTracker_GetTargetKart(item);
-            item->DispatchHit(0, 0, 0);
-            item->HitOffAndReact(ITEM_REACT_HIT_KART);
+            item->HitKart(state);
             return;
         case ITEMCOLL_BLOCKED:
             Item_SayBlocked(item, state->driver);
@@ -217,9 +214,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             item->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        if (state->timers[0] == 0) {
-            item->HitOffAndReact(ITEM_REACT_TIMEOUT);
-        }
+        item->TimeOut(state->timers[0]);
         break;
     }
 }

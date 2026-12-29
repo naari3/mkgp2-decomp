@@ -64,6 +64,14 @@ inline void ItemObject::TimeOutChase(unsigned int &timer)
     }
 }
 
+/* The item gives up once its time has run out. */
+inline void ItemObject::TimeOut(unsigned int &timer)
+{
+    if (timer == 0) {
+        HitOffAndReact(ITEM_REACT_TIMEOUT);
+    }
+}
+
 /* Something struck the item: react to another item or to a kart. */
 inline void ItemObject::ReactToHit()
 {

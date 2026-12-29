@@ -146,10 +146,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
-            if (self->sprite.state == SPRITE_ANIM_DONE) {
-                self->StartSpriteAnim(1);
-                self->subStep++;
-            }
+            self->StartAnimAfter(1);
             break;
         case ITEM_CHASE_RUN:
             self->AccelForClass(17.0f, 22.0f);

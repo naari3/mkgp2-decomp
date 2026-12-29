@@ -197,10 +197,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             w->timers[1] = 0;
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
-            if (self->sprite.state == SPRITE_ANIM_DONE) {
-                self->StartSpriteAnim(2);
-                self->subStep++;
-            }
+            self->StartAnimAfter(2);
             break;
         case ITEM_CHASE_RUN:
             self->AccelForClass(17.0f, 22.0f);

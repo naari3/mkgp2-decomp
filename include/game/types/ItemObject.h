@@ -134,6 +134,8 @@ struct ItemObject {
     void HitOffAndReact(int mode);
     void StopAndReact(int reaction);
     void TimeOutChase(unsigned int &timer);
+    void TimeOut(unsigned int &timer);
+    template <class Work> void HitKart(Work *&work);
     void ReactToHit();
     void ReactToHitStopping();
     void HitOffKeepTarget(struct KartDriver **target);
@@ -174,6 +176,7 @@ struct ItemObject {
     void DropAndFade(float *height, float scale, float targetHeight);
     /* game/ItemSpriteAnim.h */
     void StartSpriteAnim(int anim);
+    void StartAnimAfter(int anim);
     /* game/ItemSpriteInline.h */
     void BeginFadeIn();
     void ShowFadingIn();
