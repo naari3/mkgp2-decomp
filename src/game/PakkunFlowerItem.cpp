@@ -35,10 +35,6 @@
 #include "game/KartPosition.h"
 
 /* The pakkun flower tick addresses its joints relative to this table. */
-const PaceKey g_pakkunHandPaceKeys = {
-    { 0.0f, 25.0f, 40.0f, 60.0f },
-    { 1.0f, 0.8f, 1.2f, 1.0f }
-};
 
 /* Defined below. */
 void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork *work);
@@ -285,7 +281,10 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
         case PAKKUN_GROW:
             if (w->hand != 0) {
                 float x = w->hand->sprite.frame;
-                PaceKey k = g_pakkunHandPaceKeys;
+                PaceKey k = {
+                    { 0.0f, 25.0f, 40.0f, 60.0f },
+                    { 1.0f, 0.8f, 1.2f, 1.0f }
+                };
                 k.Eval(x, &w->pace);
                 if (w->hand->sprite.state == SPRITE_ANIM_DONE) {
                     w->timers[0] = 0;

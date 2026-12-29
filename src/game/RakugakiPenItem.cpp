@@ -44,8 +44,6 @@
 #include "game/Lerp.h"
 
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
-static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
-static const Vec sRenderRotation = { 0.0f, DEG_TO_RAD(90.0f), 0.0f };
 
 /* Defined below. */
 void Item_RakugakiPen_BoundToVictim(ItemObject *, ItemWorkCommon *);
@@ -129,8 +127,8 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             item->scale = 0.6f;
             item->subStep++;
         case ITEM_STEP_RUN: {
-            Vec renderRot = sRenderRotation;
-            Vec renderPos = sRenderOffset;
+            Vec renderPos = { 13.0f, 0.2f, 0.0f };
+            Vec renderRot = { 0.0f, DEG_TO_RAD(90.0f), 0.0f };
             item->HoldInHandEuler(renderPos, renderRot, ITEMHOLD_FADE_IN, 1.0f);
             Item_HideInFirstPerson(item, work->driver);
             switch (work->launch) {

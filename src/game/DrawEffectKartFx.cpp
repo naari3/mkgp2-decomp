@@ -3563,7 +3563,6 @@ void KartFx_Curse_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-const PhaseTable g_wheelSpawnPhases = { { 0.0f, DEG_TO_RAD(270.0f), DEG_TO_RAD(90.0f), DEG_TO_RAD(180.0f) } };
 
 /* Parent of two wheel children (Effect_Kakukaku_SpawnChildren), one per rear
  * wheel. It fades in while the driver has ITEMFX_DEKATIBI_TIYA or
@@ -3625,7 +3624,7 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
             } else {
                 KartDriver_GetJointPosition(&wheel, d->driver, KARTJOINT_TIRE_RR);
             }
-            PhaseTable offs = g_wheelSpawnPhases;
+            PhaseTable offs = { { 0.0f, DEG_TO_RAD(270.0f), DEG_TO_RAD(90.0f), DEG_TO_RAD(180.0f) } };
             float k = 0.8f * ((1.0f + sinf(Angle_Wrap(d->kakukaku.angle + offs.v[i]))) / 2.0f) + 0.2f;
             if (self->slot.visible) {
                 d->children[i]->Kakukaku_FollowItem(wheel, 0.9f, self->slot.alpha * k);

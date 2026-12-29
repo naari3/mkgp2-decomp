@@ -219,11 +219,6 @@ struct Carrots {
     signed char gone[3];   /* 0x44 */
     int se;                /* 0x48 */
 };
-struct RibbonPts { Vec p[8]; };
-struct RibbonSigns { int s[8][2]; };
-struct RibbonF4 { float v[4]; };
-struct RibbonUvIdx { int i[4][2]; };
-extern "C" unsigned int __cvt_fp2unsigned(float f); /* compiler runtime helper, no header */
 static int Ribbon_GetKind(int id) {
     switch (id) {
     case RES_CP_FACE_MARIO:
@@ -726,66 +721,44 @@ void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self) {
                                                                     self, at.x, at.y, at.z, 0.0f);
 }
 
-/* Effect_OjamaFrameBoard_Draw's tables (copied into locals): panel corners
- * (back then front), the corner signs, two zeroed scratch rows and the uv
- * corners. */
-static const RibbonPts sRibbonPts = {{
-    {-1.61452f, 1.54501f, 0.28736f},
-    {1.58029f, 1.54501f, 0.28736f},
-    {1.58029f, 5.03625f, 0.28736f},
-    {-1.61452f, 5.03625f, 0.28736f},
-    {-1.61452f, 1.54501f, 0.087359995f},
-    {1.58029f, 1.54501f, 0.087359995f},
-    {1.58029f, 5.03625f, 0.087359995f},
-    {-1.61452f, 5.03625f, 0.087359995f}
-}};
-static const RibbonSigns sRibbonSigns = {{{-1, -1}, {1, -1}, {1, 1}, {-1, 1}, {-1, -1}, {1, -1}, {1, 1}, {-1, 1}}};
-static const RibbonF4 sRibbonDims = {{0.0f, 0.0f, 0.0f, 0.0f}};
-static const RibbonF4 sRibbonCtr = {{0.0f, 0.0f, 0.0f, 0.0f}};
-static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
-
 /* Draws the ojama frame's board. It sets up a one-texture, vertex-colour GX
  * pass, then draws the back panel (work.handle[1], the line sprite) and the
  * front picture (work.handle[0], the name sprite) as quads through the
  * effect's transposed world matrix. Front sprites outside Ribbon_GetKind's
- * kind 0 are rebuilt from the texture's own size, centred on the panel. Its
- * tables are file statics, which the compiler reads from the first static
- * object of .rodata (the speed table) plus an offset.
+ * kind 0 are rebuilt from the texture's own size, centred on the panel.
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */
 void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
     if (SpriteFx_SetupGX()) {
-        Vec pts[8];
         float m[4][4];
-        int signs[8][2];
-        Vec out[4];
-        int uvIdx[4][2];
-        float dims[4];
-        float ctr[4];
-        float uv0[2][2];
-        Vec v;
-        Vec p;
-        float uv1[2][2];
-
-        /* A 64-bit mask: GC/1.3.2 then loads -0x100 and ORs it (li, or)
-         * instead of oris/ori. */
-        int color = (int)(__cvt_fp2unsigned(255.0f * self->slot.alpha) | 0xFFFFFFFFFFFFFF00LL);
+        unsigned int color = 0xFFFFFF00 | (unsigned int)(255.0f * self->slot.alpha);
         Mtx_TransposeToMtx44(m, self->slot.mtx);
-        *(RibbonPts *)pts = sRibbonPts;
-        *(RibbonSigns *)signs = sRibbonSigns;
-        *(RibbonF4 *)dims = sRibbonDims;
+        Vec pts[8] = {
+            {-1.61452f, 1.54501f, 0.28736f},
+            {1.58029f, 1.54501f, 0.28736f},
+            {1.58029f, 5.03625f, 0.28736f},
+            {-1.61452f, 5.03625f, 0.28736f},
+            {-1.61452f, 1.54501f, 0.087359995f},
+            {1.58029f, 1.54501f, 0.087359995f},
+            {1.58029f, 5.03625f, 0.087359995f},
+            {-1.61452f, 5.03625f, 0.087359995f}
+        };
+        int signs[8][2] = {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}, {-1, -1}, {1, -1}, {1, 1}, {-1, 1}};
+        float dims[4] = {0.0f, 0.0f, 0.0f, 0.0f};
         dims[0] = Math_FAbs(pts[0].x - pts[1].x);
         dims[1] = Math_FAbs(pts[1].y - pts[2].y);
         dims[2] = Math_FAbs(pts[4].x - pts[5].x);
         dims[3] = Math_FAbs(pts[5].y - pts[6].y);
-        *(RibbonF4 *)ctr = sRibbonCtr;
+        float ctr[4] = {0.0f, 0.0f, 0.0f, 0.0f};
         ctr[0] = (pts[0].x + pts[1].x) / 2.0f;
         ctr[1] = (pts[1].y + pts[2].y) / 2.0f;
         ctr[2] = (pts[4].x + pts[5].x) / 2.0f;
         ctr[3] = (pts[5].y + pts[6].y) / 2.0f;
-        *(RibbonUvIdx *)uvIdx = sRibbonUvIdx;
-
+        float uv0[2][2];
+        Vec out[4];
+        int uvIdx[4][2] = {{0, 1}, {1, 1}, {1, 0}, {0, 0}};
+        Vec v;
         if (self->work.handle[1] != -1) {
             if (!Resource_LoadTexUV(self->work.handle[1], uv0[0])) {
                 return;
@@ -808,6 +781,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                     Mtx44_TransformVec3(&out[i], m, pts[i]);
                 }
             } else {
+                Vec p;
                 float sx;
                 float sy;
                 float h;
@@ -843,6 +817,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                 }
             }
 
+            float uv1[2][2];
             if (!Resource_LoadTexUV(self->work.handle[0], uv1[0])) {
                 return;
             }

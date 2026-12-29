@@ -38,7 +38,6 @@
 #include "game/DrawEffectFreeInline.h"
 
 /* The part model's base scale; the anim keys below scale it per axis. */
-static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 
 struct BurstPos {
     Vec v[6];
@@ -149,7 +148,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         } else {
             w->frame = 0.0f;
         }
-        Vec scale = sKartPartBaseScale;
+        Vec scale = { 1.0f, 1.0f, 1.0f };
         for (int j = 0; j < 3; j++) {
             KartPartScaleKeys *key = &g_kartPartScaleKeys[j];
             float *out = &(&scale.x)[j];

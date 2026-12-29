@@ -37,7 +37,6 @@
 #include "game/RandAngleInline.h"
 struct PieReturnTable { float value[11]; };
 extern "C" {
-extern const PieReturnTable g_gabyouReturnRadius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
 
 /* The flight / lock-on state machine. Vec value arguments use the native
  * C++ ABI and compiler-owned copies. */
@@ -438,7 +437,7 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
     }
     case ITEM_STEP_RUN: break;
     }
-    PieReturnTable radius = g_gabyouReturnRadius;
+    PieReturnTable radius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
     Vec3_Scale((1.0f / Vec3_Magnitude(&context->anchor)) *
         radius.value[context->target->GetCharaIndex()], &context->anchor, &context->anchor);
     if (context->timers[0] == 0) {

@@ -42,7 +42,6 @@
 #include "game/KartPosition.h"
 #include "game/Lerp.h"
 
-static const Vec sScaleInit = { 1.0f, 1.0f, 1.0f };
 
 /* The laughing bag (ITEM_WARAI_BUKURO, it_j_01_waraibukuro.dat). Held until
  * used, then thrown and flying for 300 frames (Item_WaraiBukuro_HeldThrown).
@@ -122,7 +121,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     }
     Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    Vec scale = sScaleInit;
+    Vec scale = { 1.0f, 1.0f, 1.0f };
     if (self->sprite.anim == 1) {
         x = 680.0f + self->sprite.frame;
         for (int i = 0; i < 2; i++) {

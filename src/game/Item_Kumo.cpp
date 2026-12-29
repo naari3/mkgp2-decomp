@@ -57,15 +57,6 @@ struct VecCurve5 {
 };
 
 /* .rodata 0x80331698..0x80331BD8, after the shared speed table. */
-static const Vec sFollowOffset = { 0.0f, 25.0f, 5.0f };
-static const ScalarCurve4 sGrowCurve = { { 0.0f, 10.0f, 20.0f, 30.0f }, { 1.0f, 0.5f, 1.4f, 1.0f } };
-static const VecCurve5 sWobbleCurve = {
-    { 0.0f, 8.0f, 15.0f, 23.0f, 30.0f },
-    { 1.0f, 1.3458f, 1.7f, 1.8f, 2.0f },
-    { 1.0f, 0.8496f, 1.1158f, 0.9f, 1.0f },
-    { 1.0f, 1.0817f, 0.9843f, 0.984f, 1.0f },
-};
-static const Vec sWobbleScaleInit = { 1.0f, 1.0f, 1.0f };
 
 /* Defined below. */
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub);
@@ -460,7 +451,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
 
     Vec kartPos;
     Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
-    Vec offset = sFollowOffset;
+    Vec offset = { 0.0f, 25.0f, 5.0f };
     Vec *camera = &g_drawEffectCamera.eye;
     Vec2_RotateY(&offset, &offset, Vec3_HorizontalYawTo(&kartPos, camera));
     Vec target;
@@ -476,9 +467,14 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         Item_StartSpriteAnim(self, 0);
     }
 
-    ScalarCurve4 curveA = sGrowCurve;
-    VecCurve5 curveB = sWobbleCurve;
-    Vec scaleB = sWobbleScaleInit;
+    ScalarCurve4 curveA = { { 0.0f, 10.0f, 20.0f, 30.0f }, { 1.0f, 0.5f, 1.4f, 1.0f } };
+    VecCurve5 curveB = {
+        { 0.0f, 8.0f, 15.0f, 23.0f, 30.0f },
+        { 1.0f, 1.3458f, 1.7f, 1.8f, 2.0f },
+        { 1.0f, 0.8496f, 1.1158f, 0.9f, 1.0f },
+        { 1.0f, 1.0817f, 0.9843f, 0.984f, 1.0f },
+    };
+    Vec scaleB = { 1.0f, 1.0f, 1.0f };
     float scaleA = 1.0f;
     if (self->sprite.anim == 3) {
         float x = self->sprite.frame;
