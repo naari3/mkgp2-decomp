@@ -75,6 +75,7 @@ public:
     void UpdateSpecial(unsigned char draw, float px, float py);
     void Dummy(unsigned char draw);
     void Update(unsigned char draw);
+    void SetPos(float px, float py) { x = px; y = py; }
     void UpdateIcon(unsigned char draw, float px, float py);
 
     void UpdateSprites(unsigned char draw, float px, float py) {

@@ -24,6 +24,7 @@ public:
     clFaceRank(KartDriver *, int);
     void Draw();
     void HideFaceRank();
+    void SetPos(float px, float py) { x = px; y = py; }
 };
 extern "C" {
 extern const Vec2 g_faceRankHudPos[2];
