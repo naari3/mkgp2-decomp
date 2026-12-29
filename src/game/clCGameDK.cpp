@@ -152,7 +152,7 @@ inline KartDriver *clCGameDK::GetRender() {
     return car->GetDriver();
 }
 
-/* Shows count shown (at most 99) in the counter's two digit icons, the tens
+/* Shows `shown` (at most 99) in the counter's two digit icons, the tens
  * blank below 10. */
 inline void IconSet::SetCounter(int shown) {
     if (shown > 99) {
