@@ -37,15 +37,16 @@ static float ChildLineScale(float inverseLength, float offset, float childScale,
     return factor * offset;
 }
 
-/* per child: three times, three scales, three alphas (as
- * Effect_BazookaBlast_Update's) */
+/* One curve per child. */
 DustCurve g_dustBurstCurves[4] = {
-    { { 0.0f, 2.0f, 5.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f } },
-    { { 2.0f, 7.0f, 11.0f, 0.0f, 1.0f, 2.0f, 0.0f, 1.0f, 0.0f } },
-    { { 5.0f, 7.0f, 11.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f } },
-    { { 2.0f, 7.0f, 11.0f, 0.0f, 1.0f, 2.0f, 0.0f, 0.6f, 0.0f } }
+    { { 0.0f, 2.0f, 5.0f }, { 0.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 0.0f } },
+    { { 2.0f, 7.0f, 11.0f }, { 0.0f, 1.0f, 2.0f }, { 0.0f, 1.0f, 0.0f } },
+    { { 5.0f, 7.0f, 11.0f }, { 0.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 0.0f } },
+    { { 2.0f, 7.0f, 11.0f }, { 0.0f, 1.0f, 2.0f }, { 0.0f, 0.6f, 0.0f } }
 };
 
+/* One segment of a curve: row points at its start time in the DustCurve, so
+ * the sizes are at row[3] and row[4], the alphas at row[6] and row[7]. */
 static void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
     if (row[0] <= phase && phase < row[1]) {
         float ratio = phase - row[0];
@@ -62,9 +63,9 @@ static void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
 inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
                                const DustCurve *curve, const Vec *globalPosition) {
     if (group->children[i]) {
-        if (curve->values[0] <= group->clock.time && group->clock.time < curve->values[2]) {
+        if (curve->times[0] <= group->clock.time && group->clock.time < curve->times[2]) {
             for (int stage = 0; stage < 2; ++stage) {
-                ApplyDustStage(&group->children[i], curve->values + stage, group->clock.time);
+                ApplyDustStage(&group->children[i], &curve->times[stage], group->clock.time);
             }
         } else {
             group->children[i]->scale = 0.0f;
