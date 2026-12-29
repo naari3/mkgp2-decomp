@@ -357,10 +357,7 @@ clGameTimeAttack::~clGameTimeAttack()
     delete environment;
     delete g_taItemIcon;
     ProcessSystemTick("map free!");
-    if (g_taShadowLight != 0) {
-        HsdRef_Unref(g_taShadowLight);
-        g_taShadowLight = 0;
-    }
+    Race_FreeShadowLight(g_taShadowLight);
     Race_FreeObjects();
     lakitu = 0;
     jyugemuFlag = 0;

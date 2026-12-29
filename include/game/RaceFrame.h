@@ -18,6 +18,7 @@
 #include "game/CourseEnvironment.h"
 #include "game/DrawManagerFrame.h"
 #include "game/DrawEffectPoolFns.h"
+#include "game/HsdRefInline.h"
 #include "game/HudManager.h"
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
@@ -208,6 +209,22 @@ static inline void Race_StartLapCounters() {
     clRankLog *stats = teSingleton<clRankLog>::GetInstance();
     if (stats != 0) {
         stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
+    }
+}
+
+/* Notes the result of this cabinet's player for the titles. */
+static inline void Race_NoteResult() {
+    clRankLog *stats = teSingleton<clRankLog>::GetInstance();
+    if (stats != 0) {
+        stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
+    }
+}
+
+/* Lets go of the race's shadow light. */
+static inline void Race_FreeShadowLight(HSD_LObj *&light) {
+    if (light != 0) {
+        HsdRef_Unref(light);
+        light = 0;
     }
 }
 

@@ -454,10 +454,7 @@ clGameBattle::~clGameBattle() {
         if (camera) delete camera;
         delete environment;
         ProcessSystemTick("car shadow free!");
-        if (g_vsShadowLight) {
-            HsdRef_Unref(g_vsShadowLight);
-            g_vsShadowLight = 0;
-        }
+    Race_FreeShadowLight(g_vsShadowLight);
         Race_FreeObjects();
         lakitu = 0;
         flag = 0;
@@ -978,20 +975,14 @@ int clGameBattle::Update()
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             g_vsFramesSinceFinish++;
-            stats = teSingleton<clRankLog>::GetInstance();
-            if (stats != 0) {
-                stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
-            }
+            Race_NoteResult();
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
                 lapBanner->TriggerBannerAnim();
             } else {
                 RaceSound_OnLap();
             }
-            stats = teSingleton<clRankLog>::GetInstance();
-            if (stats != 0) {
-                stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
-            }
+            Race_StartLapCounters();
             g_lapChangePending = 0;
         }
     } else if (g_vsFramesSinceFinish != 0) {

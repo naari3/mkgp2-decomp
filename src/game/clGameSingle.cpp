@@ -601,10 +601,7 @@ int clGameSingle::Update() {
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             g_raceEndExitTimer++;
-            clRankLog *stats = teSingleton<clRankLog>::GetInstance();
-            if (stats != 0) {
-                stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
-            }
+            Race_NoteResult();
         } else if (g_lapChangePending) {
             Race_AnnounceLap(lapBanner);
             Race_StartLapCounters();
