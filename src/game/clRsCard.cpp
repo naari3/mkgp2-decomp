@@ -78,6 +78,8 @@ struct clRsCard : clSceneInterface {
     virtual void Draw();
     void RewriteOldCard();
     void Result();
+    void SetTimer(int result);
+    void CloseTimerTasks();
     void Name();
     void Select();
     void Initial();
@@ -390,6 +392,27 @@ void clRsCard::Initial() {
     }
 }
 
+/* Closes the prompt's handle and pedal and removes its timer. */
+inline void clRsCard::CloseTimerTasks() {
+    clMnTaskInterface *task = list->Find(TASK_HANDLE);
+    if (task) {
+        task->CloseHandleTask();
+    }
+    list->Kill(TASK_TIMER);
+    task = list->Find(TASK_PEDAL);
+    if (task) {
+        task->ClosePedalTask();
+    }
+}
+
+/* Shows result on the prompt's timer. */
+inline void clRsCard::SetTimer(int result) {
+    clMnTaskInterface *task = list->Find(TASK_TIMER);
+    if (task) {
+        task->SetTaskTimer(result);
+    }
+}
+
 /* While the buy offer runs, follows its cursor and timer; once it closes,
  * goes on to the name entry when the player bought a card, else closes. */
 void clRsCard::Select() {
@@ -397,20 +420,9 @@ void clRsCard::Select() {
     if (task) {
         selection = dynamic_cast<clMnCardT01 *>(task)->cursor;
         int result = dynamic_cast<clMnCardT01 *>(task)->timer;
-        task = list->Find(TASK_TIMER);
-        if (task) {
-            task->SetTaskTimer(result);
-        }
+        SetTimer(result);
     } else {
-        task = list->Find(TASK_HANDLE);
-        if (task) {
-            task->CloseHandleTask();
-        }
-        list->Kill(TASK_TIMER);
-        task = list->Find(TASK_PEDAL);
-        if (task) {
-            task->ClosePedalTask();
-        }
+        CloseTimerTasks();
         list->Kill(TASK_SELECT);
         PlayStats_CountCardPlay(1);
         if (selection == 0) {
@@ -444,20 +456,9 @@ void clRsCard::Result() {
     if (task) {
         selection = dynamic_cast<clMnCardRenew *>(task)->cursor;
         int result = dynamic_cast<clMnCardRenew *>(task)->timer;
-        task = list->Find(TASK_TIMER);
-        if (task) {
-            task->SetTaskTimer(result);
-        }
+        SetTimer(result);
     } else {
-        task = list->Find(TASK_HANDLE);
-        if (task) {
-            task->CloseHandleTask();
-        }
-        list->Kill(TASK_TIMER);
-        task = list->Find(TASK_PEDAL);
-        if (task) {
-            task->ClosePedalTask();
-        }
+        CloseTimerTasks();
         if (selection == 0) {
             StartPrint();
         } else if (g_playerData.cardState == CARDVER_CURRENT) {

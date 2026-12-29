@@ -141,6 +141,8 @@ public:
     void Update();
     void Start(int item);
     void FadeInAndHold();
+    void HoldPicture();
+    void Settle(float shrink, float turn);
     void FadeIn();
 
     void FadeOutSlow();

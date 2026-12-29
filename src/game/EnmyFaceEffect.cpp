@@ -271,6 +271,24 @@ inline void clEFacePolyEffect::FadeInAndHold() {
     }
 }
 
+inline void clEFacePolyEffect::HoldPicture() {
+    if (++timer >= 600) {
+        state = ITEMFACE_FADE_OUT;
+        timer = 0;
+    }
+}
+
+/* The end of every dropped picture's bounce: shrinks to its size and tips
+ * back to level. */
+inline void clEFacePolyEffect::Settle(float shrink, float turn) {
+    if (scale > 1.0f) {
+        scale -= shrink;
+    }
+    if (rot.x < 0.0f) {
+        rot.x += turn;
+    }
+}
+
 /* One frame of the face animation. The pictures fade in, stay 600 frames and go. */
 void clEFacePolyEffect::Update() {
     switch (type) {
@@ -306,10 +324,7 @@ void clEFacePolyEffect::Update() {
             FadeInAndHold();
             break;
         case ITEMFACE_HOLD:
-            if (++timer >= 600) {
-                state = ITEMFACE_FADE_OUT;
-                timer = 0;
-            }
+            HoldPicture();
             break;
         case ITEMFACE_FADE_OUT:
             FadeOutSlow();
@@ -330,10 +345,7 @@ void clEFacePolyEffect::Update() {
             FadeInAndHold();
             break;
         case ITEMFACE_HOLD:
-            if (++timer >= 600) {
-                state = ITEMFACE_FADE_OUT;
-                timer = 0;
-            }
+            HoldPicture();
             break;
         case ITEMFACE_FADE_OUT:
             FadeOutFast();
@@ -421,10 +433,7 @@ void clEFacePolyEffect::Update() {
             FadeInAndHold();
             break;
         case ITEMFACE_HOLD:
-            if (++timer >= 600) {
-                state = ITEMFACE_FADE_OUT;
-                timer = 0;
-            }
+            HoldPicture();
             break;
         case ITEMFACE_FADE_OUT:
             alpha = 0.0f;
@@ -474,12 +483,7 @@ void clEFacePolyEffect::UpdDrop() {
         }
         break;
     case FACEDROP_SETTLE:
-        if (scale > 1.0f) {
-            scale -= 0.1f;
-        }
-        if (rot.x < 0.0f) {
-            rot.x += 8.0f;
-        }
+        Settle(0.1f, 8.0f);
         if (scale <= 1.0f && rot.x >= 0.0f) {
             scale = 1.0f;
             rot.x = 0.0f;
@@ -541,12 +545,7 @@ void clEFacePolyEffect::UpdBounce() {
         }
         break;
     case FACEFLIP_SETTLE:
-        if (scale > 1.0f) {
-            scale -= 0.1f;
-        }
-        if (rot.x < 0.0f) {
-            rot.x += 8.0f;
-        }
+        Settle(0.1f, 8.0f);
         if (scale <= 1.0f && rot.x >= 0.0f) {
             scale = 1.0f;
             rot.x = 0.0f;
@@ -654,12 +653,7 @@ void clEFacePolyEffect::UpdStar() {
         }
         break;
     case FACESTAR_SETTLE:
-        if (scale > 1.0f) {
-            scale -= 0.05f;
-        }
-        if (rot.x < 0.0f) {
-            rot.x += 6.0f;
-        }
+        Settle(0.05f, 6.0f);
         if (scale <= 1.0f && rot.x >= 0.0f) {
             scale = 1.0f;
             rot.x = 0.0f;
@@ -702,12 +696,7 @@ void clEFacePolyEffect::UpdBanana() {
         }
         break;
     case BANANAFACE_SETTLE:
-        if (scale > 1.0f) {
-            scale -= 0.05f;
-        }
-        if (rot.x < 0.0f) {
-            rot.x += 6.0f;
-        }
+        Settle(0.05f, 6.0f);
         if (scale <= 1.0f && rot.x >= 0.0f) {
             scale = 1.0f;
             rot.x = 0.0f;
@@ -750,12 +739,7 @@ void clEFacePolyEffect::UpdWobble() {
         }
         break;
     case WOBBLEFACE_SETTLE:
-        if (scale > 1.0f) {
-            scale -= 0.1f;
-        }
-        if (rot.x < 0.0f) {
-            rot.x += 8.0f;
-        }
+        Settle(0.1f, 8.0f);
         if (scale <= 1.0f && rot.x >= 0.0f) {
             scale = 1.0f;
             rot.x = 0.0f;
