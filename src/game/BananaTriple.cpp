@@ -197,7 +197,7 @@ static void BananaTriple_SetIdleAnim(ItemObject *self) {
 enum BananaThrownSubStep {
     BANANA_SHOT_FLY = 1, /* from the banana cannon's second hit: homes for 300 frames */
     BANANA_FALL = 2,
-    BANANA_ON_GROUND = 3 /* lies there for 900 frames */
+    BANANA_ON_GROUND = 3 /* lies there until the item-hit registry drops it */
 };
 
 /* Banana variants 0x32..0x36 while held on the kart (ITEM_STEP_HELD) and

@@ -93,8 +93,8 @@ void Item_Tick_Explosion(ItemObject *self) {
  * ITEM_ENRAKU, ITEM_KINOKO_NO_KONA and ITEM_ONARA turn into
  * (g_itemAliasTable): the smoke cloud; it spawns the item smoke effect
  * (Effect_ItemSmokeSwarm_Update), hovers about 10 units over the ground
- * for 900 frames and registers as a hit area; ITEM_ONARA_HIT also drifts
- * with the driver's kart. */
+ * until the item-hit registry drops it, and is a hit area; ITEM_ONARA_HIT
+ * also drifts with the driver's kart. */
 void Item_Tick_SmokeCloud(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     Vec t;
