@@ -900,6 +900,19 @@ unsigned char CommBroadcast_GetKartLap(int kart)
     return CommBroadcast_CurrentEntry()->lap[kart];
 }
 
+/* Takes a cabinet's entry press and credit change once. */
+static void TakeTimerEvents(int i, unsigned char *truncate, unsigned char *reset)
+{
+    if (g_pcbLinkSlots[i].hdr.bytes.state.entryPressed == 1) {
+        g_pcbLinkSlots[i].hdr.bytes.state.entryPressed = 0;
+        *truncate = 1;
+    }
+    if (g_pcbLinkSlots[i].hdr.bytes.state.creditChanged == 1) {
+        g_pcbLinkSlots[i].hdr.bytes.state.creditChanged = 0;
+        *reset = 1;
+    }
+}
+
 /* The entry wait of the cabinets with role 1: counts down the shared
  * 15-second entry timer (g_pcbSyncPhaseTimers[0]) into the sync table of
  * each of them, cut to whole seconds when one presses entry and restarted
@@ -920,14 +933,7 @@ int PCBComm_UpdateSyncPhase1(void)
             if (first == -1) first = i;
             g_pcbSyncPhasePerPcb[i] = 1;
             ++roleCount;
-            if (g_pcbLinkSlots[i].hdr.bytes.state.entryPressed == 1) {
-                g_pcbLinkSlots[i].hdr.bytes.state.entryPressed = 0;
-                truncate = 1;
-            }
-            if (g_pcbLinkSlots[i].hdr.bytes.state.creditChanged == 1) {
-                g_pcbLinkSlots[i].hdr.bytes.state.creditChanged = 0;
-                reset = 1;
-            }
+            TakeTimerEvents(i, &truncate, &reset);
         } else {
             if (g_pcbLinkSlots[i].hdr.bytes.state.creditChanged == 1 && g_pcbLinkSlots[i].hdr.bytes.head.role == 0) {
                 g_pcbLinkSlots[i].hdr.bytes.state.creditChanged = 0;
@@ -983,14 +989,7 @@ int PCBComm_UpdateSyncPhase5(void)
             if (first == -1) first = i;
             g_pcbSyncPhasePerPcb[i] = 5;
             ++roleCount;
-            if (g_pcbLinkSlots[i].hdr.bytes.state.entryPressed == 1) {
-                g_pcbLinkSlots[i].hdr.bytes.state.entryPressed = 0;
-                truncate = 1;
-            }
-            if (g_pcbLinkSlots[i].hdr.bytes.state.creditChanged == 1) {
-                g_pcbLinkSlots[i].hdr.bytes.state.creditChanged = 0;
-                reset = 1;
-            }
+            TakeTimerEvents(i, &truncate, &reset);
         } else {
             if (g_pcbLinkSlots[i].hdr.bytes.state.creditChanged == 1 && g_pcbLinkSlots[i].hdr.bytes.head.role == 5) {
                 g_pcbLinkSlots[i].hdr.bytes.state.creditChanged = 0;
