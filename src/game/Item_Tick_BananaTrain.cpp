@@ -158,6 +158,13 @@ static void BananaTrain_SetLength(Vec *out, const Vec *v, float d, float len) {
     Vec3_Scale((1.0f / d) * len, out, v);
 }
 
+/* Puts item where the banana of the train is. */
+static inline void PlaceAt(ItemObject *&item, ItemObject *&banana) {
+    Vec3_Copy(&item->position, &banana->position);
+    Vec3_Copy(&item->rotation, &banana->rotation);
+    item->scale = banana->scale;
+}
+
 /* Released: the cars trail behind the kart on the ground, the first kept
  * within 25 of a point 3 behind it and each other within 25 of the car
  * ahead, for up to 600 frames or until the kart loses ITEMFX_BANANA_TRAIN;
@@ -211,9 +218,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
                 if (sub->items[j] != 0) {
                     n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
                     if (n != 0) {
-                        Vec3_Copy(&n->position, &sub->items[j]->position);
-                        Vec3_Copy(&n->rotation, &sub->items[j]->rotation);
-                        n->scale = sub->items[j]->scale;
+                        PlaceAt(n, sub->items[j]);
                         n->common.target = sub->hitKart;
                     }
                     ItemTracker_ReleaseLock(sub->items[j]);
@@ -247,16 +252,12 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
                     if (sub->items[i]->hitSource == ITEMHIT_SRC_ITEM) {
                         n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
                         if (n != 0) {
-                            Vec3_Copy(&n->position, &sub->items[j]->position);
-                            Vec3_Copy(&n->rotation, &sub->items[j]->rotation);
-                            n->scale = sub->items[j]->scale;
+                            PlaceAt(n, sub->items[j]);
                         }
                     } else {
                         n = ItemObject_AllocFromPool(Item_BananaTrainOrbit_Update);
                         if (n != 0) {
-                            Vec3_Copy(&n->position, &sub->items[j]->position);
-                            Vec3_Copy(&n->rotation, &sub->items[j]->rotation);
-                            n->scale = sub->items[j]->scale;
+                            PlaceAt(n, sub->items[j]);
                             n->hitBy = sub->items[i]->hitBy;
                         }
                     }
@@ -316,9 +317,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
                 if (!sub->driver->IsFirstPersonViewer()) {
                     n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
                     if (n != 0) {
-                        Vec3_Copy(&n->position, &sub->items[j]->position);
-                        Vec3_Copy(&n->rotation, &sub->items[j]->rotation);
-                        n->scale = sub->items[j]->scale;
+                        PlaceAt(n, sub->items[j]);
                         n->common.target = sub->driver;
                     }
                 }
