@@ -910,6 +910,17 @@ struct CardCreateState {
     int rank;
     int coins;
     unsigned char extra;
+    CardCreateState() {
+        character = 0;
+        for (int i = 0; i < 3; i++) cc[i] = 0;
+        for (int j = 0; j < 3; j++) flag[j] = 0;
+        rank = 0;
+        coins = 0;
+        cursor = 0;
+        extra = 0;
+        phase = CARDCREATE_EDIT;
+        timer = 0;
+    }
 };
 extern "C"{
 
@@ -3300,23 +3311,7 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
     int coins;
     int y;
     if (phase == TESTPHASE_ENTER) {
-        st = new CardCreateState;
-        if (st != 0) {
-            st->character = 0;
-            st->cc[0] = 0;
-            st->cc[1] = 0;
-            st->cc[2] = 0;
-            st->flag[0] = 0;
-            st->flag[1] = 0;
-            st->flag[2] = 0;
-            st->rank = 0;
-            st->coins = 0;
-            st->cursor = 0;
-            st->extra = 0;
-            st->phase = CARDCREATE_EDIT;
-            st->timer = 0;
-        }
-        createState = st;
+        createState = new CardCreateState;
     }
     if (phase == TESTPHASE_INPUT) {
         up = 0;
