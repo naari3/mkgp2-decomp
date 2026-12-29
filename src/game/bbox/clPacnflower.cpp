@@ -17,6 +17,7 @@
 #include <dolphin/mtx.h>
 #include "game/Cull_SphereInFrustum.h"
 #include "game/SoundOnceInline.h"
+#include "game/KartPosition.h"
 
 /* This TU owns its rodata pool (0x803776C8..0x80377BC0); the ctor reaches
  * it through the section anchor, which is what puts the pool `lis` ahead of
@@ -119,9 +120,7 @@ void clPacnflower::Update() {
             kart = RaceSlot_GetDriverPtr(j);
             if (kart) {
                 Vec p;
-                p.x = kart->GetKartRootMtx()[0][3];
-                p.y = kart->GetKartRootMtx()[1][3];
-                p.z = kart->GetKartRootMtx()[2][3];
+                KartDriver_ReadPosition(kart, &p);
                 PSVECSubtract(&p, &pos[i], &p);
                 if (PSVECSquareMag(&p) < 90000.0f) {
                     if (f->active == 0) {

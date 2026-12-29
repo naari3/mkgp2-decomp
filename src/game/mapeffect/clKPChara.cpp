@@ -27,6 +27,7 @@
 #include "game/KartItem.h"
 #include <dolphin/mtx.h>
 #include "game/types/clKPChara.h"
+#include "game/KartPosition.h"
 
 /* CoursePropData::kind of the Koopa course characters: index into sKinds. */
 enum KPCharaKind {
@@ -133,9 +134,7 @@ inline void clKPCharaData_NokoPata::Update() {
     for (int i = 0; i < 8; i++) {
         k = RaceSlot_GetDriverPtr(i);
         if (k != 0 && k->chara == CHARA_BOWSER) {
-            v.x = k->GetKartRootMtx()[0][3];
-            v.y = k->GetKartRootMtx()[1][3];
-            v.z = k->GetKartRootMtx()[2][3];
+            KartDriver_ReadPosition(k, &v);
             PSVECSubtract(&v, (const Vec *)data, &v);
             if (PSVECSquareMag(&v) < 250000.0f) {
                 near = 1;

@@ -30,6 +30,7 @@
 #include "game/types/operator_new.h"
 #include "game/MtxTranslationInline.h"
 #include "game/SoundOnceInline.h"
+#include "game/KartPosition.h"
 extern "C" {
 unsigned char g_raceSoundFirstUpdate = 1;
 RaceSound *g_raceSound;
@@ -395,11 +396,6 @@ void RaceSound::Command(unsigned int cmd, int on) {
     }
 }
 
-static void KartPosition(KartDriver *k, Vec *p) {
-    p->x = k->GetKartRootMtx()[0][3];
-    p->y = k->GetKartRootMtx()[1][3];
-    p->z = k->GetKartRootMtx()[2][3];
-}
 /* Update's BGM steps: stop, fade out, or set the (ducked) volume of BGM
  * stream i while it plays. */
 void RaceSound::StopBgm(int i) {
@@ -452,12 +448,12 @@ void RaceSound::Update() {
                 int nearest = -1;
                 float dist;
                 KartDriver *k = RaceSlot_GetDriverPtr(player);
-                KartPosition(k, &p);
+                KartDriver_ReadPosition(k, &p);
                 for (i = 0; i < 8; ++i) {
                     if (i != player) {
                         k = RaceSlot_GetDriverPtr(i);
                         if (k) {
-                            KartPosition(k, &q);
+                            KartDriver_ReadPosition(k, &q);
                             PSVECSubtract(&q, &p, &delta);
                             float d = PSVECSquareMag(&delta);
                             if (nearest < 0) {
@@ -472,7 +468,7 @@ void RaceSound::Update() {
                 }
                 if (nearest >= 0) {
                     k = RaceSlot_GetDriverPtr(nearest);
-                    KartPosition(k, &p);
+                    KartDriver_ReadPosition(k, &p);
                     Mtx_GetTranslation(&q, matrix[nearest]);
                     PSVECSubtract(&p, &q, &delta);
                     float speed = Saturate<float>(PSVECMag(&delta) / 18.0f, 0.0f, 1.0f);

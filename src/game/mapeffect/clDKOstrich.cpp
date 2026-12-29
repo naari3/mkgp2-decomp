@@ -31,6 +31,7 @@
 #include "game/types/clDKOstrich.h"
 #include "game/speed_curves.h"
 #include "game/JObjInline.h"
+#include "game/KartPosition.h"
 
 /* jobj.h inlines */
 
@@ -102,9 +103,7 @@ void clDKOstrich::Update() {
         KartDriver *kart = RaceSlot_GetDriverPtr(i);
         if (kart) {
             Vec p;
-            p.x = kart->GetKartRootMtx()[0][3];
-            p.y = kart->GetKartRootMtx()[1][3];
-            p.z = kart->GetKartRootMtx()[2][3];
+            KartDriver_ReadPosition(kart, &p);
             if (zone->Contains(&p)) {
                 hit = 1;
             }
