@@ -152,7 +152,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         self->kind = ITEM_RARRY_X_HIT;
         self->sprite.InitBillboard(ITEMMODEL_SMOKE_POLY);
         w->active = 1;
-        self->StartActiveWithPriority(1);
+        self->StartActiveWithPriority(ITEMPRI_FRAGILE);
         self->AddHitEntry();
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

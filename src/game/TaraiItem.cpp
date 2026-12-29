@@ -92,7 +92,7 @@ void Item_Tick_Tarai(ItemObject *item)
     case ITEM_STATE_SPAWN:
         if (item->kind == ITEM_TARAI) item->sprite.Init(ITEMMODEL_IT_B_03_TARAI);
         else item->sprite.Init(ITEMMODEL_IT_B_05_GOLD_TARAI);
-        item->StartActiveWithPriority(3);
+        item->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         Item_Tarai_Active(item, state);
         break;

@@ -152,7 +152,7 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_C_06_GABYOU);
         self->sprite.SetMatrixSourceEnabled(1);
         sub->matrixEnabled = 1;
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Item_GabyouTripleChild_Active(self, sub);

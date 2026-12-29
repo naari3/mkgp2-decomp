@@ -108,7 +108,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         self->sprite.castShadow = 1;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitPriority = 1;
+        self->hitPriority = ITEMPRI_FRAGILE;
         self->hitState = ITEMHIT_ACTIVE;
         self->scale = 40.0f;
         w->fx = DrawEffect_SpawnDirect(Effect_ItemSmokeSwarm_Update);

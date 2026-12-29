@@ -59,7 +59,7 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_C_07_NEBA_OIL);
         self->sprite.SetMatrixSourceEnabled(1);
         sub->matrixEnabled = 1;
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         Item_NebanebaOil_Active(self, sub);

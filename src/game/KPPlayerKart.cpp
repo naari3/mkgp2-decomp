@@ -53,7 +53,7 @@ void KPPlayerKart::Clear() {
     tireFR = 0;
     tireRL = 0;
     tireRR = 0;
-    pose = 0;
+    handPose = HANDPOSE_GOO;
     handGoo = 0;
     handPa = 0;
     handFin = 0;
@@ -66,7 +66,7 @@ void KPPlayerKart::StartPose() {
     animNext = KARTANIM_LOSES;
     frame = 0.0f;
     speed = 1.0f;
-    pose = GetCharacterDataEntry(characterId)->pose;
+    handPose = GetCharacterDataEntry(characterId)->handPose;
 }
 
 inline void KPPlayerKart::SetAnim(int anim) {
@@ -135,7 +135,7 @@ unsigned char KPPlayerKart::AnimHoldShell() {
     }
     StartAnim(KARTANIM_ITEM_HANDLE, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
     animBase = HOLDPOSE_PA;
-    pose = 1;
+    handPose = HANDPOSE_PA;
     return 1;
 }
 
@@ -387,11 +387,11 @@ int KPPlayerKart::Update(float target) {
     }
 
     body->DriveAnimMatrix();
-    if (pose == 2) {
+    if (handPose == HANDPOSE_FIN) {
         HideHand(handGoo);
         HideHand(handPa);
         ShowHand(handFin);
-    } else if (pose == 1) {
+    } else if (handPose == HANDPOSE_PA) {
         HideHand(handGoo);
         ShowHand(handPa);
         HideHand(handFin);

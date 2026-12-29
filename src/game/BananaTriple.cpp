@@ -102,12 +102,12 @@ void Item_Tick_BananaTriple(ItemObject *item) {
         case ITEM_BANANA:
         case ITEM_GOLD_BANANA:
         case ITEM_BANANA_HOU_2_HIT:
-            item->hitPriority = 2;
+            item->hitPriority = ITEMPRI_LIGHT;
             item->hitState = ITEMHIT_OFF;
             break;
         case ITEM_JUMBO_BANANA:
         case ITEM_DOKU_BANANA_HOU_2_HIT:
-            item->hitPriority = 3;
+            item->hitPriority = ITEMPRI_MEDIUM;
             item->hitState = ITEMHIT_OFF;
             break;
         }

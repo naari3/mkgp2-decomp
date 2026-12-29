@@ -36,6 +36,14 @@ struct PlayCamShake {
     Vec GetOffset() const;
 };
 
+/* clPlayCamera::fadeMode: which way FadedDistance moves the camera between
+ * its two distances. A boost pulls it back, its end lets it return. */
+enum PlayCamFade {
+    CAMFADE_NONE = 0,   /* at the near distance */
+    CAMFADE_TO_NEAR = 1,
+    CAMFADE_TO_FAR = 2  /* and stays there */
+};
+
 /* clPlayCamera::holdMode (clPlayCamera::SetHoldMode): what the race camera
  * looks at while an item holds the kart. */
 enum PlayCamHold {
@@ -59,7 +67,7 @@ struct clPlayCamera {
     PlayCamMtxBuf view;
     float fade;
     float fadeStep;
-    int fadeMode;
+    int fadeMode;          /* PlayCamFade */
     int holdMode;          /* PlayCamHold */
     Vec3c fixedPosition;
     Vec3c camPos;

@@ -83,7 +83,7 @@ void Item_Tick_PetitMonster(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_T_01_PETIT_MONSTER);
-        self->hitPriority = 3;
+        self->hitPriority = ITEMPRI_MEDIUM;
         self->hitState = ITEMHIT_OFF;
         self->rotation.y = 0.0f;
         sub->timers[0] = 0;

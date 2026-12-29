@@ -42,7 +42,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_O_01_HANAKUSO_BOM);
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
         Item_HanakusoBakudan_HeldAndThrown(self, sub);
         break;

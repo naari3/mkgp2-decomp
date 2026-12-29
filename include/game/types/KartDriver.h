@@ -130,8 +130,8 @@ struct KartDriver {
     /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */
     /* 0x2A0 */ float stageTimer;  /* item effect stage timer, advanced by dt */
     /* 0x2A4 */ int holdPose;  /* enum KartHoldPose (KartAnimId.h): how the held item is held, an offset into the KartAnimId groups */
-    /* 0x2A8 */ signed char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */
-    /* 0x2A9 */ signed char lastFace;  /* -1 at Init */
+    /* 0x2A8 */ signed char handPose;  /* HANDPOSE_*: which of the hand joints is shown */
+    /* 0x2A9 */ signed char lastHandPose;  /* -1 at Init */
     /* 0x2AC */ int participantIndex;
     /* 0x2B0 */ unsigned char refusesItems;  /* 1: KartDriver::CanReceiveItem refuses every item */
     /* 0x2B1 */ unsigned char noItems;

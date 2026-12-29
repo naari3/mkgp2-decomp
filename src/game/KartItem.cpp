@@ -443,8 +443,8 @@ void KartDriver::Init()
     currentState = KARTANIM_HANDLE;
     animLoop = 1;
     holdPose = HOLDPOSE_EMPTY;
-    face = 0;
-    lastFace = -1;
+    handPose = HANDPOSE_GOO;
+    lastHandPose = -1;
     previousState = currentState;
     contextSlot = -1;
     unk230 = 1;
@@ -1053,12 +1053,12 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         driver->SetAnimBinding(matrix);
     }
     driver->DriveAnimMatrix();
-    if (lastFace != face) {
-        if (face == 2) {
+    if (lastHandPose != handPose) {
+        if (handPose == HANDPOSE_FIN) {
             if (handGoo) driver->HideJObj(handGoo, JOBJ_HIDDEN);
             if (handPa) driver->HideJObj(handPa, JOBJ_HIDDEN);
             if (handFinJoint) driver->ShowJObj(handFinJoint, JOBJ_HIDDEN);
-        } else if (face == 1) {
+        } else if (handPose == HANDPOSE_PA) {
             if (handGoo) driver->HideJObj(handGoo, JOBJ_HIDDEN);
             if (handPa) driver->ShowJObj(handPa, JOBJ_HIDDEN);
             if (handFinJoint) driver->HideJObj(handFinJoint, JOBJ_HIDDEN);
@@ -1067,9 +1067,9 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             if (handPa) driver->HideJObj(handPa, JOBJ_HIDDEN);
             if (handFinJoint) driver->HideJObj(handFinJoint, JOBJ_HIDDEN);
         }
-        lastFace = face;
+        lastHandPose = handPose;
     }
-    if (currentState != KARTANIM_WIN && currentState != KARTANIM_LOSES && holdPose == HOLDPOSE_EMPTY) face = 0;
+    if (currentState != KARTANIM_WIN && currentState != KARTANIM_LOSES && holdPose == HOLDPOSE_EMPTY) handPose = HANDPOSE_GOO;
     swayPhase += 98.67f;
     float swayY = sway * LUT_Sin12Bit(swayPhase);
     swayY = 0.2f * swayY;
@@ -1722,7 +1722,7 @@ void KartDriver::ResetOnGoal() {
     animFrame = 0.0f;
     dt = 1.0f;
     finished = 1;
-    face = GetCharacterDataEntry(chara)->goalPose;
+    handPose = GetCharacterDataEntry(chara)->goalHandPose;
     ShowHead(headHappyJoint);
     HideHead(headNormalJoint);
     HideHead(headSadJoint);
@@ -1736,7 +1736,7 @@ void KartDriver::ResetOnTimeout() {
     animFrame = 0.0f;
     dt = 1.0f;
     finished = 1;
-    face = GetCharacterDataEntry(chara)->pose;
+    handPose = GetCharacterDataEntry(chara)->handPose;
     HideHead(headHappyJoint);
     HideHead(headNormalJoint);
     ShowHead(headSadJoint);
@@ -1785,8 +1785,8 @@ inline void ItemUseStats::Equip(int item) {
 
 /* Takes `item` into the hands (only while driving normally, not after the
  * goal, not the item already held): finds a free item slot (ISESlot) and
- * sets it up, picks the target picker's kind, the hold pose and Mametchi's
- * face, and shows the cannon ammo and the HUD aids the item needs. Returns 0
+ * sets it up, picks the target picker's kind, the hold pose and the hand
+ * pose, and shows the cannon ammo and the HUD aids the item needs. Returns 0
  * if it could not. */
 unsigned char KartDriver::EquipItem(int item) {
     if (currentState != KARTANIM_HANDLE) {
@@ -1837,22 +1837,22 @@ unsigned char KartDriver::EquipItem(int item) {
     SetAnimState(KARTANIM_ITEM_HANDLE, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
     if (chara == CHARA_WARIO && currentItemId == ITEM_ONARA) {
         holdPose = HOLDPOSE_FART;
-        face = 0;
+        handPose = HANDPOSE_GOO;
     } else if (chara == CHARA_WARIO && currentItemId == ITEM_HANAKUSO_BAKUDAN) {
         holdPose = HOLDPOSE_PICK;
-        face = 2;
+        handPose = HANDPOSE_FIN;
     } else if (chara == CHARA_DK && currentItemId == ITEM_JUMBO_BANANA) {
         holdPose = HOLDPOSE_FART;
-        face = 1;
+        handPose = HANDPOSE_PA;
     } else if (chara == CHARA_YOSHI && currentItemId == ITEM_BERO) {
         holdPose = HOLDPOSE_FART;
-        face = 0;
+        handPose = HANDPOSE_GOO;
     } else if (GetItemDataEntry_Bounded(currentItemId)->gripped == 0) {
         holdPose = HOLDPOSE_PA;
-        face = 1;
+        handPose = HANDPOSE_PA;
     } else {
         holdPose = HOLDPOSE_GOO;
-        face = 0;
+        handPose = HANDPOSE_GOO;
     }
     if (GetItemCategory(currentItemId) == ITEMCAT_CANNON) {
         if (currentItemId == ITEM_BANANA_HOU_2) {

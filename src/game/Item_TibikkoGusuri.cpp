@@ -75,7 +75,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_V_05_CHIBI);
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

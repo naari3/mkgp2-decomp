@@ -65,7 +65,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
             sub->fx->work.driver = sub->driver;
         }
         self->sprite.SetMatrixSourceEnabled(1);
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

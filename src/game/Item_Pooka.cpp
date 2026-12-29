@@ -70,7 +70,7 @@ void Item_Tick_Pooka(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_S_01_POOKA);
-        self->hitPriority = 2;
+        self->hitPriority = ITEMPRI_LIGHT;
         self->hitState = ITEMHIT_OFF;
         sub->size = 1.0f;
         self->SetState(ITEM_STATE_ACTIVE);

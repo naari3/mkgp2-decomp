@@ -68,7 +68,7 @@ void Item_Tick_PrincessBird(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_M_01_PRINCESS_BIRD);
         self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 1);
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         Item_PrincessBird_HeldThrown(self, sub);
         break;

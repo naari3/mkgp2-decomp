@@ -57,7 +57,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
                 sub->items[i]->parent = self;
                 sub->items[i]->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96);
                 sub->items[i]->sprite.flags = SPRITE_OWN_ANIM;
-                sub->items[i]->hitPriority = 3;
+                sub->items[i]->hitPriority = ITEMPRI_MEDIUM;
                 sub->items[i]->hitState = ITEMHIT_OFF;
             }
         }

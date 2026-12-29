@@ -55,7 +55,7 @@ void Item_Tick_Dossun(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_N_05_DOSN);
         self->sprite.SetMatrixSourceEnabled(1);
         w->buildMtx = 1;
-        self->StartActiveWithPriority(4);
+        self->StartActiveWithPriority(ITEMPRI_HEAVY);
     case ITEM_STATE_ACTIVE:
         Item_Dossun_HeldOrFly(self, w);
         break;

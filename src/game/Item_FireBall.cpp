@@ -126,7 +126,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         w->applyTransform = 0;
         self->sprite.SetAnim(6);
         self->sprite.SetSpeed(0.5f);
-        self->hitPriority = 2;
+        self->hitPriority = ITEMPRI_LIGHT;
         self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
         self->SetState(ITEM_STATE_ACTIVE);

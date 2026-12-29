@@ -63,7 +63,7 @@ void Item_Tick_DokuKinoko(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_F_00_DASH_KINOKO);
             break;
         }
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         Item_DokuKinoko_Active(self, sub);

@@ -85,7 +85,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
         self->sprite.SetMatrixSourceEnabled(1);
         w->thrown = 1;
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->hitPriority = 4;
+        self->hitPriority = ITEMPRI_HEAVY;
         self->hitState = ITEMHIT_OFF;
         w->hand = ItemObject_AllocFromPool(Item_Tick_Null);
         if (w->hand != 0) {
@@ -98,7 +98,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
             w->hand->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 0);
             w->hand->common.ownerSlot = w->ownerSlot;
             w->hand->common.driver = w->driver;
-            w->hand->hitPriority = 4;
+            w->hand->hitPriority = ITEMPRI_HEAVY;
             w->hand->hitState = ITEMHIT_OFF;
         }
         w->pace = 1.0f;

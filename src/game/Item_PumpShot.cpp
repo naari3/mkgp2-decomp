@@ -415,7 +415,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_09_PUMP_BALL);
-        self->hitPriority = 2;
+        self->hitPriority = ITEMPRI_LIGHT;
         self->hitState = ITEMHIT_OFF;
         self->scale = 3.0f;
         self->SetState(ITEM_STATE_ACTIVE);

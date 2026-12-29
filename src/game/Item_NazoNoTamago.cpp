@@ -98,7 +98,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_P_03_MYSTERY_EGG);
         self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
-        self->hitPriority = 3;
+        self->hitPriority = ITEMPRI_MEDIUM;
         self->hitState = ITEMHIT_OFF;
         {
             /* In versus mode the fixed sequence, in turn, else at random. */

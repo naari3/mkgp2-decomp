@@ -48,7 +48,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_Q_03_KINOKO_POWDER);
         self->StartSpriteAnim(8);
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
         Item_KinokoNoKona_HeldThrown(self, w);
         break;

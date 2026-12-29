@@ -142,7 +142,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
         self->kind = ITEM_KANNSYAKU_DAMA;
         self->sprite.Init(g_kannsyakuDamaModelIndex[self->variant]);
         sub->active = 1;
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
         Item_KannsyakuDama_PieceFlight(self, sub);
         break;

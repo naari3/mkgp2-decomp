@@ -264,7 +264,7 @@ void Effect_StarBurst_Update(DrawEffect *self) {
         } else {
             self->slot.BindResourceEx(FXMODEL_MUTEKI);
         }
-        if ((unsigned char)self->slot.resource == 3) {
+        if ((unsigned char)self->slot.resource == FXMODEL_MUTEKI) {
             const char *joints[3] = { "muteki_muteki_b_joint", "muteki_muteki_p_joint",
                                     "muteki_muteki_y_joint" };
             self->slot.ResolveJoint(joints[Rand_RangeIntMax(15) % 3]);

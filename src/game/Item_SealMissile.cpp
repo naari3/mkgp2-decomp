@@ -141,7 +141,7 @@ void Item_Tick_SealMissile(ItemObject *self) {
         } else {
             self->sprite.Init(ITEMMODEL_IT_C_12_CANS);
         }
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         Item_SealMissile_Flight(self, w);
         break;

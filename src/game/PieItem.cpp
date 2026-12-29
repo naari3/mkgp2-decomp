@@ -69,7 +69,7 @@ void Item_Tick_Pie(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.Init(ITEMMODEL_IT_B_02_PIE);
-        item->StartActiveWithPriority(2);
+        item->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
         Item_Pie_FlightAndLockOn(item, context);
         break;

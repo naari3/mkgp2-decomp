@@ -61,7 +61,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_02_RABBIT_JUMP);
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

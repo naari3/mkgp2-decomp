@@ -92,7 +92,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         self->sprite.SetMatrixSourceEnabled(1);
         w->applyTransform = 1;
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->hitPriority = 2;
+        self->hitPriority = ITEMPRI_LIGHT;
         self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
         w->fx = DrawEffect_SpawnDirect(Effect_Kakukaku_SpawnChildren);

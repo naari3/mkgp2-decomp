@@ -100,7 +100,7 @@ void Item_Tick_Wanwan(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_L_05_WANWAN);
-        self->StartActiveWithPriority(4);
+        self->StartActiveWithPriority(ITEMPRI_HEAVY);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Item_Wanwan_Active(self, work);

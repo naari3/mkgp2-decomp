@@ -338,7 +338,7 @@ clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMo
     : active(active_), character(character_), kartType(kartType_), typeRow(kartType_ > 1), startSlot(startSlot_),
       src(src_), firstPersonView(firstPersonView_), snapNext(1),
       view(new (__FILE__, 142) Matrix44),
-      fade(0.0f), fadeStep(0.0f), fadeMode(0), holdMode(CAMHOLD_FOLLOW),
+      fade(0.0f), fadeStep(0.0f), fadeMode(CAMFADE_NONE), holdMode(CAMHOLD_FOLLOW),
       targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightOffset(0.0f), groundBump(0.0f) {
     if (isPlayer == 1) {
         introFade = 1.0f;
@@ -389,21 +389,21 @@ void clPlayCamera::RotateByYaw(float yaw) {
 }
 
 void clPlayCamera::BeginBoostScale() {
-    if (fadeMode == 2) {
+    if (fadeMode == CAMFADE_TO_FAR) {
         return;
     }
     fade = 1.0f;
     fadeStep = 1.0f / 30.0f;
-    fadeMode = 2;
+    fadeMode = CAMFADE_TO_FAR;
 }
 
 void clPlayCamera::BeginFadeCleanup() {
-    if (fadeMode == 1) {
+    if (fadeMode == CAMFADE_TO_NEAR) {
         return;
     }
     fade = 1.0f;
     fadeStep = 1.0f / 60.0f;
-    fadeMode = 1;
+    fadeMode = CAMFADE_TO_NEAR;
 }
 
 int clPlayCamera::TriggerSpinFlash() {
@@ -667,14 +667,14 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
 /* Steps the distance fade and returns the camera distance between lo and hi. */
 float clPlayCamera::FadedDistance(float lo, float hi) {
     float v;
-    if (fadeMode == 0) {
+    if (fadeMode == CAMFADE_NONE) {
         hi = lo;
     } else {
         Float_StepDown(&fade, fadeStep, 0.0f);
-        if (fadeMode == 1) {
+        if (fadeMode == CAMFADE_TO_NEAR) {
             v = 1.0f - sinf(PlayCam_Radians(PlayCam_FadeAngle(fade)));
             if (fade <= 0.0f) {
-                fadeMode = 0;
+                fadeMode = CAMFADE_NONE;
             }
         } else {
             v = sinf(PlayCam_Radians(PlayCam_FadeAngle(fade)));

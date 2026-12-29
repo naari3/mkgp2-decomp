@@ -56,7 +56,7 @@ void Item_Tick_Taru(ItemObject *item) {
         item->sprite.SetJointVisibilityByName("item_hahen_taru_joint", JOBJ_HIDDEN, 1);
         item->sprite.SetMatrixSourceEnabled(1);
         state->matrixEnabled = 1;
-        item->StartActiveWithPriority(4);
+        item->StartActiveWithPriority(ITEMPRI_HEAVY);
     case ITEM_STATE_ACTIVE:
         Item_Taru_HeldAndHoming(item, state);
         break;

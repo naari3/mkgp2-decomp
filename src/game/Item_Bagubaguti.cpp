@@ -48,7 +48,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
         self->sprite.Init(ITEMMODEL_IT_V_03_BAG);
-        self->StartActiveWithPriority(0);
+        self->StartActiveWithPriority(ITEMPRI_NONE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

@@ -61,7 +61,7 @@ void Item_Tick_Block(ItemObject *item) {
             item->sprite.SetJointVisibilityByName("item_m_block_joint", JOBJ_HIDDEN, 0);
             item->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
         }
-        item->StartActiveWithPriority(4);
+        item->StartActiveWithPriority(ITEMPRI_HEAVY);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Item_Block_Active(item, context);

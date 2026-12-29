@@ -93,7 +93,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_J_01_WARAIBUKURO);
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
         Item_WaraiBukuro_HeldThrown(self, w);
         break;

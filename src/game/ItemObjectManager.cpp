@@ -106,7 +106,7 @@ void ItemObjectManager::TickActiveItems() {
             if (a->parent != 0 && a->parent == b->parent) {
                 continue;
             }
-            if (a->hitPriority == 5 && b->hitPriority == 5) {
+            if (a->hitPriority == ITEMPRI_KART && b->hitPriority == ITEMPRI_KART) {
                 continue;
             }
             if (a->kind == ITEM_KANNSYAKU_DAMA && b->kind == ITEM_KANNSYAKU_DAMA) {
@@ -115,9 +115,9 @@ void ItemObjectManager::TickActiveItems() {
             if (a->kind == ITEM_GABYOU && b->kind == ITEM_GABYOU) {
                 continue;
             }
-            if (a->hitPriority == 5) {
+            if (a->hitPriority == ITEMPRI_KART) {
                 a->CheckKartCollision(b);
-            } else if (b->hitPriority == 5) {
+            } else if (b->hitPriority == ITEMPRI_KART) {
                 b->CheckKartCollision(a);
             } else {
                 a->CheckPairCollision(b);
@@ -346,7 +346,7 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
     }
     obj[0] = this;
     obj[1] = b;
-    if (hitPriority == 1 && b->hitPriority == 1) {
+    if (hitPriority == ITEMPRI_FRAGILE && b->hitPriority == ITEMPRI_FRAGILE) {
         return;
     }
 
@@ -381,9 +381,8 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
 
 /* 0x800D78FC->CheckKartCollision(): item sphere vs kart cone hull. The kart
  * is a vertical cone of height 60*scale whose radius blends from 10*scale*k
- * at the base to 40*scale*k at the top. On contact, collision priorities
- * (hitPriority) 1..3 are knocked upward and remember the kart; 4 stops the
- * kart. */
+ * at the base to 40*scale*k at the top. On contact, items of ITEMPRI_FRAGILE
+ * to _MEDIUM are knocked upward and remember the kart; _HEAVY stops the kart. */
 void ItemObject::CheckKartCollision(ItemObject *item) {
     Vec kartPos;
     Vec itemPos;
@@ -431,12 +430,12 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
         return;
     }
 
-    if (item->hitPriority == 1 || item->hitPriority == 2 || item->hitPriority == 3) {
+    if (item->hitPriority == ITEMPRI_FRAGILE || item->hitPriority == ITEMPRI_LIGHT || item->hitPriority == ITEMPRI_MEDIUM) {
         item->hitState = ITEMHIT_HIT;
         item->hitSource = ITEMHIT_SRC_KART;
         Vec3_Set(&item->hitImpulse, 0.0f, 1.0f, 0.0f);
         item->hitBy = this;
-    } else if (item->hitPriority == 4) {
+    } else if (item->hitPriority == ITEMPRI_HEAVY) {
         hitState = ITEMHIT_HIT;
         hitSource = ITEMHIT_SRC_ITEM;
         Vec3_Set(&hitImpulse, 0.0f, 0.0f, 0.0f);

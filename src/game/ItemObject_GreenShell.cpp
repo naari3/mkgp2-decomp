@@ -69,7 +69,7 @@ void Item_Tick_Shell(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_A_05_GOLD_SHELL);
             break;
         }
-        self->hitPriority = 3;
+        self->hitPriority = ITEMPRI_MEDIUM;
         self->hitState = ITEMHIT_OFF;
         if (self->kind == ITEM_GOLD_KOURA) {
             w->spark = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);

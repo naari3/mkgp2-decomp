@@ -95,7 +95,7 @@ void Item_Tick_Kumo(ItemObject *self) {
             break;
         }
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         Item_Kumo_HeldThrown(self, sub);
         break;

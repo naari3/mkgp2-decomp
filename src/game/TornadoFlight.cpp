@@ -192,7 +192,7 @@ void Item_Tornado_Flight(ItemObject *self) {
         self->kind = ITEM_TATUMAKI_HIT;
         self->sprite.Init(ITEMMODEL_TORNADO);
         self->sprite.animated = 0;
-        self->hitPriority = 5;
+        self->hitPriority = ITEMPRI_KART;
         self->hitState = ITEMHIT_OFF;
         sub->tornado.phase = 0.0f;
         sub->tornado.widthScale = 1.0f;

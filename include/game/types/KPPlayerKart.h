@@ -49,7 +49,7 @@ struct KPPlayerKart {
     /* 0x148 */ struct HSD_JObj *tireFR;
     /* 0x14C */ struct HSD_JObj *tireRL;
     /* 0x150 */ struct HSD_JObj *tireRR;
-    /* 0x154 */ int pose;                   /* CharacterData::pose (the start pose); the hand pose Update shows */
+    /* 0x154 */ int handPose;               /* HANDPOSE_*: the hand Update shows; starts as CharacterData::handPose */
     /* 0x158 */ struct HSD_JObj *handGoo;
     /* 0x15C */ struct HSD_JObj *handPa;
     /* 0x160 */ struct HSD_JObj *handFin;

@@ -17,6 +17,17 @@ struct PakkunFlowerReturnState {
  * through the states in `state` / `step`; everything a kind needs beyond the
  * common header lives in `work`, whose layout each kind defines itself. */
 typedef struct ItemObject ItemObject;
+/* ItemObject::hitPriority: when two items meet, the lower one is pushed
+ * away, or both when they are equal (ItemObjectManager's pair test). */
+enum ItemHitPriority {
+    ITEMPRI_NONE = 0,    /* left out of the pair test */
+    ITEMPRI_FRAGILE = 1, /* explosions; two of them pass through each other */
+    ITEMPRI_LIGHT = 2,
+    ITEMPRI_MEDIUM = 3,
+    ITEMPRI_HEAVY = 4,   /* not moved by an ITEMPRI_KART item, which it stops */
+    ITEMPRI_KART = 5     /* the tornado: tested against the others as a kart is */
+};
+
 /* ItemObject::hitState. ItemObjectManager's pair test skips an item whose
  * state is OFF, and marks both items of a hit HIT for that frame; the item
  * code arms it (ACTIVE) once the item is out. */
@@ -45,7 +56,7 @@ struct ItemObject {
     /* 0x078 */ void (*draw)(void *arg);  /* replaces SpriteSlot::RegisterDraw */
     /* 0x07C */ void *drawArg;  /* passed to draw instead of &sprite */
     /* 0x080 */ unsigned char pad_080[0xC];
-    /* 0x08C */ signed char hitPriority;  /* the lower one is pushed away */
+    /* 0x08C */ signed char hitPriority;  /* ItemHitPriority */
     /* 0x08D */ signed char hitState;  /* ITEMHIT_* */
     /* 0x08E */ char hitSource;  /* ItemHitSource */
     /* 0x08F */ unsigned char pad_08F[0x1];

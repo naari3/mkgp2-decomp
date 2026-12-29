@@ -66,7 +66,7 @@ void Item_Tick_Teresa(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_C_00_TERESA);
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         ItemObject_Teresa_Tick_HeldAndHoming(self, sub);
         break;

@@ -128,7 +128,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
                 sub->children[i]->sprite.animated = 0;
             }
         }
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         ItemObject_Harisenbon_Tick_HeldAndHoming(self, sub);
         break;

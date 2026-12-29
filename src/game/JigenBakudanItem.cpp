@@ -117,7 +117,7 @@ void Item_Tick_JigenBakudan(ItemObject *item)
             if (context->effect) Effect_GuruSwirl_Init(context->effect);
             break;
         }
-        item->StartActiveWithPriority(3);
+        item->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         Item_JigenBakudan_HeldAndHoming(item, context);
         break;

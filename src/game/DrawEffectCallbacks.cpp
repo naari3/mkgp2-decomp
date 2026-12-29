@@ -195,7 +195,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
                 break;
             }
         }
-        if (ground == 4) {
+        if (ground == TERRAIN_WATER_SPLASH) {
             self = DrawEffect_SpawnDirect(Effect_WaterRingTimed_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);

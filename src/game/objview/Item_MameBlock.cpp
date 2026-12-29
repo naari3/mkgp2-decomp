@@ -59,7 +59,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(0x85); /* it_v_00_block.dat */
-        self->hitPriority = 3;
+        self->hitPriority = ITEMPRI_MEDIUM;
         self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->SetStep(ITEM_STEP_SETUP);

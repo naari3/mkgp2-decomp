@@ -85,7 +85,7 @@ void Item_Tick_RakugakiPen(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.Init(ITEMMODEL_IT_J_00_RAKUGAKI_PEN);
-        item->StartActiveWithPriority(2);
+        item->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
         Item_RakugakiPen_FlightAndLockOn(item, work);
         break;
