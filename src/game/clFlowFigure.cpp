@@ -29,7 +29,7 @@ clFlowFigure::clFlowFigure() {
     SetLocalPcbRole(PCBROLE_NONE);
     PreloadResource(RES_VS_ENTRY_OPEN);
     PreloadResource(RES_PLATE_BLUE);
-    sprites[0] = new Sprite(0x1E2, 1, 0);
+    sprites[0] = new Sprite(0x1E2);
     sprites[1] = new Sprite(0x1E4, 1, 180.0f, 56.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprites[2] = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprites[3] = new Sprite(0x10, 0, 320.0f, 223.0f, 1.0f, 1.0f, 0.0f, 1.0f);

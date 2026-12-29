@@ -355,7 +355,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
             self->DispatchHit(0, 0, 0);
             child = ItemObject_AllocFromPool(Item_Tornado_HomingChildTick);
             if (child != 0) {

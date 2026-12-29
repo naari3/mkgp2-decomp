@@ -998,7 +998,7 @@ void clCGameDN::UpdateGameplay() {
 
                 Mtx_GetTranslation(&pos, mtx);
                 float ground = 0.0f;
-                Terrain_GetGroundHeight(&pos, &ground, 0, 0);
+                Terrain_GetGroundHeight(&pos, &ground);
                 if (pos.y - ground >= 6.0f) {
                     last = pos;
                     JumpGauge *landing = gauge;

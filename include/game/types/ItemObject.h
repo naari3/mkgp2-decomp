@@ -111,7 +111,7 @@ struct ItemObject {
     void DispatchHit(signed char kind, Vec *pos, KartDriver *kart);
     KartDriver *GetContactKart();
     int AddHitEntry();
-    unsigned char RemoveHitEntry(int unused, int *outTotal);
+    unsigned char RemoveHitEntry(int unused, int *outTotal = 0);
     void ApplyEffectToTarget(KartDriver *target, int collision);
     void FreeToPool();
 };

@@ -258,7 +258,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        if (self->RemoveHitEntry(sub->timers[0], 0)) {
+        if (self->RemoveHitEntry(sub->timers[0])) {
             Item_HitOff(self);
             Item_Dispose(self);
         }

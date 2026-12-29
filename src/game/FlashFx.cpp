@@ -11,7 +11,7 @@
 /* The body sprite of each game mode: the unit's .rodata. */
 static const int sFlashBodyRes[4] = { 407, 409, 408, 0 };
 
-inline FlashFx::FlashFx() : body(new Sprite(sFlashBodyRes[g_gameMode], 1, 0)), ring(new Sprite(0x4B, 1, 0)) {
+inline FlashFx::FlashFx() : body(new Sprite(sFlashBodyRes[g_gameMode])), ring(new Sprite(0x4B)) {
     state = 0;
     alpha = 0.0f;
     speed = 0.0f;

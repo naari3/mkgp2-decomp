@@ -48,7 +48,7 @@ SuikaBallObj::SuikaBallObj(const char *file) {
             radius = 0.5f * (max.x - min.x);
         }
         PSMTXIdentity(mtx);
-        obj->BindMatrixSource(mtx, 0);
+        obj->BindMatrixSource(mtx);
     }
 }
 
@@ -196,7 +196,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
         }
     }
     unsigned char on_ground = 0;
-    if (Terrain_GetGroundHeight(&pos, &ground, 0, 0)) {
+    if (Terrain_GetGroundHeight(&pos, &ground)) {
         if (pos.y - this->radius < ground) {
             pos.y = ground + this->radius;
             velocity.y *= -restitution;

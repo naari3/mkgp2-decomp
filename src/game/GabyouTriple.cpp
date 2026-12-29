@@ -366,7 +366,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
-        if (self->RemoveHitEntry(sub->timers[0], 0) != 0) {
+        if (self->RemoveHitEntry(sub->timers[0]) != 0) {
             Item_HitOff(self);
             DrawEffect_FreeAndClear(&sub->fx);
             DrawEffect_FreeAndClear(&sub->fx);

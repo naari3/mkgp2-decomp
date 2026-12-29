@@ -310,7 +310,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     }
     const char *texture = GetLangText(LANG_BROWSE_CHARACTER);
     Draw2D_TextF0Alpha(layer, 30.0f + x, tp.y = 156.0f + y, alpha, texture);
-    texture = Chara_GetName(character, -1);
+    texture = Chara_GetName(character);
     Draw2D_TextF1Alpha(layer, 34.0f + x, 184.0f + y, alpha, texture);
     driver->SetViewOffset(140.0f + x, 370.0f + y);
     driver->SetRotationY(MTXDegToRad(-8.0f));

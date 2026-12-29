@@ -32,7 +32,7 @@ static unsigned char HasText(short v);
 /* An item description panel of layout k: takes the positions of the name
  * and three text lines from the layout's anchor keys at the end of its
  * animation, then blanks those keys (the text is drawn separately). */
-ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanelEntries[k].res, 1, 0)) {
+ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanelEntries[k].res)) {
     SpriteAnimSample pos;
 
     params[0] = g_itemInfoPanelEntries[kind].v[0];

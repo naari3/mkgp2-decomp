@@ -259,7 +259,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             switch (result) {
             case ITEMCOLL_HIT:
                 alias = ItemAlias_HitRemapLookup(self->kind);
-                RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), alias, 0);
+                RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), alias);
                 self->DispatchHit(0, &self->position, state->target);
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 effect = DrawEffect_SpawnDirect(Effect_BombRing_Update);

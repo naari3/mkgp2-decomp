@@ -2398,7 +2398,7 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
                         SoundMgr_Play(SE_SPEAKER_CHECK);
                     } else {
                         timer = 600;
-                        ClSound_PlayBgmStream(streams[sub - 2], 0);
+                        ClSound_PlayBgmStream(streams[sub - 2]);
                     }
                 } else {
                     timer = 600;

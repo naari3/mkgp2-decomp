@@ -131,7 +131,7 @@ NetJoinPopup::NetJoinPopup() {
     ok = 1;
     popup = 0;
     spr = 0;
-    spr = new Sprite(0x12, 1, 0);
+    spr = new Sprite(0x12);
     spr->SetPos(320.0f, 250.0f);
     spr->layer = 2;
     ResCtrl rc;

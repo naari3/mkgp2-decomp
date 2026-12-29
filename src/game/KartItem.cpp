@@ -616,8 +616,8 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
         localPlayer = 0;
     matrixSource = matrix;
     contextSlot = GetRaceContextPtr()->AllocDriver(id, characterId, (float(*)[3][4])matrix, this, slot);
-    this->model->BindMatrixSource(matrix, 0);
-    driver->BindMatrixSource(matrix, 0);
+    this->model->BindMatrixSource(matrix);
+    driver->BindMatrixSource(matrix);
     driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i = 0; i < 49; ++i) {
         if (g_cupId != CUP_WC_CHALLENGE) {
@@ -751,8 +751,8 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
         localPlayer = 0;
     matrixSource = matrix;
     contextSlot = GetRaceContextPtr()->AllocDriver(id, characterId, (float (*)[3][4])matrix, this, slot);
-    this->model->BindMatrixSource(matrix, 0);
-    driver->BindMatrixSource(matrix, 0);
+    this->model->BindMatrixSource(matrix);
+    driver->BindMatrixSource(matrix);
     driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i = 0; i < 49; ++i) {
         if (i == 0)
@@ -1006,7 +1006,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             matrix = 0;
         else
             matrix = HSD_JObjGetMtxPtr(positionJoint);
-        driver->SetAnimBinding((float(*)[4])matrix, 0);
+        driver->SetAnimBinding((float(*)[4])matrix);
     }
     driver->DriveAnimMatrix();
     if (lastFace != face) {
@@ -1102,12 +1102,12 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     if (shadow) {
         if (!itemBus->HasFlag(ITEMFX_INVISIBLE) &&
             (!localPlayer || !g_firstPersonView)) {
-            shadow->BindMatrixSource(matrixSource, 0);
+            shadow->BindMatrixSource(matrixSource);
         } else {
             Mtx matrix;
             PSMTXCopy(matrixSource, matrix);
             matrix[1][3] += 100000.0f;
-            shadow->SetAnimBinding(matrix, 0);
+            shadow->SetAnimBinding(matrix);
         }
         shadow->DriveAnimMatrix();
     }
@@ -1130,7 +1130,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 frame = 30;
             ponytail->StartAnim((float)frame, 1.0f, (float)(frame + 30));
         }
-        ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(ponytailJoint), 0);
+        ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(ponytailJoint));
         ponytail->Exec();
         ponytail->DriveAnimMatrix();
     }
@@ -1217,13 +1217,13 @@ int KartDriver::Render(int mode, int context) {
         }
     } else if (lodFar != 0 && dist >= 78400.0f) {
         if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
-            lodFar->BindMatrixSource(matrixSource, 0);
+            lodFar->BindMatrixSource(matrixSource);
             lodFar->DriveAnimMatrix();
             lodFar->RenderJObjTree(7);
         }
     } else if (lodMid != 0 && dist >= 40000.0f) {
         if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
-            lodMid->BindMatrixSource(matrixSource, 0);
+            lodMid->BindMatrixSource(matrixSource);
             lodMid->DriveAnimMatrix();
             lodMid->RenderJObjTree(7);
         }
@@ -2504,7 +2504,7 @@ int KartDriver::UpdateEquipped() {
     m[0][3] = bodyMtx[0][3];
     m[1][3] = bodyMtx[1][3];
     m[2][3] = bodyMtx[2][3];
-    accessory->BindMatrixSource(m, 0);
+    accessory->BindMatrixSource(m);
     accessory->DriveAnimMatrix();
     if (equipTimer != 0) {
         equipTimer--;

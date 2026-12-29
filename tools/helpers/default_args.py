@@ -3,7 +3,8 @@
 
     default_args.py HEADER FUNCTION VALUE [VALUE...]
 
-The VALUEs are for the last parameters, in order. Changes the declaration in
+The VALUEs are for the last parameters, in order. FUNCTION/3 picks the overload
+with three parameters. Changes the declaration in
 HEADER, then every call in src/game and include/game whose last arguments are
 those values. Calls with a computed value keep it. MWCC compiles a default
 argument like the written one, so main.dol must stay identical; build after
@@ -91,10 +92,13 @@ def main():
     if len(sys.argv) < 4:
         return list_candidates()
     header, name, values = sys.argv[1], sys.argv[2], sys.argv[3:]
+    name, _, overload = name.partition("/")
     text = read(header)
     total = None
     for m in re.finditer(r"\b%s\(" % name, text):
         params, end = arguments(text, m.end())
+        if overload and params and len(params) != int(overload):
+            continue
         if not params or len(params) < len(values) or text[end + 1:end + 2] not in ";" and \
                 not re.match(r"\)\s*(const)?\s*[;:{]", text[end:]):
             continue

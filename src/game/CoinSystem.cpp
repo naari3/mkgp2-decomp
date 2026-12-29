@@ -107,7 +107,7 @@ extern "C" int CoinSystem_Init(const SpawnRow *table, int kind)
         g_coinRows[i].count = -1;
         g_coinRows[i].timer = 0.0f;
         g_coinRows[i].scale = 0.0f;
-        if ((table[i].flags & SPAWN_ON_GROUND) && Terrain_GetGroundHeight(&g_coinRows[i].pos, &height, 0, 0)) {
+        if ((table[i].flags & SPAWN_ON_GROUND) && Terrain_GetGroundHeight(&g_coinRows[i].pos, &height)) {
             g_coinRows[i].pos.y = height;
         }
         for (int k = 0; k < COIN_SPARKS; k++) {

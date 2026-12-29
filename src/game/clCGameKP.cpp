@@ -273,7 +273,7 @@ inline void BlackShell::Draw() {
     if (alpha <= 0.0f) {
         return;
     }
-    model->SetAnimBinding(mtx, 0);
+    model->SetAnimBinding(mtx);
     model->DriveAnimMatrix();
     model->SetColorAlphaOnly(alpha);
     model->RenderJObjTree(7);

@@ -643,7 +643,7 @@ ItemWnd::ItemWnd()
     spr[0] = 0;
     spr[1] = 0;
     spr[2] = 0;
-    spr[0] = new Sprite(0x192, 1, 0);
+    spr[0] = new Sprite(0x192);
     spr[0]->SetPos(320.0f, 260.0f);
     spr[0]->layer = 4;
     spr[0]->alpha = 0.0f;
@@ -671,8 +671,8 @@ ItemWnd::ItemWnd()
 NextWnd::NextWnd() : coinsLeft(0), state(STATE_IDLE), timer(0) {
     spr[0] = 0;
     spr[1] = 0;
-    spr[0] = new Sprite(0x12, 1, 0);
-    spr[1] = new Sprite(0x149, 1, 0);
+    spr[0] = new Sprite(0x12);
+    spr[1] = new Sprite(0x149);
     spr[0]->alpha = 0.0f;
     spr[1]->alpha = 0.0f;
     spr[0]->layer = 4;
@@ -817,17 +817,17 @@ inline void ItemWnd::SetGotItemText() {
         break;
     case CHARA_MARIO:
     case CHARA_LUIGI: {
-        sprintf(buf, "%s＆%s", Chara_GetName(CHARA_MARIO, -1), Chara_GetName(CHARA_LUIGI, -1));
+        sprintf(buf, "%s＆%s", Chara_GetName(CHARA_MARIO), Chara_GetName(CHARA_LUIGI));
         break;
     }
     case CHARA_PACMAN:
     case CHARA_MSPACMAN: {
-        sprintf(buf, "%s＆%s", Chara_GetName(CHARA_PACMAN, -1), Chara_GetName(CHARA_MSPACMAN, -1));
+        sprintf(buf, "%s＆%s", Chara_GetName(CHARA_PACMAN), Chara_GetName(CHARA_MSPACMAN));
         texts[1].advance = -4.0f;
         break;
     }
     default:
-        strcpy(buf, Chara_GetName(kind, -1));
+        strcpy(buf, Chara_GetName(kind));
         break;
     }
     if (kind == -1) {
@@ -866,7 +866,7 @@ void ItemWnd::Open() {
                 delete spr[2];
                 spr[2] = 0;
             }
-            spr[2] = new Sprite(0x14A, 1, 0);
+            spr[2] = new Sprite(0x14A);
             spr[2]->SetPos(320.0f, 240.0f);
             spr[2]->layer = 5;
             spr[2]->alpha = 0.0f;
@@ -932,7 +932,7 @@ void ItemWnd::ShowItem() {
             delete spr[1];
             spr[1] = 0;
         }
-        spr[1] = new Sprite(0x19F, 1, 0);
+        spr[1] = new Sprite(0x19F);
         spr[1]->SetPos(386.0f, 256.0f);
         spr[1]->SetAnimParam(RES_ITEM_OVERLAY_0, rb);
         spr[1]->SetAnimParam(RES_ITEMINFO_PANEL_GREEN, ra);
@@ -1046,7 +1046,7 @@ void ItemWnd::ShowTicket() {
             delete spr[1];
             spr[1] = 0;
         }
-        spr[1] = new Sprite(0x1B3, 1, 0);
+        spr[1] = new Sprite(0x1B3);
         spr[1]->SetPos(320.0f, 258.0f);
         spr[1]->SetAnimParam(RES_CP_WIG_COLOURFUL, (short)CoinTicket_GetAnimId(CoinMilestone_GetTicket(entry->param)));
         spr[1]->layer = 5;
@@ -1110,7 +1110,7 @@ void ItemWnd::ShowKart() {
             spr[1] = 0;
         }
         label.Clear();
-        const char *name = Chara_GetName(CoinMilestone_GetChara(entry->param), -1);
+        const char *name = Chara_GetName(CoinMilestone_GetChara(entry->param));
         if (entry->type == MILESTONE_ORIGINAL_KART) {
             texts[0].SetTexture(GetLangText(LANG_GOT_KART_1), name);
             texts[1].SetTexture(GetLangText(LANG_GOT_KART_2));
@@ -1123,7 +1123,7 @@ void ItemWnd::ShowKart() {
                 delete spr[1];
                 spr[1] = 0;
             }
-            spr[1] = new Sprite(0x21, 1, 0);
+            spr[1] = new Sprite(0x21);
             spr[1]->SetPos(320.0f, 260.0f);
             spr[1]->layer = 6;
             spr[1]->alpha = 1.0f;
@@ -1600,7 +1600,7 @@ void clGetCoinLine::Layout(float y) {
     }
 }
 clGetCoinLine::clGetCoinLine(const char *label, int n, float y, clCSModel *m)
-    : value(n), add(0), model(m), rot(0.0f), spr(new Sprite(0x13E, 1, 0)) {
+    : value(n), add(0), model(m), rot(0.0f), spr(new Sprite(0x13E)) {
     timer = 0;
     flashTimer = 0;
     flash = 0;
@@ -1615,7 +1615,7 @@ clGetCoinLine::clGetCoinLine(const char *label, int n, float y, clCSModel *m)
     Layout(y);
 }
 clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
-    : clGetCoinLine("", n, y, 0), perfect(p), bar(new Sprite(0x140, 1, 0)) {
+    : clGetCoinLine("", n, y, 0), perfect(p), bar(new Sprite(0x140)) {
     bar->SetPos(640.0f, 269.5f);
     bar->layer = 1;
     label.Clear();
@@ -1748,7 +1748,7 @@ void clCSSceneCoinMilage::StateLines() {
         state = STATE_SUM;
     }
 }
-clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
+clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F)) {
     flash = 0;
     done = 0;
     timer = 0;

@@ -153,7 +153,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -186,7 +186,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->RemoveHitEntry(w->timers[0], 0)) {
+        if (self->RemoveHitEntry(w->timers[0])) {
             Item_HitOff(self);
             EFFECT->finished = 1;
             EFFECT = 0;

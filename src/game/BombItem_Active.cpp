@@ -161,7 +161,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -215,7 +215,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
                 return;
             }
         }
-        if (self->RemoveHitEntry(w->timers[0], 0)) {
+        if (self->RemoveHitEntry(w->timers[0])) {
             Item_HitOff(self);
             if (w->fx[0] != 0) {
                 w->fx[0]->finished = 1;

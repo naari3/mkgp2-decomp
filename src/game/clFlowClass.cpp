@@ -41,7 +41,7 @@ clFlowClass::clFlowClass() {
     PreloadResource(RES_TITLE_CLASS_GP);
     PreloadResource(RES_TITLE_CLASS_TA);
     PreloadResource(RES_CCSEL_TA_HINT);
-    sprites[0] = new Sprite(0xE, 1, 0);
+    sprites[0] = new Sprite(0xE);
     if (g_gameMode == GAMEMODE_VS) {
         sprites[0]->SetPos(148.0f, 230.0f);
     } else {
@@ -67,7 +67,7 @@ clFlowClass::clFlowClass() {
     startY = 0.0f;
     fading = 0;
     if (g_gameMode != GAMEMODE_VS) {
-        extra = new Sprite(0x47, 1, 0);
+        extra = new Sprite(0x47);
         count = 4;
     } else {
         extra = 0;
@@ -132,7 +132,7 @@ int clFlowClass::Update() {
     switch (state) {
     case STATE_INTRO: {
         if (!sprites[1] && elapsed > 3.0f) {
-            sprites[1] = new Sprite(4, 1, 0);
+            sprites[1] = new Sprite(4);
             if (g_gameMode == GAMEMODE_VS) {
                 sprites[1]->SetPos(320.0f, 230.0f);
             } else {
@@ -140,7 +140,7 @@ int clFlowClass::Update() {
             }
         }
         if (!sprites[2] && elapsed > 5.0f) {
-            sprites[2] = new Sprite(9, 1, 0);
+            sprites[2] = new Sprite(9);
             if (g_gameMode == GAMEMODE_VS) {
                 sprites[2]->SetPos(491.0f, 230.0f);
             } else {

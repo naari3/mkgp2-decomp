@@ -322,7 +322,7 @@ int clFlowChara::Update() {
         if (frame == 28) {
             for (int i = 0; i < CHARA_COUNT; ++i) {
                 normals[i] = new clNormal3D(selectModels[i], 0);
-                normals[i]->SetAnimBinding(this->matrix, 0);
+                normals[i]->SetAnimBinding(this->matrix);
             }
         }
         if (frame == 29) {
@@ -365,7 +365,7 @@ int clFlowChara::Update() {
             FlowCaption_Open(13, 0, captions[selection]);
         }
         if (frame == 22) {
-            header = new Sprite(0x16A, 1, 0);
+            header = new Sprite(0x16A);
             header->SetPos(260.0f, 354.0f);
             g_flowHintFade = 1;
             g_flowHintVariant = 0;
@@ -596,7 +596,7 @@ int clFlowChara::Update() {
         }
         if (alternateNormals[selection] && joint) {
             MtxPtr matrix = HSD_JObjGetMtxPtr(joint);
-            alternateNormals[selection]->SetAnimBinding(matrix, 0);
+            alternateNormals[selection]->SetAnimBinding(matrix);
             alternateNormals[selection]->Exec();
             alternateNormals[selection]->DriveAnimMatrix();
         } else if (models[selection] && joint) {
@@ -731,7 +731,7 @@ void clFlowChara::SetFrameSprite(int slot, int anim, int index, float scale) {
         g_charaFrameParams[slot].index = index;
     }
     if (sprites[slot] == 0) {
-        sprites[slot] = new Sprite(anim, 0, 0);
+        sprites[slot] = new Sprite(anim, 0);
     } else {
         sprites[slot]->SetupAnim(anim, 0);
     }

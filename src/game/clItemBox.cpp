@@ -139,7 +139,7 @@ clItemBox::clItemBox(float x, float z) :
     baseHeight(0.0f), debris(0), position(x, 0.0f, z), rotation(0.0f), step(PMF_OF(&clItemBox::PopOut)),
     state(ITEMBOX_POP_OUT), phase(0.0f), timer(0.0f), scale(0.0f) {
     state = ITEMBOX_POP_OUT;
-    if (!Terrain_GetGroundHeight(&position, &position.y, 0, 0)) {
+    if (!Terrain_GetGroundHeight(&position, &position.y)) {
         DebugPrintf("clItemBox::setup::clGroundColl::chkPoint no ground search\n");
     }
     baseHeight = position.y;

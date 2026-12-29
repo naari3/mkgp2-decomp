@@ -179,7 +179,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
             w->target = ItemTracker_GetTargetKart(self);
             self->DispatchHit(0, 0, 0);
             Item_HitOff(self);

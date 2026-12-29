@@ -164,7 +164,7 @@ public:
             }
         }
         Draw2D_TextF1(layer, 20.0f, 24.0f * cursor + 140.0f, "＞");
-        Draw2D_TextF1(layer, 40.0f, 140.0f, "ＣＨＡＲＡ ： %s", Chara_GetName(character, -1));
+        Draw2D_TextF1(layer, 40.0f, 140.0f, "ＣＨＡＲＡ ： %s", Chara_GetName(character));
         Draw2D_TextF1(layer, 40.0f, 164.0f, "ＴＩＴＬＥ ： %d", title);
         Draw2D_TextF1(layer, 40.0f, 188.0f, "ＰＡＲＡＭ ： %d", variant);
         clRankLog *db = teSingleton<clRankLog>::GetInstance();

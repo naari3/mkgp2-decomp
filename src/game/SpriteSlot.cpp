@@ -224,7 +224,7 @@ void SpriteSlot::SetTranslateDxDy(float dx, float dy) {
  * VfxSlot::SetMatrixSourceEnabled). */
 void SpriteSlot::SetMatrixSourceEnabled(signed char enabled) {
     if (enabled) {
-        object->BindMatrixSource(matrix, 0);
+        object->BindMatrixSource(matrix);
     } else {
         object->ClearAnimBinding();
     }

@@ -186,7 +186,7 @@ clCSOrgKartModel::~clCSOrgKartModel() {
  * matrix (it sits in a 3D scene) instead of the preview camera. */
 void clCSOrgKartModel::Update() {
     if (kartMtx != 0) {
-        kart->SetAnimBinding(kartMtx, 0);
+        kart->SetAnimBinding(kartMtx);
     }
     if (driver != 0) {
         clNormal3D *a;

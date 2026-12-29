@@ -175,7 +175,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         switch (item->CheckCollision()) {
         case ITEMCOLL_HIT: {
             short alias = ItemAlias_HitRemapLookup(item->kind);
-            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(item), alias, 0);
+            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(item), alias);
             work->target = ItemTracker_GetTargetKart(item);
             item->DispatchHit(0, 0, 0);
             Item_HitOffAndReact(item, ITEM_REACT_HIT_KART);

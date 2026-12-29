@@ -280,7 +280,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
             Item_HitOffKeepTarget(self, &w->target);
             if (hit == ITEMCOLL_HIT) {
                 w->bounces = 1;

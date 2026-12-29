@@ -383,7 +383,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (self->subStep == PAKKUN_SNAP && self->RemoveHitEntry(w->timers[0], 0)) {
+        if (self->subStep == PAKKUN_SNAP && self->RemoveHitEntry(w->timers[0])) {
             Item_HitOff(self);
             if (w->hand != 0) {
                 ItemTracker_ReleaseLock(w->hand);

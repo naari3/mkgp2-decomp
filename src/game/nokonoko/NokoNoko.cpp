@@ -414,7 +414,7 @@ NokoNoko::NokoNoko(Vec *pos) {
     rel.z = nearest.z - this->pos.z;
     PSVECNormalize(&rel, &rel);
     yaw = atan2f(rel.x, rel.z);
-    if (Terrain_GetGroundHeight(&this->pos, &h, 0, 0)) {
+    if (Terrain_GetGroundHeight(&this->pos, &h)) {
         this->pos.y = h;
     }
 }
@@ -575,7 +575,7 @@ void NokoNoko::Update() {
     if (hitWall && state < NOKO_KNOCKED) {
         TurnBack();
     }
-    if (Terrain_GetGroundHeight(&pos, &h, 0, 0) && pos.y < h) {
+    if (Terrain_GetGroundHeight(&pos, &h) && pos.y < h) {
         pos.y = h;
     }
     if (model2 != NOKO_MODEL_NONE) {

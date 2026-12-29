@@ -220,7 +220,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     if (self->AdvanceFallingDrop(0.0f, &landed, 0) && landed != 0) {
         self->velocity.y = 0.0f;
     }
-    if (self->RemoveHitEntry(w->timers[0], 0)) {
+    if (self->RemoveHitEntry(w->timers[0])) {
         Item_HitOffAndStop(self);
         if (w->fx != 0) {
             w->fx->finished = 1;

@@ -473,7 +473,7 @@ void clCSKartModel::Draw() {
     tires->RenderJObjTree(7);
     driver->RenderJObjTree(7);
     if (ponytail != 0 && ponytailJoint != 0) {
-        ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(ponytailJoint), 0);
+        ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(ponytailJoint));
         ponytail->DriveAnimMatrix();
         ponytail->RenderJObjTree(7);
     }

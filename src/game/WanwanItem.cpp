@@ -290,7 +290,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
             /* fall through */
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {

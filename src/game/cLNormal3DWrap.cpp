@@ -72,7 +72,7 @@ void cLNormal3DWrap_Slot::Render() {
     clNormal3D *obj = model->GetInstance();
 
     if (matrixSource != 0) {
-        obj->BindMatrixSource(matrixSource, 0);
+        obj->BindMatrixSource(matrixSource);
         obj->DriveAnimMatrix();
     } else {
         obj->ClearAnimBinding();

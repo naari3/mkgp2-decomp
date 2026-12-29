@@ -73,7 +73,7 @@ clFlowTaPlease::clFlowTaPlease() :
     SetSyncTarget(FLOW_TA_PLEASE);
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     input->SetEnabled(1);
-    sprite = new Sprite(0x9F, 0, 0);
+    sprite = new Sprite(0x9F, 0);
     leaving = 0;
     frames = 0;
     selection = -1;

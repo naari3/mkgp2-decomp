@@ -1116,7 +1116,7 @@ void CourseEnvironment::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3
         lo = hi - 2.0f;
     }
     if (lo <= pos.z && pos.z <= hi) {
-        obj->BindMatrixSource(mtx, 0);
+        obj->BindMatrixSource(mtx);
         obj->DriveAnimMatrix();
         obj->RenderJObjTree(7);
     }

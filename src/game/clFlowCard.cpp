@@ -352,7 +352,7 @@ struct SpritePair {
     OwnedSprite a;
     OwnedSprite b;
     unsigned char show;
-    SpritePair() : a(new Sprite(0x4A, 1, 0)), b(new Sprite(0x74, 1, 0)) {
+    SpritePair() : a(new Sprite(0x4A)), b(new Sprite(0x74)) {
         Sprite *s = a.get();
         s->SetPos(193.0f, 450.0f);
         (a.get())->SetLoop(1);

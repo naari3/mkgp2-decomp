@@ -63,7 +63,7 @@ struct clNormal3D {
     float (*GetJObjLocalMatrix())[4];
     float GetAnimFrame();
     int DriveAnimAndSkin(float frame, float speed, clNormal3D *source);
-    int SetAnimBinding(float (*mtx)[4], HSD_JObj *jobj);
+    int SetAnimBinding(float (*mtx)[4], HSD_JObj *jobj = 0);
     int RenderJObjEx(HSD_JObj *jobj, int mode);
     HSD_JObj *GetFirstChildJObj(HSD_JObj *target);
     void TranslateAndMul(float x, float y, HSD_JObj *jobj);
@@ -95,7 +95,7 @@ struct clNormal3D {
     HSD_JObj *ResolveJointByName(const char *name);
     HSD_JObj *GetRootJObj();
     int ClearAnimBinding();
-    int BindMatrixSource(float (*mtx)[4], HSD_JObj *jobj);
+    int BindMatrixSource(float (*mtx)[4], HSD_JObj *jobj = 0);
     int RenderJObjTree(int mode);
     int DriveAnimMatrix();
     void SetPositionX(float v);

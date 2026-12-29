@@ -62,7 +62,7 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
         Vec p;
         p.x = sx;
         p.z = sz;
-        Terrain_GetGroundHeight(&p, &p.y, 0, 0);
+        Terrain_GetGroundHeight(&p, &p.y);
         frame = 0.0f;
         released = 0.0f;
         ground = p.y + g_lakituStartOffsetY;

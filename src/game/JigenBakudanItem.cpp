@@ -325,7 +325,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         switch (collision) {
         case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
-                ItemAlias_HitRemapLookup(item->kind), 0);
+                ItemAlias_HitRemapLookup(item->kind));
         }
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));

@@ -421,7 +421,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
-        if (self->subStep == BANANA_ON_GROUND && self->RemoveHitEntry(w->timers[0], 0)) {
+        if (self->subStep == BANANA_ON_GROUND && self->RemoveHitEntry(w->timers[0])) {
             Item_HitOff(self);
             chained = w->chained;
             if (chained != 0) {

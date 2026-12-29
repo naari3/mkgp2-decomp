@@ -1422,9 +1422,9 @@ public:
         on = 0;
         coinsNeeded = CreditMgr_GetCoinsNeeded(0);
         if (lang == REGION_JPN) {
-            sprite = new Sprite(0x138, 1, 0);
+            sprite = new Sprite(0x138);
         } else {
-            sprite = new Sprite(0x107, 1, 0);
+            sprite = new Sprite(0x107);
         }
         if (sprite != 0) {
             sprite->layer = 1;
@@ -2634,7 +2634,7 @@ inline void clCSPartsSales::Update() {
         return;
     }
     if (!bgmOn) {
-        if (ClSound_PlayBgmStream(BGM_DEMO, 0)) {
+        if (ClSound_PlayBgmStream(BGM_DEMO)) {
             bgmOn = 1;
         }
     }
@@ -3178,7 +3178,7 @@ void clCSPartsSales2::Update() {
             }
             if (sprites[idx] == 0) {
                 if (g_salesSpriteIds[idx] != -1) {
-                    sprites[idx] = new Sprite(g_salesSpriteIds[idx], 1, 0);
+                    sprites[idx] = new Sprite(g_salesSpriteIds[idx]);
                     spriteOn[idx] = 1;
                 }
             }
@@ -3211,7 +3211,7 @@ void clCSPartsSales2::Update() {
                     }
                     cardSlot = -1;
                 }
-                if (ClSound_PlayBgmStream(script[scriptIdx].arg, 0)) {
+                if (ClSound_PlayBgmStream(script[scriptIdx].arg)) {
                     clStream_setVolume(script[scriptIdx].arg, 100);
                     cardSlot = script[scriptIdx].arg;
                 }
@@ -3586,7 +3586,7 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
     case SCRIPT_LOAD_SPRITE:
         if (sprites[arg] == 0) {
             if (g_salesSpriteIds[arg] != -1) {
-                sprites[arg] = new Sprite(g_salesSpriteIds[arg], 1, 0);
+                sprites[arg] = new Sprite(g_salesSpriteIds[arg]);
                 spriteOn[arg] = 1;
             }
         }
@@ -3632,7 +3632,7 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     SpriteHandle_ResetAll();
     done = 0;
     sprite = 0;
-    sprite = new Sprite(ids.id[which], 1, 0);
+    sprite = new Sprite(ids.id[which]);
     if (sprite != 0) {
         sprite->layer = 7;
     }
@@ -3757,15 +3757,15 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
         logo = 1;
         cam = 0;
     }
-    banner = new Sprite(0x1AE, 1, 0);
+    banner = new Sprite(0x1AE);
     if (banner != 0) {
         banner->SetPos(320.0f, 137.0f);
     }
     if (Backup_GetRegion() == REGION_JPN) {
-        ticker = new Sprite(0x13D, 1, 0);
+        ticker = new Sprite(0x13D);
         width = 450.0f;
     } else {
-        ticker = new Sprite(0x10B, 1, 0);
+        ticker = new Sprite(0x10B);
         width = 790.0f;
     }
 }

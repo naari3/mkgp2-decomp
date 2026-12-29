@@ -390,9 +390,9 @@ public:
 public:
     clHidaka_test09() {
         for (int k = 0; k < 4; k++) s[k] = 0;
-        s[0] = new Sprite(0x13D, 1, 0);
+        s[0] = new Sprite(0x13D);
         SetSpritePosition(0, 320.0f, 240.0f);
-        s[1] = new Sprite(0x10B, 1, 0);
+        s[1] = new Sprite(0x10B);
         SetSpritePosition(1, 320.0f, 240.0f);
     }
 };
@@ -405,7 +405,7 @@ public:
     Sprite *s[1];
 public:
     clHidaka_test11() {
-        s[0] = new Sprite(0x138, 1, 0);
+        s[0] = new Sprite(0x138);
         s[0]->layer = 0;
         s[0]->SeekEnd();
     }

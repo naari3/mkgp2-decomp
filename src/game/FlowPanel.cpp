@@ -130,7 +130,7 @@ inline void FlowPanel::ClosePanel() {
         if (frame) {
             frame->SetupAnim(15);
         } else {
-            frame = new Sprite(15, 1, 0);
+            frame = new Sprite(15);
         }
         frame->SetAnimTime(0.0f);
         frame->layer = layer;
@@ -380,7 +380,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     if (frame) {
         frame->SetupAnim(0x10);
     } else {
-        frame = new Sprite(0x10, 1, 0);
+        frame = new Sprite(0x10);
     }
     frame->SetPos(g_flowPanelOffsets[0].x, g_flowPanelOffsets[0].y);
     frame->layer = layer;
@@ -435,7 +435,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
         if (busyIcon) {
             busyIcon->SetupAnim(0x19);
         } else {
-            busyIcon = new Sprite(0x19, 1, 0);
+            busyIcon = new Sprite(0x19);
         }
         busyIcon->SetLoop(1);
         busyIcon->layer = 6;
@@ -464,7 +464,7 @@ void FlowPanel::Close() {
     if (frame != 0) {
         frame->SetupAnim(0xF);
     } else {
-        frame = new Sprite(0xF, 1, 0);
+        frame = new Sprite(0xF);
     }
     frame->SetAnimTime(0.0f);
     frame->layer = layer;

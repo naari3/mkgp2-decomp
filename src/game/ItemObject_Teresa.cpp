@@ -174,7 +174,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             alias = ItemAlias_HitRemapLookup(self->kind);
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, 0);
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias);
             sub->target = ItemTracker_GetTargetKart(self);
             self->DispatchHit(0, 0, 0);
             Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);

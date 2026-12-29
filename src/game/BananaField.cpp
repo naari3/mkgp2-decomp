@@ -187,7 +187,7 @@ BananaField::BananaField(int course) {
         items[i].pos.x = spawn[i].x;
         items[i].pos.y = spawn[i].y;
         items[i].pos.z = spawn[i].z;
-        if (Terrain_GetGroundHeight(&items[i].pos, &height, 0, 0)) {
+        if (Terrain_GetGroundHeight(&items[i].pos, &height)) {
             items[i].pos.y = height;
         }
     }

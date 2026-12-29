@@ -86,10 +86,10 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
       ax(213.0f), ay(250.0f), bx(426.0f), by(250.0f),
       idxA(index), idxB(index), credits(-1), creditOn(0), showFrame(0), showPrompts(0),
       nextIdx(0), fadeAlpha(0), fadeFrame(0), creditMgr(-1), changed(1), labels(4),
-      frame(new Sprite(0x12, 1, 0)),
-      cursor(new Sprite(0x9d, 1, 0)),
-      prompt0(new Sprite(0x4a, 1, 0)),
-      prompt1(new Sprite(0x74, 1, 0)) {
+      frame(new Sprite(0x12)),
+      cursor(new Sprite(0x9d)),
+      prompt0(new Sprite(0x4a)),
+      prompt1(new Sprite(0x74)) {
     if (idxA == 4 || idxA == 5 || idxA == 7 || idxA == 8) {
         creditOn = 1;
         nextIdx = idxA;
@@ -106,11 +106,9 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
     for (std::vector<Sprite *>::iterator it = sprites.begin(); it != sprites.end(); ++it) *it = 0;
     for (std::vector<TextManager *>::iterator it = labels.begin(); it != labels.end(); ++it) *it = 0;
     sprites.at(0) = new Sprite(
-        mode == 0 ? g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenIn : g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].otherIn,
-        1, 0);
+        mode == 0 ? g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenIn : g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].otherIn);
     sprites.at(1) = new Sprite(
-        mode == 1 ? g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].chosenIn : g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].otherIn,
-        1, 0);
+        mode == 1 ? g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].chosenIn : g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].otherIn);
     sprites.at(0)->SetAnimParam(0x23e7, 0x1ecd);
     sprites.at(1)->SetAnimParam(0x23e7, 0x1ecd);
     for (std::vector<TextManager *>::iterator it = labels.begin(); it != labels.end(); ++it) {

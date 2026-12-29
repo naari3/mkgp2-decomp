@@ -170,7 +170,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
         switch (collision) {
         case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
-                                    ItemAlias_HitRemapLookup(item->kind), 0);
+                                    ItemAlias_HitRemapLookup(item->kind));
         }
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {
@@ -229,7 +229,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             Item_HitOffAndReact(item, ITEM_REACT_FELL);
             return;
         }
-        if (item->RemoveHitEntry(context->timers[0], 0)) {
+        if (item->RemoveHitEntry(context->timers[0])) {
             Item_HitOff(item);
             Item_Dispose(item);
         }

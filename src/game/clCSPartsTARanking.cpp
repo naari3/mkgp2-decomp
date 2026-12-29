@@ -128,7 +128,7 @@ enum {
 
 clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
 {
-    Sprite *s = new Sprite(0x1c5, 0, 0);
+    Sprite *s = new Sprite(0x1c5, 0);
     LoadColumns(s);
     if (isEnglishVersion()) {
         float x = xs[TACOL_TITLE];
@@ -144,7 +144,7 @@ clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f),
 
 clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
 {
-    Sprite *s = new Sprite(0x1c5, 0, 0);
+    Sprite *s = new Sprite(0x1c5, 0);
     LoadColumns(s);
     if (isEnglishVersion()) {
         float x = xs[TACOL_TITLE];
@@ -253,7 +253,7 @@ void clCSPartsTARanking::Show() {
     item->tracks[1].Set(1.25f, 1.25f, 1.0e39f);
     vec.push_back(item);
 
-    Sprite *sprite = new Sprite(0x74, 1, 0);
+    Sprite *sprite = new Sprite(0x74);
     sprite->SetPos(286.0f, 454.0f);
     sprite->SetLoop(1);
     item = new PanelItem(sprite, 0x2d);

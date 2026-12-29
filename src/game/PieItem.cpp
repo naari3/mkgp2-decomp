@@ -182,7 +182,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
         item->EaseScale(2.0f);
         switch(item->CheckCollision()) {
         case ITEMCOLL_HIT: {
-            RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),ItemAlias_HitRemapLookup(item->kind),0);
+            RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),ItemAlias_HitRemapLookup(item->kind));
             item->DispatchHit(0,0,0);
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);

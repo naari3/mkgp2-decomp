@@ -37,7 +37,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     clButtonLamp::GetInstance()->SetLamp0(1);
     clButtonLamp::GetInstance()->SetLamp1(0);
     MenuInput_Disable();
-    sprite = new Sprite(0x147, 1, 0);
+    sprite = new Sprite(0x147);
     sprite->SetPos(0.0f, 0.0f);
     ResCtrl res;
     res.mode = RESCTRL_TEV_COLOR;

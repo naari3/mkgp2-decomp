@@ -788,7 +788,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
         *(RibbonUvIdx *)uvIdx = sRibbonUvIdx;
 
         if (self->work.handle[1] != -1) {
-            if (!Resource_LoadTexUV(self->work.handle[1], uv0[0], 0)) {
+            if (!Resource_LoadTexUV(self->work.handle[1], uv0[0])) {
                 return;
             }
             GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -844,7 +844,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                 }
             }
 
-            if (!Resource_LoadTexUV(self->work.handle[0], uv1[0], 0)) {
+            if (!Resource_LoadTexUV(self->work.handle[0], uv1[0])) {
                 return;
             }
             GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -1052,7 +1052,7 @@ void Item_OjamaScreen_Render(ItemObject *self) {
         Mtx_TransposeFromMtx44(m34[i], m[i]);
     }
     for (i = 0; i < 3; i++) {
-        self->sprite.object->BindMatrixSource(m34[i], 0);
+        self->sprite.object->BindMatrixSource(m34[i]);
         self->sprite.object->DriveAnimMatrix();
         self->sprite.object->RenderJObjTree(7);
     }
@@ -1086,7 +1086,7 @@ void Item_OjamaScreen_Render(ItemObject *self) {
         }
         for (i = 1; i >= 0; i--) {
             if (carrots->names[i] != -1) {
-                if (!Resource_LoadTexUV(carrots->names[i], uv[0], 0)) {
+                if (!Resource_LoadTexUV(carrots->names[i], uv[0])) {
                     return;
                 }
                 for (int j = 0; j < 3; j++) {

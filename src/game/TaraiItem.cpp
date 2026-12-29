@@ -330,7 +330,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             item->ApplyEffectToTarget(state->target, effect);
             switch (effect) {
             case ITEMCOLL_HIT:
-                RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind), 0);
+                RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind));
                 item->DispatchHit(0, &item->position, state->target);
                 {
                     SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position);

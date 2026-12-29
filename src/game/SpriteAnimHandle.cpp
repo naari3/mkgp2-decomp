@@ -50,7 +50,7 @@ unsigned char IsCardPlayAvailable(void) {
 
 extern "C" void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resource, int enabled, float x, float y) {
     if (!*self) {
-        *self = new Sprite(resource->id, 1, 0);
+        *self = new Sprite(resource->id);
         (*self)->SetPos(x, y);
         (*self)->SetLoop(enabled);
     }
@@ -65,7 +65,7 @@ void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int m
 }
 
 SpriteAnimHandle::SpriteAnimHandle(int resource) : sprite(0) {
-    sprite = new Sprite(resource, 1, 0);
+    sprite = new Sprite(resource);
     short *src = sprite->data->params;
     for (int i = 0; i < 50; ++i) {
         keys[i] = src[i];

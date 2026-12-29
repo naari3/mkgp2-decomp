@@ -198,7 +198,7 @@ void clRBShootingStar::Draw() {
             Mtx_GetTranslation(&pos, p->matrix);
             if (Cull_SphereVisible(&pos, 50.0f)) {
                 model->SetAnimFrame(p->age);
-                model->SetAnimBinding(p->matrix, 0);
+                model->SetAnimBinding(p->matrix);
                 model->Exec();
                 model->DriveAnimMatrix();
                 model->RenderJObjTree(7);

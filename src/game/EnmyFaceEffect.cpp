@@ -1166,7 +1166,7 @@ inline void clEFacePoly::DrawPen(const int &pen, FaceMtx &projection, FaceMtx &t
         }
         PSMTXConcat(projection, effect->penMtx, temporary);
         PSMTXConcat(translation, temporary, temporary);
-        models[pen]->SetAnimBinding(temporary, 0);
+        models[pen]->SetAnimBinding(temporary);
         models[pen]->SetAnimFrame(frame);
         if (pen == clEFacePolyEffect::PEN_RAKUGAKI) {
             models[pen]->Exec();
@@ -1254,7 +1254,7 @@ void clEFacePoly::DrawPoly() {
         FaceDrawVec *draw = vertices;
         int i, j, quad;
         TransformQuads(draw, sQuadNormal, world, i, j);
-        if (!Resource_LoadTexUV(photoRes, rect, 0)) {
+        if (!Resource_LoadTexUV(photoRes, rect)) {
             DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d", 0x5e2);
             HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
             return;
@@ -1266,7 +1266,7 @@ void clEFacePoly::DrawPoly() {
         FaceDrawVec *draw = vertices;
         int i, j, quad;
         TransformQuads(draw, sQuadRight, world, i, j);
-        Resource_LoadTexUV(emblemRes, rect, 0);
+        Resource_LoadTexUV(emblemRes, rect);
         FillFaceUV(uv, rect);
         DrawQuads(draw, uv, &offset, quad);
     }
@@ -1274,7 +1274,7 @@ void clEFacePoly::DrawPoly() {
     float *uvBase;
     const FaceDrawVec *alternateBase = sQuadWide;
     BuildFaceQuads(this, vertexBase, alternateBase, world);
-    Resource_LoadTexUV(nameRes, rect, 0);
+    Resource_LoadTexUV(nameRes, rect);
     uvBase = uv;
     FillDisplacedFaceUV(uvBase, rect, &offset);
     {
@@ -1294,7 +1294,7 @@ void clEFacePoly::DrawPoly() {
             ++q;
             ++p;
         }
-        Resource_LoadTexUV(sFaceSprites[9], rect, 0);
+        Resource_LoadTexUV(sFaceSprites[9], rect);
         FillTopFaceUV(uvBase, rect);
         offset.x += offset.x;
         offset.z += offset.z;
@@ -1303,7 +1303,7 @@ void clEFacePoly::DrawPoly() {
     int kind = effect->anim;
     if (kind != -1) {
         BuildOverlayQuads(this, vertexBase, alternateBase, scale, translation, temporary, copy);
-        Resource_LoadTexUV(sFaceSprites[kind], rect, 0);
+        Resource_LoadTexUV(sFaceSprites[kind], rect);
         offset.x += offset.x;
         offset.z += offset.z;
         FillFaceUVExpanded(uvBase, rect);

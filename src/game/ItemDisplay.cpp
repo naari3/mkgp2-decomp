@@ -79,7 +79,7 @@ void ItemDisplay::Start(int item) {
     }
     state = STATE_OPEN;
     if (sprite == 0) {
-        sprite = new Sprite(0xC8, 0, 0);
+        sprite = new Sprite(0xC8, 0);
         sprite->SetAnimParam(RES_TITLE_CARD_QUESTION, item);
         sprite->Preload();
     } else {

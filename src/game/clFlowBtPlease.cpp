@@ -248,8 +248,8 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
         const char *name, int number, const char *detail, int label, clCamera *scene_, LObjList *lights_)
     : nsMenuUtil::clMenuNode(0, frames),
       placement(&rankingPlacements[position]),
-      back(new Sprite(0x1E1, 1, 0)), front(new Sprite(0x1E0, 1, 0)),
-      mark(new Sprite(0xCA, 1, 0)),
+      back(new Sprite(0x1E1)), front(new Sprite(0x1E0)),
+      mark(new Sprite(0xCA)),
       driver(new KartDriver(6, character, matrix, 0, 0, originalKart == 1 ? KART_ORIGINAL : KART_NORMAL)),
       speed(0.0f), time(0.0f), scene(scene_), lights(lights_), y(panelY), hideMark(0) {
     noPhoto = 0;
@@ -354,7 +354,7 @@ clFlowBtPlease::clFlowBtPlease() {
     SetSyncTarget(FLOW_BT_PLEASE);
     SetupBgSprites(0);
     state = -1;
-    Sprite *sprite = new Sprite(0x14F, 1, 0);
+    Sprite *sprite = new Sprite(0x14F);
     bool longRound = g_longRoundFlag != 0;
     sprite->SetAnimParam(RES_BGIMG_MH_5A, Course_GetBgImage(g_cupId, longRound, 0));
     sprite->SetAnimParam(RES_BGIMG_MH_5B, Course_GetBgImage(g_cupId, longRound, 1));

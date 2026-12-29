@@ -151,7 +151,7 @@ inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float a
     float mtx[3][4];
 
     slot->center.y += 1.0f;
-    shadowObj->BindMatrixSource(mtx, 0);
+    shadowObj->BindMatrixSource(mtx);
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), m, m);
     Mtx44_Scale_Uniform(scale, m, m);

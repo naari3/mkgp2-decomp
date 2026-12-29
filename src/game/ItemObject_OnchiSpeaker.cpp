@@ -165,7 +165,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
         switch (item->CheckCollision()) {
         case ITEMCOLL_HIT: {
             short hit = ItemAlias_HitRemapLookup(item->kind);
-            RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(item), hit, 0);
+            RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(item), hit);
             state->target = ItemTracker_GetTargetKart(item);
             item->DispatchHit(0, 0, 0);
             Item_HitOffAndReact(item, ITEM_REACT_HIT_KART);

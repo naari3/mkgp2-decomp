@@ -547,7 +547,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
         PreloadResource(RES_ED_COPYRIGHT_E);
     }
     PreloadResource(RES_NAMCO_LOGO);
-    ClSound_PlayBgmStream(BGM_SYS_END, 0);
+    ClSound_PlayBgmStream(BGM_SYS_END);
     clStream_setVolume(BGM_SYS_END, ClSound_GetBgmVolume());
 }
 
@@ -580,7 +580,7 @@ inline clAccoladeTask::clAccoladeTask(int i) {
     confetti = new ConfettiField;
     platform = new clCSPartsPlatform(0);
     platform->Spawn(0, g_characterId);
-    sprite = new Sprite(EndingIntroSpriteIds[i], 1, 0);
+    sprite = new Sprite(EndingIntroSpriteIds[i]);
     dim.mode = RESCTRL_TEV_COLOR;
     dim.SetSize(640.0f, 480.0f);
     dim.Show(320.0f, 240.0f);

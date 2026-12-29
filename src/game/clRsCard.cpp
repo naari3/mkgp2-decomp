@@ -598,7 +598,7 @@ struct clDroppedScene : clSceneInterface {
 };
 clDroppedScene::~clDroppedScene() {}
 clDroppedScene::clDroppedScene() {
-    FadeObj *node = new FadeObj(new Sprite(0x3F, 1, 0), 30);
+    FadeObj *node = new FadeObj(new Sprite(0x3F), 30);
     node->tracks[0].Set(0.0f, 1.0f, 0.1f);
     nodes.push_back(node);
 }

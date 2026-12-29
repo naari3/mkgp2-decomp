@@ -225,7 +225,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     if (DEG_TO_RAD(360.0f) <= self->rotation.y) {
         self->rotation.y -= DEG_TO_RAD(360.0f);
     }
-    if (self->RemoveHitEntry(w->timers[0], 0)) {
+    if (self->RemoveHitEntry(w->timers[0])) {
         Item_HitOffAndStop(self);
         Item_Dispose(self);
     }

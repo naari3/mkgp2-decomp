@@ -322,7 +322,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         switch (res) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (res == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -417,7 +417,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
         }
         if (sub->phase == HARISENBON_PHASE_PLANTED) {
-            if (self->RemoveHitEntry(sub->timers[0], 0)) {
+            if (self->RemoveHitEntry(sub->timers[0])) {
                 Item_HitOff(self);
                 if (sub->smoke != 0) {
                     sub->smoke->finished = 1;

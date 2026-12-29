@@ -660,7 +660,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             s[1][1] = 0.05f;
             s[0][0] = 0.05f;
             PSMTXConcat(s, m, m);
-            model->SetAnimBinding(m, 0);
+            model->SetAnimBinding(m);
             model->SetColorAlphaOnly(penAlpha);
             model->DriveAnimMatrix();
             model->RenderJObjTree(7);

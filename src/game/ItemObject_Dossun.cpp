@@ -256,7 +256,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
                 break;
             }
             if (w->timers[1] == 0) {
-                if (!self->RemoveHitEntry(w->timers[0], 0)) {
+                if (!self->RemoveHitEntry(w->timers[0])) {
                     self->subStep = DOSSUN_STOMP_LIFT;
                     self->mode = ITEM_STEP_SETUP;
                 } else {
@@ -301,7 +301,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
             if (w->landed == 0) {
                 self->DispatchHit(0, &self->position, 0);
                 Item_HitOff(self);

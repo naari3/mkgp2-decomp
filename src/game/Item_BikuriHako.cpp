@@ -238,7 +238,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         sub->phase = 0.0f;
     }
     self->position.y += Bob(sub->phase);
-    if (self->RemoveHitEntry(sub->timers[0], 0)) {
+    if (self->RemoveHitEntry(sub->timers[0])) {
         Item_HitOffAndStop(self);
         Item_Dispose(self);
     }

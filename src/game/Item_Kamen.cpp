@@ -180,7 +180,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind));
         Item_HitOffKeepTarget(self, &sub->target);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;

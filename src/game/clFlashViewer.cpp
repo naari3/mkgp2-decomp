@@ -23,7 +23,7 @@ struct clFlashViewer : clJobRunner {
         Frame_SetClearColor(0, 0x8F, 0, 0);
         animation = 0;
         repeat = 0;
-        sprite = new Sprite(0, 1, 0);
+        sprite = new Sprite(0);
         sprite->SetLoop(1);
         sprite->SetPos(320.0f, 240.0f);
     }

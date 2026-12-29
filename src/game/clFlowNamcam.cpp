@@ -118,24 +118,24 @@ clFlowNamcam::clFlowNamcam() {
     }
     for (int i = 0; i < NAMCAM_FRAMES; i++) {
         if (i == 0) {
-            icons[i] = new Sprite(0x1b2, 0, 0);
+            icons[i] = new Sprite(0x1b2, 0);
             icons[i]->SetAnimParam(RES_CP_MARIO_CAP, mileageCharacter[g_characterId].icon);
             icons[i]->Preload();
-            labels[i] = new Sprite(0x1ae, 0, 0);
+            labels[i] = new Sprite(0x1ae, 0);
             labels[i]->SetAnimParam(RES_NAMCAM_FRAME_MARIO, mileageCharacter[g_characterId].title);
             labels[i]->Preload();
         } else {
             if (available[i]) {
-                icons[i] = new Sprite(0x1b3, 0, 0);
+                icons[i] = new Sprite(0x1b3, 0);
                 icons[i]->SetAnimParam(RES_CP_WIG_COLOURFUL, mileageEntries[i - 1].label);
                 icons[i]->Preload();
                 icons[i]->alpha = 0.7f;
                 icons[i]->SetScale(0.6f);
                 count++;
             } else {
-                icons[i] = new Sprite(0x1b1, 1, 0);
+                icons[i] = new Sprite(0x1b1);
             }
-            labels[i] = new Sprite(0x1ae, 0, 0);
+            labels[i] = new Sprite(0x1ae, 0);
             labels[i]->SetAnimParam(RES_NAMCAM_FRAME_MARIO, mileageEntries[i - 1].title);
             labels[i]->Preload();
         }
@@ -383,8 +383,8 @@ int clFlowNamcam::Confirm() {
     }
     counter++;
     if (counter == 0x168) {
-        cursorL = new Sprite(0x5b, 1, 0);
-        cursorR = new Sprite(0x5b, 1, 0);
+        cursorL = new Sprite(0x5b);
+        cursorR = new Sprite(0x5b);
         cursorL->SetPos(124.0f, 148.0f);
         cursorR->SetPos(514.0f, 148.0f);
     }

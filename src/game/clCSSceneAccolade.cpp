@@ -561,10 +561,10 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     itemFader = 0;
     if (item != 0) {
         if (winnerIsLocal == 1) {
-            itemFader = new Sprite(0x40, 1, 0);
+            itemFader = new Sprite(0x40);
             itemFader->SetPos(113.0f, 374.0f);
         } else {
-            itemFader = new Sprite(0x41, 1, 0);
+            itemFader = new Sprite(0x41);
             itemFader->SetPos(320.0f, 373.0f);
         }
         itemFader->alpha = 0.0f;
@@ -720,7 +720,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.color = 0xFFFFFF00 | (unsigned char)(255.0f * alpha);
         ctx->Draw(&tm, 0);
     } else {
-        Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetLangText(LANG_WINNER_GOT_PRIZE), Chara_GetName(slot->character, -1));
+        Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetLangText(LANG_WINNER_GOT_PRIZE), Chara_GetName(slot->character));
     }
     itemFader->alpha = alpha;
 }
@@ -962,7 +962,7 @@ void clCSSceneAccolade::Update() {
     }
     if (state <= STATE_TITLE_SCENE_HOLD && state >= STATE_PRIZE_IN && titleChanged == 1 && titleEarned == 0 && cupCleared == 0 &&
         !ClSound_IsActive(SE_FANFARE) && !clStream_IsPlaying(BGM_SYS_SLT)) {
-        ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+        ClSound_PlayBgmStream(BGM_SYS_SLT);
         clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
     }
     RumbleUpdate();

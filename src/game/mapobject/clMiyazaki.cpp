@@ -782,7 +782,7 @@ int MiyazakiConsole_OnNumberMenu(int msg, void *, int id, int, unsigned int valu
                 clStream_stop(g_miyazakiStreamHandle);
                 g_miyazakiStreamHandle = -1;
             }
-            ClSound_PlayBgmStream(id, 0);
+            ClSound_PlayBgmStream(id);
             clStream_setVolume(id, g_miyazakiSoundVolume);
             g_miyazakiStreamHandle = id;
             break;

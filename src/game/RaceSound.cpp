@@ -584,7 +584,7 @@ void RaceSound::Update() {
         case RSBGM_START:
             StopBgm(0);
             if (kind) {
-                if (ClSound_PlayBgmStream(bgm[0], 0)) {
+                if (ClSound_PlayBgmStream(bgm[0])) {
                     clStream_setVolume(bgm[0], (float)volume * duck);
                     EndMode();
                 }
@@ -601,7 +601,7 @@ void RaceSound::Update() {
             switch (phase) {
             case 0:
                 if (kind) {
-                    if (ClSound_PlayBgmStream(bgm[1], 0)) {
+                    if (ClSound_PlayBgmStream(bgm[1])) {
                         clStream_setVolume(bgm[1], (float)volume * duck);
                         phase++;
                     }

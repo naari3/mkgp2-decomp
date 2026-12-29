@@ -57,7 +57,7 @@ clMnSystem::clMnSystem() : task(0), state(MNSYSTEM_ATTRACT) {
                 CreateInputState();
             }
             if (!clStream_IsPlaying(BGM_SYS_SLT)) {
-                ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+                ClSound_PlayBgmStream(BGM_SYS_SLT);
                 clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
             }
         }
@@ -310,7 +310,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
         break;
     }
     fade->Set(0xFF, 0, 0xF);
-    ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+    ClSound_PlayBgmStream(BGM_SYS_SLT);
     clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
     list->AddInitialTask();
     int id = state;
@@ -547,7 +547,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
 void clMnSystem01Battle::Update() {
     if (!bgmStarted) {
         if (SyncSlot_GetRecv()->choice.bytes.phase == LINKPHASE_MENU) {
-            ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+            ClSound_PlayBgmStream(BGM_SYS_SLT);
             clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
             bgmStarted = true;
         }
