@@ -181,7 +181,7 @@ void clCSPartsConquer::Update() {
         tm.color = ((int)(255.0f * u) & 0xFF) | 0xE0E02000;
         anims[3]->sprite->alpha = u;
         anims[4]->sprite->alpha = u;
-        if (22.0f == t) {
+        if (t == 22.0f) {
             state = STATE_SPIN;
             t = 0.0f;
         }

@@ -108,7 +108,7 @@ public:
         prevPos = pos;
         Curve_QuadBezier(&p0, &p1, &p2, &pos, t);
         PSVECSubtract(&pos, &prevPos, &d);
-        if (0.0f != d.x || 0.0f != d.y || 0.0f != d.z) {
+        if (d.x != 0.0f || d.y != 0.0f || d.z != 0.0f) {
             heading = atan2f(d.x, d.z);
         }
         UpdateFrame();

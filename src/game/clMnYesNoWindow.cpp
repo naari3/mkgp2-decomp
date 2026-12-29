@@ -355,7 +355,7 @@ void clMnYesNoInterface::Animate() {
     pulse->Step();
     if (pulse->Done()) {
         float v = pulse->Value();
-        if (1.06f == v) {
+        if (v == 1.06f) {
             if (sel) {
                 fade->Set(30.0f, 20.0f, 5);
                 pulse->Set(1.06f, 1.0f, 5);
@@ -363,7 +363,7 @@ void clMnYesNoInterface::Animate() {
                 fade->Set(30.0f, -1.0f, 5);
                 pulse->Set(1.06f, 0.73f, 5);
             }
-        } else if (0.73f == v) {
+        } else if (v == 0.73f) {
             if (sel) {
                 fade->Set(-1.0f, 30.0f, 5);
                 pulse->Set(0.73f, 1.06f, 5);
@@ -378,16 +378,16 @@ void clMnYesNoInterface::Animate() {
     if (sel) {
         if (zoomX->Done()) {
             float v = zoomX->Value();
-            if (1.06f == v) {
+            if (v == 1.06f) {
                 zoomX->Set(1.06f, 1.04f, 5);
                 zoomY->Set(1.04f, 1.06f, 5);
-            } else if (1.04f == v) {
+            } else if (v == 1.04f) {
                 zoomX->Set(1.04f, 0.96f, 0xF);
                 zoomY->Set(1.06f, 0.94f, 0xF);
-            } else if (0.96f == v) {
+            } else if (v == 0.96f) {
                 zoomX->Set(0.96f, 0.94f, 5);
                 zoomY->Set(0.94f, 0.96f, 5);
-            } else if (0.94f == v) {
+            } else if (v == 0.94f) {
                 zoomX->Set(0.94f, 1.0f, 0xA);
                 zoomY->Set(0.96f, 1.0f, 0xA);
             } else {
@@ -404,7 +404,7 @@ void clMnYesNoInterface::Animate() {
         float v = appear->Value();
         switch (state) {
         case YESNO_OPENING:
-            if (1.1f == v) {
+            if (v == 1.1f) {
                 appear->Set(1.1f, 1.0f, 5);
                 return;
             }
@@ -412,11 +412,11 @@ void clMnYesNoInterface::Animate() {
             state = YESNO_OPEN;
             return;
         case YESNO_CLOSING:
-            if (0.8f == v) {
+            if (v == 0.8f) {
                 appear->Set(0.8f, 0.75f, 5);
                 return;
             }
-            if (0.75f == v) {
+            if (v == 0.75f) {
                 appear->Set(0.75f, 2.5f, 0xF);
                 offX->Set(0.0f, 320.0f - x, 0xF);
                 offY->Set(0.0f, 262.0f - y, 0xF);
@@ -583,23 +583,23 @@ void clMnSelYes::Update() {
         fader78->Step();
         if (fader74->Done()) {
             float v = fader74->Value();
-            if (2.65f == v) {
+            if (v == 2.65f) {
                 fader74->Set(2.65f, 2.6f, 5);
                 fader78->Set(2.6f, 2.65f, 5);
                 return;
             }
-            if (2.6f == v) {
+            if (v == 2.6f) {
                 fader74->Set(2.6f, 2.4f, 0xF);
                 fader78->Set(2.65f, 2.35f, 0xF);
                 return;
             }
-            if (2.4f == v) {
+            if (v == 2.4f) {
                 fader70->Set(0xFF, 0, 0xF);
                 fader74->Set(2.4f, 2.35f, 5);
                 fader78->Set(2.35f, 2.4f, 5);
                 return;
             }
-            if (2.35f == v) {
+            if (v == 2.35f) {
                 fader70->Set(0xFF, 0, 0xF);
                 fader74->Set(2.35f, 2.47f, 0xA);
                 fader78->Set(2.4f, 2.47f, 0xA);
@@ -701,7 +701,7 @@ void clMnCdAllowDraw::Update() {
     scale->Step();
     alpha->Step();
     if (alpha->Done()) {
-        if (1.0f == alpha->Value()) {
+        if (alpha->Value() == 1.0f) {
             alpha->Set(1.0f, 0.3f, 0xA);
             return;
         }

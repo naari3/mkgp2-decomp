@@ -4023,7 +4023,7 @@ int clTestMode::Bookkeeping_VersusPage(int phase, int startCursor)
         float ratio31 = (float)stats->vsDn.course[2] / total;
         float ratio32 = (float)stats->vsDn.course[3] / total;
         int row;
-        if (0.0f == total) {
+        if (total == 0.0f) {
             ratio0 = 0.0f;
             ratio1 = ratio2 = ratio3 = ratio4 = ratio5 = ratio6 = ratio7 = ratio8 = 0.0f;
             ratio9 = ratio10 = ratio11 = ratio12 = ratio13 = ratio14 = ratio15 = ratio16 = 0.0f;
@@ -4108,7 +4108,7 @@ int clTestMode::Bookkeeping_TimeAttackPage(int phase, int unused)
         float ratio30 = (float)stats->taDn.course[1].plays / total;
         float ratio31 = (float)stats->taDn.course[2].plays / total;
         float ratio32 = (float)stats->taDn.course[3].plays / total;
-        if (0.0f == total) {
+        if (total == 0.0f) {
             ratio0 = 0.0f;
             ratio1 = ratio2 = ratio3 = ratio4 = ratio5 = ratio6 = ratio7 = ratio8 = 0.0f;
             ratio9 = ratio10 = ratio11 = ratio12 = ratio13 = ratio14 = ratio15 = ratio16 = 0.0f;

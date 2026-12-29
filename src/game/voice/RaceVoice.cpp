@@ -5118,7 +5118,7 @@ unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry) {
     float dz = qz - pz;
     sz = s->z2 - s->z1;
     float den = sx * dz - dx * sz;
-    if (0.0f == den) {
+    if (den == 0.0f) {
         return 0;
     }
     float ox = s->x1 - px;

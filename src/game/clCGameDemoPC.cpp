@@ -81,7 +81,7 @@ int clCGameDemoPC::Update() {
     Vec d;
     PSVECSubtract(&cur, &prev, &d);
     float dist = PSVECMag(&d);
-    if (0.0f != dist && time > 0.0f) {
+    if (dist != 0.0f && time > 0.0f) {
         Vec fwd;
         Mtx_GetAxisZ(&fwd, matrix);
         PSVECNormalize(&d, &d);
@@ -92,11 +92,11 @@ int clCGameDemoPC::Update() {
     }
     driver->itemBus->SnapshotAndFullReset();
     DemoScene_DriveKart(driver, visual, angle, dist);
-    if (150.0f == time) {
+    if (time == 150.0f) {
         driver->SetAnimJump();
         visual->SuppressTireEffect();
     }
-    if (190.0f == time) {
+    if (time == 190.0f) {
         visual->ResumeTireEffect(1.0f);
     }
     driver->itemBus->TickStruckFrames();

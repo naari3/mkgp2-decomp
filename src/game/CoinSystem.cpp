@@ -211,7 +211,7 @@ inline void Coin::WrapSpin() {
 }
 
 inline void Coin::StartHoming() {
-    if (0.0f == timer) {
+    if (timer == 0.0f) {
         scale = 1.0f;
         timer = 0.1f;
         rot = 0.0f;
@@ -317,7 +317,7 @@ void CoinSystem_UpdateAll() {
             }
             break;
         case COIN_COLLECT:
-            if (0.0f == c->timer) {
+            if (c->timer == 0.0f) {
                 if (c->mode == COIN_KIND_MARIO) {
                     g_coinsCollectedBySlot[c->owner->slot]++;
                     if (c->owner->localPlayer == 1 && !g_raceEnded) {

@@ -512,7 +512,7 @@ void RaceSound::Update() {
                 }
                 if (SoundMgr_IsActive(SE_SPEAKER_LOOP)) {
                     SoundMgr_SetVolume(SE_SPEAKER_LOOP, 127.0f * speakerLoopFade);
-                    if (0.0f == speakerLoopFade) {
+                    if (speakerLoopFade == 0.0f) {
                         SoundMgr_Stop(SE_SPEAKER_LOOP);
                     }
                 }

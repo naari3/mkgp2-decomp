@@ -74,7 +74,7 @@ inline clRsContinue::clRsContinue()
     PreloadResource(RES_SEL_CARD_MARIO);
     PreloadResource(RES_SEL3_GLOW);
     /* the `== 1` on the comparison is in the code (a cror and a test) */
-    if ((0.0f == g_flashFx->alpha) == 1) {
+    if ((g_flashFx->alpha == 0.0f) == 1) {
         fader->Set(255, 0, 15);
     }
     card_force_backup_now();
@@ -120,7 +120,7 @@ void clRsContinue::Update() {
     if (!child) {
         if (route == ROUTE_FADE_OUT) {
             g_flashFx->FadeOut();
-            if (0.0f == g_flashFx->alpha && fader->Value() == 255) {
+            if (g_flashFx->alpha == 0.0f && fader->Value() == 255) {
                 list->Kill(0);
                 done = 1;
             }

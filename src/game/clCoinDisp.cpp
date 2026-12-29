@@ -118,7 +118,7 @@ void clCoinDisp::Update() {
         }
         break;
     case STATE_POP:
-        if (zoom->Done() && 1.0f == zoom->Value()) {
+        if (zoom->Done() && zoom->Value() == 1.0f) {
             state = STATE_SHOWN;
         }
         break;

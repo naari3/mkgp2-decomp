@@ -144,7 +144,7 @@ void clTitleDisp2::Update() {
         break;
     case STATE_POP:
         if (scale->Done()) {
-            if (1.0f == scale->Value()) {
+            if (scale->Value() == 1.0f) {
                 state = STATE_SHOWN;
             }
         }

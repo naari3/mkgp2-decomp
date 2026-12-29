@@ -427,14 +427,14 @@ void clStaffrollTask::Update() {
         }
         Fade_Update(slides);
     }
-    if (60.0f == timer) {
+    if (timer == 60.0f) {
         karts->on = 1;
     }
-    if (2575.0f == timer) {
+    if (timer == 2575.0f) {
         karts->on2 = 1;
     }
     KartSet_Update(karts);
-    if (2842.0f == timer) {
+    if (timer == 2842.0f) {
         flakes->stopped = 1;
     }
     flakes->Update();
@@ -451,7 +451,7 @@ void clStaffrollTask::Update() {
             EndingText_Draw(this, x, y, g_resultMessageRecords[i].color, text);
         }
     }
-    if (3042.2917f == timer) {
+    if (timer == 3042.2917f) {
         backdrop.SetColor(-0x100);
     }
     if (timer > 3042.2917f) {

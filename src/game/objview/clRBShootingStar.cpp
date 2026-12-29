@@ -171,7 +171,7 @@ void clRBShootingStar::Update() {
         delay--;
     } else {
         int index = (int)(count * NextRand64(randomIndex));
-        if (-1.0f == matrices[index].age) {
+        if (matrices[index].age == -1.0f) {
             clCamera *scene = GetCourseScene3D();
             InitializeMatrix(scene, index);
         }

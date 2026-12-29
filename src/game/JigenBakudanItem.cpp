@@ -444,11 +444,11 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 progress = progress * item->rotation.y + yaw;
                 item->rotation.y = Angle_Wrap(progress);
             }
-            if (1.0f == context->u14.t) {
+            if (context->u14.t == 1.0f) {
                 if (context->target->IsFirstPersonViewer()) item->sprite.animated = 0;
                 else item->sprite.animated = 1;
             } else item->sprite.animated = 1;
-            if (1.0f == context->u14.t) {
+            if (context->u14.t == 1.0f) {
                 if (context->u00.attached == 0) {
                     context->u00.attached = 1;
                     item->KnockOffStuckOnTarget(context->target);

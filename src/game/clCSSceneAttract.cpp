@@ -1878,11 +1878,11 @@ inline void clCSPartsExplain::Update() {
 
     t = this->t;
     if (t >= 300.0f && t < 600.0f) {
-        if (300.0f == t) {
+        if (t == 300.0f) {
             marker->SetTarget(objs[1]->robj);
             marker->Start();
         }
-        if (550.0f == this->t) {
+        if (this->t == 550.0f) {
             marker->Stop();
         }
         marker->Update();
@@ -2720,21 +2720,21 @@ inline void clCSPartsSales::Update() {
                 }
             }
     }
-    if (1080.0f == t) {
+    if (t == 1080.0f) {
         effects[2]->SuppressTireEffect();
         effects[4]->SuppressTireEffect();
         effects[5]->SuppressTireEffect();
     }
-    if (1234.0f == t) {
+    if (t == 1234.0f) {
         effects[2]->ResumeTireEffect(1.0f);
     }
-    if (1243.0f == t) {
+    if (t == 1243.0f) {
         effects[5]->ResumeTireEffect(1.0f);
     }
-    if (1270.0f == t) {
+    if (t == 1270.0f) {
         effects[4]->ResumeTireEffect(1.0f);
     }
-    if (1560.0f == t) {
+    if (t == 1560.0f) {
         color = 16;
         effects[3]->ResetTireStrength(1.0f, 1.0f);
         effects[0]->ResetTireStrength(1.0f, 1.0f);

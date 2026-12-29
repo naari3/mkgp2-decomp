@@ -59,7 +59,7 @@ SwitchList::~SwitchList() {
  * camera and its near model within it; both hidden outside the view. */
 void SwitchList::Update() {
     for (SwitchNode *entry = head; entry; entry = entry->next) {
-        if (0.0f != entry->radius) {
+        if (entry->radius != 0.0f) {
             if (Cull_SphereInFrustum(&entry->center, entry->radius)) {
                 Vec pos;
                 GetCourseScene3D()->GetEyePosition(&pos);

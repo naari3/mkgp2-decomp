@@ -420,7 +420,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
                 yawCorrection *= YawScale(gain, offset, fabsf(turn));
                 yaw -= yawCorrection;
             }
-        } else if (0.0f == steerTurn) {
+        } else if (steerTurn == 0.0f) {
             yawCorrection *= config->yawStraightGain;
             yaw += yawCorrection;
         }
@@ -522,7 +522,7 @@ void KartMovement::ApplyYaw() {
     Quatc q;
     target.Cross(direction);
     float angle = Sum(target);
-    if (0.0f != angle) {
+    if (angle != 0.0f) {
         float half = 0.5f * angle;
         float scale = LUTTrig_SinRad(half) / angle;
         SetQuat(q, target.x * scale, target.y * scale, target.z * scale, LUTTrig_CosRad(half));

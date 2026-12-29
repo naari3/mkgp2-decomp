@@ -582,7 +582,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
             Vec3_Copy(&self->work.offset, &self->pos);
             dirty = 1;
         }
-        if (1.0f != self->work.splash.t) {
+        if (self->work.splash.t != 1.0f) {
             Float_StepUp(&self->work.splash.t, 0.01f, 1.0f);
             float grow = sinf(DEG_TO_RAD(90.0f * self->work.splash.t));
             self->scale = 4.5f * grow;

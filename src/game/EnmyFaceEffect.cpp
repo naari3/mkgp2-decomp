@@ -618,7 +618,7 @@ enum FaceStarStep {
 void clEFacePolyEffect::UpdStar() {
     switch (state) {
     case FACESTAR_SPIN:
-        if (1.0f == scale) {
+        if (scale == 1.0f) {
             scale = 0.8f;
             speed = 3.0f;
         }

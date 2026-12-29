@@ -140,7 +140,7 @@ void clKPBubble::Update() {
                 it->t = 0.0f;
             }
         } else {
-            if (0.0f == it->t && splash) {
+            if (it->t == 0.0f && splash) {
                 splash->Spawn(it->points[1].x, it->points[1].y, it->points[1].z, 5.0f);
             }
             if (it->t >= 1.0f) {

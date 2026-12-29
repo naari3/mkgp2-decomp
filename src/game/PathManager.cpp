@@ -285,7 +285,7 @@ int PathManager::UpdateAll()
             if (e->lap < 10 && cursor.GetTotalCount()-10 < e->maxNode && e->maxNode < cursor.GetTotalCount()-5)
                 e->crossedEnd = 1;
         }
-        if (0.0f == g_raceTimeRemaining || e->node < 0 || e->lap >= 10) continue;
+        if (g_raceTimeRemaining == 0.0f || e->node < 0 || e->lap >= 10) continue;
         unsigned char crossed = 0;
         if (g_gameMode == GAMEMODE_VS && !g_isCommHost) {
             if (e->lap != (signed char)CommBroadcast_GetKartLap(e->kart->raceSlot)) crossed = 1;
@@ -301,7 +301,7 @@ int PathManager::UpdateAll()
                 e->totalTime += e->lapTimes[e->lap];
                 if (e == own) g_currentLapTime = e->lapTimes[e->lap];
                 if (e->lap+1 < 10) e->lapTimes[e->lap+1] = FRAME_TIME*(1.0f-t);
-                if (0.0f == e->bestLap || e->lapTimes[e->lap] < e->bestLap) {
+                if (e->bestLap == 0.0f || e->lapTimes[e->lap] < e->bestLap) {
                     e->bestLap = e->lapTimes[e->lap];
                     if (e->item) e->item->PlayBestLapVoice();
                 }
@@ -522,7 +522,7 @@ unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, fl
         return 0;
     }
     float denom = abx * cdy - cdx * aby;
-    if (0.0f == denom) {
+    if (denom == 0.0f) {
         return 0;
     }
     float acx = ax - cx;

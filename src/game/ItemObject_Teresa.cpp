@@ -304,7 +304,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         Vec3_Set(&target, 0.0f, 0.0f, -0.1f);
         Mtx44_TransformVec3(&target, root, target);
         Float_StepUp(&sub->u14.blend, 0.05f, 1.0f);
-        if (1.0f == sub->u14.blend) {
+        if (sub->u14.blend == 1.0f) {
             Vec3_Copy(&self->position, &target);
         } else {
             Vec3_Subtract_DestFirst(&diff, &target, &self->position);

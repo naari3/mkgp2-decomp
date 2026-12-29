@@ -127,7 +127,7 @@ bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) 
     axis.y = mtx[1][0];
     axis.z = mtx[2][0];
     float mag = PSVECMag(&axis);
-    if (0.0f != mag) {
+    if (mag != 0.0f) {
         PSVECScale(&axis, &axis, 1.0f / mag);
     }
     float d = PSVECDotProduct(&rel, &axis);
@@ -142,7 +142,7 @@ bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) 
     axis.y = mtx[1][2];
     axis.z = mtx[2][2];
     mag = PSVECMag(&axis);
-    if (0.0f != mag) {
+    if (mag != 0.0f) {
         PSVECScale(&axis, &axis, 1.0f / mag);
     }
     d = PSVECDotProduct(&rel, &axis);

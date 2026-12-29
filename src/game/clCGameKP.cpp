@@ -1358,7 +1358,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             if (jumpT < 30.0f) {
                 pos.y += 10.0f * LUT_Sin12Bit(6.0f * jumpT);
             }
-            if (30.0f == jumpT) {
+            if (jumpT == 30.0f) {
                 visual->ResumeTireEffect(0.5f);
                 audio->PlaySE(SE_LAND);
             } else if (jumpT > 35.0f) {
@@ -1373,7 +1373,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             } else {
                 yaw = s_laneYaw[laneTarget];
             }
-            if (15.0f == laneT) {
+            if (laneT == 15.0f) {
                 visual->ResumeTireEffect(0.2f);
                 audio->PlaySE(SE_LAND);
             } else if (laneT > 20.0f) {

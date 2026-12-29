@@ -71,7 +71,7 @@ inline void clCSResultTA::DrawRank(float alpha) {
     for (int i = 0; i < 9; i++) {
         if (!(slideT < 10.0f + 2.0f * (float)i)) {
             t = Saturate<float>((slideT - (8.0f + 2.0f * (float)i)) / 25.0f, 0.0f, 1.0f);
-            if (0.0f == t) {
+            if (t == 0.0f) {
                 digits[i]->Start();
             }
             digits[i]->SetPos((40.0f * (float)i + 139.0f) - 320.0f * (1.0f - t), 155.0f);
@@ -153,7 +153,7 @@ void clCSResultTA::Update() {
     switch (state) {
     case STATE_RANK:
         DrawRank(1.0f);
-        if (145.0f == timer) {
+        if (timer == 145.0f) {
             StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
             box->FadeIn();
         }
@@ -258,7 +258,7 @@ void clCSResultTA::Update() {
         }
         break;
     case STATE_WAIT:
-        if (0.0f == timer) {
+        if (timer == 0.0f) {
             ReleaseResource(RES_TITLE_ENTER_NAME);
         }
         DrawScreenFill(layer, 0.0f, 0.0f, 0.0f, 0.5f);

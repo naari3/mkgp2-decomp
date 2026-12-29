@@ -544,7 +544,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
                         state[i] = 2;
                     else
                         state[i] = 1;
-                    if (0.0f != bonus) state[i] = 2;
+                    if (bonus != 0.0f) state[i] = 2;
                     p->inSpeedRange = 1;
                 }
             }
@@ -972,7 +972,7 @@ static void ClassifyRecord(AIPairRecord *record, float range, int *count, int *r
                 *result = GROUP_BONUS;
             else
                 *result = GROUP_NO_BONUS;
-            if (0.0f != previous) *result = GROUP_BONUS;
+            if (previous != 0.0f) *result = GROUP_BONUS;
             record->inSpeedRange = 1;
         }
     }

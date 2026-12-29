@@ -198,7 +198,7 @@ void clCSSceneCourceAdj::Update() {
     if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) {
         step *= 10.0f;
     }
-    if (0.0f != step) {
+    if (step != 0.0f) {
         switch (g_adjAxis) {
         case 0:
             g_adjModelX += step;

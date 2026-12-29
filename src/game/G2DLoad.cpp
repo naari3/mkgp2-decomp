@@ -149,7 +149,7 @@ struct RotatedQuad {
         double height = __fabs(d->height * d->scaleY);
         w = width;
         h = height;
-        if (0.0f == d->angle) {
+        if (d->angle == 0.0f) {
             dx = 0.0f;
             sinPart = dx;
             cosPart = -0.5f;

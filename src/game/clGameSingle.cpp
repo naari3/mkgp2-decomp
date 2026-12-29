@@ -550,7 +550,7 @@ int clGameSingle::Update() {
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     Race_CheckFinalLap(hud);
 
-    if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
+    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
             if (g_firstPersonView == 1) {
                 g_carObjects[0]->ToggleFirstPersonView();

@@ -498,7 +498,7 @@ void KartFx_TipFire_Update(DrawEffect *self)
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.0f);
         Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f));
         float pitch = ItemStarAura_GetPitch(self->work.driver);
-        if (0.0f != pitch) {
+        if (pitch != 0.0f) {
             Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(pitch));
         }
         if (self->work.flags[0]) {

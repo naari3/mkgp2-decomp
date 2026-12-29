@@ -134,7 +134,7 @@ unsigned char LakituStart::UpdateCountdown() {
         HSD_JObjSetRotationY(model->GetRootJObj(), rotation.y);
     }
     frame = model->GetAnimFrame();
-    if (0.0f == released && frame >= g_lakituStartReleaseFrame) {
+    if (released == 0.0f && frame >= g_lakituStartReleaseFrame) {
         released = 1.0f;
         SetRaceStartFlag(1);
         if (SyncSlot_GetHostSend()) {

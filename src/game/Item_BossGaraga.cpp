@@ -306,7 +306,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
         case GARAGA_RISE:
             Float_StepUp(&sub->u14.t, 0.05f, 1.0f);
-            if (1.0f == sub->u14.t && sub->target->itemBus->HasFlag(ITEMFX_SPIN) == 1) {
+            if (sub->u14.t == 1.0f && sub->target->itemBus->HasFlag(ITEMFX_SPIN) == 1) {
                 self->subStep++;
             }
             if (!sub->target->itemBus->HasFlag(ITEMFX_BOSS_GARAGA)) {
@@ -341,7 +341,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             hoverTarget.y += 25.0f;
             Vec3_Copy(&sub->anchor, &hoverTarget);
         }
-        if (1.0f != sub->u14.t || !sub->target->itemBus->HasFlag(ITEMFX_SPIN)) {
+        if (sub->u14.t != 1.0f || !sub->target->itemBus->HasFlag(ITEMFX_SPIN)) {
             Vec3_Lerp(&self->position, sub->anchor, self->position, sub->u14.t);
         }
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, DEG_TO_RAD(90.0f), DEG_TO_RAD(10.0f));

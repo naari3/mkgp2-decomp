@@ -71,13 +71,13 @@ void clRaceCountNum::Update() {
     scale->Step();
     if (scale->Done()) {
         float v = scale->Value();
-        if (1.1f == v) {
+        if (v == 1.1f) {
             scale->Set(1.1f, 1.0f, 5);
-        } else if (1.0f == v) {
+        } else if (v == 1.0f) {
             scale->Set(1.0f, 0.99f, 20);
-        } else if (0.99f == v) {
+        } else if (v == 0.99f) {
             scale->Set(0.99f, 0.85f, 5);
-        } else if (0.85f == v) {
+        } else if (v == 0.85f) {
             alpha->Set(0xFF, 0, 15);
             scale->Set(0.85f, 1.5f, 15);
         } else {

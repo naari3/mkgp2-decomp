@@ -23,7 +23,7 @@ static float Sqrt(float x) { return sqrtf(x); }
 /* Makes v unit length (a zero vector stays zero). */
 static void Col_Normalize(Vec *v) {
     float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-    if (0.0f != len) {
+    if (len != 0.0f) {
         float inv = 1.0f / len;
         v->x *= inv;
         v->y *= inv;

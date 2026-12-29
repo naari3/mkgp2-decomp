@@ -82,7 +82,7 @@ clWCBlossom::~clWCBlossom() {
 
 inline BlossomPetal *clWCBlossom::FindFreeParticle() {
     for (BlossomPetal *p = particles; p < particles + BLOSSOM_PETALS; p++) {
-        if (-1.0f == p->age) {
+        if (p->age == -1.0f) {
             return p;
         }
     }
@@ -169,7 +169,7 @@ void clWCBlossom::Update() {
         }
     }
     for (BlossomPetal *p = particles; p < particles + BLOSSOM_PETALS; p++) {
-        if (-1.0f != p->age) {
+        if (p->age != -1.0f) {
             PSVECAdd(&p->position, &p->velocity, &p->position);
             PSVECAdd(&p->rotation, &p->spin, &p->rotation);
             p->position.x += p->sway * LUT_Sin12Bit(p->phase);
@@ -202,7 +202,7 @@ void clWCBlossom::Draw() {
     Mtx m;
 
     for (BlossomPetal *e = particles; e < particles + BLOSSOM_PETALS; e++) {
-        if (-1.0f != e->age && Cull_SphereVisible(&e->position, 6.0f)) {
+        if (e->age != -1.0f && Cull_SphereVisible(&e->position, 6.0f)) {
             PSMTXScale(m, 0.6f, 0.6f, 0.6f);
             PSMTXRotRad(rot, 'Z', e->rotation.z);
             PSMTXConcat(m, rot, m);

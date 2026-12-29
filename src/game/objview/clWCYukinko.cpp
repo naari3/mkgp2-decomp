@@ -132,7 +132,7 @@ clWCYukinko::~clWCYukinko() {
 
 static YukinkoParticle *FindFree(Owner *o) {
     for (int i = 0; i < YUKINKO_PARTICLES; i++) {
-        if (-1.0f == o->particles[i].alpha) {
+        if (o->particles[i].alpha == -1.0f) {
             return &o->particles[i];
         }
     }
@@ -160,7 +160,7 @@ static void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
 /* A live particle moves along its spirit's axes and grows; it slows by 0.2 a
  * frame, fades out below 5 and is freed when it stops. */
 inline void YukinkoParticle::UpdateParticle() {
-    if (-1.0f != alpha) {
+    if (alpha != -1.0f) {
         pos.x += xAxis.x * velocity.x + yAxis.x * velocity.y + zAxis.x * velocity.z;
         pos.y += xAxis.y * velocity.x + yAxis.y * velocity.y + zAxis.y * velocity.z;
         pos.z += xAxis.z * velocity.x + yAxis.z * velocity.y + zAxis.z * velocity.z;
@@ -223,7 +223,7 @@ static void DrawParticles(Owner *o, float (*view)[4], int &i) {
     Mtx m;
     for (i = 0; i < YUKINKO_PARTICLES; i++) {
         YukinkoParticle *p = &o->particles[i];
-        if (-1.0f != p->alpha && Cull_SphereVisible(&p->pos, 5.0f)) {
+        if (p->alpha != -1.0f && Cull_SphereVisible(&p->pos, 5.0f)) {
             PSMTXScale(m, p->scale, p->scale, p->scale);
             PSMTXConcat(m, view, m);
             Mtx_SetTranslation(m, p->pos);

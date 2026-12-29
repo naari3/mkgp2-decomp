@@ -343,7 +343,7 @@ unsigned char DemoRace::Tick() {
     }
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) g_finalLapBannerShown = 1;
-    if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
+    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
             Race_FinishKart(0, slot);
             scene->SetMode(CAMERA_ORBIT);

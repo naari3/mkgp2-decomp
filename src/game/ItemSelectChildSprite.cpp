@@ -226,7 +226,7 @@ void ItemSelectChildSprite::SetItem(int item, unsigned char changed) {
         ItemSelectChildEffect *effect = this->effect;
         if (effect->active) {
             float value = effect->fade->Value();
-            if (1.0f == value || 0.0f == value) {
+            if (value == 1.0f || value == 0.0f) {
                 effect->fade->Set(0.0f, 1.0f, 5);
             }
         }
@@ -238,7 +238,7 @@ void ItemSelectChildSprite::SetItem(int item, unsigned char changed) {
         ItemSelectChildEffect *effect = this->effect;
         if (effect->active != 1) {
             float value = effect->fade->Value();
-            if (1.0f == value || 0.0f == value) {
+            if (value == 1.0f || value == 0.0f) {
                 effect->fade->Set(1.0f, 0.0f, 5);
             }
         }
@@ -285,7 +285,7 @@ inline void ItemSelectChildSprite::DrawEffect(unsigned char active) {
         SpriteHandle_RecomputeCull(effect->handles[i]);
     }
     effect->fade->Step();
-    if (1.0f == effect->fade->Value()) {
+    if (effect->fade->Value() == 1.0f) {
         effect->active = 0;
     } else {
         effect->active = 1;
@@ -304,7 +304,7 @@ inline void ItemSelectChildSprite::DrawOverlay(unsigned char active) {
     SpriteHandle_SetActiveFlag(overlay->handles[0], active);
     SpriteHandle_RecomputeCull(overlay->handles[0]);
     unsigned char pulse = 0;
-    if (1.0f == overlay->fade->Value()) {
+    if (overlay->fade->Value() == 1.0f) {
         pulse = active;
     }
     SpriteHandle_SetPos(overlay->handles[1], overlay->x, overlay->y);

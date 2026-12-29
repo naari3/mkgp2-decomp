@@ -454,7 +454,7 @@ inline void HudResSet::AnimExtra() {
 /* The same for the result line, with its sound; at 90 the panel is finished.
  * */
 inline void HudResSet::AnimResult() {
-    if (1 == timer) {
+    if (timer == 1) {
         SoundMgr_Play(SE_MARIO_COIN);
     }
     if (timer < 20) {

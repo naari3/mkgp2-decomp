@@ -241,7 +241,7 @@ void clWCSnow::Draw() {
         Mtx m;
         for (i = 0; i < SNOW_PARTICLES; i++) {
             p = &particles[i];
-            if (p->active != 0 && 0.0f != p->alpha) {
+            if (p->active != 0 && p->alpha != 0.0f) {
                 float y = -p->depth * height;
                 float x = p->depth * width;
                 pos.x = p->x * (-x - x) + x;

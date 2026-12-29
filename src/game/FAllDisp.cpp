@@ -44,7 +44,7 @@ void clFAllDisp::Draw() {
     slide->Step();
     scale->Step();
     if (slide->Done()) {
-        if (32.0f == slide->Value()) {
+        if (slide->Value() == 32.0f) {
             fade->Set(0xFF, 0, 15);
             slide->Set(32.0f, 0.0f, 15);
             scale->Set(1.08f, 0.6f, 15);

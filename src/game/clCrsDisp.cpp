@@ -165,7 +165,7 @@ void clCrsDisp::SetPath(PathManager *pm) {
 
 /* (px, pz) turned by angle around the origin. */
 static void RotateMapPoint(float angle, float *px, float *pz, float *rx, float *rz) {
-    if (0.0f != angle) {
+    if (angle != 0.0f) {
         float s = sinf(angle);
         float c = cosf(angle);
         *rx = *px * c - *pz * s;
@@ -307,7 +307,7 @@ void clCrsDisp::Update() {
         }
         break;
     case STATE_POP:
-        if (zoom->Done() && 1.0f == zoom->Value()) {
+        if (zoom->Done() && zoom->Value() == 1.0f) {
             state = STATE_SHOWN;
         }
         break;

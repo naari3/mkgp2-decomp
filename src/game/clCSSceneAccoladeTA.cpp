@@ -111,7 +111,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     Draw2D_SpriteAlpha(1, 254.0f, 32.0f, alpha, kCourseNameAnims[g_cupId - 1][g_longRoundFlag]);
     Draw2D_SpriteAlpha(1, 173.0f, 132.0f, alpha, RES_TA_TIME);
     for (int i = 0; i < 9; i++) {
-        if (0.0f == k) {
+        if (k == 0.0f) {
             digits[i]->Start();
         }
         digits[i]->SetPos(s_partX[i], 177.0f);

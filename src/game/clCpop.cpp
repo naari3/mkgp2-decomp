@@ -191,10 +191,10 @@ void clCpopSuccess::Intro() {
     scale[2].Step();
     if (scale[2].Done()) {
         float v = scale[2].Value();
-        if (1.1f == v) {
+        if (v == 1.1f) {
             alpha[2].Set(255, 127, 6);
             scale[2].Set(1.1f, 1.25f, 6);
-        } else if (1.25f == v) {
+        } else if (v == 1.25f) {
             alpha[2].Set(127, 0, 5);
             scale[2].Set(1.25f, 1.5f, 5);
         }
@@ -202,17 +202,17 @@ void clCpopSuccess::Intro() {
     StepWord();
     if (scale[0].Done()) {
         float v = scale[0].Value();
-        if (0.3f == v) {
+        if (v == 0.3f) {
             scale[0].Set(0.3f, 0.99f, 9);
             scale[1].Set(0.3f, 0.99f, 9);
             alpha[0].Set(0, 255, 9);
-        } else if (0.99f == v) {
+        } else if (v == 0.99f) {
             scale[0].Set(1.0f, 1.08f, 3);
             scale[1].Set(1.0f, 1.08f, 3);
-        } else if (1.08f == v) {
+        } else if (v == 1.08f) {
             scale[0].Set(1.08f, 1.0f, 3);
             scale[1].Set(1.08f, 1.0f, 3);
-        } else if (1.0f == v) {
+        } else if (v == 1.0f) {
             scale[0].Set(1.0f, 1.01f, 79);
             scale[1].Set(1.0f, 1.01f, 79);
             alpha[1].Set(255, 0, 14);

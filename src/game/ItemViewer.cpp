@@ -133,7 +133,7 @@ void clItemViewer::Update() {
     if (printWait > 0) {
         printWait--;
     }
-    if (0.0f != d) {
+    if (d != 0.0f) {
         switch (field) {
         case 0:
             pos[0] += 0.1f * d;

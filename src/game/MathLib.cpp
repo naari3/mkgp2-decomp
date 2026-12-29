@@ -380,7 +380,7 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
                 swp = k;
             }
         }
-        if (0.0f == max) {
+        if (max == 0.0f) {
             return;
         }
         if (swp != i) {

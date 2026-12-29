@@ -95,7 +95,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     MrrTweenTick(size.get());
     MrrTweenTick(alpha.get());
     if (grow->frame >= grow->duration) {
-        if (1.0f == grow->Value()) {
+        if (grow->Value() == 1.0f) {
             grow->Set(1.0f, 0.0f, 10);
             alpha->Set(255, 0, 10);
         } else {
@@ -180,7 +180,7 @@ void clMrrItem::Update() {
         float v = zoom->Value();
         switch (state) {
         case STATE_APPEAR: {
-            if (1.5f == v) {
+            if (v == 1.5f) {
                 zoom->Set(1.5f, 1.0f, 8);
                 size->Set(1.5f, 1.0f, 8);
             } else {
@@ -191,7 +191,7 @@ void clMrrItem::Update() {
             break;
         }
         case STATE_POP: {
-            if (1.5f == v) {
+            if (v == 1.5f) {
                 switch (category) {
                 case USE_THROWN:
                     zoom->Set(1.5f, 1.0f, 10);
@@ -239,7 +239,7 @@ void clMrrItem::Update() {
         case STATE_GONE:
             break;
         case STATE_PULSE:
-            if (1.2f == v) {
+            if (v == 1.2f) {
                 zoom->Set(1.2f, 1.0f, 10);
                 size->Set(1.2f, 1.0f, 10);
                 flash->Set(255, 0, 10);

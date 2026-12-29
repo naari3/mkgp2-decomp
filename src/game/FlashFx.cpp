@@ -75,7 +75,7 @@ void FlashFx::Draw() {
 }
 
 void FlashFx::Show() {
-    if (speed > 0.0f || 1.0f == alpha) {
+    if (speed > 0.0f || alpha == 1.0f) {
         return;
     }
     speed = 0.025f;

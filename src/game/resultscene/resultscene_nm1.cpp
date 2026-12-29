@@ -203,7 +203,7 @@ void clCSPartsGetTitle::Update() {
     }
     switch (state) {
     case STATE_OPEN:
-        if (0.0f == timer) {
+        if (timer == 0.0f) {
             prompt->SetFrontHandleActive(1);
         }
         {
@@ -262,7 +262,7 @@ void clCSPartsGetTitle::Update() {
             anims[0]->sprite->y = y;
             anims[1]->sprite->y = y;
         }
-        if (15.0f == timer) {
+        if (timer == 15.0f) {
             anims[2]->Reload(0xc8);
             anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_REPLACE_TITLE);
         }

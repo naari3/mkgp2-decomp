@@ -323,7 +323,7 @@ void clMnPopup::Update() {
         break;
     case STATE_OPEN:
         if (scaleX->Done()) {
-            if (2.0f == scaleX->Value()) {
+            if (scaleX->Value() == 2.0f) {
                 scaleX->Set(2.0f, 1.8f, 5);
                 scaleY->Set(0.63f, 0.57f, 5);
                 scale->Set(1.1f, 1.0f, 5);
@@ -336,7 +336,7 @@ void clMnPopup::Update() {
         break;
     case STATE_CLOSE:
         if (scaleX->Done()) {
-            if (2.0f == scaleX->Value()) {
+            if (scaleX->Value() == 2.0f) {
                 scaleX->Set(2.0f, 0.11f, 10);
                 scaleY->Set(0.63f, 0.35f, 10);
                 scale->Set(1.1f, 0.4f, 10);

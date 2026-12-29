@@ -673,7 +673,7 @@ void clMnTimeNumSpr::Update() {
     scale->Step();
     fade->Step();
     if (scale->Done()) {
-        if (1.2f == scale->Value()) {
+        if (scale->Value() == 1.2f) {
             scale->Set(1.2f, 1.0f, 30);
         } else {
             finishState = 1;

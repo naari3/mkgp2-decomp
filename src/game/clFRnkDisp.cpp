@@ -178,7 +178,7 @@ void clFRnkDisp::Update() {
         }
         break;
     case PHASE_POP:
-        if (scale->Done() && 1.0f == scale->Value()) {
+        if (scale->Done() && scale->Value() == 1.0f) {
             phase = PHASE_SHOWN;
         }
         break;

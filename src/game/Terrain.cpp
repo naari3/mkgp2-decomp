@@ -223,7 +223,7 @@ unsigned char TerrainStepper::SegmentIntersection2D(float ax, float az, float bx
         return 0;
     }
     float den = abx * cdz - cdx * abz;
-    if (0.0f == den) {
+    if (den == 0.0f) {
         return 0;
     }
     float ex = ax - cx;
@@ -263,7 +263,7 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
                 float b = tri->plane[1];
                 float inv = b;
 
-                if (0.0f != b) {
+                if (b != 0.0f) {
                     inv = 1.0f / b;
                 }
                 float h = inv * (tri->plane[2] * z + (tri->plane[0] * x + b * y) + tri->plane[3]);
@@ -347,7 +347,7 @@ extern "C" unsigned char Terrain_GetGroundHeight(const Vec *pos, float *outHeigh
                 float b = tri->plane[1];
                 float inv = b;
 
-                if (0.0f != b) {
+                if (b != 0.0f) {
                     inv = 1.0f / b;
                 }
                 y = pos->y;
@@ -409,7 +409,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, 
                 float b = tri->plane[1];
                 float inv = b;
 
-                if (0.0f != b) {
+                if (b != 0.0f) {
                     inv = 1.0f / b;
                 }
                 float h = inv * (tri->plane[2] * z + (tri->plane[0] * x + b * y) + tri->plane[3]);

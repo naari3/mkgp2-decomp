@@ -880,7 +880,7 @@ void clNormal3D::SetColorAlphaOnly(float a, HSD_JObj *model)
     if (model == 0) {
         model = this->model ? this->model : root;
     }
-    if (1.0f != colorR || 1.0f != colorG || 1.0f != colorB || colorA != a) {
+    if (colorR != 1.0f || colorG != 1.0f || colorB != 1.0f || colorA != a) {
         colorR = 1.0f;
         colorG = 1.0f;
         colorB = 1.0f;

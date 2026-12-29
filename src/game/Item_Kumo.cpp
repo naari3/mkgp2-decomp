@@ -419,7 +419,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
 
     Item_HideInFirstPerson(self, sub->target);
 
-    if (1.0f == sub->u14.grow && (bus = sub->target->itemBus) != 0) {
+    if (sub->u14.grow == 1.0f && (bus = sub->target->itemBus) != 0) {
         if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {
             Item_Kumo_Burst(self, sub);
             DrawEffect_FreeAndClear(&sub->fx);

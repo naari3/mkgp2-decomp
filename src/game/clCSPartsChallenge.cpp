@@ -168,7 +168,7 @@ void clCSPartsChallenge::Update() {
         }
         break;
     case CHALLENGE_TITLE_WAIT:
-        if (0.0f == stateTimer) {
+        if (stateTimer == 0.0f) {
             anims[0]->Reload(444);
             OpenPedal();
         }

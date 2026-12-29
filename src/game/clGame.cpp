@@ -6339,7 +6339,7 @@ int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)
     int i;
 
     for (i = 0; i < 5; i++) {
-        if (0.0f == g_raceResultRankEntries[round][i].time || time <= g_raceResultRankEntries[round][i].time) {
+        if (g_raceResultRankEntries[round][i].time == 0.0f || time <= g_raceResultRankEntries[round][i].time) {
             break;
         }
     }
