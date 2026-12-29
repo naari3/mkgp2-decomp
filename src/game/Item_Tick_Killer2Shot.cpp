@@ -30,8 +30,6 @@
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
 
-struct SpriteSlot;
-
 /* Defined below. */
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub);

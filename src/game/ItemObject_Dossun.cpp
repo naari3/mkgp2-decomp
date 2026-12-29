@@ -29,8 +29,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-struct Vec;
-
 /* Defined below. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w);
 void Item_Dossun_Drop(ItemObject *self, DossunWork *w);

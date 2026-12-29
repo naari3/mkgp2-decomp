@@ -235,8 +235,6 @@ void clCSModel::SetAlpha(float a) {
  * above.
  */
 
-struct HSD_JObj;
-
 extern "C" {
 
 /* .rodata 0x803600E0..0x80360440 (TU-owned): these anim ids, then the

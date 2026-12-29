@@ -14,9 +14,6 @@
 #include "game/cLNormal3DWrap.h"
 #include "game/clDrawManager.h"
 #include "game/types/HSD_JObj.h"
-class clDrawManager;
-
-struct cLNormal3DWrap_Slot;
 
 extern "C" clNormal3DNodeManager *g_normal3DWrapMgr;
 

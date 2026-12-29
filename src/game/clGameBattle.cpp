@@ -202,7 +202,6 @@ extern unsigned char g_vsRandSeed[CAR_SLOTS];
 extern int g_vsKartSlot, g_vsSyncPhase;
 extern int g_vsUnreadA, g_vsUnreadB, g_vsFramesSinceFinish;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[CAR_SLOTS], g_roundItemChoices[3];
-class clRankLog;
 extern HSD_LObj *g_vsShadowLight;
 extern PathManager* g_vsPathManager;
 
@@ -561,10 +560,6 @@ clGameBattle::~clGameBattle() {
 extern "C" {
 extern int g_vsNoInputFrames;
 
-struct InputManager;
-
-class clScreenEffect;
-class clItemBoxManager;
 }
 
 /* both sides seed their random streams from the byte the host sent */

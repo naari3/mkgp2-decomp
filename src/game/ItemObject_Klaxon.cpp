@@ -45,7 +45,6 @@ ScaleKey g_hornScaleKeys[2][3] = {
         { { 0.0f, 5.0f, 10.0f, 12.0f, 15.0f }, { 1.0f, 0.36f, 1.33f, 1.0f, 1.0f } },
     },
 };
-struct SpriteSlot;
 
 inline void ScaleKey::Eval(float x, float *out) {
     for (int j = 0; j < 4; j++) {

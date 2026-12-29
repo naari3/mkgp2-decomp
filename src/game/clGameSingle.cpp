@@ -147,7 +147,6 @@ extern int g_vsPeerLap;
 #include "game/OSAlloc_Game.h"
 #include "game/CardReward.h"
 
-class clRankLog;
 #include "game/types/clScreenEffect.h"
 Vec g_raceCamEye;
 Vec g_raceCamInterest;
@@ -156,7 +155,6 @@ Vec g_raceCamInterest;
 #include "game/ItemShowcase.h"
 #include "libc/stdlib.h"
 #include "game/PathManager.h"
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PlayerData.h"
 #include "game/types/ISESlot.h"
@@ -174,16 +172,11 @@ struct InputManager;
 #include "game/TransparentDraw.h"
 #include "sysdolphin/baselib/state.h"
 
-class clLineManager;
-
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/clRom.h"
 #include "game/types/operator_new.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-class clScreenEffect;
-class clItemBoxManager;
-class clDrawManager;
 #include "game/QuantizeInput.h"
 }
 

@@ -42,12 +42,9 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemTicks.h"
-struct ItemObject;
-struct KartDriver;
 /* The definition takes three floats. Declaring `target` as double is what
  * makes MWCC pass the double pitch values below without rounding them first; on
  * PowerPC both travel in the same register, elsewhere they do not. */
-struct DrawEffect;
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, TickActive, TickHitResolve to come out in target order. */
@@ -61,7 +58,6 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub);
 static ItemWorkCommon *Work(ItemObject *o) {
     return (ItemWorkCommon *)o->work;
 }
-struct Vec;
 
 /* Item_Tick_GabyouTriple: triple-gabyou (thumbtack) item held over the
  * kart. It shows three sprite children around a carried gabyou. When

@@ -22,8 +22,6 @@
 #include "sysdolphin/baselib/memory.h"
 #include "libc/string.h"
 
-class clPlaneHitManager;
-
 extern "C" {
 clRom *g_romListHead;
 clRom *g_romListTail;

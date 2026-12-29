@@ -42,7 +42,6 @@
 extern "C" {
 #include "game/speed_curves.h" /* its tables open this unit's .rodata */
 #include "game/types/teSingleton.h"
-class clRankLog;
 int Sci2Card_BuildScoreCardFaceLine(int line);
 int Sci2Card_BuildTestCardFaceLine(int line);
 char *Sci2Card_BuildItemGetCardFaceLine(void);

@@ -34,7 +34,6 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
-struct KartDriver;
 
 /* Defined below. */
 static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub);

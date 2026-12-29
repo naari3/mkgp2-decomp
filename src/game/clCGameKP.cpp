@@ -108,7 +108,6 @@ extern float g_koopaFlameOuterScale;
 extern float g_koopaFlameOuterAlpha;
 extern float g_koopaFlameInnerScale;
 extern float g_koopaFlameInnerAlpha;
-struct InputManager;
 struct RaceSound; extern RaceSound *g_raceSound;
 
 extern float g_koopaFlameScaleMin;
@@ -119,12 +118,6 @@ extern float g_koopaFlameGrowRange;
 int g_koopaFireballCooldown;
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
-struct clCGameKP;
-struct DefeatDemo;
-struct BossKoopa;
-struct KoopaFireball;
-struct BlackShell;
-class clMenuInput;
 
 }
 
@@ -227,7 +220,6 @@ struct BossKoopa {
 
 /* The black shell the player's kart throws at Koopa: its homing target effect, model, flight state and
  * the zone it must stay in. */
-struct EffectHandle;
 struct BlackShell {
     /* state: what the shell is doing. It drops in from above, lands by the
      * kart, is picked up (fading in while the player's kart holds it), rolls when
@@ -351,7 +343,6 @@ inline void ShotVec::Zero() {
 struct InputCmd; struct KartVisual;
 struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
 struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
-struct KartAudioChannel;
 /* Koopa coin challenge (MiniGame). The destructor is declared first, so it
  * is the key function: see the note at its definition. */
 /* The coins shot out of a hit (seven trail points each). */
@@ -637,8 +628,6 @@ inline DefeatDemo::~DefeatDemo() {
 struct PlayerDriver : KartDriver {
     PlayerDriver(int chara, void *start) : KartDriver(GetDisplayBufferIndex(), chara, start, 0, 0, 0) {}
 };
-class clScreenEffect;
-class clDrawManager;
 
 /* The black shell (it_a_03_black_shell.dat) thrown from hand at speed
  * spd, with its effect and the ground area it may roll on. */

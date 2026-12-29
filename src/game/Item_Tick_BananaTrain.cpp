@@ -22,11 +22,8 @@ char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_
  * or Item_BananaTrainOrbit_Update around the kart that hit them) and the kart
  * gets ITEMFX_BANANA_TRAIN_DONE; at the end of the time, or once the kart
  * loses ITEMFX_BANANA_TRAIN, they just scatter. */
-struct ItemObject;
 #include "game/Item.h"
-struct KartDriver;
 #include "game/ItemAlias.h"
-struct Vec;
 #include "game/ItemObjectManager.h"
 #include "game/ItemStateInline.h"
 #include "game/DrawEffectSpriteFx.h"

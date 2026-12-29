@@ -578,10 +578,6 @@ union CoinTable *NokoNokoChallenge_GetCoinDivisor() {
  * literals (.sdata2 0x806D6E40..0x806D6E4C) follow the four end markers
  * above, which puts the timer in this file. */
 
-struct clRankLog;
-
-class clRankLog;
-struct PlayerData;
 extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update); /* card2.cpp; no header declares it */
 
 int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */

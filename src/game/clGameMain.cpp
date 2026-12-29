@@ -47,8 +47,6 @@ static inline void PlayerData_UsePlay(PlayerData *data) {
     }
 }
 
-class clRankLog;
-
 HudManager *g_raceHud;
 float g_raceTimeRemaining;
 float g_lapBonusTimeDelta;

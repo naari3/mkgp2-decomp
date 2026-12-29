@@ -22,7 +22,6 @@
 #include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/voice/RaceVoice.h"
-struct KartDriver;
 #include "game/types/RearTargetPicker.h"
 #include "game/types/clFAllDisp.h"
 #include "game/types/clMslDisp.h"
@@ -240,9 +239,6 @@ static const char sBazookaPoisonBananaJoint[] = "item_bazooka_doku_banana_joint"
 static const char sBazookaDashMushroomJoint[] = "item_bazooka_dash_kinoko_joint";
 static const char sBazookaKillerJoint[] = "item_bazooka_killer_joint";
 
-struct ItemEffectBus;
-
-struct HSD_JObj;
 float (*KartDriver_GetJointByIdx(KartDriver *driver, int idx))[4];
 
 typedef struct HSD_AObj HSD_AObj;

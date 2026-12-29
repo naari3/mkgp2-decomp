@@ -20,7 +20,6 @@
 extern "C" {
 const char *g_challengeDemoDKFile = "challenge_demo_DK.dat";
 const char *g_challengeDemoDKPlayerJoint = "DK_challenge_demo_player_set_joint";
-struct DrawEffect;
 }
 
 static const float sShellHitFrames[10] = {102.0f,120.0f,129.0f,151.0f,167.0f,170.0f,188.0f,210.0f,222.0f,228.0f};

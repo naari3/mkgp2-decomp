@@ -34,8 +34,6 @@
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemTicks.h"
 
-struct SpriteSlot;
-
 /* Scale curves of the two child parts (.data). */
 HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
     { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },

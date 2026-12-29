@@ -31,10 +31,6 @@
 #include "game/ShellPile.h"
 #include "game/ItemTicks.h"
 
-struct SpriteSlot;
-struct KartDriver;
-struct Vec;
-
 /* Defined below. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
 static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w);

@@ -38,7 +38,6 @@
  * (Effect_PookaBalloon_Update); an item or a wall burst it too. Pushed,
  * it circles the pusher; a fall or its time running out make it fall and
  * fade. */
-struct SpriteSlot;
 
 /* Defined below. */
 static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub);

@@ -34,7 +34,6 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
-struct SpriteSlot;
 
 static const Vec sScaleInit = { 1.0f, 1.0f, 1.0f };
 
@@ -56,8 +55,6 @@ WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2] = {
     { { 680.0f, 692.0f, 701.0f, 712.0f, 724.0f, 737.0f, 744.0f, 760.0f, 770.0f }, { 0.85f, 1.2f, 0.87f, 1.2f, 0.88f, 1.2f, 0.87f, 1.2f, 0.85f } },
     { { 680.0f, 693.0f, 702.0f, 713.0f, 726.0f, 734.0f, 750.0f, 761.0f, 770.0f }, { 1.2f, 0.8f, 1.2f, 0.84f, 1.2f, 0.83f, 1.2f, 0.84f, 1.2f } }
 };
-
-struct DrawEffect;
 
 /* Defined below. */
 static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w);

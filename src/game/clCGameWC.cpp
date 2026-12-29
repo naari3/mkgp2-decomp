@@ -77,7 +77,6 @@
 struct RaceSound; extern RaceSound *g_raceSound;
 
 extern "C" {
-struct InputManager;
 
 extern const RCQuadPtsC g_reverseStartQuad = {
     { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
@@ -147,9 +146,6 @@ struct RCQuadEdges {
         e[3][1] = g_reverseStartQuad.p[0][1] - g_reverseStartQuad.p[3][1];
     }
 };
-
-class clScreenEffect;
-class clDrawManager;
 
 /* Builds the challenge: course, light and shadow, the kart (driving
  * backwards) at the start, Lakitu, camera, HUD, the timer, the banana field

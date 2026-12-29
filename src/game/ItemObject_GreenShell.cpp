@@ -32,10 +32,6 @@
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
 
-struct Vec;
-struct KartDriver;
-struct SpriteSlot;
-
 /* Defined below. */
 extern void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w);
 

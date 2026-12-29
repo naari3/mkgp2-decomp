@@ -853,14 +853,10 @@ CardFlowStep g_renewSteps[16] = {
     { 0, 0 }
 };
 
-
-
-
 }
 
 typedef clInputInterface InputPlayer;
 extern "C"{
-struct InputManager;
 }
 #include <dolphin/os.h>
 extern "C"{

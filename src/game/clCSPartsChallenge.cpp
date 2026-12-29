@@ -57,8 +57,6 @@ extern const int g_resultCupSpriteRes[8] = {
 };
 } /* extern "C" */
 
-struct InputManager;
-
 /* Sprite group ids of the trophy and its two halves (clCSPartsConquer.cpp reads
  * them too). */
 extern "C" {

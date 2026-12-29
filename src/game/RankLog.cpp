@@ -18,8 +18,6 @@
 #include "game/objtable/ZoneTable.h"
 #include "game/types/size_t.h"
 
-class clRankLog;
-
 extern "C" {
 #include "game/singleton.h"
 #ifdef __MWERKS__

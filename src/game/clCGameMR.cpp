@@ -115,8 +115,6 @@ struct clCGameMRCoin; struct CourseEnvironment;
 
 extern "C" {
 extern const Vec g_suikaBallCheckpoints[4][2];
-struct InputManager;
-struct SuikaBallObj;
 struct RaceSound; extern RaceSound *g_raceSound;
 Vec g_suikaCamEye;
 Vec g_suikaCamInterest;
@@ -303,9 +301,6 @@ inline void ShotVec::Zero() {
 #define CGAMECOIN_ZERO 0.0f
 #define CGAMECOIN_MR
 #include "game/CGameCoin.hpp"
-
-class clScreenEffect;
-class clDrawManager;
 
 /*
  * clCGameMR::clCGameMR: the mode's constructor. The goal line is built from

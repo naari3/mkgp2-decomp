@@ -26,7 +26,6 @@ extern "C" {
  * and drives the attachment bound to a driver joint.
  */
 
-struct HSD_JObj;
 #ifdef __MWERKS__
 extern "C" {
 #endif

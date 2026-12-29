@@ -7,7 +7,6 @@
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/teSingleton.h"
 #include "game/types/operator_new.h"
-class clItemBoxManager;
 
 /* `pos` is the owner's position, read by the manager every frame. */
 clItemBoxResponder::clItemBoxResponder(float *pos) {

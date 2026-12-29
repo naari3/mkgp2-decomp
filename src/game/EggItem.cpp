@@ -36,7 +36,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ShellPile.h"
 #include "game/ItemTicks.h"
-struct ItemWorkCommon;
 
 /* Defined below. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);

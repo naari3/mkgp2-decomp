@@ -39,10 +39,8 @@
 extern "C" {
 
 extern "C" {
-struct SpriteSlot;
 
 /* The held, launch, homing and attached-effect phases. */
-struct DrawEffect;
 }
 }
 

@@ -63,8 +63,6 @@ static const VecCurve5 sWobbleCurve = {
 };
 static const Vec sWobbleScaleInit = { 1.0f, 1.0f, 1.0f };
 
-struct DrawEffect;
-
 /* Defined below. */
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub);
 static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub);

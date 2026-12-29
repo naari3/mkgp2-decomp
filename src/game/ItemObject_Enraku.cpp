@@ -25,10 +25,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-struct SpriteSlot;
-struct KartDriver;
-struct Vec;
-
 static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, 0.0f, -1.570796f };
 

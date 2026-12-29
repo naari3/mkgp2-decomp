@@ -422,7 +422,6 @@ inline void VfxSlot::RenderIfUnmasked() {
 }
 
 void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
-void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self)
 {

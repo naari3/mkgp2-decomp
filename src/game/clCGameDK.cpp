@@ -145,7 +145,6 @@ struct IconSet {
 
 extern "C" {
 Vec g_nokoNokoCamEye, g_nokoNokoCamInterest;
-struct InputManager;
 }
 
 inline KartDriver *clCGameDK::GetRender() {
@@ -200,9 +199,6 @@ inline void ShotVec::Zero() {
 
 #define CGAMECOIN_DK
 #include "game/CGameCoin.hpp"
-class clScreenEffect;
-class clItemBoxManager;
-class clDrawManager;
 
 inline int clCGameCoinBase::FindFreeShot() {
     int idx = 0;

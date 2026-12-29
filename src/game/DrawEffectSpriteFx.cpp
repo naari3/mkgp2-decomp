@@ -146,7 +146,6 @@ void Item_CharaPop_Part_Update(ItemObject *self);
 struct TwinOffsets {
     Vec v[3];
 };
-class clDrawManager;
 /* state.h leaves it out: the GX enum header does not go with every unit that
  * includes state.h (clCSSceneTest.cpp). */
 extern "C" void HSD_StateSetCullMode(GXCullMode mode);

@@ -32,16 +32,10 @@
 #include "game/JointByName.h"
 struct PieReturnTable { float value[11]; };
 extern "C" {
-struct KartDriver;
 extern const PieReturnTable g_gabyouReturnRadius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
 
 /* The flight / lock-on state machine. Vec value arguments use the native
  * C++ ABI and compiler-owned copies. */
-extern "C" {
-struct SpriteSlot;
-struct Vec;
-
-}
 
 }
 

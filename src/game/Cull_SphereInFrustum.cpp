@@ -44,8 +44,6 @@ Occluder *g_occluders;
 Occluder *g_activeOccluders;
 Vec g_cullViewCenter;
 
-struct HSD_JObj;
-struct HSD_PObj;
 /* miyazakishare.cpp; no header declares it. */
 unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 

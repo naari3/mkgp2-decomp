@@ -30,9 +30,6 @@
 
 static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
 static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
-struct SpriteSlot;
-struct KartDriver;
-struct Vec;
 
 /* Defined below. */
 extern void Item_Bomb_Active(ItemObject *, BombWork *);

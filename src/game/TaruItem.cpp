@@ -30,7 +30,6 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
-struct KartDriver;
 
 static const Vec sHeldOffset = { 1.0f, 1.5f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, -0.785398f, 0.0f };

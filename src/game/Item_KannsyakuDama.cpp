@@ -31,7 +31,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
-struct KartDriver;
 
 /* The kannsyaku dama (ITEM_KANNSYAKU_DAMA, it_c_11_kansyakudama.dat):
  * firecracker balls. The held item (Item_Tick_KannsyakuDama) shows over the

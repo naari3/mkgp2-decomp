@@ -42,11 +42,6 @@ static const Vec sRenderRotation = { 3.141592f, 2.0943947f, -0.5235987f };
 static const Vec sClampOffset59 = { 0.0f, 1.0f, -6.0f };
 static const Vec sClampOffset = { 0.0f, 3.0f, -9.0f };
 
-struct SpriteSlot;
-
-struct Vec;
-struct KartDriver;
-
 /* Defined below. */
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w);
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w);

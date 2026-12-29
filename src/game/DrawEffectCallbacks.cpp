@@ -14,8 +14,6 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectCallbacks.h"
 
-struct ItemObject;
-
 /* The dust colours of road, sand and mud ground (TerrainType 1..3); they
  * share the TU's data-section base register. */
 Vec g_groundTintRoad = { 1.0f, 1.0f, 1.0f };

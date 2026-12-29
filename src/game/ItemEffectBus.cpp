@@ -11,8 +11,6 @@
  * the unit used to get that from `#pragma auto_inline off`. */
 #define ITEMEFFECTBUS_ASSERT(cond) ((void)0)
 
-struct ItemEffectBus;
-
 /* Start of the kart's frame (clCarObject::MainUpdate): keep the old flags in
  * snapshot and clear the listed ones. */
 void ItemEffectBus::SnapshotAndFullReset() {

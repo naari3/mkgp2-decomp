@@ -28,8 +28,6 @@
  * Once a kart is in front (45 degrees, 70 units), the hand flies to it, takes
  * its item (KartDriver::CancelItem) as a hit, brings it back and hands it to
  * its own kart (GrantItemIfBounded). With nobody found it fades out. */
-struct KartDriver;
-struct Vec;
 
 /* Defined below. */
 void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub);

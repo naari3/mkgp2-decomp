@@ -30,7 +30,6 @@
 #include "game/ItemDispose.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
-struct SpriteSlot;
 
 /* Rally-X (ITEM_RARRY_X, it_s_03_rarry_x.dat): held until used, then
  * the kart lets out a smoke screen three times, 30 frames apart

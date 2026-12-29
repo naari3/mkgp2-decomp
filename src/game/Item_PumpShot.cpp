@@ -36,8 +36,6 @@
 #include "game/AnimState.h"
 #include "game/KartItem.h"
 #include "game/types/AnimEntry.h"
-struct Vec;
-struct KartDriver;
 
 /* The pump (ITEM_PUMP, it_w_09_pump.dat on its stand it_w_09_pump_dodai.dat).
  * Held in the hand (Item_Pump_Held), then mounted on the kart for 600

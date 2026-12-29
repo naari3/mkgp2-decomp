@@ -23,8 +23,6 @@
  * Vec/Mtx mirror dolphin/mtx.h; that header currently requires unavailable
  * standard headers through dolphin/types.h in this TU flag recipe. */
 
-struct HSD_JObj;
-
 /* The constructor (0x80124984) loads the suika ball model and sizes it from
  * its bounding box. */
 SuikaBallObj::SuikaBallObj(const char *file) {

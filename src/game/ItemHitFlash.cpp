@@ -45,7 +45,6 @@ const unsigned char g_itemHitFlashResources[3][3][3] = {
 static const unsigned char hitFlashKeyIdx[3][3][3] = {{{0x00, 0x00, 0x00}, {0x02, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x00}, {0x03, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x02}, {0x04, 0x04, 0x00}}};
 static const float hitFlashRingRoll[3] = {0.0f, 20.0f, 100.0f};
 static const float hitFlashDelay[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};
-struct DrawEffect;
 #define BANK (self->work.flags[0])  /* 0 green, 1 red, 2 bio */
 #define ROLE (self->work.flags[1])
 #define SLOT (self->work.flags[2])

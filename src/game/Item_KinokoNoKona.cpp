@@ -30,7 +30,6 @@
  * (a kart, an item, a wall, the ground) or its time running out turns it
  * into its powder cloud (ITEM_KINOKO_NO_KONA_HIT) where it is, and it fades;
  * pushed, it circles the pusher; off the course it falls and fades. */
-struct SpriteSlot;
 
 /* Defined below. */
 static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w);

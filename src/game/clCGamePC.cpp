@@ -184,14 +184,10 @@ inline void BiribiriObstacles::Update() {
 
 /* === clCGamePC::Update === */
 
-struct InputManager;
 /* clCGame.cpp's challenge helpers, as MiniGame.h declares them, except that
  * the brake flag is a bool here: this unit passes its condition directly
  * (no mask before the call), the others pass an int. */
-struct clCGame;
 
-class clScreenEffect;
-class clDrawManager;
 Vec g_biribiriCamEye;
 Vec g_biribiriCamInterest;
 }

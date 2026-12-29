@@ -35,9 +35,6 @@
 
 extern unsigned char g_bananaTripleModelIndex[6];
 extern const char g_bananaHitJointName[];
-struct DrawEffect;
-struct SpriteSlot;
-struct ItemObject;
 
 /* .rodata 0x8032EFF0..0x8032F440: after the shared speed table, the held
  * banana render offsets. */
@@ -46,7 +43,6 @@ static const Vec sHeldRotation = { 0.0f, -1.7453289f, -1.7453289f };
 static const Vec sJumboBananaHeldOffset = { -2.0f, 1.0f, 0.0f };
 static const Vec sJumboBananaHeldRotation = { -2.356194f, 0.0f, -1.570796f };
 const char g_bananaHitJointName[] = "it_a_01_banana_banana_atari_joint";
-struct KartDriver;
 /* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
 unsigned char g_bananaTripleModelIndex[] = { /* by variant */
     ITEMMODEL_IT_A_01_BANANA,
@@ -58,7 +54,6 @@ unsigned char g_bananaTripleModelIndex[] = { /* by variant */
 };
 
 extern "C" {
-struct Vec;
 
 /* The joints each variant shows and hides: the two banana bodies and the
  * hit joint (.data). */

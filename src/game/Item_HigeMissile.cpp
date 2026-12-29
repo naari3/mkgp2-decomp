@@ -42,7 +42,6 @@
  * over the ground. A kart, an item or a wall makes it burst in smoke
  * (Item_Explode); pushed it circles the pusher; when its time is up, or
  * Item_AdvanceProjectileSimple gives up, it sinks and fades (Item_TickFall). */
-struct DrawEffect;
 
 /* Defined below. */
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub);

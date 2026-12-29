@@ -62,8 +62,6 @@ int g_coinsCollectedBySlot[4];
 
 /* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
 /* TU-local observed ownership and coin-row layouts. */
-struct clRankLog;
-class clRankLog;
 
 /* Defined below. */
 static void ReturnToRow(Coin *coin);

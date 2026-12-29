@@ -35,8 +35,6 @@
 /* The part model's base scale; the anim keys below scale it per axis. */
 static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 
-struct DrawEffect;
-
 struct BurstPos {
     Vec v[6];
 };

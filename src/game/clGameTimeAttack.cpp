@@ -69,7 +69,6 @@
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
 extern "C" {
-struct ItemSelectChildSprite;
 extern unsigned char g_taFirstFrameDone;
 extern ItemSelectChildSprite *g_taItemIcon;
 extern class clCarObject *g_taGhostCar;
@@ -85,11 +84,6 @@ extern "C" {
 int g_taGhostItemUses = 3;
 float g_taFinishTime = 10000.0f;
 }
-class clRankLog;
-class clCarObject;
-struct PathManager;
-struct RaceSound;
-class clShadow;
 /* One recorded frame of the time-attack ghost (16 bytes). */
 struct TaGhostFrame {
     float steer, accel, brake;
@@ -228,7 +222,6 @@ unsigned char g_taAutoAccel;
 unsigned long long g_taIdleSince;
 HSD_LObj *g_taShadowLight;
 int g_taRandSeed;
-class clLineManager;
 
 }
 

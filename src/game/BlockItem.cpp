@@ -31,7 +31,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/ShellPile.h"
-struct KartDriver;
 
 /* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
 

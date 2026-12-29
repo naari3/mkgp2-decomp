@@ -87,8 +87,6 @@ struct ResNode {
 };
 
 extern "C" {
-struct InputManager;
-class clDrawManager;
 
 /* The test scenes' tables, in the order they are laid out. */
 /* The head of the unit's .sdata (0x806CF320..0x806CF330). */
@@ -168,8 +166,6 @@ extern "C" {
 extern void GXLoadTexObj(void *obj, int id);
 extern void GXLoadTlut(void *obj, int id);
 }
-
-class clHidaka_test02;
 
 /* Joints of the test course. The ten names open the unit's .rodata and no
  * code reads them, so whatever held them was written when the file was

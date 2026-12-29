@@ -33,8 +33,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-struct SpriteSlot;
-
 /* Defined below. */
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub);
 static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub);

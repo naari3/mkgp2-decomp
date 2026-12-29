@@ -14,8 +14,6 @@
 #include "game/types/mem_fns.h"
 #include "game/ItemAlias.h"
 
-struct ItemObject;
-
 /* The functions, written last first: with -inline deferred the compiler emits
  * them in reverse order, and inlines the ones defined further down. */
 

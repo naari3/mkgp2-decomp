@@ -23,10 +23,8 @@
 
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
-struct clNormal3D;
 #include "game/clNormal3D.h"
 #include "game/types/JyugemuReverseFlag.h"
-struct HSD_JObj;
 #include "game/clGame.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/math_fns.h"

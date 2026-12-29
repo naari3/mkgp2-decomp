@@ -537,7 +537,6 @@ HSD_MObjDesc g_kartItemFadeMObjDesc = {
  * channel (KartItem_RenderCb_Teal_Post); all are cast to TevStageHookFunc. */
 extern void HSD_MObjSetOverride(void *desc); /* tev.c takes an HSD_MObjDesc *, and no game header declares tev.c's functions */
 
-struct DrawEffect;
 extern void HSD_MObjClearOverride(); /* no game header declares tev.c's functions (see HSD_MObjSetOverride) */
 }
 

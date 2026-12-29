@@ -46,7 +46,6 @@ const char *const g_buildStampLabel = "BUILD Feb  6 2007 : 08:25:20";
 extern "C" const char g_emptyLabel[] = "";
 static const char s_applicationLabel[] = "application\n";
 
-struct InputManager;
 void StrPcb_DrawErrorScreen(void); /* no header declares it */
 #include "game/SpriteHandle.h"
 }

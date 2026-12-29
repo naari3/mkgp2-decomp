@@ -37,7 +37,6 @@
 #include "game/car.h"
 #include "game/clPlaneHitManager.h"
 #include "game/types/math_fns.h"
-class clPlaneHitManager;
 
 /* A 4x4 matrix, read as rows (m) or as one array (v). */
 typedef Matrix44 FxMatrix;

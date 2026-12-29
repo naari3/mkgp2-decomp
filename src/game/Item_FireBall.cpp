@@ -40,7 +40,6 @@
  * blocking kart, an item or the last wall put it out with a splash; pushed,
  * it circles the pusher; a fall or its time running out make it fade on the
  * ground. */
-struct SpriteSlot;
 
 /* Defined below. */
 void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw);
