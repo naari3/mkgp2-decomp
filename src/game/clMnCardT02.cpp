@@ -249,6 +249,15 @@ void clMnCardT02::Save() {
     }
 }
 
+/* Lit while the proceed button is up. */
+static void UpdateProceedLamp(clInputInterface *input) {
+    if (input->IsPressed(g_mnProceedButtons[0])) {
+        ButtonLamp_SetMode(LAMP_OFF);
+    } else {
+        ButtonLamp_SetMode(LAMP_ON);
+    }
+}
+
 void clMnCardT02::Update() {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     int state = this->state;
@@ -287,11 +296,7 @@ void clMnCardT02::Update() {
         this->state = STATE_INTRO_WAIT;
         break;
     case STATE_INTRO_WAIT:
-        if (input->IsPressed(g_mnProceedButtons[0])) {
-            ButtonLamp_SetMode(LAMP_OFF);
-        } else {
-            ButtonLamp_SetMode(LAMP_ON);
-        }
+        UpdateProceedLamp(input);
         fader->Step();
         if (fader->frame >= fader->duration || input->IsPressed(g_mnProceedButtons[0])) {
             if (Sci2Card_IsDispenserEmpty()) {
@@ -306,11 +311,7 @@ void clMnCardT02::Update() {
         }
         break;
     case STATE_NO_NEW_CARD:
-        if (input->IsPressed(g_mnProceedButtons[0])) {
-            ButtonLamp_SetMode(LAMP_OFF);
-        } else {
-            ButtonLamp_SetMode(LAMP_ON);
-        }
+        UpdateProceedLamp(input);
         fader->Step();
         if (waitTimer != 0) {
             --waitTimer;
