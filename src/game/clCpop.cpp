@@ -39,7 +39,7 @@ struct clCpopFail1 : clCTaskInterface {
     clCpopFail1(int layer_, int id_);
     ~clCpopFail1();
     void Finish();
-    void Update();
+    void run();
     void Draw();
 };
 
@@ -68,7 +68,7 @@ void clCpopFail1::Finish() { delete this; }
 /* Draws the failure word ("MISS" in the rival challenge, "TIME UP!" when
  * card play is available, else "FAILURE!") moving and stretching along its
  * schedules; done when the movement ends. */
-void clCpopFail1::Update() {
+void clCpopFail1::run() {
     ResCtrl rc;
     if (g_cupId == CUP_RB_CHALLENGE) {
         rc.resId = RES_POP_MISS;
@@ -107,7 +107,7 @@ extern "C" void clCpopFail_Preload(void) {
     }
 }
 
-void clCpopFail::Update() {
+void clCpopFail::run() {
     if (list->Count() <= 0) {
         finishState = 1;
     }
@@ -269,7 +269,7 @@ void clCpopSuccess::Hold() {
     }
 }
 
-void clCpopSuccess::Update() {
+void clCpopSuccess::run() {
     switch (state) {
     case CPOP_INTRO:
         Intro();

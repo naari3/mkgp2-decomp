@@ -31,7 +31,7 @@ struct clCpopSuccess : clCTaskInterface {
     clCpopSuccess(int layer_, int id_);
     ~clCpopSuccess();
     void Finish() { delete this; }
-    void Update();
+    void run();
     void Draw();
     void Intro();
     void StepWord();
@@ -44,7 +44,7 @@ struct clCpopFail : clCTaskInterface {
     clCpopFail(int layer_, int id_);
     ~clCpopFail();
     void Finish() { delete this; }
-    void Update();
+    void run();
     void Draw();
 };
 

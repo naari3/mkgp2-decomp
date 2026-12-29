@@ -239,7 +239,7 @@ void clMnCardT00::ReadCard() {
  * read, a failed insert is cancelled and, with no card in the reader, ends
  * as "no". A link or device error ends the task. The countdown stops while
  * reading and never runs out during a card command. */
-void clMnCardT00::Update() {
+void clMnCardT00::run() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     int state = this->state;
     if (state != STATE_START_READ && state != STATE_READ) {

@@ -97,7 +97,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
     clRsContinueTaskBT(int id);
     virtual ~clRsContinueTaskBT();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void Select();
     void Confirm();
@@ -258,7 +258,7 @@ void clRsContinueTaskBT::Confirm() {
  * choosing and the host confirms, the next battle goes ahead (as a guest
  * unless this is the host). Note: counter->Update runs twice a frame, in
  * STATE_COIN_COUNT and again below, so its window animates at double speed. */
-void clRsContinueTaskBT::Update() {
+void clRsContinueTaskBT::run() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     if (in->held == MENUCMD_DECIDE) {
         ButtonLamp_SetMode(LAMP_FLICKER);

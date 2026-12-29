@@ -31,7 +31,7 @@ struct clStartGo : clCTaskInterface {
     ~clStartGo();
     void SetVisible(int i, int on) { SpriteHandle_SetActiveFlag(sprites[i], on); }
     void Finish() { delete this; }
-    void Update();
+    void run();
     void Draw();
 };
 
@@ -68,7 +68,7 @@ struct clStartNum : clCTaskInterface {
     }
     ~clStartNum();
     void Finish() { delete this; }
-    void Update();
+    void run();
     void Draw();
 };
 

@@ -18,7 +18,7 @@ public:
     inline clTimeupDisp(int layer_, int id_);
     virtual ~clTimeupDisp();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     static clTimeupDisp *Create(int layer, int id);
     static void Unload();

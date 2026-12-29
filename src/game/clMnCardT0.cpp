@@ -56,7 +56,7 @@ struct clMnCardT0 : clMnTaskInterface {
     int state, result;
     virtual ~clMnCardT0();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void Start();
     void Advance();
@@ -193,7 +193,7 @@ void clMnCardT0::Advance() {
  * follows the running screen, copying its choice to result and its timer
  * to the timer sprite, and closes once that screen has ended. Sets
  * finishState when every task and popup is gone. */
-void clMnCardT0::Update() {
+void clMnCardT0::run() {
 
     int saveTimer;
     clMnTaskInterface *saveTask;

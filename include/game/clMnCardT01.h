@@ -68,7 +68,7 @@ struct clMnCardT01 : clMnCardT0Interface {
     clMnCardT01(int id);
     virtual ~clMnCardT01();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void ChooseNo();
     void ChooseYes();

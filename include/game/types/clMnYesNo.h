@@ -167,7 +167,7 @@ struct clMnSelYes : clMnYesNoInterface {
     }
     ~clMnSelYes();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void DrawCredits();
     void DrawLabel();
@@ -187,7 +187,7 @@ struct clMnSelNo : clMnYesNoInterface {
     }
     ~clMnSelNo();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void DrawLabel();
     void DrawButtonSprites();
@@ -210,7 +210,7 @@ struct clMnCdAllowDraw : clMnTaskInterface {
     }
     ~clMnCdAllowDraw();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
@@ -229,7 +229,7 @@ struct clMnCdAllow : clMnTaskInterface {
     }
     ~clMnCdAllow();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
@@ -242,7 +242,7 @@ struct clMnYesNoWindow : clMnTaskInterface {
     clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, int id);
     ~clMnYesNoWindow();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     /* A step of the constructor (ASSUMED), expanded there: without it the
      * constructor has over 30 statements, and then clMnYesNoWindow_Create

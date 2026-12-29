@@ -16,7 +16,7 @@ struct clCSPartsGoal : clCTaskInterface {
     float t;
     virtual void Finish() { delete this; }
     virtual ~clCSPartsGoal();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     clCSPartsGoal(int layer, int id);
 };

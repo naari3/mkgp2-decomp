@@ -442,7 +442,7 @@ void clCSPartsYNWindow::Draw() {
                             slots[1].alpha, 0x8cb, 0);
     if (cd && cd->CanUpdate()) {
         cd->SetTimer(timer);
-        cd->Update();
+        cd->run();
     }
     prompts->Update();
     arrow->Update();

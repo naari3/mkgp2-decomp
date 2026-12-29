@@ -84,7 +84,7 @@ struct clCSPartsGetTitle : clCTaskInterface {
     };
     clCSPartsGetTitle(int mode, int id);
     virtual void Draw();
-    virtual void Update();
+    virtual void run();
     virtual ~clCSPartsGetTitle();
     virtual void Finish();
     int mode;

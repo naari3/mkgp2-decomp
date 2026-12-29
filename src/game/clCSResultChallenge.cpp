@@ -295,11 +295,11 @@ clCSResultChallenge::~clCSResultChallenge() {
  * challenge when active), the record panel, then the wait to leave; no
  * card play goes straight to the wait. Turns the coin, moves the sparks up
  * and runs the confetti. */
-void clCSResultChallenge::Update() {
+void clCSResultChallenge::run() {
     switch (state) {
     case STATE_COUNT:
         if (counter->CanUpdate() == 1) {
-            counter->Update();
+            counter->run();
         }
         if (counter->finishState >= 2) {
             t = 0.0f;

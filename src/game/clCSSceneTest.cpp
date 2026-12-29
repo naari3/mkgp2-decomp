@@ -89,7 +89,7 @@ public:
     clCSPartsSpriteTest() : clCTaskInterface(0) { quit = 0; layer = 0; soundId = 0x32e; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsSpriteTest() { SpriteHandle_ResetAll(); }
-    virtual void Update() {
+    virtual void run() {
         if (quit == 1) { finishState = 1; return; }
         TickPedalRepeat(&repeat);
         int step = 0;
@@ -129,7 +129,7 @@ public:
     }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsTitleTest() { clTitleDisp2_Unload(); SpriteHandle_ResetAll(); }
-    virtual void Update() {
+    virtual void run() {
         TickPedalRepeat(&repeat);
         unsigned char changed = 0;
         int step = 0;
@@ -223,7 +223,7 @@ public:
         DebugPrintf("};\n");
         delete[] table;
     }
-    virtual void Update() {
+    virtual void run() {
         int next;
         int tier;
         int overlay;
@@ -343,7 +343,7 @@ public:
     clCSPartsRankTest() : clCTaskInterface(0) { quit = 0; layer = 0; titleId = 0; variant = 0; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsRankTest() { SpriteHandle_ResetAll(); }
-    virtual void Update() {
+    virtual void run() {
         if (quit == 1) {
             finishState = 1;
             return;
@@ -401,7 +401,7 @@ public:
             delete model;
         }
     }
-    virtual void Update() {
+    virtual void run() {
         if (model) {
             model->Update();
             model->Draw();
@@ -545,7 +545,7 @@ void clCSSceneTest::Update() {
             return;
         }
         if (panel->CanUpdate()) {
-            panel->Update();
+            panel->run();
         }
     } else {
         if (panel == 0) {
@@ -557,7 +557,7 @@ void clCSSceneTest::Update() {
             return;
         }
         if (panel->CanUpdate()) {
-            panel->Update();
+            panel->run();
         }
     }
 }

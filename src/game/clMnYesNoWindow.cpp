@@ -571,7 +571,7 @@ void clMnSelYes::DrawCredits() {
 
 /* Draws the yes button; while its prompt is active the glow pulses in a fixed
  * cycle of sizes and fades. */
-void clMnSelYes::Update() {
+void clMnSelYes::run() {
     DrawBackground();
     DrawLabel();
     if (showText) {
@@ -667,7 +667,7 @@ void clMnSelNo::DrawLabel() {
     }
 }
 
-void clMnSelNo::Update() {
+void clMnSelNo::run() {
     DrawButtonSprites();
     DrawLabel();
     Animate();
@@ -680,7 +680,7 @@ clMnCdAllowDraw::~clMnCdAllowDraw() {}
 void clMnCdAllowDraw::Finish() { delete this; }
 
 /* One arrow moving off to the side; it fades to 0.3 and is gone. */
-void clMnCdAllowDraw::Update() {
+void clMnCdAllowDraw::run() {
     ResCtrl c;
     float off = offset->Value();
     float s = scale->Value();
@@ -720,7 +720,7 @@ clMnCdAllow::~clMnCdAllow() {
 void clMnCdAllow::Finish() { delete this; }
 
 /* The arrows beside the yes button: a new one every 15 frames. */
-void clMnCdAllow::Update() {
+void clMnCdAllow::run() {
     int t = timer->Value();
     if (t % 15 == 0) {
         int id = (t / 15) * 2;
@@ -806,7 +806,7 @@ void clMnYesNoWindow::Finish() { delete this; }
 
 /* Keeps the buttons' selection and the arrows in step with choice; the window
  * finishes once its buttons have gone. */
-void clMnYesNoWindow::Update() {
+void clMnYesNoWindow::run() {
     clMnSelYes *l = CastYesNoButtonL(list->Find(0));
     clMnSelNo *r = dynamic_cast<clMnSelNo *>(list->Find(1));
     int sel = choice;

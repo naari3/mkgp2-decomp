@@ -39,7 +39,7 @@ MnPromptPair::~MnPromptPair() {
 void MnPromptPair::Update() {
     if (pedal) {
         if (pedal->CanUpdate()) {
-            pedal->Update();
+            pedal->run();
         }
         if (pedal->finishState >= 2) {
             pedal->Finish();
@@ -48,7 +48,7 @@ void MnPromptPair::Update() {
     }
     if (handle) {
         if (handle->CanUpdate()) {
-            handle->Update();
+            handle->run();
         }
         if (handle->finishState >= 2) {
             handle->Finish();

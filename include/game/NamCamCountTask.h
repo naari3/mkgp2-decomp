@@ -28,7 +28,7 @@ public:
     }
     virtual ~clEzNamCamCount();
     virtual void Finish() { delete this; }
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 #endif

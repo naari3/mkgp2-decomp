@@ -36,7 +36,7 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
     }
     ~clMnTimeLightsSpr();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
@@ -68,7 +68,7 @@ struct clMnTimeNumSpr : clMnTaskInterface {
     }
     ~clMnTimeNumSpr();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
@@ -86,7 +86,7 @@ struct clMnTimeSprTask : clMnTaskInterface {
     void SetPos(float x, float y);
     void SetTimer(int timer);
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 

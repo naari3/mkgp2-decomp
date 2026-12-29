@@ -41,7 +41,7 @@ public:
     clTimeupTime(int layer_, int id_);
     virtual ~clTimeupTime();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 
     std::auto_ptr<clFloatCntSchedule> key1;
@@ -92,7 +92,7 @@ void clTimeupTime::Finish() { delete this; }
 
 /* Draws "TIME UP" moving and stretching along its schedules; done when
  * the movement ends. */
-void clTimeupTime::Update() {
+void clTimeupTime::run() {
     ResCtrl rc;
     rc.resId = RES_TIMEUP_LOGO;
     rc.Show(320.0f, seq1->tween->Value());
@@ -118,7 +118,7 @@ void clTimeupDisp::Unload() { ReleaseResource(RES_TIMEUP_LOGO); }
 
 void clTimeupDisp::Finish() { delete this; }
 
-void clTimeupDisp::Update() {
+void clTimeupDisp::run() {
     if (list->Count() <= 0) {
         finishState = 1;
     }

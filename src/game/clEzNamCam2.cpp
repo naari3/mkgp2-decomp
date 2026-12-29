@@ -611,7 +611,7 @@ clEzNamCamCount::~clEzNamCamCount() {}
 
 /* Draws the countdown digit: a small bounce at frame 15, a squeeze at 40,
  * then it grows and fades out from 45; done after 60 frames. */
-void clEzNamCamCount::Update() {
+void clEzNamCamCount::run() {
     ResCtrl rc;
     rc.resId = digit + RES_NAMCAM_DIGIT_0;
     rc.Show(x, y);

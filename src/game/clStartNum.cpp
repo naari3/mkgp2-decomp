@@ -47,7 +47,7 @@ extern "C" void clStartGo_Unload(void) {
 
 /* "GO!": zooms in, flashes (sprite 1, fading over 5 frames), then grows to
  * twice its size while fading out over 15 frames. */
-void clStartGo::Update() {
+void clStartGo::run() {
     switch (state) {
     case STATE_ZOOM_IN: {
         float s = (float)scale->Value();
@@ -119,7 +119,7 @@ extern "C" void clStartNum_Unload(void) { ReleaseResource(RES_START_NUMBER_0 + 1
 /* A countdown number: two half-transparent copies slide together from both
  * sides, join with a flash (sprite 2), then the number grows to twice its
  * size while fading out over 45 frames. */
-void clStartNum::Update() {
+void clStartNum::run() {
     float cx = sStartCenter.x;
     float cy = sStartCenter.y;
     switch (state) {

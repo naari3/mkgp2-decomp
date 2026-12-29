@@ -121,7 +121,7 @@ struct clMnBackTask : clMnTaskInterface {
     clMnBackTask(int id);
     ~clMnBackTask();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
@@ -154,7 +154,7 @@ void clMnBackTask::Finish() { delete this; }
 
 /* Fades the 150 cc background model in or out over 10 frames when the
  * class changes, and animates both models. */
-void clMnBackTask::Update() {
+void clMnBackTask::run() {
     int cc = g_ccClass;
     if (ccClass != cc) {
         if (cc != 0) {
@@ -272,7 +272,7 @@ void clMnHandleTask::Close() {
  * closing by scale. The counter wraps at 60, so the steps from frame 84 on
  * (the turn the other way) never show (original_bugs.md); +5 is shown
  * without being preloaded. */
-void clMnHandleTask::Update() {
+void clMnHandleTask::run() {
     int res = 0;
     for (int i = 0; i < 13; i++) {
         if (counter < kHandleAnimSteps[i].threshold) {
@@ -534,7 +534,7 @@ void clMnPedalSprTask::Close() {
  * frame 18 and the lit brake at frame 78, then both captions; the cycle is
  * 60 frames (the accelerator only) or 120 for the types with a left
  * caption. Opens and closes by scale. */
-void clMnPedalSprTask::Update() {
+void clMnPedalSprTask::run() {
     int count;
     int type;
     int res = RES_SEL_PEDALS_0;
@@ -643,7 +643,7 @@ void clMnTimeNumSpr::Finish() { delete this; }
 
 /* The two digits of the seconds left, popping from 1.2 and done once the
  * shrink ends. */
-void clMnTimeNumSpr::Update() {
+void clMnTimeNumSpr::run() {
     ResCtrl ctrl;
     float s = scale->Value();
     int col = (fade->Value() & 0xFF) | ~0xFF;
@@ -686,7 +686,7 @@ void clMnTimeLightsSpr::Finish() { delete this; }
 
 /* One of the 15 lights around the timer: pops in, then fades out over 48
  * frames. */
-void clMnTimeLightsSpr::Update() {
+void clMnTimeLightsSpr::run() {
     ResCtrl c[2];
     float s = scale->Value();
     int col = fade->Value() | ~0xFF;
@@ -776,7 +776,7 @@ void clMnTimeSprTask::SetTimer(int t) {
 
 /* While time is left: the ring, a light popping every 4 frames around the
  * second, and the seconds number at each new second. */
-void clMnTimeSprTask::Update() {
+void clMnTimeSprTask::run() {
     ResCtrl ctrl;
     if (timer > 0) {
         ctrl.resId = RES_SEL_TIMER_RING;

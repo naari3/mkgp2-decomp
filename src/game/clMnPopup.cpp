@@ -68,7 +68,7 @@ public:
         delete[] ctrls;
     }
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void UpdatePicture();
     void LayoutTexts(float s, int &line);
@@ -79,7 +79,7 @@ class clMnPopupCoin : public clMnPopup {
 public:
     clMnPopupCoin(int msg, int layer_, int id) : clMnPopup(msg, layer_, id) {}
     virtual ~clMnPopupCoin();
-    virtual void Update();
+    virtual void run();
 };
 
 MsgPopupState g_popupState = { -1, -1 };
@@ -308,7 +308,7 @@ void clMnPopup::UpdatePicture() {
 }
 
 /* The popup pops open (overshoot and back), stays, and pops shut, then fades. */
-void clMnPopup::Update() {
+void clMnPopup::run() {
     int line;
     switch (state) {
     case STATE_INIT:
@@ -398,9 +398,9 @@ void clMnPopup::Draw() {
     }
 }
 
-void clMnPopupCoin::Update() {
+void clMnPopupCoin::run() {
     texts[1].SetTexture(MsgPopup_GetText(msgId + (g_backupData.options.coin != 0), 1), g_popupCoinValue);
-    clMnPopup::Update();
+    clMnPopup::run();
 }
 
 clMnPopupCoin::~clMnPopupCoin() {

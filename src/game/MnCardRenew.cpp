@@ -348,7 +348,7 @@ static void SetProceedLamp(int pressed) {
  * ejects the card. Otherwise the yes / no choice opens and runs Select,
  * ChooseYes or ChooseNo, then Eject or Create, and closes once the panels
  * are gone. */
-void clMnCardRenew::Update() {
+void clMnCardRenew::run() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = in->held == MENUCMD_DECIDE;
     int oldState = state;

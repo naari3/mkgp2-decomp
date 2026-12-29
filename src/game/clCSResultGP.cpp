@@ -82,7 +82,7 @@ clCSResultGP::~clCSResultGP() {
  * rank number (sp_res_no_s, 0x96B + place) and then shows its face and
  * name. The rank parts (clCSPartsResultRank) and the goal logo are updated
  * after. */
-void clCSResultGP::Update() {
+void clCSResultGP::run() {
     if (goal != 0 && goal->finishState >= 2) {
         goal->Finish();
         goal = 0;
@@ -209,7 +209,7 @@ void clCSResultGP::Update() {
     rank->Update();
     rank->Draw();
     if (goal != 0 && goal->CanUpdate()) {
-        goal->Update();
+        goal->run();
     }
     t += 1.0f;
 }

@@ -118,7 +118,7 @@ struct clMnPedalSprTask : clMnTaskInterface {
     ~clMnPedalSprTask();
     void Close();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
@@ -148,7 +148,7 @@ struct clMnHandleTask : clMnTaskInterface {
     ~clMnHandleTask();
     void Close();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 

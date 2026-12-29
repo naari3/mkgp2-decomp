@@ -131,42 +131,42 @@ public:
     clFaceNamidaITask(int id) : clCTaskInterface(id), fade(new clIntCounter), slide(new clFloatCounter) {}
     virtual ~clFaceNamidaITask() {}
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
 class clFaceNTears : public clFaceNamidaITask {
 public:
     clFaceNTears(int id) : clFaceNamidaITask(id) {}
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
 class clFaceNLeftEye : public clFaceNamidaITask {
 public:
     clFaceNLeftEye(int id) : clFaceNamidaITask(id) {}
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
 class clFaceNRightEye : public clFaceNamidaITask {
 public:
     clFaceNRightEye(int id) : clFaceNamidaITask(id) {}
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
 void clFaceNamidaITask::Finish() {}
-void clFaceNamidaITask::Update() {}
+void clFaceNamidaITask::run() {}
 void clFaceNamidaITask::Draw() {}
 
-void clFaceNTears::Update() {}
+void clFaceNTears::run() {}
 void clFaceNTears::Draw() {}
 
-void clFaceNLeftEye::Update() {}
+void clFaceNLeftEye::run() {}
 void clFaceNLeftEye::Draw() {}
 
-void clFaceNRightEye::Update() {}
+void clFaceNRightEye::run() {}
 void clFaceNRightEye::Draw() {}
 
 enum { FACE_TEARS, FACE_LEFT_EYE, FACE_RIGHT_EYE };

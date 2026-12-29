@@ -79,7 +79,7 @@ void clCSSceneGetTitle::Update() {
     if (!started) {
         started = 1;
     }
-    sub->Update();
+    sub->run();
     if (sub->state == clCSPartsGetTitle::STATE_DONE) {
         done = 1;
     }
@@ -192,7 +192,7 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
  * title it fades out and saves; with one it moves the panel up, asks
  * "replace the title?" with a 10 second countdown (time out keeps the
  * old one), saves the answer and fades out. */
-void clCSPartsGetTitle::Update() {
+void clCSPartsGetTitle::run() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = RSInput_Pressed(in);
     if (pressed == 1) {

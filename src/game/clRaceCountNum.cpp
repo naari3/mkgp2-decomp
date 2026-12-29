@@ -28,7 +28,7 @@ struct clRaceCountNum : clCTaskInterface {
     }
     ~clRaceCountNum();
     void Finish();
-    void Update();
+    void run();
     void Draw();
 };
 
@@ -58,7 +58,7 @@ extern "C" void clRaceCountNum_Unload(void) {
 
 /* One countdown number: settles from 1.1 to 1.0, holds 20 frames, shrinks,
  * then grows to 1.5 while it fades out; finishState is set at the end. */
-void clRaceCountNum::Update() {
+void clRaceCountNum::run() {
     ResCtrl rc;
     unsigned int c = alpha->Value() | 0xFFFFFF00;
     float s = scale->Value();

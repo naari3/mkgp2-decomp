@@ -8,7 +8,7 @@
  * the task that follows. The static initializer of g_continueTimerStart is
  * the last function of the file. The scene's table is written ahead of the
  * functions (its key function is the last one read) and the task's behind
- * them, which is why the jump table of clRsContinueTask::Update lies
+ * them, which is why the jump table of clRsContinueTask::run lies
  * between the two in .data.
  */
 #include "game/ContinueScene.h"
@@ -248,7 +248,7 @@ void clRsContinueTask::Confirm() {
 }
 
 /* The continue screen's states; the start button lamp flickers while held. */
-void clRsContinueTask::Update() {
+void clRsContinueTask::run() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     if (in->held == MENUCMD_DECIDE) {
         ButtonLamp_SetMode(LAMP_FLICKER);

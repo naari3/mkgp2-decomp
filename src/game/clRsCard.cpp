@@ -256,7 +256,7 @@ void clRsCardT1::DrawError() {
  * the card is out, fades the message, then shows the renew notice when no
  * plays are left. PHASE_CLOSE sets finishState and parks in PHASE_ERROR;
  * the task manager finishes the task at its next Draw. */
-void clRsCardT1::Update() {
+void clRsCardT1::run() {
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     switch (phase) {
     case PHASE_WAIT_START:

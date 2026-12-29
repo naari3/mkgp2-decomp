@@ -45,7 +45,7 @@ public:
     clCSResultGP(int layer, int id);
     virtual ~clCSResultGP();
     virtual void Finish() { delete this; }
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void DrawModels();
 };

@@ -34,7 +34,7 @@ struct clMnLabel : clMnTaskInterface {
     clMnLabel(int cur_, int layer_, int id);
     ~clMnLabel();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
@@ -142,7 +142,7 @@ static void DimBackground(clFloatCounter *c) { c->Set(1.0f, 0.6f, 60); }
  * out to the left (in steps, with a squash) while the new one slides in
  * from the right; the first label (kMnLabelResIds[0]) is drawn yellow.
  * Note: the slide in jumps from -20 straight to -2 for its last step. */
-void clMnLabel::Update() {
+void clMnLabel::run() {
     ResCtrl ctrl;
     int col = -1; /* white; the first label is drawn yellow */
     if (cur == 0) {

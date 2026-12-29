@@ -50,7 +50,7 @@ struct ContinueScene : clMnCardT0Interface {
     ContinueScene(int id);
     ~ContinueScene();
     virtual void _key4();
-    void Update();
+    void run();
     void Confirm();
     void Cancel();
 };
@@ -73,7 +73,7 @@ struct clRsContinueTask : clMnCardT0Interface {
     };
     virtual ~clRsContinueTask();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     int retries;
     int coins;

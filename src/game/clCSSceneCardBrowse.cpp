@@ -1019,8 +1019,8 @@ void clCSSceneCardBrowse::Update() {
     }
     Draw2D_Sprite(0, 500.0f, 105.0f, RES_CARD_PAGE_TABS);
     Draw2D_Sprite(0, 318.0f, 262.0f, RES_CARD_PAGE);
-    timeSpr->Update();
-    pedalSpr->Update();
+    timeSpr->run();
+    pedalSpr->run();
     badge->Update();
     badge->Draw();
     prompt->Update();
