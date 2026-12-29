@@ -6,9 +6,9 @@
 /* The UART functions (triforce/amuart.c) as Sci2Port and Sci2Card's inlines
  * call them: triforce/amuart.h takes long and long * (these pass an int *) and
  * does not declare AmUart_Open1. */
-extern "C" {
 #include "game/types/operator_new.h"
 #include "game/types/mem_fns.h"
+extern "C" {
 int AmUart_SetMaxSend(int ch, unsigned short max);
 int AmUart_Close1(void);
 int AmUart_PutByte(int ch, unsigned char c);

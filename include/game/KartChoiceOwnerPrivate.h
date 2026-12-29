@@ -26,11 +26,11 @@ public:
     void Draw();
     void HideFaceRank();
 };
+#include "game/SpriteHandle.h"
 extern "C" {
 extern const Vec2 g_faceRankHudPos[2];
 /* The face-rank code passes the corner alpha and the active flag as ints;
  * SpriteHandle.h gives these forms only under its macros, which the
  * includers of this header do not all set. */
-#include "game/SpriteHandle.h"
 }
 #endif

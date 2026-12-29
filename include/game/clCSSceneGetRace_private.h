@@ -19,12 +19,12 @@ extern "C++" {
 
 #include "game/types/RoundResult.h"
 
-extern "C" {
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 #include "game/types/SpriteResourceId.h"
-void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y);
 #include "game/SpriteHandle.h"
+extern "C" {
+void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y);
 }
 
 static inline void DeleteSprite(Sprite *&s) {
