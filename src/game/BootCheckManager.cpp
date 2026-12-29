@@ -81,7 +81,7 @@ int BootCheckManager::Tick() {
     this->frame++;
     if (this->current >= this->count) {
         this->linger--;
-        return this->linger <= 0 ? (int)BOOTRUN_DONE : (int)BOOTRUN_RUNNING;
+        return this->linger <= 0 ? (int)BOOTRUN_DONE : BOOTRUN_RUNNING;
     }
     task = this->entries[this->current].task;
     task->state = task->Tick();

@@ -286,7 +286,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     clInputJAMMA::SetSteeringCalibration(calibration->steerCalib);
     clInputJAMMA::SetAccelCalibration(calibration->accelCalib);
     clInputJAMMA::SetBrakeCalibration(calibration->brakeCalib);
-    StrPcb_GetInstance()->SetPositionTarget((short)calibration->posCalib);
+    StrPcb_GetInstance()->SetPositionTarget(calibration->posCalib);
     StrPcb_GetInstance()->SetIntensityMode(config->options.steeringPower);
     ClSound_InitSoundSystem();
     clSound_setSystemVolume((unsigned char)((g_backupData.sound.volume<<7)/15));

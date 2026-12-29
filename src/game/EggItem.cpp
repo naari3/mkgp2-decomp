@@ -115,7 +115,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_ShowFadingIn(self);
-            self->subStep = (unsigned char)self->subStep + 1;
+            self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
@@ -125,7 +125,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 Item_DetachAndLaunch(self, 5.0f, -0.17453289f, &sub->anchor);
-                self->step = (unsigned char)self->step + 1;
+                self->step = self->step + 1;
                 self->subStep = 0;
                 return;
             case ITEM_LAUNCH_DISCARD:
@@ -145,7 +145,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[1] = 0;
             sub->u00.directHit = 8;
             sub->rollSeCh = -1;
-            self->subStep = (unsigned char)self->subStep + 1;
+            self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
             break;
@@ -269,7 +269,7 @@ void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
         } else {
             sub->timers[0] = 0;
         }
-        self->step = (unsigned char)self->step + 1;
+        self->step = self->step + 1;
         break;
     case ITEM_STEP_RUN:
         break;
@@ -312,7 +312,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
-        self->step = (unsigned char)self->step + 1;
+        self->step = self->step + 1;
         /* fallthrough */
     case ITEM_STEP_RUN:
         break;

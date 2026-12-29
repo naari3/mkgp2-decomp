@@ -404,7 +404,7 @@ extern "C" {
 /* G2D_Begin @ 0x801F7C18: enters the 2D pass (saves the GX state, sets the
  * depth test and the overlay view). Callers draw between it and G2D_End. */
 void G2D_Begin(unsigned int mode) {
-    g_g2dDrawMode = (unsigned char)mode;
+    g_g2dDrawMode = mode;
     GXSetZCompLoc(0);
     if (mode & 0xFF) {
         GXSetZMode(1, GX_LEQUAL, 1);

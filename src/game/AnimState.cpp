@@ -116,7 +116,7 @@ void AnimState::Init(AnimEntry *newEntries) {
         AnimCounter rotCount = { { 0 } };
         AnimCounter scaleCount = { { 0 } };
         while (e->type != ANIMTRACK_END) {
-            switch ((signed char)e->type) {
+            switch (e->type) {
             case ANIMTRACK_KEYS:
                 for (keyCount[n] = 0;
                      e->ints[keyCount[n]] != -1 && e->ints[keyCount[n]] != -2;
@@ -177,7 +177,7 @@ inline void AnimState::Apply(AnimEntry *e, char type, signed char key, float t,
     } else {
         v = e->floats[key] + t * (e->floats[key + 1] - e->floats[key]);
     }
-    switch ((signed char)type) {
+    switch (type) {
     case ANIMTRACK_POS_X:
         pos[posCount[0]++].x = v;
         break;
@@ -283,7 +283,7 @@ int AnimState::Step() {
                 i++;
             }
             if (i == 0) {
-                switch ((signed char)e->type) {
+                switch (e->type) {
                 case ANIMTRACK_POS_X:
                     posCount[0]++;
                     break;

@@ -45,7 +45,7 @@ void DeadCounters_PostBootReset(void) {
 
 void DeadCounter_SetIfPositive(int v) {
     if (v <= 0) return;
-    sDeadCounterB[0] = (unsigned short)v;
+    sDeadCounterB[0] = v;
 }
 
 void Profiler_ResetWriteIndex(void) {

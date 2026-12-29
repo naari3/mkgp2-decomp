@@ -189,7 +189,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
                 Mtx_TransposeFromMtx44(context->children[i]->sprite.matrix, jointMatrix);
                 unsigned int digit = ones;
                 if (i != 0) digit = tens;
-                if ((unsigned int)context->children[i]->sprite.anim != digit) {
+                if (context->children[i]->sprite.anim != digit) {
                     context->children[i]->sprite.SetAnim(digit, 0.0f);
                     if (i == 0) SoundMgr_PlaySE_Positional(0x97, item->position, 0);
                 }
@@ -598,7 +598,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         Vec3_Add_DestFirst(&item->position, &currentTranslation, &context->anchor);
     }
     item->rotation.x = Angle_Wrap(-0.052359864f + item->rotation.x);
-    switch ((signed char)item->mode) {
+    switch (item->mode) {
     case ITEM_REACT_FELL: item->rotation.x = Angle_Wrap(0.052359864f + item->rotation.x); break;
     case ITEM_REACT_HIT_KART: item->rotation.x = Angle_Wrap(item->rotation.x - 0.052359864f); break;
     case ITEM_REACT_TIMEOUT: default: break;

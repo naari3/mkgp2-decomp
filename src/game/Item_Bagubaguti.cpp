@@ -192,7 +192,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
         self->velocity.y = 0.0f;
     }
-    if (ItemHitRegistry_RemoveEntry(self, (int)sub->timers[0], 0)) {
+    if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
         if (sub->seCh >= 0) {
             SoundMgr_StopSE_OrSpecial(0xD2, sub->seCh);
             sub->seCh = -1;

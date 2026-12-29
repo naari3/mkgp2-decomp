@@ -83,7 +83,7 @@ extern "C" int Sci2Card_ClassifyStatusToCode(void)
     if (card->IsCardJam() == 1) {
         return PRINTERSTAT_JAM;
     }
-    return card->IsPrinterError() == 1 ? (int)PRINTERSTAT_PRINTER : (int)PRINTERSTAT_SYSTEM;
+    return card->IsPrinterError() == 1 ? (int)PRINTERSTAT_PRINTER : PRINTERSTAT_SYSTEM;
 }
 
 extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)

@@ -70,7 +70,7 @@ clCab::~clCab() {
     clInputJAMMA::SetSteeringCalibration(steer);
     clInputJAMMA::SetAccelCalibration(pedalRange[0].min);
     clInputJAMMA::SetBrakeCalibration(pedalRange[1].min);
-    StrPcb_GetInstance()->SetPositionTarget((short)posData);
+    StrPcb_GetInstance()->SetPositionTarget(posData);
     g_backupData.steerCalib = steer;
     g_backupData.posCalib = posData;
     g_backupData.accelCalib = pedalRange[0].min;

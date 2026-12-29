@@ -462,7 +462,7 @@ void Effect_ItemSmokeSwarm_Update(DrawEffect *self) {
                 links->children[i]->work.driver = links->driver;
                 links->children[i]->work.target = links->target;
                 Vec3_Copy(&links->children[i]->vel, &self->vel);
-                links->children[i]->finished = (unsigned char)self->finished;
+                links->children[i]->finished = self->finished;
                 links->children[i] = 0;
             }
         }

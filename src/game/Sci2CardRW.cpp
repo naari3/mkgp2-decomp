@@ -1610,7 +1610,7 @@ unsigned char CardSave_Tick_PollDispenseResult(void)
             return 1;
         }
         g_cardInReader = 1;
-        g_cardUnpackStatus = g_cardSaveRewrite == 1 ? (int)CARDREAD_REWRITTEN : (int)CARDREAD_NEW_CARD;
+        g_cardUnpackStatus = g_cardSaveRewrite == 1 ? CARDREAD_REWRITTEN : CARDREAD_NEW_CARD;
         g_cardSaveRewrite = 0;
         g_cardCmdResult = card->SendCmdDispense();
         g_cardSaveRestock = 1;

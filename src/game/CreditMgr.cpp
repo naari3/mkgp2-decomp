@@ -165,7 +165,7 @@ int CreditMgr_GetCoinsNeeded(int slot) {
         slot = g_creditActiveSlot;
     }
     g_creditQueriedSlot = slot;
-    if ((unsigned int)st[0].credit >= cfg.startCost[slot]) {
+    if (st[0].credit >= cfg.startCost[slot]) {
         return 0;
     }
     int n = st[0].credit;

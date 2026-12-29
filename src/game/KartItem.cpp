@@ -470,7 +470,7 @@ KartDriver::~KartDriver()
     }
     delete accessory;
     accessory = 0;
-    RaceSlot_SetDriverPtr((int)(unsigned long)raceSlot, 0);
+    RaceSlot_SetDriverPtr((int)raceSlot, 0);
 }
 
 /* The joints and extras only some characters have (suspension, propeller,
@@ -569,7 +569,7 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
         this->lodFar = new clNormal3D(model->low, 0);
     }
     RaceSlot_SetDriverPtr(this->raceSlot, this);
-    if ((int)(unsigned long)this->raceSlot == g_kartStartSlot)
+    if ((int)this->raceSlot == g_kartStartSlot)
         this->localPlayer = 1;
     else
         this->localPlayer = 0;
@@ -713,7 +713,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     this->raceSlot = slot;
     if (!this->model || !this->driver || !this->animation || !this->other) return 0;
     RaceSlot_SetDriverPtr(this->raceSlot, this);
-    if ((int)(unsigned long)this->raceSlot == g_kartStartSlot)
+    if ((int)this->raceSlot == g_kartStartSlot)
         this->localPlayer = 1;
     else
         this->localPlayer = 0;

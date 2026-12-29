@@ -139,7 +139,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_SETUP:
             sub->u00.directHit = 0;
             Item_BeginFadeIn(self);
-            self->subStep = (unsigned char)self->subStep + 1;
+            self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
             Item_HoldInHandEuler(self, sHeldOffset, sHeldRotation, 1, 2.5f);
@@ -150,7 +150,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->launch = 0;
                 sub->u00.directHit = 1;
                 Item_InitLaunchFromKart(5.0f, -0.17453289f, self, &sub->anchor);
-                self->step = (unsigned char)self->step + 1;
+                self->step = self->step + 1;
                 self->subStep = 0;
                 return;
             case ITEM_LAUNCH_DISCARD:
@@ -171,7 +171,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             sub->directHit = 0;
             sub->bounces = 8;
             sub->rollSeCh = -1;
-            self->subStep = (unsigned char)self->subStep + 1;
+            self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
             break;

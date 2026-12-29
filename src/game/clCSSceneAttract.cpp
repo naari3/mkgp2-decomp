@@ -3072,7 +3072,7 @@ void clCSPartsSales2::Update() {
             break;
         }
         case 1: {
-            DrawEffect *eff = DrawEffect_SpawnByType((unsigned char)this->script[this->scriptIdx].arg);
+            DrawEffect *eff = DrawEffect_SpawnByType(this->script[this->scriptIdx].arg);
             if (eff != 0) {
                 Vec pos = { 0.0f, 0.0f, 0.0f };
                 if (this->script[this->scriptIdx].joint != 0 && this->models[this->mode] != 0) {

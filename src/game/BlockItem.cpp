@@ -78,10 +78,10 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
             BlockItem_Shatter(item, context);
             break;
         case ITEM_REACT_FELL:
-            TickExpiry(item, context, (signed char)item->mode);
+            TickExpiry(item, context, item->mode);
             break;
         case ITEM_REACT_TIMEOUT:
-            TickExpiry(item, context, (signed char)item->mode);
+            TickExpiry(item, context, item->mode);
             break;
         }
         break;

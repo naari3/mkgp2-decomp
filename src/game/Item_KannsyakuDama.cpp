@@ -140,7 +140,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
         Item_KannsyakuDama_PieceFlight(self, sub);
         break;
     case ITEM_STATE_REACT:
-        switch (cb = (signed char)self->mode) {
+        switch (cb = self->mode) {
         case ITEM_REACT_HIT_KART:
             Item_KannsyakuDama_Burst(self, sub);
             break;
@@ -301,7 +301,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        if (ItemHitRegistry_RemoveEntry(self, (int)sub->timers[0], 0)) {
+        if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
             Item_HitOff(self);
             if (self->variant == 0) {
                 ItemObject_DecrementCategoryBudget(self);

@@ -190,7 +190,7 @@ void clMnCardRenew::Eject() {
         if (this->text->IsClosed() == 1) {
             this->text->autoClose = 0;
             this->subState = SUB_EJECTING;
-            this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);
+            this->fader->Set(0, g_cardRenewFadeLength, g_cardRenewFadeLength);
             if (g_cardRenewSaving == 1) {
                 this->text->SetLayout(FLOWMSG_TAKE_OLD_CARD);
             } else {
@@ -204,7 +204,7 @@ void clMnCardRenew::Eject() {
         if (card_eject_state_machine()) {
             switch (CardErr_CheckEject(Sci2Card_GetJobResult())) {
             case CARDACT_NONE:
-                this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);
+                this->fader->Set(0, g_cardRenewFadeLength, g_cardRenewFadeLength);
                 this->subState = SUB_EJECT_FADE;
                 this->text->Close();
                 break;
@@ -260,7 +260,7 @@ void clMnCardRenew::Create() {
             switch (CardErr_CheckRewrite(Sci2Card_GetJobResult())) {
             case CARDACT_NONE: {
                 this->subState = SUB_SAVE_FADE;
-                this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);
+                this->fader->Set(0, g_cardRenewFadeLength, g_cardRenewFadeLength);
                 CreditMgr_TryConfirmPlay(this->slot);
                 break;
             }
@@ -351,7 +351,7 @@ void clMnCardRenew::Update() {
         }
         ItemDisplay_GetOrCreate()->Start(0x1ad6);
         CreditMgr_SetActiveSlot(this->slot);
-        this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);
+        this->fader->Set(0, g_cardRenewFadeLength, g_cardRenewFadeLength);
         this->state = STATE_INTRO_WAIT;
         break;
     case STATE_INTRO_WAIT:
@@ -366,7 +366,7 @@ void clMnCardRenew::Update() {
                 if (Sci2Card_IsDispenserEmpty()) {
                     this->text->Close();
                     this->text->SetLayout(FLOWMSG_NO_NEW_CARDS);
-                    this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);
+                    this->fader->Set(0, g_cardRenewFadeLength, g_cardRenewFadeLength);
                     this->delay = 180;
                     this->state = STATE_NO_NEW_CARD;
                 } else {
@@ -476,7 +476,7 @@ void clMnCardRenew::Update() {
     this->list->Update();
     this->prompt->Update();
     if (this->text) {
-        this->text->Update((oldState != STATE_CREATE ? (unsigned char)pressed : 0) != 0);
+        this->text->Update((oldState != STATE_CREATE ? pressed : 0) != 0);
     }
     if (this->choice) {
         if (this->state == STATE_MAIN) {

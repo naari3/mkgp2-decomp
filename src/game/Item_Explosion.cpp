@@ -186,7 +186,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (ItemHitRegistry_RemoveEntry(self, (int)w->timers[0], 0)) {
+        if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
             Item_HitOff(self);
             EFFECT->finished = 1;
             EFFECT = 0;

@@ -96,7 +96,7 @@ int clFlowEntry::Update() {
     if (this->takeCard) card_insert_state_machine();
     int peers = CountPeersWithRole(1);
     if (this->peers != peers) {
-        if (this->sprite) this->sprite->SetAnimParam((short)g_entryPeerAnimIds[this->peers], (short)g_entryPeerAnimIds[peers]);
+        if (this->sprite) this->sprite->SetAnimParam(g_entryPeerAnimIds[this->peers], g_entryPeerAnimIds[peers]);
         this->peers = peers;
     }
     this->timeLeft = PcbSyncTable_GetMyValue();

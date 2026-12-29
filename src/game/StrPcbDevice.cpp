@@ -589,14 +589,14 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
         receivedPosData = 0x1FF;
         return 1;
     }
-    if ((int)resp[0] == 'C') {
-        if ((int)resp[1] == '0' && (int)resp[2] == '1') {
+    if (resp[0] == 'C') {
+        if (resp[1] == '0' && resp[2] == '1') {
             linkState = 0;
             position = 0x1FF;
             committedPosition = 0x1FF;
             return 1;
         }
-        if ((int)resp[1] == '0' && (int)resp[2] == '6') {
+        if (resp[1] == '0' && resp[2] == '6') {
             linkState = 1;
             position = 0x1FF;
             committedPosition = 0x1FF;
@@ -605,15 +605,15 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
         sprintf(badCMsg, "strpcb result code is %c%c%c\n", resp[0], resp[1], resp[2]);
         return 0;
     }
-    if ((int)resp[0] == 'E') {
+    if (resp[0] == 'E') {
         sprintf(errorMsg, "strpcb(e) result code is %c%c%c\n", resp[0], resp[1], resp[2]);
-        if ((int)resp[1] != '0' || (int)resp[2] != '0') {
+        if (resp[1] != '0' || resp[2] != '0') {
             for (int i = 0; i < 3; i++) {
                 errorCode[i] = resp[i];
             }
         }
-        if ((int)resp[1] == '0') {
-            switch ((int)resp[2]) {
+        if (resp[1] == '0') {
+            switch (resp[2]) {
             case '0':
                 linkState = 0;
                 position = 0x1FF;
@@ -636,8 +636,8 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
             }
             return 1;
         }
-        if ((int)resp[1] == '1') {
-            switch ((int)resp[2]) {
+        if (resp[1] == '1') {
+            switch (resp[2]) {
             case '0':
             case '1':
             case '2':
@@ -652,8 +652,8 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
             }
             return 1;
         }
-        if ((int)resp[1] == '2') {
-            switch ((int)resp[2]) {
+        if (resp[1] == '2') {
+            switch (resp[2]) {
             case '0':
                 SetCommError();
                 break;
@@ -666,7 +666,7 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
         }
         return 0;
     }
-    if ((int)resp[0] == 'H') {
+    if (resp[0] == 'H') {
         receivedPosData = (resp[1] << 8) | resp[2];
         positionAck = 1;
         return 1;

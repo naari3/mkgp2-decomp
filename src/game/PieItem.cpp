@@ -379,7 +379,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
         Mtx44_GetTranslation_RowMajor(&currentKartPosition, context->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&item->position, &currentKartPosition, &context->anchor);
     }
-    switch ((signed char)item->mode) {
+    switch (item->mode) {
     case ITEM_REACT_BLOCKED:
         item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         break;

@@ -811,7 +811,7 @@ void clMapAnimManager::DrawGroup(int group) {
     }
 }
 void clMapAnimManager::SeekMapAnims(int group, int value) {
-    if (group < 0 || (unsigned int)group >= buckets[group].size()) {
+    if (group < 0 || group >= buckets[group].size()) {
         return;
     }
     TaskBucket *bucket = &buckets[group];

@@ -112,9 +112,9 @@ struct OptionDrawPoint { float x, y; };
 
 /* A count's hundreds, tens and ones. */
 static void SplitDigits3(signed char *digits, const unsigned short &count) {
-    digits[0] = (int)count / 100;
-    digits[1] = ((int)count - digits[0] * 100) / 10;
-    digits[2] = (int)count - digits[0] * 100 - digits[1] * 10;
+    digits[0] = count / 100;
+    digits[1] = (count - digits[0] * 100) / 10;
+    digits[2] = count - digits[0] * 100 - digits[1] * 10;
 }
 
 void clCSSceneCardBrowse::Destroy() {
@@ -145,7 +145,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     badge->SetPos(77.0f, 453.0f);
     prompt = new clCSPartsPedal;
     item = new clCSPartsHandle(0);
-    character = (signed char)player->lastCharacter;
+    character = player->lastCharacter;
     camera = player->camera;
     volume = player->volume;
     if (character >= CHARA_COUNT) {

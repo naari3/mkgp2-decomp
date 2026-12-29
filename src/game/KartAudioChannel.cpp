@@ -560,7 +560,7 @@ void KartAudioChannel::Update()
     }
     int pitch = Clamp<int>((int)(8192.0f * this->engineLevel) + 0x2000, 0x2000, 0x3F80);
     if (SoundMgr_IsActive(ChannelSe(0x50)) == 1 && this->enabled == 1) {
-        SoundMgr_SetPitch(ChannelSe(0x50), (unsigned short)pitch);
+        SoundMgr_SetPitch(ChannelSe(0x50), pitch);
     }
 
     if (this->tireSE == 2) {

@@ -465,7 +465,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         kartCenter.y += 5.0f;
         Vec3_Subtract_DestFirst(&fromKart, &out, &kartCenter);
         dist = Vec3_HorizontalMagnitude(&fromKart);
-        switch ((unsigned int)target->chara) {
+        switch (target->chara) {
         case CHARA_MARIO:
             charaScale = 1.0f;
             break;

@@ -92,7 +92,7 @@ static unsigned char PackedChecksum(void) {
     while (sum >> 4) {
         sum = (sum & 15) + (sum >> 4);
     }
-    return (unsigned char)sum;
+    return sum;
 }
 
 /* The 25 characters as text (g_taPasswordAlphabet), ended by a 0. */
@@ -152,12 +152,12 @@ extern "C" void TaPassword_Build(const unsigned short *name, int chara, int kart
     for (i = 0; i < 5 && i < 5; i++) {
         WriteField(i, EncodeNameChar(name + i));
     }
-    WriteField(5, (unsigned char)chara);
+    WriteField(5, chara);
     WriteField(6, (unsigned char)(ccClass - 1));
-    WriteField(7, (unsigned char)encodedKart);
+    WriteField(7, encodedKart);
     WriteField(8, (unsigned char)(cup - 1));
-    WriteField(9, (unsigned char)longRound);
-    WriteField(10, (unsigned char)reverse);
+    WriteField(9, longRound);
+    WriteField(10, reverse);
     WriteField(11, (unsigned char)((int)(time / 60.0f) % 10));
     WriteField(12, (unsigned char)((int)(time / 10.0f) % 6));
     WriteField(13, (unsigned char)((int)time % 10));
@@ -166,7 +166,7 @@ extern "C" void TaPassword_Build(const unsigned short *name, int chara, int kart
     WriteField(16, (unsigned char)((int)(1000.0f * time) % 10));
     WriteField(17, (unsigned char)((coins & 0x10000u) >> 16));
     WriteField(18, (unsigned char)(coins >> 8));
-    WriteField(19, (unsigned char)coins);
+    WriteField(19, coins);
     WriteField(20, title);
     WriteField(21, titleParam);
     WriteField(22, titleName);

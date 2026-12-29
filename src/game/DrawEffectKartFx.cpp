@@ -1361,7 +1361,7 @@ void KartFx_Smoke_Update(DrawEffect *self)
     }
 
     self->scale = self->work.smokeSpark.grow * self->work.smokeSpark.size;
-    if ((int)(unsigned char)self->work.flags[0] != TERRAIN_MUD) {
+    if ((int)self->work.flags[0] != TERRAIN_MUD) {
         self->slot.alpha = 0.5f * self->work.smokeSpark.alpha;
     } else if (self->work.driver == 0) {
         self->slot.alpha = 0.8f * self->work.smokeSpark.alpha;
@@ -1750,7 +1750,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP: {
         float yaw;
 
-        if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
+        if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             if (Rand_RangeIntMax(0x10) % 2 != 0) {
                 self->slot.BindResourceEx(FXMODEL_TIP_WATER1, 0);
             } else {
@@ -1763,7 +1763,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
                 self->slot.BindResourceEx(FXMODEL_DORO_L, 0);
             }
         }
-        if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
+        if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
         } else {
             self->slot.alpha = 0.8f;
@@ -1787,7 +1787,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
         Mtx44_GetTranslation_ColMajor(&trans, root);
         yaw = Mtx44_GetYawOfPosZ(root);
-        if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
+        if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             if (!self->work.flags[1]) {
                 Vec3_Set(&dir, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
                 Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-60.0f, -45.0f));
@@ -1823,7 +1823,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         }
         break;
     case 2:
-        if ((int)(unsigned char)self->work.flags[0] == 4) {
+        if ((int)self->work.flags[0] == 4) {
             self->vel.y -= 0.07f;
         } else {
             self->vel.y -= 0.11f;
@@ -2575,7 +2575,7 @@ void KartFx_Swing_Update(DrawEffect *self) {
         self->slot.SetAnimFrame(0.0f);
         self->slot.SetAnimSpeed(1.0f);
         self->scale = 1.0f;
-        switch ((unsigned int)self->work.driver->chara) {
+        switch (self->work.driver->chara) {
         case CHARA_MARIO: self->work.flags[0] = 0; break;
         case CHARA_LUIGI: self->work.flags[0] = 1; break;
         case CHARA_WARIO: self->work.flags[0] = 2; break;
@@ -4030,7 +4030,7 @@ void Effect_FreezeKart_Update(DrawEffect *self)
         self->slot.BindResource(FXMODEL_FREEZE_KART);
         self->slot.SetMatrixSourceEnabled(1);
         self->slot.alpha = 0.0f;
-        switch ((unsigned int)self->work.driver->chara) {
+        switch (self->work.driver->chara) {
         case CHARA_MARIO: self->variant = 0; break;
         case CHARA_LUIGI: self->variant = 1; break;
         case CHARA_TOAD: self->variant = 2; break;
