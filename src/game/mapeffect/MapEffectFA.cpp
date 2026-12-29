@@ -93,12 +93,12 @@ const EffectKey g_magicWhiteFadeKeys[4] = {
     { EFFKEY_END, 0.0f, 1.0f, 1.5f, 0.0f }
 };
 const MapEffectDef g_magicEffectDefs[6] = {
-    { 0, "ef_magic_magic_stick_joint", (void *)g_magicStickKeys },
-    { 1, "ef_magic_pink_inazuma_joint", (void *)g_magicPinkInazumaKeys },
-    { 1, "ef_magic_pink_obi_joint", (void *)g_magicPinkObiKeys },
-    { 2, "ef_magic_green_joint", (void *)g_magicGreenKeys },
-    { 2, "ef_magic_white_joint", (void *)g_magicWhiteKeys },
-    { 2, "ef_magic_white_joint", (void *)g_magicWhiteFadeKeys }
+    { 0, "ef_magic_magic_stick_joint", g_magicStickKeys },
+    { 1, "ef_magic_pink_inazuma_joint", g_magicPinkInazumaKeys },
+    { 1, "ef_magic_pink_obi_joint", g_magicPinkObiKeys },
+    { 2, "ef_magic_green_joint", g_magicGreenKeys },
+    { 2, "ef_magic_white_joint", g_magicWhiteKeys },
+    { 2, "ef_magic_white_joint", g_magicWhiteFadeKeys }
 };
 
 static void InitModels() {
@@ -233,7 +233,7 @@ void MapEffectFA::Update() {
         MapEffectPart *p = &parts[i];
         if (p->frame >= 0) {
             for (;;) {
-                EffectKey *k = (EffectKey *)g_magicEffectDefs[i].animation + p->frame;
+                const EffectKey *k = g_magicEffectDefs[i].animation + p->frame;
                 if (k->type == EFFKEY_END) {
                     p->frame = -1;
                     p->time = 0.0f;
@@ -247,7 +247,7 @@ void MapEffectFA::Update() {
                 }
                 if (k->type == EFFKEY_LERP) {
                     float t = p->time / k->duration;
-                    EffectKey *next = (EffectKey *)g_magicEffectDefs[i].animation + (p->frame + 1);
+                    const EffectKey *next = g_magicEffectDefs[i].animation + (p->frame + 1);
                     p->opacity = Lerp(k->opacity, next->opacity, t);
                     p->scale = Lerp(k->scale, next->scale, t);
                     p->spin = Lerp(k->spin, next->spin, t);

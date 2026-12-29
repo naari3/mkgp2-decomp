@@ -7,7 +7,7 @@ typedef struct MapEffectDef MapEffectDef;
 struct MapEffectDef {
     /* 0x000 */ int model;
     /* 0x004 */ const char *joint;
-    /* 0x008 */ void *animation;
+    /* 0x008 */ const struct EffectKey *animation;
 };
 
 #endif /* GAME_TYPES_MAPEFFECTDEF_H */

@@ -795,28 +795,17 @@ ItemSelectState::ItemSelectState() {
     prompt->SetPos(123.0f, 194.0f);
     prompt->ApplyAlign();
     prompt->color = 0xffffff00;
-    unsigned int *table;
-    float *ys;
     PlayerData *player;
     int row;
     int col;
-    table = (unsigned int *)g_itemGridIds;
-    ys = (float *)choiceY;
     player = &g_playerData;
-    for (row = 0; row < 6; row++, table += 10, ys++) {
+    for (row = 0; row < 6; row++) {
         for (col = 0; col < 11; col++) {
             int idx = row * 11 + col;
-            long character = g_characterId;
             unsigned int resource = RES_ITEM_TILE_UNKNOWN;
-            if (character < 0) character = 0;
-            if (character >= CHARA_COUNT) character = 0;
-            int index;
-            if (col >= 10)
-                index = ItemUnlock_Get(character, row);
-            else
-                index = table[col];
+            int index = GridItem(g_itemGridIds, col, row);
             if (player->unlockFlags[index] == 1) resource = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player, index));
-            itemSprites[idx] = MakeCell(resource, ys);
+            itemSprites[idx] = MakeCell(resource, &choiceY[row]);
         }
     }
  res.Clear();
