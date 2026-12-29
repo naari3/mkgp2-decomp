@@ -41,6 +41,16 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
 static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w);
 void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w);
 
+/* Lets go of the kart the hand holds and stops its hits. */
+static inline void ReleaseHand(PakkunFlowerWork *w) {
+    if (w->hand != 0) {
+        ItemTracker_ReleaseLock(w->hand);
+    }
+    if (w->hand != 0) {
+        w->hand->hitState = ITEMHIT_OFF;
+    }
+}
+
 /* Per-frame tick of the pakkun flower item. On spawn it allocates its partner
  * object (ITEM_PAKKUN_FLOWER_HIT) and splits the two blade joints between
  * them. State 1 is held/flying, state 2 fades it out or tethers it back to
@@ -324,12 +334,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             break;
         case ITEMCOLL_HELD:
             self->HitOffKeepTarget(&w->target);
-            if (w->hand != 0) {
-                ItemTracker_ReleaseLock(w->hand);
-            }
-            if (w->hand != 0) {
-                w->hand->hitState = ITEMHIT_OFF;
-            }
+            ReleaseHand(w);
             self->React(ITEM_REACT_TETHER);
             return;
         }
@@ -370,12 +375,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
         }
         if (kicked) {
             self->HitOff();
-            if (w->hand != 0) {
-                ItemTracker_ReleaseLock(w->hand);
-            }
-            if (w->hand != 0) {
-                w->hand->hitState = ITEMHIT_OFF;
-            }
+            ReleaseHand(w);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
             self->ApplyHitImpulse();
             self->Bounce(1.0f, 0.1f);
@@ -384,12 +384,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
         }
         if (self->subStep == PAKKUN_SNAP && self->RemoveHitEntry(w->timers[0])) {
             self->HitOff();
-            if (w->hand != 0) {
-                ItemTracker_ReleaseLock(w->hand);
-            }
-            if (w->hand != 0) {
-                w->hand->hitState = ITEMHIT_OFF;
-            }
+            ReleaseHand(w);
             Item_FreeAndClear(&w->hand);
             self->FreeToPool();
         }

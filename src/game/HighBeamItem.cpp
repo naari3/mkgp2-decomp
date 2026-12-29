@@ -203,6 +203,22 @@ static float HighBeam_Scale(ItemObject *self) {
     return 1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor();
 }
 
+/* Scales the light on the wall, where the beam reaches it at reach of dist,
+ * and fades it with the distance. */
+static inline void SetGlow(DrawEffect *e, ItemObject *self, float dist, float reach) {
+    if (e->scale < 0.2f) {
+        e->scale = 0.2f;
+    }
+    if (1.0f < e->scale) {
+        e->scale = 1.0f;
+    }
+    e->scale *= 0.2f * self->scale;
+    e->slot.alpha = (dist - reach) / dist;
+    if (1.0f < e->slot.alpha) {
+        e->slot.alpha = 1.0f;
+    }
+}
+
 /* Places the high beam's light (ITEM_HIGH_BEAM_HIT). It hits drivers in two
  * growing radii around the beam matrix, then four effects are laid out along
  * the beam's reach: the flash at the centre, a wall splash where a wall cuts
@@ -275,17 +291,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             Vec3_Copy(&e->pos, &hit);
             e->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&nrm));
             e->scale = reach / dist;
-            if (e->scale < 0.2f) {
-                e->scale = 0.2f;
-            }
-            if (1.0f < e->scale) {
-                e->scale = 1.0f;
-            }
-            e->scale *= 0.2f * self->scale;
-            e->slot.alpha = (dist - reach) / dist;
-            if (1.0f < e->slot.alpha) {
-                e->slot.alpha = 1.0f;
-            }
+            SetGlow(e, self, dist, reach);
             stretchX = 3.0f * (Math_FAbs(Angle_Wrap(self->rotation.y - Vec3_ToYaw(&nrm))) /
                          DEG_TO_RAD(90.0f)) +
                  1.0f;
@@ -319,17 +325,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                 e->rot.z = Item_ProbeLateralGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
                 e->pos.y += 2.0f;
                 e->scale = reachRatio * (heightLimit - height) / heightLimit;
-                if (e->scale < 0.2f) {
-                    e->scale = 0.2f;
-                }
-                if (1.0f < e->scale) {
-                    e->scale = 1.0f;
-                }
-                e->scale *= 0.2f * self->scale;
-                e->slot.alpha = (dist - reach) / dist;
-                if (1.0f < e->slot.alpha) {
-                    e->slot.alpha = 1.0f;
-                }
+                SetGlow(e, self, dist, reach);
                 stretchZ = 3.0 * ((DEG_TO_RAD(15.0) -
                              Math_FAbs(Angle_Wrap(self->rotation.x - e->rot.x))) /
                             DEG_TO_RAD(15.0f)) +

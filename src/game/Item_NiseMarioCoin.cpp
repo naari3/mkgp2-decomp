@@ -89,6 +89,24 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+inline void BobItemWork::StepPhase() {
+    phase += 1.0f / 240.0f;
+    if (1.0f <= phase) {
+        phase = 0.0f;
+    }
+}
+
+/* Sways the coin side to side at `phase` of the cycle. */
+static inline void Sway(ItemObject *self, float phase) {
+    self->rotation.y += 0.2f * sinf(DEG_TO_RAD(360.0f * phase));
+    if (self->rotation.y < DEG_TO_RAD(360.0f)) {
+        self->rotation.y += DEG_TO_RAD(360.0f);
+    }
+    if (DEG_TO_RAD(360.0f) <= self->rotation.y) {
+        self->rotation.y -= DEG_TO_RAD(360.0f);
+    }
+}
+
 /* In the hand, swaying, until dropped behind the kart or discarded. */
 void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
     float spriteMtx[4][4];
@@ -209,18 +227,9 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         self->position.y = 8.0f + groundY;
         self->velocity.y = 0.0f;
     }
-    w->phase += 1.0f / 240.0f;
-    if (1.0f <= w->phase) {
-        w->phase = 0.0f;
-    }
+    w->StepPhase();
     self->position.y += w->Bob();
-    self->rotation.y += 0.2f * sinf(DEG_TO_RAD(360.0f * w->phase));
-    if (self->rotation.y < DEG_TO_RAD(360.0f)) {
-        self->rotation.y += DEG_TO_RAD(360.0f);
-    }
-    if (DEG_TO_RAD(360.0f) <= self->rotation.y) {
-        self->rotation.y -= DEG_TO_RAD(360.0f);
-    }
+    Sway(self, w->phase);
     if (self->RemoveHitEntry(w->timers[0])) {
         self->HitOffAndStop();
         self->Dispose();
@@ -235,21 +244,9 @@ static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
 /* Keeps bobbing and swaying at 0.8 of its size while it fades out. */
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
     self->EaseScale(0.8f);
-    float s = sinf(DEG_TO_RAD(720.0f * sub->phase));
-    self->position.y -= 5.0f * s + 5.0f;
-    sub->phase += 1.0f / 240.0f;
-    if (1.0f <= sub->phase) {
-        sub->phase = 0.0f;
-    }
-    s = sinf(DEG_TO_RAD(720.0f * sub->phase));
-    self->position.y += 5.0f * s + 5.0f;
-    s = sinf(DEG_TO_RAD(360.0f * sub->phase));
-    self->rotation.y += 0.2f * s;
-    if (self->rotation.y < DEG_TO_RAD(360.0f)) {
-        self->rotation.y += DEG_TO_RAD(360.0f);
-    }
-    if (DEG_TO_RAD(360.0f) <= self->rotation.y) {
-        self->rotation.y -= DEG_TO_RAD(360.0f);
-    }
+    self->position.y -= sub->Bob();
+    sub->StepPhase();
+    self->position.y += sub->Bob();
+    Sway(self, sub->phase);
     self->FadeOut(0.1f);
 }

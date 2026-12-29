@@ -235,6 +235,21 @@ void DrawEffect::SparkSpray_PlaceChildren(Vec position, float scale, float alpha
     }
 }
 
+/* A random direction and distance, 0.8 to 1.2 on each axis, for work.offset. */
+static inline void RandomizeOffset(DrawEffect *self) {
+    Vec3_Set(&self->work.offset, Rand_RangeFloat(0.8f, 1.2f), Rand_RangeFloat(0.8f, 1.2f),
+             Rand_RangeFloat(0.8f, 1.2f));
+    if (Rand_RangeIntMax(15) % 2) {
+        self->work.offset.x *= -1.0f;
+    }
+    if (Rand_RangeIntMax(15) % 2) {
+        self->work.offset.y *= -1.0f;
+    }
+    if (Rand_RangeIntMax(15) % 2) {
+        self->work.offset.z *= -1.0f;
+    }
+}
+
 /* One star burst: a sparkle (FXMODEL_KIRA2), or with flags[0] the star
  * item's star (FXMODEL_MUTEKI, its colour joints picked at random). */
 void Effect_StarBurst_Update(DrawEffect *self) {
@@ -257,17 +272,7 @@ void Effect_StarBurst_Update(DrawEffect *self) {
         self->slot.visible = 0;
         self->work.pulse.size = 0.8f * Rand_RangeFloat(0.8f, 1.2f);
         self->work.pulse.t = 0.0f;
-        Vec3_Set(&self->work.offset, Rand_RangeFloat(0.8f, 1.2f), Rand_RangeFloat(0.8f, 1.2f),
-                 Rand_RangeFloat(0.8f, 1.2f));
-        if (Rand_RangeIntMax(15) % 2) {
-            self->work.offset.x *= -1.0f;
-        }
-        if (Rand_RangeIntMax(15) % 2) {
-            self->work.offset.y *= -1.0f;
-        }
-        if (Rand_RangeIntMax(15) % 2) {
-            self->work.offset.z *= -1.0f;
-        }
+        RandomizeOffset(self);
         self->work.pulse.yOffset = 0.0f;
         self->rot.z = Rand_Angle(-180.0f, 180.0f);
         ++self->state;
@@ -299,17 +304,7 @@ void Effect_SparkPlain_Update(DrawEffect *self) {
         self->slot.visible = 0;
         self->work.twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
         self->work.twinkle.phase = 0.0f;
-        Vec3_Set(&self->work.offset, Rand_RangeFloat(0.8f, 1.2f), Rand_RangeFloat(0.8f, 1.2f),
-                 Rand_RangeFloat(0.8f, 1.2f));
-        if (Rand_RangeIntMax(15) % 2) {
-            self->work.offset.x *= -1.0f;
-        }
-        if (Rand_RangeIntMax(15) % 2) {
-            self->work.offset.y *= -1.0f;
-        }
-        if (Rand_RangeIntMax(15) % 2) {
-            self->work.offset.z *= -1.0f;
-        }
+        RandomizeOffset(self);
         self->work.twinkle.yOffset = 0.0f;
         ++self->state;
     case DRAWEFFECT_STATE_RUN:

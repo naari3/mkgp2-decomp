@@ -145,21 +145,7 @@ unsigned char KPPlayerKart::AnimThrowShell() {
     if (animBase == 0) {
         return 0;
     }
-    if (animNext == 0) {
-        animCur = animNext + animBase;
-    } else if (animNext == -1) {
-        animCur = animNext + animBase;
-    } else {
-        animCur = animNext;
-    }
-    animNext = KARTANIM_ITEM_ATTACK;
-    speed = g_kartAnimUseItemSpeed;
-    inBlendStep = g_kartAnimUseItemBlendIn;
-    outBlendStep = g_kartAnimUseItemBlendOut;
-    frameEnd = g_kartAnimUseItemWeight;
-    inBlend = 0.0f;
-    outBlend = 0.0f;
-    frame = 0.0f;
+    StartAnim(KARTANIM_ITEM_ATTACK, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
     animBase = 0;
     return 1;
 }
@@ -169,14 +155,7 @@ int KPPlayerKart::AnimDropShell() {
     if (animBase == 0) {
         return 0;
     }
-    if (animNext == 0) {
-        animCur = animNext + animBase;
-    } else if (animNext == -1) {
-        animCur = animNext + animBase;
-    } else {
-        animCur = animNext;
-    }
-    animNext = -1;
+    SetAnim(-1);
     speed = 1.0f;
     inBlendStep = 1.0f;
     outBlendStep = 0.1f;
