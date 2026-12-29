@@ -37,6 +37,7 @@ static void TryStartBossGrab(ItemStateBlock *self, ItemObject *source, int idx) 
     m4->ClearVelocity();
     self->effect = sBossGrabItems[idx].effect;
 }
+
 inline int ItemStateBlock::TryStartByCategory(int itemId, ItemObject *source) {
     int idx;
 

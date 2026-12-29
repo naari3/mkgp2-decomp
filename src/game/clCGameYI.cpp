@@ -301,6 +301,7 @@ extern "C" SpawnRow g_coinChallengeCoinsClass2[76] = {
     {-448.469f, 0.0f, -4145.637f, 1},
     {0.0f, 0.0f, 0.0f, 2}
 };
+
 /* per cc class: the coin table for the short and the long round (the same one) */
 extern "C" SpawnRow *g_coinChallengeCoinSets[3][2] = {
     {g_coinChallengeCoinsClass0, g_coinChallengeCoinsClass0},

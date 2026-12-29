@@ -427,6 +427,7 @@ inline void clSprite::SetMixFormat() {
         GXSetVtxAttrFmtv(GX_VTXFMT0, &mixFlatS56[offset]);
     }
 }
+
 /* Loads the sprite's texture (and its palette) into texture map 7 unless it
  * is the one loaded last. */
 inline void TPLHolder::LoadTexture(G2DSprite *s) {

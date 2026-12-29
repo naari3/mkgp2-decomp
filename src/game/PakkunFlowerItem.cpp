@@ -428,6 +428,7 @@ enum PakkunFlowerState {
     PAKKUN_PICK = 1,
     PAKKUN_BITE = 2
 };
+
 /* flowerReturn.step in PAKKUN_PICK and in PAKKUN_BITE. */
 enum PakkunPickStep { PAKKUN_PICK_START, PAKKUN_PICK_SEARCH };
 enum PakkunBiteStep { PAKKUN_BITE_START, PAKKUN_BITE_TURN, PAKKUN_BITE_SNAP };

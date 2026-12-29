@@ -56,12 +56,14 @@ static const Vec sGreenShipPath[9] = {
     {1297.0f, 485.0f, -4623.0f},
     {-440.0f, 485.0f, -4200.0f},
 };
+
 /* Airships, each on its own path. */
 enum { AIRSHIPS = 2 };
 static const AirShipPathDef sShipDefs[AIRSHIPS] = {
     {"MRA_red_joint", "MRA_nlight_red_joint", "MRA_npera_red_l_joint", "MRA_npera_red_r_joint", sRedShipPath, 12},
     {"MRA_green_joint", "MRA_nlight_green_joint", "MRA_npera_green_l_joint", "MRA_npera_green_r_joint", sGreenShipPath, 9}
 };
+
 inline const Vec *AirShipPathState::CyclicPoint(int count, int index) {
     if (index >= count) {
         index -= count;
@@ -121,6 +123,7 @@ clMRAirShip::~clMRAirShip() {
     }
     DebugPrintf(" DeleteMapEffect : clMRAirShip\n");
 }
+
 /* Flies each airship along its closed path, one curve segment every 300
  * frames (a quadratic curve through three path points), facing where it
  * goes; turns the propellers 15 degrees a frame and advances the two slow
@@ -170,6 +173,7 @@ inline void AirShipPathState::Swing(float swing, float turn) {
         HSD_JObjSetRotationY(this->nightLight, turn);
     }
 }
+
 /* Draws each airship whose 400-unit sphere (150 above its path point) is in
  * view: sets the swing and turn of the night light from the two phases and the
  * propeller spin (both sides), then draws the ships' opaque parts

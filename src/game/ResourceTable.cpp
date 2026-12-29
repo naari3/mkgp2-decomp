@@ -4825,6 +4825,7 @@ const char *const g_namcamPhotoNames[4] = {
     "namcam_photo3",
     "namcam_photo4"
 };
+
 /* This unit's .data, 0x80422208..0x8048DAA8. */
 /* One sprite/texture resource record (stride 0x28). Field meanings from the
  * accessors below. */
@@ -4844,6 +4845,7 @@ struct ResourceTableEntry {
     unsigned char flags;     /* 0x24 */
     unsigned char pad25[3]; /* 0x25..0x27 */
 };
+
 /* Ids below RES_MAIN_COUNT index kResourceTableMain; the four ids after it
  * (up to RES_ID_COUNT) are the name-camera photos in kResourceTableExt. */
 enum { RES_MAIN_COUNT = 0x2B00, RES_ID_COUNT = 0x2B04 };
@@ -15863,6 +15865,7 @@ ResourceTableEntry kResourceTableExt[4] = {
     { 11010, 0, 0.0f, 0.0f, 128.0f, 128.0f, 0, 4807, -1, 0, 1.0f, 1.0f, 4, { 0, 0, 0 } },
     { 11011, 0, 0.0f, 0.0f, 128.0f, 128.0f, 0, 4808, -1, 0, 1.0f, 1.0f, 4, { 0, 0, 0 } }
 };
+
 /* The getters (0x801223E8..): every one looks an id up through
  * ResourceTable_Find below, which caches the last hit. */
 

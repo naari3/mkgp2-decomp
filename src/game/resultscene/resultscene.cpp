@@ -30,6 +30,7 @@ extern const float kStaffRollColors[3][4] = {
     {1.0f, 0.5f, 0.0f, 1.0f},
     {1.0f, 1.0f, 1.0f, 1.0f},
 };
+
 /* The staff roll. Each line keeps its strlen, measured when the game starts
  * (the static initialiser at the end of the file). */
 #define STAFF(text, y, color, big) { text, strlen(text), y, -1, color, big }
@@ -579,6 +580,7 @@ inline clMessageTask::clMessageTask(int i) :
     }
     message.SetColor(0xffffff00);
 }
+
 /* The accolade for ending i: the fanfare, confetti, the player's
  * character on the podium and ending i's intro animation, starting black. */
 inline clAccoladeTask::clAccoladeTask(int i) {
@@ -598,6 +600,7 @@ inline clAccoladeTask::clAccoladeTask(int i) {
     fade.FillScreen();
     fade.SetColor(0xff);
 }
+
 /* Run the tasks of the ending one after another (see types/clCSSceneEnding.h). */
 void clCSSceneEnding::Update() {
     if (done) {

@@ -179,6 +179,7 @@ extern "C" const RankVec2 sRankNameOnlyPos[13][6] = {
     {{296.0f, 94.0f}, {184.0f, 126.0f}, {399.0f, 142.0f}, {40.0f, 191.0f}, {484.0f, 198.0f}, {566.0f, 222.0f}},
     {{296.0f, 124.0f}, {184.0f, 148.0f}, {399.0f, 164.0f}, {40.0f, 213.0f}, {484.0f, 212.0f}, {566.0f, 236.0f}},
 };
+
 /* the three pump models' placement (ObjTrio) */
 static const Vec sPumpTrioPos[3] = {
     {2.28f, -2.6f, -8.0f},
@@ -204,6 +205,7 @@ static const Vec sPumpPairRot = {0.0f, 39.5f, 1.0f};
 static clCSSceneGetTitle *GetTitleScene() {
     return dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
 }
+
 /* "Winner <name> got a prize !" and its Japanese form. */
 extern "C" const char *g_accoladeWinnerText[4] = {
     "Winner ",
@@ -365,6 +367,7 @@ TripleHolder::~TripleHolder() {
         delete parts[i];
     }
 }
+
 void TripleHolder::Update() {
 }
 void TripleHolder::Queue() {
@@ -372,6 +375,7 @@ void TripleHolder::Queue() {
         PreviewModel_Queue(parts[i], layer);
     }
 }
+
 void TripleHolder::SetAlpha(float a) {
     for (int i = 0; i < 3; i++) {
         parts[i]->SetColor(2.0f, 2.0f, 2.0f, a);
@@ -395,6 +399,7 @@ PairHolder::~PairHolder() {
         delete parts[i];
     }
 }
+
 void PairHolder::Update() {
 }
 void PairHolder::Queue() {
@@ -402,6 +407,7 @@ void PairHolder::Queue() {
         PreviewModel_Queue(parts[i], layer);
     }
 }
+
 void PairHolder::SetAlpha(float t) {
     for (int i = 0; i < 2; i++) {
         parts[i]->SetAlpha(t);
@@ -410,6 +416,7 @@ void PairHolder::SetAlpha(float t) {
 extern "C" clSceneInterface *clCSSceneAccolade_Create(void) {
     return new clCSSceneAccolade();
 }
+
 void clCSSceneAccolade::Destroy() {
     delete this;
 }
@@ -600,6 +607,7 @@ clCSSceneAccolade::~clCSSceneAccolade() {
     ResEntry_ReleaseAll();
     clRom_PurgeAll();
 }
+
 /* The new-item panel for a winner at this cabinet: the item's class plate,
  * icon, name in its class colour, three description lines and its 3D model,
  * all at alpha. */
@@ -645,6 +653,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     }
     itemFader->alpha = alpha;
 }
+
 /* The prize panel when the winner is not at this cabinet: the item's icon
  * and name, and "<winner> got the prize" with the winner's entered name or,
  * without one, the character's. */
@@ -703,6 +712,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     }
     itemFader->alpha = alpha;
 }
+
 inline void clCSSceneAccolade::RunBothScenes() {
     resultStage->Update();
     resultStage->Draw();
@@ -955,6 +965,7 @@ void clCSSceneAccolade::Update() {
         updated = 1;
     }
 }
+
 /* After the podium, fades in the photo, nameplate and emblem of each
  * placed racer beside the podium. */
 void clCSSceneAccolade::Draw()

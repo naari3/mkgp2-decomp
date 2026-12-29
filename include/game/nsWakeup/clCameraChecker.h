@@ -88,6 +88,7 @@ inline nsWakeup::clCameraChecker::~clCameraChecker() {}
 inline unsigned char nsWakeup::clCameraChecker::Ready() {
     return result != 0;
 }
+
 inline void nsWakeup::clCameraChecker::Init() {
     if (!CameraAvailable_Get())
         step = PMF_OF_AS(CardStep, &clCameraChecker::Skip);
@@ -96,6 +97,7 @@ inline void nsWakeup::clCameraChecker::Init() {
         step = PMF_OF_AS(CardStep, &clCameraChecker::Entry);
     }
 }
+
 inline int nsWakeup::clCameraChecker::Tick() {
     Stopwatch timer;
     timer.Start();
@@ -104,9 +106,11 @@ inline int nsWakeup::clCameraChecker::Tick() {
     if (slow == 1) StrPcb_GetInstance()->DrainInputBuffer();
     return result;
 }
+
 inline void nsWakeup::clCameraChecker::After() {
     NamCam_End();
 }
+
 inline void nsWakeup::clCameraChecker::Draw() {
     switch (result) {
     case 1:

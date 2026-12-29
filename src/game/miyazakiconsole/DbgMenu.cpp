@@ -112,6 +112,7 @@ extern "C" void DbgMenu_Update(void) {
         m->callback(DBGMENU_MSG_UPDATE, m->user, m->cursor, 1, 0);
     }
 }
+
 void Menu::CursorUp() {
     if (cursor != 0) {
         cursor--;
@@ -280,6 +281,7 @@ static void DrawBorderFrame(int x, int y, int lines) {
         DbgConsole_Printf(x, y + row, buf.text);
     }
 }
+
 /* Draws the menu in a frame: the title, [cursor/count] and up to nine
  * items, scrolled to keep the cursor in the middle, with a > on the cursor
  * (blinking when dim). */

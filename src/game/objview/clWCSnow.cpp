@@ -49,6 +49,7 @@ clWCSnow::~clWCSnow() {
     delete[] particles;
     DebugPrintf(" DeleteMapEffect : clWCSnow\n");
 }
+
 inline SnowParticle *clWCSnow::FindFree() {
     for (int i = 0; i < SNOW_PARTICLES; i++) {
         if (particles[i].active == 0) {
@@ -57,24 +58,28 @@ inline SnowParticle *clWCSnow::FindFree() {
     }
     return 0;
 }
+
 inline float clWCSnow::RandomX(float lo, float hi) {
     if (randomX >= 64) {
         randomX = 0;
     }
     return (hi - lo) * g_randTable64[randomX++] + lo;
 }
+
 inline float clWCSnow::RandomY(float lo, float hi) {
     if (randomY >= 48) {
         randomY = 0;
     }
     return (hi - lo) * g_randTable48[randomY++] + lo;
 }
+
 inline float clWCSnow::RandomDelay(float lo, float hi) {
     if (randomDelay >= 64) {
         randomDelay = 0;
     }
     return (hi - lo) * g_randTable64[randomDelay++] + lo;
 }
+
 inline float clWCSnow::RandomParam(float lo, float hi) {
     if (randomParam >= 48) {
         randomParam = 0;
@@ -217,6 +222,7 @@ void clWCSnow::Update() {
         }
     }
 }
+
 /* Draws each live snowflake: its x and y (0..1 across the screen) and
  * depth give a point in the view frustum, which the inverse view matrix
  * puts in the world; the flake is drawn there at a tenth of the model's

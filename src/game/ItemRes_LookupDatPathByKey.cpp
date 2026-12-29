@@ -261,6 +261,7 @@ const ItemResPath g_itemResPaths[0xF6] = {
     {"it_w_09_pump_ball.dat","it_w_09_pump_ball.dat"},
     {"it_t_05_reikonka.dat","it_t_05_reikonka.dat"}
 };
+
 /* The key of each row of g_itemResPaths. Keys below 0x9F are ItemIds (the
  * item's model); 159 to 264 are the glowing "_plus" models. A key not found
  * gets the last row of g_itemResPaths. */

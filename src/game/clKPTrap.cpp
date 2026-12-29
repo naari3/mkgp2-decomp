@@ -41,9 +41,11 @@ static inline HSD_PObj *GetPObj(HSD_DObj *d) {
     }
     return 0;
 }
+
 static inline HSD_PObj *GetJointPObj(HSD_JObj *j) {
     return GetPObj(HSD_JObjGetDObj(j));
 }
+
 /* jobj.h's HSD_JObjGetTranslation with its asserts as statements (JObjInline.h
  * has them as expressions). The test of `translate` keeps the copy in memory. */
 static inline void GetTranslation(HSD_JObj *jobj, Vec *translate) {

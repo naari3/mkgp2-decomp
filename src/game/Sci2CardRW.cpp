@@ -66,6 +66,7 @@ static const ScoreCardFaceFormat sScoreCardFaceFormats[10] = {
     { " %4s%2s%2s%2s%2s", 7 },
     { " %s", 9 }
 };
+
 /* element type read off the values (all small integers), not from code */
 static const int sCardFaceClassedItems[67] = {
     60, 60, 61, 62, 70, 75, 80, 85,
@@ -78,12 +79,14 @@ static const int sCardFaceClassedItems[67] = {
     110, 111, 112, 113, 114, 115, 116, 117,
     118, 119, 120
 };
+
 /* Items the card face lists apart (ItemId; 0x35 and 0x36 have no name). */
 static const unsigned int sCardFaceSpecialItems[12] = {
     ITEM_JIGEN_BAKUDAN_SMALL, ITEM_HANDLE_KIN, ITEM_GOLD_BANANA, ITEM_JIGEN_BAKUDAN_BIG,
     ITEM_MEMAI_KIN, ITEM_BANANA, ITEM_JUMBO_BANANA, 0x35,
     0x36, ITEM_TARAI, ITEM_TARU, ITEM_GOROGOR_TAMAGO
 };
+
 /* .sdata 0x806CF0D0..0x806CF100: the card command settings, in this order. */
 int g_cardCmdSubStep = CARDCMD_DONE;
 unsigned char g_cardFaceSkipHeader = 1;

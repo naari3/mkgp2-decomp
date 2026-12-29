@@ -30,6 +30,7 @@ const int g_courseTablesZero[3] = {
 const stCSItemData g_itemDisplayXformDefault[1] = {
     { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f }
 };
+
 /* Japanese and English text of every course, cup, character and message
  * label (.data); the fallback is the empty string (.sdata2). */
 const char g_emptyString[] = "";
@@ -195,6 +196,7 @@ const char *g_langTexts[0xA0][2] = {
     { "データを正しく印字できませんでした。", "Card printing has failed" },
     { "カードがありません。", "Card Empty" }
 };
+
 /* The challenge courses' mission texts (the strings lie back to back in
  * .rodata, ahead of these rows). */
 const ChallengeTextRow g_challengeTextRowsRegion0[8] = {

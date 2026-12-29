@@ -12,6 +12,7 @@ struct ObjViewFrame {
     float time;
     float Advance(float step) { return time += step; }
 };
+
 /* The Piranha Plants by the road that snap at passing karts
  * (bbox/clPacnflower.cpp). */
 struct clPacnflower : clMapEffectParts {

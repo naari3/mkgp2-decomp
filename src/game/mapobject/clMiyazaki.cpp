@@ -333,6 +333,7 @@ void clMiyazaki::Draw() {
     }
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }
+
 /* Plain static helpers defined further down, each next to the handler it
  * installs: the deferred compile generates them there (their strings land
  * in the pool at that point) and still inlines them here. */
@@ -348,6 +349,7 @@ static inline void CreateBankMenu(const char *name) {
         for (int i = 0; i < 9; i++) m->AddItem(g_miyazakiSoundBankNames[i]);
     }
 }
+
 /* The eleven voice sets (the original characters' names). */
 inline void Menu::AddSoundKinds() {
     AddItem("MARIO");
@@ -362,10 +364,12 @@ inline void Menu::AddSoundKinds() {
     AddItem("MSPACMAN");
     AddItem("MONSTER");
 }
+
 static inline void CreateSoundKindMenu() {
     Menu *m = DbgMenu_OpenPopup("Chara Select", 1);
     if (m != 0) m->AddSoundKinds();
 }
+
 /* Pushes the model viewer's file menu: every .dat file in the disc's root
  * whose name starts with the filter's letter (1..26, either case) or digit
  * (27..36), all of them with filter 0. */
@@ -396,6 +400,7 @@ static inline bool ListStreamFiles(Menu *&m) {
     DVDCloseDir(&dir);
     return true;
 }
+
 /* The shared header tables every unit that included them carries (nothing
  * here reads them), then the console's sound bank tables. */
 /* Console menu tables (.data 0x80491768). */
@@ -410,6 +415,7 @@ const char *g_miyazakiSoundBankNames[9] = {
     "ITEM",
     "MINI GAME",
 };
+
 /* The first and last sound effect id of each of the nine fx banks (the
  * banks the sound player menu lists). */
 struct FxIdRange { unsigned int first, last; };
@@ -417,6 +423,7 @@ static const FxIdRange fxBankIdRanges[9] = {
     { 0, 0 }, { 1, 24 }, { 28, 33 }, { 36, 58 }, { 69, 79 },
     { 80, 107 }, { 115, 126 }, { 128, 203 }, { 213, 214 },
 };
+
 /* The console's main menu: decide opens the bank, character, stream or
  * camera popup for its line (any other line exits), and the popup's choice
  * opens that player, the model viewer or a character's console. */
@@ -561,6 +568,7 @@ static inline int MenuBottom(Menu *m) {
     if (m->count < 9) return m->count + 3;
     return 12;
 }
+
 /* The sound players' volume and pitch box with its cursor, and the key help
  * under the menu. */
 static inline void SoundMenuDraw() {
@@ -598,6 +606,7 @@ inline void Menu::AddFxIdItem(char *title,unsigned int id) {
     sprintf(title,"ID:%03d",id);
     AddItem(title);
 }
+
 /* Opens the effect list of one bank. Its title format sits in the pool
  * between the voice player's strings and the menu callback's, so the code
  * is a function of its own here (ASSUMED name), inlined into the callback. */
@@ -620,6 +629,7 @@ static void OpenFxPlayer(unsigned int bank) {
     g_miyazakiSoundPitch = 0x2000;
     g_miyazakiSoundParamLine = 0;
 }
+
 /* One bank's effects: the pedal plays the line's effect at the set volume
  * and pitch, decide switches between volume and pitch, left and right
  * change it (see original_bugs.md for the pitch), moving resets both. */
@@ -1256,6 +1266,7 @@ static inline void ClearScene() {
     SAFE_DELETE(g_miyazakiScene);
     if (g_dbgMenuActive != 1) g_dbgMenuActive = 1;
 }
+
 inline void clSceneInterface::SetScene() {
     g_miyazakiScene = this;
     if (g_dbgMenuActive != 0) g_dbgMenuActive = 0;
@@ -1399,6 +1410,7 @@ static void OpenCharacterConsole(unsigned int character,Menu *&m) {
     m->AddItem("PartsTest");
     g_playerData.Reset(1);
 }
+
 /* The character console: decide opens the line's scene (the accolade with
  * the character first of six) or its popup; cancel goes back. */
 int MiyazakiConsole_OnCharacterMenu(int event, void *, int item, int, unsigned int selection) {

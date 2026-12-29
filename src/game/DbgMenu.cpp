@@ -115,6 +115,7 @@ int g_sprMng2TestResStops[13] = {
     5305, 144, 239, 333, 423, 7885, 9189, 1014,
     5047, 5049, 1267, 7052, 5041
 };
+
 /* key frames 0 and 29, then loop (-2) */
 int g_dbgParticleResKeys[3] = {
     0, 29, -2

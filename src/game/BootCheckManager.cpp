@@ -24,11 +24,13 @@ BootCheckFactory g_bootCheckFactories[BOOTCHECK_COUNT] = {
     { clCardPrinterChecker_New, "CARD" },
     { CameraChecker_Alloc, "CAMERA" },
 };
+
 inline void BootCheckManager::AddTask(clInterface *task, int kind) {
     entries[count].task = task;
     entries[count].kind = kind;
     count++;
 }
+
 inline void BootCheckManager::Initialize() {
     count = 0;
     entries = new BootCheckEntry[4];
@@ -36,6 +38,7 @@ inline void BootCheckManager::Initialize() {
         entries[i].task = 0;
     }
 }
+
 /* Queues the boot checks: the wheel (when fitted), the buttons, the card
  * reader and the camera (when fitted), and starts the first. */
 BootCheckManager::BootCheckManager(unsigned char handle, unsigned char card, unsigned char camera) {
@@ -57,6 +60,7 @@ BootCheckManager::BootCheckManager(unsigned char handle, unsigned char card, uns
     }
     entries[current].task->Init();
 }
+
 inline nsWakeup::clInterface::~clInterface() {}
 BootCheckManager::~BootCheckManager() {
     if (entries != 0) {
@@ -66,6 +70,7 @@ BootCheckManager::~BootCheckManager() {
     }
     delete[] entries;
 }
+
 inline void nsWakeup::clInterface::After() {}
 inline void nsWakeup::clInterface::Init() {}
 /* Runs the current check; once it ends (OK, NG or abort) moves to the next.
@@ -95,9 +100,11 @@ int BootCheckManager::Tick() {
     }
     return BOOTRUN_RUNNING;
 }
+
 inline unsigned char nsWakeup::clInterface::Ready() {
     return 0;
 }
+
 inline void nsWakeup::clInterface::Draw() {}
 /* A spinner in the corner while a check runs. A check that is Ready draws
  * its own screen alone (sprite layers 7 down to 0). Otherwise the list:

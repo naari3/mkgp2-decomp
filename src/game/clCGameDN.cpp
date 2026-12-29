@@ -100,6 +100,7 @@ static const GoalLinePair sGoalLine2 = {
     { { 800.0f, 0.0f, -6850.0f }, { 400.0f, 0.0f, -6850.0f } },
     { { 400.0f, 0.0f, -1150.0f }, { 800.0f, 0.0f, -1150.0f } },
 };
+
 /* The screen positions of the HUD's seven sprites, in digits[] order. */
 extern const Vec2 g_jumpDistanceHudPos[7] = {
     {330.0f, 63.25f}, {318.0f, 79.25f}, {358.0f, 79.25f}, {399.0f, 79.25f},
@@ -146,11 +147,13 @@ inline GoalLine::GoalLine(const GoalLinePair *pair) {
 inline JumpGauge::~JumpGauge() {
     SoundMgr_StopIfPlaying(SE_AMBIENCE_DN);
 }
+
 inline void JumpGauge::Set(int n) {
     count = n;
     div = n;
     step = 1.0f / div;
 }
+
 inline JumpGauge::JumpGauge() {
     start = 0;
     running = 0;
@@ -206,6 +209,7 @@ static void ResetDesc(ResCtrl *rc) {
         rc->Clear();
     }
 }
+
 inline void TimerDisplay::CreateDigit(ResCtrl &desc, int i, int resId) {
     desc.resId = resId;
     desc.Show(g_jumpDistanceHudPos[i].x, g_jumpDistanceHudPos[i].y);

@@ -580,12 +580,14 @@ struct RRPathRoute {
     const Vec *pts;
     int count;
 };
+
 /* Per lane: the two routes (points, point count) RRPathFollower follows. */
 extern const RRPathRoute g_rivalRoutes[3][2] = {
     { { g_rivalRoute0a, 207 }, { g_rivalRoute0b, 319 } },
     { { g_rivalRoute1a, 191 }, { g_rivalRoute1b, 255 } },
     { { g_rivalRoute2a, 185 }, { g_rivalRoute2b, 228 } },
 };
+
 /* RIRival::Update tuning (.sdata, ahead of the RTTI records) */
 float g_rivalAiSteerGain = 5.0f;
 float g_rivalAiSteerDeadzone = 0.4f;

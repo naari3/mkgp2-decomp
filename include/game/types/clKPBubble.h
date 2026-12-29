@@ -17,6 +17,7 @@ struct FireballSlot {
     struct Drop { Vec pos; float scale; } drops[10]; /* the trail of fire drops, shrinking */
     int cooldown, randIdx;
 };
+
 /* The fireballs that leap out of the lava on the Bowser castle course
  * (clKPBubble.cpp). */
 struct clKPBubble : clMapEffectParts {

@@ -29,6 +29,7 @@ SHARED_STATIC const int g_cardSlotItems[60] = {
     281, 282, 26, 25, 28, 82, 49, 48, 123, 127,
     129, 131, 132, 133, 134, 135, 124, 128, 126, 130
 };
+
 /* Ownership-dependent item aliases: an item, the item that has to be owned,
  * and what the first one then turns into. */
 struct AliasRow { int source; int ownedIndex; int result; };
@@ -150,6 +151,7 @@ SHARED_STATIC const int kVariantItems5[13] = {
     ITEM_WANWAN, /* CHARA_WALUIGI */
     ITEM_WANWAN, /* CHARA_MAMETCH */
 };
+
 /* 203 unlock rules read by CardSaveData_Parser, then eight 12-byte
    character names in Shift-JIS that no code here reads. */
 static const struct CardUnlockTable {

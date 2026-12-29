@@ -41,6 +41,7 @@ static void FillDemoItemList() {
     mode = g_gameMode;
     GetEnemyParam()->FillItemListIds(mode, cup, round);
 }
+
 static int *GetDemoItemList() {
     int mode, cup;
     int round = g_roundIndex;
@@ -492,16 +493,19 @@ void clCSScenePlayDemo::Draw() {
 extern "C" clCSPartsPlayDemo *clCSPartsPlayDemo_Create(int demo) {
     return new clCSPartsPlayDemo(demo);
 }
+
 void clCSPartsPlayDemo::Release() { delete this; }
 unsigned char clCSPartsPlayDemo::IsDone() { return done; }
 clCSPartsPlayDemo::~clCSPartsPlayDemo() {
     if (loader) delete loader;
 }
+
 void clCSPartsPlayDemo::Update() {
     if (!done && loader) {
         if (loader->Tick() == 1) done = 1;
     }
 }
+
 void clCSPartsPlayDemo::Draw() {
     if (!done && loader) loader->Draw();
 }

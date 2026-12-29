@@ -17,6 +17,7 @@ static inline float CoinPcbGain(void)
 {
     return StrPcb_GetInstance()->gain;
 }
+
 /* MSL's abs, declared here so the inline below does not depend on what
  * its includer brought in. */
 extern "C" int abs(int);

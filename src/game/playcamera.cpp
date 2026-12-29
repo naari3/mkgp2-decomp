@@ -48,6 +48,7 @@ extern const float g_playCamCharaTable[13][2][4] = {
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 60.0f, 10.0f}},
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 55.0f, 10.0f}},
 };
+
 /* Nothing reads these. */
 extern const float sUnreadCameraScales[3] = {1.0f, 0.7f, 0.9f};
 /* LerpView's weight per row of the view matrix. */

@@ -3304,6 +3304,7 @@ const char *g_kpCastleChallengeJointNames[18] = {
     "KP_castle_long_alpha_joint", "KP_castle_nofog_joint", "KP_castle_short_normal_joint", "KP_castle_long_normal_joint",
     "KP_castle_short_reverse_joint", "KP_castle_long_reverse_joint",
 };
+
 /* The test course's objects. No course row names them (nothing in the game
  * reads this table), so the symbol table had them inside the joint names. */
 CourseObject g_testCourseObjects[10] = {
@@ -5740,6 +5741,7 @@ const char *g_debugDaytimeLabels[4] = {
     "NIGHT",
     "MIDNIGHT",
 };
+
 /* Never read; the rest of its strings, if it had more, were of eight characters
  * or less, which the compiler drops with the table. */
 static const char *sDebugModeLabels[1] = { "FREE RUN" };
@@ -5867,6 +5869,7 @@ int g_itemTripleTable[49][3] = {
     { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
     { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
 };
+
 /* Race/course data accessors (0x8009BDC0..0x8009CBFC): display buffers,
  * race result ranking, the per-course data table (g_courseParamTable, indexed
  * [cup][longRound], with per-reverse and per-variant sub-arrays), kart
@@ -6547,6 +6550,7 @@ float GetCourseFarPlane(void)
     }
     return 65535.0f;
 }
+
 /* The time attack demo camera's eye and target for the current course. */
 /* The time attack demo camera's bookend pair of the current course. */
 TaBookend *TaMode_GetDemoCameraBookend(void)
@@ -6578,6 +6582,7 @@ MaskedNameWord g_maskedNameWords[12] = {
     { "ＳＨ", "Ｔ" },
     { "ｓｈ", "ｔ" }
 };
+
 /* The signs that hide a letter. */
 const char *g_nameMaskSigns[5] = {
     "＊",
@@ -6586,6 +6591,7 @@ const char *g_nameMaskSigns[5] = {
     "０",
     "Ｏ"
 };
+
 /* The marks counted in front of a bracketed part: full-width "*", "@" and
  * the multiplication sign. */
 static const NameCode sNameMarks[4] = {
@@ -6625,6 +6631,7 @@ static int extract_one(const NameCode *buf, NameCode *out, int position,
     }
     return cursor;
 }
+
 static int extract_two(const NameCode *buf, NameCode *out, int position,
                              const NameCode *a, int na, const NameCode *b, int nb)
 {
@@ -6912,6 +6919,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     CHECK_PARTS(0);
     return 0;
 }
+
 /* 1 when a card name is refused: with its leading and trailing full-width
  * spaces cut, it is banned as typed, with its katakana read as hiragana, or
  * with its lower-case letters read as capitals. A name longer than

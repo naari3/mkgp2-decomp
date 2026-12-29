@@ -372,6 +372,7 @@ const int g_clearedCountSteps[16] = {
     0, 2, 4, 7, 9, 14, 19, 24,
     29, 34, 39, 44, 49, 54, 59, 63
 };
+
 /* The coin mileage range (inclusive) that gives a character's original kart
  * its title. */
 struct CoinMilageRange {
@@ -393,6 +394,7 @@ const CoinMilageRange g_originalKartCoinMilage[CHARA_COUNT] = {
     { 510, 550 }, /* CHARA_WALUIGI */
     { 870, 920 } /* CHARA_MAMETCH */
 };
+
 /* Read this table at runtime while keeping its original section. */
 const char *g_rankLogEmptyText = "";
 int g_rankingPosition = -1;

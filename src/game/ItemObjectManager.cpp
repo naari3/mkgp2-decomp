@@ -128,6 +128,7 @@ void ItemObjectManager::TickActiveItems() {
     frame++;
     ItemHitRegistry_PruneStale();
 }
+
 /* The ground type and height under pos, for the shadow. */
 static signed char ItemGround_RenderType(Vec pos, float *height) {
     return ItemObject_GetGroundTypeAt(pos, height);

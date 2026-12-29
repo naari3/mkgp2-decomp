@@ -26,6 +26,7 @@ extern const char *const g_miyCardCommandNames[18] = {
 extern const char *const g_miyCardTestWords[20] = {
     "MARIO KART", "YAMANA", "YAMASITA", "YAMATO", "KIMURA", "YAMAZAKI", "MARIO", "PACMAN", "X68", "PANIC", "STOP", "1234567890", "ABCDEFGHIJ", "BLUE BACK", "ALPHA BLEND", "tron", "flying disc", "punch", "kick", "jump"
 };
+
 /* .data 0x803F9E18..0x803F9F2C is this file's too: Draw indexes the name
  * tables from one data base (addi rX, base, 0x24 / 0x0 / 0xC / 0x18 / 0x58). */
 struct MiyoshiCardCmd { unsigned char (*init)(); unsigned char (*poll)(); const char *name; };
@@ -69,6 +70,7 @@ struct MiyoshiState {
     }
     bool IsDone() const;
 };
+
 /* clMiyoshi, the card-create test mode. Built with -RTTI on -rostr
  * -inline deferred: the compiler emits the names, base list, table and the
  * two records, and the definitions below come in reverse address order. */
@@ -90,6 +92,7 @@ clMiyoshi::~clMiyoshi() {
         g_displayContext = 0;
     }
 }
+
 inline bool MiyoshiState::IsDone() const {
     if (status != MiyoshiState::STATUS_DONE) {
         return false;
@@ -175,6 +178,7 @@ int clMiyoshi::Update() {
     }
     return FLOWJUMP_STAY;
 }
+
 /* The debug card maker's page: the card's character, cup clears per class,
  * flags, wins and mileage (shown as rows*100-1), with a blinking "*" at the
  * selected row. */
@@ -212,6 +216,7 @@ inline void DisplayContext::Miyoshi_DrawMenu() {
     DisplayContext_Ensure();
     g_displayContext->Flush();
 }
+
 void clMiyoshi::Draw() {
     DisplayContext_Ensure();
     g_displayContext->Miyoshi_DrawMenu();

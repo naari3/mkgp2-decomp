@@ -58,6 +58,7 @@ void clResultType01::Enter(unsigned int state) {
         }
     }
 }
+
 /* Picks the step after the one that ended (the accolade and the title lead
  * to the coin mileage, then the continue, then game over unless continued)
  * and destroys its scene. */

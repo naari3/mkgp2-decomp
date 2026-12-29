@@ -146,6 +146,7 @@ static int RemapPick(const ItemRemapEntry *e, int itemId, ItemObject *itemObj) {
         return e->values[0];
     }
 }
+
 static int RemapItem(int itemId, ItemObject *itemObj) {
     const ItemRemapEntry *e = sItemRemapTable;
     int n = 7;
@@ -156,6 +157,7 @@ static int RemapItem(int itemId, ItemObject *itemObj) {
     } while (--n > 0);
     return itemId;
 }
+
 static int FindIgnored(int id) {
     static const int kIgnored[1] = {ITEM_BLACK_KOURA};
     const int *p = &kIgnored[1];
@@ -165,6 +167,7 @@ static int FindIgnored(int id) {
     }
     return -1;
 }
+
 inline int ItemEffectTable::SelectAndDispatch(int itemId, ItemObject *itemObj, int duration) {
     int sel = RemapItem(itemId, itemObj);
     int id = FindIgnored(sel);

@@ -100,6 +100,7 @@ const MapEffectDef g_magicEffectDefs[6] = {
     { 2, "ef_magic_white_joint", (void *)g_magicWhiteKeys },
     { 2, "ef_magic_white_joint", (void *)g_magicWhiteFadeKeys }
 };
+
 static void InitModels() {
     for (int i = 0; i < 3; i++) {
         g_mapEffectFAModels[i] = new clNormal3D(g_magicEffectFiles[i], 0);

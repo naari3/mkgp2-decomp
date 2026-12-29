@@ -98,6 +98,7 @@ struct ItemSecondaryLane {
     unsigned char IsReflectLane() const;
     void TickTimeout();
 };
+
 /* An entry of the item effect table (ItemEffectTable::Apply) to start: the
  * item id it is filed under, -1 for none, and how long it lasts. */
 struct ItemEffectCall {
@@ -256,6 +257,7 @@ enum ItemSteerKind {
     ITEMSTEER_SCALE = 8,
     ITEMSTEER_DELAY = 9
 };
+
 /* ItemEffectDesc::speedKind: the EffectSpeed call. */
 enum ItemSpeedKind { ITEMSPEED_NONE = 0, ITEMSPEED_SPEED = 1, ITEMSPEED_GRIP = 2 };
 /* ItemEffectDesc::camKind: the screen effect started on the player's kart. */
@@ -323,6 +325,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
 static const float sBoostVisualBlend[8] = {
     0.625f, 5.0f / 9.0f, 0.1f, 0.0325f, 1.25f, 5.0f / 9.0f, 0.2f, 0.065f
 };
+
 /* Initial values of the half-extent / centre vectors in
  * RunCollisionSweep__12clCollPlayerFv (kart A, then kart B). They are four
  * separate objects: the function addresses them from the pooled .rodata
@@ -458,6 +461,7 @@ static const TornadoItem sTornadoItems[1] = {
 static const BossGrabItem sBossGrabItems[1] = {
     {ITEM_BOSS_GARAGA, 60, -1, -1},
 };
+
 /* The items ItemSecondaryLane::Handle (car_ItemEffectTable.inc) takes on (321
  * and 322 have no names yet). */
 static const int sHandledEffectItems[38] = {
@@ -507,6 +511,7 @@ public:
     std::list<clCarObject *> list; /* 0x4: the karts */
     int frame;              /* 0x10: the sweep runs every g_carObjectCount frames */
 };
+
 inline unsigned char clCarObject::autoRunMode(int pathId) const {
     return pathId == -1 && kartSlot == RACESLOT_TA_GHOST && g_gameMode == GAMEMODE_TA;
 }

@@ -101,6 +101,7 @@ inline void clRBShootingStar::FreeParticle(StarSparkle *&out) {
     }
     out = 0;
 }
+
 /* A sparkle grows, fades in over 10 frames and out over 30, and is freed at
  * 40. */
 inline void StarSparkle::UpdateParticle() {
@@ -114,6 +115,7 @@ inline void StarSparkle::UpdateParticle() {
         age = -1.0f;
     }
 }
+
 /* Starts shooting star index at its joint, facing the camera and stretched at
  * random, and sets a delay of 30 to 60 frames before the next. */
 inline void clRBShootingStar::InitializeMatrix(clCamera *scene, int index) {
@@ -128,6 +130,7 @@ inline void clRBShootingStar::InitializeMatrix(clCamera *scene, int index) {
     }
     delay = (int)(30.0f + 30.0f * NextRand48(variationIndex));
 }
+
 /* Ages the shooting stars (89 frames each); from frame 20 each drops a
  * sparkle at the next of its 12 trail points every second frame. */
 inline void clRBShootingStar::UpdateMatrices(int &i) {
@@ -159,6 +162,7 @@ inline void clRBShootingStar::UpdateMatrices(int &i) {
         }
     }
 }
+
 /* When the delay has run out, picks a random emitter each frame until it
  * finds one with no star falling, launches it and waits 30 to 60 frames
  * again. Then ages the stars (they drop their sparkles) and the sparkles. */

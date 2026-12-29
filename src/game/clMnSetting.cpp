@@ -41,6 +41,7 @@ extern const float g_pedalPromptY = 457.0f;
 extern "C" int MenuInput_GetDir(clInputInterface *input) {
     return teSingleton<clMenuInput>::GetInstance()->dir;
 }
+
 /* Clears the card info and sets its default flags, six entries each (what
  * the arrays a1..f4 hold is not known); with the card reader on, entry 5
  * of a1..a4 is 0 and only column 0 of c1..c4 is set. */
@@ -115,11 +116,13 @@ void clMnCardInfo::Init() {
     }
     chara = 0;
 }
+
 void clMnCardInfo::IncCardCheckCount() {
     int prev = checkCount;
     checkCount = prev + 1;
     DebugPrintf("clMnCardInfo::incCardCheckCount() %d->%d\n", prev, checkCount);
 }
+
 void clMnCardInfo::Reset() {}
 void clMnCardInfo::CopyName(void *dst) { wcsncpy((unsigned short *)dst, (const unsigned short *)name, 5); }
 clMnSetting::~clMnSetting() {

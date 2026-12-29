@@ -37,6 +37,7 @@ inline CoinContinue::CoinContinue()
     tmp.SetTexture((const char *)TaPassword_GetText());
     TexMgr_Apply(&tmp);
 }
+
 inline void CoinContinue::Select() {
     int dir = GetInput()->dir;
     clMenuInput *in = GetInput();
@@ -62,6 +63,7 @@ inline void CoinContinue::Select() {
         timer = -1.0f;
     }
 }
+
 inline void CoinContinue::Update() {
     switch (state) {
     case 0:
@@ -94,6 +96,7 @@ inline void CoinContinue::Update() {
         (*it)->Tick();
     }
 }
+
 inline void CoinContinue::Draw() {
     for (std::vector<FadeObj *>::iterator it = objs.begin(); it != objs.end(); it++) {
         (*it)->Render();
@@ -101,6 +104,7 @@ inline void CoinContinue::Draw() {
     prompt->Draw();
     detail->Draw();
 }
+
 inline CoinContinue::~CoinContinue() {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     std::vector<FadeObj *> &list = objs;

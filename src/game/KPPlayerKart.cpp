@@ -293,6 +293,7 @@ void KPPlayerKart::DriveLean(int set) {
         body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
     }
 }
+
 /* Shows or hides one of the hand models, when the kart has it. */
 inline void KPPlayerKart::ShowHand(HSD_JObj *hand)
 {

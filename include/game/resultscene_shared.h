@@ -359,6 +359,7 @@ struct ResultKartSet {
     unsigned char on;   /* draw the karts */
     unsigned char on2;  /* stop wrapping them round */
 };
+
 static inline void KartSet_Draw(ResultKartSet *k) {
     if (k->on) {
         SetCourseScene3D(k->cam);

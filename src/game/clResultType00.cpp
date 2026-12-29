@@ -76,6 +76,7 @@ void clResultType00::Enter(unsigned int state) {
         }
     }
 }
+
 /* Picks the step after the one that ended and destroys its scene: after
  * the coin mileage, the new race when the rank improved before the last
  * round, the ending when there is one, else the continue. The new-race

@@ -162,6 +162,7 @@ static void TransformOffset(const Matrix44 *matrix, Vec *offset) {
     Mtx4x4_TransposeTo4x3(matrix, mtx);
     PSMTXMultVec(mtx, offset, offset);
 }
+
 /* The point (x, y, z) times the row-vector matrix, written out through a
  * cursor (docs/thread_tips.md, "A cursor that is advanced by hand"). */
 static void TransformPoint(const Matrix44 &mat, float x, float y, float z, Vec &out) {

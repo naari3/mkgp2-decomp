@@ -87,6 +87,7 @@ static int resolve_item(int id, const int *unlocked) {
     }
     return id;
 }
+
 /* One reel: `selected` is the item it will stop on, `last` the one shown. */
 struct RandomState {
     unsigned char active, pad1[3];

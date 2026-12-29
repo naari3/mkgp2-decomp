@@ -7,10 +7,12 @@
 unsigned char clHitReaction::ApplyIncomingItem(ItemObject *item, int id) {
     return 0;
 }
+
 void clHitReaction::PlayHitSE(KartDriver *victim, int kind) {}
 unsigned char clHitReaction::Collide(KartDriver *other) {
     return 0;
 }
+
 int clHitReaction::Method3() {
     return 0;
 }

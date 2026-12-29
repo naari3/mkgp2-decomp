@@ -155,6 +155,7 @@ static const RippleJointPair sNightPairs[3] = {
 static float Clamp(float f) {
     return f < 0.0f ? 0.0f : (f > 1.0f ? 1.0f : f);
 }
+
 static void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend) {
     float *out = (float *)dst;
     const float *to = (const float *)a;
@@ -164,6 +165,7 @@ static void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend) {
                                             GXDATA_F32(&from[component]));
     }
 }
+
 /* Side side's vertices, blend of the way from the first shape's to the
  * second's. */
 inline void MorphNode::Blend(int side, float blend) {
@@ -174,6 +176,7 @@ inline void MorphNode::Blend(int side, float blend) {
         BlendVector(dst, b, a, blend);
     }
 }
+
 /* Each side's blend and alpha from its angle: below 90 and from 270
  * degrees the shape follows the sine and fades in twice as fast; from 90
  * to 270 it stays within a fifth of the second shape while it fades out. */

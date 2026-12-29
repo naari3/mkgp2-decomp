@@ -79,6 +79,7 @@ clMnCardT0::~clMnCardT0() {
     ReleaseResource(RES_SEL_CARD_MARIO);
     ReleaseResource(RES_SEL3_GLOW);
 }
+
 /* `setting` is a named local: without it Start is small enough to be
  * inlined into Update, which the target calls. */
 void clMnCardT0::Start() {
@@ -315,6 +316,7 @@ extern "C" clSceneInterface *clMnCard_Create() { return new clMnCard; }
 void clMnCard::Destroy() {
     delete this;
 }
+
 /* Runs the card menu's tasks, the yes/no windows and the popups, taking the
  * result of the first task; done once no task is left. */
 void clMnCard::Update() {
@@ -331,6 +333,7 @@ void clMnCard::Update() {
         clMnPopupManager_Update();
     }
 }
+
 /* The card menu's screens, then its yes/no windows and popups. */
 void clMnCard::Draw() {
     if (done == 0) {

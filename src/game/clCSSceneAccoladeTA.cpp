@@ -171,6 +171,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         Draw2D_SpriteAlpha(1, 320.0f, 362.0f, alpha, RES_TA_NEW_COURSE_RECORD);
     }
 }
+
 /* The "staff ghost is now available" banner. */
 RecordBanner::RecordBanner() : flash(new Sprite(0x49)), glow(0), label(0), state(0), timer(0), done(0) {
 
@@ -207,6 +208,7 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49)), glow(0), label(0), state
     rc.SetColor(0);
     back = new SpriteBox(&rc, 5);
 }
+
 /* Darkens the screen and opens the banner, shows the text for 240 frames (or
  * until the button), then closes; done is set at the end. */
 inline void RecordBanner::Update() {
@@ -533,6 +535,7 @@ void clCSSceneAccoladeTA::Update() {
     RumbleUpdate();
     reverseMark->Update();
 }
+
 /* The black fade over everything, then (until done) the course picture
  * with a brown band, the skip prompt, the first-clear banner, and the
  * title, coin, entry and record panels during their steps. */

@@ -76,6 +76,7 @@ static const int kModeRes[10] = {
     RES_FACEFX_PEN, RES_FACEFX_PEN, RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_WARIO, RES_FACEFX_WALUIGI,
     RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2
 };
+
 /* Nothing reads this table. Element type read off the values (all floats):
  * pairs; pairs 19-27 are pairs 10-18 with x negated. */
 const float FaceEffect_rodata_803DB4B8[56] = {

@@ -38,6 +38,7 @@ extern const float kNoLabelOffsetY[3] = {
 static clMnYesNoInterface *CastYesNoButton(clMnTaskInterface *task) {
     return dynamic_cast<clMnYesNoInterface *>(task);
 }
+
 static clMnCdAllow *CastYesNoCursor(clMnTaskInterface *task) { return dynamic_cast<clMnCdAllow *>(task); }
 static clMnSelYes *CastYesNoButtonL(clMnTaskInterface *task) { return dynamic_cast<clMnSelYes *>(task); }
 /* Not called, but it names clMnCdAllowDraw's constructor: without it the

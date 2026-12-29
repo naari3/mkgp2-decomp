@@ -24,6 +24,7 @@ static inline unsigned char IsItemSelectRound(void) {
     if (g_cupId == CUP_RB && (g_roundIndex == 0 || g_roundIndex == 4)) return 1;
     return 0;
 }
+
 static inline int SelectRoundItem(const int (*table)[4][3], int cup, int round, int slot) {
     int item, replacement, c, r;
     if (cup < CUP_MR || cup > CUP_DN) return ITEM_MIDORI_KOURA;

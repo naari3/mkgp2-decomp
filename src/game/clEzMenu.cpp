@@ -95,6 +95,7 @@ static G2DRect menuLevelIcon[6] = {
     {0.0f, 168.0f, 256.0f, 45.0f},
     {0.0f, 213.0f, 256.0f, 43.0f},
 };
+
 /* MWCC emits the default ptmf records and the .ctors initializer. */
 static clEzMenuMethod liveA[clEzMenu::STATE_COUNT] = {
     PMF_OF(&clEzMenu::TickTitleFadeIn),
@@ -140,6 +141,7 @@ inline void clEzMenu::SetColorRange(int from, int to, unsigned int c) {
         sprites[i].SetColor(c);
     }
 }
+
 inline void clEzMenu::SetAlphaRange(int from, int to, unsigned char alpha) {
     int i;
     unsigned int c = 0xFFFFFF00 | alpha;

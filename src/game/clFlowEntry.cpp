@@ -145,6 +145,7 @@ int clFlowEntry::Update() {
     }
     return -1;
 }
+
 void clFlowEntry::Draw() {
     if (sprite) sprite->Draw();
     if (timeLeft < 6.0f && fade) fade->Draw();

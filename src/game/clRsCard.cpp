@@ -125,9 +125,11 @@ extern int g_cardMenuStep;
 inline void clMnTaskInterface::SetTaskTimer(int timer) {
     dynamic_cast<clMnTimeSprTask *>(this)->SetTimer(timer);
 }
+
 inline void clMnTaskInterface::ClosePedalTask() {
     dynamic_cast<clMnPedalSprTask *>(this)->Close();
 }
+
 inline void clMnTaskInterface::CloseHandleTask() {
     dynamic_cast<clMnHandleTask *>(this)->Close();
 }
@@ -176,6 +178,7 @@ inline void clRsCardT1::SetError(int error) {
         break;
     }
 }
+
 /* PHASE_PRINT: once the card session ends, takes the first error of the
  * print, the read / write and the eject, or with none moves on to
  * PHASE_WAIT_EJECT when the card is out; a finished read / write is checked

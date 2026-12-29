@@ -34,6 +34,7 @@ enum KPCharaKind {
     KPCHARA_NOKO = 1,  /* Koopa Troopa */
     KPCHARA_MKOOPA = 2 /* Mecha-Koopa */
 };
+
 /* Model, culling radius, height and scale of each kind. */
 static const CoursePropResource sKinds[3] = {
     { "KPC_pata.dat", 20.0f, 20.0f, 1.0f },

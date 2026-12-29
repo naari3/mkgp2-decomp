@@ -43,6 +43,7 @@ void clResultType02::Enter(unsigned int state) {
         }
     }
 }
+
 /* Picks the step after the one that ended (accolade, coin mileage,
  * continue, game over unless continued; the game over clears the continue
  * flags) and destroys its scene. The continue step fades the backdrop out

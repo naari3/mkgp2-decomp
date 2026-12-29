@@ -193,9 +193,11 @@ inline void nsWakeup::clCardPrinterChecker::Init() {
         card->SendCmdInit(0);
     }
 }
+
 inline int nsWakeup::clCardPrinterChecker::Tick() {
     return PMF_CALL(this, step)();
 }
+
 inline void nsWakeup::clCardPrinterChecker::Draw() {
     switch (result) {
     case 1:
@@ -258,6 +260,7 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
     }
     if (Ready() == 1) CardDrawFrame();
 }
+
 inline unsigned char nsWakeup::clCardPrinterChecker::Ready() {
     return result != 0;
 }

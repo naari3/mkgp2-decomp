@@ -53,6 +53,7 @@ extern const TriggerBox g_dnFlashTriggerBoxes[4];
 template <class T> T Min(const T &a, const T &b) {
     return a < b ? a : b;
 }
+
 template <class T> T Max(const T &a, const T &b) { return a > b ? a : b; }
 
 /* The cell of a 3x3 grid that p is in (column by x, row by z), -1 outside

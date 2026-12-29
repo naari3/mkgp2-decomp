@@ -28,6 +28,7 @@ inline nsWakeup::clButtonChecker::~clButtonChecker() {}
 inline void nsWakeup::clButtonChecker::Init() {
     polling=1; bluePressed=0; redPressed=0; delay=60;
 }
+
 inline int nsWakeup::clButtonChecker::Tick() {
     if (delay != 0) { --delay; return CHECK_BUSY; }
     if (polling) {
@@ -40,6 +41,7 @@ inline int nsWakeup::clButtonChecker::Tick() {
     if (redPressed) return CHECK_ERROR;
     return CHECK_OK;
 }
+
 inline void nsWakeup::clButtonChecker::After() {
 }
 inline void nsWakeup::clButtonChecker::Draw() {

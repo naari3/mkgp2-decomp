@@ -80,6 +80,7 @@ inline clRsContinue::clRsContinue()
     card_force_backup_now();
     CardSession_PrintResults();
 }
+
 inline clRsContinueBT::clRsContinueBT() {
     if (g_continueAfterGpClear) {
         route = ROUTE_NEXT_RACE;
@@ -88,11 +89,13 @@ inline clRsContinueBT::clRsContinueBT() {
     }
     Start(route);
 }
+
 inline clRsContinueTA::clRsContinueTA() {
     fader->Set(255, 0, 15);
     route = ROUTE_CONTINUE;
     Start(route);
 }
+
 inline clRsContinueGP::clRsContinueGP() {
     g_playerData.RefreshAllCupsComplete();
     if (g_continueAfterGpClear && g_continueChosen) {

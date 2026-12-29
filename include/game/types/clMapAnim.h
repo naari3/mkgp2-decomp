@@ -29,6 +29,7 @@ static inline void DirtyMatrix(HSD_JObj *j) {
 static inline float (*Matrix(HSD_JObj *j))[4] {
     return HSD_JObjGetMtxPtr(j);
 }
+
 static inline void SetMatrix(HSD_JObj *j, float (*m)[4]) {
     HSD_JObjCopyMtx(j, m);
     j->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
@@ -89,6 +90,7 @@ struct clMapAnimHSD : clMapAnimBase {
         HSD_JObjReqAnim(joint, 0.0f);
     }
 };
+
 /* One bucket of the map animation manager: the animations of a group. */
 typedef std::vector<clMapAnimBase *> TaskBucket;
 #define CLMAPANIMMANAGER_BUCKETS TaskBucket

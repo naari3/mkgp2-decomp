@@ -361,6 +361,7 @@ inline void clEzTopForText::StepItem(int &item) {
         }
     }
 }
+
 /* Decide changes the setting of the row under the cursor (each wraps around;
  * the round row also takes the course of that round of the cup in grand
  * prix); up and down, or service, move the cursor while decide is not held;

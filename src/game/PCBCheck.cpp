@@ -55,12 +55,14 @@ struct PcbBroadcast {
     /* 0x4E */ unsigned char queued; /* ring entries not yet used */
     /* 0x4F */ unsigned char tail[5];
 };
+
 /* Message 5: the sync table (game/types/PcbSyncTable.h). */
 /* Message 3: one block of the display context. */
 struct PcbBlockMessage {
     int index;
     unsigned char data[0x200];
 };
+
 /* Message 6: a packed player card. */
 
 struct CardPointers { CardRow *row[LINK_PCBS]; };

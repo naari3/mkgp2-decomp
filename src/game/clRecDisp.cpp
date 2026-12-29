@@ -52,6 +52,7 @@ Vec2 g_recDigitOffsets[3][10] = {
         { 16.8f + g_recDigitOffsets[2][8].x, 4.0f }
     }
 };
+
 /* Where the panels stand: in the other modes, and in time attack. The lap
  * lines from the fourth on are 18 below the one before. */
 const RecPanelPositions g_recDigitPanelPositions[2] = {
@@ -334,6 +335,7 @@ inline void DigitPanel::BeginHide() {
         reveal->Set(10, 0, 20);
     }
 }
+
 /* Shows the four sprites at the variant's places, slid left by offset. */
 inline void clRecDisp::ShowHudSprites(int variant) {
     for (int renderIndex = 0; renderIndex < 4; renderIndex++) {
@@ -346,6 +348,7 @@ inline void clRecDisp::ShowHudSprites(int variant) {
         SpriteHandle_SetPos(sprites[renderIndex], x, y);
     }
 }
+
 /* The race time panel: the total of lapTimes and a panel per lap. Panel i
  * shows the i-th newest time, so the top row is always the current lap.
  * Note: STATE_HIDDEN does not return, so the four label sprites are made
@@ -470,6 +473,7 @@ void clRecDisp::Draw() {
         return;
     }
 }
+
 void clRecDisp::Start(int delay) {
     if (state < STATE_SLIDE_OUT) {
         hideTimer = delay + 1;

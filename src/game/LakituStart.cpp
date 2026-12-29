@@ -35,6 +35,7 @@ const char *g_lakituCountdownJointNames[6] = {
     "jugem_start_red_1_joint", "jugem_start_red_2_joint", "jugem_start_red_3_joint",
     "jugem_start_blue_1_joint", "jugem_start_blue_2_joint", "jugem_start_blue_3_joint"
 };
+
 /* The lap the other player is on. ASSUMED to be this unit's: its .sbss slot
  * lies between PathManager's and PathCursor's, where the only units are this
  * one and KartItem.cpp, and only this one handles the linked cabinet. */

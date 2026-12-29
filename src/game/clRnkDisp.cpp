@@ -56,6 +56,7 @@ void clRnkDisp::SetPosition(int newPosition) {
     }
     position = p;
 }
+
 /* The race position: slides in during the countdown and pops at "GO" and on
  * every change of place (with a flash on sprite 1). At the end it spins once
  * while growing to 1.5, shrinks to 0.95 and is hidden. Bug: the last step
@@ -172,6 +173,7 @@ void clRnkDisp::Draw() {
         return;
     }
 }
+
 void clRnkDisp::Start(int delay) {
     if (state < STATE_SPIN_OUT) {
         hideTimer = 1;

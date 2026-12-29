@@ -30,6 +30,7 @@ enum DrawEffectType {
     DRAWFX_FADE_TO_BLACK_A = 15,
     DRAWFX_FADE_TO_BLACK_B = 16
 };
+
 /* The camera the pool builds each frame (DrawEffectPool.cpp) and the effects
  * draw with. */
 #include "game/types/CameraView.h"

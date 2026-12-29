@@ -40,6 +40,7 @@ inline SwitchNode::SwitchNode(HSD_JObj *low, HSD_JObj *high) {
     radius = PSVECMag(&hi);
     distanceSquared = 8179600.0f;
 }
+
 inline void SwitchList::Append(SwitchNode *n) {
     if (!n) return;
     if (!head)

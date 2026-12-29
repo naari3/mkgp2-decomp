@@ -183,6 +183,7 @@ void clCSAnim::update(float x, float y, float alpha) {
         res.SetColor(color);
     }
 }
+
 void clCSAnim::DrawTrack(int layer, int id) {
     if ((id < 0 || this->id == id) && keys && (flags & 4)) {
         res.DrawOnce(layer);

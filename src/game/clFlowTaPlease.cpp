@@ -50,6 +50,7 @@ static const int taRounds[8][2] = {
     {0x1e6b, 0x1e6d}, /* CUP_YI */
     {0x1e67, 0x1e69} /* CUP_DN */
 };
+
 /* Shows the two course labels, round number and course symbol of cup's
  * round on the panel. */
 inline void clFlowTaPlease::SetTrackLabels(unsigned int round, int cup) {
@@ -58,6 +59,7 @@ inline void clFlowTaPlease::SetTrackLabels(unsigned int round, int cup) {
     sprite->SetAnimParam(RES_COURSE_MAP_MR_1, taRounds[cup][round]);
     sprite->SetAnimParam(RES_TAINFO_COURSE_YI_1, taSymbols[cup][round]);
 }
+
 inline void C8SetDigit(Sprite *s, int value, short *digit) {
     s->SetAnimParam(*digit, (short)(value + RES_TAINFO_DIGIT_0));
 }
@@ -130,6 +132,7 @@ clFlowTaPlease::~clFlowTaPlease() {
 static void InitPlayerSlot(int seed, int character) {
     RaceSlot_InitSlot(seed, GetDisplayBufferIndex(), character, 1, 0);
 }
+
 /* Sets up the time trial race: the timer on, the player's kart slot, and the
  * character remembered for the card. */
 static void EnterRace(int seed) {
@@ -141,6 +144,7 @@ static void EnterRace(int seed) {
     g_playerData.lastCharacter = g_characterId;
     FlowCoinDisplay_Show(-1);
 }
+
 /* Counts the panel's frames: the lamp lights at frame 100, and from 240 (120
  * with a button pressed) the panel starts to leave. */
 inline void clFlowTaPlease::UpdateFade() {
@@ -155,6 +159,7 @@ inline void clFlowTaPlease::UpdateFade() {
         SetRumbleOutput(0, 0);
     }
 }
+
 /* Keeps the texts on the panel animation's sample points; after 240 frames
  * (120 when a button is pressed) fades out over 30 frames and enters the
  * race (RaceSlot_FillRandomCpus). Returns FLOW_FINISHED from then on,

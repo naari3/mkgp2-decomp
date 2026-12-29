@@ -32,6 +32,7 @@ extern "C" {
 static const int kCoinGoalBonus[3] = {
     5, 5, 5,
 };
+
 /* By class (150cc after the first 150cc race in the last row), then rank. */
 static const int kPositionGP[4][4] = {
     { 10, 8, 6, 5 },
@@ -53,6 +54,7 @@ static const int kTaTimeBonus150cc[4] = {
 static const int kPerfectBonus[3] = {
     10, 10, 10,
 };
+
 /* By cup, short and long. */
 static const float kParTime[8][2] = {
     { 114.0f, 116.0f }, /* CUP_MR */

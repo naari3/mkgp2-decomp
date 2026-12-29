@@ -58,6 +58,7 @@ inline ResTrio::~ResTrio() {}
 static clCTaskInterface *CreateCpopSuccess(int layer) {
     return new clCpopSuccess(layer, 0);
 }
+
 static clCTaskInterface *CreateCpopFail(int layer) {
     return new clCpopFail(layer, 0);
 }
@@ -94,6 +95,7 @@ static const short sRecordDigitTex[10] = {
 static unsigned int HudColor_SetAlpha(unsigned int c, int a) {
     return (c & ~0xFF) | (unsigned char)a;
 }
+
 static int HudColor_SetAlpha(int c, int a) {
     return (c & ~0xFF) | (unsigned char)a;
 }

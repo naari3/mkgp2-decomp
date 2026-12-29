@@ -99,6 +99,7 @@ static const KartPose kKartPoses[13] = {
     {322.0f, 284.0f, {29.0f, -30.0f, -14.0f}, 0.0125f},
     {347.0f, 273.0f, {25.0f, -34.0f, -12.0f}, 0.015f},
 };
+
 /* The mileage font: digits 0..9 are RES_MILEAGE_DIGIT_0 + n. The two
  * animations also key their digit slots by these ids. */
 enum CoinMilageResource { RES_MILEAGE_DIGIT_0 = 0x1931 };
@@ -466,6 +467,7 @@ void clGetCoinSum::Draw() {
         glow[i].DrawOnce(1);
     }
 }
+
 /* Places the total's digits right to left (leading zeros blank) and, while
  * flashing, makes their glow rise from frame 20 to 40 and fall by 60; the
  * flash ends at frame 110. */
@@ -521,6 +523,7 @@ void clGetCoinSum::Layout() {
         }
     }
 }
+
 /* Moves the caption, coin mark, digits and sprite with the slide tracks. */
 void clGetCoinSum::Update() {
     float x = tracks[3].value;
@@ -545,6 +548,7 @@ void clCoinPerfect::Draw() {
         r[i].DrawOnce(1);
     }
 }
+
 void clCoinPerfect::Update() {
     int a = (int)(255.0f * tracks[0].value);
     text.color = PackColor(0xE0, 0x20, 0x20, a);
@@ -602,6 +606,7 @@ void clGetCoinLine::Draw() {
     text.SetPos(x - 230.0f, y - 2.0f);
     mgr->Draw(&text, 1);
 }
+
 /* Spins the coin 3 degrees a frame; the digits fade in at frame 70 with a
  * sound. */
 void clGetCoinLine::Update() {
@@ -782,9 +787,11 @@ clCSSceneCoinMilage::~clCSSceneCoinMilage() {
 extern "C" clSceneInterface *clCSSceneCoinMilage_Create(void) {
     return new clCSSceneCoinMilage;
 }
+
 void clCSSceneCoinMilage::Destroy() {
     delete this;
 }
+
 /* The window's headline: what was won, with the characters the item is for. */
 inline void ItemWnd::SetGotItemText() {
     char buf[0x40] = "";
@@ -890,10 +897,12 @@ void ItemWnd::Open() {
     }
     }
 }
+
 /* The colour with its alpha byte replaced. */
 static unsigned int WithAlpha(unsigned int color, int alpha) {
     return (color & 0xFFFFFF00u) | (alpha & 0xFF);
 }
+
 /* An unlocked item: its picture, model, name and description fade in over
  * 15 frames, stay 200 frames (or until decide), fade out over 10. */
 void ItemWnd::ShowItem() {
@@ -1009,6 +1018,7 @@ void ItemWnd::ShowItem() {
         PreviewModel_Queue(itemModel, 5);
     }
 }
+
 /* A ticket milestone, shown like ShowItem. */
 void ItemWnd::ShowTicket() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
@@ -1067,6 +1077,7 @@ void ItemWnd::ShowTicket() {
     }
     }
 }
+
 /* An original kart or a kart tune: the kart fades in, then the "tuned"
  * label (a tuned kart darkens to 0.6), stays and fades out. */
 void ItemWnd::ShowKart() {
@@ -1170,6 +1181,7 @@ void ItemWnd::ShowKart() {
         PreviewModel_Queue(kartModel, 5);
     }
 }
+
 /* A viewer unlock: the label and two lines, shown like ShowItem. */
 void ItemWnd::ShowViewUnlock() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
@@ -1222,6 +1234,7 @@ void ItemWnd::ShowViewUnlock() {
     }
     }
 }
+
 /* Opens, shows the milestone by its type, then shrinks the window over 20
  * frames. */
 void ItemWnd::Update() {
@@ -1281,6 +1294,7 @@ void ItemWnd::Update() {
         }
     }
 }
+
 /* Fades the coins-to-go count in over 10 frames and holds it until frame
  * 250 (decide skips there); the fade-out is never seen (original_bugs.md),
  * and at 260 the closing animation starts. */
@@ -1308,6 +1322,7 @@ void NextWnd::Count() {
         SetDigitColor(0xFFFFFF00);
     }
 }
+
 /* Dims the screen, plays the opening, counts, plays the closing, undims. */
 void NextWnd::Update() {
     switch (state) {
@@ -1361,6 +1376,7 @@ void NextWnd::Update() {
         }
     }
 }
+
 void CoinMilage_FadeIn(FadeTrack *track);
 /* Waits for the coin roulette, then the coin rain, the lines, the total,
  * the unlocked milestones and the coins to the next one; in versus waits
@@ -1431,6 +1447,7 @@ void clCSSceneCoinMilage::Update() {
     }
     RumbleUpdate();
 }
+
 /* The window of the current step, the lines and, during the rain, the
  * falling coins. */
 void clCSSceneCoinMilage::Draw() {
@@ -1455,6 +1472,7 @@ void clCSSceneCoinMilage::Draw() {
         }
     }
 }
+
 /* Drops 30 coins two or three frames apart; they fall, bounce once at the
  * bottom edge and leave the screen. Decide, or the last coin leaving, ends
  * the rain. */
@@ -1510,6 +1528,7 @@ void clCSSceneCoinMilage::StateCoins() {
         model->SetRotation(0.0f, 0.0f, 0.0f);
     }
 }
+
 /* The flash after Bump: the digits grow and shrink, the count takes
  * the added coins at the peak; a becomes the alpha of the glow. */
 inline void clGetCoinLine::Flash(int &a) {
@@ -1543,6 +1562,7 @@ inline void clGetCoinLine::Flash(int &a) {
         flash = 0;
     }
 }
+
 /* Places the three digits (leading zeros blank), fading in from frame 70,
  * with the flash when bumped. */
 void clGetCoinLine::Layout(float y) {
@@ -1599,6 +1619,7 @@ clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
         label.Show(377.0f, 284.0f);
     }
 }
+
 /* Adds the lines one by one: the coins received, the perfect bonus (added
  * into the first line), the two bonuses and the total; decide adds every
  * missing line at once and goes to the total. */
@@ -1746,6 +1767,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F)) {
         glow[i].resId = RES_BLANK;
     }
 }
+
 /* Shows the mileage total and counts it up from the old mileage, faster
  * as it goes (decide jumps to the end), then flashes it. */
 void clCSSceneCoinMilage::StateSum() {
@@ -1799,6 +1821,7 @@ void clCSSceneCoinMilage::StateSum() {
     }
     sum->value = counter;
 }
+
 /* Loads the item's model and the textures of its name and description. */
 inline void ItemWnd::LoadItem() {
     stCSItemData *pose = Item_GetDisplayXform(itemId);
@@ -1815,6 +1838,7 @@ inline void ItemWnd::LoadItem() {
     tmp.SetTexture(Item_GetDescription(itemId, 2));
     TexMgr_Apply(&tmp);
 }
+
 /* Loads the character's kart in the pose of kKartPoses, invisible. */
 inline void ItemWnd::LoadKart() {
     int k = CoinMilestone_GetChara(entry->param);
@@ -1825,6 +1849,7 @@ inline void ItemWnd::LoadKart() {
     kartModel->SetScale(kKartPoses[k].scale, kKartPoses[k].scale, kKartPoses[k].scale);
     kartModel->SetAlpha(0.0f);
 }
+
 /* Opens the window on milestone e (n coins); an item milestone takes the
  * next unlocked item and gives up if there is none. */
 void ItemWnd::Setup(int n, CoinMilestone *e) {
@@ -1847,6 +1872,7 @@ void ItemWnd::Setup(int n, CoinMilestone *e) {
         }
     }
 }
+
 /* Shows each milestone from itemIndex up to the new mileage, one window at
  * a time; then the next milestone's count, or the end if none is left. */
 void clCSSceneCoinMilage::StateItems() {
@@ -1881,6 +1907,7 @@ void clCSSceneCoinMilage::StateItems() {
         }
     }
 }
+
 /* Starts the window with n coins to go (two or three digits). */
 void NextWnd::Start(int n) {
     if (n > 0) {
@@ -1913,6 +1940,7 @@ void NextWnd::Start(int n) {
         }
     }
 }
+
 /* Finds the next milestone (an item one only if the character can still
  * get an item) and shows the coins to it; then ends the scene. */
 void clCSSceneCoinMilage::StateNext() {

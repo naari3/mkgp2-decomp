@@ -103,6 +103,7 @@ inline void StepRand64(int &index) {
         index = 0;
     }
 }
+
 inline void StepRand48(int &index) {
     if (++index >= 48) {
         index = 0;
@@ -117,6 +118,7 @@ inline float NextRand64(int &index) {
     }
     return g_randTable64[index++];
 }
+
 inline float NextRand48(int &index) {
     if (index >= 48) {
         index = 0;

@@ -55,6 +55,7 @@ void clLapDisp::SetCurrentLap(int currentLap) {
         SpriteLayer_SetResource(sprites[1], this->currentLap + RES_CP_LAP);
     }
 }
+
 /* Shows the lap total, clamped to 1..9. */
 void clLapDisp::SetTotalLaps(int totalLaps) {
     int clamped = totalLaps;
@@ -67,6 +68,7 @@ void clLapDisp::SetTotalLaps(int totalLaps) {
     this->totalLaps = clamped;
     SpriteLayer_SetResource(sprites[2], this->totalLaps + RES_CP_LAP_TOTAL_0);
 }
+
 /* The lap counter: slides in during the countdown, pops at "GO", slides out
  * when hideTimer runs out. Positions are only refreshed while it moves. */
 void clLapDisp::Update() {
@@ -132,11 +134,13 @@ void clLapDisp::Update() {
         SpriteHandle_Show(sprites[i]);
     }
 }
+
 void clLapDisp::Draw() {
     if (state == STATE_HIDDEN) {
         return;
     }
 }
+
 void clLapDisp::Start(int delay) {
     if (state < STATE_SLIDE_OUT) {
         hideTimer = delay + 1;

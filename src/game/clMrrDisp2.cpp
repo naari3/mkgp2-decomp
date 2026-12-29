@@ -52,6 +52,7 @@ struct clMrrItemEffect {
         alpha->Set(0,255,10);
     }
 };
+
 /* Advances a counter one frame, stopping at its duration. */
 inline void MrrTweenTick(clCounterInterface *t) {
     t->frame++;
@@ -60,6 +61,7 @@ inline void MrrTweenTick(clCounterInterface *t) {
         t->frame = limit;
     }
 }
+
 static unsigned int MaskColor(int value) {
     int mask = -256;
     return value | mask;
@@ -639,6 +641,7 @@ struct RivalVector {
     float Length() const { float xx=x*x; float yy=y*y; float zz=z*z; float xy=xx+yy; return sqrtf(zz+xy); }
     float Dot(const RivalVector &v) const { float xx=x*v.x; float yy=y*v.y; float zz=z*v.z; float xy=xx+yy; return zz+xy; }
 };
+
 static void CopyVector(RivalVector *out, const RivalVector *v) {
     float z = v->z;
     float y = v->y;
@@ -647,6 +650,7 @@ static void CopyVector(RivalVector *out, const RivalVector *v) {
     out->y = y;
     out->z = z;
 }
+
 /* out -= direction * amount */
 static void SubtractScaled(RivalVector *out, RivalVector *direction, float amount) {
     RivalVector scaled;
@@ -654,6 +658,7 @@ static void SubtractScaled(RivalVector *out, RivalVector *direction, float amoun
     scaled.Scale(amount);
     out->Sub(scaled);
 }
+
 /* The direction from b to a after turning by angle. */
 static float RotatedAngle(float ax, float az, float bx, float bz, double angle) {
     float x = ax - bx;
@@ -662,6 +667,7 @@ static float RotatedAngle(float ax, float az, float bx, float bz, double angle) 
     float c = cosf(angle);
     return atan2f(x * c - z * s, x * s + z * c);
 }
+
 /* The signed distance of position from the line through waypoints index
  * and index + 1 (negative on the left). */
 float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {

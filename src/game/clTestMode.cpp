@@ -193,6 +193,7 @@ struct TestMenuLine g_gameTestItems[16] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
+
 /* The game test menu without the card lines (region 2, Eng). */
 struct TestMenuLine g_gameTestItemsEng[13] = {
     {3, 1, "               GAME TEST        "},
@@ -549,6 +550,7 @@ struct TestMenuLine g_operationTimeItems[13] = {
     {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
+
 /* The bookkeeping pages' labels. A page with several tables picks one by
  * BackupData::options.region: Jpn (0), EngA (1, English with the card
  * reader) and Eng (2, no card lines); a page with two uses the first for
@@ -842,6 +844,7 @@ struct TestMenuLine g_backupInitItems[4] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
+
 /* One state of a card reader test or flow: the function to run and whether
  * a reader error ends the flow. Every step table below has this shape. */
 typedef struct CardFlowStep {
@@ -868,6 +871,7 @@ CardFlowStep g_cleaningTestSteps[8] = {
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
+
 /* clTestMode::step on g_cleaningTestSteps: the row that runs. */
 enum CleaningTestStep {
     CLEANSTEP_MENU,
@@ -891,6 +895,7 @@ CardFlowStep g_readWriteTestSteps[10] = {
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
+
 /* clTestMode::step on g_readWriteTestSteps: the row that runs. */
 enum ReadWriteTestStep {
     RWSTEP_MENU,
@@ -912,6 +917,7 @@ CardFlowStep g_dispenseTestSteps[6] = {
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
+
 /* clTestMode::step on g_dispenseTestSteps: the row that runs. */
 enum DispenseTestStep {
     DISPENSESTEP_MENU,
@@ -931,6 +937,7 @@ CardFlowStep g_printTestSteps[8] = {
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
+
 /* clTestMode::step on g_printTestSteps: the row that runs. */
 enum PrintTestStep {
     PRINTSTEP_MENU,
@@ -952,6 +959,7 @@ CardFlowStep g_cardCheckSteps[8] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
+
 /* clTestMode::step on g_cardCheckSteps: the row that runs. */
 enum CardCheckStep {
     CHECKSTEP_MENU,
@@ -985,6 +993,7 @@ CardFlowStep g_cardTransferSteps[20] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
+
 /* clTestMode::step on g_cardTransferSteps: the row that runs. */
 enum CardTransferStep {
     TRANSFERSTEP_MENU,
@@ -1020,6 +1029,7 @@ CardFlowStep g_dataRepairSteps[10] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
+
 /* clTestMode::step on g_dataRepairSteps: the row that runs. */
 enum DataRepairStep {
     REPAIRSTEP_MENU,
@@ -1046,6 +1056,7 @@ CardFlowStep g_reprintSteps[10] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
+
 /* clTestMode::step on g_reprintSteps: the row that runs. */
 enum ReprintStep {
     REPRINTSTEP_MENU,
@@ -1077,6 +1088,7 @@ CardFlowStep g_renewSteps[16] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
+
 /* clTestMode::step on g_renewSteps: the row that runs. */
 enum RenewStep {
     RENEWSTEP_MENU,
@@ -1158,6 +1170,7 @@ struct RenewCount {
     unsigned char remaining;
     unsigned char used;
 };
+
 /* the error code of the card unit, for the card test and renew pages */
 static int CardRW_CheckError()
 {
@@ -1177,6 +1190,7 @@ static int CardRW_CheckError()
         error = CARDRW_CARD_EMPTY;
     return error;
 }
+
 /* Whether the page has text and a card reader error to show (any error
  * but CARDRW_OK). */
 inline unsigned char clTestMode::HasFatalError() {
@@ -1225,6 +1239,7 @@ inline int clTestMode::BeginCardDataTransfer(int st) {
     }
     return st;
 }
+
 inline void clTestMode::DrawItems(int sel) {
     TestMenuLine *it = g_cardDataTransferItems;
     for (int i = 0; it[i].text != 0; i++) {
@@ -1914,6 +1929,7 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
     }
     return 1;
 }
+
 /* The three readings are s32 (long): as int the compiler copies the
  * undivided accelerator value forward and the pedals trade registers. */
 int clTestMode::SwitchTest_Page(int phase, int startCursor)

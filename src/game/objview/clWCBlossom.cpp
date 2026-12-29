@@ -87,6 +87,7 @@ inline BlossomPetal *clWCBlossom::FindFreeParticle() {
     }
     return 0;
 }
+
 inline float clWCBlossom::PositionRandom(float scale, float base) {
     if (positionRandom >= 64) {
         positionRandom = 0;

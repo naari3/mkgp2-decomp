@@ -142,6 +142,7 @@ HammerPose g_hammerPoses[13][2] = {
     { { 129, 92, 1.2f, { 0.0f, 0.0f, 0.8f }, { 0.0f, 0.0f, -90.0f } }, { 129, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_u_02_spana.dat */
     { { 134, 92, 1.2f, { -0.5f, 0.5f, 1.5f }, { 0.0f, 30.0f, -90.0f } }, { 134, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } } /* it_v_02_pencil.dat */
 };
+
 /* Mametch's thunder stick offsets, in place of its pose's (the stick grows
  * from [1] to [0]). */
 Vec g_mametchStickOffsets[2] = {

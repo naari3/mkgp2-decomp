@@ -661,6 +661,7 @@ clMapAnimManager::~clMapAnimManager() {
         buckets[i].clear();
     }
 }
+
 /* The course animations of Yoshi Island and Dino Dino Jungle (and their
  * challenges); 0 elsewhere. */
 int clMapAnimManager::LoadCupGroup(const char *name, int group, clNormal3D *model) {
@@ -792,6 +793,7 @@ void clMapAnimManager::Update() {
         }
     }
 }
+
 unsigned char clMapAnimManager::UpdateGroup(int group) {
     TaskBucket *bucket = &buckets[group];
     if (bucket->empty()) {
@@ -802,6 +804,7 @@ unsigned char clMapAnimManager::UpdateGroup(int group) {
     }
     return 1;
 }
+
 void clMapAnimManager::DrawGroup(int group) {
     TaskBucket *bucket = &buckets[group];
     if (!bucket->empty()) {
@@ -810,6 +813,7 @@ void clMapAnimManager::DrawGroup(int group) {
         }
     }
 }
+
 /* Moves every track task of the group to frame value. The range check
  * compares group with the size of that group's list rather than with the
  * 32 groups (original_bugs.md); the only callers pass group 0. */

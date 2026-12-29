@@ -79,6 +79,7 @@ int g_cardRewardRoundItems[32] = {
     ITEM_OJAMA_FRAME, ITEM_KAMEN, ITEM_USA_MIMI, ITEM_SUPER_STAR,
     ITEM_GUNYA_GUMMI, ITEM_PUMP, ITEM_BIKURI_HAKO, ITEM_MAGNET
 };
+
 /* Five items per character (CardReward_PickForCharacter). */
 int g_cardRewardCharaItems[65] = {
     /* CHARA_MARIO */ ITEM_HAMMER_M, ITEM_BLOCK_M, ITEM_SPECIAL_COIN_M, ITEM_FIRE_BALL_M, ITEM_WANWAN,
@@ -98,6 +99,7 @@ int g_cardRewardCharaItems[65] = {
 static int specialItems[4] = {
     ITEM_BANANA_TRAIN, ITEM_NEZUMI_BAKUDAN, ITEM_HANDLE_KIN, ITEM_DOKU_BANANA_HOU_2
 };
+
 /* The cup (CupId) and round that unlock each special item. */
 static int specialRows[4] = {
     2, 4, 4, 5
@@ -105,6 +107,7 @@ static int specialRows[4] = {
 static int specialCols[4] = {
     2, 1, 3, 1
 };
+
 /* Drawn from instead of the round items from round 5 on (g_roundIndex >= ROUND_INDEX_URA_FIRST). */
 int g_cardRewardLateRoundItems[14] = {
     ITEM_TRIPLE_SHELL, ITEM_TRIPLE_BANANA, ITEM_TRIPLE_TARAI, ITEM_TRIPLE_ENMAKU,
@@ -112,6 +115,7 @@ int g_cardRewardLateRoundItems[14] = {
     ITEM_TRIPLE_HARISENBON, ITEM_TRIPLE_RAKUGAKI_PEN, ITEM_TRIPLE_TATUMAKI, ITEM_TRIPLE_KURO_KOURA,
     ITEM_WARAI_BUKURO, ITEM_JIGEN_BAKUDAN_BIG
 };
+
 /* The pickers' own copy of the round items, then the lists they draw from. */
 static int sPickerRoundItems[32] = {
     ITEM_AMA_GUMO, ITEM_RAI_UN, ITEM_ONCHI_SPEAKER, ITEM_KLAXON,

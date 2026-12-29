@@ -69,9 +69,11 @@ static inline void CardDrawLine(const CardTextLine &line) {
     TexMgr_DrawText_Format(line.x, line.y, line.font,
         line.r, line.g, line.b, line.a, line.format);
 }
+
 static inline void DrawSteerLine(int line) {
     CardDrawLine(g_steerCheckerLines[line][isEnglishVersion()]);
 }
+
 static inline void CardDrawFrame() {
     ResCtrl rc;
     rc.mode = RESCTRL_TEV_COLOR;
@@ -80,9 +82,11 @@ static inline void CardDrawFrame() {
     rc.SetColor(0xFFFFFF7F);
     rc.DrawOnce(7);
 }
+
 static inline void DrawButtonLine(int line) {
     CardDrawLine(g_buttonCheckerLines[line][isEnglishVersion()]);
 }
+
 static inline void DrawCameraLine(int line) {
     CardDrawLine(g_cameraCheckerTexts[line][isEnglishVersion()]);
 }

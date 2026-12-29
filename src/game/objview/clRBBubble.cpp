@@ -143,6 +143,7 @@ inline BubbleParticle *clRBBubble::FreeParticle() {
     }
     return 0;
 }
+
 /* Each live bubble rises at its speed and sways from side to side; it fades
  * out between its type's fade start and end ages, then is freed. */
 inline void clRBBubble::UpdateParticles() {
@@ -165,6 +166,7 @@ inline void clRBBubble::UpdateParticles() {
         }
     }
 }
+
 /* Each vent within 1500 units of the camera releases a bubble of a random
  * size every 10 frames, then rests 60 frames after 15. Its speed, scale
  * and sway vary by up to 10 percent from the size's. Sound 0x38 plays

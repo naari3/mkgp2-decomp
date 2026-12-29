@@ -149,6 +149,7 @@ const int g_mgCoinDK[6] = {
     1,
     1
 };
+
 /* The KP rows are read through g_miniGameCoinTables as CoinTable::byCount. */
 const int g_mgCoinKP_cc0h0[4] = {
     3, 6, 9, 15
@@ -324,6 +325,7 @@ const void *g_miniGameCardCourseData[8][3][2] = {
         { &g_mgCardDN[4], &g_mgCardDN[5] }
     }
 };
+
 /* Coin step tables, {threshold, coins} pairs ending in a {-1, -1} sentinel,
  * reached through g_miniGameCoinTables. The four groups A-D hold six copies
  * each of the same thresholds. */
@@ -435,6 +437,7 @@ const void *g_miniGameCourseData[8][3][2] = {
         { &g_mgCourseDN[4], &g_mgCourseDN[5] },
     },
 };
+
 /* The course row of the mini-game tables for the current cup (ura cups
  * 9.. share the rows of cups 1..). */
 static int course_index() {
@@ -575,6 +578,7 @@ static int CupIndexOf(int cup) {
     ToCupRankColumn(cup);
     return cup;
 }
+
 /* The same index, taken from where the cup is stored. The pointer is const
  * itself, which keeps this read apart from the caller's own reads of the
  * cup. */
@@ -587,11 +591,13 @@ static int CupIndexAt(const int *const cup) {
     }
     return idx;
 }
+
 static void CheckCard(int round, int cc, int cup) {
     if (cup >= 0 && round >= 0 && cc >= 0) {
         IsCardPlayAvailable();
     }
 }
+
 /* Records the challenge's result on the card: a cleared challenge marks the
  * cup cleared, returning 1 when it already was, and checks the card; a
  * failed one records the attempt. Also tells the round result whether the

@@ -28,6 +28,7 @@ static const int sItemPoolNamco[5] = {
     ITEM_POWER_ESA, ITEM_PIKOPIKO_HAMMER, ITEM_RARRY_X, ITEM_FAIRY,
     ITEM_BOSS_GARAGA,
 };
+
 /* Alias item ids (g_itemAliasTable's third column), nearly all of them the
  * aliases of the normal pool's items in that pool's order (the first is
  * RARRY_X's alias; 0x9F and 0x5E are plain ids). The six-entry table below
@@ -50,6 +51,7 @@ static const int sItemPoolTripleB[6] = {
     ITEM_TRIPLE_GABYOU, ITEM_TRIPLE_KAKUKAKU_TIYA, ITEM_TRIPLE_HARISENBON, ITEM_TRIPLE_TATUMAKI,
     ITEM_TRIPLE_KURO_KOURA, ITEM_TRIPLE_RAKUGAKI_PEN,
 };
+
 /* The item pools by kind; the last list is the three gold items at the start. */
 static const struct CardPoolItemLists { int gold[3]; struct { const void *items; int count; } lists[7]; } sItemPoolLists = {
     {ITEM_GOLD_KOURA, ITEM_GOLD_BANANA, ITEM_GOLD_TARAI}, {

@@ -202,21 +202,27 @@ void clInputJAMMA::Read() {
 float clInputJAMMA::GetSteering() {
     return mSteering;
 }
+
 float clInputJAMMA::GetAccelerator() {
     return mAccelerator;
 }
+
 float clInputJAMMA::GetBrake() {
     return mBrake;
 }
+
 unsigned char clInputJAMMA::IsPressed(unsigned int mask) {
     return (mask & mPressed) != 0;
 }
+
 unsigned char clInputJAMMA::IsHeld(unsigned int mask) {
     return (mask & mHeld) != 0;
 }
+
 unsigned int clInputJAMMA::GetPressed(unsigned int mask) {
     return mPressed & mask;
 }
+
 unsigned int clInputJAMMA::GetHeld(unsigned int mask) {
     return mHeld & mask;
 }

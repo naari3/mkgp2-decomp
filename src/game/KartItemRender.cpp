@@ -524,6 +524,7 @@ HSD_Material g_kartItemFadeMaterial = {
 HSD_MObjDesc g_kartItemFadeMObjDesc = {
     0, 0x4000200D, 0, &g_kartItemFadeMaterial, 0, 0
 };
+
 /*
  * KartItem render-callback scheduling, 0x80056388..0x800566D4: the kart's
  * visual controller (KartVisual) picks the flash or fade material and

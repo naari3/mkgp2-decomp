@@ -959,6 +959,7 @@ static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, co
         ++matrix;
     }
 }
+
 /* Transforms the two quads by their two matrices. */
 static void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, FaceMtx *world, int &i, int &j) {
     FaceMtx *matrix;
@@ -979,6 +980,7 @@ static void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, Face
         ++matrix;
     }
 }
+
 /* UVs of the two quads from rect (left, top, right, bottom): the upper
  * quad from the middle line up to the top, the lower from the bottom up to
  * the middle. */
@@ -1069,6 +1071,7 @@ static void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, u32 col
         GXTexCoord1f32(uv[k * 2 + 1]);
     }
 }
+
 /* One quad in a single colour (offset is not used). */
 static void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, u32 color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -1089,6 +1092,7 @@ static void DrawPlainQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, 
         draw += 4;
     }
 }
+
 static void DrawQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
     for (i = 0; i < 2; ++i) {
         DrawFaceQuad(draw, tex, offset, 0xffffffff);
@@ -1096,6 +1100,7 @@ static void DrawQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &
         draw += 4;
     }
 }
+
 /* A matrix by its rows. The class is assumed: built by value from the local
  * `source`, it keeps that a variable of its own, the one neighbour more that
  * colours DrawPoly's `kind` ahead of `this`. */
@@ -1103,6 +1108,7 @@ struct FaceMtxRef {
     float (*rows)[4];
     FaceMtxRef(float (*matrix)[4]) : rows(matrix) {}
 };
+
 /* Transforms the overlay quads by each effect matrix raised by the rise
  * offset, then scaled and moved. */
 static void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *&alternateBase,
@@ -1133,6 +1139,7 @@ static void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const 
         alternateBase += 4;
     }
 }
+
 static void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, FaceDrawVec *offset, u32 color) {
     for (int i = 0; i < 2; ++i) {
         DrawFaceQuad(vertexBase, uvBase, offset, color);
@@ -1140,6 +1147,7 @@ static void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, FaceDrawVe
         vertexBase += 4;
     }
 }
+
 void clEFacePoly::Draw() { DrawPoly(); }
 
 /* The pen or the pencil that scribbles on the face, while it is out. */

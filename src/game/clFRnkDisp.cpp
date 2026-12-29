@@ -19,6 +19,7 @@ extern "C" const Vec2 g_faceRankHudPos[2] = {
     {64.399994f, 372.8f},
     {64.399994f, 408.2f}
 };
+
 /* Where the face moves while a reaction plays; the head of the
  * unit's .sdata2 pool (8 bytes, so a named object there, before the code's
  * literals). */
@@ -155,6 +156,7 @@ inline void clFaceRank::HideFaceRank() {
         SpriteHandle_Hide(sprites[i]);
     }
 }
+
 /* The player's face with the rank in the HUD: slides in during the countdown,
  * pops at "GO". A slide-out just hides it at once (the slide set for it is
  * never shown). */
@@ -259,6 +261,7 @@ inline unsigned char ItemEffectBus::ReactionChanged(int reaction) {
     }
     return changed;
 }
+
 /* When the player is newly struck by a face item (graffiti, Wario's nose,
  * pie, pump, Waluigi missile, giant pencil, mask) the face flies to the
  * middle of the screen (g_faceRankCenterPos), plays that reaction and flies

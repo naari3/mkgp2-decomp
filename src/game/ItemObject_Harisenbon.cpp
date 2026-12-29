@@ -209,6 +209,7 @@ enum HarisenbonThrownSubStep {
     HARISENBON_FALL = 2,    /* after 300 frames or a wall: drops and bounces */
     HARISENBON_PLANTED = 3  /* at rest with a star ring until its hit entry goes */
 };
+
 /* The steps of a harisenbon stuck to the kart it hit. */
 enum HarisenbonBoundStep {
     HARISENBON_BOUND_START = 0,

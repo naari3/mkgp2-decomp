@@ -36,6 +36,7 @@ static const int sKartSecondLevelMileage[13] = {
     2070,  /* CHARA_WALUIGI */
     2430,  /* CHARA_MAMETCH */
 };
+
 /* Weight class (0 light .. 3 heavy, by the values: Toad, Ms. Pac-Man and
  * Mametchi 0; Wario, Bowser and DK 3); the text is LANG_KART_CLASS + class. */
 static const int sCharacterWeightClass[13] = {

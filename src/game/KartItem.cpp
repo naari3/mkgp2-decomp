@@ -102,6 +102,7 @@ static const char *sSpShadowFiles[CHARA_COUNT] = {
     "waluigi_sp_shadow.dat",
     "mametch_sp_shadow.dat"
 };
+
 /* Each character's handlebar and its three tambourine parts, which take the
  * place of parts 0, 5, 10 and 15 in the WC challenge
  * (KartDriver::InitFull). */
@@ -159,6 +160,7 @@ static const char *sHandleFiles[CHARA_COUNT][4] = {
     "mametch_b_tamb_l.dat",
     "mametch_b_tamb_r.dat"
 };
+
 /* The robot driver's motion models (s_specialCharacterEntries). */
 static const char *sRoboMarioMotionFiles[49] = {
     "robo_mario_handle.dat",
@@ -215,6 +217,7 @@ static CharacterData s_specialCharacterEntries[2] = {
     { 0, "robo_mario_hyouji_b.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, sRoboMarioMotionFiles, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
     { 0, "robo_mario_hyouji_w.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, sRoboMarioMotionFiles, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
 };
+
 /* The robot driver's joint names KartDriver::InitFull looks up. */
 const char *g_jointNameInfo = "chara_robo_mario_info_null_joint";
 const char *g_jointNameHandNull = "chara_robo_mario_r_hand_null_joint";

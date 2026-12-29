@@ -210,12 +210,14 @@ static void groundedAngle(float &a) {
     while (MTXDegToRad(180.0f) <= a) a -= MTXDegToRad(360.0f);
     while (a < -MTXDegToRad(180.0f)) a += MTXDegToRad(360.0f);
 }
+
 /* The same for a value built in place. */
 static float groundedAngleOf(float a) { groundedAngle(a); return a; }
 static float groundedTargetSpeed(float angle, float maximum, float minimum) {
     float range = (maximum - minimum) / 45.0f;
     return range * (45.0f - angle) + minimum;
 }
+
 /* The singleton accessor keeps its null fallback in the target. */
 void clEnemyRunInterface::GroundedMovement() {
     if (cooldown>0) --cooldown;
@@ -581,22 +583,27 @@ struct RivalAvoidanceCandidate {
     }
     ~RivalAvoidanceCandidate() {}
 };
+
 inline float Waypoint::SegmentYaw(const Waypoint *b) const {
     float angle = atan2f(b->x - x, b->z - z);
     return angle;
 }
+
 static float reduceRivalAngle(float angle, float bound, float turn) {
     while (bound <= angle) angle -= turn;
     return angle;
 }
+
 static float raiseRivalAngle(float angle, float bound, float turn) {
     while (angle < bound) angle += turn;
     return angle;
 }
+
 static float normalizeRivalAngle(float angle) {
     angle = reduceRivalAngle(angle, MTXDegToRad(180.0f), MTXDegToRad(360.0f));
     return raiseRivalAngle(angle,MTXDegToRad(-180.0f),MTXDegToRad(360.0f));
 }
+
 /* The nearest kart, if it is within g_enemyAvoidAngle of this kart's heading. */
 inline unsigned char clEnemyRunInterface::FindRival(RivalAvoidanceCandidate &candidate) {
     AIPairRecord *tracking = &g_aiPairRecords[kartId];
@@ -624,6 +631,7 @@ struct RivalProbeOffset {
     RivalProbeOffset(float distance, float sine, float cosine)
         : x(distance * sine), z(distance * cosine) {}
 };
+
 /* The steering that takes a computer kart round the kart in front (squared
  * distance 192 to 270000), stronger the closer it is. A kart well off to one
  * side is passed on the other; for one straight ahead, walls are probed 1000 to
@@ -1128,6 +1136,7 @@ void clEnemyRunInterface::StartSpin() {
 float clEnemyRunInterface::CalcSteering(float) {
     return 0.0f;
 }
+
 /* clEnemyRunInterface::RenewLine: renew the enemy-run path line from the current position and
  * dump it. Its format strings close the TU's .rodata, after the tables at the
  * top of the file and the local vector initialisers. */
@@ -1182,6 +1191,7 @@ void clEnemyRunInterface::PickStartDash() {
 void clEnemyRunInterface::SetAccel(unsigned char value) {
     active = value;
 }
+
 void clEnemyRunInterface::SetBrake(unsigned char value) {
     enabled = value;
 }
@@ -1219,6 +1229,7 @@ void clEnemyRunInterface::SetSpeedImmediate(float minSpeed, float maxSpeed) {
     maximumSpeed = maxSpeed;
     targetMaximumSpeed = maxSpeed;
 }
+
 void clEnemyRunInterface::SetYawBias(float v) { yawBias = v; }
 void clEnemyRunInterface::SetTurnStep(float v) { turnStep = v; }
 void clEnemyRunInterface::SetGrounded(unsigned char v) { grounded = v; }
@@ -1228,10 +1239,12 @@ void clEnemyRunInterface::SetPosition(float *pos) {
     p->y = pos[1];
     p->z = pos[2];
 }
+
 void clEnemyRunInterface::AddYaw(float v) {
     yaw += v;
     matrixYaw += v;
 }
+
 void clEnemyRunInterface::SetYaw(float v) { yaw = v; }
 void clEnemyRunInterface::SetMatrixYaw(float v) { matrixYaw = v; }
 void clEnemyRunInterface::SetCollidedObject(CollisionObject *obj) { collidedObject = obj; }
@@ -1243,6 +1256,7 @@ void clEnemyRunInterface::SetItemBoost(unsigned char flag) {
         itemBoost = 0;
     }
 }
+
 void clEnemyRunInterface::SetScale(float v) { scale = v; }
 void clEnemyRunInterface::AddPush(const float *v) {
     Vec3c *p = &collision;
@@ -1250,6 +1264,7 @@ void clEnemyRunInterface::AddPush(const float *v) {
     p->y += v[1];
     p->z += v[2];
 }
+
 void clEnemyRunInterface::SetWarped(unsigned char v) { warped = v; }
 int clEnemyRunInterface::IsColliding() {
     int result = 0;
@@ -1258,6 +1273,7 @@ int clEnemyRunInterface::IsColliding() {
     }
     return result;
 }
+
 CollisionObject *clEnemyRunInterface::GetCollidedObject() { return collidedObject; }
 KartDriver *clEnemyRunInterface::GetCollidedKart() { return collidedKart; }
 Vec3c *clEnemyRunInterface::GetPositionPtr() { return &position; }

@@ -36,6 +36,7 @@ enum ZoneObjectKind {
     ZONEOBJ_MODEL = 0, /* a model file of its own (filename), loaded once per name */
     ZONEOBJ_JOINT = 1  /* a joint of the course model (jointName), shown or hidden */
 };
+
 /* CourseZone::kind. */
 enum CourseZoneKind {
     ZONE_END = -1,
@@ -189,6 +190,7 @@ static ZoneObject g_zoneObjects_YIA_balloon_to_gearB_b_2[] = {
     { ZONEOBJ_MODEL, -1, -1, "YIA_gearB_b.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_END, -1, -1, 0, 0 }
 };
+
 /* ZoneObject lists (first word: kind, variant and the 16-bit slot) and
  * CourseZone tables */
 static ZoneObject g_zoneObjects_YIA_balloon_to_booB_c[] = {
@@ -391,6 +393,7 @@ static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a_4[] = {
     { ZONEOBJ_MODEL, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
     { ZONEOBJ_END, -1, -1, 0, 0 }
 };
+
 /* ZoneObject lists (first word: kind, variant and the 16-bit slot) and
  * CourseZone tables */
 static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a[] = {

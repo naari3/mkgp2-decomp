@@ -101,6 +101,7 @@ inline void clKPThunder::ApplyTransform(HSD_JObj *j) {
     Model_MatchJoint(thunder, j);
     Model_MatchJoint(volcano, j);
 }
+
 /* Draws each strike in view at its point: two of the four bolt joints
  * (picked by the point's index) fade out after 5 and 10 frames, and the
  * volcano glow follows the brighter one. */

@@ -83,6 +83,7 @@ Vec g_usaMimiEarsOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f },
     { 0.0f, 1.7f, -1.0f }
 };
+
 /* key frame times, ended by -1 (ANIMTRACK_KEYS) */
 int g_twinOverlayAnimA_track0[5] = {
     0, 2, 150, 210, -1
@@ -103,6 +104,7 @@ AnimEntry g_twinOverlayAnimA[5] = {
     { ANIMTRACK_VALUE, { 0, 0, 0 }, &g_twinOverlayAnimA_track11 },
     { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
+
 /* key frame times, ended by -1 (ANIMTRACK_KEYS) */
 int g_twinOverlayAnimB_track0[4] = {
     0, 7, 210, -1
@@ -113,6 +115,7 @@ float g_twinOverlayAnimB_track8[3] = {
 float g_twinOverlayAnimB_track9[3] = {
     0.1f, 1.0f, 2.0f
 };
+
 /* key frame times, ended by -1 (ANIMTRACK_KEYS) */
 int g_twinOverlayAnimB_track0b[4] = {
     0, 150, 210, -1
@@ -145,6 +148,7 @@ void Item_CharaPop_Part_Update(ItemObject *self);
 struct TwinOffsets {
     Vec v[3];
 };
+
 /* state.h leaves it out: the GX enum header does not go with every unit that
  * includes state.h (clCSSceneTest.cpp). */
 extern "C" void HSD_StateSetCullMode(GXCullMode mode);
@@ -178,6 +182,7 @@ static unsigned char SpriteFx_SetupGX() {
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
     return 1;
 }
+
 /* A 640x480 screen position to the point in front of the course camera. */
 static void ScreenToWorld(Vec *out, Vec screen) {
     Vec v;
@@ -187,6 +192,7 @@ static void ScreenToWorld(Vec *out, Vec screen) {
     PSMTXMultVec(g_courseScene3D->GetInvViewMatrix(), &v, &v);
     Vec3_Copy(out, &v);
 }
+
 /* A carrot's matrix: scaled down and turned to face the camera. */
 static void Carrot_Billboard(float m[4][4]) {
     Vec eye, at;
@@ -254,6 +260,7 @@ static int Ribbon_GetKind(int id) {
         return 2;
     }
 }
+
 /*
  * ParticleBurst @ 0x800B4164..0x800B4804.
  *
@@ -274,6 +281,7 @@ struct BurstParticle {
     signed char delay; /* 0x1C */
     signed char dead;  /* 0x1D */
 };
+
 /* Defined below. */
 void Effect_ParticleBurst_Draw(DrawEffect *self);
 /* The first half of the particles is drawn in front, the second behind. */
@@ -1329,6 +1337,7 @@ static void Camera_GetBillboardAngles(float *pitch, float *yaw) {
     *pitch = Vec3_PitchTo(&at, &eye);
     *yaw = Vec3_HorizontalYawTo(&at, &eye);
 }
+
 /* Draws the drip model twice, at the first two g_twinSpriteOffsets screen
  * points (the second turned round), facing the camera, sized and faded by
  * the overlay animation and the effect's level. */

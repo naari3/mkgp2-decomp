@@ -650,6 +650,7 @@ void Draw2D_TimeAlpha(int layer, unsigned int flags, float x, float y, float alp
                            digits[3], digits[2], digits[1], digits[0]);
     }
 }
+
 /* Draw2D_TimeF0 in font 1 in colour. */
 void Draw2D_TimeRGBA(int layer, unsigned int flags, float x, float y, float red, float green, float blue,
                      float alpha, float time) {
@@ -678,6 +679,7 @@ void Draw2D_TimeRGBA(int layer, unsigned int flags, float x, float y, float red,
                           digits[4], digits[3], digits[2], digits[1], digits[0]);
     }
 }
+
 /* Draw2D_TimeF0 in font 1, scaled. */
 void Draw2D_TimeScaled(int layer, unsigned int flags, float x, float y, float sx, float sy, float time) {
     TimeDigits init = { 0 };

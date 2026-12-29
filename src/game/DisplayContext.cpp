@@ -15,6 +15,7 @@ DisplayContext *g_displayContext;
 static const unsigned short sDebugColors[] = {
     0x000F, 0x00FF, 0x0F0F, 0x0FFF, 0xF00F, 0xF0FF, 0xFF0F, 0xFFFF, 0x888F
 };
+
 /* Glyph vertices: s16 position, a colour index into sDebugColors, s16
  * texture coordinates. */
 static const GXVtxDescList sDebugVtxDesc[] = {

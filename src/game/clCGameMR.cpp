@@ -150,6 +150,7 @@ static const JointSetDesc s_jointSets[3] = {
     { "MH_challenge_monte.dat", "MH_challenge_monte_set.dat", g_monteJointNames, 6 },
     { "MH_challenge_poihana.dat", "MH_challenge_poihana_set.dat", g_poihanaJointNames, 8 },
 };
+
 /* The four checkpoint lines the ball has to cross in order (end points). */
 extern "C" const Vec g_suikaBallCheckpoints[4][2] = {
     { { 1603.87f, 0.0f, 875.05f }, { 1659.19f, 0.0f, 958.76f } },
@@ -237,6 +238,7 @@ struct GoalLineSet {
     }
     bool UpdateGates(Vec *pos);
 };
+
 inline float GoalSegment::Side(Vec *pos) {
     Vec rel;
     PSVECSubtract(pos, &p0, &rel);

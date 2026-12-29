@@ -25,6 +25,7 @@ clPCFruit::~clPCFruit() {
     }
     DebugPrintf(" DeleteMapEffect : clPCFruit\n");
 }
+
 void clPCFruit::Update() {
     if (model == 0 || joint == 0) {
         return;
@@ -33,6 +34,7 @@ void clPCFruit::Update() {
         HSD_JObjAddRotationY(jobj, MTXDegToRad(2.0f));
     }
 }
+
 /* Draws each fruit joint within view (radius 200). */
 void clPCFruit::Draw() {
     Vec v;

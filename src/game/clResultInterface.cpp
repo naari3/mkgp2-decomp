@@ -27,6 +27,7 @@ struct RaceHudScene : clSceneInterface, FlowSceneHost {
     RaceHudScene();
     virtual ~RaceHudScene();
 };
+
 static inline void CreateHudInput() {
     new clMenuInput;
 }
@@ -51,6 +52,7 @@ clResultInterface::~clResultInterface() {
     FlashFx_Destroy();
     ItemDisplay_Destroy();
 }
+
 /* Runs the current child scene, entering the next one from Leave's choice;
  * a card eject request cuts in and takes over (RESULT_CARD_EJECT). */
 void clResultInterface::Update() {
@@ -84,6 +86,7 @@ void clResultInterface::Update() {
         clButtonLamp::GetInstance()->Update();
     }
 }
+
 /* The backdrop, the current result scene, the item roulette, the timer,
  * the queued scenes, then sprites and models layer by layer. */
 void clResultInterface::Draw() {

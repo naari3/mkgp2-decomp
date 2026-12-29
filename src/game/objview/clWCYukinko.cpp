@@ -154,6 +154,7 @@ static void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     p->velocity.y = 2.0f * NextRand64(o->velocityIndex) - 1.0f;
     p->velocity.z = 10.0f;
 }
+
 /* A live particle moves along its spirit's axes and grows; it slows by 0.2 a
  * frame, fades out below 5 and is freed when it stops. */
 inline void YukinkoParticle::UpdateParticle() {
@@ -171,6 +172,7 @@ inline void YukinkoParticle::UpdateParticle() {
         }
     }
 }
+
 /* Scrolls each spirit's texture, and while the camera is within 1500 units
  * blows a particle from its mouth every 2-7 frames. Sound 0x2D loops at the
  * nearest spirit. Then the 60 particles move on. */

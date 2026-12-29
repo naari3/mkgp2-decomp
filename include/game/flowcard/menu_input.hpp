@@ -20,6 +20,7 @@ static inline int InputDir() {
     int d = GetInput()->dir;
     return d;
 }
+
 static inline int InputHeld() {
     int h = GetInput()->held;
     return h;

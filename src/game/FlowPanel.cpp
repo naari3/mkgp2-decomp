@@ -31,6 +31,7 @@ struct TextManager;
 static inline FlowPanelOffset operator+(const FlowPanelOffset &a, const FlowPanelOffset &b) {
     FlowPanelOffset r; r.x = a.x + b.x; r.y = a.y + b.y; return r;
 }
+
 static inline void PanelSetSpritePos(Sprite *s, const FlowPanelOffset &p) { s->x=p.x; s->y=p.y; }
 static inline void PanelShowIconAt(ResCtrl *icon, const FlowPanelOffset &p) { icon->flag=1; icon->x=p.x; icon->y=p.y; icon->z=1.0f; }
 extern "C" {
@@ -136,6 +137,7 @@ inline void FlowPanel::ClosePanel() {
         UiSE_PanelClose();
     }
 }
+
 /* OPENING: the backdrop and texts fade in while the frame opens. OPEN: an
  * autoClose panel closes after 180 frames or a press. CLOSING: fades out,
  * then opens the queued message if there is one. */
@@ -305,6 +307,7 @@ static const FlowPanelEntry sPanelTextsEN[32] = {
     {{-1, 0x1D00}, {"Please call an attendant.", "Card writer error.", " "}, 0, FLOWPANEL_ICON_SIDES},
     {{-1, 0x1D00}, {"Please call an attendant.", "Please confirm card", "R/W connections."}, 0, FLOWPANEL_ICON_SIDES},
 };
+
 /* The panel layout: the panel position, then the text and icon offsets. */
 extern "C" const FlowPanelOffset g_flowPanelOffsets[10] = {
     { 320.0f, 230.0f },
@@ -321,6 +324,7 @@ extern "C" const FlowPanelOffset g_flowPanelOffsets[10] = {
 extern "C" FlowPanelEntry *g_flowPanelTexts[2] = {
     (FlowPanelEntry *)sPanelTextsJP, (FlowPanelEntry *)sPanelTextsEN
 };
+
 /* Opens message kind (FLOWMSG_*) in the cabinet's language; the English
  * renewal notice is set smaller. */
 void FlowPanel::SetLayout(int kind) {

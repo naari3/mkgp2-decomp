@@ -115,6 +115,7 @@ static const short rankingScreenParams[4][3] = {
     { 6898, 6902, 3110 },
     { 6899, 6903, 3111 },
 };
+
 /* `const` on the result is needed: it decides the registers of the
  * clPlayerPlate constructor. */
 static inline const short RankingScreenAnim(int screen, int index) {
@@ -151,6 +152,7 @@ static inline const char *RankingCharacterName(int character) {
     }
     return characterNamesRoman[character];
 }
+
 static inline int RankingNameOffset(void) {
     if (isEnglishVersion() == 0) {
         return 12;
