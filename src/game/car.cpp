@@ -901,8 +901,8 @@ void clCarObject::SetWheelPosition(float offset) { /* 0x8004F1CC size:0x6C */
 /* The steering wheel feedback (StrPcb) follows only a human kart. */
 void clCarObject::ResetWheel() { /* 0x8004F174 size:0x58 */
     if (isPlayer) {
-        StrPcb_GetInstance()->SetForceLevel(0x28);
-        StrPcb_GetInstance()->SetDamperLevel(0x1e);
+        StrPcb_GetInstance()->SetForceLevel(40);
+        StrPcb_GetInstance()->SetDamperLevel(30);
         StrPcb_GetInstance()->SetPositionOffset(0);
         StrPcb_GetInstance()->SetVibrationLevel(0);
     }
@@ -1013,7 +1013,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
         kartSlot, GetKartParamBlock(character, ccClass, kartType, pathId), audio.get(), x, y, z)),
     driver(new(__FILE__, 386)
                KartDriver(kartSlot, character, worldMatrix, GetKartStartSlot(kartSlot), 0, type)),
-    input(new(__FILE__, 387) InputCmd(0x3c)),
+    input(new(__FILE__, 387) InputCmd(60)),
     visual(new(__FILE__, 388) KartVisual(1, driver.get(), x, 0.0f, character, isPlayer, y)),
     camera(new(__FILE__, 389) clPlayCamera(character, type, GetKartStartSlot(kartSlot), movement.get(),
                                               player, camArg, 0, z)),
