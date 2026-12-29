@@ -505,7 +505,7 @@ void KartFx_TipFire_Update(DrawEffect *self)
         self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
         self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.0f);
-        Vec2_RotateY(&self->vel, &self->vel, 3.141592f);
+        Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f));
         float pitch = ItemStarAura_GetPitch(self->work.driver);
         if (0.0f != pitch) {
             Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(pitch));
@@ -1551,7 +1551,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
         self->slot.BindResource(FXMODEL_PLATE_WATERRING);
         self->slot.SetMatrixSourceEnabled(1);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.0f);
-        Vec2_RotateY(&self->vel, &self->vel, 3.141592f);
+        Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f));
         Mtx44_TransformVec3(&self->vel, kart, self->vel);
         Vec3_Subtract_DestFirst(&self->vel, &self->vel, &origin);
         self->slot.alpha = 1.0f;
@@ -1834,7 +1834,7 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
     if (self->slot.visible && self->work.driver != 0) {
         Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
         Matrix4_Identity(rot);
-        Matrix4_PreMultiplyRotY(3.141592f, rot, rot);
+        Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), rot, rot);
         Matrix4_Multiply(root, rot, root);
         FollowMatrix(self, root);
     }
@@ -1927,7 +1927,7 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
     self->scale = 0.4f * self->work.driver->GetBoostFxSizeFactor();
     sx = self->scale;
     {
-        float s = sinf(3.141592f * self->work.streak.t);
+        float s = sinf(DEG_TO_RAD(180.0f) * self->work.streak.t);
         float sy = self->work.streak.height * (4.0f * (self->scale * ((1.0f + s) / 2.0f)));
         if (self->variant != 0) {
             sy *= 0.5f;
@@ -2041,7 +2041,7 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
         off.z = -8.0f * self->work.trail.charScale;
         Matrix4_Copy(m, root);
         Matrix4_Identity(t);
-        Matrix4_PreMultiplyRotY(3.141592f, t, t);
+        Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), t, t);
         Mtx44_Translate(t, t, off);
         Matrix4_Multiply(m, t, m);
         Matrix4_Identity(t);
@@ -2137,7 +2137,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     if (1.0f < self->work.ray.t) { self->Free(); return; }
     Matrix4_Identity(matrix);
     Mtx44_Scale_PerAxis(matrix, matrix, 2.0f * self->scale, 2.0f * self->scale, self->scale);
-    Matrix4_PreMultiplyRotY(3.141592f, matrix, matrix);
+    Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), matrix, matrix);
     Matrix4_PreMultiplyRotX(DEG_TO_RAD(90.0f), matrix, matrix);
     Matrix4_PreMultiplyRotX(self->rot.x, matrix, matrix);
     Matrix4_PreMultiplyRotZ(self->rot.z, matrix, matrix);
@@ -3547,7 +3547,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
  * ITEMFX_KAKUKAKU_TIYA, spins at a random rate and drives both children each
  * frame. */
 
-const PhaseTable g_wheelSpawnPhases = { { 0.0f, DEG_TO_RAD(270.0f), DEG_TO_RAD(90.0f), 3.141592f } };
+const PhaseTable g_wheelSpawnPhases = { { 0.0f, DEG_TO_RAD(270.0f), DEG_TO_RAD(90.0f), DEG_TO_RAD(180.0f) } };
 
 void Effect_KakukakuSpawner_Update(DrawEffect *self)
 {

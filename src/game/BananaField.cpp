@@ -165,7 +165,7 @@ BananaField::BananaField(int course) {
     hit = 0;
     model = new clNormal3D("it_a_01_banana.dat", 1);
     model->SetJObjScaleXYZ(2.5f, 2.5f, 2.5f);
-    model->SetJObjRotationY(3.141592f);
+    model->SetJObjRotationY(DEG_TO_RAD(180.0f));
     model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     model->SetAnimFrame(153.0f);
     model->Exec();

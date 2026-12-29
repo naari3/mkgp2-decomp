@@ -204,7 +204,7 @@ int clFlowKart::Update() {
     case STATE_OPEN:
         if (frame == 1) {
             sprites[0] = new Sprite(0x16A, 1, 240.0f, 312.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-            sprites[1] = new Sprite(0x9C, 1, 305.0f, 260.0f, 1.0f, 1.0f, 3.1415927f, 1.0f);
+            sprites[1] = new Sprite(0x9C, 1, 305.0f, 260.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f);
             sprites[2] = new Sprite(0x9C, 1, 556.0f, 260.0f, 1.0f, 1.0f, 0.0f, 1.0f);
             UpdateDisplay(g_characterId);
             FlowTimer_Set(timeLeft);

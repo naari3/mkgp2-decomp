@@ -272,7 +272,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     if (e != 0) {
         if (blocked) {
             Vec3_Copy(&e->pos, &hit);
-            e->rot.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&nrm));
+            e->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&nrm));
             e->scale = reach / dist;
             if (e->scale < 0.2f) {
                 e->scale = 0.2f;

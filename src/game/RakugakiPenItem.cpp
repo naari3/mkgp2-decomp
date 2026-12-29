@@ -242,7 +242,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             DrawEffect *effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &item->position);
-                Vec3_Set(&effect->rot, 0.0f, 3.141592f + work->u14.angle, 0.0f);
+                Vec3_Set(&effect->rot, 0.0f, DEG_TO_RAD(180.0f) + work->u14.angle, 0.0f);
             }
             Item_React(item, ITEM_REACT_WALL);
             return;
@@ -411,7 +411,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, KARTJOINT_HEAD));
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y =
-            Angle_Wrap(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
+            Angle_Wrap(RakugakiPenItem_Add(0.0f, DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(orientation)));
         item->EaseScale(0.8f * work->target->GetItemSizeFactor());
         if (item->subStep == RAKUGAKI_SCRIBBLE && work->timers[1] == 0) {
             Item_SpawnHitBurstParticles(item, work, 3, 0.0f);

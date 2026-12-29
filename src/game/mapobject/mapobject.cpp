@@ -543,7 +543,7 @@ static const ModelDef sDefs_pac_jr_2[2] = {
     { 0, MODEL_POS_ROT, 26.0f, 60.0f, 0xC, &sPlace_pac_jr, 0x2 },
     { 0, MODEL_END },
 };
-static const ModelParam sPlace_pac_turi = { { -85.0f, -5.0f, -3256.0f }, 0.0f, 3.1415927f, 0.0f };
+static const ModelParam sPlace_pac_turi = { { -85.0f, -5.0f, -3256.0f }, 0.0f, MTXDegToRad(180.0f), 0.0f };
 static const ModelDef sDefs_pac_turi[2] = {
     { 0, MODEL_POS_ROT, 50.0f, 120.0f, 0x4, &sPlace_pac_turi, -1 },
     { 0, MODEL_END },
@@ -760,7 +760,7 @@ static const ModelEntry sCup4Course3LongReverse[9] = {
 };
 static const ModelParam sPlace_KPC_d_pacn = { { 1104.0f, 0.0f, 1910.0f }, 0.0f, 0.0f, 0.0f };
 static const ModelParam sPlace_KPC_d_pacn_2 = { { 885.0f, 0.0f, 1910.0f }, 0.0f, 0.0f, 0.0f };
-static const ModelParam sPlace_KPC_d_pacn_3 = { { 1000.0f, 0.0f, 2282.0f }, 0.0f, 3.1415927f, 0.0f };
+static const ModelParam sPlace_KPC_d_pacn_3 = { { 1000.0f, 0.0f, 2282.0f }, 0.0f, MTXDegToRad(180.0f), 0.0f };
 static const ModelParam sPlace_KPC_d_pacn_2_2 = { { 994.0f, 0.0f, -3304.0f }, 0.0f, MTXDegToRad(-80.0f), 0.0f };
 static const ModelParam sPlace_KPC_d_pacn_2_3 = { { 672.0f, 0.0f, -3260.5f }, 0.0f, MTXDegToRad(95.5f), 0.0f };
 static const ModelDef sDefs_KPC_d_pacn[4] = {
@@ -783,9 +783,9 @@ static const ModelParam sPlace_KPC_g_pacn_2_4 = { { 675.0f, 82.0f, 2204.0f }, 0.
 static const ModelParam sPlace_KPC_g_pacn_3_2 = { { 769.0f, 79.0f, -3433.0f }, 0.0f, 0.0f, 0.0f };
 static const ModelParam sPlace_KPC_g_pacn_3_3 = { { 867.0f, 88.0f, -3433.0f }, 0.0f, 0.0f, 0.0f };
 static const ModelParam sPlace_KPC_g_pacn_3_4 = { { 910.0f, 78.0f, -3433.0f }, 0.0f, 0.0f, 0.0f };
-static const ModelParam sPlace_KPC_g_pacn_4 = { { 910.0f, 78.0f, -3460.0f }, 0.0f, 3.1415927f, 0.0f };
-static const ModelParam sPlace_KPC_g_pacn_4_2 = { { 853.0f, 94.0f, -3460.0f }, 0.0f, 3.1415927f, 0.0f };
-static const ModelParam sPlace_KPC_g_pacn_4_3 = { { 780.0f, 81.0f, -3460.0f }, 0.0f, 3.1415927f, 0.0f };
+static const ModelParam sPlace_KPC_g_pacn_4 = { { 910.0f, 78.0f, -3460.0f }, 0.0f, MTXDegToRad(180.0f), 0.0f };
+static const ModelParam sPlace_KPC_g_pacn_4_2 = { { 853.0f, 94.0f, -3460.0f }, 0.0f, MTXDegToRad(180.0f), 0.0f };
+static const ModelParam sPlace_KPC_g_pacn_4_3 = { { 780.0f, 81.0f, -3460.0f }, 0.0f, MTXDegToRad(180.0f), 0.0f };
 static const ModelDef sDefs_KPC_g_pacn[4] = {
     { "KPC_chara_KPC_g_pacn_red_joint", MODEL_POS_ROT, 40.0f, 60.0f, 0x1, &sPlace_KPC_g_pacn, -1 },
     { "KPC_chara_KPC_g_pacn_gr_joint", MODEL_POS_ROT, 40.0f, 60.0f, 0x1, &sPlace_KPC_g_pacn_2, -1 },
@@ -956,7 +956,7 @@ static const ModelDef sDefs_RBA_anim_al_r[12] = {
     { "RBA_anim_la_r_waterfall_e_joint", MODEL_PLAIN, 500.0f, 360.0f, 0x1, 0, 0x3FE },
     { 0, MODEL_END },
 };
-static const ModelParam sPlace_obj_geso = { { -5148.41f, -1994.93f, 1852.05f }, 0.0f, 3.1415927f, 0.0f };
+static const ModelParam sPlace_obj_geso = { { -5148.41f, -1994.93f, 1852.05f }, 0.0f, MTXDegToRad(180.0f), 0.0f };
 static const ModelParam sPlace_obj_geso_2 = { { -1690.64f, -2460.75f, 2915.615f }, 0.0f, MTXDegToRad(120.0f), 0.0f };
 static const ModelParam sPlace_obj_geso_3 = { { -7203.06f, -2678.26f, 5456.027f }, 0.0f, 0.0f, 0.0f };
 static const ModelParam sPlace_obj_geso_2_2 = { { -3830.04f, -1173.05f, 1667.792f }, 0.0f, MTXDegToRad(-60.0f), 0.0f };
@@ -1008,7 +1008,7 @@ static const ModelParam sPlace_obj_utubo_2 = { { -4598.34f, 103.9875f, 178.5016f
 static const ModelParam sPlace_obj_utubo_unused = { { -3447.12f, -2573.62f, 3433.146f }, -0.39673254f, -2.0587728f, 0.42558283f };
 static const ModelParam sPlace_obj_utubo_unused_2 = { { -5086.0f, -2564.47f, 3663.878f }, -3.1559217f, -3.9062562f, 3.1378732f };
 static const ModelParam sPlace_obj_utubo_2_2 = { { -3532.29f, -3123.44f, -1516.24f }, 0.019062487f, 0.80928123f, 0.12202469f };
-static const ModelParam sPlace_obj_utubo_2_3 = { { -2793.44f, -3053.88f, 15.4991f }, -3.1559217f, -1.1262627f, 3.1415927f };
+static const ModelParam sPlace_obj_utubo_2_3 = { { -2793.44f, -3053.88f, 15.4991f }, -3.1559217f, -1.1262627f, MTXDegToRad(180.0f) };
 static const ModelDef sDefs_obj_utubo[3] = {
     { "obj_utubo_joint", MODEL_POS_ROT, 800.0f, 120.0f, 0x1, &sPlace_obj_utubo, 0xE },
     { "obj_utubo_joint", MODEL_POS_ROT, 800.0f, 120.0f, 0x1, &sPlace_obj_utubo_2, 0xE },

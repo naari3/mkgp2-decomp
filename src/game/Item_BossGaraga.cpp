@@ -387,7 +387,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
                 Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartPos);
                 Vec3_Set(&sub->vel, 0.0f, 1.0f, 1.0f);
-                Vec2_RotateY(&sub->vel, &sub->vel, Angle_Wrap(3.141592f + self->rotation.y));
+                Vec2_RotateY(&sub->vel, &sub->vel, Angle_Wrap(DEG_TO_RAD(180.0f) + self->rotation.y));
                 self->step = ITEM_CLING_KNOCKED_OFF;
                 self->subStep = 0;
                 return;

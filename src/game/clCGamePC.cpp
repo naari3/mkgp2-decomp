@@ -495,7 +495,7 @@ inline void BiribiriObstacles::DrawObstacles() {
         int model = g_biribiriObstacles[i].model;
         float yaw = g_biribiriObstacles[i].yaw;
         if (model != 0) {
-            yaw += 3.141592f;
+            yaw += DEG_TO_RAD(180.0f);
         }
         this->model[model]->SetJObjPositionVec(&obstacles[i].a);
         this->model[model]->SetJObjRotationY(yaw);

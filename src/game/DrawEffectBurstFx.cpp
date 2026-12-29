@@ -317,7 +317,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
             Vec3_Set(&self->slot.color, 0.6f, 0.6f, 0.7f);
             self->work.sparkle.base = Rand_RangeFloat(1.5f, 2.5f);
             Vec3_Set(&self->vel, 0.0f, Rand_RangeFloat(0.15f, 0.25f), Rand_RangeFloat(0.05f, 0.15f));
-            Vec2_RotateY(&self->vel, &self->vel, 3.141592f);
+            Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f));
             self->work.timers[0] = 600;
             self->work.sparkle.fadeStep = 0.02f;
             self->work.sparkle.peakAlpha = 0.3f;
@@ -325,7 +325,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
             Vec3_Set(&self->slot.color, 0.9f, 0.9f, 1.0f);
             self->work.sparkle.base = Rand_RangeFloat(30.0f, 45.0f);
             Vec3_Set(&self->vel, 0.0f, 1.0f, Rand_RangeFloat(0.9f, 1.0f));
-            Vec2_RotateY(&self->vel, &self->vel, 3.141592f);
+            Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f));
             self->work.timers[0] = 500;
             self->work.sparkle.fadeStep = 0.01f;
             self->work.sparkle.peakAlpha = 0.5f;

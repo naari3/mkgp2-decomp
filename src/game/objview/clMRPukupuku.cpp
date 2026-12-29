@@ -74,7 +74,7 @@ void clMRPukupuku::Update() {
             Curve_SinArcPoint(&g_pukupukuArcs[i].p0, &g_pukupukuArcs[i].p1, &g_pukupukuArcs[i].p2, &s->pos,
                               s->t);
             s->yaw = atan2f(s->pos.x - ox, s->pos.z - oz);
-            s->bob = 3.1415927f * LookupSin(MTXDegToRad(90.0f) * s->t) - MTXDegToRad(90.0f);
+            s->bob = MTXDegToRad(180.0f) * LookupSin(MTXDegToRad(90.0f) * s->t) - MTXDegToRad(90.0f);
             s->yaw += MTXDegToRad(30.0f) * LookupSin(6.0f * (MTXDegToRad(360.0f) * s->t));
             if (s->t > 1.0f) {
                 s->timer = 0x3c;

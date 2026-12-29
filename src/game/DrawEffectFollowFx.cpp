@@ -296,7 +296,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                 float t = group->ramp.t / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
-                    group->children[i]->rot.z = 3.141592f * t;
+                    group->children[i]->rot.z = DEG_TO_RAD(180.0f) * t;
                     group->children[i]->scale = t * self->scale;
                     ShowChild(group->children[i], self);
                 } else {
@@ -308,7 +308,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                 float t = (group->ramp.t - 6.0f) / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
-                    group->children[i]->rot.z = 3.141592f * t;
+                    group->children[i]->rot.z = DEG_TO_RAD(180.0f) * t;
                     group->children[i]->scale = self->scale;
                     if (t < 0.3f) {
                         group->children[i]->scale *= t / 0.3f;

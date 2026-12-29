@@ -592,7 +592,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
     e = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
     if (e) {
         Vec3_Copy(&e->pos, &self->position);
-        Vec3_Set(&e->rot, 0.0f, 3.141592f + self->rotation.y, 0.0f);
+        Vec3_Set(&e->rot, 0.0f, DEG_TO_RAD(180.0f) + self->rotation.y, 0.0f);
     }
     self->sprite.animated = 0;
     self->state = ITEM_STATE_DONE;

@@ -300,12 +300,12 @@ void Item_Tick_Hammer(ItemObject *self) {
     self->scale =
         g_hammerPoses[self->variant][0].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (w->grow < 1.0f) {
-        self->scale *= (1.0f + sinf(3.141592f * w->grow));
+        self->scale *= (1.0f + sinf(DEG_TO_RAD(180.0f) * w->grow));
     }
     Vec3_Lerp(&lp, g_hammerPoses[self->variant][1].pos, g_hammerPoses[self->variant][0].pos,
-              sinf(3.141592f * w->grow));
+              sinf(DEG_TO_RAD(180.0f) * w->grow));
     if (w->driver->chara == CHARA_MAMETCH && self->kind == ITEM_DENGEKI_STICK) {
-        Vec3_Lerp(&lp, g_mametchStickOffsets[1], g_mametchStickOffsets[0], sinf(3.141592f * w->grow));
+        Vec3_Lerp(&lp, g_mametchStickOffsets[1], g_mametchStickOffsets[0], sinf(DEG_TO_RAD(180.0f) * w->grow));
     }
     rot.x = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.x);
     rot.y = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.y);
@@ -1209,9 +1209,9 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     if (sub->driver != 0) {
         Vec3_Copy(&v, &sub->offset);
         if (self->step != FAIRY_FADE_OUT) {
-            v.y += -10.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / 3.141592f);
+            v.y += -10.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / DEG_TO_RAD(180.0f));
         } else {
-            v.y += 5.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / 3.141592f);
+            v.y += 5.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / DEG_TO_RAD(180.0f));
         }
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, v);
@@ -1258,7 +1258,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
         SoundMgr_PlaySE_Positional(SE_MONSTER_SHIELD, self->position, 0);
         self->step++;
     case MSHIELD_HALF_TURN:
-        if (w->u14.angle < 3.141592f) {
+        if (w->u14.angle < DEG_TO_RAD(180.0f)) {
             for (int i = 0; i < 3; i++) {
                 ItemObject *child = ItemObject_AllocFromPool(ItemObject_Tick_MonsterShieldGhost);
                 if (child != 0) {
@@ -1278,13 +1278,13 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
         Item_SetState(self, ITEM_STATE_DONE);
         return;
     }
-    self->sprite.alpha = w->u14.angle / 3.141592f;
+    self->sprite.alpha = w->u14.angle / DEG_TO_RAD(180.0f);
     if (self->sprite.alpha < 0.0f) {
         self->sprite.alpha = 0.0f;
     }
     {
-        float span = w->angleStart - 3.141592f;
-        t = (span - (w->u14.angle - 3.141592f)) / span;
+        float span = w->angleStart - DEG_TO_RAD(180.0f);
+        t = (span - (w->u14.angle - DEG_TO_RAD(180.0f))) / span;
     }
     if (1.0f < t) {
         t = 1.0f;
@@ -1305,7 +1305,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     }
     if (w->driver != 0) {
         self->rotation.y =
-            Angle_Wrap(3.141592f + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
+            Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
     }
     Item_HideInFirstPerson(self, w->driver);
 }
@@ -1582,7 +1582,7 @@ void Item_Tick_Conga(ItemObject *self) {
             self->scale = 1.5f * w->driver->GetHeldItemScale();
             Mtx_TransposeToMtx44(root, w->driver->GetKartRootMtx());
             Matrix4_Identity(m);
-            Matrix4_PreMultiplyRotY(3.141592f, m, m);
+            Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), m, m);
             Matrix4_PreMultiplyTranslation(0.0f, 8.0f, -8.0f, m, m);
             Matrix4_Multiply(root, m, root);
             Matrix4_Identity(m);

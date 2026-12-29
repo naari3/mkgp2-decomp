@@ -343,7 +343,7 @@ void clDNBress::SpawnFire2() {
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
     *(Vec *)freeSlot->c = *(const Vec *)g_dnBressBreathColor;
-    float a = 3.141592f * g_randTable48[randIdx] - DEG_TO_RAD(90.0f);
+    float a = DEG_TO_RAD(180.0f) * g_randTable48[randIdx] - DEG_TO_RAD(90.0f);
     freeSlot->dvx = dir.x * LUTTrig_SinRad(a);
     freeSlot->dvz = dir.z * LUTTrig_CosRad(a);
     freeSlot->dvy = -0.015f;

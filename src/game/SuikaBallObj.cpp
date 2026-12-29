@@ -214,7 +214,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
     }
     if (obj) {
         if (spin != 0.0f) {
-            PSMTXRotAxisRad(rolling_rotation, &spinAxis, 0.01f * (3.1415927f * spin));
+            PSMTXRotAxisRad(rolling_rotation, &spinAxis, 0.01f * (MTXDegToRad(180.0f) * spin));
             PSMTXConcat(rolling_rotation, mtx, mtx);
         } else {
             work.x = velocity.z;
@@ -222,7 +222,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
             work.z = -velocity.x;
             float speed = PSVECMag(&work);
             if (speed > 0.0f) {
-                PSMTXRotAxisRad(rolling_rotation, &work, 0.01f * (3.1415927f * speed));
+                PSMTXRotAxisRad(rolling_rotation, &work, 0.01f * (MTXDegToRad(180.0f) * speed));
                 PSMTXConcat(rolling_rotation, mtx, mtx);
             }
         }

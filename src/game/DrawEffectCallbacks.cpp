@@ -46,7 +46,7 @@ extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind
             DrawEffect *e = DrawEffect_SpawnDirect(Effect_ShellHit_Update);
             if (e != 0) {
                 Vec3_Copy(&e->pos, &pos);
-                e->rot.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&dir));
+                e->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&dir));
                 e->work.flags[0] = kind;
             }
         }
@@ -143,7 +143,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             }
             switch (strength) {
             case 1:
-                yaw = Angle_Wrap(3.141592f + yaw);
+                yaw = Angle_Wrap(DEG_TO_RAD(180.0f) + yaw);
                 break;
             case 2:
                 yaw = Angle_Wrap(DEG_TO_RAD(90.0f) + yaw);

@@ -230,8 +230,8 @@ extern "C" {
 }
 
 static void groundedAngle(float &a) {
-    while (3.1415927f <= a) a-=MTXDegToRad(360.0f);
-    while (a < -3.1415927f) a+=MTXDegToRad(360.0f);
+    while (MTXDegToRad(180.0f) <= a) a-=MTXDegToRad(360.0f);
+    while (a < -MTXDegToRad(180.0f)) a+=MTXDegToRad(360.0f);
 }
 /* The same for a value built in place. */
 static float groundedAngleOf(float a) { groundedAngle(a); return a; }
@@ -589,8 +589,8 @@ static float raiseRivalAngle(float angle, float bound, float turn) {
     return angle;
 }
 static float normalizeRivalAngle(float angle) {
-    angle=reduceRivalAngle(angle,3.1415927f,MTXDegToRad(360.0f));
-    return raiseRivalAngle(angle,-3.1415927f,MTXDegToRad(360.0f));
+    angle=reduceRivalAngle(angle,MTXDegToRad(180.0f),MTXDegToRad(360.0f));
+    return raiseRivalAngle(angle,MTXDegToRad(-180.0f),MTXDegToRad(360.0f));
 }
 /* The nearest kart, if it is within g_enemyAvoidAngle of this kart's heading. */
 inline unsigned char clEnemyRunInterface::FindRival(RivalAvoidanceCandidate &candidate) {

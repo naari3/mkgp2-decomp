@@ -1,3 +1,4 @@
+#include "game/DegToRad.h"
 #include "game/Scene3D.h"
 /* clNormal3D and FinalLapBanner are C++ classes: declare them before the C
  * part names them. */
@@ -124,7 +125,7 @@ int FinalLapBanner::UpdateAndDriveAnim() {
         PSVECSubtract(&at, &eye, &dir);
         dir.y = 0.0f;
         PSVECNormalize(&dir, &dir);
-        obj->SetRotationY(3.1415927f + atan2f(dir.x, dir.z));
+        obj->SetRotationY(MTXDegToRad(180.0f) + atan2f(dir.x, dir.z));
     }
 
     obj->Exec();

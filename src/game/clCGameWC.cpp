@@ -2,6 +2,7 @@
  * kart drives backwards (clCarObject::SetReverse), with the camera turned
  * round, through a field of bananas to the goal line before time runs out.
  * The class's RTTI is emitted here. */
+#include "game/DegToRad.h"
 #include "game/types/ItemObject.h"
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
@@ -160,7 +161,7 @@ clCGameWC::clCGameWC() {
     RaceGame_StartWithCamera(&shadow);
     Vec3_Set(&pos, 0.0f, 0.0f, 0.0f);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z,
-                          Angle_Wrap(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0);
+                          Angle_Wrap(GetCourseStartYaw() + DEG_TO_RAD(180.0f)), 0, 0, 1, 0, 0, 0);
     car->SetPosition(&pos);
     {
         KartDriver *r = car->GetDriver();
@@ -267,9 +268,9 @@ int clCGameWC::Update() {
         Vec3_Subtract_DestFirst(&dir, &at, &eye);
         Mtx44_GetTranslation_RowMajor(&kartPos, car->GetDriver()->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&off, &eye, &kartPos);
-        Vec2_RotateY(&off, &off, 3.141592f);
+        Vec2_RotateY(&off, &off, DEG_TO_RAD(180.0f));
         Vec3_Add_DestFirst(&eye, &kartPos, &off);
-        Vec2_RotateY(&dir, &dir, 3.141592f);
+        Vec2_RotateY(&dir, &dir, DEG_TO_RAD(180.0f));
         Vec3_Add_DestFirst(&at, &eye, &dir);
         scene->SetEyePosition(&eye);
         scene->SetInterest(&at);

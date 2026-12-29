@@ -547,7 +547,7 @@ inline void BlackShell::LaunchFromJoint() {
     HSD_JObj *j = joint;
     if (j != 0) {
         HSD_JObjSetupMatrix(j);
-        PSMTXRotRad(mtx, 'Y', 3.1415927f);
+        PSMTXRotRad(mtx, 'Y', MTXDegToRad(180.0f));
         PSMTXScale(m, 1.0f, 1.0f, 1.0f);
         PSMTXConcat(mtx, m, mtx);
         mtx[0][3] = 2.5f * mtx[0][1] + j->mtx[0][3];
@@ -1429,7 +1429,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         scene->SetInterest(&at);
     } else if (defeated == 0) {
         PSMTXScale(me->kartMtx, 1.0f, 1.0f, 1.0f);
-        PSMTXRotRad(stepMtx, 'Y', 3.1415927f);
+        PSMTXRotRad(stepMtx, 'Y', MTXDegToRad(180.0f));
         PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
         PSMTXTrans(stepMtx, pos.x, pos.y, pos.z);
         PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);

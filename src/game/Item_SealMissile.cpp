@@ -40,7 +40,7 @@
 static const Vec sJumpSealHandOffset = { 0.0f, 0.0f, 0.0f };
 static const Vec sJumpSealHandRotation = { DEG_TO_RAD(-90.0f), DEG_TO_RAD(90.0f), 0.0f };
 static const Vec sCansHandOffset = { 0.0f, 0.0f, 0.0f };
-static const Vec sCansHandRotation = { 3.141592f, DEG_TO_RAD(120.0f), DEG_TO_RAD(-30.0f) };
+static const Vec sCansHandRotation = { DEG_TO_RAD(180.0f), DEG_TO_RAD(120.0f), DEG_TO_RAD(-30.0f) };
 static const Vec sJumpSealClampOffset = { 0.0f, 1.0f, -6.0f };
 static const Vec sCansClampOffset = { 0.0f, 3.0f, -9.0f };
 
@@ -190,7 +190,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             Item_HitOffKeepTarget(self, &w->target);
             Item_PopUp(self, 0.2f);
-            self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
+            self->rotation.y = DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity);
             Item_React(self, ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -215,7 +215,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
-                self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
+                self->rotation.y = DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity);
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
@@ -230,7 +230,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             } else {
                 Item_BounceOffWall(0.2f, 2.0f, self, n, 0x95, 2);
             }
-            self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
+            self->rotation.y = DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity);
             Item_React(self, ITEM_REACT_WALL);
             return;
         }

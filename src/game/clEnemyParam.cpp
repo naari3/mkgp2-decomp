@@ -4199,7 +4199,7 @@ extern "C" unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float
             if (g_itemTargetingTable[item].mode == 0) {
                 diff = Math_FAbs(Angle_Wrap(Vec3_HorizontalYawTo(&from, &to) - heading));
             } else {
-                diff = Math_FAbs(Angle_Wrap(Vec3_HorizontalYawTo(&from, &to) - (3.141592f + heading)));
+                diff = Math_FAbs(Angle_Wrap(Vec3_HorizontalYawTo(&from, &to) - (DEG_TO_RAD(180.0f) + heading)));
             }
             if (diff < DEG_TO_RAD(g_itemTargetingTable[item].angle)) {
                 return 1;

@@ -166,6 +166,6 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         v.y += sub->u14.height;
         Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, v);
-        self->rotation.y = Angle_Wrap(sub->u18.f + (3.141592f + Mtx44_GetYawOfPosZ(m)));
+        self->rotation.y = Angle_Wrap(sub->u18.f + (DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(m)));
     }
 }

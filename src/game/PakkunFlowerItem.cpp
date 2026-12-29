@@ -204,7 +204,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 w->thrown = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 if (w->hand != 0) {
-                    w->hand->rotation.y = 3.141592f + self->rotation.y;
+                    w->hand->rotation.y = DEG_TO_RAD(180.0f) + self->rotation.y;
                 }
                 Item_NextStep(self);
                 break;

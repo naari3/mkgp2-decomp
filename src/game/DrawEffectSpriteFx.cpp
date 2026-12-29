@@ -648,7 +648,7 @@ void Effect_MagnetRing_Draw(DrawEffect *self) {
 
             Matrix4_Identity(m);
             Matrix4_PreMultiplyTranslation((-3.0f), 0.0f, 0.0f, m, m);
-            Matrix4_PreMultiplyRotZ(3.141592f, m, m);
+            Matrix4_PreMultiplyRotZ(DEG_TO_RAD(180.0f), m, m);
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation((-1.2f), 5.5f, (-0.5f), m, m);
             Matrix4_Multiply(m, m, (float(*)[4])fx->mtx);
@@ -1338,7 +1338,7 @@ const Vec g_twinSpriteOffsets[7] = {
     {DEG_TO_RAD(100.0f), 0.0f, DEG_TO_RAD(200.0f)},
 };
 
-static const TwinYaws twinYaws = {{0.0f, 3.141592f}};
+static const TwinYaws twinYaws = {{0.0f, DEG_TO_RAD(180.0f)}};
 static void Camera_GetBillboardAngles(float *pitch, float *yaw) {
     Vec eye, at;
     g_courseScene3D->GetEyePosition(&eye);

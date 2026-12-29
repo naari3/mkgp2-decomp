@@ -43,7 +43,7 @@ static const CoursePropResource sKinds[3] = {
 };
 
 static const CoursePropData sNokoPata0 = { { 734.0f, 23.5f, -1962.5f }, MTXDegToRad(-15.0f), KPCHARA_NOKO };
-static const CoursePropData sNokoPata0Rev = { { 153.0f, 24.0f, 2282.5f }, 3.1415927f, KPCHARA_NOKO };
+static const CoursePropData sNokoPata0Rev = { { 153.0f, 24.0f, 2282.5f }, MTXDegToRad(180.0f), KPCHARA_NOKO };
 static const CoursePropData sNokoPata0Long = { { 972.0f, 23.5f, -1797.0f }, MTXDegToRad(-90.0f), KPCHARA_NOKO };
 static const CoursePropData sNokoPata0LongRev = { { 931.0f, 42.5f, -1614.0f }, MTXDegToRad(-135.0f), KPCHARA_NOKO };
 static const CoursePropData sNokoPata1 = { { 795.5f, 23.5f, -1944.0f }, MTXDegToRad(-15.0f), KPCHARA_PATA };

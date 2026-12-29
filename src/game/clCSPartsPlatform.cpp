@@ -10,6 +10,7 @@
  * the RTTI names are made when the first member function is read, before the
  * file names the constructor and Spawn pool when they are generated.
  */
+#include "game/DegToRad.h"
 #include "game/types/str_fns.h"
 #include "game/DemoKartScene.h"
 #include "game/LObjList.h"
@@ -405,7 +406,7 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
         scale = 0.9f;
     }
     if (place == -1) {
-        rot.y = HSD_JObjGetRotationY(joint) - 3.1415927f;
+        rot.y = HSD_JObjGetRotationY(joint) - MTXDegToRad(180.0f);
     }
     chars[slot] = new PoseChar(kind, place, &pos, &rot, &scale);
     return 1;

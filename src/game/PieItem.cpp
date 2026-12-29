@@ -287,7 +287,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                     DrawEffect_ItemHitOriented_Spawn(item->position,item->velocity,2);
                     context->timers[1]=3;
                 }
-                groundPitch=Angle_Wrap(3.141592f+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,item->position.y-height));
+                groundPitch=Angle_Wrap(DEG_TO_RAD(180.0f)+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,item->position.y-height));
                 item->rotation.x=AngleStepForward_OrSnap(item->rotation.x,groundPitch,DEG_TO_RAD(10.0f));
                 if(item->rotation.x==groundPitch) {
                     for (i = 0; i < 8; ++i) {
@@ -309,7 +309,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                     DrawEffect_ItemHitOriented_Spawn(item->position,item->velocity,2);
                     context->timers[1]=3;
                 }
-                item->rotation.x=Angle_Wrap(3.141592f+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,0.0f));
+                item->rotation.x=Angle_Wrap(DEG_TO_RAD(180.0f)+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,0.0f));
                 Vec3_Scale(0.85f, &item->velocity, &item->velocity);
                 item->velocity.y=0.0f;
                 if(Vec3_Magnitude(&item->velocity)<0.3f) {

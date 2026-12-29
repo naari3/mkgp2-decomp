@@ -236,7 +236,7 @@ void clEnemyHitFuttobi::Update() {
     float f = (1.0f / 60.0f) * (float)(60 - timer);
     rot.RotateX(angle * f);
     {
-        trans.SetTranslation(0.0f, Scaled(sinf(Scaled(f, 3.1415927f)), 70.0f), 0.0f);
+        trans.SetTranslation(0.0f, Scaled(sinf(Scaled(f, MTXDegToRad(180.0f))), 70.0f), 0.0f);
     }
 }
 
@@ -369,7 +369,7 @@ void clEnemyHitTornado::Update() {
     if (phase == 0) {
         float f;
         f = (float)e / 90.0f;
-        float a = 3.1415927f;
+        float a = MTXDegToRad(180.0f);
         a *= f;
         float spin = 37.699112f;
         spin *= f;
@@ -420,7 +420,7 @@ unsigned char clEnemyHitJump::IsDone() { return 0; }
 
 /* A hop 5 high over 20 frames. */
 void clEnemyHitJump::Update() {
-    trans.SetTranslation(0.0f, Scaled(sinf(Mul2((float)(20 - timer) / 20.0f, 3.1415927f)), 5.0f), 0.0f);
+    trans.SetTranslation(0.0f, Scaled(sinf(Mul2((float)(20 - timer) / 20.0f, MTXDegToRad(180.0f))), 5.0f), 0.0f);
 }
 
 HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
@@ -806,7 +806,7 @@ void DriveBehavior::ApplyDriveType(int item) {
         if (phase > 1.0f) {
             phase -= 1.0f;
         }
-        float wave = sinf(3.1415927f * phase);
+        float wave = sinf(MTXDegToRad(180.0f) * phase);
         float first = 1.1f * wave + 0.1f;
         wave = 1.0f - wave;
         wave = 1.1f * wave + 0.1f;

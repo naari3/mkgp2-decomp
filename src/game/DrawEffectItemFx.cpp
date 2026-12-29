@@ -304,7 +304,7 @@ void DrawEffect::FlameTip_FollowItem(float (*mtx)[4]) {
         scale = work.ramp.t;
         slot.alpha = 0.2f * work.ramp.t;
         slot.SetPositionFromVec(this->pos);
-        slot.SetRotationXYZ(Angle_Wrap(3.141592f + rot.x), rot.y, 0.0f);
+        slot.SetRotationXYZ(Angle_Wrap(DEG_TO_RAD(180.0f) + rot.x), rot.y, 0.0f);
         slot.SetScaleUniform(scale);
         slot.visible = 1;
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_KoopaFire_Update);
@@ -1304,7 +1304,7 @@ void Effect_BombRing_Update(DrawEffect *self) {
         Vec joint;
         self->slot.BindResource(FXMODEL_BOM_RING_ANIM);
         self->slot.SetAnimSpeed(4.0f);
-        self->rot.x = 3.141592f;
+        self->rot.x = DEG_TO_RAD(180.0f);
         self->scale *= 0.12f;
         self->work.ramp.t = 0.0f;
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_HEAD));

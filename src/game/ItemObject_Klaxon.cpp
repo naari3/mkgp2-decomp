@@ -2,6 +2,7 @@
  * hand. It fades in and out with the hold state, hits drivers in range and
  * spawns a blast trail when triggered, and scales its two bell joints along
  * keyframe curves while the second animation plays. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
@@ -30,7 +31,7 @@
 /* Hand offset and rotation of the held horn, and the rest scale of both
  * bells. */
 static const Vec sHornOffset = { 0.0f, 0.0f, 0.0f };
-static const Vec sHornRotation = { 3.141592f, 3.141592f, 0.0f };
+static const Vec sHornRotation = { DEG_TO_RAD(180.0f), DEG_TO_RAD(180.0f), 0.0f };
 
 /* Scale curves of the two bell joints (frame times, -1 = unused; scales),
  * three per horn kind (.data). */

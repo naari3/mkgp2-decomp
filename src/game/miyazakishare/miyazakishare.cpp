@@ -1718,7 +1718,7 @@ void Curve_SinArcPoint(const Vec *start, const Vec *peak, const Vec *end, Vec *o
     PSVECAdd(start, &mid, &mid);
     PSVECSubtract(peak, &mid, &side);
     PSVECScale(&dir, &dir, t);
-    PSVECScale(&side, &side, LookupSin(3.1415927f * t));
+    PSVECScale(&side, &side, LookupSin(MTXDegToRad(180.0f) * t));
     PSVECAdd(start, &dir, out);
     PSVECAdd(out, &side, out);
 }

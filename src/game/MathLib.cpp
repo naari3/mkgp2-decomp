@@ -541,10 +541,10 @@ float Math_FAbs(float x) {
 
 /* angle wrapped to (-pi, pi] (by whole turns). */
 float Angle_Wrap(float angle) {
-    while (angle > 3.141592f) {
+    while (angle > DEG_TO_RAD(180.0f)) {
         angle -= DEG_TO_RAD(360.0f);
     }
-    while (angle <= -3.141592f) {
+    while (angle <= DEG_TO_RAD(-180.0f)) {
         angle += DEG_TO_RAD(360.0f);
     }
     return angle;

@@ -52,7 +52,7 @@ const float lbl_806D5340 = 1.3f;
 
 const float lbl_806D5344 = 1e+02f;
 
-const float lbl_806D5348 = 3.141592f;
+const float lbl_806D5348 = DEG_TO_RAD(180.0f);
 
 const float lbl_806D534C = 135.0f;
 

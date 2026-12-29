@@ -1,6 +1,7 @@
 #ifndef GAME_CHOICEPANELINLINE_H
 #define GAME_CHOICEPANELINLINE_H
 
+#include "game/DegToRad.h"
 #include "game/UISeHelpers.h"
 
 /*
@@ -127,7 +128,7 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
     UpdateCredits();
     frame->SetPos(320.0f, 250.0f);
     cursor->SetPos(320.0f, 250.0f);
-    cursor->rot = mode == 0 ? 0.0f : 3.141592f;
+    cursor->rot = mode == 0 ? 0.0f : DEG_TO_RAD(180.0f);
     prompt0->SetPos(193.0f, 450.0f);
     prompt0->SetLoop(1);
     prompt1->SetPos(346.0f, 454.0f);
@@ -376,7 +377,7 @@ inline void ChoicePanel::Update(int step, bool confirm) {
         sprites.at(1)->SetupAnim(anim, 1, 0);
         sprites.at(0)->SetLoop(1);
         sprites.at(1)->SetLoop(1);
-        cursor->rot = mode == 0 ? 0.0f : 3.141592f;
+        cursor->rot = mode == 0 ? 0.0f : DEG_TO_RAD(180.0f);
         RefreshLayout();
         shownMode = mode;
     }

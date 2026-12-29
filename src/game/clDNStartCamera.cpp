@@ -1,3 +1,4 @@
+#include "game/DegToRad.h"
 #include "game/types/KartDriver.h"
 #include "game/clNormal3D.h"
 #include "game/types/math_fns.h"
@@ -125,7 +126,7 @@ void clDNStartCamera::Update() {
         for (int i = 0; i < 10; i++) {
             a = HSD_JObjGetTranslationX(men[i]) - x;
             a = atan2f(a, HSD_JObjGetTranslationZ(men[i]) - z);
-            HSD_JObjSetRotationY(men[i], 3.141592f + a);
+            HSD_JObjSetRotationY(men[i], DEG_TO_RAD(180.0f) + a);
         }
     }
     for (int i = 0; i < 6; i++) {

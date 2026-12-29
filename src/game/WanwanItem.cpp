@@ -336,7 +336,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             self->velocity.y = 2.0f;
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
-            self->rotation.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&self->velocity));
+            self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity));
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -349,7 +349,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 return;
             }
             self->velocity.y = 2.0f;
-            self->rotation.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&self->velocity));
+            self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity));
             Item_HitOff(self);
             Item_React(self, ITEM_REACT_WALL);
             return;

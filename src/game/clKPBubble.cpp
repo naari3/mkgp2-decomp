@@ -155,9 +155,9 @@ void clKPBubble::Update() {
             PSVECSubtract(&it->points[2], &it->points[1], &d);
             PSVECScale(&d, &it->pos, it->t);
             PSVECAdd(&it->points[1], &it->pos, &it->pos);
-            it->pos.y += (it->points[0].y - it->pos.y) * LookupSin(3.1415927f * it->t);
+            it->pos.y += (it->points[0].y - it->pos.y) * LookupSin(MTXDegToRad(180.0f) * it->t);
             it->ry = MTXDegToRad(90.0f) - atan2f(d.z, d.x);
-            it->rx = 3.1415927f * LookupSin(MTXDegToRad(90.0f) * it->t) + MTXDegToRad(90.0f);
+            it->rx = MTXDegToRad(180.0f) * LookupSin(MTXDegToRad(90.0f) * it->t) + MTXDegToRad(90.0f);
             it->t += 1.0f / 120.0f;
         }
 

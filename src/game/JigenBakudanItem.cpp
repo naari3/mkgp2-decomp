@@ -172,7 +172,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
                     else JointByName_GetMatrix4x4Transposed(jointMatrix, &item->sprite, "item_left_time_joint");
                 }
                 Matrix4_Identity(rotationMatrix);
-                Matrix4_PreMultiplyRotY(3.141592f, rotationMatrix, rotationMatrix);
+                Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), rotationMatrix, rotationMatrix);
                 Matrix4_Multiply(jointMatrix, rotationMatrix, jointMatrix);
                 Mtx_TransposeFromMtx44(context->children[i]->sprite.matrix, jointMatrix);
                 unsigned int digit = ones;
@@ -435,8 +435,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 switch (item->kind) {
                 case ITEM_JIGEN_BAKUDAN_SMALL: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
                 case ITEM_JIGEN_BAKUDAN_BIG: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
-                case ITEM_HANDLE_KIN: targetValue = Angle_Wrap(3.141592f + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
-                case ITEM_MEMAI_KIN: targetValue = Angle_Wrap(3.141592f + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
+                case ITEM_HANDLE_KIN: targetValue = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
+                case ITEM_MEMAI_KIN: targetValue = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
                 }
                 item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, targetValue, DEG_TO_RAD(5.0f));
             } else {
