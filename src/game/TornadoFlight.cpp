@@ -215,8 +215,7 @@ void Item_Tornado_Flight(ItemObject *self) {
                 }
             }
         }
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Item_Tornado_LockOnHoming(self, &sub->common);
@@ -376,9 +375,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
             Item_HitOff(self);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = ITEM_REACT_TETHER;
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
@@ -392,17 +389,13 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = ITEM_REACT_ITEM_HIT;
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         if (self->CheckWallCollision(0, 0) != 0) {
             Item_HitOff(self);
             Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = ITEM_REACT_WALL;
+            Item_React(self, ITEM_REACT_WALL);
             return;
         }
         if (self->AdvanceFallingDrop(0.0f, &landed, &groundY) != 0) {
@@ -421,16 +414,12 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
         } else {
             Item_HitOff(self);
             Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = ITEM_REACT_FELL;
+            Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (work->timers[0] == 0) {
             Item_HitOff(self);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = ITEM_REACT_TIMEOUT;
+            Item_React(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
