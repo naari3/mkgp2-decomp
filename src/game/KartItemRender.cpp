@@ -1,9 +1,8 @@
 /* The kart item flash material and its TEV render callbacks,
- * 0x80056388..0x80056CB0 (KartItem_FlushRender.c and the twelve
- * KartItem_RenderCb_*.c units before 2026-12-04). One file built with -inline
- * deferred: the functions are generated last to first, so the callbacks are
- * defined before the dispatcher that passes them on, and the colour constants
- * come out in source order (.sdata2 0x806D28A8..0x806D28C8). */
+ * 0x80056388..0x80056CB0. One file built with -inline deferred: the functions
+ * are generated last to first, so the callbacks are defined before the
+ * dispatcher that passes them on, and the colour constants come out in source
+ * order (.sdata2 0x806D28A8..0x806D28C8). */
 /* This unit's .data, 0x803F7798..0x803F984C. */
 #include "game/types/DrawEffect.h"
 #include "game/types/hsd_desc.h"

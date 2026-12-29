@@ -254,9 +254,9 @@ extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_j
 /* Defined below. */
 extern "C" void SetAnimState(void *obj, int state, int param, unsigned char loop, float speed, float blendIn, float blendOut, float weight);
 
-/* The item-use counters (was ItemUseStats.c after this file: its .data, the
- * two switch tables of the inline category steps, starts four-byte aligned
- * right behind this file's .data). */
+/* The item-use counters. Their .data (the two switch tables of the inline
+ * category steps) starts four-byte aligned right behind the rest of this
+ * file's .data. */
 void ItemUseStats::RegisterUse()
 {
     used = 1;

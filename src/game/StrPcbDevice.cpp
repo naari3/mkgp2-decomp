@@ -236,12 +236,7 @@ void StrPcb::StartShake(int frames, int period, float level) {
     shakePeriod = period;
 }
 
-/*
- * StrPcb command / status setters, 0x80037E08..0x80038288.
- *
- * Absorbs the former single-function TUs StrPcb_SetTimer3c40.c,
- * StrPcb_SetTimer3034_38.c and StrPcb_BeginEffect.c.
- */
+/* StrPcb command / status setters, 0x80037E08..0x80038288. */
 /* One pulse on the wheel: the level times 127, lasting `frames` frames. */
 void StrPcb::StartPulse(float level, int frames) {
     pulseLevel = 127.0f * level;

@@ -289,7 +289,7 @@ int LegacyCardData::ResolveOwnedAlias(int slot) {
 
 /* ASSUMED: the card pack routine of this unit. Nothing calls it, so the linker
  * dropped it and kept only its messages, behind the dispatcher's in the
- * string pool. It is written after card_pack (PlayerDataCard.cpp), which packs
+ * string pool. It is written after card_pack (card2.cpp), which packs
  * the current record; what it did with each field is not known. */
 int LegacyCardData::Pack(u8 *out) {
     Bitpack pack;

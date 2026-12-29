@@ -549,7 +549,7 @@ unsigned char CarDamageActions::IsActive() {
     return active != 0;
 }
 
-/* 0x80052F20..0x80052FB0 (was ItemStateGuard.cpp): the item state's hold on
+/* 0x80052F20..0x80052FB0: the item state's hold on
  * the running damage action, dropped once its Tick reports it over. */
 unsigned char CarDamageActions::PruneIfDeadAndReport() {
     if (active == 0) {
