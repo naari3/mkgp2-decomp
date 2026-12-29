@@ -864,7 +864,7 @@ void clEzNamCam2::DrawPrompt() {
         int resource = RES_NAMCAM_ALIGN_FACE_E;
         if (!english) resource = RES_NAMCAM_ALIGN_FACE;
         rc.resId = resource;
-        rc.flag = 1;
+        rc.centered = 1;
         rc.x = kNamCamConfirm[0].x;
         rc.y = kNamCamConfirm[0].y;
         rc.z = 1.0f;
@@ -876,7 +876,7 @@ void clEzNamCam2::DrawPrompt() {
         int resource = RES_NAMCAM_CAMERA_UNAVAILABLE_E;
         if (!english) resource = RES_NAMCAM_CAMERA_UNAVAILABLE;
         rc.resId = resource;
-        rc.flag = 1;
+        rc.centered = 1;
         rc.x = 320.0f;
         rc.y = 160.0f;
         rc.z = 1.0f;

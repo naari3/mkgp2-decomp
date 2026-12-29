@@ -18,8 +18,8 @@ struct ResCtrl {
     int resId;
     int chainId;        /* resolved animation chain id, -1 until looked up */
     int mode;           /* RESCTRL_TEV_*: how the texture and the vertex colour combine */
-    int textMode;
-    unsigned char flag; /* 1: x, y is the centre; 0: the top-left corner */
+    int depthTest;      /* != 0: depth-tested against the scene (SpriteHandle_Begin2D) */
+    unsigned char centered; /* 1: x, y is the centre; 0: the top-left corner */
     float x, y, z, width, height, rotation, scaleX, scaleY;
     unsigned int colors[4];
     bool flipX;
@@ -36,7 +36,7 @@ struct ResCtrl {
     ResCtrl();
     ~ResCtrl() {}
     void Show(float px, float py, float pz = 1.0f) {
-        flag = 1;
+        centered = 1;
         x = px;
         y = py;
         z = pz;

@@ -20,6 +20,7 @@
 #include "game/types/Vec.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/G2DSprite.h"
+#include "game/types/SpriteAnchor.h"
 #include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 #include <dolphin/gx/GXGet.h>
@@ -107,7 +108,7 @@ struct SpriteList {
     void Release(SpriteNode *n);
 };
 extern "C" {
-unsigned char g_spriteCachedPosMode;
+unsigned char g_spriteCachedDepthTest;
 signed char g_spriteCachedTevMode;
 GXTexObj *g_spriteCachedTexObj;
 GXTexObj *g_spriteCachedTexObj2;
@@ -116,10 +117,10 @@ signed char g_nextTlutName;
 SpriteList *g_spriteList;
 }
 
-void SpriteHandle_Begin2D(unsigned char posMode);
+void SpriteHandle_Begin2D(unsigned char depthTest);
 
 void SpriteHandle_DrawLayer(int type);
-signed char ResourceTable_GetFlagsByte(int id); /* sic: the definition returns unsigned char */
+signed char ResourceTable_GetAnchor(int id); /* sic: the definition returns unsigned char */
 struct SpriteListHolder {
     std::list<void *> lists[16];
     ~SpriteListHolder() {}
@@ -211,8 +212,8 @@ void ResCtrl::Clear() {
     resId = -1;
     chainId = -1;
     mode = 0;
-    textMode = 0;
-    flag = 1;
+    depthTest = 0;
+    centered = 1;
     z = 0.0f;
     y = 0.0f;
     x = 0.0f;
@@ -252,7 +253,7 @@ unsigned char ResCtrl::IsOnScreen() {
     float sy = scaleY;
     float w = width;
     float h = height;
-    if (resId != 2) {
+    if (resId != RESCTRL_TEV_COLOR) { /* sic: resId, not mode */
         ResourceTable_GetSizeXY(id, &w, &h);
     }
     x = this->x;
@@ -267,7 +268,7 @@ unsigned char ResCtrl::IsOnScreen() {
     hh = h * sy;
     float ex = 0.5f * (c * hw - sn * hh);
     float ey = 0.5f * (sn * hw + c * hh);
-    if (!flag) {
+    if (!centered) {
         minX += 0.5f * hw;
         minY += 0.5f * hh;
         maxX += 0.5f * hw;
@@ -296,13 +297,13 @@ void SpriteHandle_FreeSprites(G2DSprite *sprites) { delete[] sprites; }
 int SpriteResId_Resolve(int x) { return x; }
 
 /* Computes the four screen corners (corner[]) from the size, scale,
- * rotation and the resource's anchor kind (9 = centred), or from uv[] when
+ * rotation and the resource's anchor (enum SpriteAnchor), or from uv[] when
  * hasUV is set. */
 void SpriteHandle::UpdateCorners() {
     float sx;
     float sy;
     ResourceTable_GetScaleXY(resId, &sx, &sy);
-    signed char kind = ResourceTable_GetFlagsByte(resId);
+    signed char anchor = ResourceTable_GetAnchor(resId);
     uvFlip = 0;
     if (scaleX < 0.0f) {
         uvFlip |= 1;
@@ -314,12 +315,12 @@ void SpriteHandle::UpdateCorners() {
     float h = texH * (float)__fabs(scaleY) * sy;
     float sn = LUTTrig_SinRad(rot);
     float cs = LUTTrig_CosRad(rot);
-    if (kind == 9) {
+    if (anchor == SPRITE_ANCHOR_PIVOT) {
         float centeredCorners[4][2] = { { -0.5f, 0.5f }, { -0.5f, -0.5f }, { 0.5f, -0.5f }, { 0.5f, 0.5f } };
         for (int i = 0; i < 4; i++) {
             corner[i][0] = cs * (w * centeredCorners[i][0]) - sn * (h * centeredCorners[i][1]);
             corner[i][1] = sn * (w * centeredCorners[i][0]) + cs * (h * centeredCorners[i][1]);
-            if (posMode_026 == 1) {
+            if (centered == 1) {
                 corner[i][0] += x;
                 corner[i][1] += y;
             } else {
@@ -337,12 +338,12 @@ void SpriteHandle::UpdateCorners() {
         }
     } else {
         float cb[4][2] = { { 0.0f, 1.0f }, { 0.0f, 0.0f }, { 1.0f, 0.0f }, { 1.0f, 1.0f } };
-        float off[9][2] = {
+        float off[SPRITE_ANCHOR_PIVOT][2] = {
             { 0.0f, 0.0f }, { -0.5f, 0.0f }, { -1.0f, 0.0f },
             { 0.0f, -0.5f }, { -0.5f, -0.5f }, { -1.0f, -0.5f },
             { 0.0f, -1.0f }, { -0.5f, -1.0f }, { -1.0f, -1.0f },
         };
-        float *o = off[kind];
+        float *o = off[anchor];
         for (int i = 0; i < 4; i++) {
             float xx = w * cb[i][0];
             float yy = h * cb[i][1];
@@ -561,8 +562,8 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     GetTexture(e, d, slot, h->texObj, h->tlut);
     h->texFmt = e->tlutNames[slot];
     h->tevMode = mode;
-    h->posMode = textMode != 0;
-    h->posMode_026 = flag;
+    h->depthTest = depthTest != 0;
+    h->centered = centered;
     h->x = x;
     h->y = y;
     h->z = z;
@@ -703,7 +704,7 @@ void SpriteHandle_DrawSingleLayer(int type) {
     if (type < 0 || type >= 8) {
         t = 0;
     }
-    SpriteHandle_Begin2D(g_spriteCachedPosMode);
+    SpriteHandle_Begin2D(g_spriteCachedDepthTest);
     SpriteHandle_DrawLayer(t);
     SpriteHandle_End2D();
 }
@@ -713,7 +714,7 @@ void SpriteHandle_DrawLayerMask(unsigned int mask) {
     if (mask == 0) {
         return;
     }
-    SpriteHandle_Begin2D(g_spriteCachedPosMode);
+    SpriteHandle_Begin2D(g_spriteCachedDepthTest);
     for (int i = 0; i < 8; i++) {
         if (mask & (1 << i)) {
             SpriteHandle_DrawLayer(i);
@@ -924,9 +925,9 @@ void SpriteHandle_Destroy(int h) {
 }
 
 /* Saves the GX state and sets up the 2D pass: a 640x480 orthographic
- * projection, no culling, alpha test; posMode 1 also depth-tests the
+ * projection, no culling, alpha test; depthTest also depth-tests the
  * sprites' z. */
-void SpriteHandle_Begin2D(unsigned char posMode) {
+void SpriteHandle_Begin2D(unsigned char depthTest) {
     float proj[4][4];
     float view[3][4];
     Vec pos;
@@ -935,9 +936,9 @@ void SpriteHandle_Begin2D(unsigned char posMode) {
     float n;
     float f;
 
-    g_spriteCachedPosMode = posMode;
+    g_spriteCachedDepthTest = depthTest;
     GXSetZCompLoc(GX_FALSE);
-    if (posMode == 1) {
+    if (depthTest == 1) {
         GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
     } else {
         GXSetZMode(GX_FALSE, GX_ALWAYS, GX_TRUE);
@@ -948,7 +949,7 @@ void SpriteHandle_Begin2D(unsigned char posMode) {
     GXGetScissor(&g_spriteSavedGXState.scissor[0], &g_spriteSavedGXState.scissor[1], &g_spriteSavedGXState.scissor[2], &g_spriteSavedGXState.scissor[3]);
     GXSetCullMode(GX_CULL_NONE);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
-    if (!posMode) {
+    if (!depthTest) {
         n = 100.0f;
         f = 1000.0f;
     } else {
@@ -983,7 +984,7 @@ void SpriteHandle_Begin2D(unsigned char posMode) {
 }
 
 void SpriteHandle_DrawAllLayers(void) {
-    SpriteHandle_Begin2D(g_spriteCachedPosMode);
+    SpriteHandle_Begin2D(g_spriteCachedDepthTest);
     for (int i = 0; i < 8; i++) {
         SpriteHandle_DrawLayer(i);
     }
@@ -1019,15 +1020,15 @@ void SpriteHandle::DrawDefault() {
     GXTexCoordID coord;
     GXTexMapID map;
 
-    if (g_spriteCachedPosMode != posMode) {
+    if (g_spriteCachedDepthTest != depthTest) {
         modeChanged = 1;
     }
-    g_spriteCachedPosMode = posMode;
+    g_spriteCachedDepthTest = depthTest;
     if (tevMode != g_spriteCachedTevMode) {
         tevChanged = 1;
     }
     g_spriteCachedTevMode = tevMode;
-    if (posMode == 1) {
+    if (depthTest == 1) {
         is3D = 1;
     }
     if (tevMode != RESCTRL_TEV_REPLACE) {
@@ -1046,7 +1047,7 @@ void SpriteHandle::DrawDefault() {
 
     if (modeChanged) {
         SpriteHandle_End2D();
-        SpriteHandle_Begin2D(posMode);
+        SpriteHandle_Begin2D(depthTest);
     }
     GXSetBlendMode((GXBlendMode)blendType, (GXBlendFactor)blendSrc, (GXBlendFactor)blendDst,
                    (GXLogicOp)blendOp);

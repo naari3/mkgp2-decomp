@@ -50,8 +50,8 @@ struct SpriteHandle {
     /* 0x01C */ unsigned char texFmt;
     /* 0x020 */ int baseResId;
     /* 0x024 */ signed char tevMode;
-    /* 0x025 */ unsigned char posMode;
-    /* 0x026 */ unsigned char posMode_026;
+    /* 0x025 */ unsigned char depthTest; /* ResCtrl::depthTest */
+    /* 0x026 */ unsigned char centered;  /* ResCtrl::centered */
     /* 0x028 */ float x;      /* position (ResCtrl 0x14) */
     /* 0x02C */ float y;
     /* 0x030 */ float z;

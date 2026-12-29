@@ -12,7 +12,7 @@ struct clMrrCaution {
     }
     void SetPosition(float px,float py) { x=px; y=py; }
     static void ShowYX(ResCtrl &r,float py,float px,float pz) {
-        r.flag=1; r.x=px; r.y=py; r.z=pz;
+        r.centered=1; r.x=px; r.y=py; r.z=pz;
     }
     void Draw(unsigned char visible) {
         ResCtrl r;

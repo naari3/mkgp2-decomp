@@ -240,7 +240,7 @@ inline void ItemSelectState::ApplyFade(float fade) {
 static unsigned int MakeCell(unsigned int resource, const float *y) {
     ResCtrl cell;
     cell.resId = resource;
-    cell.flag = 1;
+    cell.centered = 1;
     cell.x = -640.0f;
     cell.y = *y;
     cell.z = 1.0f;
@@ -590,7 +590,7 @@ ItemGridState::ItemGridState() {
     PreloadResource(RES_ITEMSEL_USE_LAST);
     ResCtrl resource;
     resource.resId = RES_PLATE_GREEN;
-    resource.flag = 1;
+    resource.centered = 1;
     resource.x = 320.0f;
     resource.y = 150.0f;
     resource.z = 1.0f;
@@ -779,14 +779,14 @@ ItemSelectState::ItemSelectState() {
     PreloadResource(RES_ITEMSEL_BAR);
     ResCtrl res;
     res.resId = RES_ITEMSEL_PANEL;
-    res.flag = 1;
+    res.centered = 1;
     res.x = 322.0f;
     res.y = 290.0f;
     res.z = 1.0f;
     sprites[SPRITE_PANEL] = res.CreateHandle(5);
     res.Clear();
     res.resId = CharacterOrder(g_characterId) + RES_HEAD_MARIO;
-    res.flag = 1;
+    res.centered = 1;
     res.x = 532.0f;
     res.y = 186.0f;
     res.z = 1.0f;
@@ -824,7 +824,7 @@ ItemSelectState::ItemSelectState() {
     res.blendSrc = GX_BL_ONE;
     res.blendDst = GX_BL_ONE;
     res.resId = RES_ITEMSEL_BAR;
-    res.flag = 1;
+    res.centered = 1;
     res.x = 320.0f;
     res.y = 230.0f;
     res.z = 1.0f;
@@ -833,7 +833,7 @@ ItemSelectState::ItemSelectState() {
     sprites[SPRITE_BAR] = res.CreateHandle(6);
     res.Clear();
     res.resId = RES_ITEMSEL_OWN_ITEMS;
-    res.flag = 1;
+    res.centered = 1;
     res.x = 532.0f;
     res.y = 207.0f;
     res.z = 1.0f;
@@ -843,7 +843,7 @@ ItemSelectState::ItemSelectState() {
         last.mode = RESCTRL_TEV_COLOR;
         last.width = 640.0f;
         last.height = 480.0f;
-        last.flag = 1;
+        last.centered = 1;
         last.x = 320.0f;
         last.y = 240.0f;
         last.z = 1.0f;

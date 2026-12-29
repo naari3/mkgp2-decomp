@@ -34,7 +34,7 @@ static inline FlowPanelOffset operator+(const FlowPanelOffset &a, const FlowPane
 }
 
 static inline void PanelSetSpritePos(Sprite *s, const FlowPanelOffset &p) { s->x=p.x; s->y=p.y; }
-static inline void PanelShowIconAt(ResCtrl *icon, const FlowPanelOffset &p) { icon->flag=1; icon->x=p.x; icon->y=p.y; icon->z=1.0f; }
+static inline void PanelShowIconAt(ResCtrl *icon, const FlowPanelOffset &p) { icon->centered=1; icon->x=p.x; icon->y=p.y; icon->z=1.0f; }
 extern "C" {
 extern const FlowPanelOffset g_flowPanelOffsets[];
 }

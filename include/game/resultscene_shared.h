@@ -359,7 +359,7 @@ struct ResultFade {
         state = 0;
         step = 0;
         half = h;
-        a.flag = 1;
+        a.centered = 1;
         a.x = 139.0f;
         a.y = 171.0f;
         a.z = 1.0f;
@@ -367,7 +367,7 @@ struct ResultFade {
         a.colors[1] = -0x100;
         a.colors[2] = -0x100;
         a.colors[3] = -0x100;
-        b.flag = 1;
+        b.centered = 1;
         b.x = 139.0f;
         b.y = 171.0f;
         b.z = 1.0f;
