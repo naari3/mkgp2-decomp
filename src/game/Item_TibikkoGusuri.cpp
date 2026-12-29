@@ -54,7 +54,7 @@ static void Item_Explode(ItemObject *self) {
     for (int i = 0; i < 3; i++) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
-            DrawEffect_ThrowFrom(e, &self->position, 0.6f, -60.0f, 0.0f);
+            e->ThrowFrom(&self->position, 0.6f, -60.0f, 0.0f);
             e->work.smoke.grows = 1;
             e->work.smoke.size = SMOKE_LARGE;
             e->work.smoke.kind = SMOKE_WHITE;

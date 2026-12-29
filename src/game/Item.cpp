@@ -1034,7 +1034,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &position);
                 Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
-                DrawEffect_Scatter(effect, -180.0f, 180.0f);
+                effect->Scatter(-180.0f, 180.0f);
                 effect->work.smoke.size = SMOKE_SMALL;
                 effect->work.driver = common.driver;
                 Vec3_Set(&effect->work.offset, 1.0f, 1.0f, 1.0f);

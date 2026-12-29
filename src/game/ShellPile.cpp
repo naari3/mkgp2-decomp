@@ -199,7 +199,7 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &item->position);
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
-            DrawEffect_Scatter(fx, -180.0f, 180.0f);
+            fx->Scatter(-180.0f, 180.0f);
             fx->work.smoke.grows = 0;
             fx->work.smoke.size = SMOKE_LARGE;
             fx->work.smoke.kind = SMOKE_WHITE;

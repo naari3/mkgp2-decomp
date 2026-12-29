@@ -1185,10 +1185,10 @@ void Effect_InkTip_Update(DrawEffect *self) {
     if (self->work.driver != 0) {
         Vec now;
         Vec delta;
-        DrawEffect_MoveWithKart(self, now, delta);
+        self->MoveWithKart(now, delta);
     }
     self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    self->UpdateSlotRotScale();
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -1215,8 +1215,8 @@ void Effect_PompSquash_Update(DrawEffect *self) {
     }
     self->scale = 3.0f * self->work.ramp.t;
     self->slot.alpha = 1.0f - self->work.ramp.t;
-    DrawEffect_StandByKart(self, root);
-    DrawEffect_PlaceSlotUnturned(self);
+    self->StandByKart(root);
+    self->PlaceSlotUnturned();
 }
 
 /* The ink over a kart's screen after a pump shot hit it (FXMODEL_POMP_INK_TARE
@@ -1540,7 +1540,7 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
             Float_StepUp(&self->scale, 0.2f, 1.0f);
         } else {
             self->scale += (1.2f - 1.0f) / (float)(celebDuration[self->variant] - 5);
-            if (DrawEffect_FadeStep(self, 1.0f / (float)(celebDuration[self->variant] - 5))) {
+            if (self->FadeStep(1.0f / (float)(celebDuration[self->variant] - 5))) {
                 self->slot.alpha = 0.0f;
             }
         }

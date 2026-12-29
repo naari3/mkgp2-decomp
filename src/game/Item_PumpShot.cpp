@@ -538,7 +538,7 @@ static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *sub) {
             e->variant = 2;
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
-            DrawEffect_Scatter(e, -90.0f, -30.0f);
+            e->Scatter(-90.0f, -30.0f);
             e->work.driver = sub->target;
         }
     }

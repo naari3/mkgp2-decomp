@@ -164,7 +164,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     }
     Vec pos = self->pos;
     self->slot.SetPositionFromVec(pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    self->UpdateSlotRotScale();
     if ((unsigned char)self->slot.resource == 0x22) {
         Vec3_Subtract_DestFirst(&delta, &self->pos, camera);
         float inv = 1.0f / Vec3_Magnitude(&delta);

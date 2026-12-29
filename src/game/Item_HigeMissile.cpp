@@ -176,7 +176,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
                 Vec3_Set(&e->vel, 0.0f, 0.0f, 1.0f);
-                DrawEffect_Scatter(e, -180.0f, 180.0f);
+                e->Scatter(-180.0f, 180.0f);
                 e->work.smoke.size = SMOKE_SMALL;
                 e->work.driver = sub->driver;
                 Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);

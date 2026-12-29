@@ -225,7 +225,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 if (e) {
                     Vec3_Copy(&e->pos, &head);
                     SetForward(&e->vel, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    DrawEffect_Scatter(e, -60.0f, 0.0f);
+                    e->Scatter(-60.0f, 0.0f);
                     e->work.smoke.grows = 0;
                     e->work.smoke.size = SMOKE_SMALL;
                     e->work.driver = sub->target;

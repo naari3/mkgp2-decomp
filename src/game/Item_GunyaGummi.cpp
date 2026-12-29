@@ -357,7 +357,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
             for (int i = 0; i < 3; i++) {
                 DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
-                    DrawEffect_ThrowFrom(e, &kpos, 0.6f, -60.0f, 0.0f);
+                    e->ThrowFrom(&kpos, 0.6f, -60.0f, 0.0f);
                     e->work.smoke.grows = 1;
                     e->work.smoke.size = SMOKE_LARGE;
                     e->work.driver = sub->target;

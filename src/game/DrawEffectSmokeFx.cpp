@@ -79,7 +79,8 @@ inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
                 Vec3_Add_DestFirst(&group->children[i]->pos, &pos, delta);
             }
         }
-        DrawEffect_PlaceSlotUnturned(group->children[i]);
+        group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
+        group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
     }
 }
 
@@ -206,7 +207,7 @@ void Effect_WarioGas_Update(DrawEffect *self) {
     Vec offset = { 0.0f, 10.0f, -10.0f };
     Mtx44_TransformVec3(&self->pos, matrix, offset);
     self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    self->HideInFirstPerson(self->work.driver);
 }
 
 /* The heart item's hearts (HeartCompoundItem.cpp): spawns the hearts and
@@ -266,7 +267,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
         }
         break;
     case DRAWEFFECT_STATE_OUT:
-        if (DrawEffect_FadeStep(self, 0.02f)) {
+        if (self->FadeStep(0.02f)) {
             self->Free();
             break;
         }
@@ -276,7 +277,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
         if (self->work.driver) {
             Vec translation;
             Vec delta;
-            DrawEffect_MoveWithKart(self, translation, delta);
+            self->MoveWithKart(translation, delta);
         }
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
         self->slot.SetPositionFromVec(self->pos);
@@ -333,7 +334,8 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
             Vec3_Copy(&ring->children[i]->pos, &childPos);
             ring->children[i]->scale = 1.1f * (this->scale * scales[i % 3]);
             ring->children[i]->slot.alpha = slot.alpha;
-            DrawEffect_PlaceSlotUnturned(ring->children[i]);
+            ring->children[i]->slot.SetPositionFromVec(ring->children[i]->pos);
+            ring->children[i]->slot.SetScaleUniform(ring->children[i]->scale);
             ring->children[i]->slot.visible = 1;
         }
     }
@@ -359,8 +361,8 @@ void Effect_Heart_Update(DrawEffect *self) {
 
     Angle_TurnBy(self->work.turn.yaw, 6.0f);
     if (self->work.timers[0] != 0) {
-        DrawEffect_FadeIn(self, 0.2f);
-    } else if (DrawEffect_FadeStep(self, 0.05f)) {
+        self->FadeIn(0.2f);
+    } else if (self->FadeStep(0.05f)) {
         self->Free();
         return;
     }
@@ -371,8 +373,8 @@ void Effect_Heart_Update(DrawEffect *self) {
         Vec2_RotateY(&self->pos, &self->pos, self->work.turn.yaw);
         Mtx44_TransformVec3(&self->pos, m, self->pos);
     }
-    DrawEffect_PlaceSlotUnturned(self);
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    self->PlaceSlotUnturned();
+    self->HideInFirstPerson(self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -480,7 +482,7 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
             }
         }
         puff->slot.alpha = puff->work.puff.fade * alpha;
-        DrawEffect_PlaceSlotUnturned(puff);
+        puff->PlaceSlotUnturned();
         DrawEffect_TickTimers(puff->work.timers);
     }
 }
@@ -619,7 +621,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
         dirty = 1;
         break;
     case OILPOOL_FADE:
-        if (DrawEffect_FadeStep(self, 0.05f)) {
+        if (self->FadeStep(0.05f)) {
             self->Free();
             return;
         }
@@ -667,8 +669,8 @@ void Effect_RakugakiInk_Update(DrawEffect *self) {
         }
         break;
     case RAKUGAKIINK_FADE:
-        if (DrawEffect_FadeStep(self, 0.05f)) {
-            DrawEffect_HideAndFree(self);
+        if (self->FadeStep(0.05f)) {
+            self->HideAndFree();
             return;
         }
         break;
@@ -826,7 +828,7 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {
-            if (DrawEffect_FadeStepToZero(self, 0.05f)) {
+            if (self->FadeStepToZero(0.05f)) {
                 self->Free();
                 return;
             }
@@ -842,7 +844,7 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
     if (self->work.driver != 0) {
         Vec kartPos;
         Vec delta;
-        DrawEffect_MoveWithKart(self, kartPos, delta);
+        self->MoveWithKart(kartPos, delta);
     }
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationXYZFromVec(self->rot);
@@ -850,5 +852,5 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
     if (self->work.timers[0] != 0) {
         self->work.timers[0]--;
     }
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    self->HideInFirstPerson(self->work.driver);
 }

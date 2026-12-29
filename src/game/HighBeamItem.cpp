@@ -251,7 +251,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
         Mtx44_GetTranslation_RowMajor(&e->pos, e->slot.mtx);
         e->scale = HighBeam_Scale(self);
         e->slot.visible = 1;
-        DrawEffect_HideInFirstPerson(e, w->driver);
+        e->HideInFirstPerson(w->driver);
         e->slot.TickAnim(1);
     }
 

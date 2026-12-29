@@ -44,7 +44,7 @@ void DrawEffect::WaraiLine_FollowItem(Vec pos, unsigned char visible, float scal
             this->scale = scale;
             slot.alpha = alpha;
             slot.SetPositionFromVec(this->pos);
-            DrawEffect_UpdateSlotRotScale(this);
+            UpdateSlotRotScale();
             slot.visible = shown[k];
         } else {
             work.flags[0] = 0;

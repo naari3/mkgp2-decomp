@@ -72,7 +72,8 @@ static void updateChild(BazookaBlastCurve *curve, DrawEffectWork *group, DrawEff
             group->children[i]->scale = 0.0f;
             group->children[i]->slot.alpha = 0.0f;
         }
-        DrawEffect_PlaceSlotUnturned(group->children[i]);
+        group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
+        group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
     }
 }
 
@@ -183,12 +184,12 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
     KartDriver_ReadMatrix(root, self->work.driver);
     Mtx44_TransformVec3(&self->pos, root, self->work.offset);
     self->scale = self->work.flash.t * self->work.flash.size;
-    DrawEffect_PlaceSlotUnturned(self);
+    self->PlaceSlotUnturned();
     self->slot.alpha = 2.0f * (1.0f - self->work.flash.t);
     if (1.0f < self->slot.alpha) {
         self->slot.alpha = 1.0f;
     }
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    self->HideInFirstPerson(self->work.driver);
 }
 
 /* Dossun landing on a kart: one press flash (FXMODEL_PRESS1) and eight puffs
@@ -220,7 +221,7 @@ void Effect_DossunPress_Update(DrawEffect *self) {
         self->slot.BindResource(FXMODEL_PRESS1);
         self->slot.SetAnimSpeed(1.0f);
         self->scale = 2.0f;
-        DrawEffect_PlaceSlotUnturned(self);
+        self->PlaceSlotUnturned();
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:
@@ -253,8 +254,8 @@ void Effect_DossunPressPuff_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.timers[0] == 0) {
-        if (DrawEffect_FadeStep(self, 0.05f)) {
-            DrawEffect_HideAndFree(self);
+        if (self->FadeStep(0.05f)) {
+            self->HideAndFree();
             return;
         }
     }
@@ -347,7 +348,7 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
     self->slot.alpha = self->work.impactRing.fade * self->work.impactRing.peakAlpha;
     self->rot.z = Angle_Wrap(self->rot.z + self->work.impactRing.spin);
     self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    self->UpdateSlotRotScale();
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -596,7 +597,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             self->work.timers[0] == 0) {
             self->work.orb.alpha -= 0.05f;
             if (self->work.orb.alpha < 0.0f) {
-                DrawEffect_HideAndFree(self);
+                self->HideAndFree();
                 return;
             }
         }
@@ -616,7 +617,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
     } else {
         self->slot.alpha = self->work.orb.alpha;
     }
-    DrawEffect_PlaceSlot(self);
+    self->PlaceSlot();
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -697,9 +698,9 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
     Mtx44_TransformVec3(&v, g_drawEffectCamera.world, self->work.offset);
     Vec3_Subtract_DestFirst(&v, &v, &g_drawEffectCamera.eye);
     Vec3_Add_DestFirst(&self->pos, &self->work.origin, &v);
-    DrawEffect_PlaceSlotUnturned(self);
+    self->PlaceSlotUnturned();
     DrawEffect_TickTimers(self->work.timers);
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    self->HideInFirstPerson(self->work.driver);
 }
 
 /* Binds FXMODEL_FIRE_KILLER with its own matrix and hides it; the owner
@@ -978,7 +979,7 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
         break;
     }
     self->scale = 3.0f * (self->work.scaled.base * self->work.scaled.grow);
-    DrawEffect_PlaceSlotUnturned(self);
+    self->PlaceSlotUnturned();
 }
 
 /* Ground scorch of an explosion (FXMODEL_EXP_RING): grows on the ground and
@@ -1002,7 +1003,7 @@ void Effect_ExplosionRing_Update(DrawEffect *self) {
         break;
     }
     if (!self->work.timers[0]) {
-        if (DrawEffect_FadeStepToZero(self, 0.03f)) {
+        if (self->FadeStepToZero(0.03f)) {
             self->Free();
             return;
         }
@@ -1067,7 +1068,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
     self->work.ramp.t += 1.0f / 30.0f;
     if (1.0f <= self->work.ramp.t) {
         self->work.ramp.t = 1.0f;
-        if (DrawEffect_FadeStepToZero(self, 0.1f)) {
+        if (self->FadeStepToZero(0.1f)) {
             self->Free();
             return;
         }
@@ -1089,7 +1090,7 @@ void Effect_TipFire_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_TIP_FIRE);
         Vec3_Set(&self->vel, 0.0f, Rand_RangeFloat(3.0f, 5.0f), 0.0f);
-        DrawEffect_Scatter(self, 0.0f, 60.0f);
+        self->Scatter(0.0f, 60.0f);
         Vec3_Scale(self->scale, &self->vel, &self->vel);
         self->scale *= Rand_RangeFloat(3.0f, 6.0f);
         self->slot.SetScaleUniform(self->scale);
@@ -1101,7 +1102,7 @@ void Effect_TipFire_Update(DrawEffect *self) {
         break;
     }
     if (!self->work.timers[0]) {
-        if (DrawEffect_FadeStep(self, 0.05f)) {
+        if (self->FadeStep(0.05f)) {
             self->Free();
             return;
         }
@@ -1198,7 +1199,7 @@ void Effect_TipSparkBurst_Update(DrawEffect *self) {
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->rot.z = DEG_TO_RAD(Rand_RangeFloatMax(360.0f));
     self->scale = Rand_RangeFloat(0.2f, 0.5f);
-    DrawEffect_PlaceSlot(self);
+    self->PlaceSlot();
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -1242,11 +1243,11 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
         if (self->work.driver) {
             Vec3_Add_DestFirst(&self->pos, &position, &self->work.offset);
         }
-        DrawEffect_PlaceSlotUnturned(self);
+        self->PlaceSlotUnturned();
         break;
     }
     DrawEffect_TickTimers(self->work.timers);
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    self->HideInFirstPerson(self->work.driver);
 }
 
 /* A column (FXMODEL_BOM_RING_ANIM) standing on the kart at the height of
@@ -1273,7 +1274,7 @@ void Effect_BombRing_Update(DrawEffect *self) {
         break;
     }
     if (!self->work.timers[0]) {
-        if (DrawEffect_FadeStep(self, 0.2f)) {
+        if (self->FadeStep(0.2f)) {
             self->Free();
             return;
         }
@@ -1283,6 +1284,6 @@ void Effect_BombRing_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleVec3(self->scale, self->scale * self->work.ramp.t, self->scale);
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    self->HideInFirstPerson(self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }

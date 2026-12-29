@@ -598,7 +598,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
         if (e) {
             Vec3_Copy(&e->pos, &pos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
-            DrawEffect_Scatter(e, -180.0f, 180.0f);
+            e->Scatter(-180.0f, 180.0f);
             e->work.smoke.grows = 1;
             e->work.smoke.size = SMOKE_NORMAL;
             e->work.smoke.kind = SMOKE_WHITE;

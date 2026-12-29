@@ -225,7 +225,7 @@ void DrawEffect::SparkSpray_PlaceChildren(Vec position, float scale, float alpha
                 Vec3_Scale(scale, &offset, &child->work.offset);
                 Vec3_Add_DestFirst(&child->pos, &position, &offset);
                 child->pos.y += child->work.twinkle.yOffset;
-                DrawEffect_PlaceSlot(child);
+                child->PlaceSlot();
                 child->slot.alpha = alpha;
                 if (!group->children[i]->finished) {
                     child->slot.visible = 1;
@@ -357,7 +357,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         self->scale = self->work.twinkle.size * pulse;
         if (self->work.driver) {
             Vec translation;
-            DrawEffect_StandByKart(self, translation);
+            self->StandByKart(translation);
         } else {
             Vec3_Copy(&self->pos, &self->work.offset);
         }
@@ -369,8 +369,8 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         break;
     }
     }
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
-    DrawEffect_PlaceSlotUnturned(self);
+    self->HideInFirstPerson(self->work.driver);
+    self->PlaceSlotUnturned();
 }
 
 /* One smoke puff (work.smoke), tinted by work.offset, growing or fading in
@@ -490,9 +490,9 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         self->slot.alpha = 0.2f * self->work.piece.alpha;
         break;
     }
-    DrawEffect_PlaceSlot(self);
+    self->PlaceSlot();
     DrawEffect_TickTimers(self->work.timers);
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    self->HideInFirstPerson(self->work.driver);
 }
 
 /* One splash piece of a hit (HitSplashVariant; three times the size with
@@ -578,7 +578,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.driver) {
-        DrawEffect_MoveWithKart(self, translation, delta);
+        self->MoveWithKart(translation, delta);
     }
     if (self->work.item) {
         if (self->work.item->AdvanceTrackedHomingState(&self->work.offset,
@@ -597,5 +597,5 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         self->slot.SetScaleVec3(scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
     }
     DrawEffect_TickTimers(self->work.timers);
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    self->HideInFirstPerson(self->work.driver);
 }

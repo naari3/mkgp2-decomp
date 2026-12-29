@@ -112,6 +112,23 @@ struct DrawEffect {
     void SetPendingTireStrength(float value);
     void SetVariant(unsigned char variant);
     void Free();
+
+    /* The steps the effects share, inline in the headers named. */
+    /* game/DrawEffectScatter.h */
+    void Scatter(float low, float high);
+    void ThrowFrom(Vec *const &from, float speed, float low, float high);
+    void SetSmoke(int size, int kind, struct KartDriver *&driver, float r, float g, float b, int shade);
+    /* game/DrawEffectSlotInline.h */
+    void UpdateSlotRotScale();
+    void PlaceSlot();
+    void PlaceSlotUnturned();
+    void HideInFirstPerson(struct KartDriver *kart);
+    void HideAndFree();
+    int FadeStep(float step);
+    int FadeStepToZero(float step);
+    void FadeIn(float step);
+    void MoveWithKart(Vec &now, Vec &delta);
+    void StandByKart(Vec &kart);
     void ReleaseSprayChildren(DrawEffectWork *group);
     int AnimDone();
     void ResetShadow();

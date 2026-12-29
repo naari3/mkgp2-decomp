@@ -354,7 +354,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
     for (i = 0; i < 6; i++) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
-            DrawEffect_ThrowFrom(e, &self->position, 0.6f, -180.0f, 180.0f);
+            e->ThrowFrom(&self->position, 0.6f, -180.0f, 180.0f);
             e->work.smoke.grows = 1;
             e->work.smoke.size = SMOKE_NORMAL;
             e->work.driver = w->target;

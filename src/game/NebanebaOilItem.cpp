@@ -446,7 +446,7 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
             Vec3_Copy(&fx->pos, &pos);
             if (target == 0) {
                 Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-                DrawEffect_Scatter(fx, -90.0f, -30.0f);
+                fx->Scatter(-90.0f, -30.0f);
             }
             fx->variant = HITSPLASH_OIL;
             fx->work.driver = 0;
@@ -463,7 +463,7 @@ static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver) {
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-            DrawEffect_Scatter(fx, -90.0f, -30.0f);
+            fx->Scatter(-90.0f, -30.0f);
             fx->variant = HITSPLASH_OIL;
             fx->work.driver = driver;
             fx->work.target = 0;
