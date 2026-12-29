@@ -299,7 +299,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                     if (sub->child != 0) {
                         sub->child->common.SetAliased(sub->aliased);
                         sub->child->kind = ITEM_NEBANEBA_OIL_HIT;
-                        sub->child->sprite.modelIndex = 0x9b; /* no_model */
+                        sub->child->sprite.modelIndex = ITEMMODEL_NONE_9B;
                         sub->child->common.active = 1;
                         sub->child->common.owner = sub->owner;
                         sub->child->common.driver = sub->driver;
