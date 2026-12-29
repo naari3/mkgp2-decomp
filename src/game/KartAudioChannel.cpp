@@ -195,7 +195,7 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
         break;
     case ITEM_REIKONKA:
         if (muted == 1) {
-            SoundMgr_Stop(ChannelSe(0xC5));
+            SoundMgr_Stop(ChannelSe(SE_REIKONKA));
         }
         break;
     case ITEM_ONCHI_SPEAKER:
@@ -209,7 +209,7 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
     case ITEM_HARISENBON:
     case ITEM_GABYOU:
     case ITEM_KAKUKAKU_TIYA:
-        SoundMgr_Stop(ChannelSe(0x8A));
+        SoundMgr_Stop(ChannelSe(SE_SPIKE_HIT_VOICE));
         break;
     case ITEM_GUNYA_GUMMI:
         SoundMgr_Stop(ChannelSe(SE_GUNYA_GUMMI_HIT));
@@ -260,7 +260,7 @@ void KartAudioChannel::PlayTireSE(int kind)
 void KartAudioChannel::StopTireSE(unsigned char clear)
 {
     if (tireSE != -1) {
-        SoundMgr_Stop(ChannelSe(0x8a));
+        SoundMgr_Stop(ChannelSe(SE_SPIKE_HIT_VOICE));
         if (clear == 1) {
             tireSE = -1;
         }
@@ -557,7 +557,7 @@ void KartAudioChannel::Update()
 
     if (tireSE == 2) {
         if (engineLevel > 0.01f) {
-            if (!SoundMgr_IsActive(ChannelSe(0x8A))) {
+            if (!SoundMgr_IsActive(ChannelSe(SE_SPIKE_HIT_VOICE))) {
                 PlayTireSE(2);
             }
             FollowSource(0x8A);

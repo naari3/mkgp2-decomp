@@ -222,35 +222,35 @@ struct RibbonUvIdx { int i[4][2]; };
 extern "C" unsigned int __cvt_fp2unsigned(float f); /* compiler runtime helper, no header */
 static int Ribbon_GetKind(int id) {
     switch (id) {
-    case 0xC49:
-    case 0xC4A:
-    case 0xC4B:
-    case 0xC4C:
-    case 0xC51:
-    case 0xC52:
-    case 0xC53:
-    case 0xC54:
-    case 0xC59:
-    case 0xC5A:
-    case 0xC5B:
-    case 0xC5C:
-    case 0xC5E:
-    case 0xC61:
-    case 0xC62:
+    case RES_CP_FACE_MARIO:
+    case RES_CP_FACE_LUIGI:
+    case RES_CP_FACE_WARIO:
+    case RES_CP_FACE_PEACH:
+    case RES_CP_FACE_BOWSER:
+    case RES_CP_FACE_TOAD:
+    case RES_CP_FACE_DK:
+    case RES_CP_FACE_YOSHI:
+    case RES_CP_FACE_PACMAN:
+    case RES_CP_FACE_MSPACMAN:
+    case RES_CP_FACE_BLINKY:
+    case RES_CP_FACE_WALUIGI:
+    case RES_CP_FACE_MAMETCH:
+    case RES_CP_FACE_ROBO_BLACK:
+    case RES_CP_FACE_ROBO_WHITE:
         return 0;
-    case 0xC32:
-    case 0xC33:
-    case 0xC34:
-    case 0xC35:
-    case 0xC36:
-    case 0xC37:
-    case 0xC38:
-    case 0xC39:
-    case 0xC3A:
-    case 0xC3B:
-    case 0xC3C:
-    case 0xC3D:
-    case 0xC3E:
+    case RES_CP_MARIO_CAP:
+    case RES_CP_CAP_LUIGI:
+    case RES_CP_CAP_PACMAN:
+    case RES_CP_CAP_WALUIGI:
+    case RES_CP_CAP_PEACH:
+    case RES_CP_CAP_YOSHI:
+    case RES_CP_CAP_BLINKY:
+    case RES_CP_CAP_MAMETCH:
+    case RES_CP_CAP_MSPACMAN:
+    case RES_CP_CAP_TOAD:
+    case RES_CP_CAP_WARIO:
+    case RES_CP_CAP_DK:
+    case RES_CP_CAP_BOWSER:
         return 1;
     default:
         return 2;

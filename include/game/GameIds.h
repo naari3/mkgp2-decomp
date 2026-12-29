@@ -292,6 +292,84 @@ enum SceneSprite {
     RES_VS_WAIT_INSERT_CARD = 0x1B21    /* "ããªãªã«ã¼ããå¥ãããã¾ã" */
 };
 
+/* The NamCam dressing-up pictures: the caps and wigs laid on a photo in a race
+ * (tpl2_cp_namCAM*.tpl), the drawn faces that stand in for a photo (with their
+ * face when hit), and the large frames of the photo screen
+ * (tpl2_namCAMshot_frame*.tpl; the same caps and wigs). RES_CP_MARIO_CAP and
+ * RES_CP_WIG_COLOURFUL are the first cap and wig, RES_CP_FACE_MARIO the first
+ * face. */
+enum NamCamSprite {
+    RES_CP_CAP_LUIGI = 0xC33,
+    RES_CP_CAP_PACMAN = 0xC34,
+    RES_CP_CAP_WALUIGI = 0xC35,
+    RES_CP_CAP_PEACH = 0xC36,
+    RES_CP_CAP_YOSHI = 0xC37,
+    RES_CP_CAP_BLINKY = 0xC38,
+    RES_CP_CAP_MAMETCH = 0xC39,
+    RES_CP_CAP_MSPACMAN = 0xC3A,
+    RES_CP_CAP_TOAD = 0xC3B,
+    RES_CP_CAP_WARIO = 0xC3C,
+    RES_CP_CAP_DK = 0xC3D,
+    RES_CP_CAP_BOWSER = 0xC3E,
+    RES_CP_WIG_COWBOY = 0xC40,
+    RES_CP_WIG_CLEOPATRA = 0xC41,
+    RES_CP_WIG_PIRATE = 0xC42,
+    RES_CP_WIG_CAT = 0xC43,
+    RES_CP_WIG_PROFESSOR = 0xC44,
+    RES_CP_WIG_SAMURAI = 0xC45,
+    RES_CP_WIG_DINOSAUR = 0xC46,
+    RES_CP_WIG_BEAR = 0xC47,
+    RES_CP_WIG_HATTER = 0xC48,
+    RES_CP_FACE_LUIGI = 0xC4A,
+    RES_CP_FACE_WARIO = 0xC4B,
+    RES_CP_FACE_PEACH = 0xC4C,
+    RES_CP_FACE_MARIO_HIT = 0xC4D,
+    RES_CP_FACE_LUIGI_HIT = 0xC4E,
+    RES_CP_FACE_WARIO_HIT = 0xC4F,
+    RES_CP_FACE_PEACH_HIT = 0xC50,
+    RES_CP_FACE_BOWSER = 0xC51,
+    RES_CP_FACE_TOAD = 0xC52,
+    RES_CP_FACE_DK = 0xC53,
+    RES_CP_FACE_YOSHI = 0xC54,
+    RES_CP_FACE_BOWSER_HIT = 0xC55,
+    RES_CP_FACE_TOAD_HIT = 0xC56,
+    RES_CP_FACE_DK_HIT = 0xC57,
+    RES_CP_FACE_YOSHI_HIT = 0xC58,
+    RES_CP_FACE_PACMAN = 0xC59,
+    RES_CP_FACE_MSPACMAN = 0xC5A,
+    RES_CP_FACE_BLINKY = 0xC5B,
+    RES_CP_FACE_WALUIGI = 0xC5C,
+    RES_CP_FACE_PACMAN_HIT = 0xC5D,
+    RES_CP_FACE_MAMETCH = 0xC5E,
+    RES_CP_FACE_MAMETCH_HIT = 0xC5F,
+    RES_CP_FACE_WALUIGI_HIT = 0xC60,
+    RES_CP_FACE_ROBO_BLACK = 0xC61,
+    RES_CP_FACE_ROBO_WHITE = 0xC62,
+    RES_NAMCAM_FRAME_MARIO = 0x1CB7,
+    RES_NAMCAM_FRAME_LUIGI = 0x1CB8,
+    RES_NAMCAM_FRAME_PACMAN = 0x1CB9,
+    RES_NAMCAM_FRAME_WALUIGI = 0x1CBA,
+    RES_NAMCAM_FRAME_PEACH = 0x1CBB,
+    RES_NAMCAM_FRAME_YOSHI = 0x1CBC,
+    RES_NAMCAM_FRAME_BLINKY = 0x1CBD,
+    RES_NAMCAM_FRAME_MAMETCH = 0x1CBE,
+    RES_NAMCAM_FRAME_MSPACMAN = 0x1CBF,
+    RES_NAMCAM_FRAME_TOAD = 0x1CC0,
+    RES_NAMCAM_FRAME_WARIO = 0x1CC1,
+    RES_NAMCAM_FRAME_DK = 0x1CC2,
+    RES_NAMCAM_FRAME_BOWSER = 0x1CC3,
+    RES_NAMCAM_FRAME_WIG_COLOURFUL = 0x1CC4,
+    RES_NAMCAM_FRAME_WIG_COWBOY = 0x1CC5,
+    RES_NAMCAM_FRAME_WIG_CLEOPATRA = 0x1CC6,
+    RES_NAMCAM_FRAME_WIG_PIRATE = 0x1CC7,
+    RES_NAMCAM_FRAME_WIG_CAT = 0x1CC8,
+    RES_NAMCAM_FRAME_WIG_PROFESSOR = 0x1CC9,
+    RES_NAMCAM_FRAME_WIG_SAMURAI = 0x1CCA,
+    RES_NAMCAM_FRAME_WIG_DINOSAUR = 0x1CCB,
+    RES_NAMCAM_FRAME_WIG_BEAR = 0x1CCC,
+    RES_NAMCAM_FRAME_WIG_HATTER = 0x1CCD
+};
+
 /* The burst behind the "hit" messages and face cut-ins (tpl2_cutin_pop*.tpl;
  * HitMessageOverlay.cpp, FaceEffect.cpp). */
 enum CutinPopSprite {
