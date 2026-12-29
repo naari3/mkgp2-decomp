@@ -36,6 +36,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/ItemChaseInline.h"
 #include "game/FloatStep.h"
 #include "game/DrawEffectScatter.h"
 
@@ -209,9 +210,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->HomingScanAndSteer(&self->rotation.y, 0);
-    Item_AccelForClass(self, 17.0f, 22.0f);
-    RaceVoice_OnItemMove(&self->position.x);
+    Item_ChaseKart(self, 17.0f, 22.0f);
     self->EaseScale(2.0f);
     collision = self->CheckCollision();
     switch (collision) {

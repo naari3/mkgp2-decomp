@@ -38,6 +38,7 @@
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
 #include "game/ItemSmokeInline.h"
+#include "game/ItemChaseInline.h"
 
 /* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
  * in versus mode, else a random one). Held until used, then thrown (speed
@@ -173,9 +174,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->HomingScanAndSteer(&self->rotation.y, 0);
-    Item_AccelForClass(self, 17.0f, 22.0f);
-    RaceVoice_OnItemMove(&self->position.x);
+    Item_ChaseKart(self, 17.0f, 22.0f);
     self->EaseScale(2.0f);
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:

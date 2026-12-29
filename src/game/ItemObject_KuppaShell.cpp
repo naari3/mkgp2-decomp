@@ -30,6 +30,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ShellPile.h"
 #include "game/ItemTicks.h"
+#include "game/ItemChaseInline.h"
 
 /* Defined below. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
@@ -201,15 +202,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 self->velocity.y *= -0.1f;
                 Item_ProbeLateralGroundPitch(self->position, Vec3_ToYaw(&self->velocity), 5.0f,
                                              self->position.y - gy);
-                if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
-                    if (0.0f < self->rotation.z) {
-                        Vec2_RotateY(&self->velocity, &self->velocity,
-                                     0.1f * -(self->rotation.z - DEG_TO_RAD(15.0f)));
-                    } else {
-                        Vec2_RotateY(&self->velocity, &self->velocity,
-                                     0.1f * -(DEG_TO_RAD(15.0f) + self->rotation.z));
-                    }
-                }
+                Item_TurnWithLean(self);
             }
         } else {
             Item_HitOff(self);
@@ -267,13 +260,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
         self->velocity.y *= 0.1f;
         self->rotation.z =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
-        if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
-            if (0.0f < self->rotation.z) {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - DEG_TO_RAD(15.0f)));
-            } else {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(DEG_TO_RAD(15.0f) + self->rotation.z));
-            }
-        }
+        Item_TurnWithLean(self);
     }
 }
 
