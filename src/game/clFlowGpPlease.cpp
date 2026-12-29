@@ -81,6 +81,8 @@ clFlowGpPlease::clFlowGpPlease() {
     FadeNodeIn(panel);
     list.push_back(panel);
     if (g_roundIndex >= ROUND_INDEX_URA_FIRST) {
+        /* moves the cup name right to make room for the star; the step
+         * 1.0e39f is past FLT_MAX (infinity), so it is there at once */
         panel->tracks[3].SetAll(350.0f, 350.0f, 1.0e39f, 0.0f, 350.0f);
         panel = new nsMenuUtil::clSpriteNode(220.0f, 90.0f, RES_CARDINFO_URA_STAR, 7, 20);
         FadeNodeIn(panel);
