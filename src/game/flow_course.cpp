@@ -1031,45 +1031,9 @@ int clFlowCourse::AdvanceRow(int index) {
     return 1;
 }
 
-/* UpdatePreview with FlowCourse_GetCup written out; nothing calls it. */
+/* Shows a course: UpdatePreview in place. Nothing calls it. */
 void clFlowCourse::SetCourse(int index) {
-    int cup = index / 2;
-    int cupId;
-
-    *mapIdA = g_cupMapIds[cup][0];
-    *mapIdB = g_cupMapIds[cup][1];
-    preview.Clear();
-    switch (cup) {
-    case 0:
-        cupId = CUP_YI;
-        break;
-    case 1:
-        cupId = CUP_MR;
-        break;
-    case 2:
-        cupId = CUP_DN;
-        break;
-    case 3:
-        cupId = CUP_DK;
-        break;
-    case 4:
-        cupId = CUP_WC;
-        break;
-    case 5:
-        cupId = CUP_PC;
-        break;
-    case 6:
-        cupId = CUP_KP;
-        break;
-    case 7:
-        cupId = CUP_RB;
-        break;
-    default:
-        cupId = CUP_MR;
-        break;
-    }
-    preview.resId = Course_GetNameSprite(cupId, index % 2);
-    preview.Show(265.0f, 388.0f, 1.0f);
+    UpdatePreview(index);
 }
 /* The other cabinets' cursors on the course rows. An ordinary function
  * defined last in the file: -inline deferred generates it first, so its
