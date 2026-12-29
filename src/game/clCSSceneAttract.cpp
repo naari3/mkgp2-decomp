@@ -4175,8 +4175,8 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
             o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
-    PreloadEffectResources(1);
-    PreloadEffectResources(9);
+    PreloadEffectResources(FXSET_CUP_MR);
+    PreloadEffectResources(FXSET_KART);
     PreloadItemResources(0x32);
     PreloadItemResources(0x39);
     PreloadItemResources(8);
@@ -4308,8 +4308,8 @@ inline clCSPartsExplain::clCSPartsExplain()
             o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
-    PreloadEffectResources(2);
-    PreloadEffectResources(9);
+    PreloadEffectResources(FXSET_CUP_DK);
+    PreloadEffectResources(FXSET_KART);
     if (mode == 1) {
         for (i = 0x3E; i <= 0x4C; i++) {
             cache->Preload(i);
