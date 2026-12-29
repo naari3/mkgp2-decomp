@@ -1111,6 +1111,9 @@ enum RenewStep {
 
 typedef clInputInterface InputPlayer;
 
+/* The staff ghost bookkeeping page (its only user): its rows, the one
+ * under the cursor blinking. The cursor counts from row 11 (NEXT PAGE),
+ * after the 11 rows of figures. */
 inline void clTestMode::DrawMenu(TestMenuLine *items) {
     int selected = cursor + 11;
     for (int i = 0; items[i].text != 0; i++) {
@@ -1247,6 +1250,8 @@ inline void clTestMode::DrawItems(int sel) {
     }
 }
 
+/* The card data check page, the row under `sub` blinking; `sub` counts
+ * from row 3 (CHECK START). */
 inline void clTestMode::DrawCardDataCheckItems() {
     int i;
     int sel = sub + 3;
