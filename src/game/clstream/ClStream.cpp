@@ -34,7 +34,7 @@ struct ClStream {
     /* 0x010 */ unsigned int flags; /* 0x1 resend the rate, 0x2 resend the volume, 0x4 resend
                                      * the pan (0x1 and 0x4 only from
                                      * the unused setters); 0x38 fade-out step
-                                     * per frame (ClStream_FadeOut); 0x1C0 counts the silent
+                                     * per frame (clStream::fade); 0x1C0 counts the silent
                                      * buffers after the end of a stream without a loop, and
                                      * at 0x100 the stream callback stops it */
     /* 0x014 */ unsigned char rate;
@@ -87,8 +87,6 @@ extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0
 
 } /* extern "C" */
 
-extern "C" u32 ClStream_FillCallback(void *buffer1, u32 avail, void *buffer2, u32 extra, u32 user);
-
 static void ResetStream(int i) {
     g_ClStreams[i].state = CLSTREAM_IDLE;
     g_ClStreams[i].info = 0;
@@ -98,7 +96,7 @@ static void ResetStream(int i) {
 
 /* The gotos stay: breaking out of the loop and testing i < 5 after it gives
  * different code (tried 12-28). */
-extern "C" void ClStream_Init(void) {
+void clStream::init(void) {
     int i;
     if (g_ClStream_Initialized) return;
     for (i = 0; i < 5; i++) {
@@ -113,7 +111,7 @@ extern "C" void ClStream_Init(void) {
         if (g_ClStreams[i].base == 0) goto fail;
         g_ClStreams[i].handle = sndStreamAllocEx(0xff, g_ClStreams[i].base,
             0x17760, 0xbb80, 0x7f, 0x40, 0x40, 0, 0, 0, 0x30001,
-            ClStream_FillCallback, (u32)&g_ClStreams[i], 0);
+            clStream::fillCallback, (u32)&g_ClStreams[i], 0);
         if (g_ClStreams[i].handle == -1) {
             DebugPrintf("sndStreamAllocEx() is failed.\n");
             goto fail;
@@ -138,8 +136,8 @@ fail:
     g_ClStream_Initialized = 0;
 }
 
-/* MusyX calls: see ClStream_Init. */
-extern "C" void ClStream_Shutdown(void) {
+/* MusyX calls: see clStream::init. */
+void clStream::shutdown(void) {
     if (!g_ClStream_Initialized) {
         return;
     }
@@ -156,31 +154,31 @@ extern "C" void ClStream_Shutdown(void) {
     g_ClStream_Initialized = 0;
 }
 
-extern "C" void ClStream_SetGameVolume(unsigned char volume) {
+void clStream::setGameVolume(unsigned char volume) {
     if (g_clStreamGameVolume != volume) {
         g_clStreamGameVolume = volume;
     }
 }
 
-extern "C" void ClStream_SetAttractVolume(unsigned char volume) {
+void clStream::setAttractVolume(unsigned char volume) {
     if (g_clStreamAttractVolume != volume) {
         g_clStreamAttractVolume = volume;
     }
 }
 
-extern "C" void ClStream_SetBus0Volume(unsigned char volume) {
+void clStream::setBus0Volume(unsigned char volume) {
     if (g_clStreamBus0Volume != volume) {
         g_clStreamBus0Volume = volume;
     }
 }
 
-extern "C" void ClStream_SetBus1Volume(unsigned char volume) {
+void clStream::setBus1Volume(unsigned char volume) {
     if (g_clStreamBus1Volume != volume) {
         g_clStreamBus1Volume = volume;
     }
 }
 
-extern "C" void ClStream_SetAttractMode(unsigned char on) {
+void clStream::setAttractMode(unsigned char on) {
     if (g_clStreamAttractMode != on) {
         g_clStreamAttractMode = on;
     }
@@ -221,8 +219,8 @@ static unsigned int AllocStream(void) {
 }
 
 /* Opens a mono stream, centred, on mix bus 0 or 1; returns its slot or -1.
- * ClStream_UpdateAll starts it. */
-extern "C" int ClStream_PlayMono(const char *path, unsigned char rate, unsigned char bus) {
+ * clStream::updateAll starts it. */
+int clStream::playMono(const char *path, unsigned char rate, unsigned char bus) {
     if (!g_ClStream_Initialized) {
         return -1;
     }
@@ -253,7 +251,7 @@ static ClStream *GetStream(unsigned int i) {
  * right, linked so that they start together (the left's pair is the right
  * slot, the right's pair2 the left). Returns the left slot, or -1. When
  * only one slot is free, the -1 of the other indexes g_ClStreams[-1]. */
-extern "C" int ClStream_PlayStereo(const char *left, const char *right, unsigned char rate) {
+int clStream::playStereo(const char *left, const char *right, unsigned char rate) {
     DVDFileInfo *file;
     if (!g_ClStream_Initialized) return -1;
     Lock();
@@ -296,7 +294,7 @@ extern "C" int ClStream_PlayStereo(const char *left, const char *right, unsigned
 
 /* Fades stream index (and its stereo partner) out by speed (1..7) steps
  * a frame. Returns 0 for a bad index, 1 otherwise. */
-extern "C" unsigned char ClStream_FadeOut(unsigned int index, unsigned char speed) {
+unsigned char clStream::fade(unsigned int index, unsigned char speed) {
     if (!g_ClStream_Initialized) {
         return 1;
     }
@@ -332,7 +330,7 @@ inline void ClStream::Stop() {
 
 /* Stops stream i and its stereo partner at once: silences and deactivates
  * the voice once it plays, and closes the file. */
-extern "C" unsigned char ClStream_Stop(unsigned int i) {
+unsigned char clStream::stop(unsigned int i) {
     if (!g_ClStream_Initialized) {
         return 1;
     }
@@ -354,7 +352,7 @@ extern "C" unsigned char ClStream_Stop(unsigned int i) {
 
 /* Sets the volume of stream i (and its partner); a playing stream sends
  * it on the next update. */
-extern "C" unsigned char ClStream_SetVolume(unsigned int i, unsigned char vol) {
+unsigned char clStream::setVolume(unsigned int i, unsigned char vol) {
     if (!g_ClStream_Initialized) {
         return 1;
     }
@@ -384,7 +382,7 @@ extern "C" unsigned char ClStream_SetVolume(unsigned int i, unsigned char vol) {
 /* ASSUMED: the setters behind clStream::setPan and setSpeed (ClSound.cpp),
  * dropped by the linker with them. The update still handles their flags 0x4 and
  * 0x1, which nothing else sets. */
-extern "C" unsigned char ClStream_SetPan(unsigned int i, unsigned char pan) {
+unsigned char clStream::setPan(unsigned int i, unsigned char pan) {
     if (!g_ClStream_Initialized) {
         return 1;
     }
@@ -401,7 +399,7 @@ extern "C" unsigned char ClStream_SetPan(unsigned int i, unsigned char pan) {
     return 1;
 }
 
-extern "C" unsigned char ClStream_SetSpeed(unsigned int i, unsigned char speed) {
+unsigned char clStream::setSpeed(unsigned int i, unsigned char speed) {
     if (!g_ClStream_Initialized) {
         return 1;
     }
@@ -418,7 +416,7 @@ extern "C" unsigned char ClStream_SetSpeed(unsigned int i, unsigned char speed) 
     return 1;
 }
 
-extern "C" unsigned char ClStream_IsActive(unsigned int i) {
+unsigned char clStream::isActive(unsigned int i) {
     if (!g_ClStream_Initialized) {
         return 0;
     }
@@ -502,7 +500,7 @@ inline unsigned int ClStream::GetFrequency() {
  * when both halves are), START sets the mix and activates the stream,
  * PLAY keeps reading ahead, sends full buffers to ARAM and steps a fade
  * out, and STOP shuts the stream and closes its file. */
-extern "C" void ClStream_UpdateAll(void) {
+void clStream::updateAll(void) {
     DVDFileInfo *firstFile;
     ClStream *end;
     unsigned int loopEnd;
@@ -599,7 +597,7 @@ extern "C" void ClStream_UpdateAll(void) {
  * freed. A stream that has played four silent buffers after its end is
  * stopped. */
 /* MusyX asks for more samples; user is the stream (g_ClStreams entry). */
-u32 ClStream_FillCallback(void *buffer1, u32 avail, void *buffer2, u32 extra, u32 user) {
+u32 clStream::fillCallback(void *buffer1, u32 avail, void *buffer2, u32 extra, u32 user) {
     ClStream *s = (ClStream *)user;
     unsigned int total = avail + extra;
     int freed = 0;

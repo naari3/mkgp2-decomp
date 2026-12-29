@@ -316,7 +316,7 @@ void FlowDispatcher::DrawDebugOverlay() {
         OverlayText(1, 2, 20, "all %2.5f", accumulated);
         break;
     }
-    case OVERLAY_SOUND: ClSound_DrawDebugEvents(); break;
+    case OVERLAY_SOUND: clSound::drawDebugEvents(); break;
     case OVERLAY_PCB: DebugOverlay_DumpPcbState(); break;
     case OVERLAY_PHYSICS: DebugOverlay_KartPhysicsForLocalPlayer(); break;
     case OVERLAY_BUILD:

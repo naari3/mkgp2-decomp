@@ -67,7 +67,7 @@ static inline void Challenge_CoastKart(clCarObject *&car, float scale)
  * countdown and the course. */
 static inline void Challenge_UpdateSurroundings(LakituStart *&lakitu, clMap *&course)
 {
-    ClSound_UpdateListenerFromCourseCamera();
+    clSound::updateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
     course->UpdateAndCullZones_Timed();
 }

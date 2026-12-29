@@ -12156,6 +12156,10 @@ constructor) and resultscene's ResultParamsSprite with the dol unchanged.
   Resource_LoadTexUV, so the name would be a guess.
   clRanklog in the log is clRankLog (the RTTI name); its two empty hooks
   that took the singleton as an int became members.
+  clSound and clStream are classes of static members (12-29): the
+  "clStream::stop( %d ) is failed" lines print the slot handle that
+  ClStream_Stop took, so clStream is ClStream.cpp; ClSound.cpp's wrappers by
+  BGM id are clSound::stopStream and the like.
 
 - Checked 12-28 (lane 2, tools/helpers/free_fn_census.py): card_pack and
   card_unpack (card2.cpp): the mkgp2-pc port's own C code calls them by

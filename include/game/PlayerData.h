@@ -57,7 +57,7 @@ typedef struct PlayerData PlayerData;
 struct UnlockRemap;
 struct PlayerData {
     /* 0x000 */ unsigned short name[6]; /* NAME, six UTF-16 units */
-    /* 0x00C */ unsigned char volume; /* VOLUME, 0..4, default 2 (ClSound_CardVolumeLevel maps it to a stream volume) */
+    /* 0x00C */ unsigned char volume; /* VOLUME, 0..4, default 2 (clSound::cardVolumeLevel maps it to a stream volume) */
     /* 0x00D */ unsigned char lastGetItem; /* LAST-GET-ITEM, an item index, PLAYERDATA_NO_LAST_ITEM for none */
     /* 0x00E */ unsigned short wins; /* WINS */
     /* 0x010 */ unsigned short losses; /* LOSE */

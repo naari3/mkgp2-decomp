@@ -46,7 +46,7 @@ extern struct RaceSound *g_raceSound;
  * once a frame, Command takes the scene's commands. */
 typedef struct RaceSound {
     /* 0x000 */ unsigned char kind;     /* 0 = no BGM */
-    /* 0x001 */ unsigned char volume;   /* ClSound_CardVolumeLevel */
+    /* 0x001 */ unsigned char volume;   /* clSound::cardVolumeLevel */
     /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ const int *bgm;         /* the cup's two stream ids */
     /* 0x008 */ int mode;

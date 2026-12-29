@@ -201,9 +201,9 @@ void clMessageTask::Update() {
 
 clMessageTask::~clMessageTask() {
     if (idx % 2 == 0) {
-        ClSound_Stop(SE_RESULT_MESSAGE_1);
+        clSound::stop(SE_RESULT_MESSAGE_1);
     } else {
-        ClSound_Stop(SE_RESULT_MESSAGE_2);
+        clSound::stop(SE_RESULT_MESSAGE_2);
     }
 }
 
@@ -470,8 +470,8 @@ void clStaffrollTask::Update() {
     if ((GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM) ||
          GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL)) &&
         fade < 0.0f) {
-        if (clStream_IsPlaying(BGM_SYS_END)) {
-            clStream_fade(BGM_SYS_END, 1);
+        if (clSound::isStreamPlaying(BGM_SYS_END)) {
+            clSound::fadeStream(BGM_SYS_END, 1);
         }
         fade = 0.0f;
     }
@@ -514,7 +514,7 @@ clCSSceneEnding::~clCSSceneEnding() {
     if (task) {
         delete task;
     }
-    clStream_StopIfPlaying(BGM_SYS_END);
+    clSound::stopStreamIfPlaying(BGM_SYS_END);
 }
 
 clStaffrollTask::clStaffrollTask(int cup) {
@@ -557,7 +557,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
         PreloadResource(RES_ED_COPYRIGHT_E);
     }
     PreloadResource(RES_NAMCO_LOGO);
-    ClSound_PlayBgm(BGM_SYS_END);
+    clSound::playBgm(BGM_SYS_END);
 }
 
 extern "C" {

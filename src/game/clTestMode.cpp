@@ -1361,8 +1361,8 @@ clTestMode::clTestMode(int pageId_)
     g_testModeActive = 1;
     TCPConn_InitBuffers();
     PCBComm_Init();
-    ClSound_StopAll();
-    clStream_StopAll();
+    clSound::stopAll();
+    clSound::stopAllStreams();
     Frame_SetClearColor(0, 0, 0, 0);
     english = isEnglishVersion();
     DisplayContext_Ensure();
@@ -2362,22 +2362,22 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
             }
             if (pl->IsPressed(INPUT_TEST)) {
                 if (sub != 0) {
-                    clSound_setSystemVolume((data->sound.volume << 7) / 15);
-                    ClSound_SetGameVolume((data->sound.volume << 7) / 15);
-                    clSound_setAttractVolume((data->sound.attractVolume << 7) / 15);
-                    ClStream_SetBus0Volume(data->sound.soundMode);
-                    ClStream_SetBus1Volume(data->sound.soundOption);
+                    clSound::setSystemVolume((data->sound.volume << 7) / 15);
+                    clSound::setGameVolume((data->sound.volume << 7) / 15);
+                    clSound::setAttractVolume((data->sound.attractVolume << 7) / 15);
+                    clStream::setBus0Volume(data->sound.soundMode);
+                    clStream::setBus1Volume(data->sound.soundOption);
                     if (sub == 3) {
-                        ClSound_SetAttractMode(1);
+                        clSound::setAttractMode(1);
                     } else {
-                        ClSound_SetAttractMode(0);
+                        clSound::setAttractMode(0);
                     }
                     if (sub == 1) {
                         timer = 180;
                         SoundMgr_Play(SE_SPEAKER_CHECK);
                     } else {
                         timer = 600;
-                        ClSound_PlayBgmStream(streams[sub - 2]);
+                        clSound::playStream(streams[sub - 2]);
                     }
                 } else {
                     timer = 600;
@@ -2391,12 +2391,12 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
                 timer = -1;
                 if (sub != 0) {
                     if (sub == 1) {
-                        ClSound_Stop(0);
+                        clSound::stop(0);
                     } else {
-                        clStream_stop(streams[sub - 2]);
+                        clSound::stopStream(streams[sub - 2]);
                     }
                 }
-                ClSound_SetAttractMode(0);
+                clSound::setAttractMode(0);
             }
         }
     }

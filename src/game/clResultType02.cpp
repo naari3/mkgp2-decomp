@@ -33,7 +33,7 @@ void clResultType02::Enter(unsigned int state) {
             child = clRsContinueBT_Create();
             break;
         case RESULT_GAME_OVER:
-            clStream_StopIfPlaying(BGM_SYS_SLT);
+            clSound::stopStreamIfPlaying(BGM_SYS_SLT);
             RoundResult_Destroy();
             child = new clGameOver;
             break;
@@ -61,7 +61,7 @@ void clResultType02::Leave(unsigned int state) {
         case RESULT_CONTINUE:
             g_flashFx->FadeOut();
             if (g_continueChosen) {
-                clStream_StopIfPlaying(BGM_SYS_SLT);
+                clSound::stopStreamIfPlaying(BGM_SYS_SLT);
                 this->state = RESULT_NONE;
             } else {
                 this->state = RESULT_GAME_OVER;

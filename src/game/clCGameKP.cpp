@@ -1164,7 +1164,7 @@ int clCGameKP::Update() {
             startSePlaying = 1;
         }
     } else if (startSePlaying == 1) {
-        ClSound_FadeOut(SE_KP_FOG, 1);
+        clSound::fadeOut(SE_KP_FOG, 1);
         startSePlaying = 0;
     }
     teSingleton<clMenuInput>::GetInstance()->ProcessInput();

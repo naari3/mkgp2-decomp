@@ -1238,7 +1238,7 @@ enum ItemId {
     ITEM_COUNT = 0x115
 };
 
-/* BGM stream ids (ClSound_PlayBgmStream, clStream_*), named after the
+/* BGM stream ids (clSound::playStream, clSound::*Stream), named after the
  * stream files in kBgmDspFilenameTable (clsound/ClSound.cpp), one L/R pair per
  * id. STG1-STG8 are the stages' music; each has a second file whose name
  * ends in "s" (the _S ids). */

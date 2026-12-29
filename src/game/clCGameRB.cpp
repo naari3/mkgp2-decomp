@@ -1155,7 +1155,7 @@ int clCGameRB::Update() {
         goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
     this->rival->Update();
-    ClSound_UpdateListenerFromCourseCamera();
+    clSound::updateListenerFromCourseCamera();
     participants->UpdateAll();
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();

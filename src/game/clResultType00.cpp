@@ -66,7 +66,7 @@ void clResultType00::Enter(unsigned int state) {
             child = clCSSceneEnding_Create(RoundResult_GetInstance()->ending);
             break;
         case RESULT_GAME_OVER:
-            clStream_StopIfPlaying(BGM_SYS_SLT);
+            clSound::stopStreamIfPlaying(BGM_SYS_SLT);
             RoundResult_Destroy();
             child = new clGameOver;
             break;
@@ -105,7 +105,7 @@ void clResultType00::Leave(unsigned int state) {
                 self->state = RESULT_GET_RACE;
             }
             if (RoundResult_GetInstance()->HasEnding() == 1) {
-                clStream_StopIfPlaying(BGM_SYS_SLT);
+                clSound::stopStreamIfPlaying(BGM_SYS_SLT);
                 self->state = RESULT_ENDING;
             }
             g_flashFx->Hide();
@@ -124,15 +124,15 @@ void clResultType00::Leave(unsigned int state) {
             }
             break;
         case RESULT_ENDING:
-            ClSound_PlayBgm(BGM_SYS_SLT);
+            clSound::playBgm(BGM_SYS_SLT);
             self->state = RESULT_CONTINUE;
             break;
         case RESULT_GAME_OVER:
             self->state = RESULT_NONE;
             break;
         }
-        if (self->state == RESULT_NONE && clStream_IsPlaying(BGM_SYS_SLT)) {
-            clStream_stop(BGM_SYS_SLT);
+        if (self->state == RESULT_NONE && clSound::isStreamPlaying(BGM_SYS_SLT)) {
+            clSound::stopStream(BGM_SYS_SLT);
         }
         if (self->child) {
             self->child->Destroy();

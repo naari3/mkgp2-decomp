@@ -67,7 +67,7 @@ void UiSE_PanelClose(void) {}
 
 void UI_PlayRouletteSpinSE(void) { SoundMgr_Play(SE_ROULETTE_SPIN); }
 
-void UI_StopRouletteSpinSE(void) { ClSound_Stop(SE_ROULETTE_SPIN); }
+void UI_StopRouletteSpinSE(void) { clSound::stop(SE_ROULETTE_SPIN); }
 
 /* The item roulette (clFlowRoulette): the reels' spin loop, started while
  * the reels drop in and stopped with the first reel, and the click of a reel

@@ -155,8 +155,8 @@ void clCSPartsChallenge::Update() {
             pressed = 1;
         }
     }
-    if (!ClSound_IsActive(SE_FANFARE) && !clStream_IsPlaying(BGM_CHA_SYS) && state <= CHALLENGE_CARD_WAIT) {
-        ClSound_PlayBgm(BGM_CHA_SYS);
+    if (!clSound::isActive(SE_FANFARE) && !clSound::isStreamPlaying(BGM_CHA_SYS) && state <= CHALLENGE_CARD_WAIT) {
+        clSound::playBgm(BGM_CHA_SYS);
     }
     switch (state) {
     case CHALLENGE_TITLE_IN:
@@ -218,7 +218,7 @@ void clCSPartsChallenge::Update() {
             OpenPedal();
         }
         if ((stateTimer += 1.0f) > 600.0f || pressed) {
-            clStream_fade(BGM_CHA_SYS, 5);
+            clSound::fadeStream(BGM_CHA_SYS, 5);
             if (pedal) {
                 pedal->Close();
             }

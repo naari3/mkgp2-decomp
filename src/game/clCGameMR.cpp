@@ -409,8 +409,8 @@ int clCGameMR::Update() {
             bgmOn = 1;
         }
     } else if (bgmOn == 1) {
-        ClSound_FadeOut(SE_AMBIENCE_MR, 1);
-        ClSound_FadeOut(SE_MR_CHALLENGE_LOOP, 1);
+        clSound::fadeOut(SE_AMBIENCE_MR, 1);
+        clSound::fadeOut(SE_MR_CHALLENGE_LOOP, 1);
         bgmOn = 0;
     }
     GetRaceContextPtr()->PerFrameUpdate();
@@ -516,7 +516,7 @@ int clCGameMR::Update() {
     if (finished != 0) {
         if (state == 0) {
             SetChallengeCoins(coins);
-            ClSound_FadeOut(SE_MR_CHALLENGE_LOOP, 2);
+            clSound::fadeOut(SE_MR_CHALLENGE_LOOP, 2);
             if (goalReached != 0) {
                 car->GetDriver()->ResetOnGoal();
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);

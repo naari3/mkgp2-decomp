@@ -1072,7 +1072,7 @@ inline void clMapEffectYI::Draw(int mask) {
 
 inline clReverbCtrl::~clReverbCtrl() {
     if (vol) {
-        ClSound_SetReverb(0);
+        clSound::setReverb(0);
         delete vol;
         vol = 0;
     }
@@ -1083,7 +1083,7 @@ inline void clReverbCtrl::Update() {
         Vec pos;
 
         GetCourseScene3D()->GetEyePosition(&pos);
-        ClSound_SetReverb(vol->Contains(&pos));
+        clSound::setReverb(vol->Contains(&pos));
     }
 }
 

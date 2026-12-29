@@ -2693,7 +2693,7 @@ inline void clCSPartsSales::Update() {
         return;
     }
     if (!bgmOn) {
-        if (ClSound_PlayBgmStream(BGM_DEMO)) {
+        if (clSound::playStream(BGM_DEMO)) {
             bgmOn = 1;
         }
     }
@@ -2902,7 +2902,7 @@ inline SprScene::~SprScene() {
  * and the caches. */
 inline clCSPartsSales::~clCSPartsSales() {
     SetCourseScene3D(0);
-    clStream_StopIfPlaying(BGM_DEMO);
+    clSound::stopStreamIfPlaying(BGM_DEMO);
     for (int i = 0; i < 6; i++) {
         delete effects[i];
         delete drivers[i];
@@ -3258,13 +3258,13 @@ void clCSPartsSales2::Update() {
         case SCRIPT_BGM:
             if (cardOn) {
                 if (cardSlot != -1) {
-                    if (clStream_IsPlaying(cardSlot)) {
-                        clStream_stop(cardSlot);
+                    if (clSound::isStreamPlaying(cardSlot)) {
+                        clSound::stopStream(cardSlot);
                     }
                     cardSlot = -1;
                 }
-                if (ClSound_PlayBgmStream(script[scriptIdx].arg)) {
-                    clStream_setVolume(script[scriptIdx].arg, 100);
+                if (clSound::playStream(script[scriptIdx].arg)) {
+                    clSound::setStreamVolume(script[scriptIdx].arg, 100);
                     cardSlot = script[scriptIdx].arg;
                 }
             }
@@ -3272,12 +3272,12 @@ void clCSPartsSales2::Update() {
         case SCRIPT_VOICE:
             if (cardOn) {
                 if (stream != -1) {
-                    ClStream_Stop(stream);
+                    clStream::stop(stream);
                     stream = -1;
                 }
-                stream = ClStream_PlayMono(VoiceClip_Get(script[scriptIdx].arg)->path, 0, 0);
+                stream = clStream::playMono(VoiceClip_Get(script[scriptIdx].arg)->path, 0, 0);
                 if (stream != -1) {
-                    ClStream_SetVolume(stream, (g_backupData.sound.streamVolume & 0x7F) * 2);
+                    clStream::setVolume(stream, (g_backupData.sound.streamVolume & 0x7F) * 2);
                 }
             }
             break;
@@ -3291,8 +3291,8 @@ void clCSPartsSales2::Update() {
         }
         scriptIdx++;
     }
-    if (stream != -1 && !ClStream_IsActive(stream)) {
-        ClStream_Stop(stream);
+    if (stream != -1 && !clStream::isActive(stream)) {
+        clStream::stop(stream);
         stream = -1;
     }
     for (i = 0; i < 11; i++) {
@@ -3525,8 +3525,8 @@ clCSPartsSales2::~clCSPartsSales2() {
         delete coin;
     }
     PreviewModel_FreeLists();
-    if (cardOn && cardSlot != -1 && clStream_IsPlaying(cardSlot)) {
-        clStream_stop(cardSlot);
+    if (cardOn && cardSlot != -1 && clSound::isStreamPlaying(cardSlot)) {
+        clSound::stopStream(cardSlot);
     }
     if (env != 0) {
         delete env;
@@ -4021,7 +4021,7 @@ clCSSceneAttract::clCSSceneAttract() {
     g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
     CreditMgr_SetActiveSlot(0);
     g_attractScene = this;
-    ClSound_SetAttractMode(1);
+    clSound::setAttractMode(1);
     FlowCoinDisplay_Show(0);
     PreloadResource(RES_CARD_ERROR_NO_PLAY);
     PreloadResource(RES_CARD_ERROR_NO_NEW_CARD);
@@ -4037,7 +4037,7 @@ clCSSceneAttract::~clCSSceneAttract() {
     FlowCoinDisplay_Show(0);
     CreditMgr_SetActiveSlot(0);
     g_attractScene = 0;
-    ClSound_SetAttractMode(0);
+    clSound::setAttractMode(0);
     Frame_SetClearColor(0, 0, 0, 0xFF);
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
@@ -4550,7 +4550,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *variant)
     SetResourceLoadingFlag(0);
     g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
     CreditMgr_SetActiveSlot(0);
-    ClSound_SetAttractMode(1);
+    clSound::setAttractMode(1);
     switch (mode) {
     case ATTRACTPAGE_SALES:
         scene = clCSPartsSales_Create(1);

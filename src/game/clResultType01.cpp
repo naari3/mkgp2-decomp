@@ -48,7 +48,7 @@ void clResultType01::Enter(unsigned int state) {
             child = clRsContinueTA_Create();
             break;
         case RESULT_GAME_OVER:
-            clStream_StopIfPlaying(BGM_SYS_SLT);
+            clSound::stopStreamIfPlaying(BGM_SYS_SLT);
             RoundResult_Destroy();
             child = new clGameOver;
             break;
@@ -88,8 +88,8 @@ void clResultType01::Leave(unsigned int state) {
             this->state = RESULT_NONE;
             break;
         }
-        if (this->state == RESULT_NONE && clStream_IsPlaying(BGM_SYS_SLT)) {
-            clStream_stop(BGM_SYS_SLT);
+        if (this->state == RESULT_NONE && clSound::isStreamPlaying(BGM_SYS_SLT)) {
+            clSound::stopStream(BGM_SYS_SLT);
         }
         if (child) {
             child->Destroy();

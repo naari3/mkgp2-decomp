@@ -549,7 +549,7 @@ clCSSceneAccolade::clCSSceneAccolade() {
         itemFader->alpha = 0.0f;
         itemFader->SetLoop(1);
     }
-    clStream_StopIfPlaying(BGM_SYS_SLT);
+    clSound::stopStreamIfPlaying(BGM_SYS_SLT);
     if (titleEarned == 1) {
         titlePanel = new clCSPartsConquer;
         titlePanel->SetLayer(0);
@@ -925,7 +925,7 @@ void clCSSceneAccolade::Update() {
         break;
     case STATE_FADE_OUT:
         if (fanfareOn != 0) {
-            ClSound_FadeOut(SE_FANFARE, 5);
+            clSound::fadeOut(SE_FANFARE, 5);
             fanfareOn = 0;
         }
         resultStage->Update();
@@ -949,8 +949,8 @@ void clCSSceneAccolade::Update() {
         itemFader->AdvanceAnim(0.0165f);
     }
     if (state <= STATE_TITLE_SCENE_HOLD && state >= STATE_PRIZE_IN && titleChanged == 1 && titleEarned == 0 && cupCleared == 0 &&
-        !ClSound_IsActive(SE_FANFARE) && !clStream_IsPlaying(BGM_SYS_SLT)) {
-        ClSound_PlayBgm(BGM_SYS_SLT);
+        !clSound::isActive(SE_FANFARE) && !clSound::isStreamPlaying(BGM_SYS_SLT)) {
+        clSound::playBgm(BGM_SYS_SLT);
     }
     RumbleUpdate();
     t += 1.0f;

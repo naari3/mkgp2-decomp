@@ -285,12 +285,12 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     clInputJAMMA::SetBrakeCalibration(calibration->brakeCalib);
     StrPcb_GetInstance()->SetPositionTarget(calibration->posCalib);
     StrPcb_GetInstance()->SetIntensityMode(config->options.steeringPower);
-    ClSound_InitSoundSystem();
-    clSound_setSystemVolume((unsigned char)((g_backupData.sound.volume << 7) / 15));
-    ClSound_SetGameVolume((unsigned char)((g_backupData.sound.volume << 7) / 15));
-    clSound_setAttractVolume((unsigned char)((g_backupData.sound.attractVolume << 7) / 15));
-    ClStream_SetBus0Volume(g_backupData.sound.soundMode);
-    ClStream_SetBus1Volume(g_backupData.sound.soundOption);
+    clSound::initSoundSystem();
+    clSound::setSystemVolume((unsigned char)((g_backupData.sound.volume << 7) / 15));
+    clSound::setGameVolume((unsigned char)((g_backupData.sound.volume << 7) / 15));
+    clSound::setAttractVolume((unsigned char)((g_backupData.sound.attractVolume << 7) / 15));
+    clStream::setBus0Volume(g_backupData.sound.soundMode);
+    clStream::setBus1Volume(g_backupData.sound.soundOption);
     Sci2Card_Singleton_GetOrCreate(0);
     HSD_VISetBlack(0);
     if (!g_bootTextBuffer) {
@@ -388,7 +388,7 @@ extern "C" void Game_Shutdown(void)
     delete g_bootCheckManager;
     g_bootCheckManager = 0;
     Sci2Card_Shutdown();
-    ClSound_Shutdown();
+    clSound::shutdown();
     InputMgr_Shutdown();
     StrPcb_Shutdown();
     if (g_bootTextBuffer) delete g_bootTextBuffer;
@@ -473,7 +473,7 @@ extern "C" void Frame_UpdatePerFrameState(void)
     if (input) input->TickAndDispatch();
     StrPcb *pcb = StrPcb_GetInstance();
     if (pcb) pcb->OutputTick();
-    ClSound_Update();
+    clSound::update();
     FrameUpdate();
     CreditMgr_PollInsertAndPlay(0);
 }

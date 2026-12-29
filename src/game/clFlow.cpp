@@ -326,10 +326,10 @@ clFlow::~clFlow() {
     ReleaseResource(RES_JOU_CAPTION_OK);
     ReleaseResource(RES_JOU_CAPTION_SELECT);
     if (g_flowBgmStarted) {
-        if (clStream_IsPlaying(BGM_SYS_SLT)) {
-            clStream_stop(BGM_SYS_SLT);
+        if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+            clSound::stopStream(BGM_SYS_SLT);
         }
-        clStream_StopAll();
+        clSound::stopAllStreams();
         g_flowBgmStarted = 0;
     }
     FlowCoinDisplay_Show(-1);
@@ -902,9 +902,9 @@ int InitBGM(void) {
     if (g_flowBgmStarted != 0) {
         return 0;
     }
-    clStream_StopAll();
-    ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
-    clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+    clSound::stopAllStreams();
+    clSound::playStream(BGM_SYS_SLT, 0);
+    clSound::setStreamVolume(BGM_SYS_SLT, clSound::getBgmVolume());
     g_flowBgmStarted = 1;
     return 1;
 }

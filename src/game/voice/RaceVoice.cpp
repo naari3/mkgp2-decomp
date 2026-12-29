@@ -1565,7 +1565,7 @@ static short ItemVoiceWalk(VoiceItemMap *&map, int item, int response) {
 /* Stops the clip that plays; StopVoice also forgets which one it was. */
 static void StopCurrentVoice(void) {
     if (g_currentVoiceStreamHandle != -1) {
-        ClStream_Stop(g_currentVoiceStreamHandle);
+        clStream::stop(g_currentVoiceStreamHandle);
     }
     g_currentVoiceStreamHandle = -1;
     g_voiceStreamStartTime = 0;
@@ -1586,7 +1586,7 @@ static RaceEntry *MarkItemEntry(int kart, int item) {
 
 static void StopVoice(void) {
     if (g_currentVoiceStreamHandle != -1) {
-        ClStream_Stop(g_currentVoiceStreamHandle);
+        clStream::stop(g_currentVoiceStreamHandle);
     }
     g_countdownVoiceId = -1;
     g_currentVoiceStreamHandle = -1;
@@ -2050,7 +2050,7 @@ int RaceVoice_PlaySyncRecvVoice(void) {
     if (id != -1) {
         StopVoice();
     }
-    if (g_currentVoiceStreamHandle != -1 && !ClStream_IsActive(g_currentVoiceStreamHandle)) {
+    if (g_currentVoiceStreamHandle != -1 && !clStream::isActive(g_currentVoiceStreamHandle)) {
         StopVoice();
     }
     if (g_currentVoiceStreamHandle == -1) {
@@ -2548,9 +2548,9 @@ int VoiceStream_Play(int id) {
         StopCurrentVoice();
     }
     g_countdownVoiceId = id;
-    g_currentVoiceStreamHandle = ClStream_PlayMono(g_voiceClipTable[id].path, 0, 1);
+    g_currentVoiceStreamHandle = clStream::playMono(g_voiceClipTable[id].path, 0, 1);
     if (g_currentVoiceStreamHandle != -1) {
-        ClStream_SetVolume(g_currentVoiceStreamHandle, g_voiceStreamVolume);
+        clStream::setVolume(g_currentVoiceStreamHandle, g_voiceStreamVolume);
     }
     OSTime now = OSGetTime();
     g_voiceStreamStartTime = now;
@@ -2562,11 +2562,11 @@ int VoiceStream_Play(int id) {
 /* Plays clip soundId at full volume beside the announcer's stream. Returns 0
  * when no stream is free. */
 int PlaySoundDSP(int soundId) {
-    int handle = ClStream_PlayMono(g_voiceClipTable[soundId].path, 0, 1);
+    int handle = clStream::playMono(g_voiceClipTable[soundId].path, 0, 1);
     if (handle == -1) {
         return 0;
     }
-    ClStream_SetVolume(handle, 0xff);
+    clStream::setVolume(handle, 0xff);
     return 1;
 }
 
@@ -3050,7 +3050,7 @@ int VoiceStream_Poll(void) {
     if (g_currentVoiceStreamHandle == -1) {
         return 0;
     }
-    if (ClStream_IsActive(g_currentVoiceStreamHandle)) {
+    if (clStream::isActive(g_currentVoiceStreamHandle)) {
         OSTime now = OSGetTime();
         g_voiceStreamLastPollTime = now;
         if (g_voiceClipTable[g_countdownVoiceId].length >

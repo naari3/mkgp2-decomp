@@ -1519,7 +1519,7 @@ void clCSSceneCoinMilage::StateCoins() {
         end = 1;
     }
     if (end == 1) {
-        ClSound_FadeOut(SE_MILEAGE_COINS, 1);
+        clSound::fadeOut(SE_MILEAGE_COINS, 1);
         timer = 0;
         sub = 0;
         wait = 0;

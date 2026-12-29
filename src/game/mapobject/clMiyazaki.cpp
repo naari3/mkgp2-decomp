@@ -636,12 +636,12 @@ int MiyazakiConsole_FxPlayerMenu(int msg, void *, int id, int, unsigned int valu
         switch (value) {
         case DBGMENU_KEY_ACCEL:
             if (g_miyazakiFxHandle != 0xffffffff) {
-                ClSound_Stop(g_miyazakiFxHandle);
+                clSound::stop(g_miyazakiFxHandle);
                 g_miyazakiFxHandle = -1;
             }
             SoundMgr_Play(id);
-            ClSound_SetVolume(id,g_miyazakiSoundVolume);
-            ClSound_SetPitch(id,g_miyazakiSoundPitch);
+            clSound::setVolume(id,g_miyazakiSoundVolume);
+            clSound::setPitch(id,g_miyazakiSoundPitch);
             g_miyazakiFxHandle = id;
             break;
         case DBGMENU_KEY_DECIDE:
@@ -665,7 +665,7 @@ int MiyazakiConsole_FxPlayerMenu(int msg, void *, int id, int, unsigned int valu
         case DBGMENU_KEY_UP:
         case DBGMENU_KEY_DOWN:
             if (g_miyazakiFxHandle != 0xffffffff) {
-                ClSound_Stop(g_miyazakiFxHandle);
+                clSound::stop(g_miyazakiFxHandle);
                 g_miyazakiFxHandle = -1;
             }
             g_miyazakiSoundVolume = 0x7f;
@@ -679,7 +679,7 @@ int MiyazakiConsole_FxPlayerMenu(int msg, void *, int id, int, unsigned int valu
         SoundMenuDraw();
         return 0;
     case DBGMENU_MSG_CLOSE:
-        ClSound_StopAll();
+        clSound::stopAll();
         g_miyazakiFxHandle = -1;
         return 0;
     }
@@ -710,7 +710,7 @@ void MiyazakiConsole_OpenVoicePlayer(unsigned int kind) {
     menu->SetCallback(MiyazakiConsole_VoicePlayerMenu);
     for (unsigned int i = 0; i < 21; i++) menu->AddItem(g_miyazakiVoiceMenuItems[i]);
     if (g_miyazakiVoiceCharacter == CHARA_BOWSER) menu->AddItem("LAUGHING");
-    g_miyazakiSoundVolume = (ClSound_GetDefaultVolume(consoleData_57C[g_miyazakiVoiceCharacter]) >> 1) & 0x7f;
+    g_miyazakiSoundVolume = (clSound::getDefaultVolume(consoleData_57C[g_miyazakiVoiceCharacter]) >> 1) & 0x7f;
     g_miyazakiSoundPitch = 0x2000;
     g_miyazakiSoundParamLine = 0;
 }
@@ -722,14 +722,14 @@ int MiyazakiConsole_VoicePlayerMenu(int msg, void *, int id, int, unsigned int v
         switch (value) {
         case DBGMENU_KEY_ACCEL:
             if (g_miyazakiFxHandle != 0xffffffff) {
-                ClSound_Stop(g_miyazakiFxHandle);
+                clSound::stop(g_miyazakiFxHandle);
                 g_miyazakiFxHandle = -1;
             }
             id += consoleData_57C[g_miyazakiVoiceCharacter];
             SoundMgr_Play(id);
             g_miyazakiFxHandle = id;
-            ClSound_SetVolume(id,g_miyazakiSoundVolume);
-            ClSound_SetPitch(g_miyazakiFxHandle,g_miyazakiSoundPitch);
+            clSound::setVolume(id,g_miyazakiSoundVolume);
+            clSound::setPitch(g_miyazakiFxHandle,g_miyazakiSoundPitch);
             break;
         case DBGMENU_KEY_DECIDE:
             if (++g_miyazakiSoundParamLine > 1) g_miyazakiSoundParamLine = 0;
@@ -752,10 +752,10 @@ int MiyazakiConsole_VoicePlayerMenu(int msg, void *, int id, int, unsigned int v
         case DBGMENU_KEY_UP:
         case DBGMENU_KEY_DOWN:
             if (g_miyazakiFxHandle != 0xffffffff) {
-                ClSound_Stop(g_miyazakiFxHandle);
+                clSound::stop(g_miyazakiFxHandle);
                 g_miyazakiFxHandle = -1;
             }
-            g_miyazakiSoundVolume = (ClSound_GetDefaultVolume(id + consoleData_57C[g_miyazakiVoiceCharacter]) >> 1) & 0x7f;
+            g_miyazakiSoundVolume = (clSound::getDefaultVolume(id + consoleData_57C[g_miyazakiVoiceCharacter]) >> 1) & 0x7f;
             g_miyazakiSoundPitch = 0x2000;
             break;
         }
@@ -766,7 +766,7 @@ int MiyazakiConsole_VoicePlayerMenu(int msg, void *, int id, int, unsigned int v
         SoundMenuDraw();
         return 0;
     case DBGMENU_MSG_CLOSE:
-        ClSound_StopAll();
+        clSound::stopAll();
         g_miyazakiFxHandle = -1;
         return 0;
     }
@@ -796,11 +796,11 @@ int MiyazakiConsole_OnNumberMenu(int msg, void *, int id, int, unsigned int valu
         switch (value) {
         case DBGMENU_KEY_ACCEL:
             if (g_miyazakiStreamHandle != 0xFFFFFFFF) {
-                clStream_stop(g_miyazakiStreamHandle);
+                clSound::stopStream(g_miyazakiStreamHandle);
                 g_miyazakiStreamHandle = -1;
             }
-            ClSound_PlayBgmStream(id);
-            clStream_setVolume(id, g_miyazakiSoundVolume);
+            clSound::playStream(id);
+            clSound::setStreamVolume(id, g_miyazakiSoundVolume);
             g_miyazakiStreamHandle = id;
             break;
         case DBGMENU_KEY_BRAKE:
@@ -828,7 +828,7 @@ int MiyazakiConsole_OnNumberMenu(int msg, void *, int id, int, unsigned int valu
         DbgConsole_Printf(x, y + ofs, "Accel  : Play", ofs);
         return 0;
     case DBGMENU_MSG_CLOSE:
-        clStream_StopAll();
+        clSound::stopAllStreams();
         g_miyazakiStreamHandle = -1;
         return 0;
     }

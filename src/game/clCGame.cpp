@@ -648,7 +648,7 @@ const int g_miniGameResultSounds[CHARA_COUNT][2] = {
 static void PlayFinishSounds(int character, int won) {
     RaceSound_OnFinish(won);
     if (g_cupId == CUP_RB_CHALLENGE) {
-        ClSound_StopGroup(g_characterId + 9);
+        clSound::stopGroup(g_characterId + 9);
     }
     SoundMgr_PlaySE(g_miniGameResultSounds[character][won ? 0 : 1]);
 }

@@ -502,7 +502,7 @@ int clGameSingle::Update() {
         g_rendererActivated = 1;
     }
     g_carObjects[0]->UpdateCamera(scene, 0);
-    ClSound_UpdateListenerFromCourseCamera();
+    clSound::updateListenerFromCourseCamera();
     g_pathManager->UpdateAll();
     Race_UpdateLakitu(lakitu);
     Race_UpdateCourse(jyugemuFlag, jyugemuReverse, lapBanner, environment);

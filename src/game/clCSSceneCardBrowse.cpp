@@ -300,8 +300,8 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
         volumeNoticeTimer = 60.0f;
         volumePulseTimer = 25.0f;
         i = volume;
-        if (clStream_IsPlaying(BGM_SYS_SLT)) {
-            clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(i));
+        if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+            clSound::setStreamVolume(BGM_SYS_SLT, clSound::cardVolumeLevel(i));
         }
         break;
     case PAGE_ITEM:
@@ -317,8 +317,8 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
                 }
             }
         }
-        if (clStream_IsPlaying(BGM_SYS_SLT)) {
-            clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+        if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+            clSound::setStreamVolume(BGM_SYS_SLT, clSound::getBgmVolume());
         }
         break;
     case PAGE_VERSUS:
@@ -334,8 +334,8 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
 clCSSceneCardBrowse::~clCSSceneCardBrowse() {
     SpriteHandle_ResetAll();
     PreviewModel_FreeLists();
-    if (clStream_IsPlaying(BGM_SYS_SLT)) {
-        clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+    if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+        clSound::setStreamVolume(BGM_SYS_SLT, clSound::getBgmVolume());
     }
     if (timeSpr) {
         timeSpr->Finish();
@@ -845,8 +845,8 @@ inline void clCSSceneCardBrowse::ApplyVolume() {
     volumeNoticeTimer = 0.0f;
     volumePulseTimer = 0.0f;
     unsigned char v = volume;
-    if (clStream_IsPlaying(BGM_SYS_SLT)) {
-        clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
+    if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+        clSound::setStreamVolume(BGM_SYS_SLT, clSound::cardVolumeLevel(v));
     }
 }
 
@@ -982,8 +982,8 @@ void clCSSceneCardBrowse::Update() {
                 volumeNoticeTimer = 60.0f;
                 volumePulseTimer = 25.0f;
                 unsigned char v = volume;
-                if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                    clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
+                if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+                    clSound::setStreamVolume(BGM_SYS_SLT, clSound::cardVolumeLevel(v));
                 }
                 break;
             }
@@ -1002,8 +1002,8 @@ void clCSSceneCardBrowse::Update() {
                         }
                     }
                 }
-                if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                    clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+                if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+                    clSound::setStreamVolume(BGM_SYS_SLT, clSound::getBgmVolume());
                 }
                 break;
             case PAGE_GRANDPRIX:

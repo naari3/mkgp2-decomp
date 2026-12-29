@@ -6,7 +6,7 @@
 #define SE_CHANNEL(channel) (((channel) & 0xF) << 27)
 #define SE_CHANNEL_MASK 0x78000000
 
-/* Sound ids (SoundMgr_Play, SoundMgr_PlaySE*, ClSound_*): the rows of
+/* Sound ids (SoundMgr_Play, SoundMgr_PlaySE*, clSound::*): the rows of
  * g_soundDefs (clsound/ClSound.cpp). Neither the DOL nor the disc has their
  * names (the disc's selist00.h names only a test set of eight), so each name
  * says where the game plays the sound, and only ids whose callers all agree

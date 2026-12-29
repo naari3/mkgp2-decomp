@@ -58,8 +58,8 @@ clMnSystem::clMnSystem() : task(0), state(MNSYSTEM_ATTRACT) {
             if (teSingleton<clMenuInput>::GetInstance() == 0) {
                 CreateInputState();
             }
-            if (!clStream_IsPlaying(BGM_SYS_SLT)) {
-                ClSound_PlayBgm(BGM_SYS_SLT);
+            if (!clSound::isStreamPlaying(BGM_SYS_SLT)) {
+                clSound::playBgm(BGM_SYS_SLT);
             }
         }
     }
@@ -77,7 +77,7 @@ clMnSystem::~clMnSystem() {
     }
     SpriteHandle_TeardownHook();
     clRom_DumpListOverlay();
-    clStream_StopIfPlaying(BGM_SYS_SLT);
+    clSound::stopStreamIfPlaying(BGM_SYS_SLT);
     SpriteHandle_ResetAll();
     clButtonLamp::Destroy();
     teSingleton<clMenuInput>::DeleteInstance();
@@ -314,7 +314,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
         break;
     }
     fade->Set(255, 0, 15);
-    ClSound_PlayBgm(BGM_SYS_SLT);
+    clSound::playBgm(BGM_SYS_SLT);
     list->AddInitialTask();
     int id = state;
     int mode;
@@ -547,7 +547,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
 void clMnSystem01Battle::Update() {
     if (!bgmStarted) {
         if (SyncSlot_GetRecv()->choice.bytes.phase == LINKPHASE_MENU) {
-            ClSound_PlayBgm(BGM_SYS_SLT);
+            clSound::playBgm(BGM_SYS_SLT);
             bgmStarted = true;
         }
     }

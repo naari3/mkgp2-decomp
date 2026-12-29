@@ -840,7 +840,7 @@ int clGameBattle::Update()
     if (!g_vsFirstFrameDone) {
         g_vsFirstFrameDone = 1;
     }
-    ClSound_UpdateListenerFromCourseCamera();
+    clSound::updateListenerFromCourseCamera();
     g_vsPathManager->UpdateAll();
     Race_UpdateLakitu(lakitu);
     Race_UpdateCourse(flag, reverseFlag, lapBanner, environment);

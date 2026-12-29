@@ -602,7 +602,7 @@ int clCGameDN::Update() {
     gauge->Update(car);
     itemSlot->Update(ready);
     HandlePhysics();
-    ClSound_UpdateListenerFromCourseCamera();
+    clSound::updateListenerFromCourseCamera();
     jumpCam->UpdateJumpCamera();
     lakitu->UpdateCountdown();
     env->UpdateAndCullZones_Timed();

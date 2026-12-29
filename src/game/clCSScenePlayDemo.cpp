@@ -323,7 +323,7 @@ unsigned char DemoRace::Tick() {
     collision->Update();
     if (!ready) ready = 1;
     g_carObjects[0]->UpdateCamera(scene, 0);
-    ClSound_UpdateListenerFromCourseCamera();
+    clSound::updateListenerFromCourseCamera();
     paths->UpdateAll();
     lakitu->UpdateCountdown();
     Race_UpdateCourse(flag, reverseFlag, banner, environment);

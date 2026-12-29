@@ -602,7 +602,7 @@ int clGameTimeAttack::Update()
             (g_carObjects[0])->GetTransformMatrix()[9],
             (g_carObjects[0])->GetTransformMatrix()[10]);
     } else g_carObjects[0]->UpdateCamera(scene, 0);
-    ClSound_UpdateListenerFromCourseCamera();
+    clSound::updateListenerFromCourseCamera();
     g_taPathManager->UpdateAll();
     lakitu->UpdateCountdown();
     Race_UpdateCourse(jyugemuFlag, jyugemuReverse, lapBanner, environment);

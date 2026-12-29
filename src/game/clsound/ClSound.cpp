@@ -59,9 +59,9 @@ extern void sndFXCtrl14(unsigned int vid, unsigned char ctrl, unsigned short val
 /* ClSoundVec stays its own struct: written as Vec, ClSound.cpp no longer
  * builds the same (tried 2026-12-27). */
 /* ClSoundVoice::flags, 0 for a free slot. The state field (CLVOICE_STATE) is 0 while the voice
- * plays, FADING while ClSound_FadeOut / _FadeOutGroup lower its volume by
+ * plays, FADING while clSound::fadeOut / _FadeOutGroup lower its volume by
  * the step in bits 11-13 each frame, then STOPPING until it is keyed off.
- * The DIRTY bits ask ClSound_UpdateVoices to send that setting to the voice
+ * The DIRTY bits ask clSound::updateVoices to send that setting to the voice
  * (sndFXCtrl); RESTARTED marks a looping sound already started again once. */
 enum ClSoundVoiceFlags {
     CLVOICE_IN_USE = 0x1,
@@ -653,9 +653,7 @@ static SND_AUX_CHORUS ClSound_Chorus;
 ClSoundVoice g_soundVoices[32];
 ClStreamSlot ClSound_ActiveStreams[4];
 
-void ClSound_UpdateVoices(void);
 static unsigned char VolumeFromScale(float f);
-unsigned char ClSound_Update3DVoice(int index, const Vec *position);
 
 void *SoundHeap_Alloc(unsigned long size) {
     return OSAllocFromHeap(__OSCurrHeap, size);
@@ -738,7 +736,7 @@ static void FreeSoundFile(void *data) {
  * sounddata files, pushes the sound groups of sSoundGroups, sets up the
  * reverb and chorus, clears the voice slots and starts the streams. If a
  * file fails to load, frees what was loaded and stays uninitialized. */
-void ClSound_InitSoundSystem(void) {
+void clSound::initSoundSystem(void) {
     if (!ClSound_Initialized) {
         DebugPrintf("******** Initialize SoundSystem ********\n");
         ResetEvents(g_soundQueue);
@@ -775,10 +773,10 @@ void ClSound_InitSoundSystem(void) {
                             g_soundVoices[i].ResetVoice();
                         }
                         ResetStreams(ClSound_ActiveStreams);
-                        ClStream_Init();
-                        ClStream_SetGameVolume(g_soundGameVolume);
-                        ClStream_SetAttractVolume(g_soundAttractVolume);
-                        ClStream_SetAttractMode(g_soundAttractMode);
+                        clStream::init();
+                        clStream::setGameVolume(g_soundGameVolume);
+                        clStream::setAttractVolume(g_soundAttractVolume);
+                        clStream::setAttractMode(g_soundAttractMode);
                         ClSound_Initialized = 1;
                         return;
                     }
@@ -798,9 +796,9 @@ void ClSound_InitSoundSystem(void) {
 
 /* Stops the streams and MusyX, resets ARAM and the audio interface, frees
  * the sound data files and clears the voices and stream slots. */
-void ClSound_Shutdown(void) {
+void clSound::shutdown(void) {
     if (ClSound_Initialized) {
-        ClStream_Shutdown();
+        clStream::shutdown();
         sndQuit();
         ARReset();
         AIReset();
@@ -856,7 +854,7 @@ static void UpdateSoundEvents(void) {
 static void UpdateActiveStreams(void) {
     for (int k = 0; k < 4; k++) {
         if (ClSound_ActiveStreams[k].handle != 0xffffffff &&
-            !ClStream_IsActive(ClSound_ActiveStreams[k].handle)) {
+            !clStream::isActive(ClSound_ActiveStreams[k].handle)) {
             ClSound_ActiveStreams[k].handle = 0xffffffff;
         }
     }
@@ -864,12 +862,12 @@ static void UpdateActiveStreams(void) {
 
 /* Once a frame: the sound event queue, the voices, the sound streams and
  * the DVD streams. */
-void ClSound_Update(void) {
+void clSound::update(void) {
     if (ClSound_Initialized) {
         UpdateSoundEvents();
-        ClSound_UpdateVoices();
+        clSound::updateVoices();
         UpdateActiveStreams();
-        ClStream_UpdateAll();
+        clStream::updateAll();
     }
 }
 
@@ -908,15 +906,15 @@ static void DrawSoundEvents(void) {
     OverlayText_SetColor(7);
 }
 
-void ClSound_DrawDebugEvents(void) {
+void clSound::drawDebugEvents(void) {
     if (ClSound_Initialized) {
         DrawSoundEvents();
     }
 }
 
 /* The test menu's volume setting (0-0x80), set at boot and from the test menu
- * together with ClSound_SetGameVolume. */
-void clSound_setSystemVolume(unsigned char volume) {
+ * together with clSound::setGameVolume. */
+void clSound::setSystemVolume(unsigned char volume) {
     if (volume > 0x80) {
         volume = 0x80;
     }
@@ -927,45 +925,45 @@ void clSound_setSystemVolume(unsigned char volume) {
 }
 
 /* The streams' volume (0-0x80) outside attract mode. */
-void ClSound_SetGameVolume(unsigned char volume) {
+void clSound::setGameVolume(unsigned char volume) {
     if (volume > 0x80) {
         volume = 0x80;
     }
     if (g_soundGameVolume != volume) {
         g_soundGameVolume = volume;
-        ClStream_SetGameVolume(volume);
+        clStream::setGameVolume(volume);
     }
 }
 
 /* The streams' volume (0-0x80) in attract mode, from the test menu's attract
  * sound setting. */
-void clSound_setAttractVolume(unsigned char volume) {
+void clSound::setAttractVolume(unsigned char volume) {
     if (volume > 0x80) {
         volume = 0x80;
     }
     if (g_soundAttractVolume != volume) {
         g_soundAttractVolume = volume;
-        ClStream_SetAttractVolume(volume);
+        clStream::setAttractVolume(volume);
     }
     DebugPrintf("clSound::setAttractVolume( %d )\n", g_soundAttractVolume);
 }
 
 /* Switches the streams to the attract volume while the attract scene runs. */
-void ClSound_SetAttractMode(unsigned char on) {
+void clSound::setAttractMode(unsigned char on) {
     if (g_soundAttractMode != on) {
         g_soundAttractMode = on;
-        ClStream_SetAttractMode(on);
+        clStream::setAttractMode(on);
     }
 }
 
-/* 0x80192F04..0x801933D0, from here down to ClSound_Calc3DParams (highest
+/* 0x80192F04..0x801933D0, from here down to clSound::calc3DParams (highest
  * address first): the course-camera listener update, the volume level, the
  * reverb and listener-relative volume/pan. The unit owns the listener
  * vectors (.data 0x80495F20..0x80495F48). */
 
 /* Puts the 3D sound listener on the course camera, 50 units in front of the
  * eye. */
-void ClSound_UpdateListenerFromCourseCamera(void) {
+void clSound::updateListenerFromCourseCamera(void) {
     if (GetCourseScene3D()) {
         float *m = GetCourseScene3D()->GetViewMatrix_Cached()[0];
         s_listenerRight.x = m[0];
@@ -981,14 +979,14 @@ void ClSound_UpdateListenerFromCourseCamera(void) {
     }
 }
 
-unsigned char ClSound_GetBgmVolume(void) {
+unsigned char clSound::getBgmVolume(void) {
     return 90;
 }
 
 /* The volume for setting forcedId 0-4 (0x00, 0x50, 0x5F, 0x73, 0x7F; anything
  * else 0x5F). -1 reads the setting from g_playerData.volume, or gives 0x5F
  * when no card is in the reader. */
-unsigned char ClSound_CardVolumeLevel(int forcedId) {
+unsigned char clSound::cardVolumeLevel(int forcedId) {
     if (forcedId < 0) {
         if ((Sci2Card_IsCardInReader() & 0xFF) == 0) {
             return 0x5F;
@@ -1011,7 +1009,7 @@ unsigned char ClSound_CardVolumeLevel(int forcedId) {
 }
 
 /* Turns reverb on or off for the playing sounds whose def allows it. */
-void ClSound_SetReverb(unsigned char on) {
+void clSound::setReverb(unsigned char on) {
     if (g_soundReverbOn == on) {
         return;
     }
@@ -1030,7 +1028,7 @@ void ClSound_SetReverb(unsigned char on) {
  * axes, at their ends from the near distance on (pan 0 towards the right
  * axis, surround 127 ahead). Any output may be null. 0 when nothing is
  * computed (not initialized, no position, a bad id). */
-unsigned char ClSound_Calc3DParams(unsigned int id, const Vec *position, unsigned char *volume,
+unsigned char clSound::calc3DParams(unsigned int id, const Vec *position, unsigned char *volume,
                                    unsigned char *pan, unsigned char *surround) {
     Vec delta;
     float near_distance, far_distance;
@@ -1165,7 +1163,7 @@ static void SoundQueue_Push(unsigned int id) {
  * below 0x1EA). Within its replay delay a playing id is left alone and 1 is
  * returned; else the playing copy is stopped. A def of mode 2 also stops
  * the other sounds of its group and category. The sound takes a free voice
- * slot (ClSound_UpdateVoices starts it) and its id goes on the sound
+ * slot (clSound::updateVoices starts it) and its id goes on the sound
  * queue. Returns 0 when nothing is started (not initialized, a bad id or
  * no free slot). */
 unsigned char SoundMgr_Play(unsigned int id) {
@@ -1227,7 +1225,7 @@ unsigned char SoundMgr_Play(unsigned int id) {
 
 /* Fades sound id out: its voice steps the volume down by speed (1-7) each
  * update (CLVOICE_FADING) and keys off at 0. */
-unsigned char ClSound_FadeOut(unsigned int id, unsigned char speed) {
+unsigned char clSound::fadeOut(unsigned int id, unsigned char speed) {
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1243,7 +1241,7 @@ unsigned char ClSound_FadeOut(unsigned int id, unsigned char speed) {
 
 /* Fades out every sound of group that is not already stopping, at speed 1-7.
  * */
-unsigned char ClSound_FadeOutGroup(unsigned int group, unsigned char speed) {
+unsigned char clSound::fadeOutGroup(unsigned int group, unsigned char speed) {
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1258,11 +1256,11 @@ unsigned char ClSound_FadeOutGroup(unsigned int group, unsigned char speed) {
     return 1;
 }
 
-/* ClSound_Stop, _StopGroup and _StopAll drop the pending events of the
+/* clSound::stop, _StopGroup and _StopAll drop the pending events of the
  * sound, the group's sounds or every sound and mark their voices stopping
  * (the next update silences them). They return 1, also before the sound
  * system starts. */
-unsigned char ClSound_Stop(unsigned int id) {
+unsigned char clSound::stop(unsigned int id) {
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1274,7 +1272,7 @@ unsigned char ClSound_Stop(unsigned int id) {
     return 1;
 }
 
-unsigned char ClSound_StopGroup(unsigned int group) {
+unsigned char clSound::stopGroup(unsigned int group) {
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1288,7 +1286,7 @@ unsigned char ClSound_StopGroup(unsigned int group) {
     return 1;
 }
 
-unsigned char ClSound_StopAll(void) {
+unsigned char clSound::stopAll(void) {
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1302,7 +1300,7 @@ unsigned char ClSound_StopAll(void) {
     return 1;
 }
 
-unsigned char ClSound_IsActive(unsigned int id) {
+unsigned char clSound::isActive(unsigned int id) {
     if (FindSlot(id) >= 0) {
         return 1;
     }
@@ -1311,7 +1309,7 @@ unsigned char ClSound_IsActive(unsigned int id) {
 
 /* False while the sound is still inside its replay delay (a new
  * SoundMgr_Play of it would do nothing). */
-unsigned char ClSound_IsReady(unsigned int id) {
+unsigned char clSound::isReady(unsigned int id) {
     if (!ClSound_Initialized) {
         return 0;
     }
@@ -1322,10 +1320,10 @@ unsigned char ClSound_IsReady(unsigned int id) {
     return 1;
 }
 
-/* ClSound_SetPosXYZ and _SetPos move a playing 3D sound; 1 when it does
+/* clSound::setPosXYZ and _SetPos move a playing 3D sound; 1 when it does
  * not play or before the sound system starts, and SetPos gives 0 for no
  * position. */
-unsigned char ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
+unsigned char clSound::setPosXYZ(unsigned int id, float x, float y, float z) {
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1335,12 +1333,12 @@ unsigned char ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     v.z = z;
     int i = FindSlot(id);
     if (i >= 0) {
-        return ClSound_Update3DVoice(i, &v);
+        return clSound::update3DVoice(i, &v);
     }
     return 1;
 }
 
-unsigned char ClSound_SetPos(unsigned int id, const Vec *pos) {
+unsigned char clSound::setPos(unsigned int id, const Vec *pos) {
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1349,14 +1347,14 @@ unsigned char ClSound_SetPos(unsigned int id, const Vec *pos) {
     }
     int i = FindSlot(id);
     if (i >= 0) {
-        return ClSound_Update3DVoice(i, pos);
+        return clSound::update3DVoice(i, pos);
     }
     return 1;
 }
 
 /* Places sound id at the one of count points nearest the listener. Returns 0
  * for no points. */
-unsigned char ClSound_SetPosNearest(unsigned int id, const Vec *points, int count) {
+unsigned char clSound::setPosNearest(unsigned int id, const Vec *points, int count) {
     float bestD;
     Vec diff;
 
@@ -1383,7 +1381,7 @@ unsigned char ClSound_SetPosNearest(unsigned int id, const Vec *points, int coun
                 bestD = d;
             }
         }
-        return ClSound_Update3DVoice(slot, &points[best]);
+        return clSound::update3DVoice(slot, &points[best]);
     }
     return 1;
 }
@@ -1396,7 +1394,7 @@ static void SetVol(int i, unsigned char vol) {
 }
 
 /* Scales sound id's volume by scale (0 to 1). */
-unsigned char ClSound_SetVolumeScale(unsigned int id, float scale) {
+unsigned char clSound::setVolumeScale(unsigned int id, float scale) {
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1408,9 +1406,9 @@ unsigned char ClSound_SetVolumeScale(unsigned int id, float scale) {
     return 1;
 }
 
-/* ClSound_SetVolume, _SetPan, _SetSurround and _SetPitch change a playing
+/* clSound::setVolume, _SetPan, _SetSurround and _SetPitch change a playing
  * sound; they return 1 when it does not play. */
-unsigned char ClSound_SetVolume(unsigned int id, unsigned char volume) {
+unsigned char clSound::setVolume(unsigned int id, unsigned char volume) {
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1425,7 +1423,7 @@ unsigned char ClSound_SetVolume(unsigned int id, unsigned char volume) {
     return 1;
 }
 
-unsigned char ClSound_SetPan(unsigned int id, unsigned char pan) {
+unsigned char clSound::setPan(unsigned int id, unsigned char pan) {
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1440,7 +1438,7 @@ unsigned char ClSound_SetPan(unsigned int id, unsigned char pan) {
     return 1;
 }
 
-unsigned char ClSound_SetSurround(unsigned int id, unsigned char surround) {
+unsigned char clSound::setSurround(unsigned int id, unsigned char surround) {
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1455,7 +1453,7 @@ unsigned char ClSound_SetSurround(unsigned int id, unsigned char surround) {
     return 1;
 }
 
-unsigned char ClSound_SetPitch(unsigned int id, unsigned short pitch) {
+unsigned char clSound::setPitch(unsigned int id, unsigned short pitch) {
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -1470,7 +1468,7 @@ unsigned char ClSound_SetPitch(unsigned int id, unsigned short pitch) {
     return 1;
 }
 
-unsigned char ClSound_GetDefaultVolume(int i) {
+unsigned char clSound::getDefaultVolume(int i) {
     return g_soundDefs[i].volume;
 }
 
@@ -1479,7 +1477,7 @@ unsigned char ClSound_GetDefaultVolume(int i) {
  * follow the offset along s_listenerRight and s_listenerForward and reach
  * their ends at near_distance. At far_distance or beyond the voice is
  * silent and centred (64, 64). Marks only the values that changed dirty. */
-unsigned char ClSound_Update3DVoice(int index, const Vec *position) {
+unsigned char clSound::update3DVoice(int index, const Vec *position) {
     Vec delta;
     float near_distance, far_distance;
     int volume, pan, surround;
@@ -1549,7 +1547,7 @@ inline void ClSoundVoice::ResetVoice() {
  * voices, starts the voices still waiting to start, starts a
  * looping sound that ended once more, and sends each voice's dirty
  * settings. */
-void ClSound_UpdateVoices(void) {
+void clSound::updateVoices(void) {
     int interrupts;
     int i;
     unsigned int id;
@@ -1685,28 +1683,28 @@ void ClSound_UpdateVoices(void) {
 /* Plays BGM id (0-20) as a stream at rate in the first of the four stream
  * slots that is free, after stopping the same id: stereo when the id has a
  * right-channel file. 1 when it started. */
-unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate) {
+unsigned char clSound::playStream(unsigned int id, unsigned char rate) {
     if (!ClSound_Initialized) {
         return 0;
     }
     if (id >= 21) {
         return 0;
     }
-    if (!clStream_stop(id)) {
+    if (!clSound::stopStream(id)) {
         return 0;
     }
     for (int i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1) {
-            if (ClStream_IsActive(ClSound_ActiveStreams[i].handle)) {
+            if (clStream::isActive(ClSound_ActiveStreams[i].handle)) {
                 continue;
             }
             ClSound_ActiveStreams[i].handle = -1;
         }
         const ClBgmFiles *files = (const ClBgmFiles *)kBgmDspFilenameTable;
         if (files[id].right) {
-            ClSound_ActiveStreams[i].handle = ClStream_PlayStereo(files[id].left, files[id].right, rate);
+            ClSound_ActiveStreams[i].handle = clStream::playStereo(files[id].left, files[id].right, rate);
         } else {
-            ClSound_ActiveStreams[i].handle = ClStream_PlayMono(files[id].left, rate, 0);
+            ClSound_ActiveStreams[i].handle = clStream::playMono(files[id].left, rate, 0);
         }
         ClSound_ActiveStreams[i].id = id;
         if (ClSound_ActiveStreams[i].handle != -1) {
@@ -1720,13 +1718,13 @@ unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate) {
 }
 
 /* Fades out every stream slot playing BGM id. Returns 0 when a fade fails. */
-unsigned char clStream_fade(unsigned int id, unsigned char speed) {
+unsigned char clSound::fadeStream(unsigned int id, unsigned char speed) {
     if (!ClSound_Initialized) {
         return 1;
     }
     for (int i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
-            if (!ClStream_FadeOut(ClSound_ActiveStreams[i].handle, speed)) {
+            if (!clStream::fade(ClSound_ActiveStreams[i].handle, speed)) {
                 DebugPrintf("clStream::fade( %d ) is failed.\n", ClSound_ActiveStreams[i].handle);
                 return 0;
             }
@@ -1735,15 +1733,15 @@ unsigned char clStream_fade(unsigned int id, unsigned char speed) {
     return 1;
 }
 
-/* clStream_stop and clStream_StopAll stop the streams with sound id (or
+/* clSound::stopStream and clSound::stopAllStreams stop the streams with sound id (or
  * all four); 0 if the stream player refuses. */
-unsigned char clStream_stop(unsigned int id) {
+unsigned char clSound::stopStream(unsigned int id) {
     if (!ClSound_Initialized) {
         return 1;
     }
     for (int i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
-            if (!ClStream_Stop(ClSound_ActiveStreams[i].handle)) {
+            if (!clStream::stop(ClSound_ActiveStreams[i].handle)) {
                 DebugPrintf("clStream::stop( %d ) is failed.\n", ClSound_ActiveStreams[i].handle);
                 return 0;
             }
@@ -1753,13 +1751,13 @@ unsigned char clStream_stop(unsigned int id) {
     return 1;
 }
 
-unsigned char clStream_StopAll(void) {
+unsigned char clSound::stopAllStreams(void) {
     if (!ClSound_Initialized) {
         return 1;
     }
     for (int i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1) {
-            if (!ClStream_Stop(ClSound_ActiveStreams[i].handle)) {
+            if (!clStream::stop(ClSound_ActiveStreams[i].handle)) {
                 DebugPrintf("clStream::stop( %d ) is failed.\n", ClSound_ActiveStreams[i].handle);
                 return 0;
             }
@@ -1770,7 +1768,7 @@ unsigned char clStream_StopAll(void) {
 }
 
 /* Whether a stream with sound id plays. */
-unsigned char clStream_IsPlaying(unsigned int id) {
+unsigned char clSound::isStreamPlaying(unsigned int id) {
     if (!ClSound_Initialized) {
         return 0;
     }
@@ -1784,13 +1782,13 @@ unsigned char clStream_IsPlaying(unsigned int id) {
 
 /* Sets the volume of the playing stream with sound id; 1 also when no
  * such stream plays. */
-unsigned char clStream_setVolume(unsigned int id, unsigned char vol) {
+unsigned char clSound::setStreamVolume(unsigned int id, unsigned char vol) {
     if (!ClSound_Initialized) {
         return 0;
     }
     for (int i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
-            if (!ClStream_SetVolume(ClSound_ActiveStreams[i].handle, vol)) {
+            if (!clStream::setVolume(ClSound_ActiveStreams[i].handle, vol)) {
                 DebugPrintf("clStream::setVolume( %d, %d ) is failed.\n", ClSound_ActiveStreams[i].handle,
                             vol);
                 return 0;
@@ -1803,15 +1801,15 @@ unsigned char clStream_setVolume(unsigned int id, unsigned char vol) {
 
 /* ASSUMED: setPan and setSpeed of a playing stream, two functions nothing calls
  * and the linker dropped. Their messages are left in .rodata between the
- * initializer of ClSound_SetPosXYZ and setVolume's message; the bodies follow
+ * initializer of clSound::setPosXYZ and setVolume's message; the bodies follow
  * setVolume. */
-unsigned char clStream_setPan(unsigned int id, unsigned char pan) {
+unsigned char clSound::setStreamPan(unsigned int id, unsigned char pan) {
     if (!ClSound_Initialized) {
         return 0;
     }
     for (int i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
-            if (!ClStream_SetPan(ClSound_ActiveStreams[i].handle, pan)) {
+            if (!clStream::setPan(ClSound_ActiveStreams[i].handle, pan)) {
                 DebugPrintf("clStream::setPan( %d, %d ) is failed.\n", ClSound_ActiveStreams[i].handle, pan);
                 return 0;
             }
@@ -1821,13 +1819,13 @@ unsigned char clStream_setPan(unsigned int id, unsigned char pan) {
     return 1;
 }
 
-unsigned char clStream_setSpeed(unsigned int id, unsigned char speed) {
+unsigned char clSound::setStreamSpeed(unsigned int id, unsigned char speed) {
     if (!ClSound_Initialized) {
         return 0;
     }
     for (int i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
-            if (!ClStream_SetSpeed(ClSound_ActiveStreams[i].handle, speed)) {
+            if (!clStream::setSpeed(ClSound_ActiveStreams[i].handle, speed)) {
                 DebugPrintf("clStream::setSpeed( %d, %d ) is failed.\n", ClSound_ActiveStreams[i].handle, speed);
                 return 0;
             }
