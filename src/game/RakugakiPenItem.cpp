@@ -107,7 +107,7 @@ void Item_Tick_RakugakiPen(ItemObject *item) {
     ItemObject_TickTimers(work->timers);
 }
 
-/* In the hand until thrown (ITEM_LAUNCH_RELEASE) or dropped
+/* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD), then flies at its target for 300 frames, with dust
  * and SE_PIE_HIT when it is blocked or hit by an item. */
 void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
