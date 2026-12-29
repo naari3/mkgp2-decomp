@@ -368,17 +368,7 @@ void VSMode_Init(void* self_)
     SetResourceLoadingFlag(1);
     g_battleLoadDone = 1;
     g_battleRouletteCounter = 0;
-    switch (g_cupId) {
-    case CUP_MR: PreloadEffectResources(FXSET_CUP_MR); break;
-    case CUP_DK: PreloadEffectResources(FXSET_CUP_DK); break;
-    case CUP_WC: PreloadEffectResources(FXSET_CUP_WC); break;
-    case CUP_PC: PreloadEffectResources(FXSET_CUP_PC); break;
-    case CUP_KP: PreloadEffectResources(FXSET_CUP_KP); break;
-    case CUP_RB: PreloadEffectResources(FXSET_CUP_RB); break;
-    case CUP_YI: PreloadEffectResources(FXSET_CUP_YI); break;
-    case CUP_DN: PreloadEffectResources(FXSET_CUP_DN); break;
-    default: break;
-    }
+    Race_LoadCourseEffects();
     ProcessSystemTick("OK etc course effect file load!");
     PreloadEffectResources(FXSET_KART);
     ProcessSystemTick("OK effect_LoadData(EF_KART);");
@@ -964,10 +954,7 @@ int clGameBattle::Update()
     hud->SetRacePosition(g_finalRacePosition);
     hud->SetCoinCount(g_playerRenderObj->coins);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
-    if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
-        g_finalLapBannerShown = 1;
-        hud->ShowFinalLap();
-    }
+    Race_CheckFinalLap(hud);
 
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {

@@ -255,16 +255,7 @@ DemoRace::DemoRace(int demo, int record) {
     AutoDrivePath_Load();
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;
-    switch (g_cupId) {
-    case CUP_MR: PreloadEffectResources(FXSET_CUP_MR); break;
-    case CUP_DK: PreloadEffectResources(FXSET_CUP_DK); break;
-    case CUP_WC: PreloadEffectResources(FXSET_CUP_WC); break;
-    case CUP_PC: PreloadEffectResources(FXSET_CUP_PC); break;
-    case CUP_KP: PreloadEffectResources(FXSET_CUP_KP); break;
-    case CUP_RB: PreloadEffectResources(FXSET_CUP_RB); break;
-    case CUP_YI: PreloadEffectResources(FXSET_CUP_YI); break;
-    case CUP_DN: PreloadEffectResources(FXSET_CUP_DN); break;
-    }
+    Race_LoadCourseEffects();
     ProcessSystemTick(0);
     PreloadRaceEffects();
     ProcessSystemTick(0);
@@ -377,10 +368,7 @@ unsigned char DemoRace::Tick() {
             g_lakituStartAnimDone = 0;
             if (time > 60.0f) time = 60.0f;
         } else if (g_lapChangePending) {
-            if (g_finalLapBannerShown) {
-                RaceSound_OnFinalLap();
-                banner->TriggerBannerAnim();
-            } else RaceSound_OnLap();
+            Race_AnnounceLap(banner);
             g_lapChangePending = 0;
         }
     }

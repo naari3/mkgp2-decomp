@@ -293,32 +293,7 @@ clGameSingle::clGameSingle() {
     RaceSound_Create();
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;
-    switch (g_cupId) {
-    case CUP_MR:
-        PreloadEffectResources(FXSET_CUP_MR);
-        break;
-    case CUP_DK:
-        PreloadEffectResources(FXSET_CUP_DK);
-        break;
-    case CUP_WC:
-        PreloadEffectResources(FXSET_CUP_WC);
-        break;
-    case CUP_PC:
-        PreloadEffectResources(FXSET_CUP_PC);
-        break;
-    case CUP_KP:
-        PreloadEffectResources(FXSET_CUP_KP);
-        break;
-    case CUP_RB:
-        PreloadEffectResources(FXSET_CUP_RB);
-        break;
-    case CUP_YI:
-        PreloadEffectResources(FXSET_CUP_YI);
-        break;
-    case CUP_DN:
-        PreloadEffectResources(FXSET_CUP_DN);
-        break;
-    }
+    Race_LoadCourseEffects();
     ProcessSystemTick("OK etc course effect file load!");
     PreloadEffectResources(FXSET_KART);
     ProcessSystemTick("OK effect_LoadData(EF_KART);");
@@ -593,19 +568,10 @@ int clGameSingle::Update() {
 
     Tachometer_RenderDigits();
     HitMessageOverlay_FrameUpdate();
-    hud->SetCurrentLap(g_currentLap);
-    hud->SetTimeLeft(g_raceTimeRemaining);
-    hud->SetSpeedPercent(100.0f * g_carObjects[0]->GetSpeedRatio());
-    hud->SetKartSpeed(g_carObjects[0]->GetCurrentSpeed());
-    hud->SetLapTime(g_currentLapTime);
-    hud->SetBestLapTime(g_bestLapTime);
-    hud->SetRacePosition(g_finalRacePosition);
+    Race_ShowStatus(hud, g_carObjects[0]);
     hud->SetCoinCount(g_carObjects[0]->GetDriver()->coins);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
-    if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
-        g_finalLapBannerShown = 1;
-        hud->ShowFinalLap();
-    }
+    Race_CheckFinalLap(hud);
 
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
@@ -648,12 +614,7 @@ int clGameSingle::Update() {
                 stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
             }
         } else if (g_lapChangePending) {
-            if (g_finalLapBannerShown) {
-                RaceSound_OnFinalLap();
-                lapBanner->TriggerBannerAnim();
-            } else {
-                RaceSound_OnLap();
-            }
+            Race_AnnounceLap(lapBanner);
             clRankLog *stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
                 stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);

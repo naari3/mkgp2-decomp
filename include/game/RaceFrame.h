@@ -17,8 +17,10 @@
 #include "game/CourseEnvironment.h"
 #include "game/DrawManagerFrame.h"
 #include "game/DrawEffectPoolFns.h"
+#include "game/HudManager.h"
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
+#include "game/PreloadEffectResources.h"
 #include "game/Scene3D.h"
 #include "game/types/clCamera.h"
 #include "game/types/clItemBoxManager.h"
@@ -118,6 +120,65 @@ static inline void Race_ResetProgress() {
     g_raceResultCode = -2;
     g_finalLapBannerShown = 0;
     g_lapChangePending = 0;
+}
+
+/* Loads the effects of the current cup's course. */
+static inline void Race_LoadCourseEffects() {
+    switch (g_cupId) {
+    case CUP_MR:
+        PreloadEffectResources(FXSET_CUP_MR);
+        break;
+    case CUP_DK:
+        PreloadEffectResources(FXSET_CUP_DK);
+        break;
+    case CUP_WC:
+        PreloadEffectResources(FXSET_CUP_WC);
+        break;
+    case CUP_PC:
+        PreloadEffectResources(FXSET_CUP_PC);
+        break;
+    case CUP_KP:
+        PreloadEffectResources(FXSET_CUP_KP);
+        break;
+    case CUP_RB:
+        PreloadEffectResources(FXSET_CUP_RB);
+        break;
+    case CUP_YI:
+        PreloadEffectResources(FXSET_CUP_YI);
+        break;
+    case CUP_DN:
+        PreloadEffectResources(FXSET_CUP_DN);
+        break;
+    }
+}
+
+/* Sounds a new lap, with the banner for the last one. */
+static inline void Race_AnnounceLap(FinalLapBanner *&banner) {
+    if (g_finalLapBannerShown) {
+        RaceSound_OnFinalLap();
+        banner->TriggerBannerAnim();
+    } else {
+        RaceSound_OnLap();
+    }
+}
+
+/* Shows the last lap's sign once. */
+static inline void Race_CheckFinalLap(HudManager *&hud) {
+    if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
+        g_finalLapBannerShown = 1;
+        hud->ShowFinalLap();
+    }
+}
+
+/* The kart's speed, the times, the place and the coins on the HUD. */
+static inline void Race_ShowStatus(HudManager *&hud, clCarObject *&car) {
+    hud->SetCurrentLap(g_currentLap);
+    hud->SetTimeLeft(g_raceTimeRemaining);
+    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
+    hud->SetKartSpeed(car->GetCurrentSpeed());
+    hud->SetLapTime(g_currentLapTime);
+    hud->SetBestLapTime(g_bestLapTime);
+    hud->SetRacePosition(g_finalRacePosition);
 }
 
 #endif /* GAME_RACEFRAME_H */
