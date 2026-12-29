@@ -746,12 +746,7 @@ void KartVisual::FlushRenderIfReady() {
 void KartVisual::FlushPendingRender() {
 
     if ((secondaryVisualState == KARTVIS_INVISIBLE || visualState == 0) && secondaryVisualState != KARTVIS_HEAVY) {
-        if (secondaryVisualState != KARTVIS_INVISIBLE && (visualState != 0 || itemCooldown % 6 <= 3)) {
-            TevStageHook_End();
-        }
-        if (secondaryVisualState != 0) {
-            HSD_MObjSetOverride(0);
-        }
+        EndRenderOverride();
     }
 }
 }

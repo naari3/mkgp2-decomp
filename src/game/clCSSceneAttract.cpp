@@ -1647,6 +1647,7 @@ public:
     void ApplyScriptPart(int part, int arg);
 
     void LoadModeModel(int mode);
+    void CreateKart(int i, int kartType);
 };
 
 /* Loads cut mode's animated camera from path once and shows its first frame. */
@@ -2975,6 +2976,20 @@ static const RaceKartDescR g_salesKarts[11] = {
     {0x0000000C, "chara_mamechi_null_joint", 0, 1},
     {0x0000000B, "chara_waluigi_null_joint", 0, 1},
 };
+
+/* Creates kart `i` with the character g_salesKarts gives it, its tyre
+ * effects off. The first one is the player's. */
+inline void clCSPartsSales2::CreateKart(int i, int kartType) {
+    drivers[i] = new KartDriver;
+    if (drivers[i] != 0) {
+        drivers[i]->InitModels(0, g_salesKarts[i].character, mtx[i], i, 0, kartType);
+    }
+    effects[i] = new KartVisual(0, drivers[i], 0.0f, 0.0f, g_salesKarts[i].character, 1, 0.0f);
+    effects[i]->ResetTireStrength(0.0f, 1.0f);
+    if (i == 0) {
+        g_playerRenderObj = drivers[i];
+    }
+}
 static const int g_salesSpriteIds[48] = {
     0x000000D3, 0x00000139, 0x000000D4, 0x000000D7, 0x000000D8, 0x000000D6, 0x000000D1, 0x000000CF, 0x000000CE, 0x0000012D, 0x000000D0, 0x0000012C, 0x0000012E, 0x0000012F, 0x00000130, 0x000000D2, 0x00000131, 0x00000132, 0x00000133, 0x00000134, 0x00000135, 0x00000136, 0x00000137, 0x00000138, 0x000000D3, 0x00000139, 0x000000D4, 0x000000D7, 0x000000D8, 0x000000D6, 0x000000D1, 0x000000CF, 0x000000CE, 0x0000012D, 0x000000D0, 0x0000012C, 0x0000012E, 0x0000012F, 0x00000130, 0x000000D2, 0x00000131, 0x00000132, 0x00000133, 0x00000134, 0x00000135, 0x00000136, 0x00000137, 0x00000138,
 };
@@ -3063,15 +3078,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         uv[i].u = 0.0f;
         uv[i].v = 0.0f;
         if (g_salesKarts[i].enabled) {
-            drivers[i] = new KartDriver;
-            if (drivers[i] != 0) {
-                drivers[i]->InitModels(0, g_salesKarts[i].character, mtx[i], i, 0, 0);
-            }
-            effects[i] = new KartVisual(0, drivers[i], 0.0f, 0.0f, g_salesKarts[i].character, 1, 0.0f);
-            effects[i]->ResetTireStrength(0.0f, 1.0f);
-            if (i == 0) {
-                g_playerRenderObj = drivers[i];
-            }
+            CreateKart(i, 0);
         }
     }
     for (i = 0; i < 48; i++) {
@@ -3555,15 +3562,7 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
     case SCRIPT_KART: {
         for (int i = 0; i < 11; i++) {
             if (arg == (int)g_salesKarts[i].character) {
-                drivers[i] = new KartDriver;
-                if (drivers[i] != 0) {
-                    drivers[i]->InitModels(0, g_salesKarts[i].character, mtx[i], i, 0, 2);
-                }
-                effects[i] = new KartVisual(0, drivers[i], 0.0f, 0.0f, g_salesKarts[i].character, 1, 0.0f);
-                effects[i]->ResetTireStrength(0.0f, 1.0f);
-                if (i == 0) {
-                    g_playerRenderObj = drivers[i];
-                }
+                CreateKart(i, 2);
             }
         }
         break;
