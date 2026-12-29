@@ -542,6 +542,8 @@ inline void KartDriver::FindSpecialJoints(int characterId, int kartType) {
     swayPhase = 0.0f;
 }
 
+/* The driver's fist and open-hand joints, or for Mametch, who has no
+ * hands, the happy, normal and sad face joints. */
 inline void KartDriver::FindHandJoints(int characterId) {
     if (chara == CHARA_MAMETCH) {
         handGoo = 0;

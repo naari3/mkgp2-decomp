@@ -122,6 +122,8 @@ void Backup_Shutdown(void)
     }
 }
 
+/* Writes the pedal calibration to backup when its delay runs out, counts
+ * down the boot frames and counts the frame. */
 void FrameUpdate(void)
 {
     if (g_backupWriteDelay != 0 && --g_backupWriteDelay <= 0) {
@@ -176,6 +178,9 @@ static int in_window(OSCalendarTime *time) {
     return 0;
 }
 
+/* With the card reader present and not switched off by the operator (read
+ * at the first call and on g_scheduleGateReload), turns it off within the
+ * scheduled time window and on again outside it. */
 void ServiceMode_UpdateScheduleGate(void) {
     OSCalendarTime time;
 

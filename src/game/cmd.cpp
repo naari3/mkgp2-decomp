@@ -70,6 +70,8 @@ void InputCmd::PushSample(int code, float steer, float accel, float brake) {
     }
 }
 
+/* During the cooldown the samples are thrown away; after it the gesture
+ * is looked for, and the samples are cleared once it is found. */
 void InputCmd::TickAndDetectAndClear() {
     detected = 0;
     if (cooldown > 0) {

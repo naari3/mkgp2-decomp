@@ -85,9 +85,11 @@ void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel) {
     }
 }
 
+/* Stops a sound on a channel; the conga loop is stopped through the race
+ * sound instead (RaceSound_CountDuckLoopBF). */
 void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel) {
     if (id != 0) {
-        if (id == 0xbf) {
+        if (id == SE_CONGA_LOOP) {
             RaceSound_CountDuckLoopBF(0);
         } else {
             if (channel > 0) {

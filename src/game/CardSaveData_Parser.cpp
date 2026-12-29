@@ -277,6 +277,10 @@ unsigned char LegacyCardData::OwnsAnyAlias(int wanted, unsigned char aliasMode) 
     return 0;
 }
 
+/* The item behind card slot `slot` (0-59): a per-character entry
+ * (ITEM_COUNT to ITEM_COUNT + 5) becomes the last character's item from
+ * g_variantItemTables, then the first alias row for it whose condition
+ * item is in getItemList replaces it. */
 int LegacyCardData::ResolveOwnedAlias(int slot) {
     if (slot < 0 || (unsigned int)slot >= 60) return 0;
     int item = g_cardSlotItems[slot];

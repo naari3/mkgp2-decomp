@@ -370,6 +370,8 @@ extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 
 extern const float g_starAuraCharScales[];
 
+/* The star aura's tilt: 1 on the karts before KART_ORIGINAL, else -35
+ * for Waluigi and 0 for the rest. */
 static inline float ItemStarAura_GetPitch(KartDriver *driver)
 {
     if (driver == 0) {
