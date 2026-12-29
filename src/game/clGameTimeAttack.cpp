@@ -64,6 +64,7 @@
 #include "game/types/JyugemuReverseFlag.h"
 #include "game/speed_curves.h"
 #include "game/Scene3D.h"
+#include "game/DrawManagerFrame.h"
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
@@ -742,8 +743,7 @@ void clGameTimeAttack::Draw()
             DrawEffect_TickAndCull();
             CoinRows_DrawTimed();
             teSingleton<clItemBoxManager>::GetInstance()->Draw();
-            clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
-            teSingleton<clDrawManager>::GetInstance()->Dispatch();
+            DrawManager_FlushFrame();
             environment->RenderSubsystemPass4_Timed();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
             hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);

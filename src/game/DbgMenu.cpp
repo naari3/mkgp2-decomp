@@ -64,6 +64,7 @@
 #include "game/types/teSingleton.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/types/HSD_JObj.h"
+#include "game/DrawManagerFrame.h"
 #include <dolphin/gx/GXEnum.h>
 typedef clInputInterface InputPlayer;
 
@@ -1214,8 +1215,7 @@ void clHidaka_test02::Draw() {
         obj->Exec();
         obj->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
         obj->RenderJObjTree(7);
-        clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
-        teSingleton<clDrawManager>::GetInstance()->Dispatch();
+        DrawManager_FlushFrame();
         scene->Render();
     }
 }

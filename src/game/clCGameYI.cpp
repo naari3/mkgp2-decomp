@@ -588,6 +588,7 @@ int clCGameYI::Update() {
 }
 
 #include "game/SceneDrawInline.h"
+#include "game/DrawManagerFrame.h"
 
 void clCGameYI::Draw() {
     if (active) {
@@ -603,8 +604,7 @@ void clCGameYI::Draw() {
             env->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
-            teSingleton<clDrawManager>::GetInstance()->Dispatch();
+            DrawManager_FlushFrame();
             env->RenderSubsystemPass4_Timed();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);

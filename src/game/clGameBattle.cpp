@@ -111,6 +111,7 @@
 #include "sysdolphin/baselib/state.h"
 #include "game/SceneDrawInline.h"
 #include "sysdolphin/baselib/random.h"
+#include "game/DrawManagerFrame.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[CAR_SLOTS];
@@ -1158,8 +1159,7 @@ void clGameBattle::Draw()
             g_carObjects[g_vsMyPcb]->Render(0);
             CoinRows_DrawTimed();
             teSingleton<clItemBoxManager>::GetInstance()->Draw();
-            clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
-            teSingleton<clDrawManager>::GetInstance()->Dispatch();
+            DrawManager_FlushFrame();
             environment->RenderSubsystemPass4_Timed();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);
