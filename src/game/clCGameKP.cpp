@@ -838,9 +838,9 @@ clCGameKP::clCGameKP() {
     SetCourseScene3D(scene);
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
-    PreloadEffectResources(5);
-    PreloadEffectResources(9);
-    PreloadEffectResources(0xA);
+    PreloadEffectResources(FXSET_CUP_KP);
+    PreloadEffectResources(FXSET_KART);
+    PreloadEffectResources(FXSET_ITEM_HIT);
     course = (KPCourseData *)MiniGame_GetCourseData();
     if (course == 0) {
         course = (KPCourseData *)&s_defaultCourse;

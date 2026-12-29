@@ -746,8 +746,8 @@ clCGameRB::clCGameRB() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     g_totalLaps = 1;
-    PreloadEffectResources(9);
-    PreloadEffectResources(0xA);
+    PreloadEffectResources(FXSET_KART);
+    PreloadEffectResources(FXSET_ITEM_HIT);
     PreloadItemResources(0x32);
     PreloadItemResources(0x3D);
     PreloadItemResources(0x3E);

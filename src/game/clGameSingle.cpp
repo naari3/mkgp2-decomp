@@ -364,34 +364,34 @@ clGameSingle::clGameSingle() {
     g_battleRouletteCounter = 0;
     switch (g_cupId) {
     case CUP_MR:
-        PreloadEffectResources(1);
+        PreloadEffectResources(FXSET_CUP_MR);
         break;
     case CUP_DK:
-        PreloadEffectResources(2);
+        PreloadEffectResources(FXSET_CUP_DK);
         break;
     case CUP_WC:
-        PreloadEffectResources(3);
+        PreloadEffectResources(FXSET_CUP_WC);
         break;
     case CUP_PC:
-        PreloadEffectResources(4);
+        PreloadEffectResources(FXSET_CUP_PC);
         break;
     case CUP_KP:
-        PreloadEffectResources(5);
+        PreloadEffectResources(FXSET_CUP_KP);
         break;
     case CUP_RB:
-        PreloadEffectResources(6);
+        PreloadEffectResources(FXSET_CUP_RB);
         break;
     case CUP_YI:
-        PreloadEffectResources(7);
+        PreloadEffectResources(FXSET_CUP_YI);
         break;
     case CUP_DN:
-        PreloadEffectResources(8);
+        PreloadEffectResources(FXSET_CUP_DN);
         break;
     }
     ProcessSystemTick("OK etc course effect file load!");
-    PreloadEffectResources(9);
+    PreloadEffectResources(FXSET_KART);
     ProcessSystemTick("OK effect_LoadData(EF_KART);");
-    PreloadEffectResources(10);
+    PreloadEffectResources(FXSET_ITEM_HIT);
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
     for (int i = 0; i < (g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5); i++) {
         unsigned char item = g_itemSelects[0]->GetSlotItemId(i);

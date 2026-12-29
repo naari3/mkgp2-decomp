@@ -294,9 +294,9 @@ clCGameDK::clCGameDK() {
     endDelay = 0;
     resultFrames = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
-    PreloadEffectResources(2);
-    PreloadEffectResources(9);
-    PreloadEffectResources(0xA);
+    PreloadEffectResources(FXSET_CUP_DK);
+    PreloadEffectResources(FXSET_KART);
+    PreloadEffectResources(FXSET_ITEM_HIT);
     const DKCourseData *course = (const DKCourseData *)MiniGame_GetCourseData();
     count = 15;
     float speed = 1.0f;
