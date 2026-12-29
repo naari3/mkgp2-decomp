@@ -650,6 +650,7 @@ int clFlowCCItem::Update() {
     indicator->Tick();
 }
 
+/* The seven sprite groups, then the eight text lines. */
 void clFlowCCItem::Draw() {
     for (int i = 0; i < 7; i++) {
         if (grp[i] != 0) {

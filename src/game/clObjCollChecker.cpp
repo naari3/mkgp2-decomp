@@ -165,6 +165,7 @@ void CollisionObject::SetPosAndBounds(const Vec *pos, const Vec *rot, float hx, 
     SetVec(&this->rot, rot->x, rot->y, rot->z);
 }
 
+/* Makes the object a box of half size (hx, hy, hz) at pos, turned by rot. */
 void CollisionObject::SetBox(const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
     type = COLL_BOX;
     half.x = hx;

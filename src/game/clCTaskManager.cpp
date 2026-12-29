@@ -9,6 +9,7 @@
 
 #include "game/types/clCTaskManager.h"
 
+/* Sorts the tasks by id and updates those that can update. */
 void clCTaskManager::Update() {
     Sort();
     std::list<clCTaskInterface *>::iterator it = tasks.begin();

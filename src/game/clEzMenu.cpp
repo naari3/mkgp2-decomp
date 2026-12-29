@@ -241,6 +241,7 @@ void clEzMenu::TickTitleToSelect() {
     }
 }
 
+/* The reverse of TickTitleToSelect, back to waiting on the title. */
 void clEzMenu::TickSelectToTitle() {
     unsigned char v = fade->Value();
     SetColorRange(0, 6, WithAlpha(0xFFFFFF00, (unsigned char)(255 - v)));

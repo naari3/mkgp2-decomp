@@ -1061,6 +1061,9 @@ clEzNamCamDebug::clEzNamCamDebug(int player) : clNamcamMenuInterface(player) {
     text[2].SetPos(pos[1][0], pos[1][1]);
 }
 
+/* The player's camera icon and four setting lines, all at row 0 so they
+ * print over each other; "PHOTO SCALE" shows the frame scale too
+ * (original_bugs.md). */
 void clEzNamCamDebug::Draw() {
     ResCtrl rc;
     rc.resId = kNamCamIcons[player][0];

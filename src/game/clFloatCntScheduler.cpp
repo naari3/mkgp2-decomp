@@ -147,6 +147,8 @@ bool clFloatCntScheduler::Done() {
     return false;
 }
 
+/* Steps the tween; when it ends, loads the next step, or the first again
+ * when looping. */
 void clFloatCntScheduler::Update() {
     tween->Step();
     if (tween->Done()) {

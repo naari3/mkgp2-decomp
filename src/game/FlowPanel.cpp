@@ -63,6 +63,7 @@ inline void FlowPanel::InitMembers() {
  * here. */
 void FlowPanel_GetTextStyle(float &advance, float &scale);
 
+/* Forgets the layout waiting to be shown. */
 inline void FlowPanel::ClearPending() {
     nextLayout = -1;
     queued = 0;

@@ -616,6 +616,7 @@ void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
 
 extern "C" {
 #include "MSL_C/arith.h"
+/* The kart's speed range for this cup and round, scaled by its own factor. */
 static void SetInitialSpeed(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     int cup = g_cupId;

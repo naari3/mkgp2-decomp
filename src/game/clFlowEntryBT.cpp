@@ -186,6 +186,7 @@ int clFlowEntryBT::Update() {
     return -1;
 }
 
+/* The icon, the full-screen fade once sync is under 6, and the dialog. */
 void clFlowEntryBT::Draw() {
     if (icon != 0) {
         icon->Draw();

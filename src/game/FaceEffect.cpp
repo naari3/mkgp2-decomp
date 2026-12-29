@@ -169,6 +169,7 @@ void clFaceNRightEye::Draw() {}
 
 enum { FACE_TEARS, FACE_LEFT_EYE, FACE_RIGHT_EYE };
 
+/* Makes the task of one part of the crying face: the tears or an eye. */
 clFaceNamidaITask *CreateFaceNamida(int part, int id) {
     switch (part) {
     case FACE_TEARS:

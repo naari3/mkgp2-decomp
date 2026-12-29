@@ -96,6 +96,8 @@ void clEnemyItemDegu::SetItem(int item, unsigned char arg) {
     }
 }
 
+/* Hands the item to the kart; once held, waits 60 frames before using it
+ * (the cooldown table's value is overwritten, original_bugs.md). */
 inline void clEnemyItemDegu::Equip(RaceContextSlot *slot, int item) {
     slot->target = 0;
     if (kart->EquipItem(item)) {

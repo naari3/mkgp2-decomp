@@ -164,6 +164,7 @@ void clCrsDisp::SetPath(PathManager *pm) {
     }
 }
 
+/* (px, pz) turned by angle around the origin. */
 static void RotateMapPoint(float angle, float *px, float *pz, float *rx, float *rz) {
     if (0.0f != angle) {
         float s = sinf(angle);

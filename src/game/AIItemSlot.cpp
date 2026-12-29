@@ -20,6 +20,7 @@ void AI_SetLapBonusSet(int variant) {
  * The debug top menu (clEzTop) offers them as its three enemy levels. */
 int AI_GetLapBonusSet(void) { return g_aiLapBonusSet; }
 
+/* Empties the 8 enemy item slots. */
 void AIItemSlot_ResetAll(void) {
     for (int i = 0; i < 8; i++) {
         g_aiItemSlots[i].pos[0] = 0.0f;
