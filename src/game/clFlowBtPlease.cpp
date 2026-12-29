@@ -118,7 +118,12 @@ static inline const short RankingScreenAnim(int screen, int index) {
     return rankingScreenParams[screen][index];
 }
 static const short rankingLabels[24] = { 3122, 3123, 3132, 3126, 3134, 3131, 3133, 3127, 3124, 3130, 3128, 3125, 3129, 0, 3135, 3136, 3137, 3138, 3139, 3140, 3141, 3142, 3143, 3144 };
-static const short rankingResources[15] = { RES_CP_FACE_MARIO, RES_CP_FACE_LUIGI, RES_CP_FACE_WARIO, RES_CP_FACE_PEACH, RES_CP_FACE_BOWSER, RES_CP_FACE_TOAD, RES_CP_FACE_DK, RES_CP_FACE_YOSHI, RES_CP_FACE_PACMAN, RES_CP_FACE_MSPACMAN, RES_CP_FACE_BLINKY, RES_CP_FACE_WALUIGI, RES_CP_FACE_MAMETCH, RES_CP_FACE_ROBO_BLACK, RES_CP_FACE_ROBO_WHITE };
+static const short rankingResources[15] = {
+    RES_CP_FACE_MARIO, RES_CP_FACE_LUIGI, RES_CP_FACE_WARIO, RES_CP_FACE_PEACH, RES_CP_FACE_BOWSER,
+    RES_CP_FACE_TOAD, RES_CP_FACE_DK, RES_CP_FACE_YOSHI, RES_CP_FACE_PACMAN, RES_CP_FACE_MSPACMAN,
+    RES_CP_FACE_BLINKY, RES_CP_FACE_WALUIGI, RES_CP_FACE_MAMETCH, RES_CP_FACE_ROBO_BLACK,
+    RES_CP_FACE_ROBO_WHITE
+};
 
 /* By cup and round length: [(cup - 1) * 2 + long round]. Indexing it as
  * [8][2] instead changes the code. */
