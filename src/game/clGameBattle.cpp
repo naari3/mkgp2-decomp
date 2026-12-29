@@ -553,8 +553,8 @@ clGameBattle::~clGameBattle() {
  * update: the net-play version of clGameSingle::Update (same file layout as
  * src/game/clGameSingle.cpp). The host simulates all karts from the
  * inputs in the ring buffer and publishes positions / ranks / time; clients
- * apply them. Returns the next scene id (0xD after the result sync, 4 on the
- * debug exit button) or -2 to stay.
+ * apply them. Returns the next scene id (SCENE_RESULT after the result sync,
+ * SCENE_GAME_MAIN on the debug exit button) or FLOWJUMP_STAY.
  */
 extern "C" {
 extern int g_vsNoInputFrames;
@@ -581,8 +581,9 @@ static void VsSeedRandom(void)
  * publishes the CPU karts and the clients take them. Once every peer's kart
  * has reached the goal (the first goal cuts the race timer to 15 s) it
  * moves on to SYNC_RACE_EXIT after 180 frames without a voice playing.
- * Returns -2 while the race goes on, 0xD once the peers reach the ranking,
- * and 4 when INPUT_CANCEL is pressed without the menu system. */
+ * Returns FLOWJUMP_STAY while the race goes on, SCENE_RESULT once the
+ * peers reach the ranking, and SCENE_GAME_MAIN when INPUT_CANCEL is pressed
+ * without the menu system. */
 int clGameBattle::Update()
 {
     unsigned int held[4];

@@ -143,8 +143,8 @@ clCGameDemoKP::~clCGameDemoKP() {
  * the frame (sound 0xB5 at 75), grows and fades the wind rings (85-100,
  * 90-105) and the wind sphere under Bowser (to 80), fades the winds out at
  * 120-125 (its time test is always true), scrolls the lava and turns the
- * sky, and drives the kart along the scene's player joint; 0xF at the end
- * or on INPUT_CANCEL, else -2. */
+ * sky, and drives the kart along the scene's player joint; SCENE_CHALLENGE at
+ * the end or on INPUT_CANCEL, else FLOWJUMP_STAY. */
 int clCGameDemoKP::Update() {
     if (first) {
         first = 0;

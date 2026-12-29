@@ -468,9 +468,9 @@ static void SetLamps(int on) {
  * are left (the lamps blink while they recharge), replays the record
  * ghost's recorded input (or drives it automatically past the recording's
  * end), then runs the camera, path, Lakitu, flags, course, items, timer and
- * HUD. At the goal it records the result; 13 leaves for the result screen
- * once the closing timer runs out, 2 on CANCEL (outside the menu system),
- * else -2. */
+ * HUD. At the goal it records the result; SCENE_RESULT leaves for the
+ * result screen once the closing timer runs out, SCENE_GAME on CANCEL
+ * (outside the menu system), else FLOWJUMP_STAY. */
 int clGameTimeAttack::Update()
 {
     clInputInterface *pad = GetInputManager()->GetPlayer(0);
