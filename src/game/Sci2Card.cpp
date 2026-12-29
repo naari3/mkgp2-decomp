@@ -273,10 +273,12 @@ int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
 unsigned char Sci2Card::SendCmdPrintLine(const char *text, unsigned char line, unsigned char last,
                                          unsigned char highlight)
 {
+    int len;
+
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    int len = strlen(text) + 3;
+    len = strlen(text) + 3;
     if (len > 0xF6) {
         return 0;
     }
@@ -373,6 +375,7 @@ unsigned char Sci2Card::SendCmdCancel()
 void Sci2Card::Tick()
 {
     unsigned char c;
+    unsigned char enq;
     int r;
 
     const int state = m_state;
@@ -411,7 +414,7 @@ void Sci2Card::Tick()
             return;
         }
         ClearRx();
-        unsigned char enq = SCI2_ENQ;
+        enq = SCI2_ENQ;
         SendBuffer(&enq, 1);
         SetState(SCI2CARD_RECV);
         break;
@@ -467,6 +470,8 @@ extern "C" void Sci2Card_Shutdown(void)
 unsigned char Sci2Card::BuildPacket(unsigned char *buf, int *outLen, unsigned char frameType,
                                     unsigned char subCmd, unsigned char *data, int dataLen)
 {
+    unsigned char *q;
+
     if (data == 0 && dataLen > 0) {
         return 0;
     }
@@ -490,7 +495,7 @@ unsigned char Sci2Card::BuildPacket(unsigned char *buf, int *outLen, unsigned ch
     }
     *p = SCI2_ETX;
     int len = dataLen + 5;
-    unsigned char *q = buf + 2;
+    q = buf + 2;
     int sum = buf[1];
     for (int i = len; i > 0; i--) {
         sum ^= *q++;

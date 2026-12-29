@@ -98,6 +98,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
     Vec t;
     Vec d;
     float gy;
+    int hit;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
@@ -148,7 +149,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
                 self->velocity.y -= 0.05f;
             }
         }
-        int hit = ItemCollision_Check(self);
+        hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),

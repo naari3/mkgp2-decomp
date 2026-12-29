@@ -130,6 +130,8 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
     ItemObject *child;
     float groundY;
+    float pitch;
+    float excess;
     Vec wallNormal;
     Vec sum;
 
@@ -320,7 +322,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                 if (sub->effect != 0) {
                     Vec3_Copy(&sub->effect->pos, &self->position);
                 }
-                float pitch = Angle_Wrap(
+                pitch = Angle_Wrap(
                     1.570796f +
                     Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
                 self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.34906578f);
@@ -340,7 +342,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                 if (sub->effect != 0) {
                     Vec3_Copy(&sub->effect->pos, &self->position);
                 }
-                float excess = Vec3_Magnitude(&self->velocity) - 0.3f;
+                excess = Vec3_Magnitude(&self->velocity) - 0.3f;
                 if (0.0f < excess) {
                     Vec3_Scale(excess * (1.0f / Vec3_Magnitude(&self->velocity)), &self->velocity,
                                &self->velocity);

@@ -162,17 +162,12 @@ void CardReward_RollRandomItem(void) {
     } else {
         {
             PlayerData *pd;
-            const int *cols;
-            int k;
-            const int *rows;
-            const int *items;
-            int i;
             pd = &g_playerData;
-            items = specialItems;
-            cols = specialCols;
-            rows = specialRows;
-            k = 0;
-            for (i = 0; i < 4; i++) {
+            const int *items = specialItems;
+            const int *cols = specialCols;
+            const int *rows = specialRows;
+            int k = 0;
+            for (int i = 0; i < 4; i++) {
                 if (!pd->HasItem(items[i], 0) &&
                     PlayerData_HasReachedRound(pd, 0, rows[i], cols[i]) &&
                     PlayerData_HasReachedRound(pd, 1, rows[i], cols[i])) {
