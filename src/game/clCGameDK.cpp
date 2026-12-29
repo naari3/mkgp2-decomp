@@ -465,7 +465,7 @@ int clCGameDK::Update() {
         } else {
             if (resultFrames == 0) {
                 int coins = 0;
-                CoinTable *divisor = NokoNokoChallenge_GetCoinDivisor();
+                CoinTable *divisor = MiniGame_GetCoinTable();
                 if (divisor != 0) {
                     coins = NokoNoko_CountDefeated();
                     if (coins > count) {

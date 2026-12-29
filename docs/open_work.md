@@ -726,7 +726,7 @@ used to force an order.
   CardCreate_Page's step tables cast only the two PostRace_StartScoreEntryFlow
   functions now (they really return void; the other prototypes match their
   unsigned char definitions since 12-23 evening). clCGame.cpp's
-  g_nokoNokoCoinTables mixes step tables with plain int arrays (YI), so its
+  g_miniGameCoinTables mixes step tables with plain int arrays (YI), so its
   casts stay (g_miniGameCourseData lost the casts on its plain float
   arrays; DK, KP and RB are other types). clGame.cpp's g_courseCoinTables is
   `CoinSpawn *` and Sci2Card_CardFaceTables' g_printGlyphs `unsigned char *`

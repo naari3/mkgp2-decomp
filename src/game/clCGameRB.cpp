@@ -1249,7 +1249,7 @@ int clCGameRB::Update() {
     if (finished) {
         if (resultFrames == 0) {
             if (won) {
-                SetChallengeCoins(NokoNokoChallenge_GetCoinDivisor()->divisor);
+                SetChallengeCoins(MiniGame_GetCoinTable()->divisor);
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), 15);
                 RaceSound_OnFinish(1);
             } else {

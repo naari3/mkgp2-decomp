@@ -329,7 +329,7 @@ int clCGameWC::Update() {
             int t;
             t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
             int coins = 0;
-            CoinTable *tbl = NokoNokoChallenge_GetCoinDivisor();
+            CoinTable *tbl = MiniGame_GetCoinTable();
             if (tbl != 0 && cleared == 1) {
                 for (int i = 0; tbl->steps[i].coins > 0; i++) {
                     if (t <= tbl->steps[i].threshold) {

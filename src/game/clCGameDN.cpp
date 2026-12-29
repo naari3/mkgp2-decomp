@@ -1122,7 +1122,7 @@ unsigned char clCGameDN::AddDistance() {
         SoundMgr_PlaySE(0x1B);
     }
     display->value = shown;
-    CoinTable *tbl = NokoNokoChallenge_GetCoinDivisor();
+    CoinTable *tbl = MiniGame_GetCoinTable();
     if ((int)distance >= tbl->steps[coinIdx].threshold && tbl->steps[coinIdx].coins > 0) {
         coinCount = tbl->steps[coinIdx].coins;
         grid->pending = coinCount - grid->next;

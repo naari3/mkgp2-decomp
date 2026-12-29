@@ -1482,7 +1482,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         if (demoFrame == 0) {
             coins = 0;
             debrisCount = debris->CountActive();
-            divisor = NokoNokoChallenge_GetCoinDivisor();
+            divisor = MiniGame_GetCoinTable();
             if (divisor != 0) {
                 if (debrisCount > 0 && debrisCount <= 4) {
                     coins = divisor->byCount[debrisCount - 1];

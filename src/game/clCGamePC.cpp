@@ -463,7 +463,7 @@ int clCGamePC::Update() {
             int time;
             time = (int)(MiniGame_GetTimerValue() - g_raceTimeRemaining);
             int coins = 0;
-            CoinTable *ranks = NokoNokoChallenge_GetCoinDivisor();
+            CoinTable *ranks = MiniGame_GetCoinTable();
             if (ranks != 0 && success == 1) {
                 for (int i = 0; ranks->steps[i].coins > 0; i++) {
                     if (time <= ranks->steps[i].threshold) {

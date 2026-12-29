@@ -434,7 +434,7 @@ clCGameYI::clCGameYI() {
     CoinIcons* display=icons;
     SpriteLayer_SetResource(display->icons[5], RES_COIN_DIGIT_0);
     SpriteLayer_SetResource(display->icons[4], RES_BLANK);
-    awards=0; divisor=NokoNokoChallenge_GetCoinDivisor()->divisor;
+    awards=0; divisor=MiniGame_GetCoinTable()->divisor;
     int highRound=(g_roundIndex >= ROUND_INDEX_URA_FIRST) ? 1 : 0;
     CoinSystem_Init(g_coinChallengeCoinSets[g_ccClass][highRound], COIN_KIND_ITEM);
     CoinSystem_RespawnWaitingCoins();
