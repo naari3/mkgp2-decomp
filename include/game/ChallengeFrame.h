@@ -12,7 +12,9 @@
 #include "game/TransitionEffect.h"
 #include "game/RaceClock.h"
 #include "game/clDrawManager.h"
+#include "game/clGame.h"
 #include "game/SceneDrawInline.h"
+#include "game/types/clCGame.h"
 #include "game/types/clCamera.h"
 #include "game/types/clCarObject.h"
 #include "game/types/clScreenEffect.h"
@@ -76,6 +78,28 @@ static inline void Challenge_DrawKartAndCourse(clCarObject *&car, LakituStart *&
     car->Render(0);
     lakitu->RenderJObjIfWithinRange();
     course->RenderObjects_Timed();
+}
+
+/* The first frame after a challenge against the clock: shows the result
+ * with the seconds left and turns the camera around the kart. */
+static inline void Challenge_ShowTimedResult(clCGame *game, HudManager *&hud, clCamera *&scene,
+                                             unsigned char cleared)
+{
+    if (cleared) {
+        hud->ShowChallengeResult(1, game->CalcResultText(1, 0), (int)g_raceTimeRemaining);
+        scene->SetMode(CAMERA_ORBIT);
+    } else {
+        hud->ShowChallengeResult(0, game->CalcResultText(0, 0), (int)g_raceTimeRemaining);
+        scene->SetMode(CAMERA_ORBIT);
+    }
+}
+
+/* Saves the result and ends the race. */
+static inline void Challenge_EndRace(clCGame *game, int coins, unsigned int won)
+{
+    game->SaveResult(coins, won);
+    g_raceEnded = 1;
+    g_lakituStartAnimDone = 0;
 }
 
 #endif /* GAME_CHALLENGEFRAME_H */

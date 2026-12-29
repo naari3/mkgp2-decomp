@@ -526,9 +526,7 @@ int clCGameMR::Update() {
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
                 scene->SetMode(CAMERA_ORBIT);
             }
-            SaveResult(coins, goalReached);
-            g_raceEnded = 1;
-            g_lakituStartAnimDone = 0;
+            Challenge_EndRace(this, coins, goalReached);
         } else if (state > 0 && hud->ResultOverlayDone()) {
             return TransitionToResult();
         }

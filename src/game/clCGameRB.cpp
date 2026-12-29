@@ -1197,9 +1197,7 @@ int clCGameRB::Update() {
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
                 RaceSound_OnFinish(0);
             }
-            SaveResult(won ? 15 : 0, won);
-            g_raceEnded = 1;
-            g_lakituStartAnimDone = 0;
+            Challenge_EndRace(this, won ? 15 : 0, won);
         } else if (hud->ResultOverlayDone()) {
             return TransitionToResult();
         }
