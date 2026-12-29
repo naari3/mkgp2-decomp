@@ -551,6 +551,9 @@ u32 Net_GetCoinSlotCount(void) {
     return ret;
 }
 
+/* Clears the 32-byte mailbox at addr by a plain write (traced as clear and
+ * write for the network board); ResetDevAddress does the same with the
+ * address read through a pointer. */
 static inline void ResetDevClear(u32 addr, NetDev* dev) {
     u8 raw[0x40];
     u8 id;
@@ -626,6 +629,7 @@ static inline void WriteDeviceWord(u32 addr, u32 val) {
     DevPoke(addr, val);
 }
 
+/* Clears the mailbox at addr through DevSend (traced as a clear). */
 static inline void InitializeDevClear(u32 addr, NetDev* dev) {
     u8 raw[0x40];
     u8 id;

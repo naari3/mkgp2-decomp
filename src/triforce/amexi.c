@@ -369,6 +369,7 @@ BOOL AmExi_WriteIrqMask(s32 chan, u32 dev, u16 data) {
     return !err;
 }
 
+/* Reads the baseboard's interrupt mask (16 bits). */
 BOOL AmExi_ReadIrqMask(s32 chan, u32 dev, u16* data) {
     BOOL err = FALSE;
     u32 cmd = AddCheck(AMEXI_IRQ_MASK_R);
