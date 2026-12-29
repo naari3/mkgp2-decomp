@@ -149,7 +149,7 @@ clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMo
     if (isPlayer == 1) {
         int round;
 
-        if (g_gameMode == 0) {
+        if (g_gameMode == GAMEMODE_GP) {
             round = g_roundIndex;
         } else if (g_reverseRoundFlag == 0) {
             if (g_longRoundFlag == 0) {

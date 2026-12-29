@@ -56,11 +56,11 @@
 #include "game/KartPosition.h"
 
 /* The items currently registered against a kart, with per-kind counters. */
-typedef struct ItemHitEntry {
+struct ItemHitEntry {
     ItemObject *item;       /* 0x0 */
     unsigned char flag;  /* 0x4 */
     int kind;            /* 0x8 */
-} ItemHitEntry;
+};
 
 enum { ITEM_HIT_SLOTS = 64 };
 ItemHitEntry g_itemHitRegistry[ITEM_HIT_SLOTS];

@@ -715,7 +715,7 @@ void KartVisual::Tick(int display) {
         }
     }
     lean += Saturate<float>(targetLean + add - lean, (-1.5f), 1.5f);
-    st->timer48 = DEG_TO_RAD_D(lean);
+    st->leanAngle = DEG_TO_RAD_D(lean);
     if (drawSpecialEffect == 1) {
         effect->SetDrawSpecialEffect(1);
     } else {

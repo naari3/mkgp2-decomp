@@ -66,15 +66,15 @@
 #include "game/SafeDelete.h"
 #include "game/RaceBeginInline.h"
 
-typedef struct BiribiriObstacle {
+struct BiribiriObstacle {
     Vec a, b, center, direction;
     float phase;
     unsigned char hit;
     unsigned char pad[3];
-} BiribiriObstacle;
+};
 /* The course's electric (biribiri) obstacles. */
 enum { BIRIBIRI_OBSTACLES = 9 };
-typedef struct BiribiriObstacles {
+struct BiribiriObstacles {
     clNormal3D *model[7];
     BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
     unsigned char CheckHit(Vec *pos);
@@ -82,7 +82,7 @@ typedef struct BiribiriObstacles {
 
     void Update();
     ~BiribiriObstacles();
-} BiribiriObstacles;
+};
 
 extern "C" {
 float g_biribiriGlowYOffset = -20.0f;

@@ -247,7 +247,10 @@ static inline int Decay(float *value, float step) {
     return 0;
 }
 
-typedef struct ShieldChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } ShieldChildCursor;
+struct ShieldChildCursor {
+    unsigned char preceding[0x10];
+    DrawEffect *child;
+};
 
 /* The driver's character for the per-character trail, drift spark and
  * star aura effects, or -1: only for slots 0-3 driving an original kart
