@@ -83,7 +83,6 @@ def load_census(pc):
     spec.loader.exec_module(cc)
     cc.ROOT = ROOT  # configure.py and the sources are ours
     compat_inc = "-I" + os.path.join(pc, "port", "compat", "include")
-    cc.BASE = [compat_inc if f == "-Iport/compat/include" else f for f in cc.BASE]
     cc.COMPAT = os.path.join(pc, "port", "compat", "mwcc_compat.h")
     old_base_flags = cc.base_flags
     cc.base_flags = lambda path: [compat_inc if f == "-Iport/compat/include" else f for f in old_base_flags(path)]
