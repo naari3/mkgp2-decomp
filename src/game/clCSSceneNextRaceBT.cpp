@@ -19,6 +19,7 @@
 #include "game/FlowScene.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/types/TextManager.h"
 #include "game/types/SpritePairOwner.h"
 #include "game/types/clCSPartsContPlayerBT.h"
@@ -206,9 +207,7 @@ void NetJoinPopup::Update() {
     if (popup) {
         popup->Update(in->dir, pressed);
     }
-    if (spr) {
-        spr->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(spr);
     for (int i = 0; i < 3; i++) {
         if (boxes[i]) {
             boxes[i]->Cull();

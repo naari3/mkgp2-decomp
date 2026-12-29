@@ -19,6 +19,7 @@
 #include "game/types/FlowPanel.h"
 #include "game/types/TextManager.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/types/ResCtrl.h"
 #include "game/SpriteHandle.h"
 #include "game/UISeHelpers.h"
@@ -207,12 +208,8 @@ void FlowPanel::Update(bool pressed) {
         }
         break;
     }
-    if (frame) {
-        frame->AdvanceAnim(0.0165f);
-    }
-    if (busyIcon) {
-        busyIcon->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(frame);
+    AdvanceSprite(busyIcon);
     timer++;
 }
 

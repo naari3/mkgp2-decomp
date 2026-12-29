@@ -174,6 +174,15 @@ void PreloadEffectResources(int set) {
     }
 }
 
+static inline void OpenInkModels() {
+    FileLoader_Open(g_effectModelTable[FXMODEL_TIP_INK].archive);
+    FileLoader_Open(g_effectModelTable[FXMODEL_INK_PL].archive);
+    FileLoader_Open(g_effectModelTable[FXMODEL_INK_PR].archive);
+    FileLoader_Open(g_effectModelTable[FXMODEL_INK_YL].archive);
+    FileLoader_Open(g_effectModelTable[FXMODEL_INK_YR].archive);
+    FileLoader_Open(g_effectModelTable[FXMODEL_IT_J_00_RAKUGAKI_PEN_INK].archive);
+}
+
 /* fakematch (unrolled): several cases open runs of consecutive table
  * entries one call at a time.
  * natural: a loop over each run (12-27, lane 2: the loops change the
@@ -554,12 +563,7 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_RAKUGAKI_PEN:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_J_00_RAKUGAKI_PEN].model);
-        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_INK].archive);
-        FileLoader_Open(g_effectModelTable[FXMODEL_INK_PL].archive);
-        FileLoader_Open(g_effectModelTable[FXMODEL_INK_PR].archive);
-        FileLoader_Open(g_effectModelTable[FXMODEL_INK_YL].archive);
-        FileLoader_Open(g_effectModelTable[FXMODEL_INK_YR].archive);
-        FileLoader_Open(g_effectModelTable[FXMODEL_IT_J_00_RAKUGAKI_PEN_INK].archive);
+        OpenInkModels();
         PreloadResource(RES_FACEFX_PEN);
         break;
     case ITEM_PAKKUN_FLOWER:
@@ -858,12 +862,7 @@ void PreloadItemResources(int item) {
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_W_09_PUMP_DODAI].model);
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_W_09_PUMP_BALL].model);
         FileLoader_Open(g_effectModelTable[FXMODEL_POMP_SQUASH].archive);
-        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_INK].archive);
-        FileLoader_Open(g_effectModelTable[FXMODEL_INK_PL].archive);
-        FileLoader_Open(g_effectModelTable[FXMODEL_INK_PR].archive);
-        FileLoader_Open(g_effectModelTable[FXMODEL_INK_YL].archive);
-        FileLoader_Open(g_effectModelTable[FXMODEL_INK_YR].archive);
-        FileLoader_Open(g_effectModelTable[FXMODEL_IT_J_00_RAKUGAKI_PEN_INK].archive);
+        OpenInkModels();
         FileLoader_Open(g_effectModelTable[FXMODEL_POMP_INK_TARE].archive);
         PreloadResource(RES_FACEFX_PUMP);
         break;

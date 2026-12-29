@@ -19,6 +19,7 @@
 #include "game/SoundIds.h"
 #include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
@@ -76,6 +77,14 @@ static MileageCharacterAnims mileageCharacter[CHARA_COUNT] = {
     {RES_NAMCAM_FRAME_MAMETCH,RES_CP_CAP_MAMETCH} /* CHARA_MAMETCH */
 };
 #include "game/NamcamWigs.h"
+
+static inline void NextFlowForMode(int &next) {
+    if (g_gameMode == GAMEMODE_GP) {
+        next = FLOW_CUP;
+    } else if (g_gameMode == GAMEMODE_TA) {
+        next = FLOW_COURSE;
+    }
+}
 
 /* Frame 0 (the character's) is always offered; frame i of 1 to 10 once the
  * card's coin mileage reaches kNamcamWigs[i - 1] (below the first step,
@@ -157,11 +166,7 @@ clFlowNamcam::clFlowNamcam() {
         allow = 0;
     }
     if (!allow || !CameraAvailable_Get() || CameraOff_Get() == 1) {
-        if (g_gameMode == GAMEMODE_GP) {
-            next = FLOW_CUP;
-        } else if (g_gameMode == GAMEMODE_TA) {
-            next = FLOW_COURSE;
-        }
+        NextFlowForMode(next);
         skip = 1;
         prompt = 0;
         ticks = 210;
@@ -289,12 +294,8 @@ int clFlowNamcam::Update() {
             slots[slot]->SetAnimTime(0.0f);
         }
     }
-    if (frameA != 0) {
-        frameA->AdvanceAnim(0.0165f);
-    }
-    if (frameB != 0) {
-        frameB->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(frameA);
+    AdvanceSprite(frameB);
     return Confirm();
 }
 
@@ -325,23 +326,13 @@ void clFlowNamcam::Draw() {
         if (slots[slot] != 0) {
             slots[slot]->Draw();
         }
-        if (frameA != 0) {
-            frameA->Draw();
-        }
-        if (frameB != 0) {
-            frameB->Draw();
-        }
-        if (countdownL != 0) {
-            countdownL->Draw();
-        }
-        if (countdownR != 0) {
-            countdownR->Draw();
-        }
+        DrawSprite(frameA);
+        DrawSprite(frameB);
+        DrawSprite(countdownL);
+        DrawSprite(countdownR);
     }
     if (ticks != 0) {
-        if (prompt != 0) {
-            prompt->Draw();
-        }
+        DrawSprite(prompt);
     }
     if (skip != 0) {
         SprSlot_Create(RES_NAMCAM_CAMERA_UNAVAILABLE, 5);
@@ -399,9 +390,7 @@ int clFlowNamcam::Confirm() {
             confirmed = 1;
         }
     }
-    if (countdownR != 0) {
-        countdownR->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(countdownR);
     if (confirmed != 0) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         delete countdownL;
@@ -426,11 +415,7 @@ int clFlowNamcam::Confirm() {
             g_confirmFlag = 1;
         }
         g_namCamFrameChoice = selection;
-        if (g_gameMode == GAMEMODE_GP) {
-            next = FLOW_CUP;
-        } else if (g_gameMode == GAMEMODE_TA) {
-            next = FLOW_COURSE;
-        }
+        NextFlowForMode(next);
         ticks = 80;
         return -1;
     }

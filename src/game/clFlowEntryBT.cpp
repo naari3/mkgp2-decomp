@@ -26,6 +26,7 @@
 #include "game/PCBCheck.h"
 #include "game/Sci2CardRW.h"
 #include "game/PeerDigitAnims.h"
+#include "game/sprite/OptionalSprite.h"
 typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
@@ -98,9 +99,7 @@ int clFlowEntryBT::Update() {
     if (sync < 6.0f && fade != 0) {
         fade->SetAnimTime(6.0f - sync);
     }
-    if (icon != 0) {
-        icon->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(icon);
     if (state == -1) {
         Step();
         if (state != -1) {
@@ -177,9 +176,7 @@ int clFlowEntryBT::Update() {
 
 /* The icon, the full-screen fade once sync is under 6, and the dialog. */
 void clFlowEntryBT::Draw() {
-    if (icon != 0) {
-        icon->Draw();
-    }
+    DrawSprite(icon);
     if (sync < 6.0f && fade != 0) {
         fade->Draw();
     }

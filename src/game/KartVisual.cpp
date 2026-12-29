@@ -190,6 +190,14 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     }
 }
 
+static inline void SetBodyAlpha(unsigned char &tireEffectsEnabled, clNormal3D *&model) {
+    if (tireEffectsEnabled == 1) {
+        model->SetColorAlphaOnly(0.3f);
+    } else {
+        model->SetColorAlphaOnly(0.7f);
+    }
+}
+
 /* SetPrimaryItemVisual for the item that hit the kart: most hits give
  * KARTVIS_HIT, the electric stick's (and its kin's) KARTVIS_SHOCK_BLINK, the
  * high beam's KARTVIS_WHITE_GLOW; the shrinking potion and Boss Galaga shrink
@@ -265,11 +273,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
         case ITEM_TATUMAKI_HIT:
             model->SetJObjPositionXYZ(modelMatrix.v[12], modelMatrix.v[13],
                                             modelMatrix.v[14]);
-            if (tireEffectsEnabled == 1) {
-                model->SetColorAlphaOnly(0.3f);
-            } else {
-                model->SetColorAlphaOnly(0.7f);
-            }
+            SetBodyAlpha(tireEffectsEnabled, model);
             renderFrames = 60;
             break;
         case ITEM_BOSS_GARAGA:
@@ -863,11 +867,7 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     primaryItem = -1;
     secondaryItem = -1;
     model = new clNormal3D("tornado.dat", 1);
-    if (tireEffectsEnabled == 1) {
-        model->SetColorAlphaOnly(0.3f);
-    } else {
-        model->SetColorAlphaOnly(0.7f);
-    }
+    SetBodyAlpha(tireEffectsEnabled, model);
     model->SetJObjScaleXYZ(1.0f, 3.0f, 1.0f);
 }
 

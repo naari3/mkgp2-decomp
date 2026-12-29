@@ -41,6 +41,7 @@
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 #include <dolphin/os.h>
+#include "game/sprite/OptionalSprite.h"
 /* The lines of the pages' menus, as `cursor` counts them. */
 
 /* clTestMode::blink: the cursor line and the blinking texts are drawn for the
@@ -2865,6 +2866,15 @@ int clTestMode::CardRW_PrintTest_Page(int phase, int startCursor)
     return 1;
 }
 
+static inline void NextPageOnService(int &error, InputPlayer *&pl, int &blink, int &sub) {
+    if (error == CARDRW_OK && pl->IsPressed(INPUT_SERVICE)) {
+        blink = BLINK_SHOWN + 1;
+        if (++sub > 1) {
+            sub = 0;
+        }
+    }
+}
+
 /* Card test: reads a card and says whether it is a game card, a special card
  * or no longer valid (g_cardCheckSteps). */
 int clTestMode::CardDataCheck_UI(int phase, int startCursor)
@@ -2876,12 +2886,7 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (step == CHECKSTEP_MENU) {
-            if (error == CARDRW_OK && pl->IsPressed(INPUT_SERVICE)) {
-                blink = BLINK_SHOWN + 1;
-                if (++sub > 1) {
-                    sub = 0;
-                }
-            }
+            NextPageOnService(error, pl, blink, sub);
             if (pl->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
                     sub = CARDTEST_NO_LINE;
@@ -2994,12 +2999,7 @@ int clTestMode::CardDataTransfer_UI(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (step == TRANSFERSTEP_MENU) {
-            if (error == CARDRW_OK && pl->IsPressed(INPUT_SERVICE)) {
-                blink = BLINK_SHOWN + 1;
-                if (++sub > 1) {
-                    sub = 0;
-                }
-            }
+            NextPageOnService(error, pl, blink, sub);
             if (pl->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
                     error = BeginCardDataTransfer(1);
@@ -3511,6 +3511,14 @@ int clTestMode::CardRW_Renew_Page(int phase, int startCursor)
     return 1;
 }
 
+static inline void ShownCoins(CardCreateState *&st, int &coins) {
+    if (st->coins <= 0) {
+        coins = 0;
+    } else {
+        coins = st->coins * 100 - 1;
+    }
+}
+
 /* Card test (debug): makes a card with the chosen character, classes,
  * flags, rank and coins (PlayerData::Construct), then saves and writes it
  * (enum CardCreatePhase). */
@@ -3572,11 +3580,7 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
                     st->extra = st->extra != 1;
                     break;
                 case 10:
-                    if (st->coins <= 0) {
-                        coins = 0;
-                    } else {
-                        coins = st->coins * 100 - 1;
-                    }
+                    ShownCoins(st, coins);
                     g_playerData.Construct(st->character, st->cc[0], st->cc[1], st->cc[2],
                         st->flag[0], st->flag[1], st->flag[2], sDebugCardWins[st->rank],
                         coins, st->extra);
@@ -3614,11 +3618,7 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
             DrawText(text, 28, 192, 7, 1.0f, "GOLD          %s", sDebugCardGoldNames[st->flag[1] != 0]);
             DrawText(text, 28, 216, 7, 1.0f, "LOCATION TEST %s", sDebugCardLocTestNames[st->flag[2] != 0]);
             DrawText(text, 28, 240, 7, 1.0f, "WINS          %d", sDebugCardWins[st->rank]);
-            if (st->coins <= 0) {
-                coins = 0;
-            } else {
-                coins = st->coins * 100 - 1;
-            }
+            ShownCoins(st, coins);
             DrawText(text, 28, 264, 7, 1.0f, "MILAGE        %d", coins);
             DrawText(text, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sDebugCardItemNames[st->extra != 0]);
             DrawText(text, 28, 312, 7, 1.0f, "EXIT");

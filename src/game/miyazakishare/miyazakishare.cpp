@@ -782,6 +782,14 @@ float LookupCos(float a) {
     return LUT_Sin12Bit(MTXRadToDeg(a) + 90.0f);
 }
 
+static inline void CountIndex(VtxDesc *&verts) {
+    if (verts->type == GX_INDEX16) {
+        g_dlistVtxSize += 2;
+    } else {
+        g_dlistVtxSize++;
+    }
+}
+
 /* Reads a polygon object's vertex descriptors into g_dlistVtxAttrs (each
  * attribute's descriptor and its byte offset in a display-list vertex) and
  * sets g_dlistVtxSize to the vertex size; the walkers below skip the
@@ -820,11 +828,7 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
             break;
         case GX_VA_NRM:
         case GX_VA_NBT:
-            if (verts->type == GX_INDEX16) {
-                g_dlistVtxSize += 2;
-            } else {
-                g_dlistVtxSize++;
-            }
+            CountIndex(verts);
             break;
         case GX_VA_TEX0:
         case GX_VA_TEX1:
@@ -834,11 +838,7 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
         case GX_VA_TEX5:
         case GX_VA_TEX6:
         case GX_VA_TEX7:
-            if (verts->type == GX_INDEX16) {
-                g_dlistVtxSize += 2;
-            } else {
-                g_dlistVtxSize++;
-            }
+            CountIndex(verts);
             break;
         case GX_VA_CLR0:
         case GX_VA_CLR1:
@@ -1813,9 +1813,7 @@ void Curve_QuadBezier(Vec *p0, Vec *p1, Vec *p2, Vec *out, float t) {
     out->z = p0->z * uu + p1->z * b1 + p2->z * tt;
 }
 
-/* GX state shared by the point, line and quad: one plain colour, blended,
- * drawn over everything when zalways is set. */
-static void DebugDraw_Begin(GXColor color, unsigned char zalways) {
+static inline void SetupColorDraw(GXColor &color) {
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
@@ -1826,6 +1824,12 @@ static void DebugDraw_Begin(GXColor color, unsigned char zalways) {
     GXSetNumTevStages(1);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
     GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+}
+
+/* GX state shared by the point, line and quad: one plain colour, blended,
+ * drawn over everything when zalways is set. */
+static void DebugDraw_Begin(GXColor color, unsigned char zalways) {
+    SetupColorDraw(color);
     if (zalways) {
         GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
     } else {
@@ -1916,16 +1920,7 @@ void DebugDraw_ScreenFill(clCamera *scene, unsigned char r, unsigned char g, uns
     scene->GetPerspective(&fov, &aspect);
     float h = depth * tanf(MTXDegToRad((0.5f * fov)));
     w = h * aspect;
-    GXClearVtxDesc();
-    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
-    GXSetNumChans(1);
-    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-    GXSetChanMatColor(GX_COLOR0A0, color);
-    GXSetNumTexGens(0);
-    GXSetNumTevStages(1);
-    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
-    GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+    SetupColorDraw(color);
     GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
     if (additive) {
         GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);

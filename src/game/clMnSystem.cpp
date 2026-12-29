@@ -441,12 +441,16 @@ void clMnSystem01Single::Update() {
     DrawFade(fade);
 }
 
-void clMnSystem01Single::Draw() {
+static inline void DrawTasks(std::auto_ptr<clMnTaskManager> &list, clSceneInterface *&task) {
     list->Draw();
     if (task != 0) {
         task->Draw();
     }
     SpriteHandle_DrawAllLayersThunk2();
+}
+
+void clMnSystem01Single::Draw() {
+    DrawTasks(list, task);
 }
 
 /* Same menuFactory machine for the battle menu. */
@@ -572,9 +576,5 @@ void clMnSystem01Battle::Update() {
 }
 
 void clMnSystem01Battle::Draw() {
-    list->Draw();
-    if (task != 0) {
-        task->Draw();
-    }
-    SpriteHandle_DrawAllLayersThunk2();
+    DrawTasks(list, task);
 }

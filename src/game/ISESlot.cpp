@@ -19,15 +19,19 @@ ISESlot::ISESlot() {
     active = 0;
 }
 
+static inline void DropItem(int &typeId, struct ItemObject *&item, unsigned char &active) {
+    if (typeId != ITEM_ONARA && item != 0) {
+        ItemObject_SetLaunch(item, ITEM_LAUNCH_DISCARD);
+    }
+    item = 0;
+    active = 0;
+}
+
 /* The destructor (__dt__7ISESlotFv): the slot lets go of its item as
  * ISESlot::Deactivate does; the deleting form frees it. */
 ISESlot::~ISESlot() {
     if (active != 0) {
-        if (typeId != ITEM_ONARA && item != 0) {
-            ItemObject_SetLaunch(item, ITEM_LAUNCH_DISCARD);
-        }
-        item = 0;
-        active = 0;
+        DropItem(typeId, item, active);
     }
 }
 
@@ -67,11 +71,7 @@ int ISESlot::Deactivate() {
     if (active == 0) {
         return 0;
     }
-    if (typeId != ITEM_ONARA && item != 0) {
-        ItemObject_SetLaunch(item, ITEM_LAUNCH_DISCARD);
-    }
-    item = 0;
-    active = 0;
+    DropItem(typeId, item, active);
     return 1;
 }
 

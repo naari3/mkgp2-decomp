@@ -422,14 +422,18 @@ static float Clamp(float v) {
     return ClampRange<float>(v, 0.0f, 1.0f);
 }
 
-/* A triangle wave of period 10: 0 up to 1 at 5 and back down. */
-static float Pulse(float v) {
-    v = WrapRange<float>(v, 0.0f, 10.0f);
+static inline void FoldPulse(float &v) {
     if (v >= 5.0f) {
         v = 1.0f - (v - 5.0f) / 5.0f;
     } else {
         v /= 5.0f;
     }
+}
+
+/* A triangle wave of period 10: 0 up to 1 at 5 and back down. */
+static float Pulse(float v) {
+    v = WrapRange<float>(v, 0.0f, 10.0f);
+    FoldPulse(v);
     return v;
 }
 
@@ -479,11 +483,7 @@ void HomingReticle::Update() {
     case PHASE_LOCKING: {
         if (t < 15.0f) {
             float t = WrapRange<float>(this->t, 0.0f, 10.0f);
-            if (t >= 5.0f) {
-                t = 1.0f - (t - 5.0f) / 5.0f;
-            } else {
-                t /= 5.0f;
-            }
+            FoldPulse(t);
             subs[0].Set(32.0f, 0.0f, kColorCyan, t);
             subs[1].Set(42.0f, 0.0f, kColorCyan, t);
             subs[2].on = 0;

@@ -3881,6 +3881,14 @@ void RaceVoice_TickFirstLapCall(void) {
     }
 }
 
+static inline void CallTopTwo(RaceEntry * (&byRank)[8]) {
+    VoiceQueue_PushSimple(VOICE_LIVE_Z028, VOICE_PRIORITY_RANKS);
+    VoiceQueue_PushSimple(ItemVoiceCharacterForEntry(byRank[0]),
+                          VOICE_PRIORITY_RANKS);
+    VoiceQueue_PushSimple(ItemVoiceCharacterForEntry(byRank[1]),
+                          VOICE_PRIORITY_RANKS);
+}
+
 /* The final-lap call (VOICE_LIVE_Z028 and what follows), once per race when
  * the leader reaches g_voiceFinalLapCheckpoint: in a GP about the top
  * cabinet player's place, in a versus race about which of the leading karts
@@ -3930,21 +3938,13 @@ void RaceVoice_TickFinalLapCall(void) {
             if (byRank[0]->lapsLeft == g_voiceFinalLapCheckpoint) {
                 if (byRank[0]->active && byRank[1]->active && byRank[2]->active &&
                     byRank[1]->distance + byRank[2]->distance <= 0) {
-                    VoiceQueue_PushSimple(VOICE_LIVE_Z028, VOICE_PRIORITY_RANKS);
-                    VoiceQueue_PushSimple(ItemVoiceCharacterForEntry(byRank[0]),
-                                          VOICE_PRIORITY_RANKS);
-                    VoiceQueue_PushSimple(ItemVoiceCharacterForEntry(byRank[1]),
-                                          VOICE_PRIORITY_RANKS);
+                    CallTopTwo(byRank);
                     VoiceQueue_PushSimple(ItemVoiceCharacterForEntry(byRank[2]),
                                           VOICE_PRIORITY_RANKS);
                     VoiceQueue_PushSimple(VOICE_LIVE_Z031, VOICE_PRIORITY_RANKS);
                     g_voiceFinalLapPlayed = 1;
                 } else if (byRank[0]->active && byRank[1]->active && byRank[1]->distance <= 0) {
-                    VoiceQueue_PushSimple(VOICE_LIVE_Z028, VOICE_PRIORITY_RANKS);
-                    VoiceQueue_PushSimple(ItemVoiceCharacterForEntry(byRank[0]),
-                                          VOICE_PRIORITY_RANKS);
-                    VoiceQueue_PushSimple(ItemVoiceCharacterForEntry(byRank[1]),
-                                          VOICE_PRIORITY_RANKS);
+                    CallTopTwo(byRank);
                     VoiceQueue_PushSimple(VOICE_LIVE_Z029, VOICE_PRIORITY_RANKS);
                     g_voiceFinalLapPlayed = 1;
                 } else if (byRank[0]->active && byRank[1]->active && byRank[2]->active && byRank[3]->active &&

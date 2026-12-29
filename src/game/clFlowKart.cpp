@@ -14,6 +14,7 @@
 #include "game/TextRenderer_Draw.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/Rumble.h"
 #include "game/PlayerData.h"
 #include "game/types/operator_new.h"
@@ -259,25 +260,13 @@ int clFlowKart::Update() {
     case STATE_DONE:
         return result;
     }
-    if (nameplate) {
-        nameplate->AdvanceAnim(0.0165f);
-    }
-    if (leftArrow) {
-        leftArrow->AdvanceAnim(0.0165f);
-    }
-    if (rightArrow) {
-        rightArrow->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(nameplate);
+    AdvanceSprite(leftArrow);
+    AdvanceSprite(rightArrow);
     AnimateDrivers(drivers);
-    if (accelBar) {
-        accelBar->AdvanceAnim(0.0165f);
-    }
-    if (weightBar) {
-        weightBar->AdvanceAnim(0.0165f);
-    }
-    if (topSpeedBar) {
-        topSpeedBar->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(accelBar);
+    AdvanceSprite(weightBar);
+    AdvanceSprite(topSpeedBar);
     return -1;
 }
 

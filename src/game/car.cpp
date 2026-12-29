@@ -1004,6 +1004,15 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) {
     }
 }
 
+static inline void UpdateTachometer(unsigned char &isPlayer, std::auto_ptr<KartMovement> &movement, int &coinCount) {
+    if (isPlayer == 1) {
+        KartMovement *mv = movement.get();
+        float max = mv->CalcMaxSpeed(1);
+        Tachometer_UpdateDisplaySpeed(mv->CalcCurrentSpeed(1), max);
+        Tachometer_SetCoinCount(coinCount);
+    }
+}
+
 /* The constructor (exceptions on). Members are owned-pointer holders built
  * from tagged new-expressions; the compiler's extab destroys the built
  * members and bases when a later constructor throws. */
@@ -1059,12 +1068,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
         if (tracker) {
             tracker->PreFinalizeHook(kartSlot);
         }
-        if (isPlayer == 1) {
-            KartMovement *mv = movement.get();
-            float max = mv->CalcMaxSpeed(1);
-            Tachometer_UpdateDisplaySpeed(mv->CalcCurrentSpeed(1), max);
-            Tachometer_SetCoinCount(coinCount);
-        }
+        UpdateTachometer(isPlayer, movement, coinCount);
     }
     if (g_gameMode != GAMEMODE_TA) {
         clCollPlayer::GetInstance()->frame = 0;
@@ -1148,12 +1152,7 @@ void clCarObject::FrameUpdate(
     if (t != 0) {
         t->PreFinalizeHook(kartSlot);
     }
-    if (isPlayer == 1) {
-        KartMovement *mov = movement.get();
-        float maxSpd = mov->CalcMaxSpeed(1);
-        Tachometer_UpdateDisplaySpeed(mov->CalcCurrentSpeed(1), maxSpd);
-        Tachometer_SetCoinCount(coinCount);
-    }
+    UpdateTachometer(isPlayer, movement, coinCount);
 }
 
 /* A kart's frame: warps, the dash pulse when coins came in, steering, the

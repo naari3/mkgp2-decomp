@@ -176,6 +176,14 @@ static void RotateMapPoint(float angle, float *px, float *pz, float *rx, float *
     }
 }
 
+static inline void ClampTilt(float &angle) {
+    if (angle < -500.0f) {
+        angle = -500.0f;
+    } else if (angle > 500.0f) {
+        angle = 500.0f;
+    }
+}
+
 /* World x/z to screen position on the map: course rotation, per-course scale
  * and offset, clamped to +-500 before the offset. */
 inline void clCrsDisp::WorldToMap(float *ppx, float *ppz) {
@@ -190,16 +198,8 @@ inline void clCrsDisp::WorldToMap(float *ppx, float *ppz) {
     RotateMapPoint(ang, ppx, ppz, &rx, &rz);
     rx *= mi->sx;
     rz *= mi->sy;
-    if (rx < -500.0f) {
-        rx = -500.0f;
-    } else if (rx > 500.0f) {
-        rx = 500.0f;
-    }
-    if (rz < -500.0f) {
-        rz = -500.0f;
-    } else if (rz > 500.0f) {
-        rz = 500.0f;
-    }
+    ClampTilt(rx);
+    ClampTilt(rz);
     rx += mi->ox;
     rz += mi->oy;
     rx -= slideX;

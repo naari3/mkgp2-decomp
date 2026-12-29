@@ -475,6 +475,15 @@ void clFlowCCDate::OnHidden() {
 
 void clFlowCCDate::Unused14() {}
 
+static inline void DrawItemSelectBar(ResCtrl &rc) {
+    rc.blendMode = GX_BM_BLEND;
+    rc.blendSrc = GX_BL_ONE;
+    rc.blendDst = GX_BL_ONE;
+    rc.resId = RES_ITEMSEL_BAR;
+    rc.Show(320.0f, 154.0f);
+    rc.SetScaleXY(1.2f, 1.0f);
+}
+
 clFlowCCItem::clFlowCCItem() :
     cursorColumn(0), cursorRow(0), resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(RES_ITEM_OVERLAY_0), first(0),
     indicator(0) {
@@ -512,12 +521,7 @@ clFlowCCItem::clFlowCCItem() :
         }
     }
     ResCtrl rc;
-    rc.blendMode = GX_BM_BLEND;
-    rc.blendSrc = GX_BL_ONE;
-    rc.blendDst = GX_BL_ONE;
-    rc.resId = RES_ITEMSEL_BAR;
-    rc.Show(320.0f, 154.0f);
-    rc.SetScaleXY(1.2f, 1.0f);
+    DrawItemSelectBar(rc);
     handle = rc.CreateHandle(4);
     for (i = 0; i < 8; i++) {
         text[i] = new TextManager();
@@ -597,12 +601,7 @@ int clFlowCCItem::Update() {
                 }
             }
             rc.Clear();
-            rc.blendMode = GX_BM_BLEND;
-            rc.blendSrc = GX_BL_ONE;
-            rc.blendDst = GX_BL_ONE;
-            rc.resId = RES_ITEMSEL_BAR;
-            rc.Show(320.0f, 154.0f);
-            rc.SetScaleXY(1.2f, 1.0f);
+            DrawItemSelectBar(rc);
             SpriteHandle_Destroy(handle);
             handle = rc.CreateHandle(6);
         }

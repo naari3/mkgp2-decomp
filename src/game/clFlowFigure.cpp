@@ -21,6 +21,7 @@
 #include "game/PlayStats.h"
 #include "game/PeerDigitAnims.h"
 #include "game/FlowScene.h"
+#include "game/sprite/OptionalSprite.h"
 
 clFlowFigure::clFlowFigure() {
     SetSyncTarget(FLOW_FIGURE);
@@ -70,16 +71,12 @@ int clFlowFigure::Update() {
         startTime = now;
         PlaySoundDSP(0x271);
     }
-    if (background != 0) {
-        background->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(background);
     if (openingAnim != 0 && openingAnim->AdvanceAnim(0.0165f) == 0) {
         delete openingAnim;
         openingAnim = 0;
     }
-    if (skipButton != 0) {
-        skipButton->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(skipButton);
     int peers = CountPeersWithRole(1);
     if (peerCount != peers) {
         if (peerDigit != 0) {
@@ -99,9 +96,7 @@ int clFlowFigure::Update() {
  * with "entry open" and, when the hint is up, the skip hint),
  * the sprite at (180, 56), and the full-screen fade in the last 6 seconds. */
 void clFlowFigure::Draw() {
-    if (background != 0) {
-        background->Draw();
-    }
+    DrawSprite(background);
     if (openingAnim != 0) {
         openingAnim->Draw();
     } else {
@@ -118,9 +113,7 @@ void clFlowFigure::Draw() {
             skipButton->Draw();
         }
     }
-    if (peerDigit != 0) {
-        peerDigit->Draw();
-    }
+    DrawSprite(peerDigit);
     if (timeLeft < 6.0f && fade != 0) {
         fade->Draw();
     }

@@ -122,6 +122,14 @@ inline unsigned char RaceContextSlot::IsAlive() {
     return type != RACESLOT_FREE;
 }
 
+static inline void ClaimSlot(RaceContextSlot *&slot, KartDriver *&ownerKart) {
+    slot->ownerLock = 0x30;
+    slot->scale = 1.0f;
+    slot->targetSlot = 0;
+    slot->ownerKart = ownerKart;
+    slot->targetKart = 0;
+}
+
 /* Fills a free slot for a driver: its type, id, matrix source, owner kart
  * and driver index, with no item, owner or target. A live slot is left
  * alone. */
@@ -136,11 +144,7 @@ static void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id,
         slot->item = 0;
         slot->driverIndex = driverIndex;
         slot->ownerIndex = -1;
-        slot->ownerLock = 0x30;
-        slot->scale = 1.0f;
-        slot->targetSlot = 0;
-        slot->ownerKart = ownerKart;
-        slot->targetKart = 0;
+        ClaimSlot(slot, ownerKart);
     }
 }
 
@@ -170,11 +174,7 @@ static void Slot_InitItem(RaceContextSlot *slots, int index, int id, ItemObject 
         slot->item = item;
         slot->driverIndex = -1;
         slot->ownerIndex = ownerIndex;
-        slot->ownerLock = 0x30;
-        slot->scale = 1.0f;
-        slot->targetSlot = 0;
-        slot->ownerKart = ownerKart;
-        slot->targetKart = 0;
+        ClaimSlot(slot, ownerKart);
     }
 }
 

@@ -21,6 +21,15 @@ int SoundMgr_FindFreeSEChannel(unsigned int id) {
     return -1;
 }
 
+static inline void Clamp127(float &value) {
+    if (value < 0.0f) {
+        value = 0.0f;
+    }
+    if (127.0f < value) {
+        value = 127.0f;
+    }
+}
+
 /* Start a sound effect and set its volume and pan from a world position.
  *
  * The position is moved into camera space with the active camera's 4x4
@@ -46,28 +55,13 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
     Mtx44_TransformVec3(&local, g_drawEffectCamera.view, pos);
 
     float volume = 127.0f - 127.0f * ((Vec3_Magnitude(&local) - 400.0f) / 400.0f);
-    if (volume < 0.0f) {
-        volume = 0.0f;
-    }
-    if (127.0f < volume) {
-        volume = 127.0f;
-    }
+    Clamp127(volume);
 
     float pan_x = 0.5f * -local.x + 64.0f;
-    if (pan_x < 0.0f) {
-        pan_x = 0.0f;
-    }
-    if (127.0f < pan_x) {
-        pan_x = 127.0f;
-    }
+    Clamp127(pan_x);
 
     float pan_z = 0.5f * local.z + 64.0f;
-    if (pan_z < 0.0f) {
-        pan_z = 0.0f;
-    }
-    if (127.0f < pan_z) {
-        pan_z = 127.0f;
-    }
+    Clamp127(pan_z);
 
     SoundMgr_SetVolume(se, volume);
     SoundMgr_SetPan(se, pan_x);

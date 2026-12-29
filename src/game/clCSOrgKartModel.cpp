@@ -281,23 +281,22 @@ void clCSOrgKartModel::SetScale(float x, float y, float z) {
     }
 }
 
+static inline void RotateWithTires(clNormal3D *&body, float &x, float &y, float &z, clNormal3D *&tires) {
+    body->SetJObjRotationX(x);
+    body->SetJObjRotationY(y);
+    body->SetJObjRotationZ(z);
+    tires->SetJObjRotationX(x);
+    tires->SetJObjRotationY(y);
+    tires->SetJObjRotationZ(z);
+}
+
 /* Turns the kart, its tires and, if loaded, the driver and the driver's
  * animation to the same angles. */
 void clCSOrgKartModel::SetRotation(float x, float y, float z) {
     if (kart != 0) {
-        kart->SetJObjRotationX(x);
-        kart->SetJObjRotationY(y);
-        kart->SetJObjRotationZ(z);
-        tires->SetJObjRotationX(x);
-        tires->SetJObjRotationY(y);
-        tires->SetJObjRotationZ(z);
+        RotateWithTires(kart, x, y, z, tires);
         if (driver != 0) {
-            driver->SetJObjRotationX(x);
-            driver->SetJObjRotationY(y);
-            driver->SetJObjRotationZ(z);
-            driverAnim->SetJObjRotationX(x);
-            driverAnim->SetJObjRotationY(y);
-            driverAnim->SetJObjRotationZ(z);
+            RotateWithTires(driver, x, y, z, driverAnim);
         }
     }
 }
