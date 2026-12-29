@@ -356,11 +356,10 @@ inline unsigned char clEffectSteering::InitStandard(ESInputMode mode,
 /* The Init* each start one steering effect for duration seconds. Lock:
  * holds the wheel at value. */
 int clEffectSteering::InitForLock(float duration, float value) {
-    clActionLock *input;
     if (!InitStandard(ESINPUT_LOCK, duration)) {
         return 0;
     }
-    input = this->lock.get();
+    clActionLock *input = this->lock.get();
     input->Reset();
     input->offset = value;
     return 1;
@@ -368,11 +367,10 @@ int clEffectSteering::InitForLock(float duration, float value) {
 
 /* Vibrate at amplitude value for input_duration seconds. */
 int clEffectSteering::InitForVibrate(float duration, float value, float input_duration) {
-    clActionVibrate *input;
     if (!InitStandard(ESINPUT_VIBRATE, duration)) {
         return 0;
     }
-    input = this->vibrate.get();
+    clActionVibrate *input = this->vibrate.get();
     input->Reset();
     input->amp = value;
     input->frames = (int)(60.0f * input_duration);
@@ -383,11 +381,10 @@ int clEffectSteering::InitForVibrate(float duration, float value, float input_du
 
 /* Vibrate at amplitude value with no time of its own. */
 int clEffectSteering::InitForVibrate_Untimed(float duration, float value) {
-    clActionVibrate *input;
     if (!InitStandard(ESINPUT_VIBRATE_UNTIMED, duration)) {
         return 0;
     }
-    input = this->vibrate.get();
+    clActionVibrate *input = this->vibrate.get();
     input->Reset();
     input->amp = value;
     input->counter.Restart(10000);
@@ -403,11 +400,10 @@ int clEffectSteering::InitForViscosity_Uniform(float duration, float value, floa
  * force out. */
 int clEffectSteering::InitForViscosity(float duration, float value, float lo, float hi, float vel,
                                        float out) {
-    clActionViscosity *input;
     if (!InitStandard(ESINPUT_VISCOSITY, duration)) {
         return 0;
     }
-    input = this->viscosity.get();
+    clActionViscosity *input = this->viscosity.get();
     input->value = value;
     input->hi = hi;
     input->lo = lo;
@@ -423,11 +419,10 @@ void clEffectSteering::SetInputViscosityTarget(float value) {
 /* The steering in value steps a side, with a jolt at each new step (force
  * 0.7, damper 1). */
 int clEffectSteering::InitForSplit(int value, float duration) {
-    clActionSplit *input;
     if (!InitStandard(ESINPUT_SPLIT, duration)) {
         return 0;
     }
-    input = this->split.get();
+    clActionSplit *input = this->split.get();
     input->Reset();
     input->steps = value;
     input->owner->SetForce(0.7f);
@@ -462,11 +457,10 @@ int clEffectSteering::InitForScale(float duration, float value) {
 
 /* Delays the steering by sample_count frames (at most 12). */
 int clEffectSteering::InitForDelay(int sample_count, float duration) {
-    clActionDelay *input;
     if (!InitStandard(ESINPUT_DELAY, duration)) {
         return 0;
     }
-    input = this->delay.get();
+    clActionDelay *input = this->delay.get();
     input->sampleCount = sample_count;
     if (input->sampleCount >= 13) {
         input->sampleCount = 12;

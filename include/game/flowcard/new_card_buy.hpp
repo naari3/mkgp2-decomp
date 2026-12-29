@@ -83,8 +83,8 @@ inline void NewCardBuy::TickChoice() {
             this->state = NewCardBuy::STATE_SAVE;
             this->timeLeft = -1.0f;
             FlowTimer_Set(-1.0f);
-            if (PlayerData_HasItem(&g_playerData, ITEM_GOLD_BANANA, 0) == 1 || PlayerData_HasItem(&g_playerData, ITEM_GOLD_TARAI, 0) == 1 ||
-                PlayerData_HasItem(&g_playerData, ITEM_GOLD_KOURA, 0) == 1) {
+            if (g_playerData.HasItem(ITEM_GOLD_BANANA, 0) == 1 || g_playerData.HasItem(ITEM_GOLD_TARAI, 0) == 1 ||
+                g_playerData.HasItem(ITEM_GOLD_KOURA, 0) == 1) {
                 this->msg->SetLayout(FLOWMSG_GOLD_ITEM);
             } else {
                 this->msg->SetLayout(FLOWMSG_BASIC_ITEM);

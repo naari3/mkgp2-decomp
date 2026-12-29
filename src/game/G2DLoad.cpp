@@ -176,40 +176,6 @@ struct RotatedQuad {
         x3 = left - wx;
         y3 = sinPart + top;
     }
-    /* clLightSpr::Draw form (the tag only selects the overload). */
-    RotatedQuad(G2DDrawDesc *d, int) {
-        float h, w, top, left, sinPart, wx, dx, right, bottom, cosPart, dy, centerX, centerY;
-        double width = __fabs(d->width * d->scaleX);
-        double height = __fabs(d->height * d->scaleY);
-        w = width;
-        h = height;
-        if (0.0f == d->angle) {
-            dx = 0.0f;
-            sinPart = dx;
-            cosPart = -0.5f;
-        } else {
-            float sine = 0.5f * d->rotSin;
-            cosPart = 0.5f * d->rotCos;
-            sinPart = w * sine;
-            dx = h * sine;
-        }
-        dy = h * cosPart;
-        wx = w * cosPart;
-        centerX = d->x;
-        centerY = d->y;
-        left = centerX - dx;
-        top = centerY - dy;
-        right = centerX + dx;
-        bottom = centerY + dy;
-        x0 = wx + left;
-        y0 = top - sinPart;
-        x1 = wx + right;
-        y1 = bottom - sinPart;
-        x2 = right - wx;
-        y2 = sinPart + bottom;
-        x3 = left - wx;
-        y3 = sinPart + top;
-    }
     ~RotatedQuad() {}
 };
 
@@ -280,7 +246,7 @@ void clLightSpr::Setup() {
 
 /* clLightSpr::Draw @ 0x801F8404 */
 void clLightSpr::Draw() {
-    RotatedQuad quad(desc, 0);
+    RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     if (!depth) {
         FifoPosition2(quad.x0, quad.y0);

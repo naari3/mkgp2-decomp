@@ -434,10 +434,9 @@ public:
         SetupRaceDefaults();
         item = CardReward_GetItem();
         if (flags & 1) {
-            stCSItemData *v;
             PreviewModel_InitLists();
-            v = Item_GetDisplayXform(item);
-            model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 1);
+            stCSItemData *v = Item_GetDisplayXform(item);
+            model = new clCSModel(ItemRes_GetModelPathByKey(item), 1);
             model->SetScreenScale(0.0f, 1.0f);
             model->SetScreenPos(114.0f, 358.0f);
             model->SetPos(0.02f * v->pos.x, 0.02f * v->pos.y, 0.02f * v->pos.z);
@@ -505,7 +504,6 @@ static void DbgScene_Setup2D() {
     Vec eye;
     Vec up;
     Vec at;
-    float d;
 
     GXSetZCompLoc(GX_FALSE);
     GXSetZMode(GX_FALSE, GX_ALWAYS, GX_TRUE);
@@ -517,7 +515,7 @@ static void DbgScene_Setup2D() {
     up.x = 0.0f;
     up.y = -1.0f;
     up.z = 0.0f;
-    d = up.y * up.x;
+    float d = up.y * up.x;
     eye.x = 320.0f - d;
     eye.y = 240.0f - d;
     eye.z = -300.0f;
@@ -544,12 +542,11 @@ inline void Particle::ResetParticle(AnimEntry *anim) {
  * (index + 1) or 0. */
 static int Particle_Spawn(AnimEntry *anim) {
     Particle *e;
-    int i;
 
     if (anim == 0) {
         return 0;
     }
-    for (i = 0; i < 500; i++) {
+    for (int i = 0; i < 500; i++) {
         if (!g_dbgParticleUsed[i]) {
             e = &g_dbgParticles[i];
             e->ResetParticle(anim);
@@ -577,8 +574,7 @@ static void Particle_SetState(int h, char state) {
 /* Steps every particle's animation, makes its sprite handle once it has a
  * resource id and frees the ones in state 2 whose animation ended. */
 static void Particle_UpdatePool() {
-    int i;
-    for (i = 0; i < 500; i++) {
+    for (int i = 0; i < 500; i++) {
         char *state = &g_dbgParticleUsed[i];
         Particle *e = &g_dbgParticles[i];
         if (*state) {
@@ -600,8 +596,7 @@ static void Particle_UpdatePool() {
 }
 
 static void ResetParticlePool() {
-    int i;
-    for (i = 0; i < 500; i++) {
+    for (int i = 0; i < 500; i++) {
         g_dbgParticles[i].ResetParticle(0);
         g_dbgParticles[i].handle = 0;
         g_dbgParticleUsed[i] = 0;
@@ -672,11 +667,9 @@ int g_dbgSceneCount = 14;
 
 // Deferred ordinary definitions, in reverse target order.
 void PaletteSet::DrawTexturedQuad(ResCtrl *r, int idx) {
-    TEXDescriptor *e;
     float x;
     float y;
     float w;
-    float h;
 
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     GXSetNumTexGens(1);
@@ -692,7 +685,7 @@ void PaletteSet::DrawTexturedQuad(ResCtrl *r, int idx) {
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
     GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
-    e = TEXGetPaletteEntry(pal, idx);
+    TEXDescriptor *e = TEXGetPaletteEntry(pal, idx);
     if (e->clut != 0) {
         int k;
         for (k = 0; k < 16; k++) {
@@ -709,7 +702,7 @@ void PaletteSet::DrawTexturedQuad(ResCtrl *r, int idx) {
         GXLoadTexObj(rgb + idx * 0x20, GX_TEXMAP0);
     }
     w = e->tex->width;
-    h = e->tex->height;
+    float h = e->tex->height;
     x = r->x;
     y = r->y;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -734,13 +727,10 @@ Particle::Particle() : anim(0) {
 extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)
 {
     int j;
-    unsigned int offset;
-    ResNode *node;
-    signed char count;
 
-    offset = 0;
-    count = 1;
-    for (node = &tree[0]; node->type != 0xD;
+    unsigned int offset = 0;
+    signed char count = 1;
+    for (ResNode *node = &tree[0]; node->type != 0xD;
          node = &tree[++offset]) {
         switch (node->type) {
         case 0: {
@@ -768,12 +758,11 @@ extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)
  * current one in the middle of the screen. */
 unsigned char clHidaka_test00::Update() {
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
-    int prev;
 
     if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
-    prev = g_dbgSprMng2TestResId;
+    int prev = g_dbgSprMng2TestResId;
     if (pad->IsPressed(INPUT_STEER_PLUS) || (pad->IsHeld(INPUT_STEER_PLUS) && pad->IsHeld(1))) {
         if (++g_dbgSprMng2TestResId >= 0x2B00) {
             g_dbgSprMng2TestResId = 0;
@@ -870,18 +859,10 @@ unsigned char clHidaka_test02::Update() {
 /* Read pad 0 into this frame's button flags (quit, next, save, inc/dec,
  * pitch, zoom) and stick values. */
 void clHidaka_test02::PollInput() {
-    InputPlayer *pad;
     float x;
-    float y;
-    float z;
-    float neg;
-    float pos;
-    unsigned char hasNeg;
     unsigned char hasPos;
     unsigned char useY;
-    unsigned char useZ;
     float vn;
-    float vp;
 
     this->quit = 0;
     this->next = 0;
@@ -898,22 +879,22 @@ void clHidaka_test02::PollInput() {
     this->pitchN = 0.0f;
     this->zoomP = 0.0f;
     this->zoomN = 0.0f;
-    pad = GetInputManager()->GetPlayer(0);
+    InputPlayer *pad = GetInputManager()->GetPlayer(0);
     x = pad->GetSteering();
-    y = pad->GetBrake();
-    z = pad->GetAccelerator();
-    neg = 0.0f;
+    float y = pad->GetBrake();
+    float z = pad->GetAccelerator();
+    float neg = 0.0f;
     if (x < neg) {
         neg = FAbs_FloatAsDouble(x);
     }
-    pos = 0.0f;
+    float pos = 0.0f;
     if (0.0f < x) {
         pos = FAbs_FloatAsDouble(x);
     }
-    hasNeg = 0;
+    unsigned char hasNeg = 0;
     hasPos = 0;
     useY = 0;
-    useZ = 0;
+    unsigned char useZ = 0;
     if (0.2f < neg) {
         hasNeg = 1;
     }
@@ -927,7 +908,7 @@ void clHidaka_test02::PollInput() {
         useZ = 1;
     }
     vn = 0.0f;
-    vp = vn;
+    float vp = vn;
     if (hasNeg) {
         vn = 1.25f * (neg - 0.2f);
     }
@@ -1280,12 +1261,6 @@ unsigned char clHidaka_test03::Update() {
 void clHidaka_test03::Draw() {
     float pos[4][2];
     float uv[4][2];
-    TEXDescriptor *e0;
-    TEXDescriptor *e1;
-    float hw;
-    float hh;
-    int i;
-    PaletteSet *set;
 
     {
         ResCtrl r;
@@ -1323,9 +1298,9 @@ void clHidaka_test03::Draw() {
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
     GXSetVtxDesc(GX_VA_TEX1, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX1, GX_TEX_ST, GX_F32, 0);
-    set = &g_dbgAkabeiPalette[0];
-    e0 = TEXGetPaletteEntry(set->pal, 0);
-    e1 = TEXGetPaletteEntry(g_dbgAkabeiPalette[0].pal, 1);
+    PaletteSet *set = &g_dbgAkabeiPalette[0];
+    TEXDescriptor *e0 = TEXGetPaletteEntry(set->pal, 0);
+    TEXDescriptor *e1 = TEXGetPaletteEntry(g_dbgAkabeiPalette[0].pal, 1);
     GXLoadTexObj(g_dbgAkabeiPalette[0].rgb, GX_TEXMAP0);
     if (e0->clut != 0) {
         GXLoadTlut(set->ci, 0);
@@ -1334,8 +1309,8 @@ void clHidaka_test03::Draw() {
     if (e1->clut != 0) {
         GXLoadTlut(set->ci + 0xC, 1);
     }
-    hw = e0->tex->width / 2.0f;
-    hh = e0->tex->height / 2.0f;
+    float hw = e0->tex->width / 2.0f;
+    float hh = e0->tex->height / 2.0f;
     pos[0][0] = 320.0f - hw;
     pos[0][1] = 240.0f - hh;
     pos[1][0] = 320.0f + hw;
@@ -1353,7 +1328,7 @@ void clHidaka_test03::Draw() {
     uv[3][0] = 0.0f;
     uv[3][1] = 1.0f;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         Vtx(pos[i], uv[i]);
     }
 }
@@ -1366,12 +1341,10 @@ clHidaka_test04::clHidaka_test04() {
 }
 
 unsigned char clHidaka_test04::Update() {
-    int h;
-
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
-    h = Particle_Spawn(g_dbgParticleResTree);
+    int h = Particle_Spawn(g_dbgParticleResTree);
     Particle_SetPos(h, Rand_RangeFloat(0.0f, 640.0f), Rand_RangeFloat(0.0f, 480.0f));
     Particle_SetState(h, 2);
     Particle_UpdatePool();
@@ -1489,13 +1462,11 @@ clHidaka_test08::~clHidaka_test08() {
 
 /* "09:Flash": plays the four sprite animations. */
 unsigned char clHidaka_test09::Update() {
-    int i;
-
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     SprSlot_ClearAll();
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         if (s[i] != 0) {
             s[i]->AdvanceAnim(0.0165f);
             s[i]->Draw();
@@ -1509,8 +1480,7 @@ void clHidaka_test09::Draw() {
 }
 
 clHidaka_test09::~clHidaka_test09() {
-    int i;
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         if (s[i] != 0) {
             delete s[i];
         }
@@ -1529,7 +1499,6 @@ clHidaka_test10::~clHidaka_test10() {}
  * while button 1 is held. */
 unsigned char clHidaka_test11::Update() {
     InputPlayer *pad;
-    int i;
 
     if (!g_scrollListInit) {
         g_scrollListInit = 1;
@@ -1540,7 +1509,7 @@ unsigned char clHidaka_test11::Update() {
         return 1;
     }
     if (pad->IsHeld(1) == 1) {
-        for (i = 0; i < g_scrollListCount; i++) {
+        for (int i = 0; i < g_scrollListCount; i++) {
             ResCtrl r;
             r.Clear();
             r.resId = g_scrollListEntries[i].id;
@@ -1715,7 +1684,6 @@ extern "C" clJobRunner *clHidaka_Create()
 int clHidaka::Update() {
     if (scene == 0) {
         InputPlayer *pad = GetInputManager()->GetPlayer(0);
-        int i;
 
         if (pad->IsPressed(INPUT_CANCEL) == 1) {
             return -4;
@@ -1730,7 +1698,7 @@ int clHidaka::Update() {
             scene = g_dbgSceneEntries[sel].ctor();
         }
         OverlayText(2, 0, sel, "->");
-        for (i = 0; i < g_dbgSceneCount; i++) {
+        for (int i = 0; i < g_dbgSceneCount; i++) {
             OverlayText(2, 2, i, "%s", g_dbgSceneEntries[i].name);
         }
     } else if (scene->Update()) {

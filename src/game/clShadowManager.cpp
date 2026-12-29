@@ -32,13 +32,12 @@ ShadowAreaEntry::ShadowAreaEntry() : valid(0) {}
  * first corner and its normal (from the first three corners) and copies the
  * faces. 1 when done now, 0 when the entry was set up already. */
 int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaFaces *src) {
-    int i;
     ShadowAreaEdge *edge;
 
     if (this->valid == 1) {
         return 0;
     }
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         const DListQuad *s = &src->quads[i];
         edge = &this->edges[i];
         edge->point.Set(s->vertex[0].x, s->vertex[0].y, s->vertex[0].z);

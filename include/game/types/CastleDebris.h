@@ -19,6 +19,7 @@ struct CastleDebris {
     ~CastleDebris();
     void Draw();
     void Update();
+    float Rand();  /* a random 0..1 (DebrisBurst.cpp) */
     /* Bursts the first intact group within radius + 10 of at (XZ); its
      * index, or -1 when none is near. */
     int TriggerNear(Vec *at, float radius);

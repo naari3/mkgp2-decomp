@@ -51,11 +51,10 @@ int SpriteSystem_EnsureInit(void) {
 /* Releases every resource on the preload list and ends it. Returns 0 without
  * one. */
 int SpriteSystem_ReleaseResources(void) {
-    int i;
     if (g_spriteSystemInited == -1) {
         return 0;
     }
-    for (i = 0; i < g_spriteSystemInited; i++) {
+    for (int i = 0; i < g_spriteSystemInited; i++) {
         ReleaseResource(g_spritePreloadIds[i]);
     }
     g_spriteSystemInited = -1;
@@ -66,15 +65,13 @@ int SpriteSystem_ReleaseResources(void) {
  * place of its own parameter table), then preloads its resources when asked.
  * The first load also clears the SprSlot handles. */
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params) {
-    SpriteAnimData *d;
     if (g_spriteAnimDataRefCount == 0) {
-        int i;
-        for (i = 0; i < 200; i++) g_sprSlotHandles[i] = -1;
+        for (int i = 0; i < 200; i++) g_sprSlotHandles[i] = -1;
         g_sprSlotCount = 0;
     }
     g_spriteAnimDataRefCount++;
     if (name == 0) return 0;
-    d = (SpriteAnimData *)DVDFile_LoadSync(name);
+    SpriteAnimData *d = (SpriteAnimData *)DVDFile_LoadSync(name);
     SprFile_Relocate(d, params);
     if (preload) SpriteAnimData_Preload(d);
     return d;
@@ -83,16 +80,14 @@ SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, sho
 /* Preloads d's resources; while a preload list is kept, each resource is
  * loaded once and added to the list (room for 50, not checked). 0 for no d. */
 int SpriteAnimData_Preload(SpriteAnimData *d) {
-    int i;
     if (d == 0) {
         return 0;
     }
-    for (i = 0; d->params[i] != -1; i++) {
+    for (int i = 0; d->params[i] != -1; i++) {
         int n = g_spriteSystemInited;
         unsigned char isNew = 1;
         if (n != -1) {
-            int j;
-            for (j = 0; j < n; j++) {
+            for (int j = 0; j < n; j++) {
                 if (g_spritePreloadIds[j] == d->params[i]) {
                     isNew = 0;
                     break;
@@ -112,9 +107,8 @@ int SpriteAnimData_Preload(SpriteAnimData *d) {
 
 /* Releases d's resources, unless a preload list keeps them. */
 static void ReleaseParams(SpriteAnimData *d) {
-    int i;
     if (d != 0 && g_spriteSystemInited == -1) {
-        for (i = 0; d->params[i] != -1; i++) {
+        for (int i = 0; d->params[i] != -1; i++) {
             ReleaseResource(d->params[i]);
         }
     }
@@ -129,8 +123,7 @@ int SpriteAnimData_Free(SpriteAnimData *d) {
     ReleaseParams(d);
     delete[] d;
     if (--g_spriteAnimDataRefCount == 0) {
-        int i;
-        for (i = 0; i < 200; i++) {
+        for (int i = 0; i < 200; i++) {
             if (g_sprSlotHandles[i] != -1) {
                 SpriteHandle_Destroy(g_sprSlotHandles[i]);
             }
@@ -143,8 +136,7 @@ int SpriteAnimData_Free(SpriteAnimData *d) {
 
 /* Destroys every SprSlot handle. */
 void SprSlot_ClearAll(void) {
-    int i;
-    for (i = 0; i < 200; i++) {
+    for (int i = 0; i < 200; i++) {
         if (g_sprSlotHandles[i] != -1) {
             SpriteHandle_Destroy(g_sprSlotHandles[i]);
         }
@@ -155,8 +147,7 @@ void SprSlot_ClearAll(void) {
 
 /* Listed sprites are drawn additively, the others with a plain blend. */
 static void SetSlotBlend(int id) {
-    int i;
-    for (i = 0; i < 24; i++) {
+    for (int i = 0; i < 24; i++) {
         if (id == g_sprSlotSpecialIds[i]) {
             g_sprSlotState.rc.blendMode = 1;
             g_sprSlotState.rc.blendSrc = 4;
@@ -270,9 +261,8 @@ int SprFile_Relocate(SpriteAnimData *f, short *params) {
 
 /* Turn the file-relative child pointers of a frame list into addresses. */
 void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n) {
-    int i;
     if (n == 0) return;
-    for (i = 0;; i++) {
+    for (int i = 0;; i++) {
         if (n[i].child != 0 && (unsigned int)n[i].child < 0x80000000) {
             n[i].child = (SpriteAnimFrame *)((char *)base + (unsigned int)n[i].child);
             SprFile_RelocateNodes(base, n[i].child);

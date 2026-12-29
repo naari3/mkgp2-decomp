@@ -127,8 +127,7 @@ unsigned char LakituStart::UpdateCountdown() {
         offset.z = g_lakituStartOffsetZ + this->z;
         const float dy = dir.y;
         const float dx = dir.x;
-        float height;
-        height = g_lakituStartOffsetY + this->y;
+        float height = g_lakituStartOffsetY + this->y;
         result.x = dx * offset.z + (-dir.z * offset.x + eye.x);
         HSD_JObjSetTranslateX(this->model->GetRootJObj(), result.x);
         result.y = height + (dir.y * offset.z + (dy * offset.x + eye.y));

@@ -49,7 +49,7 @@ struct DrawEffect;
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
 static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
 extern "C" void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context);
-extern "C" void Item_JigenBakudan_OnImpactTick(ItemObject *item, ItemWorkCommon *context);
+extern "C" void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context);
 static void SpawnSmallExplosion(ItemObject *item, ItemWorkCommon *context)
 {
     ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
@@ -71,7 +71,7 @@ static void EaseToKindScale(ItemObject *item)
 }
 
 /* Defined below. */
-extern "C" void Item_JigenBakudan_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
+extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
 
 /* ---- orbit, tether and hit ---- */
 
@@ -119,7 +119,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
         }
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
-        Item_JigenBakudan_Tick_HeldAndHoming(item, context);
+        Item_JigenBakudan_HeldAndHoming(item, context);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
@@ -128,12 +128,12 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
         case ITEM_REACT_ITEM_HIT: Item_JigenBakudan_OnHitFlush(item, context); break;
         case ITEM_REACT_PUSHED: JigenBakudanItem_OrbitBack(item, context); break;
         case ITEM_REACT_WALL: Item_JigenBakudan_OnHitFlush(item, context); break;
-        case ITEM_REACT_FELL: Item_JigenBakudan_OnImpactTick(item, context); break;
-        case ITEM_REACT_TIMEOUT: Item_JigenBakudan_OnImpactTick(item, context); break;
+        case ITEM_REACT_FELL: Item_JigenBakudan_OnImpact(item, context); break;
+        case ITEM_REACT_TIMEOUT: Item_JigenBakudan_OnImpact(item, context); break;
         case ITEM_REACT_HIT_KART:
             if (!context->u00.impactReady) Item_JigenBakudan_OnHitFlush(item, context);
             else if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG)
-                Item_JigenBakudan_OnImpactTick(item, context);
+                Item_JigenBakudan_OnImpact(item, context);
             else Item_JigenBakudan_OnHitFlush(item, context);
             break;
         case 2: break;
@@ -252,7 +252,7 @@ enum JigenStep {
  * it, the bombs blink faster over the last 300 frames and hit it at the
  * end. A kart that passes it on (itemBus->nextTarget) hands it to that
  * kart. */
-void Item_JigenBakudan_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
+void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
 {
     int collision;
     switch (item->step) {
@@ -553,7 +553,7 @@ static void InitializeImpactScale(ItemObject *item, ItemWorkCommon *context, flo
 /* Impact state of the four kinds: falls (off the kart it rode, if any)
  * spinning and fades out after 10 frames, at once on the time-out. The
  * ground and sound positions are passed by value. */
-void Item_JigenBakudan_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
+void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialTranslation;
     Vec currentTranslation;

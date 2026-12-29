@@ -90,13 +90,11 @@ int PlayStats_BeginPlaySession() {
 /* Game over: count the character play and add the session's seconds to the
  * play time (and to the GP time in GP). */
 int PlayStats_EndPlaySession() {
-    int delta;
-
     if (g_playSessionActive == 0) {
         return 0;
     }
     PlayStats_CountCharacterPlay();
-    delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
+    int delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
     g_playStats.playSeconds += delta;
     if (g_gameMode == GAMEMODE_GP) {
         g_playStats.grandPrixSeconds += delta;
@@ -111,12 +109,10 @@ int PlayStats_EndPlaySession() {
 /* After a race result: add the seconds since the last call and restart the
  * session clock from now. */
 int PlayStats_TickActiveSessionSeconds() {
-    int delta;
-
     if (g_playSessionActive == 0) {
         return 0;
     }
-    delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
+    int delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
     g_playStats.playSeconds += delta;
     if (g_gameMode == GAMEMODE_GP) {
         g_playStats.grandPrixSeconds += delta;
@@ -283,15 +279,13 @@ void PlayStats_OnAllItemsUnlocked_Stub() {
 /* In a linked versus (role above 1), count the race by the number of
  * cabinets. */
 void PlayStats_IncVsPeerCount() {
-    int peers;
-
     if (g_playStatsEnabled == 0) {
         return;
     }
     if (g_localPcbRole <= 1) {
         return;
     }
-    peers = CountPeersWithRole(-1);
+    int peers = CountPeersWithRole(-1);
     if (peers == 2) {
         PlayStats_Count(&g_playStats.vsPeers2);
     }
@@ -312,12 +306,10 @@ static void PlayStats_Count6(unsigned int *counter) {
 /* This and the next two count a race of the current course (short/long,
  * reverse) by cup: versus plays, time attack plays, time attack records. */
 void PlayStats_IncVsPlay() {
-    int course;
-
     if (g_playStatsEnabled == 0) {
         return;
     }
-    course = g_longRoundFlag + g_reverseRoundFlag * 2;
+    int course = g_longRoundFlag + g_reverseRoundFlag * 2;
     if (g_cupId == CUP_MR) {
         PlayStats_Count6(&g_playStats.vsMr.course[course]);
     } else if (g_cupId == CUP_DK) {
@@ -339,12 +331,10 @@ void PlayStats_IncVsPlay() {
 
 /* Counts a time trial play of this course and round (short, long, reverse). */
 extern "C" void PlayStats_IncTaPlay() {
-    int course;
-
     if (g_playStatsEnabled == 0) {
         return;
     }
-    course = g_longRoundFlag + g_reverseRoundFlag * 2;
+    int course = g_longRoundFlag + g_reverseRoundFlag * 2;
     if (g_cupId == CUP_MR) {
         PlayStats_Count6(&g_playStats.taMr.course[course].plays);
     } else if (g_cupId == CUP_DK) {
@@ -368,12 +358,10 @@ extern "C" void PlayStats_IncTaPlay() {
  * that beat the course record (clGameTimeAttack; the bookkeeping shows it
  * as STAFF GHOST PLAY NUMBER). */
 extern "C" void PlayStats_IncTaBestRecord() {
-    int course;
-
     if (g_playStatsEnabled == 0) {
         return;
     }
-    course = g_longRoundFlag + g_reverseRoundFlag * 2;
+    int course = g_longRoundFlag + g_reverseRoundFlag * 2;
     if (g_cupId == CUP_MR) {
         PlayStats_Count6(&g_playStats.taMr.course[course].best);
     } else if (g_cupId == CUP_DK) {
@@ -396,12 +384,10 @@ extern "C" void PlayStats_IncTaBestRecord() {
 /* Count the play for the chosen character by g_playStatsPlayKind (card
  * bought or no card); a no-card play is also counted in nonCardPlays. */
 void PlayStats_CountCharacterPlay() {
-    int kind;
-
     if (g_playStatsEnabled == 0) {
         return;
     }
-    kind = g_playStatsPlayKind;
+    int kind = g_playStatsPlayKind;
     if (kind == PLAYKIND_NONE) {
         return;
     }
@@ -478,18 +464,15 @@ void PlayStats_AccumulateCcClassPlay() {
  * in total and per mode. Without a card (or in region 2) only mark the play
  * as a no-card play. */
 void PlayStats_CountCardPlay(unsigned char catchUp) {
-    int n;
-    int i;
-
     if (g_backupData.options.region == 2 || g_playerData.cardUse == 0) {
         g_playStatsPlayKind = PLAYKIND_NO_CARD;
         return;
     }
-    n = 1;
+    int n = 1;
     if (catchUp == 1) {
         n = g_playStatsSinglePlayJoins + 1;
     }
-    for (i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++) {
         if (g_playStatsEnabled != 0) {
             PlayStats_Count(&g_playStats.cardPlays);
         }

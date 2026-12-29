@@ -98,20 +98,17 @@ clLavaSplash::~clLavaSplash() {
 }
 
 int clLavaSplash::Spawn(float x, float y, float z, float size) {
-    int i;
-    int j;
-
     if (fluidIn == 0 || fluidOut == 0 || drop == 0) {
         return 0;
     }
-    for (i = 0; i < 30; i++) {
+    for (int i = 0; i < 30; i++) {
         if (!bursts[i].active) {
             bursts[i].t = 0.0f;
             bursts[i].size = size;
             bursts[i].pos.x = x;
             bursts[i].pos.y = y;
             bursts[i].pos.z = z;
-            for (j = 0; j < 10; j++) {
+            for (int j = 0; j < 10; j++) {
                 float angle = 6.2831855f * g_randTable64[randIdx];
                 randIdx++;
                 if (randIdx >= 64) {
@@ -134,13 +131,10 @@ int clLavaSplash::Spawn(float x, float y, float z, float size) {
 }
 
 void clLavaSplash::Update() {
-    int i;
-    int j;
-
     if (fluidIn == 0 || fluidOut == 0 || drop == 0) {
         return;
     }
-    for (i = 0; i < 30; i++) {
+    for (int i = 0; i < 30; i++) {
         if (bursts[i].active) {
             bursts[i].t += 1.0f;
             if (bursts[i].t > 37.0f) {
@@ -155,7 +149,7 @@ void clLavaSplash::Update() {
                 }
                 bursts[i].scale *= 11.0f;
             }
-            for (j = 0; j < 10; j++) {
+            for (int j = 0; j < 10; j++) {
                 PSVECAdd(&bursts[i].sparks[j].vel, &bursts[i].sparks[j].pos, &bursts[i].sparks[j].pos);
                 bursts[i].sparks[j].vel.y -= bursts[i].sparks[j].gravity;
             }
@@ -165,7 +159,6 @@ void clLavaSplash::Update() {
 
 void clLavaSplash::Draw() {
     LavaSparkBurst *b;
-    int i;
     Mtx m;
 
     if (fluidIn == 0 || fluidOut == 0 || drop == 0) {
@@ -192,7 +185,7 @@ void clLavaSplash::Draw() {
     }
     for (b = bursts; b <= &bursts[29]; b++) {
         if (b->visible && b->t <= 15.0f) {
-            for (i = 0; i < 8; i++) {
+            for (int i = 0; i < 8; i++) {
                 HSD_JObjSetFlags(joints[i], JOBJ_HIDDEN);
             }
             HSD_JObjClearFlags(joints[(int)(b->t / 2.0f)], JOBJ_HIDDEN);
@@ -206,9 +199,7 @@ void clLavaSplash::Draw() {
 
         for (b = bursts; b <= &bursts[29]; b++) {
             if (b->visible) {
-                int j;
-
-                for (j = 0; j < 10; j++) {
+                for (int j = 0; j < 10; j++) {
                     PSMTXScale(m, b->sparks[j].drag, b->sparks[j].drag, b->sparks[j].drag);
                     m[0][3] = b->sparks[j].pos.x;
                     m[1][3] = b->sparks[j].pos.y;

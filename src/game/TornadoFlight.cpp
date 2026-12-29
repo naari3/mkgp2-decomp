@@ -50,8 +50,8 @@ union TornadoFlightWork {
 void Item_Tornado_HomingChildTick(ItemObject *self);
 static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub);
 static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub);
-void Item_Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work);
-void Item_Tornado_FlightTick(ItemObject *self);
+void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work);
+void Item_Tornado_Flight(ItemObject *self);
 
 /* The sub steps of the tornado's flight, and the steps of its two endings
  * (0 is ITEM_STEP_SETUP in both). */
@@ -121,7 +121,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
 
     if (sub->common.launch != 0) {
         if (sub->common.launch == ITEM_LAUNCH_RELEASE) {
-            shot = ItemObject_AllocFromPool(Item_Tornado_FlightTick);
+            shot = ItemObject_AllocFromPool(Item_Tornado_Flight);
             if (shot != 0) {
                 shot->common.aliased = sub->common.aliased;
                 shot->common.aliasKind = sub->common.aliasKind;
@@ -176,7 +176,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
 }
 
 /* Thrown tornado. Three funnel sprites follow its flight, spin and fade. */
-void Item_Tornado_FlightTick(ItemObject *self) {
+void Item_Tornado_Flight(ItemObject *self) {
     int j;
     TornadoFlightWork *sub;
     float phase;
@@ -219,7 +219,7 @@ void Item_Tornado_FlightTick(ItemObject *self) {
         self->step = ITEM_STEP_SETUP;
         /* fall through */
     case ITEM_STATE_ACTIVE:
-        Item_Tornado_LockOnHomingTick(self, &sub->common);
+        Item_Tornado_LockOnHoming(self, &sub->common);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
@@ -319,7 +319,7 @@ void Item_Tornado_FlightTick(ItemObject *self) {
 /* The tornado's flight: fades in and runs at its target for 300 frames; a
  * kart it hits gets a Item_Tornado_HomingChildTick that carries the kart along
  * with it. */
-void Item_Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
+void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
     int landed;
     float groundY;
     ItemObject *child;

@@ -91,8 +91,7 @@ extern ItemModelSet *g_itemModelSet;
 inline ItemModelSet::~ItemModelSet() {
     ObjEntry *e;
     clNormal3D **o;
-    int i;
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         delete extra[i];
         extra[i] = 0;
         if (CardRwAvailable_Get() && !CardRwOff_Get()) {
@@ -155,9 +154,7 @@ extern "C" void ItemModelSet_Destroy(void) {
 }
 
 inline ModelPair::~ModelPair() {
-    int i;
-
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         if (models[i]) {
             delete models[i];
             models[i] = 0;
@@ -167,9 +164,8 @@ inline ModelPair::~ModelPair() {
 
 inline ModelBank::~ModelBank() {
     ModelPair *p;
-    int i;
 
-    for (i = 12; i >= 0; i--) {
+    for (int i = 12; i >= 0; i--) {
         p = pairs[i];
         delete p;
         pairs[i] = 0;

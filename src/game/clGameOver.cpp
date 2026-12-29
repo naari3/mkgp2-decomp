@@ -40,8 +40,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     clButtonLamp::GetInstance()->SetLamp1(0);
     MenuInput_Disable();
     sprite = new Sprite(0x147, 1, 0);
-    Sprite *positioned = sprite;
-    positioned->SetPos(0.0f, 0.0f);
+    sprite->SetPos(0.0f, 0.0f);
     ResCtrl res;
     res.mode = RESCTRL_TEV_COLOR;
     res.SetSize(640.0f, 480.0f);
@@ -50,8 +49,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     fade = res.CreateHandle(5);
     SpriteHandle_SetActiveFlag(fade, 0);
     SpriteHandle_RecomputeCull(fade);
-    int i;
-    for (i = 0; i <= 3; ++i) {
+    for (int i = 0; i <= 3; ++i) {
         memset(GetDisplayContext(i), (char)GetDisplayBufferIndex(), 0x8000);
     }
     ProcessSystemTick(0);

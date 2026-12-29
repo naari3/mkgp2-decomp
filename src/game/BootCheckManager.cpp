@@ -63,10 +63,8 @@ BootCheckManager::BootCheckManager(unsigned char handle, unsigned char card, uns
 }
 inline nsWakeup::clInterface::~clInterface() {}
 BootCheckManager::~BootCheckManager() {
-    int i;
-
     if (entries != 0) {
-        for (i = 0; i < count; i++) {
+        for (int i = 0; i < count; i++) {
             delete entries[i].task;
         }
     }

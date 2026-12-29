@@ -8,7 +8,7 @@
 
 struct KartDriver;
 extern "C" {
-unsigned char Kart_IsFirstPersonViewer(struct KartDriver *kart);
+unsigned char Kart_IsFirstPersonViewer(struct KartDriver *object);
 }
 
 /* Start fading the sprite in: transparent now, alpha animated from here. */

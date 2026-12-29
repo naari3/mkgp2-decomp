@@ -36,20 +36,18 @@ RearTargetPicker::RearTargetPicker(KartDriver *kart) {
  * still passes. */
 int RearTargetPicker::PickNearest() {
     RearTarget entries[8];
-    int i;
-    int best;
 
     if (this->kart == 0) {
         return 0;
     }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         this->ResetEntry(&entries[i]);
         if (PMF_IS_SET(this->find)) {
             PMF_CALL(this, this->find)(RaceSlot_GetDriverPtr(i), &entries[i]);
         }
     }
-    best = -1;
-    for (i = 0; i < 8; i++) {
+    int best = -1;
+    for (int i = 0; i < 8; i++) {
         if (entries[i].side >= 0) {
             if (i == this->picked) {
                 best = i;
@@ -135,7 +133,6 @@ static void SetDistance(RearTarget *result, float (*matrix)[4], Vec *delta) {
 int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
     float(*matrix)[4];
-    float dot;
     if (!target) {
         return 0;
     }
@@ -159,7 +156,7 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
         return 0;
     }
     GetFlatAxes(matrix, delta, right, forward);
-    dot = PSVECDotProduct(&right, &delta);
+    float dot = PSVECDotProduct(&right, &delta);
     if (PSVECDotProduct(&forward, &delta) < 0.0f && fabsf(dot) < 0.5f) {
         return 1;
     }
@@ -172,7 +169,6 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
 int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
     float(*matrix)[4];
-    float dot;
     if (!target) {
         return 0;
     }
@@ -196,7 +192,7 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
         return 0;
     }
     GetFlatAxes(matrix, delta, right, forward);
-    dot = PSVECDotProduct(&right, &delta);
+    float dot = PSVECDotProduct(&right, &delta);
     if (PSVECDotProduct(&forward, &delta) < 0.0f && fabsf(dot) < 0.5f) {
         return 1;
     }
@@ -211,7 +207,6 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
 int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
     float(*matrix)[4];
-    float dot;
     if (!target) {
         return 0;
     }
@@ -232,7 +227,7 @@ int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
         return 0;
     }
     GetFlatAxes(matrix, delta, right, forward);
-    dot = PSVECDotProduct(&right, &delta);
+    float dot = PSVECDotProduct(&right, &delta);
     if (PSVECDotProduct(&forward, &delta) < 0.0f) {
         return 0;
     }

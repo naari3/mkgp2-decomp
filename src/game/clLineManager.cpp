@@ -58,8 +58,7 @@ Waypoint *clLineManager::GetDefaultPathKey() {
 
 int clLineManager::ResolveByKey(const Waypoint *path) {
     Waypoint **keys = this->keys;
-    int i;
-    for (i = 0; keys[i] != 0; i++) {
+    for (int i = 0; keys[i] != 0; i++) {
         if (keys[i] == path) {
             return this->values[i];
         }

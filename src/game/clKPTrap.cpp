@@ -64,7 +64,6 @@ static inline void GetTranslation(HSD_JObj *jobj, Vec *translate) {
 clKPTrap::clKPTrap() {
     int bit;
     unsigned int mask;
-    int used;
     DebugPrintf(" CreateMapEffect : clKPTrap\n");
     model = 0;
     entries = 0;
@@ -90,7 +89,7 @@ clKPTrap::clKPTrap() {
     if (count == 0) {
         return;
     }
-    used = 0;
+    int used = 0;
     entries = new GrowEntry[count];
     /* The clear loop shares `bit` with the bit loop below: only a multi-def
      * counter keeps `li r29,0; mr r30,r29` for the entry offset
@@ -144,13 +143,11 @@ clKPTrap::clKPTrap() {
 }
 
 clKPTrap::~clKPTrap() {
-    int i;
-
     if (model) {
         delete model;
     }
     if (entries) {
-        for (i = 0; i < count; i++) {
+        for (int i = 0; i < count; i++) {
             if (entries[i].faces) {
                 delete[] entries[i].faces;
                 entries[i].faces = 0;
@@ -181,8 +178,7 @@ void clKPTrap::Update() {
     for (i = 0; i < count; i++) {
         e = &entries[i];
         if (e->state == GROW_WAIT && e->trigger) {
-            int k;
-            for (k = 0; k < 8; k++) {
+            for (int k = 0; k < 8; k++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(k);
                 if (kart && kart->lap < g_totalLaps) {
                     Vec p;
@@ -203,11 +199,9 @@ void clKPTrap::Update() {
             unsigned char done = e->sub->released;
             e->sub->released = 0;
             if (done) {
-                clPlaneHitManager *mesh;
-                int f;
                 e->state = GROW_GROWING;
-                mesh = teSingleton<clPlaneHitManager>::GetInstance();
-                for (f = 0; f < e->faceCount; f++) {
+                clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
+                for (int f = 0; f < e->faceCount; f++) {
                     mesh->AddFace(&e->faces[f]);
                 }
             }
@@ -234,13 +228,12 @@ void clKPTrap::Update() {
 void clKPTrap::Draw() {
     int i;
     GrowEntry *e;
-    HSD_JObj *jobj;
 
     for (i = 0; i < count; i++) {
         e = &entries[i];
 
         if (e->state >= GROW_GROWING) {
-            for (jobj = HSD_JObjGetChild(e->jobj); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {
+            for (HSD_JObj *jobj = HSD_JObjGetChild(e->jobj); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {
                 HSD_JObjSetScaleY(jobj, e->scale);
             }
             HSD_JObjDispAll(e->jobj, 0, 7, 0);

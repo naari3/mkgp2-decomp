@@ -154,10 +154,9 @@ int Backup_PublishShadowCopy_Inline(void) {
  * without one have hour 0), or, just after midnight, of the previous day's. */
 static int in_window(OSCalendarTime *time) {
     int now = time->hour * 60 + time->min;
-    int start;
     int day = time->wday;
 
-    start = g_backupData.schedule.day[day].hour * 60 + g_backupData.schedule.day[day].minute;
+    int start = g_backupData.schedule.day[day].hour * 60 + g_backupData.schedule.day[day].minute;
     if (g_backupData.schedule.day[day].hour != 0 && start - 10 <= now && now <= start + 10) {
         return 1;
     }
@@ -224,12 +223,10 @@ void Backup_ClearAll(void)
  * Returns 0 when the backup is unavailable or busy. */
 int Backup_ClearHiScores(void)
 {
-    int i;
     int course;
     int j;
     int k;
     int rank;
-    int c;
 
     if (g_backupAvailable == 0) {
         return 0;
@@ -237,7 +234,7 @@ int Backup_ClearHiScores(void)
     if (g_backupBusy != 0) {
         return 0;
     }
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         for (course = 0; course < 9; course++) {
             for (j = 0; j < 2; j++) {
                 for (k = 0; k < 2; k++) {
@@ -248,7 +245,7 @@ int Backup_ClearHiScores(void)
                         if (rank < 10) {
                             HiScoreName *rec = &names[rank];
                             for (int k = 0; k < 6; k++) rec->name[k] = 0;
-                            for (c = 0; c < wcslen((const unsigned short *)g_defaultHiScoreNames[course]) && c < 5; c++) {
+                            for (int c = 0; c < wcslen((const unsigned short *)g_defaultHiScoreNames[course]) && c < 5; c++) {
                                 rec->name[c] = g_defaultHiScoreNames[course][c];
                             }
                             rec->kart = sDefaultHiScoreKarts[course];
@@ -294,9 +291,6 @@ extern "C" int TaRecord_InsertResult(wchar *name, unsigned char title, unsigned 
     int i;
     HiScoreName *names;
     float *times;
-    int j;
-    int k;
-    int n;
 
     g_taLastInsertedRank = -1;
     if (cc == CCCLASS_50) return -1;
@@ -314,13 +308,13 @@ extern "C" int TaRecord_InsertResult(wchar *name, unsigned char title, unsigned 
         }
     }
     if (g_taLastInsertedRank >= 0) {
-        for (j = 49; j > g_taLastInsertedRank; j--) {
+        for (int j = 49; j > g_taLastInsertedRank; j--) {
             times[j] = times[j - 1];
         }
         times[g_taLastInsertedRank] = time;
         if (g_taLastInsertedRank < 10) {
-            for (k = 9; k > g_taLastInsertedRank; k--) {
-                for (n = 0; n < 6; n++) {
+            for (int k = 9; k > g_taLastInsertedRank; k--) {
+                for (int n = 0; n < 6; n++) {
                     names[k].name[n] = names[k - 1].name[n];
                 }
                 names[k].kart = names[k - 1].kart;
@@ -328,7 +322,7 @@ extern "C" int TaRecord_InsertResult(wchar *name, unsigned char title, unsigned 
                 names[k].extra[1] = names[k - 1].extra[1];
                 names[k].extra[2] = names[k - 1].extra[2];
             }
-            for (n = 0; n < 6; n++) {
+            for (int n = 0; n < 6; n++) {
                 names[g_taLastInsertedRank].name[n] = name[n];
             }
             names[g_taLastInsertedRank].kart = kart;
@@ -540,8 +534,6 @@ unsigned int PcbIdToIp_GetCached(int id)
  * interface. */
 int PcbIdToIpAndModify(int id)
 {
-    int result;
-
     if (g_backupAvailable == 0) {
         return 0;
     }
@@ -552,7 +544,7 @@ int PcbIdToIpAndModify(int id)
         id = g_backupData.options.cabinet;
     }
     DebugPrintf("-------------------START acModifyMyIPAddr(%s);\n", g_pcbIpTable[id - 1].ip);
-    result = acModifyMyIPaddr(g_pcbIpTable[id - 1].ip, 0xFFFFFF00);
+    int result = acModifyMyIPaddr(g_pcbIpTable[id - 1].ip, 0xFFFFFF00);
     DebugPrintf("\nPCB ID%d : 0x%08x = acModifyMyIPaddr(%s, htonl(0xffffff00))\n", id, result, g_pcbIpTable[id - 1].ip);
     if (result == AC_MEDIACMD_OK) {
         DebugPrintf("    AC_MEDIACMD_OK : 正常終了\n");

@@ -15877,9 +15877,6 @@ extern "C" unsigned char IsValidResourceId(int id) {
    directly, the four extension entries are searched by id, and the last
    hit is cached. */
 static ResourceTableEntry *ResourceTable_Find(int id) {
-    ResourceTableEntry *p;
-    int i;
-
     if (id == (int)gResTableCacheKey) {
         if (id < 0x2b00) {
             return &kResourceTableMain[gResTableCacheIdx];
@@ -15891,8 +15888,8 @@ static ResourceTableEntry *ResourceTable_Find(int id) {
         gResTableCacheKey = id;
         return &kResourceTableMain[id];
     }
-    p = kResourceTableExt;
-    for (i = 0; i < 4; i++) {
+    ResourceTableEntry *p = kResourceTableExt;
+    for (int i = 0; i < 4; i++) {
         if (id == p->id) {
             gResTableCacheKey = id;
             gResTableCacheIdx = i;
@@ -15904,9 +15901,7 @@ static ResourceTableEntry *ResourceTable_Find(int id) {
 }
 
 extern "C" int ResourceTable_GetGroupKey(int id) {
-    ResourceTableEntry *entry;
-
-    entry = ResourceTable_Find(id);
+    ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
         return entry->path_index;
     }
@@ -15944,9 +15939,7 @@ const char *ResourceTable_GetName(int id) {
 }
 
 extern "C" int ResourceTable_GetSlotIndex(int id) {
-    ResourceTableEntry *entry;
-
-    entry = ResourceTable_Find(id);
+    ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
         return entry->slot_index;
     }
@@ -15955,11 +15948,10 @@ extern "C" int ResourceTable_GetSlotIndex(int id) {
 
 /* The resource's draw offset ((0, 0) when it is not in the table). */
 void ResourceTable_GetOffsetXY(int id, float *outX, float *outY) {
-    ResourceTableEntry *entry;
     float x = 0.0f;
     float y = x;
 
-    entry = ResourceTable_Find(id);
+    ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
         x = entry->offset_x;
         y = entry->offset_y;
@@ -15970,14 +15962,12 @@ void ResourceTable_GetOffsetXY(int id, float *outX, float *outY) {
 
 /* The resource's size ((1, 1) when it is not in the table). */
 void ResourceTable_GetSizeXY(int id, float *outX, float *outY) {
-    ResourceTableEntry *entry;
     float x;
-    float y;
 
     x = 1.0f;
-    y = x;
+    float y = x;
 
-    entry = ResourceTable_Find(id);
+    ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
         x = entry->size_x;
         y = entry->size_y;
@@ -15987,9 +15977,7 @@ void ResourceTable_GetSizeXY(int id, float *outX, float *outY) {
 }
 
 extern "C" int ResourceTable_GetChainNextId(int id) {
-    ResourceTableEntry *entry;
-
-    entry = ResourceTable_Find(id);
+    ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
         return entry->chain_next_id;
     }
@@ -15998,11 +15986,10 @@ extern "C" int ResourceTable_GetChainNextId(int id) {
 
 /* The resource's scale ((1, 1) when it is not in the table). */
 void ResourceTable_GetScaleXY(int id, float *outX, float *outY) {
-    ResourceTableEntry *entry;
     float sx = 1.0f;
     float sy = sx;
 
-    entry = ResourceTable_Find(id);
+    ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
         sx = entry->scaleX;
         sy = entry->scaleY;
@@ -16012,9 +15999,7 @@ void ResourceTable_GetScaleXY(int id, float *outX, float *outY) {
 }
 
 extern "C" unsigned char ResourceTable_GetFlagsByte(int id) {
-    ResourceTableEntry *entry;
-
-    entry = ResourceTable_Find(id);
+    ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
         return entry->flags;
     }

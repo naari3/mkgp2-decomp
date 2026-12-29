@@ -954,7 +954,7 @@ void ItemSelectState::InitSprites() {
     choice->groups[2]->sprite->layer = 6;
     choice->groups[3]->sprite->layer = 6;
     choice->groups[0]->sprite->layer = 6;
-    if (PlayerData_HasItem(&g_playerData, 63, 0) == 1) {
+    if (g_playerData.HasItem(63, 0) == 1) {
         choice->groups[1]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_GOLD_KOURA);
         choice->resource = RES_ITEM_TILE_GOLD_KOURA;
     }
@@ -1130,7 +1130,7 @@ int clFlowItem::Update() {
             i = 0;
             do {
                 id = PlayerData_ResolveUnlockedIdByIndex(pd, pd->selected[0]);
-                ok = PlayerData_HasItem(pd, id, 0);
+                ok = pd->HasItem(id, 0);
                 if (ok == 0) {
                     break;
                 }

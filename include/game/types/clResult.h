@@ -23,7 +23,7 @@ struct clResult : clJobRunner {
         display=new CreditHud(0);
         CupRoundTable::GetInstance(); CardSession_Reset();
         g_playerData.SetLastCharacter(g_characterId);
-        PlayerData_SetLastKart(&g_playerData,g_kartVariant);
+        g_playerData.SetLastKart(g_kartVariant);
         (RoundResult_GetInstance())->UpdateShowResult();
         g_continueChosen=0; g_continueAfterGpClear=0; g_continueAsBattleGuest=0;
         if(g_gameMode==GAMEMODE_GP) mode=0; else if(g_gameMode==GAMEMODE_TA) mode=1; else mode=2;

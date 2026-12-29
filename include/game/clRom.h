@@ -10,7 +10,7 @@ extern "C" {
 
 struct clRom;
 void *DVDFile_LoadSync(const char *path);
-struct clRom *FileLoader_Open(const char *path);
+struct clRom *FileLoader_Open(const char *name);
 void SetResourceLoadingFlag(unsigned char flag);
 int clRom_PurgeAll();
 int Collision_RegisterSpecialFaces();

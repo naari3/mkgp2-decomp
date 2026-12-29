@@ -159,7 +159,6 @@ extern "C" void CoinSystem_Shutdown()
 int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
     int removed;
     int held;
-    float t;
     Coin *c;
 
     if (g_coinRowCount == 0) {
@@ -170,7 +169,7 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
     }
     removed = 0;
     held = 0;
-    t = 0.0f;
+    float t = 0.0f;
     for (c = g_coinRows; c < g_coinRows + g_coinRowCount; c++) {
         if (c->owner == owner) {
             if (c->state == COIN_HELD) {
@@ -255,7 +254,6 @@ void CoinSystem_UpdateAll() {
     float a;
     float b;
     Mtx m;
-    Coin *p;
 
     if (g_coinRowCount == 0) {
         return;
@@ -266,7 +264,7 @@ void CoinSystem_UpdateAll() {
         if (kart == 0 || kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) {
             continue;
         }
-        for (p = g_coinRows; p < g_coinRows + g_coinRowCount; p++) {
+        for (Coin *p = g_coinRows; p < g_coinRows + g_coinRowCount; p++) {
             if (kart->coins >= 99) {
                 break;
             }
@@ -399,13 +397,12 @@ void CoinSystem_UpdateAll() {
             }
             break;
         case COIN_HOMING: {
-            float tz;
             c->StartHoming();
             c->spin += 0.26179934f;
             c->WrapSpin();
             a = c->owner->GetKartRootMtx()[0][3] + 60.0f * c->owner->GetVelocityPtr()->x;
             b = c->owner->GetKartRootMtx()[1][3] + 60.0f * c->owner->GetVelocityPtr()->y;
-            tz = c->owner->GetKartRootMtx()[2][3] + 60.0f * c->owner->GetVelocityPtr()->z;
+            float tz = c->owner->GetKartRootMtx()[2][3] + 60.0f * c->owner->GetVelocityPtr()->z;
             k = 1.0f - c->timer / 60.0f;
             c->cur.x = a - k * (a - c->cur.x);
             c->cur.y = b - k * (b - c->cur.y);
@@ -439,8 +436,7 @@ void CoinSystem_UpdateAll() {
             break;
         case COIN_DROP:
         case COIN_DROP_2: {
-            float t;
-            t = c->timer / 20.0f;
+            float t = c->timer / 20.0f;
             c->cur.x = c->owner->GetKartRootMtx()[0][3];
             c->cur.y = c->owner->GetKartRootMtx()[1][3];
             c->cur.z = c->owner->GetKartRootMtx()[2][3];
@@ -481,13 +477,12 @@ void CoinSystem_UpdateAll() {
             }
         } break;
         case COIN_HOMING_NEAR: {
-            float tz;
             c->StartHoming();
             c->spin += 0.2f * LUT_Sin12Bit(360.0f * (c->timer / 40.0f));
             c->WrapSpin();
             b = c->owner->GetKartRootMtx()[0][3] + 30.0f * c->owner->GetVelocityPtr()->x;
             a = c->owner->GetKartRootMtx()[1][3] + 30.0f * c->owner->GetVelocityPtr()->y;
-            tz = c->owner->GetKartRootMtx()[2][3] + 30.0f * c->owner->GetVelocityPtr()->z;
+            float tz = c->owner->GetKartRootMtx()[2][3] + 30.0f * c->owner->GetVelocityPtr()->z;
             k = 1.0f - c->timer / 30.0f;
             c->cur.x = b - k * (b - c->cur.x);
             c->cur.y = a - k * (a - c->cur.y);
@@ -527,13 +522,10 @@ extern "C" void CoinRows_DrawTimed()
  * faded by the coin's scale. */
 extern "C" void CoinRows_Draw()
 {
-    Coin *o;
-    int i;
-
     if (g_coinRowCount == 0) {
         return;
     }
-    for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+    for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         Vec v;
         o->visible = 0;
         if (o->state == COIN_RESPAWN_WAIT || o->state == COIN_HELD) {
@@ -557,7 +549,7 @@ extern "C" void CoinRows_Draw()
     {
         GXChannel ch(g_itemCoinModel->GetFirstChildJObj(0),
             HSD_JObjGetDObj(g_itemCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
-        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+        for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_ITEM) {
                 g_itemCoinModel->SetColorAlphaOnly(o->scale, 0);
                 ch.PushTransform(o->mtx);
@@ -567,7 +559,7 @@ extern "C" void CoinRows_Draw()
     {
         GXChannel ch(g_marioCoinModel->GetFirstChildJObj(0),
             HSD_JObjGetDObj(g_marioCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
-        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+        for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_MARIO) {
                 g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
                 ch.PushTransform(o->mtx);
@@ -577,7 +569,7 @@ extern "C" void CoinRows_Draw()
     {
         HSD_JObj *jobj = HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0));
         GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0))), 0x40000000, 1);
-        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+        for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_MARIO) {
                 g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
                 ch.PushTransform(o->mtx);
@@ -586,9 +578,9 @@ extern "C" void CoinRows_Draw()
     }
     {
         GXChannel ch(g_coinSparkleModel->GetRootJObj(), HSD_JObjGetDObj(g_coinSparkleModel->GetRootJObj()), 0x40000000, 1);
-        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+        for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible == 1 && o->state == COIN_COLLECT) {
-                for (i = 0; i < COIN_SPARKS; i++) {
+                for (int i = 0; i < COIN_SPARKS; i++) {
                     CoinSpark *t = &o->sparks[i];
                     if (t->life >= 0.0f) {
                         Vec pos;

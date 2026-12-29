@@ -87,7 +87,6 @@ inline void OccVec::OccVecMin(Vec *p) {
  * (center of the AABB, radius to its max corner). */
 Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d) {
     OccVec mx;
-    OccVec mn;
 
     next = 0;
     activeNext = 0;
@@ -100,7 +99,7 @@ Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d) {
     shape.pts[2] = *c;
     shape.pts[3] = *d;
     mx = *(const OccVec *)a;
-    mn = mx;
+    OccVec mn = mx;
     mx.OccVecMax(b);
     mn.OccVecMin(b);
     mx.OccVecMax(c);
@@ -326,11 +325,10 @@ static unsigned char SphereInViewFrustum(Vec *center, Vec *viewCenter, float rad
 extern "C" void Cull_BeginFrame(float (*viewMtx)[4], CameraFrustum *frustum)
 {
     Occluder *o;
-    Occluder *tail;
     g_cullViewMtx = viewMtx;
     g_cullFrustum = frustum;
     g_activeOccluders = 0;
-    tail = 0;
+    Occluder *tail = 0;
     for (o = g_occluders; o != 0; o = o->next) {
         Vec viewCenter;
         if (SphereInViewFrustum(&o->center, &viewCenter, o->radius) && o->shape.ProjectToView()) {

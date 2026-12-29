@@ -104,11 +104,10 @@ unsigned char PcbListener::Poll(unsigned char pause) {
  * (close first). -inline auto puts every one into PcbListener::Poll and the
  * linker drops the unused copies. */
 unsigned char PcbListener::PollOpen() {
-    int result;
     if (socket >= 0) {
         return 1;
     }
-    result = acSocket(2, 1, 0);
+    int result = acSocket(2, 1, 0);
     socket = result;
     if (result < 0) {
         TCPConn_LogError(socket, 0, "open");
@@ -124,11 +123,10 @@ unsigned char PcbListener::PollOpen() {
 /* Close the socket (0 while a failed close is retried, up to 8 times) and
  * move on to the next port, 5000 to 5008. */
 unsigned char PcbListener::CloseSocket() {
-    int result;
     if (socket < 0) {
         return 1;
     }
-    result = acClosesocket(socket);
+    int result = acClosesocket(socket);
     if (result < 0) {
         TCPConn_LogError(result, socket, "close");
         ++retries;
@@ -148,11 +146,10 @@ unsigned char PcbListener::CloseSocket() {
 
 /* Binds the socket to our address; on failure logs it and closes. */
 unsigned char PcbListener::PollBind() {
-    int result;
     if (socket < 0) {
         return 0;
     }
-    result = acBind(socket, &address, sizeof(address));
+    int result = acBind(socket, &address, sizeof(address));
     if (result < 0) {
         TCPConn_LogError(result, socket, "bind");
         state = PCBCONN_CLOSE;
@@ -163,11 +160,10 @@ unsigned char PcbListener::PollBind() {
 
 /* Starts listening (backlog 5); on failure logs it and closes. */
 unsigned char PcbListener::PollListen() {
-    int result;
     if (socket < 0) {
         return 0;
     }
-    result = acListen(socket, 5);
+    int result = acListen(socket, 5);
     if (result < 0) {
         TCPConn_LogError(result, socket, "listen");
         state = PCBCONN_CLOSE;

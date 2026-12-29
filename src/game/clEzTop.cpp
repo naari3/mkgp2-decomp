@@ -360,14 +360,10 @@ bool EzBrakePressed(InputPlayer *player);
 /* The accelerator steps the item of a row through the selectable items, down
  * with the brake held; it repeats every 10 frames while held. */
 inline void clEzTopForText::StepItem(int &item) {
-    bool backward;
-    unsigned char held;
-    unsigned char down;
-    InputPlayer *player;
-    player = GetInputManager()->GetPlayer(0);
-    down = player->IsPressed(1);
-    held = player->IsHeld(1);
-    backward = EzBrakePressed(player);
+    InputPlayer *player = GetInputManager()->GetPlayer(0);
+    unsigned char down = player->IsPressed(1);
+    unsigned char held = player->IsHeld(1);
+    bool backward = EzBrakePressed(player);
     if (down == 1) {
         repeatDelay = 0;
     }

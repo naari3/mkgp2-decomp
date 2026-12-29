@@ -45,8 +45,7 @@ void clCTaskManager::Sort() {
         std::list<clCTaskInterface *>::iterator b = a;
         for (b++; b != tasks.end(); b++) {
             clCTaskInterface *ta;
-            clCTaskInterface *tb;
-            tb = *b;
+            clCTaskInterface *tb = *b;
             ta = *a;
             if (ta->id > tb->id) {
                 *a = tb;

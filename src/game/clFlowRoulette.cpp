@@ -106,6 +106,7 @@ struct RandomState {
         choose();
     }
     ~RandomState() {}
+    void Step();
     void choose()
     {
         if (active != 1) {
@@ -287,31 +288,31 @@ clFlowRoulette::~clFlowRoulette() {
 
 /* While the reel spins, every 6 frames shows another weighted random item,
  * never the same one twice running. */
-static void RandomState_Step(RandomState *roll) {
+void RandomState::Step() {
     int item;
-    if (--roll->counter == 0 && roll->active != 1) {
+    if (--this->counter == 0 && this->active != 1) {
         do {
-            item = roll->table[Rand15() % roll->count].id;
+            item = this->table[Rand15() % this->count].id;
             switch (item) {
             case -2:
-                item = roll->unlocked[1];
+                item = this->unlocked[1];
                 break;
             case -3:
-                item = roll->unlocked[2];
+                item = this->unlocked[2];
                 break;
             case -4:
-                item = roll->unlocked[0];
+                item = this->unlocked[0];
                 break;
             case -5:
-                item = roll->unlocked[3];
+                item = this->unlocked[3];
                 break;
             case -6:
-                item = roll->unlocked[4];
+                item = this->unlocked[4];
                 break;
             }
-        } while (item == roll->last);
-        roll->last = item;
-        roll->counter = 6;
+        } while (item == this->last);
+        this->last = item;
+        this->counter = 6;
     }
 }
 
@@ -349,7 +350,7 @@ int clFlowRoulette::Update() {
         }
     }
     for (i = 0; i < 3; ++i) {
-        RandomState_Step(this->random[i]);
+        this->random[i]->Step();
         int item, value;
         item = this->random[i]->last;
         this->groups[i]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item, 0));

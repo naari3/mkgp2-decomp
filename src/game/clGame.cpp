@@ -4441,8 +4441,6 @@ extern unsigned char g_displayContextBanksInit, g_autoAccelerate;
  * pufferfish and a banana as the three item choices, GP mode, no link, the
  * flow's player data, the title tracker, and whether credits are ready. */
 clGame::clGame() {
-    bool creditReady;
-
     ItemTable_PopulateAliasedSlots();
     if (g_displayContextBanksInit != 1) {
         for (int bank = 0; bank <= 3; ++bank) {
@@ -4487,7 +4485,7 @@ clGame::clGame() {
     PlayerData_ResetForFlow();
     TaPassword_Clear();
     TitleTracker_GetOrCreateSingleton();
-    creditReady = CreditMgr_GetCoinsNeeded(0) <= 0;
+    bool creditReady = CreditMgr_GetCoinsNeeded(0) <= 0;
     g_attractKind13Seen = 0;
     g_creditReadyAtTitle = creditReady;
     g_gameOverReturned = 0;
@@ -4552,8 +4550,7 @@ static void ResetRankSlot(RankSlot *slot, float zero, int finished)
 
 static void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
 {
-    int i;
-    for (i = 0; i < 8; ++i) {
+    for (int i = 0; i < 8; ++i) {
         ResetRankSlot(&rank[i], zero, enabled);
     }
     g_rankSlotCount = 0;
@@ -4664,12 +4661,11 @@ static void SetDefaultCourseParams(void)
     if (!g_courseRanksInitialized) {
         RankEntry *p = g_raceResultRankEntries[0];
         RankSlot *rank = g_rankSlots;
-        RoundLength longRound;
 
         for (i = 0; i < 5; ++i, ++p) {
             p->Clear(0);
         }
-        longRound = ROUND_LONG;
+        RoundLength longRound = ROUND_LONG;
         for (i = 0; i < 5; ++i, ++p) {
             p->Clear(longRound);
         }
@@ -6018,9 +6014,7 @@ int IsTimerModeEnabled(void)
  * (star, coins L and M) and counters 0. */
 void RaceSlot_ResetAll(void)
 {
-    int i;
-
-    for (i = 0; i < RACE_KART_SLOTS; i++) {
+    for (int i = 0; i < RACE_KART_SLOTS; i++) {
         g_raceKartSlots[i].driverId = -1;
         g_raceKartSlots[i].charId = -1;
         g_raceKartSlots[i].unused08 = 1;
@@ -6131,12 +6125,10 @@ const char *GetCharacterName(int i)
  * though this table has only CHARA_COUNT columns. */
 KartModelFiles *GetKartModelNameEntry(int chara, int kart)
 {
-    int k;
-
     if (chara < 0 || chara >= 15) {
         return 0;
     }
-    k = kart;
+    int k = kart;
     if (kart == -1) {
         k = KART_NORMAL;
     }
@@ -6149,12 +6141,10 @@ KartModelFiles *GetKartModelNameEntry(int chara, int kart)
 /* The race slot of driver 0 to 5, or -1. */
 int GetKartStartSlot(int driver)
 {
-    int i;
-
     if (driver <= -1 || driver >= 6) {
         return -1;
     }
-    for (i = 0; i < RACE_KART_SLOTS; i++) {
+    for (int i = 0; i < RACE_KART_SLOTS; i++) {
         if (driver == g_raceKartSlots[i].driverId) {
             return i;
         }
@@ -6397,7 +6387,6 @@ int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)
 {
     int round = g_longRoundFlag;
     int i;
-    int j;
 
     for (i = 0; i < 5; i++) {
         if (0.0f == g_raceResultRankEntries[round][i].time || time <= g_raceResultRankEntries[round][i].time) {
@@ -6408,7 +6397,7 @@ int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)
         return -1;
     }
     if (i != 4) {
-        for (j = 4; j > i; j--) {
+        for (int j = 4; j > i; j--) {
             g_raceResultRankEntries[round][j].charId = g_raceResultRankEntries[round][j - 1].charId;
             g_raceResultRankEntries[round][j].position = g_raceResultRankEntries[round][j - 1].position;
             g_raceResultRankEntries[round][j].score = g_raceResultRankEntries[round][j - 1].score;
@@ -6478,14 +6467,13 @@ static void KartSlot_Set(int i, int driver, int chr)
 int RaceSlot_FillRandomCpus(int slot, int exclude, int count)
 {
     unsigned char used[CHARA_COUNT];
-    int i;
     int chr;
 
-    for (i = 0; i < CHARA_COUNT; i++) {
+    for (int i = 0; i < CHARA_COUNT; i++) {
         used[i] = 0;
     }
     used[exclude] = 1;
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         do {
             chr = rand() % CHARA_COUNT;
         } while (used[chr]);
@@ -6505,7 +6493,6 @@ int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int charac
                             float value20, float value24, int index)
 {
     int slot = g_rankSlotCount;
-    RankSlot *p;
 
     if (index > -1) {
         slot = index;
@@ -6513,7 +6500,7 @@ int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int charac
     if (slot >= 8) {
         return -1;
     }
-    p = &g_rankSlots[slot];
+    RankSlot *p = &g_rankSlots[slot];
     g_rankSlotCount = slot + 1;
     p->localPlayer = localPlayer;
     p->slot = slotIndex;
@@ -6690,8 +6677,7 @@ static const NameCode sNameMarks[4] = {
 
 static NameBool contains(unsigned int c, const NameCode *set, int count)
 {
-    int i;
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         if (c == *set) return 1;
         set++;
     }
@@ -6702,11 +6688,9 @@ static NameCode *find_code(NameCode *s, const void *t) { return (NameCode *)NAME
 static NameBool contains_at(const NameCode *p, const NameCode *set, int count)
 {
     NameBool found;
-    int i;
-    const NameCode *q;
-    q = set;
+    const NameCode *q = set;
     found = 0;
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         if (*p == *q) { found = 1; break; }
         q++;
     }
@@ -6818,7 +6802,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     NameCode *close, *p, *next;
     int j;
     NameBool found, invalid;
-    int word, i, k, position, count;
+    int word, k, position, count;
     unsigned int group;
     int boundary_count;
     wcscpy(buf, name);
@@ -6838,8 +6822,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
         DebugPrintf("nameCheck %2d 1st : %s\n", group, first);
         DebugPrintf("nameCheck %2d 2nd : %s\n", group, second);
         {
-            int word;
-            for (word = 0; word < 1067; word++) {
+            for (int word = 0; word < 1067; word++) {
                 if (NAMECODE_STRCMP(sBannedWords[word], first) == 0) return 1;
                 if (NAMECODE_STRCMP(sBannedWords[word], second) == 0) return 1;
             }
@@ -6868,11 +6851,10 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                 DebugPrintf("check[%d] - top:%s end:%s\n", group, open, close);
                 invalid = 0;
                 for (p = open + 1; *p != *close; p++) {
-                    NameBool found;
                     single[0] = *p;
                     single[1] = 0;
                     DebugPrintf("%s\n", single);
-                    found = 0;
+                    NameBool found = 0;
                     for (j = 0; j < 25; j++) {
                         if (*p == sSymbols[j]) { found = 1; break; }
                     }
@@ -6881,9 +6863,8 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                 if (invalid == 1) break;
                 {
                     NameCode *p;
-                    int j;
                     for (p = open + 1; *p != *close; p++) {
-                        for (j = 0; (unsigned int)j < 5; j++) {
+                        for (int j = 0; (unsigned int)j < 5; j++) {
                             if (NAMECODE_STRNCMP(p, g_bannedNameWords[j], 2) == 0) return 1;
                         }
                     }
@@ -6896,14 +6877,13 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     if (open) {
         NameCode *p;
         int count;
-        NameBool prefix_found;
         const NameCode *q;
         NameBool found;
         int j;
         const NameCode *set;
         int bcount;
         count = 0;
-        prefix_found = 0;
+        NameBool prefix_found = 0;
         for (p = buf; *p != *open; p++) {
             for (j = 0; j < 3; j++) {
                 if (*p == sNameMarks[j]) { count++; break; }
@@ -6925,7 +6905,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             found = 0;
             if (open + 1) {
                 q = set;
-                for (i = 0; i < bcount; i++) {
+                for (int i = 0; i < bcount; i++) {
                     if (open[1] == *q) { found = 1; break; }
                     q++;
                 }
@@ -6968,7 +6948,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             found = 0;
             if (open + 2) {
                 q = set;
-                for (i = 0; i < bcount; i++) {
+                for (int i = 0; i < bcount; i++) {
                     if (open[2] == *q) { found = 1; break; }
                     q++;
                 }
@@ -7033,17 +7013,15 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
 unsigned char NameCheck_CardName(const unsigned short *name)
 {
     unsigned short buf[6];
-    unsigned short *cursor;
     int leading;
     int i;
-    int j;
     if (wcslen(name) > NAME_CHARS) {
         DebugPrintf("checkCardName over name string %d\n", wcslen(name));
         return 0;
     }
     wcscpy(buf, name);
     buf[NAME_CHARS] = 0;
-    cursor = buf;
+    unsigned short *cursor = buf;
     for (leading = 0; leading < NAME_CHARS; leading++) {
         if (buf[leading] != 0x8140) break;
     }
@@ -7057,7 +7035,7 @@ unsigned char NameCheck_CardName(const unsigned short *name)
     if (NameCheck_ScanBannedWords(buf) == 1) return 1;
     /* full-width katakana -> hiragana */
     for (i = 0; i < NAME_CHARS; i++) {
-        for (j = 0; j < KANA_CODES; j++) {
+        for (int j = 0; j < KANA_CODES; j++) {
             if (cursor[i] == sKatakana[j]) {
                 cursor[i] = sHiragana[j];
                 break;
@@ -7067,7 +7045,7 @@ unsigned char NameCheck_CardName(const unsigned short *name)
     if (NameCheck_ScanBannedWords(buf) == 1) return 1;
     /* full-width lower case -> upper case */
     for (i = 0; i < NAME_CHARS; i++) {
-        for (j = 0; j < LETTER_CODES; j++) {
+        for (int j = 0; j < LETTER_CODES; j++) {
             if (*cursor == sLower[j]) {
                 *cursor = sUpper[j];
                 break;

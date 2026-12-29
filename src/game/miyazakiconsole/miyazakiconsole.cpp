@@ -46,12 +46,11 @@ void DbgConsole_Clear(void) {
 /* Draws the grid, one overlay text row a line. */
 void DbgConsole_Flush(void) {
     unsigned int x;
-    unsigned int y;
     char line[256];
     if (g_dbgConsoleBuf == 0) {
         return;
     }
-    for (y = 0; y < g_dbgConsoleRows; y++) {
+    for (unsigned int y = 0; y < g_dbgConsoleRows; y++) {
         line[0] = 0;
         for (x = 0; x < g_dbgConsoleCols; x++) {
             strncat(line, &g_dbgConsoleBuf[y * g_dbgConsoleCols + x], 1);
@@ -77,7 +76,6 @@ static void Console_PutRow(char *row, int x, const char *s, int n) {
 /* printf into the grid at (x, y); characters outside the grid are clipped. */
 void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     va_list ap;
-    int n;
     if (g_dbgConsoleBuf == 0) {
         return;
     }
@@ -85,7 +83,7 @@ void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
         return;
     }
     va_start(ap, fmt);
-    n = vsprintf(g_dbgConsolePrintBuf, fmt, ap);
+    int n = vsprintf(g_dbgConsolePrintBuf, fmt, ap);
     if (n >= 0x100) {
         OSPanic(__FILE__, 0x4c, "buffer over!!\n");
     }

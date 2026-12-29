@@ -130,9 +130,7 @@ extern "C" struct Waypoint *CourseData_GetDefaultPathKey_Safe() {
 }
 
 extern "C" void RaceScene_ClearPlayerSlotPointers() {
-    int i;
-
-    for (i = 0; i < CAR_SLOTS; i++) {
+    for (int i = 0; i < CAR_SLOTS; i++) {
         g_carObjects[i] = 0;
         g_itemSelects[i] = 0;
         g_carPathIds[i] = 0;
@@ -149,9 +147,7 @@ extern "C" clCarObject *GetPlayerCarBySlot(int slot) {
 /* The driver of the kart in race slot kartSlot, and its path manager entry
  * (-1 and 0 if no car has that slot). */
 extern "C" KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId) {
-    int i;
-
-    for (i = 0; i < CAR_SLOTS; i++) {
+    for (int i = 0; i < CAR_SLOTS; i++) {
         if (g_carObjects[i] != 0) {
             KartDriver *render = g_carObjects[i]->GetDriver();
 
@@ -212,15 +208,13 @@ clGameMain::~clGameMain() {
 /* Steps the card name print, clears the sprite slots, runs the scene's frame
  * and then the title tracker's per-frame step. */
 int clGameMain::Update() {
-    int ret;
-    clRankLog *log;
     if (scene == 0) {
         return 0;
     }
     CardPrint_TickName();
     SprSlot_ClearAll();
-    ret = scene->Update();
-    log = teSingleton<clRankLog>::GetInstance();
+    int ret = scene->Update();
+    clRankLog *log = teSingleton<clRankLog>::GetInstance();
     if (log != 0) {
         log->UpdatePerFrame();
     }

@@ -211,7 +211,6 @@ struct clCSSceneNextRace : clSceneInterface {
 
 extern "C" struct clSceneInterface *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
 inline clCSSceneNextRace::clCSSceneNextRace() {
-    CupRoundTable *p;
     panel = 0;
     active = 0;
     phase = PHASE_TITLE_IN;
@@ -225,7 +224,7 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     course = -1;
     variant = -1;
     item = 0;
-    p = CupRoundTable::GetInstance();
+    CupRoundTable *p = CupRoundTable::GetInstance();
     if (p != 0) {
         course = p->GetCourse(cup, round);
         variant = p->GetVariant(cup, round);
@@ -350,9 +349,8 @@ void clCSSceneNextRace::Update() {
     }
 }
 void clCSSceneNextRace::Draw() {
-    int i;
     if (!this->done && this->active == 1) {
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             SpriteHandle_DrawSingleLayer(i);
         }
         if (this->panel) {

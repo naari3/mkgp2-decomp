@@ -144,8 +144,7 @@ void clCrsDisp::SetPath(PathManager *pm) {
     path = pm;
     PathEntry *e;
     int n = 0;
-    int i;
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         e = pm->GetEntry(i);
         if (e == 0 || e->node == -1) {
             continue;
@@ -230,10 +229,9 @@ void clCrsDisp::UpdateMarkers() {
         int showAll;
         int playerId;
     } marker;
-    int me;
     int i;
     int slot;
-    me = GetDisplayBufferIndex();
+    int me = GetDisplayBufferIndex();
     marker.mySegment = self->lapSegment;
     if (g_cupId == CUP_YI) {
         marker.showAll = 1;

@@ -30,14 +30,12 @@ extern "C" {
 
 /* TU-owned .rodata 0x8036D920: CW addresses it through one hoisted base. */
 DemoVfx::DemoVfx() {
-    int i;
-
     model = new clNormal3D("ef_hinokos.dat", 1);
     JObjTree_SetMObjBufferPreset(model->GetRootJObj(), 1);
     roots[0] = model->ResolveJointByName("_hinoko_o_joint");
     roots[1] = model->ResolveJointByName("_hinoko_r_joint");
     roots[2] = model->ResolveJointByName("_hinoko_y_joint");
-    for (i = 0; i < 60; i++) {
+    for (int i = 0; i < 60; i++) {
         parts[i].active = 0;
         parts[i].scale = 0.01f;
     }
@@ -57,15 +55,13 @@ DemoVfx::~DemoVfx() {
 }
 
 void DemoVfx::Update() {
-    int i;
-
     if (this->model == 0) {
         return;
     }
     if (this->spawnTimer != 0) {
         this->spawnTimer--;
     }
-    for (i = 0; i < 60; i++) {
+    for (int i = 0; i < 60; i++) {
         ScreenParticle *p = &this->parts[i];
 
         if (p->active) {
@@ -111,8 +107,6 @@ void DemoVfx::Draw() {
     float(*proj)[4];
     float fov;
     float aspect;
-    float tanHalf;
-    float tanHalfX;
 
     if (this->model == 0) {
         return;
@@ -120,8 +114,8 @@ void DemoVfx::Draw() {
     scene = GetCourseScene3D();
     proj = scene->GetInvViewMatrix();
     scene->GetPerspective(&fov, &aspect);
-    tanHalf = tanf(0.5f * (0.017453292f * fov));
-    tanHalfX = tanHalf * aspect;
+    float tanHalf = tanf(0.5f * (0.017453292f * fov));
+    float tanHalfX = tanHalf * aspect;
     for (layer = 0; layer < 3; layer++) {
         GXChannel ch(this->roots[layer], HSD_JObjGetDObj(this->roots[layer]), 0x40000000, 1);
 
@@ -131,8 +125,7 @@ void DemoVfx::Draw() {
                 Mtx m;
                 float z = this->parts[i].depth;
                 float hh;
-                float hw;
-                hw = z * tanHalfX;
+                float hw = z * tanHalfX;
                 hh = -z * tanHalf;
 
                 pos.x = this->parts[i].u * (-hw - hw) + hw;

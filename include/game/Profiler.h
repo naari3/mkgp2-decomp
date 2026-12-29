@@ -6,7 +6,7 @@
 
 extern "C" {
 
-void OverlayText_SetColor(unsigned int v);
+void OverlayText_SetColor(unsigned int color);
 void OverlayText(int, int, int, const char *, ...);
 
 void DeadCounter_SetIfPositive(int v);

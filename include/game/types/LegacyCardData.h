@@ -2,8 +2,8 @@
 #define GAME_TYPES_LEGACYCARDDATA_H
 
 /* The record a version 0/1 card unpacks into (0x1A0 bytes): PlayerData_LoadFromCard
- * resets it with CardData_InitDefaults, card_unpack_legacy_dispatch fills
- * it (CardSaveData_Parser, card_unpack_v1) and PlayerData::FromLegacyCard converts it into
+ * resets it with InitDefaults, LegacyCardData::Unpack fills
+ * it (CardSaveData_Parser, UnpackV1) and PlayerData::FromLegacyCard converts it into
  * PlayerData. Member names follow the card field names the parser reads
  * (the tag strings in CardSaveData_Parser's pool). Course order in the
  * [6] arrays is MR, DK, WC, PC, KP, RB. */
@@ -17,7 +17,7 @@ typedef struct LegacyCardData {
     /* 0x027 */ unsigned char gpRule[6][4]; /* set by the GET-ITEM-LIST rules (group 1..6, slot) */
     /* 0x03F */ unsigned char pad03F;
     /* 0x040 */ int ura; /* URA: 1, 2, 3 unlock the later cup ranks */
-    /* 0x044 */ int uraReset; /* set to ura by CardData_InitDefaults */
+    /* 0x044 */ int uraReset; /* set to ura by InitDefaults */
     /* 0x048 */ unsigned short wins; /* WINS */
     /* 0x04A */ unsigned short losses; /* LOSE */
     /* 0x04C */ unsigned int recordTa[4]; /* RECORD-TA */
@@ -45,7 +45,7 @@ typedef struct LegacyCardData {
     /* 0x17C */ unsigned char titleParam; /* TITLE-PARAM, bit 3 from TITLE-PARAM2 */
     /* 0x17D */ unsigned char camera; /* CAMERA-TAG */
     /* 0x17E */ unsigned char cardUse;
-    /* 0x17F */ unsigned char unused17F; /* only cleared, by CardData_InitDefaults (also 184, 198) */
+    /* 0x17F */ unsigned char unused17F; /* only cleared, by InitDefaults (also 184, 198) */
     /* 0x180 */ int language;
     /* 0x184 */ unsigned char unused184;
     /* 0x188 */ int playSundayCount; /* PLAY-SUNDAYCOUNT-TAG */
@@ -55,6 +55,19 @@ typedef struct LegacyCardData {
     /* 0x198 */ unsigned char unused198;
     /* 0x199 */ unsigned char pad199[7];
     int OwnedAlias(const AliasRow* row, int item);
+    /* CardSaveData_Parser.cpp */
+    void InitDefaults(unsigned char applyVolume);
+    unsigned char OwnsAnyAlias(int wanted, unsigned char aliasMode);
+    int ResolveOwnedAlias(int slot);
+    int Pack(unsigned char *out);
+    unsigned char Unpack(const void *raw, unsigned char publish);
+    unsigned char UnpackV1(void *pack, unsigned char publish_character);
+    void StoreRaceResult(int i, const unsigned int &rank, const unsigned int &wins,
+                         const unsigned int &cleared, const unsigned int &visited,
+                         const unsigned int &award);
+    void StoreTotalResult(const unsigned int &rank, const unsigned int &wins,
+                          const unsigned int &cleared, const unsigned int &visited,
+                          const unsigned int &award);
 } LegacyCardData;
 
 typedef char LegacyCardData_size_check[sizeof(LegacyCardData) == 0x1A0 ? 1 : -1];

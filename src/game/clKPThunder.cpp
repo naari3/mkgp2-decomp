@@ -54,15 +54,13 @@ clKPThunder::~clKPThunder() {
 }
 
 void clKPThunder::Update() {
-    int i;
-    int j;
     int v;
     unsigned char found;
     CourseSpark *s;
     if (this->thunder == 0) {
         return;
     }
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         s = &this->sparks[i];
         if (s->active) {
             if (++s->timer > 0x50) {
@@ -71,7 +69,7 @@ void clKPThunder::Update() {
         } else if (this->cooldown == 0) {
             v = (int)((float)this->count * g_randTable64[this->randomIndex]);
             found = 0;
-            for (j = 0; j < 5; j++) {
+            for (int j = 0; j < 5; j++) {
                 if (this->sparks[j].active && this->sparks[j].index == v) {
                     found = 1;
                 }

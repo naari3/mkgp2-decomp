@@ -38,15 +38,13 @@ clMenu::~clMenu() {}
 /* Blinks the cursor and moves it over the visible rows (wrapping); returns
  * the cursor row when one is picked, else -2. */
 int clMenu::Update() {
-    int dir;
     unsigned char decide;
-    clInputInterface *p;
 
-    dir = 0;
+    int dir = 0;
     decide = 0;
     this->blink++;
     this->blink &= 0x1F;
-    p = GetInputManager()->GetPlayer(0);
+    clInputInterface *p = GetInputManager()->GetPlayer(0);
     if (p->IsPressed(0x40) == 1) {
         dir = -1;
     } else if (p->IsPressed(0x80) == 1 || p->IsPressed(INPUT_SERVICE) == 1) {
@@ -75,13 +73,10 @@ int clMenu::Update() {
 
 /* "SeqMenu" and the visible rows, with a blinking "=>" at the cursor. */
 void clMenu::Draw() {
-    short row;
-    int i;
-
     DeadCounter_SetIfPositive(0x10);
     OverlayText(2, 1, 0, "SeqMenu");
-    row = 6;
-    for (i = 0; i < this->count; i++) {
+    short row = 6;
+    for (int i = 0; i < this->count; i++) {
         if (this->entries[i].hidden == 0) {
             OverlayText(2, 3, row, this->entries[i].name);
             if (this->blink < 0x18 && this->cursor == i) {

@@ -18,7 +18,7 @@ enum PlayerDataSize {
 /* PlayerData::cardState: the card's format version, read from the card
  * (PlayerData_ReadCardVersion). PlayerData_LoadFromCard unpacks CURRENT with
  * the bit-packed layout and the two older versions through
- * card_unpack_legacy_dispatch. */
+ * LegacyCardData::Unpack. */
 /* PlayerData::cupRank: how far the player has come in a cup, counted in
  * rounds: round r (0-3) is cleared at r + 1, the reverse (URA) rounds 4-7
  * at r + 2, so the cup is CLEARED at 5 and its URA side at 10. */
@@ -110,6 +110,17 @@ struct PlayerData {
     unsigned char AllCupsComplete(int cc);
     unsigned char RankReachedSigned(int cc, int cup);
     unsigned char AllCupsCompleteSigned(int cc);
+    void CountPairOnce(int a, int b, int &n);
+    int ExcludePairs(int n);
+    /* The cup itself is cleared (CUPRANK_CLEARED, or CUPRANK_URA_CLEARED
+     * with ura set), which PlayerData_RecordCupClear sets. */
+    unsigned char RoundCupIsCompleted(int cc, int cup, int ura);
+    /* round of the current cup and class is cleared: the round screens
+     * offer the cleared rounds and the first one after them. */
+    unsigned char RoundIsUnlocked(int round);
+    unsigned char HasItem(int id, unsigned char aliases);
+    void SetLastKart(int kart);      /* lastKart, 0 outside 0..3 */
+    void AddCoinMilage(int coins);   /* capped at 99999 */
 };
 
 typedef char PlayerData_size_check[sizeof(PlayerData) == 0x1DC ? 1 : -1];

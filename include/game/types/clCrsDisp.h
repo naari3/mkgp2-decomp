@@ -29,7 +29,7 @@ struct PathManager;
 extern "C" {
 extern const float g_crsDispPosByMode[3][2];
 extern const MapInfo kCourseMapInfo[][3];
-void SpriteHandle_GetResourceSize(int res, float *w, float *y);
+void SpriteHandle_GetResourceSize(int id, float *x, float *y);
 }
 
 static inline int CupIndex() {

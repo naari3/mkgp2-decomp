@@ -713,8 +713,6 @@ Vec g_taCamInterest;
  * effects and the HUD layers, then flushes the HUD and GX state. */
 void clGameTimeAttack::Draw()
 {
-    int i;
-
     if (g_taFirstFrameDone == 1) {
         if (scene->Ready() == 1) {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
@@ -755,7 +753,7 @@ void clGameTimeAttack::Draw()
             }
             hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15 | g_hudPartMask16);
-            for (i = 0; i < 8; i++) {
+            for (int i = 0; i < 8; i++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(i);
                 if (kart != 0) {
                     kart->UpdateHomingMarker();

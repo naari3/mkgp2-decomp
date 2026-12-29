@@ -172,17 +172,16 @@ inline void IconSet::SetCounter(int shown) {
 
 /* Slides the counter off to the right once it is leaving, and draws it. */
 inline void IconSet::UpdateIcons() {
-    int i;
     if (exiting != 0) {
         if (slide >= 1.0f) {
             return;
         }
         slide += 0.1f;
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             this->icons[i].Show(640.0f * slide + s_iconPos[i].x, s_iconPos[i].y, 1.0f);
         }
     }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         this->icons[i].DrawOnce(0);
     }
 }
@@ -262,8 +261,6 @@ inline void clCGameDK::CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3
  * tools/extab_user_renames.json. */
 clCGameDK::clCGameDK() {
     float x, z;
-    const DKCourseData *course;
-    float speed;
 
     RaceGame_InitManagers();
     environment = new CourseEnvironment;
@@ -300,9 +297,9 @@ clCGameDK::clCGameDK() {
     PreloadEffectResources(2);
     PreloadEffectResources(9);
     PreloadEffectResources(0xA);
-    course = (const DKCourseData *)MiniGame_GetCourseData();
+    const DKCourseData *course = (const DKCourseData *)MiniGame_GetCourseData();
     count = 15;
-    speed = 1.0f;
+    float speed = 1.0f;
     if (course != 0) {
         speed = course->nokoSpeed;
         count = course->targetCount;
@@ -349,7 +346,6 @@ clCGameDK::~clCGameDK() {
  * fired at hit shells (CGameCoin.hpp inline), the defeated counter icons and
  * the nearest-shell arrow. */
 int clCGameDK::Update() {
-    clInputInterface *input;
     float accel, brake;
     float(*mtx)[4];
     Vec pos;
@@ -361,7 +357,7 @@ int clCGameDK::Update() {
         active = 1;
     }
     GetRaceContextPtr()->PerFrameUpdate();
-    input = GetInputManager()->GetPlayer(0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
         if (g_autoAccelerate == 0) {
             accel = input->GetAccelerator();

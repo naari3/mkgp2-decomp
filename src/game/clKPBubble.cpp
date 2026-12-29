@@ -34,10 +34,8 @@ extern "C" {
  * harmless while each fireball joint has three children. */
 clKPBubble::clKPBubble(HSD_JObj *root) {
     HSD_JObj *j;
-    int i;
     HSD_JObj *p;
     int k;
-    HSD_DObj *d;
     DebugPrintf(" CreateMapEffect : clKPBubble\n");
     splash = 0;
     sphere = 0;
@@ -57,7 +55,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     fireBubble->SetJObjScaleXYZ(3.0f, 3.0f, 3.0f);
     HSD_JObjSetFlags(drop->GetRootJObj(), JOBJ_BILLBOARD);
     nodes = HSD_JObjGetDObj(fireBubble->GetRootJObj());
-    for (d = nodes; d; d = d->next) {
+    for (HSD_DObj *d = nodes; d; d = d->next) {
         HSD_DObjSetFlags(d, 1);
     }
     for (HSD_JObj *j = (root == 0 ? 0 : root->child); j; j = j->next) {
@@ -71,7 +69,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
         count = 0;
         return;
     }
-    i = 0;
+    int i = 0;
     j = (root == 0 ? 0 : root->child);
     for (; j; j = j->next, ++i) {
         if (i > count) {
@@ -130,8 +128,6 @@ clKPBubble::~clKPBubble() {
  * drops shrink by 0.1 a frame. Last, the bubble animation steps to its
  * next frame of 15. */
 void clKPBubble::Update() {
-    FireballSlot *it;
-    int i;
     int spawned;
     Vec d;
 
@@ -139,7 +135,7 @@ void clKPBubble::Update() {
         return;
     }
 
-    for (it = slots; it <= &slots[count - 1]; it++) {
+    for (FireballSlot *it = slots; it <= &slots[count - 1]; it++) {
         if (it->delay > 0) {
             it->delay--;
             if (it->delay == 0) {
@@ -169,7 +165,7 @@ void clKPBubble::Update() {
         }
 
         spawned = 0;
-        for (i = 0; i < 10; i++) {
+        for (int i = 0; i < 10; i++) {
             if (it->drops[i].scale > 0.0f) {
                 it->drops[i].scale -= 0.1f;
                 if (it->drops[i].scale < 0.0f) {
@@ -208,7 +204,6 @@ void clKPBubble::Draw() {
     int n;
     FireballSlot *it;
     HSD_DObj *node;
-    int i;
 
     if (count == 0) {
         return;
@@ -252,7 +247,7 @@ void clKPBubble::Draw() {
     GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), 0x40000000, 1);
 
     for (it = slots; it <= &slots[count - 1]; it++) {
-        for (i = 0; i < 10; i++) {
+        for (int i = 0; i < 10; i++) {
             if (it->drops[i].scale > 0.0f && Cull_SphereVisible(&it->drops[i].pos, 10.0f)) {
                 Mtx m;
                 PSMTXScale(m, it->drops[i].scale, it->drops[i].scale, it->drops[i].scale);

@@ -34,7 +34,6 @@ extern "C" const Vec sPacnPos[5] = {
 extern "C" const float sPacnRot[5] = {0.6200003f, 0.069999926f, -0.6099996f, 2.8231854f, -2.219989f};
 
 clPacnflower::clPacnflower() {
-    const char *resource;
     DebugPrintf(" CreateMapEffect : clPacnflower\n");
     model = 0;
     radius = 0.0f;
@@ -43,7 +42,7 @@ clPacnflower::clPacnflower() {
     count = 0;
     pos = 0;
     rot = 0;
-    resource = 0;
+    const char *resource = 0;
     switch (g_cupId) {
     case CUP_MR:
         resource = g_pacnflowerModelName;
@@ -92,8 +91,6 @@ clPacnflower::~clPacnflower() {
  * the props that snapped this frame, with the volume, pan and surround of
  * the loudest of them. */
 void clPacnflower::Update() {
-    unsigned int triggered;
-    int i;
     if (count == 0) {
         return;
     }
@@ -101,11 +98,10 @@ void clPacnflower::Update() {
         SoundMgr_PlaySE(40);
     }
     SoundMgr_SetPosNearest(40, pos, count);
-    triggered = 0;
-    for (i = 0; i < count; i++) {
+    unsigned int triggered = 0;
+    for (int i = 0; i < count; i++) {
         ObjViewFrame *f = &frames[i];
         KartDriver *kart;
-        int j;
         if (f->active == 0) {
             float time = f->Advance(1.0f);
             if (time > 44.0f) {
@@ -118,7 +114,7 @@ void clPacnflower::Update() {
                 f->active = 0;
             }
         }
-        for (j = 0; j < 8; j++) {
+        for (int j = 0; j < 8; j++) {
             kart = RaceSlot_GetDriverPtr(j);
             if (kart) {
                 Vec p;
@@ -139,8 +135,7 @@ void clPacnflower::Update() {
     }
     if (triggered && SoundMgr_IsReady(41)) {
         unsigned char best = 0, pan, surround;
-        int k;
-        for (k = 0; k < count; k++) {
+        for (int k = 0; k < count; k++) {
             if (triggered & (1 << k)) {
                 unsigned char volume, p, q;
                 if (SoundMgr_Calc3DParams(41, &pos[k], &volume, &p, &q) && volume > best) {
@@ -163,12 +158,11 @@ struct clNormal3D;
 
 }
 void clPacnflower::Draw() {
-    int i;
     Vec p;
     if (count == 0) {
         return;
     }
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         const Vec *src = &pos[i];
         p = *src;
         p.y += yoff;

@@ -60,14 +60,11 @@ PathManager::~PathManager()
  * The free-slot search is a plain loop; mwcc fully unrolls it. */
 int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject *car, KartDriver *kart, int slot)
 {
-    PathEntry *e;
-
     if (cursor.HasPathLoaded() == 0) {
         return -1;
     }
     if (slot == -1) {
-        int i;
-        for (i = 0; i < PATH_KARTS; i++) {
+        for (int i = 0; i < PATH_KARTS; i++) {
             if (this->entries[i].node < 0) {
                 slot = i;
                 break;
@@ -77,7 +74,7 @@ int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject 
     if (slot == -1) {
         return -1;
     }
-    e = &this->entries[slot];
+    PathEntry *e = &this->entries[slot];
     this->bonusLap = 0;
     e->node = cursor.FindBestAhead(0, 0, 3, *px, *py, *pz, &e->distance);
     e->unused08 = 0;
@@ -127,16 +124,14 @@ int PathManager::CompareKartProgress(int a, int b)
 {
     int lapA;
     int lapB;
-    int nodeA;
-    int nodeB;
 
     if (a == b) {
         return -1;
     }
     lapA = entries[a].lap + 1;
-    nodeA = entries[a].node;
+    int nodeA = entries[a].node;
     lapB = entries[b].lap + 1;
-    nodeB = entries[b].node;
+    int nodeB = entries[b].node;
     if (lapA == 0) {
         lapA = 0;
         nodeA = 0;
@@ -186,11 +181,10 @@ int PathManager::UpdateAll()
     PathEntry *e;
     int count;
     int i;
-    float *finish;
     PathEntry *own;
     float u[3], t;
 
-    finish = GetFinishLineSegment();
+    float *finish = GetFinishLineSegment();
     if (!this->cursor.HasPathLoaded()) return -1;
     if (g_gameMode == GAMEMODE_VS) {
         for (count = 0; count < PATH_KARTS; count++) {
@@ -285,7 +279,6 @@ int PathManager::UpdateAll()
         count++;
     }
     for (i = 0; i < PATH_KARTS; i++) {
-        unsigned char crossed;
         e = &this->entries[i];
         if (e->node >= 0 && e->node != e->maxNode) {
             if (e->maxNode < e->node && e->node-e->maxNode < 5) e->maxNode = e->node;
@@ -294,7 +287,7 @@ int PathManager::UpdateAll()
                 e->crossedEnd = 1;
         }
         if (0.0f == g_raceTimeRemaining || e->node < 0 || e->lap >= 10) continue;
-        crossed = 0;
+        unsigned char crossed = 0;
         if (g_gameMode == GAMEMODE_VS && !g_isCommHost) {
             if (e->lap != (signed char)CommBroadcast_GetKartLap(e->kart->raceSlot)) crossed = 1;
         } else if (e->maxProgress > this->cursor.GetTotalCount()-10 && e->crossedEnd == 1) {
@@ -343,12 +336,9 @@ int PathManager::UpdateAll()
         e->previous[2] = *e->pz;
     }
     {
-        int rank;
-        int j;
-        int limit;
         PathEntry *e;
-        rank = -1;
-        limit = PATH_KARTS;
+        int rank = -1;
+        int limit = PATH_KARTS;
         if (g_gameMode == GAMEMODE_TA) limit = 2;
         for (i = 0; i < limit; i++) {
             e = &this->entries[i];
@@ -357,10 +347,9 @@ int PathManager::UpdateAll()
         rank++;
         if (g_gameMode != GAMEMODE_VS || g_isCommHost) {
             for (i = 0; i < limit; i++) {
-                PathEntry *candidate;
-                candidate = &this->entries[i];
+                PathEntry *candidate = &this->entries[i];
                 if (candidate->node < 0 || candidate->rank != -1) continue;
-                for (j = 0; j < limit; j++) {
+                for (int j = 0; j < limit; j++) {
                     if (this->entries[j].node < 0 || this->entries[j].rank != -1) continue;
                     if (candidate->lap < this->entries[j].lap) candidate = &this->entries[j];
                     else if (candidate->lap == this->entries[j].lap) {
@@ -406,10 +395,9 @@ int PathManager::UpdateAll()
     g_totalRaceTime = own->totalTime;
     g_courseObjectLap = node+1;
     for (i = 0; i < PATH_KARTS; i++) {
-        int j;
         e = &this->entries[i];
         if (e == own && e->item && e->rankImproved == 1) {
-            for (j = 0; j < PATH_KARTS; j++) {
+            for (int j = 0; j < PATH_KARTS; j++) {
                 /* sic: tests entry i's own rank, not entry j's */
                 if (this->entries[i].rank == e->rank - 1) {
                     if (this->Distance(i, j) > 800.0f) {
@@ -446,9 +434,7 @@ float Point_Distance(float ax, float ay, float az, float bx, float by, float bz)
  */
 void PathManager::RefreshFinishPositions()
 {
-    int playerIdx;
-
-    playerIdx = 0;
+    int playerIdx = 0;
     do {
         if (entries[playerIdx].node >= 0) {
             entries[playerIdx].rank = entries[playerIdx].kart->RecordRank();
@@ -541,11 +527,6 @@ unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, fl
     float aby = by - ay;
     float cdx = dx - cx;
     float cdy = dy - cy;
-    float denom;
-    float s;
-    float t;
-    float acx;
-    float acy;
 
     if (ax == bx && ay == by) {
         return 0;
@@ -553,14 +534,14 @@ unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, fl
     if (cx == dx && cy == dy) {
         return 0;
     }
-    denom = abx * cdy - cdx * aby;
+    float denom = abx * cdy - cdx * aby;
     if (0.0f == denom) {
         return 0;
     }
-    acx = ax - cx;
-    acy = ay - cy;
-    s = abx * acy - aby * acx;
-    t = cdx * acy - cdy * acx;
+    float acx = ax - cx;
+    float acy = ay - cy;
+    float s = abx * acy - aby * acx;
+    float t = cdx * acy - cdy * acx;
     if ((denom > 0.0f && 0.0f <= t && t <= denom) || (denom < 0.0f && denom <= t && t <= 0.0f)) {
         if ((denom > 0.0f && 0.0f <= s && s <= denom) ||
             (denom < 0.0f && denom <= s && s <= 0.0f)) {

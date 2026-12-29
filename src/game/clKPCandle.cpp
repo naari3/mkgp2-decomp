@@ -49,13 +49,12 @@ void clKPCandle::Update() {
 }
 
 void clKPCandle::Draw() {
-    HSD_JObj *jobj;
     Vec pos;
 
     if (model == 0) {
         return;
     }
-    for (jobj = chain; jobj != 0; jobj = jobj->next) {
+    for (HSD_JObj *jobj = chain; jobj != 0; jobj = jobj->next) {
         HSD_JObjGetTranslation(jobj, &pos);
         pos.y += 8.0f;
         if (Cull_SphereVisible(&pos, 10.0f)) {

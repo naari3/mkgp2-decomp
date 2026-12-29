@@ -217,7 +217,6 @@ unsigned int Menu::ReadInput() {
 }
 
 extern "C" void DbgMenu_DrawAll(void) {
-    Menu *m;
     if (g_dbgMenuRoot == 0) {
         return;
     }
@@ -244,7 +243,7 @@ extern "C" void DbgMenu_DrawAll(void) {
             g_dbgMenuTop->Draw(g_dbgMenuX, g_dbgMenuY, 1);
         }
     }
-    for (m = g_dbgMenuRoot; m != 0; m = m->child) {
+    for (Menu *m = g_dbgMenuRoot; m != 0; m = m->child) {
         if (m->callback != 0) {
             m->callback(DBGMENU_MSG_DRAW, m->user, m->cursor, (unsigned char)(m == g_dbgMenuTop), 0);
         }
@@ -254,8 +253,7 @@ extern "C" void DbgMenu_DrawAll(void) {
 static void DrawBorderFrame(int x, int y, int lines) {
     TextBuffer buf = { 0 };
     int col;
-    int row;
-    for (row = 0; row < lines; row++) {
+    for (int row = 0; row < lines; row++) {
         buf.Clear();
         col = 0;
         do {
@@ -284,8 +282,7 @@ void Menu::Draw(int x, int y, unsigned char dim) {
         DbgConsole_Printf(x + 2, y + 2, "None Item...");
     } else {
         unsigned int start = 0;
-        int lines;
-        lines = (this->count < 9 ? this->count : 9) + 3;
+        int lines = (this->count < 9 ? this->count : 9) + 3;
         DrawBorderFrame(x, y, lines);
         DbgConsole_Printf(x + 22, y, "[%04d/%04d]", this->cursor + 1, this->count);
         if (this->count > 9) {
@@ -300,8 +297,7 @@ void Menu::Draw(int x, int y, unsigned char dim) {
         DbgConsole_Printf(x + 1, y + 1, this->title);
         int top;
         int i;
-        MenuItem *item;
-        item = this->head;
+        MenuItem *item = this->head;
         top = y + 2;
         for (i = 0; i < this->count; i++) {
             if (item != 0) {
@@ -345,11 +341,10 @@ void Menu::SetCallback(MenuCallback newCallback) {
 
 void Menu::AddItem(const char *name) {
     MenuItem *it = new MenuItem;
-    unsigned long i;
     if (it == 0) {
         return;
     }
-    i = 0;
+    unsigned long i = 0;
     if (name != 0) {
         unsigned long len = strlen(name);
         for (i = 0; i < len && i < 0x20; i++) {

@@ -78,14 +78,13 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
     Mtx kick_rotation;
     Vec contact, normal, delta, work, center, right, forward;
     float ground;
-    float old_x, old_y, old_z, distance;
-    unsigned char wall_hit, on_ground;
-    int i, j;
+    float old_x, old_y;
+    unsigned char wall_hit;
     hit = 0;
-    distance = radius + this->radius;
+    float distance = radius + this->radius;
     old_x = pos.x;
     old_y = pos.y;
-    old_z = pos.z;
+    float old_z = pos.z;
     if (kart && kart_velocity) {
         Mtx_GetAxisX(&right, kart);
         Mtx_GetAxisZ(&forward, kart);
@@ -186,12 +185,12 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
     new_points.v[3].y = pos.y;
     new_points.v[3].z = pos.z - this->radius;
     wall_hit = 0;
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         if (Terrain_RaycastWall(&old_points.v[i], &new_points.v[i], &contact, &normal) == 1) {
             PSVECSubtract(&contact, &new_points.v[i], &delta);
             delta.y = 0.0f;
             PSVECAdd(&pos, &delta, &pos);
-            for (j = i; j < 4; j++) {
+            for (int j = i; j < 4; j++) {
                 PSVECAdd(&new_points.v[j], &delta, &new_points.v[j]);
             }
             wall_hit = 1;
@@ -206,7 +205,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
             velocity.z *= restitution;
         }
     }
-    on_ground = 0;
+    unsigned char on_ground = 0;
     if (Terrain_GetGroundHeight(&pos, &ground, 0, 0)) {
         if (pos.y - this->radius < ground) {
             pos.y = ground + this->radius;
@@ -221,11 +220,10 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
             PSMTXRotAxisRad(rolling_rotation, &spinAxis, 0.01f * (3.1415927f * spin));
             PSMTXConcat(rolling_rotation, mtx, mtx);
         } else {
-            float speed;
             work.x = velocity.z;
             work.y = 0.0f;
             work.z = -velocity.x;
-            speed = PSVECMag(&work);
+            float speed = PSVECMag(&work);
             if (speed > 0.0f) {
                 PSMTXRotAxisRad(rolling_rotation, &work, 0.01f * (3.1415927f * speed));
                 PSMTXConcat(rolling_rotation, mtx, mtx);

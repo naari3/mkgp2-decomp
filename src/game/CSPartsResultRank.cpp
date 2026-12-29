@@ -127,18 +127,16 @@ static const CSAnimKey sEffectKeys3[11] = {
 static const int sRankSpriteIds[5] = {0x1E94, 0x1E96, 0x1E98, 0x1E9A, 0x1E9C};
 
 extern "C" void clCSPartsResultRank_Preload(void) {
-    int n;
     int cup;
     int mode;
-    int i;
 
     mode = (unsigned)(-g_gameMode | g_gameMode) >> 31; /* g_gameMode != GAMEMODE_GP */
     cup = g_cupId;
 
     PreloadResource(RES_RESULT_LAUREL);
     PreloadResource(0x1E90);
-    n = (g_gameMode == GAMEMODE_VS) ? 3 : 5;
-    for (i = 0; i < n; i++) {
+    int n = (g_gameMode == GAMEMODE_VS) ? 3 : 5;
+    for (int i = 0; i < n; i++) {
         PreloadResource(sRankSpriteIds[i]);
     }
     if (g_gameMode != GAMEMODE_VS) {
@@ -151,8 +149,6 @@ extern "C" void clCSPartsResultRank_Preload(void) {
  * are in finishing order; 5 if none). A win gets the title, cup model and
  * panel, with sparkles outside versus; any other place gets its badge. */
 clCSPartsResultRank::clCSPartsResultRank() {
-    int i;
-
     cup = g_cupId;
     if (g_gameMode == GAMEMODE_GP) {
         mode = 0;
@@ -160,7 +156,7 @@ clCSPartsResultRank::clCSPartsResultRank() {
         mode = 1;
     }
     slot = 5;
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         if (RankSlot_GetByIndex(i)->localPlayer) {
             slot = i;
             break;

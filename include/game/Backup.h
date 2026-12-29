@@ -16,7 +16,7 @@ void OperationClock_Commit(void);
 unsigned int PcbIdToIp_GetCached(int id);
 struct TaEntry *TaRecord_GetEntry_Current(int index);
 struct TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse);
-float TaRecord_GetTime_Current(int row);
+float TaRecord_GetTime_Current(int index);
 void card_backup(void);
 
 int Backup_ClearBookkeeping(void);

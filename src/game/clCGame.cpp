@@ -618,7 +618,7 @@ int clCGame::CalcResultText(unsigned char goal, int text) { /* CalcResultText__7
     int afterFinal = g_roundIndex > 3 ? 1 : 0;
     if (goal) {
         if (CupIndexAt(&g_cupId) >= 0) {
-            if (RoundCupIsCompleted(&g_playerData, g_ccClass, g_cupId, afterFinal) == 1) {
+            if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, afterFinal) == 1) {
                 result = 1;
             }
             PlayerData_RecordCupClear(&g_playerData, g_cupId, afterFinal, 1);

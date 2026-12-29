@@ -36,7 +36,7 @@ struct KartDriver;
 
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context);
 static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode);
-extern "C" void Item_Block_TickActive(ItemObject *item, ItemWorkCommon *context);
+extern "C" void Item_Block_Active(ItemObject *item, ItemWorkCommon *context);
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context);
 
 /* The block's tick: held and thrown, then its reaction (shatter on a kart
@@ -64,7 +64,7 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
         Item_StartActiveWithPriority(item, 4);
         /* fall through */
     case ITEM_STATE_ACTIVE:
-        Item_Block_TickActive(item, context);
+        Item_Block_Active(item, context);
         break;
     case ITEM_STATE_REACT:
         switch ((signed char)item->mode) {
@@ -111,7 +111,7 @@ static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
 /* In the hand until thrown or discarded; then it homes for up to 900
  * frames (counted in the item-hit registry) and reacts to karts, items,
  * walls and falls. */
-void Item_Block_TickActive(ItemObject *item, ItemWorkCommon *context) {
+void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
     Vec jointPosition;
     Vec wallNormal;
     int landed;
@@ -286,7 +286,7 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
 }
 
 /* Plain static helpers of Item_Tick_Block, inlined there: defined here,
- * in front of Item_Block_TickActive, their constants open the unit's pool. */
+ * in front of Item_Block_Active, their constants open the unit's pool. */
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
     Item_ReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

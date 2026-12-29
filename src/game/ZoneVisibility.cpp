@@ -405,12 +405,10 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
         joints[j] = root->ResolveJointByName(names[j]);
     }
     for (i = 0, desc = descs;; desc++, i++) {
-        Zone *zone;
-
         if (!desc->mask) {
             break;
         }
-        zone = new Zone(desc, i);
+        Zone *zone = new Zone(desc, i);
 
         if (zones) {
             zones->Append(zone);
@@ -425,9 +423,7 @@ ZoneVisibility::~ZoneVisibility() {
         delete zones;
     }
     if (joints) {
-        int i;
-
-        for (i = 0; i < count; i++) {
+        for (int i = 0; i < count; i++) {
             joints[i] = 0;
         }
         delete[] joints;
@@ -444,7 +440,6 @@ inline unsigned char Zone::Contains(Vec *pos) {
 void ZoneVisibility::Update() {
     Vec pos;
     unsigned int mask;
-    Zone *zone;
     if (!this->zones) {
         return;
     }
@@ -454,7 +449,7 @@ void ZoneVisibility::Update() {
     }
     scene->GetEyePosition(&pos);
     this->cur = -1;
-    for (zone = this->zones; zone; zone = zone->next) {
+    for (Zone *zone = this->zones; zone; zone = zone->next) {
         unsigned char contains;
         if (zone->vol) {
             contains = zone->vol->Contains(&pos);

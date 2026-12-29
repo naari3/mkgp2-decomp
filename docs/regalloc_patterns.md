@@ -3054,7 +3054,7 @@ again. The source marks the caller pragma as a fakematch.
 In `EffectVfx10_KartTrail_Tick`, a local holding the pointer loaded from
 the effect's +0xDC field takes r30 and the shared rodata base takes r31.
 The target uses those registers in the opposite order. The spawning code
-stores the owner at +0xDC. `KartFx_MasterTick` passes the embedded payload
+stores the owner at +0xDC. `KartFx_Master_Update` passes the embedded payload
 at owner + 0xCC to the dispatcher, which names its offset vector at +0x18
 and its charge at +0x3C.
 
@@ -4176,6 +4176,8 @@ Two marked fakematches in `game/auto_ONKARTHIT_block.c` (now `game/car.cpp`) wer
 **Cause (Alias.c, GC/2.5+).** A store gets an object alias when its base is the address of a local; a load through an unrelated pointer has the worst-case alias. The two conflict only when the object is in the worst-case set, and an object joins that set when its address is given away (passed to a function, stored). In PerFrameStep the matrix shared a struct with another matrix that IS passed to functions, so the whole struct was worst-case and every store blocked the next load.
 
 **Natural form.** Each block is its own local, and it is written and read through a pointer local: `float prev[16]; float *mp = prev; for (i = 0; i < 16; i++) mp[i] = mv->mtx[i];`. A local whose address is only held by a pointer local (a) keeps its stores even when nothing reads them, and (b) is not in the worst-case set, so loads through other pointers run ahead of its stores. The same thing kept the kart position slots in section 130, item 4. In a non-inlined function the earlier-declared array gets the higher stack offset.
+
+**Since 12-28** the matrix copy in PerFrameStep is simply `Matrix44 previous; previous.Set(movement->orientation);`: the shared member function with its loop gives the pointer local by itself (its `this`), and nothing around it needs a chosen order any more. Try the shared class first; a pointer local by hand is only the fallback.
 
 **Sign to look for:** a copy into a local that needs named temporaries to get "N loads first"; locals that only stay in memory when packed into one struct or marked volatile; a struct of unrelated float blocks.
 

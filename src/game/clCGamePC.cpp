@@ -135,18 +135,16 @@ inline void BiribiriObstacles::Update() {
     Vec d;
     float best = -1.0f;
     float dist;
-    unsigned int i;
 
     if (GetCourseScene3D() != 0) {
         GetCourseScene3D()->GetEyePosition(&camera);
     }
-    for (i = 0; i < BIRIBIRI_OBSTACLES; i++) {
-        float lift;
+    for (unsigned int i = 0; i < BIRIBIRI_OBSTACLES; i++) {
         obstacles[i].phase += 1.0f;
         if (obstacles[i].phase >= 120.0f) {
             obstacles[i].phase = 0.0f;
         }
-        lift = 0.0f;
+        float lift = 0.0f;
         if (g_biribiriObstacles[i].glow) {
             lift = 5.0f * LUT_Sin12Bit(3.0f * obstacles[i].phase) + 5.0f;
         }
@@ -233,16 +231,14 @@ struct BLObstacles {
     clNormal3D *model[7];
     BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
     BLObstacles() {
-        int i;
-        unsigned int j;
-        for (i = 0; i < 7; i++) {
+        for (int i = 0; i < 7; i++) {
             model[i] = new clNormal3D(g_biribiriObjFiles[i], 0);
             if (i <= 5) {
                 model[i]->SetJObjScaleXYZ(12.5f, 12.5f, 12.5f);
             }
         }
         model[6]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-        for (j = 0; j < BIRIBIRI_OBSTACLES; j++) {
+        for (unsigned int j = 0; j < BIRIBIRI_OBSTACLES; j++) {
             Vec d;
             obstacles[j].a = g_biribiriObstacles[j].a;
             obstacles[j].b = g_biribiriObstacles[j].b;
@@ -333,8 +329,7 @@ clCGamePC::clCGamePC() {
 
 static void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
     if (obstacles) {
-        int i;
-        for (i = 0; i < 7; i++) {
+        for (int i = 0; i < 7; i++) {
             delete obstacles->model[i];
         }
         delete obstacles;
@@ -378,14 +373,12 @@ clCGamePC::~clCGamePC() {
 /* 1 when pos passes under the bar of a gate not touched yet, within 10 of
  * its line; marks that gate touched and plays sound 0x90. */
 inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
-    unsigned int i;
     Vec d;
 
-    for (i = 0; i < BIRIBIRI_OBSTACLES; i++) {
+    for (unsigned int i = 0; i < BIRIBIRI_OBSTACLES; i++) {
         if (obstacles[i].hit == 0) {
-            float dot;
             PSVECSubtract(pos, &obstacles[i].a, &d);
-            dot = PSVECDotProduct(&d, &obstacles[i].direction);
+            float dot = PSVECDotProduct(&d, &obstacles[i].direction);
             if (dot < 10.0f && dot > (-10.0f) && pos->y < obstacles[i].center.y) {
                 obstacles[i].hit = 1;
                 SoundMgr_PlaySE(0x90);
@@ -408,22 +401,19 @@ inline unsigned char BLGoalLine::CheckGoal(Vec *pos) {
  * bar, and at the goal or when time runs out pays the coins for the time
  * taken and shows the result. */
 int clCGamePC::Update() {
-    clInputInterface *input;
-
     if (this->visible == 0) {
         this->visible = 1;
     }
     GetRaceContextPtr()->PerFrameUpdate();
-    input = GetInputManager()->GetPlayer(0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
         float accelerator;
-        float brake;
         if (g_autoAccelerate == 0) {
             accelerator = input->GetAccelerator();
         } else {
             accelerator = 0.8f;
         }
-        brake = input->GetBrake();
+        float brake = input->GetBrake();
         if (HandleBrakeInput(accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) == 1) {
             accelerator = 1.0f;
         }
@@ -481,13 +471,11 @@ int clCGamePC::Update() {
     if (this->finished) {
         if (this->resultTimer == 0) {
             int time;
-            int coins;
             time = (int)(MiniGame_GetTimerValue() - g_raceTimeRemaining);
-            coins = 0;
+            int coins = 0;
             CoinTable *ranks = NokoNokoChallenge_GetCoinDivisor();
             if (ranks != 0 && this->success == 1) {
-                int i;
-                for (i = 0; ranks->steps[i].coins > 0; i++) {
+                for (int i = 0; ranks->steps[i].coins > 0; i++) {
                     if (time <= ranks->steps[i].threshold) {
                         coins = ranks->steps[i].coins;
                         break;
@@ -519,9 +507,7 @@ int clCGamePC::Update() {
 /* Draws each gate's two poles (with their glow on the gates that have one)
  * and, until the kart has touched it, the electric bar between them. */
 inline void BiribiriObstacles::DrawObstacles() {
-    unsigned int i;
-
-    for (i = 0; i < BIRIBIRI_OBSTACLES; i++) {
+    for (unsigned int i = 0; i < BIRIBIRI_OBSTACLES; i++) {
         int model = g_biribiriObstacles[i].model;
         float yaw = g_biribiriObstacles[i].yaw;
         if (model != 0) {

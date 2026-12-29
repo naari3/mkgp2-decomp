@@ -51,12 +51,12 @@ struct DrawEffect;
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, TickActive, TickHitResolve to come out in target order. */
-void Item_GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub);
+void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub);
 static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 
 void Item_GabyouTripleChild_Update(ItemObject *self);
-void Item_GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
+void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub);
 
 static ItemWorkCommon *Work(ItemObject *o) {
     return (ItemWorkCommon *)o->work;
@@ -161,27 +161,27 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
         Item_StartActiveWithPriority(self, 2);
         /* fall through */
     case ITEM_STATE_ACTIVE:
-        Item_GabyouTripleChild_TickActive(self, sub);
+        Item_GabyouTripleChild_Active(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Item_GabyouTripleChild_TickHitResolve(self, sub);
+            Item_GabyouTripleChild_HitResolve(self, sub);
             break;
         case ITEM_REACT_TETHER:
             GabyouTriple_TetherToKart(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item_GabyouTripleChild_TickHitResolve(self, sub);
+            Item_GabyouTripleChild_HitResolve(self, sub);
             break;
         case ITEM_REACT_PUSHED:
             GabyouTriple_OrbitBack(self, sub);
             break;
         case ITEM_REACT_FELL:
-            Item_GabyouTripleChild_TickHitResolve(self, sub);
+            Item_GabyouTripleChild_HitResolve(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item_GabyouTripleChild_TickHitResolve(self, sub);
+            Item_GabyouTripleChild_HitResolve(self, sub);
             break;
         }
         break;
@@ -225,7 +225,7 @@ enum GabyouSubStep {
  * with the args evaluated right to left (flag, remap, kart), which gives
  * hit/remap their target registers; `!!` makes the bool flag.
  */
-void Item_GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
+void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
     float groundY;
     float slope;
@@ -385,7 +385,7 @@ void Item_GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
  * (forwards when it hit something, backwards when it fell), grows to 1.5,
  * and fades out once its delay is up. Hidden from the struck kart's
  * first-person view. */
-void Item_GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
+void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
     Vec kartPos2;
     float groundY;

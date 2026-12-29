@@ -9,7 +9,7 @@ struct Waypoint;
 
 extern "C" {
 
-void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
+void *CourseData_GetOrCreate(int first, int second, int third);
 
 }
 

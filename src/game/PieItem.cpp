@@ -51,8 +51,8 @@ static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context);
 static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
 static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
 extern "C" void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context);
-extern "C" void Item_Pie_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context);
-extern "C" void Item_Pie_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context);
+extern "C" void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context);
+extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *context);
 
 /* The pie's tick: thrown and locking on, then its reaction (in the face of
  * the kart it hit, spin down at a wall, circle back when pushed, else fall
@@ -64,24 +64,24 @@ extern "C" void Item_Tick_Pie(ItemObject *item) {
         item->sprite.Init(ITEMMODEL_IT_B_02_PIE);
         Item_StartActiveWithPriority(item, 2);
     case ITEM_STATE_ACTIVE:
-        Item_Pie_FlightAndLockOnTick(item, context);
+        Item_Pie_FlightAndLockOn(item, context);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
         case ITEM_REACT_HIT_KART: Item_Pie_SplatOnFace(item, context); break;
-        case ITEM_REACT_BLOCKED: Item_Pie_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_BLOCKED: Item_Pie_FallRecovery(item, context); break;
         case ITEM_REACT_TETHER:
             PieItem_TetherToKart(item, context);
             break;
-        case ITEM_REACT_ITEM_HIT: Item_Pie_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_ITEM_HIT: Item_Pie_FallRecovery(item, context); break;
         case ITEM_REACT_PUSHED:
             PieItem_OrbitBack(item, context);
             break;
         case ITEM_REACT_WALL:
             PieItem_SpinDown(item, context);
             break;
-        case ITEM_REACT_LANDED: Item_Pie_FallRecoveryTick(item, context); break;
-        case ITEM_REACT_FELL: Item_Pie_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_LANDED: Item_Pie_FallRecovery(item, context); break;
+        case ITEM_REACT_FELL: Item_Pie_FallRecovery(item, context); break;
         default: break;
         }
         break;
@@ -112,7 +112,7 @@ enum PieThrownSubStep {
  * down and slides to a stop. It splashes (sound 0x84) on a kart, a block,
  * an item hit or a wall, and reacts to each; a reflector shield turns it
  * aside. */
-extern "C" void Item_Pie_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context)
+extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *context)
 {
     Vec hand,wall;
     int alive,hitGround,i;
@@ -334,7 +334,7 @@ extern "C" void Item_Pie_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *co
 /* Blocked, hit by an item, off the course, out of time or come to rest:
  * falls (off the kart it struck, if any; not once at rest), turning over,
  * and fades after 10 frames (at once on the time-out). */
-void Item_Pie_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
+void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialKartPosition;
     Vec currentKartPosition;

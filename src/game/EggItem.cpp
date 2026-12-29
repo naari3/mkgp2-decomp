@@ -40,8 +40,8 @@ struct ItemWorkCommon;
 /* Defined below. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub);
-void Item_Egg_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub);
-void Item_Egg_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
+void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub);
+void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
 
 /* The egg's states, by the reaction its roll ends in. */
 void Item_Tick_Egg(ItemObject *self) {
@@ -55,7 +55,7 @@ void Item_Tick_Egg(ItemObject *self) {
         Item_StartActiveWithPriority(self, 4);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
-        Item_Egg_Tick_HeldAndHoming(self, sub);
+        Item_Egg_HeldAndHoming(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
@@ -74,10 +74,10 @@ void Item_Tick_Egg(ItemObject *self) {
             Item_Finish(self);
             break;
         case ITEM_REACT_FELL:
-            Item_Egg_OnGroundDriftTick(self, sub);
+            Item_Egg_OnGroundDrift(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item_Egg_OnGroundDriftTick(self, sub);
+            Item_Egg_OnGroundDrift(self, sub);
             break;
         }
         break;
@@ -100,7 +100,7 @@ inline void ItemWorkCommon::StopRollSE() {
 /* In the hand until thrown or dropped, then rolls at its target, bouncing
  * off walls (sound 0xCB), and turns into the reaction its collision gives;
  * the rolling sound stops when it does. */
-void Item_Egg_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
+void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
     float groundY;
@@ -258,7 +258,7 @@ void Item_Egg_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Off the course or out of time: rolls on, tumbling and turning down
  * slopes, and fades after 10 frames (at once on a time-out). */
-void Item_Egg_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
+void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
     float groundY;

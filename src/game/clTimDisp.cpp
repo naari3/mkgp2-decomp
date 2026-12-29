@@ -90,8 +90,7 @@ struct LastSecondsDigit {
     }
     void Update() {
         if (active) {
-            int side;
-            float px, s;
+            float px;
             scale->Step();
             fade->Step();
             if (scale->Done()) {
@@ -105,9 +104,9 @@ struct LastSecondsDigit {
                 unsigned char c = 0x100 - ((fade->Value() + 0x100) >> 1);
                 SpriteHandle_SetRGB(sprite, c, c, c);
             }
-            side = g_gameMode == GAMEMODE_TA ? 1 : 0;
+            int side = g_gameMode == GAMEMODE_TA ? 1 : 0;
             px = x + sTimerDigitPos[side][6].x;
-            s = scale->Value();
+            float s = scale->Value();
             SpriteHandle_SetPos(sprite, px, sTimerDigitPos[side][6].y);
             SpriteHandle_SetScale(sprite, s, s);
             SpriteHandle_SetActiveFlag(sprite, 1);
@@ -119,7 +118,6 @@ struct LastSecondsDigit {
 clTimDisp::clTimDisp(int layer_)
     : layer(layer_), state(STATE_WAIT), slide(new clFloatCounter), digitScale(new clFloatCounter),
       iconScale(new clFloatCounter), timeLeft(0.0f), mark(0) {
-    int i;
     PreloadResource(RES_TIME_ICON);
     PreloadResource(RES_TIME_ICON_LAST);
     PreloadResource(RES_TIME_DIGIT_0);
@@ -130,7 +128,7 @@ clTimDisp::clTimDisp(int layer_)
     {
         ResCtrl rc;
         rc.resId = RES_TIME_ICON;
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             sprites[i] = rc.CreateHandle(layer);
             SpriteHandle_SetActiveFlag(sprites[i], 0);
             SpriteHandle_RecomputeCull(sprites[i]);
@@ -229,7 +227,7 @@ void clTimDisp::Update() {
     {
         float off, x;
         float v = timeLeft;
-        float ds, is;
+        float ds;
         if (v > 6.0f) {
             lastSeconds = 0;
             if (v >= 100.0f) {
@@ -251,7 +249,7 @@ void clTimDisp::Update() {
             off = -slide->Value();
         }
         ds = digitScale->Value();
-        is = iconScale->Value();
+        float is = iconScale->Value();
         {
             int res = RES_TIME_ICON;
             if (lastSeconds) {

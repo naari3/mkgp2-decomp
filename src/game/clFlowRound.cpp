@@ -216,7 +216,7 @@ clFlowRound::clFlowRound() {
         this->slots[i].step = 0;
         this->slots[i].frame = 0;
         this->slots[i].spr = 0;
-        if (RoundIsUnlocked(&g_playerData, i + base)) {
+        if (g_playerData.RoundIsUnlocked(i + base)) {
             this->slots[i].variant = 0;
             this->unlocked++;
         } else if ((unsigned char)first) {
@@ -245,22 +245,22 @@ clFlowRound::clFlowRound() {
     this->mirrorLabelAlpha = 0.0f;
     this->spr28 = new Sprite(0x1C0, 1, 275.0f, 211.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     for (i = 3; i >= 0; i--) {
-        if (RoundIsUnlocked(&g_playerData, base + i) == 1) {
+        if (g_playerData.RoundIsUnlocked(base + i) == 1) {
             this->round = i == 3 ? 3 : i + 1;
             break;
         }
     }
     level = 0;
-    if (RoundIsUnlocked(&g_playerData, this->mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
+    if (g_playerData.RoundIsUnlocked(this->mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
         level = 1;
     }
-    if (RoundCupIsCompleted(&g_playerData, g_ccClass, g_cupId, this->mode == clFlowRound::ROUNDS_URA ? 1 : 0)) {
+    if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, this->mode == clFlowRound::ROUNDS_URA ? 1 : 0)) {
         level = 2;
     }
     this->cupPanel.resId = kCupPanelResIds[g_cupId - 1][level];
     this->cupPanel.Show(1212.0f, 187.0f, 1.0f);
     this->cupPanel.SetColor(-1);
-    if (RoundIsUnlocked(&g_playerData, this->mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
+    if (g_playerData.RoundIsUnlocked(this->mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
         this->sprEC = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
     this->guide = new Sprite(0x1DD, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);

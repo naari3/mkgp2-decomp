@@ -30,7 +30,7 @@
 /* 0x800EBC00..0x800ED010: the tarai and the gold tarai (ITEM_TARAI,
  * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins. Held until used,
  * then thrown (variant != 0: put straight on the road) and homing for 300
- * frames (Item_Tarai_TickActive). The first kart within 30 units and 45
+ * frames (Item_Tarai_Active). The first kart within 30 units and 45
  * degrees of its heading gets it on the head (Item_Tarai_DropOnKart): it
  * rises above the kart, spinning, and drops on it once (three times for
  * the gold one), then slides off and fades; a kart that catches it pulls
@@ -42,7 +42,7 @@ static const Vec sBindRotation = { 1.9198618f, 0.0f, 0.0f };
 /* Defined below. */
 static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state);
 void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state);
-void Item_Tarai_TickActive(ItemObject *item, ItemWorkCommon *state);
+void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state);
 
 /* The tub's end: it falls and tips over (unless it timed out, then it
  * stays put), following the ground's height, its scale easing to 3,
@@ -93,7 +93,7 @@ void Item_Tick_Tarai(ItemObject *item)
         else item->sprite.Init(ITEMMODEL_IT_B_05_GOLD_TARAI);
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
-        Item_Tarai_TickActive(item, state);
+        Item_Tarai_Active(item, state);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
@@ -132,7 +132,7 @@ void Item_Tick_Tarai(ItemObject *item)
  * starts running); thrown, it homes in on karts for 300 frames
  * (17 at 50cc, else 22) and reacts to a kart hit, an item, a push, a wall,
  * falling off the course or the time-out. */
-void Item_Tarai_TickActive(ItemObject *item, ItemWorkCommon *state)
+void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
 {
     Vec bind;
     Vec wall;

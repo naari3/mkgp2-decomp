@@ -38,8 +38,8 @@ static const Vec sHeldRotation = { 0.0f, -0.785398f, 0.0f };
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state);
 static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state);
 static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state);
-void Item_Taru_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub);
-void Item_Taru_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
+void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub);
+void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
 static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state);
 static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state);
 
@@ -57,7 +57,7 @@ void Item_Tick_Taru(ItemObject *item) {
         state->u00.matrixEnabled = 1;
         Item_StartActiveWithPriority(item, 4);
     case ITEM_STATE_ACTIVE:
-        Item_Taru_Tick_HeldAndHoming(item, state);
+        Item_Taru_HeldAndHoming(item, state);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
@@ -74,10 +74,10 @@ void Item_Tick_Taru(ItemObject *item) {
             TaruItem_HitWall(item, state);
             break;
         case ITEM_REACT_FELL:
-            Item_Taru_OnGroundDriftTick(item, state);
+            Item_Taru_OnGroundDrift(item, state);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item_Taru_OnGroundDriftTick(item, state);
+            Item_Taru_OnGroundDrift(item, state);
             break;
         case ITEM_REACT_BLOCKED:
         case 2:
@@ -118,12 +118,12 @@ inline void ItemWorkCommon::StopBarrelRollSE() {
     }
 }
 
-/* Item_Taru_Tick_HeldAndHoming: the barrel item while held on the kart (state
+/* Item_Taru_HeldAndHoming: the barrel item while held on the kart (state
  * 1) and while rolling/homing after launch (state 2). Structural twin of
- * Item_Egg_Tick_HeldAndHoming. sub = self->work (ItemWorkCommon): timers[0]
+ * Item_Egg_HeldAndHoming. sub = self->work (ItemWorkCommon): timers[0]
  * life, timers[1] landing burst, timers[2] track timer, bounces = wall
  * bounces left, rollSeCh = SE 0xbd channel. */
-void Item_Taru_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
+void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
     float groundY;
@@ -291,12 +291,12 @@ void Item_Taru_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* Item_Taru_OnGroundDriftTick: the barrel rolling loose on the ground.  After
+/* Item_Taru_OnGroundDrift: the barrel rolling loose on the ground.  After
  * an optional linger time (none after ITEM_REACT_TIMEOUT) it fades out and
  * hands over to state 3.  Otherwise it falls, accelerates (class-
  * dependent), spins, steers its yaw towards the velocity, bounces off walls
  * and, on landing, tilts with the ground and veers down steep slopes. */
-void Item_Taru_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
+void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     Vec normal;
     int landed;
     float groundY;

@@ -83,8 +83,7 @@ void clFaceRank::Draw() {
         return;
     }
     float sy;
-    float sx;
-    sx = this->scale * (1.4f * g_faceIconScaleX);
+    float sx = this->scale * (1.4f * g_faceIconScaleX);
     sy = this->scale * (1.4f * g_faceIconScaleY);
     unsigned char active = 0;
     if (photo != -1) {
@@ -214,8 +213,8 @@ void clFRnkDisp::Update() {
         }
     }
     float value = slide->Value();
-    float x, y;
-    y = g_faceRankHudPos[hudRow][1];
+    float x;
+    float y = g_faceRankHudPos[hudRow][1];
     x = g_faceRankHudPos[hudRow][0] - value;
     UpdateReaction();
     if (state != STATE_IDLE) {

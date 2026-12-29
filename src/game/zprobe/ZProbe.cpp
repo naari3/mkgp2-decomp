@@ -9,8 +9,7 @@ ZProbe *g_zProbeList;
 #include <dolphin/gx/GXCpu2Efb.h>
 
 extern "C" void ZProbe_SampleAll(void) {
-    ZProbe *p;
-    for (p = g_zProbeList; p != 0; p = p->next) {
+    for (ZProbe *p = g_zProbeList; p != 0; p = p->next) {
         p->z = 0;
         if (p->active) {
             GXPeekZ(p->x, p->y, &p->z);

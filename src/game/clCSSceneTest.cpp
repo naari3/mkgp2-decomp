@@ -166,8 +166,7 @@ public:
         Draw2D_TextF1(layer, 40.0f, 140.0f, "ＣＨＡＲＡ ： %s", Chara_GetName(character, -1));
         Draw2D_TextF1(layer, 40.0f, 164.0f, "ＴＩＴＬＥ ： %d", title);
         Draw2D_TextF1(layer, 40.0f, 188.0f, "ＰＡＲＡＭ ： %d", variant);
-        clRankLog *db;
-        db = teSingleton<clRankLog>::GetInstance();
+        clRankLog *db = teSingleton<clRankLog>::GetInstance();
         if (db) {
             const char *name = db->GetTitleName(title, variant, character, 0);
             Draw2D_TextF1(layer, 40.0f, 236.0f, "称号「 %s 」", name);
@@ -228,7 +227,6 @@ public:
         delete[] table;
     }
     virtual void Update() {
-        stCSItemData *p;
         int next;
         int tier;
         int overlay;
@@ -261,7 +259,7 @@ public:
             else if (next <= 0) item = 0x114;
             else item = next;
         }
-        p = &table[item];
+        stCSItemData *p = &table[item];
         float step = 0.05f;
         if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) step = 1.0f;
         if (editRepeat == 1 || editRepeat == 20) {
@@ -293,7 +291,7 @@ public:
         if (p->rot.z < 0.0f) p->rot.z += 360.0f;
         if (p->rot.z >= 360.0f) p->rot.z -= 360.0f;
         if (!model) {
-            model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 1);
+            model = new clCSModel(ItemRes_GetModelPathByKey(item), 1);
             model->SetScreenScale(0.0f, 1.0f);
         }
         if (model) {

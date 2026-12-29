@@ -132,7 +132,7 @@ AnimEntry g_twinOverlayAnimB[6] = {
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 
 /* Defined below. */
-void Effect_ToonSmoke_Update(DrawEffect *e);
+void Effect_ToonSmoke_Update(DrawEffect *self);
 void Item_CharaPop_Part_Update(ItemObject *self);
 /*
  * PompInkDrip @ 0x800B1670..0x800B1C88.
@@ -341,12 +341,12 @@ void Effect_DebrisArray_DrawForward(DrawEffect *self) {
 /* Effect_RisingTextAndBurst_Spawn: what the bikuri hako shows the kart it hits
  * (Item_BikuriHako, when that kart draws effects): the rising text sprite
  * at the box and the screen burst, then this one-shot effect frees itself. */
-void Effect_RisingTextAndBurst_Spawn(DrawEffect *effect) {
+void Effect_RisingTextAndBurst_Spawn(DrawEffect *self) {
     Vec3_Copy(
         &(ItemObject_AllocFromPool((void (*)(ItemObject *))Item_RisingTextSprite_Update))->position,
-        &effect->pos);
+        &self->pos);
     DrawEffect_SpawnDirect(Effect_ParticleBurst_Update);
-    effect->Free();
+    self->Free();
 }
 
 /* Item_RisingTextSprite_Update (0x800B4804): screen-space text sprite (model
@@ -1573,7 +1573,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
 }
 
 /* Effect type 12: breaks the pop model into its twelve parts. */
-void Effect_CharaPop_SpawnParts(DrawEffect *effect) {
+void Effect_CharaPop_SpawnParts(DrawEffect *self) {
     int i;
 
     for (i = 0; i < 12; i++) {
@@ -1583,7 +1583,7 @@ void Effect_CharaPop_SpawnParts(DrawEffect *effect) {
             Item_CharaPop_Part_Update(obj);
         }
     }
-    effect->Free();
+    self->Free();
 }
 
 static const int celebDelay[17] = {1, 2, 3, 5, 7, 9, 13, 16, 18, 10, 10, 10, 10, 18, 27, 36, 47};
@@ -1599,58 +1599,58 @@ static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128
  * fades. Its per-pop tables are file statics, read from the first static
  * object of .rodata (the speed table) with addi+lwzx. The pop number is the
  * effect's variant and its countdown timers[0]. */
-void Effect_ToonSmoke_Update(DrawEffect *e) {
-    switch (e->state) {
+void Effect_ToonSmoke_Update(DrawEffect *self) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (celebAnim[e->variant] == 0) {
-            e->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE, 0);
+        if (celebAnim[self->variant] == 0) {
+            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE, 0);
         } else {
-            e->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE_S, 0);
+            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE_S, 0);
         }
-        e->work.timers[0] = celebDelay[e->variant] - 1;
-        e->slot.alpha = 1.0f;
-        e->scale = 0.2f;
-        e->slot.visible = 0;
-        e->pos.x += 0.1f * ((float)celebX0[e->variant] - 160.0f);
-        e->pos.y += 0.1f * ((float)celebY0[e->variant] - 120.0f);
-        e->pos.y += 10.0f;
-        e->vel.x =
-            0.1f * ((float)(celebX1[e->variant] - celebX0[e->variant]) / (float)celebDuration[e->variant]);
-        e->vel.y =
-            0.1f * ((float)(celebY1[e->variant] - celebY0[e->variant]) / (float)celebDuration[e->variant]);
-        e->vel.z = 0.0f;
-        ++e->state;
+        self->work.timers[0] = celebDelay[self->variant] - 1;
+        self->slot.alpha = 1.0f;
+        self->scale = 0.2f;
+        self->slot.visible = 0;
+        self->pos.x += 0.1f * ((float)celebX0[self->variant] - 160.0f);
+        self->pos.y += 0.1f * ((float)celebY0[self->variant] - 120.0f);
+        self->pos.y += 10.0f;
+        self->vel.x =
+            0.1f * ((float)(celebX1[self->variant] - celebX0[self->variant]) / (float)celebDuration[self->variant]);
+        self->vel.y =
+            0.1f * ((float)(celebY1[self->variant] - celebY0[self->variant]) / (float)celebDuration[self->variant]);
+        self->vel.z = 0.0f;
+        ++self->state;
     case DRAWEFFECT_STATE_RUN:
-        if (e->work.timers[0]) {
-            --e->work.timers[0];
+        if (self->work.timers[0]) {
+            --self->work.timers[0];
         }
-        if (!e->work.timers[0]) {
-            e->work.timers[0] = celebDuration[e->variant];
-            ++e->state;
+        if (!self->work.timers[0]) {
+            self->work.timers[0] = celebDuration[self->variant];
+            ++self->state;
         }
         break;
     case 2:
-        e->slot.visible = 1;
-        if ((int)(celebDuration[e->variant] - e->work.timers[0]) < 5) {
-            e->scale += 0.2f;
-            if (1.0f < e->scale) {
-                e->scale = 1.0f;
+        self->slot.visible = 1;
+        if ((int)(celebDuration[self->variant] - self->work.timers[0]) < 5) {
+            self->scale += 0.2f;
+            if (1.0f < self->scale) {
+                self->scale = 1.0f;
             }
         } else {
-            e->scale += 0.20000005f / (float)(celebDuration[e->variant] - 5);
-            e->slot.alpha -= 1.0f / (float)(celebDuration[e->variant] - 5);
-            if (e->slot.alpha < 0.0f) {
-                e->slot.alpha = 0.0f;
+            self->scale += 0.20000005f / (float)(celebDuration[self->variant] - 5);
+            self->slot.alpha -= 1.0f / (float)(celebDuration[self->variant] - 5);
+            if (self->slot.alpha < 0.0f) {
+                self->slot.alpha = 0.0f;
             }
         }
-        Vec3_Add_DestFirst(&e->pos, &e->pos, &e->vel);
-        e->slot.SetPositionFromVec(e->pos);
-        e->slot.SetScaleUniform(0.3f * e->scale);
-        if (e->work.timers[0]) {
-            --e->work.timers[0];
+        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+        self->slot.SetPositionFromVec(self->pos);
+        self->slot.SetScaleUniform(0.3f * self->scale);
+        if (self->work.timers[0]) {
+            --self->work.timers[0];
         }
-        if (!e->work.timers[0]) {
-            e->Free();
+        if (!self->work.timers[0]) {
+            self->Free();
         }
         break;
     }
@@ -1761,8 +1761,8 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
 }
 
 /* Fades the whole screen to black over 22 frames, then frees the effect. */
-static void FadeToBlack(DrawEffect *p) {
-    switch (p->state) {
+static void FadeToBlack(DrawEffect *self) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         ResCtrl r;
         r.Clear();
@@ -1770,34 +1770,34 @@ static void FadeToBlack(DrawEffect *p) {
         r.Show(320.0f, 240.0f, 1.0f);
         r.SetSize(640.0f, 480.0f);
         r.SetColor(0);
-        p->work.handle[0] = r.CreateHandle(0);
-        p->work.fade.level = 0.0f;
-        p->work.timers[0] = 22;
-        ++p->state;
+        self->work.handle[0] = r.CreateHandle(0);
+        self->work.fade.level = 0.0f;
+        self->work.timers[0] = 22;
+        ++self->state;
         break;
     }
     case DRAWEFFECT_STATE_RUN: break;
     }
-    if (p->work.timers[0])
-        --p->work.timers[0];
-    if (p->work.timers[0] == 0) {
-        SpriteHandle_Destroy(p->work.handle[0]);
-        p->Free();
+    if (self->work.timers[0])
+        --self->work.timers[0];
+    if (self->work.timers[0] == 0) {
+        SpriteHandle_Destroy(self->work.handle[0]);
+        self->Free();
     } else {
-        p->work.fade.level += 0.05f;
-        if (1.0f < p->work.fade.level) {
-            p->work.fade.level = 1.0f;
+        self->work.fade.level += 0.05f;
+        if (1.0f < self->work.fade.level) {
+            self->work.fade.level = 1.0f;
         }
-        SpriteHandle_SetCornerAlpha(p->work.handle[0], (unsigned char)(int)(255.0f * p->work.fade.level));
-        SpriteHandle_RecomputeCull(p->work.handle[0]);
+        SpriteHandle_SetCornerAlpha(self->work.handle[0], (unsigned char)(int)(255.0f * self->work.fade.level));
+        SpriteHandle_RecomputeCull(self->work.handle[0]);
     }
 }
 
 /* Effect types 15 and 16 (DRAWFX_FADE_TO_BLACK_A / _B): two identical fades. */
-extern "C" void Effect_FadeToBlackA_Update(DrawEffect *p) {
-    FadeToBlack(p);
+extern "C" void Effect_FadeToBlackA_Update(DrawEffect *self) {
+    FadeToBlack(self);
 }
 
-extern "C" void Effect_FadeToBlackB_Update(DrawEffect *p) {
-    FadeToBlack(p);
+extern "C" void Effect_FadeToBlackB_Update(DrawEffect *self) {
+    FadeToBlack(self);
 }

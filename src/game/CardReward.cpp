@@ -64,7 +64,7 @@ static inline void Shuffle(int *out, const int *tbl, int n) {
 extern "C" int g_cardRewardRoundItems[32];
 
 // The reward tables: 0x804EC568..0x804EC754. g_rewardItemLists (further
-// down) is read by CardSnapshot_ResolveCommonItems above.
+// down) is read by CardSnapshot_ResolveCommonItems, also further down.
 extern "C" {
 /* The picks of the last roll, -1 for none. */
 int g_cardRewardCommonItems = -1;
@@ -173,7 +173,7 @@ void CardReward_RollRandomItem(void) {
             rows = specialRows;
             k = 0;
             for (i = 0; i < 4; i++) {
-                if (!PlayerData_HasItem(pd, items[i], 0) &&
+                if (!pd->HasItem(items[i], 0) &&
                     PlayerData_HasReachedRound(pd, 0, rows[i], cols[i]) &&
                     PlayerData_HasReachedRound(pd, 1, rows[i], cols[i])) {
                     list[k++] = items[i];
@@ -186,7 +186,7 @@ void CardReward_RollRandomItem(void) {
     int *ids = new int[n];
     Shuffle(ids, tbl, n);
     for (int i = 0; i < n; i++) {
-        if (!PlayerData_HasItem(pd, ids[i], 0)) {
+        if (!pd->HasItem(ids[i], 0)) {
             result = ids[i];
             break;
         }
@@ -222,7 +222,7 @@ int CardReward_Pick(int cup, int round) {
             result = g_cardRewardRandomItem;
         } else {
             result = (g_cardRewardRoundItems + row * 4)[round];
-            if (PlayerData_HasItem(&g_playerData, result, 0) == 1) {
+            if (g_playerData.HasItem(result, 0) == 1) {
                 result = g_cardRewardRandomItem;
             }
         }
@@ -259,7 +259,7 @@ inline bool PlayerData::HasAllItems() {
         const RewardItemList &l = g_rewardItemLists[k];
         int j = l.count;
         while (j-- > 0) {
-            if (!PlayerData_HasItem(this, l.items[j], 1)) {
+            if (!HasItem(l.items[j], 1)) {
                 return false;
             }
         }
@@ -271,7 +271,7 @@ inline bool PlayerData::HasAllItems() {
 static int CountOwners(PlayerData **snaps, int item) {
     int count = 0;
     for (int j = 0; j < 4; j++) {
-        if (snaps[j] && PlayerData_HasItem(snaps[j], item, 1) == 1) {
+        if (snaps[j] && snaps[j]->HasItem(item, 1) == 1) {
             count++;
         }
     }
@@ -374,14 +374,14 @@ int CardReward_PickForCharacter(int chara) {
     }
     PlayerData *pd = &g_playerData;
     int result = -1;
-    if (!PlayerData_HasItem(pd, ITEM_STAR, 0)) {
+    if (!pd->HasItem(ITEM_STAR, 0)) {
         result = ITEM_STAR;
     }
     if (result < 0) {
         int *ids = new int[5];
         Shuffle(ids, g_cardRewardCharaItems + chara * 5, 5);
         for (int i = 0; i < 5; i++) {
-            if (!PlayerData_HasItem(pd, ids[i], 0)) {
+            if (!pd->HasItem(ids[i], 0)) {
                 result = ids[i];
                 break;
             }
@@ -391,7 +391,7 @@ int CardReward_PickForCharacter(int chara) {
     if (result < 0) {
         int *ids = MakeShuffledItems(g_cardRewardCharaItems, 65);
         for (int i = 0; i < 65; i++) {
-            if (!PlayerData_HasItem(pd, ids[i], 0)) {
+            if (!pd->HasItem(ids[i], 0)) {
                 result = ids[i];
                 break;
             }

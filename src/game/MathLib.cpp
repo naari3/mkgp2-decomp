@@ -40,10 +40,9 @@ static void Vec3_ScaleByDot(Vec *out, const Vec *n, Vec a, Vec b) {
 /* The three rotation matrices. The sines and cosines go in this order. */
 
 static void MathLib_FillX(float rotation[4][4], float angle) {
-    float cosine, sine;
     Matrix4_Identity(rotation);
-    cosine = LUTTrig_CosRad(angle);
-    sine = LUTTrig_SinRad(angle);
+    float cosine = LUTTrig_CosRad(angle);
+    float sine = LUTTrig_SinRad(angle);
     rotation[1][1] = cosine;
     rotation[2][1] = -sine;
     rotation[1][2] = sine;
@@ -51,10 +50,9 @@ static void MathLib_FillX(float rotation[4][4], float angle) {
 }
 
 static void MathLib_FillY(float rotation[4][4], float angle) {
-    float cosine, sine;
     Matrix4_Identity(rotation);
-    cosine = LUTTrig_CosRad(angle);
-    sine = LUTTrig_SinRad(angle);
+    float cosine = LUTTrig_CosRad(angle);
+    float sine = LUTTrig_SinRad(angle);
     rotation[2][2] = cosine;
     rotation[2][0] = sine;
     rotation[0][2] = -sine;
@@ -62,10 +60,9 @@ static void MathLib_FillY(float rotation[4][4], float angle) {
 }
 
 static void MathLib_FillZ(float rotation[4][4], float angle) {
-    float cosine, sine;
     Matrix4_Identity(rotation);
-    cosine = LUTTrig_CosRad(angle);
-    sine = LUTTrig_SinRad(angle);
+    float cosine = LUTTrig_CosRad(angle);
+    float sine = LUTTrig_SinRad(angle);
     rotation[0][0] = cosine;
     rotation[0][1] = sine;
     rotation[1][0] = -sine;
@@ -261,8 +258,7 @@ void Vec3_Lerp(Vec *out, Vec first, Vec second, float t) {
 }
 
 void Matrix4_Copy(float dst[4][4], float src[4][4]) {
-    int i;
-    for (i = 0; i < 16; ++i) {
+    for (int i = 0; i < 16; ++i) {
         dst[0][i] = src[0][i];
     }
 }
@@ -291,11 +287,9 @@ void Matrix4_Identity(Mtx44 matrix) {
 /* Compute into a separate matrix so either input may alias the output. */
 void Matrix4_Multiply(Mtx44 out, Mtx44 left, Mtx44 right) {
     Mtx44 result;
-    int row;
-    int column;
 
-    for (row = 0; row < 4; ++row) {
-        for (column = 0; column < 4; ++column) {
+    for (int row = 0; row < 4; ++row) {
+        for (int column = 0; column < 4; ++column) {
             result[row][column] = left[row][0] * right[0][column] + left[row][1] * right[1][column] +
                                   left[row][2] * right[2][column] + left[row][3] * right[3][column];
         }
@@ -391,14 +385,12 @@ void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]) {
  * is singular. */
 void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
     Mtx44 gjm;
-    int i;
-    int j;
     int k;
     float w;
 
     PSMTX44Copy(src, gjm);
     PSMTX44Identity(inv);
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         float max = 0.0f;
         int swp = i;
 
@@ -419,7 +411,7 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
             }
         }
         w = 1.0f / gjm[i][i];
-        for (j = 0; j < 4; j++) {
+        for (int j = 0; j < 4; j++) {
             gjm[i][j] *= w;
             inv[i][j] *= w;
         }
@@ -428,7 +420,7 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
                 continue;
             }
             w = gjm[k][i];
-            for (j = 0; j < 4; j++) {
+            for (int j = 0; j < 4; j++) {
                 gjm[k][j] -= gjm[i][j] * w;
                 inv[k][j] -= inv[i][j] * w;
             }
@@ -438,10 +430,9 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
 
 void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t) {
     float s = 1.0f - t;
-    int i, j;
 
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
             out[i][j] = t * a[i][j] + s * b[i][j];
         }
     }
@@ -529,10 +520,9 @@ void Mtx_Copy(Mtx dst, const Mtx src) {
 
 void Mtx_Lerp(float out[3][4], float a[3][4], float b[3][4], float t) {
     float s = 1.0f - t;
-    int i, j;
 
-    for (i = 0; i < 3; i++) {
-        for (j = 0; j < 4; j++) {
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 4; j++) {
             out[i][j] = t * a[i][j] + s * b[i][j];
         }
     }

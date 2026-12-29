@@ -35,10 +35,10 @@ unsigned char g_goldShellShardResIds[6] = {
 /* The magnet's rings (KartFx_Kyuusyuu_Update): two swirls (FXMODEL_9SYU_UZU)
  * and two rings (FXMODEL_9SYU_RING) that Effect_Kyuusyuu_FollowItem places each
  * frame; frees them when finished. */
-void Effect_Kyuusyuu_Init(DrawEffect *effect) {
+void Effect_Kyuusyuu_Init(DrawEffect *self) {
     int i, j;
-    DrawEffectWork *group = &effect->work;
-    switch (effect->state) {
+    DrawEffectWork *group = &self->work;
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; ++i) {
             for (j = 0; j < 2; ++j) {
@@ -68,7 +68,7 @@ void Effect_Kyuusyuu_Init(DrawEffect *effect) {
                 }
             }
         }
-        if (effect->variant) {
+        if (self->variant) {
             group->children[4] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[4]) {
                 group->children[4]->slot.BindResourceEx(FXMODEL_9SYU_WIND, 0);
@@ -77,12 +77,12 @@ void Effect_Kyuusyuu_Init(DrawEffect *effect) {
                 group->kyuusyuu.spin = 0.0f;
             }
         }
-        ++effect->state;
+        ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (effect->finished) {
+    if (self->finished) {
         for (i = 0; i < 2; ++i) {
             for (j = 0; j < 2; ++j) {
                 int index = i * 2 + j;
@@ -90,11 +90,11 @@ void Effect_Kyuusyuu_Init(DrawEffect *effect) {
                 group->children[index] = 0;
             }
         }
-        if (effect->variant) {
+        if (self->variant) {
             group->children[4]->Free();
             group->children[4] = 0;
         }
-        effect->Free();
+        self->Free();
     }
 }
 
@@ -189,62 +189,62 @@ void Effect_Kyuusyuu_FollowItem(DrawEffect *effect, Vec position, float scale, f
 
 /* The klaxon's wave (FXMODEL_KLAXON_WAVE) around the item
  * (ItemObject_Klaxon.cpp). */
-void Effect_KlaxonWave_Update(DrawEffect *effect) {
+void Effect_KlaxonWave_Update(DrawEffect *self) {
     float root[4][4];
     float inverse[4][4];
     float matrix[4][4];
-    Mtx_TransposeToMtx44(root, effect->work.driver->GetKartRootMtx());
-    switch (effect->state) {
+    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        effect->slot.BindResource(FXMODEL_KLAXON_WAVE);
-        effect->slot.SetMatrixSourceEnabled(1);
+        self->slot.BindResource(FXMODEL_KLAXON_WAVE);
+        self->slot.SetMatrixSourceEnabled(1);
         Mtx44_Inverse_GaussJordan(inverse, root);
-        Mtx44_TransformVec3(&effect->work.offset, inverse, effect->pos);
-        effect->slot.alpha = 1.0f;
-        effect->work.ramp.t = 0.0f;
-        effect->work.timers[0] = 10;
-        ++effect->state;
+        Mtx44_TransformVec3(&self->work.offset, inverse, self->pos);
+        self->slot.alpha = 1.0f;
+        self->work.ramp.t = 0.0f;
+        self->work.timers[0] = 10;
+        ++self->state;
         break;
     }
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (effect->work.timers[0] == 0) {
-        effect->slot.alpha -= 0.4f;
-        if (effect->slot.alpha < 0.0f) {
-            effect->Free();
+    if (self->work.timers[0] == 0) {
+        self->slot.alpha -= 0.4f;
+        if (self->slot.alpha < 0.0f) {
+            self->Free();
             return;
         }
     }
-    Mtx44_TransformVec3(&effect->pos, root, effect->work.offset);
-    if (ItemObject_GetGroundTypeAt(effect->pos, &effect->pos.y, 0)) {
-        effect->rot.x = Item_ProbeForwardGroundPitch(effect->pos, 0.0f, 10.0f, 0.0f);
-        effect->rot.z = Item_ProbeLateralGroundPitch(effect->pos, 0.0f, 10.0f, 0.0f);
-        effect->pos.y += 5.0f;
+    Mtx44_TransformVec3(&self->pos, root, self->work.offset);
+    if (ItemObject_GetGroundTypeAt(self->pos, &self->pos.y, 0)) {
+        self->rot.x = Item_ProbeForwardGroundPitch(self->pos, 0.0f, 10.0f, 0.0f);
+        self->rot.z = Item_ProbeLateralGroundPitch(self->pos, 0.0f, 10.0f, 0.0f);
+        self->pos.y += 5.0f;
     }
-    effect->work.ramp.t += 0.1f;
-    effect->scale = 45.0f * effect->work.ramp.t;
+    self->work.ramp.t += 0.1f;
+    self->scale = 45.0f * self->work.ramp.t;
     Matrix4_Identity(matrix);
     Matrix4_PreMultiplyRotX(-1.570796f, matrix, matrix);
-    Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
-    Matrix4_PreMultiplyRotZ(effect->rot.z, matrix, matrix);
-    Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
-    Mtx44_Translate(matrix, matrix, effect->pos);
-    Mtx_TransposeFromMtx44(effect->slot.mtx, matrix);
-    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
-    DrawEffect_TickTimers(effect->work.timers);
+    Mtx44_Scale_Uniform(self->scale, matrix, matrix);
+    Matrix4_PreMultiplyRotZ(self->rot.z, matrix, matrix);
+    Matrix4_PreMultiplyRotX(self->rot.x, matrix, matrix);
+    Mtx44_Translate(matrix, matrix, self->pos);
+    Mtx_TransposeFromMtx44(self->slot.mtx, matrix);
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* The Pooka's balloon on a kart (Item_Pooka.cpp): the balloon, the small
  * and large bursts and the explosion (FXMODEL_IT_S_01_POOKA_*). */
-void Effect_PookaBalloon_Update(DrawEffect *effect) {
+void Effect_PookaBalloon_Update(DrawEffect *self) {
     int i;
-    DrawEffectWork *group = &effect->work;
+    DrawEffectWork *group = &self->work;
     Vec root;
     if (group->driver) {
         Mtx44_GetTranslation_RowMajor(&root, group->driver->GetKartRootMtx());
     }
-    switch (effect->state) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 4; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
@@ -265,12 +265,12 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
                 }
             }
         }
-        effect->scale *= 0.8f;
+        self->scale *= 0.8f;
         if (group->driver) {
-            Vec3_Subtract_DestFirst(&group->offset, &effect->pos, &root);
+            Vec3_Subtract_DestFirst(&group->offset, &self->pos, &root);
         }
         group->ramp.t = 0.0f;
-        ++effect->state;
+        ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
@@ -281,26 +281,26 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
             group->children[i]->Free();
             group->children[i] = 0;
         }
-        effect->Free();
+        self->Free();
         return;
     }
     if (group->driver) {
-        Vec3_Add_DestFirst(&effect->pos, &root, &group->offset);
+        Vec3_Add_DestFirst(&self->pos, &root, &group->offset);
     }
-    DrawEffect_HideInFirstPerson(effect, group->driver);
+    DrawEffect_HideInFirstPerson(self, group->driver);
     for (i = 0; i < 4; ++i) {
         if (group->children[i]) {
             switch ((unsigned char)group->children[i]->slot.resource) {
             case 0x68: {
                 float t = group->ramp.t / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
-                    Vec3_Copy(&group->children[i]->pos, &effect->pos);
+                    Vec3_Copy(&group->children[i]->pos, &self->pos);
                     group->children[i]->rot.z = 3.141592f * t;
-                    group->children[i]->scale = t * effect->scale;
+                    group->children[i]->scale = t * self->scale;
                     group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
                     group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
                     group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
-                    group->children[i]->slot.visible = effect->slot.visible;
+                    group->children[i]->slot.visible = self->slot.visible;
                 } else {
                     group->children[i]->slot.visible = 0;
                 }
@@ -309,9 +309,9 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
             case 0x65: {
                 float t = (group->ramp.t - 6.0f) / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
-                    Vec3_Copy(&group->children[i]->pos, &effect->pos);
+                    Vec3_Copy(&group->children[i]->pos, &self->pos);
                     group->children[i]->rot.z = 3.141592f * t;
-                    group->children[i]->scale = effect->scale;
+                    group->children[i]->scale = self->scale;
                     if (t < 0.3f) {
                         group->children[i]->scale *= t / 0.3f;
                     } else {
@@ -320,7 +320,7 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
                     group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
                     group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
                     group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
-                    group->children[i]->slot.visible = effect->slot.visible;
+                    group->children[i]->slot.visible = self->slot.visible;
                 } else {
                     group->children[i]->slot.visible = 0;
                 }
@@ -329,13 +329,13 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
             case 0x66: {
                 float t = (group->ramp.t - 12.0f) / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
-                    Vec3_Copy(&group->children[i]->pos, &effect->pos);
+                    Vec3_Copy(&group->children[i]->pos, &self->pos);
                     group->children[i]->rot.z = 1.570796f * t;
-                    group->children[i]->scale = 1.5f * effect->scale;
+                    group->children[i]->scale = 1.5f * self->scale;
                     group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
                     group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
                     group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
-                    group->children[i]->slot.visible = effect->slot.visible;
+                    group->children[i]->slot.visible = self->slot.visible;
                 } else {
                     group->children[i]->slot.visible = 0;
                 }
@@ -344,14 +344,14 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
             case 0x67: {
                 float t = (group->ramp.t - 12.0f) / 12.0f;
                 if (0.0f <= t && t <= 1.0f) {
-                    Vec3_Copy(&group->children[i]->pos, &effect->pos);
+                    Vec3_Copy(&group->children[i]->pos, &self->pos);
                     group->children[i]->rot.z = 6.283184f * t;
-                    group->children[i]->scale = (0.6f * (1.0f + 2.0f * t)) * effect->scale;
+                    group->children[i]->scale = (0.6f * (1.0f + 2.0f * t)) * self->scale;
                     group->children[i]->slot.alpha = 1.0f - 0.5f * t;
                     group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
                     group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
                     group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
-                    group->children[i]->slot.visible = effect->slot.visible;
+                    group->children[i]->slot.visible = self->slot.visible;
                 } else {
                     group->children[i]->slot.visible = 0;
                 }
@@ -364,10 +364,10 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
 
 /* The star item's rings (FXMODEL_MUTEKI_RING1/2) and spark spray, placed
  * by Effect_MutekiRings_FollowItem (ItemObject_Tick.cpp). */
-void Effect_MutekiRings_Init(DrawEffect *effect) {
-    DrawEffectWork *group = &effect->work;
+void Effect_MutekiRings_Init(DrawEffect *self) {
+    DrawEffectWork *group = &self->work;
     int i;
-    switch (effect->state) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
@@ -382,22 +382,22 @@ void Effect_MutekiRings_Init(DrawEffect *effect) {
         }
         group->children[2] = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         if (group->children[2]) {
-            Vec3_Copy(&group->children[2]->pos, &effect->pos);
+            Vec3_Copy(&group->children[2]->pos, &self->pos);
             group->children[2]->variant = 1;
         }
-        ++effect->state;
+        ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (effect->finished) {
+    if (self->finished) {
         group->children[0]->Free();
         group->children[1]->Free();
         group->children[2]->Free();
         group->children[0] = 0;
         group->children[1] = 0;
         group->children[2] = 0;
-        effect->Free();
+        self->Free();
     }
 }
 
@@ -427,20 +427,20 @@ void Effect_MutekiRings_FollowItem(DrawEffect *effect, Vec position, float scale
 
 /* The glow (FXMODEL_REFRESH_STANDBY) of an item waiting to be used
  * (ItemObject_Tick.cpp). */
-void Effect_RefreshStandby_Init(DrawEffect *effect) {
-    switch (effect->state) {
+void Effect_RefreshStandby_Init(DrawEffect *self) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResource(FXMODEL_REFRESH_STANDBY);
-        effect->slot.SetMatrixSourceEnabled(1);
-        effect->work.turn.yaw = 0.0f;
-        effect->slot.visible = 0;
-        ++effect->state;
+        self->slot.BindResource(FXMODEL_REFRESH_STANDBY);
+        self->slot.SetMatrixSourceEnabled(1);
+        self->work.turn.yaw = 0.0f;
+        self->slot.visible = 0;
+        ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (effect->finished) {
-        effect->Free();
+    if (self->finished) {
+        self->Free();
     }
 }
 
@@ -477,32 +477,32 @@ void Effect_RefreshStandby_FollowItem(DrawEffect *effect, Vec position, float sc
  * Effect_BossGaraga_FollowItem each frame: FXMODEL_TRACTORBEAM_UPDOWN held
  * at a frame of the phase while it is below 1, then FXMODEL_TRACTORBEAM_LOOP
  * playing, on the item's matrix. */
-void Effect_BossGaraga_Update(DrawEffect *effect) {
-    switch (effect->state) {
+void Effect_BossGaraga_Update(DrawEffect *self) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.visible = 0;
-        effect->work.timers[0] = 0;
-        effect->work.flags[0] = -1;
-        ++effect->state;
+        self->slot.visible = 0;
+        self->work.timers[0] = 0;
+        self->work.flags[0] = -1;
+        ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (effect->finished) {
-        if (effect->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(0xC2, effect->work.flags[0]);
-            effect->work.flags[0] = -1;
+    if (self->finished) {
+        if (self->work.flags[0] >= 0) {
+            SoundMgr_StopSE_OrSpecial(0xC2, self->work.flags[0]);
+            self->work.flags[0] = -1;
         }
-        effect->Free();
+        self->Free();
         return;
     }
-    if (effect->work.flags[0] < 0) {
-        effect->work.flags[0] = SoundMgr_FindFreeSEChannel(0xC2);
-        if (effect->work.flags[0] >= 0) {
-            SoundMgr_PlaySE_Positional(0xC2, effect->pos, effect->work.flags[0]);
+    if (self->work.flags[0] < 0) {
+        self->work.flags[0] = SoundMgr_FindFreeSEChannel(0xC2);
+        if (self->work.flags[0] >= 0) {
+            SoundMgr_PlaySE_Positional(0xC2, self->pos, self->work.flags[0]);
         }
     } else {
-        SoundMgr_PlaySE_WithChannel(0xC2, effect->pos, effect->work.flags[0]);
+        SoundMgr_PlaySE_WithChannel(0xC2, self->pos, self->work.flags[0]);
     }
 }
 
@@ -538,10 +538,10 @@ void Effect_BossGaraga_FollowItem(DrawEffect *effect, float matrix[4][4], float 
 
 /* The memai kin's swirl (FXMODEL_GURU2 and FXMODEL_K_GURU2), placed by
  * Effect_GuruSwirl_FollowItem. */
-void Effect_GuruSwirl_Init(DrawEffect *effect) {
-    DrawEffectWork *group = &effect->work;
+void Effect_GuruSwirl_Init(DrawEffect *self) {
+    DrawEffectWork *group = &self->work;
     int i;
-    switch (effect->state) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
@@ -557,17 +557,17 @@ void Effect_GuruSwirl_Init(DrawEffect *effect) {
         group->guruSwirl.fade = 0.0f;
         group->guruSwirl.turn = 0.0f;
         group->flags[0] = 0;
-        ++effect->state;
+        ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (effect->finished) {
+    if (self->finished) {
         group->children[0]->Free();
         group->children[1]->Free();
         group->children[0] = 0;
         group->children[1] = 0;
-        effect->Free();
+        self->Free();
     }
 }
 
@@ -614,22 +614,22 @@ void Effect_GuruSwirl_FollowItem(DrawEffect *effect, Vec position, float scale, 
 
 /* The shield's sphere (variant 0, FXMODEL_IT_G_00_SHILD_SPHERE) or the
  * reflect shield's (variant 1). */
-void Effect_ShieldSphere_Init(DrawEffect *effect) {
-    switch (effect->state) {
+void Effect_ShieldSphere_Init(DrawEffect *self) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (effect->variant == 0) {
-            effect->slot.BindResourceEx(FXMODEL_IT_G_00_SHILD_SPHERE, 0);
+        if (self->variant == 0) {
+            self->slot.BindResourceEx(FXMODEL_IT_G_00_SHILD_SPHERE, 0);
         } else {
-            effect->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD_SPHERE, 0);
+            self->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD_SPHERE, 0);
         }
-        effect->slot.visible = 0;
-        ++effect->state;
+        self->slot.visible = 0;
+        ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (effect->finished) {
-        effect->Free();
+    if (self->finished) {
+        self->Free();
     }
 }
 
@@ -665,10 +665,10 @@ void Effect_ShieldSphere_FollowItem(DrawEffect *effect, Vec position, float scal
 
 /* The uso alarm's two lights (FXMODEL_IT_E_04_USO_ALARM_LIGHT1/2), placed
  * by Effect_UsoAlarmLights_FollowItem while it rings. */
-void Effect_UsoAlarmLights_Init(DrawEffect *effect) {
+void Effect_UsoAlarmLights_Init(DrawEffect *self) {
     int i;
-    DrawEffectWork *group = &effect->work;
-    switch (effect->state) {
+    DrawEffectWork *group = &self->work;
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
@@ -684,16 +684,16 @@ void Effect_UsoAlarmLights_Init(DrawEffect *effect) {
                 group->children[i]->slot.visible = 0;
             }
         }
-        ++effect->state;
+        ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (effect->finished) {
+    if (self->finished) {
         for (i = 0; i < 2; ++i) {
             DrawEffect_FreeAndClear(&group->children[i]);
         }
-        effect->Free();
+        self->Free();
     }
 }
 
@@ -721,135 +721,135 @@ void Effect_UsoAlarmLights_FollowItem(DrawEffect *effect, float matrix[4][4], fl
 /* One of the 15 pieces a green or gold shell breaks into (variant = the
  * shell's item id): falls, spins and fades; with work.driver set it moves
  * relative to that kart. */
-void Effect_ShellShard_Update(DrawEffect *effect) {
-    switch (effect->state) {
+void Effect_ShellShard_Update(DrawEffect *self) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        switch (effect->variant) {
+        switch (self->variant) {
         case ITEM_MIDORI_KOURA:
-            effect->slot.BindResourceEx(g_greenShellShardResIds[Rand_RangeIntMax(4)], 0);
+            self->slot.BindResourceEx(g_greenShellShardResIds[Rand_RangeIntMax(4)], 0);
             break;
         case ITEM_GOLD_KOURA:
-            effect->slot.BindResourceEx(g_goldShellShardResIds[Rand_RangeIntMax(4)], 0);
+            self->slot.BindResourceEx(g_goldShellShardResIds[Rand_RangeIntMax(4)], 0);
             break;
         }
-        effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        effect->work.roll.step = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f);
-        effect->work.timers[0] = Rand_RangeInt(0, 15);
-        if (effect->work.driver) {
+        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->work.roll.step = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f);
+        self->work.timers[0] = Rand_RangeInt(0, 15);
+        if (self->work.driver) {
             Vec root;
-            Mtx44_GetTranslation_RowMajor(&root, effect->work.driver->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&effect->work.offset, &effect->pos, &root);
+            Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
+            Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &root);
         }
-        effect->state = DRAWEFFECT_STATE_RUN;
-        effect->step = 0;
+        self->state = DRAWEFFECT_STATE_RUN;
+        self->step = 0;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (!effect->work.timers[0]) {
-        effect->slot.alpha -= 0.03f;
-        if (effect->slot.alpha < 0.0f) {
-            effect->Free();
+    if (!self->work.timers[0]) {
+        self->slot.alpha -= 0.03f;
+        if (self->slot.alpha < 0.0f) {
+            self->Free();
             return;
         }
     }
-    effect->rot.z = Angle_Wrap(effect->rot.z + effect->work.roll.step);
-    effect->vel.y -= 0.1f;
-    if (!effect->work.driver) {
-        Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
+    self->rot.z = Angle_Wrap(self->rot.z + self->work.roll.step);
+    self->vel.y -= 0.1f;
+    if (!self->work.driver) {
+        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     } else {
         Vec root;
-        Vec3_Add_DestFirst(&effect->work.offset, &effect->work.offset, &effect->vel);
-        Mtx44_GetTranslation_RowMajor(&root, effect->work.driver->GetKartRootMtx());
-        Vec3_Add_DestFirst(&effect->pos, &root, &effect->work.offset);
+        Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+        Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
+        Vec3_Add_DestFirst(&self->pos, &root, &self->work.offset);
     }
-    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
-    effect->slot.SetPositionFromVec(effect->pos);
-    DrawEffect_UpdateSlotRotScale(effect);
-    ItemObject_TickTimers(effect->work.timers);
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    self->slot.SetPositionFromVec(self->pos);
+    DrawEffect_UpdateSlotRotScale(self);
+    ItemObject_TickTimers(self->work.timers);
 }
 
 /* One ink blot of the pump shot (Item_PumpShot.cpp, FXMODEL_INK_*): flung
  * out to the left or right as seen from the camera, then falling. */
-void Effect_InkSplat_Update(DrawEffect *effect) {
-    switch (effect->state) {
+void Effect_InkSplat_Update(DrawEffect *self) {
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         Vec cameraPoint;
         float speed;
         int even;
-        Vec3_Add_DestFirst(&cameraPoint, &g_drawEffectCamera.eye, &effect->vel);
+        Vec3_Add_DestFirst(&cameraPoint, &g_drawEffectCamera.eye, &self->vel);
         Mtx44_TransformVec3(&cameraPoint, g_drawEffectCamera.view, cameraPoint);
         if (0.0f < cameraPoint.x) {
-            effect->work.flags[0] = 0;
+            self->work.flags[0] = 0;
         } else {
-            effect->work.flags[0] = 1;
+            self->work.flags[0] = 1;
         }
         speed = Rand_RangeFloat(0.7f, 1.3f);
-        Vec3_Set(&effect->vel, speed, 0.0f, 0.0f);
-        Vec2_RotateZ(&effect->vel, &effect->vel, 0.017453289f * Rand_RangeFloat(30.0f, 60.0f));
-        if (effect->work.flags[0]) {
-            effect->vel.x *= -1.0f;
+        Vec3_Set(&self->vel, speed, 0.0f, 0.0f);
+        Vec2_RotateZ(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(30.0f, 60.0f));
+        if (self->work.flags[0]) {
+            self->vel.x *= -1.0f;
         }
-        Vec3_Copy(&effect->work.offset, &effect->pos);
-        Vec3_Set(&effect->work.origin, 0.0f, 0.0f, 0.0f);
+        Vec3_Copy(&self->work.offset, &self->pos);
+        Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
         even = ((Rand_RangeIntMax(15) % 2) == 0) ? 1 : 0;
         if (even) {
-            if (!effect->work.flags[0]) {
-                effect->slot.BindResourceEx(FXMODEL_INK_PL, 0);
+            if (!self->work.flags[0]) {
+                self->slot.BindResourceEx(FXMODEL_INK_PL, 0);
             } else {
-                effect->slot.BindResourceEx(FXMODEL_INK_PR, 0);
+                self->slot.BindResourceEx(FXMODEL_INK_PR, 0);
             }
         } else {
-            if (!effect->work.flags[0]) {
-                effect->slot.BindResourceEx(FXMODEL_INK_YL, 0);
+            if (!self->work.flags[0]) {
+                self->slot.BindResourceEx(FXMODEL_INK_YL, 0);
             } else {
-                effect->slot.BindResourceEx(FXMODEL_INK_YR, 0);
+                self->slot.BindResourceEx(FXMODEL_INK_YR, 0);
             }
         }
-        effect->work.scaled.base = 0.4f * Rand_RangeFloat(0.7f, 1.3f);
-        effect->work.scaled.grow = 1.0f;
-        effect->work.timers[0] = 30;
-        if (effect->work.driver) {
-            Mtx44_GetTranslation_RowMajor(&effect->work.kartPos, effect->work.driver->GetKartRootMtx());
+        self->work.scaled.base = 0.4f * Rand_RangeFloat(0.7f, 1.3f);
+        self->work.scaled.grow = 1.0f;
+        self->work.timers[0] = 30;
+        if (self->work.driver) {
+            Mtx44_GetTranslation_RowMajor(&self->work.kartPos, self->work.driver->GetKartRootMtx());
         }
-        ++effect->state;
+        ++self->state;
         break;
     }
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (!effect->work.timers[0]) {
-        effect->work.scaled.grow -= 0.05f;
-        if (effect->work.scaled.grow < 0.0f) {
-            effect->Free();
+    if (!self->work.timers[0]) {
+        self->work.scaled.grow -= 0.05f;
+        if (self->work.scaled.grow < 0.0f) {
+            self->Free();
             return;
         }
     }
-    effect->vel.y += -0.05f;
-    effect->vel.x *= 0.99f;
-    effect->rot.z = atan2f(effect->vel.x, effect->vel.y);
-    if (effect->work.flags[0]) {
-        effect->rot.z = Angle_Wrap(1.570796f + effect->rot.z);
+    self->vel.y += -0.05f;
+    self->vel.x *= 0.99f;
+    self->rot.z = atan2f(self->vel.x, self->vel.y);
+    if (self->work.flags[0]) {
+        self->rot.z = Angle_Wrap(1.570796f + self->rot.z);
     } else {
-        effect->rot.z = Angle_Wrap(effect->rot.z - 1.570796f);
+        self->rot.z = Angle_Wrap(self->rot.z - 1.570796f);
     }
-    Vec3_Add_DestFirst(&effect->work.origin, &effect->work.origin, &effect->vel);
-    if (effect->work.driver) {
+    Vec3_Add_DestFirst(&self->work.origin, &self->work.origin, &self->vel);
+    if (self->work.driver) {
         Vec kartPosition, delta;
-        Mtx44_GetTranslation_RowMajor(&kartPosition, effect->work.driver->GetKartRootMtx());
-        Vec3_Subtract_DestFirst(&delta, &kartPosition, &effect->work.kartPos);
-        Vec3_Add_DestFirst(&effect->work.offset, &effect->work.offset, &delta);
-        Vec3_Copy(&effect->work.kartPos, &kartPosition);
+        Mtx44_GetTranslation_RowMajor(&kartPosition, self->work.driver->GetKartRootMtx());
+        Vec3_Subtract_DestFirst(&delta, &kartPosition, &self->work.kartPos);
+        Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &delta);
+        Vec3_Copy(&self->work.kartPos, &kartPosition);
     }
     {
         Vec worldDelta;
-        Mtx44_TransformVec3(&worldDelta, g_drawEffectCamera.world, effect->work.origin);
+        Mtx44_TransformVec3(&worldDelta, g_drawEffectCamera.world, self->work.origin);
         Vec3_Subtract_DestFirst(&worldDelta, &worldDelta, &g_drawEffectCamera.eye);
-        Vec3_Add_DestFirst(&effect->pos, &effect->work.offset, &worldDelta);
+        Vec3_Add_DestFirst(&self->pos, &self->work.offset, &worldDelta);
     }
-    effect->scale = effect->work.scaled.base * effect->work.scaled.grow;
-    effect->slot.SetPositionFromVec(effect->pos);
-    DrawEffect_UpdateSlotRotScale(effect);
-    DrawEffect_TickTimers(effect->work.timers);
-    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
+    self->scale = self->work.scaled.base * self->work.scaled.grow;
+    self->slot.SetPositionFromVec(self->pos);
+    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_TickTimers(self->work.timers);
+    DrawEffect_HideInFirstPerson(self, self->work.driver);
 }

@@ -67,11 +67,10 @@ void clNormal3D::ReleaseAnimResource()
 
 int lGetJObjList(HSD_JObj* jobj, HSD_JObj** table, int index)
 {
-    HSD_JObj* child;
     if (jobj != 0) {
         table[index++] = jobj;
         if (!(jobj->flags & JOBJ_INSTANCE)) {
-            for (child = jobj->child; child != 0; child = child->next) {
+            for (HSD_JObj *child = jobj->child; child != 0; child = child->next) {
                 index = lGetJObjList(child, table, index);
             }
         }
@@ -137,7 +136,6 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
     AnimRow** rows;
     AnimRow** cursor;
     int i;
-    int flattened;
     if (this->root != 0) return 0;
     this->archive = FileLoader_Open(path);
     if (this->archive == 0) return 0;
@@ -157,7 +155,7 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
     }
     this->count = CountJObjs(this->root, 0);
     this->table = new HSD_JObj*[this->count];
-    flattened = lGetJObjList(this->root, this->table, 0);
+    int flattened = lGetJObjList(this->root, this->table, 0);
     if (flattened != this->count) {
         DebugPrintf("clNormal3D::load::lGetJObjList is over member\n");
         for (;;) {}
@@ -245,14 +243,12 @@ static void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
 
 int clNormal3D::ClearAnimBinding()
 {
-    HSD_JObj *jobj;
-
     if (this->root == 0) {
         return 0;
     }
     this->mtx = 0;
     this->animMtx = 0;
-    jobj = this->boundJoint;
+    HSD_JObj *jobj = this->boundJoint;
     if (jobj != 0) {
         jobj_clear_flags(jobj, 0x03800000);
         HSD_JObjSetMtxDirty(jobj);
@@ -271,21 +267,18 @@ HSD_JObj *clNormal3D::GetRootJObj()
 
 HSD_JObj *clNormal3D::ResolveJointByName(const char *name)
 {
-    HSD_JObj *jobj;
-    AnimRows *model;
     void *archive;
-    HSD_JObj *result;
 
     if (this->root == 0) {
         return 0;
     }
     archive = this->archive->GetCurrent();
-    jobj = this->root;
-    model = jobj == 0 ? 0 : this->sceneData;
+    HSD_JObj *jobj = this->root;
+    AnimRows *model = jobj == 0 ? 0 : this->sceneData;
     if (jobj == 0) {
         jobj = 0;
     }
-    result = HSD_JObjFindByJoint(HSD_ArchiveGetPublicAddress(archive, name), (*model->rows)->descriptor, jobj);
+    HSD_JObj *result = HSD_JObjFindByJoint(HSD_ArchiveGetPublicAddress(archive, name), (*model->rows)->descriptor, jobj);
     if (result == this->root) {
         return 0;
     }
@@ -521,12 +514,10 @@ int clNormal3D::StartAnim(float frame, float speed, float endFrame)
 
 int clNormal3D::CountJObjs(HSD_JObj *jobj, int count)
 {
-    HSD_JObj *child;
-
     if (jobj != 0) {
         count++;
         if (!(jobj->flags & JOBJ_INSTANCE)) {
-            for (child = jobj->child; child != 0; child = child->next) {
+            for (HSD_JObj *child = jobj->child; child != 0; child = child->next) {
                 count = CountJObjs(child, count);
             }
         }
@@ -899,12 +890,10 @@ void clNormal3D::SetColorRGBA(HSD_JObj *model, float r, float g, float b, float 
 
 void clNormal3D::SetFlags(unsigned int flags, HSD_JObj *jobj)
 {
-    HSD_DObj *dobj;
-
     if (jobj == 0) {
         jobj = this->root;
     }
-    for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
+    for (HSD_DObj *dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
         dobj->mobj->rendermode |= flags;
     }
     if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && HSD_JObjGetChild(jobj) != 0) {
@@ -928,8 +917,7 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
         for (; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
             HSD_MObj *mobj = HSD_DObjGetMObj(dobj);
             if (mobj != 0) {
-                HSD_TObj *tobj;
-                for (tobj = HSD_MObjGetTObj(mobj); tobj != 0; tobj = HSD_TObjGetNext(tobj)) {
+                for (HSD_TObj *tobj = HSD_MObjGetTObj(mobj); tobj != 0; tobj = HSD_TObjGetNext(tobj)) {
                     if ((tobj->flags & 0xF) == 0) {
                         PSMTXConcat(m, tobj->mtx, tobj->mtx);
                     }
@@ -943,8 +931,7 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
             TranslateAndMul(x, y, HSD_JObjGetNext(jobj));
         }
     } else {
-        int i;
-        for (i = 0; i < this->count; i++) {
+        for (int i = 0; i < this->count; i++) {
             Mtx m;
             HSD_DObj *dobj = HSD_JObjGetDObj(this->table[i]);
 
@@ -952,8 +939,7 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
             for (; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
                 HSD_MObj *mobj = HSD_DObjGetMObj(dobj);
                 if (mobj != 0) {
-                    HSD_TObj *tobj;
-                    for (tobj = HSD_MObjGetTObj(mobj); tobj != 0; tobj = HSD_TObjGetNext(tobj)) {
+                    for (HSD_TObj *tobj = HSD_MObjGetTObj(mobj); tobj != 0; tobj = HSD_TObjGetNext(tobj)) {
                         if ((tobj->flags & 0xF) == 0) {
                             PSMTXConcat(m, tobj->mtx, tobj->mtx);
                         }

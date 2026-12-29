@@ -219,9 +219,8 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
 /* Six item ids have no voice line. */
 unsigned char KartAudioChannel::IsVoicedItem(int id) {
     const int *p = kUnvoicedItems;
-    int i;
 
-    for (i = 0; i < 6; i++, p++) {
+    for (int i = 0; i < 6; i++, p++) {
         if (id == *p) {
             return 0;
         }
@@ -371,13 +370,8 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
  * at the kart when the channel has a source and is not muted). */
 void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
 {
-    unsigned int type0;
-    unsigned int type1;
     int idx0;
     int idx1;
-    int i;
-    int idx;
-    int se;
     SoundSource *src;
 
     if (this->enabled == 0) {
@@ -387,24 +381,24 @@ void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
         ground0 = 0;
         ground1 = 0;
     }
-    type0 = Terrain_ApplyCup2FlagPatch(ground0);
-    type1 = Terrain_ApplyCup2FlagPatch(ground1);
+    unsigned int type0 = Terrain_ApplyCup2FlagPatch(ground0);
+    unsigned int type1 = Terrain_ApplyCup2FlagPatch(ground1);
 
     idx0 = 12;
     idx1 = 12;
-    for (i = 0; i < 13; i++) {
+    for (int i = 0; i < 13; i++) {
         if (type0 == kSurfaceSeTable[i].ground) {
             idx0 = i;
             break;
         }
     }
-    for (i = 0; i < 13; i++) {
+    for (int i = 0; i < 13; i++) {
         if (type1 == kSurfaceSeTable[i].ground) {
             idx1 = i;
             break;
         }
     }
-    idx = (idx0 < idx1) ? idx0 : idx1;
+    int idx = (idx0 < idx1) ? idx0 : idx1;
 
     if (this->surfaceSE == kSurfaceSeTable[idx].se) {
         return;
@@ -413,7 +407,7 @@ void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
         SoundMgr_Stop(this->surfaceSE | ((this->channel & 0xf) << 27));
     }
     this->surfaceSE = kSurfaceSeTable[idx].se;
-    se = this->surfaceSE;
+    int se = this->surfaceSE;
     if (se >= 0) {
         PlaySE(se);
     }

@@ -149,11 +149,10 @@ static void ScreenTexturedMaterial() {
 /* One 640x480 quad of colour (r, g, b, a) over the screen. */
 static void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    float y1, x1, y0, x0;
-    x0 = -320.0f;
-    y0 = -240.0f;
-    x1 = 320.0f;
-    y1 = 240.0f;
+    float x0 = -320.0f;
+    float y0 = -240.0f;
+    float x1 = 320.0f;
+    float y1 = 240.0f;
     GXPosition2f32(x0, y0);
     GXColor4u8(r, g, b, a);
     GXPosition2f32(x1, y0);
@@ -296,8 +295,8 @@ void TransitionRouletteInit::DrawCarAndQuad(float fade, float angle) {
     ScreenProjection(projection);
     RouletteQuadCamera(view, 1.5707963705062866);
     ScreenFlatMaterial(GX_BL_ONE);
-    unsigned int a, b, g, r;
-    r = (int)Saturate<float>(0.0f, 0.0f, 255.0f);
+    unsigned int a, b, g;
+    unsigned int r = (int)Saturate<float>(0.0f, 0.0f, 255.0f);
     c = 255.0f * alpha;
     g = (int)Saturate<float>(c, 0.0f, 255.0f);
     b = (int)Saturate<float>(c, 0.0f, 255.0f);
@@ -380,8 +379,7 @@ void clScreenEffect::RenderPass(int pass) {
     case SCREENFX_NONE:
         break;
     case SCREENFX_FADE: {
-        TransitionFade *payload;
-        payload = fade.get();
+        TransitionFade *payload = fade.get();
         if (payload->delay <= 0.0f && payload->remaining <= 0.0f) {
             break;
         }
@@ -402,13 +400,12 @@ void clScreenEffect::RenderPass(int pass) {
         ScreenVertexFormat(true);
         fadeAlpha = (int)Saturate<float>(200.0f * payload->remaining, 0.0f, 200.0f);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-        float y1, t1, x1, t0, y0, x0;
-        x0 = -320.0f;
-        y0 = -240.0f;
-        t0 = 0.0f;
-        x1 = 320.0f;
-        t1 = 1.0f;
-        y1 = 240.0f;
+        float x0 = -320.0f;
+        float y0 = -240.0f;
+        float t0 = 0.0f;
+        float x1 = 320.0f;
+        float t1 = 1.0f;
+        float y1 = 240.0f;
         GXPosition2f32(x0, y0);
         GXColor4u8(255, 255, 255, fadeAlpha);
         GXTexCoord2f32(t0, t0);
@@ -425,8 +422,7 @@ void clScreenEffect::RenderPass(int pass) {
         break;
     }
     case SCREENFX_IRIS: {
-        TransitionIris *payload;
-        payload = iris.get();
+        TransitionIris *payload = iris.get();
         if (payload->remaining <= 0.0f && payload->closing == 1) {
             break;
         }
@@ -455,8 +451,7 @@ void clScreenEffect::RenderPass(int pass) {
         break;
     }
     case SCREENFX_FLASH: {
-        TransitionFlash *payload;
-        payload = flash.get();
+        TransitionFlash *payload = flash.get();
         if (!payload->active) {
             break;
         }
@@ -492,8 +487,7 @@ void clScreenEffect::RenderPass(int pass) {
         break;
     }
     case SCREENFX_QUAD: {
-        TransitionQuad *payload;
-        payload = quad.get();
+        TransitionQuad *payload = quad.get();
         if (!payload->active) {
             break;
         }

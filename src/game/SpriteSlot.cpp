@@ -68,13 +68,12 @@ void SpriteSlot::InitBillboard(unsigned char modelIndex) {
 /* Advance the frame through the animation row and show it. ASSUMED as a
  * function of its own: TickAnim tests the object twice. */
 void SpriteSlot::AdvanceFrame() {
-    SpriteAnimEntry *e;
     float len;
 
     if (this->object == 0) {
         return;
     }
-    e = GetAnim();
+    SpriteAnimEntry *e = GetAnim();
     switch (this->state) {
     case SPRITE_ANIM_PLAYING:
         this->frame += this->speed;
@@ -264,18 +263,16 @@ void SpriteSlot::BuildJoint12EulerTransform(KartDriver *driver, Vec offset, Vec 
 
 /* The world position of the holder's joint `name`; 0 when it has none. */
 int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name) {
-    HSD_JObj *jobj;
-    struct clNormal3D *model;
     float(*mtx)[4];
 
     if (holder == 0) {
         return 0;
     }
-    model = holder->object;
+    struct clNormal3D *model = holder->object;
     if (model == 0) {
         return 0;
     }
-    jobj = model->ResolveJointByName(name);
+    HSD_JObj *jobj = model->ResolveJointByName(name);
     if (jobj == 0) {
         return 0;
     }
@@ -335,13 +332,11 @@ void JointByName_GetMatrix(Mtx dst, SpriteSlot *holder, const char *name) {
  * a sprite slot, clamp the requested frame to the animation's end, and push
  * the resulting frame to the model. */
 void SpriteSlot::SetAnim(signed char anim, float frame) {
-    float t;
-
     if (this->object == 0) {
         return;
     }
     this->anim = anim;
-    t = frame + g_itemDescriptorTable[this->modelIndex].anims[this->anim].start;
+    float t = frame + g_itemDescriptorTable[this->modelIndex].anims[this->anim].start;
     if (g_itemDescriptorTable[this->modelIndex].anims[this->anim].end < t) {
         t = g_itemDescriptorTable[this->modelIndex].anims[this->anim].end;
     }

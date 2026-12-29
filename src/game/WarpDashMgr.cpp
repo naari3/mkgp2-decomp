@@ -192,8 +192,7 @@ void WarpDashMgr_Cleanup();
  * vector, the axis PlaneDistance measures along) and the unit exit
  * direction from exitPos to exitAim. */
 WarpZone::WarpZone(const WarpNode *n) : node(n) {
-    int i;
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         int j = (i + 1) % 4;
         edge[i].x = node->corner[j].x - node->corner[i].x;
         edge[i].y = node->corner[j].y - node->corner[i].y;
@@ -232,15 +231,13 @@ void clWarpAutoRun::OnEnter(float x, float y, float z, float yaw, float vx, floa
 /* The auto-run's velocity for this frame: one unit more along yawTarget,
  * capped at length 100, and the current heading. 0 when no zone is set. */
 int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
-    WarpDashMgr *mgr;
     int zone;
-    float len;
 
     zone = this->zone;
     if (zone == -1) {
         return 0;
     }
-    mgr = WarpDashMgr_GetInstance(this->mgrId);
+    WarpDashMgr *mgr = WarpDashMgr_GetInstance(this->mgrId);
     if (mgr != 0) {
         this->vel.x += sinf(0.017453292519943295 * this->yawTarget);
         this->vel.z += cosf(0.017453292519943295 * this->yawTarget);
@@ -248,7 +245,7 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
         DebugPrintf("error clWarpAutoRun::getParam %d\n", zone);
         return 0;
     }
-    len = this->vel.Length();
+    float len = this->vel.Length();
     if (len > 100.0f) {
         this->vel.Scale(100.0f / len);
     }
@@ -263,11 +260,8 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
  * `yaw` 5% of the way to the dash zone's exit yaw per frame. Returns the
  * WARPRUN_* state (ENDED on the frame driving stops). */
 int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
-    WarpDashMgr *mgr;
-    float angle;
-    float diff;
     float step;
-    mgr = WarpDashMgr_GetInstance(this->mgrId);
+    WarpDashMgr *mgr = WarpDashMgr_GetInstance(this->mgrId);
     if (mgr == 0 || this->timer <= 0.0f || this->zone == -1) {
         this->vel.Set(0.0f, 0.0f, 0.0f);
         if (this->state == WARPRUN_DRIVING) {
@@ -280,7 +274,7 @@ int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
     this->timer -= 0.016666668f;
     mgr->GetDashYaw(this->zone, &this->yaw);
     this->yawTarget = this->yaw;
-    angle = yaw;
+    float angle = yaw;
     if (angle > 0.0f) {
         while (angle >= 360.0f) {
             angle -= 360.0f;
@@ -290,7 +284,7 @@ int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
             angle += 360.0f;
         }
     }
-    diff = this->yaw - angle;
+    float diff = this->yaw - angle;
     if (diff > 180.0f) {
         diff -= 360.0f;
     } else if (diff < -180.0f) {

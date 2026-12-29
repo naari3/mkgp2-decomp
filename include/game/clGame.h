@@ -20,21 +20,21 @@ struct clCamera;
 
 extern "C" {
 
-struct CharacterData *GetCharacterDataEntry(int id);
+struct CharacterData *GetCharacterDataEntry(int i);
 const char *GetCollisionFilename(void);
 struct SpawnRow *GetCourseItemBoxes(void);
 struct clCamera *GetCourseScene3D(void);
 float GetCourseStartYaw(void);
 int GetDisplayBufferIndex(void);
 void *GetDisplayContext(int);
-struct KartModelFiles *GetKartModelNameEntry(int chara, int variant);
-int GetKartSlotCharId(int slot);
-struct KartDriver *RaceSlot_GetDriverPtr(int slot);
-int RaceSlot_SetDriverPtr(int slot, struct KartDriver *driver);
+struct KartModelFiles *GetKartModelNameEntry(int chara, int kart);
+int GetKartSlotCharId(int i);
+struct KartDriver *RaceSlot_GetDriverPtr(int i);
+int RaceSlot_SetDriverPtr(int i, struct KartDriver *driver);
 int GetKartStartSlot(int);
 struct clCarObject *GetPlayerCarObject(void);
 struct RaceContextArray *GetRaceContextPtr(void);
-int GetStartPosition(int idx, float *x, float *y, float *z);
+int GetStartPosition(int i, float *x, float *y, float *z);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char IsRaceStarted(void);
 int IsTimerModeEnabled(void);
@@ -43,8 +43,8 @@ unsigned char NameCheck_CardName(const unsigned short *name);
 void PlayerData_ResetForFlow(void);
 void ProcessSystemTick(const char *msg);
 void RaceFlow_ResetState_FullColdInit(void);
-int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
-void RaceResult_StoreLatest(int charId, int pos, float best, float total);
+int RaceResult_InsertSortedRank(int charId, int pos, float score, float time);
+void RaceResult_StoreLatest(int charId, int pos, float score, float time);
 float GetCourseFarPlane(void);
 int RaceSlot_GetDriverId(int);
 int RaceSlot_InitSlot(int, int, int, int, int);
@@ -57,15 +57,15 @@ int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int charac
 struct RankSlot *RankSlot_GetByIndex(int i);
 void SetCardUse(unsigned char v);
 int SetCourseParams(int cup, int longRound, int variant, int reverse);
-void SetCourseScene3D(struct clCamera *scene);
+void SetCourseScene3D(struct clCamera *p);
 void SetKartVariant(int);
 int PcbRole_PromoteToClientConfirmed(void);
 void SetLocalPcbRole(int role);
-void SetPlayerCarObject(struct clCarObject *car);
+void SetPlayerCarObject(struct clCarObject *p);
 void SetRaceResultLatestPtr(void *p);
-void SetReverseRoundFlag(int on);
+void SetReverseRoundFlag(int v);
 void SetSyncTarget(int);
-int SetTimerModeEnabled(int enable);
+int SetTimerModeEnabled(int v);
 int RaceSlot_FillRandomCpus(int, int, int);
 
 }

@@ -30,12 +30,12 @@ void Effect_RallyXSmokeSpawner4Wheel_Update(DrawEffect *self);
 void Effect_OnchiSoundWave_FollowItem(DrawEffect *self, Vec origin, float speed, float alpha);
 void Effect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]);
 void Effect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], float alpha);
-void Effect_TipSparkBurst_Update(DrawEffect *effect);
-void Effect_ExplosionCompound_Update(DrawEffect *effect);
-void Effect_Kansyakudama_Update(DrawEffect *effect);
-void Effect_BazookaBlast_Update(DrawEffect *effect);
-void Effect_ThunderUp_Init(DrawEffect *effect);
-void Effect_RainOrSnow_Init(DrawEffect *effect);
+void Effect_TipSparkBurst_Update(DrawEffect *self);
+void Effect_ExplosionCompound_Update(DrawEffect *self);
+void Effect_Kansyakudama_Update(DrawEffect *self);
+void Effect_BazookaBlast_Update(DrawEffect *self);
+void Effect_ThunderUp_Init(DrawEffect *self);
+void Effect_RainOrSnow_Init(DrawEffect *self);
 void Effect_ThunderUp_FollowItem(DrawEffect *self, Vec pos, float scale, float alpha);
 void Effect_RainOrSnow_FollowItem(DrawEffect *self, Vec position, float scale, float alpha);
 

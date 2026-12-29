@@ -609,10 +609,8 @@ static const char *TitleStr(int title) {
 static int CurrentNameScore(void) {
     int j;
     int k;
-    int score;
-    long i;
-    score = 0;
-    for (i = 0; i < 2; i++) {
+    int score = 0;
+    for (long i = 0; i < 2; i++) {
         for (j = 1; j < 9; j++) {
             for (k = 0; k < 8; k++) {
                 if (PlayerData_HasReachedRound(&g_playerData, i, j, k) == 1) {
@@ -623,10 +621,9 @@ static int CurrentNameScore(void) {
     }
     {
         int cup;
-        int variant;
 
         for (cup = CUP_MR; cup < CUP_MR_CHALLENGE; cup++) {
-            for (variant = 0; variant < 2; variant++) {
+            for (int variant = 0; variant < 2; variant++) {
                 if (g_playerData.IsCupCleared150(cup, variant) == 1) {
                     score += 4;
                 }
@@ -643,9 +640,7 @@ static int CurrentPlayerNameId(int chara) {
 
 /* not called, but removing it changes the build (tried 12-27) */
 static int CupSlot(int cup) {
-    int i;
-
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (cup == g_cupSlotOrder[i]) {
             return i;
         }
@@ -659,7 +654,6 @@ static int CupSlot(int cup) {
 /* not called, but removing it changes the build (tried 12-27) */
 static int TargetScore(void) {
     int t;
-    int n;
 
     if (g_gameMode == GAMEMODE_GP) {
         t = g_targetCups[g_cupId][g_ccClass][g_longRoundFlag].score;
@@ -670,7 +664,7 @@ static int TargetScore(void) {
     } else {
         t = 0;
     }
-    n = clItemboxCheck_Get() != 0 ? clItemboxCheck_Get()->count : 0;
+    int n = clItemboxCheck_Get() != 0 ? clItemboxCheck_Get()->count : 0;
     return t * n;
 }
 
@@ -756,7 +750,6 @@ void DetermineTitle(unsigned char mode) {
     TitleCheckFn *checks = 0;
     int count = 0;
     TitleCheckFn pre = 0;
-    int i;
 
     if (g_backupData.options.region == 2 || (g_backupData.options.region == 1 && g_backupData.options.cardRw == 0)) {
         SetTitle(0, 0);
@@ -803,7 +796,7 @@ void DetermineTitle(unsigned char mode) {
     }
     DebugPrintf("Extra TitleID is %d", g_stagingTitleId);
     if (checks != 0 && !skip) {
-        for (i = 0; i < count; i++) {
+        for (int i = 0; i < count; i++) {
             if (checks[i]() == 1 && g_stagingTitleId > 0) {
                 g_stagingTitleId += 0x2D;
                 if (g_stagingTitleId != g_playerData.title || g_stagingTitleId == 0x42) {
@@ -849,9 +842,6 @@ const char *clRankLog::GetTitleNameGlobal() {
 /* A title's text in g_titleTextBuf, by the entry's type: 0 title + name word,
  * 1 title alone, 2 count + title + name word. */
 const char *clRankLog::GetTitleName(int title, unsigned char count, int unused, int name) {
-    const TitleEntry *entry;
-    const char *tstr;
-
     if (title < 0 || title >= 0xBB) {
         DebugPrintf("TitleID error %d - game/ranklog.cpp Line.719\n", title);
         return "";
@@ -860,8 +850,8 @@ const char *clRankLog::GetTitleName(int title, unsigned char count, int unused, 
         DebugPrintf("NameID error %d - game/ranklog.cpp Line.723\n", name);
         return "";
     }
-    entry = &RankLog_titleEntries[title];
-    tstr = TitleStr(title);
+    const TitleEntry *entry = &RankLog_titleEntries[title];
+    const char *tstr = TitleStr(title);
     switch (entry->type) {
     case 0:
         sprintf(g_titleTextBuf, "%s%s", tstr, NameStr(name));
@@ -1085,11 +1075,9 @@ void clRankLog::OnHit(int slot)
 void clRankLog::OnKartBump(int slot, const KartDriver *a, const KartDriver *b)
 {
     if (IsLocalSlot(slot) == 1) {
-        int ka;
-        int kb;
         g_kartBumps++;
-        ka = a->chara;
-        kb = b->chara;
+        int ka = a->chara;
+        int kb = b->chara;
         if (ka != CHARA_PEACH && ka != CHARA_MSPACMAN && (kb == CHARA_PEACH || kb == CHARA_MSPACMAN)) {
             g_ladyBumps++;
         }
@@ -1214,13 +1202,8 @@ extern "C" {
 void clRankLog::UpdatePerFrame() {
     int coins;
     int rank;
-    clCarObject *car;
-    float speed;
-    float maxSpeed;
-    ZoneTable *zones;
-    clItemboxCheck *boxes;
 
-    car = GetPlayerCarObject();
+    clCarObject *car = GetPlayerCarObject();
     if (car == 0) {
         return;
     }
@@ -1235,8 +1218,8 @@ void clRankLog::UpdatePerFrame() {
     float (*m)[4] = car->GetDriver()->GetKartRootMtx();
     Vec pos = {0.0f, 0.0f, 0.0f};
     Mtx_GetTranslation(&pos, m);
-    speed = car->GetCurrentSpeed();
-    maxSpeed = car->GetMaxSpeedWithBonus();
+    float speed = car->GetCurrentSpeed();
+    float maxSpeed = car->GetMaxSpeedWithBonus();
     if (g_leadChangeFrames == -1) {
         g_rankLogPrevRank = rank;
         g_leadChangeFrames = 0;
@@ -1265,7 +1248,7 @@ void clRankLog::UpdatePerFrame() {
         }
         g_rankLogPrevCoins = coins;
     }
-    zones = ZoneTable_Get();
+    ZoneTable *zones = ZoneTable_Get();
     if (zones != 0) {
         int idx = zones->FindContaining(&pos);
         if (idx >= 0) {
@@ -1278,7 +1261,7 @@ void clRankLog::UpdatePerFrame() {
         }
         g_rankLogPrevZone = idx;
     }
-    boxes = clItemboxCheck_Get();
+    clItemboxCheck *boxes = clItemboxCheck_Get();
     if (boxes != 0 && g_itemboxHitPending != 0) {
         int idx = boxes->FindWithinRadiusXZ(&pos);
         if (idx >= 0 && !(g_itemboxesHitMask & (1 << idx))) {

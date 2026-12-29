@@ -119,10 +119,8 @@ clYokome::~clYokome() {}
  * cancel leaves (-4), bits 0x80/0x40 move down/up. A finished job is
  * destroyed and the ROM cache purged. Times itself for Draw's readout. */
 int clYokome::Update() {
-    InputPlayer *in;
-
     updateStart = OSGetTick();
-    in = GetInputManager()->GetPlayer(0);
+    InputPlayer *in = GetInputManager()->GetPlayer(0);
     if (task == 0) {
         if (in->IsPressed(1) == 1) {
             task = CreateJob(g_yokomeJobs[sel].type);
@@ -152,8 +150,6 @@ void clYokome::Draw() {
     const JobEntry *e;
     int i;
     char buf[0x40];
-    unsigned int runUs;
-    unsigned int drawUs;
 
     drawStart = OSGetTick();
     if (task == 0) {
@@ -167,8 +163,8 @@ void clYokome::Draw() {
         task->Draw();
     }
     drawEnd = OSGetTick();
-    runUs = OSTicksToMicroseconds(updateEnd - updateStart);
-    drawUs = OSTicksToMicroseconds(drawEnd - drawStart);
+    unsigned int runUs = OSTicksToMicroseconds(updateEnd - updateStart);
+    unsigned int drawUs = OSTicksToMicroseconds(drawEnd - drawStart);
     OverlayText_SetColor(4);
     OverlayText(1, 5, 0x1C, "run proc  : %d(us)", runUs);
     OverlayText(1, 5, 0x1D, "draw proc : %d(us)", drawUs);

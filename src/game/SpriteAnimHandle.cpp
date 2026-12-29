@@ -30,21 +30,20 @@ unsigned char VsBonus_IsEnabled(void) {
  * present) and, when linked, from the first cabinet's reader. No card is
  * looked at. */
 unsigned char IsCardPlayAvailable(void) {
-    BackupData *p = &g_backupData;
-    int state = p->options.region;
+    int state = g_backupData.options.region;
 
     if (state == 2) {
         return 0;
     }
     if (state == 1) {
-        if (p->options.cardRw == 0) {
+        if (g_backupData.options.cardRw == 0) {
             return 0;
         }
-        if (p->options.cardRwAvailable == 0) {
+        if (g_backupData.options.cardRwAvailable == 0) {
             return 0;
         }
-        if (p->options.cabinet != 1 && (int)PcbSlot_GetSceneByIndex(0) > 0 && (int)PcbSlot_GetSceneByIndex(0) < 0x35 &&
-            PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw == 0) {
+        if (g_backupData.options.cabinet != 1 && (int)PcbSlot_GetSceneByIndex(0) > 0 &&
+            (int)PcbSlot_GetSceneByIndex(0) < 0x35 && PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw == 0) {
             return 0;
         }
     }
@@ -109,10 +108,8 @@ void SpriteAnimHandle::Reload(int resource) {
 /* Swaps the picture oldParam for newParam on the first key currently
  * showing it, and remembers the new one. */
 void SpriteAnimHandle::SetAnimParamCached(int oldParam, int newParam) {
-    int i;
-
     if (sprite) {
-        for (i = 0; i < 50; i++) {
+        for (int i = 0; i < 50; i++) {
             if (keys[i] == -1) {
                 break;
             }
@@ -127,10 +124,8 @@ void SpriteAnimHandle::SetAnimParamCached(int oldParam, int newParam) {
 
 /* Sets key's picture to param, whatever it shows now. */
 void SpriteAnimHandle::SetKey(int key, int param) {
-    int i;
-
     if (sprite) {
-        for (i = 0; i < 50; i++) {
+        for (int i = 0; i < 50; i++) {
             if (keys[i] == -1) {
                 break;
             }

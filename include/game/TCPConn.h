@@ -8,7 +8,7 @@ extern "C" {
 
 void FreeMediaBuffers();
 void TCPConn_InitBuffers();
-const char *PcbConnStateIdToName(int state_id);
+const char *PcbConnStateIdToName(int state);
 void Timer_Decrement();
 
 unsigned int GlobalTimer_IsRunning();

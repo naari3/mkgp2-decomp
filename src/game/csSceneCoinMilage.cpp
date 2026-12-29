@@ -703,7 +703,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
         CalcEarnedCoins();
     }
     CheckEarnedCoinMilestones(&g_playerData);
-    AddCoinMilage(&g_playerData, GetEarnedCoins());
+    g_playerData.AddCoinMilage(GetEarnedCoins());
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     ItemDisplay_GetOrCreate();
     {
@@ -1736,8 +1736,7 @@ void clCSSceneCoinMilage::StateLines() {
             nodes.push_back((FadeObj *&)lines[3]);
         }
         clGetCoinLine *l;
-        int i;
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             l = lines[i];
             if (l != 0) {
                 l->tracks[3].Set(340.0f, 340.0f, 1.0e39f);
@@ -1832,7 +1831,7 @@ inline void ItemWnd::LoadItem() {
         delete itemModel;
         itemModel = 0;
     }
-    itemModel = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
+    itemModel = new clCSModel(ItemRes_GetModelPathByKey(itemId), 1);
     itemModel->SetScreenScale(0.0f, 1.0f);
     itemModel->SetScreenPos(200.0f, 262.0f);
     itemModel->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);

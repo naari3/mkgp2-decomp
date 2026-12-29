@@ -155,17 +155,15 @@ void clMessageTask::Draw() {
 }
 
 void clMessageTask::Update() {
-    InputPlayer *pl;
     if (done == 1) {
         return;
     }
-    pl = GetInputManager()->GetPlayer(0);
+    InputPlayer *pl = GetInputManager()->GetPlayer(0);
     switch (phase) {
     case 0: {
         float t = (float)timer / 30.0f;
-        unsigned int c;
         sprite->alpha = t;
-        c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
+        unsigned int c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
         message.SetColor(c);
         if (timer >= 30) {
             timer = 0;
@@ -206,7 +204,6 @@ clMessageTask::~clMessageTask() {
 }
 
 void clAccoladeTask::Draw() {
-    int i;
     if (drawPending) {
         platform->Render();
         confetti->Draw();
@@ -215,7 +212,7 @@ void clAccoladeTask::Draw() {
         if (stage >= STAGE_ACCOLADE) {
             sprite->Draw();
         }
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             SpriteHandle_DrawSingleLayer(i);
         }
         HSD_StateInvalidate(-1);
@@ -394,7 +391,6 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
 }
 
 void clStaffrollTask::Update() {
-    int i;
     float a;
     timer += 1.0f;
     if (timer > 150.0f) {
@@ -423,7 +419,7 @@ void clStaffrollTask::Update() {
     flakes->Update();
     {
         float base = 1.2785f * (timer - 20.0f) + -332.0f;
-        for (i = 0;; i++) {
+        for (int i = 0;; i++) {
             const char *text = g_resultMessageRecords[i].text;
             float y;
             if (!text) {
@@ -463,12 +459,11 @@ void clStaffrollTask::Update() {
         fade = 0.0f;
     }
     if (fade >= 0.0f) {
-        unsigned int c;
         if ((fade += 1.0f) > 30.0f) {
             fade = 30.0f;
         }
         DrawScreenFill(0, 0.0f, 0.0f, 0.0f, fade / 30.0f);
-        c = (unsigned char)(int)(255.0f * (fade / 30.0f));
+        unsigned int c = (unsigned char)(int)(255.0f * (fade / 30.0f));
         fadeQuad.SetColor(c);
     }
     if (!drawPending) {
@@ -535,11 +530,10 @@ clStaffrollTask::clStaffrollTask(int cup) {
     fadeQuad.SetSize(640.0f, 480.0f);
     fadeQuad.Show(320.0f, 240.0f, 1.0f);
     fadeQuad.SetColor(0);
-    int i;
-    for (i = 0; i < 13; i++) {
+    for (int i = 0; i < 13; i++) {
         PreloadResource(g_resultFrameAnimBase[half] + i);
     }
-    for (i = 0x1da1; i <= 0x1de9; i++) {
+    for (int i = 0x1da1; i <= 0x1de9; i++) {
         PreloadResource(i);
     }
     if (region == 2) {

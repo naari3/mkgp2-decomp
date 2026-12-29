@@ -42,7 +42,7 @@ struct KartDriver;
 struct Vec;
 
 /* Defined below. */
-void Item_PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work);
+void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork *work);
 static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w);
 void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w);
 
@@ -313,7 +313,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             }
             break;
         case PAKKUN_SNAP:
-            Item_PakkunFlower_ReturnAndAcquireTargetTick(self, w);
+            Item_PakkunFlower_ReturnAndAcquireTarget(self, w);
             break;
         }
         p = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
@@ -437,11 +437,11 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     Item_EaseScale(self, 4.5f);
 }
 
-/* Item_PakkunFlower_ReturnAndAcquireTargetTick: pakkun flower homing state
+/* Item_PakkunFlower_ReturnAndAcquireTarget: pakkun flower homing state
  * machine. State 1 picks the nearest racer within 300 units, state 2 turns
  * toward it (5 deg/frame) until within 100 units or 30 frames, then swings
  * back (10 deg/frame) until the tracker reports the return. */
-void Item_PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work) {
+void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork *work) {
     ItemObject *hand = work->hand;
     float bestDist;
 

@@ -14,20 +14,20 @@ unsigned char PreloadResource(int id);
 int ReleaseResource(int id);
 unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2);
 void SpriteHandlePool_GC(void);
-void SpriteHandle_Destroy(int sprite);
+void SpriteHandle_Destroy(int h);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_DrawSingleLayer(int);
 void SpriteHandle_InitSystem(void);
-void SpriteHandle_RecomputeCull(int sprite);
+void SpriteHandle_RecomputeCull(int h);
 void SpriteHandle_ResetAll(void);
 void ResEntry_ReleaseAll(void);
 void SpriteHandle_TeardownHook(void);
-void SpriteHandle_SetActiveFlag(int sprite, unsigned char active);
-void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
-void SpriteHandle_SetPos(int sprite, float x, float y);
-void SpriteHandle_SetRGB(int sprite, unsigned char r, unsigned char g, unsigned char b);
-void SpriteHandle_SetScale(int sprite, float sx, float sy);
-void SpriteLayer_SetResource(int sprite, int id);
+void SpriteHandle_SetActiveFlag(int h, unsigned char on);
+void SpriteHandle_SetCornerAlpha(int h, unsigned char a);
+void SpriteHandle_SetPos(int h, float x, float y);
+void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char b);
+void SpriteHandle_SetScale(int h, float x, float y);
+void SpriteLayer_SetResource(int h, int id);
 
 }
 

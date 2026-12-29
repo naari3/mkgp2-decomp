@@ -134,15 +134,13 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     SetInterest(&vector);
 
     if (this->mode == CAMERA_ORBIT) {
-        float a;
-        double radians;
         x = -(this->radius * sinf(0.017453292519943295 * this->angle));
         z = this->radius * cosf(0.017453292519943295 * this->angle);
-        a = 280.0f + this->angle;
+        float a = 280.0f + this->angle;
         if (a >= 360.0f) {
             a -= 360.0f;
         }
-        radians = 0.017453292519943295 * a;
+        double radians = 0.017453292519943295 * a;
         this->offsetX = -(13.0f * sinf(radians));
         this->offsetY = y - 5.0f;
         this->offsetZ = 13.0f * cosf(radians);
@@ -180,9 +178,8 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
         float dx = matrix[3] - this->points[1][0];
         float distance = sqrtf(dx * dx + dz * dz);
         if (distance < 100.0f) {
-            int i;
             DebugTextOutput(1, "stLine2 line_no1[] = {\n");
-            for (i = 1; i < this->pointCount; ++i) {
+            for (int i = 1; i < this->pointCount; ++i) {
                 DebugTextOutput(1, "\tLINE1(% 14ff, % 14ff, % 14ff),\n", this->points[i][0],
                                 this->points[i][1], this->points[i][2]);
             }
@@ -212,11 +209,10 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
 
 /* Sets the CObj's view matrix directly (and marks it user-set). */
 int clCamera::SetViewMatrix(float (*matrix)[4]) {
-    HSD_CObj *camera;
     if (this->archive == 0) {
         return 0;
     }
-    camera = this->cobj;
+    HSD_CObj *camera = this->cobj;
     if (camera == 0) {
         __assert("cobj.h", 0x1A2, "cobj");
     }
@@ -300,11 +296,10 @@ void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDep
                             float z) {
     float projection[7];
     float viewport[6];
-    Mtx *matrix;
 
     GXGetProjectionv(projection);
     GXGetViewportv(viewport);
-    matrix = Scene3D_GetView(this);
+    Mtx *matrix = Scene3D_GetView(this);
     GXProject(x, y, z, *matrix, projection, viewport, outX, outY, outDepth);
     Vec point = { 0.0f, 0.0f, 0.0f };
     Vec transformed;

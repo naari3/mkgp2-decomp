@@ -149,8 +149,7 @@ void clRubStar::Update() {
     }
     {
         unsigned char alpha = 255.0f * fader->Value();
-        int i;
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             sprites[i]->SetAlpha(alpha);
             sprites[i]->SetActive(vis);
             sprites[i]->Cull();
@@ -169,8 +168,7 @@ void clRubStar::Update() {
 void clRubStar::Refresh() {
     unsigned char found = 0;
     KartDriver *k;
-    int i;
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         k = RaceSlot_GetDriverPtr(i);
         if (k && k->itemBus->HasFlag(ITEMFX_SUPER_STAR) == 1) {
             found = 1;
@@ -179,23 +177,21 @@ void clRubStar::Refresh() {
     }
     if (!found) {
         if (!hidden && active == 1) {
-            clFloatCounter *f;
             hold = 0;
             hidden = 1;
             kart = 0;
-            f = fader.get();
+            clFloatCounter *f = fader.get();
             f->Set(f->Value(), 0.0f, 10);
             DebugPrintf("Super Star End\n");
         }
     } else if (hold != 1 && kart != k) {
         int slot;
-        unsigned char local;
         const char *tex;
         kart = k;
         active = 1;
         hold = 0;
         hidden = 0;
-        local = 0;
+        unsigned char local = 0;
         slot = kart->slot;
         if (slot != RACESLOT_CPU_KART) {
             int role = PcbSlot_GetByIndex(slot)->hdr.bytes.head.role;

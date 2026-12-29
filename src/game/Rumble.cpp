@@ -66,12 +66,11 @@ inline RumbleState::~RumbleState() {
  */
 int InitRumbleController(int useJvs) {
     RumbleState *p;
-    int i;
     if (g_rumble == 0) {
         p = new RumbleState;
         if (p != 0) {
             p->useJvs = useJvs;
-            for (i = 0; i < 2; i++) {
+            for (int i = 0; i < 2; i++) {
                 p->base[i] = 0;
                 p->out[i] = 0;
                 p->mode[i] = RUMBLE_STEADY;
@@ -98,44 +97,43 @@ extern "C" void DestroyRumbleController(void) {
  * frames, flicker every frame, or steady at its base); a pattern with a
  * duration returns to steady when it runs out (a negative duration never
  * does). */
-static void Rumble_Tick(RumbleState *r) {
-    int ch;
-    for (ch = 0; ch < 2; ++ch) {
-        switch (r->mode[ch]) {
+void RumbleState::Tick() {
+    for (int ch = 0; ch < 2; ++ch) {
+        switch (this->mode[ch]) {
         case RUMBLE_FLASH:
-            r->out[ch] = !r->out[ch];
-            r->mode[ch] = RUMBLE_STEADY;
+            this->out[ch] = !this->out[ch];
+            this->mode[ch] = RUMBLE_STEADY;
             break;
         case RUMBLE_BLINK_SLOW:
-            if (r->timer[ch] % 10 == 0) {
-                r->out[ch] = !r->out[ch];
+            if (this->timer[ch] % 10 == 0) {
+                this->out[ch] = !this->out[ch];
             }
             break;
         case RUMBLE_BLINK_FAST:
-            if (r->timer[ch] % 4 == 0) {
-                r->out[ch] = !r->out[ch];
+            if (this->timer[ch] % 4 == 0) {
+                this->out[ch] = !this->out[ch];
             }
             break;
         case RUMBLE_FLICKER:
-            r->out[ch] = !r->out[ch];
+            this->out[ch] = !this->out[ch];
             break;
         default:
-            r->out[ch] = r->base[ch];
+            this->out[ch] = this->base[ch];
             break;
         }
-        if (r->mode[ch]) {
-            ++r->timer[ch];
-            if (r->duration[ch] >= 0 && r->timer[ch] >= r->duration[ch]) {
-                r->mode[ch] = RUMBLE_STEADY;
+        if (this->mode[ch]) {
+            ++this->timer[ch];
+            if (this->duration[ch] >= 0 && this->timer[ch] >= this->duration[ch]) {
+                this->mode[ch] = RUMBLE_STEADY;
             }
         }
     }
-    r->Apply();
+    this->Apply();
 }
 
 extern "C" void RumbleUpdate(void) {
     if (g_rumble) {
-        Rumble_Tick(g_rumble);
+        g_rumble->Tick();
     }
 }
 

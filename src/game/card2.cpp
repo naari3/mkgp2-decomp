@@ -27,8 +27,8 @@
 
 extern "C" {
 
-static inline void CountPairOnce(PlayerData *p, int a, int b, int &n) {
-    if (p->unlockFlags[a] == 1 && p->unlockFlags[b] == 1) {
+inline void PlayerData::CountPairOnce(int a, int b, int &n) {
+    if (this->unlockFlags[a] == 1 && this->unlockFlags[b] == 1) {
         n--;
     }
 }
@@ -37,12 +37,12 @@ static inline void CountPairOnce(PlayerData *p, int a, int b, int &n) {
  * slots 0x3D/0x3E, 0x3F/0x40, 0x41/0x42, 0x43/0x44 and 0x64/0x65 hold the
  * M and L forms of the hammer, block, special coin, fire ball and the
  * plain and W pikopiko hammer (kItemBaseIdTable). */
-static inline int ExcludePairs(PlayerData *p, int n) {
-    CountPairOnce(p, 0x3D, 0x3E, n);
-    CountPairOnce(p, 0x3F, 0x40, n);
-    CountPairOnce(p, 0x41, 0x42, n);
-    CountPairOnce(p, 0x43, 0x44, n);
-    CountPairOnce(p, 0x64, 0x65, n);
+inline int PlayerData::ExcludePairs(int n) {
+    CountPairOnce(0x3D, 0x3E, n);
+    CountPairOnce(0x3F, 0x40, n);
+    CountPairOnce(0x41, 0x42, n);
+    CountPairOnce(0x43, 0x44, n);
+    CountPairOnce(0x64, 0x65, n);
     return n;
 }
 
@@ -252,7 +252,7 @@ inline int PlayerData::CountUnlocked() {
             n++;
         }
     }
-    return ExcludePairs(this, n);
+    return ExcludePairs(n);
 }
 inline int PlayerData::CheckRemap(const UnlockRemap *r, int id) {
     if (r->baseId == id && extraFlags[r->flagIdx] == 1) {
@@ -376,7 +376,7 @@ inline unsigned char PlayerData::AllCupsCompleteSigned(int cc) {
 
 #include "game/types/UnlockRemap.h"
 
-/* defined further down; -inline deferred inlines it into PlayerData_HasItem */
+/* defined further down; -inline deferred inlines it into PlayerData::HasItem */
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx);
 
 #include "game/ItemAlias.h"
@@ -580,13 +580,13 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
 /* 1 when one of self's unlocked items is id. With aliases another form of
  * the same item counts too (ItemAlias_DestToSource), and the gold shell,
  * tub and banana count as owned with the plain one. */
-unsigned char PlayerData_HasItem(PlayerData *self, int id, unsigned char aliases) {
+unsigned char PlayerData::HasItem(int id, unsigned char aliases) {
     signed char idAlias = 0;
     int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
     int i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
-        if (self->unlockFlags[i] == 1) {
-            int item = PlayerData_ResolveUnlockedIdByIndex(self, i);
+        if (this->unlockFlags[i] == 1) {
+            int item = PlayerData_ResolveUnlockedIdByIndex(this, i);
             unsigned char found = 0;
             if (aliases == 0) {
                 if (id == item) {
@@ -856,7 +856,7 @@ void PlayerData::GrantItem(int id, unsigned char select) {
             }
         }
         after = CountUnlocked();
-        if (before != after && after == ExcludePairs(this, PLAYERDATA_ITEM_COUNT)) {
+        if (before != after && after == ExcludePairs(PLAYERDATA_ITEM_COUNT)) {
             this->allItems = 1;
             PlayStats_OnAllItemsUnlocked_Stub();
         }
@@ -880,11 +880,11 @@ int PlayerData::CountItems() {
             n++;
         }
     }
-    return ExcludePairs(this, n);
+    return ExcludePairs(n);
 }
 
 int PlayerData::GetItemTotal() {
-    return ExcludePairs(this, PLAYERDATA_ITEM_COUNT);
+    return ExcludePairs(PLAYERDATA_ITEM_COUNT);
 }
 
 void PlayerData::IncPlayCount() {
@@ -900,17 +900,17 @@ void PlayerData::SetLastCharacter(int character) {
     this->lastCharacter = character;
 }
 
-void PlayerData_SetLastKart(PlayerData *p, int kart) {
+void PlayerData::SetLastKart(int kart) {
     if (kart < 0 || kart >= 4) {
         kart = 0;
     }
-    p->lastKart = kart;
+    this->lastKart = kart;
 }
 
-void AddCoinMilage(PlayerData *p, int coins) {
-    p->coinMilage += coins;
-    if (p->coinMilage >= 99999) {
-        p->coinMilage = 99999;
+void PlayerData::AddCoinMilage(int coins) {
+    this->coinMilage += coins;
+    if (this->coinMilage >= 99999) {
+        this->coinMilage = 99999;
     }
 }
 
@@ -1149,7 +1149,7 @@ unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish);
 
 extern "C" {
 /* ura: the reverse (URA) side of the cup, rounds 4-7. */
-unsigned char RoundCupIsCompleted(PlayerData *p, int cc, int cup, int ura) {
+unsigned char PlayerData::RoundCupIsCompleted(int cc, int cup, int ura) {
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
@@ -1157,7 +1157,7 @@ unsigned char RoundCupIsCompleted(PlayerData *p, int cc, int cup, int ura) {
         return 0;
     }
     ToCupRankColumn(cup);
-    if (p->cupRank[cc][cup] >= (ura == 0 ? CUPRANK_CLEARED : CUPRANK_URA_CLEARED)) {
+    if (this->cupRank[cc][cup] >= (ura == 0 ? CUPRANK_CLEARED : CUPRANK_URA_CLEARED)) {
         return 1;
     }
     return 0;
@@ -1187,8 +1187,8 @@ unsigned char PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int rou
 }
 
 extern "C" {
-unsigned char RoundIsUnlocked(PlayerData *p, int round) {
-    return PlayerData_HasReachedRound(p, g_ccClass, g_cupId, round);
+unsigned char PlayerData::RoundIsUnlocked(int round) {
+    return PlayerData_HasReachedRound(this, g_ccClass, g_cupId, round);
 }
 
 }
@@ -1443,8 +1443,8 @@ extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *r
                 result = card_unpack(self, pack, publish);
             }
         } else if (self->cardState == CARDVER_LEGACY_1 || self->cardState == CARDVER_LEGACY_0) {
-            CardData_InitDefaults(&legacy, 1);
-            result = card_unpack_legacy_dispatch(&legacy, raw, 0);
+            legacy.InitDefaults(1);
+            result = legacy.Unpack(raw, 0);
             if (result == 0) {
                 DebugPrintf("_gamecard.unpack is failed\n");
             }
@@ -1701,8 +1701,8 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
     }
     this->lastCharacter = card->chara;
     for (int i = 0; i < 60; i++) {
-        int item = Items_ResolveOwnedAlias(card, i);
-        if (Items_PlayerOwnsAnyAlias(card, item, 1) == 1) {
+        int item = card->ResolveOwnedAlias(i);
+        if (card->OwnsAnyAlias(item, 1) == 1) {
             GrantItem(ItemAlias_DestToSource(item, 0), 0);
         }
     }

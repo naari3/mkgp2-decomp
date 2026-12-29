@@ -494,7 +494,6 @@ extern "C" clMrrDisp2 *clMrrDisp2_Create(int layer) { return new clMrrDisp2(laye
 extern "C" void clMrrDisp2_Load(void) {
     int round, cup, mode;
     int *items;
-    int i;
     PreloadResource(RES_CP_FACE_MARIO);
     PreloadResource(RES_CP_MARK_DOWN);
     PreloadResource(0xC2D);
@@ -502,7 +501,7 @@ extern "C" void clMrrDisp2_Load(void) {
     PreloadResource(RES_NAM_TARGET_ALERT);
     PreloadResource(0x1CD6);
     if (g_gameMode != GAMEMODE_TA) {
-        for (i = 0; i < 5; ++i) {
+        for (int i = 0; i < 5; ++i) {
             round = g_roundIndex;
             cup = g_cupId;
             mode = g_gameMode;
@@ -700,8 +699,8 @@ static void LoadRivalResources() {
     ReleaseResource(0x1cd6);
     if (g_gameMode != GAMEMODE_TA) {
         int *p;
-        int mode, cup, round, i;
-        for (i = 0; i < 5; ++i) {
+        int mode, cup, round;
+        for (int i = 0; i < 5; ++i) {
             round = g_roundIndex;
             cup = g_cupId;
             mode = g_gameMode;
@@ -756,8 +755,7 @@ void clMrrDisp2::Update() {
 }
 
 void clMrrDisp2::Draw() {
-    int i;
-    for (i = 0; i < 8; ++i) {
+    for (int i = 0; i < 8; ++i) {
         clMrrFace *face = markers[order[i]];
         if (face) {
             clFaceEffect *display = face->mark;

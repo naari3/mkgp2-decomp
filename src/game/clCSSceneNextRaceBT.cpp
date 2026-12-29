@@ -367,11 +367,9 @@ void clCSSceneNextRaceBT::Update() {
             SetSyncTarget(SYNC_NEXT_RACE);
         }
     }
-    bool pressed;
-    clMenuInput *in;
     float t = PcbSyncTable_LookupValueByState(g_localPcbRole);
-    in = teSingleton<clMenuInput>::GetInstance();
-    pressed = in->held == 1;
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
+    bool pressed = in->held == 1;
     if (state >= STATE_WAIT) {
         if (pressed == 1) {
             ButtonLamp_SetMode(LAMP_FLICKER);

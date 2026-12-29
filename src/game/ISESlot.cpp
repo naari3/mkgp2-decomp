@@ -206,15 +206,12 @@ int ISESlot::SetHomingTarget(KartDriver *target, KartDriver *kart) {
 /* The item chain stands in the function: that makes it long enough (over 30
  * statements) for the compiler to keep it as a call in FrameUpdate. */
 void ISESlot::TimedRemapAndSpawn() {
-    int itemId;
-    int result;
-
     timer += 1.0f;
     if (timer <= 10.0f) {
         return;
     }
-    itemId = typeId;
-    result = itemId;
+    int itemId = typeId;
+    int result = itemId;
     if (itemId == ITEM_TRIPLE_SHELL) {
         result = ITEM_MIDORI_KOURA;
     } else if (itemId == ITEM_TRIPLE_BANANA) {

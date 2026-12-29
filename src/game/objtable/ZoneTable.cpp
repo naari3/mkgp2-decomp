@@ -164,11 +164,10 @@ ZoneTable::ZoneTable() {
 }
 
 int ZoneTable::FindContaining(Vec *pos) {
-    int i;
     if (count == 0) {
         return -1;
     }
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         if (items[i] != 0 && items[i]->Contains(pos)) {
             return i;
         }

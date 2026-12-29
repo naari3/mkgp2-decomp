@@ -25,13 +25,11 @@ extern "C" void SceneFlow_SetPlayDemoActive(unsigned char flag) {
 /* Links the two sentinels to each other: an empty list. Only these
  * helpers touch the list; nothing adds a node between them. */
 void SceneFlow_InitCleanupList() {
-    SceneCleanupNode *first = &g_sceneCleanupHead;
-    SceneCleanupNode *last = &g_sceneCleanupTail;
 
-    first->next = 0;
-    first->prev = last;
-    last->next = first;
-    last->prev = 0;
+    g_sceneCleanupHead.next = 0;
+    g_sceneCleanupHead.prev = &g_sceneCleanupTail;
+    g_sceneCleanupTail.next = &g_sceneCleanupHead;
+    g_sceneCleanupTail.prev = 0;
 }
 
 void SceneFlow_SetCleanupTag(int tag) {

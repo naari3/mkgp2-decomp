@@ -221,10 +221,8 @@ static void KartRender_SetItemSelect(KartDriver *render, ItemSelect *sel) {
  * resources the race can need. The slot getter returns an int; the preload
  * loop narrows it to a byte. */
 clGameSingle::clGameSingle() {
-    int heap;
     float startX;
     float startY;
-    int i;
 
     HSD_RandSeedPtr = &g_raceRandSeed;
     *HSD_RandSeedPtr = g_frameCounter;
@@ -241,7 +239,7 @@ clGameSingle::clGameSingle() {
     ProcessSystemTick("OK clLiveInit()");
     SetResourceLoadingFlag(0);
     SceneLights_Init();
-    heap = HeapStats_DumpForTag("clLightManager::init()", 0);
+    int heap = HeapStats_DumpForTag("clLightManager::init()", 0);
     TransitionEffect_GetOrCreate();
     ClRomTable_ClearPaths();
     heap = HeapStats_DumpForTag("clScreenEffect() & clEffectManager()", heap);
@@ -395,7 +393,7 @@ clGameSingle::clGameSingle() {
     ProcessSystemTick("OK effect_LoadData(EF_KART);");
     PreloadEffectResources(10);
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
-    for (i = 0; i < (g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5); i++) {
+    for (int i = 0; i < (g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5); i++) {
         unsigned char item = g_itemSelects[0]->GetSlotItemId(i);
         if (item != 0) {
             PreloadItemResources(item);
@@ -404,7 +402,7 @@ clGameSingle::clGameSingle() {
     }
     ProcessSystemTick("OK Player Item Model load!");
     GetEnemyParam()->FillItemListIds(GameMode_Get(), CupId_Get(), RoundIndex_Get());
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         int *list = GetEnemyParam()->GetItemList(GameMode_Get(), CupId_Get(), RoundIndex_Get(), i);
         while (*list != -1) {
             PreloadItemResources(*list);
@@ -530,7 +528,6 @@ clGameSingle::~clGameSingle() {
  * scene exits, 2 on INPUT_CANCEL without the menu system, else
  * -2. */
 int clGameSingle::Update() {
-    InputPlayer *pad;
     float accel;
     float steer;
     float brake;
@@ -571,7 +568,7 @@ int clGameSingle::Update() {
         }
     }
 
-    pad = GetInputManager()->GetPlayer(0);
+    InputPlayer *pad = GetInputManager()->GetPlayer(0);
     GetRaceContextPtr()->PerFrameUpdate();
     if (g_raceEnded != 1) {
         unsigned long long now = OSGetTime();
@@ -695,8 +692,6 @@ int clGameSingle::Update() {
 
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
-            clRankLog *stats;
-
             if (g_firstPersonView == 1) {
                 g_carObjects[0]->ToggleFirstPersonView();
             }
@@ -731,7 +726,7 @@ int clGameSingle::Update() {
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             g_raceEndExitTimer++;
-            stats = teSingleton<clRankLog>::GetInstance();
+            clRankLog *stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
                 stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
             }
@@ -772,8 +767,6 @@ int clGameSingle::Update() {
 /* Draws the race: course, signs, CPU karts, items, effects, the player's
  * kart, coins and item boxes, then the HUD. */
 void clGameSingle::Draw() {
-    int i;
-
     if (g_rendererActivated != 1) {
         return;
     }
@@ -797,7 +790,7 @@ void clGameSingle::Draw() {
         AutoDrive_DebugDraw();
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             KartDriver *kart = RaceSlot_GetDriverPtr(i);
             if (kart != 0) {
                 kart->UpdateHomingMarker();

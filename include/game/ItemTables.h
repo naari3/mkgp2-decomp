@@ -6,7 +6,7 @@
 
 extern "C" {
 
-char *ItemRes_LookupByKey_Thunk(int key);
+char *ItemRes_GetModelPathByKey(int key);
 int ItemUnlock_Get(int row, int column);
 int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte);
 const char *Item_GetShortDescription(int item, int variant);

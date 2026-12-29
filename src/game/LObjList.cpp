@@ -32,8 +32,7 @@ HSD_LightDesc g_sceneDefaultLightDesc = {
 };
 
 inline void LObjList::LoadSeparateLights() {
-    int i;
-    for (i = 0; i < LOBJ_LIST_LIGHTS; ++i) {
+    for (int i = 0; i < LOBJ_LIST_LIGHTS; ++i) {
         BuiltinSceneLight *entry = scene->lights[i];
         if (!entry) {
             break;
@@ -47,14 +46,13 @@ inline void LObjList::LoadSeparateLights() {
 /* Loads the scene's lights: chained into one light list from the first, or
  * one by one; and the default scene light once. */
 inline void LObjList::LoadSceneLights(unsigned char chainLights) {
-    int i;
     if (scene->lights) {
         if (chainLights == 1) {
             HSD_LightDesc *prev = scene->lights[0]->desc;
             if (!prev) {
                 return;
             }
-            for (i = 1; scene->lights[i]; ++i) {
+            for (int i = 1; scene->lights[i]; ++i) {
                 prev->next = scene->lights[i]->desc;
                 prev = scene->lights[i]->desc;
             }
@@ -69,9 +67,8 @@ inline void LObjList::LoadSceneLights(unsigned char chainLights) {
 }
 
 LObjList::LObjList(const char* path, unsigned char chainLights) {
-    int i;
     archive = 0;
-    for (i = 0; i < LOBJ_LIST_LIGHTS; ++i) lights[i] = 0;
+    for (int i = 0; i < LOBJ_LIST_LIGHTS; ++i) lights[i] = 0;
     archive = FileLoader_Open(path);
     if (archive) {
         scene = (BuiltinSceneDesc *)HSD_ArchiveGetPublicAddress(archive->GetCurrent(), "scene_data");

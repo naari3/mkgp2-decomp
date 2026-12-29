@@ -51,8 +51,6 @@ union ConfettiColor {
 /* Pieces in the pieces array. */
 enum { CONFETTI_PIECES = 72 };
 ConfettiField::ConfettiField() {
-    int i;
-
     OrthoCam_Acquire();
     PreviewLight_Acquire();
     size = 0.18f;
@@ -61,7 +59,7 @@ ConfettiField::ConfettiField() {
     swaySpeed = 0.1f;
     fallSpeed = 0.05f;
     pieces = new Confetti[CONFETTI_PIECES];
-    for (i = 0; i < CONFETTI_PIECES; i++) {
+    for (int i = 0; i < CONFETTI_PIECES; i++) {
         pieces[i].active = 0;
     }
     timer = 0;
@@ -86,8 +84,6 @@ void ConfettiField::Update() {
     Mtx rot;
     Vec v;
     Vec up;
-    float aspect;
-    float t;
     float tx;
     float bottom;
     float d;
@@ -97,8 +93,6 @@ void ConfettiField::Update() {
     float lo;
     float range;
     float r;
-    int i;
-    CamView *rt;
 
     if (OrthoCam_GetView() == 0) {
         return;
@@ -106,14 +100,14 @@ void ConfettiField::Update() {
     if (PreviewLight_Get() == 0) {
         return;
     }
-    rt = OrthoCam_GetView();
-    aspect = rt->GetAspect();
-    t = tanf(0.5f * rt->GetFov());
+    CamView *rt = OrthoCam_GetView();
+    float aspect = rt->GetAspect();
+    float t = tanf(0.5f * rt->GetFov());
     if (timer != 0) {
         timer--;
     }
     tx = t * aspect;
-    for (i = 0; i < CONFETTI_PIECES; i++) {
+    for (int i = 0; i < CONFETTI_PIECES; i++) {
         if (pieces[i].active) {
             bottom = t * pieces[i].mtx[2][3];
             PSMTXRotRad(rot, 'X', spinSpeed * pieces[i].rot[0]);
@@ -165,7 +159,6 @@ void ConfettiField::Update() {
 void ConfettiField::Draw() {
     Mtx view;
     Mtx m;
-    int i;
     ConfettiColor c;
     float z = 0.0f;
 
@@ -184,7 +177,7 @@ void ConfettiField::Draw() {
     HSD_StateInitDirect(0, 0x40000002);
     HSD_CObjGetViewingMtx(HSD_CObjGetCurrent(), view);
     GXSetCurrentMtx(GX_PNMTX0);
-    for (i = 0; i < CONFETTI_PIECES; i++) {
+    for (int i = 0; i < CONFETTI_PIECES; i++) {
         if (pieces[i].active) {
             PSMTXConcat(view, pieces[i].mtx, m);
             GXLoadPosMtxImm(m, GX_PNMTX0);

@@ -41,8 +41,6 @@ extern "C" {
 
 /* KPPlayerKart::Clear: clears the player kart before its models are loaded. */
 void KPPlayerKart::Clear() {
-    int i;
-
     this->kart = 0;
     this->tireFx = 0;
     this->body = 0;
@@ -52,7 +50,7 @@ void KPPlayerKart::Clear() {
     this->vel.x = 0.0f;
     this->vel.y = 0.0f;
     this->vel.z = 0.0f;
-    for (i = 0; i < 49; i++) {
+    for (int i = 0; i < 49; i++) {
         this->parts[i] = 0;
     }
     this->characterId = -1;
@@ -167,11 +165,10 @@ unsigned char KPPlayerKart::AnimHoldShell() {
  * nothing held. */
 unsigned char KPPlayerKart::AnimThrowShell() {
     int base = this->animBase;
-    int cur;
     if (base == 0) {
         return 0;
     }
-    cur = this->animNext;
+    int cur = this->animNext;
     if (cur == 0) {
         this->animCur = cur + base;
     } else if (cur == -1) {
@@ -194,11 +191,10 @@ unsigned char KPPlayerKart::AnimThrowShell() {
 /* Drops the held shell (time ran out): back to steering, empty hands. */
 int KPPlayerKart::AnimDropShell() {
     int base = this->animBase;
-    int cur;
     if (base == 0) {
         return 0;
     }
-    cur = this->animNext;
+    int cur = this->animNext;
     if (cur == 0) {
         this->animCur = cur + base;
     } else if (cur == -1) {
@@ -222,17 +218,13 @@ int KPPlayerKart::AnimDropShell() {
  * character id, binds them to follow and finds the tire, engine and hand
  * joints. Peach also gets her pony tail (pony.dat). */
 KPPlayerKart::KPPlayerKart(int id, float (*follow)[4]) {
-    KartModelFiles *files;
-    CharacterData *chara;
-    int i;
-
     Clear();
     characterId = id;
     if (characterId < 0 || characterId >= CHARA_COUNT) {
         return;
     }
-    files = GetKartModelNameEntry(characterId, -1);
-    chara = GetCharacterDataEntry(characterId);
+    KartModelFiles *files = GetKartModelNameEntry(characterId, -1);
+    CharacterData *chara = GetCharacterDataEntry(characterId);
     kart = new clNormal3D(files->full, 0);
     body = new clNormal3D(chara->driver_model, 0);
     hand = new clNormal3D(chara->bone_model, 0);
@@ -240,7 +232,7 @@ KPPlayerKart::KPPlayerKart(int id, float (*follow)[4]) {
     kart->SetAnimBinding(follow, 0);
     body->SetAnimBinding(follow, 0);
     body->DriveAnimAndSkin(0.0f, 1.0f, 0);
-    for (i = 0; i < 0x31; i++) {
+    for (int i = 0; i < 0x31; i++) {
         if (chara->anims[i] != 0) {
             parts[i] = new clNormal3D(chara->anims[i], 0);
         } else {
@@ -280,8 +272,6 @@ KPPlayerKart::KPPlayerKart(int id, float (*follow)[4]) {
  * the driver and the part models. */
 KPPlayerKart::~KPPlayerKart()
 {
-    int i;
-
     if (kart != 0) {
         delete kart;
     }
@@ -297,7 +287,7 @@ KPPlayerKart::~KPPlayerKart()
     if (effect != 0) {
         delete effect;
     }
-    for (i = 0; i < 49; i++) {
+    for (int i = 0; i < 49; i++) {
         delete parts[i];
     }
     if (attach != 0) {
@@ -330,10 +320,7 @@ void KPPlayerKart::DriveLean(int set) {
  * the steering poses), shows the hand joint of pose, bobs the engine and
  * body joints and swings the attachment faster with a higher vel. */
 int KPPlayerKart::Update(float target) {
-    float leanFrame;
     float end;
-    float bob;
-    int action;
     int t;
 
     if (this->kart == 0 || this->body == 0) {
@@ -371,8 +358,8 @@ int KPPlayerKart::Update(float target) {
         }
     }
 
-    leanFrame = 30.0f * (2.0f - (1.0f + this->lean));
-    action = this->animNext;
+    float leanFrame = 30.0f * (2.0f - (1.0f + this->lean));
+    int action = this->animNext;
     if (action == KARTANIM_WIN || action == KARTANIM_LOSES) {
         this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[action]);
         this->body->BlendOrCopyTimed(this->hand->GetRootJObj(), this->body->GetRootJObj(), 0.0f, 0);
@@ -471,20 +458,16 @@ int KPPlayerKart::Update(float target) {
     }
 
     this->bobPhase += 98.67f;
-    bob = 0.2f * (this->bobAmp * LUT_Sin12Bit(this->bobPhase));
+    float bob = 0.2f * (this->bobAmp * LUT_Sin12Bit(this->bobPhase));
     HSD_JObjSetTranslateY(this->engine, bob + this->engineY);
     bob = 0.08f * (this->bobAmp * LUT_Sin12Bit(this->bobPhase));
     HSD_JObjSetTranslateY(this->cartBody, bob + this->bodyY);
 
     if (this->attach != 0 && this->attachJoint != 0) {
-        HSD_JObj *joint;
-
         this->attach->Exec();
         if ((int)this->attach->GetAnimFrame() % 30 == 0) {
-            float mag;
-
             t = 0;
-            mag = PSVECMag(&this->vel);
+            float mag = PSVECMag(&this->vel);
             if (mag > 0.6f) {
                 t = 90;
             } else if (mag > 0.4f) {
@@ -494,7 +477,7 @@ int KPPlayerKart::Update(float target) {
             }
             this->attach->StartAnim(t, 1.0f, t + 30);
         }
-        joint = this->attachJoint;
+        HSD_JObj *joint = this->attachJoint;
         HSD_JObjSetupMatrix(joint);
         this->attach->SetAnimBinding(joint->mtx, 0);
         this->attach->Exec();

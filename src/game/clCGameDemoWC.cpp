@@ -58,7 +58,6 @@ inline void clACamera::SetSceneFrame(float frame) {
  * or when INPUT_CANCEL skips the demo, -2 otherwise. */
 int clCGameDemoWC::Update() {
     Vec previous, current, delta, eye, target;
-    float distance;
     HSD_JObj *joint;
     if (this->first) {
         this->first = 0;
@@ -79,7 +78,7 @@ int clCGameDemoWC::Update() {
     PSMTXConcat(joint->mtx, this->matrix, this->matrix);
     Mtx_GetTranslation(&current, this->matrix);
     PSVECSubtract(&current, &previous, &delta);
-    distance = -1.0f * PSVECMag(&delta);
+    float distance = -1.0f * PSVECMag(&delta);
     if (0.0f <= g_demoWCEventFrames[this->event] && g_demoWCEventFrames[this->event] <= this->frame) {
         KartDriver *driver = this->driver;
         switch (g_demoWCEventActions[this->event]) {

@@ -1221,7 +1221,9 @@ inline void Ember::SetPosition(const Vec *position, float velocityZ) {
      * (`vx = sx *= vx;`), 10 with `sx = vx = vx * sx;`.
      * 12-28: 1100 forms with the product or the whole component in a helper
      * (parameters copied, const, by reference, double): 6 again, the product
-     * always takes the velocity's register. */
+     * always takes the velocity's register.
+     * 12-28 23:40Z: 816 forms with a vector class (Vec3c-like members and
+     * small helpers) and const locals: 10 at best. */
     vx = vel.x;
     vx = (float)(vx * sx);
     pos.x = half * vx + position->x;

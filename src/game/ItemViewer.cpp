@@ -257,7 +257,7 @@ void clItemViewer::LoadModel() {
     if (item < 0x9F) {
         stCSItemData *xf = Item_GetDisplayXform(item);
         s = 0.02f * xf->scale;
-        model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 0);
+        model = new clCSModel(ItemRes_GetModelPathByKey(item), 0);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 240.0f);
         model->SetPos(0.02f * xf->pos.x, 0.02f * xf->pos.y, 0.02f * xf->pos.z);

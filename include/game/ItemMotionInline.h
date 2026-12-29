@@ -11,9 +11,9 @@ extern "C" {
 extern enum CcClass g_ccClass;
 void Item_AccelClampVelocity(struct ItemObject *self, float maxSpeed, float increment);
 float Vec3_ToYaw(const Vec *v);
-void Vec3_Set(Vec *out, float x, float y, float z);
+void Vec3_Set(Vec *dst, float x, float y, float z);
 void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
-void ItemTracker_SetTrackPhase(struct ItemObject *self, int phase);
+void ItemTracker_SetTrackPhase(struct ItemObject *self, int enable);
 }
 
 /* Stop the item: zero velocity (Vec3_Set sets a vector). */

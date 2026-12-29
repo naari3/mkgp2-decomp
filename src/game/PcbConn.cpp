@@ -142,20 +142,17 @@ int TCPConn::RecycleIfOver()
  * buffer has no room. */
 int TCPConn::EnqueueMessage(unsigned short type, unsigned short length, const void* source)
 {
-    unsigned short total;
-    TCPMessageHeader* header;
-
     if (mode != TCPCONN_SEND) {
         return 0;
     }
     if (length != 0 && source == 0) {
         return 0;
     }
-    total = length + sizeof(TCPMessageHeader);
+    unsigned short total = length + sizeof(TCPMessageHeader);
     if (total >= bufferSize - sendWritePosition) {
         return 0;
     }
-    header = (TCPMessageHeader*)(buffer + sendWritePosition);
+    TCPMessageHeader *header = (TCPMessageHeader*)(buffer + sendWritePosition);
     header->type = type;
     header->size = total;
     if (length != 0) {
@@ -189,12 +186,10 @@ inline unsigned short *TCPConn::PeekHeader()
  * and payload, and the payload's length; 0 when not receiving or nothing is
  * there. */
 unsigned short TCPConn::PeekRxMessage(unsigned short *out_msgType, unsigned char **out_payload) {
-    unsigned short *msgPtr;
-
     if (mode != TCPCONN_RECV) {
         return 0;
     }
-    msgPtr = PeekHeader();
+    unsigned short *msgPtr = PeekHeader();
     if (msgPtr == (unsigned short *)0) {
         return 0;
     }
@@ -217,14 +212,11 @@ unsigned short TCPConn::PeekRxMessage(unsigned short *out_msgType, unsigned char
  *   u8  payload[msg_size - 4]
  */
 unsigned char TCPConn::ConsumeRxMessage() {
-    unsigned int avail;
-    unsigned short *msgPtr;
-
     if (mode != TCPCONN_RECV) {
         return 0;
     }
-    avail = (recvWritePosition - readPosition) & 0xffff;
-    msgPtr = (unsigned short *)(buffer + readPosition);
+    unsigned int avail = (recvWritePosition - readPosition) & 0xffff;
+    unsigned short *msgPtr = (unsigned short *)(buffer + readPosition);
     if (avail < 4) {
         msgPtr = (unsigned short *)0;
     } else if (avail < msgPtr[1]) {
@@ -259,12 +251,11 @@ static unsigned char TCPConn_SelectReady(int socket, int write)
 {
     unsigned int set[8];
     RecvTimeout timeout = {0, 0};
-    int result;
     unsigned char ready = 0;
     if (socket < 0) return ready;
     memset(set, 0, sizeof(set));
     TCPConn_FdSet(set, socket);
-    result = write ? acSelect(socket + 1, 0, set, 0, &timeout) : acSelect(socket + 1, set, 0, 0, &timeout);
+    int result = write ? acSelect(socket + 1, 0, set, 0, &timeout) : acSelect(socket + 1, set, 0, 0, &timeout);
     if (result < 0) {
         TCPConn_LogError(result, socket, "select");
         ready = 0;
@@ -311,19 +302,16 @@ int TCPConn::PollSend()
 /* Wait for and consume a pending TCP acknowledgement, 0x80086CCC..0x80086D6C. */
 int TCPConn::TryReceiveAck()
 {
-    int tries;
-    int result;
-
     if (sendPending == 0) {
         return 0;
     }
-    tries = 0;
+    int tries = 0;
     while (acPollResponse(socket) != 1) {
         if (++tries > 0x800) {
             return 0;
         }
     }
-    result = acReadResponse(socket);
+    int result = acReadResponse(socket);
     if (result < 0) {
         TCPConn_LogError(result, socket, "send");
         return 0;
@@ -370,10 +358,9 @@ unsigned char TCPConn::PollOpen()
  * failed close is retried, after the 16th close or when not set up. */
 unsigned char TCPConn::PollClose()
 {
-    int result;
     if (active == 0) return 0;
     if (socket < 0) return 1;
-    result = acClosesocket(socket);
+    int result = acClosesocket(socket);
     if (result < 0) {
         TCPConn_LogError(result, socket, "close");
         ++retry;
@@ -432,7 +419,6 @@ unsigned char TCPConn::PollConnect()
  * connection). */
 int TCPConn::PollRecv()
 {
-    int result;
     if (mode != TCPCONN_RECV) return 0;
     if (socket < 0) return 0;
     if (buffer == 0) return 0;
@@ -446,8 +432,8 @@ int TCPConn::PollRecv()
         if (++recvRetries >= 180) state = PCBCONN_CUTTING;
         return 0;
     }
-    result = acRecv(socket, (unsigned int)ioBuffer,
-                    bufferSize - recvWritePosition, 0);
+    int result = acRecv(socket, (unsigned int)ioBuffer,
+                        bufferSize - recvWritePosition, 0);
     recvPending = 1;
     return result;
 }
@@ -458,11 +444,9 @@ int TCPConn::PollRecv()
  * receive was pending. */
 int TCPConn::PollRecvComplete()
 {
-    int received;
-    unsigned short *header;
     if (recvPending == 0) return 0;
     while (acPollResponse(socket) != 1) {}
-    received = acReadResponse(socket);
+    int received = acReadResponse(socket);
     if (received > 0) {
         AcSock_ReadRxBuf((unsigned int)ioBuffer, buffer + recvWritePosition, received);
     }
@@ -474,7 +458,7 @@ int TCPConn::PollRecvComplete()
         recvWritePosition += received;
         recvRetries = -1;
     }
-    header = (unsigned short *)(buffer + recvWritePosition);
+    unsigned short *header = (unsigned short *)(buffer + recvWritePosition);
     header[0] = 0;
     header[1] = 0;
     recvPending = 0;

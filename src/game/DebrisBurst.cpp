@@ -57,18 +57,16 @@ static const DebrisSpawn sDebrisSpawn[DEBRIS_GROUPS] = {
 };
 
 CastleDebris::CastleDebris() {
-    unsigned int g;
-    int i;
     char name[0x100];
 
     model = new clNormal3D("KP_challenge_ashi.dat", 0);
     groups = new DebrisGroup[DEBRIS_GROUPS];
-    for (g = 0; g < DEBRIS_GROUPS; g++) {
+    for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
         sprintf(name, "KP_castle_hontai%02d_joint", g + 1);
         groups[g].root = model->ResolveJointByName(name);
         groups[g].active = 0;
         groups[g].items = new Debris[sDebrisSpawn[g].count];
-        for (i = 0; i < sDebrisSpawn[g].count; i++) {
+        for (int i = 0; i < sDebrisSpawn[g].count; i++) {
             sprintf(name, "KP_castle_hahen_%02d_%02d_joint", g + 1, i);
             groups[g].items[i].jobj = model->ResolveJointByName(name);
             HSD_JObjSetFlags(groups[g].items[i].jobj, JOBJ_HIDDEN);
@@ -79,9 +77,7 @@ CastleDebris::CastleDebris() {
 }
 
 CastleDebris::~CastleDebris() {
-    unsigned int g;
-
-    for (g = 0; g < DEBRIS_GROUPS; g++) {
+    for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
         delete[] groups[g].items;
     }
     delete[] groups;
@@ -90,9 +86,7 @@ CastleDebris::~CastleDebris() {
 }
 
 unsigned char CastleDebris::AllActive() {
-    unsigned int g;
-
-    for (g = 0; g < DEBRIS_GROUPS; g++) {
+    for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
         if (this->groups[g].active == 0) {
             return 0;
         }
@@ -102,9 +96,8 @@ unsigned char CastleDebris::AllActive() {
 
 int CastleDebris::CountActive() {
     int n = 0;
-    unsigned int g;
 
-    for (g = 0; g < DEBRIS_GROUPS; g++) {
+    for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
         if (this->groups[g].active == 1) {
             n++;
         }
@@ -112,11 +105,11 @@ int CastleDebris::CountActive() {
     return n;
 }
 
-static float DebrisBurst_Rand(CastleDebris *self) {
-    if (++self->randIdx >= 64) {
-        self->randIdx = 0;
+float CastleDebris::Rand() {
+    if (++this->randIdx >= 64) {
+        this->randIdx = 0;
     }
-    return g_randTable64[self->randIdx];
+    return g_randTable64[this->randIdx];
 }
 
 /* Bursts the first resting debris group whose spawn point is within
@@ -125,11 +118,9 @@ static float DebrisBurst_Rand(CastleDebris *self) {
  * is near. */
 int CastleDebris::TriggerNear(Vec *at, float radius) {
     unsigned int g;
-    int i;
-    float range;
     Vec d;
 
-    range = 10.0f + radius;
+    float range = 10.0f + radius;
     range *= range;
     for (g = 0; g < DEBRIS_GROUPS; g++) {
         if (!this->groups[g].active) {
@@ -137,13 +128,13 @@ int CastleDebris::TriggerNear(Vec *at, float radius) {
             d.y = 0.0f;
             if (PSVECSquareMag(&d) < range) {
                 HSD_JObjSetFlagsAll(this->groups[g].root, JOBJ_HIDDEN);
-                for (i = 0; i < sDebrisSpawn[g].count; i++) {
+                for (int i = 0; i < sDebrisSpawn[g].count; i++) {
                     HSD_JObjClearFlags(this->groups[g].items[i].jobj, JOBJ_HIDDEN);
                     this->groups[g].items[i].alive = 1;
-                    float angle = 360.0f * DebrisBurst_Rand(this);
-                    float speed = 5.0f * DebrisBurst_Rand(this);
+                    float angle = 360.0f * Rand();
+                    float speed = 5.0f * Rand();
                     this->groups[g].items[i].vel.x = speed * LUT_Sin12Bit(angle);
-                    this->groups[g].items[i].vel.y = speed * LUT_Sin12Bit(90.0f * DebrisBurst_Rand(this));
+                    this->groups[g].items[i].vel.y = speed * LUT_Sin12Bit(90.0f * Rand());
                     this->groups[g].items[i].vel.z = speed * LUT_CosineDeg(angle);
                 }
                 this->groups[g].active = 1;
@@ -155,13 +146,11 @@ int CastleDebris::TriggerNear(Vec *at, float radius) {
 }
 
 void CastleDebris::Update() {
-    unsigned int g;
-    int i;
     Vec pos;
 
-    for (g = 0; g < DEBRIS_GROUPS; g++) {
+    for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
         if (this->groups[g].active) {
-            for (i = 0; i < sDebrisSpawn[g].count; i++) {
+            for (int i = 0; i < sDebrisSpawn[g].count; i++) {
                 if (this->groups[g].items[i].alive) {
                     HSD_JObjGetTranslation(this->groups[g].items[i].jobj, &pos);
                     if (this->groups[g].items[i].vel.y > -10.0f) {

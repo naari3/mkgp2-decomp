@@ -26,12 +26,11 @@ clRBSatellite::clRBSatellite(HSD_JObj *root) : root(root), angle(0.0f) {}
 clRBSatellite::~clRBSatellite() {}
 
 void clRBSatellite::Update() {
-    HSD_JObj *j;
     angle += 0.005f;
     if (angle >= 6.2831855f) {
         angle -= 6.2831855f;
     }
-    for (j = HSD_JObjGetChild(root); j != 0; j = HSD_JObjGetNext(j)) {
+    for (HSD_JObj *j = HSD_JObjGetChild(root); j != 0; j = HSD_JObjGetNext(j)) {
         HSD_JObjSetRotationY(j, angle);
     }
 }

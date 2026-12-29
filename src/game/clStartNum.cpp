@@ -50,7 +50,6 @@ extern "C" void clStartGo_Unload(void) {
 /* "GO!": zooms in, flashes (sprite 1, fading over 5 frames), then grows to
  * twice its size while fading out over 15 frames. */
 void clStartGo::Update() {
-    int i;
     switch (state) {
     case STATE_ZOOM_IN: {
         float s = (float)scale->Value();
@@ -90,7 +89,7 @@ void clStartGo::Update() {
             scale->Set(0, 0, 1);
             fade2->Set(0, 0, 1);
             state = STATE_DONE;
-            for (i = 0; i < 2; i++) {
+            for (int i = 0; i < 2; i++) {
                 SetVisible(i, 0);
             }
         }
@@ -100,7 +99,7 @@ void clStartGo::Update() {
         finishState = 1;
         break;
     }
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         SpriteHandle_RecomputeCull(sprites[i]);
     }
 }
@@ -125,7 +124,6 @@ extern "C" void clStartNum_Unload(void) { ReleaseResource(RES_START_NUMBER_0 + 1
 void clStartNum::Update() {
     float cx = sStartCenter.x;
     float cy = sStartCenter.y;
-    int i;
     switch (state) {
     case STATE_SLIDE_IN: {
         float d = (float)fade->Value();
@@ -169,7 +167,7 @@ void clStartNum::Update() {
         scale->Step();
         if (fade->Done()) {
             state = STATE_DONE;
-            for (i = 0; i < 3; i++) {
+            for (int i = 0; i < 3; i++) {
                 SpriteHandle_SetActiveFlag(sprites[i], 0);
             }
         }
@@ -179,7 +177,7 @@ void clStartNum::Update() {
         finishState = 1;
         break;
     }
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         SpriteHandle_RecomputeCull(sprites[i]);
     }
 }

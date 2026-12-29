@@ -120,7 +120,6 @@ clRBBubble::clRBBubble(clNormal3D *root) {
 }
 
 clRBBubble::~clRBBubble() {
-    int i;
     if (SoundMgr_IsActive(0x38)) {
         SoundMgr_Stop(0x38);
     }
@@ -128,7 +127,7 @@ clRBBubble::~clRBBubble() {
         delete[] emitters;
     }
     if (models != 0) {
-        for (i = 0; i < BUBBLE_SIZES; i++) {
+        for (int i = 0; i < BUBBLE_SIZES; i++) {
             if (models[i] != 0) {
                 delete models[i];
             }
@@ -148,8 +147,7 @@ void clRBBubble::Enable(bool on) {
 }
 
 inline BubbleParticle *clRBBubble::FreeParticle() {
-    int i;
-    for (i = 0; i < BUBBLE_PARTICLES; i++) {
+    for (int i = 0; i < BUBBLE_PARTICLES; i++) {
         if (parts[i].type == BUBBLE_FREE) {
             return &parts[i];
         }
@@ -160,16 +158,14 @@ inline BubbleParticle *clRBBubble::FreeParticle() {
  * out between its type's fade start and end ages, then is freed. */
 inline void clRBBubble::UpdateParticles() {
     BubbleParticle *p;
-    int i;
-    for (i = 0; i < BUBBLE_PARTICLES; i++) {
-        float start;
+    for (int i = 0; i < BUBBLE_PARTICLES; i++) {
         p = &parts[i];
         if (p->type == BUBBLE_FREE) {
             continue;
         }
         p->pos.y += p->speed;
         p->offset = p->amplitude * LUT_Sin12Bit(p->age * p->frequency);
-        start = fadeStart[p->type];
+        float start = fadeStart[p->type];
         if (p->age < start) {
             p->alpha = 1.0f;
         } else {
@@ -187,19 +183,18 @@ inline void clRBBubble::UpdateParticles() {
  * and sway vary by up to 10 percent from the size's. Sound 0x38 plays
  * from the vent nearest the camera. */
 void clRBBubble::Update() {
-    clCamera *camera;
     Vec eye, pos, delta;
-    float best, dist, r;
+    float dist, r;
     if (!count) {
         return;
     }
-    camera = GetCourseScene3D();
+    clCamera *camera = GetCourseScene3D();
     if (!camera) {
         return;
     }
     camera->GetEyePosition(&eye);
     Vec nearest = {0.0f, 0.0f, 0.0f};
-    best = -1.0f;
+    float best = -1.0f;
     for (int i = 0; i < count; i++) {
         BubbleEmitter *e = &emitters[i];
         e->GetPosition(&pos);
@@ -252,7 +247,6 @@ void clRBBubble::Update() {
 }
 
 void clRBBubble::Draw() {
-    HSD_CObj *cobj;
     Mtx inv;
     Mtx m;
     Mtx sc;
@@ -263,7 +257,7 @@ void clRBBubble::Draw() {
     if (count == 0) {
         return;
     }
-    cobj = HSD_CObjGetCurrent();
+    HSD_CObj *cobj = HSD_CObjGetCurrent();
     if (cobj == 0) {
         return;
     }

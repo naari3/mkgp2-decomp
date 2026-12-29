@@ -128,10 +128,8 @@ int GXChannel::Bind() {
  * has 30 statements or fewer, so the compiler inlines it into the
  * constructor by itself (with the loops written out it has 33 and the
  * constructor needed a hand copy). */static void SetupVtxDesc(HSD_PObj *pobj) {
-    HSD_VtxDescList *desc;
-
     GXClearVtxDesc();
-    for (desc = (HSD_VtxDescList *)pobj->verts; desc->attr != GX_VA_NULL; desc++) {
+    for (HSD_VtxDescList *desc = (HSD_VtxDescList *)pobj->verts; desc->attr != GX_VA_NULL; desc++) {
         GXSetVtxDesc(desc->attr, desc->attr_type);
         switch (desc->attr) {
         case GX_VA_PNMTXIDX:
@@ -151,9 +149,7 @@ int GXChannel::Bind() {
 }
 
 static void SetupArrayDesc(HSD_VtxDescList *list) {
-    HSD_VtxDescList *desc;
-
-    for (desc = list; desc->attr != GX_VA_NULL; desc++) {
+    for (HSD_VtxDescList *desc = list; desc->attr != GX_VA_NULL; desc++) {
         if (desc->attr_type != GX_DIRECT) {
             GXSetArray(desc->attr, desc->vertex, desc->stride);
         }
@@ -190,9 +186,8 @@ int GXChannel::Unbind() {
 void GXChannel_PushChannelColors(HSD_TECnst *clist) {
     int i;
     GXColor reg[8];
-    u32 changed;
 
-    changed = 0;
+    u32 changed = 0;
     while (clist != 0) {
         if (!(clist->type == 4)) {
             __assert(__FILE__, 0x368, "clist->type == HSD_TE_CNST");
@@ -325,8 +320,6 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
 int GXChannel::PushTransform(Mtx mtx) {
     HSD_JObj *jobj;
     HSD_PObj *pobj;
-    HSD_DObj *dobj;
-    PObjSetupFlag flags;
     Mtx pmtx;
     Mtx n;
 
@@ -344,7 +337,7 @@ int GXChannel::PushTransform(Mtx mtx) {
     GXSetCurrentMtx(GX_PNMTX0);
     GXLoadPosMtxImm(pmtx, GX_PNMTX0);
 
-    flags = SETUP_NONE;
+    PObjSetupFlag flags = SETUP_NONE;
     if (jobj->flags & JOBJ_LIGHTING) {
         flags = (PObjSetupFlag)g_lightingSetupFlags;
     }
@@ -369,7 +362,7 @@ int GXChannel::PushTransform(Mtx mtx) {
 
     GXChannel_PushChannelColors((struct HSD_TECnst *)this->dobj->mobj->texp);
 
-    for (dobj = this->dobj; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
+    for (HSD_DObj *dobj = this->dobj; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
         for (pobj = dobj->pobj; pobj != 0; pobj = pobj->next) {
             GXCallDisplayList(pobj->display, pobj->n_display << 5);
         }

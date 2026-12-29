@@ -14,6 +14,7 @@ struct RumbleState {
     ~RumbleState();
     static void operator delete(void *p);
     void Apply();
+    void Tick();
 };
 
 #endif /* GAME_TYPES_RUMBLESTATE_H */

@@ -96,12 +96,10 @@ void PrintState::DrawCleaningScreen()
  * none), then starts the cleaning. */
 bool PrintState::StateCardInsertWait()
 {
-    int code;
-
     if (!card_insert_state_machine()) {
         return false;
     }
-    code = Sci2Card_GetJobResult();
+    int code = Sci2Card_GetJobResult();
     if (code != CARDRW_OK) {
         if (code == CARDRW_NO_CARD) {
             card_send_insert_cmd_init();
@@ -119,12 +117,10 @@ bool PrintState::StateCardInsertWait()
  * backup's print count. */
 bool PrintState::StateCleaningWait()
 {
-    struct Sci2Card *card;
-
     if (!Sci2Card_WaitCleanComplete()) {
         return false;
     }
-    card = Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (!card->IsIdleOrExhausted()) {
         return false;
     }

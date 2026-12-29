@@ -10,8 +10,6 @@ extern "C" void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcL
 {
     int remain;
     unsigned char *out;
-    const unsigned char *input;
-    int err;
     z_stream strm;
 
     strm.zalloc = 0;
@@ -26,8 +24,8 @@ extern "C" void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcL
     strm.avail_out = 0x6000;
     out = (unsigned char *)dst;
     remain = srcLen - 8;
-    input = (const unsigned char *)src + 8;
-    err = 0;
+    const unsigned char *input = (const unsigned char *)src + 8;
+    int err = 0;
     while (err != 1) {
         if (strm.avail_in == 0) {
             strm.next_in = g_zlibInBuf;

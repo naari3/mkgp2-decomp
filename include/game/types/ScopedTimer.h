@@ -7,7 +7,7 @@
  * profiler slot `slot` (a MetricId) when it goes out of scope. */
 extern "C" {
 unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int slot, float seconds);
+void Profiler_RecordFrame(int slot, float value);
 }
 
 class ScopedTimer {

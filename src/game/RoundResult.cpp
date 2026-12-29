@@ -59,7 +59,7 @@ static bool ShouldShowResult() {
             }
         } else {
             CcClass cc = g_ccClass;
-            if (!RoundCupIsCompleted(pd, cc, cup, PlayerData_IsUraUnlocked(pd, cc)) && g_raceEnded) {
+            if (!pd->RoundCupIsCompleted(cc, cup, PlayerData_IsUraUnlocked(pd, cc)) && g_raceEnded) {
                 return 1;
             }
         }

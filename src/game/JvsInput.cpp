@@ -54,26 +54,22 @@ static int ReleasedButtons(volatile unsigned short *p) {
  * and the one before it; then each player's and the operator's pressed and
  * released edges, and steps the UART. */
 int JvsInput_Poll() {
-    unsigned short *operatorEdges;
-    unsigned short operatorBits;
-    unsigned int invertedOperatorBits;
     int node;
-    unsigned char playerIndex, analogIndex, counterIndex;
+    unsigned char playerIndex, analogIndex;
     unsigned char playerCount, buttonWidth, analogCount, counterCount;
 
-    operatorBits = AmJvs_GetBaseStatus();
+    unsigned short operatorBits = AmJvs_GetBaseStatus();
     playerIndex = 0;
     analogIndex = 0;
-    counterIndex = 0;
-    invertedOperatorBits = ~(unsigned int)operatorBits;
+    unsigned char counterIndex = 0;
+    unsigned int invertedOperatorBits = ~(unsigned int)operatorBits;
     {
-        int player;
         volatile unsigned short *p = g_jvsPlayerButtons;
-        for (player = 0; player < 4; ++player, p += PLAYER_STRIDE) {
+        for (int player = 0; player < 4; ++player, p += PLAYER_STRIDE) {
             p[PREVIOUS] = p[CURRENT];
         }
     }
-    operatorEdges = g_jvsOperatorBits;
+    unsigned short *operatorEdges = g_jvsOperatorBits;
     operatorEdges[PREVIOUS] = operatorEdges[CURRENT];
     operatorBits = (unsigned short)(invertedOperatorBits << 8);
     node = AmJvs_GetNodeCount();

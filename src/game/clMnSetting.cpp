@@ -41,12 +41,11 @@ extern const float g_pedalPromptX = 315.0f;
 extern const float g_pedalPromptY = 457.0f;
 /* The input is not read: the direction comes from the shared input state. */
 extern "C" int MenuInput_GetDir(clInputInterface *input) {
-    clMenuInput *p;
-    p = teSingleton<clMenuInput>::GetInstance();
+    clMenuInput *p = teSingleton<clMenuInput>::GetInstance();
     return p->dir;
 }
 void clMnCardInfo::Init() {
-    int i, j;
+    int i;
     checkCount = 0;
     x8 = 0;
     xc = 0;
@@ -59,7 +58,7 @@ void clMnCardInfo::Init() {
         b3[i] = 0;
         a4[i] = 0;
         b4[i] = 0;
-        for (j = 0; j < 4; j++) {
+        for (int j = 0; j < 4; j++) {
             c1[i][j] = 0;
             d1[i][j] = 0;
             c2[i][j] = 0;
@@ -69,7 +68,7 @@ void clMnCardInfo::Init() {
             c4[i][j] = 0;
             d4[i][j] = 0;
         }
-        for (j = 0; j < 4; j++) {
+        for (int j = 0; j < 4; j++) {
             f1[i][j] = 0;
             f4[i][j] = 0;
         }
@@ -98,7 +97,7 @@ void clMnCardInfo::Init() {
     }
     for (i = 0; i < 6; i++) {
         e1[i] = 1;
-        for (j = 0; j < 4; j++) {
+        for (int j = 0; j < 4; j++) {
             f1[i][j] = 1;
         }
     }

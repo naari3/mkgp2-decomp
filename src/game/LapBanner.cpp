@@ -97,7 +97,6 @@ FinalLapBanner::~FinalLapBanner() {
  * kart. */
 int FinalLapBanner::UpdateAndDriveAnim() {
     float (*mtx)[4];
-    struct clCamera *cobj;
     Vec at;
     Vec eye;
     Vec dir;
@@ -120,7 +119,7 @@ int FinalLapBanner::UpdateAndDriveAnim() {
     this->obj->SetPositionY(28.0f + mtx[1][3]);
     this->obj->SetPositionZ(mtx[2][3]);
 
-    cobj = GetCourseScene3D();
+    struct clCamera *cobj = GetCourseScene3D();
     if (cobj != 0) {
         cobj->GetEyePosition(&eye);
         cobj->GetInterest(&at);

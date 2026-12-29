@@ -181,11 +181,6 @@ extern "C" const Vec g_suikaBallCheckpoints[4][2] = {
 /* Red bands across the four checkpoints (y -180 to -200); drawn only while
  * the cabinet plays with cards. */
 static inline void DrawCheckpointBands() {
-    HSD_CObj *cobj;
-    float top;
-    float bottom;
-    int i;
-
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
@@ -199,15 +194,15 @@ static inline void DrawCheckpointBands() {
     GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
     GXSetZMode(1, GX_LEQUAL, 1);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
-    cobj = HSD_CObjGetCurrent();
+    HSD_CObj *cobj = HSD_CObjGetCurrent();
     if (cobj != 0) {
         GXSetCurrentMtx(GX_PNMTX0);
         GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
         GXSetCullMode(GX_CULL_NONE);
     }
-    top = -180.0f;
-    bottom = -200.0f;
-    for (i = 0; i < 4; i++) {
+    float top = -180.0f;
+    float bottom = -200.0f;
+    for (int i = 0; i < 4; i++) {
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXPosition3f32(g_suikaBallCheckpoints[i][1].x, top, g_suikaBallCheckpoints[i][1].z);
         GXColor1u32(0xE0202000);
@@ -327,23 +322,20 @@ inline void clCGameMR::AddBallToCamera(clShadow *cam) {
 /* Deferred code generation emits these in target address order. */
 inline void clCGameCoinBase::Launch(Vec *pos, float kx, float kz, float spread) {
     if (IsCardPlayAvailable()) {
-        int i;
-        float heading;
-        float angle;
         DebugPrintf("Start to MRCoin.  %s - %d\n", "CGameCoin.hpp", 0x2d8);
         if (SoundMgr_IsActive(0xab) == 1) {
             SoundMgr_Stop(0xab);
         }
         SoundMgr_PlaySE(0xab);
-        i = 0;
+        int i = 0;
         for (int k = 0; k < 6; k++) {
             if (shots[k].active == 0) {
                 i = k;
                 break;
             }
         }
-        heading = atan2f(kx - pos->x, kz - pos->z);
-        angle = heading + spread;
+        float heading = atan2f(kx - pos->x, kz - pos->z);
+        float angle = heading + spread;
         shots[i].active = 1;
         shots[i].timer = 0;
         shots[i].alpha = 0.0f;
@@ -491,7 +483,6 @@ clCGameMR::~clCGameMR() {
  * each of the first three checkpoints and 4 for the fourth, 5 for the goal,
  * counts the time down and shows the result. */
 int clCGameMR::Update() {
-    InputPlayer *pad;
     float(*mtx)[4];
     Vec delta;
     Vec pos;
@@ -511,18 +502,16 @@ int clCGameMR::Update() {
         this->bgmOn = 0;
     }
     GetRaceContextPtr()->PerFrameUpdate();
-    pad = GetInputManager()->GetPlayer(0);
+    InputPlayer *pad = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1 && this->state >= 0) {
         float accel;
-        float brake;
-        bool braking;
         if (g_autoAccelerate == 0) {
             accel = pad->GetAccelerator();
         } else {
             accel = 0.8f;
         }
-        brake = pad->GetBrake();
-        braking = false;
+        float brake = pad->GetBrake();
+        bool braking = false;
         if (accel < 0.1f && brake < 0.1f && IsRaceStarted()) {
             braking = true;
         }
@@ -568,11 +557,10 @@ int clCGameMR::Update() {
 
     if (this->finished == 0) {
         float kx;
-        float kz;
 
         mtx = (float(*)[4])this->car->GetDriver()->GetKartRootMtx();
         kx = mtx[0][3];
-        kz = mtx[2][3];
+        float kz = mtx[2][3];
         pos = this->suikaBall->pos;
         if (this->goalLine->Side(&pos) > 0.0f) {
             this->suikaBall->goal = 1;

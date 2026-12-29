@@ -227,8 +227,7 @@ static int ScanDoubleAccel(InputCmd *self) {
 }
 
 void InputCmd::ClearSamples() {
-    int i;
-    for (i = this->capacity; i-- > 0;) {
+    for (int i = this->capacity; i-- > 0;) {
         InputCmdSample *sample = &this->samples[i];
         sample->steer = 0.0f;
         sample->accel = 0.0f;

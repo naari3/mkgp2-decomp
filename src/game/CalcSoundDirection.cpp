@@ -25,15 +25,12 @@ int *g_autoDrivePathCopy;          /* .sbss 0x806D10EC: the same pointer again *
 /* Load the course auto drive path and count its leading empty 16-byte entries;
  * without a file the pointers are cleared. Resets the lookahead state. */
 void AutoDrivePath_Load(void) {
-    const char *path;
-    int *p;
-
-    path = GetCourseAutoDrivePath();
+    const char *path = GetCourseAutoDrivePath();
     if (path != 0) {
         g_autoDrivePath = (int *)DVDFile_LoadSync(path);
         g_autoDrivePathCopy = g_autoDrivePath;
         g_autoDrivePathEmptyEntries = 0;
-        for (p = g_autoDrivePath; *p == 0; p += 4) {
+        for (int *p = g_autoDrivePath; *p == 0; p += 4) {
             g_autoDrivePathEmptyEntries++;
         }
     } else {
@@ -60,21 +57,17 @@ float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, flo
     Vec out;
     Vec vec;
     float mtx[3][4];
-    PathEntry *entry;
-    Waypoint *point;
-    int segment;
-    float steer;
 
     if (kart == 0) {
         return 0.0f;
     }
-    entry = path->GetEntry(index);
-    segment = entry->maxNode;
+    PathEntry *entry = path->GetEntry(index);
+    int segment = entry->maxNode;
     if (g_autoDriveLastSegment != -1 && segment != g_autoDriveLastSegment && g_autoDriveLookahead > 3) {
         g_autoDriveLookahead--;
     }
     g_autoDriveLastSegment = segment;
-    point = path->LookupMaxProgressOffset(index, g_autoDriveLookahead);
+    Waypoint *point = path->LookupMaxProgressOffset(index, g_autoDriveLookahead);
     g_autoDriveTarget = point;
     vec.x = point->x;
     vec.y = 0.0f;
@@ -86,7 +79,7 @@ float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, flo
     mtx[1][3] = 0.0f;
     mtx[2][3] = 0.0f;
     PSMTXMultVec(mtx, &vec, &out);
-    steer = 57.29577951308232 * atan2f(out.x, out.z);
+    float steer = 57.29577951308232 * atan2f(out.x, out.z);
     if (steer > 13.0f) {
         steer = 1.0f;
     } else if (steer < -13.0f) {

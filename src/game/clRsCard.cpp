@@ -468,8 +468,7 @@ void clRsCard::Result() {
         } else if (g_playerData.cardState == CARDVER_CURRENT) {
             this->state = STATE_CLOSE;
         } else {
-            PlayerData *player = &g_playerData;
-            *player = g_playerDataBackup;
+            g_playerData = g_playerDataBackup;
             clMnTaskManager *list = this->list.get();
             list->Add(new clRsCardT1, 0);
             this->state = STATE_PRINT;

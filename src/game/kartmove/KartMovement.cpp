@@ -213,7 +213,6 @@ inline void KartMovement::ApplyDisplacement(Vec3c &displacement, float scale) {
  * collision, ground contact, suspension and the orientation from the four
  * wheels. */
 void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsigned char active) {
-    float force;
     float yawTurn;
     float turn;
     float grip = 1.0f;
@@ -282,7 +281,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     this->velocityDelta.Scale(this->spdScale);
     this->velocityDelta.Sub(this->velocity);
     if (wheelsOff != 4 && this->liftVelocity.y <= 0.0f) AddHorizontalImpulse(&this->velocityDelta);
-    force = this->velocityDelta.Length();
+    float force = this->velocityDelta.Length();
     float previousSpeed = this->previousVelocity.Length();
     float drag = this->config->drag;
     float response = this->response;
@@ -573,10 +572,9 @@ void KartMovement::UpdateGroundContact() {
     unsigned int terrain;
     float height;
     unsigned char contact = 0;
-    float lift;
     float uy, ux, uz;
     this->groundNormal.Set(0.0f, 0.0f, 0.0f);
-    lift = 0.0f;
+    float lift = 0.0f;
     uy = this->orientation.m[1][1]; uz = this->orientation.m[1][2]; ux = this->orientation.m[1][0];
     up.Set(ux, uy, uz);
     unsigned char inverted;
@@ -601,12 +599,12 @@ void KartMovement::UpdateGroundContact() {
         }
     } else DebugPrintf("fall out 1\n");
     for (int i = 0; i < 4; i++) {
-        float h, compression;
+        float compression;
         Vec n;
         Vec *corner = &this->elems[i];
         this->wheelGrounded[i] = 1;
         TransformCorner(corner, &this->orientation, (Vec *)&this->config->box[i]);
-        h = 0.0f;
+        float h = 0.0f;
         if (Terrain_GetGroundHeightWithPenetration(corner, &h, &n, 0, 20.0f) == 1) {
             if (!inverted) {
                 compression = corner->y - h;
@@ -650,8 +648,8 @@ void KartMovement::UpdateGroundContact() {
     if (len > 0.0f) {
         this->groundNormal.Normalize();
     } else {
-        float x, y, z;
-        z = this->orientation.m[1][2]; y = this->orientation.m[1][1]; x = this->orientation.m[1][0];
+        float x, y;
+        float z = this->orientation.m[1][2]; y = this->orientation.m[1][1]; x = this->orientation.m[1][0];
         this->groundNormal.Set(x, y, z);
     }
 }
@@ -659,11 +657,10 @@ void KartMovement::UpdateGroundContact() {
 /* ---- KartMovement::UpdateSuspension ---- */
 
 void KartMovement::UpdateSuspension() {
-    int i;
     if (this->orientation.m[1][1] < 0.0f) {
         return;
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         float v = this->wheelCompression[i];
         if (this->wheelGrounded[i] == 1) {
             SuspParam *p = &g_suspParams[i >> 1];
@@ -900,10 +897,9 @@ void KartMovement::PitchUpAndLift(float, float, float) {
 /* Starts a jump of strength f while at least two wheels touch and no jump is
  * under way. Returns 1 when it jumped. */
 unsigned char KartMovement::TryJump(float f) {
-    int n;
     float zero;
 
-    n = 0;
+    int n = 0;
     if (wheelGrounded[0] == 1) {
         n++;
     }
@@ -940,11 +936,10 @@ void KartMovement::SetTravelProgress(float p) {
 /* ---- KartMovement::GetWheelDrop ---- */
 
 float KartMovement::GetWheelDrop(int i) {
-    const KartParamSet *r = config;
     float v = wheelCompression[i];
-    float d = v - r->driveWheelRadius;
+    float d = v - config->driveWheelRadius;
     if (i < 2) {
-        d = v - r->wheelRadius;
+        d = v - config->wheelRadius;
     }
     return d;
 }
@@ -959,11 +954,10 @@ void KartMovement::UpdateYaw() {
 /* ---- KartMovement::SetRotation ---- */
 
 void KartMovement::SetRotation(float *m) {
-    int i;
     float tx = this->orientation.m[3][0];
     float ty = this->orientation.m[3][1];
     float tz = this->orientation.m[3][2];
-    for (i = 0; i < 16; i++) {
+    for (int i = 0; i < 16; i++) {
         this->orientation.v[i] = m[i];
     }
     this->orientation.m[3][0] = tx;
@@ -975,9 +969,8 @@ void KartMovement::SetRotation(float *m) {
 /* ---- KartMovement::SetMatrix ---- */
 
 void KartMovement::SetMatrix(float *m) {
-    int i;
     this->prevPos = this->posXYZ;
-    for (i = 0; i < 16; i++) {
+    for (int i = 0; i < 16; i++) {
         this->orientation.v[i] = m[i];
     }
     SetVec(&this->posXYZ, m[12], m[13], m[14]);
@@ -1036,9 +1029,8 @@ float KartMovement::CalcCurrentSpeed(int) const {
 /* ---- KartMovement::CalcMaxSpeed ---- */
 
 inline float KartMovement::LookupSpeed() {
-    int i;
     float s = 0.0f;
-    for (i = 0; i < speedCurve.speedTable[speedCurve.speedClass].count; i++) {
+    for (int i = 0; i < speedCurve.speedTable[speedCurve.speedClass].count; i++) {
         const SpeedTable *t = &speedCurve.speedTable[speedCurve.speedClass];
         if (fabsf(t->pts[i].key - t->maxProgress) < 1.0f) {
             s = speedCurve.speedTable[speedCurve.speedClass].pts[i].speed;

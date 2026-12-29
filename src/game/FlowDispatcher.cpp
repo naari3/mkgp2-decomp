@@ -295,9 +295,7 @@ void FlowDispatcher::DrawDebugOverlay() {
         Profiler_DrawBar(2, 4, METRIC_YOKOME);
         break;
     case 9: {
-        float accumulated;
-        float drawTime;
-        accumulated = 0.0f;
+        float accumulated = 0.0f;
         Profiler_DrawBar(2, 0, METRIC_GRCHK);
         accumulated += Profiler_DrawBar(2, 1, METRIC_BACKUPBUFFER);
         accumulated += Profiler_DrawBar(2, 2, METRIC_DRAWMAN);
@@ -308,7 +306,7 @@ void FlowDispatcher::DrawDebugOverlay() {
         accumulated += Profiler_DrawBar(2, 7, METRIC_MAP_EXEC);
         accumulated += Profiler_DrawBar(2, 8, METRIC_MAP_DRAW);
         accumulated += Profiler_DrawBar(2, 9, METRIC_MAP_EFFECT);
-        drawTime = Profiler_DrawBar(2, 10, METRIC_KART_EXEC);
+        float drawTime = Profiler_DrawBar(2, 10, METRIC_KART_EXEC);
         accumulated += drawTime;
         accumulated += Profiler_DrawBar(2, 11, METRIC_KART_DRAW);
         accumulated += Profiler_DrawBar(2, 12, METRIC_EFFECT_EXEC);

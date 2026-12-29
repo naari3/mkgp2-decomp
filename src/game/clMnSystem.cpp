@@ -32,12 +32,11 @@ inline int RoundResult::SelectCardMode() {
 }
 
 clMnSystem::clMnSystem() : task(0), state(MNSYSTEM_ATTRACT) {
-    RoundResult *cfg;
     clButtonLamp::GetInstance();
     clButtonLamp *d = clButtonLamp::GetInstance();
     d->enabled = 1;
     clMnSetting_GetInstance();
-    cfg = RoundResult_GetInstance();
+    RoundResult *cfg = RoundResult_GetInstance();
     if (cfg->flagE == 0) {
         g_cardMode = 0;
         g_playConfirmed = 0;
@@ -220,8 +219,7 @@ void clMnSystem::OnTaskDone(int st) {
             }
             break;
         case MNSYSTEM_MENU: {
-            int i;
-            for (i = 0; i < 3; i++) {
+            for (int i = 0; i < 3; i++) {
                 items[i] = clMnSetting_GetInstance()->items[i];
             }
             state = 4;
@@ -270,7 +268,6 @@ void clMnSystem01::Update() {
         if (!task->done) {
             task->Update();
         } else {
-            int i;
             mode = clMnSetting_GetInstance()->mode;
             character = clMnSetting_GetInstance()->chara;
             cup = clMnSetting_GetInstance()->cup;
@@ -278,7 +275,7 @@ void clMnSystem01::Update() {
             variant = clMnSetting_GetInstance()->variant;
             reverse = clMnSetting_GetInstance()->reverse;
             roundIndex = clMnSetting_GetInstance()->roundIndex;
-            for (i = 0; i < 3; i++) {
+            for (int i = 0; i < 3; i++) {
                 items[i] = clMnSetting_GetInstance()->items[i];
             }
             delete task;

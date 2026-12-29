@@ -102,8 +102,7 @@ void clLiveTest::Draw() {
         } else if (axis < (-0.25f)) {
             DrawText(context, 60, 90, 4, 1.0f, "      + + + + + + + + + + +");
         }
-        VoiceClip *clip;
-        clip = VoiceClip_Get(selection - 2);
+        VoiceClip *clip = VoiceClip_Get(selection - 2);
         DrawText(context, 60, 110, 1, 1.0f, "%16s [%f sec]", clip->path, clip->length);
         clip = VoiceClip_Get(selection - 1);
         DrawText(context, 60, 130, 1, 1.0f, "%16s [%f sec]", clip->path, clip->length);
