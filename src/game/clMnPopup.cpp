@@ -199,6 +199,7 @@ extern "C" int MsgPopup_Close(void) {
     return 0;
 }
 
+/* Asks the open popup (task 0) to close; 0 when there is none. */
 extern "C" int MsgPopup_Finish(void) {
     if (g_popupTasks == 0) {
         return 0;
@@ -253,10 +254,10 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
       scaleX(new clFloatCounter), scaleY(new clFloatCounter),
       scale(new clFloatCounter), state(STATE_INIT), x(0.0f), y(0.0f),
       picture(MsgPopup_GetPicture(msg)) {
-    fade->Set(0, 0x7F, 0xA);
-    scaleX->Set(1.1f, 2.0f, 0xA);
-    scaleY->Set(0.35f, 0.63f, 0xA);
-    scale->Set(0.4f, 1.1f, 0xA);
+    fade->Set(0, 127, 10);
+    scaleX->Set(1.1f, 2.0f, 10);
+    scaleY->Set(0.35f, 0.63f, 10);
+    scale->Set(0.4f, 1.1f, 10);
     ctrls = new ResCtrl[4];
     ctrls[0].mode = RESCTRL_TEV_COLOR;
     ctrls[0].SetSize(640.0f, 480.0f);
@@ -338,11 +339,11 @@ void clMnPopup::Update() {
     case STATE_CLOSE:
         if (scaleX->Done()) {
             if (2.0f == scaleX->Value()) {
-                scaleX->Set(2.0f, 0.11f, 0xA);
-                scaleY->Set(0.63f, 0.35f, 0xA);
-                scale->Set(1.1f, 0.4f, 0xA);
+                scaleX->Set(2.0f, 0.11f, 10);
+                scaleY->Set(0.63f, 0.35f, 10);
+                scale->Set(1.1f, 0.4f, 10);
             } else {
-                fade->Set(0x7F, 0, 0xA);
+                fade->Set(127, 0, 10);
                 state = STATE_FADE_OUT;
             }
         }
@@ -383,6 +384,8 @@ void clMnPopup::Update() {
     scale->Step();
 }
 
+/* The dark backdrop (not for the card messages), then until the fade-out the
+ * frame, the window, the picture if any and the four text lines. */
 void clMnPopup::Draw() {
     if (state < STATE_FINISH) {
         int msg = msgId;

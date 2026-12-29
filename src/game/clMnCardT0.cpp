@@ -342,6 +342,7 @@ void clMnCard::Update() {
         clMnPopupManager_Update();
     }
 }
+/* The card menu's screens, then its yes/no windows and popups. */
 void clMnCard::Draw() {
     if (done == 0) {
         seq->Draw();
