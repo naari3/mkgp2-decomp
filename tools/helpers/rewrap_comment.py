@@ -38,6 +38,9 @@ def main():
             text = text.replace('*/', '').strip()
             out = textwrap.wrap(text, a.width - 3, break_long_words=False, break_on_hyphens=False)
             new = ['/* ' + out[0]] + [' * ' + x for x in out[1:]]
+            if len(new[-1]) + 3 > a.width:
+                head, _, last = new[-1].rpartition(' ')
+                new[-1:] = [head, ' * ' + last]
             new[-1] += ' */'
             lines[i:j + 1] = new
         open(f, 'w').write('\n'.join(lines))
