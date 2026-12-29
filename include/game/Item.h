@@ -23,7 +23,7 @@ float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float distance, float hei
 float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 void KartDriver_GetJoint13_WorldPos(Vec *out, struct KartDriver *driver);
 void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, struct KartDriver *kart);
-void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir);
+void Vec3_AddNormalizedXZ(struct ItemObject *owner, Vec *pos, Vec dir);
 
 }
 

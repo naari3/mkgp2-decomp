@@ -435,12 +435,12 @@ void KartAudioChannel::SetEngineVolume(float volume) {
 void KartAudioChannel::PlaySE(unsigned int mask) {
     SoundMgr_PlaySE(mask | SE_CHANNEL(channel));
     if (muted == 0) {
-        float *mtx = source;
+        float(*mtx)[4] = source;
         if (mtx != 0) {
             Vec pos = { 0.0f, 0.0f, 0.0f };
-            pos.x = mtx[3];
-            pos.y = mtx[7];
-            pos.z = mtx[11];
+            pos.x = mtx[0][3];
+            pos.y = mtx[1][3];
+            pos.z = mtx[2][3];
             SoundMgr_SetPos(mask | SE_CHANNEL(channel), &pos);
         }
     }
@@ -449,11 +449,11 @@ void KartAudioChannel::PlaySE(unsigned int mask) {
 /* Moves a looping SE with the kart, the player's own included. */
 inline void KartAudioChannel::FollowSource(unsigned int se) {
     if (source != 0) {
-        float *mtx = source;
+        float(*mtx)[4] = source;
         Vec pos = { 0.0f, 0.0f, 0.0f };
-        pos.x = mtx[3];
-        pos.y = mtx[7];
-        pos.z = mtx[11];
+        pos.x = mtx[0][3];
+        pos.y = mtx[1][3];
+        pos.z = mtx[2][3];
         SoundMgr_SetPos(ChannelSe(se), &pos);
     }
 }
@@ -544,7 +544,7 @@ void KartAudioChannel::StopEngineSE(unsigned char flag)
     muted = flag;
 }
 
-KartAudioChannel::KartAudioChannel(int chara, unsigned char player, unsigned char enabled, int slot, float *mtx)
+KartAudioChannel::KartAudioChannel(int chara, unsigned char player, unsigned char enabled, int slot, float (*mtx)[4])
 {
     charId = chara;
     this->enabled = player;

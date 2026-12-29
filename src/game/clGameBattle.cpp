@@ -936,7 +936,7 @@ int clGameBattle::Update()
                                    g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition,
                                                            g_bestLapTime, g_totalRaceTime);
-            SetRaceResultLatestPtr((void *)g_raceResultCode);
+            SetRaceResultLatestPtr(g_raceResultCode);
             hud->ShowFinish();
             scene->SetMode(CAMERA_ORBIT);
             if (g_finalRacePosition == 0) {

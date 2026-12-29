@@ -173,7 +173,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->kind) {
         case ITEM_DOKU_KINOKO:
             self->AccelForClass(17.0f, 22.0f);
-            RaceVoice_OnItemMove(&self->position.x);
+            RaceVoice_OnItemMove(&self->position);
             break;
         case ITEM_GENKAKU_KINOKO:
             self->HomingScanAndSteer(&self->rotation.y, 1);

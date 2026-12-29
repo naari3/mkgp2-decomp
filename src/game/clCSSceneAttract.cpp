@@ -4490,7 +4490,7 @@ inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void)
 /* mode picks the first page; variant is an int passed as a pointer: the
  * Sales2 start page, -1 = wait (mode 1), the Rogo2 logo (mode 2) or the demo
  * (mode 5). */
-clCSSceneAttract::clCSSceneAttract(int mode, void *variant)
+clCSSceneAttract::clCSSceneAttract(int mode, int variant)
 {
     g_attractScene = this;
     loopCount = 0;
@@ -4524,10 +4524,10 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *variant)
     case ATTRACTPAGE_SALES2:
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();
-        scene = new clCSPartsSales2(1, (int)variant);
+        scene = new clCSPartsSales2(1, variant);
         break;
     case ATTRACTPAGE_LOGO:
-        scene = new clCSPartsRogo2((int)variant, ROGO_FADE_OUT);
+        scene = new clCSPartsRogo2(variant, ROGO_FADE_OUT);
         break;
     case ATTRACTPAGE_NAMCAM:
         Frame_PostDrawOverlay();

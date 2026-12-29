@@ -556,7 +556,7 @@ inline DefeatDemo::~DefeatDemo() {
 }
 
 struct PlayerDriver : KartDriver {
-    PlayerDriver(int chara, void *start) : KartDriver(GetDisplayBufferIndex(), chara, start, 0, 0, 0) {}
+    PlayerDriver(int chara, float (*matrix)[4]) : KartDriver(GetDisplayBufferIndex(), chara, matrix, 0, 0, 0) {}
 };
 
 /* The black shell (it_a_03_black_shell.dat) thrown from hand at speed

@@ -20,7 +20,7 @@ typedef struct HSD_Fog : HSD_Obj {
 HSD_Fog *g_sceneFog;
 /* sysdolphin has no fog header here; HSD_Fog above has the members this file uses */
 extern void HSD_FogSet(HSD_Fog *);
-extern HSD_Fog *HSD_FogLoadDesc(void *);
+extern HSD_Fog *HSD_FogLoadDesc(struct HSD_FogDesc *);
 extern HSD_Fog *HSD_FogAlloc(void);
 
 typedef HSD_Fog::RGBA8 RGBA8;
@@ -28,7 +28,7 @@ typedef HSD_Fog::RGBA8 RGBA8;
 
 /* Makes the scene's fog from a fog description, or a default fog without one,
  * in place of any fog already made. */
-void SceneFog_Create(void *desc) {
+void SceneFog_Create(struct HSD_FogDesc *desc) {
     if (g_sceneFog) {
         SceneFog_Release();
     }

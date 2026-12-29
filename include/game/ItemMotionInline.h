@@ -101,7 +101,7 @@ inline void ItemObject::RollOn()
 {
     velocity.y += -0.2f;
     AccelForClass(12.0f, 17.0f);
-    RaceVoice_OnItemMove(&position.x);
+    RaceVoice_OnItemMove(&position);
     Angle_TurnBy(rotation.x, 15.0f);
     rotation.y = AngleStepTowards_Shortest(rotation.y, Vec3_ToYaw(&velocity), DEG_TO_RAD(10.0f));
 }

@@ -275,7 +275,7 @@ struct ResultKartSlot {
         float t[3][4];
         float s[3][4];
         float r[3][4];
-        driver = new KartDriver(6, n, &out[0][0], 0, 0, 0);
+        driver = new KartDriver(6, n, out, 0, 0, 0);
         id = n;
         x = -1000.0f;
         driver->ResetOnGoal();

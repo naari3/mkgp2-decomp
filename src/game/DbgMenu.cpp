@@ -1421,7 +1421,7 @@ unsigned char clHidaka_test08::Update() {
         sel = (sel + 0x22) % 0x22;
         OverlayText(2, 0, 0, "%s", t[sel].name);
         if (pad->IsPressed(INPUT_DECIDE)) {
-            view = new clCSSceneAttract(t[sel].a, (void *)t[sel].b);
+            view = new clCSSceneAttract(t[sel].a, t[sel].b);
         }
     } else if (view->UpdatePage()) {
         delete view;

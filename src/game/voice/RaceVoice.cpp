@@ -3039,7 +3039,7 @@ void VoiceSystem_StartGoalFanfare(void) {
     }
 }
 
-void RaceVoice_OnItemMove(void *pos) {}
+void RaceVoice_OnItemMove(Vec *pos) {}
 
 /* 1 while the clip still plays and has not run past its length; otherwise
  * stops it and returns 0. */

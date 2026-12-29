@@ -390,10 +390,10 @@ KartDriver::KartDriver()
     Init();
 }
 
-KartDriver::KartDriver(int disp, int chara, void *start, int slot, int a22C, int kartType)
+KartDriver::KartDriver(int disp, int chara, float (*matrix)[4], int slot, int a22C, int kartType)
 {
     Init();
-    InitFull(disp, chara, (float (*)[4])start, slot, a22C, kartType);
+    InitFull(disp, chara, matrix, slot, a22C, kartType);
 }
 
 /* Clears the members; both constructors above run it first. */

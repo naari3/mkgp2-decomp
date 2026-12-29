@@ -1621,7 +1621,7 @@ void ItemObject::PrepareHitRebound(Vec *offset, Vec *oldVelocity, unsigned int *
 }
 
 /* Moves pos half a unit along dir, on the ground plane. */
-void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir)
+void Vec3_AddNormalizedXZ(ItemObject *owner, Vec *pos, Vec dir)
 {
     Vec step;
     if (owner == 0) {

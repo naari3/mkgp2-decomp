@@ -43,7 +43,7 @@ AnimState *AnimStatePool_Alloc(AnimEntry *entries) {
     return 0;
 }
 
-void AnimStatePool_Free(void *state) {
+void AnimStatePool_Free(AnimState *state) {
     for (int i = 0; i < ANIM_STATE_SLOTS; ++i) {
         if (g_animStatePool[i] == state) {
             delete g_animStatePool[i];

@@ -15,7 +15,7 @@ static inline void Item_ChaseKart(ItemObject *&item, float cap50, float cap)
 {
     item->HomingScanAndSteer(&item->rotation.y, 0);
     item->AccelForClass(cap50, cap);
-    RaceVoice_OnItemMove(&item->position.x);
+    RaceVoice_OnItemMove(&item->position);
 }
 
 /* An item leaning over more than 15 degrees turns that way. */

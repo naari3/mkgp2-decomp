@@ -67,7 +67,7 @@ public:
     std::auto_ptr<DriveBehavior> drive;            /* 0x2C */
     Vec3c position;                  /* 0x30 */
     Vec3c previous;                  /* 0x3C */
-    float matrix[12];                     /* 0x48 */
+    float matrix[3][4];                   /* 0x48 */
     PathManager *path;                    /* 0x78 */
     int pathId, kartId, characterId;
     int slot;                             /* 0x88: the kart slot again (clEnemyThinkBox passes i twice) */
