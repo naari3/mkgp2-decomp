@@ -96,6 +96,11 @@ struct KanaOut {
     unsigned short c;
 };
 
+/* The character a key gives after prev (Shift JIS; 0x8162 '｜' marks an empty
+ * place). The marks 0x814A '゛' and 0x818B '°' (the keyboard's handakuten)
+ * turn prev into its voiced or p-sound kana: 0, the place is replaced. Any
+ * other key is written as it is: 1, the cursor moves on. -1 when prev takes
+ * no such mark. (The first `type < 0` test gives what the second gives.) */
 static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out) {
     int type = -1;
     if (ch == 0x814A) {
@@ -423,6 +428,8 @@ inline void NameEntry::Commit() {
         for (int i = 0; i < 5; i++) {
             name.Add(buf[i]);
         }
+        /* Original slip: buf[5] is the terminator 0, so this stops at once
+         * (original_bugs.md). */
         for (int i = 5; i >= 0; i--) {
             if (buf[i] != 0x8140) {
                 break;
