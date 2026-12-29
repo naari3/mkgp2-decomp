@@ -15,6 +15,15 @@ static inline void DrawEffect_FreeAndClear(struct DrawEffect **slot)
     *slot = 0;
 }
 
+/* The same where there may be no effect. */
+static inline void DrawEffect_FreeIfAny(struct DrawEffect **slot)
+{
+    if (*slot != 0) {
+        (*slot)->Free();
+    }
+    *slot = 0;
+}
+
 /* Let the effect end by itself, if there is one, and clear the pointer. */
 static inline void DrawEffect_FinishAndClear(struct DrawEffect **slot)
 {

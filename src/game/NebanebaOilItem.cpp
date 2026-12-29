@@ -342,10 +342,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->RemoveHitEntry(sub->timers[0]) != 0) {
             self->HitOff();
-            if (sub->effect != 0) {
-                sub->effect->Free();
-            }
-            sub->effect = 0;
+            DrawEffect_FreeIfAny(&sub->effect);
             ItemTracker_ReleaseLock(sub->child);
             Item_FreeAndClear(&sub->child);
             self->Dispose();

@@ -1359,10 +1359,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
             }
             if (self->slot.alpha < 0.0f) {
                 for (i = 0; i < 5; i++) {
-                    if (c->children[i] != 0) {
-                        c->children[i]->Free();
-                    }
-                    c->children[i] = 0;
+                    DrawEffect_FreeIfAny(&c->children[i]);
                 }
                 self->Free();
                 return;

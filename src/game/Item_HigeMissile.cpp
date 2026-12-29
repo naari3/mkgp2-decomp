@@ -1,5 +1,6 @@
 /* 0x80113114..0x80113F30: the moustache missile (ITEM_HIGE_MISSILE,
  * it_u_01_hige.dat). */
+#include "game/DrawEffectFreeInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -100,10 +101,7 @@ void Item_Tick_HigeMissile(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        if (sub->fx != 0) {
-            sub->fx->Free();
-        }
-        sub->fx = 0;
+        DrawEffect_FreeIfAny(&sub->fx);
         self->Dispose();
         return;
     }
