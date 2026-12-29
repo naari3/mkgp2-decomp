@@ -32,6 +32,14 @@
 #include "game/types/teSingleton.h"
 #include "game/speed_curves.h"
 #include "game/shared_param_table.h"
+
+/* What a cup's line of the grand prix page shows as cleared. */
+enum {
+    CUPDATA_ROUNDS = 0xF,      /* one bit per round */
+    CUPDATA_CHALLENGE = 0x10,
+    CUPDATA_ALL = CUPDATA_ROUNDS | CUPDATA_CHALLENGE
+};
+
 /* The card browse scene: five pages of what the card in the reader holds
  * (settings, items, grand prix, versus and time attack records); the first
  * page also sets the card's BGM volume and camera. */
@@ -82,8 +90,7 @@ struct clCSSceneCardBrowse : clSceneInterface {
     int selItem;             /* page 1: selected item index, -1 for none */
     int lastItem;            /* PlayerData::lastGetItem */
     /* page 2 (grand prix): rule bit 0 adds the ura tag, rule 2 and up shows
-     * 150cc in place of the challenge; flags[cup] bits 0-3 the rounds cleared,
-     * bit 4 the challenge. Nothing in the scene writes them. */
+     * 150cc in place of the challenge; flags[cup] is CUPDATA_*. Nothing in the scene writes them. */
     int rule;
     unsigned char flags[6]; char pad76[2];
     unsigned short wins, losses;
@@ -655,11 +662,11 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
          * pools in source order */
         float colX = 217.0f + x;
         float lineY = 48.0f * i + (162.0f + y);
-        if ((flags[i] & 0x1F) == 0x1F) {
+        if ((flags[i] & CUPDATA_ALL) == CUPDATA_ALL) {
             Draw2D_SpriteAlpha(layer, colX, lineY, alpha, RES_CARD_BAR_PINK);
             Draw2D_SpriteAlpha(layer, 300.0f + colX, lineY, alpha, RES_CARD_BAR_PINK_END);
         } else {
-            if (i < 5 && (flags[i] & 0xF) != 0xF) {
+            if (i < 5 && (flags[i] & CUPDATA_ROUNDS) != CUPDATA_ROUNDS) {
                 allSet = 0;
             }
             Draw2D_SpriteAlpha(layer, colX, lineY, alpha, RES_CARD_BAR_BLUE);
@@ -690,9 +697,9 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
             }
         }
         if (rule < 2) {
-            if ((flags[i] & 0xF) == 0xF) {
+            if ((flags[i] & CUPDATA_ROUNDS) == CUPDATA_ROUNDS) {
                 Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, RES_CARD_CHALLENGE);
-                if (flags[i] & 0x10) {
+                if (flags[i] & CUPDATA_CHALLENGE) {
                     Draw2D_SpriteAlpha(layer, colX + optionMarkX[4], markY, alpha, RES_CARD_CLEAR_STAMP);
                 }
             } else {

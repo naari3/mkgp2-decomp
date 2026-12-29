@@ -444,7 +444,7 @@ CoinMilestone g_coinMilestones[93] = {
     CoinMilestone(3590, MILESTONE_ITEM, 53),
     CoinMilestone(3630, MILESTONE_ITEM, 54),
     CoinMilestone(3670, MILESTONE_ITEM, 55),
-    CoinMilestone(4000, MILESTONE_VIEW_UNLOCK, 0),
+    CoinMilestone(COINS_VIEW_UNLOCK, MILESTONE_VIEW_UNLOCK, 0),
 };
 int g_coinMilestoneRewards[57];
 } /* extern "C" */

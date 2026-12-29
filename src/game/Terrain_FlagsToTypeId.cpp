@@ -50,13 +50,13 @@ char *Terrain_FlagsToDebugString(unsigned int flags) {
 
     memset(buf, 0, 0x400);
     unsigned int g = flags;
-    f = flags & ~0x00F00000;
+    f = flags & ~TERRAINF_HANDLING;
     if (g_cupId == CUP_DK && (f & TERRAINF_MUD_SPLASH)) {
         f &= ~TERRAINF_MUD_SPLASH;
         f |= TERRAINF_WATER_SPLASH;
         Terrain_PatchHiInPlace(&g);
     }
-    f |= g & 0x00F00000;
+    f |= g & TERRAINF_HANDLING;
 
     if (f & TERRAINF_ROAD) {
         strcat(buf, "ROAD_");
@@ -144,14 +144,14 @@ static float Terrain_SlipForFlags(unsigned int flags, int cup) {
  * and shared with the slip helper. */
 float Terrain_GetSlipFactor(unsigned int flags) {
     unsigned int hi = flags;
-    unsigned int f = flags & 0xFF0FFFFF;
+    unsigned int f = flags & ~TERRAINF_HANDLING;
     const int cup = g_cupId;
     if (cup == CUP_DK && (f & TERRAINF_MUD_SPLASH)) {
         f &= ~TERRAINF_MUD_SPLASH;
         f |= TERRAINF_WATER_SPLASH;
         hi = Terrain_PatchHi(flags);
     }
-    f |= hi & 0xF00000;
+    f |= hi & TERRAINF_HANDLING;
     return Terrain_SlipForFlags(f, cup);
 }
 
@@ -170,18 +170,18 @@ static float Terrain_TractionForFlags(unsigned int flags) {
  * bits as in Terrain_PatchHi). */
 float Terrain_GetTractionFactor(unsigned int flags) {
     unsigned int hi = flags;
-    unsigned int f = flags & 0xFF0FFFFF;
+    unsigned int f = flags & ~TERRAINF_HANDLING;
     if (g_cupId == CUP_DK && (f & TERRAINF_MUD_SPLASH)) {
         f &= ~TERRAINF_MUD_SPLASH;
         f |= TERRAINF_WATER_SPLASH;
         hi = Terrain_PatchHi(flags);
     }
-    f |= hi & 0xF00000;
+    f |= hi & TERRAINF_HANDLING;
     return Terrain_TractionForFlags(f);
 }
 
 unsigned int Terrain_ApplyCup2FlagPatch(unsigned int flags) {
-    unsigned int r = flags & 0xFF0FFFFF;
+    unsigned int r = flags & ~TERRAINF_HANDLING;
     if (g_cupId == CUP_DK && (flags & TERRAINF_MUD_SPLASH)) {
         r &= ~TERRAINF_MUD_SPLASH;
         r |= TERRAINF_WATER_SPLASH;

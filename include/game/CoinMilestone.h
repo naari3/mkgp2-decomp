@@ -11,6 +11,9 @@ enum CoinMilestoneType {
 };
 
 /* Coin mileage milestone (93 entries at g_coinMilestones). */
+/* The total coins that unlock the view change button. */
+enum { COINS_VIEW_UNLOCK = 4000 };
+
 typedef struct CoinMilestone {
     int threshold;
     int type;

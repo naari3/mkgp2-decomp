@@ -9,6 +9,7 @@
  * "clGameBattle" then "clGameWorld"), then every function (their strings,
  * VSMode_Init's jump table), then clGameWorld's table and its inline
  * destructor (0x800A0688), queued by the constructor's base vtable store. */
+#include "game/CoinMilestone.h"
 #include "game/RaceSound.h"
 #include "game/clItemBoxManager.h"
 #include "game/GameIds.h"
@@ -524,7 +525,7 @@ int clGameBattle::Update()
     }
 
     clInputInterface *pad = GetInputManager()->GetPlayer(0);
-    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000) {
+    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= COINS_VIEW_UNLOCK) {
         GetPlayerCarObject()->ToggleFirstPersonView();
     }
 
