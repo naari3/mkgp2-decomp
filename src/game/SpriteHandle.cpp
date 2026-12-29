@@ -593,7 +593,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     int resId = id;
     int baseId = id;
     if (mode == RESCTRL_TEV_COLOR) {
-        resId = 0x1B8C;
+        resId = 0x1B8C; /* RES_PLAIN_QUAD (GameIds.h) */
         baseId = 0x1B8C;
     }
     if (!IsValidResourceId(baseId)) {

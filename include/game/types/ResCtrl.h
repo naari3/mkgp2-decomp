@@ -9,7 +9,7 @@ typedef struct ResCtrl ResCtrl;
  * not an enum: an enum here adds debug records to every -sym on unit. */
 #define RESCTRL_TEV_MODULATE 0 /* texture times vertex colour */
 #define RESCTRL_TEV_REPLACE 1  /* texture only */
-#define RESCTRL_TEV_COLOR 2    /* vertex colour only: a plain quad (resource 0x1B8C), sized by width/height */
+#define RESCTRL_TEV_COLOR 2    /* vertex colour only: a plain quad (resource RES_PLAIN_QUAD), sized by width/height */
 #define RESCTRL_TEV_TINT 3     /* vertex colour + the texture colour, faded towards the texture alpha by vertex alpha */
 #define RESCTRL_TEV_ADD 4      /* vertex colour + texture colour */
 

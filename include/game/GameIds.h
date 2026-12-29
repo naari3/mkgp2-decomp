@@ -168,6 +168,10 @@ enum ResultSyncTarget {
  * slots that start out empty are also looked up by this id. */
 enum CommonResource {
     RES_BLANK = 0x1ECD,
+    /* The resource a RESCTRL_TEV_COLOR quad stands on for its placement
+     * (tpl2_mini_it_a_00.tpl, the small green shell icon; its texture is
+     * not drawn). */
+    RES_PLAIN_QUAD = 0x1B8C,
     /* The coin count font: digits 0..9 are RES_COIN_DIGIT_0 + n. */
     RES_COIN_DIGIT_0 = 0x14BA
 };
