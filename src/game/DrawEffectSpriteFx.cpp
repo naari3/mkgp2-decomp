@@ -328,7 +328,7 @@ void Effect_DebrisArray_Update(DrawEffect *self)
 }
 
 void Effect_DebrisArray_DrawCb(DrawEffect *self) {
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))Effect_DebrisArray_DrawForward, self, self->pos.x,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((DrawCallback)Effect_DebrisArray_DrawForward, self, self->pos.x,
                                            self->pos.y, self->pos.z, 0.0f);
 }
 
@@ -341,7 +341,7 @@ void Effect_DebrisArray_DrawForward(DrawEffect *self) {
  * burst, then this one-shot effect frees itself. */
 void Effect_RisingTextAndBurst_Spawn(DrawEffect *self) {
     Vec3_Copy(
-        &(ItemObject_AllocFromPool((void (*)(ItemObject *))Item_RisingTextSprite_Update))->position,
+        &(ItemObject_AllocFromPool(Item_RisingTextSprite_Update))->position,
         &self->pos);
     DrawEffect_SpawnDirect(Effect_ParticleBurst_Update);
     self->Free();
@@ -479,7 +479,7 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
 void Effect_ParticleBurst_DrawCb(DrawEffect *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias((void (*)(void *))Effect_ParticleBurst_Draw,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias((DrawCallback)Effect_ParticleBurst_Draw,
                                                                      self, p.x, p.y, p.z, 0.0f);
 }
 
@@ -606,7 +606,7 @@ void Effect_MagnetRing_DrawCb(DrawEffect *self) {
     float mag = Vec3_Magnitude(&toCamera);
     Vec3_Scale(1.0f / mag, &toCamera, &toCamera);
     Vec3_Add_DestFirst(&pos, &self->pos, &toCamera);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((DrawCallback)Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 
 /* Effect_MagnetRing_Draw (0x800B3C8C size:0x1AC): draws the ring model's three
@@ -713,7 +713,7 @@ void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self) {
     Vec3_Subtract_DestFirst(&dir, &g_drawEffectCamera.eye, &self->pos);
     Vec3_Scale(1.0f / Vec3_Magnitude(&dir), &dir, &dir);
     Vec3_Add_DestFirst(&at, &self->pos, &dir);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))Effect_OjamaFrameBoard_Draw,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((DrawCallback)Effect_OjamaFrameBoard_Draw,
                                                                     self, at.x, at.y, at.z, 0.0f);
 }
 
@@ -993,7 +993,7 @@ void Item_OjamaScreen_AddDraw(ItemObject *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(
-        (void (*)(void *))Item_OjamaScreen_Render, self, p.x, p.y, p.z, 0.0f);
+        (DrawCallback)Item_OjamaScreen_Render, self, p.x, p.y, p.z, 0.0f);
 }
 
 /* Draws Item_OjamaScreen_Update's three carrots. The models are placed at
@@ -1480,7 +1480,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
 /* Effect type 12: breaks the pop model into its twelve parts. */
 void Effect_CharaPop_SpawnParts(DrawEffect *self) {
     for (int i = 0; i < 12; i++) {
-        ItemObject *obj = ItemObject_AllocFromPool((void (*)(ItemObject *))Item_CharaPop_Part_Update);
+        ItemObject *obj = ItemObject_AllocFromPool(Item_CharaPop_Part_Update);
         if (obj != 0) {
             obj->variant = i;
             Item_CharaPop_Part_Update(obj);

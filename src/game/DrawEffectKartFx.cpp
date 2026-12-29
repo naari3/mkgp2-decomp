@@ -400,7 +400,7 @@ inline void VfxSlot::RenderIfUnmasked() {
         if (alpha <= 0.0f) return;
         slot->GetPosition(&position.x);
         clDrawManager *manager = teSingleton<clDrawManager>::GetInstance();
-        manager->AddSorted_DepthRange((void (*)(void *))EffectVfx_KartChild_SetRotQuatAndRender,
+        manager->AddSorted_DepthRange((DrawCallback)EffectVfx_KartChild_SetRotQuatAndRender,
                                        this, position.x, position.y, position.z, 0.0f);
         break;
     }
