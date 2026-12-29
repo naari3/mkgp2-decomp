@@ -16,6 +16,29 @@
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
 
+/* The beat of a lit caption, step by step: its scale dips, swells to 1.2
+ * while it turns opaque, sinks back, settles at 0.8 and rests there. */
+static inline void Pulse_Dip(std::auto_ptr<clFloatCounter> &scale, std::auto_ptr<clIntCounter> &fade, int frames) {
+    scale->Set(0.8f, 0.7f, frames);
+    fade->Set(204, 204, frames);
+}
+static inline void Pulse_Swell(std::auto_ptr<clFloatCounter> &scale, std::auto_ptr<clIntCounter> &fade, int frames) {
+    scale->Set(0.7f, 1.2f, frames);
+    fade->Set(204, 255, frames);
+}
+static inline void Pulse_Sink(std::auto_ptr<clFloatCounter> &scale, std::auto_ptr<clIntCounter> &fade, int frames) {
+    scale->Set(1.2f, 0.7f, frames);
+    fade->Set(255, 204, frames);
+}
+static inline void Pulse_Settle(std::auto_ptr<clFloatCounter> &scale, std::auto_ptr<clIntCounter> &fade, int frames) {
+    scale->Set(0.7f, 0.8f, frames);
+    fade->Set(204, 204, frames);
+}
+static inline void Pulse_Rest(std::auto_ptr<clFloatCounter> &scale, std::auto_ptr<clIntCounter> &fade, int frames) {
+    scale->Set(0.8f, 0.8f, frames);
+    fade->Set(204, 204, frames);
+}
+
 /* The background files, the wheel and pedal animation steps and the time
  * counter tables open the unit's .rodata. */
 const char *const kSelectBgFiles[4] = {
@@ -101,8 +124,7 @@ struct clMnHandleFont {
         : layer(layer_), unused08(0), x(0.0f), y(0.0f), mul(1.0f), counter(0),
           scale(new clFloatCounter), fade(new clIntCounter) {
         PreloadResource(RES_SEL_CAPTION_SELECT);
-        scale->Set(0.8f, 0.7f, 10);
-        fade->Set(204, 204, 10);
+        Pulse_Dip(scale, fade, 10);
     }
     void SetPos(float px, float py) {
         x = px;
@@ -222,24 +244,19 @@ void clMnHandleFont::Draw() {
     scale->Step();
     switch (counter) {
     case 0:
-        scale->Set(0.8f, 0.7f, 10);
-        fade->Set(204, 204, 10);
+        Pulse_Dip(scale, fade, 10);
         break;
     case 10:
-        scale->Set(0.7f, 1.2f, 16);
-        fade->Set(204, 255, 16);
+        Pulse_Swell(scale, fade, 16);
         break;
     case 26:
-        scale->Set(1.2f, 0.7f, 14);
-        fade->Set(255, 204, 14);
+        Pulse_Sink(scale, fade, 14);
         break;
     case 40:
-        scale->Set(0.7f, 0.8f, 10);
-        fade->Set(204, 204, 10);
+        Pulse_Settle(scale, fade, 10);
         break;
     case 50:
-        scale->Set(0.8f, 0.8f, 10);
-        fade->Set(204, 204, 10);
+        Pulse_Rest(scale, fade, 10);
         break;
     }
 }
@@ -363,53 +380,43 @@ void clMnPedalFontRight::Draw() {
     scale->Step();
     switch (counter) {
     case 0:
-        scale->Set(0.8f, 0.7f, 10);
-        fade->Set(204, 204, 10);
+        Pulse_Dip(scale, fade, 10);
         break;
     case 10:
-        scale->Set(0.7f, 1.2f, 16);
-        fade->Set(204, 255, 16);
+        Pulse_Swell(scale, fade, 16);
         break;
     case 26:
-        scale->Set(1.2f, 0.7f, 14);
-        fade->Set(255, 204, 14);
+        Pulse_Sink(scale, fade, 14);
         break;
     case 40:
-        scale->Set(0.7f, 0.8f, 10);
-        fade->Set(204, 204, 10);
+        Pulse_Settle(scale, fade, 10);
         break;
     case 50:
-        scale->Set(0.8f, 0.8f, 10);
-        fade->Set(204, 204, 10);
+        Pulse_Rest(scale, fade, 10);
         break;
     case 60:
         if (repeat) {
-            scale->Set(0.8f, 0.7f, 10);
-            fade->Set(204, 204, 10);
+            Pulse_Dip(scale, fade, 10);
         }
         break;
     case 70:
         if (repeat) {
-            scale->Set(0.7f, 1.2f, 16);
-            fade->Set(204, 255, 16);
+            Pulse_Swell(scale, fade, 16);
         }
         break;
     case 86:
         if (repeat) {
-            scale->Set(1.2f, 0.7f, 14);
-            fade->Set(255, 204, 14);
+            Pulse_Sink(scale, fade, 14);
         }
         break;
     case 100:
         if (repeat) {
-            scale->Set(0.7f, 0.8f, 10);
-            fade->Set(204, 204, 10);
+            Pulse_Settle(scale, fade, 10);
         }
         break;
     case 110:
         if (repeat) {
-            scale->Set(0.8f, 0.8f, 10);
-            fade->Set(204, 204, 10);
+            Pulse_Rest(scale, fade, 10);
         }
         break;
     }
@@ -467,24 +474,19 @@ void clMnPedalFontLeft::Draw() {
     scale->Step();
     switch (counter) {
     case 60:
-        scale->Set(0.8f, 0.7f, 10);
-        fade->Set(204, 204, 10);
+        Pulse_Dip(scale, fade, 10);
         break;
     case 70:
-        scale->Set(0.7f, 1.2f, 16);
-        fade->Set(204, 255, 16);
+        Pulse_Swell(scale, fade, 16);
         break;
     case 86:
-        scale->Set(1.2f, 0.7f, 14);
-        fade->Set(255, 204, 14);
+        Pulse_Sink(scale, fade, 14);
         break;
     case 100:
-        scale->Set(0.7f, 0.8f, 10);
-        fade->Set(204, 204, 10);
+        Pulse_Settle(scale, fade, 10);
         break;
     case 110:
-        scale->Set(0.8f, 0.8f, 70);
-        fade->Set(204, 204, 70);
+        Pulse_Rest(scale, fade, 70);
         break;
     }
 }
