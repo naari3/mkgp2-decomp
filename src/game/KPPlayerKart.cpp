@@ -1,5 +1,9 @@
-/* KPPlayerKart::Draw: draws the kart, its driver model and the optional
- * attachment bound to a joint of the driver. */
+/* KPPlayerKart, 0x8012A61C..0x8012BF5C: the player's kart of the Koopa coin
+ * challenge (clCGameKP): its models, the animation requests (jump, cheer,
+ * catch, throw, drop; each picks the next animation and fails while another
+ * one is still pending), the per-frame update (steering lean, the animation
+ * blends, the bobbing joints and the attachment bound to a driver joint) and
+ * Draw. */
 #include "game/types/HSD_JObj.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"
@@ -16,25 +20,6 @@
 #include "game/types/KartModelFiles.h"
 #include "game/types/KartAnimId.h"
 #include "game/types/operator_new.h"
-
-/*
- * 0x8012A71C..0x8012B394: challenge scene update.
- * Steers the driver toward the target lean, blends the driver /
- * lean / reaction animations, toggles the parts per mode, bobs two joints
- * and drives the attachment bound to a driver joint.
- */
-
-#ifdef __MWERKS__
-extern "C" {
-#endif
-
-/* 0x8012B924..0x8012BDA4: player kart animation requests. Each one picks
- * the next animation and its camera framing, and fails while another
- * request is still pending. */
-
-#ifdef __MWERKS__
-} /* extern "C" */
-#endif
 
 /* Clears the player kart before its models are loaded. */
 void KPPlayerKart::Clear() {
