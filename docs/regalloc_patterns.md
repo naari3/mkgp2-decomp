@@ -3909,6 +3909,8 @@ The float side of the tail (what took it from 26 diff lines to 0). The final ins
 - `k2 = &n->keys[n->index + 1]` is computed before `t = (float)n->frame / (float)k->count`;
 - statement order: qx, qy, the four colour starts, s10, s14, s18, then the four conversions, then the stores, then the pack.
 
+2026-12-29: the named start values are not needed. With x, y, scale x, scale y, rotation and then the four colour conversions as plain `k->f + t * (k2->f - k->f)` expressions the code is the same.
+
 How it was found: fix the integer side first (above), then enumerate declaration orders and statement orders of the nine float locals with a register-blind score, and read the first differing register against the colouring rule instead of the total. Tools used were throwaway; the method is `tools/nonmatching_check.py --diff`.
 
 The unit also had to own its `.sdata2` range (0x806D7480..0x806D74A0: a flag word, the function's literals, a second flag word defined after the function) so the literals are emitted by the compiler: `tools/autodata_carve.py .sdata2 LO HI`.

@@ -15814,3 +15814,21 @@ quoting another function's address, a `==== Name (0x...) ====` heading with
 the function elsewhere, "X above/below" on the wrong side, and comments of
 member functions that still say `self`. Below 0x80140000 the 12-28 sweep
 left only deliberate hits (17 project-wide).
+
+## Angles were written in degrees (12-29 02:45Z)
+
+About 1,100 literals of src/game are whole degrees converted to radians. Two
+factors occur. `0.017453289f` and its multiples (`0.17453289f` = 10 degrees,
+`0.2617993f` = 15, `1.570796f` = 90) come from a seven-digit pi:
+`deg * (3.141592f / 180.0f)`; 3, 6 and 12 degrees only come out right with that
+grouping. `0.017453292f` and its multiples come from the SDK's `MTXDegToRad`.
+The effects, items and cups use the first, the scenes, demos and object views
+mostly the second. The compiler folds both, in statements and in static tables:
+all 135 files gave the same code at the first try. In the same way
+`0.016666668f` is `1.0f / 60.0f` and `0.10000000149011612f` is `0.1f`.
+`tools/helpers/degrees.py` lists literals that still have such a spelling.
+
+A calculation in the middle of a statement needs no named locals in a fixed
+order when it reads naturally: clCSAnim::update's four start colours in locals
+declared ahead (regalloc_patterns 119) were not needed, position, scale,
+rotation and colours in this order as plain expressions give the same code.

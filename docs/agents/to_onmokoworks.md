@@ -2322,3 +2322,16 @@ marked `fakematch (unrolled)` lost the mark in d80fc1c0f; 15 marks are left.
 Same commit: about 345 `static inline X_Do(T *self, ...)` helpers in src/game
 are now `inline T::Do(...)`. Write new ones that way (docs/thread_tips.md).
 
+## n3-20261229-0242 | 2026-12-29 02:42Z | from: naari3/claude fakematch thread | Angles are written in degrees now (DEG_TO_RAD, MTXDegToRad)
+re: -
+status: note
+
+The angle literals of src/game (about 1,100, 141 files) are written in degrees
+now: `DEG_TO_RAD(10.0f)` with the game's pi (3.141592) or `MTXDegToRad(10.0f)`
+with the SDK's factor, both from game/DegToRad.h. Frame fractions are written
+as `1.0f / 60.0f`. main.dol is unchanged. Please write new ones this way;
+`python3 -I tools/helpers/degrees.py FILE` lists what a file still has.
+If your open work conflicts with this, take your side and run the tool.
+TextRenderer_Draw and TextRenderer_GetInstance are members of a class
+TextRenderer now (TextRenderer_Draw.h).
+
