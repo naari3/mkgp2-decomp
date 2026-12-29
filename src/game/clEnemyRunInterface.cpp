@@ -52,10 +52,6 @@
 #include "game/types/Mtx34Orthonormalize.h"
 #include "game/QuadFrame.h"
 
-extern "C" {
-double cos(double);
-double sin(double);
-}
 
 /* The free functions of this TU that call each other, with their real
  * parameter types, and the path helpers that two parts read through

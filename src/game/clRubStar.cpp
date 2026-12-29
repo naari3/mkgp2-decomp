@@ -34,10 +34,7 @@
 #include "game/types/RaceContextSlot.h"
 #include "game/types/clRubStar.h"
 
-extern "C" {
-/* MSL <wchar.h>, which game units do not see. */
-unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
-}
+#include "libc/wchar.h"
 
 /* Character names (kana, then upper-case romaji), indexed by character id. */
 extern "C" {

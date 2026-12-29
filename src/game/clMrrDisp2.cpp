@@ -24,9 +24,9 @@
 #include "game/types/math_fns.h"
 #include "game/KartItem.h"
 
+#include "game/ResourceTable.h"
 extern "C" {
 extern const float g_itemPanelFacePartOffsets[12];
-extern const float g_faceIconScaleX,g_faceIconScaleY;
 }
 inline void SetMarkPos(clFaceEffect *m,float px,float py) { m->x=px; m->y=py; }
 inline void DrawPanelMark(clMrrFace *self,unsigned char enabled,float x,float y,float scale) {
