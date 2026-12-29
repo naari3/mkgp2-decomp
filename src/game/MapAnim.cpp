@@ -815,6 +815,9 @@ void clMapAnimManager::DrawGroup(int group) {
         }
     }
 }
+/* Moves every track task of the group to frame value. The range check
+ * compares group with the size of that group's list rather than with the
+ * 32 groups (original_bugs.md); the only callers pass group 0. */
 void clMapAnimManager::SeekMapAnims(int group, int value) {
     if (group < 0 || group >= buckets[group].size()) {
         return;

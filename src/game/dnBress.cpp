@@ -502,6 +502,7 @@ void clDNBress::Tick() {
     }
 }
 
+/* The kart in first place, 0 if none. */
 static KartDriver *FindLeaderKart() {
     KartDriver *kart = 0;
     for (int i = 0; i < 8; i++) {

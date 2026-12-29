@@ -339,6 +339,7 @@ inline void DigitPanel::BeginHide() {
         reveal->Set(10, 0, 20);
     }
 }
+/* Shows the four sprites at the variant's places, slid left by offset. */
 inline void clRecDisp::ShowHudSprites(int variant) {
     for (int renderIndex = 0; renderIndex < 4; renderIndex++) {
         float x;

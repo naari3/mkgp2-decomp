@@ -46,6 +46,8 @@ void TextRow::Draw() {
     }
 }
 
+/* Adds a text piece in the row's position, scale, font, alignment and
+ * alpha; the row is laid out again on the next draw. */
 void TextRow::AddText(const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing) {
     dirty = 1;
     TextManager *t = new TextManager;
@@ -95,6 +97,7 @@ static unsigned int PackColorB(unsigned char r, unsigned char g, unsigned char b
     return Color_PackRGBA(r, g, b, a);
 }
 
+/* Gives every piece the new alpha, keeping its colour. */
 void TextRow::SetAlpha(unsigned char alpha) {
     TextManager *sprite;
     this->alpha = alpha;

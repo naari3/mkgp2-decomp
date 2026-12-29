@@ -200,6 +200,7 @@ void clEzMenu::Draw() {
     G2D_End();
 }
 
+/* Fades the title (sprites 0..6) in from black like TickSelectFadeIn. */
 void clEzMenu::TickTitleFadeIn() {
     unsigned int v = fade->Value();
     unsigned int c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;

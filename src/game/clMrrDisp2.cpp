@@ -780,6 +780,9 @@ void clMrrDisp2::Update() {
     slide->Step();
 }
 
+/* Calls each marker's face effect in the sorted order, but
+ * clFaceEffect::Dummy is empty, so nothing is drawn here (Update sets the
+ * markers' sprites up). */
 void clMrrDisp2::Draw() {
     for (int i = 0; i < 8; ++i) {
         clMrrFace *face = markers[order[i]];

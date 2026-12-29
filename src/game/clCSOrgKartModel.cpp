@@ -261,6 +261,8 @@ void clCSOrgKartModel::SetPos(float x, float y, float z) {
     }
 }
 
+/* Scales the kart, tires and, if loaded, the driver, its animation and the
+ * pony. */
 void clCSOrgKartModel::SetScale(float x, float y, float z) {
     if (kart != 0) {
         kart->SetJObjScaleXYZ(x, y, z);
@@ -296,6 +298,7 @@ void clCSOrgKartModel::SetRotation(float x, float y, float z) {
     }
 }
 
+/* Tints the kart, tires, driver and pony (not the driver's animation). */
 void clCSOrgKartModel::SetColor(float r, float gr, float b, float a) {
     if (kart != 0) {
         kart->SetColorRGBA(0, r, gr, b, a);
@@ -309,6 +312,7 @@ void clCSOrgKartModel::SetColor(float r, float gr, float b, float a) {
     }
 }
 
+/* Fades the kart, tires, driver and pony (not the driver's animation). */
 void clCSOrgKartModel::SetAlpha(float a) {
     if (kart != 0) {
         kart->SetColorAlphaOnly(a);

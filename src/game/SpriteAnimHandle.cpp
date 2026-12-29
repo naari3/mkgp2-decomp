@@ -82,6 +82,8 @@ SpriteAnimHandle::~SpriteAnimHandle() {
     }
 }
 
+/* Passes the parameters that changed (up to 50, ending at -1) to the
+ * sprite, then releases it. */
 void SpriteAnimHandle::Flush() {
     if (sprite) {
         for (int i = 0; i < 50; ++i) {
