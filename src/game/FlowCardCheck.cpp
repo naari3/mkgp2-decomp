@@ -1510,8 +1510,7 @@ int clFlowCardCheck::Update() {
                 timeLeft = -1.0f;
                 UiSE_Decide2();
                 state = STATE_EXIT;
-                SetRumbleOutput(0, 0);
-                SetRumbleOutput(1, 0);
+                StopRumble();
             }
         }
         break;
