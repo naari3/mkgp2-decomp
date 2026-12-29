@@ -737,16 +737,16 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
             {-1.61452f, 5.03625f, 0.087359995f}
         };
         int signs[8][2] = {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}, {-1, -1}, {1, -1}, {1, 1}, {-1, 1}};
-        float dims[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-        dims[0] = Math_FAbs(pts[0].x - pts[1].x);
-        dims[1] = Math_FAbs(pts[1].y - pts[2].y);
-        dims[2] = Math_FAbs(pts[4].x - pts[5].x);
-        dims[3] = Math_FAbs(pts[5].y - pts[6].y);
-        float ctr[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-        ctr[0] = (pts[0].x + pts[1].x) / 2.0f;
-        ctr[1] = (pts[1].y + pts[2].y) / 2.0f;
-        ctr[2] = (pts[4].x + pts[5].x) / 2.0f;
-        ctr[3] = (pts[5].y + pts[6].y) / 2.0f;
+        Vec2 dims[2] = {{0.0f, 0.0f}, {0.0f, 0.0f}};
+        dims[0].x = Math_FAbs(pts[0].x - pts[1].x);
+        dims[0].y = Math_FAbs(pts[1].y - pts[2].y);
+        dims[1].x = Math_FAbs(pts[4].x - pts[5].x);
+        dims[1].y = Math_FAbs(pts[5].y - pts[6].y);
+        Vec2 ctr[2] = {{0.0f, 0.0f}, {0.0f, 0.0f}};
+        ctr[0].x = (pts[0].x + pts[1].x) / 2.0f;
+        ctr[0].y = (pts[1].y + pts[2].y) / 2.0f;
+        ctr[1].x = (pts[4].x + pts[5].x) / 2.0f;
+        ctr[1].y = (pts[5].y + pts[6].y) / 2.0f;
         float uv0[2][2];
         Vec out[4];
         int uvIdx[4][2] = {{0, 1}, {1, 1}, {1, 0}, {0, 0}};
@@ -785,15 +785,15 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                     off = 10.0f;
                 }
                 ResourceTable_GetSizeXY(id, &sx, &sy);
-                h = dims[1];
-                cy = ctr[1];
+                h = dims[0].y;
+                cy = ctr[0].y;
                 for (int i = 0; i < 4; i++) {
                     p = pts[i];
-                    p.x = scale * (dims[0] / 2.0f / 64.0f * (sx / 2.0f));
+                    p.x = scale * (dims[0].x / 2.0f / 64.0f * (sx / 2.0f));
                     if (signs[i][0] == 1) {
-                        p.x = ctr[0] + p.x;
+                        p.x = ctr[0].x + p.x;
                     } else {
-                        p.x = ctr[0] - p.x;
+                        p.x = ctr[0].x - p.x;
                     }
                     if (signs[i][1] == 1) {
                         p.y = scale * (h / 2.0f / 64.0f * (sy / 2.0f + off));

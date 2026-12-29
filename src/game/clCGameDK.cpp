@@ -94,31 +94,44 @@ struct IconPos { float x, y; };
 static const int sUnusedIds[10] = {
     0x14BA, 0x14BB, 0x14BC, 0x14BD, 0x14BE, 0x14BF, 0x14C0, 0x14C1, 0x14C2, 0x14C3
 };
-static const IconPos s_iconPos[8] = {
+/* The counter of shells kicked: the plate, a shell, "x", the count, "/" and
+ * the number to reach. */
+enum CounterIcon {
+    ICON_PLATE,
+    ICON_SHELL,
+    ICON_TIMES,
+    ICON_TENS,
+    ICON_ONES,
+    ICON_SLASH,
+    ICON_GOAL_TENS,
+    ICON_GOAL_ONES,
+    ICON_COUNT
+};
+static const IconPos s_iconPos[ICON_COUNT] = {
     { 520.0f, 421.25f }, { 450.0f, 419.25f }, { 485.0f, 421.25f }, { 515.0f, 419.25f },
     { 545.0f, 419.25f }, { 565.0f, 426.25f }, { 580.0f, 433.25f }, { 598.0f, 433.25f },
 };
 
 struct IconSet {
-    ResCtrl icons[8];
+    ResCtrl icons[ICON_COUNT];
     unsigned char exiting;
     float slide;
     IconSet(int count, const IconPos *pos) {
         PreloadResource(RES_CH_COUNTER_PLATE);
         PreloadResource(RES_CH_COUNTER_SLASH);
         PreloadResource(RES_COIN_DIGIT_0);
-        icons[0].resId = RES_CH_COUNTER_PLATE;
-        icons[1].resId = RES_CH_COUNTER_NOKONOKO;
-        icons[2].resId = RES_CH_COUNTER_TIMES;
-        icons[3].resId = RES_BLANK;
-        icons[4].resId = RES_COIN_DIGIT_0;
-        icons[5].resId = RES_CH_COUNTER_SLASH;
-        icons[6].resId = count / 10 + RES_COIN_DIGIT_0;
-        icons[7].resId = count % 10 + RES_COIN_DIGIT_0;
-        icons[5].SetScale(0.8f);
-        icons[6].SetScale(0.6f);
-        icons[7].SetScale(0.6f);
-        for (int i = 0; i < 8; i++) {
+        icons[ICON_PLATE].resId = RES_CH_COUNTER_PLATE;
+        icons[ICON_SHELL].resId = RES_CH_COUNTER_NOKONOKO;
+        icons[ICON_TIMES].resId = RES_CH_COUNTER_TIMES;
+        icons[ICON_TENS].resId = RES_BLANK;
+        icons[ICON_ONES].resId = RES_COIN_DIGIT_0;
+        icons[ICON_SLASH].resId = RES_CH_COUNTER_SLASH;
+        icons[ICON_GOAL_TENS].resId = count / 10 + RES_COIN_DIGIT_0;
+        icons[ICON_GOAL_ONES].resId = count % 10 + RES_COIN_DIGIT_0;
+        icons[ICON_SLASH].SetScale(0.8f);
+        icons[ICON_GOAL_TENS].SetScale(0.6f);
+        icons[ICON_GOAL_ONES].SetScale(0.6f);
+        for (int i = 0; i < ICON_COUNT; i++) {
             icons[i].Show(pos[i].x, pos[i].y);
         }
         exiting = 0;
@@ -145,12 +158,12 @@ inline void IconSet::SetCounter(int shown) {
     }
     int ones = shown % 10;
     int tens = (shown - ones) / 10;
-    icons[3].Clear();
-    icons[4].Clear();
-    icons[3].resId = tens != 0 ? tens + RES_COIN_DIGIT_0 : RES_BLANK;
-    icons[4].resId = ones + RES_COIN_DIGIT_0;
-    icons[3].Show(s_iconPos[3].x, s_iconPos[3].y);
-    icons[4].Show(s_iconPos[4].x, s_iconPos[4].y);
+    icons[ICON_TENS].Clear();
+    icons[ICON_ONES].Clear();
+    icons[ICON_TENS].resId = tens != 0 ? tens + RES_COIN_DIGIT_0 : RES_BLANK;
+    icons[ICON_ONES].resId = ones + RES_COIN_DIGIT_0;
+    icons[ICON_TENS].Show(s_iconPos[ICON_TENS].x, s_iconPos[ICON_TENS].y);
+    icons[ICON_ONES].Show(s_iconPos[ICON_ONES].x, s_iconPos[ICON_ONES].y);
 }
 
 /* Slides the counter off to the right once it is leaving, and draws it. */
@@ -160,11 +173,11 @@ inline void IconSet::UpdateIcons() {
             return;
         }
         slide += 0.1f;
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < ICON_COUNT; i++) {
             icons[i].Show(640.0f * slide + s_iconPos[i].x, s_iconPos[i].y);
         }
     }
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < ICON_COUNT; i++) {
         icons[i].DrawOnce(0);
     }
 }

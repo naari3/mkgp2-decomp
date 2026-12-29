@@ -31,7 +31,7 @@
 #include "game/TransitionEffect.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/types/Vec.h"
-#include "game/types/RCQuadPtsC.h"
+#include "game/types/Vec2.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/BananaField.h"
 #include "game/KartMovement.h"
@@ -69,46 +69,46 @@ struct RaceSound; extern RaceSound *g_raceSound;
 
 extern "C" {
 
-extern const RCQuadPtsC g_reverseStartQuad = {
-    { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
+extern const Vec2 g_reverseStartQuad[4] = {
+    {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f}
 };
 Vec g_reverseChallengeCamEye;
 Vec g_reverseChallengeCamInterest;
+}
 
-/* Whether p is inside g_reverseStartQuad seen from above (n: the four
- * edge normals). */
-static unsigned char RC_InsideStartQuad(Vec *p, float *n) {
-    float dx = p->x - g_reverseStartQuad.p[1][0];
-    float dz = -(p->z - g_reverseStartQuad.p[1][1]);
-    if (dz * n[0] + dx * n[1] > 0.0f) {
+/* The edges of g_reverseStartQuad, each from its corner to the next. */
+struct RCQuadEdges {
+    Vec2 e[4];
+    RCQuadEdges() {
+        for (int i = 0; i < 3; i++) {
+            e[i].x = g_reverseStartQuad[i + 1].x - g_reverseStartQuad[i].x;
+            e[i].y = g_reverseStartQuad[i + 1].y - g_reverseStartQuad[i].y;
+        }
+        e[3].x = g_reverseStartQuad[0].x - g_reverseStartQuad[3].x;
+        e[3].y = g_reverseStartQuad[0].y - g_reverseStartQuad[3].y;
+    }
+};
+
+/* Whether p is inside g_reverseStartQuad seen from above. */
+static unsigned char RC_InsideStartQuad(Vec *p, const RCQuadEdges &edges) {
+    float dx = p->x - g_reverseStartQuad[1].x;
+    float dz = -(p->z - g_reverseStartQuad[1].y);
+    if (dz * edges.e[0].x + dx * edges.e[0].y > 0.0f) {
         return 0;
     }
-    if (dz * n[2] + dx * n[3] > 0.0f) {
+    if (dz * edges.e[1].x + dx * edges.e[1].y > 0.0f) {
         return 0;
     }
-    dx = p->x - g_reverseStartQuad.p[3][0];
-    dz = -(p->z - g_reverseStartQuad.p[3][1]);
-    if (dz * n[4] + dx * n[5] > 0.0f) {
+    dx = p->x - g_reverseStartQuad[3].x;
+    dz = -(p->z - g_reverseStartQuad[3].y);
+    if (dz * edges.e[2].x + dx * edges.e[2].y > 0.0f) {
         return 0;
     }
-    if (dz * n[6] + dx * n[7] > 0.0f) {
+    if (dz * edges.e[3].x + dx * edges.e[3].y > 0.0f) {
         return 0;
     }
     return 1;
 }
-}
-
-struct RCQuadEdges {
-    float e[4][2];
-    RCQuadEdges() {
-        for (int i = 0; i < 3; i++) {
-            e[i][0] = g_reverseStartQuad.p[i + 1][0] - g_reverseStartQuad.p[i][0];
-            e[i][1] = g_reverseStartQuad.p[i + 1][1] - g_reverseStartQuad.p[i][1];
-        }
-        e[3][0] = g_reverseStartQuad.p[0][0] - g_reverseStartQuad.p[3][0];
-        e[3][1] = g_reverseStartQuad.p[0][1] - g_reverseStartQuad.p[3][1];
-    }
-};
 
 /* Builds the challenge: course, light and shadow, the kart (driving
  * backwards) at the start, Lakitu, camera, HUD, the timer, the banana field
@@ -192,7 +192,7 @@ int clCGameWC::Update() {
             accel = 1.0f;
         }
         Mtx44_GetTranslation_RowMajor(&pos, car->GetDriver()->GetKartRootMtx());
-        if (RC_InsideStartQuad(&pos, (float *)edges) == 1) {
+        if (RC_InsideStartQuad(&pos, *edges) == 1) {
             int yaw = car->movement->yaw;
             if (yaw < 0) {
                 yaw = -yaw % 360 - 360;

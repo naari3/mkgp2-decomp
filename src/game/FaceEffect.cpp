@@ -77,16 +77,16 @@ static const int kModeRes[10] = {
     RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2
 };
 
-/* Nothing reads this table. Element type read off the values (all floats):
- * pairs; pairs 19-27 are pairs 10-18 with x negated. */
-const float FaceEffect_rodata_803DB4B8[56] = {
-    1.0f, 4.0f, 0.5f, 6.5f, 0.0f, 0.0f, 0.0f, 0.0f,
-    12.5f, 8.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, 10.0f, 4.0f, 24.0f, 2.0f,
-    32.0f, 6.0f, 10.0f, 6.0f, 18.0f, 12.0f, 28.0f, 24.0f,
-    20.0f, 4.0f, 32.0f, 7.0f, 41.0f, 14.0f, -10.0f, 4.0f,
-    -24.0f, 2.0f, -32.0f, 6.0f, -10.0f, 6.0f, -18.0f, 12.0f,
-    -28.0f, 24.0f, -20.0f, 4.0f, -32.0f, 7.0f, -41.0f, 14.0f
+/* Nothing reads this table. Element type read off the values: entries
+ * 19-27 are entries 10-18 with x negated. */
+const Vec2 FaceEffect_rodata_803DB4B8[28] = {
+    { 1.0f, 4.0f }, { 0.5f, 6.5f }, { 0.0f, 0.0f }, { 0.0f, 0.0f },
+    { 12.5f, 8.5f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f },
+    { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 10.0f, 4.0f }, { 24.0f, 2.0f },
+    { 32.0f, 6.0f }, { 10.0f, 6.0f }, { 18.0f, 12.0f }, { 28.0f, 24.0f },
+    { 20.0f, 4.0f }, { 32.0f, 7.0f }, { 41.0f, 14.0f }, { -10.0f, 4.0f },
+    { -24.0f, 2.0f }, { -32.0f, 6.0f }, { -10.0f, 6.0f }, { -18.0f, 12.0f },
+    { -28.0f, 24.0f }, { -20.0f, 4.0f }, { -32.0f, 7.0f }, { -41.0f, 14.0f }
 };
 
 static const Vec2 kIconOffset[13] = {

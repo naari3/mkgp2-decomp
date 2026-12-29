@@ -13,6 +13,7 @@
  * the zero word at 0x803DA70C after clEnemyFace.cpp's names.
  */
 
+#include "game/types/Vec2.h"
 #include "game/GameIds.h"
 #include "libc/stddef.h"
 #include "game/types/clCamera.h"
@@ -984,80 +985,80 @@ static void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, Face
 /* UVs of the two quads from rect (left, top, right, bottom): the upper
  * quad from the middle line up to the top, the lower from the bottom up to
  * the middle. */
-static void FillFaceUV(float *uv, const float *rect) {
+static void FillFaceUV(Vec2 *uv, const float *rect) {
     float mid = Lerp(rect[1], rect[3], 0.5f);
-    uv[0] = rect[0];
-    uv[1] = mid;
-    uv[2] = rect[2];
-    uv[3] = mid;
-    uv[4] = rect[2];
-    uv[5] = rect[1];
-    uv[6] = rect[0];
-    uv[7] = rect[1];
-    uv[8] = rect[0];
-    uv[9] = rect[3];
-    uv[10] = rect[2];
-    uv[11] = rect[3];
-    uv[12] = rect[2];
-    uv[13] = mid;
-    uv[14] = rect[0];
-    uv[15] = mid;
+    uv[0].x = rect[0];
+    uv[0].y = mid;
+    uv[1].x = rect[2];
+    uv[1].y = mid;
+    uv[2].x = rect[2];
+    uv[2].y = rect[1];
+    uv[3].x = rect[0];
+    uv[3].y = rect[1];
+    uv[4].x = rect[0];
+    uv[4].y = rect[3];
+    uv[5].x = rect[2];
+    uv[5].y = rect[3];
+    uv[6].x = rect[2];
+    uv[6].y = mid;
+    uv[7].x = rect[0];
+    uv[7].y = mid;
 }
 
 /* The same UVs as FillFaceUV (a second copy, written with locals); the
  * name is ours. */
-static void FillFaceUVExpanded(float *uv, const float *rect) {
+static void FillFaceUVExpanded(Vec2 *uv, const float *rect) {
     float bottom, left, mid, right;
     float top = rect[1];
     bottom = rect[3];
     left = rect[0];
     mid = Lerp(top, bottom, 0.5f);
     right = rect[2];
-    uv[0] = left;
-    uv[1] = mid;
-    uv[2] = right;
-    uv[3] = mid;
-    uv[4] = right;
-    uv[5] = top;
-    uv[6] = left;
-    uv[7] = top;
-    uv[8] = left;
-    uv[9] = bottom;
-    uv[10] = right;
-    uv[11] = bottom;
-    uv[12] = right;
-    uv[13] = mid;
-    uv[14] = left;
-    uv[15] = mid;
+    uv[0].x = left;
+    uv[0].y = mid;
+    uv[1].x = right;
+    uv[1].y = mid;
+    uv[2].x = right;
+    uv[2].y = top;
+    uv[3].x = left;
+    uv[3].y = top;
+    uv[4].x = left;
+    uv[4].y = bottom;
+    uv[5].x = right;
+    uv[5].y = bottom;
+    uv[6].x = right;
+    uv[6].y = mid;
+    uv[7].x = left;
+    uv[7].y = mid;
 }
 
 /* The same with the offset doubled. */
-static void FillDisplacedFaceUV(float *uv, const float *rect, FaceDrawVec *offset) {
+static void FillDisplacedFaceUV(Vec2 *uv, const float *rect, FaceDrawVec *offset) {
     FillFaceUVExpanded(uv, rect);
     offset->x += offset->x;
     offset->z += offset->z;
 }
 
 /* UVs of one quad covering the whole rect. */
-static void FillTopFaceUV(float *uv, const float *rect) {
+static void FillTopFaceUV(Vec2 *uv, const float *rect) {
     float top, left, right;
     left = rect[0];
     float bottom = rect[3];
     right = rect[2];
     top = rect[1];
-    uv[0] = left;
-    uv[1] = bottom;
-    uv[2] = right;
-    uv[3] = bottom;
-    uv[4] = right;
-    uv[5] = top;
-    uv[6] = left;
-    uv[7] = top;
+    uv[0].x = left;
+    uv[0].y = bottom;
+    uv[1].x = right;
+    uv[1].y = bottom;
+    uv[2].x = right;
+    uv[2].y = top;
+    uv[3].x = left;
+    uv[3].y = top;
 }
 
 /* Sends one quad, shifted by offset's x and z, with one colour and its UVs.
  * DrawFaceQuadPlain is the same without the shift. */
-static void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, u32 color) {
+static void DrawFaceQuad(FaceDrawVec *p, Vec2 *uv, FaceDrawVec *offset, u32 color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     float z, x;
     x = offset->x;
@@ -1067,36 +1068,36 @@ static void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, u32 col
         GXParam1f32(p[k].y);
         GXParam1f32(z + p[k].z);
         GXColor1u32(color);
-        GXTexCoord1f32(uv[k * 2]);
-        GXTexCoord1f32(uv[k * 2 + 1]);
+        GXTexCoord1f32(uv[k].x);
+        GXTexCoord1f32(uv[k].y);
     }
 }
 
 /* One quad in a single colour (offset is not used). */
-static void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, u32 color) {
+static void DrawFaceQuadPlain(FaceDrawVec *p, Vec2 *uv, FaceDrawVec *offset, u32 color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     for (int k = 0; k < 4; ++k) {
         GXParam1f32(p[k].x);
         GXParam1f32(p[k].y);
         GXParam1f32(p[k].z);
         GXColor1u32(color);
-        GXTexCoord1f32(uv[k * 2]);
-        GXTexCoord1f32(uv[k * 2 + 1]);
+        GXTexCoord1f32(uv[k].x);
+        GXTexCoord1f32(uv[k].y);
     }
 }
 
-static void DrawPlainQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
+static void DrawPlainQuads(FaceDrawVec *&draw, Vec2 *tex, FaceDrawVec *offset, int &i) {
     for (i = 0; i < 2; ++i) {
         DrawFaceQuadPlain(draw, tex, offset, 0xffffffff);
-        tex += 8;
+        tex += 4;
         draw += 4;
     }
 }
 
-static void DrawQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
+static void DrawQuads(FaceDrawVec *&draw, Vec2 *tex, FaceDrawVec *offset, int &i) {
     for (i = 0; i < 2; ++i) {
         DrawFaceQuad(draw, tex, offset, 0xffffffff);
-        tex += 8;
+        tex += 4;
         draw += 4;
     }
 }
@@ -1140,10 +1141,10 @@ static void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const 
     }
 }
 
-static void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, FaceDrawVec *offset, u32 color) {
+static void DrawCachedQuads(FaceDrawVec *&vertexBase, Vec2 *&uvBase, FaceDrawVec *offset, u32 color) {
     for (int i = 0; i < 2; ++i) {
         DrawFaceQuad(vertexBase, uvBase, offset, color);
-        uvBase += 8;
+        uvBase += 4;
         vertexBase += 4;
     }
 }
@@ -1182,7 +1183,7 @@ inline void clEFacePoly::DrawPen(const int &pen, FaceMtx &projection, FaceMtx &t
 void clEFacePoly::DrawPoly() {
     FaceDrawVec vertices[8];
     FaceMtx world[2], view, temporary, scale, translation, projection;
-    float uv[16];
+    Vec2 uv[8];
     FaceMtx copy;
     float rect[4];
     FaceDrawVec offset, eye;
@@ -1264,17 +1265,17 @@ void clEFacePoly::DrawPoly() {
         DrawQuads(draw, uv, &offset, quad);
     }
     FaceDrawVec *vertexBase = vertices;
-    float *uvBase;
+    Vec2 *uvBase;
     const FaceDrawVec *alternateBase = sQuadWide;
     BuildFaceQuads(this, vertexBase, alternateBase, world);
     Resource_LoadTexUV(nameRes, rect);
     uvBase = uv;
     FillDisplacedFaceUV(uvBase, rect, &offset);
     FaceDrawVec *draw = vertexBase;
-    float *tex = uvBase;
+    Vec2 *tex = uvBase;
     for (int i = 0; i < 2; ++i) {
         DrawFaceQuad(draw, tex, &offset, 0xffffffff);
-        tex += 8;
+        tex += 4;
         draw += 4;
     }
     if (kart->rank == 0) {

@@ -113,17 +113,16 @@ void Item_Tick_Klaxon(ItemObject *self) {
         Item_StartSpriteAnim(self, 0);
     }
     if (self->sprite.anim == 1) {
-        float scale[6] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
+        float scale[2][3] = { { 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f } };
         float x = self->sprite.frame;
         for (int n = 0; n < 2; n++) {
             ScaleKey *k = g_hornScaleKeys[n];
-            float *out = &scale[n * 3];
             for (int i = 0; i < 3; i++) {
-                k[i].Eval(x, &out[i]);
+                k[i].Eval(x, &scale[n][i]);
             }
         }
-        self->sprite.SetJointScaleByName("horn_chn5_joint", scale[0], scale[1], scale[2]);
-        self->sprite.SetJointScaleByName("horn_chn6_joint", scale[3], scale[4], scale[5]);
+        self->sprite.SetJointScaleByName("horn_chn5_joint", scale[0][0], scale[0][1], scale[0][2]);
+        self->sprite.SetJointScaleByName("horn_chn6_joint", scale[1][0], scale[1][1], scale[1][2]);
     }
     Item_HideInFirstPerson(self, w->driver);
 }
