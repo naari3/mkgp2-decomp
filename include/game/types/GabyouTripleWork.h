@@ -19,7 +19,7 @@ struct GabyouTripleWork {
     /* 0x05C */ ItemObject *items[TRIPLE_ITEMS];  /* the three tacks */
     /* 0x068 */ ItemObject *held;      /* gabyou carried in the hand */
     /* 0x06C */ unsigned char pad_06C[0x28];
-    /* 0x094 */ void *owner;
+    /* 0x094 */ int ownerSlot;
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *hitKart;  /* kart the trio hit */
     /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */

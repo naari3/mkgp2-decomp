@@ -302,7 +302,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             state->effect = DrawEffect_SpawnDirect(Effect_OnchiSoundWave_Update);
             if (state->effect) {
                 state->effect->work.driver = state->target;
-                state->effect->work.target = item;
+                state->effect->work.item = item;
             }
             item->subStep++;
             break;

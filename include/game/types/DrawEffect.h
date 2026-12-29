@@ -26,7 +26,7 @@ typedef void (*DrawEffectCallback)(DrawEffect *);
  * common use. */
 struct DrawEffectWork {
     /* 0x00 */ union {
-        void *target;  /* object the effect follows */
+        struct KartDriver *target;  /* kart the effect follows */
         struct ItemObject *item;  /* item the effect follows (hit and homing effects) */
         struct DebrisResponder *responder;  /* item-box debris (Effect_DebrisArray_Update) */
         struct BurstParticle *particles;  /* Effect_ParticleBurst_Update's 36 particles */
@@ -197,7 +197,7 @@ struct DrawEffect {
     };
 
     void ReleaseCallbackResources();
-    DrawEffect *SetTarget(void *object);
+    DrawEffect *SetTarget(struct KartDriver *kart);
     void SetAverageTireStrength(float left, float right);
     void SetTerrainTypes(signed char left, signed char right);
     void SetDrawSpecialEffect(unsigned char value);

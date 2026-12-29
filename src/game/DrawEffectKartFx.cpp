@@ -4460,10 +4460,10 @@ void DrawEffect::ReleaseCallbackResources()
     Free();
 }
 
-DrawEffect *DrawEffect::SetTarget(void *object)
+DrawEffect *DrawEffect::SetTarget(KartDriver *kart)
 {
     if (this != 0) {
-        work.target = object;
+        work.target = kart;
     }
     return this;
 }

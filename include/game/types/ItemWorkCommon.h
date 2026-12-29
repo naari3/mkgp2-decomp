@@ -99,10 +99,7 @@ struct ItemWorkCommon {
     /* 0x08C */ unsigned int hitCooldown;
     /* 0x090 */ signed char active;
     /* 0x091 */ unsigned char pad_091[0x3];
-    /* 0x094 */ union {
-        int ownerSlot;  /* race-context index supplied by the kart that used the item */
-        void *owner;
-    };
+    /* 0x094 */ int ownerSlot;  /* race-context index supplied by the kart that used the item */
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;
     /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
@@ -115,7 +112,7 @@ struct ItemWorkCommon {
     void SetAliased(unsigned char on) { aliased = on; }
     /* An item that another one leaves behind counts as used by the same kart.
      * Templates, because several items have a work struct of their own. */
-    template <class Work> void SetUserFrom(const Work &from) { owner = from.owner; driver = from.driver; }
+    template <class Work> void SetUserFrom(const Work &from) { ownerSlot = from.ownerSlot; driver = from.driver; }
     /* And as the same alias of its kind. */
     template <class Work> void SetAliasFrom(const Work &from) { SetAliased(from.aliased); aliasKind = from.aliasKind; }
     void StopRollSE();

@@ -112,7 +112,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
                         Mtx44_GetTranslation_RowMajor(&c->position,
                                                       sub->driver->GetJointByIdx(KARTJOINT_HAND));
                         Vec3_Copy(&Work(c)->dir, &sub->launchDir);
-                        Work(c)->owner = sub->owner;
+                        Work(c)->ownerSlot = sub->ownerSlot;
                         Work(c)->driver = sub->driver;
                         /* launch yaw and speed of each shell */
                         float angles[3] = { DEG_TO_RAD(5.0f), DEG_TO_RAD(30.0f), DEG_TO_RAD(-30.0f) };

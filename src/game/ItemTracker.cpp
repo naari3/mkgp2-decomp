@@ -32,9 +32,9 @@ void ItemObject_WritePositionTo(ItemObject *item, Vec position) {
     }
 }
 
-float *ItemObject_GetPositionPtr(ItemObject *item) {
+Vec *ItemObject_GetPositionPtr(ItemObject *item) {
     if (item != 0) {
-        return &item->position.x;
+        return &item->position;
     }
     return 0;
 }

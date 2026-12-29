@@ -18,7 +18,7 @@ struct EnrakuWork {
     /* 0x050 */ unsigned char pad_050[0x2C];
     /* 0x07C */ struct KartDriver *homing;  /* ItemWorkCommon::homing: kart homed on, cleared when deflected */
     /* 0x080 */ unsigned char pad_080[0x14];
-    /* 0x094 */ void *owner;
+    /* 0x094 */ int ownerSlot;
     /* 0x098 */ struct KartDriver *driver;
     /* 0x09C */ struct KartDriver *target;
     /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */

@@ -96,7 +96,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
             w->hand->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN_56);
             w->hand->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 1);
             w->hand->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 0);
-            w->hand->common.ownerSlot = w->owner.slot;
+            w->hand->common.ownerSlot = w->ownerSlot;
             w->hand->common.driver = w->driver;
             w->hand->hitPriority = 4;
             w->hand->hitState = ITEMHIT_OFF;

@@ -518,5 +518,5 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
     }
     Vec3_Copy(&effect->vel, &velocity);
     effect->work.driver = context->target;
-    if (kind == PIESPLASH_STILL) effect->work.target = item->hitBy;
+    if (kind == PIESPLASH_STILL) effect->work.item = item->hitBy;
 }

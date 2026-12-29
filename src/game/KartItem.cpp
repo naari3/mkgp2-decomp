@@ -638,7 +638,7 @@ inline void KartDriver::EnterRace(int id, int characterId, float (*matrix)[4], i
     else
         localPlayer = 0;
     matrixSource = matrix;
-    contextSlot = GetRaceContextPtr()->AllocDriver(id, characterId, (float (*)[3][4])matrix, this, slot);
+    contextSlot = GetRaceContextPtr()->AllocDriver(id, characterId, matrix, this, slot);
     model->BindMatrixSource(matrix);
     driver->BindMatrixSource(matrix);
     driver->DriveAnimAndSkin(0.0f, 1.0f, 0);

@@ -52,7 +52,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
         for (i = 0; i < TRIPLE_ITEMS; i++) {
             sub->items[i] = ItemObject_SpawnWithAlias(ITEM_BANANA_TRAIN_CAR);
             if (sub->items[i] != 0) {
-                sub->items[i]->common.owner = sub->owner;
+                sub->items[i]->common.ownerSlot = sub->ownerSlot;
                 sub->items[i]->common.driver = sub->driver;
                 sub->items[i]->parent = self;
                 sub->items[i]->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96);

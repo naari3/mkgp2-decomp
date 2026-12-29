@@ -316,7 +316,7 @@ void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
             Vec3_Copy(&e->pos, &pos);
             e->pos.y += 1.5f;
             e->work.spray.ground = ground;
-            e->work.target = owner;
+            e->work.item = owner;
         }
         break;
     case TERRAIN_WATER_SPLASH:
@@ -326,7 +326,7 @@ void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
             if (s != 0) {
                 Vec3_Copy(&s->pos, &pos);
                 s->pos.y += 1.0f;
-                s->work.target = owner;
+                s->work.item = owner;
                 s->work.spray.ground = ground;
             }
         }
@@ -520,7 +520,7 @@ static inline void ItemSpray_Place(DrawEffect *self)
 void Effect_KartSmokeRing_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (self->work.target == 0) {
+        if (self->work.item == 0) {
             self->Free();
             return;
         }
@@ -565,7 +565,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
 void Effect_MudOrWater_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (self->work.target == 0) {
+        if (self->work.item == 0) {
             self->Free();
             return;
         }

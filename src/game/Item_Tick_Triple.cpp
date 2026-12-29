@@ -62,7 +62,7 @@ void Item_Tick_Triple(ItemObject *self) {
             break;
         }
         if (w->child) {
-            w->child->common.owner = w->owner;
+            w->child->common.ownerSlot = w->ownerSlot;
             w->child->common.driver = w->driver;
         }
         self->state++;

@@ -466,7 +466,7 @@ void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed 
                 e->work.driver = work->target;
             }
             if (type == SPLASH_PUSHED) {
-                e->work.target = src->hitBy;
+                e->work.item = src->hitBy;
             }
             if (type == SPLASH_BLOCKED || type == SPLASH_ITEM_HIT || type == SPLASH_WALL_END) {
                 e->work.hitSplash.big = 1;

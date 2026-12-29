@@ -109,7 +109,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
                     if (self->common.child != 0) {
                         self->common.child->common.SetAliased(self->common.aliased);
                         self->common.child->common.driver = self->common.driver;
-                        self->common.child->common.owner = self->common.owner;
+                        self->common.child->common.ownerSlot = self->common.ownerSlot;
                     }
                     self->subStep++;
                 }

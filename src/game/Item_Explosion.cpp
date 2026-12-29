@@ -205,7 +205,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
                 self->sprite.alpha = 0.0f;
                 break;
             case ITEM_REACT_PUSHED:
-                w->fx->work.target = self->hitBy;
+                w->fx->work.item = self->hitBy;
                 w->fx->finished = ITEMSMOKE_END_WITH_ITEM;
                 w->fx = 0;
                 self->sprite.alpha = 0.0f;
