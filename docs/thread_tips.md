@@ -16140,3 +16140,8 @@ runs written out more than once. What decided whether a helper fits:
 - `python3 -I tools/helpers/member_copies.py` lists locals that only copy a
   member pointer (`CourseBanner *banner = this->banner;`). They are mostly the
   `this` of a member function that was written out; put the function back.
+- `(unsigned char)f()` or `(signed char)f()` at a call usually means that `f`
+  has the wrong return type: seven of thirteen matched at once as `bool` or
+  the cast's type (`python3 -I tools/helpers/return_type.py <f> bool`). The
+  same goes for `won & 0xff` on a parameter: `clCGame::SaveResult` takes a
+  `bool`, once the members passed to it are `bool` too.

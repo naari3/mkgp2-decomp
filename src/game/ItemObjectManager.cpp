@@ -324,7 +324,7 @@ signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal)
         return 0;
     }
     flags = Terrain_ApplyCup2FlagPatch(flags);
-    return (signed char)Terrain_FlagsToTypeId(flags);
+    return Terrain_FlagsToTypeId(flags);
 }
 
 unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNormal) {

@@ -283,7 +283,7 @@ int PathManager::UpdateAll()
         if (g_raceTimeRemaining == 0.0f || e->node < 0 || e->lap >= 10) continue;
         unsigned char crossed = 0;
         if (g_gameMode == GAMEMODE_VS && !g_isCommHost) {
-            if (e->lap != (signed char)CommBroadcast_GetKartLap(e->kart->raceSlot)) crossed = 1;
+            if (e->lap != CommBroadcast_GetKartLap(e->kart->raceSlot)) crossed = 1;
         } else if (e->maxProgress > cursor.GetTotalCount()-10 && e->crossedEnd == 1) {
             if (Math_Segment2DIntersect(e->previous[0], e->previous[2], *e->px, *e->pz, finish[0], finish[2], finish[3], finish[5], &t, u) == 1) crossed = 1;
         }

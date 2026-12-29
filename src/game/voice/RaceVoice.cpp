@@ -2186,7 +2186,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
     if (!VoiceQueue_CanPush(VOICE_PRIORITY_ITEM_USE, 0)) {
         return 1;
     }
-    if (kart == g_voiceTopParticipantEntry && (signed char)ItemClass_GetCategory(item) == ITEMCAT_DROP) {
+    if (kart == g_voiceTopParticipantEntry && ItemClass_GetCategory(item) == ITEMCAT_DROP) {
         float best = 10000.0f;
         nearest = -1;
         for (int i = 0; i < 8; i++) {
@@ -2222,7 +2222,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
             }
         }
     }
-    if (kart == g_voiceTopParticipantEntry && (signed char)ItemClass_GetCategory(item) == ITEMCAT_THROW &&
+    if (kart == g_voiceTopParticipantEntry && ItemClass_GetCategory(item) == ITEMCAT_THROW &&
         item != ITEM_JIGEN_BAKUDAN_SMALL && item != ITEM_JIGEN_BAKUDAN_BIG && item != ITEM_MEMAI_KIN &&
         item != ITEM_HANDLE_KIN) {
         for (i = 0; i < 8; i++) {
