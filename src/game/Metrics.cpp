@@ -50,6 +50,8 @@ float Profiler_DrawBar(int x, int y, int index) {
     return ratio;
 }
 
+/* A metric in frames (its seconds x 60); 0 out of range or when not
+ * positive. */
 float MetricsTable_Get(int index) {
     if (MetricSlot_IsOutOfRange(index) == 1) {
         return 0.0f;

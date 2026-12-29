@@ -1072,6 +1072,8 @@ void clRankLog::OnHit(int slot)
     }
 }
 
+/* Counts a local kart's bump, and in g_ladyBumps a bump by anyone but
+ * Peach or Ms. Pac-Man into one of them. */
 void clRankLog::OnKartBump(int slot, const KartDriver *a, const KartDriver *b)
 {
     if (IsLocalSlot(slot) == 1) {

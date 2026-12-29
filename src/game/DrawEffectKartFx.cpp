@@ -350,6 +350,8 @@ inline void DrawEffect::ChainUpdateEnds()
     }
 }
 
+/* Starts this ribbon segment where `prev` ends: prev's end columns (3
+ * and 2) become this one's start columns (0 and 1). */
 inline void DrawEffect::ChainLink(DrawEffect *prev)
 {
     if (this != 0 && prev != 0) {
@@ -3219,6 +3221,8 @@ void KartFx_KlaxonSpark_Update(DrawEffect *self) {
     else self->slot.visible = 1;
 }
 
+/* Spawns the seven pie blots (KartFx_Cream_Update, variants 0-6) on the
+ * driver and ends. */
 void KartFx_CreamSpawner_Update(DrawEffect *self)
 {
     { int i; for (i = 0; i < 7; ++i) {

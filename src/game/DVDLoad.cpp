@@ -46,6 +46,9 @@ void TevStageHook_End(void)
     HSD_StateInvalidate(HSD_STATE_ALL);
 }
 
+/* Installs a TEV stage hook for the next materials drawn (one at a time; 0
+ * when one is already set): `stage` runs from each material's TEV setup with
+ * `arg`, `done` at TevStageHook_End. */
 int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg)
 {
     if (stage == 0 || g_tevStageHook != 0) {

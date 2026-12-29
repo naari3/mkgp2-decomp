@@ -438,6 +438,7 @@ int PcbSync_CountJoinedPcbs(void)
     return n;
 }
 
+/* The joined PCBs whose scene has not yet reached FLOW_ENTRY + 1. */
 int PcbSync_CountJoinedPcbsAdvancedKarts(void)
 {
     int n = PcbSync_CountJoinedPcbs();
@@ -1017,6 +1018,7 @@ int PCBComm_UpdateSyncPhase5(void)
     return 1;
 }
 
+/* Clears *ready when a linked PCB with this role is in another scene. */
 static void PCBComm_PeersReady(int role, unsigned char *ready)
 {
     int i;
