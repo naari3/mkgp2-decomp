@@ -82,7 +82,10 @@ extern const ScoreTextIds g_challengeScoreTextIds[8] = {
     {LANG_SCORE_DISTANCE, LANG_UNIT_METERS},
 };
 static const short sRecordDigitTex[10] = {
-    0x23E7, 0x23E9, 0x23EB, 0x23ED, 0x23EF, 0x23F1, 0x23F3, 0x23F5, 0x23F7, 0x23F9,
+    RES_SYSFONT_24_DIGIT_0, RES_SYSFONT_24_DIGIT_0 + 2, RES_SYSFONT_24_DIGIT_0 + 4,
+    RES_SYSFONT_24_DIGIT_0 + 6, RES_SYSFONT_24_DIGIT_0 + 8, RES_SYSFONT_24_DIGIT_0 + 10,
+    RES_SYSFONT_24_DIGIT_0 + 12, RES_SYSFONT_24_DIGIT_0 + 14, RES_SYSFONT_24_DIGIT_0 + 16,
+    RES_SYSFONT_24_DIGIT_0 + 18
 };
 
 /* The unit defers code generation (-inline deferred, -sym on): the functions

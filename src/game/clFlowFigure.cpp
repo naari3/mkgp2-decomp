@@ -40,7 +40,7 @@ clFlowFigure::clFlowFigure() {
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
-    peerDigit->SetAnimParam(6936, kPeerDigitAnims[peerCount]);
+    peerDigit->SetAnimParam(RES_VS_WAIT_DIGIT_0, kPeerDigitAnims[peerCount]);
     MenuInput_Enable();
 }
 
@@ -50,7 +50,7 @@ clFlowFigure::~clFlowFigure() {
     DestroyRumbleController();
     ReleaseResource(RES_VS_ENTRY_OPEN);
     ReleaseResource(RES_PLATE_BLUE);
-    peerDigit->SetAnimParam(kPeerDigitAnims[peerCount], 6936);
+    peerDigit->SetAnimParam(kPeerDigitAnims[peerCount], RES_VS_WAIT_DIGIT_0);
     delete background;
     delete peerDigit;
     delete fade;

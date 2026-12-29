@@ -45,7 +45,7 @@ clFlowEntryBT::clFlowEntryBT() {
     fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     state = -1;
     takeCard = 1;
-    icon->SetAnimParam(6936, kPeerDigitAnims[peerCount]);
+    icon->SetAnimParam(RES_VS_WAIT_DIGIT_0, kPeerDigitAnims[peerCount]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         takeCard = 0;
     } else if (!g_backupData.options.cardRwAvailable || !g_backupData.options.cardRw) {
@@ -59,7 +59,7 @@ clFlowEntryBT::clFlowEntryBT() {
     if (takeCard) {
         card_send_insert_cmd_init();
     } else {
-        icon->SetAnimParam(6945, 6944);
+        icon->SetAnimParam(RES_VS_WAIT_INSERT_CARD, RES_VS_WAIT_FOR_OTHERS);
     }
 }
 
@@ -68,7 +68,7 @@ clFlowEntryBT::~clFlowEntryBT() {
     DestroyRumbleController();
     MenuInput_Disable();
     if (icon != 0) {
-        icon->SetAnimParam(kPeerDigitAnims[peerCount], 6936);
+        icon->SetAnimParam(kPeerDigitAnims[peerCount], RES_VS_WAIT_DIGIT_0);
     }
     delete dialog;
     delete icon;
