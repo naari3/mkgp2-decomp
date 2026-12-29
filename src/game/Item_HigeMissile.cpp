@@ -200,8 +200,6 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
 /* Flies at its target for 300 frames with its flame (Effect_KillerFire_Init)
  * and turns into the reaction its collision gives. */
 void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
-    int collision;
-
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
@@ -218,7 +216,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     RaceVoice_OnItemMove(&self->position.x);
     self->HomingScanAndSteer(&self->rotation.y, 0);
     self->EaseScale(2.0f);
-    collision = self->CheckCollision();
+    int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         Item_SayHit(self, sub->driver);

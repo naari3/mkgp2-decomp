@@ -117,7 +117,6 @@ void clRubMark::Show(int id) {
         }
         active = 0;
     } else if (!active) {
-        unsigned char vis;
         active = 1;
         item = src;
         frame = 0;
@@ -153,7 +152,7 @@ void clRubMark::Show(int id) {
             kind = RUBITEM_MEMAI_KIN;
             break;
         }
-        vis = 0;
+        unsigned char vis = 0;
         if (kind >= 0) {
             vis = 1;
             int english = isEnglishVersion() != 0;

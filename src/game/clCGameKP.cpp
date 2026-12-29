@@ -1581,17 +1581,15 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             FlushWithEffects();
             defeatDemo->scene->Render();
         }
-    } else {
-        if (scene->Ready() == 1) {
-            Scene_BeginDraw(scene);
-            playerKart->Draw();
-            lakitu->RenderJObjIfWithinRange();
-            env->RenderObjects_Timed();
-            env->RenderSubsystemPass2_Timed();
-            demoVfx->Draw();
-            FlushWithEffects();
-            scene->Render();
-        }
+    } else if (scene->Ready() == 1) {
+        Scene_BeginDraw(scene);
+        playerKart->Draw();
+        lakitu->RenderJObjIfWithinRange();
+        env->RenderObjects_Timed();
+        env->RenderSubsystemPass2_Timed();
+        demoVfx->Draw();
+        FlushWithEffects();
+        scene->Render();
     }
     Challenge_DrawHudAndFade(hud);
 }

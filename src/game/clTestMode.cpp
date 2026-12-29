@@ -1516,12 +1516,10 @@ void clTestMode::DrawVsBonus(int y, int line) {
         } else {
             DrawText(text, 350, y, 2, 1.0f, "OFF");
         }
+    } else if (data->options.vsBonus != 0) {
+        DrawText(text, 42, y, 3, 1.0f, "VS BONUS              ON");
     } else {
-        if (data->options.vsBonus != 0) {
-            DrawText(text, 42, y, 3, 1.0f, "VS BONUS              ON");
-        } else {
-            DrawText(text, 42, y, 3, 1.0f, "VS BONUS              OFF");
-        }
+        DrawText(text, 42, y, 3, 1.0f, "VS BONUS              OFF");
     }
 }
 
@@ -1533,12 +1531,10 @@ void clTestMode::DrawCardRw(int y, int line) {
             DrawText(text, 42, y, 7, 1.0f, "CARD R/W");
         }
         DrawSetting(y, data->options.cardRw, "ON", "OFF");
+    } else if (data->options.cardRw != 0) {
+        DrawText(text, 42, y, 3, 1.0f, "CARD R/W              ON");
     } else {
-        if (data->options.cardRw != 0) {
-            DrawText(text, 42, y, 3, 1.0f, "CARD R/W              ON");
-        } else {
-            DrawText(text, 42, y, 3, 1.0f, "CARD R/W              OFF");
-        }
+        DrawText(text, 42, y, 3, 1.0f, "CARD R/W              OFF");
     }
 }
 
@@ -1727,12 +1723,10 @@ int clTestMode::GameSetting_Page_EngA(int phase, int startCursor)
                     DrawText(text, 42, 192, 7, 1.0f, "GAME MODE");
                 }
                 DrawSetting(192, data->options.cardRwAvailable, "CARD GAME", "NON CARD GAME");
+            } else if (data->options.cardRwAvailable != 0) {
+                DrawText(text, 42, 192, 3, 1.0f, "GAME MODE             CARD GAME");
             } else {
-                if (data->options.cardRwAvailable != 0) {
-                    DrawText(text, 42, 192, 3, 1.0f, "GAME MODE             CARD GAME");
-                } else {
-                    DrawText(text, 42, 192, 3, 1.0f, "GAME MODE             NON CARD GAME");
-                }
+                DrawText(text, 42, 192, 3, 1.0f, "GAME MODE             NON CARD GAME");
             }
             DrawCardRw(216, OPTION_ENGA_CARD_RW);
             DrawSteeringPower(240);
@@ -2127,11 +2121,9 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
                     img->ready = 1;
                 }
             }
-        } else {
-            if (CameraAvailable_Get() && img->active) {
-                char *handle;
-                NamCam_PollImage(&handle, 0);
-            }
+        } else if (CameraAvailable_Get() && img->active) {
+            char *handle;
+            NamCam_PollImage(&handle, 0);
         }
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (pl->IsPressed(INPUT_ITEM)) {
@@ -2172,21 +2164,15 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
                         if (--data->panel.namCamOffsetY < -12) {
                             data->panel.namCamOffsetY = -12;
                         }
-                    } else {
-                        if (++data->panel.namCamOffsetY > 12) {
-                            data->panel.namCamOffsetY = 12;
-                        }
+                    } else if (++data->panel.namCamOffsetY > 12) {
+                        data->panel.namCamOffsetY = 12;
                     }
-                } else {
-                    if (timer == 0) {
-                        if (--data->panel.namCamOffsetX < -16) {
-                            data->panel.namCamOffsetX = -16;
-                        }
-                    } else {
-                        if (++data->panel.namCamOffsetX > 16) {
-                            data->panel.namCamOffsetX = 16;
-                        }
+                } else if (timer == 0) {
+                    if (--data->panel.namCamOffsetX < -16) {
+                        data->panel.namCamOffsetX = -16;
                     }
+                } else if (++data->panel.namCamOffsetX > 16) {
+                    data->panel.namCamOffsetX = 16;
                 }
             }
         }
@@ -2653,24 +2639,22 @@ int clTestMode::CardRW_CleaningTest_Page(int phase, int startCursor)
                     LeaveCardTest(CARDLINE_CLEANING);
                 }
             }
-        } else {
-            if (tick() == 1) {
-                if (g_cleaningTestSteps[step].checkError)
-                    error = Sci2Card_GetJobResult();
-                if (step == CLEANSTEP_INSERT && error == CARDRW_NO_CARD) {
-                    step = CLEANSTEP_MENU;
-                    error = CARDRW_OK;
-                }
-                if (error != CARDRW_OK)
-                    step = CLEANSTEP_MENU;
-                else {
-                    ++step;
-                    tick = g_cleaningTestSteps[step].tick;
-                    if (tick == 0) {
-                        Backup_PublishShadowCopy();
-                        Backup_PublishShadowCopy_Inline();
-                        LeaveCardTest(CARDLINE_CLEANING);
-                    }
+        } else if (tick() == 1) {
+            if (g_cleaningTestSteps[step].checkError)
+                error = Sci2Card_GetJobResult();
+            if (step == CLEANSTEP_INSERT && error == CARDRW_NO_CARD) {
+                step = CLEANSTEP_MENU;
+                error = CARDRW_OK;
+            }
+            if (error != CARDRW_OK)
+                step = CLEANSTEP_MENU;
+            else {
+                ++step;
+                tick = g_cleaningTestSteps[step].tick;
+                if (tick == 0) {
+                    Backup_PublishShadowCopy();
+                    Backup_PublishShadowCopy_Inline();
+                    LeaveCardTest(CARDLINE_CLEANING);
                 }
             }
         }
@@ -2725,20 +2709,18 @@ int clTestMode::CardRW_ReadWriteTest_Page(int phase, int startCursor)
                     LeaveCardTest(CARDLINE_READ_WRITE);
                 }
             }
-        } else {
-            if (tick() == 1) {
-                if (g_readWriteTestSteps[step].checkError)
-                    error = Sci2Card_GetJobResult();
-                if (error != CARDRW_OK)
-                    step = RWSTEP_MENU;
-                else {
-                    ++step;
-                    tick = g_readWriteTestSteps[step].tick;
-                    if (tick == 0) {
-                        data->card = keptCard;
-                        Backup_PublishShadowCopy_Inline();
-                        LeaveCardTest(CARDLINE_READ_WRITE);
-                    }
+        } else if (tick() == 1) {
+            if (g_readWriteTestSteps[step].checkError)
+                error = Sci2Card_GetJobResult();
+            if (error != CARDRW_OK)
+                step = RWSTEP_MENU;
+            else {
+                ++step;
+                tick = g_readWriteTestSteps[step].tick;
+                if (tick == 0) {
+                    data->card = keptCard;
+                    Backup_PublishShadowCopy_Inline();
+                    LeaveCardTest(CARDLINE_READ_WRITE);
                 }
             }
         }
@@ -2792,18 +2774,16 @@ int clTestMode::CardRW_DispenseTest_Page(int phase, int startCursor)
                     LeaveCardTest(CARDLINE_DISPENSE);
                 }
             }
-        } else {
-            if (tick() == 1) {
-                if (g_dispenseTestSteps[step].checkError)
-                    error = Sci2Card_GetJobResult();
-                if (error != CARDRW_OK)
-                    step = DISPENSESTEP_MENU;
-                else {
-                    ++step;
-                    tick = g_dispenseTestSteps[step].tick;
-                    if (tick == 0) {
-                        LeaveCardTest(CARDLINE_DISPENSE);
-                    }
+        } else if (tick() == 1) {
+            if (g_dispenseTestSteps[step].checkError)
+                error = Sci2Card_GetJobResult();
+            if (error != CARDRW_OK)
+                step = DISPENSESTEP_MENU;
+            else {
+                ++step;
+                tick = g_dispenseTestSteps[step].tick;
+                if (tick == 0) {
+                    LeaveCardTest(CARDLINE_DISPENSE);
                 }
             }
         }
@@ -2850,18 +2830,16 @@ int clTestMode::CardRW_PrintTest_Page(int phase, int startCursor)
                     LeaveCardTest(CARDLINE_PRINT);
                 }
             }
-        } else {
-            if (tick() == 1) {
-                if (g_printTestSteps[step].checkError)
-                    error = Sci2Card_GetJobResult();
-                if (error != CARDRW_OK)
-                    step = PRINTSTEP_MENU;
-                else {
-                    ++step;
-                    tick = g_printTestSteps[step].tick;
-                    if (tick == 0) {
-                        LeaveCardTest(CARDLINE_PRINT);
-                    }
+        } else if (tick() == 1) {
+            if (g_printTestSteps[step].checkError)
+                error = Sci2Card_GetJobResult();
+            if (error != CARDRW_OK)
+                step = PRINTSTEP_MENU;
+            else {
+                ++step;
+                tick = g_printTestSteps[step].tick;
+                if (tick == 0) {
+                    LeaveCardTest(CARDLINE_PRINT);
                 }
             }
         }
@@ -3184,30 +3162,28 @@ int clTestMode::CardRW_DataRepair_Page(int phase, int startCursor)
             if (++step >= 280) {
                 LeaveCardTest(CARDLINE_DATA_REPAIR);
             }
+        } else if (tick != 0) {
+            if (tick() == 1) {
+                if (!failed && g_dataRepairSteps[step].checkError) {
+                    error = Sci2Card_GetJobResult();
+                    if (CardRW_ErrorDisplay(0, 1, 0)) {
+                        step = REPAIRSTEP_PRINT;
+                        failed = 1;
+                    }
+                }
+                if (step == REPAIRSTEP_INSERT && !Sci2Card_IsCardInReader()) {
+                    step = REPAIRSTEP_MENU;
+                    failed = 0;
+                }
+                ++step;
+                tick = g_dataRepairSteps[step].tick;
+            }
+            if (failed && HasFatalError()) blink = BLINK_SHOWN + 1;
         } else {
-            if (tick != 0) {
-                if (tick() == 1) {
-                    if (!failed && g_dataRepairSteps[step].checkError) {
-                        error = Sci2Card_GetJobResult();
-                        if (CardRW_ErrorDisplay(0, 1, 0)) {
-                            step = REPAIRSTEP_PRINT;
-                            failed = 1;
-                        }
-                    }
-                    if (step == REPAIRSTEP_INSERT && !Sci2Card_IsCardInReader()) {
-                        step = REPAIRSTEP_MENU;
-                        failed = 0;
-                    }
-                    ++step;
-                    tick = g_dataRepairSteps[step].tick;
-                }
-                if (failed && HasFatalError()) blink = BLINK_SHOWN + 1;
-            } else {
-                unsigned char leave = 1;
-                if (CardRW_ErrorDisplay(0, 1, 0) && !input->IsPressed(INPUT_TEST)) leave = 0;
-                if (!HasFatalError() || leave) {
-                    LeaveCardTest(CARDLINE_DATA_REPAIR);
-                }
+            unsigned char leave = 1;
+            if (CardRW_ErrorDisplay(0, 1, 0) && !input->IsPressed(INPUT_TEST)) leave = 0;
+            if (!HasFatalError() || leave) {
+                LeaveCardTest(CARDLINE_DATA_REPAIR);
             }
         }
     }
@@ -3277,30 +3253,28 @@ int clTestMode::CardRW_Reprint_Page(int phase, int startCursor)
                     LeaveCardTest(CARDLINE_REPRINT);
                 }
             }
+        } else if (tick != 0) {
+            if (tick() == 1) {
+                if (!failed && g_reprintSteps[step].checkError) {
+                    error = Sci2Card_GetJobResult();
+                    if (CardRW_ErrorDisplay(0, 1, 1)) {
+                        step = REPRINTSTEP_PRINT;
+                        failed = 1;
+                    }
+                }
+                if (step == REPRINTSTEP_INSERT && !Sci2Card_IsCardInReader()) {
+                    step = REPRINTSTEP_MENU;
+                    failed = 0;
+                }
+                ++step;
+                tick = g_reprintSteps[step].tick;
+            }
+            if (failed && HasFatalError()) blink = BLINK_SHOWN + 1;
         } else {
-            if (tick != 0) {
-                if (tick() == 1) {
-                    if (!failed && g_reprintSteps[step].checkError) {
-                        error = Sci2Card_GetJobResult();
-                        if (CardRW_ErrorDisplay(0, 1, 1)) {
-                            step = REPRINTSTEP_PRINT;
-                            failed = 1;
-                        }
-                    }
-                    if (step == REPRINTSTEP_INSERT && !Sci2Card_IsCardInReader()) {
-                        step = REPRINTSTEP_MENU;
-                        failed = 0;
-                    }
-                    ++step;
-                    tick = g_reprintSteps[step].tick;
-                }
-                if (failed && HasFatalError()) blink = BLINK_SHOWN + 1;
-            } else {
-                unsigned char leave = 1;
-                if (CardRW_ErrorDisplay(0, 1, 0) && !input->IsPressed(INPUT_TEST)) leave = 0;
-                if (!HasFatalError() || leave) {
-                    LeaveCardTest(CARDLINE_REPRINT);
-                }
+            unsigned char leave = 1;
+            if (CardRW_ErrorDisplay(0, 1, 0) && !input->IsPressed(INPUT_TEST)) leave = 0;
+            if (!HasFatalError() || leave) {
+                LeaveCardTest(CARDLINE_REPRINT);
             }
         }
     }
@@ -3413,10 +3387,8 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
             if (CardPrintJob_KickFontTransfer() == 1) ++step;
         } else if (step == HWINIT_FONT) {
             if (CardPrintJob_TickFontTransfer() == 1) ++step;
-        } else {
-            if (++step >= 63) {
-                LeaveCardTest(CARDLINE_HARDWARE_INIT);
-            }
+        } else if (++step >= 63) {
+            LeaveCardTest(CARDLINE_HARDWARE_INIT);
         }
     }
     if (phase == TESTPHASE_DRAW) {
@@ -3475,35 +3447,33 @@ int clTestMode::CardRW_Renew_Page(int phase, int startCursor)
                     LeaveCardTest(CARDLINE_RENEW);
                 }
             }
+        } else if (tick != 0) {
+            if (tick() == 1) {
+                if (!failed && g_renewSteps[step].checkError) {
+                    error = Sci2Card_GetJobResult();
+                    if (CardRW_ErrorDisplay(0, 1, 1)) {
+                        step = RENEWSTEP_PRINT;
+                        failed = 1;
+                    }
+                }
+                if (step == RENEWSTEP_INSERT && !Sci2Card_IsCardInReader()) {
+                    step = RENEWSTEP_MENU;
+                    failed = 0;
+                }
+                if (step == RENEWSTEP_READ) {
+                    RenewCount *count = (RenewCount *)&g_playerData.playsLeft;
+                    count->remaining = 50;
+                    count->used = 0;
+                }
+                ++step;
+                tick = g_renewSteps[step].tick;
+            }
+            if (failed && HasFatalError()) blink = BLINK_SHOWN + 1;
         } else {
-            if (tick != 0) {
-                if (tick() == 1) {
-                    if (!failed && g_renewSteps[step].checkError) {
-                        error = Sci2Card_GetJobResult();
-                        if (CardRW_ErrorDisplay(0, 1, 1)) {
-                            step = RENEWSTEP_PRINT;
-                            failed = 1;
-                        }
-                    }
-                    if (step == RENEWSTEP_INSERT && !Sci2Card_IsCardInReader()) {
-                        step = RENEWSTEP_MENU;
-                        failed = 0;
-                    }
-                    if (step == RENEWSTEP_READ) {
-                        RenewCount *count = (RenewCount *)&g_playerData.playsLeft;
-                        count->remaining = 50;
-                        count->used = 0;
-                    }
-                    ++step;
-                    tick = g_renewSteps[step].tick;
-                }
-                if (failed && HasFatalError()) blink = BLINK_SHOWN + 1;
-            } else {
-                unsigned char leave = 1;
-                if (CardRW_ErrorDisplay(0, 1, 0) && !input->IsPressed(INPUT_TEST)) leave = 0;
-                if (!HasFatalError() || leave) {
-                    LeaveCardTest(CARDLINE_RENEW);
-                }
+            unsigned char leave = 1;
+            if (CardRW_ErrorDisplay(0, 1, 0) && !input->IsPressed(INPUT_TEST)) leave = 0;
+            if (!HasFatalError() || leave) {
+                LeaveCardTest(CARDLINE_RENEW);
             }
         }
     }

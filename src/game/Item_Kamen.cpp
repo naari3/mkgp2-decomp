@@ -63,9 +63,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);
 void Item_Tick_Kamen(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
     Mtx44 m;
-    Vec *cam;
     float pitch;
-    float yaw;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -148,9 +146,9 @@ void Item_Tick_Kamen(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    cam = &g_drawEffectCamera.eye;
+    Vec *cam = &g_drawEffectCamera.eye;
     pitch = Vec3_PitchTo(&self->position, cam);
-    yaw = Vec3_HorizontalYawTo(&self->position, cam);
+    float yaw = Vec3_HorizontalYawTo(&self->position, cam);
     Matrix4_Identity(m);
     Mtx44_Scale_Uniform(self->scale, m, m);
     Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);

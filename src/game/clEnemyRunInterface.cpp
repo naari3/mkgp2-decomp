@@ -792,7 +792,6 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     Vec callVec;
     Vec push;
     float scale;
-    float dy;
 
     float len = collision.Length();
     float limit = g_enemyImpactLimit;
@@ -809,7 +808,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     collision.Scale(scale);
 
     float dx = position.x - previous.x;
-    dy = position.y - previous.y;
+    float dy = position.y - previous.y;
     float dz = position.z - previous.z;
     double magnitude = __fabs(yaw - matrixYaw);
     float angleDelta = (float)magnitude;

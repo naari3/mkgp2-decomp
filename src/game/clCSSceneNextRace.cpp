@@ -159,24 +159,20 @@ finish:
                 DrawText(0, "%d00円", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
                 DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             }
+        } else if (changed) {
+            DrawText(0, "コインをあと%d枚", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
+            DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
         } else {
-            if (changed) {
-                DrawText(0, "コインをあと%d枚", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
-                DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            } else {
-                DrawText(0, "コインを%d枚", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
-                DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            }
+            DrawText(0, "コインを%d枚", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
+            DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+        }
+    } else if (isEnglishVersion() == 1) {
+        if (coinsNeeded < 0) {
+            DrawText(0, "Step on gas pedal", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            DrawText(0, "　　　　　　to start", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
         }
     } else {
-        if (isEnglishVersion() == 1) {
-            if (coinsNeeded < 0) {
-                DrawText(0, "Step on gas pedal", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-                DrawText(0, "　　　　　　to start", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            }
-        } else {
-            DrawText(0, GetLangText(LANG_CHALLENGE_YES), -45.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-        }
+        DrawText(0, GetLangText(LANG_CHALLENGE_YES), -45.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     }
     DrawSprite(1, RES_SEL_PIC_WALK_AWAY, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     DrawText(1, GetLangText(LANG_CHALLENGE_NO), -57.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);

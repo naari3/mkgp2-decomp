@@ -729,12 +729,10 @@ int CourseEnvironment::Load(int course) {
                 } else {
                     zones = g_courseZones_DN_long_reverse;
                 }
+            } else if (!g_reverseRoundFlag) {
+                zones = g_courseZones_DN_long_vs;
             } else {
-                if (!g_reverseRoundFlag) {
-                    zones = g_courseZones_DN_long_vs;
-                } else {
-                    zones = g_courseZones_DN_long_vs_reverse;
-                }
+                zones = g_courseZones_DN_long_vs_reverse;
             }
         }
         if (g_cupId == CUP_YI) {
@@ -744,12 +742,10 @@ int CourseEnvironment::Load(int course) {
                 } else {
                     zones = g_courseZones_YI_short_reverse;
                 }
+            } else if (!g_reverseRoundFlag) {
+                zones = g_courseZones_YI_long;
             } else {
-                if (!g_reverseRoundFlag) {
-                    zones = g_courseZones_YI_long;
-                } else {
-                    zones = g_courseZones_YI_long_reverse;
-                }
+                zones = g_courseZones_YI_long_reverse;
             }
         }
         if (g_cupId == CUP_YI_CHALLENGE) {
@@ -936,13 +932,12 @@ static int InsideLastEdge(float ax, float az, float bx, float bz, float x, float
  * slot the zones the camera is in that use it (for this lap); slots in use
  * run their models, joint-only slots are shown or hidden. */
 void CourseEnvironment::UpdateAndCullZones() {
-    int i;
     PSMTXCopy(GetCourseScene3D()->GetViewMatrix_Cached(), view);
     view[2][3] = 0.0f;
     view[1][3] = 0.0f;
     view[0][3] = 0.0f;
     GetCourseScene3D()->GetEyePosition(&eye);
-    for (i = 0; i < COURSE_MODELS; ++i) if (models[i]) models[i]->DriveAnimMatrix();
+    for (int i = 0; i < COURSE_MODELS; ++i) if (models[i]) models[i]->DriveAnimMatrix();
     if (secondaryModel) secondaryModel->DriveAnimMatrix();
     if (g_gameMode != GAMEMODE_VS && this->objects) {
         for (int j = 0; this->objects[j].filename; ++j) {
@@ -998,7 +993,7 @@ void CourseEnvironment::UpdateAndCullZones() {
                 }
             }
         }
-        for (i = 0; i < COURSE_ZONE_SLOTS; ++i) {
+        for (int i = 0; i < COURSE_ZONE_SLOTS; ++i) {
             CourseZoneSlot *s = &slots[i];
             if (s->references) {
                 if (s->filename) {

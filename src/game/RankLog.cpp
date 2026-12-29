@@ -605,7 +605,6 @@ int DateTitle_GetHourSlot(void)
  * time attack, versus, or the one for other modes) after the mode's extra
  * check, and keeps the first title found that differs from the card's. */
 void DetermineTitle(unsigned char mode) {
-    unsigned char skip;
     TitleCheckFn *checks = 0;
     int count = 0;
     TitleCheckFn pre = 0;
@@ -649,7 +648,7 @@ void DetermineTitle(unsigned char mode) {
         }
     }
     DebugPrintf("Before TitleID is %d", g_stagingTitleId);
-    skip = 0;
+    unsigned char skip = 0;
     if (pre != 0 && pre() == 1 && g_stagingTitleId > 0 && g_stagingTitleId != g_playerData.title) {
         skip = 1;
     }

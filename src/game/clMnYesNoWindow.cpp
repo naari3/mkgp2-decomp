@@ -475,8 +475,7 @@ void clMnSelYes::DrawLabel() {
         PutAbs(c, res, col, px, py, lay);
     } else {
         float py;
-        float px;
-        px = scaleX * (kYesLabelOffsetX[1] + f) + (x + slideX);
+        float px = scaleX * (kYesLabelOffsetX[1] + f) + (x + slideX);
         py = scaleY * (kYesLabelOffsetY[1] + oy) + (y + slideY);
         PutAbs(c, RES_SEL3_YES, col, px, py, lay);
     }

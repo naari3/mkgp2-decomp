@@ -917,65 +917,63 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                     animLoop = 1;
                 }
             }
-        } else {
-            if (-0.26f < turnBlend && turnBlend < 0.26f && -0.26f < steering && steering < 0.26f) {
-                turnBank = KARTANIM_TAMB_CEN;
-                StepLoop();
-                ScopedTimer timer(METRIC_KART_MOTION);
-                animation->DriveAnimAndSkin(animFrame, 0.0f, parts[KARTANIM_TAMB_CEN + holdPose]);
-                if (turnTransition < 1.0f) {
-                    ScopedTimer blendTimer(METRIC_KART_MOTION);
-                    BlendFromPart(holdPose, turnTransition);
-                    StepTransition();
-                } else {
-                    ScopedTimer copyTimer(METRIC_KART_MOTION);
-                    BlendRoots(driver->GetRootJObj());
-                }
-            } else if (0.9f < turnBlend) {
-                turnBank = KARTANIM_TAMB_L;
-                StepLoop();
-                ScopedTimer timer(METRIC_KART_MOTION);
-                animation->DriveAnimAndSkin(animFrame, 0.0f, parts[KARTANIM_TAMB_L + holdPose]);
-                if (turnTransition < 1.0f) {
-                    ScopedTimer blendTimer(METRIC_KART_MOTION);
-                    BlendFromPart(holdPose, turnTransition);
-                    StepTransition();
-                } else {
-                    ScopedTimer copyTimer(METRIC_KART_MOTION);
-                    BlendRoots(driver->GetRootJObj());
-                }
-            } else if (turnBlend < (-0.9f)) {
-                turnBank = KARTANIM_TAMB_R;
-                StepLoop();
-                ScopedTimer timer(METRIC_KART_MOTION);
-                animation->DriveAnimAndSkin(animFrame, 0.0f, parts[KARTANIM_TAMB_R + holdPose]);
-                if (turnTransition < 1.0f) {
-                    ScopedTimer blendTimer(METRIC_KART_MOTION);
-                    BlendFromPart(holdPose, turnTransition);
-                    StepTransition();
-                } else {
-                    ScopedTimer copyTimer(METRIC_KART_MOTION);
-                    BlendRoots(driver->GetRootJObj());
-                }
+        } else if (-0.26f < turnBlend && turnBlend < 0.26f && -0.26f < steering && steering < 0.26f) {
+            turnBank = KARTANIM_TAMB_CEN;
+            StepLoop();
+            ScopedTimer timer(METRIC_KART_MOTION);
+            animation->DriveAnimAndSkin(animFrame, 0.0f, parts[KARTANIM_TAMB_CEN + holdPose]);
+            if (turnTransition < 1.0f) {
+                ScopedTimer blendTimer(METRIC_KART_MOTION);
+                BlendFromPart(holdPose, turnTransition);
+                StepTransition();
             } else {
-                ScopedTimer timer(METRIC_KART_MOTION);
-                animation->DriveAnimAndSkin(neutralFrame, 0.0f, parts[holdPose]);
-                if (turnTransition > 0.0f) {
-                    ScopedTimer blendTimer(METRIC_KART_MOTION);
-                    if (localPlayer) {
-                        other->DriveAnimAndSkin(-1.0f, 0.0f, parts[turnBank + holdPose]);
-                        driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), 1.0f - turnTransition, driver->GetRootJObj());
-                    } else {
-                        ApplyPose();
-                    }
-                    if ((turnTransition -= 0.1f) <= 0.0f) {
-                        turnTransition = 0.0f;
-                        turnBank = KARTANIM_HANDLE;
-                    }
+                ScopedTimer copyTimer(METRIC_KART_MOTION);
+                BlendRoots(driver->GetRootJObj());
+            }
+        } else if (0.9f < turnBlend) {
+            turnBank = KARTANIM_TAMB_L;
+            StepLoop();
+            ScopedTimer timer(METRIC_KART_MOTION);
+            animation->DriveAnimAndSkin(animFrame, 0.0f, parts[KARTANIM_TAMB_L + holdPose]);
+            if (turnTransition < 1.0f) {
+                ScopedTimer blendTimer(METRIC_KART_MOTION);
+                BlendFromPart(holdPose, turnTransition);
+                StepTransition();
+            } else {
+                ScopedTimer copyTimer(METRIC_KART_MOTION);
+                BlendRoots(driver->GetRootJObj());
+            }
+        } else if (turnBlend < (-0.9f)) {
+            turnBank = KARTANIM_TAMB_R;
+            StepLoop();
+            ScopedTimer timer(METRIC_KART_MOTION);
+            animation->DriveAnimAndSkin(animFrame, 0.0f, parts[KARTANIM_TAMB_R + holdPose]);
+            if (turnTransition < 1.0f) {
+                ScopedTimer blendTimer(METRIC_KART_MOTION);
+                BlendFromPart(holdPose, turnTransition);
+                StepTransition();
+            } else {
+                ScopedTimer copyTimer(METRIC_KART_MOTION);
+                BlendRoots(driver->GetRootJObj());
+            }
+        } else {
+            ScopedTimer timer(METRIC_KART_MOTION);
+            animation->DriveAnimAndSkin(neutralFrame, 0.0f, parts[holdPose]);
+            if (turnTransition > 0.0f) {
+                ScopedTimer blendTimer(METRIC_KART_MOTION);
+                if (localPlayer) {
+                    other->DriveAnimAndSkin(-1.0f, 0.0f, parts[turnBank + holdPose]);
+                    driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), 1.0f - turnTransition, driver->GetRootJObj());
                 } else {
-                    ScopedTimer copyTimer(METRIC_KART_MOTION);
                     ApplyPose();
                 }
+                if ((turnTransition -= 0.1f) <= 0.0f) {
+                    turnTransition = 0.0f;
+                    turnBank = KARTANIM_HANDLE;
+                }
+            } else {
+                ScopedTimer copyTimer(METRIC_KART_MOTION);
+                ApplyPose();
             }
         }
     }

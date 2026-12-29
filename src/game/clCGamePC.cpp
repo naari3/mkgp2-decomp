@@ -399,8 +399,7 @@ int clCGamePC::Update() {
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished) {
         if (resultTimer == 0) {
-            int time;
-            time = (int)(MiniGame_GetTimerValue() - g_raceTimeRemaining);
+            int time = (int)(MiniGame_GetTimerValue() - g_raceTimeRemaining);
             int coins = 0;
             CoinTable *ranks = MiniGame_GetCoinTable();
             if (ranks != 0 && success == 1) {

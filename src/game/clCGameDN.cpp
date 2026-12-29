@@ -847,12 +847,10 @@ void clCGameDN::HandlePhysics() {
             } else if (heading >= 185.0f) {
                 steer = 0.5f;
             }
-        } else {
-            if (heading <= 355.0f && heading >= 180.0f) {
-                steer = -0.5f;
-            } else if (heading >= 5.0f) {
-                steer = 0.5f;
-            }
+        } else if (heading <= 355.0f && heading >= 180.0f) {
+            steer = -0.5f;
+        } else if (heading >= 5.0f) {
+            steer = 0.5f;
         }
         car->ApplyInput(steer, speed, 0.0f, 1);
         car->FrameUpdate(0);

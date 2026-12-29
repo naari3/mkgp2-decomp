@@ -238,11 +238,9 @@ void PlayStats_IncAllCupsCleared3rdMilestone() {
             g_allCups3rdCounted1 = 1;
             PlayStats_Count(&g_playStats.allCups3rd[1]);
         }
-    } else {
-        if (g_allCups3rdCounted2 == 0) {
-            g_allCups3rdCounted2 = 1;
-            PlayStats_Count(&g_playStats.allCups3rd[2]);
-        }
+    } else if (g_allCups3rdCounted2 == 0) {
+        g_allCups3rdCounted2 = 1;
+        PlayStats_Count(&g_playStats.allCups3rd[2]);
     }
 }
 
@@ -261,11 +259,9 @@ void PlayStats_IncAllCupsClearedFinalMilestone() {
             g_allCupsFinalCounted1 = 1;
             PlayStats_Count(&g_playStats.allCupsFinal[1]);
         }
-    } else {
-        if (g_allCupsFinalCounted2 == 0) {
-            g_allCupsFinalCounted2 = 1;
-            PlayStats_Count(&g_playStats.allCupsFinal[2]);
-        }
+    } else if (g_allCupsFinalCounted2 == 0) {
+        g_allCupsFinalCounted2 = 1;
+        PlayStats_Count(&g_playStats.allCupsFinal[2]);
     }
 }
 

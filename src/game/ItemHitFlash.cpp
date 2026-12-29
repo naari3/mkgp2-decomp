@@ -87,7 +87,7 @@ void Effect_ItemHitFlash_Spawn(DrawEffect *self) {
  * slot) for 30 frames, kept at its offset from the kart it hit. */
 void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     Vec parent, delta;
-    float t0, t1, t2, s0, s1, s2, a0, a1, a2, phase, blend;
+    float t0, t1, s0, s1, s2, a0, a1, a2, blend;
     if (self->work.driver) {
         Mtx44_GetTranslation_RowMajor(&parent, self->work.driver->GetKartRootMtx());
     }
@@ -109,7 +109,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
         break;
     }
     self->work.hitFlash.time += 2.0f / 3.0f;
-    phase = self->work.hitFlash.time;
+    float phase = self->work.hitFlash.time;
     if (20.0f < phase) {
         self->Free();
         return;
@@ -117,7 +117,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     int k = hitFlashKeyIdx[BANK][ROLE][SLOT];
     t0 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[0];
     t1 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[1];
-    t2 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[2];
+    float t2 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[2];
     s0 = hitFlashKeys[k].scale[0];
     s1 = hitFlashKeys[k].scale[1];
     s2 = hitFlashKeys[k].scale[2];

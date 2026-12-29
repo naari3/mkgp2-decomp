@@ -75,8 +75,7 @@ struct ObjTrio {
         }
     }
     ~ObjTrio() {
-        int i;
-        for (i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             delete objs[i];
         }
     }
@@ -87,20 +86,17 @@ struct ObjPair {
     clCSModel *objs[2];
     ObjPair();
     void SetAlpha(float a) {
-        int i;
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             objs[i]->SetAlpha(a);
         }
     }
     void Apply() {
-        int i;
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             PreviewModel_Queue(objs[i], layer);
         }
     }
     ~ObjPair() {
-        int i;
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             delete objs[i];
         }
     }

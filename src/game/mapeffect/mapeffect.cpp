@@ -453,9 +453,6 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
     introSe = 0;
     parts = new PartsList();
     if (parts) {
-        clMapEffectParts *a;
-        clMapEffectParts *b;
-
         parts->Add(1, 2, new clLavaSplash());
         parts->Add(2, 2, new clKPSekizou(root->ResolveJointByName("KP_castle_KP_sekizou_null_joint")));
         parts->Add(4, 2, new clKPCandle(root->ResolveJointByName("KP_castle_kp04_candle_joint")));
@@ -487,8 +484,8 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
         } else {
             parts->Add(0, 0, new clReverbCtrl(sReverbKPLong, 4));
         }
-        a = parts->Find(1);
-        b = parts->Find(0x10);
+        clMapEffectParts *a = parts->Find(1);
+        clMapEffectParts *b = parts->Find(0x10);
         if (a && b) {
             ((clKPBubble *)b)->splash = (clLavaSplash *)a;
         }
@@ -637,8 +634,6 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
  * Plants and the puffer fish, scrolling textures, the reverb and the
  * volcano's smoke. */
 inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
-    HSD_JObj *j;
-
     parts = 0;
     done = 0;
     parts = new PartsList();
@@ -668,7 +663,7 @@ inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
         parts->Add(0, 0, new clMoveTex(root, sMoveTexMR));
         parts->Add(0, 0, new clReverbCtrl(sReverbMR, 2));
     }
-    j = root->ResolveJointByName("MR_highway_volcano_joint");
+    HSD_JObj *j = root->ResolveJointByName("MR_highway_volcano_joint");
     if (j) {
         DrawEffect_SpawnWithMatrix(0xB /* DRAWFX_SMOKE_LARGE */, HSD_JObjGetMtxPtr(j));
     }

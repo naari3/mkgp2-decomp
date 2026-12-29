@@ -502,10 +502,8 @@ int clCGameMR::Update() {
     ripple->Update();
 
     if (finished == 0) {
-        float kx;
-
         mtx = (float(*)[4])car->GetDriver()->GetKartRootMtx();
-        kx = mtx[0][3];
+        float kx = mtx[0][3];
         float kz = mtx[2][3];
         pos = suikaBall->pos;
         if (goalLine->Side(&pos) > 0.0f) {

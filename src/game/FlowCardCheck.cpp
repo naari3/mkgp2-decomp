@@ -925,11 +925,9 @@ void clFlowCCCharaItem::Select(int delta) {
                     special = 1;
                     break;
                 }
-            } else {
-                if (!(id == -1 && cursorSlot >= 1) &&
-                    pd->unlockFlags[ItemUnlock_Get(id, cursorSlot + 1)] == 1) {
-                    break;
-                }
+            } else if (!(id == -1 && cursorSlot >= 1) &&
+                pd->unlockFlags[ItemUnlock_Get(id, cursorSlot + 1)] == 1) {
+                break;
             }
         }
         if (oldGroup == cursorGroup && oldSlot == cursorSlot) {

@@ -527,18 +527,16 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
                         Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetIconSprite(0));
                     }
                 }
-            } else {
-                if (player->unlockFlags[idx]) {
-                    Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
-                                            Item_GetIconSprite(id), 0);
-                    if (special) {
-                        Draw2D_SpriteScaledRGBA(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f,
-                                                alpha, RES_CARD_PLUS, 0);
-                    }
-                } else {
-                    Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
-                                            Item_GetIconSprite(0), 0);
+            } else if (player->unlockFlags[idx]) {
+                Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
+                                        Item_GetIconSprite(id), 0);
+                if (special) {
+                    Draw2D_SpriteScaledRGBA(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f,
+                                            alpha, RES_CARD_PLUS, 0);
                 }
+            } else {
+                Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
+                                        Item_GetIconSprite(0), 0);
             }
         }
     }

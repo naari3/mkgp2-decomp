@@ -271,12 +271,10 @@ static void DrawBorderFrame(int x, int y, int lines) {
                 } else {
                     strncat(buf.text, "-", 1);
                 }
+            } else if (col == 0 || col == 34) {
+                strncat(buf.text, "|", 1);
             } else {
-                if (col == 0 || col == 34) {
-                    strncat(buf.text, "|", 1);
-                } else {
-                    strncat(buf.text, " ", 1);
-                }
+                strncat(buf.text, " ", 1);
             }
         } while (++col < 35);
         DbgConsole_Printf(x, y + row, buf.text);

@@ -59,7 +59,6 @@ void Item_Tick_Pooka(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
     Vec timeoutGroundProbe;
     Vec timeoutStartProbe;
-    float s;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -102,7 +101,7 @@ void Item_Tick_Pooka(ItemObject *self) {
     }
     Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    s = 1.0f / sub->u14.size;
+    float s = 1.0f / sub->u14.size;
     self->sprite.SetJointScaleByName("item_left_reg_chn2_joint", s, s, s);
     self->sprite.SetJointScaleByName("item_light_reg_chn3_joint", s, s, s);
     self->sprite.SetJointScaleByName("item_tail_chn1_joint", s, s, s);

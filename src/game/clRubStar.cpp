@@ -176,7 +176,6 @@ void clRubStar::Refresh() {
         }
     } else if (hold != 1 && kart != k) {
         int slot;
-        const char *tex;
         kart = k;
         active = 1;
         hold = 0;
@@ -190,7 +189,7 @@ void clRubStar::Refresh() {
             }
         }
         int chr = kart->chara;
-        tex = isEnglishVersion() == 0 ? g_alertPanelKanaNames[chr] : g_alertPanelRomanNames[chr];
+        const char *tex = isEnglishVersion() == 0 ? g_alertPanelKanaNames[chr] : g_alertPanelRomanNames[chr];
         unsigned short name[6] = {0xFFFF, 0, 0, 0, 0, 0};
         if (local) {
             PcbLinkSlot *p = PcbSlot_GetByIndex(slot);

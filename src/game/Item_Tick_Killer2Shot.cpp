@@ -127,7 +127,6 @@ static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub) {
 void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
     float speed;
     float mag;
-    int collision;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -152,7 +151,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->rotation.x = Vec3_ToPitch(&self->velocity);
-    collision = self->CheckCollision();
+    int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         Item_SayHit(self, sub->driver);

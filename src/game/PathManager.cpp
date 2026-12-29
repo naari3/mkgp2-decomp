@@ -259,12 +259,10 @@ int PathManager::UpdateAll()
                 } else {
                     if (RANGE(18,23)) node = FindNode(cursor, e, 23,-1,2); else NORMAL();
                 }
+            } else if (g_reverseRoundFlag == 0) {
+                if (RANGE(152,157)) node = FindNode(cursor, e, 157,-1,2); else NORMAL();
             } else {
-                if (g_reverseRoundFlag == 0) {
-                    if (RANGE(152,157)) node = FindNode(cursor, e, 157,-1,2); else NORMAL();
-                } else {
-                    if (RANGE(20,24)) node = FindNode(cursor, e, 24,-1,2); else NORMAL();
-                }
+                if (RANGE(20,24)) node = FindNode(cursor, e, 24,-1,2); else NORMAL();
             }
         } else NORMAL();
         if (node >= 0) {
@@ -458,8 +456,6 @@ PathEntry *PathManager::GetEntry(int kartIndex)
  * reached (wrapping round the course), or 0 with no path or a bad index. */
 Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
 {
-    int iv;
-
     if (cursor.HasPathLoaded() == 0) {
         return 0;
     }
@@ -469,7 +465,7 @@ Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
     if (kartIndex >= PATH_KARTS) {
         return 0;
     }
-    iv = entries[kartIndex].maxNode + offsetDelta;
+    int iv = entries[kartIndex].maxNode + offsetDelta;
     if (offsetDelta >= 0) {
         for (;;) {
             if (iv < cursor.GetTotalCount()) break;
@@ -487,8 +483,6 @@ Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
 /* The waypoint offsetDelta steps from the kart's current one, wrapping round
  * the path; 0 without a path or for a bad index. */
 Waypoint *PathManager::LookupCheckpointOffset(int kartIndex, int offsetDelta) {
-    int iv;
-
     if (cursor.HasPathLoaded() == 0) {
         return 0;
     }
@@ -498,7 +492,7 @@ Waypoint *PathManager::LookupCheckpointOffset(int kartIndex, int offsetDelta) {
     if (kartIndex >= PATH_KARTS) {
         return 0;
     }
-    iv = entries[kartIndex].node + offsetDelta;
+    int iv = entries[kartIndex].node + offsetDelta;
     if (offsetDelta >= 0) {
         for (;;) {
             if (iv < cursor.GetTotalCount()) break;

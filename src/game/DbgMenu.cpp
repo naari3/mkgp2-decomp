@@ -941,8 +941,6 @@ void clHidaka_test02::PollInput() {
  * direction and time-of-day rows, inc/dec change the row; `quit` goes on to
  * the viewer. */
 void clHidaka_test02::SelectStage() {
-    int row;
-
     if (next) {
         sel = (sel + 1) % 4;
     }
@@ -977,7 +975,7 @@ void clHidaka_test02::SelectStage() {
             break;
         }
     }
-    row = 0;
+    int row = 0;
     OverlayText(2, 0, row++, "[select]");
     OverlayText(2, 0, sel + 1, ">>");
     switch (cup) {

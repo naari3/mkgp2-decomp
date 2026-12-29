@@ -401,10 +401,9 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
 void Effect_ParticleBurst_Update(DrawEffect *self) {
     float edge;
     int i;
-    int allDead;
     float speed;
 
-    allDead = 1;
+    int allDead = 1;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.flags = SPRITE_ALWAYS_VISIBLE;

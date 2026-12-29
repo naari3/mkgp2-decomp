@@ -353,10 +353,8 @@ void clCSPartsYNWindow::Update() {
                     s->sel = 15.0f;
                 }
             }
-        } else {
-            if (s->sel > 0.0f) {
-                Float_StepDown(&s->sel, 1.0f, 0.0f);
-            }
+        } else if (s->sel > 0.0f) {
+            Float_StepDown(&s->sel, 1.0f, 0.0f);
         }
         s->ox += g_ynWindowButtonOffsets[i].x;
         s->oy += g_ynWindowButtonOffsets[i].y;
@@ -473,10 +471,8 @@ bool clCSPartsYNWindow::IsReady() {
         if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_STEER_PLUS)) {
             SetCursor(1);
         }
-    } else {
-        if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_STEER_MINUS)) {
-            SetCursor(0);
-        }
+    } else if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_STEER_MINUS)) {
+        SetCursor(0);
     }
     return 0;
 }

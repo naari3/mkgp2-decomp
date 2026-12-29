@@ -448,7 +448,6 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallN;
     Vec wallPos;
     float speedCap;
-    int collision;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -466,7 +465,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     self->HomingScanAndSteer(&self->rotation.y, 0);
     Item_AccelForClass(self, 12.0f, 17.0f);
     self->EaseScale(3.0f);
-    collision = self->CheckCollision();
+    int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         Item_SayHit(self, sub->driver);

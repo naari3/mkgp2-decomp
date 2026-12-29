@@ -490,7 +490,6 @@ void Item_Tornado_HomingChildTick(ItemObject *self) {
     Vec moved;
     Vec toTarget;
     Vec sum;
-    ItemEffectBus *ctrl;
     TornadoFlightWork *work = (TornadoFlightWork *)&self->common;
 
     switch (self->state) {
@@ -504,7 +503,7 @@ void Item_Tornado_HomingChildTick(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    ctrl = self->common.driver->itemBus;
+    ItemEffectBus *ctrl = self->common.driver->itemBus;
     if (!ctrl->HasFlag(ITEMFX_ITEM_HIT)) {
         work->tornado.finished = 1;
     }

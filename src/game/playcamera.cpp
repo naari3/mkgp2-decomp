@@ -425,7 +425,6 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
         } else {
             float x;
             float y;
-            float lo;
             if (courseCamWeight) {
                 teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 courseCamWeight = 0.0f;
@@ -460,7 +459,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             out[2][0] += sh.z;
             x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
             y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
-            lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
+            float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
             float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
             hi = FadedDistance(lo, hi);
             lineCam->LinePath_Step(out[0], x, y, hi);

@@ -15,8 +15,7 @@ TEXHeader g_displayBufferStates[4];
 /* Wraps each of the 4 screens' 128x128 RGB565 buffers (GetDisplayContext)
  * in a one-texture TPL so they can be drawn like any other texture. */
 extern "C" void DisplayBuffers_Reset(void) {
-    TEXHeader *header;
-    header = g_displayBufferStates;
+    TEXHeader *header = g_displayBufferStates;
     TEXDescriptor *descriptor = g_displayBufferLinks;
     TEXPalette *palette = g_displayBufferEntries;
     for (int i = 0; i <= 3; i++) {

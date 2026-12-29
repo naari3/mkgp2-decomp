@@ -414,8 +414,7 @@ RefillChoice::RefillChoice() {
     }
     TextManager text;
     PlayerData *player = &g_playerData;
-    int row;
-    for (row = 0; row < 6; ++row) {
+    for (int row = 0; row < 6; ++row) {
         for (int column = 0; column < 11; ++column) {
             int character = ChoiceCharacter();
             int id;
@@ -498,9 +497,8 @@ void RefillChoice::Update() {
     }
     SpriteAnimHandle **group;
     const float *xs;
-    const float *ys;
     group = groups;
-    ys = choiceY;
+    const float *ys = choiceY;
     xs = choiceX;
     for (int i = 0; i < 4; ++i, ++group) {
         if (*group) {

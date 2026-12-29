@@ -362,8 +362,7 @@ unsigned char clEnemyHitTornado::IsDone() { return 0; }
 void clEnemyHitTornado::Update() {
     int e = 120 - timer;
     if (phase == TORNADO_RISE) {
-        float f;
-        f = (float)e / 90.0f;
+        float f = (float)e / 90.0f;
         float a = MTXDegToRad(180.0f);
         a *= f;
         float spin = MTXDegToRad(2160.0f);

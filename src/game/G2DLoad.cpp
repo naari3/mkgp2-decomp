@@ -272,7 +272,6 @@ void clLightSpr::Draw() {
 /* clSprite::Setup: texture times colour; the tint mode adds the colour,
  * the silhouette mode draws the colour in the texture's shape. */
 void clSprite::Setup() {
-    int offset;
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
     GXSetNumChans(1);
@@ -294,7 +293,7 @@ void clSprite::Setup() {
     }
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP7, GX_COLOR0A0);
     GXClearVtxDesc();
-    offset = 0;
+    int offset = 0;
     if (mode == G2D_DRAW_TINT || mode == G2D_DRAW_SILHOUETTE) {
         offset = 4;
     }

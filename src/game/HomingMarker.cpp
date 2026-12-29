@@ -72,9 +72,7 @@ struct SharedEffect {
     }
 
     ~SharedEffect() {
-        int i;
-
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             if (objs[i]) {
                 delete objs[i];
             }

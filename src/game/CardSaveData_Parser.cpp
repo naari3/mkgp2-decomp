@@ -851,15 +851,12 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     unsigned int cupRank;
     unsigned int rank, wins, cleared, visited, award;
     unsigned int grid, extra, unlock, counter, enabled, selection, selectedFlag;
-    unsigned int mileage;
-    unsigned int cupGroup;
-    int nameIndex;
     const char *const *fields;
     int i;
     bitpack_read_field_by_name(pack, "COUNTRY", &locale, 0);
     if (locale != isEnglishVersion()) return 0;
     memset(dest, 0, 12);
-    for (nameIndex = 0; nameIndex < 5; nameIndex++) {
+    for (int nameIndex = 0; nameIndex < 5; nameIndex++) {
         bitpack_read_field_by_name(pack, "NAME", &name, nameIndex);
         dest->name[nameIndex] = CardChar_ToSjis((u8)name);
     }
@@ -891,7 +888,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     dest->update = CardFlag(value);
     bitpack_read_field_by_name(pack, "CAMERA-TAG", &value, 0);
     dest->camera = CardFlag(value);
-    for (cupGroup = 0; cupGroup < 6; cupGroup++) {
+    for (unsigned int cupGroup = 0; cupGroup < 6; cupGroup++) {
         for (int cupIndex = 0; cupIndex < 4; cupIndex++) {
             bitpack_read_field_by_name(pack, kCupResultFields[cupGroup], &cupRank, cupIndex);
             dest->gpResult[cupGroup][cupIndex] = cupRank;
@@ -913,9 +910,8 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     dest->StoreTotalResult(rank, wins, cleared, visited, award);
     {
         unsigned int group;
-        int i;
         for (group = 0; group < 6; group++) {
-            for (i = 0; i < 4; i++) {
+            for (int i = 0; i < 4; i++) {
                 bitpack_read_field_by_name(pack, kWinGhostFields[group], &grid, i);
                 dest->winGhost[group][i] = CardFlag(grid);
             }
@@ -923,10 +919,9 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     }
     {
         unsigned int group;
-        int i;
         for (group = 0; group < 6; group++) {
             extra = 0;
-            for (i = 0; i < 4; i++) {
+            for (int i = 0; i < 4; i++) {
                 bitpack_read_field_by_name(pack, kGhostFields[group], &extra, i);
                 dest->ghost[group][i] = CardFlag(extra);
             }
@@ -948,10 +943,9 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     }
     {
         unsigned int group;
-        int i;
         for (group = 0; group < 2; group++) {
             counter = 0;
-            for (i = 0; i < 3; i++) {
+            for (int i = 0; i < 3; i++) {
                 bitpack_read_field_by_name(pack, kItemPackFields[group], &counter, i);
                 dest->itemPack[group][i] = counter;
             }
@@ -961,9 +955,8 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     bitpack_read_field_by_name(pack, "MISS-GP", &enabled, 0);
     dest->missGp = CardFlag(enabled);
     {
-    unsigned int group;
     fields = kBattleTagFields;
-    for (group = 0; group < 6; group++, fields += 2) {
+    for (unsigned int group = 0; group < 6; group++, fields += 2) {
         selection = 0;
         selectedFlag = 0;
         bitpack_read_field_by_name(pack, fields[0], &selection, 0);
@@ -972,7 +965,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
         dest->battleLose[group] = CardFlag(selectedFlag);
     }
     }
-    mileage = 0;
+    unsigned int mileage = 0;
     bitpack_read_field_by_name(pack, "PLAYCOUNT-TAG", &mileage, 0);
     dest->playCount = mileage;
     bitpack_read_field_by_name(pack, "PLAY-SUNDAYCOUNT-TAG", &mileage, 0);

@@ -333,11 +333,9 @@ void Effect_Smoke_Update(DrawEffect *self) {
             if (self->work.sparkle.peakAlpha < self->slot.alpha) {
                 self->slot.alpha = self->work.sparkle.peakAlpha;
             }
-        } else {
-            if (DrawEffect_FadeStepToZero(self, self->work.sparkle.fadeStep)) {
-                self->Free();
-                return;
-            }
+        } else if (DrawEffect_FadeStepToZero(self, self->work.sparkle.fadeStep)) {
+            self->Free();
+            return;
         }
         break;
     }

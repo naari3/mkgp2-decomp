@@ -76,8 +76,6 @@ unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
  * RACESLOT_ID_TRACKER for the rest), with phase NONE, so that it is given a
  * target kart. */
 void ItemTracker_AcquireLock(ItemObject *self) {
-    int slot;
-
     if (self == 0) {
         return;
     }
@@ -91,7 +89,7 @@ void ItemTracker_AcquireLock(ItemObject *self) {
             GetRaceContextPtr()->AllocItem(RACESLOT_ID_TRACKER, self, self->common.ownerSlot, self->common.driver);
         break;
     }
-    slot = self->common.contactSlot;
+    int slot = self->common.contactSlot;
     if (slot != -1) {
         int phase = RACESLOT_PHASE_NONE;
         GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;

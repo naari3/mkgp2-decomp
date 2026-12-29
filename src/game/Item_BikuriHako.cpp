@@ -166,7 +166,6 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     float groundY;
     Vec wallN;
     Vec wallPos;
-    int collision;
     short alias;
     int lastHit;
 
@@ -191,7 +190,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     }
     self->velocity.y = -1.0f;
     self->EaseScale(1.0f);
-    collision = self->CheckCollision();
+    int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         if (self->subStep == ITEM_DROPPED_SETTLED) {

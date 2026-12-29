@@ -150,7 +150,6 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     float groundY;
     Vec normal;
     Vec pos;
-    int hit;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -173,7 +172,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     }
     self->velocity.y = -1.0f;
     self->EaseScale(0.8f);
-    hit = self->CheckCollision();
+    int hit = self->CheckCollision();
     switch (hit) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),

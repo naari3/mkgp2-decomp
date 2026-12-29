@@ -381,26 +381,24 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
                 DrawBannerSprite(ones, 317.0f, 345.0f, color);
                 DrawBannerSprite(6993, 421.0f, 345.0f, color);
             }
-        } else {
-            if (CreditMgr_GetCoinCount(0) == 0) {
-                if (sBlinkOn) {
-                    DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
-                    DrawBannerSprite(6995, 333.0f, 345.0f, color);
-                } else {
-                    if (tens != RES_BANNER_JP_DIGIT_0) {
-                        DrawBannerSprite(tens, 208.0f, 345.0f, color);
-                    }
-                    DrawBannerSprite(ones, 224.0f, 345.0f, color);
-                    DrawBannerSprite(6994, 347.0f, 345.0f, color);
-                }
+        } else if (CreditMgr_GetCoinCount(0) == 0) {
+            if (sBlinkOn) {
+                DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
+                DrawBannerSprite(6995, 333.0f, 345.0f, color);
             } else {
-                DrawBannerSprite(6992, 199.0f, 345.0f, color);
                 if (tens != RES_BANNER_JP_DIGIT_0) {
-                    DrawBannerSprite(tens, 235.0f, 345.0f, color);
+                    DrawBannerSprite(tens, 208.0f, 345.0f, color);
                 }
-                DrawBannerSprite(ones, 251.0f, 345.0f, color);
-                DrawBannerSprite(6994, 374.0f, 345.0f, color);
+                DrawBannerSprite(ones, 224.0f, 345.0f, color);
+                DrawBannerSprite(6994, 347.0f, 345.0f, color);
             }
+        } else {
+            DrawBannerSprite(6992, 199.0f, 345.0f, color);
+            if (tens != RES_BANNER_JP_DIGIT_0) {
+                DrawBannerSprite(tens, 235.0f, 345.0f, color);
+            }
+            DrawBannerSprite(ones, 251.0f, 345.0f, color);
+            DrawBannerSprite(6994, 374.0f, 345.0f, color);
         }
     } else {
         if (showIdle) {

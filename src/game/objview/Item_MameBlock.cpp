@@ -144,8 +144,6 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
  * (Orbit), bounced off a wall (Fade) or timed out (Drop). */
 void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     Vec wall;
-    float step;
-    float maxSpeed;
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->hitState = ITEMHIT_ACTIVE;
@@ -159,8 +157,8 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         break;
     }
-    step = g_ccClass == CCCLASS_50 ? 1.0f : 2.0f;
-    maxSpeed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
+    float step = g_ccClass == CCCLASS_50 ? 1.0f : 2.0f;
+    float maxSpeed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
     self->AccelClampVelocity(maxSpeed, step);
     self->EaseScale(2.0f);
     state->target = FindNearestDriverWithinConeAndRadius(self->position, state->driver, 0,

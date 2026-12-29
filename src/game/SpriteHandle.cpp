@@ -315,7 +315,6 @@ static void SortPair(float &a, float &b) {
 unsigned char ResCtrl::IsOnScreen() {
     float sx;
     float sy;
-    float minX;
     float hh;
     float x;
     float y;
@@ -333,7 +332,7 @@ unsigned char ResCtrl::IsOnScreen() {
     }
     x = this->x;
     y = this->y;
-    minX = x;
+    float minX = x;
     float maxX = x;
     float minY = y;
     float maxY = y;

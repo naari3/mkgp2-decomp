@@ -175,16 +175,14 @@ unsigned char LakituStart::UpdateCountdown() {
             ShowCountdownJoint(2);
             SoundMgr_PlaySE(SE_COUNTDOWN);
         }
-    } else {
-        if (phase < LAKITU_PHASE_GO) {
-            phase = LAKITU_PHASE_GO;
-            HideCountdown();
-            g_countdownPhase = 0;
-            ShowCountdownJoint(3);
-            ShowCountdownJoint(4);
-            ShowCountdownJoint(5);
-            SoundMgr_PlaySE(SE_COUNTDOWN_GO);
-        }
+    } else if (phase < LAKITU_PHASE_GO) {
+        phase = LAKITU_PHASE_GO;
+        HideCountdown();
+        g_countdownPhase = 0;
+        ShowCountdownJoint(3);
+        ShowCountdownJoint(4);
+        ShowCountdownJoint(5);
+        SoundMgr_PlaySE(SE_COUNTDOWN_GO);
     }
     model->Exec();
     model->DriveAnimMatrix();

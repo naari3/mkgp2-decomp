@@ -298,8 +298,7 @@ int clCGameWC::Update() {
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished) {
         if (resultFrame == 0) {
-            int t;
-            t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
+            int t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
             int coins = 0;
             CoinTable *tbl = MiniGame_GetCoinTable();
             if (tbl != 0 && cleared == 1) {

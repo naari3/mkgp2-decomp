@@ -92,22 +92,20 @@ static inline unsigned int DListCmdSize(unsigned char *p) {
 /* The position (GX_VA_POS) of the vertex at p, from its index into the
  * position array. 0 when the layout has none. */
 static inline unsigned char DListGetPosition(unsigned char *p, Vec *out) {
-    int i;
-    for (i = 0; i < 22; ++i) {
+    for (int i = 0; i < 22; ++i) {
         if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 0xff) {
             break;
         }
         if (g_dlistVtxAttrs[i].desc->attr == 9) {
             DListVtxDesc *desc;
             unsigned int index;
-            float *src;
             if (g_dlistVtxAttrs[i].desc->type == 3) {
                 index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
             } else {
                 index = p[g_dlistVtxAttrs[i].offset];
             }
             desc = g_dlistVtxAttrs[i].desc;
-            src = desc->array;
+            float *src = desc->array;
             src += index * (desc->stride / 4);
             out->x = GXDATA_F32(src);
             out->y = GXDATA_F32(src + 1);
@@ -1082,7 +1080,6 @@ int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int 
     int primitive;
     int used;
     int n;
-    unsigned char *p;
 
     if (!jobj || !pobj) {
         return 0;
@@ -1091,7 +1088,7 @@ int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int 
         return 0;
     }
     unsigned char *start = pobj->display;
-    p = start;
+    unsigned char *p = start;
     unsigned char *end = start + pobj->n_display * 32;
     used = 0;
     int count = 0;
@@ -1338,7 +1335,7 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
     Vec center = { 0.0f, 0.0f, 0.0f };
     HSD_PObj *pobj;
     unsigned char *p;
-    float sq, r;
+    float r;
     pobj = d ? d->pobj : 0;
     if (!pobj) {
         return 0;
@@ -1400,7 +1397,7 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
     }
     PSVECSubtract(&lo, &center, &lo);
     PSVECSubtract(&hi, &center, &hi);
-    sq = PSVECSquareMag(&lo);
+    float sq = PSVECSquareMag(&lo);
     if (PSVECSquareMag(&hi) > sq) {
         r = PSVECMag(&hi);
     } else {

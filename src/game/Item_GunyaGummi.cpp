@@ -200,7 +200,6 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
  * reaction its collision gives. */
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     Vec wallResult;
-    int collision;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -215,7 +214,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     }
     Item_ChaseKart(self, 17.0f, 22.0f);
     self->EaseScale(2.0f);
-    collision = self->CheckCollision();
+    int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         Item_SayHit(self, sub->driver);

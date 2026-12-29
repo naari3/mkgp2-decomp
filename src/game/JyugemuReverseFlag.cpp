@@ -67,11 +67,9 @@ int JyugemuReverseFlag::Tick() {
                 phase = 0.0f;
             }
         }
-    } else {
-        if (phase < 1.0f) {
-            if ((phase += 0.012f) > 1.0f) {
-                phase = 1.0f;
-            }
+    } else if (phase < 1.0f) {
+        if ((phase += 0.012f) > 1.0f) {
+            phase = 1.0f;
         }
     }
     float bob = 40.0f * sinf(phase);

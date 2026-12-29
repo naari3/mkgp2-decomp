@@ -326,10 +326,8 @@ int KPPlayerKart::Update(float target) {
         if ((steer -= g_kartSteerStep) < target) {
             steer = target;
         }
-    } else {
-        if ((steer += g_kartSteerStep) > target) {
-            steer = target;
-        }
+    } else if ((steer += g_kartSteerStep) > target) {
+        steer = target;
     }
 
     if (-0.26f < steer && steer < 0.26f) {
@@ -346,10 +344,8 @@ int KPPlayerKart::Update(float target) {
         if ((lean -= 0.045f) < -1.0f) {
             lean = -1.0f;
         }
-    } else {
-        if ((lean += 0.045f) > 1.0f) {
-            lean = 1.0f;
-        }
+    } else if ((lean += 0.045f) > 1.0f) {
+        lean = 1.0f;
     }
 
     float leanFrame = 30.0f * (2.0f - (1.0f + lean));

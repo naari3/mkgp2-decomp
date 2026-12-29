@@ -228,14 +228,13 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
         }
     }
 
-    int prev;
     g_coinHistory[g_coinHistoryPos] = coin;
     if (++g_coinHistoryPos >= 8) {
         g_coinHistoryPos = 0;
     }
     long cur = g_coinHistoryPos;
     int t = cur - 1;
-    prev = 7;
+    int prev = 7;
     if (t >= 0) {
         prev = t;
     }

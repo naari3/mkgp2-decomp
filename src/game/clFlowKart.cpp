@@ -328,10 +328,8 @@ void clFlowKart::Draw() {
         if (sprites[2] != 0) {
             sprites[2]->Draw();
         }
-    } else {
-        if (sprites[1] != 0) {
-            sprites[1]->Draw();
-        }
+    } else if (sprites[1] != 0) {
+        sprites[1]->Draw();
     }
     if (sprites[3] != 0) {
         sprites[3]->Draw();

@@ -1485,11 +1485,9 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 }
             }
             EndDrift();
-        } else {
-            if ((driver->itemBus->mask & ITEMFX_SHIELD) == 0) {
-                driver->itemBus->OrMask(ITEMFX_SHIELD);
-                audio->PlayVoice(CHARAVOICE_DRIFT_SHIELD);
-            }
+        } else if ((driver->itemBus->mask & ITEMFX_SHIELD) == 0) {
+            driver->itemBus->OrMask(ITEMFX_SHIELD);
+            audio->PlayVoice(CHARAVOICE_DRIFT_SHIELD);
         }
     }
     position.Set(movement->orientation.m[3][0], movement->orientation.m[3][1], movement->orientation.m[3][2]);
@@ -2195,12 +2193,10 @@ void clCarObject::PlayGoalVoice(int rank) { /* PlayGoalVoice__11clCarObjectFi */
         } else {
             line = CHARAVOICE_GOAL_MAMETCH;
         }
+    } else if (rank == 0) {
+        line = CHARAVOICE_WIN;
     } else {
-        if (rank == 0) {
-            line = CHARAVOICE_WIN;
-        } else {
-            line = CHARAVOICE_BLOWN_UP;
-        }
+        line = CHARAVOICE_BLOWN_UP;
     }
     audio->PlayVoice(line);
     goalVoicePlayed = 1;

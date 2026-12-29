@@ -337,8 +337,7 @@ static void AnimateJoints(HSD_JObj **table, int count) {
 /* Runs every joint's animation, then the end-of-animation callbacks. */
 inline void clNormal3D::AnimateJointTable() {
     int n;
-    HSD_JObj **joints;
-    joints = table;
+    HSD_JObj **joints = table;
     n = count;
     if (joints) {
         HSD_AObjInitEndCallBack();

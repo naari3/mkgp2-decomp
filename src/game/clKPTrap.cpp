@@ -78,12 +78,10 @@ clKPTrap::clKPTrap() {
         } else {
             mask = 1 << 2 | 1 << 4 | 1 << 8;
         }
+    } else if (g_reverseRoundFlag == 0) {
+        mask = 1 << 1 | 1 << 3 | 1 << 5 | 1 << 6 | 1 << 7;
     } else {
-        if (g_reverseRoundFlag == 0) {
-            mask = 1 << 1 | 1 << 3 | 1 << 5 | 1 << 6 | 1 << 7;
-        } else {
-            mask = 1 << 3 | 1 << 5 | 1 << 6 | 1 << 7 | 1 << 8;
-        }
+        mask = 1 << 3 | 1 << 5 | 1 << 6 | 1 << 7 | 1 << 8;
     }
     count = HSD_GetNbBits(mask);
     if (count == 0) {

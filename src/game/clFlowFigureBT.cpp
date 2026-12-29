@@ -148,12 +148,10 @@ inline void clFlowFigureBT::CheckCoins() {
 /* As clFlowFigure::PollJoin, but joining goes to the battle entry with the
  * group's role, and the screen leaves the group when it ends unjoined. */
 int clFlowFigureBT::Step() {
-    InputPlayer *in;
-
     if (state != -1) {
         return state;
     }
-    in = GetInputManager()->GetPlayer(0);
+    InputPlayer *in = GetInputManager()->GetPlayer(0);
     if (in->IsHeld(INPUT_CANCEL)) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }

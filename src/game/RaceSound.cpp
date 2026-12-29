@@ -362,10 +362,8 @@ void RaceSound::Command(unsigned int cmd, int on) {
     case RSCMD_REVERSE_WARNING:
         if (on != 0) {
             SoundMgr_PlaySE(SE_REVERSE_WARNING);
-        } else {
-            if (g_raceSound != 0) {
-                ClSound_Stop(SE_REVERSE_WARNING);
-            }
+        } else if (g_raceSound != 0) {
+            ClSound_Stop(SE_REVERSE_WARNING);
         }
         break;
     case RSCMD_SPEAKER_LOOP:
@@ -605,10 +603,8 @@ void RaceSound::Update() {
                     if ((unsigned char)SoundMgr_Play(SE_GOAL_WIN)) {
                         phase++;
                     }
-                } else {
-                    if ((unsigned char)SoundMgr_Play(SE_GOAL_LOSE)) {
-                        phase++;
-                    }
+                } else if ((unsigned char)SoundMgr_Play(SE_GOAL_LOSE)) {
+                    phase++;
                 }
                 muted = 1;
                 ClSound_FadeOutGroup(4, 2);

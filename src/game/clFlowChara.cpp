@@ -795,11 +795,8 @@ void clFlowChara::SetupModelMatrix() {
  * hidden). A character out of range sets cursor 0. */
 void clFlowChara::SetupCharacterDisplay(int character) {
     static const int statAnims[5] = { 5812, 5811, 5810, 5809, 5808 };
-    signed char *stat2;
     const int *cursor;
     signed char *stat3;
-    signed char *stat;
-    const int *cursor2;
     if (character <= -1 || character >= CHARA_COUNT) {
         this->cursor = 0;
     } else {
@@ -820,15 +817,15 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     stats[2] = new Sprite(0x16B, 1, 240.0f, 360.0f);
     const int *anims = statAnims;
     cursor = anims;
-    stat = g_charaStatTable[variants[this->cursor]][character];
+    signed char *stat = g_charaStatTable[variants[this->cursor]][character];
     int i = 0;
     while (i < 5 - stat[0]) {
         stats[0]->SetAnimParam((short)*cursor, -1);
         ++cursor;
         ++i;
     }
-    cursor2 = anims;
-    stat2 = stat + 1;
+    const int *cursor2 = anims;
+    signed char *stat2 = stat + 1;
     int j = 0;
     while (j < 5 - *stat2) {
         stats[1]->SetAnimParam((short)*cursor2, -1);

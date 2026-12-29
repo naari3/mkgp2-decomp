@@ -333,7 +333,6 @@ static inline void PlaceThreeLines(TextManager &line0, TextManager &line1, TextM
 /* The cup's challenge card and its rule lines (the time limit or the count
  * filled in where the challenge has one). */
 void clCSPartsChallenge::DrawCaption(float fade) {
-    TextRenderer *ctx;
     int count;
     float limit;
 
@@ -416,7 +415,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
         }
         PlaceThreeLines(line0, line1, line2, scale);
     }
-    ctx = TextRenderer::GetInstance();
+    TextRenderer *ctx = TextRenderer::GetInstance();
     line0.SetAlign(1);
     line0.SetScale(scale, scale);
     line0.color = (alpha & 0xFF) | 0xFFFFFF00;

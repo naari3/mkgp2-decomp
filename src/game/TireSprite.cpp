@@ -27,10 +27,9 @@ void TireSprite_Load() {
     TEXPalette **palettes;
     const int *resources;
     GXTlutObj **tluts;
-    int i;
 
     DebugPrintf("Start LoadEffect - tire sprite\012");
-    i = 0;
+    int i = 0;
     textures = g_tireSpriteTextures;
     palettes = g_tireSpritePalettes;
     resources = sTireSpriteResources;

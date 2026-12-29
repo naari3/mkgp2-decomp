@@ -271,8 +271,6 @@ inline void clCSKartModel::HideTire(const char *joint) {
 
 clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     char buf[0x28];
-    CharacterData *cd;
-    KartModelFiles *km;
     HSD_JObj *src;
     int i;
 
@@ -295,8 +293,8 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     if (chara < 0 || chara >= CHARA_COUNT) {
         return;
     }
-    km = GetKartModelNameEntry(chara);
-    cd = GetCharacterDataEntry(chara);
+    KartModelFiles *km = GetKartModelNameEntry(chara);
+    CharacterData *cd = GetCharacterDataEntry(chara);
     kart = new clNormal3D(km->full, flag);
     driver = new clNormal3D(cd->driver_model, flag);
     bonePose = new clNormal3D(cd->bone_model, 0);

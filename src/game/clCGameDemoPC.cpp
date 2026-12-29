@@ -66,10 +66,8 @@ clCGameDemoPC::~clCGameDemoPC() {
 int clCGameDemoPC::Update() {
     if (first) {
         first = 0;
-    } else {
-        if ((time += 1.0f) >= 300.0f) {
-            return SCENE_CHALLENGE;
-        }
+    } else if ((time += 1.0f) >= 300.0f) {
+        return SCENE_CHALLENGE;
     }
     DemoScene_Seek(normal, scene, time);
     obj->SetAnimFrame(time);

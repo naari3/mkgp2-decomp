@@ -158,8 +158,7 @@ void CardReward_RollRandomItem(void) {
         tbl = g_cardRewardLateRoundItems;
         n = 14;
     } else {
-        PlayerData *pd;
-        pd = &g_playerData;
+        PlayerData *pd = &g_playerData;
         const int *items = specialItems;
         const int *cols = specialCols;
         const int *rows = specialRows;

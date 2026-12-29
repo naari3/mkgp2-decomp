@@ -144,7 +144,6 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
  * collision gives. */
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
-    int collision;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -160,7 +159,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     self->HomingScanAndSteer(&self->rotation.y, 0);
     Item_AccelForClass(self, 17.0f, 22.0f);
     self->EaseScale(2.0f);
-    collision = self->CheckCollision();
+    int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         Item_SayHit(self, sub->driver);

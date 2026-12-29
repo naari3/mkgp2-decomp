@@ -401,7 +401,6 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
 {
     Matrix44 world;
     Matrix44 inverse;
-    PieReturnTable radius;
     Vec hand;
     Mtx_TransposeToMtx44(world.m, KartDriver_GetJointByIdx(context->target, KARTJOINT_HEAD));
     Mtx44_GetTranslation_ColMajor(&hand, world.m);
@@ -426,7 +425,7 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
     }
     case ITEM_STEP_RUN: break;
     }
-    radius = g_gabyouReturnRadius;
+    PieReturnTable radius = g_gabyouReturnRadius;
     Vec3_Scale((1.0f / Vec3_Magnitude(&context->anchor)) *
         radius.value[context->target->GetCharaIndex()], &context->anchor, &context->anchor);
     if (context->timers[0] == 0) {

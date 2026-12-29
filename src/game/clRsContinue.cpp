@@ -189,13 +189,11 @@ void clRsContinueGP::Finish(int route) {
             if (g_continueChosen) {
                 fader->Set(0, 255, 15);
                 this->route = ROUTE_FADE_OUT;
+            } else if (CardRwAvailable_Get() && !CardRwOff_Get()) {
+                this->route = ROUTE_CARD;
             } else {
-                if (CardRwAvailable_Get() && !CardRwOff_Get()) {
-                    this->route = ROUTE_CARD;
-                } else {
-                    fader->Set(0, 255, 15);
-                    this->route = ROUTE_FADE_OUT;
-                }
+                fader->Set(0, 255, 15);
+                this->route = ROUTE_FADE_OUT;
             }
             break;
         case ROUTE_CARD:
@@ -317,13 +315,11 @@ void clRsContinueBT::Finish(int route) {
                 } else {
                     this->route = ROUTE_CHANGE_SINGLE;
                 }
+            } else if (CardRwAvailable_Get() && !CardRwOff_Get()) {
+                this->route = ROUTE_CARD;
             } else {
-                if (CardRwAvailable_Get() && !CardRwOff_Get()) {
-                    this->route = ROUTE_CARD;
-                } else {
-                    fader->Set(0, 255, 15);
-                    this->route = ROUTE_FADE_OUT;
-                }
+                fader->Set(0, 255, 15);
+                this->route = ROUTE_FADE_OUT;
             }
             break;
         case ROUTE_CHANGE_SINGLE:

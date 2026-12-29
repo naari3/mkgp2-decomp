@@ -1619,12 +1619,10 @@ clModelMgr::clModelMgr(clNormal3D *model) {
             } else {
                 e = sCup5ShortReverse;
             }
+        } else if (g_reverseRoundFlag == 0) {
+            e = sCup5Long;
         } else {
-            if (g_reverseRoundFlag == 0) {
-                e = sCup5Long;
-            } else {
-                e = sCup5LongReverse;
-            }
+            e = sCup5LongReverse;
         }
         break;
     case CUP_RB:
@@ -1636,12 +1634,10 @@ clModelMgr::clModelMgr(clNormal3D *model) {
                 } else {
                     e = sCup6Course0ShortReverse;
                 }
+            } else if (g_reverseRoundFlag == 0) {
+                e = sCup6Course0Long;
             } else {
-                if (g_reverseRoundFlag == 0) {
-                    e = sCup6Course0Long;
-                } else {
-                    e = sCup6Course0LongReverse;
-                }
+                e = sCup6Course0LongReverse;
             }
             break;
         case 1:
@@ -1651,12 +1647,10 @@ clModelMgr::clModelMgr(clNormal3D *model) {
                 } else {
                     e = sCup6Course1ShortReverse;
                 }
+            } else if (g_reverseRoundFlag == 0) {
+                e = sCup6Course1Long;
             } else {
-                if (g_reverseRoundFlag == 0) {
-                    e = sCup6Course1Long;
-                } else {
-                    e = sCup6Course1LongReverse;
-                }
+                e = sCup6Course1LongReverse;
             }
             break;
         case 2:
@@ -1666,12 +1660,10 @@ clModelMgr::clModelMgr(clNormal3D *model) {
                 } else {
                     e = sCup6Course2ShortReverse;
                 }
+            } else if (g_reverseRoundFlag == 0) {
+                e = sCup6Course2Long;
             } else {
-                if (g_reverseRoundFlag == 0) {
-                    e = sCup6Course2Long;
-                } else {
-                    e = sCup6Course2LongReverse;
-                }
+                e = sCup6Course2LongReverse;
             }
             break;
         case 3:
@@ -1681,12 +1673,10 @@ clModelMgr::clModelMgr(clNormal3D *model) {
                 } else {
                     e = sCup6Course3ShortReverse;
                 }
+            } else if (g_reverseRoundFlag == 0) {
+                e = sCup6Course3Long;
             } else {
-                if (g_reverseRoundFlag == 0) {
-                    e = sCup6Course3Long;
-                } else {
-                    e = sCup6Course3LongReverse;
-                }
+                e = sCup6Course3LongReverse;
             }
             break;
         }

@@ -233,13 +233,11 @@ int clFlowNamcam::Update() {
             if (IsSyncReached() != 0) {
                 syncWait = 8;
             }
-        } else {
-            if (--syncWait <= 0) {
-                if (captured != 0) {
-                    PCBComm_ResendDisplayContext();
-                }
-                next = FLOW_COURSE_BT;
+        } else if (--syncWait <= 0) {
+            if (captured != 0) {
+                PCBComm_ResendDisplayContext();
             }
+            next = FLOW_COURSE_BT;
         }
         return next;
     }

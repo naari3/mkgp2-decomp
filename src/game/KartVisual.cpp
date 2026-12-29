@@ -585,9 +585,6 @@ void KartVisual::PulseDashFx() {
  * ITEMFX_PUNCTURE is set, the side from actionMode), and eases the kart's
  * scale back to 1 or to targetScale. */
 void KartVisual::Tick(int display) {
-    float l;
-    float r;
-
     ItemEffectBus *st = driver->itemBus;
     if (shadowAreaFrames > 0) {
         shadowAreaFrames--;
@@ -678,11 +675,10 @@ void KartVisual::Tick(int display) {
     }
     tireStrength = Saturate<float>(tireStrength + inc, 0.0f, max);
     float steer = this->steer;
-    float a;
-    l = tireStrength;
-    r = l;
+    float l = tireStrength;
+    float r = l;
     double d = __fabs(steer);
-    a = d;
+    float a = d;
     if (a > 0.2f) {
         float k = 0.5f * (1.0f - a) + 0.5f;
         if (steer < 0.0f) {

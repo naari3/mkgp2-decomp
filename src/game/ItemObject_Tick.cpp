@@ -389,7 +389,6 @@ void Item_Tick_Food(ItemObject *self) {
     Vec rot;
     Vec rot2;
     Vec v;
-    float k;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -533,7 +532,7 @@ void Item_Tick_Food(ItemObject *self) {
         Mtx44_TransformVec3(&v, m, v);
         break;
     }
-    k = self->scale * g_foodEffectAnchors[self->variant].scale;
+    float k = self->scale * g_foodEffectAnchors[self->variant].scale;
     switch (self->kind) {
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:
@@ -1272,7 +1271,6 @@ enum MonsterShieldStep {
  * kart-scaled targets as it turns. */
 void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     float u;
-    float t;
 
     switch (self->step) {
     default:
@@ -1310,7 +1308,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
         self->sprite.alpha = 0.0f;
     }
     float span = w->angleStart - DEG_TO_RAD(180.0f);
-    t = (span - (w->u14.angle - DEG_TO_RAD(180.0f))) / span;
+    float t = (span - (w->u14.angle - DEG_TO_RAD(180.0f))) / span;
     if (1.0f < t) {
         t = 1.0f;
     }
@@ -1391,12 +1389,10 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         }
         if (w->timers[0] != 0) {
             self->FadeIn(0.1f);
-        } else {
-            if (Item_FadeStep(self, 0.1f)) {
-                self->sprite.animated = 0;
-                self->FreeToPool();
-                return;
-            }
+        } else if (Item_FadeStep(self, 0.1f)) {
+            self->sprite.animated = 0;
+            self->FreeToPool();
+            return;
         }
         break;
     }

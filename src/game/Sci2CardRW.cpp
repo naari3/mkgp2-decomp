@@ -461,12 +461,10 @@ char *Sci2Card_BuildItemGetCardFaceLine(void)
         } else {
             sprintf(g_itemGetCardFaceText, sItemGetLinesEn[5], hundreds, tens, ones, g_cardFaceDigitGlyphs[remaining]);
         }
+    } else if (isEnglishVersion() == 0) {
+        sprintf(g_itemGetCardFaceText, sItemGetLinesJa[0], hundreds, tens, ones);
     } else {
-        if (isEnglishVersion() == 0) {
-            sprintf(g_itemGetCardFaceText, sItemGetLinesJa[0], hundreds, tens, ones);
-        } else {
-            sprintf(g_itemGetCardFaceText, sItemGetLinesEn[0], hundreds, tens, ones);
-        }
+        sprintf(g_itemGetCardFaceText, sItemGetLinesEn[0], hundreds, tens, ones);
     }
     return g_itemGetCardFaceText;
 }

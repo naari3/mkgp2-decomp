@@ -325,9 +325,9 @@ BoxParticle::BoxParticle() : age(0.0f) {}
 
 /* Burst with the hit direction given as a vector (DebrisResponder). */
 inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
-    float bz, by, bx, x, y, dz, dy;
-    dz = direction.z;
-    dy = direction.y;
+    float bz, by, bx, x, y;
+    float dz = direction.z;
+    float dy = direction.y;
     float dx = direction.x;
     active = 1;
     bz = 1.5f * dz;

@@ -582,7 +582,6 @@ void clMnPedalSprTask::Update() {
     }
     ResCtrl ctrl;
     float s = scale->Value();
-    int col;
     ctrl.Clear();
     ctrl.resId = res;
     ctrl.Show(x, y);
@@ -598,7 +597,7 @@ void clMnPedalSprTask::Update() {
         fade->Set(0, 255, 12);
         break;
     }
-    col = fade->Value() | ~0xFF;
+    int col = fade->Value() | ~0xFF;
     ctrl.Clear();
     ctrl.resId = resId;
     ctrl.Show(x, y);

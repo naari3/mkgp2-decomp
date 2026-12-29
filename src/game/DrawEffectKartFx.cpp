@@ -1444,7 +1444,6 @@ void KartFx_SideWater_Update(DrawEffect *self)
     float root[4][4];
     float scale[4][4];
     DrawEffect *controller;  /* the kart effect controller (KartFx_Master_Update) */
-    int active;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1465,7 +1464,7 @@ void KartFx_SideWater_Update(DrawEffect *self)
     }
 
     controller = self->work.children[0];
-    active = 0;
+    int active = 0;
     if (controller != 0 && KartFx_StateOf(controller)->terrain[0] == TERRAIN_WATER_SPLASH &&
         KartFx_StateOf(controller)->terrain[1] == TERRAIN_WATER_SPLASH && 2.0f <= KartFx_StateOf(controller)->speed) {
         active = 1;
@@ -1570,30 +1569,24 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         } else {
             KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_GROUND_RR);
         }
+    } else if (self->variant == 0) {
+        KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_TIRE_RL);
     } else {
-        if (self->variant == 0) {
-            KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_TIRE_RL);
-        } else {
-            KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_TIRE_RR);
-        }
+        KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_TIRE_RR);
     }
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        float yaw;
-
         if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             if (Rand_RangeIntMax(0x10) % 2 != 0) {
                 self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
             } else {
                 self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
             }
+        } else if (Rand_RangeIntMax(0x10) % 2 != 0) {
+            self->slot.BindResourceEx(FXMODEL_DORO_S);
         } else {
-            if (Rand_RangeIntMax(0x10) % 2 != 0) {
-                self->slot.BindResourceEx(FXMODEL_DORO_S);
-            } else {
-                self->slot.BindResourceEx(FXMODEL_DORO_L);
-            }
+            self->slot.BindResourceEx(FXMODEL_DORO_L);
         }
         if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
@@ -1618,7 +1611,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         }
         KartDriver_ReadMatrix(root, self->work.driver);
         Mtx44_GetTranslation_ColMajor(&trans, root);
-        yaw = Mtx44_GetYawOfPosZ(root);
+        float yaw = Mtx44_GetYawOfPosZ(root);
         if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             if (!self->work.flags[1]) {
                 Vec3_Set(&dir, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
@@ -1770,11 +1763,9 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
             KartFx_StateOf(self->work.children[0])->terrain[1] == TERRAIN_GRASS) {
             DrawEffect_FadeIn(self, 0.1f);
             self->slot.visible = 1;
-        } else {
-            if (DrawEffect_FadeStep(self, 0.1f)) {
-                self->slot.alpha = 0.0f;
-                self->slot.visible = 0;
-            }
+        } else if (DrawEffect_FadeStep(self, 0.1f)) {
+            self->slot.alpha = 0.0f;
+            self->slot.visible = 0;
         }
         float speed = Vec3_Magnitude(&KartFx_StateOf(self->work.children[0])->travel) / 3.0f;
         if (speed < 0.0f) {
@@ -1855,8 +1846,6 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
     Vec pos;
     Vec dir;
     Vec rot;
-    float sx;
-    float yaw;
 
     KartDriver_ReadMatrix(root, self->work.driver);
 
@@ -1887,14 +1876,14 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
     }
 
     self->scale = 0.4f * self->work.driver->GetBoostFxSizeFactor();
-    sx = self->scale;
+    float sx = self->scale;
     float s = sinf(DEG_TO_RAD(180.0f) * self->work.streak.t);
     float sy = self->work.streak.height * (4.0f * (self->scale * ((1.0f + s) / 2.0f)));
     if (self->variant != 0) {
         sy *= 0.5f;
     }
     self->slot.SetScaleVec3(sx, sy, self->scale);
-    yaw = DEG_TO_RAD(45.0f * self->work.streak.t + 135.0f);
+    float yaw = DEG_TO_RAD(45.0f * self->work.streak.t + 135.0f);
     if (self->work.flags[0]) {
         yaw *= -1.0f;
     }
@@ -2011,7 +2000,6 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     Vec offset;
     float ground;
     float speed;
-    float distance;
     if (self->variant == 0) {
         KartDriver_GetJointPosition(&first, self->work.driver, KARTJOINT_TIRE_FL);
         KartDriver_GetJointPosition(&second, self->work.driver, KARTJOINT_TIRE_FR);
@@ -2055,7 +2043,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     else speed = 5.0f * (4.0f * self->work.ray.t);
     Vec delta;
     Vec3_Subtract_DestFirst(&delta, &self->work.offset, &center);
-    distance = Vec3_Magnitude(&delta);
+    float distance = Vec3_Magnitude(&delta);
     if (speed < distance) {
         Vec3_Scale((1.0f / distance) * speed, &delta, &delta);
         Vec3_Add_DestFirst(&self->work.offset, &center, &delta);
@@ -3443,14 +3431,12 @@ void KartFx_Curse_Update(DrawEffect *self) {
         } else if (self->work.flags[0] == 0) {
             Vec2_RotateY(&self->vel, &self->vel,
                 DEG_TO_RAD(Rand_RangeFloat(-90.0f, 90.0f)));
+        } else if (Rand_RangeIntMax(15) % 2 != 0) {
+            Vec2_RotateY(&self->vel, &self->vel,
+                DEG_TO_RAD(Rand_RangeFloat(90.0f, 180.0f)));
         } else {
-            if (Rand_RangeIntMax(15) % 2 != 0) {
-                Vec2_RotateY(&self->vel, &self->vel,
-                    DEG_TO_RAD(Rand_RangeFloat(90.0f, 180.0f)));
-            } else {
-                Vec2_RotateY(&self->vel, &self->vel,
-                    DEG_TO_RAD(Rand_RangeFloat(-180.0f, -90.0f)));
-            }
+            Vec2_RotateY(&self->vel, &self->vel,
+                DEG_TO_RAD(Rand_RangeFloat(-180.0f, -90.0f)));
         }
         Vec3_Scale(3.0f, &self->work.offset, &self->vel);
         Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
@@ -3537,10 +3523,8 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
     }
     if (active != 0) {
         DrawEffect_FadeIn(self, 0.1f);
-    } else {
-        if (DrawEffect_FadeStep(self, 0.1f)) {
-            self->slot.alpha = 0.0f;
-        }
+    } else if (DrawEffect_FadeStep(self, 0.1f)) {
+        self->slot.alpha = 0.0f;
     }
     if (d->timers[0] == 0) {
         d->kakukaku.speed = DEG_TO_RAD(Rand_RangeFloat(1.0f, 6.0f));
@@ -3837,10 +3821,8 @@ void Effect_FreezeKart_Update(DrawEffect *self)
     }
     if (self->work.driver->itemBus->HasFlag(ITEMFX_YUKI_GUMO)) {
         DrawEffect_FadeIn(self, 0.05f);
-    } else {
-        if (DrawEffect_FadeStep(self, 0.05f)) {
-            self->slot.alpha = 0.0f;
-        }
+    } else if (DrawEffect_FadeStep(self, 0.05f)) {
+        self->slot.alpha = 0.0f;
     }
     KartDriver_ReadMatrix(root, self->work.driver);
     Matrix4_Identity(scale);
@@ -3878,10 +3860,8 @@ void Effect_ItemSeal_Update(DrawEffect *self)
     }
     if (self->work.driver->itemBus->HasFlag(ITEMFX_ITEM_FUUIN)) {
         DrawEffect_FadeIn(self, 0.1f);
-    } else {
-        if (DrawEffect_FadeStep(self, 0.1f)) {
-            self->slot.alpha = 0.0f;
-        }
+    } else if (DrawEffect_FadeStep(self, 0.1f)) {
+        self->slot.alpha = 0.0f;
     }
     if (self->slot.alpha) {
         self->slot.visible = 1;
@@ -3920,10 +3900,8 @@ void Effect_OnchiSound_Update(DrawEffect *self)
 
     if (self->work.driver->itemBus->HasFlag(ITEMFX_ONCHI_HIT)) {
         DrawEffect_FadeIn(self, 0.05f);
-    } else {
-        if (DrawEffect_FadeStep(self, 0.05f)) {
-            self->slot.alpha = 0.0f;
-        }
+    } else if (DrawEffect_FadeStep(self, 0.05f)) {
+        self->slot.alpha = 0.0f;
     }
 
     self->scale = 2.0f * self->work.driver->GetFxSizeFactor();

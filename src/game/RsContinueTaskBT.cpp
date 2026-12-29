@@ -151,18 +151,15 @@ void clRsContinueTaskBT::Finish() { delete this; }
  * credit continues and waits for the others (SYNC_NEXT_RACE); no, or the end
  * of the countdown with autoQuit, leaves the link (SYNC_PLAY_END). */
 void clRsContinueTaskBT::Select() {
-    clMenuInput *in;
     bool ready;
-    bool active;
-    int mode;
     int c;
 
     if (confirmed == 1) {
         return;
     }
-    in = teSingleton<clMenuInput>::GetInstance();
-    mode = detail->Choice();
-    active = mode != 0;
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
+    int mode = detail->Choice();
+    bool active = mode != 0;
     Menu_MoveYesNo(cursor, in->dir);
     if (timeLeft > 0.5f) {
         c = CreditMgr_GetCoinCount(0);

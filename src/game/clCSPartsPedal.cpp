@@ -187,37 +187,35 @@ void clCSPartsHandle::Draw() {
         }
         dx = 1.0f;
         dy = 41.0f;
+    } else if (t < 10.0f) {
+        u = t / 10.0f;
+        sx = 0.8f - 0.1f * u;
+        opacity = 0.8f;
+        dx = 51.0f - 7.0f * u;
+        dy = 0.0f;
+    } else if (t < 26.0f) {
+        u = (t - 10.0f) / 16.0f;
+        sx = 0.5f * u + 0.7f;
+        opacity = 0.2f * u + 0.8f;
+        dx = 27.0f * u + 44.0f;
+        dy = 0.0f;
+    } else if (t < 40.0f) {
+        u = (t - 26.0f) / 14.0f;
+        sx = 1.2f - 0.5f * u;
+        opacity = 1.0f - 0.2f * u;
+        dx = 71.0f - 27.0f * u;
+        dy = 0.0f;
+    } else if (t < 50.0f) {
+        u = (t - 40.0f) / 10.0f;
+        sx = 0.1f * u + 0.7f;
+        dx = 7.0f * u + 44.0f;
+        opacity = 0.8f;
+        dy = 0.0f;
     } else {
-        if (t < 10.0f) {
-            u = t / 10.0f;
-            sx = 0.8f - 0.1f * u;
-            opacity = 0.8f;
-            dx = 51.0f - 7.0f * u;
-            dy = 0.0f;
-        } else if (t < 26.0f) {
-            u = (t - 10.0f) / 16.0f;
-            sx = 0.5f * u + 0.7f;
-            opacity = 0.2f * u + 0.8f;
-            dx = 27.0f * u + 44.0f;
-            dy = 0.0f;
-        } else if (t < 40.0f) {
-            u = (t - 26.0f) / 14.0f;
-            sx = 1.2f - 0.5f * u;
-            opacity = 1.0f - 0.2f * u;
-            dx = 71.0f - 27.0f * u;
-            dy = 0.0f;
-        } else if (t < 50.0f) {
-            u = (t - 40.0f) / 10.0f;
-            sx = 0.1f * u + 0.7f;
-            dx = 7.0f * u + 44.0f;
-            opacity = 0.8f;
-            dy = 0.0f;
-        } else {
-            sx = 0.8f;
-            dx = 51.0f;
-            opacity = sx;
-            dy = 0.0f;
-        }
+        sx = 0.8f;
+        dx = 51.0f;
+        opacity = sx;
+        dy = 0.0f;
     }
     Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha,
                             RES_SEL_CAPTION_SELECT, 0);

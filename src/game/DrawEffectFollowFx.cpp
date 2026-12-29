@@ -485,13 +485,11 @@ void DrawEffect::BossGaraga_FollowItem(float matrix[4][4], float phase) {
             }
             slot.SetAnimFrame(60.0f * phase);
             slot.SetAnimSpeed(0.0f);
-        } else {
-            if ((unsigned char)slot.resource != FXMODEL_TRACTORBEAM_LOOP) {
-                slot.Release();
-                slot.BindResource(FXMODEL_TRACTORBEAM_LOOP);
-                slot.SetMatrixSourceEnabled(1);
-                slot.SetAnimSpeed(1.0f);
-            }
+        } else if ((unsigned char)slot.resource != FXMODEL_TRACTORBEAM_LOOP) {
+            slot.Release();
+            slot.BindResource(FXMODEL_TRACTORBEAM_LOOP);
+            slot.SetMatrixSourceEnabled(1);
+            slot.SetAnimSpeed(1.0f);
         }
         if (phase) {
             slot.visible = 1;
@@ -746,12 +744,10 @@ void Effect_InkSplat_Update(DrawEffect *self) {
             } else {
                 self->slot.BindResourceEx(FXMODEL_INK_PR);
             }
+        } else if (!self->work.flags[0]) {
+            self->slot.BindResourceEx(FXMODEL_INK_YL);
         } else {
-            if (!self->work.flags[0]) {
-                self->slot.BindResourceEx(FXMODEL_INK_YL);
-            } else {
-                self->slot.BindResourceEx(FXMODEL_INK_YR);
-            }
+            self->slot.BindResourceEx(FXMODEL_INK_YR);
         }
         self->work.scaled.base = 0.4f * Rand_RangeFloat(0.7f, 1.3f);
         self->work.scaled.grow = 1.0f;

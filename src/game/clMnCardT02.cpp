@@ -218,17 +218,15 @@ void clMnCardT02::Save() {
                 state = STATE_CLOSED;
                 break;
             }
-        } else {
-            if (g_cardT02WaitStep == 0) {
-                if (CardRW_GetEjectState() == CARDRWSUB_EJECTING) {
-                    MsgPopup_Open(POPUP_TAKE_CARD);
-                    g_cardT02WaitStep = 1;
-                }
-            } else if (g_cardT02WaitStep == 1) {
-                if (CardRW_GetEjectState() == CARDRWSUB_EJECTED) {
-                    MsgPopup_Finish();
-                    g_cardT02WaitStep = 2;
-                }
+        } else if (g_cardT02WaitStep == 0) {
+            if (CardRW_GetEjectState() == CARDRWSUB_EJECTING) {
+                MsgPopup_Open(POPUP_TAKE_CARD);
+                g_cardT02WaitStep = 1;
+            }
+        } else if (g_cardT02WaitStep == 1) {
+            if (CardRW_GetEjectState() == CARDRWSUB_EJECTED) {
+                MsgPopup_Finish();
+                g_cardT02WaitStep = 2;
             }
         }
         break;
@@ -285,14 +283,12 @@ void clMnCardT02::Update() {
                 slot = CREDIT_SLOT_CARD_REWRITE;
                 MsgPopup_Open(POPUP_TEST_NOT_SAVED);
             }
+        } else if (!g_playerData.locTestCard) {
+            slot = CREDIT_SLOT_CARD_RENEW;
+            MsgPopup_Open(POPUP_RENEW_TIME);
         } else {
-            if (!g_playerData.locTestCard) {
-                slot = CREDIT_SLOT_CARD_RENEW;
-                MsgPopup_Open(POPUP_RENEW_TIME);
-            } else {
-                slot = CREDIT_SLOT_CARD_REWRITE;
-                MsgPopup_Open(POPUP_TEST_CARD);
-            }
+            slot = CREDIT_SLOT_CARD_REWRITE;
+            MsgPopup_Open(POPUP_TEST_CARD);
         }
         CreditMgr_SetActiveSlot(slot);
         fader->Set(0, g_cardFadeLength, g_cardFadeLength);
@@ -334,12 +330,10 @@ void clMnCardT02::Update() {
                 } else {
                     YesNo_Open(YESNO_REWRITE_CARD_START, 1);
                 }
+            } else if (slot == CREDIT_SLOT_CARD_RENEW) {
+                YesNo_Open(YESNO_RENEW_CARD_END, 1);
             } else {
-                if (slot == CREDIT_SLOT_CARD_RENEW) {
-                    YesNo_Open(YESNO_RENEW_CARD_END, 1);
-                } else {
-                    YesNo_Open(YESNO_REWRITE_CARD_END, 1);
-                }
+                YesNo_Open(YESNO_REWRITE_CARD_END, 1);
             }
             fader->Set(0, 30, 30);
             this->state = STATE_START;

@@ -90,11 +90,10 @@ static float ItemHoming_GetTargetYaw(const Vec *origin, KartDriver *driver)
 static KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, float currentYaw)
 {
     KartDriver *bestDriver;
-    int index;
     float bestAngle;
     Vec candidatePosition;
     bestDriver = 0;
-    index = 0;
+    int index = 0;
     for (; index < RACE_CONTEXT_SLOTS; index++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(index);
         if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
@@ -1112,7 +1111,6 @@ static int ClassifyHit(const KartDriver *kart)
  * within the item's radius + 5. */
 void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
 {
-    int i;
     Matrix44 matrix;
     float radius;
     if (this == 0) {
@@ -1120,7 +1118,7 @@ void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
     }
     radius = scale * g_itemDescriptorTable[sprite.modelIndex].radius;
     radius = 5.0f + radius;
-    for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
+    for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot == 0) {
             continue;
@@ -1244,8 +1242,6 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Mtx44 local;
     Vec rootPosition;
     Vec jointPosition;
-    float height;
-    float renderScale;
 
     if (this == 0) return;
     float characterScale = Item_HeldScaleForChara(common.driver->chara);
@@ -1271,8 +1267,8 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Matrix4_PreMultiplyRotX(rotation.x, local, local);
     Matrix4_PreMultiplyRotZ(rotation.z, local, local);
     Matrix4_PreMultiplyRotY(rotation.y, local, local);
-    height = Item_HeldHeightForChara(common.driver->chara);
-    renderScale = this->scale;
+    float height = Item_HeldHeightForChara(common.driver->chara);
+    float renderScale = this->scale;
     Matrix4_PreMultiplyTranslation(offset.x * renderScale, offset.y * renderScale + height, offset.z * renderScale, local, local);
     Matrix4_Multiply(work, local, work);
     Matrix4_Identity(local);
@@ -1583,10 +1579,8 @@ int ItemObject::AdvanceFallingDrop(float clearance, int *landed, float *outGroun
                 if (landed != 0) {
                     *landed = 1;
                 }
-            } else {
-                if (landed != 0) {
-                    *landed = 0;
-                }
+            } else if (landed != 0) {
+                *landed = 0;
             }
             if (outGroundY != 0) {
                 *outGroundY = groundY;

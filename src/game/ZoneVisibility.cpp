@@ -329,14 +329,12 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
                 names = sCityNames;
                 descs = sCityReverseZones;
             }
+        } else if (!g_reverseRoundFlag) {
+            names = sCityNames;
+            descs = sCityLongZones;
         } else {
-            if (!g_reverseRoundFlag) {
-                names = sCityNames;
-                descs = sCityLongZones;
-            } else {
-                names = sCityNames;
-                descs = sCityLongReverseZones;
-            }
+            names = sCityNames;
+            descs = sCityLongReverseZones;
         }
         break;
     case CUP_PC:
@@ -368,14 +366,12 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
                 names = sRoadReverseNames;
                 descs = sRoadReverseZones;
             }
+        } else if (!g_reverseRoundFlag) {
+            names = sRoadLongNames;
+            descs = sRoadLongZones;
         } else {
-            if (!g_reverseRoundFlag) {
-                names = sRoadLongNames;
-                descs = sRoadLongZones;
-            } else {
-                names = sRoadLongReverseNames;
-                descs = sRoadLongReverseZones;
-            }
+            names = sRoadLongReverseNames;
+            descs = sRoadLongReverseZones;
         }
         break;
     case CUP_MR_CHALLENGE:

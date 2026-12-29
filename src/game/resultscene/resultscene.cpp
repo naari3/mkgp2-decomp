@@ -643,15 +643,13 @@ void clCSSceneEnding::Update() {
                 break;
             }
         }
+    } else if (task->IsFinished()) {
+        GXDrawDone();
+        delete task;
+        task = 0;
+        ++state;
     } else {
-        if (task->IsFinished()) {
-            GXDrawDone();
-            delete task;
-            task = 0;
-            ++state;
-        } else {
-            task->Update();
-        }
+        task->Update();
     }
 }
 

@@ -174,15 +174,14 @@ void BBox::EnsureChild(int oct) {
     BBox *c;
     Vec lo;
     Vec hi;
-    float hx, hy;
     for (c = child; c != 0; c = c->next) {
         int o = c->oct & 0xf;
         if (o == oct) {
             return;
         }
     }
-    hx = 0.25f * (max.x - min.x);
-    hy = 0.25f * (max.y - min.y);
+    float hx = 0.25f * (max.x - min.x);
+    float hy = 0.25f * (max.y - min.y);
     float hz = 0.25f * (max.z - min.z);
     float cx = hx * g_bboxOctantDirs[oct].x + center.x;
     float cy = hy * g_bboxOctantDirs[oct].y + center.y;

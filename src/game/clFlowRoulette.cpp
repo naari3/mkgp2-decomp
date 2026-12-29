@@ -376,16 +376,14 @@ int clFlowRoulette::Update() {
 /* Local declaration order drives register allocation. */
 void clFlowRoulette::Draw() {
     int k;
-    TextRenderer *ctx;
-    int i;
 
     for (k = 0; k < 5; k++) {
         if (groups[k]) {
             groups[k]->sprite->Draw();
         }
     }
-    ctx = TextRenderer::GetInstance();
-    for (i = 0; i < 3; i++) {
+    TextRenderer *ctx = TextRenderer::GetInstance();
+    for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 4; j++) {
             ctx->Draw(textures[i][j], 5);
         }

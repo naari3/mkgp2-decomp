@@ -231,7 +231,6 @@ void CoinSystem_UpdateAll() {
     Vec dir;
     Vec eye;
     Vec at;
-    int i;
     Coin *c;
     Vec d10;
     float k;
@@ -245,7 +244,7 @@ void CoinSystem_UpdateAll() {
         return;
     }
 
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         KartDriver *kart = RaceSlot_GetDriverPtr(i);
         if (kart == 0 || kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) {
             continue;
@@ -351,7 +350,7 @@ void CoinSystem_UpdateAll() {
             c->cur.y = 20.0f * b + (10.0f + c->owner->GetKartRootMtx()[1][3]);
             c->cur.z = c->owner->GetKartRootMtx()[2][3];
             c->scale = 1.0f - b;
-            for (i = 0; i < COIN_SPARKS; i++) {
+            for (int i = 0; i < COIN_SPARKS; i++) {
                 if (c->sparks[i].life >= 0.0f) {
                     c->sparks[i].offset.y -= 2.0f;
                     if ((c->sparks[i].life += 1.0f) > 10.0f) {
@@ -360,7 +359,7 @@ void CoinSystem_UpdateAll() {
                 }
             }
             if (((int)c->timer & 3) == 0) {
-                for (i = 0; i < COIN_SPARKS; i++) {
+                for (int i = 0; i < COIN_SPARKS; i++) {
                     if (c->sparks[i].life < 0.0f) {
                         c->sparks[i].life = 0.0f;
                         c->sparks[i].offset.x =

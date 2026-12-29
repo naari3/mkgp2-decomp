@@ -215,12 +215,10 @@ void DigitPanel::Update() {
             if (i >= 5) {
                 size *= 0.7f;
             }
+        } else if (map.digits[i] >= 0) {
+            resource = RecTime_GetDigit(map.digits[i], number) + RES_CP_REC_DIGIT_0;
         } else {
-            if (map.digits[i] >= 0) {
-                resource = RecTime_GetDigit(map.digits[i], number) + RES_CP_REC_DIGIT_0;
-            } else {
-                resource = RES_CP_REC_SEPARATOR;
-            }
+            resource = RES_CP_REC_SEPARATOR;
         }
         float value = tweens[i].Value();
         SpriteHandle_SetPos(sprites[i], position.x + g_recDigitOffsets[style][i].x - value,

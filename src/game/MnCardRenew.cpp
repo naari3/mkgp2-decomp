@@ -375,16 +375,14 @@ void clMnCardRenew::Update() {
                 text->Close();
                 text->SetLayout(FLOWMSG_TEST_NOT_SAVED);
             }
+        } else if (g_playerData.locTestCard == 0) {
+            slot = CREDIT_SLOT_CARD_RENEW;
+            text->Close();
+            text->SetLayout(FLOWMSG_RENEW_DUE);
         } else {
-            if (g_playerData.locTestCard == 0) {
-                slot = CREDIT_SLOT_CARD_RENEW;
-                text->Close();
-                text->SetLayout(FLOWMSG_RENEW_DUE);
-            } else {
-                slot = CREDIT_SLOT_CARD_REWRITE;
-                text->Close();
-                text->SetLayout(FLOWMSG_TEST_NOT_SAVED);
-            }
+            slot = CREDIT_SLOT_CARD_REWRITE;
+            text->Close();
+            text->SetLayout(FLOWMSG_TEST_NOT_SAVED);
         }
         ItemDisplay_GetOrCreate()->Start(RES_TITLE_RENEW_CARD);
         CreditMgr_SetActiveSlot(slot);

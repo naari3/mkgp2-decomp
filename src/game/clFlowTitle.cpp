@@ -76,7 +76,6 @@ void clFlowTitle::Draw() {
  * has started. */
 int clFlowTitle::PollEntry() {
     unsigned char ready;
-    clInputInterface *player;
 
     if (next != -1) {
         return next;
@@ -85,7 +84,7 @@ int clFlowTitle::PollEntry() {
     if (PcbSync_AnyJoinedIsHost() && PcbSyncTable_GetMyValue() > 1.5f) {
         ready = 1;
     }
-    player = GetInputManager()->GetPlayer(0);
+    clInputInterface *player = GetInputManager()->GetPlayer(0);
     unsigned char confirmed = 0;
     if (g_creditReadyAtTitle == 1) {
         if (player->IsPressed(INPUT_ITEM | INPUT_ACCEL) && CreditMgr_TryConfirmPlay(0)) {

@@ -298,7 +298,6 @@ inline void ItemSelectChildSprite::DrawEffect(unsigned char active) {
  * between 0 and 255 every 5 frames and shows only once the fade is full. */
 inline void ItemSelectChildSprite::DrawOverlay(unsigned char active) {
     ItemSelectChildOverlay *overlay;
-    unsigned char pulse;
     overlay = this->overlay;
     float scale = overlay->scale * overlay->fade->Value();
     SpriteHandle_SetPos(overlay->handles[0], overlay->x, overlay->y);
@@ -306,7 +305,7 @@ inline void ItemSelectChildSprite::DrawOverlay(unsigned char active) {
     SpriteHandle_SetCornerAlpha(overlay->handles[0], (unsigned char)overlay->alpha->Value());
     SpriteHandle_SetActiveFlag(overlay->handles[0], active);
     SpriteHandle_RecomputeCull(overlay->handles[0]);
-    pulse = 0;
+    unsigned char pulse = 0;
     if (1.0f == overlay->fade->Value()) {
         pulse = active;
     }
@@ -330,10 +329,8 @@ inline void ItemSelectChildSprite::DrawOverlay(unsigned char active) {
 /* (y, x) and the copies through px/py keep the stores in the original
  * order; plain `item->x = x` does not match. */
 inline void ItemAliasSprite::SetItemPos(float y, float x) {
-    float px;
-    float py;
-    px = x;
-    py = y;
+    float px = x;
+    float py = y;
     this->x = px;
     this->y = py;
 }

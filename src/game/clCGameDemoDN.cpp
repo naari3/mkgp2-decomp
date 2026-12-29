@@ -90,10 +90,8 @@ clCGameDemoDN::~clCGameDemoDN() {
 int clCGameDemoDN::Update() {
     if (first) {
         first = 0;
-    } else {
-        if ((time += 1.0f) >= 270.0f) {
-            return SCENE_CHALLENGE;
-        }
+    } else if ((time += 1.0f) >= 270.0f) {
+        return SCENE_CHALLENGE;
     }
     DemoScene_Seek(normal, scene, time);
     Vec prev;

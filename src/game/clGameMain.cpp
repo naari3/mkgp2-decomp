@@ -162,8 +162,6 @@ extern "C" KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId) {
  * title tracker's race counters and creates clGameMain, whose constructor
  * picks clGameBattle, clGameTimeAttack or clGameSingle for the game mode. */
 extern "C" clJobRunner *GameMode_DispatchSceneInit() {
-    clRankLog *rec;
-
     RoundResult_Destroy();
     RoundResult_GetInstance();
     switch (g_cupId) {
@@ -177,7 +175,7 @@ extern "C" clJobRunner *GameMode_DispatchSceneInit() {
     case CUP_DN_CHALLENGE:
         return ChallengeDemo_Create();
     }
-    rec = teSingleton<clRankLog>::GetInstance();
+    clRankLog *rec = teSingleton<clRankLog>::GetInstance();
     if (rec != 0) {
         rec->initStartRace();
         rec->RefreshDerivedStats();

@@ -2381,8 +2381,6 @@ inline void clCSPartsRanking::Update() {
     const char *name;
     float slideL;
     float sx;
-    float time;
-    TaEntry *e;
     if (state == STATE_DONE) {
         return;
     }
@@ -2448,8 +2446,8 @@ inline void clCSPartsRanking::Update() {
     Draw2D_Sprite(0, 101.0f + slideR, 337.0f, RES_SEL4_NORMAL);
     Draw2D_Sprite(0, 101.0f + slideR, 394.0f, RES_SEL4_REVERSE);
 
-    time = TaRecord_GetTime_Indexed(0, 1, cup, 0, 0);
-    e = TaRecord_GetEntry_Indexed(0, 1, cup, 0, 0);
+    float time = TaRecord_GetTime_Indexed(0, 1, cup, 0, 0);
+    TaEntry *e = TaRecord_GetEntry_Indexed(0, 1, cup, 0, 0);
     Draw2D_WTextF1(0, 68.0f + slideR, 180.0f, e->name);
     Draw2D_Sprite(0, 209.0f + slideR, 177.0f, Chara_GetIconId(e->chara));
     for (i = 0; i < 8; i++) {
@@ -4277,12 +4275,10 @@ inline clCSPartsSales::clCSPartsSales(int playBgm)
         } else {
             tracks = kSprTracksEnNoCard;
         }
+    } else if (Backup_IsCardRwAvailable() == 1) {
+        tracks = kSprTracksJpCard;
     } else {
-        if (Backup_IsCardRwAvailable() == 1) {
-            tracks = kSprTracksJpCard;
-        } else {
-            tracks = kSprTracksJpNoCard;
-        }
+        tracks = kSprTracksJpNoCard;
     }
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();

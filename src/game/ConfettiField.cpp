@@ -86,7 +86,6 @@ void ConfettiField::Update() {
     Mtx rot;
     Vec v;
     Vec up;
-    float tx;
     float z;
     float y;
     float lo;
@@ -103,7 +102,7 @@ void ConfettiField::Update() {
     if (timer != 0) {
         timer--;
     }
-    tx = t * aspect;
+    float tx = t * aspect;
     for (int i = 0; i < CONFETTI_PIECES; i++) {
         if (pieces[i].active) {
             float bottom = t * pieces[i].mtx[2][3];

@@ -375,12 +375,10 @@ extern "C" unsigned char ClStream_SetVolume(unsigned int i, unsigned char vol) {
                 p->flags |= 2;
             }
         }
-    } else {
-        if (s->state != CLSTREAM_IDLE) {
-            s->volume = vol;
-            if (s->state > CLSTREAM_START) {
-                s->flags |= 2;
-            }
+    } else if (s->state != CLSTREAM_IDLE) {
+        s->volume = vol;
+        if (s->state > CLSTREAM_START) {
+            s->flags |= 2;
         }
     }
     return 1;

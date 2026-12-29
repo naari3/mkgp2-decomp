@@ -173,15 +173,11 @@ int clFlowFigure::PollJoin() {
                 next = FLOW_ENTRY;
             }
             SetSyncTarget(next);
-        } else {
-            if (coins != (float)CreditMgr_GetCoinCount(0)) {
-                g_pcbCreditChanged = 1;
-            }
-        }
-    } else {
-        if (coins != (float)CreditMgr_GetCoinCount(0)) {
+        } else if (coins != (float)CreditMgr_GetCoinCount(0)) {
             g_pcbCreditChanged = 1;
         }
+    } else if (coins != (float)CreditMgr_GetCoinCount(0)) {
+        g_pcbCreditChanged = 1;
     }
     coins = (float)CreditMgr_GetCoinCount(0);
     return next;

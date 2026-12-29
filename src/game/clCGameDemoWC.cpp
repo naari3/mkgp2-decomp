@@ -55,10 +55,8 @@ int clCGameDemoWC::Update() {
     HSD_JObj *joint;
     if (first) {
         first = 0;
-    } else {
-        if (270.0f <= (frame += 1.0f)) {
-            return SCENE_CHALLENGE;
-        }
+    } else if (270.0f <= (frame += 1.0f)) {
+        return SCENE_CHALLENGE;
     }
     normal->SetAnimFrame(frame);
     normal->Exec();

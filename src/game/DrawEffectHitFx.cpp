@@ -75,7 +75,6 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
         for (i = 0; i < 16; ++i, ordinal += 1.0f) {
             if (group->children[i]) {
                 Vec delta;
-                float alpha;
                 Vec3_Subtract_DestFirst(&delta, &group->children[i]->pos, &self->pos);
                 float magnitude = Vec3_Magnitude(&delta);
                 float limit = 10.0f * ((1.0f + ordinal) * (self->scale * group->ramp.t));
@@ -106,7 +105,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
                 }
                 group->children[i]->scale = scale * self->scale;
                 group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
-                alpha = 0.8f * ((16.0f - ordinal) / 16.0f) + 0.2f;
+                float alpha = 0.8f * ((16.0f - ordinal) / 16.0f) + 0.2f;
                 switch (self->variant) {
                 case GLOWTRAIL_MARIO_SPARK:
                     break;

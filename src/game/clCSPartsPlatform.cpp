@@ -446,10 +446,8 @@ void clCSPartsPlatform::Update() {
                 if (c->frame >= 60.0f) {
                     c->frame = 0.0f;
                 }
-            } else {
-                if (c->frame >= 30.0f) {
-                    c->frame = 0.0f;
-                }
+            } else if (c->frame >= 30.0f) {
+                c->frame = 0.0f;
             }
             c->model->SetJObjPositionVec(&c->pos);
             c->model->SetRotationQuat(c->rot.x, c->rot.y, c->rot.z);

@@ -6859,13 +6859,12 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     DebugPrintf("SS: %s\n", open);
     if (open) {
         NameCode *p;
-        int count;
         const NameCode *q;
         NameBool found;
         int j;
         const NameCode *set;
         int bcount;
-        count = 0;
+        int count = 0;
         NameBool prefix_found = 0;
         for (p = buf; *p != *open; p++) {
             for (j = 0; j < 3; j++) {

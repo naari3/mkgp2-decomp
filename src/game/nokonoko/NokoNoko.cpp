@@ -473,7 +473,6 @@ void NokoNoko::Update() {
     Vec normal;
     float h;
     int i;
-    unsigned char hitWall;
 
     float x0 = pos.x;
     float y0 = pos.y;
@@ -557,7 +556,7 @@ void NokoNoko::Update() {
     to.v[3].x = pos.x;
     to.v[3].y = pos.y;
     to.v[3].z = pos.z - 8.5f;
-    hitWall = 0;
+    unsigned char hitWall = 0;
     for (i = 0; i < 4; i++) {
         if (Terrain_RaycastWall(&from.v[i], &to.v[i], &fwd, &normal)) {
             PSVECSubtract(&fwd, &to.v[i], &d);

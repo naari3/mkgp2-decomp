@@ -87,12 +87,10 @@ extern "C" int SceneLights_RegisterArchive(clRom *archive, int mode) {
                 } else {
                     selected = mode;
                 }
+            } else if (!(node->flags & 3)) {
+                selected = SCENELIGHT_NONE;
             } else {
-                if (!(node->flags & 3)) {
-                    selected = SCENELIGHT_NONE;
-                } else {
-                    selected = mode;
-                }
+                selected = mode;
             }
             if (selected != SCENELIGHT_NONE) {
                 SceneLightSlot *slot = FindSlot();

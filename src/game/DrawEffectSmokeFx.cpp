@@ -361,11 +361,9 @@ void Effect_Heart_Update(DrawEffect *self) {
     Angle_TurnBy(self->work.turn.yaw, 6.0f);
     if (self->work.timers[0] != 0) {
         DrawEffect_FadeIn(self, 0.2f);
-    } else {
-        if (DrawEffect_FadeStep(self, 0.05f)) {
-            self->Free();
-            return;
-        }
+    } else if (DrawEffect_FadeStep(self, 0.05f)) {
+        self->Free();
+        return;
     }
 
     if (self->work.driver != 0) {

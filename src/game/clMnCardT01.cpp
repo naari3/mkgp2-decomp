@@ -110,9 +110,7 @@ void clMnCardT01::Finish() {
  * counter and waits. Proceed on don't buy finishes. When the timer runs
  * out the cursor moves to don't buy and the screen finishes. */
 void clMnCardT01::Select() {
-    clMenuInput *input;
-    unsigned char creditReady;
-    input = teSingleton<clMenuInput>::GetInstance();
+    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     int result = detail->Choice();
     bool ready = result == 0;
     int old = cursor;
@@ -129,7 +127,7 @@ void clMnCardT01::Select() {
         timer = g_cardMenuRetryTimeouts[1] + 1;
     }
     this->coins = coins;
-    creditReady = CardCreditReady();
+    unsigned char creditReady = CardCreditReady();
     if (creditReady && this->creditReady != creditReady && !readyShown && cursor > 0) {
         fader->Set(0, 15, 15);
         readyShown = 1;
