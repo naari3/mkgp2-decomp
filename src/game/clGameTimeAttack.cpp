@@ -515,7 +515,7 @@ int clGameTimeAttack::Update()
                     if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && render->UseItem(0, 0)) {
                         clRankLog *stats = teSingleton<clRankLog>::GetInstance();
                         if (stats) stats->OnItemUsed(GetDisplayBufferIndex(), 0);
-                        (g_carObjects[0])->ApplyBoost(5, 3.0f);
+                        (g_carObjects[0])->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
                         --g_taBoostItemsLeft;
                         if (g_taItemIcon) {
                             if (g_taBoostItemsLeft == 2) g_taItemIcon->SetItem(TA_ICON_DASH_KINOKO_2, 0);
@@ -552,7 +552,7 @@ int clGameTimeAttack::Update()
                 if (render->GetCurrentItemId() != -1) {
                     if (item == 1) {
                         render->UseItem(0, 0);
-                        (g_taGhostCar)->ApplyBoost(5, 3.0f);
+                        (g_taGhostCar)->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
                         --g_taGhostItemUses;
                     }
                 } else render->EquipItem(ITEM_DASH_KINOKO);

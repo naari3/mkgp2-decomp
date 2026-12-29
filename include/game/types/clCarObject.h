@@ -4,6 +4,7 @@
 /* A race kart (car.cpp). The scenes create it with `new clCarObject`
  * and hold it as clCarObject * (g_carObjects, GetPlayerCarObject).
  * The challenge scenes do the same. */
+#include "game/types/KartSpeedClass.h"
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
 #include "game/types/Vec3c.h"

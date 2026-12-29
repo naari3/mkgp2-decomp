@@ -51,7 +51,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
     this->blend = 0.0f;
     switch (itemId) {
     case ITEM_DASH_KINOKO:
-        ok = this->owner->ApplyBoost(5, 3.0f);
+        ok = this->owner->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
         break;
     case ITEM_STAR: case ITEM_PRINCESS_DRINK: case ITEM_SHELL_BODY: case ITEM_WARIO_CAR: case ITEM_TAMAGO_BODY: case ITEM_MIRACLE_KINOKO: case ITEM_STAR_BANANA: case ITEM_POWER_ESA: case ITEM_MONSTER_SHIELD:
         this->blend = 6.0f;
@@ -67,7 +67,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         break;
     case 0x141:
         this->owner->CancelEffects();
-        ok = this->owner->ApplyBoost(6, 3.0f);
+        ok = this->owner->ApplyBoost(SPEEDCLASS_BIG_DASH, 3.0f);
         break;
     case ITEM_NURUNURU_KINOKO:
         this->blend = 8.0f;
@@ -76,7 +76,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         this->blend = 8.0f;
         break;
     case 0x142:
-        ok = this->owner->ApplyBoost(6, 3.0f);
+        ok = this->owner->ApplyBoost(SPEEDCLASS_BIG_DASH, 3.0f);
         break;
     case ITEM_REIKONKA:
         this->blend = 5.0f;
@@ -192,7 +192,7 @@ inline int ItemEffectTable::ApplyTableEffect(int itemId, ItemObject *itemObj, in
 
     if (owner->stateBlock->damage->IsActive() == 0 &&
         hitGuardFrames <= 0 && itemId == ITEM_DASH_KINOKO) {
-        owner->ApplyBoost(5, 3.0f);
+        owner->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
         return 2;
     }
     desc = (ItemEffectDesc *)sItemEffectDescs;
@@ -517,7 +517,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
     if (owner->stateBlock->damage->IsActive() != 1) {
         owner->audio->PlayVoice(CHARAVOICE_BOOST);
         owner->audio->PlaySE(SE_BOOST);
-        owner->boost->Apply(5, 3.0f);
+        owner->boost->Apply(SPEEDCLASS_DASH, 3.0f);
         owner->boosting = 1;
         owner->engineVolume = 0.858f;
     }

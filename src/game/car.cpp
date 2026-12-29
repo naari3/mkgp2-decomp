@@ -1123,7 +1123,7 @@ void clCarObject::ApplyInput(
         if (raceStarted == 0 && active == 1) {
             if (rocketStart == 1) {
                 movement->SetTravelProgress(10000.0f);
-                boost->Apply(4, 1.0f);
+                boost->Apply(SPEEDCLASS_ROCKET_START, 1.0f);
                 audio->PlayVoice(CHARAVOICE_ROCKET_START);
                 audio->PlaySE(SE_ROCKET_START);
             } else {

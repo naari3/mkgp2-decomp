@@ -3530,7 +3530,7 @@ void RaceVoice_TickOpeningCall(void) {
                 return;
             }
             if (g_gameMode == GAMEMODE_GP) {
-                if (g_raceEntryArray[g_voiceTopParticipantEntry].car->GetBoostLevel() == 4) {
+                if (g_raceEntryArray[g_voiceTopParticipantEntry].car->GetBoostLevel() == SPEEDCLASS_ROCKET_START) {
                     VoiceQueue_Push(SelectCharacter(g_raceEntryArray[g_voiceTopParticipantEntry].character),
                                     0, 0, 0);
                     switch (g_voiceTickCounter % 3) {
@@ -3569,7 +3569,7 @@ void RaceVoice_TickOpeningCall(void) {
                 for (int i = 0; i < 8; i++) {
                     if (g_raceEntryArray[i].participant) {
                         count++;
-                        if (g_raceEntryArray[i].car->GetBoostLevel() == 4) {
+                        if (g_raceEntryArray[i].car->GetBoostLevel() == SPEEDCLASS_ROCKET_START) {
                             boosted++;
                         }
                     }
@@ -3577,7 +3577,7 @@ void RaceVoice_TickOpeningCall(void) {
                 if (boosted == 1 || boosted == 2) {
                     for (int i = 0; i < 8; i++) {
                         if (g_raceEntryArray[i].participant &&
-                            g_raceEntryArray[i].car->GetBoostLevel() == 4) {
+                            g_raceEntryArray[i].car->GetBoostLevel() == SPEEDCLASS_ROCKET_START) {
                             VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[i].character,
                                                                       g_raceEntryArray[i].id, 1),
                                             0, 0, 0);
@@ -3597,7 +3597,7 @@ void RaceVoice_TickOpeningCall(void) {
                 } else if (count == 4 && boosted == 3) {
                     for (int i = 0; i < 8; i++) {
                         if (g_raceEntryArray[i].participant &&
-                            g_raceEntryArray[i].car->GetBoostLevel() != 4) {
+                            g_raceEntryArray[i].car->GetBoostLevel() != SPEEDCLASS_ROCKET_START) {
                             VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[i].character,
                                                                       g_raceEntryArray[i].id, 1),
                                             0, 0, 0);

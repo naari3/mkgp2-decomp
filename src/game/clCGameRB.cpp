@@ -895,7 +895,7 @@ void RIRival::Tactics() {
         return;
     }
     if (fast) {
-        if (car->ApplyBoost(4, info->driftBoost)) {
+        if (car->ApplyBoost(SPEEDCLASS_ROCKET_START, info->driftBoost)) {
             fast = 0;
         }
     }

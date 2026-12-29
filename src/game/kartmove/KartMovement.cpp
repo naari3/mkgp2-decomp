@@ -97,7 +97,7 @@ inline SpeedCurve::SpeedCurve(const SpeedTable *table, int curveCount, bool clam
     progress = 0.0f;
     throttle = 0.0f;
     driveSpeed = 0.0f;
-    speedClass = 0;
+    speedClass = SPEEDCLASS_NORMAL;
     brake = 0.0f;
     accelScale = 1.0f;
     capped = 1;

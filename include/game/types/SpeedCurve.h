@@ -1,13 +1,14 @@
 #ifndef GAME_TYPES_SPEEDCURVE_H
 #define GAME_TYPES_SPEEDCURVE_H
 
+#include "game/types/KartSpeedClass.h"
 #include "game/types/SpeedTable.h"
 #include "game/types/math_fns.h"
 
 /* The drive side of a kart: where it is on the speed curve of its class.
  * KartMovement's member at 0x8; the functions are in kartmove/SpeedCurve.h. */
 struct SpeedCurve {
-    /* 0x00 */ int speedClass;      /* index into speedTable */
+    /* 0x00 */ int speedClass;      /* enum KartSpeedClass: index into speedTable */
     /* 0x04 */ float progress;      /* KartMovement::SetTravelProgress */
     /* 0x08 */ float driveSpeed;
     /* 0x0C */ float throttle;
