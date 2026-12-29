@@ -456,9 +456,9 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
     pose *= *out;
     out->Set(pose);
 
-    if (st->HasFlag(0x10) == 1 || st->HasFlag(0x8) == 1) {
+    if (st->HasFlag(ITEMFX_KAKUKAKU_TIYA) == 1 || st->HasFlag(ITEMFX_DEKATIBI_TIYA) == 1) {
         float k = wheelScale;
-        if (driver->itemBus->HasFlag(0x10) == 1) {
+        if (driver->itemBus->HasFlag(ITEMFX_KAKUKAKU_TIYA) == 1) {
             k *= 1.0f + (1.0f - fabsf(sinf(spinAngle)));
         }
         out->m[3][1] += wheelHeight * (k - 1.0f);
@@ -735,7 +735,7 @@ void KartVisual::Tick(int display) {
     {
         float add = 0.0f;
         st = driver->itemBus;
-        if (st->HasFlag(0x20) == 1) {
+        if (st->HasFlag(ITEMFX_PUNCTURE) == 1) {
             if (st->actionMode == 1) {
                 add = (-10.0f);
             } else {
