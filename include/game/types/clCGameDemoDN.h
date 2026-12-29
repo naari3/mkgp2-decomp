@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLCGAMEDEMODN_H
 
 #include "game/types/clCGameDemo.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/types/clMapEffectParts.h"
 
 struct clACamera;

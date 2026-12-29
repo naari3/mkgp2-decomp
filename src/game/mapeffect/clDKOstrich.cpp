@@ -24,7 +24,7 @@
 #include "game/Cull_SphereInFrustum.h"
 #include "game/KartItem.h"
 #include "game/clGame.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/types/operator_new.h"

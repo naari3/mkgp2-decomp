@@ -61,7 +61,7 @@
 #include "game/MiniGame.h"
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"

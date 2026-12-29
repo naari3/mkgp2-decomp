@@ -50,7 +50,7 @@
 #include "game/clGame.h"
 #include "game/Scene3D.h"
 #include "game/cLNormal3DWrap.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/clDrawManager.h"
 #include "game/DrawEffectPool.h"
 #include "game/types/teSingleton.h"

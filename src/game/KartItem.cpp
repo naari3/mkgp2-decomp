@@ -38,12 +38,11 @@
 #include "game/types/KartDriver.h"
 #include "game/PathCursor.h"
 #include "game/clNormal3D.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/ItemEffectState.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/ItemObjectAccess.h"
 #include "game/ItemTracker.h"
 #include "game/types/RearTarget.h"

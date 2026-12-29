@@ -550,7 +550,7 @@ void clEnemyRunInterface::GroundedMovement() {
 
 /* 0x801EE7F0..0x801EECD8 */
 #include "game/PathManager.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/PathManager.h"
 /* The kart that AvoidRivals steers around, filled by FindRival. */
 struct RivalAvoidanceCandidate {

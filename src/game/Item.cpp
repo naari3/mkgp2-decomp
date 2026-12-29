@@ -7,7 +7,7 @@
 #include "game/SoundIds.h"
 #include "game/types/Matrix44.h"
 #include "game/ItemFinish.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/WarpDashMgr.h"
 #include "game/GameIds.h"
 #include "game/MathLib.h"

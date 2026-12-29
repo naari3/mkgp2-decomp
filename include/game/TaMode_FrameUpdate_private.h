@@ -18,7 +18,7 @@
 #include "game/TransitionEffect.h"
 #include "game/QuantizeInput.h"
 #include "game/TaDemoCamera.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/TaModeInitPrivate.h"
 
 extern "C" {

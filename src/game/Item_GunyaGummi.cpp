@@ -31,7 +31,7 @@
 #include "game/SoundMgr_SE.h"
 #include "game/types/math_fns.h"
 #include "game/ItemAlias.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/AnimState.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"

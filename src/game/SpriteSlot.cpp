@@ -11,9 +11,8 @@
 #include "game/types/Vec.h"
 #include "game/Item.h"
 #include "game/ItemObjectPool.h"
-#include "game/types/MtxTypes.h"
 #include "game/clNormal3D.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/JObjInline.h"
 #include "game/KartItem.h"
 #include "game/types/teSingleton.h"

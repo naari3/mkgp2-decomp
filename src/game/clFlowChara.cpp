@@ -6,7 +6,6 @@
  * course select. .data 0x8049AA58..0x8049ACB0, .rodata 0x8039AA40..0x8039B1F4;
  * the functions reach both through shared pool bases. */
 #include "game/types/Vec2.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/KartModelFiles.h"
 #include "game/clFlow.h"
 #include "game/LObjList.h"
@@ -41,7 +40,7 @@
 #include "game/types/clCSOrgKartModel.h"
 #include "game/types/HSD_JObj.h"
 #include "game/clRom.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/JObjInline.h"
 #include "game/types/teSingleton.h"
 /* Frames of the select model's animation: the idle loop (0-120), then the

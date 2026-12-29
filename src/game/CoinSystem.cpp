@@ -26,7 +26,6 @@
 #include "game/types/GXChannel.h"
 #include "game/JObjNav.h"
 #include "game/types/Matrix44.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/RoundResult.h"
 #include "game/clGame.h"
 #include "game/types/operator_new.h"
@@ -36,7 +35,7 @@
 
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/SpriteGroupCreate.h"
 #include "game/RankLog.h"
 #include "game/Terrain.h"

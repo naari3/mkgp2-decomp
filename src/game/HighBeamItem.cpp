@@ -35,7 +35,7 @@
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/DrawEffectPool.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/DrawEffectSlotInline.h"
 const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 

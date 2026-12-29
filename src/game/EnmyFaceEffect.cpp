@@ -20,9 +20,8 @@
 #include "game/types/clCamera.h"
 #include "game/types/operator_new.h"
 
-#include "game/types/MtxTypes.h"
 
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 #include "game/SpriteHandle.h"
 #include "game/texPalette.h"

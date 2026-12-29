@@ -84,7 +84,7 @@ extern const GoalZone g_jumpDistanceGoalZone = { { 1900.0f, -7800.0f, 2100.0f, -
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/RaceSoundInline.h"
 struct clCamera;
 #include "game/PreloadEffectResources.h"

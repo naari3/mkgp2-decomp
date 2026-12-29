@@ -25,7 +25,6 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
-#include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
@@ -36,7 +35,7 @@
 #include "game/types/Ember.h"
 #include "game/Debug.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clDNStartDino.h"
 #include "game/speed_curves.h"

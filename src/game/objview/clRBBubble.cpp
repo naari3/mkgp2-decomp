@@ -16,7 +16,6 @@
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/HSD_DObj.h"
 
-#include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
 #include "game/RaceSound.h"
@@ -30,7 +29,7 @@ struct HSD_CObj;
 #include "game/types/GXChannel.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/cobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clGame.h"

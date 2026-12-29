@@ -186,7 +186,7 @@ extern SavedGXState g_spriteSavedGXState; /* defined further down in this file *
 #include "game/types/ResCtrl.h"
 #include "game/types/G2DSprite.h"
 
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 extern "C" {
 /* ---- handle API ---- */

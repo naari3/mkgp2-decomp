@@ -16,7 +16,7 @@
 #include "game/types/operator_new.h"
 #include "game/Terrain.h"
 #include "game/types/SpawnRow.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 extern "C" {
 extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
 

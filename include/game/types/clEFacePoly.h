@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLEFACEPOLY_H
 #define GAME_TYPES_CLEFACEPOLY_H
 
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 
 /* clEFacePoly, the face polygon of a rival drawn by clEnemyFace, and
  * clEFacePolyEffect, its reaction to an item hit (EnmyFaceEffect.cpp has

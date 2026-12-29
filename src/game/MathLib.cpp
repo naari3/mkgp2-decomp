@@ -11,7 +11,6 @@
  * (docs/thread_tips.md, "MathLib"). The inline helpers that are left are
  * gathered in front of the functions. */
 #include "game/DegToRad.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
 

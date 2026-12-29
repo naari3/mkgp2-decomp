@@ -15,7 +15,7 @@
 #include "game/types/ZoneVolume.h"
 #include "game/types/operator_new.h"
 
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 
 struct clAreaData {
     clAreaData *next;

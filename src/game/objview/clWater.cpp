@@ -19,7 +19,7 @@
 #include "game/types/Vec.h"
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clGame.h"

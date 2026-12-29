@@ -29,7 +29,6 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
-#include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
@@ -42,7 +41,7 @@
 #include "game/types/clDNBress.h"
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
 #include "game/car.h"

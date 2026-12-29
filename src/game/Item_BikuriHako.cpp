@@ -27,7 +27,7 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/types/math_fns.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectSpriteFx.h"

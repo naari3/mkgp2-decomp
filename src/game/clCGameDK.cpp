@@ -64,7 +64,7 @@
 #include "game/PathCursor.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/RaceSoundInline.h"
 #include "game/CoinMilage.h"
 #include "game/JObjInline.h"

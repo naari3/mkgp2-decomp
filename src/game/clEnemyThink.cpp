@@ -57,7 +57,7 @@ inline void clEnemyThink::ResetEffects(int effectItem) {
 
 #include "game/types/Matrix44.h"
 #include "game/WarpDashMgr.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/KartVisual.h"
 #include "game/types/clShadowManager.h"
 #include "game/Profiler.h"

@@ -12,7 +12,7 @@
 #include "game/types/operator_new.h"
 #include "game/types/ZoneVolume.h"
 #include "game/types/clWCSnow.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/clNormal3D.h"
 
 /* Flakes in the particles array. */

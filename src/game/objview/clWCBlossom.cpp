@@ -14,7 +14,7 @@
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/operator_new.h"
 #include "game/clGame.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/GXChannel.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"

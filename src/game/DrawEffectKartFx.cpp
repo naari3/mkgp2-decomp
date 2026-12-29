@@ -40,7 +40,7 @@
 #include "game/DrawEffectSmokeFx.h"
 #include "game/TransitionEffect.h"
 #include "game/TireSprite.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 #include "game/cLNormal3DWrap.h"
 #include "game/SoundMgr_SE.h"

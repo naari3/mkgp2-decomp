@@ -12,7 +12,7 @@
 #include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 
 #include "game/DrawEffectFollowFx.h"
 #include "game/DrawEffectSpawn.h"

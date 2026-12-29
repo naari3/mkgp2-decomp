@@ -14,7 +14,6 @@
 
 #include "game/types/clNormal3D.h"
 
-#include "game/types/MtxTypes.h"
 
 #include "game/types/GXChannel.h"
 
@@ -30,7 +29,7 @@
 
 /* Six zero floats nothing reads, ahead of the resource names. */
 static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 }

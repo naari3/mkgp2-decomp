@@ -20,7 +20,6 @@
 #include "game/types/size_t.h"
 #include "game/miyazakishare/DListUtil.h"
 
-#include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
 
@@ -34,7 +33,7 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/clNormal3D.h"
 #include "game/LUT_Trig.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/JObjInline.h"
 #include "game/CSParts.h"
 #include "game/types/clCSPartsPlatform.h"

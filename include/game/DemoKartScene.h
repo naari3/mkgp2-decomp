@@ -11,7 +11,7 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/types/clNormal3D.h"
 #include "game/types/KartDriver.h"
 #include "game/types/KartVisual.h"

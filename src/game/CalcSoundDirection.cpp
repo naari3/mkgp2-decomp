@@ -9,7 +9,7 @@
 
 #include "game/types/PathCursor.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/math_fns.h"
 #include "game/types/operator_new.h"
 #include "game/clGame.h"

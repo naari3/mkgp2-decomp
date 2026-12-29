@@ -4,7 +4,7 @@
 #include "game/Debug.h"
 #include "game/types/math_fns.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/types/ModelPath.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"

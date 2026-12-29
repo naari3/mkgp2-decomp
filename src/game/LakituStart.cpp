@@ -12,7 +12,7 @@
 #include "game/JObjInline.h"
 #include "game/types/LakituStart.h"
 #include "game/types/clNormal3D.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/PCBCheck.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/clNormal3D.h"

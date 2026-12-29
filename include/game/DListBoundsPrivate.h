@@ -3,7 +3,7 @@
 
 #include "game/Debug.h"
 #include "game/types/Vec.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/types/VtxDesc.h"
 #include "game/types/VtxAttrEntry.h"
 #include "game/types/HSD_PObj.h"

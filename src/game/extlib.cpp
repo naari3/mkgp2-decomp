@@ -7,7 +7,7 @@
 #include "game/types/GXChannel.h"
 
 #include "game/GXChannelPrivate.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/displayfunc.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/types/GXColor.h"

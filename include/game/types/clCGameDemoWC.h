@@ -9,7 +9,7 @@ struct KartDriver;
 struct KartVisual;
 struct HSD_JObj;
 struct clWCBlossom;
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 
 /* The WC challenge cup's opening demo (clCGameDemoWC.cpp). */
 struct clCGameDemoWC : clCGameDemo {

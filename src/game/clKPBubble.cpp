@@ -18,12 +18,11 @@
 #include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/GXChannel.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/JObjInline.h"
 #include "sysdolphin/baselib/dobj.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/FloatStep.h"
 
 /* Loads the three models (the bubble's display objects start hidden) and

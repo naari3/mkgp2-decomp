@@ -579,7 +579,7 @@ MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 #include <dolphin/gx.h>
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/state.h"
 #include "sysdolphin/baselib/cobj.h"
 static void GXPosition3f32__DebugDraw(float x, float y, float z) {

@@ -52,7 +52,7 @@
 #include "game/RaceClock.h"
 #include "game/types/clInputInterface.h"
 #include "game/ChallengeInput.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/ServiceButtonPrivate.h"
 #include "game/Terrain.h"
 #include "game/miyazakishare/DListUtil.h"

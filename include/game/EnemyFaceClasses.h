@@ -6,7 +6,7 @@
 #include "game/types/KartDriver.h"
 #include "game/types/clEName3D.h"
 #include "game/GameIds.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/types/clEFacePoly.h"
 #include "game/FaceEffect.h"
 #include "game/types/clCTaskManager.h"

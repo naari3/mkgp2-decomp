@@ -14,7 +14,7 @@
 #include "game/speed_curves.h"
 #include "game/RaceSound.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/Cull_SphereInFrustum.h"
 
 /* This TU owns its rodata pool (0x803776C8..0x80377BC0); the ctor reaches

@@ -300,7 +300,7 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
 
 #include "game/types/Vec.h"
 extern "C" {
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 extern const short g_resultFrameAnimBase[4];
 }
 

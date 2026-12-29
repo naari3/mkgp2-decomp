@@ -8,12 +8,11 @@
 #include "game/speed_curves.h"
 #include "game/MtxTranslationInline.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/GXChannel.h"
 #include "game/types/clDNStartCamera.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/KartItem.h"
 #include "game/JObjInline.h"
 #include "game/clGame.h"

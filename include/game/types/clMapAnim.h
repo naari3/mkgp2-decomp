@@ -9,7 +9,7 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/clGame.h"
 extern "C" {
 HSD_JObj *HSD_JObjAlloc();

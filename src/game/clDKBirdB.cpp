@@ -22,7 +22,7 @@
 #include "game/clNormal3D.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
 #include "game/types/size_t.h"

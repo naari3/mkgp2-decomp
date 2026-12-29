@@ -13,7 +13,7 @@
 #include "game/types/HSD_JObj.h"
 #include "game/types/operator_new.h"
 #include "game/JObjNav.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/PathCursor.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/math_fns.h"

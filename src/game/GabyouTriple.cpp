@@ -29,7 +29,7 @@
 #include "game/KartItem.h"
 #include "game/types/DrawEffect.h"
 
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 
 #include "game/MathLib.h"
 #include "game/Item.h"

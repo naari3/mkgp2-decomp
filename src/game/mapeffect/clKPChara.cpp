@@ -25,7 +25,7 @@
 #include "game/Debug.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/clKPChara.h"
 
 /* CoursePropData::kind of the Koopa course characters: index into sKinds. */

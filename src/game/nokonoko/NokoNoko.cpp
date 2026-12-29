@@ -15,7 +15,7 @@
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"
 #include "game/types/Quad.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/Terrain.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clNormal3D.h"

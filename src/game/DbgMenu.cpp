@@ -57,7 +57,7 @@
 #include "dolphin/gx/GXPixel.h"
 #include "dolphin/gx/GXCull.h"
 #include "dolphin/gx/GXTransform.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "dolphin/gx/GXTev.h"
 #include "dolphin/gx/GXLighting.h"
 #include "dolphin/gx/GXGeometry.h"

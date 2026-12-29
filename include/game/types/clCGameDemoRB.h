@@ -8,7 +8,7 @@ struct clNormal3D;
 struct KartDriver;
 struct KartVisual;
 struct HSD_JObj;
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 
 /* The RB challenge cup's opening demo (clCGameDemoRB.cpp). */
 struct clCGameDemoRB : clCGameDemo {

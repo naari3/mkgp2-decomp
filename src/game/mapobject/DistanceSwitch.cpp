@@ -11,7 +11,7 @@
 #include "game/types/SwitchList.h"
 #include "game/clGame.h"
 #include "game/Cull_SphereInFrustum.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MapSwitchBoundsPrivate.h"
 

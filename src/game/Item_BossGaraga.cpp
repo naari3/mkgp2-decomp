@@ -25,7 +25,7 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemFinish.h"

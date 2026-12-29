@@ -7,7 +7,6 @@
  * the zero vector), and the string literals follow in the order the functions
  * are generated. */
 #include "game/DegToRad.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/clCamera.h"
 #include "game/types/Vec.h"
 #include "game/Scene3D.h"

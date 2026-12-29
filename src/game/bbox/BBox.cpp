@@ -6,7 +6,7 @@
 #include "game/types/BBox.h"
 #include "game/types/Vec.h"
 #include "game/types/operator_new.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/Cull_SphereInFrustum.h"
 
 extern "C" {

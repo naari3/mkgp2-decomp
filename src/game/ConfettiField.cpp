@@ -7,7 +7,6 @@
 
 #include "game/DegToRad.h"
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 #include "game/types/text_word.h"
 #include "game/types/math_fns.h"
@@ -26,7 +25,7 @@ const unsigned int kConfettiColors[6] = {
 #include "game/GXChannelPrivate.h"
 #include "sysdolphin/baselib/displayfunc.h"
 #include "sysdolphin/baselib/cobj.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/objview/part_render_private.h"
 #include "game/types/operator_new.h"
 }

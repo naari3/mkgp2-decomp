@@ -451,7 +451,7 @@ static CourseObject g_courseObjects_vs[] = {
 #include "game/types/clPlaneHitManager.h"
 #include "game/types/operator_new.h"
 #include "game/PathManager_UpdateAllPrivate.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/clGame.h"
 #include "game/TransparentDraw.h"
 #include "game/SceneDrawList.h"

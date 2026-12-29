@@ -7,7 +7,6 @@
 
 #include "game/DegToRad.h"
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/math_fns.h"
 
 #include "game/miyazakishare/DListUtil.h"
@@ -22,7 +21,7 @@
 
 #include "game/types/GXChannel.h"
 #include "game/clGame.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/clNormal3D.h"
 
 extern "C" {

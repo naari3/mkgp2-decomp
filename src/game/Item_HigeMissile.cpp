@@ -14,7 +14,7 @@
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"

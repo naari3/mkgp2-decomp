@@ -16,7 +16,7 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/clLavaSplash.h"
 #include "game/types/CastleDebris.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/operator_new.h"
 #include "game/JObjInline.h"

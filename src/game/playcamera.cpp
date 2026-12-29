@@ -22,7 +22,7 @@
 #include "game/TransitionEffect.h"
 #include "game/types/operator_new.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/Terrain.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/HSD_CObj.h"

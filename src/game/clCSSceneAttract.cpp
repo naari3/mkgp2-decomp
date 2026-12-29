@@ -121,7 +121,7 @@ class clDrawManager;
 #include "game/clDrawManager.h"
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "game/clNormal3D.h"

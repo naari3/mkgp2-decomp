@@ -4,7 +4,7 @@
 
 #include "game/types/Vec.h"
 #include "game/mapeffect/clItemboxCheck.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
 

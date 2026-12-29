@@ -7,7 +7,7 @@
 #include "game/types/SwitchList.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clNormal3D.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/operator_new.h"
 
 extern "C++" {

@@ -50,7 +50,7 @@
 #include "game/MiniGame.h"
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/DrawEffectPool.h"
 #include "game/RaceClock.h"
 #include "game/types/size_t.h"

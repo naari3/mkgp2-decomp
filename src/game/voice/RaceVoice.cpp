@@ -25,7 +25,7 @@
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/RaceContextSlot.h"
 #include "game/types/VoiceQueueEntry.h"
 #include "game/PathManager.h"

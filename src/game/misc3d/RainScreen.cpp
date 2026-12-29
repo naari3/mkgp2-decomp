@@ -13,7 +13,7 @@ struct HSD_MObj;
 #include "game/types/RainScreen.h"
 #include "game/clNormal3D.h"
 #include "game/types/CameraFrustum.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/mobj.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/DObjNav.h"
