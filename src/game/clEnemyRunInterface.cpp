@@ -710,6 +710,12 @@ static inline void PushAlong(Vec &position, Vec3c &delta, float &speed) {
     position.z = delta.z + position.z;
 }
 
+static inline void SubtractFrom(Vec3c &delta, Vec &previous) {
+    delta.x -= previous.x;
+    delta.y -= previous.y;
+    delta.z -= previous.z;
+}
+
 /* The start dash (startDashSpeed added along the motion for startDashFrames,
  * then fading by 0.8 a frame) and the item boost: 120 frames of motion scaled
  * up by 2.5 at first, falling to 1. The two start dash branches repeat the
@@ -718,9 +724,7 @@ static inline void PushAlong(Vec &position, Vec3c &delta, float &speed) {
 void clEnemyRunInterface::ApplyMovementForce() {
     if (startDashFrames > 0) {
         Vec3c delta(position.x, position.y, position.z);
-        delta.x -= previous.x;
-        delta.y -= previous.y;
-        delta.z -= previous.z;
+        SubtractFrom(delta, previous);
         float length = delta.Length();
         if (length) {
             PushAlong(position, delta, startDashSpeed);
@@ -730,9 +734,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         }
     } else if (0.0f < startDashSpeed) {
         Vec3c delta(position.x, position.y, position.z);
-        delta.x -= previous.x;
-        delta.y -= previous.y;
-        delta.z -= previous.z;
+        SubtractFrom(delta, previous);
         float length = delta.Length();
         if (length) {
             PushAlong(position, delta, startDashSpeed);
@@ -743,9 +745,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
     if (boostTimer > 0) {
         float s = 0.0125f * (float)boostTimer + 1.0f;
         Vec3c delta(position.x, position.y, position.z);
-        delta.x -= previous.x;
-        delta.y -= previous.y;
-        delta.z -= previous.z;
+        SubtractFrom(delta, previous);
         delta.Scale(s);
         position.x = delta.x + ((float*)&previous)[0];
         position.y = delta.y + previous.y;
