@@ -48,11 +48,11 @@
 #include "game/clCSSceneCreators.h"
 #include "game/types/str_fns.h"
 extern "C" {
+#include <dolphin/mtx.h>
+}
 #include "game/InputMgr.h"
 #include "game/types/operator_new.h"
 #include "game/PopupInline.h"
-#include <dolphin/mtx.h>
-}
 
 /* This TU owns its rodata (0x803682B0..0x80369238). Code reaches it through
  * the section anchor, which is what schedules the pool address early in the
@@ -255,11 +255,11 @@ inline void ResultFlakes::Spawn() {
     }
 }
 
-extern ResultMessageRecord g_resultMessageRecords[99];
+extern "C" extern ResultMessageRecord g_resultMessageRecords[99];
 
 /* Initialize cached lengths for the existing result-message records. */
 
-extern const float kStaffRollColors[][4];
+extern "C" extern const float kStaffRollColors[][4];
 
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
 
@@ -401,8 +401,6 @@ inline ResultFlakes::ResultFlakes() {
     for (int i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
 }
 
-extern "C" {
-
 static inline void Slot_ResetPose(ResultKartSlot *k) {
     float s[3][4];
     float r[3][4];
@@ -501,8 +499,6 @@ static inline void Fade_Update(ResultFade *f) {
         if ((float)f->timer >= 30.0f) f->state = 2;
         f->timer++;
     }
-}
-
 }
 
 #endif

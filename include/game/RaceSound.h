@@ -7,8 +7,6 @@
  * functions other files call are declared here, with the object itself.
  */
 
-extern "C" {
-
 struct Vec;
 struct RaceSound;
 
@@ -39,7 +37,6 @@ unsigned char SoundMgr_SetPitch(unsigned int id, unsigned short pitch);
 unsigned char SoundMgr_Calc3DParams(unsigned int id, const struct Vec *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
 
 extern struct RaceSound *g_raceSound;
-}
 
 /* The race BGM and kart-sound controller g_raceSound (0x1B4 bytes,
  * game/RaceSound.cpp). The constructor fills it, Update runs it

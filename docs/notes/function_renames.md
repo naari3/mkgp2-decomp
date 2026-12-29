@@ -5566,3 +5566,4 @@ its kind (2 or 3, from the request's flags) and its error code.
 (the translation of the root matrix).
 `KartDriver_ReadMatrix(out, kart)` is `kart->GetRootMatrix44(out)`, `KartDriver_GetJointPosition(out, kart, joint)`
 is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart->GetJointMatrix44(joint, out)` is new.
+- 2026-12-29 lane 2: 162 functions of 0x80140000..0x801D0000 (RaceVoice/VoiceClip, RaceSound, Sprite, Draw2D, DListUtil, miyazakishare, miyazakiconsole, SceneFog, ShadowTree, Rumble, Backup_Region, ClSound, clCSSceneCreators, resultscene, SpriteAnimData, BananaField) are C++ now, named by their mangled names in symbols.txt (the commit's symbols.txt diff is the full list; tools/helpers/unwrap_c_linkage.py). rand, vswprintf and hsdAllocMemPiece stay C; the result-scene data keep `extern "C"`. mkgp2-pc C code calls none of them (data.h names SprFile_Relocate in a comment only).

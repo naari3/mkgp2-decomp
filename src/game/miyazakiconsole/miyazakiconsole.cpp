@@ -10,7 +10,6 @@
 #include "game/miyazakiconsole/miyazakiconsole.h"
 #include "libc/stdio.h"
 
-extern "C" {
 unsigned int g_dbgConsoleCols = 50;
 unsigned int g_dbgConsoleRows = 30;
 char g_dbgConsolePrintBuf[0x100];
@@ -86,5 +85,4 @@ void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
         OSPanic(__FILE__, 76, "buffer over!!\n");
     }
     Console_PutRow(g_dbgConsoleBuf + y * g_dbgConsoleCols, x, g_dbgConsolePrintBuf, n);
-}
 }

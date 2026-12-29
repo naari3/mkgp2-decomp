@@ -10,12 +10,9 @@
 #include <stdarg.h>
 #include <stdio.h>
 
-extern "C" {
 /* by hand, not <wchar.h>: the wide texts here are unsigned short, which
  * MSL's vswprintf (wchar_t) does not take */
-int vswprintf(unsigned short *, unsigned int, const unsigned short *, va_list);
-
-}
+extern "C" int vswprintf(unsigned short *, unsigned int, const unsigned short *, va_list);
 
 /* The functions are defined in the reverse of their order in .text: the unit
  * is compiled with -inline deferred, which emits the last function first,
@@ -466,7 +463,6 @@ void Draw2D_WTextF1ScaledRGBA(int layer, float x, float y, float sx, float sy, f
     DrawPlaced(tex, 1, layer, x, y, sx, sy, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
-extern "C" {
 /* ASSUMED: the clock helpers the linker dropped. Their digit templates sit in
  * .rodata six before Draw2D_TimeRGBA's and one after it, so eight helpers were
  * defined here; only Draw2D_TimeRGBA is called. The names and the split by font
@@ -736,7 +732,6 @@ int Time_GetClockDigit(unsigned int digit, float t) {
         return 0xa;
     }
     return 0;
-}
 }
 
 /* ASSUMED: a function the linker dropped. The unit's literal pool starts

@@ -37,7 +37,6 @@ void Draw2D_WTextF1RGBA(int layer, float x, float y, float red, float green, flo
 void Draw2D_WTextF1Scaled(int layer, float x, float y, float sx, float sy, const unsigned short *fmt, ...);
 void Draw2D_WTextF1ScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, const unsigned short *fmt, ...);
 void Draw2D_WTextF1ScaledRGBA(int layer, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, const unsigned short *fmt, ...);
-extern "C" {
 
 /* Sprites from the sprite manager, by sprite id. */
 void Draw2D_SpriteAlpha(int layer, float x, float y, float alpha, int id, unsigned int flags = 0);
@@ -66,7 +65,5 @@ int Time_GetClockDigit(unsigned int digit, float t);
 
 /* A full-screen colour fill. */
 void DrawScreenFill(int layer, float red, float green, float blue, float alpha);
-
-}
 
 #endif /* GAME_MISC3D_DRAW2D_H */

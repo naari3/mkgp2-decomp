@@ -21,15 +21,12 @@ enum RumbleMode {
 
 void RumbleUpdate(void);
 void DestroyRumbleController(void);
-extern "C" {
 
 /* useJvs: 1 drives the lamps through clButtonLamp (JVS), 0 through the
  * StrPcb status bits. Returns 1 once g_rumble exists. */
 int InitRumbleController(int useJvs);
 void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
 void SetRumbleOutput(unsigned int ch, bool on);
-
-}
 
 /* Stops both rumble motors of the wheel. */
 static inline void StopRumble() {

@@ -10,8 +10,8 @@
 #include "game/types/Remap.h"
 #include "game/SpriteHandle.h"
 #include "game/types/BackupData.h"
-extern "C" {
 #include "game/SpriteAnimTraversal.h"
+extern "C" {
 /* the int views of SpriteHandle.h that this file's calls show */
 
 /* Sprite animation file names (.rodata 0x8037DDE0..0x803810A4) and the

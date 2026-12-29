@@ -28,7 +28,6 @@
 #include "game/MtxTranslationInline.h"
 #include "game/SoundOnceInline.h"
 #include "game/KartPosition.h"
-extern "C" {
 unsigned char g_raceSoundFirstUpdate = 1;
 RaceSound *g_raceSound;
 /* the two BGM streams of each cup */
@@ -620,4 +619,3 @@ void RaceSound::Update() {
         }
     }
 }
-} /* extern "C" */

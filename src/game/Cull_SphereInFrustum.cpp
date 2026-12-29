@@ -36,7 +36,6 @@ struct Occluder {
     unsigned char SphereNotOccluded(Vec *viewCenter, float radius);
 };
 
-extern "C" {
 float (*g_cullViewMtx)[4];
 CameraFrustum *g_cullFrustum;
 Occluder *g_occluders;
@@ -45,8 +44,6 @@ Vec g_cullViewCenter;
 
 /* miyazakishare.cpp; no header declares it. */
 unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
-
-}
 
 static inline void Vec_Max(Vec *v, const Vec *p) {
     if (p->x > v->x) {
