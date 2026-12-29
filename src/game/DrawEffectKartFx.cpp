@@ -865,6 +865,11 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
  * and a water ring (water). Local declaration order preserves the target stack
  * layout. */
 
+static inline void FollowMatrix(DrawEffect *self, Mtx44 root) {
+    Mtx_TransposeFromMtx44(self->slot.mtx, root);
+    Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+}
+
 void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     Vec position;
     float base[4][4];
@@ -1120,8 +1125,7 @@ void KartFx_WaterRing_Update(DrawEffect *self)
     Mtx44_Scale_Uniform(self->scale, local, local);
     Matrix4_PreMultiplyTranslation(0.0f, 2.0f, 0.0f, local, local);
     Matrix4_Multiply(root, local, root);
-    Mtx_TransposeFromMtx44(self->slot.mtx, root);
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+    FollowMatrix(self, root);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
@@ -1656,8 +1660,7 @@ void KartFx_SideWater_Update(DrawEffect *self)
         Matrix4_Identity(scale);
         Mtx44_Scale_PerAxis(scale, scale, 1.0f, height * self->work.flame.height, 1.0f);
         Matrix4_Multiply(root, scale, root);
-        Mtx_TransposeFromMtx44(self->slot.mtx, root);
-        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+        FollowMatrix(self, root);
     }
 }
 
@@ -1969,8 +1972,7 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
         Matrix4_Identity(rot);
         Matrix4_PreMultiplyRotY(3.141592f, rot, rot);
         Matrix4_Multiply(root, rot, root);
-        Mtx_TransposeFromMtx44(self->slot.mtx, root);
-        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+        FollowMatrix(self, root);
     }
 }
 
@@ -2010,8 +2012,7 @@ void KartFx_GrassBehind_Update(DrawEffect *self)
         Matrix4_Identity(local);
         Matrix4_PreMultiplyTranslation(x, y, z, local, local);
         Matrix4_Multiply(root, local, root);
-        Mtx_TransposeFromMtx44(self->slot.mtx, root);
-        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+        FollowMatrix(self, root);
     }
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
@@ -4072,8 +4073,7 @@ void Effect_FreezeKart_Update(DrawEffect *self)
     Mtx44_Scale_PerAxis(scale, scale, g_itemStatusScales[self->variant].x, g_itemStatusScales[self->variant].y,
                         g_itemStatusScales[self->variant].z);
     Matrix4_Multiply(root, scale, root);
-    Mtx_TransposeFromMtx44(self->slot.mtx, root);
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+    FollowMatrix(self, root);
     self->scale = 1.0f;
     DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
@@ -4117,8 +4117,7 @@ void Effect_ItemSeal_Update(DrawEffect *self)
     }
     if (self->slot.visible) {
         Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
-        Mtx_TransposeFromMtx44(self->slot.mtx, root);
-        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+        FollowMatrix(self, root);
     }
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
