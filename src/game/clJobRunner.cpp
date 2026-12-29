@@ -22,7 +22,8 @@ extern "C" void Scene_Draw(clJobRunner *scene)
     scene->Draw();
 }
 
-/* Not of this class; it stands in front of Scene_Draw in the image and behind
+/* `value` kept in lo..hi by wrapping: past hi gives lo, below lo gives hi.
+ * Not of this class; it stands in front of Scene_Draw in the image and behind
  * FlowDispatcher.cpp's header functions, so it is this file's. */
 extern "C" int WrapInRange(int value, int lo, int hi)
 {
