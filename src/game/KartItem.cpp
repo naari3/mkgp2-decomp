@@ -731,7 +731,7 @@ void KartDriver::BlendRoots(HSD_JObj *to) {
 
 /* The driver's pose between animation `from` and the current one; other
  * players' karts just take the current one. */
-inline void KartDriver::BlendFromPart(int &from, float &blend) {
+inline void KartDriver::BlendFromPart(const int &from, const float &blend) {
     if (localPlayer) {
         other->DriveAnimAndSkin(-1.0f, 0.0f, parts[from]);
         driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), blend, driver->GetRootJObj());

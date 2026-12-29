@@ -272,7 +272,7 @@ struct KartDriver {
     void FindModelJoints(int characterId);
     void BlendRoots(struct HSD_JObj *to);
     void ApplyPose();
-    void BlendFromPart(int &from, float &blend);
+    void BlendFromPart(const int &from, const float &blend);
     void StepLoop();
     void StepTransition();
     /* Members from free functions (tools/helpers/to_member.py). */
