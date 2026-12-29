@@ -33,7 +33,7 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartVariantBindings.h"
 #include "game/FaceEffect.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 
 /* Shared float table of a common header: every TU that includes it carries a
  * copy at the start of its .rodata (here 0x803DA710, never referenced). */
@@ -929,7 +929,6 @@ union FaceDrawPipe { float f32; unsigned int u32; };
  * straight to GXWGFifo, the loads are scheduled differently (tried 2026-12-27). */
 #define FIFO GXWGFifo
 #include "game/clGame.h"
-#include "game/clNormal3D.h"
 extern "C" {
 #include <dolphin/gx.h>
 #include "sysdolphin/baselib/state.h"

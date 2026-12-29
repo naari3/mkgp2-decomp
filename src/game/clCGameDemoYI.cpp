@@ -8,8 +8,8 @@
 
 #include "game/DemoKartScene.h"
 #include "game/InputButtons.h"
-#include "game/types/clDrawManager.h"
-#include "game/types/clJobRunner.h"
+#include "game/clDrawManager.h"
+#include "game/clJobRunner.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"

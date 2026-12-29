@@ -47,6 +47,7 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/FloatStep.h"
 #include "game/types/ItemLaunch.h"
+#include "game/ItemHitVoice.h"
 
 struct PulseKey {
     float t[9];
@@ -281,8 +282,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     }
 
     if (self->CheckCollision() == ITEMCOLL_HIT) {
-        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind));
+        Item_SayHit(self, w->driver);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
             self->DispatchHit(0, 0, 0);
             SoundMgr_PlaySE_Positional(g_hammerPoses[self->variant][0].se, self->position);

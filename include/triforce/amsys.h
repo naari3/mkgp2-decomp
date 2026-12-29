@@ -6,8 +6,8 @@
 /* What the AM system EEPROMs and the board report. */
 typedef struct AmInfo {
     /* 0x00 */ unsigned char region[2];
-    /* 0x02 */ unsigned char jvsVer[2];
-    /* 0x04 */ unsigned char jvsCmdVer[2];
+    /* 0x02 */ unsigned char firmVer[2]; /* baseboard firmware (reply 0x15) */
+    /* 0x04 */ unsigned char fpgaVer[2];  /* baseboard FPGA (reply 0x16) */
     /* 0x06 */ unsigned char mbVer[2];
     /* 0x08 */ unsigned char gameId[8];
     /* 0x10 */ unsigned char commVer;

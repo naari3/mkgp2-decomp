@@ -9,7 +9,7 @@
 #include "game/VoiceIds.h"
 #include "game/FlatAxes.h"
 #include "game/types/math_fns.h"
-#include "game/types/PathManager.h"
+#include "game/PathManager.h"
 #include "game/car.h"
 #include <dolphin/os/OSTime.h>
 #include "game/clGame.h"
@@ -28,10 +28,9 @@
 #include <dolphin/mtx.h>
 #include "game/types/RaceContextSlot.h"
 #include "game/types/VoiceQueueEntry.h"
-#include "game/PathManager.h"
 #include "game/ItemClassTable.h"
 #include "game/ItemAlias.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/BackupData.h"
 extern "C" {
 static short g_charGoalVoices[14] = {

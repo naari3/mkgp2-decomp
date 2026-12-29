@@ -6,10 +6,10 @@
 #include "game/types/clButtonLamp.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/clMnTaskInterface.h"
-#include "game/types/clMnSetting.h"
+#include "game/clMnSetting.h"
 #include "game/types/clMnCardT02.h"
-#include "game/types/clMnCardT01.h"
-#include "game/types/clMnCardT00.h"
+#include "game/clMnCardT01.h"
+#include "game/clMnCardT00.h"
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
 #include "game/clMnYesNoWindow.h"
@@ -21,12 +21,9 @@
 #include "game/SpriteHandle.h"
 #include "game/clMnPopup.h"
 #include "sysdolphin/baselib/state.h"
-#include "game/clMnSetting.h"
 #include "game/InputMgr.h"
 #include "game/Sci2CardRW.h"
-#include "game/clMnCardT01.h"
 #include "game/BootDispatcher.h"
-#include "game/clMnCardT00.h"
 extern "C" {
 int g_cardMenuStep;
 }
@@ -342,6 +339,7 @@ void clMnCard::Update() {
         clMnPopupManager_Update();
     }
 }
+/* The card menu's screens, then its yes/no windows and popups. */
 void clMnCard::Draw() {
     if (done == 0) {
         seq->Draw();

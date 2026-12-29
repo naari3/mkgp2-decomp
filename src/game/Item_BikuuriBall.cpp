@@ -23,6 +23,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 
 /* The bikuuri ball (ITEM_BIKUURI_BALL, it_t_03_surprise_ball.dat), the
  * surprise ball. Held until used, then tossed and falling for up to 60
@@ -138,15 +139,14 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, sub->driver);
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, sub->driver);
             }
         case ITEMCOLL_HELD:
             if (collision == ITEMCOLL_HELD) {
-                RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
+                Item_SayHeld(self, sub->driver);
             }
             Item_StrikeAndEnd(self, collision, &sub->target);
             if (collision != ITEMCOLL_HELD) {
@@ -157,7 +157,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+            Item_SayDeflected(self, sub->driver);
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);

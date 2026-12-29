@@ -10,15 +10,13 @@
 struct clNormal3D;
 #include "game/Scene3D.h"
 #include "game/types/clModelMgr.h"
-#include "game/types/clRom.h"
+#include "game/clRom.h"
 #include "game/types/CollisionFile.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/ShadowCaster.h"
 #include "game/types/ZoneVisibility.h"
 #include "game/types/SwitchList.h"
-#include "game/types/CourseEnvironment.h"
 #include "game/types/CourseObject.h"
-#include "game/types/clNormal3D.h"
 #include "game/types/clMapAnimManager.h"
 #include "game/types/Vec.h"
 #include "game/GameIds.h"
@@ -448,10 +446,10 @@ static CourseObject g_courseObjects_vs[] = {
     { 0, { 0, 0, 0 }, 0.0f, 0.0f, 0, 0, 0, 0 }
 };
 
-#include "game/types/clPlaneHitManager.h"
+#include "game/clPlaneHitManager.h"
 #include "game/types/operator_new.h"
 #include "game/PCBCheck.h"
-#include "game/types/PathManager.h"
+#include "game/PathManager.h"
 #include "game/RaceClock.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
@@ -460,9 +458,7 @@ static CourseObject g_courseObjects_vs[] = {
 #include "game/clGame.h"
 #include "game/TransparentDraw.h"
 #include "game/SceneDrawList.h"
-#include "game/clPlaneHitManager.h"
 #include "game/Terrain.h"
-#include "game/clRom.h"
 #include "game/Cull_SphereInFrustum.h"
 #include <dolphin/os/OSTime.h>
 #include "game/Debug.h"

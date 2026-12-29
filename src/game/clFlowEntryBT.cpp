@@ -12,7 +12,7 @@
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include <dolphin/os/OSTime.h>
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 #include "game/types/ChoicePanel.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/clFlowEntryBT.h"

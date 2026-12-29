@@ -12,7 +12,6 @@
 #include "game/PathCursor.h"
 #include "game/clGame.h"
 #include "game/RaceClock.h"
-#include "game/types/PathCursor.h"
 #include "game/MathLib.h"
 #include "game/types/PathFollower.h"
 #include "game/PathData.h"

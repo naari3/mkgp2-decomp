@@ -14,7 +14,7 @@
 #include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/sjis_word.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
@@ -35,7 +35,6 @@
 
 #include "game/types/ResCtrl.h"
 
-#include "game/types/Sprite.h"
 
 #if defined(__MWERKS__) || __cplusplus < 201103L
 typedef std::auto_ptr<Sprite> OwnedSprite;

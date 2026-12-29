@@ -218,14 +218,14 @@ s32 Net_HandleIrqImpl(u8 kind) {
     if (pkt->flags == 0) {
         ret = 3;
     } else {
-        if (!(dev->flags & 2)) {
+        if (!(dev->flags & NET_DEV_GREETED)) {
             if (pkt->flags != 0x180) {
                 ret = 4;
             } else {
-                dev->flags |= 2;
+                dev->flags |= NET_DEV_GREETED;
             }
         }
-        if (dev->flags & 2) {
+        if (dev->flags & NET_DEV_GREETED) {
             LOG((pkt->id << 16) | 0x31000000 | BSWAP16(pkt->flags));
             if (pkt->flags & 0x80) {
                 rx = FindRx(pkt->id);
@@ -462,12 +462,13 @@ NetResetState* Net_GetResetState(void) {
     return &g_amNet.rs;
 }
 
-/* One of the 4 words the board can read with AmSrv_ReadStateWord. */
-s32 Net_SetCallback(u32 idx, void* cb) {
+/* One of the 4 block addresses the board can ask for with
+ * AmSrv_ReadStateWord. */
+s32 Net_SetSharedBlock(u32 idx, void* block) {
     if (idx > 3) {
         return 1;
     }
-    g_amNet.rs.cb[idx] = cb;
+    g_amNet.rs.shared[idx] = block;
     return 0;
 }
 
@@ -550,6 +551,9 @@ u32 Net_GetCoinSlotCount(void) {
     return ret;
 }
 
+/* Clears the 32-byte mailbox at addr by a plain write (traced as clear and
+ * write for the network board); ResetDevAddress does the same with the
+ * address read through a pointer. */
 static inline void ResetDevClear(u32 addr, NetDev* dev) {
     u8 raw[0x40];
     u8 id;
@@ -625,6 +629,7 @@ static inline void WriteDeviceWord(u32 addr, u32 val) {
     DevPoke(addr, val);
 }
 
+/* Clears the mailbox at addr through DevSend (traced as a clear). */
 static inline void InitializeDevClear(u32 addr, NetDev* dev) {
     u8 raw[0x40];
     u8 id;
@@ -703,7 +708,7 @@ s32 Net_SetupDevice(u8 id, NetBlob* blob) {
         dev->kind = 1;
         if (base != 0) {
             off = base - 0x01000000;
-            dev->flags |= 0xD;
+            dev->flags |= NET_DEV_READY | 4 | NET_DEV_SOCKETS;
             dev->cmdAddr = off + 0x900000;
             dev->statAddr = off + 0x900020;
             InitializeDevCommand(dev);
@@ -735,7 +740,7 @@ s32 Net_SetupDevice(u8 id, NetBlob* blob) {
         g_amNet.prio = 1;
         g_amNet.hwFlags = ReadDeviceWord(0x80000120);
         dev->kind = 2;
-        dev->flags |= 1;
+        dev->flags |= NET_DEV_READY;
         dev->cmdAddr = 0x84000000;
         dev->statAddr = 0x84000020;
         InitializeDevClear(dev->cmdAddr, dev);
@@ -749,7 +754,7 @@ s32 Net_SetupDevice(u8 id, NetBlob* blob) {
         }
         g_amNet.base[1] = 0x89000000;
         dev->kind = 3;
-        dev->flags |= 9;
+        dev->flags |= NET_DEV_READY | NET_DEV_SOCKETS;
         dev->cmdAddr = 0x89000000;
         dev->statAddr = 0x89000200;
         InitializeDevClear(dev->cmdAddr, dev);

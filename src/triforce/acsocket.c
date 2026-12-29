@@ -37,7 +37,9 @@ s32 acSocket(s32 domain, s32 type, s32 proto) {
     return k->result;
 }
 
-/* Sets socket s's timeouts. */
+/* Sets socket s's timeouts (milliseconds). Which of the three is which is
+ * a guess: every caller passes the same value three times, and Dolphin's
+ * emulation reads them as connect, send and receive instead. */
 s32 acSetTimeOuts(s32 s, s32 sendTimeout, s32 recvTimeout, s32 connectTimeout) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
@@ -81,7 +83,7 @@ s32 acSend(s32 s, u32 off, s32 len, s32 flags) {
     OSSignalSemaphore(sem);
     off = State.txOff + off;
     k->cmd = NETSOCK_SEND;
-    k->id = NetSock_SendRequest(8, s, State.devBase + off, len, flags);
+    k->id = NetSock_SendRequest(NET_DEV_SOCKETS, s, State.devBase + off, len, flags);
     if (k->id == 0) {
         k->result = -2;
         OSWaitSemaphore(sem);
@@ -207,7 +209,7 @@ s32 acRecv(s32 s, u32 off, s32 len, s32 flags) {
     OSSignalSemaphore(sem);
     off = State.rxOff + off;
     k->cmd = NETSOCK_RECV;
-    k->id = NetSock_RecvRequest(8, s, State.devBase + off, len, flags);
+    k->id = NetSock_RecvRequest(NET_DEV_SOCKETS, s, State.devBase + off, len, flags);
     if (k->id == 0) {
         k->result = -2;
         OSWaitSemaphore(sem);
@@ -381,7 +383,7 @@ s32 acConnect(s32 s, const void* addr, s32 len) {
     memcpy(buf, addr, len);
     Net_DevWrite(Buf, k->bufAddr + State.bufOff, 0x40);
     k->cmd = NETSOCK_CONNECT;
-    k->id = NetSock_ConnectRequest(8, s, State.devBase + off, len);
+    k->id = NetSock_ConnectRequest(NET_DEV_SOCKETS, s, State.devBase + off, len);
     if (k->id == 0) {
         k->result = -2;
         OSWaitSemaphore(sem);
@@ -513,7 +515,7 @@ static inline s32 Accept(s32 s, void* addr, u32* len, u32* lenOut, u32* addrOut)
     k->lenOff = *lenOut;
     k->len = len;
     k->cmd = NETSOCK_ACCEPT;
-    k->id = NetSock_AcceptRequest(8, s, State.devBase + *addrOut, State.devBase + *lenOut);
+    k->id = NetSock_AcceptRequest(NET_DEV_SOCKETS, s, State.devBase + *addrOut, State.devBase + *lenOut);
     if (k->id == 0) {
         k->result = -2;
         OSWaitSemaphore(sem);

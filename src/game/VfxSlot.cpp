@@ -10,9 +10,8 @@
 #include "game/MathLib.h"
 #include "game/types/teSingleton.h"
 #include "game/types/cLNormal3DWrap_Slot.h"
-#include "game/types/clDrawManager.h"
-#include "game/cLNormal3DWrap.h"
 #include "game/clDrawManager.h"
+#include "game/cLNormal3DWrap.h"
 #include "game/types/HSD_JObj.h"
 
 /* Defined below. */

@@ -3,7 +3,6 @@
 #include "game/types/clMenuInput.h"
 #include "game/types/operator_new.h"
 #include "game/clYokome.h"
-#include "game/types/clMnSetting.h"
 #include "game/clMnSetting.h"
 #include "game/BootDispatcher.h"
 #include "game/CupRoundTable.h"

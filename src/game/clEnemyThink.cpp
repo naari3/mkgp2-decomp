@@ -63,7 +63,6 @@ inline void clEnemyThink::ResetEffects(int effectItem) {
 #include "game/Profiler.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
-#include "game/types/PathManager.h"
 #include "game/Debug.h"
 #include "game/clEnemyParam.h"
 
@@ -158,7 +157,7 @@ void clEnemyThink::TimedUpdate() {
 }
 
 #include "game/speed_curves.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/kart_bounds.h"
 extern "C" {
 // Shared AI tuning curves, followed by kart bounds and attachment offsets.

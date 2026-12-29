@@ -4,9 +4,8 @@
  * lazy getter of the singleton (an operator new(1) handle) that the lookup takes
  * as its owner.
  */
-#include "game/types/clLineManager.h"
-#include "game/clGame.h"
 #include "game/clLineManager.h"
+#include "game/clGame.h"
 #include "game/GameIds.h"
 #include "game/PathCursor.h"
 #include "game/types/operator_new.h"

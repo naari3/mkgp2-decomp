@@ -13,7 +13,7 @@
 #include "game/types/Vec.h"
 
 #include "game/types/HSD_JObj.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/clLavaSplash.h"
 #include "game/types/CastleDebris.h"
 #include <dolphin/mtx.h>
@@ -42,7 +42,6 @@ struct DebrisSpawn {
     Vec pos;
 };
 
-#include "game/clNormal3D.h"
 
 /* Castle pieces (KP_castle_hontai01..04_joint), one group each. */
 enum { DEBRIS_GROUPS = 4 };

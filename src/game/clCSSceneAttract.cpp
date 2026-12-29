@@ -30,7 +30,6 @@
 #include "game/G2DLoad.h"
 #include "game/DrawManagerFrame.h"
 #include "game/clItemBoxManager.h"
-#include "game/types/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
 #include "game/GameIds.h"
 #include "game/misc3d/Backup_Region.h"
@@ -111,7 +110,7 @@ struct ListPos {
 
 #include "game/types/G2DSprite.h"
 #include "game/types/TPLHolder.h"
-#include "game/types/clDrawManager.h"
+#include "game/clDrawManager.h"
 #include "game/types/teSingleton.h"
 class clDrawManager;
 
@@ -119,7 +118,6 @@ class clDrawManager;
 #include "game/types/operator_new.h"
 #include "game/BootDispatcher.h"
 #include "game/DrawEffectPoolFns.h"
-#include "game/clDrawManager.h"
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include <dolphin/mtx.h>
@@ -1225,7 +1223,6 @@ static TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key) 
     }
 }
 
-#include "game/types/clNormal3D.h"
 
 #include "game/types/clItemBoxResponder.h"
 
@@ -1252,7 +1249,7 @@ public:
     }
 };
 
-#include "game/types/HomingMarker.h"
+#include "game/HomingMarker.h"
 
 /* The explain page: two karts on a course model under an animated camera,
  * the first locking on to the second with a homing marker. */
@@ -1289,7 +1286,6 @@ public:
 /* clACamera: the 3D scene that plays its camera animation. */
 #include "game/types/clACamera.h"
 
-#include "game/types/LObjList.h"
 
 #include "game/types/clLensFlare.h"
 
@@ -1340,7 +1336,6 @@ public:
     void UpdateJoints();
 };
 
-#include "game/types/Sprite.h"
 
 #include "game/types/GXStateSaver.h"
 
@@ -1562,7 +1557,7 @@ inline void clACamera::SetFrame(float f) {
     frame = f;
 }
 
-#include "game/types/CourseEnvironment.h"
+#include "game/CourseEnvironment.h"
 
 #include "game/types/clShadow.h"
 

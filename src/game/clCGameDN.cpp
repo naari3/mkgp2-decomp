@@ -9,13 +9,13 @@
 #include "game/DegToRad.h"
 #include "game/InputButtons.h"
 #include "game/SoundIds.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/types/KartVisual.h"
 #include "game/LUT_Trig.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/KartModelFiles.h"
 #include "game/SceneFog.h"
-#include "game/types/clItemBoxManager.h"
+#include "game/clItemBoxManager.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/HudManager.h"
@@ -82,7 +82,6 @@ extern const GoalZone g_jumpDistanceGoalZone = { { 1900.0f, -7800.0f, 2100.0f, -
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clGame.h"
 #include "game/RaceContext.h"
-#include "game/clItemBoxManager.h"
 #include "game/car.h"
 #include "game/KartItem.h"
 #include <dolphin/mtx.h>
@@ -92,14 +91,14 @@ struct clCamera;
 }
 
 #include "game/types/KartDriver.h"
-#include "game/types/CourseEnvironment.h"
+#include "game/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 #include "game/types/clCarObject.h"
 #include "game/RaceSelection.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
-#include "game/types/ChallengeGoalCamera.h"
+#include "game/ChallengeGoalCamera.h"
 /* PredictLanding steps a copy of the kart movement. */
 #include "game/KartMovement.h"
 struct SpriteHandle;
@@ -109,7 +108,6 @@ inline TimerDisplay::~TimerDisplay() {
         SpriteHandle_Destroy(digits[i]);
     }
 }
-#include "game/types/RaceSound.h"
 #include "game/types/clCSModel.h"
 
 inline JDCamera::JDCamera(clCamera *s) {
@@ -185,7 +183,6 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 #include "game/BootDispatcher.h"
 
 #include "game/types/clScreenEffect.h"
-#include "game/types/clDrawManager.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/SpriteHandle.h"
 extern "C" {
@@ -688,7 +685,6 @@ struct TransitionEffect;
 struct ItemBoxManager;
 
 #include "game/TransparentDraw.h"
-#include "game/CourseEnvironment.h"
 #include "game/types/teSingleton.h"
 extern "C" {
 class clItemBoxManager;
@@ -747,7 +743,6 @@ void clCGameDN::Draw() {
 /* Per-frame physics (0x80211550), gameplay state machine (0x80210CD4) and
  * landing prediction (0x80210A50). */
 #include "game/InputMgr.h"
-#include "game/ChallengeGoalCamera.h"
 #include "game/MtxTranslationInline.h"
 extern "C" {
 struct InputManager;

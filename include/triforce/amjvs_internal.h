@@ -51,7 +51,7 @@ typedef struct JvsMgr {
     /* 0x0008 */ JvsMgrNode node[16];
     /* 0x25C8 */ BOOL outPending;
     /* 0x25CC */ JvsOutCfg out;
-    /* 0x25DC */ BOOL resetPending;
+    /* 0x25DC */ BOOL analogPending; /* asks for reply 0x14 once; nothing sets it */
     /* 0x25E0 */ OSSemaphore sem;
     /* 0x25EC */ JvsHandlerEntry handler[0x20];
     /* 0x26EC */ u8 pad26EC[0x1C];
@@ -59,7 +59,7 @@ typedef struct JvsMgr {
 
 extern void JvsIo_Init(void);
 extern BOOL BaseReq_SetOutputReg(u8 a, u8 b);
-extern BOOL BaseReq_GetCmdVersion(void);
+extern BOOL BaseReq_GetFpgaVersion(void);
 extern BOOL BaseReq_GetFirmVersion(void);
 extern BOOL BaseReq_GetAnalog(void);
 extern BOOL BaseReq_Cmd12(u8 v);

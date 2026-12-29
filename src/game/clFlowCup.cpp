@@ -20,10 +20,9 @@ extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7
 #include "game/Rumble.h"
 #include "game/types/clMenuInput.h"
 
-#include "game/types/Sprite.h"
 
 #include "game/types/CupSide.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 
 
 #include "game/types/clFlowCup.h"

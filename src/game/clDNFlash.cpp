@@ -5,7 +5,7 @@
 #include "game/types/operator_new.h"
 #include <dolphin/mtx.h>
 #include "game/types/Vec.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/GXChannel.h"
 #include "game/types/clDNFlash.h"
 #include "game/clGame.h"
@@ -75,7 +75,6 @@ static inline int AreaIndexV(const Vec &p) {
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/KartDriver.h"
-#include "game/clNormal3D.h"
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
 extern const float g_dnFlashScales[3] = {9.0f, 11.0f, 7.0f};

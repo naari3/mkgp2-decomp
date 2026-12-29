@@ -22,7 +22,7 @@
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include <vector>
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include <memory>
 
 #include "game/types/size_t.h"
@@ -32,7 +32,6 @@
 
 #include "game/types/ResCtrl.h"
 
-#include "game/types/Sprite.h"
 #include "game/ItemPoseInline.h"
 
 extern "C++" {
@@ -74,7 +73,6 @@ struct KartPose {
 #include "game/clGame.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CoinMilage.h"
-#include "game/PlayerData.h"
 extern "C" {
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 #include "libc/stdlib.h"

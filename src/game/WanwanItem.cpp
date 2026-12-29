@@ -29,6 +29,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemMotionInline.h"
 #include "game/FloatStep.h"
+#include "game/ItemHitVoice.h"
 
 /* Defined below. */
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work);
@@ -289,12 +290,11 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, work->driver);
             /* fall through */
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, work->driver);
             }
             if (hit == ITEMCOLL_HIT) {
                 self->DispatchHit(0, 0, 0);
@@ -306,7 +306,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             }
             break;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(self));
+            Item_SayDeflected(self, work->driver);
             work->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
@@ -317,7 +317,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             work->timers[2] = 5;
             break;
         case ITEMCOLL_HELD:
-            RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
+            Item_SayHeld(self, work->driver);
             work->target = ItemTracker_GetTargetKart(self);
             Item_HitOff(self);
             Item_React(self, ITEM_REACT_TETHER);

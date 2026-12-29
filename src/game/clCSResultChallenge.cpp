@@ -27,16 +27,15 @@
 #include "game/StrPcbDevice.h"
 #include "game/CoinMilage.h"
 #include "game/Debug.h"
-#include "game/types/clCSResultChallenge.h"
+#include "game/clCSResultChallenge.h"
 #include "game/types/TextManager.h"
 #include "game/types/HudResSet.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/clResultTask.h"
 #include "game/types/clCSModel.h"
 #include "game/types/ConfettiField.h"
-#include "game/types/clCpop.h"
+#include "game/clCpop.h"
 #include "game/BootDispatcher.h"
-#include "game/clCSResultChallenge.h"
 
 struct HudResSet;
 

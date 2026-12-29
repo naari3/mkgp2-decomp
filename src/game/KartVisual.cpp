@@ -27,16 +27,15 @@ struct clCarObject *GetPlayerCarBySlot(int slot);
 #include "game/types/math_fns.h"
 
 #include "game/types/Vec.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemGroundProbe.h"
 #include "game/DrawEffectPool.h"
-#include "game/clNormal3D.h"
 #include "game/types/KartVisual.h"
 #include "game/Item.h"
 #include "game/StrPcbDevice.h"
-#include "game/types/clDrawManager.h"
+#include "game/clDrawManager.h"
 #include "game/types/teSingleton.h"
 #include "game/KartItem.h"
 

@@ -4,7 +4,7 @@
 #include "game/sprite/Sprite.h"
 #include "game/types/InputManager.h"
 #include "game/SpriteBrowser.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/BootDispatcher.h"
 
 /* The number of sprite animations the viewer steps through. */

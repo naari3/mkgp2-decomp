@@ -30,6 +30,7 @@
 #include "game/ItemDispose.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 
 /* Rally-X (ITEM_RARRY_X, it_s_03_rarry_x.dat): held until used, then
  * the kart lets out a smoke screen three times, 30 frames apart
@@ -169,15 +170,14 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, w->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, w->driver);
             }
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
+                Item_SayDeflected(self, w->driver);
             }
             Item_StrikeAndEnd(self, hit, &w->target);
             Item_React(self, ITEM_REACT_HIT_KART);

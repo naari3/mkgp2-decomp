@@ -6,11 +6,10 @@
  */
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
 
 #include "game/types/clKPCandle.h"
-#include "game/clNormal3D.h"
 #include "game/Debug.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"

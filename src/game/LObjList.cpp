@@ -1,10 +1,8 @@
 /* LObjList, 0x80076370..0x8007660C: a scene archive's lights. */
 #include "game/LObjList.h"
 #include "game/types/hsd_desc.h"
-#include "game/types/LObjList.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clRom.h"
-#include "game/types/clRom.h"
 #include "game/types/operator_new.h"
 #include "sysdolphin/baselib/archive.h"
 extern "C" {

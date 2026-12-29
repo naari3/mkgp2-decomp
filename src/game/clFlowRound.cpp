@@ -10,14 +10,13 @@
 #include "game/MenuInputReset.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 
 #include "game/types/size_t.h"
 #include "game/types/clMenuInput.h"
 
 #include "game/types/ResCtrl.h"
 
-#include "game/types/Sprite.h"
 
 struct SprFlag {
     Sprite *spr;

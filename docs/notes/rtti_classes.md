@@ -2136,7 +2136,7 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
 `PhysicsState_*Collision*.cpp`, `KartPhysics_*.cpp`, `AI_CalcRivalAvoidance.cpp`,
 `EnemyRun_BaseInit (now `clEnemyRunInterface::clEnemyRunInterface`).cpp`, the Type1/Type2 units and the old hand-written
 destructors) and `autodata/data_804E4BFC.c`, `sdata_806CFFE8.c`; the headers
-`types/clEnemyRunInterface.h`, `PathOwner.h`, `PathUserHolder.h`,
+`game/clEnemyRunInterface.h`, `PathOwner.h`, `PathUserHolder.h`,
 `PathUser.h` went with them. Real classes: `clEnemyRunInterface` (the
 0x198-byte enemy-run state, `VHolder<PathFollower>` at +4, virtual dtor,
 virtual `CalcSteering`) and its two steering variants `clEnemyRunType1` /
@@ -2791,7 +2791,7 @@ pieces 0x806D02F8..0308, 0x804EC808..0828 and 0x803C2DA8..2E4C are one TU,
 blob follows the address order, so the definitions run in reverse address
 order and no `extab_order`/`text_order` entry is needed.
 
-- The real classes are in `game/types/clFloatCntScheduler.h`:
+- The real classes are in `game/clFloatCntScheduler.h`:
   `clCntSchedulerInterface` (inline ctor and virtual dtor, pure `Done`/`Update`,
   `bool loop`) and `clFloatCntScheduler` (`head`, `cur`, `VHolder<Tween>
   tween`; inline dtor; `Done`/`Update` out of line, so the vtable 0x804EC814,
@@ -3104,7 +3104,7 @@ says the file is `extlib.cpp`, so the seven units became
 ### clTestMode (landed 2026-12-01)
 
 The service menu (`ServiceMenu_Page.c` part of `game/CardCreate_Page.cpp`)
-is `class clTestMode : public clJobRunner` (`game/types/clJobRunner.h`):
+is `class clTestMode : public clJobRunner` (`game/clJobRunner.h`):
 `Draw`, `Update` and the destructor are members (they were three
 `extern "C"` functions, the destructor storing the vptr and calling
 `__dt__11clJobRunnerFv` by hand), the constructor was already one.

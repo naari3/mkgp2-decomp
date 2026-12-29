@@ -4,9 +4,8 @@
  * (CardReward_GetPicked, _GetItem). */
 #include "game/PlayerDataCard.h"
 #include "game/GameIds.h"
-#include "game/types/PlayerData.h"
-#include "game/SpriteGroupCreate.h"
 #include "game/PlayerData.h"
+#include "game/SpriteGroupCreate.h"
 #include "game/Rand.h"
 #include "game/WrapInRange.h"
 #include "game/CardReward.h"

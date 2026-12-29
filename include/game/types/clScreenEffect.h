@@ -54,7 +54,7 @@ struct TransitionQuadInit : TransitionQuad {
     TransitionQuadInit() { active = 0; }
     ~TransitionQuadInit() {}
 };
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/HSD_JObj.h"
 #include "game/TransitionEffectMembers.h"
 #include "game/types/GXStateSaver.h"

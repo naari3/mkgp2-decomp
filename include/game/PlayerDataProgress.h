@@ -3,7 +3,7 @@
 
 #include "game/GameIds.h"
 #include "game/types/RoundResult.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 
 /* The course globals and CupRank, the player's rank in a cup and cc class;
  * a challenge cup (9..16) reads the slot of its cup (1..8). */

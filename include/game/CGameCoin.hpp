@@ -8,7 +8,7 @@
  * first names it (clCGameDK.cpp: -inline deferred, -sym on).
  *
  * The including unit declares the model functions, includes
- * types/ShotVec.h (and defines ShotVec::Zero) and types/clNormal3D.h
+ * types/ShotVec.h (and defines ShotVec::Zero) and game/clNormal3D.h
  * first. */
 #include "game/DegToRad.h"
 #include "game/types/clCGameCoinBase.h"

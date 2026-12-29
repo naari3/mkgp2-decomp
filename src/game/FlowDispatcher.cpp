@@ -21,7 +21,7 @@ extern const char g_emptyLabel[4];
  * own address, not through the section base the literals use, and it lies
  * ahead of the literals of functions generated before the constructor. */
 #include "game/speed_curves.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/Metrics.h"
 #include "game/Profiler.h"
 #include "game/clRom.h"

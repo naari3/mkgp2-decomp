@@ -31,6 +31,7 @@
 #include "game/ShellPile.h"
 #include "game/ItemTicks.h"
 #include "game/ItemChaseInline.h"
+#include "game/ItemHitVoice.h"
 
 /* Defined below. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
@@ -143,11 +144,10 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, w->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, w->driver);
             }
             if (hit == ITEMCOLL_HIT) {
                 self->DispatchHit(0, 0, 0);
@@ -155,7 +155,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
+            Item_SayDeflected(self, w->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             ItemTracker_SetTrackPhase(self, 0);

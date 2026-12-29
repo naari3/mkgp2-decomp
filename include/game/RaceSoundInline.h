@@ -1,7 +1,6 @@
 #ifndef GAME_RACESOUNDINLINE_H
 #define GAME_RACESOUNDINLINE_H
 
-#include "game/types/RaceSound.h"
 #include "game/RaceSound.h"
 
 /* The race's sounds, in their own header so that only their users carry the

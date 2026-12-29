@@ -28,6 +28,7 @@
 #include "game/DrawEffectSmokeFx.h"
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
+#include "game/ItemHitVoice.h"
 
 /* The items that are only an effect and a hit area: the explosions
  * (ITEM_BOMB_EXPLOSION, which hits every kart in its radius for one frame,
@@ -152,15 +153,14 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, w->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, w->driver);
             }
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
+                Item_SayDeflected(self, w->driver);
             }
         case ITEMCOLL_HELD:
             Item_StrikeAndEnd(self, hit, &w->target);

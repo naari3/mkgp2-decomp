@@ -9,8 +9,7 @@
 #include <dolphin/os/OSTime.h>
 #include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/types/clNormal3D.h"
-#include "game/types/NokoNoko.h"
+#include "game/clNormal3D.h"
 #include "game/types/math_fns.h"
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"
@@ -18,7 +17,6 @@
 #include <dolphin/mtx.h>
 #include "game/Terrain.h"
 #include "game/Cull_SphereInFrustum.h"
-#include "game/clNormal3D.h"
 #include "game/DrawEffectPool.h"
 #include "game/ServiceButton.h"
 #include "game/types/operator_new.h"

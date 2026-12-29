@@ -147,7 +147,8 @@ u32 AmCoin_CanStart(u32 slot, u32 game) {
     return ret;
 }
 
-/* Queues a status for AmCoin_PopEvent (dropped when the 16 places are full). */
+/* Queues a status (2 a new credit, 1 coins only) in the status queue, which
+ * nothing in this game reads; dropped when the 16 places are full. */
 static inline void PushStatus(OSSemaphore* sem, u32 status) {
     StatusQueue* q = &Coin.status;
 
@@ -179,8 +180,8 @@ static inline u32 AddService(CoinConfig* cfg, u32 slot, u32 n) {
 }
 
 /* Adds n service credits to slot, up to serviceMax services and creditMax
- * credits. With separate slots and a shared service count, every slot gets
- * them and slot 0 keeps the count. Returns the credits added and queues
+ * credits. With separate slots and servicePerSlot 0, every slot gets them
+ * and slot 0 keeps the one count. Returns the credits added and queues
  * status 2 if any. */
 u32 AmCoin_AddService(u32 slot, u32 n) {
     CoinConfig* cfg = &Coin.cfg;
@@ -192,7 +193,7 @@ u32 AmCoin_AddService(u32 slot, u32 n) {
 
     OSWaitSemaphore(sem);
     if (Coin.cfg.freePlay != 1) {
-        if (cfg->separate == 1 && cfg->commonService == 0) {
+        if (cfg->separate == 1 && cfg->servicePerSlot == 0) {
             for (slot = 0; slot < cfg->numPlayers; slot++) {
                 s = &Coin.slot[slot];
                 prev = s->credit;
@@ -258,7 +259,7 @@ s32 AmCoin_InsertCoins(u32 slot, u32 coins) {
             s->credit = cfg->creditMax;
             s->coin = 0;
         }
-        if (cfg->separate == 1 && cfg->commonService == 0) {
+        if (cfg->separate == 1 && cfg->servicePerSlot == 0) {
             Coin.slot[0].service = 0;
         } else {
             s->service = 0;
@@ -360,7 +361,8 @@ static inline void AddCoinStats(u32 buttons, u32 idx, s32 coins, s32 credits) {
  * (12-bit, up to 4) and credit the difference; when a counter reaches a
  * multiple of 0x1000, event 1 has acLib take that off the board's counter. Chute 0 takes coin switch
  * pulses (bits 0-3 of buttons, on release) and sends them out again as
- * coin meter pulses, one every 13 frames (event 2). On every chute a
+ * coin meter pulses, one every 13 frames (event 2, which acLib takes and
+ * drops). On every chute a
  * service switch (bits 4-7) held 7 frames gives one service credit. Bit 31
  * of buttons keeps the coins out of the bookkeeping stats. */
 s32 AmCoin_UpdateChute(u32 chute, s32 n, u16* counters, u32 buttons) {
@@ -404,7 +406,7 @@ s32 AmCoin_UpdateChute(u32 chute, s32 n, u16* counters, u32 buttons) {
                 slot = AmCoin_ChuteToSlot(chute, i);
                 added = AmCoin_InsertCoins(slot, GetCoinMul(i));
                 AddCoinStats(buttons, i, 1, added);
-                if (st->cfg.serviceSplit == 0) {
+                if (st->cfg.meterPerInput == 0) {
                     c->count[0]++;
                 } else {
                     c->count[i]++;
@@ -615,10 +617,10 @@ BOOL AmCoin_ValidateConfig(CoinConfig* cfg) {
     if (separate > 1) {
         return FALSE;
     }
-    if (cfg->commonService > 1) {
+    if (cfg->servicePerSlot > 1) {
         return FALSE;
     }
-    if (cfg->serviceSplit > 1) {
+    if (cfg->meterPerInput > 1) {
         return FALSE;
     }
     setting = cfg->coinSetting;
@@ -752,11 +754,11 @@ s32 AmCoin_ApplyConfigBytes(CoinConfig* dst, u8* src) {
     }
     flags >>= 2;
     if (flags & 2) {
-        tmp.commonService = flags & 1;
+        tmp.servicePerSlot = flags & 1;
     }
     flags >>= 2;
     if (flags & 2) {
-        tmp.serviceSplit = flags & 1;
+        tmp.meterPerInput = flags & 1;
     }
     tmp.coinSetting = src[3];
     if (tmp.coinSetting == 10) {

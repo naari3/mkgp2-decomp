@@ -9,18 +9,17 @@
  * think box classes below; the sizes follow from ThinkBox_Create's new
  * (GrandPrix 0x30, the others 0x14).
  */
-#include "game/types/PathManager.h"
+#include "game/PathManager.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/KartItem.h"
 #include "game/types/KartTuningEntry.h"
 #include "game/types/size_t.h"
 #include "game/types/AIPairRecord.h"
-#include "game/types/AIItemSlot.h"
+#include "game/AIItemSlot.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/types/operator_new.h"
-#include "game/AIItemSlot.h"
 #include "game/PathCursor.h"
 #include "game/types/clEnemyThink.h"
 #include "game/types/AISystem.h"

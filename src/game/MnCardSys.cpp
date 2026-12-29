@@ -7,8 +7,7 @@
  */
 
 #include "game/FlowScene.h"
-#include "game/types/PlayerData.h"
-#include "game/types/clCardErrCheck.h"
+#include "game/PlayerData.h"
 #include "game/clCardErrCheck.h"
 #include "game/types/clMnCardClasses.h"
 #include "game/Debug.h"

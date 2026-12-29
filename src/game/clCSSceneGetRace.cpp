@@ -23,7 +23,7 @@ extern "C++" {
 
 #include "game/types/clMenuInput.h"
 
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 
 #include "game/types/SpritePairOwner.h"
 

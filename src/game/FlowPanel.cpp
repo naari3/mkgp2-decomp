@@ -17,7 +17,7 @@
 #include "game/TextRenderer_Draw.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/TextManager.h"
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 #include "game/types/size_t.h"
 #include "game/types/ResCtrl.h"
 #include "game/TitleNameHud.h"

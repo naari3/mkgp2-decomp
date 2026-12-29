@@ -30,6 +30,7 @@
 #include "game/DrawEffectCallbacks.h"
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 
 /* Held and thrown tornadoes keep TORNADO_CHILDREN child sprites in the
  * common child slot and the two slots that follow it. */
@@ -349,8 +350,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
         self->FadeIn(0.1f);
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, work->driver);
             self->DispatchHit(0, 0, 0);
             child = ItemObject_AllocFromPool(Item_Tornado_HomingChildTick);
             if (child != 0) {
@@ -360,19 +360,19 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(self));
+            Item_SayDeflected(self, work->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[2] = 5;
             break;
         case ITEMCOLL_HELD:
-            RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
+            Item_SayHeld(self, work->driver);
             work->target = ItemTracker_GetTargetKart(self);
             Item_HitOffAndReact(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_BLOCKED:
-            RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
+            Item_SayBlocked(self, work->driver);
             /* fall through */
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);

@@ -4,7 +4,7 @@
  * sShellHitFrames. INPUT_CANCEL skips it. */
 #include "game/GameIds.h"
 #include "game/DemoKartScene.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"

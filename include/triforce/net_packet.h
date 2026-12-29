@@ -17,9 +17,17 @@ typedef struct NetPacket {
  * board) instead of the first. */
 #define NET_FIND_REVERSE 0x80000000
 
+/* NetDev.flags, which the masks are matched against. Bit 2 (4) is set only
+ * for media board 0x21; what it means is not known. */
+#define NET_DEV_READY 1   /* Net_SetupDevice is done */
+#define NET_DEV_GREETED 2 /* the board's first packet (0x180) has come */
+#define NET_DEV_SOCKETS 8 /* has the socket and link tables (0x21, 0xA9) */
+
 /* Socket commands of the media board: the number each acXxx wrapper stores
  * in its socket's cmd, and the high byte of the NetSock_XxxRequest packet's
- * request code (low byte 4). */
+ * request code (low byte 4). The board reads the 16-bit code little-endian,
+ * so (cmd << 8) | 4 arrives as 0x400 + cmd: Dolphin's GC-AM log names
+ * 0x401 Accept up to 0x415 ModifyMyIPaddr in this order. */
 enum NetSockCommand {
     NETSOCK_ACCEPT = 1,
     NETSOCK_BIND = 2,

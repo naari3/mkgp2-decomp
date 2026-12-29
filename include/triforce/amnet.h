@@ -26,7 +26,7 @@ s32 NetChan_Free(u8 id);
 u8 NetChan_Alloc(void);
 s32 NetChan_Send(u8 id);
 u32 Net_GetTimeout(void);
-s32 Net_SetCallback(u32 idx, void* cb);
+s32 Net_SetSharedBlock(u32 idx, void* block);
 s32 (*Net_SetSendHook(s32 (*hook)(u8 ch)))(u8 ch);
 void* Net_SetIrqHook(void* hook);
 s32 Net_SetBase(s32 idx, u32 base);

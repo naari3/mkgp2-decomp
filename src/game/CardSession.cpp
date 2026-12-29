@@ -5,7 +5,7 @@
  */
 
 #include "game/CardSession.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/Sci2CardRW.h"
 
 extern "C" {

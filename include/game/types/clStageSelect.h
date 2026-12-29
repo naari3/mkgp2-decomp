@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLSTAGESELECT_H
 #define GAME_TYPES_CLSTAGESELECT_H
 
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "dolphin/demo/DEMOPuts.h"
 
 /* One of the three game modes of main.cpp, which includes

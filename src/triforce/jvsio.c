@@ -56,10 +56,10 @@ void JvsIo_Init(void) {
     tx.serial[0] = 0;
     tx.statusHi = 0xFF;
     tx.statusLo = 1;
-    tx.jvsVerLo = 0;
-    tx.jvsVerHi = 0;
-    tx.jvsCmdVerLo = 0;
-    tx.jvsCmdVerHi = 0;
+    tx.firmVerLo = 0;
+    tx.firmVerHi = 0;
+    tx.fpgaVerLo = 0;
+    tx.fpgaVerHi = 0;
     tx.boardInfoCode = 0;
     tx.boardInfo[15] = 0;
     tx.boardInfo[14] = 0;
@@ -223,9 +223,10 @@ static inline BOOL BaseReq_Query(u8 command) {
     return FALSE;
 }
 
-/* Commands 0x16, 0x15, 0x14, 0x11, 0x10 ask for the command version,
- * firmware version, the 4 analog values, the serial and the status. */
-BOOL BaseReq_GetCmdVersion(void) {
+/* Commands 0x16, 0x15, 0x14, 0x11, 0x10 ask for the FPGA version, the
+ * firmware version, 4 words (read as analog values; nothing uses them), the
+ * serial and the status. */
+BOOL BaseReq_GetFpgaVersion(void) {
     return BaseReq_Query(0x16);
 }
 
@@ -248,7 +249,8 @@ BOOL BaseReq_Cmd12(u8 v) {
     return FALSE;
 }
 
-/* Command 0x1F: board info for code v (the reply fills boardInfo). */
+/* Command 0x1F: board info for code v (the reply fills boardInfo). Like
+ * 0x21 it gives a wrong length: 0, for the 4 bytes of v that follow. */
 BOOL BaseReq_GetBoardInfo(u32 v) {
     if (tx.len < 0x7A) {
         PUT(0x1F);
@@ -411,9 +413,9 @@ void JvsRx_DecodeReplies(void) {
             tx.analog[2] = (tx.packet[i][6] << 8) | tx.packet[i][7];
             tx.analog[3] = (tx.packet[i][8] << 8) | tx.packet[i][9]; break;
         case 0x15:
-            tx.jvsVerHi = tx.packet[i][2]; tx.jvsVerLo = tx.packet[i][3]; break;
+            tx.firmVerHi = tx.packet[i][2]; tx.firmVerLo = tx.packet[i][3]; break;
         case 0x16:
-            tx.jvsCmdVerHi = tx.packet[i][2]; tx.jvsCmdVerLo = tx.packet[i][3]; break;
+            tx.fpgaVerHi = tx.packet[i][2]; tx.fpgaVerLo = tx.packet[i][3]; break;
         case 0x1F:
             tx.boardInfoCode = (tx.packet[i][2] << 24) | (tx.packet[i][3] << 16) |
                         (tx.packet[i][4] << 8) | tx.packet[i][5];
@@ -447,6 +449,8 @@ void JvsRx_DecodeReplies(void) {
             if ((command & 0xE0) != 0x40) break;
             packetLength = packet->length;
             lengthPtr = &packet->length;
+            /* An empty reply marks status[node] with node left from the previous
+             * packet (or never set), not this packet's node (original_bugs.md). */
             if (packetLength != 0) { node = command & 0x1F; bank = cmd.cur[node]; }
             else status[node] = 1;
             if (packetLength == 0) break;
@@ -473,6 +477,9 @@ void JvsRx_DecodeReplies(void) {
                     if (cmd.req[bank][node].rlen[replyIndex] & 0x80) {
                         while (count <= cmd.req[bank][node].response[0] && cmd.req[bank][node].response[count] != 0) count -= (s8)cmd.req[bank][node].rlen[replyIndex];
                         count++;
+                    /* A reply with report 2 (parameter error) is only its report
+                     * byte, but the test reads rlen[count], indexed by the byte
+                     * offset, not rlen[replyIndex] (original_bugs.md). */
                     } else if (cmd.req[bank][node].rlen[count] != 0 && cmd.req[bank][node].response[count] == 2) count++;
                     else count += cmd.req[bank][node].rlen[replyIndex];
                 }

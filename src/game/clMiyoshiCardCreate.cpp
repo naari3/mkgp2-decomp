@@ -1,15 +1,15 @@
 #include "game/InputButtons.h"
 #include "game/types/operator_new.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/types/clInputInterface.h"
 /* clMiyoshi (0x80061054..0x8006178C): a debug job that writes a made-up card.
  * A menu picks the character, the clears of each class, used / gold /
  * location-test flags, the wins, the mileage and the items; its last row
  * builds g_playerData from them (Construct) and saves it to the card. Also
  * the card command and test-word name tables. */
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/size_t.h"
-#include "game/types/DisplayContext.h"
+#include "game/DisplayContext.h"
 #include "game/Sci2CardRW.h"
 #include "game/DebugCardNames.h"
 extern "C" {
@@ -77,7 +77,6 @@ public:
     virtual void Draw();
     virtual ~clMiyoshi();
 };
-#include "game/DisplayContext.h"
 #include "game/CardSave_Tick.h"
 #include "game/InputMgr.h"
 #include "game/WrapInRange.h"

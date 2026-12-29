@@ -14,7 +14,7 @@
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
 #include "game/clEnemyRunInterface.h"
-#include "game/types/clLineManager.h"
+#include "game/clLineManager.h"
 #include "game/MathLib.h"
 #include "game/types/clEnemyThink.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -36,11 +36,10 @@
 #include "game/types/Vec.h"
 #include "game/types/AIPairRecord.h"
 #include "game/types/PathEntry.h"
-#include "game/types/PathCursor.h"
+#include "game/PathCursor.h"
 #include <stddef.h>
 #include "game/types/math_fns.h"
 
-#include "game/types/clEnemyRunInterface.h"
 #include "game/clGame.h"
 #include "game/clEnemyParam.h"
 #include "game/types/RivalPatternEntry.h"
@@ -62,7 +61,6 @@
 /* The free functions of this TU that call each other, with their real
  * parameter types, and the path helpers that two parts read through
  * different views. */
-#include "game/PathCursor.h"
 #include "game/MathInline.h"
 #include "game/DegToRad.h"
 extern "C" {
@@ -225,7 +223,6 @@ void clEnemyRunInterface::UpdateSmoothing() {
 /* Grounded AI movement. */
 
 #include "game/ThinkBoxCreate.h"
-#include "game/clLineManager.h"
 #include "game/EnemyParamAux.h"
 
 static void groundedAngle(float &a) {
@@ -557,7 +554,6 @@ void clEnemyRunInterface::GroundedMovement() {
 /* 0x801EE7F0..0x801EECD8 */
 #include "game/PathManager.h"
 #include <dolphin/mtx.h>
-#include "game/types/PathManager.h"
 /* The kart that AvoidRivals steers around, filled by FindRival. */
 struct RivalAvoidanceCandidate {
     int id;

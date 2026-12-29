@@ -7,7 +7,7 @@
 #include "game/types/KartDriver.h"
 #include "game/types/DListQuadInfo.h"
 #include "game/types/operator_new.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/HSD_DObj.h"
 #include "game/types/HSD_PObj.h"
 #include "game/types/ZoneVolume.h"

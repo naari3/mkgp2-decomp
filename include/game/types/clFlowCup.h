@@ -3,7 +3,7 @@
 
 /* The cup select flow (game/clFlowCup.cpp; TickSlot animates its
  * cup icons, RefreshUnlocks refreshes the rounds). */
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 #include "game/types/clFlowProcess.h"
 #include "game/types/FlowTileState.h"
 

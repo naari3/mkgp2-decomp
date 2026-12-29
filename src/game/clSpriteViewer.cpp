@@ -8,7 +8,7 @@
 #include "game/types/InputManager.h"
 #include "game/ResourceTable.h"
 #include "game/SpriteBrowser.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/BootDispatcher.h"
 
 /* Parameter list handed to the sprite (one value, -1 terminated); Update and

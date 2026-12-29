@@ -12,7 +12,7 @@
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/SoundIds.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"

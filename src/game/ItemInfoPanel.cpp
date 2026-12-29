@@ -5,7 +5,6 @@
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/types/SpriteAnimSample.h"
-#include "game/types/Sprite.h"
 #include "game/types/ItemInfoPanel.h"
 #include "game/ItemTables.h"
 #include "game/ColorPack.h"

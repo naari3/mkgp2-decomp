@@ -33,6 +33,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
+#include "game/ItemHitVoice.h"
 
 extern unsigned char g_bananaTripleModelIndex[6];
 extern const char g_bananaHitJointName[];
@@ -320,14 +321,14 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             if (result == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, w->driver);
             }
             /* fallthrough */
         case ITEMCOLL_DEFLECTED:
             if (result == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
+                Item_SayDeflected(self, w->driver);
             }
-            RaceVoice_OnItemHeld(w->driver, ItemTracker_GetTargetKart(self));
+            Item_SayHeld(self, w->driver);
             if (self->subStep != BANANA_ON_GROUND && result == ITEMCOLL_DEFLECTED) {
                 w->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),

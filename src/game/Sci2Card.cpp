@@ -1,11 +1,11 @@
-#include "game/types/Sci2Card.h"
+#include "game/Sci2Card.h"
 #include "libc/string.h"
 /*
  * Sci2Card: Triforce SCI2 (RS232C port #2) card reader link,
  * 0x8007660C..0x80077E24: the constructor, the packet builder, the
  * singleton, Tick (the link state machine), then the command senders and
  * the reply tests. The method names are guesses; the senders are named after
- * how the game uses each command (the list in types/Sci2Card.h).
+ * how the game uses each command (the list in game/Sci2Card.h).
  * The file is built -use_lmw_stmw on (SendCmdPrintLine and
  * SendTrackData save five or more registers with stmw; the other functions
  * save four or fewer and get single stores either way).

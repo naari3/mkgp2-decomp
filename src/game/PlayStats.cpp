@@ -1,4 +1,4 @@
-/* Operator play statistics (types/PlayStats.h), 0x8008CB3C..0x8008E3E0: the
+/* Operator play statistics (game/PlayStats.h), 0x8008CB3C..0x8008E3E0: the
  * play session clock, the coin, card and play counters, the milestone counters
  * and the totals added up after each race. g_playStats is the working copy of
  * g_backupData.stats. A counter saturates at 99999999 (PLAYSTATS_MAX), the
@@ -6,9 +6,8 @@
  * reverse of their address order (-inline deferred). */
 #include "game/PlayStats.h"
 #include "game/PCBCheck.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/GameIds.h"
-#include "game/types/PlayStats.h"
 #include "game/types/BackupData.h"
 #include "game/clGame.h"
 #include "game/OperationClockState.h"

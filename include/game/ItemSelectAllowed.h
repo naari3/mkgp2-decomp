@@ -10,14 +10,13 @@ unsigned char IsItemSelectAllowed(void);
 
 }
 
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/GameIds.h"
 #include "game/Debug.h"
 
 /* The original rodata block combines eight cups, four rounds, three slots,
  * the default slot IDs, and two diagnostic format strings. */
 #include "game/clGame.h"
-#include "game/PlayerData.h"
 
 /* The rounds whose items the player picks with a card in (the debug string
  * calls it IsItemSelect): every fourth round, the Koopa cup, and the first

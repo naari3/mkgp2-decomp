@@ -5,7 +5,6 @@
 #include "game/types/SceneLightEntry.h"
 #include "game/types/SceneLightSlot.h"
 #include "game/clRom.h"
-#include "game/types/clRom.h"
 #include "game/TransparentDraw.h"
 #include "sysdolphin/baselib/archive.h"
 

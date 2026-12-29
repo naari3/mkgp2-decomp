@@ -4,7 +4,7 @@
 /* One of the debug menu's 500 animated sprites (g_dbgParticles).
  * 0x100 bytes. The constructor is defined in DbgMenu.cpp; the array and
  * its static initializer are DbgScene_InitAnimSlotArray.cpp's. */
-#include "game/types/AnimState.h"
+#include "game/AnimState.h"
 
 struct AnimEntry;
 struct Particle {

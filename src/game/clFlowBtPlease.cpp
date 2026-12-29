@@ -18,7 +18,7 @@
 #include "game/Scene3D.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/PcbLinkSlot.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/FlowScene.h"
 #include "dolphin/mtx.h"
 
@@ -43,7 +43,6 @@ struct RankingPlacement {
 #include "game/FaceEffect.h"
 #include "game/LObjList.h"
 #include "game/types/clCamera.h"
-#include "game/types/LObjList.h"
 #include "game/types/clMenuNode.h"
 #include "game/types/TextManager.h"
 #include "game/types/clFlowBtPlease.h"

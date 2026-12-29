@@ -3,10 +3,9 @@
  * clNormal3D is the C++ class; it is declared before the C part so the C
  * headers see the same tag. */
 #include "game/DegToRad.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/AnimState.h"
 #include "game/JointByName.h"
-#include "game/clNormal3D.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ScopedTimer.h"

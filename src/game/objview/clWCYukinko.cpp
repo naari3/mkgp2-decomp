@@ -15,14 +15,13 @@
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/operator_new.h"
 struct HSD_DObj;
 #include "game/types/GXChannel.h"
 #include "game/types/clWCYukinko.h"
 #include "game/clGame.h"
-#include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 #include <dolphin/mtx.h>
 #include "game/Cull_SphereInFrustum.h"

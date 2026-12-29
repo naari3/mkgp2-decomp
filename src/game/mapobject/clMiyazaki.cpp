@@ -12,7 +12,7 @@
 #include "game/types/InputManager.h"
 #include "game/GameIds.h"
 #include "game/FlowScene.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "dolphin/dvd.h"
 
 #include "game/types/Vec.h"
@@ -22,7 +22,7 @@
 #include "game/types/clButtonLamp.h"
 #include "game/clCSSceneAttract.h"
 #include "sysdolphin/baselib/state.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 /* No key function, as in the original: the weak table's type name
  * ("clSceneInterface") is the last string of this unit. */
 #include "game/types/clSceneInterface.h"
@@ -45,7 +45,7 @@
 
 #include "libc/stdio.h"
 #include "game/types/operator_new.h"
-#include "game/types/clMnSystem.h"
+#include "game/clMnSystem.h"
 #include "game/clMnLabel.h"
 #include "game/SpriteHandle.h"
 #include "game/types/clCamera.h"

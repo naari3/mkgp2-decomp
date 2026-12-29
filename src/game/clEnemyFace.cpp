@@ -6,7 +6,7 @@
 #include "game/types/clEnemyFace.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCamera.h"
-#include "game/types/PathManager.h"
+#include "game/PathManager.h"
 #include "game/GameIds.h"
 
 clEFace3D::~clEFace3D() { delete model; }

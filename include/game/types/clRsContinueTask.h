@@ -7,7 +7,7 @@
 #include "game/ItemDisplay.h"
 #include "game/ChoicePanel.h"
 #include "game/FlowScene.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/RoundResult.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/SpritePairOwner.h"

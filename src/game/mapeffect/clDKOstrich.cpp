@@ -13,7 +13,7 @@
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/types/clMapEffectParts.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/Vec.h"
 
 /* The part of HSD_JObj this unit touches. */
@@ -26,7 +26,6 @@
 #include "game/clGame.h"
 #include <dolphin/mtx.h>
 #include "game/Debug.h"
-#include "game/clNormal3D.h"
 #include "game/types/operator_new.h"
 #include "game/types/clDKOstrich.h"
 #include "game/speed_curves.h"

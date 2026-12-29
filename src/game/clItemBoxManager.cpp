@@ -8,12 +8,10 @@
  * copy is what places the two list destructors behind ~clItemBoxManager. */
 #include "game/clItemBoxManager.h"
 #include "game/mapeffect/clItemboxCheck.h"
-#include "game/types/clItemBox.h"
+#include "game/clItemBox.h"
 #include "game/types/SpawnRow.h"
 #include "game/types/size_t.h"
-#include "game/clItemBox.h"
 #include "game/types/ScopedTimer.h"
-#include "game/types/clItemBoxManager.h"
 #include "game/types/Vec3c.h"
 #include <list>
 

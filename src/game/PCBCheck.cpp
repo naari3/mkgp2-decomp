@@ -19,7 +19,7 @@
 #include "game/types/clInputInterface.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/CommRing.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/PcbListener.h"
 #include "game/DisplayContext.h"
 #include "game/types/BackupData.h"

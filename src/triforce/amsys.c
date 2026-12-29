@@ -10,21 +10,22 @@
 
 #include "triforce/net_packet.h"
 
+/* amcoin's CoinSlot (coin_config.h). */
 typedef struct AmCoinSlot {
     /* 0x0 */ u32 credits;
-    /* 0x4 */ u32 bonus;
-    /* 0x8 */ u32 pad8;
-    /* 0xC */ u16 total;
-    /* 0xE */ u16 service;
+    /* 0x4 */ u32 coins;     /* coins toward the next credit */
+    /* 0x8 */ u32 perCredit;
+    /* 0xC */ u16 bonus;     /* coins toward the next bonus coin */
+    /* 0xE */ u16 service;   /* service credits given */
 } AmCoinSlot;
 
 typedef struct AmOutputCfg {
     /* 0x0 */ u8 type;
-    /* 0x1 */ u8 a;
-    /* 0x2 */ u8 b;
-    /* 0x3 */ u8 c;
-    /* 0x4 */ u8 d;
-    /* 0x5 */ u8 e;
+    /* 0x1 */ u8 reg1; /* AmJvs_Update writes these to baseboard output */
+    /* 0x2 */ u8 reg0; /* registers 1 (low 6 bits), 0, 7, 8 and 9 */
+    /* 0x3 */ u8 reg7;
+    /* 0x4 */ u8 reg8;
+    /* 0x5 */ u8 reg9;
     /* 0x6 */ u8 pad[10];
 } AmOutputCfg;
 
@@ -35,7 +36,7 @@ typedef struct AmBackup {
     /* 0x008 */ u8 gameId[8];
     /* 0x010 */ u8 coinCfg[0x20];
     /* 0x030 */ AmCoinSlot slot[4];
-    /* 0x070 */ u8 jvsCfg[0x40];
+    /* 0x070 */ u8 coinStats[0x40]; /* CoinStats */
     /* 0x0B0 */ AmOutputCfg outCfg;
     /* 0x0C0 */ u8 padC0[0x134];
 } AmBackup;
@@ -145,8 +146,8 @@ u32 AmSys_IsReady(void) {
 }
 
 /* Checks the saved baseboard output settings (they go to AmJvs_SetBaseOutput)
- * and clamps what is out of range: a and b 10-60, c-e 155-255, and b at most
- * 11220 divided by the largest of c-e. A setting of another type is replaced
+ * and clamps what is out of range: registers 1 and 0 to 10-60, 7-9 to
+ * 155-255, and register 0 to at most 11220 divided by the largest of 7-9. A setting of another type is replaced
  * by the default. FALSE if anything was changed. */
 BOOL AmSys_ValidateOutputCfg(AmOutputCfg* cfg) {
     BOOL ok = TRUE;
@@ -157,36 +158,36 @@ BOOL AmSys_ValidateOutputCfg(AmOutputCfg* cfg) {
     }
     switch (cfg->type) {
     case 0x20:
-        if (cfg->a < 10 || cfg->a > 60) {
-            cfg->a = CLAMP(cfg->a, 10, 60);
+        if (cfg->reg1 < 10 || cfg->reg1 > 60) {
+            cfg->reg1 = CLAMP(cfg->reg1, 10, 60);
             ok = FALSE;
         }
-        if (cfg->b < 10 || cfg->b > 60) {
-            cfg->b = CLAMP(cfg->b, 10, 60);
+        if (cfg->reg0 < 10 || cfg->reg0 > 60) {
+            cfg->reg0 = CLAMP(cfg->reg0, 10, 60);
             ok = FALSE;
         }
-        if (cfg->c < 155 || cfg->c > 255) {
-            cfg->c = CLAMP(cfg->c, 155, 255);
+        if (cfg->reg7 < 155 || cfg->reg7 > 255) {
+            cfg->reg7 = CLAMP(cfg->reg7, 155, 255);
             ok = FALSE;
         }
-        if (cfg->d < 155 || cfg->d > 255) {
-            cfg->d = CLAMP(cfg->d, 155, 255);
+        if (cfg->reg8 < 155 || cfg->reg8 > 255) {
+            cfg->reg8 = CLAMP(cfg->reg8, 155, 255);
             ok = FALSE;
         }
-        if (cfg->e < 155 || cfg->e > 255) {
-            cfg->e = CLAMP(cfg->e, 155, 255);
+        if (cfg->reg9 < 155 || cfg->reg9 > 255) {
+            cfg->reg9 = CLAMP(cfg->reg9, 155, 255);
             ok = FALSE;
         }
-        max = cfg->c;
-        if (max < cfg->d) {
-            max = cfg->d;
+        max = cfg->reg7;
+        if (max < cfg->reg8) {
+            max = cfg->reg8;
         }
-        if (max < cfg->e) {
-            max = cfg->e;
+        if (max < cfg->reg9) {
+            max = cfg->reg9;
         }
-        if (max * cfg->b > 0x2BD4) {
+        if (max * cfg->reg0 > 11220) {
             ok = FALSE;
-            cfg->b = 0x2BD4 / max;
+            cfg->reg0 = 11220 / max;
         }
         break;
     default:
@@ -300,6 +301,8 @@ s32 AmSys_Update(void) {
             if (++g_amSysNetWaitTicks < 60) {
                 break;
             }
+            /* Giving up clears netId before the reset below, so that resets
+             * device 0, which does not exist (original_bugs.md). */
             if (++g_amSysNetRetries >= 10) {
                 s->state = AMSYS_READY;
                 g_amSys.netId = 0;
@@ -341,7 +344,7 @@ s32 AmSys_SaveCoinBackup(void) {
         g_amSys.dirty = 1;
     }
     if (AmCoin_TakeDirty(2)) {
-        AmCoin_GetStats(bk->jvsCfg);
+        AmCoin_GetStats(bk->coinStats);
         g_amSys.dirty = 1;
     }
     if (g_amSys.dirty != 0) {
@@ -492,7 +495,7 @@ static inline void GetDate(u8* out) {
  * caller's coin options, starts the coin counter, the network and its
  * threads and the JVS chain, then fills the board info. Of opt.keep, bit 0
  * set clears each slot's credits, while bits 1-3 clear (when not set) the
- * bonus, total and service counts; this game never gets there, as its boot
+ * coins toward the next credit, the bonus count and the service count; this game never gets there, as its boot
  * code sets clearCoin. 2 backup, 3 network, 4 JVS failed. */
 s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     AmBackup* bk = &g_amBackup;
@@ -557,11 +560,11 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
                 g_amSys.dirty = 1;
             }
             if (~opt.keep & 2) {
-                bk->slot[i].bonus = 0;
+                bk->slot[i].coins = 0;
                 g_amSys.dirty = 1;
             }
             if (~opt.keep & 4) {
-                bk->slot[i].total = 0;
+                bk->slot[i].bonus = 0;
                 g_amSys.dirty = 1;
             }
             if (~opt.keep & 8) {
@@ -570,7 +573,7 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
             }
         }
     }
-    AmCoin_Init(bk->coinCfg, bk->slot, bk->jvsCfg);
+    AmCoin_Init(bk->coinCfg, bk->slot, bk->coinStats);
     if (AmCoin_TakeDirty(0)) {
         AmCoin_GetConfig(bk->coinCfg);
         g_amSys.dirty = 1;
@@ -580,7 +583,7 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
         g_amSys.dirty = 1;
     }
     if (AmCoin_TakeDirty(2)) {
-        AmCoin_GetStats(bk->jvsCfg);
+        AmCoin_GetStats(bk->coinStats);
         g_amSys.dirty = 1;
     }
     if (!AmSys_ValidateOutputCfg(&bk->outCfg)) {
@@ -593,9 +596,9 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     if (Net_Init(netArg) != 0) {
         return 3;
     }
-    Net_SetCallback(0, bk->jvsCfg);
+    Net_SetSharedBlock(0, bk->coinStats);
     info = &g_amSys.info;
-    Net_SetCallback(1, info);
+    Net_SetSharedBlock(1, info);
     AmSys_StartNetThreads();
     if (AmJvs_Init() != 0) {
         return 4;
@@ -603,12 +606,12 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     AmJvs_SetBaseOutput(&bk->outCfg);
     g_amSys.ready = 1;
     memcpy(info->region, bk->region, 2);
-    memcpy(info->jvsVer, Jvs_GetTxResultPtr() + 0x20, 2);
-    memcpy(info->jvsCmdVer, Jvs_GetTxResultPtr() + 0x22, 2);
+    memcpy(info->firmVer, Jvs_GetTxResultPtr() + JVSRES_FIRM_VER, 2);
+    memcpy(info->fpgaVer, Jvs_GetTxResultPtr() + JVSRES_FPGA_VER, 2);
     memcpy(info->gameId, bk->gameId, 8);
-    info->commVer = Jvs_GetTxResultPtr()[0x28];
-    info->boardId = *(u16*)(Jvs_GetTxResultPtr() + 0x2A);
-    memcpy(info->serial, Jvs_GetTxResultPtr() + 6, 0x10);
+    info->commVer = Jvs_GetTxResultPtr()[JVSRES_BOARD_INFO];
+    info->boardId = *(u16*)(Jvs_GetTxResultPtr() + JVSRES_BOARD_INFO + 2);
+    memcpy(info->serial, Jvs_GetTxResultPtr() + JVSRES_SERIAL, 0x10);
     if (info->serial[4] != '-') {
         for (i = 16; i > 4; i--) {
             info->serial[i] = info->serial[i - 1];

@@ -12,14 +12,13 @@
 #include "game/clGame.h"
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/clButtonLamp.h"
 /* Made from 18 units by tools/merge_tus.py (they held .text
  * 0x801B7EF8..0x801BA034). */
 /* ==== .bss pool: countdown sprites, used through the section anchor by FlowTimer_UpdateDigits and __ct__6clFlowFv ==== */
 /* defined in C++ mode: a C++ TU lays .bss out in definition order, a C TU in first-use order */
 #include "game/types/size_t.h"
-#include "game/types/Sprite.h"
 extern "C" {
 Sprite *g_flowTimerDigitSprites[3];
 Sprite *g_flowTimerRingSprites[4];
@@ -61,7 +60,7 @@ CourseSelectEntry g_courseSelectEntries[16] = {
     { CUP_RB, 1, 0, 0x1B4F, 0x1B4F, 0x1730 }
 };
 
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/types/clFlowProcess.h"
 /* The menu flow: owns the current menu scene (child) and the countdown,
  * coin and fade sprites shared by the menu screens. */
@@ -156,7 +155,7 @@ extern "C"{
 #include "game/types/clFlowRound.h"
 #include "game/clFlowCourse.h"
 #include "game/types/clFlowRoulette.h"
-#include "game/types/clFlowItem.h"
+#include "game/clFlowItem.h"
 #include "game/types/clFlowGpPlease.h"
 #include "game/types/clFlowTaPlease.h"
 #include "game/types/clFlowBtPlease.h"

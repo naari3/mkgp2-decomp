@@ -13,7 +13,6 @@
 #include "game/InputButtons.h"
 
 #include "game/JvsInput.h"
-#include "game/types/clInputJAMMA.h"
 
 #include "game/Debug.h"
 #include "game/types/operator_new.h"

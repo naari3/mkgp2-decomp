@@ -16,7 +16,7 @@
 #include "game/SpriteHandle.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/clGame.h"
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 #include "game/CSParts.h"
 #include "game/types/clCSPartsTARanking.h"
 #include "game/BootDispatcher.h"

@@ -19,13 +19,12 @@
 
 #include "game/types/HSD_JObj.h"
 
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 
 #include "game/types/operator_new.h"
 #include "game/types/KartTireFX.h"
 
 #include "sysdolphin/baselib/jobj.h"
-#include "game/clNormal3D.h"
 #include "game/JObjInline.h"
 extern "C" {
 /* Wheel scale per CharacterId on the shared cart_tire.dat (Mametchi's are

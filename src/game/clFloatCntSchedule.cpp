@@ -17,7 +17,7 @@
  * destructors (the constructor written in front of the destructor, deferred).
  */
 
-#include "game/types/clFloatCntScheduler.h"
+#include "game/clFloatCntScheduler.h"
 
 struct ScheduleOwner {
     std::auto_ptr<clFloatCntSchedule> key;

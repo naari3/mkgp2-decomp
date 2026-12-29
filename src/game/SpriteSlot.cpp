@@ -3,7 +3,7 @@
 #include "game/types/size_t.h"
 #include "game/GameIds.h"
 #include "game/MathLib.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/ItemModelTables.h"
@@ -11,7 +11,6 @@
 #include "game/types/Vec.h"
 #include "game/Item.h"
 #include "game/ItemObjectPool.h"
-#include "game/clNormal3D.h"
 #include <dolphin/mtx.h>
 #include "game/JObjInline.h"
 #include "game/KartItem.h"

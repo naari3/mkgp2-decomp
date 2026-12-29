@@ -1,35 +1,14 @@
-/*
- * bitpack: schema-driven bitstream packer.
+/* Packs named fields into a byte string, bit by bit (the card data). The
+ * schema lists each field's name, bits per slot and slot count; bitpack_init
+ * gives each its bit offset, and the fields follow one another from the top
+ * bit of dest[0]. options is the init's clear flag: with 1 the destination
+ * is zeroed. bitpack_write_field returns options != 0 and
+ * bitpack_read_field_by_name options != 1 (0 for a missing name or slot);
+ * the card code ignores both.
  *
- * Layout of the bitpack context (struct Bitpack, 0x18 bytes wide):
- *   0x00  void *schema      schema entry table, 0x10 bytes / entry
- *                            +0x00  name (const char *, compared with strcmp)
- *                            +0x04  bit-width per slot
- *                            +0x08  slot count
- *                            +0x0C  per-entry bit offset (filled by init)
- *   0x04  int   schema_count
- *   0x08  void *dest        output byte buffer
- *   0x0C  u8    return_one_on_success / "options" byte
- *   0x10  u32   total_bits  (init result)
- *   0x14  u32   total_bytes (init result, ceil(total_bits/8) + sign-bit)
- *
- * bitpack_read_field_by_name reads slot `index` of a named field.
- * The other four routines in this TU are:
- *   bitpack_write_field   - write a value into a named field by tag/index
- *   bitpack_get_used_bytes - accessor
- *   bitpack_get_used_bits  - accessor
- *   bitpack_init          - populate per-entry offsets, derive totals,
- *                            optionally zero the destination buffer
- *
- * bitpack_write_field is C: the tag lookup and the per-bit write loop are
- * static inline helpers (the inlined helper parameters give the target's
- * register assignment: entry r3 / dest r4 / value copy r11); the 6-GPR
- * save uses stmw (the unit is built with -use_lmw_stmw on).
- *
- * bitpack_init walks the schema by byte offset: the target's offset IV
- * (r8) is live before the parameter stores, which only an explicit offset
- * variable declared ahead of `bits`/`i` reproduces.
- */
+ * bitpack_write_field's helpers are inline so that their parameters give the
+ * target's registers (entry r3, dest r4, the value's copy r11); the unit is
+ * built with -use_lmw_stmw on. */
 
 #include "game/types/BitpackEntry.h"
 
@@ -84,6 +63,7 @@ static inline unsigned char bitpack_read_slot(Bitpack *ctx, int i, unsigned int 
     return 1;
 }
 
+/* Reads slot index of the named field into *out. */
 int bitpack_read_field_by_name(Bitpack *ctx, const char *name, unsigned int *out, int index)
 {
     int i;
@@ -95,7 +75,7 @@ int bitpack_read_field_by_name(Bitpack *ctx, const char *name, unsigned int *out
     if (!bitpack_read_slot(ctx, i, out, index)) {
         return 0;
     }
-    strcmp(name, "UPDATE");
+    strcmp(name, "UPDATE"); /* result unused */
     return ctx->options != 1;
 }
 
@@ -120,7 +100,7 @@ static inline void bitpack_put_bits(BitpackEntry *entry, unsigned char *dest, in
     }
 }
 
-/* --- C function: bitpack_write_field @ 0x80088A5C, size 0x14C --- */
+/* Writes value into slot index of the named field. */
 int bitpack_write_field(Bitpack *self, unsigned int value, const char *tag, int index) {
     int idx;
     BitpackEntry *entry;
@@ -141,23 +121,21 @@ int bitpack_write_field(Bitpack *self, unsigned int value, const char *tag, int 
     return 1;
 }
 
-/* --- C function: bitpack_get_used_bytes @ 0x80088BA8 (leaf accessor) --- */
+/* The packed size in bytes: total_bits / 8, plus 1 for any bits at all
+ * (a whole extra byte when total_bits is a multiple of 8). */
 int bitpack_get_used_bytes(Bitpack *self) {
     return self->total_bytes;
 }
 
-/* --- C function: bitpack_get_used_bits @ 0x80088BB0 (leaf accessor) --- */
 int bitpack_get_used_bits(Bitpack *self) {
     return self->total_bits;
 }
-
-/* --- C function: bitpack_init @ 0x80088BB8, size 0xC4 --- */
-#define BITPACK_ENTRY_AT(self, ofs) ((BitpackEntry *)((char *)(self)->schema + (ofs)))
 
 /* The byte offset is a variable of its own in the original: the target keeps
  * it in r8 beside `bits` and `i`, a register above the parameters, while the
  * compiler's own induction variable for `self->schema[i]` takes r4 (six loop
  * forms tried, docs/open_work.md). Not a fakematch (naari3, 2026-12-23). */
+#define BITPACK_ENTRY_AT(self, ofs) ((BitpackEntry *)((char *)(self)->schema + (ofs)))
 Bitpack *bitpack_init(Bitpack *self, BitpackEntry *schema, int count, unsigned char *dest, unsigned char clear) {
     int ofs;
     int bits;

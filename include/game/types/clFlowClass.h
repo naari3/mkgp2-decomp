@@ -9,7 +9,7 @@
  *   ctor, dtor, Update, Draw    game/clFlowClass.cpp
  *   clFlowClass::TickConfirm    game/clFlowClass.cpp
  */
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 #include "game/types/clFlowProcess.h"
 
 class clFlowClass : public clFlowProcess {

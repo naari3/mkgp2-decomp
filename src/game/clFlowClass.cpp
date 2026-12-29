@@ -19,7 +19,6 @@
 #include "game/clGame.h"
 #include "game/PCBCheck.h"
 #include "game/types/PcbLinkSlot.h"
-#include "game/types/Sprite.h"
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
 

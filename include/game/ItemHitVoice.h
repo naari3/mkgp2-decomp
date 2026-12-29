@@ -1,0 +1,32 @@
+#ifndef GAME_ITEMHITVOICE_H
+#define GAME_ITEMHITVOICE_H
+
+/* What the thrower says when its item reaches another kart. */
+
+#include "game/ItemAlias.h"
+#include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
+#include "game/types/ItemObject.h"
+
+/* It hit. */
+static inline void Item_SayHit(ItemObject *&item, KartDriver *&driver) {
+    RaceVoice_OnItemHitKart(driver, ItemTracker_GetTargetKart(item), ItemAlias_HitRemapLookup(item->kind));
+}
+
+
+/* The other kart was shielded. */
+static inline void Item_SayBlocked(ItemObject *&item, KartDriver *&driver) {
+    RaceVoice_OnItemBlocked(driver, ItemTracker_GetTargetKart(item));
+}
+
+/* It was thrown back. */
+static inline void Item_SayDeflected(ItemObject *&item, KartDriver *&driver) {
+    RaceVoice_OnItemDeflected(driver, ItemTracker_GetTargetKart(item));
+}
+
+/* The other kart keeps it. */
+static inline void Item_SayHeld(ItemObject *&item, KartDriver *&driver) {
+    RaceVoice_OnItemHeld(driver, ItemTracker_GetTargetKart(item));
+}
+
+#endif /* GAME_ITEMHITVOICE_H */

@@ -3,7 +3,6 @@
  * Vtable, base lists, RTTI records and type names are compiler-emitted. */
 #include "game/clRaceCountNum.h"
 #include "game/FlowScene.h"
-#include "game/types/clRaceCountNum.h"
 #include "game/SpriteHandle.h"
 #include "game/GameIds.h"
 

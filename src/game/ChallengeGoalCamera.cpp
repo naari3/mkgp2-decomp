@@ -2,9 +2,8 @@
  * the C part names them. */
 #include "game/types/clACamera.h"
 #include "game/Scene3D.h"
-#include "game/types/ChallengeGoalCamera.h"
-#include "game/types/clShadow.h"
 #include "game/ChallengeGoalCamera.h"
+#include "game/types/clShadow.h"
 #include "game/types/Vec.h"
 #include <dolphin/mtx.h>
 #include "game/DemoKartScene.h"

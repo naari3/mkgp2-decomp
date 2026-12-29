@@ -1,4 +1,4 @@
-/* Triforce pseudo-random seed setter. */
+/* Triforce pseudo-random numbers: the seed setter, then the LCG. */
 #include <dolphin.h>
 #include "triforce/random.h"
 
@@ -9,13 +9,11 @@ void AmRand_Seed(u32 seed) {
     g_amRandSeed = seed;
 }
 
-/* Triforce pseudo-random numbers (LCG). */
-
 u32 g_amRandSeed = 1;
 
-/* The usual C library LCG step (1103515245 n + 12345). */
+/* The usual C library LCG step. */
 static inline u32 Step(void) {
-    g_amRandSeed = g_amRandSeed * 0x41C64E6D + 12345;
+    g_amRandSeed = g_amRandSeed * 1103515245 + 12345;
     return g_amRandSeed;
 }
 

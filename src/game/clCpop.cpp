@@ -3,7 +3,7 @@
  * clCpopFail1), 0x802174F4..0x80218B5C. The text sprite row they draw is
  * TextRow.cpp, the unit in front. Built with -inline deferred and -sym on:
  * the functions are generated in the reverse of this order, and the two
- * Finish of types/clCpop.h get a .text section of their own after them.
+ * Finish of game/clCpop.h get a .text section of their own after them.
  */
 #include "game/types/Vec2.h"
 #include "game/clCpop.h"
@@ -14,8 +14,7 @@
 #include "game/types/clCTaskManager.h"
 #include "game/types/TextManager.h"
 #include "game/types/TextRow.h"
-#include "game/types/clFloatCntScheduler.h"
-#include "game/types/clCpop.h"
+#include "game/clFloatCntScheduler.h"
 #include "game/clGame.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/SpriteHandle.h"

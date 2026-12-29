@@ -7,16 +7,14 @@
 #include "game/clNormal3D.h"
 #include "game/MathInline.h"
 #include "game/types/Vec.h"
-#include "game/types/clNormal3D.h"
 
 #include "game/KartItem.h"
 #include "game/clGame.h"
 #include <dolphin/mtx.h>
 #include "game/types/math_fns.h"
-#include "game/types/JyugemuReverseFlag.h"
+#include "game/JyugemuReverseFlag.h"
 #include "game/JObjInline.h"
 #include "game/types/clCamera.h"
-#include "game/JyugemuReverseFlag.h"
 extern "C" {
 unsigned char g_jyugemuReverseFlagEnabled = 1;
 }

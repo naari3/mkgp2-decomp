@@ -7,7 +7,9 @@
  * NetSock_XxxRequest only sends and returns the channel id; NetSock_Xxx also
  * waits for the reply. NetSys_* are the board queries AmSys makes: 0x101
  * version and 0x301 serial, of the media board (device mask 0) or the
- * network board (0x80000000), and 0x100, whose reply AmSys stores as its IP. */
+ * network board (0x80000000), and 0x100, whose reply AmSys stores as its IP.
+ * The board reads these codes little-endian: 0x301 is its 0x103 and 0x100
+ * its 0x001 (Dolphin's GC-AM names: GetMediaBoardSerial, GetDIMMSize). */
 #include <dolphin.h>
 #include "triforce/amsock.h"
 #include "triforce/amnet.h"
@@ -79,10 +81,11 @@ static inline u8 NetRequest0(s32 mask, u16 cmd) {
     return id;
 }
 
-/* Request 0x106 to the network board, waiting for the reply (-6 timeout). */
+/* Request 0x106 (0x601 as the board reads it) to the first board with
+ * sockets, waiting for the reply (-6 timeout). */
 s32 NetSys_Request106(void) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetRequest0(8, 0x106);
+    u8 id = NetRequest0(NET_DEV_SOCKETS, 0x106);
 
     if (id == 0) {
         return -2;
@@ -103,7 +106,7 @@ u8 NetSock_SocketRequest(s32 mask, u32 domain, u32 type, u32 protocol);
  * timeout runs out: the result, -2 no free channel or board, -6 timeout. */
 s32 NetSock_Socket(u32 domain, u32 type, u32 protocol) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_SocketRequest(8, domain, type, protocol);
+    u8 id = NetSock_SocketRequest(NET_DEV_SOCKETS, domain, type, protocol);
 
     if (id == 0) {
         return -2;
@@ -167,7 +170,7 @@ u8 NetSock_SetTimeOutsRequest(s32 mask, u32 s, u32 sendTimeout, u32 recvTimeout,
 /* Sets socket s's send, receive and connect timeouts. */
 s32 NetSock_SetTimeOuts(u32 s, u32 sendTimeout, u32 recvTimeout, u32 connectTimeout) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_SetTimeOutsRequest(8, s, sendTimeout, recvTimeout, connectTimeout);
+    u8 id = NetSock_SetTimeOutsRequest(NET_DEV_SOCKETS, s, sendTimeout, recvTimeout, connectTimeout);
 
     if (id == 0) {
         return -2;
@@ -239,7 +242,7 @@ u8 NetSock_SelectRequest(s32 mask, u32 nfds, u32 readfds, u32 writefds, u32 exce
 /* select(); the sets and timeout are addresses in the board's memory. */
 s32 NetSock_Select(u32 nfds, u32 readfds, u32 writefds, u32 exceptfds, u32 tv) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_SelectRequest(8, nfds, readfds, writefds, exceptfds, tv);
+    u8 id = NetSock_SelectRequest(NET_DEV_SOCKETS, nfds, readfds, writefds, exceptfds, tv);
 
     if (id == 0) {
         return -2;
@@ -312,7 +315,7 @@ u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 addr, u32 len, u32 netmask);
 /* Sets the board's own IP address and netmask. */
 s32 NetSock_ModifyMyIPaddr(u32 addr, u32 len, u32 netmask) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_ModifyMyIPaddrRequest(8, addr, len, netmask);
+    u8 id = NetSock_ModifyMyIPaddrRequest(NET_DEV_SOCKETS, addr, len, netmask);
 
     if (id == 0) {
         return -2;
@@ -343,7 +346,7 @@ u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 addr, u32 len, u32 netmask) {
     p->result = 0;
     p->arg[0] = BSWAP32(addr);
     p->arg[1] = BSWAP32(len);
-    p->arg[2] = netmask;
+    p->arg[2] = netmask; /* as its bytes (network order), not swapped */
     p->id = id;
     p->sub = 0;
     p->flags = NETSOCK_REQUEST(NETSOCK_MODIFY_MY_IPADDR);
@@ -356,7 +359,7 @@ u8 NetSock_ListenRequest(s32 mask, u32 s, u32 backlog);
 /* listen(). */
 s32 NetSock_Listen(u32 s, u32 backlog) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_ListenRequest(8, s, backlog);
+    u8 id = NetSock_ListenRequest(NET_DEV_SOCKETS, s, backlog);
 
     if (id == 0) {
         return -2;
@@ -399,7 +402,7 @@ u8 NetSock_InetAddrRequest(s32 mask, u32 str, u32 len);
 /* inet_addr() of the text at an address in the board's memory. */
 s32 NetSock_InetAddr(u32 str, u32 len) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_InetAddrRequest(8, str, len);
+    u8 id = NetSock_InetAddrRequest(NET_DEV_SOCKETS, str, len);
 
     if (id == 0) {
         return -2;
@@ -460,7 +463,7 @@ u8 NetSock_GetLastErrorRequest(s32 mask, u32 s);
 /* Socket s's last error. */
 s32 NetSock_GetLastError(u32 s) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_GetLastErrorRequest(8, s);
+    u8 id = NetSock_GetLastErrorRequest(NET_DEV_SOCKETS, s);
 
     if (id == 0) {
         return -2;
@@ -528,7 +531,7 @@ u8 NetSock_ClosesocketRequest(s32 mask, u32 s);
 /* closesocket(). */
 s32 NetSock_Closesocket(u32 s) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_ClosesocketRequest(8, s);
+    u8 id = NetSock_ClosesocketRequest(NET_DEV_SOCKETS, s);
 
     if (id == 0) {
         return -2;
@@ -570,7 +573,7 @@ u8 NetSock_BindRequest(s32 mask, u32 s, u32 addr, u32 addrlen);
 /* bind(). */
 s32 NetSock_Bind(u32 s, u32 addr, u32 addrlen) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_BindRequest(8, s, addr, addrlen);
+    u8 id = NetSock_BindRequest(NET_DEV_SOCKETS, s, addr, addrlen);
 
     if (id == 0) {
         return -2;

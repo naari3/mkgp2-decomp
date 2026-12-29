@@ -3,10 +3,9 @@
  * every 1000 frames. */
 #include "game/DegToRad.h"
 #include "game/types/clMapEffectParts.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/Debug.h"
 #include "game/types/clMRLightHouse.h"
-#include "game/clNormal3D.h"
 
 clMRLightHouse::clMRLightHouse() {
     DebugPrintf(" CreateMapEffect : clMRLightHouse\n");

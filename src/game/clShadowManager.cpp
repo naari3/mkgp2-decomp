@@ -9,10 +9,9 @@
 #include "game/types/operator_new.h"
 #include "game/types/clShadowManager.h"
 #include "game/ShadowAreaMgr.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/HSD_PObj.h"
 #include <memory>
-#include "game/clNormal3D.h"
 #include "game/miyazakishare/DListUtil.h"
 
 #include "game/Debug.h"

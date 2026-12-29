@@ -31,6 +31,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemFinish.h"
 #include "game/FloatStep.h"
+#include "game/ItemHitVoice.h"
 
 /* Per-character lift of the block above the kart (by identity index). */
 const float kMameBlockCharacterLift[12] = {
@@ -270,10 +271,10 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 }
                 break;
             case ITEMCOLL_BLOCKED:
-                RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(self));
+                Item_SayBlocked(self, state->driver);
             case ITEMCOLL_DEFLECTED:
                 if (result == ITEMCOLL_DEFLECTED) {
-                    RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(self));
+                    Item_SayDeflected(self, state->driver);
                 }
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 break;

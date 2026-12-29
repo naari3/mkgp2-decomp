@@ -13,7 +13,7 @@
 #include "game/SoundIds.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/GameIds.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/clsound/ClSound.h"
 
 #include "game/sprite/Sprite.h"

@@ -8,7 +8,7 @@
 typedef struct NetResetState {
     /* 0x00 */ unsigned long status;  /* Net_Init's argument, echoed in replies */
     /* 0x04 */ unsigned long memBase; /* AmSrv_SetMemBase; base of the memory commands */
-    /* 0x08 */ void* cb[4];           /* Net_SetCallback */
+    /* 0x08 */ void* shared[4];       /* Net_SetSharedBlock: 0 coin stats, 1 AmInfo */
     /* 0x18 */ unsigned short kind;   /* 2, 3: reset requested (3 = with media) */
     /* 0x1A */ unsigned char pad1A[2];
     /* 0x1C */ unsigned long error;   /* AmSrv_SetResetError */

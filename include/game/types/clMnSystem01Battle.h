@@ -4,12 +4,11 @@
 #include "game/clCSSceneCreators.h"
 #include "game/Debug.h"
 #include "game/FlowScene.h"
-#include "game/types/clMnSetting.h"
+#include "game/clMnSetting.h"
 #include "game/types/MenuFactoryId.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/clMnLabel.h"
 #include "game/types/operator_new.h"
-#include "game/clMnSetting.h"
 
 extern "C++" {
 #include <memory>

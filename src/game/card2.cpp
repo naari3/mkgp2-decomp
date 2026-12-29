@@ -22,7 +22,7 @@
  */
 #include "game/clsound/ClSound.h"
 #include "game/GameIds.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/CupRankInline.h"
 
 extern "C" {
@@ -1071,7 +1071,6 @@ bool PlayerData_IsUraUnlocked(const PlayerData *p, int cc) {
 /* ---- 0x801D43C4..0x801D5C88 (was PlayerDataCard.cpp): card_unpack, the card
  * version check and PlayerData_LoadFromCard, card_pack, the dropped dump
  * function, and the cup rank and streak accessors ---- */
-#include "game/types/PlayerData.h"
 #include "game/PlayerDataCard.h"
 #include "game/CardTrack.h"
 #include "game/GameIds.h"
@@ -1109,7 +1108,6 @@ inline unsigned char PlayerData::AllCupsCleared(int cc) {
 #include "game/types/LegacyCardData.h"
 extern "C" {
 #include "util/bitpack.h"
-#include "game/PlayerData.h"
 }
 
 extern "C" {
@@ -1663,7 +1661,6 @@ extern "C" unsigned char card_unpack(PlayerData *self, void *pack, unsigned char
 /* 0x801D4118..0x801D43C4: convert a version 0/1 card record (a Mario Kart
  * Arcade GP 1 card, which OldCardRewrite offers to rewrite) into PlayerData. */
 #include "game/singleton.h"
-#include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 #include "game/CardSaveData_Parser.h"
 #include "game/ItemAlias.h"

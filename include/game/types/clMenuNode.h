@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLMENUNODE_H
 
 #include "game/types/FadeTrack.h"
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/TextManager.h"
 #include "game/ColorPack.h"

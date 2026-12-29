@@ -2,7 +2,7 @@
 #define GAME_CLFLOWCOURSE_H
 
 #include "game/FlowScene.h"
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 #include "game/types/clFlowProcess.h"
 #include "game/types/CourseBanner.h"
 

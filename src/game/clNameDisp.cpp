@@ -17,11 +17,10 @@
  * is left between them. */
 #include "game/clNameDisp.h"
 #include "game/Sci2CardRW.h"
-#include "game/types/clRecDisp.h"
+#include "game/clRecDisp.h"
 #include "game/RaceClock.h"
 #include "game/GameIds.h"
-#include "game/types/PlayerData.h"
-#include "game/types/clNameDisp.h"
+#include "game/PlayerData.h"
 #include "game/types/HudPosition.h"
 #include "game/types/HudSelectionPosition.h"
 #include "game/SpriteHandle.h"

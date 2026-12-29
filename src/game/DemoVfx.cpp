@@ -14,7 +14,7 @@
 #include "game/Scene3D.h"
 #include "game/types/Vec.h"
 
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/DemoVfx.h"
 
 #include "game/types/operator_new.h"
@@ -22,7 +22,6 @@
 #include "game/types/GXChannel.h"
 #include "game/clGame.h"
 #include <dolphin/mtx.h>
-#include "game/clNormal3D.h"
 
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"

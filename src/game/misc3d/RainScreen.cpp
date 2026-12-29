@@ -8,10 +8,9 @@ struct HSD_MObj;
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/HSD_TObj.h"
 #include "game/types/HSD_DObj.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/RainLayer.h"
 #include "game/types/RainScreen.h"
-#include "game/clNormal3D.h"
 #include "game/types/CameraFrustum.h"
 #include <dolphin/mtx.h>
 #include "sysdolphin/baselib/mobj.h"

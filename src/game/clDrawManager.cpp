@@ -6,7 +6,6 @@
 #include "game/Scene3D.h"
 
 #include "game/types/operator_new.h"
-#include "game/types/clDrawManager.h"
 #include "game/types/ScopedTimer.h"
 
 #include "game/Debug.h"

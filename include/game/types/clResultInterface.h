@@ -12,7 +12,7 @@
  * public RTTI ancestry leaves it out, as for clMnSystem.
  */
 #include "game/types/clSceneInterface.h"
-#include "game/types/clCardErrCheck.h"
+#include "game/clCardErrCheck.h"
 
 struct clResultInterface : clSceneInterface, private clCardErrCheck {
     clResultInterface();

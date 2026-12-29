@@ -12,11 +12,9 @@
 #include "game/types/clMnPedalTasks.h"
 #include "game/GameIds.h"
 #include "game/types/clCamera.h"
-#include "game/types/LObjList.h"
-#include "game/types/clNormal3D.h"
+#include "game/LObjList.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
-#include "game/LObjList.h"
 #include "game/Scene3D.h"
 
 extern "C" {

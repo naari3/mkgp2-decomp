@@ -39,6 +39,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemSmokeInline.h"
 #include "game/ItemChaseInline.h"
+#include "game/ItemHitVoice.h"
 
 /* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
  * in versus mode, else a random one). Held until used, then thrown (speed
@@ -178,20 +179,19 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     self->EaseScale(2.0f);
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind));
+        Item_SayHit(self, sub->driver);
         Item_HitOffKeepTarget(self, &sub->target);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
-        RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+        Item_SayBlocked(self, sub->driver);
         Item_HitOff(self);
         Item_SlowAndThrowUp(self, 0.2f, 2.0f);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         Item_React(self, ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+        Item_SayDeflected(self, sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);

@@ -13,7 +13,7 @@
  * docs/notes/rtti_classes.md, "clTimeupDisp").
  *
  * clTimeupTime's keyframes and schedulers are the real clFloatCntSchedule /
- * clFloatCntScheduler (game/types/clFloatCntScheduler.h); their key
+ * clFloatCntScheduler (game/clFloatCntScheduler.h); their key
  * functions live elsewhere. The weak copies of clCntScheduleInterface's
  * table, record and destructor that the inline constructors pull in are
  * dropped by the linker (clFloatCntSchedule.cpp's are kept).
@@ -23,7 +23,7 @@
  * slots, so the interfaces are declared with pure slots here. */
 #include "game/types/clCTaskManager.h"
 #include "game/FlowScene.h"
-#include "game/types/clFloatCntScheduler.h"
+#include "game/clFloatCntScheduler.h"
 #include "game/types/clTimeupDisp.h"
 #include "game/SpriteHandle.h"
 #include "game/GameIds.h"

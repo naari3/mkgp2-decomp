@@ -3,7 +3,7 @@
  * reader, or eject it. */
 #include "game/types/clMnCardT02.h"
 #include "game/types/clButtonLamp.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/clInputInterface.h"
 #include "game/clMnSetting.h"
 #include "game/InputMgr.h"

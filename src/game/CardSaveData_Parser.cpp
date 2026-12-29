@@ -6,7 +6,7 @@
 #include "game/GameIds.h"
 #include "game/CardTrack.h"
 #include "game/types/size_t.h"
-#include "game/types/PlayerData.h"
+#include "game/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 #include "game/types/Bitpack.h"
 #include "game/types/operator_new.h"

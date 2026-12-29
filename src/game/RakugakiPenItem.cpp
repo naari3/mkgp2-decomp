@@ -37,6 +37,7 @@
 #include "game/DrawEffectSmokeFx.h"
 #include "game/ItemTicks.h"
 #include "game/ItemKartHoldInline.h"
+#include "game/ItemHitVoice.h"
 
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
@@ -183,7 +184,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             return;
         }
         case ITEMCOLL_BLOCKED:
-            RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(item));
+            Item_SayBlocked(item, work->driver);
             Item_HitOffKeepTarget(item, &work->target);
             Item_PopUp(item, 0.1f);
             Vec3_Copy(&item->position, &joint);
@@ -193,7 +194,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             Item_React(item, ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(item));
+            Item_SayDeflected(item, work->driver);
             work->counter = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position,
                                             item->velocity);
