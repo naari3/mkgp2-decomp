@@ -636,8 +636,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
     } else {
         self->slot.alpha = self->work.orb.alpha;
     }
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -1252,8 +1251,7 @@ void Effect_TipSparkBurst_Update(DrawEffect *self) {
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->rot.z = 0.017453289f * Rand_RangeFloatMax(360.0f);
     self->scale = Rand_RangeFloat(0.2f, 0.5f);
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     ItemObject_TickTimers(self->work.timers);
 }
 

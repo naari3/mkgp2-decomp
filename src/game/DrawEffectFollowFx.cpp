@@ -154,8 +154,7 @@ void Effect_Kyuusyuu_FollowItem(DrawEffect *effect, Vec position, float scale, f
                             child->slot.alpha *= 0.06666667f * group->kyuusyuu.childPhase[index];
                         }
                     }
-                    child->slot.SetPositionFromVec(child->pos);
-                    DrawEffect_UpdateSlotRotScale(child);
+                    DrawEffect_PlaceSlot(child);
                     child->slot.visible = 1;
                 }
             }
@@ -176,8 +175,7 @@ void Effect_Kyuusyuu_FollowItem(DrawEffect *effect, Vec position, float scale, f
                 Vec3_Scale(scale * (6.0f * inv), &delta, &delta);
                 Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
                 child->rot.z = Angle_Wrap(0.017453289f * (-group->kyuusyuu.spin));
-                child->slot.SetPositionFromVec(child->pos);
-                DrawEffect_UpdateSlotRotScale(child);
+                DrawEffect_PlaceSlot(child);
                 child->slot.visible = 1;
             }
         }
@@ -749,8 +747,7 @@ void Effect_ShellShard_Update(DrawEffect *self) {
         Vec3_Add_DestFirst(&self->pos, &root, &self->work.offset);
     }
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     ItemObject_TickTimers(self->work.timers);
 }
 
@@ -831,8 +828,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         Vec3_Add_DestFirst(&self->pos, &self->work.offset, &worldDelta);
     }
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }

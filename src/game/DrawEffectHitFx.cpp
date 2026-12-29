@@ -233,8 +233,7 @@ void DrawEffect::SparkSpray_PlaceChildren(Vec position, float scale, float alpha
                     Vec3_Scale(scale, &offset, &child->work.offset);
                     Vec3_Add_DestFirst(&child->pos, &position, &offset);
                     child->pos.y += child->work.twinkle.yOffset;
-                    child->slot.SetPositionFromVec(child->pos);
-                    DrawEffect_UpdateSlotRotScale(child);
+                    DrawEffect_PlaceSlot(child);
                     child->slot.alpha = alpha;
                     if (!group->children[i]->finished) {
                         child->slot.visible = 1;
@@ -507,8 +506,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         self->slot.alpha = 0.2f * self->work.piece.alpha;
         break;
     }
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     ItemObject_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }

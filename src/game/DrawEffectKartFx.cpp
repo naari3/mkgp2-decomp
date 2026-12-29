@@ -666,8 +666,7 @@ void KartFx_TipFire_Update(DrawEffect *self)
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
     Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
     self->scale = self->work.aura.size * self->work.aura.charScale;
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
@@ -1836,8 +1835,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &joint, &self->work.offset);
     self->rot.z = Angle_Wrap(self->rot.z + self->work.spark.spin);
     self->scale = self->work.spark.size * self->work.spark.life;
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     for (int i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);
     }
@@ -1905,8 +1903,7 @@ void KartFx_Mud_Update(DrawEffect *self)
     self->pos.y += 0.5f;
     self->rot.z = Angle_Wrap(self->rot.z + self->work.orbit.spin);
     self->scale = 0.4f * self->work.orbit.size;
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
@@ -2959,8 +2956,7 @@ void KartFx_ElecSpark_Update(DrawEffect *self) {
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->work.offset);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -3080,8 +3076,7 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
     if (self->work.timers[0]) self->work.piece.grow += 0.05f;
     else self->work.piece.grow -= 0.02f;
     self->scale = self->work.piece.grow * self->work.piece.size;
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
@@ -3116,8 +3111,7 @@ void KartFx_TireCrash_Update(DrawEffect *self) {
     self->scale = self->work.ramp.t * self->work.driver->GetBoostFxSizeFactor();
     self->slot.alpha = 2.0f * (1.0f - self->work.ramp.t);
     if (1.0f < self->slot.alpha) self->slot.alpha = 1.0f;
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
@@ -3282,8 +3276,7 @@ void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
     Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_HEAD));
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->work.offset);
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -3688,8 +3681,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
     Vec3_Add_DestFirst(&self->pos, &currentRoot, &self->work.offset);
     self->scale = 1.5f * (self->work.scaled.base * self->work.scaled.grow);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -3865,8 +3857,7 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
     self->rot.z = Angle_Wrap(self->rot.z + self->work.piece.spin);
     self->scale = 3.0f * (self->work.piece.grow * self->work.piece.size);
     self->slot.alpha = self->work.piece.alpha;
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
@@ -4392,8 +4383,7 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
     }
     self->scale = 0.8f * (self->work.flash.size * s);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -4461,8 +4451,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
     }
     self->scale = 0.8f * (0.8f * (self->work.starTrail.size * s));
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 

@@ -17,6 +17,13 @@ static inline void DrawEffect_UpdateSlotRotScale(DrawEffect *e)
     e->slot.SetScaleUniform(e->scale);
 }
 
+/* The slot follows the effect: position, rotation and scale. */
+static inline void DrawEffect_PlaceSlot(DrawEffect *e)
+{
+    e->slot.SetPositionFromVec(e->pos);
+    DrawEffect_UpdateSlotRotScale(e);
+}
+
 /* Hide the slot while the race is seen from `kart`'s driver seat (the
  * first-person view), show it otherwise. */
 static inline void DrawEffect_HideInFirstPerson(DrawEffect *e, struct KartDriver *kart)
