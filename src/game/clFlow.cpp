@@ -56,7 +56,7 @@ Sprite *g_flowTimerRingSprites[4];
 short *g_flowTimerDigitParams[5];
 
 /* .sdata: reset to -1 when the flow ends (clFlow::~clFlow). */
-int g_flowBannerState = -1;
+int g_flowBannerState = FLOWBANNER_NONE;
 CupCourseEntry g_cupCourseEntries[9][8] = {
     { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 1 }, { 1, 0, 1 }, { 0, 0, 0 }, { 1, 0, 0 } },
     { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 1, 0 }, { 1, 2, 0 }, { 0, 0, 1 }, { 1, 1, 1 }, { 0, 2, 0 }, { 1, 2, 0 } },
@@ -272,7 +272,7 @@ clFlow::clFlow() {
     finished = 0;
     g_flowActive = 1;
     g_flowBgmStarted = 0;
-    g_flowBannerState = -1;
+    g_flowBannerState = FLOWBANNER_NONE;
     g_flowBgSprite = 0;
     g_flowBannerSprite = 0;
     g_flowGuideSprite = 0;
@@ -367,7 +367,7 @@ clFlow::~clFlow() {
     delete g_flowGuideSprite;
     delete g_flowCaptionSprite;
     g_flowCoinSprite = 0;
-    g_flowBannerState = -1;
+    g_flowBannerState = FLOWBANNER_NONE;
     g_flowBgSprite = 0;
     g_flowBannerSprite = 0;
     g_flowGuideSprite = 0;
@@ -481,16 +481,16 @@ int clFlow::Update() {
         default: break;
         }
     }
-    if (g_flowBannerState != -1) {
+    if (g_flowBannerState != FLOWBANNER_NONE) {
         if (g_flowBgSprite) g_flowBgSprite->AdvanceAnim(0.0165f);
         if (g_flowBannerSprite) {
-            if (g_flowBannerState == 0) {
+            if (g_flowBannerState == FLOWBANNER_OPENING) {
                 if (!g_flowBannerSprite->AdvanceAnim(0.0165f)) {
                     g_flowBannerSprite->SetupAnim(SPR_ANI_HBG_002, 1, 0);
                     g_flowBannerSprite->SetLoop(1);
                     ++g_flowBannerState;
                 }
-            } else if (g_flowBannerState == 1)
+            } else if (g_flowBannerState == FLOWBANNER_SHOWN)
                 g_flowBannerSprite->AdvanceAnim(0.0165f);
         }
     }
@@ -650,14 +650,14 @@ void clFlow::Draw() {
 
 /* ==== SetupBgSprites (0x801B8A80) ==== */
 int SetupBgSprites(unsigned char enable) {
-    if (g_flowBannerState >= 0 && enable == 1) {
+    if (g_flowBannerState >= FLOWBANNER_OPENING && enable == 1) {
         return 0;
     }
-    if (g_flowBannerState == -1 && enable == 0) {
+    if (g_flowBannerState == FLOWBANNER_NONE && enable == 0) {
         return 0;
     }
     if (enable) {
-        g_flowBannerState = 0;
+        g_flowBannerState = FLOWBANNER_OPENING;
         switch (g_gameMode) {
         case GAMEMODE_TA:
             g_flowBgSprite = new Sprite(SPR_TAB_HBG3, 1, 0);
@@ -674,7 +674,7 @@ int SetupBgSprites(unsigned char enable) {
     } else {
         delete g_flowBgSprite;
         delete g_flowBannerSprite;
-        g_flowBannerState = -1;
+        g_flowBannerState = FLOWBANNER_NONE;
         g_flowBgSprite = 0;
         g_flowBannerSprite = 0;
     }

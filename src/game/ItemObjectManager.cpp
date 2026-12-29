@@ -272,7 +272,7 @@ static ItemObject *ItemObject_Create(void (*tick)(ItemObject *)) {
 static ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
     ItemObject *obj = 0;
 
-    if (id == 0x10E || (id == ITEM_HONOO_NO_MOTO_HIT && aliasKind == 0x10E)) {
+    if (id == ITEM_HONOO_NO_MOTO_HIT_ALIAS || (id == ITEM_HONOO_NO_MOTO_HIT && aliasKind == ITEM_HONOO_NO_MOTO_HIT_ALIAS)) {
         obj = ItemObject_Create(g_itemClassTable[ITEM_HONOO_NO_MOTO_HIT].tick);
         obj->kind = ITEM_HONOO_NO_MOTO_HIT;
         obj->common.aliased = 1;
@@ -300,8 +300,9 @@ static ItemObject *ItemObject_CreateAliased(int id, int aliasKind) {
 }
 
 /* Allocates an item object for an item id, resolving alias ids to their
- * source item first. Id 0x10E (or ITEM_HONOO_NO_MOTO_HIT spawned with arg
- * 0x10E) is forced to a plain ITEM_HONOO_NO_MOTO_HIT item. */
+ * source item first. The alias of ITEM_HONOO_NO_MOTO_HIT (or the item
+ * itself spawned with that alias) is forced to a plain ITEM_HONOO_NO_MOTO_HIT
+ * item. */
 ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind) {
     ItemObject *obj = ItemObject_CreateSpecial(id, aliasKind);
     if (obj) {

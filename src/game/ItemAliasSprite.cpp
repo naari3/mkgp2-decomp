@@ -16,10 +16,19 @@ extern "C" {
  * ids outside them get. */
 enum { ITEM_LOOKUP_COUNT = 0x147, ITEM_DESC_UNKNOWN = 0x146 };
 
-/*
- * The same lookup for the icon sprite. outAliasByte, when given, receives the
- * alias flag byte that ItemAlias_DestToSource writes (0 for item id 0).
- */
+/* The row of an item in the descriptor, name and description tables, through
+ * its alias source (ItemAlias_DestToSource); unknown ids have the last. */
+static inline int ItemDesc_Row(int id) {
+    signed char aliased;
+
+    if (id < 0 || id >= ITEM_LOOKUP_COUNT) {
+        return ITEM_DESC_UNKNOWN;
+    }
+    return g_itemIdToIndexTable[ItemAlias_DestToSource((unsigned char)id, &aliased)];
+}
+
+/* An item's icon sprite. outAliasByte, when given, receives the alias flag
+ * that ItemAlias_DestToSource writes (0 for item id 0). */
 int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     unsigned int descriptorIndex;
     signed char aliasScratch;
@@ -39,50 +48,19 @@ int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     return g_itemDescriptors[descriptorIndex].spriteId;
 }
 
-/* The same lookup for the item's resource. */
+/* An item's resource. */
 int Item_GetResourceId(int itemDestId) {
-    unsigned int descriptorIndex;
-    signed char aliasScratch;
-
-    if ((itemDestId < 0) || (itemDestId >= ITEM_LOOKUP_COUNT)) {
-        descriptorIndex = ITEM_DESC_UNKNOWN;
-    } else {
-        int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
-        descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
-    }
-    return g_itemDescriptors[descriptorIndex].resourceId;
+    return g_itemDescriptors[ItemDesc_Row(itemDestId)].resourceId;
 }
 
-/* The same lookup for the item's tier. */
+/* An item's tier. */
 int Item_GetTier(int itemDestId) {
-    unsigned int descriptorIndex;
-    signed char aliasScratch;
-
-    if ((itemDestId < 0) || (itemDestId >= ITEM_LOOKUP_COUNT)) {
-        descriptorIndex = ITEM_DESC_UNKNOWN;
-    } else {
-        int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
-        descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
-    }
-    return g_itemDescriptors[descriptorIndex].tier;
+    return g_itemDescriptors[ItemDesc_Row(itemDestId)].tier;
 }
 
-/*
- * Item descriptor fields, looked up by item id. An id outside 0..0x146 reads
- * the last row (0x146); other ids are first mapped from alias to source item
- * (ItemAlias_DestToSource), then through g_itemIdToIndexTable to a row.
- */
+/* The icon drawn over an item's own. */
 unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
-    unsigned int descriptorIndex;
-    signed char aliasScratch;
-
-    if (((int)itemDestId < 0) || ((int)itemDestId >= ITEM_LOOKUP_COUNT)) {
-        descriptorIndex = ITEM_DESC_UNKNOWN;
-    } else {
-        int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
-        descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
-    }
-    return g_itemDescriptors[descriptorIndex].overlayIcon;
+    return g_itemDescriptors[ItemDesc_Row(itemDestId)].overlayIcon;
 }
 
 /* The item's name in the board's language (no alias mapping here). */
@@ -98,16 +76,6 @@ const char *Item_GetLocalizedName(int id) {
     } else {
         return g_itemNameTextEn[index];
     }
-}
-
-/* The row of an item in the description tables; unknown ids have the last. */
-static inline int ItemDesc_Row(int id) {
-    signed char aliasScratch;
-
-    if (id < 0 || id >= ITEM_LOOKUP_COUNT) {
-        return ITEM_DESC_UNKNOWN;
-    }
-    return g_itemIdToIndexTable[ItemAlias_DestToSource((unsigned char)id, &aliasScratch)];
 }
 
 /* An item's short description (three lines; the item screens and
@@ -126,7 +94,7 @@ const char *Item_GetShortDescription(int id, int variant) {
 }
 
 /* An item's description (three lines), in Japanese while
- * isEnglishVersion() is 0. Unknown ids show row 0x146. */
+ * isEnglishVersion() is 0. Unknown ids show the last row. */
 const char *Item_GetDescription(int id, int variant) {
     int index = ItemDesc_Row(id);
 
@@ -173,7 +141,7 @@ int ItemUnlock_FindColumn(int id) {
     return 0;
 }
 
-/* Find a table row by the player-resolved ID. The special ID 0x24 has no row. */
+/* Find a table row by the player-resolved ID. ITEM_STAR has no row. */
 int ItemUnlockGrid_FindRow(int id) {
     if (id == ITEM_STAR) {
         return -1;
@@ -189,8 +157,8 @@ int ItemUnlockGrid_FindRow(int id) {
     return -1;
 }
 
-/* Bounds-checked: the signed flag byte 1 of the item class (0..0x115), 0
- * otherwise. */
+/* Bounds-checked: the signed flag byte 1 of the item class, 0 for an
+ * id outside the class table. */
 int Item_GetCategory(int idx) {
     if (idx < 0 || ITEM_COUNT < idx) {
         return 0;
@@ -199,7 +167,7 @@ int Item_GetCategory(int idx) {
 }
 
 /* The icon sprite of item, through its alias source; alias gets the alias
- * flag (0 for item 0). Ids outside 0-0x146 give the last descriptor's icon. */
+ * flag (0 for item 0). Unknown ids give the last descriptor's icon. */
 static int ResolveItem(int item, signed char *alias) {
     if (alias) {
         *alias = 0;
