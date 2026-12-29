@@ -799,6 +799,8 @@ void clCarObject::SetMaxFallSpeed(float v) { /* 0x8004F628 size:0xC */
     movement->maxFallSpeed = v;
 }
 
+/* A hop with SE_JUMP, counted in the title stats; with `spin` the driver
+ * plays the jump animation and the drift can start on landing. */
 unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 */
     if (!movement->TryJump(1.0f)) {
         return 0;
@@ -961,6 +963,10 @@ int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 */
     return boost->GetLevel();
 }
 
+/* The chase camera: simple during body damage; otherwise its saturation
+ * target grows with the coins (full at 15), capped by the speed against
+ * the top speed, and 1.5 more on the banana train; then the race camera's
+ * viewport follows the kart. */
 void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x8004EDD4 size:0x204 */
     float keySpeed;
     float ratio;
@@ -1083,6 +1089,10 @@ clCarObject::~clCarObject() {
     delete probe5c;
 }
 
+/* Takes the frame's steering and pedals. Before the start it watches for
+ * the rocket start: counting from Lakitu's drop, the accelerator must be
+ * rising within a 15-frame window between frames 240 and 330; at the start
+ * that gives SPEEDCLASS_ROCKET_START with its voice and sound. */
 void clCarObject::ApplyInput(
     float steer, float accel, float brake,
     unsigned char active) { /* 0x8004E154 size:0x15C */
@@ -1124,6 +1134,7 @@ void clCarObject::ApplyInputAI(unsigned char active, float steer, float shownSte
     shownSteering = shownSteer;
 }
 
+/* MainUpdate timed as METRIC_PLAYER, then the tachometer for the player. */
 void clCarObject::FrameUpdate(
     unsigned int buttons) { /* 0x8004DECC size:0x114 */
     ScopedTimer timer(METRIC_PLAYER);
@@ -1626,6 +1637,9 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     audio->Update();
 }
 
+/* Draws driver, kart (with the reflection scroll on the better karts) and
+ * tyres, unless the player's first-person view is not ready; the TA ghost
+ * is made invisible first. */
 void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0 */
     if (firstPersonView == 0 || isPlayer == 0 || camera->IsRenderReady() == 1) {
         if (kartSlot == RACESLOT_TA_GHOST) {
@@ -1798,6 +1812,8 @@ void clCarObject::LoseHitCoin() {
     }
 }
 
+/* Gives the kart an item roll of `count` (or queues it), with the item
+ * voice; refused while it holds an item, unless forced. */
 unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004B394 size:0x9C */
     if (count <= 0) {
         return 0;
@@ -1816,6 +1832,12 @@ unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004
     return 1;
 }
 
+/* An item box broken by this kart (clItemBoxResponder): nothing after the
+ * goal or while the secondary lane holds the banana train, unibo, pump or
+ * magnet (IsReflectLane). The player hears SE_REFLECT_LANE, the debris
+ * flies along the kart's travel (10 frames of its velocity, or its heading
+ * when standing), the box is counted, and a kart without an item starts
+ * the roulette. */
 int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0x254 */
     if (driver->goalReached == 1) {
         return 0;
@@ -2170,6 +2192,8 @@ void clCarObject::PlayOvertakeVoice() { /* PlayOvertakeVoice__11clCarObjectFv */
     audio->PlayVoice(g_overtakeVoices[g_overtakeVoiceIndex]);
 }
 
+/* The goal voice: the win line for first place, else Mametch's own goal
+ * line or everyone else's CHARAVOICE_BLOWN_UP. Coins stop being lost. */
 void clCarObject::PlayGoalVoice(int rank) { /* PlayGoalVoice__11clCarObjectFi */
     int line;
     if (driver->chara == CHARA_MAMETCH) {
