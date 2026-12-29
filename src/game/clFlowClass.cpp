@@ -1,5 +1,5 @@
 /* clFlowClass (0x801C1F88..0x801C3470): the cc class select step of the
- * game flow (50/100/150 cc; holding pad bit 0x400 switches a solo game to
+ * game flow (50/100/150 cc; holding the cancel button switches a solo game to
  * time attack, which offers only 100 and 150 cc). Built with deferred
  * inlining, so the definitions follow reverse address order. */
 #include "game/InputButtons.h"
@@ -514,8 +514,9 @@ int clFlowClass::TickConfirm() {
                 }
             }
         }
-        /* Releases 0x18 and 0x1C as sprite handles, although Update keeps
-         * flags there: this tick is from another version of the flow. */
+        /* Original bug: releases 0x18 and 0x1C as sprite handles, although
+         * Update keeps flags there (perhaps left from another version of
+         * the flow); a flag of 1 hits sprite handle 1 (original_bugs.md). */
         if (selectedSpecial) {
             SpriteHandle_Destroy(selectedSpecial);
         }
