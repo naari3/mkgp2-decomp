@@ -626,10 +626,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
     if (dirty) {
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);
-        Matrix4_PreMultiplyRotZ(self->rot.z, m, m);
-        Matrix4_PreMultiplyRotX(self->rot.x, m, m);
-        Mtx44_Translate(m, m, self->pos);
-        self->slot.SetMatrix(m);
+        self->LayOnGround(m);
     }
     DrawEffect_TickTimers(self->work.timers);
 }

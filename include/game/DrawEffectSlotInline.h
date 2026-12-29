@@ -78,6 +78,16 @@ inline void DrawEffect::BindEither(int a, int b)
     }
 }
 
+/* Finishes the matrix of an effect that lies on the ground: tilted with it
+ * (rot.x and rot.z) and moved to pos. */
+inline void DrawEffect::LayOnGround(float (*matrix)[4])
+{
+    Matrix4_PreMultiplyRotZ(rot.z, matrix, matrix);
+    Matrix4_PreMultiplyRotX(rot.x, matrix, matrix);
+    Mtx44_Translate(matrix, matrix, pos);
+    slot.SetMatrix(matrix);
+}
+
 /* Fades the slot out by `step`; 1 once it is gone. */
 inline int DrawEffect::FadeStep(float step)
 {

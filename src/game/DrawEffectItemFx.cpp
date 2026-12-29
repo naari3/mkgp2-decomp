@@ -1006,10 +1006,7 @@ void Effect_ExplosionRing_Update(DrawEffect *self) {
     self->scale = 3.0f * (self->work.scaled.base * self->work.scaled.grow);
     Matrix4_Identity(matrix);
     Mtx44_Scale_Uniform(self->scale, matrix, matrix);
-    Matrix4_PreMultiplyRotZ(self->rot.z, matrix, matrix);
-    Matrix4_PreMultiplyRotX(self->rot.x, matrix, matrix);
-    Mtx44_Translate(matrix, matrix, self->pos);
-    self->slot.SetMatrix(matrix);
+    self->LayOnGround(matrix);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -1047,10 +1044,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
         self->scale = 3.0f * self->scale;
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(self->scale, matrix, matrix);
-        Matrix4_PreMultiplyRotZ(self->rot.z, matrix, matrix);
-        Matrix4_PreMultiplyRotX(self->rot.x, matrix, matrix);
-        Mtx44_Translate(matrix, matrix, self->pos);
-        self->slot.SetMatrix(matrix);
+        self->LayOnGround(matrix);
         self->work.ramp.t = 0.0f;
         self->work.jointChain.shown = -1;
         ++self->state;

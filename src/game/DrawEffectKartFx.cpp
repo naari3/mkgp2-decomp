@@ -426,7 +426,7 @@ void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self)
 }
 
 /* While dashFx is on (KartVisual::SetDashFx: a speed boost, a warp run, a
- * short pulse after a coin): two flame tips at the hands; on the frame it turns
+ * short pulse after a coin): two flame tips at the mufflers; on the frame it turns
  * on also grains (ef_ch_a_02_tubu.dat) on both sides and the two bazooka
  * blasts, those two not for a remote kart in versus mode. */
 void DrawEffect::DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active) {
@@ -471,7 +471,18 @@ void DrawEffect::DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active)
     }
 }
 
-/* A flame tip (FXMODEL_TIP_FIRE) at a kart hand joint; its size comes from a
+/* The matrix and position of the muffler the effect comes out of. */
+static inline void KartFx_ReadMuffler(DrawEffect *self, float (*root)[4], Vec &trans)
+{
+    if (self->variant == DRAWFXSIDE_LEFT) {
+        Mtx_TransposeToMtx44(root, self->work.driver->GetJointByIdx(KARTJOINT_MUFFLER_L));
+    } else {
+        Mtx_TransposeToMtx44(root, self->work.driver->GetJointByIdx(KARTJOINT_MUFFLER_R));
+    }
+    Mtx44_GetTranslation_ColMajor(&trans, root);
+}
+
+/* A flame tip (FXMODEL_TIP_FIRE) at a muffler; its size comes from a
  * per-character table and it fades out once its timer runs out. */
 void KartFx_TipFire_Update(DrawEffect *self)
 {
@@ -479,12 +490,7 @@ void KartFx_TipFire_Update(DrawEffect *self)
     Vec trans;
     Vec pos;
 
-    if (self->variant == DRAWFXSIDE_LEFT) {
-        Mtx_TransposeToMtx44(root, self->work.driver->GetJointByIdx(KARTJOINT_MUFFLER_L));
-    } else {
-        Mtx_TransposeToMtx44(root, self->work.driver->GetJointByIdx(KARTJOINT_MUFFLER_R));
-    }
-    Mtx44_GetTranslation_ColMajor(&trans, root);
+    KartFx_ReadMuffler(self, root, trans);
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
@@ -538,7 +544,7 @@ void KartFx_TipFire_Update(DrawEffect *self)
     self->HideInFirstPerson(self->work.driver);
 }
 
-/* Grains (FXMODEL_CH_A_02_TUBU) from a kart hand joint. Normal grains fly out
+/* Grains (FXMODEL_CH_A_02_TUBU) from a muffler. Normal grains fly out
  * in a random cone and fall; the 0x190 variant flies toward the camera. The
  * sprite is rotated to face its screen-space velocity. */
 void KartFx_Tubu_Update(DrawEffect *self)
@@ -550,12 +556,7 @@ void KartFx_Tubu_Update(DrawEffect *self)
     Vec b;
     Vec pos;
 
-    if (self->variant == DRAWFXSIDE_LEFT) {
-        Mtx_TransposeToMtx44(root, self->work.driver->GetJointByIdx(KARTJOINT_MUFFLER_L));
-    } else {
-        Mtx_TransposeToMtx44(root, self->work.driver->GetJointByIdx(KARTJOINT_MUFFLER_R));
-    }
-    Mtx44_GetTranslation_ColMajor(&trans, root);
+    KartFx_ReadMuffler(self, root, trans);
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -640,7 +641,7 @@ void KartFx_Tubu_Update(DrawEffect *self)
 }
 
 /* A bazooka blast made of three child effects (FXMODEL_BAZOOKA_FLASH, _EXP_S
- * and _EXP_L) pinned to a kart hand joint; each child's scale/alpha follow a
+ * and _EXP_L) pinned to a muffler; each child's scale/alpha follow a
  * 3-key curve over the timer. */
 void KartFx_BazookaBlast_Update(DrawEffect *self)
 {

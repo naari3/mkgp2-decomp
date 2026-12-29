@@ -216,6 +216,7 @@ struct DrawEffect {
     void PlaceSlot();
     void PlaceSlotUnturned();
     void HideInFirstPerson(struct KartDriver *kart);
+    void LayOnGround(float (*matrix)[4]);
     void HideAndFree();
     void GoTo(int state);
     void MoveTowardCamera(float distance);

@@ -226,10 +226,7 @@ void Effect_KlaxonWave_Update(DrawEffect *self) {
     Matrix4_Identity(matrix);
     Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), matrix, matrix);
     Mtx44_Scale_Uniform(self->scale, matrix, matrix);
-    Matrix4_PreMultiplyRotZ(self->rot.z, matrix, matrix);
-    Matrix4_PreMultiplyRotX(self->rot.x, matrix, matrix);
-    Mtx44_Translate(matrix, matrix, self->pos);
-    self->slot.SetMatrix(matrix);
+    self->LayOnGround(matrix);
     self->HideInFirstPerson(self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }
