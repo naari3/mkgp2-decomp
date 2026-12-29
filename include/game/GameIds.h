@@ -182,6 +182,15 @@ enum SceneSprite {
     RES_CARD_PAGE_TABS = 0x640,
     RES_CARD_STAR_BLUE_0 = 0x644,
     RES_CARD_STAR_BLUE_1 = 0x645,
+    /* the versus page's 100 win places: a grey star, a blue one on the
+     * milestones (3, 5, 7, 15, 25 ...), a numbered one every tenth, and
+     * a cup for each win, its shine on the next five ids */
+    RES_CARD_WIN_MILESTONE = 0x646,
+    RES_CARD_WIN_EMPTY = 0x647,
+    RES_CARD_WIN_MILESTONE_ALT = 0x648,  /* the odd rows' shades */
+    RES_CARD_WIN_EMPTY_ALT = 0x649,
+    RES_CARD_WIN_10 = 0x64A,             /* .. 100 = 0x653 */
+    RES_CARD_WIN_CUP = 0x654,            /* .. its shine, + 1 .. + 5 */
     RES_CARD_BAR_PINK = 0x665,           /* left part */
     RES_CARD_BAR_PINK_END = 0x666,
     RES_CARD_BAR_BLUE = 0x667,

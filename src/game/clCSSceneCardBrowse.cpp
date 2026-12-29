@@ -63,12 +63,13 @@ static const float optionMarkX[5] = {
     -17.0f, 49.0f, 135.0f, 221.0f, 307.0f,
 };
 
-static const int optionThresholds[17] = {
+static const int winMilestones[17] = {
     3, 5, 7, 10, 15, 20, 25, 30,
     35, 40, 45, 50, 60, 70, 80, 90,
     100,
 };
 
+/* Draws one page at (x, y) with alpha (pages slide in and out). */
 inline void clCSSceneCardBrowse::DrawPage(int page, int layer, float x, float y, float alpha) {
     switch (page) {
     case clCSSceneCardBrowse::PAGE_BASIC:
@@ -95,8 +96,10 @@ static void DrawDigits(int layer, signed char *digits, float x, float y, float a
     }
 }
 
+/* Ids from ITEM_NO_EQUIP up are the stronger versions of the plain items
+ * (g_itemAliasTable); the item page marks them with a plus. */
 static int Item_IsSpecial(int id) {
-    return id >= 0x9f;
+    return id >= ITEM_NO_EQUIP;
 }
 
 static unsigned int Item_NameSprite(int n) {
@@ -226,8 +229,8 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     switch (page) {
     case PAGE_BASIC:
         blink = 0.0f;
-        fade50 = 60.0f;
-        fade54 = 25.0f;
+        volumeNoticeTimer = 60.0f;
+        volumePulseTimer = 25.0f;
         i = volume;
         if (clStream_IsPlaying(BGM_SYS_SLT)) {
             clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(i));
@@ -291,6 +294,10 @@ clCSSceneCardBrowse::~clCSSceneCardBrowse() {
     DestroyRumbleController();
 }
 
+/* Page 1, basic data: the character and its kart model, the name, title
+ * and plays left, the photo setting with the brake prompt, and the five
+ * volume buttons; a changed volume shows a red notice for 60 frames and
+ * two rings that grow from the chosen button over 25. */
 void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha) {
     OptionDrawPoint rowOrigin;
     float nameX, rowY;
@@ -361,7 +368,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
             Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0_GREY + i);
         }
     }
-    if (fade50 < 60.0f) {
+    if (volumeNoticeTimer < 60.0f) {
         texture = GetLangText(LANG_SETTING_CHANGED);
         Draw2D_TextF0RGBA(layer, 428.0f + x, rowY, 1.0f, 0.0f, 0.0f, alpha, texture);
     } else if (isEnglishVersion() == 0) {
@@ -371,8 +378,8 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     item->SetPos(526.0f + x, 388.0f + y);
     item->alpha = alpha;
     item->Draw();
-    if (fade54 < 25.0f) {
-        float t = fade54;
+    if (volumePulseTimer < 25.0f) {
+        float t = volumePulseTimer;
         if (t < 10.0f) {
             pulseAlpha = t / 10.0f;
             pulseScale = 0.5f + (0.5f * t) / 10.0f;
@@ -380,9 +387,12 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
             pulseScale = 1.0f + (t - 10.0f) / 10.0f;
             pulseAlpha = 1.0f - (t - 10.0f) / 10.0f;
         }
+        /* Original slip: from 20 to 24 neither is set, and the first ring
+         * is drawn with whatever f28 / f29 held on entry
+         * (original_bugs.md). */
         Draw2D_SpriteScaledAlpha(layer, rowOrigin.x + optionPositions[volume], rowOrigin.y, pulseScale,
                                  pulseScale, pulseAlpha * alpha, RES_CARD_OPTION_FRAME);
-        t = fade54;
+        t = volumePulseTimer;
         if (t > 5.0f) {
             if (t < 15.0f) {
                 float d = t - 5.0f;
@@ -403,12 +413,12 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
 
     if (isEnglishVersion() == 1) {
         Draw2D_TextF0Alpha(layer, 35.0f + x, 112.0f + y, alpha, "Number of item(s) received %02d/%d",
-                           count, 0x3c);
+                           count, 60);
         Draw2D_TextF1Alpha(layer, 388.0f + x, 112.0f + y, alpha, "2/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "page");
     } else {
         Draw2D_TextF1Alpha(layer, 35.0f + x, 112.0f + y, alpha, "アイテム獲得数%02d", count);
-        Draw2D_TextF0Alpha(layer, (280.0f + x) - 16.0f, rowY2 = 114.0f + y, alpha, "／%d個中", 0x3c);
+        Draw2D_TextF0Alpha(layer, (280.0f + x) - 16.0f, rowY2 = 114.0f + y, alpha, "／%d個中", 60);
         Draw2D_TextF1Alpha(layer, 366.0f + x, 112.0f + y, alpha, "2/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, rowY2, alpha, "ページ");
     }
@@ -555,6 +565,11 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
     }
 }
 
+/* Page 3, grand prix: a bar per cup (pink once all four rounds and the
+ * challenge are cleared), the round buttons (a round lights once the one
+ * before it is cleared) with clear stamps, and the challenge, or the
+ * 150cc tag from rule 2 on. The sixth cup is unknown until the first five
+ * have all their rounds. */
 void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float alpha) {
 
     if (isEnglishVersion() == 1) {
@@ -622,6 +637,9 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
     }
 }
 
+/* Page 4, versus: the wins and losses in big digits and 100 places, a cup
+ * for each win (their shine runs along the diagonals as scroll grows) and
+ * stars for the rest, blue on the milestones and numbered every tenth. */
 void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alpha) {
     float colX;
     float gridY;
@@ -658,26 +676,26 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
         int row = i / 20;
         float px = 30.0f * col + colX;
         float py = 32.0f * row + gridY;
-        id = 0x647;
+        id = RES_CARD_WIN_EMPTY;
         if (i < wins) {
             int k = col + row;
-            id = 0x654;
+            id = RES_CARD_WIN_CUP;
             if (k <= scroll) {
                 int v = ((scroll - k) * 4 + scrollTimer) / 4;
                 if (v < 6) {
-                    id = v + 0x654;
+                    id = v + RES_CARD_WIN_CUP;
                 }
             }
         } else {
             if (row & 1) {
-                id = 0x649;
+                id = RES_CARD_WIN_EMPTY_ALT;
             }
-            const int *p = optionThresholds;
+            const int *p = winMilestones;
             for (int j = 0; j < 17; j++, p++) {
                 if (i + 1 == *p) {
                     id--;
                     if ((i + 1) % 10 == 0) {
-                        id = i / 10 + 0x64A;
+                        id = i / 10 + RES_CARD_WIN_10;
                     }
                     break;
                 }
@@ -758,14 +776,18 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
 
 inline void clCSSceneCardBrowse::ApplyVolume() {
     player->volume = volume;
-    fade50 = 0.0f;
-    fade54 = 0.0f;
+    volumeNoticeTimer = 0.0f;
+    volumePulseTimer = 0.0f;
     unsigned char v = volume;
     if (clStream_IsPlaying(BGM_SYS_SLT)) {
         clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
     }
 }
 
+/* The page's own input: page 1 steps the volume with the wheel and turns
+ * the photo setting with the brake, page 2 moves the item cursor (60
+ * places, wrapping), page 4 runs the cups' shine across the grid and
+ * waits 120 frames before the next run. */
 void clCSSceneCardBrowse::UpdatePage(int mode) {
     switch (mode) {
     case clCSSceneCardBrowse::PAGE_BASIC:
@@ -790,11 +812,11 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
             camera = !camera;
             player->camera = camera;
         }
-        if (fade50 < 60.0f) {
-            fade50 += 1.0f;
+        if (volumeNoticeTimer < 60.0f) {
+            volumeNoticeTimer += 1.0f;
         }
-        if (fade54 < 25.0f) {
-            fade54 += 1.0f;
+        if (volumePulseTimer < 25.0f) {
+            volumePulseTimer += 1.0f;
         }
         if ((blink += 1.0f) >= 240.0f) {
             blink = 0.0f;
@@ -847,6 +869,11 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
     }
 }
 
+/* Counts down the 30 seconds; the pedal, the item button or the time
+ * leaves, the cancel button slides to the next page (setting it up: the
+ * card's volume on page 1, the game's on the others). Then draws the
+ * folder and the page for the state: fade in, browse, slide (15 frames),
+ * fade out (30). */
 void clCSSceneCardBrowse::Update() {
     float t;
 
@@ -886,8 +913,8 @@ void clCSSceneCardBrowse::Update() {
             switch (nextPage) {
             case PAGE_BASIC: {
                 blink = 0.0f;
-                fade50 = 60.0f;
-                fade54 = 25.0f;
+                volumeNoticeTimer = 60.0f;
+                volumePulseTimer = 25.0f;
                 unsigned char v = volume;
                 if (clStream_IsPlaying(BGM_SYS_SLT)) {
                     clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
@@ -897,6 +924,9 @@ void clCSSceneCardBrowse::Update() {
             case PAGE_ITEM:
                 blink2 = 0.0f;
                 int k;
+                /* original slip: selItem starts at 0, not -1, so the
+                 * test below never picks the first unlocked item and the
+                 * cursor always starts on slot 0 (original_bugs.md) */
                 count = selItem = k = 0;
                 for (; k < 60; k++) {
                     if (player->unlockFlags[k]) {

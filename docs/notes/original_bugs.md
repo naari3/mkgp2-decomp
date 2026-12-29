@@ -75,6 +75,7 @@ last section.
 | `FlowTimer_UpdateDigits` | clFlow.cpp | Picks ring sprite 0 when the previous second is `< -1`, but it is -1 before the first second shown and never lower, so ring 0 (anim 0xA6) is never used (`cmpwi -1`, `bge` in the target). | asm |
 | `clFlow::Draw` | clFlow.cpp | The screen fade passes 255 and 255 - level * 25 to SprSlot_SetColor, which takes 0-1 and multiplies by 255; converted to a byte, the colour becomes 1 (black) and the alpha 1, 26, 51, ... 126 as the fade level rises, instead of the white the arguments ask for (the low-8-bit conversion is our reading of fctiwz + stb). | reading |
 | `clLiveTest::~clLiveTest` | clLiveTest.cpp | Tests `g_displayContext == 0` before deleting it, as clMiyoshi does, so it deletes only a null pointer and the context stays. | asm |
+| clCSSceneCardBrowse::DrawBasicData | clCSSceneCardBrowse.cpp | the first ring after a volume change sets its scale and alpha only below 20 frames; on frames 20 to 24 of the 25 it is drawn with uninitialised values | asm: the 20..25 path skips both writes and passes f29 / f28 as they came in |
 
 ## Reads and writes outside an array
 
@@ -125,3 +126,4 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | `clFlowRound::clFlowRound` | clFlowRound.cpp | Preloads the cup panel `kCupPanelResIds[row][0]`, where row is the cup's place in the course select order (g_cupRoundResRow, which indexes the other tables), but shows `kCupPanelResIds[g_cupId - 1][level]`: the preload is another cup's locked panel, and the shown one is loaded when first drawn (the target indexes the table with the same register as s_roundRes, the row times 6). | asm |
 | `NameEntry::Commit` | flowcard/name_entry.hpp | The loop that clears trailing full-width spaces of the default name starts at buf[5], the terminator 0, so it stops at once (the target's unrolled compares start at r1+0x12, buf[5]). The default names have no such spaces, so nothing changes. | asm |
 | clFlowRoulette::Update | clFlowRoulette.cpp | the reels' intro height is `160 + 45 * (float)(intro / 8)`: integer division, so they stand still and jump 45 down on frame 8 while the alpha (a float division) fades smoothly; probably meant to slide | asm: srawi 3 / addze before the float convert |
+| clCSSceneCardBrowse::Update | clCSSceneCardBrowse.cpp | turning to the item page sets `count = selItem = k = 0` and then picks the first unlocked item only `if (selItem < 0)`, which is never true: the cursor always starts on slot 0, locked or not | asm |

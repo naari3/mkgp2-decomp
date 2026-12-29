@@ -40,7 +40,7 @@ struct clCSSceneCardBrowse : clSceneInterface {
     unsigned char brakeHeld, brakePressed; char pad1e[2]; /* brake pedal past 0.7; pressed only on the first frame (toggles the camera) */
     PlayerData *player;
     clCSKartModel *driver;
-    int timeout;             /* frames left (0x708 = 30 s) */
+    int timeout;             /* frames left (1800 = 30 s) */
     clMnTimeSprTask *timeSpr;   /* the countdown */
     clMnPedalSprTask *pedalSpr; /* the pedal prompt */
     clCSPartsPageChange *badge; clCSPartsPedal *prompt; clCSPartsHandle *item, *extraItem;
@@ -48,7 +48,7 @@ struct clCSSceneCardBrowse : clSceneInterface {
     int character;           /* the driver shown (PlayerData::variant) */
     bool camera;    /* PlayerData::camera, toggled on page 0 */
     char pad4d[3];
-    float fade50, fade54;    /* page 0: volume warning and volume pulse timers */
+    float volumeNoticeTimer, volumePulseTimer;    /* page 0: volume warning and volume pulse timers */
     unsigned char volume;    /* PlayerData::volume, 0..4 */
     char pad59[3];
     float blink2;            /* page 1: the selected item's bounce */
