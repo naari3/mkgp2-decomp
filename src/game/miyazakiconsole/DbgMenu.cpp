@@ -24,6 +24,8 @@ int g_dbgMenuY;
 
 }
 
+/* Opens a menu called name on top of the current one (as the root when none
+ * is open). */
 extern "C" Menu *DbgMenu_Push(const char *name) {
     Menu *m = new Menu(name);
     if (g_dbgMenuRoot != 0) {
@@ -56,6 +58,7 @@ extern "C" void DbgMenu_Pop(void) {
     }
 }
 
+/* Closes the popup and frees every open menu. */
 extern "C" void DbgMenu_CloseAll(void) {
     if (g_dbgMenuPopup != 0) {
         delete g_dbgMenuPopup;
@@ -328,6 +331,8 @@ void Menu::Draw(int x, int y, unsigned char dim) {
     }
 }
 
+/* Replaces the popup with a new one called name, placed at the cursor when
+ * atCursor; 0 when no menu is open. */
 extern "C" Menu *DbgMenu_OpenPopup(const char *name, unsigned char atCursor) {
     if (g_dbgMenuRoot == 0) {
         return 0;
@@ -376,6 +381,7 @@ void Menu::AddItem(const char *name) {
     count++;
 }
 
+/* Frees the items; the cursor goes back to the top. */
 void Menu::Clear() {
     if (head != 0) {
         MenuItem *p = head;

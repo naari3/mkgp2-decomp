@@ -377,6 +377,8 @@ void ClStream::FillChunk() {
     }
 }
 
+/* The stream's volume scaled by its bus's volume and the attract or game
+ * volume (each out of 128). */
 inline unsigned char ClStream::GetVolume() {
     unsigned int volume;
     if (g_clStreamAttractMode) {
@@ -389,6 +391,8 @@ inline unsigned char ClStream::GetVolume() {
     return (this->volume * volume) >> 7;
 }
 
+/* The file's rate raised by the stream's step: 5, 10, 15, 25 or 50 %, and
+ * step 6 four times. */
 inline unsigned int ClStream::GetFrequency() {
     unsigned int frequency = info->frequency;
     switch (rate) {

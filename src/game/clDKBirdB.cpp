@@ -121,6 +121,7 @@ void clDKBirdB::Update() {
     }
 }
 
+/* Draws each flying bird in view at its frame, place and heading. */
 void clDKBirdB::Draw() {
     for (int i = 0; i < 3; i++) {
         if (markers[i].state == DKBIRD_FLY && Cull_SphereVisible(&markers[i].pos, 30.0f)) {

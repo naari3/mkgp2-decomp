@@ -139,6 +139,7 @@ MapEffectFA::MapEffectFA() {
     soundPlayed = 0;
 }
 
+/* Frees the shared model and the three effect models. */
 static void Release(void) {
     if (g_mapEffectFASharedModel != 0) {
         delete g_mapEffectFASharedModel;

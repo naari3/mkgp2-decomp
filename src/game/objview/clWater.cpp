@@ -275,6 +275,8 @@ void clWater::Update() {
     }
 }
 
+/* Dino stadium's water as one, unless the camera is inside it; elsewhere
+ * every water item. */
 void clWater::Draw() {
     if (type == CUP_DN) {
         if (inside == 1) {

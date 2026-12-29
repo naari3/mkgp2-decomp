@@ -892,6 +892,8 @@ int clFlowCCCharaItem::Update() {
     }
 }
 
+/* clFlowCCCharaItem::Draw and clFlowCCItem::Draw: the page's sprites and
+ * texts. */
 void clFlowCCCharaItem::Draw() {
     for (int i = 0; i < 11; i++) {
         if (grp[i] != 0) {
@@ -1170,6 +1172,8 @@ int clFlowCCGP::Update() {
     }
 }
 
+/* The GP page's sprites and texts, and the URA star once the class's URA
+ * cups are open. */
 void clFlowCCGP::Draw() {
     for (int i = 0; i < 9; i++) {
         if (grp[i] != 0) {
@@ -1532,6 +1536,8 @@ int clFlowCardCheck::Update() {
     return result;
 }
 
+/* The current page and, while it slides out, the previous one, then the
+ * page indicator. */
 void clFlowCardCheck::Draw() {
     clFlowCCInterface *p = pages[page];
     if (p != 0 && p->active == 1) {

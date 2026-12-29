@@ -2216,6 +2216,8 @@ int RaceVoice_OnSuperStarUse(int kart) {
     return 1;
 }
 
+/* Records that kart idx's homing item is after kart target (both 0..7);
+ * 0 when out of range or before the voice system starts. */
 int RaceVoice_SetHomingTarget(int idx, int target) {
     if (!g_voiceSystemInitDone) {
         return 0;

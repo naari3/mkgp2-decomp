@@ -237,6 +237,8 @@ inline void GtSetScale(clCSModel *o, float s, float k) {
     o->SetScale(v, v, v);
 }
 
+/* Three banana models for the item panel, placed by the trio tables and
+ * starting invisible. */
 inline ObjTrio::ObjTrio() {
     layer = 1;
     for (int i = 0; i < 3; i++) {

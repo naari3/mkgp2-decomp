@@ -90,6 +90,7 @@ int g_homingSharedEffectRefs;
 }
 
 /* Generated behind the functions that call it, being templates. */
+/* Brings v into lo..hi by adding or taking away the range's width. */
 template <class T>
 T WrapRange(T v, T lo, T hi) {
     T range = hi - lo;
@@ -128,6 +129,8 @@ inline void HomingReticle::SetPos(float x, float y, float z) {
     pos.z = z;
 }
 
+/* Off, with no rings on; the first reticle makes the shared effect, which
+ * the reticles count. */
 inline HomingReticle::HomingReticle() {
     if (g_homingSharedEffect == 0) {
         g_homingSharedEffect = new SharedEffect();
@@ -381,6 +384,7 @@ inline void HomingReticleLayer::ApproachSize(float size, float t) {
     sy = Approach(sy, size, t);
 }
 
+/* Turns the layer on at scale, rotation and colour. */
 inline void HomingReticleLayer::SetScalar(const float &scale, float rotation, float red, float green, float blue,
                               float alpha) {
     on = 1;
@@ -416,6 +420,7 @@ inline void HomingReticleLayer::Fade(float scale, float rotation, const float *r
     color[3] += -color[3] * t;
 }
 
+/* Turns the layer on with the colour t of the way from a to b. */
 inline void HomingReticleLayer::SetInterpolated(float scale, float rotation, const float *a, const float *b, float t,
                                     float alpha) {
     float blue = Interpolate(a[2], b[2], t);

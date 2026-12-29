@@ -120,6 +120,7 @@ inline void ResTrio::Draw(int layer) {
     res[2].DrawOnce(layer);
 }
 
+/* The panel's tail, its three texts and eleven sprites, once. */
 inline void HudResSet::Draw() {
     int i;
     TextRenderer *ctx = TextRenderer::GetInstance();

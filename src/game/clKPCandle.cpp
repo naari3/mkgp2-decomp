@@ -45,6 +45,7 @@ void clKPCandle::Update() {
     }
 }
 
+/* Draws a flame 8 above each candle joint that is in view. */
 void clKPCandle::Draw() {
     Vec pos;
 

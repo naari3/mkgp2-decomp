@@ -104,6 +104,7 @@ const CupSide g_cupArrowPositions[8] = {
 };
 extern short g_cupBannerIds[];
 
+/* Sets the alpha of the four next/open marks and the message. */
 inline void clFlowCup::SetPairAlpha(float a) {
     pairs[0].nextMark->alpha = a;
     pairs[0].openMark->alpha = a;

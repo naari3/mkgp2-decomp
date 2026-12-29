@@ -90,6 +90,7 @@ extern SuspParam g_suspParams[2];
 
 unsigned char KartMovement_ProbeGround(Vec *pos, float *height, Vec *normal, unsigned int *terrain);
 
+/* At rest on the given speed table, normal class, full acceleration. */
 inline SpeedCurve::SpeedCurve(const SpeedTable *table, int curveCount, bool clampSpeed) {
     clamp = clampSpeed;
     speedTable = table;

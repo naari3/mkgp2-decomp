@@ -615,7 +615,7 @@ void clFlow::Draw() {
         SprSlot_Create(0x1B12, 6, 0, 0, 0);
         SprSlot_SetPos(320.0f, 374.0f + g_screenFadeY);
         SprSlot_Commit();
-        SprSlot_Create(0x1B13, 6, 0, 0, 0);
+        SprSlot_Create(RES_VS_WAIT_TEXT, 6, 0, 0, 0);
         SprSlot_SetPos(320.0f, 366.0f + g_screenFadeY);
         SprSlot_Commit();
     }
@@ -1148,6 +1148,7 @@ void StartScreenFade(float y) {
     }
 }
 
+/* Turns a running fade-in into a fade-out; with reset clears the fade. */
 void EndScreenFade(unsigned char reset) {
     if (reset) {
         g_screenFadeIn = 0;

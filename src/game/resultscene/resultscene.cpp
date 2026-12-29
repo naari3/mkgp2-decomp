@@ -308,6 +308,7 @@ clAccoladeTask::~clAccoladeTask() {
     SpriteHandle_ResetAll();
 }
 
+/* The slides, the stars, the karts and the fade, once per Update. */
 void clStaffrollTask::Draw() {
     if (drawPending) {
         Fade_Draw(slides);
@@ -552,7 +553,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
     for (int i = 0; i < 13; i++) {
         PreloadResource(g_resultFrameAnimBase[half] + i);
     }
-    for (int i = 0x1da1; i <= 0x1de9; i++) {
+    for (int i = RES_ENDING_FONT_A; i <= RES_ENDING_FONT_A + 72; i++) {
         PreloadResource(i);
     }
     if (region == REGION_ENG) {
@@ -573,6 +574,8 @@ extern "C" {
 unsigned char IsCardPlayAvailable(); bool PlayerData_IsUraUnlocked(const PlayerData *,int);
 #include "dolphin/gx/GXManage.h"
 }
+/* The ending message over its plate animation: the URA cups opening on even
+ * endings, the 4000-coin hint on odd ones, each with its sound. */
 inline clMessageTask::clMessageTask(int i) :
     idx(i), timer(0), phase(0), done(0), sprite(new Sprite(0x99, 1, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 0.0f)) {
     message.Show(320.0f, 240.0f);

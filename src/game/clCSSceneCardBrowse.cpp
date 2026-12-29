@@ -1012,6 +1012,7 @@ void clCSSceneCardBrowse::Update() {
     }
 }
 
+/* The timer and pedal prompts, then every model and sprite layer. */
 void clCSSceneCardBrowse::Draw() {
     if (done == 0 && active == 1) {
         timeSpr->Draw();

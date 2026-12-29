@@ -1614,6 +1614,7 @@ extern "C" void JObjTranslateDObjs(HSD_JObj *jobj, float x, float y) {
     }
 }
 
+/* Shifts the textures of a joint and its children (not into instances). */
 extern "C" void JObjTree_TranslateTObjs(HSD_JObj *jobj, float x, float y) {
     if (jobj == 0) {
         return;
@@ -1680,6 +1681,8 @@ extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src) {
 extern "C" void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int mode) {
     JObjTree_SetMObjBuffers(jobj, GetSrc(mode));
 }
+/* Gives every material of a joint tree a copy of the 12-byte pixel engine
+ * settings src (not into instances). */
 extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
     if (jobj != 0 && src != 0) {
         MOBJBUF_ASSERT(jobj);
@@ -1691,6 +1694,8 @@ extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
         }
     }
 }
+/* Copies the 12-byte pixel engine settings src into the material, giving
+ * it a block first if it has none. */
 extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src) {
     if (mobj != 0 && src != 0) {
         if (mobj->pe == 0) {
@@ -1759,6 +1764,7 @@ extern "C" void JObj_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char alpha) {
     }
 }
 
+/* Sets the adjust colour's alpha on every material of a joint tree. */
 extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char v) {
     if (jobj == 0) {
         return;
@@ -1778,6 +1784,7 @@ extern "C" void AdjustColorMObj_InitClass(void) {
     g_adjustColorMObjClass.setupTev = AdjustColorMObj_SetupTev;
 }
 
+/* Loads the material as usual and starts its adjust colour black, opaque. */
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
     int r = hsdMObj.load(mobj, desc);
     if (r != 0) {
@@ -1790,6 +1797,8 @@ extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
     return 0;
 }
 
+/* Adds a TEV stage after the material's own that mixes its result with the
+ * adjust colour and alpha. */
 extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list) {
     HSD_TExp *t = (HSD_TExp *)hsdMObj.setupTev(mobj, tobjTop, list);
     HSD_TExp *c1 = HSD_TExpCnst(&mobj->ext.color[0], 1, 0, (HSD_TExp **)list);

@@ -85,6 +85,8 @@ void clMRPukupuku::Update() {
     }
 }
 
+/* Draws each puffer fish that is out of the water and in view, with its
+ * bob, heading and roll. */
 void clMRPukupuku::Draw() {
     if (slots == 0) {
         return;

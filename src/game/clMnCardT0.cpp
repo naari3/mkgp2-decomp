@@ -326,6 +326,8 @@ extern "C" clSceneInterface *clMnCard_Create() { return new clMnCard; }
 void clMnCard::Destroy() {
     delete this;
 }
+/* Runs the card menu's tasks, the yes/no windows and the popups, taking the
+ * result of the first task; done once no task is left. */
 void clMnCard::Update() {
     if (done == 0) {
         clMnTaskInterface *p = seq->Find(0);

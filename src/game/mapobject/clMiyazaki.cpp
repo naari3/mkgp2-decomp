@@ -169,6 +169,8 @@ static inline void MapDebugSelectStart() {
     }
 }
 
+/* Moves the viewer's eye with the stick (20 a frame at full tilt): across
+ * and forward from above (mode 1), across and up from the front. */
 static inline void MapDebugMoveCamera(clInputInterface *input) {
     float axis = input->GetSteering();
     if (axis > 0.2f || axis < (-0.2f)) {
@@ -323,6 +325,7 @@ int clMiyazaki::Update() {
     return FLOWJUMP_STAY;
 }
 
+/* The console scene (with its labels) or the menus and console text. */
 void clMiyazaki::Draw() {
 
     if (g_miyazakiScene != 0) {
@@ -927,6 +930,7 @@ void clPathNode::Append(clPathNode *n) {
     }
 }
 
+/* Appends a new area to the list and makes it current; 0 if out of memory. */
 unsigned char MiyazakiConsole_AddPathNode() {
     clPathNode *n = new clPathNode;
     if (n != 0) {
@@ -1130,6 +1134,8 @@ static inline unsigned char MapDebugFindFile(char *dst, unsigned int index) {
     return 0;
 }
 
+/* Draws the area list: the current area outlined with its corner marked in
+ * red, the others as faint quads. */
 static inline void MapDebugDrawPath() {
                 clPathNode *node = g_miyazakiPathHead;
                 while (node) {
@@ -1283,6 +1289,7 @@ inline void clSceneInterface::SetScene() {
     if (g_dbgMenuActive != 0) g_dbgMenuActive = 0;
 }
 
+/* The next-challenge test's stage popup (Stage1..6). */
 static inline void SelectCharacterMenu() {
     Menu *menu = DbgMenu_OpenPopup("Select State", 1);
     if (menu) {

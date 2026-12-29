@@ -155,6 +155,8 @@ void clDKOstrich::Update() {
     }
 }
 
+/* Draws each ostrich still on the course and in view at its frame,
+ * place and heading. */
 void clDKOstrich::Draw() {
     Vec view;
     for (int i = 0; i < 2; ++i) {

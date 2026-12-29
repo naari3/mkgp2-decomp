@@ -57,6 +57,8 @@ extern const float kTaRankingSlideX[2][3] = {
 };
 }
 
+/* Draws an active panel item and its sprite, flushing the sprite layers
+ * when the item asks. */
 static void DrawItem(PanelItem *p) {
     if (p->active) {
         if (p->sprite) {
@@ -192,7 +194,7 @@ void clCSPartsTARanking::Show() {
     for (int row = 0; row < 10; row++) {
         time = TaRecord_GetTime_Current(row);
         entry = TaRecord_GetEntry_Current(row);
-        vec.push_back(new PanelIcon(960.0f + xs[0], y, 0x1cde + row, 7));
+        vec.push_back(new PanelIcon(960.0f + xs[0], y, RES_TARANK_PLACE_1ST + row, 7));
         vec.push_back(new PanelIcon(960.0f + xs[1], y, Chara_GetIconId(entry->chara), 7));
         for (int part = 0; part < 5; part++) {
             res = Glyph_GetLargeResource(entry->name[part]);
@@ -232,7 +234,7 @@ void clCSPartsTARanking::Show() {
         }
         for (int d = 0; d < 9; d++) {
             int digit = Time_GetClockDigit(d, time);
-            vec.push_back(new PanelIcon(960.0f + xs[TACOL_TIME + d], y, 0x1ce8 + digit, 7));
+            vec.push_back(new PanelIcon(960.0f + xs[TACOL_TIME + d], y, RES_TARANK_DIGIT_0 + digit, 7));
         }
         y += 36.0f;
     }
@@ -241,7 +243,7 @@ void clCSPartsTARanking::Show() {
     item->tracks[0].Set(0.0f, 1.0f, 1.0f / 15.0f);
     vec.push_back(item);
 
-    item = new PanelIcon(320.0f, 36.0f * rank + 90.0f, 0x1cf4, 3, 0x23, 1);
+    item = new PanelIcon(320.0f, 36.0f * rank + 90.0f, RES_TARANK_HIGHLIGHT, 3, 0x23, 1);
     item->tracks[0].Set(0.0f, 1.0f, 0.125f);
     item->tracks[1].Set(1.25f, 1.25f, 1.0e39f);
     vec.push_back(item);
@@ -273,14 +275,16 @@ void clCSPartsTARanking::Start() {
     timer = 0.0f;
 }
 
+/* Starts closing: the highlight, pedal and skip caption (the items after
+ * the ten rows and the course name) fade out, and the reverse mark too. */
 void clCSPartsTARanking::Close() {
     state = STATE_CLOSE;
     timer = 0.0f;
-    PanelItem *e = vec.at(0x17d);
+    PanelItem *e = vec.at(10 * TACOL_COUNT + 1); /* the highlight */
     e->tracks[0].SetAll(1.0f, 0.0f, 0.125f, 0.0f, 1.0f);
-    e = vec.at(0x17e);
+    e = vec.at(10 * TACOL_COUNT + 2); /* the pedal */
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
-    e = vec.at(0x17f);
+    e = vec.at(10 * TACOL_COUNT + 3); /* "skip" */
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
     reverseMark->FadeOut();
 }

@@ -825,6 +825,10 @@ enum AttractSprite {
     RES_SEL4_REVERSE = 0x75D, /* "REVERSE" */
     RES_SEL4_RANK_1ST = 0x769, /* "1st" */
     RES_SEL4_CLOCK_DIGIT_0 = 0x778, /* + Time_GetClockDigit */
+    /* tpl2_res_TArank.tpl: the time attack ranking after a run. */
+    RES_TARANK_PLACE_1ST = 0x1CDE, /* + row, "1st" to "10th" */
+    RES_TARANK_DIGIT_0 = 0x1CE8, /* + Time_GetClockDigit */
+    RES_TARANK_HIGHLIGHT = 0x1CF4, /* the gold bar on the new record's row */
     /* tpl2_JP_sprite_card_error.tpl */
     RES_CARD_ERROR_NO_PLAY = 0x1553, /* "ただいまカードを使って遊ぶことはできません" */
     RES_CARD_ERROR_NO_NEW_CARD = 0x1554, /* "ただいまカードの新規発行はできません" */

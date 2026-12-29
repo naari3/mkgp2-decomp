@@ -224,6 +224,8 @@ extern "C" void NokoNoko_UpdateAll(void) {
     }
 }
 
+/* Stops every Koopa Troopa that has not been knocked over: standing, no
+ * timer, no speed or turning. */
 extern "C" void NokoNoko_StopAllAlive(void) {
     if (g_nokonokoEnable == 0) {
         return;

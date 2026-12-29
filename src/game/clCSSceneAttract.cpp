@@ -1608,6 +1608,7 @@ public:
     void LoadModeModel(int mode);
 };
 
+/* Loads cut mode's animated camera from path once and shows its first frame. */
 static void LoadCam_(clACamera *(&cams)[21], int mode, const char *path) {
     clACamera *&cam = cams[mode];
     if (cam == 0) {
@@ -1623,6 +1624,7 @@ static void LoadCam_(clACamera *(&cams)[21], int mode, const char *path) {
 
 #include "game/types/TaEntry.h"
 
+/* The ranking entry's title, a little narrower in Japanese. */
 static inline void TaDrawTitle(clRankLog *db, TaEntry *e, float x, float y) {
     if (db != 0) {
         const char *name = db->GetTitleName(e->title, e->titleCount, e->chara, 0);
@@ -2187,6 +2189,8 @@ inline void clCSPartsNintendo::Draw() {
 inline unsigned char clCSPartsNintendo::IsDone() {
     return state == STATE_DONE;
 }
+/* clCSPartsNintendo::Update and clCSPartsNamco::Update: fade in over 30
+ * frames, hold to 90, fade out over 28 and end at 120. */
 inline void clCSPartsNintendo::Update() {
     if (state != STATE_DONE) {
         if (t < 30.0f) {
