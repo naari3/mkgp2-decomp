@@ -285,6 +285,12 @@ inline void BlackShell::Draw() {
 /* Draws each live flame twice, an outer and an inner billboard, scaled
  * and faded by g_koopaFlameOuter* / Inner*; the inner one fades out over its
  * last 10 frames. */
+static inline void SetTranslation(float (*m)[4], const Vec &pos) {
+    m[0][3] = pos.x;
+    m[1][3] = pos.y;
+    m[2][3] = pos.z;
+}
+
 inline void KoopaFireball::Draw() {
     float(*proj)[4];
     float scale;
@@ -307,9 +313,7 @@ inline void KoopaFireball::Draw() {
         PSMTXConcat(m, proj, m);
         PSMTXRotRad(rot, 'X', -0.7853982f);
         PSMTXConcat(m, rot, m);
-        m[0][3] = flames[i].pos.x;
-        m[1][3] = flames[i].pos.y;
-        m[2][3] = flames[i].pos.z;
+        SetTranslation(m, flames[i].pos);
         model->SetColorAlphaOnly(alpha, 0);
         channel.PushTransform(m);
         scale = flames[i].scale * g_koopaFlameInnerScale;
@@ -319,9 +323,7 @@ inline void KoopaFireball::Draw() {
         }
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
-        m[0][3] = flames[i].pos.x;
-        m[1][3] = flames[i].pos.y;
-        m[2][3] = flames[i].pos.z;
+        SetTranslation(m, flames[i].pos);
         model->SetColorAlphaOnly(alpha, 0);
         channel.PushTransform(m);
     }
