@@ -138,7 +138,7 @@ void clCSAnim::update(float x, float y, float alpha) {
             } else if (key->type == CSANIM_GOTO) {
                 for (int i = 0;; i++) {
                     if (keys[i].type == CSANIM_END) {
-                        OSPanic(__FILE__, 0x86, "clCSAnim::update() : ACT_JUMP    not found LABEL\012");
+                        OSPanic(__FILE__, 134, "clCSAnim::update() : ACT_JUMP    not found LABEL\012");
                     }
                     if (keys[i].type == CSANIM_LABEL && key->count == keys[i].count) {
                         index = i;

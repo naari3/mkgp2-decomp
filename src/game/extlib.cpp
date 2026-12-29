@@ -192,7 +192,7 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
 
     u32 changed = 0;
     while (clist != 0) {
-        HSD_ASSERT(0x368, clist->type == HSD_TE_CNST);
+        HSD_ASSERT(872, clist->type == HSD_TE_CNST);
         if (clist->reg < 8) {
             changed |= 1 << clist->reg;
             if (clist->comp == HSD_TE_RGB) {

@@ -99,8 +99,8 @@ void clEffectSpeed::Stop() {
 
 clEffectSpeed::clEffectSpeed(clCarObject *p) :
     kart(p), mode(SPEEDFX_NONE), active(0),
-    scale(new(__FILE__, 0x95) nsEffectSpeed::clActionSpeedScale(this)),
-    mue(new(__FILE__, 0x96) nsEffectSpeed::clActionMueScale(this)) {
+    scale(new(__FILE__, 149) nsEffectSpeed::clActionSpeedScale(this)),
+    mue(new(__FILE__, 150) nsEffectSpeed::clActionMueScale(this)) {
     Stop();
 }
 
