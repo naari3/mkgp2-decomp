@@ -143,7 +143,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     float angle = 0.0f;
     int r = timer % 60;
     if (r > 0) {
-        angle = (float)(3.14159265358979323846 / 180.0 * (360.0f * ((float)r / 60.0f)));
+        angle = (float)DEG_TO_RAD_D(360.0f * ((float)r / 60.0f));
     }
     float amp = 45.0f * sinf(MTXDegToRad(180.0f) * Saturate<float>((float)timer / 60.0f, 0.0f, 1.0f));
     angle = 2.0f * angle;

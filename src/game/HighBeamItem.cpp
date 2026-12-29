@@ -330,7 +330,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                 if (1.0f < e->slot.alpha) {
                     e->slot.alpha = 1.0f;
                 }
-                stretchZ = 3.0 * ((0.2617993298918009 -
+                stretchZ = 3.0 * ((DEG_TO_RAD(15.0) -
                              Math_FAbs(Angle_Wrap(self->rotation.x - e->rot.x))) /
                             DEG_TO_RAD(15.0f)) +
                      1.0;
@@ -381,7 +381,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                     if (1.0f < e->slot.alpha) {
                         e->slot.alpha = 1.0f;
                     }
-                    float stretchZ = 3.0 * ((0.2617993298918009 -
+                    float stretchZ = 3.0 * ((DEG_TO_RAD(15.0) -
                                        Math_FAbs(Angle_Wrap(self->rotation.x - e->rot.x))) /
                                       DEG_TO_RAD(15.0f)) +
                                1.0;

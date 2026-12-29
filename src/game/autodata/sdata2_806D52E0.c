@@ -23,7 +23,7 @@ const float lbl_806D5308 = 12.0f;
 
 const float lbl_806D530C = DEG_TO_RAD(4.0f);
 
-const float lbl_806D5310 = 5e+01f;
+const float lbl_806D5310 = 50.0f;
 
 const float lbl_806D5314 = 1.7f;
 
@@ -49,7 +49,7 @@ const float lbl_806D533C = -8.0f;
 
 const float lbl_806D5340 = 1.3f;
 
-const float lbl_806D5344 = 1e+02f;
+const float lbl_806D5344 = 100.0f;
 
 const float lbl_806D5348 = DEG_TO_RAD(180.0f);
 
@@ -71,7 +71,7 @@ const float lbl_806D5368 = 1.8f;
 
 const float lbl_806D536C = 0.12f;
 
-const float lbl_806D5370 = 6e+01f;
+const float lbl_806D5370 = 60.0f;
 
 const float lbl_806D5374 = 0.85f;
 

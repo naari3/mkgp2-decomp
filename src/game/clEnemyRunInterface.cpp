@@ -623,7 +623,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
     RivalAvoidanceCandidate candidate;
     unsigned char found=FindRival(candidate);
     if(!found) return 0.0f;
-    if(2.7e+05f<candidate.distance || candidate.distance<192.0f) return 0.0f;
+    if(270000.0f<candidate.distance || candidate.distance<192.0f) return 0.0f;
     avoiding=1;
     float minDistance = 192.0f;
     float distanceRange = 269808.0f;
@@ -650,7 +650,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
     yaw=MTXDegToRad(90.0f)+yaw;
     float s=LUTTrig_SinRad(yaw);
     float c=LUTTrig_CosRad(yaw);
-    float distance=1e+03f;
+    float distance=1000.0f;
     RivalProbeOffset offset(distance,s,c);
     Vec3c endpoint;
     endpoint.Set(candidate.position.x+offset.x,candidate.position.y,candidate.position.z+offset.z);
@@ -671,7 +671,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
         set_vector(to, hit.x, hit.y, hit.z);
         distance=PSVECSquareDistance(&from,&to);
     }
-    if(distance>1e+03f) return amount;
+    if(distance>1000.0f) return amount;
     return -amount;
 }
 

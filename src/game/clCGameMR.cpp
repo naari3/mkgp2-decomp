@@ -320,7 +320,7 @@ inline void clCGameCoinBase::Launch(Vec *pos, float kx, float kz, float spread) 
         shots[i].pos.z = pos->z;
         shots[i].vel.x = 0.7f * LUTTrig_SinRad(angle);
         shots[i].vel.z = 0.7f * LUTTrig_CosRad(angle);
-        shots[i].vel.y = 1.8199999f;
+        shots[i].vel.y = 0.7f * 2.6f;
     }
 }
 

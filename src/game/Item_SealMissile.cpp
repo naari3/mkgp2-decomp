@@ -413,7 +413,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                     }
                 }
             }
-            if (Math_FAbs(self->rotation.x) < 1.5707959793508053) {
+            if (Math_FAbs(self->rotation.x) < DEG_TO_RAD(90.0)) {
                 w->u14.pitchVel -= DEG_TO_RAD(0.5f);
             } else {
                 w->u14.pitchVel += DEG_TO_RAD(0.5f);
@@ -594,7 +594,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     }
                 }
             }
-            if (Math_FAbs(self->rotation.x) < 1.5707959793508053) {
+            if (Math_FAbs(self->rotation.x) < DEG_TO_RAD(90.0)) {
                 w->u14.pitchVel -= DEG_TO_RAD(0.5f);
             } else {
                 w->u14.pitchVel += DEG_TO_RAD(0.5f);

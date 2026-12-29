@@ -48,8 +48,8 @@ const Vec kNokoNokoPath[21] = {
 };
 /* Rows: state, model, frames, speed, turn per frame. */
 const NokoKind kNokoKindsCircle[3] = {
-    { NOKO_RUN, NOKO_MODEL_RUN, 600, 0.4f, 0.010471974f },
-    { NOKO_RUN, NOKO_MODEL_RUN, 600, 0.4f, -0.010471974f },
+    { NOKO_RUN, NOKO_MODEL_RUN, 600, 0.4f, DEG_TO_RAD(0.6f) },
+    { NOKO_RUN, NOKO_MODEL_RUN, 600, 0.4f, DEG_TO_RAD(-0.6f) },
     { NOKO_STATE_END, NOKO_MODEL_STAND, 0, 0.0f, 0.0f }
 };
 const NokoKind kNokoKindsWalkTurn[3] = {

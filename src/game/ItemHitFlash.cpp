@@ -15,6 +15,7 @@
 #include "game/speed_curves.h"
 #include "game/KartItem.h"
 #include "game/MathLib.h"
+#include "game/DegToRad.h"
 #include "game/DrawEffectPool.h"
 #include "game/types/VfxSlot.h"
 #include "game/DrawEffectSpawn.h"
@@ -96,7 +97,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
         self->slot.resource = g_itemHitFlashResources[BANK][ROLE][SLOT];
         self->slot.BindResourceEx((unsigned char)self->slot.resource);
         if (ROLE == 1) {
-            self->rot.z = 0.017453289f * hitFlashRingRoll[SLOT];
+            self->rot.z = DEG_TO_RAD(hitFlashRingRoll[SLOT]);
         }
         self->work.hitFlash.time = 0.0f;
         self->work.hitFlash.keyOffset = hitFlashDelay[BANK][SLOT];

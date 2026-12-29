@@ -387,14 +387,14 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, 
         return 0;
     }
     float x = GetX(*pos);
-    *outHeight = -1e+05f; /* no ground */
+    *outHeight = -100000.0f; /* no ground */
     grid = g_collisionData.grid;
     int col = (x + grid->offsetX) / grid->cellWidth;
     int row = (pos->z + grid->offsetZ) / grid->cellDepth;
     if (col < 0 || row < 0 || col >= grid->width || row >= grid->height) {
         return 0;
     }
-    float best = 1e+12f;
+    float best = 1e12f;
     found = 0;
     unsigned char haveBest = 0;
     TerrainTri *triangles = grid->cells[grid->Index(row, col)].tris;
