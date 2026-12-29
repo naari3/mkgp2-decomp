@@ -10,9 +10,10 @@ extern "C++" {
 #include <memory>
 }
 
-/* The owned types derive from the plain ones (tried 12-28: one class each
- * with the constructor in it; RenderPass then loses the registers its base
- * pointers have, 30 words). */
+/* The owned types derive from the plain ones in TransitionEffectPrivate.h
+ * (tried 12-28: one class each with the constructor in it; RenderPass then
+ * loses the registers its base pointers have, 30 words). The shake and the
+ * roulette have no plain part. */
 struct TransitionFadeInit : TransitionFade {
     TransitionFadeInit() { delay = 0.0f; remaining = 0.0f; }
     ~TransitionFadeInit() {}
@@ -21,10 +22,10 @@ struct TransitionIrisInit : TransitionIris {
     TransitionIrisInit() { remaining = 0.0f; step = 0.0f; closing = 1; }
     ~TransitionIrisInit() {}
 };
-struct TransitionShakeInit {
+struct TransitionShake {
     float remaining;
-    TransitionShakeInit() { remaining = 0.0f; }
-    ~TransitionShakeInit() {}
+    TransitionShake() { remaining = 0.0f; }
+    ~TransitionShake() {}
     unsigned char Tick();
 };
 struct TransitionFlashInit : TransitionFlash {
@@ -38,18 +39,18 @@ struct TransitionQuadInit : TransitionQuad {
 #include "game/types/clNormal3D.h"
 #include "game/TransitionEffectMembers.h"
 #include "game/types/GXStateSaver.h"
-struct TransitionRouletteInit {
+struct TransitionRoulette {
     std::auto_ptr<clNormal3D> model;
     float remaining, speed, fade;
     int phase;
     float elapsed;
     unsigned char active;
-    TransitionRouletteInit() : model(new clNormal3D("warp.dat", 1)) {
+    TransitionRoulette() : model(new clNormal3D("warp.dat", 1)) {
         model->SetJObjFlagsAll(0x200);
         model->SetEnabled(1);
         remaining = 0.0f;
     }
-    ~TransitionRouletteInit() {}
+    ~TransitionRoulette() {}
 
     unsigned char Tick();
     void DrawCarAndQuad(float fade, float angle);
@@ -57,15 +58,14 @@ struct TransitionRouletteInit {
     void Draw();
 };
 #include "game/types/teSingleton.h"
-class clScreenEffect;
 class clScreenEffect : public teSingleton<clScreenEffect> {
 public:
     std::auto_ptr<TransitionFadeInit> fade;
     std::auto_ptr<TransitionIrisInit> iris;
-    std::auto_ptr<TransitionShakeInit> shake;
+    std::auto_ptr<TransitionShake> shake;
     std::auto_ptr<TransitionFlashInit> flash;
     std::auto_ptr<TransitionQuadInit> quad;
-    std::auto_ptr<TransitionRouletteInit> roulette;
+    std::auto_ptr<TransitionRoulette> roulette;
     int mode;
     float duration;
     unsigned char active;

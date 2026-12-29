@@ -221,7 +221,7 @@ int clScreenEffect::Start(float duration, int mode) {
     case SCREENFX_QUAD:
         return 0;
     case SCREENFX_ROULETTE: {
-        TransitionRouletteInit *p = roulette.get();
+        TransitionRoulette *p = roulette.get();
         if (p->remaining > 0.0f) {
             p->remaining = duration;
         } else {
@@ -280,7 +280,7 @@ static void ScreenDrawState() {
 /* The roulette model in front of the course camera, coming from 1000 to
  * 500 units away and fading in with fade, turned by angle; then a cyan
  * quad over the screen. */
-void TransitionRouletteInit::DrawCarAndQuad(float fade, float angle) {
+void TransitionRoulette::DrawCarAndQuad(float fade, float angle) {
     MtxPtr matrix = GetCourseScene3D()->GetInvViewMatrix();
     Vec position;
     position.x = 0.0f;
@@ -313,7 +313,7 @@ void TransitionRouletteInit::DrawCarAndQuad(float fade, float angle) {
 /* The roulette transition: the turning model (DrawCarAndQuad)
  * and, while active, a frame of four quads over it, nearly opaque at the
  * screen's edges and fading towards a 140 x 60 hole in the middle. */
-void TransitionRouletteInit::Draw() {
+void TransitionRoulette::Draw() {
     if (remaining <= 0.0f) return;
     DrawCarAndQuad(fade, speed);
     if (active != 1) return;
@@ -571,7 +571,7 @@ inline unsigned char TransitionFlash::Tick() {
     }
 }
 
-inline unsigned char TransitionShakeInit::Tick() {
+inline unsigned char TransitionShake::Tick() {
     if (remaining <= 0.0f) {
         return 0;
     } else {
@@ -580,7 +580,7 @@ inline unsigned char TransitionShakeInit::Tick() {
     }
 }
 
-inline unsigned char TransitionRouletteInit::Tick() {
+inline unsigned char TransitionRoulette::Tick() {
     if (remaining <= 0.0f) {
         return 0;
     } else {
@@ -645,8 +645,8 @@ void clScreenEffect::Tick() {
  * right after the destructor, and its cleanup generates the member and base
  * destructors (in destruction order) there, as in the target. */
 clScreenEffect::clScreenEffect()
-    : fade(new TransitionFadeInit), iris(new TransitionIrisInit), shake(new TransitionShakeInit),
-      flash(new TransitionFlashInit), quad(new TransitionQuadInit), roulette(new TransitionRouletteInit) {
+    : fade(new TransitionFadeInit), iris(new TransitionIrisInit), shake(new TransitionShake),
+      flash(new TransitionFlashInit), quad(new TransitionQuadInit), roulette(new TransitionRoulette) {
     mode = SCREENFX_NONE;
     duration = 0.0f;
 }
