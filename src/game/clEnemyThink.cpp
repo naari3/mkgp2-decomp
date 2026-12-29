@@ -41,7 +41,7 @@
 
 /* The item object of a computer kart is always a clEnemyItemDegu; the
  * interface does not have its non-virtual helpers. */
-static clEnemyItemDegu *ItemDegu(const clEnemyThink *self) { return (clEnemyItemDegu *)self->item.get(); }
+inline clEnemyItemDegu *clEnemyThink::ItemDegu() const { return (clEnemyItemDegu *)item.get(); }
 
 /* Clears every item effect timer; effectItem becomes the given item. */
 inline void clEnemyThink::ResetEffects(int effectItem) {
@@ -321,12 +321,12 @@ CollisionObject *clEnemyThink::GetCollidedObject() {
 unsigned char clEnemyThink::HasItemBoxHit() { return itemBoxHit; }
 
 unsigned int clEnemyThink::GetItemType() const {
-    clEnemyItemDegu *holder = ItemDegu(this);
+    clEnemyItemDegu *holder = ItemDegu();
     return holder ? (unsigned int)holder->GetItemType() : 0;
 }
 
 bool clEnemyThink::HasItem() {
-    clEnemyItemDegu *holder = ItemDegu(this);
+    clEnemyItemDegu *holder = ItemDegu();
     if (holder) {
         return holder->HasItem();
     }
@@ -460,7 +460,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         run->SetItemBoost(1);
         return 1;
     case HITREACT_LOSE_ITEM:
-        ItemDegu(this)->Cancel();
+        ItemDegu()->Cancel();
         break;
     }
     posture->ApplyItemHit(item, itemObj);
@@ -539,7 +539,7 @@ inline void clEnemyThink::Expire(ItemEffectBus *bus, int &timer, int id) {
 
 int clEnemyThink::CancelItem() {
     int result = driver->CancelHeldItem();
-    ItemDegu(this)->Cancel();
+    ItemDegu()->Cancel();
     return result;
 }
 
@@ -549,10 +549,10 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     if (itemId <= 0) {
         return 0;
     }
-    if (force == 0 && ItemDegu(this)->GetItemType() != 0) {
+    if (force == 0 && ItemDegu()->GetItemType() != 0) {
         return 0;
     }
-    ItemDegu(this)->SetItem(itemId, 0);
+    ItemDegu()->SetItem(itemId, 0);
     audio->PlayVoice(CHARAVOICE_ITEM);
     if (kyuusyuuTimer > 0) {
         driver->itemBus->ApplyItemEventClear(ITEM_KYUUSYUU_KINOKO);
@@ -564,7 +564,7 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
 }
 
 extern "C" {
-unsigned char clEnemyThink::IsItemIdle() { return ItemDegu(this)->IsIdle(); }
+unsigned char clEnemyThink::IsItemIdle() { return ItemDegu()->IsIdle(); }
 }
 
 /* Item effect timers */
@@ -577,7 +577,7 @@ void clEnemyThink::UpdateItemEffects() {
         if (pendingTimer <= 0) {
             pendingTimer = 0;
             if (pendingItem != 0) {
-                ItemDegu(this)->SetItem(pendingItem, 1);
+                ItemDegu()->SetItem(pendingItem, 1);
             }
             pendingItem = 0;
         }
@@ -589,10 +589,10 @@ void clEnemyThink::UpdateItemEffects() {
     } else {
         bus->ClearMask(ITEMFX_UNHITTABLE);
     }
-    ItemDegu(this)->Tick();
+    ItemDegu()->Tick();
     bus = driver->itemBus;
     EnemyItemTable *catalog = EnemyItemTable::Get();
-    int effectItem = ItemDegu(this)->GetGrantedItem();
+    int effectItem = ItemDegu()->GetGrantedItem();
     if (this->effectItem != effectItem) {
         switch (EnemyItemTable::Get()->GetEffectKind(effectItem)) {
         case EFFECT_HIGH_BEAM:

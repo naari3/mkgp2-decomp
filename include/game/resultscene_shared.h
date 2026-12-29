@@ -105,6 +105,9 @@ struct clCSPartsGetTitle : clCTaskInterface {
     SpritePairOwner *prompt;
     ChoicePanel *detail;
     float alpha;
+
+    void SaveTitle();    /* keeps the new title on the card data when it changed */
+    void DeletePrompt();
 };
 
 #include "game/types/clInputInterface.h"
@@ -221,19 +224,19 @@ static inline bool RSDetail_Accept(ChoicePanel *d) {
     return RSDetail_Mode(d) == 0;
 }
 
-static inline void RSSub_SaveTitle(clCSPartsGetTitle *s) {
+inline void clCSPartsGetTitle::SaveTitle() {
     clRankLog *t = teSingleton<clRankLog>::GetInstance();
-    if (s->titleChanged == 1 && t && t->GetTitleResult(&s->title, &s->rank, &s->character) == 1) {
-        g_playerData.title = s->title;
-        g_playerData.titleParam = s->rank;
-        g_playerData.titleName = s->character;
+    if (titleChanged == 1 && t && t->GetTitleResult(&title, &rank, &character) == 1) {
+        g_playerData.title = title;
+        g_playerData.titleParam = rank;
+        g_playerData.titleName = character;
     }
 }
 
-static inline void RSSub_DeletePrompt(clCSPartsGetTitle *s) {
-    if (s->prompt) {
-        delete s->prompt;
-        s->prompt = 0;
+inline void clCSPartsGetTitle::DeletePrompt() {
+    if (prompt) {
+        delete prompt;
+        prompt = 0;
     }
 }
 

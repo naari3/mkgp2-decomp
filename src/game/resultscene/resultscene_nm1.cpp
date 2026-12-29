@@ -230,7 +230,7 @@ void clCSPartsGetTitle::run() {
         break;
     case STATE_SHOWN:
         if (timer >= 300.0f || pressed) {
-            RSSub_DeletePrompt(this);
+            DeletePrompt();
             if (hasTitle) {
                 state = STATE_ASK_IN;
                 SpriteHandle_SetCornerAlpha(sprite, 0);
@@ -256,7 +256,7 @@ void clCSPartsGetTitle::run() {
         titleChanged = 1;
         state = STATE_DONE;
         timer = 0.0f;
-        RSSub_SaveTitle(this);
+        SaveTitle();
         break;
     case STATE_ASK_IN:
         if (timer <= 10.0f) {
@@ -299,7 +299,7 @@ void clCSPartsGetTitle::run() {
             state = STATE_ASK_CLOSE;
             timer = 0.0f;
             scale = -1.0f;
-            RSSub_SaveTitle(this);
+            SaveTitle();
         }
         break;
     case STATE_ASK_CLOSE:
@@ -315,7 +315,7 @@ void clCSPartsGetTitle::run() {
             state = STATE_DONE;
             timer = 0.0f;
             g_flashFx->Hide();
-            RSSub_DeletePrompt(this);
+            DeletePrompt();
             scale = -1.0f;
         }
         break;

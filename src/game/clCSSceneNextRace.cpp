@@ -47,12 +47,10 @@ class clRankLog;
 /* Yes/no window (table 0x8048EFD4). IsReady and DrawExtra are its last two
  * slots, overridden by the credit panel. */
 
-struct clCSPartsYNWindowNR;
-static unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel);
-
 struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     int coinsNeeded;
     unsigned char creditReady, expired, multiple, changed, confirmed;
+    unsigned char IsCreditReady() const;
     clCSPartsYNWindowNR() : clCSPartsYNWindow(0) {
         this->SetTimer(1200);
         coinsNeeded = CreditMgr_GetCoinsNeeded(1);
@@ -86,7 +84,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         changed = 1;
         SetTimer(1200);
     }
-    unsigned char creditReady = IsCreditReady(this);
+    unsigned char creditReady = IsCreditReady();
     int state = 0;
     unsigned char pressed = 0;
     if (teSingleton<clMenuInput>::GetInstance()) state = teSingleton<clMenuInput>::GetInstance()->dir;
@@ -181,8 +179,8 @@ finish:
 
 /* coinsNeeded is the coins still missing (CreditMgr_GetCoinsNeeded): 0 or less
  * means the next race can be paid for. */
-static unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel) {
-    return panel->coinsNeeded <= 0;
+inline unsigned char clCSPartsYNWindowNR::IsCreditReady() const {
+    return coinsNeeded <= 0;
 }
 
 struct clCSSceneNextRace : clSceneInterface {
@@ -190,6 +188,7 @@ struct clCSSceneNextRace : clSceneInterface {
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
+    void DrawInfo(float alpha);
     clCSPartsYNWindow *panel;
     int padC;
     unsigned char active;
@@ -254,25 +253,25 @@ clCSSceneNextRace::~clCSSceneNextRace() {
 /* The next race's course picture and its round and course names; with a card,
  * the item the winner gets (its icon, a plus for the special items from 159,
  * and its name in its class colour). */
-static void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
-    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(s->cup, s->course, s->variant));
-    Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(s->round, -1),
-                       Course_GetName(s->cup, s->course, -1));
-    if (s->cardRw && s->item != 0) {
-        int special = (s->item >= ITEM_NO_EQUIP) ? 1 : 0;
-        int descriptor = Item_GetTier(s->item);
-        Item_GetOverlayIcon(s->item);
+inline void clCSSceneNextRace::DrawInfo(float alpha) {
+    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(cup, course, variant));
+    Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(round, -1),
+                       Course_GetName(cup, course, -1));
+    if (cardRw && item != 0) {
+        int special = (item >= ITEM_NO_EQUIP) ? 1 : 0;
+        int descriptor = Item_GetTier(item);
+        Item_GetOverlayIcon(item);
         ItemClassColor *color = ItemClass_GetColor(descriptor);
-        Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetIconSprite(s->item));
+        Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetIconSprite(item));
         if (special) {
             Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, RES_CARD_PLUS);
         }
         Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, GetLangText(LANG_WINNERS_PRIZE));
         if (color) {
             Draw2D_TextF0RGBA(0, 332.0f, 141.0f, color->r, color->g, color->b, color->a * alpha,
-                              Item_GetLocalizedName(s->item));
+                              Item_GetLocalizedName(item));
         } else {
-            Draw2D_TextF0Alpha(0, 332.0f, 141.0f, alpha, Item_GetLocalizedName(s->item));
+            Draw2D_TextF0Alpha(0, 332.0f, 141.0f, alpha, Item_GetLocalizedName(item));
         }
     }
 }
@@ -300,7 +299,7 @@ void clCSSceneNextRace::Update() {
         break;
     case PHASE_INFO_IN: {
         t = timer / 30.0f;
-        DrawNextRaceInfo(this, t);
+        DrawInfo(t);
     }
         Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION);
         if (timer >= 30.0f) {
@@ -313,7 +312,7 @@ void clCSSceneNextRace::Update() {
         }
         break;
     case PHASE_ASK: {
-        DrawNextRaceInfo(this, 1.0f);
+        DrawInfo(1.0f);
     }
         Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION);
         if (panel) {
@@ -329,7 +328,7 @@ void clCSSceneNextRace::Update() {
         break;
     case PHASE_LEAVE: {
         t = timer / 30.0f;
-        DrawNextRaceInfo(this, 1.0f - t);
+        DrawInfo(1.0f - t);
         Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, RES_SEL_NEXT_ROUND_QUESTION);
         if (timer >= 30.0f) {
             phase = PHASE_DONE;

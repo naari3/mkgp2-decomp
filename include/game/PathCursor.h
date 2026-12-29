@@ -32,22 +32,24 @@ struct PathCursor {
     float Distance(float x, float y, float z);
     float OffsetDistance(int step, float x, float y, float z);
     float ProjectAlongSegment(int step, float x, float z);
+    /* cursor + delta, wrapped into 0..count-1. */
+    int Wrap(int delta);
 };
 
 #include "game/Terrain.h"
 #include <dolphin/mtx.h>
 
-static inline int PathCursor_Wrap(PathCursor *path, int delta)
+inline int PathCursor::Wrap(int delta)
 {
-    int index = path->cursor + delta;
+    int index = cursor + delta;
 
     if (delta >= 0) {
-        while (index >= path->count) {
-            index -= path->count;
+        while (index >= count) {
+            index -= count;
         }
     } else {
         while (index < 0) {
-            index += path->count;
+            index += count;
         }
     }
     return index;
