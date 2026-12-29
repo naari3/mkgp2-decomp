@@ -106,7 +106,7 @@ extern "C" int AcLib_Init(int a, int b, int c) {
         return ret;
     }
     while (AmJvs_InitStep() == 5) {
-        volatile int wait = 0x196E28;
+        volatile int wait = 1666600; /* a busy wait between JVS init steps */
         while (wait-- != 0) {
         }
     }
