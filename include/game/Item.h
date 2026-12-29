@@ -4,8 +4,6 @@
 
 struct ItemObject;
 
-extern "C" {
-
 struct KartDriver;
 struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, struct KartDriver *exclude, int byDistance, float yaw, float cone, float radius);
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *item, int mode);
@@ -24,7 +22,5 @@ float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float hei
 void KartDriver_GetJoint13_WorldPos(Vec *out, struct KartDriver *driver);
 void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, struct KartDriver *kart);
 void Vec3_AddNormalizedXZ(struct ItemObject *owner, Vec *pos, Vec dir);
-
-}
 
 #endif /* GAME_ITEM_H */

@@ -10,9 +10,5 @@ const char *Item_GetDescription(int item, int line);
 unsigned int Item_GetOverlayIcon(unsigned int itemDestId);
 int Item_GetResourceId(int itemDestId);
 int Item_GetTier(int itemDestId);
-extern "C" {
-
-
-}
 
 #endif /* GAME_ITEMTABLES_H */

@@ -10,7 +10,6 @@ struct ItemObject;
 void Item_Tick_JigenBakudan(struct ItemObject *item);
 void Item_Tick_Pie(struct ItemObject *item);
 void Item_Tick_Block(struct ItemObject *item);
-extern "C" {
 
 void Item_Tick_BananaTriple(struct ItemObject *item);
 void Item_Tick_Onara(struct ItemObject *self);
@@ -87,7 +86,5 @@ void Item_Tick_RakugakiPen(struct ItemObject *item);
 void Item_Tick_Taru(struct ItemObject *item);
 void Item_Tick_TornadoHold(struct ItemObject *self);
 void Item_Tick_Wanwan(struct ItemObject *self);
-
-}
 
 #endif /* GAME_ITEMTICKS_H */
