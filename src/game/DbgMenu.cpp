@@ -97,10 +97,7 @@ int g_sprMng2TestResStopCount = 13;
 float g_dbgParticleResScale[2] = { 0.0f, 1.0f };
 int g_scrollListCount = 6;
 }
-int g_dbgPaletteColors[16] = {
-    0, 1, 2, 3, 4, 5, 6, 7,
-    8, 9, 10, 11, 12, 13, 14, 15
-};
+#include "game/TlutNames.h"
 void *g_dbgLoadedTlut[16] = {
     0,
     0,
@@ -290,7 +287,7 @@ public:
 
 inline void PaletteSet::NextColor() {
     int i = g_dbgNextPaletteColor;
-    color = g_dbgPaletteColors[i];
+    color = kTlutNames[i];
     g_dbgNextPaletteColor = i + 1;
     if (g_dbgNextPaletteColor >= 16) {
         g_dbgNextPaletteColor = 0;
@@ -298,7 +295,7 @@ inline void PaletteSet::NextColor() {
 }
 
 /* Loads a palette file and makes a texture object for each entry: CI
- * entries take the next of the 16 TLUT names in g_dbgPaletteColors, the
+ * entries take the next of the 16 TLUT names in kTlutNames, the
  * rest are RGB. */
 static void LoadPaletteSet(PaletteSet &set, const char *name) {
     TEXLoadPalette_Retry(&set.pal, name);
@@ -686,7 +683,7 @@ void PaletteSet::DrawTexturedQuad(ResCtrl *r, int idx) {
     if (e->clut != 0) {
         int k;
         for (k = 0; k < 16; k++) {
-            if (color == g_dbgPaletteColors[k]) {
+            if (color == kTlutNames[k]) {
                 break;
             }
         }

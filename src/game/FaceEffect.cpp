@@ -181,32 +181,12 @@ clFaceNamidaITask *CreateFaceNamida(int part, int id) {
     return 0;
 }
 
-struct EmblemRes {
-    int score;
-    short id;
-    short id2;
-};
-
 struct RankKey {
     int type;
     int value;
 };
 
-/* The ten wig frames of the NamCam photo (clFlowNamcam's frames 1-10): the
- * coin mileage that opens each (as clFlowNamcam's table), the wig picture
- * used as the name plate, and the photo frame (tpl2_namCAMshot_frame*). */
-static EmblemRes sEmblems[10] = {
-    {0x46, RES_CP_WIG_PROFESSOR, RES_NAMCAM_FRAME_WIG_PROFESSOR},
-    {0x136, RES_CP_WIG_COWBOY, RES_NAMCAM_FRAME_WIG_COWBOY},
-    {0x226, RES_CP_WIG_COLOURFUL, RES_NAMCAM_FRAME_WIG_COLOURFUL},
-    {0x316, RES_CP_WIG_CLEOPATRA, RES_NAMCAM_FRAME_WIG_CLEOPATRA},
-    {0x406, RES_CP_WIG_PIRATE, RES_NAMCAM_FRAME_WIG_PIRATE},
-    {0x4F6, RES_CP_WIG_SAMURAI, RES_NAMCAM_FRAME_WIG_SAMURAI},
-    {0x5E6, RES_CP_WIG_BEAR, RES_NAMCAM_FRAME_WIG_BEAR},
-    {0x6D6, RES_CP_WIG_CAT, RES_NAMCAM_FRAME_WIG_CAT},
-    {0x7C6, RES_CP_WIG_HATTER, RES_NAMCAM_FRAME_WIG_HATTER},
-    {0x8B6, RES_CP_WIG_DINOSAUR, RES_NAMCAM_FRAME_WIG_DINOSAUR},
-};
+#include "game/NamcamWigs.h"
 
 static RankKey sRankKeys[26] = {
     {1, 0}, {4, sRankKeys[2].value},
@@ -267,7 +247,7 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotFrame) {
             frame = g_namCamFrameChoice;
         }
         if (frame > 0) {
-            res = sEmblems[frame - 1].id;
+            res = kNamcamWigs[frame - 1].nameplate;
         }
         return res;
     }
@@ -304,9 +284,8 @@ int FaceEffect_EmblemIndex(int id) {
     if (FaceEffect_IsEmblemId(id) == 0) {
         return -1;
     }
-    EmblemRes *e = sEmblems;
-    for (int i = 0; i < 10; i++, e++) {
-        if (id == e->id) {
+    for (int i = 0; i < 10; i++) {
+        if (id == kNamcamWigs[i].nameplate) {
             return i;
         }
     }
@@ -317,7 +296,7 @@ short FaceEffect_GetEmblemId(int idx) {
     if (idx < 0 || (unsigned int)idx >= 10) {
         return -1;
     }
-    return sEmblems[idx].id;
+    return kNamcamWigs[idx].nameplate;
 }
 
 /* The photo, name and emblem pictures of a kart's face panel, when the name
