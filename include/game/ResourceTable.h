@@ -2,8 +2,7 @@
 #define GAME_RESOURCETABLE_H
 
 /* The sprite resource table (src/game/ResourceTable.cpp): data and getters
- * other units use. SpriteHandle.cpp declares four more getters itself with
- * the return types its code was built with (see there). */
+ * other units use. */
 extern "C" {
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
@@ -13,6 +12,10 @@ void ResourceTable_GetSizeXY(int id, float *outX, float *outY);
 const char *ResourceTable_GetName(int id);
 void ResourceTable_GetOffsetXY(int id, float *outX, float *outY);
 void ResourceTable_GetScaleXY(int id, float *outX, float *outY);
+unsigned char IsValidResourceId(int id);
+int ResourceTable_GetSlotIndex(int id);
+int ResourceTable_GetGroupKey(int id);
+int ResourceTable_GetChainNextId(int id);
 
 }
 

@@ -72,7 +72,6 @@ BackupConfig g_backupReadDesc;
 unsigned char g_scheduleGateReload = 1;
 unsigned char g_scheduleGateValue = 1;
 
-extern int BackupWriteSlot1(unsigned int chan, void *data);
 #include "game/PlayStats.h"
 } /* extern "C" */
 

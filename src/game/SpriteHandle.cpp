@@ -23,12 +23,7 @@ int g_tlutNameIds[16] = {
 
 #include "game/types/ResourceSlot.h"
 
-/* ResourceTable.cpp; not in game/ResourceTable.h */
-extern unsigned char IsValidResourceId(int id);
-extern int ResourceTable_GetSlotIndex(int id);
 #include "game/ResourceTable.h"
-extern int ResourceTable_GetGroupKey(int id);
-extern int ResourceTable_GetChainNextId(int id);
 #include "game/texPalette.h"
 
 extern ResourceSlot g_spriteResSlots[600];
