@@ -17,6 +17,15 @@
 #include "game/ItemAlias.h"
 
 extern "C" {
+/* The four items announced: the rows of the tables below. */
+enum RubItemKind {
+    RUBITEM_NONE = -1,
+    RUBITEM_BOMB_SMALL = 0,
+    RUBITEM_BOMB_BIG = 1,
+    RUBITEM_MEMAI_KIN = 2,
+    RUBITEM_HANDLE_KIN = 3
+};
+
 extern const int kItemBannerResIds[4][2];
 extern const Vec2 kItemBannerOffsets[4];
 const int kItemBannerResIds[4][2] = {
@@ -72,7 +81,7 @@ struct clRubMark {
 };
 
 clRubMark::clRubMark()
-    : active(0), x(320.0f), y(118.0f), item(0), kind(-1), frame(0), loop(0), scale(new clFloatCounter),
+    : active(0), x(320.0f), y(118.0f), item(0), kind(RUBITEM_NONE), frame(0), loop(0), scale(new clFloatCounter),
       fade0(new clIntCounter), fade1(new clIntCounter) {
     scale->Set(3.5f, 1.0f, 0xD);
     fade0->Set(0, 0xFF, 0xD);
@@ -121,32 +130,32 @@ void clRubMark::Show(int id) {
         scale->Set(3.5f, 1.0f, 0xD);
         fade0->Set(0, 0xFF, 0xD);
         fade1->Set(0, 0, 9);
-        kind = -1;
+        kind = RUBITEM_NONE;
         switch (item) {
         case ITEM_JIGEN_BAKUDAN_SMALL:
-            kind = 0;
+            kind = RUBITEM_BOMB_SMALL;
             break;
         case ITEM_JIGEN_BAKUDAN_BIG:
-            kind = 1;
+            kind = RUBITEM_BOMB_BIG;
             break;
         case ITEM_HANDLE_KIN:
-            kind = 3;
+            kind = RUBITEM_HANDLE_KIN;
             break;
         case ITEM_MEMAI_KIN:
-            kind = 2;
+            kind = RUBITEM_MEMAI_KIN;
             break;
         /* never reached: only the four items above get past the check */
         case 0xB9:
-            kind = 0;
+            kind = RUBITEM_BOMB_SMALL;
             break;
         case 0xBA:
-            kind = 1;
+            kind = RUBITEM_BOMB_BIG;
             break;
         case 0xBB:
-            kind = 3;
+            kind = RUBITEM_HANDLE_KIN;
             break;
         case 0xBC:
-            kind = 2;
+            kind = RUBITEM_MEMAI_KIN;
             break;
         }
         vis = 0;

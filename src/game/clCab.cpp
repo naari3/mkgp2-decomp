@@ -46,7 +46,7 @@ struct clCab : clJobRunner {
         int accel;
 
         steer = 0x7A40;
-        posData = 0x1FF;
+        posData = STRPCB_POS_CENTER;
         steerRange.min = 0x7A3F;
         steerRange.max = 0x7A41;
         unused0C = 1;

@@ -22,8 +22,8 @@ enum TimerDigit {
 
 clTimerDisp::clTimerDisp() {
     prio = 4;
-    digitSet = 2;
-    ring = 3;
+    digitSet = DIGITS_LAST;
+    ring = RING_LAST_LOOP;
     markSec = -1;
     sec = -1;
     prevSec = -1;
@@ -82,8 +82,8 @@ void clTimerDisp::SetTime(float t) {
         time = -1.0f;
         prevSec = -1;
         sec = -1;
-        digitSet = 2;
-        ring = 3;
+        digitSet = DIGITS_LAST;
+        ring = RING_LAST_LOOP;
         markSec = -1;
         return;
     }
@@ -91,20 +91,20 @@ void clTimerDisp::SetTime(float t) {
     prevSec = sec;
     sec = (int)time;
     if (sec >= 10) {
-        digitSet = 0;
+        digitSet = DIGITS_NORMAL;
     } else if (sec >= 6) {
-        digitSet = 1;
+        digitSet = DIGITS_HURRY;
     } else {
-        digitSet = 2;
+        digitSet = DIGITS_LAST;
     }
-    if (ring <= 1) {
+    if (ring <= RING_LOOP) {
         if (sec <= 5) {
-            ring = 2;
+            ring = RING_LAST_START;
             markSec = sec;
             rings[ring]->SetAnimTime(0.0f);
         }
-    } else if (ring >= 2 && sec > 5) {
-        ring = 0;
+    } else if (ring >= RING_LAST_START && sec > 5) {
+        ring = RING_START;
         markSec = sec;
         rings[ring]->SetAnimTime(0.0f);
     }
@@ -117,7 +117,7 @@ void clTimerDisp::SetTime(float t) {
     short *p = digits[digitSet][0];
     if (p) {
         int base = TIMER_DIGIT_0;
-        if (digitSet == 2) {
+        if (digitSet == DIGITS_LAST) {
             base = TIMER_LAST_DIGIT_0;
         }
         *p = base + sec % 10;

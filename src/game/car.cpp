@@ -1604,12 +1604,12 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     float volume = GetEngineVolume();
     audio->SetEngineVolume(volume);
     int st = visual->wheelScaleChange;
-    int mode = -1;
+    int mode = TIRESE_NONE;
     if (st != 0) {
         if (st == 1) {
-            mode = 0;
+            mode = TIRESE_GROW;
         } else {
-            mode = 1;
+            mode = TIRESE_SHRINK;
         }
     }
     unsigned char b = 0;
@@ -1619,9 +1619,9 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         b = 1;
     }
     if (b == 1) {
-        mode = 2;
+        mode = TIRESE_BROKEN;
     }
-    if (mode == -1) {
+    if (mode == TIRESE_NONE) {
         audio->StopTireSE(1);
     } else {
         audio->PlayTireSE(mode);

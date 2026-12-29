@@ -690,7 +690,7 @@ int CourseEnvironment::Load(int course) {
     }
     ProcessSystemTick(0);
     archive = new clRom(GetCollisionBinFilename());
-    lightsOwner = SceneLights_RegisterArchive(archive, 4);
+    lightsOwner = SceneLights_RegisterArchive(archive, SCENELIGHT_LOCAL);
     if (g_cupId == CUP_PC) {
         this->objects = GetCourseObjectTable();
     } else if (g_cupId == CUP_RB) {

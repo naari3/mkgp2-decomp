@@ -71,7 +71,7 @@ inline StrPcb::~StrPcb() {
 extern "C" void StrPcb_EnsureInstance()
 {
     if (g_strPcbInstance == 0) {
-        g_strPcbInstance = new StrPcb(0x1FF);
+        g_strPcbInstance = new StrPcb(STRPCB_POS_CENTER);
     }
 }
 
@@ -94,16 +94,16 @@ inline void StrPcb::ClearTransient() {
     pulseFrames = 0;
 }
 
-/* Sets up the steering board's state and packets (wheel centred at 0x1FF,
+/* Sets up the steering board's state and packets (wheel centred at STRPCB_POS_CENTER,
  * no force, damper or vibration), opens its UART, waits one second and
  * drains what the board sent. */
 StrPcb::StrPcb(int target) : buffer(new int) {
     SetIntensityMode(1);
     positionTarget = target;
-    position = 0x1FF;
-    committedPosition = 0x1FF;
+    position = STRPCB_POS_CENTER;
+    committedPosition = STRPCB_POS_CENTER;
     positionOffset = 0;
-    receivedPosData = 0x1FF;
+    receivedPosData = STRPCB_POS_CENTER;
     memset(&g_strPcbOutputPacket[0], 0, 4);
     memset(&g_strPcbRxLog[0], 0, 4);
     memset(g_strPcbUartRxBuf, 0, 4);
@@ -201,7 +201,7 @@ u8 StrPcb::IsCabinetIdOutputDone() {
 
 void StrPcb::SetPositionTarget(short target) {
     dirty = 1;
-    positionTarget = target & 0x3FF;
+    positionTarget = target & STRPCB_POS_MAX;
 }
 
 int StrPcb::GetReceivedPosData() {
@@ -458,7 +458,7 @@ void StrPcb::OutputTick() {
     }
     positionAck = 0;
     g_strPcbLastOutputTick.m_start = OSGetTick();
-    int delta = Saturate<int>(positionTarget + positionOffset, 0, 0x3FF);
+    int delta = Saturate<int>(positionTarget + positionOffset, 0, STRPCB_POS_MAX);
     delta = Saturate<int>(delta - position, -96.0f * gain, 96.0f * gain);
     if (linkState == STRPCB_RUNNING) {
         delta = 0;
@@ -575,20 +575,20 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
     char unknownMsg[0x100];
 
     if (intensityMode == 0) {
-        receivedPosData = 0x1FF;
+        receivedPosData = STRPCB_POS_CENTER;
         return 1;
     }
     if (resp[0] == 'C') {
         if (resp[1] == '0' && resp[2] == '1') {
             linkState = STRPCB_READY;
-            position = 0x1FF;
-            committedPosition = 0x1FF;
+            position = STRPCB_POS_CENTER;
+            committedPosition = STRPCB_POS_CENTER;
             return 1;
         }
         if (resp[1] == '0' && resp[2] == '6') {
             linkState = STRPCB_RUNNING;
-            position = 0x1FF;
-            committedPosition = 0x1FF;
+            position = STRPCB_POS_CENTER;
+            committedPosition = STRPCB_POS_CENTER;
             return 1;
         }
         sprintf(badCMsg, "strpcb result code is %c%c%c\n", resp[0], resp[1], resp[2]);
@@ -605,8 +605,8 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
             switch (resp[2]) {
             case '0':
                 linkState = STRPCB_READY;
-                position = 0x1FF;
-                committedPosition = 0x1FF;
+                position = STRPCB_POS_CENTER;
+                committedPosition = STRPCB_POS_CENTER;
                 break;
             case '2':
             case '3':

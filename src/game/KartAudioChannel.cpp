@@ -134,7 +134,7 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
     case ITEM_GABYOU:
     case ITEM_KAKUKAKU_TIYA:
         PlaySE(SE_SPIKE_HIT);
-        PlaySE(SE_SPIKE_HIT_VOICE);
+        PlaySE(SE_TIRE_BROKEN);
         break;
     case ITEM_TARAI:
     case ITEM_GOLD_TARAI:
@@ -207,7 +207,7 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
     case ITEM_HARISENBON:
     case ITEM_GABYOU:
     case ITEM_KAKUKAKU_TIYA:
-        SoundMgr_Stop(ChannelSe(SE_SPIKE_HIT_VOICE));
+        SoundMgr_Stop(ChannelSe(SE_TIRE_BROKEN));
         break;
     case ITEM_GUNYA_GUMMI:
         SoundMgr_Stop(ChannelSe(SE_GUNYA_GUMMI_HIT));
@@ -227,8 +227,7 @@ unsigned char KartAudioChannel::IsVoicedItem(int id) {
     return 1;
 }
 
-/* Play the tyre SE for a kind (0 tyres growing, 1 shrinking, 2 the loop
- * for square tyres or a puncture; clCarObject picks it from the tornado
+/* Play the tyre SE for a kind (enum KartTireSe; clCarObject picks it from the tornado
  * effect's wheelScaleChange and the item flags), and its positional copy at
  * the kart when the channel has a source and is not muted. */
 void KartAudioChannel::PlayTireSE(int kind)
@@ -237,14 +236,14 @@ void KartAudioChannel::PlayTireSE(int kind)
     SoundSource *src;
 
     switch (kind) {
-    case 0:
-        id = 0x8b;
+    case TIRESE_GROW:
+        id = SE_TIRE_GROW;
         break;
-    case 1:
-        id = 0x8c;
+    case TIRESE_SHRINK:
+        id = SE_TIRE_SHRINK;
         break;
-    case 2:
-        id = 0x8a;
+    case TIRESE_BROKEN:
+        id = SE_TIRE_BROKEN;
         break;
     default:
         return;
@@ -253,14 +252,14 @@ void KartAudioChannel::PlayTireSE(int kind)
     PlaySE(id);
 }
 
-/* Stop the tyre loop (0x8A) on the kart's channel; optionally forget which
+/* Stop the tyre loop (SE_TIRE_BROKEN) on the kart's channel; optionally forget which
  * tyre SE is playing. */
 void KartAudioChannel::StopTireSE(unsigned char clear)
 {
-    if (tireSE != -1) {
-        SoundMgr_Stop(ChannelSe(SE_SPIKE_HIT_VOICE));
+    if (tireSE != TIRESE_NONE) {
+        SoundMgr_Stop(ChannelSe(SE_TIRE_BROKEN));
         if (clear == 1) {
-            tireSE = -1;
+            tireSE = TIRESE_NONE;
         }
     }
 }
@@ -553,12 +552,12 @@ void KartAudioChannel::Update()
         SoundMgr_SetPitch(ChannelSe(SE_KART_ENGINE), pitch);
     }
 
-    if (tireSE == 2) {
+    if (tireSE == TIRESE_BROKEN) {
         if (engineLevel > 0.01f) {
-            if (!SoundMgr_IsActive(ChannelSe(SE_SPIKE_HIT_VOICE))) {
-                PlayTireSE(2);
+            if (!SoundMgr_IsActive(ChannelSe(SE_TIRE_BROKEN))) {
+                PlayTireSE(TIRESE_BROKEN);
             }
-            FollowSource(0x8A);
+            FollowSource(SE_TIRE_BROKEN);
         } else {
             StopTireSE(0);
         }
@@ -590,7 +589,7 @@ KartAudioChannel::KartAudioChannel(int chara, unsigned char player, unsigned cha
     pendingStopSE = -1;
     stopTimer = 0;
     surfaceSE = -1;
-    tireSE = -1;
+    tireSE = TIRESE_NONE;
 }
 
 KartAudioChannel::~KartAudioChannel() {

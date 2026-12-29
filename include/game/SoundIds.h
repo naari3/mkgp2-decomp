@@ -100,7 +100,9 @@ enum SoundId {
     SE_TARAI_KNOCKED = 0x86,      /* Tarai hit by another item */
     SE_ITEM_BURST = 0x87,         /* an item vanishing in a puff (Teresa, Kumo, Kamen, ...) */
     SE_TERESA_LAUGH = 0x88,
-    SE_SPIKE_HIT_VOICE = 0x8A,    /* with SE_SPIKE_HIT */
+    SE_TIRE_BROKEN = 0x8A,        /* loop: square tyres or a puncture */
+    SE_TIRE_GROW = 0x8B,
+    SE_TIRE_SHRINK = 0x8C,
     SE_KLAXON = 0x8D,
     SE_OIL_HIT = 0x8E,            /* Nebaneba oil hitting */
     SE_OIL_SPREAD = 0x8F,         /* the oil puddle's base appearing */

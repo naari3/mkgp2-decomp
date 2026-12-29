@@ -28,6 +28,14 @@ enum CharaVoice {
     CHARAVOICE_WIN = 19           /* first at the goal, or a new best lap */
 };
 
+/* KartAudioChannel::tireSE (KartAudioChannel::PlayTireSE). */
+enum KartTireSe {
+    TIRESE_NONE = -1,
+    TIRESE_GROW = 0,
+    TIRESE_SHRINK = 1,
+    TIRESE_BROKEN = 2 /* the loop for square tyres or a puncture */
+};
+
 /* KartAudioChannel::mode (KartAudioChannel::SetMode): the kart's looping
  * tyre SE, 0x51 while gripping, 0x52 while drifting (clCarObject::StartDrift). */
 enum KartAudioMode {
@@ -55,7 +63,7 @@ struct KartAudioChannel {
     /* 0x024 */ int mode;  /* KartAudioMode: which looping SE plays */
     /* 0x028 */ int pendingStopSE;  /* the voice dispatchers reset it to -1 */
     /* 0x02C */ int stopTimer;
-    /* 0x030 */ int tireSE;     /* PlayTireSE kind; -1 none */
+    /* 0x030 */ int tireSE;     /* enum KartTireSe */
     /* 0x034 */ int surfaceSE;
     /* player: the player's own kart (enabled and muted); enabled: with voices */
     KartAudioChannel(int chara, unsigned char player, unsigned char enabled, int slot, float *mtx);

@@ -86,19 +86,19 @@ void Item_Tick_BananaTriple(ItemObject *item) {
         state->active = 1;
         switch (item->kind) {
         case ITEM_BANANA:
-            state->variant = 0;
+            state->variant = BANANAKIND_BANANA;
             break;
         case ITEM_GOLD_BANANA:
-            state->variant = 1;
+            state->variant = BANANAKIND_GOLD_BANANA;
             break;
         case ITEM_JUMBO_BANANA:
-            state->variant = 2;
+            state->variant = BANANAKIND_JUMBO_BANANA;
             break;
         case ITEM_BANANA_HOU_2_HIT:
-            state->variant = 3;
+            state->variant = BANANAKIND_BANANA_HOU_2_HIT;
             break;
         case ITEM_DOKU_BANANA_HOU_2_HIT:
-            state->variant = 4;
+            state->variant = BANANAKIND_DOKU_BANANA_HOU_2_HIT;
             break;
         }
         item->sprite.Init(g_bananaTripleModelIndex[state->variant]);

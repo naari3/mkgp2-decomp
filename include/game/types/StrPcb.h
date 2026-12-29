@@ -37,6 +37,9 @@ struct StrPcbFlags {
     BITFIELDS2(u8 pad2:7, u8 bit01:1)
 };
 
+/* The wheel positions the board reports (10 bits). */
+enum { STRPCB_POS_CENTER = 0x1FF, STRPCB_POS_MAX = 0x3FF };
+
 /* StrPcb::cabinetIdState, stepped by StateTick. */
 enum StrPcbCabinetIdState {
     CABINETID_IDLE = 0,
@@ -82,7 +85,7 @@ public:
     u8 pulseLevel;
     u8 pad_3D[3];
     int pulseFrames;
-    int receivedPosData;       /* the last H response's value (0x1FF without a board) */
+    int receivedPosData;       /* the last H response's value (STRPCB_POS_CENTER without a board) */
     float gain;                /* 0..1, steps by gainStep a frame while linkState is 0 */
     float gainStep;
     int neutralDone;           /* TimerTick: the board answered after BeginTimedNeutral */

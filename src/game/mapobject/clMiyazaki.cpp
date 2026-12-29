@@ -850,7 +850,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
     }
     g_miyazakiViewerModel->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     SetCourseScene3D(g_miyazakiViewerCamera);
-    g_miyazakiViewerDrawId = SceneLights_RegisterArchive(g_miyazakiViewerModel->archive, 4);
+    g_miyazakiViewerDrawId = SceneLights_RegisterArchive(g_miyazakiViewerModel->archive, SCENELIGHT_LOCAL);
     if (g_miyazakiViewerMode == 1) {
         g_miyazakiViewerEye.x = 0.0f;
         g_miyazakiViewerDir.x = 0.0f;
