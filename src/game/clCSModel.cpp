@@ -24,6 +24,16 @@
 #include "game/types/operator_new.h"
 
 #include "game/types/clCSModel.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/CharacterData.h"
+#include "sysdolphin/baselib/lobj.h"
+#include "sysdolphin/baselib/debug.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/clGame.h"
+#include "game/types/clCSKartModel.h"
+#include "game/JObjInline.h"
+#include "game/types/KartModelFiles.h"
+#include "game/types/str_fns.h"
 
 typedef std::list<clCSModelInterface *> PreviewList;
 
@@ -225,24 +235,9 @@ void clCSModel::SetAlpha(float a) {
  * above.
  */
 
-#include "game/types/HSD_JObj.h"
-
-#include "game/types/CharacterData.h"
-
-#include "sysdolphin/baselib/lobj.h"
-#include "sysdolphin/baselib/debug.h"
-#include "sysdolphin/baselib/jobj.h"
 struct HSD_JObj;
-#include "game/clGame.h"
-
-#include "game/types/clCSKartModel.h"
-
-#include "game/JObjInline.h"
 
 extern "C" {
-#include "game/types/KartModelFiles.h"
-
-#include "game/types/str_fns.h"
 
 /* .rodata 0x803600E0..0x80360440 (TU-owned): these anim ids, then the
  * model and joint name literals of the constructor. */

@@ -61,6 +61,7 @@ struct KartDriver;
 #include "game/types/clShadow.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
+#include "game/JObjInline.h"
 
 extern "C" {
 /* ASSUMED: compiled-out assertions in KartDriver::TickKlaxon (the
@@ -547,8 +548,6 @@ inline void KartDriver::FindBaseJoints(int characterId) {
     handNull = driver->ResolveJointByName(chara_mario_r_hand_null_joint[characterId]);
 }
 
-
-
 /* Loads everything a racing kart needs: kart (with its middle and far
  * models unless an original kart), driver, bones, all 49 animations, the
  * joints, item effects, shadow, the bazooka, tyre effects, the rear-target
@@ -802,8 +801,6 @@ int KartDriver::ItemStateMachine_Timed(int input, float steering, float spin) {
     ScopedTimer timer(METRIC_KART_EXEC);
     return ItemStateMachine(input, steering, spin);
 }
-
-#include "game/JObjInline.h"
 
 /* Each frame: the driver's animation (win and lose poses, item motions,
  * steering banks blended in and out), the hand and engine sway, the tyre

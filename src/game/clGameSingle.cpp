@@ -188,6 +188,7 @@ class clDrawManager;
 }
 
 #include "game/HsdRefInline.h"
+#include "game/SceneDrawInline.h"
 
 static int CcClass_Get(void) {
     return g_ccClass;
@@ -761,8 +762,6 @@ int clGameSingle::Update() {
     }
     return -2;
 }
-
-#include "game/SceneDrawInline.h"
 
 /* Draws the race: course, signs, CPU karts, items, effects, the player's
  * kart, coins and item boxes, then the HUD. */

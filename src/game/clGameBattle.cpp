@@ -110,6 +110,8 @@
 #include "game/JyugemuReverseFlag.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/SceneDrawInline.h"
+#include "sysdolphin/baselib/random.h"
+#include "game/singleton.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[CAR_SLOTS];
@@ -200,7 +202,6 @@ extern unsigned char g_vsRandSeed[CAR_SLOTS];
 extern int g_vsKartSlot, g_vsSyncPhase;
 extern int g_vsUnreadA, g_vsUnreadB, g_vsFramesSinceFinish;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[CAR_SLOTS], g_roundItemChoices[3];
-#include "sysdolphin/baselib/random.h"
 class clRankLog;
 extern HSD_LObj *g_vsShadowLight;
 extern PathManager* g_vsPathManager;
@@ -557,7 +558,6 @@ clGameBattle::~clGameBattle() {
  * apply them. Returns the next scene id (0xD after the result sync, 4 on the
  * debug exit button) or -2 to stay.
  */
-#include "game/singleton.h"
 extern "C" {
 extern int g_vsNoInputFrames;
 

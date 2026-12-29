@@ -30,6 +30,10 @@ struct HSD_Shadow {
 #include "game/Debug.h"
 #include "sysdolphin/baselib/shadow.h"
 #include "sysdolphin/baselib/cobj.h"
+#include "game/types/clShadow.h"
+#include "sysdolphin/baselib/initialize.h"
+#include "game/types/ScopedTimer.h"
+#include "sysdolphin/baselib/mtx.h"
 
 static void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj) {
     if (shadow == 0) {
@@ -45,9 +49,6 @@ static void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char intensity) 
     shadow->intensity = intensity;
 }
 
-#include "game/types/clShadow.h"
-
-#include "sysdolphin/baselib/initialize.h"
 extern "C" {
 /* sysdolphin's HSD_ViewingRect (shadow.c). */
 struct HSD_ViewingRect {
@@ -57,9 +58,6 @@ struct HSD_ViewingRect {
     int bits;
 };
 }
-
-#include "game/types/ScopedTimer.h"
-#include "sysdolphin/baselib/mtx.h"
 
 clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj) :
     m_shadow(0), m_lobj(lobj), m_width(width), m_height(height) {

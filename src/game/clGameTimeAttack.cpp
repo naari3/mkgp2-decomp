@@ -63,6 +63,8 @@
 #include "game/SceneDrawInline.h"
 #include "game/types/JyugemuFlag.h"
 #include "game/types/JyugemuReverseFlag.h"
+#include "game/speed_curves.h"
+#include "game/Scene3D.h"
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
@@ -77,7 +79,6 @@ static void EnableKartEffects(KartDriver *driver) { driver->effectsEnabled = 1; 
 
 /* The shared speed table opens .rodata; the ghost file names (literals in
  * the record tables below) and the loading messages follow. */
-#include "game/speed_curves.h"
 extern "C" {
 /* .sdata 0x806CF198: the ghost's item allowance and the finish time's
  * starting value; the two classes' RTTI records follow them. */
@@ -95,7 +96,6 @@ struct TaGhostFrame {
     signed char started, item, coins, pad;
 };
 /* Time-attack update, 0x800A2B90..0x800A38F8. */
-#include "game/Scene3D.h"
 
 /* Shared BATTLE prefix, followed by the time-attack record tables. */
 struct TaBattlePrefix {

@@ -39,6 +39,7 @@ struct HSD_JObj;
  * front of every string of the file. */
 #include "game/JObjInline.h"
 #include "game/BootDispatcher.h"
+#include "game/types/size_t.h"
 
 inline void FinalLapBanner::AdvanceTimer() {
     timer += 1.0f;
@@ -67,7 +68,6 @@ inline void clNormal3D::SetRotationY(float v) {
 /* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner
  * model (Japanese or overseas variant) used by FinalLapBanner and places
  * its root JObj. */
-#include "game/types/size_t.h"
 
 FinalLapBanner::FinalLapBanner(KartDriver *drv)
 {
