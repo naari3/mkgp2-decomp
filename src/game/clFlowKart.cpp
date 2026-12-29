@@ -39,6 +39,7 @@
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/types/teSingleton.h"
+#include "game/sprite/OptionalSprite.h"
 /* .rodata 0x8039E508..0x8039E9F8 */
 /* The shared tables come first. */
 static const Vec s_position = { 10.0f, -5.5f, 3.0f };
@@ -299,25 +300,15 @@ void clFlowKart::Draw() {
             enhancedMark.DrawOnce(5);
         }
     }
-    if (nameplate != 0) {
-        nameplate->Draw();
-    }
+    DrawSprite(nameplate);
     if (selection == 0) {
-        if (rightArrow != 0) {
-            rightArrow->Draw();
-        }
+        DrawSprite(rightArrow);
     } else if (leftArrow != 0) {
         leftArrow->Draw();
     }
-    if (accelBar != 0) {
-        accelBar->Draw();
-    }
-    if (weightBar != 0) {
-        weightBar->Draw();
-    }
-    if (topSpeedBar != 0) {
-        topSpeedBar->Draw();
-    }
+    DrawSprite(accelBar);
+    DrawSprite(weightBar);
+    DrawSprite(topSpeedBar);
 }
 
 /* On a press or when time runs out: the kart variant (the original kart's

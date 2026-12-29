@@ -4,6 +4,7 @@
 #include "game/types/ResCtrl.h"
 #include "game/types/SpritePairOwner.h"
 #include "game/SafeDelete.h"
+#include "game/sprite/OptionalSprite.h"
 
 /* SpritePairOwner: alpha fade speed per tick. */
 
@@ -87,9 +88,7 @@ void SpritePairOwner::Tick() {
 
 void SpritePairOwner::Draw() {
     for (int i = 0; i < 2; ++i) {
-        if (sprites[i]) {
-            sprites[i]->Draw();
-        }
+        DrawSprite(sprites[i]);
     }
 }
 

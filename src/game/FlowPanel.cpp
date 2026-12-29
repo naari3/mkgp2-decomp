@@ -28,6 +28,7 @@
 #include "game/types/mem_fns.h"
 #include "game/types/FlowPanelOffset.h"
 #include "game/SafeDelete.h"
+#include "game/sprite/OptionalSprite.h"
 
 struct TextManager;
 static inline FlowPanelOffset operator+(const FlowPanelOffset &a, const FlowPanelOffset &b) {
@@ -227,12 +228,8 @@ void FlowPanel::Draw() {
         }
         rc.DrawOnce(layer);
     }
-    if (frame != 0) {
-        frame->Draw();
-    }
-    if (busyIcon != 0) {
-        busyIcon->Draw();
-    }
+    DrawSprite(frame);
+    DrawSprite(busyIcon);
     for (i = 0; i < 3; i++) {
         ResCtrl *icon = icons[i];
         if (icon != 0 && state == STATE_OPEN && icon->resId != -1) {

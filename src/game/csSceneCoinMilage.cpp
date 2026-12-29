@@ -66,6 +66,7 @@
 #include "game/PCBCheck.h"
 #include "game/BootDispatcher.h"
 #include "game/PreviewModel.h"
+#include "game/sprite/OptionalSprite.h"
 
 extern "C++" {
 }
@@ -274,9 +275,7 @@ struct ItemWnd {
            temps numbered below the loop pointers (regalloc_patterns 73) */
         int i;
         for (i = 0; i < 3; i++) {
-            if (spr[i] != 0) {
-                spr[i]->Draw();
-            }
+            DrawSprite(spr[i]);
         }
         TextRenderer *mgr = TextRenderer::GetInstance();
         for (i = 0; i < 7; i++) {
@@ -338,9 +337,7 @@ struct NextWnd {
                 digits[i].DrawOnce(5);
             }
             for (i = 0; i < 2; i++) {
-                if (spr[i] != 0) {
-                    spr[i]->Draw();
-                }
+                DrawSprite(spr[i]);
             }
         }
     }
@@ -1287,9 +1284,7 @@ void ItemWnd::Update() {
     }
     timer++;
     for (int i = 0; i < 3; i++) {
-        if (spr[i] != 0) {
-            spr[i]->AdvanceAnim(0.0165f);
-        }
+        AdvanceSprite(spr[i]);
     }
 }
 
@@ -1369,9 +1364,7 @@ void NextWnd::Update() {
     }
     timer++;
     for (int i = 0; i < 2; i++) {
-        if (spr[i] != 0) {
-            spr[i]->AdvanceAnim(0.0165f);
-        }
+        AdvanceSprite(spr[i]);
     }
 }
 

@@ -28,6 +28,7 @@
 #include "game/SpriteHandle.h"
 #include "game/types/clSceneInterface.h"
 #include "game/GameIds.h"
+#include "game/sprite/OptionalSprite.h"
 extern "C++" {
 }
 
@@ -159,16 +160,12 @@ void clCSSceneGetRace::Update() {
         break;
     }
     timer++;
-    if (spr[0]) {
-        spr[0]->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(spr[0]);
     obj->Tick();
     SpriteHandle_RecomputeCull(fade);
 }
 
 void clCSSceneGetRace::Draw() {
-    if (spr[0]) {
-        spr[0]->Draw();
-    }
+    DrawSprite(spr[0]);
     obj->Draw();
 }
