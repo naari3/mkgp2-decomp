@@ -571,8 +571,10 @@ s32 AmJvs_QueueNodeRequests(s32 node) {
     return !ok;
 }
 
-/* Once a frame: queues every node's request, the baseboard outputs and a
- * pending analog read, runs the UART and sends the frame. */
+/* Once a frame: queues every node's request and the baseboard outputs
+ * (when the output settings' first byte is 0x20), runs the UART and sends
+ * the frame. The analog read (0x14) is never asked for: nothing sets
+ * analogPending. */
 s32 AmJvs_Update(void) {
     u8* count = Jvs_GetNodeCountPtr();
     OSSemaphore* sem;
@@ -598,8 +600,8 @@ s32 AmJvs_Update(void) {
             BaseReq_SetOutputReg(9, mgr->out.data[5]);
         }
     }
-    if (Mgr.resetPending) {
-        Mgr.resetPending = FALSE;
+    if (Mgr.analogPending) {
+        Mgr.analogPending = FALSE;
         BaseReq_GetAnalog();
     }
     OSSignalSemaphore(sem);
@@ -612,7 +614,7 @@ s32 AmJvs_Update(void) {
 }
 
 /* AmJvs_InitStep's states: reset the bus, give each node an address while
- * the baseboard reports the sense line (status byte 0x17 bit 0), then ask
+ * the baseboard reports the sense line (bit 0 of reply 0x10's second byte), then ask
  * every node for its identity, versions and features. */
 enum AmJvsInitState {
     AMJVS_INIT_START,
@@ -822,19 +824,19 @@ s32 AmJvs_Shutdown(void) {
 }
 
 static inline void Delay(void) {
-    volatile s32 n = 0x196E28;
+    volatile s32 n = 1666600; /* a busy wait between frames */
 
     while (n-- != 0) {
     }
 }
 
 /* Starts the JVS I/O and waits for the baseboard: its status, versions,
- * serial and board info, default outputs, then the ready bit (status byte
- * 0x17 bit 4). 2 if the I/O did not start, 3 for an unknown board. */
+ * serial and board info, default outputs, then the ready bit (bit 4 of
+ * reply 0x10's second byte). 2 if the I/O did not start, 3 for an unknown board. */
 s32 AmJvs_Init(void) {
     u8* res;
 
-    memset(&Mgr, 0, 0x26EC);
+    memset(&Mgr, 0, 0x26EC); /* up to the end of handler[] */
     OSInitSemaphore(&Mgr.sem, 1);
     JvsIo_Init();
     res = Jvs_GetTxResultPtr();

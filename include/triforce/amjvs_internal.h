@@ -51,7 +51,7 @@ typedef struct JvsMgr {
     /* 0x0008 */ JvsMgrNode node[16];
     /* 0x25C8 */ BOOL outPending;
     /* 0x25CC */ JvsOutCfg out;
-    /* 0x25DC */ BOOL resetPending;
+    /* 0x25DC */ BOOL analogPending; /* asks for reply 0x14 once; nothing sets it */
     /* 0x25E0 */ OSSemaphore sem;
     /* 0x25EC */ JvsHandlerEntry handler[0x20];
     /* 0x26EC */ u8 pad26EC[0x1C];
