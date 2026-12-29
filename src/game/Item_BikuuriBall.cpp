@@ -23,6 +23,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 
 /* The bikuuri ball (ITEM_BIKUURI_BALL, it_t_03_surprise_ball.dat), the
  * surprise ball. Held until used, then tossed and falling for up to 60
@@ -138,8 +139,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, sub->driver);
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));

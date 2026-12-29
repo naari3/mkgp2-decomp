@@ -35,6 +35,7 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 
 /* Defined below. */
 static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
@@ -199,8 +200,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
         int collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, sub->driver);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {

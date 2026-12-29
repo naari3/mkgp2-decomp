@@ -33,6 +33,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
+#include "game/ItemHitVoice.h"
 
 /* The tibikko gusuri (ITEM_TIBIKKO_GUSURI, it_v_05_chibi.dat), the
  * shrinking potion. Held in the hand until used, then thrown (speed 5) and
@@ -160,8 +161,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind));
+        Item_SayHit(self, sub->driver);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));

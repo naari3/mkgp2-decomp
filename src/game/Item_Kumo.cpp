@@ -39,6 +39,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
+#include "game/ItemHitVoice.h"
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 struct ScalarCurve4 {
     float t[4];
@@ -228,8 +229,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, sub->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));

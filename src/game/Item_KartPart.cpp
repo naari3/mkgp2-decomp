@@ -33,6 +33,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
+#include "game/ItemHitVoice.h"
 
 /* The part model's base scale; the anim keys below scale it per axis. */
 static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
@@ -274,8 +275,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, w->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));

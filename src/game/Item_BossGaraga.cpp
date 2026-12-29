@@ -40,6 +40,7 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/ItemKartHoldInline.h"
+#include "game/ItemHitVoice.h"
 
 /* Held until used, then thrown (speed 5) and flying for 300 frames
  * (Item_BossGaraga_HeldThrown). A kart it hits is captured
@@ -157,8 +158,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         self->EaseScale(3.0f);
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, sub->driver);
             self->DispatchHit(0, 0, 0);
             Item_HitOffKeepTarget(self, &sub->target);
             Item_React(self, ITEM_REACT_HIT_KART);

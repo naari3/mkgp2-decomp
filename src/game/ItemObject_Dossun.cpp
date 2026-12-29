@@ -28,6 +28,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 
 /* Defined below. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w);
@@ -300,8 +301,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         }
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, w->driver);
             if (w->landed == 0) {
                 self->DispatchHit(0, &self->position, 0);
                 Item_HitOff(self);

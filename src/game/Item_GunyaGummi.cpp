@@ -39,6 +39,7 @@
 #include "game/ItemChaseInline.h"
 #include "game/FloatStep.h"
 #include "game/DrawEffectScatter.h"
+#include "game/ItemHitVoice.h"
 
 /* The gunya gummi (ITEM_GUNYA_GUMMI, it_w_05_gunya_gumi.dat), a wobbly
  * jelly. Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown and
@@ -215,8 +216,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind));
+        Item_SayHit(self, sub->driver);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));

@@ -34,6 +34,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 
 /* .rodata 0x803307E8..0x80330D10, after the shared speed table: where the
  * jump seal missile and the cans sit in the hand and on the kart they clamp. */
@@ -178,8 +179,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
         }
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, w->driver);
             w->target = ItemTracker_GetTargetKart(self);
             self->DispatchHit(0, 0, 0);
             Item_HitOff(self);

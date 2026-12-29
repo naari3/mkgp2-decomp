@@ -33,6 +33,7 @@
 #include "game/types/math_fns.h"
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
+#include "game/ItemHitVoice.h"
 
 /* The fire balls (ITEM_FIRE_BALL_M, ITEM_FIRE_BALL_L). Held until used, then
  * thrown with a glow trail; for 300 frames the ball hops along the ground
@@ -279,8 +280,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, w->driver);
             Item_HitOffKeepTarget(self, &w->target);
             if (hit == ITEMCOLL_HIT) {
                 w->bounces = 1;

@@ -31,6 +31,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/ShellPile.h"
+#include "game/ItemHitVoice.h"
 
 /* This unit's .rodata, 0x8032F598..0x8032F994. */
 
@@ -169,8 +170,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
         int collision = item->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT: {
-            RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
-                                    ItemAlias_HitRemapLookup(item->kind));
+            Item_SayHit(item, context->driver);
         }
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {

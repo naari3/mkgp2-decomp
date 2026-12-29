@@ -34,6 +34,7 @@
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
+#include "game/ItemHitVoice.h"
 
 /* Defined below. */
 extern void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w);
@@ -246,8 +247,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind));
+            Item_SayHit(self, w->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));

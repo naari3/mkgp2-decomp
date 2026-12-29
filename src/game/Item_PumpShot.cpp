@@ -38,6 +38,7 @@
 #include "game/KartItem.h"
 #include "game/types/AnimEntry.h"
 #include "game/DrawEffectScatter.h"
+#include "game/ItemHitVoice.h"
 
 /* The pump (ITEM_PUMP, it_w_09_pump.dat on its stand it_w_09_pump_dodai.dat).
  * Held in the hand (Item_Pump_Held), then mounted on the kart for 600
@@ -469,8 +470,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind));
+        Item_SayHit(self, sub->driver);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
