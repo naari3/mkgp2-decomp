@@ -202,6 +202,8 @@ void clTile::Setup() {
     }
 }
 
+/* clTile, clLightSpr and clSprite::Draw send the sprite's rotated quad
+ * with its corner colours, its UVs, or both, at its depth when it has one. */
 void clTile::Draw() {
     RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -226,6 +228,7 @@ void clTile::Draw() {
     }
 }
 
+/* clLightSpr::Setup: texture only (GX_REPLACE), no colour channel. */
 void clLightSpr::Setup() {
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
@@ -266,6 +269,8 @@ void clLightSpr::Draw() {
     }
 }
 
+/* clSprite::Setup: texture times colour; the tint mode adds the colour,
+ * the silhouette mode draws the colour in the texture's shape. */
 void clSprite::Setup() {
     int offset;
     GXSetNumTexGens(1);
@@ -431,6 +436,8 @@ void TPLHolder::DrawAtZ(G2DSprite *self, float z) {
 }
 }
 
+/* The vertex format of colour and UVs (tint and silhouette use the second
+ * set of the table). */
 inline void clSprite::SetMixFormat() {
     int offset = 0;
     if (mode == G2D_DRAW_TINT || mode == G2D_DRAW_SILHOUETTE) {
@@ -445,6 +452,8 @@ inline void clSprite::SetMixFormat() {
         GXSetVtxAttrFmtv(GX_VTXFMT0, &table[offset]);
     }
 }
+/* Loads the sprite's texture (and its palette) into texture map 7 unless it
+ * is the one loaded last. */
 inline void TPLHolder::LoadTexture(G2DSprite *s) {
     clTPLLoad *bank = p;
     TPLTexture *entries = bank->GetTextures();
@@ -570,6 +579,7 @@ void G2DSprite::SetCenter(Vec2f *base, float z) {
     Wrap();
 }
 
+/* Keeps the angle in 0..360 degrees and its sine and (negated) cosine. */
 void G2DSprite::SetAngle(float angle) {
     this->angle = angle;
     while (this->angle > DEG_TO_RAD(360.0f)) {
