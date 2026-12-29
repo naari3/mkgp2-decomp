@@ -131,12 +131,11 @@ int bitpack_get_used_bits(Bitpack *self) {
     return self->total_bits;
 }
 
-#define BITPACK_ENTRY_AT(self, ofs) ((BitpackEntry *)((char *)(self)->schema + (ofs)))
-
 /* The byte offset is a variable of its own in the original: the target keeps
  * it in r8 beside `bits` and `i`, a register above the parameters, while the
  * compiler's own induction variable for `self->schema[i]` takes r4 (six loop
  * forms tried, docs/open_work.md). Not a fakematch (naari3, 2026-12-23). */
+#define BITPACK_ENTRY_AT(self, ofs) ((BitpackEntry *)((char *)(self)->schema + (ofs)))
 Bitpack *bitpack_init(Bitpack *self, BitpackEntry *schema, int count, unsigned char *dest, unsigned char clear) {
     int ofs;
     int bits;
@@ -150,7 +149,6 @@ Bitpack *bitpack_init(Bitpack *self, BitpackEntry *schema, int count, unsigned c
     self->dest = dest;
     self->options = clear;
     for (; i < self->count; i++, ofs += sizeof(BitpackEntry)) {
-        /* entry at byte offset ofs: the original's own variable (above) */
         BITPACK_ENTRY_AT(self, ofs)->offset = bits;
         bits += BITPACK_ENTRY_AT(self, ofs)->width * BITPACK_ENTRY_AT(self, ofs)->slots;
     }
