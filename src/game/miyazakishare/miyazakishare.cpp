@@ -1648,14 +1648,9 @@ extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y) {
  * auto-inlined into each other; -inline deferred lets a function inline callees
  * defined after it and emits the functions in reverse source order.
  *
- * ASSUMED: the three functions carry one compiled-out assertion each. Nothing of
- * an assertion is left in a release build, but the inliner counts the empty
- * `((void)0);` statement, and that weight is what makes JObjTree_SetMObjBuffers
- * expand itself three levels deep where its sister walkers
- * (JObjTree_SetAdjustColorAlpha, JObjTree_TranslateTObjs) go five deep. Three
- * such statements anywhere in the chain give the target; which conditions were
- * asserted is not recoverable. */
-#define MOBJBUF_ASSERT(cond) ((void)0)
+ * Each function leaves by one `return` per null check. The inliner counts the
+ * statements: with `if (jobj != 0 && src != 0)` JObjTree_SetMObjBuffers expands
+ * itself deeper than the target's three levels. */
 /* baselib/class.h does not declare hsdAllocMemPiece (class.c defines it). */
 extern "C" {
 void *hsdAllocMemPiece(unsigned int size);
@@ -1671,11 +1666,14 @@ static void *GetSrc(int mode) {
     }
 }
 extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src) {
-    if (jobj != 0 && src != 0) {
-        MOBJBUF_ASSERT(jobj);
-        for (HSD_DObj *dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
-            MObj_SetBuffer(HSD_DObjGetMObj(dobj), src);
-        }
+    if (jobj == 0) {
+        return;
+    }
+    if (src == 0) {
+        return;
+    }
+    for (HSD_DObj *dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
+        MObj_SetBuffer(HSD_DObjGetMObj(dobj), src);
     }
 }
 extern "C" void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int mode) {
@@ -1684,29 +1682,35 @@ extern "C" void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int mode) {
 /* Gives every material of a joint tree a copy of the 12-byte pixel engine
  * settings src (not into instances). */
 extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
-    if (jobj != 0 && src != 0) {
-        MOBJBUF_ASSERT(jobj);
-        JObj_SetMObjBuffers(jobj, src);
-        if (!(jobj->flags & JOBJ_INSTANCE)) {
-            for (HSD_JObj *child = jobj->child; child != 0; child = child->next) {
-                JObjTree_SetMObjBuffers(child, src);
-            }
+    if (jobj == 0) {
+        return;
+    }
+    if (src == 0) {
+        return;
+    }
+    JObj_SetMObjBuffers(jobj, src);
+    if (!(jobj->flags & JOBJ_INSTANCE)) {
+        for (HSD_JObj *child = jobj->child; child != 0; child = child->next) {
+            JObjTree_SetMObjBuffers(child, src);
         }
     }
 }
 /* Copies the 12-byte pixel engine settings src into the material, giving
  * it a block first if it has none. */
 extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src) {
-    if (mobj != 0 && src != 0) {
-        if (mobj->pe == 0) {
-            mobj->pe = hsdAllocMemPiece(0xc);
-            if (mobj->pe == 0) {
-                return;
-            }
-        }
-        MOBJBUF_ASSERT(mobj->pe);
-        memcpy(mobj->pe, src, 0xc);
+    if (mobj == 0) {
+        return;
     }
+    if (src == 0) {
+        return;
+    }
+    if (mobj->pe == 0) {
+        mobj->pe = hsdAllocMemPiece(0xc);
+        if (mobj->pe == 0) {
+            return;
+        }
+    }
+    memcpy(mobj->pe, src, 0xc);
 }
 extern "C" {
 #pragma pop
