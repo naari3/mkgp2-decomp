@@ -1142,7 +1142,21 @@ enum FlowSprite {
     RES_VS_WAIT_TEXT = 0x1B13, /* "・・・他のプレイヤーを待っています・・・" */
     RES_VS_WAIT_BAR_GLOW = 0x1B14,
     RES_RING_GLOW = 0x1DEC, /* tpl2_sp_ef_ring_add.tpl */
-    RES_TITLE_COIN_TEXT = 0x1B4F, /* "コインを" */
+    /* tpl2_JP_title_coin.tpl, E_title_coin.tpl: the coin banner of the title
+     * and attract screens (CreditMgr_DrawCoinCreditBanner). */
+    RES_TITLE_COIN_START = 0x1B4E,  /* "アクセルペダルを ふんでください" */
+    RES_TITLE_COIN_COINS = 0x1B4F,  /* "コインを" */
+    RES_TITLE_COIN_MORE = 0x1B50,   /* "あと" */
+    RES_TITLE_COIN_INSERT = 0x1B51, /* "枚入れてください" */
+    RES_TITLE_COIN_YEN = 0x1B52,    /* "00円 入れてください" */
+    RES_TITLE_COIN_VERSUS = 0x1B53, /* "人で対戦できます" */
+    RES_TITLE_COIN_DIGIT_0 = 0x1B54,
+    RES_TITLE_COIN_START_E = 0x3B5,  /* "Step on gas pedal to start" */
+    RES_TITLE_COIN_COINS_E = 0x3B6,  /* "coin(s)" */
+    RES_TITLE_COIN_MORE_E = 0x3B7,   /* "more" */
+    RES_TITLE_COIN_INSERT_E = 0x3B8, /* "Please insert" */
+    RES_TITLE_COIN_VERSUS_E = 0x3B9, /* "P Versus Game Available" */
+    RES_TITLE_COIN_DIGIT_0_E = 0x3BA,
     RES_CREDITS = 0x1D62, /* "CREDIT(S)  /" */
     RES_CREDITS_DIGIT_0 = 0x1D63, /* .. 9 = 0x1D6C */
     RES_CREDITS_DIGIT_1 = 0x1D64,

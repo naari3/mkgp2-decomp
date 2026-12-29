@@ -3,6 +3,7 @@
  * 0x80081184..0x8008299C. -inline deferred: the functions are written in
  * reverse address order.
  */
+#include "game/GameIds.h"
 #include "game/SoundIds.h"
 #include "game/CreditMgr.h"
 
@@ -309,10 +310,8 @@ bool CreditMgr_TryConfirmPlay(int slot) {
     return 1;
 }
 
-enum { RES_BANNER_JP_DIGIT_0 = 6996, RES_BANNER_EN_DIGIT_0 = 954 };
-/* The coin banner of the attract screen, Japanese images 6990.. or English
- * ones 949.. (decimal, as ResourceTable.cpp's rows give them); the digits
- * 0..9 start at the two RES_BANNER_*_DIGIT_0. joined is
+/* The coin banner of the attract screen, in Japanese or English
+ * (RES_TITLE_COIN_*). joined is
  * PcbSync_CountJoinedPcbsAdvancedKarts (the linked cabinets whose scene has
  * not reached FLOW_ENTRY + 1): with two or more nothing is drawn and the
  * blink only keeps time; otherwise the blink alternates the joined count with
@@ -349,90 +348,90 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
     if (isEnglishVersion() == 0) {
         if (showIdle) {
             if (sBlinkOn) {
-                DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
-                DrawBannerSprite(6995, 333.0f, 345.0f, color);
+                DrawBannerSprite(joined + RES_TITLE_COIN_DIGIT_0, 226.0f, 345.0f, color);
+                DrawBannerSprite(RES_TITLE_COIN_VERSUS, 333.0f, 345.0f, color);
             } else {
-                DrawBannerSprite(6990, 320.0f, 345.0f, color);
+                DrawBannerSprite(RES_TITLE_COIN_START, 320.0f, 345.0f, color);
             }
             return;
         }
         int credits = CreditMgr_GetCoinsNeeded(slot);
-        int tens = credits / 10 + RES_BANNER_JP_DIGIT_0;
-        int ones = credits % 10 + RES_BANNER_JP_DIGIT_0;
+        int tens = credits / 10 + RES_TITLE_COIN_DIGIT_0;
+        int ones = credits % 10 + RES_TITLE_COIN_DIGIT_0;
         if (g_backupData.options.coin == 0) {
             if (CreditMgr_GetCoinCount(0) == 0) {
                 if (sBlinkOn) {
-                    DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
-                    DrawBannerSprite(6995, 333.0f, 345.0f, color);
+                    DrawBannerSprite(joined + RES_TITLE_COIN_DIGIT_0, 226.0f, 345.0f, color);
+                    DrawBannerSprite(RES_TITLE_COIN_VERSUS, 333.0f, 345.0f, color);
                 } else {
-                    DrawBannerSprite(6991, 215.0f, 345.0f, color);
-                    if (tens != RES_BANNER_JP_DIGIT_0) {
+                    DrawBannerSprite(RES_TITLE_COIN_COINS, 215.0f, 345.0f, color);
+                    if (tens != RES_TITLE_COIN_DIGIT_0) {
                         DrawBannerSprite(tens, 275.0f, 345.0f, color);
                     }
                     DrawBannerSprite(ones, 291.0f, 345.0f, color);
-                    DrawBannerSprite(6993, 395.0f, 345.0f, color);
+                    DrawBannerSprite(RES_TITLE_COIN_INSERT, 395.0f, 345.0f, color);
                 }
             } else {
-                DrawBannerSprite(6991, 189.0f, 345.0f, color);
-                DrawBannerSprite(6992, 265.0f, 345.0f, color);
-                if (tens != RES_BANNER_JP_DIGIT_0) {
+                DrawBannerSprite(RES_TITLE_COIN_COINS, 189.0f, 345.0f, color);
+                DrawBannerSprite(RES_TITLE_COIN_MORE, 265.0f, 345.0f, color);
+                if (tens != RES_TITLE_COIN_DIGIT_0) {
                     DrawBannerSprite(tens, 301.0f, 345.0f, color);
                 }
                 DrawBannerSprite(ones, 317.0f, 345.0f, color);
-                DrawBannerSprite(6993, 421.0f, 345.0f, color);
+                DrawBannerSprite(RES_TITLE_COIN_INSERT, 421.0f, 345.0f, color);
             }
         } else if (CreditMgr_GetCoinCount(0) == 0) {
             if (sBlinkOn) {
-                DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
-                DrawBannerSprite(6995, 333.0f, 345.0f, color);
+                DrawBannerSprite(joined + RES_TITLE_COIN_DIGIT_0, 226.0f, 345.0f, color);
+                DrawBannerSprite(RES_TITLE_COIN_VERSUS, 333.0f, 345.0f, color);
             } else {
-                if (tens != RES_BANNER_JP_DIGIT_0) {
+                if (tens != RES_TITLE_COIN_DIGIT_0) {
                     DrawBannerSprite(tens, 208.0f, 345.0f, color);
                 }
                 DrawBannerSprite(ones, 224.0f, 345.0f, color);
-                DrawBannerSprite(6994, 347.0f, 345.0f, color);
+                DrawBannerSprite(RES_TITLE_COIN_YEN, 347.0f, 345.0f, color);
             }
         } else {
-            DrawBannerSprite(6992, 199.0f, 345.0f, color);
-            if (tens != RES_BANNER_JP_DIGIT_0) {
+            DrawBannerSprite(RES_TITLE_COIN_MORE, 199.0f, 345.0f, color);
+            if (tens != RES_TITLE_COIN_DIGIT_0) {
                 DrawBannerSprite(tens, 235.0f, 345.0f, color);
             }
             DrawBannerSprite(ones, 251.0f, 345.0f, color);
-            DrawBannerSprite(6994, 374.0f, 345.0f, color);
+            DrawBannerSprite(RES_TITLE_COIN_YEN, 374.0f, 345.0f, color);
         }
     } else {
         if (showIdle) {
             if (sBlinkOn) {
-                DrawBannerSprite(joined + RES_BANNER_EN_DIGIT_0, 184.0f, 345.0f, color);
-                DrawBannerSprite(953, 332.0f, 345.0f, color);
+                DrawBannerSprite(joined + RES_TITLE_COIN_DIGIT_0_E, 184.0f, 345.0f, color);
+                DrawBannerSprite(RES_TITLE_COIN_VERSUS_E, 332.0f, 345.0f, color);
             } else {
-                DrawBannerSprite(949, 322.0f, 346.0f, color);
+                DrawBannerSprite(RES_TITLE_COIN_START_E, 322.0f, 346.0f, color);
             }
             return;
         }
         int enCredits = CreditMgr_GetCoinsNeeded(slot);
-        int enTens = enCredits / 10 + RES_BANNER_EN_DIGIT_0;
-        int enOnes = enCredits % 10 + RES_BANNER_EN_DIGIT_0;
+        int enTens = enCredits / 10 + RES_TITLE_COIN_DIGIT_0_E;
+        int enOnes = enCredits % 10 + RES_TITLE_COIN_DIGIT_0_E;
         if (CreditMgr_GetCoinCount(0) == 0) {
             if (sBlinkOn) {
-                DrawBannerSprite(joined + RES_BANNER_EN_DIGIT_0, 184.0f, 345.0f, color);
-                DrawBannerSprite(953, 332.0f, 345.0f, color);
+                DrawBannerSprite(joined + RES_TITLE_COIN_DIGIT_0_E, 184.0f, 345.0f, color);
+                DrawBannerSprite(RES_TITLE_COIN_VERSUS_E, 332.0f, 345.0f, color);
             } else {
-                DrawBannerSprite(952, 269.0f, 346.0f, color);
-                if (enTens != RES_BANNER_EN_DIGIT_0) {
+                DrawBannerSprite(RES_TITLE_COIN_INSERT_E, 269.0f, 346.0f, color);
+                if (enTens != RES_TITLE_COIN_DIGIT_0_E) {
                     DrawBannerSprite(enTens, 355.0f, 346.0f, color);
                 }
                 DrawBannerSprite(enOnes, 371.0f, 346.0f, color);
-                DrawBannerSprite(950, 421.0f, 346.0f, color);
+                DrawBannerSprite(RES_TITLE_COIN_COINS_E, 421.0f, 346.0f, color);
             }
         } else {
-            DrawBannerSprite(952, 237.0f, 346.0f, color);
-            DrawBannerSprite(951, 344.0f, 346.0f, color);
-            if (enTens != RES_BANNER_EN_DIGIT_0) {
+            DrawBannerSprite(RES_TITLE_COIN_INSERT_E, 237.0f, 346.0f, color);
+            DrawBannerSprite(RES_TITLE_COIN_MORE_E, 344.0f, 346.0f, color);
+            if (enTens != RES_TITLE_COIN_DIGIT_0_E) {
                 DrawBannerSprite(enTens, 388.0f, 346.0f, color);
             }
             DrawBannerSprite(enOnes, 404.0f, 346.0f, color);
-            DrawBannerSprite(950, 454.0f, 346.0f, color);
+            DrawBannerSprite(RES_TITLE_COIN_COINS_E, 454.0f, 346.0f, color);
         }
     }
 }
