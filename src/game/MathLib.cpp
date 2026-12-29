@@ -103,16 +103,17 @@ static float Lerp1(float a, float b, float t) {
     return a * t + b * (1.0f - t);
 }
 
-/* Uniform random float in [0, max). */
+/* Uniform random float in [0, max]: Rand15 / 32767 can reach 1. */
 float Rand_RangeFloatMax(float max) {
     return max * ((float)Rand15() / 32767.0f);
 }
 
-/* Uniform random float in [min, max). */
+/* Uniform random float in [min, max] (see Rand_RangeFloatMax). */
 float Rand_RangeFloat(float min, float max) {
     return (max - min) * ((float)Rand15() / 32767.0f) + min;
 }
 
+/* Random int in [0, max]; Rand15 = 32767 would give max + 1, clamped. */
 int Rand_RangeIntMax(int max) {
     int value = ((max + 1) * Rand15()) / 32767;
 
@@ -122,6 +123,7 @@ int Rand_RangeIntMax(int max) {
     return value;
 }
 
+/* Random int in [min, max], clamped the same way. */
 int Rand_RangeInt(int min, int max) {
     int value = min + ((max - min + 1) * Rand15()) / 32767;
     if (max < value) {
