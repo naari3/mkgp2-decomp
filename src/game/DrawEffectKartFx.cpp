@@ -242,12 +242,6 @@ inline void DrawEffect::ResetShadow() {
     work.flags[1] = 0;
 }
 
-static inline int DecayTo(float *value, float step, float minimum) {
-    *value -= step;
-    if (*value < minimum) return 1;
-    return 0;
-}
-
 static inline int Decay(float *value, float step) {
     *value -= step;
     if (*value < 0.0f) return 1;
@@ -3406,7 +3400,7 @@ void KartFx_KartTint_Update(DrawEffect *self) {
             if (self->work.timers[0] == 0) ++self->step;
             break;
         case 2:
-            if (DecayTo(&self->work.tint.alpha, 0.01f, 0.0f)) {
+            if (Decay(&self->work.tint.alpha, 0.01f)) {
                 self->work.tint.alpha = 0.0f; self->ResetShadow();
                 self->state = DRAWEFFECT_STATE_RUN; self->step = 0; return;
             }

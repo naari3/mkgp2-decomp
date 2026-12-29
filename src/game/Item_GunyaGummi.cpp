@@ -283,7 +283,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         ItemTracker_SetTrackPhase(self, 1);
         self->sprite.castShadow = 1;
         w->timers[1] = 0;
-        w->u14.groundY = 0.0f;
+        w->u14.angle = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
@@ -291,11 +291,11 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     self->EaseScale(2.0f);
     self->velocity.y += -0.1f;
     {
-        self->scale /= (0.2f * sinf(w->u14.groundY) + 1.0f);
+        self->scale /= (0.2f * sinf(w->u14.angle) + 1.0f);
     }
-    w->u14.groundY = Angle_Wrap(DEG_TO_RAD(20.0f) + w->u14.groundY);
+    w->u14.angle = Angle_Wrap(DEG_TO_RAD(20.0f) + w->u14.angle);
     {
-        self->scale *= (0.1f * sinf(w->u14.groundY) + 1.0f);
+        self->scale *= (0.1f * sinf(w->u14.angle) + 1.0f);
     }
 
     int hit = self->CheckCollision();
@@ -405,7 +405,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
-        sub->u14.groundY = 0.0f;
+        sub->u14.t = 0.0f;
         self->step++;
     case GUNYA_TIP_OVER:
         self->velocity.y += -0.1f;
@@ -422,7 +422,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         }
         break;
     case GUNYA_SQUASH:
-        Float_StepUp(&sub->u14.groundY, 0.3f, 0.99f);
+        Float_StepUp(&sub->u14.t, 0.3f, 0.99f);
         if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
@@ -441,7 +441,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     Matrix4_Identity(m);
     Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
     Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-    Mtx44_Scale_PerAxis(m, m, 1.0f + sub->u14.groundY, 1.0f - sub->u14.groundY, 1.0f + sub->u14.groundY);
+    Mtx44_Scale_PerAxis(m, m, 1.0f + sub->u14.t, 1.0f - sub->u14.t, 1.0f + sub->u14.t);
     Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
     Mtx44_Translate(m, m, self->position);
     Mtx_TransposeFromMtx44(self->sprite.matrix, m);
