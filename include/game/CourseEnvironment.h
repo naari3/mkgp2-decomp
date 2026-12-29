@@ -37,7 +37,6 @@ public:
     void ShowJoint(struct HSD_JObj *joint);
     void HideJoint(struct HSD_JObj *joint);
     int Load(int course);
-    inline void LoadZoneObjects(ZoneObject *object, int &slotCount, int &slot); /* CourseEnvironment.cpp */
     void RenderSubsystemPass4_Timed();
     void RenderSubsystemPass2_Timed();
     void RenderObjects();

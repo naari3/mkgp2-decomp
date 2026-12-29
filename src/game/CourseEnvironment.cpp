@@ -609,54 +609,6 @@ static void PrintRendererStatistics(const char *format, clMap *self, int (*count
     DebugPrintf(format, count(self->renderers[0]), count(self->renderers[0]) * elementSize);
 }
 
-/* Give each object of a zone its slot. An object that an earlier zone has
- * already shares the slot; any other takes the next free one and is loaded.
- * `slot` is Load's own variable: with a local one here, two registers of the
- * search swap. */
-inline void clMap::LoadZoneObjects(ZoneObject *object, int &slotCount, int &slot) {
-    for (; object->kind != ZONEOBJ_END; ++object) {
-        for (slot = 0; slot < slotCount; ++slot) {
-            if (object->kind == ZONEOBJ_MODEL) {
-                if (slots[slot].filename && !strcmp(object->filename, slots[slot].filename) &&
-                    !strcmp(object->jointName, slots[slot].jointName)) {
-                    object->slot = slot;
-                    break;
-                }
-            } else if (object->kind == ZONEOBJ_JOINT) {
-                if (!slots[slot].filename && !strcmp(object->jointName, slots[slot].jointName)) {
-                    object->slot = slot;
-                    break;
-                }
-            }
-        }
-        if (slot == slotCount) {
-            CourseZoneSlot *added = &slots[slotCount];
-            if (object->kind == ZONEOBJ_MODEL) {
-                added->filename = object->filename;
-                added->jointName = object->jointName;
-                added->model = new clNormal3D(added->filename, 0);
-                added->joint = models[0]->ResolveJointByName(added->jointName);
-                added->references = 0;
-                if (added->model) {
-                    added->model->SetAnimLoop();
-                }
-            } else {
-                added->filename = 0;
-                added->jointName = object->jointName;
-                added->model = 0;
-                added->joint = models[0]->ResolveJointByName(added->jointName);
-                added->references = 0;
-                if (added->joint) {
-                    models[0]->HideJObj(added->joint, JOBJ_HIDDEN);
-                }
-            }
-            zoneManager->LoadCupGroup(added->filename, slotCount, added->model);
-            object->slot = slotCount;
-            ++slotCount;
-        }
-    }
-}
-
 /* Shows a joint of the course model, if the model has it. */
 inline void clMap::ShowJoint(HSD_JObj *joint) {
     if (joint) {
@@ -745,11 +697,54 @@ int clMap::Load(int course) {
             zones = g_courseZones_YI_short;
         }
         int slotCount = 0;
-        int slot;
         for (int i = 0; zones[i].kind != ZONE_END; ++i) {
             ZoneObject *objects = zones[i].objects;
             if (objects) {
-                LoadZoneObjects(objects, slotCount, slot);
+                /* An object that an earlier zone has already shares its slot;
+                 * any other takes the next free one and is loaded. */
+                for (int j = 0; objects[j].kind != ZONEOBJ_END; ++j) {
+                    ZoneObject *object = &objects[j];
+                    int slot;
+                    for (slot = 0; slot < slotCount; ++slot) {
+                        if (object->kind == ZONEOBJ_MODEL) {
+                            if (slots[slot].filename && !strcmp(object->filename, slots[slot].filename) &&
+                                !strcmp(object->jointName, slots[slot].jointName)) {
+                                object->slot = slot;
+                                break;
+                            }
+                        } else if (object->kind == ZONEOBJ_JOINT) {
+                            if (!slots[slot].filename && !strcmp(object->jointName, slots[slot].jointName)) {
+                                object->slot = slot;
+                                break;
+                            }
+                        }
+                    }
+                    if (slot == slotCount) {
+                        CourseZoneSlot *added = &slots[slotCount];
+                        if (object->kind == ZONEOBJ_MODEL) {
+                            added->filename = object->filename;
+                            added->jointName = object->jointName;
+                            added->model = new clNormal3D(added->filename, 0);
+                            added->joint = models[0]->ResolveJointByName(added->jointName);
+                            added->references = 0;
+                            if (added->model) {
+                                added->model->SetAnimLoop();
+                            }
+                        } else {
+                            added->filename = 0;
+                            added->jointName = object->jointName;
+                            added->model = 0;
+                            added->joint = models[0]->ResolveJointByName(added->jointName);
+                            added->references = 0;
+                            if (added->joint) {
+                                models[0]->HideJObj(added->joint, JOBJ_HIDDEN);
+                            }
+                        }
+                        zoneManager->LoadCupGroup(added->filename, slotCount, added->model);
+                        object->slot = slotCount;
+                        ++slotCount;
+                    }
+                }
             }
         }
     } else {
