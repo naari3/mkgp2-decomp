@@ -195,11 +195,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             }
             self->HitOffKeepTarget(&sub->target);
             sub->StopBarrelRollSE();
-            if (collision == ITEMCOLL_HIT) {
-                sub->reboundHit = 1;
-            } else {
-                sub->reboundHit = 0;
-            }
+            Item_NoteDirectHit(&sub->reboundHit, collision);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:

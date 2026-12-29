@@ -222,12 +222,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
         if (collision == ITEMCOLL_BLOCKED) {
             Item_SayBlocked(self, sub->driver);
         }
-        self->HitOffKeepTarget(&sub->target);
-        if (collision == ITEMCOLL_HIT) {
-            sub->directHit = 1;
-        } else {
-            sub->directHit = 0;
-        }
+        self->EndHit(&sub->target, &sub->directHit, collision);
         self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
@@ -301,12 +296,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         break;
     case ITEMCOLL_HIT:
     case ITEMCOLL_BLOCKED:
-        self->HitOffKeepTarget(&w->target);
-        if (hit == ITEMCOLL_HIT) {
-            w->directHit = 1;
-        } else {
-            w->directHit = 0;
-        }
+        self->EndHit(&w->target, &w->directHit, hit);
         self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:

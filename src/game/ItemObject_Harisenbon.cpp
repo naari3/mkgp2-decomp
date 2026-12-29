@@ -349,11 +349,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             } else {
                 sub->rebound = 0;
             }
-            if (res == ITEMCOLL_HIT) {
-                sub->phase = 1;
-            } else {
-                sub->phase = 0;
-            }
+            Item_NoteDirectHit(&sub->phase, res);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_HELD:

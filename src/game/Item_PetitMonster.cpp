@@ -199,12 +199,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (hit == ITEMCOLL_BLOCKED) {
                 Item_SayBlocked(self, sub->driver);
             }
-            self->HitOffKeepTarget(&sub->target);
-            if (hit == ITEMCOLL_HIT) {
-                sub->reboundHit = 1;
-            } else {
-                sub->reboundHit = 0;
-            }
+            self->EndHit(&sub->target, &sub->reboundHit, hit);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:

@@ -254,12 +254,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             if (hit == ITEMCOLL_BLOCKED) {
                 Item_SayBlocked(self, w->driver);
             }
-            self->HitOffKeepTarget(&w->target);
-            if (hit == ITEMCOLL_HIT) {
-                w->bounces = 1;
-            } else {
-                w->bounces = 0;
-            }
+            self->EndHit(&w->target, &w->bounces, hit);
             w->StopRollSE();
             self->React(ITEM_REACT_HIT_KART);
             return;

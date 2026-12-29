@@ -269,12 +269,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             if (hit == ITEMCOLL_BLOCKED) {
                 Item_SayBlocked(self, w->driver);
             }
-            self->HitOffKeepTarget(&w->target);
-            if (hit == ITEMCOLL_HIT) {
-                w->bounces = 1;
-            } else {
-                w->bounces = 0;
-            }
+            self->EndHit(&w->target, &w->bounces, hit);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:

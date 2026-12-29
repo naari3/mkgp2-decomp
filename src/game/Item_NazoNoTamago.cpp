@@ -208,12 +208,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 self->FlyFreeFor(&sub->timers[1], 5);
                 break;
             }
-            self->HitOffKeepTarget(&sub->target);
-            if (hit == ITEMCOLL_HIT) {
-                sub->reboundHit = 1;
-            } else {
-                sub->reboundHit = 0;
-            }
+            self->EndHit(&sub->target, &sub->reboundHit, hit);
             self->ReactToKart(hit);
             return;
         case ITEMCOLL_NO_HIT:
