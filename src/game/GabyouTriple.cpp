@@ -139,6 +139,12 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
     }
 }
 
+/* One tack of the triple tacks after the throw: it flies (Active), circles
+ * back when a kart pushes it, and otherwise ends through HitResolve (a kart
+ * or item hit, a fall, its time running out; the tether case never comes).
+ * The first tack (variant 0) gives its category budget back when done.
+ * Each frame its matrix follows its scale, rotation and position, with the
+ * trail effect 4 above it. */
 void Item_GabyouTripleChild_Update(ItemObject *self) {
     Mtx44 m44;
     Mtx44 m44b;
