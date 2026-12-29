@@ -3,7 +3,7 @@
 
 /* A .tpl loaded by the debug menu, with the texture objects of its entries.
  * Used by DbgMenu.cpp and DbgScene_InitAnimSlotArray.cpp. */
-#include "game/types/TEXPalette.h"
+#include "game/texPalette.h"
 struct ResCtrl;
 
 typedef struct PaletteSet {

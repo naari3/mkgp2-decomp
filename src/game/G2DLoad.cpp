@@ -29,7 +29,6 @@
 #include "game/clTPLLoad.h"
 #include "game/types/TPLHolder.h"
 #include "game/types/GXStateSaver.h"
-#include "game/types/TEXDescriptor.h"
 #include "game/texPalette.h"
 #include "game/types/math_fns.h"
 #include "game/types/operator_new.h"

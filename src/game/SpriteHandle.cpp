@@ -15,22 +15,18 @@ extern "C" {
 /* The GX TLUT names (GX_TLUT0 + n) the sprite slots load their palettes to. */
 #include "game/TlutNames.h"
 #include <dolphin/gx/GXStruct.h>
-#include "game/types/TEXHeader.h"
-#include "game/types/TEXDescriptor.h"
+#include "game/texPalette.h"
 
 #include "game/types/ResourceSlot.h"
 
 #include "game/ResourceTable.h"
-#include "game/texPalette.h"
 
 extern ResourceSlot g_spriteResSlots[600];
 
 /* ---- resource slots ---- */
 #pragma push
 
-#include "game/types/CLUTHeader.h"
 
-#include "game/types/TEXPalette.h"
 
 #include "game/types/operator_new.h"
 /*

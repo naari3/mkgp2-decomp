@@ -6,15 +6,11 @@
  */
 #include "game/types/le.h"
 #include "dolphin/dvd.h"
-#include "game/types/TEXHeader.h"
-#include "game/types/CLUTHeader.h"
-#include "game/types/TEXDescriptor.h"
-#include "game/types/TEXPalette.h"
+#include "game/texPalette.h"
 #include "game/extlib.h"
 #include "game/OSAlloc_Game.h"
 #include "game/types/str_fns.h"
 #include "game/Debug.h"
-#include "game/texPalette.h"
 
 #include "game/texconfig.h"
 #include "game/DVDLoad.h"

@@ -4,8 +4,7 @@
  * The TU owns the three .bss arrays, so the loop addresses them from one pooled base.
  * Built as C++: C++ lays out the uninitialized arrays in definition order (C uses first-use order). */
 #include "game/DisplayBuffer.h"
-#include "game/types/TEXDescriptor.h"
-#include "game/types/TEXHeader.h"
+#include "game/texPalette.h"
 #include "game/clGame.h"
 extern "C" {
 TEXPalette g_displayBufferEntries[4];

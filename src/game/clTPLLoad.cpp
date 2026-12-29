@@ -11,10 +11,8 @@
 #include "game/clTPLLoad.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
-#include "game/types/TEXHeader.h"
-#include "game/types/TEXDescriptor.h"
-#include "game/types/GXStateSaver.h"
 #include "game/texPalette.h"
+#include "game/types/GXStateSaver.h"
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
 
