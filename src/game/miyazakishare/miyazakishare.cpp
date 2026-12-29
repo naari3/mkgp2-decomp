@@ -690,7 +690,7 @@ float LUT_Sin12Bit(float angle) {
 }
 
 float LUT_CosineDeg(float x) {
-    return g_sinLut[(int)(11.377778f * (90.0f + x)) & 0xfff];
+    return LUT_Sin12Bit(90.0f + x);
 }
 
 /* LookupSin (0x80186928)
@@ -699,7 +699,7 @@ float LUT_CosineDeg(float x) {
  * which schedules the constant loads ahead of the `stwu`.
  */
 float LookupSin(float a) {
-    return g_sinLut[(int)(11.377778f * (57.29578f * a)) & 0xFFF];
+    return LUT_Sin12Bit(57.29578f * a);
 }
 
 /* LookupCos (0x801868EC)
@@ -708,7 +708,7 @@ float LookupSin(float a) {
  * which schedules the constant loads ahead of the `stwu`.
  */
 float LookupCos(float a) {
-    return g_sinLut[(int)(11.377778f * (57.29578f * a + 90.0f)) & 0xFFF];
+    return LUT_Sin12Bit(57.29578f * a + 90.0f);
 }
 
 /* Reads a polygon object's vertex descriptors into g_dlistVtxAttrs (each
@@ -1712,7 +1712,7 @@ void Curve_SinArcPoint(const Vec *start, const Vec *peak, const Vec *end, Vec *o
     PSVECAdd(start, &mid, &mid);
     PSVECSubtract(peak, &mid, &side);
     PSVECScale(&dir, &dir, t);
-    PSVECScale(&side, &side, g_sinLut[(int)(11.377778f * (57.29578f * (3.1415927f * t))) & 0xFFF]);
+    PSVECScale(&side, &side, LookupSin(3.1415927f * t));
     PSVECAdd(start, &dir, out);
     PSVECAdd(out, &side, out);
 }
