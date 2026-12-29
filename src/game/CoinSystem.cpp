@@ -61,13 +61,12 @@ unsigned char g_coinChallengeBonusPending[8];
 int g_coinsCollectedBySlot[4];
 
 /* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
-/* TU-local observed ownership and coin-row layouts. */
 
 /* Defined below. */
 static void ReturnToRow(Coin *coin);
 void CoinSystem_UpdateAll();
 
-/* CoinSystem_Init: sets up the course coins. The three clNormal3D models
+/* Sets up the course coins. The three clNormal3D models
  * are `new`ed, so the extab (-Cpp_exceptions on) carries the operator
  * delete cleanups. Every failure jumps to one shared Shutdown-and-return
  * tail (written out at each exit instead, main.dol no longer matches). */
@@ -132,9 +131,7 @@ fail:
     return 0;
 }
 
-/*
- * 0x8013A6F8..0x8013A778: coin system shutdown.
- */
+/* Frees the models and the coin rows. */
 extern "C" void CoinSystem_Shutdown()
 {
     if (g_itemCoinModel) delete g_itemCoinModel;
@@ -148,12 +145,12 @@ extern "C" void CoinSystem_Shutdown()
     g_coinRowCount = 0;
 }
 
-/* Take up to `n` coins away from `owner`. Coins in state 4 that belong to the
- * owner are counted; every coin of the owner then loses that many from its
- * counter, and coins whose counter drops below zero are released (state 5)
- * with staggered timers following the already released ones. Stores the
- * number of coins the owner still holds in owner+0x2CC and returns the number
- * removed. */
+/* Takes up to `n` coins away from `owner`. The owner's COIN_HELD coins are
+ * counted; every coin of the owner then loses that many from its counter,
+ * and the coins whose counter drops below zero are released
+ * (COIN_DROP_WAIT) with staggered timers after the ones already released.
+ * Stores the number the owner still holds in owner->coins and returns the
+ * number removed. */
 int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
     int removed;
     int held;
@@ -198,17 +195,13 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
     return removed;
 }
 
-/*
- * 0x8013A534..0x8013A5BC: timed coin system update.
- */
+/* CoinSystem_UpdateAll under the coin timer of the frame metrics. */
 extern "C" void CoinSystem_TimedUpdate()
 {
     ScopedTimer t(METRIC_COIN);
     CoinSystem_UpdateAll();
 }
 
-/* The getter keeps the flags pointer a late temp, so the sparkle pointer in
- * case 3 reuses its saved register. */
 /* Brings the spin angle back into one turn. */
 inline void Coin::WrapSpin() {
     if (spin < 6.283184f) {
@@ -270,6 +263,8 @@ void CoinSystem_UpdateAll() {
             d0.y = kart->GetKartRootMtx()[1][3] - p->cur.y;
             d0.z = kart->GetKartRootMtx()[2][3] - p->cur.z;
             a = 576.0f;
+            /* Through the getter the pointer stays a late temp, so the
+             * sparkle pointer in case 3 reuses its saved register. */
             ItemEffectBus *flags = kart->GetItemBus();
             if (flags->HasFlag(ITEMFX_MAGNET)) {
                 a = 57600.0f;
