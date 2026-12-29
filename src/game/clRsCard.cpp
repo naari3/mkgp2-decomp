@@ -73,6 +73,7 @@ struct clRsCard : clSceneInterface {
     OldCardRewrite *oldCard;
     clRsCard();
     ~clRsCard();
+    void StartPrint();
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
@@ -348,6 +349,14 @@ void clRsCard::Destroy() {
     delete this;
 }
 
+/* Adds the card print task. */
+inline void clRsCard::StartPrint() {
+    clMnTaskManager *list = this->list.get();
+    list->Add(new clRsCardT1, 0);
+    this->state = STATE_PRINT;
+}
+
+
 /* Picks the first step from the card in the reader: none, the buy offer
  * (or a notice when cards are off or the dispenser is empty); a card of an
  * older version, the rewrite; a card with no plays left, the renew offer
@@ -385,9 +394,7 @@ void clRsCard::Initial() {
             this->state = STATE_RENEW;
         }
     } else {
-        clMnTaskManager *list = this->list.get();
-        list->Add(new clRsCardT1, 0);
-        this->state = STATE_PRINT;
+        StartPrint();
     }
 }
 
@@ -429,9 +436,7 @@ void clRsCard::Select() {
 void clRsCard::Name() {
     this->name->Update();
     if (this->name->IsDone() == 1) {
-        clMnTaskManager *list = this->list.get();
-        list->Add(new clRsCardT1, 0);
-        this->state = STATE_PRINT;
+        StartPrint();
         card_force_backup_now();
         ItemDisplay_GetOrCreate()->Hide();
         CardSession_PrintResults();
@@ -462,16 +467,12 @@ void clRsCard::Result() {
             task->ClosePedalTask();
         }
         if (this->selection == 0) {
-            clMnTaskManager *list = this->list.get();
-            list->Add(new clRsCardT1, 0);
-            this->state = STATE_PRINT;
+            StartPrint();
         } else if (g_playerData.cardState == CARDVER_CURRENT) {
             this->state = STATE_CLOSE;
         } else {
             g_playerData = g_playerDataBackup;
-            clMnTaskManager *list = this->list.get();
-            list->Add(new clRsCardT1, 0);
-            this->state = STATE_PRINT;
+            StartPrint();
         }
     }
 }
@@ -495,9 +496,7 @@ void clRsCard::RewriteOldCard() {
                     this->state = STATE_RENEW;
                 }
             } else {
-                clMnTaskManager *list = this->list.get();
-                list->Add(new clRsCardT1, 0);
-                this->state = STATE_PRINT;
+                StartPrint();
             }
         } else {
             this->state = STATE_CLOSE;
