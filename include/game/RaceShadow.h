@@ -3,7 +3,6 @@
 
 #include "game/clGame.h"
 #include "game/clGameMain.h"
-#include "game/HsdRefInline.h"
 #include "game/types/clShadow.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/BootDispatcher.h"

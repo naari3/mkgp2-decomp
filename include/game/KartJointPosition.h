@@ -3,7 +3,6 @@
 
 /* Where a joint of the kart or its driver is. */
 
-#include "game/GameIds.h"
 #include "game/KartItem.h"
 #include "game/MathLib.h"
 

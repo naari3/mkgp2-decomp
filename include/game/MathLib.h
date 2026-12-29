@@ -2,7 +2,6 @@
 #define GAME_MATHLIB_H
 
 #include "game/types/Vec.h"
-#include "game/types/Matrix.h"
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */

@@ -3,7 +3,6 @@
 /* The direction a piece of a burst (smoke, drops, ink, sparks) flies in. */
 
 #include "game/types/DrawEffect.h"
-#include "game/types/math_fns.h"
 
 /* Tilt the piece's velocity by `low`..`high` degrees and turn it any way
  * round. Below 0 is up. */

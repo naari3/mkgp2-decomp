@@ -4,7 +4,6 @@
 /* How a challenge game (clCGame*) drives its kart each frame. */
 
 #include "game/ChallengeInput.h"
-#include "game/RaceClock.h"
 #include "game/clGame.h"
 #include "game/types/clCGame.h"
 #include "game/types/clCamera.h"

@@ -23,7 +23,6 @@
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include "game/PreloadEffectResources.h"
-#include "game/Scene3D.h"
 #include "game/SceneDrawList.h"
 #include "game/types/clCamera.h"
 #include "game/clLineManager.h"

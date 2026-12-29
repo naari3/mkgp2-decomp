@@ -28,7 +28,6 @@
 #include "game/types/ResCtrl.h"
 #include "game/types/ChoicePanel.h"
 #include "game/types/BackupData.h"
-#include "game/singleton.h"
 
 extern "C" {
 extern const PopupAnim g_titlePopupAnims[];

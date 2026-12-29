@@ -1,8 +1,6 @@
 #ifndef GAME_FLOWSCENE_H
 #define GAME_FLOWSCENE_H
 
-#include "game/types/size_t.h"
-#include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 #include "game/BootDispatcher.h"
 #include "game/CreditMgr.h"
@@ -21,7 +19,6 @@
  */
 
 extern "C++" { /* includers may wrap this header in extern "C" */
-#include "game/types/operator_new.h"
 }
 
 /* Owning pointer whose dtor deletes through the virtual dtor. */

@@ -8,7 +8,6 @@
 #include "game/types/DrawEffect.h"
 
 #include "game/DrawEffectPool.h"
-#include "game/MathLib.h"
 struct KartDriver;
 #include "game/KartItem.h"
 

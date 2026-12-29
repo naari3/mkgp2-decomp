@@ -7,9 +7,7 @@
 #include "game/clRom.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneFog.h"
-#include "game/Scene3D.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include <dolphin/mtx.h>
 #include "game/clNormal3D.h"

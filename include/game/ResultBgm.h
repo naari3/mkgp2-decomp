@@ -8,9 +8,7 @@
 #include "game/types/clGameOver.h"
 #include "game/types/FlashFx.h"
 #include "game/clGame.h"
-#include "game/clCSSceneCreators.h"
 #include "game/AIItemSlot.h"
-#include "game/types/operator_new.h"
 #include "game/resultscene/resultscene_nm1.h"
 
 /* The result screens' music: the system-select stream, started at its

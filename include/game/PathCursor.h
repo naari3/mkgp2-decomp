@@ -36,7 +36,6 @@ struct PathCursor {
 };
 
 #include "game/Terrain.h"
-#include "game/MathInline.h"
 #include <dolphin/mtx.h>
 
 static inline int PathCursor_Wrap(PathCursor *path, int delta)

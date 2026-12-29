@@ -1,7 +1,6 @@
 #ifndef GAME_CHOICEPANELCLASS_H
 #define GAME_CHOICEPANELCLASS_H
 
-#include "game/types/TextManager.h"
 
 /* What a unit that owns a yes/no panel includes first: the panel as the
  * class it is (std::vector lists, owning sprite slots), so that

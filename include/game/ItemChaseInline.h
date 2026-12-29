@@ -5,7 +5,6 @@
 
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
-#include "game/types/math_fns.h"
 #include "game/DegToRad.h"
 #include "game/Item.h"
 #include "game/ItemMotionInline.h"

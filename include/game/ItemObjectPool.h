@@ -2,7 +2,6 @@
 #define GAME_ITEMOBJECTPOOL_H
 
 #include "game/types/ItemObjectManager.h"
-#include "game/types/size_t.h"
 #include "game/types/mem_fns.h"
 
 extern "C" {

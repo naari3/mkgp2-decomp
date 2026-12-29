@@ -3,7 +3,6 @@
 
 /* Hiding a part of a model by the name of its joint. */
 
-#include "game/GameIds.h"
 #include "game/clNormal3D.h"
 
 static inline void Model_HideJoint(clNormal3D *&model, const char *name) {
