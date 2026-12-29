@@ -8,8 +8,8 @@ extern struct clTimerDisp *g_timerDisp;
 
 #include "game/types/clFlowProcess.h"
 
-struct ItemGridState
-;struct ItemSelectState;
+struct ItemGridState;
+struct ItemSelectState;
 
 /* clFlowItem::subState. */
 enum ItemFlowStep {
