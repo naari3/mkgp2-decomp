@@ -185,6 +185,7 @@ static int Tach_GlyphRes(int glyph) {
     return g_tachGlyphRes[glyph][g_tachUnit];
 }
 
+/* The speed's three digits and the frame, placed and scaled (not in VS). */
 int Tachometer_RenderDigits() {
     float onesY;
     float onesX;
@@ -286,6 +287,7 @@ float Tach_GetDigitSpeed() {
     return g_tachometer_displaySpeed / 1.6f / 2.0f;
 }
 
+/* The coin count and its tier: 0 for none, 1 below 5, 2 below 10, else 3. */
 int Tachometer_SetCoinCount(int count) {
     if (!g_tachometer_isInitialized) {
         return 0;
