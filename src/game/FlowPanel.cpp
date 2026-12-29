@@ -66,6 +66,18 @@ inline void FlowPanel::InitMembers() {
  * here. */
 void FlowPanel_GetTextStyle(float &advance, float &scale);
 
+inline void FlowPanel::ClearPending() {
+    nextLayout = -1;
+    queued = 0;
+    pending.resource[0] = 0;
+    pending.resource[1] = 0;
+    pending.text[0] = "";
+    pending.text[1] = "";
+    pending.text[2] = "";
+    pending.align = 0;
+    pending.iconMode = -1;
+}
+
 FlowPanel::FlowPanel() {
     InitMembers();
     float advance;
@@ -78,15 +90,7 @@ FlowPanel::FlowPanel() {
         texts[i]->font = 1;
         texts[i]->SetScale(scale, scale);
     }
-    nextLayout = -1;
-    queued = 0;
-    pending.resource[0] = 0;
-    pending.resource[1] = 0;
-    pending.text[0] = "";
-    pending.text[1] = "";
-    pending.text[2] = "";
-    pending.align = 0;
-    pending.iconMode = -1;
+    ClearPending();
 }
 
 FlowPanel::~FlowPanel() {
@@ -202,15 +206,7 @@ void FlowPanel::Update(bool pressed) {
             if (queued == 1) {
                 Open(&pending);
                 layout = nextLayout;
-                nextLayout = -1;
-                queued = 0;
-                pending.resource[0] = 0;
-                pending.resource[1] = 0;
-                pending.text[0] = "";
-                pending.text[1] = "";
-                pending.text[2] = "";
-                pending.align = 0;
-                pending.iconMode = -1;
+                ClearPending();
             }
         }
         break;

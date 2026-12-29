@@ -52,6 +52,7 @@ typedef struct FlowPanel {
     void SetText(const char *text, int idx);
     void SetLayout(int kind);
     void InitMembers();
+    void ClearPending();
     void ClosePanel();
     unsigned char IsClosed() const { return state == STATE_CLOSED; }
 } FlowPanel;
