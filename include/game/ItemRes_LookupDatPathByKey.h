@@ -6,13 +6,10 @@
  * The first argument of the title helpers is unused (the rank log). */
 
 const char *ItemRes_LookupDatPathByKey(int key);
-extern "C" {
 
 /* code = idx | hi << 6, sub = lo, from the packed title byte (0x42 = hi 0xF). */
 void calc_title_params(void *unused, unsigned short *code, unsigned char *sub, unsigned char title, unsigned char lo, int idx);
 /* The inverse: title byte, sub and index from code and lo. */
 void TitleDecode(void *unused, unsigned char *title, unsigned char *sub, unsigned char *idx, unsigned int code, int lo);
-
-}
 
 #endif /* GAME_ITEMRES_LOOKUPDATPATHBYKEY_H */

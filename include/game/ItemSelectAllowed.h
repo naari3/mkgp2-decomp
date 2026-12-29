@@ -5,11 +5,7 @@
 #include "game/Debug.h"
 #include "game/clGame.h"
 
-extern "C" {
-
 unsigned char IsItemSelectAllowed(void);
-
-}
 
 /* The original rodata block combines eight cups, four rounds, three slots,
  * the default slot IDs, and two diagnostic format strings. */

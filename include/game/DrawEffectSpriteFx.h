@@ -8,7 +8,6 @@ void Effect_DebrisArray_Update(DrawEffect *self);
 void Effect_FireMovie_Update(DrawEffect *self);
 void Effect_FadeToBlackB_Update(DrawEffect *self);
 void Effect_FadeToBlackA_Update(DrawEffect *self);
-extern "C" {
 
 struct KartDriver;
 struct ItemObject;
@@ -25,7 +24,5 @@ void Effect_OjamaFrameBoard_Update(DrawEffect *self);
 void Effect_RisingTextAndBurst_Spawn(DrawEffect *self);
 void Effect_MagnetRing_Update(DrawEffect *self);
 void Effect_PompInkDrip_Update(DrawEffect *self);
-
-}
 
 #endif /* GAME_DRAWEFFECTSPRITEFX_H */

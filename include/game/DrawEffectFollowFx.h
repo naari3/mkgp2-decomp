@@ -3,8 +3,6 @@
 
 #include "game/types/DrawEffect.h"
 
-extern "C" {
-
 struct DrawEffect;
 void Effect_Kyuusyuu_Init(DrawEffect *);
 void Effect_RefreshStandby_Init(DrawEffect *); /* the definition's own type */
@@ -18,7 +16,5 @@ void Effect_BossGaraga_Update(DrawEffect *self);
 void Effect_MutekiRings_Init(DrawEffect *self);
 void Effect_ShellShard_Update(DrawEffect *self);
 void Effect_UsoAlarmLights_Init(DrawEffect *self);
-
-}
 
 #endif /* GAME_DRAWEFFECTFOLLOWFX_H */

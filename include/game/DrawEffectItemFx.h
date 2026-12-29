@@ -7,7 +7,6 @@
 struct Vec;
 
 struct DrawEffect;
-extern "C" {
 
 void Effect_KillerFire_Init(DrawEffect *);
 void Effect_TipSparkPair_Update(DrawEffect *);
@@ -27,7 +26,5 @@ void Effect_Kansyakudama_Update(DrawEffect *self);
 void Effect_BazookaBlast_Update(DrawEffect *self);
 void Effect_ThunderUp_Init(DrawEffect *self);
 void Effect_RainOrSnow_Init(DrawEffect *self);
-
-}
 
 #endif /* GAME_DRAWEFFECTITEMFX_H */

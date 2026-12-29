@@ -28,12 +28,8 @@ void SpriteHandle_ResetAll(void);
 void SpriteHandle_SetActiveFlag(int h, unsigned char on);
 void SpriteHandle_SetCornerAlpha(int h, unsigned char a);
 void SpriteHandle_SetPos(int h, float x, float y);
-extern "C" {
 
 unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2 = 0);
-
-
-}
 
 /* One sprite pool entry (g_SpriteHandlePool; SpriteHandle.cpp draws and
  * sets them up). */

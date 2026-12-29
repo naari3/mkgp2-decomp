@@ -56,8 +56,8 @@
 #include "game/CardSaveData_Parser.h"
 #include "game/types/teSingleton.h"
 #include "game/RankLog.h"
-extern "C" {
 #include "game/ItemRes_LookupDatPathByKey.h"
+extern "C" {
 #include "util/bitpack.h"
 }
 
