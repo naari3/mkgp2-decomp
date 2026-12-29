@@ -877,6 +877,9 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
     BendInYawFrame(vel, pitch, &groundY);
 }
 
+/* The ground's pitch along yaw: from origin to the ground `distance` ahead
+ * (raised by heightAdjustment), or from the ground as far behind when there
+ * is none ahead; 0 with neither. */
 float Item_ProbeForwardGroundPitch(Vec origin, float yaw,
 float distance, float heightAdjustment)
 {
@@ -927,6 +930,10 @@ float distance, float heightAdjustment)
 /* ==== ItemObject::AdvanceTrackedHomingState (0x800db864) ==== */
 inline float ItemObject::GetGain() { return common.gain; }
 
+/* One step of a circling flight: the climb speed moves by `step` towards
+ * 50 x scale, the ground speed by step / 2 towards a speed that grows with
+ * the climb (10 to 40 x scale, times the gain), and the heading turns
+ * 18 x step degrees. 1 once the item is reacting (or without one). */
 int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
 {
     Vec position;
@@ -1459,6 +1466,10 @@ void ItemObject::EaseScale(float scalar)
     }
 }
 
+/* Whether this frame's move runs into a wall. With wallResponse set the
+ * item slides along it instead (0). A hit writes the normal and point and
+ * lets the driver's voice react, except for the black shells and the big
+ * Jigen Bakudan. */
 int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
 {
     Vec nextPosition;
