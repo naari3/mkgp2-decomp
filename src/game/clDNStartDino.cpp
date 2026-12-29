@@ -1194,7 +1194,11 @@ inline void Ember::SetPosition(const Vec *position, float velocityZ) {
      * (parameters copied, const, by reference, double): 6 again, the product
      * always takes the velocity's register.
      * 12-28 23:40Z: 816 forms with a vector class (Vec3c-like members and
-     * small helpers) and const locals: 10 at best. */
+     * small helpers) and const locals: 10 at best.
+     * 12-29 (lane 1): `vx = vel.x * sx;`, the product inside the sum, and
+     * `sx = vel.x * sx;` used as the component: 13 each (the scale loads
+     * take other registers too); SetPosition dropped and its statements
+     * written in Spawn on embers[k]: 34. */
     vx = vel.x;
     vx = (float)(vx * sx);
     pos.x = half * vx + position->x;
