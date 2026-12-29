@@ -373,6 +373,11 @@ extern "C" unsigned char Terrain_GetGroundHeight(const Vec *pos, float *outHeigh
     return 0;
 }
 
+/* The ground under pos, probing from `penetration` above it: of the
+ * collision cell's triangles under pos, the highest one the probe point is
+ * on or above gives the height, normal and attribute; with none, the one
+ * whose plane is nearest to the probe point. Returns 0 with the height at
+ * -1e5 off the grid or with no triangle under pos. Timed as METRIC_GRCHK. */
 extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, float *outHeight, Vec *outNormal,
                                                                 unsigned int *outAttr, float penetration)
 {
