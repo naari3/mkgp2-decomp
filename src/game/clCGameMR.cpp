@@ -247,6 +247,13 @@ struct GoalLineSet {
         }
     }
     bool UpdateGates(Vec *pos);
+    ~GoalLineSet() {
+        for (int i = 0; i < 4; i++) {
+            if (lines[i] != 0) {
+                delete lines[i];
+            }
+        }
+    }
 };
 
 inline float GoalSegment::Side(Vec *pos) {
@@ -273,16 +280,9 @@ inline bool GoalLineSet::UpdateGates(Vec *pos) {
     return false;
 }
 
+
 inline void clCGameMR::FreeBufs() {
-    GoalLineSet *bufs = checkpoints;
-    if (bufs != 0) {
-        for (int i = 0; i < 4; i++) {
-            if (bufs->lines[i] != 0) {
-                delete bufs->lines[i];
-            }
-        }
-        delete bufs;
-    }
+    delete checkpoints;
 }
 
 inline void clCGameMR::AddBallToCamera(clShadow *cam) {

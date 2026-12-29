@@ -589,6 +589,12 @@ inline void TimerDisplay::UpdateDigits() {
     }
 }
 
+/* Lets the counter slide out. */
+inline void TimerDisplay::Exit() {
+    slide = 0.0f;
+    exiting = 1;
+}
+
 /* The mode's frame. The time limit runs only until the flight and runs slow
  * during a hop. After the end: the result and coins are shown and saved, and
  * the mode returns the next scene once the result overlay is done (-2 until then). */
@@ -652,9 +658,7 @@ int clCGameDN::Update() {
                     car->GetDriver()->ResetOnTimeout();
                 }
                 SaveResult(coinCount, reached);
-                TimerDisplay *t = timer;
-                t->slide = 0.0f;
-                t->exiting = 1;
+                timer->Exit();
                 scene->SetMode(CAMERA_ORBIT);
                 g_lakituStartAnimDone = 0;
             } else if (hud->ResultOverlayDone()) {
@@ -688,6 +692,21 @@ inline void LandingGrid::DrawDigit(GridCell *g) {
     }
 }
 
+
+/* The visible digits of both rows, on cabinets with cards. */
+inline void LandingGrid::Draw() {
+    if (IsCardPlayAvailable()) {
+        for (int i = 0; i < 15; i++) {
+            if (cells[i].visible) {
+                DrawDigit(&cells[i]);
+            }
+            if (cells2[i].visible) {
+                DrawDigit(&cells2[i]);
+            }
+        }
+    }
+}
+
 void clCGameDN::Draw() {
     if (ready) {
         if (scene->Ready() == 1) {
@@ -701,18 +720,7 @@ void clCGameDN::Draw() {
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
-        int i;
-        LandingGrid *d = grid;
-        if (IsCardPlayAvailable()) {
-            for (i = 0; i < 15; i++) {
-                if (d->cells[i].visible) {
-                    d->DrawDigit(&d->cells[i]);
-                }
-                if (d->cells2[i].visible) {
-                    d->DrawDigit(&d->cells2[i]);
-                }
-            }
-        }
+        grid->Draw();
         Challenge_DrawHudAndFade(hud);
     }
 }
@@ -883,6 +891,16 @@ inline unsigned char clCGameDN::IsLeaving() {
                : (PSVECDotProduct(ro->GetVelocityPtr(), &goal->normal) < 0.0f ? 1 : 0);
 }
 
+/* Starts the gauge, with the wind's sound. */
+inline void JumpGauge::Start() {
+    if (SoundMgr_IsActive(SE_AMBIENCE_DN) == 0) {
+        SoundMgr_PlaySE(SE_AMBIENCE_DN);
+        SoundMgr_SetVolumeScale(SE_AMBIENCE_DN, 0.8f);
+    }
+    start = 1;
+    count = div;
+}
+
 /* DRIVE: a kart 6 above the ground inside the start zone hops (slow motion);
  * crossing the first goal line from the start zone starts the flight.
  * FLIGHT: the distance counts until it lands; LANDED -> STOPPING at the
@@ -901,13 +919,7 @@ void clCGameDN::UpdateGameplay() {
                 Terrain_GetGroundHeight(&pos, &ground);
                 if (pos.y - ground >= 6.0f) {
                     last = pos;
-                    JumpGauge *landing = gauge;
-                    if (SoundMgr_IsActive(SE_AMBIENCE_DN) == 0) {
-                        SoundMgr_PlaySE(SE_AMBIENCE_DN);
-                        SoundMgr_SetVolumeScale(SE_AMBIENCE_DN, 0.8f);
-                    }
-                    landing->start = 1;
-                    landing->count = landing->div;
+                    gauge->Start();
                     jumpCam->state = JDCAM_HOP;
                     state = STATE_HOP;
                     launchTimer = 1.0f / 60.0f;
@@ -1023,6 +1035,12 @@ unsigned char clCGameDN::AddDistance() {
     return 0;
 }
 
+/* Puts the camera at `at`, drifting by (vx, vy, vz) a frame. */
+inline void JDCamera::Place(const Vec &at, float vx, float vy, float vz) {
+    pos = at;
+    SetVec(&vel, vx, vy, vz);
+}
+
 /* Runs a copy of the kart's movement until it lands, and puts the flight
  * camera 50 to the side of that point (the other side if a wall is between).
  * Note: both branches give the camera the same drift. */
@@ -1081,7 +1099,5 @@ void clCGameDN::PredictLanding() {
         camY = 0.5f;
         camZ = 0.1f * (land.z - tgt.z);
     }
-    JDCamera *cam = jumpCam;
-    cam->pos = tgt;
-    SetVec(&cam->vel, camX, camY, camZ);
+    jumpCam->Place(tgt, camX, camY, camZ);
 }

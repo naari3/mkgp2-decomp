@@ -2,6 +2,7 @@
  * it_c_07_neba_oil.dat). */
 
 #include "game/DegToRad.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/ItemTimer.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -255,11 +256,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
-            DrawEffect *fx = sub->effect;
-            if (fx != 0) {
-                fx->finished = 1;
-            }
-            sub->effect = 0;
+            DrawEffect_FinishAndClear(&sub->effect);
             ItemTracker_ReleaseLock(sub->child);
             sub->child->FreeToPool();
             sub->child = 0;

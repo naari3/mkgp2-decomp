@@ -23,6 +23,7 @@ struct CourseBanner {
     ResCtrl labels[2];
     CourseBanner();
     void Update();
+    void Draw();
     void FadeIn();
     void FadeOut();
 };

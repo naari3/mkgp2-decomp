@@ -1017,6 +1017,27 @@ inline void RefillChoice::InitTexts() {
     }
 }
 
+/* Makes the sprites and texts of the choice; a player with item 63 is
+ * offered the gold shell. */
+inline void RefillChoice::Init() {
+    SpriteGroup_CreateOrInit(&groups[CHOICE_ICON], &sRefillChoiceGroup1Id, 1, 0.0f, 0.0f);
+    SpriteGroup_CreateOrInit(&groups[CHOICE_CURSOR_R], &sRefillChoiceGroup2Id, 1, 0.0f, 0.0f);
+    SpriteGroup_CreateOrInit(&groups[CHOICE_CURSOR_L], &sRefillChoiceGroup3Id, 1, 0.0f, 0.0f);
+    SpriteGroup_CreateOrInit(&groups[CHOICE_INFO], &sRefillChoiceGroup0Id, 0, -640.0f, -480.0f);
+    for (int i = CHOICE_ICON; i <= CHOICE_CURSOR_L; i++) {
+        groups[i]->sprite->layer = 6;
+    }
+    groups[CHOICE_INFO]->sprite->layer = 6;
+    if (g_playerData.HasItem(63) == 1) {
+        groups[CHOICE_ICON]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_GOLD_KOURA);
+        resource = RES_ITEM_TILE_GOLD_KOURA;
+    }
+    groups[CHOICE_INFO]->sprite->alpha = 0.0f;
+    InitTexts();
+    phase = 0;
+    active = 1;
+}
+
 /* Opens the choice: the row's arrows and bar, the chooser's cursor and texts,
  * the message, the character's frame and the three picks. */
 void ItemSelectState::InitSprites() {
@@ -1026,23 +1047,7 @@ void ItemSelectState::InitSprites() {
     groups[SELECT_ARROW_R]->sprite->layer = 6;
     SetSpriteAlpha(sprites[SPRITE_BAR], 255);
     SpriteHandle_SetActiveFlag(sprites[SPRITE_BAR], 1);
-    RefillChoice *choice = refill;
-    SpriteGroup_CreateOrInit(&choice->groups[RefillChoice::CHOICE_ICON], &sRefillChoiceGroup1Id, 1, 0.0f, 0.0f);
-    SpriteGroup_CreateOrInit(&choice->groups[RefillChoice::CHOICE_CURSOR_R], &sRefillChoiceGroup2Id, 1, 0.0f, 0.0f);
-    SpriteGroup_CreateOrInit(&choice->groups[RefillChoice::CHOICE_CURSOR_L], &sRefillChoiceGroup3Id, 1, 0.0f, 0.0f);
-    SpriteGroup_CreateOrInit(&choice->groups[RefillChoice::CHOICE_INFO], &sRefillChoiceGroup0Id, 0, -640.0f, -480.0f);
-    for (int i = RefillChoice::CHOICE_ICON; i <= RefillChoice::CHOICE_CURSOR_L; i++) {
-        choice->groups[i]->sprite->layer = 6;
-    }
-    choice->groups[RefillChoice::CHOICE_INFO]->sprite->layer = 6;
-    if (g_playerData.HasItem(63) == 1) {
-        choice->groups[RefillChoice::CHOICE_ICON]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_GOLD_KOURA);
-        choice->resource = RES_ITEM_TILE_GOLD_KOURA;
-    }
-    choice->groups[RefillChoice::CHOICE_INFO]->sprite->alpha = 0.0f;
-    choice->InitTexts();
-    choice->phase = 0;
-    choice->active = 1;
+    refill->Init();
     phaseFrames = 0;
     phase = ItemSelectState::PHASE_DIM_OUT;
     SpriteGroup_CreateOrInit(&groups[SELECT_MESSAGE], &sItemSelectGroup1Id, 0, 0.0f, 192.0f);

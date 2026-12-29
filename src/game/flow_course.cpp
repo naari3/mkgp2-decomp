@@ -429,6 +429,20 @@ static inline float ShowPeerIcon(CourseIcon &icon, const RowLayout &row, float x
     return 1.0f;
 }
 
+/* Steps the reverse mark's fade (8 frames) and its animation. */
+inline void CoursePulse::Update() {
+    if (active) {
+        if (timer <= 8) {
+            sprite->alpha = GetAlpha();
+            if (timer++ == 8 && fadingOut) {
+                active = 0;
+                fadingOut = 0;
+            }
+        }
+        sprite->AdvanceAnim(0.0165f);
+    }
+}
+
 #include "game/clFlowCourseBanner.h"
 /* One frame of the course select (16 courses on two pages of 8, only the
  * first page while firstHalfOnly): STATE_INTRO brings the rows in;
@@ -758,16 +772,8 @@ int clFlowCourse::Update() {
     AdvanceSprite(leftFrame);
     AdvanceSprite(rightFrame);
     AdvanceSprite(map);
-    CoursePulse *p = this->pulse;
-    if (p && p->active) {
-        if (p->timer <= 8) {
-            p->sprite->alpha = p->GetAlpha();
-            if (p->timer++ == 8 && p->fadingOut) {
-                p->active = 0;
-                p->fadingOut = 0;
-            }
-        }
-        p->sprite->AdvanceAnim(0.0165f);
+    if (pulse) {
+        pulse->Update();
     }
     AdvanceSprite(prevArrow);
     AdvanceSprite(nextArrow);
@@ -818,11 +824,18 @@ void clFlowCourse::TickDecision() {
     FlowTimer_Set(timeLeft);
 }
 
+inline void CourseBanner::Draw() {
+    if (state != STATE_HIDDEN) {
+        main.DrawOnce(6);
+        labels[0].DrawOnce(6);
+        labels[1].DrawOnce(6);
+    }
+}
+
 /* Draws the frame sprites, the course preview, the rows (the selected one
  * last, on top) and the arrows; in versus also the players' icons and the
  * banner of the course they picked. */
 void clFlowCourse::Draw() {
-    CourseBanner *b;
     int i;
     int j;
 
@@ -854,11 +867,8 @@ void clFlowCourse::Draw() {
         for (j = 0; j < 4; j++) {
             icons[j]->ctrl.DrawOnce(icons[j]->layer);
         }
-        b = banner;
-        if (b != 0 && b->state != CourseBanner::STATE_HIDDEN) {
-            b->main.DrawOnce(6);
-            b->labels[0].DrawOnce(6);
-            b->labels[1].DrawOnce(6);
+        if (banner != 0) {
+            banner->Draw();
         }
     }
 }

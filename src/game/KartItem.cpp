@@ -892,6 +892,12 @@ int KartDriver::ItemStateMachine_Timed(int input, float steering, float spin) {
     return ItemStateMachine(input, steering, spin);
 }
 
+/* No item in the hand and none used this frame. */
+inline void ItemUseStats::Clear() {
+    used = 0;
+    equipped = 0;
+}
+
 /* Each frame: the driver's animation (win and lose poses, item motions,
  * steering banks blended in and out), the hand and engine sway, the tyre
  * spin, the homing marker of a ranged item, the held item's own step, the
@@ -905,9 +911,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         noItemsClearPending = 0;
         noItems = 0;
     }
-    ItemUseStats *stats = itemStats;
-    stats->used = 0;
-    stats->equipped = 0;
+    itemStats->Clear();
     C_MTXTrans(matrix, 0.0f, 0.0f, 0.0f);
     C_MTXConcat(matrixSource, matrix, matrix);
     model->DriveAnimMatrix();
@@ -1777,6 +1781,12 @@ static int GetItemCategory(int id) {
     return GetItemDataEntry_Bounded(id)->category;
 }
 
+/* The kart took item in the hand. */
+inline void ItemUseStats::Equip(int item) {
+    equipped = 1;
+    itemId = item;
+}
+
 /* Takes `item` into the hands (only while driving normally, not after the
  * goal, not the item already held): finds a free item slot (ISESlot) and
  * sets it up, picks the target picker's kind, the hold pose and Mametchi's
@@ -1792,9 +1802,7 @@ unsigned char KartDriver::EquipItem(int item) {
     if (finished == 1) {
         return 0;
     }
-    ItemUseStats *state = itemStats;
-    state->equipped = 1;
-    state->itemId = item;
+    itemStats->Equip(item);
     int slot = currentISESlot;
     if (slot != -1) {
         ClearCurrentItem();

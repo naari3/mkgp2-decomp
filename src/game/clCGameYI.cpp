@@ -327,6 +327,7 @@ struct CoinIcons {
         SpriteHandle_ResetAll();
     }
     void SetIcons(int shown);
+    void Reset();
     void CreateIcon(ResCtrl &rc, int i, int resId);
     void CreateScaledIcon(ResCtrl &rc, int i, int resId, float scale);
     void UpdateIcons();
@@ -381,6 +382,12 @@ CoinIcons::CoinIcons(int n) {
     slide = 0.0f;
 }
 
+/* Shows a count of 0. */
+inline void CoinIcons::Reset() {
+    SpriteLayer_SetResource(icons[5], RES_COIN_DIGIT_0);
+    SpriteLayer_SetResource(icons[4], RES_BLANK);
+}
+
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
     RaceGame_InitManagers();
@@ -406,9 +413,7 @@ clCGameYI::clCGameYI() {
     PreloadRaceEffects();
     targetCoins = (int)*(const float *)MiniGame_GetCourseData();
     icons = new CoinIcons(targetCoins);
-    CoinIcons *display = icons;
-    SpriteLayer_SetResource(display->icons[5], RES_COIN_DIGIT_0);
-    SpriteLayer_SetResource(display->icons[4], RES_BLANK);
+    icons->Reset();
     awards = 0;
     divisor = MiniGame_GetCoinTable()->divisor;
     int highRound = (g_roundIndex >= ROUND_INDEX_URA_FIRST) ? 1 : 0;

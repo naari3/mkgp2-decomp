@@ -16,6 +16,7 @@ struct TimerDisplay {
     void CreateDigit(ResCtrl &desc, int i, int resId);
     ~TimerDisplay();
     void UpdateDigits();
+    void Exit();
 };
 
 #endif /* GAME_TYPES_TIMERDISPLAY_H */
