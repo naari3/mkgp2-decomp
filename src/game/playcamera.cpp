@@ -672,12 +672,12 @@ float clPlayCamera::FadedDistance(float lo, float hi) {
     } else {
         Float_StepDown(&fade, fadeStep, 0.0f);
         if (fadeMode == 1) {
-            v = 1.0f - sinf(DEG_TO_RAD_D(PlayCam_FadeAngle(fade)));
+            v = 1.0f - sinf(PlayCam_Radians(PlayCam_FadeAngle(fade)));
             if (fade <= 0.0f) {
                 fadeMode = 0;
             }
         } else {
-            v = sinf(DEG_TO_RAD_D(PlayCam_FadeAngle(fade)));
+            v = sinf(PlayCam_Radians(PlayCam_FadeAngle(fade)));
         }
         hi = BlendTo(lo, hi, v);
     }

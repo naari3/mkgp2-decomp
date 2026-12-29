@@ -110,7 +110,7 @@ static float TextRow(float row, float origin) { return row + origin; }
  */
 
 inline float clMnYesNoInterface::SlidingX(float offset, float slide) const {
-    return scaleX * (offset + slide) + (x + slideX);
+    return ButtonX(offset + slide);
 }
 
 /* The button's shadow and its window, the window slid by the fade. */
@@ -121,11 +121,7 @@ inline void clMnSelYes::DrawBackground() {
     float f = -fade->Value();
     c.Clear();
     c.resId = RES_SEL3_SHADOW;
-    c.SetColor(col);
-    c.SetScaleXY(scaleX, scaleY);
-    float px = SpriteX(g_yesNoButtonSpriteX[0]);
-    float py = SpriteY(g_yesNoButtonSpriteY[0]);
-    c.Show(px, py);
+    PlaceButtonSprite(c, col, g_yesNoButtonSpriteX[0], g_yesNoButtonSpriteY[0]);
     c.DrawOnce(lay);
     c.Clear();
     c.resId = RES_SEL3_WINDOW;
@@ -458,7 +454,7 @@ void clMnSelYes::DrawLabel() {
         float sx = scaleX * glowScaleX->Value();
         c.SetScaleXY(sx, sy);
         float px = scaleX * (kYesLabelOffsetX[0] + f) + (x + slideX);
-        float py = scaleY * (kYesLabelOffsetY[0] + oy) + (y + slideY);
+        float py = ButtonY(kYesLabelOffsetY[0] + oy);
         c.Show(px, py);
         c.DrawOnce(lay);
     }
@@ -476,17 +472,13 @@ void clMnSelYes::DrawLabel() {
         PutAbs(c, res, col, px, py, lay);
     } else {
         float py;
-        float px = scaleX * (kYesLabelOffsetX[1] + f) + (x + slideX);
+        float px = SlidingX(kYesLabelOffsetX[1], f);
         py = scaleY * (kYesLabelOffsetY[1] + oy) + (y + slideY);
         PutAbs(c, RES_SEL3_YES, col, px, py, lay);
     }
     c.Clear();
     c.resId = buttonRes;
-    c.SetColor(col);
-    c.SetScaleXY(scaleX, scaleY);
-    float px = ButtonX(kYesLabelOffsetX[2] + f);
-    float py = ButtonY(kYesLabelOffsetY[2] + oy);
-    c.Show(px, py);
+    PlaceButton(c, col, kYesLabelOffsetX[2] + f, kYesLabelOffsetY[2] + oy);
     c.DrawOnce(lay);
 }
 
@@ -563,7 +555,7 @@ void clMnSelYes::DrawCredits() {
     for (int i = 0; i < 2; i++) {
         float dy = (float)(i * 0x1C);
         texts[i].color = col;
-        texts[i].SetPos(scaleX * tx + (x + slideX), scaleY * (dy + oy) + (y + slideY));
+        texts[i].SetPos(ButtonX(tx), ButtonY(dy + oy));
         texts[i].SetScale(scaleX, scaleY);
         TextRenderer::GetInstance()->Draw(&texts[i], lay);
     }
@@ -634,7 +626,7 @@ void clMnSelNo::DrawLabel() {
     if (!isEnglishVersion()) {
         int res = RES_SEL3_NO;
         float py;
-        float px = scaleX * (kNoLabelOffsetX[0] + f) + (x + slideX);
+        float px = SlidingX(kNoLabelOffsetX[0], f);
         py = scaleY * (kNoLabelOffsetY[0] + oy) + (y + slideY);
         if (kind == YESNO_HAVE_CARD) {
             res = RES_SEL_DONT_HAVE_IT;
@@ -659,8 +651,8 @@ void clMnSelNo::DrawLabel() {
         oy = kNoLabelOffsetY[2] + oy;
         for (int i = 0; i < 2; i++) {
             texts[i].color = col;
-            texts[i].SetPos(scaleX * tx + (x + slideX),
-                          scaleY * TextRow((float)(i * 0x1C), oy) + (y + slideY));
+            texts[i].SetPos(ButtonX(tx),
+                          ButtonY(TextRow((float)(i * 0x1C), oy)));
             texts[i].SetScale(scaleX, scaleY);
             TextRenderer::GetInstance()->Draw(&texts[i], lay);
         }

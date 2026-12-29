@@ -155,7 +155,7 @@ void TEXBindPaletteEntry_RGB(TEXPalette *pal, GXTexObj *obj, int id)
 /* The SDK's TEXGetGXTexObjFromPaletteCI. */
 void TEXBindPaletteEntry_CI(TEXPalette *pal, GXTexObj *obj, GXTlutObj *tlutObj, unsigned int tlutName, int id)
 {
-    TEXDescriptor *tdp = &pal->descriptorArray[id];
+    TEXDescriptor *tdp = TEXGetPaletteEntry(pal, id);
     unsigned char mipMap;
     TEXHeader *tex;
     CLUTHeader *clut;
