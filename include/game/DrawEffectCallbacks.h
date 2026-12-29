@@ -5,7 +5,8 @@ struct ItemObject;
 
 /* How hard an item hit something: the size and number of the pieces. */
 enum HitFxStrength {
-    HITFX_SMALL = 1,
+    HITFX_NONE,
+    HITFX_SMALL,
     HITFX_MEDIUM,
     HITFX_LARGE
 };
@@ -19,7 +20,7 @@ extern "C" {
 
 void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength);
 void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner);
-void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind);
+void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char strength);
 
 }
 

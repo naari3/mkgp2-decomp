@@ -1,5 +1,6 @@
 /* 0x800EF2DC..0x800F091C: the thrown shells (ITEM_MIDORI_KOURA,
  * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -303,10 +304,10 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
                 w->bounces--;
             }
             if (w->bounces != 0) {
-                Item_BounceOffWall(0.8f, 0.0f, self, n, 0xCB, 2);
+                Item_BounceOffWall(0.8f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
             } else {
                 Item_HitOff(self);
-                Item_BounceOffWall(0.8f, 0.0f, self, n, 0, 0);
+                Item_BounceOffWall(0.8f, 0.0f, self, n, 0, HITFX_NONE);
                 w->StopRollSE();
                 Item_React(self, ITEM_REACT_WALL);
                 return;

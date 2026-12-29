@@ -201,7 +201,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->u00.directHit--;
             }
             if (sub->u00.directHit != 0) {
-                Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0xcb, 3);
+                Item_BounceOffWall(0.5f, 0.0f, self, wallResult, SE_ITEM_HIT, HITFX_LARGE);
             } else {
                 Item_HitOffAndStop(self);
                 sub->StopRollSE();
@@ -287,7 +287,7 @@ void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
     self->EaseScale(3.0f);
     if (self->CheckWallCollision(&wallResult, 0) != 0) {
-        Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0, 0);
+        Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0, HITFX_NONE);
     }
     Math_FAbs(Angle_Wrap(self->rotation.x));
     if (self->AdvanceFallingDrop(3.0f, &landed, &groundY) != 0 && landed != 0) {

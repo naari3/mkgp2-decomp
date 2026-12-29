@@ -1,4 +1,5 @@
 /* 0x8011AD98..0x8011BE4C: the mask (ITEM_KAMEN, it_w_00_mask_*.dat). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -221,7 +222,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     }
     if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_HitOff(self);
-        Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
+        Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, HITFX_NONE);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
         Item_React(self, ITEM_REACT_WALL);
         return;

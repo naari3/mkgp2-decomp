@@ -1,3 +1,4 @@
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
@@ -231,7 +232,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
         Vec wall;
         if (item->CheckWallCollision(&wall, 0)) {
             item->hitState = ITEMHIT_OFF;
-            Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2);
+            Item_BounceOffWall(0.2f, 2.0f, item, wall, SE_TARAI_KNOCKED, HITFX_MEDIUM);
             item->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + item->rotation.x);
             Item_React(item, ITEM_REACT_WALL);
             break;

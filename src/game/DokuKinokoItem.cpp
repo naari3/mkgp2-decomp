@@ -8,6 +8,7 @@
  * (Item_DokuKinoko_ReboundOrCarry); an item, a wall, a fall or the end of
  * its time make it fall and fade; pushed, it circles the pusher. */
 
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
@@ -241,7 +242,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
         Vec wallResult;
         if (self->CheckWallCollision(&wallResult, 0) != 0) {
             Item_HitOff(self);
-            Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0xcb, 2);
+            Item_BounceOffWall(0.2f, 2.0f, self, wallResult, SE_ITEM_HIT, HITFX_MEDIUM);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_React(self, ITEM_REACT_WALL);
             return;

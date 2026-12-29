@@ -186,7 +186,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 w->bounces--;
             }
             if (w->bounces != 0) {
-                Item_BounceOffWall(0.5f, 0.0f, self, n, 0xCB, 3);
+                Item_BounceOffWall(0.5f, 0.0f, self, n, SE_ITEM_HIT, HITFX_LARGE);
             } else {
                 Item_HitOffAndStop(self);
                 w->StopRollSE();
@@ -263,7 +263,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
     self->rotation.y = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.y);
     self->EaseScale(8.0f);
     if (self->CheckWallCollision(&n, 0)) {
-        Item_BounceOffWall(0.5f, 0.0f, self, n, 0, 0);
+        Item_BounceOffWall(0.5f, 0.0f, self, n, 0, HITFX_NONE);
     }
     if (self->AdvanceFallingDrop(2.5f, &landed, &gy) && landed != 0) {
         self->velocity.y *= 0.1f;

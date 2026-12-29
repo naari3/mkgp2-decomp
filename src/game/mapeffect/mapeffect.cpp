@@ -1092,8 +1092,8 @@ inline clMapEffectDN::~clMapEffectDN() {
     if (done == 1) {
         done = SoundMgr_Stop(SE_AMBIENCE_DN);
     }
-    if (SoundMgr_IsActive(0x3C) == 1) {
-        SoundMgr_Stop(0x3C);
+    if (SoundMgr_IsActive(SE_DN_UNUSED) == 1) {
+        SoundMgr_Stop(SE_DN_UNUSED);
     }
 }
 

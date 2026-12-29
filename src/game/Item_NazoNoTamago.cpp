@@ -1,5 +1,6 @@
 /* 0x8011040C..0x80111124: the mystery egg (ITEM_NAZO_NO_TAMAGO,
  * it_p_03_mystery_egg.dat). */
+#include "game/SoundIds.h"
 #include "game/DegToRad.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -251,7 +252,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->subStep == ITEM_TOSS_FLY) {
             if (self->CheckWallCollision(&n, 0)) {
-                Item_BounceOffWall(0.2f, 0.0f, self, n, 0xCB, 2);
+                Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
             if (self->AdvanceFallingDrop(4.0f, &landed, 0)) {

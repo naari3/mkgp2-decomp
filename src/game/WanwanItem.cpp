@@ -341,7 +341,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             return;
         }
         if (self->CheckWallCollision(&wallNormal, 0) != 0) {
-            Item_BounceOffWall(0.5f, 0.0f, self, wallNormal, 0, 3);
+            Item_BounceOffWall(0.5f, 0.0f, self, wallNormal, 0, HITFX_LARGE);
             if (self->subStep == WANWAN_RUN_STEER) {
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 work->u14.angle = self->rotation.y;

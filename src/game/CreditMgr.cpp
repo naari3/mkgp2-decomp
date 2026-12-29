@@ -82,7 +82,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     }
     if (sound && event > INSERT_NONE) {
         if (event == INSERT_COIN) {
-            SoundMgr_Play(1);
+            SoundMgr_Play(SE_COIN_INSERTED);
         } else if (event == INSERT_CREDIT) {
             SoundMgr_Play(SE_CREDIT_ADDED);
         }

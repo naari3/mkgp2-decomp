@@ -226,9 +226,9 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
         if (self->CheckWallCollision(&n, 0)) {
             Item_HitOff(self);
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-                Item_BounceOffWall(0.2f, 2.0f, self, n, 0xAA, 2);
+                Item_BounceOffWall(0.2f, 2.0f, self, n, SE_ITEM_LAND, HITFX_MEDIUM);
             } else {
-                Item_BounceOffWall(0.2f, 2.0f, self, n, 0x95, 2);
+                Item_BounceOffWall(0.2f, 2.0f, self, n, SE_SEAL_MISSILE_WALL, HITFX_MEDIUM);
             }
             self->rotation.y = DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity);
             Item_React(self, ITEM_REACT_WALL);

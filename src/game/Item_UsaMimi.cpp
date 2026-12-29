@@ -1,5 +1,6 @@
 /* 0x80115474..0x80116120: the rabbit ears (ITEM_USA_MIMI,
  * it_w_02_rabbit_jump.dat). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -182,7 +183,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     }
     if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_HitOff(self);
-        Item_BounceOffWall(0.1f, 2.0f, self, wallResult, 0xcb, 2);
+        Item_BounceOffWall(0.1f, 2.0f, self, wallResult, SE_ITEM_HIT, HITFX_MEDIUM);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         Item_React(self, ITEM_REACT_WALL);
         return;

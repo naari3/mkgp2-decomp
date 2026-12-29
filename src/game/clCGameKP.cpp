@@ -1123,7 +1123,7 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
         }
     }
     if (frame == 180.0f && g_characterId != CHARA_BOWSER) {
-        SoundMgr_Play(0x13B);
+        SoundMgr_Play(SE_KP_DEFEAT);
     }
     scene->CoinScene3D_SetAnimFrame(frame);
     scene->CoinScene3D_UpdateAnim();

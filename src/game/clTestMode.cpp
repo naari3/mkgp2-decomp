@@ -1,3 +1,4 @@
+#include "game/SoundIds.h"
 #include "game/InputButtons.h"
 #include "game/clstream/ClStream.h"
 #include "game/GameIds.h"
@@ -2287,7 +2288,7 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
                     }
                     if (sub == 1) {
                         timer = 0xB4;
-                        SoundMgr_Play(0);
+                        SoundMgr_Play(SE_SPEAKER_CHECK);
                     } else {
                         timer = 0x258;
                         ClSound_PlayBgmStream(streams[sub - 2], 0);

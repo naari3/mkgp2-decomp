@@ -306,7 +306,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->subStep != GABYOU_STUCK) {
             if (self->CheckWallCollision(&wallNormal, 0) != 0) {
-                Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, 1);
+                Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, HITFX_SMALL);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
         }

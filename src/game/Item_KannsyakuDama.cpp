@@ -1,5 +1,6 @@
 /* 0x80108484..0x801092B0: the firecracker item (ITEM_KANNSYAKU_DAMA,
  * it_c_11_kansyakudama.dat). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -278,7 +279,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->subStep == ITEM_TOSS_FLY) {
             if (self->CheckWallCollision(&n, 0)) {
-                Item_BounceOffWall(0.2f, 0.0f, self, n, 0, 0);
+                Item_BounceOffWall(0.2f, 0.0f, self, n, 0, HITFX_NONE);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
             if (ItemObject_GetGroundTypeAt(self->position, &gy, &n)) {

@@ -1,5 +1,6 @@
 /* 0x80105CC4..0x80107040: the fire balls (ITEM_FIRE_BALL_M,
  * ITEM_FIRE_BALL_L). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -324,7 +325,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         }
         if (self->subStep == FIREBALL_BOUNCE) {
             if (self->CheckWallCollision(&n, 0)) {
-                Item_BounceOffWall(1.0f, 0.0f, self, n, 0, 0);
+                Item_BounceOffWall(1.0f, 0.0f, self, n, 0, HITFX_NONE);
                 self->rotation.y = Vec3_ToYaw(&n);
                 if (w->bounces != 0) {
                     w->bounces--;

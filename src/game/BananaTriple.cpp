@@ -374,9 +374,9 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
         }
         if (self->subStep != BANANA_ON_GROUND && self->CheckWallCollision(&n, 0)) {
             if (self->kind != ITEM_JUMBO_BANANA) {
-                Item_BounceOffWall(0.1f, 0.0f, self, n, 0, 2);
+                Item_BounceOffWall(0.1f, 0.0f, self, n, 0, HITFX_MEDIUM);
             } else {
-                Item_BounceOffWall(0.1f, 0.0f, self, n, 0, 3);
+                Item_BounceOffWall(0.1f, 0.0f, self, n, 0, HITFX_LARGE);
             }
             BananaTriple_SetIdleAnim(self);
             if (self->subStep == BANANA_SHOT_FLY) {

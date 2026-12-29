@@ -1,5 +1,6 @@
 /* 0x80111124..0x80111D8C: the princess bird (ITEM_PRINCESS_BIRD,
  * it_m_01_princess_bird.dat). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -201,7 +202,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->CheckWallCollision(&n, 0)) {
-            Item_BounceOffWall(0.2f, 0.0f, self, n, 0xAE, 2);
+            Item_BounceOffWall(0.2f, 0.0f, self, n, SE_PRINCESS_BIRD, HITFX_MEDIUM);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;

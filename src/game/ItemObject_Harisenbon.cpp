@@ -387,7 +387,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             return;
         }
         if (sub->phase != 3 && self->CheckWallCollision(&normal, 0) != 0) {
-            Item_BounceOffWall(0.2f, 0.0f, self, normal, 0xCB, 2);
+            Item_BounceOffWall(0.2f, 0.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
             if (sub->phase == 0 || sub->phase == 1) {
                 self->subStep = HARISENBON_FALL;
                 self->mode = 0;

@@ -233,7 +233,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->bounces--;
             }
             if (sub->bounces != 0) {
-                Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, 3);
+                Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, HITFX_LARGE);
             } else {
                 Item_HitOff(self);
                 Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -331,7 +331,7 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
     self->EaseScale(5.0f);
     if (self->CheckWallCollision(&normal, 0)) {
-        Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, 0);
+        Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, HITFX_NONE);
     }
     if (self->AdvanceFallingDrop(1.6f, &landed, &groundY) && landed != 0) {
         self->velocity.y *= -0.2f;

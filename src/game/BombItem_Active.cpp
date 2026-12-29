@@ -1,5 +1,6 @@
 /* 0x800F6F54..0x800F7AFC: the Bob-omb item (ITEM_BOM_HEI,
  * it_o_05_bom_hei.dat). */
+#include "game/SoundIds.h"
 #include "game/DegToRad.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -203,7 +204,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
         }
         if (self->subStep == ITEM_TOSS_FLY) {
             if (self->CheckWallCollision(&n, 0)) {
-                Item_BounceOffWall(0.2f, 0.0f, self, n, 0xCB, 2);
+                Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
             if (self->AdvanceFallingDrop(0.0f, &landed, &groundY)) {

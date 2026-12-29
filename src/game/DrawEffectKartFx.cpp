@@ -1634,16 +1634,16 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         self->work.spark.size = Rand_RangeFloat(0.6f, 1.4f);
         self->work.spark.life = 1.0f;
         switch ((int)(unsigned char)self->slot.resource) {
-        case 0x84:
+        case FXMODEL_TIP_WATER1:
             self->work.spark.size *= 0.4f;
             break;
-        case 0x85:
+        case FXMODEL_TIP_WATER2:
             self->work.spark.size *= 0.4f;
             break;
-        case 0x14:
+        case FXMODEL_DORO_S:
             self->work.spark.size *= 0.4f;
             break;
-        case 0x13:
+        case FXMODEL_DORO_L:
             self->work.spark.size *= 0.1f;
             break;
         }

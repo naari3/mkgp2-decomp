@@ -1,6 +1,7 @@
 /* Item_MameBlock (0x80198ABC..0x801998F8): the MameBlock item: its tick
  * (Item_Tick_MameBlock, with the seek for the nearest kart ahead) and its
  * hit on a kart (Item_MameBlock_HitKart). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
@@ -182,7 +183,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     }
     if (self->CheckWallCollision(&wall, 0)) {
         Item_HitOff(self);
-        Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, 0);
+        Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, HITFX_NONE);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
         Item_React(self, ITEM_REACT_WALL);
         return;

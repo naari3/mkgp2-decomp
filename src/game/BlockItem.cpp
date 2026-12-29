@@ -212,7 +212,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             return;
         }
         if (item->CheckWallCollision(&wallNormal, 0)) {
-            Item_BounceOffWall(0.2f, 0.0f, item, wallNormal, 0xAA, 3);
+            Item_BounceOffWall(0.2f, 0.0f, item, wallNormal, SE_ITEM_LAND, HITFX_LARGE);
         }
         if (item->AdvanceFallingDrop(0.0f, &landed, &groundHeight)) {
             if (landed) {

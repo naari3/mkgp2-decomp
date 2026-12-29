@@ -179,7 +179,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         }
         if (self->CheckWallCollision(&n, 0)) {
-            Item_BounceOffWall(0.2f, 0.0f, self, n, 0xAA, 3);
+            Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_LAND, HITFX_LARGE);
         }
         Vec3_Add_DestFirst(&p, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(p, &gy, 0)) {
