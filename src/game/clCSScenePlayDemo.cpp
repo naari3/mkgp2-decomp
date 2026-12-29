@@ -346,13 +346,7 @@ unsigned char DemoRace::Tick() {
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) g_finalLapBannerShown = 1;
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
-            g_carObjects[0]->OnFallOff();
-            g_carObjects[0]->SetIsPlayer(0);
-            g_itemSelects[0]->Reset(0);
-            g_finalRacePosition = g_playerRenderObj->rank;
-            RaceResult_StoreLatest(GetKartSlotCharId(slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
-            g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
-            SetRaceResultLatestPtr((void *)g_raceResultCode);
+            Race_FinishKart(0, slot);
             scene->SetMode(CAMERA_ORBIT);
             if (g_finalRacePosition == 0) {
                 flag->SetKartDriver(g_carObjects[0]->GetDriver());

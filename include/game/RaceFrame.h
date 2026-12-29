@@ -230,4 +230,17 @@ static inline void Race_FreeShadowLight(HSD_LObj *&light) {
     }
 }
 
+/* The player's kart is over the line: it drives on by itself, its item
+ * roulette stops, and the place and times go into the ranking table. */
+static inline void Race_FinishKart(int player, const int &slot) {
+    g_carObjects[player]->OnFallOff();
+    g_carObjects[player]->SetIsPlayer(0);
+    g_itemSelects[player]->Reset(0);
+    g_finalRacePosition = g_playerRenderObj->rank;
+    RaceResult_StoreLatest(GetKartSlotCharId(slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
+    g_raceResultCode =
+        RaceResult_InsertSortedRank(GetKartSlotCharId(slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
+    SetRaceResultLatestPtr((void *)g_raceResultCode);
+}
+
 #endif /* GAME_RACEFRAME_H */

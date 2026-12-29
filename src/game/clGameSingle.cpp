@@ -567,15 +567,7 @@ int clGameSingle::Update() {
                 g_carObjects[0]->ToggleFirstPersonView();
             }
             g_hitMessageEnabled = 0;
-            g_carObjects[0]->OnFallOff();
-            g_carObjects[0]->SetIsPlayer(0);
-            g_itemSelects[0]->Reset(0);
-            g_finalRacePosition = g_playerRenderObj->rank;
-            RaceResult_StoreLatest(GetKartSlotCharId(g_playerKartSlot), g_finalRacePosition, g_bestLapTime,
-                                   g_totalRaceTime);
-            g_raceResultCode = RaceResult_InsertSortedRank(
-                GetKartSlotCharId(g_playerKartSlot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
-            SetRaceResultLatestPtr((void *)g_raceResultCode);
+            Race_FinishKart(0, g_playerKartSlot);
             if (g_finalRacePosition == 0) {
                 g_playerData.RecordRoundClear(g_cupId - 1, g_roundIndex, 1);
             } else {
