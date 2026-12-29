@@ -3,6 +3,7 @@
  * balloon, the star rings, the refresh standby glow, the boss garaga beam, the
  * guru swirl, the shield spheres, the uso alarm lights, the shell shards and
  * the ink splats. */
+#include "game/GameIds.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/DrawEffectAccess.h"
@@ -291,7 +292,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
     for (i = 0; i < 4; ++i) {
         if (group->children[i]) {
             switch ((unsigned char)group->children[i]->slot.resource) {
-            case 0x68: {
+            case FXMODEL_IT_S_01_POOKA_BALLOON: {
                 float t = group->ramp.t / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
@@ -303,7 +304,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                 }
                 break;
             }
-            case 0x65: {
+            case FXMODEL_IT_S_01_POOKA_BURST_SMALL: {
                 float t = (group->ramp.t - 6.0f) / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
@@ -320,7 +321,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                 }
                 break;
             }
-            case 0x66: {
+            case FXMODEL_IT_S_01_POOKA_BURST_LARGE: {
                 float t = (group->ramp.t - 12.0f) / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
@@ -332,7 +333,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                 }
                 break;
             }
-            case 0x67: {
+            case FXMODEL_IT_S_01_POOKA_EXPLOSION: {
                 float t = (group->ramp.t - 12.0f) / 12.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);

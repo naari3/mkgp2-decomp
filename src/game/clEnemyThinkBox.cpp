@@ -888,17 +888,17 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
     }
     if (use) {
         switch (Item_GetCategory(ctrl->GetItemType())) {
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case ITEMCAT_HAMMER:
+        case ITEMCAT_POWERUP:
+        case ITEMCAT_FOOD:
+        case ITEMCAT_KART_GEAR:
             ctrl->SetItemTarget(ctrl->GetDriver());
             return;
-        case 5:
-        case 6:
-        case 7:
+        case ITEMCAT_THROW:
+        case ITEMCAT_PIE:
+        case ITEMCAT_DROP:
             break;
-        case 9:
+        case ITEMCAT_CANNON:
             break;
         default:
             break;
@@ -1152,17 +1152,17 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
             if (use) {
                 AIItemSlot_SetItemUse(kart, 1);
                 switch (Item_GetCategory(ctrl->GetItemType())) {
-                case 1:
-                case 2:
-                case 3:
-                case 4:
+                case ITEMCAT_HAMMER:
+                case ITEMCAT_POWERUP:
+                case ITEMCAT_FOOD:
+                case ITEMCAT_KART_GEAR:
                     ctrl->SetItemTarget(ctrl->GetDriver());
                     AIItemSlot_SetItemTarget(kart, ctrl->GetDriver()->raceSlot);
                     return;
-                case 5:
-                case 6:
-                case 7: break;
-                case 9: break;
+                case ITEMCAT_THROW:
+                case ITEMCAT_PIE:
+                case ITEMCAT_DROP: break;
+                case ITEMCAT_CANNON: break;
                 default: break;
                 }
                 ctrl->SetItemTarget(target);

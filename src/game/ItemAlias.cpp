@@ -21,7 +21,7 @@
  * (ItemObject_CreateSpecial spawns 0x10E as an aliased
  * ITEM_HONOO_NO_MOTO_HIT). */
 void ItemTable_PopulateAliasedSlots() {
-    for (int id = 0x9F; id < 0x115; id++) {
+    for (int id = 0x9F; id < ITEM_COUNT; id++) {
         signed char found;
         int src = ItemAlias_DestToSource(id, &found);
         if (found) {

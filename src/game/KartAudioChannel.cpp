@@ -65,7 +65,7 @@ void KartAudioChannel_DebugPrint(float en, float et, float sn, float st) {
 static int GetSourceItemId(int itemId) {
     signed char aliasScratch;
 
-    if (itemId < 0x115) {
+    if (itemId < ITEM_COUNT) {
         return ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
     }
     return itemId;
@@ -294,7 +294,7 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
     if (!IsVoicedItem(itemId)) {
         return;
     }
-    if (itemId < 0x115) {
+    if (itemId < ITEM_COUNT) {
         srcId = ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
     } else {
         srcId = itemId;

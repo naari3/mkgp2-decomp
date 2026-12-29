@@ -1047,7 +1047,11 @@ enum ItemId {
     ITEM_BANANA_TRAIN_CAR = 0x9C, /* the three bananas ITEM_BANANA_TRAIN spawns and pulls (Item_Tick_Null) */
     ITEM_PUMP = 0x9D,
     ITEM_PUMP_HIT = 0x9E, /* ITEM_PUMP's hit form (g_itemAliasTable) */
-    ITEM_NO_EQUIP = 0x9F
+    ITEM_NO_EQUIP = 0x9F,
+    /* Up to here the ids go on with other values of the items above
+     * (g_itemAliasTable). The six from here on stand in a card's item slot
+     * for the character's own item (g_variantItemTables). */
+    ITEM_COUNT = 0x115
 };
 
 /* BGM stream ids (ClSound_PlayBgmStream, clStream_*), named after the

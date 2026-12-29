@@ -457,7 +457,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     if (cooldown > 0) {
         return 0;
     }
-    if (item <= 0 || item >= 0x115) {
+    if (item <= 0 || item >= ITEM_COUNT) {
         return 0;
     }
     float y = itemObj->velocity.y;

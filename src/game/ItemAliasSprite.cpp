@@ -187,7 +187,7 @@ int ItemUnlockGrid_FindRow(int id) {
 /* Bounds-checked: the signed flag byte 1 of the item class (0..0x115), 0
  * otherwise. */
 int Item_GetCategory(int idx) {
-    if (idx < 0 || 0x115 < idx) {
+    if (idx < 0 || ITEM_COUNT < idx) {
         return 0;
     }
     return ItemClass_GetCategory(idx);
@@ -241,11 +241,11 @@ ItemAliasSprite::~ItemAliasSprite() {
 
 void ItemAliasSprite::SetItem(int item) {
     this->item = item;
-    if (!((item > 0 && item < 0x115) || (item > 0x115 && item < 0x137))) {
+    if (!((item > 0 && item < ITEM_COUNT) || (item > ITEM_COUNT && item < 0x137))) {
         this->item = 0;
     }
-    if (item > 0x115 && item < 0x137) {
-        resource = sAliasSpriteIds[item - 0x115];
+    if (item > ITEM_COUNT && item < 0x137) {
+        resource = sAliasSpriteIds[item - ITEM_COUNT];
         alias = 0;
     } else {
         resource = ResolveItem(this->item, &alias);

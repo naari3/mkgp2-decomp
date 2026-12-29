@@ -576,7 +576,7 @@ void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
         ClearItem();
     }
     this->item = item;
-    if (item <= 0 || item >= 0x115) {
+    if (item <= 0 || item >= ITEM_COUNT) {
         this->item = 0;
         return;
     }

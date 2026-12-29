@@ -1,6 +1,7 @@
 /* DrawEffect callbacks, 0x800C27D4..0x800C4C30: hearts, the surprise ball,
  * star rings, Wario's gas, smoke clouds, sparkles (eff_kira2.dat), the oil
  * pool, the rakugaki pen's ink, the kakukaku smoke and Peach's feathers. */
+#include "game/GameIds.h"
 #include "game/DegToRad.h"
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
@@ -723,8 +724,8 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
 
 /* Drives one kakukaku tyre effect (kakukaku_glow/_smoke.dat) and its three
  * sub-children. The parent trails `pos` on a 0.1 leash, and each child sits
- * on the parent-to-camera line, scaled per resource type (self->variant =
- * 0x5B..0x5D). Children 1 and 2 also cycle a flicker phase. */
+ * on the parent-to-camera line, scaled per item (variant, an ItemId:
+ * the old handle and the two tyre items; 0 for a wheel). Children 1 and 2 also cycle a flicker phase. */
 void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
     Vec diff;
     Vec dir;
@@ -753,24 +754,24 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                 case 0:
                     CH->scale = scale;
                     break;
-                case 0x5B:
+                case ITEM_ONBORO_HANDLE:
                     CH->scale = childScaleA;
                     break;
-                case 0x5C:
+                case ITEM_DEKATIBI_TIYA:
                     CH->scale = childScaleB;
                     break;
-                case 0x5D:
+                case ITEM_KAKUKAKU_TIYA:
                     CH->scale = childScaleB;
                     break;
                 }
                 switch (variant) {
-                case 0x5B:
+                case ITEM_ONBORO_HANDLE:
                     lineFactor = 3.0f;
                     break;
-                case 0x5C:
+                case ITEM_DEKATIBI_TIYA:
                     lineFactor = 10.0f;
                     break;
-                case 0x5D:
+                case ITEM_KAKUKAKU_TIYA:
                     lineFactor = 10.0f;
                     break;
                 }

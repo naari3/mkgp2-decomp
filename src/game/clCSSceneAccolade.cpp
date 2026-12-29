@@ -484,7 +484,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             if (winnerIsLocal) {
                 if (cup >= CUP_MR && cup <= CUP_DN && round >= 0 && round <= 7) {
                     item = CardReward_GetItem();
-                    if (item <= 0 || item >= 0x115) {
+                    if (item <= 0 || item >= ITEM_COUNT) {
                         item = 0;
                     } else if (g_playerData.HasItem(item, 1)) {
                         item = 0;
@@ -513,7 +513,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         case GAMEMODE_VS:
             if (kart >= 0 && kart <= 3) {
                 item = SyncSlot_GetRecv()->commonItem;
-                if (item <= 0 || item >= 0x115) {
+                if (item <= 0 || item >= ITEM_COUNT) {
                     item = 0;
                 }
                 if (item != 0 && winnerIsLocal == 1) {

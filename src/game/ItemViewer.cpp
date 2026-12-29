@@ -9,6 +9,7 @@
  * in reverse address order (docs/notes/rtti_classes.md, "clItemViewer").
  */
 
+#include "game/GameIds.h"
 #include "game/DegToRad.h"
 #include "game/ItemViewer.h"
 #include "game/InputButtons.h"
@@ -251,7 +252,7 @@ void clItemViewer::LoadModel() {
         delete model;
         model = 0;
     }
-    if (item < 0x9F) {
+    if (item < ITEM_NO_EQUIP) {
         stCSItemData *xf = Item_GetDisplayXform(item);
         s = 0.02f * xf->scale;
         model = new clCSModel(ItemRes_GetModelPathByKey(item), 0);

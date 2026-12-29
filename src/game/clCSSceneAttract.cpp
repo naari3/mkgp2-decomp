@@ -2654,13 +2654,13 @@ inline void clCSPartsSales::Update() {
                 if (kDemoItemEvents[i].set) {
                     drivers[kDemoItemEvents[i].kart]->itemBus->ApplyItemEventSet(kDemoItemEvents[i].item, 1);
                     effects[kDemoItemEvents[i].kart]->SetSecondaryItemVisual(kDemoItemEvents[i].item, 1);
-                    if (kDemoItemEvents[i].item == 50) {
+                    if (kDemoItemEvents[i].item == ITEM_BANANA) {
                         drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.20943947f;
                     }
                 } else {
                     drivers[kDemoItemEvents[i].kart]->itemBus->ApplyItemEventClear(kDemoItemEvents[i].item);
                     effects[kDemoItemEvents[i].kart]->ClearItemVisual(kDemoItemEvents[i].item);
-                    if (kDemoItemEvents[i].item == 50) {
+                    if (kDemoItemEvents[i].item == ITEM_BANANA) {
                         drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.0f;
                     }
                 }

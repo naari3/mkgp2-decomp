@@ -276,8 +276,8 @@ unsigned char LegacyCardData::OwnsAnyAlias(int wanted, unsigned char aliasMode) 
 int LegacyCardData::ResolveOwnedAlias(int slot) {
     if (slot < 0 || (unsigned int)slot >= 60) return 0;
     int item = g_cardSlotItems[slot];
-    if (item >= 277 && item <= 282) {
-        item -= 277;
+    if (item >= ITEM_COUNT && item <= ITEM_COUNT + 5) {
+        item -= ITEM_COUNT;
         item = g_variantItemTables[item][g_playerData.lastCharacter];
     }
     for (int i = 0; i < 104; ++i) {

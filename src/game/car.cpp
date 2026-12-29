@@ -1938,7 +1938,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         if (drifting == 1) {
             if (bus->HasFlag(ITEMFX_SHIELD) == 1) {
                 stats = teSingleton<clRankLog>::GetInstance();
-                if (stats != 0 && id < 0x115) {
+                if (stats != 0 && id < ITEM_COUNT) {
                     stats->OnShieldBlock(kartSlot, (signed char)ItemClass_GetCategory(id));
                 }
             }
@@ -2123,7 +2123,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
         return 0;
     }
     clRankLog *log = teSingleton<clRankLog>::GetInstance();
-    if (log != 0 && item < 0x115) {
+    if (log != 0 && item < ITEM_COUNT) {
         log->OnItemUsed(kartSlot, (signed char)ItemClass_GetCategory(item));
     }
     return 1;
