@@ -148,6 +148,7 @@ extern "C" void clCpopSuccess_Preload(void) {
     }
 }
 
+/* The prompt word plain at alpha a0 and tinted white at alpha a1. */
 static inline void DrawFlashingWord(ResCtrl &rc, float &sx, float &sy, int &a0, int &a1, int &layer) {
     rc.resId = PromptRes();
     rc.SetScaleXY(sx, sy);

@@ -102,6 +102,7 @@ inline void CollisionObject::GetSupport(Vec *dir, Vec *out) {
     }
 }
 
+/* How deep two spheres overlap, -1 if they do not. */
 inline float CollisionObject::SphereSphere(CollisionObject *b) {
     float dsq = PSVECSquareDistance(&pos, &b->pos);
     float rs = radius + b->radius;

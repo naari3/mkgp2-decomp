@@ -193,11 +193,12 @@ void clEnemyItemDegu::SetTarget(unsigned int id) {
 
 void clEnemyItemDegu::ResetTarget() { targetId = -1; }
 
+/* Whether the held item may be used now: cooldown over and a real item. */
 bool clEnemyItemDegu::CanUse() {
     if (cooldown > 0) {
         return 0;
     }
-    if (pendingItem <= 0 || pendingItem >= 0x115) {
+    if (pendingItem <= 0 || pendingItem >= ITEM_COUNT) {
         return 0;
     }
     return state == STATE_HELD;

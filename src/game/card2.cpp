@@ -216,6 +216,7 @@ SHARED_STATIC const UnlockGrant kItemUnlockGrants[120] = {
     { ITEM_JIGEN_BAKUDAN_BIG, 59, 48, -1, -1 },
 };
 #include "game/PlayStats.h"
+/* The unlocked items, the pairs counted once. */
 inline int PlayerData::CountUnlocked() {
     int n = 0, i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
@@ -596,6 +597,7 @@ unsigned char PlayerData::HasItem(int id, unsigned char aliases) {
     return 0;
 }
 
+/* Marks each class whose cups are all complete (never clears a mark). */
 void PlayerData::RefreshAllCupsComplete() {
     int cc;
     for (cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {

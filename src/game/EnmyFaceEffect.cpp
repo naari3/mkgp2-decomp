@@ -115,6 +115,7 @@ static unsigned char sLoaded;
 /* The rotation part of a face matrix from three angles. */
 #include "game/FaceRotMtx.h"
 
+/* Scale, then rotation, then position. */
 template <class V> static inline void MakeMtx(Mtx out, float s, const V &p, V &r) {
     Mtx tr, sc, rot;
     PSMTXIdentity(rot);
@@ -125,6 +126,7 @@ template <class V> static inline void MakeMtx(Mtx out, float s, const V &p, V &r
     PSMTXConcat(tr, out, out);
 }
 
+/* As MakeMtx with pivot applied before the scale. */
 static void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec &p, const Vec &r) {
     Mtx tr, sc, rot;
     PSMTXIdentity(rot);

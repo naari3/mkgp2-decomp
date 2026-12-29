@@ -162,6 +162,7 @@ unsigned char ItemUnlock_Contains(int id) {
 
 extern "C" int ItemUnlock_Get(int row, int column) { return g_itemUnlockGrid[row][column]; }
 
+/* The column of item id in the unlock grid (13 rows of 6), 0 if absent. */
 int ItemUnlock_FindColumn(int id) {
     for (int row = 0; row < 13; ++row) {
         for (int column = 0; column < 6; ++column) {

@@ -1009,9 +1009,10 @@ void TextManager::SetScale(float sx, float sy) {
 
 void TextManager::SetAngle(float angle) { this->angle = angle; }
 
+/* The glyph number of the two-byte code at cursor, 0 if not in the table. */
 static unsigned short LookupWide(const char *cursor) {
     int glyph = 0;
-    for (int i = 0; i < 654; ++i) {
+    for (int i = 0; i < GLYPH_WIDE_COUNT; ++i) {
         if (*(const unsigned short *)cursor == sGlyphTable[i].code) {
             glyph = sGlyphTable[i].card;
             break;
@@ -1020,9 +1021,11 @@ static unsigned short LookupWide(const char *cursor) {
     return glyph;
 }
 
+/* The glyph number of the one-byte code at cursor, the narrow space if not
+ * in the table. */
 static unsigned short LookupNarrow(const char *cursor) {
-    int glyph = 654;
-    for (int i = 654; i < 739; ++i) {
+    int glyph = GLYPH_WIDE_COUNT;
+    for (int i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; ++i) {
         if (*cursor == sGlyphTable[i].code) {
             glyph = sGlyphTable[i].card;
             break;
@@ -1178,6 +1181,7 @@ unsigned short CardChar_ToGlyphCode(unsigned short c) {
     return ret;
 }
 
+/* The Shift-JIS code of card character c, the full-width space if unknown. */
 unsigned short CardChar_ToSjis(unsigned short c) {
     unsigned short ret = 0x8140;
     for (int i = 0; i < 0x32F; i++) {

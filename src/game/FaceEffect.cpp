@@ -271,6 +271,7 @@ int FaceEffect_GetEmblemRes(int slot) {
     return kEmblemRes[slot];
 }
 
+/* Whether id is one of the wig emblems (RES_CP_WIG_COLOURFUL..HATTER). */
 unsigned char FaceEffect_IsEmblemId(int id) {
     unsigned char r;
     if (id >= RES_CP_WIG_COLOURFUL && id <= RES_CP_WIG_HATTER) {

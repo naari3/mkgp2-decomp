@@ -143,6 +143,7 @@ clTimDisp::~clTimDisp() {
 
 extern "C" clTimDisp *clTimDisp_Create(int layer) { return new clTimDisp(layer); }
 
+/* Sets the time left, clamped to 0..999 seconds. */
 void clTimDisp::SetTimeLeft(float v) {
     if (v > 999.0f) {
         v = 999.0f;

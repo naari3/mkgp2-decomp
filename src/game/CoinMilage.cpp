@@ -176,6 +176,7 @@ CoinMilestone *CoinMilestone_Get(int i) {
     return &g_coinMilestones[i];
 }
 
+/* The first of the 93 milestones above mileage, -1 past the last. */
 int CoinMilestone_FindIndex(int mileage) {
     for (int i = 0; i < 93; i++) {
         if (mileage < g_coinMilestones[i].threshold) {
@@ -271,6 +272,7 @@ int CalcEarnedCoins(void) {
     }
 }
 
+/* Adds the challenge coins (none if negative) to the earned coins. */
 void AddChallengeCoins(void) {
     if (g_challengeCoins < 0) {
         g_challengeCoins = 0;

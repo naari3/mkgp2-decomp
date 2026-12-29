@@ -329,6 +329,7 @@ void clRecDisp::SetLapTime(int lap, float input) {
     }
 }
 
+/* Slides the panel and its ten digits out to the right. */
 inline void DigitPanel::BeginHide() {
     if (state < DigitPanel::STATE_SLIDE_OUT) {
         state = DigitPanel::STATE_SLIDE_OUT;
