@@ -1822,10 +1822,7 @@ inline void ItemWnd::LoadItem() {
         delete itemModel;
         itemModel = 0;
     }
-    itemModel = new clCSModel(ItemRes_GetModelPathByKey(itemId), 1);
-    itemModel->SetScreenScale(0.0f, 1.0f);
-    itemModel->SetScreenPos(200.0f, 262.0f);
-    Item_PoseModel(itemModel, pose, 0.02f);
+    Item_ShowModel(itemModel, itemId, pose, 200.0f, 262.0f, 0.02f);
     TextManager tmp;
     tmp.font = 0;
     tmp.SetTexture(Item_GetLocalizedName(itemId));

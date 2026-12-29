@@ -547,10 +547,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             pumpPair = new ObjPair;
             pumpPair->SetAlpha(0.0f);
         } else {
-            itemModel = new clCSModel(ItemRes_GetModelPathByKey(item), 1);
-            itemModel->SetScreenScale(0.0f, 1.0f);
-            itemModel->SetScreenPos(114.0f, 358.0f);
-            Item_PoseModel(itemModel, pose, 0.02f);
+            Item_ShowModel(itemModel, item, pose, 114.0f, 358.0f, 0.02f);
             if (item == ITEM_TRIPLE_TERESA) {
                 itemModel->SetColor(1.3f, 1.3f, 1.3f, 0.0f);
             }

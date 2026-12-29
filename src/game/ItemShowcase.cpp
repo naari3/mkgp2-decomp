@@ -106,10 +106,7 @@ ItemShowcase::ItemShowcase(int t) {
         pair->SetAlpha(alpha);
     } else {
         stCSItemData *xf = Item_GetDisplayXform(id);
-        model = new clCSModel(ItemRes_GetModelPathByKey(itemId), 1);
-        model->SetScreenScale(0.0f, 1.0f);
-        model->SetScreenPos(320.0f, 150.0f);
-        Item_PoseModel(model, xf, 0.028f);
+        Item_ShowModel(model, itemId, xf, 320.0f, 150.0f, 0.028f);
         if (itemId == ITEM_TRIPLE_TERESA) {
             model->SetColor(1.3f, 1.3f, 1.3f, alpha);
         } else {

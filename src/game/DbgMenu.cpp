@@ -436,10 +436,7 @@ public:
         if (flags & 1) {
             PreviewModel_InitLists();
             stCSItemData *v = Item_GetDisplayXform(item);
-            model = new clCSModel(ItemRes_GetModelPathByKey(item), 1);
-            model->SetScreenScale(0.0f, 1.0f);
-            model->SetScreenPos(114.0f, 358.0f);
-            Item_PoseModel(model, v, 0.02f);
+            Item_ShowModel(model, item, v, 114.0f, 358.0f, 0.02f);
             PreloadResource(RES_AWARD_PRIZE_WREATH);
         }
         if (flags & 2) {
