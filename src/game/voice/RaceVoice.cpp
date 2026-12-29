@@ -1227,7 +1227,7 @@ static unsigned char RaceVoice_Queued(short priority) {
     }
     return 0;
 }
-/* The clip that names finishing place rank (0-5 from 0x113); other ranks get
+/* The clip that names finishing place rank (0-5, from VOICE_LIVE_F01); other ranks get
  * the first place one. */
 static short RankVoice(int rank) {
     if (rank >= 0 && rank <= 5) {
@@ -1235,8 +1235,8 @@ static short RankVoice(int rank) {
     }
     return VOICE_LIVE_F01;
 }
-/* The announcer's line naming a character (g_characterVoices), clip 0x43 for
- * none. */
+/* The announcer's line naming a character (g_characterVoices),
+ * VOICE_LIVE_C101 for none. */
 static short SelectCharacter(int character) {
     short *table = g_characterVoices;
     short voice = VOICE_LIVE_C101;

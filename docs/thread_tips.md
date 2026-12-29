@@ -15832,3 +15832,9 @@ A calculation in the middle of a statement needs no named locals in a fixed
 order when it reads naturally: clCSAnim::update's four start colours in locals
 declared ahead (regalloc_patterns 119) were not needed, position, scale,
 rotation and colours in this order as plain expressions give the same code.
+
+A range test on an enum written with a cast, `(unsigned int)(type - 5) <= 2`, is
+what the compiler makes of `type == A || type == B || type == C`. If the chain on
+a local gives other code, test the member itself each time
+(`e->type == A || e->type == B`): clCSSceneAttract, Item.cpp, PakkunFlowerItem and
+Item_FireBall all came out this way, and no such cast is left in src/game.
