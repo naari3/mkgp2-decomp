@@ -32,7 +32,7 @@
 #include "game/types/clCSPartsConquer.h"
 
 static const float s_cupScale[8] = {0.03f, 0.03f, 0.026f, 0.03f, 0.03f, 0.03f, 0.03f, 0.03f};
-static const int s_cupOrder[8] = {CUP_YI, CUP_MR, CUP_DN, CUP_DK, CUP_WC, CUP_PC, CUP_KP, CUP_RB};
+#include "game/CupOrder.h"
 static const int sUnusedZeros16[16] = {0}; /* nothing reads it */
 static const char *s_trophyFiles[8][2] = {
     {"trpy_YI_A.dat", "trpy_YI_B.dat"},
@@ -88,7 +88,7 @@ clCSPartsConquer::clCSPartsConquer() {
     cupTextId = cup + 0x9A4;
     int need = special == 1 ? 9 : 4;
     for (int i = 0; i < 8; i++) {
-        int c = s_cupOrder[i] - 1;
+        int c = kCupOrder[i] - 1;
         cleared[i] = g_playerData.cupRank[cc][c] >= need;
         if (c == cup - 1) {
             slot = i;

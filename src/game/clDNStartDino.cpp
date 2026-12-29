@@ -633,7 +633,6 @@ extern const TrackKey kDNA_sgate_ra_b_Tracks5[];
 extern const TrackSet kDNA_sgate_ra_b_Tracks;
 extern const TrackBinding kDNA_startgate_a_Joints[];
 extern const float kEmberScaleBase[];
-extern const float kGateShowArea[];
 extern const float kFireShowArea[];
 /* the waterfall joint name list (.sdata2) */
 extern const char *const kDNStartDino_waterfallAnimated[2] = {
@@ -1188,7 +1187,7 @@ extern const TrackGroup kStartGateMotions[2] = {
     { 0, 0, 0, 0 }
 };
 extern const float kEmberScaleBase[3] = {1.0f, 0.2f, 1.0f};
-extern const float kGateShowArea[4] = {300.0f, -7900.0f, 1500.0f, -300.0f};
+#include "game/DnStartGateArea.h"
 extern const float kFireShowArea[4] = {0.0f, -5400.0f, 1200.0f, -3500.0f};
 
 Vec g_emberScale = {30.0f * kEmberScaleBase[0], 80.0f * kEmberScaleBase[1], 0.0f};
@@ -1502,7 +1501,7 @@ void clDNStartDino::UpdateVisible() {
             if (eye.z >= kFireShowArea[1] && eye.z <= kFireShowArea[3]) {
                 hideFire = 0;
             }
-            if (eye.z >= kGateShowArea[1] && eye.z <= kGateShowArea[3]) {
+            if (eye.z >= kDnStartGateArea.minZ && eye.z <= kDnStartGateArea.maxZ) {
                 hideGate = 0;
             }
         }

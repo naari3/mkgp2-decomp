@@ -194,11 +194,7 @@ extern const char *g_mutekiStarJointNames[3];
 
 /* .data: the curves and scales of the kart effects below, then the star
  * aura joint names. */
-BazookaBlastCurve g_bazookaBlastCurves[3] = {
-    { { 0.0f, 2.0f, 4.0f }, { 0.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { 2.0f, 3.0f, 4.0f }, { 0.0f, 0.5f, 1.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { 4.0f, 5.5f, 7.0f }, { 1.0f, 1.5f, 2.0f }, { 1.0f, 0.5f, 0.0f } }
-};
+#include "game/BazookaBlastCurves.h"
 FlameCurve g_subFlameCurves[2] = {
     { { 0.0f, 1.0f, 10.0f, 22.0f, 29.0f }, { 100.0f, 150.0f, 120.0f, 80.0f, 0.0f } },
     { { 0.0f, 5.0f, 10.0f, 40.0f, 54.0f }, { 60.0f, 80.0f, 100.0f, 50.0f, 30.0f } }
@@ -696,7 +692,7 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
         if (ext->children[i] != 0) {
 
             Vec3_Copy(&ext->children[i]->pos, &self->pos);
-            BazookaBlastCurve *curve = &g_bazookaBlastCurves[i];
+            BazookaBlastCurve *curve = &kBazookaBlastCurves[i];
             if (curve->keys[0] <= ext->clock.time && ext->clock.time < curve->keys[2]) {
                 for (int j = 0; j < 2; j++) {
                     if (curve->keys[j] <= ext->clock.time && ext->clock.time < curve->keys[j + 1]) {

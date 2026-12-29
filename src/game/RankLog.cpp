@@ -359,9 +359,7 @@ const float g_unusedRaceTimes[12] = {
     114.416f, 140.606f, 125.241f, 147.334f,
     125.241f, 114.737f, 138.827f, 143.55f,
 };
-const int g_cupSlotOrder[8] = {
-    CUP_YI, CUP_MR, CUP_DN, CUP_DK, CUP_WC, CUP_PC, CUP_KP, CUP_RB
-};
+#include "game/CupOrder.h"
 const int g_winCountMilestones[18] = {
     1, 3, 5, 7, 10, 15, 20, 25,
     30, 35, 40, 45, 50, 60, 70, 80,
@@ -499,10 +497,10 @@ static int CurrentPlayerNameId(int chara) {
     return DetermineNameId(CurrentNameScore(), chara);
 }
 
-/* The place of a cup in g_cupSlotOrder. */
+/* The place of a cup in kCupOrder. */
 static int CupSlot(int cup) {
     for (int i = 0; i < 8; i++) {
-        if (cup == g_cupSlotOrder[i]) {
+        if (cup == kCupOrder[i]) {
             return i;
         }
     }

@@ -29,9 +29,8 @@
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
 #include "game/BootDispatcher.h"
+#include "game/PeerDigitAnims.h"
 extern "C" {
-/* Entry-screen animation for 0..4 peers. */
-int g_entryPeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874};
 
 struct InputManager;
 
@@ -51,7 +50,7 @@ clFlowEntry::clFlowEntry() {
     fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     next = -1;
     takeCard = 1;
-    sprite->SetAnimParam(RES_VS_WAIT_DIGIT_0, g_entryPeerAnimIds[peers]);
+    sprite->SetAnimParam(RES_VS_WAIT_DIGIT_0, kPeerDigitAnims[peers]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         takeCard = 0;
     } else if (!g_backupData.options.cardRwAvailable || !g_backupData.options.cardRw) {
@@ -76,7 +75,7 @@ clFlowEntry::~clFlowEntry() {
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
     MenuInput_Disable();
-    if (sprite) sprite->SetAnimParam(g_entryPeerAnimIds[peers], RES_VS_WAIT_DIGIT_0);
+    if (sprite) sprite->SetAnimParam(kPeerDigitAnims[peers], RES_VS_WAIT_DIGIT_0);
     delete choice;
     delete sprite;
     delete fade;
@@ -93,7 +92,7 @@ int clFlowEntry::Update() {
     if (takeCard) card_insert_state_machine();
     int peers = CountPeersWithRole(1);
     if (this->peers != peers) {
-        if (sprite) sprite->SetAnimParam(g_entryPeerAnimIds[this->peers], g_entryPeerAnimIds[peers]);
+        if (sprite) sprite->SetAnimParam(kPeerDigitAnims[this->peers], kPeerDigitAnims[peers]);
         this->peers = peers;
     }
     this->timeLeft = PcbSyncTable_GetMyValue();

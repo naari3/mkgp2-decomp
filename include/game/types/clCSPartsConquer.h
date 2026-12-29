@@ -28,7 +28,7 @@ public:
     int state; /* State */
     float t;
     int cupTextId;          /* cup + 0x9A4, never read */
-    int slot;               /* the cup's place in s_cupOrder, -1 if none */
+    int slot;               /* the cup's place in kCupOrder, -1 if none */
     unsigned char bgmStarted;
     clCSModel *trophy;      /* the cup's trophy model */
     unsigned char cleared[8]; /* per slot: cup already cleared (shown won); this cup is 0 */

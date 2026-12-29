@@ -30,10 +30,8 @@ typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
 
+#include "game/PeerDigitAnims.h"
 extern "C" {
-int g_entryBTPeerAnimIds[5] = {
-    6936, 6937, 6938, 6939, 7874
-};
 struct InputManager;
 }
 
@@ -53,7 +51,7 @@ clFlowEntryBT::clFlowEntryBT() {
     fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     state = -1;
     takeCard = 1;
-    icon->SetAnimParam(6936, g_entryBTPeerAnimIds[peerCount]);
+    icon->SetAnimParam(6936, kPeerDigitAnims[peerCount]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         takeCard = 0;
     } else if (!g_backupData.options.cardRwAvailable || !g_backupData.options.cardRw) {
@@ -79,7 +77,7 @@ clFlowEntryBT::~clFlowEntryBT() {
     DestroyRumbleController();
     MenuInput_Disable();
     if (icon != 0) {
-        icon->SetAnimParam(g_entryBTPeerAnimIds[peerCount], 6936);
+        icon->SetAnimParam(kPeerDigitAnims[peerCount], 6936);
     }
     delete dialog;
     delete icon;
@@ -99,7 +97,7 @@ int clFlowEntryBT::Update() {
     int n = CountPeersInBattleWithRole(g_localPcbRole);
     if (peerCount != n) {
         if (icon != 0) {
-            icon->SetAnimParam(g_entryBTPeerAnimIds[peerCount], g_entryBTPeerAnimIds[n]);
+            icon->SetAnimParam(kPeerDigitAnims[peerCount], kPeerDigitAnims[n]);
         }
         peerCount = n;
     }

@@ -37,24 +37,14 @@ struct clCSPartsTARanking;
 extern "C" {
 extern const float kTaRankingSlideX[2][3];
 class clRankLog;
-extern const short kTaRankingCourseAnims[][2];
 
 }
 
 /* C++ view of the record panel for its constructors (__ct__18clCSPartsTARankingFv, __ct__18clCSPartsTARankingFiii). */
 
+#include "game/CourseNameAnims.h"
 /* .rodata 0x80361D60..0x80361ED0 is owned by this TU. */
 extern "C" {
-extern const short kTaRankingCourseAnims[8][2] = {
-    {0x1AB6, 0x1AB7}, /* CUP_MR */
-    {0x1ABA, 0x1ABB}, /* CUP_DK */
-    {0x1AC4, 0x1AC5}, /* CUP_WC */
-    {0x1AC6, 0x1AC7}, /* CUP_PC */
-    {0x1AC8, 0x1AC9}, /* CUP_KP */
-    {0x1ACA, 0x1ACB}, /* CUP_RB */
-    {0x1AB4, 0x1AB5}, /* CUP_YI */
-    {0x1AB8, 0x1AB9} /* CUP_DN */
-};
 extern const short g_taRankingColumnNodes[0x26] = {
     0x1CDE, 0x1D23, 0x2467, 0x2469, 0x246B, 0x246D, 0x246F,
     0x1F4D, 0x1F4F, 0x1F51, 0x1F53, 0x1F55, 0x1F57, 0x1F59, 0x1F5B, 0x1F5D, 0x1F5F, 0x1F61,
@@ -244,7 +234,7 @@ void clCSPartsTARanking::Show() {
         y += 36.0f;
     }
 
-    item = new PanelIcon(254.0f, 32.0f, kTaRankingCourseAnims[g_cupId - 1][g_longRoundFlag], 5);
+    item = new PanelIcon(254.0f, 32.0f, kCourseNameAnims[g_cupId - 1][g_longRoundFlag], 5);
     item->tracks[0].Set(0.0f, 1.0f, 1.0f / 15.0f);
     vec.push_back(item);
 
