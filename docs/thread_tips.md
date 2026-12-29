@@ -12070,6 +12070,15 @@ constructor) and resultscene's ResultParamsSprite with the dol unchanged.
   bare `x` (parameter, local, global, call). 12-29 (lane 1): about 4900
   in 66 files, main.dol and patch dry-runs unchanged.
 
+- `tools/helpers/hoist_includes.py [--early] [--write] files` moves header
+  includes left between functions (with --early: between data and
+  declarations too) up to the include block; `.inc` pieces and includes
+  inside `extern "C" {` or `#if` stay. 12-29 (lane 1): RankLog, main and
+  three more change their image that way, the CGameCoin.hpp users need it
+  where it is, clGameSingle's host build needs its order (a later `_`).
+- `tools/helpers/rewrap_comment.py FILE:LINE ...` refills a prose comment
+  after its opening was cut (e.g. a "Name (0xADDR): " prefix removed).
+
 ## Free functions left as they are, and why (lane 2, 12-23)
 
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
