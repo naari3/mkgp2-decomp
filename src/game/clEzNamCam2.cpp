@@ -872,8 +872,8 @@ void clEzNamCam2::DrawPrompt() {
     if (camera == 0) {
         rc.Clear();
         int english = isEnglishVersion();
-        int resource = RES_NAMCAM_UNAVAILABLE_E;
-        if (!english) resource = RES_NAMCAM_UNAVAILABLE;
+        int resource = RES_NAMCAM_CAMERA_UNAVAILABLE_E;
+        if (!english) resource = RES_NAMCAM_CAMERA_UNAVAILABLE;
         rc.resId = resource;
         rc.flag = 1;
         rc.x = 320.0f;
@@ -1066,7 +1066,7 @@ void clEzNamCamDebug::Draw() {
 void clEzNamCamDebug::Update() {
     NamCamDrawBorders();
     ResCtrl rc;
-    rc.resId = RES_NAMCAM_UNAVAILABLE;
+    rc.resId = RES_NAMCAM_CAMERA_UNAVAILABLE;
     rc.Show(320.0f, 160.0f);
     rc.DrawOnce(1);
     rc.Clear();

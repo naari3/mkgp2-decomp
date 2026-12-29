@@ -628,8 +628,8 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     entry = 0;
     course->layer = 0;
     course->SetPos(320.0f, 240.0f);
-    SetCourseAnim(course.get(), RES_BGIMG_MH_5A, 0);
-    SetCourseAnim(course.get(), RES_BGIMG_MH_5B, 1);
+    SetCourseAnim(course.get(), RES_BG_MR_5A, 0);
+    SetCourseAnim(course.get(), RES_BG_MR_5B, 1);
     course->Preload();
     course->alpha = 1.0f;
     reverseMark->sprite->layer = 5;

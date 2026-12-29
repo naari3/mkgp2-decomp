@@ -220,10 +220,10 @@ void ItemSelectChildSprite::Draw() {
     SpriteHandle_DrawSingleLayer(3);
 }
 
-/* Shows an item (ids 1-0x114 and 0x116-0x12F); others make the frame's
+/* Shows an item (also ITEM_*_X2 and _X3); others make the frame's
  * light bars fade back in. changed starts the blink. */
 void ItemSelectChildSprite::SetItem(int item, unsigned char changed) {
-    if (!((item > 0 && item < ITEM_COUNT) || (item > ITEM_COUNT && item < 0x130))) {
+    if (!((item > 0 && item < ITEM_COUNT) || (item > ITEM_COUNT && item < ITEM_ID_END))) {
         ItemSelectChildEffect *effect = this->effect;
         if (effect->active) {
             float value = effect->fade->Value();

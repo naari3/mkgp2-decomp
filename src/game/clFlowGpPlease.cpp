@@ -40,8 +40,8 @@ clFlowGpPlease::clFlowGpPlease() {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     Sprite *sprite = new Sprite(SPR_TAB_BGIMG, 0);
     sprite->SetPos(320.0f, 240.0f);
-    sprite->SetAnimParam(RES_BGIMG_MH_5A, Course_GetBgImage(g_cupId, g_roundIndex, 0));
-    sprite->SetAnimParam(RES_BGIMG_MH_5B, Course_GetBgImage(g_cupId, g_roundIndex, 1));
+    sprite->SetAnimParam(RES_BG_MR_5A, Course_GetBgImage(g_cupId, g_roundIndex, 0));
+    sprite->SetAnimParam(RES_BG_MR_5B, Course_GetBgImage(g_cupId, g_roundIndex, 1));
     sprite->Preload();
     sprite->layer = 0;
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);

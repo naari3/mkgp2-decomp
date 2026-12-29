@@ -17,22 +17,21 @@
 
 extern "C" {
 /* The item a multi-item box gives for 1, 2 or 3 pieces, one row per
- * ITEM_TRIPLE_* box in id order: [box - ITEM_TRIPLE_SHELL][count - 1]. The
- * 2- and 3-piece ids lie past the item class table and have no names yet. */
+ * ITEM_TRIPLE_* box in id order: [box - ITEM_TRIPLE_SHELL][count - 1]. */
 int g_multiItemByCount[13][3] = {
-    { ITEM_MIDORI_KOURA, 280, 281 },
-    { ITEM_BANANA, 286, 287 },
-    { ITEM_DASH_KINOKO, 278, 279 },
-    { ITEM_PIE, 284, 285 },
-    { ITEM_TARAI, 282, 283 },
-    { ITEM_ENRAKU, 288, 289 },
-    { ITEM_TERESA, 290, 291 },
-    { ITEM_GABYOU, 292, 293 },
-    { ITEM_KAKUKAKU_TIYA, 294, 295 },
-    { ITEM_HARISENBON, 296, 297 },
-    { ITEM_RAKUGAKI_PEN, 298, 299 },
-    { ITEM_TATUMAKI_HIT, 300, 301 }, /* 0x4F: the hit form, where the other rows hold the item itself */
-    { ITEM_BLACK_KOURA, 302, 303 }
+    { ITEM_MIDORI_KOURA, ITEM_MIDORI_KOURA_X2, ITEM_MIDORI_KOURA_X3 },
+    { ITEM_BANANA, ITEM_BANANA_X2, ITEM_BANANA_X3 },
+    { ITEM_DASH_KINOKO, ITEM_DASH_KINOKO_X2, ITEM_DASH_KINOKO_X3 },
+    { ITEM_PIE, ITEM_PIE_X2, ITEM_PIE_X3 },
+    { ITEM_TARAI, ITEM_TARAI_X2, ITEM_TARAI_X3 },
+    { ITEM_ENRAKU, ITEM_ENRAKU_X2, ITEM_ENRAKU_X3 },
+    { ITEM_TERESA, ITEM_TERESA_X2, ITEM_TERESA_X3 },
+    { ITEM_GABYOU, ITEM_GABYOU_X2, ITEM_GABYOU_X3 },
+    { ITEM_KAKUKAKU_TIYA, ITEM_KAKUKAKU_TIYA_X2, ITEM_KAKUKAKU_TIYA_X3 },
+    { ITEM_HARISENBON, ITEM_HARISENBON_X2, ITEM_HARISENBON_X3 },
+    { ITEM_RAKUGAKI_PEN, ITEM_RAKUGAKI_PEN_X2, ITEM_RAKUGAKI_PEN_X3 },
+    { ITEM_TATUMAKI_HIT, ITEM_TATUMAKI_HIT_X2, ITEM_TATUMAKI_HIT_X3 }, /* 0x4F: the hit form, where the other rows hold the item itself */
+    { ITEM_BLACK_KOURA, ITEM_BLACK_KOURA_X2, ITEM_BLACK_KOURA_X3 }
 };
 } /* extern "C" */
 

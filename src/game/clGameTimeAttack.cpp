@@ -236,13 +236,6 @@ int g_taKartSlot;
 int g_taBoostItemsLeft;
 int g_taItemUseCooldown;
 ItemSelectChildSprite *g_taItemIcon; /* the dash mushrooms left, drawn as the item slot */
-/* Icons past the item ids (ItemAliasSprite::SetItem draws ids above 0x115
- * from its own sprite table): shown with three and with two dash mushrooms
- * left; with one left the slot shows ITEM_DASH_KINOKO. */
-enum TaItemIcon {
-    TA_ICON_DASH_KINOKO_2 = 0x116,
-    TA_ICON_DASH_KINOKO_3 = 0x117
-};
 unsigned char g_taAutoAccel;
 unsigned long long g_taIdleSince;
 HSD_LObj *g_taShadowLight;
@@ -378,7 +371,7 @@ clGameTimeAttack::clGameTimeAttack() {
     PreloadItemResources(ITEM_DASH_KINOKO);
     g_carObjects[0]->GetDriver()->EquipItem(ITEM_DASH_KINOKO);
     g_taItemIcon = new ItemSelectChildSprite(0);
-    if (g_taItemIcon) g_taItemIcon->SetItem(TA_ICON_DASH_KINOKO_3, 0);
+    if (g_taItemIcon) g_taItemIcon->SetItem(ITEM_DASH_KINOKO_X3, 0);
     StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
     StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
     ProcessSystemTick("OK ENEMY Item Model load!");
@@ -509,7 +502,7 @@ int clGameTimeAttack::Update()
                         (g_carObjects[0])->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
                         --g_taBoostItemsLeft;
                         if (g_taItemIcon) {
-                            if (g_taBoostItemsLeft == 2) g_taItemIcon->SetItem(TA_ICON_DASH_KINOKO_2, 0);
+                            if (g_taBoostItemsLeft == 2) g_taItemIcon->SetItem(ITEM_DASH_KINOKO_X2, 0);
                             if (g_taBoostItemsLeft == 1) g_taItemIcon->SetItem(ITEM_DASH_KINOKO, 0);
                             if (g_taBoostItemsLeft == 0) g_taItemIcon->SetItem(-1, 0);
                         }

@@ -373,8 +373,8 @@ clFlowBtPlease::clFlowBtPlease() {
     state = -1;
     Sprite *sprite = new Sprite(SPR_TAB_BGIMG);
     bool longRound = g_longRoundFlag != 0;
-    sprite->SetAnimParam(RES_BGIMG_MH_5A, Course_GetBgImage(g_cupId, longRound, 0));
-    sprite->SetAnimParam(RES_BGIMG_MH_5B, Course_GetBgImage(g_cupId, longRound, 1));
+    sprite->SetAnimParam(RES_BG_MR_5A, Course_GetBgImage(g_cupId, longRound, 0));
+    sprite->SetAnimParam(RES_BG_MR_5B, Course_GetBgImage(g_cupId, longRound, 1));
     sprite->SetPos(320.0f, 240.0f);
     sprite->layer = 0;
     list.push_back(new nsMenuUtil::clMenuNode(sprite, 0));

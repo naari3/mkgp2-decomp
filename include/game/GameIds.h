@@ -172,7 +172,8 @@ enum CommonResource {
      * (tpl2_mini_it_a_00.tpl, the small green shell icon; its texture is
      * not drawn). */
     RES_PLAIN_QUAD = 0x1B8C,
-    /* The coin count font: digits 0..9 are RES_COIN_DIGIT_0 + n. */
+    /* The coin count font: digits 0..9 are RES_COIN_DIGIT_0 + n
+     * (tpl2_JP_DK_CHALLENGE.tpl). */
     RES_COIN_DIGIT_0 = 0x14BA
 };
 
@@ -267,7 +268,7 @@ enum SceneSprite {
     RES_CHARASEL_FRAME_GLOW = 0x1D55,
     /* Coin mileage and prizes (tpl2_*_coin_mileage.tpl,
      * tpl2_JP_sp_next_goods.tpl) */
-    RES_DK_COIN_PLUS = 0x14C9,           /* "+" of the RES_DK_COIN_DIGIT_0 font */
+    RES_DK_COIN_PLUS = 0x14C9,           /* "+" of the RES_COIN_DIGIT_0 font */
     RES_MILEAGE_PLATE = 0x16D1,
     RES_MILEAGE_PLATE_END = 0x16D2,
     RES_MILEAGE_TOTAL_SO_FAR = 0x16D6,   /* "いままでの合計" */
@@ -1066,8 +1067,6 @@ enum FlowSprite {
     RES_NAMCAM_ALIGN_FACE_E = 0x1A8,
     RES_NAMCAM_FACE_LABEL = 0x50F,     /* namCAM_Face.tpl, 84x24 */
     RES_NAMCAM_FACE_LABEL_E = 0x1A9,
-    RES_NAMCAM_UNAVAILABLE = 0x50D,    /* "ただいまカメラは使えません" */
-    RES_NAMCAM_UNAVAILABLE_E = 0x1A7,
     RES_CARDINFO_ROUND_STARS = 0x15C8, /* the stars 1-4 of a cup's rounds */
     RES_CARDINFO_ROUND_STARS_ON = 0x15FD, /* the same in orange: every round cleared */
     RES_CARDINFO_CHOICE_FRAME = 0x15D2,
@@ -1087,12 +1086,11 @@ enum FlowSprite {
     RES_VS_INFO_BAR_1 = 0x1AF4,        /* the cabinet-1 bar */
     RES_VS_INFO_YOU_1 = 0x1AFD,        /* "YOU" for cabinet 1; the others follow */
     RES_ITEMINFO_RED_LINE = 0x17AE,    /* tpl2_JP_sp_ITEMinfo.tpl: thin red line */
-    RES_BGIMG_MH_5A = 0xA9C, /* tpl2_BGimg_MH_5a.tpl: left part of a course backdrop */
-    RES_BGIMG_MH_5B = 0xA9D,           /* tpl2_BGimg_MH_5b.tpl: its right part */
+    RES_BG_MR_5A = 0xA9C, /* tpl2_BGimg_MH_5a.tpl: left part of a course backdrop */
+    RES_BG_MR_5B = 0xA9D,           /* tpl2_BGimg_MH_5b.tpl: its right part */
     RES_NAMCAM_PHOTO_0 = 0x2B00,       /* the name-camera photo of cabinet 1; the others follow */
     RES_VS_WAIT_DIGIT_0 = 0x1B18,      /* tpl2_JP_sp_VSwait.tpl: gold "0" .. "3" */
     RES_VS_WAIT_DIGIT_4 = 0x1EC2,      /* tpl2_sp_VSwait_04.tpl: gold "4", added later */
-    RES_DK_COIN_DIGIT_0 = 0x14BA,      /* tpl2_JP_DK_CHALLENGE.tpl: coin digits 0 .. 9 */
     RES_VS_SKIP_ENTRY_HINT = 0x1597,   /* "対戦キャンセルボタンを押しながらコインをいれると対戦エントリーをスキップできます。" */
     RES_SOLO_PLAY_QUESTION = 0x1AEA,   /* "ひとりで遊びますか？" */
     RES_DN_DISTANCE_PANEL = 0x1B72,    /* "目標 / 現在の飛距離 / 合計" */
@@ -1454,7 +1452,37 @@ enum ItemId {
     /* Up to here the ids go on with other values of the items above
      * (g_itemAliasTable). The six from here on stand in a card's item slot
      * for the character's own item (g_variantItemTables). */
-    ITEM_COUNT = 0x115
+    ITEM_COUNT = 0x115,
+    /* Two or three of an item in one slot (g_multiItemByCount). Only shown
+     * (ItemSelectChildSprite::SetItem): the item class table has no rows for
+     * them. The effect tables use some of the same numbers otherwise. */
+    ITEM_DASH_KINOKO_X2 = 0x116,
+    ITEM_DASH_KINOKO_X3 = 0x117,
+    ITEM_MIDORI_KOURA_X2 = 0x118,
+    ITEM_MIDORI_KOURA_X3 = 0x119,
+    ITEM_TARAI_X2 = 0x11A,
+    ITEM_TARAI_X3 = 0x11B,
+    ITEM_PIE_X2 = 0x11C,
+    ITEM_PIE_X3 = 0x11D,
+    ITEM_BANANA_X2 = 0x11E,
+    ITEM_BANANA_X3 = 0x11F,
+    ITEM_ENRAKU_X2 = 0x120,
+    ITEM_ENRAKU_X3 = 0x121,
+    ITEM_TERESA_X2 = 0x122,
+    ITEM_TERESA_X3 = 0x123,
+    ITEM_GABYOU_X2 = 0x124,
+    ITEM_GABYOU_X3 = 0x125,
+    ITEM_KAKUKAKU_TIYA_X2 = 0x126,
+    ITEM_KAKUKAKU_TIYA_X3 = 0x127,
+    ITEM_HARISENBON_X2 = 0x128,
+    ITEM_HARISENBON_X3 = 0x129,
+    ITEM_RAKUGAKI_PEN_X2 = 0x12A,
+    ITEM_RAKUGAKI_PEN_X3 = 0x12B,
+    ITEM_TATUMAKI_HIT_X2 = 0x12C,
+    ITEM_TATUMAKI_HIT_X3 = 0x12D,
+    ITEM_BLACK_KOURA_X2 = 0x12E,
+    ITEM_BLACK_KOURA_X3 = 0x12F,
+    ITEM_ID_END = 0x130
 };
 
 /* BGM stream ids (clSound::playStream, clSound::*Stream), named after the
@@ -1909,8 +1937,6 @@ enum CourseBackground {
     RES_BG_MR_3B = 0xA99,
     RES_BG_MR_4A = 0xA9A,
     RES_BG_MR_4B = 0xA9B,
-    RES_BG_MR_5A = 0xA9C,
-    RES_BG_MR_5B = 0xA9D,
     RES_BG_MR_6A = 0xA9E,
     RES_BG_MR_6B = 0xA9F,
     RES_BG_MR_CHALLENGE_A = 0xAA0,
