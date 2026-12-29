@@ -8,6 +8,7 @@
  */
 #include "game/DegToRad.h"
 #include "game/InputButtons.h"
+#include "game/SoundIds.h"
 #include "game/types/KartVisual.h"
 #include "game/LUT_Trig.h"
 #include "game/DrawManagerFrame.h"
@@ -126,8 +127,8 @@ inline GoalLine::GoalLine(const GoalLinePair *pair) {
 }
 
 inline JumpGauge::~JumpGauge() {
-    if (SoundMgr_IsActive(0x42)) {
-        SoundMgr_Stop(0x42);
+    if (SoundMgr_IsActive(SE_AMBIENCE_DN)) {
+        SoundMgr_Stop(SE_AMBIENCE_DN);
     }
 }
 inline void JumpGauge::Set(int n) {
@@ -441,8 +442,8 @@ void JumpGauge::Update(clCarObject *car) {
             car->FrameUpdate(0);
             car->physicsOn = 0;
             if (!car->IsAirborne()) {
-                if (SoundMgr_IsActive(0x42) == 1) {
-                    SoundMgr_FadeOut(0x42, 1);
+                if (SoundMgr_IsActive(SE_AMBIENCE_DN) == 1) {
+                    SoundMgr_FadeOut(SE_AMBIENCE_DN, 1);
                 }
                 landed = 1;
             }
@@ -550,10 +551,10 @@ void LandingGrid::Update() {
             next++;
             pending--;
             delay = 10;
-            if (SoundMgr_IsActive(0xAB) == 1) {
-                SoundMgr_Stop(0xAB);
+            if (SoundMgr_IsActive(SE_COIN) == 1) {
+                SoundMgr_Stop(SE_COIN);
             }
-            SoundMgr_PlaySE(0xAB);
+            SoundMgr_PlaySE(SE_COIN);
         }
         if (delay > 0) {
             delay--;
@@ -1009,9 +1010,9 @@ void clCGameDN::UpdateGameplay() {
                 if (pos.y - ground >= 6.0f) {
                     last = pos;
                     JumpGauge *landing = gauge;
-                    if (SoundMgr_IsActive(0x42) == 0) {
-                        SoundMgr_PlaySE(0x42);
-                        SoundMgr_SetVolumeScale(0x42, 0.8f);
+                    if (SoundMgr_IsActive(SE_AMBIENCE_DN) == 0) {
+                        SoundMgr_PlaySE(SE_AMBIENCE_DN);
+                        SoundMgr_SetVolumeScale(SE_AMBIENCE_DN, 0.8f);
                     }
                     landing->start = 1;
                     landing->count = landing->div;
@@ -1121,7 +1122,7 @@ unsigned char clCGameDN::AddDistance() {
     TimerDisplay *display = timer;
     shown = (int)distance;
     if (display->value != shown) {
-        SoundMgr_PlaySE(0x1B);
+        SoundMgr_PlaySE(SE_NUMBER_CHANGE);
     }
     display->value = shown;
     CoinTable *tbl = MiniGame_GetCoinTable();

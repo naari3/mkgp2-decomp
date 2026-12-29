@@ -2226,7 +2226,7 @@ int KartDriver::TickHonooNoMoto() {
         seSlots[slot]->RequestRelease(5);
         effectPhase = 1;
     }
-    int se = ((raceSlot & 0xF) << 27) | 0xB3;
+    int se = SE_CHANNEL(raceSlot) | SE_HONOO_NO_MOTO;
     if (effectPhase == 1) {
         Vec pos;
 

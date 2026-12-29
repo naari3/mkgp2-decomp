@@ -10,6 +10,7 @@
 #include "game/Clamp.h"
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
+#include "game/SoundIds.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
@@ -152,7 +153,7 @@ int clCGameDemoKP::Update() {
         }
     }
     if (75.0f == time) {
-        SoundMgr_Play(0xB5);
+        SoundMgr_Play(SE_HEAVY_LAND);
     }
     normal->SetAnimFrame(time);
     normal->Exec();

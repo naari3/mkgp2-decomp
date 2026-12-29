@@ -246,7 +246,7 @@ void clCSPartsConquer::Update() {
         if (ClSound_IsActive(SE_FANFARE) == 1) {
             ClSound_FadeOut(SE_FANFARE, 1);
         }
-        SoundMgr_Play(0x23);
+        SoundMgr_Play(SE_CONQUER);
         bgmStarted = 1;
     }
     t += 1.0f;

@@ -1,5 +1,6 @@
 /* 0x8010F40C..0x8011040C: the Pooka item (ITEM_POOKA, it_s_01_pooka.dat). */
 #include "game/DegToRad.h"
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
@@ -162,7 +163,7 @@ static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
         e->scale = self->scale;
         e->work.driver = sub->target;
     }
-    SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_SHATTER, self->position, 0);
     Item_Finish(self);
 }
 

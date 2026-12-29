@@ -407,7 +407,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             context->timers[1] = 10;
             if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG)
                 context->effect = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
-            SoundMgr_PlaySE_Positional(0x98, item->position, 0);
+            SoundMgr_PlaySE_Positional(SE_TIME_BOMB_SET, item->position, 0);
             ++item->subStep;
             item->mode = 0;
         }
@@ -510,7 +510,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                     } else {
                         Item_StartSpriteAnim(item, 4);
                     }
-                    SoundMgr_PlaySE_Positional(0x98, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_TIME_BOMB_SET, item->position, 0);
                 }
                 if (item->sprite.state == SPRITE_ANIM_DONE) {
                     Item_StartSpriteAnim(item, 2);

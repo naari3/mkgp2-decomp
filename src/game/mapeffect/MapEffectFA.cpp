@@ -5,6 +5,7 @@
  * source order (target: draw, update, destructor, constructor). */
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
+#include "game/SoundIds.h"
 #include "game/types/clCamera.h"
 #include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
@@ -230,7 +231,7 @@ void MapEffectFA::Update() {
     }
     if (state == STATE_CAST && phase > 30.0f && !soundPlayed) {
         if (delta.x * delta.x + delta.z * delta.z <= 1280000.0f) {
-            if (SoundMgr_PlaySE(0x35)) {
+            if (SoundMgr_PlaySE(SE_FA_CAST)) {
                 soundPlayed = 1;
             }
         }

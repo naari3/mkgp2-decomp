@@ -2,6 +2,7 @@
  * (CUP_PC_CHALLENGE, MiniGame_CreateByCupId): a run to the finish line through
  * obstacle gates, some with electric (biribiri) poles. */
 #include "game/DegToRad.h"
+#include "game/SoundIds.h"
 #include "game/types/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/DrawManagerFrame.h"
@@ -171,12 +172,12 @@ inline void BiribiriObstacles::Update() {
     }
     model[6]->Exec();
     if (dist >= 0.0f) {
-        if (!SoundMgr_IsActive(0x91)) {
-            SoundMgr_PlaySE(0x91);
+        if (!SoundMgr_IsActive(SE_ELECTRIC_LOOP)) {
+            SoundMgr_PlaySE(SE_ELECTRIC_LOOP);
         }
-        SoundMgr_SetPos(0x91, &nearest);
-    } else if (SoundMgr_IsActive(0x91)) {
-        SoundMgr_Stop(0x91);
+        SoundMgr_SetPos(SE_ELECTRIC_LOOP, &nearest);
+    } else if (SoundMgr_IsActive(SE_ELECTRIC_LOOP)) {
+        SoundMgr_Stop(SE_ELECTRIC_LOOP);
     }
 }
 
@@ -355,7 +356,7 @@ clCGamePC::~clCGamePC() {
 }
 
 /* 1 when pos passes under the bar of a gate not touched yet, within 10 of
- * its line; marks that gate touched and plays sound 0x90. */
+ * its line; marks that gate touched and plays its sound. */
 inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
     Vec d;
 
@@ -365,7 +366,7 @@ inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
             float dot = PSVECDotProduct(&d, &obstacles[i].direction);
             if (dot < 10.0f && dot > (-10.0f) && pos->y < obstacles[i].center.y) {
                 obstacles[i].hit = 1;
-                SoundMgr_PlaySE(0x90);
+                SoundMgr_PlaySE(SE_ELECTRIC_GATE_HIT);
                 return 1;
             }
         }

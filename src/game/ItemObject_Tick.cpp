@@ -266,7 +266,7 @@ void Item_Tick_Hammer(ItemObject *self) {
             }
             w->trail = 0;
             if (w->seCh >= 0) {
-                SoundMgr_StopSE_OrSpecial(0x91, w->seCh);
+                SoundMgr_StopSE_OrSpecial(SE_ELECTRIC_LOOP, w->seCh);
                 w->seCh = -1;
             }
         }
@@ -324,12 +324,12 @@ void Item_Tick_Hammer(ItemObject *self) {
         }
         if (w->driver->localPlayer != 0) {
             if (w->seCh < 0) {
-                w->seCh = SoundMgr_FindFreeSEChannel(0x91);
+                w->seCh = SoundMgr_FindFreeSEChannel(SE_ELECTRIC_LOOP);
                 if (w->seCh >= 0) {
-                    SoundMgr_PlaySE_Positional(0x91, self->position, w->seCh);
+                    SoundMgr_PlaySE_Positional(SE_ELECTRIC_LOOP, self->position, w->seCh);
                 }
             } else {
-                SoundMgr_PlaySE_WithChannel(0x91, self->position, w->seCh);
+                SoundMgr_PlaySE_WithChannel(SE_ELECTRIC_LOOP, self->position, w->seCh);
             }
         }
     }
@@ -1124,7 +1124,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     }
 }
 
-/* With sound 0xAB, spins up off the kart (rising more slowly each frame),
+/* With the coin sound, spins up off the kart (rising more slowly each frame),
  * then fades out; kept at its offset from the kart. */
 static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
@@ -1132,7 +1132,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->u14.angle = 2.0f;
-        SoundMgr_PlaySE_Positional(0xAB, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_COIN, self->position, 0);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -1521,7 +1521,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 }
                 if (w->blast | (w->launch == ITEM_LAUNCH_RELEASE)) {
                     if (w->sePlaying == 0) {
-                        SoundMgr_PlaySE_Positional(0xBF, self->position, 0);
+                        SoundMgr_PlaySE_Positional(SE_CONGA_LOOP, self->position, 0);
                         w->sePlaying = 1;
                     }
                     self->subStep = CONGA_FADE_OUT;
@@ -1534,7 +1534,7 @@ void Item_Tick_Conga(ItemObject *self) {
                         Item_SetStep(self, CONGA_BEAT);
                     } else {
                         if (w->sePlaying != 0) {
-                            SoundMgr_StopSE_OrSpecial(0xBF, 0);
+                            SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
                             w->sePlaying = 0;
                         }
                         self->sprite.animated = 0;
@@ -1570,7 +1570,7 @@ void Item_Tick_Conga(ItemObject *self) {
             case CONGA_FADE_OUT:
                 if (Item_FadeStep(self, 0.1f)) {
                     if (w->sePlaying != 0) {
-                        SoundMgr_StopSE_OrSpecial(0xBF, 0);
+                        SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
                         w->sePlaying = 0;
                     }
                     self->sprite.alpha = 0.0f;
@@ -1596,7 +1596,7 @@ void Item_Tick_Conga(ItemObject *self) {
         if (w->launch == ITEM_LAUNCH_DISCARD) {
             w->launch = 0;
             if (w->sePlaying != 0) {
-                SoundMgr_StopSE_OrSpecial(0xBF, 0);
+                SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
                 w->sePlaying = 0;
             }
             self->sprite.animated = 0;

@@ -4,6 +4,7 @@
 #include "game/Clamp.h"
 #include "game/clstream/ClStream.h"
 #include "game/Scene3D.h"
+#include "game/SoundIds.h"
 #include "game/types/ClStreamSlot.h"
 #include "game/types/SoundEvent.h"
 #include "game/clsound_s25_private.h"
@@ -874,7 +875,7 @@ static void DrawSoundEvents(void) {
             break;
         }
         /* id with the bank field (bits 27..30) masked out, and the bank */
-        sprintf(text, "ID:%03d(%d)", event->id & ~0x78000000, (event->id & 0x78000000) >> 27);
+        sprintf(text, "ID:%03d(%d)", event->id & ~SE_CHANNEL_MASK, (event->id & SE_CHANNEL_MASK) >> 27);
         switch (event->state) {
         case SOUNDEVENT_PENDING:
             OverlayText_SetColor(4);
@@ -1008,7 +1009,7 @@ void ClSound_SetReverb(unsigned char on) {
     for (int i = 0; i < 32; i++) {
         if (g_soundVoices[i].id != -1) {
             g_soundVoices[i].flags |=
-                (g_soundDefs[g_soundVoices[i].id & ~0x78000000].attributes & 2) ? 0 : 0x200;
+                (g_soundDefs[g_soundVoices[i].id & ~SE_CHANNEL_MASK].attributes & 2) ? 0 : 0x200;
         }
     }
 }
@@ -1029,7 +1030,7 @@ unsigned char ClSound_Calc3DParams(unsigned int id, const Vec *position, unsigne
     if (!position) {
         return 0;
     }
-    id &= ~0x78000000;
+    id &= ~SE_CHANNEL_MASK;
     if (id >= 490) {
         return 0;
     }
@@ -1162,7 +1163,7 @@ unsigned char SoundMgr_Play(unsigned int id) {
         return 0;
     }
     unsigned int index = id & 0x87FFFFFF;
-    unsigned int category = id & 0x78000000;
+    unsigned int category = id & SE_CHANNEL_MASK;
     if (index >= 0x1EA) {
         return 0;
     }
@@ -1178,7 +1179,7 @@ unsigned char SoundMgr_Play(unsigned int id) {
         for (i = 0; i < 32; i++) {
             ClSoundVoice *voice = &g_soundVoices[i];
             if (voice->id != 0xFFFFFFFF && voice->group == g_soundDefs[index].group &&
-                category == (voice->id & 0x78000000) && (voice->flags & CLVOICE_STATE) == 0) {
+                category == (voice->id & SE_CHANNEL_MASK) && (voice->flags & CLVOICE_STATE) == 0) {
                 SoundQueue_Stop(voice->id);
                 voice->flags = (voice->flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
             }
@@ -1461,7 +1462,7 @@ unsigned char ClSound_Update3DVoice(int index, const Vec *position) {
     Vec delta;
     float near_distance, far_distance;
     int volume, pan, surround;
-    unsigned int sound_id = g_soundVoices[index].id & ~0x78000000;
+    unsigned int sound_id = g_soundVoices[index].id & ~SE_CHANNEL_MASK;
     const ClSoundDef *definition = &g_soundDefs[sound_id];
     near_distance = definition->near_distance;
     far_distance = definition->far_distance;
@@ -1539,7 +1540,7 @@ void ClSound_UpdateVoices(void) {
         if (voice->id == -1) {
             continue;
         }
-        id = voice->id & ~0x78000000;
+        id = voice->id & ~SE_CHANNEL_MASK;
         if ((voice->flags & CLVOICE_STATE) == CLVOICE_FADING) {
             if (voice->handle == -1 || sndFXCheck(voice->handle) == -1) {
                 voice->ResetVoice();

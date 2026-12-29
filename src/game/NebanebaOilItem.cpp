@@ -3,6 +3,7 @@
 
 #include "game/DegToRad.h"
 #include "game/ItemTimer.h"
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
@@ -206,7 +207,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             }
             Item_HitOffKeepTarget(self, &sub->target);
             Item_PopUp(self, 0.5f);
-            SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_OIL_HIT, self->position, 0);
             NebanebaOilItem_SpawnHitSplash(self->position, sub->target);
             sub->DropChildren();
             Item_React(self, ITEM_REACT_HIT_KART);
@@ -269,7 +270,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             sub->child = 0;
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
-                SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_OIL_HIT, self->position, 0);
                 NebanebaOilItem_SpawnTargetFlash(self->position, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
@@ -287,7 +288,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             switch (self->subStep) {
             case NEBANEBA_FALL:
                 if (sum.y < 1.2f * self->scale + groundY) {
-                    SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_OIL_HIT, self->position, 0);
                     self->position.y = 1.2f * self->scale + groundY;
                     Vec3_ScaleXZ(&self->velocity, &self->velocity, 0.5f);
                     self->velocity.y = 0.0f;

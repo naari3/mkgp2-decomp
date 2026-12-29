@@ -165,7 +165,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             self->scale = 0.0f;
             w->timers[0] = 900;
             self->sprite.castShadow = 1;
-            SoundMgr_PlaySE_Positional(0xC1, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_RARRY_X, self->position, 0);
             self->step++;
         case ITEM_STEP_RUN:
             break;

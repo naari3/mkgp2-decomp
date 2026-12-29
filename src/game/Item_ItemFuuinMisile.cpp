@@ -245,7 +245,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 self->DispatchHit(0, &self->position, sub->target);
             }
             Vec pos = self->position;
-            SoundMgr_PlaySE_Positional(0x9A, pos, 0);
+            SoundMgr_PlaySE_Positional(SE_SEAL_MISSILE_HIT, pos, 0);
             self->step = ITEM_REBOUND_FADE;
             self->subStep = 0;
         }

@@ -2,6 +2,7 @@
  * Held until used, thrown it homes in on karts, falls, and on landing
  * flips face down and slides to a stop; a kart it hits gets it in the face. */
 #include "game/DegToRad.h"
+#include "game/SoundIds.h"
 #include "game/types/Matrix44.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -186,7 +187,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             item->DispatchHit(0,0,0);
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            SoundMgr_PlaySE_Positional(0x84,item->position,0);
+            SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
             for (i = 0; i < 8; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
                 if (effect) {
@@ -203,7 +204,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             RaceVoice_OnItemBlocked(context->driver,ItemTracker_GetTargetKart(item));
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            SoundMgr_PlaySE_Positional(0x84,item->position,0);
+            SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
             Item_PopUp(item, 0.2f);
             PieItem_React(item, ITEM_REACT_BLOCKED);
             return;
@@ -228,7 +229,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             i=0;
             item->hitState=ITEMHIT_OFF;
             if(item->hitSource==ITEMHIT_SRC_ITEM) {
-                SoundMgr_PlaySE_Positional(0x84,item->position,0);
+                SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
                 for (i = 0; i < 8; ++i) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
                     if (effect) {
@@ -249,7 +250,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             if(item->subStep==PIE_FLY || item->subStep==PIE_FALL) {
                 Item_HitOff(item);
                 context->u14.groundY=Vec3_ToYaw(&wall);
-                SoundMgr_PlaySE_Positional(0x84,item->position,0);
+                SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
                 angle=context->u14.groundY;
                 for (i = 0; i < 8; ++i) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
@@ -272,7 +273,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             case PIE_FALL:
                 item->rotation.x=AngleStepTowards_Shortest(item->rotation.x,DEG_TO_RAD(90.0f)+Vec3_ToPitch(&item->velocity),DEG_TO_RAD(10.0f));
                 if(hitGround) {
-                    SoundMgr_PlaySE_Positional(0x84,item->position,0);
+                    SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
                     context->u14.groundY=Vec3_Magnitude(&item->velocity);
                     Vec3_Set(&item->velocity,0.0f,0.0f,0.5f*context->u14.groundY);
                     Vec2_RotateY(&item->velocity,&item->velocity,item->rotation.y);

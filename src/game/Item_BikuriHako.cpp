@@ -1,6 +1,7 @@
 /* 0x80118858..0x80119234: the surprise box (ITEM_BIKURI_HAKO,
  * it_w_04_bikkuri.dat). */
 #include "game/DegToRad.h"
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
@@ -123,7 +124,7 @@ static void SpawnDebris(ItemObject *self) {
 
 static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
     SpawnDebris(self);
-    SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_SHATTER, self->position, 0);
     Item_Finish(self);
 }
 
@@ -148,7 +149,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
         } else {
             SpawnDebris(self);
         }
-        SoundMgr_PlaySE_Positional(0xCE, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_BIKURI_HAKO_OPEN, self->position, 0);
         Item_Finish(self);
         break;
     }

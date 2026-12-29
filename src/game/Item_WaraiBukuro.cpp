@@ -423,12 +423,12 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             case 1:
                 if (self->sprite.anim != 3) {
                     self->sprite.SetAnim(2, 0.0f);
-                    SoundMgr_PlaySE_Positional(0xA5, self->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_WARAI_BUKURO_LAUGH, self->position, 0);
                 }
                 break;
             case 2:
                 self->sprite.SetAnim(3, 0.0f);
-                SoundMgr_PlaySE_Positional(0xA6, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_WARAI_BUKURO_LAUGH_2, self->position, 0);
                 break;
             }
             break;

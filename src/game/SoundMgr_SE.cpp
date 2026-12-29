@@ -1,6 +1,7 @@
 /* Stop an SE id (tagged with its channel in bits 27..30); id 0xBF stops the
  * special channel instead. Id 0 is "no sound". */
 #include "game/RaceSound.h"
+#include "game/SoundIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
@@ -14,7 +15,7 @@ int SoundMgr_FindFreeSEChannel(unsigned int id) {
         return -1;
     }
     for (int i = 0; i < 8; i++) {
-        if (!SoundMgr_IsActive(id | ((i << 27) & 0x78000000))) {
+        if (!SoundMgr_IsActive(id | ((i << 27) & SE_CHANNEL_MASK))) {
             return i;
         }
     }
@@ -39,7 +40,7 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
         return;
     }
     if (ch > 0) {
-        se |= (ch & 0xF) << 27;
+        se |= SE_CHANNEL(ch);
     }
     SoundMgr_PlaySE(se);
 
@@ -79,7 +80,7 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
 void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel) {
     if (id != 0 && id != 0xbf) {
         if (channel > 0) {
-            id |= (channel & 0xf) << 27;
+            id |= SE_CHANNEL(channel);
         }
         SoundMgr_SetPos(id, &pos);
     }
@@ -91,7 +92,7 @@ void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel) {
             RaceSound_CountDuckLoopBF(0);
         } else {
             if (channel > 0) {
-                id |= (channel & 0xf) << 27;
+                id |= SE_CHANNEL(channel);
             }
             SoundMgr_Stop(id);
         }

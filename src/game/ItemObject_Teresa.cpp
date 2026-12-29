@@ -266,14 +266,14 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         sub->timers[0] = 1800;
         sub->timers[2] = 10;
         sub->u14.groundY = 0.0f;
-        SoundMgr_PlaySE_Positional(0x88, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position, 0);
         self->step++;
     case TERESA_BOUND_LAUGH:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 3);
         }
         if (sub->timers[0] == 0 && self->sprite.state == SPRITE_ANIM_WRAP) {
-            SoundMgr_PlaySE_Positional(0x88, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position, 0);
             Item_StartSpriteAnim(self, 4);
             sub->timers[1] = 40;
             self->step++;

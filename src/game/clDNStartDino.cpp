@@ -17,6 +17,7 @@
 #include "game/clNormal3D.h"
 #include "game/GameIds.h"
 #include "game/RaceSound.h"
+#include "game/SoundIds.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/TrackKey.h"
 #include "game/types/TrackGroup.h"
@@ -1304,7 +1305,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
 }
 
 clDNStartDino::~clDNStartDino() {
-    SoundMgr_Stop(0x34);
+    SoundMgr_Stop(SE_FIRE_BREATH);
     if (anim) {
         delete anim;
         anim = 0;
@@ -1354,12 +1355,12 @@ void clDNStartDino::Update() {
                 hinoko->active = 1;
             }
         } else if (fireOn != 0) {
-            SoundMgr_Stop(0x34);
+            SoundMgr_Stop(SE_FIRE_BREATH);
             fireOn = 0;
             hinoko->active = 0;
         }
         if (timer < 0) {
-            SoundMgr_Stop(0x34);
+            SoundMgr_Stop(SE_FIRE_BREATH);
             fireOn = 0;
             hinoko->active = 0;
         }
@@ -1373,7 +1374,7 @@ void clDNStartDino::Update() {
             mm = HSD_JObjGetMtxPtr(fireR);
             PSMTXMultVecSR(mm, &local, &fireDir[1]);
             Mtx_GetTranslation(&firePos[1], mm);
-            SoundMgr_SetPos(0x34, firePos);
+            SoundMgr_SetPos(SE_FIRE_BREATH, firePos);
             hinoko->SetPos(firePos);
             hinoko->SetDir(fireDir);
         }

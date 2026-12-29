@@ -6,6 +6,7 @@
 #include "game/DrawEffectSlotInline.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/MathLib.h"
+#include "game/SoundIds.h"
 #include "game/types/CameraView.h"
 #include "game/types/SmokeVec.h"
 #include "game/types/RingVec.h"
@@ -571,7 +572,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
         self->scale = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, 0.0f, 0.0f);
         self->work.splash.t = 0.0f;
-        SoundMgr_PlaySE_Positional(0x8F, self->pos, 0);
+        SoundMgr_PlaySE_Positional(SE_OIL_SPREAD, self->pos, 0);
         self->state++;
         dirty = 1;
     case DRAWEFFECT_STATE_RUN:

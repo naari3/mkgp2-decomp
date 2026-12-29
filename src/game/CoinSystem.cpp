@@ -8,6 +8,7 @@
  * one TU into a single constant, so this was an original TU boundary.
  */
 #include "game/DegToRad.h"
+#include "game/SoundIds.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/CoinSystem.h"
@@ -338,15 +339,15 @@ void CoinSystem_UpdateAll() {
                 }
                 if (c->owner->localPlayer == 1) {
                     if (c->mode == COIN_KIND_MARIO) {
-                        if (SoundMgr_IsActive(0x71) == 1) {
-                            SoundMgr_Stop(0x71);
+                        if (SoundMgr_IsActive(SE_MARIO_COIN) == 1) {
+                            SoundMgr_Stop(SE_MARIO_COIN);
                         }
-                        SoundMgr_PlaySE(0x71);
+                        SoundMgr_PlaySE(SE_MARIO_COIN);
                     } else {
-                        if (SoundMgr_IsActive(0xAB) == 1) {
-                            SoundMgr_Stop(0xAB);
+                        if (SoundMgr_IsActive(SE_COIN) == 1) {
+                            SoundMgr_Stop(SE_COIN);
                         }
-                        SoundMgr_PlaySE(0xAB);
+                        SoundMgr_PlaySE(SE_COIN);
                     }
                 }
             }

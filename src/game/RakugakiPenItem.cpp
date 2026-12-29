@@ -2,6 +2,7 @@
  * it_j_00_rakugaki_pen.dat). */
 #include "game/DegToRad.h"
 #include "game/ItemTimer.h"
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -187,7 +188,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             Vec3_Copy(&item->position, &joint);
             item->sprite.SetAnim(0, 0.0f);
             item->sprite.SetSpeed(0.0f);
-            SoundMgr_PlaySE_Positional(0x84, item->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position, 0);
             Item_React(item, ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -219,7 +220,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(item, 0.2f);
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
-                SoundMgr_PlaySE_Positional(0x84, item->position, 0);
+                SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position, 0);
                 Item_React(item, ITEM_REACT_ITEM_HIT);
                 return;
             }

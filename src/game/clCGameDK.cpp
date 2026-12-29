@@ -5,6 +5,7 @@
 #include "game/GameIds.h"
 #include "game/SceneFog.h"
 #include "game/DrawManagerFrame.h"
+#include "game/SoundIds.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
@@ -214,10 +215,10 @@ inline int clCGameCoinBase::FindFreeShot() {
 inline void clCGameCoinBase::FireShot(Vec *pos, Vec *dir) {
     if (IsCardPlayAvailable()) {
         DebugPrintf("Start to DKCoin.  %s - %d\n", "CGameCoin.hpp", 0x386);
-        if (SoundMgr_IsActive(0xab) == 1) {
-            SoundMgr_Stop(0xab);
+        if (SoundMgr_IsActive(SE_COIN) == 1) {
+            SoundMgr_Stop(SE_COIN);
         }
-        SoundMgr_PlaySE(0xab);
+        SoundMgr_PlaySE(SE_COIN);
         int i = FindFreeShot();
         shots[i].active = 1;
         shots[i].timer = 0;

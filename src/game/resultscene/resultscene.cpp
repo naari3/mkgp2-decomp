@@ -8,6 +8,7 @@
  * them. */
 #include "game/InputButtons.h"
 #include "game/Clamp.h"
+#include "game/SoundIds.h"
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
 #include "game/sprite/Sprite.h"
@@ -198,9 +199,9 @@ void clMessageTask::Update() {
 
 clMessageTask::~clMessageTask() {
     if (idx % 2 == 0) {
-        ClSound_Stop(0x20);
+        ClSound_Stop(SE_RESULT_MESSAGE_1);
     } else {
-        ClSound_Stop(0x21);
+        ClSound_Stop(SE_RESULT_MESSAGE_2);
     }
 }
 
@@ -562,10 +563,10 @@ inline clMessageTask::clMessageTask(int i) :
     message.Show(320.0f, 240.0f, 1.0f);
     if (idx % 2 == 0) {
         message.resId = 0x179f;
-        SoundMgr_Play(0x20);
+        SoundMgr_Play(SE_RESULT_MESSAGE_1);
     } else {
         message.resId = 0x17a0;
-        SoundMgr_Play(0x21);
+        SoundMgr_Play(SE_RESULT_MESSAGE_2);
     }
     message.SetColor(0xffffff00);
 }

@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_KARTAUDIOCHANNEL_H
 #define GAME_TYPES_KARTAUDIOCHANNEL_H
 
+#include "game/SoundIds.h"
+
 struct SoundSource;
 
 /* KartAudioChannel::mode (KartAudioChannel::SetMode): the kart's looping
@@ -53,7 +55,7 @@ struct KartAudioChannel {
     void StopEngineSE(unsigned char flag);
     void FollowSource(unsigned int se);
     /* Sound effect `id` on this kart's channel. */
-    int ChannelSe(int id) { return ((channel & 0xF) << 27) | id; }
+    int ChannelSe(int id) { return SE_CHANNEL(channel) | id; }
 };
 
 #endif /* GAME_TYPES_KARTAUDIOCHANNEL_H */

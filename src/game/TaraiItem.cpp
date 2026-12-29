@@ -220,7 +220,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             item->hitState = ITEMHIT_OFF;
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 Vec pos = item->position;
-                SoundMgr_PlaySE_Positional(0x86, pos, 0);
+                SoundMgr_PlaySE_Positional(SE_TARAI_KNOCKED, pos, 0);
                 Item_KnockUp(item, 0.1f);
                 Item_React(item, ITEM_REACT_ITEM_HIT);
             } else {

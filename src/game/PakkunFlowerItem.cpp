@@ -493,7 +493,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
             if (dist < 100.0f) {
                 hand->sprite.SetAnim(2, 0.0f);
                 ItemTracker_SetTrackPhase(hand, 1);
-                SoundMgr_PlaySE_Positional(0xAF, item->position, 0);
+                SoundMgr_PlaySE_Positional(SE_PAKKUN_BITE, item->position, 0);
                 hand->flowerReturn.step++;
             } else if (300.0f < dist || hand->common.timers[0] == 0) {
                 hand->flowerReturn.state = 1;

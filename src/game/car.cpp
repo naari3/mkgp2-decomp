@@ -1253,7 +1253,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
                     hopping = 1;
                 }
             } else if (isPlayer != 0) {
-                audio->PlaySE(0x9e);
+                audio->PlaySE(SE_JUMP_SEALED);
             }
         }
     }
@@ -1278,7 +1278,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
         if (inWarpZone == 0 && isPlayer == 1) {
             audio->PlayVoice(0x12);
             audio->PlaySE(SE_BOOST);
-            audio->PlaySE(0x30);
+            audio->PlaySE(SE_WARP);
         }
         audio->SetEngineVolume(1.0f);
         inWarpZone = 1;
@@ -1831,7 +1831,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         return 0;
     }
     if (isPlayer != 0) {
-        audio->PlaySE(0x4c);
+        audio->PlaySE(SE_REFLECT_LANE);
     }
     KartMovement *mv = movement.get();
     if (mv->velocity.Length() > 0.0f) {
@@ -2028,7 +2028,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         unsigned char fresh = 0;
         if (bus->nextTarget == 0) {
             if ((driver->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
-                audio->PlaySE(0x58);
+                audio->PlaySE(SE_KART_BUMP);
                 audio->PlayVoice(0x11);
                 RaceVoice_SetRivalPair(driver.get(), victim);
                 if (kartHitCooldown <= 0) {

@@ -103,7 +103,7 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
 
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
     Item_ShellPile_Spawn(item, context);
-    SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
+    SoundMgr_PlaySE_Positional(SE_BLOCK_SHATTER, item->position, 0);
     Item_Finish(item);
 }
 

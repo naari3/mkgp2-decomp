@@ -4,6 +4,7 @@
  * snap (its animation jumps to frame 45, and sound 41 plays at the loudest
  * of the props set off that frame); sound 40 loops at the nearest one. */
 #include "game/DegToRad.h"
+#include "game/SoundIds.h"
 #include "game/types/clPacnflower.h"
 #include "game/GameIds.h"
 #include "game/clGame.h"
@@ -95,10 +96,10 @@ void clPacnflower::Update() {
     if (count == 0) {
         return;
     }
-    if (!SoundMgr_IsActive(40)) {
-        SoundMgr_PlaySE(40);
+    if (!SoundMgr_IsActive(SE_PACNFLOWER_LOOP)) {
+        SoundMgr_PlaySE(SE_PACNFLOWER_LOOP);
     }
-    SoundMgr_SetPosNearest(40, pos, count);
+    SoundMgr_SetPosNearest(SE_PACNFLOWER_LOOP, pos, count);
     unsigned int triggered = 0;
     for (int i = 0; i < count; i++) {
         ObjViewFrame *f = &frames[i];
@@ -134,22 +135,22 @@ void clPacnflower::Update() {
             }
         }
     }
-    if (triggered && SoundMgr_IsReady(41)) {
+    if (triggered && SoundMgr_IsReady(SE_PACNFLOWER_BITE)) {
         unsigned char best = 0, pan, surround;
         for (int k = 0; k < count; k++) {
             if (triggered & (1 << k)) {
                 unsigned char volume, p, q;
-                if (SoundMgr_Calc3DParams(41, &pos[k], &volume, &p, &q) && volume > best) {
+                if (SoundMgr_Calc3DParams(SE_PACNFLOWER_BITE, &pos[k], &volume, &p, &q) && volume > best) {
                     pan = p;
                     best = volume;
                     surround = q;
                 }
             }
         }
-        if (best && SoundMgr_PlaySE(41)) {
-            SoundMgr_SetVolume(41, best);
-            SoundMgr_SetPan(41, pan);
-            SoundMgr_SetSurround(41, surround);
+        if (best && SoundMgr_PlaySE(SE_PACNFLOWER_BITE)) {
+            SoundMgr_SetVolume(SE_PACNFLOWER_BITE, best);
+            SoundMgr_SetPan(SE_PACNFLOWER_BITE, pan);
+            SoundMgr_SetSurround(SE_PACNFLOWER_BITE, surround);
         }
     }
 }

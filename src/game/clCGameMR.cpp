@@ -308,10 +308,10 @@ inline void clCGameMR::AddBallToCamera(clShadow *cam) {
 inline void clCGameCoinBase::Launch(Vec *pos, float kx, float kz, float spread) {
     if (IsCardPlayAvailable()) {
         DebugPrintf("Start to MRCoin.  %s - %d\n", "CGameCoin.hpp", 0x2d8);
-        if (SoundMgr_IsActive(0xab) == 1) {
-            SoundMgr_Stop(0xab);
+        if (SoundMgr_IsActive(SE_COIN) == 1) {
+            SoundMgr_Stop(SE_COIN);
         }
-        SoundMgr_PlaySE(0xab);
+        SoundMgr_PlaySE(SE_COIN);
         int i = 0;
         for (int k = 0; k < 6; k++) {
             if (shots[k].active == 0) {
@@ -480,12 +480,12 @@ int clCGameMR::Update() {
     if (!IsRaceStarted()) {
         if (bgmOn == 0) {
             SoundMgr_Play(SE_AMBIENCE_MR);
-            SoundMgr_Play(0xd5);
+            SoundMgr_Play(SE_MR_CHALLENGE_LOOP);
             bgmOn = 1;
         }
     } else if (bgmOn == 1) {
         ClSound_FadeOut(SE_AMBIENCE_MR, 1);
-        ClSound_FadeOut(0xd5, 1);
+        ClSound_FadeOut(SE_MR_CHALLENGE_LOOP, 1);
         bgmOn = 0;
     }
     GetRaceContextPtr()->PerFrameUpdate();
@@ -602,12 +602,12 @@ int clCGameMR::Update() {
     if (finished != 0) {
         if (state == 0) {
             SetChallengeCoins(coins);
-            ClSound_FadeOut(0xd5, 2);
+            ClSound_FadeOut(SE_MR_CHALLENGE_LOOP, 2);
             if (goalReached != 0) {
                 car->GetDriver()->ResetOnGoal();
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
                 scene->SetMode(CAMERA_ORBIT);
-                SoundMgr_Play(0xd6);
+                SoundMgr_Play(SE_MR_CHALLENGE_CLEAR);
             } else {
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
                 scene->SetMode(CAMERA_ORBIT);

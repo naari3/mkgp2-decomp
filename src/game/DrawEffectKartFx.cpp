@@ -2687,7 +2687,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
     }
     if (self->finished) {
         if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(0x61, self->work.flags[0]);
+            SoundMgr_StopSE_OrSpecial(SE_KART_SPIN, self->work.flags[0]);
             self->work.flags[0] = -1;
         }
         self->Free();
@@ -2699,8 +2699,8 @@ void KartFx_Spin_Update(DrawEffect *self) {
         if (1.0f < self->slot.alpha) self->slot.alpha = 1.0f;
         self->work.steer.spin = self->work.steer.yawRate;
         if (self->work.flags[0] < 0) {
-            self->work.flags[0] = SoundMgr_FindFreeSEChannel(0x61);
-            if (self->work.flags[0] >= 0) SoundMgr_PlaySE_Positional(0x61, self->pos, self->work.flags[0]);
+            self->work.flags[0] = SoundMgr_FindFreeSEChannel(SE_KART_SPIN);
+            if (self->work.flags[0] >= 0) SoundMgr_PlaySE_Positional(SE_KART_SPIN, self->pos, self->work.flags[0]);
         }
         self->work.timers[0] = 10;
     } else {
@@ -2709,7 +2709,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
             if (self->slot.alpha < 0.0f) {
                 self->slot.alpha = 0.0f;
                 if (self->work.flags[0] >= 0) {
-                    SoundMgr_StopSE_OrSpecial(0x61, self->work.flags[0]);
+                    SoundMgr_StopSE_OrSpecial(SE_KART_SPIN, self->work.flags[0]);
                     self->work.flags[0] = -1;
                 }
             }
@@ -2722,7 +2722,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
     Matrix4_Multiply(base, rotation, base);
     Mtx_TransposeFromMtx44(self->slot.mtx, base);
     Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
-    if (self->work.flags[0] >= 0) SoundMgr_PlaySE_WithChannel(0x61, self->pos, self->work.flags[0]);
+    if (self->work.flags[0] >= 0) SoundMgr_PlaySE_WithChannel(SE_KART_SPIN, self->pos, self->work.flags[0]);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }

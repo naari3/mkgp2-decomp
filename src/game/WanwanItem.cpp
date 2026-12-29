@@ -229,7 +229,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             Item_StartSpriteAnim(self, 2);
         }
         if (work->timers[3] == 0) {
-            SoundMgr_PlaySE_Positional(0xac, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_WANWAN_BARK, self->position, 0);
             work->timers[3] = 30;
         }
         if (work->homing != 0) {
@@ -356,8 +356,8 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         }
         if (self->AdvanceFallingDrop((-3.0f), &landed, 0) != 0) {
             if (landed != 0) {
-                SoundMgr_PlaySE_Positional(0xad, self->position, 0);
-                SoundMgr_PlaySE_Positional(0xb5, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_WANWAN_LAND, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_HEAVY_LAND, self->position, 0);
                 DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                 if (self->subStep != WANWAN_RUN_LAST_HOP) {
                     Item_BendVelocityByGroundProbe(&self->velocity, self->position, work->u14.angle,

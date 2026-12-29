@@ -15,6 +15,7 @@
  * FadeTrack's constructor is in the menu rows' header's .text, hence last.
  */
 #include "game/DegToRad.h"
+#include "game/SoundIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/clCSSceneCreators.h"
 #include "game/GameIds.h"
@@ -186,7 +187,7 @@ struct clCoinPerfect : FadeObj {
         text.SetPos(544.5f, 138.0f);
         text.SetAlign(2);
         text.ApplyAlign();
-        SoundMgr_Play(0x1B);
+        SoundMgr_Play(SE_NUMBER_CHANGE);
     }
     void Update();
     void Draw();
@@ -632,7 +633,7 @@ void clGetCoinLine::Update() {
             timer++;
         }
         if (timer == 70) {
-            SoundMgr_Play(0x1B);
+            SoundMgr_Play(SE_NUMBER_CHANGE);
         }
         if (flash) {
             flashTimer++;
@@ -1490,7 +1491,7 @@ void clCSSceneCoinMilage::Draw() {
 void clCSSceneCoinMilage::StateCoins() {
     unsigned char end = 0;
     if (timer == 1) {
-        SoundMgr_Play(0x72);
+        SoundMgr_Play(SE_MILEAGE_COINS);
     }
     int landed = 0;
     for (int i = 0; i < numCoins; i++) {
@@ -1530,7 +1531,7 @@ void clCSSceneCoinMilage::StateCoins() {
         end = 1;
     }
     if (end == 1) {
-        ClSound_FadeOut(0x72, 1);
+        ClSound_FadeOut(SE_MILEAGE_COINS, 1);
         timer = 0;
         sub = 0;
         wait = 0;
@@ -1801,7 +1802,7 @@ void clCSSceneCoinMilage::StateSum() {
             }
             if (timer >= wait) {
                 timer = 0;
-                SoundMgr_Play(0x19);
+                SoundMgr_Play(SE_MILEAGE_COUNT);
                 if (++counter >= milage) {
                     counter = milage;
                     sum->Flash();
@@ -1885,7 +1886,7 @@ void clCSSceneCoinMilage::StateItems() {
             if (e != 0) {
                 wnd->Setup(e->threshold, e);
                 itemIndex++;
-                SoundMgr_Play(0x22);
+                SoundMgr_Play(SE_MILESTONE_WINDOW);
             } else {
                 DebugPrintf("Can't get item struct.");
                 end = 1;

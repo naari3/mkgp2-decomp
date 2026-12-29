@@ -15,6 +15,7 @@
  */
 #include "game/CardTrack.h"
 #include "game/bitread/TaPassword.h"
+#include "game/SoundIds.h"
 #include "game/types/PlayerData.h"
 #include "game/types/BackupData.h"
 #include "game/CardBackupCapture.h"
@@ -1493,7 +1494,7 @@ unsigned char card_save_trigger(unsigned char rewrite)
         unsigned char goldKoura = OneIn(20);
         unsigned char goldBanana = OneIn(20);
         if (goldTarai == 1 || goldKoura == 1 || goldBanana == 1) {
-            SoundMgr_PlaySE(0xab);
+            SoundMgr_PlaySE(SE_COIN);
         }
         g_playerData.GrantSpecialItems(goldTarai, goldKoura, goldBanana, 0);
         card_force_backup_now();

@@ -552,9 +552,9 @@ void clDNBress::Update() {
             HSD_JObjSetupMatrix(jobj);
             Mtx_GetTranslation(&pos, jobj->mtx);
             if (g_gameMode != GAMEMODE_VS) {
-                SoundMgr_PlaySE(0x3D);
-                SoundMgr_SetPos(0x3D, &pos);
-                SoundMgr_SetVolumeScale(0x3D, 0.9f);
+                SoundMgr_PlaySE(SE_DINO_WINDUP);
+                SoundMgr_SetPos(SE_DINO_WINDUP, &pos);
+                SoundMgr_SetVolumeScale(SE_DINO_WINDUP, 0.9f);
             }
         } else if (timer >= g_dnBressPhaseFrames[0][type]) {
             state = STATE_BREATHE;

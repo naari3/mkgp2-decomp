@@ -6,6 +6,7 @@
  */
 
 #include "game/DegToRad.h"
+#include "game/SoundIds.h"
 #include "game/types/Vec.h"
 #include "game/InputButtons.h"
 #include "game/Clamp.h"
@@ -452,11 +453,11 @@ inline void HudResSet::AnimExtra() {
     }
 }
 
-/* The same for the result line, with sound 0x71; at 90 the panel is finished.
+/* The same for the result line, with its sound; at 90 the panel is finished.
  * */
 inline void HudResSet::AnimResult() {
     if (1 == timer) {
-        SoundMgr_Play(0x71);
+        SoundMgr_Play(SE_MARIO_COIN);
     }
     if (timer < 20) {
         float t = timer / 20.0f;

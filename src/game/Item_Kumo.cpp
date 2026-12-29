@@ -407,7 +407,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             if (sub->fx != 0) {
                 sub->fx->work.flags[1] = 1;
             }
-            SoundMgr_PlaySE_Positional(0x93, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_THUNDER_SHOCK, self->position, 0);
             sub->timers[1] = 60;
         }
         if (sub->timers[0] == 0) {

@@ -425,10 +425,10 @@ inline void clCGameCoinBase::Spawn(int kind, const Vec &pos, float angle) {
         return;
     }
     DebugPrintf("Start to KPCoin. Coin kind is %d.  %s - %d\n", kind, "CGameCoin.hpp", 0x1F2);
-    if (SoundMgr_IsActive(0xAB) == 1) {
-        SoundMgr_Stop(0xAB);
+    if (SoundMgr_IsActive(SE_COIN) == 1) {
+        SoundMgr_Stop(SE_COIN);
     }
-    SoundMgr_PlaySE(0xAB);
+    SoundMgr_PlaySE(SE_COIN);
     int idx = 0;
     for (int i = 0; i < 6; i++) {
         if (shots[i].active == 0) {
@@ -540,7 +540,7 @@ inline void BlackShell::EndFlight() {
         state = BlackShell::SHELL_FADING;
         t = 0.0f;
         alpha = 1.0f;
-        SoundMgr_PlaySE(0xC9);
+        SoundMgr_PlaySE(SE_BLOCK_SHATTER);
     }
 }
 
@@ -1203,11 +1203,11 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     }
     if (!IsRaceStarted()) {
         if (startSePlaying == 0) {
-            SoundMgr_Play(0x33);
+            SoundMgr_Play(SE_KP_FOG);
             startSePlaying = 1;
         }
     } else if (startSePlaying == 1) {
-        ClSound_FadeOut(0x33, 1);
+        ClSound_FadeOut(SE_KP_FOG, 1);
         startSePlaying = 0;
     }
     teSingleton<clMenuInput>::GetInstance()->ProcessInput();
