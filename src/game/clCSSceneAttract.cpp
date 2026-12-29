@@ -4210,9 +4210,9 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
     }
     PreloadEffectResources(FXSET_CUP_MR);
     PreloadEffectResources(FXSET_KART);
-    PreloadItemResources(0x32);
-    PreloadItemResources(0x39);
-    PreloadItemResources(8);
+    PreloadItemResources(ITEM_BANANA);
+    PreloadItemResources(ITEM_TARAI);
+    PreloadItemResources(ITEM_DENGEKI_STICK);
 }
 extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int noBgm) {
     Frame_PostDrawOverlay();

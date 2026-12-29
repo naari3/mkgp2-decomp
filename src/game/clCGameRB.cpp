@@ -735,10 +735,10 @@ clCGameRB::clCGameRB() {
     g_totalLaps = 1;
     PreloadEffectResources(FXSET_KART);
     PreloadEffectResources(FXSET_ITEM_HIT);
-    PreloadItemResources(0x32);
-    PreloadItemResources(0x3D);
-    PreloadItemResources(0x3E);
-    PreloadItemResources(0x6C);
+    PreloadItemResources(ITEM_BANANA);
+    PreloadItemResources(ITEM_MIDORI_KOURA);
+    PreloadItemResources(ITEM_BLACK_KOURA);
+    PreloadItemResources(ITEM_BANANA_HOU_2);
     if (g_raceSound == 0) {
         g_raceSound = new RaceSound(1);
     }
