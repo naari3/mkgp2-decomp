@@ -1767,7 +1767,7 @@ unsigned char KartDriver::EquipItem(int item) {
     } else if (chara == CHARA_YOSHI && currentItemId == ITEM_BERO) {
         holdPose = HOLDPOSE_FART;
         face = 0;
-    } else if (ItemClass_LookupBounded(currentItemId)->throwType == 0) {
+    } else if (ItemClass_LookupBounded(currentItemId)->gripped == 0) {
         holdPose = HOLDPOSE_PA;
         face = 1;
     } else {
