@@ -1,6 +1,7 @@
-#include "game/SoundIds.h"
 #ifndef GAME_TYPES_YISTATE_H
 #define GAME_TYPES_YISTATE_H
+
+#include "game/SoundIds.h"
 
 /* The Yoshi cup courses' ambient sounds (clMapEffectYI): one before the
  * start that fades out once the race runs, and sounds the camera sets off

@@ -10,6 +10,7 @@
 /* car.cpp includes it inside an extern "C" block. */
 extern "C++" {
 #include <memory>
+#include "game/types/clCarObject.h"
 
 namespace nsCarBodyDamage {
 class clDamageAction;

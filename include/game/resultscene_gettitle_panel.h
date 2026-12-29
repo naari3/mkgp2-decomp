@@ -2,6 +2,7 @@
 #define GAME_RESULTSCENE_GETTITLE_PANEL_H
 
 #include "game/ChoicePanelInline.h"
+#include "game/resultscene_shared.h"
 
 /*
  * The functions of the title-result screen that the original kept in a

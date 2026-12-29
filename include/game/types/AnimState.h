@@ -13,7 +13,7 @@ enum AnimTimerState {
     ANIMTIMER_RESTART = 3 /* a looping track (ended by -2) starts over */
 };
 
-typedef AnimState AnimState;
+typedef struct AnimState AnimState;
 struct AnimState {
     /* 0x000 */ AnimEntry *entries;
     /* 0x004 */ int value4;  /* ANIMTRACK_VALUE4; never read */

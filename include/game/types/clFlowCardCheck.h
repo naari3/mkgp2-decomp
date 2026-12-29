@@ -2,8 +2,8 @@
 #define GAME_TYPES_CLFLOWCARDCHECK_H
 
 #include "game/types/clFlowProcess.h"
-
-/* Declare before including (each user already does): clFlowCCInterface, SpritePairOwner */
+struct SpritePairOwner;
+#include "game/FlowCardCheckInterface.h"
 
 class clFlowCardCheck : public clFlowProcess {
 public:

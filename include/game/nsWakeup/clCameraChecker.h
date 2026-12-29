@@ -1,5 +1,7 @@
 #ifndef GAME_NSWAKEUP_CLCAMERACHECKER_H
 #define GAME_NSWAKEUP_CLCAMERACHECKER_H
+
+#include "game/types/nsWakeup.h"
 extern "C" {
 extern const CardTextLine g_cameraCheckerTexts[4][2] = {
     { { 212.0f, 256.0f, "係員を呼んでください", 1, 255, 255, 255, 255 },

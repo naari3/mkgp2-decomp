@@ -1,6 +1,8 @@
 #ifndef GAME_DRAWEFFECTCALLBACKS_H
 #define GAME_DRAWEFFECTCALLBACKS_H
 
+struct ItemObject;
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 

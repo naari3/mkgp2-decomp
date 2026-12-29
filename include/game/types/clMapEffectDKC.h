@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLMAPEFFECTDKC_H
 
 #include "game/types/clMapEffect.h"
+#include "game/SceneFog.h"
 
 /* The Donkey Kong cup challenge course's map effects (CreateMapEffect for
  * CUP_DK_CHALLENGE). */

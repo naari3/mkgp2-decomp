@@ -9,6 +9,7 @@
  * InitStandard from `inputMode`. */
 extern "C++" {
 #include <memory>
+class clCarObject;
 }
 extern "C++" { /* car.cpp includes it inside an extern "C" block */
 

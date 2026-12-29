@@ -3,6 +3,9 @@
 #include "game/Clamp.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/clMenuInput.h"
+#include "game/StrPcbDevice.h"
+#include "game/InputMgr.h"
+#include "game/CoinInputConst.h"
 /* The menu input's per-frame step (game/types/clMenuInput.h) as an inline
  * function. ASSUMED: a header of its own. clCGameKP.cpp (-sym on) is the
  * only user; the function's .text is a section of this file behind the coin

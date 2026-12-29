@@ -3,9 +3,8 @@
 
 extern "C++" {
 #include <vector>
+struct TextManager;
 }
-
-/* Declare TextManager before including (each user already does). */
 
 struct TextRow {
     std::vector<TextManager *> sprites;

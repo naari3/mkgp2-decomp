@@ -2,6 +2,7 @@
 #define GAME_TYPES_SPEEDCURVE_H
 
 #include "game/types/SpeedTable.h"
+#include "game/types/math_fns.h"
 
 /* The drive side of a kart: where it is on the speed curve of its class.
  * KartMovement's member at 0x8; the functions are in kartmove/SpeedCurve.h. */

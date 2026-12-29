@@ -1,6 +1,8 @@
 #ifndef GAME_DRAWEFFECTBURSTFX_H
 #define GAME_DRAWEFFECTBURSTFX_H
 
+struct DrawEffect;
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 

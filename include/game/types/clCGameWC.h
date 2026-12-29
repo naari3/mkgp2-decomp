@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLCGAMEWC_H
 
 #include "game/types/clCGame.h"
+#include "game/types/Vec.h"
 
 struct ChallengeGoalCamera; struct CourseEnvironment; struct HSD_LObj; struct HudManager; struct LakituStart; struct BananaField; struct RCDirLine; struct RCQuadEdges; struct clCamera; struct clShadow;
 
