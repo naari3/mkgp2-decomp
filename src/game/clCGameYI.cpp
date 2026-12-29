@@ -567,8 +567,7 @@ int clCGameYI::Update() {
                     hud->ShowChallengeResult(1, CalcResultText(1, 0), render->coins);
                     car->GetDriver()->ResetOnGoal();
                 } else {
-                    KartDriver *render = car->GetDriver();
-                    hud->ShowChallengeResult(0, CalcResultText(0, 0), render->coins);
+                    hud->ShowChallengeResult(0, CalcResultText(0, 0), car->GetDriver()->coins);
                     car->GetDriver()->ResetOnTimeout();
                 }
                 SaveResult(awards, won);

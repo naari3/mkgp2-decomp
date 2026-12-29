@@ -382,8 +382,7 @@ clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing
         clMnTaskManager *target = list.get();
         target->Add(clRsContinueTaskBT_Create(0), 0x28);
     } else {
-        clMnTaskManager *target = list.get();
-        target->Add(clRsContinueTask_Create(0), 0x28);
+        list.get()->Add(clRsContinueTask_Create(0), 0x28);
     }
 }
 

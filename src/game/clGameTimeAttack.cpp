@@ -564,8 +564,7 @@ int clGameTimeAttack::Update()
             }
             (g_taGhostCar)->ApplyInput(steer, accel, brake, started != 0);
             g_taGhostCar->FrameUpdate(0);
-            KartDriver *render = (g_taGhostCar)->GetDriver();
-            render->coins += coins;
+            ((g_taGhostCar)->GetDriver())->coins += coins;
         }
     }
     if (g_taItemUseCooldown != 0) {

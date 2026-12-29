@@ -615,8 +615,7 @@ void Effect_MagnetRing_DrawCb(DrawEffect *self) {
     float mag = Vec3_Magnitude(&toCamera);
     Vec3_Scale(1.0f / mag, &toCamera, &toCamera);
     Vec3_Add_DestFirst(&pos, &self->pos, &toCamera);
-    clDrawManager *mgr = teSingleton<clDrawManager>::GetInstance();
-    mgr->AddSorted_DepthRange((void (*)(void *))Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 
 /* Effect_MagnetRing_Draw (0x800B3C8C size:0x1AC): draws the ring model's three

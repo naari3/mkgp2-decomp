@@ -36,8 +36,7 @@ inline void clMnCardT01::StepSaveFade(clMenuInput *input) {
     }
 }
 static void UpdateKart(FlowPanel *kart) {
-    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-    kart->Update(input->dir != 0);
+    kart->Update(teSingleton<clMenuInput>::GetInstance()->dir != 0);
 }
 
 /* 1 when the card can be bought now: free play, or enough coins are in. */

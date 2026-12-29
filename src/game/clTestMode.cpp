@@ -2739,8 +2739,7 @@ int clTestMode::CardRW_ReadWriteTest_Page(int phase, int startCursor)
                     ++step;
                     tick = g_readWriteTestSteps[step].tick;
                     if (tick == 0) {
-                        BackupData *backup = data;
-                        backup->card = keptCard;
+                        data->card = keptCard;
                         Backup_PublishShadowCopy_Inline();
                         LeaveCardTest(CARDLINE_READ_WRITE);
                     }
@@ -2966,8 +2965,7 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
                 done = 0;
             }
             if (!HasFatalError() || done) {
-                BackupData *backup = data;
-                backup->card = keptCard;
+                data->card = keptCard;
                 Backup_PublishShadowCopy_Inline();
                 LeaveCardTest(CARDLINE_DATA_CHECK);
             }

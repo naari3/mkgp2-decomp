@@ -611,8 +611,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
         }
         e = FindSlot(ResourceTable_GetGroupKey(resId));
     }
-    SpriteNode *node = g_spriteList->Alloc();
-    int index = node->index;
+    int index = g_spriteList->Alloc()->index;
     SpriteHandle *h = &g_SpriteHandlePool[index];
     h->active = 1;
     h->type = type;

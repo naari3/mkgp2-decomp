@@ -63,8 +63,7 @@ float AutoDrive_CalcInput(KartDriver *kart, PathManager *path, float *outAccel, 
     if (kart == 0) {
         return 0.0f;
     }
-    PathEntry *entry = path->GetEntry(index);
-    int segment = entry->maxNode;
+    int segment = path->GetEntry(index)->maxNode;
     if (g_autoDriveLastSegment != -1 && segment != g_autoDriveLastSegment && g_autoDriveLookahead > 3) {
         g_autoDriveLookahead--;
     }

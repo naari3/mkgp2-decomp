@@ -95,8 +95,7 @@ void clDrawManager::SetMaxClipZ(float z) {
 void clDrawManager::Dispatch() {
     int i = bucketCount;
     while (i-- > 0) {
-        DrawBucket *bucket = &buckets[i];
-        bucket->Dispatch();
+        (&buckets[i])->Dispatch();
     }
 }
 

@@ -488,8 +488,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
     if (worldObj != 0) {
         Matrix44 m;
         float out[3][4];
-        KartMovement *src = this->src;
-        m.Set(src->matrixD8);
+        m.Set(this->src->matrixD8);
         m.m[3][1] += 4.0f;
         Mtx4x4_TransposeTo4x3(&m, out);
         PSMTXInverse(out, out);
