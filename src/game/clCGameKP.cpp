@@ -761,7 +761,7 @@ clCGameKP::clCGameKP() {
     lights = 0;
     g_raceCamera = 0;
     ProcessSystemTick(0);
-    cmd = new InputCmd(0x3C);
+    cmd = new InputCmd(60);
     GetRaceContextPtr()->ClearSlots();
     g_pcbSlotMode = 0;
     clItemBoxManager_GetOrCreate(0);
@@ -1241,7 +1241,7 @@ int clCGameKP::Update() {
                     if (shell.active->IsReady() && Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) &&
                         playerKart->AnimThrowShell()) {
                         StopRumble();
-                        SetRumbleMode(0, RUMBLE_FLICKER, 0x1E);
+                        SetRumbleMode(0, RUMBLE_FLICKER, 30);
                         SoundMgr_PlaySE(SE_ITEM_ATTACK);
                         blackShell->Launch();
                         busy = 1;

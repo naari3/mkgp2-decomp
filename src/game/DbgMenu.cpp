@@ -738,7 +738,7 @@ unsigned char clHidaka_test00::Update() {
     }
     int prev = g_dbgSprMng2TestResId;
     if (pad->IsPressed(INPUT_STEER_PLUS) || (pad->IsHeld(INPUT_STEER_PLUS) && pad->IsHeld(INPUT_DECIDE))) {
-        if (++g_dbgSprMng2TestResId >= 0x2B00) {
+        if (++g_dbgSprMng2TestResId >= RES_NAMCAM_PHOTO_0) {
             g_dbgSprMng2TestResId = 0;
         }
     } else if (pad->IsPressed(INPUT_STEER_MINUS) || (pad->IsHeld(INPUT_STEER_MINUS) && pad->IsHeld(INPUT_DECIDE))) {

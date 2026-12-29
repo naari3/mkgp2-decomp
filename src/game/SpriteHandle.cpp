@@ -40,7 +40,7 @@ extern ResourceSlot g_spriteResSlots[600];
 /*
  * 0x8011DC20..0x8011DF98: ResourceSlot, a loaded texture palette (TPL) with
  * one GXTexObj per texture, a GXTlutObj per CI texture and the TLUT slot it
- * was assigned. Ids from 0x2B00 up name display buffers instead of files.
+ * was assigned. Ids from RES_NAMCAM_PHOTO_0 up name display buffers instead of files.
  */
 extern unsigned char g_spriteCachedPosMode;
 extern unsigned char g_spriteCachedTevMode;
@@ -300,7 +300,7 @@ unsigned char ResCtrl::IsOnScreen() {
     float x;
     float y;
 
-    int id = 0x1B8C;
+    int id = RES_PLAIN_QUAD;
     if (mode != RESCTRL_TEV_COLOR) {
         id = resId;
     }
@@ -560,7 +560,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     int baseId = id;
     if (mode == RESCTRL_TEV_COLOR) {
         resId = RES_PLAIN_QUAD;
-        baseId = 0x1B8C;
+        baseId = RES_PLAIN_QUAD;
     }
     if (!IsValidResourceId(baseId)) {
         return 0;
@@ -1277,21 +1277,21 @@ ResourceSlot::ResourceSlot() {
     tlutNames = 0;
 }
 
-/* Loads resource id's texture palette (ids from 0x2B00 are display
+/* Loads resource id's texture palette (ids from RES_NAMCAM_PHOTO_0 up are display
  * buffers) and makes a GXTexObj, and a TLUT for colour-indexed ones, for
  * each texture in it. The two locals (buffer, entry) count in the inliner's
  * estimate: without one of them PreloadResource inlines this function, which
  * the target calls (docs/thread_tips.md, "Sprite handle TU"). */
 unsigned char ResourceSlot::Load(int id) {
     int group = ResourceTable_GetGroupKey(id);
-    if (id < 0x2B00) {
+    if (id < RES_NAMCAM_PHOTO_0) {
         const char *path = ResourceTable_GetFilePathPtr(id);
         if (!path) {
             return 0;
         }
         TEXLoadPalette_Retry(&palette, path);
     } else {
-        int buffer = id - 0x2B00;
+        int buffer = id - RES_NAMCAM_PHOTO_0;
         palette = DisplayBuffer_GetByIndex(buffer);
     }
     if (!palette) {
@@ -1357,7 +1357,7 @@ static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned in
 /* Releases the slot's palette (not a display buffer's) and its texture
  * objects and empties it. */
 void ResourceSlot::Release() {
-    if (palette && SpriteResId_Resolve(id) < 0x2B00) {
+    if (palette && SpriteResId_Resolve(id) < RES_NAMCAM_PHOTO_0) {
         TEXReleasePalette(&palette);
     }
     delete[] texObjs;

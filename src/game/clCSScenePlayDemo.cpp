@@ -126,9 +126,9 @@ DemoRace::DemoRace(int demo, int record) {
     SetReverseRoundFlag(demoEntries[demo].reverse);
     g_courseVariantIdx = demoEntries[demo].variant;
     g_roundIndex = ROUND_INDEX_FIRST;
-    g_roundItemChoices[0] = 0x3d;
-    g_roundItemChoices[1] = 0x2b;
-    g_roundItemChoices[2] = 0x32;
+    g_roundItemChoices[0] = ITEM_MIDORI_KOURA;
+    g_roundItemChoices[1] = ITEM_TERESA;
+    g_roundItemChoices[2] = ITEM_BANANA;
     recording = record;
     ProcessSystemTick(0);
     DebugPrintf("PLAYDEMO    logsize:%d\n", 43200);
