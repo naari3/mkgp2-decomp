@@ -140,8 +140,8 @@ their own line or above their block); every mark is its own reason.
      RsContinueTaskBT.cpp, clMnCardT01.cpp
    - vertex writes that do not go through the SDK inlines: G2DLoad.cpp
      (the other four matched 12-29, docs/thread_tips.md "Vertex writes")
-   - other forms: CollisionFile.cpp, ItemSelectChildSprite.cpp (3),
-     TextRenderer_Draw.cpp, clFlowBtPlease.cpp, clRsCard.cpp (2),
+   - other forms: ItemSelectChildSprite.cpp (3),
+     TextRenderer_Draw.cpp, clRsCard.cpp (2),
      clDNStartDino.cpp, clEzNamCam2.cpp, dnBress.cpp, DrawEffectKartFx.cpp,
      EnmyFaceEffect.cpp, LavaSplash.cpp (stand-ins; see above),
      kartmove/KartMovement.cpp, include/triforce/acsocket_staging.h,

@@ -130,10 +130,9 @@ static const short rankingResources[15] = {
     RES_CP_FACE_ROBO_WHITE
 };
 
-/* By cup and round length: [(cup - 1) * 2 + long round].
- * fakematch (flat index): natural: `rankingMirrorX[g_cupId - 1][g_longRoundFlag]`
- * on a [8][2] table, which changes the code, also through an inline
- * RankingX(cup, longRound) (12-29). */
+/* Two per cup, short and long round: [(cup - 1) * 2 + long round]. A flat
+ * table like the short and long names in CollisionFile.cpp; as [8][2] the code
+ * differs. */
 static const float rankingMirrorX[16] = {
     450.0f, 440.0f, /* cup 1 */
     445.0f, 440.0f, /* cup 2 */
