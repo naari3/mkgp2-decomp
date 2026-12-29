@@ -63,8 +63,7 @@ void Effect_WaterTip_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         self->vel.y -= 0.09f;
         if (self->work.timers[0] == 0) {
-            self->slot.alpha -= 0.2f;
-            if (self->slot.alpha < 0.0f) {
+            if (DrawEffect_FadeStep(self, 0.2f)) {
                 self->Free();
                 return;
             }
@@ -90,8 +89,7 @@ void Effect_WaterRing_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         self->scale += 0.1f;
         if (self->work.timers[0] == 0) {
-            self->slot.alpha -= 0.1f;
-            if (self->slot.alpha < 0.0f) {
+            if (DrawEffect_FadeStep(self, 0.1f)) {
                 self->Free();
                 return;
             }

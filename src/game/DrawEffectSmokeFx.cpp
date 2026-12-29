@@ -267,8 +267,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
         }
         break;
     case 2:
-        self->slot.alpha -= 0.02f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.02f)) {
             self->Free();
             break;
         }
@@ -367,13 +366,9 @@ void Effect_Heart_Update(DrawEffect *self) {
 
     self->work.turn.yaw = Angle_Wrap(DEG_TO_RAD(6.0f) + self->work.turn.yaw);
     if (self->work.timers[0] != 0) {
-        self->slot.alpha += 0.2f;
-        if (1.0f < self->slot.alpha) {
-            self->slot.alpha = 1.0f;
-        }
+        DrawEffect_FadeIn(self, 0.2f);
     } else {
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             self->Free();
             return;
         }
@@ -636,8 +631,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
         dirty = 1;
         break;
     case 3:
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             self->Free();
             return;
         }
@@ -682,8 +676,7 @@ void Effect_RakugakiInk_Update(DrawEffect *self) {
         }
         break;
     case 3:
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             DrawEffect_HideAndFree(self);
             return;
         }

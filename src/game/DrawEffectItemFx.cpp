@@ -259,8 +259,7 @@ void Effect_DossunPressPuff_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.timers[0] == 0) {
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             DrawEffect_HideAndFree(self);
             return;
         }
@@ -1135,8 +1134,7 @@ void Effect_TipFire_Update(DrawEffect *self) {
         break;
     }
     if (!self->work.timers[0]) {
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             self->Free();
             return;
         }
@@ -1320,8 +1318,7 @@ void Effect_BombRing_Update(DrawEffect *self) {
         break;
     }
     if (!self->work.timers[0]) {
-        self->slot.alpha -= 0.2f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.2f)) {
             self->Free();
             return;
         }

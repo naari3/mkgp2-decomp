@@ -485,8 +485,7 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
         self->state++;
     case 2:
         if (self->work.timers[0] == 0) {
-            self->slot.alpha -= 1.0f / self->work.scaledFade.fadeFrames;
-            if (self->slot.alpha < 0.0f) {
+            if (DrawEffect_FadeStep(self, 1.0f / self->work.scaledFade.fadeFrames)) {
                 DrawEffect_HideAndFree(self);
                 return;
             }
@@ -540,8 +539,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
     if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
         self->work.timers[0] == 0) {
         self->work.scaled.grow += 0.1f;
-        self->slot.alpha -= 0.1f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.1f)) {
             DrawEffect_HideAndFree(self);
             return;
         }
@@ -598,8 +596,7 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
 
     if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
         self->work.timers[0] == 0) {
-        self->slot.alpha -= 0.2f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.2f)) {
             DrawEffect_HideAndFree(self);
             return;
         }

@@ -204,8 +204,7 @@ void Effect_KlaxonWave_Update(DrawEffect *self) {
         break;
     }
     if (self->work.timers[0] == 0) {
-        self->slot.alpha -= 0.4f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.4f)) {
             self->Free();
             return;
         }
@@ -728,8 +727,7 @@ void Effect_ShellShard_Update(DrawEffect *self) {
         break;
     }
     if (!self->work.timers[0]) {
-        self->slot.alpha -= 0.03f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.03f)) {
             self->Free();
             return;
         }

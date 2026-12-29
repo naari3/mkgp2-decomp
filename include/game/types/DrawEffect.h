@@ -115,7 +115,6 @@ struct DrawEffect {
     void ReleaseSprayChildren(DrawEffectWork *group);
     int AnimDone();
     void ResetShadow();
-    int Expired(float decay);
     int GetDoneFlag();
     void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const DustCurve *curve, const Vec *globalPosition);
     void PlaceAtNozzle(ItemObject *self);

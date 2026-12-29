@@ -39,4 +39,19 @@ static inline void DrawEffect_HideAndFree(DrawEffect *e)
     e->Free();
 }
 
+/* Fades the slot out by `step`; 1 once it is gone. */
+static inline int DrawEffect_FadeStep(DrawEffect *e, float step)
+{
+    e->slot.alpha -= step;
+    if (e->slot.alpha < 0.0f) return 1;
+    return 0;
+}
+
+/* Fades the slot in by `step`, up to opaque. */
+static inline void DrawEffect_FadeIn(DrawEffect *e, float step)
+{
+    e->slot.alpha += step;
+    if (1.0f < e->slot.alpha) e->slot.alpha = 1.0f;
+}
+
 #endif /* GAME_DRAWEFFECTSLOTINLINE_H */
