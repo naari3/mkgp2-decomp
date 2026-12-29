@@ -1,9 +1,9 @@
 /*
  * clItemBox: item box objects, the manager's assets and the debris burst with
- * its responder, 0x8005D954..0x8005F5CC (GC/2.6). The .data at 0x803F9C60 holds the
- * compiler's member-function-pointer constants (&clItemBox::PopOut, ...): two
- * from the constructors, four from the step table initializer, which the
- * unit's __sinit copies into g_itemBoxStepTable.
+ * its responder, 0x8005D954..0x8005F5CC (GC/2.6). The .data at 0x803F9C60
+ * holds the compiler's member-function-pointer constants
+ * (&clItemBox::PopOut, ...): two from the constructors, four from the step
+ * table initializer, which the unit's __sinit copies into g_itemBoxStepTable.
  * Built with -inline deferred, which emits functions in reverse source order,
  * so the source runs from the asset functions down to TransitionToDebris, the
  * step functions and last the debris responder. The float pool
