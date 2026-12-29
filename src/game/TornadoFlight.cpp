@@ -112,7 +112,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
                                                                               0);
                     break;
                 }
-                sub->tornado.children[i]->common.u14.angle = 0.0f;
+                sub->tornado.children[i]->common.angle = 0.0f;
             }
         }
         self->sprite.alpha = 0.0f;
@@ -154,20 +154,20 @@ void Item_Tick_TornadoHold(ItemObject *self) {
         }
         switch (i) {
         case 0:
-            sub->tornado.children[i]->common.u14.angle = Angle_Wrap(
-                (DEG_TO_RAD(-4.0f)) + sub->tornado.children[i]->common.u14.angle);
+            sub->tornado.children[i]->common.angle = Angle_Wrap(
+                (DEG_TO_RAD(-4.0f)) + sub->tornado.children[i]->common.angle);
             break;
         case 1:
-            sub->tornado.children[i]->common.u14.angle = Angle_Wrap(
-                DEG_TO_RAD(8.0f) + sub->tornado.children[i]->common.u14.angle);
+            sub->tornado.children[i]->common.angle = Angle_Wrap(
+                DEG_TO_RAD(8.0f) + sub->tornado.children[i]->common.angle);
             break;
         case 2:
-            sub->tornado.children[i]->common.u14.angle = Angle_Wrap(
-                DEG_TO_RAD(12.0f) + sub->tornado.children[i]->common.u14.angle);
+            sub->tornado.children[i]->common.angle = Angle_Wrap(
+                DEG_TO_RAD(12.0f) + sub->tornado.children[i]->common.angle);
             break;
         }
         Matrix4_Identity(m);
-        Matrix4_PreMultiplyRotY(sub->tornado.children[i]->common.u14.angle, m, m);
+        Matrix4_PreMultiplyRotY(sub->tornado.children[i]->common.angle, m, m);
         Matrix4_Multiply(m, m, handMtx);
         sub->tornado.children[i]->sprite.SetMatrix(m);
         Mtx44_GetTranslation_ColMajor(&sub->tornado.children[i]->position, m);
@@ -453,12 +453,12 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_Stop(self);
-        sub->common.u14.tether = 0.0f;
+        sub->common.tether = 0.0f;
         sub->tornado.scaleStep = self->scale;
         self->step++;
         /* fall through */
     case TORNADO_SHRINK:
-        if (Item_AdvanceTetherToJoint13(sub->tornado.scaleStep, 0.0f, 0.0f, self, &sub->common.u14.tether) !=
+        if (Item_AdvanceTetherToJoint13(sub->tornado.scaleStep, 0.0f, 0.0f, self, &sub->common.tether) !=
             0) {
             self->sprite.alpha = 0.0f;
             sub->common.timers[0] = 0x78;

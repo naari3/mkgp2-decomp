@@ -145,7 +145,7 @@ static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     if (sub->timers[0] == 0) {
-        if (sub->u00.directHit != 0) {
+        if (sub->directHit != 0) {
             self->DispatchHit(0, &self->position, sub->target);
         }
         Item_Explode(self, sub);
@@ -203,8 +203,8 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+        sub->groundY = self->position.y - sub->groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
         sub->fx = DrawEffect_SpawnDirect(Effect_KillerFire_Init);
@@ -224,7 +224,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
         if (collision == ITEMCOLL_BLOCKED) {
             Item_SayBlocked(self, sub->driver);
         }
-        Item_EndHit(self, &sub->target, &sub->u00.directHit, collision);
+        Item_EndHit(self, &sub->target, &sub->directHit, collision);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
@@ -248,7 +248,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_StopAndReact(self, ITEM_REACT_WALL);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
         Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         return;
     }
@@ -269,7 +269,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         self->velocity.y = 0.0f;
         self->step++;
     case ITEM_STEP_RUN:
@@ -280,8 +280,8 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         return;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - sub->u14.groundY;
-        sub->u14.groundY = gy;
+        self->position.y += gy - sub->groundY;
+        sub->groundY = gy;
     }
     self->EaseScale(2.0f);
 }

@@ -152,8 +152,8 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             Item_HitOnWithShadow(self);
             self->sprite.SetAnim(0);
             self->sprite.SetSpeed(1.5f);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-            sub->u14.groundY = self->position.y - sub->u14.groundY;
+            ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+            sub->groundY = self->position.y - sub->groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             self->subStep++;
@@ -209,7 +209,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }
-        if (Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.groundY) == 0 && self->subStep == ITEM_CHASE_RUN) {
+        if (Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->groundY) == 0 && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
@@ -258,7 +258,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         Item_StartSpriteAnim(self, 2);
         sub->timers[0] = 1800;
         sub->timers[2] = 10;
-        sub->u14.blend = 0.0f;
+        sub->blend = 0.0f;
         SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position);
         self->step++;
     case TERESA_BOUND_LAUGH:
@@ -301,12 +301,12 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         Mtx44_GetTranslation_ColMajor(&trans, root);
         Vec3_Set(&target, 0.0f, 0.0f, -0.1f);
         Mtx44_TransformVec3(&target, root, target);
-        Float_StepUp(&sub->u14.blend, 0.05f, 1.0f);
-        if (sub->u14.blend == 1.0f) {
+        Float_StepUp(&sub->blend, 0.05f, 1.0f);
+        if (sub->blend == 1.0f) {
             Vec3_Copy(&self->position, &target);
         } else {
             Vec3_Subtract_DestFirst(&diff, &target, &self->position);
-            Vec3_Scale(sub->u14.blend, &diff, &diff);
+            Vec3_Scale(sub->blend, &diff, &diff);
             Vec3_Add_DestFirst(&self->position, &self->position, &diff);
         }
         self->rotation.y = AngleStepTowards_Shortest(
@@ -318,7 +318,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub) {
-    Item_ReturnToOwnerStopAnim(self, &sub->u14.tether, &sub->tetherScale, 1, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwnerStopAnim(self, &sub->tether, &sub->tetherScale, 1, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

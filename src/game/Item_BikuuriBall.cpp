@@ -193,7 +193,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(self, &sub->tether, &sub->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

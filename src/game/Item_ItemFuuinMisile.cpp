@@ -37,7 +37,7 @@
  * 300 frames, steering by ItemObject::HomingScanAndSteer
  * (Item_ItemFuuinMisile_HeldThrown). On a kart it bounces off it, delivers
  * the hit (the seal) when the rebound ends if it struck directly
- * (u00.directHit), then pops up and fades (Item_ItemFuuinMisile_HitRebound);
+ * (directHit), then pops up and fades (Item_ItemFuuinMisile_HitRebound);
  * pushed, it circles the pusher; an item, a wall, a fall or the end of its
  * time make it drop and fade (Item_TickFallFade). */
 static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
@@ -52,7 +52,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u18.tetherScale);
+        ItemObject_GetGroundTypeAt(self->position, &sub->tetherScale);
         Item_BeginFallFade(self, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
@@ -66,8 +66,8 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_FallUnlessTimeout(self, -0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - sub->u18.tetherScale;
-        sub->u18.tetherScale = gy;
+        self->position.y += gy - sub->tetherScale;
+        sub->tetherScale = gy;
     }
     self->EaseScale(0.6f);
 }
@@ -153,8 +153,8 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-            sub->u14.groundY = self->position.y - sub->u14.groundY;
+            ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+            sub->groundY = self->position.y - sub->groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             self->subStep++;
@@ -177,7 +177,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (hit == ITEMCOLL_HELD) {
                 Item_SayHeld(self, sub->driver);
             }
-            Item_EndHit(self, &sub->target, &sub->u00.directHit, hit);
+            Item_EndHit(self, &sub->target, &sub->directHit, hit);
             Item_ReactToKart(self, hit);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -210,7 +210,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY)) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY)) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
@@ -233,7 +233,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         if (sub->timers[0] == 0) {
-            if (sub->u00.directHit) {
+            if (sub->directHit) {
                 self->DispatchHit(0, &self->position, sub->target);
             }
             Vec pos = self->position;
@@ -272,7 +272,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_ItemFuuinMisile_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(self, &sub->tether, &sub->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

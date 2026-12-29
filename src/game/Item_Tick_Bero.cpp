@@ -16,7 +16,7 @@
 #include "game/ItemTicks.h"
 
 /* Yoshi's tongue (ITEM_BERO, yoshi_bero.dat). It waits on the kart; each use
- * (u00.directHit) plays the tongue animation from the head joint
+ * (used) plays the tongue animation from the head joint
  * (KARTJOINT_HEAD); a kart it catches meanwhile loses its item
  * (KartDriver::CancelItem) as a hit, which sets the user's itemResult. The
  * launch flag frees it. */
@@ -28,15 +28,15 @@ void Item_Tick_Bero(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_YOSHI_BERO);
         self->sprite.animated = 0;
         self->sprite.SetMatrixSourceEnabled(1);
-        w->u00.directHit = 0;
+        w->used = 0;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
-        if (w->u00.directHit) {
+        if (w->used) {
             Item_StartSpriteAnim(self, 2);
             self->sprite.animated = 1;
-            w->u00.directHit = 0;
+            w->used = 0;
         }
         if (self->sprite.animated) {
             if (self->sprite.frame == 10.0f) {

@@ -262,8 +262,8 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             Item_HitOnWithShadow(self);
             self->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[w->variant][0], JOBJ_HIDDEN, 0);
             self->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[w->variant][1], JOBJ_HIDDEN, 1);
-            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
-            w->u18.groundY = self->position.y - w->u18.groundY;
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
+            w->groundY = self->position.y - w->groundY;
             w->timers[2] = 0;
             if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
                 Item_StartSpriteAnim(self, 1);
@@ -372,7 +372,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             }
         }
         if (self->subStep == ITEM_STEP_SETUP || self->subStep == BANANA_SHOT_FLY) {
-            result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY);
+            result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->groundY);
             if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
                 self->rotation.x = Angle_Wrap(DEG_TO_RAD(90.0f) + Vec3_ToPitch(&self->velocity));
             } else {
@@ -433,7 +433,7 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
     float height;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY);
+        ItemObject_GetGroundTypeAt(item->position, &state->groundY);
         if (item->mode != ITEM_REACT_TIMEOUT) {
             state->timers[0] = 10;
         } else {
@@ -462,8 +462,8 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
     }
     if (item->mode != ITEM_REACT_TIMEOUT) {
         if (ItemObject_GetGroundTypeAt(item->position, &height)) {
-            item->position.y += height - state->u14.groundY;
-            state->u14.groundY = height;
+            item->position.y += height - state->groundY;
+            state->groundY = height;
         }
         item->velocity.y += -0.1f;
         if (item->mode == ITEM_REACT_ITEM_HIT) {
@@ -541,7 +541,7 @@ void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state) {
-    Item_ReturnToOwner(item, &state->height, &state->u18.lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(item, &state->height, &state->lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

@@ -14,7 +14,7 @@ struct TeresaWork {
         float groundY;  /* thrown: height above the ground */
         float blend;    /* tracking: approach to the target joint, 0..1 */
         float tether;   /* returning to the owner */
-    } u14;
+    };
     /* 0x018 */ float tetherScale;
     /* 0x01C */ unsigned char pad_01C[0x18];
     /* 0x034 */ Vec anchor;  /* launch point / offset from the orbited item */

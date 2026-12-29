@@ -158,8 +158,8 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+        sub->groundY = self->position.y - sub->groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
         self->subStep++;
@@ -223,7 +223,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
         Item_HitOff(self);
         Item_Finish(self);
         return;
@@ -243,7 +243,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_Stop(self);
-        sub->u14.angle = 0.0f;
+        sub->angle = 0.0f;
         sub->timers[0] = 600;
         sub->timers[1] = 3;
         sub->timers[2] = 60;
@@ -272,11 +272,11 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    Angle_TurnBy(sub->u14.angle, 5.0f);
-    v.x = 10.0f * cosf(sub->u14.angle);
-    float t = sinf(2.0f * sub->u14.angle);
+    Angle_TurnBy(sub->angle, 5.0f);
+    v.x = 10.0f * cosf(sub->angle);
+    float t = sinf(2.0f * sub->angle);
     v.y = 5.0f * t + 5.0f;
-    v.z = 10.0f * sinf(sub->u14.angle);
+    v.z = 10.0f * sinf(sub->angle);
     KartDriver_ReadMatrix(m, sub->target);
     Mtx44_TransformVec3(&self->position, m, v);
     self->EaseScale(2.0f);
@@ -306,5 +306,5 @@ static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Out of time: settles on the ground and fades. */
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
-    Item_DropAndFade(self, &sub->u14.groundY, 2.0f, 7.0f);
+    Item_DropAndFade(self, &sub->groundY, 2.0f, 7.0f);
 }

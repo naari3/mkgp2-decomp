@@ -26,12 +26,12 @@ struct HarisenbonWork {
     /* 0x018 */ union {
         float height;  /* flying: height above the ground */
         float tetherScale;  /* pulled back to the kart */
-    } u18;
+    };
     /* 0x01C */ unsigned char pad_01C[0x18];
     /* 0x034 */ union {
         Vec anchor;  /* the hand joint / launch point, then the planted offset */
         Vec vel;  /* bound: rebound velocity */
-    } u34;
+    };
     /* 0x040 */ Vec offset;  /* bound: position in the kart's frame */
     /* 0x04C */ struct DrawEffect *smoke;
     /* 0x050 */ unsigned char pad_050[0xC];

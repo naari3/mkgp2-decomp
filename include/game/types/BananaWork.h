@@ -29,7 +29,7 @@ struct BananaWork {
     /* 0x018 */ union {
         float groundY;
         float lift;
-    } u18;
+    };
     /* 0x01C */ unsigned char pad_01C[0x18];
     /* 0x034 */ Vec delta;   /* offset from the kart it orbits or sticks to */
     /* 0x040 */ Vec offset;  /* stuck on a kart: rebound offset */

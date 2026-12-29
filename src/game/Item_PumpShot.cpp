@@ -454,8 +454,8 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
         Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, speedCap, 0.0f);
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+        sub->groundY = self->position.y - sub->groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
         self->step++;
@@ -518,7 +518,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
-    if (Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) == 0) {
+    if (Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->groundY) == 0) {
         Item_HitOff(self);
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
@@ -595,5 +595,5 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Time is up: drops to the ground and fades. */
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
-    Item_DropAndFade(self, &sub->u14.groundY, 3.0f, 15.0f);
+    Item_DropAndFade(self, &sub->groundY, 3.0f, 15.0f);
 }

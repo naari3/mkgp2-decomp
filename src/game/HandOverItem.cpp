@@ -126,7 +126,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             } else {
                 sub->timers[0] = 600;
             }
-            sub->u14.angle = DEG_TO_RAD(-90.0f);
+            sub->angle = DEG_TO_RAD(-90.0f);
             sub->blend = 0.0f;
             for (int i = 0; i < 0x100; i++) {
                 ItemObject *it = &g_itemObjectManager.slots[i];
@@ -159,12 +159,12 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             Item_StartSpriteAnim(self, 2);
         }
         Float_StepUp(&sub->blend, 1.0f / 15.0f, 1.0f);
-        Angle_TurnBy(sub->u14.angle, 2.0f);
+        Angle_TurnBy(sub->angle, 2.0f);
         Vec dir = { 0.0f, 7.0f, 10.0f };
-        Vec2_RotateY(&dir, &dir, DEG_TO_RAD(45.0f) * sinf(sub->u14.angle));
+        Vec2_RotateY(&dir, &dir, DEG_TO_RAD(45.0f) * sinf(sub->angle));
         Vec3_Lerp(&sub->offset, dir, sub->offset, sub->blend);
         Mtx44_TransformVec3(&self->position, m, sub->offset);
-        y = Angle_Wrap(DEG_TO_RAD(45.0f) * sinf(sub->u14.angle) + Mtx44_GetYawOfPosZ(m) + DEG_TO_RAD(180.0f));
+        y = Angle_Wrap(DEG_TO_RAD(45.0f) * sinf(sub->angle) + Mtx44_GetYawOfPosZ(m) + DEG_TO_RAD(180.0f));
         self->rotation.y = Angle_Wrap(Blend(self->rotation.y, y, sub->blend));
         self->scale = 1.5f * sub->driver->GetItemSizeFactor();
         Item_HideInFirstPerson(self, sub->driver);
@@ -189,13 +189,13 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             switch (self->mode) {
             case ITEM_STEP_SETUP:
                 Item_StartSpriteAnim(self, 2);
-                sub->u14.angle = 0.0f;
+                sub->angle = 0.0f;
                 self->mode++;
             case ITEM_STEP_RUN:
-                Vec3_Lerp(&self->position, pa, self->position, sub->u14.angle);
-                sub->u14.angle += 0.05f;
-                if (1.0f < sub->u14.angle) {
-                    sub->u14.angle = 1.0f;
+                Vec3_Lerp(&self->position, pa, self->position, sub->angle);
+                sub->angle += 0.05f;
+                if (1.0f < sub->angle) {
+                    sub->angle = 1.0f;
                     sub->takerState = sub->target->CancelItem();
                     self->DispatchHit(0, &self->position, sub->target);
                     SoundMgr_PlaySE_Positional(SE_HAND_OVER, self->position);
@@ -222,14 +222,14 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         case HANDOVER_BRING_BACK:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                sub->u14.angle = 0.0f;
+                sub->angle = 0.0f;
                 self->mode++;
             case ITEM_STEP_RUN:
-                Vec3_Lerp(&self->position, pb, self->position, sub->u14.angle);
-                sub->u14.angle += 0.05f;
-                if (1.0f < sub->u14.angle) {
+                Vec3_Lerp(&self->position, pb, self->position, sub->angle);
+                sub->angle += 0.05f;
+                if (1.0f < sub->angle) {
                     sub->driver->GrantItemIfBounded(sub->takerState, 0);
-                    sub->u14.angle = 1.0f;
+                    sub->angle = 1.0f;
                     self->subStep++;
                     self->mode = ITEM_STEP_SETUP;
                 }

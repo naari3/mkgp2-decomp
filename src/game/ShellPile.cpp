@@ -178,7 +178,7 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     for (int i = 0; i < cfg->count; i++) {
         ItemObject *e = ItemObject_AllocFromPool(Item_ShellPilePiece_Tick);
         if (e != 0) {
-            e->common.u00.kind = item->kind;
+            e->common.kind = item->kind;
             e->variant = (unsigned char)i;
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotX(DEG_TO_RAD(cfg->pieces[i].rotX), m, m);
@@ -224,7 +224,7 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        switch (w->u00.kind) {
+        switch (w->kind) {
         case ITEM_TARU:
             cfg = &sPile37;
             break;
@@ -254,8 +254,8 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
         self->sprite.SetJointVisibilityByName(cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);
         self->sprite.SetMatrixSourceEnabled(1);
         Vec2_RotateY(&self->velocity, &self->velocity, Rand_Angle(-15.0f, 15.0f));
-        w->u14.spin = Vec3_Magnitude(&self->velocity);
-        w->u18.angle = Vec3_ToYaw(&self->velocity);
+        w->spin = Vec3_Magnitude(&self->velocity);
+        w->heading = Vec3_ToYaw(&self->velocity);
         Vec3_Scale(0.2f * Rand_RangeFloat(0.7f, 1.3f), &self->velocity, &self->velocity);
         self->velocity.y = Math_FAbs(self->velocity.y);
         w->timers[0] = 30;
@@ -268,7 +268,7 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
     }
 
     Item_HideInFirstPerson(self, w->target);
-    self->velocity.y -= 0.01f * w->u14.spin;
+    self->velocity.y -= 0.01f * w->spin;
     if (w->timers[0] == 0) {
         if (Item_FadeStep(self, 0.05f)) {
             self->FreeToPool();
@@ -286,9 +286,9 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
     Mtx44_GetTranslation_ColMajor(&self->position, m);
     Vec3_Scale(-1.0f, &half, &self->position);
     Mtx44_Translate(m, m, half);
-    Matrix4_PreMultiplyRotY(-w->u18.angle, m, m);
-    Matrix4_PreMultiplyRotX(DEG_TO_RAD(0.3f) * w->u14.spin, m, m);
-    Matrix4_PreMultiplyRotY(w->u18.angle, m, m);
+    Matrix4_PreMultiplyRotY(-w->heading, m, m);
+    Matrix4_PreMultiplyRotX(DEG_TO_RAD(0.3f) * w->spin, m, m);
+    Matrix4_PreMultiplyRotY(w->heading, m, m);
     Mtx44_Translate(m, m, self->position);
     self->sprite.SetMatrix(m);
     ItemObject_TickTimers(w->timers);

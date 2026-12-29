@@ -55,7 +55,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[1] = 10;
         } else {
@@ -76,8 +76,8 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_FallUnlessTimeout(self, -0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - sub->u14.groundY;
-        sub->u14.groundY = gy;
+        self->position.y += gy - sub->groundY;
+        sub->groundY = gy;
     }
     Angle_TurnBy(self->rotation.y, 20.0f);
     self->EaseScale(5.0f);
@@ -94,7 +94,7 @@ void Item_Tick_PetitMonster(ItemObject *self) {
         self->hitState = ITEMHIT_OFF;
         self->rotation.y = 0.0f;
         sub->timers[0] = 0;
-        sub->u00.directHit = 0;
+        sub->blinking = 0;
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_PetitMonster_HeldThrown(self, sub);
@@ -129,8 +129,8 @@ void Item_Tick_PetitMonster(ItemObject *self) {
         return;
     }
     if (sub->timers[0] == 0) {
-        sub->u00.directHit ^= 1;
-        if (sub->u00.directHit) {
+        sub->blinking ^= 1;
+        if (sub->blinking) {
             self->sprite.SetJointVisibilityByName("item_eye1_joint", JOBJ_HIDDEN, 0);
             self->sprite.SetJointVisibilityByName("item_eye2_joint", JOBJ_HIDDEN, 1);
         } else {
@@ -180,8 +180,8 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-            sub->u14.groundY = self->position.y - sub->u14.groundY;
+            ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+            sub->groundY = self->position.y - sub->groundY;
             sub->timers[1] = 300;
             sub->timers[2] = 0;
             self->subStep++;
@@ -201,9 +201,9 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             }
             Item_HitOffKeepTarget(self, &sub->target);
             if (hit == ITEMCOLL_HIT) {
-                sub->directHit = 1;
+                sub->reboundHit = 1;
             } else {
-                sub->directHit = 0;
+                sub->reboundHit = 0;
             }
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
@@ -239,7 +239,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY)) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY)) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
@@ -262,7 +262,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         if (sub->timers[1] == 0) {
-            if (sub->directHit) {
+            if (sub->reboundHit) {
                 self->DispatchHit(0, 0, sub->target);
             }
             Vec pos = self->position;
@@ -299,7 +299,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.0f, DEG_TO_RAD(20.0f));
+    Item_ReturnToOwner(self, &sub->tether, &sub->tetherScale, 0.0f, DEG_TO_RAD(20.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

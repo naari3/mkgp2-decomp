@@ -241,7 +241,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
             w->bounces = 8;
             w->timers[0] = 300;
             w->timers[1] = 0;
@@ -347,8 +347,8 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->position.y -= self->velocity.y;
             if (self->AdvanceFallingDrop(0.6f, &landed, &gy)) {
                 self->position.y += self->velocity.y;
-                self->position.y += gy - w->u18.groundY;
-                w->u18.groundY = gy;
+                self->position.y += gy - w->groundY;
+                w->groundY = gy;
                 if (self->position.y < 0.6f * self->scale + gy) {
                     self->position.y = 0.6f * self->scale + gy;
                     self->velocity.y = 4.0f;
@@ -383,7 +383,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
+        ItemObject_GetGroundTypeAt(self->position, &w->groundY);
         Item_SetFadeDelay(self, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
@@ -398,8 +398,8 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
     self->position.y -= self->velocity.y;
     if (self->AdvanceFallingDrop(0.6f, &landed, &gy)) {
         self->position.y += self->velocity.y;
-        self->position.y += gy - w->u18.groundY;
-        w->u18.groundY = gy;
+        self->position.y += gy - w->groundY;
+        w->groundY = gy;
         if (self->position.y < 0.6f * self->scale + gy) {
             self->position.y = 0.6f * self->scale + gy;
             self->velocity.y = 4.0f;
@@ -414,7 +414,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w) {
-    Item_ReturnToOwner(self, &w->u18.groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(self, &w->groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart: sparks and circles it for 30 frames. */

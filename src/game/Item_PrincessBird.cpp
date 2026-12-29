@@ -139,8 +139,8 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 0);
             Item_StartSpriteAnim(self, 0);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-            sub->u14.groundY = self->position.y - sub->u14.groundY;
+            ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+            sub->groundY = self->position.y - sub->groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position);
@@ -169,7 +169,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (hit == ITEMCOLL_HELD) {
                 Item_SayHeld(self, sub->driver);
             }
-            Item_EndHit(self, &sub->target, &sub->u00.directHit, hit);
+            Item_EndHit(self, &sub->target, &sub->directHit, hit);
             Item_ReactToKart(self, hit);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -202,7 +202,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) && self->subStep == ITEM_CHASE_RUN) {
+        if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->groundY) && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
@@ -234,7 +234,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
         if (sub->timers[0] == 0) {
-            if (sub->u00.directHit) {
+            if (sub->directHit) {
                 self->DispatchHit(0, 0, sub->target);
             }
             Vec3_Copy(&self->velocity, &sub->anchor);
@@ -273,7 +273,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwnerAnimFirst(self, &sub->u14.tether, &sub->u18.tetherScale, 1, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    Item_ReturnToOwnerAnimFirst(self, &sub->tether, &sub->tetherScale, 1, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

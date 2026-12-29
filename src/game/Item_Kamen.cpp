@@ -165,11 +165,11 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+        sub->groundY = self->position.y - sub->groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
-        sub->u18.angle = 0.0f;
+        sub->phase = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
@@ -220,14 +220,14 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
-    self->position.y -= 1.5f * sinf(sub->u18.angle);
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
+    self->position.y -= 1.5f * sinf(sub->phase);
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
         Item_HitOff(self);
         Item_Finish(self);
         return;
     }
-    Angle_TurnBy(sub->u18.angle, 15.0f);
-    self->position.y += 1.5f * sinf(sub->u18.angle);
+    Angle_TurnBy(sub->phase, 15.0f);
+    self->position.y += 1.5f * sinf(sub->phase);
     if (sub->timers[0] != 0) {
         return;
     }
@@ -266,24 +266,24 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_Stop(self);
-        sub->u14.t = 0.0f;
+        sub->t = 0.0f;
         KartDriver_ReadMatrix(kartMtx, sub->target);
         Mtx44_Inverse_GaussJordan(kartMtx, kartMtx);
         Mtx44_TransformVec3(&sub->anchor, kartMtx, self->position);
         self->step++;
     case KAMEN_MOVE_IN:
-        sub->u14.t += 0.1f;
+        sub->t += 0.1f;
         startDist = sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
         targetDist = sqrtf(target.x * target.x + target.z * target.z);
-        dist = BlendTo(targetDist, startDist, sub->u14.t);
+        dist = BlendTo(targetDist, startDist, sub->t);
         sub->anchor.x = dist * (sub->anchor.x / startDist);
         sub->anchor.z = dist * (sub->anchor.z / startDist);
         startYaw = Vec3_ToYaw(&sub->anchor);
         targetYaw = Vec3_ToYaw(&target);
-        Vec2_RotateY(&sub->anchor, &sub->anchor, BlendTo(targetYaw, startYaw, sub->u14.t) - startYaw);
-        sub->anchor.y = BlendTo(target.y, sub->anchor.y, sub->u14.t);
-        if (1.0f < sub->u14.t) {
-            sub->u14.t = 1.0f;
+        Vec2_RotateY(&sub->anchor, &sub->anchor, BlendTo(targetYaw, startYaw, sub->t) - startYaw);
+        sub->anchor.y = BlendTo(target.y, sub->anchor.y, sub->t);
+        if (1.0f < sub->t) {
+            sub->t = 1.0f;
             Vec3_Copy(&sub->anchor, &target);
             sub->timers[0] = 20;
             self->sprite.SetAnim(9);
@@ -339,5 +339,5 @@ static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Out of time: drops to the ground and fades. */
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
-    Item_DropAndFade(self, &sub->u14.groundY, 2.0f, 7.0f);
+    Item_DropAndFade(self, &sub->groundY, 2.0f, 7.0f);
 }

@@ -47,14 +47,14 @@ static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub
 static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub);
 
 /* The egg cracks open. On a direct kart hit it hits the kart, and by
- * u00.directHit holds nothing (0), lets out a Boo (1, ITEM_TERESA) or
+ * contents holds nothing (0), lets out a Boo (1, ITEM_TERESA) or
  * blows up (2, ITEM_BOMB_EXPLOSION). */
 static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *e;
 
-    if (self->mode == ITEM_REACT_HIT_KART && sub->directHit != 0) {
+    if (self->mode == ITEM_REACT_HIT_KART && sub->reboundHit != 0) {
         self->DispatchHit(0, &self->position, sub->target);
-        switch (sub->u00.directHit) {
+        switch (sub->contents) {
         case 0:
             self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
             break;
@@ -97,15 +97,15 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
         {
-            /* What the egg holds (u00.directHit, Item_ResolveHit): 0 only
+            /* What the egg holds (contents, Item_ResolveHit): 0 only
              * the hit, 1 a teresa, 2 an explosion. In versus mode the fixed
              * sequence, in turn, else at random. */
             unsigned char tbl[9] = { 0, 2, 1, 2, 0, 1, 2, 0, 1 };
 
             if (g_gameMode == GAMEMODE_VS) {
-                sub->u00.directHit = tbl[g_tamagoPickCursor++ % 9];
+                sub->contents = tbl[g_tamagoPickCursor++ % 9];
             } else {
-                sub->u00.directHit = Rand_RangeIntMax(15) % 3;
+                sub->contents = Rand_RangeIntMax(15) % 3;
             }
         }
         Item_SetState(self, ITEM_STATE_ACTIVE);
@@ -214,9 +214,9 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             }
             Item_HitOffKeepTarget(self, &sub->target);
             if (hit == ITEMCOLL_HIT) {
-                sub->directHit = 1;
+                sub->reboundHit = 1;
             } else {
-                sub->directHit = 0;
+                sub->reboundHit = 0;
             }
             Item_ReactToKart(self, hit);
             return;
@@ -282,7 +282,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(self, &sub->tether, &sub->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

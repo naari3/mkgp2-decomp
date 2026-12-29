@@ -15,7 +15,7 @@ struct HeldPropWork {
     /* 0x014 */ union {
         float fade;  /* 0x16..0x1D: fade-in alpha, 0..1 */
         float spin;  /* ITEM_REIKONKA: yaw added to the hand pose */
-    } u14;
+    };
     /* 0x018 */ float phase;  /* ITEM_KYODAIKA_KINOKO: pulse frame, ITEM_TOUMEI_KINOKO: flicker angle */
     /* 0x01C */ unsigned char pad_01C[0x30];
     /* 0x04C */ struct DrawEffect *fx;  /* DrawEffect driven from a named joint */

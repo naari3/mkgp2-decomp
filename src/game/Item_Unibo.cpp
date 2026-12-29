@@ -69,12 +69,12 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         self->sprite.castShadow = 1;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        w->u14.t = 0.0f;
+        w->t = 0.0f;
         {
             /* The starting yaw of each of the three spiny balls. */
             float tbl[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
 
-            w->u18.angle = tbl[self->variant];
+            w->phase = tbl[self->variant];
         }
         w->timers[0] = 600;
         w->timers[1] = 0;
@@ -115,14 +115,14 @@ void Item_Tick_UniboAttached(ItemObject *self) {
             return;
         }
     }
-    Float_StepUp(&w->u14.t, 0.05f, 1.0f);
-    Angle_TurnBy(w->u18.angle, -5.0f);
-    Vec3_Set(&self->position, 0.0f, 5.0f, 10.0f * w->u14.t);
-    Vec2_RotateY(&self->position, &self->position, w->u18.angle);
+    Float_StepUp(&w->t, 0.05f, 1.0f);
+    Angle_TurnBy(w->phase, -5.0f);
+    Vec3_Set(&self->position, 0.0f, 5.0f, 10.0f * w->t);
+    Vec2_RotateY(&self->position, &self->position, w->phase);
     KartDriver_ReadMatrix(m, w->driver);
     Mtx44_TransformVec3(&self->position, m, self->position);
     Angle_TurnBy(self->rotation.y, -10.0f);
-    self->scale = 0.8f * w->u14.t;
+    self->scale = 0.8f * w->t;
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }

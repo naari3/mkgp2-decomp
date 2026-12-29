@@ -19,11 +19,11 @@ struct SealMissileWork {
         float height;  /* flying: height above the ground */
         float groundY;  /* falling off */
         float tether;  /* pulled back to the kart */
-    } u14;
+    };
     /* 0x018 */ union {
         float rollVel;  /* clamped on */
         float tetherScale;  /* pulled back to the kart */
-    } u18;
+    };
     /* 0x01C */ unsigned char pad_01C[0x14];
     /* 0x030 */ int seCh;
     /* 0x034 */ Vec anchor;

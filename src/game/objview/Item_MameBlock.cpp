@@ -147,8 +147,8 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_STEP_SETUP:
         self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
-        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY);
-        state->u14.groundY = self->position.y - state->u14.groundY;
+        ItemObject_GetGroundTypeAt(self->position, &state->groundY);
+        state->groundY = self->position.y - state->groundY;
         state->timers[0] = 300;
         state->timers[1] = 0;
         self->subStep++;
@@ -187,7 +187,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
-    if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY)) {
+    if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->groundY)) {
         Item_HitOff(self);
         self->sprite.animated = 0;
         Item_SetState(self, ITEM_STATE_DONE);
@@ -221,17 +221,17 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_Stop(self);
-        state->u00.count = 3;
+        state->count = 3;
         Item_NextStep(self);
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case MAME_DROP:
             break;
         case ITEM_STEP_SETUP:
-            state->u14.t = 0.0f;
-            state->u18.lift = 11.0f;
+            state->t = 0.0f;
+            state->lift = 11.0f;
             state->timers[0] = 20;
-            state->u1C.gravity = 0.0f;
+            state->gravity = 0.0f;
             self->subStep++;
         case MAME_HOVER:
             if (state->timers[0] == 0) {
@@ -239,19 +239,19 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             }
             break;
         }
-        Float_StepUp(&state->u14.t, 0.2f, 1.0f);
+        Float_StepUp(&state->t, 0.2f, 1.0f);
         if (state->timers[0] == 0) {
-            state->u1C.gravity += -0.1f;
+            state->gravity += -0.1f;
         }
-        state->u18.lift += state->u1C.gravity;
-        if (state->u18.lift <= 0.0f) {
-            state->u18.lift = 0.0f;
+        state->lift += state->gravity;
+        if (state->lift <= 0.0f) {
+            state->lift = 0.0f;
         }
         KartDriver_GetJointPosition(&joint, state->target, KARTJOINT_HEAD);
         joint.y +=
-            self->scale + (state->u18.lift + kMameBlockCharacterLift[state->target->GetCharaIndex()]);
-        Vec3_Lerp(&self->position, joint, self->position, state->u14.t);
-        if (state->u18.lift <= 0.0f) {
+            self->scale + (state->lift + kMameBlockCharacterLift[state->target->GetCharaIndex()]);
+        Vec3_Lerp(&self->position, joint, self->position, state->t);
+        if (state->lift <= 0.0f) {
             int result = state->target->GetItemCollision();
             self->ApplyEffectToTarget(state->target, result);
             switch (result) {
@@ -276,19 +276,19 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 break;
             case ITEMCOLL_NO_HIT:
                 Item_SetStep(self, MAME_FALL_OFF);
-                state->u00.count = 1;
-                state->u14.vy = state->u1C.gravity;
+                state->count = 1;
+                state->vy = state->gravity;
                 Vec3_Subtract_DestFirst(&state->anchor, &self->position, &root);
                 return;
             }
-            if (state->u00.count != 0) {
-                state->u00.count--;
+            if (state->count != 0) {
+                state->count--;
             }
-            if (state->u00.count != 0) {
+            if (state->count != 0) {
                 self->subStep = ITEM_STEP_SETUP;
             } else {
                 Item_SetStep(self, MAME_FALL_OFF);
-                state->u00.count = 0;
+                state->count = 0;
                 Vec3_Subtract_DestFirst(&state->anchor, &self->position, &root);
                 return;
             }
@@ -297,8 +297,8 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     case MAME_FALL_OFF:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            if (state->u00.count == 0) {
-                state->u14.vy = 2.0f;
+            if (state->count == 0) {
+                state->vy = 2.0f;
             }
             state->timers[0] = 10;
             self->subStep++;
@@ -313,8 +313,8 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 return;
             }
         }
-        state->u14.vy += -0.1f;
-        state->anchor.y += state->u14.vy;
+        state->vy += -0.1f;
+        state->anchor.y += state->vy;
         Vec3_Add_DestFirst(&self->position, &root, &state->anchor);
         break;
     }
@@ -366,12 +366,12 @@ static void Orbit(ItemObject *self, ItemWorkCommon *state) {
 static void Drop(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY);
-        state->u14.groundY = self->position.y - state->u14.groundY;
+        ItemObject_GetGroundTypeAt(self->position, &state->groundY);
+        state->groundY = self->position.y - state->groundY;
         self->step++;
     case ITEM_STEP_RUN:
         self->EaseScale(2.0f);
-        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY);
+        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->groundY);
         if (Item_FadeStep(self, 0.1f)) {
             self->sprite.animated = 0;
             Item_SetState(self, ITEM_STATE_DONE);

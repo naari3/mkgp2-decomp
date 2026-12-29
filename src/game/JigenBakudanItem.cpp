@@ -123,7 +123,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
         case ITEM_REACT_FELL: Item_JigenBakudan_OnImpact(item, context); break;
         case ITEM_REACT_TIMEOUT: Item_JigenBakudan_OnImpact(item, context); break;
         case ITEM_REACT_HIT_KART:
-            if (!context->u00.impactReady) Item_JigenBakudan_OnHitFlush(item, context);
+            if (!context->attached) Item_JigenBakudan_OnHitFlush(item, context);
             else if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG)
                 Item_JigenBakudan_OnImpact(item, context);
             else Item_JigenBakudan_OnHitFlush(item, context);
@@ -308,8 +308,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);
             Item_StartSpriteAnim(item, 5);
-            ItemObject_GetGroundTypeAt(item->position, &context->u14.t);
-            context->u14.t = item->position.y - context->u14.t;
+            ItemObject_GetGroundTypeAt(item->position, &context->t);
+            context->t = item->position.y - context->t;
             context->timers[0] = 0;
             context->timers[1] = 300;
             context->timers[2] = 0;
@@ -356,7 +356,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             Recover(item, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &context->u14.t)) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &context->t)) {
             Item_HitOff(item);
             Recover(item, ITEM_REACT_FELL);
             return;
@@ -386,8 +386,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         case ITEM_STEP_SETUP: {
             Item_Stop(item);
             Item_StartSpriteAnim(item, 1);
-            context->u14.t = 0.0f;
-            context->u00.attached = 0;
+            context->t = 0.0f;
+            context->attached = 0;
             Vec initialPosition;
             KartDriver_GetJointPosition(&initialPosition, context->target, KARTJOINT_HEAD);
             float radius = radii[context->target->GetCharaIndex()].y;
@@ -414,20 +414,20 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             case ITEM_HANDLE_KIN: item->EaseScale(0.5f * context->target->GetItemSizeFactor()); break;
             case ITEM_MEMAI_KIN: item->EaseScale(0.5f * context->target->GetItemSizeFactor()); break;
             }
-            if (item->sprite.anim == 1) context->u14.t += 1.0f / 60.0f;
-            else context->u14.t += 1.0f / 30.0f;
-            if (1.0f < context->u14.t) context->u14.t = 1.0f;
+            if (item->sprite.anim == 1) context->t += 1.0f / 60.0f;
+            else context->t += 1.0f / 30.0f;
+            if (1.0f < context->t) context->t = 1.0f;
             Vec targetPosition;
             KartDriver_GetJointPosition(&targetPosition, context->target, KARTJOINT_HEAD);
             float radius = radii[context->target->GetCharaIndex()].y;
             float ownerScale = context->driver->GetItemSizeFactor();
             targetPosition.y += ownerScale * radius;
             Vec scaledOffset;
-            Vec3_Scale(1.0f - context->u14.t, &scaledOffset, &context->anchor);
+            Vec3_Scale(1.0f - context->t, &scaledOffset, &context->anchor);
             Vec3_Add_DestFirst(&item->position, &targetPosition, &scaledOffset);
             float targetValue;
             float progress;
-            if (0.9f < (progress = context->u14.t)) {
+            if (0.9f < (progress = context->t)) {
                 switch (item->kind) {
                 case ITEM_JIGEN_BAKUDAN_SMALL: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
                 case ITEM_JIGEN_BAKUDAN_BIG: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
@@ -442,20 +442,20 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 progress = progress * item->rotation.y + yaw;
                 item->rotation.y = Angle_Wrap(progress);
             }
-            if (context->u14.t == 1.0f) {
+            if (context->t == 1.0f) {
                 if (context->target->IsFirstPersonViewer()) item->sprite.animated = 0;
                 else item->sprite.animated = 1;
             } else item->sprite.animated = 1;
-            if (context->u14.t == 1.0f) {
-                if (context->u00.attached == 0) {
-                    context->u00.attached = 1;
+            if (context->t == 1.0f) {
+                if (context->attached == 0) {
+                    context->attached = 1;
                     item->KnockOffStuckOnTarget(context->target);
                 }
                 if (context->launch != 0) {
                     context->launch = 0;
                     ClearStuck(item, context->target->itemBus);
                     Recover(item, ITEM_REACT_HIT_KART);
-                    context->u00.attached = 1;
+                    context->attached = 1;
                     return;
                 }
                 ItemEffectBus *bus = context->target->itemBus;
@@ -480,7 +480,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                     }
                     ClearStuck(item, context->target->itemBus);
                     Recover(item, ITEM_REACT_HIT_KART);
-                    context->u00.attached = 0;
+                    context->attached = 0;
                     return;
                 }
                 KartDriver *nextTarget = context->target->itemBus->nextTarget;
@@ -490,8 +490,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                     if (item->kind == ITEM_HANDLE_KIN) previousBus->ClearMask(ITEMFX_HANDLE_KIN);
                     previousBus->ClearMask(ITEMFX_KIN_STUCK);
                     context->target = nextTarget;
-                    context->u14.t = 0.0f;
-                    context->u00.attached = 0;
+                    context->t = 0.0f;
+                    context->attached = 0;
                     Vec newPosition;
                     KartDriver_GetJointPosition(&newPosition, context->target, KARTJOINT_HEAD);
                     targetValue = radii[context->target->GetCharaIndex()].y;
@@ -541,7 +541,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
     float groundY;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY);
+        ItemObject_GetGroundTypeAt(item->position, &context->groundY);
         if (item->mode != ITEM_REACT_TIMEOUT) context->timers[1] = 10;
         else context->timers[1] = 0;
         if (item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
@@ -568,8 +568,8 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
     if (!context->target) {
         if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
         if (ItemObject_GetGroundTypeAt(item->position, &groundY)) {
-            item->position.y += groundY - context->u14.groundY;
-            context->u14.groundY = groundY;
+            item->position.y += groundY - context->groundY;
+            context->groundY = groundY;
         }
     } else {
         context->vel.y += -0.1f;
@@ -624,7 +624,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 
 static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
-    Item_ReturnToOwner(item, &context->u14.angle, &context->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(item, &context->angle, &context->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart: it stays beside that kart, spinning, and fades out

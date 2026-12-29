@@ -15,7 +15,7 @@ struct HandheldItemWork {
     /* 0x014 */ union {
         float angle;
         float speed;
-    } u14;
+    };
     /* 0x018 */ float angleStart;
     /* 0x01C */ unsigned char pad_01C[0x18];
     /* 0x034 */ Vec offset;  /* position in the kart's frame */

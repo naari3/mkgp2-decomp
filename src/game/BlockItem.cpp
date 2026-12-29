@@ -53,7 +53,7 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
             item->sprite.Init(ITEMMODEL_IT_L_03_M_BLOCK);
         }
         item->sprite.SetMatrixSourceEnabled(1);
-        context->u00.matrixEnabled = 1;
+        context->matrixEnabled = 1;
         if (item->kind == ITEM_BLOCK_L) {
             item->sprite.SetJointVisibilityByName("item2_l_block_joint", JOBJ_HIDDEN, 0);
             item->sprite.SetJointVisibilityByName("item2_hahen_joint", JOBJ_HIDDEN, 1);
@@ -90,7 +90,7 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
         return;
     }
     Item_Move(item);
-    if (context->u00.matrixEnabled != 0) {
+    if (context->matrixEnabled != 0) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);
         Matrix4_RotateZXY(matrix, item->rotation);
@@ -121,7 +121,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
     case ITEM_STEP_HELD:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            context->u00.launched = 0;
+            context->launched = 0;
             Item_BeginFadeIn(item);
             ++item->subStep;
         case ITEM_STEP_RUN:
@@ -131,7 +131,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             case ITEM_LAUNCH_RELEASE:
                 item->sprite.animated = 1;
                 context->launch = 0;
-                context->u00.launched = 1;
+                context->launched = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, item, 0);
                 ++item->step;
                 item->subStep = 0;
@@ -274,5 +274,5 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
 /* Plain static helpers of Item_Tick_Block, inlined there: defined here,
  * in front of Item_Block_Active, their constants open the unit's pool. */
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
-    Item_ReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(item, &context->tether, &context->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

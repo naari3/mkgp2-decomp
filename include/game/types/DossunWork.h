@@ -20,7 +20,7 @@ struct DossunWork {
         float spinDir;      /* knocked by an item: -1 or 1, tumbles about X */
         float height;       /* flying: height risen since the ground */
         float yaw;          /* dropping: the heading it turns to */
-    } u18;
+    };
     /* 0x01C */ unsigned char pad_01C[0x74];
     /* 0x090 */ unsigned char active;
     /* 0x091 */ unsigned char pad_091[0x7];

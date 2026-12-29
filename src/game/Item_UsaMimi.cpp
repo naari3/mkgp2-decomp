@@ -130,8 +130,8 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->sprite.SetAnim(1);
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+        sub->groundY = self->position.y - sub->groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
         self->subStep++;
@@ -144,7 +144,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (collision) {
     case ITEMCOLL_HIT:
         Item_SayHit(self, sub->driver);
-        Item_EndHit(self, &sub->target, &sub->u00.directHit, collision);
+        Item_EndHit(self, &sub->target, &sub->directHit, collision);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
@@ -184,7 +184,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
         Item_HitOff(self);
         Item_Finish(self);
         return;
@@ -214,7 +214,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         self->step++;
     case ITEM_REBOUND_SLIDE:
         if (sub->timers[0] == 0) {
-            if (sub->u00.directHit) {
+            if (sub->directHit) {
                 self->DispatchHit(0, &self->position, sub->target);
                 ItemObject *ears = ItemObject_AllocFromPool(Item_UsaMimiEars_Update);
                 ears->common.target = sub->target;

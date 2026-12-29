@@ -319,7 +319,7 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.0f, 0.0f);
+    Item_ReturnToOwner(self, &sub->tether, &sub->tetherScale, 0.0f, 0.0f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

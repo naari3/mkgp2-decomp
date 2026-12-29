@@ -161,8 +161,8 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-            sub->u14.groundY = self->position.y - sub->u14.groundY;
+            ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+            sub->groundY = self->position.y - sub->groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             self->subStep = ITEM_STEP_RUN;
@@ -208,7 +208,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             if (collision == ITEMCOLL_BLOCKED) {
                 Item_SayBlocked(self, sub->driver);
             }
-            Item_EndHit(self, &sub->target, &sub->u00.directHit, collision);
+            Item_EndHit(self, &sub->target, &sub->directHit, collision);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -246,7 +246,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_WALL);
             return;
         }
-        if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
+        if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
             Item_HitOff(self);
             self->sprite.castShadow = 0;
             Item_React(self, ITEM_REACT_FELL);
@@ -272,7 +272,7 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[0] = 10;
         } else {
@@ -296,8 +296,8 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         DokuKinokoItem_Fall(&self->velocity.y, -0.1f);
     }
     if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
-        self->position.y += groundY - sub->u14.groundY;
-        sub->u14.groundY = groundY;
+        self->position.y += groundY - sub->groundY;
+        sub->groundY = groundY;
     }
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
@@ -336,7 +336,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_REBOUND_FADE:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            if (sub->u00.directHit != 0) {
+            if (sub->directHit != 0) {
                 self->DispatchHit(0, &self->position, sub->target);
             }
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
@@ -368,7 +368,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.t, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(self, &sub->t, &sub->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

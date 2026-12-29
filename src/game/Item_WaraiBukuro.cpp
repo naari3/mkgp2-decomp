@@ -190,8 +190,8 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY);
-            w->u14.groundY = self->position.y - w->u14.groundY;
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
+            w->groundY = self->position.y - w->groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
             Item_StartSpriteAnim(self, 1);
@@ -250,7 +250,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             Item_React(self, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &w->u14.groundY)) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &w->groundY)) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
@@ -267,7 +267,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY);
+        ItemObject_GetGroundTypeAt(self->position, &w->groundY);
         Item_BeginFallFade(self, &w->timers[0]);
         if (w->target != 0) {
             Vec kartPos;
@@ -292,8 +292,8 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
         float groundY;
         Item_FallUnlessTimeout(self, -0.1f);
         if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
-            self->position.y += groundY - w->u14.groundY;
-            w->u14.groundY = groundY;
+            self->position.y += groundY - w->groundY;
+            w->groundY = groundY;
         }
     } else {
         Vec kartPos;
@@ -381,8 +381,8 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             Vec3_Set(&self->rotation, 0.0f, 0.0f, 0.0f);
             Mtx44_Inverse_GaussJordan(inv, m);
             Mtx44_TransformVec3(&w->offset, inv, self->position);
-            w->u14.angle = 0.0f;
-            w->u18.amplitude = DEG_TO_RAD(45.0f);
+            w->angle = 0.0f;
+            w->amplitude = DEG_TO_RAD(45.0f);
             w->t = 0.0f;
             y0 = Vec3_ToYaw(&w->offset);
             w->rate = (1.0f / Math_FAbs(Vec3_ToYaw(&home) - y0)) / DEG_TO_RAD(10.0f);
@@ -440,21 +440,21 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         }
         switch (self->sprite.anim) {
         case 4:
-            if (DEG_TO_RAD(45.0f) < w->u18.amplitude) {
-                Angle_TurnBackBy(w->u18.amplitude, 1.0f);
+            if (DEG_TO_RAD(45.0f) < w->amplitude) {
+                Angle_TurnBackBy(w->amplitude, 1.0f);
             }
             break;
         case 2:
-            if (DEG_TO_RAD(45.0f) < w->u18.amplitude) {
-                Angle_TurnBackBy(w->u18.amplitude, 1.0f);
+            if (DEG_TO_RAD(45.0f) < w->amplitude) {
+                Angle_TurnBackBy(w->amplitude, 1.0f);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 self->sprite.SetAnim(4);
             }
             break;
         case 3:
-            if (w->u18.amplitude < DEG_TO_RAD(75.0f)) {
-                Angle_TurnBy(w->u18.amplitude, 2.0f);
+            if (w->amplitude < DEG_TO_RAD(75.0f)) {
+                Angle_TurnBy(w->amplitude, 2.0f);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 self->sprite.SetAnim(4);
@@ -463,17 +463,17 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         }
         switch (self->sprite.anim) {
         case 0:
-            Angle_TurnBy(w->u14.angle, 2.0f);
+            Angle_TurnBy(w->angle, 2.0f);
             break;
         case 2:
-            Angle_TurnBy(w->u14.angle, 2.0f);
+            Angle_TurnBy(w->angle, 2.0f);
             break;
         case 3:
-            Angle_TurnBy(w->u14.angle, 4.5f);
+            Angle_TurnBy(w->angle, 4.5f);
             break;
         }
-        Vec2_RotateY(&rot, &w->offset, w->u18.amplitude * sinf(w->u14.angle));
-        rot.y += 4.0f * Math_FAbs(cosf(w->u14.angle)) + -4.0f;
+        Vec2_RotateY(&rot, &w->offset, w->amplitude * sinf(w->angle));
+        rot.y += 4.0f * Math_FAbs(cosf(w->angle)) + -4.0f;
         Mtx44_TransformVec3(&self->position, m, rot);
         Vec3_Set(&fw, 0.0f, 0.0f, -10.0f);
         Mtx44_TransformVec3(&fw, m, fw);
@@ -517,7 +517,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w) {
-    Item_ReturnToOwnerAnim(self, &w->u14.tether, &w->u18.tetherScale, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwnerAnim(self, &w->tether, &w->tetherScale, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

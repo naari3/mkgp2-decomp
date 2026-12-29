@@ -148,8 +148,8 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         switch (item->subStep) {
         case ITEM_STEP_SETUP: {
             Item_HitOnWithShadow(item);
-            ItemObject_GetGroundTypeAt(item->position, &work->u14.groundY);
-            work->u14.groundY = item->position.y - work->u14.groundY;
+            ItemObject_GetGroundTypeAt(item->position, &work->groundY);
+            work->groundY = item->position.y - work->groundY;
             item->sprite.SetAnim(1);
             item->sprite.SetSpeed(2.0f);
             work->timers[0] = 300;
@@ -234,17 +234,17 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             Item_Stop(item);
             item->sprite.SetAnim(0);
             item->sprite.SetSpeed(0.0f);
-            work->u14.angle = Vec3_ToYaw(&wallNormal);
-            Item_SpawnHitBurstParticles(item, work, 1, work->u14.angle);
+            work->angle = Vec3_ToYaw(&wallNormal);
+            Item_SpawnHitBurstParticles(item, work, 1, work->angle);
             DrawEffect *effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &item->position);
-                Vec3_Set(&effect->rot, 0.0f, DEG_TO_RAD(180.0f) + work->u14.angle, 0.0f);
+                Vec3_Set(&effect->rot, 0.0f, DEG_TO_RAD(180.0f) + work->angle, 0.0f);
             }
             Item_React(item, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->u14.groundY) && item->subStep == ITEM_CHASE_RUN) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->groundY) && item->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(item, ITEM_REACT_FELL);
             return;
         }
@@ -260,7 +260,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     float ground;
     switch (item->step) {
     case ITEM_STEP_SETUP: {
-        ItemObject_GetGroundTypeAt(item->position, &work->u14.groundY);
+        ItemObject_GetGroundTypeAt(item->position, &work->groundY);
         Item_BeginFallFade(item, &work->timers[0]);
         if (work->target != 0) {
             Item_HoldToKart(item, work, &initialRoot);
@@ -280,8 +280,8 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     if (work->target == 0) {
         Item_FallUnlessTimeout(item, -0.1f);
         if (ItemObject_GetGroundTypeAt(item->position, &ground)) {
-            item->position.y += ground - work->u14.groundY;
-            work->u14.groundY = ground;
+            item->position.y += ground - work->groundY;
+            work->groundY = ground;
         }
     } else {
         work->vel.y += -0.1f;
@@ -335,13 +335,13 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             Mtx44_Inverse_GaussJordan(inverse, joint);
             Mtx44_TransformVec3(&work->anchor, inverse, item->position);
             Vec3_Copy(&work->vel, &work->anchor);
-            work->u14.t = 0.0f;
-            work->u18.step = 1.0f / (Math_FAbs(Vec3_ToYaw(&work->anchor)) / DEG_TO_RAD(10.0f));
-            if (0.03f < work->u18.step) {
-                work->u18.step = 0.03f;
+            work->t = 0.0f;
+            work->step = 1.0f / (Math_FAbs(Vec3_ToYaw(&work->anchor)) / DEG_TO_RAD(10.0f));
+            if (0.03f < work->step) {
+                work->step = 0.03f;
             }
             item->sprite.SetAnim(3);
-            item->sprite.SetSpeed(60.0f / (1.0f / work->u18.step));
+            item->sprite.SetSpeed(60.0f / (1.0f / work->step));
             work->timers[1] = 0;
             work->timers[2] = 10;
             item->subStep++;
@@ -350,10 +350,10 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             float yaw = Vec3_ToYaw(&work->anchor);
             Vec2_RotateY(&work->anchor, &work->anchor, -yaw);
             Vec rotatedPosition = work->anchor;
-            Vec3_Lerp(&work->anchor, endpoint, rotatedPosition, work->u14.t);
-            Vec2_RotateY(&work->anchor, &work->anchor, Blend(yaw, 0.0f, work->u14.t));
-            work->u14.t += work->u18.step;
-            if (1.0f < work->u14.t) {
+            Vec3_Lerp(&work->anchor, endpoint, rotatedPosition, work->t);
+            Vec2_RotateY(&work->anchor, &work->anchor, Blend(yaw, 0.0f, work->t));
+            work->t += work->step;
+            if (1.0f < work->t) {
                 Vec3_Copy(&work->anchor, &endpoint);
                 Vec2_RotateY(&work->anchor, &work->anchor, 0.0f);
                 Item_StartSpriteAnim(item, 4);
@@ -434,7 +434,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
-    Item_ReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(item, &work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
@@ -454,7 +454,7 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
     switch (item->step) {
     case ITEM_STEP_SETUP:
         work->timers[0] = 10;
-        work->u18.spin = 0.0f;
+        work->turnRate = 0.0f;
         item->step++;
     case RAKUGAKI_TURN:
         if (work->timers[0] == 0) {
@@ -463,7 +463,7 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
         }
         break;
     case RAKUGAKI_TIP_OVER:
-        work->u18.spin -= DEG_TO_RAD(0.15f);
+        work->turnRate -= DEG_TO_RAD(0.15f);
         if (work->timers[0] == 0) {
             if (Item_FadeStep(item, 0.1f)) {
                 Item_Finish(item);
@@ -472,8 +472,8 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
         }
         break;
     }
-    item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, work->u14.angle, DEG_TO_RAD(0.5f));
-    item->rotation.x = Angle_Wrap(item->rotation.x + work->u18.spin);
+    item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, work->angle, DEG_TO_RAD(0.5f));
+    item->rotation.x = Angle_Wrap(item->rotation.x + work->turnRate);
     if (item->rotation.x < -DEG_TO_RAD(90.0f)) {
         item->rotation.x = DEG_TO_RAD(-90.0f);
     }

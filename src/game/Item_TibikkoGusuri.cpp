@@ -148,8 +148,8 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+        sub->groundY = self->position.y - sub->groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
         self->subStep++;
@@ -167,7 +167,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
         if (collision == ITEMCOLL_BLOCKED) {
             Item_SayBlocked(self, sub->driver);
         }
-        Item_EndHit(self, &sub->target, &sub->u00.directHit, collision);
+        Item_EndHit(self, &sub->target, &sub->directHit, collision);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
@@ -191,7 +191,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_StopAndReact(self, ITEM_REACT_WALL);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
         Item_HitOff(self);
         Item_Finish(self);
         return;
@@ -220,7 +220,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     if (sub->timers[0] == 0) {
-        if (sub->u00.directHit) {
+        if (sub->directHit) {
             self->DispatchHit(0, &self->position, sub->target);
         }
         for (int i = 0; i < 3; i++) {
@@ -251,5 +251,5 @@ static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub) 
 
 /* Out of time: settles on the ground and fades. */
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub) {
-    Item_DropAndFade(self, &sub->u14.groundY, 2.0f, 7.0f);
+    Item_DropAndFade(self, &sub->groundY, 2.0f, 7.0f);
 }

@@ -113,15 +113,15 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
         Item_BeginFadeIn(self);
-        sub->u14.angle = 0.0f;
+        sub->angle = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
-        sub->u14.angle = Angle_Wrap(sub->u14.angle + g_heartCarryPhaseStep);
+        sub->angle = Angle_Wrap(sub->angle + g_heartCarryPhaseStep);
         rot.x = g_heartCarryRot.x;
         rot.y = g_heartCarryRot.y;
-        rot.z = g_heartCarryRollAmp * sinf(sub->u14.angle) + g_heartCarryRot.z;
+        rot.z = g_heartCarryRollAmp * sinf(sub->angle) + g_heartCarryRot.z;
         ofs.x = g_heartCarryOffset.x;
-        s = sinf(2.0f * sub->u14.angle);
+        s = sinf(2.0f * sub->angle);
         ofs.y = g_heartCarryBobAmp * (float)s + g_heartCarryBobAmp + g_heartCarryOffset.y;
         ofs.z = g_heartCarryOffset.z;
         self->HoldInHand(ofs, rot, ITEMHOLD_FADE_IN, g_heartCarryScale);
@@ -165,8 +165,8 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->velocity.y = 0.0f;
-        sub->u14.height = 0.0f;
-        sub->u18.angle = 0.0f;
+        sub->height = 0.0f;
+        sub->phase = 0.0f;
         sub->timers[0] = 10;
         sub->timers[1] = 20;
         if (sub->fx != 0) {
@@ -210,8 +210,8 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->timers[0] == 0) {
         self->velocity.y += 0.08f;
     }
-    sub->u14.height += self->velocity.y;
-    sub->u18.angle += DEG_TO_RAD(40.0f);
+    sub->height += self->velocity.y;
+    sub->phase += DEG_TO_RAD(40.0f);
     if (sub->timers[1] == 0) {
         if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
@@ -222,7 +222,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->driver != 0) {
         KartDriver_ReadMatrix(m, sub->driver);
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
-        self->position.y += sub->u14.height;
-        self->rotation.y = Angle_Wrap(sub->u18.angle + Mtx44_GetYawOfPosZ(m));
+        self->position.y += sub->height;
+        self->rotation.y = Angle_Wrap(sub->phase + Mtx44_GetYawOfPosZ(m));
     }
 }

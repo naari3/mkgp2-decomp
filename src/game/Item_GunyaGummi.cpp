@@ -204,8 +204,8 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+        sub->groundY = self->position.y - sub->groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
         self->subStep++;
@@ -261,7 +261,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
         Item_SetStep(self, GUNYA_BOUNCE);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
         Item_HitOffAndReact(self, ITEM_REACT_FELL);
         return;
     }
@@ -284,16 +284,16 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         ItemTracker_SetTrackPhase(self, 1);
         self->sprite.castShadow = 1;
         w->timers[1] = 0;
-        w->u14.angle = 0.0f;
+        w->angle = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(2.0f);
     self->velocity.y += -0.1f;
-    self->scale /= 0.2f * sinf(w->u14.angle) + 1.0f;
-    Angle_TurnBy(w->u14.angle, 20.0f);
-    self->scale *= 0.1f * sinf(w->u14.angle) + 1.0f;
+    self->scale /= 0.2f * sinf(w->angle) + 1.0f;
+    Angle_TurnBy(w->angle, 20.0f);
+    self->scale *= 0.1f * sinf(w->angle) + 1.0f;
 
     int hit = self->CheckCollision();
     switch (hit) {
@@ -399,7 +399,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
-        sub->u14.squash = 0.0f;
+        sub->squash = 0.0f;
         self->step++;
     case GUNYA_TIP_OVER:
         self->velocity.y += -0.1f;
@@ -416,7 +416,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         }
         break;
     case GUNYA_SQUASH:
-        Float_StepUp(&sub->u14.squash, 0.3f, 0.99f);
+        Float_StepUp(&sub->squash, 0.3f, 0.99f);
         if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
@@ -435,7 +435,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     Matrix4_Identity(m);
     Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
     Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-    Mtx44_Scale_PerAxis(m, m, 1.0f + sub->u14.squash, 1.0f - sub->u14.squash, 1.0f + sub->u14.squash);
+    Mtx44_Scale_PerAxis(m, m, 1.0f + sub->squash, 1.0f - sub->squash, 1.0f + sub->squash);
     Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
     Mtx44_Translate(m, m, self->position);
     self->sprite.SetMatrix(m);

@@ -151,7 +151,7 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
         self->kind = ITEM_GABYOU;
         self->sprite.Init(ITEMMODEL_IT_C_06_GABYOU);
         self->sprite.SetMatrixSourceEnabled(1);
-        sub->u00.flag = 1;
+        sub->matrixEnabled = 1;
         Item_StartActiveWithPriority(self, 2);
         /* fall through */
     case ITEM_STATE_ACTIVE:
@@ -188,7 +188,7 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    if (sub->u00.flag != 0) {
+    if (sub->matrixEnabled != 0) {
         Matrix4_Identity(m44);
         Mtx44_Scale_Uniform(self->scale, m44, m44);
         Matrix4_RotateZXY(m44, self->rotation);
@@ -382,7 +382,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         Item_SetFadeDelay(self, &sub->timers[0]);
         if (sub->target != 0) {
             Item_HoldToKart(self, sub, &kartPos);
@@ -420,8 +420,8 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->target == 0) {
         Item_FallUnlessTimeout(self, -0.1f);
         if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
-            self->position.y += groundY - sub->u14.groundY;
-            sub->u14.groundY = groundY;
+            self->position.y += groundY - sub->groundY;
+            sub->groundY = groundY;
         }
     } else {
         sub->vel.y += -0.1f;
@@ -432,7 +432,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 /* Flies back to the holder's teresa joint (KARTJOINT_TERESA) and ends there
  * (the ITEMCOLL_HELD reaction, which never happens). */
 static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(self, &sub->tether, &sub->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed away: circles the kart that pushed it for 30 frames, then ends. */

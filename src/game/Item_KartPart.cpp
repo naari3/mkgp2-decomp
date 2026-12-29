@@ -240,8 +240,8 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
-            w->u18.groundY = self->position.y - w->u18.groundY;
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
+            w->groundY = self->position.y - w->groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
             self->sprite.SetAnim(1);
@@ -302,7 +302,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY) && self->subStep == ITEM_CHASE_RUN) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->groundY) && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
@@ -317,7 +317,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
+        ItemObject_GetGroundTypeAt(self->position, &w->groundY);
         Item_BeginFallFade(self, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
@@ -332,8 +332,8 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
     }
     Item_FallUnlessTimeout(self, -0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - w->u18.groundY;
-        w->u18.groundY = gy;
+        self->position.y += gy - w->groundY;
+        w->groundY = gy;
     }
     self->EaseScale(2.0f);
 }
@@ -425,7 +425,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w) {
-    Item_ReturnToOwner(self, &w->u18.groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(self, &w->groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

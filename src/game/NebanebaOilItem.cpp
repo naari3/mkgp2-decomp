@@ -56,7 +56,7 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
         sub->active = 1;
         self->sprite.Init(ITEMMODEL_IT_C_07_NEBA_OIL);
         self->sprite.SetMatrixSourceEnabled(1);
-        sub->u00.matrixEnabled = 1;
+        sub->matrixEnabled = 1;
         Item_StartActiveWithPriority(self, 3);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
@@ -89,7 +89,7 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    if (sub->u00.matrixEnabled != 0) {
+    if (sub->matrixEnabled != 0) {
         Matrix4_Identity(mtx);
         Mtx44_Scale_Uniform(self->scale, mtx, mtx);
         Matrix4_RotateZXY(mtx, self->rotation);
@@ -100,7 +100,7 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
 }
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
- * ground height (u14.groundY). */
+ * ground height (groundY). */
 static void NebanebaOilItem_Fall(float *v, float g) {
     *v += g;
 }
@@ -140,7 +140,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            sub->u00.matrixEnabled = 0;
+            sub->matrixEnabled = 0;
             Item_BeginFadeIn(self);
             self->subStep++;
             /* fall through */
@@ -151,7 +151,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                sub->u00.matrixEnabled = 1;
+                sub->matrixEnabled = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 Item_NextStep(self);
                 break;
@@ -381,7 +381,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         Item_SetFadeDelay(self, &sub->timers[0]);
         if (sub->target != 0) {
             Item_HoldToKart(self, sub, &kartTrans);
@@ -416,8 +416,8 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
-            self->position.y += groundY - sub->u14.groundY;
-            sub->u14.groundY = groundY;
+            self->position.y += groundY - sub->groundY;
+            sub->groundY = groundY;
         }
     } else {
         NebanebaOilItem_Fall(&sub->vel.y, -0.1f);
@@ -429,7 +429,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.t, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(self, &sub->t, &sub->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

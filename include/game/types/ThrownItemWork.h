@@ -18,7 +18,7 @@ struct ThrownItemWork {
     /* 0x018 */ union {
         float groundY;
         float tether;
-    } u18;
+    };
     /* 0x01C */ float tetherScale;
     /* 0x020 */ unsigned char pad_020[0x14];
     /* 0x034 */ Vec anchor;  /* launch point; rebound direction */

@@ -744,7 +744,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
         }
         e->sprite.SetSpeed(1.3000001f);
         e->sprite.animated = 0;
-        e->common.u14.f = 0.0f;
+        e->common.frame = 0.0f;
         e->state = ITEM_STATE_ACTIVE;
     }
     return e;
@@ -827,7 +827,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
         } else {
             item->sprite.SetSpeed(1.3000001f);
         }
-        item->common.u14.f = frame;
+        item->common.frame = frame;
     }
     item->sprite.animated = 1;
     item->sprite.TickAnim();
@@ -1061,7 +1061,7 @@ inline ItemObject *ItemObject::FindStuckOnTarget(KartDriver *target) {
                 kind == ITEM_HANDLE_KIN || kind == ITEM_MEMAI_KIN) {
                 ItemWorkCommon *homing = &item->common;
                 if (item->state == ITEM_STATE_ACTIVE && homing->target == target &&
-                    homing->u00.flag != 0) {
+                    homing->attached != 0) {
                     return item;
                 }
             }

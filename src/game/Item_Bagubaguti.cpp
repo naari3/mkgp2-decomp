@@ -121,17 +121,17 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         self->AddHitEntry();
     case ITEM_DROPPED_SLIDE:
         if (sub->timers[2] == 0) {
-            sub->u14.angle = 0.0f;
-            sub->u18.angle = 0.0f;
+            sub->angle = 0.0f;
+            sub->phase = 0.0f;
             sub->anchor.x = self->position.x;
             sub->anchor.z = self->position.z;
             self->subStep++;
         }
         break;
     case ITEM_DROPPED_SETTLED:
-        Angle_TurnBy(sub->u14.angle, 3.0f);
-        Angle_TurnBy(sub->u18.angle, 3.0f);
-        self->rotation.y = sub->u14.angle;
+        Angle_TurnBy(sub->angle, 3.0f);
+        Angle_TurnBy(sub->phase, 3.0f);
+        self->rotation.y = sub->angle;
         sn = sinf(self->rotation.y);
         self->velocity.x = 0.5f * (3.0f * sn);
         sn = cosf(self->rotation.y);
@@ -144,7 +144,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
             dir.z = 100.0f * (dir.z / d);
             self->position.x = sub->anchor.x + dir.x;
             self->position.z = sub->anchor.z + dir.z;
-            Angle_TurnBy(sub->u14.angle, 90.0f);
+            Angle_TurnBy(sub->angle, 90.0f);
         }
         break;
     }
@@ -169,7 +169,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         break;
     case ITEMCOLL_DEFLECTED:
         Item_SayDeflected(self, sub->driver);
-        Angle_TurnBy(sub->u14.angle, 180.0f);
+        Angle_TurnBy(sub->angle, 180.0f);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;
@@ -179,7 +179,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_BackOnTrackAfter(self, sub->timers[1]);
     if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
-        Angle_TurnBy(sub->u14.angle, 10.0f);
+        Angle_TurnBy(sub->angle, 10.0f);
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
     }

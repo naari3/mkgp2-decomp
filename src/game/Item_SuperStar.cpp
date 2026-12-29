@@ -117,7 +117,7 @@ enum SuperStarStep {
  * stays at the spot by the kart where it was let go, spins two turns, then
  * rises, dropping a spark (Effect_KartOrbitSpark_Update) every 5 frames and
  * easing to g_superStarOrbitScale. The fade test of the rise compares
- * g_superStarFadeHeight with u18.f, which the spin left at 0.
+ * g_superStarFadeHeight with phase, which the spin left at 0.
  * ITEM_LAUNCH_DISCARD removes it at once. */
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float m[4][4];
@@ -125,22 +125,22 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        sub->u14.height = 0.0f;
-        sub->u18.f = 0.0f;
+        sub->height = 0.0f;
+        sub->phase = 0.0f;
         sub->timers[0] = 0;
         self->step++;
     case SUPERSTAR_SPIN:
-        sub->u18.f += DEG_TO_RAD(40.0f);
-        if (DEG_TO_RAD(730.0f) < sub->u18.f) {
-            sub->u18.f = 0.0f;
-            sub->u1C.speed = 0.0f;
+        sub->phase += DEG_TO_RAD(40.0f);
+        if (DEG_TO_RAD(730.0f) < sub->phase) {
+            sub->phase = 0.0f;
+            sub->speed = 0.0f;
             self->step++;
         }
         break;
     case SUPERSTAR_RISE:
-        sub->u1C.speed += g_superStarRiseAccel;
-        sub->u14.height += sub->u1C.speed;
-        if (g_superStarFadeHeight < sub->u18.f) {
+        sub->speed += g_superStarRiseAccel;
+        sub->height += sub->speed;
+        if (g_superStarFadeHeight < sub->phase) {
             if (Item_FadeStep(self, 0.1f)) {
                 Item_Finish(self);
                 return;
@@ -159,9 +159,9 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     self->EaseScale(g_superStarOrbitScale);
     if (sub->driver) {
         Vec3_Copy(&v, &sub->anchor);
-        v.y += sub->u14.height;
+        v.y += sub->height;
         KartDriver_ReadMatrix(m, sub->driver);
         Mtx44_TransformVec3(&self->position, m, v);
-        self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(m) + sub->u18.f);
+        self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(m) + sub->phase);
     }
 }

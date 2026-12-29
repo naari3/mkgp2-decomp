@@ -588,7 +588,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
         self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
-        w->u14.fade = 0.0f;
+        w->fade = 0.0f;
         w->phase = 0.0f;
         KartDriver_GetJointPosition(&self->position, w->driver, KARTJOINT_HAND);
         switch (self->kind) {
@@ -673,8 +673,8 @@ void Item_Tick_Mushroom(ItemObject *self) {
         }
     }
     self->sprite.TickAnim();
-    Float_StepUp(&w->u14.fade, 0.1f, 1.0f);
-    self->sprite.alpha = w->u14.fade;
+    Float_StepUp(&w->fade, 0.1f, 1.0f);
+    self->sprite.alpha = w->fade;
     Item_HideInFirstPerson(self, w->driver);
     switch (self->kind) {
     case ITEM_MIRACLE_KINOKO:
@@ -791,7 +791,7 @@ void Item_Tick_KartGear(ItemObject *self) {
         self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
-        w->u14.spin = 0.0f;
+        w->spin = 0.0f;
         switch (self->kind) {
         case ITEM_WARIO_CAR:
         case ITEM_SHELL_BODY:
@@ -823,8 +823,8 @@ void Item_Tick_KartGear(ItemObject *self) {
     rot.y = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.y);
     rot.z = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.z);
     if (self->kind == ITEM_REIKONKA) {
-        Angle_TurnBy(w->u14.spin, 5.0f);
-        rot.y = Angle_Wrap(rot.y + w->u14.spin);
+        Angle_TurnBy(w->spin, 5.0f);
+        rot.y = Angle_Wrap(rot.y + w->spin);
     }
     self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, ITEMHOLD_AS_IS,
                                    g_kartGearPoses[self->variant].scale);
@@ -930,7 +930,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.alpha = 0.0f;
         sub->applyTransform = 1;
-        sub->u14.angle = 0.0f;
+        sub->angle = 0.0f;
         switch (self->kind) {
         case ITEM_STAR:
             sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
@@ -963,9 +963,9 @@ void Item_Tick_Powerup(ItemObject *self) {
         rot.z = DEG_TO_RAD(g_powerupPoses[self->variant].rot.z);
         if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L ||
             self->kind == ITEM_SPECIAL_COIN_M) {
-            Angle_TurnBy(sub->u14.angle, 5.0f);
-            rot.y = Angle_Wrap(rot.y + sub->u14.angle);
-            ofs.y += (1.0f + sinf(sub->u14.angle)) / 2.0f;
+            Angle_TurnBy(sub->angle, 5.0f);
+            rot.y = Angle_Wrap(rot.y + sub->angle);
+            ofs.y += (1.0f + sinf(sub->angle)) / 2.0f;
         }
         self->HoldInHand(ofs, rot, ITEMHOLD_AS_IS, g_powerupPoses[self->variant].scale);
         Item_HideInFirstPerson(self, sub->driver);
@@ -1080,7 +1080,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        work->u14.speed = 2.0f;
+        work->speed = 2.0f;
         work->timers[0] = 0x14;
         work->timers[1] = 0;
         self->step++;
@@ -1097,11 +1097,11 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
         }
     }
 
-    work->u14.speed -= 0.5f;
-    if (work->u14.speed < 0.0f) {
-        work->u14.speed = 0.0f;
+    work->speed -= 0.5f;
+    if (work->speed < 0.0f) {
+        work->speed = 0.0f;
     }
-    work->offset.y += work->u14.speed;
+    work->offset.y += work->speed;
     Angle_TurnBy(self->rotation.y, 20.0f);
 
     if (work->driver != 0) {
@@ -1132,20 +1132,20 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        sub->u14.angle = 2.0f;
+        sub->angle = 2.0f;
         SoundMgr_PlaySE_Positional(SE_COIN, self->position);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    sub->u14.angle -= 0.2f;
-    if (sub->u14.angle < 0.0f) {
+    sub->angle -= 0.2f;
+    if (sub->angle < 0.0f) {
         if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;
         }
     }
-    sub->offset.y += sub->u14.angle;
+    sub->offset.y += sub->angle;
     Angle_TurnBy(self->rotation.y, 20.0f);
     if (sub->driver != 0) {
         KartDriver_ReadMatrix(root, sub->driver);
@@ -1171,17 +1171,17 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 1);
-        sub->u14.angle = 0.0f;
+        sub->angle = 0.0f;
         sub->timers[0] = 0;
         self->step++;
     case FAIRY_SPIRAL_OUT:
-        if (DEG_TO_RAD(360.0f) < sub->u14.angle) {
-            sub->u14.angle -= DEG_TO_RAD(360.0f);
+        if (DEG_TO_RAD(360.0f) < sub->angle) {
+            sub->angle -= DEG_TO_RAD(360.0f);
             self->step++;
         }
         break;
     case FAIRY_SPIRAL_IN:
-        if (DEG_TO_RAD(360.0f) < sub->u14.angle) {
+        if (DEG_TO_RAD(360.0f) < sub->angle) {
             self->step++;
         }
         break;
@@ -1204,13 +1204,13 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     Vec *p = &sub->offset;
     Vec3_ScaleXZ(p, p, h);
     Vec2_RotateY(&sub->offset, &sub->offset, DEG_TO_RAD(10.0f));
-    sub->u14.angle += DEG_TO_RAD(10.0f);
+    sub->angle += DEG_TO_RAD(10.0f);
     if (sub->driver != 0) {
         Vec3_Copy(&v, &sub->offset);
         if (self->step != FAIRY_FADE_OUT) {
-            v.y += -10.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / DEG_TO_RAD(180.0f));
+            v.y += -10.0f * (Math_FAbs(Angle_Wrap(sub->angle)) / DEG_TO_RAD(180.0f));
         } else {
-            v.y += 5.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / DEG_TO_RAD(180.0f));
+            v.y += 5.0f * (Math_FAbs(Angle_Wrap(sub->angle)) / DEG_TO_RAD(180.0f));
         }
         KartDriver_ReadMatrix(root, sub->driver);
         Mtx44_TransformVec3(&self->position, root, v);
@@ -1219,7 +1219,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         KartDriver_ReadMatrix(root, sub->driver);
         self->rotation.y = AngleStepTowards_Shortest(
             self->rotation.y,
-            Angle_Wrap(sub->u14.angle + Mtx44_GetYawOfPosZ(root) + DEG_TO_RAD(90.0f)), DEG_TO_RAD(90.0f));
+            Angle_Wrap(sub->angle + Mtx44_GetYawOfPosZ(root) + DEG_TO_RAD(90.0f)), DEG_TO_RAD(90.0f));
     }
     if (sub->timers[0] == 0) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
@@ -1251,12 +1251,12 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     case MSHIELD_GHOSTS_OUT: /* Children have been spawned; continue the orbit below. */
         break;
     case ITEM_STEP_SETUP:
-        w->u14.angle = DEG_TO_RAD(360.0f) - Vec3_ToYaw(&w->offset);
-        w->angleStart = w->u14.angle;
+        w->angle = DEG_TO_RAD(360.0f) - Vec3_ToYaw(&w->offset);
+        w->angleStart = w->angle;
         SoundMgr_PlaySE_Positional(SE_MONSTER_SHIELD, self->position);
         self->step++;
     case MSHIELD_HALF_TURN:
-        if (w->u14.angle < DEG_TO_RAD(180.0f)) {
+        if (w->angle < DEG_TO_RAD(180.0f)) {
             for (int i = 0; i < 3; i++) {
                 ItemObject *child = ItemObject_AllocFromPool(ItemObject_Tick_MonsterShieldGhost);
                 if (child != 0) {
@@ -1270,18 +1270,18 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     }
 
     Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(12.0f));
-    w->u14.angle -= DEG_TO_RAD(12.0f);
-    if (w->u14.angle < 0.0f) {
+    w->angle -= DEG_TO_RAD(12.0f);
+    if (w->angle < 0.0f) {
         self->sprite.animated = 0;
         Item_SetState(self, ITEM_STATE_DONE);
         return;
     }
-    self->sprite.alpha = w->u14.angle / DEG_TO_RAD(180.0f);
+    self->sprite.alpha = w->angle / DEG_TO_RAD(180.0f);
     if (self->sprite.alpha < 0.0f) {
         self->sprite.alpha = 0.0f;
     }
     float span = w->angleStart - DEG_TO_RAD(180.0f);
-    float t = (span - (w->u14.angle - DEG_TO_RAD(180.0f))) / span;
+    float t = (span - (w->angle - DEG_TO_RAD(180.0f))) / span;
     if (1.0f < t) {
         t = 1.0f;
     }
@@ -1398,7 +1398,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        sub->u14.angle = 0.0f;
+        sub->angle = 0.0f;
         self->sprite.SetAnim(1);
         self->sprite.SetSpeed(2.0f);
         sub->applyTransform = 0;
@@ -1428,13 +1428,13 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         break;
     }
 
-    sub->u14.angle = 0.05f;
-    if (1.0f < sub->u14.angle) {
-        sub->u14.angle = 1.0f;
+    sub->angle = 0.05f;
+    if (1.0f < sub->angle) {
+        sub->angle = 1.0f;
     }
     Vec restOffset = { 0.0f, 15.0f, 10.0f };
-    Vec3_Lerp(&sub->offset, restOffset, sub->offset, sub->u14.angle);
-    float t = sub->u14.angle;
+    Vec3_Lerp(&sub->offset, restOffset, sub->offset, sub->angle);
+    float t = sub->angle;
     self->rotation.x = BlendTo(0.0f, self->rotation.x, t);
     if (sub->driver != 0) {
         KartDriver_ReadMatrix(root, sub->driver);

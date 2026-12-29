@@ -47,7 +47,7 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &work->u14.groundY);
+        ItemObject_GetGroundTypeAt(self->position, &work->groundY);
         Item_SetFadeDelay(self, &work->timers[0]);
         self->step++;
         /* fall through */
@@ -63,8 +63,8 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     }
     Fall(self);
     if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
-        self->position.y += groundY - work->u14.groundY;
-        work->u14.groundY = groundY;
+        self->position.y += groundY - work->groundY;
+        work->groundY = groundY;
     }
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
@@ -204,8 +204,8 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             work->timers[1] = 30;
             work->timers[2] = 0;
             work->timers[3] = 0;
-            work->u14.angle = Vec3_ToYaw(&self->velocity);
-            work->u18.f = 0.0f; /* blend toward the probed heading */
+            work->angle = Vec3_ToYaw(&self->velocity);
+            work->turnBlend = 0.0f; /* blend toward the probed heading */
             self->subStep++;
             /* fall through */
         case WANWAN_RUN_STEER:
@@ -225,7 +225,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         Fall(self);
         Item_AccelForClass(self, 12.0f, 17.0f);
         RaceVoice_OnItemMove(&self->position);
-        self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->u14.angle, DEG_TO_RAD(5.0f));
+        self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->angle, DEG_TO_RAD(5.0f));
         self->rotation.x =
             AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), DEG_TO_RAD(5.0f));
         self->EaseScale(1.5f);
@@ -238,14 +238,14 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         }
         if (work->homing != 0) {
             self->HomingScanAndSteer(&self->rotation.y, 0);
-            work->u14.angle = self->rotation.y;
+            work->angle = self->rotation.y;
         } else if (self->subStep == WANWAN_RUN_STEER) {
             if (work->timers[1] == 0) {
                 for (i = 0, p = probes; i < 2; i++, p++) {
                     if (i != 0) {
-                        ang = Angle_Wrap((DEG_TO_RAD(-45.0f)) + work->u14.angle);
+                        ang = Angle_Wrap((DEG_TO_RAD(-45.0f)) + work->angle);
                     } else {
-                        ang = Angle_Wrap(DEG_TO_RAD(45.0f) + work->u14.angle);
+                        ang = Angle_Wrap(DEG_TO_RAD(45.0f) + work->angle);
                     }
                     Vec3_Set(p, 0.0f, 0.0f, 100.0f);
                     Vec2_RotateY(p, p, ang);
@@ -256,16 +256,16 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                     }
                 }
                 Vec3_Lerp(&mid, probes[0], probes[1], 0.5f);
-                work->u14.angle = Vec3_HorizontalYawTo(&self->position, &mid);
+                work->angle = Vec3_HorizontalYawTo(&self->position, &mid);
                 Vec3_Set(&ahead, 0.0f, 0.0f, 100.0f);
-                Vec2_RotateY(&ahead, &ahead, work->u14.angle);
+                Vec2_RotateY(&ahead, &ahead, work->angle);
                 Vec3_Add_DestFirst(&ahead, &ahead, &self->position);
                 if (ItemObject_RaycastWall(self->position, ahead, &hit2, &hit2) != 0) {
                     for (i = 0; i < 2; i++) {
                         if (i != 0) {
-                            ang = Angle_Wrap((DEG_TO_RAD(-90.0f)) + work->u14.angle);
+                            ang = Angle_Wrap((DEG_TO_RAD(-90.0f)) + work->angle);
                         } else {
-                            ang = Angle_Wrap(DEG_TO_RAD(90.0f) + work->u14.angle);
+                            ang = Angle_Wrap(DEG_TO_RAD(90.0f) + work->angle);
                         }
                         Vec3_Set(&side, 0.0f, 0.0f, 100.0f);
                         Vec2_RotateY(&side, &side, ang);
@@ -279,12 +279,12 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                         }
                     }
                 }
-                Float_StepUp(&work->u18.f, 1.0f / 30.0f, 1.0f);
+                Float_StepUp(&work->turnBlend, 1.0f / 30.0f, 1.0f);
                 Vec2_RotateY(&self->velocity, &self->velocity,
-                             work->u18.f *
-                                 Angle_Wrap(work->u14.angle - Vec3_ToYaw(&self->velocity)));
+                             work->turnBlend *
+                                 Angle_Wrap(work->angle - Vec3_ToYaw(&self->velocity)));
             } else {
-                work->u18.f = 0.0f;
+                work->turnBlend = 0.0f;
             }
         }
         int hit = self->CheckCollision();
@@ -311,7 +311,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
-            work->u14.angle = self->rotation.y;
+            work->angle = self->rotation.y;
             work->timers[1] = 30;
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[2] = 5;
@@ -340,7 +340,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             Item_BounceOffWall(0.5f, 0.0f, self, wallNormal, 0, HITFX_LARGE);
             if (self->subStep == WANWAN_RUN_STEER) {
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
-                work->u14.angle = self->rotation.y;
+                work->angle = self->rotation.y;
                 work->timers[1] = 0;
                 return;
             }
@@ -355,7 +355,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 SoundMgr_PlaySE_Positional(SE_HEAVY_LAND, self->position);
                 DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_LARGE);
                 if (self->subStep != WANWAN_RUN_LAST_HOP) {
-                    Item_BendVelocityByGroundProbe(&self->velocity, self->position, work->u14.angle,
+                    Item_BendVelocityByGroundProbe(&self->velocity, self->position, work->angle,
                                                    Vec3_Magnitude(&self->velocity), (DEG_TO_RAD(-15.0f)));
                     return;
                 }
@@ -394,15 +394,15 @@ static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
-        work->u14.tether = 0.0f;
-        work->u18.tetherScale = self->scale;
+        work->tether = 0.0f;
+        work->tetherScale = self->scale;
         self->step++;
         /* fall through */
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
-                                    &work->u14.tether) != 0) {
+    if (Item_AdvanceTetherToJoint13(work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
+                                    &work->tether) != 0) {
         Item_Finish(self);
     }
 }

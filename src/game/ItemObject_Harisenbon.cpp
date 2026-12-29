@@ -241,13 +241,13 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
-                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->u34.anchor);
+                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
                 break;
             case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &sub->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&sub->u34.anchor, sub->driver, KARTJOINT_HAND);
+                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
             }
         }
         break;
@@ -257,8 +257,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             Item_HitOnWithShadow(self);
             self->sprite.SetAnim(1);
             self->sprite.SetSpeed(2.0f);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u18.height);
-            sub->u18.height = self->position.y - sub->u18.height;
+            ItemObject_GetGroundTypeAt(self->position, &sub->height);
+            sub->height = self->position.y - sub->height;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             sub->phase = HARISENBON_PHASE_THROWN;
@@ -388,7 +388,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         }
         if (sub->phase != HARISENBON_PHASE_PLANTED) {
             if (sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) {
-                res = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u18.height);
+                res = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->height);
             } else {
                 res = self->AdvanceFallingDrop(0.0f, &landed, 0);
                 if (landed != 0) {
@@ -432,11 +432,11 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
     switch (self->step) {
     case HARISENBON_BOUND_START:
         if (w->rebound) {
-            self->PrepareHitRebound(&w->offset, &w->u34.vel, &w->timers[0]);
+            self->PrepareHitRebound(&w->offset, &w->vel, &w->timers[0]);
             self->step = HARISENBON_BOUND_REBOUND;
             self->subStep = 0;
         } else {
-            Vec3_Copy(&w->u34.vel, &self->velocity);
+            Vec3_Copy(&w->vel, &self->velocity);
             Item_Stop(self);
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
             self->step = HARISENBON_BOUND_FALL_OFF;
@@ -444,7 +444,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         }
         break;
     case HARISENBON_BOUND_REBOUND: {
-        Vec3_AddNormalizedXZ(self, &w->offset, w->u34.vel);
+        Vec3_AddNormalizedXZ(self, &w->offset, w->vel);
         if (w->timers[0] == 0) {
             self->step = HARISENBON_BOUND_FALL_OFF;
             self->subStep = 0;
@@ -457,9 +457,9 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
             if (w->phase) {
                 self->DispatchHit(0, &self->position, w->target);
             }
-            w->u34.vel.y = 2.0f;
-            w->u34.vel.x *= 0.02f;
-            w->u34.vel.z *= 0.02f;
+            w->vel.y = 2.0f;
+            w->vel.x *= 0.02f;
+            w->vel.z *= 0.02f;
             w->timers[0] = 10;
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -471,8 +471,8 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
                 return;
             }
         }
-        w->u34.vel.y += -0.1f;
-        Vec3_Add_DestFirst(&w->offset, &w->offset, &w->u34.vel);
+        w->vel.y += -0.1f;
+        Vec3_Add_DestFirst(&w->offset, &w->offset, &w->vel);
         Angle_TurnBy(self->rotation.x, 3.0f);
         break;
     }
@@ -484,7 +484,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub) {
-    Item_ReturnToOwnerStopAnim(self, &sub->groundY, &sub->u18.tetherScale, 3, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwnerStopAnim(self, &sub->groundY, &sub->tetherScale, 3, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
@@ -493,12 +493,12 @@ static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
         Item_StartSpriteAnim(self, 3);
-        Vec3_Subtract_DestFirst(&sub->u34.anchor, &self->position, &self->hitBy->position);
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(1.0f);
-    Item_OrbitThenFinish(self, &sub->u34.anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
+    Item_OrbitThenFinish(self, &sub->anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
 }

@@ -143,7 +143,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[0] = 600;
             sub->timers[2] = 0;
             sub->timers[1] = 0;
-            sub->u00.directHit = 8;
+            sub->wallHitsLeft = 8;
             sub->rollSeCh = -1;
             self->subStep += 1;
             /* fallthrough */
@@ -168,7 +168,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             }
             Item_HitOffKeepTarget(self, &sub->target);
             sub->StopRollSE();
-            Item_NoteDirectHit(&sub->u00.directHit, collision);
+            Item_NoteDirectHit(&sub->directHit, collision);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -194,10 +194,10 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->CheckWallCollision(&wallResult) != 0) {
-            if (sub->u00.directHit != 0) {
-                sub->u00.directHit--;
+            if (sub->wallHitsLeft != 0) {
+                sub->wallHitsLeft--;
             }
-            if (sub->u00.directHit != 0) {
+            if (sub->wallHitsLeft != 0) {
                 Item_BounceOffWall(0.5f, 0.0f, self, wallResult, SE_ITEM_HIT, HITFX_LARGE);
             } else {
                 Item_HitOffAndStop(self);
@@ -308,7 +308,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        if (sub->u00.directHit != 0) {
+        if (sub->directHit != 0) {
             self->DispatchHit(0, &self->position, sub->target);
         }
         Item_ShellPile_Spawn(self, sub);
@@ -324,5 +324,5 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
 /* Plain static helpers of Item_Tick_Egg, inlined there: defined
  * here, their constants open the unit's pool. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(self, &sub->tether, &sub->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

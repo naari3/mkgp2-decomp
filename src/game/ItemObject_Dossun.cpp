@@ -152,7 +152,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             self->sprite.castShadow = 1;
             w->timers[0] = 10;
             ItemObject_GetGroundTypeAt(self->position, &w->groundY);
-            w->u18.height = 0.0f;
+            w->height = 0.0f;
             self->subStep++;
         case DOSSUN_RISE_DIP:
             self->velocity.y += -0.1f;
@@ -188,8 +188,8 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
                 self->velocity.y = 0.0f;
             }
         }
-        w->u18.height += self->velocity.y;
-        if (60.0f < w->u18.height) {
+        w->height += self->velocity.y;
+        if (60.0f < w->height) {
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
             if (ItemObject_GetGroundTypeAt(self->position, &w->groundY)) {
@@ -205,7 +205,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            w->u18.yaw = Vec3_ToYaw(&w->dir);
+            w->yaw = Vec3_ToYaw(&w->dir);
             w->timers[0] = 900;
             self->AddHitEntry();
             self->subStep = DOSSUN_STOMP_FALL;
@@ -283,7 +283,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         }
         self->EaseScale(5.0f);
-        self->rotation.y = AngleStepForward_OrSnap(self->rotation.y, w->u18.yaw, DEG_TO_RAD(10.0f));
+        self->rotation.y = AngleStepForward_OrSnap(self->rotation.y, w->yaw, DEG_TO_RAD(10.0f));
         if (self->subStep == DOSSUN_STOMP_FALL || self->subStep == DOSSUN_STOMP_WAIT) {
             self->rotation.x = AngleStepTowards_Shortest(
                 self->rotation.x,
@@ -385,9 +385,9 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
             if (self->mode == ITEM_REACT_ITEM_HIT) {
                 if (DEG_TO_RAD(90.0f) < Math_FAbs(Angle_Wrap(Vec3_ToYaw(&self->velocity) -
                                                                            self->rotation.y))) {
-                    w->u18.spinDir = -1.0f;
+                    w->spinDir = -1.0f;
                 } else {
-                    w->u18.spinDir = 1.0f;
+                    w->spinDir = 1.0f;
                 }
             }
             switch (self->mode) {
@@ -434,7 +434,7 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
     }
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(2.0f) * w->u18.spinDir + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(2.0f) * w->spinDir + self->rotation.x);
         break;
     case ITEM_REACT_FELL:
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, DEG_TO_RAD(1.0f));
@@ -452,5 +452,5 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
 /* A plain static helper of Item_Tick_Dossun, inlined there:
  * defined here, its constants open the unit's pool. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w) {
-    Item_ReturnToOwner(self, &w->groundY, &w->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(self, &w->groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

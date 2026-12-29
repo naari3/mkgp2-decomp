@@ -94,7 +94,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
         case ITEM_STEP_THROWN:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                self->common.u14.tether = 0.0f;
+                self->common.tether = 0.0f;
                 if (self->common.aliased) {
                     self->common.timers[0] = 900;
                 } else {
@@ -103,9 +103,9 @@ void Item_Tick_HighBeam(ItemObject *self) {
                 SoundMgr_PlaySE_Positional(SE_HIGH_BEAM, self->position);
                 self->subStep++;
             case HIGHBEAM_MOUNT:
-                self->common.u14.tether += 0.1f;
-                if (1.0f < self->common.u14.tether) {
-                    self->common.u14.tether = 1.0f;
+                self->common.tether += 0.1f;
+                if (1.0f < self->common.tether) {
+                    self->common.tether = 1.0f;
                     self->common.child = ItemObject_AllocFromPool(Item_HighBeam_InitOrDestroyBeam);
                     if (self->common.child != 0) {
                         self->common.child->common.SetAliased(self->common.aliased);
@@ -142,7 +142,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
             Mtx44_Scale_Uniform(1.5f, local, local);
             Matrix4_Multiply(m, local, m);
             Mtx_TransposeFromMtx44(m34, m);
-            Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.u14.tether);
+            Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.tether);
             Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
             self->scale = 1.5f * self->common.driver->GetItemSizeFactor();
             Item_HighBeam_UpdateBeam(self->common.child, self->sprite.matrix);

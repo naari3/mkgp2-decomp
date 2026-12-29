@@ -16,11 +16,11 @@ struct StickyItemWork {
         float groundY;  /* thrown or dropped: height above the ground */
         float angle;    /* clinging: sway angle */
         float tether;   /* returning to the owner */
-    } u14;
+    };
     /* 0x018 */ union {
         float amplitude;  /* clinging: sway amplitude */
         float tetherScale;
-    } u18;
+    };
     /* 0x01C */ float t;     /* clinging: move to the home offset, 0..1 */
     /* 0x020 */ float rate;  /* step of t per frame */
     /* 0x024 */ unsigned char pad_024[0x10];

@@ -41,7 +41,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self);
 
 /* The Rally-X car's tick: held, then on use it lays three smoke screens
  * (Item_Tick_RarryXSmoke), one every 30 frames between the kart's joints 10
- * and 11, and ends. u00.directHit counts the smoke screens here. */
+ * and 11, and ends. screens counts the smoke screens here. */
 void Item_Tick_RarryX(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     Vec j10;
@@ -79,7 +79,7 @@ void Item_Tick_RarryX(ItemObject *self) {
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 w->timers[0] = 30;
-                w->u00.directHit = 0;
+                w->screens = 0;
                 self->subStep++;
             case ITEM_STEP_RUN:
                 if (w->timers[0] == 0) {
@@ -93,8 +93,8 @@ void Item_Tick_RarryX(ItemObject *self) {
                         o->rotation.y = Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx());
                         o->common.SetUserFrom(*w);
                     }
-                    w->u00.directHit++;
-                    if (w->u00.directHit >= 3) {
+                    w->screens++;
+                    if (w->screens >= 3) {
                         Item_SetState(self, ITEM_STATE_DONE);
                     } else {
                         w->timers[0] = 30;
@@ -205,7 +205,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             Item_RarryX_Smoke(self);
             break;
         case ITEM_REACT_TETHER:
-            Item_ReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale, 0.0f, 0.0f);
+            Item_ReturnToOwner(self, &w->tether, &w->tetherScale, 0.0f, 0.0f);
             break;
         case ITEM_REACT_ITEM_HIT:
             Item_RarryX_Smoke(self);

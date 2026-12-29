@@ -55,7 +55,7 @@ void Item_Tick_Taru(ItemObject *item) {
         item->sprite.SetJointVisibilityByName("item_taru_joint", JOBJ_HIDDEN, 0);
         item->sprite.SetJointVisibilityByName("item_hahen_taru_joint", JOBJ_HIDDEN, 1);
         item->sprite.SetMatrixSourceEnabled(1);
-        state->u00.matrixEnabled = 1;
+        state->matrixEnabled = 1;
         Item_StartActiveWithPriority(item, 4);
     case ITEM_STATE_ACTIVE:
         Item_Taru_HeldAndHoming(item, state);
@@ -92,7 +92,7 @@ void Item_Tick_Taru(ItemObject *item) {
         return;
     }
     Item_Move(item);
-    if (state->u00.matrixEnabled) {
+    if (state->matrixEnabled) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);
         Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
@@ -135,7 +135,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            sub->u00.directHit = 0;
+            sub->launched = 0;
             Item_BeginFadeIn(self);
             self->subStep += 1;
             /* fallthrough */
@@ -149,7 +149,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                sub->u00.directHit = 1;
+                sub->launched = 1;
                 Item_InitLaunchFromKart(5.0f, DEG_TO_RAD(-10.0f), self, &sub->anchor);
                 self->step += 1;
                 self->subStep = 0;
@@ -169,7 +169,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[0] = 600;
             sub->timers[2] = 0;
             sub->timers[1] = 0;
-            sub->directHit = 0;
+            sub->reboundHit = 0;
             sub->bounces = 8;
             sub->rollSeCh = -1;
             self->subStep += 1;
@@ -196,9 +196,9 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             Item_HitOffKeepTarget(self, &sub->target);
             sub->StopBarrelRollSE();
             if (collision == ITEMCOLL_HIT) {
-                sub->directHit = 1;
+                sub->reboundHit = 1;
             } else {
-                sub->directHit = 0;
+                sub->reboundHit = 0;
             }
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
@@ -245,12 +245,12 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_LARGE);
                     sub->timers[1] = 3;
                 }
-                if (sub->directHit != 0) {
+                if (sub->reboundHit != 0) {
                     self->velocity.y *= -0.2f;
                 } else {
                     self->velocity.y *= -0.3f;
                 }
-                sub->directHit = 1;
+                sub->reboundHit = 1;
                 self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                                 self->position.y - groundY);
                 if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
@@ -350,7 +350,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
         break;
     }
     if (state->timers[0] == 0) {
-        if (state->directHit) {
+        if (state->reboundHit) {
             item->DispatchHit(0, 0, state->target);
         }
         TaruItem_Shatter(item, state);
@@ -365,7 +365,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
 /* Plain static helpers of Item_Tick_Taru, inlined there: defined here,
  * their constants open the unit's pool. */
 static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
-    Item_ReturnToOwner(item, &state->u14.tether, &state->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(item, &state->tether, &state->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
