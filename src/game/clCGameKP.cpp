@@ -190,6 +190,14 @@ struct KoopaFireball {
     void Update();
 };
 
+/* How Bowser breathes fire (BossKoopa::attack). */
+enum KoopaAttack {
+    KOOPA_ATTACK_NORMAL,
+    KOOPA_ATTACK_QUICK,  /* 1.2 times as fast */
+    KOOPA_ATTACK_SLOW,   /* the breath itself at 3/4 speed */
+    KOOPA_ATTACK_REVENGE /* after being hit: back and forth once more */
+};
+
 struct BossKoopa {
     /* state / reqState: the animation playing, an index into anims (the
      * _tamb, _frame, _damage_l and _damage_r models); STOPPED once the
@@ -728,7 +736,7 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC
     justChanged = 1;
     timer = 0.0f;
     wait = 60;
-    attack = 0;
+    attack = KOOPA_ATTACK_NORMAL;
     fireball = 0;
     waitRndIdx = OSTicksToSeconds(OSGetTick()) % 64;
     attackRndIdx = OSTicksToSeconds(OSGetTick()) % 48;
@@ -1037,30 +1045,30 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
                 reqState = BossKoopa::KOOPA_FLAME;
                 r = NextRand48(attackRndIdx);
                 if (r < 0.5f) {
-                    attack = 0;
+                    attack = KOOPA_ATTACK_NORMAL;
                 } else if (r < 0.75f) {
-                    attack = 1;
+                    attack = KOOPA_ATTACK_QUICK;
                 } else {
-                    attack = 2;
+                    attack = KOOPA_ATTACK_SLOW;
                 }
             }
         }
         break;
     case BossKoopa::KOOPA_FLAME:
         switch (attack) {
-        case 0:
+        case KOOPA_ATTACK_NORMAL:
             frame = timer;
             if (timer > 198.0f) {
                 reqState = BossKoopa::KOOPA_IDLE;
             }
             break;
-        case 1:
+        case KOOPA_ATTACK_QUICK:
             frame = 1.2f * timer;
             if (timer > 165.0f) {
                 reqState = BossKoopa::KOOPA_IDLE;
             }
             break;
-        case 2:
+        case KOOPA_ATTACK_SLOW:
             t = timer;
             if (t < 60.0f) {
                 frame = t;
@@ -1071,7 +1079,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
                 reqState = BossKoopa::KOOPA_IDLE;
             }
             break;
-        case 3:
+        case KOOPA_ATTACK_REVENGE:
             t = timer;
             if (t <= 150.0f) {
                 frame = t;
@@ -1091,7 +1099,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
         frame = timer;
         if (timer >= 69.0f) {
             reqState = BossKoopa::KOOPA_FLAME;
-            attack = 3;
+            attack = KOOPA_ATTACK_REVENGE;
         }
         break;
     }

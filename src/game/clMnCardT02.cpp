@@ -328,7 +328,7 @@ void clMnCardT02::Update() {
         break;
     case STATE_OPEN_CHOICE:
         if (MsgPopup_GetCurrent() == -1) {
-            if (g_currentSceneState < 44) {
+            if (g_currentSceneState < SYNC_RACE_RUN) {
                 if (slot == CREDIT_SLOT_CARD_RENEW) {
                     YesNo_Open(YESNO_RENEW_CARD_START, 1);
                 } else {

@@ -854,6 +854,14 @@ enum ItemTileSprite {
     RES_ITEM_TILE_NEW_W = 0x1425
 };
 
+/* The sync targets of the attract scene: the movie waits for the peers at its
+ * second cut, a page runs, and a NamCam page waits for them at its end. */
+enum AttractSyncTarget {
+    SYNC_MOVIE_START = 3,
+    SYNC_ATTRACT = 4,
+    SYNC_NAMCAM_END = 5
+};
+
 /* Sync targets outside the flow and the race: the service (test) menu is
  * open (ServiceButton_Handler does nothing then), the boot PCB check is
  * shown, and the boot notice after it (skipped with *DEBUG DISPLAY). */

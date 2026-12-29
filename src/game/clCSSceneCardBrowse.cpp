@@ -876,7 +876,7 @@ void clCSSceneCardBrowse::Update() {
         if (timeout == 0 || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM)) {
             SetRumbleMode(0, RUMBLE_FLICKER, 10);
             UiSE_Decide2();
-            SetSyncTarget(14);
+            SetSyncTarget(FLOW_CHARA + 1);
             state = STATE_LEAVE;
         } else if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
             UiSE_SelectChange();

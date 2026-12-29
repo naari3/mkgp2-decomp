@@ -816,14 +816,14 @@ inline void ItemWnd::SetGotItemText() {
     switch (kind) {
     case -1:
         break;
-    case 0:
-    case 1: {
-        sprintf(buf, "%s＆%s", Chara_GetName(0, -1), Chara_GetName(1, -1));
+    case CHARA_MARIO:
+    case CHARA_LUIGI: {
+        sprintf(buf, "%s＆%s", Chara_GetName(CHARA_MARIO, -1), Chara_GetName(CHARA_LUIGI, -1));
         break;
     }
-    case 8:
-    case 9: {
-        sprintf(buf, "%s＆%s", Chara_GetName(8, -1), Chara_GetName(9, -1));
+    case CHARA_PACMAN:
+    case CHARA_MSPACMAN: {
+        sprintf(buf, "%s＆%s", Chara_GetName(CHARA_PACMAN, -1), Chara_GetName(CHARA_MSPACMAN, -1));
         texts[1].advance = -4.0f;
         break;
     }

@@ -6535,7 +6535,7 @@ int BattleRoulette_TickAndGetCounter(void)
  * also the plain ITEM bit. */
 unsigned char Input_IsItemButtonPressed(int buttons)
 {
-    if ((g_currentSceneState == 4 || g_currentSceneState == 5) && (buttons & INPUT_ITEM)) {
+    if ((g_currentSceneState == SYNC_ATTRACT || g_currentSceneState == SYNC_NAMCAM_END) && (buttons & INPUT_ITEM)) {
         return 1;
     }
     if (buttons & (INPUT_ITEM_BLUE | INPUT_ITEM_RED)) {

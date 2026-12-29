@@ -1344,8 +1344,8 @@ public:
             TEXLoadPalette_Retry(&palette, "at_sp_nintendo_j.tpl");
         }
         TEXBindPaletteEntry_RGB(palette, &texObj, 0);
-        if (g_currentSceneState != 5) {
-            SetSyncTarget(4);
+        if (g_currentSceneState != SYNC_NAMCAM_END) {
+            SetSyncTarget(SYNC_ATTRACT);
         }
         Frame_SetClearColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
@@ -1715,7 +1715,7 @@ inline void clCSPartsNamcam::Update() {
             alpha = 0.0f;
         }
         if (t >= 600.0f) {
-            SetSyncTarget(5);
+            SetSyncTarget(SYNC_NAMCAM_END);
             state = NAMCAM_SYNC;
             t = 0.0f;
         }
@@ -3064,7 +3064,7 @@ void clCSPartsSales2::Update() {
             if (next < 21) {
                 mode = next;
                 if (mode == 1) {
-                    SetSyncTarget(3);
+                    SetSyncTarget(SYNC_MOVIE_START);
                 }
                 timer = 0;
                 if (coin != 0) {
@@ -3095,11 +3095,11 @@ void clCSPartsSales2::Update() {
     }
     {
         int st = PcbSyncTable_Ptr()->ready;
-        if (mode == 1 && g_currentSceneState == 3) {
+        if (mode == 1 && g_currentSceneState == SYNC_MOVIE_START) {
             if (g_pcbSyncReady && st == 2) {
-                SetSyncTarget(4);
+                SetSyncTarget(SYNC_ATTRACT);
             } else if (st == 1) {
-                SetSyncTarget(4);
+                SetSyncTarget(SYNC_ATTRACT);
             } else {
                 return;
             }
@@ -3801,7 +3801,7 @@ void clCSPartsNamcam2::Update() {
             alpha = 0.0f;
         }
         if (t >= 600.0f) {
-            SetSyncTarget(5);
+            SetSyncTarget(SYNC_NAMCAM_END);
             state = NAMCAM_SYNC;
             t = 0.0f;
         }
@@ -3929,8 +3929,8 @@ clCSSceneAttract::clCSSceneAttract() {
     }
     InitRumbleController(1);
     SetRumbleOutput(0, rumble);
-    if (g_currentSceneState != 5) {
-        SetSyncTarget(4);
+    if (g_currentSceneState != SYNC_NAMCAM_END) {
+        SetSyncTarget(SYNC_ATTRACT);
     }
     SetLocalPcbRole(0);
     g_playConfirmed = 0;
@@ -4440,7 +4440,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *variant)
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
         teSingleton<clMenuInput>::DeleteInstance();
     }
-    SetSyncTarget(4);
+    SetSyncTarget(SYNC_ATTRACT);
     SetLocalPcbRole(0);
     g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
