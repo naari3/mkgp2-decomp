@@ -124,6 +124,13 @@ struct clActionScale : clAction {
     float scale;
 };
 
+static inline void ApplyDamper(clEffectSteering *&owner, float &value, float &out) {
+    owner->SetDamper(value);
+    owner->steer = owner->owner->steerInput;
+    owner->force = 0.0f;
+    owner->SetForce(out);
+}
+
 struct clActionInputViscosity : clAction {
     clActionInputViscosity(clEffectSteering *p) : owner(p) {}
     virtual ~clActionInputViscosity() {}
@@ -132,10 +139,7 @@ struct clActionInputViscosity : clAction {
     }
     virtual void Step() {
         value = Saturate<float>(value + (target > value ? 0.01f : -0.01f), lo, hi);
-        owner->SetDamper(value);
-        owner->steer = owner->owner->steerInput;
-        owner->force = 0.0f;
-        owner->SetForce(out);
+        ApplyDamper(owner, value, out);
     }
     clEffectSteering *owner;
     float value, target, hi, lo, out;
@@ -236,10 +240,7 @@ struct clActionViscosity : clAction {
         } else {
             value = v;
         }
-        owner->SetDamper(value);
-        owner->steer = owner->owner->steerInput;
-        owner->force = 0.0f;
-        owner->SetForce(out);
+        ApplyDamper(owner, value, out);
     }
     clEffectSteering *owner;
     float value, hi, lo, vel, out;
