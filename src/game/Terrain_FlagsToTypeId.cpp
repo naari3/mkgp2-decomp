@@ -109,8 +109,8 @@ char *Terrain_FlagsToDebugString(unsigned int flags) {
     return buf;
 }
 
-/* The traction and slip factors of a face's flags follow (0x800A5284..
- * 0x800A5384; one unit with the above, they share their float literals). */
+/* Next the traction and slip factors of a face's flags, 0x800A5284..
+ * 0x800A5384 (one unit: the two functions share their float literals). */
 static unsigned int Terrain_PatchHi(unsigned int flags) {
     unsigned int mask = 0;
     unsigned int add = 0;
