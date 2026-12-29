@@ -53,6 +53,13 @@ clMnCardT02::~clMnCardT02() {
     CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
 }
 
+/* Forgets the player and starts the settings anew. */
+static inline void ResetPlayer() {
+    PlayerData_ResetForFlow();
+    clMnSetting_Destroy();
+    clMnSetting_GetInstance();
+}
+
 /* STATE_MAIN: renew (cursor 0) or eject (cursor 1). Inserted coins restart
  * the 1200-frame timer, and the first time the credit is complete while the
  * cursor is on eject, the cursor moves to renew. Proceed on renew spends the
@@ -101,9 +108,7 @@ void clMnCardT02::Select() {
             }
         } else {
             UiSE_Decide2();
-            PlayerData_ResetForFlow();
-            clMnSetting_Destroy();
-            clMnSetting_GetInstance();
+            ResetPlayer();
             g_cardT02PopupAlt = 0;
             state = STATE_EJECT;
             subState = STEP_EJECT_START;
@@ -117,9 +122,7 @@ void clMnCardT02::Select() {
         UiSE_SelectChange();
     }
     if (timer <= 0) {
-        PlayerData_ResetForFlow();
-        clMnSetting_Destroy();
-        clMnSetting_GetInstance();
+        ResetPlayer();
         if (cursor == 0) {
             fader->Set(0, 15, 15);
             state = STATE_CHOOSE_NO;
@@ -317,9 +320,7 @@ void clMnCardT02::Update() {
             --waitTimer;
         } else if (fader->frame >= fader->duration || input->IsPressed(g_mnProceedButtons[0])) {
             MsgPopup_Close();
-            PlayerData_ResetForFlow();
-            clMnSetting_Destroy();
-            clMnSetting_GetInstance();
+            ResetPlayer();
             g_cardT02PopupAlt = 0;
             this->state = STATE_EJECT;
             subState = STEP_EJECT_START;
