@@ -245,7 +245,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         if (self->AdvanceFallingDrop(1.6f, &landed, &groundY) != 0) {
             if (landed != 0) {
                 if (sub->timers[1] == 0) {
-                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_LARGE);
                     sub->timers[1] = 3;
                 }
                 if (sub->directHit != 0) {

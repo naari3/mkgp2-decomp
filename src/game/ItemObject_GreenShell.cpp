@@ -215,13 +215,13 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             if (w->eff != 0) {
                 switch (self->kind) {
                 case ITEM_MIDORI_KOURA:
-                    w->eff->variant = 0;
+                    w->eff->variant = GLOWTRAIL_BLUR;
                     break;
                 case ITEM_BLACK_KOURA:
-                    w->eff->variant = 1;
+                    w->eff->variant = GLOWTRAIL_AURA;
                     break;
                 case ITEM_GOLD_KOURA:
-                    w->eff->variant = 0;
+                    w->eff->variant = GLOWTRAIL_BLUR;
                     break;
                 }
                 switch (self->kind) {

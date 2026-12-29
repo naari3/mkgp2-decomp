@@ -199,12 +199,12 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
             Vec2_RotateY(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            fx->work.flags[0] = 0;
-            fx->work.flags[1] = 3;
-            fx->work.flags[2] = 0;
+            fx->work.smoke.grows = 0;
+            fx->work.smoke.size = SMOKE_LARGE;
+            fx->work.smoke.kind = SMOKE_WHITE;
             fx->work.driver = owner->target;
             Vec3_Set(&fx->work.offset, 1.0f, 1.0f, 1.0f);
-            fx->work.flags[3] = 0;
+            fx->work.smoke.shade = SMOKE_HALF;
         }
     }
 }

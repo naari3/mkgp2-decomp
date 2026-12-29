@@ -3,6 +3,13 @@
 
 struct ItemObject;
 
+/* How hard an item hit something: the size and number of the pieces. */
+enum HitFxStrength {
+    HITFX_SMALL = 1,
+    HITFX_MEDIUM,
+    HITFX_LARGE
+};
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 

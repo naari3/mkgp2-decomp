@@ -401,7 +401,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 res = self->AdvanceFallingDrop(0.0f, &landed, 0);
                 if (landed != 0) {
                     Vec vel = self->velocity;
-                    DrawEffect_ItemHitBurst_Spawn(self->position, vel, 2);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, vel, HITFX_MEDIUM);
                     self->velocity.x *= 0.8f;
                     self->velocity.y *= -0.3f;
                     self->velocity.z *= 0.8f;

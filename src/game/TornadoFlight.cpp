@@ -406,7 +406,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
                 self->position.y = groundY;
                 self->velocity.y = 0.0f;
                 if (work->timers[1] == 0) {
-                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_LARGE);
                     DrawEffect_ItemHitFx_Spawn(self->position, self);
                     work->timers[1] = 3;
                 }

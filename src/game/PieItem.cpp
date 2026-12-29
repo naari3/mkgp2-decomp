@@ -489,7 +489,7 @@ static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
 static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle)
 {
     Vec velocity;
-    effect->variant=1;
+    effect->variant=HITSPLASH_PIE;
     Vec3_Copy(&effect->pos,&item->position);
     Vec3_Set(&velocity,0.0f,0.0f,Rand_RangeFloat(1.0f,1.5f));
     if(kind==0) {

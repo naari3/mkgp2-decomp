@@ -228,7 +228,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             if (self->position.y + self->velocity.y < w->groundY - 3.0f || w->stopped != 0) {
                 if (w->stopped == 0) {
                     SoundMgr_PlaySE_Positional(SE_HEAVY_LAND, self->position, 0);
-                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_LARGE);
                     self->position.y = w->groundY - 3.0f;
                     if (w->hitKart != 0) {
                         DrawEffect *e = DrawEffect_SpawnDirect(Effect_DossunPressSpawner_Update);

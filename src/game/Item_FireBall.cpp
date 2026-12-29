@@ -252,10 +252,10 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             if (w->fx != 0) {
                 switch (self->kind) {
                 case ITEM_FIRE_BALL_M:
-                    w->fx->variant = 2;
+                    w->fx->variant = GLOWTRAIL_MARIO_SPARK;
                     break;
                 case ITEM_FIRE_BALL_L:
-                    w->fx->variant = 3;
+                    w->fx->variant = GLOWTRAIL_LUIGI_SPARK;
                     break;
                 }
                 Vec3_Set(&w->fx->slot.color, 1.0f, 1.0f, 1.0f);
@@ -445,9 +445,9 @@ void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed 
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (e != 0) {
             if (src->kind == ITEM_FIRE_BALL_M) {
-                e->variant = 3;
+                e->variant = HITSPLASH_MARIO_SPARK;
             } else {
-                e->variant = 4;
+                e->variant = HITSPLASH_LUIGI_SPARK;
             }
             Vec3_Copy(&e->pos, &src->position);
             Vec3_Set(&dir, 0.0f, 0.0f, 1.5f * Rand_RangeFloat(0.8f, 1.2f));
@@ -479,7 +479,7 @@ void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed 
                 e->work.target = src->hitBy;
             }
             if (type == SPLASH_BLOCKED || type == SPLASH_ITEM_HIT || type == SPLASH_WALL_END) {
-                e->work.flags[0] = 1;
+                e->work.hitSplash.big = 1;
             }
         }
     }

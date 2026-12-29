@@ -324,7 +324,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                 break;
             case GABYOU_SETTLE:
                 if (sub->timers[1] == 0) {
-                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 1);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_SMALL);
                     sub->timers[1] = 3;
                 }
                 slope = 5.0f / 3.0f;

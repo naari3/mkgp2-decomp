@@ -27,7 +27,7 @@ void Effect_SparkPlain_Update(DrawEffect *self);
 void Effect_StarBurst_Update(DrawEffect *self);
 
 /* A trail of sixteen glows that follow one another: by variant
- * FXMODEL_MARUBOKE_G, FXMODEL_TIP_AURA_W, FXMODEL_SPARK_MARIO or
+ * (GlowTrailVariant) FXMODEL_MARUBOKE_G, FXMODEL_TIP_AURA_W, FXMODEL_SPARK_MARIO or
  * FXMODEL_SPARK_LUIGI. */
 void Effect_GlowTrail_Update(DrawEffect *self) {
     int i;
@@ -39,16 +39,16 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
             group->children[spawn] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[spawn]) {
                 switch (self->variant) {
-                case 0:
+                case GLOWTRAIL_BLUR:
                     group->children[spawn]->slot.BindResourceEx(FXMODEL_MARUBOKE_G, 0);
                     break;
-                case 1:
+                case GLOWTRAIL_AURA:
                     group->children[spawn]->slot.BindResourceEx(FXMODEL_TIP_AURA_W, 0);
                     break;
-                case 2:
+                case GLOWTRAIL_MARIO_SPARK:
                     group->children[spawn]->slot.BindResourceEx(FXMODEL_SPARK_MARIO, 0);
                     break;
-                case 3:
+                case GLOWTRAIL_LUIGI_SPARK:
                     group->children[spawn]->slot.BindResourceEx(FXMODEL_SPARK_LUIGI, 0);
                     break;
                 }
@@ -84,7 +84,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
                     Vec3_Add_DestFirst(&group->children[i]->pos, &self->pos, &delta);
                 }
                 group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-                if (self->variant == 2 || self->variant == 3) {
+                if (self->variant == GLOWTRAIL_MARIO_SPARK || self->variant == GLOWTRAIL_LUIGI_SPARK) {
                     group->children[i]->slot.SetRotationZ(DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 }
                 float scale = 0.9f * ((16.0f - (ordinal - 8.0f)) / 16.0f) + 0.1f;
@@ -92,15 +92,15 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
                     scale = 1.0f;
                 }
                 switch (self->variant) {
-                case 0:
+                case GLOWTRAIL_BLUR:
                     break;
-                case 1:
+                case GLOWTRAIL_AURA:
                     scale *= 2.0f;
                     break;
-                case 2:
+                case GLOWTRAIL_MARIO_SPARK:
                     scale *= 1.3f;
                     break;
-                case 3:
+                case GLOWTRAIL_LUIGI_SPARK:
                     scale *= 1.3f;
                     break;
                 }
@@ -108,20 +108,20 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
                 group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
                 alpha = 0.8f * ((16.0f - ordinal) / 16.0f) + 0.2f;
                 switch (self->variant) {
-                case 2:
+                case GLOWTRAIL_MARIO_SPARK:
                     break;
-                case 3:
+                case GLOWTRAIL_LUIGI_SPARK:
                     break;
-                case 0:
+                case GLOWTRAIL_BLUR:
                     alpha *= 0.15f;
                     break;
-                case 1:
+                case GLOWTRAIL_AURA:
                     alpha *= 0.15f;
                     break;
                 }
                 group->children[i]->slot.alpha = alpha * self->slot.alpha;
                 group->children[i]->slot.visible = self->slot.visible;
-                if (self->variant == 2 || self->variant == 3) {
+                if (self->variant == GLOWTRAIL_MARIO_SPARK || self->variant == GLOWTRAIL_LUIGI_SPARK) {
                     Vec3_Copy(&group->children[i]->slot.color, &self->slot.color);
                 }
             }
@@ -384,46 +384,45 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
     self->slot.SetScaleUniform(self->scale);
 }
 
-/* One smoke puff: white, siratama or curse-purple smoke (flags[2]), tinted
- * by work.offset, sized by flags[1] (1..4), growing in unless flags[0]
+/* One smoke puff (work.smoke), tinted by work.offset, growing or fading in
  * and drifting with the kart it belongs to. */
 void Effect_SmokePiece_Update(DrawEffect *self) {
     Vec translation;
     Vec delta;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        switch (self->work.flags[2]) {
-        case 0:
+        switch (self->work.smoke.kind) {
+        case SMOKE_WHITE:
             self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
             break;
-        case 1:
+        case SMOKE_SIRATAMA:
             self->slot.BindResourceEx(FXMODEL_SMOKE_SIRATAMA_W, 0);
             break;
-        case 2:
+        case SMOKE_CURSE:
             self->slot.BindResourceEx(FXMODEL_SMOKE_CURSE_PURPLE, 0);
             break;
         }
         Vec3_Copy(&self->slot.color, &self->work.offset);
-        if (self->work.flags[0] == 0) {
+        if (self->work.smoke.grows == 0) {
             self->work.piece.grow = 1.0f;
         } else {
             self->work.piece.grow = 0.0f;
         }
-        switch (self->work.flags[1]) {
-        case 1:
+        switch (self->work.smoke.size) {
+        case SMOKE_SMALL:
             self->work.piece.size = 0.5f * Rand_RangeFloat(0.8f, 1.2f);
             break;
-        case 2:
+        case SMOKE_NORMAL:
             self->work.piece.size = Rand_RangeFloat(0.8f, 1.2f);
             break;
-        case 3:
+        case SMOKE_LARGE:
             self->work.piece.size = 1.5f * Rand_RangeFloat(0.8f, 1.2f);
             break;
-        case 4:
+        case SMOKE_HUGE:
             self->work.piece.size = 2.5f * Rand_RangeFloat(0.8f, 1.2f);
             break;
         }
-        if (self->work.flags[0] == 0) {
+        if (self->work.smoke.grows == 0) {
             self->work.piece.alpha = 0.0f;
         } else {
             self->work.piece.alpha = 1.0f;
@@ -483,25 +482,25 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         Vec3_Copy(&self->work.origin, &delta);
     }
     self->rot.z = Angle_Wrap(self->rot.z + self->work.piece.spin);
-    switch (self->work.flags[2]) {
-    case 0:
+    switch (self->work.smoke.kind) {
+    case SMOKE_WHITE:
         self->scale = 3.0f * (self->work.piece.grow * self->work.piece.size);
         break;
-    case 1:
+    case SMOKE_SIRATAMA:
         self->scale = 2.0f * (self->work.piece.grow * self->work.piece.size);
         break;
-    case 2:
+    case SMOKE_CURSE:
         self->scale = 2.0f * (self->work.piece.grow * self->work.piece.size);
         break;
     }
-    switch (self->work.flags[3]) {
-    case 0:
+    switch (self->work.smoke.shade) {
+    case SMOKE_HALF:
         self->slot.alpha = 0.5f * self->work.piece.alpha;
         break;
-    case 1:
+    case SMOKE_FULL:
         self->slot.alpha = self->work.piece.alpha;
         break;
-    case 2:
+    case SMOKE_THIN:
         self->slot.alpha = 0.2f * self->work.piece.alpha;
         break;
     }
@@ -510,48 +509,47 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
-/* One splash piece of a hit (variant 0 oil, 1 pie, 2 ink, 3 Mario's and
- * 4 Luigi's fire ball sparks; three times the size with flags[0]),
- * spinning, thrown out along vel and moving with the kart it belongs to. */
+/* One splash piece of a hit (HitSplashVariant; three times the size with
+ * work.hitSplash.big), spinning, thrown out along vel and moving with the kart it belongs to. */
 void Effect_HitSplash_Update(DrawEffect *self) {
     Vec translation;
     Vec delta;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         switch (self->variant) {
-        case 0:
+        case HITSPLASH_OIL:
             self->slot.BindResourceEx(FXMODEL_OIL_HANE, 0);
             break;
-        case 1:
+        case HITSPLASH_PIE:
             self->slot.BindResourceEx(FXMODEL_TIP_PIE, 0);
             break;
-        case 2:
+        case HITSPLASH_INK:
             self->slot.BindResourceEx(FXMODEL_TIP_INK, 0);
             break;
-        case 3:
+        case HITSPLASH_MARIO_SPARK:
             self->slot.BindResourceEx(FXMODEL_SPARK_MARIO, 0);
             break;
-        case 4:
+        case HITSPLASH_LUIGI_SPARK:
             self->slot.BindResourceEx(FXMODEL_SPARK_LUIGI, 0);
             break;
         }
         self->work.hitBurst.size = Rand_RangeFloat(0.7f, 1.3f);
         switch (self->variant) {
-        case 0:
+        case HITSPLASH_OIL:
             break;
-        case 1:
+        case HITSPLASH_PIE:
             self->work.hitBurst.size *= 3.0f;
             break;
-        case 2:
+        case HITSPLASH_INK:
             break;
-        case 3:
+        case HITSPLASH_MARIO_SPARK:
             self->work.hitBurst.size *= 0.3f;
             break;
-        case 4:
+        case HITSPLASH_LUIGI_SPARK:
             self->work.hitBurst.size *= 0.3f;
             break;
         }
-        if (self->work.flags[0]) {
+        if (self->work.hitSplash.big) {
             self->work.hitBurst.size *= 3.0f;
         }
         self->work.hitBurst.life = 1.0f;

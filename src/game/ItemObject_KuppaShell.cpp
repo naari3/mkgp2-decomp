@@ -197,7 +197,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
         if (self->AdvanceFallingDrop(2.5f, &landed, &gy)) {
             if (landed != 0) {
                 if (w->timers[1] == 0) {
-                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_LARGE);
                     w->timers[1] = 3;
                 }
                 self->velocity.y *= -0.1f;

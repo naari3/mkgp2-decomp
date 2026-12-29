@@ -312,7 +312,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                 break;
             case NEBANEBA_SETTLE:
                 if (sub->timers[1] == 0) {
-                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 2);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     sub->timers[1] = 3;
                 }
                 self->position.y = 1.2f * self->scale + groundY;
@@ -329,7 +329,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                 break;
             case NEBANEBA_SLIDE:
                 if (sub->timers[1] == 0) {
-                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 2);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     sub->timers[1] = 3;
                 }
                 self->position.y = 1.2f * self->scale + groundY;
@@ -458,7 +458,7 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
                 Vec2_RotateX(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
                 Vec2_RotateY(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
             }
-            fx->variant = 0;
+            fx->variant = HITSPLASH_OIL;
             fx->work.driver = 0;
             fx->work.target = target;
         }
@@ -475,7 +475,7 @@ static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver) {
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
             Vec2_RotateX(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
             Vec2_RotateY(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            fx->variant = 0;
+            fx->variant = HITSPLASH_OIL;
             fx->work.driver = driver;
             fx->work.target = 0;
         }

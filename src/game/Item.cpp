@@ -1054,7 +1054,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
                     DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 Vec2_RotateY(&effect->vel, &effect->vel,
                     DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-                effect->work.flags[1] = 1;
+                effect->work.smoke.size = SMOKE_SMALL;
                 effect->work.driver = common.driver;
                 Vec3_Set(&effect->work.offset, 1.0f, 1.0f, 1.0f);
             }

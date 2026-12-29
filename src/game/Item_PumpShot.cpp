@@ -557,7 +557,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         for (int i = 0; i < 5; i++) {
             DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
             if (e) {
-                e->variant = 2;
+                e->variant = HITSPLASH_INK;
                 Vec3_Copy(&e->pos, &self->position);
                 e->work.target = self->hitBy;
             }

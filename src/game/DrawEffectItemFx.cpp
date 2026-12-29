@@ -949,11 +949,11 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
                     Vec3_Add_DestFirst(&piece->pos, &self->pos, &offset);
                     Vec3_Scale(self->scale * Rand_RangeFloat(0.5f, 1.0f), &piece->vel, &piece->vel);
                     if (!self->work.flags[0]) {
-                        piece->work.flags[1] = 4;
+                        piece->work.smoke.size = SMOKE_HUGE;
                     } else {
-                        piece->work.flags[1] = 2;
+                        piece->work.smoke.size = SMOKE_NORMAL;
                     }
-                    piece->work.flags[3] = 1;
+                    piece->work.smoke.shade = SMOKE_FULL;
                     Vec3_Set(&piece->work.offset, 0.1f, 0.1f, 0.1f);
                 }
                 angle = Angle_Wrap(DEG_TO_RAD(60.0f) + angle);

@@ -523,7 +523,7 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
             effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         }
         if (effect != 0) {
-            effect->variant = 2;
+            effect->variant = HITSPLASH_INK;
             Vec3_Copy(&effect->pos, &item->position);
             Vec3_Set(&velocity, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
             switch (signedKind) {

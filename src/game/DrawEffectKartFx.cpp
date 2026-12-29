@@ -4058,10 +4058,10 @@ void Effect_SmokePieceSpawner_Update(DrawEffect *self)
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.5f);
             Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
             Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            e->work.flags[0] = 0;
-            e->work.flags[1] = 2;
-            e->work.flags[2] = 0;
-            e->work.flags[3] = 1;
+            e->work.smoke.grows = 0;
+            e->work.smoke.size = SMOKE_NORMAL;
+            e->work.smoke.kind = SMOKE_WHITE;
+            e->work.smoke.shade = SMOKE_FULL;
             e->work.driver = self->work.driver;
             switch (self->variant) {
             case 0:

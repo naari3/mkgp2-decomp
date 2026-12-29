@@ -217,7 +217,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
         if (item->AdvanceFallingDrop(0.0f, &landed, &groundHeight)) {
             if (landed) {
                 if (item->subStep == ITEM_TOSS_FLY) {
-                    DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, 3);
+                    DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, HITFX_LARGE);
                     SoundMgr_PlaySE_Positional(SE_ITEM_LAND, item->position, 0);
                     item->subStep = ITEM_TOSS_LANDED;
                 }

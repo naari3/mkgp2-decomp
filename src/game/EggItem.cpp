@@ -214,7 +214,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                                     &landed, &groundY) != 0) {
             if (landed != 0) {
                 if (sub->timers[1] == 0) {
-                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_LARGE);
                     sub->timers[1] = 3;
                 }
                 self->velocity.y *= -0.1f;

@@ -256,7 +256,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             }
             if (self->AdvanceFallingDrop(4.0f, &landed, 0)) {
                 if (landed != 0) {
-                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     Item_Stop(self);
                     self->subStep = ITEM_TOSS_LANDED;
                 }

@@ -399,9 +399,9 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             if (landed != 0) {
                 if (self->subStep == BANANA_FALL) {
                     if (self->kind != ITEM_JUMBO_BANANA) {
-                        DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
+                        DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     } else {
-                        DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
+                        DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_LARGE);
                     }
                     w->timers[0] = 900;
                     self->subStep = BANANA_ON_GROUND;

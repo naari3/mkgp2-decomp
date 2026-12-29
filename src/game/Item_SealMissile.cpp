@@ -414,7 +414,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                     float groundPitch = Vec3_PitchTo(&self->position, &tmpv);
                     self->rotation.x += Vec3_PitchTo(&self->position, &probe) - groundPitch;
                     if (0.1f < dist && w->timers[1] == 0) {
-                        DrawEffect_ItemHitOriented_Spawn(tmpv, self->velocity, 2);
+                        DrawEffect_ItemHitOriented_Spawn(tmpv, self->velocity, HITFX_MEDIUM);
                         w->timers[1] = 3;
                     }
                 }
@@ -604,7 +604,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     self->rotation.x += Vec3_PitchTo(&self->position, &pts[1]) - groundPitch;
                     if (0.1f < dist && w->timers[1] == 0) {
                         Vec3_Subtract_DestFirst(&diff, &w->anchor, &self->position);
-                        DrawEffect_ItemHitOriented_Spawn(pts[w->sparkPoint], diff, 1);
+                        DrawEffect_ItemHitOriented_Spawn(pts[w->sparkPoint], diff, HITFX_SMALL);
                         w->sparkPoint = (w->sparkPoint + 1) % 3;
                         w->timers[1] = 3;
                     }

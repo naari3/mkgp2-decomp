@@ -256,7 +256,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
                 if (landed != 0) {
                     SoundMgr_PlaySE_Positional(SE_ITEM_LAND, self->position, 0);
-                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 1);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_SMALL);
                     Item_Stop(self);
                     Item_NextStep(self);
                 }

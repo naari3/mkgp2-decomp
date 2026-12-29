@@ -358,7 +358,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             if (landed != 0) {
                 SoundMgr_PlaySE_Positional(SE_WANWAN_LAND, self->position, 0);
                 SoundMgr_PlaySE_Positional(SE_HEAVY_LAND, self->position, 0);
-                DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
+                DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_LARGE);
                 if (self->subStep != WANWAN_RUN_LAST_HOP) {
                     Item_BendVelocityByGroundProbe(&self->velocity, self->position, work->u14.angle,
                                                    Vec3_Magnitude(&self->velocity), (DEG_TO_RAD(-15.0f)));

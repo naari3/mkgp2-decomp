@@ -208,7 +208,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             }
             if (self->AdvanceFallingDrop(0.0f, &landed, &groundY)) {
                 if (landed != 0) {
-                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     Item_Stop(self);
                     self->sprite.SetAnim(2, 0.0f);
                     if (self->subStep == ITEM_TOSS_FLY) {
