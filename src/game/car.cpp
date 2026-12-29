@@ -96,6 +96,7 @@ struct ItemSecondaryLane {
     int itemId;                  /* 0x8: the item effect running on this lane, -1 for none */
     float blend;                 /* 0xc */
     int Handle(int itemId);
+    void Confirm();
     inline void Clear();
     inline ItemSecondaryLane(clCarObject *o, unsigned char act);
     unsigned char IsReflectLane() const;
@@ -1648,6 +1649,14 @@ void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0 */
     this->visual->SubmitRender();
 }
 
+/* Shows the held item on the kart, plays its sound and starts its effect. */
+inline void ItemSecondaryLane::Confirm() {
+    owner->visual->SetPrimaryItemVisual(itemId, 1);
+    owner->audio->PlayItemConfirmSE(itemId);
+    owner->driver->itemBus->ApplyItemConfirm(itemId);
+}
+
+
 /* A drift ends: the title statistics count it, then the tires, the engine sound
  * and the second lane's item go back to normal. */
 void clCarObject::EndDrift() {
@@ -1673,9 +1682,7 @@ void clCarObject::EndDrift() {
     if (sl->itemId >= 0) {
         switch (sl->itemId) {
         case ITEM_SHIELD:
-            sl->owner->visual->SetPrimaryItemVisual(sl->itemId, 1);
-            sl->owner->audio->PlayItemConfirmSE(sl->itemId);
-            sl->owner->driver->itemBus->ApplyItemConfirm(sl->itemId);
+            sl->Confirm();
             break;
         case ITEM_CAKE:
         case ITEM_NINNIKU:
@@ -1708,9 +1715,7 @@ void clCarObject::EndDrift() {
         case 0xfa:
         case 0x101:
         case 0x107:
-            sl->owner->visual->SetPrimaryItemVisual(sl->itemId, 1);
-            sl->owner->audio->PlayItemConfirmSE(sl->itemId);
-            sl->owner->driver->itemBus->ApplyItemConfirm(sl->itemId);
+            sl->Confirm();
             sl->owner->driver->itemBus->SnapshotAndClearSpawnFlags();
             break;
         }
