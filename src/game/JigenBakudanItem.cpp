@@ -610,12 +610,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
                 DrawEffect *effect = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (effect) {
                     DrawEffect_ThrowFrom(effect, &item->position, 0.6f, -60.0f, 0.0f);
-                    effect->work.smoke.grows = 1;
-                    effect->work.smoke.size = SMOKE_SMALL;
-                    effect->work.smoke.kind = SMOKE_SIRATAMA;
-                    effect->work.driver = context->target;
-                    Vec3_Set(&effect->work.offset, 0.5f, 0.5f, 1.0f);
-                    effect->work.smoke.shade = SMOKE_FULL;
+                    DrawEffect_SetSmoke(effect, SMOKE_SMALL, SMOKE_SIRATAMA, context->target, 0.5f, 0.5f, 1.0f, SMOKE_FULL);
                 }
             }
             SoundMgr_PlaySE_Positional(SE_ITEM_BURST, item->position);

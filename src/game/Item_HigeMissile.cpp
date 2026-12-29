@@ -293,12 +293,7 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             DrawEffect_ThrowFrom(e, &self->position, 0.6f, -60.0f, 0.0f);
-            e->work.smoke.grows = 1;
-            e->work.smoke.size = SMOKE_LARGE;
-            e->work.smoke.kind = SMOKE_WHITE;
-            e->work.driver = sub->target;
-            Vec3_Set(&e->work.offset, 0.7f, 0.7f, 0.7f);
-            e->work.smoke.shade = SMOKE_FULL;
+            DrawEffect_SetSmoke(e, SMOKE_LARGE, SMOKE_WHITE, sub->target, 0.7f, 0.7f, 0.7f, SMOKE_FULL);
         }
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);

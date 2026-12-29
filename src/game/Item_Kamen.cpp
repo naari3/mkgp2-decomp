@@ -309,12 +309,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
                 DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
                     DrawEffect_ThrowFrom(e, &self->position, 0.6f, -180.0f, 180.0f);
-                    e->work.smoke.grows = 1;
-                    e->work.smoke.size = SMOKE_NORMAL;
-                    e->work.smoke.kind = SMOKE_SIRATAMA;
-                    e->work.driver = sub->target;
-                    Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);
-                    e->work.smoke.shade = SMOKE_FULL;
+                    DrawEffect_SetSmoke(e, SMOKE_NORMAL, SMOKE_SIRATAMA, sub->target, 1.0f, 1.0f, 1.0f, SMOKE_FULL);
                 }
             }
             PlaySE(self);

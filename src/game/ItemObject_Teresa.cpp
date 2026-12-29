@@ -347,12 +347,7 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             DrawEffect_ThrowFrom(e, &jpos, 0.6f, -180.0f, 180.0f);
-            e->work.smoke.grows = 1;
-            e->work.smoke.size = SMOKE_NORMAL;
-            e->work.smoke.kind = SMOKE_SIRATAMA;
-            e->work.driver = sub->target;
-            Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);
-            e->work.smoke.shade = SMOKE_FULL;
+            DrawEffect_SetSmoke(e, SMOKE_NORMAL, SMOKE_SIRATAMA, sub->target, 1.0f, 1.0f, 1.0f, SMOKE_FULL);
         }
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);

@@ -22,4 +22,16 @@ static inline void DrawEffect_ThrowFrom(DrawEffect *&piece, Vec *const &from, fl
     DrawEffect_Scatter(piece, low, high);
 }
 
+/* A smoke piece that grows as it goes, in the colour (r, g, b); `driver` is
+ * the kart whose first-person view it hides from. */
+static inline void DrawEffect_SetSmoke(DrawEffect *&piece, int size, int kind, KartDriver *&driver, float r, float g, float b, int shade)
+{
+    piece->work.smoke.grows = 1;
+    piece->work.smoke.size = size;
+    piece->work.smoke.kind = kind;
+    piece->work.driver = driver;
+    Vec3_Set(&piece->work.offset, r, g, b);
+    piece->work.smoke.shade = shade;
+}
+
 #endif
