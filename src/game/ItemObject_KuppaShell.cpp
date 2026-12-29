@@ -51,7 +51,7 @@ void Item_Tick_KuppaShell(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_N_01_KOOPA_SHELL);
         self->sprite.SetJointVisibilityByName("it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("it_n_01_koware_joint", JOBJ_HIDDEN, 1);
-        Item_StartActiveWithPriority(self, 4);
+        self->StartActiveWithPriority(4);
     case ITEM_STATE_ACTIVE:
         Item_KuppaShell_Held(self, w);
         break;
@@ -62,11 +62,11 @@ void Item_Tick_KuppaShell(ItemObject *self) {
             break;
         case ITEM_REACT_ITEM_HIT:
             Item_ShellPile_Spawn(self, (ItemWorkCommon *)w);
-            Item_Finish(self);
+            self->Finish();
             break;
         case ITEM_REACT_WALL:
             Item_ShellPile_Spawn(self, (ItemWorkCommon *)w);
-            Item_Finish(self);
+            self->Finish();
             break;
         case ITEM_REACT_FELL:
             KuppaShell_RollFade(self, w);
@@ -77,10 +77,10 @@ void Item_Tick_KuppaShell(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }
@@ -101,21 +101,21 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_ShowFadingIn(self);
+            self->ShowFadingIn();
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(1.5f, DEG_TO_RAD(10.0f), 1.4f, self, ITEMHOLD_FADE_IN);
-            Item_HideInFirstPerson(self, w->driver);
+            self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
-                Item_Throw(self, &w->launch, 5.0f, DEG_TO_RAD(-10.0f), &w->launchPos);
+                self->Throw(&w->launch, 5.0f, DEG_TO_RAD(-10.0f), &w->launchPos);
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &w->launch);
+                self->Discard(&w->launch);
                 break;
             default:
                 KartDriver_GetJointPosition(&w->launchPos, w->driver, KARTJOINT_HAND);
@@ -127,7 +127,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             w->timers[0] = 600;
             w->timers[2] = 0;
             w->timers[1] = 0;
@@ -138,7 +138,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             break;
         }
         self->velocity.y += -0.2f;
-        Item_AccelForClass(self, 12.0f, 17.0f);
+        self->AccelForClass(12.0f, 17.0f);
         RaceVoice_OnItemMove(&self->position);
         Angle_TurnBy(self->rotation.y, 15.0f);
         self->EaseScale(8.0f);
@@ -163,19 +163,19 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             w->timers[2] = 5;
             break;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
+            self->ReportHitKeepTarget(&w->driver, &w->target);
             w->StopRollSE();
-            Item_React(self, ITEM_REACT_TETHER);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, w->timers[2]);
+        self->BackOnTrackAfter(w->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOffAndStop(self);
+            self->HitOffAndStop();
             w->StopRollSE();
-            Item_React(self, ITEM_REACT_ITEM_HIT);
+            self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
         if (self->CheckWallCollision(&n)) {
@@ -185,9 +185,9 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             if (w->bounces != 0) {
                 Item_BounceOffWall(0.5f, 0.0f, self, n, SE_ITEM_HIT, HITFX_LARGE);
             } else {
-                Item_HitOffAndStop(self);
+                self->HitOffAndStop();
                 w->StopRollSE();
-                Item_React(self, ITEM_REACT_WALL);
+                self->React(ITEM_REACT_WALL);
                 return;
             }
         }
@@ -203,15 +203,15 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 Item_TurnWithLean(self);
             }
         } else {
-            Item_HitOff(self);
+            self->HitOff();
             w->StopRollSE();
-            Item_React(self, ITEM_REACT_FELL);
+            self->React(ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
-            Item_HitOff(self);
+            self->HitOff();
             w->StopRollSE();
-            Item_React(self, ITEM_REACT_TIMEOUT);
+            self->React(ITEM_REACT_TIMEOUT);
             return;
         }
         SoundMgr_LoopSE(SE_KUPPA_SHELL_ROLL, self->position, w->seCh);
@@ -228,19 +228,19 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_SetFadeDelay(self, &w->timers[0]);
+        self->SetFadeDelay(&w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
-        if (Item_FadeStep(self, 0.05f)) {
-            Item_Finish(self);
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             return;
         }
     }
     self->velocity.y += -0.2f;
-    Item_AccelForClass(self, 12.0f, 17.0f);
+    self->AccelForClass(12.0f, 17.0f);
     Angle_TurnBy(self->rotation.y, 15.0f);
     self->EaseScale(8.0f);
     if (self->CheckWallCollision(&n)) {
@@ -257,5 +257,5 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
 /* Plain static helpers of Item_Tick_KuppaShell, inlined there:
  * defined here, their constants open the unit's pool. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w) {
-    Item_ReturnToOwner(self, &w->tether, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->ReturnToOwner(&w->tether, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

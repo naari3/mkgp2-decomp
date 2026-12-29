@@ -14,7 +14,7 @@
 static inline void Item_ChaseKart(ItemObject *&item, float cap50, float cap)
 {
     item->HomingScanAndSteer(&item->rotation.y, 0);
-    Item_AccelForClass(item, cap50, cap);
+    item->AccelForClass(cap50, cap);
     RaceVoice_OnItemMove(&item->position.x);
 }
 

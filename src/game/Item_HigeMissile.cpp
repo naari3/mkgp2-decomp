@@ -68,7 +68,7 @@ void Item_Tick_HigeMissile(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_U_01_HIGE);
-        Item_StartActiveWithPriority(self, 3);
+        self->StartActiveWithPriority(3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -104,10 +104,10 @@ void Item_Tick_HigeMissile(ItemObject *self) {
             sub->fx->Free();
         }
         sub->fx = 0;
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     if (sub->fx != 0) {
         Matrix4_Identity(m);
@@ -159,13 +159,13 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
         sub->child = ItemObject_AllocItemSetEffect();
-        Item_BeginFadeIn(self);
+        self->BeginFadeIn();
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
     }
     self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, 1.0f, DEG_TO_RAD(150.0f), 1.5f);
-    Item_HideInFirstPerson(self, sub->driver);
+    self->HideInFirstPerson(sub->driver);
     switch (sub->launch) {
     case ITEM_LAUNCH_RELEASE:
         self->sprite.animated = 1;
@@ -182,14 +182,14 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
                 Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);
             }
         }
-        Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
-        Item_NextStep(self);
+        self->DetachAndLaunch(5.0f, 0.0f, &sub->anchor);
+        self->NextStep();
         break;
     case ITEM_LAUNCH_DISCARD:
         sub->launch = 0;
         Item_FreeAndClear(&sub->child);
         self->sprite.alpha = 0.0f;
-        Item_SetState(self, ITEM_STATE_DONE);
+        self->SetState(ITEM_STATE_DONE);
         break;
     default:
         KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
@@ -202,7 +202,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
 void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        Item_HitOnWithShadow(self);
+        self->HitOnWithShadow();
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         sub->groundY = self->position.y - sub->groundY;
         sub->timers[0] = 300;
@@ -212,7 +212,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_AccelForClass(self, 17.0f, 22.0f);
+    self->AccelForClass(17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
     self->HomingScanAndSteer(&self->rotation.y, 0);
     self->EaseScale(2.0f);
@@ -224,43 +224,43 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
         if (collision == ITEMCOLL_BLOCKED) {
             Item_SayBlocked(self, sub->driver);
         }
-        Item_EndHit(self, &sub->target, &sub->directHit, collision);
-        Item_React(self, ITEM_REACT_HIT_KART);
+        self->EndHit(&sub->target, &sub->directHit, collision);
+        self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
         Item_SayDeflected(self, sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
-        Item_FlyFreeFor(self, &sub->timers[1], 5);
+        self->FlyFreeFor(&sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    Item_BackOnTrackAfter(self, sub->timers[1]);
+    self->BackOnTrackAfter(sub->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
-        Item_HitOff(self);
-        Item_ReactToHitStopping(self);
+        self->HitOff();
+        self->ReactToHitStopping();
         return;
     }
     if (self->CheckWallCollision() != 0) {
-        Item_StopAndReact(self, ITEM_REACT_WALL);
+        self->StopAndReact(ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
-        Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+        self->HitOffAndReact(ITEM_REACT_TIMEOUT);
         return;
     }
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+    self->HitOffAndReact(ITEM_REACT_TIMEOUT);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitHitter(&sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Out of time: stops, follows the ground and fades. */
@@ -275,8 +275,8 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_FadeStep(self, 0.1f)) {
-        Item_Finish(self);
+    if (self->FadeStep(0.1f)) {
+        self->Finish();
         return;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
@@ -290,5 +290,5 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
     Item_SmokeBurst(3, self, -60.0f, 0.0f, SMOKE_LARGE, SMOKE_WHITE, sub, 0.7f, 0.7f, 0.7f);
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
-    Item_Finish(self);
+    self->Finish();
 }

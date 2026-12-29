@@ -267,10 +267,10 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
         break;
     }
 
-    Item_HideInFirstPerson(self, w->target);
+    self->HideInFirstPerson(w->target);
     self->velocity.y -= 0.01f * w->spin;
     if (w->timers[0] == 0) {
-        if (Item_FadeStep(self, 0.05f)) {
+        if (self->FadeStep(0.05f)) {
             self->FreeToPool();
             return;
         }

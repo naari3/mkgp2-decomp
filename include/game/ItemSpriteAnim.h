@@ -7,10 +7,10 @@
 #include "game/types/ItemObject.h"
 
 /* Start sprite animation `anim` from its first frame, at scale 1. */
-static inline void Item_StartSpriteAnim(ItemObject *item, int anim)
+inline void ItemObject::StartSpriteAnim(int anim)
 {
-    item->sprite.SetAnim(anim);
-    item->sprite.SetSpeed(1.0f);
+    sprite.SetAnim(anim);
+    sprite.SetSpeed(1.0f);
 }
 
 #endif /* GAME_ITEMSPRITEANIM_H */

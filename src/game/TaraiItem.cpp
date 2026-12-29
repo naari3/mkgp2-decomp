@@ -67,8 +67,8 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
         break;
     }
     if (state->timers[0] == 0) {
-        if (Item_FadeStep(item, 0.05f)) {
-            Item_Finish(item);
+        if (item->FadeStep(0.05f)) {
+            item->Finish();
             return;
         }
     }
@@ -92,7 +92,7 @@ void Item_Tick_Tarai(ItemObject *item)
     case ITEM_STATE_SPAWN:
         if (item->kind == ITEM_TARAI) item->sprite.Init(ITEMMODEL_IT_B_03_TARAI);
         else item->sprite.Init(ITEMMODEL_IT_B_05_GOLD_TARAI);
-        Item_StartActiveWithPriority(item, 3);
+        item->StartActiveWithPriority(3);
     case ITEM_STATE_ACTIVE:
         Item_Tarai_Active(item, state);
         break;
@@ -119,10 +119,10 @@ void Item_Tick_Tarai(ItemObject *item)
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(item);
+        item->Dispose();
         return;
     }
-    Item_Move(item);
+    item->Move();
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     ItemObject_TickTimers(state->timers);
 }
@@ -145,14 +145,14 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             item->scale = 3.0f;
             item->sprite.alpha = 1.0f;
             item->sprite.animated = 1;
-            Item_SetStep(item, ITEM_STEP_THROWN);
+            item->SetStep(ITEM_STEP_THROWN);
             break;
         }
-        Item_NextStep(item);
+        item->NextStep();
     case ITEM_STEP_HELD:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            Item_ShowFadingIn(item);
+            item->ShowFadingIn();
             item->subStep++;
         case ITEM_STEP_RUN: {
             if (state->driver->IsFirstPersonViewer()) item->sprite.animated = 0;
@@ -163,10 +163,10 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             item->HoldInHandEuler(bind, rotation, ITEMHOLD_FADE_IN, 3.0f);
             switch (state->launch) {
             case ITEM_LAUNCH_RELEASE:
-                Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
+                item->Throw(&state->launch, 5.0f, 0.0f, &state->anchor);
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(item, &state->launch);
+                item->Discard(&state->launch);
                 break;
             default:
                 KartDriver_GetJointPosition(&state->anchor, state->driver, KARTJOINT_HAND);
@@ -192,7 +192,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         item->HomingScanAndSteer(0, 0);
-        Item_AccelForClass(item, 17.0f, 22.0f);
+        item->AccelForClass(17.0f, 22.0f);
         RaceVoice_OnItemMove(&item->position);
         Angle_TurnBy(item->rotation.y, 20.0f);
         Angle_TurnBy(state->lift, 30.0f);
@@ -202,17 +202,17 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             Vec3_ToYaw(&item->velocity), DEG_TO_RAD(45.0f), 30.0f);
         if (state->target != 0) {
             item->hitState = ITEMHIT_OFF;
-            Item_React(item, ITEM_REACT_HIT_KART);
+            item->React(ITEM_REACT_HIT_KART);
             break;
         }
         if (item->hitState == ITEMHIT_HIT) {
             item->hitState = ITEMHIT_OFF;
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 SoundMgr_PlaySE_Positional(SE_TARAI_KNOCKED, item->position);
-                Item_KnockUp(item, 0.1f);
-                Item_React(item, ITEM_REACT_ITEM_HIT);
+                item->KnockUp(0.1f);
+                item->React(ITEM_REACT_ITEM_HIT);
             } else {
-                Item_React(item, ITEM_REACT_PUSHED);
+                item->React(ITEM_REACT_PUSHED);
             }
             break;
         }
@@ -221,17 +221,17 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             item->hitState = ITEMHIT_OFF;
             Item_BounceOffWall(0.2f, 2.0f, item, wall, SE_TARAI_KNOCKED, HITFX_MEDIUM);
             Angle_TurnBy(item->rotation.x, 10.0f);
-            Item_React(item, ITEM_REACT_WALL);
+            item->React(ITEM_REACT_WALL);
             break;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->groundY)) {
             item->hitState = ITEMHIT_OFF;
-            Item_React(item, ITEM_REACT_FELL);
+            item->React(ITEM_REACT_FELL);
             break;
         }
         if (state->timers[0] == 0) {
             item->hitState = ITEMHIT_OFF;
-            Item_React(item, ITEM_REACT_TIMEOUT);
+            item->React(ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -252,7 +252,7 @@ enum TaraiDropSubStep {
 /* Enter the retreat phase with the requested number of remaining drops. */
 static void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)
 {
-    Item_SetStep(item, TARAI_RETREAT);
+    item->SetStep(TARAI_RETREAT);
     state->count = count;
 }
 
@@ -269,10 +269,10 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
     else item->sprite.animated = 1;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_Stop(item);
+        item->Stop();
         if (item->kind == ITEM_TARAI) state->count = 1;
         else state->count = 3;
-        Item_NextStep(item);
+        item->NextStep();
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
@@ -330,7 +330,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
                 break;
             case ITEMCOLL_HELD:
                 RaceVoice_OnItemHeld(state->driver, state->target);
-                Item_SetStep(item, TARAI_TETHER);
+                item->SetStep(TARAI_TETHER);
                 return;
             case ITEMCOLL_NO_HIT:
                 TaraiItem_BeginRetreat(item, state, 1);
@@ -360,8 +360,8 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         if (state->timers[0] == 0) {
-            if (Item_FadeStep(item, 0.05f)) {
-                Item_Finish(item);
+            if (item->FadeStep(0.05f)) {
+                item->Finish();
                 return;
             }
         }
@@ -374,7 +374,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
     case TARAI_TETHER:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            Item_StopNoShadow(item);
+            item->StopNoShadow();
             state->t = 0.0f;
             state->lift = item->scale;
             item->subStep++;
@@ -382,12 +382,12 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         default:
             break;
         }
-        Item_PullBackThenFinish(item, &state->t, state->lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+        item->PullBackThenFinish(&state->t, state->lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
         break;
     }
 }
 
 static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
 {
-    Item_OrbitHitter(item, &state->anchor, &state->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    item->OrbitHitter(&state->anchor, &state->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

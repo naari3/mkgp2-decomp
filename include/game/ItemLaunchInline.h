@@ -10,20 +10,20 @@
 
 /* Take the sprite off the kart's matrix and launch the item `distance`
  * ahead, bent by `bend`, from `origin` (0: the kart). */
-static inline void Item_DetachAndLaunch(ItemObject *item, float distance, float bend, const Vec *origin)
+inline void ItemObject::DetachAndLaunch(float distance, float bend, const Vec *origin)
 {
-    item->sprite.SetMatrixSourceEnabled(0);
-    Item_InitLaunchFromKart(distance, bend, item, origin);
+    sprite.SetMatrixSourceEnabled(0);
+    Item_InitLaunchFromKart(distance, bend, this, origin);
 }
 
 /* The holder chose to throw: show the sprite, clear the request
  * (`*launch`), launch the item and go on to the next step. */
-static inline void Item_Throw(ItemObject *item, signed char *launch, float distance, float bend, const Vec *origin)
+inline void ItemObject::Throw(signed char *launch, float distance, float bend, const Vec *origin)
 {
-    item->sprite.animated = 1;
+    sprite.animated = 1;
     *launch = 0;
-    Item_DetachAndLaunch(item, distance, bend, origin);
-    Item_NextStep(item);
+    DetachAndLaunch(distance, bend, origin);
+    NextStep();
 }
 
 #endif /* GAME_ITEMLAUNCHINLINE_H */

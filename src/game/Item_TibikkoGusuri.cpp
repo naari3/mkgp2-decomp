@@ -63,7 +63,7 @@ static void Item_Explode(ItemObject *self) {
         }
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
-    Item_Finish(self);
+    self->Finish();
 }
 
 /* The shrinking medicine: homes in; it rebounds off and shrinks the kart
@@ -75,19 +75,19 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_V_05_CHIBI);
-        Item_StartActiveWithPriority(self, 3);
+        self->StartActiveWithPriority(3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                Item_BeginFadeIn(self);
+                self->BeginFadeIn();
                 self->sprite.SetMatrixSourceEnabled(1);
                 self->subStep++;
             case ITEM_STEP_RUN:
                 Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(170.0f), 1.2f, self, ITEMHOLD_FADE_IN);
-                Item_HideInFirstPerson(self, sub->driver);
+                self->HideInFirstPerson(sub->driver);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
                     self->sprite.animated = 1;
@@ -95,10 +95,10 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
                     self->sprite.alpha = 0.0f;
                     sub->launch = 0;
                     Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-                    Item_NextStep(self);
+                    self->NextStep();
                     break;
                 case ITEM_LAUNCH_DISCARD:
-                    Item_Discard(self, &sub->launch);
+                    self->Discard(&sub->launch);
                     break;
                 default:
                     KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
@@ -132,10 +132,10 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
@@ -147,7 +147,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        Item_HitOnWithShadow(self);
+        self->HitOnWithShadow();
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         sub->groundY = self->position.y - sub->groundY;
         sub->timers[0] = 300;
@@ -157,7 +157,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->HomingScanAndSteer(&self->rotation.y, 0);
-    Item_AccelForClass(self, 17.0f, 22.0f);
+    self->AccelForClass(17.0f, 22.0f);
     self->EaseScale(2.0f);
     int collision = self->CheckCollision();
     switch (collision) {
@@ -167,39 +167,39 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
         if (collision == ITEMCOLL_BLOCKED) {
             Item_SayBlocked(self, sub->driver);
         }
-        Item_EndHit(self, &sub->target, &sub->directHit, collision);
-        Item_React(self, ITEM_REACT_HIT_KART);
+        self->EndHit(&sub->target, &sub->directHit, collision);
+        self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
         Item_SayDeflected(self, sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
-        Item_FlyFreeFor(self, &sub->timers[1], 5);
+        self->FlyFreeFor(&sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    Item_BackOnTrackAfter(self, sub->timers[1]);
+    self->BackOnTrackAfter(sub->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
-        Item_HitOff(self);
-        Item_ReactToHitStopping(self);
+        self->HitOff();
+        self->ReactToHitStopping();
         return;
     }
     if (self->CheckWallCollision(&wallResult) != 0) {
-        Item_StopAndReact(self, ITEM_REACT_WALL);
+        self->StopAndReact(ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
-        Item_HitOff(self);
-        Item_Finish(self);
+        self->HitOff();
+        self->Finish();
         return;
     }
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+    self->HitOffAndReact(ITEM_REACT_TIMEOUT);
 }
 
 /* After a kart hit: bounces off that kart, hits it, and bursts in smoke
@@ -240,16 +240,16 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             }
             SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
         }
-        Item_Finish(self);
+        self->Finish();
     }
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitHitter(&sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Out of time: settles on the ground and fades. */
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub) {
-    Item_DropAndFade(self, &sub->groundY, 2.0f, 7.0f);
+    self->DropAndFade(&sub->groundY, 2.0f, 7.0f);
 }

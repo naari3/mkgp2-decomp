@@ -83,7 +83,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_J_01_WARAIBUKURO);
         self->sprite.flags = SPRITE_OWN_ANIM;
-        Item_StartActiveWithPriority(self, 2);
+        self->StartActiveWithPriority(2);
     case ITEM_STATE_ACTIVE:
         Item_WaraiBukuro_HeldThrown(self, w);
         break;
@@ -116,10 +116,10 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     float scale[3] = { 1.0f, 1.0f, 1.0f };
     if (self->sprite.anim == 1) {
@@ -161,23 +161,23 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            Item_StartSpriteAnim(self, 0);
-            Item_BeginFadeIn(self);
+            self->StartSpriteAnim(0);
+            self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 0.56f, self, ITEMHOLD_FADE_IN);
-            Item_HideInFirstPerson(self, w->driver);
+            self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
-                Item_Throw(self, &w->launch, 5.0f, 0.0f, &w->offset);
+                self->Throw(&w->launch, 5.0f, 0.0f, &w->offset);
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &w->launch);
+                self->Discard(&w->launch);
                 break;
             default:
                 KartDriver_GetJointPosition(&w->offset, w->driver, KARTJOINT_HAND);
@@ -189,17 +189,17 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             ItemObject_GetGroundTypeAt(self->position, &w->groundY);
             w->groundY = self->position.y - w->groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
-            Item_StartSpriteAnim(self, 1);
+            self->StartSpriteAnim(1);
             self->subStep++;
         case ITEM_STEP_RUN:
             break;
         }
-        Item_AccelForClass(self, 17.0f, 22.0f);
+        self->AccelForClass(17.0f, 22.0f);
         RaceVoice_OnItemMove(&self->position);
         self->HomingScanAndSteer(&self->rotation.y, 0);
         self->EaseScale(1.0f);
@@ -207,55 +207,55 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, w->driver);
             self->DispatchHit(0, &self->position, 0);
-            Item_HitOffKeepTarget(self, &w->target);
-            Item_React(self, ITEM_REACT_HIT_KART);
+            self->HitOffKeepTarget(&w->target);
+            self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_BLOCKED:
             Item_SayBlocked(self, w->driver);
-            Item_HitOffKeepTarget(self, &w->target);
-            Item_PopUp(self, 0.2f);
-            Item_React(self, ITEM_REACT_BLOCKED);
+            self->HitOffKeepTarget(&w->target);
+            self->PopUp(0.2f);
+            self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, w->driver);
             w->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
-            Item_FlyFreeFor(self, &w->timers[1], 5);
+            self->FlyFreeFor(&w->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, ITEM_REACT_TETHER);
+            self->ReportHitKeepTarget(&w->driver, &w->target);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, w->timers[1]);
+        self->BackOnTrackAfter(w->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
+            self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_KnockUp(self, 0.2f);
+                self->KnockUp(0.2f);
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-                Item_StartSpriteAnim(self, 0);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
+                self->StartSpriteAnim(0);
+                self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_PUSHED);
             return;
         }
         if (self->CheckWallCollision(&n)) {
-            Item_HitOff(self);
+            self->HitOff();
             Item_BounceOffWall(0.2f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
-            Item_React(self, ITEM_REACT_WALL);
+            self->React(ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &w->groundY)) {
-            Item_HitOffAndReact(self, ITEM_REACT_FELL);
+            self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+            self->HitOffAndReact(ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -268,29 +268,29 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->groundY);
-        Item_BeginFallFade(self, &w->timers[0]);
+        self->BeginFallFade(&w->timers[0]);
         if (w->target != 0) {
             Vec kartPos;
             Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
             Vec3_Copy(&w->vel, &self->velocity);
-            Item_Stop(self);
+            self->Stop();
         }
-        Item_StartSpriteAnim(self, 0);
+        self->StartSpriteAnim(0);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
 
     if (w->timers[0] == 0) {
-        if (Item_FadeStep(self, 0.05f)) {
-            Item_Finish(self);
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             return;
         }
     }
     if (w->target == 0) {
         float groundY;
-        Item_FallUnlessTimeout(self, -0.1f);
+        self->FallUnlessTimeout(-0.1f);
         if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
             self->position.y += groundY - w->groundY;
             w->groundY = groundY;
@@ -370,14 +370,14 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     }
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
+        self->StopNoShadow();
         w->fx = DrawEffect_SpawnDirect(Effect_WaraiLine_Update);
         w->timers[1] = 10;
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_StartSpriteAnim(self, 4);
+            self->StartSpriteAnim(4);
             Vec3_Set(&self->rotation, 0.0f, 0.0f, 0.0f);
             Mtx44_Inverse_GaussJordan(inv, m);
             Mtx44_TransformVec3(&w->offset, inv, self->position);
@@ -431,10 +431,10 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             break;
         }
         if (w->timers[0] == 0) {
-            if (Item_FadeStep(self, 0.05f)) {
+            if (self->FadeStep(0.05f)) {
                 self->sprite.animated = 0;
                 DrawEffect_FreeAndClear(&w->fx);
-                Item_SetState(self, ITEM_STATE_DONE);
+                self->SetState(ITEM_STATE_DONE);
                 return;
             }
         }
@@ -480,7 +480,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         self->rotation.y = Vec3_HorizontalYawTo(&self->position, &fw);
         if (boost && w->timers[1] == 0) {
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &root);
-            Item_NextStep(self);
+            self->NextStep();
             return;
         }
         break;
@@ -497,10 +497,10 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             break;
         }
         if (w->timers[0] == 0) {
-            if (Item_FadeStep(self, 0.05f)) {
+            if (self->FadeStep(0.05f)) {
                 self->sprite.animated = 0;
                 DrawEffect_FreeAndClear(&w->fx);
-                Item_SetState(self, ITEM_STATE_DONE);
+                self->SetState(ITEM_STATE_DONE);
                 return;
             }
         }
@@ -511,26 +511,26 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         break;
     }
     self->EaseScale(0.8f * w->target->GetItemSizeFactor());
-    Item_HideInFirstPerson(self, w->target);
+    self->HideInFirstPerson(w->target);
 }
 
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w) {
-    Item_ReturnToOwnerAnim(self, &w->tether, &w->tetherScale, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->ReturnToOwnerAnim(&w->tether, &w->tetherScale, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &w->offset);
+        self->BeginOrbitHitter(&w->offset);
         w->timers[0] = 30;
-        Item_StartSpriteAnim(self, 0);
+        self->StartSpriteAnim(0);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(1.0f);
-    Item_OrbitThenFinish(self, &w->offset, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitThenFinish(&w->offset, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

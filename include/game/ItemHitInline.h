@@ -13,94 +13,94 @@
 #include "game/ItemMotionInline.h"
 
 /* Take the tracker lock and start hitting. */
-static inline void Item_HitOn(ItemObject *item)
+inline void ItemObject::HitOn()
 {
-    ItemTracker_AcquireLock(item);
-    ItemTracker_SetTrackPhase(item, 1);
-    item->hitState = ITEMHIT_ACTIVE;
+    ItemTracker_AcquireLock(this);
+    ItemTracker_SetTrackPhase(this, 1);
+    hitState = ITEMHIT_ACTIVE;
 }
 
 /* Give the tracker lock back and stop hitting. */
-static inline void Item_HitOff(ItemObject *item)
+inline void ItemObject::HitOff()
 {
-    ItemTracker_ReleaseLock(item);
-    item->hitState = ITEMHIT_OFF;
+    ItemTracker_ReleaseLock(this);
+    hitState = ITEMHIT_OFF;
 }
 
 /* Arm the item out on the course: start hitting and cast a shadow. */
-static inline void Item_HitOnWithShadow(ItemObject *item)
+inline void ItemObject::HitOnWithShadow()
 {
-    Item_HitOn(item);
-    item->sprite.castShadow = 1;
+    HitOn();
+    sprite.castShadow = 1;
 }
 
 /* Stop hitting and stop moving. */
-static inline void Item_HitOffAndStop(ItemObject *item)
+inline void ItemObject::HitOffAndStop()
 {
-    Item_HitOff(item);
-    Item_Stop(item);
+    HitOff();
+    Stop();
 }
 
 /* Stop hitting and go to reaction `mode`. */
-static inline void Item_HitOffAndReact(ItemObject *item, int mode)
+inline void ItemObject::HitOffAndReact(int mode)
 {
-    Item_HitOff(item);
-    Item_React(item, mode);
+    HitOff();
+    React(mode);
 }
 
 /* The item meets something that stops it: it no longer hits, stands still and
  * goes to the reaction `reaction`. */
-static inline void Item_StopAndReact(ItemObject *item, int reaction)
+inline void ItemObject::StopAndReact(int reaction)
 {
-    Item_HitOffAndStop(item);
-    Item_React(item, reaction);
+    HitOffAndStop();
+    React(reaction);
 }
 
 /* The chase is over once its time has run out. */
-static inline void Item_TimeOutChase(ItemObject *item, unsigned int &timer)
+inline void ItemObject::TimeOutChase(unsigned int &timer)
 {
-    if (timer == 0 && item->subStep == ITEM_CHASE_RUN) {
-        Item_HitOffAndReact(item, ITEM_REACT_TIMEOUT);
+    if (timer == 0 && subStep == ITEM_CHASE_RUN) {
+        HitOffAndReact(ITEM_REACT_TIMEOUT);
     }
 }
 
 /* Something struck the item: react to another item or to a kart. */
-static inline void Item_ReactToHit(ItemObject *item)
+inline void ItemObject::ReactToHit()
 {
-    if (item->hitSource == ITEMHIT_SRC_ITEM) {
-        Item_React(item, ITEM_REACT_ITEM_HIT);
+    if (hitSource == ITEMHIT_SRC_ITEM) {
+        React(ITEM_REACT_ITEM_HIT);
     } else {
-        Item_React(item, ITEM_REACT_PUSHED);
+        React(ITEM_REACT_PUSHED);
     }
 }
 
 /* The same, stopping the item when another item struck it. */
-static inline void Item_ReactToHitStopping(ItemObject *item)
+inline void ItemObject::ReactToHitStopping()
 {
-    if (item->hitSource == ITEMHIT_SRC_ITEM) {
-        Item_Stop(item);
-        Item_React(item, ITEM_REACT_ITEM_HIT);
+    if (hitSource == ITEMHIT_SRC_ITEM) {
+        Stop();
+        React(ITEM_REACT_ITEM_HIT);
         return;
     }
-    Item_React(item, ITEM_REACT_PUSHED);
+    React(ITEM_REACT_PUSHED);
 }
 
 /* The hit is over: keep the kart the tracker was locked on in `target`,
  * then give the lock back and stop hitting. */
-static inline void Item_HitOffKeepTarget(ItemObject *item, struct KartDriver **target)
+inline void ItemObject::HitOffKeepTarget(struct KartDriver **target)
 {
-    *target = ItemTracker_GetTargetKart(item);
-    Item_HitOff(item);
+    *target = ItemTracker_GetTargetKart(this);
+    HitOff();
 }
 
 /* The item reached the kart it was locked on: tell the announcer
  * (`*driver` used it on that kart; read after the tracker, as the item
  * ticks do), keep that kart in `target`, give the lock back and stop
  * hitting. */
-static inline void Item_ReportHitKeepTarget(ItemObject *item, struct KartDriver **driver, struct KartDriver **target)
+inline void ItemObject::ReportHitKeepTarget(struct KartDriver **driver, struct KartDriver **target)
 {
-    RaceVoice_OnItemHeld(*driver, ItemTracker_GetTargetKart(item));
-    Item_HitOffKeepTarget(item, target);
+    RaceVoice_OnItemHeld(*driver, ItemTracker_GetTargetKart(this));
+    HitOffKeepTarget(target);
 }
 
 /* Notes in `*directHit` whether the item hit the kart itself (1) or was
@@ -116,20 +116,20 @@ static inline void Item_NoteDirectHit(unsigned char *directHit, int hit)
 
 /* The hit (`hit`, an ITEMCOLL_*) is over: keeps the kart in `target`, stops
  * hitting and notes a direct hit. */
-static inline void Item_EndHit(ItemObject *item, struct KartDriver **target, unsigned char *directHit, int hit)
+inline void ItemObject::EndHit(struct KartDriver **target, unsigned char *directHit, int hit)
 {
-    Item_HitOffKeepTarget(item, target);
+    HitOffKeepTarget(target);
     Item_NoteDirectHit(directHit, hit);
 }
 
 /* The item reached a kart: hits it (unless what the kart held stopped it),
  * keeps the kart in `target` and stops hitting. */
-static inline void Item_StrikeAndEnd(ItemObject *item, int hit, struct KartDriver **target, signed char kind = 0, Vec *pos = 0)
+inline void ItemObject::StrikeAndEnd(int hit, struct KartDriver **target, signed char kind, Vec *pos)
 {
     if (hit == ITEMCOLL_HIT) {
-        item->DispatchHit(kind, pos, 0);
+        DispatchHit(kind, pos, 0);
     }
-    Item_HitOffKeepTarget(item, target);
+    HitOffKeepTarget(target);
 }
 
 #endif /* GAME_ITEMHITINLINE_H */

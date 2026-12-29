@@ -45,7 +45,7 @@ void Item_Tick_HandOver(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_E_01_MAGIC_HAND);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_HandOver_HandToHand(self, sub);
         break;
@@ -88,26 +88,26 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            Item_StartSpriteAnim(self, 0);
-            Item_BeginFadeIn(self);
+            self->StartSpriteAnim(0);
+            self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(1.0f, DEG_TO_RAD(-15.0f), 1.5f, self, ITEMHOLD_FADE_IN);
-            Item_HideInFirstPerson(self, sub->driver);
+            self->HideInFirstPerson(sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.SetMatrixSourceEnabled(0);
                 sub->launch = 0;
                 self->sprite.alpha = 1.0f;
-                Item_NextStep(self);
+                self->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &sub->launch);
+                self->Discard(&sub->launch);
                 break;
             }
             break;
@@ -118,7 +118,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         Mtx44_GetTranslation_ColMajor(&pos, m);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_StartSpriteAnim(self, 1);
+            self->StartSpriteAnim(1);
             Mtx44_Inverse_GaussJordan(inv, m);
             Mtx44_TransformVec3(&sub->offset, inv, self->position);
             if (sub->longLife) {
@@ -143,20 +143,20 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, Mtx44_GetYawOfPosZ(m),
                                                                DEG_TO_RAD(45.0f), 70.0f);
             if (sub->target != 0) {
-                Item_NextStep(self);
+                self->NextStep();
             } else if (sub->timers[0] == 0) {
                 self->subStep++;
             }
             break;
         case HANDOVER_GIVE_UP:
-            if (Item_FadeStep(self, 0.1f)) {
-                Item_Finish(self);
+            if (self->FadeStep(0.1f)) {
+                self->Finish();
                 return;
             }
             break;
         }
         if (self->sprite.state == SPRITE_ANIM_DONE) {
-            Item_StartSpriteAnim(self, 2);
+            self->StartSpriteAnim(2);
         }
         Float_StepUp(&sub->blend, 1.0f / 15.0f, 1.0f);
         Angle_TurnBy(sub->angle, 2.0f);
@@ -167,7 +167,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         y = Angle_Wrap(DEG_TO_RAD(45.0f) * sinf(sub->angle) + Mtx44_GetYawOfPosZ(m) + DEG_TO_RAD(180.0f));
         self->rotation.y = Angle_Wrap(Blend(self->rotation.y, y, sub->blend));
         self->scale = 1.5f * sub->driver->GetItemSizeFactor();
-        Item_HideInFirstPerson(self, sub->driver);
+        self->HideInFirstPerson(sub->driver);
         break;
     }
     case HANDOVER_STEAL: {
@@ -188,7 +188,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         case HANDOVER_REACH:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                Item_StartSpriteAnim(self, 2);
+                self->StartSpriteAnim(2);
                 sub->angle = 0.0f;
                 self->mode++;
             case ITEM_STEP_RUN:
@@ -208,7 +208,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         case HANDOVER_GRAB:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                Item_StartSpriteAnim(self, 3);
+                self->StartSpriteAnim(3);
                 self->mode++;
             case ITEM_STEP_RUN:
                 Vec3_Copy(&self->position, &pa);
@@ -237,10 +237,10 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             }
             break;
         case HANDOVER_FADE_OUT:
-            Item_HideInFirstPerson(self, sub->driver);
+            self->HideInFirstPerson(sub->driver);
             Vec3_Copy(&self->position, &pb);
-            if (Item_FadeStep(self, 0.1f)) {
-                Item_Finish(self);
+            if (self->FadeStep(0.1f)) {
+                self->Finish();
                 return;
             }
             break;

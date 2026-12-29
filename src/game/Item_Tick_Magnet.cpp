@@ -27,7 +27,7 @@ void Item_Tick_Magnet(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_07_MAGNET);
-        Item_ShowFadingIn(self);
+        self->ShowFadingIn();
         w->fx = DrawEffect_SpawnDirect(Effect_MagnetRing_Update);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
@@ -41,7 +41,7 @@ void Item_Tick_Magnet(ItemObject *self) {
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
         self->sprite.SetMatrix(m);
-        Item_HideInFirstPerson(self, w->driver);
+        self->HideInFirstPerson(w->driver);
         if (w->fx) {
             if (self->sprite.animated) {
                 w->fx->MagnetRing_FollowItem(self->sprite.matrix, self->sprite.alpha);

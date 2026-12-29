@@ -15,6 +15,6 @@
 void Item_Tick_Hou2(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     if (w->launch) {
-        Item_Dispose(self);
+        self->Dispose();
     }
 }

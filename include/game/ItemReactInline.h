@@ -9,107 +9,107 @@
 #include "game/ItemSpriteAnim.h"
 
 /* Circle the kart that hit the item until `keep` runs out, then end. */
-static inline void Item_OrbitThenFinish(ItemObject *item, Vec *anchor, unsigned int keep, float spinX, float spinY)
+inline void ItemObject::OrbitThenFinish(Vec *anchor, unsigned int keep, float spinX, float spinY)
 {
-    if (item->OrbitAnchorKart(anchor, keep, spinX, spinY)) {
-        Item_Finish(item);
+    if (OrbitAnchorKart(anchor, keep, spinX, spinY)) {
+        Finish();
     }
 }
 
 /* Pull the item back to its owner's kart, then end. */
-static inline void Item_PullBackThenFinish(ItemObject *item, float *tether, float tetherScale, float spinX, float spinY)
+inline void ItemObject::PullBackThenFinish(float *tether, float tetherScale, float spinX, float spinY)
 {
-    if (Item_AdvanceTetherToJoint13(tetherScale, spinX, spinY, item, tether)) {
-        Item_Finish(item);
+    if (Item_AdvanceTetherToJoint13(tetherScale, spinX, spinY, this, tether)) {
+        Finish();
     }
 }
 
 /* A reaction to being pushed: circles the kart that hit it for 30 frames,
  * spinning by spinX and spinY, then ends. */
-static inline void Item_OrbitHitter(ItemObject *item, Vec *anchor, unsigned int *timer, float scale, float spinX, float spinY)
+inline void ItemObject::OrbitHitter(Vec *anchor, unsigned int *timer, float scale, float spinX, float spinY)
 {
-    switch (item->step) {
+    switch (step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(item, anchor, timer, 30);
-        item->step++;
+        BeginOrbitHitterFor(anchor, timer, 30);
+        step++;
     case ITEM_STEP_RUN:
         break;
     }
-    item->EaseScale(scale);
-    Item_OrbitThenFinish(item, anchor, *timer, spinX, spinY);
+    EaseScale(scale);
+    OrbitThenFinish(anchor, *timer, spinX, spinY);
 }
 
 /* A reaction to meeting the owner's kart: pulled back to it, then ends. */
-static inline void Item_ReturnToOwner(ItemObject *item, float *tether, float *tetherScale, float spinX, float spinY)
+inline void ItemObject::ReturnToOwner(float *tether, float *tetherScale, float spinX, float spinY)
 {
-    switch (item->step) {
+    switch (step) {
     case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(item, tether, tetherScale);
-        item->step++;
+        BeginReturnToOwner(tether, tetherScale);
+        step++;
     case ITEM_STEP_RUN:
         break;
     }
-    Item_PullBackThenFinish(item, tether, *tetherScale, spinX, spinY);
+    PullBackThenFinish(tether, *tetherScale, spinX, spinY);
 }
 
 /* Item_ReturnToOwner that also starts the item's sprite animation `anim`. */
-static inline void Item_ReturnToOwnerAnim(ItemObject *item, float *tether, float *tetherScale, int anim, float spinX, float spinY)
+inline void ItemObject::ReturnToOwnerAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY)
 {
-    switch (item->step) {
+    switch (step) {
     case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(item, tether, tetherScale);
-        Item_StartSpriteAnim(item, anim);
-        item->step++;
+        BeginReturnToOwner(tether, tetherScale);
+        StartSpriteAnim(anim);
+        step++;
     case ITEM_STEP_RUN:
         break;
     }
-    Item_PullBackThenFinish(item, tether, *tetherScale, spinX, spinY);
+    PullBackThenFinish(tether, *tetherScale, spinX, spinY);
 }
 
 /* The same with the animation started first. */
-static inline void Item_ReturnToOwnerAnimFirst(ItemObject *item, float *tether, float *tetherScale, int anim, float spinX, float spinY)
+inline void ItemObject::ReturnToOwnerAnimFirst(float *tether, float *tetherScale, int anim, float spinX, float spinY)
 {
-    switch (item->step) {
+    switch (step) {
     case ITEM_STEP_SETUP:
-        Item_StartSpriteAnim(item, anim);
-        Item_BeginReturnToOwner(item, tether, tetherScale);
-        item->step++;
+        StartSpriteAnim(anim);
+        BeginReturnToOwner(tether, tetherScale);
+        step++;
     case ITEM_STEP_RUN:
         break;
     }
-    Item_PullBackThenFinish(item, tether, *tetherScale, spinX, spinY);
+    PullBackThenFinish(tether, *tetherScale, spinX, spinY);
 }
 
 /* The same with the animation started between stopping the item and
  * clearing the tether. */
-static inline void Item_ReturnToOwnerStopAnim(ItemObject *item, float *tether, float *tetherScale, int anim, float spinX, float spinY)
+inline void ItemObject::ReturnToOwnerStopAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY)
 {
-    switch (item->step) {
+    switch (step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(item);
-        Item_StartSpriteAnim(item, anim);
+        StopNoShadow();
+        StartSpriteAnim(anim);
         *tether = 0.0f;
-        *tetherScale = item->scale;
-        item->step++;
+        *tetherScale = scale;
+        step++;
     case ITEM_STEP_RUN:
         break;
     }
-    Item_PullBackThenFinish(item, tether, *tetherScale, spinX, spinY);
+    PullBackThenFinish(tether, *tetherScale, spinX, spinY);
 }
 
 /* A reaction that drops the item to `targetHeight` above the ground while it
  * fades; `height` is kept across the frames. */
-static inline void Item_DropAndFade(ItemObject *item, float *height, float scale, float targetHeight)
+inline void ItemObject::DropAndFade(float *height, float scale, float targetHeight)
 {
-    switch (item->step) {
+    switch (step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(item->position, height);
-        *height = item->position.y - *height;
-        item->step++;
+        ItemObject_GetGroundTypeAt(position, height);
+        *height = position.y - *height;
+        step++;
     case ITEM_STEP_RUN:
-        item->EaseScale(scale);
-        Item_AdvanceProjectileSimple(targetHeight, 1.0f, item, height);
-        Item_FadeOut(item, 0.1f);
+        EaseScale(scale);
+        Item_AdvanceProjectileSimple(targetHeight, 1.0f, this, height);
+        FadeOut(0.1f);
         break;
     }
 }

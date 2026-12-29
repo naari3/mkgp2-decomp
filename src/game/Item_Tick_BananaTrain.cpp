@@ -61,7 +61,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
                 sub->items[i]->hitState = ITEMHIT_OFF;
             }
         }
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -117,7 +117,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         self->sprite.animated = 1;
         self->sprite.TickAnim();
         self->sprite.animated = 0;
-        Item_HideInFirstPerson(self, sub->driver);
+        self->HideInFirstPerson(sub->driver);
         for (i = 0; i < TRIPLE_ITEMS; i++) {
             if (sub->items[i] != 0) {
                 JointByName_GetMatrix(sub->items[i]->sprite.matrix, &self->sprite,
@@ -143,11 +143,11 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
                                                    self->rotation.y, 5.0f, DEG_TO_RAD(-30.0f));
                 }
             }
-            Item_NextStep(self);
+            self->NextStep();
             break;
         case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
-            Item_SetState(self, ITEM_STATE_DONE);
+            self->SetState(ITEM_STATE_DONE);
             break;
         }
         break;
@@ -203,7 +203,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         break;
     }
 
-    Item_HideInFirstPerson(self, sub->driver);
+    self->HideInFirstPerson(sub->driver);
 
     for (int i = 0; i < TRIPLE_ITEMS; i++) {
         if (sub->items[i] == 0) {

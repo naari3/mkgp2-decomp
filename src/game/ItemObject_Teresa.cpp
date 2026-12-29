@@ -56,7 +56,7 @@ void Item_Tick_Teresa(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_C_00_TERESA);
-        Item_StartActiveWithPriority(self, 3);
+        self->StartActiveWithPriority(3);
     case ITEM_STATE_ACTIVE:
         ItemObject_Teresa_Tick_HeldAndHoming(self, sub);
         break;
@@ -89,11 +89,11 @@ void Item_Tick_Teresa(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
 
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
@@ -113,16 +113,16 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             self->rotation.y = Vec3_HorizontalYawTo(&self->position, &kartPos);
             self->scale = 1.0f;
             self->sprite.alpha = 1.0f;
-            Item_React(self, ITEM_REACT_HIT_KART);
+            self->React(ITEM_REACT_HIT_KART);
             return;
         }
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            Item_StartSpriteAnim(self, 5);
-            Item_BeginFadeIn(self);
+            self->StartSpriteAnim(5);
+            self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(-0.5f, DEG_TO_RAD(-15.0f), 0.7f, self, ITEMHOLD_FADE_IN);
@@ -135,11 +135,11 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             case ITEM_LAUNCH_RELEASE:
                 sub->launch = 0;
                 self->sprite.flags &= ~SPRITE_HIDDEN;
-                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
-                Item_NextStep(self);
+                self->DetachAndLaunch(5.0f, 0.0f, &sub->anchor);
+                self->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &sub->launch);
+                self->Discard(&sub->launch);
                 break;
             default:
                 KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
@@ -149,7 +149,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             self->sprite.SetAnim(0);
             self->sprite.SetSpeed(1.5f);
             ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
@@ -159,7 +159,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
-                Item_StartSpriteAnim(self, 1);
+                self->StartSpriteAnim(1);
                 self->subStep++;
             }
             break;
@@ -177,43 +177,43 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             Item_SayHit(self, sub->driver);
             sub->target = ItemTracker_GetTargetKart(self);
             self->DispatchHit(0, 0, 0);
-            Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
+            self->HitOffAndReact(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_BLOCKED:
             Item_SayBlocked(self, sub->driver);
-            Item_HitOffKeepTarget(self, &sub->target);
-            Item_React(self, ITEM_REACT_BLOCKED);
+            self->HitOffKeepTarget(&sub->target);
+            self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, sub->driver);
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
-            Item_FlyFreeFor(self, &sub->timers[1], 5);
+            self->FlyFreeFor(&sub->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            Item_React(self, ITEM_REACT_TETHER);
+            self->ReportHitKeepTarget(&sub->driver, &sub->target);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, sub->timers[1]);
+        self->BackOnTrackAfter(sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOffAndStop(self);
-            Item_ReactToHit(self);
+            self->HitOffAndStop();
+            self->ReactToHit();
             return;
         }
         if (self->CheckWallCollision() != 0) {
-            Item_StopAndReact(self, ITEM_REACT_WALL);
+            self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
         if (Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->groundY) == 0 && self->subStep == ITEM_CHASE_RUN) {
-            Item_HitOffAndReact(self, ITEM_REACT_FELL);
+            self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        Item_TimeOutChase(self, sub->timers[0]);
+        self->TimeOutChase(sub->timers[0]);
         break;
     }
 }
@@ -222,7 +222,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StartSpriteAnim(self, 4);
+        self->StartSpriteAnim(4);
         sub->timers[0] = 40;
         self->step++;
     case ITEM_STEP_RUN:
@@ -231,7 +231,7 @@ static void Teresa_Fade(ItemObject *self, TeresaWork *sub) {
     self->EaseScale(1.0f);
     Vec3_Scale(0.9f, &self->velocity, &self->velocity);
     if (sub->timers[0] == 0) {
-        Item_FadeOut(self, 0.05f);
+        self->FadeOut(0.05f);
     }
 }
 
@@ -254,8 +254,8 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Item_StartSpriteAnim(self, 2);
+        self->StopNoShadow();
+        self->StartSpriteAnim(2);
         sub->timers[0] = 1800;
         sub->timers[2] = 10;
         sub->blend = 0.0f;
@@ -263,19 +263,19 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         self->step++;
     case TERESA_BOUND_LAUGH:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
-            Item_StartSpriteAnim(self, 3);
+            self->StartSpriteAnim(3);
         }
         if (sub->timers[0] == 0 && self->sprite.state == SPRITE_ANIM_WRAP) {
             SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position);
-            Item_StartSpriteAnim(self, 4);
+            self->StartSpriteAnim(4);
             sub->timers[1] = 40;
             self->step++;
         }
         break;
     case TERESA_BOUND_FADE:
         if (sub->timers[1] == 0) {
-            if (Item_FadeStep(self, 0.05f)) {
-                Item_Finish(self);
+            if (self->FadeStep(0.05f)) {
+                self->Finish();
                 return;
             }
         }
@@ -318,15 +318,15 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub) {
-    Item_ReturnToOwnerStopAnim(self, &sub->tether, &sub->tetherScale, 1, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->ReturnToOwnerStopAnim(&sub->tether, &sub->tetherScale, 1, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Item_StartSpriteAnim(self, 1);
+        self->StopNoShadow();
+        self->StartSpriteAnim(1);
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
@@ -334,7 +334,7 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub) {
         break;
     }
     self->EaseScale(1.0f);
-    Item_OrbitThenFinish(self, &sub->anchor, sub->timers[0], 0.0f, DEG_TO_RAD(15.0f));
+    self->OrbitThenFinish(&sub->anchor, sub->timers[0], 0.0f, DEG_TO_RAD(15.0f));
 }
 
 /* Bursts into six smoke puffs from the centre joint with SE_ITEM_BURST and
@@ -351,5 +351,5 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
         }
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
-    Item_Finish(self);
+    self->Finish();
 }

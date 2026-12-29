@@ -38,7 +38,7 @@ void Item_Tick_Unibo(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_HideInFirstPerson(self, w->driver);
+    self->HideInFirstPerson(w->driver);
     if (w->launch) {
         if (w->launch == ITEM_LAUNCH_RELEASE) {
             for (int i = 0; i < 3; i++) {
@@ -85,7 +85,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_HideInFirstPerson(self, w->driver);
+    self->HideInFirstPerson(w->driver);
     if (self->variant == 0) {
         if (w->seCh < 0) {
             w->seCh = SoundMgr_FindFreeSEChannel(SE_UNIBO_LOOP);
@@ -101,14 +101,14 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
     }
-    Item_BackOnTrackAfter(self, w->timers[1]);
+    self->BackOnTrackAfter(w->timers[1]);
     if (w->timers[3] == 0) {
         if (!w->driver->itemBus->HasFlag(ITEMFX_UNIBO)) {
             w->timers[0] = 0;
         }
     }
     if (w->timers[0] == 0) {
-        if (Item_FadeStep(self, 0.1f)) {
+        if (self->FadeStep(0.1f)) {
             SoundMgr_EndSE(SE_UNIBO_LOOP, w->seCh);
             ItemTracker_ReleaseLock(self);
             self->FreeToPool();

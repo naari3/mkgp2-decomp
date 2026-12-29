@@ -58,11 +58,11 @@ static void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offset
             Mtx44_Inverse_GaussJordan(m, m);
             Mtx44_TransformVec3(&sub->anchor, m, self->position);
         }
-        Item_SetState(self, ITEM_STATE_REACT);
+        self->SetState(ITEM_STATE_REACT);
         break;
     case ITEM_LAUNCH_DISCARD:
         sub->launch = 0;
-        Item_SetState(self, ITEM_STATE_DONE);
+        self->SetState(ITEM_STATE_DONE);
         break;
     }
 }
@@ -79,7 +79,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
         self->sprite.alpha = 0.0f;
         sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         self->sprite.SetMatrixSourceEnabled(1);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         HeldTick(self, sub, offsets);
         break;
@@ -91,7 +91,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    Item_HideInFirstPerson(self, sub->driver);
+    self->HideInFirstPerson(sub->driver);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     if (sub->fx) {
         Vec pos;
@@ -141,8 +141,8 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         sub->speed += g_superStarRiseAccel;
         sub->height += sub->speed;
         if (g_superStarFadeHeight < sub->phase) {
-            if (Item_FadeStep(self, 0.1f)) {
-                Item_Finish(self);
+            if (self->FadeStep(0.1f)) {
+                self->Finish();
                 return;
             }
         }

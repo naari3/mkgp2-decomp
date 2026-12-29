@@ -69,7 +69,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_B_01_HIGH_BEAM);
         self->sprite.SetMatrixSourceEnabled(1);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
@@ -77,17 +77,17 @@ void Item_Tick_HighBeam(ItemObject *self) {
             self->step++;
         case ITEM_STEP_HELD:
             Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(135.0f), 1.2f, self, ITEMHOLD_FADE_IN);
-            Item_HideInFirstPerson(self, self->common.driver);
+            self->HideInFirstPerson(self->common.driver);
             switch (self->common.launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 self->common.launch = 0;
                 self->sprite.alpha = 1.0f;
-                Item_NextStep(self);
+                self->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
                 self->common.launch = 0;
-                Item_Finish(self);
+                self->Finish();
                 break;
             }
             break;
@@ -129,10 +129,10 @@ void Item_Tick_HighBeam(ItemObject *self) {
                 }
                 break;
             case HIGHBEAM_FADE:
-                Item_FadeOut(self, 0.1f);
+                self->FadeOut(0.1f);
                 break;
             }
-            Item_HideInFirstPerson(self, self->common.driver);
+            self->HideInFirstPerson(self->common.driver);
             KartDriver_ReadMatrix(root, self->common.driver);
             Matrix4_Identity(local);
             Matrix4_PreMultiplyRotX(DEG_TO_RAD(5.0f), local, local);
@@ -152,7 +152,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
     case ITEM_STATE_REACT:
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
     ItemObject_TickTimers(self->common.timers);
@@ -433,7 +433,7 @@ void Item_Tick_Onara(ItemObject *self) {
                 Mtx44_TransformVec3(&cloud->position, m, g_onaraCloudOffset);
                 cloud->common.SetUserFrom(self->common);
             }
-            Item_Dispose(self);
+            self->Dispose();
             return;
         }
         break;

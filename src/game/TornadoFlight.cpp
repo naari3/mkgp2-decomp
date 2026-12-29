@@ -122,7 +122,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
         break;
     }
 
-    Item_HideInFirstPerson(self, sub->common.driver);
+    self->HideInFirstPerson(sub->common.driver);
 
     if (sub->common.launch != 0) {
         if (sub->common.launch == ITEM_LAUNCH_RELEASE) {
@@ -140,7 +140,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
             sub->tornado.children[i]->FreeToPool();
             sub->tornado.children[i] = 0;
         }
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
 
@@ -218,7 +218,7 @@ void Item_Tornado_Flight(ItemObject *self) {
                 }
             }
         }
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Item_Tornado_LockOnHoming(self, &sub->common);
@@ -253,7 +253,7 @@ void Item_Tornado_Flight(ItemObject *self) {
         return;
     }
 
-    Item_Move(self);
+    self->Move();
     if (sub->common.rollSeCh < 0) {
         sub->common.rollSeCh = SoundMgr_FindFreeSEChannel(SE_TORNADO);
         if (sub->common.rollSeCh >= 0) {
@@ -330,7 +330,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOn(self);
+            self->HitOn();
             work->timers[0] = 300;
             work->timers[1] = 0;
             work->timers[2] = 0;
@@ -343,7 +343,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             break;
         case TORNADO_ON_GROUND:
             self->EaseScale(1.0f);
-            Item_AccelForClass(self, 12.0f, 17.0f);
+            self->AccelForClass(12.0f, 17.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }
@@ -369,7 +369,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
         case ITEMCOLL_HELD:
             Item_SayHeld(self, work->driver);
             work->target = ItemTracker_GetTargetKart(self);
-            Item_HitOffAndReact(self, ITEM_REACT_TETHER);
+            self->HitOffAndReact(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_BLOCKED:
             Item_SayBlocked(self, work->driver);
@@ -378,15 +378,15 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, work->timers[2]);
+        self->BackOnTrackAfter(work->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOffAndReact(self, ITEM_REACT_ITEM_HIT);
+            self->HitOffAndReact(ITEM_REACT_ITEM_HIT);
             return;
         }
         if (self->CheckWallCollision() != 0) {
-            Item_HitOff(self);
-            Item_Stop(self);
-            Item_React(self, ITEM_REACT_WALL);
+            self->HitOff();
+            self->Stop();
+            self->React(ITEM_REACT_WALL);
             return;
         }
         if (self->AdvanceFallingDrop(0.0f, &landed, &groundY) != 0) {
@@ -403,13 +403,13 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
                 }
             }
         } else {
-            Item_HitOff(self);
-            Item_Stop(self);
-            Item_React(self, ITEM_REACT_FELL);
+            self->HitOff();
+            self->Stop();
+            self->React(ITEM_REACT_FELL);
             return;
         }
         if (work->timers[0] == 0) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+            self->HitOffAndReact(ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -424,7 +424,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
         self->step++;
         /* fall through */
     case TORNADO_SHRINK:
-        if (Item_FadeStep(self, 0.05f)) {
+        if (self->FadeStep(0.05f)) {
             self->sprite.alpha = 0.0f;
             sub->common.timers[0] = 0x78;
             self->step += 1;
@@ -441,7 +441,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
         break;
     case TORNADO_HIDDEN:
         if (sub->common.timers[0] == 0) {
-            Item_SetState(self, ITEM_STATE_DONE);
+            self->SetState(ITEM_STATE_DONE);
         }
         break;
     }
@@ -452,7 +452,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
 static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_Stop(self);
+        self->Stop();
         sub->common.tether = 0.0f;
         sub->tornado.scaleStep = self->scale;
         self->step++;
@@ -467,7 +467,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
         break;
     case TORNADO_HIDDEN:
         if (sub->common.timers[0] == 0) {
-            Item_SetState(self, ITEM_STATE_DONE);
+            self->SetState(ITEM_STATE_DONE);
         }
         break;
     }

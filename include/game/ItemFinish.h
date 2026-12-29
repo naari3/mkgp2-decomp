@@ -8,39 +8,39 @@
 
 #include "game/types/ItemObject.h"
 
-static inline void Item_Finish(ItemObject *item)
+inline void ItemObject::Finish()
 {
-    item->sprite.animated = 0;
-    item->state = ITEM_STATE_DONE;
-    item->step = ITEM_STEP_SETUP;
+    sprite.animated = 0;
+    state = ITEM_STATE_DONE;
+    step = ITEM_STEP_SETUP;
 }
 
 /* Fade the sprite out by `step`; true once it is gone. */
-static inline bool Item_FadeStep(ItemObject *item, float step)
+inline bool ItemObject::FadeStep(float step)
 {
-    item->sprite.alpha -= step;
-    if (item->sprite.alpha < 0.0f) {
+    sprite.alpha -= step;
+    if (sprite.alpha < 0.0f) {
         return true;
     }
     return false;
 }
 
 /* Fade the sprite out by `step`; once it is gone, end the object. */
-static inline void Item_FadeOut(ItemObject *item, float step)
+inline void ItemObject::FadeOut(float step)
 {
-    item->sprite.alpha -= step;
-    if (item->sprite.alpha < 0.0f) {
-        Item_Finish(item);
+    sprite.alpha -= step;
+    if (sprite.alpha < 0.0f) {
+        Finish();
     }
 }
 
 /* A held item that is let go of without being used: clear the pending
  * launch request (`*launch`, the holder's throw / drop / discard choice)
  * and end the object. */
-static inline void Item_Discard(ItemObject *item, signed char *launch)
+inline void ItemObject::Discard(signed char *launch)
 {
     *launch = 0;
-    Item_Finish(item);
+    Finish();
 }
 
 /* Free the item object held in `*slot` (a child or a carried item) and

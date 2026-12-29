@@ -289,7 +289,7 @@ void Item_Tick_Hammer(ItemObject *self) {
         self->FadeIn(0.1f);
         break;
     case ITEM_LAUNCH_RELEASE:
-        if (Item_FadeStep(self, 0.02f)) {
+        if (self->FadeStep(0.02f)) {
             self->sprite.alpha = 0.0f;
             done = 1;
         }
@@ -304,7 +304,7 @@ void Item_Tick_Hammer(ItemObject *self) {
             SoundMgr_EndSE(SE_ELECTRIC_LOOP, w->seCh);
         }
         ItemTracker_ReleaseLock(self);
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
     if (w->fired != 0) {
@@ -329,7 +329,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     }
     if (w->grow < 1.0f) {
         self->sprite.animated = 1;
-    } else Item_HideInFirstPerson(self, w->driver);
+    } else self->HideInFirstPerson(w->driver);
     self->scale =
         g_hammerPoses[self->variant][0].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (w->grow < 1.0f) {
@@ -476,7 +476,7 @@ void Item_Tick_Food(ItemObject *self) {
             break;
         }
         DrawEffect_FinishAndClear(&w->fx);
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
     self->FadeIn(0.1f);
@@ -496,7 +496,7 @@ void Item_Tick_Food(ItemObject *self) {
         self->HoldInHand(g_handheldItemPoses[self->variant].ofs, rot2, ITEMHOLD_AS_IS,
                                        g_handheldItemPoses[self->variant].scale);
     }
-    Item_HideInFirstPerson(self, w->driver);
+    self->HideInFirstPerson(w->driver);
     self->sprite.TickAnim();
     switch (self->kind) {
     case ITEM_OISII_BANANA:
@@ -620,7 +620,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             break;
         }
         w->timers[0] = 0;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         break;
     }
@@ -628,7 +628,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
     if (w->launch) {
         Item_FreeAndClear(&w->child);
         DrawEffect_FinishAndClear(&w->fx);
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
     if (self->kind == ITEM_MIRACLE_KINOKO) {
@@ -675,7 +675,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
     self->sprite.TickAnim();
     Float_StepUp(&w->fade, 0.1f, 1.0f);
     self->sprite.alpha = w->fade;
-    Item_HideInFirstPerson(self, w->driver);
+    self->HideInFirstPerson(w->driver);
     switch (self->kind) {
     case ITEM_MIRACLE_KINOKO:
         if (w->fx != 0) {
@@ -815,7 +815,7 @@ void Item_Tick_KartGear(ItemObject *self) {
 
     if (w->launch) {
         DrawEffect_FinishAndClear(&w->fx);
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
     self->FadeIn(0.1f);
@@ -828,7 +828,7 @@ void Item_Tick_KartGear(ItemObject *self) {
     }
     self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, ITEMHOLD_AS_IS,
                                    g_kartGearPoses[self->variant].scale);
-    Item_HideInFirstPerson(self, w->driver);
+    self->HideInFirstPerson(w->driver);
     self->sprite.TickAnim();
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     if (w->fx != 0) {
@@ -968,7 +968,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             ofs.y += (1.0f + sinf(sub->angle)) / 2.0f;
         }
         self->HoldInHand(ofs, rot, ITEMHOLD_AS_IS, g_powerupPoses[self->variant].scale);
-        Item_HideInFirstPerson(self, sub->driver);
+        self->HideInFirstPerson(sub->driver);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:
             sub->launch = 0;
@@ -980,12 +980,12 @@ void Item_Tick_Powerup(ItemObject *self) {
                 Mtx44_Inverse_GaussJordan(inv, inv);
                 Mtx44_TransformVec3(&sub->offset, inv, self->position);
             }
-            Item_SetState(self, ITEM_STATE_REACT);
+            self->SetState(ITEM_STATE_REACT);
             break;
         case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
             DrawEffect_FinishAndClear(&sub->fx);
-            Item_SetState(self, ITEM_STATE_DONE);
+            self->SetState(ITEM_STATE_DONE);
             return;
         }
         break;
@@ -1012,7 +1012,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
 
@@ -1092,7 +1092,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            Item_SetState(self, ITEM_STATE_DONE);
+            self->SetState(ITEM_STATE_DONE);
             return;
         }
     }
@@ -1140,8 +1140,8 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     }
     sub->angle -= 0.2f;
     if (sub->angle < 0.0f) {
-        if (Item_FadeStep(self, 0.1f)) {
-            Item_Finish(self);
+        if (self->FadeStep(0.1f)) {
+            self->Finish();
             return;
         }
     }
@@ -1151,7 +1151,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
         KartDriver_ReadMatrix(root, sub->driver);
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
-    Item_HideInFirstPerson(self, sub->driver);
+    self->HideInFirstPerson(sub->driver);
 }
 
 /* The fairy's steps (0 is ITEM_STEP_SETUP). */
@@ -1170,7 +1170,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StartSpriteAnim(self, 1);
+        self->StartSpriteAnim(1);
         sub->angle = 0.0f;
         sub->timers[0] = 0;
         self->step++;
@@ -1186,8 +1186,8 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         }
         break;
     case FAIRY_FADE_OUT:
-        if (Item_FadeStep(self, 0.1f)) {
-            Item_Finish(self);
+        if (self->FadeStep(0.1f)) {
+            self->Finish();
             return;
         }
         break;
@@ -1229,7 +1229,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         }
         sub->timers[0] = 2;
     }
-    Item_HideInFirstPerson(self, sub->driver);
+    self->HideInFirstPerson(sub->driver);
 }
 
 /* The monster shield's steps (0 is ITEM_STEP_SETUP). */
@@ -1273,7 +1273,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     w->angle -= DEG_TO_RAD(12.0f);
     if (w->angle < 0.0f) {
         self->sprite.animated = 0;
-        Item_SetState(self, ITEM_STATE_DONE);
+        self->SetState(ITEM_STATE_DONE);
         return;
     }
     self->sprite.alpha = w->angle / DEG_TO_RAD(180.0f);
@@ -1301,7 +1301,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
         self->rotation.y =
             Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
     }
-    Item_HideInFirstPerson(self, w->driver);
+    self->HideInFirstPerson(w->driver);
 }
 
 /* One of the three ghosts of the monster shield (ITEM_MONSTER_SHIELD)
@@ -1362,7 +1362,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         }
         if (w->timers[0] != 0) {
             self->FadeIn(0.1f);
-        } else if (Item_FadeStep(self, 0.1f)) {
+        } else if (self->FadeStep(0.1f)) {
             self->sprite.animated = 0;
             self->FreeToPool();
             return;
@@ -1370,7 +1370,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         break;
     }
 
-    Item_HideInFirstPerson(self, w->driver);
+    self->HideInFirstPerson(w->driver);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }
@@ -1407,7 +1407,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     case USOALARM_RING:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             sub->timers[0] = 180;
-            Item_StartSpriteAnim(self, 2);
+            self->StartSpriteAnim(2);
             sub->applyTransform = 1;
             sub->fx = DrawEffect_SpawnDirect(Effect_UsoAlarmLights_Init);
             self->step++;
@@ -1419,10 +1419,10 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         }
         break;
     case USOALARM_FADE_OUT:
-        if (Item_FadeStep(self, 0.1f)) {
+        if (self->FadeStep(0.1f)) {
             DrawEffect_FinishAndClear(&sub->fx);
             self->sprite.animated = 0;
-            Item_SetState(self, ITEM_STATE_DONE);
+            self->SetState(ITEM_STATE_DONE);
             return;
         }
         break;
@@ -1458,7 +1458,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         }
         self->sprite.SetScaleXYZ(sp->x, sp->y, sp->z);
     }
-    Item_HideInFirstPerson(self, sub->driver);
+    self->HideInFirstPerson(sub->driver);
 }
 
 /* The conga's steps, and the sub steps of both. */
@@ -1489,7 +1489,7 @@ void Item_Tick_Conga(ItemObject *self) {
         self->sprite.alpha = 0.0f;
         w->timers[0] = 0;
         w->sePlaying = 0;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
         self->subStep = CONGA_FADE_IN;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -1506,17 +1506,17 @@ void Item_Tick_Conga(ItemObject *self) {
                 }
                 break;
             case CONGA_FADE_OUT:
-                if (Item_FadeStep(self, 0.1f)) {
+                if (self->FadeStep(0.1f)) {
                     self->sprite.alpha = 0.0f;
                     if (w->blast != 0) {
-                        Item_SetStep(self, CONGA_BEAT);
+                        self->SetStep(CONGA_BEAT);
                     } else {
                         if (w->sePlaying != 0) {
                             SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
                             w->sePlaying = 0;
                         }
                         self->sprite.animated = 0;
-                        Item_Dispose(self);
+                        self->Dispose();
                         return;
                     }
                 }
@@ -1546,14 +1546,14 @@ void Item_Tick_Conga(ItemObject *self) {
                 }
                 break;
             case CONGA_FADE_OUT:
-                if (Item_FadeStep(self, 0.1f)) {
+                if (self->FadeStep(0.1f)) {
                     if (w->sePlaying != 0) {
                         SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
                         w->sePlaying = 0;
                     }
                     self->sprite.alpha = 0.0f;
                     self->sprite.animated = 0;
-                    Item_Dispose(self);
+                    self->Dispose();
                     return;
                 }
                 break;
@@ -1578,12 +1578,12 @@ void Item_Tick_Conga(ItemObject *self) {
                 w->sePlaying = 0;
             }
             self->sprite.animated = 0;
-            Item_Dispose(self);
+            self->Dispose();
             return;
         }
         break;
     }
 
-    Item_HideInFirstPerson(self, w->driver);
+    self->HideInFirstPerson(w->driver);
     ItemObject_TickTimers(w->timers);
 }

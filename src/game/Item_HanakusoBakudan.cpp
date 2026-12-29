@@ -42,7 +42,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_O_01_HANAKUSO_BOM);
-        Item_StartActiveWithPriority(self, 2);
+        self->StartActiveWithPriority(2);
     case ITEM_STATE_ACTIVE:
         Item_HanakusoBakudan_HeldAndThrown(self, sub);
         break;
@@ -72,10 +72,10 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
@@ -89,7 +89,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
@@ -101,10 +101,10 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
                 sub->launch = 0;
                 KartDriver_GetJointPosition(&self->position, sub->driver, KARTJOINT_HAND);
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
-                Item_NextStep(self);
+                self->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &sub->launch);
+                self->Discard(&sub->launch);
                 break;
             default:
                 KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
@@ -116,7 +116,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             self->sprite.animated = 1;
             self->sprite.alpha = 1.0f;
             self->scale = 1.0f;
@@ -138,12 +138,12 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (collision == ITEMCOLL_HELD) {
                 Item_SayHeld(self, sub->driver);
             }
-            Item_StrikeAndEnd(self, collision, &sub->target);
+            self->StrikeAndEnd(collision, &sub->target);
             if (collision != ITEMCOLL_HELD) {
-                Item_React(self, ITEM_REACT_HIT_KART);
+                self->React(ITEM_REACT_HIT_KART);
                 return;
             }
-            Item_React(self, ITEM_REACT_TETHER);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, sub->driver);
@@ -156,24 +156,24 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, sub->timers[0]);
+        self->BackOnTrackAfter(sub->timers[0]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_ReactToHitStopping(self);
+            self->HitOff();
+            self->ReactToHitStopping();
             return;
         }
         if (self->CheckWallCollision() != 0) {
-            Item_Stop(self);
-            Item_HitOffAndReact(self, ITEM_REACT_WALL);
+            self->Stop();
+            self->HitOffAndReact(ITEM_REACT_WALL);
             return;
         }
         if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
             if (landed) {
-                Item_Stop(self);
-                Item_HitOffAndReact(self, ITEM_REACT_LANDED);
+                self->Stop();
+                self->HitOffAndReact(ITEM_REACT_LANDED);
             }
         } else {
-            Item_HitOffAndReact(self, ITEM_REACT_FELL);
+            self->HitOffAndReact(ITEM_REACT_FELL);
         }
         break;
     }
@@ -195,7 +195,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
             Mtx44_Inverse_GaussJordan(inv, kartMtx);
             Mtx44_TransformVec3(&sub->anchor, inv, self->position);
             Vec3_ScaleXZ(&sub->anchor, &sub->anchor, 6.0f * (1.0f / Vec3_HorizontalMagnitude(&sub->anchor)));
-            Item_Stop(self);
+            self->Stop();
         }
         self->step++;
     case ITEM_STEP_RUN:
@@ -227,10 +227,10 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->tether, &sub->tetherScale, 0.0f, 0.0f);
+    self->ReturnToOwner(&sub->tether, &sub->tetherScale, 0.0f, 0.0f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 1.0f, 0.0f, 0.0f);
+    self->OrbitHitter(&sub->anchor, &sub->timers[0], 1.0f, 0.0f, 0.0f);
 }

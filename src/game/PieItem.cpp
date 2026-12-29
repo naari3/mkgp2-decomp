@@ -61,7 +61,7 @@ extern "C" void Item_Tick_Pie(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.Init(ITEMMODEL_IT_B_02_PIE);
-        Item_StartActiveWithPriority(item, 2);
+        item->StartActiveWithPriority(2);
     case ITEM_STATE_ACTIVE:
         Item_Pie_FlightAndLockOn(item, context);
         break;
@@ -84,17 +84,17 @@ extern "C" void Item_Tick_Pie(ItemObject *item) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(item);
+        item->Dispose();
         return;
     }
-    Item_Move(item);
+    item->Move();
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     ItemObject_TickTimers(context->timers);
 }
 
 static void PieItem_React(ItemObject *item, int mode)
 {
-    Item_React(item, mode);
+    item->React(mode);
 }
 
 /* The sub steps of a thrown pie (0 is ITEM_STEP_SETUP). */
@@ -122,7 +122,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             item->scale = 2.0f;
             item->sprite.alpha = 1.0f;
             item->sprite.animated = 1;
-            Item_SetStep(item, ITEM_STEP_THROWN);
+            item->SetStep(ITEM_STEP_THROWN);
             return;
         }
         ++item->step;
@@ -132,7 +132,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
         case ITEM_STEP_SETUP:
             item->sprite.SetMatrixSourceEnabled(1);
             context->child = ItemObject_AllocItemSetEffect();
-            Item_BeginFadeIn(item);
+            item->BeginFadeIn();
             ++item->subStep;
         case ITEM_STEP_RUN:
             item->HoldOnItemSetHand(context->child,ITEMHOLD_FADE_IN,0.0f,0.0f,0.9f);
@@ -155,7 +155,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                 context->launch = 0;
                 context->child->FreeToPool();
                 context->child = 0;
-                Item_Finish(item);
+                item->Finish();
                 break;
             }
         }
@@ -166,7 +166,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
         case PIE_SLIDE:
             break;
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(item);
+            item->HitOnWithShadow();
             ItemObject_GetGroundTypeAt(item->position,&context->groundY);
             context->groundY = item->position.y - context->groundY;
             context->timers[0] = 30;
@@ -174,7 +174,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             context->timers[2] = 0;
             ++item->subStep;
         case PIE_FLY:
-            Item_AccelForClass(item, 6.0f, 6.0f);
+            item->AccelForClass(6.0f, 6.0f);
             RaceVoice_OnItemMove(&item->position);
             item->HomingScanAndSteer(&item->rotation.y,1);
             if (context->timers[0] == 0) ++item->subStep;
@@ -190,7 +190,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             Item_SayHit(item, context->driver);
             item->DispatchHit(0,0,0);
             context->target = ItemTracker_GetTargetKart(item);
-            Item_HitOff(item);
+            item->HitOff();
             SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
             for (i = 0; i < 8; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
@@ -203,29 +203,29 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                 PieItem_React(item, ITEM_REACT_HIT_KART);
                 return;
             }
-            Item_PopUp(item, 0.2f);
+            item->PopUp(0.2f);
             PieItem_React(item, ITEM_REACT_BLOCKED);
             return;
         }
         case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(context->driver,ItemTracker_GetTargetKart(item));
             context->target = ItemTracker_GetTargetKart(item);
-            Item_HitOff(item);
+            item->HitOff();
             SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
-            Item_PopUp(item, 0.2f);
+            item->PopUp(0.2f);
             PieItem_React(item, ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(context->driver,ItemTracker_GetTargetKart(item));
             context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity,ItemTracker_GetTargetKart(item),item->position,item->velocity);
-            Item_FaceVelocityOffTrack(item);
+            item->FaceVelocityOffTrack();
             context->timers[2] = 5;
             break;
         case ITEMCOLL_HELD:
             RaceVoice_OnItemHeld(context->driver,ItemTracker_GetTargetKart(item));
             context->target = ItemTracker_GetTargetKart(item);
-            Item_HitOff(item);
+            item->HitOff();
             PieItem_React(item, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT: ItemTracker_SetTrackPhase(item,1); break;
@@ -243,8 +243,8 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                         InitializeParticle(effect, item, context, 0, 0.0f);
                     }
                 }
-                Item_ApplyHitImpulse(item);
-                Item_PopUp(item, 0.1f);
+                item->ApplyHitImpulse();
+                item->PopUp(0.1f);
                 PieItem_React(item, ITEM_REACT_ITEM_HIT);
                 return;
             }
@@ -256,9 +256,9 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             return;
         }
         if (item->CheckWallCollision(&wall)) {
-            Item_Stop(item);
+            item->Stop();
             if (item->subStep == PIE_FLY || item->subStep == PIE_FALL) {
-                Item_HitOff(item);
+                item->HitOff();
                 context->groundY = Vec3_ToYaw(&wall);
                 SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
                 angle = context->groundY;
@@ -326,8 +326,8 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                     Vec3_Scale(0.85f, &item->velocity, &item->velocity);
                     item->velocity.y = 0.0f;
                     if (Vec3_Magnitude(&item->velocity) < 0.3f) {
-                        Item_HitOff(item);
-                        Item_Stop(item);
+                        item->HitOff();
+                        item->Stop();
                         PieItem_React(item, ITEM_REACT_LANDED);
                         return;
                     }
@@ -335,7 +335,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                 }
         }
         if (!alive) {
-            Item_HitOff(item);
+            item->HitOff();
             PieItem_React(item, ITEM_REACT_FELL);
         }
         break;
@@ -360,7 +360,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
         if (item->mode == ITEM_REACT_LANDED)
             item->velocity.y = 0.0f;
         if (context->target) {
-            Item_HoldToKart(item, context, &initialKartPosition);
+            item->HoldToKart(context, &initialKartPosition);
         }
         ++item->step;
         break;
@@ -369,8 +369,8 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     if (context->timers[0] == 0) {
-        if (Item_FadeStep(item, 0.05f)) {
-            Item_Finish(item);
+        if (item->FadeStep(0.05f)) {
+            item->Finish();
             return;
         }
     }
@@ -383,7 +383,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
         }
     } else {
         context->vel.y += -0.1f;
-        Item_MoveWithKart(item, context, &currentKartPosition);
+        item->MoveWithKart(context, &currentKartPosition);
     }
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
@@ -430,7 +430,7 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
         if (context->anchor.y < 0.0f)
             context->anchor.y = 0.0f;
         Vec3_SetLength(&context->anchor, &context->anchor, 5.0f);
-        Item_Stop(item);
+        item->Stop();
         context->timers[0] = 30;
         item->sprite.castShadow = 0;
         ++item->step;
@@ -442,8 +442,8 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
     Vec3_Scale((1.0f / Vec3_Magnitude(&context->anchor)) *
         radius[context->target->GetCharaIndex()], &context->anchor, &context->anchor);
     if (context->timers[0] == 0) {
-        if (Item_FadeStep(item, 0.05f)) {
-            Item_Finish(item);
+        if (item->FadeStep(0.05f)) {
+            item->Finish();
             return;
         }
     }
@@ -459,12 +459,12 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
 
 static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
-    Item_ReturnToOwner(item, &context->angle, &context->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    item->ReturnToOwner(&context->angle, &context->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
-    Item_OrbitHitter(item, &context->anchor, &context->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    item->OrbitHitter(&context->anchor, &context->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* The pie's end: it tips onto its side and turns towards angle more
@@ -481,8 +481,8 @@ static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
     case ITEM_STEP_RUN: break;
     }
     if (context->timers[0] == 0) {
-        if (Item_FadeStep(item, 0.05f)) {
-            Item_Finish(item);
+        if (item->FadeStep(0.05f)) {
+            item->Finish();
             return;
         }
     }

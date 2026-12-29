@@ -47,7 +47,7 @@ void Item_Tick_Dossun(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_N_05_DOSN);
         self->sprite.SetMatrixSourceEnabled(1);
         w->buildMtx = 1;
-        Item_StartActiveWithPriority(self, 4);
+        self->StartActiveWithPriority(4);
     case ITEM_STATE_ACTIVE:
         Item_Dossun_HeldOrFly(self, w);
         break;
@@ -71,11 +71,11 @@ void Item_Tick_Dossun(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
 
-    Item_Move(self);
+    self->Move();
     if (w->buildMtx) {
         float m[4][4];
         Matrix4_Identity(m);
@@ -119,27 +119,27 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->buildMtx = 0;
-            Item_BeginFadeIn(self);
+            self->BeginFadeIn();
             self->sprite.SetAnim(0);
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(-1.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_FADE_IN);
-            Item_HideInFirstPerson(self, w->driver);
+            self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 w->launch = 0;
                 w->buildMtx = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                Item_NextStep(self); /* DOSSUN_RISE */
+                self->NextStep(); /* DOSSUN_RISE */
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &w->launch);
+                self->Discard(&w->launch);
                 break;
             }
             break;
@@ -172,9 +172,9 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         if (self->hitState == ITEMHIT_HIT) {
             self->hitState = ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-            Item_ApplyHitImpulse(self);
-            Item_Bounce(self, 3.0f, 0.1f);
-            Item_React(self, ITEM_REACT_ITEM_HIT);
+            self->ApplyHitImpulse();
+            self->Bounce(3.0f, 0.1f);
+            self->React(ITEM_REACT_ITEM_HIT);
             break;
         }
         if (self->CheckWallCollision(&n)) {
@@ -193,10 +193,10 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
             if (ItemObject_GetGroundTypeAt(self->position, &w->groundY)) {
-                Item_SetStep(self, DOSSUN_STOMP);
+                self->SetStep(DOSSUN_STOMP);
             } else {
                 self->hitState = ITEMHIT_OFF;
-                Item_React(self, ITEM_REACT_FELL);
+                self->React(ITEM_REACT_FELL);
             }
         }
         break;
@@ -242,7 +242,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
                     self->subStep = DOSSUN_STOMP_WAIT;
                     self->mode = ITEM_STEP_SETUP;
                 } else {
-                    Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
+                    self->HitOffAndReact(ITEM_REACT_HIT_KART);
                     return;
                 }
                 return;
@@ -261,8 +261,8 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
                     self->subStep = DOSSUN_STOMP_LIFT;
                     self->mode = ITEM_STEP_SETUP;
                 } else {
-                    Item_HitOff(self);
-                    Item_Dispose(self);
+                    self->HitOff();
+                    self->Dispose();
                     return;
                 }
             }
@@ -304,7 +304,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             Item_SayHit(self, w->driver);
             if (w->landed == 0) {
                 self->DispatchHit(0, &self->position, 0);
-                Item_HitOff(self);
+                self->HitOff();
                 w->hitKart = 1;
             } else {
                 self->DispatchHit(1, &self->position, 0);
@@ -324,19 +324,19 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             break;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, ITEM_REACT_TETHER);
+            self->ReportHitKeepTarget(&w->driver, &w->target);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
+            self->HitOff();
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-            Item_ApplyHitImpulse(self);
-            Item_Bounce(self, 3.0f, 0.1f);
-            Item_React(self, ITEM_REACT_ITEM_HIT);
+            self->ApplyHitImpulse();
+            self->Bounce(3.0f, 0.1f);
+            self->React(ITEM_REACT_ITEM_HIT);
         }
         break;
     }
@@ -364,17 +364,17 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
     case DOSSUN_DROP_FALL:
         switch (self->mode) {
         case ITEM_REACT_ITEM_HIT:
-            Item_NextStep(self);
+            self->NextStep();
             break;
         case ITEM_REACT_FELL:
             if (self->position.y < w->groundY) {
-                Item_NextStep(self);
+                self->NextStep();
             }
             break;
         case ITEM_REACT_HIT_KART:
         case ITEM_REACT_TIMEOUT:
             if (60.0f + w->groundY < self->position.y) {
-                Item_NextStep(self);
+                self->NextStep();
             }
             break;
         }
@@ -410,8 +410,8 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
             break;
         }
         if (w->timers[0] == 0) {
-            if (Item_FadeStep(self, 0.1f)) {
-                Item_Finish(self);
+            if (self->FadeStep(0.1f)) {
+                self->Finish();
                 return;
             }
         }
@@ -452,5 +452,5 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
 /* A plain static helper of Item_Tick_Dossun, inlined there:
  * defined here, its constants open the unit's pool. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w) {
-    Item_ReturnToOwner(self, &w->groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->ReturnToOwner(&w->groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

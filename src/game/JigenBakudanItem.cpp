@@ -109,7 +109,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
             if (context->effect) Effect_GuruSwirl_Init(context->effect);
             break;
         }
-        Item_StartActiveWithPriority(item, 3);
+        item->StartActiveWithPriority(3);
     case ITEM_STATE_ACTIVE:
         Item_JigenBakudan_HeldAndHoming(item, context);
         break;
@@ -150,10 +150,10 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
             DrawEffect_FinishAndClear(&context->effect);
             break;
         }
-        Item_Dispose(item);
+        item->Dispose();
         return;
     }
-    Item_Move(item);
+    item->Move();
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     item->sprite.TickAnim();
     switch (item->kind) {
@@ -235,7 +235,7 @@ static inline void ClearStuck(ItemObject *item, ItemEffectBus *bus) {
 
 static void Recover(ItemObject *item, int reaction)
 {
-    Item_React(item, reaction);
+    item->React(reaction);
 }
 
 /* The bomb's step after ITEM_STEP_THROWN: it hit a kart and rides it. */
@@ -260,8 +260,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->sprite.SetMatrixSourceEnabled(1);
-            Item_StartSpriteAnim(item, 0);
-            Item_BeginFadeIn(item);
+            item->StartSpriteAnim(0);
+            item->BeginFadeIn();
             if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.flags[0] = 1;
             context->timers[0] = 0;
             ++item->subStep;
@@ -306,8 +306,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
     case ITEM_STEP_THROWN: {
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(item);
-            Item_StartSpriteAnim(item, 5);
+            item->HitOnWithShadow();
+            item->StartSpriteAnim(5);
             ItemObject_GetGroundTypeAt(item->position, &context->t);
             context->t = item->position.y - context->t;
             context->timers[0] = 0;
@@ -317,7 +317,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             break;
         case ITEM_STEP_RUN: break;
         }
-        Item_AccelForClass(item, 17.0f, 22.0f);
+        item->AccelForClass(17.0f, 22.0f);
         RaceVoice_OnItemMove(&item->position);
         item->HomingScanAndSteer(&item->rotation.y, 0);
         item->EaseScale(1.0f);
@@ -331,8 +331,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             if (collision == ITEMCOLL_BLOCKED) Item_SayBlocked(item, context->driver);
         case ITEMCOLL_HELD:
             if (collision == ITEMCOLL_HELD) Item_SayHeld(item, context->driver);
-            Item_HitOffKeepTarget(item, &context->target);
-            if (collision == ITEMCOLL_HIT) { Item_SetStep(item, JIGEN_ON_KART); return; }
+            item->HitOffKeepTarget(&context->target);
+            if (collision == ITEMCOLL_HIT) { item->SetStep(JIGEN_ON_KART); return; }
             if (collision == ITEMCOLL_BLOCKED) { Recover(item, ITEM_REACT_BLOCKED); return; }
             Recover(item, ITEM_REACT_TETHER);
             return;
@@ -340,29 +340,29 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             Item_SayDeflected(item, context->driver);
             context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
-            Item_FlyFreeFor(item, &context->timers[2], 5);
+            item->FlyFreeFor(&context->timers[2], 5);
             break;
         }
         case ITEMCOLL_NO_HIT: ItemTracker_SetTrackPhase(item, 1); break;
         }
-        Item_BackOnTrackAfter(item, context->timers[2]);
+        item->BackOnTrackAfter(context->timers[2]);
         if (item->hitState == ITEMHIT_HIT) {
-            Item_HitOff(item);
-            Item_ReactToHitStopping(item);
+            item->HitOff();
+            item->ReactToHitStopping();
             return;
         }
         if (item->CheckWallCollision()) {
-            Item_HitOffAndStop(item);
+            item->HitOffAndStop();
             Recover(item, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &context->t)) {
-            Item_HitOff(item);
+            item->HitOff();
             Recover(item, ITEM_REACT_FELL);
             return;
         }
         if (context->timers[1] == 0) {
-            Item_HitOff(item);
+            item->HitOff();
             Recover(item, ITEM_REACT_TIMEOUT);
         }
         break;
@@ -384,8 +384,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         };
         switch (item->subStep) {
         case ITEM_STEP_SETUP: {
-            Item_Stop(item);
-            Item_StartSpriteAnim(item, 1);
+            item->Stop();
+            item->StartSpriteAnim(1);
             context->t = 0.0f;
             context->attached = 0;
             Vec initialPosition;
@@ -501,14 +501,14 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                     Mtx44_GetTranslation_RowMajor(&newPosition, context->target->GetKartRootMtx());
                     float difference = Angle_Wrap(Vec3_HorizontalYawTo(&item->position, &newPosition) - item->rotation.y);
                     if (0.0f < difference) {
-                        Item_StartSpriteAnim(item, 3);
+                        item->StartSpriteAnim(3);
                     } else {
-                        Item_StartSpriteAnim(item, 4);
+                        item->StartSpriteAnim(4);
                     }
                     SoundMgr_PlaySE_Positional(SE_TIME_BOMB_SET, item->position);
                 }
                 if (item->sprite.state == SPRITE_ANIM_DONE) {
-                    Item_StartSpriteAnim(item, 2);
+                    item->StartSpriteAnim(2);
                 }
             }
             if ((item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG) && context->timers[0] < 300) {
@@ -546,7 +546,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         else context->timers[1] = 0;
         if (item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
         if (context->target) {
-            Item_Stop(item);
+            item->Stop();
             Mtx44_GetTranslation_RowMajor(&initialTranslation, context->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialTranslation);
             Vec3_Set(&context->vel, 0.0f, 2.0f, 0.0f);
@@ -560,8 +560,8 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     if (context->timers[1] == 0) {
-        if (Item_FadeStep(item, 0.05f)) {
-            Item_Finish(item);
+        if (item->FadeStep(0.05f)) {
+            item->Finish();
             return;
         }
     }
@@ -573,7 +573,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         }
     } else {
         context->vel.y += -0.1f;
-        Item_MoveWithKart(item, context, &currentTranslation);
+        item->MoveWithKart(context, &currentTranslation);
     }
     Angle_TurnBy(item->rotation.x, -3.0f);
     switch (item->mode) {
@@ -619,12 +619,12 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
         }
         break;
     }
-    Item_Finish(item);
+    item->Finish();
 }
 
 static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
-    Item_ReturnToOwner(item, &context->angle, &context->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    item->ReturnToOwner(&context->angle, &context->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart: it stays beside that kart, spinning, and fades out
@@ -633,14 +633,14 @@ static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(item, &context->anchor, &context->timers[0], 30);
+        item->BeginOrbitHitterFor(&context->anchor, &context->timers[0], 30);
         ++item->step;
         break;
     case ITEM_STEP_RUN: break;
     }
     item->EaseScale(1.0f);
     if (item->OrbitAnchorKart(&context->anchor, context->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(item);
+        item->Finish();
         return;
     }
     EaseToKindScale(item);

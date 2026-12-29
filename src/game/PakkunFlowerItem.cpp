@@ -76,7 +76,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
             w->hand->hitState = ITEMHIT_OFF;
         }
         w->pace = 1.0f;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_PakkunFlower_LaunchAndTickStateMachine(self, w);
         break;
@@ -91,7 +91,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
         case ITEM_REACT_TETHER:
             switch (self->step) {
             case ITEM_STEP_SETUP:
-                Item_StopNoShadow(self);
+                self->StopNoShadow();
                 w->tether = 0.0f;
                 w->tetherScale = self->scale;
                 if (w->hand != 0) {
@@ -102,7 +102,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
             case ITEM_STEP_RUN:
                 break;
             }
-            Item_PullBackThenFinish(self, &w->tether, w->tetherScale, 0.0f, 0.0f);
+            self->PullBackThenFinish(&w->tether, w->tetherScale, 0.0f, 0.0f);
             break;
         case ITEM_REACT_TIMEOUT:
             PakkunFlower_FadeOut(self, w);
@@ -111,10 +111,10 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         Item_FreeAndClear(&w->hand);
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     if (w->thrown != 0) {
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);
@@ -174,7 +174,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
@@ -182,7 +182,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             if (w->hand != 0) {
                 w->hand->sprite.SetAnim(0);
             }
-            Item_BeginFadeIn(self);
+            self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.5f, self, ITEMHOLD_FADE_IN);
@@ -191,7 +191,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             if (w->hand != 0) {
                 w->hand->rotation.y = self->rotation.y;
             }
-            Item_HideInFirstPerson(self, w->driver);
+            self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
@@ -201,10 +201,10 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 if (w->hand != 0) {
                     w->hand->rotation.y = DEG_TO_RAD(180.0f) + self->rotation.y;
                 }
-                Item_NextStep(self);
+                self->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &w->launch);
+                self->Discard(&w->launch);
                 break;
             }
             break;
@@ -238,9 +238,9 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                     w->hand->hitState = ITEMHIT_OFF;
                 }
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-                Item_ApplyHitImpulse(self);
-                Item_Bounce(self, 1.0f, 0.1f);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
+                self->ApplyHitImpulse();
+                self->Bounce(1.0f, 0.1f);
+                self->React(ITEM_REACT_ITEM_HIT);
                 break;
             }
             if (self->CheckWallCollision(&n)) {
@@ -250,15 +250,15 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 if (landed != 0) {
                     SoundMgr_PlaySE_Positional(SE_ITEM_LAND, self->position);
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_SMALL);
-                    Item_Stop(self);
-                    Item_NextStep(self);
+                    self->Stop();
+                    self->NextStep();
                 }
             } else {
                 self->hitState = ITEMHIT_OFF;
                 if (w->hand != 0) {
                     w->hand->hitState = ITEMHIT_OFF;
                 }
-                Item_React(self, ITEM_REACT_FELL);
+                self->React(ITEM_REACT_FELL);
             }
             break;
         }
@@ -323,14 +323,14 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             ItemTracker_SetTrackPhase(self, 1);
             break;
         case ITEMCOLL_HELD:
-            Item_HitOffKeepTarget(self, &w->target);
+            self->HitOffKeepTarget(&w->target);
             if (w->hand != 0) {
                 ItemTracker_ReleaseLock(w->hand);
             }
             if (w->hand != 0) {
                 w->hand->hitState = ITEMHIT_OFF;
             }
-            Item_React(self, ITEM_REACT_TETHER);
+            self->React(ITEM_REACT_TETHER);
             return;
         }
         if (w->hand != 0) {
@@ -353,10 +353,10 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 break;
             case ITEMCOLL_HELD:
                 w->target = ItemTracker_GetTargetKart(w->hand);
-                Item_HitOff(self);
+                self->HitOff();
                 ItemTracker_ReleaseLock(w->hand);
                 w->hand->hitState = ITEMHIT_OFF;
-                Item_React(self, ITEM_REACT_TETHER);
+                self->React(ITEM_REACT_TETHER);
                 return;
             }
         }
@@ -369,7 +369,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             kicked = 1;
         }
         if (kicked) {
-            Item_HitOff(self);
+            self->HitOff();
             if (w->hand != 0) {
                 ItemTracker_ReleaseLock(w->hand);
             }
@@ -377,13 +377,13 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 w->hand->hitState = ITEMHIT_OFF;
             }
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-            Item_ApplyHitImpulse(self);
-            Item_Bounce(self, 1.0f, 0.1f);
-            Item_React(self, ITEM_REACT_ITEM_HIT);
+            self->ApplyHitImpulse();
+            self->Bounce(1.0f, 0.1f);
+            self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
         if (self->subStep == PAKKUN_SNAP && self->RemoveHitEntry(w->timers[0])) {
-            Item_HitOff(self);
+            self->HitOff();
             if (w->hand != 0) {
                 ItemTracker_ReleaseLock(w->hand);
             }
@@ -402,7 +402,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
 static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_SetFadeDelay(self, &w->timers[0]);
+        self->SetFadeDelay(&w->timers[0]);
         if (w->hand != 0) {
             w->hand->sprite.SetAnim(0);
         }
@@ -412,12 +412,12 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
         break;
     }
     if (w->timers[0] == 0) {
-        if (Item_FadeStep(self, 0.05f)) {
-            Item_Finish(self);
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             return;
         }
     }
-    Item_FallUnlessTimeout(self, -0.1f);
+    self->FallUnlessTimeout(-0.1f);
     self->EaseScale(4.5f);
 }
 

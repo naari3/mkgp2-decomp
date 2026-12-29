@@ -54,7 +54,7 @@ void Item_Tick_HeartCompound(ItemObject *self) {
         self->sprite.Init(g_heartCompoundModelIndex);
         self->sprite.flags = SPRITE_OWN_ANIM;
         sub->fx = DrawEffect_SpawnDirect(Effect_HeartCompound_Update);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -112,7 +112,7 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
-        Item_BeginFadeIn(self);
+        self->BeginFadeIn();
         sub->angle = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
@@ -126,7 +126,7 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         ofs.z = g_heartCarryOffset.z;
         self->HoldInHand(ofs, rot, ITEMHOLD_FADE_IN, g_heartCarryScale);
         self->rotation.y = Mtx_GetYawOfPosZ(self->sprite.matrix);
-        Item_HideInFirstPerson(self, sub->driver);
+        self->HideInFirstPerson(sub->driver);
 
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:
@@ -138,11 +138,11 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
                 Mtx44_Inverse_GaussJordan(m, m);
                 Mtx44_TransformVec3(&sub->anchor, m, self->position);
             }
-            Item_NextStep(self);
+            self->NextStep();
             break;
         case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
-            Item_Finish(self);
+            self->Finish();
             break;
         }
         break;
@@ -206,15 +206,15 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
 
-    Item_HideInFirstPerson(self, sub->driver);
+    self->HideInFirstPerson(sub->driver);
     if (sub->timers[0] == 0) {
         self->velocity.y += 0.08f;
     }
     sub->height += self->velocity.y;
     sub->phase += DEG_TO_RAD(40.0f);
     if (sub->timers[1] == 0) {
-        if (Item_FadeStep(self, 0.1f)) {
-            Item_Finish(self);
+        if (self->FadeStep(0.1f)) {
+            self->Finish();
             return;
         }
     }

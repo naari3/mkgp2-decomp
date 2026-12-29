@@ -55,7 +55,7 @@ void Item_Tick_Enraku(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_B_04_ENMAKU);
         self->sprite.flags = SPRITE_OWN_ANIM;
-        Item_StartActiveWithPriority(self, 2);
+        self->StartActiveWithPriority(2);
     case ITEM_STATE_ACTIVE:
         Item_Enraku_Held(self, w);
         break;
@@ -89,10 +89,10 @@ void Item_Tick_Enraku(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         w->KillSmoke();
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     if (w->eff != 0) {
@@ -118,7 +118,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
@@ -127,23 +127,23 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             if (w->eff != 0) {
                 Vec3_Copy(&w->eff->pos, &self->position);
             }
-            Item_BeginFadeIn(self);
+            self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN: {
             Vec offset = { 0.0f, 1.0f, 0.0f };
             Vec rotation = { 0.0f, 0.0f, DEG_TO_RAD(-90.0f) };
             self->HoldInHandEuler(offset, rotation, ITEMHOLD_FADE_IN, 1.2f);
         }
-            Item_HideInFirstPerson(self, w->driver);
+            self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
-                Item_Throw(self, &w->launch, 1.0f, 0.0f, 0);
+                self->Throw(&w->launch, 1.0f, 0.0f, 0);
                 break;
             case ITEM_LAUNCH_DISCARD:
                 w->launch = 0;
                 self->sprite.animated = 0;
                 w->KillSmoke();
-                Item_SetState(self, ITEM_STATE_DONE);
+                self->SetState(ITEM_STATE_DONE);
                 break;
             }
             break;
@@ -152,7 +152,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             w->timers[0] = 10;
             w->timers[1] = 0;
             self->subStep++;
@@ -174,44 +174,44 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             if (hit == ITEMCOLL_HIT) {
                 self->DispatchHit(0, &self->position, 0);
             }
-            Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
+            self->HitOffAndReact(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, w->driver);
             w->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
-            Item_FlyFreeFor(self, &w->timers[1], 5);
+            self->FlyFreeFor(&w->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, ITEM_REACT_TETHER);
+            self->ReportHitKeepTarget(&w->driver, &w->target);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, w->timers[1]);
+        self->BackOnTrackAfter(w->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_ReactToHit(self);
+            self->HitOff();
+            self->ReactToHit();
             return;
         }
         if (self->CheckWallCollision()) {
-            Item_StopAndReact(self, ITEM_REACT_WALL);
+            self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
         if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
             if (landed != 0) {
-                Item_StopAndReact(self, ITEM_REACT_LANDED);
+                self->StopAndReact(ITEM_REACT_LANDED);
                 return;
             }
         } else {
-            Item_HitOffAndReact(self, ITEM_REACT_FELL);
+            self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+            self->HitOffAndReact(ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -231,7 +231,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
     Angle_TurnBy(self->rotation.x, 20.0f);
     self->EaseScale(2.0f);
     if (w->timers[0] == 0) {
-        Item_FadeOut(self, 0.05f);
+        self->FadeOut(0.05f);
     }
 }
 
@@ -255,7 +255,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
         break;
     }
     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-    Item_FadeOut(self, 0.1f);
+    self->FadeOut(0.1f);
 }
 
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
@@ -263,7 +263,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
 static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
+        self->StopNoShadow();
         w->tether = 0.0f;
         w->tetherScale = self->scale;
         w->KillSmoke();
@@ -271,19 +271,19 @@ static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_PullBackThenFinish(self, &w->tether, w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullBackThenFinish(&w->tether, w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
+        self->BeginOrbitHitterFor(&w->anchor, &w->timers[0], 30);
         w->KillSmoke();
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(2.0f);
-    Item_OrbitThenFinish(self, &w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitThenFinish(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

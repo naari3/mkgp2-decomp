@@ -1103,7 +1103,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
         self->common.timers[0] = 0;
     }
 
-    Item_HideInFirstPerson(self, self->common.target);
+    self->HideInFirstPerson(self->common.target);
 
     if (self->common.timers[0] == 0) {
         self->FreeToPool();
@@ -1359,7 +1359,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     }
 
     if ((w->timers[0]) == 0) {
-        if (Item_FadeStep(self, 0.1f)) {
+        if (self->FadeStep(0.1f)) {
             self->FreeToPool();
             return;
         }
@@ -1374,7 +1374,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
         Vec3_Add_DestFirst(&self->position, &self->position, &delta);
         Vec3_Copy((&w->anchor), &kartPos);
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     DrawEffect_TickTimers(w->timers);
 }
@@ -1398,7 +1398,7 @@ void Item_BananaTrainOrbit_Update(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }
@@ -1462,7 +1462,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
         return;
     }
     self->velocity.y += -0.1f;
-    Item_Move(self);
+    self->Move();
     self->rotation.x = Angle_Wrap(self->rotation.x + (w->vel.x));
     self->rotation.y = Angle_Wrap(self->rotation.y + (w->vel.y));
     self->rotation.z = Angle_Wrap(self->rotation.z + (w->vel.z));

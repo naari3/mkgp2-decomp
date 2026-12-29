@@ -34,7 +34,7 @@ void Item_Tick_Bero(ItemObject *self) {
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         if (w->used) {
-            Item_StartSpriteAnim(self, 2);
+            self->StartSpriteAnim(2);
             self->sprite.animated = 1;
             w->used = 0;
         }
@@ -63,7 +63,7 @@ void Item_Tick_Bero(ItemObject *self) {
         }
         if (w->launch) {
             ItemTracker_ReleaseLock(self);
-            Item_Dispose(self);
+            self->Dispose();
             return;
         }
         break;

@@ -71,7 +71,7 @@ void Item_Tick_Explosion(ItemObject *self) {
             }
         }
         SoundMgr_PlaySE_Positional(SE_EXPLOSION, self->position);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
         if (self->kind == ITEM_BOMB_EXPLOSION && w->timers[0] != 0) {
@@ -125,7 +125,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             Mtx44_GetTranslation_RowMajor(&w->anchor, w->driver->GetKartRootMtx());
         }
         SoundMgr_PlaySE_Positional(SE_ONARA_HIT, self->position);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
         if (self->kind == ITEM_ONARA_HIT && w->driver) {
@@ -159,28 +159,28 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
                 Item_SayDeflected(self, w->driver);
             }
         case ITEMCOLL_HELD:
-            Item_StrikeAndEnd(self, hit, &w->target);
-            Item_ApplyHitImpulse(self);
+            self->StrikeAndEnd(hit, &w->target);
+            self->ApplyHitImpulse();
             Vec3_Scale(0.2f, &self->velocity, &self->velocity);
-            Item_ReactToKart(self, hit);
+            self->ReactToKart(hit);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
+            self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_ApplyHitImpulse(self);
+                self->ApplyHitImpulse();
                 Vec3_Scale(0.2f, &self->velocity, &self->velocity);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
+                self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_PUSHED);
             return;
         }
         if (self->RemoveHitEntry(w->timers[0])) {
-            Item_HitOff(self);
+            self->HitOff();
             EFFECT->finished = 1;
             EFFECT = 0;
             self->FreeToPool();
@@ -214,7 +214,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             }
             self->step++;
         case ITEM_STEP_RUN:
-            if (Item_FadeStep(self, 0.1f)) {
+            if (self->FadeStep(0.1f)) {
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
                 return;
@@ -226,7 +226,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    Item_Move(self);
+    self->Move();
     if (EFFECT) {
         Vec3_Copy(&EFFECT->pos, &self->position);
     }
@@ -250,7 +250,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
             Vec3_Copy(&e->pos, &self->position);
         }
         SoundMgr_PlaySE_Positional(SE_BIKKURI_BALL_BURST, self->position);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
         hit = self->CheckCollision();

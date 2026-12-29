@@ -29,7 +29,7 @@ void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
         if (w->fx != 0) {
             w->fx->work.driver = w->driver;
         }
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE: {
         float m[4][4];
         float m34[3][4];
@@ -49,7 +49,7 @@ void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
             w->timers[0] = 0;
         }
         if (w->timers[0] == 0) {
-            Item_SetState(self, ITEM_STATE_DONE);
+            self->SetState(ITEM_STATE_DONE);
         }
         break;
     }

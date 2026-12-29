@@ -82,7 +82,7 @@ void Item_Tick_Kamen(ItemObject *self) {
             break;
         }
         self->sprite.SetMatrixSourceEnabled(1);
-        Item_StartActiveWithPriority(self, 3);
+        self->StartActiveWithPriority(3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -90,20 +90,20 @@ void Item_Tick_Kamen(ItemObject *self) {
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 self->sprite.SetAnim(0);
-                Item_BeginFadeIn(self);
+                self->BeginFadeIn();
                 self->subStep++;
             case ITEM_STEP_RUN:
                 Item_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, ITEMHOLD_FADE_IN);
-                Item_HideInFirstPerson(self, sub->driver);
+                self->HideInFirstPerson(sub->driver);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
-                    Item_BeginFadeIn(self);
+                    self->BeginFadeIn();
                     sub->launch = 0;
                     Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-                    Item_NextStep(self);
+                    self->NextStep();
                     break;
                 case ITEM_LAUNCH_DISCARD:
-                    Item_Discard(self, &sub->launch);
+                    self->Discard(&sub->launch);
                     break;
                 default:
                     KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
@@ -140,10 +140,10 @@ void Item_Tick_Kamen(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     Vec *cam = &g_drawEffectCamera.eye;
     float pitch = Vec3_PitchTo(&self->position, cam);
     float yaw = Vec3_HorizontalYawTo(&self->position, cam);
@@ -164,7 +164,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        Item_HitOnWithShadow(self);
+        self->HitOnWithShadow();
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         sub->groundY = self->position.y - sub->groundY;
         sub->timers[0] = 300;
@@ -179,51 +179,51 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
         Item_SayHit(self, sub->driver);
-        Item_HitOffKeepTarget(self, &sub->target);
-        Item_React(self, ITEM_REACT_HIT_KART);
+        self->HitOffKeepTarget(&sub->target);
+        self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
         Item_SayBlocked(self, sub->driver);
-        Item_HitOff(self);
-        Item_SlowAndThrowUp(self, 0.2f, 2.0f);
+        self->HitOff();
+        self->SlowAndThrowUp(0.2f, 2.0f);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-        Item_React(self, ITEM_REACT_BLOCKED);
+        self->React(ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
         Item_SayDeflected(self, sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
-        Item_FlyFreeFor(self, &sub->timers[1], 5);
+        self->FlyFreeFor(&sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    Item_BackOnTrackAfter(self, sub->timers[1]);
+    self->BackOnTrackAfter(sub->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
-        Item_HitOff(self);
+        self->HitOff();
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
-            Item_ApplyHitImpulse(self);
-            Item_SlowAndThrowUp(self, 0.2f, 2.0f);
+            self->ApplyHitImpulse();
+            self->SlowAndThrowUp(0.2f, 2.0f);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-            Item_React(self, ITEM_REACT_ITEM_HIT);
+            self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, ITEM_REACT_PUSHED);
+        self->React(ITEM_REACT_PUSHED);
         return;
     }
     if (self->CheckWallCollision(&wallResult) != 0) {
-        Item_HitOff(self);
+        self->HitOff();
         Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, HITFX_NONE);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-        Item_React(self, ITEM_REACT_WALL);
+        self->React(ITEM_REACT_WALL);
         return;
     }
     self->position.y -= 1.5f * sinf(sub->phase);
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
-        Item_HitOff(self);
-        Item_Finish(self);
+        self->HitOff();
+        self->Finish();
         return;
     }
     Angle_TurnBy(sub->phase, 15.0f);
@@ -231,7 +231,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+    self->HitOffAndReact(ITEM_REACT_TIMEOUT);
 }
 
 static void PlaySE(ItemObject *self) {
@@ -265,7 +265,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_Stop(self);
+        self->Stop();
         sub->t = 0.0f;
         KartDriver_ReadMatrix(kartMtx, sub->target);
         Mtx44_Inverse_GaussJordan(kartMtx, kartMtx);
@@ -305,12 +305,12 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
             self->DispatchHit(0, &self->position, sub->target);
             Item_SmokeBurst(6, self, -180.0f, 180.0f, SMOKE_NORMAL, SMOKE_SIRATAMA, sub, 1.0f, 1.0f, 1.0f);
             PlaySE(self);
-            Item_Finish(self);
+            self->Finish();
             return;
         }
         break;
     }
-    Item_HideInFirstPerson(self, sub->target);
+    self->HideInFirstPerson(sub->target);
     ApplyKartTransform(self, sub);
     self->EaseScale(1.5f);
 }
@@ -326,7 +326,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.1f;
         self->EaseScale(2.0f);
         if (sub->timers[0] == 0) {
-            Item_FadeOut(self, 0.1f);
+            self->FadeOut(0.1f);
         }
         break;
     }
@@ -334,10 +334,10 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitHitter(&sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Out of time: drops to the ground and fades. */
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
-    Item_DropAndFade(self, &sub->groundY, 2.0f, 7.0f);
+    self->DropAndFade(&sub->groundY, 2.0f, 7.0f);
 }

@@ -48,7 +48,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
         self->sprite.Init(ITEMMODEL_IT_V_03_BAG);
-        Item_StartActiveWithPriority(self, 0);
+        self->StartActiveWithPriority(0);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -57,17 +57,17 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
             case ITEM_STEP_SETUP:
                 self->sprite.SetMatrixSourceEnabled(1);
                 self->sprite.SetAnim(0);
-                Item_BeginFadeIn(self);
+                self->BeginFadeIn();
                 self->subStep++;
             case ITEM_STEP_RUN:
                 Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(120.0f), 1.0f, self, ITEMHOLD_FADE_IN);
-                Item_HideInFirstPerson(self, sub->driver);
+                self->HideInFirstPerson(sub->driver);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
-                    Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
+                    self->Throw(&sub->launch, 1.0f, 0.0f, 0);
                     break;
                 case ITEM_LAUNCH_DISCARD:
-                    Item_Discard(self, &sub->launch);
+                    self->Discard(&sub->launch);
                     break;
                 }
                 break;
@@ -88,10 +88,10 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
@@ -177,7 +177,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    Item_BackOnTrackAfter(self, sub->timers[1]);
+    self->BackOnTrackAfter(sub->timers[1]);
     if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
         Angle_TurnBy(sub->angle, 10.0f);
         self->position.x = wallPos.x;
@@ -188,8 +188,8 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     }
     if (self->RemoveHitEntry(sub->timers[0])) {
         SoundMgr_EndSE(SE_BAGUBAGUTI, sub->seCh);
-        Item_HitOff(self);
-        Item_Dispose(self);
+        self->HitOff();
+        self->Dispose();
     }
 }
 
@@ -199,5 +199,5 @@ static void Item_Bagubaguti_Fade(ItemObject *self) {
     if (self->AdvanceFallingDrop(0.0f, &landed, 0) && landed) {
         self->velocity.y = 0.0f;
     }
-    Item_FadeOut(self, 0.1f);
+    self->FadeOut(0.1f);
 }

@@ -80,7 +80,7 @@ static void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w) {
         Item_FireBall_SpawnHitSplash(self, w, SPLASH_WALL_END, self->rotation.y);
         break;
     }
-    Item_Finish(self);
+    self->Finish();
 }
 
 /* After a kart hit: bounces off that kart, hits it (when it had bounces
@@ -100,7 +100,7 @@ static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
             self->DispatchHit(0, 0, w->target);
         }
         Item_FireBall_SpawnHitSplash(self, w, SPLASH_BLOCKED, 0.0f);
-        Item_Finish(self);
+        self->Finish();
     }
     Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
     Mtx44_GetTranslation_RowMajor(&tp, w->target->GetKartRootMtx());
@@ -129,7 +129,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_FireBall_HeldThrown(self, w);
         break;
@@ -163,10 +163,10 @@ void Item_Tick_FireBall(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         DrawEffect_FinishAndClear(&w->fx);
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     Angle_TurnBy(w->frame, 6.0f);
     float s = 0.15f * sinf(w->frame) + 1.0f;
     if (w->applyTransform == 0) {
@@ -207,17 +207,17 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
             w->applyTransform = 1;
-            Item_BeginFadeIn(self);
+            self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(4.0f, 0.0f, 0.7f, self, ITEMHOLD_FADE_IN);
-            Item_HideInFirstPerson(self, w->driver);
+            self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
@@ -225,10 +225,10 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 self->sprite.SetMatrixSourceEnabled(0);
                 w->applyTransform = 0;
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &w->anchor);
-                Item_NextStep(self);
+                self->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &w->launch);
+                self->Discard(&w->launch);
                 break;
             default:
                 KartDriver_GetJointPosition(&w->anchor, w->driver, KARTJOINT_HAND);
@@ -240,7 +240,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             ItemObject_GetGroundTypeAt(self->position, &w->groundY);
             w->bounces = 8;
             w->timers[0] = 300;
@@ -266,7 +266,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->subStep++;
         case FIREBALL_BOUNCE:
             self->velocity.y += -0.5f;
-            Item_AccelForClass(self, 17.0f, 22.0f);
+            self->AccelForClass(17.0f, 22.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         case FIREBALL_PAUSE:
@@ -281,18 +281,18 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (hit) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, w->driver);
-            Item_HitOffKeepTarget(self, &w->target);
+            self->HitOffKeepTarget(&w->target);
             if (hit == ITEMCOLL_HIT) {
                 w->bounces = 1;
             } else {
                 w->bounces = 0;
             }
-            Item_React(self, ITEM_REACT_HIT_KART);
+            self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_BLOCKED:
             Item_SayBlocked(self, w->driver);
-            Item_HitOffKeepTarget(self, &w->target);
-            Item_React(self, ITEM_REACT_BLOCKED);
+            self->HitOffKeepTarget(&w->target);
+            self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, w->driver);
@@ -302,22 +302,22 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->timers[3] = 5;
             break;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, ITEM_REACT_TETHER);
+            self->ReportHitKeepTarget(&w->driver, &w->target);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, w->timers[3]);
+        self->BackOnTrackAfter(w->timers[3]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
+            self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_KnockUp(self, 0.2f);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
+                self->KnockUp(0.2f);
+                self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_PUSHED);
             return;
         }
         if (self->subStep == FIREBALL_BOUNCE) {
@@ -334,13 +334,13 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
                         Vec3_Copy(&w->anchor, &self->velocity);
-                        Item_Stop(self);
+                        self->Stop();
                         self->subStep = FIREBALL_PAUSE;
                         return;
                     }
                 } else {
-                    Item_Stop(self);
-                    Item_HitOffAndReact(self, ITEM_REACT_WALL);
+                    self->Stop();
+                    self->HitOffAndReact(ITEM_REACT_WALL);
                     return;
                 }
             }
@@ -358,19 +358,19 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
                         Vec3_Copy(&w->anchor, &self->velocity);
-                        Item_Stop(self);
+                        self->Stop();
                         self->subStep = FIREBALL_PAUSE;
                         return;
                     }
                 }
             } else {
                 self->position.y += self->velocity.y;
-                Item_HitOffAndReact(self, ITEM_REACT_FELL);
+                self->HitOffAndReact(ITEM_REACT_FELL);
                 return;
             }
         }
         if (w->timers[0] == 0) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+            self->HitOffAndReact(ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -384,14 +384,14 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->groundY);
-        Item_SetFadeDelay(self, &w->timers[0]);
+        self->SetFadeDelay(&w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
-        if (Item_FadeStep(self, 0.05f)) {
-            Item_Finish(self);
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             return;
         }
     }
@@ -414,21 +414,21 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w) {
-    Item_ReturnToOwner(self, &w->groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->ReturnToOwner(&w->groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart: sparks and circles it for 30 frames. */
 static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
+        self->BeginOrbitHitterFor(&w->anchor, &w->timers[0], 30);
         Item_FireBall_SpawnHitSplash(self, w, SPLASH_PUSHED, 0.0f);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(1.2f);
-    Item_OrbitThenFinish(self, &w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitThenFinish(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Eight sparks in the ball's colour (Effect_HitSplash_Update), sprayed up

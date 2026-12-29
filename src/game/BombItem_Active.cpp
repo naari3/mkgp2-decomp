@@ -46,7 +46,7 @@ static void BombItem_Explode(ItemObject *item, ItemWorkCommon *work)
         Vec3_Copy(&spawn->position, &item->position);
         spawn->common.SetUserFrom(*work);
     }
-    Item_Finish(item);
+    item->Finish();
 }
 
 /* The bob-omb's tick: held and thrown, then its reaction (explode on a kart
@@ -59,7 +59,7 @@ void Item_Tick_Bomb(ItemObject *item) {
         work->active = 1;
         item->sprite.Init(ITEMMODEL_IT_O_05_BOM_HEI);
         item->sprite.flags = SPRITE_OWN_ANIM;
-        Item_StartActiveWithPriority(item, 3);
+        item->StartActiveWithPriority(3);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Item_Bomb_Active(item, (BombWork *)work);
@@ -91,10 +91,10 @@ void Item_Tick_Bomb(ItemObject *item) {
             ((ItemObject *)work->fx)->step = ITEM_STEP_RUN;
         }
         work->fx = 0;
-        Item_Dispose(item);
+        item->Dispose();
         return;
     }
-    Item_Move(item);
+    item->Move();
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     item->sprite.TickAnim();
     JointByName_GetWorldPosition(&joint, &item->sprite, "item_effect_joint");
@@ -114,26 +114,26 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
             self->sprite.SetAnim(0);
-            Item_BeginFadeIn(self);
+            self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN: {
             Vec offset = { 0.0f, -1.0f, -2.5f };
             Vec rotation = { DEG_TO_RAD(-30.0f), DEG_TO_RAD(165.0f), 0.0f };
             self->HoldInHand(offset, rotation, ITEMHOLD_FADE_IN, 1.0f);
         }
-            Item_HideInFirstPerson(self, w->driver);
+            self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
-                Item_Throw(self, &w->launch, 1.0f, 0.0f, 0);
+                self->Throw(&w->launch, 1.0f, 0.0f, 0);
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &w->launch);
+                self->Discard(&w->launch);
                 break;
             }
             break;
@@ -142,7 +142,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             self->sprite.SetAnim(1);
             w->fx[0] = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
             w->timers[0] = 900;
@@ -173,26 +173,26 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
                 w->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
-                Item_FlyFreeFor(self, &w->timers[1], 5);
+                self->FlyFreeFor(&w->timers[1], 5);
                 break;
             }
             if (hit == ITEMCOLL_HIT) {
                 self->DispatchHit(0, &self->position, 0);
             }
-            Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
+            self->HitOffAndReact(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, ITEM_REACT_TETHER);
+            self->ReportHitKeepTarget(&w->driver, &w->target);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, w->timers[1]);
+        self->BackOnTrackAfter(w->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_ReactToHit(self);
+            self->HitOff();
+            self->ReactToHit();
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {
@@ -203,21 +203,21 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             if (self->AdvanceFallingDrop(0.0f, &landed, &groundY)) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_MEDIUM);
-                    Item_Stop(self);
+                    self->Stop();
                     self->sprite.SetAnim(2);
                     if (self->subStep == ITEM_TOSS_FLY) {
                         self->subStep = ITEM_TOSS_LANDED;
                     }
                 }
             } else {
-                Item_HitOffAndReact(self, ITEM_REACT_FELL);
+                self->HitOffAndReact(ITEM_REACT_FELL);
                 return;
             }
         }
         if (self->RemoveHitEntry(w->timers[0])) {
-            Item_HitOff(self);
+            self->HitOff();
             DrawEffect_FinishAndClear(&w->fx[0]);
-            Item_Dispose(self);
+            self->Dispose();
         }
         break;
     }
@@ -228,15 +228,15 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
 static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_SetFadeDelay(item, &work->timers[0]);
+        item->SetFadeDelay(&work->timers[0]);
         item->step++;
         /* fall through */
     case ITEM_STEP_RUN:
         break;
     }
     if (work->timers[0] == 0) {
-        if (Item_FadeStep(item, 0.05f)) {
-            Item_Finish(item);
+        if (item->FadeStep(0.05f)) {
+            item->Finish();
             return;
         }
     }
@@ -250,11 +250,11 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
-    Item_ReturnToOwner(item, &work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    item->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Plain static helpers of Item_Tick_Bomb, inlined there: defined here, their
  * constants open the unit's pool. */
 static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
-    Item_OrbitHitter(item, &work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    item->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

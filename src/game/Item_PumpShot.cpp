@@ -135,7 +135,7 @@ void Item_Tick_Pump(ItemObject *self) {
         }
         sub->animA = AnimStatePool_Alloc(g_pumpAnimA);
         sub->animB = AnimStatePool_Alloc(g_pumpAnimB);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -183,11 +183,11 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
         case ITEM_LAUNCH_RELEASE:
             sub->launch = 0;
             self->sprite.alpha = 1.0f;
-            Item_NextStep(self);
+            self->NextStep();
             break;
         case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
-            Item_Finish(self);
+            self->Finish();
             break;
         }
         break;
@@ -319,14 +319,14 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         }
         break;
     case PUMP_FADE_OUT:
-        if (Item_FadeStep(self, 0.1f)) {
-            Item_Finish(self);
+        if (self->FadeStep(0.1f)) {
+            self->Finish();
             return;
         }
         break;
     }
 
-    Item_HideInFirstPerson(self, sub->driver);
+    self->HideInFirstPerson(sub->driver);
     if (sub->timers[2] == 0 && !sub->driver->itemBus->HasFlag(ITEMFX_PUMP)) {
         sub->timers[0] = 0;
     }
@@ -410,7 +410,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         self->scale = 3.0f;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_PumpShot_Homing(self, sub);
         break;
@@ -437,7 +437,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
@@ -453,7 +453,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
         Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, speedCap, 0.0f);
-        Item_HitOnWithShadow(self);
+        self->HitOnWithShadow();
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         sub->groundY = self->position.y - sub->groundY;
         sub->timers[0] = 300;
@@ -463,7 +463,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->HomingScanAndSteer(&self->rotation.y, 0);
-    Item_AccelForClass(self, 12.0f, 17.0f);
+    self->AccelForClass(12.0f, 17.0f);
     self->EaseScale(3.0f);
     int collision = self->CheckCollision();
     switch (collision) {
@@ -481,45 +481,45 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
                 e->work.driver = sub->target;
             }
         }
-        Item_HitOff(self);
+        self->HitOff();
         SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position);
-        Item_React(self, ITEM_REACT_HIT_KART);
+        self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
         Item_SayDeflected(self, sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
-        Item_FlyFreeFor(self, &sub->timers[1], 5);
+        self->FlyFreeFor(&sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    Item_BackOnTrackAfter(self, sub->timers[1]);
+    self->BackOnTrackAfter(sub->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
-        Item_HitOff(self);
+        self->HitOff();
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
-            Item_Stop(self);
+            self->Stop();
             SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position);
-            Item_React(self, ITEM_REACT_ITEM_HIT);
+            self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, ITEM_REACT_PUSHED);
+        self->React(ITEM_REACT_PUSHED);
         return;
     }
     if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
-        Item_HitOff(self);
+        self->HitOff();
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
-        Item_Stop(self);
+        self->Stop();
         self->rotation.y = Vec3_ToYaw(&wallN);
         SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position);
-        Item_React(self, ITEM_REACT_WALL);
+        self->React(ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->groundY) == 0) {
-        Item_HitOff(self);
+        self->HitOff();
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
         return;
@@ -527,7 +527,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+    self->HitOffAndReact(ITEM_REACT_TIMEOUT);
 }
 
 /* Five ink blots flung up from the hit, then the shot is gone. */
@@ -558,14 +558,14 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
                 e->work.target = self->hitBy;
             }
         }
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        self->BeginOrbitHitterFor(&sub->anchor, &sub->timers[0], 30);
         self->step++;
     }
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(3.0f);
-    Item_OrbitThenFinish(self, &sub->anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
+    self->OrbitThenFinish(&sub->anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
 }
 
 /* On a wall: five ink blots flung back from it and an ink mark on the
@@ -595,5 +595,5 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Time is up: drops to the ground and fades. */
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
-    Item_DropAndFade(self, &sub->groundY, 3.0f, 15.0f);
+    self->DropAndFade(&sub->groundY, 3.0f, 15.0f);
 }

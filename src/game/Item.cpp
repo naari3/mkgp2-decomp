@@ -1624,7 +1624,7 @@ int ItemObject::OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float 
     }
     int lost = hitBy->AdvanceTrackedHomingState(off, 1.0f);
     if (lost || keep == 0) {
-        if (Item_FadeStep(this, 0.05f)) {
+        if (FadeStep(0.05f)) {
             sprite.alpha = 0.0f;
             return 1;
         }
