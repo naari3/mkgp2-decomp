@@ -67,9 +67,6 @@ static const Vec sWobbleScaleInit = { 1.0f, 1.0f, 1.0f };
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub);
 static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub);
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub);
-/* Item_Kumo_FollowKart: held-item tick for the 0x71..0x73 item kinds. Spawns
- * and fades the attached effect, follows the kart toward the camera side,
- * and scales its joints along keyframe curves. */
 void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub);
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
@@ -573,8 +570,8 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     }
 }
 
-/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub) {
     Item_ReturnToOwnerAnimFirst(self, &sub->u14.grow, &sub->tetherScale, 2, 0.087266445f, 0.087266445f);
 }
