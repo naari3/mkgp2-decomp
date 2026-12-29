@@ -105,9 +105,10 @@ per cup), `clEnemyHitPosture.cpp`, `clEnemyItemDegu.cpp`,
 ## The card
 
 The magnetic card holds the player record (`PlayerData`).
-`Sci2Card.cpp` and `Sci2CardRW.cpp` drive the reader and writer,
-`PlayerDataCard.cpp` and `card2.cpp` pack and unpack the record,
-`PlayerData_FromLegacyCard.cpp` reads cards of the older game,
+`Sci2Card.cpp` and `Sci2CardRW.cpp` drive the reader and writer (it is on
+the baseboard's serial channel 1, `src/triforce/amuart.c`), `card2.cpp`
+packs and unpacks the record (with `src/util/bitpack.c`) and reads cards of
+the older game (`PlayerData::FromLegacyCard`),
 `CardSaveData_Parser.cpp` checks a card, `CardReward.cpp` picks what a
 card earns, `CardSession.cpp` and `clFlowCard.cpp` run it in the flow, and
 the card menu is `clMnCardT0.cpp` .. `clMnCardT02.cpp`, `MnCardRenew.cpp`,
@@ -118,17 +119,25 @@ the card menu is `clMnCardT0.cpp` .. `clMnCardT02.cpp`, `MnCardRenew.cpp`,
 - Linked cabinets: `PCBCheck.cpp` (the messages between cabinets),
   `PcbConn.cpp` (one TCP connection), `PcbListener.cpp`, `TCPConn.cpp`
   (buffers and timer); the sockets below them are in `src/triforce/`
-  (`amsock.c`, `acsocket.c`, `amnet.c`).
+  (`amsock.c`, `acsocket.c`, `amnet.c`; `amsrv.c` answers the media
+  board's own requests).
 - Input: `InputMgr.cpp`, `JvsInput.cpp` (the JVS I/O board),
   `clInputJAMMA.cpp`, `src/triforce/amjvs.c`, `jvsio.c`.
-- The steering wheel's force feedback: `StrPcbDevice.cpp`.
+- The steering wheel's force feedback: `StrPcbDevice.cpp` (serial
+  channel 0 of the baseboard, `src/triforce/amuart.c`).
 - Coins and credits: `CreditMgr.cpp`, `src/triforce/amcoin.c`; the test
   mode: `clTestMode.cpp`.
 
 ## Outside `src/game`
 
 `src/sysdolphin` is the HAL library the game is built on (models,
-animation, `HSD_*`), `src/dolphin` the console SDK, `src/musyx` and
-`src/sound` the sound library, `src/triforce` the arcade board's
-libraries, `src/MSL_C` and `src/Runtime.PPCEABI.H` the C and C++
-runtime.
+animation, `HSD_*`), `src/dolphin` the console SDK, `src/musyx` the sound
+library, `src/triforce` the arcade board's libraries (JVS I/O and the
+baseboard: `jvsio.c`, `amjvs.c`, `amuart.c`; the media board and its
+network: `amnet.c`, `amsrv.c`, `amsock.c`, `acsocket.c`; coins: `amcoin.c`;
+the backup memory: `ambackup.c`; start-up: `amsys.c`, `amboot.c`), `src/util`
+the card's bit packer, `src/zlib` and `src/thp` zlib and the movie player,
+`src/MSL_C`, `src/Runtime.PPCEABI.H` and `src/init` the C and C++ runtime,
+`src/TRK_MINNOW_DOLPHIN` and `src/odemuexi2` the debugger stub. `src/sound`
+holds one game function, `ClRomTable_ClearPaths`, which has nothing to do
+with sound (its file name is a leftover).
