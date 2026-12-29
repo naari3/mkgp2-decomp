@@ -293,7 +293,12 @@ static const Vec2 kNamCamLabels[2] = {
     {139.0f, 54.0f},
     {195.0f, 59.0f}
 };
-static const int kNamCamPlayerLabels[4][2] = {
+/* A resource id in the Japanese and the English version. */
+struct NamCamLangRes {
+    int jp;
+    int en;
+};
+static const NamCamLangRes kNamCamPlayerLabels[4] = {
     {0x510, 0x1aa},
     {0x511, 0x1ab},
     {0x512, 0x1ac},
@@ -316,7 +321,7 @@ static const int kNamCamIcons[11][4] = {
     {0x560, 0x561, 0x562, 0x563},
     {0x548, 0x549, 0x54a, 0x54b}
 };
-static const int kNamCamModes[11][2] = {
+static const NamCamLangRes kNamCamModes[11] = {
     {0x71e, 0x259},
     {0x71f, 0x25a},
     {0x722, 0x25d},

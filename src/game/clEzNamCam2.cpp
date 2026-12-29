@@ -180,11 +180,11 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     PreloadResource(RES_NAMCAM_DIGIT_0);
     if (!isEnglishVersion()) {
         PreloadResource(RES_NAMCAM_CAMERA_UNAVAILABLE);
-        PreloadResource(kNamCamModes[whichPlayer][0]);
+        PreloadResource(kNamCamModes[whichPlayer].jp);
         PreloadResource(kNamCamIcons[whichPlayer][0]);
     } else {
         PreloadResource(RES_NAMCAM_CAMERA_UNAVAILABLE_E);
-        PreloadResource(kNamCamModes[whichPlayer][1]);
+        PreloadResource(kNamCamModes[whichPlayer].en);
         PreloadResource(kNamCamIcons[whichPlayer][1]);
     }
     text = new TextManager[3];
@@ -230,11 +230,11 @@ clEzNamCam2::~clEzNamCam2() {
     ReleaseResource(RES_NAMCAM_DIGIT_0);
     if (!isEnglishVersion()) {
         ReleaseResource(RES_NAMCAM_CAMERA_UNAVAILABLE);
-        ReleaseResource(kNamCamModes[player][0]);
+        ReleaseResource(kNamCamModes[player].jp);
         ReleaseResource(kNamCamIcons[player][0]);
     } else {
         ReleaseResource(RES_NAMCAM_CAMERA_UNAVAILABLE_E);
-        ReleaseResource(kNamCamModes[player][1]);
+        ReleaseResource(kNamCamModes[player].en);
         ReleaseResource(kNamCamIcons[player][1]);
     }
     CardName_ReleaseTexture();
@@ -267,14 +267,14 @@ void clEzNamCam2::DrawLabels() {
     rc.Show(kNamCamLabels[0].x, kNamCamLabels[0].y, 1.0f);
     rc.DrawOnce(1);
     rc.Clear();
-    if (isEnglishVersion() == 0) resource = kNamCamPlayerLabels[player][0];
-    else resource = kNamCamPlayerLabels[player][1];
+    if (isEnglishVersion() == 0) resource = kNamCamPlayerLabels[player].jp;
+    else resource = kNamCamPlayerLabels[player].en;
     rc.resId = resource;
     rc.Show(kNamCamLabels[1].x, kNamCamLabels[1].y, 1.0f);
     rc.DrawOnce(1);
     rc.Clear();
-    if (isEnglishVersion() == 0) rc.resId = kNamCamModes[this->player][0];
-    else rc.resId = kNamCamModes[this->player][1];
+    if (isEnglishVersion() == 0) rc.resId = kNamCamModes[this->player].jp;
+    else rc.resId = kNamCamModes[this->player].en;
     rc.Show(kNamCamModePos[0], kNamCamModePos[1], 1.0f);
     rc.DrawOnce(1);
     TextRenderer_Draw(TextRenderer_GetInstance(), text, 1);
