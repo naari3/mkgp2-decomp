@@ -604,20 +604,14 @@ float g_rivalAiSpeedRange = 100.0f;
 float g_rivalAiSteerFull = 1.0f;
 
 extern "C" {
-struct InputManager;
 
 Vec g_rivalRunCamEye;
 Vec g_rivalRunCamInterest;
 
-class clLineManager;
 } /* extern "C" */
 
-/*
- * RRPathFollower::RRPathFollower @ 0x80137588 (size 0x50): resets a rival's
- * path follower (RRPathFollower) to request a waypoint search on lane 0,
- * then lets Update fill in the target, direction and
- * end distance on the same frame. Returns the follower for chained init.
- */
+/* A path follower on lane 0 that searches for its waypoint first; Update
+ * fills in the target, direction and end distance at once. */
 RRPathFollower::RRPathFollower(const Vec *pos) {
     needsSearch = 1;
     lane = 0;
@@ -657,7 +651,7 @@ RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
     item = 0;
     accelScale = 0.0f;
     player = 0;
-    for (int i = 0; i < 0x80; i++) {
+    for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && slot->ownerKart == car->GetDriver()) {
             raceSlot = i;

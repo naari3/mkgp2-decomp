@@ -456,7 +456,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
             hand->common.target = 0;
             hand->flowerReturn.step++;
         case 1:
-            for (int i = 0; i < 0x80; i++) {
+            for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
                 RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
                 if (slot != 0 &&
                     (slot->type == RACESLOT_KART_FIRST || (unsigned int)(slot->type - 1) <= 2 || slot->type == RACESLOT_CPU_KART)) {

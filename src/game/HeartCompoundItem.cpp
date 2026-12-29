@@ -176,7 +176,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->fx != 0) {
             sub->fx->work.flags[0] = 1;
         }
-        for (i = 0; i < 0x80; i++) {
+        for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
             slot = GetRaceContextPtr()->GetIfAlive(i);
             if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
                 KartDriver *kart = slot->ownerKart;
@@ -193,7 +193,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         self->subStep++;
     case HEART_CIRCLE:
         if (sub->timers[1] == 0) {
-            for (i = 0; i < 0x80; i++) {
+            for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
                 slot = GetRaceContextPtr()->GetIfAlive(i);
                 if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
                     KartDriver *other = slot->ownerKart;

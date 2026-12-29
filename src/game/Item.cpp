@@ -719,7 +719,7 @@ float yaw, float cone, float radius)
     float bestAngle;
     float bestDist;
     Vec p;
-    for (int i = 0; i < 0x80; i++) {
+    for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
             KartDriver *driver = slot->ownerKart;
