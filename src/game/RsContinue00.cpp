@@ -379,8 +379,7 @@ clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing
         SetSyncTarget(FLOW_ENTRY_BT);
         PcbRole_PromoteToClientConfirmed();
         PCBComm_PromoteToClientConfirmed();
-        clMnTaskManager *target = list.get();
-        target->Add(clRsContinueTaskBT_Create(0), 0x28);
+        list->Add(clRsContinueTaskBT_Create(0), 0x28);
     } else {
         list.get()->Add(clRsContinueTask_Create(0), 0x28);
     }
