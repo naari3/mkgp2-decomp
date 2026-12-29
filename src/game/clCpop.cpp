@@ -146,6 +146,17 @@ extern "C" void clCpopSuccess_Preload(void) {
     }
 }
 
+static inline void DrawFlashingWord(ResCtrl &rc, float &sx, float &sy, int &a0, int &a1, int &layer) {
+    rc.resId = PromptRes();
+    rc.SetScaleXY(sx, sy);
+    rc.Show(sPromptPos[0].x, sPromptPos[0].y, 1.0f);
+    rc.SetColor(a0 | 0xFFFFFF00);
+    rc.DrawOnce(layer);
+    rc.mode = RESCTRL_TEV_TINT;
+    rc.SetColor(a1 | 0xFFFFFF00);
+    rc.DrawOnce(layer);
+}
+
 /* The challenge "SUCCESS" (with a card "FINISH") word: grows in from 0.3 with
  * a bounce and a white flash, an additive copy swelling and fading behind
  * it, then holds about 80 frames before the squash that starts Hold. */
@@ -155,14 +166,7 @@ void clCpopSuccess::Intro() {
     int a0 = alpha[0].Value();
     int a1 = alpha[1].Value();
     ResCtrl rc;
-    rc.resId = PromptRes();
-    rc.SetScaleXY(sx, sy);
-    rc.Show(sPromptPos[0].x, sPromptPos[0].y, 1.0f);
-    rc.SetColor(a0 | 0xFFFFFF00);
-    rc.DrawOnce(layer);
-    rc.mode = RESCTRL_TEV_TINT;
-    rc.SetColor(a1 | 0xFFFFFF00);
-    rc.DrawOnce(layer);
+    DrawFlashingWord(rc, sx, sy, a0, a1, layer);
     float gs = scale[2].Value();
     unsigned char g = alpha[2].Value();
     rc.Clear();
@@ -227,14 +231,7 @@ void clCpopSuccess::Hold() {
     int a0 = alpha[0].Value();
     int a1 = alpha[1].Value();
     ResCtrl rc;
-    rc.resId = PromptRes();
-    rc.SetScaleXY(sx, sy);
-    rc.Show(sPromptPos[0].x, sPromptPos[0].y, 1.0f);
-    rc.SetColor(a0 | 0xFFFFFF00);
-    rc.DrawOnce(layer);
-    rc.mode = RESCTRL_TEV_TINT;
-    rc.SetColor(a1 | 0xFFFFFF00);
-    rc.DrawOnce(layer);
+    DrawFlashingWord(rc, sx, sy, a0, a1, layer);
     float gx = scale[2].Value();
     float gy = scale[3].Value();
     float off = scale[4].Value();
