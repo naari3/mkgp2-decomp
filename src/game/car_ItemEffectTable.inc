@@ -11,7 +11,7 @@ static unsigned char HIE_IsTibikkoOrGunyaRunning(ItemEffectTable *tbl) {
     return 0;
 }
 
-inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Handle__17ItemSecondaryLaneFi */
+inline int ItemSecondaryLane::Handle(int itemId) {
     unsigned char found;
     unsigned int i;
     unsigned char found2;
@@ -122,7 +122,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
     return 2;
 }
 
-inline int ItemEffectTable::Apply(int itemId, ItemObject *itemObj, int duration) { /* 0x80050010 size:0x20 */
+inline int ItemEffectTable::Apply(int itemId, ItemObject *itemObj, int duration) {
     return SelectAndDispatch(itemId, itemObj, duration);
 }
 
@@ -165,7 +165,7 @@ static int FindIgnored(int id) {
     }
     return -1;
 }
-inline int ItemEffectTable::SelectAndDispatch(int itemId, ItemObject *itemObj, int duration) { /* 0x80050030 size:0x180 */
+inline int ItemEffectTable::SelectAndDispatch(int itemId, ItemObject *itemObj, int duration) {
     int sel = RemapItem(itemId, itemObj);
     int id = FindIgnored(sel);
     if (id != -1) {
@@ -184,7 +184,7 @@ inline int ItemEffectTable::SelectAndDispatch(int itemId, ItemObject *itemObj, i
 
 /* The dash mushroom boosts; any other item with a row in sItemEffectDescs
  * starts that row's effect (OnHit) unless the kart is guarded. */
-inline int ItemEffectTable::ApplyTableEffect(int itemId, ItemObject *itemObj, int duration) { /* 0x800501B0 size:0x140 */
+inline int ItemEffectTable::ApplyTableEffect(int itemId, ItemObject *itemObj, int duration) {
     unsigned int n;
     ItemEffectDesc *desc;
 
@@ -208,7 +208,7 @@ inline int ItemEffectTable::ApplyTableEffect(int itemId, ItemObject *itemObj, in
 }
 
 /* GC/2.6 (TU setting) hoists the desc->laneIdx load into the prologue. */
-inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration) { /* 0x800502F0 size:0x120 */
+inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration) {
     clCarObject *owner;
     struct clEffectSteering *steering;
     struct clEffectSpeed *speedEffect;
@@ -238,14 +238,14 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
 }
 
 static void ApplyDescImpact(clCarObject *owner, const ItemEffectDesc *desc, ItemObject *itemObj) {
-        if (desc->impactKind != 0 && itemObj != 0) {
-            switch (desc->impactKind) {
-            case ITEMIMPACT_STOP:
-                owner->movement->ClearVelocity();
-                owner->ApplyImpact(1, itemObj->position.x, itemObj->position.y, itemObj->position.z);
-                break;
-            }
+    if (desc->impactKind != 0 && itemObj != 0) {
+        switch (desc->impactKind) {
+        case ITEMIMPACT_STOP:
+            owner->movement->ClearVelocity();
+            owner->ApplyImpact(1, itemObj->position.x, itemObj->position.y, itemObj->position.z);
+            break;
         }
+    }
 }
 
 /* What the lane's descriptor does to the kart: steering, speed, camera and
@@ -338,7 +338,7 @@ inline void ItemEffectLane::ApplyEffects(clCarObject *owner, struct clEffectStee
 
 inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct clEffectSteering *steering,
                                   struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId,
-                                  ItemObject *itemObj, int duration, float intensity) { /* 0x80050410 size:0x53C */
+                                  ItemObject *itemObj, int duration, float intensity) {
     this->itemId = itemId;
     this->itemObj = itemObj;
     this->desc = desc;
@@ -411,7 +411,7 @@ inline void ItemEffectLane::Resume(clCarObject *owner, struct clEffectSteering *
     }
 }
 
-inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4 */
+inline void ItemEffectTable::TickLanes() {
     if (hitGuardFrames > 0) hitGuardFrames--;
     TickStatus();
     unsigned int ended = 0;
@@ -441,7 +441,7 @@ static unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
     return 1;
 }
 
-inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
+inline void ItemEffectTable::TickStatus() {
     ItemEffectBus *bus;
     KartVisual *fx;
     unsigned char hit;
@@ -505,7 +505,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
     }
 }
 
-int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x8005125C size:0x88 */
+int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) {
     if (isPrimary == 0) {
         return desc->itemId;
     }
@@ -522,7 +522,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
 /* The thwomp (ITEM_DOSSUN): while the item's work byte 0 is clear, the
  * kart it hits is squashed flat and slowed; once it is set, the kart is
  * stopped dead and pushed away from the item instead. */
-int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
+int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) {
     if (isPrimary == 0) {
         return desc->itemId;
     }
@@ -548,7 +548,7 @@ int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner
 }
 
 /* The klaxon (ITEM_KLAXON) makes the kart jump. */
-int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
+int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) {
     if (isPrimary == 1) {
         if (owner->movement->TryJump(1.0f) != 0) {
             clRankLog *stats;

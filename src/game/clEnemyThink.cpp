@@ -572,7 +572,6 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     return 1;
 }
 
-/* 0x801E6594 */
 extern "C" {
 unsigned char clEnemyThink::IsItemIdle() { return ItemDegu(this)->IsIdle(); }
 }

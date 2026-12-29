@@ -95,7 +95,6 @@ void RearTargetPicker::Init(int type) {
     }
 }
 
-/* 0x8007B44C */
 RearTarget *RearTargetPicker::GetTarget() {
     if (cur.kart == 0) {
         return 0;

@@ -136,7 +136,6 @@ Vec2 g_charaArrowPos[13] = {
 };
 
 /* -inline deferred: the definitions below come in reverse address order. */
-/* 0x801C4EA8 */
 clFlowChara::clFlowChara() {
     int j;
 

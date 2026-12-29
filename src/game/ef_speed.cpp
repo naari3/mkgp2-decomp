@@ -52,7 +52,6 @@ public:
 };
 }
 
-/* 0x80065558 */
 bool clEffectSpeed::ApplySpeedScale(float sec, float value) {
     if (!Start(SPEEDFX_SPEED_SCALE, scale, sec)) {
         return false;
@@ -63,7 +62,6 @@ bool clEffectSpeed::ApplySpeedScale(float sec, float value) {
     return true;
 }
 
-/* 0x80065458 */
 bool clEffectSpeed::ApplyGripScale(float sec, float value) {
     if (!Start(SPEEDFX_GRIP_SCALE, mue, sec)) {
         return false;
@@ -74,7 +72,6 @@ bool clEffectSpeed::ApplyGripScale(float sec, float value) {
     return true;
 }
 
-/* 0x8006533C */
 bool clEffectSpeed::TickTimer() {
     if (mode == SPEEDFX_NONE) {
         return false;
@@ -85,7 +82,6 @@ bool clEffectSpeed::TickTimer() {
     return true;
 }
 
-/* 0x800652D4 */
 void clEffectSpeed::Stop() {
     if (active) {
         active->Reset();

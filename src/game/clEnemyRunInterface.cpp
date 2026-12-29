@@ -1,18 +1,8 @@
-/* clEnemyRunInterface and its two steering variants, clEnemyRunType1 and
- * clEnemyRunType2: the enemy-run TU 0x801EC404..0x801F0CBC
- * (docs/notes/rtti_classes.md, "clEnemyRun").
+/* How the computer karts drive: clEnemyRunInterface and its two steering
+ * variants, clEnemyRunType1 and clEnemyRunType2.
  *
- * The class data (base lists, virtual tables, RTTI records and type names)
- * is the compiler's. Built with -inline deferred, so the definitions are
- * written in reverse address order (last function first). The free
- * functions that work on the enemy-run state through raw offsets keep the
- * views of their old units; each old unit sits in its own namespace so that
- * the views and helpers keep their names. The rodata block 0x803BD920
- * (tables addressed off the pooled section base) is still defined by hand in
- * the clEnemyRunInterface::RenewLine part.
- *
- * The seven floats at 0x806D1930 are this TU's globals; their dynamic
- * initialisation is the TU's __sinit (0x801F0C80). */
+ * Built with -inline deferred, so the functions stand here in reverse address
+ * order. */
 #include "game/clEnemyRunInterface.h"
 #include "game/clLineManager.h"
 #include "game/MathLib.h"
@@ -41,10 +31,6 @@
 #include "game/clEnemyParam.h"
 #include "game/types/RivalPatternEntry.h"
 
-/* The TU's .rodata (0x803BD920..0x803BDED4), in the order the compiler
- * emits it: the shared tables (no code here reads the curves), then the zero initialisers of the local vectors in
- * function order, then the format strings. The functions that touch three
- * or more of them address them off one section base. */
 #include "game/speed_curves.h"
 #include "game/kart_bounds.h"
 #include "game/types/Vec3c.h"
@@ -54,9 +40,6 @@
 #include "game/types/Mtx34Orthonormalize.h"
 #include "game/QuadFrame.h"
 
-/* The free functions of this TU that call each other, with their real
- * parameter types, and the path helpers that two parts read through
- * different views. */
 #include "game/MathInline.h"
 #include "game/DegToRad.h"
 #include "game/ThinkBoxCreate.h"
@@ -82,106 +65,102 @@ float g_enemyPushLimit = Tuned(833.3334f);
 float g_enemyType2SteerGain = DegToRad(5.0f);
 }
 
-/* 0x801F0BD4 */
-
-/* 0x801F0644 */
 clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,int kart,int pathIndex,int character) {
     path.reset(new PathFollower(owner,kart));
-    this->owner=owner;
-    this->visual=visual;
-    kartId=kart;
-    pathId=pathIndex;
-    active=1;
-    enabled=1;
-    collidedObject=0;
-    collidedKart=0;
-    maximumSpeed=0.0f;
-    minimumSpeed=0.0f;
-    targetMaximumSpeed=0.0f;
-    targetMinimumSpeed=0.0f;
-    wallHit=0;
-    itemBoost=0;
-    boostTimer=0;
-    scale=1.0f;
-    slipStrength=0.0f;
-    yawBias=0.0f;
-    turnStep=0.0f;
-    avoiding=0;
-    avoidanceEnabled=0;
-    spinning=0;
-    collisionTimer=0;
-    grounded=1;
+    this->owner = owner;
+    this->visual = visual;
+    kartId = kart;
+    pathId = pathIndex;
+    active = 1;
+    enabled = 1;
+    collidedObject = 0;
+    collidedKart = 0;
+    maximumSpeed = 0.0f;
+    minimumSpeed = 0.0f;
+    targetMaximumSpeed = 0.0f;
+    targetMinimumSpeed = 0.0f;
+    wallHit = 0;
+    itemBoost = 0;
+    boostTimer = 0;
+    scale = 1.0f;
+    slipStrength = 0.0f;
+    yawBias = 0.0f;
+    turnStep = 0.0f;
+    avoiding = 0;
+    avoidanceEnabled = 0;
+    spinning = 0;
+    collisionTimer = 0;
+    grounded = 1;
     collision.Set(0.0f,0.0f,0.0f);
     push.Set(0.0f,0.0f,0.0f);
     vector12C.Set(0.0f,0.0f,0.0f);
     vectorA8.Set(0.0f,0.0f,0.0f);
     vectorB4.Set(0.0f,0.0f,0.0f);
-    if(character<0 || character>=10) characterId=0;
-    else characterId=character;
+    if (character < 0 || character >= 10)
+        characterId = 0;
+    else
+        characterId = character;
     GetStartPosition(kartId,&position.x,&position.y,&position.z);
     Vec ground = {0.0f, 0.0f, 0.0f};
-    ground.x=position.x;
-    ground.y=position.y;
-    ground.z=position.z;
+    ground.x = position.x;
+    ground.y = position.y;
+    ground.z = position.z;
     float height;
-    if(Terrain_GetGroundHeightWithPenetration(&ground,&height,0,0,3.0f)) position.y=height;
-    previous.x=position.x;
-    previous.y=position.y;
-    previous.z=position.z;
-    angularVelocity=0.0f;
-    speed=0.0f;
-    matrixYaw=MTXDegToRad(GetCourseStartYaw());
-    yaw=matrixYaw;
-    roll=0.0f;
+    if (Terrain_GetGroundHeightWithPenetration(&ground, &height, 0, 0, 3.0f)) position.y = height;
+    previous.x = position.x;
+    previous.y = position.y;
+    previous.z = position.z;
+    angularVelocity = 0.0f;
+    speed = 0.0f;
+    matrixYaw = MTXDegToRad(GetCourseStartYaw());
+    yaw = matrixYaw;
+    roll = 0.0f;
     world.Identity();
     world.RotateY(matrixYaw);
-    cooldown=400;
-    lateralWander=0.0f;
-    lateralPosition=0.0f;
-    wanderTimer=0;
-    avoidanceMode=RIVAL_NONE;
-    avoidanceTimer=0;
-    startDashSpeed=0.0f;
-    startDashFrames=0;
-    avoidanceOffset=0.0f;
-    selectedPath=-1;
-    previousSelectedPath=-1;
-    fallingVelocity=0.0f;
-    airborne=0;
-    currentPath=-1;
-    previousPath=-1;
-    pathBlend=0.0f;
-    targetPosition.z=0.0f;
-    targetPosition.y=0.0f;
-    targetPosition.x=0.0f;
-    velocity.z=0.0f;
-    velocity.y=0.0f;
-    velocity.x=0.0f;
-    warped=0;
-
+    cooldown = 400;
+    lateralWander = 0.0f;
+    lateralPosition = 0.0f;
+    wanderTimer = 0;
+    avoidanceMode = RIVAL_NONE;
+    avoidanceTimer = 0;
+    startDashSpeed = 0.0f;
+    startDashFrames = 0;
+    avoidanceOffset = 0.0f;
+    selectedPath = -1;
+    previousSelectedPath = -1;
+    fallingVelocity = 0.0f;
+    airborne = 0;
+    currentPath = -1;
+    previousPath = -1;
+    pathBlend = 0.0f;
+    targetPosition.z = 0.0f;
+    targetPosition.y = 0.0f;
+    targetPosition.x = 0.0f;
+    velocity.z = 0.0f;
+    velocity.y = 0.0f;
+    velocity.x = 0.0f;
+    warped = 0;
 }
 
-/* 0x801F05A8 */
 clEnemyRunInterface::~clEnemyRunInterface() {
     visual = 0;
     owner = 0;
 }
 
-/* 0x801EFFA4..0x801F05A8 */
 /* A computer kart's frame of movement after the start: drive along the path
  * (or fly on while airborne), apply the knock-back, resolve walls and karts,
  * stand on the ground, and move the speed range toward its target by at most
  * the tuning's accelRate. */
 void clEnemyRunInterface::UpdateSmoothing() {
-    if(!path.get()) return;
-    if(!IsRaceStarted()) return;
-    velocity.x=position.x-previous.x;
-    velocity.y=position.y-previous.y;
-    velocity.z=position.z-previous.z;
-    previous.x=position.x;
-    previous.y=position.y;
-    previous.z=position.z;
-    if(!airborne) {
+    if (!path.get()) return;
+    if (!IsRaceStarted()) return;
+    velocity.x = position.x - previous.x;
+    velocity.y = position.y - previous.y;
+    velocity.z = position.z - previous.z;
+    previous.x = position.x;
+    previous.y = position.y;
+    previous.z = position.z;
+    if (!airborne) {
         GroundedMovement();
         ApplyMovementForce();
     } else {
@@ -190,47 +169,52 @@ void clEnemyRunInterface::UpdateSmoothing() {
     ApplyCollisionForce();
     world.Identity();
     WallCollisionCheck();
-    if(KartCollisionCheck()==1) WallCollisionCheck();
+    if (KartCollisionCheck() == 1) WallCollisionCheck();
     AlignToGround(&position, &world, matrixYaw);
     Matrix44 scale;
     scale.Identity();
-    scale.v[0]=this->scale;
-    scale.v[5]=this->scale;
-    scale.v[10]=this->scale;
+    scale.v[0] = this->scale;
+    scale.v[5] = this->scale;
+    scale.v[10] = this->scale;
     scale *= world;
-    world=scale;
+    world = scale;
     float targetMin;
-    float targetMax=targetMaximumSpeed;
-    targetMin=targetMinimumSpeed;
-    int round=g_roundIndex;
-    int cup=g_cupId;
-    KartTuningEntry *tuning=GetEnemyParam()->GetKartTuningEntry(cup, round, kartId);
-    float step=10.0f*(1000.0f*tuning->accelRate);
-    float minDelta=targetMin-minimumSpeed;
-    if(step<minDelta) minimumSpeed+=step;
-    else if(minDelta < -step) minimumSpeed-=step;
-    else minimumSpeed=targetMin;
-    targetMinimumSpeed=targetMin;
-    float maxDelta=targetMax-maximumSpeed;
-    if(step<maxDelta) maximumSpeed+=step;
-    else if(maxDelta < -step) maximumSpeed-=step;
-    else maximumSpeed=targetMax;
-    targetMaximumSpeed=targetMax;
+    float targetMax = targetMaximumSpeed;
+    targetMin = targetMinimumSpeed;
+    int round = g_roundIndex;
+    int cup = g_cupId;
+    KartTuningEntry *tuning = GetEnemyParam()->GetKartTuningEntry(cup, round, kartId);
+    float step = 10.0f * (1000.0f * tuning->accelRate);
+    float minDelta = targetMin - minimumSpeed;
+    if (step < minDelta)
+        minimumSpeed += step;
+    else if (minDelta < -step)
+        minimumSpeed -= step;
+    else
+        minimumSpeed = targetMin;
+    targetMinimumSpeed = targetMin;
+    float maxDelta = targetMax - maximumSpeed;
+    if (step < maxDelta)
+        maximumSpeed += step;
+    else if (maxDelta < -step)
+        maximumSpeed -= step;
+    else
+        maximumSpeed = targetMax;
+    targetMaximumSpeed = targetMax;
     path->Update();
 }
 
-/* 0x801EED14..0x801EFFA4 */
 /* Grounded AI movement. */
 
 static void groundedAngle(float &a) {
-    while (MTXDegToRad(180.0f) <= a) a-=MTXDegToRad(360.0f);
-    while (a < -MTXDegToRad(180.0f)) a+=MTXDegToRad(360.0f);
+    while (MTXDegToRad(180.0f) <= a) a -= MTXDegToRad(360.0f);
+    while (a < -MTXDegToRad(180.0f)) a += MTXDegToRad(360.0f);
 }
 /* The same for a value built in place. */
 static float groundedAngleOf(float a) { groundedAngle(a); return a; }
 static float groundedTargetSpeed(float angle, float maximum, float minimum) {
-    float range=(maximum-minimum)/45.0f;
-    return range*(45.0f-angle)+minimum;
+    float range = (maximum - minimum) / 45.0f;
+    return range * (45.0f - angle) + minimum;
 }
 /* The singleton accessor keeps its null fallback in the target. */
 void clEnemyRunInterface::GroundedMovement() {
@@ -239,37 +223,37 @@ void clEnemyRunInterface::GroundedMovement() {
 
     if (wanderTimer>0) --wanderTimer;
     else {
-        int rank=owner->rank;
-        float random=PseudoRandom_Next();
+        int rank = owner->rank;
+        float random = PseudoRandom_Next();
         float magnitude = LateralOffset_GetMagnitude(rank);
         lateralWander = magnitude * random;
-        wanderTimer=PseudoRandom_NextIndex()%120+160;
+        wanderTimer = PseudoRandom_NextIndex() % 120 + 160;
     }
     if (avoidanceTimer>0) --avoidanceTimer;
     switch (avoidanceMode) {
     case RIVAL_SHIFT_TOWARD: case RIVAL_SHIFT_AWAY: case RIVAL_PATH_TOWARD: case RIVAL_PATH_AWAY:
-        if (avoidanceTimer<=0) {
-            if (selectedPath!=-1) this->path->RequestPath(previousSelectedPath);
-            avoidanceOffset=0.0f;
-            selectedPath=-1;
-            previousSelectedPath=-1;
-            avoidanceMode=RIVAL_NONE;
+        if (avoidanceTimer <= 0) {
+            if (selectedPath != -1) this->path->RequestPath(previousSelectedPath);
+            avoidanceOffset = 0.0f;
+            selectedPath = -1;
+            previousSelectedPath = -1;
+            avoidanceMode = RIVAL_NONE;
         }
         break;
     case RIVAL_NONE: default:
-        if (avoidanceTimer<=0) {
+        if (avoidanceTimer <= 0) {
             int rank;
-            AIPairRecord *pair=&g_aiPairRecords[kartId];
-            float magnitude=1.0f;
-            if (pair->nearestKart>=0) {
-                rank=owner->rank;
-                float distance=sqrtf(pair->distanceSquared);
-                int driver=RaceSlot_GetDriverId(pair->nearestKart);
-                int pattern=RivalAvoidance_CalcPattern(rank,driver,distance);
-                if (pattern>=0) {
-                    avoidanceMode=RivalPattern_GetAvoidMode(pattern);
-                    avoidanceTimer=RivalPattern_GetAvoidTimer(pattern);
-                    magnitude=RivalPattern_GetMagnitude(pattern);
+            AIPairRecord *pair = &g_aiPairRecords[kartId];
+            float magnitude = 1.0f;
+            if (pair->nearestKart >= 0) {
+                rank = owner->rank;
+                float distance = sqrtf(pair->distanceSquared);
+                int driver = RaceSlot_GetDriverId(pair->nearestKart);
+                int pattern = RivalAvoidance_CalcPattern(rank, driver, distance);
+                if (pattern >= 0) {
+                    avoidanceMode = RivalPattern_GetAvoidMode(pattern);
+                    avoidanceTimer = RivalPattern_GetAvoidTimer(pattern);
+                    magnitude = RivalPattern_GetMagnitude(pattern);
                 }
             }
             switch (avoidanceMode) {
@@ -280,323 +264,358 @@ void clEnemyRunInterface::GroundedMovement() {
                 Mtx44_GetTranslation_RowMajor(&other,pair->nearestDriver->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&other,&other,&position);
                 Vec2_RotateY(&other,&other,-matrixYaw);
-                if (avoidanceMode==RIVAL_SHIFT_TOWARD) {
-                    if (0.0f<other.x) avoidanceOffset=magnitude;
-                    else avoidanceOffset=-magnitude;
+                if (avoidanceMode == RIVAL_SHIFT_TOWARD) {
+                    if (0.0f < other.x)
+                        avoidanceOffset = magnitude;
+                    else
+                        avoidanceOffset = -magnitude;
                 } else {
-                    if (0.0f<other.x) avoidanceOffset=-magnitude;
-                    else avoidanceOffset=magnitude;
+                    if (0.0f < other.x)
+                        avoidanceOffset = -magnitude;
+                    else
+                        avoidanceOffset = magnitude;
                 }
                 break;
             }
             case RIVAL_PATH_TOWARD: case RIVAL_PATH_AWAY: {
                 Vec other;
                 Mtx44_GetTranslation_RowMajor(&other,pair->nearestDriver->GetKartRootMtx());
-                float leftDistance=0.0f;
-                int left=-1, right=-1;
-                float rightDistance=leftDistance;
-                PathFollower *follower=this->path.get();
-                clLineManager *course=teSingleton<clLineManager>::GetInstance();
-                Waypoint *path=course->GetPath(follower->GetPath());
-                int count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(path);
-                int index=this->path->GetWaypointIndex()%count;
+                float leftDistance = 0.0f;
+                int left = -1, right = -1;
+                float rightDistance = leftDistance;
+                PathFollower *follower = this->path.get();
+                clLineManager *course = teSingleton<clLineManager>::GetInstance();
+                Waypoint *path = course->GetPath(follower->GetPath());
+                int count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(path);
+                int index = this->path->GetWaypointIndex() % count;
                 Vec start = {0.0f, 0.0f, 0.0f};
                 set_vector(start, path[index].x, path[index].y, path[index].z);
-                index=(index+1)%count;
+                index = (index + 1) % count;
                 Vec end = {0.0f, 0.0f, 0.0f};
                 set_vector(end, path[index].x, path[index].y, path[index].z);
                 Vec direction = {0.0f, 0.0f, 0.0f};
                 set_vector(direction, end.x-start.x, end.y-start.y, end.z-start.z);
                 float startZ = start.z;
                 float directionZ = direction.z;
-                for (int i=0;i<5;i++) {
-                    Waypoint *candidate=teSingleton<clLineManager>::GetInstance()->GetPath(i);
-                    if (candidate && i!=this->path->GetPath()) {
-                        int n=teSingleton<clLineManager>::GetInstance()->ResolveByKey(candidate);
-                        int j=this->path->GetWaypointIndex()%n;
+                for (int i = 0; i < 5; i++) {
+                    Waypoint *candidate = teSingleton<clLineManager>::GetInstance()->GetPath(i);
+                    if (candidate && i != this->path->GetPath()) {
+                        int n = teSingleton<clLineManager>::GetInstance()->ResolveByKey(candidate);
+                        int j = this->path->GetWaypointIndex() % n;
                         Vec point = {0.0f, 0.0f, 0.0f};
                         /* Target reads +0x10 for this z, across the record boundary. */
-                        Waypoint *record=candidate+j;
-                        point.x=record->x;
-                        point.y=record->y;
-                        point.z=*(const float *)&record[1].flag;
-                        float distance=Vec3_Distance(&other,&point);
+                        Waypoint *record = candidate + j;
+                        point.x = record->x;
+                        point.y = record->y;
+                        point.z = *(const float *)&record[1].flag;
+                        float distance = Vec3_Distance(&other, &point);
                         Vec delta = {0.0f, 0.0f, 0.0f};
                         set_vector(delta, point.x-start.x, point.y-start.y, point.z-startZ);
                         if (direction.x*delta.z-directionZ*delta.x>0.0f) {
-                            if (left<0) { left=i; leftDistance=distance; }
-                            if (leftDistance>distance) { leftDistance=distance; left=i; }
+                            if (left < 0) {
+                                left = i;
+                                leftDistance = distance;
+                            }
+                            if (leftDistance > distance) {
+                                leftDistance = distance;
+                                left = i;
+                            }
                         } else {
-                            if (right<0) { right=i; rightDistance=distance; }
-                            if (rightDistance>distance) { right=i; rightDistance=distance; }
+                            if (right < 0) {
+                                right = i;
+                                rightDistance = distance;
+                            }
+                            if (rightDistance > distance) {
+                                right = i;
+                                rightDistance = distance;
+                            }
                         }
                     }
                 }
-                float pathSide=direction.x*(other.z-startZ)-directionZ*(other.x-start.x);
-                previousSelectedPath=selectedPath;
+                float pathSide = direction.x * (other.z - startZ) - directionZ * (other.x - start.x);
+                previousSelectedPath = selectedPath;
                 if (pathSide>0.0f) {
-                    if (avoidanceMode==RIVAL_PATH_TOWARD) selectedPath=left;
-                    else selectedPath=right;
+                    if (avoidanceMode == RIVAL_PATH_TOWARD)
+                        selectedPath = left;
+                    else
+                        selectedPath = right;
                 } else {
-                    if (avoidanceMode==RIVAL_PATH_TOWARD) selectedPath=right;
-                    else selectedPath=left;
+                    if (avoidanceMode == RIVAL_PATH_TOWARD)
+                        selectedPath = right;
+                    else
+                        selectedPath = left;
                 }
-                if (selectedPath!=-1) {
+                if (selectedPath != -1) {
                     this->path->RequestPath(selectedPath);
-                    lateralWander=0.0f;
-                    wanderTimer=avoidanceTimer;
+                    lateralWander = 0.0f;
+                    wanderTimer = avoidanceTimer;
                 }
                 break;
             }
-            case RIVAL_NONE: default: avoidanceTimer=30; break;
+            case RIVAL_NONE:
+            default: avoidanceTimer = 30; break;
             }
         }
         break;
     }
 
-    PathCursor *path=this->path->GetCursor();
-    Waypoint *ahead=path->GetWaypointPtr(path->AdvanceIndex(2));
-    float yaw=this->yaw;
-    float bend=atan2f(ahead->x-this->position.x, ahead->z-this->position.z)-yaw;
+    PathCursor *path = this->path->GetCursor();
+    Waypoint *ahead = path->GetWaypointPtr(path->AdvanceIndex(2));
+    float yaw = this->yaw;
+    float bend = atan2f(ahead->x - this->position.x, ahead->z - this->position.z) - yaw;
     groundedAngle(bend);
-    float angle=fabsf(MTXRadToDeg(bend));
-    if (45.0f<=angle) angle=45.0f;
-    float target=groundedTargetSpeed(angle,maximumSpeed,minimumSpeed);
-    float delta=target-this->speed;
-    float limit=g_enemySpeedDeltaLimit;
-    if (limit<=delta) delta=limit;
-    else if (delta<=-limit) delta=-limit;
+    float angle = fabsf(MTXRadToDeg(bend));
+    if (45.0f <= angle) angle = 45.0f;
+    float target = groundedTargetSpeed(angle, maximumSpeed, minimumSpeed);
+    float delta = target - this->speed;
+    float limit = g_enemySpeedDeltaLimit;
+    if (limit <= delta)
+        delta = limit;
+    else if (delta <= -limit)
+        delta = -limit;
     delta /= 38.0f;
     this->speed += delta;
-    if (maximumSpeed<=this->speed) this->speed=maximumSpeed;
-    else if (this->speed<=minimumSpeed) this->speed=minimumSpeed;
+    if (maximumSpeed <= this->speed)
+        this->speed = maximumSpeed;
+    else if (this->speed <= minimumSpeed)
+        this->speed = minimumSpeed;
 
-    int selected=this->path->GetPath();
-    if (selectedPath!=-1) selected=selectedPath;
-    if (this->currentPath!=selected) {
-        float zero=0.0f;
-        this->previousPath=this->currentPath;
-        this->currentPath=selected;
-        pathBlend=zero;
+    int selected = this->path->GetPath();
+    if (selectedPath != -1) selected = selectedPath;
+    if (this->currentPath != selected) {
+        float zero = 0.0f;
+        this->previousPath = this->currentPath;
+        this->currentPath = selected;
+        pathBlend = zero;
     }
-    float fullBlend=1.0f;
-    pathBlend+=1.0f / 120.0f;
-    if (fullBlend<pathBlend) pathBlend=fullBlend;
+    float fullBlend = 1.0f;
+    pathBlend += 1.0f / 120.0f;
+    if (fullBlend < pathBlend) pathBlend = fullBlend;
 
     Vec current = {0.0f, 0.0f, 0.0f};
-    int currentPath=this->currentPath;
-    if (currentPath==-1) {
-        PathFollower *follower=this->path.get();
-        Waypoint *p=follower->GetWaypointAhead(follower->GetWaypointIndex());
+    int currentPath = this->currentPath;
+    if (currentPath == -1) {
+        PathFollower *follower = this->path.get();
+        Waypoint *p = follower->GetWaypointAhead(follower->GetWaypointIndex());
         Vec3_Set(&current,p->x,p->y,p->z);
     } else {
-        Waypoint *p=teSingleton<clLineManager>::GetInstance()->GetPath(currentPath);
-        int count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
-        int index=this->path->GetWaypointIndex()%count;
+        Waypoint *p = teSingleton<clLineManager>::GetInstance()->GetPath(currentPath);
+        int count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
+        int index = this->path->GetWaypointIndex() % count;
         Vec3_Set(&current,p[index].x,p[index].y,p[index].z);
-        int previousPath=this->previousPath;
-        if (previousPath!=-1 && 1.0f!=pathBlend) {
-            p=teSingleton<clLineManager>::GetInstance()->GetPath(previousPath);
-            count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
-            index=this->path->GetWaypointIndex()%count;
+        int previousPath = this->previousPath;
+        if (previousPath != -1 && 1.0f != pathBlend) {
+            p = teSingleton<clLineManager>::GetInstance()->GetPath(previousPath);
+            count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
+            index = this->path->GetWaypointIndex() % count;
             Vec previous = {0.0f, 0.0f, 0.0f};
-            previous.x=p[index].x;
-            previous.y=p[index].y;
-            previous.z=p[index].z;
+            previous.x = p[index].x;
+            previous.y = p[index].y;
+            previous.z = p[index].z;
             Vec3_Lerp(&current,current,previous,pathBlend);
         }
     }
     Vec next = {0.0f, 0.0f, 0.0f};
-    currentPath=this->currentPath;
-    if (currentPath==-1) {
-        PathFollower *follower=this->path.get();
-        Waypoint *p=follower->GetWaypointAhead(follower->GetWaypointIndex()+1);
+    currentPath = this->currentPath;
+    if (currentPath == -1) {
+        PathFollower *follower = this->path.get();
+        Waypoint *p = follower->GetWaypointAhead(follower->GetWaypointIndex() + 1);
         Vec3_Set(&next,p->x,p->y,p->z);
     } else {
-        Waypoint *p=teSingleton<clLineManager>::GetInstance()->GetPath(currentPath);
-        int count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
-        int index=(this->path->GetWaypointIndex()+1)%count;
+        Waypoint *p = teSingleton<clLineManager>::GetInstance()->GetPath(currentPath);
+        int count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
+        int index = (this->path->GetWaypointIndex() + 1) % count;
         Vec3_Set(&next,p[index].x,p[index].y,p[index].z);
-        int previousPath=this->previousPath;
-        if (previousPath!=-1 && 1.0f!=pathBlend) {
-            p=teSingleton<clLineManager>::GetInstance()->GetPath(previousPath);
-            count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
-            index=this->path->GetWaypointIndex()%count;
+        int previousPath = this->previousPath;
+        if (previousPath != -1 && 1.0f != pathBlend) {
+            p = teSingleton<clLineManager>::GetInstance()->GetPath(previousPath);
+            count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
+            index = this->path->GetWaypointIndex() % count;
             Vec previous = {0.0f, 0.0f, 0.0f};
-            previous.x=p[index].x;
-            previous.y=p[index].y;
-            previous.z=p[index].z;
+            previous.x = p[index].x;
+            previous.y = p[index].y;
+            previous.z = p[index].z;
             Vec3_Lerp(&next,next,previous,pathBlend);
         }
     }
-    float pathYaw=Vec3_HorizontalYawTo(&current,&next);
+    float pathYaw = Vec3_HorizontalYawTo(&current, &next);
     Vec localPosition;
     Vec3_Set(&localPosition,this->position.x,this->position.y,this->position.z);
     Vec3_Subtract_DestFirst(&localPosition,&localPosition,&current);
     Vec2_RotateY(&localPosition,&localPosition,-pathYaw);
     Vec offset;
-    if (0.0f==avoidanceOffset) {
-        if (0.0f<localPosition.x) Vec3_Set(&offset,lateralWander,0.0f,0.0f);
+    if (0.0f == avoidanceOffset) {
+        if (0.0f < localPosition.x)
+            Vec3_Set(&offset, lateralWander, 0.0f, 0.0f);
         else Vec3_Set(&offset,-lateralWander,0.0f,0.0f);
-    } else Vec3_Set(&offset,avoidanceOffset,0.0f,0.0f);
+    } else
+        Vec3_Set(&offset, avoidanceOffset, 0.0f, 0.0f);
     float wander = lateralWander;
-    float difference=offset.x-lateralPosition;
-    if (wander<fabsf(difference)) {
-        if (difference>0.0f) offset.x-=wander;
-        else offset.x+=wander;
+    float difference = offset.x - lateralPosition;
+    if (wander < fabsf(difference)) {
+        if (difference > 0.0f)
+            offset.x -= wander;
+        else
+            offset.x += wander;
     }
-    int pathId=this->path.get() ? this->path->GetPath() : -1;
-    if (pathId==1 && offset.x>0.0f) offset.x=0.0f;
-    pathId=this->path.get() ? this->path->GetPath() : -1;
-    if (pathId==5 && offset.x<0.0f) offset.x=0.0f;
+    int pathId = this->path.get() ? this->path->GetPath() : -1;
+    if (pathId == 1 && offset.x > 0.0f) offset.x = 0.0f;
+    pathId = this->path.get() ? this->path->GetPath() : -1;
+    if (pathId == 5 && offset.x < 0.0f) offset.x = 0.0f;
     Vec2_RotateY(&offset,&offset,pathYaw);
     Vec3_Add_DestFirst(&current,&current,&offset);
     Vec toward = {0.0f, 0.0f, 0.0f};
     set_vector(toward, current.x-this->position.x, current.y-this->position.y, current.z-this->position.z);
-    float forward=toward.z;
-    float heading=groundedAngleOf(atan2f(toward.x, forward)-this->yaw);
+    float forward = toward.z;
+    float heading = groundedAngleOf(atan2f(toward.x, forward) - this->yaw);
     float squared = toward.x * toward.x;
     float distance = sqrtf(forward * forward + squared);
-    float side=toward.x*LUTTrig_CosRad(heading);
-    side=forward*LUTTrig_SinRad(heading)-side;
+    float side = toward.x * LUTTrig_CosRad(heading);
+    side = forward * LUTTrig_SinRad(heading) - side;
     Vec3_Copy(&targetPosition,&current);
-    int advanced=0;
-    if (distance<120.0f || (side<=0.0f && distance<40.0f)) {
+    int advanced = 0;
+    if (distance < 120.0f || (side <= 0.0f && distance < 40.0f)) {
         this->path->AdvanceWaypoint();
-        advanced=1;
+        advanced = 1;
     } else {
-        PathFollower *follower=this->path.get();
-        Waypoint *p=follower->GetWaypointAhead(follower->GetWaypointIndex()-1);
+        PathFollower *follower = this->path.get();
+        Waypoint *p = follower->GetWaypointAhead(follower->GetWaypointIndex() - 1);
         Vec previous = {0.0f, 0.0f, 0.0f};
-        previous.x=p->x;
-        previous.y=p->y;
-        previous.z=p->z;
-        follower=this->path.get();
-        p=follower->GetWaypointAhead(follower->GetWaypointIndex());
+        previous.x = p->x;
+        previous.y = p->y;
+        previous.z = p->z;
+        follower = this->path.get();
+        p = follower->GetWaypointAhead(follower->GetWaypointIndex());
         Vec point = {0.0f, 0.0f, 0.0f};
-        point.x=p->x;
-        point.y=p->y;
-        point.z=p->z;
-        float angle=-Vec3_HorizontalYawTo(&previous,&point);
+        point.x = p->x;
+        point.y = p->y;
+        point.z = p->z;
+        float angle = -Vec3_HorizontalYawTo(&previous, &point);
         Vec passed;
-        passed.x=this->position.x-current.x;
-        passed.y=this->position.y-current.y;
-        passed.z=this->position.z-current.z;
+        passed.x = this->position.x - current.x;
+        passed.y = this->position.y - current.y;
+        passed.z = this->position.z - current.z;
         Vec2_RotateY(&passed,&passed,angle);
-        if (0.0f<passed.z) { this->path->AdvanceWaypoint(); advanced=1; }
+        if (0.0f < passed.z) {
+            this->path->AdvanceWaypoint();
+            advanced = 1;
+        }
     }
-    float steering=heading;
+    float steering = heading;
     if (avoidanceEnabled) {
-        AIPairRecord *pair=g_aiPairRecords+kartId;
-        if (pair->paceState!=AI_PACE_HOLD_BACK) steering=heading+CalcRivalAvoidance();
+        AIPairRecord *pair = g_aiPairRecords + kartId;
+        if (pair->paceState != AI_PACE_HOLD_BACK) steering = heading + CalcRivalAvoidance();
     }
-    if (cooldown<=0) steering+=CalcSteering(steering);
-    steering+=yawBias;
-    float normalized=steering;
+    if (cooldown <= 0) steering += CalcSteering(steering);
+    steering += yawBias;
+    float normalized = steering;
     groundedAngle(normalized);
-    float converted=this->speed/60.0f/60.0f/60.0f;
-    float speedFactor=0.07f*converted;
-    if (1.0f<speedFactor) speedFactor=1.0f;
-    float distanceFactor=100.0f/distance;
-    if (1.0f<distanceFactor) distanceFactor=1.0f;
-    float turn=0.1f*(speedFactor*(normalized*distanceFactor));
+    float converted = this->speed / 60.0f / 60.0f / 60.0f;
+    float speedFactor = 0.07f * converted;
+    if (1.0f < speedFactor) speedFactor = 1.0f;
+    float distanceFactor = 100.0f / distance;
+    if (1.0f < distanceFactor) distanceFactor = 1.0f;
+    float turn = 0.1f * (speedFactor * (normalized * distanceFactor));
     if (turnStep) {
         float oldTurn = angularVelocity;
-        float retainedTurn=MTXDegToRad(oldTurn);
+        float retainedTurn = MTXDegToRad(oldTurn);
         turn -= retainedTurn;
         turn /= turnStep;
-        float fraction=turn;
-        while (1.0f<=fraction) fraction-=1.0f;
-        while (fraction<=-1.0f) fraction+=1.0f;
-        turn-=fraction;
-        if (0.5f<=fraction) turn+=1.0f;
-        else if (fraction<=-0.5f) turn-=1.0f;
+        float fraction = turn;
+        while (1.0f <= fraction) fraction -= 1.0f;
+        while (fraction <= -1.0f) fraction += 1.0f;
+        turn -= fraction;
+        if (0.5f <= fraction)
+            turn += 1.0f;
+        else if (fraction <= -0.5f)
+            turn -= 1.0f;
         /* Read again: with one read the product above is reused here, and
          * the target multiplies a second time. */
         oldTurn = angularVelocity;
-        retainedTurn=MTXDegToRad(oldTurn);
+        retainedTurn = MTXDegToRad(oldTurn);
         turn *= turnStep;
-        turn+=retainedTurn;
+        turn += retainedTurn;
     }
-    angularVelocity=MTXRadToDeg(turn);
-    if (enabled) this->yaw+=turn;
+    angularVelocity = MTXRadToDeg(turn);
+    if (enabled) this->yaw += turn;
     if (advanced) {
-        float zero=0.0f;
-        slipStrength=fabsf(MTXRadToDeg(normalized));
-        slipStrength-=3.4f;
-        if (slipStrength<zero) slipStrength=zero;
-        slipStrength*=0.8f;
+        float zero = 0.0f;
+        slipStrength = fabsf(MTXRadToDeg(normalized));
+        slipStrength -= 3.4f;
+        if (slipStrength < zero) slipStrength = zero;
+        slipStrength *= 0.8f;
     }
-    float speed=this->speed;
-    if (g_enemySlipMaxSpeed<=speed) speed=g_enemySlipMaxSpeed;
-    float scale=0.01f*EnemyParam_GetSlipScalePercent();
-    scale=6.0f*scale;
-    float slip=slipStrength*(speed/(g_enemySlipMaxSpeed/scale));
-    if (angularVelocity<0.0f) slip=-slip;
-    float step=0.8f;
-    if (avoiding) step=1.4f;
-    if (0.0f!=yawBias) step=1.4f;
-    if (collisionTimer>0) step=1.4f;
-    if (slip<roll) roll-=step;
-    if (roll<slip) roll+=step;
-    if (30.0f<roll) roll=30.0f;
-    if (roll<-30.0f) roll=-30.0f;
-    float slipYaw=MTXDegToRad(roll);
-    matrixYaw=this->yaw+slipYaw;
+    float speed = this->speed;
+    if (g_enemySlipMaxSpeed <= speed) speed = g_enemySlipMaxSpeed;
+    float scale = 0.01f * EnemyParam_GetSlipScalePercent();
+    scale = 6.0f * scale;
+    float slip = slipStrength * (speed / (g_enemySlipMaxSpeed / scale));
+    if (angularVelocity < 0.0f) slip = -slip;
+    float step = 0.8f;
+    if (avoiding) step = 1.4f;
+    if (0.0f != yawBias) step = 1.4f;
+    if (collisionTimer > 0) step = 1.4f;
+    if (slip < roll) roll -= step;
+    if (roll < slip) roll += step;
+    if (30.0f < roll) roll = 30.0f;
+    if (roll < -30.0f) roll = -30.0f;
+    float slipYaw = MTXDegToRad(roll);
+    matrixYaw = this->yaw + slipYaw;
     TravelForward();
 }
 
 #undef Vec3_Lerp
 
-/* 0x801EE7F0..0x801EECD8 */
 /* The kart that AvoidRivals steers around, filled by FindRival. */
 struct RivalAvoidanceCandidate {
     int id;
     float distance, angle;
     Vec position;
     RivalAvoidanceCandidate() {
-        id=-1;
-        distance=1200000000.0f;
-        position.x=20000.0f;
-        position.y=20000.0f;
-        position.z=20000.0f;
-        angle=0.0f;
+        id = -1;
+        distance = 1200000000.0f;
+        position.x = 20000.0f;
+        position.y = 20000.0f;
+        position.z = 20000.0f;
+        angle = 0.0f;
     }
     ~RivalAvoidanceCandidate() {}
 };
 inline float Waypoint::SegmentYaw(const Waypoint *b) const {
-    float angle=atan2f(b->x-x, b->z-z);
+    float angle = atan2f(b->x - x, b->z - z);
     return angle;
 }
 static float reduceRivalAngle(float angle, float bound, float turn) {
-    while(bound<=angle) angle-=turn;
+    while (bound <= angle) angle -= turn;
     return angle;
 }
 static float raiseRivalAngle(float angle, float bound, float turn) {
-    while(angle<bound) angle+=turn;
+    while (angle < bound) angle += turn;
     return angle;
 }
 static float normalizeRivalAngle(float angle) {
-    angle=reduceRivalAngle(angle,MTXDegToRad(180.0f),MTXDegToRad(360.0f));
+    angle = reduceRivalAngle(angle, MTXDegToRad(180.0f), MTXDegToRad(360.0f));
     return raiseRivalAngle(angle,MTXDegToRad(-180.0f),MTXDegToRad(360.0f));
 }
 /* The nearest kart, if it is within g_enemyAvoidAngle of this kart's heading. */
 inline unsigned char clEnemyRunInterface::FindRival(RivalAvoidanceCandidate &candidate) {
-    AIPairRecord *tracking=&g_aiPairRecords[kartId];
-    if(tracking->nearestKart<0) return 0;
-    PathEntry *rival=g_pathSystem->GetEntry(tracking->nearestKart);
-    if(rival->node<0) return 0;
+    AIPairRecord *tracking = &g_aiPairRecords[kartId];
+    if (tracking->nearestKart < 0) return 0;
+    PathEntry *rival = g_pathSystem->GetEntry(tracking->nearestKart);
+    if (rival->node < 0)
+        return 0;
     else {
-        PathEntry *entry=g_pathSystem->GetEntry(pathId);
-        float yaw=this->yaw;
-        float angle=normalizeRivalAngle(atan2f(*rival->px-*entry->px, *rival->pz-*entry->pz)-yaw);
-        if(-g_enemyAvoidAngle<angle && angle<g_enemyAvoidAngle) {
-            candidate.distance=tracking->distanceSquared;
+        PathEntry *entry = g_pathSystem->GetEntry(pathId);
+        float yaw = this->yaw;
+        float angle = normalizeRivalAngle(atan2f(*rival->px - *entry->px, *rival->pz - *entry->pz) - yaw);
+        if (-g_enemyAvoidAngle < angle && angle < g_enemyAvoidAngle) {
+            candidate.distance = tracking->distanceSquared;
             set_vector(candidate.position, *rival->px, *rival->py, *rival->pz);
-            candidate.id=tracking->nearestKart;
-            candidate.angle=angle;
+            candidate.id = tracking->nearestKart;
+            candidate.angle = angle;
             return 1;
-        } else return 0;
+        } else
+            return 0;
     }
     return 0;
 }
@@ -612,14 +631,14 @@ struct RivalProbeOffset {
  * distance, so only the second counts, and that squared distance is compared
  * with 1000. */
 float clEnemyRunInterface::CalcRivalAvoidance() {
-    PathEntry *entry=g_pathSystem->GetEntry(pathId);
-    if(!entry || entry->node<0) return 0.0f;
-    avoiding=0;
+    PathEntry *entry = g_pathSystem->GetEntry(pathId);
+    if (!entry || entry->node < 0) return 0.0f;
+    avoiding = 0;
     RivalAvoidanceCandidate candidate;
-    unsigned char found=FindRival(candidate);
-    if(!found) return 0.0f;
-    if(270000.0f<candidate.distance || candidate.distance<192.0f) return 0.0f;
-    avoiding=1;
+    unsigned char found = FindRival(candidate);
+    if (!found) return 0.0f;
+    if (270000.0f < candidate.distance || candidate.distance < 192.0f) return 0.0f;
+    avoiding = 1;
     float minDistance = 192.0f;
     float distanceRange = 269808.0f;
     float gain = (distanceRange - (candidate.distance - minDistance)) / distanceRange;
@@ -627,50 +646,50 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
     float amount = g_enemyAvoidSteer * gain;
     static float angleHi = 0.7f*g_enemyAvoidAngle;
     static float angleLo = -angleHi;
-    if(candidate.angle>angleHi) return -amount;
-    if(angleLo>candidate.angle) return amount;
-    PathCursor *path=this->path->GetCursor();
+    if (candidate.angle > angleHi) return -amount;
+    if (angleLo > candidate.angle) return amount;
+    PathCursor *path = this->path->GetCursor();
     /* Through the const pointer the address is formed here; taken from
      * `candidate` directly it is formed once at the top of the function. */
     RivalAvoidanceCandidate *const rival = &candidate;
     Vec *rayStart = &rival->position;
     int nearest = path->FindNearest(0, candidate.position.x, candidate.position.y, candidate.position.z, 600.0f);
     float yaw;
-    if(nearest>=0) {
-        Waypoint *a=path->GetWaypointPtr(nearest);
-        Waypoint *b=path->GetWaypointPtr((nearest+1)%path->GetTotalCount());
-        if(b->flag<0) b=path->GetWaypointPtr(0);
-        yaw=a->SegmentYaw(b);
-    } else yaw=GetCourseStartYaw();
-    yaw=MTXDegToRad(90.0f)+yaw;
-    float s=LUTTrig_SinRad(yaw);
-    float c=LUTTrig_CosRad(yaw);
-    float distance=1000.0f;
+    if (nearest >= 0) {
+        Waypoint *a = path->GetWaypointPtr(nearest);
+        Waypoint *b = path->GetWaypointPtr((nearest + 1) % path->GetTotalCount());
+        if (b->flag < 0) b = path->GetWaypointPtr(0);
+        yaw = a->SegmentYaw(b);
+    } else
+        yaw = GetCourseStartYaw();
+    yaw = MTXDegToRad(90.0f) + yaw;
+    float s = LUTTrig_SinRad(yaw);
+    float c = LUTTrig_CosRad(yaw);
+    float distance = 1000.0f;
     RivalProbeOffset offset(distance,s,c);
     Vec3c endpoint;
-    endpoint.Set(candidate.position.x+offset.x,candidate.position.y,candidate.position.z+offset.z);
+    endpoint.Set(candidate.position.x + offset.x, candidate.position.y, candidate.position.z + offset.z);
     Vec3c hit;
     Vec3c normal;
-    if(Terrain_RaycastWall(rayStart,&endpoint,&hit,&normal)) {
+    if (Terrain_RaycastWall(rayStart, &endpoint, &hit, &normal)) {
         Vec from = {0.0f, 0.0f, 0.0f};
         Vec to = {0.0f, 0.0f, 0.0f};
         set_vector(from, candidate.position.x, candidate.position.y, candidate.position.z);
         set_vector(to, hit.x, hit.y, hit.z);
-        distance=PSVECSquareDistance(&from,&to);
+        distance = PSVECSquareDistance(&from, &to);
     }
     endpoint.Set(candidate.position.x-offset.x,candidate.position.y,candidate.position.z-offset.z);
-    if(Terrain_RaycastWall(rayStart,&endpoint,&hit,&normal)) {
+    if (Terrain_RaycastWall(rayStart, &endpoint, &hit, &normal)) {
         Vec from = {0.0f, 0.0f, 0.0f};
         Vec to = {0.0f, 0.0f, 0.0f};
         set_vector(from, candidate.position.x, candidate.position.y, candidate.position.z);
         set_vector(to, hit.x, hit.y, hit.z);
-        distance=PSVECSquareDistance(&from,&to);
+        distance = PSVECSquareDistance(&from, &to);
     }
-    if(distance>1000.0f) return amount;
+    if (distance > 1000.0f) return amount;
     return -amount;
 }
 
-/* 0x801EE36C..0x801EE7F0 */
 /* ApplyMovementForce: the transit block computes the scale before delta and
  * reads previous.x for the position through a float pointer: that keeps the
  * IR optimiser from CSE-ing previous.x into a frontend @temp (numbered before
@@ -743,8 +762,6 @@ void clEnemyRunInterface::ApplyMovementForce() {
     if (itemBoost == 2) visual->SetDashFx(1);
     else visual->SetDashFx(0);
 }
-
-/* 0x801EDFEC..0x801EE36C */
 
 /* Moves the kart by the push, damped to 0.6 and, while collisionTimer runs, eased in. */
 inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
@@ -831,8 +848,6 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     this->push.Scale(scale);
 }
 
-/* 0x801ED798..0x801EDFEC */
-
 void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, float yaw) {
     airborne = 0;
     unsigned char wasAirborne = spinning;
@@ -911,8 +926,6 @@ void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, fl
     }
 }
 
-/* 0x801ED0E8..0x801ED798 */
-
 /* `v` is const itself, not only what it points at: the compiler then keeps the
  * loads in the order written here. */
 static void SetScaledWallVector(Vec3c &out, const Vec *const v, float scale) {
@@ -971,8 +984,6 @@ void clEnemyRunInterface::WallCollisionCheck() {
         }
     }
 }
-
-/* 0x801ECB88..0x801ED0E8 */
 
 static void WrapHitDegrees(float &yaw)
 {
@@ -1095,7 +1106,6 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     return 1;
 }
 
-/* 0x801ECB04..0x801ECB88 */
 /* Starts a hop (upward speed 2.5, the jump animation) unless the kart is off
  * the ground, already hopping (spinning) or was just hit. */
 void clEnemyRunInterface::StartSpin() {
@@ -1115,11 +1125,9 @@ void clEnemyRunInterface::StartSpin() {
     }
 }
 
-/* 0x801ECAFC */
 float clEnemyRunInterface::CalcSteering(float) {
     return 0.0f;
 }
-/* 0x801ECA14..0x801ECAFC */
 /* clEnemyRunInterface::RenewLine: renew the enemy-run path line from the current position and
  * dump it. Its format strings close the TU's .rodata, after the tables at the
  * top of the file and the local vector initialisers. */
@@ -1141,19 +1149,18 @@ void clEnemyRunInterface::RenewLine() {
  * clEnemyRunInterface::RenewLine and PickStartDash, which is where the target's
  * float pool has its 1.0f, 0.5 and 3.0. */
 void clEnemyRunInterface::TravelForward() {
-    float speed=this->speed/60.0f/60.0f/60.0f;
-    if (speed<1.0f) speed=1.0f;
-    float length=sqrtf(speed*speed+velocity.y*velocity.y);
-    float delta=length-speed;
-    if (0.0f<speed) {
-        speed-=delta;
-        if (speed<0.0f) speed=0.0f;
+    float speed = this->speed / 60.0f / 60.0f / 60.0f;
+    if (speed < 1.0f) speed = 1.0f;
+    float length = sqrtf(speed * speed + velocity.y * velocity.y);
+    float delta = length - speed;
+    if (0.0f < speed) {
+        speed -= delta;
+        if (speed < 0.0f) speed = 0.0f;
     }
-    position.x+=speed*LUTTrig_SinRad(yaw);
-    position.z+=speed*LUTTrig_CosRad(yaw);
+    position.x += speed * LUTTrig_SinRad(yaw);
+    position.z += speed * LUTTrig_CosRad(yaw);
 }
 
-/* 0x801EC9AC..0x801ECA14 */
 /* Picks the kart's start dash, if any: its frames and its speed (the
  * table's value divided by 60 three times). */
 void clEnemyRunInterface::PickStartDash() {
@@ -1166,7 +1173,6 @@ void clEnemyRunInterface::PickStartDash() {
     }
 }
 
-/* 0x801EC99C..0x801EC9AC */
 /*
  * PhysicsState byte-field setters.
  *
@@ -1180,7 +1186,6 @@ void clEnemyRunInterface::SetBrake(unsigned char value) {
     enabled = value;
 }
 
-/* 0x801EC894..0x801EC99C */
 inline float KartTuningEntry::AccelRate() {
     return 1000.0f * accelRate;
 }
@@ -1207,7 +1212,6 @@ void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
     targetMaximumSpeed = maxSpeed;
 }
 
-/* 0x801EC734..0x801EC894 */
 extern "C" {
 void clEnemyRunInterface::SetSpeedImmediate(float minSpeed, float maxSpeed) {
     minimumSpeed = minSpeed;
@@ -1266,7 +1270,6 @@ float clEnemyRunInterface::GetAngularVelocity() { return angularVelocity; }
 float clEnemyRunInterface::GetSpeed() { return speed; }
 }
 
-/* 0x801EC700..0x801EC734 */
 int clEnemyRunInterface::GetPath() {
     PathFollower *follower = path.get();
     if (follower != 0) {
@@ -1275,12 +1278,10 @@ int clEnemyRunInterface::GetPath() {
     return -1;
 }
 
-/* 0x801EC6CC..0x801EC700 */
 int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
     return self->GetWaypointIndex();
 }
 
-/* 0x801EC698..0x801EC6CC */
 int clEnemyRunInterface::GetWaypointIndex() const {
     if (path.get() != 0) {
         return path->GetWaypointIndex();
@@ -1288,11 +1289,9 @@ int clEnemyRunInterface::GetWaypointIndex() const {
     return -1;
 }
 
-/* 0x801EC65C */
 clEnemyRunType1::clEnemyRunType1(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character)
     : clEnemyRunInterface(owner, visual, kart, pathIndex, character) {}
 
-/* 0x801EC5A4 */
 float clEnemyRunType1::CalcSteering(float scale) {
     int round = g_roundIndex;
     int cup = g_cupId;
@@ -1313,11 +1312,9 @@ float clEnemyRunType1::CalcSteering(float scale) {
     return result;
 }
 
-/* 0x801EC568 */
 clEnemyRunType2::clEnemyRunType2(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character)
     : clEnemyRunInterface(owner, visual, kart, pathIndex, character) {}
 
-/* 0x801EC4B0 */
 float clEnemyRunType2::CalcSteering(float input) {
     int round = g_roundIndex;
     int cup = g_cupId;
@@ -1338,5 +1335,4 @@ float clEnemyRunType2::CalcSteering(float input) {
     return result;
 }
 
-/* 0x801EC404 */
 clEnemyRunType2::~clEnemyRunType2() {}

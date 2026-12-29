@@ -408,7 +408,6 @@ void G2D_End(void) {
     HSD_StateInvalidate(HSD_STATE_ALL);
 }
 
-/* 0x801F7B74 */
 void TPLHolder::DrawAtZ(G2DSprite *self, float z) {
     self->z = z;
     Draw(self);

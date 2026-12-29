@@ -413,7 +413,7 @@ extern "C" clSceneInterface *clCSSceneAccolade_Create(void) {
 void clCSSceneAccolade::Destroy() {
     delete this;
 }
-clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
+clCSSceneAccolade::clCSSceneAccolade() {
     PreviewModel_InitLists();
     InitRumbleController(1);
     platform = new clCSPartsPlatform(1);
@@ -570,36 +570,35 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     }
 }
 clCSSceneAccolade::~clCSSceneAccolade() {
-        PreviewModel_FreeLists();
-        SAFE_DELETE(itemFader);
-        delete platform;
-        delete resultStage;
-        delete windowArrow;
-        delete confetti;
-        delete prompt;
-        if (itemTrio != 0) {
-            delete itemTrio;
-        }
-        if (pumpPair != 0) {
-            delete pumpPair;
-        }
-        if (itemModel != 0) {
-            delete itemModel;
-        }
-        if (coinPanel != 0) {
-            delete coinPanel;
-        }
-        if (titlePanel != 0) {
-            delete titlePanel;
-        }
-        if (titleScene != 0) {
-            titleScene->Destroy();
-        }
-        DestroyRumbleController();
-        SpriteHandle_ResetAll();
-        ResEntry_ReleaseAll();
-        clRom_PurgeAll();
-
+    PreviewModel_FreeLists();
+    SAFE_DELETE(itemFader);
+    delete platform;
+    delete resultStage;
+    delete windowArrow;
+    delete confetti;
+    delete prompt;
+    if (itemTrio != 0) {
+        delete itemTrio;
+    }
+    if (pumpPair != 0) {
+        delete pumpPair;
+    }
+    if (itemModel != 0) {
+        delete itemModel;
+    }
+    if (coinPanel != 0) {
+        delete coinPanel;
+    }
+    if (titlePanel != 0) {
+        delete titlePanel;
+    }
+    if (titleScene != 0) {
+        titleScene->Destroy();
+    }
+    DestroyRumbleController();
+    SpriteHandle_ResetAll();
+    ResEntry_ReleaseAll();
+    clRom_PurgeAll();
 }
 /* The new-item panel for a winner at this cabinet: the item's class plate,
  * icon, name in its class colour, three description lines and its 3D model,

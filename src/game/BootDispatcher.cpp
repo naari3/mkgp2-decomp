@@ -182,14 +182,14 @@ extern "C" void BootStateStruct_RefreshIfDue(void)
 
 static void RefreshBootState() {
     AcLib_Update();
-    AmInfo *src=AmSys_GetInfo();
-    BootTimer *timer=g_bootTimer;
-    g_bootState=*src;
-    timer->lastTick=OSGetTick();
+    AmInfo *src = AmSys_GetInfo();
+    BootTimer *timer = g_bootTimer;
+    g_bootState = *src;
+    timer->lastTick = OSGetTick();
 }
 
 static void SetBootColor(BootColor color) {
-    HSD_VIData.color=color;
+    HSD_VIData.color = color;
 }
 
 /* The end of a frame while the linked cabinets are served. */
@@ -211,51 +211,54 @@ static inline void EndLinkedFrame() {
  * debug display is on. */
 extern "C" void BootDispatcher(unsigned char *serviceMode)
 {
-    g_dvdLoadCallback=BootStateStruct_RefreshIfDue;
+    g_dvdLoadCallback = BootStateStruct_RefreshIfDue;
     unsigned int hid = PPCMfhid0();
     PPCMthid0(hid | 0x200);
     *serviceMode=0;
-    unsigned char service=0;
-    GXRenderModeObj *component=0;
+    unsigned char service = 0;
+    GXRenderModeObj *component = 0;
     unsigned int bootInfo[64];
     AmBoot_GetSavedRegion(bootInfo);
     int isService = bootInfo[0];
     isService = (unsigned char)(isService == 1);
-    if (isService==1) { DebugPrintf("wake test mode\n"); service=1; }
+    if (isService == 1) {
+        DebugPrintf("wake test mode\n");
+        service = 1;
+    }
     AmOptions opts;
     memset(&opts,0,24);
     int mode;
     const int serviceArg = isService;
     int enabled = mode = 1;
-    opts.coinA=99;
-    opts.coinB=99;
-    opts.numCoin=enabled;
-    opts.clearCoin=enabled;
-    if (isService) mode=2;
+    opts.coinA = 99;
+    opts.coinB = 99;
+    opts.numCoin = enabled;
+    opts.clearCoin = enabled;
+    if (isService) mode = 2;
     if (AcLib_Init(serviceArg, mode, &opts) == 0) {
-        component=(GXRenderModeObj *)AmBoot_GetRenderMode((~AmJvs_GetBaseStatus()>>5)&1);
-        AmInfo *state=AmSys_GetInfo();
+        component = (GXRenderModeObj *)AmBoot_GetRenderMode((~AmJvs_GetBaseStatus() >> 5) & 1);
+        AmInfo *state = AmSys_GetInfo();
         AmCoin_SetCreditMax(255);
-        g_bootState=*state;
+        g_bootState = *state;
     }
     SceneFlow_InitCleanupList();
     SceneFlow_SetCleanupTag(0);
-    g_frameHooks.begin=0;
-    g_frameHooks.end=0;
-    void *hi=OSGetArenaHi();
+    g_frameHooks.begin = 0;
+    g_frameHooks.end = 0;
+    void *hi = OSGetArenaHi();
     OSSetArenaLo(OSInitAlloc(OSGetArenaLo(),hi,2));
-    g_memoryManagerReady=1;
+    g_memoryManagerReady = 1;
     HSD_SetInitParameter(0,0x40000);
     HSD_SetInitParameter(1,2);
-    g_cardRwAvailable=0;
-    g_cameraAvailable=0;
-    g_cameraOff=1;
-    g_cardRwOff=1;
-    g_cardRwCheckFailed=0;
-    g_cameraCheckFailed=0;
+    g_cardRwAvailable = 0;
+    g_cameraAvailable = 0;
+    g_cameraOff = 1;
+    g_cardRwOff = 1;
+    g_cardRwCheckFailed = 0;
+    g_cameraCheckFailed = 0;
     HSD_InitComponent(component);
     VIWaitForRetrace(); VIWaitForRetrace();
-    g_bootTimer=new BootTimer;
+    g_bootTimer = new BootTimer;
     while (!AmSys_IsStarted()) {
         Stopwatch wait;
         wait.Start();
@@ -265,8 +268,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     GameBoot_Init();
     PlayStats_LoadOrInitForBoot();
     clGame_GetOrCreate();
-    if (g_backupData.card.dispenserEmpty==1) Sci2Card_SetDispenserEmpty();
-    BackupData *config=&g_backupData;
+    if (g_backupData.card.dispenserEmpty == 1) Sci2Card_SetDispenserEmpty();
+    BackupData *config = &g_backupData;
     CardRwAvailable_Set(config->options.cardRwAvailable);
     CameraAvailable_Set(1);
     CardRwOff_Set(config->options.cardRw ? 0 : 1);
@@ -282,66 +285,67 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     StrPcb_GetInstance()->SetPositionTarget(calibration->posCalib);
     StrPcb_GetInstance()->SetIntensityMode(config->options.steeringPower);
     ClSound_InitSoundSystem();
-    clSound_setSystemVolume((unsigned char)((g_backupData.sound.volume<<7)/15));
-    ClSound_SetGameVolume((unsigned char)((g_backupData.sound.volume<<7)/15));
-    clSound_setAttractVolume((unsigned char)((g_backupData.sound.attractVolume<<7)/15));
+    clSound_setSystemVolume((unsigned char)((g_backupData.sound.volume << 7) / 15));
+    ClSound_SetGameVolume((unsigned char)((g_backupData.sound.volume << 7) / 15));
+    clSound_setAttractVolume((unsigned char)((g_backupData.sound.attractVolume << 7) / 15));
     ClStream_SetBus0Volume(g_backupData.sound.soundMode);
     ClStream_SetBus1Volume(g_backupData.sound.soundOption);
     Sci2Card_Singleton_GetOrCreate(0);
     HSD_VISetBlack(0);
     if (!g_bootTextBuffer) {
-        g_bootTextBuffer=new BootTextBuffer;
-        g_bootTextCols=640/g_bootTextBuffer->width+1;
-        g_bootTextRows=480/g_bootTextBuffer->height;
-        g_bootTextCells=g_bootTextCols*g_bootTextRows;
-        g_bootTextChars=new char[g_bootTextCells];
+        g_bootTextBuffer = new BootTextBuffer;
+        g_bootTextCols = 640 / g_bootTextBuffer->width + 1;
+        g_bootTextRows = 480 / g_bootTextBuffer->height;
+        g_bootTextCells = g_bootTextCols * g_bootTextRows;
+        g_bootTextChars = new char[g_bootTextCells];
         memset(g_bootTextChars,0,g_bootTextCells);
     }
     TextRenderer::GetInstance();
-    int effect=g_backupData.options.cabinet-1;
+    int effect = g_backupData.options.cabinet - 1;
     StrPcb_GetInstance()->BeginCabinetIdOutput(effect);
     StrPcb_GetInstance()->DrainInputBuffer();
-    if (service==1) {
+    if (service == 1) {
         *serviceMode=1;
         DebugPrintf("enter test mode\n");
         SpriteHandle_InitSystem();
         return;
     }
     if ((~AmJvs_GetBaseStatus())&1) {
-        g_cardRwAvailable=0;
-        g_cardRwOff=1;
-        g_cameraAvailable=0;
-        g_cameraOff=1;
-        g_bootDeviceCheck=0;
+        g_cardRwAvailable = 0;
+        g_cardRwOff = 1;
+        g_cameraAvailable = 0;
+        g_cameraOff = 1;
+        g_bootDeviceCheck = 0;
         DebugPrintf("no device check\n");
-    } else g_bootDeviceCheck=1;
+    } else
+        g_bootDeviceCheck = 1;
     SpriteHandle_InitSystem();
-    if (g_bootDeviceCheck==1) {
-        unsigned char card=1, other=1;
-        if (!g_cardRwAvailable || g_cardRwOff==1) card=0;
-        if (!g_cameraAvailable || g_cameraOff==1) other=0;
-        g_bootCheckManager=new BootCheckManager(g_backupData.options.steeringPower!=0,card,other);
-        int state=g_bootCheckManager->Tick();
-        while (state==2) {
+    if (g_bootDeviceCheck == 1) {
+        unsigned char card = 1, other = 1;
+        if (!g_cardRwAvailable || g_cardRwOff == 1) card = 0;
+        if (!g_cameraAvailable || g_cameraOff == 1) other = 0;
+        g_bootCheckManager = new BootCheckManager(g_backupData.options.steeringPower != 0, card, other);
+        int state = g_bootCheckManager->Tick();
+        while (state == 2) {
             Frame_Begin();
             g_bootCheckManager->RenderOverlay();
             Frame_PostDraw_BackupBuffer();
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
-            state=g_bootCheckManager->Tick();
-            if (ServiceButton_Handler()==1) {
+            state = g_bootCheckManager->Tick();
+            if (ServiceButton_Handler() == 1) {
                 DebugPrintf("wakeup:: jump to test mode\n");
-                state=3;
+                state = 3;
             }
         }
-        if (state==3) Game_Shutdown();
+        if (state == 3) Game_Shutdown();
     }
     delete g_bootCheckManager;
-    g_bootCheckManager=0;
+    g_bootCheckManager = 0;
     SpriteHandle_ResetAll();
     DebugPrintf("dvd location adrs %08x\n",DVDGetFSTLocation());
     for (;;) {
-        AmInfo state=*AmSys_GetInfo();
+        AmInfo state = *AmSys_GetInfo();
         if (state.netVer[0] && state.netVer[1]) break;
         Stopwatch wait;
         wait.Start();
@@ -356,7 +360,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         BootPCBCheck_Display();
         Frame_PostDraw_BackupBuffer();
         EndLinkedFrame();
-        if (ServiceButton_Handler()==1) Game_Shutdown();
+        if (ServiceButton_Handler() == 1) Game_Shutdown();
     }
     BootPCBCheck_Exit();
     if (!g_backupData.options.debugDisplay) {
@@ -365,7 +369,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         while (!notice.Done()) {
             Frame_Begin();
             notice.Draw();
-            for (int i=0;i<8;++i) SpriteHandle_DrawSingleLayer(i);
+            for (int i = 0; i < 8; ++i) SpriteHandle_DrawSingleLayer(i);
             Frame_PostDraw_BackupBuffer();
             EndLinkedFrame();
         }
@@ -381,21 +385,21 @@ extern "C" void Game_Shutdown(void)
     PCBComm_Shutdown();
     FreeMediaBuffers();
     delete g_bootCheckManager;
-    g_bootCheckManager=0;
+    g_bootCheckManager = 0;
     Sci2Card_Shutdown();
     ClSound_Shutdown();
     InputMgr_Shutdown();
     StrPcb_Shutdown();
     if (g_bootTextBuffer) delete g_bootTextBuffer;
-    g_bootTextBuffer=0;
+    g_bootTextBuffer = 0;
     delete[] g_bootTextChars;
-    g_bootTextChars=0;
+    g_bootTextChars = 0;
     PlayStats_ShutdownStub();
     Backup_Shutdown();
     delete teSingleton<clGame>::ms_instance;
-    teSingleton<clGame>::ms_instance=0;
+    teSingleton<clGame>::ms_instance = 0;
     AcLib_Shutdown();
-    char *tail=(char *)OSGetArenaHi()-256;
+    char *tail = (char *)OSGetArenaHi() - 256;
     memset(tail,0,256);
     *(int *)tail=1;
     AmBoot_Reboot(0,tail);
@@ -414,7 +418,7 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
     HSD_EndRender();
     SpriteHandlePool_GC();
     if (g_frameHooks.end) g_frameHooks.end->Exec();
-    if (g_backupBufferCopyEnabled==1) {
+    if (g_backupBufferCopyEnabled == 1) {
         ScopedTimer timer(METRIC_BACKUPBUFFER);
         if ((unsigned int)g_backupBufferTexture & 31) {
             DebugPrintf(sBackupBufferAlignError);
@@ -434,7 +438,7 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
  * the draw wait, the Z probes, the copy to the XFB and the retrace. */
 extern "C" void Frame_PostDrawOverlay(void)
 {
-    if (g_bootStatsOverlay==1) {
+    if (g_bootStatsOverlay == 1) {
         OverlayText(1,12,28,"MAIN  BD ID %s",g_bootState.serial);
         OverlayText(1,12,29,"MEDIA BD ID %s",g_bootState.mbSerial);
     }
@@ -455,15 +459,18 @@ extern "C" void Frame_UpdatePerFrameState(void)
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (card) {
         unsigned char active;
-        if (!g_cardRwAvailable) active=0;
-        else if (g_cardRwOff==1) active=0;
-        else active=1;
-        if (active==1) card->Tick();
+        if (!g_cardRwAvailable)
+            active = 0;
+        else if (g_cardRwOff == 1)
+            active = 0;
+        else
+            active = 1;
+        if (active == 1) card->Tick();
     }
     RefreshBootState();
-    InputManager *input=GetInputManager();
+    InputManager *input = GetInputManager();
     if (input) input->TickAndDispatch();
-    StrPcb *pcb=StrPcb_GetInstance();
+    StrPcb *pcb = StrPcb_GetInstance();
     if (pcb) pcb->OutputTick();
     ClSound_Update();
     FrameUpdate();
@@ -499,16 +506,16 @@ extern "C" clCallback *Frame_SetHook(int idx, clCallback *hook) {
  * the frame functions, so what it shares with them are the inline bodies
  * above. */
 extern "C" unsigned char ServiceButton_Handler() {
-    if (g_currentSceneState==SYNC_SERVICE_MENU) return 0;
-    if (g_serviceMenuOpen==1) return 0;
+    if (g_currentSceneState == SYNC_SERVICE_MENU) return 0;
+    if (g_serviceMenuOpen == 1) return 0;
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (card && !card->IsIdleOrExhausted()) return 0;
     if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_SERVICE)) {
         if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_TEST)) {
             AcLib_DisableCoinInput();
-            clTestMode *menu=new clTestMode(11);
+            clTestMode *menu = new clTestMode(11);
             SetSyncTarget(SYNC_SERVICE_MENU);
-            while (menu->next!=TESTPAGE_NONE) {
+            while (menu->next != TESTPAGE_NONE) {
                 EndLinkedFrame();
                 menu->Update();
                 menu->Draw();
@@ -519,7 +526,7 @@ extern "C" unsigned char ServiceButton_Handler() {
         }
     } else if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_TEST)) {
         SetSyncTarget(SYNC_SERVICE_MENU);
-        for (int i=0;i<6;i++) {
+        for (int i = 0; i < 6; i++) {
             EndLinkedFrame();
         }
         return 1;

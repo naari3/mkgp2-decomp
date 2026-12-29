@@ -458,15 +458,15 @@ int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
         ClearRotationFlags();
         RestoreRotations();
     }
-    changed=1;
-    this->speed=speed;
+    changed = 1;
+    this->speed = speed;
     if (!source) {
-        if (frame>=0.0f) this->frame=frame;
+        if (frame >= 0.0f) this->frame = frame;
         { ScopedTimer timer(METRIC_YAMANA); Attach(row); }
         ScopedTimer timer(METRIC_MIYAZAKI);
         RequestJointAnims(this->frame);
     } else {
-        if (frame>=0.0f) source->frame=frame;
+        if (frame >= 0.0f) source->frame = frame;
         { ScopedTimer timer(METRIC_YAMANA); Attach(source->row); }
         ScopedTimer timer(METRIC_MIYAZAKI);
         RequestJointAnims(source->frame);
@@ -489,12 +489,12 @@ int clNormal3D::Exec()
     if (!root) return 0;
     if (frame < 0.0f) return 0;
     if (changed) {
-        changed=0;
+        changed = 0;
     } else {
-        frame=frame+speed;
-        if (0.0f < endFrame && endFrame < frame) frame=loopFrame;
+        frame = frame + speed;
+        if (0.0f < endFrame && endFrame < frame) frame = loopFrame;
     }
-    AnimRow *row=this->row;
+    AnimRow *row = this->row;
     if (!FirstAnimation(row->joint) && !FirstAnimation(row->material) && !FirstAnimation(row->shape)) return 1;
     if (!quatRotations) {
         { ScopedTimer timer(METRIC_MIYAZAKI); RequestJointAnims(frame); }

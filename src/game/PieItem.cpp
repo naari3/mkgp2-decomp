@@ -115,79 +115,82 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
     Vec hand,wall;
     int alive,hitGround,i;
     float height,angle;
-    switch(item->step) {
+    switch (item->step) {
     case ITEM_STEP_SETUP:
-        if(item->variant) {
+        if (item->variant) {
             Item_BendVelocityByGroundProbe(&item->velocity,item->position,item->rotation.y,10.0f,0.0f);
             KartDriver_TransformWorldToLocalY0(&item->position,item->position,context->driver);
-            item->scale=2.0f;
-            item->sprite.alpha=1.0f;
-            item->sprite.animated=1;
+            item->scale = 2.0f;
+            item->sprite.alpha = 1.0f;
+            item->sprite.animated = 1;
             Item_SetStep(item, ITEM_STEP_THROWN);
             return;
         }
         ++item->step;
-        item->subStep=0;
+        item->subStep = 0;
     case ITEM_STEP_HELD:
-        switch(item->subStep) {
+        switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->sprite.SetMatrixSourceEnabled(1);
-            context->child=ItemObject_AllocItemSetEffect();
+            context->child = ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(item);
             ++item->subStep;
         case ITEM_STEP_RUN:
             item->HoldOnItemSetHand(context->child,ITEMHOLD_FADE_IN,0.0f,0.0f,0.9f);
-            if(context->driver->IsFirstPersonViewer()) item->sprite.animated=0; else item->sprite.animated=1;
-            switch(context->launch) {
+            if (context->driver->IsFirstPersonViewer())
+                item->sprite.animated = 0;
+            else
+                item->sprite.animated = 1;
+            switch (context->launch) {
             case ITEM_LAUNCH_RELEASE:
-                item->sprite.animated=1;
-                context->launch=0;
+                item->sprite.animated = 1;
+                context->launch = 0;
                 item->sprite.SetMatrixSourceEnabled(0);
                 context->child->FreeToPool();
-                context->child=0;
+                context->child = 0;
                 Item_InitLaunchFromKart(10.0f, 0.0f, item, 0);
                 ++item->step;
-                item->subStep=0;
+                item->subStep = 0;
                 break;
             case ITEM_LAUNCH_DISCARD:
-                context->launch=0;
+                context->launch = 0;
                 context->child->FreeToPool();
-                context->child=0;
+                context->child = 0;
                 Item_Finish(item);
                 break;
             }
         }
         return;
     case ITEM_STEP_THROWN:
-        switch(item->subStep) {
+        switch (item->subStep) {
         case PIE_FLIP:
         case PIE_SLIDE:
             break;
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);
             ItemObject_GetGroundTypeAt(item->position,&context->u14.groundY);
-            context->u14.groundY=item->position.y-context->u14.groundY;
-            context->timers[0]=30;
-            context->timers[1]=0;
-            context->timers[2]=0;
+            context->u14.groundY = item->position.y - context->u14.groundY;
+            context->timers[0] = 30;
+            context->timers[1] = 0;
+            context->timers[2] = 0;
             ++item->subStep;
         case PIE_FLY:
-            item->AccelClampVelocity(g_ccClass==CCCLASS_50?6.0f:6.0f,g_ccClass==CCCLASS_50?1.0f:2.0f);
+            item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 6.0f : 6.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&item->position);
             item->HomingScanAndSteer(&item->rotation.y,1);
-            if(context->timers[0]==0) ++item->subStep;
+            if (context->timers[0] == 0) ++item->subStep;
             break;
         case PIE_FALL:
-            item->velocity.y+=-0.05f;
+            item->velocity.y += -0.05f;
             item->HomingScanAndSteer(&item->rotation.y,1);
             break;
         }
         item->EaseScale(2.0f);
-        switch(item->CheckCollision()) {
+        switch (item->CheckCollision()) {
         case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),ItemAlias_HitRemapLookup(item->kind));
             item->DispatchHit(0,0,0);
-            context->target=ItemTracker_GetTargetKart(item);
+            context->target = ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
             SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
             for (i = 0; i < 8; ++i) {
@@ -197,14 +200,17 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                 }
             }
             Mtx44_GetTranslation_RowMajor(&hand,KartDriver_GetJointByIdx(context->target,KARTJOINT_HEAD));
-            if(Vec3_Distance(&item->position,&hand)<20.0f) {PieItem_React(item, ITEM_REACT_HIT_KART); return;}
+            if (Vec3_Distance(&item->position, &hand) < 20.0f) {
+                PieItem_React(item, ITEM_REACT_HIT_KART);
+                return;
+            }
             Item_PopUp(item, 0.2f);
             PieItem_React(item, ITEM_REACT_BLOCKED);
             return;
         }
         case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(context->driver,ItemTracker_GetTargetKart(item));
-            context->target=ItemTracker_GetTargetKart(item);
+            context->target = ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
             SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
             Item_PopUp(item, 0.2f);
@@ -212,25 +218,25 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(context->driver,ItemTracker_GetTargetKart(item));
-            context->homing=0;
+            context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity,ItemTracker_GetTargetKart(item),item->position,item->velocity);
             Item_FaceVelocityOffTrack(item);
-            context->timers[2]=5;
+            context->timers[2] = 5;
             break;
         case ITEMCOLL_HELD:
             RaceVoice_OnItemHeld(context->driver,ItemTracker_GetTargetKart(item));
-            context->target=ItemTracker_GetTargetKart(item);
+            context->target = ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
             PieItem_React(item, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT: ItemTracker_SetTrackPhase(item,1); break;
         }
-        if(context->timers[2]==0) ItemTracker_SetTrackPhase(item,1);
-        if(item->hitState==ITEMHIT_HIT) {
+        if (context->timers[2] == 0) ItemTracker_SetTrackPhase(item, 1);
+        if (item->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(item);
-            i=0;
-            item->hitState=ITEMHIT_OFF;
-            if(item->hitSource==ITEMHIT_SRC_ITEM) {
+            i = 0;
+            item->hitState = ITEMHIT_OFF;
+            if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
                 for (i = 0; i < 8; ++i) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
@@ -243,17 +249,20 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                 PieItem_React(item, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            for(;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitSplash_Update); if(effect) InitializeParticle(effect,item,context,1,0.0f); }
+            for (; i < 8; ++i) {
+                DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+                if (effect) InitializeParticle(effect, item, context, 1, 0.0f);
+            }
             PieItem_React(item, ITEM_REACT_PUSHED);
             return;
         }
-        if(item->CheckWallCollision(&wall)) {
+        if (item->CheckWallCollision(&wall)) {
             Item_Stop(item);
-            if(item->subStep==PIE_FLY || item->subStep==PIE_FALL) {
+            if (item->subStep == PIE_FLY || item->subStep == PIE_FALL) {
                 Item_HitOff(item);
-                context->u14.groundY=Vec3_ToYaw(&wall);
+                context->u14.groundY = Vec3_ToYaw(&wall);
                 SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
-                angle=context->u14.groundY;
+                angle = context->u14.groundY;
                 for (i = 0; i < 8; ++i) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
                     if (effect) {
@@ -264,67 +273,72 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                 return;
             }
         }
-        if(item->subStep==PIE_FLY) {
-            alive=Item_AdvanceProjectileSimple(15.0f, 15.0f, item, &context->u14.groundY);
-            item->rotation.x=AngleStepTowards_Shortest(item->rotation.x,DEG_TO_RAD(90.0f)+Vec3_ToPitch(&item->velocity),DEG_TO_RAD(10.0f));
+        if (item->subStep == PIE_FLY) {
+            alive = Item_AdvanceProjectileSimple(15.0f, 15.0f, item, &context->u14.groundY);
+            item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, DEG_TO_RAD(90.0f) + Vec3_ToPitch(&item->velocity), DEG_TO_RAD(10.0f));
         } else {
-            if(item->subStep!=PIE_SLIDE) angle=5.0f*sinf(item->rotation.x);
-            else angle=0.0f;
-            alive=item->AdvanceFallingDrop(angle, &hitGround, &height);
-            if(alive) switch(item->subStep) {
-            case PIE_FALL:
-                item->rotation.x=AngleStepTowards_Shortest(item->rotation.x,DEG_TO_RAD(90.0f)+Vec3_ToPitch(&item->velocity),DEG_TO_RAD(10.0f));
-                if(hitGround) {
-                    SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
-                    context->u14.groundY=Vec3_Magnitude(&item->velocity);
-                    Vec3_Set(&item->velocity,0.0f,0.0f,0.5f*context->u14.groundY);
-                    Vec2_RotateY(&item->velocity,&item->velocity,item->rotation.y);
-                    ++item->subStep;
-                    return;
-                }
-                break;
-            case PIE_FLIP: {
-                float groundPitch;
-                item->position.y=angle*item->scale+height;
-                if(context->timers[1]==0) {
-                    DrawEffect_ItemHitOriented_Spawn(item->position,item->velocity,2);
-                    context->timers[1]=3;
-                }
-                groundPitch=Angle_Wrap(DEG_TO_RAD(180.0f)+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,item->position.y-height));
-                item->rotation.x=AngleStepForward_OrSnap(item->rotation.x,groundPitch,DEG_TO_RAD(10.0f));
-                if(item->rotation.x==groundPitch) {
-                    for (i = 0; i < 8; ++i) {
-                        DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
-                        if (effect) {
-                            InitializeParticle(effect, item, context, 3, 0.0f);
-                        }
+            if (item->subStep != PIE_SLIDE)
+                angle = 5.0f * sinf(item->rotation.x);
+            else
+                angle = 0.0f;
+            alive = item->AdvanceFallingDrop(angle, &hitGround, &height);
+            if (alive) switch (item->subStep) {
+                case PIE_FALL:
+                    item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, DEG_TO_RAD(90.0f) + Vec3_ToPitch(&item->velocity), DEG_TO_RAD(10.0f));
+                    if (hitGround) {
+                        SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position);
+                        context->u14.groundY = Vec3_Magnitude(&item->velocity);
+                        Vec3_Set(&item->velocity, 0.0f, 0.0f, 0.5f * context->u14.groundY);
+                        Vec2_RotateY(&item->velocity, &item->velocity, item->rotation.y);
+                        ++item->subStep;
+                        return;
                     }
-                    Vec3_Set(&item->velocity,0.0f,0.0f,0.6f*context->u14.groundY);
-                    Vec2_RotateY(&item->velocity,&item->velocity,item->rotation.y);
-                    ++item->subStep;
-                    return;
+                    break;
+                case PIE_FLIP: {
+                    float groundPitch;
+                    item->position.y = angle * item->scale + height;
+                    if (context->timers[1] == 0) {
+                        DrawEffect_ItemHitOriented_Spawn(item->position, item->velocity, 2);
+                        context->timers[1] = 3;
+                    }
+                    groundPitch = Angle_Wrap(DEG_TO_RAD(180.0f) + Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, item->position.y - height));
+                    item->rotation.x = AngleStepForward_OrSnap(item->rotation.x, groundPitch, DEG_TO_RAD(10.0f));
+                    if (item->rotation.x == groundPitch) {
+                        for (i = 0; i < 8; ++i) {
+                            DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+                            if (effect) {
+                                InitializeParticle(effect, item, context, 3, 0.0f);
+                            }
+                        }
+                        Vec3_Set(&item->velocity, 0.0f, 0.0f, 0.6f * context->u14.groundY);
+                        Vec2_RotateY(&item->velocity, &item->velocity, item->rotation.y);
+                        ++item->subStep;
+                        return;
+                    }
+                    break;
                 }
-                break;
-            }
-            case PIE_SLIDE:
-                item->position.y=height;
-                if(context->timers[1]==0) {
-                    DrawEffect_ItemHitOriented_Spawn(item->position,item->velocity,2);
-                    context->timers[1]=3;
+                case PIE_SLIDE:
+                    item->position.y = height;
+                    if (context->timers[1] == 0) {
+                        DrawEffect_ItemHitOriented_Spawn(item->position, item->velocity, 2);
+                        context->timers[1] = 3;
+                    }
+                    item->rotation.x = Angle_Wrap(DEG_TO_RAD(180.0f) + Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f));
+                    Vec3_Scale(0.85f, &item->velocity, &item->velocity);
+                    item->velocity.y = 0.0f;
+                    if (Vec3_Magnitude(&item->velocity) < 0.3f) {
+                        Item_HitOff(item);
+                        Item_Stop(item);
+                        PieItem_React(item, ITEM_REACT_LANDED);
+                        return;
+                    }
+                    break;
                 }
-                item->rotation.x=Angle_Wrap(DEG_TO_RAD(180.0f)+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,0.0f));
-                Vec3_Scale(0.85f, &item->velocity, &item->velocity);
-                item->velocity.y=0.0f;
-                if(Vec3_Magnitude(&item->velocity)<0.3f) {
-                    Item_HitOff(item);
-                    Item_Stop(item);
-                    PieItem_React(item, ITEM_REACT_LANDED);
-                    return;
-                }
-                break;
-            }
         }
-        if(!alive) {Item_HitOff(item); PieItem_React(item, ITEM_REACT_FELL);}
+        if (!alive) {
+            Item_HitOff(item);
+            PieItem_React(item, ITEM_REACT_FELL);
+        }
         break;
     }
 }
@@ -485,23 +499,23 @@ static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
 static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle)
 {
     Vec velocity;
-    effect->variant=HITSPLASH_PIE;
+    effect->variant = HITSPLASH_PIE;
     Vec3_Copy(&effect->pos,&item->position);
     Vec3_Set(&velocity,0.0f,0.0f,Rand_RangeFloat(1.0f,1.5f));
-    if(kind==0) {
+    if (kind == 0) {
         Vec2_RotateX(&velocity,&velocity,Rand_Angle(-90.0f,-30.0f));
         Vec2_RotateY(&velocity,&velocity,Rand_Angle(-180.0f,180.0f));
-    } else if(kind==1) {
+    } else if (kind == 1) {
         Vec3_Set(&velocity,0.0f,0.0f,0.0f);
-    } else if(kind==2) {
+    } else if (kind == 2) {
         Vec2_RotateX(&velocity,&velocity,Rand_Angle(-90.0f,-30.0f));
-        Vec2_RotateY(&velocity,&velocity,Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(90.0f,270.0f))+angle));
+        Vec2_RotateY(&velocity, &velocity, Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(90.0f, 270.0f)) + angle));
     } else {
         Vec2_RotateY(&velocity,&velocity,Rand_Angle(-180.0f,180.0f));
-        Vec2_RotateX(&velocity,&velocity,Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(30.0f,90.0f))+item->rotation.x));
+        Vec2_RotateX(&velocity, &velocity, Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(30.0f, 90.0f)) + item->rotation.x));
         Vec2_RotateY(&velocity,&velocity,item->rotation.y);
     }
     Vec3_Copy(&effect->vel,&velocity);
-    effect->work.driver=context->target;
-    if(kind==1) effect->work.target=item->hitBy;
+    effect->work.driver = context->target;
+    if (kind == 1) effect->work.target = item->hitBy;
 }

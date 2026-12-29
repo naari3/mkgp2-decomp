@@ -173,24 +173,24 @@ struct ResultFlakes {
 extern "C" {
 
 static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
-        if (e->on >= 0) {
-            for (int j = 0; j < 10; j++) {
-                if (e->subs[j].n >= 0) {
-                    float t;
-                    float ssc = 0.035f * (t = 1.0f - (float)e->subs[j].n / 15.0f);
-                    clCSModel *b = p->b;
-                    b->SetScreenPos(e->subs[j].x, e->subs[j].y);
-                    p->b->SetAlpha(t);
-                    p->b->SetScale(ssc, ssc, ssc);
-                    p->b->Draw();
-                }
+    if (e->on >= 0) {
+        for (int j = 0; j < 10; j++) {
+            if (e->subs[j].n >= 0) {
+                float t;
+                float ssc = 0.035f * (t = 1.0f - (float)e->subs[j].n / 15.0f);
+                clCSModel *b = p->b;
+                b->SetScreenPos(e->subs[j].x, e->subs[j].y);
+                p->b->SetAlpha(t);
+                p->b->SetScale(ssc, ssc, ssc);
+                p->b->Draw();
             }
-            float sc = 0.05f * e->scale;
-            p->a->SetScreenPos(e->x, e->y);
-            p->a->SetRotation(MTXDegToRad(e->rx), MTXDegToRad(e->ry), MTXDegToRad(e->rz));
-            p->a->SetScale(sc, sc, sc);
-            p->a->Draw();
         }
+        float sc = 0.05f * e->scale;
+        p->a->SetScreenPos(e->x, e->y);
+        p->a->SetRotation(MTXDegToRad(e->rx), MTXDegToRad(e->ry), MTXDegToRad(e->rz));
+        p->a->SetScale(sc, sc, sc);
+        p->a->Draw();
+    }
 }
 
 static inline void ResultFlakes_Draw(ResultFlakes *p) {

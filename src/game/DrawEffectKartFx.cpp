@@ -756,9 +756,9 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
                 int a = Rand_RangeInt(0, 2);
                 int b = a + Rand_RangeInt(1, 2);
                 if (b >= 3) b -= 3;
-                order.value[i*3+2] = a;
-                order.value[i*3+3] = b;
-                order.value[i*3+4] = 3 - a - b;
+                order.value[i * 3 + 2] = a;
+                order.value[i * 3 + 3] = b;
+                order.value[i * 3 + 4] = 3 - a - b;
             } }
             { int i; for (i = 0; i < 8; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_LandSmoke_Update);
@@ -2094,8 +2094,8 @@ enum ShieldState { SHIELD_OPENING = 1, SHIELD_HELD, SHIELD_BLOCKING };
 void KartFx_Shield_Update(DrawEffect *self) {
     float root[4][4], matrix[4][4];
     Vec rotated, offset, world;
-    KartFxState *owner=KartFx_StateOf(self->work.children[0]);  /* the kart effect controller */
-    int active=0;
+    KartFxState *owner = KartFx_StateOf(self->work.children[0]); /* the kart effect controller */
+    int active = 0;
     Vec *camera;
     ShieldChildCursor *cursor;
     int i;
@@ -2104,175 +2104,263 @@ void KartFx_Shield_Update(DrawEffect *self) {
     int character;
     float factor;
     float scale;
-    ItemEffectBus *motion=self->work.driver->itemBus;
-    if (self->variant==0 && motion->HasFlag(ITEMFX_SHIELD)) active=1;
-    if (self->variant==0 && motion->HasFlag(ITEMFX_HANSYA_SHIELD)) active=0;
-    if (self->variant!=0 && motion->HasFlag(ITEMFX_HANSYA_SHIELD)) active=1;
-    ending=0;
-    if (motion->HasFlag(ITEMFX_HIT_BLOCKED)) ending=1;
-    switch(self->state) {
+    ItemEffectBus *motion = self->work.driver->itemBus;
+    if (self->variant == 0 && motion->HasFlag(ITEMFX_SHIELD)) active = 1;
+    if (self->variant == 0 && motion->HasFlag(ITEMFX_HANSYA_SHIELD)) active = 0;
+    if (self->variant != 0 && motion->HasFlag(ITEMFX_HANSYA_SHIELD)) active = 1;
+    ending = 0;
+    if (motion->HasFlag(ITEMFX_HIT_BLOCKED)) ending = 1;
+    switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (self->variant==0) self->slot.BindResourceEx(FXMODEL_SIELD_CUP);
+        if (self->variant == 0)
+            self->slot.BindResourceEx(FXMODEL_SIELD_CUP);
         else self->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD);
-        self->slot.visible=0;
-        if (self->variant==0) {
-            self->work.children[1]=DrawEffect_SpawnDirect(Effect_Noop_Update);
-            if(self->work.children[1]) { self->work.children[1]->slot.BindResourceEx(FXMODEL_SIELD_ARROW); self->work.children[1]->slot.visible=0; }
+        self->slot.visible = 0;
+        if (self->variant == 0) {
+            self->work.children[1] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+            if (self->work.children[1]) {
+                self->work.children[1]->slot.BindResourceEx(FXMODEL_SIELD_ARROW);
+                self->work.children[1]->slot.visible = 0;
+            }
         }
-        if (self->variant==0) {
-            self->work.children[2]=DrawEffect_SpawnDirect(Effect_Noop_Update);
-            if(self->work.children[2]) { self->work.children[2]->slot.BindResourceEx(FXMODEL_SIELD_GLOW); self->work.children[2]->slot.visible=0; }
+        if (self->variant == 0) {
+            self->work.children[2] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+            if (self->work.children[2]) {
+                self->work.children[2]->slot.BindResourceEx(FXMODEL_SIELD_GLOW);
+                self->work.children[2]->slot.visible = 0;
+            }
         }
-        if (self->variant!=0) {
-            self->work.children[3]=DrawEffect_SpawnDirect(Effect_Noop_Update);
-            if(self->work.children[3]) { self->work.children[3]->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD_ARROW); self->work.children[3]->slot.visible=0; }
+        if (self->variant != 0) {
+            self->work.children[3] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+            if (self->work.children[3]) {
+                self->work.children[3]->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD_ARROW);
+                self->work.children[3]->slot.visible = 0;
+            }
         }
-        if (self->variant==0) {
-            self->work.children[4]=DrawEffect_SpawnDirect(Effect_Noop_Update);
-            if(self->work.children[4]) { self->work.children[4]->slot.BindResource(FXMODEL_SIELD_WAVE); self->work.children[4]->slot.visible=0; self->work.children[4]->slot.SetMatrixSourceEnabled(1); }
+        if (self->variant == 0) {
+            self->work.children[4] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+            if (self->work.children[4]) {
+                self->work.children[4]->slot.BindResource(FXMODEL_SIELD_WAVE);
+                self->work.children[4]->slot.visible = 0;
+                self->work.children[4]->slot.SetMatrixSourceEnabled(1);
+            }
         }
-        self->work.charge.scale=1.0f; self->work.flags[0]=0; self->work.flags[1]=-1; self->state=SHIELD_HELD; self->step=0;
+        self->work.charge.scale = 1.0f;
+        self->work.flags[0] = 0;
+        self->work.flags[1] = -1;
+        self->state = SHIELD_HELD;
+        self->step = 0;
         break;
     case SHIELD_OPENING:
-        switch(self->step) {
+        switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
-            self->slot.visible=1; self->slot.alpha=1.0f; self->rot.z=0.0f;
-            if(self->work.children[1]) { self->work.children[1]->slot.visible=1; self->work.children[1]->slot.alpha=1.0f; }
-            if(self->work.children[2]) self->work.children[2]->slot.visible=0;
-            if(self->work.children[3]) { self->work.children[3]->slot.visible=1; self->work.children[3]->slot.alpha=1.0f; }
-            if(self->work.children[4]) self->work.children[4]->slot.visible=0;
-            self->work.charge.scale=1.0f; self->work.charge.t=0.0f; ++self->step;
-            break;
-        case DRAWEFFECT_STATE_RUN: break;
-        }
-        if(self->variant==0) {
-            float f=3.0f*self->work.charge.t-1.0f;
-            if(f<0.0f) f=0.0f;
-            if(1.0f<f) f=1.0f;
-            self->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f) * -f);
-        }
-        if(self->work.children[1]) self->work.children[1]->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f)*self->work.charge.t+-DEG_TO_RAD(45.0f));
-        if(self->work.children[3]) self->work.children[3]->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f)*self->work.charge.t+-DEG_TO_RAD(45.0f));
-        self->work.charge.t+=1.0f / 30.0f;
-        if(1.0f<self->work.charge.t) { self->state=SHIELD_HELD; self->step=0; }
-        else if(self->work.flags[0] && ending) { self->state=SHIELD_BLOCKING; self->step=0; }
-        break;
-    case SHIELD_HELD:
-        switch(self->step) {
-        case DRAWEFFECT_STATE_SETUP:
-            self->slot.visible=1;
-            if(active) self->slot.alpha=1.0f; else self->slot.alpha=0.0f;
-            self->rot.z=0.0f;
-            if(self->work.children[1]) {
-                self->work.children[1]->slot.visible=1;
-                if(active) self->work.children[1]->slot.alpha=1.0f; else self->work.children[1]->slot.alpha=0.0f;
-                self->work.children[1]->rot.z=DEG_TO_RAD(-45.0f);
+            self->slot.visible = 1;
+            self->slot.alpha = 1.0f;
+            self->rot.z = 0.0f;
+            if (self->work.children[1]) {
+                self->work.children[1]->slot.visible = 1;
+                self->work.children[1]->slot.alpha = 1.0f;
             }
-            if(self->work.children[2]) self->work.children[2]->slot.visible=0;
-            if(self->work.children[3]) {
-                self->work.children[3]->slot.visible=1;
-                if(active) self->work.children[3]->slot.alpha=1.0f; else self->work.children[3]->slot.alpha=0.0f;
-                self->work.children[3]->rot.z=DEG_TO_RAD(-45.0f);
+            if (self->work.children[2]) self->work.children[2]->slot.visible = 0;
+            if (self->work.children[3]) {
+                self->work.children[3]->slot.visible = 1;
+                self->work.children[3]->slot.alpha = 1.0f;
             }
-            if(self->work.children[4]) { self->work.children[4]->slot.visible=1; self->work.children[4]->slot.alpha=0.0f; }
-            self->work.charge.scale=1.0f; self->work.charge.t=0.0f; ++self->step;
-            break;
-        case DRAWEFFECT_STATE_RUN: break;
-        }
-        if(active) {
-            if(!self->work.flags[0]) { self->slot.alpha=1.0f; self->work.flags[0]=1; self->state=SHIELD_OPENING; self->step=0; break; }
-        } else {
-            if(self->variant==0 && self->work.flags[1]>=0) self->work.flags[1]=-1;
-            self->slot.alpha-=0.05f;
-            if(self->slot.alpha<0.0f) self->slot.alpha=0.0f;
-            self->work.flags[0]=0;
-        }
-        self->work.charge.t=Angle_Wrap(DEG_TO_RAD(5.0f)+self->work.charge.t);
-        if(self->variant==0) self->work.charge.scale=0.02f*sinf(self->work.charge.t)+1.0f;
-        if(self->variant==0) {
-            if(0.5f<=owner->tireStrength) {
-                float f;
-                Vec2_RotateY(&rotated,&owner->travel,-Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
-                f=rotated.x/10.0f;
-                if(f<-1.0f) f=-1.0f;
-                if(1.0f<f) f=1.0f;
-                self->rot.z=DEG_TO_RAD(90.0f)*f;
-                if(self->work.children[4]) {
-                    float yaw;
-                    if(0.0f<f) yaw=DEG_TO_RAD(90.0f); else yaw=DEG_TO_RAD(-90.0f);
-                    if(yaw!=self->work.children[4]->rot.y) self->work.children[4]->slot.alpha=0.0f;
-                    self->work.children[4]->rot.y=yaw;
-                }
-            } else self->rot.z*=0.95f;
-        }
-        if(self->work.children[1]) { self->work.children[1]->slot.alpha-=0.1f; if(self->work.children[1]->slot.alpha<0.0f) self->work.children[1]->slot.alpha=0.0f; }
-        if(self->work.children[3]) { self->work.children[3]->slot.alpha-=0.1f; if(self->work.children[3]->slot.alpha<0.0f) self->work.children[3]->slot.alpha=0.0f; }
-        if(self->work.children[4]) {
-            if(active && 0.5f<=owner->tireStrength) {
-                self->work.children[4]->slot.alpha+=0.1f;
-                if(1.0f<self->work.children[4]->slot.alpha) self->work.children[4]->slot.alpha=1.0f;
-            } else {
-                self->work.children[4]->slot.alpha-=0.05f;
-                if(self->work.children[4]->slot.alpha<0.0f) self->work.children[4]->slot.alpha=0.0f;
-            }
-        }
-        if(self->work.flags[0] && ending) { self->state=SHIELD_BLOCKING; self->step=0; }
-        break;
-    case SHIELD_BLOCKING:
-        switch(self->step) {
-        case DRAWEFFECT_STATE_SETUP:
-            if(self->variant==0) self->slot.visible=0;
-            else { self->slot.visible=1; self->slot.alpha=1.0f; self->rot.z=0.0f; }
-            if(self->work.children[1]) self->work.children[1]->slot.visible=0;
-            if(self->work.children[2]) { self->work.children[2]->slot.visible=1; self->work.children[2]->slot.alpha=1.0f; }
-            if(self->work.children[3]) { self->work.children[3]->slot.visible=1; self->work.children[3]->slot.alpha=1.0f; self->work.children[3]->rot.z=0.0f; }
-            if(self->work.children[4]) self->work.children[4]->slot.visible=0;
-            self->work.charge.scale=1.0f; self->work.charge.t=0.0f;
-            if(self->variant!=0) SoundMgr_PlaySE_Positional(SE_HANSYA_SHIELD,self->pos);
+            if (self->work.children[4]) self->work.children[4]->slot.visible = 0;
+            self->work.charge.scale = 1.0f;
+            self->work.charge.t = 0.0f;
             ++self->step;
             break;
         case DRAWEFFECT_STATE_RUN: break;
         }
-        if(self->variant==0) self->work.charge.scale=0.2f*Math_FAbs(sinf(DEG_TO_RAD(270.0f)*self->work.charge.t))+1.0f;
-        if(self->work.children[3]) self->work.children[3]->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f)*self->work.charge.t+-DEG_TO_RAD(45.0f));
-        self->work.charge.t+=0.125f;
-        if(1.0f<self->work.charge.t) { self->state=SHIELD_OPENING; self->step=0; }
-        else if(self->work.flags[0] && ending) { self->state=SHIELD_BLOCKING; self->step=0; }
+        if (self->variant == 0) {
+            float f = 3.0f * self->work.charge.t - 1.0f;
+            if (f < 0.0f) f = 0.0f;
+            if (1.0f < f) f = 1.0f;
+            self->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * -f);
+        }
+        if (self->work.children[1]) self->work.children[1]->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * self->work.charge.t + -DEG_TO_RAD(45.0f));
+        if (self->work.children[3]) self->work.children[3]->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * self->work.charge.t + -DEG_TO_RAD(45.0f));
+        self->work.charge.t += 1.0f / 30.0f;
+        if (1.0f < self->work.charge.t) {
+            self->state = SHIELD_HELD;
+            self->step = 0;
+        } else if (self->work.flags[0] && ending) {
+            self->state = SHIELD_BLOCKING;
+            self->step = 0;
+        }
+        break;
+    case SHIELD_HELD:
+        switch (self->step) {
+        case DRAWEFFECT_STATE_SETUP:
+            self->slot.visible = 1;
+            if (active)
+                self->slot.alpha = 1.0f;
+            else
+                self->slot.alpha = 0.0f;
+            self->rot.z = 0.0f;
+            if (self->work.children[1]) {
+                self->work.children[1]->slot.visible = 1;
+                if (active)
+                    self->work.children[1]->slot.alpha = 1.0f;
+                else
+                    self->work.children[1]->slot.alpha = 0.0f;
+                self->work.children[1]->rot.z = DEG_TO_RAD(-45.0f);
+            }
+            if (self->work.children[2]) self->work.children[2]->slot.visible = 0;
+            if (self->work.children[3]) {
+                self->work.children[3]->slot.visible = 1;
+                if (active)
+                    self->work.children[3]->slot.alpha = 1.0f;
+                else
+                    self->work.children[3]->slot.alpha = 0.0f;
+                self->work.children[3]->rot.z = DEG_TO_RAD(-45.0f);
+            }
+            if (self->work.children[4]) {
+                self->work.children[4]->slot.visible = 1;
+                self->work.children[4]->slot.alpha = 0.0f;
+            }
+            self->work.charge.scale = 1.0f;
+            self->work.charge.t = 0.0f;
+            ++self->step;
+            break;
+        case DRAWEFFECT_STATE_RUN: break;
+        }
+        if (active) {
+            if (!self->work.flags[0]) {
+                self->slot.alpha = 1.0f;
+                self->work.flags[0] = 1;
+                self->state = SHIELD_OPENING;
+                self->step = 0;
+                break;
+            }
+        } else {
+            if (self->variant == 0 && self->work.flags[1] >= 0) self->work.flags[1] = -1;
+            self->slot.alpha -= 0.05f;
+            if (self->slot.alpha < 0.0f) self->slot.alpha = 0.0f;
+            self->work.flags[0] = 0;
+        }
+        self->work.charge.t = Angle_Wrap(DEG_TO_RAD(5.0f) + self->work.charge.t);
+        if (self->variant == 0) self->work.charge.scale = 0.02f * sinf(self->work.charge.t) + 1.0f;
+        if (self->variant == 0) {
+            if (0.5f <= owner->tireStrength) {
+                float f;
+                Vec2_RotateY(&rotated,&owner->travel,-Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
+                f = rotated.x / 10.0f;
+                if (f < -1.0f) f = -1.0f;
+                if (1.0f < f) f = 1.0f;
+                self->rot.z = DEG_TO_RAD(90.0f) * f;
+                if (self->work.children[4]) {
+                    float yaw;
+                    if (0.0f < f)
+                        yaw = DEG_TO_RAD(90.0f);
+                    else
+                        yaw = DEG_TO_RAD(-90.0f);
+                    if (yaw != self->work.children[4]->rot.y) self->work.children[4]->slot.alpha = 0.0f;
+                    self->work.children[4]->rot.y = yaw;
+                }
+            } else
+                self->rot.z *= 0.95f;
+        }
+        if (self->work.children[1]) {
+            self->work.children[1]->slot.alpha -= 0.1f;
+            if (self->work.children[1]->slot.alpha < 0.0f) self->work.children[1]->slot.alpha = 0.0f;
+        }
+        if (self->work.children[3]) {
+            self->work.children[3]->slot.alpha -= 0.1f;
+            if (self->work.children[3]->slot.alpha < 0.0f) self->work.children[3]->slot.alpha = 0.0f;
+        }
+        if (self->work.children[4]) {
+            if (active && 0.5f <= owner->tireStrength) {
+                self->work.children[4]->slot.alpha += 0.1f;
+                if (1.0f < self->work.children[4]->slot.alpha) self->work.children[4]->slot.alpha = 1.0f;
+            } else {
+                self->work.children[4]->slot.alpha -= 0.05f;
+                if (self->work.children[4]->slot.alpha < 0.0f) self->work.children[4]->slot.alpha = 0.0f;
+            }
+        }
+        if (self->work.flags[0] && ending) {
+            self->state = SHIELD_BLOCKING;
+            self->step = 0;
+        }
+        break;
+    case SHIELD_BLOCKING:
+        switch (self->step) {
+        case DRAWEFFECT_STATE_SETUP:
+            if (self->variant == 0)
+                self->slot.visible = 0;
+            else {
+                self->slot.visible = 1;
+                self->slot.alpha = 1.0f;
+                self->rot.z = 0.0f;
+            }
+            if (self->work.children[1]) self->work.children[1]->slot.visible = 0;
+            if (self->work.children[2]) {
+                self->work.children[2]->slot.visible = 1;
+                self->work.children[2]->slot.alpha = 1.0f;
+            }
+            if (self->work.children[3]) {
+                self->work.children[3]->slot.visible = 1;
+                self->work.children[3]->slot.alpha = 1.0f;
+                self->work.children[3]->rot.z = 0.0f;
+            }
+            if (self->work.children[4]) self->work.children[4]->slot.visible = 0;
+            self->work.charge.scale = 1.0f;
+            self->work.charge.t = 0.0f;
+            if (self->variant != 0) SoundMgr_PlaySE_Positional(SE_HANSYA_SHIELD, self->pos);
+            ++self->step;
+            break;
+        case DRAWEFFECT_STATE_RUN: break;
+        }
+        if (self->variant == 0) self->work.charge.scale = 0.2f * Math_FAbs(sinf(DEG_TO_RAD(270.0f) * self->work.charge.t)) + 1.0f;
+        if (self->work.children[3]) self->work.children[3]->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * self->work.charge.t + -DEG_TO_RAD(45.0f));
+        self->work.charge.t += 0.125f;
+        if (1.0f < self->work.charge.t) {
+            self->state = SHIELD_OPENING;
+            self->step = 0;
+        } else if (self->work.flags[0] && ending) {
+            self->state = SHIELD_BLOCKING;
+            self->step = 0;
+        }
         break;
     }
-    if(self->finished) {
+    if (self->finished) {
         self->work.children[1]->Free(); self->work.children[2]->Free(); self->work.children[3]->Free(); self->work.children[4]->Free();
-        self->work.children[1]=0; self->work.children[2]=0; self->work.children[3]=0; self->work.children[4]=0;
-        if(self->work.flags[1]>=0) self->work.flags[1]=-1;
+        self->work.children[1] = 0;
+        self->work.children[2] = 0;
+        self->work.children[3] = 0;
+        self->work.children[4] = 0;
+        if (self->work.flags[1] >= 0) self->work.flags[1] = -1;
         self->Free(); return;
     }
     Mtx_TransposeToMtx44(root,self->work.driver->GetKartRootMtx());
     Vec3_Set(&offset,0.0f,7.0f,0.0f);
     Vec3_Scale(self->work.driver->GetFxSizeFactor(), &offset, &offset);
     Mtx44_TransformVec3(&world,root,offset);
-    camera=&g_drawEffectCamera.eye;
+    camera = &g_drawEffectCamera.eye;
     Vec3_Subtract_DestFirst(&offset,&world,camera);
-    distance=Vec3_Magnitude(&offset);
-    distance=1.0f/distance;
-    distance=-8.0f*distance;
-    distance=self->scale*distance;
+    distance = Vec3_Magnitude(&offset);
+    distance = 1.0f / distance;
+    distance = -8.0f * distance;
+    distance = self->scale * distance;
     Vec3_Scale(distance, &offset, &offset);
     Vec3_Add_DestFirst(&self->pos,&world,&offset);
-    character=KartFx_GetCharacter(self->work.driver);
-    factor=character<0 ? 1.0f : g_shieldCharacterScales[character];
-    scale=1.3f*self->work.driver->GetFxSizeFactor();
-    scale=self->work.charge.scale*scale;
-    scale=scale*factor;
-    self->scale=scale;
-    if(self->variant!=0) {
-        float f=Vec3_Magnitude(&owner->travel)/100.0f;
-        if((1.0f / 30.0f)<f) f=1.0f / 30.0f;
-        if(f<0.001f) f=0.001f;
+    character = KartFx_GetCharacter(self->work.driver);
+    factor = character < 0 ? 1.0f : g_shieldCharacterScales[character];
+    scale = 1.3f * self->work.driver->GetFxSizeFactor();
+    scale = self->work.charge.scale * scale;
+    scale = scale * factor;
+    self->scale = scale;
+    if (self->variant != 0) {
+        float f = Vec3_Magnitude(&owner->travel) / 100.0f;
+        if ((1.0f / 30.0f) < f) f = 1.0f / 30.0f;
+        if (f < 0.001f) f = 0.001f;
         self->slot.SetUVScroll(f, 0.0f);
     }
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
-    if(self->work.driver->IsFirstPersonViewer()) self->slot.flags|=SPRITE_HIDDEN;
+    if (self->work.driver->IsFirstPersonViewer())
+        self->slot.flags |= SPRITE_HIDDEN;
     else self->slot.flags&=~SPRITE_HIDDEN;
     /* fakematch (cast): a byte cursor walks the effect's children[1..4].
      * natural: `work->children[i]` with `work = &self->work`, which only puts
@@ -2291,22 +2379,23 @@ void KartFx_Shield_Update(DrawEffect *self) {
      * Lane 1, later 12-29: with `work`, `work` set in the loop header before
      * `i = 1` or just above the loop, `i = 1` as a statement of its own, i++:
      * 2 off (the early `i = 1`); `i != 5` 3, `i <= 4` 4. */
-    cursor=(ShieldChildCursor *)((unsigned char *)self+0xD0);
-    for(i=1;i<5;++i,cursor=(ShieldChildCursor *)((unsigned char *)cursor+4)) {
-        if(cursor->child) {
-            if(self->work.driver->IsFirstPersonViewer()) cursor->child->slot.flags|=SPRITE_HIDDEN;
+    cursor = (ShieldChildCursor *)((unsigned char *)self + 0xD0);
+    for (i = 1; i < 5; ++i, cursor = (ShieldChildCursor *)((unsigned char *)cursor + 4)) {
+        if (cursor->child) {
+            if (self->work.driver->IsFirstPersonViewer())
+                cursor->child->slot.flags |= SPRITE_HIDDEN;
             else cursor->child->slot.flags&=~SPRITE_HIDDEN;
             Vec3_Copy(&cursor->child->pos,&self->pos);
-            cursor->child->scale=self->scale;
-            if(i==4) cursor->child->scale*=0.9f;
-            if(i!=4) {
+            cursor->child->scale = self->scale;
+            if (i == 4) cursor->child->scale *= 0.9f;
+            if (i != 4) {
                 cursor->child->slot.SetPositionFromVec(cursor->child->pos);
                 cursor->child->slot.SetRotationZ(cursor->child->rot.z);
                 cursor->child->slot.SetScaleUniform(cursor->child->scale);
             } else {
-                float pitch=Mtx_GetPitchOfPosZ(self->work.driver->GetKartRootMtx());
-                float yaw=Vec3_HorizontalYawTo(camera,&cursor->child->pos);
-                float roll=Mtx_GetPitchOfNegX(self->work.driver->GetKartRootMtx());
+                float pitch = Mtx_GetPitchOfPosZ(self->work.driver->GetKartRootMtx());
+                float yaw = Vec3_HorizontalYawTo(camera, &cursor->child->pos);
+                float roll = Mtx_GetPitchOfNegX(self->work.driver->GetKartRootMtx());
                 Matrix4_Identity(matrix);
                 Mtx44_Scale_Uniform(self->work.children[4]->scale, matrix, matrix);
                 Matrix4_PreMultiplyRotY(cursor->child->rot.y, matrix, matrix);
@@ -2318,13 +2407,14 @@ void KartFx_Shield_Update(DrawEffect *self) {
             }
         }
     }
-    if(self->variant==0) {
-        if(self->work.flags[1]<0) {
-            if(self->work.flags[0]) {
-                self->work.flags[1]=SoundMgr_FindFreeSEChannel(SE_SHIELD_LOOP);
-                if(self->work.flags[1]>=0) SoundMgr_PlaySE_Positional(SE_SHIELD_LOOP,self->pos,self->work.flags[1]);
+    if (self->variant == 0) {
+        if (self->work.flags[1] < 0) {
+            if (self->work.flags[0]) {
+                self->work.flags[1] = SoundMgr_FindFreeSEChannel(SE_SHIELD_LOOP);
+                if (self->work.flags[1] >= 0) SoundMgr_PlaySE_Positional(SE_SHIELD_LOOP, self->pos, self->work.flags[1]);
             }
-        } else SoundMgr_SetPos_WithChannel(SE_SHIELD_LOOP,self->pos,self->work.flags[1]);
+        } else
+            SoundMgr_SetPos_WithChannel(SE_SHIELD_LOOP, self->pos, self->work.flags[1]);
     }
     DrawEffect_TickTimers(self->work.timers);
 }

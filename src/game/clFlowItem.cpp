@@ -225,12 +225,20 @@ inline void ItemSelectState::ApplyFade(float fade) {
     color = (color & ~0xffU) | (alpha & 0xff);
     prompt->color = color;
 }
-static unsigned int MakeCell(unsigned int resource,const float *y) {
- ResCtrl cell;
- cell.resId=resource;cell.flag=1;cell.x=-640.0f;cell.y=*y;cell.z=1.0f;
- cell.colors[0]=0xc3cdf0ff;cell.colors[1]=0xc3cdf0ff;cell.colors[2]=0xc3cdf0ff;cell.colors[3]=0xc3cdf0ff;
- cell.scaleX=0.6f;cell.scaleY=0.6f;
- return cell.CreateHandle(6);
+static unsigned int MakeCell(unsigned int resource, const float *y) {
+    ResCtrl cell;
+    cell.resId = resource;
+    cell.flag = 1;
+    cell.x = -640.0f;
+    cell.y = *y;
+    cell.z = 1.0f;
+    cell.colors[0] = 0xc3cdf0ff;
+    cell.colors[1] = 0xc3cdf0ff;
+    cell.colors[2] = 0xc3cdf0ff;
+    cell.colors[3] = 0xc3cdf0ff;
+    cell.scaleX = 0.6f;
+    cell.scaleY = 0.6f;
+    return cell.CreateHandle(6);
 }
 inline void ItemGridState::PresentationParams() {
     if (groups[2]) {
@@ -254,26 +262,33 @@ inline void ItemGridState::SetTextAlpha(int alpha) {
 inline void ItemGridState::InitializeItem(PlayerData *player, int *ids, int i) {
     int id;
     unsigned char found;
-    if(ItemUnlock_Contains(player->selected[i])==1) {
-        int character=g_characterId;
-        id=ItemUnlock_Get(character,ItemUnlock_FindColumn(player->selected[i]));
-        if(player->unlockFlags[id]==0) {
+    if (ItemUnlock_Contains(player->selected[i]) == 1) {
+        int character = g_characterId;
+        id = ItemUnlock_Get(character, ItemUnlock_FindColumn(player->selected[i]));
+        if (player->unlockFlags[id] == 0) {
             int j;
-            const int *p=g_itemGridFallbackIds;
-            for(j=0;j<3;++p,++j) {
+            const int *p = g_itemGridFallbackIds;
+            for (j = 0; j < 3; ++p, ++j) {
                 int candidate;
-                candidate=*p;
-                found=0;
-                for (int k=0;k<3;++k) {
-                    if (candidate==ids[k]) { found=1; break; }
+                candidate = *p;
+                found = 0;
+                for (int k = 0; k < 3; ++k) {
+                    if (candidate == ids[k]) {
+                        found = 1;
+                        break;
+                    }
                 }
-                if (!found) {id=g_itemGridFallbackIds[j];break;}
+                if (!found) {
+                    id = g_itemGridFallbackIds[j];
+                    break;
+                }
             }
         }
-    } else id=player->selected[i];
-    ids[i]=id;
-    itemIndices[i]=id;
-    resources[i]=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,id));
+    } else
+        id = player->selected[i];
+    ids[i] = id;
+    itemIndices[i] = id;
+    resources[i] = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player, id));
 }
 inline unsigned char RefillChoice::ChoiceOccupied() {
     unsigned char occupied = 0;
@@ -541,34 +556,43 @@ void RefillChoice::MoveCursor(int step) {
 ItemGridState::ItemGridState() {
     int row;
     int col;
-    selected=0;
-    phase=PHASE_IDLE;
-    done=0;
-    automatic=0;
-    groups[0]=0; groups[1]=0; groups[2]=0;
-    groups[3]=0; groups[4]=0; groups[5]=0; groups[6]=0;
+    selected = 0;
+    phase = PHASE_IDLE;
+    done = 0;
+    automatic = 0;
+    groups[0] = 0;
+    groups[1] = 0;
+    groups[2] = 0;
+    groups[3] = 0;
+    groups[4] = 0;
+    groups[5] = 0;
+    groups[6] = 0;
     PreloadResource(RES_PLATE_GREEN); PreloadResource(RES_ITEMSEL_USE_LAST);
     ResCtrl resource;
-    resource.resId=RES_PLATE_GREEN;
-    resource.flag=1;
-    resource.x=320.0f; resource.y=150.0f; resource.z=1.0f;
-    handle=resource.CreateHandle(6);
+    resource.resId = RES_PLATE_GREEN;
+    resource.flag = 1;
+    resource.x = 320.0f;
+    resource.y = 150.0f;
+    resource.z = 1.0f;
+    handle = resource.CreateHandle(6);
     SpriteHandle_SetActiveFlag(handle,0);
     SpriteHandle_RecomputeCull(handle);
 
-    for (row=0;row<3;++row) {
-        for (col=0;col<4;++col) {
-            texts[row][col]=new TextManager;
+    for (row = 0; row < 3; ++row) {
+        for (col = 0; col < 4; ++col) {
+            texts[row][col] = new TextManager;
             texts[row][col]->SetTexture("");
-            texts[row][col]->advance=-1.0f;
+            texts[row][col]->advance = -1.0f;
         }
     }
 
     int ids[3];
     int i;
-    PlayerData *player=&g_playerData;
-    ids[0]=player->selected[0]; ids[1]=player->selected[1]; ids[2]=player->selected[2];
-    for(i=0;i<3;++i) {
+    PlayerData *player = &g_playerData;
+    ids[0] = player->selected[0];
+    ids[1] = player->selected[1];
+    ids[2] = player->selected[2];
+    for (i = 0; i < 3; ++i) {
         InitializeItem(player,ids,i);
     }
 }
@@ -712,56 +736,113 @@ void ItemGridState::InitSprites() {
 
 ItemSelectState::ItemSelectState() {
 
- refill=0;prompt=0;fadeAlpha=0;slotIndex=0;phaseFrames=0;phase=PHASE_IDLE;doneFlag=0;shownFlag=0;
- for(int i=0;i<9;i++)groups[i]=0;
- for(int i=0;i<66;i++)itemSprites[i]=-1;
- for(int i=0;i<5;i++)sprites[i]=-1;
- slots[0].item=-1;slots[1].item=-1;slots[2].item=-1;
- PreloadResource(RES_ITEMSEL_PANEL);PreloadResource(RES_HEAD_MARIO);PreloadResource(RES_ITEMSEL_OWN_ITEMS);PreloadResource(RES_ITEMSEL_BAR);
- ResCtrl res;
- res.resId=RES_ITEMSEL_PANEL;res.flag=1;res.x=322.0f;res.y=290.0f;res.z=1.0f;
- sprites[0]=res.CreateHandle(5);
+    refill = 0;
+    prompt = 0;
+    fadeAlpha = 0;
+    slotIndex = 0;
+    phaseFrames = 0;
+    phase = PHASE_IDLE;
+    doneFlag = 0;
+    shownFlag = 0;
+    for (int i = 0; i < 9; i++) groups[i] = 0;
+    for (int i = 0; i < 66; i++) itemSprites[i] = -1;
+    for (int i = 0; i < 5; i++) sprites[i] = -1;
+    slots[0].item = -1;
+    slots[1].item = -1;
+    slots[2].item = -1;
+    PreloadResource(RES_ITEMSEL_PANEL);
+    PreloadResource(RES_HEAD_MARIO);
+    PreloadResource(RES_ITEMSEL_OWN_ITEMS);
+    PreloadResource(RES_ITEMSEL_BAR);
+    ResCtrl res;
+    res.resId = RES_ITEMSEL_PANEL;
+    res.flag = 1;
+    res.x = 322.0f;
+    res.y = 290.0f;
+    res.z = 1.0f;
+    sprites[0] = res.CreateHandle(5);
+    res.Clear();
+    res.resId = CharacterOrder(g_characterId) + RES_HEAD_MARIO;
+    res.flag = 1;
+    res.x = 532.0f;
+    res.y = 186.0f;
+    res.z = 1.0f;
+    sprites[1] = res.CreateHandle(6);
+    for (int i = 0; i < 5; i++) {
+        SpriteHandle_SetActiveFlag(sprites[i], 0);
+        SpriteHandle_RecomputeCull(sprites[i]);
+    }
+    prompt = new TextManager;
+    if (!isEnglishVersion())
+        prompt->SetTexture("アイテムを３つ選んで下さい");
+    else {
+        prompt->advance = -4.7f;
+        prompt->SetTexture("3 items will be selected");
+    }
+    prompt->font = 1;
+    prompt->SetPos(123.0f, 194.0f);
+    prompt->ApplyAlign();
+    prompt->color = 0xffffff00;
+    unsigned int *table;
+    float *ys;
+    PlayerData *player;
+    int row;
+    int col;
+    table = (unsigned int *)g_itemGridIds;
+    ys = (float *)choiceY;
+    player = &g_playerData;
+    for (row = 0; row < 6; row++, table += 10, ys++) {
+        for (col = 0; col < 11; col++) {
+            int idx = row * 11 + col;
+            long character = g_characterId;
+            unsigned int resource = RES_ITEM_TILE_UNKNOWN;
+            if (character < 0) character = 0;
+            if (character >= CHARA_COUNT) character = 0;
+            int index;
+            if (col >= 10)
+                index = ItemUnlock_Get(character, row);
+            else
+                index = table[col];
+            if (player->unlockFlags[index] == 1) resource = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player, index));
+            itemSprites[idx] = MakeCell(resource, ys);
+        }
+    }
  res.Clear();
- res.resId=CharacterOrder(g_characterId)+RES_HEAD_MARIO;res.flag=1;res.x=532.0f;res.y=186.0f;res.z=1.0f;
- sprites[1]=res.CreateHandle(6);
- for(int i=0;i<5;i++){SpriteHandle_SetActiveFlag(sprites[i],0);SpriteHandle_RecomputeCull(sprites[i]);}
- prompt=new TextManager;
- if(!isEnglishVersion())prompt->SetTexture("アイテムを３つ選んで下さい");
- else {prompt->advance=-4.7f;prompt->SetTexture("3 items will be selected");}
- prompt->font=1;
- prompt->SetPos(123.0f,194.0f);prompt->ApplyAlign();
- prompt->color=0xffffff00;
- unsigned int *table; float *ys; PlayerData *player; int row; int col;
- table=(unsigned int *)g_itemGridIds;
- ys=(float *)choiceY;
- player=&g_playerData;
- for(row=0;row<6;row++,table+=10,ys++) {
- for(col=0;col<11;col++){
-   int idx=row*11+col;
-   long character=g_characterId;
-   unsigned int resource=RES_ITEM_TILE_UNKNOWN;
-   if(character<0)character=0;if(character >= CHARA_COUNT)character=0;
-   int index;
-   if(col>=10)index=ItemUnlock_Get(character,row);else index=table[col];
-   if(player->unlockFlags[index]==1)resource=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,index));
-   itemSprites[idx]=MakeCell(resource,ys);
- }
- }
+ res.blendMode = 1;
+ res.blendSrc = 1;
+ res.blendDst = 1;
+ res.resId = RES_ITEMSEL_BAR;
+ res.flag = 1;
+ res.x = 320.0f;
+ res.y = 230.0f;
+ res.z = 1.0f;
+ res.scaleX = 1.1f;
+ res.scaleY = 1.0f;
+ sprites[3] = res.CreateHandle(6);
  res.Clear();
- res.blendMode=1;res.blendSrc=1;res.blendDst=1;
- res.resId=RES_ITEMSEL_BAR;res.flag=1;res.x=320.0f;res.y=230.0f;res.z=1.0f;
- res.scaleX=1.1f;res.scaleY=1.0f;
- sprites[3]=res.CreateHandle(6);
- res.Clear();
- res.resId=RES_ITEMSEL_OWN_ITEMS;res.flag=1;res.x=532.0f;res.y=207.0f;res.z=1.0f;
- sprites[2]=res.CreateHandle(6);
+ res.resId = RES_ITEMSEL_OWN_ITEMS;
+ res.flag = 1;
+ res.x = 532.0f;
+ res.y = 207.0f;
+ res.z = 1.0f;
+ sprites[2] = res.CreateHandle(6);
  {ResCtrl last;
- last.mode=2;last.width=640.0f;last.height=480.0f;last.flag=1;
- last.x=320.0f;last.y=240.0f;last.z=1.0f;
- last.colors[0]=0;last.colors[1]=0;last.colors[2]=0;last.colors[3]=0;
- sprites[4]=last.CreateHandle(6);
- SpriteHandle_SetActiveFlag(sprites[4],0);SpriteHandle_RecomputeCull(sprites[4]);
- refill=new RefillChoice;}
+     last.mode = 2;
+     last.width = 640.0f;
+     last.height = 480.0f;
+     last.flag = 1;
+     last.x = 320.0f;
+     last.y = 240.0f;
+     last.z = 1.0f;
+     last.colors[0] = 0;
+     last.colors[1] = 0;
+     last.colors[2] = 0;
+     last.colors[3] = 0;
+     sprites[4] = last.CreateHandle(6);
+     SpriteHandle_SetActiveFlag(sprites[4], 0);
+     SpriteHandle_RecomputeCull(sprites[4]);
+     refill = new RefillChoice;
+ }
 }
 
 /* The slots are read through the pointer, so the first item is loaded again
@@ -771,19 +852,29 @@ static void StoreSelection(PlayerData *p, const ItemSelectState::Slot *s) {
 }
 
 ItemSelectState::~ItemSelectState() {
-    PlayerData *player=&g_playerData;
+    PlayerData *player = &g_playerData;
     StoreSelection(player, slots);
-    g_roundItemChoices[0]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[0].item);
-    g_roundItemChoices[1]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[1].item);
-    g_roundItemChoices[2]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[2].item);
-    if(refill) {delete refill;refill=0;}
-    if(prompt) {delete prompt;prompt=0;}
-    for(int i=0;i<9;i++) if(groups[i]) {delete groups[i];groups[i]=0;}
-    for(int i=0;i<66;i++) {
-        SpriteHandle_Destroy(itemSprites[i]);
-        ReleaseResource(Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,GridItem(g_itemGridIds,i%11,i/11))));
+    g_roundItemChoices[0] = PlayerData_ResolveUnlockedIdByIndex(&g_playerData, slots[0].item);
+    g_roundItemChoices[1] = PlayerData_ResolveUnlockedIdByIndex(&g_playerData, slots[1].item);
+    g_roundItemChoices[2] = PlayerData_ResolveUnlockedIdByIndex(&g_playerData, slots[2].item);
+    if (refill) {
+        delete refill;
+        refill = 0;
     }
-    for(int i=0;i<5;i++) SpriteHandle_Destroy(sprites[i]);
+    if (prompt) {
+        delete prompt;
+        prompt = 0;
+    }
+    for (int i = 0; i < 9; i++)
+        if (groups[i]) {
+            delete groups[i];
+            groups[i] = 0;
+        }
+    for (int i = 0; i < 66; i++) {
+        SpriteHandle_Destroy(itemSprites[i]);
+        ReleaseResource(Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, i % 11, i / 11))));
+    }
+    for (int i = 0; i < 5; i++) SpriteHandle_Destroy(sprites[i]);
     ReleaseResource(RES_ITEMSEL_PANEL);ReleaseResource(RES_HEAD_MARIO);ReleaseResource(RES_ITEMSEL_OWN_ITEMS);ReleaseResource(RES_ITEMSEL_BAR);
 }
 

@@ -614,7 +614,7 @@ inline BlackShell::~BlackShell() {
  * The coins' Draw comes in front of clCGameKP::DrawRace in the tables: see
  * clCGameKP::DrawDefeat at the end of the file (ASSUMED, dropped by the
  * linker). No order file is needed. */
-void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
+void clCGameKP::InitFields() {
     cmd = 0;
     driver = 0;
     visual = 0;
@@ -658,7 +658,7 @@ void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
  * mechanical Bowser when the player is Bowser), the fire breath on the
  * fire animation's flame joint, and random table positions from the clock
  * for the wait and the attack choice. */
-inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
+inline BossKoopa::BossKoopa(int waitMin, int waitMax) {
 
     for (int i = 0; i < 4; i++) {
         anims[i] = 0;
@@ -703,7 +703,7 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC
 /* Loads the ending scene, Bowser (the mecha one when the player is
  * Bowser), the koopadead effect and the camera, and finds the lava, sky dome,
  * cloud and lava-flow joints it animates. */
-inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
+inline DefeatDemo::DefeatDemo() {
 
     body = 0;
     hand = 0;
@@ -795,7 +795,7 @@ clCGameKP::clCGameKP() {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
 }
 
-clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
+clCGameKP::~clCGameKP() {
     delete particles;
     DestroyRumbleController();
     RaceSound_Destroy();
@@ -828,7 +828,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
 /* The black shell: held in the hand it fades in over 60 frames, dropping
  * it sinks 0.2 a frame, rolling it runs UpdateRolling, and after a hit or
  * when knocked out of the hand it fades over 30 frames and is gone. */
-inline void BlackShell::Update() { /* 0x8012F45C size:0x458 */
+inline void BlackShell::Update() {
     if (state == BlackShell::SHELL_NONE) {
         return;
     }
@@ -876,7 +876,7 @@ inline void BlackShell::Update() { /* 0x8012F45C size:0x458 */
  * (half alpha during the cooldown, which starts once the breath's
  * direction holds still). Every flame drifts along its velocity, rising
  * a little more each frame, grows, and dies after 64 frames. */
-inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
+inline void KoopaFireball::Update() {
     float(*mtx)[4];
     float m[3][4];
     Vec d;
@@ -952,7 +952,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
  * and answers with the revenge attack, whose animation runs back and
  * forward again. The fireball is live, with SE_KOOPA_FLAME, from frame 60
  * to 150 of an attack. KOOPA_STOPPED freezes him. */
-inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
+inline void BossKoopa::UpdateAnim() {
     float r;
     float t;
 
@@ -1062,7 +1062,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
  * (not when the player is Bowser), the scene, body, hand and effect
  * animations at the frame, the lava scrolling and the sky turning as in
  * the race, and the flash from frame 192 to 230. */
-inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
+inline void DefeatDemo::Update() {
     float s;
 
     if (first == 1) {
@@ -1127,7 +1127,7 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
  * coins by the pieces knocked off, the result overlay, and the defeat demo
  * after a win. Returns TransitionToResult() once the overlay is done, else
  * FLOWJUMP_STAY. */
-int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
+int clCGameKP::Update() {
     ItemEffectBus *bus;
     BlackShell *ss;
     Vec pos;
@@ -1501,7 +1501,7 @@ static inline void FlushWithEffects() {
 
 /* The race, the defeat demo after a win, or the course with the kart
  * after a loss, then the HUD and the fade. */
-void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
+void clCGameKP::Draw() {
     DefeatDemo *demo;
 
     if (active == 0) {
@@ -1539,7 +1539,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
 
 /* The race scene: course, kart, Lakitu, castle pieces, particles, the
  * black shell, items, Bowser and the effects, then the iris and shake. */
-void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
+void clCGameKP::DrawRace() {
     if (scene->Ready() == 1) {
         Scene_BeginDraw(scene);
         visual->DispatchEffectRenderByState();

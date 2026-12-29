@@ -37,20 +37,28 @@ struct clResult : clJobRunner {
     clSceneInterface *scene;
     CreditHud *display;
     clResult() {
-        mode=0; scene=0;
-        display=new CreditHud(0);
+        mode = 0;
+        scene = 0;
+        display = new CreditHud(0);
         CupRoundTable::GetInstance(); CardSession_Reset();
         g_playerData.SetLastCharacter(g_characterId);
         g_playerData.SetLastKart(g_kartVariant);
         (RoundResult_GetInstance())->UpdateShowResult();
-        g_continueChosen=0; g_continueAfterGpClear=0; g_continueAsBattleGuest=0;
-        if(g_gameMode==GAMEMODE_GP) mode=0; else if(g_gameMode==GAMEMODE_TA) mode=1; else mode=2;
-        int selected=mode;
-        if(!scene) switch(selected) {
-        case 0: scene=new clResultType00; break;
-        case 1: scene=new clResultType01; break;
-        case 2: scene=new clResultType02; break;
-        }
+        g_continueChosen = 0;
+        g_continueAfterGpClear = 0;
+        g_continueAsBattleGuest = 0;
+        if (g_gameMode == GAMEMODE_GP)
+            mode = 0;
+        else if (g_gameMode == GAMEMODE_TA)
+            mode = 1;
+        else
+            mode = 2;
+        int selected = mode;
+        if (!scene) switch (selected) {
+            case 0: scene = new clResultType00; break;
+            case 1: scene = new clResultType01; break;
+            case 2: scene = new clResultType02; break;
+            }
     }
 };
 
