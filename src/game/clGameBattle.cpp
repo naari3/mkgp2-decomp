@@ -744,10 +744,10 @@ int clGameBattle::Update()
     int n = SyncSlot_GetRecv()->choice.bytes.phase;
     if (n != g_vsSyncPhase) {
         g_vsSyncPhase = n;
-        if (n == 3) {
+        if (n == LINKPHASE_RACE) {
             RaceSound_StartRace();
         }
-        if (n == 4) {
+        if (n == LINKPHASE_FINAL_LAP) {
             RaceSound_OnFinalLap();
         }
     }
@@ -877,8 +877,8 @@ int clGameBattle::Update()
         if (g_isCommHost == 1) {
             slot->rouletteResult = g_itemSelects[i]->result;
         }
-        if (send != 0 && send->choice.bytes.phase < 4 && g_carObjects[i]->GetDriver()->lap == 1) {
-            send->choice.bytes.phase = 4;
+        if (send != 0 && send->choice.bytes.phase < LINKPHASE_FINAL_LAP && g_carObjects[i]->GetDriver()->lap == 1) {
+            send->choice.bytes.phase = LINKPHASE_FINAL_LAP;
         }
     }
 

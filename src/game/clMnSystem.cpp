@@ -468,7 +468,7 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new c
     }
     fade->Set(0xFF, 0, 0xF);
     if (SyncSlot_GetHostSend() != 0) {
-        SyncSlot_GetHostSend()->choice.bytes.phase = 1;
+        SyncSlot_GetHostSend()->choice.bytes.phase = LINKPHASE_MENU;
     }
     bgmStarted = false;
     list->AddInitialTask();
@@ -546,7 +546,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
 
 void clMnSystem01Battle::Update() {
     if (!bgmStarted) {
-        if (SyncSlot_GetRecv()->choice.bytes.phase == 1) {
+        if (SyncSlot_GetRecv()->choice.bytes.phase == LINKPHASE_MENU) {
             ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
             clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
             bgmStarted = true;

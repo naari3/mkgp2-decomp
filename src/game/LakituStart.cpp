@@ -138,7 +138,7 @@ unsigned char LakituStart::UpdateCountdown() {
         released = 1.0f;
         SetRaceStartFlag(1);
         if (SyncSlot_GetHostSend()) {
-            SyncSlot_GetHostSend()->choice.bytes.phase = 3;
+            SyncSlot_GetHostSend()->choice.bytes.phase = LINKPHASE_RACE;
         } else {
             RaceSound_StartRace();
         }

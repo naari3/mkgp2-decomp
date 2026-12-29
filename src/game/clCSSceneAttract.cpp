@@ -4024,7 +4024,7 @@ void clCSSceneAttract::Update() {
                 if (e->kind >= ATTRACT_KINDS) {
                     break;
                 }
-                if (e->kind == 6) {
+                if (e->kind == ATTRACT_TITLE_C) {
                     if (scene != 0) {
                         GXDrawDone();
                         scene->Release();

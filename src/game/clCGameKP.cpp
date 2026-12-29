@@ -328,7 +328,7 @@ inline void KoopaFireball::Draw() {
 }
 
 inline void BossKoopa::Draw() {
-    if (state >= 4) {
+    if (state >= KOOPA_STOPPED) {
         return;
     }
     anims[state]->RenderJObjTree(7);
