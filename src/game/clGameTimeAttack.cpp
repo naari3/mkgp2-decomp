@@ -459,6 +459,17 @@ clGameTimeAttack::~clGameTimeAttack()
     SetCourseScene3D(0);
 }
 
+/* Lights or clears the blue and red lamps. */
+static void SetLamps(int on) {
+    if (on) {
+        StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
+        StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
+    } else {
+        StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
+        StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
+    }
+}
+
 /* A frame of the time trial: drives the player's kart from the pedals and
  * wheel (below 150cc the kart accelerates by itself after 4 seconds
  * without either pedal), uses a dash mushroom on the item button while any
@@ -575,18 +586,14 @@ int clGameTimeAttack::Update()
     if (g_taItemUseCooldown != 0) {
         if (--g_taItemUseCooldown == 0) {
             if (g_taBoostItemsLeft != 0) {
-                StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
-                StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
+                SetLamps(1);
             } else {
-                StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
-                StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
+                SetLamps(0);
             }
         } else if (!(g_taItemUseCooldown & 1)) {
-            StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
-            StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
+            SetLamps(1);
         } else {
-            StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
-            StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
+            SetLamps(0);
         }
     }
     if (!g_taFirstFrameDone) g_taFirstFrameDone = 1;
