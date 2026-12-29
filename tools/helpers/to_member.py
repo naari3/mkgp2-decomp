@@ -106,8 +106,9 @@ def main():
                 rest = s[m.end():end - 1]
                 ret = m.group(2).strip()
                 spec = m.group(1)
-                header = '%s%s %s::%s(%s)' % ('inline ' if 'inline' in spec else '', ret, cls, new, rest.strip())
-                decls[(cls, new)] = '%s %s(%s);' % (ret, new, rest.strip())
+                header = '%s%s %s::%s(%s)' % ('inline ' if 'inline' in spec else '', ret, cls, new, ' '.join(rest.split()))
+                decl = '%s %s(%s);' % (ret, new, ' '.join(rest.split()))
+                decls[(cls, new)] = re.sub(r'\* (?=\w)', '*', decl, count=1) if ret.endswith('*') else decl
                 bstart = s.index('{', end)
                 depth = 0
                 i = bstart
@@ -121,7 +122,7 @@ def main():
                     i += 1
                 body = s[bstart:i + 1]
                 body = re.sub(r'(?<![\w.>])%s\b' % re.escape(param), 'this', body)
-                code = re.sub(r'this->\w+', '', body)
+                code = rest + ' ' + re.sub(r'this->\w+', '', body)  # parameters shadow fields too
                 for x in set(re.findall(r'this->(\w+)', body)):
                     if not re.search(r'(?<![\w>.])%s\b' % x, code):
                         body = re.sub(r'this->%s\b' % x, x, body)
