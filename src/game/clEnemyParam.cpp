@@ -3902,6 +3902,8 @@ static const AICourseTuning *CourseTuning_Get(void) {
     return 0;
 }
 
+/* This and the three below read the current course's tuning, 0 without
+ * one. */
 float clEnemyParam4Player::GetBoostBonus() {
     const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {

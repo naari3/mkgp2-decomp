@@ -393,6 +393,7 @@ void clEnemyThink::SetTargetSpeed(float min, float max) {
 
 void clEnemyThink::SetItemBoxHit(unsigned char v) { itemBoxHit = v; }
 
+/* Queues an item to receive: kept for 120 frames, used after a random wait. */
 void clEnemyThink::SetPendingItem(int item) {
     pendingItem = item;
     if (item != 0) {
@@ -401,6 +402,7 @@ void clEnemyThink::SetPendingItem(int item) {
     }
 }
 
+/* Aims the held item at target unless the drive has locked it. */
 void clEnemyThink::SetItemTarget(KartDriver *target) {
     if (item.get() != 0) {
         if (!drive->IsItemLocked()) {

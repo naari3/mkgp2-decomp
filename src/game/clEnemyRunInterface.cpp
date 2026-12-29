@@ -994,6 +994,7 @@ static void WrapHitDegrees(float &yaw)
     while (yaw < 0.0f) yaw += 360.0f;
 }
 
+/* yaw relative to heading, in degrees, wrapped. */
 static float RelativeHitYaw(float yaw, float heading)
 {
     yaw -= heading;
@@ -1003,6 +1004,8 @@ static float RelativeHitYaw(float yaw, float heading)
     return yaw;
 }
 
+/* Scales this frame's movement (position - previous) by scale and moves
+ * position to match. */
 static void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3c &previous, float scale)
 {
     movement = position;
@@ -1172,6 +1175,8 @@ void clEnemyRunInterface::TravelForward() {
 
 /* 0x801EC9AC..0x801ECA14 */
 extern "C" {
+/* Picks the kart's start dash, if any: its frames and its speed (the
+ * table's value divided by 60 three times). */
 void clEnemyRunInterface::PickStartDash() {
     float value;
     int id = EnemyStartDash_Pick(kartId);
