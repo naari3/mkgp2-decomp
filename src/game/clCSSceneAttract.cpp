@@ -2117,6 +2117,51 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
  * inline destructors and emits weak tables for it, which the linker drops
  * (zero-filled in place, as in the target); the delete in the constructors
  * asks for them. */
+/* Draws the logo, from 117, 154 to 493, 258. */
+static inline void Logo_DrawQuad(GXTexObj *texObj) {
+    GXLoadTexObj(texObj, GX_TEXMAP0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+    float left = 117.0f;
+    float top = 154.0f;
+    float right = 493.0f;
+    float bottom = 258.0f;
+    float u0 = 0.0f;
+    float u1 = 1.0f;
+    GXPosition2f32(left, top);
+    GXTexCoord2f32(u0, u0);
+    GXPosition2f32(right, top);
+    GXTexCoord2f32(u1, u0);
+    GXPosition2f32(right, bottom);
+    GXTexCoord2f32(u1, u1);
+    GXPosition2f32(left, bottom);
+    GXTexCoord2f32(u0, u1);
+}
+
+/* One texture, as it is, with the material's alpha. */
+static inline void Logo_SetTev() {
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    GXSetNumTevStages(1);
+    GXSetNumChans(1);
+    GXSetTevOp(GX_TEVSTAGE0, GX_DECAL);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
+}
+
+/* No depth test, alpha blending, the whole screen. */
+static inline void Logo_SetViewport() {
+    GXSetZMode(0, GX_ALWAYS, 1);
+    GXSetZCompLoc(0);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+    GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, -1.0f, 1.0f);
+    GXSetScissor(0, 0, 640, 480);
+}
+
 /* One frame of either logo page: fade in over 30 frames, hold to 90, fade
  * out over 28 and end at 120. */
 static inline void Logo_Step(int &state, float &t, unsigned char &alpha) {
@@ -2142,11 +2187,7 @@ inline void clCSPartsNintendo::Draw() {
 
     tex.Save();
     DrawColoredQuad(0xFF, 0xFF, 0xFF, 0xFF, 0.0f, 0.0f, 640.0f, 480.0f);
-    GXSetZMode(0, GX_ALWAYS, 1);
-    GXSetZCompLoc(0);
-    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
-    GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, -1.0f, 1.0f);
-    GXSetScissor(0, 0, 640, 480);
+    Logo_SetViewport();
     C_MTXOrtho(proj, -23.0f, 448.0f, 0.0f, 608.0f, -100.0f, 100.0f);
     GXSetProjection(proj, GX_ORTHOGRAPHIC);
     Vec eye = { 0.0f, 0.0f, 1.0f };
@@ -2155,37 +2196,11 @@ inline void clCSPartsNintendo::Draw() {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
     GXSetCurrentMtx(GX_PNMTX0);
-    GXSetNumTexGens(1);
-    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
-    GXSetNumTevStages(1);
-    GXSetNumChans(1);
-    GXSetTevOp(GX_TEVSTAGE0, GX_DECAL);
-    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
-    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
+    Logo_SetTev();
     GXColor color = { 0xFF, 0xFF, 0xFF, 0 };
     color.a = alpha;
     GXSetChanMatColor(GX_COLOR0A0, color);
-    GXLoadTexObj(&texObj, GX_TEXMAP0);
-    GXClearVtxDesc();
-    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
-    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
-    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    float left = 117.0f;
-    float top = 154.0f;
-    float right = 493.0f;
-    float bottom = 258.0f;
-    float u0 = 0.0f;
-    float u1 = 1.0f;
-    GXPosition2f32(left, top);
-    GXTexCoord2f32(u0, u0);
-    GXPosition2f32(right, top);
-    GXTexCoord2f32(u1, u0);
-    GXPosition2f32(right, bottom);
-    GXTexCoord2f32(u1, u1);
-    GXPosition2f32(left, bottom);
-    GXTexCoord2f32(u0, u1);
+    Logo_DrawQuad(&texObj);
     tex.Restore();
 }
 
@@ -2217,11 +2232,7 @@ inline void clCSPartsNamco::Draw() {
 
     tex.Save();
     DrawColoredQuad(0xFF, 0xFF, 0xFF, 0xFF, 0.0f, 0.0f, 640.0f, 480.0f);
-    GXSetZMode(0, GX_ALWAYS, 1);
-    GXSetZCompLoc(0);
-    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
-    GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, -1.0f, 1.0f);
-    GXSetScissor(0, 0, 640, 480);
+    Logo_SetViewport();
     C_MTXOrtho(proj, -23.0f, 448.0f, 0.0f, 608.0f, -100.0f, 100.0f);
     GXSetProjection(proj, GX_ORTHOGRAPHIC);
     Vec eye = { 0.0f, 0.0f, 1.0f };
@@ -2230,37 +2241,11 @@ inline void clCSPartsNamco::Draw() {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
     GXSetCurrentMtx(GX_PNMTX0);
-    GXSetNumTexGens(1);
-    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
-    GXSetNumTevStages(1);
-    GXSetNumChans(1);
-    GXSetTevOp(GX_TEVSTAGE0, GX_DECAL);
-    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
-    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
+    Logo_SetTev();
     GXColor color = { 0xFF, 0xFF, 0xFF, 0 };
     color.a = alpha;
     GXSetChanMatColor(GX_COLOR0A0, color);
-    GXLoadTexObj(&texObj, GX_TEXMAP0);
-    GXClearVtxDesc();
-    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
-    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
-    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    float left = 117.0f;
-    float top = 154.0f;
-    float right = 493.0f;
-    float bottom = 258.0f;
-    float u0 = 0.0f;
-    float u1 = 1.0f;
-    GXPosition2f32(left, top);
-    GXTexCoord2f32(u0, u0);
-    GXPosition2f32(right, top);
-    GXTexCoord2f32(u1, u0);
-    GXPosition2f32(right, bottom);
-    GXTexCoord2f32(u1, u1);
-    GXPosition2f32(left, bottom);
-    GXTexCoord2f32(u0, u1);
+    Logo_DrawQuad(&texObj);
     tex.Save();
 }
 
