@@ -111,7 +111,7 @@ const char *Item_GetDescription(int id, int variant) {
 /* Two entry points to ItemRes_LookupDatPathByKey: the item resource .dat
  * path for a key. The C one is what the item models (clCSModel) are loaded
  * from. */
-char *ItemRes_GetModelPathByKey(int key) { return (char *)ItemRes_LookupDatPathByKey(key); }
+const char *ItemRes_GetModelPathByKey(int key) { return ItemRes_LookupDatPathByKey(key); }
 
 const char *ItemRes_GetDatPathByKey(int key) { return ItemRes_LookupDatPathByKey(key); }
 

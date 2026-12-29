@@ -4,7 +4,7 @@
 struct TireSprite;
 void TireSprite_Load();
 void TireSprite_Release();
-void TireSprite_Queue(TireSprite *s);
+void TireSprite_Queue(void *arg);
 
 struct TireSprite {
     signed char cell; /* the picture in the 2x4 atlas: bit 0 right half, bit 1 row 2, bit 2 row 3 */

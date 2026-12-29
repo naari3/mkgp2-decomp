@@ -28,7 +28,7 @@ struct VfxSlot {
     /* 0x028 */ unsigned char pad_028[0x4];
     /* 0x02C */ float uvScroll[2];
     /* 0x034 */ float mtx[3][4];
-    /* 0x064 */ void (*draw) (struct VfxSlot *self);
+    /* 0x064 */ void (*draw)(void *arg);
     /* 0x068 */ void *drawArg;  /* passed to draw instead of the slot */
     /* 0x06C */ Vec fixedPos;
 

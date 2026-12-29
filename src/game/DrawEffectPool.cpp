@@ -124,7 +124,7 @@ static void TickDrawEffectPool() {
             g_drawEffectSlots[i].slot.TickAnim(g_drawEffectSlots[i].inView);
             if (g_drawEffectSlots[i].inView && g_drawEffectSlots[i].slot.draw != 0) {
                 if (g_drawEffectSlots[i].slot.drawArg != 0) {
-                    g_drawEffectSlots[i].slot.draw((VfxSlot *)g_drawEffectSlots[i].slot.drawArg);
+                    g_drawEffectSlots[i].slot.draw(g_drawEffectSlots[i].slot.drawArg);
                 } else {
                     g_drawEffectSlots[i].slot.draw(&g_drawEffectSlots[i].slot);
                 }

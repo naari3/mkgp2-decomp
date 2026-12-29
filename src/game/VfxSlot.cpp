@@ -15,7 +15,7 @@
 #include "game/types/HSD_JObj.h"
 
 /* Defined below. */
-void VfxSlot_RegisterDraw(VfxSlot *self);
+void VfxSlot_RegisterDraw(void *arg);
 
 /* Bind a VFX slot to a model resource like VfxSlot::BindResource; with
  * noBillboard 0 (what every caller passes) the model turns to face the camera
@@ -114,7 +114,8 @@ void VfxSlot_Render(VfxSlot *self) {
 
 /* Queue a visible VFX slot for sorted drawing at its model's (or the fixed)
  * position. Flag bits: 1 = no depth bias, 2 = hidden, 8 = fixed position. */
-void VfxSlot_RegisterDraw(VfxSlot *self) {
+void VfxSlot_RegisterDraw(void *arg) {
+    VfxSlot *self = (VfxSlot *)arg;
     Vec pos;
     int flags;
 

@@ -84,7 +84,8 @@ void TireSprite_Release() {
 
 void TireSprite_Draw(TireSprite *s);
 
-void TireSprite_Queue(TireSprite *s) {
+void TireSprite_Queue(void *arg) {
+    TireSprite *s = (TireSprite *)arg;
     if (s && s->visible && !(s->alpha <= 0.0f)) {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((DrawCallback)TireSprite_Draw, s, s->px, s->py - 1.0f, s->pz, 0.0f);
     }

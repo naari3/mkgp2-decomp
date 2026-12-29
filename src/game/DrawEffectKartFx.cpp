@@ -351,7 +351,7 @@ inline void DrawEffect::ChainLink(DrawEffect *prev)
     }
 }
 
-extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
+extern void EffectVfx_KartChildAttached_RenderHook(void *arg);
 
 extern const float g_starAuraCharScales[];
 
@@ -394,7 +394,7 @@ inline void VfxSlot::RenderIfUnmasked() {
     }
 }
 
-void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
+void EffectVfx_KartChildAttached_RenderHook(void *arg);
 
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self)
 {
@@ -405,8 +405,9 @@ void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self)
 
 /* Draw hook of a VfxSlot attached to a kart child: queue it for sorted
  * drawing unless it is hidden. */
-void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self)
+void EffectVfx_KartChildAttached_RenderHook(void *arg)
 {
+    VfxSlot *self = (VfxSlot *)arg;
     if (!self->slot) return;
     if (!self->visible) return;
     self->RenderIfUnmasked();
@@ -1262,7 +1263,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
         if (c->tireMark.place == 5) {
             self->slot.flags++;
         }
-        self->slot.draw = (void (*)(VfxSlot *))TireSprite_Queue;
+        self->slot.draw = TireSprite_Queue;
         self->slot.alpha = 0.8f;
         self->slot.visible = 0;
         c->tireMark.drawn = 0;

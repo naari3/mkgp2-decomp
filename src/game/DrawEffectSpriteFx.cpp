@@ -289,17 +289,17 @@ float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never s
 /* Defined below. */
 void Effect_DebrisArray_DrawForward(DrawEffect *);
 void PompInkDrip_Render(void *arg);
-void PompInkDrip_AddDraw(VfxSlot *self);
+void PompInkDrip_AddDraw(void *arg);
 void Effect_PompSquash_Update(DrawEffect *self);
 void Effect_InkTip_Update(DrawEffect *self);
 void Item_OjamaScreen_Render(ItemObject *self);
-void Item_OjamaScreen_AddDraw(ItemObject *self);
+void Item_OjamaScreen_AddDraw(void *arg);
 void Effect_OjamaFrameBoard_Draw(DrawEffect *self);
-void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self);
-void Effect_ParticleBurst_DrawCb(DrawEffect *self);
+void Effect_OjamaFrameBoard_DrawCb(void *arg);
+void Effect_ParticleBurst_DrawCb(void *arg);
 void Effect_ParticleBurst_Update(DrawEffect *self);
 void Item_RisingTextSprite_Update(ItemObject *self);
-void Effect_DebrisArray_DrawCb(DrawEffect *self);
+void Effect_DebrisArray_DrawCb(void *arg);
 
 /* Effect_DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako
  * spawns it where the box breaks, at its position and velocity. A
@@ -310,7 +310,7 @@ void Effect_DebrisArray_Update(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->work.responder = new DebrisResponder(self->pos, self->vel);
-        self->slot.draw = reinterpret_cast<void (*)(VfxSlot *)>(Effect_DebrisArray_DrawCb);
+        self->slot.draw = Effect_DebrisArray_DrawCb;
         self->slot.drawArg = self;
         ++self->state;
         /* fall through */
@@ -327,7 +327,8 @@ void Effect_DebrisArray_Update(DrawEffect *self)
     }
 }
 
-void Effect_DebrisArray_DrawCb(DrawEffect *self) {
+void Effect_DebrisArray_DrawCb(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((DrawCallback)Effect_DebrisArray_DrawForward, self, self->pos.x,
                                            self->pos.y, self->pos.z, 0.0f);
 }
@@ -435,7 +436,7 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
             }
             self->work.particles[i].dead = 0;
         }
-        self->slot.draw = (void (*)(VfxSlot *))Effect_ParticleBurst_DrawCb;
+        self->slot.draw = Effect_ParticleBurst_DrawCb;
         self->slot.drawArg = self;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -476,11 +477,11 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
     }
 }
 
-void Effect_ParticleBurst_DrawCb(DrawEffect *self) {
+void Effect_ParticleBurst_DrawCb(void *arg) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias((DrawCallback)Effect_ParticleBurst_Draw,
-                                                                     self, p.x, p.y, p.z, 0.0f);
+                                                                     arg, p.x, p.y, p.z, 0.0f);
 }
 
 /* Draws the burst's pieces as coloured, turning quads in screen space. */
@@ -533,7 +534,7 @@ void Effect_ParticleBurst_Draw(DrawEffect *self) {
  * (Item_Tick_Magnet.cpp), 0x800B3C8C..0x800B4164: a DrawEffect entry whose
  * work area is a MagnetRingWork (DrawEffect::ring). */
 void Effect_MagnetRing_Draw(DrawEffect *self);
-void Effect_MagnetRing_DrawCb(DrawEffect *self);
+void Effect_MagnetRing_DrawCb(void *arg);
 
 /* The ring's per-frame callback. On the first frame it spawns the two
  * magnet effects (FXMODEL_MAGNET_GLOW and FXMODEL_MAGNET_RING, hidden; Draw
@@ -549,7 +550,7 @@ void Effect_MagnetRing_Update(DrawEffect *self) {
         self->ring.slotA->slot.visible = 0;
         self->ring.slotB->slot.visible = 0;
         self->ring.masterPhase = 0.0f;
-        self->slot.draw = (void (*)(VfxSlot *))Effect_MagnetRing_DrawCb;
+        self->slot.draw = Effect_MagnetRing_DrawCb;
         self->slot.drawArg = self;
         self->state++;
     }
@@ -598,7 +599,8 @@ void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
 
 /* Queues Effect_MagnetRing_Draw with the draw manager, sorted at the ring's
  * position one unit toward the camera. */
-void Effect_MagnetRing_DrawCb(DrawEffect *self) {
+void Effect_MagnetRing_DrawCb(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     Vec pos;
     Vec toCamera;
 
@@ -690,7 +692,7 @@ static void NameSprites_Select(int *ids, KartDriver *driver) {
 void Effect_OjamaFrameBoard_Update(DrawEffect *self) {
     if (!self->state) {
         NameSprites_Select(&self->work.handle[0], self->work.driver);
-        self->slot.draw = (void (*)(VfxSlot *))Effect_OjamaFrameBoard_DrawCb;
+        self->slot.draw = Effect_OjamaFrameBoard_DrawCb;
         self->slot.drawArg = self;
         self->state++;
     }
@@ -706,7 +708,8 @@ void Effect_OjamaFrameBoard_Update(DrawEffect *self) {
     }
 }
 
-void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self) {
+void Effect_OjamaFrameBoard_DrawCb(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     Vec at;
     Vec dir;
 
@@ -847,7 +850,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN: {
         self->sprite.Init(ITEMMODEL_IT_W_01_OJAMA);
         self->sprite.flags = SPRITE_ALWAYS_VISIBLE;
-        self->draw = (void (*)(void *))Item_OjamaScreen_AddDraw;
+        self->draw = Item_OjamaScreen_AddDraw;
         self->drawArg = self;
         NameSprites_Select(c->names, c->thrower);
         c->timer = 600;
@@ -989,11 +992,11 @@ void Item_OjamaScreen_Update(ItemObject *self) {
 
 /* Queue Item_OjamaScreen_Render in the sorted draw list at the
  * camera-transformed anchor (same shape as PompInkDrip_AddDraw). */
-void Item_OjamaScreen_AddDraw(ItemObject *self) {
+void Item_OjamaScreen_AddDraw(void *arg) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(
-        (DrawCallback)Item_OjamaScreen_Render, self, p.x, p.y, p.z, 0.0f);
+        (DrawCallback)Item_OjamaScreen_Render, arg, p.x, p.y, p.z, 0.0f);
 }
 
 /* Draws Item_OjamaScreen_Update's three carrots. The models are placed at
@@ -1281,10 +1284,10 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
     }
 }
 
-void PompInkDrip_AddDraw(VfxSlot *self) {
+void PompInkDrip_AddDraw(void *arg) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(PompInkDrip_Render, self, p.x, p.y,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(PompInkDrip_Render, arg, p.x, p.y,
                                                                      p.z, 0.0f);
 }
 
