@@ -14,13 +14,15 @@
 #include "game/clNormal3D.h"
 #include "game/types/clMRAirShip.h"
 
+static inline void Midpoint(Vec &out, Vec &a, Vec &b) {
+    out.x = 0.5f * (a.x + b.x);
+    out.y = 0.5f * (a.y + b.y);
+    out.z = 0.5f * (a.z + b.z);
+}
+
 inline void AirShipPathState::BlendEnds() {
-    control[0].x = 0.5f * (control[0].x + control[1].x);
-    control[0].y = 0.5f * (control[0].y + control[1].y);
-    control[0].z = 0.5f * (control[0].z + control[1].z);
-    control[2].x = 0.5f * (control[1].x + control[2].x);
-    control[2].y = 0.5f * (control[1].y + control[2].y);
-    control[2].z = 0.5f * (control[1].z + control[2].z);
+    Midpoint(control[0], control[0], control[1]);
+    Midpoint(control[2], control[1], control[2]);
 }
 
 struct AirShipPathDef {
