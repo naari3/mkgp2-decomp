@@ -132,6 +132,10 @@ static void* FirstAnimation(void** list)
     return list[0];
 }
 
+/* Loads model `slot` of the archive's scene_data: as a model with its
+ * render setup (construct 1, translucent pass off) or as a bare joint
+ * tree, then the flat joint table (hangs if the count disagrees) and
+ * whether the row has any animation. 0 when already loaded or missing. */
 int clNormal3D::Load(const char* path, int slot, unsigned char construct)
 {
     AnimRow** rows;
@@ -169,6 +173,8 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
     return 1;
 }
 
+/* Hands the bound joint its matrix (the set one, else the animation's);
+ * with neither and no animation, refreshes the tree's matrices. */
 int clNormal3D::DriveAnimMatrix()
 {
     ScopedTimer timer(METRIC_YOKOME);
@@ -438,6 +444,10 @@ inline void clNormal3D::SaveRotations() {
     }
 }
 
+/* Plays the animation at `speed` for a model whose rotations are blended
+ * as quaternions: the rest rotations are saved the first time and restored
+ * before each step, the row (this model's or `source`'s) is attached at
+ * `frame` and animated, and the angles become quaternions after. */
 int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
 {
     if (!root) return 0;
