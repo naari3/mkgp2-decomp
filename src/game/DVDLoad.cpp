@@ -99,6 +99,13 @@ inline void Archive::Relocate() {
     }
 }
 
+/* Loads an HSD archive in pieces: the 0x20-byte header (its file size must
+ * match the disc's), the data, the relocation, public and extern tables and
+ * the symbol names, each in its own 32-byte-rounded allocation, then a copy
+ * of the path, and relocates the data. g_dvdLoadCallback hears steps 0 and
+ * 1, 2..7 from the reads, and 8 at the end. Any failure frees what was
+ * loaded and returns 0 (a file that will not open returns 0 and leaks the
+ * header block). */
 Archive *DVDLoad_OpenAllocReadRelocSync(const char *path)
 {
     Archive *archive;
