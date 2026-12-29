@@ -37,15 +37,7 @@
 #include "game/DrawEffectFreeInline.h"
 
 extern unsigned char g_bananaTripleModelIndex[6];
-extern const char g_bananaHitJointName[];
 
-/* .rodata 0x8032EFF0..0x8032F440: after the shared speed table, the held
- * banana render offsets. */
-static const Vec sHeldOffset = { -1.5f, 2.0f, 0.0f };
-static const Vec sHeldRotation = { 0.0f, DEG_TO_RAD(-100.0f), DEG_TO_RAD(-100.0f) };
-static const Vec sJumboBananaHeldOffset = { -2.0f, 1.0f, 0.0f };
-static const Vec sJumboBananaHeldRotation = { DEG_TO_RAD(-135.0f), 0.0f, DEG_TO_RAD(-90.0f) };
-const char g_bananaHitJointName[] = "it_a_01_banana_banana_atari_joint";
 /* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
 unsigned char g_bananaTripleModelIndex[] = { /* by variant */
     ITEMMODEL_IT_A_01_BANANA,
@@ -168,7 +160,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
     }
     item->sprite.TickAnim();
     if (item->kind == ITEM_GOLD_BANANA) {
-        JointByName_GetWorldPosition(&position, &item->sprite, g_bananaHitJointName);
+        JointByName_GetWorldPosition(&position, &item->sprite, "it_a_01_banana_banana_atari_joint");
         /* This dispatcher consumes the visibility flag as a signed byte. */
         if (item->sprite.animated) {
             state->chained->SparkSpray_PlaceChildren(position, 1.5f * item->scale, item->sprite.alpha);
@@ -239,9 +231,13 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             /* fallthrough */
         case ITEM_STEP_RUN:
             if (self->kind != ITEM_JUMBO_BANANA) {
-                self->HoldInHandEuler(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 1.7f);
+                Vec offset = { -1.5f, 2.0f, 0.0f };
+                Vec rotation = { 0.0f, DEG_TO_RAD(-100.0f), DEG_TO_RAD(-100.0f) };
+                self->HoldInHandEuler(offset, rotation, ITEMHOLD_FADE_IN, 1.7f);
             } else {
-                self->HoldInHandEuler(sJumboBananaHeldOffset, sJumboBananaHeldRotation, ITEMHOLD_FADE_IN, 3.5f);
+                Vec offset = { -2.0f, 1.0f, 0.0f };
+                Vec rotation = { DEG_TO_RAD(-135.0f), 0.0f, DEG_TO_RAD(-90.0f) };
+                self->HoldInHandEuler(offset, rotation, ITEMHOLD_FADE_IN, 3.5f);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
