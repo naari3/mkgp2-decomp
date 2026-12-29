@@ -84,7 +84,7 @@ const int kCountdownDigitResIds[10] = {
     RES_SEL_TIMER_DIGIT_0 + 4, RES_SEL_TIMER_DIGIT_0 + 5, RES_SEL_TIMER_DIGIT_0 + 6, RES_SEL_TIMER_DIGIT_0 + 7,
     RES_SEL_TIMER_DIGIT_0 + 8, RES_SEL_TIMER_DIGIT_0 + 9
 };
-const float kCountdownDigitOffsets[2][2] = {
+const Vec2 kCountdownDigitOffsets[2] = {
     { -16.0f, 2.0f },
     { 14.0f, 2.0f }
 };
@@ -652,8 +652,8 @@ void clMnTimeNumSpr::Update() {
     ctrl.Clear();
     ctrl.resId = kCountdownDigitResIds[d];
     {
-        float px = kCountdownDigitOffsets[0][0] * s + x;
-        float py = kCountdownDigitOffsets[0][1] * s + y;
+        float px = kCountdownDigitOffsets[0].x * s + x;
+        float py = kCountdownDigitOffsets[0].y * s + y;
         ctrl.Show(px, py, 1.0f);
     }
     ctrl.SetScale(s);
@@ -663,8 +663,8 @@ void clMnTimeNumSpr::Update() {
     ctrl.Clear();
     ctrl.resId = kCountdownDigitResIds[d];
     {
-        float px = kCountdownDigitOffsets[1][0] * s + x;
-        float py = kCountdownDigitOffsets[1][1] * s + y;
+        float px = kCountdownDigitOffsets[1].x * s + x;
+        float py = kCountdownDigitOffsets[1].y * s + y;
         ctrl.Show(px, py, 1.0f);
     }
     ctrl.SetScale(s);

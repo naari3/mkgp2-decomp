@@ -119,9 +119,17 @@ static inline const short RankingScreenAnim(int screen, int index) {
 static const short rankingLabels[24] = { 3122, 3123, 3132, 3126, 3134, 3131, 3133, 3127, 3124, 3130, 3128, 3125, 3129, 0, 3135, 3136, 3137, 3138, 3139, 3140, 3141, 3142, 3143, 3144 };
 static const short rankingResources[15] = { 0xC49, 0xC4A, 0xC4B, 0xC4C, 0xC51, 0xC52, 0xC53, 0xC54, 0xC59, 0xC5A, 0xC5B, 0xC5C, 0xC5E, 0xC61, 0xC62 };
 
+/* By cup and round length: [(cup - 1) * 2 + long round]. Indexing it as
+ * [8][2] instead changes the code. */
 static const float rankingMirrorX[16] = {
-    450.0f, 440.0f, 445.0f, 440.0f, 450.0f, 445.0f, 450.0f, 450.0f,
-    450.0f, 450.0f, 470.0f, 470.0f, 450.0f, 450.0f, 450.0f, 470.0f
+    450.0f, 440.0f, /* cup 1 */
+    445.0f, 440.0f, /* cup 2 */
+    450.0f, 445.0f, /* cup 3 */
+    450.0f, 450.0f, /* cup 4 */
+    450.0f, 450.0f, /* cup 5 */
+    470.0f, 470.0f, /* cup 6 */
+    450.0f, 450.0f, /* cup 7 */
+    450.0f, 470.0f, /* cup 8 */
 };
 
 static inline const char *RankingCharacterName(int character) {

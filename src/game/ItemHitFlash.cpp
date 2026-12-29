@@ -6,7 +6,7 @@
  * burst (FXMODEL_GREEN_HIT, FXMODEL_RED_HIT, FXMODEL_BIO_HIT) with a
  * FXMODEL_GRAY_HIT puff, role 1 the FXMODEL_BELT_HIT rings, role 2 the
  * FXMODEL_SPARK_WHITE sparks. Each part scales and fades along its
- * hitFlashKeys row: three (time, scale, alpha) keys, delayed by
+ * hitFlashKeys row: three keys of time, scale and alpha, delayed by
  * hitFlashDelay. */
 #include "game/types/DrawEffect.h"
 #include "game/DrawEffectSlotInline.h"
@@ -21,7 +21,14 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemHitFlash.h"
 
-static const float hitFlashKeys[5][9] = {
+/* The three keys of a flash part: when each is reached (after keyOffset),
+ * and the scale and alpha there. */
+struct HitFlashKeys {
+    float time[3];
+    float scale[3];
+    float alpha[3];
+};
+static const HitFlashKeys hitFlashKeys[5] = {
     {1.0f, 5.0f, 7.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 5.0f, 8.0f, 0.5f, 1.2f, 1.2f, 1.0f, 1.0f, 0.0f},
     {1.0f, 6.0f, 10.0f, 0.3f, 0.96f, 1.5f, 1.0f, 1.0f, 0.0f},
@@ -111,15 +118,15 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     }
     {
         int k = hitFlashKeyIdx[BANK][ROLE][SLOT];
-        t0 = self->work.hitFlash.keyOffset + hitFlashKeys[k][0];
-        t1 = self->work.hitFlash.keyOffset + hitFlashKeys[k][1];
-        t2 = self->work.hitFlash.keyOffset + hitFlashKeys[k][2];
-        s0 = hitFlashKeys[k][3];
-        s1 = hitFlashKeys[k][4];
-        s2 = hitFlashKeys[k][5];
-        a0 = hitFlashKeys[k][6];
-        a1 = hitFlashKeys[k][7];
-        a2 = hitFlashKeys[k][8];
+        t0 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[0];
+        t1 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[1];
+        t2 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[2];
+        s0 = hitFlashKeys[k].scale[0];
+        s1 = hitFlashKeys[k].scale[1];
+        s2 = hitFlashKeys[k].scale[2];
+        a0 = hitFlashKeys[k].alpha[0];
+        a1 = hitFlashKeys[k].alpha[1];
+        a2 = hitFlashKeys[k].alpha[2];
     }
     if (phase < t0) {
         self->scale = 0.0f;
