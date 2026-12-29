@@ -1,3 +1,11 @@
+/* The kart effect controller, 0x800B510C..0x800C27D4: KartFx_Master_Update
+ * (one DRAWFX_KART effect per kart, KartFxState in its work) and the effects
+ * it spawns and drives: the dispatchers DrawEffect::Dispatch*Fx pick them by
+ * the dash state, landings, the terrain under the tyres (TerrainType), the
+ * item effect bus flags and the kart's state bits; each KartFx_X_Update /
+ * Effect_X_Update below is one effect's per-frame callback. The tables
+ * first: per-character scales (CHARA_* order) and the curves the effects
+ * read. */
 #include "game/types/RaceContextSlot.h"
 #include "game/MathLib.h"
 #include "game/types/KartFxState.h"
@@ -18,13 +26,85 @@
 #include "game/types/BazookaBlastCurve.h"
 #include "game/singleton.h"
 
-/* Shared effect parameter pool, addressed from one section base. */
 #include "game/speed_curves.h"
 #include "game/PCBCheck.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/VfxSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/clGame.h"
+#include "game/DrawEffectFollowFx.h"
+#include "game/Item.h"
+#include "game/DrawEffectPool.h"
+#include "game/types/math_fns.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/DrawEffectSmokeFx.h"
+#include "game/TransitionEffect.h"
+#include "game/TireSprite.h"
+#include "game/types/mtx_fns.h"
+#include "game/LUT_Trig.h"
+#include "game/cLNormal3DWrap.h"
+#include "game/SoundMgr_SE.h"
+#include "game/types/teSingleton.h"
+#include "game/clDrawManager.h"
+#include "game/DrawEffectKartFx.h"
+#include "game/types/SpriteSlot.h"
+
+/* The effect callbacks of this file, in the order they are first named. */
+void KartFx_Shield_Update(DrawEffect *self);
+void KartFx_Cream_Update(DrawEffect *self);
+void KartFx_KlaxonSpark_Update(DrawEffect *self);
+void KartFx_KlaxonNote_Update(DrawEffect *self);
+void KartFx_KlaxonWaveSpark_Update(DrawEffect *self);
+void KartFx_ElecSpark_Update(DrawEffect *self);
+void KartFx_Spin_Update(DrawEffect *self);
+void KartFx_ElecAura_Update(DrawEffect *self);
+void KartFx_Fire_Update(DrawEffect *self);
+void KartFx_SmokePieceSpawner_Update(DrawEffect *self);
+void KartFx_TireCrash_Update(DrawEffect *self);
+void KartFx_Star_Update(DrawEffect *self);
+void KartFx_KlaxonWave_Update(DrawEffect *self);
+void KartFx_KlaxonNoteSpawner_Update(DrawEffect *self);
+void KartFx_CreamSpawner_Update(DrawEffect *self);
+void KartFx_KartTint_Update(DrawEffect *self);
+void KartFx_Curse_Update(DrawEffect *self);
+void Effect_KakukakuSpawner_Update(DrawEffect *self);
+void Effect_CurseSmokeSpawner_Update(DrawEffect *self);
+void Effect_OilSplash_Update(DrawEffect *self);
+void Effect_GuruSwirl_Update(DrawEffect *self);
+void Effect_FreezeKart_Update(DrawEffect *self);
+void Effect_ItemSeal_Update(DrawEffect *self);
+void Effect_OnchiSound_Update(DrawEffect *self);
+void Effect_SmokePieceSpawner_Update(DrawEffect *self);
+void KartFx_TireMark_Update(DrawEffect *self);
+void KartFx_Smoke_Update(DrawEffect *self);
+void KartFx_SideWaterPair_Update(DrawEffect *self);
+void KartFx_WaterRingWake_Update(DrawEffect *self);
+void KartFx_MudOrWaterTip_Update(DrawEffect *self);
+void KartFx_Mud_Update(DrawEffect *self);
+void KartFx_GrassAhead_Update(DrawEffect *self);
+void KartFx_GrassBehind_Update(DrawEffect *self);
+void KartFx_DriftSpark_Update(DrawEffect *self);
+void KartFx_DriftGlow_Update(DrawEffect *self);
+void KartFx_DriftBlur_Update(DrawEffect *self);
+void KartFx_LandSmoke_Update(DrawEffect *self);
+void KartFx_WaterTip_Update(DrawEffect *self);
+void KartFx_WaterRing_Update(DrawEffect *self);
+void KartFx_TipFire_Update(DrawEffect *self);
+void KartFx_Tubu_Update(DrawEffect *self);
+void KartFx_BazookaBlast_Update(DrawEffect *self);
+void KartFx_Kyuusyuu_Update(DrawEffect *self);
+void Effect_RefreshBand_Update(DrawEffect *self);
+void Effect_Refresh_Update(DrawEffect *self);
+void Effect_RefreshSpawner_Update(DrawEffect *self);
+void Effect_MutekiStarVfxA_Update(DrawEffect *self);
+void Effect_MutekiStarVfxB_Update(DrawEffect *self);
+void Effect_ChangeSmoke_Update(DrawEffect *self);
+void Effect_CurseSmoke_Update(DrawEffect *self);
+void KartFx_KlaxonWaveNote_Update(DrawEffect *self);
+void KartFx_SmokePiece_Update(DrawEffect *self);
+void KartFx_DashLine_Update(DrawEffect *self);
+void KartFx_Swing_Update(DrawEffect *self);
+void KartFx_SideWater_Update(DrawEffect *self);
 
 const float g_starAuraCharScales[15] = {
     1.8f, /* CHARA_MARIO */
@@ -147,28 +227,7 @@ inline void KartFxState::ReleaseTrailGroup() {
     }
 }
 
-#include "game/DrawEffectFollowFx.h"
-
-#include "game/Item.h"
-
-#include "game/DrawEffectPool.h"
-
-#include "game/types/math_fns.h"
-
-extern void KartFx_Shield_Update(DrawEffect *self);
-
-
-#include "game/DrawEffectHitFx.h"
-
 inline void VfxSlot::SetPosV(Vec v) { SetPositionFromVec(v); }
-
-#include "game/DrawEffectSmokeFx.h"
-
-
-class clScreenEffect;
-
-#include "game/TransitionEffect.h"
-
 
 inline void DrawEffect::ResetShadow() {
     if (work.flags[1]) teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD,
@@ -182,24 +241,17 @@ static inline int DecayTo(float *value, float step, float minimum) {
     return 0;
 }
 
-
 inline int DrawEffect::Expired(float decay) {
     slot.alpha -= decay;
     if (slot.alpha < 0.0f) return 1;
     return 0;
 }
 
-extern void KartFx_Cream_Update(DrawEffect *self);
-
 static inline int Decay(float *value, float step) {
     *value -= step;
     if (*value < 0.0f) return 1;
     return 0;
 }
-
-extern void KartFx_KlaxonSpark_Update(DrawEffect *self);
-
-extern void KartFx_KlaxonNote_Update(DrawEffect *self);
 
 static inline void GrowToLimit(float *value, float step, float limit) {
     float maximum = limit;
@@ -208,52 +260,9 @@ static inline void GrowToLimit(float *value, float step, float limit) {
     if (maximum < *value) *value = maximum;
 }
 
-extern void KartFx_KlaxonWaveSpark_Update(DrawEffect *self);
-
-extern void KartFx_ElecSpark_Update(DrawEffect *self);
-
 typedef struct DispatchFlames { unsigned char side[2]; } DispatchFlames;
 
-extern void KartFx_Spin_Update(DrawEffect *self);
-
-extern void KartFx_ElecAura_Update(DrawEffect *self);
-
-extern void KartFx_Fire_Update(DrawEffect *self);
-
-extern void KartFx_SmokePieceSpawner_Update(DrawEffect *self);
-
-extern void KartFx_TireCrash_Update(DrawEffect *self);
-
-extern void KartFx_Star_Update(DrawEffect *self);
-
-extern void KartFx_KlaxonWave_Update(DrawEffect *self);
-
-extern void KartFx_KlaxonNoteSpawner_Update(DrawEffect *self);
-
-extern void KartFx_CreamSpawner_Update(DrawEffect *self);
-
-extern void KartFx_KartTint_Update(DrawEffect *self);
-
-extern void KartFx_Curse_Update(DrawEffect *self);
-
-extern void Effect_KakukakuSpawner_Update(DrawEffect *self);
-
-extern void Effect_CurseSmokeSpawner_Update(DrawEffect *self);
-
-extern void Effect_OilSplash_Update(DrawEffect *self);
-
-extern void Effect_GuruSwirl_Update(DrawEffect *self);
-
-extern void Effect_FreezeKart_Update(DrawEffect *self);
-
-extern void Effect_ItemSeal_Update(DrawEffect *self);
-
-extern void Effect_OnchiSound_Update(DrawEffect *self);
-
-extern void Effect_SmokePieceSpawner_Update(DrawEffect *self);
-
 typedef struct ShieldChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } ShieldChildCursor;
-
 
 /* The driver's character for the per-character trail, drift spark and
  * star aura effects, or -1: only for slots 0-3 driving an original kart
@@ -295,8 +304,6 @@ inline int DrawEffect::GetDoneFlag() {
     return slot.state;
 }
 
-/* rear-wheel joint table {2, 3} */
-
 /* Interpolates between keys i and i + 1 when t lies between them. */
 inline void FlameCurve::Segment(int i, float t, float *out) {
     const FlameCurve *c = this;
@@ -320,18 +327,8 @@ inline float FlameCurve::Evaluate(float t) {
     return height;
 }
 
-#include "game/TireSprite.h"
-
-struct Vec;
-
-#include "game/types/mtx_fns.h"
-
-
-void KartFx_TireMark_Update(DrawEffect *self);
-
 /* The chain reaches its children, kart and flags (type, variant, visibility
  * check, colour = flags[0..3]) through &self->target. */
-
 
 inline void DrawEffect::ChainBuildMatrix(float m[4][4])
 {
@@ -379,52 +376,11 @@ inline void DrawEffect::ChainLink(DrawEffect *prev)
     }
 }
 
-/* DrawEffect::DispatchTerrainFx: the kart effect controller (KartFxState)
- * spawns the smoke, tyre marks, boost spark, star and drift effects for
- * the terrain under the wheels (KartFxState::terrain). Aggregate resources remain external and are copied
- * once per loop iteration.
- */
-
-
-/* These adjacent symbols are copied into a three-byte local aggregate. */
-
-
-void KartFx_Smoke_Update(DrawEffect *);
-
-void KartFx_TireMark_Update(DrawEffect *);
-
-void KartFx_SideWaterPair_Update(DrawEffect *);
-
-void KartFx_WaterRingWake_Update(DrawEffect *);
-
-void KartFx_MudOrWaterTip_Update(DrawEffect *);
-
-void KartFx_Mud_Update(DrawEffect *);
-
-void KartFx_GrassAhead_Update(DrawEffect *);
-
-void KartFx_GrassBehind_Update(DrawEffect *);
-
-void KartFx_DriftSpark_Update(DrawEffect *);
-
-void KartFx_DriftGlow_Update(DrawEffect *);
-
-void KartFx_DriftBlur_Update(DrawEffect *);
-
-#include "game/LUT_Trig.h"
-
 typedef struct RingColor { float value[3]; } RingColor;
 
 typedef struct RingOrder { int value[8]; } RingOrder;
 
-void KartFx_LandSmoke_Update(DrawEffect *);
-
-void KartFx_WaterTip_Update(DrawEffect *);
-
-void KartFx_WaterRing_Update(DrawEffect *);
-
 extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
-
 
 extern const float g_starAuraCharScales[];
 
@@ -446,23 +402,8 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
 /* DrawEffect::DispatchDashFx: the flame tip, grain and bazooka blast
  * effects of the kart effect controller (KartFxState). The timer only enables the star variant; a zero timer does not clear it.
  */
-void KartFx_TipFire_Update(DrawEffect *);
-
-void KartFx_Tubu_Update(DrawEffect *);
-
-void KartFx_BazookaBlast_Update(DrawEffect *);
-
-
-#include "game/cLNormal3DWrap.h"
-#include "game/SoundMgr_SE.h"
-#include "game/types/teSingleton.h"
-class clDrawManager;
 
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
-
-#include "game/clDrawManager.h"
-#include "game/DrawEffectKartFx.h"
-#include "game/types/SpriteSlot.h"
 
 /* Queues the slot for sorted drawing at its position unless it is masked
  * (flag 2) or invisible. */
@@ -480,63 +421,6 @@ inline void VfxSlot::RenderIfUnmasked() {
     }
 }
 
-struct DrawEffect;
-struct DrawEffect;
-void KartFx_Kyuusyuu_Update(DrawEffect *self);
-void Effect_RefreshBand_Update(DrawEffect *self);
-void Effect_Refresh_Update(DrawEffect *self);
-void Effect_RefreshSpawner_Update(DrawEffect *self);
-void Effect_MutekiStarVfxA_Update(DrawEffect *self);
-void Effect_MutekiStarVfxB_Update(DrawEffect *self);
-void Effect_ChangeSmoke_Update(DrawEffect *self);
-void Effect_SmokePieceSpawner_Update(DrawEffect *self);
-void Effect_OnchiSound_Update(DrawEffect *self);
-void Effect_ItemSeal_Update(DrawEffect *self);
-void Effect_FreezeKart_Update(DrawEffect *self);
-void Effect_GuruSwirl_Update(DrawEffect *self);
-void Effect_OilSplash_Update(DrawEffect *self);
-void Effect_CurseSmoke_Update(DrawEffect *self);
-void Effect_CurseSmokeSpawner_Update(DrawEffect *self);
-void Effect_KakukakuSpawner_Update(DrawEffect *self);
-void KartFx_Curse_Update(DrawEffect *self);
-void KartFx_KartTint_Update(DrawEffect *self);
-void KartFx_Cream_Update(DrawEffect *self);
-void KartFx_CreamSpawner_Update(DrawEffect *self);
-void KartFx_KlaxonSpark_Update(DrawEffect *self);
-void KartFx_KlaxonNote_Update(DrawEffect *self);
-void KartFx_KlaxonNoteSpawner_Update(DrawEffect *self);
-void KartFx_KlaxonWaveSpark_Update(DrawEffect *self);
-void KartFx_KlaxonWaveNote_Update(DrawEffect *self);
-void KartFx_KlaxonWave_Update(DrawEffect *self);
-void KartFx_Star_Update(DrawEffect *self);
-void KartFx_TireCrash_Update(DrawEffect *self);
-void KartFx_SmokePiece_Update(DrawEffect *self);
-void KartFx_SmokePieceSpawner_Update(DrawEffect *self);
-void KartFx_Fire_Update(DrawEffect *self);
-void KartFx_ElecSpark_Update(DrawEffect *self);
-void KartFx_ElecAura_Update(DrawEffect *self);
-void KartFx_Spin_Update(DrawEffect *self);
-void KartFx_DashLine_Update(DrawEffect *self);
-void KartFx_Swing_Update(DrawEffect *self);
-void KartFx_Shield_Update(DrawEffect *self);
-void KartFx_DriftBlur_Update(DrawEffect *self);
-void KartFx_DriftGlow_Update(DrawEffect *self);
-void KartFx_DriftSpark_Update(DrawEffect *self);
-void KartFx_GrassBehind_Update(DrawEffect *self);
-void KartFx_GrassAhead_Update(DrawEffect *self);
-void KartFx_Mud_Update(DrawEffect *self);
-void KartFx_MudOrWaterTip_Update(DrawEffect *self);
-void KartFx_WaterRingWake_Update(DrawEffect *self);
-void KartFx_SideWater_Update(DrawEffect *self);
-void KartFx_SideWaterPair_Update(DrawEffect *self);
-void KartFx_TireMark_Update(DrawEffect *self);
-void KartFx_Smoke_Update(DrawEffect *self);
-void KartFx_WaterRing_Update(DrawEffect *self);
-void KartFx_WaterTip_Update(DrawEffect *self);
-void KartFx_LandSmoke_Update(DrawEffect *self);
-void KartFx_BazookaBlast_Update(DrawEffect *self);
-void KartFx_Tubu_Update(DrawEffect *self);
-void KartFx_TipFire_Update(DrawEffect *self);
 void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
@@ -867,8 +751,7 @@ static inline void FollowMatrix(DrawEffect *self, Mtx44 root) {
  * landing. pendingTireStrength comes from KartVisual::ResumeTireEffect (car.cpp
  * passes 2.3 x air time after a hop); at half of it 0.1 or more both wheels on
  * the same terrain give a ring of smoke puffs (road, sand, mud) or water drops
- * and a water ring (water). Local declaration order preserves the target stack
- * layout. */
+ * and a water ring (water). */
 
 void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     Vec position;
@@ -1129,6 +1012,9 @@ void KartFx_WaterRing_Update(DrawEffect *self)
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
+/* The kart effect controller (KartFxState) spawns the smoke, tyre marks,
+ * boost spark, star and drift effects for the terrain under the wheels
+ * (KartFxState::terrain). */
 void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     if (active) {
         { int i; for (i = 0; i < 2; ++i) {
@@ -2107,7 +1993,6 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
  * One TU: both functions address the shared parameter pool (.rodata
  * 0x80329E20..) through one section anchor (regalloc_patterns 13). */
 
-
 void KartFx_DriftGlow_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -2190,7 +2075,6 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
 }
-
 
 /* 0x800BD1BC: the drift blur (FXMODEL_DRIFT_BLUR) under the front
  * (variant 0) or rear (variant 1) tire pair, trailing after the kart and
@@ -3415,7 +3299,6 @@ void KartFx_CreamSpawner_Update(DrawEffect *self)
     } }
     self->Free();
 }
-
 
 void KartFx_Cream_Update(DrawEffect *self)
 {
@@ -4806,7 +4689,6 @@ void KartFx_Master_Update(DrawEffect *self)
         break;
     }
 }
-
 
 const char *g_mutekiStarJointNames[3] = {
     "muteki_muteki_b_joint",
