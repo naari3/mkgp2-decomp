@@ -150,6 +150,7 @@ Bitpack *bitpack_init(Bitpack *self, BitpackEntry *schema, int count, unsigned c
     self->dest = dest;
     self->options = clear;
     for (; i < self->count; i++, ofs += sizeof(BitpackEntry)) {
+        /* entry at byte offset ofs: the original's own variable (above) */
         BITPACK_ENTRY_AT(self, ofs)->offset = bits;
         bits += BITPACK_ENTRY_AT(self, ofs)->width * BITPACK_ENTRY_AT(self, ofs)->slots;
     }
