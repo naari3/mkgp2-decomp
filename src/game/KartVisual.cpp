@@ -582,7 +582,7 @@ void KartVisual::PulseDashFx() {
  * (the tornado spins and fades the model), reports a stuck item, eases the
  * wheel scale to 1, to its target or by its step, sets the tire effects and
  * the dash effect (with its frame count), leans the kart (by 10 more while
- * ITEMFX bit 0x20 is set, the side from actionMode), and eases the kart's
+ * ITEMFX_PUNCTURE is set, the side from actionMode), and eases the kart's
  * scale back to 1 or to targetScale. */
 void KartVisual::Tick(int display) {
     float l;
