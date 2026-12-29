@@ -405,7 +405,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
-        sub->u14.t = 0.0f;
+        sub->u14.squash = 0.0f;
         self->step++;
     case GUNYA_TIP_OVER:
         self->velocity.y += -0.1f;
@@ -422,7 +422,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         }
         break;
     case GUNYA_SQUASH:
-        Float_StepUp(&sub->u14.t, 0.3f, 0.99f);
+        Float_StepUp(&sub->u14.squash, 0.3f, 0.99f);
         if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
@@ -441,7 +441,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     Matrix4_Identity(m);
     Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
     Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-    Mtx44_Scale_PerAxis(m, m, 1.0f + sub->u14.t, 1.0f - sub->u14.t, 1.0f + sub->u14.t);
+    Mtx44_Scale_PerAxis(m, m, 1.0f + sub->u14.squash, 1.0f - sub->u14.squash, 1.0f + sub->u14.squash);
     Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
     Mtx44_Translate(m, m, self->position);
     Mtx_TransposeFromMtx44(self->sprite.matrix, m);

@@ -264,7 +264,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         Item_StartSpriteAnim(self, 2);
         sub->timers[0] = 1800;
         sub->timers[2] = 10;
-        sub->u14.t = 0.0f;
+        sub->u14.blend = 0.0f;
         SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position, 0);
         self->step++;
     case TERESA_BOUND_LAUGH:
@@ -307,12 +307,12 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         Mtx44_GetTranslation_ColMajor(&trans, root);
         Vec3_Set(&target, 0.0f, 0.0f, -0.1f);
         Mtx44_TransformVec3(&target, root, target);
-        Float_StepUp(&sub->u14.t, 0.05f, 1.0f);
-        if (1.0f == sub->u14.t) {
+        Float_StepUp(&sub->u14.blend, 0.05f, 1.0f);
+        if (1.0f == sub->u14.blend) {
             Vec3_Copy(&self->position, &target);
         } else {
             Vec3_Subtract_DestFirst(&diff, &target, &self->position);
-            Vec3_Scale(sub->u14.t, &diff, &diff);
+            Vec3_Scale(sub->u14.blend, &diff, &diff);
             Vec3_Add_DestFirst(&self->position, &self->position, &diff);
         }
         self->rotation.y = AngleStepTowards_Shortest(
@@ -324,7 +324,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub) {
-    Item_ReturnToOwnerStopAnim(self, &sub->u14.t, &sub->tetherScale, 1, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwnerStopAnim(self, &sub->u14.tether, &sub->tetherScale, 1, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
