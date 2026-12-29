@@ -448,9 +448,7 @@ float Mtx44_GetPitchOfPosZ(float m[4][4]) {
     Vec dir;
 
     Mtx44_GetTranslation_ColMajor(&pos, m);
-    dir.x = 0.0f;
-    dir.y = 0.0f;
-    dir.z = 1.0f;
+    Vec3_Set(&dir, 0.0f, 0.0f, 1.0f);
     Mtx44_TransformVec3(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     return atan2f(-dir.y, sqrtf(dir.x * dir.x + dir.z * dir.z));
@@ -461,9 +459,7 @@ float Mtx44_GetYawOfPosZ(float m[4][4]) {
     Vec dir;
 
     Mtx44_GetTranslation_ColMajor(&pos, m);
-    dir.x = 0.0f;
-    dir.y = 0.0f;
-    dir.z = 1.0f;
+    Vec3_Set(&dir, 0.0f, 0.0f, 1.0f);
     Mtx44_TransformVec3(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     return atan2f(dir.x, dir.z);
@@ -474,9 +470,7 @@ float Mtx44_GetPitchOfNegX_Lean(float m[4][4]) {
     Vec dir;
 
     Mtx44_GetTranslation_ColMajor(&pos, m);
-    dir.x = -1.0f;
-    dir.y = 0.0f;
-    dir.z = 0.0f;
+    Vec3_Set(&dir, -1.0f, 0.0f, 0.0f);
     Mtx44_TransformVec3(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     return atan2f(-dir.y, sqrtf(dir.x * dir.x + dir.z * dir.z));
@@ -487,9 +481,7 @@ void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw) {
     Vec dir;
 
     Mtx44_GetTranslation_ColMajor(&pos, m);
-    dir.x = 0.0f;
-    dir.y = 0.0f;
-    dir.z = 1.0f;
+    Vec3_Set(&dir, 0.0f, 0.0f, 1.0f);
     Mtx44_TransformVec3(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     Vec3_ToYawPitch(&dir, pitch, yaw);
@@ -501,14 +493,10 @@ float Mtx44_GetZAxisScale(float src[4][4]) {
     Vec v;
 
     Mtx44_CopyInline(m, src);
-    v.x = m[3][0];
-    v.y = m[3][1];
-    v.z = m[3][2];
+    Vec3_Set(&v, m[3][0], m[3][1], m[3][2]);
     Vec3_Scale(-1.0f, &v, &v);
     Mtx44_Translate(m, m, v);
-    v.x = 0.0f;
-    v.y = 0.0f;
-    v.z = 1.0f;
+    Vec3_Set(&v, 0.0f, 0.0f, 1.0f);
     Mtx44_TransformVec3(&v, m, v);
     return PSVECMag(&v);
 }
