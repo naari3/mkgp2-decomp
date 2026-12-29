@@ -36,17 +36,21 @@ inline float SpriteSlot::GetFrame() {
 
 /* Initialize the sprite slot with model modelIndex (g_itemDescriptorTable)
  * and start its first animation. */
-void SpriteSlot::Init(unsigned char modelIndex) {
-    flags = 0;
-    mode = 1;
-    this->modelIndex = modelIndex;
-    object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
+inline void SpriteSlot::StartFirstAnim() {
     ClearAnimSpeed();
     speed = 1.0f;
     animated = 1;
     alpha = 1.0f;
     Vec3_Set((Vec *)&r, 1.0f, 1.0f, 1.0f);
     SetAnim(0, 0.0f);
+}
+
+void SpriteSlot::Init(unsigned char modelIndex) {
+    flags = 0;
+    mode = 1;
+    this->modelIndex = modelIndex;
+    object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
+    StartFirstAnim();
 }
 
 /* Init, with every joint of the model a billboard (JOBJ_RBILLBOARD):
@@ -57,12 +61,7 @@ void SpriteSlot::InitBillboard(unsigned char modelIndex) {
     this->modelIndex = modelIndex;
     object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
     object->SetJObjFlagsAll(JOBJ_RBILLBOARD);
-    ClearAnimSpeed();
-    speed = 1.0f;
-    animated = 1;
-    alpha = 1.0f;
-    Vec3_Set((Vec *)&r, 1.0f, 1.0f, 1.0f);
-    SetAnim(0, 0.0f);
+    StartFirstAnim();
 }
 
 /* Advance the frame through the animation row and show it. ASSUMED as a
