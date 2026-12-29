@@ -65,7 +65,7 @@ extern Vec g_pumpMountOffsets[CHARA_COUNT];
 static const char sNozzleJoint[] = "item_jnt26_1_joint";
 static const char sBodyJoint[] = "item_jnt25_1_joint";
 
-/* --- owned .data 0x80421DC8..0x80421F20 (tools/own_data.py) --- */
+/* This unit's .data, 0x80421DC8..0x80421F20. */
 int g_pumpAnimACh8Keys[4] = { 0, 9, 15, -2 };
 float g_pumpAnimACh8Values[3] = { 1.0f, 1.3f, 1.0f };
 int g_pumpAnimACh9Keys[5] = { 0, 4, 10, 15, -2 };

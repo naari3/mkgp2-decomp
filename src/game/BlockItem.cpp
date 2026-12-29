@@ -33,7 +33,7 @@
 #include "game/DrawEffectCallbacks.h"
 #include "game/ShellPile.h"
 
-/* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
+/* This unit's .rodata, 0x8032F598..0x8032F994. */
 
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context);
 static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode);

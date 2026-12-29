@@ -1,13 +1,9 @@
-/*
- * 0x800AA8FC..0x800AB17C: clShadowManager, the singleton holding the course's
- * convex shadow volumes (teSingleton<clShadowManager> base). One TU (was
- * ShadowAreaMgr_Dtor.c, dtor_800AA980.c, ShadowAreaEdge_Dtor.c,
- * ShadowAreaMgr_Ctor.c and this file), compiled with -inline deferred: the
- * definitions are in reverse address order. It owns .rodata
- * 0x80328570..0x803285BC, .data 0x80411DF8..0x80411E20 and .sdata
- * 0x806CF248..0x806CF258; the compiler emits the class names, RTTI, base
- * list and vtables.
- */
+/* 0x800AA8FC..0x800AB17C: clShadowManager, the singleton holding the
+ * course's convex shadow volumes (teSingleton<clShadowManager> base).
+ * Compiled with -inline deferred: the definitions are in reverse address
+ * order. It owns .rodata 0x80328570..0x803285BC, .data
+ * 0x80411DF8..0x80411E20 and .sdata 0x806CF248..0x806CF258; the compiler
+ * emits the class names, RTTI, base list and vtables. */
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
 #include "game/types/operator_new.h"

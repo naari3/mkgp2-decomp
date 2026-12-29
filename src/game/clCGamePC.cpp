@@ -104,7 +104,7 @@ struct BiribiriObstacleDesc {
     unsigned char glow;
 };
 
-/* --- .rodata of this scene (0x80357B00..0x803580F8) --- */
+/* This unit's .rodata, 0x80357B00..0x803580F8. */
 
 /* The obstacles' model archives (the table is .data). */
 extern const char *g_biribiriObjFiles[7] = {

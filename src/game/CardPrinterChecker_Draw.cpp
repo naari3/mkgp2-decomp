@@ -7,7 +7,7 @@
  * E51..E55 and the reader's status bytes. */
 extern "C" {
 #include "game/TextRenderer_Draw.h"
-/* --- owned .rodata 0x803134C0..0x80313648 (tools/own_data.py) --- */
+/* This unit's .rodata, 0x803134C0..0x80313648. */
 /* [error code - 1][isEnglishVersion() == 0 ? Japanese : English][line] */
 const char *const g_printerErrorLabels[6][2][2] = {
     { { "リーダライタの接続を確認してください", "E５１" }, { "Please confirm card R/W connections.", "E５１" } },

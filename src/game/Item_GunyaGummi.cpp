@@ -45,7 +45,7 @@
  * end of its time squash it (Item_GunyaGummi_SquashOnLanding); pushed, it
  * circles the pusher. */
 
-/* --- owned .data 0x80421FE0..0x8042209C (tools/own_data.py) --- */
+/* This unit's .data, 0x80421FE0..0x8042209C. */
 int g_gunyaGummiHeldAnimCh8Keys[6] = { 0, 1, 12, 42, 60, -2 };
 float g_gunyaGummiHeldAnimCh8Values[5] = { 0.6f, 0.55f, 0.33f, 1.15f, 0.6f };
 int g_gunyaGummiHeldAnimCh9Keys[6] = { 0, 1, 15, 40, 60, -2 };

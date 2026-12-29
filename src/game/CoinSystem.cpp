@@ -61,7 +61,7 @@ void CoinRows_Draw();
 unsigned char g_coinChallengeBonusPending[8];
 int g_coinsCollectedBySlot[4];
 
-/* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
+/* This unit's .rodata, 0x8035C240..0x8035C678. */
 
 /* Defined below. */
 static void ReturnToRow(Coin *coin);
