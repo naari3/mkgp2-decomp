@@ -8,6 +8,7 @@
  * clCSPartsInerface's own table is clCSPartsPedal.cpp's.
  * -inline deferred: the functions are written in reverse address order.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/CSParts.h"
 #include "game/clGame.h"
 
@@ -50,7 +51,7 @@ struct SlotIcon {
         if (s == GetDisplayBufferIndex()) {
             isMe = 1;
         }
-        anim = new SpriteAnimHandle(0xC9);
+        anim = new SpriteAnimHandle(SPR_ANI_VSID_PLATE_STANDBY);
         anim->SetAnimParamCached(RES_SLOT_LABEL_0, s + RES_SLOT_LABEL_0);
         anim->sprite->SetLoop(1);
         if (isMe == 1) {

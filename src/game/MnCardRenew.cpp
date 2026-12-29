@@ -1,6 +1,7 @@
 /* clMnCardRenew (0x80241C1C..0x80242DEC, with its __sinit): the prompt to renew a card that
  * has no plays left, paid with coins or free play, then the write or the
  * eject. The binary names this file "MnCardRenew.cpp". */
+#include "game/SpriteAnimIds.h"
 #include "game/ItemDisplay.h"
 #include "game/GameIds.h"
 #include "game/types/FlowPanel.h"
@@ -67,7 +68,7 @@ clMnCardRenew::clMnCardRenew(int mode_, int id) : clMnCardT0Interface(id) {
     CreditHud_SetActiveSlot(slot);
     prompt = new CoinCounter(slot);
     text = new FlowPanel;
-    mark = new SpritePairOwner(0x74, 0x4a, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3);
+    mark = new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3);
     Prompt_PlaceAtBottom(mark);
     mark->Reset();
 }

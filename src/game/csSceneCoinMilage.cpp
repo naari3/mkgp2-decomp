@@ -14,6 +14,7 @@
  * address order. Class tables, base lists and RTTI come from the compiler;
  * FadeTrack's constructor is in the menu rows' header's .text, hence last.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/sprite/Sprite.h"
@@ -630,7 +631,7 @@ ItemWnd::ItemWnd()
     spr[0] = 0;
     spr[1] = 0;
     spr[2] = 0;
-    spr[0] = new Sprite(0x192);
+    spr[0] = new Sprite(SPR_TAB_GOODS_WINDOW);
     spr[0]->SetPos(320.0f, 260.0f);
     spr[0]->layer = 4;
     spr[0]->alpha = 0.0f;
@@ -656,8 +657,8 @@ ItemWnd::ItemWnd()
 NextWnd::NextWnd() : coinsLeft(0), state(STATE_IDLE), timer(0) {
     spr[0] = 0;
     spr[1] = 0;
-    spr[0] = new Sprite(0x12);
-    spr[1] = new Sprite(0x149);
+    spr[0] = new Sprite(SPR_ANI_BLUE_PLATE02_START);
+    spr[1] = new Sprite(SPR_SP_NEXT_GOODS);
     spr[0]->alpha = 0.0f;
     spr[1]->alpha = 0.0f;
     spr[0]->layer = 4;
@@ -849,7 +850,7 @@ void ItemWnd::Open() {
             timer = 0;
             state = STATE_SHOW;
             SAFE_DELETE(spr[2]);
-            spr[2] = new Sprite(0x14A);
+            spr[2] = new Sprite(SPR_SP_RARE_GOODS);
             spr[2]->SetPos(320.0f, 240.0f);
             spr[2]->layer = 5;
             spr[2]->alpha = 0.0f;
@@ -916,7 +917,7 @@ void ItemWnd::ShowItem() {
         short rb = b >= 0 ? b + RES_ITEM_OVERLAY_0 : -1;
         ItemClass_GetColor(a);
         SAFE_DELETE(spr[1]);
-        spr[1] = new Sprite(0x19F);
+        spr[1] = new Sprite(SPR_TAB_ITEMINFO_CARD);
         spr[1]->SetPos(386.0f, 256.0f);
         spr[1]->SetAnimParam(RES_ITEM_OVERLAY_0, rb);
         spr[1]->SetAnimParam(RES_ITEMINFO_PANEL_GREEN, ra);
@@ -1025,7 +1026,7 @@ void ItemWnd::ShowTicket() {
     switch (sub) {
     case SHOW_SETUP: {
         SAFE_DELETE(spr[1]);
-        spr[1] = new Sprite(0x1B3);
+        spr[1] = new Sprite(SPR_TAB_NAMCAM_ORI);
         spr[1]->SetPos(320.0f, 258.0f);
         spr[1]->SetAnimParam(RES_CP_WIG_COLOURFUL, (short)CoinTicket_GetAnimId(CoinMilestone_GetTicket(entry->param)));
         spr[1]->layer = 5;
@@ -1096,7 +1097,7 @@ void ItemWnd::ShowKart() {
             texts[1].SetTexture(GetLangText(LANG_KART_TUNED_2));
             label.resId = RES_COIN_PRIZE_TUNE;
             SAFE_DELETE(spr[1]);
-            spr[1] = new Sprite(0x21);
+            spr[1] = new Sprite(SPR_ANI_COIN_PRIZE_POWER);
             spr[1]->SetPos(320.0f, 260.0f);
             spr[1]->layer = 6;
             spr[1]->alpha = 1.0f;
@@ -1316,7 +1317,7 @@ void NextWnd::Count() {
     if (timer >= 260) {
         state = STATE_OUTRO;
         timer = 0;
-        spr[0]->SetupAnim(0x11);
+        spr[0]->SetupAnim(SPR_ANI_BLUE_PLATE02_END);
         spr[1]->alpha = 0.0f;
         label.SetColor(0xFFFFFF00);
         SetDigitColor(0xFFFFFF00);
@@ -1334,7 +1335,7 @@ void NextWnd::Update() {
         if (timer >= 10) {
             state = STATE_INTRO;
             timer = 0;
-            spr[0]->SetupAnim(0x12);
+            spr[0]->SetupAnim(SPR_ANI_BLUE_PLATE02_START);
             spr[0]->alpha = 1.0f;
         }
         break;
@@ -1593,7 +1594,7 @@ void clGetCoinLine::Layout(float y) {
     }
 }
 clGetCoinLine::clGetCoinLine(const char *label, int n, float y, clCSModel *m)
-    : value(n), add(0), model(m), rot(0.0f), spr(new Sprite(0x13E)) {
+    : value(n), add(0), model(m), rot(0.0f), spr(new Sprite(SPR_JP_SP_COIN_MILEAGE_BAR)) {
     timer = 0;
     flashTimer = 0;
     flash = 0;
@@ -1608,7 +1609,7 @@ clGetCoinLine::clGetCoinLine(const char *label, int n, float y, clCSModel *m)
     Layout(y);
 }
 clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
-    : clGetCoinLine("", n, y, 0), perfect(p), bar(new Sprite(0x140)) {
+    : clGetCoinLine("", n, y, 0), perfect(p), bar(new Sprite(SPR_JP_SP_COIN_MILEAGE_LINE)) {
     bar->SetPos(640.0f, 269.5f);
     bar->layer = 1;
     label.Clear();
@@ -1745,7 +1746,7 @@ void clCSSceneCoinMilage::StateLines() {
         state = STATE_SUM;
     }
 }
-clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F)) {
+clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(SPR_JP_SP_COIN_MILEAGE_BASE)) {
     flash = 0;
     done = 0;
     timer = 0;

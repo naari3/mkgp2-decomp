@@ -23,6 +23,7 @@
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
+#include "game/SpriteAnimIds.h"
 #include "game/Clamp.h"
 #include "game/DegToRad.h"
 #include "game/TerrainFlags.h"
@@ -1434,9 +1435,9 @@ public:
         on = 0;
         coinsNeeded = CreditMgr_GetCoinsNeeded(0);
         if (lang == REGION_JPN) {
-            sprite = new Sprite(0x138);
+            sprite = new Sprite(SPR_JP_AT_ANIM_C27_TITLE);
         } else {
-            sprite = new Sprite(0x107);
+            sprite = new Sprite(SPR_E_AT_ANIM_C27_TITLE);
         }
         if (sprite != 0) {
             sprite->layer = 1;
@@ -3812,15 +3813,15 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
         logo = 1;
         cam = 0;
     }
-    banner = new Sprite(0x1AE);
+    banner = new Sprite(SPR_TAB_NAMCAMSHOT_FRAME);
     if (banner != 0) {
         banner->SetPos(320.0f, 137.0f);
     }
     if (Backup_GetRegion() == REGION_JPN) {
-        ticker = new Sprite(0x13D);
+        ticker = new Sprite(SPR_JP_AT_NAMCAM_MSG);
         width = 450.0f;
     } else {
-        ticker = new Sprite(0x10B);
+        ticker = new Sprite(SPR_E_AT_NAMCAM_MSG);
         width = 790.0f;
     }
 }

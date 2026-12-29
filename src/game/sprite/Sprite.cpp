@@ -1,6 +1,7 @@
 /* Sprite (0x8019F5BC..0x801A0BE0): the 2D animated sprite played from the
  * sprite animation files (sprite/SpriteAnimData.cpp loads them and draws
  * their resources). */
+#include "game/SpriteAnimIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/Matrix44.h"
 #include "game/types/math_fns.h"
@@ -15,7 +16,7 @@ extern "C" {
 
 /* Sprite animation file names (.rodata 0x8037DDE0..0x803810A4) and the
  * table that maps animation ids to them (.data from 0x80496428). */
-const char *g_spriteAnimNames[492] = {
+const char *g_spriteAnimNames[SPR_COUNT] = {
     "ani_100cc_nonsel_end.bin", "ani_100cc_sel_end.bin", "ani_100cc_sel_loop.bin", "ani_100cc_sel_ok.bin",
     "ani_100cc_start.bin", "ani_150cc_nonsel_end.bin", "ani_150cc_sel_end.bin", "ani_150cc_sel_loop.bin",
     "ani_150cc_sel_ok.bin", "ani_150cc_start.bin", "ani_50cc_nonsel_end.bin", "ani_50cc_sel_end.bin",
@@ -238,14 +239,14 @@ static int Remap_(int id) {
     return id;
 }
 
-/* Loads sprite animation id (below 0x1EC, by g_spriteAnimNames) from the
+/* Loads sprite animation id (a SpriteAnimId) from the
  * start, not looping. Returns 0 when one is already loaded or the id has no
  * file. */
 unsigned char Sprite::Load(int id, unsigned char preload, short *params) {
     if (data != 0) {
         return 0;
     }
-    if (id >= 0x1ec) {
+    if (id >= SPR_COUNT) {
         return 0;
     }
     id = Remap_(id);
@@ -288,7 +289,7 @@ void Sprite::SetupAnim(int id, unsigned char preload, short *params) {
         data = 0;
         name = 0;
     }
-    if (data == 0 && id < 0x1ec) {
+    if (data == 0 && id < SPR_COUNT) {
         name = g_spriteAnimNames[Remap_(id)];
         if (name != 0) {
             data = SpriteAnimData_Load(name, preload, params);

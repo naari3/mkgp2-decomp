@@ -4,6 +4,7 @@
  * get-or-create).
  */
 
+#include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"
 #include "game/ItemDisplay.h"
 #include "game/sprite/Sprite.h"
@@ -11,7 +12,7 @@
 #include "game/SafeDelete.h"
 
 /* The roulette animation; its parameter is the item shown. */
-enum { ITEM_DISPLAY_ANIM = 0xC8 };
+enum { ITEM_DISPLAY_ANIM = SPR_ANI_TITLE_FONT_START };
 
 extern "C" {
 ItemDisplay *g_pItemDisplay;
@@ -40,7 +41,7 @@ void ItemDisplay::Update() {
         break;
     case STATE_OPEN:
         if (!sprite->IsPlaying()) {
-            sprite->SetupAnim(0x1DD);
+            sprite->SetupAnim(SPR_TAB_TITLE_FONT_LOOP);
             sprite->SetAnimParam(RES_TITLE_CARD_QUESTION, currentItemId);
             state = STATE_SHOWN;
         }
@@ -99,7 +100,7 @@ void ItemDisplay::Hide() {
         return;
     }
     state = STATE_CLOSE;
-    sprite->SetupAnim(0xC7);
+    sprite->SetupAnim(SPR_ANI_TITLE_FONT_END);
     sprite->SetAnimParam(RES_TITLE_CARD_QUESTION, currentItemId);
 }
 

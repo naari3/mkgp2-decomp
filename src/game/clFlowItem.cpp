@@ -15,6 +15,7 @@
    sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
    Update__15ItemSelectStateFv and the ItemSelectState ctor only match with the data owned
    here. */
+#include "game/SpriteAnimIds.h"
 #include "game/clFlowItem.h"
 #include "game/clGame.h"
 #include "game/DegToRad.h"
@@ -103,29 +104,29 @@ extern "C" {
 clTimerDisp *g_timerDisp;
 
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
-int sRefillChoiceGroup1Id = 81;
-int sRefillChoiceGroup2Id = 88;
-int sRefillChoiceGroup3Id = 87;
-int sRefillChoiceGroup0Id = 419;
+int sRefillChoiceGroup1Id = SPR_ANI_ITEMICON_SEL_LOOP;
+int sRefillChoiceGroup2Id = SPR_ANI_ITEMSEL_CURSOL_R;
+int sRefillChoiceGroup3Id = SPR_ANI_ITEMSEL_CURSOL_L;
+int sRefillChoiceGroup0Id = SPR_TAB_ITEMSEL_INFOBASE_B;
 float sGridCursorFlipDeg = 180.0f;
-int sItemGridGroup0Id = 73;
-int sItemGridGroup1Id = 424;
-int sItemGridGroup2Id = 423;
-int sItemGridGroup3Id = 415;
-int sItemGridGroup4Id = 415;
-int sItemGridGroup5Id = 415;
-int sItemGridGroup6Id = 156;
-int sFlowItemSelGroup0Id = 77;
-int sItemSelectGroup8Id = 63;
-int sItemSelectGroup7Id = 63;
-int sItemSelectGroup1Id = 421;
-int sItemSelectGroup2Id = 417;
-int sItemSelectGroup6Id = 425;
-int sItemSelectGroup3Id = 414;
-int sItemSelectGroup4Id = 414;
-int sItemSelectGroup5Id = 414;
-int sFlowItemBg1Id = 74;
-int sFlowItemBg0Id = 116;
+int sItemGridGroup0Id = SPR_ANI_GREEN_PLATE02_START;
+int sItemGridGroup1Id = SPR_TAB_ITEMSEL_PACKSEL_SEL;
+int sItemGridGroup2Id = SPR_TAB_ITEMSEL_PACKSEL_NONSEL;
+int sItemGridGroup3Id = SPR_TAB_ITEMINFO_CARD;
+int sItemGridGroup4Id = SPR_TAB_ITEMINFO_CARD;
+int sItemGridGroup5Id = SPR_TAB_ITEMINFO_CARD;
+int sItemGridGroup6Id = SPR_ANI_SP_CURSOL_LOOP;
+int sFlowItemSelGroup0Id = SPR_ANI_ITEMICON_BASE_START;
+int sItemSelectGroup8Id = SPR_ANI_DOWN_CURSOL;
+int sItemSelectGroup7Id = SPR_ANI_DOWN_CURSOL;
+int sItemSelectGroup1Id = SPR_TAB_ITEMSEL_MSGBASE;
+int sItemSelectGroup2Id = SPR_TAB_ITEMSEL_ICONBASE;
+int sItemSelectGroup6Id = SPR_TAB_ITEMSEL_PACK_STD;
+int sItemSelectGroup3Id = SPR_TAB_ITEMICON_SEL_STD;
+int sItemSelectGroup4Id = SPR_TAB_ITEMICON_SEL_STD;
+int sItemSelectGroup5Id = SPR_TAB_ITEMICON_SEL_STD;
+int sFlowItemBg1Id = SPR_ANI_HANDLE_ROT;
+int sFlowItemBg0Id = SPR_ANI_PEDAL_A;
 }
 
 inline ItemGridState::~ItemGridState() {

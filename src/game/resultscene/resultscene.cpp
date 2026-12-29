@@ -6,6 +6,7 @@
  * are generated behind clCSSceneEnding::Update, which names them, and sit
  * in their headers' .text behind this file's; the static initializer follows
  * them. */
+#include "game/SpriteAnimIds.h"
 #include "game/InputButtons.h"
 #include "game/Clamp.h"
 #include "game/SoundIds.h"
@@ -139,7 +140,8 @@ ResultMessageRecord g_resultMessageRecords[99] = {
 /* First sprite of the 13-frame ending picture set per cup half. */
 extern const short g_resultFrameAnimBase[4] = {7572, 7546, 7559, 0};
 extern const int EndingIntroSpriteIds[6] = {
-    0x79, 0x7D, 0x77, 0x7B, 0x78, 0x7C,
+    SPR_ANI_RES_CLEAR_50CC, SPR_ANI_RES_CLEAR_SP50CC, SPR_ANI_RES_CLEAR_100CC,
+    SPR_ANI_RES_CLEAR_SP100CC, SPR_ANI_RES_CLEAR_150CC, SPR_ANI_RES_CLEAR_SP150CC,
 };
 }
 
@@ -566,7 +568,7 @@ unsigned char IsCardPlayAvailable(); bool PlayerData_IsUraUnlocked(const PlayerD
 /* The ending message over its plate animation: the URA cups opening on even
  * endings, the 4000-coin hint on odd ones, each with its sound. */
 inline clMessageTask::clMessageTask(int i) :
-    idx(i), timer(0), phase(0), done(0), sprite(new Sprite(0x99, 1, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 0.0f)) {
+    idx(i), timer(0), phase(0), done(0), sprite(new Sprite(SPR_ANI_SGPLATE_EF_ADD, 1, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 0.0f)) {
     message.Show(320.0f, 240.0f);
     if (idx % 2 == 0) {
         message.resId = RES_ENDING_URA_CUP;

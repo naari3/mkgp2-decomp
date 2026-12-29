@@ -5,6 +5,7 @@
  * coins), with the pump models it stands on (ObjTrio / ObjPair and their
  * holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/InputButtons.h"
@@ -540,10 +541,10 @@ clCSSceneAccolade::clCSSceneAccolade() {
     itemFader = 0;
     if (item != 0) {
         if (winnerIsLocal == 1) {
-            itemFader = new Sprite(0x40);
+            itemFader = new Sprite(SPR_ANI_EF_RESA_PRIZEICON);
             itemFader->SetPos(113.0f, 374.0f);
         } else {
-            itemFader = new Sprite(0x41);
+            itemFader = new Sprite(SPR_ANI_EF_RESA_PRIZEINFO_BASE);
             itemFader->SetPos(320.0f, 373.0f);
         }
         itemFader->alpha = 0.0f;

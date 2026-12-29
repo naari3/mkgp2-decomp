@@ -24,6 +24,7 @@
  */
 /* The head of .rodata: tables of shared headers, in this order. Nothing here
  * reads them; the name entry's come with clCSSceneAccoladeTA_types.h. */
+#include "game/SpriteAnimIds.h"
 #include "game/clCSSceneAccoladeTA.h"
 #include "game/Clamp.h"
 #include "game/speed_curves.h"
@@ -180,7 +181,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
 }
 
 /* The "staff ghost is now available" banner. */
-RecordBanner::RecordBanner() : flash(new Sprite(0x49)), glow(0), label(0), state(0), timer(0), done(0) {
+RecordBanner::RecordBanner() : flash(new Sprite(SPR_ANI_GREEN_PLATE02_START)), glow(0), label(0), state(0), timer(0), done(0) {
 
     rows[0].SetPos(290.0f, 178.0f);
     rows[1].SetPos(290.0f, 209.0f);
@@ -247,7 +248,7 @@ inline void RecordBanner::Update() {
             timer = 0;
             glow->SetActive(0);
             label->SetActive(0);
-            (flash.get())->SetupAnim(0x48);
+            (flash.get())->SetupAnim(SPR_ANI_GREEN_PLATE02_END);
         }
         break;
     case RECORDBANNER_CLOSING: {
@@ -586,7 +587,7 @@ void clCSSceneAccoladeTA::Draw() {
 clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     : state(STATE_FADE_IN), timer(0.0f), x18(0), noRecord(0), rank(-1), showBanner(0), time(0.0f), best(-1.0f),
       fade(1.0f), credit(0), record(0), banner(0), title(0), coin(0), entry(0),
-      prompt(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 4)), course(new Sprite(0x14F, 0)), reverseMark(new ReverseMark) {
+      prompt(new SpritePairOwner(SPR_ANI_PEDAL_A, -1, RES_JOU_CAPTION_SKIP, -1, 4)), course(new Sprite(SPR_TAB_BGIMG, 0)), reverseMark(new ReverseMark) {
     rank = TaRecord_GetLastInsertedRank();
     noRecord = Card_IsCardInReader();
     showBanner = RoundResult_GetInstance()->firstClear;

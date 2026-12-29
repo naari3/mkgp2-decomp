@@ -1,5 +1,6 @@
 /* Attract-mode join screen: counts the linked cabinets and waits for a coin
  * or the start button to choose solo play or the battle entry. */
+#include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"
 #include "game/InputButtons.h"
 #include "game/clFlow.h"
@@ -26,11 +27,11 @@ clFlowFigure::clFlowFigure() {
     SetLocalPcbRole(PCBROLE_NONE);
     PreloadResource(RES_VS_ENTRY_OPEN);
     PreloadResource(RES_PLATE_BLUE);
-    background = new Sprite(0x1E2);
-    peerDigit = new Sprite(0x1E4, 1, 180.0f, 56.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    openingAnim = new Sprite(0x10, 0, 320.0f, 223.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    skipButton = new Sprite(0x14, 1, 57.0f, 402.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    background = new Sprite(SPR_TAB_VSWAIT_BG);
+    peerDigit = new Sprite(SPR_TAB_VSWAIT_MSG02, 1, 180.0f, 56.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    fade = new Sprite(SPR_ANI_NAMCAMSHOT_COUNT, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    openingAnim = new Sprite(SPR_ANI_BLUE_PLATE01_START, 0, 320.0f, 223.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    skipButton = new Sprite(SPR_ANI_CANSEL_BUTTON, 1, 57.0f, 402.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     peerCount = CountPeersWithRole(1);
     next = -1;
     timeLeft = PcbSyncTable_GetMyValue();

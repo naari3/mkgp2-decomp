@@ -5,6 +5,7 @@
  * order and the compiler emits the RTTI, vtables and base lists of all five
  * classes (0x8048EEE8..0x8048EF78, 0x806CF750..0x806CF788).
  */
+#include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"
 #include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
@@ -122,7 +123,7 @@ enum {
 
 clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
 {
-    Sprite *s = new Sprite(0x1c5, 0);
+    Sprite *s = new Sprite(SPR_TAB_TARANK_SET, 0);
     LoadColumns(s);
     if (isEnglishVersion()) {
         float x = xs[TACOL_TITLE];
@@ -138,7 +139,7 @@ clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f),
 
 clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
 {
-    Sprite *s = new Sprite(0x1c5, 0);
+    Sprite *s = new Sprite(SPR_TAB_TARANK_SET, 0);
     LoadColumns(s);
     if (isEnglishVersion()) {
         float x = xs[TACOL_TITLE];
@@ -247,7 +248,7 @@ void clCSPartsTARanking::Show() {
     item->tracks[1].Set(1.25f, 1.25f, 1.0e39f);
     vec.push_back(item);
 
-    Sprite *sprite = new Sprite(0x74);
+    Sprite *sprite = new Sprite(SPR_ANI_PEDAL_A);
     sprite->SetPos(286.0f, 454.0f);
     sprite->SetLoop(1);
     item = new PanelItem(sprite, 0x2d);

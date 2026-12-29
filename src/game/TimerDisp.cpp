@@ -4,6 +4,7 @@
  * card / continue screens.
  */
 
+#include "game/SpriteAnimIds.h"
 #include "game/SoundIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/operator_new.h"
@@ -30,13 +31,13 @@ clTimerDisp::clTimerDisp() {
     visible = 1;
     x = 584.0f;
     y = 56.0f;
-    rings[0] = new Sprite(0xA6);
-    rings[1] = new Sprite(0xA5);
-    rings[2] = new Sprite(0xA4);
-    rings[3] = new Sprite(0xA3);
-    digitSpr[0] = new Sprite(0xA2);
-    digitSpr[1] = new Sprite(0xA1);
-    digitSpr[2] = new Sprite(0xA0);
+    rings[0] = new Sprite(SPR_ANI_TIMER_RING_START);
+    rings[1] = new Sprite(SPR_ANI_TIMER_RING_LOOP);
+    rings[2] = new Sprite(SPR_ANI_TIMER_RING_LAST5_START);
+    rings[3] = new Sprite(SPR_ANI_TIMER_RING_LAST5_LOOP);
+    digitSpr[0] = new Sprite(SPR_ANI_TIMER_NUMBER_XX);
+    digitSpr[1] = new Sprite(SPR_ANI_TIMER_NUMBER_X);
+    digitSpr[2] = new Sprite(SPR_ANI_TIMER_NUMBER_LAST);
     rings[1]->SetLoop(1);
     rings[3]->SetLoop(1);
     for (int i = 0; i < 4; i++) {

@@ -1,4 +1,5 @@
 /* The service menu (TEST button) and its pages. */
+#include "game/SpriteAnimIds.h"
 #include "game/SoundIds.h"
 #include "game/InputButtons.h"
 #include "game/clstream/ClStream.h"
@@ -1395,7 +1396,7 @@ clTestMode::clTestMode(int pageId_)
     }
     SpriteSystem_EnsureInit();
     SpriteSystem_Begin();
-    g_testModeSprite = new Sprite(0x1AE, 1, 320.0f, 137.0f);
+    g_testModeSprite = new Sprite(SPR_TAB_NAMCAMSHOT_FRAME, 1, 320.0f, 137.0f);
 }
 clTestMode::~clTestMode()
 {

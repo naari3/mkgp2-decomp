@@ -1,6 +1,7 @@
 /* 0x8015F0FC..0x801622C8: the get-title scene (clCSSceneGetTitle) and the
  * choice panel's functions (game/resultscene_gettitle_panel.h). */
 #include <vector>
+#include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"
 #include "game/types/clRankLog.h"
 #include "game/types/ResCtrl.h"
@@ -13,10 +14,14 @@
 struct TextManager;
 extern "C" {
 extern const PopupAnim g_titlePopupAnims[4] = {
-    {137, 135, 134, 136, 106, 436, 105},
-    {141, 139, 138, 140, 108, 437, 107},
-    {145, 143, 142, 144, 110, 438, 109},
-    {149, 147, 146, 148, 112, 439, 111},
+    { SPR_ANI_SEL_CARD00_START, SPR_ANI_SEL_CARD00_LOOP, SPR_ANI_SEL_CARD00_END, SPR_ANI_SEL_CARD00_OK,
+      SPR_ANI_NONSEL_CARD00_START, SPR_TAB_NONSEL_CARD00_LOOP, SPR_ANI_NONSEL_CARD00_END },
+    { SPR_ANI_SEL_CARD01_START, SPR_ANI_SEL_CARD01_LOOP, SPR_ANI_SEL_CARD01_END, SPR_ANI_SEL_CARD01_OK,
+      SPR_ANI_NONSEL_CARD01_START, SPR_TAB_NONSEL_CARD01_LOOP, SPR_ANI_NONSEL_CARD01_END },
+    { SPR_ANI_SEL_CARD02_START, SPR_ANI_SEL_CARD02_LOOP, SPR_ANI_SEL_CARD02_END, SPR_ANI_SEL_CARD02_OK,
+      SPR_ANI_NONSEL_CARD02_START, SPR_TAB_NONSEL_CARD02_LOOP, SPR_ANI_NONSEL_CARD02_END },
+    { SPR_ANI_SEL_CARD03_START, SPR_ANI_SEL_CARD03_LOOP, SPR_ANI_SEL_CARD03_END, SPR_ANI_SEL_CARD03_OK,
+      SPR_ANI_NONSEL_CARD03_START, SPR_TAB_NONSEL_CARD03_LOOP, SPR_ANI_NONSEL_CARD03_END },
 };
 extern const PopupInfo g_popupInfoJP[12] = {
     {0, RES_CARD_IMG_SHOW_CARD, " ", " ", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
@@ -156,7 +161,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     SpriteHandle_SetActiveFlag(sprite, 0);
     SpriteHandle_SetPos(sprite, 320.0f, 191.0f);
     SpriteHandle_RecomputeCull(sprite);
-    prompt = new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 5);
+    prompt = new SpritePairOwner(SPR_ANI_PEDAL_A, -1, RES_JOU_CAPTION_SKIP, -1, 5);
     prompt->SetFrontPos(286.0f, 454.0f);
     prompt->SetFrontHandlePos(345.0f, 450.0f);
     prompt->SetFrontHandleActive(0);
@@ -232,7 +237,7 @@ void clCSPartsGetTitle::run() {
                 SpriteHandle_SetActiveFlag(sprite, 1);
                 anims[2]->Reload(0xc7);
                 anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_NEW_TITLE_WON);
-                prompt = new SpritePairOwner(0x74, 0x4a, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 5);
+                prompt = new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 5);
                 Prompt_PlaceAtBottom(prompt);
             } else {
                 state = STATE_FADE_OUT;

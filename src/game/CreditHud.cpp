@@ -2,6 +2,7 @@
  * The credit counter HUD @ 0x80218B5C..0x80218F40: draw, update, the
  * active slot setter, destructor, constructor and the resource preload.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"
 #include "game/CreditHud.h"
 #include "game/types/BackupData.h"
@@ -29,7 +30,7 @@ int g_creditHudSlot;
 
 extern "C" void CreditHud_Load(void) { PreloadResource(RES_CREDIT_LABEL); }
 
-CreditHud::CreditHud(int mode) : sprite(new Sprite(0x17E)) {
+CreditHud::CreditHud(int mode) : sprite(new Sprite(SPR_TAB_CREDIT)) {
     sprite->layer = 7;
     sprite->SetPos(560.0f, 453.0f);
     coin10 = sprite->FindParam(RES_CREDIT_DIGIT_0);

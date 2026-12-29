@@ -8,6 +8,7 @@
  *
  * FAKEMATCH: clDroppedScene at the end of the file (see there).
  */
+#include "game/SpriteAnimIds.h"
 #include "game/ItemDisplay.h"
 #include "game/MenuInputReset.h"
 #include "game/GameIds.h"
@@ -593,7 +594,7 @@ struct clDroppedScene : clSceneInterface {
 };
 clDroppedScene::~clDroppedScene() {}
 clDroppedScene::clDroppedScene() {
-    FadeObj *node = new FadeObj(new Sprite(0x3F), 30);
+    FadeObj *node = new FadeObj(new Sprite(SPR_ANI_DOWN_CURSOL), 30);
     node->tracks[0].Set(0.0f, 1.0f, 0.1f);
     nodes.push_back(node);
 }

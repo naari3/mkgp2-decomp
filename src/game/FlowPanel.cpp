@@ -12,6 +12,7 @@
  * The float pool (.sdata2 0x806DA1A8..) is not owned yet: in the target it
  * starts with " ", "" and then the constructor's four constants, ahead of
  * SetPos's, which this order does not give (docs/thread_tips.md). */
+#include "game/SpriteAnimIds.h"
 #include "game/FlowPanelMsg.h"
 #include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"
@@ -128,9 +129,9 @@ inline void FlowPanel::ClosePanel() {
         alpha = 128;
         layout = -1;
         if (frame) {
-            frame->SetupAnim(15);
+            frame->SetupAnim(SPR_ANI_BLUE_PLATE01_END);
         } else {
-            frame = new Sprite(15);
+            frame = new Sprite(SPR_ANI_BLUE_PLATE01_END);
         }
         frame->SetAnimTime(0.0f);
         frame->layer = layer;
@@ -375,9 +376,9 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     alpha = 0;
     align = entry->align;
     if (frame) {
-        frame->SetupAnim(0x10);
+        frame->SetupAnim(SPR_ANI_BLUE_PLATE01_START);
     } else {
-        frame = new Sprite(0x10);
+        frame = new Sprite(SPR_ANI_BLUE_PLATE01_START);
     }
     frame->SetPos(g_flowPanelOffsets[PANEL_ORIGIN].x, g_flowPanelOffsets[PANEL_ORIGIN].y);
     frame->layer = layer;
@@ -430,9 +431,9 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     }
     if (entry->iconMode == FLOWPANEL_ICON_BUSY) {
         if (busyIcon) {
-            busyIcon->SetupAnim(0x19);
+            busyIcon->SetupAnim(SPR_ANI_CARD_IMG_017);
         } else {
-            busyIcon = new Sprite(0x19);
+            busyIcon = new Sprite(SPR_ANI_CARD_IMG_017);
         }
         busyIcon->SetLoop(1);
         busyIcon->layer = 6;
@@ -459,9 +460,9 @@ void FlowPanel::Close() {
     alpha = 0x80;
     layout = -1;
     if (frame != 0) {
-        frame->SetupAnim(0xF);
+        frame->SetupAnim(SPR_ANI_BLUE_PLATE01_END);
     } else {
-        frame = new Sprite(0xF);
+        frame = new Sprite(SPR_ANI_BLUE_PLATE01_END);
     }
     frame->SetAnimTime(0.0f);
     frame->layer = layer;

@@ -11,6 +11,7 @@
    defined below in reverse address order. The weak destructor of
    std::auto_ptr<SpritePairOwner> is emitted right after the constructor, which
    needs it for its exception cleanup. */
+#include "game/SpriteAnimIds.h"
 #include "game/ItemDisplay.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/clFlow.h"
@@ -127,7 +128,7 @@ inline void RandomState::StopRoll() {
 }
 
 clFlowRoulette::clFlowRoulette() :
-    timeLeft(-1.0f), child(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SELECT, -1, 5)) {
+    timeLeft(-1.0f), child(new SpritePairOwner(SPR_ANI_PEDAL_A, -1, RES_JOU_CAPTION_SELECT, -1, 5)) {
     int i, j, character;
     SetSyncTarget(FLOW_ROULETTE);
     for (i = 0; i < 3; ++i) {

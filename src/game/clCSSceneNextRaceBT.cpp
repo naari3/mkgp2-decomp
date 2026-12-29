@@ -5,6 +5,7 @@
  * (NetJoinPopup) the player can open while waiting.
  * Built with -inline deferred: the functions stand in the reverse of their
  * .text order. */
+#include "game/SpriteAnimIds.h"
 #include "game/clCSSceneNextRaceBT.h"
 #include "game/FlowPanelMsg.h"
 #include "game/GameIds.h"
@@ -126,7 +127,7 @@ NetJoinPopup::NetJoinPopup() {
     ok = 1;
     popup = 0;
     spr = 0;
-    spr = new Sprite(0x12);
+    spr = new Sprite(SPR_ANI_BLUE_PLATE02_START);
     spr->SetPos(320.0f, 250.0f);
     spr->layer = 2;
     ResCtrl rc;
@@ -184,7 +185,7 @@ void NetJoinPopup::Update() {
         break;
     case STATE_CLOSE_PANEL:
         if (popup->Closed() == 1) {
-            spr->SetupAnim(0x11);
+            spr->SetupAnim(SPR_ANI_BLUE_PLATE02_END);
             boxes[0]->SetActive(0);
             boxes[1]->SetActive(0);
             state = STATE_CLOSE;
@@ -286,7 +287,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
         ->SetTexture(GetLangText(
             LANG_WAIT_OTHERS)); /* not tm(): one more inline call here changes the image (checked 12-25) */
     text->SetPos(scroll, 320.0f);
-    prompt = new SpritePairOwner(0x73, 0x14, RES_VS_WAIT_TIME_SKIP, RES_VS_WAIT_CANCEL, 1);
+    prompt = new SpritePairOwner(SPR_ANI_OK_BUTTON, SPR_ANI_CANSEL_BUTTON, RES_VS_WAIT_TIME_SKIP, RES_VS_WAIT_CANCEL, 1);
     prompt->SetFrontPos(170.0f, 450.0f);
     prompt->SetFrontHandlePos(254.0f, 452.0f);
     prompt->SetBackPos(347.0f, 450.0f);

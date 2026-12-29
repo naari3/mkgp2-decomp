@@ -3,6 +3,7 @@
  * the display contexts; the destructor resets the game for the next player.
  * fade is a full-screen black sprite that fades in over 30 frames.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/InputButtons.h"
 #include "game/GameIds.h"
@@ -35,7 +36,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     clButtonLamp::GetInstance()->SetLamp0(1);
     clButtonLamp::GetInstance()->SetLamp1(0);
     MenuInput_Disable();
-    sprite = new Sprite(0x147);
+    sprite = new Sprite(SPR_SP_ANIM_GAMEOVER);
     sprite->SetPos(0.0f, 0.0f);
     ResCtrl res;
     res.FillScreen();

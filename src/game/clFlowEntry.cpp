@@ -8,6 +8,7 @@
  * The compiler owns the vtable, base list, RTTI records and class-name pool;
  * per-TU symbol bridges retain the names used by the other flow units.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/InputButtons.h"
 #include "game/GameIds.h"
 #include "game/Rumble.h"
@@ -42,8 +43,8 @@ clFlowEntry::clFlowEntry() {
     choice = 0;
     timeLeft = PcbSyncTable_GetMyValue();
     peers = CountPeersWithRole(1);
-    sprite = new Sprite(0x1E5, 1, 0.0f, 0.0f);
-    fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    sprite = new Sprite(SPR_TAB_VSWAIT_STD, 1, 0.0f, 0.0f);
+    fade = new Sprite(SPR_ANI_NAMCAMSHOT_COUNT, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     next = -1;
     takeCard = 1;
     sprite->SetAnimParam(RES_VS_WAIT_DIGIT_0, kPeerDigitAnims[peers]);

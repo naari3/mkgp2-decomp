@@ -5,6 +5,7 @@
  * no card, or the card asks for a photo), the cup select (Grand Prix) or the
  * course select. .data 0x8049AA58..0x8049ACB0, .rodata 0x8039AA40..0x8039B1F4;
  * the functions reach both through shared pool bases. */
+#include "game/SpriteAnimIds.h"
 #include "game/types/Vec2.h"
 #include "game/types/KartModelFiles.h"
 #include "game/clFlow.h"
@@ -176,8 +177,8 @@ clFlowChara::clFlowChara() {
     timeLeft = 20.0f;
     complete = 0;
     display = 0;
-    leftArrow = new Sprite(0x9c, 1, 82.0f, 135.0f, -0.7f, 0.7f, 0.0f, 1.0f);
-    rightArrow = new Sprite(0x9c, 1, 182.0f, 135.0f, 0.7f, 0.7f, 0.0f, 1.0f);
+    leftArrow = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 82.0f, 135.0f, -0.7f, 0.7f, 0.0f, 1.0f);
+    rightArrow = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 182.0f, 135.0f, 0.7f, 0.7f, 0.0f, 1.0f);
     accelBar = 0;
     weightBar = 0;
     topSpeedBar = 0;
@@ -314,35 +315,35 @@ int clFlowChara::Update() {
             }
         }
         if (frame == 1) {
-            SetFrameSprite(6, 0x169, 16, 0.7f);
-            SetFrameSprite(7, 0x169, 16, 0.7f);
+            SetFrameSprite(6, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
+            SetFrameSprite(7, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
         }
         if (frame == 3) {
-            SetFrameSprite(5, 0x169, 16, 0.7f);
-            SetFrameSprite(8, 0x169, 16, 0.7f);
+            SetFrameSprite(5, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
+            SetFrameSprite(8, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
         }
         if (frame == 5) {
-            SetFrameSprite(4, 0x169, 16, 0.7f);
-            SetFrameSprite(9, 0x169, 16, 0.7f);
+            SetFrameSprite(4, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
+            SetFrameSprite(9, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
         }
         if (frame == 7) {
-            SetFrameSprite(3, 0x169, 16, 0.7f);
-            SetFrameSprite(10, 0x169, 16, 0.7f);
+            SetFrameSprite(3, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
+            SetFrameSprite(10, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
         }
         if (frame == 9) {
-            SetFrameSprite(2, 0x169, 16, 0.7f);
-            SetFrameSprite(11, 0x169, 16, 0.7f);
+            SetFrameSprite(2, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
+            SetFrameSprite(11, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
         }
         if (frame == 11) {
-            SetFrameSprite(1, 0x169, 16, 0.7f);
-            SetFrameSprite(12, 0x169, 16, 0.7f);
+            SetFrameSprite(1, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
+            SetFrameSprite(12, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
         }
         if (frame == 13) {
-            SetFrameSprite(0, 0x169, 16, 0.7f);
+            SetFrameSprite(0, SPR_TAB_CHARASEL_ICON_STD, 16, 0.7f);
             FlowCaption_Open(FLOW_CHARA, 0, captions[selection]);
         }
         if (frame == 22) {
-            header = new Sprite(0x16A);
+            header = new Sprite(SPR_TAB_CHARASEL_MSGBASE);
             header->SetPos(260.0f, 354.0f);
             g_flowHintFade = 1;
             g_flowHintVariant = 0;
@@ -361,7 +362,7 @@ int clFlowChara::Update() {
         }
         if (done && frame >= 30) {
             for (int i = 0; i < CHARA_COUNT; ++i) {
-                SetFrameSprite(i, 0x20, -1, 0.7f);
+                SetFrameSprite(i, SPR_ANI_CHARASEL_ICON_START, -1, 0.7f);
             }
             FlowGuide_Open(RES_TITLE_CHARA_SELECT);
             SetupModelMatrix();
@@ -374,15 +375,15 @@ int clFlowChara::Update() {
     case STATE_OPEN:
         for (int i = 0; i < CHARA_COUNT; ++i) {
             if (sprites[i] && (unsigned char)sprites[i]->AdvanceAnim(0.0165f)) {
-                SetFrameSprite(i, 0x169, 0, 0.7f);
+                SetFrameSprite(i, SPR_TAB_CHARASEL_ICON_STD, 0, 0.7f);
             }
         }
         if (frame > 30) {
             for (int i = 0; i < CHARA_COUNT; ++i) {
                 if (i == selection) {
-                    SetFrameSprite(i, 0x1E, 0, 1.0f);
+                    SetFrameSprite(i, SPR_ANI_CHARASEL_ICON_SEL_LOOP, 0, 1.0f);
                 } else {
-                    SetFrameSprite(i, 0x168, 0, 0.7f);
+                    SetFrameSprite(i, SPR_TAB_CHARASEL_ICON_NONSEL_LOOP, 0, 0.7f);
                 }
                 sprites[i]->SetLoop(1);
             }
@@ -403,8 +404,8 @@ int clFlowChara::Update() {
                 selection = 12;
             }
             if (previous != selection) {
-                SetFrameSprite(previous, 0x168, -1, 0.7f);
-                SetFrameSprite(selection, 0x1E, -1, 1.0f);
+                SetFrameSprite(previous, SPR_TAB_CHARASEL_ICON_NONSEL_LOOP, -1, 0.7f);
+                SetFrameSprite(selection, SPR_ANI_CHARASEL_ICON_SEL_LOOP, -1, 1.0f);
                 SetupCharacterDisplay(CharacterAtSlot(selection));
                 FlowCaption_SetValue(captions[selection]);
                 PlaySelectChangeSE();
@@ -419,7 +420,7 @@ int clFlowChara::Update() {
             }
         }
         if (HandleConfirm() != -1) {
-            SetFrameSprite(selection, 0x1F, -1, 1.0f);
+            SetFrameSprite(selection, SPR_ANI_CHARASEL_ICON_SEL_OK, -1, 1.0f);
             normals[selection]->SetAnimLoop(modelAnimFrames[POSE_START], 0, 1.0f, modelAnimFrames[POSE_START], modelAnimFrames[POSE_END]);
             g_flowHintFade = -1;
             delete leftArrow;
@@ -436,7 +437,7 @@ int clFlowChara::Update() {
         break;
     case STATE_CONFIRM:
         if ((unsigned char)sprites[selection]->IsRunning() == 0) {
-            SetFrameSprite(selection, 0x1D, -1, 1.0f);
+            SetFrameSprite(selection, SPR_ANI_CHARASEL_ICON_SEL_END, -1, 1.0f);
             FlowGuide_Close();
             frame = 0;
             pending = 1;
@@ -471,54 +472,54 @@ int clFlowChara::Update() {
         }
         if (frame == 14) {
             if (selection != 6) {
-                SetFrameSprite(6, 0x169, 1, 0.7f);
+                SetFrameSprite(6, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
             }
             if (selection != 7) {
-                SetFrameSprite(7, 0x169, 1, 0.7f);
+                SetFrameSprite(7, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
             }
         }
         if (frame == 18) {
             if (selection != 5) {
-                SetFrameSprite(5, 0x169, 1, 0.7f);
+                SetFrameSprite(5, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
             }
             if (selection != 8) {
-                SetFrameSprite(8, 0x169, 1, 0.7f);
+                SetFrameSprite(8, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
             }
         }
         if (frame == 22) {
             if (selection != 4) {
-                SetFrameSprite(4, 0x169, 1, 0.7f);
+                SetFrameSprite(4, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
             }
             if (selection != 9) {
-                SetFrameSprite(9, 0x169, 1, 0.7f);
+                SetFrameSprite(9, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
             }
         }
         if (frame == 24) {
             if (selection != 3) {
-                SetFrameSprite(3, 0x169, 1, 0.7f);
+                SetFrameSprite(3, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
             }
             if (selection != 10) {
-                SetFrameSprite(10, 0x169, 1, 0.7f);
+                SetFrameSprite(10, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
             }
         }
         if (frame == 28) {
             if (selection != 2) {
-                SetFrameSprite(2, 0x169, 1, 0.7f);
+                SetFrameSprite(2, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
             }
             if (selection != 11) {
-                SetFrameSprite(11, 0x169, 1, 0.7f);
+                SetFrameSprite(11, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
             }
         }
         if (frame == 32) {
             if (selection != 1) {
-                SetFrameSprite(1, 0x169, 1, 0.7f);
+                SetFrameSprite(1, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
             }
             if (selection != 12) {
-                SetFrameSprite(12, 0x169, 1, 0.7f);
+                SetFrameSprite(12, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
             }
         }
         if (frame == 36 && selection != 0) {
-            SetFrameSprite(0, 0x169, 1, 0.7f);
+            SetFrameSprite(0, SPR_TAB_CHARASEL_ICON_STD, 1, 0.7f);
         }
         for (int i = 0; i < CHARA_COUNT; ++i) {
             if (sprites[i]) {
@@ -793,9 +794,9 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     delete accelBar;
     delete weightBar;
     delete topSpeedBar;
-    accelBar = new Sprite(0x16B, 1, 240.0f, 314.0f);
-    weightBar = new Sprite(0x16B, 1, 240.0f, 337.0f);
-    topSpeedBar = new Sprite(0x16B, 1, 240.0f, 360.0f);
+    accelBar = new Sprite(SPR_TAB_CHARASEL_STARS, 1, 240.0f, 314.0f);
+    weightBar = new Sprite(SPR_TAB_CHARASEL_STARS, 1, 240.0f, 337.0f);
+    topSpeedBar = new Sprite(SPR_TAB_CHARASEL_STARS, 1, 240.0f, 360.0f);
     const int *anims = statAnims;
     cursor = anims;
     signed char *stat = g_charaStatTable[variants[this->cursor]][character];

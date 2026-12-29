@@ -5,6 +5,7 @@
  * entry (NameEntry) for a new card, and
  * the pages of what the card holds (clFlowCardCheck) before the flow goes
  * on. */
+#include "game/SpriteAnimIds.h"
 #include "game/ItemDisplay.h"
 #include "game/FlowPanelMsg.h"
 #include "game/clFlow.h"
@@ -333,7 +334,7 @@ struct SpritePair {
     OwnedSprite a;
     OwnedSprite b;
     unsigned char show;
-    SpritePair() : a(new Sprite(0x4A)), b(new Sprite(0x74)) {
+    SpritePair() : a(new Sprite(SPR_ANI_HANDLE_ROT)), b(new Sprite(SPR_ANI_PEDAL_A)) {
         Sprite *s = a.get();
         s->SetPos(193.0f, 450.0f);
         (a.get())->SetLoop(1);

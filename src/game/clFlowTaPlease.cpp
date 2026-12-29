@@ -1,6 +1,7 @@
 /* clFlowTaPlease (0x801CDDC4..0x801CE800): the time attack's panel before
  * the race: the course, its best time and the triple mushroom it gives
  * (ITEM_TRIPLE_KINOKO), with its name and texts. */
+#include "game/SpriteAnimIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"
@@ -64,11 +65,11 @@ inline void C8SetDigit(Sprite *s, int value, short *digit) {
     s->SetAnimParam(*digit, (short)(value + RES_TAINFO_DIGIT_0));
 }
 clFlowTaPlease::clFlowTaPlease() :
-    prompt(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 5)), reverseMark(new ReverseMark) {
+    prompt(new SpritePairOwner(SPR_ANI_PEDAL_A, -1, RES_JOU_CAPTION_SKIP, -1, 5)), reverseMark(new ReverseMark) {
     SetSyncTarget(FLOW_TA_PLEASE);
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     input->SetEnabled(1);
-    sprite = new Sprite(0x9F, 0);
+    sprite = new Sprite(SPR_ANI_TAINFO_START, 0);
     leaving = 0;
     frames = 0;
     selection = -1;

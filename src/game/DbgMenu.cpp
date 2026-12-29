@@ -2,6 +2,7 @@
  * that lists g_dbgSceneEntries, and the test scenes clHidaka_test00..13 it
  * starts. The compiler emits every class's vtable and RTTI. */
 
+#include "game/SpriteAnimIds.h"
 #include "game/clItemBoxManager.h"
 #include "game/DegToRad.h"
 #include "game/PreviewModel.h"
@@ -379,9 +380,9 @@ public:
 public:
     clHidaka_test09() {
         for (int k = 0; k < 4; k++) s[k] = 0;
-        s[0] = new Sprite(0x13D);
+        s[0] = new Sprite(SPR_JP_AT_NAMCAM_MSG);
         SetSpritePosition(0, 320.0f, 240.0f);
-        s[1] = new Sprite(0x10B);
+        s[1] = new Sprite(SPR_E_AT_NAMCAM_MSG);
         SetSpritePosition(1, 320.0f, 240.0f);
     }
 };
@@ -394,7 +395,7 @@ public:
     Sprite *s[1];
 public:
     clHidaka_test11() {
-        s[0] = new Sprite(0x138);
+        s[0] = new Sprite(SPR_JP_AT_ANIM_C27_TITLE);
         s[0]->layer = 0;
         s[0]->SeekEnd();
     }

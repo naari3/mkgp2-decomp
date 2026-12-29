@@ -8,6 +8,7 @@
  * and the mangled symbols keep their link names through
  * tools/extab_user_renames.json.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/clFlow.h"
 #include "game/DegToRad.h"
 #include "game/TextRenderer_Draw.h"
@@ -183,9 +184,9 @@ int clFlowKart::Update() {
     switch (state) {
     case STATE_OPEN:
         if (frame == 1) {
-            nameplate = new Sprite(0x16A, 1, 240.0f, 312.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-            leftArrow = new Sprite(0x9C, 1, 305.0f, 260.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f);
-            rightArrow = new Sprite(0x9C, 1, 556.0f, 260.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+            nameplate = new Sprite(SPR_TAB_CHARASEL_MSGBASE, 1, 240.0f, 312.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+            leftArrow = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 305.0f, 260.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f);
+            rightArrow = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 556.0f, 260.0f, 1.0f, 1.0f, 0.0f, 1.0f);
             UpdateDisplay(g_characterId);
             FlowTimer_Set(timeLeft);
         }
@@ -423,9 +424,9 @@ void clFlowKart::UpdateDisplay(int kart) {
     delete accelBar;
     delete weightBar;
     delete topSpeedBar;
-    accelBar = new Sprite(0x16B, 1, 220.0f, 272.0f);
-    weightBar = new Sprite(0x16B, 1, 220.0f, 295.0f);
-    topSpeedBar = new Sprite(0x16B, 1, 220.0f, 318.0f);
+    accelBar = new Sprite(SPR_TAB_CHARASEL_STARS, 1, 220.0f, 272.0f);
+    weightBar = new Sprite(SPR_TAB_CHARASEL_STARS, 1, 220.0f, 295.0f);
+    topSpeedBar = new Sprite(SPR_TAB_CHARASEL_STARS, 1, 220.0f, 318.0f);
     int arr[5] = {
         RES_CHARASEL_STAR + 4, RES_CHARASEL_STAR + 3, RES_CHARASEL_STAR + 2, RES_CHARASEL_STAR + 1, RES_CHARASEL_STAR
     };

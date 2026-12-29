@@ -12,6 +12,7 @@
  * keeps the earlier units' copies and zero-fills these
  * (docs/notes/rtti_classes.md, "clFlowBtPlease").
  */
+#include "game/SpriteAnimIds.h"
 #include "game/DegToRad.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/GameIds.h"
@@ -269,8 +270,8 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
         const char *name, int number, const char *detail, int label, clCamera *scene_, LObjList *lights_)
     : nsMenuUtil::clMenuNode(0, frames),
       placement(&rankingPlacements[position]),
-      back(new Sprite(0x1E1)), front(new Sprite(0x1E0)),
-      mark(new Sprite(0xCA)),
+      back(new Sprite(SPR_TAB_VSINFO_PLATE)), front(new Sprite(SPR_TAB_VSINFO_NAMES)),
+      mark(new Sprite(SPR_ANI_VSWAIT_ADD)),
       driver(new KartDriver(6, character, matrix, 0, 0, originalKart == 1 ? KART_ORIGINAL : KART_NORMAL)),
       speed(0.0f), time(0.0f), scene(scene_), lights(lights_), y(panelY), hideMark(0) {
     noPhoto = 0;
@@ -370,7 +371,7 @@ clFlowBtPlease::clFlowBtPlease() {
     SetSyncTarget(FLOW_BT_PLEASE);
     SetupBgSprites(0);
     state = -1;
-    Sprite *sprite = new Sprite(0x14F);
+    Sprite *sprite = new Sprite(SPR_TAB_BGIMG);
     bool longRound = g_longRoundFlag != 0;
     sprite->SetAnimParam(RES_BGIMG_MH_5A, Course_GetBgImage(g_cupId, longRound, 0));
     sprite->SetAnimParam(RES_BGIMG_MH_5B, Course_GetBgImage(g_cupId, longRound, 1));
@@ -380,7 +381,7 @@ clFlowBtPlease::clFlowBtPlease() {
     nsMenuUtil::clMenuNode *entry;
     if (g_reverseRoundFlag == 1) {
         Sprite *mirror =
-            new Sprite(0x9E, 1, rankingMirrorX[(g_cupId - 1) * 2 + g_longRoundFlag], 110.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+            new Sprite(SPR_ANI_SP_REVERSE_ICON, 1, rankingMirrorX[(g_cupId - 1) * 2 + g_longRoundFlag], 110.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         mirror->layer = 6;
         entry = new nsMenuUtil::clMenuNode(mirror, 20);
         entry->tracks[0].SetTrack(0.0f, 1.0f, 0.1f);

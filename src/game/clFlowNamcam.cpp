@@ -15,6 +15,7 @@
  * Update: the NamCam capture pump is an inline NamCamCapture member, which puts
  * the namcam pointer in r30 as in the target.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/SoundIds.h"
 #include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
@@ -103,24 +104,24 @@ clFlowNamcam::clFlowNamcam() {
     }
     for (int i = 0; i < NAMCAM_FRAMES; i++) {
         if (i == 0) {
-            icons[i] = new Sprite(0x1b2, 0);
+            icons[i] = new Sprite(SPR_TAB_NAMCAM_CHARA, 0);
             icons[i]->SetAnimParam(RES_CP_MARIO_CAP, mileageCharacter[g_characterId].icon);
             icons[i]->Preload();
-            labels[i] = new Sprite(0x1ae, 0);
+            labels[i] = new Sprite(SPR_TAB_NAMCAMSHOT_FRAME, 0);
             labels[i]->SetAnimParam(RES_NAMCAM_FRAME_MARIO, mileageCharacter[g_characterId].title);
             labels[i]->Preload();
         } else {
             if (available[i]) {
-                icons[i] = new Sprite(0x1b3, 0);
+                icons[i] = new Sprite(SPR_TAB_NAMCAM_ORI, 0);
                 icons[i]->SetAnimParam(RES_CP_WIG_COLOURFUL, kNamcamWigs[i - 1].nameplate);
                 icons[i]->Preload();
                 icons[i]->alpha = 0.7f;
                 icons[i]->SetScale(0.6f);
                 count++;
             } else {
-                icons[i] = new Sprite(0x1b1);
+                icons[i] = new Sprite(SPR_TAB_NAMCAMSHOT_UNKNOWN);
             }
-            labels[i] = new Sprite(0x1ae, 0);
+            labels[i] = new Sprite(SPR_TAB_NAMCAMSHOT_FRAME, 0);
             labels[i]->SetAnimParam(RES_NAMCAM_FRAME_MARIO, kNamcamWigs[i - 1].frame);
             labels[i]->Preload();
         }
@@ -129,12 +130,12 @@ clFlowNamcam::clFlowNamcam() {
         labels[i]->SetPos(320.0f, 137.0f);
         labels[i]->SetLoop(1);
     }
-    background = new Sprite(0x1ad, 0, 320.0f, 240.0f);
-    frameCursor = new Sprite(0x5e, 1, 65.0f, 308.0f);
-    frameA = new Sprite(0x5f, 1, 320.0f, 240.0f);
-    frameB = new Sprite(0x63, 1, 320.0f, 240.0f);
-    slots[0] = new Sprite(0x60, 0, 320.0f, 440.0f);
-    slots[1] = new Sprite(0x61, 0, 320.0f, 440.0f);
+    background = new Sprite(SPR_TAB_NAMCAMSHOT_BG, 0, 320.0f, 240.0f);
+    frameCursor = new Sprite(SPR_ANI_NAMCAMSHOT_EF_LOOP, 1, 65.0f, 308.0f);
+    frameA = new Sprite(SPR_ANI_NAMCAMSHOT_LCURSOL, 1, 320.0f, 240.0f);
+    frameB = new Sprite(SPR_ANI_NAMCAMSHOT_RCURSOL, 1, 320.0f, 240.0f);
+    slots[0] = new Sprite(SPR_ANI_NAMCAMSHOT_MSG_A, 0, 320.0f, 440.0f);
+    slots[1] = new Sprite(SPR_ANI_NAMCAMSHOT_MSG_B, 0, 320.0f, 440.0f);
     complete = 0;
     captured = 0;
     slot = 0;
@@ -164,7 +165,7 @@ clFlowNamcam::clFlowNamcam() {
         ticks = 210;
     } else {
         skip = 0;
-        prompt = new Sprite(0xcd, 0, 0.0f, 0.0f);
+        prompt = new Sprite(SPR_ANI_WHITE_BG, 0, 0.0f, 0.0f);
         ticks = 0;
         PlaySoundDSP(0x272);
         InitRumbleController(1);
@@ -370,8 +371,8 @@ int clFlowNamcam::Confirm() {
     }
     counter++;
     if (counter == 360) {
-        countdownL = new Sprite(0x5b);
-        countdownR = new Sprite(0x5b);
+        countdownL = new Sprite(SPR_ANI_NAMCAMSHOT_COUNT);
+        countdownR = new Sprite(SPR_ANI_NAMCAMSHOT_COUNT);
         countdownL->SetPos(124.0f, 148.0f);
         countdownR->SetPos(514.0f, 148.0f);
     }
