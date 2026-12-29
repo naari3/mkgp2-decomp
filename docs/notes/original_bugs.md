@@ -79,6 +79,7 @@ last section.
 | `TaPassword_GetRecord` | bitread/TaPassword.cpp | reads the time from fields 12-17, but TaPassword_Build writes its six digits to fields 11-16; and like the other getters it reads the bits after the shuffle and rotation, so the debug print's values are scrambled | asm |
 | MiyazakiConsole_FxPlayerMenu, MiyazakiConsole_VoicePlayerMenu | mapobject/clMiyazaki.cpp | the debug sound players start the pitch at 0x2000 but step it with `(pitch ± 0x40) & 0xff`: the first left or right press drops it to 0xC0 or 0x40 and it can never get back above 0xFF | asm (clrlwi 24) |
 | MapDebug_OnFileMenu | mapobject/clMiyazaki.cpp | the model viewer's "Symbol Select" list leaves out `scene_data`, but the choice is matched against the archive's symbol numbers with it counted: every symbol after `scene_data` shows the one before the chosen one | reading |
+| clCSPartsRanking::Update | clCSSceneAttract.cpp | the attract ranking page draws the short course's normal-direction record in both its normal and reverse rows (the time and entry are not fetched again for the reverse row); the long course's rows fetch reverse 0 and 1 | asm (three fetches) |
 
 ## Reads and writes outside an array
 
@@ -135,3 +136,4 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | clMapEffectMR::~clMapEffectMR | mapeffect/mapeffect.cpp | also stops SE_AMBIENCE_WC_START, a sound the Mario highway never plays (copied from the WC destructor) | reading |
 | clMapEffectPC::Update | mapeffect/mapeffect.cpp | `done = SoundMgr_PlaySE(SE_AMBIENCE_PC); done = 1;`: the result is overwritten, so a refused start is never retried | reading |
 | clMapEffectKP::clMapEffectKP | mapeffect/mapeffect.cpp | course variant 0 tests the long round and the game mode and does nothing either way; variant 2 adds the trap on both branches of its long-round test | reading |
+| clCSPartsNamco::Draw | clCSSceneAttract.cpp | ends with `tex.Save()` where the Nintendo logo's copy of the same code calls `tex.Restore()`: the Namco logo leaves its orthographic projection, viewport and scissor in place for whatever draws next | asm (both calls are to Save) |

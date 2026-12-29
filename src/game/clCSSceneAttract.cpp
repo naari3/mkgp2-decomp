@@ -1199,6 +1199,8 @@ public:
     clNormal3D *AcquireModel(int id);
 };
 
+/* Returns attract sprite file key (0..11), loading it on first use and
+ * counting the users. */
 static TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key) {
     if (key >= 12) {
         return 0;
@@ -1529,6 +1531,8 @@ static const int kDemoKartCharas[2] = {6, 0};
 /* the logo quad's width and height */
 static const float kLogoSize[2] = {269.0f, 16.0f};
 
+/* A white bar at alpha behind the logo line of the race demo (under the
+ * screen's middle). */
 static void RaceDrawLogo(float alpha) {
     if (alpha <= 0.0f) {
         return;
@@ -1632,6 +1636,9 @@ static inline void TaDrawTitle(clRankLog *db, TaEntry *e, float x, float y) {
     }
 }
 
+/* Follows the six karts' joints of the opening demo scene; a kart whose
+ * joint is missing this frame is moved below the ground and its tyre
+ * effects stop until it is back. */
 inline void clCSPartsSales::UpdateJoints() {
     for (int i = 0; i < 6; i++) {
         jobjs[i] = scene->ResolveJointByName(g_opDemoJointNames[i]);
@@ -1678,6 +1685,9 @@ inline void clCSPartsNamcam::Draw() {
 inline unsigned char clCSPartsNamcam::IsDone() {
     return state == STATE_DONE;
 }
+/* The NamCam attract page: scrolling banners, the guide and the live camera
+ * picture; fades in, shows 600 frames, waits for the other cabinets and
+ * fades out. */
 inline void clCSPartsNamcam::Update() {
     float x;
     NamCamCapture *cam;
@@ -1804,6 +1814,9 @@ inline void clCSPartsExplain::Draw() {
 inline unsigned char clCSPartsExplain::IsDone() {
     return state == STATE_DONE;
 }
+/* The how-to-play demo: three 300-frame scenes (item boxes, the homing
+ * marker, coins) with their captions fading in and out over each, the
+ * blinking corner prompt, and a fade at both ends of the 900 frames. */
 inline void clCSPartsExplain::Update() {
     unsigned int n;
     HSD_JObj *jobj;
@@ -2070,6 +2083,7 @@ inline clCSPartsKart::~clCSPartsKart() {
     delete effect;
     delete robj;
 }
+/* An untextured r, g, b, a rectangle in screen pixels. */
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h) {
     float proj[4][4];
     float view[3][4];
@@ -2113,6 +2127,7 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
  * (zero-filled in place, as in the target); the delete in the constructors
  * asks for them. */
 #include "game/types/clMenuInput.h"
+/* The Nintendo logo on white at alpha (see clCSPartsNamco::Draw). */
 inline void clCSPartsNintendo::Draw() {
     float proj[4][4];
     float view[3][4];
@@ -2195,6 +2210,8 @@ inline clCSPartsNintendo::~clCSPartsNintendo() {
 inline void clCSPartsNintendo::Release() {
     delete this;
 }
+/* The Namco logo on white at alpha; ends with Save where the Nintendo copy
+ * restores (original_bugs.md). */
 inline void clCSPartsNamco::Draw() {
     float proj[4][4];
     float view[3][4];
@@ -2286,6 +2303,8 @@ static const float kPairStartTimes[5] = {
 };
 static const PairPos kPairPos = {320.0f, -50.0f};
 
+/* The cream splash: five small plates and one big one, all at their start
+ * places. */
 inline VObjPair::VObjPair() {
     a = new clCSModel("cream_l.dat", 0);
     b = new clCSModel("eff_plate_cream_s.dat", 0);
@@ -2304,6 +2323,9 @@ inline VObjPair::VObjPair() {
     aVel = 0.0f;
 }
 
+/* In mode 1 each small plate pops up at its start time and then falls; the
+ * big one pops up at once, falls more slowly and stretches; each goes off
+ * below the screen. */
 inline void VObjPair::Update() {
     if (!started) {
         started = 1;
@@ -2357,6 +2379,10 @@ inline void clCSPartsRanking::Draw() {
 inline unsigned char clCSPartsRanking::IsDone() {
     return state == STATE_DONE;
 }
+/* The time attack ranking page of one course: the top record of the short
+ * and long round, normal and reverse, sliding in over 30 frames; 300 frames
+ * with a fade at both ends. The short round's reverse row repeats its
+ * normal row (original_bugs.md). */
 inline void clCSPartsRanking::Update() {
     int i;
     const char *name;
@@ -2488,6 +2514,7 @@ inline clCSPartsRanking::~clCSPartsRanking() {
 inline void clCSPartsRanking::Release() {
     delete this;
 }
+/* The title logo animation, the white bar under it, the year and the fade. */
 inline void clCSPartsTitle::Draw() {
     if (on) {
         if (sprite != 0) {
