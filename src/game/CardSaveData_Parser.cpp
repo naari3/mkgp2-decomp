@@ -246,6 +246,10 @@ inline int LegacyCardData::OwnedAlias(const AliasRow* row, int item) {
     return -1;
 }
 
+/* Whether one of the 60 owned items is `wanted`: the same id, or with
+ * aliasMode the same item behind the aliases (an aliased copy counts for
+ * the plain item, not the other way round); a golden shell, washtub or
+ * banana counts as owned when the plain one is. */
 unsigned char LegacyCardData::OwnsAnyAlias(int wanted, unsigned char aliasMode) {
     signed char wantedFlag = 0;
     int wantedSource = ItemAlias_DestToSource((unsigned char)wanted, &wantedFlag);

@@ -594,6 +594,10 @@ static void CheckCard(int round, int cc, int cup) {
         IsCardPlayAvailable();
     }
 }
+/* Records the challenge's result on the card: a cleared challenge marks the
+ * cup cleared, returning 1 when it already was, and checks the card; a
+ * failed one records the attempt. Also tells the round result whether the
+ * goal was reached. */
 int clCGame::CalcResultText(unsigned char goal, int text) {
     clRankLog *hook = teSingleton<clRankLog>::GetInstance();
     int result = 0;
