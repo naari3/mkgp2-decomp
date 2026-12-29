@@ -35,7 +35,7 @@
 #include "game/DrawEffectPool.h"
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
-#include "game/DrawEffectScatter.h"
+#include "game/ItemSmokeInline.h"
 
 /* The hige missile (ITEM_HIGE_MISSILE, it_u_01_hige.dat). Held up by the
  * kart until used (Item_HigeMissile_Launch); used, it leaves in a puff of
@@ -289,13 +289,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Bursts into smoke with SE_ITEM_BURST and is gone. */
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
-    for (int i = 0; i < 3; i++) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-        if (e != 0) {
-            DrawEffect_ThrowFrom(e, &self->position, 0.6f, -60.0f, 0.0f);
-            DrawEffect_SetSmoke(e, SMOKE_LARGE, SMOKE_WHITE, sub->target, 0.7f, 0.7f, 0.7f, SMOKE_FULL);
-        }
-    }
+    Item_SmokeBurst(3, self, -60.0f, 0.0f, SMOKE_LARGE, SMOKE_WHITE, sub, 0.7f, 0.7f, 0.7f);
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
     Item_Finish(self);
 }
