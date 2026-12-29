@@ -60,10 +60,10 @@ static const int taRounds[8][2] = {
 /* Shows the two course labels, round number and course symbol of cup's
  * round on the panel. */
 inline void clFlowTaPlease::SetTrackLabels(unsigned int round, int cup) {
-    this->sprite->SetAnimParam(0xA9C, taLabels[cup][round][0]);
-    this->sprite->SetAnimParam(0xA9D, taLabels[cup][round][1]);
-    this->sprite->SetAnimParam(0x1E5B, taRounds[cup][round]);
-    this->sprite->SetAnimParam(0x1AB4, taSymbols[cup][round]);
+    sprite->SetAnimParam(0xA9C, taLabels[cup][round][0]);
+    sprite->SetAnimParam(0xA9D, taLabels[cup][round][1]);
+    sprite->SetAnimParam(0x1E5B, taRounds[cup][round]);
+    sprite->SetAnimParam(0x1AB4, taSymbols[cup][round]);
 }
 inline void C8SetDigit(Sprite *s, int value, short *digit) {
     s->SetAnimParam(*digit, (short)(value + 0x1A9A));
@@ -153,13 +153,13 @@ static void EnterRace(int seed) {
  * with a button pressed) the panel starts to leave. */
 inline void clFlowTaPlease::UpdateFade() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
-    this->frames++;
-    if (this->frames == 100) {
+    frames++;
+    if (frames == 100) {
         SetRumbleOutput(0, 1);
     }
-    if ((this->frames >= 240 || (pressed && this->frames >= 120)) && !this->leaving) {
-        this->leaving = 1;
-        this->frames = 0;
+    if ((frames >= 240 || (pressed && frames >= 120)) && !leaving) {
+        leaving = 1;
+        frames = 0;
         SetRumbleOutput(0, 0);
     }
 }
@@ -171,38 +171,38 @@ inline void clFlowTaPlease::UpdateFade() {
 int clFlowTaPlease::Update() {
     SpriteAnimSample pos;
     RumbleUpdate();
-    this->sprite->Sample((int)(*this->params[0]), &pos);
-    this->text->SetPos(pos.x, pos.y);
-    this->sprite->Sample((int)(*this->params[1]), &pos);
-    this->texts[0]->SetPos(pos.x, pos.y);
-    this->sprite->Sample((int)(*this->params[2]), &pos);
-    this->texts[1]->SetPos(pos.x, pos.y);
-    this->sprite->Sample((int)(*this->params[3]), &pos);
-    this->texts[2]->SetPos(pos.x, pos.y);
-    this->sprite->AdvanceAnim(0.0165f);
-    this->prompt->Tick();
-    this->reverseMark->Update();
-    if (this->selection != -1) {
-        return this->selection;
+    sprite->Sample((int)(*params[0]), &pos);
+    text->SetPos(pos.x, pos.y);
+    sprite->Sample((int)(*params[1]), &pos);
+    texts[0]->SetPos(pos.x, pos.y);
+    sprite->Sample((int)(*params[2]), &pos);
+    texts[1]->SetPos(pos.x, pos.y);
+    sprite->Sample((int)(*params[3]), &pos);
+    texts[2]->SetPos(pos.x, pos.y);
+    sprite->AdvanceAnim(0.0165f);
+    prompt->Tick();
+    reverseMark->Update();
+    if (selection != -1) {
+        return selection;
     }
     UpdateFade();
-    if (this->leaving == 1 && this->frames > 30.0f) {
+    if (leaving == 1 && frames > 30.0f) {
         EnterRace(RaceSlot_FillRandomCpus(0, g_characterId, 0));
-        this->selection = FLOW_FINISHED;
+        selection = FLOW_FINISHED;
     }
-    return this->selection;
+    return selection;
 }
 
 void clFlowTaPlease::Draw() {
-    this->sprite->Draw();
-    this->prompt->Draw();
-    this->reverseMark->Draw();
+    sprite->Draw();
+    prompt->Draw();
+    reverseMark->Draw();
     void *mgr = TextRenderer_GetInstance();
-    TextRenderer_Draw(mgr, this->text, 5);
+    TextRenderer_Draw(mgr, text, 5);
     for (int i = 0; i < 3; i++) {
-        TextRenderer_Draw(mgr, this->texts[i], 5);
+        TextRenderer_Draw(mgr, texts[i], 5);
     }
-    if (this->leaving == 1) {
+    if (leaving == 1) {
         ResCtrl ctrl;
         ctrl.mode = RESCTRL_TEV_COLOR;
         ctrl.SetSize(640.0f, 480.0f);

@@ -195,11 +195,11 @@ inline void HomingReticle::Arm() {
 /* Shows the reticle (from its appear phase) unless it is already up. Returns
  * 1. */
 int HomingMarker::Start() {
-    if (this->reticle->id == HomingReticle::PHASE_OFF) {
-        this->phase = 0.0f;
-        this->blend = 0.0f;
-        this->reticle->SetActive(0);
-        this->reticle->Arm();
+    if (reticle->id == HomingReticle::PHASE_OFF) {
+        phase = 0.0f;
+        blend = 0.0f;
+        reticle->SetActive(0);
+        reticle->Arm();
     }
     return 1;
 }
@@ -207,25 +207,25 @@ int HomingMarker::Start() {
 /* Hides the reticle and, for the local player, stops the lock-on sound
  * (0x6B). */
 void HomingMarker::Stop() {
-    if (this->reticle->id != HomingReticle::PHASE_OFF) {
-        this->reticle->id = HomingReticle::PHASE_OFF;
+    if (reticle->id != HomingReticle::PHASE_OFF) {
+        reticle->id = HomingReticle::PHASE_OFF;
     }
-    if (this->driver->localPlayer) {
+    if (driver->localPlayer) {
         SoundMgr_Stop(SE_HOMING_LOCKED);
     }
 }
 
 unsigned char HomingMarker::IsLockedOn() {
-    return this->reticle->id == HomingReticle::PHASE_LOCKED;
+    return reticle->id == HomingReticle::PHASE_LOCKED;
 }
 
 /* Moves the reticle to another kart; the blend toward it starts again. */
 void HomingMarker::SetTarget(KartDriver *kart) {
     if (this->kart != kart) {
         this->kart = kart;
-        this->phase = 0.0f;
-        this->blend = 0.0f;
-        this->reticle->SetActive(0);
+        phase = 0.0f;
+        blend = 0.0f;
+        reticle->SetActive(0);
     }
 }
 
@@ -240,65 +240,65 @@ void HomingMarker::Update() {
     float depth;
 
     clCamera *scene = GetCourseScene3D();
-    if (scene && this->kart) {
-        float(*m)[4] = this->kart->GetKartRootMtx();
+    if (scene && kart) {
+        float(*m)[4] = kart->GetKartRootMtx();
 
-        Mtx_GetTranslation(&this->target, m);
-        this->target.x += 5.0f * m[0][1];
-        this->target.y += 5.0f * m[1][1];
-        this->target.z += 5.0f * m[2][1];
-        scene->ProjectPoint(&this->target.x, &this->target.y, &this->target.z, &depth, this->target.x,
-                            this->target.y, this->target.z);
+        Mtx_GetTranslation(&target, m);
+        target.x += 5.0f * m[0][1];
+        target.y += 5.0f * m[1][1];
+        target.z += 5.0f * m[2][1];
+        scene->ProjectPoint(&target.x, &target.y, &target.z, &depth, target.x,
+                            target.y, target.z);
     }
-    int state = this->reticle->id;
+    int state = reticle->id;
     switch (state) {
     case HomingReticle::PHASE_APPEAR:
-        this->cur.x = 320.0f;
-        this->cur.y = 220.0f;
-        this->cur.z = 0.0f;
+        cur.x = 320.0f;
+        cur.y = 220.0f;
+        cur.z = 0.0f;
         break;
     case HomingReticle::PHASE_SEARCH:
-        if (this->kart) {
-            this->blend += 0.033333335f;
-            if (this->blend > 1.0f) {
-                this->blend = 1.0f;
-                this->reticle->SetActive(1);
+        if (kart) {
+            blend += 0.033333335f;
+            if (blend > 1.0f) {
+                blend = 1.0f;
+                reticle->SetActive(1);
             }
-            this->cur.x += this->blend * (this->target.x - this->cur.x);
-            this->cur.y += this->blend * (this->target.y - this->cur.y);
-            this->cur.z += this->blend * (this->target.z - this->cur.z);
+            cur.x += blend * (target.x - cur.x);
+            cur.y += blend * (target.y - cur.y);
+            cur.z += blend * (target.z - cur.z);
         } else {
-            if (this->blend < 1.0f) {
-                this->blend += 0.016666668f;
-                if (this->blend > 1.0f) {
-                    this->blend = 1.0f;
+            if (blend < 1.0f) {
+                blend += 0.016666668f;
+                if (blend > 1.0f) {
+                    blend = 1.0f;
                 }
-                this->cur.x += (320.0f - this->cur.x) * this->blend;
-                this->cur.y += (220.0f - this->cur.y) * this->blend;
-                this->cur.z += -this->cur.z * this->blend;
+                cur.x += (320.0f - cur.x) * blend;
+                cur.y += (220.0f - cur.y) * blend;
+                cur.z += -cur.z * blend;
             } else {
-                this->cur.x = 320.0f;
-                this->cur.y = 220.0f;
-                this->cur.z = 0.0f;
+                cur.x = 320.0f;
+                cur.y = 220.0f;
+                cur.z = 0.0f;
             }
-            if ((this->phase += 1.0f) >= 60.0f) {
-                this->phase = 0.0f;
-                if (++this->wobble >= 3) {
-                    this->wobble = 0;
+            if ((phase += 1.0f) >= 60.0f) {
+                phase = 0.0f;
+                if (++wobble >= 3) {
+                    wobble = 0;
                 }
             }
-            this->cur.x += kWobbleAmplitude[this->wobble].x * LUT_Sin12Bit(6.0f * this->phase);
-            this->cur.y += kWobbleAmplitude[this->wobble].y * LUT_Sin12Bit(6.0f * this->phase);
+            cur.x += kWobbleAmplitude[wobble].x * LUT_Sin12Bit(6.0f * phase);
+            cur.y += kWobbleAmplitude[wobble].y * LUT_Sin12Bit(6.0f * phase);
         }
         break;
     case HomingReticle::PHASE_LOCKING:
     case HomingReticle::PHASE_LOCKED:
-        this->cur = this->target;
+        cur = target;
         break;
     }
-    this->reticle->SetPos(this->cur.x, this->cur.y, this->cur.z);
-    this->reticle->Update();
-    if (this->driver->localPlayer) {
+    reticle->SetPos(cur.x, cur.y, cur.z);
+    reticle->Update();
+    if (driver->localPlayer) {
         if (state == HomingReticle::PHASE_LOCKED) {
             if (!SoundMgr_IsActive(SE_HOMING_LOCKED)) {
                 SoundMgr_PlaySE(SE_HOMING_LOCKED);

@@ -84,68 +84,68 @@ inline void clCSPartsMsgWindow::Scale(float sx2From, float sx2To, float sy2From,
 void clCSPartsMsgWindow::Update() {
     float k;
 
-    if (this->state == STATE_DONE) {
+    if (state == STATE_DONE) {
         return;
     }
-    this->t += 1.0f;
-    switch (this->state) {
+    t += 1.0f;
+    switch (state) {
     case STATE_OPEN:
-        if (this->t < 10.0f) {
-            k = 0.1f * this->t;
+        if (t < 10.0f) {
+            k = 0.1f * t;
             SetOffset(20.0f * k);
             Scale(1.1f, 2.0f, 0.35f, 0.63f, 0.4f, 1.1f, k);
         } else {
-            k = 0.2f * (this->t - 10.0f);
+            k = 0.2f * (t - 10.0f);
             SetOffset(20.0f - 20.0f * k);
             Scale(2.0f, 1.8f, 0.63f, 0.57f, 1.1f, 1.0f, k);
         }
-        this->fade = 1.0f;
-        if (this->t >= 15.0f) {
-            this->state = STATE_SHOWN;
-            this->t = 0.0f;
-            this->prompts->ShowPedalForMessage();
+        fade = 1.0f;
+        if (t >= 15.0f) {
+            state = STATE_SHOWN;
+            t = 0.0f;
+            prompts->ShowPedalForMessage();
         }
         break;
     case STATE_SHOWN:
-        this->px = 0.0f;
-        this->py = 0.0f;
-        this->px2 = 0.0f;
-        this->py2 = 0.0f;
-        this->sx2 = 1.8f;
-        this->sy2 = 0.57f;
-        this->sx = 1.0f;
-        this->sy = 1.0f;
-        this->fade = 1.0f;
-        if (this->t >= 180.0f || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
+        px = 0.0f;
+        py = 0.0f;
+        px2 = 0.0f;
+        py2 = 0.0f;
+        sx2 = 1.8f;
+        sy2 = 0.57f;
+        sx = 1.0f;
+        sy = 1.0f;
+        fade = 1.0f;
+        if (t >= 180.0f || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
             GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM)) {
-            this->state = STATE_CLOSE;
-            this->t = 0.0f;
-            this->prompts->ClosePedal();
+            state = STATE_CLOSE;
+            t = 0.0f;
+            prompts->ClosePedal();
             SetRumbleMode(0, RUMBLE_FLASH, 1);
         }
         break;
     case STATE_CLOSE:
-        if (this->t < 5.0f) {
-            k = 0.2f * this->t;
+        if (t < 5.0f) {
+            k = 0.2f * t;
             SetOffset(20.0f * k);
             Scale(1.8f, 2.0f, 0.57f, 0.63f, 1.0f, 1.1f, k);
         } else {
-            k = 0.1f * (this->t - 5.0f);
+            k = 0.1f * (t - 5.0f);
             SetOffset(20.0f - 20.0f * k);
             Scale(2.0f, 0.0f, 0.63f, 0.0f, 1.1f, 0.0f, k);
         }
-        this->fade = 1.0f - (1.0f / 15.0f) * this->t;
-        if (this->t >= 15.0f) {
-            this->state = STATE_DONE;
-            this->t = 0.0f;
-            this->finished = 1;
+        fade = 1.0f - (1.0f / 15.0f) * t;
+        if (t >= 15.0f) {
+            state = STATE_DONE;
+            t = 0.0f;
+            finished = 1;
         }
         break;
     }
-    this->px += 320.0f;
-    this->py += 262.0f;
-    this->px2 += 320.0f;
-    this->py2 += 262.0f;
+    px += 320.0f;
+    py += 262.0f;
+    px2 += 320.0f;
+    py2 += 262.0f;
 }
 
 void clCSPartsMsgWindow::Draw() {

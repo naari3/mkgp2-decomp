@@ -197,17 +197,17 @@ BananaField::BananaField(int course) {
 void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
     Vec pos;
 
-    if (this->model == 0 || this->items == 0 || this->count == 0) {
+    if (model == 0 || items == 0 || count == 0) {
         return;
     }
-    this->hit = 0;
-    for (Banana *b = this->items; b < this->items + this->count; b++) {
+    hit = 0;
+    for (Banana *b = items; b < items + count; b++) {
         if (b->state == BANANA_IDLE) {
             pos.x = b->pos.x;
             pos.y = 5.0f + b->pos.y;
             pos.z = b->pos.z;
             if (BananaField_TestHitBox(g_characterId, kart, &pos, 5.0f)) {
-                this->hit = 1;
+                hit = 1;
                 b->state = BANANA_HIT;
                 b->timer = 0.0f;
                 b->angle = atan2f(kart[0][3] - b->pos.x, kart[2][3] - b->pos.z);
@@ -223,27 +223,27 @@ void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
 
 /* BananaField::Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
 void BananaField::Render() {
-    if (this->model == 0 || this->items == 0 || this->count == 0) {
+    if (model == 0 || items == 0 || count == 0) {
         return;
     }
-    this->model->SetJObjRotationX(0.0f);
-    this->model->SetJObjRotationZ(0.0f);
-    this->model->SetColorAlphaOnly(1.0f, 0);
-    Banana *b = this->items;
-    for (; b < this->items + this->count; b++) {
+    model->SetJObjRotationX(0.0f);
+    model->SetJObjRotationZ(0.0f);
+    model->SetColorAlphaOnly(1.0f, 0);
+    Banana *b = items;
+    for (; b < items + count; b++) {
         if (b->state == BANANA_IDLE) {
-            this->model->SetJObjPositionXYZ(b->pos.x, -5.0f + b->pos.y, b->pos.z);
-            this->model->RenderJObjTree(7);
+            model->SetJObjPositionXYZ(b->pos.x, -5.0f + b->pos.y, b->pos.z);
+            model->RenderJObjTree(7);
         }
     }
-    for (b = this->items; b < this->items + this->count; b++) {
+    for (b = items; b < items + count; b++) {
         if (b->state == BANANA_HIT) {
-            this->model->SetJObjPositionXYZ(b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y,
+            model->SetJObjPositionXYZ(b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y,
                                             b->pos.z);
-            this->model->SetJObjRotationX(0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
-            this->model->SetJObjRotationZ(0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
-            this->model->SetColorAlphaOnly(1.0f - 0.05f * b->timer, 0);
-            this->model->RenderJObjTree(7);
+            model->SetJObjRotationX(0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
+            model->SetJObjRotationZ(0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
+            model->SetColorAlphaOnly(1.0f - 0.05f * b->timer, 0);
+            model->RenderJObjTree(7);
         }
     }
 }

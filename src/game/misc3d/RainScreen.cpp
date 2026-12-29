@@ -75,15 +75,15 @@ void RainScreen::Update(CameraFrustum *frustum, float (*view)[4]) {
     }
     PSMTXInverse(view, inv);
     RainLayer *layer = g_rainScreenParams;
-    if (this->dobjs[0] == 0) {
+    if (dobjs[0] == 0) {
         return;
     }
-    this->pos.x = 0.0f;
-    this->pos.y = 0.0f;
-    this->pos.z = layer->depth;
-    PSMTXMultVec(inv, &this->pos, &this->pos);
-    this->scale = frustum->left.z * -layer->depth / frustum->left.x / 5.0f;
-    TObjTranslate(HSD_MObjGetTObj((HSD_MObj *)HSD_DObjGetMObj(this->dobjs[0])), layer->u, layer->v);
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = layer->depth;
+    PSMTXMultVec(inv, &pos, &pos);
+    scale = frustum->left.z * -layer->depth / frustum->left.x / 5.0f;
+    TObjTranslate(HSD_MObjGetTObj((HSD_MObj *)HSD_DObjGetMObj(dobjs[0])), layer->u, layer->v);
 }
 
 /* Draw: draws the rain overlay at its place and size, one pass per drop
@@ -91,19 +91,19 @@ void RainScreen::Update(CameraFrustum *frustum, float (*view)[4]) {
  * loops run once; the target still compares the two loop counters
  * (`li r4,0; cmpw r4,r0`) and skips the pass when the layer is missing. */
 void RainScreen::Draw() {
-    if (this->model != 0 && this->visible != 0) {
+    if (model != 0 && visible != 0) {
         for (int i = 0; i < 1; i++) {
-            if (this->dobjs[i] != 0) {
+            if (dobjs[i] != 0) {
                 for (int j = 0; j < 1; j++) {
                     if (j == i) {
-                        HSD_DObjClearFlags(this->dobjs[j], 1);
+                        HSD_DObjClearFlags(dobjs[j], 1);
                     } else {
-                        HSD_DObjSetFlags(this->dobjs[j], 1);
+                        HSD_DObjSetFlags(dobjs[j], 1);
                     }
                 }
-                this->model->SetJObjPositionXYZ(this->pos.x, this->pos.y, this->pos.z);
-                this->model->SetJObjScaleXYZ(this->scale, this->scale, this->scale);
-                this->model->RenderJObjTree(7);
+                model->SetJObjPositionXYZ(pos.x, pos.y, pos.z);
+                model->SetJObjScaleXYZ(scale, scale, scale);
+                model->RenderJObjTree(7);
             }
         }
     }

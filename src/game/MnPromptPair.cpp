@@ -36,72 +36,72 @@ MnPromptPair::~MnPromptPair() {
 }
 
 void MnPromptPair::Update() {
-    if (this->pedal) {
-        if (this->pedal->CanUpdate()) {
-            this->pedal->Update();
+    if (pedal) {
+        if (pedal->CanUpdate()) {
+            pedal->Update();
         }
-        if (this->pedal->finishState >= 2) {
-            this->pedal->Finish();
-            this->pedal = 0;
+        if (pedal->finishState >= 2) {
+            pedal->Finish();
+            pedal = 0;
         }
     }
-    if (this->handle) {
-        if (this->handle->CanUpdate()) {
-            this->handle->Update();
+    if (handle) {
+        if (handle->CanUpdate()) {
+            handle->Update();
         }
-        if (this->handle->finishState >= 2) {
-            this->handle->Finish();
-            this->handle = 0;
+        if (handle->finishState >= 2) {
+            handle->Finish();
+            handle = 0;
         }
     }
 }
 
 void MnPromptPair::Draw() {
-    if (this->pedal) {
-        if (this->pedal->CanDraw()) {
-            this->pedal->Draw();
+    if (pedal) {
+        if (pedal->CanDraw()) {
+            pedal->Draw();
         }
     }
-    if (this->handle) {
-        if (this->handle->CanDraw()) {
-            this->handle->Draw();
+    if (handle) {
+        if (handle->CanDraw()) {
+            handle->Draw();
         }
     }
 }
 
 void MnPromptPair::ShowPedalForMessage() {
-    if (this->pedal) {
-        this->pedal->Finish();
+    if (pedal) {
+        pedal->Finish();
     }
-    this->pedal = clMnPedalSprTask_Create(1, this->layer, 0);
-    this->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
+    pedal = clMnPedalSprTask_Create(1, layer, 0);
+    pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 
 void MnPromptPair::ShowPedal() {
-    if (this->pedal) {
-        this->pedal->Finish();
+    if (pedal) {
+        pedal->Finish();
     }
-    this->pedal = clMnPedalSprTask_Create(0, this->layer, 0);
-    this->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
+    pedal = clMnPedalSprTask_Create(0, layer, 0);
+    pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 
 void MnPromptPair::ClosePedal() {
-    if (this->pedal) {
-        this->pedal->Close();
+    if (pedal) {
+        pedal->Close();
     }
 }
 
 /* Tests the handle but finishes the pedal prompt: the original does so. */
 void MnPromptPair::ShowHandle() {
-    if (this->handle) {
-        this->pedal->Finish();
+    if (handle) {
+        pedal->Finish();
     }
-    this->handle = clMnHandleTask_Create(this->layer, 0);
-    this->handle->SetPos(g_handlePromptX, g_handlePromptY);
+    handle = clMnHandleTask_Create(layer, 0);
+    handle->SetPos(g_handlePromptX, g_handlePromptY);
 }
 
 void MnPromptPair::CloseHandle() {
-    if (this->handle) {
-        this->handle->Close();
+    if (handle) {
+        handle->Close();
     }
 }

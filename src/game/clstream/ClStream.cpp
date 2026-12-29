@@ -339,14 +339,14 @@ extern "C" unsigned char ClStream_IsActive(unsigned int i) {
 void ClStream::FillChunk() {
     unsigned int aligned;
     unsigned int len;
-    if (((this->mask >> (this->head * 2)) & 3) != 0) return;
-    unsigned int rem = 0x35a0 - this->fill;
+    if (((mask >> (head * 2)) & 3) != 0) return;
+    unsigned int rem = 0x35a0 - fill;
     unsigned int n = rem;
-    if (this->pos + rem > this->size) n = this->size - this->pos;
+    if (pos + rem > size) n = size - pos;
     if (n != 0) {
-        aligned = this->pos & ~3;
-        len = (this->pos + n - aligned + 0x1f) & ~0x1f;
-        int r = DVDReadPrio(&this->file, g_clStreamReadBuffer, len, aligned + 0x60, 2);
+        aligned = pos & ~3;
+        len = (pos + n - aligned + 0x1f) & ~0x1f;
+        int r = DVDReadPrio(&file, g_clStreamReadBuffer, len, aligned + 0x60, 2);
         if (r < len) {
             if (r < 0) {
                 memset(g_clStreamReadBuffer, 0, len);
@@ -355,20 +355,20 @@ void ClStream::FillChunk() {
             }
             DebugPrintf(" *** streaning error request:%d response:%d\n", len, r);
         }
-        memcpy((void *)((unsigned int)this->base + this->head * 0x35a0 + this->fill), g_clStreamReadBuffer + (this->pos - aligned), n);
-        this->pos += n;
-        this->fill += n;
-        if (this->fill >= 0x35a0) {
-            this->mask |= 1 << (this->head * 2);
-            this->fill = 0;
+        memcpy((void *)((unsigned int)base + head * 0x35a0 + fill), g_clStreamReadBuffer + (pos - aligned), n);
+        pos += n;
+        fill += n;
+        if (fill >= 0x35a0) {
+            mask |= 1 << (head * 2);
+            fill = 0;
         }
-    } else if (this->info->loop != 0) {
-        this->pos = this->info->loopStart >> 1;
+    } else if (info->loop != 0) {
+        pos = info->loopStart >> 1;
     } else {
-        memset(this->base + this->head * 0x35a0 + this->fill, 0, rem);
-        this->mask |= 1 << (this->head * 2);
-        this->fill = 0;
-        if ((this->flags & 0x1c0) != 0x100) this->flags += 0x40;
+        memset(base + head * 0x35a0 + fill, 0, rem);
+        mask |= 1 << (head * 2);
+        fill = 0;
+        if ((flags & 0x1c0) != 0x100) flags += 0x40;
     }
 }
 

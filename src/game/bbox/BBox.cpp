@@ -91,11 +91,11 @@ void BBox::SetBounds(Vec *min, Vec *max) {
     Clear();
     this->min = *min;
     this->max = *max;
-    this->center.x = 0.5f * (this->max.x + this->min.x);
-    this->center.y = 0.5f * (this->max.y + this->min.y);
-    this->center.z = 0.5f * (this->max.z + this->min.z);
-    PSVECSubtract(&this->max, &this->center, &d);
-    this->radius = PSVECMag(&d);
+    center.x = 0.5f * (this->max.x + this->min.x);
+    center.y = 0.5f * (this->max.y + this->min.y);
+    center.z = 0.5f * (this->max.z + this->min.z);
+    PSVECSubtract(&this->max, &center, &d);
+    radius = PSVECMag(&d);
 }
 
 /* Deletes the box's children and the boxes after it, frees its shadow entries
@@ -124,14 +124,14 @@ void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius) {
     int oct = FindOctant(pos, radius);
     if (oct >= 0) {
         EnsureChild(oct);
-        for (BBox *c = this->child; c; c = c->next) {
+        for (BBox *c = child; c; c = c->next) {
             if ((c->oct & 0xf) == oct) {
                 c->Insert(jobj, dobj, pos, radius);
                 return;
             }
         }
     }
-    if (!this->head) {
+    if (!head) {
         ShadowEntry *entry = new ShadowEntry;
         if (entry) {
             g_bboxEntryCount++;
@@ -141,9 +141,9 @@ void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius) {
             entry->radius = radius;
             entry->jobj = jobj;
         }
-        this->head = entry;
+        head = entry;
     } else {
-        ShadowEntry *l = this->head;
+        ShadowEntry *l = head;
         while (l->next) {
             l = l->next;
         }
@@ -162,7 +162,7 @@ void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius) {
 
 /* Frees the box's own shadow entries. */
 void BBox::FreeEntries() {
-    ShadowEntry *l = this->head;
+    ShadowEntry *l = head;
     while (l != 0) {
         ShadowEntry *next = l->next;
         if (l != 0) {
@@ -171,7 +171,7 @@ void BBox::FreeEntries() {
         }
         l = next;
     }
-    this->head = 0;
+    head = 0;
 }
 
 /* Adds the octant `oct` child box unless it already exists. */
@@ -180,18 +180,18 @@ void BBox::EnsureChild(int oct) {
     Vec lo;
     Vec hi;
     float hx, hy;
-    for (c = this->child; c != 0; c = c->next) {
+    for (c = child; c != 0; c = c->next) {
         int o = c->oct & 0xf;
         if (o == oct) {
             return;
         }
     }
-    hx = 0.25f * (this->max.x - this->min.x);
-    hy = 0.25f * (this->max.y - this->min.y);
-    float hz = 0.25f * (this->max.z - this->min.z);
-    float cx = hx * g_bboxOctantDirs[oct].x + this->center.x;
-    float cy = hy * g_bboxOctantDirs[oct].y + this->center.y;
-    float cz = hz * g_bboxOctantDirs[oct].z + this->center.z;
+    hx = 0.25f * (max.x - min.x);
+    hy = 0.25f * (max.y - min.y);
+    float hz = 0.25f * (max.z - min.z);
+    float cx = hx * g_bboxOctantDirs[oct].x + center.x;
+    float cy = hy * g_bboxOctantDirs[oct].y + center.y;
+    float cz = hz * g_bboxOctantDirs[oct].z + center.z;
     lo.x = cx - hx;
     lo.y = cy - hy;
     lo.z = cz - hz;
@@ -199,10 +199,10 @@ void BBox::EnsureChild(int oct) {
     hi.y = cy + hy;
     hi.z = cz + hz;
     BBox *nb = new BBox(&lo, &hi, this, oct);
-    if (this->child == 0) {
-        this->child = nb;
+    if (child == 0) {
+        child = nb;
     } else {
-        for (c = this->child; c->next != 0; c = c->next) {
+        for (c = child; c->next != 0; c = c->next) {
         }
         c->next = nb;
     }

@@ -1672,7 +1672,7 @@ inline void clModel::Update() {
 
 /* The course's model groups (mapobject.h): updates each group's models. */
 void clModelMgr::Update() {
-    for (clModelGroup *g = this->groups; g != 0; g = g->next) {
+    for (clModelGroup *g = groups; g != 0; g = g->next) {
         g->UpdateGroup();
     }
 }
@@ -1709,12 +1709,12 @@ inline void clModel::Draw() {
 /* The course's model groups (mapobject.h): draws each group's models. */
 void clModelMgr::Draw() {
     int mask;
-    if (this->zones != 0 && this->zones->cur >= 0) {
-        mask = 1 << this->zones->cur;
+    if (zones != 0 && zones->cur >= 0) {
+        mask = 1 << zones->cur;
     } else {
         mask = -1;
     }
-    for (clModelGroup *g = this->groups; g != 0; g = g->next) {
+    for (clModelGroup *g = groups; g != 0; g = g->next) {
         g->DrawGroup(mask);
     }
 }

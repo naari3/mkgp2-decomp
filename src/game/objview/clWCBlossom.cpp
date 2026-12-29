@@ -79,7 +79,7 @@ clWCBlossom::~clWCBlossom() {
 }
 
 inline BlossomPetal *clWCBlossom::FindFreeParticle() {
-    for (BlossomPetal *p = this->particles; p < this->particles + BLOSSOM_PETALS; p++) {
+    for (BlossomPetal *p = particles; p < particles + BLOSSOM_PETALS; p++) {
         if (-1.0f == p->age) {
             return p;
         }
@@ -87,31 +87,31 @@ inline BlossomPetal *clWCBlossom::FindFreeParticle() {
     return 0;
 }
 inline float clWCBlossom::PositionRandom(float scale, float base) {
-    if (this->positionRandom >= 64) {
-        this->positionRandom = 0;
+    if (positionRandom >= 64) {
+        positionRandom = 0;
     }
-    return scale * g_randTable64[this->positionRandom++] + base;
+    return scale * g_randTable64[positionRandom++] + base;
 }
 
 inline float clWCBlossom::VelocityRandom(float scale, float base) {
-    if (this->velocityRandom >= 48) {
-        this->velocityRandom = 0;
+    if (velocityRandom >= 48) {
+        velocityRandom = 0;
     }
-    return scale * g_randTable48[this->velocityRandom++] + base;
+    return scale * g_randTable48[velocityRandom++] + base;
 }
 
 inline float clWCBlossom::SpinRandom(float scale, float base) {
-    if (this->spinRandom >= 48) {
-        this->spinRandom = 0;
+    if (spinRandom >= 48) {
+        spinRandom = 0;
     }
-    return scale * g_randTable48[this->spinRandom++] + base;
+    return scale * g_randTable48[spinRandom++] + base;
 }
 
 inline float clWCBlossom::PhaseRandom(float scale, float base) {
-    if (this->phaseRandom >= 48) {
-        this->phaseRandom = 0;
+    if (phaseRandom >= 48) {
+        phaseRandom = 0;
     }
-    return scale * g_randTable48[this->phaseRandom++] + base;
+    return scale * g_randTable48[phaseRandom++] + base;
 }
 
 /* Each emitter within 3000 units of the camera, with the camera on its
@@ -129,13 +129,13 @@ void clWCBlossom::Update() {
     Mtx rotation;
     scene->GetEyePosition(&camera);
     for (int i = 0; i < BLOSSOM_EMITTERS; i++) {
-        if (this->directions[i].cooldown > 0) {
-            this->directions[i].cooldown--;
+        if (directions[i].cooldown > 0) {
+            directions[i].cooldown--;
             continue;
         }
         PSVECSubtract(&camera, &kBlossomEmitters[i].start, &delta);
         float distance = PSVECSquareMag(&delta);
-        float facing = PSVECDotProduct(&delta, &this->directions[i].direction);
+        float facing = PSVECDotProduct(&delta, &directions[i].direction);
         if (distance < 9000000.0f && facing >= 0.0f) {
             BlossomPetal *p = FindFreeParticle();
             if (p != 0) {
@@ -148,9 +148,9 @@ void clWCBlossom::Update() {
                 p->rotation.z = 0.0f;
                 p->alpha = 1.0f;
                 p->ageStep = VelocityRandom(1.5f, 1.5f);
-                p->velocity.x = p->ageStep * this->directions[i].direction.x;
-                p->velocity.y = p->ageStep * this->directions[i].direction.y;
-                p->velocity.z = p->ageStep * this->directions[i].direction.z;
+                p->velocity.x = p->ageStep * directions[i].direction.x;
+                p->velocity.y = p->ageStep * directions[i].direction.y;
+                p->velocity.z = p->ageStep * directions[i].direction.z;
                 PSMTXRotRad(rotation, 'Y', VelocityRandom(1.0f, -0.5f));
                 PSMTXMultVec(rotation, &p->velocity, &p->velocity);
                 p->spin.x = SpinRandom(0.2f, -0.1f);
@@ -160,13 +160,13 @@ void clWCBlossom::Update() {
                 p->phase = PhaseRandom(360.0f, 0.0f);
                 p->phaseStep = PhaseRandom(5.0f, 3.0f);
             }
-            if (this->cooldownRandom >= 64) {
-                this->cooldownRandom = 0;
+            if (cooldownRandom >= 64) {
+                cooldownRandom = 0;
             }
-            this->directions[i].cooldown = (int)(3.0f * g_randTable64[this->cooldownRandom++] + 7.0f);
+            directions[i].cooldown = (int)(3.0f * g_randTable64[cooldownRandom++] + 7.0f);
         }
     }
-    for (BlossomPetal *p = this->particles; p < this->particles + BLOSSOM_PETALS; p++) {
+    for (BlossomPetal *p = particles; p < particles + BLOSSOM_PETALS; p++) {
         if (-1.0f != p->age) {
             PSVECAdd(&p->position, &p->velocity, &p->position);
             PSVECAdd(&p->rotation, &p->spin, &p->rotation);

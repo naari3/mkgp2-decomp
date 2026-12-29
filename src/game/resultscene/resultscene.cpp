@@ -316,34 +316,34 @@ void clStaffrollTask::Draw() {
 
 extern "C" {
 void ResultFlakes::Update() {
-    if (!this->stopped) {
-        if (++this->timer >= this->interval) {
+    if (!stopped) {
+        if (++timer >= interval) {
             ResultFlakes_Spawn(this);
-            this->timer = 0;
-            this->interval = rand() % 100 + 60;
+            timer = 0;
+            interval = rand() % 100 + 60;
         }
     }
     for (int i = 0; i < 3; ++i) {
-        if (this->e[i].on >= 0) {
-            this->e[i].vy += 0.1f;
-            this->e[i].x += this->e[i].vx;
-            this->e[i].y += this->e[i].vy;
-            this->e[i].on++;
-            if ((this->e[i].on & 3) == 0) {
-                ResultStar *entry = &this->e[i];
+        if (e[i].on >= 0) {
+            e[i].vy += 0.1f;
+            e[i].x += e[i].vx;
+            e[i].y += e[i].vy;
+            e[i].on++;
+            if ((e[i].on & 3) == 0) {
+                ResultStar *entry = &e[i];
                 for (int j = 0; j < 10; ++j) {
                     ResultSparkle *sub = &entry->subs[j];
                     if (sub->n < 0) {
                         sub->n = 0;
-                        sub->x = (0.1f * (float)(rand() % 70) + this->e[i].x) + 0.5f;
-                        sub->y = (this->e[i].y - 0.1f * (float)(rand() % 150)) - 5.0f;
-                        sub->z = this->e[i].z;
+                        sub->x = (0.1f * (float)(rand() % 70) + e[i].x) + 0.5f;
+                        sub->y = (e[i].y - 0.1f * (float)(rand() % 150)) - 5.0f;
+                        sub->z = e[i].z;
                         break;
                     }
                 }
             }
-            ResultStar_AdvanceSparkles(&this->e[i]);
-            if (this->e[i].y >= 550.0f) ResultStar_Reset(&this->e[i]);
+            ResultStar_AdvanceSparkles(&e[i]);
+            if (e[i].y >= 550.0f) ResultStar_Reset(&e[i]);
         }
     }
 }
