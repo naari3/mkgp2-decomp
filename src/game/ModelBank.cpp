@@ -88,17 +88,21 @@ extern ItemModelSet *g_itemModelSet;
 
 }
 
+static void ItemModelList(ObjEntry **e, int i) {
+    if (CardRwAvailable_Get() && !CardRwOff_Get()) {
+        *e = g_itemModelSetsService[i];
+    } else {
+        *e = g_itemModelSetsDefault[i];
+    }
+}
+
 inline ItemModelSet::~ItemModelSet() {
     ObjEntry *e;
     clNormal3D **o;
     for (int i = 0; i < 3; i++) {
         delete extra[i];
         extra[i] = 0;
-        if (CardRwAvailable_Get() && !CardRwOff_Get()) {
-            e = g_itemModelSetsService[i];
-        } else {
-            e = g_itemModelSetsDefault[i];
-        }
+        ItemModelList(&e, i);
         for (o = objs[i]; e->id != -1; o++, e++) {
             if (*o != 0) {
                 delete *o;
@@ -116,11 +120,7 @@ inline ItemModelSet::ItemModelSet() {
     for (int i = 0; i < 3; i++) {
         clNormal3D **o;
         ObjEntry *e;
-        if (CardRwAvailable_Get() && !CardRwOff_Get()) {
-            e = g_itemModelSetsService[i];
-        } else {
-            e = g_itemModelSetsDefault[i];
-        }
+        ItemModelList(&e, i);
         o = objs[i];
         for (; e->id != -1; e++, o++) {
             const void *desc = ItemRes_GetDatPathByKey(e->id);
