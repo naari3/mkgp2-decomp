@@ -23,8 +23,8 @@ struct ChallengeTextRow {
     const char *lines[5];
 };
 
-/* decl: CourseTexTables */
-/* element type read off the values (all small integers), not from code */
+/* Three zero words at the start of the unit's .rodata; nothing reads them
+ * (the element type is a guess). */
 const int g_courseTablesZero[3] = {
     0, 0, 0
 };
@@ -196,7 +196,8 @@ const char *g_langTexts[0xA0][2] = {
     { "データを正しく印字できませんでした。", "Card printing has failed" },
     { "カードがありません。", "Card Empty" }
 };
-/* text only: a string pool (strings back to back, the code points into it) */
+/* The challenge courses' mission texts (the strings lie back to back in
+ * .rodata, ahead of these rows). */
 const ChallengeTextRow g_challengeTextRowsRegion0[8] = {
     { 0x1, { "巨大スイカをゴールまで運ぼう！", "距離に応じてマリオコインをゲット！", 0, 0, 0 } },
     { 0x1, { "ノコノコをハンマーで退治しよう！", "退治した数だけマリオコインをゲット！", 0, 0, 0 } },
