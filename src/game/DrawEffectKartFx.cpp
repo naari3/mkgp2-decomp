@@ -4079,8 +4079,7 @@ void Effect_FreezeKart_Update(DrawEffect *self)
             self->slot.SetUVScroll(-0.06666667f, -0.06666667f);
         }
         {
-            float s = sinf(0.017453289f * (180.0f * self->work.ramp.t));
-            float k = 0.6f * s + 1.0f;
+            float k = 0.6f * sinf(0.017453289f * (180.0f * self->work.ramp.t)) + 1.0f;
             Vec3_Set(&self->slot.color, k, k, k);
         }
     }

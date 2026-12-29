@@ -637,8 +637,7 @@ inline void KartMovement::AddImpactClamped(const Vec3c &v) {
     movementOffset.Add(v);
     float len = movementOffset.Length();
     if (len > movementOffset.scale) {
-        float k = movementOffset.scale / len;
-        movementOffset.Scale(k);
+        movementOffset.Scale(movementOffset.scale / len);
     }
 }
 
@@ -1331,8 +1330,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
                                                    mv->orientation.m[3][2], this->movement->yaw);
     if (dash == WARPRUN_DRIVING) {
         float vx, vy, vz, yaw;
-        KartMovement *m = this->movement.get();
-        m->ClearVelocity();
+        this->movement.get()->ClearVelocity();
         this->autoRun->getParam(&vx, &vy, &vz, &yaw);
         Vec3c vel(vx, vy, vz);
         this->movement->SetWarpVelocity(vel);
@@ -1873,8 +1871,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         audio->PlaySE(0x4c);
     }
     KartMovement *mv = movement.get();
-    float sq = mv->velocity.Length();
-    if (sq > 0.0f) {
+    if (mv->velocity.Length() > 0.0f) {
         *ox = 10.0f * (0.016666668f * mv->velocity.x);
         *oy = 10.0f * (0.016666668f * mv->velocity.y);
         *oz = 10.0f * (0.016666668f * mv->velocity.z);

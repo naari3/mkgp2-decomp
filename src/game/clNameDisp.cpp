@@ -166,8 +166,7 @@ clNameDisp::clNameDisp(int layer_)
         text->SetTextureW(g_playerData.name);
     } else {
         int character = g_characterId;
-        const char *s = isEnglishVersion() == 0 ? kanaLabels[character] : latinLabels[character];
-        text->SetTexture(s);
+        text->SetTexture(isEnglishVersion() == 0 ? kanaLabels[character] : latinLabels[character]);
     }
     if (CardRwAvailable_Get() && !CardRwOff_Get() && Sci2Card_IsCardInReader()) {
         index = 0;

@@ -811,10 +811,8 @@ void clMnYesNoWindow::Finish() { delete this; }
 /* Keeps the buttons' selection and the arrows in step with choice; the window
  * finishes once its buttons have gone. */
 void clMnYesNoWindow::Update() {
-    clMnTaskInterface *t0 = list->Find(0);
-    clMnSelYes *l = CastYesNoButtonL(t0);
-    clMnTaskInterface *t1 = list->Find(1);
-    clMnSelNo *r = dynamic_cast<clMnSelNo *>(t1);
+    clMnSelYes *l = CastYesNoButtonL(list->Find(0));
+    clMnSelNo *r = dynamic_cast<clMnSelNo *>(list->Find(1));
     int sel = choice;
     if (l && r) {
         YESNO_SET_SELECTED(l, sel == 0);

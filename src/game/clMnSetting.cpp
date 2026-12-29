@@ -41,8 +41,7 @@ extern const float g_pedalPromptX = 315.0f;
 extern const float g_pedalPromptY = 457.0f;
 /* The input is not read: the direction comes from the shared input state. */
 extern "C" int MenuInput_GetDir(clInputInterface *input) {
-    clMenuInput *p = teSingleton<clMenuInput>::GetInstance();
-    return p->dir;
+    return teSingleton<clMenuInput>::GetInstance()->dir;
 }
 void clMnCardInfo::Init() {
     int i;

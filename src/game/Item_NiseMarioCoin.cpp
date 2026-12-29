@@ -143,8 +143,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
 }
 
 inline float BobItemWork::Bob() {
-    float s = sinf(0.017453289f * (720.0f * phase));
-    return 5.0f + 5.0f * s;
+    return 5.0f + 5.0f * sinf(0.017453289f * (720.0f * phase));
 }
 
 /* The fake coin let go: slides on for 10 frames and stops, then hovers 8

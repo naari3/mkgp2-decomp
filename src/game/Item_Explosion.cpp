@@ -124,8 +124,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             w->u14.t = 0.0f;
             Mtx44_GetTranslation_RowMajor(&w->anchor, w->driver->GetKartRootMtx());
         }
-        Vec se = self->position;
-        SoundMgr_PlaySE_Positional(0xBC, se, 0);
+        SoundMgr_PlaySE_Positional(0xBC, self->position, 0);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
@@ -258,8 +257,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
         if (e) {
             Vec3_Copy(&e->pos, &self->position);
         }
-        Vec se = self->position;
-        SoundMgr_PlaySE_Positional(0xC4, se, 0);
+        SoundMgr_PlaySE_Positional(0xC4, self->position, 0);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:

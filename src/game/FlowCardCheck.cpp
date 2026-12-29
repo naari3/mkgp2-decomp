@@ -1377,8 +1377,7 @@ void clFlowCCBattle::Draw() {
             if (g_playerData.wins <= idx) {
                 return;
             }
-            Sprite *s = grp[2]->sprite;
-            s->SetPos(x + slide, y);
+            grp[2]->sprite->SetPos(x + slide, y);
             grp[2]->sprite->SetAnimTime(grid[idx]);
             grp[2]->sprite->Draw();
             x += 30.0f;
@@ -1402,8 +1401,7 @@ clFlowCardCheck::clFlowCardCheck() :
     }
     SetSyncTarget(FLOW_CARD);
     if (teSingleton<clMenuInput>::GetInstance()) {
-        clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-        in->SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     InitBGM();
     SetupBgSprites(1);

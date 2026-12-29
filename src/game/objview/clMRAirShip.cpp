@@ -94,8 +94,7 @@ clMRAirShip::clMRAirShip() {
         paths[i].time = 0.0f;
         AirShipPathState *p = &paths[i];
         for (int control = 0; control < 3; control++) {
-            const Vec *v = p->CyclicPoint(p->count, p->index + control);
-            p->control[control] = *v;
+            p->control[control] = *p->CyclicPoint(p->count, p->index + control);
         }
         p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
         p->control[0].y = 0.5f * (p->control[0].y + p->control[1].y);
@@ -133,16 +132,13 @@ void clMRAirShip::Update() {
                 p->index = 0;
             }
             {
-                const Vec *v = p->CyclicPoint(p->count, p->index);
-                p->control[0] = *v;
+                p->control[0] = *p->CyclicPoint(p->count, p->index);
             }
             {
-                const Vec *v = p->CyclicPoint(p->count, p->index + 1);
-                p->control[1] = *v;
+                p->control[1] = *p->CyclicPoint(p->count, p->index + 1);
             }
             {
-                const Vec *v = p->CyclicPoint(p->count, p->index + 2);
-                p->control[2] = *v;
+                p->control[2] = *p->CyclicPoint(p->count, p->index + 2);
             }
             p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
             p->control[0].y = 0.5f * (p->control[0].y + p->control[1].y);

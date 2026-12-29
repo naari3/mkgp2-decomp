@@ -189,8 +189,7 @@ void clEnemyFace::Update() {
                 f->model->Update();
             } else {
                 f->model->FacePosition(f);
-                float s = 1.2240002f * f->scale;
-                f->model->FaceScale(s);
+                f->model->FaceScale(1.2240002f * f->scale);
                 f->model->Update();
             }
             names[k]->Draw();

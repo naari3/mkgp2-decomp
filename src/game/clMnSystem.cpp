@@ -90,8 +90,7 @@ void clMnSystem::Destroy() { delete this; }
 
 void clMnSystem::Update() {
     if (teSingleton<clMenuInput>::GetInstance()) {
-        clMenuInput *in = teSingleton<clMenuInput>::ms_instance;
-        SINGLETON_INSTANCE(in)->ProcessInput();
+        SINGLETON_INSTANCE(teSingleton<clMenuInput>::ms_instance)->ProcessInput();
     }
     if (task == 0) {
         int st = state;

@@ -45,8 +45,7 @@ extern const int g_continueTimerStart = g_countdownFrames;
 CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
     window = new FlowPanel;
     window->showBg = 1;
-    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    in->SetEnabled(1);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
 }
 
 CoinCounter::~CoinCounter() {
@@ -334,8 +333,7 @@ void clRsContinueTask::Update() {
         if (state == STATE_COIN_COUNT) {
             this->detail->Update(0, 0);
         } else {
-            clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-            this->detail->Update(in->dir, 0);
+            this->detail->Update(teSingleton<clMenuInput>::GetInstance()->dir, 0);
         }
     }
     counter->Update();

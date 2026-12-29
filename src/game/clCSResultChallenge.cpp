@@ -462,8 +462,7 @@ inline void HudResSet::AnimResult() {
         if (a > 255) {
             a = 255;
         }
-        float s = 0.2f * t + 1.1f;
-        SetScale(1, 5, s);
+        SetScale(1, 5, 0.2f * t + 1.1f);
         unsigned int color = HudColor_SetAlpha(0xFFFFFF00, a);
         SetColor(1, 5, color);
     } else if (timer >= 30) {

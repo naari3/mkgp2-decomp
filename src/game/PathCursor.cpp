@@ -37,8 +37,7 @@ inline float PathCursor::Distance(float x, float y, float z) {
     if (points == 0) {
         return -1.0f;
     }
-    Waypoint *p = &points[cursor];
-    return p->WaypointDistance(x, y, z);
+    return points[cursor].WaypointDistance(x, y, z);
 }
 
 inline float PathCursor::OffsetDistance(int step, float x, float y, float z) {

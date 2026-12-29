@@ -3638,8 +3638,7 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
     if (!CameraOff_Get()) {
         logo = 0;
         cam = new NamCamCapture;
-        NamCamCapture *c = cam;
-        c->Start();
+        cam->Start();
     } else {
         logo = 1;
         cam = 0;

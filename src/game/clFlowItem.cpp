@@ -1012,8 +1012,7 @@ clFlowItem::clFlowItem() {
     this->itemGrid = new ItemGridState;
     SetSyncTarget(FLOW_ITEM + 1);
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-        in->SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     InitBGM();
     SetupBgSprites(1);

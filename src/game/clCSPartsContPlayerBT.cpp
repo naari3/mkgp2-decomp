@@ -154,8 +154,7 @@ clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
     PreloadResource(RES_SLOT_FRAME_ABSENT_0);
     for (int i = 0; i < 4; i++) {
         icons[i] = new SlotIcon(i);
-        Sprite *o = icons[i]->anim->sprite;
-        o->SetPos(143.0f * i + 105.0f, 387.0f);
+        icons[i]->anim->sprite->SetPos(143.0f * i + 105.0f, 387.0f);
     }
 }
 

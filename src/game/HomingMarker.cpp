@@ -479,8 +479,7 @@ void HomingReticle::Update() {
         break;
     }
     case PHASE_SEARCH: {
-        float t = Pulse(this->t);
-        subs[0].Set(32.0f, 0.0f, kColorCyan, t);
+        subs[0].Set(32.0f, 0.0f, kColorCyan, Pulse(this->t));
         subs[1].Set(42.0f, 0.0f, kColorCyan, 1.0f);
         subs[2].on = 0;
         subs[3].on = 0;

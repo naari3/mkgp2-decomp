@@ -547,8 +547,7 @@ extern "C" int ReleaseResource(int id) {
 
 extern "C" void ResEntry_ReleaseAll(void) {
     for (int i = 0; i < 600; i++) {
-        ResourceSlot *e = &g_spriteResSlots[i];
-        e->Release();
+        g_spriteResSlots[i].Release();
         g_spriteResRefCounts[i] = 0;
     }
 }

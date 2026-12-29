@@ -225,8 +225,7 @@ void clEzMenu::DrawTitle() { DrawFirstSprites(); }
 
 void clEzMenu::TickTitleToSelect() {
     unsigned char v = fade->Value();
-    unsigned int c = WithAlpha(0xFFFFFF00, v);
-    SetColorRange(0, 6, c);
+    SetColorRange(0, 6, WithAlpha(0xFFFFFF00, v));
     SetAlphaRange(12, 19, (unsigned char)(255 - v));
     fade->Step();
     if (fade->Done()) {
@@ -241,8 +240,7 @@ void clEzMenu::TickTitleToSelect() {
 
 void clEzMenu::TickSelectToTitle() {
     unsigned char v = fade->Value();
-    unsigned int c = WithAlpha(0xFFFFFF00, (unsigned char)(255 - v));
-    SetColorRange(0, 6, c);
+    SetColorRange(0, 6, WithAlpha(0xFFFFFF00, (unsigned char)(255 - v)));
     SetAlphaRange(12, 19, v);
     fade->Step();
     if (fade->Done()) {
@@ -301,8 +299,7 @@ void clEzMenu::DrawSelect() {
 
 void clEzMenu::TickSelectToOption() {
     unsigned char v = fade->Value();
-    unsigned int c = WithAlpha(0xFFFFFF00, (unsigned char)(255 - v));
-    SetColorRange(12, 19, c);
+    SetColorRange(12, 19, WithAlpha(0xFFFFFF00, (unsigned char)(255 - v)));
     SetAlphaRange(19, 26, v);
     fade->Step();
     if (fade->Done()) {
@@ -313,8 +310,7 @@ void clEzMenu::TickSelectToOption() {
 
 void clEzMenu::TickOptionToSelect() {
     unsigned char v = fade->Value();
-    unsigned int c = WithAlpha(0xFFFFFF00, v);
-    SetColorRange(12, 19, c);
+    SetColorRange(12, 19, WithAlpha(0xFFFFFF00, v));
     SetAlphaRange(19, 26, (unsigned char)(255 - v));
     fade->Step();
     if (fade->Done()) {
