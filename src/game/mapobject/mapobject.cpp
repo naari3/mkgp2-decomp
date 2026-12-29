@@ -1451,7 +1451,7 @@ clModelGroup::clModelGroup(ModelEntry *entry) {
     obj->SetAnimLoop();
     for (int i = 0;; i++) {
         ModelDef *d =
-            (ModelDef *)&entry->defs[i]; /* the tables are const; clModel takes ModelDef * (mangled names) */
+            (ModelDef *)&entry->defs[i]; /* the tables are const, but const parameters do not match here */
         if (d->type == MODEL_END) {
             break;
         }

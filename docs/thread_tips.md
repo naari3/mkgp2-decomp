@@ -16145,3 +16145,8 @@ runs written out more than once. What decided whether a helper fits:
   the cast's type (`python3 -I tools/helpers/return_type.py <f> bool`). The
   same goes for `won & 0xff` on a parameter: `clCGame::SaveResult` takes a
   `bool`, once the members passed to it are `bool` too.
+- The same for parameters: `(unsigned char)x` at every caller, or `x & 0xff`
+  in the body, means the parameter is narrow. `python3 -I
+  tools/helpers/param_type.py <f> <index> <type>` tries it with the callers'
+  casts dropped. A `void *` or `float *` that every caller fills with a matrix
+  is `float (*)[4]`. Rename the symbol in symbols.txt afterwards.
