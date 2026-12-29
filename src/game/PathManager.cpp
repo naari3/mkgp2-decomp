@@ -425,12 +425,8 @@ float Point_Distance(float ax, float ay, float az, float bx, float by, float bz)
     return sqrtf((dx*dx + dy*dy) + dz*dz);
 }
 
-/*
- * PathManager::RefreshFinishPositions @ 0x8003B668 (size 0x5C).
- *
- * For each of the PATH_KARTS path entries that is on a node (node >= 0), stores
- * KartDriver::RecordRank of its kart as the entry's rank.
- */
+/* For each of the PATH_KARTS path entries that is on a node (node >= 0),
+ * stores KartDriver::RecordRank of its kart as the entry's rank. */
 void PathManager::RefreshFinishPositions()
 {
     int playerIdx = 0;

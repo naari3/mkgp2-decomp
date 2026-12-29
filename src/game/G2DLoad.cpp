@@ -186,7 +186,6 @@ static void FifoPositionAtDepth(float x, float y, const G2DDrawDesc *description
 
 /* ==== definitions, highest address first ==== */
 
-/* clTile::Setup @ 0x801F894C */
 void clTile::Setup() {
     GXSetNumTexGens(0);
     GXSetNumChans(1);
@@ -202,7 +201,6 @@ void clTile::Setup() {
     }
 }
 
-/* clTile::Draw @ 0x801F8728 */
 void clTile::Draw() {
     RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -227,7 +225,6 @@ void clTile::Draw() {
     }
 }
 
-/* clLightSpr::Setup @ 0x801F8668 */
 void clLightSpr::Setup() {
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
@@ -244,7 +241,6 @@ void clLightSpr::Setup() {
     }
 }
 
-/* clLightSpr::Draw @ 0x801F8404 */
 void clLightSpr::Draw() {
     RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -269,7 +265,6 @@ void clLightSpr::Draw() {
     }
 }
 
-/* clSprite::Setup @ 0x801F8250 */
 void clSprite::Setup() {
     int offset;
     GXSetNumTexGens(1);
@@ -305,7 +300,6 @@ void clSprite::Setup() {
     }
 }
 
-/* clSprite::Draw @ 0x801F7F50 (~RotatedQuad follows at 0x801F8214) */
 void clSprite::Draw() {
     RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -401,8 +395,8 @@ TPLHolder::~TPLHolder() {
 }
 
 extern "C" {
-/* G2D_Begin @ 0x801F7C18: enters the 2D pass (saves the GX state, sets the
- * depth test and the overlay view). Callers draw between it and G2D_End. */
+/* Enters the 2D pass (saves the GX state, sets the depth test and the overlay
+ * view). Callers draw between it and G2D_End. */
 void G2D_Begin(unsigned int mode) {
     g_g2dDrawMode = mode;
     GXSetZCompLoc(0);
@@ -419,7 +413,7 @@ void G2D_Begin(unsigned int mode) {
     g_g2dCachedDraw.texture = 0;
 }
 
-/* G2D_End @ 0x801F7B98: leaves the 2D pass and restores the saved GX state. */
+/* Leaves the 2D pass and restores the saved GX state. */
 void G2D_End(void) {
     GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);

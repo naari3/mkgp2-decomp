@@ -127,7 +127,6 @@ inline void RandomState::StopRoll() {
     last = selected;
 }
 
-/* clFlowRoulette::clFlowRoulette @ 0x801CC2EC */
 clFlowRoulette::clFlowRoulette() :
     timeLeft(-1.0f), child(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SELECT, -1, 5)) {
     int i, j, character;
@@ -316,7 +315,6 @@ void RandomState::Step() {
     }
 }
 
-/* clFlowRoulette::Update @ 0x801CBD58 */
 int clFlowRoulette::Update() {
     RumbleUpdate();
     ++ticks;
@@ -377,8 +375,7 @@ int clFlowRoulette::Update() {
     return Decide();
 }
 
-/* clFlowRoulette::Draw @ 0x801CBCAC. Local declaration order drives
-   register allocation. */
+/* Local declaration order drives register allocation. */
 void clFlowRoulette::Draw() {
     int k;
     void *ctx;
@@ -424,8 +421,8 @@ inline void clFlowRoulette::StopSlot(int slot) {
 
 
 
-/* clFlowRoulette::Decide @ 0x801CB818: stop the reels one by one (button or
-   timeout), fade the labels in, and return the next scene id (-1 = stay). */
+/* Stops the reels one by one (button or timeout), fades the labels in, and
+ * returns the next scene id (-1 = stay). */
 int clFlowRoulette::Decide() {
     if (result != -1) {
         return result;
@@ -489,10 +486,9 @@ int clFlowRoulette::Decide() {
     return result;
 }
 
-/* clFlowRoulette::CommitSlotAnim @ 0x801CB620: rebuild the slot's sprite
-   animation keys from the item descriptor, recolour the slot's four labels,
-   and pin each label to its layout anchor (evaluated at the anim's end time,
-   then the anim time is restored). */
+/* Rebuilds the slot's sprite animation keys from the item descriptor,
+ * recolours the slot's four labels, and pins each label to its layout anchor
+ * (evaluated at the anim's end time, then the anim time is restored). */
 void clFlowRoulette::CommitSlotAnim(int slot, int item) {
     Sprite *sprite;
     SpriteAnimSample pos;

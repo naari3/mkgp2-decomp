@@ -304,13 +304,9 @@ int StrPcb::RunAndWaitIdle() {
     return WaitForLinkState(0);
 }
 
-/*
- * StrPcb::WaitForState1 @ 0x80037CC0 (0x148).
- *
- * Built with GC/1.3: under 1.3.2 the pcb/timeout callee-saved registers
- * come out swapped. The error check compares the code bytes as int
- * (target cmpwi), so the TU keeps its own copy of the header inline.
- */
+/* Built with GC/1.3: under 1.3.2 the pcb/timeout callee-saved registers come
+ * out swapped. The error check compares the code bytes as int (target cmpwi),
+ * so the TU keeps its own copy of the header inline. */
 int StrPcb::WaitForState1() {
     if (intensityMode == 0) {
         return 1;

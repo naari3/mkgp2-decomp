@@ -358,11 +358,10 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
     }
 }
 
-/* KartAudioChannel::SetSurfaceSE @ 0x8005967C (size 0x1B0).
- * Picks the surface SE for the two ground types under the kart (the lower
+/* Picks the surface SE for the two ground types under the kart (the lower
  * table index wins; speed <= 0 means "no surface"), and when it changed,
- * stops the previous loop and starts the new one (plus its positional copy
- * at the kart when the channel has a source and is not muted). */
+ * stops the previous loop and starts the new one (plus its positional copy at
+ * the kart when the channel has a source and is not muted). */
 void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
 {
     SoundSource *src;

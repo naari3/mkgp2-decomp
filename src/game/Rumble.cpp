@@ -66,12 +66,8 @@ inline RumbleState::~RumbleState() {
     Apply();
 }
 
-/*
- * InitRumbleController @ 0x80169D60 (size 0x90).
- *
- * Lazy-init for the global rumble controller state (`g_rumble`, .sbss).
- * Returns 1 if there is one (now), otherwise 0.
- */
+/* Lazy-init for the global rumble controller state (`g_rumble`, .sbss).
+ * Returns 1 if there is one (now), otherwise 0. */
 int InitRumbleController(int useJvs) {
     if (g_rumble == 0) {
         g_rumble = new RumbleState(useJvs);

@@ -185,7 +185,6 @@ static int Tach_GlyphRes(int glyph) {
     return g_tachGlyphRes[glyph][g_tachUnit];
 }
 
-/* Tachometer_RenderDigits @ 0x800AB324 (0x398 bytes). */
 int Tachometer_RenderDigits() {
     float onesY;
     float onesX;

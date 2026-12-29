@@ -145,8 +145,7 @@ void HudManager::SetTimeLeft(float v) {
     }
 }
 
-/* SetCurrentLap @ 0x80253F84: cache the current lap and forward it to
- * the clLapDisp in the lap slot. */
+/* Cache the current lap and forward it to the clLapDisp in the lap slot. */
 
 void HudManager::SetCurrentLap(int currentLap) {
     lap = currentLap;
@@ -155,8 +154,7 @@ void HudManager::SetCurrentLap(int currentLap) {
     }
 }
 
-/* SetTotalLaps @ 0x80253F34: forward the lap count to the clLapDisp
- * in the lap slot. */
+/* Forward the lap count to the clLapDisp in the lap slot. */
 
 void HudManager::SetTotalLaps(int totalLaps) {
     if (parts[HUD_LAP] != 0) {
@@ -186,8 +184,7 @@ void HudManager::SetSpeedPercent(float) {}
 
 void HudManager::SetScale(float) {}
 
-/* SetRacePosition @ 0x80253E68: forward the race position to the
- * clRnkDisp in the rank slot. */
+/* Forward the race position to the clRnkDisp in the rank slot. */
 
 void HudManager::SetRacePosition(int newPosition) {
     if (parts[HUD_RANK] != 0) {
@@ -327,7 +324,7 @@ void HudManager::HideAll() {
     }
 }
 
-/* FrameUpdate @ 0x80253658: per-frame update of the race HUD manager.
+/* Per-frame update of the race HUD manager.
  *
  * Updates every HUD part, adds the next start-countdown popup (digit, or the
  * "GO" flash at 0) when the global countdown phase reaches the manager's

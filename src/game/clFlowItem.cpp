@@ -987,9 +987,8 @@ void ItemSelectState::FillRemainingSlots() {
     }
 }
 
-/* clFlowItem::clFlowItem @ 0x802383A0 - the new-expressions carry the
- * DELETEPOINTER guards, the ResCtrl local the DESTROYLOCAL region, the ctor
- * body the DESTROYBASE region. */
+/* The new-expressions carry the DELETEPOINTER guards, the ResCtrl local the
+ * DESTROYLOCAL region, the ctor body the DESTROYBASE region. */
 clFlowItem::clFlowItem() {
     this->frameCounter = 0;
     this->subState = ITEMFLOW_BEGIN;
@@ -1073,9 +1072,9 @@ clFlowItem::~clFlowItem() {
     SpriteHandle_ResetAll();
 }
 
-/* clFlowItem::Update @ 0x80237BE0: rumble bookkeeping, the 5-state award
- * flow state machine, sprite anim advance, and the display/message window
- * updates. Returns the next scene id (-1 = stay). */
+/* Rumble bookkeeping, the 5-state award flow state machine, sprite anim
+ * advance, and the display/message window updates. Returns the next scene id
+ * (-1 = stay). */
 int clFlowItem::Update() {
     PlayerData *pd = &g_playerData;
     int alpha;
@@ -1207,9 +1206,8 @@ int clFlowItem::Update() {
     return nextSceneId;
 }
 
-/* clFlowItem::Draw @ 0x802379F8: background sprite groups, the selection
- * HUD, the icon pack and the roulette grid, then the item display and the
- * message window. */
+/* Background sprite groups, the selection HUD, the icon pack and the roulette
+ * grid, then the item display and the message window. */
 void clFlowItem::Draw() {
     for (int i = 0; i < 2; i++) {
         if (bgSpr[i]) {
