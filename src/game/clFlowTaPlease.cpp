@@ -84,10 +84,10 @@ static const int taRounds[8][2] = {
 /* Shows the two course labels, round number and course symbol of cup's
  * round on the panel. */
 inline void clFlowTaPlease::SetTrackLabels(unsigned int round, int cup) {
-    this->sprite->SetAnimParam(0xA9C, (short)taLabels[cup][round][0]);
-    this->sprite->SetAnimParam(0xA9D, (short)taLabels[cup][round][1]);
-    this->sprite->SetAnimParam(0x1E5B, (short)taRounds[cup][round]);
-    this->sprite->SetAnimParam(0x1AB4, (short)taSymbols[cup][round]);
+    this->sprite->SetAnimParam(0xA9C, taLabels[cup][round][0]);
+    this->sprite->SetAnimParam(0xA9D, taLabels[cup][round][1]);
+    this->sprite->SetAnimParam(0x1E5B, taRounds[cup][round]);
+    this->sprite->SetAnimParam(0x1AB4, taSymbols[cup][round]);
 }
 inline void C8SetDigit(Sprite *s, int value, short *digit) {
     s->SetAnimParam(*digit, (short)(value + 0x1A9A));

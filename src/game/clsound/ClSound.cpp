@@ -743,7 +743,7 @@ void ClSound_InitSoundSystem(void) {
                             for (int i = 0; i < 22; i++) {
                                 int group = sSoundGroups[i];
                                 if (group >= 0) {
-                                    sndPushGroup(g_sndProjectData, (unsigned short)group, samples,
+                                    sndPushGroup(g_sndProjectData, group, samples,
                                                  g_sndSampleDir, g_sndPoolData);
                                 }
                             }

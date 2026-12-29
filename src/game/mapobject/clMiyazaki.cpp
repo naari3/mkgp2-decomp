@@ -1122,7 +1122,7 @@ int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection
                         const char *name = HSD_ArchiveGetPublicName(archive, i - 1);
                         if (name == 0) break;
                         if (strcmp(name, "scene_data") != 0) {
-                            if ((unsigned int)i == selection)
+                            if (i == selection)
                                 HSD_JObjClearFlagsAll(g_miyazakiViewerModel->ResolveJointByName(name), JOBJ_HIDDEN);
                             else HSD_JObjSetFlagsAll(g_miyazakiViewerModel->ResolveJointByName(name), JOBJ_HIDDEN);
                         }

@@ -66,7 +66,7 @@ static void Console_PutRow(char *row, int x, const char *s, int n) {
     const char *p = s;
     for (i = 0; i < n; i++) {
         int c = i + x;
-        if (c >= 0 && (unsigned int)c < g_dbgConsoleCols) {
+        if (c >= 0 && c < g_dbgConsoleCols) {
             row[c] = *p;
         }
         p++;
@@ -79,7 +79,7 @@ void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     if (g_dbgConsoleBuf == 0) {
         return;
     }
-    if (y < 0 || (unsigned int)y >= g_dbgConsoleRows) {
+    if (y < 0 || y >= g_dbgConsoleRows) {
         return;
     }
     va_start(ap, fmt);

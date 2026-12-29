@@ -240,7 +240,7 @@ void clAccoladeTask::Update() {
         break;
     }
     case STAGE_HOLD:
-        if (timer >= 90.0f || (unsigned char)pressed) {
+        if (timer >= 90.0f || pressed) {
             timer = 0.0f;
             stage = STAGE_DIM;
         }

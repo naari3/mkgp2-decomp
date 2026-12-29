@@ -309,7 +309,7 @@ extern "C" unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radi
 #ifdef __MWERKS__
         return; /* sic: original returns whatever is in r3 */
 #else           /* C++ needs a value: r3 still holds pos here (matching_rules 54) */
-        return (unsigned char)(unsigned long)pos;
+        return (unsigned char)pos;
 #endif
     }
     unsigned char hit = 0;

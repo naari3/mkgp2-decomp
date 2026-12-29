@@ -102,7 +102,7 @@ inline clRsCardT1::clRsCardT1() :
     PreloadResource(RES_BLANK);
     PreloadResource(RES_SEL3_SHADOW);
     PreloadResource(RES_SEL_CARD_MARIO);
-    fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
+    fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
     message->showBg = 1;
     message->autoClose = 0;
     if (CardSession_IsRwDone() == 1) {
@@ -275,7 +275,7 @@ void clRsCardT1::Update() {
     case PHASE_WAIT_EJECT:
         if (CardCmd_GetSubStep() == CARDCMD_DONE) {
             this->message->Close();
-            this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
+            this->fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
             this->phase = PHASE_FADE_OUT;
         }
         break;
@@ -290,7 +290,7 @@ void clRsCardT1::Update() {
         if (this->message->state == 0) {
             if (g_playerData.playsLeft <= 0) {
                 this->message->SetLayout(FLOWMSG_RENEW_DUE);
-                this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
+                this->fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
                 this->phase = PHASE_NO_PLAYS;
             } else {
                 this->message->Close();
@@ -328,7 +328,7 @@ clRsCard::clRsCard() :
     if (teSingleton<clMenuInput>::GetInstance()) {
         teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
-    fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
+    fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
     name = new NameEntry(isEnglishVersion() == 0 ? 1 : 0);
     message->showBg = 1;
     message->autoClose = 0;
@@ -357,12 +357,12 @@ void clRsCard::Initial() {
         if (CardRwOff_Get()) {
             this->state = STATE_NOTICE;
             int duration = g_cardFadeFrames;
-            this->fader->Set(0, duration, (short)duration);
+            this->fader->Set(0, duration, duration);
             this->message->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
         } else if (Sci2Card_IsDispenserEmpty()) {
             this->state = STATE_NOTICE;
             int duration = g_cardFadeFrames;
-            this->fader->Set(0, duration, (short)duration);
+            this->fader->Set(0, duration, duration);
             this->message->SetLayout(FLOWMSG_NO_NEW_CARDS);
         } else {
             g_cardMenuStep = 5;
@@ -377,7 +377,7 @@ void clRsCard::Initial() {
         if (Sci2Card_IsDispenserEmpty()) {
             clMnTaskManager *list = this->list.get();
             list->Add(new clMnCardRenew(1, TASK_RENEW), 40);
-            this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
+            this->fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
             this->state = STATE_NOTICE;
         } else {
             clMnTaskManager *list = this->list.get();
@@ -489,7 +489,7 @@ void clRsCard::RewriteOldCard() {
                 clMnTaskManager *list = this->list.get();
                 list->Add(new clMnCardRenew(1, TASK_RENEW), 40);
                 if (Sci2Card_IsDispenserEmpty()) {
-                    this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
+                    this->fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
                     this->state = STATE_NOTICE;
                 } else {
                     this->state = STATE_RENEW;

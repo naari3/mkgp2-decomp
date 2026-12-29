@@ -858,7 +858,7 @@ void ItemSelectState::Update() {
     case ItemSelectState::PHASE_DIM_IN:
         fadeAlpha = 128.0f * (phaseFrames / 5.0f);
         if (phaseFrames >= 5) phase = ItemSelectState::PHASE_WAIT;
-        SpriteHandle_SetCornerAlpha(sprites[4], (unsigned char)fadeAlpha);
+        SpriteHandle_SetCornerAlpha(sprites[4], fadeAlpha);
         break;
     case ItemSelectState::PHASE_DIM_OUT:
         fadeAlpha = 128.0f * (1.0f - phaseFrames / 5.0f);
@@ -867,7 +867,7 @@ void ItemSelectState::Update() {
             phase = ItemSelectState::PHASE_PICK;
             SpriteHandle_SetActiveFlag(sprites[4], 0);
         }
-        SpriteHandle_SetCornerAlpha(sprites[4], (unsigned char)fadeAlpha);
+        SpriteHandle_SetCornerAlpha(sprites[4], fadeAlpha);
         break;
     case ItemSelectState::PHASE_PICK: {
         if (input->held == 1) {

@@ -276,7 +276,7 @@ void clMnCardT01::Update() {
                 switch (CardErr_CheckNewCardSave(Sci2Card_GetJobResult())) {
                 case CARDACT_NONE:
                     subState = SAVE_SHOW_ITEM;
-                    fader->Set(0, g_mnFadeFrames, (short)g_mnFadeFrames);
+                    fader->Set(0, g_mnFadeFrames, g_mnFadeFrames);
                     CreditMgr_TryConfirmPlay(CREDIT_SLOT_CARD_BUY);
                     break;
                 case CARDACT_ERROR_LINK:

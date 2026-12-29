@@ -144,7 +144,7 @@ void clMnCardT02::Eject() {
     case STEP_EJECT_START:
         if (MsgPopup_GetCurrent() == -1) {
             subState = STEP_EJECTING;
-            fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
+            fader->Set(0, g_cardFadeLength, g_cardFadeLength);
             if (g_cardT02PopupAlt == 1) {
                 MsgPopup_Open(POPUP_RENEWED_CARD_OUT);
             } else {
@@ -158,7 +158,7 @@ void clMnCardT02::Eject() {
         if (card_eject_state_machine()) {
             switch (CardErr_CheckEject(Sci2Card_GetJobResult())) {
             case CARDACT_NONE:
-                fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
+                fader->Set(0, g_cardFadeLength, g_cardFadeLength);
                 subState = STEP_EJECTED;
                 break;
             case CARDACT_ERROR_LINK:
@@ -210,7 +210,7 @@ void clMnCardT02::Save() {
             switch (CardErr_CheckRewrite(Sci2Card_GetJobResult())) {
             case CARDACT_NONE:
                 subState = STEP_SAVED;
-                fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
+                fader->Set(0, g_cardFadeLength, g_cardFadeLength);
                 break;
             case CARDACT_ERROR_LINK:
             case CARDACT_ERROR_DEVICE:
@@ -283,7 +283,7 @@ void clMnCardT02::Update() {
             }
         }
         CreditMgr_SetActiveSlot(slot);
-        fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
+        fader->Set(0, g_cardFadeLength, g_cardFadeLength);
         this->state = STATE_INTRO_WAIT;
         break;
     case STATE_INTRO_WAIT:
@@ -296,7 +296,7 @@ void clMnCardT02::Update() {
         if (fader->frame >= fader->duration || input->IsPressed(g_mnProceedButtons[0])) {
             if (Sci2Card_IsDispenserEmpty()) {
                 MsgPopup_Open(POPUP_NO_NEW_CARDS);
-                fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
+                fader->Set(0, g_cardFadeLength, g_cardFadeLength);
                 waitTimer = 180;
                 this->state = STATE_NO_NEW_CARD;
             } else {
