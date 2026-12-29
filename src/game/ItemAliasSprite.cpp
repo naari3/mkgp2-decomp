@@ -166,26 +166,6 @@ int Item_GetCategory(int idx) {
     return ItemClass_GetCategory(idx);
 }
 
-/* The icon sprite of item, through its alias source; alias gets the alias
- * flag (0 for item 0). Unknown ids give the last descriptor's icon. */
-static int ResolveItem(int item, signed char *alias) {
-    if (alias) {
-        *alias = 0;
-    }
-    unsigned int index;
-    signed char scratch;
-    if (item < 0 || item >= ITEM_LOOKUP_COUNT) {
-        index = ITEM_DESC_UNKNOWN;
-    } else {
-        int source = ItemAlias_DestToSource((unsigned char)item, &scratch);
-        if (alias && item != 0) {
-            *alias = scratch;
-        }
-        index = g_itemIdToIndexTable[source];
-    }
-    return g_itemDescriptors[index].spriteId;
-}
-
 ItemAliasSprite::ItemAliasSprite(int style_, int layer_) {
     style = style_;
     layer = layer_;
@@ -196,7 +176,7 @@ ItemAliasSprite::ItemAliasSprite(int style_, int layer_) {
     color = 0xFFFFFFFF;
     active = 1;
     item = 0;
-    resource = ResolveItem(0, &alias);
+    resource = Item_GetIconSprite(0, (unsigned char *)&alias);
     ResCtrl rc;
     rc.Clear();
     rc.resId = RES_ITEM_TILE_UNKNOWN;
@@ -223,7 +203,7 @@ void ItemAliasSprite::SetItem(int item) {
         resource = sAliasSpriteIds[item - ITEM_COUNT];
         alias = 0;
     } else {
-        resource = ResolveItem(this->item, &alias);
+        resource = Item_GetIconSprite(this->item, (unsigned char *)&alias);
     }
 }
 

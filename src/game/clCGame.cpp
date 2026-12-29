@@ -545,7 +545,7 @@ const void *MiniGame_GetCourseData() {
 
 union CoinTable *MiniGame_GetCoinTable() {
     int course = course_index();
-    int half = g_roundIndex > ROUND_INDEX_LAST_NORMAL;
+    int half = IsUraCourseFromSubMode();
     int cc = g_ccClass;
 
     if (course < 0 || half < 0 || cc < 0) {
@@ -613,7 +613,7 @@ int clCGame::CalcResultText(unsigned char goal, int text) {
             PlayerData_RecordCupClear(&g_playerData, g_cupId, afterFinal, 1);
         }
         PlayStats_OnMissionResult_Stub();
-        CheckCard(g_roundIndex > ROUND_INDEX_LAST_NORMAL, g_ccClass, CupIndexOf(g_cupId));
+        CheckCard(IsUraCourseFromSubMode(), g_ccClass, CupIndexOf(g_cupId));
         if (hook != 0) {
             hook->NokoNokoHook(0, text);
         }
