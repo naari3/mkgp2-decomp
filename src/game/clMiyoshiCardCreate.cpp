@@ -179,9 +179,9 @@ int clMiyoshi::Update() {
     }
     state->counter++;
     if (state->IsDone()) {
-        return -4;
+        return FLOWJUMP_MENU;
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 /* The debug card maker's page: the card's character, cup clears per class,
  * flags, wins and mileage (shown as rows*100-1), with a blinking "*" at the

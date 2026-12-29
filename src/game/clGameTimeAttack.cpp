@@ -4,6 +4,7 @@
  * class action (vtable + RTTI base list) before the ctor is generated, so the
  * ctor reaches the vtable through the .data section anchor (target:
  * anchor+0x658). */
+#include "game/InputButtons.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/KartModelFiles.h"
@@ -514,7 +515,7 @@ int clGameTimeAttack::Update()
             KartDriver *render = (g_carObjects[0])->GetDriver();
             if (render->GetCurrentItemId() != -1) {
                 if (!(g_carObjects[0])->IsInWarpZone()) {
-                    if (Input_IsItemButtonPressed(pad->GetPressed(0xe3ff)) && render->UseItem(0, 0)) {
+                    if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && render->UseItem(0, 0)) {
                         clRankLog *stats = teSingleton<clRankLog>::GetInstance();
                         if (stats) stats->OnItemUsed(GetDisplayBufferIndex(), 0);
                         (g_carObjects[0])->ApplyBoost(5, 3.0f);
