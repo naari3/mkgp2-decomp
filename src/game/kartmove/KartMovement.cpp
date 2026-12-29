@@ -792,7 +792,7 @@ void KartMovement::CollisionUpdate() {
                     float height = groundHeight - cp->y;
                     if (height > 5.0f && height < 15.0f && this->currentSpeed > 100.0f) {
                         float speed = 0.7f*this->speedCurve.progress;
-                        float maxSpeed = this->speedCurve.speedTable[this->speedCurve.speedClass].maxProgress;
+                        float maxSpeed = this->speedCurve.Table().maxProgress;
                         if (speed > maxSpeed) speed = maxSpeed;
                         this->speedCurve.progress = speed;
                         int count = 0;
@@ -823,7 +823,7 @@ void KartMovement::CollisionUpdate() {
                 this->hitTimer = 15;
                 if (this->speedCurve.progress > 2000.0f) {
                     float speed = 0.99f*this->speedCurve.progress;
-                    float maxSpeed = this->speedCurve.speedTable[this->speedCurve.speedClass].maxProgress;
+                    float maxSpeed = this->speedCurve.Table().maxProgress;
                     if (speed > maxSpeed) speed = maxSpeed;
                     this->speedCurve.progress = speed;
                 }
@@ -1028,23 +1028,8 @@ float KartMovement::CalcCurrentSpeed(int) const {
 
 /* ---- KartMovement::CalcMaxSpeed ---- */
 
-inline float KartMovement::LookupSpeed() {
-    float s = 0.0f;
-    for (int i = 0; i < speedCurve.speedTable[speedCurve.speedClass].count; i++) {
-        const SpeedTable *t = &speedCurve.speedTable[speedCurve.speedClass];
-        if (fabsf(t->pts[i].key - t->maxProgress) < 1.0f) {
-            s = speedCurve.speedTable[speedCurve.speedClass].pts[i].speed;
-            break;
-        }
-    }
-    if (speedCurve.clamp == 1 && s >= 55.555557f) {
-        s = 55.555557f;
-    }
-    return s;
-}
-
 float KartMovement::CalcMaxSpeed(int) {
-    return 3.6f * LookupSpeed();
+    return 3.6f * speedCurve.ClampedTopSpeed();
 }
 
 /* The reverse switch: the steering flag and the movement flag together

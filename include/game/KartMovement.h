@@ -142,10 +142,8 @@ struct KartMovement {
     void SetLevel(int level, float minTimer);
     void AddImpactClamped(const Vec3c &v);
     void SetWarpVelocity(const Vec3c &v);
-    float CalcKeySpeedFromTable();
     float MinimumResponse();
     void ApplyDisplacement(Vec3c &displacement, float scale);
-    float LookupSpeed();
 };
 
 typedef char KartMovementSizeCheck[(sizeof(KartMovement) == 0x324) ? 1 : -1];

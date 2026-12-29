@@ -641,22 +641,6 @@ inline void KartMovement::AddImpactClamped(const Vec3c &v) {
     }
 }
 
-/* The speed at the top of the current speed table: the entry whose key is
- * the table's maximum progress. KartMovement::CalcKeySpeedFromTable below is
- * the same loop with the cap; GetEngineVolume calling it builds other code. */
-inline float clCarObject::GetTopSpeed() {
-    KartMovement *mv = movement.get();
-    float speed = 0.0f;
-    for (int i = 0; i < mv->speedCurve.speedTable[mv->speedCurve.speedClass].count; i++) {
-        if (fabsf(mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key -
-                          mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress) < 1.0f) {
-            speed = mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].speed;
-            break;
-        }
-    }
-    return speed;
-}
-
 /* The engine sound level: engineVolume scaled by how far the kart is along
  * its speed curve (by speed over top speed while the curve is capped, 1.1x
  * after more than 1/15 s in the air), clamped to 0..engineVolume. */
@@ -669,11 +653,10 @@ inline float clCarObject::GetEngineVolume() {
     if (gate == 1) {
         if (mv->airborne == 1 && airTime > 0.06666667f) {
             drift *= 1.1f;
-            vol = Saturate<float>(drift * (mv->speedCurve.progress /
-                                           mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress),
+            vol = Saturate<float>(drift * (mv->speedCurve.ProgressRatio()),
                                   0.0f, drift);
         } else if (mv->speedCurve.capped == 1) {
-            float best = GetTopSpeed();
+            float best = movement->speedCurve.TopSpeed();
             if (mv->speedCurve.clamp == 1) {
                 if (best >= 55.555557f) {
                     best = 55.555557f;
@@ -683,12 +666,12 @@ inline float clCarObject::GetEngineVolume() {
                                   drift);
         } else {
             float rr2 =
-                mv->speedCurve.progress / mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress -
+                mv->speedCurve.ProgressRatio() -
                 0.1f;
             vol = Saturate<float>(rr2 * drift, 0.0f, drift);
         }
     } else {
-        float rr = mv->speedCurve.progress / mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress;
+        float rr = mv->speedCurve.ProgressRatio();
         vol = Saturate<float>(rr * drift, 0.0f, drift);
     }
     return vol;
@@ -793,28 +776,9 @@ inline void clCarObject::ApplyWaitingItem(ItemEffectBus *bus, int result) {
     }
 }
 
-/* The top speed of the current speed table (see GetTopSpeed), capped at
- * 200 km/h (55.6 m/s) while the table is clamped. */
-inline float KartMovement::CalcKeySpeedFromTable() {
-    float keySpeed = 0.0f;
-    for (int i = 0; i < speedCurve.speedTable[speedCurve.speedClass].count; i++) {
-        if (fabsf(speedCurve.speedTable[speedCurve.speedClass].pts[i].key -
-                          speedCurve.speedTable[speedCurve.speedClass].maxProgress) < 1.0f) {
-            keySpeed = speedCurve.speedTable[speedCurve.speedClass].pts[i].speed;
-            break;
-        }
-    }
-    if (speedCurve.clamp == 1) {
-        if (keySpeed >= 55.555557f) {
-            keySpeed = 55.555557f;
-        }
-    }
-    return keySpeed;
-}
-
 inline float clCarObject::CalcMaxSpeedWithBonus() {
     KartMovement *mv = movement.get();
-    float max = 3.6f * mv->CalcKeySpeedFromTable();
+    float max = 3.6f * mv->speedCurve.ClampedTopSpeed();
     max *= (1.0f + mv->coinBonus);
     return max;
 }
@@ -998,7 +962,7 @@ float clCarObject::GetSpeedRatio() { /* 0x8004EFFC size:0x44 */
     if (mv->speedCurve.progress <= 0.0f) {
         return 0.0f;
     }
-    float ratio = mv->speedCurve.progress / mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress;
+    float ratio = mv->speedCurve.ProgressRatio();
     if (ratio > 1.0f) {
         ratio = 1.0f;
     }
@@ -1022,7 +986,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
         this->camera->StepSimple(lineCam, worldObj);
     } else {
         KartMovement *mv = this->movement.get();
-        keySpeed = mv->CalcKeySpeedFromTable();
+        keySpeed = mv->speedCurve.ClampedTopSpeed();
         ratio = Saturate<float>(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), 0.0f, 1.0f);
         ItemEffectBus *bus = this->driver->itemBus;
         trainBonus = 0.0f;
