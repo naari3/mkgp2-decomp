@@ -1,5 +1,6 @@
 /* 0x8011AD98..0x8011BE4C: the mask (ITEM_KAMEN, it_w_00_mask_*.dat). */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -146,13 +147,7 @@ void Item_Tick_Kamen(ItemObject *self) {
     Vec *cam = &g_drawEffectCamera.eye;
     float pitch = Vec3_PitchTo(&self->position, cam);
     float yaw = Vec3_HorizontalYawTo(&self->position, cam);
-    Matrix4_Identity(m);
-    Mtx44_Scale_Uniform(self->scale, m, m);
-    Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
-    Matrix4_PreMultiplyRotX(pitch, m, m);
-    Matrix4_PreMultiplyRotY(yaw, m, m);
-    Mtx44_Translate(m, m, self->position);
-    self->sprite.SetMatrix(m);
+    self->PlaceTurned(m, pitch, yaw);
     ItemObject_TickTimers(sub->timers);
 }
 

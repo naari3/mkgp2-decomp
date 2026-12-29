@@ -167,13 +167,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->HitOnWithShadow();
-        sub->timers[0] = 900;
-        sub->timers[1] = 0;
-        sub->timers[2] = 10;
-        sub->phase = 0.0f;
-        self->subStep++;
-        self->AddHitEntry();
+        self->BeginSlide(sub);
     case ITEM_DROPPED_SLIDE:
         if (sub->timers[2] == 0) {
             self->velocity.x = 0.0f;

@@ -1,0 +1,32 @@
+#ifndef GAME_ITEMPLACEINLINE_H
+#define GAME_ITEMPLACEINLINE_H
+
+/* Placing an item's sprite by a matrix. In its own header so that only its
+ * users carry the inlines. */
+
+#include "game/MathLib.h"
+#include "game/types/ItemObject.h"
+
+/* Draws the item by mtx at the item's scale, and keeps where that is. */
+inline void ItemObject::PlaceScaled(float (*mtx)[4], float (*work)[4])
+{
+    Matrix4_Identity(work);
+    Mtx44_Scale_Uniform(scale, work, work);
+    Matrix4_Multiply(mtx, work, mtx);
+    sprite.SetMatrix(mtx);
+    Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
+}
+
+/* Draws the item at its own place, turned by pitch and yaw. */
+inline void ItemObject::PlaceTurned(float (*work)[4], float pitch, float yaw)
+{
+    Matrix4_Identity(work);
+    Mtx44_Scale_Uniform(scale, work, work);
+    Matrix4_PreMultiplyRotZ(rotation.z, work, work);
+    Matrix4_PreMultiplyRotX(pitch, work, work);
+    Matrix4_PreMultiplyRotY(yaw, work, work);
+    Mtx44_Translate(work, work, position);
+    sprite.SetMatrix(work);
+}
+
+#endif /* GAME_ITEMPLACEINLINE_H */

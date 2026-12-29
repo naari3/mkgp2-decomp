@@ -2,6 +2,7 @@
  * hammers, the thunder stick, the fake alarm, the monster shield, the fairy
  * and others. */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/SpriteSlot.h"
@@ -1586,11 +1587,7 @@ void Item_Tick_Conga(ItemObject *self) {
             Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), m, m);
             Matrix4_PreMultiplyTranslation(0.0f, 8.0f, -8.0f, m, m);
             Matrix4_Multiply(root, m, root);
-            Matrix4_Identity(m);
-            Mtx44_Scale_Uniform(self->scale, m, m);
-            Matrix4_Multiply(root, m, root);
-            self->sprite.SetMatrix(root);
-            Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
+            self->PlaceScaled(root, m);
             break;
         }
         if (w->launch == ITEM_LAUNCH_DISCARD) {

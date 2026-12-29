@@ -162,13 +162,7 @@ void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->HitOnWithShadow();
-        w->timers[0] = 900;
-        w->timers[1] = 0;
-        w->timers[2] = 10;
-        w->phase = 0.0f;
-        self->subStep++;
-        self->AddHitEntry();
+        self->BeginSlide(w);
     case ITEM_DROPPED_SLIDE:
         if (w->timers[2] == 0) {
             self->velocity.x = 0.0f;

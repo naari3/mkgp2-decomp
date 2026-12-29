@@ -9,6 +9,9 @@
 #include "game/MathLib.h"
 #include "game/ItemTracker.h"
 #include "game/GameIds.h"
+#include "game/AngleTurnInline.h"
+#include "game/DegToRad.h"
+#include "game/voice/RaceVoice.h"
 
 /* Stop the item: zero velocity (Vec3_Set sets a vector). */
 inline void ItemObject::Stop()
@@ -90,6 +93,17 @@ inline void ItemObject::KnockUp(float keep)
 inline void ItemObject::AccelForClass(float cap50, float cap)
 {
     AccelClampVelocity(g_ccClass == CCCLASS_50 ? cap50 : cap, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+}
+
+/* One frame of a rolling egg or barrel: falls, speeds up, turns over and
+ * faces where it goes. */
+inline void ItemObject::RollOn()
+{
+    velocity.y += -0.2f;
+    AccelForClass(12.0f, 17.0f);
+    RaceVoice_OnItemMove(&position.x);
+    Angle_TurnBy(rotation.x, 15.0f);
+    rotation.y = AngleStepTowards_Shortest(rotation.y, Vec3_ToYaw(&velocity), DEG_TO_RAD(10.0f));
 }
 
 /* Turns probe by yaw and moves it to stand off origin. */

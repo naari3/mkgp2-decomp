@@ -3,6 +3,7 @@
  * (Effect_OjamaFrameBoard_Update) that shows the thrower's name sprites; the
  * item always faces the camera and copies its matrix and alpha to the board. */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -130,13 +131,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
     Vec *cam = &g_drawEffectCamera.eye;
     float pitch = Vec3_PitchTo(&self->position, cam);
     float yaw = Vec3_HorizontalYawTo(&self->position, cam);
-    Matrix4_Identity(m);
-    Mtx44_Scale_Uniform(self->scale, m, m);
-    Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
-    Matrix4_PreMultiplyRotX(pitch, m, m);
-    Matrix4_PreMultiplyRotY(yaw, m, m);
-    Mtx44_Translate(m, m, self->position);
-    self->sprite.SetMatrix(m);
+    self->PlaceTurned(m, pitch, yaw);
     if (sub->fx != 0) {
         Vec3_Copy(&sub->fx->pos, &self->position);
         Mtx_Copy(sub->fx->slot.mtx, self->sprite.matrix);

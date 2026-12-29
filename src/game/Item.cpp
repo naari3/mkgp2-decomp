@@ -4,6 +4,7 @@
  * character, ground probes, launch and flight steps, wall bounces, hits
  * spread to the karts around, and the hit registry (ItemHitRegistry_*). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/types/Matrix44.h"
 #include "game/ItemMotionInline.h"
@@ -1151,11 +1152,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         Matrix4_PreMultiplyTranslation(0.0f, height * item->scale + offset, 0.0f, adjust, adjust);
         Matrix4_PreMultiplyRotY(yaw, adjust, adjust);
         Matrix4_Multiply(local, adjust, local);
-        Matrix4_Identity(adjust);
-        Mtx44_Scale_Uniform(item->scale, adjust, adjust);
-        Matrix4_Multiply(local, adjust, local);
-        item->sprite.SetMatrix(local);
-        Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
+        item->PlaceScaled(local, adjust);
     }
 }
 

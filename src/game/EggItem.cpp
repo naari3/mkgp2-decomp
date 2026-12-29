@@ -148,12 +148,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->velocity.y += -0.2f;
-        self->AccelForClass(12.0f, 17.0f);
-        RaceVoice_OnItemMove(&self->position.x);
-        Angle_TurnBy(self->rotation.x, 15.0f);
-        self->rotation.y =
-            AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
+        self->RollOn();
         self->EaseScale(3.0f);
         collision = self->CheckCollision();
         switch (collision) {

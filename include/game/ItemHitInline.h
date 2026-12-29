@@ -34,6 +34,20 @@ inline void ItemObject::HitOnWithShadow()
     sprite.castShadow = 1;
 }
 
+/* A dropped item starts to slide: hits from now on, for 900 frames, the first
+ * 10 of them moving. */
+template <class Work>
+inline void ItemObject::BeginSlide(Work *&work)
+{
+    HitOnWithShadow();
+    work->timers[0] = 900;
+    work->timers[1] = 0;
+    work->timers[2] = 10;
+    work->phase = 0.0f;
+    subStep++;
+    AddHitEntry();
+}
+
 /* Stop hitting and stop moving. */
 inline void ItemObject::HitOffAndStop()
 {

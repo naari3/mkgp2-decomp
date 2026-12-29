@@ -129,6 +129,7 @@ struct ItemObject {
     void HitOn();
     void HitOff();
     void HitOnWithShadow();
+    template <class Work> void BeginSlide(Work *&work);
     void HitOffAndStop();
     void HitOffAndReact(int mode);
     void StopAndReact(int reaction);
@@ -162,6 +163,10 @@ struct ItemObject {
     void BackOnTrackAfter(unsigned int timer);
     void KnockUp(float keep);
     void AccelForClass(float cap50, float cap);
+    void RollOn();
+    /* game/ItemPlaceInline.h */
+    void PlaceScaled(float (*mtx)[4], float (*work)[4]);
+    void PlaceTurned(float (*work)[4], float pitch, float yaw);
     /* game/ItemOrbitInline.h */
     void StopNoShadow();
     void BeginOrbitHitter(Vec *anchor);
