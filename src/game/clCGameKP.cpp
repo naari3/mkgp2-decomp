@@ -1171,6 +1171,19 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     }
 }
 
+/* One frame of the Bowser challenge. Before the start the fog sound plays.
+ * The kart stays in front of Bowser in one of five lanes: left and right on
+ * the menu input hop it to the next lane, and an input pattern the command
+ * detector (cmd) picks up makes it jump. A black shell drops in by the kart,
+ * is picked up, and the item button throws it at the lane's target; a shell
+ * that reaches one of the four castle pieces knocks it off, with Bowser
+ * recoiling to that side and a burst of particles. Bowser's fireball takes
+ * a held shell away (when the course says so) and puts the kart under the
+ * fireball hit (ITEM_FIRE_BALL_M) for 60 frames. The lava scrolls and the
+ * sky turns. Knocking off all four pieces or running out of time ends it:
+ * coins by the pieces knocked off, the result overlay, and the defeat demo
+ * after a win. Returns TransitionToResult() once the overlay is done, else
+ * FLOWJUMP_STAY. */
 int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     ItemEffectBus *bus;
     BlackShell *ss;
@@ -1395,8 +1408,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             if (ss->IsFlying()) {
                 ss->EndFlight();
             }
-            driver->itemBus->ApplyItemEventSet(0x5F, 1);
-            visual->SetSecondaryItemVisual(0x5F, 1);
+            driver->itemBus->ApplyItemEventSet(ITEM_FIRE_BALL_M, 1);
+            visual->SetSecondaryItemVisual(ITEM_FIRE_BALL_M, 1);
             audio->PlayVoice(CHARAVOICE_TROUBLE);
             playerKart->AnimFireballHit();
             this->hitT = 0.0f;
@@ -1406,8 +1419,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             hitT += 1.0f;
             this->hitT = hitT;
             if (hitT > 60.0f) {
-                driver->itemBus->ApplyItemEventClear(0x5F);
-                visual->ClearItemVisual(0x5F);
+                driver->itemBus->ApplyItemEventClear(ITEM_FIRE_BALL_M);
+                visual->ClearItemVisual(ITEM_FIRE_BALL_M);
                 this->hitT = -1.0f;
             }
         }
