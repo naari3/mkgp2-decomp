@@ -447,8 +447,8 @@ static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 3.0f, 0.26179934f, 0.26179934f);
 }
 
-/* The same burst, bound to a kart when there is one; only a burst without a
- * kart flies apart. */
+/* The oil drop burst of NebanebaOilItem_SpawnHitSplash (below), held on
+ * `target` when there is one; only a burst without a target flies apart. */
 static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
     for (int i = 0; i < 8; i++) {
         DrawEffect *fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
