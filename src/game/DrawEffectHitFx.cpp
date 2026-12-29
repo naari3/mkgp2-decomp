@@ -12,6 +12,7 @@
 #include "game/DrawEffectPool.h"
 #include "game/types/ItemObject.h"
 #include "game/types/VfxSlot.h"
+#include "game/FloatStep.h"
 
 struct StarJoints { const char *joints[3]; };
 
@@ -59,10 +60,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
         group->ramp.t = 0.0f;
         ++self->state;
     case DRAWEFFECT_STATE_RUN:
-        group->ramp.t += 0.05f;
-        if (1.0f < group->ramp.t) {
-            group->ramp.t = 1.0f;
-        }
+        Float_StepUp(&group->ramp.t, 0.05f, 1.0f);
         for (shift = 0; shift < 15; ++shift) {
             if (group->children[15 - shift] && group->children[14 - shift]) {
                 Vec3_Copy(&group->children[15 - shift]->pos, &group->children[14 - shift]->pos);
@@ -465,10 +463,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         break;
     }
     if (self->work.timers[0] == 0) {
-        self->work.piece.pull -= 1.0f / 30.0f;
-        if (self->work.piece.pull < 0.0f) {
-            self->work.piece.pull = 0.0f;
-        }
+        Float_StepDown(&self->work.piece.pull, 1.0f / 30.0f, 0.0f);
     }
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.01f;

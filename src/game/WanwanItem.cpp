@@ -28,6 +28,7 @@
 #include "game/clGame.h"
 #include "game/ItemTicks.h"
 #include "game/ItemMotionInline.h"
+#include "game/FloatStep.h"
 
 /* Defined below. */
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work);
@@ -277,10 +278,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                         }
                     }
                 }
-                work->u18.f += 1.0f / 30.0f;
-                if (1.0f < work->u18.f) {
-                    work->u18.f = 1.0f;
-                }
+                Float_StepUp(&work->u18.f, 1.0f / 30.0f, 1.0f);
                 Vec2_RotateY(&self->velocity, &self->velocity,
                              work->u18.f *
                                  Angle_Wrap(work->u14.angle - Vec3_ToYaw(&self->velocity)));

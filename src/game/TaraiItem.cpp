@@ -29,6 +29,7 @@
 #include "game/types/math_fns.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* 0x800EBC00..0x800ED010: the tarai and the gold tarai (ITEM_TARAI,
  * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins.
@@ -318,8 +319,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, KARTJOINT_HEAD));
             joint.y += state->u18.lift + heights[state->target->GetCharaIndex()];
         }
-        state->u14.groundY += 0.2f;
-        if (1.0f < state->u14.groundY) state->u14.groundY = 1.0f;
+        Float_StepUp(&state->u14.groundY, 0.2f, 1.0f);
         {
             Vec b = item->position;
             Vec a = joint;

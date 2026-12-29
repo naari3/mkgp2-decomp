@@ -25,6 +25,7 @@
 
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
+#include "game/FloatStep.h"
 
 #define CH (d->children[i])
 
@@ -589,10 +590,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
             dirty = 1;
         }
         if (1.0f != self->work.splash.t) {
-            self->work.splash.t += 0.01f;
-            if (1.0f < self->work.splash.t) {
-                self->work.splash.t = 1.0f;
-            }
+            Float_StepUp(&self->work.splash.t, 0.01f, 1.0f);
             {
                 float grow = sinf(DEG_TO_RAD(90.0f * self->work.splash.t));
                 self->scale = 4.5f * grow;

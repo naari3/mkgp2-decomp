@@ -48,6 +48,7 @@
 #include "game/clDrawManager.h"
 #include "game/DrawEffectKartFx.h"
 #include "game/types/SpriteSlot.h"
+#include "game/FloatStep.h"
 
 /* The effect callbacks of this file, in the order they are first named. */
 void KartFx_Shield_Update(DrawEffect *self);
@@ -251,13 +252,6 @@ static inline int Decay(float *value, float step) {
     *value -= step;
     if (*value < 0.0f) return 1;
     return 0;
-}
-
-static inline void GrowToLimit(float *value, float step, float limit) {
-    float maximum = limit;
-    float current = *value;
-    *value = current + step;
-    if (maximum < *value) *value = maximum;
 }
 
 typedef struct DispatchFlames { unsigned char side[2]; } DispatchFlames;
@@ -615,10 +609,7 @@ void KartFx_Tubu_Update(DrawEffect *self)
         }
         break;
     case 2:
-        self->work.settle.factor -= 0.5f;
-        if (self->work.settle.factor < 1.0f) {
-            self->work.settle.factor = 1.0f;
-        }
+        Float_StepDown(&self->work.settle.factor, 0.5f, 1.0f);
         if (!self->work.flags[0]) {
             self->vel.y -= 0.07f;
         }
@@ -1495,17 +1486,11 @@ void KartFx_SideWater_Update(DrawEffect *self)
         self->work.flame.frame = 0.0f;
     }
     self->work.flags[0] = active;
-    self->work.flame.frame += 1.0f;
-    if (60.0f < self->work.flame.frame) {
-        self->work.flame.frame = 60.0f;
-    }
+    Float_StepUp(&self->work.flame.frame, 1.0f, 60.0f);
     if (active) {
         self->work.flame.height = 1.0f;
     }
-    self->work.flame.height -= 0.3f;
-    if (self->work.flame.height < 0.0f) {
-        self->work.flame.height = 0.0f;
-    }
+    Float_StepDown(&self->work.flame.height, 0.3f, 0.0f);
     if (self->work.flame.height) {
         self->slot.visible = 1;
         DrawEffect_HideInFirstPerson(self, self->work.driver);
@@ -1744,10 +1729,7 @@ void KartFx_Mud_Update(DrawEffect *self)
             return;
         }
     } else {
-        self->slot.alpha += 0.1f;
-        if (0.6f < self->slot.alpha) {
-            self->slot.alpha = 0.6f;
-        }
+        Float_StepUp(&self->slot.alpha, 0.1f, 0.6f);
     }
 
     self->work.orbit.angle = Angle_Wrap(DEG_TO_RAD(8.0f) + self->work.orbit.angle);
@@ -1994,10 +1976,7 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
     }
 
     if (0.1f <= payload->tireStrength) {
-        self->work.trail.alpha += 0.1f;
-        if (1.0f < self->work.trail.alpha) {
-            self->work.trail.alpha = 1.0f;
-        }
+        Float_StepUp(&self->work.trail.alpha, 0.1f, 1.0f);
         self->work.flags[0] = 1;
     } else {
         self->work.trail.alpha -= 0.05f;
@@ -2016,15 +1995,9 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
     if (self->slot.visible) {
         Vec2_RotateY(&slide, &payload->travel, -Mtx44_GetYawOfPosZ(root));
         if (slide.x < 0.0f) {
-            self->work.trail.scroll += 0.05f;
-            if (1.0f < self->work.trail.scroll) {
-                self->work.trail.scroll = 1.0f;
-            }
+            Float_StepUp(&self->work.trail.scroll, 0.05f, 1.0f);
         } else {
-            self->work.trail.scroll -= 0.05f;
-            if (self->work.trail.scroll < -1.0f) {
-                self->work.trail.scroll = -1.0f;
-            }
+            Float_StepDown(&self->work.trail.scroll, 0.05f, -1.0f);
         }
         self->slot.SetUVScroll(0.05f * self->work.trail.scroll, 0.0f);
     }
@@ -3111,7 +3084,7 @@ void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
         if (self->work.timers[0] == 0) { self->state = 2; self->step = 0; }
         break;
     case 2:
-        if (Decay(&self->slot.alpha, 0.2f)) {
+        if (DrawEffect_FadeStep(self, 0.2f)) {
             self->slot.visible = 0; self->state = 3; self->step = 0;
         }
         break;
@@ -3141,8 +3114,8 @@ void KartFx_KlaxonWaveSpark_Update(DrawEffect *self) {
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
-    GrowToLimit(&self->work.ramp.t, 0.3f, 1.0f);
-    if (Decay(&self->slot.alpha, 0.1f)) {
+    Float_StepUp(&self->work.ramp.t, 0.3f, 1.0f);
+    if (DrawEffect_FadeStep(self, 0.1f)) {
         DrawEffect_HideAndFree(self);
         return;
     }
@@ -3234,7 +3207,7 @@ void KartFx_KlaxonSpark_Update(DrawEffect *self) {
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
-    if (Decay(&self->slot.alpha, 0.1f)) {
+    if (DrawEffect_FadeStep(self, 0.1f)) {
         self->Free();
         return;
     }
@@ -3427,7 +3400,7 @@ void KartFx_KartTint_Update(DrawEffect *self) {
                 self->work.tint.alpha += 0.2f;
                 if (1.0f < self->work.tint.alpha) self->work.tint.alpha = 1.0f;
             } else {
-                if (DecayTo(&self->work.tint.alpha, 0.01f, 0.9f)) self->work.tint.alpha = 0.9f;
+                Float_StepDown(&self->work.tint.alpha, 0.01f, 0.9f);
             }
             if (self->work.timers[2] == 0 && interrupt) self->work.timers[0] = 0;
             if (self->work.timers[0] == 0) ++self->step;
@@ -3524,8 +3497,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
         if (1.0f < self->slot.alpha) self->slot.alpha = 1.0f;
     }
     self->rot.z = Angle_Wrap(self->rot.z - DEG_TO_RAD(5.0f));
-    self->work.scaled.grow += 0.05f;
-    if (1.0f < self->work.scaled.grow) self->work.scaled.grow = 1.0f;
+    Float_StepUp(&self->work.scaled.grow, 0.05f, 1.0f);
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.003f;
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);

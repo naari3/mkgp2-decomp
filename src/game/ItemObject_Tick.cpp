@@ -45,6 +45,7 @@
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
 #include "game/DrawEffectItemFx.h"
+#include "game/FloatStep.h"
 
 struct PulseKey {
     float t[9];
@@ -697,10 +698,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
         }
     }
     self->sprite.TickAnim();
-    w->u14.fade += 0.1f;
-    if (1.0f < w->u14.fade) {
-        w->u14.fade = 1.0f;
-    }
+    Float_StepUp(&w->u14.fade, 0.1f, 1.0f);
     self->sprite.alpha = w->u14.fade;
     Item_HideInFirstPerson(self, w->driver);
     switch (self->kind) {

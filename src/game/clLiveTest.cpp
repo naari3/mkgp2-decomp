@@ -19,6 +19,7 @@
 #include "game/TestMenuPage.h"
 #include "game/os_time.h"
 #include "game/types/VoiceClip.h"
+#include "game/FloatStep.h"
 
 /* What clLiveTest.cpp uses from the voice code that no header declares. */
 
@@ -75,10 +76,7 @@ int clLiveTest::Update() {
     }
     value = input->GetBrake();
     if (value > 0.1f) {
-        clip->length -= 0.08f * (value - 0.1f);
-        if (clip->length < 0.0f) {
-            clip->length = 0.0f;
-        }
+        Float_StepDown(&clip->length, 0.08f * (value - 0.1f), 0.0f);
     }
     if (input->IsPressed(INPUT_SERVICE)) {
         selection++;

@@ -39,6 +39,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* Defined below. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
@@ -336,10 +337,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             state->timers[2] = 10;
         }
         item->EaseScale(1.5f * state->target->GetItemSizeFactor());
-        state->u14.t += 0.05f;
-        if (1.0f < state->u14.t) {
-            state->u14.t = 1.0f;
-        }
+        Float_StepUp(&state->u14.t, 0.05f, 1.0f);
         state->u18.angle = Angle_Wrap(DEG_TO_RAD(2.0f) + state->u18.angle);
         Mtx_TransposeToMtx44(m, state->target->GetKartRootMtx());
         Mtx44_GetTranslation_ColMajor(&root, m);

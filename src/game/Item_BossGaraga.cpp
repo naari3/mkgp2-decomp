@@ -38,6 +38,7 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* Held until used, then thrown (speed 5) and flying for 300 frames
  * (Item_BossGaraga_HeldThrown). A kart it hits is captured
@@ -309,10 +310,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             Vec3_Copy(&sub->anchor, &riseTarget);
             self->subStep++;
         case GARAGA_RISE:
-            sub->u14.t += 0.05f;
-            if (1.0f < sub->u14.t) {
-                sub->u14.t = 1.0f;
-            }
+            Float_StepUp(&sub->u14.t, 0.05f, 1.0f);
             if (1.0f == sub->u14.t && sub->target->itemBus->HasFlag(ITEMFX_SPIN) == 1) {
                 self->subStep++;
             }
@@ -321,20 +319,14 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             }
             break;
         case GARAGA_BEAM:
-            sub->u18.animSpeed += 1.0f / 60.0f;
-            if (1.0f < sub->u18.animSpeed) {
-                sub->u18.animSpeed = 1.0f;
-            }
+            Float_StepUp(&sub->u18.animSpeed, 1.0f / 60.0f, 1.0f);
             if (!sub->target->itemBus->HasFlag(ITEMFX_SPIN)) {
                 sub->u14.t = 0.0f;
                 self->subStep++;
             }
             break;
         case GARAGA_LET_GO:
-            sub->u14.t += 0.05f;
-            if (1.0f < sub->u14.t) {
-                sub->u14.t = 1.0f;
-            }
+            Float_StepUp(&sub->u14.t, 0.05f, 1.0f);
             sub->u18.animSpeed -= 1.0f / 60.0f;
             if (sub->u18.animSpeed < 0.0f) {
                 sub->u18.animSpeed = 0.0f;

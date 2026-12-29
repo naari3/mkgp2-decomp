@@ -13,6 +13,7 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* The flame of the fire source: grows out from the kart's KARTJOINT_FIRE
  * to 75 ahead over 20 frames, burns every kart it reaches, and keeps its
@@ -35,10 +36,7 @@ void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
 
         Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(w->driver, KARTJOINT_FIRE));
         Matrix4_Copy(w->mtx, m);
-        w->u14.t += 0.05f;
-        if (1.0f < w->u14.t) {
-            w->u14.t = 1.0f;
-        }
+        Float_StepUp(&w->u14.t, 0.05f, 1.0f);
         self->scale = 5.0f * (4.0f * (9.0f * w->u14.t));
         Vec3_Set(&self->position, 0.0f, 0.0f, 75.0f);
         Vec3_Scale(w->u14.t, &self->position, &self->position);

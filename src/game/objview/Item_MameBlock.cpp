@@ -30,6 +30,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemFinish.h"
+#include "game/FloatStep.h"
 
 /* Per-character lift of the block above the kart (by identity index). */
 const float kMameBlockCharacterLift[12] = {
@@ -242,10 +243,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             }
             break;
         }
-        state->u14.t += 0.2f;
-        if (1.0f < state->u14.t) {
-            state->u14.t = 1.0f;
-        }
+        Float_StepUp(&state->u14.t, 0.2f, 1.0f);
         if (state->timers[0] == 0) {
             state->u1C.gravity += -0.1f;
         }

@@ -51,6 +51,7 @@
 #include "game/types/teSingleton.h"
 #include "game/types/VfxSlot.h"
 #include "game/ItemSpriteInline.h"
+#include "game/FloatStep.h"
 
 /* The items currently registered against a kart, with per-kind counters. */
 typedef struct ItemHitEntry {
@@ -1256,8 +1257,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
         this->scale = scale;
         break;
     case 2:
-        this->scale += scale / 10.0f;
-        if (scale < this->scale) this->scale = scale;
+        Float_StepUp(&this->scale, scale / 10.0f, scale);
         break;
     }
     Mtx_TransposeToMtx44(root, *(Mtx *)common.driver->GetKartRootMtx());

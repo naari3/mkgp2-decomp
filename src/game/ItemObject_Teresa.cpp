@@ -33,6 +33,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* Defined below. */
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub);
@@ -306,10 +307,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         Mtx44_GetTranslation_ColMajor(&trans, root);
         Vec3_Set(&target, 0.0f, 0.0f, -0.1f);
         Mtx44_TransformVec3(&target, root, target);
-        sub->u14.groundY += 0.05f;
-        if (1.0f < sub->u14.groundY) {
-            sub->u14.groundY = 1.0f;
-        }
+        Float_StepUp(&sub->u14.groundY, 0.05f, 1.0f);
         if (1.0f == sub->u14.groundY) {
             Vec3_Copy(&self->position, &target);
         } else {

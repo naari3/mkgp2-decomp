@@ -61,6 +61,7 @@
 #include "game/ResourceTable.h"
 #include "sysdolphin/baselib/displayfunc.h"
 #include "game/types/operator_new.h"
+#include "game/FloatStep.h"
 #undef Mtx44_Translate /* PompInkDrip_Render passes an address */
 /* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
  * file's static tables are addressed from it. */
@@ -1588,10 +1589,7 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
     case 2:
         self->slot.visible = 1;
         if ((int)(celebDuration[self->variant] - self->work.timers[0]) < 5) {
-            self->scale += 0.2f;
-            if (1.0f < self->scale) {
-                self->scale = 1.0f;
-            }
+            Float_StepUp(&self->scale, 0.2f, 1.0f);
         } else {
             self->scale += (1.2f - 1.0f) / (float)(celebDuration[self->variant] - 5);
             if (DrawEffect_FadeStep(self, 1.0f / (float)(celebDuration[self->variant] - 5))) {
@@ -1691,10 +1689,7 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
             ReleaseResource(g_fireMovieFrames[behind]);
         }
         if (self->work.timers[0] > 110) {
-            self->work.fade.level += 0.1f;
-            if (1.0f < self->work.fade.level) {
-                self->work.fade.level = 1.0f;
-            }
+            Float_StepUp(&self->work.fade.level, 0.1f, 1.0f);
             SpriteHandle_SetCornerAlpha(self->work.handle[1],
                                         (unsigned char)(int)(255.0f * self->work.fade.level));
             SpriteHandle_SetActiveFlag(self->work.handle[1], 1);
@@ -1734,10 +1729,7 @@ static void FadeToBlack(DrawEffect *self) {
         SpriteHandle_Destroy(self->work.handle[0]);
         self->Free();
     } else {
-        self->work.fade.level += 0.05f;
-        if (1.0f < self->work.fade.level) {
-            self->work.fade.level = 1.0f;
-        }
+        Float_StepUp(&self->work.fade.level, 0.05f, 1.0f);
         SpriteHandle_SetCornerAlpha(self->work.handle[0], (unsigned char)(int)(255.0f * self->work.fade.level));
         SpriteHandle_RecomputeCull(self->work.handle[0]);
     }

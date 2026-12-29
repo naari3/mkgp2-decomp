@@ -36,6 +36,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* The gunya gummi (ITEM_GUNYA_GUMMI, it_w_05_gunya_gumi.dat), a wobbly
  * jelly. Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown and
@@ -408,10 +409,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         self->step++;
     case GUNYA_TIP_OVER:
         self->velocity.y += -0.1f;
-        self->rotation.x += DEG_TO_RAD(2.0f);
-        if (DEG_TO_RAD(90.0f) < self->rotation.x) {
-            self->rotation.x = DEG_TO_RAD(90.0f);
-        }
+        Float_StepUp(&self->rotation.x, DEG_TO_RAD(2.0f), DEG_TO_RAD(90.0f));
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             if (self->position.y < groundY) {
                 self->rotation.x = DEG_TO_RAD(90.0f);
@@ -424,10 +422,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         }
         break;
     case GUNYA_SQUASH:
-        sub->u14.groundY += 0.3f;
-        if (0.99f < sub->u14.groundY) {
-            sub->u14.groundY = 0.99f;
-        }
+        Float_StepUp(&sub->u14.groundY, 0.3f, 0.99f);
         if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
@@ -435,10 +430,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         break;
     case GUNYA_FALL_AWAY:
         self->velocity.y += -0.1f;
-        self->rotation.x += DEG_TO_RAD(2.0f);
-        if (DEG_TO_RAD(90.0f) < self->rotation.x) {
-            self->rotation.x = DEG_TO_RAD(90.0f);
-        }
+        Float_StepUp(&self->rotation.x, DEG_TO_RAD(2.0f), DEG_TO_RAD(90.0f));
         if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;

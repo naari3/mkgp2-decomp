@@ -22,6 +22,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* The magic hand (ITEM_MAGIC_HAND), step by step: held at the kart's hand
  * until it is used; then it sways ahead of the kart for 600 frames (780 with
@@ -153,10 +154,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 2);
         }
-        sub->blend += 1.0f / 15.0f;
-        if (1.0f < sub->blend) {
-            sub->blend = 1.0f;
-        }
+        Float_StepUp(&sub->blend, 1.0f / 15.0f, 1.0f);
         sub->u14.angle = Angle_Wrap(DEG_TO_RAD(2.0f) + sub->u14.angle);
         Vec dir = { 0.0f, 7.0f, 10.0f };
         Vec2_RotateY(&dir, &dir, DEG_TO_RAD(45.0f) * sinf(sub->u14.angle));
@@ -245,10 +243,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             break;
         }
         if (self->subStep != HANDOVER_FADE_OUT) {
-            sub->blend += 0.1f;
-            if (1.0f < sub->blend) {
-                sub->blend = 1.0f;
-            }
+            Float_StepUp(&sub->blend, 0.1f, 1.0f);
             y = Vec3_HorizontalYawTo(&pa, &pb);
             self->rotation.y =
                 Angle_Wrap(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);

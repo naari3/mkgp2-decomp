@@ -33,6 +33,7 @@
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* Defined below. */
 extern void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w);
@@ -245,10 +246,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
-        w->spin += DEG_TO_RAD(2.0f);
-        if (DEG_TO_RAD(60.0f) < w->spin) {
-            w->spin = DEG_TO_RAD(60.0f);
-        }
+        Float_StepUp(&w->spin, DEG_TO_RAD(2.0f), DEG_TO_RAD(60.0f));
         GreenShell_Spin(self, w);
         int hit = self->CheckCollision();
         switch (hit) {

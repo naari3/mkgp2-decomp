@@ -25,6 +25,7 @@
 #include "sysdolphin/baselib/dobj.h"
 extern "C" {
 #include "game/types/mtx_fns.h"
+#include "game/FloatStep.h"
 
 }
 
@@ -168,10 +169,7 @@ void clKPBubble::Update() {
         spawned = 0;
         for (int i = 0; i < 10; i++) {
             if (it->drops[i].scale > 0.0f) {
-                it->drops[i].scale -= 0.1f;
-                if (it->drops[i].scale < 0.0f) {
-                    it->drops[i].scale = 0.0f;
-                }
+                Float_StepDown(&it->drops[i].scale, 0.1f, 0.0f);
             } else if (it->delay == 0 && spawned < 1 && it->cooldown == 0) {
                 it->drops[i].scale = 0.5f * g_randTable48[it->randIdx] + 1.0f;
                 if (++it->randIdx >= 48) {

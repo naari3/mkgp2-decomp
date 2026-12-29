@@ -22,6 +22,7 @@
 #include "game/SoundMgr_SE.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectFollowFx.h"
+#include "game/FloatStep.h"
 
 /* The shell pieces' effect models; Effect_ShellShard_Update picks one of the
  * first four at random (.sdata 0x806CF310..0x806CF320). */
@@ -559,15 +560,9 @@ void DrawEffect::GuruSwirl_FollowItem(Vec position, float scale, float alpha) {
     if (this) {
         DrawEffectWork *group = &work;
         if (group->flags[0]) {
-            group->guruSwirl.fade += 0.05f;
-            if (1.0f < group->guruSwirl.fade) {
-                group->guruSwirl.fade = 1.0f;
-            }
+            Float_StepUp(&group->guruSwirl.fade, 0.05f, 1.0f);
         } else {
-            group->guruSwirl.fade -= 0.05f;
-            if (group->guruSwirl.fade < 0.0f) {
-                group->guruSwirl.fade = 0.0f;
-            }
+            Float_StepDown(&group->guruSwirl.fade, 0.05f, 0.0f);
         }
         group->guruSwirl.turn += 1.0f / 300.0f;
         if (1.0f < group->guruSwirl.turn) {

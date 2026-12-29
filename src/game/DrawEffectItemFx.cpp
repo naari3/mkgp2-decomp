@@ -25,6 +25,7 @@
 #include "game/SoundMgr_SE.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/types/SpriteSlot.h"
+#include "game/FloatStep.h"
 
 /* These four and the five callbacks below are defined further down. */
 extern void Effect_ExplosionRedOrWhite_Update(DrawEffect *self);
@@ -118,10 +119,7 @@ void DrawEffect::OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha)
         Vec3_Scale(speed * (2.0f * (1.0f / Vec3_Magnitude(&delta))), &delta, &delta);
         Vec3_Add_DestFirst(&this->pos, &origin, &delta);
         scale = 1.5f * speed;
-        work.fade.level += 0.02f;
-        if (1.0f < work.fade.level) {
-            work.fade.level = 1.0f;
-        }
+        Float_StepUp(&work.fade.level, 0.02f, 1.0f);
         slot.alpha = alpha * work.fade.level;
         slot.SetPositionFromVec(this->pos);
         slot.SetScaleUniform(scale);
@@ -295,10 +293,7 @@ void DrawEffect::FlameTip_FollowItem(float (*mtx)[4]) {
         Mtx44_GetTranslation_RowMajor(&this->pos, mtx);
         rot.x = Mtx_GetPitchOfPosZ(mtx);
         rot.y = Mtx_GetYawOfPosZ(mtx);
-        work.ramp.t += 0.05f;
-        if (1.0f < work.ramp.t) {
-            work.ramp.t = 1.0f;
-        }
+        Float_StepUp(&work.ramp.t, 0.05f, 1.0f);
         scale = work.ramp.t;
         slot.alpha = 0.2f * work.ramp.t;
         slot.SetPositionFromVec(this->pos);
@@ -535,10 +530,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         self->work.orb.grow += self->work.orb.rate;
         self->scale = self->work.orb.size * self->work.orb.grow;
         if (self->work.orb.grow < 1.0f) {
-            self->work.orb.alpha += 0.05f;
-            if (1.0f < self->work.orb.alpha) {
-                self->work.orb.alpha = 1.0f;
-            }
+            Float_StepUp(&self->work.orb.alpha, 0.05f, 1.0f);
         } else {
             self->work.orb.alpha -= 2.0f * self->work.orb.rate;
             if (self->work.orb.alpha < 0.0f) {
@@ -592,10 +584,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
         self->rot.z = Angle_Wrap(self->rot.z + self->work.orbAbsorb.spin);
         self->scale = self->work.orbAbsorb.startScale * (1.0f - self->work.orbAbsorb.t);
-        self->work.orb.alpha += 0.03f;
-        if (1.0f < self->work.orb.alpha) {
-            self->work.orb.alpha = 1.0f;
-        }
+        Float_StepUp(&self->work.orb.alpha, 0.03f, 1.0f);
         break;
     case 4:
         switch (self->step) {
@@ -784,15 +773,9 @@ void Effect_RainOrSnow_Init(DrawEffect *self) {
 void DrawEffect::RainOrSnow_FollowItem(Vec position, float scale, float alpha) {
     if (this != 0) {
         if (work.flags[0] != 0) {
-            work.fade.level += 0.05f;
-            if (1.0f < work.fade.level) {
-                work.fade.level = 1.0f;
-            }
+            Float_StepUp(&work.fade.level, 0.05f, 1.0f);
         } else {
-            work.fade.level -= 0.1f;
-            if (work.fade.level < 0.0f) {
-                work.fade.level = 0.0f;
-            }
+            Float_StepDown(&work.fade.level, 0.1f, 0.0f);
         }
         Vec3_Copy(&pos, &position);
         slot.SetPositionFromVec(pos);
