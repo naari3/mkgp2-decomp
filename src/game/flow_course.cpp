@@ -4,6 +4,7 @@
  * 0x8039B990..0x8039BF88 and the RTTI .sdata. The constructor addresses
  * the row table and the vtable off one pooled .data base.
  * Each former file keeps its own declarations in a namespace. */
+#include "game/SpriteAnimIds.h"
 #include "game/types/Vec2.h"
 #include "game/InputButtons.h"
 #include "game/clFlow.h"
@@ -179,10 +180,10 @@ static inline float PulseAlpha(CoursePulse *p) {
     return 1.0f - (float)p->timer / 8.0f;
 }
 static inline void SetupExitSprites(clFlowCourse *self) {
-    if (self->left) self->left->SetupAnim(0x23, 1, 0);
-    if (self->right) self->right->SetupAnim(0x26, 1, 0);
+    if (self->left) self->left->SetupAnim(SPR_ANI_COURSESEL_EBG_END, 1, 0);
+    if (self->right) self->right->SetupAnim(SPR_ANI_COURSESEL_HBG_END, 1, 0);
     if (self->cupName) {
-        self->cupName->SetupAnim(0x83, 1, 0);
+        self->cupName->SetupAnim(SPR_ANI_ROUNDINFO_BASE_END, 1, 0);
         self->cupName->SetAnimParam(0x1970, animIds[self->selection / 2]);
     }
 }
@@ -208,7 +209,7 @@ inline CoursePulse::CoursePulse() {
     active = 0;
     flag = 0;
     timer = 0;
-    sprite = new Sprite(0x9E, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    sprite = new Sprite(SPR_ANI_SP_REVERSE_ICON, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
 }
 inline CourseIcon::CourseIcon(int n) {
     layer = 5;
@@ -312,8 +313,8 @@ clFlowCourse::clFlowCourse() {
     advance = 0;
     timer = 0;
     scrollX = 0.0f;
-    left = new Sprite(0x24, 1, 0);
-    right = new Sprite(0x27, 1, 0);
+    left = new Sprite(SPR_ANI_COURSESEL_EBG_START, 1, 0);
+    right = new Sprite(SPR_ANI_COURSESEL_HBG_START, 1, 0);
     cupName = 0;
     exiting = 0;
     pageHintA = 0;
@@ -324,7 +325,7 @@ clFlowCourse::clFlowCourse() {
     timeLeft = 20.0f;
     left->SetPos(320.0f, 213.0f);
     right->SetPos(960.0f, 213.0f);
-    map = new Sprite(0x17F, 1, 92.0f, 383.0f, 0.6f, 0.6f, 0.0f, 0.0f);
+    map = new Sprite(SPR_TAB_CUPFIG, 1, 92.0f, 383.0f, 0.6f, 0.6f, 0.0f, 0.0f);
     mapIdA = map->FindParam(0x1777);
     mapIdB = map->FindParam(0x1780);
     sel = selection;
@@ -336,13 +337,13 @@ clFlowCourse::clFlowCourse() {
     preview.resId = Course_GetNameSprite(FlowCourse_GetCup(cup), sel % 2);
     preview.Show(265.0f, 388.0f, 1.0f);
     preview.SetColor(0xFFFFFF00);
-    leftFrame = new Sprite(0x16E, 1, 310.0f, 215.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    rightFrame = new Sprite(0x170, 1, 960.0f, 215.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    leftFrame = new Sprite(SPR_TAB_COURSESEL_EBG_LINE, 1, 310.0f, 215.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    rightFrame = new Sprite(SPR_TAB_COURSESEL_HBG_LINE, 1, 960.0f, 215.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     pulse = new CoursePulse;
     pulse->sprite->x = 418.0f;
     pulse->sprite->layer = 5;
-    prevArrow = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
-    nextArrow = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
+    prevArrow = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
+    nextArrow = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
     prevArrowShown = 0;
     nextArrowShown = 0;
     for (int i = 0; i < 4; i++) {
@@ -480,7 +481,7 @@ int clFlowCourse::Update() {
             SetRowState(7, ROW_APPEAR);
         }
         if (timer == 25) {
-            cupName = new Sprite(0x84, 0, 320.0f, 386.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+            cupName = new Sprite(SPR_ANI_ROUNDINFO_BASE_START, 0, 320.0f, 386.0f, 1.0f, 1.0f, 0.0f, 1.0f);
             cupName->SetAnimParam(0x1970, RES_ROUND_BANNER_YOSHI);
         }
         if (timer >= 54) {
@@ -502,8 +503,8 @@ int clFlowCourse::Update() {
             for (int i = 8; i < 16; i++) {
                 SetRowState(i, ROW_IDLE);
             }
-            pageHintA = new Sprite(0x25, 1, 585.0f, 280.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-            pageHintB = new Sprite(0x28, 1, 704.0f, 280.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+            pageHintA = new Sprite(SPR_ANI_COURSESEL_EBG_TOHARD_LOOP, 1, 585.0f, 280.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+            pageHintB = new Sprite(SPR_ANI_COURSESEL_HBG_TOEASY_LOOP, 1, 704.0f, 280.0f, 1.0f, 1.0f, 0.0f, 1.0f);
             advance = 1;
             SetRumbleOutput(0, 1);
             SetRumbleOutput(1, 1);
@@ -547,7 +548,7 @@ int clFlowCourse::Update() {
             }
             if (cupName) {
                 delete cupName;
-                cupName = new Sprite(0x1BF, 0, 0);
+                cupName = new Sprite(SPR_TAB_ROUNDINFO_BASE, 0, 0);
                 cupName->SetAnimParam(0x1970, animIds[selection / 2]);
                 cupName->Preload();
                 cupName->SetPos(320.0f, 386.0f);
@@ -756,20 +757,20 @@ int clFlowCourse::Update() {
     }
     if (left) {
         if (!left->AdvanceAnim(0.0165f) && !exiting) {
-            left->SetupAnim(0x16D, 1, 0);
+            left->SetupAnim(SPR_TAB_COURSESEL_EBG, 1, 0);
             left->SetLoop(1);
         }
         left->SetPos(320.0f + scrollX, 213.0f);
     }
     if (right) {
         if (!right->AdvanceAnim(0.0165f) && !exiting) {
-            right->SetupAnim(0x16F, 1, 0);
+            right->SetupAnim(SPR_TAB_COURSESEL_HBG, 1, 0);
             right->SetLoop(1);
         }
         right->SetPos(960.0f + scrollX, 213.0f);
     }
     if (cupName && !cupName->AdvanceAnim(0.0165f) && !exiting) {
-        cupName->SetupAnim(0x1BF, 0, 0);
+        cupName->SetupAnim(SPR_TAB_ROUNDINFO_BASE, 0, 0);
         cupName->SetAnimParam(0x1970, RES_ROUND_BANNER_YOSHI);
         cupName->Preload();
         cupName->SetLoop(1);

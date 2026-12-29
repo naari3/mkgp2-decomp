@@ -5,6 +5,7 @@
  * so the functions are in reverse address order; the ==== markers give each
  * function's address.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/SoundIds.h"
 #include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
@@ -256,24 +257,24 @@ clFlow::clFlow() {
     g_screenFadeY = 0.0f;
     g_screenFadeLevel = 0;
     FlowTimer_Set(-1.0f);
-    g_flowTimerDigitSprites[0] = new Sprite(0xA2, 1, 0);
-    g_flowTimerDigitSprites[1] = new Sprite(0xA1, 1, 0);
-    g_flowTimerDigitSprites[2] = new Sprite(0xA0, 1, 0);
+    g_flowTimerDigitSprites[0] = new Sprite(SPR_ANI_TIMER_NUMBER_XX, 1, 0);
+    g_flowTimerDigitSprites[1] = new Sprite(SPR_ANI_TIMER_NUMBER_X, 1, 0);
+    g_flowTimerDigitSprites[2] = new Sprite(SPR_ANI_TIMER_NUMBER_LAST, 1, 0);
     g_flowTimerDigitParams[0] = g_flowTimerDigitSprites[0]->FindParam(0x1842);
     g_flowTimerDigitParams[1] = g_flowTimerDigitSprites[0]->FindParam(0x1843);
     g_flowTimerDigitParams[2] = g_flowTimerDigitSprites[1]->FindParam(0x1842);
     g_flowTimerDigitParams[4] = g_flowTimerDigitSprites[2]->FindParam(0x184C);
-    g_flowTimerRingSprites[0] = new Sprite(0xA6, 1, 0);
-    g_flowTimerRingSprites[1] = new Sprite(0xA5, 1, 0);
-    g_flowTimerRingSprites[2] = new Sprite(0xA4, 1, 0);
-    g_flowTimerRingSprites[3] = new Sprite(0xA3, 1, 0);
+    g_flowTimerRingSprites[0] = new Sprite(SPR_ANI_TIMER_RING_START, 1, 0);
+    g_flowTimerRingSprites[1] = new Sprite(SPR_ANI_TIMER_RING_LOOP, 1, 0);
+    g_flowTimerRingSprites[2] = new Sprite(SPR_ANI_TIMER_RING_LAST5_START, 1, 0);
+    g_flowTimerRingSprites[3] = new Sprite(SPR_ANI_TIMER_RING_LAST5_LOOP, 1, 0);
     {
         int i;
         for (i = 0; i < 3; i++) g_flowTimerDigitSprites[i]->SetPos(584.0f, 64.0f);
         for (i = 0; i < 4; i++) g_flowTimerRingSprites[i]->SetPos(584.0f, 56.0f);
     }
-    g_flowHintSpriteA = new Sprite(0x74, 1, 346.0f, 454.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    g_flowHintSpriteB = new Sprite(0x4A, 1, 192.0f, 450.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    g_flowHintSpriteA = new Sprite(SPR_ANI_PEDAL_A, 1, 346.0f, 454.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    g_flowHintSpriteB = new Sprite(SPR_ANI_HANDLE_ROT, 1, 192.0f, 450.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     g_flowHintAlpha = 0.0f;
     g_flowHintFade = 0;
     g_flowHintVariant = 9;
@@ -470,7 +471,7 @@ int clFlow::Update() {
         if (g_flowBannerSprite) {
             if (g_flowBannerState == 0) {
                 if (!g_flowBannerSprite->AdvanceAnim(0.0165f)) {
-                    g_flowBannerSprite->SetupAnim(0x4C, 1, 0);
+                    g_flowBannerSprite->SetupAnim(SPR_ANI_HBG_002, 1, 0);
                     g_flowBannerSprite->SetLoop(1);
                     ++g_flowBannerState;
                 }
@@ -481,7 +482,7 @@ int clFlow::Update() {
     if (g_flowGuideSprite) {
         unsigned char active = g_flowGuideSprite->AdvanceAnim(0.0165f);
         if (g_flowGuideState == 0 && !active) {
-            g_flowGuideSprite->SetupAnim(0x1DD, 0, 0);
+            g_flowGuideSprite->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
             g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)g_flowGuideMsgId);
             g_flowGuideSprite->Preload();
             Sprite *sprite = g_flowGuideSprite;
@@ -499,14 +500,14 @@ int clFlow::Update() {
         unsigned char active = g_flowCaptionSprite->AdvanceAnim(0.0165f);
         if (g_flowCaptionState == 0 && !active) {
             if (g_flowCaptionKind == FLOW_CHARA) {
-                g_flowCaptionSprite->SetupAnim(0x167, 1, 0);
+                g_flowCaptionSprite->SetupAnim(SPR_TAB_CHARASEL_BASE, 1, 0);
                 g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, g_flowCaptionParam);
             }
             if (g_flowCaptionKind == FLOW_CUP) {
                 if (g_flowCaptionAlt)
-                    g_flowCaptionSprite->SetupAnim(0x18E, 1, 0);
+                    g_flowCaptionSprite->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
                 else
-                    g_flowCaptionSprite->SetupAnim(0x184, 1, 0);
+                    g_flowCaptionSprite->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
             }
             g_flowCaptionSprite->SetLoop(1);
             ++g_flowCaptionState;
@@ -514,7 +515,7 @@ int clFlow::Update() {
         if (g_flowCaptionState == 2) {
             ++g_flowCaptionTimer;
             if (g_flowCaptionKind == FLOW_CHARA && !active) {
-                g_flowCaptionSprite->SetupAnim(0x150, 1, 0);
+                g_flowCaptionSprite->SetupAnim(SPR_TAB_BLUE_PLATE_03, 1, 0);
                 Sprite *sprite = g_flowCaptionSprite;
                 sprite->SetPos(320.0f, 265.0f);
                 g_flowCaptionSprite->SetLoop(1);
@@ -659,17 +660,17 @@ extern "C" int SetupBgSprites(unsigned char enable) {
         g_flowBannerState = 0;
         switch (g_gameMode) {
         case GAMEMODE_TA:
-            g_flowBgSprite = new Sprite(0x199, 1, 0);
+            g_flowBgSprite = new Sprite(SPR_TAB_HBG3, 1, 0);
             break;
         case GAMEMODE_VS:
-            g_flowBgSprite = new Sprite(0x198, 1, 0);
+            g_flowBgSprite = new Sprite(SPR_TAB_HBG2, 1, 0);
             break;
         case GAMEMODE_GP:
         default:
-            g_flowBgSprite = new Sprite(0x197, 1, 0);
+            g_flowBgSprite = new Sprite(SPR_TAB_HBG, 1, 0);
             break;
         }
-        g_flowBannerSprite = new Sprite(0x4B, 1, 0);
+        g_flowBannerSprite = new Sprite(SPR_ANI_HBG_001, 1, 0);
     } else {
         delete g_flowBgSprite;
         delete g_flowBannerSprite;
@@ -691,18 +692,18 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
         return 0;
     }
     if (flag) {
-        sprite->SetupAnim(0x1E2, 1, 0);
+        sprite->SetupAnim(SPR_TAB_VSWAIT_BG, 1, 0);
     } else {
         switch (g_gameMode) {
         case GAMEMODE_TA:
-            g_flowBgSprite->SetupAnim(0x199, 1, 0);
+            g_flowBgSprite->SetupAnim(SPR_TAB_HBG3, 1, 0);
             break;
         case GAMEMODE_VS:
-            g_flowBgSprite->SetupAnim(0x198, 1, 0);
+            g_flowBgSprite->SetupAnim(SPR_TAB_HBG2, 1, 0);
             break;
         case GAMEMODE_GP:
         default:
-            g_flowBgSprite->SetupAnim(0x197, 1, 0);
+            g_flowBgSprite->SetupAnim(SPR_TAB_HBG, 1, 0);
             break;
         }
     }
@@ -717,7 +718,7 @@ extern "C" int FlowGuide_Open(int value) {
     }
     delete g_flowGuideSprite;
     g_flowGuideMsgId = value;
-    g_flowGuideSprite = new Sprite(0xC8, 0, 0);
+    g_flowGuideSprite = new Sprite(SPR_ANI_TITLE_FONT_START, 0, 0);
     g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, value);
     g_flowGuideSprite->Preload();
     g_flowGuideSprite->SetPos(-26.0f, 45.0f);
@@ -739,7 +740,7 @@ int FlowGuide_SetText(int value) {
         return 0;
     }
     g_flowGuideMsgId = value;
-    sprite->SetupAnim(0x1DD, 0, 0);
+    sprite->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
     g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)value);
     g_flowGuideSprite->Preload();
     g_flowGuideSprite->SetPos(-26.0f, 45.0f);
@@ -759,7 +760,7 @@ int FlowGuide_Close(void) {
     if (g_flowGuideState != 1) {
         return 0;
     }
-    sprite->SetupAnim(0xC7, 0, 0);
+    sprite->SetupAnim(SPR_ANI_TITLE_FONT_END, 0, 0);
     g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)g_flowGuideMsgId);
     g_flowGuideSprite->Preload();
     g_flowGuideSprite->SetPos(-26.0f, 45.0f);
@@ -795,9 +796,9 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
     g_flowCaptionParam = param;
     if (kind == FLOW_ROUND) {
         if (alt) {
-            g_flowCaptionSprite = new Sprite(0x18E, 1, 0);
+            g_flowCaptionSprite = new Sprite(SPR_TAB_CUPSEL_UBG, 1, 0);
         } else {
-            g_flowCaptionSprite = new Sprite(0x184, 1, 0);
+            g_flowCaptionSprite = new Sprite(SPR_TAB_CUPSEL_OBG, 1, 0);
         }
         g_flowCaptionSprite->SetPos(320.0f, 210.0f);
         g_flowCaptionSprite->SetScaleY(0.0f);
@@ -806,16 +807,16 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
         return 1;
     }
     if (kind == FLOW_CHARA) {
-        Sprite *s = new Sprite(0x1C, 1, 0);
+        Sprite *s = new Sprite(SPR_ANI_CHARASEL_BASE_START, 1, 0);
         g_flowCaptionSprite = s;
         s->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, param);
         g_flowCaptionSprite->SetPos(320.0f, 348.0f);
     }
     if (kind == FLOW_CUP) {
         if (alt) {
-            g_flowCaptionSprite = new Sprite(0x18E, 1, 0);
+            g_flowCaptionSprite = new Sprite(SPR_TAB_CUPSEL_UBG, 1, 0);
         } else {
-            g_flowCaptionSprite = new Sprite(0x184, 1, 0);
+            g_flowCaptionSprite = new Sprite(SPR_TAB_CUPSEL_OBG, 1, 0);
         }
         g_flowCaptionSprite->SetPos(320.0f, 191.0f);
     }
@@ -838,7 +839,7 @@ int FlowCaption_Decide(short value) {
     g_flowCaptionTimer = 0;
     g_flowCaptionState = 2;
     if (g_flowCaptionKind == FLOW_CHARA) {
-        sprite->SetupAnim(0x1A, 0, 0);
+        sprite->SetupAnim(SPR_ANI_CHARASEL_BASE_CHANGE, 0, 0);
         g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, value);
         g_flowCaptionSprite->Preload();
     }
@@ -854,7 +855,7 @@ int FlowCaption_SetValue(short value) {
     if (g_flowCaptionState != 1) {
         return 0;
     }
-    sprite->SetupAnim(0x167, 0, 0);
+    sprite->SetupAnim(SPR_TAB_CHARASEL_BASE, 0, 0);
     g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, value);
     g_flowCaptionSprite->Preload();
     g_flowCaptionSprite->SetLoop(1);
@@ -871,9 +872,9 @@ int FlowCaption_Exit(void) {
         return 0;
     }
     if (g_flowCaptionAlt) {
-        sprite->SetupAnim(0x39, 1, 0);
+        sprite->SetupAnim(SPR_ANI_CUPSEL_UBG_END, 1, 0);
     } else {
-        sprite->SetupAnim(0x37, 1, 0);
+        sprite->SetupAnim(SPR_ANI_CUPSEL_OBG_END, 1, 0);
     }
     g_flowCaptionState = 4;
     return 1;
@@ -886,11 +887,11 @@ int FlowCaption_Close(short value) {
         return 0;
     }
     if (g_flowCaptionState <= 1) {
-        sprite->SetupAnim(0x1B, 0, 0);
+        sprite->SetupAnim(SPR_ANI_CHARASEL_BASE_END, 0, 0);
         g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, value);
         g_flowCaptionSprite->Preload();
     } else {
-        sprite->SetupAnim(0x13, 1, 0);
+        sprite->SetupAnim(SPR_ANI_BLUE_PLATE_03_END, 1, 0);
     }
     g_flowCaptionState = 4;
     return 1;
@@ -1023,7 +1024,7 @@ extern "C" void FlowCoinDisplay_Show(int player) {
         int coinsUnits = coins % 10;
         int costTens = cost / 10;
         int costUnits = cost % 10;
-        g_flowCoinSprite = new Sprite(0x17E, 1, 0);
+        g_flowCoinSprite = new Sprite(SPR_TAB_CREDIT, 1, 0);
         g_flowCoinTensDigit = g_flowCoinSprite->FindParam(0x1D63);
         g_flowCoinUnitsDigit = g_flowCoinSprite->FindParam(0x1D64);
         g_flowCostTensDigit = g_flowCoinSprite->FindParam(0x1D65);

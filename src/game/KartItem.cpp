@@ -57,11 +57,11 @@
 #include "game/SoundOnceInline.h"
 
 extern "C" {
-/* Stops the sound of the item in the kart's current sound slot. */
 inline void KartDriver::StopItemSound() {
     seSlots[currentISESlot]->StopEffect(0, 1);
 }
 
+/* Stops the sound of the item in the kart's current sound slot. */
 /* KartDriver::usesLeft while the klaxon is held and silent. */
 enum { KLAXON_SE_STOPPED = 10000 };
 

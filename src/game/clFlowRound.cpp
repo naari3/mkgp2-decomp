@@ -3,6 +3,7 @@
  * the clFlowProcess base ctor and the ResCtrl member ctors, and -inline
  * deferred makes CW pool the compiler-generated vtable with the TU's .data.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/types/teSingleton.h"
@@ -133,7 +134,7 @@ struct InputManager;
 inline void clFlowRound::SetTitle(int idx) {
     if (title != 0 && titleState == 1) {
         titleIndex = idx;
-        title->SetupAnim(0x1BF, 0, 0);
+        title->SetupAnim(SPR_TAB_ROUNDINFO_BASE, 0, 0);
         title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         title->Preload();
         title->SetLoop(1);
@@ -159,7 +160,7 @@ inline SprFlag::SprFlag() {
     visible = 0;
     fadingOut = 0;
     fadeFrame = 0;
-    spr = new Sprite(0x9E, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    spr = new Sprite(SPR_ANI_SP_REVERSE_ICON, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
 }
 
 clFlowRound::clFlowRound() {
@@ -237,7 +238,7 @@ clFlowRound::clFlowRound() {
     cupBannerAlpha = 0.0f;
     courseAlpha = 0.0f;
     mirrorLabelAlpha = 0.0f;
-    roundLine = new Sprite(0x1C0, 1, 275.0f, 211.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    roundLine = new Sprite(SPR_TAB_ROUNDSEL_LINE, 1, 275.0f, 211.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     for (i = 3; i >= 0; i--) {
         if (g_playerData.RoundIsUnlocked(base + i) == 1) {
             round = i == 3 ? 3 : i + 1;
@@ -255,9 +256,9 @@ clFlowRound::clFlowRound() {
     cupPanel.Show(1212.0f, 187.0f, 1.0f);
     cupPanel.SetColor(-1);
     if (g_playerData.RoundIsUnlocked(mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
-        challengeMsg = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+        challengeMsg = new Sprite(SPR_ANI_ROUNDSEL_MSG_CHOK, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
-    guide = new Sprite(0x1DD, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    guide = new Sprite(SPR_TAB_TITLE_FONT_LOOP, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
     if (mode == clFlowRound::ROUNDS_URA) {
         PreloadResource(RES_CARDINFO_URA_STAR);
@@ -269,8 +270,8 @@ clFlowRound::clFlowRound() {
     } else {
         modePanel.resId = RES_BLANK;
     }
-    arrowLeft = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
-    arrowRight = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
+    arrowLeft = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
+    arrowRight = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
     showArrowLeft = 0;
     showArrowRight = 0;
     if (mode == clFlowRound::ROUNDS_URA) {
@@ -457,13 +458,13 @@ int clFlowRound::Update() {
             }
         }
         if (phaseTimer == 45) {
-            guide->SetupAnim(0xC7, 1, 0);
+            guide->SetupAnim(SPR_ANI_TITLE_FONT_END, 1, 0);
             guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
             SetTileState(this->round, TILE_LEAVE);
             FlowCaption_Exit();
             if (title != 0 && titleState == 1) {
                 titleState = 2;
-                title->SetupAnim(0x83, 0, 0);
+                title->SetupAnim(SPR_ANI_ROUNDINFO_BASE_END, 0, 0);
                 title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
                 title->Preload();
             }
@@ -756,7 +757,7 @@ void clFlowRound::CreateTitle() {
     if (title == 0) {
         titleState = 0;
         titleIndex = 0;
-        title = new Sprite(0x84, 0, 0);
+        title = new Sprite(SPR_ANI_ROUNDINFO_BASE_START, 0, 0);
         title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         title->Preload();
         title->SetPos(320.0f, 388.0f);

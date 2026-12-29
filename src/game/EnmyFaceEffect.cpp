@@ -919,8 +919,6 @@ typedef Vec FaceDrawVec;
 typedef Mtx FaceMtx;
 union FaceDrawPipe { float f32; unsigned int u32; };
 
-/* Transforms the two quads of the face by their two matrices: the plain
- * quads without a photo, the paletted photo's or the standard photo's. */
 inline void clEFacePoly::BuildFaceQuads(FaceDrawVec *vertexBase, const FaceDrawVec *alternateBase, FaceMtx *world) {
     FaceMtx *matrix;
     const FaceDrawVec *standard;
@@ -960,6 +958,8 @@ inline void clEFacePoly::BuildFaceQuads(FaceDrawVec *vertexBase, const FaceDrawV
     }
 }
 
+/* Transforms the two quads of the face by their two matrices: the plain
+ * quads without a photo, the paletted photo's or the standard photo's. */
 /* Transforms the two quads by their two matrices. */
 static void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, FaceMtx *world, int &i, int &j) {
     FaceMtx *matrix;
