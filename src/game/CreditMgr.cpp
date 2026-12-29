@@ -139,6 +139,13 @@ bool CreditMgr_SetActiveSlot(int slot) {
     return 1;
 }
 
+static void ResolveSlot(int &slot) {
+    if (slot == CREDIT_SLOT_ACTIVE) {
+        slot = g_creditActiveSlot;
+    }
+    g_creditQueriedSlot = slot;
+}
+
 /* The coins still needed to start (0 once the credit is enough or the card
  * service is free, -1 in free play, at most 99). */
 int CreditMgr_GetCoinsNeeded(int slot) {
@@ -161,10 +168,7 @@ int CreditMgr_GetCoinsNeeded(int slot) {
         return 0;
     }
     AmCoin_GetConfig(&cfg);
-    if (slot == CREDIT_SLOT_ACTIVE) {
-        slot = g_creditActiveSlot;
-    }
-    g_creditQueriedSlot = slot;
+    ResolveSlot(slot);
     if (st[0].credit >= cfg.startCost[slot]) {
         return 0;
     }
@@ -211,10 +215,7 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
         return 0;
     }
     AmCoin_GetConfig(&cfg);
-    if (slot == CREDIT_SLOT_ACTIVE) {
-        slot = g_creditActiveSlot;
-    }
-    g_creditQueriedSlot = slot;
+    ResolveSlot(slot);
     if (cfg.coinMul[0] > 1) {
         n = cfg.startCost[slot];
     } else {
