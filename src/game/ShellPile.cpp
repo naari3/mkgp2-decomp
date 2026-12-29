@@ -254,7 +254,7 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
         w->u14.spin = Vec3_Magnitude(&self->velocity);
         w->u18.angle = Vec3_ToYaw(&self->velocity);
         Vec3_Scale(0.2f * Rand_RangeFloat(0.7f, 1.3f), &self->velocity, &self->velocity);
-        self->velocity.y = FAbs_FloatAsDouble(self->velocity.y);
+        self->velocity.y = Math_FAbs(self->velocity.y);
         w->timers[0] = 30;
         if (w->target != 0) {
             Mtx44_GetTranslation_RowMajor(&w->anchor, w->target->GetKartRootMtx());

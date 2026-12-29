@@ -3175,12 +3175,12 @@ void clCSPartsSales2::Update() {
                 }
                 if (jobj != 0) {
                     Mtx44_GetTranslation_RowMajor(&from, mtx[i]);
-                    float yaw0 = Mtx44_GetYawOfPosZ_Padded(mtx[i]);
+                    float yaw0 = Mtx_GetYawOfPosZ(mtx[i]);
                     HSD_JObjSetupMatrix(jobj);
                     PSMTXCopy(jobj->mtx, mtx[i]);
                     Mtx44_GetTranslation_RowMajor(&to, mtx[i]);
-                    float yaw1 = Mtx44_GetYawOfPosZ_Padded(mtx[i]);
-                    float dist = Vec3_DistanceSqrt(&from, &to);
+                    float yaw1 = Mtx_GetYawOfPosZ(mtx[i]);
+                    float dist = Vec3_Distance(&from, &to);
                     drivers[i]->ItemStateMachine_Timed(0, Angle_Wrap(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
                     int col = 0;
                     if (timer < g_salesPages[mode].tintUntil) {
@@ -3191,7 +3191,7 @@ void clCSPartsSales2::Update() {
                     effects[i]->SetTerrainTypes(col, col);
                     effects[i]->Tick(0);
                     if (drivers[i]->chara == CHARA_BLINKY) {
-                        drivers[i]->SetFrontTireSpinAndPropeller(-Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetJointByIdx(drivers[i], KARTJOINT_TIRE_FL)));
+                        drivers[i]->SetFrontTireSpinAndPropeller(-Mtx_GetPitchOfPosZ(KartDriver_GetJointByIdx(drivers[i], KARTJOINT_TIRE_FL)));
                     }
                     active[i] = 1;
                 } else {

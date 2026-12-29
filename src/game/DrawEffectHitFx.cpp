@@ -285,7 +285,7 @@ void Effect_StarBurst_Update(DrawEffect *self) {
         self->rot.z = Angle_Wrap(0.034906577f + self->rot.z);
         self->scale =
             self->work.pulse.size *
-            (1.0f - FAbs_FloatAsDouble(sinf(0.017453289f * (180.0f * self->work.pulse.t + 90.0f))));
+            (1.0f - Math_FAbs(sinf(0.017453289f * (180.0f * self->work.pulse.t + 90.0f))));
         self->work.pulse.t += 0.033333335f;
         if (1.0f < self->work.pulse.t) {
             self->slot.visible = 0;
@@ -586,7 +586,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     self->vel.x *= 0.99f;
     self->vel.z *= 0.99f;
     self->rot.z = Angle_Wrap(self->rot.z + self->work.hitBurst.spin);
-    if (FAbs_FloatAsDouble(self->work.hitBurst.stretch) < 0.01f) {
+    if (Math_FAbs(self->work.hitBurst.stretch) < 0.01f) {
         self->work.hitBurst.stretch = 0.0f;
     } else if (self->work.hitBurst.stretch < 0.0f) {
         self->work.hitBurst.stretch += 0.01f;

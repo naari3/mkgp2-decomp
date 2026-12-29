@@ -255,7 +255,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->directHit = 1;
                 self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                                 self->position.y - groundY);
-                if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+                if (0.26179934f < Math_FAbs(self->rotation.z)) {
                     if (0.0f < self->rotation.z) {
                         Vec2_RotateY(&self->velocity, &self->velocity,
                                      0.1f * -(self->rotation.z - 0.26179934f));
@@ -336,7 +336,7 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y *= -0.2f;
         self->rotation.z =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
-        if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+        if (0.26179934f < Math_FAbs(self->rotation.z)) {
             if (0.0f < self->rotation.z) {
                 Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
             } else {

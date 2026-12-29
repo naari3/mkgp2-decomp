@@ -357,7 +357,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             Mtx44_TransformVec3(&work->anchor, inverse, initialPosition);
             Vec3_Copy(&work->vel, &work->anchor);
             work->u14.t = 0.0f;
-            work->u18.step = 1.0f / (FAbs_FloatAsDouble(Vec3_ToYaw(&work->anchor)) / 0.17453289f);
+            work->u18.step = 1.0f / (Math_FAbs(Vec3_ToYaw(&work->anchor)) / 0.17453289f);
             if (0.03f < work->u18.step) {
                 work->u18.step = 0.03f;
             }

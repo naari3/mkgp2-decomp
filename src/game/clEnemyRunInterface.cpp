@@ -327,7 +327,7 @@ void clEnemyRunInterface::GroundedMovement() {
                         point.x=record->x;
                         point.y=record->y;
                         point.z=*(const float *)&record[1].flag;
-                        float distance=Vec3_DistanceSqrt(&other,&point);
+                        float distance=Vec3_Distance(&other,&point);
                         Vec delta = {0.0f, 0.0f, 0.0f};
                         set_vector(delta, point.x-start.x, point.y-start.y, point.z-startZ);
                         if (direction.x*delta.z-directionZ*delta.x>0.0f) {

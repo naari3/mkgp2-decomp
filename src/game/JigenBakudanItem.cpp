@@ -432,10 +432,10 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             float progress;
             if (0.9f < (progress = context->u14.t)) {
                 switch (item->kind) {
-                case ITEM_JIGEN_BAKUDAN_SMALL: targetValue = Mtx44_GetYawOfPosZ_Padded(context->target->GetKartRootMtx()); break;
-                case ITEM_JIGEN_BAKUDAN_BIG: targetValue = Mtx44_GetYawOfPosZ_Padded(context->target->GetKartRootMtx()); break;
-                case ITEM_HANDLE_KIN: targetValue = Angle_Wrap(3.141592f + Mtx44_GetYawOfPosZ_Padded(context->target->GetKartRootMtx())); break;
-                case ITEM_MEMAI_KIN: targetValue = Angle_Wrap(3.141592f + Mtx44_GetYawOfPosZ_Padded(context->target->GetKartRootMtx())); break;
+                case ITEM_JIGEN_BAKUDAN_SMALL: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
+                case ITEM_JIGEN_BAKUDAN_BIG: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
+                case ITEM_HANDLE_KIN: targetValue = Angle_Wrap(3.141592f + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
+                case ITEM_MEMAI_KIN: targetValue = Angle_Wrap(3.141592f + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
                 }
                 item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, targetValue, 0.087266445f);
             } else {

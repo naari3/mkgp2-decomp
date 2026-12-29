@@ -323,7 +323,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                     1.570796f +
                     Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
                 self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.34906578f);
-                if (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
+                if (Math_FAbs(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
                     self->subStep = NEBANEBA_SLIDE;
                 }
                 break;

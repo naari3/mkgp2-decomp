@@ -264,7 +264,7 @@ void Effect_Feather_Update(DrawEffect *self) {
 
     self->rot.x = Angle_Wrap(self->rot.x + self->work.spin.x);
     self->rot.y = Angle_Wrap(self->rot.y + self->work.spin.y);
-    self->vel.y = -0.2f * FAbs_FloatAsDouble(cosf(self->rot.x)) + (-0.05f);
+    self->vel.y = -0.2f * Math_FAbs(cosf(self->rot.x)) + (-0.05f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     { self->slot.SetPositionFromVec(self->pos); }
     { self->slot.SetRotationXYZFromVec(self->rot); }

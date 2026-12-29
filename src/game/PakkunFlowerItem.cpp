@@ -193,7 +193,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);
             self->rotation.y =
-                Angle_Wrap(2.8797927f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
+                Angle_Wrap(2.8797927f + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
             if (w->hand != 0) {
                 w->hand->rotation.y = self->rotation.y;
             }

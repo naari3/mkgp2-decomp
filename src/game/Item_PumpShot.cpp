@@ -291,7 +291,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             }
         }
         if (sub->timers[1] == 0) {
-            float yaw = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
+            float yaw = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
             yaw = Angle_Wrap(yaw + sub->swing);
             Mtx44_GetTranslation_RowMajor(&pos, sub->driver->GetKartRootMtx());
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone,
@@ -348,8 +348,8 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     self->scale = Mtx44_GetZAxisScale(m);
     Vec3_Set(&self->position, 0.0f, 1.0f, 0.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
-    self->rotation.x = Mtx44_GetPitchOfPosZ_Padded(sub->driver->GetKartRootMtx());
-    self->rotation.y = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
+    self->rotation.x = Mtx_GetPitchOfPosZ(sub->driver->GetKartRootMtx());
+    self->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
     Matrix4_Identity(r);
     Matrix4_PreMultiplyTranslation(0.0f, -1.0f, 0.0f, r, r);
     Matrix4_PreMultiplyRotY(1.570796f, r, r);
@@ -377,7 +377,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         it = ItemObject_SpawnWithAlias(ITEM_PUMP_HIT, 0xFF);
         if (it != 0) {
             JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
-            it->rotation.y = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
+            it->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
             it->rotation.y = Angle_Wrap(it->rotation.y + sub->swing);
             it->common.owner = sub->owner;
             it->common.driver = sub->driver;

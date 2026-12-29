@@ -1208,9 +1208,9 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     if (sub->driver != 0) {
         Vec3_Copy(&v, &sub->offset);
         if (self->step != FAIRY_FADE_OUT) {
-            v.y += -10.0f * (FAbs_FloatAsDouble(Angle_Wrap(sub->u14.angle)) / 3.141592f);
+            v.y += -10.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / 3.141592f);
         } else {
-            v.y += 5.0f * (FAbs_FloatAsDouble(Angle_Wrap(sub->u14.angle)) / 3.141592f);
+            v.y += 5.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / 3.141592f);
         }
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, v);
@@ -1304,7 +1304,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     }
     if (w->driver != 0) {
         self->rotation.y =
-            Angle_Wrap(3.141592f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
+            Angle_Wrap(3.141592f + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
     }
     Item_HideInFirstPerson(self, w->driver);
 }

@@ -421,7 +421,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 p.z = hi - groundBump;
                 PSMTXMultVec(out, &p, &p);
                 if (Terrain_GetGroundHeightWithPenetration(&p, &ground, 0, 0, 10.0f) == 1 && p.y < ground) {
-                    if (FAbs_FloatAsDouble(ground - p.y) >= 2.0f) {
+                    if (Math_FAbs(ground - p.y) >= 2.0f) {
                         groundBump = 2.0f;
                     } else {
                         groundBump += 1.2f * (ground - p.y);

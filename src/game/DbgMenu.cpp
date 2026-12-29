@@ -875,11 +875,11 @@ void clHidaka_test02::PollInput() {
     float z = pad->GetAccelerator();
     float neg = 0.0f;
     if (x < neg) {
-        neg = FAbs_FloatAsDouble(x);
+        neg = Math_FAbs(x);
     }
     float pos = 0.0f;
     if (0.0f < x) {
-        pos = FAbs_FloatAsDouble(x);
+        pos = Math_FAbs(x);
     }
     unsigned char hasNeg = 0;
     unsigned char hasPos = 0;
@@ -1091,7 +1091,7 @@ void clHidaka_test02::UpdateCamera() {
         }
         yaw = Vec3_HorizontalYawTo(&pos, &target);
         pitch = Vec3_PitchTo(&pos, &target);
-        dist = Vec3_DistanceSqrt(&pos, &target);
+        dist = Vec3_Distance(&pos, &target);
     }
     switch (mode) {
     case MODE_MOVE_ALL: {

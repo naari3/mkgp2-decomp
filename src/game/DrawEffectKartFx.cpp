@@ -1340,7 +1340,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
     }
     case 1:
         if (c->flags[0] == 0) {
-            if (6.0f < Vec3_DistanceSqrt(&pos, &c->offset)) {
+            if (6.0f < Vec3_Distance(&pos, &c->offset)) {
                 for (i = 4; i >= 1; i--) {
                     DrawEffect *cur = c->children[i];
                     if (cur != 0 && c->children[i - 1] != 0) {
@@ -2102,7 +2102,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
         Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
         self->rot.x = Mtx44_GetPitchOfPosZ(root);
         self->rot.y = Mtx44_GetYawOfPosZ(root);
-        self->rot.z = Mtx44_GetPitchOfNegX_Lean(root);
+        self->rot.z = Mtx44_GetPitchOfNegX(root);
     }
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
@@ -2272,7 +2272,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
         if(self->variant==0) {
             if(0.5f<=owner->tireStrength) {
                 float f;
-                Vec2_RotateY(&rotated,&owner->travel,-Mtx44_GetYawOfPosZ_Padded(self->work.driver->GetKartRootMtx()));
+                Vec2_RotateY(&rotated,&owner->travel,-Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
                 f=rotated.x/10.0f;
                 if(f<-1.0f) f=-1.0f;
                 if(1.0f<f) f=1.0f;
@@ -2313,7 +2313,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
             break;
         case DRAWEFFECT_STATE_RUN: break;
         }
-        if(self->variant==0) self->work.charge.scale=0.2f*FAbs_FloatAsDouble(sinf(4.712388f*self->work.charge.t))+1.0f;
+        if(self->variant==0) self->work.charge.scale=0.2f*Math_FAbs(sinf(4.712388f*self->work.charge.t))+1.0f;
         if(self->work.children[3]) self->work.children[3]->rot.z=Angle_Wrap(6.283184f*self->work.charge.t+-0.785398f);
         self->work.charge.t+=0.125f;
         if(1.0f<self->work.charge.t) { self->state=1; self->step=0; }
@@ -2380,9 +2380,9 @@ void KartFx_Shield_Update(DrawEffect *self) {
                 cursor->child->slot.SetRotationZ(cursor->child->rot.z);
                 cursor->child->slot.SetScaleUniform(cursor->child->scale);
             } else {
-                float pitch=Mtx44_GetPitchOfPosZ_Padded(self->work.driver->GetKartRootMtx());
+                float pitch=Mtx_GetPitchOfPosZ(self->work.driver->GetKartRootMtx());
                 float yaw=Vec3_HorizontalYawTo(camera,&cursor->child->pos);
-                float roll=Mtx44_GetPitchOfNegX(self->work.driver->GetKartRootMtx());
+                float roll=Mtx_GetPitchOfNegX(self->work.driver->GetKartRootMtx());
                 Matrix4_Identity(matrix);
                 Mtx44_Scale_Uniform(self->work.children[4]->scale, matrix, matrix);
                 Matrix4_PreMultiplyRotY(cursor->child->rot.y, matrix, matrix);
@@ -2555,7 +2555,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
 void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     if (active) {
         /* Keep the double result named: this also preserves compare direction. */
-        float magnitude = FAbs_FloatAsDouble(bus->slipYawRate);
+        float magnitude = Math_FAbs(bus->slipYawRate);
         if (magnitude && !fx->spin) {
             fx->spin = DrawEffect_SpawnDirect(KartFx_Spin_Update);
             if (fx->spin) fx->spin->work.driver = fx->kart;
@@ -2713,7 +2713,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
         return;
     }
     self->work.steer.yawRate = self->work.driver->itemBus->slipYawRate;
-    if (0.069813155f < FAbs_FloatAsDouble(self->work.steer.yawRate)) {
+    if (0.069813155f < Math_FAbs(self->work.steer.yawRate)) {
         self->slot.alpha += 0.2f;
         if (1.0f < self->slot.alpha) self->slot.alpha = 1.0f;
         self->work.steer.spin = self->work.steer.yawRate;
@@ -3035,7 +3035,7 @@ void KartFx_Star_Update(DrawEffect *self) {
         DrawEffect_HideInFirstPerson(self, payload->driver);
     } else self->slot.visible = 0;
     self->scale = payload->driver->GetBoostFxSizeFactor();
-    self->rot.y = Mtx44_GetYawOfPosZ_Padded(payload->driver->GetKartRootMtx());
+    self->rot.y = Mtx_GetYawOfPosZ(payload->driver->GetKartRootMtx());
     payload->turn.yaw = Angle_Wrap(0.13962631f + payload->turn.yaw);
     for (i = 0; i < 3; ++i) {
         Vec yaw = { 0.0f, 2.0943947f, 4.1887894f };
@@ -3091,7 +3091,7 @@ void KartFx_KlaxonWave_Update(DrawEffect *self) {
     if (Decay(&self->work.fade.level, 0.2f)) {
         self->slot.visible = 0;
         if (self->work.driver->effectsEnabled == 0) {
-            float yaw = Mtx44_GetYawOfPosZ_Padded(self->work.driver->GetKartRootMtx());
+            float yaw = Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx());
             { int i; for (i = 0; i < 4; ++i) {
                 DrawEffect *spark = DrawEffect_SpawnDirect(KartFx_KlaxonWaveNote_Update);
                 if (spark) {
@@ -4447,7 +4447,7 @@ void Effect_RefreshBand_Update(DrawEffect *self)
     self->slot.SetScaleVec3(s, self->scale, s);
 
     self->rot.y = Angle_Wrap(
-        16.755157f * self->work.ramp.t + Mtx44_GetYawOfPosZ_Padded(self->work.driver->GetKartRootMtx()));
+        16.755157f * self->work.ramp.t + Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
     {
         self->slot.SetRotationXYZFromVec(self->rot);
     }

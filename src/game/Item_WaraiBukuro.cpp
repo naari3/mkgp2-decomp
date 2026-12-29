@@ -387,7 +387,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             w->u18.amplitude = 0.785398f;
             w->t = 0.0f;
             y0 = Vec3_ToYaw(&w->offset);
-            w->rate = (1.0f / FAbs_FloatAsDouble(Vec3_ToYaw(&home) - y0)) / 0.17453289f;
+            w->rate = (1.0f / Math_FAbs(Vec3_ToYaw(&home) - y0)) / 0.17453289f;
             if (0.03f < w->rate) {
                 w->rate = 0.03f;
             }
@@ -475,7 +475,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             break;
         }
         Vec2_RotateY(&rot, &w->offset, w->u18.amplitude * sinf(w->u14.angle));
-        rot.y += 4.0f * FAbs_FloatAsDouble(cosf(w->u14.angle)) + -4.0f;
+        rot.y += 4.0f * Math_FAbs(cosf(w->u14.angle)) + -4.0f;
         Mtx44_TransformVec3(&self->position, m, rot);
         Vec3_Set(&fw, 0.0f, 0.0f, -10.0f);
         Mtx44_TransformVec3(&fw, m, fw);

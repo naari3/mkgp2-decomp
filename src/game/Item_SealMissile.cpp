@@ -383,7 +383,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             w->seCh = -1;
             self->subStep++;
         case ITEM_STEP_RUN:
-            dist = Vec3_DistanceSqrt(&w->anchor, &self->position);
+            dist = Vec3_Distance(&w->anchor, &self->position);
             if (2.0f < dist) {
                 dist = 2.0f;
             }
@@ -396,7 +396,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             }
             float yaw = Mtx44_GetYawOfPosZ(m);
             float d = Angle_Wrap(yaw - self->rotation.y);
-            if (1.0471973f < FAbs_FloatAsDouble(d)) {
+            if (1.0471973f < Math_FAbs(d)) {
                 if (0.0f < d) {
                     self->rotation.y = Angle_Wrap(yaw - 1.0471973f);
                 } else {
@@ -418,7 +418,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                     }
                 }
             }
-            if (FAbs_FloatAsDouble(self->rotation.x) < 1.5707959793508053) {
+            if (Math_FAbs(self->rotation.x) < 1.5707959793508053) {
                 w->u14.pitchVel -= 0.008726644f;
             } else {
                 w->u14.pitchVel += 0.008726644f;
@@ -573,7 +573,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             w->seCh = -1;
             self->subStep++;
         case ITEM_STEP_RUN:
-            dist = Vec3_DistanceSqrt(&w->anchor, &self->position);
+            dist = Vec3_Distance(&w->anchor, &self->position);
             if (2.0f < dist) {
                 dist = 2.0f;
             }
@@ -585,7 +585,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             }
             float yaw = Mtx44_GetYawOfPosZ(m);
             float d = Angle_Wrap(yaw - self->rotation.y);
-            if (1.0471973f < FAbs_FloatAsDouble(d)) {
+            if (1.0471973f < Math_FAbs(d)) {
                 if (0.0f < d) {
                     self->rotation.y = Angle_Wrap(yaw - 1.0471973f);
                 } else {
@@ -609,7 +609,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     }
                 }
             }
-            if (FAbs_FloatAsDouble(self->rotation.x) < 1.5707959793508053) {
+            if (Math_FAbs(self->rotation.x) < 1.5707959793508053) {
                 w->u14.pitchVel -= 0.008726644f;
             } else {
                 w->u14.pitchVel += 0.008726644f;
@@ -660,7 +660,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                 w->u18.rollVel = 0.087266445f;
             }
             self->rotation.z = Angle_Wrap(self->rotation.z + w->u18.rollVel);
-            if (0.785398f < FAbs_FloatAsDouble(self->rotation.z)) {
+            if (0.785398f < Math_FAbs(self->rotation.z)) {
                 if (0.0f < self->rotation.z) {
                     self->rotation.z = 0.785398f;
                 } else {

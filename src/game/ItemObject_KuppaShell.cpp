@@ -204,7 +204,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 self->velocity.y *= -0.1f;
                 Item_ProbeLateralGroundPitch(self->position, Vec3_ToYaw(&self->velocity), 5.0f,
                                              self->position.y - gy);
-                if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+                if (0.26179934f < Math_FAbs(self->rotation.z)) {
                     if (0.0f < self->rotation.z) {
                         Vec2_RotateY(&self->velocity, &self->velocity,
                                      0.1f * -(self->rotation.z - 0.26179934f));
@@ -270,7 +270,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
         self->velocity.y *= 0.1f;
         self->rotation.z =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
-        if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+        if (0.26179934f < Math_FAbs(self->rotation.z)) {
             if (0.0f < self->rotation.z) {
                 Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
             } else {

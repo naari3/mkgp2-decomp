@@ -69,7 +69,8 @@ static void MathLib_FillZ(float rotation[4][4], float angle) {
     rotation[1][1] = cosine;
 }
 
-/* The source matrix is not const: GC/2.6 gives a pointer to const its own alias set and schedules the loads differently. */
+/* The source matrix is not const: GC/2.6 gives a pointer to const its own
+ * alias set and schedules the loads differently. */
 static void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
     out[0][0] = in[0][0];
     out[0][1] = in[0][1];
@@ -144,6 +145,23 @@ void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b) {
     PSVECSubtract(a, b, dst);
 }
 
+/* Vec2_RotateX, _RotateY and _RotateZ rotate a Vec about one axis with the
+ * table sine and cosine (LUTTrig_SinRad / LUTTrig_CosRad, LUT_Trig.cpp):
+ * the two other components turn, the one on the axis is copied.
+ *
+ * Load-bearing idioms for the fp scratch register assignment
+ * (target: passthrough=f0, t=b*c temp=f2, b=f3, a=f4, fmadds result=f1):
+ * (1) `in` is a pointer to const: the unit is GC/2.6, where such a parameter
+ *     has its own alias set (docs/regalloc_patterns.md section 130), so
+ *     in->x/in->y are not reloaded after the first out-> store;
+ * (2) passthrough component read directly (`out->z = in->z;` as last
+ *     statement, no named local) -- its web then takes f0 ahead of the
+ *     product temps; a named local instead lands it in f4;
+ * (3) rotated results computed into named locals (rx/ry) stored before the
+ *     passthrough -- naming them merges the result web with the b*c fmuls
+ *     temp so the temp takes f2 before b/a (direct expression stores give
+ *     t=f3/b=f2 swap instead).
+ */
 void Vec2_RotateX(Vec *out, const Vec *in, float angle) {
     float c = LUTTrig_CosRad(angle);
     float s = LUTTrig_SinRad(angle);
@@ -163,26 +181,6 @@ void Vec2_RotateY(Vec *out, const Vec *in, float angle) {
     out->x = rx;
     out->y = in->y;
 }
-
-/* Vec2_RotateZ / Vec2_RotateY / Vec2_RotateX (0x800D6188..0x800D6338, 0x90 each).
- *
- * Rotate a Vec about one axis using the 16-bit binary-angle LUT helpers
- * (LUTTrig_SinRad / LUTTrig_CosRad, LUT_Trig.cpp). Each fn rotates the two
- * off-axis components and passes the on-axis component through.
- *
- * Load-bearing idioms for the fp scratch register assignment
- * (target: passthrough=f0, t=b*c temp=f2, b=f3, a=f4, fmadds result=f1):
- * (1) `in` is a pointer to const: the unit is GC/2.6, where such a parameter
- *     has its own alias set (docs/regalloc_patterns.md section 130), so
- *     in->x/in->y are not reloaded after the first out-> store;
- * (2) passthrough component read directly (`out->z = in->z;` as last
- *     statement, no named local) -- its web then takes f0 ahead of the
- *     product temps; a named local instead lands it in f4;
- * (3) rotated results computed into named locals (rx/ry) stored before the
- *     passthrough -- naming them merges the result web with the b*c fmuls
- *     temp so the temp takes f2 before b/a (direct expression stores give
- *     t=f3/b=f2 swap instead).
- */
 
 void Vec2_RotateZ(Vec *out, const Vec *in, float angle) {
     float c = LUTTrig_CosRad(angle);
@@ -212,17 +210,12 @@ float Vec3_HorizontalMagnitude(const Vec *v) {
     return sqrtf(v->x * v->x + v->z * v->z);
 }
 
-/* Needs a GC/2.5+ compiler (2.5, 2.6 and 2.7 all match; 2.7 chosen) plus
- * a pointer-to-const parameter (its own alias set under 2.5+): only that
- * pairing sinks the prologue stores below the vector loads. GC/1.3.2 keeps
- * them at the top. */
-
+/* Vec3_ToPitch and Vec3_ToYaw take a pointer to const: in GC/2.6 it has its
+ * own alias set, which lets the vector loads move above the prologue stores
+ * and the LR save (GC/1.3.2 would keep the stores first). */
 float Vec3_ToPitch(const Vec *v) {
     return atan2f(-v->y, Vec3_HorizontalMagnitude(v));
 }
-
-/* Same compiler setup as Vec3_ToYawPitch: GC/2.7; the const source lets the
- * loads schedule ahead of the LR save. */
 
 float Vec3_ToYaw(const Vec *v) {
     return atan2f(v->x, v->z);
@@ -255,13 +248,12 @@ void Vec3_Lerp(Vec *out, Vec first, Vec second, float t) {
     Vec3_Set(out, x, y, z);
 }
 
+/* The matrix leaf operations; the builders below inline them. */
 void Matrix4_Copy(float dst[4][4], float src[4][4]) {
     for (int i = 0; i < 16; ++i) {
         dst[0][i] = src[0][i];
     }
 }
-
-/* Mtx44 and Vec leaf operations. */
 
 void Matrix4_Identity(Mtx44 matrix) {
     matrix[0][0] = 1.0f;
@@ -463,7 +455,7 @@ float Mtx44_GetYawOfPosZ(float m[4][4]) {
     return atan2f(dir.x, dir.z);
 }
 
-float Mtx44_GetPitchOfNegX_Lean(float m[4][4]) {
+float Mtx44_GetPitchOfNegX(float m[4][4]) {
     Vec pos;
     Vec dir;
 
@@ -519,28 +511,28 @@ void Mtx44_GetTranslation_RowMajor(Vec *out, float m[3][4]) {
     out->z = m[2][3];
 }
 
-float Mtx44_GetPitchOfPosZ_Padded(float src[3][4]) {
+float Mtx_GetPitchOfPosZ(float src[3][4]) {
     float m[4][4];
 
     Mtx_TransposeToMtx44(m, src);
     return Mtx44_GetPitchOfPosZ(m);
 }
 
-float Mtx44_GetYawOfPosZ_Padded(float src[3][4]) {
+float Mtx_GetYawOfPosZ(float src[3][4]) {
     float m[4][4];
 
     Mtx_TransposeToMtx44(m, src);
     return Mtx44_GetYawOfPosZ(m);
 }
 
-float Mtx44_GetPitchOfNegX(float src[3][4]) {
+float Mtx_GetPitchOfNegX(float src[3][4]) {
     float m[4][4];
 
     Mtx_TransposeToMtx44(m, src);
-    return Mtx44_GetPitchOfNegX_Lean(m);
+    return Mtx44_GetPitchOfNegX(m);
 }
 
-float FAbs_FloatAsDouble(float x) {
+float Math_FAbs(float x) {
     if (x < 0.0f) {
         return -x;
     }
@@ -572,7 +564,7 @@ void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v) {
     out->z = v.x * m[0][2] + v.y * m[1][2] + v.z * m[2][2] + m[3][2];
 }
 
-float Vec3_DistanceSqrt(const Vec *a, const Vec *b) {
+float Vec3_Distance(const Vec *a, const Vec *b) {
     return sqrtf(PSVECSquareDistance(a, b));
 }
 
@@ -599,7 +591,7 @@ float Vec3_HorizontalYawTo(const Vec *from, const Vec *to) {
 float AngleStepTowards_Shortest(float cur, float target, float step) {
     float diff = Angle_Wrap(target - cur);
 
-    if (FAbs_FloatAsDouble(diff) < step) {
+    if (Math_FAbs(diff) < step) {
         return target;
     }
     if (0.0f < diff) {
@@ -615,7 +607,7 @@ float AngleStepTowards_Shortest(float cur, float target, float step) {
 float AngleStepForward_OrSnap(float cur, float target, float step) {
     float diff = Angle_Wrap(target - cur);
 
-    if (FAbs_FloatAsDouble(diff) < step) {
+    if (Math_FAbs(diff) < step) {
         return target;
     }
     if (0.0f < diff) {

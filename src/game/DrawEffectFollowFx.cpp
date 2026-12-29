@@ -624,7 +624,7 @@ void DrawEffect::ShieldSphere_FollowItem(Vec position, float scale, float alpha)
         return;
     }
     if (variant) {
-        float uv = Vec3_DistanceSqrt(&work.offset, &position) / 100.0f;
+        float uv = Vec3_Distance(&work.offset, &position) / 100.0f;
         if (0.033333335f < uv) {
             uv = 0.033333335f;
         }

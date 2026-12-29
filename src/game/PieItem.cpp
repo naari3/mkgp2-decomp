@@ -193,7 +193,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                 }
             }
             Mtx44_GetTranslation_RowMajor(&hand,KartDriver_GetJointByIdx(context->target,KARTJOINT_HEAD));
-            if(Vec3_DistanceSqrt(&item->position,&hand)<20.0f) {PieItem_React(item, ITEM_REACT_HIT_KART); return;}
+            if(Vec3_Distance(&item->position,&hand)<20.0f) {PieItem_React(item, ITEM_REACT_HIT_KART); return;}
             Item_PopUp(item, 0.2f);
             PieItem_React(item, ITEM_REACT_BLOCKED);
             return;
@@ -410,7 +410,7 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
     case ITEM_STEP_SETUP: {
         float yaw = Vec3_ToYaw(&item->velocity);
         for (;;) {
-            if (FAbs_FloatAsDouble(Vec3_HorizontalYawTo(&item->position, &hand) - yaw) < 1.570796f)
+            if (Math_FAbs(Vec3_HorizontalYawTo(&item->position, &hand) - yaw) < 1.570796f)
                 break;
             Vec3_Subtract_DestFirst(&item->position, &item->position, &item->velocity);
         }

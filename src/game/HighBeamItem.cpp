@@ -285,7 +285,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             if (1.0f < e->slot.alpha) {
                 e->slot.alpha = 1.0f;
             }
-            stretchX = 3.0f * (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.y - Vec3_ToYaw(&nrm))) /
+            stretchX = 3.0f * (Math_FAbs(Angle_Wrap(self->rotation.y - Vec3_ToYaw(&nrm))) /
                          1.570796f) +
                  1.0f;
             Vec3_Subtract_DestFirst(&rel, &center, &e->pos);
@@ -330,7 +330,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                     e->slot.alpha = 1.0f;
                 }
                 stretchZ = 3.0 * ((0.2617993298918009 -
-                             FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - e->rot.x))) /
+                             Math_FAbs(Angle_Wrap(self->rotation.x - e->rot.x))) /
                             0.26179933547973633) +
                      1.0;
                 if (4.0f < stretchZ) {
@@ -383,7 +383,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                         e->slot.alpha = 1.0f;
                     }
                     float stretchZ = 3.0 * ((0.2617993298918009 -
-                                       FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - e->rot.x))) /
+                                       Math_FAbs(Angle_Wrap(self->rotation.x - e->rot.x))) /
                                       0.26179933547973633) +
                                1.0;
                     if (4.0f < stretchZ) {

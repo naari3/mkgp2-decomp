@@ -295,8 +295,8 @@ void DrawEffect::FlameTip_FollowItem(float (*mtx)[4]) {
 
     if (this != 0) {
         Mtx44_GetTranslation_RowMajor(&this->pos, mtx);
-        rot.x = Mtx44_GetPitchOfPosZ_Padded(mtx);
-        rot.y = Mtx44_GetYawOfPosZ_Padded(mtx);
+        rot.x = Mtx_GetPitchOfPosZ(mtx);
+        rot.y = Mtx_GetYawOfPosZ(mtx);
         work.ramp.t += 0.05f;
         if (1.0f < work.ramp.t) {
             work.ramp.t = 1.0f;
@@ -623,7 +623,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
     }
 
     if (self->work.flags[1]) {
-        float d = (Vec3_DistanceSqrt(&self->pos, &g_drawEffectCamera.eye) - 40.0f) / 20.0f;
+        float d = (Vec3_Distance(&self->pos, &g_drawEffectCamera.eye) - 40.0f) / 20.0f;
         if (1.0f < d) {
             d = 1.0f;
         }

@@ -43,7 +43,7 @@ extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind
 extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
 {
     if (kind != 0) {
-        if (!(500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, &pos))) {
+        if (!(500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &pos))) {
             DrawEffect *e = DrawEffect_SpawnDirect(Effect_ShellHit_Update);
             if (e != 0) {
                 Vec3_Copy(&e->pos, &pos);
@@ -78,7 +78,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
     float yaw2;
     float yaw;
 
-    if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, &pos)) {
+    if (500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &pos)) {
         return;
     }
     Vec3_Copy(&p, &pos);
@@ -91,7 +91,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotZ(roll, m, m);
-    speed = FAbs_FloatAsDouble(vel.y);
+    speed = Math_FAbs(vel.y);
     if (speed < 3.0f) {
         speed = 3.0f;
     }
@@ -222,7 +222,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     Vec p;
     DrawEffect *e;
 
-    if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, &pos)) {
+    if (500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &pos)) {
         return;
     }
     Vec3_Copy(&p, &pos);
@@ -307,7 +307,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
     Vec pos;
     DrawEffect *e;
 
-    if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, &at)) {
+    if (500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &at)) {
         return;
     }
     Vec3_Copy(&pos, &at);

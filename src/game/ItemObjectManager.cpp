@@ -352,7 +352,7 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
         rad[i] = obj[i]->radius;
     }
 
-    if (Vec3_DistanceSqrt(&pos[0], &pos[1]) - rad[0] - rad[1] < 0.0f) {
+    if (Vec3_Distance(&pos[0], &pos[1]) - rad[0] - rad[1] < 0.0f) {
         if (obj[0]->hitPriority < obj[1]->hitPriority) {
             hit[0] = 1;
             hit[1] = 0;

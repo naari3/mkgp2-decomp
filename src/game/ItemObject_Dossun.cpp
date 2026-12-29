@@ -89,8 +89,8 @@ void Item_Tick_Dossun(ItemObject *self) {
 }
 
 static float Dossun_ClampPitch(float p) {
-    if (0.17453289f < FAbs_FloatAsDouble(p)) {
-        p = 0.17453289f * (p / FAbs_FloatAsDouble(p));
+    if (0.17453289f < Math_FAbs(p)) {
+        p = 0.17453289f * (p / Math_FAbs(p));
     }
     return p;
 }
@@ -389,7 +389,7 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             if (self->mode == ITEM_REACT_ITEM_HIT) {
-                if (1.570796f < FAbs_FloatAsDouble(Angle_Wrap(Vec3_ToYaw(&self->velocity) -
+                if (1.570796f < Math_FAbs(Angle_Wrap(Vec3_ToYaw(&self->velocity) -
                                                                            self->rotation.y))) {
                     w->u18.spinDir = -1.0f;
                 } else {

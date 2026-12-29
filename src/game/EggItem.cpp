@@ -209,7 +209,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        float ratio = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x)) / 0.017453289f;
+        float ratio = Math_FAbs(Angle_Wrap(self->rotation.x)) / 0.017453289f;
         if (self->AdvanceFallingDrop((ratio < 90.0f) ? 3.0f : 0.20000005f * ((ratio - 90.0f) / 90.0f) + 3.0f,
                                     &landed, &groundY) != 0) {
             if (landed != 0) {
@@ -220,7 +220,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 self->velocity.y *= -0.1f;
                 float pitch = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                            self->position.y - groundY);
-                if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
+                if (0.26179934f < Math_FAbs(pitch)) {
                     if (0.0f < pitch) {
                         Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - 0.26179934f));
                     } else {
@@ -289,12 +289,12 @@ void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0, 0);
     }
-    FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x));
+    Math_FAbs(Angle_Wrap(self->rotation.x));
     if (self->AdvanceFallingDrop(3.0f, &landed, &groundY) != 0 && landed != 0) {
         self->velocity.y *= -0.1f;
         pitch =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
-        if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
+        if (0.26179934f < Math_FAbs(pitch)) {
             if (0.0f < pitch) {
                 Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - 0.26179934f));
             } else {

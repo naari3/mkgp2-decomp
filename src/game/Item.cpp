@@ -96,7 +96,7 @@ static KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, floa
             if (owner == 0 || owner != driver) {
                 Mtx44_GetTranslation_RowMajor(&candidatePosition,
                     driver->GetKartRootMtx());
-                float angle = FAbs_FloatAsDouble(Angle_Wrap(
+                float angle = Math_FAbs(Angle_Wrap(
                     Vec3_HorizontalYawTo(&scanOrigin, &candidatePosition) - currentYaw));
                 float distance = Vec3_HorizontalDistance(&scanOrigin, &candidatePosition);
                 if (angle < 0.785398f && distance < 300.0f &&
@@ -728,7 +728,7 @@ float yaw, float cone, float radius)
                 continue;
             }
             Mtx44_GetTranslation_RowMajor(&p, driver->GetKartRootMtx());
-            float angle = FAbs_FloatAsDouble(Angle_Wrap(Vec3_HorizontalYawTo(&pos, &p) - yaw));
+            float angle = Math_FAbs(Angle_Wrap(Vec3_HorizontalYawTo(&pos, &p) - yaw));
             float dist = Vec3_HorizontalDistance(&pos, &p);
             if (angle < cone && dist < radius) {
                 if (best == 0 || (byDistance == 0 && angle < bestAngle) ||
@@ -789,7 +789,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     }
     Vec rot = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
-        rot.y = Mtx44_GetYawOfPosZ_Padded(kart->GetKartRootMtx());
+        rot.y = Mtx_GetYawOfPosZ(kart->GetKartRootMtx());
     }
     scale = 1.0f;
     if (kart != 0) {
@@ -832,8 +832,8 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
         if (39.0f < x) {
             t -= 39.0f;
         }
-        if (FAbs_FloatAsDouble(10.0f - t) < 1.3000001f) {
-            if (FAbs_FloatAsDouble(b - (1.3000001f + t)) < 1.3000001f) {
+        if (Math_FAbs(10.0f - t) < 1.3000001f) {
+            if (Math_FAbs(b - (1.3000001f + t)) < 1.3000001f) {
                 item->sprite.SetAnim(item->sprite.anim, a);
                 item->sprite.SetSpeed(0.0f);
             } else {
@@ -949,7 +949,7 @@ int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
     lowProduct = GetGain() * (10.0f * scale);
     float lowSpeed = lowProduct;
     highSpeed = GetGain() * (40.0f * scale);
-    if (FAbs_FloatAsDouble(targetY - velocity->y) < step) {
+    if (Math_FAbs(targetY - velocity->y) < step) {
         velocity->y = targetY;
     } else if (velocity->y < targetY) {
         velocity->y += step;
@@ -959,7 +959,7 @@ int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
     float desiredSpeed = velocity->y * ((highSpeed - lowSpeed) / targetY) + lowSpeed;
     float currentSpeed = Vec3_HorizontalMagnitude(velocity);
     Vec3_ScaleXZ(velocity, velocity, 1.0f / currentSpeed);
-    if (FAbs_FloatAsDouble(desiredSpeed - currentSpeed) < 0.5f * step) {
+    if (Math_FAbs(desiredSpeed - currentSpeed) < 0.5f * step) {
         nextSpeed = desiredSpeed;
     } else if (currentSpeed < desiredSpeed) {
         nextSpeed = currentSpeed + 0.5f * step;
@@ -1130,7 +1130,7 @@ void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
             Mtx_TransposeToMtx44(matrix.m, driver->GetKartRootMtx());
             Vec position = { 0.0f, 5.0f, 0.0f };
             Mtx44_TransformVec3(&position, matrix.m, position);
-            if (Vec3_DistanceSqrt(&this->position, &position) < radius) {
+            if (Vec3_Distance(&this->position, &position) < radius) {
                 int classification = ClassifyHit(driver);
                 switch (classification) {
                 case ITEMCOLL_HIT:
@@ -1515,7 +1515,7 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     item->velocity.z *= horizontalScale;
     float wallYaw = Angle_Wrap(3.141592f + Vec3_ToYaw(&normal));
     float yawDifference = Angle_Wrap(Vec3_ToYaw(&item->velocity) - wallYaw);
-    if (1.0471973f < FAbs_FloatAsDouble(yawDifference)) {
+    if (1.0471973f < Math_FAbs(yawDifference)) {
         if (0.0f < yawDifference) {
             yawDifference = Angle_Wrap(yawDifference - 1.0471973f);
         } else {

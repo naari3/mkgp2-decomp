@@ -773,10 +773,10 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
         *(RibbonPts *)pts = sRibbonPts;
         *(RibbonSigns *)signs = sRibbonSigns;
         *(RibbonF4 *)dims = sRibbonDims;
-        dims[0] = FAbs_FloatAsDouble(pts[0].x - pts[1].x);
-        dims[1] = FAbs_FloatAsDouble(pts[1].y - pts[2].y);
-        dims[2] = FAbs_FloatAsDouble(pts[4].x - pts[5].x);
-        dims[3] = FAbs_FloatAsDouble(pts[5].y - pts[6].y);
+        dims[0] = Math_FAbs(pts[0].x - pts[1].x);
+        dims[1] = Math_FAbs(pts[1].y - pts[2].y);
+        dims[2] = Math_FAbs(pts[4].x - pts[5].x);
+        dims[3] = Math_FAbs(pts[5].y - pts[6].y);
         *(RibbonF4 *)ctr = sRibbonCtr;
         ctr[0] = (pts[0].x + pts[1].x) / 2.0f;
         ctr[1] = (pts[1].y + pts[2].y) / 2.0f;

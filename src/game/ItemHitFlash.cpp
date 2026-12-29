@@ -159,7 +159,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
         Vec3_Add_DestFirst(&self->pos, &parent, &self->work.offset);
     }
     Vec *camera = &g_drawEffectCamera.eye;
-    phase = Vec3_DistanceSqrt(&self->pos, camera);
+    phase = Vec3_Distance(&self->pos, camera);
     if (100.0f < phase) {
         self->scale *= 0.002f * (phase - 100.0f) + 1.0f;
     }

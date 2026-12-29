@@ -330,7 +330,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                 slope = 1.6666666f;
                 slope = sinf(atanf(slope));
                 peak = 3.0f * slope;
-                angle = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x));
+                angle = Math_FAbs(Angle_Wrap(self->rotation.x));
                 if (angle < 1.570796f) {
                     rise = 3.0f * angle / 1.570796f;
                 } else if (angle < 2.356194f) {
@@ -342,7 +342,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                 self->position.y = groundY + rise;
                 pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, rise);
                 self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
-                if (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
+                if (Math_FAbs(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
                     Item_Stop(self);
                     sub->fx = DrawEffect_SpawnDirect(Effect_Kira2_Update);
                     self->subStep++;
