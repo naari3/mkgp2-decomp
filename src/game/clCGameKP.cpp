@@ -319,11 +319,6 @@ inline void BossKoopa::Draw() {
     fireball->Draw();
 }
 
-inline void ShotVec::Zero() {
-    x = y = z = 0.0f;
-}
-
-#define CGAMECOIN_ZERO 0.0f
 #define CGAMECOIN_KP
 #include "game/CGameCoin.hpp"
 

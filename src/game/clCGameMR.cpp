@@ -274,13 +274,6 @@ inline void clCGameMR::FreeBufs() {
     }
 }
 
-inline void ShotVec::Zero() {
-    x = y = z = 0.0f;
-}
-
-/* The coin base's constructor clears with this unit's own zero (float pool,
- * as ShotVec::Zero above). */
-#define CGAMECOIN_ZERO 0.0f
 #define CGAMECOIN_MR
 #include "game/CGameCoin.hpp"
 #include "game/SoundOnceInline.h"

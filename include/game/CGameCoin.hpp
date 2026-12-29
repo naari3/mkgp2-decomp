@@ -7,17 +7,10 @@
  * behind its own functions, each generated right behind the function that
  * first names it (clCGameDK.cpp: -inline deferred, -sym on).
  *
- * The including unit declares the model functions, includes
- * types/ShotVec.h (and defines ShotVec::Zero) and game/clNormal3D.h
- * first. */
+ * The including unit includes game/clNormal3D.h first. */
 #include "game/DegToRad.h"
 #include "game/types/clCGameCoinBase.h"
 #include "game/types/HSD_RenderMode.h"
-
-/* A unit whose float pool needs its own zero object defines this first. */
-#ifndef CGAMECOIN_ZERO
-#define CGAMECOIN_ZERO 0.0f
-#endif
 
 inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trailFile) {
     xC = 0;
@@ -30,8 +23,8 @@ inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trail
     for (int i = 0; i < 6; i++) {
         shots[i].active = 0;
         shots[i].timer = 0;
-        shots[i].rot = CGAMECOIN_ZERO;
-        shots[i].alpha = CGAMECOIN_ZERO;
+        shots[i].rot = 0.0f;
+        shots[i].alpha = 0.0f;
         shots[i].x4 = 0;
         shots[i].pos.Zero();
         shots[i].vel.Zero();
@@ -245,8 +238,8 @@ inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trail
     for (int i = 0; i < 6; i++) {
         shots[i].active = 0;
         shots[i].timer = 0;
-        shots[i].rot = CGAMECOIN_ZERO;
-        shots[i].alpha = CGAMECOIN_ZERO;
+        shots[i].rot = 0.0f;
+        shots[i].alpha = 0.0f;
         shots[i].x4 = 0;
         shots[i].pos.Zero();
         shots[i].vel.Zero();

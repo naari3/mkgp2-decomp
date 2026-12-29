@@ -177,10 +177,6 @@ static bool NkShouldHoldBrake(float accel, float brake) {
     return holding;
 }
 
-inline void ShotVec::Zero() {
-    x = y = z = 0.0f;
-}
-
 #define CGAMECOIN_DK
 #include "game/CGameCoin.hpp"
 #include "game/SoundOnceInline.h"

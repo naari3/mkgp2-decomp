@@ -133,9 +133,9 @@ static const short rankingResources[15] = {
 /* By cup and round length: [(cup - 1) * 2 + long round].
  * fakematch (flat index): natural: `rankingMirrorX[g_cupId - 1][g_longRoundFlag]`
  * on a [8][2] table, which changes the code (24 lines; 8 at best through an
- * inline that takes the row first; about 110 forms, 12-29). The tables of
- * CollisionFile.cpp and Course_GetRecordCursorX are flat too, which is only a
- * hint, not a match. */
+ * inline that takes the row first; about 110 forms, 12-29). The target
+ * adds the round to twice the cup before it scales by the entry's size, as
+ * Course_GetRecordCursorX does with its flat table of 17. */
 static const float rankingMirrorX[16] = {
     450.0f, 440.0f, /* cup 1 */
     445.0f, 440.0f, /* cup 2 */
