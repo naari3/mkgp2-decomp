@@ -1084,8 +1084,7 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
     }
     if (fx->starCooldown) --fx->starCooldown;
     if (0.1f <= fx->tireStrength) {
-        fx->driftGrowth += 0.05f;
-        if (1.0f < fx->driftGrowth) fx->driftGrowth = 1.0f;
+        Float_StepUp(&fx->driftGrowth, 0.05f, 1.0f);
     } else fx->driftGrowth = 0.0f;
     if (active && 0.1f <= fx->tireStrength && !fx->driftCooldown) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_DriftSpark_Update);
@@ -1107,8 +1106,7 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
         }
     }
     if (0.5f <= fx->tireStrength) {
-        fx->exhaustGrowth += 0.05f;
-        if (1.0f < fx->exhaustGrowth) fx->exhaustGrowth = 1.0f;
+        Float_StepUp(&fx->exhaustGrowth, 0.05f, 1.0f);
     } else {
         fx->exhaustGrowth -= 0.05f;
         if (fx->exhaustGrowth < 0.0) fx->exhaustGrowth = 0.0f;
@@ -3224,8 +3222,7 @@ void KartFx_KlaxonSpark_Update(DrawEffect *self) {
     Vec transformed;
     Mtx44_TransformVec3(&transformed, g_drawEffectCamera.world, self->pos);
     self->slot.SetPositionFromVec(transformed);
-    self->scale += 0.1f;
-    if (1.0f < self->scale) self->scale = 1.0f;
+    Float_StepUp(&self->scale, 0.1f, 1.0f);
     self->slot.SetScaleUniform(3.0f * self->scale);
     if (self->work.driver->effectsEnabled == 0) self->slot.visible = 0;
     else self->slot.visible = 1;
@@ -3413,8 +3410,7 @@ void KartFx_KartTint_Update(DrawEffect *self) {
             self->work.timers[1] = 10; self->work.timers[2] = 3; self->work.flags[1] = 1; ++self->step;
         case KARTTINT_HOLD:
             if (self->work.timers[1] != 0) {
-                self->work.tint.alpha += 0.2f;
-                if (1.0f < self->work.tint.alpha) self->work.tint.alpha = 1.0f;
+                Float_StepUp(&self->work.tint.alpha, 0.2f, 1.0f);
             } else {
                 Float_StepDown(&self->work.tint.alpha, 0.01f, 0.9f);
             }
