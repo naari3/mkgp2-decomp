@@ -180,6 +180,15 @@ clFlowKart::~clFlowKart() {
     ReleaseResource(RES_CHARA_NAME);
 }
 
+static void AnimateDrivers(KartDriver **drivers) {
+    if (drivers[0]) {
+        drivers[0]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
+    }
+    if (drivers[1]) {
+        drivers[1]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
+    }
+}
+
 /* The kart choice between the normal and the original kart: opens over 30
  * frames, then the selection; a choice (or the flow timer) closes it over 50
  * frames. Returns the next flow once done, -1 until then. */
@@ -276,12 +285,7 @@ int clFlowKart::Update() {
     if (sprites[2]) {
         sprites[2]->AdvanceAnim(0.0165f);
     }
-    if (drivers[0]) {
-        drivers[0]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
-    }
-    if (drivers[1]) {
-        drivers[1]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
-    }
+    AnimateDrivers(drivers);
     if (sprites[3]) {
         sprites[3]->AdvanceAnim(0.0165f);
     }
@@ -418,12 +422,7 @@ void clFlowKart::SetupDrivers(int character) {
     PSMTXConcat(translation, this->matrix, this->matrix);
     this->drivers[0] = new KartDriver(6, character, this->matrix, 0, 0, KART_NORMAL);
     this->drivers[1] = new KartDriver(6, character, this->matrix, 0, 0, KART_ORIGINAL);
-    if (this->drivers[0]) {
-        this->drivers[0]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
-    }
-    if (this->drivers[1]) {
-        this->drivers[1]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
-    }
+    AnimateDrivers(drivers);
 }
 
 /* The three stat bars (5 steps each) of the chosen kart; the original kart's
