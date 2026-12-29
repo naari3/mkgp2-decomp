@@ -43,6 +43,16 @@
 #include "game/KartJointPosition.h"
 #include "game/DrawEffectFreeInline.h"
 
+/* The animations of the time bombs and the viruses's model. */
+enum JigenAnim {
+    JIGENANIM_HELD = 0,
+    JIGENANIM_ON_KART = 1,
+    JIGENANIM_DRIVER_IDLE = 2,
+    JIGENANIM_PASS_LEFT = 3,
+    JIGENANIM_PASS_RIGHT = 4,
+    JIGENANIM_THROWN = 5
+};
+
 /* Defined below. */
 extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
@@ -257,7 +267,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->sprite.SetMatrixSourceEnabled(1);
-            item->StartSpriteAnim(0);
+            item->StartSpriteAnim(JIGENANIM_HELD);
             item->BeginFadeIn();
             if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.gate.on = 1;
             context->timers[0] = 0;
@@ -304,7 +314,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->HitOnWithShadow();
-            item->StartSpriteAnim(5);
+            item->StartSpriteAnim(JIGENANIM_THROWN);
             ItemObject_GetGroundTypeAt(item->position, &context->t);
             context->t = item->position.y - context->t;
             context->timers[0] = 0;
@@ -382,7 +392,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         switch (item->subStep) {
         case ITEM_STEP_SETUP: {
             item->Stop();
-            item->StartSpriteAnim(1);
+            item->StartSpriteAnim(JIGENANIM_ON_KART);
             context->t = 0.0f;
             context->attached = 0;
             Vec initialPosition;
@@ -411,7 +421,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             case ITEM_HANDLE_KIN: item->EaseScale(0.5f * context->target->GetItemSizeFactor()); break;
             case ITEM_MEMAI_KIN: item->EaseScale(0.5f * context->target->GetItemSizeFactor()); break;
             }
-            if (item->sprite.anim == 1) context->t += 1.0f / 60.0f;
+            if (item->sprite.anim == JIGENANIM_ON_KART) context->t += 1.0f / 60.0f;
             else context->t += 1.0f / 30.0f;
             if (1.0f < context->t) context->t = 1.0f;
             Vec targetPosition;
@@ -498,14 +508,14 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                     Mtx44_GetTranslation_RowMajor(&newPosition, context->target->GetKartRootMtx());
                     float difference = Angle_Wrap(Vec3_HorizontalYawTo(&item->position, &newPosition) - item->rotation.y);
                     if (0.0f < difference) {
-                        item->StartSpriteAnim(3);
+                        item->StartSpriteAnim(JIGENANIM_PASS_LEFT);
                     } else {
-                        item->StartSpriteAnim(4);
+                        item->StartSpriteAnim(JIGENANIM_PASS_RIGHT);
                     }
                     SoundMgr_PlaySE_Positional(SE_TIME_BOMB_SET, item->position);
                 }
                 if (item->sprite.state == SPRITE_ANIM_DONE) {
-                    item->StartSpriteAnim(2);
+                    item->StartSpriteAnim(JIGENANIM_DRIVER_IDLE);
                 }
             }
             if ((item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG) && context->timers[0] < 300) {

@@ -28,6 +28,12 @@
 #include "game/DrawEffectFollowFx.h"
 #include "game/ItemTicks.h"
 
+/* The animations of the horn's model. */
+enum KlaxonAnim {
+    KLAXONANIM_IDLE = 0,
+    KLAXONANIM_HONK = 1
+};
+
 /* Scale curves of the two bell joints (frame times, -1 = unused; scales),
  * one per axis x, y, z of each bell (.data). */
 ScaleKey g_hornScaleKeys[2][3] = {
@@ -65,7 +71,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_C_05_KLAXON);
         self->sprite.SetMatrixSourceEnabled(1);
-        self->StartSpriteAnim(0);
+        self->StartSpriteAnim(KLAXONANIM_IDLE);
         self->sprite.alpha = 0.0f;
         self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
@@ -92,7 +98,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
     self->HoldInHandEuler(offset, rotation, ITEMHOLD_AS_IS, 1.3f);
     if (w->blast != 0) {
         Vec3_Copy(&pos, &self->position);
-        self->StartSpriteAnim(1);
+        self->StartSpriteAnim(KLAXONANIM_HONK);
         memset(&hit, 0, sizeof(ItemObject));
         hit.kind = ITEM_KLAXON;
         hit.sprite.modelIndex = ITEMMODEL_NONE_9B;
@@ -109,10 +115,10 @@ void Item_Tick_Klaxon(ItemObject *self) {
         SoundMgr_PlaySE_Positional(SE_KLAXON, self->position);
         w->blast = 0;
     }
-    if (self->sprite.anim == 1 && self->sprite.state == SPRITE_ANIM_DONE) {
-        self->StartSpriteAnim(0);
+    if (self->sprite.anim == KLAXONANIM_HONK && self->sprite.state == SPRITE_ANIM_DONE) {
+        self->StartSpriteAnim(KLAXONANIM_IDLE);
     }
-    if (self->sprite.anim == 1) {
+    if (self->sprite.anim == KLAXONANIM_HONK) {
         float scale[2][3] = { { 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f } };
         float x = self->sprite.frame;
         for (int n = 0; n < 2; n++) {

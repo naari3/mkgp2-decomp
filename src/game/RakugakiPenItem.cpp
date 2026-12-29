@@ -43,6 +43,17 @@
 #include "game/RandAngleInline.h"
 #include "game/Lerp.h"
 
+/* The animations of the scribbling pen's model. */
+enum RakugakiAnim {
+    PENANIM_HELD = 0,
+    PENANIM_WIND_UP = 1,
+    PENANIM_FLY = 2,
+    PENANIM_MOVE_ON = 3,
+    PENANIM_BEGIN = 4,
+    PENANIM_SCRIBBLE = 5,
+    PENANIM_FINISH = 6
+};
+
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 
 /* Defined below. */
@@ -121,7 +132,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->sprite.SetMatrixSourceEnabled(1);
-            item->sprite.SetAnim(0);
+            item->sprite.SetAnim(PENANIM_HELD);
             item->sprite.SetSpeed(2.0f);
             item->BeginFadeIn();
             item->scale = 0.6f;
@@ -150,7 +161,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             item->HitOnWithShadow();
             ItemObject_GetGroundTypeAt(item->position, &work->groundY);
             work->groundY = item->position.y - work->groundY;
-            item->sprite.SetAnim(1);
+            item->sprite.SetAnim(PENANIM_WIND_UP);
             item->sprite.SetSpeed(2.0f);
             work->timers[0] = 300;
             work->timers[1] = 0;
@@ -158,7 +169,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         }
         case ITEM_CHASE_WIND_UP:
             if (item->sprite.state == SPRITE_ANIM_DONE) {
-                item->sprite.SetAnim(2);
+                item->sprite.SetAnim(PENANIM_FLY);
                 item->sprite.SetSpeed(2.0f);
                 item->subStep++;
             }
@@ -181,7 +192,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             item->HitOffKeepTarget(&work->target);
             item->PopUp(0.1f);
             Vec3_Copy(&item->position, &joint);
-            item->sprite.SetAnim(0);
+            item->sprite.SetAnim(PENANIM_HELD);
             item->sprite.SetSpeed(0.0f);
             SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position);
             item->React(ITEM_REACT_BLOCKED);
@@ -196,7 +207,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         case ITEMCOLL_HELD:
             item->ReportHitKeepTarget(&work->driver, &work->target);
             Vec3_Copy(&item->position, &joint);
-            item->sprite.SetAnim(0);
+            item->sprite.SetAnim(PENANIM_HELD);
             item->sprite.SetSpeed(0.0f);
             item->React(ITEM_REACT_TETHER);
             return;
@@ -208,7 +219,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         if (item->hitState == ITEMHIT_HIT) {
             item->HitOff();
             Vec3_Copy(&item->position, &joint);
-            item->sprite.SetAnim(0);
+            item->sprite.SetAnim(PENANIM_HELD);
             item->sprite.SetSpeed(0.0f);
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 item->KnockUp(0.2f);
@@ -229,7 +240,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
                        &correction, &item->velocity);
             Vec3_Add_DestFirst(&item->position, &joint, &correction);
             item->Stop();
-            item->sprite.SetAnim(0);
+            item->sprite.SetAnim(PENANIM_HELD);
             item->sprite.SetSpeed(0.0f);
             work->angle = Vec3_ToYaw(&wallNormal);
             Item_SpawnHitBurstParticles(item, work, 1, work->angle);
@@ -337,7 +348,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             if (0.03f < work->step) {
                 work->step = 0.03f;
             }
-            item->sprite.SetAnim(3);
+            item->sprite.SetAnim(PENANIM_MOVE_ON);
             item->sprite.SetSpeed(60.0f / (1.0f / work->step));
             work->timers[1] = 0;
             work->timers[2] = 10;
@@ -353,17 +364,17 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             if (1.0f < work->t) {
                 Vec3_Copy(&work->anchor, &endpoint);
                 Vec2_RotateY(&work->anchor, &work->anchor, 0.0f);
-                item->StartSpriteAnim(4);
+                item->StartSpriteAnim(PENANIM_BEGIN);
                 item->subStep++;
             }
             break;
         }
         case RAKUGAKI_BEGIN:
-            item->StartAnimAfter(5);
+            item->StartAnimAfter(PENANIM_SCRIBBLE);
             break;
         case RAKUGAKI_SCRIBBLE:
             if (item->sprite.state == SPRITE_ANIM_DONE) {
-                item->StartSpriteAnim(6);
+                item->StartSpriteAnim(PENANIM_FINISH);
                 work->timers[0] = 20;
                 item->subStep++;
             }
@@ -396,7 +407,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             item->rotation.x = Mtx44_GetPitchOfPosZ(spriteMtx);
             item->rotation.y = Mtx44_GetYawOfPosZ(spriteMtx);
             item->rotation.z = 0.0f;
-            item->sprite.SetAnim(0);
+            item->sprite.SetAnim(PENANIM_HELD);
             item->sprite.SetSpeed(0.0f);
             Vec root;
             Mtx44_GetTranslation_RowMajor(&root, work->target->GetKartRootMtx());

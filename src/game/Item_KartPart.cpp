@@ -37,6 +37,13 @@
 #include "game/KartJointPosition.h"
 #include "game/DrawEffectFreeInline.h"
 
+/* The animations of the kart parts's model. */
+enum KartPartAnim {
+    PARTANIM_HELD = 0,
+    PARTANIM_WIND_UP = 1,
+    PARTANIM_FLY = 2
+};
+
 /* The part model's base scale; the anim keys below scale it per axis. */
 struct KartPartScaleKeys {
     float t[12];
@@ -135,7 +142,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         self->sprite.SetMatrix(m);
     }
     if (self->kind == ITEM_DEKATIBI_TIYA) {
-        if (self->sprite.anim != 1) {
+        if (self->sprite.anim != PARTANIM_WIND_UP) {
             w->frame += 2.0f;
             if (140.0f <= w->frame) {
                 w->frame -= 140.0f;
@@ -206,7 +213,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
-            self->sprite.SetAnim(0);
+            self->sprite.SetAnim(PARTANIM_HELD);
             self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -244,13 +251,13 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->groundY = self->position.y - w->groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
-            self->sprite.SetAnim(1);
+            self->sprite.SetAnim(PARTANIM_WIND_UP);
             w->fx2 = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             w->fx2->GlowTrail_SetVariantAndColor(GLOWTRAIL_BLUR, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
-                self->sprite.SetAnim(2);
+                self->sprite.SetAnim(PARTANIM_FLY);
                 self->subStep++;
             }
             break;

@@ -38,6 +38,13 @@
 #include "game/ItemHitVoice.h"
 #include "game/KartJointPosition.h"
 
+/* The animations of the princess bird's model. */
+enum BirdAnim {
+    BIRDANIM_TAKE_OFF = 0,
+    BIRDANIM_FLY = 1,
+    BIRDANIM_HELD = 2
+};
+
 /* The princess bird (ITEM_PRINCESS_BIRD, it_m_01_princess_bird.dat).
  * Held until used, then thrown (speed 5); after its take-off animation it
  * flies on for 300 frames at the height it started at over the ground,
@@ -112,7 +119,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->StartSpriteAnim(2);
+            self->StartSpriteAnim(BIRDANIM_HELD);
             self->ShowFadingIn();
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -138,7 +145,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->HitOnWithShadow();
             self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 0);
-            self->StartSpriteAnim(0);
+            self->StartSpriteAnim(BIRDANIM_TAKE_OFF);
             ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
             sub->groundY = self->position.y - sub->groundY;
             sub->timers[0] = 300;
@@ -146,7 +153,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
-            self->StartAnimAfter(1);
+            self->StartAnimAfter(BIRDANIM_FLY);
             break;
         case ITEM_CHASE_RUN:
             self->AccelForClass(17.0f, 22.0f);
@@ -216,7 +223,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->StartSpriteAnim(1);
+        self->StartSpriteAnim(BIRDANIM_FLY);
         if (sub->target) {
             self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
             self->step = ITEM_REBOUND_SLIDE;
@@ -277,7 +284,7 @@ static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub
 static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->StartSpriteAnim(1);
+        self->StartSpriteAnim(BIRDANIM_FLY);
         self->BeginOrbitHitterFor(&sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:

@@ -41,6 +41,13 @@
 #include "game/ItemHitVoice.h"
 #include "game/RandAngleInline.h"
 
+/* The animations of the pump's model. */
+enum PumpAnim {
+    PUMPANIM_READY = 0,
+    PUMPANIM_SWING = 1,
+    PUMPANIM_HELD = 2
+};
+
 /* The pump (ITEM_PUMP, it_w_09_pump.dat on its stand it_w_09_pump_dodai.dat).
  * Held in the hand (Item_Pump_Held), then mounted on the kart for 600
  * frames while the kart carries ITEMFX_PUMP (Item_Pump_MountedAimFire): it
@@ -174,7 +181,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnim(2);
+        self->sprite.SetAnim(PUMPANIM_HELD);
         self->sprite.alpha = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
@@ -281,7 +288,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         break;
     case PUMP_RELOAD:
         sub->timers[1] = 10;
-        self->sprite.SetAnim(0);
+        self->sprite.SetAnim(PUMPANIM_READY);
         self->subStep++;
     case PUMP_SWING:
         if (sub->swingRight) {
@@ -307,7 +314,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
                 sub->target = 0;
             }
             sub->fire = 1;
-            self->sprite.SetAnim(1);
+            self->sprite.SetAnim(PUMPANIM_SWING);
             self->subStep++;
         } else if (sub->timers[0] == 0) {
             self->subStep = PUMP_FADE_OUT;
@@ -367,7 +374,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     Mtx44_Translate(r, r, self->position);
     self->sprite.SetMatrix(r);
 
-    if (self->sprite.anim == 1 && sub->animA && sub->animB) {
+    if (self->sprite.anim == PUMPANIM_SWING && sub->animA && sub->animB) {
         AnimState *const a = sub->animA;
         AnimState *const b = sub->animB;
         ScaleJointsByAnim(self, a, b);

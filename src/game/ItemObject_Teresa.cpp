@@ -38,6 +38,16 @@
 #include "game/ItemHitVoice.h"
 #include "game/KartJointPosition.h"
 
+/* The animations of the Boo's model. */
+enum TeresaAnim {
+    TERESAANIM_TAKE_OFF = 0,
+    TERESAANIM_FLY = 1,
+    TERESAANIM_CATCH = 2,
+    TERESAANIM_LAUGH = 3,
+    TERESAANIM_VANISH = 4,
+    TERESAANIM_HELD = 5
+};
+
 /* Defined below. */
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub);
 static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub);
@@ -121,7 +131,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(5);
+            self->StartSpriteAnim(TERESAANIM_HELD);
             self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -150,7 +160,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            self->sprite.SetAnim(0);
+            self->sprite.SetAnim(TERESAANIM_TAKE_OFF);
             self->sprite.SetSpeed(1.5f);
             ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
             sub->groundY = self->position.y - sub->groundY;
@@ -158,7 +168,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             sub->timers[1] = 0;
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
-            self->StartAnimAfter(1);
+            self->StartAnimAfter(TERESAANIM_FLY);
             break;
         case ITEM_CHASE_RUN:
             self->AccelClampVelocity((g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
@@ -216,7 +226,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->StartSpriteAnim(4);
+        self->StartSpriteAnim(TERESAANIM_VANISH);
         sub->timers[0] = 40;
         self->step++;
     case ITEM_STEP_RUN:
@@ -249,7 +259,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->StopNoShadow();
-        self->StartSpriteAnim(2);
+        self->StartSpriteAnim(TERESAANIM_CATCH);
         sub->timers[0] = 1800;
         sub->timers[2] = 10;
         sub->blend = 0.0f;
@@ -257,11 +267,11 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         self->step++;
     case TERESA_BOUND_LAUGH:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
-            self->StartSpriteAnim(3);
+            self->StartSpriteAnim(TERESAANIM_LAUGH);
         }
         if (sub->timers[0] == 0 && self->sprite.state == SPRITE_ANIM_WRAP) {
             SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position);
-            self->StartSpriteAnim(4);
+            self->StartSpriteAnim(TERESAANIM_VANISH);
             sub->timers[1] = 40;
             self->step++;
         }
@@ -320,7 +330,7 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->StopNoShadow();
-        self->StartSpriteAnim(1);
+        self->StartSpriteAnim(TERESAANIM_FLY);
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;

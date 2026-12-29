@@ -42,6 +42,14 @@
 #include "game/ItemHitVoice.h"
 #include "game/KartJointPosition.h"
 #include "game/Lerp.h"
+
+/* The animations of the clouds's model. */
+enum KumoAnim {
+    KUMOANIM_HELD = 0,
+    KUMOANIM_WIND_UP = 1,
+    KUMOANIM_FLY = 2,
+    KUMOANIM_OVER_KART = 3
+};
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 struct ScalarCurve4 {
     float t[4];
@@ -176,7 +184,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(0);
+            self->StartSpriteAnim(KUMOANIM_HELD);
             self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -200,14 +208,14 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            self->StartSpriteAnim(1);
+            self->StartSpriteAnim(KUMOANIM_WIND_UP);
             ItemObject_GetGroundTypeAt(self->position, &sub->grow);
             sub->grow = self->position.y - sub->grow;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
-            self->StartAnimAfter(2);
+            self->StartAnimAfter(KUMOANIM_FLY);
             break;
         case ITEM_CHASE_RUN:
             self->AccelForClass(17.0f, 22.0f);
@@ -335,7 +343,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->StartSpriteAnim(3);
+        self->StartSpriteAnim(KUMOANIM_OVER_KART);
         self->StopNoShadow();
         sub->grow = 0.0f;
         sub->timers[0] = 1800;
@@ -461,7 +469,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         Angle_Wrap(BlendTo(yaw, self->rotation.y, sub->grow));
     self->EaseScale(1.2f * sub->target->GetItemSizeFactor());
     if (self->sprite.state == SPRITE_ANIM_DONE) {
-        self->StartSpriteAnim(0);
+        self->StartSpriteAnim(KUMOANIM_HELD);
     }
 
     ScalarCurve4 curveA = { { 0.0f, 10.0f, 20.0f, 30.0f }, { 1.0f, 0.5f, 1.4f, 1.0f } };
@@ -473,7 +481,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     };
     Vec scaleB = { 1.0f, 1.0f, 1.0f };
     float scaleA = 1.0f;
-    if (self->sprite.anim == 3) {
+    if (self->sprite.anim == KUMOANIM_OVER_KART) {
         float x = self->sprite.frame;
         curveA.Eval(x, &scaleA);
         if (x <= curveB.t[0]) {
@@ -552,7 +560,7 @@ static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub) {
 static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->StartSpriteAnim(2);
+        self->StartSpriteAnim(KUMOANIM_FLY);
         self->BeginOrbitHitter(&sub->offset);
         sub->timers[0] = 30;
         self->step++;

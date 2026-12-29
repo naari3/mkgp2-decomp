@@ -47,6 +47,13 @@
 #include "game/KartPosition.h"
 #include "game/Lerp.h"
 
+/* The animations of the speaker's model. */
+enum OnchiAnim {
+    ONCHIANIM_IDLE = 0,
+    ONCHIANIM_THROWN = 1,
+    ONCHIANIM_SING = 2
+};
+
 /* Defined below. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
 static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state);
@@ -130,7 +137,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->sprite.SetMatrixSourceEnabled(1);
-            item->StartSpriteAnim(0);
+            item->StartSpriteAnim(ONCHIANIM_IDLE);
             item->BeginFadeIn();
             item->subStep++;
         case ITEM_STEP_RUN:
@@ -154,7 +161,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->HitOnWithShadow();
-            item->StartSpriteAnim(1);
+            item->StartSpriteAnim(ONCHIANIM_THROWN);
             ItemObject_GetGroundTypeAt(item->position, &state->groundY);
             state->groundY = item->position.y - state->groundY;
             state->timers[0] = 300;
@@ -228,7 +235,7 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     float height;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        item->StartSpriteAnim(0);
+        item->StartSpriteAnim(ONCHIANIM_IDLE);
         ItemObject_GetGroundTypeAt(item->position, &state->height);
         item->BeginFallFade(&state->timers[0]);
         if (state->target) {
@@ -287,7 +294,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
     case ITEM_STEP_RUN: {
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            item->StartSpriteAnim(2);
+            item->StartSpriteAnim(ONCHIANIM_SING);
             item->StopNoShadow();
             state->t = 0.0f;
             state->phase = 0.0f;
@@ -350,7 +357,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         Mtx44_GetTranslation_RowMajor(&kart, state->target->GetKartRootMtx());
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            item->StartSpriteAnim(0);
+            item->StartSpriteAnim(ONCHIANIM_IDLE);
             Vec3_Subtract_DestFirst(&state->anchor, &item->position, &kart);
             Vec3_Set(&state->vel, 0.0f, 2.0f, 0.0f);
             item->subStep++;
@@ -385,7 +392,7 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         item->StopNoShadow();
-        item->StartSpriteAnim(0);
+        item->StartSpriteAnim(ONCHIANIM_IDLE);
         Vec3_Subtract_DestFirst(&state->anchor, &item->position, &item->hitBy->position);
         state->timers[0] = 30;
         item->step++;

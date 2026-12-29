@@ -42,6 +42,15 @@
 #include "game/KartPosition.h"
 #include "game/Lerp.h"
 
+/* The animations of the laughing bag's model. */
+enum WaraiAnim {
+    WARAIANIM_IDLE = 0,
+    WARAIANIM_THROWN = 1,
+    WARAIANIM_LAUGH = 2,
+    WARAIANIM_LAUGH_LOUD = 3,
+    WARAIANIM_CLING = 4
+};
+
 
 /* The laughing bag (ITEM_WARAI_BUKURO, it_j_01_waraibukuro.dat). Held until
  * used, then thrown and flying for 300 frames (Item_WaraiBukuro_HeldThrown).
@@ -122,7 +131,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     float scale[3] = { 1.0f, 1.0f, 1.0f };
-    if (self->sprite.anim == 1) {
+    if (self->sprite.anim == WARAIANIM_THROWN) {
         x = 680.0f + self->sprite.frame;
         for (int i = 0; i < 2; i++) {
             WaraiBukuroScaleKeys *key = &g_waraiBukuroScaleKeys[i];
@@ -143,7 +152,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     if (w->fx != 0) {
         Vec jp;
         JointByName_GetWorldPosition(&jp, &self->sprite, "item_warai_effect_joint");
-        if (self->sprite.anim == 2 || self->sprite.anim == 3) {
+        if (self->sprite.anim == WARAIANIM_LAUGH || self->sprite.anim == WARAIANIM_LAUGH_LOUD) {
             vis = self->sprite.animated;
         } else {
             vis = 0;
@@ -166,7 +175,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(0);
+            self->StartSpriteAnim(WARAIANIM_IDLE);
             self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -194,7 +203,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             w->groundY = self->position.y - w->groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
-            self->StartSpriteAnim(1);
+            self->StartSpriteAnim(WARAIANIM_THROWN);
             self->subStep++;
         case ITEM_STEP_RUN:
             break;
@@ -237,7 +246,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 self->KnockUp(0.2f);
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-                self->StartSpriteAnim(0);
+                self->StartSpriteAnim(WARAIANIM_IDLE);
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
@@ -274,7 +283,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
             Vec3_Copy(&w->vel, &self->velocity);
             self->Stop();
         }
-        self->StartSpriteAnim(0);
+        self->StartSpriteAnim(WARAIANIM_IDLE);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -375,7 +384,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->StartSpriteAnim(4);
+            self->StartSpriteAnim(WARAIANIM_CLING);
             Vec3_Set(&self->rotation, 0.0f, 0.0f, 0.0f);
             Mtx44_Inverse_GaussJordan(inv, m);
             Mtx44_TransformVec3(&w->offset, inv, self->position);
@@ -416,13 +425,13 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         case WARAI_SWAY:
             switch (laugh) {
             case LAUGH_RANK_LOST:
-                if (self->sprite.anim != 3) {
-                    self->sprite.SetAnim(2);
+                if (self->sprite.anim != WARAIANIM_LAUGH_LOUD) {
+                    self->sprite.SetAnim(WARAIANIM_LAUGH);
                     SoundMgr_PlaySE_Positional(SE_WARAI_BUKURO_LAUGH, self->position);
                 }
                 break;
             case LAUGH_BONK:
-                self->sprite.SetAnim(3);
+                self->sprite.SetAnim(WARAIANIM_LAUGH_LOUD);
                 SoundMgr_PlaySE_Positional(SE_WARAI_BUKURO_LAUGH_2, self->position);
                 break;
             }
@@ -437,36 +446,36 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             }
         }
         switch (self->sprite.anim) {
-        case 4:
+        case WARAIANIM_CLING:
             if (DEG_TO_RAD(45.0f) < w->amplitude) {
                 Angle_TurnBackBy(w->amplitude, 1.0f);
             }
             break;
-        case 2:
+        case WARAIANIM_LAUGH:
             if (DEG_TO_RAD(45.0f) < w->amplitude) {
                 Angle_TurnBackBy(w->amplitude, 1.0f);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                self->sprite.SetAnim(4);
+                self->sprite.SetAnim(WARAIANIM_CLING);
             }
             break;
-        case 3:
+        case WARAIANIM_LAUGH_LOUD:
             if (w->amplitude < DEG_TO_RAD(75.0f)) {
                 Angle_TurnBy(w->amplitude, 2.0f);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                self->sprite.SetAnim(4);
+                self->sprite.SetAnim(WARAIANIM_CLING);
             }
             break;
         }
         switch (self->sprite.anim) {
-        case 0:
+        case WARAIANIM_IDLE:
             Angle_TurnBy(w->angle, 2.0f);
             break;
-        case 2:
+        case WARAIANIM_LAUGH:
             Angle_TurnBy(w->angle, 2.0f);
             break;
-        case 3:
+        case WARAIANIM_LAUGH_LOUD:
             Angle_TurnBy(w->angle, 4.5f);
             break;
         }
@@ -488,7 +497,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             w->timers[0] = 10;
             Vec3_Set(&w->vel, 0.0f, 2.0f, -1.0f);
             Vec2_RotateY(&w->vel, &w->vel, self->rotation.y);
-            self->sprite.SetAnim(0);
+            self->sprite.SetAnim(WARAIANIM_IDLE);
             self->sprite.SetSpeed(0.0f);
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -524,7 +533,7 @@ static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w) {
     case ITEM_STEP_SETUP:
         self->BeginOrbitHitter(&w->offset);
         w->timers[0] = 30;
-        self->StartSpriteAnim(0);
+        self->StartSpriteAnim(WARAIANIM_IDLE);
         self->step++;
     case ITEM_STEP_RUN:
         break;

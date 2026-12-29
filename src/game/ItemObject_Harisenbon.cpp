@@ -38,6 +38,16 @@
 #include "game/KartJointPosition.h"
 #include "game/DrawEffectFreeInline.h"
 
+/* The animations of the porcupine fish's model. */
+enum HarisenbonAnim {
+    HARISENANIM_HELD = 0,
+    HARISENANIM_WIND_UP = 1,
+    HARISENANIM_PUFF_UP = 2,
+    HARISENANIM_FLY = 3,
+    HARISENANIM_FALL = 4,
+    HARISENANIM_PLANTED = 5
+};
+
 /* Scale curves of the two child parts (.data). */
 HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
     { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
@@ -164,11 +174,11 @@ void Item_Tick_Harisenbon(ItemObject *self) {
                 HarisenbonScaleKey *k = &g_harisenbonScaleKeys[i];
                 float s = 1.0f;
                 switch (self->sprite.anim) {
-                case 0:
-                case 1:
+                case HARISENANIM_HELD:
+                case HARISENANIM_WIND_UP:
                     s = k->v[0];
                     break;
-                case 2:
+                case HARISENANIM_PUFF_UP:
                     if (self->sprite.frame <= k->t[0]) {
                         s = k->v[0];
                     } else if (k->t[3] <= self->sprite.frame) {
@@ -233,7 +243,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(0);
+            self->StartSpriteAnim(HARISENANIM_HELD);
             self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -255,7 +265,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            self->sprite.SetAnim(1);
+            self->sprite.SetAnim(HARISENANIM_WIND_UP);
             self->sprite.SetSpeed(2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->height);
             sub->height = self->position.y - sub->height;
@@ -266,14 +276,14 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             self->mode = ITEM_STEP_SETUP;
         case HARISENBON_HOMING:
             switch (self->sprite.anim) {
-            case 1:
+            case HARISENANIM_WIND_UP:
                 if (self->sprite.state == SPRITE_ANIM_DONE) {
-                    self->StartSpriteAnim(2);
+                    self->StartSpriteAnim(HARISENANIM_PUFF_UP);
                 }
                 break;
-            case 2:
+            case HARISENANIM_PUFF_UP:
                 if (self->sprite.state == SPRITE_ANIM_DONE) {
-                    self->StartSpriteAnim(3);
+                    self->StartSpriteAnim(HARISENANIM_FLY);
                     sub->phase = HARISENBON_PHASE_LUNGING;
                 }
                 break;
@@ -292,7 +302,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         case HARISENBON_FALL:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(4);
+                self->sprite.SetAnim(HARISENANIM_FALL);
                 self->sprite.SetSpeed(2.0f);
                 sub->phase = HARISENBON_PHASE_FALLING;
                 self->mode++;
@@ -314,7 +324,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 self->mode++;
             case ITEM_STEP_RUN:
                 if (self->sprite.state == SPRITE_ANIM_DONE) {
-                    self->StartSpriteAnim(5);
+                    self->StartSpriteAnim(HARISENANIM_PLANTED);
                 }
                 break;
             }
@@ -488,7 +498,7 @@ static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->StopNoShadow();
-        self->StartSpriteAnim(3);
+        self->StartSpriteAnim(HARISENANIM_FLY);
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;

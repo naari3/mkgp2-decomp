@@ -30,6 +30,13 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 
+/* The animations of the Thwomp's model. */
+enum DossunAnim {
+    DOSSUNANIM_HELD = 0,
+    DOSSUNANIM_FALL = 1,
+    DOSSUNANIM_LIFT = 2
+};
+
 /* Defined below. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w);
 void Item_Dossun_Drop(ItemObject *self, DossunWork *w);
@@ -125,7 +132,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         case ITEM_STEP_SETUP:
             w->buildMtx = 0;
             self->BeginFadeIn();
-            self->sprite.SetAnim(0);
+            self->sprite.SetAnim(DOSSUNANIM_HELD);
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(-1.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_FADE_IN);
@@ -216,7 +223,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
                 w->landed = 0;
                 w->hitKart = 0;
                 w->stopped = 0;
-                self->sprite.SetAnim(1);
+                self->sprite.SetAnim(DOSSUNANIM_FALL);
                 self->mode = ITEM_STEP_RUN;
             case ITEM_STEP_RUN:
                 break;
@@ -270,7 +277,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         case DOSSUN_STOMP_LIFT:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(2);
+                self->sprite.SetAnim(DOSSUNANIM_LIFT);
                 self->mode = ITEM_STEP_RUN;
             case ITEM_STEP_RUN:
                 break;

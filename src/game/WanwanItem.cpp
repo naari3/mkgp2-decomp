@@ -32,6 +32,13 @@
 #include "game/ItemHitVoice.h"
 #include "game/KartJointPosition.h"
 
+/* The animations of the Chain Chomp's model. */
+enum WanwanAnim {
+    WANWANANIM_HELD = 0,
+    WANWANANIM_JUMP_OFF = 1,
+    WANWANANIM_RUN = 2
+};
+
 /* Defined below. */
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work);
 static void FadeAlpha(ItemObject *self);
@@ -169,7 +176,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(0);
+            self->StartSpriteAnim(WANWANANIM_HELD);
             self->BeginFadeIn();
             self->subStep++;
             /* fall through */
@@ -198,7 +205,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            self->sprite.SetAnim(1);
+            self->sprite.SetAnim(WANWANANIM_JUMP_OFF);
             self->sprite.SetSpeed(0.5f);
             work->timers[0] = 600;
             work->timers[1] = 30;
@@ -229,8 +236,8 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         self->rotation.x =
             AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), DEG_TO_RAD(5.0f));
         self->EaseScale(1.5f);
-        if (self->sprite.anim == 1 && self->sprite.state == SPRITE_ANIM_DONE) {
-            self->StartSpriteAnim(2);
+        if (self->sprite.anim == WANWANANIM_JUMP_OFF && self->sprite.state == SPRITE_ANIM_DONE) {
+            self->StartSpriteAnim(WANWANANIM_RUN);
         }
         if (work->timers[3] == 0) {
             SoundMgr_PlaySE_Positional(SE_WANWAN_BARK, self->position);

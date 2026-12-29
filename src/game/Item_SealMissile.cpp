@@ -39,6 +39,15 @@
 #include "game/KartJointPosition.h"
 #include "game/KartPosition.h"
 
+/* The animations of the seal's model. */
+enum SealMissileAnim {
+    SEALANIM_HELD = 0,
+    SEALANIM_WIND_UP = 1,
+    SEALANIM_FLY = 2,
+    SEALANIM_CLAMPED = 3,
+    SEALANIM_LET_GO = 4
+};
+
 /* Swings the can to and fro about its joint, between 60 and -150 degrees. */
 static inline void SealMissile_SwayPitch(ItemObject *self, SealMissileWork *w) {
     if (Math_FAbs(self->rotation.x) < DEG_TO_RAD(90.0)) {
@@ -189,7 +198,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(0);
+            self->StartSpriteAnim(SEALANIM_HELD);
             self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -223,12 +232,12 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             self->HitOnWithShadow();
             ItemObject_GetGroundTypeAt(self->position, &w->height);
             w->height = self->position.y - w->height;
-            self->StartSpriteAnim(1);
+            self->StartSpriteAnim(SEALANIM_WIND_UP);
             w->timers[0] = 300;
             w->timers[1] = 0;
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
-            self->StartAnimAfter(2);
+            self->StartAnimAfter(SEALANIM_FLY);
             break;
         case ITEM_CHASE_RUN:
             self->AccelForClass(17.0f, 22.0f);
@@ -321,8 +330,8 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
             Vec3_Copy(&w->motion, &self->velocity);
             self->Stop();
         }
-        if (self->sprite.anim == 1) {
-            self->StartSpriteAnim(2);
+        if (self->sprite.anim == SEALANIM_WIND_UP) {
+            self->StartSpriteAnim(SEALANIM_FLY);
         }
         self->step++;
     case ITEM_STEP_RUN:
@@ -401,7 +410,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
     case SEALMISSILE_MOVE_ON:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->StartSpriteAnim(2);
+            self->StartSpriteAnim(SEALANIM_FLY);
             w->pitchVel = 0.0f;
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -422,7 +431,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetJointVisibilityByName("item_kase_joint", JOBJ_HIDDEN, 1);
-            self->StartSpriteAnim(3);
+            self->StartSpriteAnim(SEALANIM_CLAMPED);
             w->timers[0] = 1200;
             w->timers[1] = 0;
             w->timers[2] = 10;
@@ -481,7 +490,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             self->sprite.animated = 1;
             Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
-            self->StartSpriteAnim(4);
+            self->StartSpriteAnim(SEALANIM_LET_GO);
             self->sprite.SetJointVisibilityByName("item_kase_joint", JOBJ_HIDDEN, 0);
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
@@ -531,7 +540,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
     case SEALMISSILE_MOVE_ON:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->StartSpriteAnim(2);
+            self->StartSpriteAnim(SEALANIM_FLY);
             w->pitchVel = 0.0f;
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -559,7 +568,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             self->sprite.SetJointVisibilityByName("item_null2_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetMatrixSourceEnabled(1);
             self->sprite.flags = SPRITE_OWN_ANIM;
-            self->StartSpriteAnim(3);
+            self->StartSpriteAnim(SEALANIM_CLAMPED);
             self->Stop();
             w->sparkPoint = 0;
             w->shaken = 0;
@@ -667,7 +676,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             self->sprite.flags = 0;
             Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
-            self->StartSpriteAnim(4);
+            self->StartSpriteAnim(SEALANIM_LET_GO);
             self->sprite.SetJointVisibilityByName("item_null2_joint", JOBJ_HIDDEN, 0);
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
@@ -697,7 +706,7 @@ static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w) 
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->StartSpriteAnim(2);
+        self->StartSpriteAnim(SEALANIM_FLY);
         self->BeginOrbitHitter(&w->anchor);
         w->timers[0] = 30;
         self->step++;

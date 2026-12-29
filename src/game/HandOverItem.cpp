@@ -28,6 +28,14 @@
 #include "game/KartPosition.h"
 #include "game/Lerp.h"
 
+/* The animations of the magic hand's model. */
+enum HandOverAnim {
+    HANDANIM_HELD = 0,
+    HANDANIM_THROWN = 1,
+    HANDANIM_RETURN = 2,
+    HANDANIM_GRAB = 3
+};
+
 /* The magic hand (ITEM_MAGIC_HAND), step by step: held at the kart's hand
  * until it is used; then it sways ahead of the kart for 600 frames (780 with
  * longLife), and a second hand of the same kart ends the first one's search.
@@ -93,7 +101,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(0);
+            self->StartSpriteAnim(HANDANIM_HELD);
             self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -118,7 +126,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         Mtx44_GetTranslation_ColMajor(&pos, m);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->StartSpriteAnim(1);
+            self->StartSpriteAnim(HANDANIM_THROWN);
             Mtx44_Inverse_GaussJordan(inv, m);
             Mtx44_TransformVec3(&sub->offset, inv, self->position);
             if (sub->longLife) {
@@ -156,7 +164,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             break;
         }
         if (self->sprite.state == SPRITE_ANIM_DONE) {
-            self->StartSpriteAnim(2);
+            self->StartSpriteAnim(HANDANIM_RETURN);
         }
         Float_StepUp(&sub->blend, 1.0f / 15.0f, 1.0f);
         Angle_TurnBy(sub->angle, 2.0f);
@@ -188,7 +196,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         case HANDOVER_REACH:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                self->StartSpriteAnim(2);
+                self->StartSpriteAnim(HANDANIM_RETURN);
                 sub->angle = 0.0f;
                 self->mode++;
             case ITEM_STEP_RUN:
@@ -208,7 +216,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         case HANDOVER_GRAB:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                self->StartSpriteAnim(3);
+                self->StartSpriteAnim(HANDANIM_GRAB);
                 self->mode++;
             case ITEM_STEP_RUN:
                 Vec3_Copy(&self->position, &pa);

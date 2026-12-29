@@ -35,6 +35,13 @@
 #include "game/ItemHitVoice.h"
 #include "game/KartJointPosition.h"
 
+/* The animations of the Pooka's model. */
+enum PookaAnim {
+    POOKAANIM_HELD = 0,
+    POOKAANIM_WIND_UP = 1,
+    POOKAANIM_FLY = 2
+};
+
 /* The pooka (ITEM_POOKA, it_s_01_pooka.dat). Held until used, then thrown
  * (speed 5); once its opening animation is done it rolls along for 300
  * frames, swelling up to five times its size (size), slower at 50 cc
@@ -124,7 +131,7 @@ static void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k) {
 
 static void Item_CheckOpenAnim(ItemObject *self) {
     if (self->sprite.state == SPRITE_ANIM_DONE) {
-        self->StartSpriteAnim(2);
+        self->StartSpriteAnim(POOKAANIM_FLY);
     }
 }
 
@@ -176,7 +183,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->StartSpriteAnim(0);
+            self->StartSpriteAnim(POOKAANIM_HELD);
             self->ShowFadingIn();
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -200,7 +207,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            self->sprite.SetAnim(1);
+            self->sprite.SetAnim(POOKAANIM_WIND_UP);
             self->sprite.SetSpeed(2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->floorY);
             sub->floorY = self->position.y - sub->floorY;
@@ -209,7 +216,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[1] = 0;
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
-            self->StartAnimAfter(2);
+            self->StartAnimAfter(POOKAANIM_FLY);
             break;
         case ITEM_CHASE_RUN:
             self->AccelForClass(12.0f, 17.0f);
