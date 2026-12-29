@@ -127,23 +127,9 @@ unsigned char g_g2dDrawMode;
 G2DCachedDraw g_g2dCachedDraw;
 }
 
-/* fakematch (register allocation): positions go through these two.
- * natural: GXPosition2f32 / GXPosition3f32; with them the Draw functions
- * load the corners in another order, also one value at a time (GXParam1f32),
- * through a helper and with desc->z in place (12-29). They match only when
- * GXVert.h defines GXWGFifo as a pointer, which breaks ConfettiField.cpp,
- * clCGameMR.cpp and DrawEffectSpriteFx.cpp. */
-static void FifoPosition2(float x, float y) {
-    *(volatile float *)0xCC008000 = x;
-    *(volatile float *)0xCC008000 = y;
-}
-static void FifoPosition3(float x, float y, float z) {
-    FifoPosition2(x, y);
-    *(volatile float *)0xCC008000 = z;
-}
 /* corners of a rotated, scaled quad */
 struct RotatedQuad {
-    float x0, y0, x1, y1, x2, y2, x3, y3;
+    float corners[4][2]; /* x, y */
     RotatedQuad(G2DDrawDesc *d) {
         float h, w, top, left, sinPart, dx, cosPart;
         double width = __fabs(d->width * d->scaleX);
@@ -168,22 +154,19 @@ struct RotatedQuad {
         top = centerY - dy;
         float right = centerX + dx;
         float bottom = centerY + dy;
-        x0 = wx + left;
-        y0 = top - sinPart;
-        x1 = wx + right;
-        y1 = bottom - sinPart;
-        x2 = right - wx;
-        y2 = sinPart + bottom;
-        x3 = left - wx;
-        y3 = sinPart + top;
+        corners[0][0] = wx + left;
+        corners[0][1] = top - sinPart;
+        corners[1][0] = wx + right;
+        corners[1][1] = bottom - sinPart;
+        corners[2][0] = right - wx;
+        corners[2][1] = sinPart + bottom;
+        corners[3][0] = left - wx;
+        corners[3][1] = sinPart + top;
     }
     ~RotatedQuad() {}
+    float X(int i) const { return corners[i][0]; }
+    float Y(int i) const { return corners[i][1]; }
 };
-
-static void FifoPositionAtDepth(float x, float y, const G2DDrawDesc *description) {
-    float z = description->z;
-    FifoPosition3(x, y, z);
-}
 
 /* ==== definitions, highest address first ==== */
 
@@ -208,22 +191,22 @@ void clTile::Draw() {
     RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     if (!depth) {
-        FifoPosition2(quad.x0, quad.y0);
+        GXPosition2f32(quad.X(0), quad.Y(0));
         GXColor1u32(desc->colors[0]);
-        FifoPosition2(quad.x1, quad.y1);
+        GXPosition2f32(quad.X(1), quad.Y(1));
         GXColor1u32(desc->colors[1]);
-        FifoPosition2(quad.x2, quad.y2);
+        GXPosition2f32(quad.X(2), quad.Y(2));
         GXColor1u32(desc->colors[2]);
-        FifoPosition2(quad.x3, quad.y3);
+        GXPosition2f32(quad.X(3), quad.Y(3));
         GXColor1u32(desc->colors[3]);
     } else {
-        FifoPositionAtDepth(quad.x0, quad.y0, desc);
+        GXPosition3f32(quad.X(0), quad.Y(0), desc->z);
         GXColor1u32(desc->colors[0]);
-        FifoPositionAtDepth(quad.x1, quad.y1, desc);
+        GXPosition3f32(quad.X(1), quad.Y(1), desc->z);
         GXColor1u32(desc->colors[1]);
-        FifoPositionAtDepth(quad.x2, quad.y2, desc);
+        GXPosition3f32(quad.X(2), quad.Y(2), desc->z);
         GXColor1u32(desc->colors[2]);
-        FifoPositionAtDepth(quad.x3, quad.y3, desc);
+        GXPosition3f32(quad.X(3), quad.Y(3), desc->z);
         GXColor1u32(desc->colors[3]);
     }
 }
@@ -250,22 +233,22 @@ void clLightSpr::Draw() {
     RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     if (!depth) {
-        FifoPosition2(quad.x0, quad.y0);
+        GXPosition2f32(quad.X(0), quad.Y(0));
         GXTexCoord2f32(desc->u0, desc->v0);
-        FifoPosition2(quad.x1, quad.y1);
+        GXPosition2f32(quad.X(1), quad.Y(1));
         GXTexCoord2f32(desc->u0, desc->v1);
-        FifoPosition2(quad.x2, quad.y2);
+        GXPosition2f32(quad.X(2), quad.Y(2));
         GXTexCoord2f32(desc->u1, desc->v1);
-        FifoPosition2(quad.x3, quad.y3);
+        GXPosition2f32(quad.X(3), quad.Y(3));
         GXTexCoord2f32(desc->u1, desc->v0);
     } else {
-        FifoPositionAtDepth(quad.x0, quad.y0, desc);
+        GXPosition3f32(quad.X(0), quad.Y(0), desc->z);
         GXTexCoord2f32(desc->u0, desc->v0);
-        FifoPositionAtDepth(quad.x1, quad.y1, desc);
+        GXPosition3f32(quad.X(1), quad.Y(1), desc->z);
         GXTexCoord2f32(desc->u0, desc->v1);
-        FifoPositionAtDepth(quad.x2, quad.y2, desc);
+        GXPosition3f32(quad.X(2), quad.Y(2), desc->z);
         GXTexCoord2f32(desc->u1, desc->v1);
-        FifoPositionAtDepth(quad.x3, quad.y3, desc);
+        GXPosition3f32(quad.X(3), quad.Y(3), desc->z);
         GXTexCoord2f32(desc->u1, desc->v0);
     }
 }
@@ -312,29 +295,29 @@ void clSprite::Draw() {
     RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     if (!depth) {
-        FifoPosition2(quad.x0, quad.y0);
+        GXPosition2f32(quad.X(0), quad.Y(0));
         GXColor1u32(desc->colors[0]);
         GXTexCoord2f32(desc->u0, desc->v0);
-        FifoPosition2(quad.x1, quad.y1);
+        GXPosition2f32(quad.X(1), quad.Y(1));
         GXColor1u32(desc->colors[1]);
         GXTexCoord2f32(desc->u0, desc->v1);
-        FifoPosition2(quad.x2, quad.y2);
+        GXPosition2f32(quad.X(2), quad.Y(2));
         GXColor1u32(desc->colors[2]);
         GXTexCoord2f32(desc->u1, desc->v1);
-        FifoPosition2(quad.x3, quad.y3);
+        GXPosition2f32(quad.X(3), quad.Y(3));
         GXColor1u32(desc->colors[3]);
         GXTexCoord2f32(desc->u1, desc->v0);
     } else {
-        FifoPositionAtDepth(quad.x0, quad.y0, desc);
+        GXPosition3f32(quad.X(0), quad.Y(0), desc->z);
         GXColor1u32(desc->colors[0]);
         GXTexCoord2f32(desc->u0, desc->v0);
-        FifoPositionAtDepth(quad.x1, quad.y1, desc);
+        GXPosition3f32(quad.X(1), quad.Y(1), desc->z);
         GXColor1u32(desc->colors[1]);
         GXTexCoord2f32(desc->u0, desc->v1);
-        FifoPositionAtDepth(quad.x2, quad.y2, desc);
+        GXPosition3f32(quad.X(2), quad.Y(2), desc->z);
         GXColor1u32(desc->colors[2]);
         GXTexCoord2f32(desc->u1, desc->v1);
-        FifoPositionAtDepth(quad.x3, quad.y3, desc);
+        GXPosition3f32(quad.X(3), quad.Y(3), desc->z);
         GXColor1u32(desc->colors[3]);
         GXTexCoord2f32(desc->u1, desc->v0);
     }

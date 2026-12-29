@@ -138,9 +138,7 @@ their own line or above their block); every mark is its own reason.
      MapAnim.cpp, clCGameKP.cpp
    - a goto behind the return: clCSSceneNextRace.cpp, RsContinue00.cpp,
      RsContinueTaskBT.cpp, clMnCardT01.cpp
-   - vertex writes that do not go through the SDK inlines: G2DLoad.cpp
-     (the other four matched 12-29, docs/thread_tips.md "Vertex writes")
-   - other forms: ItemSelectChildSprite.cpp (3),
+   - other forms:
      TextRenderer_Draw.cpp, clRsCard.cpp (2),
      clDNStartDino.cpp, clEzNamCam2.cpp, dnBress.cpp, DrawEffectKartFx.cpp,
      EnmyFaceEffect.cpp, LavaSplash.cpp (stand-ins; see above),

@@ -15970,6 +15970,12 @@ A by-value getter shows the same way: car.cpp keeps the two terrain words in
 stack slots of their own because the source is
 `const unsigned int &terrainL = movement->GetTerrainL();`, a reference to the
 function's result. Reading the member there never matched.
+G2DLoad's quads are the same clue for a class: `float corners[4][2]` read by
+`float X(int i) const` and `Y(i)`; naming the array elements, x0..y3 members,
+references or a Send(i) method all differ. ItemSelectChildSprite's
+"(y, x) and copies" was one `GetPosition(part, x, y, float &outX, float &outY)`
+that all four users call. So when registers or the order of loads will not
+come right, try the read through a by-value getter before anything else.
 Tables with a short and a long entry per course are flat: CollisionFile's
 names are `const char *names[]` read by `Name(count * 2)`, not a struct of two
 names or `[14][2]`, and clFlowBtPlease's `rankingMirrorX[16]` is the same.
