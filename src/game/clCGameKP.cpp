@@ -768,6 +768,9 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC
     StartAnim(anims[3]);
 }
 
+/* Loads the ending scene, Bowser (the mecha one when the player is
+ * Bowser), the koopadead effect and the camera, and finds the lava, sky dome,
+ * cloud and lava-flow joints it animates. */
 inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
 
     body = 0;

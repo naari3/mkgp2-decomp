@@ -312,6 +312,10 @@ int LegacyCardData::Pack(u8 *out) {
     return 1;
 }
 
+/* Reads a card image: the checksum gives the format version, and the
+ * fields are read with that version's table (a version 0 card, from the
+ * location test, sets locTestCard when published). With publish == 1 and a good read the card becomes the one
+ * in use. 0 on a bad checksum, an unknown version or too much data. */
 u8 LegacyCardData::Unpack(const void *raw, u8 publish) {
     Bitpack *pack;
     u8 copy[CARD_TRACK_BYTES];

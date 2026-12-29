@@ -1163,14 +1163,14 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
     }
 }
 
-/* A smoke puff (FXMODEL_SMOKE_NORMAL_W) spawned at a jittered point behind
- * the kart; it fades in, follows the kart with growing slack, then grows and
- * fades out. */
-
 const Vec g_smokeSparkOffset = { 0.0f, 0.0f, -10.0f };
 const Vec g_unusedOffsetLeft = { -2.0f, 0.0f, 0.0f };
 const Vec g_unusedOffsetRight = { 2.0f, 0.0f, 0.0f };
 
+/* A smoke puff (FXMODEL_SMOKE_NORMAL_W) spawned at a jittered point behind
+ * the kart, tinted by the terrain in flags[0] (sand pale yellow, mud brown
+ * and thicker); it fades in, follows the kart with growing slack, then
+ * grows and fades out. */
 void KartFx_Smoke_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -3557,13 +3557,12 @@ void KartFx_Curse_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
+const PhaseTable g_wheelSpawnPhases = { { 0.0f, DEG_TO_RAD(270.0f), DEG_TO_RAD(90.0f), DEG_TO_RAD(180.0f) } };
+
 /* Parent of two wheel children (Effect_Kakukaku_SpawnChildren), one per rear
  * wheel. It fades in while the driver has ITEMFX_DEKATIBI_TIYA or
  * ITEMFX_KAKUKAKU_TIYA, spins at a random rate and drives both children each
  * frame. */
-
-const PhaseTable g_wheelSpawnPhases = { { 0.0f, DEG_TO_RAD(270.0f), DEG_TO_RAD(90.0f), DEG_TO_RAD(180.0f) } };
-
 void Effect_KakukakuSpawner_Update(DrawEffect *self)
 {
     DrawEffectWork *d = &self->work;
@@ -3855,10 +3854,6 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
     }
 }
 
-/* The frozen-kart overlay (FXMODEL_FREEZE_KART) on the kart's root matrix. It
- * scrolls its UVs in bursts with random pauses and fades in while the
- * driver has ITEMFX_YUKI_GUMO (the snow cloud). */
-
 Vec g_itemStatusScales[11] = {
     { 1.0f, 1.0f, 1.0f },
     { 1.0f, 1.0f, 1.0f },
@@ -3873,6 +3868,9 @@ Vec g_itemStatusScales[11] = {
     { 0.9f, 0.9f, 0.9f }
 };
 
+/* The frozen-kart overlay (FXMODEL_FREEZE_KART) on the kart's root matrix. It
+ * scrolls its UVs in bursts with random pauses and fades in while the
+ * driver has ITEMFX_YUKI_GUMO (the snow cloud). */
 void Effect_FreezeKart_Update(DrawEffect *self)
 {
     float root[4][4];
