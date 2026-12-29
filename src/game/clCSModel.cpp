@@ -265,7 +265,6 @@ inline void clCSKartModel::HideTire(const char *joint) {
 
 clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     char buf[0x28];
-    HSD_JObj *src;
     int i;
 
     OrthoCam_Acquire();

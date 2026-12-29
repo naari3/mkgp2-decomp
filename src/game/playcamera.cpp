@@ -380,7 +380,6 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             hi = FadedDistance(lo, hi);
             Matrix44 m;
             float out[3][4];
-            int i;
             m.Set(src->cameraOrientation);
             Mtx44S_RotY180(&m);
             m.RotateX(PlayCam_Radians(70.0f * -spin.angle));

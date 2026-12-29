@@ -233,7 +233,6 @@ unsigned char KartAudioChannel::IsVoicedItem(int id) {
 void KartAudioChannel::PlayTireSE(int kind)
 {
     unsigned int id;
-    SoundSource *src;
 
     switch (kind) {
     case TIRESE_GROW:

@@ -2995,7 +2995,6 @@ static const int g_salesSpriteIds[48] = {
 };
 
 clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
-    char *scripts;
     int i;
 
     DrawManager_GetOrCreate();

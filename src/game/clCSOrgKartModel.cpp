@@ -111,7 +111,6 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     tireJointFR = tires->ResolveJointByName("cart_tireset_fr_joint");
     tireJointRL = tires->ResolveJointByName("cart_tireset_rl_joint");
     tireJointRR = tires->ResolveJointByName("cart_tireset_rr_joint");
-    Vec t;
     sprintf(buf, "%s_cart_tire_fl_joint", drivers[character]);
     PlaceTire(tireJointFL, buf);
     sprintf(buf, "%s_cart_tire_fr_joint", drivers[character]);
