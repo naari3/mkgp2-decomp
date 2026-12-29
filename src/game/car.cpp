@@ -1375,7 +1375,7 @@ void clCarObject::UpdateCoinBonus() {
     }
     if (boost->IsActive() == 0) {
         if (boosting == 1) {
-            bus->ClearByTable8(0x40);
+            bus->ClearGroups(ITEMFX_GROUP_40);
             boosting = 0;
         }
     }

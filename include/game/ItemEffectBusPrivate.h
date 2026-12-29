@@ -49,7 +49,7 @@ struct ItemEffectBus {
     ~ItemEffectBus();
 
     void Commit(ItemEffectMask mask);
-    void ClearByTable8(unsigned int flags);
+    void ClearGroups(unsigned int flags);
     void RegisterBonkPosition(float x, float y, float z);
     void ApplyItemEventClear(unsigned int event);
     void ApplyItemEventSet(unsigned int event, int mode);

@@ -10,7 +10,7 @@
  * snapshot and clear the listed ones. */
 void ItemEffectBus::SnapshotAndFullReset() {
     snapshot = mask;
-    Commit(mask & ~(0x1ULL | ITEMFX_REFRESH | ITEMFX_PIE | ITEMFX_ENRAKU | ITEMFX_KLAXON_HIT | 0x4000ULL | 0x8000ULL
+    Commit(mask & ~(ITEMFX_ITEM_TOUCHED | ITEMFX_REFRESH | ITEMFX_PIE | ITEMFX_ENRAKU | ITEMFX_KLAXON_HIT | ITEMFX_CHANGE_SMOKE_1 | ITEMFX_CHANGE_SMOKE_2
                           | ITEMFX_HIGH_BEAM_HIT | ITEMFX_RANK_LOST | ITEMFX_BONK | ITEMFX_ONARA
                           | ITEMFX_KINOKO_NO_KONA | ITEMFX_UNHITTABLE | ITEMFX_DIZZY));
     nextTarget = 0;
@@ -21,11 +21,11 @@ void ItemEffectBus::SnapshotAndFullReset() {
     position[2] = 0.0f;
 }
 
-/* Keeps the old flags in snapshot and clears ITEMFX_REFRESH and bits
- * 0x4000 and 0x8000. */
+/* Keeps the old flags in snapshot and clears ITEMFX_REFRESH and the
+ * two change smoke flags. */
 void ItemEffectBus::SnapshotAndClearSpawnFlags() {
     snapshot = mask;
-    ClearMask(ITEMFX_REFRESH | 0x4000ULL | 0x8000ULL);
+    ClearMask(ITEMFX_REFRESH | ITEMFX_CHANGE_SMOKE_1 | ITEMFX_CHANGE_SMOKE_2);
 }
 
 /* Clears ITEMFX_THUNDER_SHOCK and ITEMFX_HIT_BLOCKED, and ITEMFX_ITEM_STRUCK
@@ -111,7 +111,7 @@ void ItemEffectBus::ApplyItemConfirm(int item) {
     case ITEM_TAMAGO_BODY:
     case ITEM_STAR:
     case ITEM_MONSTER_SHIELD:
-        mask |= ITEMFX_SHIELD | ITEMFX_INVINCIBLE | 0x0000010000000000ULL;
+        mask |= ITEMFX_SHIELD | ITEMFX_INVINCIBLE | ITEMFX_STAR_ITEM;
         break;
     case ITEM_REIKONKA:
         mask = ITEMFX_REIKONKA | ITEMFX_INVISIBLE;
@@ -153,12 +153,12 @@ void ItemEffectBus::ApplyItemConfirm(int item) {
     Commit(mask);
 }
 
-/* An item reached the kart: sets ITEMFX_ITEM_STRUCK (and bit 0x1) for this
+/* An item reached the kart: sets ITEMFX_ITEM_STRUCK (and _TOUCHED) for this
  * frame and returns whether the hit lands, 0 under a shield, the hansya
  * shield, reikonka or ITEMFX_ITEM_HIT. */
 int ItemEffectBus::MarkItemStruck(int id) {
     struckFrames = 1;
-    Commit(mask | ITEMFX_ITEM_STRUCK | 0x1ULL);
+    Commit(mask | ITEMFX_ITEM_STRUCK | ITEMFX_ITEM_TOUCHED);
     if (mask & ITEMFX_SHIELD) {
         return 0;
     }
@@ -347,12 +347,12 @@ static void KartDriver_SetNoItems(KartDriver *driver, unsigned char on) {
 }
 
 /* The hit of item `event` is over: clears its flag, for most items through
- * the flag group ClearByTable8 clears. */
+ * the flag group ClearGroups clears. */
 void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
-    const unsigned int kGroupHandling = 0x1;
-    const unsigned int kGroupWeather = 0x80;
-    const unsigned int kGroupBuff = 0x20;
-    const unsigned int kGroupBomb = 0x10;
+    const unsigned int kGroupHandling = ITEMFX_GROUP_HANDLING;
+    const unsigned int kGroupWeather = ITEMFX_GROUP_WEATHER;
+    const unsigned int kGroupBuff = ITEMFX_GROUP_BUFF;
+    const unsigned int kGroupBomb = ITEMFX_GROUP_BOMB;
     unsigned int bits = 0;
 
     slipYawRate = 0.0f;
@@ -511,7 +511,7 @@ void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
     default:
         return;
     }
-    ClearByTable8(bits);
+    ClearGroups(bits);
 }
 
 void ItemEffectBus::RegisterBonkPosition(float x, float y, float z) {
@@ -522,14 +522,9 @@ void ItemEffectBus::RegisterBonkPosition(float x, float y, float z) {
     Commit(mask | ITEMFX_BONK);
 }
 
-/* ItemEffectBus::ClearByTable8's masks, one per flag bit, and the flags
- * ItemEffectBus::ApplyItemEventClear picks per item. The group names come
- * from the bits: handling (Teresa, odd and flat tyres, the dengeki stick,
- * oil), weather (clouds, the off-key speaker), buffs (shields, reikonka,
- * heavy kinoko, the star items, invisibility) and bombs (dengeki stick, fire,
- * boss garaga, item hit). Flags 0x2, 0x4, 0x8 and 0x40 have empty masks;
- * car.cpp passes 0x40. */
-void ItemEffectBus::ClearByTable8(unsigned int flags) {
+/* Clears the flags of each group in `flags` (ITEMFX_GROUP_*). The groups 02,
+ * 04, 08 and 40 have empty masks; car.cpp passes 40. */
+void ItemEffectBus::ClearGroups(unsigned int flags) {
     const ItemEffectMask kHandling = ITEMFX_TERESA | ITEMFX_DEKATIBI_TIYA | ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE
                                        | ITEMFX_DENGEKI_STICK | ITEMFX_OIL;
     const ItemEffectMask kFlag02 = 0x0ULL;
@@ -537,33 +532,33 @@ void ItemEffectBus::ClearByTable8(unsigned int flags) {
     const ItemEffectMask kFlag08 = 0x0ULL;
     const ItemEffectMask kBomb = ITEMFX_DENGEKI_STICK | ITEMFX_FIRE | ITEMFX_BOSS_GARAGA | ITEMFX_ITEM_HIT;
     const ItemEffectMask kBuff = ITEMFX_SHIELD | ITEMFX_REIKONKA | ITEMFX_HANSYA_SHIELD | ITEMFX_HEAVY_KINOKO
-                                   | ITEMFX_INVINCIBLE | ITEMFX_INVISIBLE | 0x0000010000000000ULL;
+                                   | ITEMFX_INVINCIBLE | ITEMFX_INVISIBLE | ITEMFX_STAR_ITEM;
     const ItemEffectMask kFlag40 = 0x0ULL;
     const ItemEffectMask kWeather = ITEMFX_AMA_GUMO | ITEMFX_RAI_UN | ITEMFX_YUKI_GUMO | ITEMFX_ONCHI_HIT;
     ItemEffectMask clear = 0;
 
-    if (flags & 0x1) {
+    if (flags & ITEMFX_GROUP_HANDLING) {
         clear |= kHandling;
     }
-    if (flags & 0x2) {
+    if (flags & ITEMFX_GROUP_02) {
         clear |= kFlag02;
     }
-    if (flags & 0x4) {
+    if (flags & ITEMFX_GROUP_04) {
         clear |= kFlag04;
     }
-    if (flags & 0x8) {
+    if (flags & ITEMFX_GROUP_08) {
         clear |= kFlag08;
     }
-    if (flags & 0x10) {
+    if (flags & ITEMFX_GROUP_BOMB) {
         clear |= kBomb;
     }
-    if (flags & 0x20) {
+    if (flags & ITEMFX_GROUP_BUFF) {
         clear |= kBuff;
     }
-    if (flags & 0x40) {
+    if (flags & ITEMFX_GROUP_40) {
         clear |= kFlag40;
     }
-    if (flags & 0x80) {
+    if (flags & ITEMFX_GROUP_WEATHER) {
         clear |= kWeather;
     }
     ClearMask(clear);

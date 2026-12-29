@@ -4054,7 +4054,7 @@ void DrawEffect::DispatchStateBitFx(KartFxState *fx, ItemEffectBus *bus, int act
     DrawEffect *e;
 
     if (active) {
-        if (bus->HasFlag(0x4000ULL) || bus->HasFlag(0x8000ULL)) {
+        if (bus->HasFlag(ITEMFX_CHANGE_SMOKE_1) || bus->HasFlag(ITEMFX_CHANGE_SMOKE_2)) {
             e = DrawEffect_SpawnDirect(Effect_ChangeSmoke_Update);
             if (e != 0) {
                 e->work.driver = fx->kart;
