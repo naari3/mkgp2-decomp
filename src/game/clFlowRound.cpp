@@ -32,8 +32,10 @@ struct SprFlag {
     unsigned char fadingOut; /* 0 fading in, 1 fading out (over 8 frames) */
     int fadeFrame;
     inline SprFlag();
+    inline ~SprFlag() { delete spr; }
     void ShowFlag();
     void Hide();
+    void Update();
 };
 
 extern "C" {
@@ -180,6 +182,12 @@ inline void clFlowRound::SetTitle(int idx) {
     }
 }
 
+/* White at alpha t (0..1). */
+static inline void SetPanelAlpha(ResCtrl &panel, float t) {
+    unsigned char alpha = 255.0f * t;
+    panel.SetColor(0xFFFFFF00 | alpha);
+}
+
 inline void SprFlag::ShowFlag() {
     if (visible != 1 || fadingOut != 0) {
         visible = 1;
@@ -195,6 +203,28 @@ inline void SprFlag::Hide() {
     }
 }
 
+/* Runs the fade, then the sprite. */
+inline void SprFlag::Update() {
+    float t;
+
+    if (visible == 0) {
+        return;
+    }
+    if (fadeFrame <= 8) {
+        if (fadingOut == 0) {
+            t = (float)fadeFrame / 8.0f;
+        } else {
+            t = 1.0f - (float)fadeFrame / 8.0f;
+        }
+        spr->alpha = t;
+        if (fadeFrame++ == 8 && fadingOut != 0) {
+            visible = 0;
+            fadingOut = 0;
+        }
+    }
+    spr->AdvanceAnim(0.0165f);
+}
+
 inline SprFlag::SprFlag() {
     visible = 0;
     fadingOut = 0;
@@ -203,12 +233,11 @@ inline SprFlag::SprFlag() {
 }
 
 clFlowRound::clFlowRound() {
-    int first;
+    bool first;
     short cup;
     int i;
     int base;
     int level;
-    Sprite *spr;
 
     SpriteSystem_EnsureInit();
     cup = g_cupRoundResRow[g_cupId];
@@ -241,7 +270,7 @@ clFlowRound::clFlowRound() {
     PreloadResource(RES_JOU_DIGIT_1_GLOW);
     PreloadResource(RES_ROUND_PANEL);
     PreloadResource(RES_ROUND_PANEL_GLOW);
-    first = 1;
+    first = true;
     mode = g_roundIndex >= 4;
     unlocked = 0;
     base = mode == clFlowRound::ROUNDS_URA ? 4 : 0;
@@ -253,9 +282,9 @@ clFlowRound::clFlowRound() {
         if (g_playerData.RoundIsUnlocked(i + base)) {
             slots[i].variant = 0;
             unlocked++;
-        } else if ((unsigned char)first) {
+        } else if (first) {
             slots[i].variant = 1;
-            first = 0;
+            first = false;
             unlocked++;
         } else {
             slots[i].variant = 2;
@@ -302,8 +331,7 @@ clFlowRound::clFlowRound() {
     if (mode == clFlowRound::ROUNDS_URA) {
         PreloadResource(RES_CARDINFO_URA_STAR);
         PreloadResource(RES_CARDINFO_URA_STAR_GLOW);
-        spr = guide;
-        spr->SetPos(-640.0f, 45.0f);
+        guide->SetPos(-640.0f, 45.0f);
         modePanel.resId = RES_CARDINFO_URA_STAR;
         modePanel.Show(-612.0f, 45.0f, 1.0f);
     } else {
@@ -330,7 +358,6 @@ clFlowRound::clFlowRound() {
 }
 
 clFlowRound::~clFlowRound() {
-    SprFlag *owned;
     int i;
 
     DestroyRumbleController();
@@ -344,14 +371,7 @@ clFlowRound::~clFlowRound() {
     delete title;
     delete roundLine;
     delete guide;
-    {
-        owned = modeFlag;
-
-        if (owned != 0) {
-            delete owned->spr;
-            delete owned;
-        }
-    }
+    delete modeFlag;
     for (i = 0; i < 4; i++) {
         delete slots[i].spr;
     }
@@ -369,10 +389,7 @@ int clFlowRound::Update() {
     int prev;
     int next;
     int round;
-    RoundResPair *res;
     float t;
-    RoundSlot *slot;
-    RoundPos *pos;
     SprFlag *flag;
 
     RumbleUpdate();
@@ -428,7 +445,8 @@ int clFlowRound::Update() {
     case PHASE_SELECT:
         prev = this->round;
         if (teSingleton<clMenuInput>::GetInstance() != 0) {
-            { clMenuInput *st = teSingleton<clMenuInput>::GetInstance(); this->round += st->dir; }
+            clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
+            this->round += input->dir;
             if (this->round > unlocked - 1) {
                 this->round = unlocked - 1;
             }
@@ -480,21 +498,11 @@ int clFlowRound::Update() {
             if (roundLine != 0) {
                 roundLine->alpha = t;
             }
-            {
-                unsigned char al = (int)(255.0f * t);
-                unsigned int c = 0xFFFFFF00 | al;
-
-                cupPanel.SetColor(c);
-            }
+            SetPanelAlpha(cupPanel, t);
         }
         if (phaseTimer >= 40) {
             t = 1.0f - (float)(phaseTimer - 40) / 5.0f;
-            {
-                unsigned char al = (int)(255.0f * t);
-                unsigned int c = 0xFFFFFF00 | al;
-
-                modePanel.SetColor(c);
-            }
+            SetPanelAlpha(modePanel, t);
         }
         if (phaseTimer == 45) {
             guide->SetupAnim(SPR_ANI_TITLE_FONT_END, 1, 0);
@@ -535,20 +543,8 @@ int clFlowRound::Update() {
         break;
     }
     flag = modeFlag;
-    if (flag != 0 && flag->visible != 0) {
-        if (flag->fadeFrame <= 8) {
-            if (flag->fadingOut == 0) {
-                t = (float)flag->fadeFrame / 8.0f;
-            } else {
-                t = 1.0f - (float)flag->fadeFrame / 8.0f;
-            }
-            flag->spr->alpha = t;
-            if (flag->fadeFrame++ == 8 && flag->fadingOut != 0) {
-                flag->visible = 0;
-                flag->fadingOut = 0;
-            }
-        }
-        flag->spr->AdvanceAnim(0.0165f);
+    if (flag != 0) {
+        flag->Update();
     }
     if (arrowLeft != 0) {
         arrowLeft->AdvanceAnim(0.0165f);
@@ -605,17 +601,17 @@ void clFlowRound::Draw() {
     modePanel.DrawOnce(5);
 
     cup = g_cupRoundResRow[g_cupId];
-    SprSlot_Create((int)g_roundMirrorLabels[round], 5, 0, 0, 0);
+    SprSlot_Create(g_roundMirrorLabels[round], 5, 0, 0, 0);
     SprSlot_SetPos(137.0f, 368.0f);
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, mirrorLabelAlpha);
     SprSlot_Commit();
 
-    SprSlot_Create((int)g_cupBannerRes[cup], 5, 0, 0, 0);
+    SprSlot_Create(g_cupBannerRes[cup], 5, 0, 0, 0);
     SprSlot_SetPos(100.0f, 44.0f);
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, cupBannerAlpha);
     SprSlot_Commit();
 
-    SprSlot_Create((int)(Course_GetNameSprite(g_cupId, round)), 5, 0, 0, 0);
+    SprSlot_Create(Course_GetNameSprite(g_cupId, round), 5, 0, 0, 0);
     SprSlot_SetPos(214.0f, 398.0f);
     SprSlot_SetScale(0.9f, 0.9f);
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, courseAlpha);

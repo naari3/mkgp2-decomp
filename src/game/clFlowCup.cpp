@@ -100,17 +100,17 @@ const CupSide g_cupArrowPositions[8] = {
 extern short g_cupBannerIds[];
 
 /* Sets the alpha of the four next/open marks and the message. */
-inline void clFlowCup::SetPairAlpha(float a) {
-    pairs[0].nextMark->alpha = a;
-    pairs[0].openMark->alpha = a;
-    pairs[1].nextMark->alpha = a;
-    pairs[1].openMark->alpha = a;
-    pairs[2].nextMark->alpha = a;
-    pairs[2].openMark->alpha = a;
-    pairs[3].nextMark->alpha = a;
-    pairs[3].openMark->alpha = a;
+inline void clFlowCup::SetMarkAlpha(float a) {
+    marks[0].sprites[ROUND_MARK_NEXT]->alpha = a;
+    marks[0].sprites[ROUND_MARK_OPEN]->alpha = a;
+    marks[1].sprites[ROUND_MARK_NEXT]->alpha = a;
+    marks[1].sprites[ROUND_MARK_OPEN]->alpha = a;
+    marks[2].sprites[ROUND_MARK_NEXT]->alpha = a;
+    marks[2].sprites[ROUND_MARK_OPEN]->alpha = a;
+    marks[3].sprites[ROUND_MARK_NEXT]->alpha = a;
+    marks[3].sprites[ROUND_MARK_OPEN]->alpha = a;
     message->alpha = a;
-    pairAlpha = a;
+    markAlpha = a;
 }
 
 inline void clFlowCup::ShowCupBanner(int sel) {
@@ -223,7 +223,7 @@ clFlowCup::clFlowCup() {
     message = 0;
     unlockedRounds = 0;
     showPageBack = 0;
-    pairAlpha = 0.0f;
+    markAlpha = 0.0f;
     timeLeft = 20.0f;
     mode = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass);
     pageTitle = 0;
@@ -254,16 +254,16 @@ clFlowCup::clFlowCup() {
     if (!IsCardPlayAvailable()) {
         lastCupOpen = lastCupOpenSecond = 1;
     }
-    pairs[0].nextMark = new Sprite(SPR_TAB_CUPSEL_R_1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[1].nextMark = new Sprite(SPR_TAB_CUPSEL_R_2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[2].nextMark = new Sprite(SPR_TAB_CUPSEL_R_3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[3].nextMark = new Sprite(SPR_TAB_CUPSEL_R_4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[0].openMark = new Sprite(SPR_TAB_CUPSEL_R_C1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[1].openMark = new Sprite(SPR_TAB_CUPSEL_R_C2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[2].openMark = new Sprite(SPR_TAB_CUPSEL_R_C3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[3].openMark = new Sprite(SPR_TAB_CUPSEL_R_C4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[0].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[1].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[2].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[3].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[0].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[1].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[2].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[3].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     for (i = 0; i < 4; i++) {
-        roundState[i] = -1;
+        roundState[i] = ROUND_MARK_HIDDEN;
     }
     message = new Sprite(SPR_TAB_TROPHY, 1, 553.0f, 370.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     labelParam = message->FindParam(RES_CUPSEL_LAUREL_BLUE);
@@ -321,8 +321,8 @@ clFlowCup::~clFlowCup() {
         delete icons[i];
     }
     for (j = 0; j < 4; j++) {
-        delete pairs[j].nextMark;
-        delete pairs[j].openMark;
+        delete marks[j].sprites[ROUND_MARK_NEXT];
+        delete marks[j].sprites[ROUND_MARK_OPEN];
     }
     SpriteSystem_ReleaseResources();
 }
@@ -404,7 +404,7 @@ int clFlowCup::Update() {
             SetRumbleOutput(0, 1);
         }
         if (timer >= 18 && timer <= 30) {
-            SetPairAlpha(((float)timer - 18.0f) / 12.0f);
+            SetMarkAlpha(((float)timer - 18.0f) / 12.0f);
         }
         break;
     case clFlowCup::STATE_SELECT: {
@@ -535,7 +535,7 @@ int clFlowCup::Update() {
         break;
     case clFlowCup::STATE_CLOSE:
         if (timer <= 10) {
-            SetPairAlpha(1.0f - (float)timer / 10.0f);
+            SetMarkAlpha(1.0f - (float)timer / 10.0f);
             frameSlideX = -640.0f * ((float)timer / 10.0f);
         }
         if (timer >= 22 && banner == 0) {
@@ -622,8 +622,8 @@ int clFlowCup::Update() {
         }
     }
     for (j = 0; j < 4; j++) {
-        if (roundState[j] != -1) {
-            ((&pairs[j].nextMark)[roundState[j]])->AdvanceAnim(0.0165f);
+        if (roundState[j] != ROUND_MARK_HIDDEN) {
+            marks[j].sprites[roundState[j]]->AdvanceAnim(0.0165f);
         }
     }
     if (message != 0) {
@@ -686,7 +686,7 @@ void clFlowCup::Draw() {
     }
     SprSlot_Create(g_cupNames[cursor].id0, 4, 0, 0, 0);
     SprSlot_SetPos(425.0f, 338.0f);
-    SprSlot_SetColor(1.0f, 1.0f, 1.0f, pairAlpha);
+    SprSlot_SetColor(1.0f, 1.0f, 1.0f, markAlpha);
     SprSlot_Commit();
     SprSlot_Create(g_cupNames[cursor].id1, 4, 0, 0, 0);
     if (isEnglishVersion() == 0) {
@@ -694,15 +694,15 @@ void clFlowCup::Draw() {
     } else {
         SprSlot_SetPos(g_cupNames[cursor].xEn, 338.0f);
     }
-    SprSlot_SetColor(1.0f, 1.0f, 1.0f, pairAlpha);
+    SprSlot_SetColor(1.0f, 1.0f, 1.0f, markAlpha);
     SprSlot_Commit();
     SprSlot_Create(RES_CUPSEL_ROUND_PROGRESS, 4, 0, 0, 0);
     SprSlot_SetPos(274.0f, 386.0f);
-    SprSlot_SetColor(1.0f, 1.0f, 1.0f, pairAlpha);
+    SprSlot_SetColor(1.0f, 1.0f, 1.0f, markAlpha);
     SprSlot_Commit();
     for (j = 0; j < 4; j++) {
-        if (roundState[j] != -1) {
-            ((&pairs[j].nextMark)[roundState[j]])->Draw();
+        if (roundState[j] != ROUND_MARK_HIDDEN) {
+            marks[j].sprites[roundState[j]]->Draw();
         }
     }
     if (message != 0) {
@@ -900,13 +900,13 @@ void clFlowCup::RefreshUnlocks(int) {
     offset = mode == clFlowCup::PAGE_SECOND ? 4 : 0;
     for (i = 0; i < 4; i++) {
         if (g_playerData.RoundIsUnlocked(i + offset)) {
-            roundState[i] = 1;
+            roundState[i] = ROUND_MARK_OPEN;
             unlockedRounds++;
         } else if (first) {
-            roundState[i] = 0;
+            roundState[i] = ROUND_MARK_NEXT;
             first = 0;
         } else {
-            roundState[i] = -1;
+            roundState[i] = ROUND_MARK_HIDDEN;
         }
     }
     if (message) {
