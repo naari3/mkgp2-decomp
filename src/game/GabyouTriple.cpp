@@ -440,8 +440,8 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* Flies back to the holder's teresa joint (KARTJOINT_TERESA) and ends there (the ITEMCOLL_HELD
- * reaction, which never happens). */
+/* Flies back to the holder's teresa joint (KARTJOINT_TERESA) and ends there
+ * (the ITEMCOLL_HELD reaction, which never happens). */
 static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

@@ -207,7 +207,8 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     }
 }
 
-/* Places an effect's matrix so that its origin sits on the pump's nozzle joint. */
+/* Places an effect's matrix so that its origin sits on the pump's nozzle
+ * joint. */
 inline void DrawEffect::PlaceAtNozzle(ItemObject *self) {
     float m[4][4];
     Vec jp;

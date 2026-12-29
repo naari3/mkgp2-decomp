@@ -502,7 +502,8 @@ void nsCarBodyDamage::clFlyDamage::Start(const Vec3c*position, const Vec3c*veloc
     rot.SetRotation(q);
 }
 
-/* 0x80053290: arm the fly action with the explosion tumble if none is running. */
+/* 0x80053290: arm the fly action with the explosion tumble if none is
+ * running. */
 int CarDamageActions::TryArmFly(Vec3c *position, Vec3c *velocity, Matrix44 *pose) {
     if (active != 0) {
         return 0;

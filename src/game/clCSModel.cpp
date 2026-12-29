@@ -1,6 +1,6 @@
-/* clCSKartModel, clCSModel and PreviewModel: one TU (0x8013C4A4..0x8013DD38), they share
- * one float pool. -inline deferred emits the functions in reverse source
- * order, so PreviewModel (the later addresses) comes first. */
+/* clCSKartModel, clCSModel and PreviewModel: one TU (0x8013C4A4..0x8013DD38),
+ * they share one float pool. -inline deferred emits the functions in reverse
+ * source order, so PreviewModel (the later addresses) comes first. */
 #include <list>
 #include "game/GameIds.h"
 #include "game/PreviewModel.h"

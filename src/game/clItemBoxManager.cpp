@@ -20,10 +20,11 @@
 /* A kart's item box pickup (clItemBoxResponder.cpp). */
 #include "game/types/clItemBoxResponder.h"
 
-/* One instance, registered by the constructor (teSingleton<clItemBoxManager>::ms_instance). */
+/* One instance, registered by the constructor
+ * (teSingleton<clItemBoxManager>::ms_instance). */
 #include "game/singleton.h"
-/* The instance pointer (teSingleton<clItemBoxManager>::ms_instance): this unit is its first user in
- * link order, so its .sbss holds it. */
+/* The instance pointer (teSingleton<clItemBoxManager>::ms_instance): this
+ * unit is its first user in link order, so its .sbss holds it. */
 template <> clItemBoxManager *teSingleton<clItemBoxManager>::ms_instance;
 
 extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(const SpawnRow *table)

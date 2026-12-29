@@ -173,9 +173,10 @@ inline bool PrintState::Fail()
     return true;
 }
 
-/* The cleaning screen's title. A plain function defined first (global, so the linker drops its copy): it is generated
- * (title string, 28.0 and the int-to-float constant pooled) before the
- * state handlers, then inlined into DrawCleaningScreen. */
+/* The cleaning screen's title. A plain function defined first (global, so the
+ * linker drops its copy): it is generated (title string, 28.0 and the
+ * int-to-float constant pooled) before the state handlers, then inlined into
+ * DrawCleaningScreen. */
 void DrawTitle(void)
 {
     TexMgr_DrawText_Format_Variant3(1, 236 - (isEnglishVersion() == 1 ? 40 : 0), 28.0f, "CLEANING START");

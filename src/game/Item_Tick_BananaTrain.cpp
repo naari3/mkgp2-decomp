@@ -24,10 +24,11 @@ char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_
  * bananas (ITEM_BANANA_TRAIN_CAR) on strings, held in the hand
  * (Item_BananaTrain_Held), then dragged behind the kart for up to 600 frames,
  * each kept within 25 units of the one in front (Item_BananaTrain_Trail).
- * When one hits or is hit, all three come loose (Item_BananaTrainScatter_Update,
- * or Item_BananaTrainOrbit_Update around the kart that hit them) and the kart
- * gets ITEMFX_BANANA_TRAIN_DONE; at the end of the time, or once the kart
- * loses ITEMFX_BANANA_TRAIN, they just scatter. */
+ * When one hits or is hit, all three come loose
+ * (Item_BananaTrainScatter_Update, or Item_BananaTrainOrbit_Update around the
+ * kart that hit them) and the kart gets ITEMFX_BANANA_TRAIN_DONE; at the end
+ * of the time, or once the kart loses ITEMFX_BANANA_TRAIN, they just
+ * scatter. */
 
 /* Defined below. */
 void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub);

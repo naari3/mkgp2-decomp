@@ -17,12 +17,15 @@ extern HSD_JObjInfo hsdJObj;
 extern MObjClassView hsdMObj;
 unsigned char *g_mobjLoadOwner;
 
-/* sysdolphin/baselib/class.h declares these on HSD's class types; this unit passes its MObjClassView / HSD_JObjInfo views ("illegal implicit conversion") */
+/* sysdolphin/baselib/class.h declares these on HSD's class types; this unit
+ * passes its MObjClassView / HSD_JObjInfo views ("illegal implicit
+ * conversion") */
 extern "C" int hsdObjIsDescendantOf(void *obj, void *info);
 extern "C" char *hsdNew(void *);
 /* see hsdObjIsDescendantOf above */
 extern "C" void hsdInitClassInfo(void *, void *, const char *, const char *, unsigned int, unsigned int);
-/* sysdolphin/baselib/jobj.h declares these on struct HSD_JObj / HSD_Joint / the anim joints; this unit holds them as void * */
+/* sysdolphin/baselib/jobj.h declares these on struct HSD_JObj / HSD_Joint /
+ * the anim joints; this unit holds them as void * */
 extern "C" void *HSD_JObjLoadJoint(void *);
 extern "C" void HSD_JObjAddAnimAll(void *jobj, void *anim, void *matAnim, void *shapeAnim);
 extern "C" void HSD_JObjAddChild(void *, void *);

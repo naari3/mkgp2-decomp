@@ -36,10 +36,10 @@
  * firecracker balls. The held item (Item_Tick_KannsyakuDama) shows over the
  * kart's item-set effect; used (launch 1), it splits into five pieces
  * (Item_KannsyakuDama_PieceTick, variant 0..4), each thrown from the kart's
- * hand joint (KARTJOINT_HAND) with its own bend (g_kannsyakuDamaPieceBends), falling and
- * steering by ItemObject::HomingScanAndSteer. A piece that hits a kart or an item
- * bursts (Effect_Kansyakudama_Update); pushed, it circles the pusher; a fall
- * or the hit registry dropping it make it fall and fade. */
+ * hand joint (KARTJOINT_HAND) with its own bend (g_kannsyakuDamaPieceBends),
+ * falling and steering by ItemObject::HomingScanAndSteer. A piece that hits a
+ * kart or an item bursts (Effect_Kansyakudama_Update); pushed, it circles the
+ * pusher; a fall or the hit registry dropping it make it fall and fade. */
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { -0.12217302f, 0.20943946f, 0.0f },
     { -0.14835295f, 0.13962631f, 0.0f },

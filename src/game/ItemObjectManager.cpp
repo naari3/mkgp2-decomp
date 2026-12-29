@@ -375,10 +375,11 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
     }
 }
 
-/* 0x800D78FC->CheckKartCollision(): item sphere vs kart cone hull.
- * The kart is a vertical cone of height 60*scale whose radius blends from
- * 10*scale*k at the base to 40*scale*k at the top. On contact, collision priorities
- * (hitPriority) 1..3 are knocked upward and remember the kart; 4 stops the kart. */
+/* 0x800D78FC->CheckKartCollision(): item sphere vs kart cone hull. The kart
+ * is a vertical cone of height 60*scale whose radius blends from 10*scale*k
+ * at the base to 40*scale*k at the top. On contact, collision priorities
+ * (hitPriority) 1..3 are knocked upward and remember the kart; 4 stops the
+ * kart. */
 void ItemObject::CheckKartCollision(ItemObject *item) {
     Vec kartPos;
     Vec itemPos;

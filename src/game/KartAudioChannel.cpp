@@ -1,6 +1,6 @@
-/* The kart's sound channel, 0x80058DE8..0x8005AA04: engine, surface, item
- * and voice sounds of one kart (eight split units joined). The file's tables stand at its top, in
- * .rodata order. */
+/* The kart's sound channel, 0x80058DE8..0x8005AA04: engine, surface, item and
+ * voice sounds of one kart (eight split units joined). The file's tables
+ * stand at its top, in .rodata order. */
 #include "game/SoundIds.h"
 #include "game/Clamp.h"
 #include "game/types/SoundSource.h"

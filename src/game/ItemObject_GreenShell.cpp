@@ -434,8 +434,8 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
     GreenShell_Spin(self, w);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w) {
     Item_ReturnToOwner(self, &w->groundY, &w->spin, 0.087266445f, 0.087266445f);
 }

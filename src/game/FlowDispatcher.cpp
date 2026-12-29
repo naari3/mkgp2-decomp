@@ -60,8 +60,8 @@ enum FlowJump {
     FLOWJUMP_MENU = -4  /* the debug sequence menu */
 };
 
-/* Runs flow table `table` from row start (FLOWJUMP_MENU: the debug
- * sequence menu first), counts its rows and clears the frame-time statistics. */
+/* Runs flow table `table` from row start (FLOWJUMP_MENU: the debug sequence
+ * menu first), counts its rows and clears the frame-time statistics. */
 inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
     entries = table;
     currentIndex = start;
@@ -90,8 +90,9 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
 }
 
 /* FlowDispatcher_Create (0x8002CB80). ~ScopedTimer stays inline (inlined in
- * FlowDispatcher::MainLoop); FlowDispatcher::MainLoop's cleanup actions reference it, so its one
- * out-of-line copy (0x8002CCD8) is emitted after FlowDispatcher_Create. */
+ * FlowDispatcher::MainLoop); FlowDispatcher::MainLoop's cleanup actions
+ * reference it, so its one out-of-line copy (0x8002CCD8) is emitted after
+ * FlowDispatcher_Create. */
 extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start) {
     if (g_flowDispatcher == 0) {
         g_flowDispatcher = new FlowDispatcher(table, start);

@@ -492,8 +492,8 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
     Item_HideInFirstPerson(self, w->target);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub) {
     Item_ReturnToOwnerStopAnim(self, &sub->groundY, &sub->u18.tetherScale, 3, 0.087266445f, 0.087266445f);
 }

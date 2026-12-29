@@ -104,8 +104,8 @@ int RaceContextSlot::GetScaledForward(RaceContextSlot *target, Vec *out, float s
     return 1;
 }
 
-/* The constructor resets every slot with RaceContextArray::ClearSlots, which the
- * compiler inlines. */
+/* The constructor resets every slot with RaceContextArray::ClearSlots, which
+ * the compiler inlines. */
 RaceContextArray::RaceContextArray() {
     ClearSlots();
 }

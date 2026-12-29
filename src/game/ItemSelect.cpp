@@ -102,8 +102,8 @@ int ItemSelect::AddSlotItem(int itemId, int uses) {
     return 0;
 }
 
-/* The slot count depends on g_itemChoiceMode: 4 slots when it is ITEMCHOICE_THREE, 6
- * otherwise. Only a negative idx is checked against it. */
+/* The slot count depends on g_itemChoiceMode: 4 slots when it is
+ * ITEMCHOICE_THREE, 6 otherwise. Only a negative idx is checked against it. */
 int ItemSelect::GetSlotItemId(int idx) {
     if (idx <= -1) {
         int maxSlot = (g_itemChoiceMode == ITEMCHOICE_THREE) ? 3 : 5;

@@ -6,7 +6,8 @@
 #include "game/types/VfxSlot.h"
 #include "game/VfxLaugh.h"
 
-/* The effect's callback: binds ef_warai_line.dat; DrawEffect::WaraiLine_FollowItem moves it. */
+/* The effect's callback: binds ef_warai_line.dat;
+ * DrawEffect::WaraiLine_FollowItem moves it. */
 extern "C" void Effect_WaraiLine_Update(DrawEffect *self)
 {
     switch (self->state) {

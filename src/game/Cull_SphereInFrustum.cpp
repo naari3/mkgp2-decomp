@@ -380,7 +380,8 @@ inline unsigned char Occluder::SphereNotOccluded(Vec *viewCenter, float radius) 
     return 0;
 }
 
-/* Same frustum test as SphereInViewFrustum, writing the view-space centre to g_cullViewCenter. */
+/* Same frustum test as SphereInViewFrustum, writing the view-space centre to
+ * g_cullViewCenter. */
 static unsigned char SphereInViewFrustumGlobal(Vec *center, float radius) {
     g_cullViewCenter.z = g_cullViewMtx[2][0] * center->x + g_cullViewMtx[2][1] * center->y +
                          g_cullViewMtx[2][2] * center->z + g_cullViewMtx[2][3];

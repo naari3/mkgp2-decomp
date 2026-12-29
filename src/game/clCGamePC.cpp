@@ -246,13 +246,13 @@ struct BLObstacles {
     }
 };
 
-/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): never called. dynamic_cast builds the type
- * records while it is parsed, so the class names land here in .rodata, in
- * front of the Lakitu archive name, as in the target
- * (docs/notes/rtti_classes.md, clCGameDK precedent). It stands ahead of
- * Draw, the first function generated: "clCGame", the one name short enough
- * for .sdata2, is the first object of the unit's pool (0x806D7318), ahead
- * of Draw's 0x806D7320. */
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule):
+ * never called. dynamic_cast builds the type records while it is parsed, so
+ * the class names land here in .rodata, in front of the Lakitu archive name,
+ * as in the target (docs/notes/rtti_classes.md, clCGameDK precedent). It
+ * stands ahead of Draw, the first function generated: "clCGame", the one name
+ * short enough for .sdata2, is the first object of the unit's pool
+ * (0x806D7318), ahead of Draw's 0x806D7320. */
 static clCGamePC *clCGamePC_CheckType(clJobRunner *p) {
     return dynamic_cast<clCGamePC *>(p);
 }

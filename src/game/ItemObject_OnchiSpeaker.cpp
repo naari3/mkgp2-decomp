@@ -390,8 +390,8 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
     }
 }
 
-/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
     Item_ReturnToOwnerStopAnim(item, &state->u14.height, &state->u18.lift, 0, 0.087266445f, 0.087266445f);
 }

@@ -27,7 +27,8 @@
 #include "game/DrawEffectFollowFx.h"
 #include "game/ItemTicks.h"
 
-/* Hand offset and rotation of the held horn, and the rest scale of both bells. */
+/* Hand offset and rotation of the held horn, and the rest scale of both
+ * bells. */
 static const Vec sHornOffset = { 0.0f, 0.0f, 0.0f };
 static const Vec sHornRotation = { 3.141592f, 3.141592f, 0.0f };
 

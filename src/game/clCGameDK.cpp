@@ -100,11 +100,12 @@ struct RaceSound; extern RaceSound *g_raceSound;
 
 #pragma section R ".extabindex_user"
 
-/* .rodata 0x803561E8..0x80356708, owned by this TU (pool base of the mode ctor). */
+/* .rodata 0x803561E8..0x80356708, owned by this TU (pool base of the mode
+ * ctor). */
 struct IconPos { float x, y; };
 
-/* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no code in this file
- * reads the array. */
+/* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no
+ * code in this file reads the array. */
 static const int sUnusedIds[10] = {
     0x14BA, 0x14BB, 0x14BC, 0x14BD, 0x14BE, 0x14BF, 0x14C0, 0x14C1, 0x14C2, 0x14C3
 };

@@ -41,7 +41,8 @@ struct SpecialFaceNative {
     void BuildPlaneAndEdges(const SpecialFaceSource *src);
 };
 
-/* The instance pointer (teSingleton<clPlaneHitManager>::ms_instance) is in this unit's .sbss. */
+/* The instance pointer (teSingleton<clPlaneHitManager>::ms_instance) is in
+ * this unit's .sbss. */
 template <> clPlaneHitManager *teSingleton<clPlaneHitManager>::ms_instance;
 
 struct FaceRaySegment {

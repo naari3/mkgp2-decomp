@@ -275,8 +275,8 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     self->EaseScale(2.0f);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_ReturnToOwnerAnimFirst(self, &sub->u14.tether, &sub->u18.tetherScale, 1, 0.26179934f, 0.26179934f);
 }

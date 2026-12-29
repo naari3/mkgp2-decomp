@@ -570,8 +570,8 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     }
 }
 
-/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into
- * the target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub) {
     Item_ReturnToOwnerAnimFirst(self, &sub->u14.grow, &sub->tetherScale, 2, 0.087266445f, 0.087266445f);
 }

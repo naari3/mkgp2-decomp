@@ -278,7 +278,8 @@ void Tach_PlaceFrame() {
 /* Two steps of Tachometer_RenderDigits as ordinary functions, which it
  * expands; the linker drops their own copies. They stand in front of
  * Tachometer_UpdateDisplaySpeed: the pool starts with their constants. */
-/* The number to show: half the display speed, scaled down first unless the unit is raw speed. */
+/* The number to show: half the display speed, scaled down first unless the
+ * unit is raw speed. */
 float Tach_GetDigitSpeed() {
     if (g_tachUnit == 1) {
         return g_tachometer_displaySpeed / 2.0f;

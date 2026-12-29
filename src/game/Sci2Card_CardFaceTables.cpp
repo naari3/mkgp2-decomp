@@ -534,7 +534,8 @@ unsigned char g_printGlyph62[72] = {
     0x91, 0x8F, 0xF1, 0x81, 0x8F, 0xF1, 0xC1, 0xCF, 0xF1, 0xC1, 0xCF, 0xF3,
     0xE1, 0xE3, 0xC7, 0xF1, 0xF8, 0x1F, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
 };
-/* 24x24 one-bit glyphs (three bytes a row) for the card printer; 0 and 63 are unused. */
+/* 24x24 one-bit glyphs (three bytes a row) for the card printer; 0 and 63 are
+ * unused. */
 unsigned char *g_printGlyphs[64] = {
     0, g_printGlyph01, g_printGlyph02, g_printGlyph03, g_printGlyph04, g_printGlyph05, g_printGlyph06, g_printGlyph07,
     g_printGlyph08, g_printGlyph09, g_printGlyph10, g_printGlyph11, g_printGlyph12, g_printGlyph13, g_printGlyph14, g_printGlyph15,

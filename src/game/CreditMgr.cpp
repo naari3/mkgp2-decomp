@@ -311,11 +311,12 @@ bool CreditMgr_TryConfirmPlay(int slot) {
 
 enum { RES_BANNER_JP_DIGIT_0 = 0x1B54, RES_BANNER_EN_DIGIT_0 = 0x3BA };
 /* The coin banner of the attract screen, Japanese images 0x1B4E.. or English
- * ones 0x3B5..; the digits 0..9 start at the two RES_BANNER_*_DIGIT_0. joined is how many
- * linked cabinets have karts in (PcbSync_CountJoinedPcbsAdvancedKarts): with
- * two or more nothing is drawn and the blink only keeps time; otherwise the
- * blink alternates the joined count with the coins still needed, or with
- * one fixed image once no more coins are needed or a game can start. */
+ * ones 0x3B5..; the digits 0..9 start at the two RES_BANNER_*_DIGIT_0. joined
+ * is how many linked cabinets have karts in
+ * (PcbSync_CountJoinedPcbsAdvancedKarts): with two or more nothing is drawn
+ * and the blink only keeps time; otherwise the blink alternates the joined
+ * count with the coins still needed, or with one fixed image once no more
+ * coins are needed or a game can start. */
 void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
     static unsigned char sLatched = 0;
     static unsigned char sBlinkOn = 1;

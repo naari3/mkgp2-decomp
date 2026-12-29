@@ -39,10 +39,11 @@ struct QuadVector {
 extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
                                          QuadVector *d, float *out, float *height);
 
-/* ASSUMED: a function the linker dropped, behind the ones that survive. Nothing left in
- * the file asks for the out-of-line ~Vec3c it holds, and the destructor's
- * exception table comes last, so what asked for it was generated last: a
- * function with a Vec3c alive over a call. Its name and body are not known. */
+/* ASSUMED: a function the linker dropped, behind the ones that survive.
+ * Nothing left in the file asks for the out-of-line ~Vec3c it holds, and the
+ * destructor's exception table comes last, so what asked for it was generated
+ * last: a function with a Vec3c alive over a call. Its name and body are not
+ * known. */
 extern "C" void QuadFrame_UnusedVector(float *frame) {
     Vec3c side;
     PSVECCrossProduct((Vec *)&frame[3], (Vec *)&frame[6], &side);

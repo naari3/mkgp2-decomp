@@ -1,7 +1,7 @@
-/* The nuisance frame (ITEM_OJAMA_FRAME, it_w_01_ojama.dat): held in the
- * hand, thrown, then homes on a kart and circles it. It carries a board
- * (Effect_OjamaFrameBoard_Update) that shows the thrower's name sprites; the item
- * always faces the camera and copies its matrix and alpha to the board. */
+/* The nuisance frame (ITEM_OJAMA_FRAME, it_w_01_ojama.dat): held in the hand,
+ * thrown, then homes on a kart and circles it. It carries a board
+ * (Effect_OjamaFrameBoard_Update) that shows the thrower's name sprites; the
+ * item always faces the camera and copies its matrix and alpha to the board. */
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"

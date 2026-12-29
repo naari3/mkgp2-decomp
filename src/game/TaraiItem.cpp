@@ -29,14 +29,14 @@
 #include "game/ItemTicks.h"
 
 /* 0x800EBC00..0x800ED010: the tarai and the gold tarai (ITEM_TARAI,
- * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins. Held until used,
- * then thrown (variant != 0: put straight on the road) and homing for 300
- * frames (Item_Tarai_Active). The first kart within 30 units and 45
- * degrees of its heading gets it on the head (Item_Tarai_DropOnKart): it
- * rises above the kart, spinning, and drops on it once (three times for
- * the gold one), then slides off and fades; a kart that catches it pulls
- * it in. An item, a wall, a fall or the end of its time make it fall and
- * fade; pushed, it circles the pusher. */
+ * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins.
+ * Held until used, then thrown (variant != 0: put straight on the road) and
+ * homing for 300 frames (Item_Tarai_Active). The first kart within 30 units
+ * and 45 degrees of its heading gets it on the head (Item_Tarai_DropOnKart):
+ * it rises above the kart, spinning, and drops on it once (three times for
+ * the gold one), then slides off and fades; a kart that catches it pulls it
+ * in. An item, a wall, a fall or the end of its time make it fall and fade;
+ * pushed, it circles the pusher. */
 static const Vec sBindOffset = { 0.0f, 0.0f, -0.8f };
 static const Vec sBindRotation = { 1.9198618f, 0.0f, 0.0f };
 

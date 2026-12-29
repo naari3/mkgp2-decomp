@@ -1,5 +1,6 @@
 #include "game/Scene3D.h"
-/* clNormal3D and FinalLapBanner are C++ classes: declare them before the C part names them. */
+/* clNormal3D and FinalLapBanner are C++ classes: declare them before the C
+ * part names them. */
 #include "game/types/clNormal3D.h"
 #include "game/types/FinalLapBanner.h"
 #include "game/LapBanner.h"

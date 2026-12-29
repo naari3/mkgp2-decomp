@@ -24,10 +24,11 @@
 #include "game/ItemTicks.h"
 
 /* The hanakuso bakudan (ITEM_HANAKUSO_BAKUDAN, it_o_01_hanakuso_bom.dat).
- * Held at the kart's hand joint (KARTJOINT_HAND) until used, then thrown ahead (speed 10) and
- * falling (Item_HanakusoBakudan_HeldAndThrown). On a kart it hits or on an
- * item, a wall or the ground it sticks and fades out after 10 frames
- * (Item_HanakusoBakudan_StickAndFade), and pushed it circles the pusher. */
+ * Held at the kart's hand joint (KARTJOINT_HAND) until used, then thrown
+ * ahead (speed 10) and falling (Item_HanakusoBakudan_HeldAndThrown). On a
+ * kart it hits or on an item, a wall or the ground it sticks and fades out
+ * after 10 frames (Item_HanakusoBakudan_StickAndFade), and pushed it circles
+ * the pusher. */
 static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
@@ -79,9 +80,9 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* Hidden in the hand until thrown (from hand joint (KARTJOINT_HAND), speed 10) or discarded;
- * then it falls in an arc and reacts to a kart, a block, an item, a push, a
- * wall, landing or a fall. */
+/* Hidden in the hand until thrown (from hand joint (KARTJOINT_HAND), speed
+ * 10) or discarded; then it falls in an arc and reacts to a kart, a block, an
+ * item, a push, a wall, landing or a fall. */
 void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     int collision;

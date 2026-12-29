@@ -256,8 +256,8 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
     }
 }
 
-/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
     Item_ReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

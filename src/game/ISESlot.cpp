@@ -78,7 +78,8 @@ int ISESlot::Init(KartDriver *owner, int kartSlot, int ownerSlot, int type) {
     return 1;
 }
 
-/* An active slot releases its item unless it is ITEM_ONARA, which manages its own lifetime. */
+/* An active slot releases its item unless it is ITEM_ONARA, which manages its
+ * own lifetime. */
 int ISESlot::Deactivate() {
     if (active == 0) {
         return 0;
