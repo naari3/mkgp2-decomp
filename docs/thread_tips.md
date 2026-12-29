@@ -14907,7 +14907,14 @@ destructor of an owner) are dropped.
 clNormal3D turned with its joint walkers as members (BlendOrCopy,
 CopyTransform) and BlendQuatLerp reading the two sides of each axis into
 locals before it blends them: that passes the 30 statements.
-Not solved: clRsCard (noauto; RewriteOldCard and more), clFlowCourseBanner.h
+Not solved: clRsCard (noauto). With `-inline deferred` alone four calls of the
+target are expanded (12-29, tools/inltrace.py): DrawError (29 statements, two
+short of staying a call), Select (23, estimate 210), the clRsCard constructor
+(23, estimate 385) and Name (7, estimate 388 through StartPrint and the
+clRsCardT1 constructor); Result, RewriteOldCard and CheckErrors stay calls by
+themselves. In address order without `deferred` all the code is right too, but
+the class names and tables then come in the wrong order, so it is deferred.
+Also not solved: clFlowCourseBanner.h
 (`dont_inline`; solved 12-29: its two labels are set in a loop,
 `for (i < 2) labels[i].SetColor(color)`. A loop the compiler unrolls counts for
 more than the same calls written one by one, with identical code),
