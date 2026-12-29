@@ -7,6 +7,7 @@
 #include "game/DrawEffectBurstFx.h"
 #include "game/ItemHitFlash.h"
 #include "game/DrawEffectKartFx.h"
+#include "game/types/SpriteSlot.h"
 #include "game/types/VfxSlot.h"
 #include "game/Cull_SphereInFrustum.h"
 
@@ -114,7 +115,7 @@ static void TickDrawEffectPool() {
 
     for (int i = 0; i < 0x200; i++) {
         if (g_drawEffectSlots[i].active) {
-            if (g_drawEffectSlots[i].slot.flags & 1) {
+            if (g_drawEffectSlots[i].slot.flags & SPRITE_ALWAYS_VISIBLE) {
                 g_drawEffectSlots[i].inView = 1;
             } else {
                 g_drawEffectSlots[i].inView = Cull_SphereVisibleEx(&g_drawEffectSlots[i].cullCenter,

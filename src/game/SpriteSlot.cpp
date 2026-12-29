@@ -124,7 +124,7 @@ void SpriteSlot::RegisterDraw() {
     Vec pos;
     clNormal3D *object;
 
-    if (this->object == 0 || !animated || (flags & 2)) {
+    if (this->object == 0 || !animated || (flags & SPRITE_HIDDEN)) {
         return;
     }
     if (alpha <= 0.0f) {
@@ -134,7 +134,7 @@ void SpriteSlot::RegisterDraw() {
     this->object->TranslateAndMul(translate_dx, translate_dy, 0);
     object = this->object;
     object->GetJObjPositionVec(&pos);
-    if (!(flags & 1)) {
+    if (!(flags & SPRITE_ALWAYS_VISIBLE)) {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
     } else {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);

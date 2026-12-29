@@ -1618,13 +1618,13 @@ inline void clCSPartsNamcam::Update() {
     float y2 = 876.0f - 1120.0f * u;
     if (japanese == 1) {
         Draw2D_Sprite(0, 320.0f, 240.0f, 0x72, 0);
-        Draw2D_Sprite(0, x, 95.0f, 0x71, 1);
-        Draw2D_Sprite(0, y1, 288.0f, 0x71, 1);
+        Draw2D_Sprite(0, x, 95.0f, 0x71, DRAW2D_ADD);
+        Draw2D_Sprite(0, y1, 288.0f, 0x71, DRAW2D_ADD);
         Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x70, 0);
     } else {
         Draw2D_Sprite(0, 320.0f, 240.0f, 0x9, 0);
-        Draw2D_Sprite(0, x, 95.0f, 0x8, 1);
-        Draw2D_Sprite(0, y1, 288.0f, 0x8, 1);
+        Draw2D_Sprite(0, x, 95.0f, 0x8, DRAW2D_ADD);
+        Draw2D_Sprite(0, y1, 288.0f, 0x8, DRAW2D_ADD);
         Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x7, 0);
     }
     Draw2D_SpriteScaled(1, 320.0f, 144.0f, 0.75f, 0.75f, RES_NAMCAM_GUIDE_MARIO, 0);

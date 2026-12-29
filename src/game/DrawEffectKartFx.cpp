@@ -1364,9 +1364,9 @@ void KartFx_TireMark_Update(DrawEffect *self)
                     c->children[i]->ChainLink(c->children[i - 1]);
                     if (c->children[i] != 0 && c->children[i - 1] != 0) {
                         if (c->children[i]->work.flags[2] == 0) {
-                            c->children[i - 1]->slot.flags |= 1;
+                            c->children[i - 1]->slot.flags |= SPRITE_ALWAYS_VISIBLE;
                         } else {
-                            c->children[i - 1]->slot.flags &= ~1;
+                            c->children[i - 1]->slot.flags &= ~SPRITE_ALWAYS_VISIBLE;
                         }
                     }
                 }
@@ -2335,8 +2335,8 @@ void KartFx_Shield_Update(DrawEffect *self) {
     }
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
-    if(self->work.driver->IsFirstPersonViewer()) self->slot.flags|=2;
-    else self->slot.flags&=~2;
+    if(self->work.driver->IsFirstPersonViewer()) self->slot.flags|=SPRITE_HIDDEN;
+    else self->slot.flags&=~SPRITE_HIDDEN;
     /* fakematch (cast): a byte cursor walks the effect's children[1..4].
      * natural: `work->children[i]` with `work = &self->work`, which only puts
      * the `i = 1` one instruction too early (12-27; the same with do / while
@@ -2353,8 +2353,8 @@ void KartFx_Shield_Update(DrawEffect *self) {
     cursor=(ShieldChildCursor *)((unsigned char *)self+0xD0);
     for(i=1;i<5;++i,cursor=(ShieldChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {
-            if(self->work.driver->IsFirstPersonViewer()) cursor->child->slot.flags|=2;
-            else cursor->child->slot.flags&=~2;
+            if(self->work.driver->IsFirstPersonViewer()) cursor->child->slot.flags|=SPRITE_HIDDEN;
+            else cursor->child->slot.flags&=~SPRITE_HIDDEN;
             Vec3_Copy(&cursor->child->pos,&self->pos);
             cursor->child->scale=self->scale;
             if(i==4) cursor->child->scale*=0.9f;
@@ -2471,7 +2471,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_LINE_DASH_W, 0);
-        self->slot.flags = 1;
+        self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         Vec3_Set(&cameraOffset, 0.0f, 0.0f, 50.0f);
         Mtx44_TransformVec3(&cameraOffset, g_drawEffectCamera.world, cameraOffset);
         Vec3_Subtract_DestFirst(&cameraOffset, &cameraOffset, &g_drawEffectCamera.eye);
@@ -3201,7 +3201,7 @@ void KartFx_KlaxonNote_Update(DrawEffect *self) {
         case 1: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE2, 0); break;
         case 2: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE3, 0); break;
         }
-        self->slot.flags = 1;
+        self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         self->slot.SetRotationZ(DEG_TO_RAD(Rand_RangeFloat(-45.0f, 45.0f)));
         self->slot.alpha = 1.0f;
         self->scale = 0.0f;
@@ -3239,7 +3239,7 @@ void KartFx_KlaxonSpark_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_KLAXON_SPARK, 0);
-        self->slot.flags = 1;
+        self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         self->slot.alpha = 1.0f;
         self->scale = 0.0f;
         self->state = DRAWEFFECT_STATE_RUN;
@@ -3292,7 +3292,7 @@ void KartFx_Cream_Update(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP:
         if (self->variant == 0) self->slot.BindResourceEx(FXMODEL_CREAM_L, 0);
         else self->slot.BindResourceEx(FXMODEL_PLATE_CREAM_S, 0);
-        self->slot.flags = 1;
+        self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         Vec3_Copy(&self->pos, &positions[self->variant]);
         if (self->variant != 0)
             self->slot.SetRotationZ(DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));

@@ -46,7 +46,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_95);
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.SetAnim(3, 0.0f);
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.animated = 0;
         for (i = 0; i < TRIPLE_ITEMS; i++) {
             sub->items[i] = ItemObject_SpawnWithAlias(ITEM_BANANA_TRAIN_CAR, 0xFF);
@@ -55,7 +55,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
                 sub->items[i]->common.driver = sub->driver;
                 sub->items[i]->parent = self;
                 sub->items[i]->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96);
-                sub->items[i]->sprite.flags = 4;
+                sub->items[i]->sprite.flags = SPRITE_OWN_ANIM;
                 sub->items[i]->hitPriority = 3;
                 sub->items[i]->hitState = ITEMHIT_OFF;
             }

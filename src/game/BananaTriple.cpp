@@ -102,7 +102,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
             break;
         }
         item->sprite.Init(g_bananaTripleModelIndex[state->variant]);
-        item->sprite.flags = 4;
+        item->sprite.flags = SPRITE_OWN_ANIM;
         item->sprite.SetMatrixSourceEnabled(1);
         state->applyTransform = 1;
         item->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[state->variant][0], JOBJ_HIDDEN, 1);

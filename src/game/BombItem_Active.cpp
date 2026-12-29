@@ -61,7 +61,7 @@ void Item_Tick_Bomb(ItemObject *item) {
     case ITEM_STATE_SPAWN:
         work->active = 1;
         item->sprite.Init(ITEMMODEL_IT_O_05_BOM_HEI);
-        item->sprite.flags = 4;
+        item->sprite.flags = SPRITE_OWN_ANIM;
         Item_StartActiveWithPriority(item, 3);
         /* fall through */
     case ITEM_STATE_ACTIVE:

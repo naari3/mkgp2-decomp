@@ -478,7 +478,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
-        self->slot.flags = 1;
+        self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         switch (self->variant) {
         case ITEM_KINOKO_NO_KONA_HIT:
             Vec3_Set(&self->slot.color, 0.7f, 0.3f, 1.0f);

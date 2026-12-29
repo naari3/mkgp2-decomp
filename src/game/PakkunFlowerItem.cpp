@@ -61,7 +61,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
         self->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 1);
         self->sprite.SetMatrixSourceEnabled(1);
         w->thrown = 1;
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->hitPriority = 4;
         self->hitState = ITEMHIT_OFF;
         w->hand = ItemObject_AllocFromPool(Item_Tick_Null);

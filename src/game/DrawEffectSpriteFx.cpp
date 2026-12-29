@@ -360,7 +360,7 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitBillboard(ITEMMODEL_IT_W_04_EFFECT);
-        self->sprite.flags = 1;
+        self->sprite.flags = SPRITE_ALWAYS_VISIBLE;
         self->sprite.SetAnim(3, 0.0f);
         Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
         self->velocity.y = g_risingTextVelocityY;
@@ -410,7 +410,7 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
     allDead = 1;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.flags = 1;
+        self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         self->work.particles = new BurstParticle[36];
         for (i = 0; i < 36; i++) {
             BurstLayer late = i >= 36 / 2 ? BURST_FAR : BURST_NEAR;
@@ -877,7 +877,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
         self->sprite.Init(ITEMMODEL_IT_W_01_OJAMA);
-        self->sprite.flags = 1;
+        self->sprite.flags = SPRITE_ALWAYS_VISIBLE;
         self->draw = (void (*)(void *))Item_OjamaScreen_AddDraw;
         self->drawArg = self;
         NameSprites_Select(c->names, c->thrower);
@@ -1268,7 +1268,7 @@ void Effect_PompSquash_Update(DrawEffect *self) {
 void Effect_PompInkDrip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.flags = 1;
+        self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         self->work.children[0] = DrawEffect_SpawnDirect(Effect_Noop_Update);
         self->work.children[1] = DrawEffect_SpawnDirect(Effect_Noop_Update);
         self->work.children[1]->slot.BindResource(FXMODEL_POMP_INK_TARE);

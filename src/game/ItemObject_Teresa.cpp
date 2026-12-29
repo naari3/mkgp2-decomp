@@ -124,14 +124,14 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(-0.5f, DEG_TO_RAD(-15.0f), 0.7f, self, 1);
             if (sub->driver->IsFirstPersonViewer()) {
-                self->sprite.flags |= 2;
+                self->sprite.flags |= SPRITE_HIDDEN;
             } else {
-                self->sprite.flags &= ~2;
+                self->sprite.flags &= ~SPRITE_HIDDEN;
             }
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
                 sub->launch = 0;
-                self->sprite.flags &= ~2;
+                self->sprite.flags &= ~SPRITE_HIDDEN;
                 Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
                 Item_NextStep(self);
                 break;
@@ -290,9 +290,9 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
     }
 
     if (sub->target->IsFirstPersonViewer()) {
-        self->sprite.flags |= 2;
+        self->sprite.flags |= SPRITE_HIDDEN;
     } else {
-        self->sprite.flags &= ~2;
+        self->sprite.flags &= ~SPRITE_HIDDEN;
     }
     if (sub->target != 0 && sub->timers[2] == 0) {
         ItemEffectBus *st = sub->target->itemBus;

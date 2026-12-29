@@ -52,17 +52,17 @@ void clCSPartsGoal::Update() {
         if (t < 15.0f) {
             a = (t - 6.0f) / 9.0f;
             s = 0.7f * a + 0.3f;
-            Draw2D_SpriteScaledRGBA(layer, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, a, RES_GOAL, 2);
+            Draw2D_SpriteScaledRGBA(layer, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, a, RES_GOAL, DRAW2D_TINT);
         } else if (t < 18.0f) {
             s = 0.08f * ((t - 15.0f) / 3.0f) + 1.0f;
-            Draw2D_SpriteScaledRGBA(layer, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 1.0f, RES_GOAL, 2);
+            Draw2D_SpriteScaledRGBA(layer, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 1.0f, RES_GOAL, DRAW2D_TINT);
         } else if (t < 21.0f) {
             s = 1.08f - 0.08f * ((t - 18.0f) / 3.0f);
-            Draw2D_SpriteScaledRGBA(layer, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 1.0f, RES_GOAL, 2);
+            Draw2D_SpriteScaledRGBA(layer, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 1.0f, RES_GOAL, DRAW2D_TINT);
         } else if (t < 35.0f) {
             Draw2D_Sprite(layer, 320.0f, 300.0f, RES_GOAL, 0);
             Draw2D_SpriteRGBA(layer, 320.0f, 300.0f, 1.0f, 1.0f, 1.0f, 1.0f - (t - 21.0f) / 14.0f,
-                              0x139F, 2);
+                              0x139F, DRAW2D_TINT);
         } else if (t < 100.0f) {
             Draw2D_Sprite(layer, 320.0f, 300.0f, RES_GOAL, 0);
         } else if (t < 105.0f) {
@@ -78,7 +78,7 @@ void clCSPartsGoal::Update() {
     if (t < 12.0f) {
         a = t / 12.0f;
         s = 0.8f * a + 0.3f;
-        Draw2D_SpriteScaledRGBA(layer, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, a, RES_GOAL, 1);
+        Draw2D_SpriteScaledRGBA(layer, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, a, RES_GOAL, DRAW2D_ADD);
     } else if (t < 18.0f) {
         a = (t - 12.0f) / 6.0f;
         s = 0.15f * a + 1.1f;
@@ -94,9 +94,9 @@ void clCSPartsGoal::Update() {
         splitSx = 0.85f * splitT + 0.95f;
         splitSy = 1.15f - 0.75f * splitT;
         Draw2D_SpriteScaledRGBA(layer, 320.0f - 106.0f * splitT, splitY = 300.0f - 4.0f * splitT,
-                                splitSx, splitSy, 1.0f, 1.0f, 1.0f, splitT, 0x139F, 1);
+                                splitSx, splitSy, 1.0f, 1.0f, 1.0f, splitT, 0x139F, DRAW2D_ADD);
         Draw2D_SpriteScaledRGBA(layer, 114.0f * splitT + 320.0f, splitY, splitSx, splitSy, 1.0f, 1.0f,
-                                1.0f, splitT, 0x139F, 1);
+                                1.0f, splitT, 0x139F, DRAW2D_ADD);
     }
     this->t += 1.0f;
     if (this->t > 115.0f) {

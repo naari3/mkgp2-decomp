@@ -54,7 +54,7 @@ void Item_Tick_OnchiSpeaker(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.Init(ITEMMODEL_IT_J_02_ONCHI_SPEAKER);
-        item->sprite.flags = 4;
+        item->sprite.flags = SPRITE_OWN_ANIM;
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
         Item_OnchiSpeaker_HeldThrown(item, state);

@@ -92,7 +92,7 @@ void Item_Tick_Kumo(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_E_03_RAIN_MISSILE);
             break;
         }
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_Kumo_HeldThrown(self, sub);

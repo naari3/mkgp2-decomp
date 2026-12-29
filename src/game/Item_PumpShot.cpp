@@ -124,7 +124,7 @@ void Item_Tick_Pump(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(g_pumpModelIndex);
         self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         sub->child = ItemObject_AllocFromPool(Item_Tick_Null);
         if (sub->child) {
             sub->child->sprite.Init(g_pumpStandModelIndex);

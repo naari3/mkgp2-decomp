@@ -17,9 +17,17 @@ enum SpriteAnimState {
     SPRITE_ANIM_DONE = 1,
     SPRITE_ANIM_WRAP = 2
 };
+
+/* SpriteSlot::flags and VfxSlot::flags. */
+enum SpriteSlotFlag {
+    SPRITE_ALWAYS_VISIBLE = 1, /* no frustum test, and sorted without depth bias */
+    SPRITE_HIDDEN = 2,
+    SPRITE_OWN_ANIM = 4,       /* the item's tick runs TickAnim itself, not the item manager */
+    SPRITE_FIXED_POS = 8       /* VfxSlot only: placed at fixedPos */
+};
 struct SpriteAnimEntry;
 struct SpriteSlot {
-    /* 0x000 */ unsigned char flags;  /* RegisterDraw: 1 sorted without depth bias, 2 hidden */
+    /* 0x000 */ unsigned char flags;  /* SpriteSlotFlag */
     /* 0x001 */ unsigned char mode;  /* 0 = SpriteSlot::InitBillboard, 1 = SpriteSlot::Init; never read */
     /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ struct clNormal3D *object;  /* the model */

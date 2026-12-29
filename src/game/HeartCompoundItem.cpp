@@ -51,7 +51,7 @@ void Item_Tick_HeartCompound(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(g_heartCompoundModelIndex);
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         sub->fx = DrawEffect_SpawnDirect(Effect_HeartCompound_Update);
         Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;

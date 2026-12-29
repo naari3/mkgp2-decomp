@@ -264,7 +264,7 @@ void clCSPartsChallenge::DrawTitle(float fade) {
             letterGlow = 1.0f - (letterGlow - 1.0f);
         }
     }
-    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, letterGlow, RES_INVITE_LETTER, 2);
+    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, letterGlow, RES_INVITE_LETTER, DRAW2D_TINT);
     TextRenderer *ctx = TextRenderer::GetInstance();
     TextManager tm;
     tm.SetAlign(1);

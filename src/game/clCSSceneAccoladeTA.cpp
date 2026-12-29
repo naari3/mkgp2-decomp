@@ -125,8 +125,8 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         digits[i]->Update();
         digits[i]->Draw();
     }
-    Draw2D_SpriteScaledAlpha(1, 320.0f, 102.0f, 1.25f, 1.0f, alpha, RES_TA_LINE, 1);
-    Draw2D_SpriteScaledAlpha(1, 320.0f, 207.0f, 1.25f, 1.0f, alpha, RES_TA_LINE, 1);
+    Draw2D_SpriteScaledAlpha(1, 320.0f, 102.0f, 1.25f, 1.0f, alpha, RES_TA_LINE, DRAW2D_ADD);
+    Draw2D_SpriteScaledAlpha(1, 320.0f, 207.0f, 1.25f, 1.0f, alpha, RES_TA_LINE, DRAW2D_ADD);
     const float *lx = &kLapX[isEnglishVersion()];
     const float *vx = &kValueX[isEnglishVersion()];
     if (rank >= 0) {

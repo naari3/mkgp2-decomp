@@ -67,7 +67,7 @@ void ItemObjectManager::TickActiveItems() {
             if (a->tick) {
                 a->tick(a);
             }
-            if (!(a->sprite.flags & 4)) {
+            if (!(a->sprite.flags & SPRITE_OWN_ANIM)) {
                 a->sprite.TickAnim();
             }
             if (a->postTick) {
@@ -179,7 +179,7 @@ void ItemObjectManager::RenderImpl() {
         if (!slot->inUse) {
             continue;
         }
-        if (slot->sprite.flags & 1) {
+        if (slot->sprite.flags & SPRITE_ALWAYS_VISIBLE) {
             slot->visible = 1;
         } else {
             slot->visible = Cull_SphereInFrustum(&slot->center, slot->radius);

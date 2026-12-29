@@ -49,7 +49,7 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->kind = ITEM_KILLER_2_HIT;
         self->sprite.Init(ITEMMODEL_IT_N_03_KILLER);
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:
         Item_Killer2Shot_Fly(self, sub);

@@ -9,7 +9,7 @@
 #include "game/types/operator_new.h"
 
 clItemBox *SpawnRow::CreateItemBox() const {
-    if (flags & 1) {
+    if (flags & SPAWN_ON_GROUND) {
         return new clItemBox(x, z);
     }
     return new clItemBox(x, y, z);

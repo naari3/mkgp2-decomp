@@ -77,7 +77,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
             sub->items[i] = ItemObject_AllocFromPool(Item_Tick_Null);
             if (sub->items[i] != 0) {
                 sub->items[i]->sprite.Init(ITEMMODEL_IT_C_06_GABYOU);
-                sub->items[i]->sprite.flags = 4;
+                sub->items[i]->sprite.flags = SPRITE_OWN_ANIM;
                 sub->items[i]->sprite.SetMatrixSourceEnabled(1);
                 sub->items[i]->sprite.SetSpeed(0.0f);
                 sub->items[i]->scale = self->scale;

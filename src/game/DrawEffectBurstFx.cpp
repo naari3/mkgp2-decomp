@@ -6,6 +6,7 @@
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
 #include "game/types/CameraView.h"
+#include "game/types/SpriteSlot.h"
 #include "game/types/VfxSlot.h"
 
 #include "game/DrawEffectPool.h"
@@ -329,7 +330,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
             self->work.timers[0] = 500;
             self->work.sparkle.fadeStep = 0.01f;
             self->work.sparkle.peakAlpha = 0.5f;
-            self->slot.flags = 1;
+            self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         }
         self->state++;
     case DRAWEFFECT_STATE_RUN:

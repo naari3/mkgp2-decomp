@@ -559,7 +559,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         case ITEM_STEP_SETUP:
             self->sprite.SetJointVisibilityByName("item_null2_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetMatrixSourceEnabled(1);
-            self->sprite.flags = 4;
+            self->sprite.flags = SPRITE_OWN_ANIM;
             Item_StartSpriteAnim(self, 3);
             Item_Stop(self);
             w->sparkPoint = 0;

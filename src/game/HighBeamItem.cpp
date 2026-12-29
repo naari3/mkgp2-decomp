@@ -172,7 +172,7 @@ void Item_HighBeam_InitOrDestroyBeam(ItemObject *self) {
         if (work->fx[0] != 0) {
             work->fx[0]->slot.BindResource(FXMODEL_IT_B_01_HIGH_BEAM);
             work->fx[0]->slot.SetMatrixSourceEnabled(1);
-            work->fx[0]->slot.flags = 4;
+            work->fx[0]->slot.flags = SPRITE_OWN_ANIM;
             work->fx[0]->slot.SetAnimSpeed(0.3f);
             work->fx[0]->slot.visible = 0;
         }
@@ -181,7 +181,7 @@ void Item_HighBeam_InitOrDestroyBeam(ItemObject *self) {
             if (work->fx[i] != 0) {
                 work->fx[i]->slot.BindResource(FXMODEL_MARUBOKE_G);
                 work->fx[i]->slot.SetMatrixSourceEnabled(1);
-                work->fx[i]->slot.flags = 4;
+                work->fx[i]->slot.flags = SPRITE_OWN_ANIM;
                 work->fx[i]->slot.visible = 0;
             }
         }

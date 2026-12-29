@@ -85,7 +85,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         }
         self->sprite.SetMatrixSourceEnabled(1);
         w->applyTransform = 1;
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;

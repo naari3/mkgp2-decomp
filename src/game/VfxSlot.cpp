@@ -121,18 +121,18 @@ void VfxSlot_RegisterDraw(VfxSlot *self) {
     Vec pos;
     int flags;
 
-    if (self->slot == 0 || !self->visible || ((flags = self->flags) & 2)) {
+    if (self->slot == 0 || !self->visible || ((flags = self->flags) & SPRITE_HIDDEN)) {
         return;
     }
     if (self->alpha <= 0.0f) {
         return;
     }
-    if (!(flags & 8)) {
+    if (!(flags & SPRITE_FIXED_POS)) {
         self->slot->GetPosition(&pos.x);
     } else {
         Vec3_Copy(&pos, &self->fixedPos);
     }
-    if (!(self->flags & 1)) {
+    if (!(self->flags & SPRITE_ALWAYS_VISIBLE)) {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))VfxSlot_Render,
                                                                         self, pos.x, pos.y, pos.z, 0.0f);
     } else {

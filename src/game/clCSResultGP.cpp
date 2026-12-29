@@ -183,7 +183,7 @@ void clCSResultGP::Update() {
                     Draw2D_Sprite(layer + 1, nx, 380.0f, i + RES_RESULT_RANK_0, 0);
                     if (slot->localPlayer) {
                         Draw2D_SpriteRGBA(layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f,
-                                          0.8f * LUT_Sin12Bit(2.0f * e[i].t), i + 0x96B, 2);
+                                          0.8f * LUT_Sin12Bit(2.0f * e[i].t), i + 0x96B, DRAW2D_TINT);
                     }
                     if (e[i].t >= 90.0f) {
                         e[i].t = 0.0f;

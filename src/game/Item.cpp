@@ -754,7 +754,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
     ItemObject *e = ItemObject_AllocFromPool(Item_Tick_Null);
     if (e != 0) {
         e->sprite.Init(ITEMMODEL_ITEM_SET_PA);
-        e->sprite.flags = 4;
+        e->sprite.flags = SPRITE_OWN_ANIM;
         e->sprite.SetMatrixSourceEnabled(1);
         if (e->variant == 0) {
             e->sprite.SetAnim(1, 0.0f);

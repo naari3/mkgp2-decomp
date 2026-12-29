@@ -416,7 +416,7 @@ void Item_Tick_Food(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_M_04_PRINCESS_DRINK);
             break;
         }
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         switch (self->kind) {
@@ -568,7 +568,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_F_07_HEAVY_KINOKO);
             break;
         }
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         w->u14.fade = 0.0f;
@@ -772,7 +772,7 @@ void Item_Tick_KartGear(ItemObject *self) {
             self->sprite.InitBillboard(ITEMMODEL_IT_G_01_REFLECT_SHIELD);
             break;
         }
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         w->u14.spin = 0.0f;
@@ -917,7 +917,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_E_04_USO_ALARM);
             break;
         }
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.alpha = 0.0f;
         sub->applyTransform = 1;
         sub->u14.angle = 0.0f;

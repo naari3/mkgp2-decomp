@@ -4,6 +4,7 @@
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemSpriteAnim.h"
+#include "game/types/SpriteSlot.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemTimer.h"
@@ -79,7 +80,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
         case ITEM_HANDLE_KIN: item->sprite.Init(ITEMMODEL_IT_D_02_HANDLE_VIRUS); break;
         case ITEM_MEMAI_KIN: item->sprite.Init(ITEMMODEL_IT_D_03_MEMAI_VIRUS); break;
         }
-        item->sprite.flags = 4;
+        item->sprite.flags = SPRITE_OWN_ANIM;
         switch (item->kind) {
         case ITEM_JIGEN_BAKUDAN_SMALL:
         case ITEM_JIGEN_BAKUDAN_BIG:
@@ -88,7 +89,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
                 if (context->children[i]) {
                     context->children[i]->sprite.Init(ITEMMODEL_IT_D_00_TIME_BOMB_S_TIME);
                     context->children[i]->sprite.SetMatrixSourceEnabled(1);
-                    context->children[i]->sprite.flags = 4;
+                    context->children[i]->sprite.flags = SPRITE_OWN_ANIM;
                 }
             }
             break;
@@ -97,7 +98,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
             if (context->children[0]) {
                 context->children[0]->sprite.Init(ITEMMODEL_IT_D_02_HANDLE_VIRUS_HANDOLE);
                 context->children[0]->sprite.SetMatrixSourceEnabled(1);
-                context->children[0]->sprite.flags = 4;
+                context->children[0]->sprite.flags = SPRITE_OWN_ANIM;
             }
             break;
         case ITEM_MEMAI_KIN:

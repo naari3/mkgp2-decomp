@@ -81,7 +81,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
             sub->tornado.children[i] = ItemObject_AllocFromPool(Item_Tick_Null);
             if (sub->tornado.children[i] != 0) {
                 sub->tornado.children[i]->sprite.Init(ITEMMODEL_TORNADO_ITEM);
-                sub->tornado.children[i]->sprite.flags = 4;
+                sub->tornado.children[i]->sprite.flags = SPRITE_OWN_ANIM;
                 sub->tornado.children[i]->sprite.SetMatrixSourceEnabled(1);
                 switch (i) {
                 case 0:
