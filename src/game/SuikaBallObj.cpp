@@ -218,9 +218,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
                 PSMTXConcat(rolling_rotation, mtx, mtx);
             }
         }
-        mtx[0][3] = pos.x;
-        mtx[1][3] = pos.y;
-        mtx[2][3] = pos.z;
+        Mtx_SetTranslation(mtx, pos);
         obj->DriveAnimMatrix();
     }
     if (goal) {

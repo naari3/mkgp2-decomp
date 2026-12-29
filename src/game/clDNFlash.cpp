@@ -10,6 +10,7 @@
 #include "game/types/clDNFlash.h"
 #include "game/clGame.h"
 #include "game/JObjInline.h"
+#include "game/MtxTranslationInline.h"
 
 /*
  * 0x802280F8..0x80228FB0: clDNFlash (Dino Dino Jungle camera flashes),
@@ -376,9 +377,7 @@ void clDNFlash::Draw() {
     for (int i = 0; i < 20; i++) {
         if (parts[i].active && parts[i].owner) {
             PSMTXScale(m, parts[i].scale, parts[i].scale, parts[i].scale);
-            m[0][3] = parts[i].owner->pos.x;
-            m[1][3] = parts[i].owner->pos.y;
-            m[2][3] = parts[i].owner->pos.z;
+            Mtx_SetTranslation(m, parts[i].owner->pos);
             fx->SetColorAlphaOnly(parts[i].alpha);
             ch.PushTransform(m);
         }

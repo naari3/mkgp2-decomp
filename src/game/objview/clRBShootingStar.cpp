@@ -214,9 +214,7 @@ void clRBShootingStar::Draw() {
         if (!(Particle(i)->age < 0.0f) && Cull_SphereVisible(&q->pos, 10.0f)) {
             PSMTXScale(m, q->scale, q->scale, q->scale);
             PSMTXConcat(m, view, m);
-            m[0][3] = q->pos.x;
-            m[1][3] = q->pos.y;
-            m[2][3] = q->pos.z;
+            Mtx_SetTranslation(m, q->pos);
             billboard->SetColorAlphaOnly(q->alpha);
             ch.PushTransform(m);
         }

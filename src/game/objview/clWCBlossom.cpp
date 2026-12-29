@@ -18,6 +18,7 @@
 #include "game/types/GXChannel.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
+#include "game/MtxTranslationInline.h"
 
 /* Petals in the particles array. */
 enum { BLOSSOM_PETALS = 70 };
@@ -209,9 +210,7 @@ void clWCBlossom::Draw() {
             PSMTXConcat(m, rot, m);
             PSMTXRotRad(rot, 'Y', e->rotation.y);
             PSMTXConcat(m, rot, m);
-            m[0][3] = e->position.x;
-            m[1][3] = e->position.y;
-            m[2][3] = e->position.z;
+            Mtx_SetTranslation(m, e->position);
             model->SetColorAlphaOnly(e->alpha);
             ch.PushTransform(m);
         }

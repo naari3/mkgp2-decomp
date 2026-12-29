@@ -32,6 +32,7 @@ static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 #include <dolphin/mtx.h>
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
+#include "game/MtxTranslationInline.h"
 }
 
 /* fakematch (stand-in classes): the lava falls and the lava lake. Nothing
@@ -183,9 +184,7 @@ void clLavaSplash::Draw() {
         for (b = bursts; b <= &bursts[29]; b++) {
             if (b->visible && b->scale > 0.0f) {
                 PSMTXScale(m, b->size, b->size * b->scale, b->size);
-                m[0][3] = b->pos.x;
-                m[1][3] = b->pos.y;
-                m[2][3] = b->pos.z;
+                Mtx_SetTranslation(m, b->pos);
                 ch.PushTransform(m);
             }
         }
@@ -208,9 +207,7 @@ void clLavaSplash::Draw() {
             if (b->visible) {
                 for (int j = 0; j < 10; j++) {
                     PSMTXScale(m, b->sparks[j].scale, b->sparks[j].scale, b->sparks[j].scale);
-                    m[0][3] = b->sparks[j].pos.x;
-                    m[1][3] = b->sparks[j].pos.y;
-                    m[2][3] = b->sparks[j].pos.z;
+                    Mtx_SetTranslation(m, b->sparks[j].pos);
                     ch.PushTransform(m);
                 }
             }

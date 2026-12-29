@@ -24,6 +24,7 @@
 #include "sysdolphin/baselib/dobj.h"
 #include <dolphin/mtx.h>
 #include "game/FloatStep.h"
+#include "game/MtxTranslationInline.h"
 
 /* Loads the three models (the bubble's display objects start hidden) and
  * gives each child of root a fireball whose points are the translations of
@@ -248,9 +249,7 @@ void clKPBubble::Draw() {
             if (it->drops[i].scale > 0.0f && Cull_SphereVisible(&it->drops[i].pos, 10.0f)) {
                 Mtx m;
                 PSMTXScale(m, it->drops[i].scale, it->drops[i].scale, it->drops[i].scale);
-                m[0][3] = it->drops[i].pos.x;
-                m[1][3] = it->drops[i].pos.y;
-                m[2][3] = it->drops[i].pos.z;
+                Mtx_SetTranslation(m, it->drops[i].pos);
                 ch.PushTransform(m);
             }
         }

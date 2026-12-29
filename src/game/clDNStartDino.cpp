@@ -1245,9 +1245,7 @@ inline void Hinoko::DrawHinoko() {
             for (int i = 0; i < 20; i++) {
                 if (embers[i].active && embers[i].color == c) {
                     PSMTXScale(em, embers[i].scale, embers[i].scale, embers[i].scale);
-                    em[0][3] = embers[i].pos.x;
-                    em[1][3] = embers[i].pos.y;
-                    em[2][3] = embers[i].pos.z;
+                    Mtx_SetTranslation(em, embers[i].pos);
                     model->SetColorAlphaOnly(embers[i].alpha);
                     ch.PushTransform(em);
                 }
@@ -1533,9 +1531,7 @@ void clDNStartDino::Draw() {
         for (int i = 0; i < 20; i++) {
             if (puffs[i].active) {
                 PSMTXScale(m, puffs[i].scale, puffs[i].scale, puffs[i].scale);
-                m[0][3] = puffs[i].pos.x;
-                m[1][3] = puffs[i].pos.y;
-                m[2][3] = puffs[i].pos.z;
+                Mtx_SetTranslation(m, puffs[i].pos);
                 fire->SetColorAlphaOnly(puffs[i].alpha);
                 ch.PushTransform(m);
             }

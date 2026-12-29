@@ -26,6 +26,7 @@
 
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
+#include "game/MtxTranslationInline.h"
 }
 
 /* TU-owned .rodata 0x8036D920: CW addresses it through one hoisted base. */
@@ -140,9 +141,7 @@ void DemoVfx::Draw() {
                 PSMTXMultVec(proj, &pos, &pos);
                 PSMTXScale(m, parts[i].scale, parts[i].scale, parts[i].scale);
                 PSMTXConcat(m, proj, m);
-                m[0][3] = pos.x;
-                m[1][3] = pos.y;
-                m[2][3] = pos.z;
+                Mtx_SetTranslation(m, pos);
                 model->SetColorAlphaOnly(parts[i].alpha);
                 ch.PushTransform(m);
             }

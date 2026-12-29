@@ -227,9 +227,7 @@ static void DrawParticles(Owner *o, float (*view)[4], int &i) {
         if (-1.0f != p->alpha && Cull_SphereVisible(&p->pos, 5.0f)) {
             PSMTXScale(m, p->scale, p->scale, p->scale);
             PSMTXConcat(m, view, m);
-            m[0][3] = p->pos.x;
-            m[1][3] = p->pos.y;
-            m[2][3] = p->pos.z;
+            Mtx_SetTranslation(m, p->pos);
             o->model->SetColorAlphaOnly(p->alpha);
             ch.PushTransform(m);
         }

@@ -618,9 +618,7 @@ void clDNBress::Draw() {
     for (int i = 0; i < 20; i++) {
         if (breath[i].active) {
             PSMTXScale(m, breath[i].scale, breath[i].scale, breath[i].scale);
-            m[0][3] = breath[i].pos.x;
-            m[1][3] = breath[i].pos.y;
-            m[2][3] = breath[i].pos.z;
+            Mtx_SetTranslation(m, breath[i].pos);
             fx->SetColorRGBA(0, breath[i].c[0], breath[i].c[1], breath[i].c[2], breath[i].alpha);
             ch.PushTransform(m);
         }
@@ -631,9 +629,7 @@ void clDNBress::Draw() {
     for (int i = 0; i < 4; i++) {
         if (smoke[i].active == 1) {
             PSMTXScale(m, smoke[i].scale, smoke[i].scale, smoke[i].scale);
-            m[0][3] = smoke[i].pos.x;
-            m[1][3] = smoke[i].pos.y;
-            m[2][3] = smoke[i].pos.z;
+            Mtx_SetTranslation(m, smoke[i].pos);
             fx->SetColorRGBA(0, smoke[i].c[0], smoke[i].c[1], smoke[i].c[2], smoke[i].alpha);
             ch.PushTransform(m);
         }

@@ -38,4 +38,11 @@ static inline void Mtx_GetAxisZ(Vec *out, float m[3][4])
     out->z = m[2][2];
 }
 
-#endif /* GAME_MTXTRANSLATIONINLINE_H */
+/* Puts the matrix at `pos`; the rest of it stays. */
+static inline void Mtx_SetTranslation(float (*m)[4], const Vec &pos) {
+    m[0][3] = pos.x;
+    m[1][3] = pos.y;
+    m[2][3] = pos.z;
+}
+
+ #endif /* GAME_MTXTRANSLATIONINLINE_H */

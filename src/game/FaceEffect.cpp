@@ -44,6 +44,7 @@
 
 #include "game/types/NamCamCapture.h" /* its Draw member leaves three vectors here */
 #include "game/unused_zero.h"
+#include "game/MtxTranslationInline.h"
 static const int kCpuNameRes[30] = {
     RES_CP_FACE_MARIO, RES_CP_FACE_LUIGI, RES_CP_FACE_WARIO, RES_CP_FACE_PEACH, RES_CP_FACE_BOWSER,
     RES_CP_FACE_TOAD, RES_CP_FACE_DK, RES_CP_FACE_YOSHI, RES_CP_FACE_PACMAN, RES_CP_FACE_MSPACMAN,
@@ -633,9 +634,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             v.x = penX;
             v.y = penY;
             PSMTXMultVec(GetCourseScene3D()->GetInvViewMatrix(), &v, &v);
-            s[0][3] = v.x;
-            s[1][3] = v.y;
-            s[2][3] = v.z;
+            Mtx_SetTranslation(s, v);
             s[2][2] = 0.05f;
             s[1][1] = 0.05f;
             s[0][0] = 0.05f;
