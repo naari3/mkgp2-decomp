@@ -116,7 +116,7 @@ extern "C" int CoinSystem_Init(const SpawnRow *table, int kind)
     g_coinSparkAngleIdx = 0;
     g_coinSparkYIdx = 0;
     {
-        RoundResult *progress = RoundResult_GetInstance();
+        clRsInfomation *progress = RoundResult_GetInstance();
         progress->coinGoal = 0;
         progress->coins = 0;
         int count = g_coinRowCount;

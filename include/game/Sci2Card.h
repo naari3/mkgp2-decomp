@@ -3,7 +3,7 @@
 
 /* Sci2Card: the card reader link on SCI2 (game/Sci2Card.cpp). The
  * method names are guesses. */
-/* The UART functions (triforce/amuart.c) as Sci2Port and Sci2Card's inlines
+/* The UART functions (triforce/amuart.c) as clTriforceSci2Device and Sci2Card's inlines
  * call them: triforce/amuart.h takes long and long * (these pass an int *) and
  * does not declare AmUart_Open1. */
 #include "game/types/operator_new.h"
@@ -284,7 +284,7 @@ typedef struct Sci2Card {
     int m_txLen;
     unsigned char *m_rxBuf;
     int m_rxLen;
-    struct Sci2Port *m_port;
+    struct clTriforceSci2Device *m_port;
     int m_retry;
     int m_sendDelay;     /* frames to wait before the next send (0 after SetState) */
     int m_replyTimeout;  /* frames left for the reply (120 after SetState) */

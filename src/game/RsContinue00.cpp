@@ -130,7 +130,7 @@ void clRsContinueTask::Finish() { delete this; }
  * when a coin goes in. Yes with credit plays on; yes without credit shows the
  * coin count (and the first time gives the countdown once more); no closes.
  * When the countdown ends on yes the play is confirmed, on no it closes. In GP
- * a continue makes this round the next one (RoundResult::SetNext) while the
+ * a continue makes this round the next one (clRsInfomation::SetNext) while the
  * card has not reached the cup's last round (the URA rounds count once
  * unlocked). */
 void clRsContinueTask::Select() {
@@ -201,7 +201,7 @@ void clRsContinueTask::Select() {
 confirmed:
     detail->Close();
     g_continueChosen = 1;
-    RoundResult *res = RoundResult_GetInstance();
+    clRsInfomation *res = RoundResult_GetInstance();
     if (g_gameMode == GAMEMODE_GP) {
         int cup = g_cupId;
         bool clear = 0;

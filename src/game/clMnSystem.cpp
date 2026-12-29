@@ -26,7 +26,7 @@
 int g_cardMode;
 
 /* The card mode for the next menu: 2 when another round follows, else 1. */
-inline int RoundResult::SelectCardMode() {
+inline int clRsInfomation::SelectCardMode() {
     int mode = 1;
     if (hasNext) {
         mode = 2;
@@ -38,7 +38,7 @@ clMnSystem::clMnSystem() : task(0), state(MNSYSTEM_ATTRACT) {
     clButtonLamp::GetInstance();
     clButtonLamp::GetInstance()->SetEnabled(1);
     clMnSetting_GetInstance();
-    RoundResult *cfg = RoundResult_GetInstance();
+    clRsInfomation *cfg = RoundResult_GetInstance();
     if (cfg->flagE == 0) {
         g_cardMode = 0;
         g_playConfirmed = 0;

@@ -199,7 +199,7 @@ struct clCSSceneNextRace : clSceneInterface {
     int phase;
     float timer;
     unsigned char cardRw;  /* card reader usable: without it no reward item is picked or shown */
-    int cup, round;  /* the next race (RoundResult) */
+    int cup, round;  /* the next race (clRsInfomation) */
     int course, variant;  /* from CupRoundTable; -1 without the table */
     int item;
     clCSSceneNextRace();

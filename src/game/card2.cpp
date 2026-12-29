@@ -632,7 +632,7 @@ void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
             }
         }
         if (old.cupRank[cc][cup] != cupRank[cc][cup]) {
-            RoundResult *status = RoundResult_GetInstance();
+            clRsInfomation *status = RoundResult_GetInstance();
             status->rankImproved = 1;
             if (cc == CCCLASS_100) {
                 award = 2;
@@ -697,7 +697,7 @@ void PlayerData::MarkCourseCompleted() {
     }
     int row = cc - 1;
     if (completed[row][0][index] == 0) {
-        RoundResult *result = RoundResult_GetInstance();
+        clRsInfomation *result = RoundResult_GetInstance();
         result->firstClear = 1;
         completed[row][0][index] = 1;
     }
@@ -723,7 +723,7 @@ void PlayerData::MarkCourseVisited() {
  * round past the fourth), and sets rankImproved when the rank was lower. */
 void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, unsigned char update) {
     int pending = g_pendingEnding;
-    RoundResult *result = RoundResult_GetInstance();
+    clRsInfomation *result = RoundResult_GetInstance();
     result->ending = pending;
     g_pendingEnding = -1;
     if (update) {
@@ -735,7 +735,7 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, unsigned char
         }
         if (ura == 0) {
             if (CupRank(&old, cc, normalized) < CUPRANK_CLEARED) {
-                RoundResult *p = RoundResult_GetInstance();
+                clRsInfomation *p = RoundResult_GetInstance();
                 p->rankImproved = 1;
             }
             if (self->cupRank[cc][normalized - 1] < CUPRANK_CLEARED) {
@@ -743,7 +743,7 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, unsigned char
             }
         } else {
             if (CupRank(&old, cc, normalized) < CUPRANK_URA_CLEARED) {
-                RoundResult *p = RoundResult_GetInstance();
+                clRsInfomation *p = RoundResult_GetInstance();
                 p->rankImproved = 1;
             }
             if (self->cupRank[cc][normalized - 1] < CUPRANK_URA_CLEARED) {
@@ -1047,7 +1047,7 @@ static const char *const sCupRankTags[3][8] = {
 /* 1 when every cup of one cc class has cupRank 4 or more, that is, its fourth
  * round (round 3) cleared, which opens the class's reverse (URA) rounds:
  * FlowCardCheck then counts the URA stars and shows RES_CARDINFO_URA_STAR,
- * RoundResult passes it on as the ura flag. */
+ * clRsInfomation passes it on as the ura flag. */
 #include "game/PlayerDataProgress.h"
 #include "game/PlayerData_IsUraUnlocked.h"
 

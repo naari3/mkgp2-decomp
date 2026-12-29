@@ -525,7 +525,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     }
     if (cupCleared) {
         coinPanel = new clCSPartsChallenge;
-        RoundResult *info = RoundResult_GetInstance();
+        clRsInfomation *info = RoundResult_GetInstance();
         info->challengeShown = 1;
     }
     if (item != 0 && winnerIsLocal == 1) {

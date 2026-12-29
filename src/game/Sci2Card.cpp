@@ -529,6 +529,6 @@ Sci2Card::Sci2Card()
 
 void Sci2Card::AllocAndOpenSci2()
 {
-    m_port = new Sci2Port(9600, 8, Sci2Port::PARITY_NONE, 1);
+    m_port = new clTriforceSci2Device(9600, 8, clTriforceSci2Device::PARITY_NONE, 1);
     m_port->Open();
 }
