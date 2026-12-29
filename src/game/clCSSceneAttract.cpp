@@ -3365,25 +3365,23 @@ void clCSPartsSales2::Update() {
         float s = 100.0f;
         float rot = 0.0f;
         if (mode == SALES_CUT16) {
-            int t = timer;
-            if (t >= 0 && t <= 40) {
-                rot = 2.0f * GAME_PI / 10.0f * (float)t;
-            } else if (t >= 40 && t <= 58) {
-                rot = DEG_TO_RAD(20.0f) * ((float)t - 40.0f);
+            if (timer >= 0 && timer <= 40) {
+                rot = 2.0f * GAME_PI / 10.0f * (float)timer;
+            } else if (timer >= 40 && timer <= 58) {
+                rot = DEG_TO_RAD(20.0f) * ((float)timer - 40.0f);
             }
             x = 320.0f;
-            if (t >= 0 && t <= 20) {
-                y = -19.9f * (float)t + 586.0f;
-            } else if (t >= 20) {
+            if (timer >= 0 && timer <= 20) {
+                y = -19.9f * (float)timer + 586.0f;
+            } else if (timer >= 20) {
                 y = 188.0f;
             }
         } else if (mode == SALES_CUT17) {
-            int t = timer;
-            if (t >= 0 && t <= 20) {
-                x += -13.3f * (float)t;
-                y = 6.4f * (float)t + 188.0f;
-                s += -3.25f * (float)t;
-            } else if (t >= 20) {
+            if (timer >= 0 && timer <= 20) {
+                x += -13.3f * (float)timer;
+                y = 6.4f * (float)timer + 188.0f;
+                s += -3.25f * (float)timer;
+            } else if (timer >= 20) {
                 x = 54.0f;
                 y = 316.0f;
                 s = 35.0f;
@@ -3599,14 +3597,13 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
         }
         break;
     case SCRIPT_KART: {
-        const RaceKartDescR *k = g_salesKarts;
         for (int i = 0; i < 11; i++) {
-            if (arg == (int)k[i].character) {
+            if (arg == (int)g_salesKarts[i].character) {
                 drivers[i] = new KartDriver;
                 if (drivers[i] != 0) {
-                    drivers[i]->InitModels(0, k[i].character, mtx[i], i, 0, 2);
+                    drivers[i]->InitModels(0, g_salesKarts[i].character, mtx[i], i, 0, 2);
                 }
-                effects[i] = new KartVisual(0, drivers[i], 0.0f, 0.0f, k[i].character, 1, 0.0f);
+                effects[i] = new KartVisual(0, drivers[i], 0.0f, 0.0f, g_salesKarts[i].character, 1, 0.0f);
                 effects[i]->ResetTireStrength(0.0f, 1.0f);
                 if (i == 0) {
                     g_playerRenderObj = drivers[i];
@@ -4141,8 +4138,7 @@ void clCSSceneAttract::Update() {
         } while (g_attractStatusEntries[index].kind == ATTRACT_TITLE_C);
     }
     if (scene == 0) {
-        const AttractStep *table = g_attractStatusEntries;
-        kind = table[index].kind;
+        kind = g_attractStatusEntries[index].kind;
         switch (kind) {
         case ATTRACT_NINTENDO:
             loopCount++;
@@ -4169,7 +4165,7 @@ void clCSSceneAttract::Update() {
             scene = clCSPartsExplain_Create();
             break;
         case ATTRACT_RANKING:
-            if (table[index].arg == 1 && course != 0 && course != 3) {
+            if (g_attractStatusEntries[index].arg == 1 && course != 0 && course != 3) {
                 if (course > 3) {
                     course = 0;
                 } else {
@@ -4183,7 +4179,7 @@ void clCSSceneAttract::Update() {
             }
             break;
         case ATTRACT_TITLE: {
-            int arg = table[index].arg;
+            int arg = g_attractStatusEntries[index].arg;
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
             scene = new clCSPartsTitle(arg, 1);
@@ -4191,7 +4187,7 @@ void clCSSceneAttract::Update() {
             break;
         }
         case ATTRACT_TITLE_C: {
-            int arg = table[index].arg;
+            int arg = g_attractStatusEntries[index].arg;
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
             scene = new clCSPartsTitle(arg, 0);

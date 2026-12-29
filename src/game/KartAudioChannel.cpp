@@ -396,9 +396,8 @@ void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
         SoundMgr_Stop(surfaceSE | SE_CHANNEL(channel));
     }
     surfaceSE = kSurfaceSeTable[idx].se;
-    int se = surfaceSE;
-    if (se >= 0) {
-        PlaySE(se);
+    if (surfaceSE >= 0) {
+        PlaySE(surfaceSE);
     }
 }
 

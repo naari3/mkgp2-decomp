@@ -675,28 +675,26 @@ int clNormal3D::SetAnimSpeed(float speed) {
 }
 
 float (*clNormal3D::GetJObjLocalMatrix())[4] {
-    HSD_JObj *jobj = root;
 
-    if (jobj == 0) {
+    if (root == 0) {
         return 0;
     }
     if (mtx != 0) {
         return mtx;
     }
-    return HSD_JObjGetMtxPtr(jobj);
+    return HSD_JObjGetMtxPtr(root);
 }
 
 int clNormal3D::GetJObjPositionVec(Vec *position)
 {
-    HSD_JObj *jobj = root;
 
-    if (jobj == 0) {
+    if (root == 0) {
         return 0;
     }
     if (mtx != 0) {
         HSD_MtxGetTranslate(mtx, &position->x);
     } else {
-        HSD_JObjGetTranslation(jobj, position);
+        HSD_JObjGetTranslation(root, position);
     }
     return 1;
 }
@@ -707,138 +705,124 @@ void clNormal3D::SetEnabled(unsigned char value)
 }
 
 float clNormal3D::GetJObjRotationX() {
-    HSD_JObj *jobj = root;
 
-    if (jobj == 0) {
+    if (root == 0) {
         return 0.0f;
     }
-    return HSD_JObjGetRotationX(jobj);
+    return HSD_JObjGetRotationX(root);
 }
 
 float clNormal3D::GetJObjRotationY()
 {
-    HSD_JObj *jobj = root;
 
-    if (jobj == 0) {
+    if (root == 0) {
         return 0.0f;
     }
-    return HSD_JObjGetRotationY(jobj);
+    return HSD_JObjGetRotationY(root);
 }
 
 float clNormal3D::GetJObjRotationZ() {
-    HSD_JObj *jobj = root;
 
-    if (jobj == 0) {
+    if (root == 0) {
         return 0.0f;
     }
-    return HSD_JObjGetRotationZ(jobj);
+    return HSD_JObjGetRotationZ(root);
 }
 
 void clNormal3D::SetJObjPositionVec(const Vec *position)
 {
-    HSD_JObj *jobj = root;
 
-    if (jobj != 0) {
-        HSD_JObjSetTranslate(jobj, position);
+    if (root != 0) {
+        HSD_JObjSetTranslate(root, position);
     }
 }
 
 void clNormal3D::SetJObjPositionXYZ(float x, float y, float z)
 {
-    HSD_JObj *jobj = root;
 
-    if (jobj != 0) {
+    if (root != 0) {
         Vec translate;
         translate.x = x;
         translate.y = y;
         translate.z = z;
-        HSD_JObjSetTranslate(jobj, &translate);
+        HSD_JObjSetTranslate(root, &translate);
     }
 }
 
 void clNormal3D::SetJObjPositionX(float position) {
-    HSD_JObj *jobj = root;
 
-    if (jobj != 0) {
-        HSD_JObjSetTranslateX(jobj, position);
+    if (root != 0) {
+        HSD_JObjSetTranslateX(root, position);
     }
 }
 
 void clNormal3D::SetJObjPositionY(float position) {
-    HSD_JObj *jobj = root;
 
-    if (jobj != 0) {
-        HSD_JObjSetTranslateY(jobj, position);
+    if (root != 0) {
+        HSD_JObjSetTranslateY(root, position);
     }
 }
 
 void clNormal3D::SetJObjPositionZ(float value) {
-    HSD_JObj *jobj = root;
 
-    if (jobj != 0) {
-        HSD_JObjSetTranslateZ(jobj, value);
+    if (root != 0) {
+        HSD_JObjSetTranslateZ(root, value);
     }
 }
 
 void clNormal3D::SetJObjScaleVec(float *scale) {
-    HSD_JObj *jobj = root;
 
-    if (jobj != 0) {
-        HSD_JObjSetScale(jobj, (const Vec *)scale);
+    if (root != 0) {
+        HSD_JObjSetScale(root, (const Vec *)scale);
     }
 }
 
 void clNormal3D::SetJObjScaleXYZ(float x, float y, float z)
 {
-    HSD_JObj *jobj = root;
 
-    if (jobj != 0) {
+    if (root != 0) {
         Vec scale;
         scale.x = x;
         scale.y = y;
         scale.z = z;
-        HSD_JObjSetScale(jobj, &scale);
+        HSD_JObjSetScale(root, &scale);
     }
 }
 
 void clNormal3D::SetJObjRotationX(float rotation)
 {
-    HSD_JObj *jobj = root;
 
-    if (jobj != 0) {
-        HSD_JObjSetRotationX(jobj, rotation);
+    if (root != 0) {
+        HSD_JObjSetRotationX(root, rotation);
     }
 }
 
 void clNormal3D::SetJObjRotationY(float rotation)
 {
-    HSD_JObj *jobj = root;
 
-    if (jobj != 0) {
-        HSD_JObjSetRotationY(jobj, rotation);
+    if (root != 0) {
+        HSD_JObjSetRotationY(root, rotation);
     }
 }
 
 void clNormal3D::SetJObjRotationZ(float rotation)
 {
-    HSD_JObj *jobj = root;
 
-    if (jobj != 0) {
-        HSD_JObjSetRotationZ(jobj, rotation);
+    if (root != 0) {
+        HSD_JObjSetRotationZ(root, rotation);
     }
 }
 
 void clNormal3D::SetRotationQuat(float x, float y, float z)
 {
-    HSD_JObj *jobj = root;
 
-    if (jobj != 0) {
+    if (root != 0) {
         Quat quat = { 0.0f, 0.0f, 0.0f, 0.0f };
 
         quat.x = x;
         quat.y = y;
         quat.z = z;
-        HSD_JObjSetRotation(jobj, &quat);
+        HSD_JObjSetRotation(root, &quat);
     }
 }
 

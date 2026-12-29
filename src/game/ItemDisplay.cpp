@@ -53,9 +53,8 @@ void ItemDisplay::Update() {
     case STATE_CLOSE:
         if (!sprite->IsPlaying()) {
             state = STATE_IDLE;
-            int item = pendingItemId;
-            if (item >= 0) {
-                Start(item);
+            if (pendingItemId >= 0) {
+                Start(pendingItemId);
             } else {
                 sprite->Release();
             }

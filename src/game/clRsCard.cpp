@@ -359,13 +359,11 @@ void clRsCard::Initial() {
     if (!Sci2Card_IsCardInReader()) {
         if (CardRwOff_Get()) {
             state = STATE_NOTICE;
-            int duration = g_cardFadeFrames;
-            fader->Set(0, duration, duration);
+            fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
             message->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
         } else if (Sci2Card_IsDispenserEmpty()) {
             state = STATE_NOTICE;
-            int duration = g_cardFadeFrames;
-            fader->Set(0, duration, duration);
+            fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
             message->SetLayout(FLOWMSG_NO_NEW_CARDS);
         } else {
             g_cardMenuStep = 5;

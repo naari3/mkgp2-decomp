@@ -94,11 +94,10 @@ void clMnSystem::Update() {
         SINGLETON_INSTANCE(teSingleton<clMenuInput>::ms_instance)->ProcessInput();
     }
     if (task == 0) {
-        int st = state;
-        if (st == MNSYSTEM_DONE) {
+        if (state == MNSYSTEM_DONE) {
             done = true;
-        } else if (st != MNSYSTEM_EJECT) {
-            StartTask(st);
+        } else if (state != MNSYSTEM_EJECT) {
+            StartTask(state);
         }
     }
     if (task != 0) {

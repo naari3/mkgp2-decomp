@@ -129,15 +129,14 @@ static inline void LoadTireSpriteResources() {
 
 /* The quad's four corners in one colour, the texture moved by (u, v). */
 inline void TireSprite::DrawVertices(unsigned int color, float u, float v) {
-    const Vec2 *uv = kEnemyFaceUVs;
     for (int i = 0; i < 4; ++i) {
         GXPosition3f32(vx[i], vy[i], vz[i]);
         GXColor1u32(color);
         /* Both texture stages get the same coordinates. */
-        GXTexCoord1f32(u + uv[i].x);
-        GXTexCoord1f32(v + uv[i].y);
-        GXTexCoord1f32(u + uv[i].x);
-        GXTexCoord1f32(v + uv[i].y);
+        GXTexCoord1f32(u + kEnemyFaceUVs[i].x);
+        GXTexCoord1f32(v + kEnemyFaceUVs[i].y);
+        GXTexCoord1f32(u + kEnemyFaceUVs[i].x);
+        GXTexCoord1f32(v + kEnemyFaceUVs[i].y);
     }
 }
 

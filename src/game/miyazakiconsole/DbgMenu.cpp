@@ -86,9 +86,8 @@ extern "C" void DbgMenu_Update(void) {
                 unsigned int sel = g_dbgMenuPopup->cursor;
                 delete g_dbgMenuPopup;
                 g_dbgMenuPopup = 0;
-                Menu *m = g_dbgMenuTop;
-                if (m->callback != 0) {
-                    m->callback(DBGMENU_MSG_POPUP, m->user, m->cursor, 1, sel);
+                if (g_dbgMenuTop->callback != 0) {
+                    g_dbgMenuTop->callback(DBGMENU_MSG_POPUP, g_dbgMenuTop->user, g_dbgMenuTop->cursor, 1, sel);
                 }
                 break;
             }
@@ -101,15 +100,13 @@ extern "C" void DbgMenu_Update(void) {
         }
         unsigned int key = g_dbgMenuTop->ReadInput();
         if (key != 0) {
-            Menu *m = g_dbgMenuTop;
-            if (m->callback != 0) {
-                m->callback(DBGMENU_MSG_KEY, m->user, m->cursor, 1, key);
+            if (g_dbgMenuTop->callback != 0) {
+                g_dbgMenuTop->callback(DBGMENU_MSG_KEY, g_dbgMenuTop->user, g_dbgMenuTop->cursor, 1, key);
             }
         }
     }
-    Menu *m = g_dbgMenuTop;
-    if (m->callback != 0) {
-        m->callback(DBGMENU_MSG_UPDATE, m->user, m->cursor, 1, 0);
+    if (g_dbgMenuTop->callback != 0) {
+        g_dbgMenuTop->callback(DBGMENU_MSG_UPDATE, g_dbgMenuTop->user, g_dbgMenuTop->cursor, 1, 0);
     }
 }
 

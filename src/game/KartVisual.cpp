@@ -62,11 +62,10 @@ inline void KartVisual::SetVisualState(int r, int restart) {
 /* KartVisual::SetPrimaryItemVisual's steps, as inlined at the end of
  * KartVisual::ClearItemVisual (the self-call there passes no eq). */
 inline void KartVisual::ReapplyCompact(int item, int restart) {
-    int prev = primaryItem;
-    unsigned char same = item == prev;
+    unsigned char same = item == primaryItem;
 
-    if (prev != -1) {
-        ClearItemVisual(prev);
+    if (primaryItem != -1) {
+        ClearItemVisual(primaryItem);
     }
     primaryItem = item;
     int r = 0;
@@ -131,12 +130,11 @@ void KartVisual::TriggerShadowArea() {
  * invisible mushrooms', in the secondary state). restart 1 starts the
  * state's frame count again. */
 void KartVisual::SetPrimaryItemVisual(int item, int restart) {
-    int prev = primaryItem;
-    ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
+    ItemVisualChange change = item == primaryItem ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
 
-    if (prev != -1) {
-        ClearItemVisual(prev);
+    if (primaryItem != -1) {
+        ClearItemVisual(primaryItem);
     }
     primaryItem = item;
     int r = 0;
@@ -198,11 +196,10 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
  * the kart, the tornado fades its model for 60 frames. A hit without a visual
  * state gives 30 frames of the damage blink instead. */
 void KartVisual::SetSecondaryItemVisual(int item, int restart) {
-    int prev = secondaryItem;
-    ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
+    ItemVisualChange change = item == secondaryItem ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
-    if (prev != -1) {
-        ClearItemVisual(prev);
+    if (secondaryItem != -1) {
+        ClearItemVisual(secondaryItem);
     }
     secondaryItem = item;
     int r = 0;
@@ -406,9 +403,8 @@ void KartVisual::ClearItemVisual(int item) {
     } else {
         secondaryItem = -1;
     }
-    int prev = primaryItem;
-    if (prev != -1) {
-        ReapplyCompact(prev, 1);
+    if (primaryItem != -1) {
+        ReapplyCompact(primaryItem, 1);
     } else if (secondaryItem != -1) {
         SetSecondaryItemVisual(secondaryItem, 1);
     }

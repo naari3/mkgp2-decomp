@@ -907,16 +907,14 @@ void ItemSelectState::Update() {
             ApplyFade(fade);
         }
         if (phaseFrames < 25) {
-            const float *ys = choiceY;
             for (row = 0; row < 6; ++row) {
-                float y = ys[row];
-                const float *xs = choiceX;
+                float y = choiceY[row];
                 for (i = 0; i < 11; ++i) {
                     int offset = 8 - (phaseFrames - (row + i));
                     if (offset > 8) offset = 8;
                     if (offset < 0) offset = 0;
                     SpriteHandle_SetPos(itemSprites[row * 11 + i],
-                        SlideX(offset, xs[i]), y);
+                        SlideX(offset, choiceX[i]), y);
                 }
             }
         }
@@ -946,10 +944,9 @@ void ItemSelectState::Update() {
         break;
     case ItemSelectState::PHASE_PICK: {
         if (input->held == MENUCMD_DECIDE) {
-            RefillChoice *choice = refill;
-            if (choice->selected == 0 && choice->done == 1) {
-                i = choice->GetColumn();
-                row = choice->row;
+            if (refill->selected == 0 && refill->done == 1) {
+                i = refill->GetColumn();
+                row = refill->row;
                 slots[slotIndex].col = i;
                 slots[slotIndex].row = row;
                 slots[slotIndex].item = GridItem(g_itemGridIds, i, row);
@@ -1052,12 +1049,10 @@ void ItemSelectState::InitSprites() {
 void ItemSelectState::FillRemainingSlots() {
     PlayerData *playerData = &g_playerData;
     while (slotIndex < 3) {
-        int slot = slotIndex;
         RefillChoice *pending = GetRefillChoice();
-        pending->CompletePending(slot);
-        const RefillChoice *choice = refill;
+        pending->CompletePending(slotIndex);
         int row, item;
-        int column = RecordRefill(playerData, choice, row, item);
+        int column = RecordRefill(playerData, refill, row, item);
         groups[slotIndex + 3]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
         (groups[slotIndex + 3]->sprite)->SetPos(choiceX[column], choiceY[row]);
         SpriteHandle_SetActiveFlag(itemSprites[row * 11 + column], 0);

@@ -215,15 +215,14 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
     ray.delta.z -= ((Vec *)from)->z;
 
     float minX, minZ;
-    float maxZ = endZ;
-    SortBounds(startZ, minZ, maxZ);
+    SortBounds(startZ, minZ, endZ);
     float firstX = ray.End(0).x;
     float maxX = ray.End(1).x;
     SortBounds(firstX, minX, maxX);
 
     FaceRayBounds bounds;
     bounds.minZ = minZ;
-    bounds.maxZ = maxZ;
+    bounds.maxZ = endZ;
     bounds.minX = minX;
     bounds.maxX = maxX;
     SpecialFaceNative **p = faces.begin();

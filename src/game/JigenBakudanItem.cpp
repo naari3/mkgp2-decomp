@@ -164,30 +164,31 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
         ones = seconds % 10;
         tens = seconds / 10;
         for (childIndex = 0; childIndex < 2; ++childIndex) {
-            int i = childIndex;
-            if (context->children[i]) {
+            if (context->children[childIndex]) {
                 if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL) {
-                    if (i == 0) JointByName_GetMatrix4x4Transposed(jointMatrix, &item->sprite, "bom_small2_right_time_joint");
+                    if (childIndex == 0) JointByName_GetMatrix4x4Transposed(
+                        jointMatrix, &item->sprite, "bom_small2_right_time_joint");
                     else JointByName_GetMatrix4x4Transposed(jointMatrix, &item->sprite, "bom_small2_left_time_joint");
                 } else {
-                    if (i == 0) JointByName_GetMatrix4x4Transposed(jointMatrix, &item->sprite, "item_right_time_joint");
+                    if (childIndex == 0) JointByName_GetMatrix4x4Transposed(
+                        jointMatrix, &item->sprite, "item_right_time_joint");
                     else JointByName_GetMatrix4x4Transposed(jointMatrix, &item->sprite, "item_left_time_joint");
                 }
                 Matrix4_Identity(rotationMatrix);
                 Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), rotationMatrix, rotationMatrix);
                 Matrix4_Multiply(jointMatrix, rotationMatrix, jointMatrix);
-                context->children[i]->sprite.SetMatrix(jointMatrix);
+                context->children[childIndex]->sprite.SetMatrix(jointMatrix);
                 unsigned int digit = ones;
-                if (i != 0) digit = tens;
-                if (context->children[i]->sprite.anim != digit) {
-                    context->children[i]->sprite.SetAnim(digit);
-                    if (i == 0) SoundMgr_PlaySE_Positional(SE_TIME_BOMB_COUNT, item->position);
+                if (childIndex != 0) digit = tens;
+                if (context->children[childIndex]->sprite.anim != digit) {
+                    context->children[childIndex]->sprite.SetAnim(digit);
+                    if (childIndex == 0) SoundMgr_PlaySE_Positional(SE_TIME_BOMB_COUNT, item->position);
                 }
-                Vec3_Copy(&context->children[i]->position, &item->position);
-                context->children[i]->scale = item->scale;
-                context->children[i]->sprite.alpha = item->sprite.alpha;
-                context->children[i]->sprite.animated = item->sprite.animated;
-                context->children[i]->sprite.TickAnim();
+                Vec3_Copy(&context->children[childIndex]->position, &item->position);
+                context->children[childIndex]->scale = item->scale;
+                context->children[childIndex]->sprite.alpha = item->sprite.alpha;
+                context->children[childIndex]->sprite.animated = item->sprite.animated;
+                context->children[childIndex]->sprite.TickAnim();
             }
         }
         if (context->effect) {

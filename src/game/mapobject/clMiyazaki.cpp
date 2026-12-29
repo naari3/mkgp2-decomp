@@ -383,15 +383,14 @@ static inline bool ListStreamFiles(Menu *&m) {
     if (DVDOpenDir("/", &dir) != 1) return true;
     while (DVDReadDir(&dir, &entry) != 0) {
         if (entry.isDir == 0) {
-            int filter = g_miyazakiViewerFilter;
-            if (filter != 0) {
-                if (filter <= 26) {
-                    signed char upper = (signed char)(filter + ('A' - 1));
-                    signed char lower = (signed char)(filter + ('a' - 1));
+            if (g_miyazakiViewerFilter != 0) {
+                if (g_miyazakiViewerFilter <= 26) {
+                    signed char upper = (signed char)(g_miyazakiViewerFilter + ('A' - 1));
+                    signed char lower = (signed char)(g_miyazakiViewerFilter + ('a' - 1));
                     signed char first = entry.name[0];
                     if (first != upper && first != lower) continue;
-                } else if (filter <= 36) {
-                    if (entry.name[0] != (signed char)(filter + ('0' - 27))) continue;
+                } else if (g_miyazakiViewerFilter <= 36) {
+                    if (entry.name[0] != (signed char)(g_miyazakiViewerFilter + ('0' - 27))) continue;
                 }
             }
             if (strstr(entry.name, ".dat") != 0) m->AddItem(entry.name);
@@ -578,22 +577,19 @@ static inline void SoundMenuDraw() {
     DbgConsole_Printf(g_dbgMenuX + 15, g_dbgMenuY + 5, "+--------------------+");
     DbgConsole_Printf(g_dbgMenuX + 16, g_dbgMenuY + 3, " Volume:%d", g_miyazakiSoundVolume);
     DbgConsole_Printf(g_dbgMenuX + 16, g_dbgMenuY + 4, " Pitch :%d", g_miyazakiSoundPitch);
-    int line = g_miyazakiSoundParamLine;
     int y = g_dbgMenuY;
     int x = g_dbgMenuX;
-    DbgConsole_Printf(x + 16, line + (y + 3), ">");
+    DbgConsole_Printf(x + 16, g_miyazakiSoundParamLine + (y + 3), ">");
     {
-        Menu *m = g_dbgMenuTop;
         int x = g_dbgMenuX;
         int y = g_dbgMenuY;
-        int bottom = MenuBottom(m);
+        int bottom = MenuBottom(g_dbgMenuTop);
         DbgConsole_Printf(x, y + bottom, "Accel  : Play");
     }
     {
-        Menu *m = g_dbgMenuTop;
         int x = g_dbgMenuX;
         int y = g_dbgMenuY;
-        int bottom = MenuBottom(m);
+        int bottom = MenuBottom(g_dbgMenuTop);
         DbgConsole_Printf(x, y + bottom + 1, "Handle : Change Parameter");
     }
 }
@@ -1070,14 +1066,13 @@ static inline void MapDebugListFiles() {
     if (DVDOpenDir("/", &dir) != 1) return;
     while (DVDReadDir(&dir, &entry)) {
         if (entry.isDir == 0) {
-            int filter = g_miyazakiViewerFilter;
-            if (filter != 0) {
-                if (filter <= 26) {
-                    char upper = 'A' - 1 + filter;
-                    char lower = 'a' - 1 + filter;
+            if (g_miyazakiViewerFilter != 0) {
+                if (g_miyazakiViewerFilter <= 26) {
+                    char upper = 'A' - 1 + g_miyazakiViewerFilter;
+                    char lower = 'a' - 1 + g_miyazakiViewerFilter;
                     if (entry.name[0] != upper && entry.name[0] != lower) continue;
-                } else if (filter <= 36) {
-                    char digit = '0' - 27 + filter;
+                } else if (g_miyazakiViewerFilter <= 36) {
+                    char digit = '0' - 27 + g_miyazakiViewerFilter;
                     if (entry.name[0] != digit) continue;
                 }
             }
@@ -1096,14 +1091,13 @@ static inline unsigned char MapDebugFindFile(char *dst, unsigned int index) {
     if (DVDOpenDir("/", &dir) != 1) return 0;
     while (DVDReadDir(&dir, &entry)) {
         if (entry.isDir == 0) {
-            int filter = g_miyazakiViewerFilter;
-            if (filter != 0) {
-                if (filter <= 26) {
-                    char upper = 'A' - 1 + filter;
-                    char lower = 'a' - 1 + filter;
+            if (g_miyazakiViewerFilter != 0) {
+                if (g_miyazakiViewerFilter <= 26) {
+                    char upper = 'A' - 1 + g_miyazakiViewerFilter;
+                    char lower = 'a' - 1 + g_miyazakiViewerFilter;
                     if (entry.name[0] != upper && entry.name[0] != lower) continue;
-                } else if (filter <= 36) {
-                    char digit = '0' - 27 + filter;
+                } else if (g_miyazakiViewerFilter <= 36) {
+                    char digit = '0' - 27 + g_miyazakiViewerFilter;
                     if (entry.name[0] != digit) continue;
                 }
             }

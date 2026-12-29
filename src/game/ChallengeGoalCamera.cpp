@@ -11,9 +11,8 @@
 /* Creates the challenge goal camera scene and starts its camera animation. */
 ChallengeGoalCamera::ChallengeGoalCamera() {
     scene = new clACamera("cam_challenge_goal.dat", -1.0f, 0.0f);
-    clACamera *s = scene;
-    if (s != 0) {
-        s->Start(0.0f, 1.0f);
+    if (scene != 0) {
+        scene->Start(0.0f, 1.0f);
     }
     t = 0.0f;
 }

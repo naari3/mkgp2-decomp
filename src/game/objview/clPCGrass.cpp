@@ -108,9 +108,8 @@ void clPCGrass::Update() {
         return;
     }
     angle += 1.0f;
-    float a = angle;
-    if (a >= 60.0f) {
-        angle = a - 60.0f;
+    if (angle >= 60.0f) {
+        angle = angle - 60.0f;
     }
     float odd = 0.3f * AbsValue<float>(LUT_Sin12Bit(3.0f * angle)) + 1.0f;
     float even = 0.3f * AbsValue<float>(LUT_CosineDeg(3.0f * angle)) + 1.0f;

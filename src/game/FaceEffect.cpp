@@ -454,10 +454,9 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
 /* The face panel's frame: this cabinet's player gets the animated item
  * effects (UpdateSpecial), other karts the sprites and a still mark. */
 void clFaceEffect::Update(unsigned char draw) {
-    KartDriver *k = kart;
-    float px = scale * kIconOffset[k->chara].x + x;
-    float py = scale * kIconOffset[k->chara].y + y;
-    if (k->localPlayer == 1) {
+    float px = scale * kIconOffset[kart->chara].x + x;
+    float py = scale * kIconOffset[kart->chara].y + y;
+    if (kart->localPlayer == 1) {
         UpdateSpecial(draw, px, py);
     } else {
         UpdateSprites(draw, px, py);
@@ -659,9 +658,8 @@ void clFaceEffect::Hide() { state = STATE_RESET; }
 
 /* Whether no mark is coming or going (reset, idle or shown). */
 bool clFaceEffect::IsIdle() {
-    int s = state;
     bool r = false;
-    if (s == STATE_RESET || s == STATE_IDLE || s == STATE_SHOWN) {
+    if (state == STATE_RESET || state == STATE_IDLE || state == STATE_SHOWN) {
         r = true;
     }
     return r;

@@ -83,10 +83,9 @@ int SpriteAnimData_Preload(SpriteAnimData *d) {
         return 0;
     }
     for (int i = 0; d->params[i] != -1; i++) {
-        int n = g_spriteSystemInited;
         unsigned char isNew = 1;
-        if (n != -1) {
-            for (int j = 0; j < n; j++) {
+        if (g_spriteSystemInited != -1) {
+            for (int j = 0; j < g_spriteSystemInited; j++) {
                 if (g_spritePreloadIds[j] == d->params[i]) {
                     isNew = 0;
                     break;
@@ -94,8 +93,8 @@ int SpriteAnimData_Preload(SpriteAnimData *d) {
             }
         }
         if (isNew) {
-            if (n != -1) {
-                g_spritePreloadIds[n] = d->params[i];
+            if (g_spriteSystemInited != -1) {
+                g_spritePreloadIds[g_spriteSystemInited] = d->params[i];
                 g_spriteSystemInited++;
             }
             PreloadResource(d->params[i]);

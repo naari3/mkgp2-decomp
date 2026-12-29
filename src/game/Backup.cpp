@@ -282,8 +282,7 @@ int Backup_ClearBookkeeping(void)
  * current course's best-time list and, for a top-10 time, its name record. */
 extern "C" int TaRecord_InsertResult(wchar *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time)
 {
-    int cc = g_ccClass;
-    int cls = cc - 1;
+    int cls = g_ccClass - 1;
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;
@@ -292,7 +291,7 @@ extern "C" int TaRecord_InsertResult(wchar *name, unsigned char title, unsigned 
     float *times;
 
     g_taLastInsertedRank = -1;
-    if (cc == CCCLASS_50) return -1;
+    if (g_ccClass == CCCLASS_50) return -1;
     if (cls < 0 || cls >= 2) return -1;
     if (cup < 0 || cup >= CUP_MR_CHALLENGE) return -1;
     if (longRound < 0 || longRound >= 2) return -1;
@@ -338,11 +337,10 @@ int TaRecord_GetLastInsertedRank(void) {
 }
 
 float TaRecord_GetTime_Current(int index) {
-    int cc = g_ccClass;
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;
-    return TaRecord_GetTime_Indexed(index, cc, cup, longRound, reverse);
+    return TaRecord_GetTime_Indexed(index, g_ccClass, cup, longRound, reverse);
 }
 
 float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int reverse) {
@@ -356,11 +354,10 @@ float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int re
 }
 
 TaEntry *TaRecord_GetEntry_Current(int index) {
-    int cc = g_ccClass;
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;
-    return TaRecord_GetEntry_Indexed(index, cc, cup, longRound, reverse);
+    return TaRecord_GetEntry_Indexed(index, g_ccClass, cup, longRound, reverse);
 }
 
 TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse) {

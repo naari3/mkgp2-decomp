@@ -1314,8 +1314,6 @@ void PompInkDrip_Render(void *arg) {
         float w = self->work.animations[1]->GetTotalValue();
         sx *= 0.04f;
         sy *= 0.04f;
-        float scaleX = sx;
-        float scaleY = sy;
         w *= self->work.fade.level;
         wrap->SetColor(1.0f, 1.0f, 1.0f, w);
         for (int i = 0; i < 2; i++) {
@@ -1326,7 +1324,7 @@ void PompInkDrip_Render(void *arg) {
             Camera_GetBillboardAngles(&pitch, &yaw);
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotY(yaws[i], m, m);
-            Mtx44_Scale_PerAxis(m, m, scaleX, scaleY, 1.0f);
+            Mtx44_Scale_PerAxis(m, m, sx, sy, 1.0f);
             Matrix4_PreMultiplyRotX(pitch, m, m);
             Matrix4_PreMultiplyRotY(yaw, m, m);
             Mtx44_Translate(m, m, pos);

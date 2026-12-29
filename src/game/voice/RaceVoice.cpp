@@ -1453,7 +1453,6 @@ int VoiceSystem_Init(void) {
     }
     ResetVoiceQueue();
     OSTime now = OSGetTime();
-    int cup = g_cupId;
     g_voiceStreamStartTime = 0;
     g_voiceStreamLastPollTime = 0;
     g_goalFanfareVariant = 0;
@@ -1514,16 +1513,16 @@ int VoiceSystem_Init(void) {
     g_voiceTickCounter = (int)now;
     g_voiceSoundOptionLevel = (float)(g_backupData.sound.soundOption * 2);
     g_voiceCupLongRoundTable = 0;
-    if (cup == CUP_DK && g_longRoundFlag == 1) {
+    if (g_cupId == CUP_DK && g_longRoundFlag == 1) {
         g_voiceCupLongRoundTable = g_voiceLinesCup2Long;
     }
-    if (cup == CUP_PC && g_longRoundFlag == 1) {
+    if (g_cupId == CUP_PC && g_longRoundFlag == 1) {
         g_voiceCupLongRoundTable = g_voiceLinesCup4Long;
     }
-    if (cup == CUP_KP && g_longRoundFlag == 1) {
+    if (g_cupId == CUP_KP && g_longRoundFlag == 1) {
         g_voiceCupLongRoundTable = g_voiceLinesCup5Long;
     }
-    if (cup == CUP_RB && g_longRoundFlag == 1) {
+    if (g_cupId == CUP_RB && g_longRoundFlag == 1) {
         g_voiceCupLongRoundTable = g_voiceLinesCup6Long;
     }
     for (int i = 0; i < 8; i++) {
@@ -2602,11 +2601,10 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
         if (g_raceEntryArray[g_itemCallAttacker].participant ||
             g_raceEntryArray[g_itemCallTarget].participant) {
             VoiceItemMap *maps = g_voiceItemMap;
-            int item_p34x = voice;
-            if (ItemVoice(item_p34x, 0) != -1) {
+            if (ItemVoice(voice, 0) != -1) {
                 if (VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
                                     VOICE_PRIORITY_HIT, 1, 1)) {
-                    VoiceQueue_Push(ItemVoiceWalk(maps, item_p34x, 0), VOICE_PRIORITY_HIT, 1, 1);
+                    VoiceQueue_Push(ItemVoiceWalk(maps, voice, 0), VOICE_PRIORITY_HIT, 1, 1);
                     if ((g_voiceTickCounter & 1) == 0) {
                         VoiceQueue_Push(VOICE_LIVE_Z097, VOICE_PRIORITY_HIT, 1, 1);
                     } else {
@@ -2626,11 +2624,10 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
         if (g_raceEntryArray[g_itemCallAttacker].participant ||
             g_raceEntryArray[g_itemCallTarget].participant) {
             VoiceItemMap *maps = g_voiceItemMap;
-            int item_p34x = voice;
-            if (ItemVoice(item_p34x, 0) != -1) {
+            if (ItemVoice(voice, 0) != -1) {
                 if (VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
                                     VOICE_PRIORITY_CHILD_HIT, 1, 1)) {
-                    VoiceQueue_Push(ItemVoiceWalk(maps, item_p34x, 0), VOICE_PRIORITY_CHILD_HIT, 1, 1);
+                    VoiceQueue_Push(ItemVoiceWalk(maps, voice, 0), VOICE_PRIORITY_CHILD_HIT, 1, 1);
                     if ((g_voiceTickCounter & 1) == 0) {
                         VoiceQueue_Push(VOICE_LIVE_Z125, VOICE_PRIORITY_CHILD_HIT, 1, 1);
                     } else {
@@ -3137,33 +3134,32 @@ void RaceVoice_PushGpCourseIntro(void) {
 /* The same for a versus race, the course line picked by
  * g_courseVariantIdx. */
 void RaceVoice_PushVsCourseIntro(void) {
-    int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int variant = g_courseVariantIdx;
-    if (cup == CUP_MR) {
+    if (g_cupId == CUP_MR) {
         VoiceQueue_Push(VOICE_LIVE_B01 + longRound * 3 + variant % 3, VOICE_PRIORITY_ANY_TIME, 0, 1);
     }
-    if (cup == CUP_DK) {
+    if (g_cupId == CUP_DK) {
         VoiceQueue_Push(VOICE_LIVE_B07 + longRound * 3 + variant % 3, VOICE_PRIORITY_ANY_TIME, 0, 1);
     }
-    if (cup == CUP_WC) {
+    if (g_cupId == CUP_WC) {
         VoiceQueue_Push(VOICE_LIVE_B13 + longRound * 3 + variant % 3, VOICE_PRIORITY_ANY_TIME, 0, 1);
     }
-    if (cup == CUP_PC) {
+    if (g_cupId == CUP_PC) {
         VoiceQueue_Push(VOICE_LIVE_B19 + longRound * 2 + variant % 2, VOICE_PRIORITY_ANY_TIME, 0, 1);
     }
-    if (cup == CUP_KP) {
+    if (g_cupId == CUP_KP) {
         VoiceQueue_Push(VOICE_LIVE_B23 + longRound * 2 + variant % 2, VOICE_PRIORITY_ANY_TIME, 0, 1);
     }
-    if (cup == CUP_RB) {
+    if (g_cupId == CUP_RB) {
         int voice = CourseVoiceId(VOICE_LIVE_B28, longRound);
         VoiceQueue_Push(voice, VOICE_PRIORITY_ANY_TIME, 0, 1);
     }
-    if (cup == CUP_YI) {
+    if (g_cupId == CUP_YI) {
         int voice = CourseVoiceId(VOICE_LIVE_B31, longRound);
         VoiceQueue_Push(voice, VOICE_PRIORITY_ANY_TIME, 0, 1);
     }
-    if (cup == CUP_DN) {
+    if (g_cupId == CUP_DN) {
         int voice = CourseVoiceId(VOICE_LIVE_B33, longRound);
         VoiceQueue_Push(voice, VOICE_PRIORITY_ANY_TIME, 0, 1);
     }

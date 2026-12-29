@@ -521,9 +521,8 @@ unsigned char HitPostureMgr::IsBlocking() const {
 }
 
 unsigned char HitPostureMgr::IsDone() const {
-    clEnemyHitPostureInterface *a = cur;
-    if (a) {
-        return a->IsDone();
+    if (cur) {
+        return cur->IsDone();
     }
     return 0;
 }

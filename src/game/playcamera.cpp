@@ -147,10 +147,9 @@ clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMo
     courseCamWeight = 0.0f;
     courseCam = -1;
     if (isPlayer == 1) {
-        const int mode = g_gameMode;
         int round;
 
-        if (mode == 0) {
+        if (g_gameMode == 0) {
             round = g_roundIndex;
         } else if (g_reverseRoundFlag == 0) {
             if (g_longRoundFlag == 0) {
@@ -167,7 +166,7 @@ clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMo
         int cc = g_ccClass;
         for (int i = 0; i < (int)g_pcCourseCamCount; i++) {
             PCCourseCamEntry *e = &g_pcCourseCams[i];
-            if ((e->gameMode == -1 || mode == e->gameMode) && (e->cupId == -1 || cup == e->cupId) &&
+            if ((e->gameMode == -1 || g_gameMode == e->gameMode) && (e->cupId == -1 || cup == e->cupId) &&
                 (e->ccClass == -1 || cc == e->ccClass) && (e->roundType == -1 || round == e->roundType)) {
                 courseCam = i;
                 courseCamWeight = 1.0f;
@@ -257,12 +256,11 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
         } else {
             Vec sh = shake.GetOffset();
             Vec pos;
-            int mode = holdMode;
-            if (mode == CAMHOLD_KART) {
+            if (holdMode == CAMHOLD_KART) {
                 pos.x = src->cameraOrientation.v[12];
                 pos.y = y + src->cameraOrientation.v[13];
                 pos.z = src->cameraOrientation.v[14];
-            } else if (mode == CAMHOLD_RISE) {
+            } else if (holdMode == CAMHOLD_RISE) {
                 pos.x = src->cameraOrientation.v[12];
                 pos.y = y + src->cameraOrientation.v[13];
                 pos.z = src->cameraOrientation.v[14];
@@ -270,7 +268,7 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
                 Vec at = ZeroVec();
                 at = camPos;
                 lineCam->SetEyePosition(&at);
-            } else if (mode == CAMHOLD_FIXED) {
+            } else if (holdMode == CAMHOLD_FIXED) {
                 pos.x = fixedPosition.x;
                 pos.y = fixedPosition.y + y;
                 pos.z = fixedPosition.z;

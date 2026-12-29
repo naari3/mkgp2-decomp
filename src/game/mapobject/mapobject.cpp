@@ -1741,21 +1741,20 @@ void clModelMgr::Update() {
  * enough (view.z within the radius times g_modelCullScale). Always-drawn
  * models (flag 2) skip the cull. */
 inline void clModel::Draw() {
-    HSD_JObj *j = jobj;
     Vec pos;
     Vec view;
-    if (j == 0) {
+    if (jobj == 0) {
         return;
     }
     if (def->flags & MODEL_NOT_CULLED) {
         if (def->flags & MODEL_ANIMATED) {
-            HSD_JObjReqAnimAll(j, frame);
+            HSD_JObjReqAnimAll(jobj, frame);
             HSD_JObjAnimAll(jobj);
         }
         HSD_JObjDispAll(jobj, 0, 7, 0);
         return;
     }
-    HSD_JObjGetTranslation(j, &pos);
+    HSD_JObjGetTranslation(jobj, &pos);
     PSVECAdd(&pos, &offset, &pos);
     if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
         if ((def->flags & MODEL_ANIMATED) && view.z > def->height * g_modelCullScale) {

@@ -387,14 +387,13 @@ void Sci2Card::Tick()
     unsigned char enq;
     int r;
 
-    const int state = m_state;
-    if (state == SCI2CARD_IDLE || state == SCI2CARD_HALTED) {
+    if (m_state == SCI2CARD_IDLE || m_state == SCI2CARD_HALTED) {
         return;
     }
     if (m_retry < 0) {
         return;
     }
-    switch (state) {
+    switch (m_state) {
     case SCI2CARD_SEND:
         if (m_sendDelay-- > 0) {
             return;

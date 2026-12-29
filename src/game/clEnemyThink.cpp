@@ -270,8 +270,7 @@ void clEnemyThink::Update() {
     driver->ItemStateMachine_Timed(0, angular, speed);
     Vec offset;
     KartVisual *visual = UpdateTerrainColors(mat);
-    const Vec *offsetData = &sKartAttachOffset;
-    offset = *offsetData;
+    offset = sKartAttachOffset;
     TransformOffset(&mat, &offset);
     visual->SetMatrixRow(offset.x, offset.y, offset.z);
     visual->SetModelMatrix(&mat.m[0][0]);
@@ -755,17 +754,16 @@ int clEnemyThink::Respond(float *a, float *b, float *c) {
     if (drive->IsItemLocked()) {
         return 0;
     }
-    int current = effectItem;
-    if (current == ITEM_BANANA_TRAIN) {
+    if (effectItem == ITEM_BANANA_TRAIN) {
         return 0;
     }
-    if (current == ITEM_UNIBO) {
+    if (effectItem == ITEM_UNIBO) {
         return 0;
     }
-    if (current == ITEM_MAGNET) {
+    if (effectItem == ITEM_MAGNET) {
         return 0;
     }
-    if (current == ITEM_PUMP) {
+    if (effectItem == ITEM_PUMP) {
         return 0;
     }
     itemBoxHit = 1;

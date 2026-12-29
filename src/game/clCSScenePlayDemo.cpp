@@ -106,7 +106,6 @@ static RaceParams kRaceParamsDemo[8][3][2] = {
 };
 
 DemoRace::DemoRace(int demo, int record) {
-    int index = demo;
     SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
     EnemyItemDegu_ResetItemCycle();
@@ -122,10 +121,10 @@ DemoRace::DemoRace(int demo, int record) {
     SetTimerModeEnabled(1);
     g_gameMode = GAMEMODE_GP;
     g_ccClass = CCCLASS_50;
-    g_cupId = demoEntries[index].cup;
-    g_longRoundFlag = demoEntries[index].round;
-    SetReverseRoundFlag(demoEntries[index].reverse);
-    g_courseVariantIdx = demoEntries[index].variant;
+    g_cupId = demoEntries[demo].cup;
+    g_longRoundFlag = demoEntries[demo].round;
+    SetReverseRoundFlag(demoEntries[demo].reverse);
+    g_courseVariantIdx = demoEntries[demo].variant;
     g_roundIndex = ROUND_INDEX_FIRST;
     g_roundItemChoices[0] = 0x3d;
     g_roundItemChoices[1] = 0x2b;
@@ -137,7 +136,7 @@ DemoRace::DemoRace(int demo, int record) {
     memset(inputs, 0, 43200);
     if (!recording) {
         DVDFileInfo file;
-        if (DVDOpen(demoEntries[index].file, &file)) {
+        if (DVDOpen(demoEntries[demo].file, &file)) {
             int size = file.length;
             DebugPrintf("PLAYDEMO    logfilesize:%d\n", size);
             if (size > 0) {
@@ -161,9 +160,9 @@ DemoRace::DemoRace(int demo, int record) {
     inputIndex = 0;
     ProcessSystemTick(0);
     RaceSlot_ResetAll();
-    int sequence = RaceSlot_FillRandomCpus(0, demoEntries[index].character, 5);
-    RaceSlot_InitSlot(sequence, 0, demoEntries[index].character, 1, 0);
-    g_characterId = (CharacterId)demoEntries[index].character;
+    int sequence = RaceSlot_FillRandomCpus(0, demoEntries[demo].character, 5);
+    RaceSlot_InitSlot(sequence, 0, demoEntries[demo].character, 1, 0);
+    g_characterId = (CharacterId)demoEntries[demo].character;
     HSD_FObjForceLinearInterp(1);
     g_itemChoiceMode = 1;
     SetLocalPcbRole(PCBROLE_NONE);

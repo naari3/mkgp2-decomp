@@ -1241,11 +1241,11 @@ inline int clTestMode::BeginCardDataTransfer(int st) {
 }
 
 inline void clTestMode::DrawItems(int sel) {
-    TestMenuLine *it = g_cardDataTransferItems;
-    for (int i = 0; it[i].text != 0; i++) {
+    for (int i = 0; g_cardDataTransferItems[i].text != 0; i++) {
         if (i != sel || blink <= BLINK_SHOWN) {
             if (text != 0) {
-                DrawText(text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
+                DrawText(text, g_cardDataTransferItems[i].x * 14, g_cardDataTransferItems[i].y * 24, 7,
+                         1.0f, g_cardDataTransferItems[i].text);
             }
         }
     }
@@ -1407,9 +1407,8 @@ clTestMode::~clTestMode()
     if (openedByExtra == 0) {
         ReleaseResource(RES_NAMCAM_GUIDE_MARIO);
     }
-    DisplayContext *ctx = g_displayContext;
-    if (ctx == 0) {
-        delete ctx;
+    if (g_displayContext == 0) {
+        delete g_displayContext;
         g_displayContext = 0;
     }
     PCBComm_Shutdown();
@@ -1557,16 +1556,15 @@ void clTestMode::DrawSetting(int y, bool on, const char *onText, const char *off
 
 /* The next of the item button colours: both, blue alone, red alone. */
 void clTestMode::NextItemButtonColor() {
-    BackupData *cs = data;
-    if (cs->panel.itemButtonBlue != 0) {
-        if (cs->panel.itemButtonRed != 0)
-            cs->panel.itemButtonRed = 0;
+    if (data->panel.itemButtonBlue != 0) {
+        if (data->panel.itemButtonRed != 0)
+            data->panel.itemButtonRed = 0;
         else {
-            cs->panel.itemButtonBlue = 0;
+            data->panel.itemButtonBlue = 0;
             data->panel.itemButtonRed = 1;
         }
     } else
-        cs->panel.itemButtonBlue = 1;
+        data->panel.itemButtonBlue = 1;
 }
 
 inline void clTestMode::SaveGameSettings() {

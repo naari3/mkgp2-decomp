@@ -641,10 +641,9 @@ inline void KartMovement::AddImpactClamped(const Vec3c &v) {
 inline float clCarObject::GetEngineVolume() {
     float vol;
 
-    unsigned char gate = raceStarted;
     float drift = engineVolume;
     KartMovement *mv = movement.get();
-    if (gate == 1) {
+    if (raceStarted == 1) {
         if (mv->airborne == 1 && airTime > (1.0f / 15.0f)) {
             drift *= 1.1f;
             vol = Saturate<float>(drift * (mv->speedCurve.ProgressRatio()),

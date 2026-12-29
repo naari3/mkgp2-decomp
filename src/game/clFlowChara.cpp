@@ -189,15 +189,13 @@ clFlowChara::clFlowChara() {
         }
     }
     if (leftArrow != 0) {
-        Sprite *spr = leftArrow;
         float x = g_charaArrowPos[selection].x;
-        spr->SetPos(x, g_charaArrowPos[selection].y);
+        leftArrow->SetPos(x, g_charaArrowPos[selection].y);
         leftArrow->layer = 5;
     }
     if (rightArrow != 0) {
-        Sprite *spr = rightArrow;
         float x = 100.0f + g_charaArrowPos[selection].x;
-        spr->SetPos(x, g_charaArrowPos[selection].y);
+        rightArrow->SetPos(x, g_charaArrowPos[selection].y);
         rightArrow->layer = 5;
     }
     int mileage = GetCoinMilage(&g_playerData);
@@ -423,8 +421,7 @@ int clFlowChara::Update() {
         }
         if (HandleConfirm() != -1) {
             SetFrameSprite(selection, 0x1F, -1, 1.0f);
-            const float *range = modelAnimFrames;
-            normals[selection]->SetAnimLoop(range[2], 0, 1.0f, range[2], range[3]);
+            normals[selection]->SetAnimLoop(modelAnimFrames[2], 0, 1.0f, modelAnimFrames[2], modelAnimFrames[3]);
             g_flowHintFade = -1;
             delete leftArrow;
             delete rightArrow;
@@ -765,8 +762,7 @@ void clFlowChara::SetupModelMatrix() {
     Mtx scale, rotation, translation;
     PSMTXScale(scale, 0.36f, 0.36f, 0.36f);
     PSMTXRotRad(rotation, 'y', 0.0f);
-    const float *pos = selectModelOffset;
-    PSMTXTrans(translation, pos[0], pos[1], pos[2]);
+    PSMTXTrans(translation, selectModelOffset[0], selectModelOffset[1], selectModelOffset[2]);
     PSMTXIdentity(matrix);
     PSMTXConcat(scale, matrix, matrix);
     PSMTXConcat(rotation, matrix, matrix);
@@ -787,8 +783,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     } else {
         this->cursor = character;
     }
-    const float *frames = modelAnimFrames;
-    normals[selection]->SetAnimLoop(frames[0], 0, 1.0f, frames[0], frames[1]);
+    normals[selection]->SetAnimLoop(modelAnimFrames[0], 0, 1.0f, modelAnimFrames[0], modelAnimFrames[1]);
     if (alternateNormals[selection]) {
         alternateNormals[selection]->SetAnimLoop(1.0f);
     }

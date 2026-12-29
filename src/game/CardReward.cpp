@@ -163,15 +163,12 @@ void CardReward_RollRandomItem(void) {
         n = 14;
     } else {
         PlayerData *pd = &g_playerData;
-        const int *items = specialItems;
-        const int *cols = specialCols;
-        const int *rows = specialRows;
         int k = 0;
         for (int i = 0; i < 4; i++) {
-            if (!pd->HasItem(items[i]) &&
-                PlayerData_HasReachedRound(pd, 0, rows[i], cols[i]) &&
-                PlayerData_HasReachedRound(pd, 1, rows[i], cols[i])) {
-                list[k++] = items[i];
+            if (!pd->HasItem(specialItems[i]) &&
+                PlayerData_HasReachedRound(pd, 0, specialRows[i], specialCols[i]) &&
+                PlayerData_HasReachedRound(pd, 1, specialRows[i], specialCols[i])) {
+                list[k++] = specialItems[i];
             }
         }
         tbl = list;

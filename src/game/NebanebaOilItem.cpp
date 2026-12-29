@@ -106,9 +106,8 @@ static void NebanebaOilItem_Fall(float *v, float g) {
 }
 
 inline void ItemWorkCommon::DropChildren() {
-    DrawEffect *fx = effect;
-    if (fx != 0) {
-        fx->finished = 1;
+    if (effect != 0) {
+        effect->finished = 1;
     }
     effect = 0;
     ItemTracker_ReleaseLock(child);

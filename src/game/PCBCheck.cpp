@@ -355,9 +355,9 @@ void DebugOverlay_DumpPcbState(void)
     if (g_pcbCommEnabled == 0) {
         return;
     }
-    PcbListener *listener = g_pcbListener;
-    if (listener != 0) {
-        OverlayText(1, 0, 1, "S PCB %d : %s (port%d)", g_myPcbId, listener->GetStateName(), listener->portCycle);
+    if (g_pcbListener != 0) {
+        OverlayText(1, 0, 1, "S PCB %d : %s (port%d)", g_myPcbId,
+                    g_pcbListener->GetStateName(), g_pcbListener->portCycle);
     }
     for (i = 0; i < LINK_PCBS; i++) {
         r = g_pcbLinkSlots[i].readIndex;
@@ -561,9 +561,8 @@ static void ApplyRole(unsigned char role)
  * sync is ready), take the role over. 1 when taken. */
 unsigned char PCBComm_ConfirmHostLobby(void)
 {
-    int scene = g_currentSceneState;
     unsigned char role = g_pcbSyncTable.roles[g_myPcbId - 1];
-    if (scene != FLOW_ENTRY + 1) return 0;
+    if (g_currentSceneState != FLOW_ENTRY + 1) return 0;
     if (role == PCBROLE_ENTRY) return 0;
     if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != FLOW_ENTRY + 1) return 0;
     ApplyRole(role);
@@ -574,9 +573,8 @@ unsigned char PCBComm_ConfirmHostLobby(void)
  * role still to be replaced is PCBROLE_ENTRY_BT. */
 unsigned char PCBComm_ConfirmHostBattle(void)
 {
-    int scene = g_currentSceneState;
     unsigned char role = g_pcbSyncTable.roles[g_myPcbId - 1];
-    if (scene != FLOW_ENTRY_BT + 1) return 0;
+    if (g_currentSceneState != FLOW_ENTRY_BT + 1) return 0;
     if (role == PCBROLE_ENTRY_BT) return 0;
     if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != FLOW_ENTRY_BT + 1) return 0;
     ApplyRole(role);
@@ -1122,9 +1120,7 @@ int PCBComm_ComputeSyncState(void)
         CardRow *cards[LINK_PCBS] = { 0, 0, 0, 0 };
         unsigned char usedCharacters[CHARA_COUNT];
         firstPeer = g_pcbLinkSlots;
-        PcbLinkSlot *peer = firstPeer;
-        int role = g_localPcbRole;
-        SelectRoleCards(peer, g_pcbCardSnapshots, cards, role);
+        SelectRoleCards(firstPeer, g_pcbCardSnapshots, cards, g_localPcbRole);
         out->commonItem = CardSnapshot_ResolveCommonItems(cards);
         int positionCount = 0;
         for (int i = 0; i < LINK_PCBS; ++i) usedPositions[i] = 0;

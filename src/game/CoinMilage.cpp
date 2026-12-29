@@ -189,24 +189,23 @@ int CalcEarnedCoins(void) {
             rank = i;
         }
     }
-    int mode = g_gameMode;
-    if (mode == GAMEMODE_GP) {
+    if (g_gameMode == GAMEMODE_GP) {
         int c = cc;
         if (cc == CCCLASS_150 && g_cc150RaceCount > 0) {
             c = 3;
         }
         g_positionBonus = kPositionGP[c][rank];
-    } else if (mode == GAMEMODE_VS) {
+    } else if (g_gameMode == GAMEMODE_VS) {
         g_positionBonus = kPositionVS[cc][rank];
     }
-    if (mode == GAMEMODE_TA && cc == CCCLASS_100) {
+    if (g_gameMode == GAMEMODE_TA && cc == CCCLASS_100) {
         int k = TimeRank(g_totalRaceTime - kParTime[g_cupId - 1][g_longRoundFlag]);
         if (!g_raceEnded) {
             k = 3;
         }
         g_taTimeBonus = kTaTimeBonus100cc[k];
     }
-    if (mode == GAMEMODE_TA && cc == CCCLASS_150) {
+    if (g_gameMode == GAMEMODE_TA && cc == CCCLASS_150) {
         CoinTimeEntry fwd100[8][2] = {
             { { 0, "ta_mr_short.bin", 7128, 117.0f }, { 1, "ta_mr_long.bin", 7192, 118.0f } },
             { { 6, "ta_dk_short.bin", 6653, 111.0f }, { 6, "ta_dk_long.bin", 6976, 120.0f } },

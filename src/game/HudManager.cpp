@@ -261,18 +261,17 @@ void HudManager::RegisterOverlay(int kind, unsigned char flag) {
     if (!parts[kind]) {
         return;
     }
-    PathManager *display = path;
-    if (!display) {
+    if (!path) {
         return;
     }
     switch (kind) {
     case HUD_COURSE:
-        dynamic_cast<clCrsDisp *>(parts[kind])->SetPath(display);
+        dynamic_cast<clCrsDisp *>(parts[kind])->SetPath(path);
         break;
     case HUD_FACE_RANK:
         break;
     case HUD_RIVALS:
-        parts[kind]->SetMirrorPath(display);
+        parts[kind]->SetMirrorPath(path);
         break;
     }
 }

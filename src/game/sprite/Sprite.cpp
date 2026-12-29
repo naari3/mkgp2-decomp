@@ -265,11 +265,10 @@ unsigned char Sprite::Load(int id, unsigned char preload, short *params) {
 /* As written it only passes a null data on (the test is the wrong way round),
  * so it never preloads. */
 int Sprite::Preload() {
-    SpriteAnimData *d = data;
-    if (d != 0) {
+    if (data != 0) {
         return 0;
     }
-    return SpriteAnimData_Preload(d);
+    return SpriteAnimData_Preload(data);
 }
 
 int Sprite::Release() {
@@ -304,13 +303,12 @@ void Sprite::SetupAnim(int id, unsigned char preload, short *params) {
 /* Changes the animation's parameter key (a resource the animation draws) to
  * val. Returns 0 when it has no such key. */
 int Sprite::SetAnimParam(short key, const short val) {
-    SpriteAnimData *d = data;
-    if (d == 0) {
+    if (data == 0) {
         return 0;
     }
-    for (int i = 0; d->params[i] != -1; i++) {
-        if (key == d->params[i]) {
-            d->params[i] = val;
+    for (int i = 0; data->params[i] != -1; i++) {
+        if (key == data->params[i]) {
+            data->params[i] = val;
             return 1;
         }
     }
@@ -319,13 +317,12 @@ int Sprite::SetAnimParam(short key, const short val) {
 
 /* The animation's parameter key, 0 when it has none. */
 short * Sprite::FindParam(short key) {
-    SpriteAnimData *d = data;
-    if (d == 0) {
+    if (data == 0) {
         return 0;
     }
-    for (int i = 0; d->params[i] != -1; i++) {
-        if (key == d->params[i]) {
-            return &d->params[i];
+    for (int i = 0; data->params[i] != -1; i++) {
+        if (key == data->params[i]) {
+            return &data->params[i];
         }
     }
     return 0;

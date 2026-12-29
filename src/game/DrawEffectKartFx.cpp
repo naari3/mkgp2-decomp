@@ -1926,8 +1926,7 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
         self->work.trail.alpha = 0.0f;
         self->work.trail.scroll = 0.0f;
         if (KartFx_GetCharacter(self->work.driver) >= 0) {
-            const Vec *color = &g_driftSparkColor;
-            self->slot.color = *color;
+            self->slot.color = g_driftSparkColor;
         }
         self->state++;
         self->work.flags[0] = 0;

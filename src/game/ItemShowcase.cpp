@@ -94,15 +94,14 @@ ItemShowcase::ItemShowcase(int t) {
     timer = t;
     glow = 0.0f;
     PreviewModel_InitLists();
-    int id = itemId;
-    if (id == ITEM_BANANA_TRAIN) {
+    if (itemId == ITEM_BANANA_TRAIN) {
         triple = new TripleHolder(7, 320.0f, 150.0f, 0.028f);
         triple->SetAlpha(alpha);
-    } else if (id == ITEM_PUMP) {
+    } else if (itemId == ITEM_PUMP) {
         pair = new PairHolder(7, 320.0f, 150.0f, 0.028f);
         pair->SetAlpha(alpha);
     } else {
-        stCSItemData *xf = Item_GetDisplayXform(id);
+        stCSItemData *xf = Item_GetDisplayXform(itemId);
         Item_ShowModel(model, itemId, xf, 320.0f, 150.0f, 0.028f);
         if (itemId == ITEM_TRIPLE_TERESA) {
             model->SetColor(1.3f, 1.3f, 1.3f, alpha);

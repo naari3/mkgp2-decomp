@@ -69,8 +69,7 @@ int JvsInput_Poll() {
     for (int player = 0; player < 4; ++player, p += PLAYER_STRIDE) {
         p[PREVIOUS] = p[CURRENT];
     }
-    unsigned short *operatorEdges = g_jvsOperatorBits;
-    operatorEdges[PREVIOUS] = operatorEdges[CURRENT];
+    g_jvsOperatorBits[PREVIOUS] = g_jvsOperatorBits[CURRENT];
     operatorBits = (unsigned short)(invertedOperatorBits << 8);
     node = AmJvs_GetNodeCount();
     for (;;) {
@@ -110,7 +109,7 @@ int JvsInput_Poll() {
         }
         --node;
     }
-    unsigned short previous = operatorEdges[PREVIOUS];
+    unsigned short previous = g_jvsOperatorBits[PREVIOUS];
     for (int player = 0; player < 4; ++player) {
         g_jvsPlayerButtons[player * PLAYER_STRIDE + PRESSED] =
             PressedButtons(&g_jvsPlayerButtons[player * PLAYER_STRIDE]);

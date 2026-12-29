@@ -573,32 +573,31 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
         extraItem->SetPos(599.0f + x, 356.0f + y);
         extraItem->alpha = alpha;
         extraItem->Draw();
-        float t = blink2;
-        if (t < 10.0f) {
-            sx = 0.75f + 0.28f * t / 10.0f;
-            sy = 0.75f + 0.58f * t / 10.0f;
-        } else if (t < 14.0f) {
-            float d = t - 10.0f;
+        if (blink2 < 10.0f) {
+            sx = 0.75f + 0.28f * blink2 / 10.0f;
+            sy = 0.75f + 0.58f * blink2 / 10.0f;
+        } else if (blink2 < 14.0f) {
+            float d = blink2 - 10.0f;
             sx = 0.12f * d / 4.0f + 1.03f;
             sy = 1.33f - 0.3f * d / 4.0f;
-        } else if (t < 18.0f) {
-            float d = t - 14.0f;
+        } else if (blink2 < 18.0f) {
+            float d = blink2 - 14.0f;
             sx = 1.15f - 0.12f * d / 4.0f;
             sy = 0.3f * d / 4.0f + 1.03f;
-        } else if (t < 24.0f) {
-            float d = t - 18.0f;
+        } else if (blink2 < 24.0f) {
+            float d = blink2 - 18.0f;
             sx = 1.03f - 0.28f * d / 6.0f;
             sy = 1.33f - 0.09f * d / 6.0f;
-        } else if (t < 30.0f) {
-            float d = t - 24.0f;
+        } else if (blink2 < 30.0f) {
+            float d = blink2 - 24.0f;
             sx = 0.75f - 0.1f * d / 6.0f;
             sy = 1.24f - 0.09f * d / 6.0f;
-        } else if (t < 42.0f) {
-            float d = t - 30.0f;
+        } else if (blink2 < 42.0f) {
+            float d = blink2 - 30.0f;
             sx = 0.65f + 0.03f * d / 12.0f;
             sy = 1.15f - 0.34f * d / 12.0f;
         } else {
-            float d = t - 42.0f;
+            float d = blink2 - 42.0f;
             sx = 0.68f + 0.12f * d / 3.0f;
             sy = 0.71f + 0.04f * d / 3.0f;
         }

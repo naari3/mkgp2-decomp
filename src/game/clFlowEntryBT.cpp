@@ -94,9 +94,8 @@ int clFlowEntryBT::Update() {
     }
     sync = PcbSyncTable_GetMyValue();
     FlowTimer_Set(sync);
-    float s = sync;
-    if (s < 6.0f && fade != 0) {
-        fade->SetAnimTime(6.0f - s);
+    if (sync < 6.0f && fade != 0) {
+        fade->SetAnimTime(6.0f - sync);
     }
     if (icon != 0) {
         icon->AdvanceAnim(0.0165f);
@@ -109,8 +108,7 @@ int clFlowEntryBT::Update() {
     }
     InputPlayer *in = GetInputManager()->GetPlayer(0);
     if (waiting) {
-        int st = state;
-        if (st == -1) {
+        if (state == -1) {
             if (active) {
                 int dir = 0;
                 bool edge = false;
@@ -162,11 +160,11 @@ int clFlowEntryBT::Update() {
             }
         } else if (dialog != 0) {
             if (dialog->state == ChoicePanel::STATE_CLOSED) {
-                return st;
+                return state;
             }
             dialog->Update(0, 0);
         } else {
-            return st;
+            return state;
         }
     }
     if (sync > 0.0f && in->GetPressed(INPUT_ITEM)) {

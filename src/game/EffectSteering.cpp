@@ -184,16 +184,15 @@ struct clActionSplit : clAction {
         timer = 0;
     }
     virtual void Step() {
-        clEffectSteering *s = owner;
-        float speed = s->owner->steerInput;
+        float speed = owner->owner->steerInput;
         int t = 1000.0f * speed;
 
         if (t != 0) {
             int q = 1000 / steps;
             int n = t / q;
-            s->steer = (float)(n * q) / 1000.0f;
+            owner->steer = (float)(n * q) / 1000.0f;
         } else {
-            s->steer = 0.0f;
+            owner->steer = 0.0f;
         }
         if (SetValue(Clamp<int>(speed * steps, -steps, steps)) == 1) {
             timer = 2;

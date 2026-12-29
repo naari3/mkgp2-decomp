@@ -46,10 +46,9 @@ extern "C" void RoundResult_Destroy(void) {
  * its race is over; in versus after winning. */
 static bool ShouldShowResult() {
     PlayerData *pd = &g_playerData;
-    int mode = g_gameMode;
     int cup = g_cupId;
     int round = g_roundIndex;
-    if (mode == GAMEMODE_GP) {
+    if (g_gameMode == GAMEMODE_GP) {
         if (cup >= CUP_MR && cup <= CUP_DN) {
             if (round >= 0 && round <= 2 && g_finalRacePosition == 0) {
                 return 1;
@@ -60,7 +59,7 @@ static bool ShouldShowResult() {
                 return 1;
             }
         }
-    } else if (mode == GAMEMODE_VS) {
+    } else if (g_gameMode == GAMEMODE_VS) {
         if (g_finalRacePosition == 0) {
             return 1;
         }

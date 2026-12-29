@@ -194,33 +194,32 @@ void ISESlot::TimedRemapAndSpawn() {
     if (timer <= 10.0f) {
         return;
     }
-    int itemId = typeId;
-    int result = itemId;
-    if (itemId == ITEM_TRIPLE_SHELL) {
+    int result = typeId;
+    if (typeId == ITEM_TRIPLE_SHELL) {
         result = ITEM_MIDORI_KOURA;
-    } else if (itemId == ITEM_TRIPLE_BANANA) {
+    } else if (typeId == ITEM_TRIPLE_BANANA) {
         result = ITEM_BANANA;
-    } else if (itemId == ITEM_TRIPLE_KINOKO) {
+    } else if (typeId == ITEM_TRIPLE_KINOKO) {
         result = ITEM_DASH_KINOKO;
-    } else if (itemId == ITEM_TRIPLE_PIE) {
+    } else if (typeId == ITEM_TRIPLE_PIE) {
         result = ITEM_PIE;
-    } else if (itemId == ITEM_TRIPLE_TARAI) {
+    } else if (typeId == ITEM_TRIPLE_TARAI) {
         result = ITEM_TARAI;
-    } else if (itemId == ITEM_TRIPLE_ENMAKU) {
+    } else if (typeId == ITEM_TRIPLE_ENMAKU) {
         result = ITEM_ENRAKU;
-    } else if (itemId == ITEM_TRIPLE_TERESA) {
+    } else if (typeId == ITEM_TRIPLE_TERESA) {
         result = ITEM_TERESA;
-    } else if (itemId == ITEM_TRIPLE_GABYOU) {
+    } else if (typeId == ITEM_TRIPLE_GABYOU) {
         result = ITEM_GABYOU;
-    } else if (itemId == ITEM_TRIPLE_KAKUKAKU_TIYA) {
+    } else if (typeId == ITEM_TRIPLE_KAKUKAKU_TIYA) {
         result = ITEM_KAKUKAKU_TIYA;
-    } else if (itemId == ITEM_TRIPLE_HARISENBON) {
+    } else if (typeId == ITEM_TRIPLE_HARISENBON) {
         result = ITEM_HARISENBON;
-    } else if (itemId == ITEM_TRIPLE_RAKUGAKI_PEN) {
+    } else if (typeId == ITEM_TRIPLE_RAKUGAKI_PEN) {
         result = ITEM_RAKUGAKI_PEN;
-    } else if (itemId == ITEM_TRIPLE_TATUMAKI) {
+    } else if (typeId == ITEM_TRIPLE_TATUMAKI) {
         result = ITEM_TATUMAKI;
-    } else if (itemId == ITEM_TRIPLE_KURO_KOURA) {
+    } else if (typeId == ITEM_TRIPLE_KURO_KOURA) {
         result = ITEM_BLACK_KOURA;
     }
     timer = 0.0f;

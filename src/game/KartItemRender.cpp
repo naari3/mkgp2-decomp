@@ -736,19 +736,17 @@ void KartVisual::EndRenderOverride() {
 }
 
 void KartVisual::FlushRenderIfReady() {
-    int state = secondaryVisualState;
 
-    if ((state == KARTVIS_INVISIBLE || visualState == 0) && state != KARTVIS_HEAVY) {
+    if ((secondaryVisualState == KARTVIS_INVISIBLE || visualState == 0) && secondaryVisualState != KARTVIS_HEAVY) {
         DispatchEffectRenderByState();
     }
 }
 
 /* EndRenderOverride, for the states in which FlushRenderIfReady draws. */
 void KartVisual::FlushPendingRender() {
-    int state = secondaryVisualState;
 
-    if ((state == KARTVIS_INVISIBLE || visualState == 0) && state != KARTVIS_HEAVY) {
-        if (state != KARTVIS_INVISIBLE && (visualState != 0 || itemCooldown % 6 <= 3)) {
+    if ((secondaryVisualState == KARTVIS_INVISIBLE || visualState == 0) && secondaryVisualState != KARTVIS_HEAVY) {
+        if (secondaryVisualState != KARTVIS_INVISIBLE && (visualState != 0 || itemCooldown % 6 <= 3)) {
             TevStageHook_End();
         }
         if (secondaryVisualState != 0) {

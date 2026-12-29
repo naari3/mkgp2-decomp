@@ -35,11 +35,10 @@ void PathData::Release(void) {
  * one-point dummy path outside the 8 race cups. The cup and round flags are
  * only checked, not used: the line manager already holds this course's set. */
 Waypoint *PathData::GetByContext(int variant) {
-    int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;
 
-    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
+    if (g_cupId < CUP_MR || g_cupId >= CUP_MR_CHALLENGE) {
         return kDummyOnePointPath;
     }
     if (longRound < 0 || longRound >= 2) {

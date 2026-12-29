@@ -70,13 +70,12 @@ void KPPlayerKart::StartPose() {
 }
 
 inline void KPPlayerKart::SetAnim(int anim) {
-    int cur = animNext;
-    if (cur == 0) {
-        animCur = cur + animBase;
-    } else if (cur == -1) {
-        animCur = cur + animBase;
+    if (animNext == 0) {
+        animCur = animNext + animBase;
+    } else if (animNext == -1) {
+        animCur = animNext + animBase;
     } else {
-        animCur = cur;
+        animCur = animNext;
     }
     animNext = anim;
 }
@@ -143,17 +142,15 @@ unsigned char KPPlayerKart::AnimHoldShell() {
 /* Throws the held shell forward and empties the hands. Returns 0 with
  * nothing held. */
 unsigned char KPPlayerKart::AnimThrowShell() {
-    int base = animBase;
-    if (base == 0) {
+    if (animBase == 0) {
         return 0;
     }
-    int cur = animNext;
-    if (cur == 0) {
-        animCur = cur + base;
-    } else if (cur == -1) {
-        animCur = cur + base;
+    if (animNext == 0) {
+        animCur = animNext + animBase;
+    } else if (animNext == -1) {
+        animCur = animNext + animBase;
     } else {
-        animCur = cur;
+        animCur = animNext;
     }
     animNext = KARTANIM_ITEM_ATTACK;
     speed = g_kartAnimUseItemSpeed;
@@ -169,17 +166,15 @@ unsigned char KPPlayerKart::AnimThrowShell() {
 
 /* Drops the held shell (time ran out): back to steering, empty hands. */
 int KPPlayerKart::AnimDropShell() {
-    int base = animBase;
-    if (base == 0) {
+    if (animBase == 0) {
         return 0;
     }
-    int cur = animNext;
-    if (cur == 0) {
-        animCur = cur + base;
-    } else if (cur == -1) {
-        animCur = cur + base;
+    if (animNext == 0) {
+        animCur = animNext + animBase;
+    } else if (animNext == -1) {
+        animCur = animNext + animBase;
     } else {
-        animCur = cur;
+        animCur = animNext;
     }
     animNext = -1;
     speed = 1.0f;
@@ -348,9 +343,8 @@ int KPPlayerKart::Update(float target) {
     }
 
     float leanFrame = 30.0f * (2.0f - (1.0f + lean));
-    int action = animNext;
-    if (action == KARTANIM_WIN || action == KARTANIM_LOSES) {
-        hand->DriveAnimAndSkin(frame, 0.0f, parts[action]);
+    if (animNext == KARTANIM_WIN || animNext == KARTANIM_LOSES) {
+        hand->DriveAnimAndSkin(frame, 0.0f, parts[animNext]);
         body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
         if (animNext == KARTANIM_WIN) {
             end = GetCharacterDataEntry(characterId)->winAnimEnd;
@@ -360,7 +354,7 @@ int KPPlayerKart::Update(float target) {
         if ((frame += speed) >= end) {
             frame = 0.0f;
         }
-    } else if (action == KARTANIM_ITEM_HANDLE) {
+    } else if (animNext == KARTANIM_ITEM_HANDLE) {
         hand->DriveAnimAndSkin(leanFrame, 0.0f, parts[animBase]);
         effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[0]);
         body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(), outBlend,
@@ -368,9 +362,9 @@ int KPPlayerKart::Update(float target) {
         if ((outBlend += outBlendStep) >= 1.0f) {
             animNext = 0;
         }
-    } else if (action != 0) {
-        if (action != -1 && frame < frameEnd) {
-            hand->DriveAnimAndSkin(frame, 0.0f, parts[action]);
+    } else if (animNext != 0) {
+        if (animNext != -1 && frame < frameEnd) {
+            hand->DriveAnimAndSkin(frame, 0.0f, parts[animNext]);
             frame += speed;
             if (inBlend < 1.0f) {
                 effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[animCur]);

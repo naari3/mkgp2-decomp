@@ -97,9 +97,8 @@ int clFlowFigureBT::Update() {
     }
     sync = PcbSyncTable_GetMyValue();
     FlowTimer_Set(sync);
-    float s = sync;
-    if (s < 6.0f && fade != 0) {
-        fade->SetAnimTime(6.0f - s);
+    if (sync < 6.0f && fade != 0) {
+        fade->SetAnimTime(6.0f - sync);
     }
     return Step();
 }

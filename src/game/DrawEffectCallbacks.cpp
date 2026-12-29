@@ -229,8 +229,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotZ(roll, m, m);
     Vec3_Magnitude(&vel);
-    int type = ground;
-    switch (type) {
+    switch (ground) {
     case TERRAIN_ROAD:
         break;
     case TERRAIN_SAND:
@@ -251,7 +250,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
                 e->work.smoke.size = SMOKE_NORMAL;
                 break;
             }
-            switch (type) {
+            switch (ground) {
             case TERRAIN_SAND:
                 e->work.smoke.shade = SMOKE_THIN;
                 break;
@@ -259,7 +258,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
                 e->work.smoke.shade = SMOKE_HALF;
                 break;
             }
-            switch (type) {
+            switch (ground) {
             case TERRAIN_SAND:
                 Vec3_Copy(&e->work.offset, &g_groundTintSand);
                 break;

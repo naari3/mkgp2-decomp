@@ -1229,11 +1229,10 @@ int KartDriver::Render(int mode, int context) {
 }
 
 clNormal3D *KartDriver::GetJObjRootIfReady() {
-    clNormal3D *root = model;
-    if (root == 0 || driver == 0) {
+    if (model == 0 || driver == 0) {
         return 0;
     }
-    return root;
+    return model;
 }
 
 int KartDriver::SetTireStage(int value) {
@@ -1276,9 +1275,8 @@ int KartDriver::SetFrontTireSpinAndPropeller(float pitch) {
     if (tireFX != 0) {
         tireFX->SetFrontSpin(pitch);
     }
-    HSD_JObj *jobj = propellerJoint;
-    if (jobj != 0) {
-        HSD_JObjSetRotationZ(jobj, baseRotZ + pitch);
+    if (propellerJoint != 0) {
+        HSD_JObjSetRotationZ(propellerJoint, baseRotZ + pitch);
     }
     return 1;
 }
@@ -2015,11 +2013,10 @@ int KartDriver::GetAnimState() {
  * attack, refusing items, or (with checkNoItems) under noItems. The first
  * test is made twice in the original. */
 unsigned char KartDriver::CanReceiveItem(unsigned char checkNoItems) {
-    int state = currentState;
-    if (state == KARTANIM_NONE) return 0;
-    if (state == KARTANIM_NONE) return 0;
-    if (state == KARTANIM_ITEM_ATTACK) return 0;
-    if (state == KARTANIM_ITEM_B_ATTACK) return 0;
+    if (currentState == KARTANIM_NONE) return 0;
+    if (currentState == KARTANIM_NONE) return 0;
+    if (currentState == KARTANIM_ITEM_ATTACK) return 0;
+    if (currentState == KARTANIM_ITEM_B_ATTACK) return 0;
     if (refusesItems == 1) return 0;
     if ((checkNoItems != 0) && (noItems == 1)) return 0;
     return 1;
@@ -2169,13 +2166,12 @@ int KartDriver::ReleaseHeldItem(int releaseMode) {
  * steps the held item effect and keeps
  * its trailing sound effect following the kart until the item is cleared. */
 int KartDriver::TickHonooNoMoto() {
-    int slot = currentISESlot;
 
-    if (slot == -1) {
+    if (currentISESlot == -1) {
         return 0;
     }
     if (effectPhase == 0 && animFrame >= 5.0f) {
-        seSlots[slot]->RequestRelease(5);
+        seSlots[currentISESlot]->RequestRelease(5);
         effectPhase = 1;
     }
     int se = SE_CHANNEL(raceSlot) | SE_HONOO_NO_MOTO;
@@ -2202,13 +2198,12 @@ int KartDriver::TickHonooNoMoto() {
 /* The conga drum (ITEM_CONGA): steps the beat of the held item effect and
  * clears the item once the stun has run its course. */
 int KartDriver::TickConga() {
-    int slot = currentISESlot;
 
-    if (slot == -1) {
+    if (currentISESlot == -1) {
         return 0;
     }
     if (effectPhase == 0 && animFrame >= 14.0f) {
-        seSlots[slot]->StopEffect(0, 1);
+        seSlots[currentISESlot]->StopEffect(0, 1);
         effectPhase = 1;
     }
     if (usesLeft != 0 && animFrame >= 190.0f) {

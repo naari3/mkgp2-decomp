@@ -370,11 +370,10 @@ void clEnemyRunInterface::GroundedMovement() {
     if (45.0f <= angle) angle = 45.0f;
     float target = groundedTargetSpeed(angle, maximumSpeed, minimumSpeed);
     float delta = target - speed;
-    float limit = g_enemySpeedDeltaLimit;
-    if (limit <= delta)
-        delta = limit;
-    else if (delta <= -limit)
-        delta = -limit;
+    if (g_enemySpeedDeltaLimit <= delta)
+        delta = g_enemySpeedDeltaLimit;
+    else if (delta <= -g_enemySpeedDeltaLimit)
+        delta = -g_enemySpeedDeltaLimit;
     delta /= 38.0f;
     speed += delta;
     if (maximumSpeed <= speed)
@@ -452,13 +451,12 @@ void clEnemyRunInterface::GroundedMovement() {
         else Vec3_Set(&offset,-lateralWander,0.0f,0.0f);
     } else
         Vec3_Set(&offset, avoidanceOffset, 0.0f, 0.0f);
-    float wander = lateralWander;
     float difference = offset.x - lateralPosition;
-    if (wander < fabsf(difference)) {
+    if (lateralWander < fabsf(difference)) {
         if (difference > 0.0f)
-            offset.x -= wander;
+            offset.x -= lateralWander;
         else
-            offset.x += wander;
+            offset.x += lateralWander;
     }
     int pathId = this->path.get() ? this->path->GetPath() : -1;
     if (pathId == 1 && offset.x > 0.0f) offset.x = 0.0f;
@@ -1235,10 +1233,9 @@ void clEnemyRunInterface::SetYawBias(float v) { yawBias = v; }
 void clEnemyRunInterface::SetTurnStep(float v) { turnStep = v; }
 void clEnemyRunInterface::SetGrounded(unsigned char v) { grounded = v; }
 void clEnemyRunInterface::SetPosition(float *pos) {
-    Vec3c *p = &position;
-    p->x = pos[0];
-    p->y = pos[1];
-    p->z = pos[2];
+    position.x = pos[0];
+    position.y = pos[1];
+    position.z = pos[2];
 }
 
 void clEnemyRunInterface::AddYaw(float v) {
@@ -1260,10 +1257,9 @@ void clEnemyRunInterface::SetItemBoost(unsigned char flag) {
 
 void clEnemyRunInterface::SetScale(float v) { scale = v; }
 void clEnemyRunInterface::AddPush(const float *v) {
-    Vec3c *p = &collision;
-    p->x += v[0];
-    p->y += v[1];
-    p->z += v[2];
+    collision.x += v[0];
+    collision.y += v[1];
+    collision.z += v[2];
 }
 
 void clEnemyRunInterface::SetWarped(unsigned char v) { warped = v; }

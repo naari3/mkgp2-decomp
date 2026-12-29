@@ -70,11 +70,10 @@ clDKOstrich::clDKOstrich() {
     model->SetAnimLoop();
     zone = new ZoneVolume((const ZoneSrc *)sZone, 1);
     birds = new Ostrich[2];
-    const OstrichDesc *desc = sDescs;
     for (int i = 0; i < 2; ++i) {
-        birds[i].joint = model->ResolveJointByName(desc[i].joint);
-        birds[i].pos = desc[i].start;
-        birds[i].rot = desc[i].rot;
+        birds[i].joint = model->ResolveJointByName(sDescs[i].joint);
+        birds[i].pos = sDescs[i].start;
+        birds[i].rot = sDescs[i].rot;
         birds[i].state = Ostrich::STATE_WAIT;
         birds[i].unused = 0.0f;
         birds[i].frame = 0.0f;

@@ -3885,12 +3885,11 @@ void clEnemyParam4Player::Release(void) {
 /* clEnemyParam4Player: per-course enemy tuning for GP, indexed by cup, cc
  * class and round. */
 static int CourseTuning_Index(void) {
-    int cup = g_cupId;
     int round = g_roundIndex;
-    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
+    if (g_cupId < CUP_MR || g_cupId >= CUP_MR_CHALLENGE) {
         return 0;
     }
-    return (cup - 1) * 0x18 + g_ccClass * 8 + round;
+    return (g_cupId - 1) * 0x18 + g_ccClass * 8 + round;
 }
 
 static const AICourseTuning *CourseTuning_Get(void) {

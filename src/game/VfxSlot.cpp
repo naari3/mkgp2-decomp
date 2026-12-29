@@ -163,10 +163,9 @@ void VfxSlot::SetAnimSpeed(float speed) {
 
 /* Position a bound VfxSlot's model from a vector. */
 void VfxSlot::SetPositionFromVec(Vec pos) {
-    cLNormal3DWrap_Slot *model = slot;
 
-    if (model != 0) {
-        model->SetPosition(pos.x, pos.y, pos.z);
+    if (slot != 0) {
+        slot->SetPosition(pos.x, pos.y, pos.z);
     }
 }
 
@@ -178,10 +177,9 @@ void VfxSlot::SetRotationXYZ(float x, float y, float z) {
 
 /* Rotate a bound VfxSlot's model from a vector. */
 void VfxSlot::SetRotationXYZFromVec(Vec rot) {
-    cLNormal3DWrap_Slot *model = slot;
 
-    if (model != 0) {
-        model->SetRotation(rot.x, rot.y, rot.z);
+    if (slot != 0) {
+        slot->SetRotation(rot.x, rot.y, rot.z);
     }
 }
 
@@ -193,10 +191,9 @@ void VfxSlot::SetRotationZ(float rotation) {
 
 /* Uniform scale on a bound VfxSlot's model. */
 void VfxSlot::SetScaleUniform(float scale) {
-    cLNormal3DWrap_Slot *model = slot;
 
-    if (model != 0) {
-        model->SetScale(scale, scale, scale);
+    if (slot != 0) {
+        slot->SetScale(scale, scale, scale);
     }
 }
 
@@ -208,13 +205,12 @@ void VfxSlot::SetScaleVec3(float x, float y, float z) {
 
 /* Attach or detach the VfxSlot's own matrix as its model's matrix source. */
 void VfxSlot::SetMatrixSourceEnabled(signed char enable) {
-    cLNormal3DWrap_Slot *model = slot;
 
-    if (model != 0) {
+    if (slot != 0) {
         if (enable) {
-            model->SetMatrixSource(mtx);
+            slot->SetMatrixSource(mtx);
         } else {
-            model->ClearMatrixSource();
+            slot->ClearMatrixSource();
         }
     }
 }

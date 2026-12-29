@@ -91,15 +91,14 @@ void clIntCounter::Set(int f, int t, short d) {
  * rate is 16.16 fixed point). */
 int clIntCounter::Value() {
     short n = duration;
-    short t = frame;
     int result;
 
-    if (t <= 0) {
+    if (frame <= 0) {
         result = range.from;
-    } else if (t >= n) {
+    } else if (frame >= n) {
         result = range.to;
     } else {
-        int value = range.rate * t;
+        int value = range.rate * frame;
         int step = value >> 16;
         value = step + range.from;
         result = value;
@@ -117,15 +116,14 @@ void clFloatCounter::Set(float f, float t, short d) {
 
 /* As clIntCounter::Value; the rate is kept times 8. */
 float clFloatCounter::Value() const {
-    int t = frame;
     int n = duration;
     float value;
-    if ((short)t <= 0) {
+    if ((short)frame <= 0) {
         value = range.from;
-    } else if (t >= n) {
+    } else if (frame >= n) {
         value = range.to;
     } else {
-        float step = range.rate * t;
+        float step = range.rate * frame;
         step = range.from + 0.125f * step;
         value = step;
     }

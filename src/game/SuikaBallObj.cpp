@@ -231,9 +231,8 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
 
 /* Draws the model if it was loaded. */
 int SuikaBallObj::Render() {
-    clNormal3D *jobj = obj;
-    if (jobj != 0) {
-        return jobj->RenderJObjTree(7);
+    if (obj != 0) {
+        return obj->RenderJObjTree(7);
     }
-    return (int)jobj;
+    return (int)obj;
 }

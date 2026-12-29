@@ -473,9 +473,8 @@ void FlowPanel::Close() {
 
 void FlowPanel::SetLayer(int v) {
     layer = v;
-    Sprite *p = frame;
-    if (p != 0) {
-        p->layer = layer;
+    if (frame != 0) {
+        frame->layer = layer;
     }
 }
 

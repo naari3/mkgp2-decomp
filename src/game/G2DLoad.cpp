@@ -431,11 +431,10 @@ inline void clSprite::SetMixFormat() {
 /* Loads the sprite's texture (and its palette) into texture map 7 unless it
  * is the one loaded last. */
 inline void TPLHolder::LoadTexture(G2DSprite *s) {
-    clTPLLoad *bank = p;
-    TPLTexture *entries = bank->GetTextures();
+    TPLTexture *entries = p->GetTextures();
     if (g_g2dCachedDraw.texture != &entries[s->texIndex]) {
         g_g2dCachedDraw.texture = &entries[s->texIndex];
-        TEXDescriptor *entry = TEXGetPaletteEntry(bank->palette, s->texIndex);
+        TEXDescriptor *entry = TEXGetPaletteEntry(p->palette, s->texIndex);
         if (!entry->clut) {
             GXLoadTexObj(&entries[s->texIndex].texObj, GX_TEXMAP7);
         } else {

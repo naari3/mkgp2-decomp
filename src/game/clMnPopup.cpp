@@ -286,14 +286,13 @@ void clMnPopup::UpdatePicture() {
     } else {
         /* POPUP_SAVING: the picture is a four-frame animation */
         int res;
-        int c = counter;
-        if (c >= 0 && c < 12) {
+        if (counter >= 0 && counter < 12) {
             res = RES_SEL_PIC_WRITING_0;
-        } else if (c >= 12 && c < 24) {
+        } else if (counter >= 12 && counter < 24) {
             res = RES_SEL_PIC_WRITING_0 + 1;
-        } else if (c >= 24 && c < 36) {
+        } else if (counter >= 24 && counter < 36) {
             res = RES_SEL_PIC_WRITING_0 + 2;
-        } else if (c >= 36 && c < 48) {
+        } else if (counter >= 36 && counter < 48) {
             res = RES_SEL_PIC_WRITING_0 + 3;
         } else {
             res = RES_SEL_PIC_WRITING_0 + 1;
@@ -383,8 +382,7 @@ void clMnPopup::Update() {
  * frame, the window, the picture if any and the four text lines. */
 void clMnPopup::Draw() {
     if (state < STATE_FINISH) {
-        int msg = msgId;
-        if (msg != POPUP_CARD_OUT && msg != POPUP_TAKE_CARD) {
+        if (msgId != POPUP_CARD_OUT && msgId != POPUP_TAKE_CARD) {
             ctrls[0].DrawOnce(layer);
         }
         if (state < STATE_FADE_OUT) {

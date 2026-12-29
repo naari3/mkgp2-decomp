@@ -36,13 +36,12 @@ inline int BBox::FindOctant(Vec *pos, float radius) {
     hy = 0.25f * (max.y - min.y);
     hz = 0.25f * (max.z - min.z);
     for (cursor = 0; cursor < 8; cursor++) {
-        int oct = cursor;
-        cx = hx * g_bboxOctantDirs[oct].x + center.x;
-        float cy = hy * g_bboxOctantDirs[oct].y + center.y;
-        float cz = hz * g_bboxOctantDirs[oct].z + center.z;
+        cx = hx * g_bboxOctantDirs[cursor].x + center.x;
+        float cy = hy * g_bboxOctantDirs[cursor].y + center.y;
+        float cz = hz * g_bboxOctantDirs[cursor].z + center.z;
         if (pos->x - radius > cx - hx && pos->y - radius > cy - hy && pos->z - radius > cz - hz &&
             pos->x + radius < cx + hx && pos->y + radius < cy + hy && pos->z + radius < cz + hz) {
-            return oct;
+            return cursor;
         }
     }
     return -1;

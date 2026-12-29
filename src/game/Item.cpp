@@ -166,11 +166,10 @@ KartDriver *ItemObject::GetContactKart()
     if (this == 0) {
         return 0;
     }
-    ItemWorkCommon *w = &common;
-    if (w->contactState == 0) {
+    if (common.contactState == 0) {
         return 0;
     }
-    int slot = w->contactSlot;
+    int slot = common.contactSlot;
     if (slot == -1) {
         return 0;
     }
@@ -183,11 +182,10 @@ int ItemObject::IsContactActive()
     if (this == 0) {
         return 0;
     }
-    ItemWorkCommon *w = &common;
-    if (w->contactState == 0) {
+    if (common.contactState == 0) {
         return 0;
     }
-    int slot = w->contactSlot;
+    int slot = common.contactSlot;
     if (slot == -1) {
         return 0;
     }
@@ -196,8 +194,8 @@ int ItemObject::IsContactActive()
         r = 1.0f;
     }
     GetRaceContextPtr()->GetIfAlive(slot)->scale = r;
-    if (GetRaceContextPtr()->GetIfAlive(w->contactSlot)->phase == RACESLOT_PHASE_LOCKED) {
-        if (w->contactState == 1) {
+    if (GetRaceContextPtr()->GetIfAlive(common.contactSlot)->phase == RACESLOT_PHASE_LOCKED) {
+        if (common.contactState == 1) {
             return 1;
         }
         return 0;
@@ -213,11 +211,10 @@ static inline void TurnAndMove(Vec &probe, float yaw, Vec &origin) {
 /* Counts the hit for the thrower's results (clRankLog), when a player kart
  * (slot 0 to 3) threw it. */
 inline void ItemObject::LogHit(int ownerSlot) {
-    ItemWorkCommon *w = &common;
     clRankLog *log = teSingleton<clRankLog>::GetInstance();
 
     if (log != 0 && ownerSlot >= 0 && ownerSlot <= 3) {
-        int t = w->driver->slot;
+        int t = common.driver->slot;
         log->OnItemHitKart(t, ItemClass_GetCategory(kind));
     }
 }
@@ -250,8 +247,7 @@ int ItemObject::CheckCollision()
     if (this == 0) {
         return ITEMCOLL_NONE;
     }
-    ItemWorkCommon *w = &common;
-    DrawEffect_TickTimer(&w->hitCooldown);
+    DrawEffect_TickTimer(&common.hitCooldown);
     if (!IsContactActive()) {
         return ITEMCOLL_NONE;
     }
@@ -273,13 +269,13 @@ int ItemObject::CheckCollision()
             }
             break;
         case ITEMCOLL_HIT:
-            if (w->active == 0 || w->hitCooldown != 0) {
-                if (w->driver != 0) {
-                    int ownerSlot = w->driver->GetSlot();
+            if (common.active == 0 || common.hitCooldown != 0) {
+                if (common.driver != 0) {
+                    int ownerSlot = common.driver->GetSlot();
                     if (ownerSlot != kart->slot) {
-                        w->driver->Cheer(kart->raceSlot);
+                        common.driver->Cheer(kart->raceSlot);
                     }
-                    w->driver->hitReaction->PlayHitSE(kart, kind);
+                    common.driver->hitReaction->PlayHitSE(kart, kind);
                     LogHit(ownerSlot);
                 }
             }
@@ -344,21 +340,20 @@ void ItemObject::ApplyEffectToTarget(KartDriver *target, int collision)
  * reflecting shield, no hit as a ghost (ITEMFX_REIKONKA). */
 int KartDriver::GetItemCollision() const
 {
-    const ItemEffectBus *ise = itemBus;
 
-    if (ise->HasFlag(ITEMFX_UNHITTABLE)) {
+    if (itemBus->HasFlag(ITEMFX_UNHITTABLE)) {
         return ITEMCOLL_BLOCKED;
     }
-    if (ise->HasFlag(ITEMFX_ITEM_HIT)) {
+    if (itemBus->HasFlag(ITEMFX_ITEM_HIT)) {
         return ITEMCOLL_BLOCKED;
     }
-    if (ise->HasFlag(ITEMFX_SHIELD)) {
+    if (itemBus->HasFlag(ITEMFX_SHIELD)) {
         return ITEMCOLL_BLOCKED;
     }
-    if (ise->HasFlag(ITEMFX_HANSYA_SHIELD)) {
+    if (itemBus->HasFlag(ITEMFX_HANSYA_SHIELD)) {
         return ITEMCOLL_DEFLECTED;
     }
-    if (ise->HasFlag(ITEMFX_REIKONKA)) {
+    if (itemBus->HasFlag(ITEMFX_REIKONKA)) {
         return ITEMCOLL_NO_HIT;
     }
     return ITEMCOLL_HIT;
@@ -410,17 +405,16 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
     if (this == 0) {
         return;
     }
-    ItemWorkCommon *w = &common;
     KartDriver *target = 0;
     if (kart != 0) {
         target = kart;
-    } else if (w->contactSlot != -1) {
+    } else if (common.contactSlot != -1) {
         target = GetContactKart();
     }
     if (target == 0) {
         return;
     }
-    if (w->aliased == 0) {
+    if (common.aliased == 0) {
         hit = target->hitReaction->ApplyIncomingItem(this, -1);
     } else {
         unsigned char alias = ItemAlias_SourceToDest((unsigned char)ItemAlias_HitRemapLookup(this->kind));
@@ -429,8 +423,8 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
         }
         memcpy(&copy, this, sizeof(copy));
         copy.kind = alias;
-        if (w->aliasKind != 0 && w->aliasKind != 0xFF) {
-            copy.kind = w->aliasKind;
+        if (common.aliasKind != 0 && common.aliasKind != 0xFF) {
+            copy.kind = common.aliasKind;
             copy.common.aliased = 1;
         }
         hit = target->hitReaction->ApplyIncomingItem(&copy, -1);
@@ -440,7 +434,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
         if (this->kind == ITEM_HIGH_BEAM || this->kind == ITEM_HIGH_BEAM_HIT) {
             flag = 0;
         }
-        HitMessageOverlay_Show(w->driver, target, flag);
+        HitMessageOverlay_Show(common.driver, target, flag);
         target->RecordItemHit(this->kind, sprite.modelIndex);
     }
     if (pos == 0) {
@@ -942,7 +936,6 @@ int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
     Vec3_Copy(&position, &this->position);
     targetY = 50.0f * scale;
     lowProduct = 10.0f * scale * GetGain();
-    float lowSpeed = lowProduct;
     highSpeed = 40.0f * scale * GetGain();
     if (Math_FAbs(targetY - velocity->y) < step) {
         velocity->y = targetY;
@@ -951,7 +944,7 @@ int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
     } else {
         velocity->y -= step;
     }
-    float desiredSpeed = velocity->y * ((highSpeed - lowSpeed) / targetY) + lowSpeed;
+    float desiredSpeed = velocity->y * ((highSpeed - lowProduct) / targetY) + lowProduct;
     float currentSpeed = Vec3_HorizontalMagnitude(velocity);
     Vec3_ScaleXZ(velocity, velocity, 1.0f / currentSpeed);
     if (Math_FAbs(desiredSpeed - currentSpeed) < 0.5f * step) {

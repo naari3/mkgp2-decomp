@@ -307,10 +307,9 @@ int NamCam_PollImage(char **outData, unsigned int *outSize) {
             if (n != 0) {
                 return 0;
             }
-            NamCam *cam = g_namCam;
-            char *end = cam->frame + cam->sock.received;
+            char *end = g_namCam->frame + g_namCam->sock.received;
             if (end[-2] == -1 && end[-1] == -0x27) {
-                for (*outData = cam->frame + 3; (*outData)[0] != '\n' || (*outData)[-1] != '\r' ||
+                for (*outData = g_namCam->frame + 3; (*outData)[0] != '\n' || (*outData)[-1] != '\r' ||
                                                 (*outData)[-2] != '\n' || (*outData)[-3] != '\r';
                      (*outData)++) {
                 }
@@ -327,7 +326,7 @@ int NamCam_PollImage(char **outData, unsigned int *outSize) {
                 }
                 return 1;
             }
-            cam->sock.state = NAMCAM_SOCK_CLOSE;
+            g_namCam->sock.state = NAMCAM_SOCK_CLOSE;
             return 0;
         }
         }
