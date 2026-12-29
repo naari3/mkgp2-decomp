@@ -43,7 +43,7 @@ void Item_Tick_Explosion(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
-        self->sprite.modelIndex = 0x9B; /* no_model */
+        self->sprite.modelIndex = ITEMMODEL_NONE_9B;
         if (self->kind == ITEM_BOMB_EXPLOSION) {
             self->scale = 65.0f;
         } else {
@@ -104,7 +104,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
-        self->sprite.modelIndex = 0x9B; /* no_model */
+        self->sprite.modelIndex = ITEMMODEL_NONE_9B;
         w->active = 1;
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;

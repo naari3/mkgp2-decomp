@@ -1605,7 +1605,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 if (w->timers[0] == 0) {
                     memcpy(&hit, self, sizeof(ItemObject));
                     hit.kind = ITEM_CONGA;
-                    hit.sprite.modelIndex = 0x9B; /* no_model */
+                    hit.sprite.modelIndex = ITEMMODEL_NONE_9B;
                     ((HornWork *)hit.work)->aliased = w->aliased;
                     Vec3_Copy(&hit.position, &self->position);
                     hit.scale = 200.0f;

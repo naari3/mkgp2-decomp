@@ -21,7 +21,7 @@ void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.modelIndex = 0x9B; /* no_model */
+        self->sprite.modelIndex = ITEMMODEL_NONE_9B;
         w->u14.t = 0.0f;
         w->timers[0] = 1800;
         w->fx = DrawEffect_SpawnDirect(Effect_FlameTip_Init);

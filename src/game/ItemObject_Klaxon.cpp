@@ -101,7 +101,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
         Item_StartSpriteAnim(self, 1);
         memset(&hit, 0, sizeof(ItemObject));
         hit.kind = ITEM_KLAXON;
-        hit.sprite.modelIndex = 0x9B; /* no_model */
+        hit.sprite.modelIndex = ITEMMODEL_NONE_9B;
         ((HornWork *)hit.work)->driver = w->driver;
         Vec3_Copy(&hit.position, &pos);
         hit.scale = 200.0f;
