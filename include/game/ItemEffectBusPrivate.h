@@ -21,7 +21,7 @@ struct ItemEffectBus {
     int actionMode;        /* PunctureSide; the other items pass one too, nothing reads it */
     float position[3];
     float bonkPosition[3];
-    float leanAngle;       /* how far the kart leans, in radians (KartVisual); nothing reads it */
+    float lean;       /* how far the kart leans, in radians (KartVisual); nothing reads it */
     int heldItemType;      /* the held item (GabyouItemHeld); passed to the rub star while ITEMFX_KIN_STUCK is set (KartVisual) */
     int struckFrames;
     ItemEffectBus(struct KartDriver *driver);
@@ -45,7 +45,7 @@ struct ItemEffectBus {
         bonkPosition[0] = o.bonkPosition[0];
         bonkPosition[1] = o.bonkPosition[1];
         bonkPosition[2] = o.bonkPosition[2];
-        leanAngle = o.leanAngle;
+        lean = o.lean;
         heldItemType = o.heldItemType;
         struckFrames = o.struckFrames;
     }
