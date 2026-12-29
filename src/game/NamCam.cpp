@@ -79,7 +79,7 @@ int NamCam_End() {
         DebugPrintf("waring no init end\n");
         return 1;
     }
-    g_namCam->sock.countdown = 0x78;
+    g_namCam->sock.countdown = 120;
     unsigned char ok = 1;
     while (g_namCam->sock.state != NAMCAM_SOCK_CLOSE) {
         Frame_PostDrawOverlay();
@@ -92,7 +92,7 @@ int NamCam_End() {
         }
     }
     if (ok == 1) {
-        g_namCam->sock.countdown = 0x78;
+        g_namCam->sock.countdown = 120;
         while (g_namCam->sock.state == NAMCAM_SOCK_CLOSE) {
             Frame_PostDrawOverlay();
             NamCam_PollImage(&handle2, 0);
@@ -130,7 +130,7 @@ extern "C" int NamCam_PollEnd()
     case 0:
         if (g_namCam->sock.state == NAMCAM_SOCK_CLOSE) {
             g_namCam->sock.shutdownState = 1;
-            g_namCam->sock.countdown = 0x78;
+            g_namCam->sock.countdown = 120;
         }
         break;
     case 1:

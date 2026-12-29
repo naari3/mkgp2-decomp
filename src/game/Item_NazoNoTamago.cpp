@@ -142,9 +142,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
     }
     Item_Move(self);
     { self->sprite.SetTransform(self->position, self->rotation, self->scale); }
-    for (int i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&sub->timers[i]);
-    }
+    ItemObject_TickTimers(sub->timers);
 }
 
 /* In the hand until thrown or dropped, then flies at its target, bouncing
@@ -238,16 +236,10 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
 
-        if (sub->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_React(self, ITEM_REACT_ITEM_HIT);
-                return;
-            }
-            Item_React(self, ITEM_REACT_PUSHED);
+            Item_ReactToHit(self);
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {

@@ -185,9 +185,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         w->fx->slot.SetVisible(self->sprite.animated);
         w->fx->work.param[1] = self->sprite.frame / 15.0f;
     }
-    for (int i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&w->timers[i]);
-    }
+    ItemObject_TickTimers(w->timers);
 }
 
 /* The thrown fireball's sub steps (0 is ITEM_STEP_SETUP). */
@@ -311,9 +309,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (w->timers[3] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, w->timers[3]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -432,9 +428,7 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
         break;
     }
     self->EaseScale(1.2f);
-    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Eight sparks in the ball's colour (Effect_HitSplash_Update), sprayed up

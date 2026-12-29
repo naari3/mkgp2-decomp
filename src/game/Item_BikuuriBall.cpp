@@ -93,9 +93,7 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
     }
     Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    for (int i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&sub->timers[i]);
-    }
+    ItemObject_TickTimers(sub->timers);
 }
 
 /* In the hand until thrown (or discarded); then it falls homing for up to
@@ -175,17 +173,10 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (sub->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_Stop(self);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
-                return;
-            }
-            Item_React(self, ITEM_REACT_PUSHED);
+            Item_ReactToHitStopping(self);
             return;
         }
         if (self->CheckWallCollision(0, 0) != 0) {

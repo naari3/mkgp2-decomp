@@ -97,6 +97,7 @@
 #include "game/ChallengeSetup.h"
 #include "game/RaceGameTeardown.h"
 #include "game/SceneDrawInline.h"
+#include "game/ChallengeFrame.h"
 
 struct SuikaSlot {
     clNormal3D *objA;
@@ -589,10 +590,7 @@ int clCGameMR::Update() {
             car->GetDriver()->ResetOnTimeout();
         }
     }
-    hud->SetTimeLeft(g_raceTimeRemaining);
-    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
-    hud->SetKartSpeed(car->GetCurrentSpeed());
-    hud->FrameUpdate();
+    Challenge_UpdateHud(hud, car);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished != 0) {
         if (state == 0) {
@@ -662,13 +660,9 @@ void clCGameMR::Draw() {
         coinBurst->Draw();
         DrawManager_FlushFrame();
         environment->RenderSubsystemPass4_Timed();
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+        Challenge_DrawScreenEffects();
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         scene->Render();
     }
-    hud->DrawMasked(g_hudPartMask16);
-    hud->DrawAll();
-    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+    Challenge_DrawHudAndFade(hud);
 }

@@ -22,10 +22,7 @@
 #include "game/types/operator_new.h"
 #include "game/Terrain.h"
 
-extern "C++" {
-}
 extern "C" {
-void SetRaceStartFlag(unsigned char v);
 
 /* Tuning of the start sequence: the frame Lakitu lets go, the frame the
  * animation ends, his offset from the start position and his heading. */

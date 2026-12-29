@@ -34,6 +34,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/DrawEffectScatter.h"
 
 /* The usa mimi (ITEM_USA_MIMI, it_w_02_rabbit_jump.dat), the rabbit ears.
  * Held in the hand until used, then thrown (speed 10) and flying for 300
@@ -143,16 +144,13 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                                 ItemAlias_HitRemapLookup(self->kind), 0);
-        Item_HitOffKeepTarget(self, &sub->target);
-        Item_NoteDirectHit(&sub->u00.directHit, collision);
+        Item_EndHit(self, &sub->target, &sub->u00.directHit, collision);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         Item_HitOff(self);
-        self->velocity.x *= 0.6f;
-        self->velocity.z *= 0.6f;
-        self->velocity.y = 2.0f;
+        Item_SlowAndThrowUp(self, 0.6f, 2.0f);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
         Item_React(self, ITEM_REACT_BLOCKED);
         return;
@@ -167,9 +165,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    if (sub->timers[1] == 0) {
-        ItemTracker_SetTrackPhase(self, 1);
-    }
+    Item_BackOnTrackAfter(self, sub->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -229,8 +225,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 if (e) {
                     Vec3_Copy(&e->pos, &head);
                     SetForward(&e->vel, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
-                    Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                    DrawEffect_Scatter(e, -60.0f, 0.0f);
                     e->work.smoke.grows = 0;
                     e->work.smoke.size = SMOKE_SMALL;
                     e->work.driver = sub->target;

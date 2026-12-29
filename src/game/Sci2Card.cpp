@@ -149,6 +149,8 @@ unsigned char Sci2Card::GetResponseStatus(unsigned char *status1, unsigned char 
     return 1;
 }
 
+/* The INIT command, with '1' as its data when flag is 1, else '0'. This
+ * and the other senders below work only while the reader is idle. */
 unsigned char Sci2Card::SendCmdInit(unsigned char flag)
 {
     if (m_state != SCI2CARD_IDLE) {

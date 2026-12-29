@@ -97,20 +97,23 @@ static void Swap(float &a, float &b) {
     b = t;
 }
 
+/* Note the order: t = 1 gives a and t = 0 gives b. The Vec3, Mtx44 and Mtx
+ * lerps below weigh their arguments the same way. */
 static float Lerp1(float a, float b, float t) {
     return a * t + b * (1.0f - t);
 }
 
-/* Uniform random float in [0, max). */
+/* Uniform random float in [0, max]: Rand15 / 32767 can reach 1. */
 float Rand_RangeFloatMax(float max) {
     return max * ((float)Rand15() / 32767.0f);
 }
 
-/* Uniform random float in [min, max). */
+/* Uniform random float in [min, max] (see Rand_RangeFloatMax). */
 float Rand_RangeFloat(float min, float max) {
     return (max - min) * ((float)Rand15() / 32767.0f) + min;
 }
 
+/* Random int in [0, max]; Rand15 = 32767 would give max + 1, clamped. */
 int Rand_RangeIntMax(int max) {
     int value = ((max + 1) * Rand15()) / 32767;
 
@@ -120,6 +123,7 @@ int Rand_RangeIntMax(int max) {
     return value;
 }
 
+/* Random int in [min, max], clamped the same way. */
 int Rand_RangeInt(int min, int max) {
     int value = min + ((max - min + 1) * Rand15()) / 32767;
     if (max < value) {
@@ -230,7 +234,8 @@ void Vec3_ToYawPitch(const Vec *v, float *outPitch, float *outYaw) {
     *outPitch = atan2f(up, horizontal);
 }
 
-void Vec3_Normalize_SafeXZY(Vec *dst, Vec *src) {
+/* src as a unit vector, or +Z when it is (nearly) zero. */
+void Vec3_NormalizeOrForward(Vec *dst, Vec *src) {
     float mag = PSVECMag(src);
 
     if (0.0001f < mag) {
@@ -242,6 +247,7 @@ void Vec3_Normalize_SafeXZY(Vec *dst, Vec *src) {
     }
 }
 
+/* first x t + second x (1 - t), per component (Lerp1). */
 void Vec3_Lerp(Vec *out, Vec first, Vec second, float t) {
     float x = Lerp1(first.x, second.x, t);
     float y = Lerp1(first.y, second.y, t);
@@ -417,6 +423,7 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
     }
 }
 
+/* a x t + b x (1 - t), element by element. */
 void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t) {
     float s = 1.0f - t;
 
@@ -495,6 +502,7 @@ void Mtx_Copy(Mtx dst, const Mtx src) {
     PSMTXCopy(src, dst);
 }
 
+/* a x t + b x (1 - t), element by element. */
 void Mtx_Lerp(float out[3][4], float a[3][4], float b[3][4], float t) {
     float s = 1.0f - t;
 
@@ -618,7 +626,9 @@ float AngleStepForward_OrSnap(float cur, float target, float step) {
     return Angle_Wrap(cur);
 }
 
-void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal) {
+/* dir reflected off the plane with unit normal `normal` (dir - 2 n (n.dir)),
+ * at dir's length: a bounce. */
+void Vec3_ReflectKeepLength(Vec *out, Vec dir, Vec normal) {
     float len = Vec3_Magnitude(&dir);
     Vec r;
     Vec neg;
@@ -631,7 +641,7 @@ void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal) {
     *out = r;
 }
 
-/* The two 3x4 / 4x4 transposes, the first functions in .text. */
+/* The two 3x4 / 4x4 transposes, the first functions of this unit's .text. */
 
 void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]) {
     PSMTX44Identity(dst);

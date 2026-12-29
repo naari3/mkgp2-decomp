@@ -120,9 +120,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         break;
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    for (int i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&w->timers[i]);
-    }
+    ItemObject_TickTimers(w->timers);
 }
 
 /* One firecracker: flies and homes; a kart or item hit or a push make it
@@ -265,17 +263,10 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
 
-        if (sub->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_Stop(self);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
-                return;
-            }
-            Item_React(self, ITEM_REACT_PUSHED);
+            Item_ReactToHitStopping(self);
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {
@@ -291,7 +282,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
                     Vec3_Set(&n, 0.0f, 1.0f, 0.0f);
                     Vec2_RotateX(&n, &n, pitch);
                     Vec2_RotateY(&n, &n, self->rotation.y);
-                    Vec3_OrthoProjectThenScaleByLen(&self->velocity, self->velocity, n);
+                    Vec3_ReflectKeepLength(&self->velocity, self->velocity, n);
                     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
                     if (Vec3_Magnitude(&self->velocity) < 1.0f) {
                         Item_Stop(self);
@@ -328,9 +319,7 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.1f;
-    }
+    Item_FallUnlessTimeout(self, -0.1f);
     self->EaseScale(2.0f);
 }
 

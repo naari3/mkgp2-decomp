@@ -24,7 +24,7 @@ struct HeldPropWork {
     /* 0x060 */ unsigned char pad_060[0x38];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ unsigned char pad_09C[0x4];
-    /* 0x0A0 */ signed char release;
+    /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
 };
 
 #endif /* GAME_TYPES_HELDPROPWORK_H */

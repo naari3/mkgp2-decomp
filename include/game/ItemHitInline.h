@@ -51,6 +51,27 @@ static inline void Item_HitOffAndReact(ItemObject *item, int mode)
     Item_React(item, mode);
 }
 
+/* Something struck the item: react to another item or to a kart. */
+static inline void Item_ReactToHit(ItemObject *item)
+{
+    if (item->hitSource == ITEMHIT_SRC_ITEM) {
+        Item_React(item, ITEM_REACT_ITEM_HIT);
+    } else {
+        Item_React(item, ITEM_REACT_PUSHED);
+    }
+}
+
+/* The same, stopping the item when another item struck it. */
+static inline void Item_ReactToHitStopping(ItemObject *item)
+{
+    if (item->hitSource == ITEMHIT_SRC_ITEM) {
+        Item_Stop(item);
+        Item_React(item, ITEM_REACT_ITEM_HIT);
+        return;
+    }
+    Item_React(item, ITEM_REACT_PUSHED);
+}
+
 /* The hit is over: keep the kart the tracker was locked on in `target`,
  * then give the lock back and stop hitting. */
 static inline void Item_HitOffKeepTarget(ItemObject *item, struct KartDriver **target)
@@ -78,6 +99,14 @@ static inline void Item_NoteDirectHit(unsigned char *directHit, int hit)
     } else {
         *directHit = 0;
     }
+}
+
+/* The hit (`hit`, an ITEMCOLL_*) is over: keeps the kart in `target`, stops
+ * hitting and notes a direct hit. */
+static inline void Item_EndHit(ItemObject *item, struct KartDriver **target, unsigned char *directHit, int hit)
+{
+    Item_HitOffKeepTarget(item, target);
+    Item_NoteDirectHit(directHit, hit);
 }
 
 #endif /* GAME_ITEMHITINLINE_H */

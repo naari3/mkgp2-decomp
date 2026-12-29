@@ -84,7 +84,6 @@ extern int g_longestLeadStandstill;
 
 #include "game/types/PlayerData.h"
 
-
 PlayerData g_playerDataAtRaceStart;
 
 #include "game/Debug.h"
@@ -1072,6 +1071,8 @@ void clRankLog::OnHit(int slot)
     }
 }
 
+/* Counts a local kart's bump, and in g_ladyBumps a bump by anyone but
+ * Peach or Ms. Pac-Man into one of them. */
 void clRankLog::OnKartBump(int slot, const KartDriver *a, const KartDriver *b)
 {
     if (IsLocalSlot(slot) == 1) {
@@ -1193,7 +1194,6 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
 
 clRankLog::~clRankLog() {}
 
-extern "C" {
 /* Each race frame for the player's kart: counts frames since it took or lost
  * first place and its longest standstill in first place, drops the "no coin
  * taken" coin grade once its coin count changes, marks the hazard zones it
@@ -1270,5 +1270,4 @@ void clRankLog::UpdatePerFrame() {
         }
         g_itemboxHitPending = 0;
     }
-}
 }

@@ -463,6 +463,8 @@ void clCGame::Draw() {}
 
 int clCGame::Update() {}
 
+/* The challenge time limit by cup, class and ura course, from the card
+ * table when playing with a card. 0 when any of them is unknown. */
 extern "C" int MiniGame_GetTimerValue() {
     int cup = CupIndex();
     int ura = IsUraCourseFromSubMode();
@@ -649,6 +651,8 @@ static void PlayFinishSounds(int character, int won) {
     SoundMgr_PlaySE(g_miniGameResultSounds[character][won ? 0 : 1]);
 }
 
+/* Plays the finish sounds for a win or a loss (PlayFinishSounds); with a
+ * card any coins count as a win. Nothing is saved here. */
 void clCGame::SaveResult(int coins, unsigned int won) {
     int characterId = g_characterId;
     if (IsCardPlayAvailable() == 1) {
@@ -662,6 +666,8 @@ void clCGame::SaveResult(int coins, unsigned int won) {
     }
 }
 
+/* 1 once the brake has been held for 4 seconds (never in 150cc); letting
+ * go starts the count again. */
 unsigned char clCGame::HandleBrakeInput(bool brake) {
     if (!brake || g_ccClass == CCCLASS_150) {
         brakeHoldTime = 0.0f;

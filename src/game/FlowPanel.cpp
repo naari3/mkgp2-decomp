@@ -14,7 +14,6 @@
  * SetPos's, which this order does not give (docs/thread_tips.md). */
 #include "game/FlowPanelMsg.h"
 #include "game/GameIds.h"
-#include "game/sprite/Sprite.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/TextManager.h"
@@ -41,9 +40,6 @@ extern const FlowPanelOffset g_flowPanelOffsets[];
 static inline void PanelPlaceText(TextManager *t, const FlowPanelOffset &p) { t->SetPos(p.x,p.y); }
 static inline FlowPanelOffset PanelOffsetAt(float x,float y,const FlowPanelOffset &b) { FlowPanelOffset r; r.x=x+b.x; r.y=y+b.y; return r; }
 
-extern "C" {
-void UiSE_PanelOpen();
-}
 static inline void PanelShowIcon(ResCtrl *r, const FlowPanelOffset &p) { r->Show(p.x,p.y,1.0f); }
 
 inline void FlowPanel::InitMembers() {

@@ -32,6 +32,7 @@
 #include "game/ItemAlias.h"
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
+#include "game/ItemReactInline.h"
 
 /* The pakkun flower tick addresses its joints relative to this table. */
 const PaceKey g_pakkunHandPaceKeys = {
@@ -105,9 +106,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
             case ITEM_STEP_RUN:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.0f, 0.0f, self, &w->tether)) {
-                Item_Finish(self);
-            }
+            Item_PullBackThenFinish(self, &w->tether, w->tetherScale, 0.0f, 0.0f);
             break;
         case ITEM_REACT_TIMEOUT:
             PakkunFlower_FadeOut(self, w);
@@ -244,9 +243,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 }
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 Item_ApplyHitImpulse(self);
-                self->velocity.y = 1.0f;
-                self->velocity.x *= 0.1f;
-                self->velocity.z *= 0.1f;
+                Item_Bounce(self, 1.0f, 0.1f);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 break;
             }
@@ -382,9 +379,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             }
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_ApplyHitImpulse(self);
-            self->velocity.y = 1.0f;
-            self->velocity.x *= 0.1f;
-            self->velocity.z *= 0.1f;
+            Item_Bounce(self, 1.0f, 0.1f);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -423,9 +418,7 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
             return;
         }
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.1f;
-    }
+    Item_FallUnlessTimeout(self, -0.1f);
     self->EaseScale(4.5f);
 }
 

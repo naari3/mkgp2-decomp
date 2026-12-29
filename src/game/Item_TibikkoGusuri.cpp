@@ -32,6 +32,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/DrawEffectScatter.h"
 
 /* The tibikko gusuri (ITEM_TIBIKKO_GUSURI, it_v_05_chibi.dat), the
  * shrinking potion. Held in the hand until used, then thrown (speed 5) and
@@ -52,8 +53,7 @@ static void Item_Explode(ItemObject *self) {
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
-            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            DrawEffect_Scatter(e, -60.0f, 0.0f);
             e->work.smoke.grows = 1;
             e->work.smoke.size = SMOKE_LARGE;
             e->work.smoke.kind = SMOKE_WHITE;
@@ -168,8 +168,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
-        Item_HitOffKeepTarget(self, &sub->target);
-        Item_NoteDirectHit(&sub->u00.directHit, collision);
+        Item_EndHit(self, &sub->target, &sub->u00.directHit, collision);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
@@ -183,17 +182,10 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    if (sub->timers[1] == 0) {
-        ItemTracker_SetTrackPhase(self, 1);
-    }
+    Item_BackOnTrackAfter(self, sub->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        if (self->hitSource == ITEMHIT_SRC_ITEM) {
-            Item_Stop(self);
-            Item_React(self, ITEM_REACT_ITEM_HIT);
-            return;
-        }
-        Item_React(self, ITEM_REACT_PUSHED);
+        Item_ReactToHitStopping(self);
         return;
     }
     if (self->CheckWallCollision(&wallResult, 0) != 0) {

@@ -209,9 +209,7 @@ extern "C" {
 
 #include "game/types/operator_new.h"
 
-clSceneInterface *clCSSceneGetTitle_Create(void) ;
 
-clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
 extern PopupInfo *g_popupInfoByLang[2];
 #include "game/BootDispatcher.h"
@@ -298,7 +296,6 @@ static inline void ResultFlakes_Draw(ResultFlakes *p) {
 #include "game/types/teSingleton.h"
 class clRankLog;
 
-unsigned char has_title_changed();
 
 #include "game/CreditMgr.h"
 #include "game/types/clMenuInput.h"
@@ -374,7 +371,6 @@ static inline void ResultFlakes_Spawn(ResultFlakes *p) {
     }
 }
 
-extern unsigned long strlen(const char *text);
 extern ResultMessageRecord g_resultMessageRecords[99];
 
 /* Initialize cached lengths for the existing result-message records. */
@@ -391,6 +387,9 @@ extern const short g_resultFrameAnimBase[4];
 }
 
 #include "game/types/KartDriver.h"
+#include "game/resultscene/resultscene_nm1.h"
+#include "game/clCSSceneCreators.h"
+#include "game/types/str_fns.h"
 
 struct ResultKartSlot {
     ResultKartSlot(int n) {

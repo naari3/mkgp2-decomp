@@ -38,6 +38,7 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* Held until used, then thrown (speed 5) and flying for 300 frames
  * (Item_BossGaraga_HeldThrown). A kart it hits is captured
@@ -182,9 +183,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (sub->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -225,10 +224,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        Item_SetFadeDelay(self, &sub->timers[0]);
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
+        Item_BeginFallFade(self, &sub->timers[0]);
         if (sub->target) {
             Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kpos);
@@ -246,9 +242,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         }
     }
     if (sub->target == 0) {
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            self->velocity.y += -0.1f;
-        }
+        Item_FallUnlessTimeout(self, -0.1f);
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             self->position.y += (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;
@@ -311,10 +305,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             Vec3_Copy(&sub->anchor, &riseTarget);
             self->subStep++;
         case GARAGA_RISE:
-            sub->u14.t += 0.05f;
-            if (1.0f < sub->u14.t) {
-                sub->u14.t = 1.0f;
-            }
+            Float_StepUp(&sub->u14.t, 0.05f, 1.0f);
             if (1.0f == sub->u14.t && sub->target->itemBus->HasFlag(ITEMFX_SPIN) == 1) {
                 self->subStep++;
             }
@@ -323,20 +314,14 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             }
             break;
         case GARAGA_BEAM:
-            sub->u18.animSpeed += 1.0f / 60.0f;
-            if (1.0f < sub->u18.animSpeed) {
-                sub->u18.animSpeed = 1.0f;
-            }
+            Float_StepUp(&sub->u18.animSpeed, 1.0f / 60.0f, 1.0f);
             if (!sub->target->itemBus->HasFlag(ITEMFX_SPIN)) {
                 sub->u14.t = 0.0f;
                 self->subStep++;
             }
             break;
         case GARAGA_LET_GO:
-            sub->u14.t += 0.05f;
-            if (1.0f < sub->u14.t) {
-                sub->u14.t = 1.0f;
-            }
+            Float_StepUp(&sub->u14.t, 0.05f, 1.0f);
             sub->u18.animSpeed -= 1.0f / 60.0f;
             if (sub->u18.animSpeed < 0.0f) {
                 sub->u18.animSpeed = 0.0f;

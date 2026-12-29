@@ -10,7 +10,6 @@
 #include "game/types/clButtonLamp.h"
 #include "game/types/PlayerData.h"
 #include "game/types/Sprite.h"
-#include "game/singleton.h"
 #include "game/TextRenderer.h"
 #include "game/ChoicePanelInline.h"
 #include "game/clMnSetting.h"

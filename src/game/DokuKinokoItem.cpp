@@ -206,8 +206,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             if (collision == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            Item_HitOffKeepTarget(self, &sub->target);
-            Item_NoteDirectHit(&sub->u00.directHit, collision);
+            Item_EndHit(self, &sub->target, &sub->u00.directHit, collision);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -225,9 +224,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (sub->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -369,7 +366,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.groundY, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwner(self, &sub->u14.t, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

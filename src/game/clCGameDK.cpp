@@ -88,6 +88,7 @@
 #include "game/RaceGameTeardown.h"
 #include "game/MtxTranslationInline.h"
 #include "game/SceneDrawInline.h"
+#include "game/ChallengeFrame.h"
 struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
 
 struct RaceSound; extern RaceSound *g_raceSound;
@@ -450,10 +451,7 @@ int clCGameDK::Update() {
             }
         }
     }
-    hud->SetTimeLeft(g_raceTimeRemaining);
-    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
-    hud->SetKartSpeed(car->GetCurrentSpeed());
-    hud->FrameUpdate();
+    Challenge_UpdateHud(hud, car);
     icons->UpdateIcons();
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (g_raceEnded == 1) {
@@ -519,14 +517,10 @@ void clCGameDK::Draw() {
         DrawEffect_TickAndCull();
         DrawManager_FlushFrame();
         environment->RenderSubsystemPass4_Timed();
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+        Challenge_DrawScreenEffects();
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         SpriteHandle_DrawSingleLayer(1);
         scene->Render();
     }
-    hud->DrawMasked(g_hudPartMask16);
-    hud->DrawAll();
-    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+    Challenge_DrawHudAndFade(hud);
 }

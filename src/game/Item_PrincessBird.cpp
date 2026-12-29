@@ -169,8 +169,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (hit == ITEMCOLL_HELD) {
                 RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            Item_HitOffKeepTarget(self, &sub->target);
-            Item_NoteDirectHit(&sub->u00.directHit, hit);
+            Item_EndHit(self, &sub->target, &sub->u00.directHit, hit);
             Item_ReactToKart(self, hit);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -183,16 +182,12 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (sub->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_ApplyHitImpulse(self);
-                self->velocity.y = 0.0f;
-                self->velocity.x *= 0.2f;
-                self->velocity.z *= 0.2f;
+                Item_Bounce(self, 0.0f, 0.2f);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
@@ -294,7 +289,5 @@ static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->EaseScale(2.0f);
-    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &sub->anchor, sub->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

@@ -58,7 +58,6 @@ void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 #include "triforce/amsrv.h"
 unsigned char BootPCBCheck_Poll(void); /* defined int; read as int (PCBCheck.h form) the caller changes */
 #include "game/PCBCheck.h"
-#include "game/DisplayContext.h"
 extern void (*g_dvdLoadCallback)(); /* .sbss 0x806D2238, a stretch no unit owns yet: no owner header */
 
 }

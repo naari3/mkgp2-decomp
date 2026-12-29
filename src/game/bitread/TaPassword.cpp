@@ -13,7 +13,6 @@
  * make the two forms clash (see the header). */
 #include "game/TextRenderer_Draw.h"
 #include "game/os_time.h"
-#include "libc/stdint.h"
 
 /* Bit offsets and the six sentinel-terminated scrambling schedules. */
 extern "C" {

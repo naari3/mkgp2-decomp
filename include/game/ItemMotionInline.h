@@ -33,13 +33,28 @@ static inline void Item_ApplyHitImpulse(ItemObject *item)
     Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
 }
 
+/* Slow the item down to `keep` of its speed over the ground and throw it
+ * up at `up`. */
+static inline void Item_Bounce(ItemObject *item, float up, float keep)
+{
+    item->velocity.y = up;
+    item->velocity.x *= keep;
+    item->velocity.z *= keep;
+}
+
+/* The same, slowed down first. */
+static inline void Item_SlowAndThrowUp(ItemObject *item, float keep, float up)
+{
+    item->velocity.x *= keep;
+    item->velocity.z *= keep;
+    item->velocity.y = up;
+}
+
 /* Throw the item up (it was hit): a fixed upward speed, and the ground
  * speed cut to `keep` of what it was. */
 static inline void Item_PopUp(ItemObject *item, float keep)
 {
-    item->velocity.y = 2.0f;
-    item->velocity.x *= keep;
-    item->velocity.z *= keep;
+    Item_Bounce(item, 2.0f, keep);
 }
 
 /* Turn the item to face where it is going and take it off the track
@@ -56,6 +71,15 @@ static inline void Item_FlyFreeFor(ItemObject *item, unsigned int *timer, unsign
 {
     Item_FaceVelocityOffTrack(item);
     *timer = frames;
+}
+
+/* The other end of Item_FlyFreeFor: puts the item back on the track once
+ * `timer` has run out. */
+static inline void Item_BackOnTrackAfter(ItemObject *item, unsigned int timer)
+{
+    if (timer == 0) {
+        ItemTracker_SetTrackPhase(item, 1);
+    }
 }
 
 /* The item was struck: take the hit's push, then throw it up keeping

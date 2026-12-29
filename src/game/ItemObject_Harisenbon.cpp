@@ -259,7 +259,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             sub->timers[1] = 0;
             sub->phase = HARISENBON_PHASE_THROWN;
             self->subStep++;
-            self->mode = 0;
+            self->mode = ITEM_STEP_SETUP;
         case HARISENBON_HOMING:
             switch (self->sprite.anim) {
             case 1:
@@ -282,24 +282,24 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             if (sub->timers[0] == 0) {
                 self->subStep = HARISENBON_FALL;
-                self->mode = 0;
+                self->mode = ITEM_STEP_SETUP;
             }
             break;
         case HARISENBON_FALL:
             switch (self->mode) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 self->sprite.SetAnim(4, 0.0f);
                 self->sprite.SetSpeed(2.0f);
                 sub->phase = HARISENBON_PHASE_FALLING;
                 self->mode++;
-            case 1:
+            case ITEM_STEP_RUN:
                 self->velocity.y += -0.1f;
                 break;
             }
             break;
         case HARISENBON_PLANTED:
             switch (self->mode) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 sub->timers[0] = 900;
                 sub->phase = HARISENBON_PHASE_PLANTED;
                 self->AddHitEntry();
@@ -308,7 +308,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                     Vec3_Copy(&sub->smoke->pos, &self->position);
                 }
                 self->mode++;
-            case 1:
+            case ITEM_STEP_RUN:
                 if (self->sprite.state == SPRITE_ANIM_DONE) {
                     Item_StartSpriteAnim(self, 5);
                 }
@@ -368,9 +368,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (sub->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if (sub->smoke != 0) {
@@ -390,7 +388,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             Item_BounceOffWall(0.2f, 0.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
             if (sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) {
                 self->subStep = HARISENBON_FALL;
-                self->mode = 0;
+                self->mode = ITEM_STEP_SETUP;
                 return;
             }
         }
@@ -408,7 +406,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                     if (Vec3_Magnitude(&self->velocity) < 1.0f) {
                         Item_Stop(self);
                         self->subStep = HARISENBON_PLANTED;
-                        self->mode = 0;
+                        self->mode = ITEM_STEP_SETUP;
                         return;
                     }
                 }
@@ -512,7 +510,5 @@ static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub) {
         break;
     }
     self->EaseScale(1.0f);
-    if (self->OrbitAnchorKart(&sub->u34.anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f)) != 0) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &sub->u34.anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
 }

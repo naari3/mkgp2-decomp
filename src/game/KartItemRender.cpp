@@ -12,6 +12,7 @@
 #include "game/types/clNormal3D.h"
 #include "game/DVDLoad.h"
 #include "sysdolphin/baselib/mobj.h"
+#include "game/GameIds.h"
 #include <dolphin/gx/GXEnum.h>
 
 #include <dolphin/gx/GXTev.h>
@@ -530,8 +531,8 @@ HSD_MObjDesc g_kartItemFadeMObjDesc = {
  * the TEV callbacks from its visual states.
  */
 
-/* The callbacks take nothing (Pre), the TEV stage (Post) or the stage and a
- * channel (KartItem_RenderCb_Teal_Post); all are cast to TevStageHookFunc. */
+/* The callbacks take nothing (Pre), the TEV stage (Post) or the stage and
+ * the character (KartItem_RenderCb_Teal_Post); all are cast to TevStageHookFunc. */
 extern void HSD_MObjSetOverride(void *desc); /* tev.c takes an HSD_MObjDesc *, and no game header declares tev.c's functions */
 
 extern void HSD_MObjClearOverride(); /* no game header declares tev.c's functions (see HSD_MObjSetOverride) */
@@ -549,30 +550,30 @@ extern "C" {
 /* KARTVIS_SHOCK_BLINK's extra TEV stage: takes the texture channel the
  * character's colour lies in (red, green or blue by character) as grey and
  * adds teal (0, 0x80, 0x80) to the colour so far. */
-void KartItem_RenderCb_Teal_Post(GXTevStageID stage, unsigned int channel) {
+void KartItem_RenderCb_Teal_Post(GXTevStageID stage, unsigned int character) {
     static const GXColor color = { 0x00, 0x80, 0x80, 0x00 };
 
     GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
-    switch (channel) {
-    case 0:
-    case 5:
-    case 6:
-    case 10:
-    case 11:
-    case 12:
+    switch (character) {
+    case CHARA_MARIO:
+    case CHARA_TOAD:
+    case CHARA_DK:
+    case CHARA_BLINKY:
+    case CHARA_WALUIGI:
+    case CHARA_MAMETCH:
         GXSetTevSwapModeTable(GX_TEV_SWAP0, GX_CH_RED, GX_CH_RED, GX_CH_RED, GX_CH_ALPHA);
         GXSetTevSwapMode(stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
         break;
-    case 1:
-    case 4:
-    case 7:
+    case CHARA_LUIGI:
+    case CHARA_BOWSER:
+    case CHARA_YOSHI:
         GXSetTevSwapModeTable(GX_TEV_SWAP0, GX_CH_GREEN, GX_CH_GREEN, GX_CH_GREEN, GX_CH_ALPHA);
         GXSetTevSwapMode(stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
         break;
-    case 2:
-    case 3:
-    case 8:
-    case 9:
+    case CHARA_WARIO:
+    case CHARA_PEACH:
+    case CHARA_PACMAN:
+    case CHARA_MSPACMAN:
         GXSetTevSwapModeTable(GX_TEV_SWAP0, GX_CH_BLUE, GX_CH_BLUE, GX_CH_BLUE, GX_CH_ALPHA);
         GXSetTevSwapMode(stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
         break;
@@ -742,6 +743,7 @@ void KartVisual::FlushRenderIfReady() {
     }
 }
 
+/* EndRenderOverride, for the states in which FlushRenderIfReady draws. */
 void KartVisual::FlushPendingRender() {
     int state = secondaryVisualState;
 

@@ -48,6 +48,8 @@
 #include "game/clDrawManager.h"
 #include "game/DrawEffectKartFx.h"
 #include "game/types/SpriteSlot.h"
+#include "game/FloatStep.h"
+#include "game/DrawEffectScatter.h"
 
 /* The effect callbacks of this file, in the order they are first named. */
 void KartFx_Shield_Update(DrawEffect *self);
@@ -241,29 +243,10 @@ inline void DrawEffect::ResetShadow() {
     work.flags[1] = 0;
 }
 
-static inline int DecayTo(float *value, float step, float minimum) {
-    *value -= step;
-    if (*value < minimum) return 1;
-    return 0;
-}
-
-inline int DrawEffect::Expired(float decay) {
-    slot.alpha -= decay;
-    if (slot.alpha < 0.0f) return 1;
-    return 0;
-}
-
 static inline int Decay(float *value, float step) {
     *value -= step;
     if (*value < 0.0f) return 1;
     return 0;
-}
-
-static inline void GrowToLimit(float *value, float step, float limit) {
-    float maximum = limit;
-    float current = *value;
-    *value = current + step;
-    if (maximum < *value) *value = maximum;
 }
 
 typedef struct DispatchFlames { unsigned char side[2]; } DispatchFlames;
@@ -368,6 +351,8 @@ inline void DrawEffect::ChainUpdateEnds()
     }
 }
 
+/* Starts this ribbon segment where `prev` ends: prev's end columns (3
+ * and 2) become this one's start columns (0 and 1). */
 inline void DrawEffect::ChainLink(DrawEffect *prev)
 {
     if (this != 0 && prev != 0) {
@@ -388,6 +373,8 @@ extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 
 extern const float g_starAuraCharScales[];
 
+/* The star aura's tilt: 1 on the karts before KART_ORIGINAL, else -35
+ * for Waluigi and 0 for the rest. */
 static inline float ItemStarAura_GetPitch(KartDriver *driver)
 {
     if (driver == 0) {
@@ -620,17 +607,13 @@ void KartFx_Tubu_Update(DrawEffect *self)
             self->state++;
         }
         break;
-    case 2:
-        self->work.settle.factor -= 0.5f;
-        if (self->work.settle.factor < 1.0f) {
-            self->work.settle.factor = 1.0f;
-        }
+    case DRAWEFFECT_STATE_OUT:
+        Float_StepDown(&self->work.settle.factor, 0.5f, 1.0f);
         if (!self->work.flags[0]) {
             self->vel.y -= 0.07f;
         }
         if (self->work.timers[0] == 0) {
-            self->slot.alpha -= 0.1f;
-            if (self->slot.alpha < 0.0f) {
+            if (DrawEffect_FadeStep(self, 0.1f)) {
                 self->Free();
                 return;
             }
@@ -893,8 +876,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
     }
 
     if (self->work.timers[1] == 0) {
-        self->slot.alpha -= self->work.driftRing.fadeStep;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, self->work.driftRing.fadeStep)) {
             self->Free();
             return;
         }
@@ -957,8 +939,7 @@ void KartFx_WaterTip_Update(DrawEffect *self)
     }
 
     if (self->work.timers[0] == 0) {
-        self->slot.alpha -= 0.2f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.2f)) {
             self->Free();
             return;
         }
@@ -966,8 +947,7 @@ void KartFx_WaterTip_Update(DrawEffect *self)
     self->vel.y -= 0.09f;
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
     Vec3_Add_DestFirst(&self->pos, &origin, &self->work.offset);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
@@ -993,8 +973,7 @@ void KartFx_WaterRing_Update(DrawEffect *self)
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    self->slot.alpha -= 0.1f;
-    if (self->slot.alpha < 0.0f) {
+    if (DrawEffect_FadeStep(self, 0.1f)) {
         self->Free();
         return;
     }
@@ -1219,7 +1198,7 @@ void KartFx_Smoke_Update(DrawEffect *self)
             self->state++;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         self->work.smokeSpark.grow += 0.015f;
         self->work.smokeSpark.alpha -= 0.05f;
         if (self->work.smokeSpark.alpha <= 0.0f) {
@@ -1249,8 +1228,7 @@ void KartFx_Smoke_Update(DrawEffect *self)
         self->slot.alpha = 0.8f * self->work.smokeSpark.alpha;
     }
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
 }
 
 /* A tyre mark, a chain of six ribbon segments (drawn with TireSprite_Queue,
@@ -1423,8 +1401,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
         }
         break;
     case 2:
-        self->slot.alpha -= 0.01f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.01f)) {
             self->Free();
             return;
         }
@@ -1506,17 +1483,11 @@ void KartFx_SideWater_Update(DrawEffect *self)
         self->work.flame.frame = 0.0f;
     }
     self->work.flags[0] = active;
-    self->work.flame.frame += 1.0f;
-    if (60.0f < self->work.flame.frame) {
-        self->work.flame.frame = 60.0f;
-    }
+    Float_StepUp(&self->work.flame.frame, 1.0f, 60.0f);
     if (active) {
         self->work.flame.height = 1.0f;
     }
-    self->work.flame.height -= 0.3f;
-    if (self->work.flame.height < 0.0f) {
-        self->work.flame.height = 0.0f;
-    }
+    Float_StepDown(&self->work.flame.height, 0.3f, 0.0f);
     if (self->work.flame.height) {
         self->slot.visible = 1;
         DrawEffect_HideInFirstPerson(self, self->work.driver);
@@ -1570,8 +1541,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
         Vec3_Set(&self->work.offset, 0.0f, 0.0f, 0.0f);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
-        self->slot.alpha -= 0.1f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.1f)) {
             DrawEffect_HideAndFree(self);
             return;
         }
@@ -1751,16 +1721,12 @@ void KartFx_Mud_Update(DrawEffect *self)
     }
 
     if (self->work.timers[0] == 0) {
-        self->slot.alpha -= 0.060000002f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.060000002f)) {
             self->Free();
             return;
         }
     } else {
-        self->slot.alpha += 0.1f;
-        if (0.6f < self->slot.alpha) {
-            self->slot.alpha = 0.6f;
-        }
+        Float_StepUp(&self->slot.alpha, 0.1f, 0.6f);
     }
 
     self->work.orbit.angle = Angle_Wrap(DEG_TO_RAD(8.0f) + self->work.orbit.angle);
@@ -1813,14 +1779,10 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
     if (self->work.children[0] != 0) {
         if (KartFx_StateOf(self->work.children[0])->terrain[0] == TERRAIN_GRASS ||
             KartFx_StateOf(self->work.children[0])->terrain[1] == TERRAIN_GRASS) {
-            self->slot.alpha += 0.1f;
-            if (1.0f < self->slot.alpha) {
-                self->slot.alpha = 1.0f;
-            }
+            DrawEffect_FadeIn(self, 0.1f);
             self->slot.visible = 1;
         } else {
-            self->slot.alpha -= 0.1f;
-            if (self->slot.alpha < 0.0f) {
+            if (DrawEffect_FadeStep(self, 0.1f)) {
                 self->slot.alpha = 0.0f;
                 self->slot.visible = 0;
             }
@@ -2011,10 +1973,7 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
     }
 
     if (0.1f <= payload->tireStrength) {
-        self->work.trail.alpha += 0.1f;
-        if (1.0f < self->work.trail.alpha) {
-            self->work.trail.alpha = 1.0f;
-        }
+        Float_StepUp(&self->work.trail.alpha, 0.1f, 1.0f);
         self->work.flags[0] = 1;
     } else {
         self->work.trail.alpha -= 0.05f;
@@ -2033,15 +1992,9 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
     if (self->slot.visible) {
         Vec2_RotateY(&slide, &payload->travel, -Mtx44_GetYawOfPosZ(root));
         if (slide.x < 0.0f) {
-            self->work.trail.scroll += 0.05f;
-            if (1.0f < self->work.trail.scroll) {
-                self->work.trail.scroll = 1.0f;
-            }
+            Float_StepUp(&self->work.trail.scroll, 0.05f, 1.0f);
         } else {
-            self->work.trail.scroll -= 0.05f;
-            if (self->work.trail.scroll < -1.0f) {
-                self->work.trail.scroll = -1.0f;
-            }
+            Float_StepDown(&self->work.trail.scroll, 0.05f, -1.0f);
         }
         self->slot.SetUVScroll(0.05f * self->work.trail.scroll, 0.0f);
     }
@@ -2513,7 +2466,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
             ++self->state;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         self->slot.alpha -= 0.2f * self->work.glow.peak;
         if (self->slot.alpha < 0.0f) {
             self->Free();
@@ -2703,8 +2656,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
     }
     self->work.steer.yawRate = self->work.driver->itemBus->slipYawRate;
     if (DEG_TO_RAD(4.0f) < Math_FAbs(self->work.steer.yawRate)) {
-        self->slot.alpha += 0.2f;
-        if (1.0f < self->slot.alpha) self->slot.alpha = 1.0f;
+        DrawEffect_FadeIn(self, 0.2f);
         self->work.steer.spin = self->work.steer.yawRate;
         if (self->work.flags[0] < 0) {
             self->work.flags[0] = SoundMgr_FindFreeSEChannel(SE_KART_SPIN);
@@ -2713,8 +2665,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
         self->work.timers[0] = 10;
     } else {
         if (self->work.timers[0] == 0) {
-            self->slot.alpha -= 0.1f;
-            if (self->slot.alpha < 0.0f) {
+            if (DrawEffect_FadeStep(self, 0.1f)) {
                 self->slot.alpha = 0.0f;
                 if (self->work.flags[0] >= 0) {
                     SoundMgr_StopSE_OrSpecial(SE_KART_SPIN, self->work.flags[0]);
@@ -3100,8 +3051,7 @@ void KartFx_KlaxonWave_Update(DrawEffect *self) {
     Vec3_Scale(10.0f * magnitude, &towardCamera, &towardCamera);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &towardCamera);
     self->scale = 4.0f * self->work.fade.level;
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -3127,14 +3077,14 @@ void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
         self->state = DRAWEFFECT_STATE_RUN;
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
-        if (self->work.timers[0] == 0) { self->state = 2; self->step = 0; }
+        if (self->work.timers[0] == 0) { self->state = DRAWEFFECT_STATE_OUT; self->step = 0; }
         break;
-    case 2:
-        if (Decay(&self->slot.alpha, 0.2f)) {
-            self->slot.visible = 0; self->state = 3; self->step = 0;
+    case DRAWEFFECT_STATE_OUT:
+        if (DrawEffect_FadeStep(self, 0.2f)) {
+            self->slot.visible = 0; self->state = DRAWEFFECT_STATE_END; self->step = 0;
         }
         break;
-    case 3:
+    case DRAWEFFECT_STATE_END:
         self->Free();
         return;
     }
@@ -3160,8 +3110,8 @@ void KartFx_KlaxonWaveSpark_Update(DrawEffect *self) {
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
-    GrowToLimit(&self->work.ramp.t, 0.3f, 1.0f);
-    if (Decay(&self->slot.alpha, 0.1f)) {
+    Float_StepUp(&self->work.ramp.t, 0.3f, 1.0f);
+    if (DrawEffect_FadeStep(self, 0.1f)) {
         DrawEffect_HideAndFree(self);
         return;
     }
@@ -3172,8 +3122,7 @@ void KartFx_KlaxonWaveSpark_Update(DrawEffect *self) {
     Vec3_Scale(10.0f * magnitude, &towardCamera, &towardCamera);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &towardCamera);
     self->scale = 3.0f * self->work.ramp.t;
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -3253,7 +3202,7 @@ void KartFx_KlaxonSpark_Update(DrawEffect *self) {
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
-    if (Decay(&self->slot.alpha, 0.1f)) {
+    if (DrawEffect_FadeStep(self, 0.1f)) {
         self->Free();
         return;
     }
@@ -3269,6 +3218,8 @@ void KartFx_KlaxonSpark_Update(DrawEffect *self) {
     else self->slot.visible = 1;
 }
 
+/* Spawns the seven pie blots (KartFx_Cream_Update, variants 0-6) on the
+ * driver and ends. */
 void KartFx_CreamSpawner_Update(DrawEffect *self)
 {
     { int i; for (i = 0; i < 7; ++i) {
@@ -3280,6 +3231,9 @@ void KartFx_CreamSpawner_Update(DrawEffect *self)
     } }
     self->Free();
 }
+
+/* KartFx_Cream_Update's steps while it runs. */
+enum CreamStep { CREAM_START, CREAM_GROW, CREAM_STICK, CREAM_SLIDE };
 
 /* One of the seven blots of cream on the screen of a kart hit by the pie
  * (variant 0 the big one in the middle, 1..6 small ones at a random angle
@@ -3320,12 +3274,12 @@ void KartFx_Cream_Update(DrawEffect *self)
         /* Initialization continues immediately into the growth state. */
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
-        case 0:
+        case CREAM_START:
             self->work.timers[0] = 0;
             if (self->variant != 0) self->work.timers[0] = Rand_RangeInt(5, 10);
             self->work.timers[1] = 3;
             ++self->step;
-        case 1:
+        case CREAM_GROW:
             if (self->work.timers[0] == 0) {
                 self->work.streamer.grow += 0.3f;
                 if (1.0f < self->work.streamer.grow) {
@@ -3335,14 +3289,14 @@ void KartFx_Cream_Update(DrawEffect *self)
                 }
             }
             break;
-        case 2:
+        case CREAM_STICK:
             if (self->work.timers[0] == 0) {
                 self->work.timers[0] = 0;
                 if (self->variant != 0) self->work.timers[0] = Rand_RangeInt(10, 30);
                 ++self->step;
             }
             break;
-        case 3:
+        case CREAM_SLIDE:
             if (self->work.timers[0] == 0) {
                 if (self->variant == 0) self->vel.y -= 0.001f;
                 else self->vel.y -= 0.0015f;
@@ -3357,19 +3311,19 @@ void KartFx_Cream_Update(DrawEffect *self)
         {
             ItemEffectBus *state = self->work.driver->itemBus;
             if (self->work.timers[1] == 0 && state->HasFlag(ITEMFX_ITEM_STRUCK)) {
-                self->state = 2;
+                self->state = DRAWEFFECT_STATE_OUT;
                 self->step = 0;
             }
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             Vec3_Set(&self->vel, 0.0f, 0.0f, 0.0f);
             ++self->step;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             self->work.streamer.grow += 0.2f;
-            if (self->Expired(0.1f)) {
+            if (DrawEffect_FadeStep(self, 0.1f)) {
                 self->Free();
                 return;
             }
@@ -3405,6 +3359,11 @@ static inline void SetTint(DrawEffect *self, int red, int green, int blue) {
     if (blue) self->work.tint.blue = 1.0f;
 }
 
+/* KartFx_KartTint_Update's third state (in the second it waits for one of
+ * its flags) and that state's steps. */
+enum { KARTTINT_SHOWN = 2 };
+enum KartTintStep { KARTTINT_START, KARTTINT_HOLD, KARTTINT_FADE };
+
 /* Tints the kart red (ITEMFX_ENRAKU), green (ITEMFX_ONARA) or blue
  * (ITEMFX_BIKUURI_BALL), fading in and out, and restores it at the end. */
 void KartFx_KartTint_Update(DrawEffect *self) {
@@ -3431,28 +3390,28 @@ void KartFx_KartTint_Update(DrawEffect *self) {
             self->work.timers[3] = 0; ++self->state; self->step = 0;
         }
         break;
-    case 2:
+    case KARTTINT_SHOWN:
         if (self->work.timers[3] == 0 && (red || green || blue)) {
             PickColor(self, red, green, blue);
             self->step = 0; self->work.timers[3] = 60;
         }
         switch (self->step) {
-        case 0:
+        case KARTTINT_START:
             if (self->work.flags[0] == 0) self->work.timers[0] = 120;
             else self->work.timers[0] = 60;
             self->work.timers[1] = 10; self->work.timers[2] = 3; self->work.flags[1] = 1; ++self->step;
-        case 1:
+        case KARTTINT_HOLD:
             if (self->work.timers[1] != 0) {
                 self->work.tint.alpha += 0.2f;
                 if (1.0f < self->work.tint.alpha) self->work.tint.alpha = 1.0f;
             } else {
-                if (DecayTo(&self->work.tint.alpha, 0.01f, 0.9f)) self->work.tint.alpha = 0.9f;
+                Float_StepDown(&self->work.tint.alpha, 0.01f, 0.9f);
             }
             if (self->work.timers[2] == 0 && interrupt) self->work.timers[0] = 0;
             if (self->work.timers[0] == 0) ++self->step;
             break;
-        case 2:
-            if (DecayTo(&self->work.tint.alpha, 0.01f, 0.0f)) {
+        case KARTTINT_FADE:
+            if (Decay(&self->work.tint.alpha, 0.01f)) {
                 self->work.tint.alpha = 0.0f; self->ResetShadow();
                 self->state = DRAWEFFECT_STATE_RUN; self->step = 0; return;
             }
@@ -3484,7 +3443,7 @@ void KartFx_KartTint_Update(DrawEffect *self) {
         }
         break;
     }
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* One curse wisp (FXMODEL_NOROI) rising from the kart, every 15 frames
@@ -3533,8 +3492,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN: break;
     }
     if (self->work.timers[0] == 0) {
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             DrawEffect_HideAndFree(self);
             return;
         }
@@ -3544,8 +3502,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
         if (1.0f < self->slot.alpha) self->slot.alpha = 1.0f;
     }
     self->rot.z = Angle_Wrap(self->rot.z - DEG_TO_RAD(5.0f));
-    self->work.scaled.grow += 0.05f;
-    if (1.0f < self->work.scaled.grow) self->work.scaled.grow = 1.0f;
+    Float_StepUp(&self->work.scaled.grow, 0.05f, 1.0f);
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.003f;
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
@@ -3602,13 +3559,9 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
             active = 1;
         }
         if (active != 0) {
-            self->slot.alpha += 0.1f;
-            if (1.0f < self->slot.alpha) {
-                self->slot.alpha = 1.0f;
-            }
+            DrawEffect_FadeIn(self, 0.1f);
         } else {
-            self->slot.alpha -= 0.1f;
-            if (self->slot.alpha < 0.0f) {
+            if (DrawEffect_FadeStep(self, 0.1f)) {
                 self->slot.alpha = 0.0f;
             }
         }
@@ -3643,6 +3596,8 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
     DrawEffect_TickTimers(d->timers);
 }
 
+/* Spawns four curse puffs (Effect_CurseSmoke_Update) at each rear wheel
+ * and ends. */
 void Effect_CurseSmokeSpawner_Update(DrawEffect *self)
 {
     for (int side = 0; side < 2; side++) {
@@ -3708,7 +3663,7 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
             self->state++;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         self->work.piece.grow += 0.005f;
         self->work.piece.alpha -= 0.05f;
         if (self->work.piece.alpha < 0.0f) {
@@ -3922,13 +3877,9 @@ void Effect_FreezeKart_Update(DrawEffect *self)
         }
     }
     if (self->work.driver->itemBus->HasFlag(ITEMFX_YUKI_GUMO)) {
-        self->slot.alpha += 0.05f;
-        if (1.0f < self->slot.alpha) {
-            self->slot.alpha = 1.0f;
-        }
+        DrawEffect_FadeIn(self, 0.05f);
     } else {
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             self->slot.alpha = 0.0f;
         }
     }
@@ -3967,13 +3918,9 @@ void Effect_ItemSeal_Update(DrawEffect *self)
         return;
     }
     if (self->work.driver->itemBus->HasFlag(ITEMFX_ITEM_FUUIN)) {
-        self->slot.alpha += 0.1f;
-        if (1.0f < self->slot.alpha) {
-            self->slot.alpha = 1.0f;
-        }
+        DrawEffect_FadeIn(self, 0.1f);
     } else {
-        self->slot.alpha -= 0.1f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.1f)) {
             self->slot.alpha = 0.0f;
         }
     }
@@ -4013,13 +3960,9 @@ void Effect_OnchiSound_Update(DrawEffect *self)
     }
 
     if (self->work.driver->itemBus->HasFlag(ITEMFX_ONCHI_HIT)) {
-        self->slot.alpha += 0.05f;
-        if (1.0f < self->slot.alpha) {
-            self->slot.alpha = 1.0f;
-        }
+        DrawEffect_FadeIn(self, 0.05f);
     } else {
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             self->slot.alpha = 0.0f;
         }
     }
@@ -4072,8 +4015,7 @@ void Effect_SmokePieceSpawner_Update(DrawEffect *self)
             e->pos.y += Rand_RangeFloat(-1.0f, 1.0f);
             e->pos.z += Rand_RangeFloat(-1.0f, 1.0f);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.5f);
-            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            DrawEffect_Scatter(e, -180.0f, 180.0f);
             e->work.smoke.grows = 0;
             e->work.smoke.size = SMOKE_NORMAL;
             e->work.smoke.kind = SMOKE_WHITE;
@@ -4187,8 +4129,7 @@ void Effect_ChangeSmoke_Update(DrawEffect *self)
     Vec3_Subtract_DestFirst(&off, &world, &g_drawEffectCamera.eye);
     Vec3_Scale(self->scale * (-2.5f * (1.0f / Vec3_Magnitude(&off))), &off, &off);
     Vec3_Add_DestFirst(&self->pos, &world, &off);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -4479,10 +4420,7 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
     }
 
     if (self->work.driver->itemBus->HasFlag(ITEMFX_MAGNET)) {
-        self->slot.alpha += 0.05f;
-        if (1.0f < self->slot.alpha) {
-            self->slot.alpha = 1.0f;
-        }
+        DrawEffect_FadeIn(self, 0.05f);
         if (self->work.flags[0] < 0) {
             self->work.flags[0] = SoundMgr_FindFreeSEChannel(SE_KYUUSYUU);
             if (self->work.flags[0] >= 0) {
@@ -4492,8 +4430,7 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
             SoundMgr_PlaySE_WithChannel(SE_KYUUSYUU, self->pos, self->work.flags[0]);
         }
     } else {
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             self->slot.alpha = 0.0f;
         }
         if (self->work.flags[0] >= 0) {

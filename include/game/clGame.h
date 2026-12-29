@@ -63,6 +63,7 @@ int PcbRole_PromoteToClientConfirmed(void);
 void SetLocalPcbRole(int role);
 void SetPlayerCarObject(struct clCarObject *p);
 void SetRaceResultLatestPtr(void *p);
+void SetRaceStartFlag(unsigned char v);
 void SetReverseRoundFlag(int v);
 void SetSyncTarget(int);
 int SetTimerModeEnabled(int v);

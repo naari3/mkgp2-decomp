@@ -16,7 +16,6 @@
 #include "game/types/PlayerData.h"
 #include "game/clsound/ClSound.h"
 
-#include "game/types/MtxTypes.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/TextManager.h"
@@ -26,9 +25,7 @@
 #include "game/CourseTables.h"
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/unused_zero.h"
-#include "game/types/InputPlayer.h"
 #include "game/types/ResCtrl.h"
-#include "game/types/FxData.h"
 #include "game/types/clCSPartsInerface.h"
 #include "game/SpriteAnimHandle_private.h"
 #include "game/SpriteGroupCreate.h"

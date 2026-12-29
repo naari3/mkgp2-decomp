@@ -37,6 +37,7 @@
 #include "game/AnimState.h"
 #include "game/KartItem.h"
 #include "game/types/AnimEntry.h"
+#include "game/DrawEffectScatter.h"
 
 /* The pump (ITEM_PUMP, it_w_09_pump.dat on its stand it_w_09_pump_dodai.dat).
  * Held in the hand (Item_Pump_Held), then mounted on the kart for 600
@@ -498,9 +499,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    if (sub->timers[1] == 0) {
-        ItemTracker_SetTrackPhase(self, 1);
-    }
+    Item_BackOnTrackAfter(self, sub->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -542,8 +541,7 @@ static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *sub) {
             e->variant = 2;
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
-            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
-            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            DrawEffect_Scatter(e, -90.0f, -30.0f);
             e->work.driver = sub->target;
         }
     }
@@ -570,9 +568,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->EaseScale(3.0f);
-    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &sub->anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
 }
 
 /* On a wall: five ink blots flung back from it and an ink mark on the

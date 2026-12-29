@@ -533,6 +533,7 @@ void TitleDecode(void *unused, unsigned char *title, unsigned char *sub, unsigne
     *idx = c;
 }
 
+/* Packs a title back into what TitleDecode splits. */
 void calc_title_params(void *unused, unsigned short *code, unsigned char *sub, unsigned char title,
                        unsigned char lo, int idx) {
     unsigned char hi;

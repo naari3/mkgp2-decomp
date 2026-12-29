@@ -51,9 +51,12 @@ extern "C" {
 }
 }
 
+/* jobj.c's joint search; jobj.h does not declare it. Declared with the
+ * untyped pointers this file passes (the archive symbol and descriptor). */
 extern "C" HSD_JObj *HSD_JObjFindByJoint(void *symbol, void *root, HSD_JObj *jobj);
 
 extern "C" {
+/* model.cpp, which has no header. */
 extern void clModelM_Construct(AnimRow*, HSD_JObj**, HSD_JObj**);
 extern int lGetJObjList(HSD_JObj *, HSD_JObj**, int);
 #include "game/Debug.h"
@@ -66,6 +69,8 @@ void clNormal3D::ReleaseAnimResource()
     }
 }
 
+/* Puts jobj and its subtree (not looking under instances) into table from
+ * `index` on, and returns the next free index. */
 int lGetJObjList(HSD_JObj* jobj, HSD_JObj** table, int index)
 {
     if (jobj != 0) {
@@ -210,6 +215,8 @@ int clNormal3D::RenderJObjEx(HSD_JObj *jobj, int mode)
     return 1;
 }
 
+/* Each frame `mtx` becomes jobj's user matrix (the root when jobj is 0),
+ * and the position and matrix getters read it. */
 int clNormal3D::BindMatrixSource(float (*mtx)[4], HSD_JObj *jobj)
 {
     if (root == 0) {
@@ -224,6 +231,7 @@ int clNormal3D::BindMatrixSource(float (*mtx)[4], HSD_JObj *jobj)
     return 1;
 }
 
+/* As BindMatrixSource, but the getters keep reading the joint. */
 int clNormal3D::SetAnimBinding(float (*mtx)[4], HSD_JObj *jobj)
 {
     if (root == 0) {
@@ -248,6 +256,8 @@ static void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
     jobj->flags &= ~flags;
 }
 
+/* Drops either binding and clears the joint's user-matrix flags
+ * (set by HSD_JObjSetUserMtx). */
 int clNormal3D::ClearAnimBinding()
 {
     if (root == 0) {
@@ -257,7 +267,7 @@ int clNormal3D::ClearAnimBinding()
     animMtx = 0;
     HSD_JObj *jobj = boundJoint;
     if (jobj != 0) {
-        jobj_clear_flags(jobj, 0x03800000);
+        jobj_clear_flags(jobj, JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
         HSD_JObjSetMtxDirty(jobj);
     }
     boundJoint = 0;
@@ -416,6 +426,8 @@ inline void clNormal3D::RestoreRotations() {
     }
 }
 
+/* The joint's rotation holds Euler angles in x, y and z: turns them into
+ * a quaternion and marks the joint as using one. */
 static void ConvertRotation(HSD_JObj *joint) {
     if (joint) {
         Vec angles;
@@ -517,6 +529,8 @@ int clNormal3D::Exec()
     return 1;
 }
 
+/* Starts at `frame` (a negative one is refused) with `speed` frames per
+ * Exec; endFrame 0 means no loop. */
 int clNormal3D::StartAnim(float frame, float speed, float endFrame)
 {
     if (root == 0) {
@@ -531,6 +545,7 @@ int clNormal3D::StartAnim(float frame, float speed, float endFrame)
     return 1;
 }
 
+/* count plus the joints in jobj's subtree, not looking under instances. */
 int clNormal3D::CountJObjs(HSD_JObj *jobj, int count)
 {
     if (jobj != 0) {
@@ -905,6 +920,8 @@ void clNormal3D::SetColorRGBA(HSD_JObj *model, float r, float g, float b, float 
     }
 }
 
+/* ORs flags into the render mode of every material from jobj (the root
+ * when 0) down, and of the joints after it. */
 void clNormal3D::SetFlags(unsigned int flags, HSD_JObj *jobj)
 {
     if (jobj == 0) {

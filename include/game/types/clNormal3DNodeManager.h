@@ -33,4 +33,6 @@ public:
     void ReleaseSlot(cLNormal3DWrap_Slot *slot);
 };
 
+extern "C" clNormal3DNodeManager *g_normal3DWrapMgr; /* DrawEffectPool.cpp */
+
 #endif /* GAME_TYPES_CLNORMAL3DNODEMANAGER_H */

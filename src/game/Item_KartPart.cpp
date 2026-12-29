@@ -32,6 +32,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/DrawEffectScatter.h"
 
 /* The part model's base scale; the anim keys below scale it per axis. */
 static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
@@ -302,16 +303,10 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (w->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, w->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_React(self, ITEM_REACT_ITEM_HIT);
-                return;
-            }
-            Item_React(self, ITEM_REACT_PUSHED);
+            Item_ReactToHit(self);
             return;
         }
         if (self->CheckWallCollision(0, 0)) {
@@ -337,10 +332,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
-        Item_SetFadeDelay(self, &w->timers[0]);
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
+        Item_BeginFallFade(self, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -352,9 +344,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
             return;
         }
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.1f;
-    }
+    Item_FallUnlessTimeout(self, -0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
         self->position.y += (gy - w->u18.groundY);
         w->u18.groundY = gy;
@@ -380,8 +370,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            DrawEffect_Scatter(e, -180.0f, 180.0f);
             e->work.smoke.grows = 1;
             e->work.smoke.size = SMOKE_NORMAL;
             e->work.driver = w->target;

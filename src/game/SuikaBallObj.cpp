@@ -59,7 +59,6 @@ SuikaBallObj::~SuikaBallObj() {
     }
     obj = 0;
 }
-extern "C" {
 /* One frame of the watermelon ball. A kart (when given) that touches it
  * pushes it out and bounces it; hit near the kart's centre line the ball
  * is kicked along the kart's heading (twice its speed), a little off it at
@@ -246,5 +245,4 @@ int SuikaBallObj::Render() {
         return jobj->RenderJObjTree(7);
     }
     return (int)jobj;
-}
 }

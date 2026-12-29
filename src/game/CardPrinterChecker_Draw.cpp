@@ -3,6 +3,7 @@
 #include "game/types/va_list.h"
 #include "game/types/TextManager.h"
 #include "game/BootDispatcher.h"
+#include "game/CardPrinterChecker_Draw.h"
 /* The card printer check's text (0x8008F5D4..0x8008FA2C): formatted text
  * helpers and the status drawing, with the error labels E51..E55 and the
  * reader's status bytes.

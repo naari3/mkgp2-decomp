@@ -7,8 +7,6 @@
 #include "game/types/ItemObject.h"
 
 #include "game/types/KartDriver.h"
-extern "C" {
-}
 
 /* Start fading the sprite in: transparent now, alpha animated from here. */
 static inline void Item_BeginFadeIn(ItemObject *item)
@@ -33,6 +31,12 @@ static inline void Item_HideInFirstPerson(ItemObject *item, struct KartDriver *k
     } else {
         item->sprite.animated = 1;
     }
+}
+
+/* Fades the sprite in by rate, up to opaque. */
+inline void ItemObject::FadeIn(float rate) {
+    sprite.alpha += rate;
+    if (1.0f < sprite.alpha) sprite.alpha = 1.0f;
 }
 
 #endif /* GAME_ITEMSPRITEINLINE_H */

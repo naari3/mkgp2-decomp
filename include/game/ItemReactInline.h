@@ -8,6 +8,22 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemSpriteAnim.h"
 
+/* Circle the kart that hit the item until `keep` runs out, then end. */
+static inline void Item_OrbitThenFinish(ItemObject *item, Vec *anchor, unsigned int keep, float spinX, float spinY)
+{
+    if (item->OrbitAnchorKart(anchor, keep, spinX, spinY)) {
+        Item_Finish(item);
+    }
+}
+
+/* Pull the item back to its owner's kart, then end. */
+static inline void Item_PullBackThenFinish(ItemObject *item, float *tether, float tetherScale, float spinX, float spinY)
+{
+    if (Item_AdvanceTetherToJoint13(tetherScale, spinX, spinY, item, tether)) {
+        Item_Finish(item);
+    }
+}
+
 /* A reaction to being pushed: circles the kart that hit it for 30 frames,
  * spinning by spinX and spinY, then ends. */
 static inline void Item_OrbitHitter(ItemObject *item, Vec *anchor, unsigned int *timer, float scale, float spinX, float spinY)
@@ -20,9 +36,7 @@ static inline void Item_OrbitHitter(ItemObject *item, Vec *anchor, unsigned int 
         break;
     }
     item->EaseScale(scale);
-    if (item->OrbitAnchorKart(anchor, *timer, spinX, spinY)) {
-        Item_Finish(item);
-    }
+    Item_OrbitThenFinish(item, anchor, *timer, spinX, spinY);
 }
 
 /* A reaction to meeting the owner's kart: pulled back to it, then ends. */
@@ -35,9 +49,7 @@ static inline void Item_ReturnToOwner(ItemObject *item, float *tether, float *te
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(*tetherScale, spinX, spinY, item, tether)) {
-        Item_Finish(item);
-    }
+    Item_PullBackThenFinish(item, tether, *tetherScale, spinX, spinY);
 }
 
 /* Item_ReturnToOwner that also starts the item's sprite animation `anim`. */
@@ -51,9 +63,7 @@ static inline void Item_ReturnToOwnerAnim(ItemObject *item, float *tether, float
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(*tetherScale, spinX, spinY, item, tether)) {
-        Item_Finish(item);
-    }
+    Item_PullBackThenFinish(item, tether, *tetherScale, spinX, spinY);
 }
 
 /* The same with the animation started first. */
@@ -67,9 +77,7 @@ static inline void Item_ReturnToOwnerAnimFirst(ItemObject *item, float *tether, 
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(*tetherScale, spinX, spinY, item, tether)) {
-        Item_Finish(item);
-    }
+    Item_PullBackThenFinish(item, tether, *tetherScale, spinX, spinY);
 }
 
 /* The same with the animation started between stopping the item and
@@ -86,9 +94,7 @@ static inline void Item_ReturnToOwnerStopAnim(ItemObject *item, float *tether, f
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(*tetherScale, spinX, spinY, item, tether)) {
-        Item_Finish(item);
-    }
+    Item_PullBackThenFinish(item, tether, *tetherScale, spinX, spinY);
 }
 
 /* A reaction that drops the item to `targetHeight` above the ground while it

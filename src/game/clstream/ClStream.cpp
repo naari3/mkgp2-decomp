@@ -23,7 +23,6 @@ unsigned char g_clStreamAttractVolume = 0x80;
 unsigned char g_clStreamBus0Volume = 0x80;
 unsigned char g_clStreamBus1Volume = 0x80;
 extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0Volume, g_clStreamAttractVolume, g_clStreamGameVolume;
-extern int OSRestoreInterrupts(int);
 #include "game/Debug.h"
 
 #include "dolphin/dvd.h"

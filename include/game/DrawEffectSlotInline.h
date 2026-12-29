@@ -24,6 +24,13 @@ static inline void DrawEffect_PlaceSlot(DrawEffect *e)
     DrawEffect_UpdateSlotRotScale(e);
 }
 
+/* The same without the rotation. */
+static inline void DrawEffect_PlaceSlotUnturned(DrawEffect *e)
+{
+    e->slot.SetPositionFromVec(e->pos);
+    e->slot.SetScaleUniform(e->scale);
+}
+
 /* Hide the slot while the race is seen from `kart`'s driver seat (the
  * first-person view), show it otherwise. */
 static inline void DrawEffect_HideInFirstPerson(DrawEffect *e, struct KartDriver *kart)
@@ -37,6 +44,21 @@ static inline void DrawEffect_HideAndFree(DrawEffect *e)
 {
     e->slot.visible = 0;
     e->Free();
+}
+
+/* Fades the slot out by `step`; 1 once it is gone. */
+static inline int DrawEffect_FadeStep(DrawEffect *e, float step)
+{
+    e->slot.alpha -= step;
+    if (e->slot.alpha < 0.0f) return 1;
+    return 0;
+}
+
+/* Fades the slot in by `step`, up to opaque. */
+static inline void DrawEffect_FadeIn(DrawEffect *e, float step)
+{
+    e->slot.alpha += step;
+    if (1.0f < e->slot.alpha) e->slot.alpha = 1.0f;
 }
 
 #endif /* GAME_DRAWEFFECTSLOTINLINE_H */

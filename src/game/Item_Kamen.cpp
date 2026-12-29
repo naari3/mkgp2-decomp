@@ -37,6 +37,7 @@
 #include "game/types/math_fns.h"
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
+#include "game/DrawEffectScatter.h"
 
 /* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
  * in versus mode, else a random one). Held until used, then thrown (speed
@@ -186,9 +187,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEMCOLL_BLOCKED:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         Item_HitOff(self);
-        self->velocity.x *= 0.2f;
-        self->velocity.z *= 0.2f;
-        self->velocity.y = 2.0f;
+        Item_SlowAndThrowUp(self, 0.2f, 2.0f);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
         Item_React(self, ITEM_REACT_BLOCKED);
         return;
@@ -203,16 +202,12 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    if (sub->timers[1] == 0) {
-        ItemTracker_SetTrackPhase(self, 1);
-    }
+    Item_BackOnTrackAfter(self, sub->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_ApplyHitImpulse(self);
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
-            self->velocity.y = 2.0f;
+            Item_SlowAndThrowUp(self, 0.2f, 2.0f);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
@@ -315,8 +310,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
                 if (e) {
                     Vec3_Copy(&e->pos, &self->position);
                     Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-                    Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                    DrawEffect_Scatter(e, -180.0f, 180.0f);
                     e->work.smoke.grows = 1;
                     e->work.smoke.size = SMOKE_NORMAL;
                     e->work.smoke.kind = SMOKE_SIRATAMA;

@@ -38,7 +38,7 @@ void Mtx_TransposeFromMtx44(float dst[3][4], float src[4][4]);
 void Mtx_Copy(float dst[3][4], const float src[3][4]);
 float Mtx_GetPitchOfNegX(float src[3][4]);
 void Mtx_Lerp(float out[3][4], float a[3][4], float b[3][4], float t);
-void Vec3_Normalize_SafeXZY(Vec *dst, Vec *src);
+void Vec3_NormalizeOrForward(Vec *dst, Vec *src);
 float Rand_RangeFloat(float min, float max);
 float Rand_RangeFloatMax(float max);
 int Rand_RangeInt(int min, int max);
@@ -60,7 +60,7 @@ void Vec3_ScaleXZ(Vec *dst, const Vec *src, float scale);
 void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 float Vec3_ToPitch(const Vec *v);
 float Vec3_ToYaw(const Vec *v);
-void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal);
+void Vec3_ReflectKeepLength(Vec *out, Vec dir, Vec normal);
 void Vec3_ToYawPitch(const Vec *v, float *outPitch, float *outYaw);
 void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles);
 

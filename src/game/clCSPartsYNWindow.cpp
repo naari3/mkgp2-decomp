@@ -13,6 +13,7 @@
 #include "game/types/MnPromptPair.h"
 #include "game/types/clCSPartsWindowArrow.h"
 #include "game/types/clCSPartsYNWindow.h"
+#include "game/FloatStep.h"
 #include <stdarg.h>
 
 extern "C" {
@@ -352,10 +353,7 @@ void clCSPartsYNWindow::Update() {
             }
         } else {
             if (s->sel > 0.0f) {
-                s->sel -= 1.0f;
-                if (s->sel < 0.0f) {
-                    s->sel = 0.0f;
-                }
+                Float_StepDown(&s->sel, 1.0f, 0.0f);
             }
         }
         s->ox += g_ynWindowButtonOffsets[i].x;

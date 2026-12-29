@@ -71,9 +71,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.1f;
-    }
+    Item_FallUnlessTimeout(self, -0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
         self->position.y += (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
@@ -222,9 +220,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (sub->timers[2] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, sub->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -314,7 +310,5 @@ static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->EaseScale(5.0f);
-    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[1], 0.0f, DEG_TO_RAD(20.0f))) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &sub->anchor, sub->timers[1], 0.0f, DEG_TO_RAD(20.0f));
 }

@@ -19,6 +19,8 @@
 #include "game/types/PcbLinkSlot.h"
 #include "game/clFlowCourse.h"
 #include "game/CreditHud.h"
+#include "game/CourseUiTables.h"
+#include "game/clGame.h"
 
 /* The cup id of course select slot i (each slot has a normal and a mirror row). */
 namespace course_rows {
@@ -62,11 +64,6 @@ short g_cupMapIds[8][2] = {
 }
 
 namespace course_sel {
-extern "C" {
-/* Course select: applies the cup/variant pair at index and loads its course. */
-short Course_GetNameSprite(int cup, int round);
-
-}
 }
 /* SpriteHandle.h takes a ResCtrl *; the course icons are passed as they are
  * (CourseIcon *), so this file keeps a void * view and cannot include
@@ -111,10 +108,8 @@ extern short g_cupMapIds[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
-short Course_GetNameSprite(int cup, int round);
 /* (still course_update's block; see the note above) */
 int SetCourseParams(int cup, int longRound, int variant, int reverse);
-void SetSyncTarget(int);
 bool IsSyncReached(void);
 int GetDisplayBufferIndex(void);
 }
@@ -1136,7 +1131,7 @@ void clFlowCourse::SetCourse(int index) {
         cupId = CUP_MR;
         break;
     }
-    preview.resId = course_sel::Course_GetNameSprite(cupId, index % 2);
+    preview.resId = Course_GetNameSprite(cupId, index % 2);
     preview.Show(265.0f, 388.0f, 1.0f);
 }
 namespace course_update {

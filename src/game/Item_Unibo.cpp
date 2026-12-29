@@ -16,6 +16,8 @@
 #include "game/ItemTracker.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
+#include "game/ItemMotionInline.h"
+#include "game/FloatStep.h"
 
 /* The unibo (ITEM_UNIBO, it_u_05_uni.dat): held in the hand until used
  * (Item_Tick_Unibo); a use (ITEM_LAUNCH_RELEASE) spawns three ITEM_UNIBO_HIT
@@ -99,9 +101,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
     }
-    if (w->timers[1] == 0) {
-        ItemTracker_SetTrackPhase(self, 1);
-    }
+    Item_BackOnTrackAfter(self, w->timers[1]);
     if (w->timers[3] == 0) {
         if (!w->driver->itemBus->HasFlag(ITEMFX_UNIBO)) {
             w->timers[0] = 0;
@@ -118,10 +118,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
             return;
         }
     }
-    w->u14.t += 0.05f;
-    if (1.0f < w->u14.t) {
-        w->u14.t = 1.0f;
-    }
+    Float_StepUp(&w->u14.t, 0.05f, 1.0f);
     w->u18.angle = Angle_Wrap(DEG_TO_RAD(-5.0f) + w->u18.angle);
     Vec3_Set(&self->position, 0.0f, 5.0f, 10.0f * w->u14.t);
     Vec2_RotateY(&self->position, &self->position, w->u18.angle);

@@ -397,7 +397,7 @@ void KartDriver::Init()
     itemKind = ITEMTARGET_NONE;
     finished = 0;
     SetParticipantIndex(-1);
-    lap = 0x3E7;
+    lap = 999;
     rankFixed = 0;
     rank = 0;
     raceSlot = 0;
@@ -474,6 +474,22 @@ KartDriver::~KartDriver()
     RaceSlot_SetDriverPtr((int)raceSlot, 0);
 }
 
+/* Shows or hides one of the driver's heads (happy, normal, sad), when the
+ * driver has it. */
+inline void KartDriver::ShowHead(HSD_JObj *head)
+{
+    if (head) {
+        driver->ShowJObj(head, JOBJ_HIDDEN);
+    }
+}
+
+inline void KartDriver::HideHead(HSD_JObj *head)
+{
+    if (head) {
+        driver->HideJObj(head, JOBJ_HIDDEN);
+    }
+}
+
 /* The joints and extras only some characters have (suspension, propeller,
  * wing, bar, ponytail), and the resting heights of engine and body. */
 inline void KartDriver::FindSpecialJoints(int characterId, int kartType) {
@@ -517,15 +533,17 @@ inline void KartDriver::FindSpecialJoints(int characterId, int kartType) {
         ponytailJoint = 0;
         ponytail = 0;
     }
-    if (headHappyJoint) driver->HideJObj(headHappyJoint, JOBJ_HIDDEN);
-    if (headNormalJoint) driver->ShowJObj(headNormalJoint, JOBJ_HIDDEN);
-    if (headSadJoint) driver->HideJObj(headSadJoint, JOBJ_HIDDEN);
+    HideHead(headHappyJoint);
+    ShowHead(headNormalJoint);
+    HideHead(headSadJoint);
     engineRestY = KartDriver_GetJointByIdx(this, KARTJOINT_ENGINE)[1][3];
     bodyRestY = KartDriver_GetJointByIdx(this, KARTJOINT_BODY)[1][3];
     sway = 1.0f;
     swayPhase = 0.0f;
 }
 
+/* The driver's fist and open-hand joints, or for Mametch, who has no
+ * hands, the happy, normal and sad face joints. */
 inline void KartDriver::FindHandJoints(int characterId) {
     if (chara == CHARA_MAMETCH) {
         handGoo = 0;
@@ -1688,15 +1706,9 @@ void KartDriver::ResetOnGoal() {
     dt = 1.0f;
     finished = 1;
     face = GetCharacterDataEntry(chara)->goalPose;
-    if (headHappyJoint != 0) {
-        driver->ShowJObj(headHappyJoint, JOBJ_HIDDEN);
-    }
-    if (headNormalJoint != 0) {
-        driver->HideJObj(headNormalJoint, JOBJ_HIDDEN);
-    }
-    if (headSadJoint != 0) {
-        driver->HideJObj(headSadJoint, JOBJ_HIDDEN);
-    }
+    ShowHead(headHappyJoint);
+    HideHead(headNormalJoint);
+    HideHead(headSadJoint);
 }
 
 /* Time ran out: drops the held item and shows the LOSES pose with the sad
@@ -1708,15 +1720,9 @@ void KartDriver::ResetOnTimeout() {
     dt = 1.0f;
     finished = 1;
     face = GetCharacterDataEntry(chara)->pose;
-    if (headHappyJoint != 0) {
-        driver->HideJObj(headHappyJoint, JOBJ_HIDDEN);
-    }
-    if (headNormalJoint != 0) {
-        driver->HideJObj(headNormalJoint, JOBJ_HIDDEN);
-    }
-    if (headSadJoint != 0) {
-        driver->ShowJObj(headSadJoint, JOBJ_HIDDEN);
-    }
+    HideHead(headHappyJoint);
+    HideHead(headNormalJoint);
+    ShowHead(headSadJoint);
 }
 
 int KartDriver::GetCurrentItemId() {

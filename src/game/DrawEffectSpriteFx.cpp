@@ -61,6 +61,7 @@
 #include "game/ResourceTable.h"
 #include "sysdolphin/baselib/displayfunc.h"
 #include "game/types/operator_new.h"
+#include "game/FloatStep.h"
 #undef Mtx44_Translate /* PompInkDrip_Render passes an address */
 /* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
  * file's static tables are addressed from it. */
@@ -1256,8 +1257,7 @@ void Effect_PompSquash_Update(DrawEffect *self) {
     self->slot.alpha = 1.0f - self->work.ramp.t;
     Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->pos, &root, &self->work.offset);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
 }
 
 /* The ink over a kart's screen after a pump shot hit it (FXMODEL_POMP_INK_TARE
@@ -1317,7 +1317,7 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
         self->work.children[1]->Free();
         self->Free();
     } else {
-        ItemObject_TickTimers(self->work.timers);
+        DrawEffect_TickTimers(self->work.timers);
     }
 }
 
@@ -1550,6 +1550,9 @@ static const int celebX1[17] = {160, 187, 116, 134, 188, 169, 241, 91, 157, 147,
 static const int celebY0[17] = {120, 150, 123, 149, 114, 154, 129, 142, 103, 128, 120, 150, 120, 129, 149, 158, 120};
 static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128, -2, 243, 206, 38, 33, 168, 206};
 
+/* Effect_ToonSmoke_Update's third state: the delay is over. */
+enum { TOONSMOKE_PUFF = 2 };
+
 /* One of the 17 toon smoke pops of Effect_ToonSmoke_SpawnAll
  * (DRAWFX_TOON_SMOKE): waits its delay, then grows, drifts from its start to
  * its end point and fades. Its per-pop tables are file statics, read from the
@@ -1585,17 +1588,13 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
             ++self->state;
         }
         break;
-    case 2:
+    case TOONSMOKE_PUFF:
         self->slot.visible = 1;
         if ((int)(celebDuration[self->variant] - self->work.timers[0]) < 5) {
-            self->scale += 0.2f;
-            if (1.0f < self->scale) {
-                self->scale = 1.0f;
-            }
+            Float_StepUp(&self->scale, 0.2f, 1.0f);
         } else {
             self->scale += (1.2f - 1.0f) / (float)(celebDuration[self->variant] - 5);
-            self->slot.alpha -= 1.0f / (float)(celebDuration[self->variant] - 5);
-            if (self->slot.alpha < 0.0f) {
+            if (DrawEffect_FadeStep(self, 1.0f / (float)(celebDuration[self->variant] - 5))) {
                 self->slot.alpha = 0.0f;
             }
         }
@@ -1692,10 +1691,7 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
             ReleaseResource(g_fireMovieFrames[behind]);
         }
         if (self->work.timers[0] > 110) {
-            self->work.fade.level += 0.1f;
-            if (1.0f < self->work.fade.level) {
-                self->work.fade.level = 1.0f;
-            }
+            Float_StepUp(&self->work.fade.level, 0.1f, 1.0f);
             SpriteHandle_SetCornerAlpha(self->work.handle[1],
                                         (unsigned char)(int)(255.0f * self->work.fade.level));
             SpriteHandle_SetActiveFlag(self->work.handle[1], 1);
@@ -1735,10 +1731,7 @@ static void FadeToBlack(DrawEffect *self) {
         SpriteHandle_Destroy(self->work.handle[0]);
         self->Free();
     } else {
-        self->work.fade.level += 0.05f;
-        if (1.0f < self->work.fade.level) {
-            self->work.fade.level = 1.0f;
-        }
+        Float_StepUp(&self->work.fade.level, 0.05f, 1.0f);
         SpriteHandle_SetCornerAlpha(self->work.handle[0], (unsigned char)(int)(255.0f * self->work.fade.level));
         SpriteHandle_RecomputeCull(self->work.handle[0]);
     }

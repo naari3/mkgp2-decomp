@@ -63,8 +63,7 @@ void Effect_WaterTip_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         self->vel.y -= 0.09f;
         if (self->work.timers[0] == 0) {
-            self->slot.alpha -= 0.2f;
-            if (self->slot.alpha < 0.0f) {
+            if (DrawEffect_FadeStep(self, 0.2f)) {
                 self->Free();
                 return;
             }
@@ -73,8 +72,7 @@ void Effect_WaterTip_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -90,16 +88,14 @@ void Effect_WaterRing_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         self->scale += 0.1f;
         if (self->work.timers[0] == 0) {
-            self->slot.alpha -= 0.1f;
-            if (self->slot.alpha < 0.0f) {
+            if (DrawEffect_FadeStep(self, 0.1f)) {
                 self->Free();
                 return;
             }
         }
         break;
     }
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -184,7 +180,7 @@ void Effect_Fog_Update(DrawEffect *self) {
             self->state++;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         self->work.scaled.grow += 0.01f;
         if (self->work.timers[0] == 0) {
             self->slot.alpha -= 1.0f / 15.0f;
@@ -222,8 +218,7 @@ void Effect_IsekiFire_Init(DrawEffect *self) {
             self->scale = 0.3f;
             break;
         }
-        self->slot.SetPositionFromVec(self->pos);
-        self->slot.SetScaleUniform(self->scale);
+        DrawEffect_PlaceSlotUnturned(self);
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:

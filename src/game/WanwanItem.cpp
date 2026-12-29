@@ -28,6 +28,7 @@
 #include "game/clGame.h"
 #include "game/ItemTicks.h"
 #include "game/ItemMotionInline.h"
+#include "game/FloatStep.h"
 
 /* Defined below. */
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work);
@@ -277,10 +278,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                         }
                     }
                 }
-                work->u18.f += 1.0f / 30.0f;
-                if (1.0f < work->u18.f) {
-                    work->u18.f = 1.0f;
-                }
+                Float_StepUp(&work->u18.f, 1.0f / 30.0f, 1.0f);
                 Vec2_RotateY(&self->velocity, &self->velocity,
                              work->u18.f *
                                  Angle_Wrap(work->u14.angle - Vec3_ToYaw(&self->velocity)));
@@ -328,16 +326,12 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (work->timers[2] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, work->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_ApplyHitImpulse(self);
-            self->velocity.y = 2.0f;
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
+            Item_Bounce(self, 2.0f, 0.2f);
             self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity));
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;

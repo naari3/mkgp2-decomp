@@ -33,6 +33,7 @@
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* Defined below. */
 extern void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w);
@@ -125,9 +126,7 @@ void Item_Tick_Shell(ItemObject *self) {
         }
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    for (int i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&w->timers[i]);
-    }
+    ItemObject_TickTimers(w->timers);
 }
 
 inline void GreenShellWork::StopRollSE() {
@@ -245,10 +244,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
-        w->spin += DEG_TO_RAD(2.0f);
-        if (DEG_TO_RAD(60.0f) < w->spin) {
-            w->spin = DEG_TO_RAD(60.0f);
-        }
+        Float_StepUp(&w->spin, DEG_TO_RAD(2.0f), DEG_TO_RAD(60.0f));
         GreenShell_Spin(self, w);
         int hit = self->CheckCollision();
         switch (hit) {
@@ -284,9 +280,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (w->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, w->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -345,10 +339,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
-        Item_SetFadeDelay(self, &w->timers[0]);
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
+        Item_BeginFallFade(self, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -359,9 +350,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
             return;
         }
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.2f;
-    }
+    Item_FallUnlessTimeout(self, -0.2f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
         self->position.y += gy - w->groundY;
         w->groundY = gy;

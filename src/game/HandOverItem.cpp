@@ -22,6 +22,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* The magic hand (ITEM_MAGIC_HAND), step by step: held at the kart's hand
  * until it is used; then it sways ahead of the kart for 600 frames (780 with
@@ -153,10 +154,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 2);
         }
-        sub->blend += 1.0f / 15.0f;
-        if (1.0f < sub->blend) {
-            sub->blend = 1.0f;
-        }
+        Float_StepUp(&sub->blend, 1.0f / 15.0f, 1.0f);
         sub->u14.angle = Angle_Wrap(DEG_TO_RAD(2.0f) + sub->u14.angle);
         Vec dir = { 0.0f, 7.0f, 10.0f };
         Vec2_RotateY(&dir, &dir, DEG_TO_RAD(45.0f) * sinf(sub->u14.angle));
@@ -183,14 +181,14 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             self->sprite.animated = 1;
             sub->blend = 0.0f;
             self->subStep++;
-            self->mode = 0;
+            self->mode = ITEM_STEP_SETUP;
         case HANDOVER_REACH:
             switch (self->mode) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Item_StartSpriteAnim(self, 2);
                 sub->u14.angle = 0.0f;
                 self->mode++;
-            case 1:
+            case ITEM_STEP_RUN:
                 Vec3_Lerp(&self->position, pa, self->position, sub->u14.angle);
                 sub->u14.angle += 0.05f;
                 if (1.0f < sub->u14.angle) {
@@ -199,38 +197,38 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
                     self->DispatchHit(0, &self->position, sub->target);
                     SoundMgr_PlaySE_Positional(SE_HAND_OVER, self->position, 0);
                     self->subStep++;
-                    self->mode = 0;
+                    self->mode = ITEM_STEP_SETUP;
                 }
                 break;
             }
             break;
         case HANDOVER_GRAB:
             switch (self->mode) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Item_StartSpriteAnim(self, 3);
                 self->mode++;
-            case 1:
+            case ITEM_STEP_RUN:
                 Vec3_Copy(&self->position, &pa);
                 if (self->sprite.state == SPRITE_ANIM_DONE) {
                     self->subStep++;
-                    self->mode = 0;
+                    self->mode = ITEM_STEP_SETUP;
                 }
                 break;
             }
             break;
         case HANDOVER_BRING_BACK:
             switch (self->mode) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 sub->u14.angle = 0.0f;
                 self->mode++;
-            case 1:
+            case ITEM_STEP_RUN:
                 Vec3_Lerp(&self->position, pb, self->position, sub->u14.angle);
                 sub->u14.angle += 0.05f;
                 if (1.0f < sub->u14.angle) {
                     sub->driver->GrantItemIfBounded(sub->takerState, 0);
                     sub->u14.angle = 1.0f;
                     self->subStep++;
-                    self->mode = 0;
+                    self->mode = ITEM_STEP_SETUP;
                 }
                 break;
             }
@@ -245,10 +243,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             break;
         }
         if (self->subStep != HANDOVER_FADE_OUT) {
-            sub->blend += 0.1f;
-            if (1.0f < sub->blend) {
-                sub->blend = 1.0f;
-            }
+            Float_StepUp(&sub->blend, 0.1f, 1.0f);
             y = Vec3_HorizontalYawTo(&pa, &pb);
             self->rotation.y =
                 Angle_Wrap(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);

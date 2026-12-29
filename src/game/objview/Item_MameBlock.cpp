@@ -29,6 +29,8 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/ItemFinish.h"
+#include "game/FloatStep.h"
 
 /* Per-character lift of the block above the kart (by identity index). */
 const float kMameBlockCharacterLift[12] = {
@@ -171,9 +173,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         Item_HitOff(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_ApplyHitImpulse(self);
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
-            self->velocity.y = 2.0f;
+            Item_SlowAndThrowUp(self, 0.2f, 2.0f);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
@@ -241,10 +241,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             }
             break;
         }
-        state->u14.t += 0.2f;
-        if (1.0f < state->u14.t) {
-            state->u14.t = 1.0f;
-        }
+        Float_StepUp(&state->u14.t, 0.2f, 1.0f);
         if (state->timers[0] == 0) {
             state->u1C.gravity += -0.1f;
         }
@@ -313,8 +310,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             break;
         }
         if (state->timers[0] == 0) {
-            self->sprite.alpha -= 0.05f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.05f)) {
                 self->sprite.animated = 0;
                 Item_SetState(self, ITEM_STATE_DONE);
                 return;
@@ -339,8 +335,7 @@ static void Fade(ItemObject *self, ItemWorkCommon *state) {
         self->velocity.y += -0.1f;
         self->EaseScale(2.0f);
         if (state->timers[0] == 0) {
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.1f)) {
                 self->sprite.animated = 0;
                 Item_SetState(self, ITEM_STATE_DONE);
             }
@@ -381,8 +376,7 @@ static void Drop(ItemObject *self, ItemWorkCommon *state) {
         self->EaseScale(2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY);
         {
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.1f)) {
                 self->sprite.animated = 0;
                 Item_SetState(self, ITEM_STATE_DONE);
             }

@@ -35,6 +35,8 @@ static inline void UnprojectDepth(float x, float y, float z, float *xx, float *y
 
 /* The two no-bias variants test clipping before applying the depth bias. */
 
+/* Queued at the point's view depth plus bias, if the unbiased depth lies
+ * between minClipZ and maxClipZ. */
 int clDrawManager::AddSorted_DepthRange(DrawCallback callback, void *object, float x, float y, float z,
                                         float bias) {
     ScopedTimer total(METRIC_DRAWMAN);
@@ -50,6 +52,8 @@ int clDrawManager::AddSorted_DepthRange(DrawCallback callback, void *object, flo
     return Insert(callback, object, zz + bias);
 }
 
+/* As AddSorted_DepthRange with only the near test: the bias is left out
+ * of the clip test (hence the name) but still sorts the entry. */
 int clDrawManager::AddSorted_NoDepthBias(DrawCallback callback, void *object, float x, float y, float z,
                                          float bias) {
     ScopedTimer total(METRIC_DRAWMAN);
@@ -67,6 +71,8 @@ int clDrawManager::AddSorted_NoDepthBias(DrawCallback callback, void *object, fl
 
 /* Queues callback(object) sorted by the view depth of (x, y, z) plus bias;
  * 0 when nearer than minClipZ or there is no course camera. */
+/* Queued at the point's view depth plus bias, if that biased depth is past
+ * minClipZ. */
 int clDrawManager::AddSorted(DrawCallback callback, void *object, float x, float y, float z, float bias) {
     ScopedTimer total(METRIC_DRAWMAN);
     ScopedTimer sort(METRIC_DRAWMAN_ENTRY);

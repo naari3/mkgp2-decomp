@@ -38,6 +38,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/DrawEffectScatter.h"
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 struct ScalarCurve4 {
     float t[4];
@@ -260,17 +261,10 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (sub->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_Stop(self);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
-                return;
-            }
-            Item_React(self, ITEM_REACT_PUSHED);
+            Item_ReactToHitStopping(self);
             return;
         }
         if (self->CheckWallCollision(0, 0)) {
@@ -296,10 +290,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
-        Item_SetFadeDelay(self, &sub->timers[0]);
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
+        Item_BeginFallFade(self, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -310,9 +301,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
             return;
         }
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.1f;
-    }
+    Item_FallUnlessTimeout(self, -0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
         self->position.y += (gy - sub->u14.grow);
         sub->u14.grow = gy;
@@ -588,9 +577,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
         break;
     }
     self->EaseScale(3.0f);
-    if (self->OrbitAnchorKart(&sub->offset, sub->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &sub->offset, sub->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Bursts into four puffs of smoke tinted for the kind, with SE_ITEM_BURST. */
@@ -625,8 +612,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
         if (e) {
             Vec3_Copy(&e->pos, &pos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            DrawEffect_Scatter(e, -180.0f, 180.0f);
             e->work.smoke.grows = 1;
             e->work.smoke.size = SMOKE_NORMAL;
             e->work.smoke.kind = SMOKE_WHITE;

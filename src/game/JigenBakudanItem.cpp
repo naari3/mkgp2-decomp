@@ -36,6 +36,7 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
+#include "game/DrawEffectScatter.h"
 
 /* Defined below. */
 extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
@@ -344,15 +345,10 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         }
         case ITEMCOLL_NO_HIT: ItemTracker_SetTrackPhase(item, 1); break;
         }
-        if (context->timers[2] == 0) ItemTracker_SetTrackPhase(item, 1);
+        Item_BackOnTrackAfter(item, context->timers[2]);
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
-            if (item->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_Stop(item);
-                Recover(item, ITEM_REACT_ITEM_HIT);
-                return;
-            }
-            Recover(item, ITEM_REACT_PUSHED);
+            Item_ReactToHitStopping(item);
             return;
         }
         if (item->CheckWallCollision(0, 0)) {
@@ -565,8 +561,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     if (context->timers[1] == 0) {
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(item, 0.05f)) {
             Item_Finish(item);
             return;
         }
@@ -620,10 +615,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
                 if (effect) {
                     Vec3_Copy(&effect->pos, &item->position);
                     Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX(&effect->vel, &effect->vel,
-                        DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
-                    Vec2_RotateY(&effect->vel, &effect->vel,
-                        DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                    DrawEffect_Scatter(effect, -60.0f, 0.0f);
                     effect->work.smoke.grows = 1;
                     effect->work.smoke.size = SMOKE_SMALL;
                     effect->work.smoke.kind = SMOKE_SIRATAMA;

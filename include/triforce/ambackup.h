@@ -22,6 +22,7 @@ extern "C" {
 
 long BackupRead(unsigned long chan, void* data);
 long BackupWriteSlot0(unsigned long chan, void* data);
+long BackupWriteSlot1(unsigned long chan, void* data);
 long BackupReadConfigured(unsigned long chan, void* data, struct BackupConfig* cfg);
 long AmBackup_Shutdown(void);
 long BackupInit(struct BackupConfig* cfg);

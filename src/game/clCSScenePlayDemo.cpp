@@ -56,8 +56,9 @@ static int *GetDemoItemList() {
 Vec g_playDemoEye;
 Vec g_playDemoInterest;
 
-/* Laps, time and lap bonus of the attract-mode demo races, per cup and
- * round (.data 0x80490B60). */
+/* Laps, time and lap bonus of the attract-mode demo races (.data
+ * 0x80490B60): a row per cup (g_cupId 1..8, so row g_cupId - 1) and the
+ * round in column g_longRoundFlag + 2 (the demos use columns 2 and 3). */
 DemoRaceLimits DEMO[8][6] = {
     {
         { 6, { 0, 0, 0 }, 120.0f, 15.0f },
@@ -278,9 +279,9 @@ DemoRace::DemoRace(int demo, int record) {
     g_raceResultCode = -2;
     g_finalLapBannerShown = 0;
     g_lapChangePending = 0;
-    g_totalLaps = DEMO[g_cupId][g_longRoundFlag - 4].laps;
-    g_raceTimeRemaining = DEMO[g_cupId][g_longRoundFlag - 4].time;
-    g_lapBonusTimeDelta = DEMO[g_cupId][g_longRoundFlag - 4].bonus;
+    g_totalLaps = DEMO[g_cupId - 1][g_longRoundFlag + 2].laps;
+    g_raceTimeRemaining = DEMO[g_cupId - 1][g_longRoundFlag + 2].time;
+    g_lapBonusTimeDelta = DEMO[g_cupId - 1][g_longRoundFlag + 2].bonus;
     AutoDrivePath_Load();
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;

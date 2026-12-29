@@ -208,9 +208,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (w->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, w->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -252,10 +250,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY, 0);
-        Item_SetFadeDelay(self, &w->timers[0]);
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
+        Item_BeginFallFade(self, &w->timers[0]);
         if (w->target != 0) {
             Vec kartPos;
             Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
@@ -279,9 +274,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     }
     if (w->target == 0) {
         float groundY;
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            self->velocity.y += -0.2f;
-        }
+        Item_FallUnlessTimeout(self, -0.2f);
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             self->position.y += groundY - w->u14.groundY;
             w->u14.groundY = groundY;
@@ -754,7 +747,5 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w) {
     } else {
         self->EaseScale(1.5f);
     }
-    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

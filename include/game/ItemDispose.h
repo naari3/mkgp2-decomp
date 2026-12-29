@@ -7,9 +7,6 @@
 
 #include "game/types/ItemObject.h"
 
-extern "C" {
-}
-
 static inline void Item_Dispose(ItemObject *item)
 {
     item->DecrementCategoryBudget();

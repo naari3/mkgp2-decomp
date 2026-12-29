@@ -133,8 +133,8 @@ void BootCheckManager::RenderOverlay() {
         if (i > current) {
             name = "CHECK";
         }
-        TexMgr_DrawText_Format_Variant2(1, 60.0f, 0x3C + i * 0x26, "%s", desc);
-        TexMgr_DrawText_Format_Variant2(1, 250.0f, 0x3C + i * 0x26, "%s", name);
+        TexMgr_DrawText_Format_Variant2(1, 60.0f, 60 + i * 38, "%s", desc);
+        TexMgr_DrawText_Format_Variant2(1, 250.0f, 60 + i * 38, "%s", name);
         TexMgr_DrawText_Format_Variant2(1, 32.0f, 32.0f, "Device Check");
         TexMgr_DrawText_Format_Variant2(1, 32.0f, 444.0f, "MK2100-1-NA-MPR0-A36");
         if (i == current) {

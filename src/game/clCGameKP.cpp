@@ -94,6 +94,7 @@
 #include "game/ChallengeSetup.h"
 #include "game/SceneDrawInline.h"
 #include "game/RaceGameTeardown.h"
+#include "game/ChallengeFrame.h"
 struct CoinVObj {
     virtual ~CoinVObj();
     virtual unsigned char Begin();
@@ -1586,8 +1587,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
 
 static inline void FlushWithEffects() {
     DrawManager_FlushFrame();
-    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+    Challenge_DrawScreenEffects();
 }
 
 /* The race, the defeat demo after a win, or the course with the kart
@@ -1628,10 +1628,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             scene->Render();
         }
     }
-    hud->DrawMasked(g_hudPartMask16);
-    hud->DrawAll();
-    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+    Challenge_DrawHudAndFade(hud);
 }
 
 /* The race scene: course, kart, Lakitu, castle pieces, particles, the
@@ -1655,8 +1652,7 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
         demoVfx->Draw();
         DrawManager_FlushFrame();
         env->RenderSubsystemPass4_Timed();
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+        Challenge_DrawScreenEffects();
         scene->Render();
     }
 }

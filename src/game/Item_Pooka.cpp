@@ -31,6 +31,7 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* The pooka (ITEM_POOKA, it_s_01_pooka.dat). Held until used, then thrown
  * (speed 5); once its opening animation is done it rolls along for 300
@@ -115,10 +116,7 @@ static void Item_Pooka_HitByItem(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k) {
-    sub->u14.size += 0.3f;
-    if (5.0f < sub->u14.size) {
-        sub->u14.size = 5.0f;
-    }
+    Float_StepUp(&sub->u14.size, 0.3f, 5.0f);
     *k = 0.9f * *k + 0.1f;
     self->scale = *k * sub->u14.size;
 }
@@ -219,10 +217,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
-            sub->u14.size += 0.3f;
-            if (5.0f < sub->u14.size) {
-                sub->u14.size = 5.0f;
-            }
+            Float_StepUp(&sub->u14.size, 0.3f, 5.0f);
             break;
         }
         sub->u1C.scaleRatio = 0.9f * sub->u1C.scaleRatio + 0.1f;
@@ -240,8 +235,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (hit == ITEMCOLL_HELD) {
                 RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            Item_HitOffKeepTarget(self, &sub->target);
-            Item_NoteDirectHit(&sub->u00.directHit, hit);
+            Item_EndHit(self, &sub->target, &sub->u00.directHit, hit);
             Item_ReactToKart(self, hit);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -254,17 +248,10 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (sub->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_Stop(self);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
-                return;
-            }
-            Item_React(self, ITEM_REACT_PUSHED);
+            Item_ReactToHitStopping(self);
             return;
         }
         if (self->CheckWallCollision(0, 0)) {
@@ -291,10 +278,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY, 0);
-        Item_SetFadeDelay(self, &sub->timers[0]);
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
+        Item_BeginFallFade(self, &sub->timers[0]);
         sub->u1C.scaleRatio = self->scale / sub->u14.size;
         self->step++;
     case ITEM_STEP_RUN:
@@ -306,9 +290,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.1f;
-    }
+    Item_FallUnlessTimeout(self, -0.1f);
     if (sub->u00.directHit != 0) {
         if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
             self->position.y += (gy - sub->u18.groundY);

@@ -269,204 +269,107 @@ unsigned char KartTireFX::ResolveJoints(int characterId, int kartType) {
     snowTireRR = model->ResolveJointByName("cart_snow_tire_rr_joint");
     return 1;
 }
+/* Shows or hides a part, when the kart model has it. */
+inline void KartTireFX::ShowPart(HSD_JObj *part)
+{
+    if (part) {
+        model->ShowJObj(part, JOBJ_HIDDEN);
+    }
+}
+
+inline void KartTireFX::HidePart(HSD_JObj *part)
+{
+    if (part) {
+        model->HideJObj(part, JOBJ_HIDDEN);
+    }
+}
+
 /* Shows the tires (and grids) of each side's stage and hides the others. */
 void KartTireFX::ShowGearStageJObjs() {
     if (leftStage == TIRE_STAGE_NORMAL) {
-        if (nomalTireFL) {
-            model->ShowJObj(nomalTireFL, JOBJ_HIDDEN);
-        }
-        if (nomalTireRL) {
-            model->ShowJObj(nomalTireRL, JOBJ_HIDDEN);
-        }
+        ShowPart(nomalTireFL);
+        ShowPart(nomalTireRL);
     } else {
-        if (nomalTireFL) {
-            model->HideJObj(nomalTireFL, JOBJ_HIDDEN);
-        }
-        if (nomalTireRL) {
-            model->HideJObj(nomalTireRL, JOBJ_HIDDEN);
-        }
+        HidePart(nomalTireFL);
+        HidePart(nomalTireRL);
     }
     if (rightStage == TIRE_STAGE_NORMAL) {
-        if (nomalTireFR) {
-            model->ShowJObj(nomalTireFR, JOBJ_HIDDEN);
-        }
-        if (nomalTireRR) {
-            model->ShowJObj(nomalTireRR, JOBJ_HIDDEN);
-        }
+        ShowPart(nomalTireFR);
+        ShowPart(nomalTireRR);
     } else {
-        if (nomalTireRR) {
-            model->HideJObj(nomalTireRR, JOBJ_HIDDEN);
-        }
-        if (nomalTireFR) {
-            model->HideJObj(nomalTireFR, JOBJ_HIDDEN);
-        }
+        HidePart(nomalTireRR);
+        HidePart(nomalTireFR);
     }
     if (leftStage == TIRE_STAGE_KAKU) {
-        if (kakuTireFL) {
-            model->ShowJObj(kakuTireFL, JOBJ_HIDDEN);
-        }
-        if (kakuTireRL) {
-            model->ShowJObj(kakuTireRL, JOBJ_HIDDEN);
-        }
+        ShowPart(kakuTireFL);
+        ShowPart(kakuTireRL);
     } else {
-        if (kakuTireFL) {
-            model->HideJObj(kakuTireFL, JOBJ_HIDDEN);
-        }
-        if (kakuTireRL) {
-            model->HideJObj(kakuTireRL, JOBJ_HIDDEN);
-        }
+        HidePart(kakuTireFL);
+        HidePart(kakuTireRL);
     }
     if (rightStage == TIRE_STAGE_KAKU) {
-        if (kakuTireFR) {
-            model->ShowJObj(kakuTireFR, JOBJ_HIDDEN);
-        }
-        if (kakuTireRR) {
-            model->ShowJObj(kakuTireRR, JOBJ_HIDDEN);
-        }
+        ShowPart(kakuTireFR);
+        ShowPart(kakuTireRR);
     } else {
-        if (kakuTireFR) {
-            model->HideJObj(kakuTireFR, JOBJ_HIDDEN);
-        }
-        if (kakuTireRR) {
-            model->HideJObj(kakuTireRR, JOBJ_HIDDEN);
-        }
+        HidePart(kakuTireFR);
+        HidePart(kakuTireRR);
     }
     if (leftStage == TIRE_STAGE_SNOW) {
-        if (snowTireFL) {
-            model->ShowJObj(snowTireFL, JOBJ_HIDDEN);
-        }
-        if (snowTireRL) {
-            model->ShowJObj(snowTireRL, JOBJ_HIDDEN);
-        }
+        ShowPart(snowTireFL);
+        ShowPart(snowTireRL);
     } else {
-        if (snowTireFL) {
-            model->HideJObj(snowTireFL, JOBJ_HIDDEN);
-        }
-        if (snowTireRL) {
-            model->HideJObj(snowTireRL, JOBJ_HIDDEN);
-        }
+        HidePart(snowTireFL);
+        HidePart(snowTireRL);
     }
     if (rightStage == TIRE_STAGE_SNOW) {
-        if (snowTireFR) {
-            model->ShowJObj(snowTireFR, JOBJ_HIDDEN);
-        }
-        if (snowTireRR) {
-            model->ShowJObj(snowTireRR, JOBJ_HIDDEN);
-        }
+        ShowPart(snowTireFR);
+        ShowPart(snowTireRR);
     } else {
-        if (snowTireFR) {
-            model->HideJObj(snowTireFR, JOBJ_HIDDEN);
-        }
-        if (snowTireRR) {
-            model->HideJObj(snowTireRR, JOBJ_HIDDEN);
-        }
+        HidePart(snowTireFR);
+        HidePart(snowTireRR);
     }
     if (leftStage == TIRE_STAGE_OIL) {
-        if (oilTireFL) {
-            model->ShowJObj(oilTireFL, JOBJ_HIDDEN);
-        }
-        if (oilTireRL) {
-            model->ShowJObj(oilTireRL, JOBJ_HIDDEN);
-        }
-        if (oilGridFL) {
-            model->ShowJObj(oilGridFL, JOBJ_HIDDEN);
-        }
-        if (oilGridRL) {
-            model->ShowJObj(oilGridRL, JOBJ_HIDDEN);
-        }
+        ShowPart(oilTireFL);
+        ShowPart(oilTireRL);
+        ShowPart(oilGridFL);
+        ShowPart(oilGridRL);
     } else {
-        if (oilTireFL) {
-            model->HideJObj(oilTireFL, JOBJ_HIDDEN);
-        }
-        if (oilTireRL) {
-            model->HideJObj(oilTireRL, JOBJ_HIDDEN);
-        }
-        if (oilGridFL) {
-            model->HideJObj(oilGridFL, JOBJ_HIDDEN);
-        }
-        if (oilGridRL) {
-            model->HideJObj(oilGridRL, JOBJ_HIDDEN);
-        }
+        HidePart(oilTireFL);
+        HidePart(oilTireRL);
+        HidePart(oilGridFL);
+        HidePart(oilGridRL);
     }
     if (rightStage == TIRE_STAGE_OIL) {
-        if (oilTireFR) {
-            model->ShowJObj(oilTireFR, JOBJ_HIDDEN);
-        }
-        if (oilTireRR) {
-            model->ShowJObj(oilTireRR, JOBJ_HIDDEN);
-        }
-        if (oilGridFR) {
-            model->ShowJObj(oilGridFR, JOBJ_HIDDEN);
-        }
-        if (oilGridRR) {
-            model->ShowJObj(oilGridRR, JOBJ_HIDDEN);
-        }
+        ShowPart(oilTireFR);
+        ShowPart(oilTireRR);
+        ShowPart(oilGridFR);
+        ShowPart(oilGridRR);
     } else {
-        if (oilTireFR) {
-            model->HideJObj(oilTireFR, JOBJ_HIDDEN);
-        }
-        if (oilTireRR) {
-            model->HideJObj(oilTireRR, JOBJ_HIDDEN);
-        }
-        if (oilGridFR) {
-            model->HideJObj(oilGridFR, JOBJ_HIDDEN);
-        }
-        if (oilGridRR) {
-            model->HideJObj(oilGridRR, JOBJ_HIDDEN);
-        }
+        HidePart(oilTireFR);
+        HidePart(oilTireRR);
+        HidePart(oilGridFR);
+        HidePart(oilGridRR);
     }
     if (leftStage == TIRE_STAGE_PUNK) {
-        if (punkTireFL) {
-            model->ShowJObj(punkTireFL, JOBJ_HIDDEN);
-        }
-        if (punkTireRL) {
-            model->ShowJObj(punkTireRL, JOBJ_HIDDEN);
-        }
-        if (punkGridFL) {
-            model->ShowJObj(punkGridFL, JOBJ_HIDDEN);
-        }
-        if (punkGridRL) {
-            model->ShowJObj(punkGridRL, JOBJ_HIDDEN);
-        }
+        ShowPart(punkTireFL);
+        ShowPart(punkTireRL);
+        ShowPart(punkGridFL);
+        ShowPart(punkGridRL);
     } else {
-        if (punkTireFL) {
-            model->HideJObj(punkTireFL, JOBJ_HIDDEN);
-        }
-        if (punkTireRL) {
-            model->HideJObj(punkTireRL, JOBJ_HIDDEN);
-        }
-        if (punkGridFL) {
-            model->HideJObj(punkGridFL, JOBJ_HIDDEN);
-        }
-        if (punkGridRL) {
-            model->HideJObj(punkGridRL, JOBJ_HIDDEN);
-        }
+        HidePart(punkTireFL);
+        HidePart(punkTireRL);
+        HidePart(punkGridFL);
+        HidePart(punkGridRL);
     }
     if (rightStage == TIRE_STAGE_PUNK) {
-        if (punkGridFR) {
-            model->ShowJObj(punkGridFR, JOBJ_HIDDEN);
-        }
-        if (punkGridRR) {
-            model->ShowJObj(punkGridRR, JOBJ_HIDDEN);
-        }
-        if (punkTireFR) {
-            model->ShowJObj(punkTireFR, JOBJ_HIDDEN);
-        }
-        if (punkTireRR) {
-            model->ShowJObj(punkTireRR, JOBJ_HIDDEN);
-        }
+        ShowPart(punkGridFR);
+        ShowPart(punkGridRR);
+        ShowPart(punkTireFR);
+        ShowPart(punkTireRR);
     } else {
-        if (punkGridFR) {
-            model->HideJObj(punkGridFR, JOBJ_HIDDEN);
-        }
-        if (punkGridRR) {
-            model->HideJObj(punkGridRR, JOBJ_HIDDEN);
-        }
-        if (punkTireFR) {
-            model->HideJObj(punkTireFR, JOBJ_HIDDEN);
-        }
-        if (punkTireRR) {
-            model->HideJObj(punkTireRR, JOBJ_HIDDEN);
-        }
+        HidePart(punkGridFR);
+        HidePart(punkGridRR);
+        HidePart(punkTireFR);
+        HidePart(punkTireRR);
     }
 }

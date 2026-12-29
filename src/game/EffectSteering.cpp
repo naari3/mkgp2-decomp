@@ -23,6 +23,8 @@
 #include "game/Debug.h"
 
 namespace nsEffectSteering {
+/* The steering actions' base; ef_speed.cpp's clAction is another class,
+ * in nsEffectSpeed (the RTTI names both namespaces). */
 struct clAction {
     clAction() {}
     virtual ~clAction();

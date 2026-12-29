@@ -39,6 +39,7 @@ extern "C" {
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
 #include "game/types/GoalLinePair.h"
+#include "game/ChallengeFrame.h"
 static const GoalLinePair sGoalLine0 = {
     { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
     { { 480.0f, 0.0f, -2140.0f }, { 720.0f, 0.0f, -2140.0f } },
@@ -696,10 +697,7 @@ int clCGameDN::Update() {
         }
     }
     grid->Update();
-    hud->SetTimeLeft(g_raceTimeRemaining);
-    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
-    hud->SetKartSpeed(car->GetCurrentSpeed());
-    hud->FrameUpdate();
+    Challenge_UpdateHud(hud, car);
     timer->UpdateDigits();
     RumbleUpdate();
     teSingleton<clScreenEffect>::GetInstance()->Tick();
@@ -790,8 +788,7 @@ void clCGameDN::Draw() {
             env->RenderSubsystemPass2_Timed();
             Scene_DrawItemsAndFlush();
             env->RenderSubsystemPass4_Timed();
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+            Challenge_DrawScreenEffects();
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
@@ -807,10 +804,7 @@ void clCGameDN::Draw() {
                 }
             }
         }
-        hud->DrawMasked(g_hudPartMask16);
-        hud->DrawAll();
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+        Challenge_DrawHudAndFade(hud);
     }
 }
 

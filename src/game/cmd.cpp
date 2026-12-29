@@ -57,6 +57,7 @@ InputCmd::~InputCmd() {
     delete[] samples;
 }
 
+/* Adds a sample to the ring; when it is full the oldest one goes. */
 void InputCmd::PushSample(int code, float steer, float accel, float brake) {
     InputCmdSample *sample = &samples[writeIndex];
     sample->steer = steer;
@@ -70,6 +71,8 @@ void InputCmd::PushSample(int code, float steer, float accel, float brake) {
     }
 }
 
+/* During the cooldown the samples are thrown away; after it the gesture
+ * is looked for, and the samples are cleared once it is found. */
 void InputCmd::TickAndDetectAndClear() {
     detected = 0;
     if (cooldown > 0) {

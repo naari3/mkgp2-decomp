@@ -50,6 +50,9 @@
 #include "game/RankLog.h"
 #include "game/types/teSingleton.h"
 #include "game/types/VfxSlot.h"
+#include "game/ItemSpriteInline.h"
+#include "game/FloatStep.h"
+#include "game/DrawEffectScatter.h"
 
 /* The items currently registered against a kart, with per-kind counters. */
 typedef struct ItemHitEntry {
@@ -1048,10 +1051,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &position);
                 Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
-                Vec2_RotateX(&effect->vel, &effect->vel,
-                    DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-                Vec2_RotateY(&effect->vel, &effect->vel,
-                    DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                DrawEffect_Scatter(effect, -180.0f, 180.0f);
                 effect->work.smoke.size = SMOKE_SMALL;
                 effect->work.driver = common.driver;
                 Vec3_Set(&effect->work.offset, 1.0f, 1.0f, 1.0f);
@@ -1189,12 +1189,7 @@ void ItemObject::DecrementCategoryBudget() {
     }
 }
 
-/* ==== FadeIn and the hand joint transform (0x800dabbc) ==== */
-inline void ItemObject::FadeIn(float rate) {
-    sprite.alpha += rate;
-    if (1.0f < sprite.alpha) sprite.alpha = 1.0f;
-}
-
+/* ==== the hand joint transform (0x800dabbc) ==== */
 /* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)):
  * scaled by scale and the character's hand scale, raised by height (scaled)
  * plus the character's hand height, turned by yaw. Mode 1 also fades it
@@ -1260,8 +1255,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
         this->scale = scale;
         break;
     case 2:
-        this->scale += scale / 10.0f;
-        if (scale < this->scale) this->scale = scale;
+        Float_StepUp(&this->scale, scale / 10.0f, scale);
         break;
     }
     Mtx_TransposeToMtx44(root, *(Mtx *)common.driver->GetKartRootMtx());
@@ -1297,10 +1291,7 @@ void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
     case 0:
         break;
     case 1:
-        sprite.alpha += 0.1f;
-        if (1.0f < sprite.alpha) {
-            sprite.alpha = 1.0f;
-        }
+        FadeIn(0.1f);
         break;
     }
     float characterScale = Item_HeldScaleForChara(common.driver->chara);
@@ -1323,10 +1314,7 @@ void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float heigh
     case 0:
         break;
     case 1:
-        sprite.alpha += 0.1f;
-        if (1.0f < sprite.alpha) {
-            sprite.alpha = 1.0f;
-        }
+        FadeIn(0.1f);
         break;
     }
     this->scale = scale;
@@ -1467,7 +1455,7 @@ void ItemObject::EaseScale(float scalar)
 }
 
 /* Whether this frame's move runs into a wall. With wallResponse set the
- * item slides along it instead (0). A hit writes the normal and point and
+ * item bounces off it instead (0). A hit writes the normal and point and
  * lets the driver's voice react, except for the black shells and the big
  * Jigen Bakudan. */
 int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
@@ -1481,8 +1469,7 @@ int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
     Vec3_Add_DestFirst(&nextPosition, &position, &velocity);
     if (ItemObject_RaycastWall(position, nextPosition, &hitPosition, &normal) != 0) {
         if (common.wallResponse != 0) {
-            Vec3_OrthoProjectThenScaleByLen(&velocity, velocity,
-                normal);
+            Vec3_ReflectKeepLength(&velocity, velocity, normal);
             return 0;
         }
         if (outNormal != 0) {
@@ -1499,12 +1486,11 @@ int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
     return 0;
 }
 
-/* An item hitting a wall: plays its sound and the hit flash, puts its
- * velocity in the wall's plane at the same length
- * (Vec3_OrthoProjectThenScaleByLen), scales the horizontal part by
- * horizontalScale, sets the vertical one to verticalVelocity, and turns it
- * back by what its heading is more than 60 degrees off the normal's
- * reverse yaw. */
+/* An item hitting a wall: plays its sound and the hit flash, reflects its
+ * velocity off the wall at the same length (Vec3_ReflectKeepLength), scales
+ * the horizontal part by horizontalScale, sets the vertical one to
+ * verticalVelocity, and turns it back by what its heading is more than 60
+ * degrees off the normal's reverse yaw. */
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, Vec normal, unsigned int sound, signed char effect)
 {
     if (item == 0) {
@@ -1513,8 +1499,7 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     SoundMgr_PlaySE_Positional(sound, item->position, 0);
     DrawEffect_WallHitFlash_Spawn(item->position, item->velocity, effect,
         normal);
-    Vec3_OrthoProjectThenScaleByLen(&item->velocity, item->velocity,
-        normal);
+    Vec3_ReflectKeepLength(&item->velocity, item->velocity, normal);
     item->velocity.y = verticalVelocity;
     item->velocity.x *= horizontalScale;
     item->velocity.z *= horizontalScale;

@@ -32,7 +32,6 @@
 
 #include "game/types/operator_new.h"
 
-#include "game/types/clMenuInput.h"
 
 #include "game/types/ResCtrl.h"
 
@@ -71,7 +70,6 @@ extern "C" {
 #include "game/types/teSingleton.h"
 #include "game/clFlowItem.h"
 
-#include "game/Debug.h"
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/GetLangText.h"
@@ -79,7 +77,6 @@ extern "C" {
 #include "game/ContinueScene.h"
 #include "game/TimerDisp.h"
 
-#include "game/PlayerData.h"
 #include "game/clGame.h"
 #include "game/PlayStats.h"
 
@@ -176,7 +173,6 @@ struct CardRenew {
 };
 
 extern "C" {
-#include "game/CreditMgr.h"
 #include "game/CardSave_Tick.h"
 }
 
@@ -320,7 +316,6 @@ struct CardRead {
 
 extern "C" {
 #include "game/Sci2Card.h"
-#include "game/Sci2Card_Status.h"
 
 #include "game/clRom.h"
 #include "game/SpriteGroupCreate.h"
@@ -371,7 +366,6 @@ struct SpritePair {
     }
 };
 
-#include "game/types/clFlowProcess.h"
 class clFlowCCInterface;
 struct SpritePairOwner;
 #include "game/types/clFlowCardCheck.h"

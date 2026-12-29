@@ -209,9 +209,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(item, 1);
             break;
         }
-        if (work->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(item, 1);
-        }
+        Item_BackOnTrackAfter(item, work->timers[1]);
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             Vec3_Copy(&item->position, &joint);
@@ -268,10 +266,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     case ITEM_STEP_SETUP: {
         Vec initialPosition = item->position;
         ItemObject_GetGroundTypeAt(initialPosition, &work->u14.groundY, 0);
-        Item_SetFadeDelay(item, &work->timers[0]);
-        if (item->mode == ITEM_REACT_TIMEOUT) {
-            item->velocity.y = 0.0f;
-        }
+        Item_BeginFallFade(item, &work->timers[0]);
         if (work->target != 0) {
             Mtx44_GetTranslation_RowMajor(&initialRoot, work->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&work->anchor, &item->position, &initialRoot);
@@ -291,9 +286,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
         }
     }
     if (work->target == 0) {
-        if (item->mode != ITEM_REACT_TIMEOUT) {
-            item->velocity.y += -0.1f;
-        }
+        Item_FallUnlessTimeout(item, -0.1f);
         Vec groundPosition = item->position;
         if (ItemObject_GetGroundTypeAt(groundPosition, &ground, 0)) {
             item->position.y += ground - work->u14.groundY;

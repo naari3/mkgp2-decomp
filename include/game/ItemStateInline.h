@@ -42,6 +42,24 @@ static inline void Item_SetFadeDelay(ItemObject *item, unsigned int *timer)
     }
 }
 
+/* Start of the fall-and-fade reaction: the fade delay, and after
+ * ITEM_REACT_TIMEOUT the item does not fall. */
+static inline void Item_BeginFallFade(ItemObject *item, unsigned int *timer)
+{
+    Item_SetFadeDelay(item, timer);
+    if (item->mode == ITEM_REACT_TIMEOUT) {
+        item->velocity.y = 0.0f;
+    }
+}
+
+/* Its fall: `gravity` a frame, except after ITEM_REACT_TIMEOUT. */
+static inline void Item_FallUnlessTimeout(ItemObject *item, float gravity)
+{
+    if (item->mode != ITEM_REACT_TIMEOUT) {
+        item->velocity.y += gravity;
+    }
+}
+
 /* Go on to the next step of the current state, at its first sub-step. */
 static inline void Item_NextStep(ItemObject *item)
 {

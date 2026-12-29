@@ -36,6 +36,8 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
+#include "game/DrawEffectScatter.h"
 
 /* The gunya gummi (ITEM_GUNYA_GUMMI, it_w_05_gunya_gumi.dat), a wobbly
  * jelly. Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown and
@@ -239,9 +241,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    if (sub->timers[1] == 0) {
-        ItemTracker_SetTrackPhase(self, 1);
-    }
+    Item_BackOnTrackAfter(self, sub->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -284,7 +284,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         ItemTracker_SetTrackPhase(self, 1);
         self->sprite.castShadow = 1;
         w->timers[1] = 0;
-        w->u14.groundY = 0.0f;
+        w->u14.angle = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
@@ -292,11 +292,11 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     self->EaseScale(2.0f);
     self->velocity.y += -0.1f;
     {
-        self->scale /= (0.2f * sinf(w->u14.groundY) + 1.0f);
+        self->scale /= (0.2f * sinf(w->u14.angle) + 1.0f);
     }
-    w->u14.groundY = Angle_Wrap(DEG_TO_RAD(20.0f) + w->u14.groundY);
+    w->u14.angle = Angle_Wrap(DEG_TO_RAD(20.0f) + w->u14.angle);
     {
-        self->scale *= (0.1f * sinf(w->u14.groundY) + 1.0f);
+        self->scale *= (0.1f * sinf(w->u14.angle) + 1.0f);
     }
 
     int hit = self->CheckCollision();
@@ -323,9 +323,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    if (w->timers[1] == 0) {
-        ItemTracker_SetTrackPhase(self, 1);
-    }
+    Item_BackOnTrackAfter(self, w->timers[1]);
     if (self->CheckWallCollision(&n, 0)) {
         Item_BounceOffWall(0.05f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -365,8 +363,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
                 if (e) {
                     Vec3_Copy(&e->pos, &kpos);
                     Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
-                    Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                    DrawEffect_Scatter(e, -60.0f, 0.0f);
                     e->work.smoke.grows = 1;
                     e->work.smoke.size = SMOKE_LARGE;
                     e->work.driver = sub->target;
@@ -408,14 +405,11 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
-        sub->u14.groundY = 0.0f;
+        sub->u14.squash = 0.0f;
         self->step++;
     case GUNYA_TIP_OVER:
         self->velocity.y += -0.1f;
-        self->rotation.x += DEG_TO_RAD(2.0f);
-        if (DEG_TO_RAD(90.0f) < self->rotation.x) {
-            self->rotation.x = DEG_TO_RAD(90.0f);
-        }
+        Float_StepUp(&self->rotation.x, DEG_TO_RAD(2.0f), DEG_TO_RAD(90.0f));
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             if (self->position.y < groundY) {
                 self->rotation.x = DEG_TO_RAD(90.0f);
@@ -428,10 +422,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         }
         break;
     case GUNYA_SQUASH:
-        sub->u14.groundY += 0.3f;
-        if (0.99f < sub->u14.groundY) {
-            sub->u14.groundY = 0.99f;
-        }
+        Float_StepUp(&sub->u14.squash, 0.3f, 0.99f);
         if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
@@ -439,10 +430,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         break;
     case GUNYA_FALL_AWAY:
         self->velocity.y += -0.1f;
-        self->rotation.x += DEG_TO_RAD(2.0f);
-        if (DEG_TO_RAD(90.0f) < self->rotation.x) {
-            self->rotation.x = DEG_TO_RAD(90.0f);
-        }
+        Float_StepUp(&self->rotation.x, DEG_TO_RAD(2.0f), DEG_TO_RAD(90.0f));
         if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;
@@ -453,7 +441,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     Matrix4_Identity(m);
     Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
     Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-    Mtx44_Scale_PerAxis(m, m, 1.0f + sub->u14.groundY, 1.0f - sub->u14.groundY, 1.0f + sub->u14.groundY);
+    Mtx44_Scale_PerAxis(m, m, 1.0f + sub->u14.squash, 1.0f - sub->u14.squash, 1.0f + sub->u14.squash);
     Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
     Mtx44_Translate(m, m, self->position);
     Mtx_TransposeFromMtx44(self->sprite.matrix, m);

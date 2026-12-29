@@ -71,6 +71,7 @@
 #include "game/SceneDrawInline.h"
 #include "game/RaceGameTeardown.h"
 #include "game/ChallengeSetup.h"
+#include "game/ChallengeFrame.h"
 
 struct RaceSound; extern RaceSound *g_raceSound;
 
@@ -317,10 +318,7 @@ int clCGameWC::Update() {
             }
         }
     }
-    hud->SetTimeLeft(g_raceTimeRemaining);
-    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
-    hud->SetKartSpeed(car->GetCurrentSpeed());
-    hud->FrameUpdate();
+    Challenge_UpdateHud(hud, car);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished) {
         if (resultFrame == 0) {
@@ -374,15 +372,11 @@ void clCGameWC::Draw() {
             DrawEffect_TickAndCull();
             DrawManager_FlushFrame();
             environment->RenderSubsystemPass4_Timed();
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+            Challenge_DrawScreenEffects();
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
-        hud->DrawMasked(g_hudPartMask16);
-        hud->DrawAll();
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+        Challenge_DrawHudAndFade(hud);
     }
 }
 

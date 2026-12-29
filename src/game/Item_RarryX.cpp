@@ -112,9 +112,7 @@ void Item_Tick_RarryX(ItemObject *self) {
         Item_Dispose(self);
         return;
     }
-    for (int i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&w->timers[i]);
-    }
+    ItemObject_TickTimers(w->timers);
 }
 
 /* Puffs the Rally-X smoke with SE_ITEM_BURST, then shrinks away. */
@@ -199,11 +197,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_React(self, ITEM_REACT_ITEM_HIT);
-            } else {
-                Item_React(self, ITEM_REACT_PUSHED);
-            }
+            Item_ReactToHit(self);
         } else if (self->RemoveHitEntry(w->timers[0], 0)) {
             Item_HitOff(self);
             SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);

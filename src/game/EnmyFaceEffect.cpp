@@ -782,36 +782,36 @@ void clEFacePolyEffect::UpdSlide() {
     switch (state) {
     case 0:
         switch (sub) {
-        case 0:
+        case PENFACE_START:
             timer = 0;
             if (type == TYPE_RAKUGAKI_PEN) {
                 mode = PEN_RAKUGAKI;
                 pos2 = sPosA;
                 penScale = 1.5f;
-                sub = 1;
+                sub = PENFACE_DRAW;
             } else {
                 mode = PEN_PENCIL;
                 pos2 = sPosB;
                 penScale = 1.5f;
-                sub = 2;
+                sub = PENFACE_SWING;
             }
             break;
-        case 1:
+        case PENFACE_DRAW:
             if (done == 1) {
                 state = 1;
                 mode = PEN_NONE;
                 anim = 2;
             }
             break;
-        case 2:
+        case PENFACE_SWING:
             pos2.x = 20.0f * LUTTrig_SinDeg(7.0f * timer) + sPosB.x;
             pos2.y -= 0.3f;
             if (++timer >= 120) {
                 timer = 0;
-                sub = 3;
+                sub = PENFACE_LEAVE;
             }
             break;
-        case 3:
+        case PENFACE_LEAVE:
             penScale -= 0.02f;
             pos2.x += 0.1f;
             if (++timer >= 30) {
@@ -830,7 +830,7 @@ void clEFacePolyEffect::UpdSlide() {
         }
         break;
     }
-    if (mode != -1) {
+    if (mode != PEN_NONE) {
         Mtx sc, rot;
         PSMTXRotRad(rot, 'X', type == TYPE_RAKUGAKI_PEN ? 210.0f : 150.0f);
         PSMTXScale(sc, penScale, penScale, penScale);

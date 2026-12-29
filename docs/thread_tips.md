@@ -15767,6 +15767,20 @@ at a time and then all together. What is left as a private helper:
   `if ((bus->mask & X) == 0) f = 0; else f = 1; if (f == 1)` is
   `ItemEffectBus::HasFlag(X) == 1`, and a plain `if (bus->mask & X)` is nearly
   always `HasFlag(X)` too.
+- **The same step written for different objects** (12-29):
+  `tools/helpers/repeated_statements.py` lists it, and `sweep()` in
+  `tools/helpers/sweep_inline.py` puts a call in every place that keeps
+  main.dol. About 280 places that day (`Item_BackOnTrackAfter` in 47 of 47,
+  `DrawEffect_FadeStep` in 30 of 31, `Float_StepUp`, `Item_ReactToHit`,
+  `Challenge_UpdateHud`). Two forms never go through, and both say that the
+  original had it written out (or a macro):
+  - a helper that passes a struct by value (`SetTransform(item->position, ...)`,
+    `VfxSlotMgr_Update(eye, target)`): the argument copies change places on the
+    stack;
+  - a helper with its own `Vec` locals where the target lays them out among the
+    caller's (the kart placement in clCGameDemo*).
+  When one caller out of many refuses, look at who inlines that caller: the
+  longer written-out body can be what keeps it above the 512 limit.
 - **A block written out in several places is usually one inline function**
   (12-29: 50 of about 75 tried blocks; `tools/helpers/repeated_code.py`
   lists leads). When the object is compared, the

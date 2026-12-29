@@ -11,11 +11,11 @@
 #include "game/clCSSceneCreators.h"
 #include "game/AIItemSlot.h"
 #include "game/types/operator_new.h"
+#include "game/resultscene/resultscene_nm1.h"
 
 extern "C" {
 /* resultscene_nm1.cpp returns an int; its callers here take the result as a
  * byte, as the target compares it. */
-unsigned char has_title_changed();
 }
 /* The result screens' music: the system-select stream, started at its
  * configured volume, unless it is already playing. */

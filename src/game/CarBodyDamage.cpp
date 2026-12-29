@@ -452,7 +452,7 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     st->axis.Set(0.0f, 10.0f, 0.0f);
     st->start.Set(*pose);
     st->mtx.Set(*pose);
-    st->timer = 0x3C;
+    st->timer = 60;
     st->base.Set(st->start.m[3][0], st->start.m[3][1], st->start.m[3][2]);
     st->owner->kart->physicsOn = 0;
     return 1;
@@ -465,7 +465,7 @@ void nsCarBodyDamage::clFlyDamage::Init() {
     mtx.Identity();
     rot.Identity();
     spin.Set(0.0f, 0.0f, 0.0f);
-    timer = 0x22;
+    timer = 34;
     owner->kart->SetMaxFallSpeed(35.0f);
 }
 

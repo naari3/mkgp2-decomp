@@ -11,7 +11,6 @@
 #include "game/GameIds.h"
 #include "game/PreviewModel.h"
 #include "game/TextRenderer_Draw.h"
-#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include "game/misc3d/Draw2D.h"
@@ -23,13 +22,10 @@
 
 #include "game/types/clCSModel.h"
 
-#include "game/types/LapSlot.h"
 
-#include "game/types/LapCtrl.h"
 
 #include "game/types/clYTaskInterface.h"
 
-#include "game/types/Spark.h"
 
 #include "game/AIItemSlot.h"
 #include "game/SpriteGroupCreate.h"
@@ -54,7 +50,6 @@ extern const char *g_accoladeWinnerText[4];
 #include "game/resultscene/resultscene_nm1.h"
 
 #include "game/PlayerData_IsUraUnlocked.h"
-#include "game/PlayerData.h"
 #include "game/CardReward.h"
 #include "game/clFlow.h"
 

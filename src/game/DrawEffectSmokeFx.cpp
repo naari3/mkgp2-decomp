@@ -25,6 +25,7 @@
 
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
+#include "game/FloatStep.h"
 
 #define CH (d->children[i])
 
@@ -266,9 +267,8 @@ void Effect_HeartChild_Update(DrawEffect *self) {
             ++self->state;
         }
         break;
-    case 2:
-        self->slot.alpha -= 0.02f;
-        if (self->slot.alpha < 0.0f) {
+    case DRAWEFFECT_STATE_OUT:
+        if (DrawEffect_FadeStep(self, 0.02f)) {
             self->Free();
             break;
         }
@@ -367,13 +367,9 @@ void Effect_Heart_Update(DrawEffect *self) {
 
     self->work.turn.yaw = Angle_Wrap(DEG_TO_RAD(6.0f) + self->work.turn.yaw);
     if (self->work.timers[0] != 0) {
-        self->slot.alpha += 0.2f;
-        if (1.0f < self->slot.alpha) {
-            self->slot.alpha = 1.0f;
-        }
+        DrawEffect_FadeIn(self, 0.2f);
     } else {
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             self->Free();
             return;
         }
@@ -385,8 +381,7 @@ void Effect_Heart_Update(DrawEffect *self) {
         Vec2_RotateY(&self->pos, &self->pos, self->work.turn.yaw);
         Mtx44_TransformVec3(&self->pos, m, self->pos);
     }
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -497,11 +492,13 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
             }
         }
         puff->slot.alpha = puff->work.puff.fade * alpha;
-        puff->slot.SetPositionFromVec(puff->pos);
-        puff->slot.SetScaleUniform(puff->scale);
+        DrawEffect_PlaceSlotUnturned(puff);
         DrawEffect_TickTimers(puff->work.timers);
     }
 }
+
+/* Effect_Kira2_Update's third state; in the second it waits hidden. */
+enum { KIRA2_PULSE = 2 };
 
 /* Pulsing sparkle (FXMODEL_KIRA2). It waits a random 0..119 frames hidden,
  * then plays one 36-frame pulse (scale 1 + sin over a full turn) while
@@ -516,11 +513,11 @@ void Effect_Kira2_Update(DrawEffect *self) {
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->slot.visible = 0;
             self->work.timers[0] = Rand_RangeIntMax(120);
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         if (self->work.timers[0] == 0) {
@@ -528,9 +525,9 @@ void Effect_Kira2_Update(DrawEffect *self) {
             self->step = 0;
         }
         break;
-    case 2:
+    case KIRA2_PULSE:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->slot.visible = 1;
             self->work.pulseFan.t = 0.0f;
             self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
@@ -541,7 +538,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
             }
             self->work.pulseFan.size = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         { self->slot.SetPositionFromVec(self->pos); }
@@ -563,6 +560,9 @@ void Effect_Kira2_Update(DrawEffect *self) {
     }
     DrawEffect_TickTimers(self->work.timers);
 }
+
+/* How Effect_OilPool_Update goes away, by the item's `finished`. */
+enum { OILPOOL_SHRINK = 2, OILPOOL_FADE = 3 };
 
 /* A ground-aligned oil pool (FXMODEL_OIL_BASE). It pops in with a sine
  * overshoot, re-aligns to the ground slope whenever it moves, and shrinks or
@@ -594,10 +594,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
             dirty = 1;
         }
         if (1.0f != self->work.splash.t) {
-            self->work.splash.t += 0.01f;
-            if (1.0f < self->work.splash.t) {
-                self->work.splash.t = 1.0f;
-            }
+            Float_StepUp(&self->work.splash.t, 0.01f, 1.0f);
             {
                 float grow = sinf(DEG_TO_RAD(90.0f * self->work.splash.t));
                 self->scale = 4.5f * grow;
@@ -606,22 +603,22 @@ void Effect_OilPool_Update(DrawEffect *self) {
         }
         switch (self->finished) {
         case 1:
-            self->state = 2;
+            self->state = OILPOOL_SHRINK;
             self->step = 0;
             break;
         case 2:
-            self->state = 3;
+            self->state = OILPOOL_FADE;
             self->step = 0;
             break;
         }
         break;
-    case 2:
+    case OILPOOL_SHRINK:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->work.splash.t = 0.0f;
             self->work.splash.startScale = self->scale;
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         self->work.splash.t += 0.06f;
@@ -635,9 +632,8 @@ void Effect_OilPool_Update(DrawEffect *self) {
         }
         dirty = 1;
         break;
-    case 3:
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+    case OILPOOL_FADE:
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             self->Free();
             return;
         }
@@ -654,6 +650,9 @@ void Effect_OilPool_Update(DrawEffect *self) {
     }
     DrawEffect_TickTimers(self->work.timers);
 }
+
+/* Effect_RakugakiInk_Update's states once it has grown. */
+enum { RAKUGAKIINK_HOLD = 2, RAKUGAKIINK_FADE = 3 };
 
 /* FXMODEL_IT_J_00_RAKUGAKI_PEN_INK puff left where a field item drops. Grows
  * to 2x while drifting down, holds for 120 frames, then fades out. */
@@ -676,14 +675,13 @@ void Effect_RakugakiInk_Update(DrawEffect *self) {
             self->state++;
         }
         break;
-    case 2:
+    case RAKUGAKIINK_HOLD:
         if (self->work.timers[0] == 0) {
             self->state++;
         }
         break;
-    case 3:
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+    case RAKUGAKIINK_FADE:
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             DrawEffect_HideAndFree(self);
             return;
         }
@@ -732,8 +730,9 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
 
 /* Drives one kakukaku tyre effect (kakukaku_glow/_smoke.dat) and its three
  * sub-children. The parent trails `pos` on a 0.1 leash, and each child sits
- * on the parent-to-camera line, scaled per item (variant, an ItemId:
- * the old handle and the two tyre items; 0 for a wheel). Children 1 and 2 also cycle a flicker phase. */
+ * on the parent-to-camera line, scaled per item (variant, an ItemId: the old
+ * handle and the two tyre items; 0 for a wheel). Children 1 and 2 also cycle
+ * a flicker phase. */
 void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
     Vec diff;
     Vec dir;

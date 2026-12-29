@@ -272,6 +272,8 @@ void clItemBox::ResetTimer() {
     timer = 0.0f;
 }
 
+/* Over one second the box rises 3 units on a quarter sine and grows to
+ * full size, then it starts bobbing. */
 int clItemBox::PopOut() {
     timer += 1.0f / 60.0f;
     /* The animation converts degrees to float radians before calling sin. */

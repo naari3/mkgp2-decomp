@@ -411,6 +411,9 @@ static unsigned char SphereInViewFrustumGlobal(Vec *center, float radius) {
     return 1;
 }
 
+/* Inside the frustum and behind no active occluder; the occluders test
+ * the view-space centre SphereInViewFrustumGlobal leaves in
+ * g_cullViewCenter. */
 extern "C" unsigned char Cull_SphereVisible(Vec *center, float radius)
 {
     if (!SphereInViewFrustumGlobal(center, radius)) {

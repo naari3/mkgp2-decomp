@@ -25,6 +25,8 @@
 #include "game/SoundMgr_SE.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/types/SpriteSlot.h"
+#include "game/FloatStep.h"
+#include "game/DrawEffectScatter.h"
 
 /* These four and the five callbacks below are defined further down. */
 extern void Effect_ExplosionRedOrWhite_Update(DrawEffect *self);
@@ -103,7 +105,7 @@ void Effect_OnchiSoundWave_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* Called by the Onchi Speaker (ItemObject_OnchiSpeaker.cpp) each frame for
@@ -118,10 +120,7 @@ void DrawEffect::OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha)
         Vec3_Scale(speed * (2.0f * (1.0f / Vec3_Magnitude(&delta))), &delta, &delta);
         Vec3_Add_DestFirst(&this->pos, &origin, &delta);
         scale = 1.5f * speed;
-        work.fade.level += 0.02f;
-        if (1.0f < work.fade.level) {
-            work.fade.level = 1.0f;
-        }
+        Float_StepUp(&work.fade.level, 0.02f, 1.0f);
         slot.alpha = alpha * work.fade.level;
         slot.SetPositionFromVec(this->pos);
         slot.SetScaleUniform(scale);
@@ -142,7 +141,7 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
     float yaw;
 
     switch (self->state) {
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         break;
     default:
         break;
@@ -187,8 +186,7 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
     Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
     Mtx44_TransformVec3(&self->pos, root, self->work.offset);
     self->scale = self->work.flash.t * self->work.flash.size;
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     self->slot.alpha = 2.0f * (1.0f - self->work.flash.t);
     if (1.0f < self->slot.alpha) {
         self->slot.alpha = 1.0f;
@@ -225,8 +223,7 @@ void Effect_DossunPress_Update(DrawEffect *self) {
         self->slot.BindResource(FXMODEL_PRESS1);
         self->slot.SetAnimSpeed(1.0f);
         self->scale = 2.0f;
-        self->slot.SetPositionFromVec(self->pos);
-        self->slot.SetScaleUniform(self->scale);
+        DrawEffect_PlaceSlotUnturned(self);
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:
@@ -259,8 +256,7 @@ void Effect_DossunPressPuff_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.timers[0] == 0) {
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             DrawEffect_HideAndFree(self);
             return;
         }
@@ -296,10 +292,7 @@ void DrawEffect::FlameTip_FollowItem(float (*mtx)[4]) {
         Mtx44_GetTranslation_RowMajor(&this->pos, mtx);
         rot.x = Mtx_GetPitchOfPosZ(mtx);
         rot.y = Mtx_GetYawOfPosZ(mtx);
-        work.ramp.t += 0.05f;
-        if (1.0f < work.ramp.t) {
-            work.ramp.t = 1.0f;
-        }
+        Float_StepUp(&work.ramp.t, 0.05f, 1.0f);
         scale = work.ramp.t;
         slot.alpha = 0.2f * work.ramp.t;
         slot.SetPositionFromVec(this->pos);
@@ -468,6 +461,10 @@ void Effect_ItemSmokeSwarm_Update(DrawEffect *self) {
     }
 }
 
+/* Effect_ItemSmoke4Phase_Update's last states: drawn into the kart, or
+ * carried off by the item. */
+enum { ITEMSMOKE_TO_KART = 3, ITEMSMOKE_WITH_ITEM = 4 };
+
 /* Item smoke puff (FXMODEL_SMOKE_NORMAL_W) with a colour per item type
  * (self->variant = 0x65..0x67). Phase 1 pulses outward, 2 scatters and fades,
  * 3 is pulled into the kart's teresa joint (KARTJOINT_TERESA) and 4 homes
@@ -496,7 +493,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             Vec3_Set(&self->work.origin, Rand_RangeFloat(-1.0f, 1.0f), Rand_RangeFloat(-1.0f, 1.0f),
                      Rand_RangeFloat(-1.0f, 1.0f));
             Vec3_Scale(16.0f, &self->work.origin, &self->work.origin);
@@ -516,7 +513,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             self->work.timers[0] = 90;
             self->work.flags[2] = 1;
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         switch (self->finished) {
@@ -524,11 +521,11 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             self->Free();
             return;
         case 2:
-            self->state = 3;
+            self->state = ITEMSMOKE_TO_KART;
             self->step = 0;
             break;
         case 3:
-            self->state = 4;
+            self->state = ITEMSMOKE_WITH_ITEM;
             self->step = 0;
             break;
         }
@@ -536,10 +533,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         self->work.orb.grow += self->work.orb.rate;
         self->scale = self->work.orb.size * self->work.orb.grow;
         if (self->work.orb.grow < 1.0f) {
-            self->work.orb.alpha += 0.05f;
-            if (1.0f < self->work.orb.alpha) {
-                self->work.orb.alpha = 1.0f;
-            }
+            Float_StepUp(&self->work.orb.alpha, 0.05f, 1.0f);
         } else {
             self->work.orb.alpha -= 2.0f * self->work.orb.rate;
             if (self->work.orb.alpha < 0.0f) {
@@ -548,11 +542,11 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             }
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         self->work.orb.alpha -= 0.05f;
@@ -565,9 +559,9 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         self->work.orb.grow += 3.0f * self->work.orb.rate;
         self->scale = self->work.orb.size * self->work.orb.grow;
         break;
-    case 3:
+    case ITEMSMOKE_TO_KART:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             Vec3_Set(&self->vel, 0.0f, 0.0f, 0.0f);
             self->work.orbAbsorb.t = 0.0f;
             self->work.orbAbsorb.startScale = self->scale;
@@ -576,7 +570,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
                 self->work.flags[1] = 0;
             }
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         self->work.orbAbsorb.t += 0.04f;
@@ -593,18 +587,15 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
         self->rot.z = Angle_Wrap(self->rot.z + self->work.orbAbsorb.spin);
         self->scale = self->work.orbAbsorb.startScale * (1.0f - self->work.orbAbsorb.t);
-        self->work.orb.alpha += 0.03f;
-        if (1.0f < self->work.orb.alpha) {
-            self->work.orb.alpha = 1.0f;
-        }
+        Float_StepUp(&self->work.orb.alpha, 0.03f, 1.0f);
         break;
-    case 4:
+    case ITEMSMOKE_WITH_ITEM:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.item->position);
             self->work.timers[0] = 30;
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
@@ -695,7 +686,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
         self->scale -= self->work.shrink.step;
         if (self->scale < 0.0f) {
             self->slot.visible = 0;
-            self->state = 3;
+            self->state = DRAWEFFECT_STATE_END;
             self->step = 0;
             return;
         }
@@ -712,8 +703,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
     Mtx44_TransformVec3(&v, g_drawEffectCamera.world, self->work.offset);
     Vec3_Subtract_DestFirst(&v, &v, &g_drawEffectCamera.eye);
     Vec3_Add_DestFirst(&self->pos, &self->work.origin, &v);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
@@ -785,15 +775,9 @@ void Effect_RainOrSnow_Init(DrawEffect *self) {
 void DrawEffect::RainOrSnow_FollowItem(Vec position, float scale, float alpha) {
     if (this != 0) {
         if (work.flags[0] != 0) {
-            work.fade.level += 0.05f;
-            if (1.0f < work.fade.level) {
-                work.fade.level = 1.0f;
-            }
+            Float_StepUp(&work.fade.level, 0.05f, 1.0f);
         } else {
-            work.fade.level -= 0.1f;
-            if (work.fade.level < 0.0f) {
-                work.fade.level = 0.0f;
-            }
+            Float_StepDown(&work.fade.level, 0.1f, 0.0f);
         }
         Vec3_Copy(&pos, &position);
         slot.SetPositionFromVec(pos);
@@ -995,7 +979,7 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
             }
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         if (self->variant == 0) {
             self->slot.alpha -= 0.025f;
         } else {
@@ -1008,8 +992,7 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
         break;
     }
     self->scale = 3.0f * (self->work.scaled.base * self->work.scaled.grow);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
 }
 
 /* Ground scorch of an explosion (FXMODEL_EXP_RING): grows on the ground and
@@ -1047,7 +1030,7 @@ void Effect_ExplosionRing_Update(DrawEffect *self) {
     Matrix4_PreMultiplyRotX(self->rot.x, matrix, matrix);
     Mtx44_Translate(matrix, matrix, self->pos);
     Mtx_TransposeFromMtx44(self->slot.mtx, matrix);
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* joints of the shock ring (Effect_ExplosionDrops_Update), in order */
@@ -1113,7 +1096,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
     if (oldJoint != self->work.flags[0]) {
         self->slot.ResolveJoint(g_driftExplosionJointNames[self->work.flags[0]]);
     }
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* A spark (FXMODEL_TIP_FIRE) thrown up by an explosion; it falls and fades. */
@@ -1122,8 +1105,7 @@ void Effect_TipFire_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_TIP_FIRE, 0);
         Vec3_Set(&self->vel, 0.0f, Rand_RangeFloat(3.0f, 5.0f), 0.0f);
-        Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(0.0f, 60.0f)));
-        Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+        DrawEffect_Scatter(self, 0.0f, 60.0f);
         Vec3_Scale(self->scale, &self->vel, &self->vel);
         self->scale *= Rand_RangeFloat(3.0f, 6.0f);
         self->slot.SetScaleUniform(self->scale);
@@ -1135,8 +1117,7 @@ void Effect_TipFire_Update(DrawEffect *self) {
         break;
     }
     if (!self->work.timers[0]) {
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.05f)) {
             self->Free();
             return;
         }
@@ -1144,7 +1125,7 @@ void Effect_TipFire_Update(DrawEffect *self) {
     self->vel.y -= 0.15f;
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->slot.SetPositionFromVec(self->pos);
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* Parent of two sparks (FXMODEL_TIP_SPARK) and their looping sound. */
@@ -1248,8 +1229,11 @@ void Effect_TipSparkBurst_Update(DrawEffect *self) {
     self->rot.z = DEG_TO_RAD(Rand_RangeFloatMax(360.0f));
     self->scale = Rand_RangeFloat(0.2f, 0.5f);
     DrawEffect_PlaceSlot(self);
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
+
+/* Effect_Kansyakudama_Update's third state: the delay is over. */
+enum { KANSYAKUDAMA_BURST = 2 };
 
 /* A sprite (FXMODEL_KANSYAKUDAMA) that keeps its offset from the kart until its
  * animation ends; variant 1 appears four frames late. */
@@ -1280,7 +1264,7 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
             ++self->state;
         }
         break;
-    case 2:
+    case KANSYAKUDAMA_BURST:
         if ((signed char)self->slot.state == SPRITE_ANIM_DONE) {
             self->Free();
             break;
@@ -1288,11 +1272,10 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
         if (self->work.driver) {
             Vec3_Add_DestFirst(&self->pos, &position, &self->work.offset);
         }
-        self->slot.SetPositionFromVec(self->pos);
-        self->slot.SetScaleUniform(self->scale);
+        DrawEffect_PlaceSlotUnturned(self);
         break;
     }
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
@@ -1320,8 +1303,7 @@ void Effect_BombRing_Update(DrawEffect *self) {
         break;
     }
     if (!self->work.timers[0]) {
-        self->slot.alpha -= 0.2f;
-        if (self->slot.alpha < 0.0f) {
+        if (DrawEffect_FadeStep(self, 0.2f)) {
             self->Free();
             return;
         }
@@ -1332,5 +1314,5 @@ void Effect_BombRing_Update(DrawEffect *self) {
     self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleVec3(self->scale, self->scale * self->work.ramp.t, self->scale);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }

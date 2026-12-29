@@ -33,6 +33,8 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
+#include "game/DrawEffectScatter.h"
 
 /* Defined below. */
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub);
@@ -197,16 +199,10 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (sub->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOffAndStop(self);
-            if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_React(self, ITEM_REACT_ITEM_HIT);
-            } else {
-                Item_React(self, ITEM_REACT_PUSHED);
-            }
+            Item_ReactToHit(self);
             return;
         }
         if (self->CheckWallCollision(0, 0) != 0) {
@@ -265,7 +261,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         Item_StartSpriteAnim(self, 2);
         sub->timers[0] = 1800;
         sub->timers[2] = 10;
-        sub->u14.groundY = 0.0f;
+        sub->u14.blend = 0.0f;
         SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position, 0);
         self->step++;
     case TERESA_BOUND_LAUGH:
@@ -308,15 +304,12 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         Mtx44_GetTranslation_ColMajor(&trans, root);
         Vec3_Set(&target, 0.0f, 0.0f, -0.1f);
         Mtx44_TransformVec3(&target, root, target);
-        sub->u14.groundY += 0.05f;
-        if (1.0f < sub->u14.groundY) {
-            sub->u14.groundY = 1.0f;
-        }
-        if (1.0f == sub->u14.groundY) {
+        Float_StepUp(&sub->u14.blend, 0.05f, 1.0f);
+        if (1.0f == sub->u14.blend) {
             Vec3_Copy(&self->position, &target);
         } else {
             Vec3_Subtract_DestFirst(&diff, &target, &self->position);
-            Vec3_Scale(sub->u14.groundY, &diff, &diff);
+            Vec3_Scale(sub->u14.blend, &diff, &diff);
             Vec3_Add_DestFirst(&self->position, &self->position, &diff);
         }
         self->rotation.y = AngleStepTowards_Shortest(
@@ -328,7 +321,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub) {
-    Item_ReturnToOwnerStopAnim(self, &sub->u14.groundY, &sub->tetherScale, 1, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    Item_ReturnToOwnerStopAnim(self, &sub->u14.tether, &sub->tetherScale, 1, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
@@ -344,9 +337,7 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub) {
         break;
     }
     self->EaseScale(1.0f);
-    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], 0.0f, DEG_TO_RAD(15.0f)) != 0) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &sub->anchor, sub->timers[0], 0.0f, DEG_TO_RAD(15.0f));
 }
 
 /* Bursts into six smoke puffs from the centre joint with SE_ITEM_BURST and
@@ -360,8 +351,7 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
         if (e != 0) {
             Vec3_Copy(&e->pos, &jpos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            DrawEffect_Scatter(e, -180.0f, 180.0f);
             e->work.smoke.grows = 1;
             e->work.smoke.size = SMOKE_NORMAL;
             e->work.smoke.kind = SMOKE_SIRATAMA;

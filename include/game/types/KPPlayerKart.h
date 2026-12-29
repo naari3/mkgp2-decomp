@@ -67,6 +67,8 @@ struct KPPlayerKart {
     void StartPose();
     void Clear();
     void SetAnim(int anim);
+    void ShowHand(HSD_JObj *hand);
+    void HideHand(HSD_JObj *hand);
     void DriveLean(int set);
     void StartAnim(int anim, const float &speed, const float &inStep, const float &outStep, const float &end);
 };

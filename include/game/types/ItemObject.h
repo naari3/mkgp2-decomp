@@ -58,7 +58,7 @@ struct ItemObject {
     /* 0x0C8 */ signed char state;  /* ITEM_STATE_* */
     /* 0x0C9 */ signed char step;  /* ITEM_STEP_* within the state (some items count further) */
     /* 0x0CA */ signed char subStep;
-    /* 0x0CB */ signed char mode;  /* ItemReaction in ITEM_STATE_REACT */
+    /* 0x0CB */ signed char mode;  /* ItemReaction in ITEM_STATE_REACT; a subStep's own ItemStepPhase elsewhere */
     /* 0x0CC */ Vec center;  /* collision / culling sphere */
     /* 0x0D8 */ float radius;
     /* 0x0DC */ signed char visible;  /* set by the manager each frame */

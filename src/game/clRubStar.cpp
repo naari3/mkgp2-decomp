@@ -16,7 +16,6 @@
 /* The counters' destructors are inline here: the unit writes weak tables
  * for clCounterInterface and clFloatCounter, which the linker drops; their
  * names stay at the end of .rodata (0x803F1048). */
-#include "game/types/bitfields.h"
 #include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"
 
@@ -35,10 +34,7 @@
 #include "game/types/RaceContextSlot.h"
 #include "game/types/clRubStar.h"
 
-extern "C" {
-/* MSL <wchar.h>, which game units do not see. */
-unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
-}
+#include "libc/wchar.h"
 
 /* Character names (kana, then upper-case romaji), indexed by character id. */
 extern "C" {

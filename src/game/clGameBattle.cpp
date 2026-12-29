@@ -315,7 +315,7 @@ void VSMode_Init(void* self_)
         SyncSlot_GetHostSend()->start.ready = 0;
     self->lakitu = new LakituStart("jyugemu_start.dat", g_vsKartSlot,
         0.0f, 0.0f, 0.0f);
-    self->lakitu->SetCountdownHoldFrames(0x4E20);
+    self->lakitu->SetCountdownHoldFrames(20000);
     self->scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_vsKartSlot), -1)->full);
     self->flag = new JyugemuFlag(self->scene);
     self->reverseFlag = new JyugemuReverseFlag(g_playerRenderObj);
@@ -720,7 +720,7 @@ int clGameBattle::Update()
                 SetSyncTarget(SYNC_RACE_EXIT);
             }
         } else {
-            g_sceneTransitionTimer = 0xB4;
+            g_sceneTransitionTimer = 180;
         }
     } else {
         int finished = 0;
@@ -731,7 +731,7 @@ int clGameBattle::Update()
             }
         }
         if (peers != 0 && peers == finished) {
-            g_sceneTransitionTimer = 0xB4;
+            g_sceneTransitionTimer = 180;
         }
         if (finished != 0 && g_vsFirstFinishPending != 0) {
             g_vsFirstFinishPending = 0;
@@ -1004,7 +1004,7 @@ int clGameBattle::Update()
             if (g_playerRenderObj->goalReached == 0) {
                 hud->ShowTimeUp();
             }
-            g_sceneTransitionTimer = 0xB4;
+            g_sceneTransitionTimer = 180;
             g_raceTimeRemaining = 0.0f;
             RaceSound_OnFinish(0);
             VoiceSystem_StartGoalFanfare();

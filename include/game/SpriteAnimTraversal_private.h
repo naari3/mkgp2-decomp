@@ -5,9 +5,8 @@
 #include "game/types/SpriteAnimData.h"
 #include "game/types/SpriteAnim.h"
 #include "game/types/SpriteAnimSample.h"
+#include "game/types/math_fns.h"
 
-extern double cos(double);
-extern double sin(double);
 extern unsigned char SpriteAnim_SampleTree(SpriteAnim *s, SpriteAnimFrame *frames, short r, short g,
                                            short b, short a, int wanted, SpriteAnimSample *out,
                                            float x, float y, float sx, float sy, float angle,

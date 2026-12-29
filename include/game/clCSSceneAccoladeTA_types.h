@@ -94,10 +94,6 @@ struct ItemDisplay;
 extern "C" {
 extern TaRun g_taRaceRecord;
 
-int TaRecord_GetLastInsertedRank(void);
-float TaRecord_GetTime_Current(int index);
-struct TaEntry *TaRecord_GetEntry_Current(int index);
-unsigned char has_title_changed();
 }
 
 static inline void SetCourseAnim(Sprite *s, int key, int idx) {
@@ -148,6 +144,8 @@ struct RecordBanner {
 typedef nsMenuUtil::clMenuNode FadeObj;
 typedef nsMenuUtil::clStringNode TextNode;
 #include "game/flowcard/name_entry.hpp"
+#include "game/Backup.h"
+#include "game/resultscene/resultscene_nm1.h"
 
 /* Coin continue panel (0x1C bytes). */
 struct CoinContinue {

@@ -12,6 +12,7 @@
 #include "game/DrawEffectPool.h"
 #include "game/types/ItemObject.h"
 #include "game/types/VfxSlot.h"
+#include "game/FloatStep.h"
 
 struct StarJoints { const char *joints[3]; };
 
@@ -59,10 +60,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
         group->ramp.t = 0.0f;
         ++self->state;
     case DRAWEFFECT_STATE_RUN:
-        group->ramp.t += 0.05f;
-        if (1.0f < group->ramp.t) {
-            group->ramp.t = 1.0f;
-        }
+        Float_StepUp(&group->ramp.t, 0.05f, 1.0f);
         for (shift = 0; shift < 15; ++shift) {
             if (group->children[15 - shift] && group->children[14 - shift]) {
                 Vec3_Copy(&group->children[15 - shift]->pos, &group->children[14 - shift]->pos);
@@ -247,7 +245,7 @@ void DrawEffect::SparkSpray_PlaceChildren(Vec position, float scale, float alpha
  * item's star (FXMODEL_MUTEKI, its colour joints picked at random). */
 void Effect_StarBurst_Update(DrawEffect *self) {
     switch (self->state) {
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         break;
     default:
         break;
@@ -298,7 +296,7 @@ void Effect_StarBurst_Update(DrawEffect *self) {
 /* One sparkle (FXMODEL_KIRA2) of a spark spray. */
 void Effect_SparkPlain_Update(DrawEffect *self) {
     switch (self->state) {
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         break;
     default:
         break;
@@ -380,8 +378,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
     }
     }
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
 }
 
 /* One smoke puff (work.smoke), tinted by work.offset, growing or fading in
@@ -465,10 +462,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         break;
     }
     if (self->work.timers[0] == 0) {
-        self->work.piece.pull -= 1.0f / 30.0f;
-        if (self->work.piece.pull < 0.0f) {
-            self->work.piece.pull = 0.0f;
-        }
+        Float_StepDown(&self->work.piece.pull, 1.0f / 30.0f, 0.0f);
     }
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.01f;
@@ -505,7 +499,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         break;
     }
     DrawEffect_PlaceSlot(self);
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
@@ -613,6 +607,6 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         scale = self->scale;
         self->slot.SetScaleVec3(scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
     }
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }

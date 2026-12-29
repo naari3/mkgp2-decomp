@@ -11,6 +11,7 @@ void UiSE_CursorMove(void);
 void UiSE_Decide(void);
 void UiSE_Decide2(void);
 void UiSE_KeyPress(void);
+void UiSE_PanelOpen(void);
 void UiSE_SelectChange(void);
 void UI_StopRouletteSpinSE(void);
 

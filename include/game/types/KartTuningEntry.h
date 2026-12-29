@@ -16,10 +16,8 @@ typedef struct GPSpeedParams {
 typedef struct KartTuningEntry {
     float speedFactor;      /* 0x00 GetKartTuningSpeedFactor */
     float accelRate;        /* 0x04 scales the min/max speed step (clEnemyRunInterface) */
-    /* 0x08, 0x0C: 0 .. 100 in the tables; no code reads them, so nothing
-     * tells what they are for. */
-    float unk08;
-    float unk0C;
+    float unk08;            /* 0x08 0 .. 100 in the tables; no code reads it */
+    float unk0C;            /* 0x0C the same */
     GPSpeedParams gpSpeed;  /* 0x10 */
     int runType;            /* 0x2C odd: AIRun2, even: AIRun1 (clEnemyThink) */
     float steerGain;        /* 0x30 clEnemyRunInterface steering gain */

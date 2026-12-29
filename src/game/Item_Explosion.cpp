@@ -27,6 +27,7 @@
 
 #include "game/DrawEffectSmokeFx.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* The items that are only an effect and a hit area: the explosions
  * (ITEM_BOMB_EXPLOSION, which hits every kart in its radius for one frame,
@@ -131,10 +132,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
     }
     case ITEM_STATE_ACTIVE:
         if (self->kind == ITEM_ONARA_HIT && w->driver) {
-            w->u14.t += 0.02f;
-            if (1.0f < w->u14.t) {
-                w->u14.t = 1.0f;
-            }
+            Float_StepUp(&w->u14.t, 0.02f, 1.0f);
             if (w->u14.t < 1.0f) {
                 Mtx44_GetTranslation_RowMajor(&t, w->driver->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&d, &t, &w->anchor);

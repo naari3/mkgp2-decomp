@@ -29,6 +29,7 @@
 #include "game/types/math_fns.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
+#include "game/FloatStep.h"
 
 /* 0x800EBC00..0x800ED010: the tarai and the gold tarai (ITEM_TARAI,
  * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins.
@@ -290,7 +291,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             state->timers[0] = 20;
-            state->u14.groundY = 0.0f;
+            state->u14.t = 0.0f;
             state->u18.lift = 11.0f;
             state->u1C.gravity = 0.0f;
             state->wobble = 0.0f;
@@ -318,12 +319,11 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, KARTJOINT_HEAD));
             joint.y += state->u18.lift + heights[state->target->GetCharaIndex()];
         }
-        state->u14.groundY += 0.2f;
-        if (1.0f < state->u14.groundY) state->u14.groundY = 1.0f;
+        Float_StepUp(&state->u14.t, 0.2f, 1.0f);
         {
             Vec b = item->position;
             Vec a = joint;
-            Vec3_Lerp(&item->position, a, b, state->u14.groundY);
+            Vec3_Lerp(&item->position, a, b, state->u14.t);
         }
         if (state->u18.lift <= 0.0f) {
             int effect = state->target->GetItemCollision();
@@ -358,7 +358,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
                 return;
             case ITEMCOLL_NO_HIT:
                 TaraiItem_BeginRetreat(item, state, 1);
-                state->u14.groundY = state->u1C.gravity;
+                state->u14.vy = state->u1C.gravity;
                 Vec3_Subtract_DestFirst(&state->anchor, &item->position, &root);
                 return;
             }
@@ -375,7 +375,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
     case TARAI_RETREAT:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            if (state->u00.count == 0) state->u14.groundY = 2.0f;
+            if (state->u00.count == 0) state->u14.vy = 2.0f;
             item->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + item->rotation.x);
             state->timers[0] = 10;
             item->subStep++;
@@ -389,8 +389,8 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
                 return;
             }
         }
-        state->u14.groundY += -0.1f;
-        state->anchor.y += state->u14.groundY;
+        state->u14.vy += -0.1f;
+        state->anchor.y += state->u14.vy;
         Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
         item->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + item->rotation.x);
         item->EaseScale(3.0f * state->target->GetItemSizeFactor());
@@ -399,16 +399,14 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             Item_StopNoShadow(item);
-            state->u14.groundY = 0.0f;
+            state->u14.t = 0.0f;
             state->u18.lift = item->scale;
             item->subStep++;
         case ITEM_STEP_RUN:
         default:
             break;
         }
-        if (Item_AdvanceTetherToJoint13(state->u18.lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), item, &state->u14.groundY)) {
-            Item_Finish(item);
-        }
+        Item_PullBackThenFinish(item, &state->u14.t, state->u18.lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
         break;
     }
 }
