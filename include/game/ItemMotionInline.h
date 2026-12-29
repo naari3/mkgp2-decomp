@@ -55,6 +55,12 @@ inline void ItemObject::PopUp(float keep)
     Bounce(2.0f, keep);
 }
 
+/* Turns the item to face where it is going. */
+inline void ItemObject::FaceVelocity()
+{
+    rotation.y = Vec3_ToYaw(&velocity);
+}
+
 /* Turn the item to face where it is going and take it off the track
  * phase (it now flies freely). */
 inline void ItemObject::FaceVelocityOffTrack()

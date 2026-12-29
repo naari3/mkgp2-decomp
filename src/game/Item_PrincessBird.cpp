@@ -188,7 +188,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 self->ApplyHitImpulse();
                 self->Bounce(0.0f, 0.2f);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
+                self->FaceVelocity();
                 SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position);
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
@@ -198,7 +198,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->CheckWallCollision(&n)) {
             Item_BounceOffWall(0.2f, 0.0f, self, n, SE_PRINCESS_BIRD, HITFX_MEDIUM);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            self->FaceVelocity();
             self->HitOffAndReact(ITEM_REACT_WALL);
             return;
         }

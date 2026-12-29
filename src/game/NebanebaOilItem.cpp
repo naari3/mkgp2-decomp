@@ -265,7 +265,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->subStep != NEBANEBA_POOL && self->CheckWallCollision(&wallNormal) != 0) {
             Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, SE_OIL_HIT, HITFX_MEDIUM);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            self->FaceVelocity();
         }
         Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(sum, &groundY) != 0) {

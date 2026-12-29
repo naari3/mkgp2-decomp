@@ -168,7 +168,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEMCOLL_BLOCKED:
             self->SayBlockedHitOff(sub);
             self->PopUp(0.2f);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            self->FaceVelocity();
             self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -189,7 +189,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 self->KnockUp(0.2f);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
+                self->FaceVelocity();
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
@@ -199,7 +199,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->CheckWallCollision(&wallNormal)) {
             Item_BounceOffWall(0.1f, 1.0f, self, wallNormal, SE_ITEM_HIT, HITFX_MEDIUM);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            self->FaceVelocity();
             self->HitOffAndReact(ITEM_REACT_WALL);
             return;
         }

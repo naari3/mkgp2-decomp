@@ -179,7 +179,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     if (self->CheckWallCollision(&wallResult) != 0) {
         self->HitOff();
         Item_BounceOffWall(0.1f, 2.0f, self, wallResult, SE_ITEM_HIT, HITFX_MEDIUM);
-        self->rotation.y = Vec3_ToYaw(&self->velocity);
+        self->FaceVelocity();
         self->React(ITEM_REACT_WALL);
         return;
     }

@@ -307,7 +307,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             work->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            self->FaceVelocity();
             work->angle = self->rotation.y;
             work->timers[1] = 30;
             ItemTracker_SetTrackPhase(self, 0);
@@ -335,7 +335,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         if (self->CheckWallCollision(&wallNormal) != 0) {
             Item_BounceOffWall(0.5f, 0.0f, self, wallNormal, 0, HITFX_LARGE);
             if (self->subStep == WANWAN_RUN_STEER) {
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
+                self->FaceVelocity();
                 work->angle = self->rotation.y;
                 work->timers[1] = 0;
                 return;

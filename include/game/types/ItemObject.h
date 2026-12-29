@@ -171,6 +171,7 @@ struct ItemObject {
     void Bounce(float up, float keep);
     void SlowAndThrowUp(float keep, float up);
     void PopUp(float keep);
+    void FaceVelocity();
     void FaceVelocityOffTrack();
     void FlyFreeFor(unsigned int *timer, unsigned int frames);
     void BackOnTrackAfter(unsigned int timer);

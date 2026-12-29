@@ -214,7 +214,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&sub->dir), 5.0f,
                                            g_kannsyakuDamaPieceBends[self->variant].pitch);
             Vec2_RotateY(&self->velocity, &self->velocity, g_kannsyakuDamaPieceBends[self->variant].yaw);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            self->FaceVelocity();
             self->HitOnWithShadow();
             sub->timers[0] = 900;
             self->AddHitEntry();
@@ -268,7 +268,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
         if (self->subStep == ITEM_TOSS_FLY) {
             if (self->CheckWallCollision(&n)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, 0, HITFX_NONE);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
+                self->FaceVelocity();
             }
             if (ItemObject_GetGroundTypeAt(self->position, &gy, &n)) {
                 if (self->position.y < 1.5f * self->scale + gy) {

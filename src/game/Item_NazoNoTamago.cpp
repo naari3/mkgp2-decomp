@@ -228,7 +228,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         if (self->subStep == ITEM_TOSS_FLY) {
             if (self->CheckWallCollision(&n)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
+                self->FaceVelocity();
             }
             if (self->AdvanceFallingDrop(4.0f, &landed, 0)) {
                 if (landed != 0) {
