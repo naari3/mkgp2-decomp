@@ -324,7 +324,7 @@ void clFlowNamcam::Draw() {
     frameCursor->Draw();
     labels[selection]->Draw();
     icons[selection]->Draw();
-    SprSlot_Create(0x18dd, 5);
+    SprSlot_Create(RES_NAMCAM_ALIGN_FACE_CAPTION, 5);
     SprSlot_SetPos(320.0f, 388.0f);
     SprSlot_Commit();
     if (ticks == 0 && complete == 0) {

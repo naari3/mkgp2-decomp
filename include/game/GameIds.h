@@ -297,6 +297,9 @@ enum SceneSprite {
     RES_TITLE_RENEW_CARD = 0x1AD6,       /* "マリオカードを更新しますか？" */
     RES_TITLE_CHECK_CARD = 0x1AD7,       /* "マリオカードのデータを確認します" */
     RES_TITLE_ENTER_NAME_GUIDE = 0x1AD8, /* "名前を入力してください" (the title line font) */
+    RES_RESULT_PLATE = 0x971,            /* sp_res_plate.tpl: the result plate, 472x100 */
+    RES_RESULT_PLATE_THIN = 0x972,       /* 476x44 */
+    RES_GHOST_APPEAR_PICTURE = 0x580,    /* sprile_sel_3_5.tpl: karts over a card, for "staff ghost car is available" */
     RES_TITLE_NEW_TITLE_WON = 0x1AD9,    /* "新しい称号を手に入れました" */
     RES_TITLE_REPLACE_TITLE = 0x1ADA,    /* "新しい称号に書きかえますか?" */
     RES_TITLE_MARIO_COIN = 0x1ADB,       /* "マリオコイン" */
@@ -680,6 +683,7 @@ enum FlowSprite {
     RES_TITLE_ROULETTE = 0x1AE7, /* "使用するアイテムを３つ決めます" */
     /* Cup selection (tpl2_JP_sp_CUPsel01/02.tpl, CUPname_a.tpl). */
     RES_CUPSEL_BANNER_YOSHI = 0x1744,
+    RES_CUPSEL_ROUND_PROGRESS = 0x174C, /* "このカップの進行状況" and the four round stars */
     RES_CUPSEL_BANNER_GLOW = 0x175E,
     RES_CUPSEL_ICON_YOSHI = 0x1777,
     RES_CUPSEL_ICON_GLOW = 0x178B,

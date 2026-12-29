@@ -187,8 +187,8 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
     SpriteHandle_Destroy(sprite);
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
-    ReleaseResource(0x971);
-    ReleaseResource(0x972);
+    ReleaseResource(RES_RESULT_PLATE);
+    ReleaseResource(RES_RESULT_PLATE_THIN);
     ReleaseResource(RES_TITLE_NEW_TITLE_WON);
     ReleaseResource(RES_TITLE_REPLACE_TITLE);
     ReleaseResource(RES_TITLE_PLATE);

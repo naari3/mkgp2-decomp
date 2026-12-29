@@ -431,7 +431,7 @@ void clFlowClass::Draw() {
         extra->Draw();
     }
     if (indicatorStarted != 0) {
-        SprSlot_Create(0x166F, 5);
+        SprSlot_Create(RES_CCSEL_TA_HINT, 5);
         SprSlot_SetPos(320.0f, 378.0f);
         SprSlot_Commit();
         if (indicator != 0) {

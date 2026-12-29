@@ -679,7 +679,7 @@ void clFlowCup::Draw() {
             SpriteAnimSample info;
 
             slots[cursor].sprite->Sample((int)g_cupIconIds[cursor].sub, &info);
-            SprSlot_Create(0x15F4, 5, 0, 0, 0);
+            SprSlot_Create(RES_CARDINFO_URA_STAR, 5, 0, 0, 0);
             SprSlot_SetPos(info.x - 40.0f, 42.0f + info.y);
             SprSlot_SetScale(0.8f, 0.8f);
             SprSlot_SetColor(info.red, info.green, info.blue, info.alpha);
@@ -701,7 +701,7 @@ void clFlowCup::Draw() {
     }
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, pairAlpha);
     SprSlot_Commit();
-    SprSlot_Create(0x174C, 4, 0, 0, 0);
+    SprSlot_Create(RES_CUPSEL_ROUND_PROGRESS, 4, 0, 0, 0);
     SprSlot_SetPos(274.0f, 386.0f);
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, pairAlpha);
     SprSlot_Commit();

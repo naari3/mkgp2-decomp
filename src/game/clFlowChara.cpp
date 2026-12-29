@@ -616,7 +616,7 @@ int clFlowChara::Update() {
  * class text and, for a kart at level 2, the Coin_prize badge. */
 void clFlowChara::Draw() {
     if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_DECIDED) {
-        SprSlot_Create(0x16ac, 4);
+        SprSlot_Create(RES_CHARASEL_EXPERT, 4);
         SprSlot_SetPos(428.0f, 214.0f);
         SprSlot_Commit();
         SprSlot_Create(g_charaFrameParams[selection].icon, 5);

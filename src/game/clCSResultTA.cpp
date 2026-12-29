@@ -31,7 +31,7 @@ struct clCSPartsAppearGhost;
 struct clCSPartsAppearGhost : clCSPartsMsgWindow {
     clCSPartsAppearGhost() : clCSPartsMsgWindow() {}
     virtual void DrawMessage() {
-        Put(0x580, 0, 134.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+        Put(RES_GHOST_APPEAR_PICTURE, 0, 134.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
         if (isEnglishVersion() == 1) {
             Print(-212.0f, -52.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "Staff ghost car");
             Print(-212.0f, -22.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "     is available !");
@@ -129,7 +129,7 @@ clCSResultTA::~clCSResultTA() {
 }
 
 clCSPartsAppearGhost::~clCSPartsAppearGhost() {
-    ReleaseResource(0x580);
+    ReleaseResource(RES_GHOST_APPEAR_PICTURE);
 }
 
 /* Shows the rank board until 450 frames pass or, after 145, the accel or
