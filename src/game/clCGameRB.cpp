@@ -861,8 +861,9 @@ float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
     return dist;
 }
 
-/* The pointer is const itself, which makes it a copy of its own: a caller that has already read f->lane reads it again here (as the
- * target does in RIRival::Tactics). */
+/* The pointer is const itself, which makes it a copy of its own: a caller that
+ * has already read f->lane reads it again here (as the target does in
+ * RIRival::Tactics). */
 static void RR_SetLane(RRPathFollower *const f, int lane) {
     if (lane >= 0 && lane < 3 && f->lane != lane) {
         f->lane = lane;
