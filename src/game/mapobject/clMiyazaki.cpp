@@ -919,6 +919,12 @@ static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char le
     }
 }
 
+static void ScaledViewDir(Vec *delta, float amount) {
+    delta->x = g_miyazakiViewerDir.x * amount;
+    delta->y = g_miyazakiViewerDir.y * amount;
+    delta->z = g_miyazakiViewerDir.z * amount;
+}
+
 void MapDebug_UpdateEdit() {
     if (g_miyazakiViewerCamera == 0 || g_miyazakiViewerModel == 0) return;
     unsigned char right = 0;
@@ -939,9 +945,7 @@ void MapDebug_UpdateEdit() {
         float amount = input->GetAccelerator();
         if (amount > 0.2f) {
             Vec delta;
-            delta.x = g_miyazakiViewerDir.x * amount;
-            delta.y = g_miyazakiViewerDir.y * amount;
-            delta.z = g_miyazakiViewerDir.z * amount;
+            ScaledViewDir(&delta, amount);
             g_miyazakiViewerEye.x += 20.0f * delta.x;
             g_miyazakiViewerEye.y += 20.0f * delta.y;
             g_miyazakiViewerEye.z += 20.0f * delta.z;
@@ -949,9 +953,7 @@ void MapDebug_UpdateEdit() {
         amount = input->GetBrake();
         if (amount > 0.2f) {
             Vec delta;
-            delta.x = g_miyazakiViewerDir.x * amount;
-            delta.y = g_miyazakiViewerDir.y * amount;
-            delta.z = g_miyazakiViewerDir.z * amount;
+            ScaledViewDir(&delta, amount);
             g_miyazakiViewerEye.x -= 20.0f * delta.x;
             g_miyazakiViewerEye.y -= 20.0f * delta.y;
             g_miyazakiViewerEye.z -= 20.0f * delta.z;
