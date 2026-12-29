@@ -3,7 +3,7 @@
 
 #include "game/types/clCGame.h"
 
-struct BossKoopa; struct ChallengeGoalCamera; struct HSD_LObj; struct HSD_JObj; struct BlackShell; struct CoinVObj; struct CourseEnvironment; struct CastleDebris; struct DefeatDemo; struct DemoVfx; struct HudManager; struct InputCmd; struct KPCourseData; struct KPPlayerKart; struct KartAudioChannel; struct KartDriver; struct LakituStart; struct KartVisual; struct clCGameCoinBase; struct clCGameKPCoin; struct clCamera; struct clJobRunner;
+struct BossKoopa; struct ChallengeGoalCamera; struct HSD_LObj; struct HSD_JObj; struct BlackShell; struct CoinVObj; struct CourseEnvironment; struct CastleDebris; struct DefeatDemo; struct DemoVfx; struct HudManager; struct InputCmd; struct KPCourseData; struct KPPlayerKart; struct KartAudioChannel; struct KartDriver; struct LakituStart; struct KartVisual; struct clCGameKPCoin; struct clCamera;
 
 /* The Koopa coin challenge (src/game/clCGameKP.cpp). The destructor is declared first, so it is the key function. */
 struct clCGameKP : clCGame {

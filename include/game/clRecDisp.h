@@ -59,24 +59,6 @@ struct DigitPanel {
     void BeginHide();
 };
 typedef std::auto_ptr<DigitPanel> DigitOwner;
-struct DigitHudBase {
-    virtual void Key();
-    virtual ~DigitHudBase();
-    int id;
-    DigitHudBase():id(-1) {}
-};
-struct DigitHud : DigitHudBase {
-    int layer;
-    int sprites[4];
-    int state, mode;
-    float offset,scale;
-    std::auto_ptr<clFloatCounter> slide;
-    int pad30;
-    std::list<float> list;
-    DigitOwner main, others[5];
-    DigitHud(int,int);
-    virtual void Key();
-};
 #include "game/types/clCDispInterface.h"
 class clRecDisp : public clCDispInterface {
 public:

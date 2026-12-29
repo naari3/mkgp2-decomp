@@ -7,7 +7,6 @@
 
 struct HSD_LightDesc;
 struct clObjCollChecker;
-struct clJobRunner;
 
 /* Karts driven by players: one slot per cabinet of a versus link
  * (g_carObjects, g_itemSelects, g_carPathIds). */

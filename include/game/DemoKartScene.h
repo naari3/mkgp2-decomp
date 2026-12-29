@@ -28,14 +28,8 @@
 /*
  * Kart demo scenes (0x8020F44C..0x80210A50): a course scene, a kart driver
  * with its tornado effect and some extra models, run for a fixed time with
- * a fade in / fade out.
- *
- *   DemoRoot = clJobRunner
- *     DemoBase (vtable __vt__11clCGameDemo, inline)
+ * a fade in / fade out. The scenes are clCGameDemo classes.
  */
-
-extern "C++" {
-}
 
 /* The course camera: clACamera. */
 #include "game/types/clACamera.h"
@@ -43,19 +37,6 @@ extern "C++" {
 /* The demo's kart: a KartDriver built at the display buffer in use. */
 struct DemoDriver : KartDriver {
     DemoDriver(int character, Mtx matrix) : KartDriver(GetDisplayBufferIndex(), character, matrix, 0, 0, 0) {}
-};
-
-struct DemoRoot {
-    DemoRoot();
-    virtual int Update();
-    virtual void Draw();
-    virtual ~DemoRoot();
-};
-
-struct DemoBase : DemoRoot {
-    DemoBase() {}
-    virtual ~DemoBase() {}
-    virtual void _keyB();
 };
 
 class clDrawManager;
