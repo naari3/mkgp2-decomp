@@ -541,6 +541,11 @@ extern "C" void Draw2D_WTextF1ScaledRGBA(int layer, float x, float y, float sx, 
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
 }
 
+/* The digits of a time, thousandths first, tens of minutes last. */
+struct TimeDigits {
+    int d[7];
+};
+
 extern "C" {
 /* ASSUMED: the clock helpers the linker dropped. Their digit templates sit in
  * .rodata six before Draw2D_TimeRGBA's and one after it, so eight helpers were
@@ -550,10 +555,7 @@ extern "C" {
  * the seconds mark ("), \x81\x40 a full-width space in place of a leading
  * zero, so the clock reads 01'23"456. */
 void Draw2D_TimeF0(int layer, unsigned int flags, float x, float y, float time) {
-    struct Digits {
-        int d[7];
-    };
-    Digits init = { 0 };
+    TimeDigits init = { 0 };
     int *digits = init.d;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
@@ -580,10 +582,7 @@ void Draw2D_TimeF0(int layer, unsigned int flags, float x, float y, float time) 
 }
 
 void Draw2D_TimeF0Alpha(int layer, unsigned int flags, float x, float y, float alpha, float time) {
-    struct Digits {
-        int d[7];
-    };
-    Digits init = { 0 };
+    TimeDigits init = { 0 };
     int *digits = init.d;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
@@ -611,10 +610,7 @@ void Draw2D_TimeF0Alpha(int layer, unsigned int flags, float x, float y, float a
 
 void Draw2D_TimeF0RGBA(int layer, unsigned int flags, float x, float y, float red, float green, float blue,
                        float alpha, float time) {
-    struct Digits {
-        int d[7];
-    };
-    Digits init = { 0 };
+    TimeDigits init = { 0 };
     int *digits = init.d;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
@@ -641,10 +637,7 @@ void Draw2D_TimeF0RGBA(int layer, unsigned int flags, float x, float y, float re
 }
 
 void Draw2D_TimeF0Scaled(int layer, unsigned int flags, float x, float y, float sx, float sy, float time) {
-    struct Digits {
-        int d[7];
-    };
-    Digits init = { 0 };
+    TimeDigits init = { 0 };
     int *digits = init.d;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
@@ -671,10 +664,7 @@ void Draw2D_TimeF0Scaled(int layer, unsigned int flags, float x, float y, float 
 }
 
 void Draw2D_Time(int layer, unsigned int flags, float x, float y, float time) {
-    struct Digits {
-        int d[7];
-    };
-    Digits init = { 0 };
+    TimeDigits init = { 0 };
     int *digits = init.d;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
@@ -701,10 +691,7 @@ void Draw2D_Time(int layer, unsigned int flags, float x, float y, float time) {
 }
 
 void Draw2D_TimeAlpha(int layer, unsigned int flags, float x, float y, float alpha, float time) {
-    struct Digits {
-        int d[7];
-    };
-    Digits init = { 0 };
+    TimeDigits init = { 0 };
     int *digits = init.d;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
@@ -731,10 +718,7 @@ void Draw2D_TimeAlpha(int layer, unsigned int flags, float x, float y, float alp
 }
 void Draw2D_TimeRGBA(int layer, unsigned int flags, float x, float y, float red, float green, float blue,
                      float alpha, float time) {
-    struct Digits {
-        int d[7];
-    };
-    Digits init = { 0 };
+    TimeDigits init = { 0 };
     int *digits = init.d;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
@@ -760,10 +744,7 @@ void Draw2D_TimeRGBA(int layer, unsigned int flags, float x, float y, float red,
     }
 }
 void Draw2D_TimeScaled(int layer, unsigned int flags, float x, float y, float sx, float sy, float time) {
-    struct Digits {
-        int d[7];
-    };
-    Digits init = { 0 };
+    TimeDigits init = { 0 };
     int *digits = init.d;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
