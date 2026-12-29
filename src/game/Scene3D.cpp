@@ -6,6 +6,7 @@
  * class's type-info name is written ahead of them (0x802E96C4, right behind
  * the zero vector), and the string literals follow in the order the functions
  * are generated. */
+#include "game/CObjInline.h"
 #include "game/DegToRad.h"
 #include "game/types/clCamera.h"
 #include "game/types/Vec.h"
@@ -212,12 +213,7 @@ int clCamera::SetViewMatrix(float (*matrix)[4]) {
     if (archive == 0) {
         return 0;
     }
-    HSD_CObj *camera = cobj;
-    if (camera == 0) {
-        __assert("cobj.h", 418, "cobj");
-    }
-    camera->flags |= 0x80000002;
-    PSMTXCopy(matrix, camera->view_mtx);
+    HSD_CObjSetViewMtx(cobj, matrix);
     return 1;
 }
 

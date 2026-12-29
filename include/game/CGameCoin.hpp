@@ -20,8 +20,8 @@
 #include "game/types/math_fns.h"
 
 inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trailFile, int trails) {
-    xC = 0;
-    x10 = 0;
+    rnd64 = 0;
+    rnd48 = 0;
     trailCount = trails;
     model = new clNormal3D(modelFile, 1);
     model->SetFlags(RENDER_XLU, 0);
@@ -105,15 +105,15 @@ struct clCGameKPCoin : clCGameCoinBase {
                 }
                 if ((shots[i].timer & 3) == 0) {
                     for (j = 0; j < trailCount; j++) {
-                        if (trail[j].Spawn(g_randTable64[xC], g_randTable48[x10]) == 1) {
+                        if (trail[j].Spawn(g_randTable64[rnd64], g_randTable48[rnd48]) == 1) {
                             trail[j].pos.x += shots[i].pos.x;
                             trail[j].pos.y += shots[i].pos.y;
                             trail[j].pos.z += shots[i].pos.z;
                             break;
                         }
                     }
-                    StepRand64(xC);
-                    StepRand48(x10);
+                    StepRand64(rnd64);
+                    StepRand48(rnd48);
                 }
                 if (++shots[i].timer >= 100) {
                     shots[i].active = 0;
@@ -224,15 +224,15 @@ struct clCGameMRCoin : clCGameCoinBase {
                 }
                 if ((s->timer & 3) == 0) {
                     for (j = 0; j < trailCount; j++) {
-                        if (tr[j].Spawn(g_randTable64[xC], g_randTable48[x10]) == true) {
+                        if (tr[j].Spawn(g_randTable64[rnd64], g_randTable48[rnd48]) == true) {
                             tr[j].pos.x += s->pos.x;
                             tr[j].pos.y += s->pos.y;
                             tr[j].pos.z += s->pos.z;
                             break;
                         }
                     }
-                    StepRand64(xC);
-                    StepRand48(x10);
+                    StepRand64(rnd64);
+                    StepRand48(rnd48);
                 }
                 if (++s->timer >= 70) {
                     s->active = 0;
@@ -331,15 +331,15 @@ struct clCGameDKCoin : clCGameCoinBase {
                 }
                 if ((s->timer & 3) == 0) {
                     for (j = 0; j < trailCount; j++) {
-                        if (trails[j].Spawn(g_randTable64[xC], g_randTable48[x10]) == 1) {
+                        if (trails[j].Spawn(g_randTable64[rnd64], g_randTable48[rnd48]) == 1) {
                             trails[j].pos.x += s->pos.x;
                             trails[j].pos.y += s->pos.y;
                             trails[j].pos.z += s->pos.z;
                             break;
                         }
                     }
-                    StepRand64(xC);
-                    StepRand48(x10);
+                    StepRand64(rnd64);
+                    StepRand48(rnd48);
                 }
                 if (++s->timer >= 90) {
                     s->active = 0;

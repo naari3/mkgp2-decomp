@@ -7,6 +7,7 @@
  * Mtx34_Orthonormalize is an inline function of a header, too long to be
  * expanded, so its body follows this file's functions.
  */
+#include "game/CObjInline.h"
 #include "game/Clamp.h"
 #include "game/DegToRad.h"
 #include "game/types/clPlayCamera.h"
@@ -296,13 +297,6 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     }
 }
 
-static void CObj_ClearFlag2(HSD_CObj *cobj) {
-    if (cobj == 0) {
-        __assert("cobj.h", 430, "cobj");
-    }
-    cobj->flags &= ~2;
-}
-
 static double PlayCam_fabsd(double x) {
     return __fabs(x);
 }
@@ -378,7 +372,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             }
             HSD_CObj *cobj = lineCam->cobj;
             if (cobj != 0) {
-                CObj_ClearFlag2(cobj);
+                HSD_CObjClearViewMtx(cobj);
             }
             if (groundBump > 0.0f) {
                 groundBump *= 0.8f;

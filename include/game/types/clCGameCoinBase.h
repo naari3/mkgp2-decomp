@@ -31,8 +31,8 @@ struct clCGameCoinBase {
     virtual void Draw()=0;
     clNormal3D *model;
     clNormal3D *trailModel;
-    int xC;   /* xC, x10: nothing in the game reads or writes them */
-    int x10;
+    int rnd64; /* cursors into g_randTable64 and g_randTable48 */
+    int rnd48;
     CoinShot shots[6];
     int trailCount;
     clCGameCoinBase(const char *modelFile, const char *trailFile, int trails = 5);
