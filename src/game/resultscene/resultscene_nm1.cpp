@@ -236,10 +236,7 @@ void clCSPartsGetTitle::Update() {
                 anims[2]->Reload(0xc7);
                 anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_NEW_TITLE_WON);
                 prompt = new SpritePairOwner(0x74, 0x4a, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 5);
-                prompt->SetFrontPos(346.0f, 454.0f);
-                prompt->SetFrontHandlePos(400.0f, 450.0f);
-                prompt->SetBackPos(193.0f, 450.0f);
-                prompt->SetBackHandlePos(244.0f, 450.0f);
+                Prompt_PlaceAtBottom(prompt);
             } else {
                 state = STATE_FADE_OUT;
             }

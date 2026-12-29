@@ -16,10 +16,7 @@ inline CoinContinue::CoinContinue()
     ChoicePanel *popup = detail.get();
     popup->SetRect(213.0f, 270.0f, 426.0f, 270.0f);
     ItemDisplay_GetOrCreate()->Start(0x1AE8);
-    prompt->SetFrontPos(346.0f, 454.0f);
-    prompt->SetFrontHandlePos(400.0f, 450.0f);
-    prompt->SetBackPos(193.0f, 450.0f);
-    prompt->SetBackHandlePos(244.0f, 450.0f);
+    Prompt_PlaceAtBottom(prompt);
     prompt->Reset();
     prompt->FadeIn();
     FadeObj *o = new TextNode(320.0f, 92.0f, (const unsigned short *)GetLangText(LANG_SAVE_PASSWORD), 20);

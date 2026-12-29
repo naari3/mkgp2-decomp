@@ -80,10 +80,7 @@ clMnCardT01::clMnCardT01(int id) :
     CreditHud_SetActiveSlot(2);
     counter = new CoinCounter(2);
     prompt->Reset();
-    prompt->SetFrontPos(346.0f, 454.0f);
-    prompt->SetFrontHandlePos(400.0f, 450.0f);
-    prompt->SetBackPos(193.0f, 450.0f);
-    prompt->SetBackHandlePos(244.0f, 450.0f);
+    Prompt_PlaceAtBottom(prompt);
     prompt->Tick();
     prompt->FadeIn();
     window->showBg = 1;

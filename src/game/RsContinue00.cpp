@@ -106,10 +106,7 @@ clRsContinueTask::clRsContinueTask(int id)
     CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     counter = new CoinCounter(CREDIT_SLOT_NEXT_RACE);
     TimerDisp_GetOrCreate()->SetTime((float)timer / 60.0f);
-    prompt->SetFrontPos(346.0f, 454.0f);
-    prompt->SetFrontHandlePos(400.0f, 450.0f);
-    prompt->SetBackPos(193.0f, 450.0f);
-    prompt->SetBackHandlePos(244.0f, 450.0f);
+    Prompt_PlaceAtBottom(prompt);
     prompt->Reset();
 }
 

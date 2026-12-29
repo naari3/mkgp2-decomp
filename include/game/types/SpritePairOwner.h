@@ -29,4 +29,14 @@ struct SpritePairOwner {
     void FadeIn();
 };
 
+/* Puts a prompt's two buttons at the bottom of the screen, side by side. */
+template <class P> /* a pointer or an auto_ptr */
+static inline void Prompt_PlaceAtBottom(P &prompt)
+{
+    prompt->SetFrontPos(346.0f, 454.0f);
+    prompt->SetFrontHandlePos(400.0f, 450.0f);
+    prompt->SetBackPos(193.0f, 450.0f);
+    prompt->SetBackHandlePos(244.0f, 450.0f);
+}
+
 #endif /* GAME_TYPES_SPRITEPAIROWNER_H */

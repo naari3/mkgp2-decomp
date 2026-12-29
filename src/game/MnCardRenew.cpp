@@ -40,10 +40,7 @@ clMnCardRenew::clMnCardRenew(int mode_, int id) : clMnCardT0Interface(id) {
     prompt = new CoinCounter(slot);
     text = new FlowPanel;
     mark = new SpritePairOwner(0x74, 0x4a, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3);
-    mark->SetFrontPos(346.0f, 454.0f);
-    mark->SetFrontHandlePos(400.0f, 450.0f);
-    mark->SetBackPos(193.0f, 450.0f);
-    mark->SetBackHandlePos(244.0f, 450.0f);
+    Prompt_PlaceAtBottom(mark);
     mark->Reset();
 }
 
