@@ -72,4 +72,16 @@ void clSound_setSystemVolume(unsigned char volume);
 
 }
 
+/* Starts a music stream at the volume set for the music. */
+static inline void ClSound_PlayBgm(unsigned int id) {
+    ClSound_PlayBgmStream(id);
+    clStream_setVolume(id, ClSound_GetBgmVolume());
+}
+
+static inline void clStream_StopIfPlaying(unsigned int id) {
+    if (clStream_IsPlaying(id)) {
+        clStream_stop(id);
+    }
+}
+
 #endif /* GAME_CLSOUND_CLSOUND_H */

@@ -20,6 +20,7 @@
 #include "game/types/clMnSystem01Single.h"
 #include "game/types/clMnSystem01Battle.h"
 #include "game/clGame.h"
+#include "game/clsound/ClSound.h"
 
 int g_cardMode;
 
@@ -56,8 +57,7 @@ clMnSystem::clMnSystem() : task(0), state(MNSYSTEM_ATTRACT) {
                 CreateInputState();
             }
             if (!clStream_IsPlaying(BGM_SYS_SLT)) {
-                ClSound_PlayBgmStream(BGM_SYS_SLT);
-                clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+                ClSound_PlayBgm(BGM_SYS_SLT);
             }
         }
     }
@@ -75,9 +75,7 @@ clMnSystem::~clMnSystem() {
     g_roundItemChoices[2] = items[2];
     SpriteHandle_TeardownHook();
     clRom_DumpListOverlay();
-    if (clStream_IsPlaying(BGM_SYS_SLT)) {
-        clStream_stop(BGM_SYS_SLT);
-    }
+    clStream_StopIfPlaying(BGM_SYS_SLT);
     SpriteHandle_ResetAll();
     clButtonLamp::Destroy();
     teSingleton<clMenuInput>::DeleteInstance();
@@ -309,8 +307,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
         break;
     }
     fade->Set(0xFF, 0, 0xF);
-    ClSound_PlayBgmStream(BGM_SYS_SLT);
-    clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+    ClSound_PlayBgm(BGM_SYS_SLT);
     list->AddInitialTask();
     int id = state;
     int mode;
@@ -544,8 +541,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
 void clMnSystem01Battle::Update() {
     if (!bgmStarted) {
         if (SyncSlot_GetRecv()->choice.bytes.phase == LINKPHASE_MENU) {
-            ClSound_PlayBgmStream(BGM_SYS_SLT);
-            clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+            ClSound_PlayBgm(BGM_SYS_SLT);
             bgmStarted = true;
         }
     }

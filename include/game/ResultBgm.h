@@ -15,12 +15,8 @@
 
 /* The result screens' music: the system-select stream, started at its
  * configured volume, unless it is already playing. */
-static inline void ResultBgm_Play() {
-    ClSound_PlayBgmStream(BGM_SYS_SLT);
-    clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
-}
 static inline void ResultBgm_Ensure() {
-    if (!clStream_IsPlaying(BGM_SYS_SLT)) ResultBgm_Play();
+    if (!clStream_IsPlaying(BGM_SYS_SLT)) ClSound_PlayBgm(BGM_SYS_SLT);
 }
 
 #endif

@@ -160,8 +160,7 @@ void clCSPartsChallenge::Update() {
         }
     }
     if (!ClSound_IsActive(SE_FANFARE) && !clStream_IsPlaying(BGM_CHA_SYS) && state <= CHALLENGE_CARD_WAIT) {
-        ClSound_PlayBgmStream(BGM_CHA_SYS);
-        clStream_setVolume(BGM_CHA_SYS, ClSound_GetBgmVolume());
+        ClSound_PlayBgm(BGM_CHA_SYS);
     }
     switch (state) {
     case CHALLENGE_TITLE_IN:

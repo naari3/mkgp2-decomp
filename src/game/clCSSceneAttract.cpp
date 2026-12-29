@@ -2888,9 +2888,7 @@ inline SprScene::~SprScene() {
  * and the caches. */
 inline clCSPartsSales::~clCSPartsSales() {
     SetCourseScene3D(0);
-    if (clStream_IsPlaying(BGM_DEMO)) {
-        clStream_stop(BGM_DEMO);
-    }
+    clStream_StopIfPlaying(BGM_DEMO);
     for (int i = 0; i < 6; i++) {
         delete effects[i];
         delete drivers[i];

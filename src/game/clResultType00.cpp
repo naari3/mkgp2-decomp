@@ -6,6 +6,7 @@
 #include "game/ItemDisplay.h"
 #include "game/GameIds.h"
 #include "game/types/clResultType00.h"
+#include "game/clsound/ClSound.h"
 /* The first step: the accolade after a finished race, else (challenge
  * games, or a race that did not reach the goal) the new title or the coin
  * mileage. A race that did not reach the goal also selects lap bonus set 1. */
@@ -62,9 +63,7 @@ void clResultType00::Enter(unsigned int state) {
             child = clCSSceneEnding_Create(RoundResult_GetInstance()->ending);
             break;
         case RESULT_GAME_OVER:
-            if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                clStream_stop(BGM_SYS_SLT);
-            }
+            clStream_StopIfPlaying(BGM_SYS_SLT);
             RoundResult_Destroy();
             child = new clGameOver;
             break;
@@ -97,9 +96,7 @@ void clResultType00::Leave(unsigned int state) {
                 self->state = RESULT_GET_RACE;
             }
             if (RoundResult_GetInstance()->HasEnding() == 1) {
-                if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                    clStream_stop(BGM_SYS_SLT);
-                }
+                clStream_StopIfPlaying(BGM_SYS_SLT);
                 self->state = RESULT_ENDING;
             }
             g_flashFx->Hide();

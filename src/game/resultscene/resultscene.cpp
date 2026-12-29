@@ -16,6 +16,7 @@
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
 #include "game/clGame.h"
+#include "game/clsound/ClSound.h"
 #include <vector>
 
 extern "C" {
@@ -519,9 +520,7 @@ clCSSceneEnding::~clCSSceneEnding() {
     if (task) {
         delete task;
     }
-    if (clStream_IsPlaying(BGM_SYS_END)) {
-        clStream_stop(BGM_SYS_END);
-    }
+    clStream_StopIfPlaying(BGM_SYS_END);
 }
 
 clStaffrollTask::clStaffrollTask(int cup) {
@@ -564,8 +563,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
         PreloadResource(RES_ED_COPYRIGHT_E);
     }
     PreloadResource(RES_NAMCO_LOGO);
-    ClSound_PlayBgmStream(BGM_SYS_END);
-    clStream_setVolume(BGM_SYS_END, ClSound_GetBgmVolume());
+    ClSound_PlayBgm(BGM_SYS_END);
 }
 
 extern "C" {

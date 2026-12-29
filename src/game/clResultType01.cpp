@@ -8,6 +8,7 @@
 #include "game/clCSSceneAccoladeTA.h"
 #include "game/SceneRoleTransitions.h"
 #include "game/CoinMilage.h"
+#include "game/clsound/ClSound.h"
 clResultType01::clResultType01() {
     CalcEarnedCoins();
     if (g_raceEnded == 1) {
@@ -44,9 +45,7 @@ void clResultType01::Enter(unsigned int state) {
             child = clRsContinueTA_Create();
             break;
         case RESULT_GAME_OVER:
-            if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                clStream_stop(BGM_SYS_SLT);
-            }
+            clStream_StopIfPlaying(BGM_SYS_SLT);
             RoundResult_Destroy();
             child = new clGameOver;
             break;
