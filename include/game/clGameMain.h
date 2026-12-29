@@ -2,6 +2,7 @@
 #define GAME_CLGAMEMAIN_H
 
 #include "game/types/KartDriver.h"
+#include "game/SceneCreators.h"
 #include "game/types/clCarObject.h"
 
 struct HSD_LightDesc;
@@ -25,7 +26,6 @@ struct Waypoint *CourseData_GetDefaultPathKey_Safe();
 HSD_LightDesc *GetCourseLightDesc();
 void RaceScene_ClearPlayerSlotPointers();
 KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId);
-struct clJobRunner *GameMode_DispatchSceneInit();
 class clCarObject *GetPlayerCarBySlot(int slot);
 
 }

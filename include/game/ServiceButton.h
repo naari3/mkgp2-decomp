@@ -2,6 +2,7 @@
 #define GAME_SERVICEBUTTON_H
 
 #include "game/StrPcbDevice.h"
+#include "game/clsound/ClSound.h"
 #include "game/types/BootColor.h"
 #include "game/InputMgr.h"
 #include "game/clGame.h"
@@ -15,8 +16,6 @@ extern unsigned char g_serviceMenuOpen,g_bootStatsOverlay,g_cardRwAvailable,g_ca
 extern struct BootCheckManager *g_bootCheckManager;
 extern struct BootTimer *g_bootTimer;
 extern BootColor g_frameClearColor;
-void ClSound_Update(); void FrameUpdate();
-void ClSound_Shutdown(); void InputMgr_Shutdown(); void StrPcb_Shutdown();
 
 void *OSGetArenaHi();
 int AmBoot_Reboot(unsigned long mode, void* save);

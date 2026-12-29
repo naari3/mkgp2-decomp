@@ -5,11 +5,8 @@
  * only its users carry the inline. */
 
 #include "game/types/ItemObject.h"
+#include "game/Item.h"
 #include "game/ItemStateInline.h"
-
-extern "C" {
-void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
-}
 
 /* Take the sprite off the kart's matrix and launch the item `distance`
  * ahead, bent by `bend`, from `origin` (0: the kart). */

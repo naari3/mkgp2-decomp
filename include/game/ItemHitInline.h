@@ -7,13 +7,10 @@
  * carry the inlines. */
 
 #include "game/types/ItemObject.h"
+#include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemMotionInline.h"
-
-extern "C" {
-int RaceVoice_OnItemHeld(struct KartDriver *kart, struct KartDriver *target);
-}
 
 /* Take the tracker lock and start hitting. */
 static inline void Item_HitOn(ItemObject *item)

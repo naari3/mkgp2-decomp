@@ -36,7 +36,6 @@
 
 extern "C" {
 extern class clCarObject *g_carObjects[4];
-extern struct ItemSelect *g_itemSelects[4];
 }
 
 class clItemBoxManager;
@@ -57,8 +56,6 @@ void EnemyItemDegu_ResetItemCycle();
 void srand(unsigned int seed);
 void *OSAllocFromHeap(int heap, unsigned long size);
 void OSFreeToHeap(int, void *);
-void RaceScene_ClearPlayerSlotPointers();
-struct Waypoint *CourseData_GetDefaultPathKey_Safe();
 
 }
 #endif /* GAME_CLCSSCENEPLAYDEMOPRIVATE_H */

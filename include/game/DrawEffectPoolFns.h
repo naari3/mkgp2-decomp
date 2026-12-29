@@ -6,12 +6,10 @@
  * allocator). */
 
 #include "game/types/Vec.h"
+#include "game/DrawEffectPool.h"
 
 extern "C" {
 
-void VfxSlotMgr_Init(void);
-void DrawEffect_TickAndCull(void);
-void VfxSlotMgr_Shutdown(void);
 void VfxSlotMgr_Update(Vec position, Vec target);
 
 }
