@@ -15952,3 +15952,18 @@ came back this way, each written out under its own name in every file before.
 table stood. A table that the unit does not use is still emitted when the unit's
 .data is pooled, so give each table its own header. `static const` goes to
 .rodata, `static` alone to .data: the target's section says which it was.
+
+## Vertex writes: SDK inlines one value at a time (12-29)
+
+Writes straight to 0xCC008000 are nearly always an SDK inline from
+dolphin/gx/GXVert.h. When `GXPosition3f32(x, y, z)` loads all values before the
+first store and the target goes load, store, load, store, the source sent the
+values one by one: `GXTexCoord1f32(u); GXTexCoord1f32(v);` or
+`GXParam1f32(x);` per value. That matched TireSprite, DbgMenu and
+EnmyFaceEffect. Two more things that looked like "the inline changes the code":
+- the argument's type: `unsigned int` passed to `GXColor1u32(u32)` is a
+  conversion and moves other instructions; declare the colour as `u32`
+  (EnmyFaceEffect DrawPoly);
+- the callers' locals: clEzNamCam2 matched with `GXPosition2s16` once `y` was
+  an `int` like its neighbours, not a `short`.
+`tools/helpers/form_variants.py` compiles 50 forms in 2 s to try such things.

@@ -128,9 +128,11 @@ G2DCachedDraw g_g2dCachedDraw;
 }
 
 /* fakematch (register allocation): positions go through these two.
- * natural: GXPosition2f32 / GXPosition3f32; with the dolphin/gx inlines
- * clSprite::Draw takes its float registers in another order (12-27). Colours and texture coordinates use the
- * GX inlines. */
+ * natural: GXPosition2f32 / GXPosition3f32; with them the Draw functions
+ * load the corners in another order, also one value at a time (GXParam1f32),
+ * through a helper and with desc->z in place (12-29). They match only when
+ * GXVert.h defines GXWGFifo as a pointer, which breaks ConfettiField.cpp,
+ * clCGameMR.cpp and DrawEffectSpriteFx.cpp. */
 static void FifoPosition2(float x, float y) {
     *(volatile float *)0xCC008000 = x;
     *(volatile float *)0xCC008000 = y;

@@ -16,8 +16,6 @@ extern "C++" {
 }
 
 #include "game/texPalette.h"
-#include "game/types/WGPipe.h"
-#define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
 #include "game/ItemEffectBusPrivate.h"
 

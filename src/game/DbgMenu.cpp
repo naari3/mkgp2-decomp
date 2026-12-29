@@ -30,7 +30,6 @@
 #include "game/types/JointTable.h"
 #include "game/types/Vec.h"
 #include "game/types/DbgParticle.h"
-#include "game/types/WGPipe.h"
 #include "game/types/ItemShowcase.h"
 #include "game/texPalette.h"
 #include "game/types/clCamera.h"
@@ -54,6 +53,7 @@
 #include "dolphin/gx/GXTev.h"
 #include "dolphin/gx/GXLighting.h"
 #include "dolphin/gx/GXGeometry.h"
+#include "dolphin/gx/GXVert.h"
 #include "game/types/teSingleton.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/types/HSD_JObj.h"
@@ -148,11 +148,6 @@ extern char g_dbgParticleUsed[500];
 extern PaletteSet g_dbgAkabeiPalette[4];
 extern PaletteSet g_dbgJoutyuuPalette[4];
 }
-
-/* fakematch (inlining): the vertex writes below go to the FIFO by hand.
- * natural: GXPosition2f32 and the other GXVert.h inlines, which change the
- * code. */
-#define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
 /* Not from dolphin/gx/GXTexture.h: PaletteSet keeps its texture and TLUT
  * objects as byte arrays (LoadPaletteSet steps byte offsets), so these take
@@ -592,16 +587,13 @@ static void ResetParticlePool() {
 }
 
 static void Vtx(float *p, float *t) {
-    GXFIFO.f32 = p[0];
-    GXFIFO.f32 = p[1];
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.f32 = t[0];
-    GXFIFO.f32 = t[1];
-    GXFIFO.f32 = t[0];
-    GXFIFO.f32 = t[1];
+    GXParam1f32(p[0]);
+    GXParam1f32(p[1]);
+    GXColor4u8(0xFF, 0xFF, 0xFF, 0xFF);
+    GXTexCoord1f32(t[0]);
+    GXTexCoord1f32(t[1]);
+    GXTexCoord1f32(t[0]);
+    GXTexCoord1f32(t[1]);
 }
 
 static void OrbitOffset(Vec *v, clHidaka_test02 *self, float d) {
@@ -638,14 +630,9 @@ inline int clHidaka_test02::Zoom(int changed) {
 }
 
 static void QuadVtx(float x, float y, float u, float v) {
-    GXFIFO.f32 = x;
-    GXFIFO.f32 = y;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.f32 = u;
-    GXFIFO.f32 = v;
+    GXPosition2f32(x, y);
+    GXColor4u8(0xFF, 0xFF, 0xFF, 0xFF);
+    GXTexCoord2f32(u, v);
 }
 
 extern "C" {

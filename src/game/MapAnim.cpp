@@ -644,7 +644,10 @@ static const TrackKey *GetTrack(const TrackSet *tracks, int channel) { return tr
 /* Moves the nine tracks (position, rotation, scale) to frame.
  * fakematch (unrolled): nine calls written out.
  * natural: `for (int i = 0; i < 9; i++) SeekTrack(GetTrack(tracks, i),
- * &state[i], frame);`, which stays a loop (12-29). */
+ * &state[i], frame);`, which stays a loop (12-29). With nine named members
+ * instead of the two arrays the tracks have no accessor, and the last call
+ * then swaps two registers (12-29: 130 forms of SeekTrack and TrackLength);
+ * GetTrack with a channel number speaks for arrays. */
 void clMapAnim::Seek(int frame) {
     SeekTrack(GetTrack(tracks, 0), &state[0], frame);
     SeekTrack(GetTrack(tracks, 1), &state[1], frame);

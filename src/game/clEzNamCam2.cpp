@@ -467,17 +467,6 @@ static const Vec2 kNamCamJapanese[2] = {
 #include <dolphin/gx.h>
 #include <dolphin/os/OSCache.h>
 #include "game/DrawNamCamImage.h"
-/* fakematch (inlining): GXPosition2s16 and GXTexCoord1x8 written out.
- * natural: the SDK inlines from dolphin/gx/GXVert.h, which change the code of
- * clEzNamCam2's Draw. */
-static inline void NamCamPosition(short x, short y) {
-    *(volatile short *)0xCC008000 = x;
-    *(volatile short *)0xCC008000 = y;
-}
-static inline void NamCamTexCoord(unsigned char index) {
-    *(volatile unsigned char *)0xCC008000 = index;
-}
-
 extern "C" {
 #ifdef __MWERKS__ /* elsewhere kNamCamBorderA/B are defined under these names (clEzNamCam2.cpp) */
 extern const Vec2 kNamCamBorderA[4], kNamCamBorderB[4];
@@ -567,7 +556,7 @@ void NamCamImage::Draw() {
     int right = (int)(16.0f + offsetX);
     int top = (int)(12.0f - offsetY);
     int bottom = (int)(12.0f + offsetY);
-    short y;
+    int y;
     int halfHeight;
     int xLeft;
     int x0 = (int)(305.0f + (float)-(160 - left));
@@ -609,10 +598,10 @@ void NamCamImage::Draw() {
     short x = g_namCamPhotoPosX;
     y = g_namCamPhotoPosY;
     xLeft = x - halfWidth;
-    NamCamPosition(xLeft, y - halfHeight); NamCamTexCoord(0);
-    NamCamPosition(halfWidth + x, y - halfHeight); NamCamTexCoord(1);
-    NamCamPosition(halfWidth + x, halfHeight + y); NamCamTexCoord(2);
-    NamCamPosition(xLeft, halfHeight + y); NamCamTexCoord(3);
+    GXPosition2s16(xLeft, y - halfHeight); GXTexCoord1x8(0);
+    GXPosition2s16(halfWidth + x, y - halfHeight); GXTexCoord1x8(1);
+    GXPosition2s16(halfWidth + x, halfHeight + y); GXTexCoord1x8(2);
+    GXPosition2s16(xLeft, halfHeight + y); GXTexCoord1x8(3);
     GXSetZCompLoc(GX_TRUE);
     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
     ((GXStateSaver *)display.get())->Restore();

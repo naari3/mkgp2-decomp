@@ -127,26 +127,17 @@ static inline void LoadTireSpriteResources() {
     DebugPrintf("End LoadEffect - tire sprite\012");
 }
 
-static void TirePosition(float x, float y, float z) {
-    GXFIFO.f32 = x;
-    GXFIFO.f32 = y;
-    GXFIFO.f32 = z;
-}
-
 /* The quad's four corners in one colour, the texture moved by (u, v). */
 inline void TireSprite::DrawVertices(unsigned int color, float u, float v) {
     const Vec2 *uv = kEnemyFaceUVs;
     for (int i = 0; i < 4; ++i) {
-        TirePosition(vx[i], vy[i], vz[i]);
-        GXFIFO.u32 = color;
-        /* Both texture stages get the same coordinates.
-         * fakematch (register allocation): written straight to the FIFO.
-         * natural: GXTexCoord2f32 twice; through a helper or a local the sums
-         * change registers. */
-        GXFIFO.f32 = u + uv[i].x;
-        GXFIFO.f32 = v + uv[i].y;
-        GXFIFO.f32 = u + uv[i].x;
-        GXFIFO.f32 = v + uv[i].y;
+        GXPosition3f32(vx[i], vy[i], vz[i]);
+        GXColor1u32(color);
+        /* Both texture stages get the same coordinates. */
+        GXTexCoord1f32(u + uv[i].x);
+        GXTexCoord1f32(v + uv[i].y);
+        GXTexCoord1f32(u + uv[i].x);
+        GXTexCoord1f32(v + uv[i].y);
     }
 }
 

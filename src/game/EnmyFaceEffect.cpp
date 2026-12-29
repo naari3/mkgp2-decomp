@@ -915,11 +915,6 @@ typedef Mtx FaceMtx;
 union FaceDrawPipe { float f32; unsigned int u32; };
 #include "game/ResourceTable.h"
 #include "dolphin/gx/GXVert.h"
-/* fakematch (scheduling): the face quads write their vertices through a float
- * temporary `f`. natural: GXPosition3f32 / GXColor1u32 / GXTexCoord2f32; with
- * them, or with the stores written straight to GXWGFifo, the loads are
- * scheduled differently (12-27). */
-#define FIFO GXWGFifo
 #include "game/clGame.h"
 extern "C" {
 #include <dolphin/gx.h>
@@ -1064,40 +1059,30 @@ static void FillTopFaceUV(float *uv, const float *rect) {
 
 /* Sends one quad, shifted by offset's x and z, with one colour and its UVs.
  * DrawFaceQuadPlain is the same without the shift. */
-static void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
+static void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, u32 color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     float z, x;
     x = offset->x;
     z = offset->z;
     for (int k = 0; k < 4; ++k) {
-        float f = x + p[k].x;
-        FIFO.f32 = f;
-        f = p[k].y;
-        FIFO.f32 = f;
-        f = z + p[k].z;
-        FIFO.f32 = f;
-        FIFO.u32 = color;
-        f = uv[k * 2];
-        FIFO.f32 = f;
-        f = uv[k * 2 + 1];
-        FIFO.f32 = f;
+        GXParam1f32(x + p[k].x);
+        GXParam1f32(p[k].y);
+        GXParam1f32(z + p[k].z);
+        GXColor1u32(color);
+        GXTexCoord1f32(uv[k * 2]);
+        GXTexCoord1f32(uv[k * 2 + 1]);
     }
 }
 /* One quad in a single colour (offset is not used). */
-static void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
+static void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, u32 color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     for (int k = 0; k < 4; ++k) {
-        float f = p[k].x;
-        FIFO.f32 = f;
-        f = p[k].y;
-        FIFO.f32 = f;
-        f = p[k].z;
-        FIFO.f32 = f;
-        FIFO.u32 = color;
-        f = uv[k * 2];
-        FIFO.f32 = f;
-        f = uv[k * 2 + 1];
-        FIFO.f32 = f;
+        GXParam1f32(p[k].x);
+        GXParam1f32(p[k].y);
+        GXParam1f32(p[k].z);
+        GXColor1u32(color);
+        GXTexCoord1f32(uv[k * 2]);
+        GXTexCoord1f32(uv[k * 2 + 1]);
     }
 }
 
@@ -1152,7 +1137,7 @@ static void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const 
         alternateBase += 4;
     }
 }
-static void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, FaceDrawVec *offset, unsigned int color) {
+static void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, FaceDrawVec *offset, u32 color) {
     for (int i = 0; i < 2; ++i) {
         DrawFaceQuad(vertexBase, uvBase, offset, color);
         uvBase += 8;
@@ -1309,7 +1294,7 @@ void clEFacePoly::DrawPoly() {
         offset.x += offset.x;
         offset.z += offset.z;
         FillFaceUVExpanded(uvBase, rect);
-        unsigned int color = 0xffffff00;
+        u32 color = 0xffffff00;
         color = (color & ~0xff) | ((int)(255.0f * effect->alpha) & 0xff);
         DrawCachedQuads(vertexBase, uvBase, &offset, color);
     }
