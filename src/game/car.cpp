@@ -879,19 +879,19 @@ int clCarObject::CancelEffects() {
 
 void clCarObject::SetWheelForce(float value) {
     if (isPlayer) {
-        StrPcb_GetInstance()->SetForceLevel((127.0f * value));
+        StrPcb_GetInstance()->SetForceLevel(127.0f * value);
     }
 }
 
 void clCarObject::SetWheelDamper(float value) {
     if (isPlayer) {
-        StrPcb_GetInstance()->SetDamperLevel((127.0f * value));
+        StrPcb_GetInstance()->SetDamperLevel(127.0f * value);
     }
 }
 
 void clCarObject::SetWheelVibration(float value) {
     if (isPlayer) {
-        StrPcb_GetInstance()->SetVibrationLevel((127.0f * value));
+        StrPcb_GetInstance()->SetVibrationLevel(127.0f * value);
     }
 }
 
