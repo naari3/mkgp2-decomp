@@ -94,7 +94,7 @@ their own line or above their block); every mark is its own reason.
 | hand-written function prototypes in a source file | 258 | 0 | 34 | 10 | 11 | 0 | 203 | runtime.c 72, __start.c 12, OS.c 11 |
 | hand-written extern data declarations in a source file | 34 | 0 | 11 | 4 | 3 | 0 | 16 | OS.c 3, OSThread.c 2 |
 | type defined again in another file | 33 | 0 | 2 | 0 | 0 | 0 | 31 | OSModule.h 7, OSThread.h 5, dvd.h 5 |
-| code-generation and inlining pragmas | 17 | 0 | 0 | 1 | 0 | 1 | 15 | THPDec.c 3, DebuggerDriver.c 2, acsocket.c 2 |
+| code-generation and inlining pragmas | 16 | 0 | 0 | 1 | 0 | 0 | 15 | THPDec.c 3, DebuggerDriver.c 2, acsocket.c 2 (clFlowCourseBanner.h's went 12-29) |
 | order tables (text / data / extab entries) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
 | fakematch marks (comments) | 12 | 0 | 1 | 3 | 6 | 0 | 2 | clRsCard.cpp 2 |
 
