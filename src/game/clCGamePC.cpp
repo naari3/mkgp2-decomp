@@ -89,6 +89,7 @@ typedef struct BiribiriObstacles {
     void DrawObstacles();
 
     void Update();
+    ~BiribiriObstacles();
 } BiribiriObstacles;
 
 extern "C" {
@@ -327,12 +328,9 @@ clCGamePC::clCGamePC() {
     SetResourceLoadingFlag(1);
 }
 
-static void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
-    if (obstacles) {
-        for (int i = 0; i < 7; i++) {
-            delete obstacles->model[i];
-        }
-        delete obstacles;
+inline BiribiriObstacles::~BiribiriObstacles() {
+    for (int i = 0; i < 7; i++) {
+        delete model[i];
     }
 }
 
@@ -359,7 +357,7 @@ clCGamePC::~clCGamePC() {
         }
         delete this->environment;
         delete this->hud;
-        BiribiriDestroyObstacles(this->obstacles);
+        delete this->obstacles;
         if (this->goal) {
             delete this->goal;
         }
