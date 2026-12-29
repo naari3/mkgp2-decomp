@@ -777,9 +777,7 @@ inline void LandingGrid::DrawDigit(GridCell *g) {
 void clCGameDN::Draw() {
     if (ready) {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            teSingleton<clDrawManager>::GetInstance()->SetMaxClipZ(2000.0f);
-            Scene_DrawTransparentAndFog(&scene);
+            Challenge_BeginScene(scene);
             car->Render(0);
             lakitu->RenderJObjIfWithinRange();
             env->RenderObjects_Timed();

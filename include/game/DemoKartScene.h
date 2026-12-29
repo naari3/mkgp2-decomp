@@ -116,6 +116,16 @@ static inline void DemoScene_Detach(const int &lights)
     SetCourseScene3D(0);
 }
 
+/* Loads a demo scene's camera run and its model from `file` and starts both
+ * at frame 0. */
+static inline void DemoScene_Load(clACamera *&scene, clNormal3D *&normal, const char *const & file)
+{
+    scene = new clACamera(file, -1.0f, 0.0f);
+    scene->Start(0.0f, 1.0f);
+    normal = new clNormal3D(file, 0);
+    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+}
+
 /* The start of a demo scene's frame: draw buckets cleared, the
  * transparent list sorted and drawn, the camera's debug lines flushed and
  * the course fog set. The camera goes by address: the scenes read the

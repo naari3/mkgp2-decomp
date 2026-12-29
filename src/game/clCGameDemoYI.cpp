@@ -46,10 +46,7 @@ clCGameDemoYI::clCGameDemoYI() {
     joint = 0;
     PSMTXIdentity(matrix);
     DemoScene_InitManagers();
-    scene = new clACamera(g_demoYIDatName, -1.0f, 0.0f);
-    scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(g_demoYIDatName, 0);
-    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    DemoScene_Load(scene, normal, g_demoYIDatName);
     ProcessSystemTick(0);
     collision = new CollisionFile(GetCollisionFilename());
     Collision_SetGlobalData(collision->collision, 0);

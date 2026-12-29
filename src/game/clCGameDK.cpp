@@ -502,9 +502,7 @@ void clCGameDK::Draw() {
         return;
     }
     if (scene->Ready() == 1) {
-        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        teSingleton<clDrawManager>::GetInstance()->SetMaxClipZ(2000.0f);
-        Scene_DrawTransparentAndFog(&scene);
+        Challenge_BeginScene(scene);
         car->Render(0);
         lakitu->RenderJObjIfWithinRange();
         environment->RenderObjects_Timed();

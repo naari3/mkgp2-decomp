@@ -8,7 +8,11 @@
 #include "game/HudPartMask.h"
 #include "game/TransitionEffect.h"
 #include "game/RaceClock.h"
+#include "game/clDrawManager.h"
+#include "game/SceneDrawInline.h"
+#include "game/types/clCamera.h"
 #include "game/types/clCarObject.h"
+#include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/teSingleton.h"
 #include "sysdolphin/baselib/state.h"
@@ -20,6 +24,15 @@ static inline void Challenge_UpdateHud(HudManager *&hud, clCarObject *&car)
     hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
+}
+
+/* The start of the course's drawing: the draw buckets cleared, with nothing
+ * drawn past 2000 units, then the transparent list and the fog. */
+static inline void Challenge_BeginScene(clCamera *&scene)
+{
+    teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
+    teSingleton<clDrawManager>::GetInstance()->SetMaxClipZ(2000.0f);
+    Scene_DrawTransparentAndFog(&scene);
 }
 
 /* The iris and the camera shake, over the drawn course. */
