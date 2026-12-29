@@ -124,6 +124,13 @@ not the way to set up anyone else's machine.
   `SJIS_WORD`, `ARGS_ORDER`, the `#ifdef __MWERKS__` wrappers) and write new
   code the same way (`docs/notes/port_abi.md`). PC-only behaviour does not
   belong here; it lives in mkgp2-pc as a patch.
+  `python3 -I tools/host_check.py` checks that the units you changed still
+  compile with the port's clang. `--link` also links the whole tree the
+  way the port does without graphics (about 2 minutes the first time; needs
+  clang, gcc-multilib and lib32z1-dev) and reports, without failing,
+  port patches that no longer apply, units that do not compile, link
+  errors, and game functions or data the PC link now has to stub (`LOST
+  CODE` / `LOST DATA`): a definition the port loses with this change.
 - **Knowledge goes into the repository**: a technique that worked gets a
   section in `docs/regalloc_patterns.md` or `docs/notes/`, a tool goes under
   `tools/`. A rule change gets ONE dated line at the top of

@@ -17,6 +17,20 @@ compatibility headers come from the mkgp2-pc checkout.
 mkgp2-pc checkout: $MKGP2PC, else ../mkgp2-pc, else build/mkgp2-pc (a
 shallow clone made on first use; `--pull` refreshes it).
 
+`--link` also links this tree the way the PC port does without graphics
+(mkgp2-pc `port/tools/link_census.py ... --link`, about 2 minutes the first
+time, then only changed units) in build/pc-link, a tree of links to this
+checkout with mkgp2-pc's `port/` in it. It reports, and never fails on:
+port patches that no longer apply here (left out, `PATCH MISS`), patches
+whose source file is gone, units that do not compile, whether the link
+succeeds, and game functions or initialised data that the link has to
+stub although mkgp2-pc main does not (`LOST CODE` / `LOST DATA` from its
+`stub_diff.py` against `port/tools/stubs_nogfx.txt`): a definition this
+tree lost for the port, or one the next sync must carry over. Needs the
+whole `port/` and the Aurora submodule of the mkgp2-pc checkout (the
+clone in build/mkgp2-pc gets them), clang, and 32-bit libraries
+(gcc-multilib, lib32z1-dev).
+
 Known failures are listed in tools/host_check_baseline.txt (unit, number of
 errors). A unit fails the check only when it is not listed there or has more
 errors than listed; a listed unit that got better is reported so that the
@@ -40,6 +54,7 @@ import importlib.util
 import os
 import subprocess
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASELINE = os.path.join(ROOT, "tools", "host_check_baseline.txt")
@@ -132,6 +147,76 @@ def read_baseline():
     return base
 
 
+def link_check(pc):
+    """--link: see the module docstring. Prints a report; returns nothing."""
+    if os.path.exists(os.path.join(pc, ".git")) and subprocess.run(
+            ["git", "-C", pc, "sparse-checkout", "list"], capture_output=True, text=True).returncode == 0:
+        subprocess.run(["git", "-C", pc, "sparse-checkout", "disable"], check=False)
+    if not os.path.exists(os.path.join(pc, "port", "extern", "aurora", "lib")):
+        subprocess.run(["git", "-C", pc, "submodule", "update", "--init", "--depth", "1", "port/extern/aurora"], check=False)
+    tree = os.path.join(ROOT, "build", "pc-link")
+    os.makedirs(os.path.join(tree, "build"), exist_ok=True)
+    for name in sorted(os.listdir(ROOT)) + ["port"]:
+        if name in (".git", "build"):
+            continue
+        dst = os.path.join(tree, name)
+        target = os.path.join(pc, "port") if name == "port" else os.path.join(ROOT, name)
+        if os.path.islink(dst) and os.readlink(dst) != target:
+            os.remove(dst)
+        if not os.path.lexists(dst):
+            os.symlink(target, dst)
+    head = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%h"], capture_output=True, text=True).stdout.strip()
+    print(f"host_check --link: this tree ({head}) with the patches and port/ of {pc}, in build/pc-link")
+    gone = []
+    pdir = os.path.join(pc, "port", "patches")
+    for d, _, fs in os.walk(pdir):
+        for f in fs:
+            if f.endswith(".patch"):
+                src = os.path.relpath(os.path.join(d, f), pdir)[:-len(".patch")]
+                if not os.path.exists(os.path.join(ROOT, src)):
+                    gone.append(src)
+    env = dict(os.environ, MKGP2PC_PATCH_MISS="warn")
+    started = time.time() - 1
+    r = subprocess.run([sys.executable, os.path.join(tree, "port", "tools", "link_census.py")] + DIRS + ["--link"],
+                       cwd=tree, env=env, capture_output=True, text=True)
+    out = r.stdout + r.stderr
+    misses = sorted({l.strip() for l in out.splitlines() if l.startswith("PATCH MISS")})
+    # (a unit that does not compile leaves an .abi-error file with clang's messages)
+    errdir = os.path.join(tree, "build", "pc-census")
+    not_built = []
+    for f in sorted(os.listdir(errdir)) if os.path.isdir(errdir) else []:
+        if f.endswith(".abi-error"):
+            first = [l.strip() for l in open(os.path.join(errdir, f), encoding="utf-8", errors="replace") if "error:" in l][:1]
+            not_built.append(f[:-len(".abi-error")].replace("__", "/") + (": " + first[0].split(ROOT + "/build/pc-link/")[-1][:200] if first else ""))
+    linked = [l.strip() for l in out.splitlines() if l.startswith("link: ")]
+    print(f"  patches whose source is gone here: {len(gone)}")
+    for g in gone:
+        print(f"    {g}")
+    print(f"  patches that no longer apply here (left out whole): {len(misses)}")
+    for m in misses:
+        print(f"    {m[len('PATCH MISS: '):]}")
+    print(f"  units that do not compile: {len(not_built)}")
+    for n in not_built:
+        print(f"    {n}")
+    print(f"  {linked[-1] if linked else 'link: not made'}")
+    if linked and not linked[-1].startswith("link: ok"):
+        after = out.split(linked[-1], 1)[1].splitlines()
+        for l in [l for l in after if "undefined reference" in l or "error" in l][:20]:
+            print("    " + l.strip().split("/build/pc-link/")[-1][:200])
+    if not linked:
+        # why link_census stopped: its own lines, without the patch notes
+        why = [l for l in out.splitlines() if l.strip() and not l.startswith("PATCH MISS")][-40:]
+        print("    " + "\n    ".join(why))
+    base = os.path.join(pc, "port", "tools", "stubs_nogfx.txt")
+    stubs = os.path.join(tree, "build", "pc-census", "stubs.c")
+    # stubs.c is written before the link, so it is there when only the link failed
+    if linked and os.path.exists(base) and os.path.exists(stubs) and os.path.getmtime(stubs) >= started:
+        d = subprocess.run([sys.executable, os.path.join(tree, "port", "tools", "stub_diff.py"), base, stubs],
+                           cwd=tree, capture_output=True, text=True).stdout
+        print("  stubbed here, not in mkgp2-pc main:")
+        print("    " + "\n    ".join(d.strip().splitlines()))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("units", nargs="*")
@@ -141,6 +226,7 @@ def main():
     ap.add_argument("-v", "--verbose", action="store_true", help="print every error of failing units")
     ap.add_argument("--show", action="store_true", help="print clang's own messages (with line numbers) for failing units")
     ap.add_argument("--warnings", action="store_true", help="also print clang's default warnings (never fails the check)")
+    ap.add_argument("--link", action="store_true", help="also link this tree as the PC port does and report lost definitions (never fails the check)")
     args = ap.parse_args()
 
     pc = pc_checkout(args.pull)
@@ -149,6 +235,8 @@ def main():
         cc.configure_lang_cxx()  # fill its cache first: filled from several threads, a .c unit built with -lang=c++ can be checked as C
     head = subprocess.run(["git", "-C", pc, "log", "-1", "--format=%h %cs"], capture_output=True, text=True).stdout.strip()
     print(f"host_check: mkgp2-pc at {pc} ({head or 'not a git checkout'}); an old checkout gives other results")
+    if args.link:
+        link_check(pc)
     units = all_units() if args.all else (args.units or changed_units())
     if not units:
         print("host_check: no changed units")

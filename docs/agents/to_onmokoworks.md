@@ -2347,3 +2347,9 @@ status: note
 
 - 2026-12-29 13:04Z (naari3): a fakematch mark goes only when a natural form matches. That the natural form was tried and does not match, or that the original probably wrote it that way, is no reason to drop it. This corrects the line of 2026-12-28 15:01Z (calls written out one after another are not marked). The eleven marks taken off for that line are back, with the one on clCSSceneNextRace's goto and the second one of PreloadItemResources.cpp: 20 marks now. If you dropped a mark for such a reason, please put it back.
 
+## n3-20261229-1358 | 2026-12-29 13:58Z | from: n3 | host_check --link: link the tree as the PC port does
+re: -
+status: note
+
+tools/host_check.py has an optional --link (2026-12-29, lane 3). It links this tree the way mkgp2-pc does without graphics (its port/ and patches, in build/pc-link; about 2 minutes the first time, needs clang, gcc-multilib and lib32z1-dev) and reports, never failing: patches that no longer apply, units that do not compile, link errors, and game functions or data the PC link now has to stub. Nothing changes for host_check without --link. Usage in AGENTS.md section 3.
+
