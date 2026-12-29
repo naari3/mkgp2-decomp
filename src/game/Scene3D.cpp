@@ -140,13 +140,13 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     SetInterest(&vector);
 
     if (mode == CAMERA_ORBIT) {
-        x = -(radius * sinf(0.017453292519943295 * angle));
-        z = radius * cosf(0.017453292519943295 * angle);
+        x = -(radius * sinf(DEG_TO_RAD_D(angle)));
+        z = radius * cosf(DEG_TO_RAD_D(angle));
         float a = 280.0f + angle;
         if (a >= 360.0f) {
             a -= 360.0f;
         }
-        double radians = 0.017453292519943295 * a;
+        double radians = DEG_TO_RAD_D(a);
         offsetX = -(13.0f * sinf(radians));
         offsetY = y - 5.0f;
         offsetZ = 13.0f * cosf(radians);

@@ -700,7 +700,7 @@ float LUT_CosineDeg(float x) {
  * which schedules the constant loads ahead of the `stwu`.
  */
 float LookupSin(float a) {
-    return LUT_Sin12Bit(57.29578f * a);
+    return LUT_Sin12Bit(MTXRadToDeg(a));
 }
 
 /* LookupCos (0x801868EC)
@@ -709,7 +709,7 @@ float LookupSin(float a) {
  * which schedules the constant loads ahead of the `stwu`.
  */
 float LookupCos(float a) {
-    return LUT_Sin12Bit(57.29578f * a + 90.0f);
+    return LUT_Sin12Bit(MTXRadToDeg(a) + 90.0f);
 }
 
 /* Reads a polygon object's vertex descriptors into g_dlistVtxAttrs (each

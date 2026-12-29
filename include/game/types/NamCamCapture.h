@@ -2,6 +2,7 @@
 #define GAME_TYPES_NAMCAMCAPTURE_H
 
 #include "game/BootDispatcher.h"
+#include "game/DegToRad.h"
 #include "game/types/operator_new.h"
 #include "game/NamCam.h"
 #include "sysdolphin/baselib/state.h"
@@ -80,8 +81,8 @@ struct NamCamCapture {
             Vec eye = {0.0f, 0.0f, -300.0f};
             static float angle = 90.0f;
             Vec up = {0.0f, 0.0f, 0.0f};
-            up.x = cosf(0.017453292519943295 * angle);
-            up.y = -sinf(0.017453292519943295 * angle);
+            up.x = cosf(DEG_TO_RAD_D(angle));
+            up.y = -sinf(DEG_TO_RAD_D(angle));
             Vec target = {0.0f, 0.0f, 0.0f};
             C_MTXLookAt(view, &eye, &up, &target);
             GXLoadPosMtxImm(view, GX_PNMTX0);

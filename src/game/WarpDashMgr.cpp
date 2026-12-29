@@ -15,6 +15,7 @@
  */
 
 #include "game/Debug.h"
+#include "game/DegToRad.h"
 #include "game/types/Vec3c.h"
 #include "game/types/operator_new.h"
 #include "game/types/math_fns.h"
@@ -236,8 +237,8 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
         return 0;
     }
     if (WarpDashMgr_GetInstance(mgrId) != 0) {
-        vel.x += sinf(0.017453292519943295 * yawTarget);
-        vel.z += cosf(0.017453292519943295 * yawTarget);
+        vel.x += sinf(DEG_TO_RAD_D(yawTarget));
+        vel.z += cosf(DEG_TO_RAD_D(yawTarget));
     } else {
         DebugPrintf("error clWarpAutoRun::getParam %d\n", zone);
         return 0;

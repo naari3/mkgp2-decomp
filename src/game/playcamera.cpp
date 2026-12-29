@@ -8,6 +8,7 @@
  * expanded, so its body follows this file's functions.
  */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/types/clPlayCamera.h"
 #include "game/types/math_fns.h"
 #include "game/types/Matrix44.h"
@@ -182,7 +183,7 @@ clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMo
 clPlayCamera::~clPlayCamera() {}
 
 void clPlayCamera::RotateByYaw(float yaw) {
-    view.m->RotateY(0.017453292519943295 * yaw);
+    view.m->RotateY(DEG_TO_RAD_D(yaw));
 }
 
 void clPlayCamera::BeginBoostScale() {
@@ -451,7 +452,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 m.RotateX(PlayCam_Radians(70.0f * -spin.angle));
                 LerpView(m.v, src->response);
                 m2.Set(src->orientation);
-                m2.RotateY(0.017453292519943295 * 180.0f);
+                m2.RotateY(DEG_TO_RAD_D(180.0f));
                 m2.v[13] += 8.0f;
                 float dx = m2.v[12] - mtx.v[12];
                 float dz = m2.v[14] - mtx.v[14];
@@ -508,12 +509,12 @@ float clPlayCamera::FadedDistance(float lo, float hi) {
             fade = 0.0f;
         }
         if (fadeMode == 1) {
-            v = 1.0f - sinf(0.017453292519943295 * PlayCam_FadeAngle(fade));
+            v = 1.0f - sinf(DEG_TO_RAD_D(PlayCam_FadeAngle(fade)));
             if (fade <= 0.0f) {
                 fadeMode = 0;
             }
         } else {
-            v = sinf(0.017453292519943295 * PlayCam_FadeAngle(fade));
+            v = sinf(DEG_TO_RAD_D(PlayCam_FadeAngle(fade)));
         }
         hi = lo * v + hi * (1.0f - v);
     }
@@ -536,7 +537,7 @@ float PlayCam_Zoom(float sat) {
 }
 
 void Mtx44S_RotY180(Matrix44 *m) {
-    m->RotateY(0.017453292519943295 * 180.0f);
+    m->RotateY(DEG_TO_RAD_D(180.0f));
 }
 
 float PlayCam_YawFlipped(float yaw) {
@@ -590,7 +591,7 @@ void clPlayCamera::LerpView(const float *target, float t)
 }
 
 float PlayCam_Radians(float degrees) {
-    return 0.017453292519943295 * degrees;
+    return DEG_TO_RAD_D(degrees);
 }
 
 void PlayCamSpin::Start() {

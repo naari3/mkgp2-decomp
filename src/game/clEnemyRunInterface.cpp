@@ -366,7 +366,7 @@ void clEnemyRunInterface::GroundedMovement() {
     float yaw=this->yaw;
     float bend=atan2f(ahead->x-this->position.x, ahead->z-this->position.z)-yaw;
     groundedAngle(bend);
-    float angle=fabsf(57.29578f*bend);
+    float angle=fabsf(MTXRadToDeg(bend));
     if (45.0f<=angle) angle=45.0f;
     float target=groundedTargetSpeed(angle,maximumSpeed,minimumSpeed);
     float delta=target-this->speed;
@@ -525,11 +525,11 @@ void clEnemyRunInterface::GroundedMovement() {
         turn *= turnStep;
         turn+=retainedTurn;
     }
-    angularVelocity=57.29578f*turn;
+    angularVelocity=MTXRadToDeg(turn);
     if (enabled) this->yaw+=turn;
     if (advanced) {
         float zero=0.0f;
-        slipStrength=fabsf(57.29578f*normalized);
+        slipStrength=fabsf(MTXRadToDeg(normalized));
         slipStrength-=3.4f;
         if (slipStrength<zero) slipStrength=zero;
         slipStrength*=0.8f;
@@ -1001,7 +1001,7 @@ static float RelativeHitYaw(float yaw, float heading)
 {
     yaw -= heading;
     groundedAngle(yaw);
-    yaw = 57.29578f * yaw;
+    yaw = MTXRadToDeg(yaw);
     WrapHitDegrees(yaw);
     return yaw;
 }

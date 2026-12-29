@@ -1094,7 +1094,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         bouncePhase += 10.0f;
         double bounce = __fabs(4.5f * LUT_Sin12Bit(bouncePhase));
         steering = (float)bounce;
-        HSD_JObjSetRotationX(barJoint, (float)(0.017453292519943295 * steering));
+        HSD_JObjSetRotationX(barJoint, (float)(DEG_TO_RAD_D(steering)));
     }
     if (propellerJoint) baseRotZ += 0.1f;
     if (ponytailJoint && ponytail) {

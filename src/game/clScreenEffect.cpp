@@ -12,6 +12,7 @@
  * out-of-line constructor at the end generates them where the target has
  * them (docs/notes/rtti_classes.md, "clScreenEffect"). */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/TransitionEffect.h"
 #include "game/types/clCamera.h"
 #include "game/types/size_t.h"
@@ -66,8 +67,8 @@ static void FadeCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
-    up.x = cosf(0.017453292519943295 * angle);
-    up.y = -sinf(0.017453292519943295 * angle);
+    up.x = cosf(DEG_TO_RAD_D(angle));
+    up.y = -sinf(DEG_TO_RAD_D(angle));
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
@@ -76,8 +77,8 @@ static void ShakeCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
-    up.x = cosf(0.017453292519943295 * angle);
-    up.y = -sinf(0.017453292519943295 * angle);
+    up.x = cosf(DEG_TO_RAD_D(angle));
+    up.y = -sinf(DEG_TO_RAD_D(angle));
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
@@ -104,8 +105,8 @@ static void RouletteOverlayCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
-    up.x = cosf(0.017453292519943295 * angle);
-    up.y = -sinf(0.017453292519943295 * angle);
+    up.x = cosf(DEG_TO_RAD_D(angle));
+    up.y = -sinf(DEG_TO_RAD_D(angle));
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
