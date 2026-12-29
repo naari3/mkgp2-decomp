@@ -275,16 +275,7 @@ void clSprite::Setup() {
     }
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP7, GX_COLOR0A0);
     GXClearVtxDesc();
-    int offset = 0;
-    if (mode == G2D_DRAW_TINT || mode == G2D_DRAW_SILHOUETTE) {
-        offset = 4;
-    }
-    GXSetVtxDescv(mixDescS56);
-    if (depth) {
-        GXSetVtxAttrFmtv(GX_VTXFMT0, &mixDepthS56[offset]);
-    } else {
-        GXSetVtxAttrFmtv(GX_VTXFMT0, &mixFlatS56[offset]);
-    }
+    SetMixFormat();
 }
 
 /* One textured quad with a colour per corner, rotated, flat or at the
