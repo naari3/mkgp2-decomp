@@ -164,8 +164,8 @@ their own line or above their block); every mark is its own reason.
    the zero Vec and two strings ClSound_SetPosXYZ reads as one object
    (ClSound_SetPosXYZ_rodata_8037CEC4), and a name in a comment
    (clCSSceneGetRace_data_804EDF08). No `fn_` is left outside comments that
-   name a former file. `docs/notes/data_to_name.tsv` is the 12-24 list and
-   out of date. No name is guessed: an object gets one only when its
+   name a former file. `docs/notes/data_to_name.tsv` lists the six that
+   are not compiler-made data (regenerated 12-29). No name is guessed: an object gets one only when its
    readers show what it is.
 7. **unk members, 14**: KartTuningEntry.h unk08/unk0C/unk34/unk54,
    KartDriver.h unk230, KPPlayerKart.h unkD8, clCarObject.h unkEC/unk100,
