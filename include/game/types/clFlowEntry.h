@@ -23,7 +23,7 @@ public:
     float timeLeft;
     int next;
     Sprite *sprite, *fade;
-    ChoicePanel *choice; /* opened by button 0x400; its option 0 leaves to race alone */
+    ChoicePanel *choice; /* opened by the cancel button; its option 0 leaves to race alone */
 };
 
 #endif

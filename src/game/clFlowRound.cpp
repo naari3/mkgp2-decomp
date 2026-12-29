@@ -287,7 +287,7 @@ clFlowRound::clFlowRound() {
         teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
-    FlowCaption_Open(0x1B, mode, 0);
+    FlowCaption_Open(FLOW_ROUND, mode, 0);
     FlowCaption_Decide(0);
     InitBGM();
     SetupBgSprites(1);
@@ -549,6 +549,9 @@ int clFlowRound::Update() {
     return -1;
 }
 
+/* Draws the panels, the round label ("mirror" in ura), the cup banner and
+ * the course name, then the four tiles with the selected one over the
+ * others: on top for the lower tiles (1, 3), first for the upper ones. */
 void clFlowRound::Draw() {
     short cup;
     int i;
@@ -607,6 +610,9 @@ void clFlowRound::Draw() {
     }
 }
 
+/* On the decide button or when the 20 seconds run out, sets the course of
+ * the selected round (ura rounds are 4..7) and moves on to the item screen
+ * or the race prompt. Returns the next flow, -1 while undecided. */
 int clFlowRound::CheckDecide() {
     int round;
     int next = nextScene;
@@ -614,7 +620,7 @@ int clFlowRound::CheckDecide() {
     switch (next) {
     case -1:
         timeLeft -= 1.0f / 60.0f;
-        GetInputManager()->GetPlayer(0);
+        GetInputManager()->GetPlayer(0);  /* result unused */
         if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
             MenuInput_Disable();
             SetRumbleMode(0, RUMBLE_FLASH, 1);
@@ -683,6 +689,8 @@ int clFlowRound::SetTileState(int index, int state) {
 }
 }
 
+/* (Re)creates tile j's sprite with animation base (+ the tile's variant)
+ * and puts the round number and course map in it, dy above its place. */
 void clFlowRound::CreateTile(int j, int base, float dy, float scale) {
     RoundSlot *slot = &slots[j];
     RoundPos *pos = &g_roundTilePos[j];
@@ -719,6 +727,8 @@ void clFlowRound::CreateTile(int j, int base, float dy, float scale) {
     slot->spr->SetScale(scale, scale);
 }
 
+/* Steps a tile: APPEAR slides it in from the right over 12 frames, CHOSEN
+ * goes on to the raised loop, DISMISS and LEAVE free it at the end. */
 void clFlowRound::UpdateTile(int j) {
     RoundSlot *slot = &slots[j];
 

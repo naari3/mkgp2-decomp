@@ -550,6 +550,7 @@ int clFlowCard::Update() {
     return next;
 }
 
+/* Draws the prompt pair while shown, then the step the flow is in. */
 void clFlowCard::Draw() {
     SpritePair *pair = sprites.get();
     if (pair->show) {

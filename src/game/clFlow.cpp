@@ -86,6 +86,8 @@ extern "C" {
 extern CourseSelectEntry g_courseSelectEntries[];
 extern CupCourseEntry g_cupCourseEntries[][8];
 
+/* The course entry of round (-1: the current one) of the current cup;
+ * an unknown cup counts as the first. */
 CupCourseEntry *CupCourse_GetRoundEntry(int round) {
     int cup;
 
@@ -498,11 +500,11 @@ int clFlow::Update() {
     if (g_flowCaptionSprite) {
         unsigned char active = g_flowCaptionSprite->AdvanceAnim(0.0165f);
         if (g_flowCaptionState == 0 && !active) {
-            if (g_flowCaptionKind == 13) {
+            if (g_flowCaptionKind == FLOW_CHARA) {
                 g_flowCaptionSprite->SetupAnim(0x167, 1, 0);
                 g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, g_flowCaptionParam);
             }
-            if (g_flowCaptionKind == 21) {
+            if (g_flowCaptionKind == FLOW_CUP) {
                 if (g_flowCaptionAlt)
                     g_flowCaptionSprite->SetupAnim(0x18E, 1, 0);
                 else
@@ -513,13 +515,13 @@ int clFlow::Update() {
         }
         if (g_flowCaptionState == 2) {
             ++g_flowCaptionTimer;
-            if (g_flowCaptionKind == 13 && !active) {
+            if (g_flowCaptionKind == FLOW_CHARA && !active) {
                 g_flowCaptionSprite->SetupAnim(0x150, 1, 0);
                 Sprite *sprite = g_flowCaptionSprite;
                 sprite->SetPos(320.0f, 265.0f);
                 g_flowCaptionSprite->SetLoop(1);
             }
-            if (g_flowCaptionKind == 21) {
+            if (g_flowCaptionKind == FLOW_CUP) {
                 int frame = g_flowCaptionTimer;
                 float scale;
                 float y;
@@ -529,7 +531,7 @@ int clFlow::Update() {
                 g_flowCaptionSprite->scaleY = 1.0f + scale;
                 if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
             }
-            if (g_flowCaptionKind == 27) {
+            if (g_flowCaptionKind == FLOW_ROUND) {
                 g_flowCaptionSprite->scaleY = 0.11f * (float)g_flowCaptionTimer;
                 if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
             }
@@ -682,6 +684,9 @@ extern "C" int SetupBgSprites(unsigned char enable) {
 
 /* ==== FlowModeBanner_SetAnim (0x801B89C8) ==== */
 extern "C" {
+/* With flag, puts the banner on its alternate animation; without, puts
+ * the background on the game mode's animation (the banner only has to
+ * exist). */
 int FlowModeBanner_SetAnim(unsigned char flag) {
     Sprite *sprite = g_flowBannerSprite;
     if (sprite == 0) {
@@ -775,6 +780,10 @@ unsigned char FlowGuide_IsActive(void) {
 extern "C"{
 int FlowCaption_Open(int kind, unsigned char alt, short param);
 }
+/* Opens the caption of a flow screen: kind is the flow (FLOW_ROUND,
+ * FLOW_CHARA or FLOW_CUP), alt picks the ura version of the round and cup
+ * captions, and param is the character portrait. The round caption opens
+ * by growing from a line (state 2); the others show at once. */
 int FlowCaption_Open(int kind, unsigned char alt, short param) {
     if (g_flowCaptionSprite != 0) {
         return 0;
@@ -783,7 +792,7 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
     g_flowCaptionKind = kind;
     g_flowCaptionAlt = alt;
     g_flowCaptionParam = param;
-    if (kind == 0x1B) {
+    if (kind == FLOW_ROUND) {
         if (alt) {
             g_flowCaptionSprite = new Sprite(0x18E, 1, 0);
         } else {
@@ -795,13 +804,13 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
         g_flowCaptionState = 2;
         return 1;
     }
-    if (kind == 0xD) {
+    if (kind == FLOW_CHARA) {
         Sprite *s = new Sprite(0x1C, 1, 0);
         g_flowCaptionSprite = s;
         s->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, param);
         g_flowCaptionSprite->SetPos(320.0f, 348.0f);
     }
-    if (kind == 0x15) {
+    if (kind == FLOW_CUP) {
         if (alt) {
             g_flowCaptionSprite = new Sprite(0x18E, 1, 0);
         } else {
@@ -825,7 +834,7 @@ int FlowCaption_Decide(short value) {
     }
     g_flowCaptionTimer = 0;
     g_flowCaptionState = 2;
-    if (g_flowCaptionKind == 0xD) {
+    if (g_flowCaptionKind == FLOW_CHARA) {
         sprite->SetupAnim(0x1A, 0, 0);
         g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, value);
         g_flowCaptionSprite->Preload();
@@ -901,6 +910,9 @@ int InitBGM(void) {
 extern signed char g_flowTimerBeepsLeft, g_flowTimerSecond;
 extern float g_flowTimerShown, g_flowTimerValue;
 
+/* Sets the menu countdown (below 100; negative hides it). From 6 seconds
+ * down it beeps once as each whole second is crossed, six beeps in all,
+ * re-armed whenever the time is above 7 or hidden. */
 int FlowTimer_Set(float value) {
     unsigned char crossed;
     if (100.0f <= value) return 0;
@@ -947,6 +959,10 @@ int FlowTimer_Set(float value) {
  * the modf call below (tried) */
 extern double modf(double, double *);
 
+/* Shows the countdown: two digits from 10 up, one big digit from 6 to 9
+ * and the red digits below 6, with a ring that turns once a second (its
+ * style changes when the time drops below 6). The fraction of the second
+ * drives both animations. */
 int FlowTimer_UpdateDigits(void) {
     double integral;
     double phase;

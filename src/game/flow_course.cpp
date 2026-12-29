@@ -124,6 +124,9 @@ static inline void UpdatePreview(clFlowCourse *self, int selection) {
     self->preview.resId = Course_GetNameSprite(FlowCourse_GetCup(cup), selection % 2);
     self->preview.Show(265.0f, 388.0f, 1.0f);
 }
+/* Puts the two page arrows beside the selected course; the left one hides
+ * on the first course, the right one on the last (or on course 7 when only
+ * the first page can be picked). */
 static inline void UpdateArrows(clFlowCourse *self, const ArrowLayout *arrows) {
     self->prevArrowShown = 0;
     if (self->prevArrow) {
@@ -855,6 +858,9 @@ void clFlowCourse::TickDecision() {
     FlowTimer_Set(timeLeft);
 }
 
+/* Draws the frame sprites, the course preview, the rows (the selected one
+ * last, on top) and the arrows; in versus also the players' icons and the
+ * banner of the course they picked. */
 void clFlowCourse::Draw() {
     CourseBanner *b;
     int i;
@@ -922,6 +928,10 @@ static inline void SetRowPictures(CourseSlot *row, course_rows::RowLayout *layou
     row->sprite->Preload();
 }
 
+/* Starts a row's animation for state (see RowState) from g_courseRowAnims,
+ * at its place in g_courseRowLayouts moved by scrollX; the selected,
+ * chosen and leaving rows stand at the alternate height. Returns 0 when
+ * the row is in the wrong state for it. */
 int clFlowCourse::SetRowState(int index, int state) {
     using course_rows::RowAnimation;
     using course_rows::RowLayout;
@@ -1040,6 +1050,9 @@ int clFlowCourse::SetRowState(int index, int state) {
     return 1;
 }
 
+/* Steps a row's animation; when it ends, APPEAR goes on to IDLE, CHOSEN
+ * to SELECTED, and LEAVE and DISMISS free the row. Returns 0 once the row
+ * is empty. */
 int clFlowCourse::AdvanceRow(int index) {
     using course_rows::RowAnimation;
     using course_rows::RowLayout;

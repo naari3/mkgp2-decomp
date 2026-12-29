@@ -422,6 +422,10 @@ int clFlowClass::Update() {
     return -1;
 }
 
+/* Draws the class buttons with the selected one on top (in time attack
+ * the 50cc button is not drawn), the arrows, and once started the
+ * indicator. Moving extra to (320, 374) again after drawing changes
+ * nothing: the constructor put it there. */
 void clFlowClass::Draw() {
     if (extra != 0) {
         extra->Draw();

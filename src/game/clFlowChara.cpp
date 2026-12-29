@@ -364,7 +364,7 @@ int clFlowChara::Update() {
         }
         if (frame == 13) {
             SetFrameSprite(0, 0x169, 16, 0.7f);
-            FlowCaption_Open(13, 0, captions[selection]);
+            FlowCaption_Open(FLOW_CHARA, 0, captions[selection]);
         }
         if (frame == 22) {
             header = new Sprite(0x16A);
