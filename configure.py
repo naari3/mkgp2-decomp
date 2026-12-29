@@ -1034,7 +1034,7 @@ config.libs = [
             Object(Matching, "game/objview/clRipple.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/objtable/ZoneTable.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clsound/ClSound.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/clstream/ClStream.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
+            MslObject(Matching, "game/clstream/ClStream.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/objview/clWCSnow.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/objview/clWCYukinko.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/objview/Item_MameBlock.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),

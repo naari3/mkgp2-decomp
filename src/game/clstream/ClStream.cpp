@@ -1,3 +1,6 @@
+/* musyx.h first: its MSL C headers have to come before the libc ones of
+ * dolphin/os.h. */
+#include <musyx/musyx.h>
 #include "dolphin/os.h"
 #include "game/clstream/ClStream.h"
 #include "game/OSAlloc_Game.h"
@@ -55,7 +58,6 @@ struct ClStream {
     unsigned int GetFrequency();
 };
 #include "game/clsound/ClSound.h"
-#include "game/clsound_s25_private.h"
 #include "game/types/StreamInfo.h"
 #include "game/Debug.h"
 extern "C" {
@@ -87,7 +89,7 @@ extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0
 #include "dolphin/dvd.h"
 } /* extern "C" */
 
-extern "C" int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s);
+extern "C" u32 ClStream_FillCallback(void *buffer1, u32 avail, void *buffer2, u32 extra, u32 user);
 
 static void ResetStream(int i) {
     g_ClStreams[i].state = CLSTREAM_IDLE;
@@ -96,10 +98,7 @@ static void ResetStream(int i) {
     g_ClStreams[i].base = 0;
 }
 
-/* Its MusyX stream calls are declared in game/clsound_s25_private.h:
- * musyx/musyx.h needs the MSL C headers (math.h, stdint.h), which this
- * unit builds without.
- * The gotos stay: breaking out of the loop and testing i < 5 after it gives
+/* The gotos stay: breaking out of the loop and testing i < 5 after it gives
  * different code (tried 12-28). */
 extern "C" void ClStream_Init(void) {
     int i;
@@ -116,7 +115,7 @@ extern "C" void ClStream_Init(void) {
         if (g_ClStreams[i].base == 0) goto fail;
         g_ClStreams[i].handle = sndStreamAllocEx(0xff, g_ClStreams[i].base,
             0x17760, 0xbb80, 0x7f, 0x40, 0x40, 0, 0, 0, 0x30001,
-            ClStream_FillCallback, &g_ClStreams[i], 0);
+            ClStream_FillCallback, (u32)&g_ClStreams[i], 0);
         if (g_ClStreams[i].handle == -1) {
             DebugPrintf("sndStreamAllocEx() is failed.\n");
             goto fail;
@@ -514,7 +513,7 @@ extern "C" void ClStream_UpdateAll(void) {
             case CLSTREAM_START:
                 sndStreamMixParameter(s->handle, s->GetVolume(), s->pan, 64, 0);
                 sndStreamFrq(s->handle, s->GetFrequency());
-                sndStreamADPCMParameter(s->handle, s->info->adpcm);
+                sndStreamADPCMParameter(s->handle, (SND_ADPCMSTREAM_INFO *)s->info->adpcm);
                 sndStreamARAMUpdate(s->handle, 0, 0x17760, 0, 0);
                 if (!sndStreamActivate(s->handle)) {
                     /* slot 0 is closed, whichever slot failed */
@@ -564,7 +563,9 @@ extern "C" void ClStream_UpdateAll(void) {
  * samples, the 0x35A0 ADPCM bytes of a buffer), and returns the samples
  * freed. A stream that has played four silent buffers after its end is
  * stopped. */
-int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s) {
+/* MusyX asks for more samples; user is the stream (g_ClStreams entry). */
+u32 ClStream_FillCallback(void *buffer1, u32 avail, void *buffer2, u32 extra, u32 user) {
+    ClStream *s = (ClStream *)user;
     unsigned int total = avail + extra;
     int freed = 0;
     if (total < CLSTREAM_BUF_SAMPLES) {
