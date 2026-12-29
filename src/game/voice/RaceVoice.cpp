@@ -32,6 +32,7 @@
 #include "game/ItemAlias.h"
 #include "game/PlayerData.h"
 #include "game/types/BackupData.h"
+#include "game/voice/RaceVoice.h"
 extern "C" {
 static short g_charGoalVoices[14] = {
     VOICE_LIVE_S001, VOICE_LIVE_S002, VOICE_LIVE_S005, VOICE_LIVE_S003,
@@ -1390,7 +1391,6 @@ static void VoiceQueue_Append(short id, short priority, unsigned char samePriori
 }
 
 /* ---- the unit's functions ---- */
-#include "game/voice/RaceVoice.h"
 /* The rest, which no other file calls; some are called above their
  * definitions. */
 short RaceVoice_SingleItemOf(short item);

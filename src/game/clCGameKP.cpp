@@ -88,6 +88,7 @@
 #include "game/CGameCoin.hpp"
 #include "game/types/clInputInterface.h"
 #include "game/RaceBeginInline.h"
+#include "game/unused_zero.h"
 struct CoinVObj {
     virtual ~CoinVObj();
     virtual unsigned char Begin();
@@ -330,7 +331,6 @@ struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; str
  * is the key function: see the note at its definition. */
 /* The coins shot out of a hit (seven trail points each). */
 
-#include "game/unused_zero.h"
 /* Nothing in the target reads these. */
 static const float s_unreadFloats[4] = { 60.0f, 200.0f, 70.0f, 70.0f };
 static const ZoneSrc s_shellPathData = {

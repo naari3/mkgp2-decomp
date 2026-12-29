@@ -16,6 +16,10 @@
 #include "game/types/clMenuInput.h"
 
 #include "game/types/ResCtrl.h"
+#include "game/types/clFlowRound.h"
+#include "game/types/operator_new.h"
+#include "game/types/CupCourseEntry.h"
+#include "game/ItemSelectAllowed.h"
 
 struct SprFlag {
     Sprite *spr;
@@ -26,10 +30,6 @@ struct SprFlag {
     void ShowFlag();
     void Hide();
 };
-
-#include "game/types/clFlowRound.h"
-
-#include "game/types/operator_new.h"
 
 extern "C" {
 #include "game/Debug.h"
@@ -114,8 +114,6 @@ static inline void DrawSprite(Sprite *spr) {
 }
 
 }
-#include "game/types/CupCourseEntry.h"
-#include "game/ItemSelectAllowed.h"
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"

@@ -7,7 +7,6 @@
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffect.h"
-struct clNormal3D;
 #include "game/types/clModelMgr.h"
 #include "game/clRom.h"
 #include "game/types/CollisionFile.h"
@@ -20,12 +19,30 @@ struct clNormal3D;
 #include "game/types/Vec.h"
 #include "game/GameIds.h"
 #include "game/JObjInline.h"
+#include "game/SceneFog.h"
+#include "game/clPlaneHitManager.h"
+#include "game/types/operator_new.h"
+#include "game/PathManager.h"
+#include "game/clGame.h"
+#include "game/KartItem.h"
+#include "game/types/ISESlot.h"
+#include <dolphin/mtx.h>
+#include "game/TransparentDraw.h"
+#include "game/SceneDrawList.h"
+#include "game/Terrain.h"
+#include "game/Cull_SphereInFrustum.h"
+#include <dolphin/os/OSTime.h>
+#include "game/Debug.h"
+#include "game/ShadowTree.h"
+#include "game/WarpDashMgr.h"
+#include "game/ShadowAreaMgr.h"
+#include "game/types/ScopedTimer.h"
+#include "game/types/teSingleton.h"
+struct clNormal3D;
 extern "C" {
 
 #include "game/JObjEvalInline.h"
 }
-
-#include "game/SceneFog.h"
 
 struct clMapAnimManager;
 
@@ -446,22 +463,6 @@ static CourseObject g_courseObjects_vs[] = {
     { 0, { 0, 0, 0 }, 0.0f, 0.0f, 0, 0, 0, 0 }
 };
 
-#include "game/clPlaneHitManager.h"
-#include "game/types/operator_new.h"
-#include "game/PathManager.h"
-#include "game/clGame.h"
-#include "game/KartItem.h"
-#include "game/types/ISESlot.h"
-#include <dolphin/mtx.h>
-#include "game/TransparentDraw.h"
-#include "game/SceneDrawList.h"
-#include "game/Terrain.h"
-#include "game/Cull_SphereInFrustum.h"
-#include <dolphin/os/OSTime.h>
-#include "game/Debug.h"
-#include "game/ShadowTree.h"
-#include "game/WarpDashMgr.h"
-#include "game/ShadowAreaMgr.h"
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
@@ -478,10 +479,6 @@ extern int g_bboxNodeCount, g_bboxEntryCount;
  * compiler (`neg; or; srwi` twice in Load), which an int or bool helper
  * folds into one test (docs/thread_tips.md). */
 enum RoundDirection { ROUND_FORWARD, ROUND_REVERSE };
-
-#include "game/types/ScopedTimer.h"
-
-#include "game/types/teSingleton.h"
 
 /* The course's shadow volumes (teSingleton<clShadowManager>::ms_instance).
  * Nothing here reads it; see YamanaScene_Create.cpp for why its slot is this

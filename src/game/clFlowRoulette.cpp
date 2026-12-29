@@ -1,16 +1,3 @@
-/* clFlowRoulette: the item roulette flow scene (a clFlowProcess). Three slot
-   reels spin through weighted item tables; the player (or the timer) stops
-   them one after another and the picks are kept for the race.
-
-   One original TU, 0x801CB620..0x801CCAAC. Its .data starts with the three
-   weighted tables and their pointer array, then the base list and vtable;
-   .rodata holds the table sizes and then the RTTI names; .sdata the sprite
-   group descriptors and then the two RTTI records. Built with GC/2.6
-   -RTTI on -rostr -inline deferred,auto, so the compiler emits the vtable,
-   base list and RTTI, and generates the functions last to first: they are
-   defined below in reverse address order. The weak destructor of
-   std::auto_ptr<SpritePairOwner> is emitted right after the constructor, which
-   needs it for its exception cleanup. */
 #include "game/SpriteAnimIds.h"
 #include "game/ItemDisplay.h"
 #include "game/TextRenderer_Draw.h"
@@ -23,9 +10,7 @@
 #include "game/Rumble.h"
 #include "game/PlayerData.h"
 #include "game/types/SpriteAnimSample.h"
-
 #include "game/types/operator_new.h"
-
 #include "game/types/SpriteAnimHandle.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/TextManager.h"
@@ -39,6 +24,20 @@
 #include "game/Rand.h"
 #include "dolphin/os.h"
 #include "game/SafeDelete.h"
+/* clFlowRoulette: the item roulette flow scene (a clFlowProcess). Three slot
+   reels spin through weighted item tables; the player (or the timer) stops
+   them one after another and the picks are kept for the race.
+
+   One original TU, 0x801CB620..0x801CCAAC. Its .data starts with the three
+   weighted tables and their pointer array, then the base list and vtable;
+   .rodata holds the table sizes and then the RTTI names; .sdata the sprite
+   group descriptors and then the two RTTI records. Built with GC/2.6
+   -RTTI on -rostr -inline deferred,auto, so the compiler emits the vtable,
+   base list and RTTI, and generates the functions last to first: they are
+   defined below in reverse address order. The weak destructor of
+   std::auto_ptr<SpritePairOwner> is emitted right after the constructor, which
+   needs it for its exception cleanup. */
+
 struct WeightedEntry { int id, weight; };
 
 extern "C" {

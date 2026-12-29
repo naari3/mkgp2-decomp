@@ -15,6 +15,8 @@
 #include "sysdolphin/baselib/archive.h"
 #include <dolphin/gx/GXManage.h>
 #include <dolphin/mtx.h>
+#include "game/Debug.h"
+#include "game/Lerp.h"
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
@@ -42,8 +44,6 @@ typedef void (*AnimCallback)(void);
  * untyped pointers this file passes (the archive symbol and descriptor). */
 extern "C" HSD_JObj *HSD_JObjFindByJoint(void *symbol, void *root, HSD_JObj *jobj);
 
-#include "game/Debug.h"
-#include "game/Lerp.h"
 extern "C" {
 /* model.cpp, which has no header. */
 extern void clModelM_Construct(AnimRow*, HSD_JObj**, HSD_JObj**);

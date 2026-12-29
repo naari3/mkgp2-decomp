@@ -20,6 +20,7 @@
 #include "game/types/PcbLinkSlot.h"
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
+#include "game/FlowScene.h"
 
 static float interpolate(float start, float end, int frame, float duration) {
     float step = (end - start) / duration;
@@ -465,7 +466,6 @@ void clFlowClass::Draw() {
 }
 
 /* ---- clFlowClass::TickConfirm (first in .text: -inline deferred emits in reverse order) ---- */
-#include "game/FlowScene.h"
 extern "C" {
 /* Counts the time left down; a press (clMenuInput::held) or the time
  * running out picks the class under the cursor (g_ccClass). A solo game

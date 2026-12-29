@@ -1,7 +1,3 @@
-/* RainScreen (0x8018D64C..0x8018D968): the rain streaks drawn in front of
- * the camera (rain_l.dat, a billboard), used by clDKRain inside its rain
- * zones. */
-struct HSD_JObj;
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_RenderMode.h"
@@ -16,6 +12,10 @@ struct HSD_JObj;
 #include "sysdolphin/baselib/jobj.h"
 #include "game/DObjNav.h"
 #include "sysdolphin/baselib/dobj.h"
+/* RainScreen (0x8018D64C..0x8018D968): the rain streaks drawn in front of
+ * the camera (rain_l.dat, a billboard), used by clDKRain inside its rain
+ * zones. */
+struct HSD_JObj;
 
 /* The two rain layers: distance, texture repeat and scroll. */
 RainLayer g_rainScreenParams[2] = {

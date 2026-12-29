@@ -36,6 +36,7 @@
 #include "game/types/ItemClassColor.h"
 #include "game/GetLangText.h"
 #include "game/SpriteHandle.h"
+#include "game/types/clCSPartsYNWindow.h"
 
 /* Declarations for clCSSceneNextRace.cpp (next-race scene and its credit panel). */
 
@@ -45,7 +46,6 @@ class clRankLog;
 
 /* Yes/no window (table 0x8048EFD4). IsReady and DrawExtra are its last two
  * slots, overridden by the credit panel. */
-#include "game/types/clCSPartsYNWindow.h"
 
 struct clCSPartsYNWindowNR;
 static unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel);

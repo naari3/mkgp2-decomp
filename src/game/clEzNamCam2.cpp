@@ -21,6 +21,24 @@
 
 /* Private views of the camera capture flow, inferred from target accesses. */
 #include "game/types/operator_new.h"
+#include "game/types/clMnTaskManager.h"
+#include "game/clMnSetting.h"
+#include "game/UISeHelpers.h"
+#include "game/InputButtons.h"
+#include "game/types/InputManager.h"
+#include "game/types/ResCtrl.h"
+#include "game/GameIds.h"
+#include "game/types/shared_data.h"
+#include "game/types/Vec2.h"
+#include "game/clTPLLoad.h"
+#include "game/types/clButtonLamp.h"
+#include "game/types/BackupData.h"
+#include "game/G2DLoad.h"
+#include <dolphin/gx.h>
+#include <dolphin/os/OSCache.h>
+#include "game/DrawNamCamImage.h"
+#include "game/types/GXStateSaver.h"
+#include "game/Profiler.h"
 
 /* What the camera image's two owners point to. ASSUMED: the target deletes the
  * GX state saver and an unused one-byte object through the same destructor, so
@@ -62,7 +80,6 @@ struct NamCamSession {
 
 /* The scene list the camera scene owns (its destructor is defined here, in
  * NamCamFlow_mntask.inc). */
-#include "game/types/clMnTaskManager.h"
 
 /* The camera scenes' base: capture, fade and the countdown timer. */
 class clNamcamMenuInterface : public clSceneInterface {
@@ -105,16 +122,10 @@ public:
     void CopyCapture();
 };
 
-#include "game/clMnSetting.h"
-#include "game/UISeHelpers.h"
 extern "C" {
 struct InputManager;
 extern const char *const g_namCamHintJp[], *const g_namCamHintEn[]; /* clMnPopupText.cpp */
 }
-#include "game/InputButtons.h"
-#include "game/types/InputManager.h"
-#include "game/types/ResCtrl.h"
-#include "game/GameIds.h"
 /* Native shared layout and resource tables, 803BDF20..803BE56C. */
 struct NamCamPoolPrefix { float layout[255]; int palette[14][3]; };
 static const NamCamPoolPrefix kNamCamPrefix = {
@@ -392,8 +403,6 @@ static const NamCamPoolPrefix kNamCamPrefix = {
     {0x0, 0x60, 0xff}
 }
 };
-#include "game/types/shared_data.h"
-#include "game/types/Vec2.h"
 SHARED_STATIC const Vec2 kNamCamBorderA[4] = {
     {96.0f, 144.0f},
     {288.0f, 144.0f},
@@ -459,14 +468,7 @@ static const Vec2 kNamCamJapanese[2] = {
     {200.0f, 400.0f},
     {207.5f, 420.0f}
 };
-#include "game/clTPLLoad.h"
-#include "game/types/clButtonLamp.h"
-#include "game/types/BackupData.h"
-#include "game/G2DLoad.h"
 
-#include <dolphin/gx.h>
-#include <dolphin/os/OSCache.h>
-#include "game/DrawNamCamImage.h"
 extern "C" {
 #ifdef __MWERKS__ /* elsewhere kNamCamBorderA/B are defined under these names (clEzNamCam2.cpp) */
 extern const Vec2 kNamCamBorderA[4], kNamCamBorderB[4];
@@ -475,8 +477,6 @@ extern short g_namCamQuadPos[8], g_namCamTexCoords[16];
 extern short g_namCamPhotoPosX, g_namCamPhotoPosY;
 extern float g_namCamFrameScale;
 }
-#include "game/types/GXStateSaver.h"
-#include "game/Profiler.h"
 
 /* Vertex texture coordinates and positions of the photo quad (written by
  * NamCamImage::Draw), and the photo position and scale. */

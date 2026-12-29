@@ -32,9 +32,7 @@
 #include "game/types/KartBoost.h"
 #include "game/types/clPlayCamera.h"
 #include "game/InputCmd.h"
-extern "C++" {
 #include <memory>
-}
 #include "game/types/CollisionObject.h"
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
@@ -67,6 +65,8 @@ extern "C++" {
 #include "game/clGameMain.h"
 #include "game/clEzTop.h"
 #include "game/speed_curves.h"
+extern "C++" {
+}
 extern "C" {
 /* .sbss in declaration order (C++; C would lay them out backwards) */
 float g_boostBlendLevel;

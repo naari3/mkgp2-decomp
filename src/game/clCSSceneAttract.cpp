@@ -54,13 +54,7 @@
  */
 
 #include "game/types/ResCtrl.h"
-
-/* The animated-camera 3D scenes (SprScene::AcquireACamera, the sales
- * reels); defined below with clCamera. */
-class clACamera;
-
 #include "game/types/Vec.h"
-
 #include <dolphin/gx/GXVert.h>
 #include "game/clCSSceneAttract.h"
 #include "game/clCSSceneCreators.h"
@@ -68,51 +62,11 @@ class clACamera;
 #include "game/HideJointInline.h"
 #include "game/Lerp.h"
 #include "game/FloatStep.h"
-
-/* AttractStep::kind, by the names in g_attractKindNames (whose missing comma
- * joins PLAYDEMO and SALES2, so that every name after them is one off). */
-enum AttractKind {
-    ATTRACT_NINTENDO = 0,
-    ATTRACT_NAMCO = 1,
-    ATTRACT_SALES = 2,
-    ATTRACT_EXPLAIN = 3,
-    ATTRACT_RANKING = 4,
-    ATTRACT_TITLE = 5,
-    ATTRACT_TITLE_C = 6,
-    ATTRACT_NAMCAM = 7,
-    ATTRACT_PLAYDEMO = 8,
-    ATTRACT_SALES2 = 9,
-    ATTRACT_NINTENDO_LOGO = 10,
-    ATTRACT_BNG_NAME = 11,
-    ATTRACT_NAMCO_LOGO = 12,
-    ATTRACT_BNG_LOGO = 13,
-    ATTRACT_NAMCAM2 = 14,
-    ATTRACT_KINDS = 15 /* from here on: the end of the loop */
-};
-
-/* One step of the attract loop (g_attractStatusEntries): kind picks the
- * part (the switch in clCSSceneAttract::Update), arg its parameter;
- * showCredits draws the coin/credit banner during the step. */
-struct AttractStep {
-    unsigned int kind; /* AttractKind */
-    unsigned int arg;
-    unsigned char showCredits;
-};
-
 #include "game/types/List.h"
-/* Iterator passed and returned by value (copy ctor: hidden pointer ABI). */
-struct ListPos {
-    ListNode *n;
-    ListPos(ListNode *p) : n(p) {}
-    ListPos(const ListPos &p) : n(p.n) {}
-};
-
 #include "game/types/G2DSprite.h"
 #include "game/types/TPLHolder.h"
 #include "game/clDrawManager.h"
 #include "game/types/teSingleton.h"
-class clDrawManager;
-
 #include "game/SpriteGroupCreate.h"
 #include "game/types/operator_new.h"
 #include "game/BootDispatcher.h"
@@ -150,6 +104,77 @@ class clDrawManager;
 #include "game/CourseTables.h"
 #include "game/CoinSystem.h"
 #include "game/types/clCSModel.h"
+#include "sysdolphin/baselib/lobj.h"
+#include "sysdolphin/baselib/tobj.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
+#include "game/types/SpawnRow.h"
+#include "game/types/NamCamCapture.h"
+#include "game/speed_curves.h"
+#include "game/shared_param_table.h"
+#include "game/unused_zero.h"
+#include "game/types/ListNode.h"
+#include "game/clCSPartsPlayDemo.h"
+#include "game/types/clSceneInterface.h"
+#include "game/types/clCSSceneAttract.h"
+#include "game/types/KartVisual.h"
+#include "game/types/clItemBoxResponder.h"
+#include "game/HomingMarker.h"
+#include "game/types/clACamera.h"
+#include "game/types/clLensFlare.h"
+#include "game/types/ConfettiField.h"
+#include "game/types/TextManager.h"
+#include "game/types/GXStateSaver.h"
+#include "game/JObjInline.h"
+#include "game/CourseEnvironment.h"
+#include "game/types/clShadow.h"
+#include "game/types/TaEntry.h"
+#include "game/types/clMenuInput.h"
+
+/* The animated-camera 3D scenes (SprScene::AcquireACamera, the sales
+ * reels); defined below with clCamera. */
+class clACamera;
+
+/* AttractStep::kind, by the names in g_attractKindNames (whose missing comma
+ * joins PLAYDEMO and SALES2, so that every name after them is one off). */
+enum AttractKind {
+    ATTRACT_NINTENDO = 0,
+    ATTRACT_NAMCO = 1,
+    ATTRACT_SALES = 2,
+    ATTRACT_EXPLAIN = 3,
+    ATTRACT_RANKING = 4,
+    ATTRACT_TITLE = 5,
+    ATTRACT_TITLE_C = 6,
+    ATTRACT_NAMCAM = 7,
+    ATTRACT_PLAYDEMO = 8,
+    ATTRACT_SALES2 = 9,
+    ATTRACT_NINTENDO_LOGO = 10,
+    ATTRACT_BNG_NAME = 11,
+    ATTRACT_NAMCO_LOGO = 12,
+    ATTRACT_BNG_LOGO = 13,
+    ATTRACT_NAMCAM2 = 14,
+    ATTRACT_KINDS = 15 /* from here on: the end of the loop */
+};
+
+/* One step of the attract loop (g_attractStatusEntries): kind picks the
+ * part (the switch in clCSSceneAttract::Update), arg its parameter;
+ * showCredits draws the coin/credit banner during the step. */
+struct AttractStep {
+    unsigned int kind; /* AttractKind */
+    unsigned int arg;
+    unsigned char showCredits;
+};
+
+/* Iterator passed and returned by value (copy ctor: hidden pointer ABI). */
+struct ListPos {
+    ListNode *n;
+    ListPos(ListNode *p) : n(p) {}
+    ListPos(const ListPos &p) : n(p.n) {}
+};
+
+class clDrawManager;
+
 extern "C" {
 #include "sound/SoundChannels.h"
 #include "triforce/amsys.h"
@@ -193,10 +218,7 @@ static inline void Attract_FadeOut(float &alpha, float &t, float end)
 }
 class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;
-#include "sysdolphin/baselib/lobj.h"
-#include "sysdolphin/baselib/tobj.h"
 struct clRom;
-#include "sysdolphin/baselib/jobj.h"
 
 struct PairPos {
     float x;
@@ -263,9 +285,6 @@ struct CourseItemEvent {
     unsigned char set;
 };
 
-#include "game/types/HSD_LObj.h"
-#include "game/HsdRefInline.h"
-
 struct RaceUV {
     float u;
     float v;
@@ -322,7 +341,6 @@ void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, floa
 
 }
 
-#include "game/types/SpawnRow.h"
 struct DemoPhase {
     float time;
     unsigned int id;
@@ -335,10 +353,6 @@ struct RaceKartDescR {
 };
 
 /* The tables of three shared headers, which nothing reads. */
-#include "game/types/NamCamCapture.h"
-#include "game/speed_curves.h"
-#include "game/shared_param_table.h"
-#include "game/unused_zero.h"
 extern "C" {
 /* The attract demo's model, camera and light files, by cut. */
 /* The rows of g_attractModelFiles: the attract demo's scenes, named after
@@ -1043,14 +1057,6 @@ static AttractScriptEntry g_attractScriptNoCard[46] = {
     {0x14, 0x78, 0, 0x2F, 0},
 };
 
-#include "game/types/ListNode.h"
-
-#include "game/clCSPartsPlayDemo.h"
-
-#include "game/types/clSceneInterface.h"
-
-#include "game/types/clCSSceneAttract.h"
-
 /* The NamCam page: the live camera picture (NamCamCapture), unless the
  * camera is switched off in the settings. */
 struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
@@ -1084,8 +1090,6 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
         }
     }
 };
-
-#include "game/types/KartVisual.h"
 
 /* What a SceneCacheEntry holds. */
 enum CachedKind {
@@ -1219,8 +1223,6 @@ static TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key) 
     return v.res;
 }
 
-#include "game/types/clItemBoxResponder.h"
-
 /* One demo kart of the explain page: a KartDriver with its tornado effect,
  * which answers item boxes with its position. */
 class clCSPartsKart : public clItemBoxResponder {
@@ -1243,8 +1245,6 @@ public:
         effect = new KartVisual(0, robj, 0.0f, 0.0f, id, 1, 0.0f);
     }
 };
-
-#include "game/HomingMarker.h"
 
 /* The explain page: two karts on a course model under an animated camera,
  * the first locking on to the second with a homing marker. */
@@ -1279,13 +1279,6 @@ public:
 };
 
 /* clACamera: the 3D scene that plays its camera animation. */
-#include "game/types/clACamera.h"
-
-#include "game/types/clLensFlare.h"
-
-#include "game/types/ConfettiField.h"
-
-#include "game/types/TextManager.h"
 
 /* The course demo page: six karts on the course under keyed camera
  * animations, with sprite tracks (CourseSprTrack), a lens flare and
@@ -1329,8 +1322,6 @@ public:
     clCSPartsSales(int playBgm); /* 0 on the attract loop's first pass: no demo music then */
     void UpdateJoints();
 };
-
-#include "game/types/GXStateSaver.h"
 
 /* The Nintendo logo page (at_sp_nintendo_j.tpl, e_at_sp_nintendo.tpl in
  * English), on white. */
@@ -1571,8 +1562,6 @@ static void RaceDrawLogo(float alpha) {
     c.DrawOnce(6);
 }
 
-#include "game/JObjInline.h"
-
 /* clACamera has no setter for its frame; Tick(-1.0f) then shows it as is. */
 inline void clACamera::SetFrame(float f) {
     if (frame < 0.0f || f < 0.0f) {
@@ -1581,10 +1570,6 @@ inline void clACamera::SetFrame(float f) {
     restart = 1;
     frame = f;
 }
-
-#include "game/CourseEnvironment.h"
-
-#include "game/types/clShadow.h"
 
 /* The keyed demo: up to 21 scenes (camera, lights and model each) played
  * in turn, with karts, sprites and a coin, driven by an AttractScriptEntry
@@ -1642,8 +1627,6 @@ static void LoadCam_(clACamera *(&cams)[21], int mode, const char *path) {
         }
     }
 }
-
-#include "game/types/TaEntry.h"
 
 /* The ranking entry's title, a little narrower in Japanese. */
 static inline void TaDrawTitle(clRankLog *db, TaEntry *e, float x, float y) {
@@ -2134,7 +2117,6 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
  * inline destructors and emits weak tables for it, which the linker drops
  * (zero-filled in place, as in the target); the delete in the constructors
  * asks for them. */
-#include "game/types/clMenuInput.h"
 /* One frame of either logo page: fade in over 30 frames, hold to 90, fade
  * out over 28 and end at 120. */
 static inline void Logo_Step(int &state, float &t, unsigned char &alpha) {

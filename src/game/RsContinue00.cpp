@@ -34,6 +34,13 @@
 #include "game/clMnSetting.h"
 #include "game/RankLogInline.h"
 #include "game/CreditMgr.h"
+#include "game/BattleContinueScene.h"
+#include "game/clFlow.h"
+#include "game/CardSession.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
+#include "game/PCBCheck.h"
+#include "game/types/clRankLog.h"
 extern "C" {
 /* "N more coins" / "N00 yen more", by the coin setting. */
 const char *g_continueCreditFormats[2] = { "コインをあと%d枚", "あと%d00円" };
@@ -336,13 +343,6 @@ struct clRsContinue00 : clSceneInterface {
 
 struct ItemDisplay;
 class clRankLog;
-#include "game/BattleContinueScene.h"
-#include "game/clFlow.h"
-#include "game/CardSession.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-#include "game/PCBCheck.h"
-#include "game/types/clRankLog.h"
 extern "C" {
 #include "sysdolphin/baselib/state.h"
 }

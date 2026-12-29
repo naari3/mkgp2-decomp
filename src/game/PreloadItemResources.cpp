@@ -4,11 +4,11 @@
 #include "game/SpriteHandle.h"
 #include "game/ItemAlias.h"
 #include "game/clRom.h"
+#include "game/GameIds.h"
+#include "game/PreloadItemResources.h"
 
 
 struct clRom;
-#include "game/GameIds.h"
-#include "game/PreloadItemResources.h"
 
 /* Opens the archives of effect model set `set` (and the sets it uses)
  * ahead of time, so that they are in memory when first drawn.

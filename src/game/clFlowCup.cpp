@@ -1,3 +1,22 @@
+#include "game/GameIds.h"
+#include "game/clFlow.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
+#include "game/sprite/Sprite.h"
+#include "game/Rumble.h"
+#include "game/types/CupSide.h"
+#include "game/PlayerData.h"
+#include "game/types/clFlowCup.h"
+#include "game/types/SpriteAnimSample.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/PCBCheck.h"
+#include "game/clGame.h"
+#include "game/PlayerDataCard.h"
+#include "game/InputMgr.h"
+#include "game/PlayerData_IsUraUnlocked.h"
+#include "game/types/size_t.h"
+#include "game/types/operator_new.h"
 /* clFlowCup (0x801C64DC..0x801C9288): the cup select page of the flow, with
  * the figure screen's per-cup round availability (RefreshUnlocks). */
 /* Figure screen: the first label of each cup (+8 for the second page). */
@@ -11,22 +30,6 @@ extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7
  *
  * Keep fragment order equal to target extab/extabindex and .text order.
  */
-#include "game/GameIds.h"
-#include "game/clFlow.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-#include "game/MenuInputReset.h"
-#include "game/sprite/Sprite.h"
-#include "game/Rumble.h"
-#include "game/types/clMenuInput.h"
-
-
-#include "game/types/CupSide.h"
-#include "game/PlayerData.h"
-
-
-#include "game/types/clFlowCup.h"
-#include "game/types/SpriteAnimSample.h"
 
 struct CupName {
     short id0;
@@ -80,16 +83,8 @@ CupName g_cupNames[9] = {
     { 0, 0, 0.0f, 0.0f },
 };
 
-#include "game/SpriteGroupCreate.h"
-#include "game/PCBCheck.h"
-#include "game/clGame.h"
-#include "game/PlayerDataCard.h"
-
 /* === clFlowCup::Update === */
 struct InputManager;
-#include "game/InputMgr.h"
-#include "game/types/clMenuInput.h"
-#include "game/PlayerData_IsUraUnlocked.h"
 
 const CupSide g_cupArrowPositions[8] = {
     { 52.0f, 192.0f, -130.0f, 132.0f, 192.0f, -50.0f },
@@ -130,7 +125,6 @@ inline void clFlowCup::ShowCupBanner(int sel) {
 inline void Sprite::SetX(float x) {
     this->x = x;
 }
-
 
 static void TurnArrow(Sprite **arrow, float deg);
 
@@ -803,10 +797,6 @@ int clFlowCup::SetTileState(int index, int state) {
     }
     return 1;
 }
-
-#include "game/types/size_t.h"
-#include "game/types/operator_new.h"
-#include "game/types/clFlowCup.h"
 
 /* What clFlowCup::TickSlot, which animates one cup icon, needs: clFlowCup and
  * the icon table g_cupIconIds. */

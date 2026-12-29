@@ -1,9 +1,9 @@
-extern "C" unsigned int g_kartSlotLastHitModel[8] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000, 0x00000000 };
-extern "C" unsigned int g_kartSlotMaskVariant[8] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000, 0x00000000 };
-struct KartDriver;
 #include "game/GameIds.h"
 #include "game/clEnemyFace.h"
 #include "game/clGame.h"
+extern "C" unsigned int g_kartSlotLastHitModel[8] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000, 0x00000000 };
+extern "C" unsigned int g_kartSlotMaskVariant[8] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000, 0x00000000 };
+struct KartDriver;
 
 /* An item hit this kart: put up its face mark, and keep the hitting item's
  * model; for the mask (ITEM_KAMEN) the model says which of the three masks. */

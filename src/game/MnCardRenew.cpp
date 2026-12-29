@@ -17,6 +17,11 @@
 #include "game/CardSave_Tick.h"
 #include "game/clCardErrCheck.h"
 #include "game/Sci2CardRW.h"
+#include "game/ChoicePanelInline.h"
+#include "game/shared_param_table.h"
+#include "game/popup_tables.h"
+#include "game/unused_zero.h"
+#include "game/clMnSetting.h"
 
 /* game/MnCardRenew.cpp: clMnCardRenew (types/clMnCardRenew.h) and the
  * card-renew flow it drives. */
@@ -36,11 +41,6 @@ inline bool clMnCardRenew::CreditReady() {
     }
     return 0;
 }
-#include "game/ChoicePanelInline.h"
-#include "game/shared_param_table.h"
-#include "game/popup_tables.h"
-#include "game/unused_zero.h"
-#include "game/clMnSetting.h"
 extern "C" {
 unsigned char g_cardRenewSaving;
 int g_cardRenewWriteStep;

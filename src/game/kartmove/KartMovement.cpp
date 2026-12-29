@@ -24,6 +24,8 @@
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
 #include "game/clGame.h"
+#include "game/QuadFrame.h"
+#include "game/types/Mtx34Orthonormalize.h"
 /* A file setting: loops are unrolled up to this many instructions. Without
  * it KartMovement's constructor's inlined matrix product is unrolled two columns at a
  * time instead of four; the other functions come out the same. Any value
@@ -74,15 +76,10 @@ typedef unsigned char u8;
 
 } /* extern "C" */
 
-
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
  * contact corners. */
 
-#include "game/QuadFrame.h"
-
 extern SuspParam g_suspParams[2];
-
-#include "game/types/Mtx34Orthonormalize.h"
 
 /* Car object / speed curve code, .text 0x8019E1A8..0x8019F5BC.
  * The exception tables are shared across this span. */

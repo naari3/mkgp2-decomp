@@ -19,6 +19,27 @@
 /* ==== .bss pool: countdown sprites, used through the section anchor by FlowTimer_UpdateDigits and __ct__6clFlowFv ==== */
 /* defined in C++ mode: a C++ TU lays .bss out in definition order, a C TU in first-use order */
 #include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+#include "game/types/MenuMode.h"
+#include "game/ItemSelectChildSprite.h"
+#include "game/types/clFlowTitle.h"
+#include "game/types/clFlowEntry.h"
+#include "game/types/clFlowFigure.h"
+#include "game/types/clFlowEntryBT.h"
+#include "game/types/clFlowFigureBT.h"
+#include "game/types/clFlowCard.h"
+#include "game/types/clFlowClass.h"
+#include "game/types/clFlowChara.h"
+#include "game/types/clFlowKart.h"
+#include "game/types/clFlowNamcam.h"
+#include "game/types/clFlowCup.h"
+#include "game/types/clFlowRound.h"
+#include "game/clFlowCourse.h"
+#include "game/types/clFlowRoulette.h"
+#include "game/clFlowItem.h"
+#include "game/types/clFlowGpPlease.h"
+#include "game/types/clFlowTaPlease.h"
+#include "game/types/clFlowBtPlease.h"
 extern "C" {
 Sprite *g_flowTimerDigitSprites[3];
 Sprite *g_flowTimerRingSprites[4];
@@ -129,9 +150,6 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 }
 
 /* ==== clFlow::clFlow (0x801B9928) ==== */
-#include "game/types/operator_new.h"
-#include "game/types/MenuMode.h"
-#include "game/ItemSelectChildSprite.h"
 extern "C"{
 #include "game/CupRoundTable.h"
 /* the int views SpritePairOwner.h and ItemAliasSprite.h already give here */
@@ -140,24 +158,6 @@ extern "C"{
 }
 /* The flow scenes (each defined in its own unit), seen here only to be
  * created; the constructors are in those units. */
-#include "game/types/clFlowTitle.h"
-#include "game/types/clFlowEntry.h"
-#include "game/types/clFlowFigure.h"
-#include "game/types/clFlowEntryBT.h"
-#include "game/types/clFlowFigureBT.h"
-#include "game/types/clFlowCard.h"
-#include "game/types/clFlowClass.h"
-#include "game/types/clFlowChara.h"
-#include "game/types/clFlowKart.h"
-#include "game/types/clFlowNamcam.h"
-#include "game/types/clFlowCup.h"
-#include "game/types/clFlowRound.h"
-#include "game/clFlowCourse.h"
-#include "game/types/clFlowRoulette.h"
-#include "game/clFlowItem.h"
-#include "game/types/clFlowGpPlease.h"
-#include "game/types/clFlowTaPlease.h"
-#include "game/types/clFlowBtPlease.h"
 
 extern "C"{
 extern "C" { extern Sprite *g_flowTimerDigitSprites[3]; extern Sprite *g_flowTimerRingSprites[4]; extern short *g_flowTimerDigitParams[5]; }

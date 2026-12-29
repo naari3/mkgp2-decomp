@@ -30,6 +30,7 @@
 #include "game/InputMgr.h"
 #include "game/Debug.h"
 #include "game/SafeDelete.h"
+#include "game/unused_zero.h"
 
 extern "C" {
 #pragma push
@@ -39,8 +40,6 @@ float g_itemViewerColorG = 0.0f;
 float g_itemViewerColorB = 0.0f;
 }
 #pragma pop
-
-#include "game/unused_zero.h"
 
 /* The two coin models after the ITEM_NO_EQUIP item models. */
 extern "C" const ViewerEntry g_itemViewerEntries[2] = {

@@ -1,20 +1,3 @@
-/* clFlowItem: the item-award flow scene (a clFlowProcess) and the item-select
-   screen it owns: item grid choice cursor, three-item selection and the result
-   presentation. One original TU, 0x802379F8..0x8023B1A8: the clFlowItem
-   methods first, then ItemSelectState and ItemGridState. The RTTI names
-   "clFlowItem"/"clFlowProcess" sit in this TU's .rodata pool between the
-   tables and the two message strings, and its .sdata holds the sprite-group
-   descriptors of both halves followed by the two RTTI records, so the halves
-   were one file. Built with -RTTI on -rostr -inline deferred,auto: the
-   compiler emits the vtable, base list and RTTI, and generates the functions
-   last to first, so they are defined below in reverse address order.
-
-   Every table and string below is in the .rodata pool (0x803DC0C0..
-   0x803DC318), reached off one section anchor. Split apart, the anchor
-   offsets turn into separate lis/addi pairs, and a pointer past the end of a
-   sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
-   Update__15ItemSelectStateFv and the ItemSelectState ctor only match with the data owned
-   here. */
 #include "game/SpriteAnimIds.h"
 #include "game/clFlowItem.h"
 #include "game/clGame.h"
@@ -45,6 +28,23 @@
 #include "game/singleton/TimerDisp.h"
 #include "game/MenuInputReset.h"
 #include "game/SafeDelete.h"
+/* clFlowItem: the item-award flow scene (a clFlowProcess) and the item-select
+   screen it owns: item grid choice cursor, three-item selection and the result
+   presentation. One original TU, 0x802379F8..0x8023B1A8: the clFlowItem
+   methods first, then ItemSelectState and ItemGridState. The RTTI names
+   "clFlowItem"/"clFlowProcess" sit in this TU's .rodata pool between the
+   tables and the two message strings, and its .sdata holds the sprite-group
+   descriptors of both halves followed by the two RTTI records, so the halves
+   were one file. Built with -RTTI on -rostr -inline deferred,auto: the
+   compiler emits the vtable, base list and RTTI, and generates the functions
+   last to first, so they are defined below in reverse address order.
+
+   Every table and string below is in the .rodata pool (0x803DC0C0..
+   0x803DC318), reached off one section anchor. Split apart, the anchor
+   offsets turn into separate lis/addi pairs, and a pointer past the end of a
+   sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
+   Update__15ItemSelectStateFv and the ItemSelectState ctor only match with the data owned
+   here. */
 
 struct ItemGridState {
     SpriteAnimHandle *groups[7];
