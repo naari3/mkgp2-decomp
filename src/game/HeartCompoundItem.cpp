@@ -31,12 +31,13 @@
 #include "game/ItemSpriteInline.h"
 #include "game/types/SpriteSlot.h"
 #include "game/ItemTicks.h"
+#include "game/GameIds.h"
 
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };
 Vec g_heartCarryRot = { 0.0f, 2.8797927f, 0.0f };
 /* The unit's initialised small data (.sdata 0x806CF3C8..0x806CF3E0). */
-int g_heartCompoundModelIndex = 0x46; /* it_m_05_heart.dat */
+int g_heartCompoundModelIndex = ITEMMODEL_IT_M_05_HEART;
 float g_heartCarryScale = 0.5f;
 float g_heartCarryPhaseStep = 0.043633223f;
 float g_heartCarryRollAmp = 0.17453289f;

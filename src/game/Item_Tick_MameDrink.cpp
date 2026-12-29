@@ -14,8 +14,9 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectFollowFx.h"
 #include "game/ItemTicks.h"
+#include "game/GameIds.h"
 /* The unit's initialised small data (.sdata 0x806CF440..0x806CF458). */
-int g_mameDrinkModelIndex = 0x88; /* it_v_04_mamedrink.dat */
+int g_mameDrinkModelIndex = ITEMMODEL_IT_V_04_MAMEDRINK;
 float g_mameDrinkHandYaw = 2.7925262f;
 float g_mameDrinkHandScale = 0.8f;
 float g_mameDrinkFxHeight = 2.0f;

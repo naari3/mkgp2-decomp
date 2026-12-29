@@ -49,7 +49,7 @@
  * its time and, pushed, circles the pusher. */
 
 /* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */
-int g_pumpModelIndex = 0x97; /* it_w_09_pump.dat */
+int g_pumpModelIndex = ITEMMODEL_IT_W_09_PUMP;
 float g_pumpHandHeight = 1.0f;
 float g_pumpHandYaw = -2.6179934f;
 float g_pumpHandScale = 0.8f;
@@ -57,7 +57,7 @@ float g_pumpSwingStep = 0.069813155f;
 float g_pumpSwingMax = 1.0471973f;
 float g_pumpAimRadius = 100.0f;
 float g_pumpAimCone = 0.26179934f;
-int g_pumpStandModelIndex = 0x98; /* it_w_09_pump_dodai.dat, the stand on the kart */
+int g_pumpStandModelIndex = ITEMMODEL_IT_W_09_PUMP_DODAI; /* the stand on the kart */
 extern Vec g_pumpMountOffsets[CHARA_COUNT];
 
 /* The pump's nozzle joint (where shots leave) and its body joint. */
