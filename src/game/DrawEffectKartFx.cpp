@@ -2475,8 +2475,6 @@ void KartFx_DashLine_Update(DrawEffect *self) {
  * mutate kart state, so later dispatches deliberately reload their flags. */
 void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     if (active) {
-        /* The magnitude is kept in a named local: that also keeps the
-         * comparison the way round the target has it. */
         if (Math_FAbs(bus->slipYawRate) && !fx->spin) {
             fx->spin = DrawEffect_SpawnDirect(KartFx_Spin_Update);
             if (fx->spin) fx->spin->work.driver = fx->kart;
