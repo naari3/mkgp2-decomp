@@ -267,7 +267,7 @@ clCGameDN::clCGameDN() {
     gauge = 0;
     jumpCam = 0;
     ready = 0;
-    reached = 0;
+    reached = false;
     endDelay = 0;
     resultFrames = 0;
     state = STATE_DRIVE;
@@ -643,7 +643,7 @@ int clCGameDN::Update() {
                 SetChallengeCoins(coinCount);
                 int ok = MiniGame_GetTargetDistance();
                 ok = distance >= (float)ok;
-                if (reached != 0) {
+                if (reached) {
                     hud->ShowChallengeResult(1, CalcResultText(1, ok), (int)distance);
                     car->GetDriver()->ResetOnGoal();
                 } else {
@@ -967,7 +967,7 @@ void clCGameDN::UpdateGameplay() {
         if (0.0f == car->GetDriver()->GetVelocityMagnitude()) {
             jumpCam->state = JDCAM_FOLLOW;
             g_raceEnded = 1;
-            reached = 1;
+            reached = true;
             if (IsCardPlayAvailable() == 0) {
                 reached = target < distance;
             }

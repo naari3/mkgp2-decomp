@@ -680,7 +680,7 @@ clCGameRB::clCGameRB() {
     active = 0;
     x35 = 0;
     finished = 0;
-    won = 0;
+    won = false;
     resultFrames = 0;
     const RIRivalInfo *course = (const RIRivalInfo *)MiniGame_GetCourseData();
     RaceGame_InitManagers();
@@ -1170,7 +1170,7 @@ int clCGameRB::Update() {
         rival = this->rival->car->GetDriver()->lap;
         if (mine <= 0) {
             finished = 1;
-            won = 1;
+            won = true;
             car->GetDriver()->ResetOnGoal();
         } else if (rival <= 0) {
             finished = 1;

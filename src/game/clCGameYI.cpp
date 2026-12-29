@@ -405,7 +405,7 @@ clCGameYI::clCGameYI() {
     RaceGame_BeginWithCamera(scene);
     g_courseObjectLap = 1;
     active = 0;
-    won = 0;
+    won = false;
     endDelay = 0;
     resultFrames = 0;
     g_raceTimeRemaining = (float)MiniGame_GetTimerValue();
@@ -487,7 +487,7 @@ int clCGameYI::Update() {
             if (before / divisor != after / divisor) ++awards;
         }
         if (after >= targetCoins) {
-            won = 1;
+            won = true;
             endDelay = 30;
             g_raceEnded = 1;
         }
@@ -513,7 +513,7 @@ int clCGameYI::Update() {
         else {
             if (resultFrames == 0) {
                 SetChallengeCoins(awards);
-                if (won != 0) {
+                if (won) {
                     hud->ShowChallengeResult(1, CalcResultText(1, 0), car->GetDriver()->coins);
                     car->GetDriver()->ResetOnGoal();
                 } else {

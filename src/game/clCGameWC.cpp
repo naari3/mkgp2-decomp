@@ -131,7 +131,7 @@ clCGameWC::clCGameWC() {
     ChallengeGame_BeginWithEffects(scene, FXSET_CUP_MR);
     started = 0;
     finished = 0;
-    cleared = 0;
+    cleared = false;
     resultFrame = 0;
     x48 = 0;
     banana = new BananaField(IsUraCourseFromSubMode());
@@ -234,7 +234,7 @@ int clCGameWC::Update() {
     if (finished == 0) {
         Mtx44_GetTranslation_RowMajor(&p, car->GetDriver()->GetKartRootMtx());
         if (dirLine->IsPassed(&p)) {
-            cleared = 1;
+            cleared = true;
             finished = 1;
             car->GetDriver()->ResetOnGoal();
         }
@@ -255,7 +255,7 @@ int clCGameWC::Update() {
             int t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
             int coins = 0;
             CoinTable *tbl = MiniGame_GetCoinTable();
-            if (tbl != 0 && cleared == 1) {
+            if (tbl != 0 && cleared == true) {
                 for (int i = 0; tbl->steps[i].coins > 0; i++) {
                     if (t <= tbl->steps[i].threshold) {
                         coins = tbl->steps[i].coins;

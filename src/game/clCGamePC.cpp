@@ -234,7 +234,7 @@ clCGamePC::clCGamePC() {
     visible = 0;
     brake = 0;
     finished = 0;
-    success = 0;
+    success = false;
     resultTimer = 0;
     obstacles = 0;
     goal = 0;
@@ -327,7 +327,7 @@ int clCGamePC::Update() {
                 &info);
         }
         if (goal->IsPassed(&pos)) {
-            success = 1;
+            success = true;
             finished = 1;
             car->CancelEffects();
             car->GetDriver()->ResetOnGoal();
@@ -353,7 +353,7 @@ int clCGamePC::Update() {
             int time = (int)(MiniGame_GetTimerValue() - g_raceTimeRemaining);
             int coins = 0;
             CoinTable *ranks = MiniGame_GetCoinTable();
-            if (ranks != 0 && success == 1) {
+            if (ranks != 0 && success == true) {
                 for (int i = 0; ranks->steps[i].coins > 0; i++) {
                     if (time <= ranks->steps[i].threshold) {
                         coins = ranks->steps[i].coins;

@@ -304,7 +304,7 @@ clCGameMR::clCGameMR() {
     ChallengeGame_BeginWithEffects(scene, FXSET_CUP_MR);
     active = 0;
     finished = 0;
-    goalReached = 0;
+    goalReached = false;
     state = 0;
     bgmOn = 0;
     speedScale = 1.0f;
@@ -455,7 +455,7 @@ int clCGameMR::Update() {
         pos = suikaBall->pos;
         if (goalLine->Side(&pos) > 0.0f) {
             suikaBall->goal = 1;
-            goalReached = 1;
+            goalReached = true;
             finished = 1;
             state = -50;
             coins += 5;
@@ -499,7 +499,7 @@ int clCGameMR::Update() {
         if (state == 0) {
             SetChallengeCoins(coins);
             clSound::fadeOut(SE_MR_CHALLENGE_LOOP, 2);
-            if (goalReached != 0) {
+            if (goalReached) {
                 car->GetDriver()->ResetOnGoal();
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
                 scene->SetMode(CAMERA_ORBIT);

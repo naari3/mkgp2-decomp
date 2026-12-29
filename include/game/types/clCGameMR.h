@@ -20,7 +20,8 @@ struct clCGameMR : clCGame {
     HSD_LObj *lights;
     int x28;  /* nothing reads or writes it (nor x38) */
     struct HudManager *hud;
-    unsigned char active, bgmOn, finished, goalReached;
+    unsigned char active, bgmOn, finished;
+    bool goalReached;
     int state, x38;
     SuikaBallObj *suikaBall;
     GoalSegment *goalLine;

@@ -234,7 +234,7 @@ clCGameDK::clCGameDK() {
     ChallengeGame_FinishView(&scene, &hud);
     RaceGame_BeginWithCamera(scene);
     active = 0;
-    won = 0;
+    won = false;
     endDelay = 0;
     resultFrames = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
@@ -338,7 +338,7 @@ int clCGameDK::Update() {
         icons->SetCounter(Clamp<int>(defeated, 0, count));
         if (defeated >= count) {
             NokoNoko_StopAllAlive();
-            won = 1;
+            won = true;
             endDelay = 30;
             GetRender()->usesLeft = 0;
             g_raceEnded = 1;
@@ -401,7 +401,7 @@ int clCGameDK::Update() {
                     coins /= divisor->divisor;
                     SetChallengeCoins(coins);
                 }
-                if (won != 0) {
+                if (won) {
                     hud->ShowChallengeResult(1, CalcResultText(1, 0),
                                              Clamp<int>(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;

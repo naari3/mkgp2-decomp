@@ -639,7 +639,7 @@ void clCGameKP::InitFields() {
     active = 0;
     startSePlaying = 0;
     demoMode = 0;
-    defeated = 0;
+    defeated = false;
     demoFrame = 0;
     lavaJointA = 0;
     lavaJointB = 0;
@@ -1391,7 +1391,7 @@ int clCGameKP::Update() {
         at.y += 17.3f;
         scene->SetEyePosition(&eye);
         scene->SetInterest(&at);
-    } else if (defeated == 0) {
+    } else if (!defeated) {
         PSMTXScale(me->kartMtx, 1.0f, 1.0f, 1.0f);
         PSMTXRotRad(stepMtx, 'Y', MTXDegToRad(180.0f));
         PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
@@ -1412,7 +1412,7 @@ int clCGameKP::Update() {
     if (IsRaceStarted() && demoMode == 0) {
         if (debris->AllActive()) {
             demoMode = 1;
-            defeated = 1;
+            defeated = true;
             StopRumble();
         } else if (g_raceTimeRemaining >= 0.0f) {
             g_raceTimeRemaining -= 1.0f / 60.0f;
@@ -1459,7 +1459,7 @@ int clCGameKP::Update() {
             defeatDemo->Update();
         }
         demoFrame++;
-        if (demoFrame == 200 && defeated == 1) {
+        if (demoFrame == 200 && defeated == true) {
             defeatDemo->scene->GetInterest(&coinPos);
             particles->Spawn(COINSHOT_HIGH, coinPos, 10.0f);
             particles->Spawn(COINSHOT_HIGH, coinPos, 25.0f);
@@ -1502,7 +1502,7 @@ void clCGameKP::Draw() {
     }
     if (demoMode == 0) {
         DrawRace();
-    } else if (defeated != 0) {
+    } else if (defeated) {
         if (defeatDemo->scene->Ready() == 1) {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             SceneLights_SelectNearest();

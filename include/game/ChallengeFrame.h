@@ -112,7 +112,7 @@ static inline void Challenge_DrawKartAndCourse(clCarObject *&car, LakituStart *&
 
 /* The first frame after a challenge against the clock: shows the result
  * with the seconds left and turns the camera around the kart. */
-inline void clCGame::ShowTimedResult(HudManager *&hud, clCamera *&scene, unsigned char cleared)
+inline void clCGame::ShowTimedResult(HudManager *&hud, clCamera *&scene, bool cleared)
 {
     if (cleared) {
         hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
@@ -124,7 +124,7 @@ inline void clCGame::ShowTimedResult(HudManager *&hud, clCamera *&scene, unsigne
 }
 
 /* Saves the result and ends the race. */
-inline void clCGame::EndRace(int coins, unsigned int won)
+inline void clCGame::EndRace(int coins, bool won)
 {
     SaveResult(coins, won);
     g_raceEnded = 1;

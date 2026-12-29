@@ -654,13 +654,13 @@ static void PlayFinishSounds(int character, int won) {
 
 /* Plays the finish sounds for a win or a loss (PlayFinishSounds); with a
  * card any coins count as a win. Nothing is saved here. */
-void clCGame::SaveResult(int coins, unsigned int won) {
+void clCGame::SaveResult(int coins, bool won) {
     int characterId = g_characterId;
     if (IsCardPlayAvailable() == 1) {
         /* With a card, any coin counts as a win: coins > 0. */
-        won = coins > 0 ? 1 : 0;
+        won = coins > 0;
     }
-    if ((won & 0xff) == 1) {
+    if (won == true) {
         PlayFinishSounds(characterId, 1);
     } else {
         PlayFinishSounds(characterId, 0);

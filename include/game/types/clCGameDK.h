@@ -26,7 +26,7 @@ struct clCGameDK : clCGame {
     clWater *water;
     unsigned char active;   /* set by the first Update; Draw waits for it */
     unsigned char x35;      /* nothing reads or writes it */
-    unsigned char won;      /* every NokoNoko defeated */
+    bool won;               /* every NokoNoko defeated */
     int endDelay;           /* frames left after the race ends before the result */
     int resultFrames;       /* frames since the result was shown */
     int count;

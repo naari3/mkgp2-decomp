@@ -127,7 +127,7 @@ struct clCGameDN : clCGame {
     JumpGauge *gauge;
     JDCamera *jumpCam;
     unsigned char ready;
-    unsigned char reached;
+    bool reached;
     int endDelay;
     int resultFrames;
     int state;
