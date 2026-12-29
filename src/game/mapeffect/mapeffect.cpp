@@ -365,6 +365,9 @@ inline int PartsList::Add(int kind, int prio, clMapEffectParts *parts) {
     return 1;
 }
 
+/* Dino stadium: scrolling textures, the flashes, the starting dinosaur,
+ * outside versus the lens flare and start camera, on the long round the
+ * dinosaur's breath and water, the reverb, and a light blue fog. */
 inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int zones) {
     parts = 0;
     done = 0;
@@ -407,6 +410,8 @@ inline clMapEffectYI::clMapEffectYI(clNormal3D *root, int zones) {
     state = new YIState();
 }
 
+/* Rainbow road: shooting stars, bubbles, the satellite, scrolling textures
+ * and the reverb; zones come in as the ZoneVisibility. */
 inline clMapEffectRB::clMapEffectRB(clNormal3D *root, int zones) {
     parts = 0;
     zoneVis = 0;
@@ -426,6 +431,10 @@ inline clMapEffectRB::clMapEffectRB(clNormal3D *root, int zones) {
     }
 }
 
+/* Bowser's castle: lava splashes, the statue, candles, thunder, fire
+ * bubbles (told about the splashes), the Koopa troopers, the traps on
+ * variants 1 and 2, the reverb, the sky joints, the zone tracker and fires
+ * on the ruins' fire joints. Fog stays off until a zone turns it on. */
 inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
     parts = 0;
     zone = 0;
@@ -509,6 +518,7 @@ inline clMapEffectParts *PartsNode::Find(unsigned int kind) {
     return next ? next->Find(kind) : 0;
 }
 
+/* Pac-Man stage: the grass, on the long round the fruit, and the reverb. */
 inline clMapEffectPC::clMapEffectPC(clNormal3D *root, int zones) {
     parts = 0;
     zoneVis = 0;
@@ -526,6 +536,8 @@ inline clMapEffectPC::clMapEffectPC(clNormal3D *root, int zones) {
     }
 }
 
+/* Wario's colosseum: the yukinko and blossoms, snow on the long round,
+ * scrolling textures and the reverb. */
 inline clMapEffectWC::clMapEffectWC(clNormal3D *root, int zones) {
     parts = 0;
     done = 0;
@@ -545,6 +557,10 @@ inline clMapEffectWC::clMapEffectWC(clNormal3D *root, int zones) {
     }
 }
 
+/* DK jungle: on the short round the Piranha Plants, ostriches and birds,
+ * on the long round the waterfall sound; water, rain on variant 1, a grey
+ * fog (3000 deep on variant 1, 10000 otherwise), and fires, mist and
+ * smoke on their joints. */
 inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
     parts = 0;
     seDelay = 0;
@@ -614,6 +630,10 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
     }
 }
 
+/* Mario highway: the sun's lens flare (variants 0 and 1) or the lighthouse
+ * (2), the sea, ripples, the airship, on the long round the Piranha
+ * Plants and the puffer fish, scrolling textures, the reverb and the
+ * volcano's smoke. */
 inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
     HSD_JObj *j;
 
@@ -796,6 +816,8 @@ inline clMapEffectWC::~clMapEffectWC() {
     }
 }
 
+/* In time attack plays the start ambience once; otherwise plays the
+ * ambience until the start and fades it out then. */
 inline void clMapEffectWC::Update() {
     if (parts) {
         parts->Update();
@@ -832,6 +854,8 @@ inline clMapEffectPC::~clMapEffectPC() {
     }
 }
 
+/* Ambience until the start; the zone 0 ambience while in zone 0; parts 7
+ * shown in zone 1 and part 8 in zone 0. */
 inline void clMapEffectPC::Update() {
     if (!IsRaceStarted()) {
         if (!done) {
@@ -1003,6 +1027,7 @@ inline clMapEffectRB::~clMapEffectRB() {
     }
 }
 
+/* Shows parts 5 in zone 0 and part 2 elsewhere; ambience until the start. */
 inline void clMapEffectRB::Update() {
     if (parts) {
         if (zoneVis) {
