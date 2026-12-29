@@ -269,6 +269,14 @@ int clScreenEffect::SetQuadColor(int mode, float r, float g, float b, float alph
     return 1;
 }
 
+/* No depth test, vertex colours: the state every full-screen effect starts with. */
+static void ScreenDrawState() {
+    GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
+    GXSetZCompLoc(GX_FALSE);
+    GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+    GXSetCullMode(GX_CULL_BACK);
+}
+
 /* The roulette model in front of the course camera, coming from 1000 to
  * 500 units away and fading in with fade, turned by angle; then a cyan
  * quad over the screen. */
@@ -286,10 +294,7 @@ void TransitionRouletteInit::DrawCarAndQuad(float fade, float angle) {
     model->RenderJObjTree(7);
     float c;
     float alpha = 0.8f * this->fade;
-    GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
-    GXSetZCompLoc(GX_FALSE);
-    GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-    GXSetCullMode(GX_CULL_BACK);
+    ScreenDrawState();
     Mtx view;
     Mtx44 projection;
     ScreenProjection(projection);
@@ -383,10 +388,7 @@ void clScreenEffect::RenderPass(int pass) {
         if (payload->delay <= 0.0f && payload->remaining <= 0.0f) {
             break;
         }
-        GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
-        GXSetZCompLoc(GX_FALSE);
-        GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-        GXSetCullMode(GX_CULL_BACK);
+        ScreenDrawState();
         ScreenProjection(projection1);
         FadeCamera(view1);
         GXLoadTexObj(BackupBuffer_InitAsTexture(), GX_TEXMAP0);
@@ -426,10 +428,7 @@ void clScreenEffect::RenderPass(int pass) {
         if (payload->remaining <= 0.0f && payload->closing == 1) {
             break;
         }
-        GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
-        GXSetZCompLoc(GX_FALSE);
-        GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-        GXSetCullMode(GX_CULL_BACK);
+        ScreenDrawState();
         ScreenProjection(projection2);
         IrisCamera(view2, 1.5707963705062866);
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
@@ -454,10 +453,7 @@ void clScreenEffect::RenderPass(int pass) {
         if (!payload->active) {
             break;
         }
-        GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
-        GXSetZCompLoc(GX_FALSE);
-        GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-        GXSetCullMode(GX_CULL_BACK);
+        ScreenDrawState();
         ScreenFlashSetup();
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
         r = (int)Saturate<float>(255.0f * payload->r, 0.0f, 255.0f);
@@ -490,10 +486,7 @@ void clScreenEffect::RenderPass(int pass) {
         if (!payload->active) {
             break;
         }
-        GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
-        GXSetZCompLoc(GX_FALSE);
-        GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-        GXSetCullMode(GX_CULL_BACK);
+        ScreenDrawState();
         ScreenProjection(projection5);
         FlashCamera(view5, 1.5707963705062866);
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
