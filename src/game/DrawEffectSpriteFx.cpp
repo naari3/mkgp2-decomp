@@ -1550,6 +1550,9 @@ static const int celebX1[17] = {160, 187, 116, 134, 188, 169, 241, 91, 157, 147,
 static const int celebY0[17] = {120, 150, 123, 149, 114, 154, 129, 142, 103, 128, 120, 150, 120, 129, 149, 158, 120};
 static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128, -2, 243, 206, 38, 33, 168, 206};
 
+/* Effect_ToonSmoke_Update's third state: the delay is over. */
+enum { TOONSMOKE_PUFF = 2 };
+
 /* One of the 17 toon smoke pops of Effect_ToonSmoke_SpawnAll
  * (DRAWFX_TOON_SMOKE): waits its delay, then grows, drifts from its start to
  * its end point and fades. Its per-pop tables are file statics, read from the
@@ -1585,7 +1588,7 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
             ++self->state;
         }
         break;
-    case 2:
+    case TOONSMOKE_PUFF:
         self->slot.visible = 1;
         if ((int)(celebDuration[self->variant] - self->work.timers[0]) < 5) {
             Float_StepUp(&self->scale, 0.2f, 1.0f);

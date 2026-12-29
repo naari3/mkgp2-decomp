@@ -180,7 +180,7 @@ void Effect_Fog_Update(DrawEffect *self) {
             self->state++;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         self->work.scaled.grow += 0.01f;
         if (self->work.timers[0] == 0) {
             self->slot.alpha -= 1.0f / 15.0f;

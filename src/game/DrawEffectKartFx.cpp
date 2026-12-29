@@ -607,7 +607,7 @@ void KartFx_Tubu_Update(DrawEffect *self)
             self->state++;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         Float_StepDown(&self->work.settle.factor, 0.5f, 1.0f);
         if (!self->work.flags[0]) {
             self->vel.y -= 0.07f;
@@ -1198,7 +1198,7 @@ void KartFx_Smoke_Update(DrawEffect *self)
             self->state++;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         self->work.smokeSpark.grow += 0.015f;
         self->work.smokeSpark.alpha -= 0.05f;
         if (self->work.smokeSpark.alpha <= 0.0f) {
@@ -2466,7 +2466,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
             ++self->state;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         self->slot.alpha -= 0.2f * self->work.glow.peak;
         if (self->slot.alpha < 0.0f) {
             self->Free();
@@ -3077,14 +3077,14 @@ void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
         self->state = DRAWEFFECT_STATE_RUN;
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
-        if (self->work.timers[0] == 0) { self->state = 2; self->step = 0; }
+        if (self->work.timers[0] == 0) { self->state = DRAWEFFECT_STATE_OUT; self->step = 0; }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         if (DrawEffect_FadeStep(self, 0.2f)) {
-            self->slot.visible = 0; self->state = 3; self->step = 0;
+            self->slot.visible = 0; self->state = DRAWEFFECT_STATE_END; self->step = 0;
         }
         break;
-    case 3:
+    case DRAWEFFECT_STATE_END:
         self->Free();
         return;
     }
@@ -3232,6 +3232,9 @@ void KartFx_CreamSpawner_Update(DrawEffect *self)
     self->Free();
 }
 
+/* KartFx_Cream_Update's steps while it runs. */
+enum CreamStep { CREAM_START, CREAM_GROW, CREAM_STICK, CREAM_SLIDE };
+
 /* One of the seven blots of cream on the screen of a kart hit by the pie
  * (variant 0 the big one in the middle, 1..6 small ones at a random angle
  * and size around it). Each splats in after a random wait, stays, then
@@ -3271,12 +3274,12 @@ void KartFx_Cream_Update(DrawEffect *self)
         /* Initialization continues immediately into the growth state. */
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
-        case 0:
+        case CREAM_START:
             self->work.timers[0] = 0;
             if (self->variant != 0) self->work.timers[0] = Rand_RangeInt(5, 10);
             self->work.timers[1] = 3;
             ++self->step;
-        case 1:
+        case CREAM_GROW:
             if (self->work.timers[0] == 0) {
                 self->work.streamer.grow += 0.3f;
                 if (1.0f < self->work.streamer.grow) {
@@ -3286,14 +3289,14 @@ void KartFx_Cream_Update(DrawEffect *self)
                 }
             }
             break;
-        case 2:
+        case CREAM_STICK:
             if (self->work.timers[0] == 0) {
                 self->work.timers[0] = 0;
                 if (self->variant != 0) self->work.timers[0] = Rand_RangeInt(10, 30);
                 ++self->step;
             }
             break;
-        case 3:
+        case CREAM_SLIDE:
             if (self->work.timers[0] == 0) {
                 if (self->variant == 0) self->vel.y -= 0.001f;
                 else self->vel.y -= 0.0015f;
@@ -3308,17 +3311,17 @@ void KartFx_Cream_Update(DrawEffect *self)
         {
             ItemEffectBus *state = self->work.driver->itemBus;
             if (self->work.timers[1] == 0 && state->HasFlag(ITEMFX_ITEM_STRUCK)) {
-                self->state = 2;
+                self->state = DRAWEFFECT_STATE_OUT;
                 self->step = 0;
             }
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             Vec3_Set(&self->vel, 0.0f, 0.0f, 0.0f);
             ++self->step;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             self->work.streamer.grow += 0.2f;
             if (DrawEffect_FadeStep(self, 0.1f)) {
                 self->Free();
@@ -3356,6 +3359,11 @@ static inline void SetTint(DrawEffect *self, int red, int green, int blue) {
     if (blue) self->work.tint.blue = 1.0f;
 }
 
+/* KartFx_KartTint_Update's third state (in the second it waits for one of
+ * its flags) and that state's steps. */
+enum { KARTTINT_SHOWN = 2 };
+enum KartTintStep { KARTTINT_START, KARTTINT_HOLD, KARTTINT_FADE };
+
 /* Tints the kart red (ITEMFX_ENRAKU), green (ITEMFX_ONARA) or blue
  * (ITEMFX_BIKUURI_BALL), fading in and out, and restores it at the end. */
 void KartFx_KartTint_Update(DrawEffect *self) {
@@ -3382,17 +3390,17 @@ void KartFx_KartTint_Update(DrawEffect *self) {
             self->work.timers[3] = 0; ++self->state; self->step = 0;
         }
         break;
-    case 2:
+    case KARTTINT_SHOWN:
         if (self->work.timers[3] == 0 && (red || green || blue)) {
             PickColor(self, red, green, blue);
             self->step = 0; self->work.timers[3] = 60;
         }
         switch (self->step) {
-        case 0:
+        case KARTTINT_START:
             if (self->work.flags[0] == 0) self->work.timers[0] = 120;
             else self->work.timers[0] = 60;
             self->work.timers[1] = 10; self->work.timers[2] = 3; self->work.flags[1] = 1; ++self->step;
-        case 1:
+        case KARTTINT_HOLD:
             if (self->work.timers[1] != 0) {
                 self->work.tint.alpha += 0.2f;
                 if (1.0f < self->work.tint.alpha) self->work.tint.alpha = 1.0f;
@@ -3402,7 +3410,7 @@ void KartFx_KartTint_Update(DrawEffect *self) {
             if (self->work.timers[2] == 0 && interrupt) self->work.timers[0] = 0;
             if (self->work.timers[0] == 0) ++self->step;
             break;
-        case 2:
+        case KARTTINT_FADE:
             if (Decay(&self->work.tint.alpha, 0.01f)) {
                 self->work.tint.alpha = 0.0f; self->ResetShadow();
                 self->state = DRAWEFFECT_STATE_RUN; self->step = 0; return;
@@ -3655,7 +3663,7 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
             self->state++;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         self->work.piece.grow += 0.005f;
         self->work.piece.alpha -= 0.05f;
         if (self->work.piece.alpha < 0.0f) {

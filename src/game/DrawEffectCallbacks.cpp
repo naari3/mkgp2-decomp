@@ -446,10 +446,10 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->work.timers[0] = 3;
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             if (self->work.timers[0] == 0) {
                 self->state++;
             }
@@ -483,7 +483,7 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
             break;
         }
         self->state++;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         if (self->work.timers[0] == 0) {
             if (DrawEffect_FadeStep(self, 1.0f / self->work.scaledFade.fadeFrames)) {
                 DrawEffect_HideAndFree(self);

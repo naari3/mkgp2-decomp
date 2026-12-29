@@ -245,7 +245,7 @@ void DrawEffect::SparkSpray_PlaceChildren(Vec position, float scale, float alpha
  * item's star (FXMODEL_MUTEKI, its colour joints picked at random). */
 void Effect_StarBurst_Update(DrawEffect *self) {
     switch (self->state) {
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         break;
     default:
         break;
@@ -296,7 +296,7 @@ void Effect_StarBurst_Update(DrawEffect *self) {
 /* One sparkle (FXMODEL_KIRA2) of a spark spray. */
 void Effect_SparkPlain_Update(DrawEffect *self) {
     switch (self->state) {
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         break;
     default:
         break;

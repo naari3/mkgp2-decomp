@@ -186,12 +186,16 @@ enum GlowTrailVariant {
     GLOWTRAIL_LUIGI_SPARK
 };
 
-/* The first two values of DrawEffect::state (and step): the first case of an
- * effect's `switch (state)` binds its resources and advances (falling
- * through); the second only waits for the per-frame code after it. */
+/* The values of DrawEffect::state (the first two also of step): the first
+ * case of an effect's `switch (state)` binds its resources and advances
+ * (falling through); the second only waits for the per-frame code after it.
+ * In the third most effects fade, shrink or fall away. Effects with other
+ * states name them next to their function. */
 enum DrawEffectStatePhase {
     DRAWEFFECT_STATE_SETUP = 0,
-    DRAWEFFECT_STATE_RUN = 1
+    DRAWEFFECT_STATE_RUN = 1,
+    DRAWEFFECT_STATE_OUT = 2,
+    DRAWEFFECT_STATE_END = 3 /* over: freed, or left idle */
 };
 
 #endif /* GAME_TYPES_DRAWEFFECT_H */

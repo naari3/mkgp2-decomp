@@ -267,7 +267,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
             ++self->state;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         if (DrawEffect_FadeStep(self, 0.02f)) {
             self->Free();
             break;
@@ -497,6 +497,9 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
     }
 }
 
+/* Effect_Kira2_Update's third state; in the second it waits hidden. */
+enum { KIRA2_PULSE = 2 };
+
 /* Pulsing sparkle (FXMODEL_KIRA2). It waits a random 0..119 frames hidden,
  * then plays one 36-frame pulse (scale 1 + sin over a full turn) while
  * spinning in a random direction, and goes back to waiting. */
@@ -510,11 +513,11 @@ void Effect_Kira2_Update(DrawEffect *self) {
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->slot.visible = 0;
             self->work.timers[0] = Rand_RangeIntMax(120);
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         if (self->work.timers[0] == 0) {
@@ -522,9 +525,9 @@ void Effect_Kira2_Update(DrawEffect *self) {
             self->step = 0;
         }
         break;
-    case 2:
+    case KIRA2_PULSE:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->slot.visible = 1;
             self->work.pulseFan.t = 0.0f;
             self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
@@ -535,7 +538,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
             }
             self->work.pulseFan.size = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         { self->slot.SetPositionFromVec(self->pos); }
@@ -557,6 +560,9 @@ void Effect_Kira2_Update(DrawEffect *self) {
     }
     DrawEffect_TickTimers(self->work.timers);
 }
+
+/* How Effect_OilPool_Update goes away, by the item's `finished`. */
+enum { OILPOOL_SHRINK = 2, OILPOOL_FADE = 3 };
 
 /* A ground-aligned oil pool (FXMODEL_OIL_BASE). It pops in with a sine
  * overshoot, re-aligns to the ground slope whenever it moves, and shrinks or
@@ -597,22 +603,22 @@ void Effect_OilPool_Update(DrawEffect *self) {
         }
         switch (self->finished) {
         case 1:
-            self->state = 2;
+            self->state = OILPOOL_SHRINK;
             self->step = 0;
             break;
         case 2:
-            self->state = 3;
+            self->state = OILPOOL_FADE;
             self->step = 0;
             break;
         }
         break;
-    case 2:
+    case OILPOOL_SHRINK:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->work.splash.t = 0.0f;
             self->work.splash.startScale = self->scale;
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         self->work.splash.t += 0.06f;
@@ -626,7 +632,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
         }
         dirty = 1;
         break;
-    case 3:
+    case OILPOOL_FADE:
         if (DrawEffect_FadeStep(self, 0.05f)) {
             self->Free();
             return;
@@ -644,6 +650,9 @@ void Effect_OilPool_Update(DrawEffect *self) {
     }
     DrawEffect_TickTimers(self->work.timers);
 }
+
+/* Effect_RakugakiInk_Update's states once it has grown. */
+enum { RAKUGAKIINK_HOLD = 2, RAKUGAKIINK_FADE = 3 };
 
 /* FXMODEL_IT_J_00_RAKUGAKI_PEN_INK puff left where a field item drops. Grows
  * to 2x while drifting down, holds for 120 frames, then fades out. */
@@ -666,12 +675,12 @@ void Effect_RakugakiInk_Update(DrawEffect *self) {
             self->state++;
         }
         break;
-    case 2:
+    case RAKUGAKIINK_HOLD:
         if (self->work.timers[0] == 0) {
             self->state++;
         }
         break;
-    case 3:
+    case RAKUGAKIINK_FADE:
         if (DrawEffect_FadeStep(self, 0.05f)) {
             DrawEffect_HideAndFree(self);
             return;

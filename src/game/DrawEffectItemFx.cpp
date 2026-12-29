@@ -141,7 +141,7 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
     float yaw;
 
     switch (self->state) {
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         break;
     default:
         break;
@@ -461,6 +461,10 @@ void Effect_ItemSmokeSwarm_Update(DrawEffect *self) {
     }
 }
 
+/* Effect_ItemSmoke4Phase_Update's last states: drawn into the kart, or
+ * carried off by the item. */
+enum { ITEMSMOKE_TO_KART = 3, ITEMSMOKE_WITH_ITEM = 4 };
+
 /* Item smoke puff (FXMODEL_SMOKE_NORMAL_W) with a colour per item type
  * (self->variant = 0x65..0x67). Phase 1 pulses outward, 2 scatters and fades,
  * 3 is pulled into the kart's teresa joint (KARTJOINT_TERESA) and 4 homes
@@ -489,7 +493,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             Vec3_Set(&self->work.origin, Rand_RangeFloat(-1.0f, 1.0f), Rand_RangeFloat(-1.0f, 1.0f),
                      Rand_RangeFloat(-1.0f, 1.0f));
             Vec3_Scale(16.0f, &self->work.origin, &self->work.origin);
@@ -509,7 +513,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             self->work.timers[0] = 90;
             self->work.flags[2] = 1;
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         switch (self->finished) {
@@ -517,11 +521,11 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             self->Free();
             return;
         case 2:
-            self->state = 3;
+            self->state = ITEMSMOKE_TO_KART;
             self->step = 0;
             break;
         case 3:
-            self->state = 4;
+            self->state = ITEMSMOKE_WITH_ITEM;
             self->step = 0;
             break;
         }
@@ -538,11 +542,11 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             }
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         self->work.orb.alpha -= 0.05f;
@@ -555,9 +559,9 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         self->work.orb.grow += 3.0f * self->work.orb.rate;
         self->scale = self->work.orb.size * self->work.orb.grow;
         break;
-    case 3:
+    case ITEMSMOKE_TO_KART:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             Vec3_Set(&self->vel, 0.0f, 0.0f, 0.0f);
             self->work.orbAbsorb.t = 0.0f;
             self->work.orbAbsorb.startScale = self->scale;
@@ -566,7 +570,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
                 self->work.flags[1] = 0;
             }
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         self->work.orbAbsorb.t += 0.04f;
@@ -585,13 +589,13 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         self->scale = self->work.orbAbsorb.startScale * (1.0f - self->work.orbAbsorb.t);
         Float_StepUp(&self->work.orb.alpha, 0.03f, 1.0f);
         break;
-    case 4:
+    case ITEMSMOKE_WITH_ITEM:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.item->position);
             self->work.timers[0] = 30;
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
@@ -682,7 +686,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
         self->scale -= self->work.shrink.step;
         if (self->scale < 0.0f) {
             self->slot.visible = 0;
-            self->state = 3;
+            self->state = DRAWEFFECT_STATE_END;
             self->step = 0;
             return;
         }
@@ -975,7 +979,7 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
             }
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         if (self->variant == 0) {
             self->slot.alpha -= 0.025f;
         } else {
@@ -1228,6 +1232,9 @@ void Effect_TipSparkBurst_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
+/* Effect_Kansyakudama_Update's third state: the delay is over. */
+enum { KANSYAKUDAMA_BURST = 2 };
+
 /* A sprite (FXMODEL_KANSYAKUDAMA) that keeps its offset from the kart until its
  * animation ends; variant 1 appears four frames late. */
 void Effect_Kansyakudama_Update(DrawEffect *self) {
@@ -1257,7 +1264,7 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
             ++self->state;
         }
         break;
-    case 2:
+    case KANSYAKUDAMA_BURST:
         if ((signed char)self->slot.state == SPRITE_ANIM_DONE) {
             self->Free();
             break;
