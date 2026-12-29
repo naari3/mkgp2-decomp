@@ -797,7 +797,7 @@ void clMnTimeSprTask::run() {
         if (frac == 0) {
             clMnTaskManager *list;
             int secs = timer / 60;
-            int id = secs + 10000;
+            int id = TASK_SECONDS + secs;
             if (this->list->Find(id) == 0) {
                 list = this->list.get();
                 int layer = this->layer;

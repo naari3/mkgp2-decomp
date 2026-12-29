@@ -5,6 +5,7 @@
  * clEnemyFace's, which one file would have shared. Split from clEnemyFace.cpp
  * 12-22. Built with -inline deferred: the definitions are in the reverse of
  * their .text order. */
+#include "game/GameIds.h"
 #include "game/types/Vec2.h"
 #include "game/TireSprite.h"
 #include "game/types/clEnemyFace.h"
@@ -12,7 +13,7 @@
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
 /* The two tire sprite resource ids: the first object of the .sdata2 pool. */
-static const int sTireSpriteResources[2] = { 7661, 7667 };
+static const int sTireSpriteResources[2] = { RES_TIRE_MARK, RES_TIRE_MARK_ALPHA };
 /* The tire-sprite textures, palettes and TLUTs LoadEffect loads (.sdata,
  * explicit zeros). */
 GXTexObj *g_tireSpriteTextures[2] = { 0, 0 };

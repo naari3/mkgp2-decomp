@@ -74,6 +74,9 @@ struct clMnTimeNumSpr : clMnTaskInterface {
 
 /* clMnTimeSprTask host (vtable __vt__15clMnTimeSprTask). */
 struct clMnTimeSprTask : clMnTaskInterface {
+    /* Ids in list: the lights count from 0, the numbers from here by the
+     * second they show. */
+    enum { TASK_SECONDS = 10000 };
     std::auto_ptr<clMnTaskManager> list;
     int layer;
     float x;

@@ -776,6 +776,8 @@ enum FlowSprite {
     RES_POPUP_FRAME_ORANGE = 0x1CF5,   /* tpl2_sp_002.tpl, 196x210 */
     RES_POPUP_FRAME_BLUE = 0x1CF6,
     RES_MARIO_CARD_MADE = 0x1AEB,      /* "マリオカードを作りました" */
+    RES_TIRE_MARK = 0x1DED,            /* tpl2_sp_ef_tiya.tpl, TireSprite.cpp */
+    RES_TIRE_MARK_ALPHA = 0x1DF3,
     RES_SYSFONT_24_DIGIT_0 = 0x23E7,   /* the 24-pixel system font's "0"; digit n is at + 2 * n */
     RES_SYSFONT_24_SPACE = 0x2467,
     RES_SYSFONT_24_HIRAGANA_A = 0x2469,
