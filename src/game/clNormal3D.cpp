@@ -341,6 +341,10 @@ inline void clNormal3D::AnimateJointTable() {
     }
 }
 
+/* Sets the playback speed and the loop and end frames, and when the
+ * model's (or `source`'s) animation row has any joint, material or shape
+ * animation, attaches that row at `frame` (kept as it is when negative)
+ * and animates the joint table once. 0 without a model. */
 int clNormal3D::SetAnimLoop(float frame,
     clNormal3D *source, float speed, float loopFrame, float endFrame)
 {
@@ -905,6 +909,10 @@ void clNormal3D::SetFlags(unsigned int flags, HSD_JObj *jobj)
     }
 }
 
+/* Scrolls textures: every UV-mapped texture (coordinate mode 0) under `jobj`
+ * (its children and the joints after it too) gets an x, y translation put in
+ * front of its matrix; with no joint, the joints of the joint table. Nothing
+ * while the model is disabled. */
 void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
 {
     if (!enabled) {

@@ -868,6 +868,8 @@ const char *clRankLog::GetTitleName(int title, unsigned char count, int unused, 
     return g_titleTextBuf;
 }
 
+/* Clears the race's title counters and keeps a copy of the card data as
+ * it was at the start (g_playerDataAtRaceStart). */
 void clRankLog::initStartRace()
 {
     DebugPrintf("clRanklog::initStartRace\n");
