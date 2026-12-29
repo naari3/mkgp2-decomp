@@ -677,8 +677,7 @@ int clFlowCourse::Update() {
         {
             Sprite *sprite;
             RowLayout *row;
-            int i;
-            for (i = 0; i < 18; ++i) {
+            for (int i = 0; i < 18; ++i) {
                 sprite = slots[i].sprite;
                 row = &g_courseRowLayouts[i];
                 if (sprite) {
@@ -702,8 +701,7 @@ int clFlowCourse::Update() {
         {
             Sprite *sprite;
             RowLayout *row;
-            int i;
-            for (i = 0; i < 18; ++i) {
+            for (int i = 0; i < 18; ++i) {
                 sprite = slots[i].sprite;
                 row = &g_courseRowLayouts[i];
                 if (sprite) {
