@@ -55,6 +55,8 @@ SwitchList::~SwitchList() {
     }
 }
 
+/* Shows each switched object's far model beyond its distance from the
+ * camera and its near model within it; both hidden outside the view. */
 void SwitchList::Update() {
     for (SwitchNode *entry = head; entry; entry = entry->next) {
         if (0.0f != entry->radius) {

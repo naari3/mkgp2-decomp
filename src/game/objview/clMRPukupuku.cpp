@@ -57,6 +57,8 @@ clMRPukupuku::~clMRPukupuku() {
     DebugPrintf(" DeleteMapEffect : clMRPukupuku\n");
 }
 
+/* Each of the three Cheep Cheeps jumps along its arc over 90 frames,
+ * nose up then down and wiggling, then waits 60 frames. */
 void clMRPukupuku::Update() {
     if (slots == 0) {
         return;

@@ -37,6 +37,8 @@ extern "C" Menu *DbgMenu_Push(const char *name) {
     return m;
 }
 
+/* Closes the popup and the top menu, going back to its parent; at the
+ * root it frees the whole menu. */
 extern "C" void DbgMenu_Pop(void) {
     if (g_dbgMenuPopup != 0) {
         delete g_dbgMenuPopup;
@@ -216,6 +218,8 @@ unsigned int Menu::ReadInput() {
     return DBGMENU_KEY_NONE;
 }
 
+/* Draws the top menu (dimmed under a popup) and the popup, beside the
+ * cursor line or at the top, then lets each open menu's callback draw. */
 extern "C" void DbgMenu_DrawAll(void) {
     if (g_dbgMenuRoot == 0) {
         return;
@@ -230,6 +234,10 @@ extern "C" void DbgMenu_DrawAll(void) {
                     line = g_dbgMenuTop->cursor;
                 } else if (g_dbgMenuTop->cursor < 4) {
                     line = g_dbgMenuTop->cursor;
+                /* Original slip: Menu::Draw scrolls to the end from
+                 * cursor + 4 >= count, this from cursor > n - 4, so on the
+                 * fourth line from the end the popup stands one line above
+                 * the cursor (original_bugs.md). */
                 } else if (g_dbgMenuTop->cursor > n - 4) {
                     line = 9 - (n - g_dbgMenuTop->cursor);
                 } else {
@@ -250,6 +258,8 @@ extern "C" void DbgMenu_DrawAll(void) {
     }
 }
 
+/* A 35 column text frame of lines rows: + at the corners, - and | on the
+ * edges. */
 static void DrawBorderFrame(int x, int y, int lines) {
     TextBuffer buf = { 0 };
     int col;
@@ -274,6 +284,9 @@ static void DrawBorderFrame(int x, int y, int lines) {
         DbgConsole_Printf(x, y + row, buf.text);
     }
 }
+/* Draws the menu in a frame: the title, [cursor/count] and up to nine
+ * items, scrolled to keep the cursor in the middle, with a > on the cursor
+ * (blinking when dim). */
 void Menu::Draw(int x, int y, unsigned char dim) {
     if (count == 0) {
         DrawBorderFrame(x, y, 4);
@@ -339,6 +352,7 @@ void Menu::SetCallback(MenuCallback newCallback) {
     callback = newCallback;
 }
 
+/* Appends an item, its name cut to 32 characters. */
 void Menu::AddItem(const char *name) {
     MenuItem *it = new MenuItem;
     if (it == 0) {
@@ -347,7 +361,7 @@ void Menu::AddItem(const char *name) {
     unsigned long i = 0;
     if (name != 0) {
         unsigned long len = strlen(name);
-        for (i = 0; i < len && i < 0x20; i++) {
+        for (i = 0; i < len && i < 32; i++) {
             it->name[i] = name[i];
         }
     }

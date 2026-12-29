@@ -123,6 +123,10 @@ clMRAirShip::~clMRAirShip() {
     }
     DebugPrintf(" DeleteMapEffect : clMRAirShip\n");
 }
+/* Flies each airship along its closed path, one curve segment every 300
+ * frames (a quadratic curve through three path points), facing where it
+ * goes; turns the propellers 15 degrees a frame and advances the two slow
+ * phases. */
 void clMRAirShip::Update() {
     if (object == 0 || paths == 0) {
         return;

@@ -143,6 +143,9 @@ static inline void LoadModel(int i, int clone) {
     g_nokonokoModels[i]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
 }
 
+/* Frees any earlier Koopas, loads the four models and makes a Koopa at
+ * each row of the spawn table; value scales their speed. The random index
+ * starts from the clock's seconds. */
 extern "C" void NokoNoko_Init(float value) {
     if (g_nokonokoEnable) {
         while (g_nokonokoHead) {

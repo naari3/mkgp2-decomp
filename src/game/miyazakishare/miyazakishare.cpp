@@ -1761,6 +1761,9 @@ static inline void DebugDraw_LoadView(HSD_CObj *cobj) {
     GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
 }
 
+/* Draws a world point in colour (r, g, b, a) through the current camera;
+ * with zalways it shows through everything. Line and Quad below do the
+ * same for two and four points. */
 void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
                      unsigned char zalways) {
     if (p0 == 0) {
@@ -1780,6 +1783,7 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
     }
 }
 
+/* DebugDraw_Point for a line. */
 void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
                     unsigned char zalways) {
     if (p0 == 0 || p1 == 0) {
@@ -1800,6 +1804,7 @@ void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned
     }
 }
 
+/* DebugDraw_Point for a quad. */
 void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigned char g, unsigned char b,
                     unsigned char a, unsigned char zalways) {
     if (p0 == 0 || p1 == 0 || p2 == 0 || p3 == 0) {
@@ -1822,6 +1827,8 @@ void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigne
     }
 }
 
+/* Covers the screen with a quad of colour (r, g, b, a) at depth in front
+ * of scene's camera (sized from its field of view), blended over or added. */
 void DebugDraw_ScreenFill(clCamera *scene, unsigned char r, unsigned char g, unsigned char b,
                           unsigned char a, unsigned char additive, float depth) {
     float mtx[3][4];

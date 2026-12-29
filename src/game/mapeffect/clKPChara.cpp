@@ -122,6 +122,10 @@ static const CoursePropData **SelectCourseProps() {
     }
 }
 
+/* The Koopa Paratroopa watches Bowser: when the first Bowser kart (only
+ * the first is tested) comes within 500, it turns to look (frames 41..59),
+ * watches while he stays (60..100), then turns back (101..120); otherwise
+ * it idles on frames 0..40. */
 inline void clKPCharaData_NokoPata::Update() {
     KartDriver *k;
     unsigned char near = 0;
@@ -244,6 +248,8 @@ void clKPChara::Update() {
     }
 }
 
+/* Draws each castle character in view on its own frame, place, turn and
+ * its kind's scale. */
 void clKPChara::Draw() {
     for (clKPCharaData *node = nodes; node != 0; node = node->next) {
         const CoursePropData *d = node->data;
