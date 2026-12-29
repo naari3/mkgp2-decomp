@@ -247,17 +247,10 @@ clCGamePC::clCGamePC() {
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(environment, lights, shadow);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, 3,
-                          0, 0);
-    car->SetPosition(&pos);
-    car->GetDriver()->EnableEffects();
-    SetPlayerCarObject(car);
+    ChallengeGame_CreateKart(car, pos, 3);
     ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
     ChallengeGame_FinishView(&scene, &hud);
-    RaceGame_BeginWithCamera(scene);
-    g_raceTimeRemaining = MiniGame_GetTimerValue();
-    PreloadEffectResources(FXSET_CUP_MR);
-    PreloadRaceEffects();
+    ChallengeGame_BeginWithEffects(scene, FXSET_CUP_MR);
     obstacles = (BiribiriObstacles *)new BLObstacles;
     goal = new ChallengeGoalLine(6249.4f, 0.0f, -8690.3f, 6249.4f, 0.0f, -8983.7f);
     RaceSound_Create();

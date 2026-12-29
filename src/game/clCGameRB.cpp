@@ -715,8 +715,7 @@ clCGameRB::clCGameRB() {
     hud->RegisterOverlay(HUD_UNUSED_17);
     hud->RegisterOverlay(HUD_UNUSED_18);
     hud->RegisterOverlay(HUD_UNUSED_14);
-    RaceGame_BeginWithCamera(scene);
-    g_raceTimeRemaining = MiniGame_GetTimerValue();
+    ChallengeGame_BeginTimed(scene);
     g_totalLaps = 1;
     PreloadRaceEffects();
     PreloadItemResources(ITEM_BANANA);

@@ -290,8 +290,7 @@ clCGameDN::clCGameDN() {
     car =
         new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 1, 7, 0, 0);
     car->SetPosition(&pos);
-    car->GetDriver()->EnableEffects();
-    car->GetDriver()->SetLocalPlayer();
+    ChallengeGame_MakeLocalKart(car);
     car->GetDriver()->EquipItem(ITEM_DASH_KINOKO);
     itemSlot = new ItemSelectChildSprite(0);
     itemSlot->SetItem(ITEM_DASH_KINOKO, 0);
@@ -304,8 +303,7 @@ clCGameDN::clCGameDN() {
     lines[1] = new GoalLine(&sGoalLine1);
     lines[2] = new GoalLine(&sGoalLine2);
     ChallengeGame_FinishView(&scene, &hud);
-    RaceGame_BeginWithCamera(scene);
-    g_raceTimeRemaining = MiniGame_GetTimerValue();
+    ChallengeGame_BeginTimed(scene);
     last.x = last.y = last.z = 0.0f;
     PreloadEffectResources(FXSET_CUP_MR);
     PreloadRaceEffects();
