@@ -14917,6 +14917,11 @@ in the next line (90 gone, 97 needed). Run a rule again on a file after
 rewriting it: one clean-up often frees another. `(a < b) ? 1 : 0` and
 `if (a < b) return 1; return 0;` never match as `a < b`: the original wrote
 them out.
+A constant that is a digit off is usually a product: 0.017453289 is
+`DEG_TO_RAD(1)`, 0.010471974 `DEG_TO_RAD(0.6f)`, 0.2617993298918009
+`DEG_TO_RAD(15.0)`, 0.006283186 `0.001f * MTXDegToRad(360.0f)`, 1.8199999
+`0.7f * 2.6f`. Still open, because several products fit: 1.3000001, 1.8000001,
+0.060000002, 0.015000001, 0.42000002, 0.59999996, 0.78999996.
 Not solved: clRsCard (noauto). With `-inline deferred` alone four calls of the
 target are expanded (12-29, tools/inltrace.py): DrawError (29 statements, two
 short of staying a call), Select (23, estimate 210), the clRsCard constructor
