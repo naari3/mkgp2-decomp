@@ -14929,6 +14929,9 @@ arguments may match only when all of them are calls (clCSSceneAttract, nine).
 Refused: EggItem's 3.0 to 3.2, Item_Kumo's 1.0 to 1.4, clEnemyRunInterface's
 0.1 to 0.7, csAnim's position, and the local lerps of clCSPartsConquer,
 clCSPartsMsgWindow, clEnemyHitPosture and Item_WaraiBukuro.
+Outside the effects and items `x += step; if (x > limit) x = limit;` is not
+`Float_StepUp` (18 places refused: that one tests `limit < x`), so those files
+wrote it out.
 Not solved: clRsCard (noauto). With `-inline deferred` alone four calls of the
 target are expanded (12-29, tools/inltrace.py): DrawError (29 statements, two
 short of staying a call), Select (23, estimate 210), the clRsCard constructor

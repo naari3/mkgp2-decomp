@@ -67,6 +67,7 @@ class clACamera;
 #include "game/RaceShadow.h"
 #include "game/HideJointInline.h"
 #include "game/Lerp.h"
+#include "game/FloatStep.h"
 
 /* AttractStep::kind, by the names in g_attractKindNames (whose missing comma
  * joins PLAYDEMO and SALES2, so that every name after them is one off). */
@@ -3701,10 +3702,7 @@ void clCSPartsRogo2::Update() {
         break;
     case ROGO_FADE_OUT:
         if (timer > 180) {
-            alpha -= 1.0f / 60.0f;
-            if (alpha < 0.0f) {
-                alpha = 0.0f;
-            }
+            Float_StepDown(&alpha, 1.0f / 60.0f, 0.0f);
         }
         break;
     }

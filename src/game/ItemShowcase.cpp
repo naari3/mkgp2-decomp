@@ -22,6 +22,7 @@
 #include "game/csAnim.h"
 #include "game/CourseTables.h"
 #include "game/ItemPoseInline.h"
+#include "game/FloatStep.h"
 
 struct ShowAnimCommand {
     int op, frames;
@@ -132,14 +133,8 @@ bool ItemShowcase::Update() {
     timer--;
     if (timer < 20.0f) {
         anim->ResetTrack(-1);
-        glow -= 0.05f;
-        if (glow < 0.0f) {
-            glow = 0.0f;
-        }
-        alpha -= 0.05f;
-        if (alpha < 0.0f) {
-            alpha = 0.0f;
-        }
+        Float_StepDown(&glow, 0.05f, 0.0f);
+        Float_StepDown(&alpha, 0.05f, 0.0f);
     } else {
         glow += 0.05f;
         if (1.0f < glow) {

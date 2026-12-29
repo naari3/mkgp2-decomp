@@ -29,6 +29,7 @@
 #include "game/types/PCCourseCamEntry.h"
 #include "game/types/Mtx34Orthonormalize.h"
 #include "game/Lerp.h"
+#include "game/FloatStep.h"
 
 /* .rodata 0x802EE320..0x802EE50B. The chase camera per character and kart
  * type row: two offsets, the near distance and how much farther the far
@@ -345,10 +346,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
 
     if (lineCam != 0) {
         if (introFade > 0.0f) {
-            introFade -= 1.0f / 360.0f;
-            if (introFade < 0.0f) {
-                introFade = 0.0f;
-            }
+            Float_StepDown(&introFade, 1.0f / 360.0f, 0.0f);
             int t = (int)(360.0f - 360.0f * introFade);
             int idx = (int)((float)t / 120.0f);
             if (idx < 0) {
@@ -366,10 +364,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             Vec3_Copy(&at, &g_pcCourseCams[courseCam].seg[idx].c);
             lineCam->SetInterest(&at);
             if (rem < 20) {
-                courseCamWeight -= 0.05f;
-                if (courseCamWeight < 0.0f) {
-                    courseCamWeight = 0.0f;
-                }
+                Float_StepDown(&courseCamWeight, 0.05f, 0.0f);
                 teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
             } else if (100.0f < (float)rem) {
                 courseCamWeight += 0.05f;
@@ -486,10 +481,7 @@ float clPlayCamera::FadedDistance(float lo, float hi) {
     if (fadeMode == 0) {
         hi = lo;
     } else {
-        fade -= fadeStep;
-        if (fade < 0.0f) {
-            fade = 0.0f;
-        }
+        Float_StepDown(&fade, fadeStep, 0.0f);
         if (fadeMode == 1) {
             v = 1.0f - sinf(DEG_TO_RAD_D(PlayCam_FadeAngle(fade)));
             if (fade <= 0.0f) {
