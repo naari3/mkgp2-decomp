@@ -9,6 +9,8 @@
  * stand in the order of the line numbers their prints pass (498, 728, 902).
  *
  * The including unit includes game/clNormal3D.h first. */
+#include "sysdolphin/baselib/jobj.h"
+#include "game/clNormal3D.h"
 #include "game/Debug.h"
 #include "game/DegToRad.h"
 #include "game/LUT_Trig.h"

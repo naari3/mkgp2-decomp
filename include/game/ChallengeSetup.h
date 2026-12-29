@@ -1,6 +1,11 @@
 #ifndef GAME_CHALLENGESETUP_H
 #define GAME_CHALLENGESETUP_H
 
+#include "sound/SoundChannels.h"
+#include "game/TransitionEffect.h"
+#include "game/SceneDrawList.h"
+#include "game/clRom.h"
+#include "game/clDrawManager.h"
 #include "game/HsdRefInline.h"
 #include "game/HudManager.h"
 #include "game/clGame.h"
@@ -8,6 +13,7 @@
 #include "game/RaceSelection.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/clGameMain.h"
+#include "game/types/RaceContextArray.h"
 #include "game/types/clCamera.h"
 #include "game/types/clShadow.h"
 #include "game/CourseEnvironment.h"

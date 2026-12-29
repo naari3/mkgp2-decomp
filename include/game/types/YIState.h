@@ -1,6 +1,10 @@
 #ifndef GAME_TYPES_YISTATE_H
 #define GAME_TYPES_YISTATE_H
 
+#include "game/types/clCamera.h"
+#include "game/clGame.h"
+#include "dolphin/mtx.h"
+#include "game/RaceSound.h"
 #include "game/SoundIds.h"
 
 /* The Yoshi cup courses' ambient sounds (clMapEffectYI): one before the

@@ -15995,3 +15995,13 @@ points by value and differs). Refused: `SetTransform(position, rotation, scale)`
 in 35 forms with by-value and by-reference getters, the race clock's count
 down as a function that returns whether it ran out, the clock digits of
 Draw2D_Time*, and the tambourine steps of KartItem.cpp.
+
+## Headers that compile on their own (12-29 15:11Z)
+
+`python3 -I tools/helpers/header_alone.py [REGEX]` compiles every header of
+`include/game` by itself (10 s) and names the ones that need something
+included first. A new shared header should not appear in it: include what its
+inline functions use rather than asking each unit to declare it. The notes
+"declared by each unit because the declarations differ" in `RaceGameSetup.h`
+and `RaceGameTeardown.h` were out of date; the units use the owner's headers
+now, so those two include them.

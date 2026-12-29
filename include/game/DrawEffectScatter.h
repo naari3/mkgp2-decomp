@@ -2,6 +2,7 @@
 #define GAME_DRAWEFFECTSCATTER_H
 /* The direction a piece of a burst (smoke, drops, ink, sparks) flies in. */
 
+#include "game/DegToRad.h"
 #include "game/types/DrawEffect.h"
 
 /* Tilt the piece's velocity by `low`..`high` degrees and turn it any way

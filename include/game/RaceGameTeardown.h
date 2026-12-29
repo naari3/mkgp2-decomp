@@ -2,12 +2,15 @@
 #define GAME_RACEGAMETEARDOWN_H
 
 /* The teardown the race and challenge game scenes (clCGame*) repeat. In
- * its own header so that only its users carry it.
- *
- * The functions these call are declared by each unit before it includes
- * this header (their declarations differ between units, int or void
- * returns, unsigned char or int arguments, and do not overload). */
+ * its own header so that only its users carry it. */
 
+#include "game/SceneDrawList.h"
+#include "game/clGame.h"
+#include "game/types/RaceContextArray.h"
+#include "game/ClRomTable_PurgeAll.h"
+#include "game/clRom.h"
+#include "game/DrawEffectPool.h"
+#include "game/ItemObjectManager.h"
 #include "game/clItemBoxManager.h"
 #include "game/types/clScreenEffect.h"
 

@@ -5,6 +5,9 @@
  * and the attract scene's demo race) share in their frame. In their own
  * header so that only their users carry the inlines. */
 
+#include "game/RaceSound.h"
+#include "game/clGameMain.h"
+#include "game/RaceClock.h"
 #include "game/JyugemuFlag.h"
 #include "game/JyugemuReverseFlag.h"
 #include "game/types/FinalLapBanner.h"

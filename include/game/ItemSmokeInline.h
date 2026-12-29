@@ -1,6 +1,7 @@
 #ifndef GAME_ITEMSMOKEINLINE_H
 #define GAME_ITEMSMOKEINLINE_H
 
+#include "game/DrawEffectPool.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/DrawEffectHitFx.h"
