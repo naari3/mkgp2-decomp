@@ -38,6 +38,11 @@ unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2 = 0);
 /* One sprite pool entry (g_SpriteHandlePool; SpriteHandle.cpp draws and
  * sets them up). */
 typedef struct SpriteHandle SpriteHandle;
+enum SpriteFlip {
+    SPRITE_FLIP_X = 1,
+    SPRITE_FLIP_Y = 2
+};
+
 struct SpriteHandle {
     /* 0x000 */ signed char active;
     /* 0x004 */ int type;
@@ -52,20 +57,20 @@ struct SpriteHandle {
     /* 0x024 */ signed char tevMode;
     /* 0x025 */ unsigned char depthTest; /* ResCtrl::depthTest */
     /* 0x026 */ unsigned char centered;  /* ResCtrl::centered */
-    /* 0x028 */ float x;      /* position (ResCtrl 0x14) */
+    /* 0x028 */ float x;      /* position (ResCtrl::x) */
     /* 0x02C */ float y;
     /* 0x030 */ float z;
     /* 0x034 */ float rot;
     /* 0x038 */ float texW;
     /* 0x03C */ float texH;
-    /* 0x040 */ float scaleX;  /* ResCtrl 0x2C */
+    /* 0x040 */ float scaleX;  /* ResCtrl::scaleX */
     /* 0x044 */ float scaleY;
-    /* 0x048 */ signed char uvFlip;
+    /* 0x048 */ signed char uvFlip;  /* enum SpriteFlip, from the signs of the scale */
     /* 0x049 */ unsigned char hasUV;
     /* 0x04C */ float uv[6];
     /* 0x064 */ unsigned int color[4];
-    /* 0x074 */ unsigned char flip;
-    /* 0x078 */ int blendType;
+    /* 0x074 */ unsigned char flip;  /* enum SpriteFlip, ResCtrl::flipX / flipY */
+    /* 0x078 */ int blendType;  /* GXBlendMode */
     /* 0x07C */ int blendSrc;
     /* 0x080 */ int blendDst;
     /* 0x084 */ int blendOp;

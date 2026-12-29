@@ -306,10 +306,10 @@ void SpriteHandle::UpdateCorners() {
     signed char anchor = ResourceTable_GetAnchor(resId);
     uvFlip = 0;
     if (scaleX < 0.0f) {
-        uvFlip |= 1;
+        uvFlip |= SPRITE_FLIP_X;
     }
     if (scaleY < 0.0f) {
-        uvFlip |= 2;
+        uvFlip |= SPRITE_FLIP_Y;
     }
     float w = texW * (float)__fabs(scaleX) * sx;
     float h = texH * (float)__fabs(scaleY) * sy;
@@ -490,12 +490,12 @@ static inline void ScaleTexUV(float *uv, const float &perU, const float &perV, c
     uv[3] = perV * (height - 1.0f) + uv[1];
 }
 
-/* Mirrors a texture rectangle by the flip bits. */
+/* Mirrors a texture rectangle by the flip bits (enum SpriteFlip). */
 static inline void FlipTexUV(float *uv, const unsigned char &flip) {
-    if (flip & 1) {
+    if (flip & SPRITE_FLIP_X) {
         Swap(uv[0], uv[2]);
     }
-    if (flip & 2) {
+    if (flip & SPRITE_FLIP_Y) {
         Swap(uv[1], uv[3]);
     }
 }
@@ -581,10 +581,10 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     }
     h->flip = 0;
     if (flipX) {
-        h->flip |= 1;
+        h->flip |= SPRITE_FLIP_X;
     }
     if (flipY) {
-        h->flip |= 2;
+        h->flip |= SPRITE_FLIP_Y;
     }
     h->hasUV = 0;
     h->uv[0] = 1.0f;
@@ -593,12 +593,12 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     }
     h->uv[4] = 1.0f;
     h->uv[5] = 0.0f;
-    if (blendMode == 1) {
-        h->blendType = 1;
+    if (blendMode == GX_BM_BLEND) {
+        h->blendType = GX_BM_BLEND;
         h->blendSrc = blendSrc;
         h->blendDst = blendDst;
     } else {
-        h->blendType = 2;
+        h->blendType = GX_BM_LOGIC;
         h->blendOp = blendOp;
     }
     h->UpdateCorners();
@@ -973,7 +973,7 @@ void SpriteHandle_Begin2D(unsigned char depthTest) {
     GXSetCurrentMtx(GX_PNMTX0);
     GXSetAlphaCompare(GX_GREATER, 0, GX_AOP_OR, GX_GREATER, 0);
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-    g_spriteCachedTevMode = 5;
+    g_spriteCachedTevMode = RESCTRL_TEV_ADD + 1; /* none: the first sprite sets its own */
     for (int i = 0; i < 15; i++) {
         g_spriteCachedTexSlots[i] = 0;
     }
