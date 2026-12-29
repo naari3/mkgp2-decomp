@@ -54,7 +54,7 @@ inline void clACamera::SetSceneFrame(float frame) {
     DemoScene_SeekCamera(this, frame);
 }
 
-/* One frame: the map, camera and blossoms at frame `time`, the kart on the
+/* One frame: the map, camera and blossoms at frame `frame`, the kart on the
  * joint with the hand pose due at this frame. Returns 15 after 270 frames
  * or when INPUT_CANCEL skips the demo, -2 otherwise. */
 int clCGameDemoWC::Update() {
@@ -108,7 +108,7 @@ void clCGameDemoWC::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
         normal->RenderJObjTree(7);
-        driver->RenderTimed(0, 1);
+        driver->RenderTimed(KART_RENDER_ALL, 1);
         blossom->Draw();
         Scene_DrawItemsAndFlush();
         DemoScene_DrawFade(&scene, frame, 270.0f);

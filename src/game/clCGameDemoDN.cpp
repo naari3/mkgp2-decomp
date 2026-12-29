@@ -153,7 +153,7 @@ void clCGameDemoDN::Draw() {
         for (clMapEffectParts **o = objs.begin(); o != objs.end(); o++) {
             (*o)->Draw();
         }
-        driver->RenderTimed(0, 1);
+        driver->RenderTimed(KART_RENDER_ALL, 1);
         Scene_DrawItemsAndFlush();
         DemoScene_DrawFade(&scene, time, 270.0f);
         scene->Render();

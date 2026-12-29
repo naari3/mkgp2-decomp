@@ -153,7 +153,7 @@ void clCGameDemoYI::Draw() {
         Cull_BeginFrame(scene->GetViewMatrix_Cached(), &frustum);
         SceneFog_Apply();
         normal->RenderJObjTree(7);
-        driver->RenderTimed(0, 1);
+        driver->RenderTimed(KART_RENDER_ALL, 1);
         CoinRows_DrawTimed();
         Scene_DrawItemsAndFlush();
         DemoScene_DrawFade(&scene, time, 300.0f);

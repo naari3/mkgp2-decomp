@@ -106,7 +106,7 @@ unsigned char PcbListener::PollOpen() {
     if (socket >= 0) {
         return 1;
     }
-    int result = acSocket(AC_AF_INET, 1, 0);
+    int result = acSocket(AC_AF_INET, AC_SOCK_STREAM, 0);
     socket = result;
     if (result < 0) {
         TCPConn_LogError(socket, 0, "open");

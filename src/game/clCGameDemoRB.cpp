@@ -23,10 +23,10 @@
 extern "C" {
 extern const char *g_roboMarioBFile;
 extern const char *g_roboMarioWFile;
-extern const char *g_challengeMapFile;
+extern const char *g_challengeMapRLFile;
 extern const char *g_challengeDemoRLPlayerJoint;
 
-const char *g_challengeMapFile = "RL_challenge_map.dat";
+const char *g_challengeMapRLFile = "RL_challenge_map.dat";
 const char *g_challengeDemoRLPlayerJoint = "RL_demo_plyer_set_joint";
 const char *g_roboMarioBFile = "robo_mario_b.dat";
 const char *g_roboMarioWFile = "robo_mario_w.dat";
@@ -46,9 +46,9 @@ clCGameDemoRB::clCGameDemoRB() {
     PSMTXIdentity(matrix);
     joint = 0;
     DemoScene_InitManagers();
-    scene = new clACamera(g_challengeMapFile, -1.0f, 0.0f);
+    scene = new clACamera(g_challengeMapRLFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(g_challengeMapFile, 0);
+    normal = new clNormal3D(g_challengeMapRLFile, 0);
     normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);

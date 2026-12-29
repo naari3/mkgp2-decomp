@@ -41,6 +41,8 @@
 #include "game/BootDispatcher.h"
 #include "game/types/size_t.h"
 
+/* The banner shows for 150 frames; then Lakitu's reverse sign may show
+ * again. */
 inline void FinalLapBanner::AdvanceTimer() {
     timer += 1.0f;
     if (timer >= 150.0f) {
@@ -65,9 +67,8 @@ inline void clNormal3D::SetRotationY(float v) {
     HSD_JObjSetRotationY(GetRootJObj(), v);
 }
 
-/* Builds the final-lap banner
- * model (Japanese or overseas variant) used by FinalLapBanner and places
- * its root JObj. */
+/* Loads the final-lap banner model (the Japanese or the overseas one) at
+ * 0.8 scale, for the kart `drv`. */
 FinalLapBanner::FinalLapBanner(KartDriver *drv)
 {
     obj = 0;
@@ -81,8 +82,8 @@ FinalLapBanner::FinalLapBanner(KartDriver *drv)
         return;
     }
     obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 150.0f);
-    Vec pos = { 0.8f, 0.8f, 0.8f };
-    HSD_JObjSetScale(obj->GetRootJObj(), &pos);
+    Vec scale = { 0.8f, 0.8f, 0.8f };
+    HSD_JObjSetScale(obj->GetRootJObj(), &scale);
     driver = drv; /* the constructor takes a void * (__ct__14FinalLapBannerFPv) */
 }
 

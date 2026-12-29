@@ -23,6 +23,7 @@ public:
     virtual void PlayHitSE(KartDriver *victim, int kind);
     /* slot 2: this kart ran into `other`. */
     virtual unsigned char Collide(KartDriver *other);
+    /* slot 3: never overridden or called; returns 0. */
     virtual int Method3();
     /* slot 4: drop the held item; the result is the item state. */
     virtual int CancelItem() = 0;
