@@ -21,11 +21,11 @@ struct clNormal3D;
 #include "game/types/clNormal3D.h"
 #include "game/types/clMapAnimManager.h"
 #include "game/types/Vec.h"
+#include "game/GameIds.h"
+#include "game/JObjInline.h"
 extern "C" {
 
 
-#include "game/GameIds.h"
-#include "game/JObjInline.h"
 #include "game/JObjEvalInline.h"
 }
 
@@ -449,28 +449,28 @@ static CourseObject g_courseObjects_vs[] = {
 };
 
 #include "game/types/clPlaneHitManager.h"
-extern "C" {
 #include "game/types/operator_new.h"
 #include "game/PathManager_UpdateAllPrivate.h"
-#include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
 #include "game/clGame.h"
 #include "game/TransparentDraw.h"
 #include "game/SceneDrawList.h"
 #include "game/clPlaneHitManager.h"
-void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
-#include "libc/string.h"
 #include "game/Terrain.h"
-struct FaceSourceGroup;
 #include "game/clRom.h"
-clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect.cpp has no header of its own */
 #include "game/Cull_SphereInFrustum.h"
 #include "game/os_time.h"
 #include "game/Debug.h"
 #include "game/ShadowTree.h"
-struct WarpDashMgr;
 #include "game/WarpDashMgr.h"
 #include "game/ShadowAreaMgr.h"
+extern "C" {
+#include "sysdolphin/baselib/jobj.h"
+void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
+#include "libc/string.h"
+struct FaceSourceGroup;
+clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect.cpp has no header of its own */
+struct WarpDashMgr;
 extern FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.cpp */
 extern int g_bboxNodeCount, g_bboxEntryCount;
 }

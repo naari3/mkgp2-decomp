@@ -16,6 +16,8 @@
 #include "game/clRom.h"
 #include "sysdolphin/baselib/archive.h"
 #include <dolphin/gx/GXManage.h>
+#include "game/types/MtxTypes.h"
+#include "game/types/mtx_fns.h"
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
@@ -30,10 +32,8 @@ void MJObj_SetColorRGBA_Float(struct MJObj *self, float r, float g, float b, flo
  * the same layouts as Vec and Quat. */
 void EulerToQuat(Vec *, Quat *);
 
-#include "game/types/MtxTypes.h"
 
 #include "sysdolphin/baselib/tobj.h"
-#include "game/types/mtx_fns.h"
 
 #include "game/JObjNav.h"
 #include "game/DObjNav.h"
@@ -46,20 +46,18 @@ extern float PSQUATDotProduct(const Quat *p, const Quat *q);
 extern void C_QUATLerp(const Quat *p, const Quat *q, Quat *r, float t);
 
 typedef void (*AnimCallback)(void);
-extern "C" {
 #include "game/types/operator_new.h"
-}
 }
 
 /* jobj.c's joint search; jobj.h does not declare it. Declared with the
  * untyped pointers this file passes (the archive symbol and descriptor). */
 extern "C" HSD_JObj *HSD_JObjFindByJoint(void *symbol, void *root, HSD_JObj *jobj);
 
+#include "game/Debug.h"
 extern "C" {
 /* model.cpp, which has no header. */
 extern void clModelM_Construct(AnimRow*, HSD_JObj**, HSD_JObj**);
 extern int lGetJObjList(HSD_JObj *, HSD_JObj**, int);
-#include "game/Debug.h"
 }
 
 void clNormal3D::ReleaseAnimResource()

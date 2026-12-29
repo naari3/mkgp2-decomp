@@ -9,22 +9,22 @@
 #include "game/types/HSD_JObj.h"
 #include "game/types/math_fns.h"
 #include "game/types/SpecialFaceSource.h"
-extern "C" {
 #include "game/types/GXColor.h"
 #include "game/types/WGPipe.h"
 #include "game/types/Vec.h"
 #include "game/types/HSD_MObj.h"
-#include "sysdolphin/baselib/jobj.h"
-#include "sysdolphin/baselib/dobj.h"
 #include "game/types/MObjView.h"
 #include "game/types/MObjClassView.h"
 #include "game/types/HSD_TObj.h"
 #include "game/types/gx_data.h"
 #include "game/types/VtxDesc.h"
-#include <dolphin/gx/GXEnum.h>
 #include "game/types/VtxAttrEntry.h"
-#include "game/DListBoundsPrivate.h"
 #include "game/types/size_t.h"
+extern "C" {
+#include "sysdolphin/baselib/jobj.h"
+#include "sysdolphin/baselib/dobj.h"
+#include <dolphin/gx/GXEnum.h>
+#include "game/DListBoundsPrivate.h"
 #include <game/dlistutil_extract_private.h>
 
 

@@ -12,14 +12,14 @@
 #include "game/types/operator_new.h"
 #include "game/CardSaveData_Parser.h"
 #include "libc/string.h"
-extern "C" {
-#include "game/CardSaveParserPrivate.h"
-#include "game/CardChecksumPoolPrivate.h"
 #include "game/types/BitpackEntry.h"
 #include "game/BootDispatcher.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/clGame.h"
 #include "game/ItemAlias.h"
+extern "C" {
+#include "game/CardSaveParserPrivate.h"
+#include "game/CardChecksumPoolPrivate.h"
 #include "util/bitpack.h"
 
 /* .data: the item list of each item variant (ResolveOwnedAlias reads them), and

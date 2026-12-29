@@ -1,17 +1,17 @@
 /* Sprite (0x8019F5BC..0x801A0BE0): the 2D animated sprite played from the
  * sprite animation files (sprite/SpriteAnimData.cpp loads them and draws
  * their resources). */
-extern "C" {
 #include "game/sprite/Sprite.h"
 #include "game/types/Matrix44.h"
 #include "game/types/math_fns.h"
 #include "game/types/SpriteAnimData.h"
 #include "game/types/SpriteAnim.h"
-#include "game/SpriteAnimTraversal_private.h"
 #include "game/types/Remap.h"
-/* the int views of SpriteHandle.h that this file's calls show */
 #include "game/SpriteHandle.h"
 #include "game/types/BackupData.h"
+extern "C" {
+#include "game/SpriteAnimTraversal_private.h"
+/* the int views of SpriteHandle.h that this file's calls show */
 
 /* Sprite animation file names (.rodata 0x8037DDE0..0x803810A4) and the
  * table that maps animation ids to them (.data from 0x80496428). */

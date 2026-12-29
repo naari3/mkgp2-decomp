@@ -1,21 +1,21 @@
 /* PathManager: the path manager of a race (cursor at 0, eight participants),
  * 0x8003B314..0x8003D2FC. */
-extern "C" {
 #include "game/types/RaceContextSlot.h"
 #include "game/PathManager.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
-#include "game/PathManager_UpdateAllPrivate.h"
 #include "game/types/PathCursor.h"
 #include "game/types/PathEntry.h"
 #include "game/types/PathManager.h"
+#include "game/PathCursor.h"
+#include "game/KartItem.h"
+extern "C" {
+#include "game/PathManager_UpdateAllPrivate.h"
 
 /* Set by SceneFlow while the attract demo runs (.sbss 0x806D1048). */
 unsigned char g_playDemoActive;
 
-#include "game/PathCursor.h"
 
-#include "game/KartItem.h"
 
 static int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int to) {
     return cursor.FindBestAhead(start, from, to, *e->px, *e->py, *e->pz, &e->distance);
