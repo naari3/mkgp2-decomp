@@ -10,6 +10,7 @@
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/Rumble.h"
 #include "game/PlayerData.h"
 
@@ -545,21 +546,11 @@ int clFlowRound::Update() {
     if (flag != 0) {
         flag->Update();
     }
-    if (arrowLeft != 0) {
-        arrowLeft->AdvanceAnim(0.0165f);
-    }
-    if (arrowRight != 0) {
-        arrowRight->AdvanceAnim(0.0165f);
-    }
-    if (guide != 0) {
-        guide->AdvanceAnim(0.0165f);
-    }
-    if (challengeMsg != 0) {
-        challengeMsg->AdvanceAnim(0.0165f);
-    }
-    if (roundLine != 0) {
-        roundLine->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(arrowLeft);
+    AdvanceSprite(arrowRight);
+    AdvanceSprite(guide);
+    AdvanceSprite(challengeMsg);
+    AdvanceSprite(roundLine);
     for (int j = 0; j < 4; j++) {
         UpdateTile(j);
     }
@@ -584,18 +575,10 @@ void clFlowRound::Draw() {
     short cup;
     int i;
 
-    if (guide != 0) {
-        guide->Draw();
-    }
-    if (roundLine != 0) {
-        roundLine->Draw();
-    }
-    if (title != 0) {
-        title->Draw();
-    }
-    if (challengeMsg != 0) {
-        challengeMsg->Draw();
-    }
+    DrawSprite(guide);
+    DrawSprite(roundLine);
+    DrawSprite(title);
+    DrawSprite(challengeMsg);
     cupPanel.DrawOnce(5);
     modePanel.DrawOnce(5);
 
@@ -617,15 +600,15 @@ void clFlowRound::Draw() {
     SprSlot_Commit();
 
     if (round % 2 == 0 && slots[round].spr != 0) {
-        DrawTile(slots[round].spr);
+        DrawSprite(slots[round].spr);
     }
     for (i = 0; i < 4; i++) {
         if (i != round && slots[i].spr != 0) {
-            DrawTile(slots[i].spr);
+            DrawSprite(slots[i].spr);
         }
     }
     if (round % 2 == 1 && slots[round].spr != 0) {
-        DrawTile(slots[round].spr);
+        DrawSprite(slots[round].spr);
     }
     if (modeFlag != 0 && modeFlag->visible != 0) {
         modeFlag->spr->Draw();

@@ -38,6 +38,7 @@
 #include "game/clFlow.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/misc3d/Draw2D.h"
 #include <list>
@@ -2550,9 +2551,7 @@ inline void clCSPartsRanking::Release() {
 /* The title logo animation, the white bar under it, the year and the fade. */
 inline void clCSPartsTitle::Draw() {
     if (on) {
-        if (sprite != 0) {
-            sprite->Draw();
-        }
+        DrawSprite(sprite);
         if (lang != 0) {
             ResCtrl c;
             float w = kLogoSize[0];
@@ -3762,9 +3761,7 @@ void clCSPartsRogo2::Update() {
 /* The logo animation and the two caption lines at alpha. */
 void clCSPartsRogo2::Draw() {
     float a;
-    if (sprite != 0) {
-        sprite->Draw();
-    }
+    DrawSprite(sprite);
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     if (0.0f < (a = alpha)) {
@@ -3861,12 +3858,8 @@ void clCSPartsNamcam2::Update() {
         Draw2D_Sprite(6, 320.0f, 160.0f, RES_NAMCAM_CAMERA_UNAVAILABLE);
     }
     SprSlot_ClearAll();
-    if (banner != 0) {
-        banner->AdvanceAnim(0.0165f);
-    }
-    if (banner != 0) {
-        banner->Draw();
-    }
+    AdvanceSprite(banner);
+    DrawSprite(banner);
     if (ticker != 0) {
         scroll += 4.0f;
         if (640.0f + width < scroll) {
@@ -4044,9 +4037,7 @@ void clCSPartsTitle::Update() {
     if (!on) {
         on = 1;
     }
-    if (sprite != 0) {
-        sprite->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(sprite);
     int prev = coinsNeeded;
     coinsNeeded = CreditMgr_GetCoinsNeeded(0);
     if (coinsNeeded != prev) {

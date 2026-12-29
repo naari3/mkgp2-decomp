@@ -16123,6 +16123,11 @@ runs written out more than once. What decided whether a helper fits:
   `KartDriver::GetBoostFxSizeFactor`), and an inline helper that a one-line
   target function only wraps is usually that function's own body. `--own`
   tries the first; it found about 60 places on 12-29.
+- `python3 -I tools/helpers/repeated_shapes.py 5 <file regex>` lists runs that
+  repeat with other variable names. Give the inline function references
+  (`JObj *&`, `const float &`) for whatever each call site loads itself: by
+  value the same helper often misses by 10 to 1200 lines (SpriteHandle's
+  ScaleTexUV, clCGameKP's AnimateScenery).
 - A call that takes a Vec by value never moves into a helper in the item
   ticks: its copy lands elsewhere in the frame. That rules out wrappers for
   `Item_ComputeYawRelativeApproach` (33 files tried) and for the height above

@@ -9,6 +9,7 @@
 #include "game/SoundIds.h"
 #include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/MenuInputReset.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"
@@ -482,7 +483,7 @@ int clFlow::Update() {
         }
     }
     if (g_flowBannerState != FLOWBANNER_NONE) {
-        if (g_flowBgSprite) g_flowBgSprite->AdvanceAnim(0.0165f);
+        AdvanceSprite(g_flowBgSprite);
         if (g_flowBannerSprite) {
             if (g_flowBannerState == FLOWBANNER_OPENING) {
                 if (!g_flowBannerSprite->AdvanceAnim(0.0165f)) {
@@ -582,8 +583,8 @@ int clFlow::Update() {
         }
     }
     if (g_flowHintAlpha > 0.0f) {
-        if (g_flowHintSpriteA) g_flowHintSpriteA->AdvanceAnim(0.0165f);
-        if (g_flowHintSpriteB) g_flowHintSpriteB->AdvanceAnim(0.0165f);
+        AdvanceSprite(g_flowHintSpriteA);
+        AdvanceSprite(g_flowHintSpriteB);
     }
     if (g_screenFadeIn) {
         if (g_screenFadeLevel < 5) ++g_screenFadeLevel;
@@ -597,10 +598,10 @@ int clFlow::Update() {
 
 /* ==== clFlow::Draw (0x801B8BD8) ==== */
 void clFlow::Draw() {
-    if (g_flowBgSprite) g_flowBgSprite->Draw();
-    if (g_flowBannerSprite) g_flowBannerSprite->Draw();
-    if (g_flowGuideSprite) g_flowGuideSprite->Draw();
-    if (g_flowCaptionSprite) g_flowCaptionSprite->Draw();
+    DrawSprite(g_flowBgSprite);
+    DrawSprite(g_flowBannerSprite);
+    DrawSprite(g_flowGuideSprite);
+    DrawSprite(g_flowCaptionSprite);
     if (child) child->Draw();
     if (g_screenFadeIn || g_screenFadeOut) {
         SprSlot_Create(2, 6, 0, 0, 0);
@@ -620,7 +621,7 @@ void clFlow::Draw() {
     }
     if (g_flowTimerRingStyle != -1 && g_flowTimerRingSprites[g_flowTimerRingStyle]) g_flowTimerRingSprites[g_flowTimerRingStyle]->Draw();
     if (g_flowTimerDigitStyle != -1 && g_flowTimerDigitSprites[g_flowTimerDigitStyle]) g_flowTimerDigitSprites[g_flowTimerDigitStyle]->Draw();
-    if (g_flowCoinSprite) g_flowCoinSprite->Draw();
+    DrawSprite(g_flowCoinSprite);
     if (g_flowHintAlpha > 0.0f) {
         if (g_flowHintSpriteA) {
             g_flowHintSpriteA->alpha = g_flowHintAlpha;

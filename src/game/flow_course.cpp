@@ -13,6 +13,7 @@
 #include "game/GameIds.h"
 #include "game/types/CourseSelectEntry.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/Rumble.h"
 #include <stddef.h>
 #include "game/PlayerData.h"
@@ -226,6 +227,12 @@ inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
 
 static inline int FadeAlpha(int timer) {
     return (int)(255.0f * ((float)timer / 5.0f));
+}
+/* Puts a sprite, if there is one, at x on a page scrolled by scroll. */
+static inline void ScrollSprite(Sprite *&sprite, float x, const float &scroll) {
+    if (sprite) {
+        sprite->x = x + scroll;
+    }
 }
 static inline int FadeOutAlpha(int timer) {
     return (int)(255.0f * (1.0f - (float)timer / 5.0f));
@@ -685,12 +692,8 @@ int clFlowCourse::Update() {
                 }
             }
         }
-        if (leftFrame) {
-            leftFrame->x = 310.0f + scrollX;
-        }
-        if (rightFrame) {
-            rightFrame->x = 960.0f + scrollX;
-        }
+        ScrollSprite(leftFrame, 310.0f, scrollX);
+        ScrollSprite(rightFrame, 960.0f, scrollX);
         if (timer >= 20) {
             state = STATE_SELECT;
             UpdateArrows(courseArrows);
@@ -709,12 +712,8 @@ int clFlowCourse::Update() {
                 }
             }
         }
-        if (leftFrame) {
-            leftFrame->x = 310.0f + scrollX;
-        }
-        if (rightFrame) {
-            rightFrame->x = 960.0f + scrollX;
-        }
+        ScrollSprite(leftFrame, 310.0f, scrollX);
+        ScrollSprite(rightFrame, 960.0f, scrollX);
         if (timer >= 20) {
             state = STATE_SELECT;
             UpdateArrows(courseArrows);
@@ -749,15 +748,9 @@ int clFlowCourse::Update() {
         pageHintB->AdvanceAnim(0.0165f);
         pageHintB->x = 704.0f + scrollX;
     }
-    if (leftFrame) {
-        leftFrame->AdvanceAnim(0.0165f);
-    }
-    if (rightFrame) {
-        rightFrame->AdvanceAnim(0.0165f);
-    }
-    if (map) {
-        map->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(leftFrame);
+    AdvanceSprite(rightFrame);
+    AdvanceSprite(map);
     CoursePulse *p = this->pulse;
     if (p && p->active) {
         if (p->timer <= 8) {
@@ -769,12 +762,8 @@ int clFlowCourse::Update() {
         }
         p->sprite->AdvanceAnim(0.0165f);
     }
-    if (prevArrow) {
-        prevArrow->AdvanceAnim(0.0165f);
-    }
-    if (nextArrow) {
-        nextArrow->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(prevArrow);
+    AdvanceSprite(nextArrow);
     for (int i = 0; i < 18; i++) {
         AdvanceRow(i);
     }
@@ -830,30 +819,14 @@ void clFlowCourse::Draw() {
     int i;
     int j;
 
-    if (left != 0) {
-        left->Draw();
-    }
-    if (right != 0) {
-        right->Draw();
-    }
-    if (cupName != 0) {
-        cupName->Draw();
-    }
-    if (pageHintA != 0) {
-        pageHintA->Draw();
-    }
-    if (pageHintB != 0) {
-        pageHintB->Draw();
-    }
-    if (map != 0) {
-        map->Draw();
-    }
-    if (leftFrame != 0) {
-        leftFrame->Draw();
-    }
-    if (rightFrame != 0) {
-        rightFrame->Draw();
-    }
+    DrawSprite(left);
+    DrawSprite(right);
+    DrawSprite(cupName);
+    DrawSprite(pageHintA);
+    DrawSprite(pageHintB);
+    DrawSprite(map);
+    DrawSprite(leftFrame);
+    DrawSprite(rightFrame);
     preview.DrawOnce(5);
     if (pulse != 0 && pulse->active) {
         pulse->sprite->Draw();
@@ -863,9 +836,7 @@ void clFlowCourse::Draw() {
             slots[i].sprite->Draw();
         }
     }
-    if (slots[selection].sprite != 0) {
-        slots[selection].sprite->Draw();
-    }
+    DrawSprite(slots[selection].sprite);
     if (prevArrow != 0 && prevArrowShown) {
         prevArrow->Draw();
     }

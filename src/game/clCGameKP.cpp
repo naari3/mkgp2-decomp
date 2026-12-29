@@ -1066,6 +1066,27 @@ inline void BossKoopa::UpdateAnim() {
     fireball->Update();
 }
 
+/* Adds step to an angle below a full turn. */
+static inline void Turn(float &angle, float step) {
+    angle += step;
+    if (angle >= DEG_TO_RAD(360.0f)) {
+        angle -= DEG_TO_RAD(360.0f);
+    }
+}
+
+/* The course's moving scenery for one frame: the lava's three textures flow
+ * and the sky and its clouds turn at their own speeds. */
+static inline void AnimateScenery(HSD_JObj *&lavaA, HSD_JObj *&lavaB, HSD_JObj *&lavaC, HSD_JObj *&sky, float &skyAngle,
+                                  HSD_JObj *&clouds, float &cloudAngle) {
+    JObjTree_TranslateTObjs(lavaA, 0.0f, 0.002f);
+    JObjTree_TranslateTObjs(lavaB, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs(lavaC, 0.0f, -0.002f);
+    Turn(skyAngle, DEG_TO_RAD(1.0f) / 20.0f);
+    Turn(cloudAngle, DEG_TO_RAD(1.0f) / 30.0f);
+    HSD_JObjSetRotationY(sky, skyAngle);
+    HSD_JObjSetRotationY(clouds, cloudAngle);
+}
+
 /* The defeat demo after a win, 270 frames: Bowser's defeat sound at 180
  * (not when the player is Bowser), the scene, body, hand and effect
  * animations at the frame, the lava scrolling and the sky turning as in
@@ -1092,19 +1113,7 @@ inline void DefeatDemo::Update() {
     hand->Exec();
     effect->SetAnimFrame(frame);
     effect->Exec();
-    JObjTree_TranslateTObjs(spinA, 0.0f, 0.002f);
-    JObjTree_TranslateTObjs(spinB, 0.0f, -0.002f);
-    JObjTree_TranslateTObjs(spinC, 0.0f, -0.002f);
-    wheelAngleA += DEG_TO_RAD(1.0f) / 20.0f;
-    if (wheelAngleA >= DEG_TO_RAD(360.0f)) {
-        wheelAngleA -= DEG_TO_RAD(360.0f);
-    }
-    wheelAngleB += DEG_TO_RAD(1.0f) / 30.0f;
-    if (wheelAngleB >= DEG_TO_RAD(360.0f)) {
-        wheelAngleB -= DEG_TO_RAD(360.0f);
-    }
-    HSD_JObjSetRotationY(wheelA, wheelAngleA);
-    HSD_JObjSetRotationY(wheelB, wheelAngleB);
+    AnimateScenery(spinA, spinB, spinC, wheelA, wheelAngleA, wheelB, wheelAngleB);
     if (frame < 192.0f || frame > 230.0f) {
         HSD_JObjSetFlagsAll(flash, JOBJ_HIDDEN);
     } else {
@@ -1409,19 +1418,7 @@ int clCGameKP::Update() {
     particles->Update();
     debris->Update();
     demoVfx->Update();
-    JObjTree_TranslateTObjs(lavaJointA, 0.0f, 0.002f);
-    JObjTree_TranslateTObjs(lavaJointB, 0.0f, -0.002f);
-    JObjTree_TranslateTObjs(lavaJointC, 0.0f, -0.002f);
-    skydomeAngle += DEG_TO_RAD(1.0f) / 20.0f;
-    if (skydomeAngle >= DEG_TO_RAD(360.0f)) {
-        skydomeAngle -= DEG_TO_RAD(360.0f);
-    }
-    skycloudAngle += DEG_TO_RAD(1.0f) / 30.0f;
-    if (skycloudAngle >= DEG_TO_RAD(360.0f)) {
-        skycloudAngle -= DEG_TO_RAD(360.0f);
-    }
-    HSD_JObjSetRotationY(skydome, skydomeAngle);
-    HSD_JObjSetRotationY(skycloud, skycloudAngle);
+    AnimateScenery(lavaJointA, lavaJointB, lavaJointC, skydome, skydomeAngle, skycloud, skycloudAngle);
 
     if (IsRaceStarted() && demoMode == 0) {
         if (debris->AllActive()) {
