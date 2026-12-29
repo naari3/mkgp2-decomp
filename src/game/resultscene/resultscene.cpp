@@ -138,7 +138,9 @@ ResultMessageRecord g_resultMessageRecords[99] = {
 };
 #undef STAFF
 /* First sprite of the 13-frame ending picture set per cup half. */
-extern const short g_resultFrameAnimBase[4] = {7572, 7546, 7559, 0};
+extern const short g_resultFrameAnimBase[4] = {
+    RES_ENDING_50CC_01, RES_ENDING_100CC_01, RES_ENDING_150CC_01, 0
+};
 extern const int EndingIntroSpriteIds[6] = {
     SPR_ANI_RES_CLEAR_50CC, SPR_ANI_RES_CLEAR_SP50CC, SPR_ANI_RES_CLEAR_100CC,
     SPR_ANI_RES_CLEAR_SP100CC, SPR_ANI_RES_CLEAR_150CC, SPR_ANI_RES_CLEAR_SP150CC,

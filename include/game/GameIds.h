@@ -282,6 +282,10 @@ enum SceneSprite {
      * the signs) */
     RES_ENDING_URA_CUP = 0x179F,         /* "うらカップが選べるようになりました!" */
     RES_ENDING_4000_COINS = 0x17A0,      /* "マリオコインを4,000枚集めると..." */
+    /* tpl2_sp_ed_*cc_01..13.tpl: the ending's pictures of each class, 13 each. */
+    RES_ENDING_100CC_01 = 0x1D7A,
+    RES_ENDING_150CC_01 = 0x1D87,
+    RES_ENDING_50CC_01 = 0x1D94,
     RES_ENDING_FONT_A = 0x1DA1,
     RES_ENDING_FONT_DOT = 0x1DBB,
     RES_ENDING_FONT_LEFT_QUOTE = 0x1DBC, /* written < */
@@ -619,6 +623,42 @@ enum GameSprite {
     RES_SEL_PIC_WRITING_0 = 0x748,   /* the four frames of a pen writing on a card */
     RES_SEL_NEXT_ROUND_QUESTION = 0x8A9, /* "次のラウンドに挑戦しますか？" */
     RES_SEL_150CC_BAND = 0x8C5,
+    /* sp_res_course_*.tpl: pictures of the courses (g_cupSpriteResources), the
+     * number for the cup (MR, DK, WC, PC, KP, RB). */
+    RES_RESULT_COURSE_1A = 0x938,
+    RES_RESULT_COURSE_1B = 0x939,
+    RES_RESULT_COURSE_1C = 0x93A,
+    RES_RESULT_COURSE_1D = 0x93B,
+    RES_RESULT_COURSE_1E = 0x93C,
+    RES_RESULT_COURSE_1F = 0x93D,
+    RES_RESULT_COURSE_2A = 0x940,
+    RES_RESULT_COURSE_2B = 0x941,
+    RES_RESULT_COURSE_2C = 0x942,
+    RES_RESULT_COURSE_2D = 0x943,
+    RES_RESULT_COURSE_2E = 0x944,
+    RES_RESULT_COURSE_2F = 0x945,
+    RES_RESULT_COURSE_3A = 0x948,
+    RES_RESULT_COURSE_3B = 0x949,
+    RES_RESULT_COURSE_3C = 0x94A,
+    RES_RESULT_COURSE_3D = 0x94B,
+    RES_RESULT_COURSE_3E = 0x94C,
+    RES_RESULT_COURSE_3F = 0x94D,
+    RES_RESULT_COURSE_4A = 0x950,
+    RES_RESULT_COURSE_4B = 0x951,
+    RES_RESULT_COURSE_4C = 0x952,
+    RES_RESULT_COURSE_4D = 0x953,
+    RES_RESULT_COURSE_5A = 0x956,
+    RES_RESULT_COURSE_5B = 0x957,
+    RES_RESULT_COURSE_5C = 0x958,
+    RES_RESULT_COURSE_5D = 0x959,
+    RES_RESULT_COURSE_6A = 0x95C,
+    RES_RESULT_COURSE_6B = 0x95D,
+    RES_RESULT_COURSE_6C = 0x95E,
+    RES_RESULT_COURSE_6D = 0x95F,
+    RES_RESULT_COURSE_6E = 0x960,
+    RES_RESULT_COURSE_6F = 0x961,
+    RES_RESULT_COURSE_6G = 0x962,
+    RES_RESULT_COURSE_6H = 0x963,
     RES_RESULT_SPARKLE = 0x96A,
     /* Versus entry. */
     RES_VS_ENTRY_OPEN = 0x1B4C, /* "対戦エントリー受付中！" */
