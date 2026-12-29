@@ -54,9 +54,7 @@ static inline void Item_SlowAndThrowUp(ItemObject *item, float keep, float up)
  * speed cut to `keep` of what it was. */
 static inline void Item_PopUp(ItemObject *item, float keep)
 {
-    item->velocity.y = 2.0f;
-    item->velocity.x *= keep;
-    item->velocity.z *= keep;
+    Item_Bounce(item, 2.0f, keep);
 }
 
 /* Turn the item to face where it is going and take it off the track
