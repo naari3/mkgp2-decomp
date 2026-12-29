@@ -152,7 +152,7 @@ static void EnterRace(int seed) {
 /* Counts the panel's frames: the lamp lights at frame 100, and from 240 (120
  * with a button pressed) the panel starts to leave. */
 inline void clFlowTaPlease::UpdateFade() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     frames++;
     if (frames == 100) {
         SetRumbleOutput(0, 1);

@@ -146,7 +146,7 @@ int clFlowFigure::PollJoin() {
     unsigned char pressed = 0;
     if (inputDelay != 0) {
         inputDelay--;
-    } else if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
+    } else if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
         pressed = 1;
     }
     if (g_creditReadyAtTitle == 0) {

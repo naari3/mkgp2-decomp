@@ -495,7 +495,7 @@ void Effect_BossGaraga_Update(DrawEffect *self) {
 void DrawEffect::BossGaraga_FollowItem(float matrix[4][4], float phase) {
     if (this) {
         if (phase < 1.0f) {
-            if ((unsigned char)slot.resource != 0x5A) {
+            if ((unsigned char)slot.resource != FXMODEL_TRACTORBEAM_UPDOWN) {
                 slot.Release();
                 slot.BindResource(FXMODEL_TRACTORBEAM_UPDOWN);
                 slot.SetMatrixSourceEnabled(1);
@@ -503,7 +503,7 @@ void DrawEffect::BossGaraga_FollowItem(float matrix[4][4], float phase) {
             slot.SetAnimFrame(60.0f * phase);
             slot.SetAnimSpeed(0.0f);
         } else {
-            if ((unsigned char)slot.resource != 0x5B) {
+            if ((unsigned char)slot.resource != FXMODEL_TRACTORBEAM_LOOP) {
                 slot.Release();
                 slot.BindResource(FXMODEL_TRACTORBEAM_LOOP);
                 slot.SetMatrixSourceEnabled(1);

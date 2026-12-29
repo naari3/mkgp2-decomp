@@ -692,7 +692,7 @@ int clFlowChara::HandleConfirm() {
     timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-    if (input->held == 1 || timeLeft < 0.0f) {
+    if (input->held == MENUCMD_DECIDE || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         pd = &g_playerData;
         g_characterId = (CharacterId)CharacterAtSlot(selection);

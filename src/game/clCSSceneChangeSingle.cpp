@@ -69,7 +69,7 @@ void clCSSceneChangeSingle::Update() {
         done = 1;
         return;
     }
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (state) {
     case STATE_INTRO:
         panel->SetLayout(FLOWMSG_NO_CHALLENGER);

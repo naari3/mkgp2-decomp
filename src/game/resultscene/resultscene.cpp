@@ -230,7 +230,7 @@ void clAccoladeTask::Update() {
             soundStarted = 1;
         }
     }
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (stage) {
     case STAGE_FADE_IN: {
         unsigned char c = (int)(255.0f * (1.0f - timer / 30.0f));

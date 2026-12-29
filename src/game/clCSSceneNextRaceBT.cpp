@@ -173,7 +173,7 @@ NetJoinPopup::~NetJoinPopup() {
 
 void NetJoinPopup::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    bool pressed = in->held == 1;
+    bool pressed = in->held == MENUCMD_DECIDE;
     switch (state) {
     case STATE_OPEN:
         if (timer <= 10) {
@@ -369,7 +369,7 @@ void clCSSceneNextRaceBT::Update() {
     }
     float t = PcbSyncTable_LookupValueByState(g_localPcbRole);
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    bool pressed = in->held == 1;
+    bool pressed = in->held == MENUCMD_DECIDE;
     if (state >= STATE_WAIT) {
         if (pressed == 1) {
             ButtonLamp_SetMode(LAMP_FLICKER);
@@ -390,7 +390,7 @@ void clCSSceneNextRaceBT::Update() {
             ButtonLamp_SetMode(LAMP_FLICKER);
             PCBComm_SetEntryPressed();
         }
-        if (in->held == 3 && t >= 1.5f && timing == 0) {
+        if (in->held == MENUCMD_CANCEL && t >= 1.5f && timing == 0) {
             ButtonLamp_SetMode1(LAMP_FLICKER);
             state = STATE_JOIN_POPUP;
             joined = 1;

@@ -204,7 +204,7 @@ void clRsContinueTaskBT::Select() {
         started = 1;
         state = STATE_CANCEL;
     }
-    if (in->held == 1) {
+    if (in->held == MENUCMD_DECIDE) {
         if (cursor == 0) {
             if (ready) {
                 if (timeLeft > 0.5f) {
@@ -299,7 +299,7 @@ void clRsContinueTaskBT::Confirm() {
  * STATE_COIN_COUNT and again below, so its window animates at double speed. */
 void clRsContinueTaskBT::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    if (in->held == 1) {
+    if (in->held == MENUCMD_DECIDE) {
         ButtonLamp_SetMode(LAMP_FLICKER);
     } else {
         ButtonLamp_SetMode(LAMP_ON);

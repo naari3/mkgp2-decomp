@@ -297,12 +297,12 @@ inline bool KeyBoard::Navigate() {
     if (dx != 0) {
         vert = 0;
     } else {
-        vert = btn == 3 ? 1 : 0;
+        vert = btn == MENUCMD_CANCEL ? 1 : 0;
     }
-    if (btn == 1) {
+    if (btn == MENUCMD_DECIDE) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
-    if (btn == 3) {
+    if (btn == MENUCMD_CANCEL) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     if (dx != 0 || vert != 0) {
@@ -343,7 +343,7 @@ inline bool KeyBoard::Navigate() {
     if (group == -1) {
         return false;
     }
-    if (btn == 1) {
+    if (btn == MENUCMD_DECIDE) {
         shift = 1;
         if (group < 3) {
             PlayKeyPressSE();
@@ -456,14 +456,14 @@ inline void NameEntry::Update() {
         if (dx != 0) {
             vert = 0;
         } else {
-            vert = btn == 3 ? 1 : 0;
+            vert = btn == MENUCMD_CANCEL ? 1 : 0;
         }
         c = col;
         r = row;
-        if (btn == 1) {
+        if (btn == MENUCMD_DECIDE) {
             SetRumbleMode(0, RUMBLE_FLASH, 1);
         }
-        if (btn == 3) {
+        if (btn == MENUCMD_CANCEL) {
             SetRumbleMode(1, RUMBLE_FLASH, 1);
         }
         if (dx != 0 || vert != 0) {
@@ -501,7 +501,7 @@ inline void NameEntry::Update() {
         } else if (dx != 0 || vert != 0) {
             keys[row][col]->Deselect();
             keys[r][c]->Select();
-        } else if (btn == 1) {
+        } else if (btn == MENUCMD_DECIDE) {
             if (!name.Add(keys[r][c]->code)) {
                 state = STATE_MENU;
                 board.SelectGroupOf(14);
@@ -547,7 +547,7 @@ inline void NameEntry::Update() {
         state = STATE_DONE;
     }
     if (state == STATE_KEYS || state == STATE_MENU) {
-        if (GetInput()->held == 2) {
+        if (GetInput()->held == MENUCMD_BRAKE) {
             name.Back();
             UiSE_Backspace();
         }

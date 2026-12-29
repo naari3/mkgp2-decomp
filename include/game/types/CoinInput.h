@@ -119,7 +119,7 @@ inline void clMenuInput::ProcessInput() {
         }
     }
     buttons = 0;
-    cmd = 0;
+    cmd = MENUCMD_NONE;
     if (pl->GetHeld(INPUT_ITEM)) {
         buttons |= g_kpHeldButtonBit;
     }
@@ -127,16 +127,16 @@ inline void clMenuInput::ProcessInput() {
         buttons |= g_kpAccelButtonBit;
     }
     if (buttons & ~prevButtons) {
-        cmd = 1;
+        cmd = MENUCMD_DECIDE;
     } else if (pl->GetBrake() > g_kpPedalThreshold) {
-        cmd = 2;
+        cmd = MENUCMD_BRAKE;
     } else if (pl->GetHeld(INPUT_CANCEL)) {
-        cmd = 3;
+        cmd = MENUCMD_CANCEL;
     }
     if (cmd == edge) {
         edge = cmd;
-        if (cmd != 1) {
-            cmd = 0;
+        if (cmd != MENUCMD_DECIDE) {
+            cmd = MENUCMD_NONE;
         }
     } else {
         edge = cmd;

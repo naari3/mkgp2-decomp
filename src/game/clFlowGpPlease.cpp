@@ -126,7 +126,7 @@ int clFlowGpPlease::Poll() {
         return next;
     }
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-    unsigned char pressed = input->held == 1;
+    unsigned char pressed = input->held == MENUCMD_DECIDE;
     ++timer;
     if ((timer >= 300 || (pressed == 1 && timer >= 180)) && active == 0) {
         active = 1;

@@ -921,7 +921,7 @@ static unsigned int WithAlpha(unsigned int color, int alpha) {
 }
 void ItemWnd::ShowItem() {
     float f = 0.0f;
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (sub) {
     case SHOW_SETUP: {
         int a = Item_GetTier(itemId);
@@ -1040,7 +1040,7 @@ void ItemWnd::ShowItem() {
     }
 }
 void ItemWnd::ShowTicket() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (sub) {
     case SHOW_SETUP: {
         if (spr[1] != 0) {
@@ -1103,7 +1103,7 @@ void ItemWnd::ShowTicket() {
     }
 }
 void ItemWnd::ShowKart() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (sub) {
     case KARTSHOW_SETUP: {
         if (spr[1] != 0) {
@@ -1213,7 +1213,7 @@ void ItemWnd::ShowKart() {
     }
 }
 void ItemWnd::ShowViewUnlock() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (sub) {
     case SHOW_SETUP:
         label.Clear();
@@ -1324,7 +1324,7 @@ void ItemWnd::Update() {
     }
 }
 void NextWnd::Count() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     if (timer <= 10) {
         float f = timer / 10.0f;
         spr[1]->alpha = f;
@@ -1461,7 +1461,7 @@ void clCSSceneCoinMilage::Update() {
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         (*it)->Tick();
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     RumbleUpdate();
@@ -1527,7 +1527,7 @@ void clCSSceneCoinMilage::StateCoins() {
             }
         }
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
         end = 1;
     }
     if (end == 1) {
@@ -1628,7 +1628,7 @@ clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
     }
 }
 void clCSSceneCoinMilage::StateLines() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (sub) {
     case LINES_EARNED:
         if (timer == 10) {
@@ -1703,7 +1703,7 @@ void clCSSceneCoinMilage::StateLines() {
         }
         return;
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
         if (lines[0] == 0) {
             lines[0] = new clGetCoinLine(GetLangText(LANG_COINS_RECEIVED, -1), earned, kLineY[0], model);
             nodes.push_back((FadeObj *&)lines[0]);
@@ -1772,7 +1772,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
     }
 }
 void clCSSceneCoinMilage::StateSum() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (sub) {
     case SUM_SETUP:
         sum = new clGetCoinSum;
