@@ -4443,7 +4443,7 @@ clGame::clGame() {
     }
 
     g_timerModeEnabled = 1;
-    ApplyCourse(CUP_MR, 0, 0, 0);
+    SetCourseParams(CUP_MR, 0, 0, 0);
 
     g_ccClass = CCCLASS_50;
     RaceSlot_InitSlot(0, RACESLOT_CPU_KART, CHARA_LUIGI, 1, 0);
@@ -4561,7 +4561,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_localPcbRole = PCBROLE_NONE;
     g_namCamFrameChoice = 0;
     g_playConfirmed = 0;
-    ApplyCourse(CUP_MR, 0, 0, 0);
+    SetCourseParams(CUP_MR, 0, 0, 0);
 
     g_ccClass = CCCLASS_50;
     g_nonFirstFinishFlag = 0;

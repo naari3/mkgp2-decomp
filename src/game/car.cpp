@@ -658,7 +658,7 @@ inline float clCarObject::GetEngineVolume() {
                     best = KMH(200.0f);
                 }
             }
-            vol = Saturate<float>(drift * (movement->CalcSpeedWithCoinBonus(0) / (3.6f * best)), 0.0f,
+            vol = Saturate<float>(drift * (GetCurrentSpeed() / (3.6f * best)), 0.0f,
                                   drift);
         } else {
             float rr2 =
@@ -1414,7 +1414,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) {
     }
     const unsigned int &terrainL = movement->GetTerrainL();
     const unsigned int &terrainR = movement->GetTerrainR();
-    if (movement->CalcSpeedWithCoinBonus(0) > 0.0f) {
+    if (GetCurrentSpeed() > 0.0f) {
         if (fwdSpeed < 0.999f || terrainL == 4 || terrainR == 4) {
             if (rumbleCooldown <= 0) {
                 rumbleSign *= -1.0f;

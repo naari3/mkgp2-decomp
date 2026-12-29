@@ -309,7 +309,7 @@ int StrPcb::WaitForState1() {
     if (linkState == STRPCB_ERROR) {
         return 0;
     }
-    if (linkState == STRPCB_RUNNING) {
+    if (IsRunning()) {
         return 1;
     }
     ResetNeutralDefault();
@@ -460,7 +460,7 @@ void StrPcb::OutputTick() {
     g_strPcbLastOutputTick.m_start = OSGetTick();
     int delta = Saturate<int>(positionTarget + positionOffset, 0, STRPCB_POS_MAX);
     delta = Saturate<int>(delta - position, -96.0f * gain, 96.0f * gain);
-    if (linkState == STRPCB_RUNNING) {
+    if (IsRunning()) {
         delta = 0;
     }
     position += delta;
@@ -483,14 +483,14 @@ void StrPcb::OutputTick() {
             SetVibrationLevel(0);
         }
     }
-    if (linkState == STRPCB_READY) {
+    if (IsIdle()) {
         gain += gainStep;
         if (gainStep < 0.0f && gain <= 0.0f) {
             status &= 0x7F;
             linkState = STRPCB_STARTING;
         }
     }
-    if (linkState == STRPCB_RUNNING) {
+    if (IsRunning()) {
         status &= 0x7F;
     }
     gain = Saturate<float>(gain, 0.0f, 1.0f);

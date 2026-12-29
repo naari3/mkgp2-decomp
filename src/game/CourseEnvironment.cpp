@@ -735,9 +735,7 @@ int clMap::Load(int course) {
                             added->model = 0;
                             added->joint = models[0]->ResolveJointByName(added->jointName);
                             added->references = 0;
-                            if (added->joint) {
-                                models[0]->HideJObj(added->joint, JOBJ_HIDDEN);
-                            }
+                            HideJoint(added->joint);
                         }
                         zoneManager->LoadCupGroup(added->filename, slotCount, added->model);
                         object->slot = slotCount;

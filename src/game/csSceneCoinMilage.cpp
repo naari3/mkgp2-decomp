@@ -1040,8 +1040,7 @@ void ItemWnd::ShowTicket() {
     }
     case SHOW_FADE_IN: {
         float f = timer / 15.0f;
-        spr[1]->alpha = f;
-        spr[2]->alpha = f;
+        SetItemSprites(f);
         SetTextAlpha(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 15) {
             spr[2]->alpha = 1.0f;
@@ -1060,8 +1059,7 @@ void ItemWnd::ShowTicket() {
         break;
     case SHOW_FADE_OUT: {
         float f = 1.0f - timer / 10.0f;
-        spr[1]->alpha = f;
-        spr[2]->alpha = f;
+        SetItemSprites(f);
         SetTextAlpha(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 10) {
             state = STATE_CLOSE;

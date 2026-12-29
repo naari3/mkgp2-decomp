@@ -378,11 +378,7 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
             z = mtx[2][3];
             p->rankDifference = driver->rank - player->rank;
             p->waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
-            p->nearestKart = -1;
-            p->nearestDriver = 0;
-            p->distanceSquared = 1000000.0f;
-            p->distanceSquared *= p->distanceSquared;
-            p->distanceSquared *= 3.0f;
+            ResetNearest(p);
             Vec pos;
             SetVec(&pos, x, y, z);
             for (int j = 0; j < 8; ++j) {

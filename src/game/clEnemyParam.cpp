@@ -3776,7 +3776,7 @@ float clEnemyParam::GetBaseSpeedMax(int cup, int round) {
 /* The tuning of a kart: in grand prix one entry per cup, class, round and
  * kart (192 a cup), in the other modes one per cup and class; entry 0 for a
  * cup outside the normal ones. */
-static KartTuningEntry *TuningEntry(int cup, int round, int kart) {
+KartTuningEntry *clEnemyParam::GetKartTuningEntry(int cup, int round, int kart) {
     int mode = g_gameMode;
     if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
         cup = 0;
@@ -3792,16 +3792,12 @@ static KartTuningEntry *TuningEntry(int cup, int round, int kart) {
     return &g_kartTuningTableNonRace[cup];
 }
 
-KartTuningEntry *clEnemyParam::GetKartTuningEntry(int cup, int round, int kart) {
-    return TuningEntry(cup, round, kart);
-}
-
 float clEnemyParam::GetKartTuningSpeedFactor(int cup, int round, int kart) {
-    return TuningEntry(cup, round, kart)->speedFactor;
+    return GetKartTuningEntry(cup, round, kart)->speedFactor;
 }
 
 GPSpeedParams *clEnemyParam::GetKartTuningGPSpeedParams(int cup, int round, int kart) {
-    return &TuningEntry(cup, round, kart)->gpSpeed;
+    return &GetKartTuningEntry(cup, round, kart)->gpSpeed;
 }
 
 /* The item list FillItemListIds chose for this kart (list 0 if none); mode,
