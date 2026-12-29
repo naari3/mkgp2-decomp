@@ -1562,6 +1562,41 @@ static void RaceDrawLogo(float alpha) {
     c.DrawOnce(6);
 }
 
+/* RaceDrawLogo from frame `start` on: 70% after `half` frames, all of it
+ * after as many again. */
+static inline void Race_PopLogo(int timer, float start, float half) {
+    float a;
+    float t = (float)timer - start;
+    if (t <= half) {
+        a = 0.7f * (t / half);
+    } else {
+        a = 0.3f * ((t - half) / half) + 0.7f;
+    }
+    if (a > 1.0f) {
+        a = 1.0f;
+    }
+    RaceDrawLogo(a);
+}
+
+/* A caption's alpha: in over 30 frames from `in`, out over 30 from `out`. */
+static inline void Demo_FadeInOut(float &fade, float &t, float in, float out) {
+    if (t < in + 30.0f) {
+        fade = (t - in) / 30.0f;
+    } else if (t >= out) {
+        fade = 1.0f - (t - out) / 30.0f;
+    } else {
+        fade = 1.0f;
+    }
+}
+
+/* The pulse of a caption's glow, 0 to 1. */
+static inline void Demo_Glow(float &glow, float t) {
+    glow = LUT_Sin12Bit(4.5f * t);
+    if (glow < 0.0f) {
+        glow = -glow;
+    }
+}
+
 /* clACamera has no setter for its frame; Tick(-1.0f) then shows it as is. */
 inline void clACamera::SetFrame(float f) {
     if (frame < 0.0f || f < 0.0f) {
@@ -1880,17 +1915,8 @@ inline void clCSPartsExplain::Update() {
 
     t = this->t;
     if (t >= 70.0f && t < 230.0f) {
-        if (t < 100.0f) {
-            fade = (t - 70.0f) / 30.0f;
-        } else if (t >= 200.0f) {
-            fade = 1.0f - (t - 200.0f) / 30.0f;
-        } else {
-            fade = 1.0f;
-        }
-        s = LUT_Sin12Bit(4.5f * (t - 70.0f));
-        if (s < 0.0f) {
-            s = -s;
-        }
+        Demo_FadeInOut(fade, t, 70.0f, 200.0f);
+        Demo_Glow(s, t - 70.0f);
         if (mode == 1) {
             COURSE_DRAW(0x46, 0, 169.5f, 121.5f, fade);
             COURSE_DRAW(0x47, 0, 208.0f, 129.5f, fade);
@@ -1920,13 +1946,7 @@ inline void clCSPartsExplain::Update() {
 
     t = this->t;
     if (t >= 370.0f && t < 530.0f) {
-        if (t < 400.0f) {
-            fade = (t - 370.0f) / 30.0f;
-        } else if (t >= 500.0f) {
-            fade = 1.0f - (t - 500.0f) / 30.0f;
-        } else {
-            fade = 1.0f;
-        }
+        Demo_FadeInOut(fade, t, 370.0f, 500.0f);
         n = (unsigned int)(t - 370.0f) % 9;
         if (n >= 5) {
             n = 9 - n;
@@ -1962,17 +1982,8 @@ inline void clCSPartsExplain::Update() {
 
     t = this->t;
     if (t >= 670.0f && t < 830.0f) {
-        if (t < 700.0f) {
-            fade = (t - 670.0f) / 30.0f;
-        } else if (t >= 800.0f) {
-            fade = 1.0f - (t - 800.0f) / 30.0f;
-        } else {
-            fade = 1.0f;
-        }
-        s = LUT_Sin12Bit(4.5f * (t - 670.0f));
-        if (s < 0.0f) {
-            s = -s;
-        }
+        Demo_FadeInOut(fade, t, 670.0f, 800.0f);
+        Demo_Glow(s, t - 670.0f);
         if (mode == 1) {
             COURSE_DRAW(0x46, 0, 209.5f, 121.5f, fade);
             COURSE_DRAW(0x47, 0, 248.0f, 129.5f, fade);
@@ -3435,31 +3446,11 @@ void clCSPartsSales2::Draw() {
     if (isEnglishVersion() == 1) {
         if (mode == SALES_CUT4) {
             if (timer >= 210) {
-                float a;
-                float t = (float)timer - 210.0f;
-                if (t <= 7.0f) {
-                    a = 0.7f * (t / 7.0f);
-                } else {
-                    a = 0.3f * ((t - 7.0f) / 7.0f) + 0.7f;
-                }
-                if (a > 1.0f) {
-                    a = 1.0f;
-                }
-                RaceDrawLogo(a);
+                Race_PopLogo(timer, 210.0f, 7.0f);
             }
         } else if (mode == SALES_CUT20) {
             if (timer >= 120) {
-                float a;
-                float t = (float)timer - 120.0f;
-                if (t <= 5.0f) {
-                    a = 0.7f * (t / 5.0f);
-                } else {
-                    a = 0.3f * ((t - 5.0f) / 5.0f) + 0.7f;
-                }
-                if (a > 1.0f) {
-                    a = 1.0f;
-                }
-                RaceDrawLogo(a);
+                Race_PopLogo(timer, 120.0f, 5.0f);
             }
         }
     }
