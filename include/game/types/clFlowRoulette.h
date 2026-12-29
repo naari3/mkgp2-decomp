@@ -42,6 +42,7 @@ public:
 
     clFlowRoulette();
     virtual ~clFlowRoulette();
+    void FadeOutRow(int row, int start);
     virtual int Update();
     virtual void Draw();
     int Decide();

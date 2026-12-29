@@ -399,6 +399,16 @@ void clFlowRoulette::Draw() {
     ItemDisplay_GetOrCreate()->Draw();
 }
 
+/* Fades the texts of a row out over the 10 frames that end at start. */
+inline void clFlowRoulette::FadeOutRow(int row, int start) {
+    unsigned char alpha = (int)(255.0f * (1.0f - (float)(this->countdown - start) / 10.0f));
+    this->textures[row][0]->color = 0xE0202000 | alpha;
+    this->textures[row][1]->color = 0xFFFFFF00 | alpha;
+    this->textures[row][2]->color = 0xFFFFFF00 | alpha;
+    this->textures[row][3]->color = 0xFFFFFF00 | alpha;
+}
+
+
 /* clFlowRoulette::Decide @ 0x801CB818: stop the reels one by one (button or
    timeout), fade the labels in, and return the next scene id (-1 = stay). */
 int clFlowRoulette::Decide() {
@@ -463,23 +473,11 @@ int clFlowRoulette::Decide() {
             }
         }
         if (this->countdown <= 170 && this->countdown >= 160) {
-            unsigned char alpha = (int)(255.0f * (1.0f - (float)(this->countdown - 160) / 10.0f));
-            this->textures[0][0]->color = 0xE0202000 | alpha;
-            this->textures[0][1]->color = 0xFFFFFF00 | alpha;
-            this->textures[0][2]->color = 0xFFFFFF00 | alpha;
-            this->textures[0][3]->color = 0xFFFFFF00 | alpha;
+            FadeOutRow(0, 160);
         } else if (this->countdown <= 140 && this->countdown >= 130) {
-            unsigned char alpha = (int)(255.0f * (1.0f - (float)(this->countdown - 130) / 10.0f));
-            this->textures[1][0]->color = 0xE0202000 | alpha;
-            this->textures[1][1]->color = 0xFFFFFF00 | alpha;
-            this->textures[1][2]->color = 0xFFFFFF00 | alpha;
-            this->textures[1][3]->color = 0xFFFFFF00 | alpha;
+            FadeOutRow(1, 130);
         } else if (this->countdown <= 110 && this->countdown >= 100) {
-            unsigned char alpha = (int)(255.0f * (1.0f - (float)(this->countdown - 100) / 10.0f));
-            this->textures[2][0]->color = 0xE0202000 | alpha;
-            this->textures[2][1]->color = 0xFFFFFF00 | alpha;
-            this->textures[2][2]->color = 0xFFFFFF00 | alpha;
-            this->textures[2][3]->color = 0xFFFFFF00 | alpha;
+            FadeOutRow(2, 100);
         }
     }
     return this->result;
