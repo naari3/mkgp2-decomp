@@ -1141,6 +1141,14 @@ void clCarObject::FrameUpdate(
     }
 }
 
+/* A kart's frame: warps, the dash pulse when coins came in, steering, the
+ * speed effect's timer and the hit cooldowns (ITEMFX_UNHITTABLE while hit or
+ * damaged, ITEMFX_KART_HIT_COOLDOWN after a kart hit). While a body-damage
+ * effect runs the inputs are held at zero; when it ends, the waiting item
+ * effect starts; with none, a kart tilted past 45 degrees is turned back
+ * upright 5 degrees a frame. Then the item lanes, the coin bonus, the hop
+ * (only SE_JUMP_SEALED under ITEMFX_JUMP_FUUIN), PerFrameStep, Tick and the
+ * collision sweep. */
 void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
 
     ItemEffectBus *bus = driver->GetItemBus();
@@ -1244,6 +1252,11 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     bus->TickStruckFrames();
 }
 
+/* Warps. Entering an auto-run zone starts the roulette screen effect and,
+ * for the player, the warp voice and sounds; while the auto run drives, the
+ * kart takes its velocity and heading at full throttle with the dash
+ * effect on. A warp zone (WarpDashMgr) puts the kart at its exit, turns the
+ * kart and the camera, and flips the lap segment. */
 void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
     KartMovement *mv = movement.get();
 
@@ -1296,6 +1309,11 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
     }
 }
 
+/* Falling off sets ITEMFX_REIKONKA. The coin bonus to the top speed grows
+ * 0.4 / 15 a coin up to 0.4 at 15 coins (plus the boost blend in VS) and
+ * eases 0.1 a frame towards that. Losing a place sets ITEMFX_RANK_LOST for
+ * the frame; ITEMFX_JUMP_FUUIN keeps the hop input off; the boost's item
+ * event 0x40 is cleared when the boost ends. */
 void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     float outA;
     float outB;
@@ -1347,6 +1365,15 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     }
 }
 
+/* The physics step and what follows from it: the steering board shakes
+ * while the kart turns hard or drives on terrain 4; the landing sound, and a
+ * landed hop starts a drift; a wall bump costs a coin and ends the drift,
+ * with the voice and SE_WALL_HIT, unless ITEMFX_HEAVY_KINOKO or
+ * ITEMFX_INVINCIBLE is set (30 frames before the next one counts). A drift
+ * ends once the kart points along its travel again (within 10 degrees, or
+ * a quick response), with a shake after a long one; until then it holds
+ * ITEMFX_SHIELD. Then the position, render matrix and wheels go to the
+ * driver model and its item state machine runs. */
 void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 */
     Matrix44 previous;
     Matrix44 mtxC;
@@ -1478,6 +1505,13 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     boost->Tick();
 }
 
+/* The kart's look and sound for the frame: the post-effect texture scroll
+ * from the speed seen in view space, the shadow areas, the model matrix and
+ * steering, the surface sounds and tyre marks on the ground (none in the
+ * air), the drift squeal while the yaw rate is high, the fall speed limit
+ * (35, or 80 once the air time passes its limit), the engine volume easing
+ * back to 0.78 after a boost, and the tyre sound for growing, shrinking or
+ * broken tyres. */
 void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     unsigned char cond;
 
@@ -1826,6 +1860,11 @@ void clCarObject::PlayItemDecidedVoice() { /* 0x8004B118 size:0x28 */
     audio->PlayVoice(CHARAVOICE_ITEM);
 }
 
+/* A course object reaching the kart: only a banana or the electric stick
+ * (passed on as id 0x11C) counts, and not during an auto run, body damage
+ * or a guarded hit. When it lands it starts the body-damage effect: the
+ * hop and item lanes cleared, the hit's item event, visual and sound, and a
+ * coin lost. Returns 0 when the hit is not taken. */
 int clCarObject::HandleObstacleHit(
     ItemObject *evt) { /* 0x8004AE28 size:0x2F0 */
     int eventMode;
@@ -1870,6 +1909,14 @@ int clCarObject::HandleObstacleHit(
     }
 }
 
+/* An item reaching the kart (itemIdArg, or the item's own kind when that is
+ * negative). Nothing happens during an auto run, body damage, a guarded hit
+ * or the 45 frames after the last item hit; a blocked Boss Galaga still
+ * clears its bits. A shield stops it in MarkItemStruck (counted as a shield
+ * block while drifting). Otherwise it starts the body-damage effect (the
+ * kart stopped, a coin lost, 45 frames of cooldown) or, when that does not
+ * start, the item's effect from the effect table. Returns whether it took
+ * effect. */
 unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 */
     int id2;
     clRankLog *stats;
@@ -1953,6 +2000,14 @@ void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 siz
     }
 }
 
+/* This kart touching `victim` once the race has started (not while either
+ * has fallen off, until the goal voice has played): the driver flinches
+ * away from the other kart, the bump sound and voice and a lost coin come
+ * at most once in 60 frames (none under ITEMFX_HEAVY_KINOKO or
+ * ITEMFX_INVINCIBLE), and the karts push apart. Before the goal an
+ * invincible or heavy kart hits a plain one as an item: a hammer hit (ids
+ * 0x122 and 0x123) on a kart, a green shell on anything else. Returns
+ * whether the race has started. */
 unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x680 */
     KartDriver *drv2;
 
@@ -2052,6 +2107,11 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
     return ok;
 }
 
+/* Uses the item in hand (a triple mushroom as a dash mushroom), but not in
+ * an auto run, under ITEMFX_ITEM_FUUIN or during body damage. The secondary
+ * handler can swallow the use (1) or make it the strong one (2); a distance
+ * under 0.1 makes it the close one. The use is counted in the title stats.
+ * Returns whether the item was used. */
 unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clCarObjectFif */
 
     if (autoRun->HasZone() == 1) {
