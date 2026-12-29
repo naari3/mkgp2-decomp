@@ -55,6 +55,10 @@ extern "C" clJobRunner *clSpriteViewer_Create() { return new clSpriteViewer; }
 
 clSpriteViewer::~clSpriteViewer() { delete sprite; }
 
+/* Steps through the resource ids like clFlashViewer steps through the
+ * animations (one, or 50 with the accelerator held). The service button
+ * sets the id back to 0 without reloading, so the old picture stays until
+ * the next step. Holding the brake moves the sprite to the left edge. */
 int clSpriteViewer::Update() {
     clInputInterface *in = GetInputManager()->GetPlayer(0);
     if (in->GetAccelerator() > 0.6f) {
@@ -130,6 +134,8 @@ int clSpriteViewer::Update() {
     return FLOWJUMP_STAY;
 }
 
+/* Shows the id and the resource's file and name, hidden while the brake is
+ * held, then the sprite. */
 void clSpriteViewer::Draw() {
     if (GetInputManager()->GetPlayer(0)->GetBrake() <= 0.6f) {
         OverlayText(2, 0, 0, "[SPRITE TEST MODE]");

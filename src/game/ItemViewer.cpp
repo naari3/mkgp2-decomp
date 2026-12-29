@@ -1,7 +1,9 @@
 /*
  * clItemViewer @ 0x80254398..0x80255000: debug item model viewer scene. The
- * stick edits the selected field (position, rotation, scale, light color, or
- * the item number itself), Y toggles the field list and B leaves.
+ * pedals (accelerator minus brake) edit the selected field (position,
+ * rotation, scale, background color, or the item number itself), the service
+ * button picks the next field, the item button toggles the field list and
+ * cancel leaves.
  *
  * A real class: the compiler emits its base list, vtable (804F211C), RTTI
  * records and names. The base clSceneInterface keeps its table elsewhere
@@ -41,7 +43,7 @@ struct InputManager;
 /* Leading zero object of the unit's .rodata; nothing in the unit reads it. */
 extern "C" const char ItemViewer_rodata_803F1208[12] = { 0 };
 
-/* The two coin models after the 0x9F item models. */
+/* The two coin models after the ITEM_NO_EQUIP item models. */
 extern "C" const ViewerEntry g_itemViewerEntries[2] = {
     { "item_coin.dat", { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f } },
     { "mario_coin.dat", { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f } }
@@ -106,6 +108,11 @@ clItemViewer::~clItemViewer() {
     }
 }
 
+/* Edits the selected field with the pedals, 0.1 a frame for the position, 3
+ * degrees for the rotation, 0.01 for the scale and the background color; the
+ * item number steps once every 10 frames, printing the old transform first.
+ * Item 0 is never reached: stepping past the last coin wraps to 0, which the
+ * next check turns back into the last coin (original_bugs.md). */
 void clItemViewer::Update() {
     if (done == 1) {
         return;
@@ -171,11 +178,11 @@ void clItemViewer::Update() {
                 printWait = 10;
                 PrintTrans();
                 item += d > 0.0f ? 1 : -1;
-                if (item >= 0xA1) {
+                if (item >= ITEM_NO_EQUIP + 2) {
                     item = 0;
                 }
                 if (item <= 0) {
-                    item = 0xA0;
+                    item = ITEM_NO_EQUIP + 1;
                 }
                 LoadModel();
             }
@@ -190,6 +197,8 @@ void clItemViewer::Update() {
     }
 }
 
+/* Fills the screen with the background color, draws the model and, when
+ * shown, the field list with a marker at the selected field. */
 void clItemViewer::Draw() {
     ResCtrl rc;
     rc.FillScreen();
@@ -243,6 +252,8 @@ void clItemViewer::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
+/* Loads the model of the current item with its display transform from the
+ * item table, or one of the two coin models after the items. */
 void clItemViewer::LoadModel() {
     float s;
     if (model) {
@@ -266,7 +277,7 @@ void clItemViewer::LoadModel() {
         rot[2] = xf->rot.z;
         scale = xf->scale;
     } else {
-        const ViewerEntry *e = &g_itemViewerEntries[item - 0x9F];
+        const ViewerEntry *e = &g_itemViewerEntries[item - ITEM_NO_EQUIP];
         s = 0.02f * e->xf.scale;
         model = new clCSModel(e->file, 0);
         model->SetScreenScale(0.0f, 1.0f);

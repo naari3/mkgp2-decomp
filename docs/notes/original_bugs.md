@@ -81,6 +81,7 @@ last section.
 | MapDebug_OnFileMenu | mapobject/clMiyazaki.cpp | the model viewer's "Symbol Select" list leaves out `scene_data`, but the choice is matched against the archive's symbol numbers with it counted: every symbol after `scene_data` shows the one before the chosen one | reading |
 | clCSPartsRanking::Update | clCSSceneAttract.cpp | the attract ranking page draws the short course's normal-direction record in both its normal and reverse rows (the time and entry are not fetched again for the reverse row); the long course's rows fetch reverse 0 and 1 | asm (three fetches) |
 | clCSPartsTitle::Update | clCSSceneAttract.cpp | computes the fade-in alpha for the first fade frames and then overwrites it at once with 0 (or the fade-out value): the attract title page never fades in, it starts fully shown | asm |
+| clItemViewer::Update | ItemViewer.cpp | Stepping the item number past the last coin model wraps it to 0, and the next check (`item <= 0`) turns 0 back into the last coin: going forward sticks at the last coin and item 0 is never shown. | asm (matched code) |
 
 ## Reads and writes outside an array
 
@@ -142,3 +143,4 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | clMrrItemEffect::Draw | clMrrDisp2.cpp | returns 1 on both branches of its end test, so clMrrItem::Draw never frees the finished burst: it stays, invisible at alpha 0, until the item icon goes | asm |
 | clMrrFace::DrawItemPanel | clMrrDisp2.cpp | calls DrawCaution twice with the same arguments, so the caution mark is drawn and stepped twice a frame | asm (two calls) |
 | clMrrDisp2_Load / ReleaseRivalResources | clMrrDisp2.cpp | the release leaves out RES_CP_FACE_MARIO, the only picture the load adds that it does not release | reading |
+| clSpriteViewer::Update | clSpriteViewer.cpp | The service button sets the id back to 0 without reloading the sprite, so the text says 00000 while the old picture stays. | asm (matched code) |

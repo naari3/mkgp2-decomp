@@ -33,6 +33,10 @@ extern "C" clJobRunner *clFlashViewer_Create() { return new clFlashViewer; }
 
 clFlashViewer::~clFlashViewer() { delete sprite; }
 
+/* Steps through the animations: item and cancel go one forward or back,
+ * the steering repeats every 10 frames, and with the accelerator held each
+ * step is 10. A new animation starts looping from its first frame; the
+ * service button turns the loop on and off. */
 int clFlashViewer::Update() {
     float dt = 0.016666f;
     unsigned char changed = 0;
@@ -114,6 +118,9 @@ int clFlashViewer::Update() {
     return FLOWJUMP_STAY;
 }
 
+/* Shows the animation's number, name, time and loop state with the sprite
+ * in the middle; holding the brake hides the text and moves the sprite to
+ * the top left corner. */
 void clFlashViewer::Draw() {
     const char *states[2] = {"OFF", "ON"};
     if (GetInputManager()->GetPlayer(0)->GetBrake() <= 0.6f) {
