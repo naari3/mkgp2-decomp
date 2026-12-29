@@ -51,7 +51,7 @@ enum EffectKeyType {
 };
 struct EffectKey {
     int type; /* EffectKeyType */
-    float duration, x, scale, y;
+    float duration, opacity, scale, spin; /* spin: the turn about z */
 };
 extern "C" {
 const EffectKey g_magicStickKeys[3] = {
@@ -132,9 +132,9 @@ MapEffectFA::MapEffectFA() {
         parts[i].joint = g_mapEffectFAModels[defs[i].model]->ResolveJointByName(defs[i].joint);
         parts[i].frame = -1;
         parts[i].time = 0.0f;
-        parts[i].x = 0.0f;
+        parts[i].opacity = 0.0f;
         parts[i].scale = 1.0f;
-        parts[i].y = 0.0f;
+        parts[i].spin = 0.0f;
     }
     soundPlayed = 0;
 }
@@ -254,21 +254,21 @@ void MapEffectFA::Update() {
                 if (k->type == EFFKEY_LERP) {
                     float t = p->time / k->duration;
                     EffectKey *next = (EffectKey *)g_magicEffectDefs[i].animation + (p->frame + 1);
-                    p->x = t * (next->x - k->x) + k->x;
+                    p->opacity = t * (next->opacity - k->opacity) + k->opacity;
                     p->scale = t * (next->scale - k->scale) + k->scale;
-                    p->y = t * (next->y - k->y) + k->y;
+                    p->spin = t * (next->spin - k->spin) + k->spin;
                 } else {
-                    p->x = 0.0f;
+                    p->opacity = 0.0f;
                 }
                 break;
             }
         }
         if (p->frame < 0) {
             if (i == 0) {
-                p->x = 0.1f * LUT_Sin12Bit(45.0f * phase) + 0.9f;
+                p->opacity = 0.1f * LUT_Sin12Bit(45.0f * phase) + 0.9f;
                 p->scale = 0.5f;
             } else {
-                p->x = 0.0f;
+                p->opacity = 0.0f;
             }
         }
     }
@@ -276,6 +276,9 @@ void MapEffectFA::Update() {
 
 }
 
+/* Draws Kamek's effect at its place, turn, size and alpha, then each of
+ * the six spell parts with some opacity at the effect joint, scaled and
+ * turned by its key values. */
 void MapEffectFA::Draw() {
     if (state == STATE_IDLE) {
         return;
@@ -292,16 +295,16 @@ void MapEffectFA::Draw() {
     Mtx_GetTranslation(&position, matrix);
     for (int i = 0; i < 6; i++) {
         MapEffectPart *p = &parts[i];
-        if (p->joint && !(p->x <= 0.0f)) {
+        if (p->joint && !(p->opacity <= 0.0f)) {
             float alphaFactor = this->alpha;
-            float partAlpha = 255.0f * p->x;
+            float partAlpha = 255.0f * p->opacity;
             unsigned char alpha = partAlpha * alphaFactor;
             float scale = radius * p->scale;
             HSD_JObjSetTranslate(p->joint, &position);
             HSD_JObjSetScaleX(p->joint, scale);
             HSD_JObjSetScaleY(p->joint, scale);
             HSD_JObjSetScaleZ(p->joint, scale);
-            HSD_JObjSetRotationZ(p->joint, p->y);
+            HSD_JObjSetRotationZ(p->joint, p->spin);
             JObjTree_SetAdjustColorAlpha(p->joint, alpha);
             HSD_JObjDispAll(p->joint, 0, 7, 0);
         }

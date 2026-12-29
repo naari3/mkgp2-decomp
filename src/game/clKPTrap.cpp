@@ -224,6 +224,8 @@ void clKPTrap::Update() {
     }
 }
 
+/* Draws each growing trap with its children stretched to its height, and
+ * its sub-effect. */
 void clKPTrap::Draw() {
     int i;
     GrowEntry *e;

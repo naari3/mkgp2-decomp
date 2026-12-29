@@ -88,6 +88,9 @@ void clCSSceneCourceAdj::Destroy() {
     delete this;
 }
 
+/* Replaces the viewed course with resId (none frees it): its scene and
+ * model, the camera looking straight down from height scale, turned 90
+ * degrees, and its field of view saved. */
 extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
     GXDrawDone();
     if (g_adjViewerScene) {

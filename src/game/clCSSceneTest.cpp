@@ -527,6 +527,8 @@ clCSSceneTest::~clCSSceneTest() {
     }
 }
 
+/* Runs the panel under test; the repeated TA result builds a new one each
+ * time the last finishes, the others end the scene with their panel. */
 void clCSSceneTest::Update() {
     if (done != 0) {
         return;
@@ -565,6 +567,7 @@ void clCSSceneTest::Update() {
     }
 }
 
+/* Draws the panel with the sprite layers and models its kind needs. */
 void clCSSceneTest::Draw() {
     if (done != 0) {
         return;

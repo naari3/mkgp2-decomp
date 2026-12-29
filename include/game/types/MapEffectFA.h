@@ -10,7 +10,7 @@
 struct MapEffectPart {
     HSD_JObj *joint;
     int frame;
-    float time, x, scale, y;
+    float time, opacity, scale, spin; /* the current key values (EffectKey) */
 };
 struct MapEffectFA {
     /* Idle until active, the appear fade, the cast (it releases at phase

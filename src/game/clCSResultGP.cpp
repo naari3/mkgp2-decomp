@@ -22,6 +22,8 @@
 #include "game/clCSResultGP.h"
 
 extern const float g_resultGPSlotX[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
+/* Loads the result screen ahead: in versus the name plates of the human
+ * players (slots 0..3), then the goal logo and the result rank. */
 extern "C" void clCSResultGP_Load(void) {
     if (g_gameMode == GAMEMODE_VS) {
         for (int i = 0; i < 8; i++) {

@@ -53,6 +53,9 @@ clKPThunder::~clKPThunder() {
     DebugPrintf(" DeleteMapEffect : clKPThunder\n");
 }
 
+/* Each of the five strikes lasts 80 frames; a free one starts at a random
+ * strike point not already struck, then waits 0..9 frames (from the same
+ * random value) before the next. */
 void clKPThunder::Update() {
     int v;
     unsigned char found;
@@ -78,13 +81,13 @@ void clKPThunder::Update() {
                 s->active = 1;
                 s->timer = 0;
                 s->index = v;
-                cooldown = 5;
+                cooldown = 5;  /* overwritten at once */
                 cooldown = (int)(10.0f * g_randTable64[randomIndex]);
             }
         }
     }
     randomIndex++;
-    if (randomIndex >= 0x40) {
+    if (randomIndex >= 64) {
         randomIndex = 0;
     }
     if (cooldown > 0) {
@@ -98,6 +101,9 @@ inline void clKPThunder::ApplyTransform(HSD_JObj *j) {
     Model_MatchJoint(thunder, j);
     Model_MatchJoint(volcano, j);
 }
+/* Draws each strike in view at its point: two of the four bolt joints
+ * (picked by the point's index) fade out after 5 and 10 frames, and the
+ * volcano glow follows the brighter one. */
 void clKPThunder::Draw() {
     if (thunder == 0 || volcano == 0) {
         return;

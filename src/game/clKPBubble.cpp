@@ -195,6 +195,8 @@ void clKPBubble::Update() {
     }
 }
 
+/* Shows only the selected polygon object, then draws each fireball in
+ * view (its sphere and its fire bubble, turned) and every live drop. */
 void clKPBubble::Draw() {
     int n;
     FireballSlot *it;
