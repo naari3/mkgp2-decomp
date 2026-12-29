@@ -253,12 +253,18 @@ static inline void ShowCoinCounts(int coinTens, int coinUnits, int costTens, int
     }
 }
 
-clFlow::clFlow() {
-    Frame_SetClearColor(0, 0, 0, 0);
+/* Drops what the scene before left behind: input, button lamps, sprites
+ * and archives. */
+static inline void ReleaseSceneResources() {
     teSingleton<clMenuInput>::DeleteInstance();
     clButtonLamp::Destroy();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
+}
+
+clFlow::clFlow() {
+    Frame_SetClearColor(0, 0, 0, 0);
+    ReleaseSceneResources();
     ProcessSystemTick(0);
     PcbSlot_ResetScratchAreas();
     CommBroadcast_ClearTable();
@@ -388,10 +394,7 @@ clFlow::~clFlow() {
         delete g_flowTimerRingSprites[j];
         g_flowTimerRingSprites[j] = 0;
     }
-    teSingleton<clMenuInput>::DeleteInstance();
-    clButtonLamp::Destroy();
-    SpriteHandle_ResetAll();
-    clRom_PurgeAll();
+    ReleaseSceneResources();
 }
 
 /* ==== clFlow::Update (0x801B8EC0) ==== */

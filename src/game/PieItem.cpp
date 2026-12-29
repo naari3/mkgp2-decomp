@@ -215,7 +215,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
             return;
         }
         case ITEMCOLL_BLOCKED:
-            RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));
+            Item_SayBlocked(item, context->driver);
             context->target = ItemTracker_GetTargetKart(item);
             item->HitOff();
             SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position);
@@ -223,14 +223,14 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
             PieItem_React(item, ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(context->driver, ItemTracker_GetTargetKart(item));
+            Item_SayDeflected(item, context->driver);
             context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
             item->FaceVelocityOffTrack();
             context->timers[2] = 5;
             break;
         case ITEMCOLL_HELD:
-            RaceVoice_OnItemHeld(context->driver, ItemTracker_GetTargetKart(item));
+            Item_SayHeld(item, context->driver);
             context->target = ItemTracker_GetTargetKart(item);
             item->HitOff();
             PieItem_React(item, ITEM_REACT_TETHER);
