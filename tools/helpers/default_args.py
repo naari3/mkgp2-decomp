@@ -7,7 +7,8 @@ The VALUEs are for the last parameters, in order. Changes the declaration in
 HEADER, then every call in src/game and include/game whose last arguments are
 those values. Calls with a computed value keep it. MWCC compiles a default
 argument like the written one, so main.dol must stay identical; build after
-each function. Run without arguments it lists the functions whose calls mostly
+each function. Run it again after a rebase to
+catch new calls. Run without arguments it lists the functions whose calls mostly
 end in the same constants.
 
 Only for arguments that say "nothing special" (no output wanted, the current
@@ -97,7 +98,7 @@ def main():
         if not params or len(params) < len(values) or text[end + 1:end + 2] not in ";" and \
                 not re.match(r"\)\s*(const)?\s*[;:{]", text[end:]):
             continue
-        if not re.match(r"\s*(const |unsigned |signed |struct )*\w+[\s*&]+\w+\s*$", text[slice(*params[-1])]):
+        if not re.match(r"\s*(const |unsigned |signed |struct )*\w+[\s*&]+\w+\s*(=.*)?$", text[slice(*params[-1])]):
             continue
         if total is not None:
             sys.exit("%s is declared more than once in %s" % (name, header))
