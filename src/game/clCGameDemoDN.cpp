@@ -59,7 +59,7 @@ clCGameDemoDN::clCGameDemoDN() {
     clNormal3D *m = 0;
     for (int i = 0; i < 3; i++) {
         m = new clNormal3D(g_demoDNStadiumModels[i], 0);
-        m->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        m->SetAnimLoop();
         models.push_back(m);
     }
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);

@@ -112,7 +112,7 @@ static void InitModels() {
 MapEffectFA::MapEffectFA() {
     if (g_mapEffectFARefCount == 0) {
         g_mapEffectFASharedModel = new clNormal3D("KPC_kameck.dat", 1);
-        g_mapEffectFASharedModel->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        g_mapEffectFASharedModel->SetAnimLoop();
         g_mapEffectFASharedJoint = g_mapEffectFASharedModel->ResolveJointByName("KPC_chara_stick_null_joint");
         MObjDefaultClass_Override();
         InitModels();

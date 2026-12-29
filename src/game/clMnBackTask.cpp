@@ -138,10 +138,10 @@ clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCoun
     scene.reset(new clCamera(name));
     lobj.reset(new LObjList(name, 1));
     model0.reset(new clNormal3D(name, 0));
-    model0->SetAnimLoop(0.0f, 0, 0.5f, 0.0f, 0.0f);
+    model0->SetAnimLoop(0.0f, 0, 0.5f);
     name = kSelectBgFiles[1];
     model1.reset(new clNormal3D(name, 1));
-    model1->SetAnimLoop(0.0f, 0, 0.5f, 0.0f, 0.0f);
+    model1->SetAnimLoop(0.0f, 0, 0.5f);
     if (ccClass != 0) {
         fade->Set(1.0f, 1.0f, 1);
         model1->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);

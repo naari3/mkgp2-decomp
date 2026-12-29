@@ -3605,7 +3605,7 @@ void clCSPartsSales2::LoadModeModel(int mode) {
     if (models[mode] == 0) {
         models[mode] = new clNormal3D(path, 0);
         if (models[mode] != 0) {
-            models[mode]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+            models[mode]->SetAnimLoop();
         }
         if (models[mode] != 0) {
             models[mode]->Exec();
@@ -4286,7 +4286,7 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
         list->AcquireACamera(g_salesCameraKeys[j].id);
         list->AcquireLights(g_salesCameraKeys[j].id);
         if ((o = list->AcquireModel(g_salesCameraKeys[j].id)) != 0) {
-            o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+            o->SetAnimLoop();
         }
     }
     PreloadEffectResources(FXSET_CUP_MR);
@@ -4410,13 +4410,13 @@ inline clCSPartsExplain::clCSPartsExplain()
     {
         clNormal3D *o;
         if ((o = cache->AcquireModel(ATTRACT_DK_01)) != 0) {
-            o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+            o->SetAnimLoop();
         }
         if ((o = cache->AcquireModel(ATTRACT_DK_02)) != 0) {
-            o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+            o->SetAnimLoop();
         }
         if ((o = cache->AcquireModel(ATTRACT_DK_03)) != 0) {
-            o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+            o->SetAnimLoop();
         }
     }
     PreloadEffectResources(FXSET_CUP_DK);

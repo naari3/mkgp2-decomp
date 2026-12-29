@@ -657,7 +657,7 @@ inline BlackShell::BlackShell(HSD_JObj *hand, float spd) {
 }
 
 static inline void StartAnim(clNormal3D *&model) {
-    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop();
     model->SetJObjPositionXYZ(0.0f, 15.0f, 40.0f);
 }
 
@@ -795,9 +795,9 @@ inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
         hand = new clNormal3D("boss_koopa_end.dat", 0);
     }
     effect = new clNormal3D("koopadead.dat", 0);
-    body->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    hand->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    effect->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    body->SetAnimLoop();
+    hand->SetAnimLoop();
+    effect->SetAnimLoop();
     scene = new clACamera("challenge_demo_KP_end.dat");
     scene->Start(0.0f, 1.0f);
     spinA = body->ResolveJointByName("KP_callenge_zyougan01_joint");

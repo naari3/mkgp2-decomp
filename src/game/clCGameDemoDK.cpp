@@ -46,7 +46,7 @@ clCGameDemoDK::clCGameDemoDK() {
     driver->EquipItem(ITEM_10T_HAMMER);
     ProcessSystemTick(0);
     shells = new clNormal3D("challenge_demo_nokonoko.dat", 0);
-    shells->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    shells->SetAnimLoop();
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 

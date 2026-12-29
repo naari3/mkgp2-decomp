@@ -86,7 +86,7 @@ void cLNormal3DWrap_Slot::Render() {
     if (uvMtxValid == 1) {
         HSD_TObjSetUVMtx(uvMtx);
     }
-    obj->SetAnimLoop(animFrame, 0, 1.0f, 0.0f, 0.0f);
+    obj->SetAnimLoop(animFrame);
     obj = model->GetInstance();
     if (joint == 0) {
         obj->RenderJObjTree(7);

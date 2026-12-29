@@ -88,7 +88,10 @@ struct clNormal3D {
     int CountJObjs(HSD_JObj *jobj, int count);
     int StartAnim(float frame, float speed, float endFrame);
     int Exec();
-    int SetAnimLoop(float frame, clNormal3D *source, float speed, float loopFrame, float endFrame);
+    /* Without arguments: the model's own animation from frame 0 to its end,
+     * over and over. */
+    int SetAnimLoop(float frame = 0.0f, clNormal3D *source = 0, float speed = 1.0f, float loopFrame = 0.0f,
+                    float endFrame = 0.0f);
     HSD_JObj *ResolveJointByName(const char *name);
     HSD_JObj *GetRootJObj();
     int ClearAnimBinding();

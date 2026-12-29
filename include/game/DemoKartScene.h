@@ -123,7 +123,7 @@ static inline void DemoScene_Load(clACamera *&scene, clNormal3D *&normal, const 
     scene = new clACamera(file, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(file, 0);
-    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    normal->SetAnimLoop();
 }
 
 /* The start of a demo scene's frame: draw buckets cleared, the

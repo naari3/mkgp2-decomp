@@ -324,7 +324,7 @@ void SpriteSlot::SetAnim(signed char anim, float frame) {
     }
     state = SPRITE_ANIM_PLAYING;
     this->frame = t - g_itemDescriptorTable[modelIndex].anims[this->anim].start;
-    object->SetAnimLoop(GetFrame(), 0, 1.0f, 0.0f, 0.0f);
+    object->SetAnimLoop(GetFrame());
     ClearAnimSpeed();
 }
 

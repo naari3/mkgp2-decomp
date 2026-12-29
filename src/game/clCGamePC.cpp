@@ -224,7 +224,7 @@ struct BLObstacles {
                 model[i]->SetJObjScaleXYZ(12.5f, 12.5f, 12.5f);
             }
         }
-        model[6]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        model[6]->SetAnimLoop();
         for (unsigned int j = 0; j < BIRIBIRI_OBSTACLES; j++) {
             Vec d;
             obstacles[j].a = g_biribiriObstacles[j].a;

@@ -1336,7 +1336,7 @@ static void ReportLoadErrors(int line) { OSReport("Can't Load File!! - EnmyFaceE
 void clEFacePoly::Trigger(int item) {
     effect->Start(item);
     for (int i = 0; i < 2; i++) {
-        models[i]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        models[i]->SetAnimLoop();
     }
     timer = 0;
 }

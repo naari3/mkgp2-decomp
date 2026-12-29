@@ -166,7 +166,7 @@ BananaField::BananaField(int course) {
     model = new clNormal3D("it_a_01_banana.dat", 1);
     model->SetJObjScaleXYZ(2.5f, 2.5f, 2.5f);
     model->SetJObjRotationY(DEG_TO_RAD(180.0f));
-    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop();
     model->SetAnimFrame(153.0f);
     model->Exec();
     SpawnRow *spawn = g_bananaSpawnTables[course];

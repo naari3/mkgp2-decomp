@@ -46,7 +46,7 @@ clCGameDemoPC::clCGameDemoPC() {
     joint = normal->ResolveJointByName(g_challengeDemoPLPlayerJoint);
     ProcessSystemTick(0);
     obj = new clNormal3D("PL_challenge_obj.dat", 0);
-    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    obj->SetAnimLoop();
     obj->SetFlags(RENDER_XLU, 0);
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }

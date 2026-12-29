@@ -815,7 +815,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     const float *scale = displayScale;
     normals[selection]->SetAnimLoop(scale[0], 0, 1.0f, scale[0], scale[1]);
     if (alternateNormals[selection]) {
-        alternateNormals[selection]->SetAnimLoop(1.0f, 0, 1.0f, 0.0f, 0.0f);
+        alternateNormals[selection]->SetAnimLoop(1.0f);
     }
     joint =
         normals[selection]->ResolveJointByName("demo_chara_kart_null_joint");

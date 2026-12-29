@@ -38,7 +38,7 @@ clCGameDemoMR::clCGameDemoMR() {
     joint = normal->ResolveJointByName(g_challengeDemoMHPlayerJoint);
     ProcessSystemTick(0);
     obj = new clNormal3D("MH_challenge_obj.dat", 0);
-    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    obj->SetAnimLoop();
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 

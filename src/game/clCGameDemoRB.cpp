@@ -59,7 +59,7 @@ clCGameDemoRB::clCGameDemoRB() {
     } else {
         obj = new clNormal3D(g_roboMarioWFile, 0);
     }
-    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    obj->SetAnimLoop();
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 

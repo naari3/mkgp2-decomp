@@ -203,7 +203,7 @@ clDNBress::clDNBress(HSD_JObj *) {
         anim->LoadGroup("DNA_dino_er.dat", 0, model, kDinoEMotions);
     }
     if (model) {
-        model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        model->SetAnimLoop();
     }
     if (model) {
         if (type == 0) {
@@ -545,7 +545,7 @@ void clDNBress::Update() {
         if (timer == 0) {
             timer = 0;
             phase = 0;
-            model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+            model->SetAnimLoop();
             anim->SeekMapAnims(0, 0);
         } else if (timer == g_dnBressWindupSoundFrame[type]) {
             HSD_JObj *jobj = joint;

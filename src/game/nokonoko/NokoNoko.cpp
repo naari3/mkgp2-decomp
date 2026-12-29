@@ -139,7 +139,7 @@ static inline void ResetHit() {
 
 static inline void LoadModel(int i, int clone) {
     g_nokonokoModels[i] = new clNormal3D(g_nokoNokoAnimFiles[i], clone);
-    g_nokonokoModels[i]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    g_nokonokoModels[i]->SetAnimLoop();
     g_nokonokoModels[i]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
 }
 

@@ -56,7 +56,7 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
         return;
     }
     model = new clNormal3D(g_shootingStarModelName, 0);
-    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop();
     billboard = new clNormal3D(g_starDustModelName, 1);
     matrices = new ShootingStar[count];
     int i;
