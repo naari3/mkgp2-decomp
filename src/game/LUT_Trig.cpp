@@ -4106,9 +4106,11 @@ const float g_cosineTable[32769] = {
 #define INDEX_PER_DEGREE (65536.0f / 360.0f)
 #define INDEX_PER_RADIAN ((float)(65536.0 / 6.283185307179586))
 
-/* Angle to 16-bit table index, rounded to nearest. The rounding term has to
- * stand inside the one expression: as a local of its own the code is the
- * same but its constants come in front of `scale` in the literal pool. */
+/* Angle to 16-bit table index, cut towards zero after a nudge of half a
+ * 65536th away from it (far less than half a step, so this is not rounding to
+ * the nearest index). The nudge has to stand inside the one expression: as a
+ * local of its own the code is the same but its constants come in front of
+ * `scale` in the literal pool. */
 static int AngleToIndex(float angle, float scale) {
     return (int)(scale * angle + ((angle > 0.0f) ? 0.5f / 65536.0f : -0.5f / 65536.0f));
 }
