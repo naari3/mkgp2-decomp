@@ -4372,6 +4372,13 @@ void clTestMode::CardRwStatus_Draw(int status1, int status2, int status3)
 {
     DrawText(text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", status1, status2, status3);
 }
+
+inline void clTestMode::DrawCardError(const char *code, const char *message) {
+    DrawText(text, 84, 192, 7, 1.0f, code);
+    DrawText(text, 84, 216, 7, 1.0f, message);
+    DrawBlinking(264, "PLEASE PRESS TEST BUTTON");
+}
+
 extern "C" {
 
 unsigned char clTestMode::CardRW_ErrorDisplay(unsigned char draw,
@@ -4382,41 +4389,31 @@ unsigned char clTestMode::CardRW_ErrorDisplay(unsigned char draw,
     if (text == 0) return 1;
     if (error == CARDRW_ERR_LINK) {
         if (draw) {
-            DrawText(text, 84, 192, 7, 1.0f, "E51");
-            DrawText(text, 84, 216, 7, 1.0f, "CARD R/W LINK ERROR");
-            DrawBlinking(264, "PLEASE PRESS TEST BUTTON");
+            DrawCardError("E51", "CARD R/W LINK ERROR");
         }
         return 1;
     }
     if (error == CARDRW_ERR_WRITE) {
         if (draw) {
-            DrawText(text, 84, 192, 7, 1.0f, "E52");
-            DrawText(text, 84, 216, 7, 1.0f, "CARD R/W DATA WRITE ERROR");
-            DrawBlinking(264, "PLEASE PRESS TEST BUTTON");
+            DrawCardError("E52", "CARD R/W DATA WRITE ERROR");
         }
         return 1;
     }
     if (error == CARDRW_ERR_JAM || error == CARDRW_ERR_EJECT_JAM) {
         if (draw) {
-            DrawText(text, 84, 192, 7, 1.0f, "E53");
-            DrawText(text, 84, 216, 7, 1.0f, "CARD R/W CARD JAM ERROR");
-            DrawBlinking(264, "PLEASE PRESS TEST BUTTON");
+            DrawCardError("E53", "CARD R/W CARD JAM ERROR");
         }
         return 1;
     }
     if (error == CARDRW_ERR_PRINTER) {
         if (draw) {
-            DrawText(text, 84, 192, 7, 1.0f, "E54");
-            DrawText(text, 84, 216, 7, 1.0f, "CARD R/W PRINTER ERROR");
-            DrawBlinking(264, "PLEASE PRESS TEST BUTTON");
+            DrawCardError("E54", "CARD R/W PRINTER ERROR");
         }
         return 1;
     }
     if (error == CARDRW_ERR_SYSTEM) {
         if (draw) {
-            DrawText(text, 84, 192, 7, 1.0f, "E55");
-            DrawText(text, 84, 216, 7, 1.0f, "CARD R/W SYSTEM ERROR");
-            DrawBlinking(264, "PLEASE PRESS TEST BUTTON");
+            DrawCardError("E55", "CARD R/W SYSTEM ERROR");
         }
         return 1;
     }
