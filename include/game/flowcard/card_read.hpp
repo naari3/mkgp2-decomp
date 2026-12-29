@@ -98,7 +98,7 @@ inline void CardRead::TickInsert() {
         return;
     }
     if (this->panel->Choice() == 0 && !Sci2Card_IsCardInReader()) {
-        this->panel->state = 1;
+        this->panel->state = ChoicePanel::STATE_CHOOSING;
         if (GetInput()) {
             teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
         }

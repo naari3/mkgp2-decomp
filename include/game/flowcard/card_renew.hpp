@@ -71,7 +71,7 @@ inline void CardRenew::TickChoice() {
     } else if (this->panel->Choice() == 0) {
         if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_RENEW) > 0) {
             this->credit->Show();
-            this->panel->state = 1;
+            this->panel->state = ChoicePanel::STATE_CHOOSING;
             if (GetInput()) {
                 teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             }

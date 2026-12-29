@@ -206,10 +206,12 @@ inline bool CardRenew::RWError() {
 /* 0x20: the purchase of a new card from the dispenser when none was read
  * (main flow +0x10; coins on CREDIT_SLOT_CARD_BUY). */
 struct NewCardBuy {
-    /* Steps: wait for the panel, let the player pay or skip (CHOICE; CREDIT
-     * while the coins are counted), dispense and write the new card
-     * (card_save_trigger(0)), close. NOTICE shows a message (cards off, or
-     * no new cards in the dispenser); ERROR an E5x code. */
+    /* Steps: let the player pay or skip (CHOICE; CREDIT while the coins
+     * are counted), dispense and write the new card (card_save_trigger(0)),
+     * close. NOTICE shows a message (cards off, or no new cards in the
+     * dispenser); ERROR an E5x code. OPEN (wait for the panel, then check
+     * the dispenser again) is never entered: the constructor starts in
+     * CHOICE. */
     enum State {
         STATE_OPEN = 0,
         STATE_CHOICE = 1,
@@ -256,7 +258,8 @@ struct InputManager;
 struct CardRead {
     /* Steps: wait for the panel to open, have the reader take in a card,
      * read it; when no card got in, cancel the wait, ask the status and try
-     * the take-in again (three tries), eject an unusable card, then close.
+     * the take-in again (three tries, two in versus), eject an unusable card,
+     * then close.
      * NOTICE shows a message (cards off) first; ERROR shows an E5x code. */
     enum State {
         STATE_OPEN = 0,
