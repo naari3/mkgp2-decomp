@@ -1,5 +1,13 @@
 #ifndef GAME_CLFLOWCOURSEBANNER_H
 #define GAME_CLFLOWCOURSEBANNER_H
+static inline int FadeAlpha(int timer) {
+    return (int)(255.0f * ((float)timer / 5.0f));
+}
+
+static inline int FadeOutAlpha(int timer) {
+    return (int)(255.0f * (1.0f - (float)timer / 5.0f));
+}
+
 /* CourseBanner::Update, the banner's per-frame fade, defined in a header in the
  * original, included right before clFlowCourse::Update: with -inline deferred
  * it is generated right after that function, and -sym on places it after

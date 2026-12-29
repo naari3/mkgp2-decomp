@@ -237,17 +237,11 @@ inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     labels[1].SetColor(0xFFFFFF00);
 }
 
-static inline int FadeAlpha(int timer) {
-    return (int)(255.0f * ((float)timer / 5.0f));
-}
 /* Puts a sprite, if there is one, at x on a page scrolled by scroll. */
 static inline void ScrollSprite(Sprite *&sprite, float x, const float &scroll) {
     if (sprite) {
         sprite->x = x + scroll;
     }
-}
-static inline int FadeOutAlpha(int timer) {
-    return (int)(255.0f * (1.0f - (float)timer / 5.0f));
 }
 /* With -inline deferred CW generates the functions at the end of the TU in
  * reverse source order, so they are defined here from last to first. */

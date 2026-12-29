@@ -203,14 +203,6 @@ FlameCurve g_subFlameCurves[2] = {
 };
 Vec g_kartTrailScale = { 1.0f, 0.6f, 1.0f };
 
-static inline void KartFx_Release(DrawEffect **effect, int finished)
-{
-    if (*effect != 0) {
-        (*effect)->finished = finished;
-    }
-    *effect = 0;
-}
-
 /* DrawEffect::finished of the tyre mark effects. */
 enum TireMarkEnd {
     TIREMARK_DETACH = 1, /* the ground changed: leave the last piece behind */
@@ -4452,23 +4444,23 @@ void DrawEffect::ReleaseCallbackResources()
         return;
     }
     KartFxState *fx = &kartFx;
-    KartFx_Release(&fx->spin, 1);
-    KartFx_Release(&fx->elec, 1);
-    KartFx_Release(&fx->dizzyStars, 1);
-    KartFx_Release(&fx->tint, 1);
-    KartFx_Release(&fx->kakukaku, 1);
-    KartFx_Release(&fx->guruSwirl, 1);
-    KartFx_Release(&fx->freeze, 1);
-    KartFx_Release(&fx->itemSeal, 1);
-    KartFx_Release(&fx->onchiSound, 1);
-    KartFx_Release(&fx->kyuusyuu, 1);
-    KartFx_Release(&fx->unusedEffect, 1);
-    KartFx_Release(&fx->shield, 1);
-    KartFx_Release(&fx->reflectShield, 1);
+    DrawEffect_FinishAndClear(&fx->spin);
+    DrawEffect_FinishAndClear(&fx->elec);
+    DrawEffect_FinishAndClear(&fx->dizzyStars);
+    DrawEffect_FinishAndClear(&fx->tint);
+    DrawEffect_FinishAndClear(&fx->kakukaku);
+    DrawEffect_FinishAndClear(&fx->guruSwirl);
+    DrawEffect_FinishAndClear(&fx->freeze);
+    DrawEffect_FinishAndClear(&fx->itemSeal);
+    DrawEffect_FinishAndClear(&fx->onchiSound);
+    DrawEffect_FinishAndClear(&fx->kyuusyuu);
+    DrawEffect_FinishAndClear(&fx->unusedEffect);
+    DrawEffect_FinishAndClear(&fx->shield);
+    DrawEffect_FinishAndClear(&fx->reflectShield);
     fx->ReleaseTrailGroup();
-    KartFx_Release(&fx->sideWater, 1);
-    KartFx_Release(&fx->grassAhead, 1);
-    KartFx_Release(&fx->driftGlow, 1);
+    DrawEffect_FinishAndClear(&fx->sideWater);
+    DrawEffect_FinishAndClear(&fx->grassAhead);
+    DrawEffect_FinishAndClear(&fx->driftGlow);
     Free();
 }
 
