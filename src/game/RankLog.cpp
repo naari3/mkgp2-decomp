@@ -798,7 +798,7 @@ void clRankLog::ResetRaceStagingState()
     initStartRace();
 }
 
-void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot) {}
+void clRankLog::PreFinalizeHook(int kartSlot) {}
 
 /* The play count class from the total score: 0, or 1 up to a score of 3. */
 static void UpdatePlayCount() {
@@ -845,7 +845,7 @@ void clRankLog::HandleRaceResult(int result, int running) {
     DetermineTitle(0);
 }
 
-void Empty_NokoNokoHook(int hook, int value, int text) {}
+void clRankLog::NokoNokoHook(int value, int text) {}
 
 void clRankLog::CaptureRoundContext(int v, float f)
 {

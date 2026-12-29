@@ -12154,6 +12154,8 @@ constructor) and resultscene's ResultParamsSprite with the dol unchanged.
   after Resource_LoadTexUV fails, and it is not clear whether the class is
   ResCtrl (the handle pool, already a class) or a static wrapper around
   Resource_LoadTexUV, so the name would be a guess.
+  clRanklog in the log is clRankLog (the RTTI name); its two empty hooks
+  that took the singleton as an int became members.
 
 - Checked 12-28 (lane 2, tools/helpers/free_fn_census.py): card_pack and
   card_unpack (card2.cpp): the mkgp2-pc port's own C code calls them by

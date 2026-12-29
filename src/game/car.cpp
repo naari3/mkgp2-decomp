@@ -1055,7 +1055,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
         clRankLog *tracker =
             teSingleton<clRankLog>::GetInstance();
         if (tracker) {
-            TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, kartSlot);
+            tracker->PreFinalizeHook(kartSlot);
         }
         if (isPlayer == 1) {
             KartMovement *mv = movement.get();
@@ -1144,7 +1144,7 @@ void clCarObject::FrameUpdate(
     MainUpdate(buttons);
     clRankLog *t = teSingleton<clRankLog>::GetInstance();
     if (t != 0) {
-        TitleTracker_Empty_PreFinalizeHook((unsigned int)t, kartSlot);
+        t->PreFinalizeHook(kartSlot);
     }
     if (isPlayer == 1) {
         KartMovement *mov = movement.get();

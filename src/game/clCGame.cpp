@@ -616,12 +616,12 @@ int clCGame::CalcResultText(unsigned char goal, int text) {
         PlayStats_OnMissionResult_Stub();
         CheckCard(g_roundIndex > ROUND_INDEX_LAST_NORMAL, g_ccClass, CupIndexOf(g_cupId));
         if (hook != 0) {
-            Empty_NokoNokoHook((int)hook, 0, text);
+            hook->NokoNokoHook(0, text);
         }
     } else {
         PlayerData_RecordCupClear(&g_playerData, g_cupId, afterFinal, 0);
         if (hook != 0) {
-            Empty_NokoNokoHook((int)hook, -1, text);
+            hook->NokoNokoHook(-1, text);
         }
     }
     RoundResult_GetInstance()->challengeGoal = goal;
