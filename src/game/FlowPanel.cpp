@@ -161,7 +161,7 @@ void FlowPanel::Update(bool pressed) {
         break;
     case STATE_OPENING:
         if (timer <= 10) {
-            this->alpha = (int)(128.0f * (timer / 10.0f));
+            alpha = (int)(128.0f * (timer / 10.0f));
         }
         if (timer >= 8) {
             float t = ((float)timer - 8.0f) / 8.0f;
@@ -188,7 +188,7 @@ void FlowPanel::Update(bool pressed) {
         break;
     case STATE_CLOSING:
         if (timer <= 15) {
-            this->alpha = (int)(128.0f * (1.0f - timer / 15.0f));
+            alpha = (int)(128.0f * (1.0f - timer / 15.0f));
         }
         {
             float t = 1.0f - timer / 15.0f;

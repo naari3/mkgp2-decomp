@@ -661,17 +661,17 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     Draw2D_TextF0Alpha(0, 424.0f, 378.0f, alpha, Item_GetDescription(item, 0));
     Draw2D_TextF0Alpha(0, 424.0f, 398.0f, alpha, Item_GetDescription(item, 1));
     Draw2D_TextF0Alpha(0, 424.0f, 418.0f, alpha, Item_GetDescription(item, 2));
-    if (this->itemTrio != 0) {
-        this->itemTrio->SetColor(alpha);
-        this->itemTrio->Apply();
-    } else if (this->pumpPair != 0) {
-        this->pumpPair->SetAlpha(alpha);
-        this->pumpPair->Apply();
+    if (itemTrio != 0) {
+        itemTrio->SetColor(alpha);
+        itemTrio->Apply();
+    } else if (pumpPair != 0) {
+        pumpPair->SetAlpha(alpha);
+        pumpPair->Apply();
     } else {
-        this->itemModel->SetAlpha(alpha);
-        PreviewModel_Queue(this->itemModel, 1);
+        itemModel->SetAlpha(alpha);
+        PreviewModel_Queue(itemModel, 1);
     }
-    this->itemFader->alpha = alpha;
+    itemFader->alpha = alpha;
 }
 void clCSSceneAccolade::DrawPrize(float alpha) {
     int item = this->item;
@@ -726,7 +726,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     } else {
         Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetLangText(LANG_WINNER_GOT_PRIZE, -1), Chara_GetName(slot->character, -1));
     }
-    this->itemFader->alpha = alpha;
+    itemFader->alpha = alpha;
 }
 inline void clCSSceneAccolade::RunBothScenes() {
     resultStage->Update();
@@ -736,12 +736,12 @@ inline void clCSSceneAccolade::RunBothScenes() {
 }
 
 void clCSSceneAccolade::Update() {
-    if (this->done != 0) {
+    if (done != 0) {
         return;
     }
     unsigned char hit = 0;
-    if (this->state == STATE_DONE) {
-        this->done = 1;
+    if (state == STATE_DONE) {
+        done = 1;
         return;
     }
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
@@ -749,241 +749,241 @@ void clCSSceneAccolade::Update() {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         hit = 1;
     }
-    switch (this->state) {
+    switch (state) {
     case STATE_FADE_IN:
-        if (this->fanfareOn == 0) {
+        if (fanfareOn == 0) {
             SoundMgr_Play(SE_FANFARE);
-            this->fanfareOn = 1;
+            fanfareOn = 1;
         }
-        DrawScreenFill(6, 0.0f, 0.0f, 0.0f, 1.0f - this->t / 30.0f);
-        if (this->t >= 30.0f) {
-            this->state = STATE_STAGE_START;
-            this->t = 0.0f;
-            this->resultStage->Start();
+        DrawScreenFill(6, 0.0f, 0.0f, 0.0f, 1.0f - t / 30.0f);
+        if (t >= 30.0f) {
+            state = STATE_STAGE_START;
+            t = 0.0f;
+            resultStage->Start();
             SetRumbleOutput(0, 1);
         }
         break;
     case STATE_STAGE_START:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        this->platform->Start();
-        this->t = 0.0f;
-        this->state = STATE_PLATFORM;
+        resultStage->Update();
+        resultStage->Draw();
+        platform->Start();
+        t = 0.0f;
+        state = STATE_PLATFORM;
         break;
     case STATE_PLATFORM:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        if (this->platform->IsDone() == 1) {
-            this->state = STATE_PLATFORM_DONE;
-            this->t = 0.0f;
+        resultStage->Update();
+        resultStage->Draw();
+        if (platform->IsDone() == 1) {
+            state = STATE_PLATFORM_DONE;
+            t = 0.0f;
         }
         break;
     case STATE_PLATFORM_DONE:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        this->state = STATE_RESULT;
-        this->t = 0.0f;
+        resultStage->Update();
+        resultStage->Draw();
+        state = STATE_RESULT;
+        t = 0.0f;
         break;
     case STATE_RESULT:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        if (this->t >= 120.0f) {
-            if (this->item != 0) {
-                this->state = STATE_PRIZE_IN;
-            } else if (this->titleEarned != 0) {
-                this->state = STATE_TITLE_FADE_IN;
-            } else if (this->cupCleared != 0) {
-                this->state = STATE_COINS_FADE_IN;
-            } else if (this->titleChanged != 0) {
-                this->state = STATE_TITLE_SCENE_IN;
+        resultStage->Update();
+        resultStage->Draw();
+        if (t >= 120.0f) {
+            if (item != 0) {
+                state = STATE_PRIZE_IN;
+            } else if (titleEarned != 0) {
+                state = STATE_TITLE_FADE_IN;
+            } else if (cupCleared != 0) {
+                state = STATE_COINS_FADE_IN;
+            } else if (titleChanged != 0) {
+                state = STATE_TITLE_SCENE_IN;
             } else {
-                this->state = STATE_FADE_OUT;
+                state = STATE_FADE_OUT;
             }
-            this->t = 0.0f;
+            t = 0.0f;
         }
         break;
     case STATE_PRIZE_IN:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        if (this->winnerIsLocal != 0) {
-            this->DrawItem(this->t / 30.0f);
+        resultStage->Update();
+        resultStage->Draw();
+        if (winnerIsLocal != 0) {
+            DrawItem(t / 30.0f);
         } else {
-            this->DrawPrize(this->t / 30.0f);
+            DrawPrize(t / 30.0f);
         }
-        if (this->t >= 30.0f) {
-            this->t = 0.0f;
-            this->state = STATE_PRIZE_SHOW;
+        if (t >= 30.0f) {
+            t = 0.0f;
+            state = STATE_PRIZE_SHOW;
         }
         break;
     case STATE_PRIZE_SHOW:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        if (this->winnerIsLocal != 0) {
-            this->DrawItem(1.0f);
+        resultStage->Update();
+        resultStage->Draw();
+        if (winnerIsLocal != 0) {
+            DrawItem(1.0f);
         } else {
-            this->DrawPrize(1.0f);
+            DrawPrize(1.0f);
         }
-        if (this->t >= 240.0f || hit) {
-            this->state = STATE_PRIZE_OUT;
-            this->t = 0.0f;
+        if (t >= 240.0f || hit) {
+            state = STATE_PRIZE_OUT;
+            t = 0.0f;
         }
         break;
     case STATE_PRIZE_OUT:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        if (this->winnerIsLocal != 0) {
-            this->DrawItem(1.0f - this->t / 30.0f);
+        resultStage->Update();
+        resultStage->Draw();
+        if (winnerIsLocal != 0) {
+            DrawItem(1.0f - t / 30.0f);
         } else {
-            this->DrawPrize(1.0f - this->t / 30.0f);
+            DrawPrize(1.0f - t / 30.0f);
         }
-        if (this->t >= 30.0f) {
-            this->t = 0.0f;
-            if (this->titleEarned != 0) {
-                this->state = STATE_TITLE_FADE_IN;
-            } else if (this->cupCleared != 0) {
-                this->state = STATE_COINS_FADE_IN;
-            } else if (this->titleChanged != 0) {
-                this->state = STATE_TITLE_SCENE_IN;
+        if (t >= 30.0f) {
+            t = 0.0f;
+            if (titleEarned != 0) {
+                state = STATE_TITLE_FADE_IN;
+            } else if (cupCleared != 0) {
+                state = STATE_COINS_FADE_IN;
+            } else if (titleChanged != 0) {
+                state = STATE_TITLE_SCENE_IN;
             } else {
-                this->state = STATE_FADE_OUT;
+                state = STATE_FADE_OUT;
             }
         }
         break;
     case STATE_TITLE_SCENE_IN:
-        this->titleSceneStarted = 1;
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        this->titleFade = 0.5f * this->t / 30.0f;
-        this->titleScene->Update();
-        this->titleScene->Draw();
-        if (this->t >= 30.0f) {
-            this->state = STATE_TITLE_SCENE;
-            this->t = 0.0f;
+        titleSceneStarted = 1;
+        resultStage->Update();
+        resultStage->Draw();
+        titleFade = 0.5f * t / 30.0f;
+        titleScene->Update();
+        titleScene->Draw();
+        if (t >= 30.0f) {
+            state = STATE_TITLE_SCENE;
+            t = 0.0f;
         }
         break;
     case STATE_TITLE_SCENE:
         RunBothScenes();
-        if (this->titleScene->done == 1) {
+        if (titleScene->done == 1) {
             DrawScreenFill(7, 0.0f, 0.0f, 0.0f, 1.0f);
-            this->state = STATE_DONE;
-            this->done = 1;
-            this->t = 0.0f;
+            state = STATE_DONE;
+            done = 1;
+            t = 0.0f;
         }
         break;
     case STATE_TITLE_SCENE_HOLD:
         RunBothScenes();
-        if (this->t >= 20.0f) {
-            this->state = STATE_DONE;
-            this->done = 1;
-            this->t = 0.0f;
+        if (t >= 20.0f) {
+            state = STATE_DONE;
+            done = 1;
+            t = 0.0f;
         }
         break;
     case STATE_TITLE_FADE_IN:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        if (this->titleFade < 0.5f) {
-            this->titleFade = 0.5f * this->t / 30.0f;
+        resultStage->Update();
+        resultStage->Draw();
+        if (titleFade < 0.5f) {
+            titleFade = 0.5f * t / 30.0f;
         }
-        if (this->t >= 30.0f) {
-            this->state = STATE_TITLE_PANEL;
-            this->t = 0.0f;
+        if (t >= 30.0f) {
+            state = STATE_TITLE_PANEL;
+            t = 0.0f;
         }
         break;
     case STATE_TITLE_PANEL:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        if (this->titlePanel != 0) {
-            this->titlePanel->Update();
-            this->titlePanel->Draw();
+        resultStage->Update();
+        resultStage->Draw();
+        if (titlePanel != 0) {
+            titlePanel->Update();
+            titlePanel->Draw();
         }
-        if (this->titlePanel != 0 && this->titlePanel->IsDone()) {
-            this->state = STATE_TITLE_PANEL_DONE;
-            this->t = 0.0f;
+        if (titlePanel != 0 && titlePanel->IsDone()) {
+            state = STATE_TITLE_PANEL_DONE;
+            t = 0.0f;
         }
         break;
     case STATE_TITLE_PANEL_DONE:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        this->state = STATE_COINS_FADE_IN;
-        this->t = 0.0f;
+        resultStage->Update();
+        resultStage->Draw();
+        state = STATE_COINS_FADE_IN;
+        t = 0.0f;
         break;
     case STATE_COINS_FADE_IN:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        if (this->titleFade < 0.5f) {
-            this->titleFade = 0.5f * this->t / 30.0f;
+        resultStage->Update();
+        resultStage->Draw();
+        if (titleFade < 0.5f) {
+            titleFade = 0.5f * t / 30.0f;
         }
-        if (this->t >= 30.0f) {
-            this->state = STATE_COINS;
-            this->t = 0.0f;
+        if (t >= 30.0f) {
+            state = STATE_COINS;
+            t = 0.0f;
         }
         break;
     case STATE_COINS:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        this->coinPanel->Update();
-        if (this->coinPanel->finished != 0) {
-            this->state = STATE_COINS_FADE_OUT;
-            this->t = 0.0f;
+        resultStage->Update();
+        resultStage->Draw();
+        coinPanel->Update();
+        if (coinPanel->finished != 0) {
+            state = STATE_COINS_FADE_OUT;
+            t = 0.0f;
         }
         break;
     case STATE_COINS_FADE_OUT:
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        this->coinPanel->Update();
-        DrawScreenFill(7, 0.0f, 0.0f, 0.0f, this->t / 30.0f);
-        this->titleFade = this->t / 30.0f;
-        if (this->t >= 30.0f) {
-            this->state = STATE_DONE;
-            this->done = 1;
-            this->t = 0.0f;
+        resultStage->Update();
+        resultStage->Draw();
+        coinPanel->Update();
+        DrawScreenFill(7, 0.0f, 0.0f, 0.0f, t / 30.0f);
+        titleFade = t / 30.0f;
+        if (t >= 30.0f) {
+            state = STATE_DONE;
+            done = 1;
+            t = 0.0f;
         }
         break;
     case STATE_FADE_OUT:
-        if (this->fanfareOn != 0) {
+        if (fanfareOn != 0) {
             ClSound_FadeOut(SE_FANFARE, 5);
-            this->fanfareOn = 0;
+            fanfareOn = 0;
         }
-        this->resultStage->Update();
-        this->resultStage->Draw();
-        if (this->titleSceneStarted != 0) {
-            this->titleScene->Update();
-            this->titleScene->Draw();
+        resultStage->Update();
+        resultStage->Draw();
+        if (titleSceneStarted != 0) {
+            titleScene->Update();
+            titleScene->Draw();
         }
-        DrawScreenFill(7, 0.0f, 0.0f, 0.0f, this->t / 30.0f);
-        if (this->t >= 30.0f) {
-            this->state = STATE_DONE;
-            this->done = 1;
-            this->t = 0.0f;
+        DrawScreenFill(7, 0.0f, 0.0f, 0.0f, t / 30.0f);
+        if (t >= 30.0f) {
+            state = STATE_DONE;
+            done = 1;
+            t = 0.0f;
             SetRumbleOutput(0, 0);
         }
         break;
     }
-    this->platform->Update();
-    this->confetti->Update();
-    if (this->itemFader != 0) {
-        this->itemFader->AdvanceAnim(0.0165f);
+    platform->Update();
+    confetti->Update();
+    if (itemFader != 0) {
+        itemFader->AdvanceAnim(0.0165f);
     }
-    if (this->state <= STATE_TITLE_SCENE_HOLD && this->state >= STATE_PRIZE_IN && this->titleChanged == 1 && this->titleEarned == 0 && this->cupCleared == 0 &&
+    if (state <= STATE_TITLE_SCENE_HOLD && state >= STATE_PRIZE_IN && titleChanged == 1 && titleEarned == 0 && cupCleared == 0 &&
         !ClSound_IsActive(SE_FANFARE) && !clStream_IsPlaying(BGM_SYS_SLT)) {
         ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
         clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
     }
     RumbleUpdate();
-    this->t += 1.0f;
-    if (this->updated == 0) {
-        this->updated = 1;
+    t += 1.0f;
+    if (updated == 0) {
+        updated = 1;
     }
 }
 void clCSSceneAccolade::Draw()
 {
-    if (this->done) {
+    if (done) {
         return;
     }
-    if (this->state > STATE_PLATFORM_DONE) {
-        this->portraitAlpha += 0.05f;
-        if (this->portraitAlpha > 1.0f) {
-            this->portraitAlpha = 1.0f;
+    if (state > STATE_PLATFORM_DONE) {
+        portraitAlpha += 0.05f;
+        if (portraitAlpha > 1.0f) {
+            portraitAlpha = 1.0f;
         }
         for (int i = 0; i < 6; i++) {
             int photo;
@@ -1010,44 +1010,44 @@ void clCSSceneAccolade::Draw()
                 ok = FaceEffect_GetSlotRes(&photo, &nameplate, &emblem, slot->slot, slot->character);
             }
             if (ok == 1) {
-                Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, this->portraitAlpha, photo, 0);
+                Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, portraitAlpha, photo, 0);
                 float dy = 0.0f;
                 if (!FaceEffect_IsEmblemId(nameplate)) {
                     dy = -7.1428576f;
                 }
                 float yy = sRankPortraitPos[kart][i].y;
                 yy = dy + yy;
-                Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, yy, 0.71428573f, 0.71428573f, this->portraitAlpha, nameplate, 0);
+                Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, yy, 0.71428573f, 0.71428573f, portraitAlpha, nameplate, 0);
                 if (i < 3) {
-                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, this->portraitAlpha, i + 0x14DB, 0);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, i + 0x14DB, 0);
                 } else {
-                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, this->portraitAlpha, 0x14DE, 0);
-                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, this->portraitAlpha, i + 0x14DC, 0);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, 0x14DE, 0);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, portraitAlpha, i + 0x14DC, 0);
                 }
                 const RankVec2 *q = &sRankNamePos[kart][i];
-                Draw2D_WTextF0Alpha(0, q->x, q->y, this->portraitAlpha, slot->name);
+                Draw2D_WTextF0Alpha(0, q->x, q->y, portraitAlpha, slot->name);
             } else {
                 const RankVec2 *q = &sRankNameOnlyPos[kart][i];
-                Draw2D_WTextF0Alpha(0, q->x, q->y, this->portraitAlpha, slot->name);
+                Draw2D_WTextF0Alpha(0, q->x, q->y, portraitAlpha, slot->name);
             }
         }
     }
-    DrawScreenFill(0, 0.0f, 0.0f, 0.0f, this->titleFade);
-    if (this->updated == 1) {
-        this->platform->Render();
-        this->confetti->Draw();
-        if (this->state >= STATE_TITLE_FADE_IN && this->state <= STATE_TITLE_PANEL_DONE && this->titlePanel != 0) {
-            this->titlePanel->Stop();
+    DrawScreenFill(0, 0.0f, 0.0f, 0.0f, titleFade);
+    if (updated == 1) {
+        platform->Render();
+        confetti->Draw();
+        if (state >= STATE_TITLE_FADE_IN && state <= STATE_TITLE_PANEL_DONE && titlePanel != 0) {
+            titlePanel->Stop();
         }
-        if (this->state >= STATE_PRIZE_IN && this->state <= STATE_PRIZE_OUT) {
+        if (state >= STATE_PRIZE_IN && state <= STATE_PRIZE_OUT) {
             SpriteHandle_DrawAllLayersThunk2();
         }
-        if (this->state >= STATE_COINS_FADE_IN && this->state <= STATE_COINS_FADE_OUT) {
-            this->coinPanel->Draw();
-            this->coinPanel->Render();
+        if (state >= STATE_COINS_FADE_IN && state <= STATE_COINS_FADE_OUT) {
+            coinPanel->Draw();
+            coinPanel->Render();
         }
-        if (this->itemFader != 0) {
-            this->itemFader->Draw();
+        if (itemFader != 0) {
+            itemFader->Draw();
         }
         for (int i = 0; i < 8; i++) {
             PreviewModel_RenderLayer(i);

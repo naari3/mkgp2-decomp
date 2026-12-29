@@ -88,15 +88,15 @@ void clCSPartsYNWindow::SetTimer(int frames) {
     if (frames < 0) {
         return;
     }
-    this->timer = frames;
+    timer = frames;
 }
 
 /* Counts the time left down by one frame, with the countdown sound. 0 once it
  * has run out. */
 unsigned char clCSPartsYNWindow::TickTimer() {
-    if (this->timer > 0) {
-        this->timer--;
-        UiSE_CountdownTick(this->timer);
+    if (timer > 0) {
+        timer--;
+        UiSE_CountdownTick(timer);
         return 1;
     }
     return 0;
@@ -107,8 +107,8 @@ void clCSPartsYNWindow::StartSlotAnim(int idx) {
     if (idx < 0 || idx >= 2) {
         return;
     }
-    if (this->slots[idx].t < 0.0f) {
-        this->slots[idx].t = 0.0f;
+    if (slots[idx].t < 0.0f) {
+        slots[idx].t = 0.0f;
     }
 }
 
@@ -119,13 +119,13 @@ int clCSPartsYNWindow::SetCursor(int idx) {
     if (idx < 0 || idx >= 2) {
         return 0;
     }
-    if (this->mode == YNWIN_SELECTING) {
-        if (this->cur != idx) {
-            if (this->slots[this->cur].t >= 0.0f) {
-                this->slots[this->cur].t = -1.0f;
+    if (mode == YNWIN_SELECTING) {
+        if (cur != idx) {
+            if (slots[cur].t >= 0.0f) {
+                slots[cur].t = -1.0f;
             }
-            this->cur = idx;
-            this->modeTimer = 0.0f;
+            cur = idx;
+            modeTimer = 0.0f;
             UiSE_SelectChange();
         }
         return 1;
@@ -134,7 +134,7 @@ int clCSPartsYNWindow::SetCursor(int idx) {
 }
 
 int clCSPartsYNWindow::GetCursor() {
-    return this->cur;
+    return cur;
 }
 
 void clCSPartsYNWindow::DrawSprite(int slot, int id, int flags, float x, float y, float sx, float sy, float red,
@@ -142,10 +142,10 @@ void clCSPartsYNWindow::DrawSprite(int slot, int id, int flags, float x, float y
     if (slot < 0 || slot >= 2) {
         return;
     }
-    Draw2D_SpriteScaledRGBA(this->obj, x * this->slots[slot].scx + this->slots[slot].ox,
-                            y * this->slots[slot].scy + this->slots[slot].oy, sx * this->slots[slot].scx,
-                            sy * this->slots[slot].scy, red * this->slots[slot].red, green * this->slots[slot].green,
-                            blue * this->slots[slot].blue, alpha * this->slots[slot].alpha, id, flags);
+    Draw2D_SpriteScaledRGBA(obj, x * slots[slot].scx + slots[slot].ox,
+                            y * slots[slot].scy + slots[slot].oy, sx * slots[slot].scx,
+                            sy * slots[slot].scy, red * slots[slot].red, green * slots[slot].green,
+                            blue * slots[slot].blue, alpha * slots[slot].alpha, id, flags);
 }
 
 void clCSPartsYNWindow::DrawText(int slot, const char *fmt, float x, float y, float sx, float sy, float red,
@@ -158,10 +158,10 @@ void clCSPartsYNWindow::DrawText(int slot, const char *fmt, float x, float y, fl
     va_start(ap, alpha);
     vsprintf(buf, fmt, ap);
     va_end(ap);
-    Draw2D_TextF1ScaledRGBA(this->obj, x * this->slots[slot].scx + this->slots[slot].ox,
-                            y * this->slots[slot].scy + this->slots[slot].oy, sx * this->slots[slot].scx,
-                            sy * this->slots[slot].scy, red * this->slots[slot].red, green * this->slots[slot].green,
-                            blue * this->slots[slot].blue, alpha * this->slots[slot].alpha, buf);
+    Draw2D_TextF1ScaledRGBA(obj, x * slots[slot].scx + slots[slot].ox,
+                            y * slots[slot].scy + slots[slot].oy, sx * slots[slot].scx,
+                            sy * slots[slot].scy, red * slots[slot].red, green * slots[slot].green,
+                            blue * slots[slot].blue, alpha * slots[slot].alpha, buf);
 }
 
 static inline void Tint(XfSlot *s, const float *tint) {
@@ -176,46 +176,46 @@ static inline void Tint(XfSlot *s, const float *tint) {
  * chooses, and IsReady ends the choice; the picked button then bursts out
  * along g_ynWindowBurstDirs while the other shrinks away, and both fade. */
 void clCSPartsYNWindow::Update() {
-    if (this->mode == YNWIN_DONE) {
+    if (mode == YNWIN_DONE) {
         return;
     }
-    switch (this->mode) {
+    switch (mode) {
     case YNWIN_OPENING: {
-        float k = 0.06666667f * this->modeTimer;
+        float k = 0.06666667f * modeTimer;
         for (int i = 0; i < 2; i++) {
-            this->slots[i].ox = 0.0f;
-            this->slots[i].oy = 0.0f;
-            this->slots[i].scx = k;
-            this->slots[i].scy = k;
-            this->slots[i].red = 1.0f;
-            this->slots[i].green = 1.0f;
-            this->slots[i].blue = 1.0f;
-            this->slots[i].alpha = 1.0f;
+            slots[i].ox = 0.0f;
+            slots[i].oy = 0.0f;
+            slots[i].scx = k;
+            slots[i].scy = k;
+            slots[i].red = 1.0f;
+            slots[i].green = 1.0f;
+            slots[i].blue = 1.0f;
+            slots[i].alpha = 1.0f;
         }
-        if ((this->modeTimer += 1.0f) >= 15.0f) {
-            this->mode = YNWIN_SELECTING;
-            this->modeTimer = 0.0f;
-            this->prompts->ShowPedal();
-            this->prompts->ShowHandle();
-            if (this->cd == 0) {
-                this->cd = clMnTimeSprTask_Create(0, 0);
-                this->cd->SetPos(586.0f, 55.0f);
+        if ((modeTimer += 1.0f) >= 15.0f) {
+            mode = YNWIN_SELECTING;
+            modeTimer = 0.0f;
+            prompts->ShowPedal();
+            prompts->ShowHandle();
+            if (cd == 0) {
+                cd = clMnTimeSprTask_Create(0, 0);
+                cd->SetPos(586.0f, 55.0f);
             }
-            if (this->cur == 0) {
-                this->arrow->PlayTrack1();
+            if (cur == 0) {
+                arrow->PlayTrack1();
             } else {
-                this->arrow->PlayTrack0();
+                arrow->PlayTrack0();
             }
         }
         break;
     }
     case YNWIN_SELECTING:
         for (int i = 0; i < 2; i++) {
-            XfSlot *s = &this->slots[i];
+            XfSlot *s = &slots[i];
             s->ox = 0.0f;
             s->oy = 0.0f;
-            if (i == this->cur && s->sel == 15.0f) {
-                float t = this->modeTimer;
+            if (i == cur && s->sel == 15.0f) {
+                float t = modeTimer;
                 if (t < 15.0f) {
                     float k = 0.06666667f * t;
                     s->scx = 0.06f * k + 1.0f;
@@ -237,13 +237,13 @@ void clCSPartsYNWindow::Update() {
                     s->scx = 0.06f * k + 0.94f;
                     s->scy = 0.04f * k + 0.96f;
                 }
-                if ((this->modeTimer += 1.0f) >= 50.0f) {
-                    this->modeTimer = 0.0f;
+                if ((modeTimer += 1.0f) >= 50.0f) {
+                    modeTimer = 0.0f;
                 }
                 if (i == 0) {
-                    this->arrow->PlayTrack1();
+                    arrow->PlayTrack1();
                 } else {
-                    this->arrow->PlayTrack0();
+                    arrow->PlayTrack0();
                 }
             } else {
                 s->scx = 1.0f;
@@ -254,58 +254,58 @@ void clCSPartsYNWindow::Update() {
             s->blue = 1.0f;
             s->alpha = 1.0f;
         }
-        if (this->IsReady()) {
-            this->mode = YNWIN_DECIDED;
-            this->modeTimer = 0.0f;
+        if (IsReady()) {
+            mode = YNWIN_DECIDED;
+            modeTimer = 0.0f;
         }
         break;
     case YNWIN_DECIDED:
         for (int i = 0; i < 2; i++) {
-            this->slots[i].Reset();
+            slots[i].Reset();
         }
-        if (this->slots[this->cur].sel == 15.0f) {
-            if (this->cur == 0) {
-                this->mode = YNWIN_YES_SETTLE;
-                if (this->slots[0].t < 0.0f) {
-                    this->slots[0].t = 0.0f;
+        if (slots[cur].sel == 15.0f) {
+            if (cur == 0) {
+                mode = YNWIN_YES_SETTLE;
+                if (slots[0].t < 0.0f) {
+                    slots[0].t = 0.0f;
                 }
             } else {
-                this->mode = YNWIN_CLOSING;
+                mode = YNWIN_CLOSING;
             }
-            this->modeTimer = 0.0f;
-            this->prompts->ClosePedal();
-            this->prompts->CloseHandle();
+            modeTimer = 0.0f;
+            prompts->ClosePedal();
+            prompts->CloseHandle();
             UiSE_Decide2();
         }
         break;
     case YNWIN_YES_SETTLE: {
         bool done = true;
         for (int i = 0; i < 2; i++) {
-            this->slots[i].Reset();
-            if (this->slots[i].t >= 0.0f) {
+            slots[i].Reset();
+            if (slots[i].t >= 0.0f) {
                 done = false;
             }
         }
         if (done) {
-            this->mode = YNWIN_CLOSING;
-            this->modeTimer = 0.0f;
+            mode = YNWIN_CLOSING;
+            modeTimer = 0.0f;
         }
         break;
     }
     case YNWIN_CLOSING:
         for (int i = 0; i < 2; i++) {
-            XfSlot *s = &this->slots[i];
-            if (i == this->cur) {
-                float t = this->modeTimer;
+            XfSlot *s = &slots[i];
+            if (i == cur) {
+                float t = modeTimer;
                 if (t <= 5.0f) {
                     s->ox = 0.0f;
                     s->oy = 0.0f;
-                    s->scx = 1.0f - 0.2f * (0.2f * this->modeTimer);
+                    s->scx = 1.0f - 0.2f * (0.2f * modeTimer);
                     s->scy = s->scx;
                 } else if (t <= 10.0f) {
                     s->ox = 0.0f;
                     s->oy = 0.0f;
-                    s->scx = 0.8f - 0.05f * (0.2f * (this->modeTimer - 5.0f));
+                    s->scx = 0.8f - 0.05f * (0.2f * (modeTimer - 5.0f));
                     s->scy = s->scx;
                 } else if (t <= 25.0f) {
                     float k = 0.06666667f * (t - 10.0f);
@@ -317,8 +317,8 @@ void clCSPartsYNWindow::Update() {
             } else {
                 s->ox = 0.0f;
                 s->oy = 0.0f;
-                if (this->modeTimer <= 10.0f) {
-                    s->scx = 0.1f * (10.0f - this->modeTimer);
+                if (modeTimer <= 10.0f) {
+                    s->scx = 0.1f * (10.0f - modeTimer);
                     s->scy = s->scx;
                 } else {
                     s->scx = 0.0f;
@@ -328,24 +328,24 @@ void clCSPartsYNWindow::Update() {
             s->red = 1.0f;
             s->green = 1.0f;
             s->blue = 1.0f;
-            if (this->modeTimer <= 10.0f) {
+            if (modeTimer <= 10.0f) {
                 s->alpha = 1.0f;
-            } else if (this->modeTimer <= 25.0f) {
-                s->alpha = 0.06666667f * (25.0f - this->modeTimer);
+            } else if (modeTimer <= 25.0f) {
+                s->alpha = 0.06666667f * (25.0f - modeTimer);
             } else {
                 s->alpha = 0.0f;
             }
         }
-        if ((this->modeTimer += 1.0f) >= 30.0f) {
-            this->mode = YNWIN_DONE;
-            this->modeTimer = 0.0f;
-            this->finished = 1;
+        if ((modeTimer += 1.0f) >= 30.0f) {
+            mode = YNWIN_DONE;
+            modeTimer = 0.0f;
+            finished = 1;
         }
         break;
     }
     for (int i = 0; i < 2; i++) {
-        XfSlot *s = &this->slots[i];
-        if (i == this->cur) {
+        XfSlot *s = &slots[i];
+        if (i == cur) {
             if (s->sel < 15.0f) {
                 s->sel += 1.0f;
                 if (s->sel > 15.0f) {
@@ -372,7 +372,7 @@ void clCSPartsYNWindow::Update() {
         }
         s->scx *= k;
         s->scy *= k;
-        if (i == this->cur) {
+        if (i == cur) {
             Tint(s, kYNWindowButtonTint[0]);
         } else {
             Tint(s, kYNWindowButtonTint[1]);
@@ -380,7 +380,7 @@ void clCSPartsYNWindow::Update() {
         if (s->t >= 0.0f) {
             s->t += 1.0f;
             if (s->t > 50.0f) {
-                if (this->mode == YNWIN_SELECTING || this->mode == YNWIN_DECIDED) {
+                if (mode == YNWIN_SELECTING || mode == YNWIN_DECIDED) {
                     s->t = 0.0f;
                 } else {
                     s->t = -1.0f;
@@ -395,12 +395,12 @@ void clCSPartsYNWindow::Update() {
  * squashes and settles, and fades out from 35 to 50. Then DrawExtra, the
  * two captions, the countdown, the prompts and the arrow. */
 void clCSPartsYNWindow::Draw() {
-    if (this->mode == YNWIN_DONE) {
+    if (mode == YNWIN_DONE) {
         return;
     }
     for (int i = 0; i < 2; i++) {
-        XfSlot *s = &this->slots[i];
-        Draw2D_SpriteScaledRGBA(this->obj, s->ox, s->oy, s->scx, s->scy, s->red, s->green, s->blue, s->alpha,
+        XfSlot *s = &slots[i];
+        Draw2D_SpriteScaledRGBA(obj, s->ox, s->oy, s->scx, s->scy, s->red, s->green, s->blue, s->alpha,
                                 0x8cc, 0);
         float t = s->t;
         if (t >= 0.0f) {
@@ -434,33 +434,33 @@ void clCSPartsYNWindow::Draw() {
             } else {
                 alpha = 0.06666667f * (50.0f - t);
             }
-            Draw2D_SpriteScaledRGBA(this->obj, s->ox - 9.0f * s->scx, 11.0f * s->scy + s->oy, s->scx * sx,
+            Draw2D_SpriteScaledRGBA(obj, s->ox - 9.0f * s->scx, 11.0f * s->scy + s->oy, s->scx * sx,
                                     s->scy * sy, s->red, s->green, s->blue, s->alpha * alpha, RES_SEL3_GLOW, 1);
         }
     }
-    this->DrawExtra();
-    Draw2D_SpriteScaledRGBA(this->obj, this->slots[0].ox - 12.0f * this->slots[0].scx,
-                            this->slots[0].oy - 88.0f * this->slots[0].scy, this->slots[0].scx,
-                            this->slots[0].scy, this->slots[0].red, this->slots[0].green, this->slots[0].blue,
-                            this->slots[0].alpha, 0x8ca, 0);
-    Draw2D_SpriteScaledRGBA(this->obj, this->slots[1].ox - 12.0f * this->slots[1].scx,
-                            this->slots[1].oy - 88.0f * this->slots[1].scy, this->slots[1].scx,
-                            this->slots[1].scy, this->slots[1].red, this->slots[1].green, this->slots[1].blue,
-                            this->slots[1].alpha, 0x8cb, 0);
-    if (this->cd && this->cd->CanUpdate()) {
-        this->cd->SetTimer(this->timer);
-        this->cd->Update();
+    DrawExtra();
+    Draw2D_SpriteScaledRGBA(obj, slots[0].ox - 12.0f * slots[0].scx,
+                            slots[0].oy - 88.0f * slots[0].scy, slots[0].scx,
+                            slots[0].scy, slots[0].red, slots[0].green, slots[0].blue,
+                            slots[0].alpha, 0x8ca, 0);
+    Draw2D_SpriteScaledRGBA(obj, slots[1].ox - 12.0f * slots[1].scx,
+                            slots[1].oy - 88.0f * slots[1].scy, slots[1].scx,
+                            slots[1].scy, slots[1].red, slots[1].green, slots[1].blue,
+                            slots[1].alpha, 0x8cb, 0);
+    if (cd && cd->CanUpdate()) {
+        cd->SetTimer(timer);
+        cd->Update();
     }
-    this->prompts->Update();
-    this->arrow->Update();
-    this->arrow->Draw();
+    prompts->Update();
+    arrow->Update();
+    arrow->Draw();
 }
 
 void clCSPartsYNWindow::Render() {
-    this->prompts->Draw();
-    if (this->cd) {
-        if (this->cd->CanDraw()) {
-            this->cd->Draw();
+    prompts->Draw();
+    if (cd) {
+        if (cd->CanDraw()) {
+            cd->Draw();
         }
     }
 }
@@ -471,7 +471,7 @@ bool clCSPartsYNWindow::IsReady() {
     if (!TickTimer()) {
         return 1;
     }
-    if (this->cur == 0) {
+    if (cur == 0) {
         if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_STEER_PLUS)) {
             SetCursor(1);
         }

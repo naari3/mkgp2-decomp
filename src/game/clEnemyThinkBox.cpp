@@ -445,16 +445,16 @@ inline void clEnemyThinkBoxInterface::CountFrame() {
 void clEnemyThinkBoxGrandPrix::Update() {
     float distance;
     CountFrame();
-    KartDriver *player = this->car->GetDriver();
+    KartDriver *player = car->GetDriver();
     float (*mtx)[4] = player->GetKartRootMtx();
     float px = mtx[0][3], py = mtx[1][3], pz = mtx[2][3];
     int pairIndex;
     FrameUpdatePairs(pairIndex, player, px, py, pz);
     int waypoint;
-    if (this->selectedKart < 0)
+    if (selectedKart < 0)
         waypoint = g_pathSystem->cursor.FindNearest(0, px, py, pz, 400.0f);
     else
-        waypoint = g_aiPairRecords[this->selectedKart].waypoint;
+        waypoint = g_aiPairRecords[selectedKart].waypoint;
     {
         int nearest = -1;
         Vec3c pos(mtx[0][3], mtx[1][3], mtx[2][3]);
@@ -492,7 +492,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
         }
     }
     int behindIndex;
-    this->useBoost = behindIndex = 0;
+    useBoost = behindIndex = 0;
     if (player->rank == 0) {
         KartDriver *behind = 0;
         AIPairRecord *behindRecord;
@@ -502,12 +502,12 @@ void clEnemyThinkBoxGrandPrix::Update() {
             FrameRaceProgress(player, waypoint, behind, behindRecord, playerProgress, rivalProgress);
             if (clEnemyParam4Player::Get()->GetLeadGap() <= 10.0f * (float)playerProgress -
                     10.0f * (float)rivalProgress) {
-                this->useBoost = 1;
+                useBoost = 1;
             }
         }
     }
     int aheadIndex;
-    this->useBrake = aheadIndex = 0;
+    useBrake = aheadIndex = 0;
     if (player->rank == 5) {
         KartDriver *ahead = 0;
         AIPairRecord *aheadRecord;
@@ -517,7 +517,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
             FrameRaceProgress(player, waypoint, ahead, aheadRecord, playerProgress, rivalProgress);
             if (clEnemyParam4Player::Get()->GetTrailGap() <= 10.0f * (float)rivalProgress -
                     10.0f * (float)playerProgress) {
-                this->useBrake = 1;
+                useBrake = 1;
             }
         }
     }
@@ -677,7 +677,7 @@ static inline void AddBonus(float &min, float &max, float bonus) {
  * state starts; for the rest of paceTimer they give 0. */
 void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
     AIPairRecord *record = &g_aiPairRecords[kart];
-    if (this->frame < g_aiStartPhaseFrames) {
+    if (frame < g_aiStartPhaseFrames) {
         SetInitialSpeed(kart);
         record->paceState = AI_PACE_HOLD_BACK;
         record->paceTimer = 1;
@@ -726,11 +726,11 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
                     record->paceTimer = -1;
                 else if (!other->driver->itemBus->HasOrHadFlag(~(unsigned long long)0)) {
                     int separation = abs(record->waypoint - other->waypoint);
-                    if (separation < this->followDistance) {
+                    if (separation < followDistance) {
                         bonus = HoldBackBonus(record, other);
                         AddBonus(min, max, bonus);
                     }
-                    if (this->followDistance < separation) {
+                    if (followDistance < separation) {
                         bonus = CatchUpBonus(record, other);
                         AddBonus(min, max, bonus);
                     }
@@ -1079,7 +1079,7 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
     float bonus;
     float min;
     float max;
-    if (this->frame < g_aiStartPhaseFrames) {
+    if (frame < g_aiStartPhaseFrames) {
         SetInitialSpeed(kart);
     } else {
         ctrl = g_enemyThinks[kart];
@@ -1098,9 +1098,9 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
             }
         }
         if (usePrimary)
-            reference = this->car->GetDriver();
+            reference = car->GetDriver();
         else
-            reference = this->partnerCar->GetDriver();
+            reference = partnerCar->GetDriver();
         bonus = AI_CalcDistanceSpeedBonus(kart, reference->rank, drank);
         AddBonus(min, max, bonus);
         bonus = ctrl->LapBonus(kart);
@@ -1249,7 +1249,7 @@ void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
     float bonus;
     float min;
     float max;
-    if (this->frame < g_aiStartPhaseFrames) {
+    if (frame < g_aiStartPhaseFrames) {
         SetInitialSpeed(kart);
     } else {
         ctrl = g_enemyThinks[kart];
