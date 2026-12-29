@@ -32,11 +32,6 @@ struct HSD_JObj;
 #include "libc/string.h"
 #include "dolphin/os/OSCache.h"
 
-extern "C" {
-/* baselib/memory.h renumbers this unit's compiler labels; its two
- * allocator functions are declared here instead */
-}
-
 /* Texture-coordinate wave on one joint of the sea model. */
 struct WaveTex {
     float speedU, speedV;

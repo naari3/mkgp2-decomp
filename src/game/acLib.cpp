@@ -82,7 +82,7 @@ static void AcLib_RunMediaRequest(void) {
     }
     {
         MediaRequest *cur = &g_mediaRequestSlot.req;
-        switch ((int)cur->state) {
+        switch (cur->state) {
         case 1: {
             int port;
             if (cur->params.port == 2) {

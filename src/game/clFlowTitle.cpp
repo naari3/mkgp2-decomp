@@ -65,7 +65,7 @@ int clFlowTitle::Update() {
     if (child != 0) {
         child->Update();
     }
-    return this->PollEntry();
+    return PollEntry();
 }
 
 void clFlowTitle::Draw() {
@@ -80,8 +80,8 @@ int clFlowTitle::PollEntry() {
     unsigned char ready;
     clInputInterface *player;
 
-    if (this->next != -1) {
-        return this->next;
+    if (next != -1) {
+        return next;
     }
     ready = 0;
     if (PcbSync_AnyJoinedIsHost() && PcbSyncTable_GetMyValue() > 1.5f) {
@@ -101,20 +101,20 @@ int clFlowTitle::PollEntry() {
         if (player->IsHeld(INPUT_CANCEL) || PcbSync_CountJoinedPcbsAdvancedKarts() == 1) {
             g_gameMode = GAMEMODE_GP;
             SetTimerModeEnabled(0);
-            this->next = FLOW_CARD;
+            next = FLOW_CARD;
         } else {
             SetSyncTarget(FLOW_ENTRY);
             SetLocalPcbRole(1);
-            this->next = FLOW_ENTRY;
+            next = FLOW_ENTRY;
         }
-    } else if (this->timer == 0) {
+    } else if (timer == 0) {
         if (ready) {
-            this->next = FLOW_FIGURE;
+            next = FLOW_FIGURE;
         } else if (PcbSync_AnyPeerConfirmed()) {
-            this->next = FLOW_FIGURE_BT;
+            next = FLOW_FIGURE_BT;
         }
     } else {
-        this->timer--;
+        timer--;
     }
-    return this->next;
+    return next;
 }

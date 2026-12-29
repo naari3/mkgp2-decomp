@@ -14,6 +14,7 @@
  * radii, turn rates and the smoke box sizes are dynamically initialized
  * (the static initializer at 0x80227FA4 is the compiler's).
  */
+#include "game/SoundIds.h"
 #include "game/RaceSound.h"
 #include "game/MtxTranslationInline.h"
 #include "game/KartItem.h"
@@ -156,7 +157,7 @@ float g_dnBressBreathDirX = 0.0f;
 float g_dnBressBreathDirY = 0.0f;
 float g_dnBressBreathDirZ = -1.0f;
 
-float g_dnBressSmokeSpread[2][3] = {
+Vec g_dnBressSmokeSpread[2] = {
     { SmokeEnd()[2].x - SmokeStart()[2].x, SmokeEnd()[2].y - SmokeStart()[2].y, SmokeEnd()[2].z - SmokeStart()[2].z },
     { SmokeEnd()[3].x - SmokeStart()[3].x, SmokeEnd()[3].y - SmokeStart()[3].y, SmokeEnd()[3].z - SmokeStart()[3].z }
 };
@@ -242,7 +243,7 @@ clDNBress::clDNBress(HSD_JObj *) {
 }
 
 clDNBress::~clDNBress() {
-    SoundMgr_Stop(0x44);
+    SoundMgr_Stop(SE_DINO_BREATH);
     if (anim) {
         delete anim;
         anim = 0;
@@ -276,17 +277,17 @@ void clDNBress::Breathe() {
             hidden = 0;
             if (!sePlaying) {
                 if (g_gameMode != GAMEMODE_VS) {
-                    SoundMgr_PlaySE(0x44);
+                    SoundMgr_PlaySE(SE_DINO_BREATH);
                 }
                 sePlaying = 1;
             }
         } else if (sePlaying) {
-            SoundMgr_Stop(0x44);
+            SoundMgr_Stop(SE_DINO_BREATH);
             sePlaying = 0;
         }
     }
     if (breathFrame < 0) {
-        SoundMgr_Stop(0x44);
+        SoundMgr_Stop(SE_DINO_BREATH);
         sePlaying = 0;
     }
     if (sePlaying == 1) {
@@ -298,7 +299,7 @@ void clDNBress::Breathe() {
         float(*m)[4] = jobj->mtx;
         PSMTXMultVecSR(m, &dir, &dir);
         Mtx_GetTranslation(&pos, m);
-        SoundMgr_SetPos(0x44, &pos);
+        SoundMgr_SetPos(SE_DINO_BREATH, &pos);
     }
     Tick();
     if (cooldown == 0 && sePlaying == 1) {
@@ -318,7 +319,7 @@ void clDNBress::Breathe() {
         sePlaying = 0;
         state = STATE_RECOVER;
         anim->SeekMapAnims(0, g_dnBressPhaseFrames[1][type] + g_dnBressPhaseFrames[0][type]);
-        SoundMgr_Stop(0x44);
+        SoundMgr_Stop(SE_DINO_BREATH);
     }
 }
 
@@ -478,12 +479,12 @@ void clDNBress::Tick() {
             p->delay--;
         } else {
             p->v.y = 0.4f * g_randTable48[randIdx] + 0.7f;
-            p->pos.x = g_dnBressSmokeSpread[type][0] * g_randTable48[randIdx] + g_dnBressSmokeOrigin[type].x;
+            p->pos.x = g_dnBressSmokeSpread[type].x * g_randTable48[randIdx] + g_dnBressSmokeOrigin[type].x;
             if (++randIdx >= 48) {
                 randIdx = 0;
             }
             p->pos.y = g_dnBressSmokeOrigin[type].y;
-            p->pos.z = g_dnBressSmokeSpread[type][2] * g_randTable48[randIdx] + g_dnBressSmokeOrigin[type].z;
+            p->pos.z = g_dnBressSmokeSpread[type].z * g_randTable48[randIdx] + g_dnBressSmokeOrigin[type].z;
             p->scale = 3.0f;
             p->alpha = 0.5f;
             p->speed = 0.5f * g_randTable48[randIdx] + 1.0f;

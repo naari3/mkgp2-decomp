@@ -474,11 +474,11 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
         if (!value) {
             panel = new clCSResultChallenge(0, 0, 1, 0);
         } else {
-            int count = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1 ? (int)CUPRANK_URA_CLEARED
-                                                                                    : (int)CUPRANK_CLEARED;
+            int count = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1 ? CUPRANK_URA_CLEARED
+                                                                                    : CUPRANK_CLEARED;
             for (int i = 0; i < 3; i++) {
                 for (int j = 0; j < 8; j++) {
-                    if ((unsigned int)j < value) {
+                    if (j < value) {
                         g_playerData.cupRank[i][j] = count;
                     } else {
                         g_playerData.cupRank[i][j] = 1;

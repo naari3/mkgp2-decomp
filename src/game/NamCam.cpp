@@ -1,11 +1,10 @@
-/* Written last function first and built with -inline deferred: the functions
- * come out in address order and the strings in the order the target has.
- * See docs/thread_tips.md. */
-/*
- * AcError_LogIfError, 0x8004895C..0x80048BEC: prints the result of an
- * ac socket call and, for -1, the socket's last error. Owns its jump table
- * (.data 0x803F74A8..0x803F75D0).
- */
+/* The NAM camera, 0x8004895C..0x80049940: the link to the cabinet's
+ * network camera (JPEG stills over HTTP on the AC socket layer), the still
+ * decoders and AcError_LogIfError (the last function here, the first in
+ * .text), whose switch is the unit's jump table (.data 0x803F74A8..0x803F75D0).
+ * Written last function first and built with -inline deferred: the functions
+ * come out in address order and the strings in the order the target has
+ * (docs/thread_tips.md). */
 
 #include "game/Debug.h"
 #include "triforce/acsocket.h"
@@ -20,16 +19,13 @@
 #include "game/Backup.h"
 #include "game/NamCam.h"
 
-/* NamCam_LoadImage, 0x80048BEC: decode a NamCam still as RGBA8 (type 3,
- * alpha 0xFF) into the buffer `imageId` names. */
+/* Decode a NamCam still as RGBA8 (type 3, alpha 0xFF) into the buffer
+ * `imageId` names. */
 int Asset_LoadAndDecompressByType(unsigned char *data, THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
                                   signed char type, unsigned long width, unsigned long height,
                                   unsigned char alpha);
 
-/*
- * Asset_LoadAndDecompressByType, 0x80048C34..0x80048E0C: decodes a THP
- * still image into one of four output layouts.
- */
+/* Decodes a THP still image into one of four output layouts. */
 
 NamCam *g_namCam;
 int g_namCamUnreadImage; /* cleared on the first poll, never read */

@@ -189,8 +189,8 @@ extern "C" {
 #include "game/SpriteHandle.h"
 }
 
-/* TimerDisplay::TimerDisplay (0x80213A64): builds the seven digit/label sprites
- * from one local ResCtrl descriptor, resetting it between sprites. */
+/* Builds the seven digit/label sprites from one local ResCtrl descriptor,
+ * resetting it between sprites. */
 /* The descriptor is reset through a null-checking helper. The check folds
  * away, but it splits the block, so the tens digit stays computed before
  * the reset call instead of being substituted into its use. */
@@ -199,6 +199,13 @@ static void ResetDesc(ResCtrl *rc) {
         rc->Clear();
     }
 }
+inline void TimerDisplay::CreateDigit(ResCtrl &desc, int i, int resId) {
+    desc.resId = resId;
+    desc.Show(g_jumpDistanceHudPos[i].x, g_jumpDistanceHudPos[i].y, 1.0f);
+    desc.scaleY = desc.scaleX = 0.7f;
+    digits[i] = desc.CreateHandle(4);
+}
+
 inline TimerDisplay::TimerDisplay(int input) {
     value = 0;
     target = input;
@@ -224,21 +231,12 @@ inline TimerDisplay::TimerDisplay(int input) {
     if (digit != 0) {
         id = digit + RES_DN_DISTANCE_DIGIT_0;
     }
-    desc.resId = id;
-    desc.Show(g_jumpDistanceHudPos[4].x, g_jumpDistanceHudPos[4].y, 1.0f);
-    desc.scaleY = desc.scaleX = 0.7f;
-    digits[4] = desc.CreateHandle(4);
+    CreateDigit(desc, 4, id);
     int tens = (input / 10) % 10;
     ResetDesc(&desc);
-    desc.resId = tens + RES_DN_DISTANCE_DIGIT_0;
-    desc.Show(g_jumpDistanceHudPos[5].x, g_jumpDistanceHudPos[5].y, 1.0f);
-    desc.scaleY = desc.scaleX = 0.7f;
-    digits[5] = desc.CreateHandle(4);
+    CreateDigit(desc, 5, tens + RES_DN_DISTANCE_DIGIT_0);
     ResetDesc(&desc);
-    desc.resId = input % 10 + RES_DN_DISTANCE_DIGIT_0;
-    desc.Show(g_jumpDistanceHudPos[6].x, g_jumpDistanceHudPos[6].y, 1.0f);
-    desc.scaleY = desc.scaleX = 0.7f;
-    digits[6] = desc.CreateHandle(4);
+    CreateDigit(desc, 6, input % 10 + RES_DN_DISTANCE_DIGIT_0);
 }
 
 #include "game/RaceGameSetup.h"
@@ -315,9 +313,9 @@ clCGameDN::clCGameDN() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     last.x = last.y = last.z = 0.0f;
-    PreloadEffectResources(1);
-    PreloadEffectResources(9);
-    PreloadEffectResources(0xA);
+    PreloadEffectResources(FXSET_CUP_MR);
+    PreloadEffectResources(FXSET_KART);
+    PreloadEffectResources(FXSET_ITEM_HIT);
     const float *course = (const float *)MiniGame_GetCourseData();
     if (course != 0) {
         target = *course;
@@ -1124,7 +1122,7 @@ unsigned char clCGameDN::AddDistance() {
         SoundMgr_PlaySE(0x1B);
     }
     display->value = shown;
-    CoinTable *tbl = NokoNokoChallenge_GetCoinDivisor();
+    CoinTable *tbl = MiniGame_GetCoinTable();
     if ((int)distance >= tbl->steps[coinIdx].threshold && tbl->steps[coinIdx].coins > 0) {
         coinCount = tbl->steps[coinIdx].coins;
         grid->pending = coinCount - grid->next;

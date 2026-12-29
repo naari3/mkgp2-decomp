@@ -171,8 +171,14 @@ static const WaterJointParams sDinoJoints[1] = {
 static const WaterModelParams sDino[1] = {
     { "ef_st_dino_sazanami.dat", sDinoJoints, 1 },
 };
-/* x min, x max, z min, z max of the area where cup 8's water is hidden */
-static const float sBounds[4] = { 2000.0f, 5000.0f, -8000.0f, -2000.0f };
+/* The area where cup 8's water is hidden. */
+struct WaterHideBounds {
+    float minX;
+    float maxX;
+    float minZ;
+    float maxZ;
+};
+static const WaterHideBounds sBounds = { 2000.0f, 5000.0f, -8000.0f, -2000.0f };
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
@@ -242,16 +248,16 @@ void clWater::Update() {
         if ((kart = g_playerRenderObj) != 0 && IsRaceStarted() == 1) {
             m = kart->GetKartRootMtx();
             inside = 1;
-            if (m[0][3] < sBounds[0]) {
+            if (m[0][3] < sBounds.minX) {
                 return;
             }
-            if (m[0][3] > sBounds[1]) {
+            if (m[0][3] > sBounds.maxX) {
                 return;
             }
-            if (m[2][3] < sBounds[2]) {
+            if (m[2][3] < sBounds.minZ) {
                 return;
             }
-            if (m[2][3] > sBounds[3]) {
+            if (m[2][3] > sBounds.maxZ) {
                 return;
             }
         }

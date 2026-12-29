@@ -4,6 +4,8 @@
 /* The jump-distance game's distance readout (clCGameDN): seven digit and
  * label sprites. The constructor is at the top of clCGameDN.cpp;
  * once the run is over the readout slides off screen. */
+struct ResCtrl;
+
 struct TimerDisplay {
     int value;              /* 0x00 the distance shown */
     int target;             /* 0x04 the distance to reach */
@@ -11,6 +13,7 @@ struct TimerDisplay {
     float slide;            /* 0x0C */
     int digits[7];          /* 0x10 sprite handles */
     TimerDisplay(int target);
+    void CreateDigit(ResCtrl &desc, int i, int resId);
     ~TimerDisplay();
     void UpdateDigits();
 };

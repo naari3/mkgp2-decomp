@@ -7,7 +7,6 @@
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/teSingleton.h"
 #include "game/types/operator_new.h"
-class clItemBoxManager;
 
 /* `pos` is the owner's position, read by the manager every frame. */
 clItemBoxResponder::clItemBoxResponder(float *pos) {
@@ -26,23 +25,23 @@ clItemBoxResponder::~clItemBoxResponder() {
 }
 
 float *clItemBoxResponder::GetPosition() {
-    return this->boundPos;
+    return boundPos;
 }
 
 /* The pickup cooldown, counted down once a frame by the manager. */
 void clItemBoxResponder::TickCooldown() {
-    if (this->cooldown > 0) {
-        this->cooldown--;
+    if (cooldown > 0) {
+        cooldown--;
     }
 }
 
 bool clItemBoxResponder::IsReady() {
-    return this->cooldown <= 0;
+    return cooldown <= 0;
 }
 
 /* Breaks a box: starts the cooldown and asks the owner (Respond) for the
  * direction the debris flies. */
 void clItemBoxResponder::PickUp(float *x, float *y, float *z) {
-    this->cooldown = 0x3c;
-    this->Respond(x, y, z);
+    cooldown = 0x3c;
+    Respond(x, y, z);
 }

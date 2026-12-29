@@ -1,5 +1,6 @@
 /* 0x8010A384..0x8010B664: the Boss Galaga item (ITEM_BOSS_GARAGA,
  * it_s_05_boss_gyaraga.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteInline.h"
@@ -120,7 +121,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->scale = 0.0f;
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_HoldInHand(self, sHeldOffset, sHeldRotation, 2, 1.6f);
+            self->HoldInHand(sHeldOffset, sHeldRotation, 2, 1.6f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -150,12 +151,12 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         Item_AccelForClass(self, 17.0f, 22.0f);
         RaceVoice_OnItemMove(&self->position);
-        Item_EaseScale(self, 3.0f);
-        switch (ItemCollision_Check(self)) {
+        self->EaseScale(3.0f);
+        switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                                     ItemAlias_HitRemapLookup(self->kind), 0);
-            ItemHit_Dispatch(self, 0, 0, 0);
+            self->DispatchHit(0, 0, 0);
             Item_HitOffKeepTarget(self, &sub->target);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
@@ -188,14 +189,14 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
-                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, &wallNormal, 0)) {
+        if (self->CheckWallCollision(&wallNormal, 0)) {
             Item_BounceOffWall(0.1f, 1.0f, self, wallNormal, 0xCB, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
@@ -271,7 +272,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         self->rotation.x = Angle_Wrap(0.17453289f + self->rotation.x);
         break;
     }
-    Item_EaseScale(self, 3.0f);
+    self->EaseScale(3.0f);
 }
 
 static unsigned char Kart_IsSpinning(KartDriver *kart) {
@@ -371,7 +372,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
         faceWeight = sub->u14.t;
         self->rotation.y = self->rotation.y * (1.0f - faceWeight) +
                            faceWeight * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
-        Item_EaseScale(self, sub->target->GetItemSizeFactor());
+        self->EaseScale(sub->target->GetItemSizeFactor());
         if (sub->target && sub->timers[1] == 0) {
             ItemEffectBus *fl = sub->target->itemBus;
             if (!(fl->mask & ITEMFX_BOSS_GARAGA)) {
@@ -402,9 +403,9 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
             Mtx44_Translate(m, m, self->position);
             if (self->sprite.animated != 0) {
-                Effect_BossGaraga_FollowItem(sub->fx, m, sub->u18.animSpeed);
+                sub->fx->BossGaraga_FollowItem(m, sub->u18.animSpeed);
             } else {
-                Effect_BossGaraga_FollowItem(sub->fx, m, 0.0f);
+                sub->fx->BossGaraga_FollowItem(m, 0.0f);
             }
         }
         break;
@@ -423,8 +424,8 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

@@ -12,7 +12,6 @@ struct Vec;
 extern "C" {
 
 void Effect_Kakukaku_SpawnChildren(DrawEffect *);
-void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float alpha);
 
 void Effect_RakugakiInk_Update(DrawEffect *);
 
@@ -25,12 +24,10 @@ extern "C" {
 void Effect_OilPool_Update(DrawEffect *self);
 void Effect_Kira2_Update(DrawEffect *self);
 void Effect_PeachFeather_Update(DrawEffect *self);
-void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale, float opacity);
 void Effect_SurpriseBall_Update(DrawEffect *self);
 void Effect_HeartCompound_Update(DrawEffect *self);
 void Effect_Heart_Update(DrawEffect *self);
 void Effect_WarioGas_Update(DrawEffect *self);
-void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha);
 void Effect_SmokeCloud_Update(DrawEffect *self);
 void Effect_StarRing_Update(DrawEffect *self);
 

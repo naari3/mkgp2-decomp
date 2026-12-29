@@ -33,10 +33,12 @@ public:
 
     clCSPartsChallenge();
     virtual ~clCSPartsChallenge();
+    void NextState();
     virtual void Update();
     virtual void Draw();
     virtual void Render();
     bool HasPedal() const { return pedal ? true : false; }
+    void OpenPedal();
     void DrawCaption(float fade);
     void DrawTitle(float fade); /* fade: 0 transparent .. 1 opaque */
 };

@@ -42,8 +42,8 @@ int clMenu::Update() {
 
     int dir = 0;
     decide = 0;
-    this->blink++;
-    this->blink &= 0x1F;
+    blink++;
+    blink &= 0x1F;
     clInputInterface *p = GetInputManager()->GetPlayer(0);
     if (p->IsPressed(0x40) == 1) {
         dir = -1;
@@ -54,19 +54,19 @@ int clMenu::Update() {
     }
 
     if (decide == 1) {
-        this->blink = 0;
-        return this->cursor;
+        blink = 0;
+        return cursor;
     }
     if (dir != 0) {
         do {
-            this->cursor += dir;
-            if (this->cursor < 0) {
-                this->cursor = this->count - 1;
-            } else if (this->cursor >= this->count) {
-                this->cursor = 0;
+            cursor += dir;
+            if (cursor < 0) {
+                cursor = count - 1;
+            } else if (cursor >= count) {
+                cursor = 0;
             }
-            this->blink = 0;
-        } while (this->entries[this->cursor].hidden != 0);
+            blink = 0;
+        } while (entries[cursor].hidden != 0);
     }
     return -2;
 }
@@ -76,10 +76,10 @@ void clMenu::Draw() {
     DeadCounter_SetIfPositive(0x10);
     OverlayText(2, 1, 0, "SeqMenu");
     short row = 6;
-    for (int i = 0; i < this->count; i++) {
-        if (this->entries[i].hidden == 0) {
-            OverlayText(2, 3, row, this->entries[i].name);
-            if (this->blink < 0x18 && this->cursor == i) {
+    for (int i = 0; i < count; i++) {
+        if (entries[i].hidden == 0) {
+            OverlayText(2, 3, row, entries[i].name);
+            if (blink < 0x18 && cursor == i) {
                 OverlayText(2, 1, row, "=>");
             }
             row++;

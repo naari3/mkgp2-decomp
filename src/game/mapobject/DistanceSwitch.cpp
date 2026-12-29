@@ -57,7 +57,7 @@ SwitchList::~SwitchList() {
 }
 
 void SwitchList::Update() {
-    for (SwitchNode *entry = this->head; entry; entry = entry->next) {
+    for (SwitchNode *entry = head; entry; entry = entry->next) {
         if (0.0f != entry->radius) {
             if (Cull_SphereInFrustum(&entry->center, entry->radius)) {
                 Vec pos;

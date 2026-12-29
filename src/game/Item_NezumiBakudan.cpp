@@ -30,13 +30,12 @@
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
 
-/* Item_NezumiBakudan_CircleOnGround: state tick of an item that circles a
- * fixed anchor point on the ground: it orbits with a wobbling yaw, is pulled
- * back onto a 100-unit radius around the anchor, and leaves the tracking
- * state on a kart hit, a kart-held drop or when its hit-registry lifetime
- * expires. A two-child effect follows it and is released together with it.
- * The hit call's last parameter is a bool, so the int ternary argument is
- * normalised (neg/or/srwi) at the call. */
+/* State tick of an item that circles a fixed anchor point on the ground: it
+ * orbits with a wobbling yaw, is pulled back onto a 100-unit radius around
+ * the anchor, and leaves the tracking state on a kart hit, a kart-held drop
+ * or when its hit-registry lifetime expires. A two-child effect follows it
+ * and is released together with it. The hit call's last parameter is a bool,
+ * so the int ternary argument is normalised (neg/or/srwi) at the call. */
 extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 
 static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub);
@@ -125,7 +124,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
     self->sprite.TickAnim();
     if (sub->fx) {
         JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
-        Effect_TipSparkPair_FollowItem(sub->fx, wp, self->scale, self->sprite.alpha);
+        sub->fx->TipSparkPair_FollowItem(wp, self->scale, self->sprite.alpha);
         DrawEffect *fx = DrawEffect_SpawnDirect(Effect_TipSparkBurst_Update);
         Vec3_Copy(&fx->pos, &wp);
         Effect_TipSparkBurst_Update(fx);
@@ -162,7 +161,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         w->timers[1] = 0;
         w->timers[2] = 10;
         self->subStep++;
-        ItemHitRegistry_AddEntry(self);
+        self->AddHitEntry();
     case ITEM_DROPPED_SLIDE:
         if (w->timers[2] == 0) {
             w->yaw = 0.0f;
@@ -186,8 +185,8 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         break;
     }
     self->velocity.y += -0.1f;
-    Item_EaseScale(self, 3.0f);
-    int hit = ItemCollision_Check(self);
+    self->EaseScale(3.0f);
+    int hit = self->CheckCollision();
     switch (hit) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -197,7 +196,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
         }
         if (hit == ITEMCOLL_HIT) {
-            ItemHit_Dispatch(self, 0, &self->position, 0);
+            self->DispatchHit(0, &self->position, 0);
         }
         Item_HitOffAndStop(self);
         Item_React(self, ITEM_REACT_HIT_KART);
@@ -224,15 +223,15 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (Item_CheckWallCollision(self, &normal, &pos)) {
+    if (self->CheckWallCollision(&normal, &pos)) {
         w->yaw = Angle_Wrap(0.17453289f + w->yaw);
         self->position.x = pos.x;
         self->position.z = pos.z;
     }
-    if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed != 0) {
+    if (self->AdvanceFallingDrop(0.0f, &landed, 0) && landed != 0) {
         self->velocity.y = 0.0f;
     }
-    if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
+    if (self->RemoveHitEntry(w->timers[0], 0)) {
         Item_HitOffAndStop(self);
         if (w->fx != 0) {
             w->fx->finished = 1;

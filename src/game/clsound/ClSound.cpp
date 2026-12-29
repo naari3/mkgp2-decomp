@@ -715,6 +715,12 @@ static void ResetStreams(ClStreamSlot *streams) {
     }
 }
 
+static void FreeSoundFile(void *data) {
+    if (data) {
+        OSFreeToHeap(__OSCurrHeap, data);
+    }
+}
+
 /* Once: starts ARAM, the audio interface and MusyX, loads the four
  * sounddata files, pushes the sound groups of sSoundGroups, sets up the
  * reverb and chorus, clears the voice slots and starts the streams. If a
@@ -743,7 +749,7 @@ void ClSound_InitSoundSystem(void) {
                             for (int i = 0; i < 22; i++) {
                                 int group = sSoundGroups[i];
                                 if (group >= 0) {
-                                    sndPushGroup(g_sndProjectData, (unsigned short)group, samples,
+                                    sndPushGroup(g_sndProjectData, group, samples,
                                                  g_sndSampleDir, g_sndPoolData);
                                 }
                             }
@@ -767,18 +773,10 @@ void ClSound_InitSoundSystem(void) {
                     }
                 }
             }
-            if (g_sndPoolData) {
-                OSFreeToHeap(__OSCurrHeap, g_sndPoolData);
-            }
-            if (g_sndProjectData) {
-                OSFreeToHeap(__OSCurrHeap, g_sndProjectData);
-            }
-            if (g_sndSampleDir) {
-                OSFreeToHeap(__OSCurrHeap, g_sndSampleDir);
-            }
-            if (samples) {
-                OSFreeToHeap(__OSCurrHeap, samples);
-            }
+            FreeSoundFile(g_sndPoolData);
+            FreeSoundFile(g_sndProjectData);
+            FreeSoundFile(g_sndSampleDir);
+            FreeSoundFile(samples);
             g_sndPoolData = 0;
             g_sndProjectData = 0;
             g_sndSampleDir = 0;
@@ -795,15 +793,9 @@ void ClSound_Shutdown(void) {
         sndQuit();
         ARReset();
         AIReset();
-        if (g_sndPoolData) {
-            OSFreeToHeap(__OSCurrHeap, g_sndPoolData);
-        }
-        if (g_sndProjectData) {
-            OSFreeToHeap(__OSCurrHeap, g_sndProjectData);
-        }
-        if (g_sndSampleDir) {
-            OSFreeToHeap(__OSCurrHeap, g_sndSampleDir);
-        }
+        FreeSoundFile(g_sndPoolData);
+        FreeSoundFile(g_sndProjectData);
+        FreeSoundFile(g_sndSampleDir);
         g_sndPoolData = 0;
         g_sndProjectData = 0;
         g_sndSampleDir = 0;
@@ -811,9 +803,7 @@ void ClSound_Shutdown(void) {
             g_soundVoices[i].ResetVoice();
         }
         ClSound_Initialized = 0;
-        for (int i = 0; i < 4; i++) {
-            ClSound_ActiveStreams[i].id = -1;
-        }
+        ResetStreams(ClSound_ActiveStreams);
     }
 }
 
@@ -984,9 +974,9 @@ unsigned char ClSound_GetBgmVolume(void) {
     return 90;
 }
 
-/* ClSound_CardVolumeLevel: the volume for setting forcedId 0-4 (0x00,
- * 0x50, 0x5F, 0x73, 0x7F; anything else 0x5F). -1 reads the setting from
- * g_playerData.volume, or gives 0x5F when no card is in the reader. */
+/* The volume for setting forcedId 0-4 (0x00, 0x50, 0x5F, 0x73, 0x7F; anything
+ * else 0x5F). -1 reads the setting from g_playerData.volume, or gives 0x5F
+ * when no card is in the reader. */
 unsigned char ClSound_CardVolumeLevel(int forcedId) {
     if (forcedId < 0) {
         if ((Sci2Card_IsCardInReader() & 0xFF) == 0) {

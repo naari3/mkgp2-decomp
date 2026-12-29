@@ -23,6 +23,7 @@
 #include "game/GameIds.h"
 #include "game/types/InputManager.h"
 #include "game/clEzTop.h"
+#include "game/clGame.h"
 #include "game/clMnSystem.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/PlayerData.h"
@@ -50,35 +51,6 @@
 inline void ItemSelectChildSprite::SetWidgetPosition(float x, float y) {
     this->x = x;
     baseY = y;
-}
-
-extern "C" {
-/* Not from clGame.h: the race setup below writes g_raceCounter twice in a row, which
- * the compiler keeps only with the volatile below, and clGame.h declares it
- * plain (its other users need that). */
-extern int g_cupId, g_localPcbRole, g_gameMode, g_roundIndex;
-extern enum CharacterId g_characterId;
-extern enum CcClass g_ccClass;
-extern int g_kartVariant, g_raceRewardItem;
-extern unsigned char g_raceTimerOn, g_lakituStartAnimDone, g_namCamPhotoTaken;
-extern unsigned char g_autoAccelerate;
-extern unsigned char g_roundItemChoices[3];
-extern int g_itemChoiceMode;
-extern volatile int g_raceCounter;
-/* Not from SpriteHandle.h: headers included above declare some of its
- * functions with other parameter types, which C++ rejects. */
-/* clGame.cpp's, not from clGame.h (see the note on g_raceCounter above). */
-int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
-int RaceSlot_FillRandomCpus(int, int, int);
-int GetDisplayBufferIndex(void);
-int RaceSlot_InitSlot(int, int, int, int, int);
-int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v);
-void SetKartVariant(int);
-/* clGame.cpp's, not from clGame.h (see the note on g_raceCounter above). */
-const char *DebugOverlay_GetCupLabel(int);
-const char *DebugOverlay_GetLongRoundLabel(int);
-const char *DebugOverlay_GetDaytimeLabel(int);
-const char *GetCharacterName(int);
 }
 
 class clEzTopForText : public clEzTopInterface {
@@ -166,14 +138,14 @@ clEzTop::~clEzTop() {
     g_namCamPhotoTaken = 1;
     if (enemyLevel == 0) {
         g_raceCounter = 0;
-        g_raceCounter = 1;
+        g_raceCounter++;
         AI_SetLapBonusSet(1);
     } else if (enemyLevel == 1) {
         g_raceCounter = 0;
         AI_SetLapBonusSet(0);
     } else {
         g_raceCounter = 0;
-        g_raceCounter = 1;
+        g_raceCounter++;
         AI_SetLapBonusSet(2);
     }
     g_playerData.lastCharacter = character;
@@ -523,8 +495,8 @@ void clEzTopForText::Draw() {
     OverlayText(2, 3, 2, "direction   : %02d : %s", reverse, kEzDirectionNames[reverse]);
     OverlayText(2, 3, 3, "time zone   : %02d : %s", variant, DebugOverlay_GetDaytimeLabel(variant));
     OverlayText(2, 3, 4, "play chara  : %02d : %s", character, GetCharacterName(character));
-    OverlayText(2, 3, 5, "kart type   : %02d : %s", this->kart, kEzKartTypeNames[this->kart]);
-    OverlayText(2, 3, 6, "game mode   : %02d : %s", this->mode, kEzGameModeNames[this->mode]);
+    OverlayText(2, 3, 5, "kart type   : %02d : %s", kart, kEzKartTypeNames[kart]);
+    OverlayText(2, 3, 6, "game mode   : %02d : %s", mode, kEzGameModeNames[mode]);
     OverlayText(2, 3, 7, "enemy max   : %02d : MAX %02d", enemyMax, 7);
     OverlayText(2, 3, 8, "time count  : %02d : %s", timerOn, kEzTimeCountNames[timerOn]);
     OverlayText(2, 3, 9, "round       : %02d : Round %02d", roundIndex, roundIndex + 1);

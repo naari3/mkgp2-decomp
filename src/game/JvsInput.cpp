@@ -61,7 +61,7 @@ int JvsInput_Poll() {
     unsigned char playerIndex = 0;
     unsigned char analogIndex = 0;
     unsigned char counterIndex = 0;
-    unsigned int invertedOperatorBits = ~(unsigned int)operatorBits;
+    unsigned int invertedOperatorBits = ~operatorBits;
     {
         volatile unsigned short *p = g_jvsPlayerButtons;
         for (int player = 0; player < 4; ++player, p += PLAYER_STRIDE) {
@@ -90,18 +90,18 @@ int JvsInput_Poll() {
         for (i = 0; i < playerCount; ++i) {
             if (playerIndex < 4) {
                 volatile unsigned short *p = &g_jvsPlayerButtons[(unsigned char)playerIndex++ * 4];
-                *p = AmJvs_GetSwitchByte(node, (unsigned char)i, 0);
-                *p |= (unsigned int)AmJvs_GetSwitchByte(node, (unsigned char)i, 1) << 8;
+                *p = AmJvs_GetSwitchByte(node, i, 0);
+                *p |= (unsigned int)AmJvs_GetSwitchByte(node, i, 1) << 8;
             }
         }
         for (i = 0; i < analogCount; ++i) {
             if (analogIndex < 8) {
-                g_jvsOperatorBits[ANALOG_BASE + analogIndex++] = AmJvs_GetAnalog(node, (unsigned char)i);
+                g_jvsOperatorBits[ANALOG_BASE + analogIndex++] = AmJvs_GetAnalog(node, i);
             }
         }
         for (i = 0; i < counterCount; ++i) {
             if (counterIndex < 4) {
-                g_jvsOperatorBits[COUNTER_BASE + counterIndex++] = AmJvs_GetCoin(node, (unsigned char)i);
+                g_jvsOperatorBits[COUNTER_BASE + counterIndex++] = AmJvs_GetCoin(node, i);
             }
         }
         if (node <= AmJvs_GetNodeCount() - 2) {

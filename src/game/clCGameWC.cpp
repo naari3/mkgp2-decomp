@@ -77,7 +77,6 @@
 struct RaceSound; extern RaceSound *g_raceSound;
 
 extern "C" {
-struct InputManager;
 
 extern const RCQuadPtsC g_reverseStartQuad = {
     { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
@@ -148,9 +147,6 @@ struct RCQuadEdges {
     }
 };
 
-class clScreenEffect;
-class clDrawManager;
-
 /* Builds the challenge: course, light and shadow, the kart (driving
  * backwards) at the start, Lakitu, camera, HUD, the timer, the banana field
  * and the goal line. */
@@ -181,9 +177,9 @@ clCGameWC::clCGameWC() {
     SetCourseScene3D(scene);
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
-    PreloadEffectResources(1);
-    PreloadEffectResources(9);
-    PreloadEffectResources(0xA);
+    PreloadEffectResources(FXSET_CUP_MR);
+    PreloadEffectResources(FXSET_KART);
+    PreloadEffectResources(FXSET_ITEM_HIT);
     started = 0;
     finished = 0;
     cleared = 0;
@@ -202,11 +198,11 @@ clCGameWC::clCGameWC() {
     SetResourceLoadingFlag(1);
 }
 
-/* clCGameWC::Update (0x800AD134..0x800AD910): one frame. Inside the start
- * quad the game steers the kart round to face yaw 170..190 at full throttle;
- * the camera is turned 180 degrees about the kart; a banana of the field
- * hits it as an ITEM_BANANA would; the goal line or the end of time ends it
- * and pays coins for the time taken. Same frame as clCGameYI::Update. */
+/* One frame. Inside the start quad the game steers the kart round to face yaw
+ * 170..190 at full throttle; the camera is turned 180 degrees about the kart;
+ * a banana of the field hits it as an ITEM_BANANA would; the goal line or the
+ * end of time ends it and pays coins for the time taken. Same frame as
+ * clCGameYI::Update. */
 /* The idle test is an inline helper: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
 int clCGameWC::Update() {
@@ -333,7 +329,7 @@ int clCGameWC::Update() {
             int t;
             t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
             int coins = 0;
-            CoinTable *tbl = NokoNokoChallenge_GetCoinDivisor();
+            CoinTable *tbl = MiniGame_GetCoinTable();
             if (tbl != 0 && cleared == 1) {
                 for (int i = 0; tbl->steps[i].coins > 0; i++) {
                     if (t <= tbl->steps[i].threshold) {

@@ -27,7 +27,7 @@ struct GreenShellWork {
     /* 0x09C */ struct KartDriver *target;
     /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
     /* 0x0A1 */ unsigned char pad_0A1[0x4F];
-    /* 0x0F0 */ unsigned char aliased;  /* ItemWorkCommon::aliased: hits as another kind */
+    /* 0x0F0 */ signed char aliased;  /* ItemWorkCommon::aliased: hits as another kind */
     /* 0x0F1 */ unsigned char pad_0F1[0x3];
     /* 0x0F4 */ int aliasKind;  /* ItemWorkCommon::aliasKind */
     void StopRollSE();

@@ -1,8 +1,9 @@
 /* 0x800D8840..0x800DD5FC: the item code every item kind shares: homing,
- * collision with karts and the hit dispatch (ItemCollision_Check,
- * ItemHit_Dispatch), the held item's size and attach transform per character,
+ * collision with karts and the hit dispatch (ItemObject::CheckCollision,
+ * ItemObject::DispatchHit), the held item's size and attach transform per character,
  * ground probes, launch and flight steps, wall bounces, hits spread to the
  * karts around, and the hit registry (ItemHitRegistry_*). */
+#include "game/SoundIds.h"
 #include "game/types/Matrix44.h"
 #include "game/ItemFinish.h"
 #include "game/types/MtxTypes.h"
@@ -95,7 +96,7 @@ static KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, floa
             if (owner == 0 || owner != driver) {
                 Mtx44_GetTranslation_RowMajor(&candidatePosition,
                     driver->GetKartRootMtx());
-                float angle = FAbs_FloatAsDouble(Angle_Wrap(
+                float angle = Math_FAbs(Angle_Wrap(
                     Vec3_HorizontalYawTo(&scanOrigin, &candidatePosition) - currentYaw));
                 float distance = Vec3_HorizontalDistance(&scanOrigin, &candidatePosition);
                 if (angle < 0.785398f && distance < 300.0f &&
@@ -157,12 +158,12 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
 }
 
 /* The kart the item touched (its hit-registry slot), or 0. */
-static KartDriver *ItemHit_GetContactKart(ItemObject *self)
+KartDriver *ItemObject::GetContactKart()
 {
-    if (self == 0) {
+    if (this == 0) {
         return 0;
     }
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *w = &common;
     if (w->contactState == 0) {
         return 0;
     }
@@ -173,13 +174,13 @@ static KartDriver *ItemHit_GetContactKart(ItemObject *self)
     return GetRaceContextPtr()->GetIfAlive(slot)->targetKart;
 }
 
-/* ---- ItemCollision_Check ---- */
-static int ItemCollision_IsContactActive(ItemObject *self)
+/* ---- ItemObject::CheckCollision ---- */
+int ItemObject::IsContactActive()
 {
-    if (self == 0) {
+    if (this == 0) {
         return 0;
     }
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *w = &common;
     if (w->contactState == 0) {
         return 0;
     }
@@ -187,7 +188,7 @@ static int ItemCollision_IsContactActive(ItemObject *self)
     if (slot == -1) {
         return 0;
     }
-    float r = 0.05f * (self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius);
+    float r = 0.05f * (scale * g_itemDescriptorTable[sprite.modelIndex].radius);
     if (r < 1.0f) {
         r = 1.0f;
     }
@@ -199,6 +200,11 @@ static int ItemCollision_IsContactActive(ItemObject *self)
         return 0;
     }
     return 0;
+}
+
+static inline void TurnAndMove(Vec &probe, float yaw, Vec &origin) {
+    Vec2_RotateY(&probe, &probe, yaw);
+    Vec3_Add_DestFirst(&probe, &probe, &origin);
 }
 
 /* Counts the hit for the thrower's results (clRankLog), when a player kart
@@ -214,13 +220,13 @@ inline void ItemObject::LogHit(int ownerSlot) {
 }
 
 /* Kart slot 0 to 3: a kart there that has reached the goal is no longer
- * hit (ItemCollision_Check). */
-static int ItemCollision_IsRacer(KartDriver *kart)
+ * hit (ItemObject::CheckCollision). */
+int KartDriver::IsRacer()
 {
-    if (kart == 0) {
+    if (this == 0) {
         return 0;
     }
-    switch (kart->slot) {
+    switch (slot) {
     case 0:
         return 1;
     case 1:
@@ -233,30 +239,30 @@ static int ItemCollision_IsRacer(KartDriver *kart)
     return 0;
 }
 
-/* ItemCollision_Check (0x800DD1EC): resolve the item's hit-registry slot to
- * the kart it touched and classify the contact from the kart's status flags.
- * Returns an ItemCollisionResult (never ITEMCOLL_HELD). */
-extern "C" int ItemCollision_Check(ItemObject *self)
+/* Resolve the item's hit-registry slot to the kart it touched and classify
+ * the contact from the kart's status flags. Returns an ItemCollisionResult
+ * (never ITEMCOLL_HELD). */
+int ItemObject::CheckCollision()
 {
-    if (self == 0) {
+    if (this == 0) {
         return ITEMCOLL_NONE;
     }
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *w = &common;
     DrawEffect_TickTimer(&w->hitCooldown);
-    if (!ItemCollision_IsContactActive(self)) {
+    if (!IsContactActive()) {
         return ITEMCOLL_NONE;
     }
-    KartDriver *kart = ItemHit_GetContactKart(self);
+    KartDriver *kart = GetContactKart();
     if (kart == 0) {
         return ITEMCOLL_NO_HIT;
     }
     int result = kart->GetItemCollision();
     ItemEffectBus *st = kart->itemBus;
-    if (self != 0 && kart != 0) {
+    if (this != 0 && kart != 0) {
         switch (result) {
         case ITEMCOLL_BLOCKED:
             if (st->HasFlag(ITEMFX_SHIELD)) {
-                SoundMgr_PlaySE_Positional(0xD4, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position, 0);
             }
         case ITEMCOLL_DEFLECTED:
             if (st != 0) {
@@ -270,15 +276,15 @@ extern "C" int ItemCollision_Check(ItemObject *self)
                     if (ownerSlot != kart->slot) {
                         w->driver->Cheer(kart->raceSlot);
                     }
-                    w->driver->hitReaction->PlayHitSE(kart, self->kind);
-                    self->LogHit(ownerSlot);
+                    w->driver->hitReaction->PlayHitSE(kart, kind);
+                    LogHit(ownerSlot);
                 }
             }
             break;
         }
     }
     if (kart->goalReached != 0) {
-        if (ItemCollision_IsRacer(kart)) {
+        if (kart->IsRacer()) {
             return ITEMCOLL_BLOCKED;
         }
     }
@@ -289,16 +295,16 @@ extern "C" int ItemCollision_Check(ItemObject *self)
  * ITEMCOLL_BLOCKED and ITEMCOLL_DEFLECTED set ITEMFX_HIT_BLOCKED (a block
  * by ITEMFX_SHIELD also plays SE 0xD4); ITEMCOLL_HIT knocks the
  * target down, plays the owner's hit SE and logs the hit (clRankLog). */
-extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *target, int collision)
+void ItemObject::ApplyEffectToTarget(KartDriver *target, int collision)
 {
-    if (item == 0 || target == 0) {
+    if (this == 0 || target == 0) {
         return;
     }
     ItemEffectBus *bus = target->itemBus;
     switch (collision) {
     case ITEMCOLL_BLOCKED:
         if (bus->HasFlag(ITEMFX_SHIELD)) {
-            SoundMgr_PlaySE_Positional(0xD4, item->position, 0);
+            SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position, 0);
         }
     case ITEMCOLL_DEFLECTED:
         if (bus != 0) {
@@ -308,10 +314,10 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
     case ITEMCOLL_HIT: {
         int logSlot;
 
-        if (item->common.active && item->common.hitCooldown == 0) {
+        if (common.active && common.hitCooldown == 0) {
             break;
         }
-        KartDriver *owner = item->common.driver;
+        KartDriver *owner = common.driver;
         if (owner == 0) {
             break;
         }
@@ -319,11 +325,11 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         if (ownerSlot != target->slot) {
             owner->Cheer(target->raceSlot);
         }
-        item->common.driver->hitReaction->PlayHitSE(target, item->kind);
+        common.driver->hitReaction->PlayHitSE(target, kind);
         clRankLog *log = teSingleton<clRankLog>::GetInstance();
         if (log != 0 && ownerSlot >= 0 && ownerSlot <= 3) {
-            logSlot = item->common.driver->slot;
-            log->OnItemHitKart(logSlot, ItemClass_GetCategory(item->kind));
+            logSlot = common.driver->slot;
+            log->OnItemHitKart(logSlot, ItemClass_GetCategory(kind));
         }
         break;
     }
@@ -335,7 +341,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
  * reflecting shield, no hit as a ghost (ITEMFX_REIKONKA). */
 int KartDriver::GetItemCollision() const
 {
-    const ItemEffectBus *ise = this->itemBus;
+    const ItemEffectBus *ise = itemBus;
 
     if (ise->HasFlag(ITEMFX_UNHITTABLE)) {
         return ITEMCOLL_BLOCKED;
@@ -355,23 +361,23 @@ int KartDriver::GetItemCollision() const
     return ITEMCOLL_HIT;
 }
 
-static int Kart_EffectsEnabled(KartDriver *kart)
+int KartDriver::EffectsEnabled()
 {
-    if (kart == 0) {
+    if (this == 0) {
         return 0;
     }
-    if (kart->effectsEnabled != 0) {
+    if (effectsEnabled != 0) {
         return 1;
     }
     return 0;
 }
 
-static unsigned char Kart_InFirstPersonView(KartDriver *kart)
+unsigned char KartDriver::InFirstPersonView()
 {
-    if (kart == 0) {
+    if (this == 0) {
         return 0;
     }
-    if (Kart_EffectsEnabled(kart)) {
+    if (EffectsEnabled()) {
         if (g_firstPersonView) {
             return 1;
         }
@@ -380,10 +386,10 @@ static unsigned char Kart_InFirstPersonView(KartDriver *kart)
     return 0;
 }
 
-/* ItemHit_Dispatch (0x800DCA70): deliver an item hit to the kart it touched
- * (explicit kart, or the one in the item's hit-registry slot), show the hit
- * message, work out the impact point and spawn the hit effect there. */
-extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, KartDriver *kart)
+/* Deliver an item hit to the kart it touched (explicit kart, or the one in
+ * the item's hit-registry slot), show the hit message, work out the impact
+ * point and spawn the hit effect there. */
+void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
 {
     ItemObject copy;
     Vec out;
@@ -398,27 +404,27 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     float charaScale;
     float scale;
 
-    if (self == 0) {
+    if (this == 0) {
         return;
     }
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *w = &common;
     KartDriver *target = 0;
     if (kart != 0) {
         target = kart;
     } else if (w->contactSlot != -1) {
-        target = ItemHit_GetContactKart(self);
+        target = GetContactKart();
     }
     if (target == 0) {
         return;
     }
     if (w->aliased == 0) {
-        hit = target->hitReaction->ApplyIncomingItem(self, -1);
+        hit = target->hitReaction->ApplyIncomingItem(this, -1);
     } else {
-        unsigned char alias = ItemAlias_SourceToDest((unsigned char)ItemAlias_HitRemapLookup(self->kind));
-        if (self->kind == ITEM_BOMB_EXPLOSION) {
+        unsigned char alias = ItemAlias_SourceToDest((unsigned char)ItemAlias_HitRemapLookup(this->kind));
+        if (this->kind == ITEM_BOMB_EXPLOSION) {
             alias = 0x14;
         }
-        memcpy(&copy, self, sizeof(copy));
+        memcpy(&copy, this, sizeof(copy));
         copy.kind = alias;
         if (w->aliasKind != 0 && w->aliasKind != 0xFF) {
             copy.kind = w->aliasKind;
@@ -428,22 +434,22 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     }
     if (hit) {
         unsigned char flag = 1;
-        if (self->kind == ITEM_HIGH_BEAM || self->kind == ITEM_HIGH_BEAM_HIT) {
+        if (this->kind == ITEM_HIGH_BEAM || this->kind == ITEM_HIGH_BEAM_HIT) {
             flag = 0;
         }
         HitMessageOverlay_Show(w->driver, target, flag);
-        target->RecordItemHit(self->kind, self->sprite.modelIndex);
+        target->RecordItemHit(this->kind, sprite.modelIndex);
     }
     if (pos == 0) {
         Mtx44_GetTranslation_RowMajor(&kartPos, target->GetKartRootMtx());
-        if (g_itemDescriptorTable[self->sprite.modelIndex].hasJoint) {
-            if (!JointByName_GetWorldPosition(&itemPos, &self->sprite, g_itemDescriptorTable[self->sprite.modelIndex].joint)) {
-                Vec3_Copy(&itemPos, &self->position);
+        if (g_itemDescriptorTable[sprite.modelIndex].hasJoint) {
+            if (!JointByName_GetWorldPosition(&itemPos, &sprite, g_itemDescriptorTable[sprite.modelIndex].joint)) {
+                Vec3_Copy(&itemPos, &position);
             }
         } else {
-            Vec3_Copy(&itemPos, &self->position);
+            Vec3_Copy(&itemPos, &position);
         }
-        radius = self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius;
+        radius = this->scale * g_itemDescriptorTable[sprite.modelIndex].radius;
         if (radius < 0.0f) {
             radius = 1.0f;
         }
@@ -465,7 +471,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         kartCenter.y += 5.0f;
         Vec3_Subtract_DestFirst(&fromKart, &out, &kartCenter);
         dist = Vec3_HorizontalMagnitude(&fromKart);
-        switch ((unsigned int)target->chara) {
+        switch (target->chara) {
         case CHARA_MARIO:
             charaScale = 1.0f;
             break;
@@ -518,14 +524,14 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         Vec3_Scale(scale * (1.0f / dist), &fromKart, &fromKart);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
     }
-    if (Kart_InFirstPersonView(target)) {
+    if (target->InFirstPersonView()) {
         return;
     }
     if (kind != 0) {
         return;
     }
     DrawEffect *fx = 0;
-    switch (g_itemClassTable[self->kind].effect) {
+    switch (g_itemClassTable[this->kind].effect) {
     case DRAWFX_HIT_FLASH_GREEN:
         fx = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_GREEN);
         break;
@@ -546,7 +552,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
 /* The character as an index into per-character tables (an unknown id gives 0). */
 int KartDriver::GetCharaIndex() const
 {
-    switch (this->chara) {
+    switch (chara) {
     case CHARA_MARIO: return 0;
     case CHARA_LUIGI: return 1;
     case CHARA_WARIO: return 2;
@@ -587,7 +593,7 @@ static float Item_HeldScaleForChara(int chara)
 
 float KartDriver::GetHeldItemScale() const
 {
-    return Item_HeldScaleForChara(this->chara);
+    return Item_HeldScaleForChara(chara);
 }
 
 /* How far above the hand joint a held item sits, by character (0.2 to 0.5). */
@@ -613,14 +619,14 @@ static float Item_HeldHeightForChara(int chara)
 
 float KartDriver::GetVfxBindHeightOffset() const
 {
-    return Item_HeldHeightForChara(this->chara);
+    return Item_HeldHeightForChara(chara);
 }
 
 /* The scale of the effects drawn on a kart (DrawEffectKartFx), by
  * character: 0.9 for the small ones up to 1.15 for Bowser and DK. */
 float KartDriver::GetFxSizeFactor() const
 {
-    switch (this->chara) {
+    switch (chara) {
     case CHARA_MARIO: return 1.0f;
     case CHARA_LUIGI: return 1.05f;
     case CHARA_WARIO: return 1.1f;
@@ -647,7 +653,7 @@ float KartDriver::GetItemSizeFactor()
 /* The boost flame's size by character: 1.2 for Bowser and DK, 1.1 for Wario. */
 float KartDriver::GetBoostFxSizeFactor() const
 {
-    switch (this->chara) {
+    switch (chara) {
     case CHARA_MARIO: return 1.0f;
     case CHARA_LUIGI: return 1.0f;
     case CHARA_WARIO: return 1.1f;
@@ -685,17 +691,17 @@ void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
     Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, KARTJOINT_TERESA));
 }
 
-/* ==== Kart_IsFirstPersonViewer (0x800dc638) ==== */
-/* Kart_InFirstPersonView written out (a call to it builds other code). */
-unsigned char Kart_IsFirstPersonViewer(KartDriver *object)
+/* ==== KartDriver::IsFirstPersonViewer (0x800dc638) ==== */
+/* KartDriver::InFirstPersonView written out (a call to it builds other code). */
+unsigned char KartDriver::IsFirstPersonViewer()
 {
     int active;
-    if (object == 0) {
+    if (this == 0) {
         return 0;
     }
-    if (object == 0) {
+    if (this == 0) {
         active = 0;
-    } else if (object->effectsEnabled != 0) {
+    } else if (effectsEnabled != 0) {
         active = 1;
     } else {
         active = 0;
@@ -714,7 +720,7 @@ float yaw, float cone, float radius)
     float bestAngle;
     float bestDist;
     Vec p;
-    for (int i = 0; i < 0x80; i++) {
+    for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
             KartDriver *driver = slot->ownerKart;
@@ -722,7 +728,7 @@ float yaw, float cone, float radius)
                 continue;
             }
             Mtx44_GetTranslation_RowMajor(&p, driver->GetKartRootMtx());
-            float angle = FAbs_FloatAsDouble(Angle_Wrap(Vec3_HorizontalYawTo(&pos, &p) - yaw));
+            float angle = Math_FAbs(Angle_Wrap(Vec3_HorizontalYawTo(&pos, &p) - yaw));
             float dist = Vec3_HorizontalDistance(&pos, &p);
             if (angle < cone && dist < radius) {
                 if (best == 0 || (byDistance == 0 && angle < bestAngle) ||
@@ -783,7 +789,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     }
     Vec rot = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
-        rot.y = Mtx44_GetYawOfPosZ_Padded(kart->GetKartRootMtx());
+        rot.y = Mtx_GetYawOfPosZ(kart->GetKartRootMtx());
     }
     scale = 1.0f;
     if (kart != 0) {
@@ -826,8 +832,8 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
         if (39.0f < x) {
             t -= 39.0f;
         }
-        if (FAbs_FloatAsDouble(10.0f - t) < 1.3000001f) {
-            if (FAbs_FloatAsDouble(b - (1.3000001f + t)) < 1.3000001f) {
+        if (Math_FAbs(10.0f - t) < 1.3000001f) {
+            if (Math_FAbs(b - (1.3000001f + t)) < 1.3000001f) {
                 item->sprite.SetAnim(item->sprite.anim, a);
                 item->sprite.SetSpeed(0.0f);
             } else {
@@ -884,16 +890,14 @@ float distance, float heightAdjustment)
     Vec probe;
     float pitch = 0.0f;
     Vec3_Set(&probe, pitch, pitch, distance);
-    Vec2_RotateY(&probe, &probe, yaw);
-    Vec3_Add_DestFirst(&probe, &probe, &origin);
+    TurnAndMove(probe, yaw, origin);
     if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
         probe.y += heightAdjustment;
         Vec3_Subtract_DestFirst(&probe, &probe, &origin);
         pitch = Vec3_ToPitch(&probe);
     } else {
         Vec3_Set(&probe, 0.0f, 0.0f, -distance);
-        Vec2_RotateY(&probe, &probe, yaw);
-        Vec3_Add_DestFirst(&probe, &probe, &origin);
+        TurnAndMove(probe, yaw, origin);
         if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
             probe.y += heightAdjustment;
             Vec3_Subtract_DestFirst(&probe, &origin, &probe);
@@ -910,16 +914,14 @@ float distance, float heightAdjustment)
     Vec probe;
     float pitch = 0.0f;
     Vec3_Set(&probe, -distance, pitch, pitch);
-    Vec2_RotateY(&probe, &probe, yaw);
-    Vec3_Add_DestFirst(&probe, &probe, &origin);
+    TurnAndMove(probe, yaw, origin);
     if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
         probe.y += heightAdjustment;
         Vec3_Subtract_DestFirst(&probe, &probe, &origin);
         pitch = Vec3_ToPitch(&probe);
     } else {
         Vec3_Set(&probe, distance, 0.0f, 0.0f);
-        Vec2_RotateY(&probe, &probe, yaw);
-        Vec3_Add_DestFirst(&probe, &probe, &origin);
+        TurnAndMove(probe, yaw, origin);
         if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
             probe.y += heightAdjustment;
             Vec3_Subtract_DestFirst(&probe, &origin, &probe);
@@ -929,26 +931,25 @@ float distance, float heightAdjustment)
     return pitch;
 }
 
-/* ==== Item_AdvanceTrackedHomingState (0x800db864) ==== */
+/* ==== ItemObject::AdvanceTrackedHomingState (0x800db864) ==== */
 inline float ItemObject::GetGain() { return common.gain; }
 
-int Item_AdvanceTrackedHomingState(ItemObject *item, Vec *velocity,
-float step)
+int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
 {
     Vec position;
     float targetY;
     float lowProduct;
     float highSpeed;
     float nextSpeed;
-    if (item == 0 || velocity == 0) {
+    if (this == 0 || velocity == 0) {
         return 1;
     }
-    Vec3_Copy(&position, &item->position);
-    targetY = 50.0f * item->scale;
-    lowProduct = item->GetGain() * (10.0f * item->scale);
+    Vec3_Copy(&position, &this->position);
+    targetY = 50.0f * scale;
+    lowProduct = GetGain() * (10.0f * scale);
     float lowSpeed = lowProduct;
-    highSpeed = item->GetGain() * (40.0f * item->scale);
-    if (FAbs_FloatAsDouble(targetY - velocity->y) < step) {
+    highSpeed = GetGain() * (40.0f * scale);
+    if (Math_FAbs(targetY - velocity->y) < step) {
         velocity->y = targetY;
     } else if (velocity->y < targetY) {
         velocity->y += step;
@@ -958,7 +959,7 @@ float step)
     float desiredSpeed = velocity->y * ((highSpeed - lowSpeed) / targetY) + lowSpeed;
     float currentSpeed = Vec3_HorizontalMagnitude(velocity);
     Vec3_ScaleXZ(velocity, velocity, 1.0f / currentSpeed);
-    if (FAbs_FloatAsDouble(desiredSpeed - currentSpeed) < 0.5f * step) {
+    if (Math_FAbs(desiredSpeed - currentSpeed) < 0.5f * step) {
         nextSpeed = desiredSpeed;
     } else if (currentSpeed < desiredSpeed) {
         nextSpeed = currentSpeed + 0.5f * step;
@@ -967,7 +968,7 @@ float step)
     }
     Vec3_ScaleXZ(velocity, velocity, nextSpeed);
     Vec2_RotateY(velocity, velocity, 0.017453289f * (18.0f * step));
-    if (item->state == ITEM_STATE_REACT) return 1;
+    if (state == ITEM_STATE_REACT) return 1;
     return 0;
 }
 
@@ -991,7 +992,7 @@ Vec position, Vec direction)
 
 int KartDriver::CancelItem() {
     if (this != 0) {
-        return this->hitReaction->CancelItem();
+        return hitReaction->CancelItem();
     }
     return -1;
 }
@@ -999,7 +1000,7 @@ int KartDriver::CancelItem() {
 void KartDriver::GrantItemIfBounded(int id, unsigned char force) {
     if (this != 0 && id != -1) {
         if ((unsigned char)ItemAliasTable_LookupSlotIndex((unsigned char)ItemAlias_DestToSource(id, 0)) < 0x44) {
-            this->hitReaction->GrantItem(id, force);
+            hitReaction->GrantItem(id, force);
         }
     }
 }
@@ -1033,41 +1034,41 @@ inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
  * direction on the ground, throws six smoke pieces in random directions,
  * starts the bazooka blast effect where it is (relative to its driver's
  * kart) and plays sound 0x62 there. */
-void Item_SpawnGroundExplosionAndFX(ItemObject* self)
+void ItemObject::SpawnGroundExplosionAndFX()
 {
     float inverseMatrix[4][4];
     DrawEffect *effect;
-    if (self != 0) {
-        self->rotation.y = Vec3_ToYaw(&self->common.dir);
-        float yaw = self->rotation.y;
-        Vec origin = self->position;
-        self->SetVelocityAlongGround(&origin, yaw);
+    if (this != 0) {
+        rotation.y = Vec3_ToYaw(&common.dir);
+        float yaw = rotation.y;
+        Vec origin = position;
+        SetVelocityAlongGround(&origin, yaw);
         for (int i = 0; i < 6; ++i) {
             effect = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (effect != 0) {
-                Vec3_Copy(&effect->pos, &self->position);
+                Vec3_Copy(&effect->pos, &position);
                 Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
                 Vec2_RotateX(&effect->vel, &effect->vel,
                     0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 Vec2_RotateY(&effect->vel, &effect->vel,
                     0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 effect->work.flags[1] = 1;
-                effect->work.driver = self->common.driver;
+                effect->work.driver = common.driver;
                 Vec3_Set(&effect->work.offset, 1.0f, 1.0f, 1.0f);
             }
         }
         effect = DrawEffect_SpawnDirect(Effect_BazookaBlast_Update);
         if (effect != 0) {
-            Mtx_TransposeToMtx44(inverseMatrix, self->common.driver->GetKartRootMtx());
+            Mtx_TransposeToMtx44(inverseMatrix, common.driver->GetKartRootMtx());
             Mtx44_Inverse_GaussJordan(inverseMatrix, inverseMatrix);
-            Mtx44_TransformVec3(&effect->work.offset, inverseMatrix, self->position);
-            effect->work.driver = self->common.driver;
+            Mtx44_TransformVec3(&effect->work.offset, inverseMatrix, position);
+            effect->work.driver = common.driver;
         }
-        SoundMgr_PlaySE_Positional(0x62, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_GROUND_EXPLOSION, position, 0);
     }
 }
 
-/* ==== ItemObject_KnockOffStuckOnTarget (0x800db2b0) ==== */
+/* ==== ItemObject::KnockOffStuckOnTarget (0x800db2b0) ==== */
 /* Another jigen bakudan or kin (ITEM_JIGEN_BAKUDAN_SMALL..ITEM_HANDLE_KIN,
  * ITEM_MEMAI_KIN) already stuck on `target`. */
 inline ItemObject *ItemObject::FindStuckOnTarget(KartDriver *target) {
@@ -1087,10 +1088,10 @@ inline ItemObject *ItemObject::FindStuckOnTarget(KartDriver *target) {
     return 0;
 }
 
-/* When `self` sticks to `target`, the one stuck there before it is sent
+/* When this item sticks to `target`, the one stuck there before it is sent
  * off (JigenBakudanItem). */
-void ItemObject_KnockOffStuckOnTarget(ItemObject *self, KartDriver *target) {
-    ItemObject *item = self->FindStuckOnTarget(target);
+void ItemObject::KnockOffStuckOnTarget(KartDriver *target) {
+    ItemObject *item = FindStuckOnTarget(target);
     if (item != 0) {
         item->common.launch = ITEM_LAUNCH_RELEASE;
     }
@@ -1106,15 +1107,15 @@ static int ClassifyHit(const KartDriver *kart)
 
 /* Hits every kart (but excluded) whose centre, 5 units above its root, is
  * within the item's radius + 5. */
-void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
+void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
 {
     int i;
     Matrix44 matrix;
     float radius;
-    if (item == 0) {
+    if (this == 0) {
         return;
     }
-    radius = item->scale * g_itemDescriptorTable[item->sprite.modelIndex].radius;
+    radius = scale * g_itemDescriptorTable[sprite.modelIndex].radius;
     radius = 5.0f + radius;
     for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
@@ -1129,11 +1130,11 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
             Mtx_TransposeToMtx44(matrix.m, driver->GetKartRootMtx());
             Vec position = { 0.0f, 5.0f, 0.0f };
             Mtx44_TransformVec3(&position, matrix.m, position);
-            if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
+            if (Vec3_Distance(&this->position, &position) < radius) {
                 int classification = ClassifyHit(driver);
                 switch (classification) {
                 case ITEMCOLL_HIT:
-                    ItemHit_Dispatch(item, 0, &position, driver);
+                    DispatchHit(0, &position, driver);
                     break;
                 case ITEMCOLL_BLOCKED:
                     if (driver->itemBus != 0) {
@@ -1150,8 +1151,8 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
     }
 }
 
-/* Item_PropagateHitToDriversInRadius without the distance check. */
-extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excluded)
+/* ItemObject::PropagateHitToDriversInRadius without the distance check. */
+void ItemObject::PropagateHitToAllDrivers(KartDriver *excluded)
 {
     for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
@@ -1166,7 +1167,7 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
             int classification = ClassifyHit(driver);
             switch (classification) {
             case ITEMCOLL_HIT:
-                ItemHit_Dispatch(item, 0, &item->position, driver);
+                DispatchHit(0, &position, driver);
                 break;
             case ITEMCOLL_BLOCKED:
                 if (driver->itemBus != 0) {
@@ -1182,9 +1183,9 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
     }
 }
 
-void ItemObject_DecrementCategoryBudget(ItemObject *item) {
-    if (item != 0) {
-        item->common.driver->itemStats->DecrementForItem(item->kind);
+void ItemObject::DecrementCategoryBudget() {
+    if (this != 0) {
+        common.driver->itemStats->DecrementForItem(kind);
     }
 }
 
@@ -1234,13 +1235,11 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
     }
 }
 
-/* ==== Item_HoldInHand (0x800da890) ==== */
+/* ==== ItemObject::HoldInHand (0x800da890) ==== */
 /* Puts a held item in its driver's hand (hand joint (KARTJOINT_HAND)): offset and turned by
  * rotation, scaled by baseScale and the character's hand scale. Mode 1
  * fades it in, mode 2 grows it to full size over ten frames. */
-void Item_HoldInHand(ItemObject *item,
-Vec offset, Vec rotation,
-int mode, float baseScale)
+void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
 {
     Mtx44 root;
     Mtx44 work;
@@ -1250,24 +1249,24 @@ int mode, float baseScale)
     float height;
     float renderScale;
 
-    if (item == 0) return;
-    float characterScale = Item_HeldScaleForChara(item->common.driver->chara);
+    if (this == 0) return;
+    float characterScale = Item_HeldScaleForChara(common.driver->chara);
     float scale = baseScale * characterScale;
     switch (mode) {
-    case 0: item->scale = scale; break;
+    case 0: this->scale = scale; break;
     case 1:
-        item->FadeIn(0.1f);
-        item->scale = scale;
+        FadeIn(0.1f);
+        this->scale = scale;
         break;
     case 2:
-        item->scale += scale / 10.0f;
-        if (scale < item->scale) item->scale = scale;
+        this->scale += scale / 10.0f;
+        if (scale < this->scale) this->scale = scale;
         break;
     }
-    Mtx_TransposeToMtx44(root, *(Mtx *)item->common.driver->GetKartRootMtx());
+    Mtx_TransposeToMtx44(root, *(Mtx *)common.driver->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&rootPosition, root);
     Mtx44_GetTranslation_RowMajor(&jointPosition,
-        *(Mtx *)KartDriver_GetJointByIdx(item->common.driver, KARTJOINT_HAND));
+        *(Mtx *)KartDriver_GetJointByIdx(common.driver, KARTJOINT_HAND));
     Matrix4_Copy(work, root);
     Matrix4_PreMultiplyTranslation(-rootPosition.x, -rootPosition.y, -rootPosition.z, work, work);
     Mtx44_Translate(work, work, jointPosition);
@@ -1275,72 +1274,70 @@ int mode, float baseScale)
     Matrix4_PreMultiplyRotX(rotation.x, local, local);
     Matrix4_PreMultiplyRotZ(rotation.z, local, local);
     Matrix4_PreMultiplyRotY(rotation.y, local, local);
-    height = Item_HeldHeightForChara(item->common.driver->chara);
-    renderScale = item->scale;
+    height = Item_HeldHeightForChara(common.driver->chara);
+    renderScale = this->scale;
     Matrix4_PreMultiplyTranslation(offset.x * renderScale, offset.y * renderScale + height, offset.z * renderScale, local, local);
     Matrix4_Multiply(work, local, work);
     Matrix4_Identity(local);
-    Mtx44_Scale_Uniform(item->scale, local, local);
+    Mtx44_Scale_Uniform(this->scale, local, local);
     Matrix4_Multiply(work, local, work);
-    Mtx_TransposeFromMtx44(item->sprite.matrix, work);
-    Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
+    Mtx_TransposeFromMtx44(sprite.matrix, work);
+    Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
 }
 
-/* Item_HoldInHand through SpriteSlot::BuildJoint12EulerTransform; mode 1
+/* ItemObject::HoldInHand through SpriteSlot::BuildJoint12EulerTransform; mode 1
  * fades the item in. */
-void Item_HoldInHandEuler(ItemObject *item,
-Vec offset, Vec euler, int mode, float scale)
+void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
 {
-    if (item == 0) {
+    if (this == 0) {
         return;
     }
     switch (mode) {
     case 0:
         break;
     case 1:
-        item->sprite.alpha += 0.1f;
-        if (1.0f < item->sprite.alpha) {
-            item->sprite.alpha = 1.0f;
+        sprite.alpha += 0.1f;
+        if (1.0f < sprite.alpha) {
+            sprite.alpha = 1.0f;
         }
         break;
     }
-    float characterScale = Item_HeldScaleForChara(item->common.driver->chara);
-    item->scale = scale * characterScale;
-    item->sprite.BuildJoint12EulerTransform(item->common.driver, offset, euler, item->scale);
-    Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
+    float characterScale = Item_HeldScaleForChara(common.driver->chara);
+    this->scale = scale * characterScale;
+    sprite.BuildJoint12EulerTransform(common.driver, offset, euler, this->scale);
+    Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
 }
 
 /* Holds an item on the item-set hand model (attachment, see
  * Item_BuildOrUpdateAttachTransform), raised by height and turned by yaw;
  * mode 1 fades it in. */
-void Item_HoldOnItemSetHand(ItemObject *item, ItemObject *attachment,
-int mode, float height, float yaw, float scale)
+void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float height, float yaw, float scale)
 {
     Mtx44 attachmentTransform;
     Mtx44 localTransform;
-    if (item == 0) {
+    if (this == 0) {
         return;
     }
     switch (mode) {
     case 0:
         break;
     case 1:
-        item->sprite.alpha += 0.1f;
-        if (1.0f < item->sprite.alpha) {
-            item->sprite.alpha = 1.0f;
+        sprite.alpha += 0.1f;
+        if (1.0f < sprite.alpha) {
+            sprite.alpha = 1.0f;
         }
         break;
     }
-    item->scale = scale;
+    this->scale = scale;
     Item_BuildOrUpdateAttachTransform(attachmentTransform, attachment,
-        item->common.driver);
+        common.driver);
     Matrix4_Identity(localTransform);
-    Mtx44_Scale_Uniform(item->scale, localTransform, localTransform);
+    Mtx44_Scale_Uniform(this->scale, localTransform, localTransform);
     Matrix4_PreMultiplyRotY(yaw, localTransform, localTransform);
-    Matrix4_PreMultiplyTranslation(0.0f, height * item->scale, 0.0f, localTransform, localTransform);
+    Matrix4_PreMultiplyTranslation(0.0f, height * this->scale, 0.0f, localTransform, localTransform);
     Matrix4_Multiply(attachmentTransform, localTransform, attachmentTransform);
-    Mtx_TransposeFromMtx44(item->sprite.matrix, attachmentTransform);
-    Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
+    Mtx_TransposeFromMtx44(sprite.matrix, attachmentTransform);
+    Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
 }
 
 /* ==== launch from the kart (0x800da1e4) ==== */
@@ -1412,14 +1409,13 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
     }
 }
 
-/* ==== Item_AccelClampVelocity (0x800da118) ==== */
-void Item_AccelClampVelocity(ItemObject *item, float maxSpeed,
-float increment)
+/* ==== ItemObject::AccelClampVelocity (0x800da118) ==== */
+void ItemObject::AccelClampVelocity(float maxSpeed, float increment)
 {
-    if (item == 0) {
+    if (this == 0) {
         return;
     }
-    float speed = Vec3_Magnitude(&item->velocity);
+    float speed = Vec3_Magnitude(&velocity);
     float nextSpeed = speed + increment;
     if (maxSpeed < nextSpeed) {
         nextSpeed = maxSpeed;
@@ -1427,61 +1423,60 @@ float increment)
     if (0.0f < nextSpeed) {
         if (0.0f < speed) {
             float inverseSpeed = 1.0f / speed;
-            Vec3_Scale(inverseSpeed * nextSpeed, &item->velocity, &item->velocity);
+            Vec3_Scale(inverseSpeed * nextSpeed, &velocity, &velocity);
         } else {
-            Vec3_Set(&item->velocity, 0.0f, 0.0f,
+            Vec3_Set(&velocity, 0.0f, 0.0f,
                 nextSpeed);
-            Vec2_RotateY(&item->velocity, &item->velocity, item->rotation.y);
+            Vec2_RotateY(&velocity, &velocity, rotation.y);
         }
     } else {
-        Vec3_Set(&item->velocity, 0.0f, 0.0f,
+        Vec3_Set(&velocity, 0.0f, 0.0f,
             0.0f);
     }
 }
 
 /* ==== homing (0x800d9d74), with the inline functions at the top of the file ==== */
-void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
+void ItemObject::HomingScanAndSteer(float *yaw, int scanEnabled)
 {
     float currentYaw;
-    if (item == 0) {
+    if (this == 0) {
         return;
     }
     if (yaw != 0) {
         currentYaw = *yaw;
     } else {
-        currentYaw = Vec3_ToYaw(&item->velocity);
+        currentYaw = Vec3_ToYaw(&velocity);
     }
-    Vec origin = item->position;
-    float adjustment = item->HomingSteerAngle(&origin, currentYaw, scanEnabled);
+    Vec origin = position;
+    float adjustment = HomingSteerAngle(&origin, currentYaw, scanEnabled);
     if (adjustment) {
-        Vec2_RotateY(&item->velocity, &item->velocity, adjustment);
+        Vec2_RotateY(&velocity, &velocity, adjustment);
         if (yaw != 0) {
-            *yaw = Vec3_ToYaw(&item->velocity);
+            *yaw = Vec3_ToYaw(&velocity);
         }
     }
 }
 
-/* ==== Item_EaseScale (0x800d9d50) ==== */
-void Item_EaseScale(ItemObject *item, float scalar)
+/* ==== ItemObject::EaseScale (0x800d9d50) ==== */
+void ItemObject::EaseScale(float scalar)
 {
-    if (item != 0) {
-        item->scale = 0.9f * item->scale + 0.1f * scalar;
+    if (this != 0) {
+        scale = 0.9f * scale + 0.1f * scalar;
     }
 }
 
-int Item_CheckWallCollision(ItemObject *item, Vec *outNormal,
-Vec *outHitPosition)
+int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
 {
     Vec nextPosition;
     Vec normal;
     Vec hitPosition;
-    if (item == 0) {
+    if (this == 0) {
         return 0;
     }
-    Vec3_Add_DestFirst(&nextPosition, &item->position, &item->velocity);
-    if (ItemObject_RaycastWall(item->position, nextPosition, &hitPosition, &normal) != 0) {
-        if (item->common.wallResponse != 0) {
-            Vec3_OrthoProjectThenScaleByLen(&item->velocity, item->velocity,
+    Vec3_Add_DestFirst(&nextPosition, &position, &velocity);
+    if (ItemObject_RaycastWall(position, nextPosition, &hitPosition, &normal) != 0) {
+        if (common.wallResponse != 0) {
+            Vec3_OrthoProjectThenScaleByLen(&velocity, velocity,
                 normal);
             return 0;
         }
@@ -1491,8 +1486,8 @@ Vec *outHitPosition)
         if (outHitPosition != 0) {
             Vec3_Copy(outHitPosition, &hitPosition);
         }
-        if (item->kind != ITEM_BLACK_KOURA && item->kind != ITEM_TRIPLE_KURO_KOURA && item->kind != ITEM_JIGEN_BAKUDAN_BIG) {
-            RaceVoice_OnItemHitWall(item->common.driver);
+        if (kind != ITEM_BLACK_KOURA && kind != ITEM_TRIPLE_KURO_KOURA && kind != ITEM_JIGEN_BAKUDAN_BIG) {
+            RaceVoice_OnItemHitWall(common.driver);
         }
         return 1;
     }
@@ -1520,7 +1515,7 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     item->velocity.z *= horizontalScale;
     float wallYaw = Angle_Wrap(3.141592f + Vec3_ToYaw(&normal));
     float yawDifference = Angle_Wrap(Vec3_ToYaw(&item->velocity) - wallYaw);
-    if (1.0471973f < FAbs_FloatAsDouble(yawDifference)) {
+    if (1.0471973f < Math_FAbs(yawDifference)) {
         if (0.0f < yawDifference) {
             yawDifference = Angle_Wrap(yawDifference - 1.0471973f);
         } else {
@@ -1577,24 +1572,24 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
  * this frame's fall would take it lower it is put there and *landed is 1.
  * 1 over ground (with its height in *outGroundY), 0 in a warp zone or with
  * no ground under it. */
-int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY)
+int ItemObject::AdvanceFallingDrop(float clearance, int *landed, float *outGroundY)
 {
     float groundY;
     float minimumY;
-    if (item != 0) {
+    if (this != 0) {
         WarpDashMgr *manager = WarpDashMgr_GetInstance(0);
-        if (manager->FindWarpZone(item->position.x, item->position.y,
-            item->position.z) != -1) {
+        if (manager->FindWarpZone(position.x, position.y,
+            position.z) != -1) {
             return 0;
         }
-        if (manager->FindDashZone(item->position.x, item->position.y,
-            item->position.z) != -1) {
+        if (manager->FindDashZone(position.x, position.y,
+            position.z) != -1) {
             return 0;
         }
-        if (ItemObject_GetGroundTypeAt(item->position, &groundY, 0) != 0) {
-            if (item->position.y + item->velocity.y <
-                (minimumY = clearance * item->scale + groundY)) {
-                item->position.y = minimumY;
+        if (ItemObject_GetGroundTypeAt(position, &groundY, 0) != 0) {
+            if (position.y + velocity.y <
+                (minimumY = clearance * scale + groundY)) {
+                position.y = minimumY;
                 if (landed != 0) {
                     *landed = 1;
                 }
@@ -1610,29 +1605,27 @@ int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, floa
         }
         return 0;
     }
-    /* No item: the target returns what it was given (r3 untouched), as a
+    /* No this: the target returns what it was given (r3 untouched), as a
  * function that ends without a return statement does. */
-    return (int)item;
+    return (int)this;
 }
 
 /* ==== motion: gravity, falling drop, wall bounce (0x800d957c) ==== */
-extern "C" int Item_AdvanceProjectileGravity(ItemObject *item, float *height,
-float targetHeight, float heightStep,
-float gravity)
+int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, float heightStep, float gravity)
 {
     Vec nextPosition;
     float groundY;
-    if (item != 0) {
+    if (this != 0) {
         WarpDashMgr *manager = WarpDashMgr_GetInstance(0);
-        if (manager->FindWarpZone(item->position.x, item->position.y,
-            item->position.z) != -1) {
+        if (manager->FindWarpZone(position.x, position.y,
+            position.z) != -1) {
             return 0;
         }
-        if (manager->FindDashZone(item->position.x, item->position.y,
-            item->position.z) != -1) {
+        if (manager->FindDashZone(position.x, position.y,
+            position.z) != -1) {
             return 0;
         }
-        Vec3_Add_DestFirst(&nextPosition, &item->position, &item->velocity);
+        Vec3_Add_DestFirst(&nextPosition, &position, &velocity);
         if (ItemObject_GetGroundTypeAt(nextPosition, &groundY, 0) != 0) {
             if (*height < targetHeight) {
                 *height += heightStep;
@@ -1646,50 +1639,50 @@ float gravity)
                 }
             }
             nextPosition.y = groundY + *height;
-            Vec3_Subtract_DestFirst(&nextPosition, &nextPosition, &item->position);
+            Vec3_Subtract_DestFirst(&nextPosition, &nextPosition, &position);
             float pitch = Vec3_ToPitch(&nextPosition);
-            if (Vec3_ToPitch(&item->velocity) < pitch) {
-                item->velocity.y += gravity;
-                if (0.0f < item->velocity.y) {
-                    item->velocity.y *= 0.8f;
+            if (Vec3_ToPitch(&velocity) < pitch) {
+                velocity.y += gravity;
+                if (0.0f < velocity.y) {
+                    velocity.y *= 0.8f;
                 }
             } else {
-                float speed = Vec3_Magnitude(&item->velocity);
+                float speed = Vec3_Magnitude(&velocity);
                 float inverseLength = 1.0f / Vec3_Magnitude(&nextPosition);
-                Vec3_Scale(inverseLength * speed, &item->velocity, &nextPosition);
+                Vec3_Scale(inverseLength * speed, &velocity, &nextPosition);
             }
             return 1;
         }
         return 0;
     }
-    /* No item: the target returns what it was given (r3 untouched), as a
+    /* No this: the target returns what it was given (r3 untouched), as a
  * function that ends without a return statement does. */
-    return (int)item;
+    return (int)this;
 }
 
-/* ==== Item_OrbitAnchorKart (0x800d9340) ==== */
+/* ==== ItemObject::OrbitAnchorKart (0x800d9340) ==== */
 /* Rides along with the item that hit this one (hitBy) at *off, which
- * Item_AdvanceTrackedHomingState swings round it, spinning by spinX and
+ * ItemObject::AdvanceTrackedHomingState swings round it, spinning by spinX and
  * spinY; once that is done or keep is 0 it fades out, and 1 means it has. */
-int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float spinX, float spinY)
+int ItemObject::OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float spinY)
 {
-    if (self == 0) {
+    if (this == 0) {
 #ifdef __MWERKS__
-        return; /* returns self, which is null */
+        return; /* returns this, which is null */
 #else
         return 0;
 #endif
     }
-    int lost = Item_AdvanceTrackedHomingState(self->hitBy, off, 1.0f);
+    int lost = hitBy->AdvanceTrackedHomingState(off, 1.0f);
     if (lost || keep == 0) {
-        if (Item_FadeStep(self, 0.05f)) {
-            self->sprite.alpha = 0.0f;
+        if (Item_FadeStep(this, 0.05f)) {
+            sprite.alpha = 0.0f;
             return 1;
         }
     }
-    Vec3_Add_DestFirst(&self->position, &self->hitBy->position, off);
-    self->rotation.x = Angle_Wrap(self->rotation.x + spinX);
-    self->rotation.y = Angle_Wrap(self->rotation.y + spinY);
+    Vec3_Add_DestFirst(&position, &hitBy->position, off);
+    rotation.x = Angle_Wrap(rotation.x + spinX);
+    rotation.y = Angle_Wrap(rotation.y + spinY);
     return 0;
 }
 
@@ -1724,27 +1717,27 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
 }
 
 /* ==== hit rebound (0x800d8ff0) ==== */
-void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition, unsigned int *state)
+void ItemObject::PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int *state)
 {
     Vec kartPosition;
     int allowed;
     int firstPerson;
-    if (item == 0) {
+    if (this == 0) {
         return;
     }
     Mtx44_GetTranslation_RowMajor(
-        &kartPosition, item->common.target->GetKartRootMtx());
-    Vec3_Subtract_DestFirst(&item->position, &item->position, &item->velocity);
-    Vec3_Subtract_DestFirst(&item->position, &item->position, &item->velocity);
-    Vec3_Copy(oldPosition, &item->velocity);
-    Vec3_Set(&item->velocity, 0.0f, 0.0f,
+        &kartPosition, common.target->GetKartRootMtx());
+    Vec3_Subtract_DestFirst(&position, &position, &velocity);
+    Vec3_Subtract_DestFirst(&position, &position, &velocity);
+    Vec3_Copy(oldPosition, &velocity);
+    Vec3_Set(&velocity, 0.0f, 0.0f,
         0.0f);
-    Vec3_Subtract_DestFirst(rebound, &item->position, &kartPosition);
+    Vec3_Subtract_DestFirst(rebound, &position, &kartPosition);
     Vec3_Scale(13.0f * (1.0f / Vec3_Magnitude(rebound)), rebound, rebound);
-    if (item->common.target == 0) {
+    if (common.target == 0) {
         allowed = 0;
     } else {
-        switch (item->common.target->slot) {
+        switch (common.target->slot) {
         case 0: allowed = 1; break;
         case 1: allowed = 1; break;
         case 2: allowed = 1; break;
@@ -1759,12 +1752,12 @@ void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition, un
     } else {
         *state = 0;
     }
-    if (item->common.target == 0) {
+    if (common.target == 0) {
         firstPerson = 0;
     } else {
-        if (item->common.target == 0) {
+        if (common.target == 0) {
             firstPerson = 0;
-        } else if (item->common.target->effectsEnabled != 0) {
+        } else if (common.target->effectsEnabled != 0) {
             firstPerson = 1;
         } else {
             firstPerson = 0;
@@ -1925,12 +1918,12 @@ const ItemKindDef g_itemHitKinds[24] = {
 
 /* Enters an item of a kind in g_itemHitKinds (1; 0 for other kinds or a
  * full registry) and counts it. */
-extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
+int ItemObject::AddHitEntry() {
     int i;
 
     int found = -1;
     for (i = 0; i < 24; i++) {
-        if (item->kind == g_itemHitKinds[i].kind) {
+        if (kind == g_itemHitKinds[i].kind) {
             found = i;
             break;
         }
@@ -1940,24 +1933,24 @@ extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
     }
 
     for (i = 0; i < ITEM_HIT_SLOTS; i++) {
-        if (g_itemHitRegistry[i].item == item) {
+        if (g_itemHitRegistry[i].item == this) {
             return 1;
         }
         if (g_itemHitRegistry[i].item == 0) {
-            g_itemHitRegistry[i].item = item;
+            g_itemHitRegistry[i].item = this;
             g_itemHitRegistry[i].flag = 0;
-            g_itemHitRegistry[i].kind = item->kind;
-            if (item->kind == ITEM_GABYOU || item->kind == ITEM_TRIPLE_GABYOU) {
+            g_itemHitRegistry[i].kind = kind;
+            if (kind == ITEM_GABYOU || kind == ITEM_TRIPLE_GABYOU) {
                 g_registeredGabyouCount++;
                 if (g_registeredGabyouCount % 3 == 0) {
                     g_itemHitTotal++;
                 }
-            } else if (item->kind == ITEM_RARRY_X_HIT) {
+            } else if (kind == ITEM_RARRY_X_HIT) {
                 g_registeredRallyXHitCount++;
                 if (g_registeredRallyXHitCount % 3 == 0) {
                     g_itemHitTotal++;
                 }
-            } else if (item->kind == ITEM_KANNSYAKU_DAMA) {
+            } else if (kind == ITEM_KANNSYAKU_DAMA) {
                 g_registeredKannsyakuDamaCount++;
                 if (g_registeredKannsyakuDamaCount % 5 == 0) {
                     g_itemHitTotal++;
@@ -1974,13 +1967,13 @@ extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
 /* 1 when the item has to go: it was marked (its entry is then removed) or
  * is not entered at all; 0 while it may stay. Gives the count in
  * outTotal. */
-extern "C" unsigned char ItemHitRegistry_RemoveEntry(ItemObject *item, int unused, int *outTotal) {
+unsigned char ItemObject::RemoveHitEntry(int unused, int *outTotal) {
     if (outTotal != 0) {
         *outTotal = g_itemHitTotal;
     }
 
     for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
-        if (g_itemHitRegistry[i].item == item) {
+        if (g_itemHitRegistry[i].item == this) {
             if (g_itemHitRegistry[i].flag == 0) {
                 return 0;
             }

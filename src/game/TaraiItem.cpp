@@ -1,3 +1,4 @@
+#include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -28,14 +29,14 @@
 #include "game/ItemTicks.h"
 
 /* 0x800EBC00..0x800ED010: the tarai and the gold tarai (ITEM_TARAI,
- * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins. Held until used,
- * then thrown (variant != 0: put straight on the road) and homing for 300
- * frames (Item_Tarai_Active). The first kart within 30 units and 45
- * degrees of its heading gets it on the head (Item_Tarai_DropOnKart): it
- * rises above the kart, spinning, and drops on it once (three times for
- * the gold one), then slides off and fades; a kart that catches it pulls
- * it in. An item, a wall, a fall or the end of its time make it fall and
- * fade; pushed, it circles the pusher. */
+ * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins.
+ * Held until used, then thrown (variant != 0: put straight on the road) and
+ * homing for 300 frames (Item_Tarai_Active). The first kart within 30 units
+ * and 45 degrees of its heading gets it on the head (Item_Tarai_DropOnKart):
+ * it rises above the kart, spinning, and drops on it once (three times for
+ * the gold one), then slides off and fades; a kart that catches it pulls it
+ * in. An item, a wall, a fall or the end of its time make it fall and fade;
+ * pushed, it circles the pusher. */
 static const Vec sBindOffset = { 0.0f, 0.0f, -0.8f };
 static const Vec sBindRotation = { 1.9198618f, 0.0f, 0.0f };
 
@@ -78,7 +79,7 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
         }
     }
     if (item->mode != ITEM_REACT_TIMEOUT) item->rotation.x = Angle_Wrap(0.052359864f + item->rotation.x);
-    Item_EaseScale(item, 3.0f);
+    item->EaseScale(3.0f);
 }
 
 /* The tub's (and gold tub's) frame: TickActive while it is active; on a
@@ -158,12 +159,12 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             Item_ShowFadingIn(item);
             item->subStep++;
         case ITEM_STEP_RUN: {
-            if (Kart_IsFirstPersonViewer(state->driver)) item->sprite.animated = 0;
+            if (state->driver->IsFirstPersonViewer()) item->sprite.animated = 0;
             else item->sprite.animated = 1;
             Vec bind = sBindOffset;
             bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
             {
-                Item_HoldInHandEuler(item, bind, sBindRotation, 1, 3.0f);
+                item->HoldInHandEuler(bind, sBindRotation, 1, 3.0f);
             }
             switch (state->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -197,14 +198,14 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
         default:
             break;
         }
-        Item_HomingScanAndSteer(item, 0, 0);
-        Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+        item->HomingScanAndSteer(0, 0);
+        item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&item->position);
         item->rotation.y = Angle_Wrap(0.34906578f + item->rotation.y);
         state->u18.lift = Angle_Wrap(0.5235987f + state->u18.lift);
         item->rotation.x = 0.26179934f * sinf(state->u18.lift);
-        Item_EaseScale(item, 3.0f);
+        item->EaseScale(3.0f);
         {
             state->target = FindNearestDriverWithinConeAndRadius(item->position, state->driver, 0,
                 Vec3_ToYaw(&item->velocity), 0.785398f, 30.0f);
@@ -227,7 +228,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         Vec wall;
-        if (Item_CheckWallCollision(item, &wall, 0)) {
+        if (item->CheckWallCollision(&wall, 0)) {
             item->hitState = ITEMHIT_OFF;
             Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2);
             item->rotation.x = Angle_Wrap(0.17453289f + item->rotation.x);
@@ -275,7 +276,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
 {
     Vec root, joint;
     Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
-    if (Kart_IsFirstPersonViewer(state->target)) item->sprite.animated = 0;
+    if (state->target->IsFirstPersonViewer()) item->sprite.animated = 0;
     else item->sprite.animated = 1;
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -324,13 +325,13 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         }
         if (state->u18.lift <= 0.0f) {
             int effect = state->target->GetItemCollision();
-            KartItem_ApplyEffectToTarget(item, state->target, effect);
+            item->ApplyEffectToTarget(state->target, effect);
             switch (effect) {
             case ITEMCOLL_HIT:
                 RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind), 0);
-                ItemHit_Dispatch(item, 0, &item->position, state->target);
+                item->DispatchHit(0, &item->position, state->target);
                 {
-                    SoundMgr_PlaySE_Positional(0x85, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position, 0);
                 }
                 {
                     DrawEffect *fx = DrawEffect_SpawnDirect(Effect_BombRing_Update);
@@ -346,7 +347,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             case ITEMCOLL_DEFLECTED:
                 if (effect == ITEMCOLL_DEFLECTED) RaceVoice_OnItemDeflected(state->driver, state->target);
                 {
-                    SoundMgr_PlaySE_Positional(0x85, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position, 0);
                 }
                 break;
             case ITEMCOLL_HELD:
@@ -367,7 +368,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
                 return;
             }
         }
-        Item_EaseScale(item, 3.0f * state->target->GetItemSizeFactor());
+        item->EaseScale(3.0f * state->target->GetItemSizeFactor());
         break;
     case TARAI_RETREAT:
         switch (item->subStep) {
@@ -390,7 +391,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         state->anchor.y += state->u14.groundY;
         Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
         item->rotation.x = Angle_Wrap(0.05235986411571503f + item->rotation.x);
-        Item_EaseScale(item, 3.0f * state->target->GetItemSizeFactor());
+        item->EaseScale(3.0f * state->target->GetItemSizeFactor());
         break;
     case TARAI_TETHER:
         switch (item->subStep) {

@@ -1,6 +1,7 @@
 /* 0x800DFF34..0x800E3C30: the ticks of the items held on or around the kart:
  * hammers, the thunder stick, the fake alarm, the monster shield, the fairy
  * and others. */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/SpriteSlot.h"
 #include "game/ItemSpriteAnim.h"
@@ -131,9 +132,6 @@ HandheldPose g_powerupPoses[6] = {
 };
 ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.0f }, { 1.0f, 0.69324f, 1.3203f, 0.6579f, 1.0f }, { 1.0f, 0.985f, 0.8814f, 1.19209f, 1.0f }, { 80.0f, 97.0f, 108.0f, 115.0f, 120.0f } };
 
-struct SpriteSlot;
-struct KartDriver;
-
 /* Defined below. */
 void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub);
 void ItemObject_Tick_MonsterShieldGhost(ItemObject *self);
@@ -150,18 +148,18 @@ void Item_Tick_AwaitInitThenFree(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         if (self->common.launch) {
             self->common.launch = 0;
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
         }
         break;
     }
 }
 
-/* Item_Tick_Hammer (0x800E33C4): the hammers and other
- * swung items held on the kart (ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH,
- * ITEM_SPANNER, ITEM_DODEKA_ENPITU). The item is attached to the
- * kart's hand joint (KARTJOINT_HAND), grows in with a sine pulse after being fired, hits the
- * kart that touches it and fades out on the hold flag 0x18C. ITEM_DENGEKI_STICK
- * also drives a trail effect with a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
+/* The hammers and other swung items held on the kart
+ * (ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH, ITEM_SPANNER, ITEM_DODEKA_ENPITU). The
+ * item is attached to the kart's hand joint (KARTJOINT_HAND), grows in with a
+ * sine pulse after being fired, hits the kart that touches it and fades out
+ * on the hold flag 0x18C. ITEM_DENGEKI_STICK also drives a trail effect with
+ * a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
 void Item_Tick_Hammer(ItemObject *self) {
     ShellHoldWork *w = (ShellHoldWork *)self->work;
     Vec lp;
@@ -230,11 +228,11 @@ void Item_Tick_Hammer(ItemObject *self) {
         break;
     }
 
-    if (ItemCollision_Check(self) == 1) {
+    if (self->CheckCollision() == 1) {
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                                 ItemAlias_HitRemapLookup(self->kind), 0);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
-            ItemHit_Dispatch(self, 0, 0, 0);
+            self->DispatchHit(0, 0, 0);
             SoundMgr_PlaySE_Positional(g_hammerPoses[self->variant][0].se, self->position, 0);
         }
     }
@@ -278,10 +276,10 @@ void Item_Tick_Hammer(ItemObject *self) {
     if (w->fired != 0) {
         w->grow = 0.0f;
         if (self->kind == ITEM_BIYOYON_PUNCH) {
-            SoundMgr_PlaySE_Positional(0xB6, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_BIYOYON_PUNCH, self->position, 0);
             w->timers[0] = 0;
         } else if (self->kind != ITEM_PIKOPIKO_HAMMER && self->kind != ITEM_PIKOPIKO_HAMMER_W) {
-            SoundMgr_PlaySE_Positional(0x67, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_HAMMER_HIT, self->position, 0);
         }
         w->fired = 0;
     }
@@ -319,9 +317,9 @@ void Item_Tick_Hammer(ItemObject *self) {
     }
     if (self->kind == ITEM_DENGEKI_STICK) {
         if (self->sprite.animated) {
-            Effect_DengekiStickGlow_FollowItem(w->trail, self->sprite.matrix, self->sprite.alpha);
+            w->trail->DengekiStickGlow_FollowItem(self->sprite.matrix, self->sprite.alpha);
         } else {
-            Effect_DengekiStickGlow_FollowItem(w->trail, self->sprite.matrix, 0.0f);
+            w->trail->DengekiStickGlow_FollowItem(self->sprite.matrix, 0.0f);
         }
         if (w->driver->localPlayer != 0) {
             if (w->seCh < 0) {
@@ -337,11 +335,11 @@ void Item_Tick_Hammer(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* Item_Tick_Food (0x800E2CF0): the food items
- * (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either by the character's hand or by the
- * kart's hand joint (KARTJOINT_HAND) with a per-kind offset/rotation, scaled by the driver's
- * boost bonus, and drives a child effect until the release flag is set
- * (ITEM_NIKU and ITEM_PRINCESS_DRINK play an SE when dropped). */
+/* The food items (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either
+ * by the character's hand or by the kart's hand joint (KARTJOINT_HAND) with a
+ * per-kind offset/rotation, scaled by the driver's boost bonus, and drives a
+ * child effect until the release flag is set (ITEM_NIKU and
+ * ITEM_PRINCESS_DRINK play an SE when dropped). */
 void Item_Tick_Food(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
@@ -445,10 +443,10 @@ void Item_Tick_Food(ItemObject *self) {
         case ITEM_OISII_BANANA:
             break;
         case ITEM_NIKU:
-            SoundMgr_PlaySE_Positional(0xB4, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_NIKU, self->position, 0);
             break;
         case ITEM_PRINCESS_DRINK:
-            SoundMgr_PlaySE_Positional(0xB0, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PRINCESS_DRINK, self->position, 0);
             break;
         }
         if (w->fx != 0) {
@@ -475,7 +473,7 @@ void Item_Tick_Food(ItemObject *self) {
         rot2.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
         rot2.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
         rot2.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
-        Item_HoldInHand(self, g_handheldItemPoses[self->variant].ofs, rot2, 0,
+        self->HoldInHand(g_handheldItemPoses[self->variant].ofs, rot2, 0,
                                        g_handheldItemPoses[self->variant].scale);
     }
     Item_HideInFirstPerson(self, w->driver);
@@ -502,9 +500,9 @@ void Item_Tick_Food(ItemObject *self) {
     case ITEM_STAR_BANANA:
     case ITEM_PRINCESS_DRINK:
         if (self->sprite.animated) {
-            Effect_MutekiRings_FollowItem(w->fx, v, k, self->sprite.alpha);
+            w->fx->MutekiRings_FollowItem(v, k, self->sprite.alpha);
         } else {
-            Effect_MutekiRings_FollowItem(w->fx, v, k, 0.0f);
+            w->fx->MutekiRings_FollowItem(v, k, 0.0f);
         }
         break;
     case ITEM_CAKE:
@@ -514,19 +512,19 @@ void Item_Tick_Food(ItemObject *self) {
     case ITEM_OISII_BANANA:
     case ITEM_NIKU:
         if (self->sprite.animated) {
-            Effect_RefreshStandby_FollowItem(w->fx, v, k, self->sprite.alpha);
+            w->fx->RefreshStandby_FollowItem(v, k, self->sprite.alpha);
         } else {
-            Effect_RefreshStandby_FollowItem(w->fx, v, k, 0.0f);
+            w->fx->RefreshStandby_FollowItem(v, k, 0.0f);
         }
         break;
     }
     ItemObject_TickTimers(w->timers);
 }
 
-/* Item_Tick_Mushroom (0x800E246C): the mushrooms
- * (ITEM_MIRACLE_KINOKO..ITEM_HEAVY_KINOKO) held by the character until the release flag is set.
- * ITEM_KYODAIKA_KINOKO pulses its scale along per-axis keyframe curves, ITEM_NURUNURU_KINOKO keeps a
- * second sprite nudged toward the camera, ITEM_TOUMEI_KINOKO flickers, and the
+/* The mushrooms (ITEM_MIRACLE_KINOKO..ITEM_HEAVY_KINOKO) held by the
+ * character until the release flag is set. ITEM_KYODAIKA_KINOKO pulses its
+ * scale along per-axis keyframe curves, ITEM_NURUNURU_KINOKO keeps a second
+ * sprite nudged toward the camera, ITEM_TOUMEI_KINOKO flickers, and the
  * others drive a child effect from a named joint. */
 void Item_Tick_Mushroom(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
@@ -666,9 +664,9 @@ void Item_Tick_Mushroom(ItemObject *self) {
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&v, &self->sprite, "it_q_00_center_joint");
             if (self->sprite.animated) {
-                Effect_MutekiRings_FollowItem(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
+                w->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_MutekiRings_FollowItem(w->fx, v, 2.0f * self->scale, 0.0f);
+                w->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, 0.0f);
             }
         }
         break;
@@ -676,9 +674,9 @@ void Item_Tick_Mushroom(ItemObject *self) {
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&itemCenter, &self->sprite, "item_center_joint");
             if (self->sprite.animated) {
-                Effect_RefreshStandby_FollowItem(w->fx, itemCenter, 2.5f * self->scale, self->sprite.alpha);
+                w->fx->RefreshStandby_FollowItem(itemCenter, 2.5f * self->scale, self->sprite.alpha);
             } else {
-                Effect_RefreshStandby_FollowItem(w->fx, itemCenter, 2.5f * self->scale, 0.0f);
+                w->fx->RefreshStandby_FollowItem(itemCenter, 2.5f * self->scale, 0.0f);
             }
         }
         break;
@@ -686,9 +684,9 @@ void Item_Tick_Mushroom(ItemObject *self) {
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&f01Center, &self->sprite, "it_f_01_center_joint");
             if (self->sprite.animated) {
-                Effect_Kyuusyuu_FollowItem(w->fx, f01Center, 0.7f * self->scale, self->sprite.alpha);
+                w->fx->Kyuusyuu_FollowItem(f01Center, 0.7f * self->scale, self->sprite.alpha);
             } else {
-                Effect_Kyuusyuu_FollowItem(w->fx, f01Center, 0.7f * self->scale, 0.0f);
+                w->fx->Kyuusyuu_FollowItem(f01Center, 0.7f * self->scale, 0.0f);
             }
         }
         break;
@@ -721,10 +719,10 @@ void Item_Tick_Mushroom(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* Item_Tick_KartGear (0x800E1E70): the kart bodies and
- * gear (ITEM_WARIO_CAR..ITEM_HANSYA_SHIELD). The item stays in the character's hand with a per-kind
- * offset/rotation (ITEM_REIKONKA spins) until the release flag is set, and a
- * child effect follows it each frame. */
+/* The kart bodies and gear (ITEM_WARIO_CAR..ITEM_HANSYA_SHIELD). The item
+ * stays in the character's hand with a per-kind offset/rotation
+ * (ITEM_REIKONKA spins) until the release flag is set, and a child effect
+ * follows it each frame. */
 void Item_Tick_KartGear(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
@@ -817,7 +815,7 @@ void Item_Tick_KartGear(ItemObject *self) {
         w->u14.spin = Angle_Wrap(0.087266445f + w->u14.spin);
         rot.y = Angle_Wrap(rot.y + w->u14.spin);
     }
-    Item_HoldInHand(self, g_kartGearPoses[self->variant].ofs, rot, 0,
+    self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, 0,
                                    g_kartGearPoses[self->variant].scale);
     Item_HideInFirstPerson(self, w->driver);
     self->sprite.TickAnim();
@@ -828,35 +826,35 @@ void Item_Tick_KartGear(ItemObject *self) {
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_MutekiRings_FollowItem(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
+                w->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_MutekiRings_FollowItem(w->fx, v, 2.0f * self->scale, 0.0f);
+                w->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, 0.0f);
             }
             break;
         case ITEM_SHELL_BODY:
             if (self->sprite.animated) {
-                Effect_MutekiRings_FollowItem(w->fx, self->position, 2.6f * self->scale,
+                w->fx->MutekiRings_FollowItem(self->position, 2.6f * self->scale,
                                                      self->sprite.alpha);
             } else {
-                Effect_MutekiRings_FollowItem(w->fx, self->position, 2.6f * self->scale, 0.0f);
+                w->fx->MutekiRings_FollowItem(self->position, 2.6f * self->scale, 0.0f);
             }
             break;
         case ITEM_TAMAGO_BODY:
             Vec3_Set(&v, 0.0f, 4.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_MutekiRings_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale),
+                w->fx->MutekiRings_FollowItem(v, 1.1f * (4.0f * self->scale),
                                                      self->sprite.alpha);
             } else {
-                Effect_MutekiRings_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale), 0.0f);
+                w->fx->MutekiRings_FollowItem(v, 1.1f * (4.0f * self->scale), 0.0f);
             }
             break;
         case ITEM_SHIELD:
         case ITEM_HANSYA_SHIELD:
             if (self->sprite.animated) {
-                Effect_ShieldSphere_FollowItem(w->fx, self->position, 1.3 * self->scale, self->sprite.alpha);
+                w->fx->ShieldSphere_FollowItem(self->position, 1.3 * self->scale, self->sprite.alpha);
             } else {
-                Effect_ShieldSphere_FollowItem(w->fx, self->position, 1.3 * self->scale, 0.0f);
+                w->fx->ShieldSphere_FollowItem(self->position, 1.3 * self->scale, 0.0f);
             }
             break;
         }
@@ -961,7 +959,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             rot.y = Angle_Wrap(rot.y + sub->u14.angle);
             ofs.y += (1.0f + sinf(sub->u14.angle)) / 2.0f;
         }
-        Item_HoldInHand(self, ofs, rot, 0, g_powerupPoses[self->variant].scale);
+        self->HoldInHand(ofs, rot, 0, g_powerupPoses[self->variant].scale);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:
@@ -1027,9 +1025,9 @@ void Item_Tick_Powerup(ItemObject *self) {
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_MutekiRings_FollowItem(sub->fx, v, 2.0f * self->scale, self->sprite.alpha);
+                sub->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_MutekiRings_FollowItem(sub->fx, v, 2.0f * self->scale, 0.0f);
+                sub->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, 0.0f);
             }
             break;
         case ITEM_SPECIAL_COIN_L:
@@ -1037,35 +1035,35 @@ void Item_Tick_Powerup(ItemObject *self) {
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_RefreshStandby_FollowItem(sub->fx, v, 2.5f * self->scale, self->sprite.alpha);
+                sub->fx->RefreshStandby_FollowItem(v, 2.5f * self->scale, self->sprite.alpha);
             } else {
-                Effect_RefreshStandby_FollowItem(sub->fx, v, 2.5f * self->scale, 0.0f);
+                sub->fx->RefreshStandby_FollowItem(v, 2.5f * self->scale, 0.0f);
             }
             break;
         case ITEM_FAIRY:
             Vec3_Set(&v, 0.0f, 1.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_RefreshStandby_FollowItem(sub->fx, v, 1.3f * self->scale, self->sprite.alpha);
+                sub->fx->RefreshStandby_FollowItem(v, 1.3f * self->scale, self->sprite.alpha);
             } else {
-                Effect_RefreshStandby_FollowItem(sub->fx, v, 1.3f * self->scale, 0.0f);
+                sub->fx->RefreshStandby_FollowItem(v, 1.3f * self->scale, 0.0f);
             }
             break;
         case ITEM_MONSTER_SHIELD:
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_MutekiRings_FollowItem(sub->fx, v, self->scale, self->sprite.alpha);
+                sub->fx->MutekiRings_FollowItem(v, self->scale, self->sprite.alpha);
             } else {
-                Effect_MutekiRings_FollowItem(sub->fx, v, self->scale, 0.0f);
+                sub->fx->MutekiRings_FollowItem(v, self->scale, 0.0f);
             }
             break;
         case ITEM_USO_ALARM:
             JointByName_GetMatrix4x4Transposed(jm, &self->sprite, "item_light_joint");
             if (self->sprite.animated) {
-                Effect_UsoAlarmLights_FollowItem(sub->fx, jm, self->sprite.alpha);
+                sub->fx->UsoAlarmLights_FollowItem(jm, self->sprite.alpha);
             } else {
-                Effect_UsoAlarmLights_FollowItem(sub->fx, jm, 0.0f);
+                sub->fx->UsoAlarmLights_FollowItem(jm, 0.0f);
             }
             break;
         }
@@ -1073,8 +1071,7 @@ void Item_Tick_Powerup(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* ItemObject_Tick_Star (0x800E10E8): the star (ITEM_STAR) once
- * released. Falls with decaying speed, follows the
+/* The star (ITEM_STAR) once released. Falls with decaying speed, follows the
  * owner kart's root matrix, and drops an orbit spark every 5 frames. */
 void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     float m[4][4];
@@ -1110,7 +1107,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
         Mtx44_TransformVec3(&self->position, m, work->offset);
     }
 
-    if (Kart_IsFirstPersonViewer(work->driver)) {
+    if (work->driver->IsFirstPersonViewer()) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -1162,10 +1159,9 @@ enum FairyStep {
     FAIRY_FADE_OUT = 3
 };
 
-/* ItemObject_Tick_Fairy (0x800E0DE4): the fairy (ITEM_FAIRY) once released
- * circles the kart for two turns, spiralling outward and then back in, with
- * a bob that dips on both turns and rises as it fades out. It leaves an
- * orbit spark every other frame. */
+/* The fairy (ITEM_FAIRY) once released circles the kart for two turns,
+ * spiralling outward and then back in, with a bob that dips on both turns and
+ * rises as it fades out. It leaves an orbit spark every other frame. */
 void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec v;
@@ -1212,9 +1208,9 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     if (sub->driver != 0) {
         Vec3_Copy(&v, &sub->offset);
         if (self->step != FAIRY_FADE_OUT) {
-            v.y += -10.0f * (FAbs_FloatAsDouble(Angle_Wrap(sub->u14.angle)) / 3.141592f);
+            v.y += -10.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / 3.141592f);
         } else {
-            v.y += 5.0f * (FAbs_FloatAsDouble(Angle_Wrap(sub->u14.angle)) / 3.141592f);
+            v.y += 5.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / 3.141592f);
         }
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, v);
@@ -1242,10 +1238,10 @@ enum MonsterShieldStep {
     MSHIELD_GHOSTS_OUT = 2 /* the three ghosts are spawned */
 };
 
-/* ItemObject_Tick_MonsterShield (0x800E0B10): the monster shield
- * (ITEM_MONSTER_SHIELD) once released swings its offset around the kart; after half a turn it spawns
- * the three ghosts, and it retires itself after a full turn. The
- * offset radius and height blend toward kart-scaled targets as it turns. */
+/* The monster shield (ITEM_MONSTER_SHIELD) once released swings its offset
+ * around the kart; after half a turn it spawns the three ghosts, and it
+ * retires itself after a full turn. The offset radius and height blend toward
+ * kart-scaled targets as it turns. */
 void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     float u;
     float t;
@@ -1258,7 +1254,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     case ITEM_STEP_SETUP:
         w->u14.angle = 6.283184f - Vec3_ToYaw(&w->offset);
         w->angleStart = w->u14.angle;
-        SoundMgr_PlaySE_Positional(0xC3, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_MONSTER_SHIELD, self->position, 0);
         self->step++;
     case MSHIELD_HALF_TURN:
         if (w->u14.angle < 3.141592f) {
@@ -1308,17 +1304,16 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     }
     if (w->driver != 0) {
         self->rotation.y =
-            Angle_Wrap(3.141592f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
+            Angle_Wrap(3.141592f + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
     }
     Item_HideInFirstPerson(self, w->driver);
 }
 
-/* ItemObject_Tick_MonsterShieldGhost (0x800E076C): one of the three
- * ghosts of the monster shield (ITEM_MONSTER_SHIELD) orbiting a kart. The
- * variant picks the ghost: it shows only that ghost's joint (pink, orange
- * or light blue) and offsets the orbit start by 120 degrees per slot. It circles
- * the kart, faces it, and fades out once the driver's ITEMFX_INVINCIBLE drops or
- * its 600-frame life ends. */
+/* One of the three ghosts of the monster shield (ITEM_MONSTER_SHIELD)
+ * orbiting a kart. The variant picks the ghost: it shows only that ghost's
+ * joint (pink, orange or light blue) and offsets the orbit start by 120
+ * degrees per slot. It circles the kart, faces it, and fades out once the
+ * driver's ITEMFX_INVINCIBLE drops or its 600-frame life ends. */
 void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
     HandheldItemWork *w = (HandheldItemWork *)self->work;
     float root[4][4];
@@ -1378,7 +1373,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         } else {
             if (Item_FadeStep(self, 0.1f)) {
                 self->sprite.animated = 0;
-                ItemObject_FreeToPool(self);
+                self->FreeToPool();
                 return;
             }
         }
@@ -1408,11 +1403,10 @@ enum UsoAlarmStep {
     USOALARM_FADE_OUT = 3
 };
 
-/* ItemObject_Tick_UsoAlarm: the fake alarm (ITEM_USO_ALARM) once released,
- * attached over the kart. It hits all drivers, then on the trigger flag
- * switches to its second animation for 180 frames with a child effect, and
- * fades out. Its offset eases toward a rest point and its scale pulses along
- * a 4-segment keyframe curve. */
+/* The fake alarm (ITEM_USO_ALARM) once released, attached over the kart. It
+ * hits all drivers, then on the trigger flag switches to its second animation
+ * for 180 frames with a child effect, and fades out. Its offset eases toward
+ * a rest point and its scale pulses along a 4-segment keyframe curve. */
 void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec scale;
@@ -1423,7 +1417,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         self->sprite.SetAnim(1, 0.0f);
         self->sprite.SetSpeed(2.0f);
         sub->applyTransform = 0;
-        Item_PropagateHitToAllDrivers(self, sub->driver);
+        self->PropagateHitToAllDrivers(sub->driver);
         self->step++;
     case USOALARM_RING:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
@@ -1548,7 +1542,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 }
                 break;
             }
-            Item_HoldInHand(self, s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
+            self->HoldInHand(s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
             break;
         case CONGA_BEAT:
             switch (self->subStep) {
@@ -1564,7 +1558,7 @@ void Item_Tick_Conga(ItemObject *self) {
                     ((HornWork *)hit.work)->aliased = w->aliased;
                     Vec3_Copy(&hit.position, &self->position);
                     hit.scale = 200.0f;
-                    Item_PropagateHitToDriversInRadius(&hit, w->driver);
+                    hit.PropagateHitToDriversInRadius(w->driver);
                     w->timers[0] = 30;
                 }
                 if (w->launch) {

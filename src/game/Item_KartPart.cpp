@@ -1,5 +1,6 @@
 /* 0x80103144..0x801046C4: the thrown kart parts (ITEM_KAKUKAKU_TIYA,
  * ITEM_DEKATIBI_TIYA, ITEM_ONBORO_HANDLE), which break into six pieces. */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
@@ -33,8 +34,6 @@
 
 /* The part model's base scale; the anim keys below scale it per axis. */
 static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
-
-struct DrawEffect;
 
 struct BurstPos {
     Vec v[6];
@@ -195,12 +194,12 @@ void Item_Tick_KartPart(ItemObject *self) {
             }
         }
         if (self->sprite.animated) {
-            Effect_Kakukaku_FollowItem(w->fx, jp, self->scale, self->sprite.alpha);
+            w->fx->Kakukaku_FollowItem(jp, self->scale, self->sprite.alpha);
         } else {
-            Effect_Kakukaku_FollowItem(w->fx, jp, self->scale, 0.0f);
+            w->fx->Kakukaku_FollowItem(jp, self->scale, 0.0f);
         }
     }
-    Effect_GlowTrail_FollowItem(w->fx2, jp, self->scale, self->sprite.alpha);
+    w->fx2->GlowTrail_FollowItem(jp, self->scale, self->sprite.alpha);
     ItemObject_TickTimers(w->timers);
 }
 
@@ -256,7 +255,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->timers[1] = 0;
             self->sprite.SetAnim(1, 0.0f);
             w->fx2 = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
-            Effect_GlowTrail_SetVariantAndColor(w->fx2, 0, 0.5f, 0.0f, 0.8f);
+            w->fx2->GlowTrail_SetVariantAndColor(0, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
@@ -265,14 +264,14 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             }
             break;
         case ITEM_CHASE_RUN:
-            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }
-        Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-        Item_EaseScale(self, 2.0f);
-        hit = ItemCollision_Check(self);
+        self->HomingScanAndSteer(&self->rotation.y, 0);
+        self->EaseScale(2.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -316,7 +315,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, 0, 0)) {
+        if (self->CheckWallCollision(0, 0)) {
             Item_HitOffAndStop(self);
             Item_React(self, ITEM_REACT_WALL);
             return;
@@ -361,7 +360,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
         self->position.y += (gy - w->u18.groundY);
         w->u18.groundY = gy;
     }
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
 }
 
 /* The part breaks into six pieces: which piece model each one uses, by part
@@ -407,7 +406,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
             e->work.flags[3] = 1;
         }
     }
-    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
     Item_SetState(self, ITEM_STATE_DONE);
 }
 
@@ -422,13 +421,13 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &w->offset, &w->anchor, &w->timers[0]);
+        self->PrepareHitRebound(&w->offset, &w->anchor, &w->timers[0]);
         self->step++;
     case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
         if (w->timers[0] == 0) {
             if (w->bounces) {
-                ItemHit_Dispatch(self, 0, &self->position, w->target);
+                self->DispatchHit(0, &self->position, w->target);
             }
             if (w->bounces) {
                 self->step++;
@@ -448,11 +447,11 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
     }
     Mtx44_GetTranslation_RowMajor(&p, w->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &p, &w->offset);
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w) {
     Item_ReturnToOwner(self, &w->u18.groundY, &w->tetherScale, 0.087266445f, 0.087266445f);
 }

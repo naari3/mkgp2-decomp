@@ -1,4 +1,5 @@
 /* 0x80112738..0x8011297C: Yoshi's tongue (ITEM_BERO). */
+#include "game/SoundIds.h"
 #include "game/types/ItemObject.h"
 #include "game/GameIds.h"
 #include "game/ItemSpriteAnim.h"
@@ -16,11 +17,10 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
-/* Item_Tick_Bero: Yoshi's tongue (ITEM_BERO, yoshi_bero.dat). It waits on
- * the kart; each use (u00.directHit) plays the tongue animation from the
- * kart's joint 15, and a kart it catches meanwhile loses its item
- * (KartDriver::CancelItem) as a hit, which sets the user's itemResult. The
- * launch flag frees it. */
+/* Yoshi's tongue (ITEM_BERO, yoshi_bero.dat). It waits on the kart; each use
+ * (u00.directHit) plays the tongue animation from the kart's joint 15, and a
+ * kart it catches meanwhile loses its item (KartDriver::CancelItem) as a hit,
+ * which sets the user's itemResult. The launch flag frees it. */
 void Item_Tick_Bero(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
 
@@ -41,14 +41,14 @@ void Item_Tick_Bero(ItemObject *self) {
         }
         if (self->sprite.animated) {
             if (10.0f == self->sprite.frame) {
-                SoundMgr_PlaySE_Positional(0xB8, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_BERO, self->position, 0);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 self->sprite.animated = 0;
             }
         }
-        if (ItemCollision_Check(self) == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
-            ItemHit_Dispatch(self, 0, 0, 0);
+        if (self->CheckCollision() == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
+            self->DispatchHit(0, 0, 0);
             ItemTracker_GetTargetKart(self)->CancelItem();
             w->driver->itemResult = 1;
         }

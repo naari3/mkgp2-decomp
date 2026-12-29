@@ -38,11 +38,10 @@ inline clScreenEffect *clScreenEffect::Create() {
     return GetInstance();
 }
 
-/* GX setup shared by the screen-space effects. */
-extern "C" {
-GXTexObj *BackupBuffer_InitAsTexture(); /* BootDispatcher.cpp; its header stays free of the GX types */
-}
+/* BootDispatcher.cpp; its header stays free of the GX types. */
+extern "C" GXTexObj *BackupBuffer_InitAsTexture();
 
+/* GX setup shared by the screen-space effects. */
 static void ScreenProjection(Mtx44 projection) {
     C_MTXOrtho(projection, 240.0f, -240.0f, -320.0f, 320.0f, 100.0f, 1000.0f);
     GXSetProjection(projection, GX_ORTHOGRAPHIC);
@@ -221,7 +220,7 @@ int clScreenEffect::Start(float duration, int mode) {
     case SCREENFX_QUAD:
         return 0;
     case SCREENFX_ROULETTE: {
-        TransitionRouletteInit *p = roulette.get();
+        TransitionRoulette *p = roulette.get();
         if (p->remaining > 0.0f) {
             p->remaining = duration;
         } else {
@@ -269,10 +268,18 @@ int clScreenEffect::SetQuadColor(int mode, float r, float g, float b, float alph
     return 1;
 }
 
+/* No depth test, vertex colours: the state every full-screen effect starts with. */
+static void ScreenDrawState() {
+    GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
+    GXSetZCompLoc(GX_FALSE);
+    GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+    GXSetCullMode(GX_CULL_BACK);
+}
+
 /* The roulette model in front of the course camera, coming from 1000 to
  * 500 units away and fading in with fade, turned by angle; then a cyan
  * quad over the screen. */
-void TransitionRouletteInit::DrawCarAndQuad(float fade, float angle) {
+void TransitionRoulette::DrawCarAndQuad(float fade, float angle) {
     MtxPtr matrix = GetCourseScene3D()->GetInvViewMatrix();
     Vec position;
     position.x = 0.0f;
@@ -286,10 +293,7 @@ void TransitionRouletteInit::DrawCarAndQuad(float fade, float angle) {
     model->RenderJObjTree(7);
     float c;
     float alpha = 0.8f * this->fade;
-    GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
-    GXSetZCompLoc(GX_FALSE);
-    GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-    GXSetCullMode(GX_CULL_BACK);
+    ScreenDrawState();
     Mtx view;
     Mtx44 projection;
     ScreenProjection(projection);
@@ -308,7 +312,7 @@ void TransitionRouletteInit::DrawCarAndQuad(float fade, float angle) {
 /* The roulette transition: the turning model (DrawCarAndQuad)
  * and, while active, a frame of four quads over it, nearly opaque at the
  * screen's edges and fading towards a 140 x 60 hole in the middle. */
-void TransitionRouletteInit::Draw() {
+void TransitionRoulette::Draw() {
     if (remaining <= 0.0f) return;
     DrawCarAndQuad(fade, speed);
     if (active != 1) return;
@@ -383,10 +387,7 @@ void clScreenEffect::RenderPass(int pass) {
         if (payload->delay <= 0.0f && payload->remaining <= 0.0f) {
             break;
         }
-        GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
-        GXSetZCompLoc(GX_FALSE);
-        GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-        GXSetCullMode(GX_CULL_BACK);
+        ScreenDrawState();
         ScreenProjection(projection1);
         FadeCamera(view1);
         GXLoadTexObj(BackupBuffer_InitAsTexture(), GX_TEXMAP0);
@@ -426,10 +427,7 @@ void clScreenEffect::RenderPass(int pass) {
         if (payload->remaining <= 0.0f && payload->closing == 1) {
             break;
         }
-        GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
-        GXSetZCompLoc(GX_FALSE);
-        GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-        GXSetCullMode(GX_CULL_BACK);
+        ScreenDrawState();
         ScreenProjection(projection2);
         IrisCamera(view2, 1.5707963705062866);
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
@@ -454,10 +452,7 @@ void clScreenEffect::RenderPass(int pass) {
         if (!payload->active) {
             break;
         }
-        GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
-        GXSetZCompLoc(GX_FALSE);
-        GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-        GXSetCullMode(GX_CULL_BACK);
+        ScreenDrawState();
         ScreenFlashSetup();
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
         r = (int)Saturate<float>(255.0f * payload->r, 0.0f, 255.0f);
@@ -490,10 +485,7 @@ void clScreenEffect::RenderPass(int pass) {
         if (!payload->active) {
             break;
         }
-        GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
-        GXSetZCompLoc(GX_FALSE);
-        GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-        GXSetCullMode(GX_CULL_BACK);
+        ScreenDrawState();
         ScreenProjection(projection5);
         FlashCamera(view5, 1.5707963705062866);
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
@@ -578,7 +570,7 @@ inline unsigned char TransitionFlash::Tick() {
     }
 }
 
-inline unsigned char TransitionShakeInit::Tick() {
+inline unsigned char TransitionShake::Tick() {
     if (remaining <= 0.0f) {
         return 0;
     } else {
@@ -587,7 +579,7 @@ inline unsigned char TransitionShakeInit::Tick() {
     }
 }
 
-inline unsigned char TransitionRouletteInit::Tick() {
+inline unsigned char TransitionRoulette::Tick() {
     if (remaining <= 0.0f) {
         return 0;
     } else {
@@ -652,8 +644,8 @@ void clScreenEffect::Tick() {
  * right after the destructor, and its cleanup generates the member and base
  * destructors (in destruction order) there, as in the target. */
 clScreenEffect::clScreenEffect()
-    : fade(new TransitionFadeInit), iris(new TransitionIrisInit), shake(new TransitionShakeInit),
-      flash(new TransitionFlashInit), quad(new TransitionQuadInit), roulette(new TransitionRouletteInit) {
+    : fade(new TransitionFadeInit), iris(new TransitionIrisInit), shake(new TransitionShake),
+      flash(new TransitionFlashInit), quad(new TransitionQuadInit), roulette(new TransitionRoulette) {
     mode = SCREENFX_NONE;
     duration = 0.0f;
 }

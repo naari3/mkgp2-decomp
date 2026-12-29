@@ -537,7 +537,7 @@ void calc_title_params(void *unused, unsigned short *code, unsigned char *sub, u
         hi = 0xF;
     } else {
         hi = (title >> 4) & 0xF;
-        lo = (int)title % 16;
+        lo = title % 16;
     }
     *code = (idx & 0x3F) | ((hi & 0xF) << 6);
     *sub = lo & 0xF;

@@ -1,3 +1,8 @@
+/* 0x8002BCA0..0x8002CD7C: FlowDispatcher, the scene loop. It runs a flow
+ * table (FlowEntry rows: a scene's constructor and name), calls the current
+ * scene's Update and Draw each frame and moves to the row Update returns
+ * (TransitionTo); DrawDebugOverlay is the debug build's scene and timing
+ * overlay. */
 #include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
 #include "game/TCPConn.h"
@@ -41,7 +46,6 @@ const char *const g_buildStampLabel = "BUILD Feb  6 2007 : 08:25:20";
 extern "C" const char g_emptyLabel[] = "";
 static const char s_applicationLabel[] = "application\n";
 
-struct InputManager;
 void StrPcb_DrawErrorScreen(void); /* no header declares it */
 #include "game/SpriteHandle.h"
 }
@@ -56,8 +60,8 @@ enum FlowJump {
     FLOWJUMP_MENU = -4  /* the debug sequence menu */
 };
 
-/* Runs flow table `table` from row start (FLOWJUMP_MENU: the debug
- * sequence menu first), counts its rows and clears the frame-time statistics. */
+/* Runs flow table `table` from row start (FLOWJUMP_MENU: the debug sequence
+ * menu first), counts its rows and clears the frame-time statistics. */
 inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
     entries = table;
     currentIndex = start;
@@ -86,8 +90,9 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
 }
 
 /* FlowDispatcher_Create (0x8002CB80). ~ScopedTimer stays inline (inlined in
- * FlowDispatcher::MainLoop); FlowDispatcher::MainLoop's cleanup actions reference it, so its one
- * out-of-line copy (0x8002CCD8) is emitted after FlowDispatcher_Create. */
+ * FlowDispatcher::MainLoop); FlowDispatcher::MainLoop's cleanup actions
+ * reference it, so its one out-of-line copy (0x8002CCD8) is emitted after
+ * FlowDispatcher_Create. */
 extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start) {
     if (g_flowDispatcher == 0) {
         g_flowDispatcher = new FlowDispatcher(table, start);
@@ -346,7 +351,7 @@ void FlowDispatcher::TransitionTo(int index) {
     if (index == FLOWJUMP_MENU) {
         DebugPrintf("return main menu\n");
         currentIndex = FLOWJUMP_MENU;
-        current = this->menu;
+        current = menu;
     } else {
         if (index == FLOWJUMP_NEXT) {
             int next = currentIndex + 1;

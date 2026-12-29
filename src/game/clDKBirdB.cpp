@@ -91,28 +91,28 @@ void clDKBirdB::Update() {
             for (i = 0; i < 3; i++) {
                 PSVECSubtract(&sPaths[i].trigger, &kp, &d);
                 if (PSVECSquareMag(&d) < 1000000.0f) {
-                    if (this->markers[i].state == DKBIRD_WAIT) {
-                        this->markers[i].state = DKBIRD_FLY;
-                        this->markers[i].t = 0.0f;
-                        this->markers[i].frame = 0.0f;
+                    if (markers[i].state == DKBIRD_WAIT) {
+                        markers[i].state = DKBIRD_FLY;
+                        markers[i].t = 0.0f;
+                        markers[i].frame = 0.0f;
                         kp = sPaths[i].start;
                     }
-                } else if (this->markers[i].state == DKBIRD_LANDED) {
-                    this->markers[i].state = DKBIRD_WAIT;
+                } else if (markers[i].state == DKBIRD_LANDED) {
+                    markers[i].state = DKBIRD_WAIT;
                 }
-                if (this->markers[i].state == DKBIRD_FLY) {
-                    this->markers[i].frame += 1.0f;
-                    this->markers[i].t += 0.0055555557f;
-                    if (this->markers[i].t < 1.0f) {
-                        d.x = this->markers[i].pos.x;
-                        d.y = this->markers[i].pos.y;
-                        d.z = this->markers[i].pos.z;
+                if (markers[i].state == DKBIRD_FLY) {
+                    markers[i].frame += 1.0f;
+                    markers[i].t += 0.0055555557f;
+                    if (markers[i].t < 1.0f) {
+                        d.x = markers[i].pos.x;
+                        d.y = markers[i].pos.y;
+                        d.z = markers[i].pos.z;
                         Curve_SinArcPoint(&sPaths[i].start, &sPaths[i].trigger, &sPaths[i].end,
-                                          &this->markers[i].pos, this->markers[i].t);
-                        this->markers[i].rotY =
-                            atan2(this->markers[i].pos.x - d.x, this->markers[i].pos.z - d.z);
+                                          &markers[i].pos, markers[i].t);
+                        markers[i].rotY =
+                            atan2(markers[i].pos.x - d.x, markers[i].pos.z - d.z);
                     } else {
-                        this->markers[i].state = DKBIRD_LANDED;
+                        markers[i].state = DKBIRD_LANDED;
                     }
                 }
             }

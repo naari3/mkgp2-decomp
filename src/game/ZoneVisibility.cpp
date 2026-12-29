@@ -439,7 +439,7 @@ inline unsigned char Zone::Contains(Vec *pos) {
 
 void ZoneVisibility::Update() {
     Vec pos;
-    if (!this->zones) {
+    if (!zones) {
         return;
     }
     clCamera *scene = GetCourseScene3D();
@@ -447,8 +447,8 @@ void ZoneVisibility::Update() {
         return;
     }
     scene->GetEyePosition(&pos);
-    this->cur = -1;
-    for (Zone *zone = this->zones; zone; zone = zone->next) {
+    cur = -1;
+    for (Zone *zone = zones; zone; zone = zone->next) {
         unsigned char contains;
         if (zone->vol) {
             contains = zone->vol->Contains(&pos);
@@ -457,8 +457,8 @@ void ZoneVisibility::Update() {
         }
         if (contains) {
             unsigned int mask = zone->GetMask();
-            for (int i = 0; i < this->count; i++) {
-                HSD_JObj *joint = this->joints[i];
+            for (int i = 0; i < count; i++) {
+                HSD_JObj *joint = joints[i];
                 if (joint) {
                     if (mask & (1 << i)) {
                         HSD_JObjClearFlagsAll(joint, JOBJ_HIDDEN);
@@ -467,7 +467,7 @@ void ZoneVisibility::Update() {
                     }
                 }
             }
-            this->cur = zone->id;
+            cur = zone->id;
             break;
         }
     }

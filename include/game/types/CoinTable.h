@@ -9,7 +9,7 @@ typedef struct MiniGameStep {
     int coins;
 } MiniGameStep;
 
-/* What NokoNokoChallenge_GetCoinDivisor points at for the current course:
+/* What MiniGame_GetCoinTable points at for the current course:
  * a plain divisor (one coin every N, DK / RB / YI), the coins for 1 to 4
  * objects knocked down (KP), or the course's step table (MR / WC / PC / DN). */
 typedef union CoinTable {

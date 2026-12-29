@@ -3,9 +3,10 @@
  * (it_c_06_gabyou.dat) held over the kart and thrown in a spread, each an
  * ITEM_GABYOU (Item_Tick_GabyouTriple at the end of the text).
  *
- * The thrown tack (Item_GabyouTripleChild_Update): per-frame state machines for the homing
- * phase (TickActive), the post-hit / anchored-follow resolve (TickHitResolve)
- * and the master dispatch (Update). The work area is GabyouTripleWork.
+ * The thrown tack (Item_GabyouTripleChild_Update): per-frame state machines
+ * for the homing phase (TickActive), the post-hit / anchored-follow resolve
+ * (TickHitResolve) and the master dispatch (Update). The work area is
+ * GabyouTripleWork.
  */
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -42,12 +43,9 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemTicks.h"
-struct ItemObject;
-struct KartDriver;
 /* The definition takes three floats. Declaring `target` as double is what
  * makes MWCC pass the double pitch values below without rounding them first; on
  * PowerPC both travel in the same register, elsewhere they do not. */
-struct DrawEffect;
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, TickActive, TickHitResolve to come out in target order. */
@@ -61,12 +59,11 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub);
 static ItemWorkCommon *Work(ItemObject *o) {
     return (ItemWorkCommon *)o->work;
 }
-struct Vec;
 
-/* Item_Tick_GabyouTriple: triple-gabyou (thumbtack) item held over the
- * kart. It shows three sprite children around a carried gabyou. When
- * released (launch == ITEM_LAUNCH_RELEASE) it launches three ItemObject objects in a spread
- * and frees itself. */
+/* Triple-gabyou (thumbtack) item held over the kart. It shows three sprite
+ * children around a carried gabyou. When released (launch ==
+ * ITEM_LAUNCH_RELEASE) it launches three ItemObject objects in a spread and
+ * frees itself. */
 void Item_Tick_GabyouTriple(ItemObject *self) {
     GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
     int i;
@@ -91,7 +88,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
         }
         self->state++;
     case ITEM_STATE_ACTIVE:
-        Item_HoldOnItemSetHand(self, sub->held, 1, -0.5f, 0.0f, 0.6f);
+        self->HoldOnItemSetHand(sub->held, 1, -0.5f, 0.0f, 0.6f);
         if (sub->held != 0) {
             self->sprite.frame = sub->held->sprite.frame;
         }
@@ -131,18 +128,15 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
                 }
             }
             for (i = 0; i < TRIPLE_ITEMS; i++) {
-                ItemObject_FreeToPool(sub->items[i]);
+                sub->items[i]->FreeToPool();
                 sub->items[i] = 0;
             }
             Item_FreeAndClear(&sub->held);
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
         }
         break;
     }
 }
-
-/* Where a flying shell's trail ends, in its own space (after the parent's
- * launch tables: deferred inlining emits those first). */
 
 void Item_GabyouTripleChild_Update(ItemObject *self) {
     Mtx44 m44;
@@ -186,9 +180,9 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
     case ITEM_STATE_DONE:
         DrawEffect_FreeAndClear(&sub->fx);
         if (self->variant == 0) {
-            ItemObject_DecrementCategoryBudget(self);
+            self->DecrementCategoryBudget();
         }
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     Item_Move(self);
@@ -202,6 +196,9 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
         Mtx_TransposeFromMtx44(self->sprite.matrix, m44);
     }
     if (sub->fx != 0) {
+        /* The trail effect, 4 above the tack in its own space (the
+         * initialiser comes after the parent's launch tables in .rodata:
+         * deferred inlining emits those first). */
         Vec trail = { 0.0f, 4.0f, 0.0f };
         Mtx_TransposeToMtx44(m44b, self->sprite.matrix);
         Mtx44_TransformVec3(&sub->fx->pos, m44b, trail);
@@ -252,17 +249,17 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[1] = 0;
             sub->timers[2] = 0;
             self->subStep++;
-            ItemHitRegistry_AddEntry(self);
+            self->AddHitEntry();
             /* fall through */
         case GABYOU_FALL:
             self->velocity.y += -0.1f;
-            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            self->HomingScanAndSteer(&self->rotation.y, 1);
             break;
         case GABYOU_SETTLE:
             break;
         }
-        Item_EaseScale(self, 1.5f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(1.5f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -278,7 +275,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                 break;
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, &self->position, 0);
+                self->DispatchHit(0, &self->position, 0);
             }
             Item_HitOffKeepTarget(self, &sub->target);
             self->velocity.y = 2.0f;
@@ -309,7 +306,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->subStep != GABYOU_STUCK) {
-            if (Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
+            if (self->CheckWallCollision(&wallNormal, 0) != 0) {
                 Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, 1);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
@@ -334,7 +331,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                 slope = 1.6666666f;
                 slope = sinf(atanf(slope));
                 peak = 3.0f * slope;
-                angle = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x));
+                angle = Math_FAbs(Angle_Wrap(self->rotation.x));
                 if (angle < 1.570796f) {
                     rise = 3.0f * angle / 1.570796f;
                 } else if (angle < 2.356194f) {
@@ -346,7 +343,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                 self->position.y = groundY + rise;
                 pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, rise);
                 self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
-                if (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
+                if (Math_FAbs(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
                     Item_Stop(self);
                     sub->fx = DrawEffect_SpawnDirect(Effect_Kira2_Update);
                     self->subStep++;
@@ -366,14 +363,14 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
-        if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
+        if (self->RemoveHitEntry(sub->timers[0], 0) != 0) {
             Item_HitOff(self);
             DrawEffect_FreeAndClear(&sub->fx);
             DrawEffect_FreeAndClear(&sub->fx);
             if (self->variant == 0) {
-                ItemObject_DecrementCategoryBudget(self);
+                self->DecrementCategoryBudget();
             }
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
         }
     }
 }
@@ -409,7 +406,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    Item_EaseScale(self, 1.5f);
+    self->EaseScale(1.5f);
     switch (self->mode) {
     case ITEM_REACT_HIT_KART:
         self->rotation.x = Angle_Wrap(self->rotation.x - 0.087266445f);
@@ -423,7 +420,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
         break;
     }
-    if ((unsigned char)Kart_IsFirstPersonViewer(sub->target) != 0) {
+    if ((unsigned char)sub->target->IsFirstPersonViewer() != 0) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -444,8 +441,8 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* Flies back to the holder's teresa joint (KARTJOINT_TERESA) and ends there (the ITEMCOLL_HELD
- * reaction, which never happens). */
+/* Flies back to the holder's teresa joint (KARTJOINT_TERESA) and ends there
+ * (the ITEMCOLL_HELD reaction, which never happens). */
 static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
@@ -461,8 +458,8 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 1.5f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f) != 0) {
+    self->EaseScale(1.5f);
+    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f) != 0) {
         Item_Finish(self);
     }
 }

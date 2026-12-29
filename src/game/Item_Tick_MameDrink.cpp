@@ -14,8 +14,9 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectFollowFx.h"
 #include "game/ItemTicks.h"
+#include "game/GameIds.h"
 /* The unit's initialised small data (.sdata 0x806CF440..0x806CF458). */
-int g_mameDrinkModelIndex = 0x88; /* it_v_04_mamedrink.dat */
+int g_mameDrinkModelIndex = ITEMMODEL_IT_V_04_MAMEDRINK;
 float g_mameDrinkHandYaw = 2.7925262f;
 float g_mameDrinkHandScale = 0.8f;
 float g_mameDrinkFxHeight = 2.0f;
@@ -30,7 +31,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init((unsigned char)g_mameDrinkModelIndex);
+        self->sprite.Init(g_mameDrinkModelIndex);
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
@@ -46,9 +47,9 @@ void Item_Tick_MameDrink(ItemObject *self) {
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
         Mtx44_TransformVec3(&pos, m, pos);
         if (self->sprite.animated) {
-            Effect_RefreshStandby_FollowItem(w->fx, pos, self->scale * g_mameDrinkFxScale, self->sprite.alpha);
+            w->fx->RefreshStandby_FollowItem(pos, self->scale * g_mameDrinkFxScale, self->sprite.alpha);
         } else {
-            Effect_RefreshStandby_FollowItem(w->fx, pos, self->scale * g_mameDrinkFxScale, 0.0f);
+            w->fx->RefreshStandby_FollowItem(pos, self->scale * g_mameDrinkFxScale, 0.0f);
         }
     }
     if (w->launch) {
@@ -56,6 +57,6 @@ void Item_Tick_MameDrink(ItemObject *self) {
             w->fx->finished = 1;
         }
         w->fx = 0;
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
     }
 }

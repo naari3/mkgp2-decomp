@@ -14,6 +14,17 @@
 #include "game/clNormal3D.h"
 #include "game/types/clMRAirShip.h"
 
+static inline void Midpoint(Vec &out, Vec &a, Vec &b) {
+    out.x = 0.5f * (a.x + b.x);
+    out.y = 0.5f * (a.y + b.y);
+    out.z = 0.5f * (a.z + b.z);
+}
+
+inline void AirShipPathState::BlendEnds() {
+    Midpoint(control[0], control[0], control[1]);
+    Midpoint(control[2], control[1], control[2]);
+}
+
 struct AirShipPathDef {
     const char *joint[4];
     const Vec *points;
@@ -96,12 +107,7 @@ clMRAirShip::clMRAirShip() {
         for (int control = 0; control < 3; control++) {
             p->control[control] = *p->CyclicPoint(p->count, p->index + control);
         }
-        p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
-        p->control[0].y = 0.5f * (p->control[0].y + p->control[1].y);
-        p->control[0].z = 0.5f * (p->control[0].z + p->control[1].z);
-        p->control[2].x = 0.5f * (p->control[1].x + p->control[2].x);
-        p->control[2].y = 0.5f * (p->control[1].y + p->control[2].y);
-        p->control[2].z = 0.5f * (p->control[1].z + p->control[2].z);
+        p->BlendEnds();
         paths[i].position = paths[i].control[0];
         paths[i].yaw = 0.0f;
     }
@@ -138,12 +144,7 @@ void clMRAirShip::Update() {
             {
                 p->control[2] = *p->CyclicPoint(p->count, p->index + 2);
             }
-            p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
-            p->control[0].y = 0.5f * (p->control[0].y + p->control[1].y);
-            p->control[0].z = 0.5f * (p->control[0].z + p->control[1].z);
-            p->control[2].x = 0.5f * (p->control[1].x + p->control[2].x);
-            p->control[2].y = 0.5f * (p->control[1].y + p->control[2].y);
-            p->control[2].z = 0.5f * (p->control[1].z + p->control[2].z);
+            p->BlendEnds();
         }
         Vec old = p->position;
         Vec delta;

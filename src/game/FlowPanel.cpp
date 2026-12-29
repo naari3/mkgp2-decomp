@@ -66,6 +66,18 @@ inline void FlowPanel::InitMembers() {
  * here. */
 void FlowPanel_GetTextStyle(float &advance, float &scale);
 
+inline void FlowPanel::ClearPending() {
+    nextLayout = -1;
+    queued = 0;
+    pending.resource[0] = 0;
+    pending.resource[1] = 0;
+    pending.text[0] = "";
+    pending.text[1] = "";
+    pending.text[2] = "";
+    pending.align = 0;
+    pending.iconMode = -1;
+}
+
 FlowPanel::FlowPanel() {
     InitMembers();
     float advance;
@@ -78,15 +90,7 @@ FlowPanel::FlowPanel() {
         texts[i]->font = 1;
         texts[i]->SetScale(scale, scale);
     }
-    nextLayout = -1;
-    queued = 0;
-    pending.resource[0] = 0;
-    pending.resource[1] = 0;
-    pending.text[0] = "";
-    pending.text[1] = "";
-    pending.text[2] = "";
-    pending.align = 0;
-    pending.iconMode = -1;
+    ClearPending();
 }
 
 FlowPanel::~FlowPanel() {
@@ -112,6 +116,12 @@ FlowPanel::~FlowPanel() {
             texts[i] = 0;
         }
     }
+}
+
+inline void FlowPanel::SetTextColor(unsigned int c) {
+    texts[0]->color = c;
+    texts[1]->color = c;
+    texts[2]->color = c;
 }
 
 /* Starts the closing animation (the same as Close). */
@@ -151,7 +161,7 @@ void FlowPanel::Update(bool pressed) {
         break;
     case STATE_OPENING:
         if (timer <= 10) {
-            this->alpha = (int)(128.0f * (timer / 10.0f));
+            alpha = (int)(128.0f * (timer / 10.0f));
         }
         if (timer >= 8) {
             float t = ((float)timer - 8.0f) / 8.0f;
@@ -161,18 +171,14 @@ void FlowPanel::Update(bool pressed) {
             /* White with alpha 255*t. */
             unsigned int c = (int)(255.0f * t);
             c = 0xFFFFFF00 | (c & 0xFF);
-            texts[0]->color = c;
-            texts[1]->color = c;
-            texts[2]->color = c;
+            SetTextColor(c);
         }
         if (!frame->IsPlaying()) {
             state = STATE_OPEN;
             timer = 0;
             frame->Release();
             icons[0]->resId = RES_PLATE_BLUE;
-            texts[0]->color = -1;
-            texts[1]->color = -1;
-            texts[2]->color = -1;
+            SetTextColor(-1);
         }
         break;
     case STATE_OPEN:
@@ -182,7 +188,7 @@ void FlowPanel::Update(bool pressed) {
         break;
     case STATE_CLOSING:
         if (timer <= 15) {
-            this->alpha = (int)(128.0f * (1.0f - timer / 15.0f));
+            alpha = (int)(128.0f * (1.0f - timer / 15.0f));
         }
         {
             float t = 1.0f - timer / 15.0f;
@@ -191,9 +197,7 @@ void FlowPanel::Update(bool pressed) {
             }
             unsigned int c = (int)(255.0f * t);
             c = 0xFFFFFF00 | (c & 0xFF);
-            texts[0]->color = c;
-            texts[1]->color = c;
-            texts[2]->color = c;
+            SetTextColor(c);
         }
         if (!frame->IsPlaying() || timer >= 20) {
             state = STATE_CLOSED;
@@ -202,15 +206,7 @@ void FlowPanel::Update(bool pressed) {
             if (queued == 1) {
                 Open(&pending);
                 layout = nextLayout;
-                nextLayout = -1;
-                queued = 0;
-                pending.resource[0] = 0;
-                pending.resource[1] = 0;
-                pending.text[0] = "";
-                pending.text[1] = "";
-                pending.text[2] = "";
-                pending.align = 0;
-                pending.iconMode = -1;
+                ClearPending();
             }
         }
         break;

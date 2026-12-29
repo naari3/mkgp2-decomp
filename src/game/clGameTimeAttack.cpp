@@ -3,7 +3,6 @@
  * order (constructor, destructor, Update, Draw). Deferred codegen runs the class action
  * (vtable + RTTI base list) before the ctor is generated, so the ctor reaches
  * the vtable through the .data section anchor (target: anchor+0x658). */
-/* These class names appear in the original RTTI string pool. */
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/StrPcb.h"
@@ -63,11 +62,12 @@
 #include "game/SceneDrawInline.h"
 #include "game/types/JyugemuFlag.h"
 #include "game/types/JyugemuReverseFlag.h"
+#include "game/speed_curves.h"
+#include "game/Scene3D.h"
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
 extern "C" {
-struct ItemSelectChildSprite;
 extern unsigned char g_taFirstFrameDone;
 extern ItemSelectChildSprite *g_taItemIcon;
 extern class clCarObject *g_taGhostCar;
@@ -77,26 +77,17 @@ static void EnableKartEffects(KartDriver *driver) { driver->effectsEnabled = 1; 
 
 /* The shared speed table opens .rodata; the ghost file names (literals in
  * the record tables below) and the loading messages follow. */
-#include "game/speed_curves.h"
 extern "C" {
 /* .sdata 0x806CF198: the ghost's item allowance and the finish time's
  * starting value; the two classes' RTTI records follow them. */
 int g_taGhostItemUses = 3;
 float g_taFinishTime = 10000.0f;
 }
-class clRankLog;
-class clCarObject;
-struct PathManager;
-struct RaceSound;
-class clShadow;
 /* One recorded frame of the time-attack ghost (16 bytes). */
 struct TaGhostFrame {
     float steer, accel, brake;
     signed char started, item, coins, pad;
 };
-/* Time-attack update, 0x800A2B90..0x800A38F8. */
-#include "game/Scene3D.h"
-
 /* Shared BATTLE prefix, followed by the time-attack record tables. */
 struct TaBattlePrefix {
     RaceParams params[8][3][2];
@@ -195,6 +186,9 @@ static TaRecord taReverseRecords[8][2] = {
     { { 11, "ta_dn_shortR.bin", 7708, 126.4000015258789f }, { 0, "ta_dn_longR.bin", 7687, 126.0999984741211f } },
 };
 
+/* A pointer to a member function as MWCC lays it out (this adjustment,
+ * vtable offset 16, function): Update tests it with __ptmf_test, which is
+ * never 0 for it. */
 static unsigned int taMemberFunction[3] = { 0, 16, 0 };
 
 static TaRecord *SelectTaRecord(int reversed, int cup)
@@ -228,7 +222,6 @@ unsigned char g_taAutoAccel;
 unsigned long long g_taIdleSince;
 HSD_LObj *g_taShadowLight;
 int g_taRandSeed;
-class clLineManager;
 
 }
 
@@ -379,17 +372,17 @@ clGameTimeAttack::clGameTimeAttack() {
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;
     switch (g_cupId) {
-    case CUP_MR: PreloadEffectResources(1); break;
-    case CUP_DK: PreloadEffectResources(2); break;
-    case CUP_WC: PreloadEffectResources(3); break;
-    case CUP_PC: PreloadEffectResources(4); break;
-    case CUP_KP: PreloadEffectResources(5); break;
-    case CUP_RB: PreloadEffectResources(6); break;
-    case CUP_YI: PreloadEffectResources(7); break;
-    case CUP_DN: PreloadEffectResources(8); break;
+    case CUP_MR: PreloadEffectResources(FXSET_CUP_MR); break;
+    case CUP_DK: PreloadEffectResources(FXSET_CUP_DK); break;
+    case CUP_WC: PreloadEffectResources(FXSET_CUP_WC); break;
+    case CUP_PC: PreloadEffectResources(FXSET_CUP_PC); break;
+    case CUP_KP: PreloadEffectResources(FXSET_CUP_KP); break;
+    case CUP_RB: PreloadEffectResources(FXSET_CUP_RB); break;
+    case CUP_YI: PreloadEffectResources(FXSET_CUP_YI); break;
+    case CUP_DN: PreloadEffectResources(FXSET_CUP_DN); break;
     }
-    PreloadEffectResources(9);
-    PreloadEffectResources(10);
+    PreloadEffectResources(FXSET_KART);
+    PreloadEffectResources(FXSET_ITEM_HIT);
     ProcessSystemTick("OK effect load");
     g_taAutoAccel = 0;
     long long timestamp = OSGetTime();
@@ -399,9 +392,8 @@ clGameTimeAttack::clGameTimeAttack() {
     DebugPrintf("---RACE ----------------------------------------\n");
 }
 
-/* clGameTimeAttack::~clGameTimeAttack (0x800A38F8): the time-attack
- * counterpart of ~clGameSingle (ghost kart, ghost buffer and TA HUD instead
- * of the AI and item HUD). */
+/* The time-attack counterpart of ~clGameSingle (ghost kart, ghost buffer and
+ * TA HUD instead of the AI and item HUD). */
 clGameTimeAttack::~clGameTimeAttack()
 {
 
@@ -457,6 +449,17 @@ clGameTimeAttack::~clGameTimeAttack()
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
     SetCourseScene3D(0);
+}
+
+/* Lights or clears the blue and red lamps. */
+static void SetLamps(int on) {
+    if (on) {
+        StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
+        StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
+    } else {
+        StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
+        StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
+    }
 }
 
 /* A frame of the time trial: drives the player's kart from the pedals and
@@ -575,18 +578,14 @@ int clGameTimeAttack::Update()
     if (g_taItemUseCooldown != 0) {
         if (--g_taItemUseCooldown == 0) {
             if (g_taBoostItemsLeft != 0) {
-                StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
-                StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
+                SetLamps(1);
             } else {
-                StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
-                StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
+                SetLamps(0);
             }
         } else if (!(g_taItemUseCooldown & 1)) {
-            StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
-            StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
+            SetLamps(1);
         } else {
-            StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
-            StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
+            SetLamps(0);
         }
     }
     if (!g_taFirstFrameDone) g_taFirstFrameDone = 1;

@@ -27,7 +27,7 @@ inline unsigned char clMnCardT02::CardCreditReady() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }
-    if (CreditMgr_GetCoinsNeeded(this->slot) == 0) {
+    if (CreditMgr_GetCoinsNeeded(slot) == 0) {
         return 1;
     }
     return 0;
@@ -51,6 +51,13 @@ clMnCardT02::clMnCardT02(int mode_, int id) : clMnCardT0Interface(id) {
 
 clMnCardT02::~clMnCardT02() {
     CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
+}
+
+/* Forgets the player and starts the settings anew. */
+static inline void ResetPlayer() {
+    PlayerData_ResetForFlow();
+    clMnSetting_Destroy();
+    clMnSetting_GetInstance();
 }
 
 /* STATE_MAIN: renew (cursor 0) or eject (cursor 1). Inserted coins restart
@@ -101,9 +108,7 @@ void clMnCardT02::Select() {
             }
         } else {
             UiSE_Decide2();
-            PlayerData_ResetForFlow();
-            clMnSetting_Destroy();
-            clMnSetting_GetInstance();
+            ResetPlayer();
             g_cardT02PopupAlt = 0;
             state = STATE_EJECT;
             subState = STEP_EJECT_START;
@@ -117,9 +122,7 @@ void clMnCardT02::Select() {
         UiSE_SelectChange();
     }
     if (timer <= 0) {
-        PlayerData_ResetForFlow();
-        clMnSetting_Destroy();
-        clMnSetting_GetInstance();
+        ResetPlayer();
         if (cursor == 0) {
             fader->Set(0, 15, 15);
             state = STATE_CHOOSE_NO;
@@ -144,7 +147,7 @@ void clMnCardT02::Eject() {
     case STEP_EJECT_START:
         if (MsgPopup_GetCurrent() == -1) {
             subState = STEP_EJECTING;
-            fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
+            fader->Set(0, g_cardFadeLength, g_cardFadeLength);
             if (g_cardT02PopupAlt == 1) {
                 MsgPopup_Open(POPUP_RENEWED_CARD_OUT);
             } else {
@@ -158,7 +161,7 @@ void clMnCardT02::Eject() {
         if (card_eject_state_machine()) {
             switch (CardErr_CheckEject(Sci2Card_GetJobResult())) {
             case CARDACT_NONE:
-                fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
+                fader->Set(0, g_cardFadeLength, g_cardFadeLength);
                 subState = STEP_EJECTED;
                 break;
             case CARDACT_ERROR_LINK:
@@ -210,7 +213,7 @@ void clMnCardT02::Save() {
             switch (CardErr_CheckRewrite(Sci2Card_GetJobResult())) {
             case CARDACT_NONE:
                 subState = STEP_SAVED;
-                fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
+                fader->Set(0, g_cardFadeLength, g_cardFadeLength);
                 break;
             case CARDACT_ERROR_LINK:
             case CARDACT_ERROR_DEVICE:
@@ -249,6 +252,15 @@ void clMnCardT02::Save() {
     }
 }
 
+/* Lit while the proceed button is up. */
+static void UpdateProceedLamp(clInputInterface *input) {
+    if (input->IsPressed(g_mnProceedButtons[0])) {
+        ButtonLamp_SetMode(LAMP_OFF);
+    } else {
+        ButtonLamp_SetMode(LAMP_ON);
+    }
+}
+
 void clMnCardT02::Update() {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     int state = this->state;
@@ -283,20 +295,16 @@ void clMnCardT02::Update() {
             }
         }
         CreditMgr_SetActiveSlot(slot);
-        fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
+        fader->Set(0, g_cardFadeLength, g_cardFadeLength);
         this->state = STATE_INTRO_WAIT;
         break;
     case STATE_INTRO_WAIT:
-        if (input->IsPressed(g_mnProceedButtons[0])) {
-            ButtonLamp_SetMode(LAMP_OFF);
-        } else {
-            ButtonLamp_SetMode(LAMP_ON);
-        }
+        UpdateProceedLamp(input);
         fader->Step();
         if (fader->frame >= fader->duration || input->IsPressed(g_mnProceedButtons[0])) {
             if (Sci2Card_IsDispenserEmpty()) {
                 MsgPopup_Open(POPUP_NO_NEW_CARDS);
-                fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
+                fader->Set(0, g_cardFadeLength, g_cardFadeLength);
                 waitTimer = 180;
                 this->state = STATE_NO_NEW_CARD;
             } else {
@@ -306,19 +314,13 @@ void clMnCardT02::Update() {
         }
         break;
     case STATE_NO_NEW_CARD:
-        if (input->IsPressed(g_mnProceedButtons[0])) {
-            ButtonLamp_SetMode(LAMP_OFF);
-        } else {
-            ButtonLamp_SetMode(LAMP_ON);
-        }
+        UpdateProceedLamp(input);
         fader->Step();
         if (waitTimer != 0) {
             --waitTimer;
         } else if (fader->frame >= fader->duration || input->IsPressed(g_mnProceedButtons[0])) {
             MsgPopup_Close();
-            PlayerData_ResetForFlow();
-            clMnSetting_Destroy();
-            clMnSetting_GetInstance();
+            ResetPlayer();
             g_cardT02PopupAlt = 0;
             this->state = STATE_EJECT;
             subState = STEP_EJECT_START;

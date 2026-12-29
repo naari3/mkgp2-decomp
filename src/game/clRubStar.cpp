@@ -59,18 +59,19 @@ const char *g_alertPanelRomanNames[13] = {
 static const Vec2 sOffsets[4] = { { 0.0f, 0.0f }, { -74.0f, -14.0f }, { -54.0f, -10.0f }, { 44.0f, -10.0f } };
 static const Vec2 sBase = { 320.0f, 118.0f };
 
+static inline void CreateBox(SpriteBox *&sprite, ResCtrl &rc, const Vec2 &offset) {
+    rc.resId = RES_BLANK;
+    rc.Show(sBase.x + offset.x, sBase.y + offset.y, 1.0f);
+    sprite = new SpriteBox(&rc, 4);
+    sprite->SetActive(0);
+}
+
 clRubStar::clRubStar()
     : active(0), hold(0), hidden(1), fader(new clFloatCounter), text(0), kart(0), timer(0), item(-1) {
     ResCtrl rc;
-    rc.resId = RES_BLANK;
-    rc.Show(sBase.x + sOffsets[0].x, sBase.y + sOffsets[0].y, 1.0f);
-    sprites[0] = new SpriteBox(&rc, 4);
-    sprites[0]->SetActive(0);
+    CreateBox(sprites[0], rc, sOffsets[0]);
     rc.Clear();
-    rc.resId = RES_BLANK;
-    rc.Show(sBase.x + sOffsets[1].x, sBase.y + sOffsets[1].y, 1.0f);
-    sprites[1] = new SpriteBox(&rc, 4);
-    sprites[1]->SetActive(0);
+    CreateBox(sprites[1], rc, sOffsets[1]);
     text = new TextManager;
     text->SetTexture("");
     text->SetPos(sBase.x + sOffsets[2].x, sBase.y + sOffsets[2].y);

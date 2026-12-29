@@ -1,3 +1,9 @@
+/* 0x8007DC08..0x8007E390: reading files from the disc. The TevStageHook_*
+ * functions run a callback from the TEV stage callback while a read is in
+ * flight; DVDLoad_OpenAllocReadRelocSync loads and relocates an archive,
+ * DVDLoad_ReadFileTimed / ReadChunkHandle read with a time limit and keep
+ * the longest and last read times, and DVDLoad_WaitIfSamePage spins while a
+ * read lands on the 1 KiB page of the last one, until 66 us after it. */
 #include "game/DVDLoad.h"
 #include "dolphin/dvd.h"
 #include "dolphin/os.h"
@@ -8,6 +14,7 @@
 #include "game/types/mem_fns.h"
 #include "game/types/str_fns.h"
 #include "game/os_time.h"
+#include "sysdolphin/baselib/mobj.h"
 
 /* A hook on the TEV stage callback: `stage` runs from it with the stage
  * result, `done` runs once when the hook is removed. (The DVDLoad_ names of
@@ -21,7 +28,6 @@ TevStageHookFunc g_tevStageHook; /* stage */
 TevStageHookFunc g_tevStageHookDone; /* done */
 int g_tevStageHookArg;             /* arg */
 int g_tevStageHookResult;             /* last stage result */
-#include "sysdolphin/baselib/mobj.h"
 
 void TevStageHook_Dispatch(int result)
 {
@@ -52,13 +58,11 @@ int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg)
     return 1;
 }
 
-/*
- * DVDLoad_OpenAllocReadRelocSync, 0x8007DD00..0x8007DFD4: loads a relocatable
- * archive synchronously. It reads the 0x20-byte header, checks the file size,
- * reads the data block, the relocation/public/extern tables and the symbol
- * strings into separate 32-byte rounded buffers, keeps a copy of the path and
- * applies the relocations. The idle callback is told the current stage.
- */
+/* Loads a relocatable archive synchronously. It reads the 0x20-byte header,
+ * checks the file size, reads the data block, the relocation/public/extern
+ * tables and the symbol strings into separate 32-byte rounded buffers, keeps
+ * a copy of the path and applies the relocations. The idle callback is told
+ * the current stage. */
 
 typedef struct ArchiveHeader {
     u32 file_size;  /* 0x00 */
@@ -203,12 +207,9 @@ float DVDLoad_GetLastReadSec(void) {
     return g_dvdLastReadSec;
 }
 
-/*
- * DVDLoad_ReadFileTimed, 0x8007DFE4..0x8007E178: opens a DVD file, reads a range of
- * it with priority 2 while polling the callback, and records how long the
- * read took (DVDLoad_GetLastReadSec / DVDLoad_GetMaxReadSec).
- */
-
+/* Opens a DVD file, reads a range of it with priority 2 while polling the
+ * callback, and records how long the read took (DVDLoad_GetLastReadSec /
+ * DVDLoad_GetMaxReadSec). */
 unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage)
 {
     DVDFileInfo info;
@@ -271,14 +272,13 @@ void DVDLoad_RecordOpStart(unsigned int offset)
 
 /* If the read lands on the same 1 KiB page as the previous one, spin until
  * 66 us have passed since it. Returns the number of spins. */
-
 int DVDLoad_WaitIfSamePage(unsigned int offset)
 {
     int spins = 0;
 
     if (g_dvdLastReadPage == (offset >> 10)) {
         while (1) {
-            if (OSTicksToMicroseconds(OSGetTick() - g_dvdLastReadTick) >= 0x42) {
+            if (OSTicksToMicroseconds(OSGetTick() - g_dvdLastReadTick) >= 66) {
                 break;
             }
             spins++;
@@ -287,7 +287,7 @@ int DVDLoad_WaitIfSamePage(unsigned int offset)
     return spins;
 }
 
-/* 0x8007E344: length of a disc file, or -1 if it cannot be opened. */
+/* Length of a disc file, or -1 if it cannot be opened. */
 int DVDLoad_GetFileLength(const char *path)
 {
     DVDFileInfo info;

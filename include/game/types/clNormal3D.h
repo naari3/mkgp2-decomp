@@ -75,8 +75,8 @@ struct clNormal3D {
     void SetJObjRotationZ(float rotation);
     void SetJObjRotationY(float rotation);
     void SetJObjRotationX(float rotation);
-    void SetJObjScaleXYZ(float scale_x, float scale_y, float scale_z);
-    void SetJObjPositionXYZ(float position_x, float position_y, float position_z);
+    void SetJObjScaleXYZ(float x, float y, float z);
+    void SetJObjPositionXYZ(float x, float y, float z);
     void SetJObjPositionVec(const Vec *position);
     float GetJObjRotationY();
     int GetJObjPositionVec(Vec *position);
@@ -102,6 +102,8 @@ struct clNormal3D {
     void SetModelAlpha(float a);
     void Attach(AnimRow *row);
     void ClearRotationFlags();
+    void RequestJointAnims(float frame);
+    void AnimateJointTable();
     void RestoreRotations();
     void ConvertRotations();
     void SaveRotations();

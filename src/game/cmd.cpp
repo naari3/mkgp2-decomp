@@ -35,7 +35,7 @@ int InputCmd_GetJumpMode() {
 }
 
 unsigned char InputCmd::GetDetectedFlag() {
-    return this->detected;
+    return detected;
 }
 
 void InputCmd::SetCooldown(int cooldown) {
@@ -58,26 +58,26 @@ InputCmd::~InputCmd() {
 }
 
 void InputCmd::PushSample(int code, float steer, float accel, float brake) {
-    InputCmdSample *sample = &this->samples[this->writeIndex];
+    InputCmdSample *sample = &samples[writeIndex];
     sample->steer = steer;
     sample->accel = accel;
     sample->brake = brake;
     sample->code = code;
     sample->live = 1;
-    this->writeIndex = WrapInRange(this->writeIndex + 1, 0, this->capacity - 1);
-    if (this->writeIndex == this->readIndex) {
-        this->readIndex = WrapInRange(this->readIndex + 1, 0, this->capacity - 1);
+    writeIndex = WrapInRange(writeIndex + 1, 0, capacity - 1);
+    if (writeIndex == readIndex) {
+        readIndex = WrapInRange(readIndex + 1, 0, capacity - 1);
     }
 }
 
 void InputCmd::TickAndDetectAndClear() {
-    this->detected = 0;
-    if (this->cooldown > 0) {
-        this->cooldown--;
+    detected = 0;
+    if (cooldown > 0) {
+        cooldown--;
         ClearSamples();
     } else {
-        this->detected = this->DetectGesturePattern();
-        if (this->detected == 1) {
+        detected = DetectGesturePattern();
+        if (detected == 1) {
             ClearSamples();
         }
     }
@@ -87,7 +87,7 @@ void InputCmd::TickAndDetectAndClear() {
  * (config, JUMP_INPUT_*); an unknown setting counts as both pedals. */
 int InputCmd::DetectGesturePattern() {
     int result;
-    switch (this->config) {
+    switch (config) {
     case JUMP_INPUT_ACCEL_AND_BRAKE:
         result = ScanAccelAndBrake();
         break;
@@ -224,8 +224,8 @@ int InputCmd::ScanDoubleAccel() {
 }
 
 void InputCmd::ClearSamples() {
-    for (int i = this->capacity; i-- > 0;) {
-        InputCmdSample *sample = &this->samples[i];
+    for (int i = capacity; i-- > 0;) {
+        InputCmdSample *sample = &samples[i];
         sample->steer = 0.0f;
         sample->accel = 0.0f;
         sample->brake = 0.0f;

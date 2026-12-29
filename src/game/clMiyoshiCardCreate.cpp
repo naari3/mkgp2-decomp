@@ -1,3 +1,6 @@
+#include "game/types/operator_new.h"
+#include "game/types/clJobRunner.h"
+#include "game/types/clInputInterface.h"
 /* clMiyoshi (0x80061054..0x8006178C): a debug
  * job that writes a made-up card. A menu picks the character, the clears of
  * each class, used / gold / location-test flags, the wins, the mileage and
@@ -30,7 +33,6 @@ struct MiyoshiCardCmd sMiyCardCmds[4] = {
     { Sci2Card_WriteTrackData_StartFlow, Sci2Card_WriteTrackData_PollState, "write" },
 };
 } /* extern "C" */
-#include "game/types/operator_new.h"
 struct MiyoshiState;
 extern "C" {
 MiyoshiState *g_miyoshiState;
@@ -67,7 +69,6 @@ struct MiyoshiState {
 /* clMiyoshi, the card-create test mode. Built with -RTTI on -rostr
  * -inline deferred: the compiler emits the names, base list, table and the
  * two records, and the definitions below come in reverse address order. */
-#include "game/types/clJobRunner.h"
 class clMiyoshi : public clJobRunner {
 public:
     clMiyoshi() { g_miyoshiState = new MiyoshiState; }
@@ -78,7 +79,6 @@ public:
 extern "C" {
 #include "game/DisplayContext.h"
 }
-#include "game/types/clInputInterface.h"
 extern "C" {
 #include "game/CardSave_Tick.h"
 struct InputManager;

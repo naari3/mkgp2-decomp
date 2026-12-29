@@ -425,7 +425,7 @@ void clCrsDisp::Start(int n) {
 }
 
 extern "C" {
-const float g_crsDispPosByMode[3][2] = {
+const Vec2 g_crsDispPosByMode[3] = {
     { 561.0f, 260.0f },
     { 561.0f, 260.0f },
     { 561.0f, 260.0f }

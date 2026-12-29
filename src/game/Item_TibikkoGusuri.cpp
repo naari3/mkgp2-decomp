@@ -1,5 +1,6 @@
 /* 0x8011C008..0x8011CC34: the shrinking medicine (ITEM_TIBIKKO_GUSURI,
  * it_v_05_chibi.dat). */
+#include "game/SoundIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
@@ -33,7 +34,7 @@
 
 /* The tibikko gusuri (ITEM_TIBIKKO_GUSURI, it_v_05_chibi.dat), the
  * shrinking potion. Held in the hand until used, then thrown (speed 5) and
- * flying for 300 frames, steering by Item_HomingScanAndSteer
+ * flying for 300 frames, steering by ItemObject::HomingScanAndSteer
  * (Item_TibikkoGusuri_Homing). On a kart it rides along it and, when the
  * rebound ends, bursts in smoke and delivers the hit if it struck directly
  * (Item_TibikkoGusuri_HitRebound); an item or a wall make it burst; pushed,
@@ -59,7 +60,7 @@ static void Item_Explode(ItemObject *self) {
             e->work.flags[3] = 1;
         }
     }
-    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
     Item_Finish(self);
 }
 
@@ -154,10 +155,10 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+    self->HomingScanAndSteer(&self->rotation.y, 0);
     Item_AccelForClass(self, 17.0f, 22.0f);
-    Item_EaseScale(self, 2.0f);
-    collision = ItemCollision_Check(self);
+    self->EaseScale(2.0f);
+    collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -194,7 +195,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
+    if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_HitOffAndStop(self);
         Item_React(self, ITEM_REACT_WALL);
         return;
@@ -219,7 +220,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -229,7 +230,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     if (sub->timers[0] == 0) {
         if (sub->u00.directHit) {
-            ItemHit_Dispatch(self, 0, &self->position, sub->target);
+            self->DispatchHit(0, &self->position, sub->target);
         }
         for (int i = 0; i < 3; i++) {
             DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
@@ -246,7 +247,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 Vec3_Set(&e->work.offset, 0.5f, 1.0f, 1.0f);
                 e->work.flags[3] = 1;
             }
-            SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
         }
         Item_Finish(self);
     }

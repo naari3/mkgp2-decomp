@@ -4,6 +4,7 @@
  * blown from their mouth joint. Deferred definitions follow reverse target
  * address order. The compiler owns the class vtable, base list, RTTI
  * and type names. */
+#include "game/SoundIds.h"
 #include "game/RaceSound.h"
 #include "game/DemoKartScene.h"
 #include "game/types/clCamera.h"
@@ -124,7 +125,7 @@ clWCYukinko::~clWCYukinko() {
     }
     delete model;
     delete[] particles;
-    SoundMgr_Stop(0x2d);
+    SoundMgr_Stop(SE_WC_YUKINKO);
     DebugPrintf(" DeleteMapEffect : clWCYukinko\n");
 }
 
@@ -208,10 +209,10 @@ void clWCYukinko::Update() {
                 entry->delay = (int)(5.0f * NextRand64(delayIndex)) + 2;
             }
         }
-        if (!SoundMgr_IsActive(0x2D)) {
-            SoundMgr_PlaySE(0x2D);
+        if (!SoundMgr_IsActive(SE_WC_YUKINKO)) {
+            SoundMgr_PlaySE(SE_WC_YUKINKO);
         }
-        SoundMgr_SetPos(0x2D, &nearest);
+        SoundMgr_SetPos(SE_WC_YUKINKO, &nearest);
         for (i = 0; i < YUKINKO_PARTICLES; i++) {
             particles[i].UpdateParticle();
         }

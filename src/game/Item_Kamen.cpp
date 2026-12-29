@@ -1,4 +1,5 @@
 /* 0x8011AD98..0x8011BE4C: the mask (ITEM_KAMEN, it_w_00_mask_*.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
@@ -170,11 +171,11 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+    self->HomingScanAndSteer(&self->rotation.y, 0);
     Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
-    Item_EaseScale(self, 2.0f);
-    switch (ItemCollision_Check(self)) {
+    self->EaseScale(2.0f);
+    switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                                 ItemAlias_HitRemapLookup(self->kind), 0);
@@ -187,7 +188,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.x *= 0.2f;
         self->velocity.z *= 0.2f;
         self->velocity.y = 2.0f;
-        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
         Item_React(self, ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
@@ -211,17 +212,17 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
-            SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
+    if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
-        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
@@ -240,7 +241,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void PlaySE(ItemObject *self) {
-    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
 }
 
 static void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
@@ -307,7 +308,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
         sub->anchor.z -= 2.0f;
         sub->anchor.y -= 1.0f;
         if (sub->timers[0] == 0) {
-            ItemHit_Dispatch(self, 0, &self->position, sub->target);
+            self->DispatchHit(0, &self->position, sub->target);
             for (int i = 0; i < 6; i++) {
                 DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
@@ -331,7 +332,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_HideInFirstPerson(self, sub->target);
     ApplyKartTransform(self, sub);
-    Item_EaseScale(self, 1.5f);
+    self->EaseScale(1.5f);
 }
 
 /* Blocked, hit by an item or pushed: spins and fades after 10 frames. */
@@ -343,7 +344,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
         self->step++;
     case ITEM_STEP_RUN:
         self->velocity.y += -0.1f;
-        Item_EaseScale(self, 2.0f);
+        self->EaseScale(2.0f);
         if (sub->timers[0] == 0) {
             Item_FadeOut(self, 0.1f);
         }

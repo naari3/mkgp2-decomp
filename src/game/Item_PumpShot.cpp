@@ -1,5 +1,6 @@
 /* 0x80113F30..0x80115474: the pump (ITEM_PUMP, it_w_09_pump.dat) and its
  * shot. */
+#include "game/SoundIds.h"
 #include "game/ItemReactInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -35,8 +36,6 @@
 #include "game/AnimState.h"
 #include "game/KartItem.h"
 #include "game/types/AnimEntry.h"
-struct Vec;
-struct KartDriver;
 
 /* The pump (ITEM_PUMP, it_w_09_pump.dat on its stand it_w_09_pump_dodai.dat).
  * Held in the hand (Item_Pump_Held), then mounted on the kart for 600
@@ -50,7 +49,7 @@ struct KartDriver;
  * its time and, pushed, circles the pusher. */
 
 /* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */
-int g_pumpModelIndex = 0x97; /* it_w_09_pump.dat */
+int g_pumpModelIndex = ITEMMODEL_IT_W_09_PUMP;
 float g_pumpHandHeight = 1.0f;
 float g_pumpHandYaw = -2.6179934f;
 float g_pumpHandScale = 0.8f;
@@ -58,7 +57,7 @@ float g_pumpSwingStep = 0.069813155f;
 float g_pumpSwingMax = 1.0471973f;
 float g_pumpAimRadius = 100.0f;
 float g_pumpAimCone = 0.26179934f;
-int g_pumpStandModelIndex = 0x98; /* it_w_09_pump_dodai.dat, the stand on the kart */
+int g_pumpStandModelIndex = ITEMMODEL_IT_W_09_PUMP_DODAI; /* the stand on the kart */
 extern Vec g_pumpMountOffsets[CHARA_COUNT];
 
 /* The pump's nozzle joint (where shots leave) and its body joint. */
@@ -122,12 +121,12 @@ void Item_Tick_Pump(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init((unsigned char)g_pumpModelIndex);
+        self->sprite.Init(g_pumpModelIndex);
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.flags = 4;
         sub->child = ItemObject_AllocFromPool(Item_Tick_Null);
         if (sub->child) {
-            sub->child->sprite.Init((unsigned char)g_pumpStandModelIndex);
+            sub->child->sprite.Init(g_pumpStandModelIndex);
             sub->child->sprite.SetMatrixSourceEnabled(1);
         }
         sub->animA = AnimStatePool_Alloc(g_pumpAnimA);
@@ -154,9 +153,9 @@ void Item_Tick_Pump(ItemObject *self) {
             AnimStatePool_Free(sub->animB);
         }
         if (sub->child) {
-            ItemObject_FreeToPool(sub->child);
+            sub->child->FreeToPool();
         }
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     ItemObject_TickTimers(sub->timers);
@@ -188,7 +187,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
         }
         break;
     }
-    if (Kart_IsFirstPersonViewer(sub->driver)) {
+    if (sub->driver->IsFirstPersonViewer()) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -208,7 +207,8 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     }
 }
 
-/* Places an effect's matrix so that its origin sits on the pump's nozzle joint. */
+/* Places an effect's matrix so that its origin sits on the pump's nozzle
+ * joint. */
 inline void DrawEffect::PlaceAtNozzle(ItemObject *self) {
     float m[4][4];
     Vec jp;
@@ -292,7 +292,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             }
         }
         if (sub->timers[1] == 0) {
-            float yaw = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
+            float yaw = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
             yaw = Angle_Wrap(yaw + sub->swing);
             Mtx44_GetTranslation_RowMajor(&pos, sub->driver->GetKartRootMtx());
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone,
@@ -349,8 +349,8 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     self->scale = Mtx44_GetZAxisScale(m);
     Vec3_Set(&self->position, 0.0f, 1.0f, 0.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
-    self->rotation.x = Mtx44_GetPitchOfPosZ_Padded(sub->driver->GetKartRootMtx());
-    self->rotation.y = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
+    self->rotation.x = Mtx_GetPitchOfPosZ(sub->driver->GetKartRootMtx());
+    self->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
     Matrix4_Identity(r);
     Matrix4_PreMultiplyTranslation(0.0f, -1.0f, 0.0f, r, r);
     Matrix4_PreMultiplyRotY(1.570796f, r, r);
@@ -361,11 +361,9 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     Mtx44_Translate(r, r, self->position);
     Mtx_TransposeFromMtx44(self->sprite.matrix, r);
 
-    /* The target tests both pointers as integers and loads them again below. */
-    if (self->sprite.anim == 1 && *(unsigned int *)&sub->animA != 0 && *(unsigned int *)&sub->animB != 0) {
-        AnimState *a = sub->animA;
-        AnimState *b = sub->animB;
-
+    if (self->sprite.anim == 1 && sub->animA && sub->animB) {
+        AnimState *const a = sub->animA;
+        AnimState *const b = sub->animB;
         ScaleJointsByAnim(self, a, b);
     }
 
@@ -380,7 +378,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         it = ItemObject_SpawnWithAlias(ITEM_PUMP_HIT, 0xFF);
         if (it != 0) {
             JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
-            it->rotation.y = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
+            it->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
             it->rotation.y = Angle_Wrap(it->rotation.y + sub->swing);
             it->common.owner = sub->owner;
             it->common.driver = sub->driver;
@@ -392,7 +390,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             ((DrawEffect *)it)->work.driver = sub->driver;
             Effect_PompSplat_Spawn((DrawEffect *)it);
         }
-        SoundMgr_PlaySE_Positional(0xD0, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_PUMP_FIRE, self->position, 0);
         sub->fire = 0;
     }
 }
@@ -433,7 +431,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     Item_Move(self);
@@ -462,10 +460,10 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+    self->HomingScanAndSteer(&self->rotation.y, 0);
     Item_AccelForClass(self, 12.0f, 17.0f);
-    Item_EaseScale(self, 3.0f);
-    collision = ItemCollision_Check(self);
+    self->EaseScale(3.0f);
+    collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -476,14 +474,14 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         }
         sub->target = ItemTracker_GetTargetKart(self);
         if (collision == ITEMCOLL_HIT) {
-            ItemHit_Dispatch(self, 0, 0, 0);
+            self->DispatchHit(0, 0, 0);
             if (sub->target->effectsEnabled != 0) {
                 DrawEffect *e = DrawEffect_SpawnDirect(Effect_PompInkDrip_Update);
                 e->work.driver = sub->target;
             }
         }
         Item_HitOff(self);
-        SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position, 0);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
@@ -504,20 +502,20 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_HitOff(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_Stop(self);
-            SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (Item_CheckWallCollision(self, &wallN, &wallPos) != 0) {
+    if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
         Item_HitOff(self);
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
         Item_Stop(self);
         self->rotation.y = Vec3_ToYaw(&wallN);
-        SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position, 0);
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
@@ -568,8 +566,8 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 3.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.5235987f, 0.26179934f)) {
+    self->EaseScale(3.0f);
+    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], 0.5235987f, 0.26179934f)) {
         Item_Finish(self);
     }
 }

@@ -42,6 +42,8 @@ struct clCSKartModel : clCSModelInterface {
     float view_y;
     clCSKartModel(int chara, unsigned char flag);
     virtual ~clCSKartModel();
+    void HideTire(const char *joint);
+    void PlaceTire(HSD_JObj *&tire, const char *name);
     virtual void Draw();
     void PlayWinAnim();
     void PlayPlacedAnim();

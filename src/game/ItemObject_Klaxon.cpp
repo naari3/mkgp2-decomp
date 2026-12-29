@@ -2,6 +2,7 @@
  * hand. It fades in and out with the hold state, hits drivers in range and
  * spawns a blast trail when triggered, and scales its two bell joints along
  * keyframe curves while the second animation plays. */
+#include "game/SoundIds.h"
 #include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteAnim.h"
@@ -26,7 +27,8 @@
 #include "game/DrawEffectFollowFx.h"
 #include "game/ItemTicks.h"
 
-/* Hand offset and rotation of the held horn, and the rest scale of both bells. */
+/* Hand offset and rotation of the held horn, and the rest scale of both
+ * bells. */
 static const Vec sHornOffset = { 0.0f, 0.0f, 0.0f };
 static const Vec sHornRotation = { 3.141592f, 3.141592f, 0.0f };
 
@@ -44,7 +46,6 @@ ScaleKey g_hornScaleKeys[2][3] = {
         { { 0.0f, 5.0f, 10.0f, 12.0f, 15.0f }, { 1.0f, 0.36f, 1.33f, 1.0f, 1.0f } },
     },
 };
-struct SpriteSlot;
 
 inline void ScaleKey::Eval(float x, float *out) {
     for (int j = 0; j < 4; j++) {
@@ -92,7 +93,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
         return;
     }
 
-    Item_HoldInHandEuler(self, sHornOffset, sHornRotation, 0, 1.3f);
+    self->HoldInHandEuler(sHornOffset, sHornRotation, 0, 1.3f);
     if (w->blast != 0) {
         Vec3_Copy(&pos, &self->position);
         Item_StartSpriteAnim(self, 1);
@@ -102,14 +103,14 @@ void Item_Tick_Klaxon(ItemObject *self) {
         ((HornWork *)hit.work)->driver = w->driver;
         Vec3_Copy(&hit.position, &pos);
         hit.scale = 200.0f;
-        Item_PropagateHitToDriversInRadius(&hit, w->driver);
+        hit.PropagateHitToDriversInRadius(w->driver);
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_KlaxonWave_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &pos);
             e->work.driver = w->driver;
             Effect_KlaxonWave_Update(e);
         }
-        SoundMgr_PlaySE_Positional(0x8D, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_KLAXON, self->position, 0);
         w->blast = 0;
     }
     if (self->sprite.anim == 1 && self->sprite.state == SPRITE_ANIM_DONE) {

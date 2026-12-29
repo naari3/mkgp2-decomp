@@ -17,12 +17,13 @@
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
+#include "game/GameIds.h"
 
 #ifdef __MWERKS__
 #else /* with its parameter, as the definition has it */
 #endif
 /* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
-unsigned int g_superStarModelIndex = 0x93; /* it_w_06_microphone.dat */
+unsigned int g_superStarModelIndex = ITEMMODEL_IT_W_06_MICROPHONE;
 float g_superStarHandScale = 1.5f;
 float g_superStarSparkScale = 1.5f;
 float g_superStarRiseAccel = 0.02f;
@@ -35,7 +36,6 @@ struct SparkOffsets {
     Vec spark;
 };
 
-struct SpriteSlot;
 SparkOffsets g_superStarHandOffsets = {
     { 0.0f, 0.5f, 0.0f }, { 0.0f, 2.6179934f, 0.0f }, { 0.0f, 3.0f, 0.0f },
 };
@@ -46,7 +46,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 /* In the hand until used (then it circles the kart, kept at its offset) or
  * discarded. */
 static void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offsets) {
-    Item_HoldInHand(self, offsets->hand, offsets->handRot, 1, g_superStarHandScale);
+    self->HoldInHand(offsets->hand, offsets->handRot, 1, g_superStarHandScale);
     switch (sub->launch) {
     case ITEM_LAUNCH_RELEASE:
         sub->launch = 0;
@@ -91,7 +91,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
             sub->fx->finished = 1;
         }
         sub->fx = 0;
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     Item_HideInFirstPerson(self, sub->driver);
@@ -100,10 +100,10 @@ void Item_Tick_SuperStar(ItemObject *self) {
         Vec pos;
         Vec3_Add_DestFirst(&pos, &self->position, &offsets->spark);
         if (self->sprite.animated) {
-            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale,
+            sub->fx->SparkSpray_PlaceChildren(pos, self->scale * g_superStarSparkScale,
                                             self->sprite.alpha);
         } else {
-            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale, 0.0f);
+            sub->fx->SparkSpray_PlaceChildren(pos, self->scale * g_superStarSparkScale, 0.0f);
         }
     }
     ItemObject_TickTimers(sub->timers);
@@ -159,7 +159,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         }
         sub->timers[0] = 5;
     }
-    Item_EaseScale(self, g_superStarOrbitScale);
+    self->EaseScale(g_superStarOrbitScale);
     if (sub->driver) {
         Vec3_Copy(&v, &sub->anchor);
         v.y += sub->u14.height;

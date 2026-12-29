@@ -31,13 +31,13 @@
 #include "game/ItemSpriteInline.h"
 #include "game/types/SpriteSlot.h"
 #include "game/ItemTicks.h"
-struct SpriteSlot;
+#include "game/GameIds.h"
 
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };
 Vec g_heartCarryRot = { 0.0f, 2.8797927f, 0.0f };
 /* The unit's initialised small data (.sdata 0x806CF3C8..0x806CF3E0). */
-int g_heartCompoundModelIndex = 0x46; /* it_m_05_heart.dat */
+int g_heartCompoundModelIndex = ITEMMODEL_IT_M_05_HEART;
 float g_heartCarryScale = 0.5f;
 float g_heartCarryPhaseStep = 0.043633223f;
 float g_heartCarryRollAmp = 0.17453289f;
@@ -78,7 +78,7 @@ void Item_Tick_HeartCompound(ItemObject *self) {
         }
         sub->fx = 0;
         sub->driver->noItems = 0;
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
 
@@ -87,9 +87,9 @@ void Item_Tick_HeartCompound(ItemObject *self) {
     if (sub->fx != 0) {
         JointByName_GetMatrix(jm, &self->sprite, "heart_k_center_joint");
         if (self->sprite.animated) {
-            Effect_HeartCompound_PlaceChildren(sub->fx, jm, self->rotation.y, self->scale, self->sprite.alpha);
+            sub->fx->HeartCompound_PlaceChildren(jm, self->rotation.y, self->scale, self->sprite.alpha);
         } else {
-            Effect_HeartCompound_PlaceChildren(sub->fx, jm, self->rotation.y, self->scale, 0.0f);
+            sub->fx->HeartCompound_PlaceChildren(jm, self->rotation.y, self->scale, 0.0f);
         }
     }
     if (sub->timers[0] != 0) {
@@ -128,8 +128,8 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         s = sinf(2.0f * sub->u14.angle);
         ofs.y = g_heartCarryOffset.y + (g_heartCarryBobAmp * (float)s + g_heartCarryBobAmp);
         ofs.z = g_heartCarryOffset.z;
-        Item_HoldInHand(self, ofs, rot, 1, g_heartCarryScale);
-        self->rotation.y = Mtx44_GetYawOfPosZ_Padded(self->sprite.matrix);
+        self->HoldInHand(ofs, rot, 1, g_heartCarryScale);
+        self->rotation.y = Mtx_GetYawOfPosZ(self->sprite.matrix);
         Item_HideInFirstPerson(self, sub->driver);
 
         switch (sub->launch) {
@@ -176,7 +176,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->fx != 0) {
             sub->fx->work.flags[0] = 1;
         }
-        for (i = 0; i < 0x80; i++) {
+        for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
             slot = GetRaceContextPtr()->GetIfAlive(i);
             if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
                 KartDriver *kart = slot->ownerKart;
@@ -193,7 +193,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         self->subStep++;
     case HEART_CIRCLE:
         if (sub->timers[1] == 0) {
-            for (i = 0; i < 0x80; i++) {
+            for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
                 slot = GetRaceContextPtr()->GetIfAlive(i);
                 if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
                     KartDriver *other = slot->ownerKart;
@@ -222,7 +222,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    Item_EaseScale(self, 0.8f);
+    self->EaseScale(0.8f);
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, sub->anchor);

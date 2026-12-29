@@ -1,4 +1,5 @@
 /* 0x800E9E94..0x800EADB4: the barrel item (ITEM_TARU, it_r_01_taru.dat). */
+#include "game/SoundIds.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemTimer.h"
@@ -29,7 +30,6 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
-struct KartDriver;
 
 static const Vec sHeldOffset = { 1.0f, 1.5f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, -0.785398f, 0.0f };
@@ -113,16 +113,16 @@ static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state) {
 
 inline void ItemWorkCommon::StopBarrelRollSE() {
     if (rollSeCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(0xbd, rollSeCh);
+        SoundMgr_StopSE_OrSpecial(SE_TARU_ROLL, rollSeCh);
         rollSeCh = -1;
     }
 }
 
-/* Item_Taru_HeldAndHoming: the barrel item while held on the kart (state
- * 1) and while rolling/homing after launch (state 2). Structural twin of
- * Item_Egg_HeldAndHoming. sub = self->work (ItemWorkCommon): timers[0]
- * life, timers[1] landing burst, timers[2] track timer, bounces = wall
- * bounces left, rollSeCh = SE 0xbd channel. */
+/* The barrel item while held on the kart (state 1) and while rolling/homing
+ * after launch (state 2). Structural twin of Item_Egg_HeldAndHoming. sub =
+ * self->work (ItemWorkCommon): timers[0] life, timers[1] landing burst,
+ * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE 0xbd
+ * channel. */
 void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
@@ -139,10 +139,10 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_SETUP:
             sub->u00.directHit = 0;
             Item_BeginFadeIn(self);
-            self->subStep = (unsigned char)self->subStep + 1;
+            self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
-            Item_HoldInHandEuler(self, sHeldOffset, sHeldRotation, 1, 2.5f);
+            self->HoldInHandEuler(sHeldOffset, sHeldRotation, 1, 2.5f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -150,7 +150,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->launch = 0;
                 sub->u00.directHit = 1;
                 Item_InitLaunchFromKart(5.0f, -0.17453289f, self, &sub->anchor);
-                self->step = (unsigned char)self->step + 1;
+                self->step = self->step + 1;
                 self->subStep = 0;
                 return;
             case ITEM_LAUNCH_DISCARD:
@@ -171,7 +171,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             sub->directHit = 0;
             sub->bounces = 8;
             sub->rollSeCh = -1;
-            self->subStep = (unsigned char)self->subStep + 1;
+            self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
             break;
@@ -182,8 +182,8 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
         self->rotation.y =
             AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
-        Item_EaseScale(self, 5.0f);
-        collision = ItemCollision_Check(self);
+        self->EaseScale(5.0f);
+        collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -227,7 +227,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
+        if (self->CheckWallCollision(&wallResult, 0) != 0) {
             if (sub->bounces != 0) {
                 sub->bounces--;
             }
@@ -241,7 +241,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        if (Item_AdvanceFallingDrop(self, 1.6f, &landed, &groundY) != 0) {
+        if (self->AdvanceFallingDrop(1.6f, &landed, &groundY) != 0) {
             if (landed != 0) {
                 if (sub->timers[1] == 0) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
@@ -255,7 +255,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->directHit = 1;
                 self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                                 self->position.y - groundY);
-                if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+                if (0.26179934f < Math_FAbs(self->rotation.z)) {
                     if (0.0f < self->rotation.z) {
                         Vec2_RotateY(&self->velocity, &self->velocity,
                                      0.1f * -(self->rotation.z - 0.26179934f));
@@ -265,12 +265,12 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                     }
                 }
                 if (sub->rollSeCh < 0) {
-                    sub->rollSeCh = SoundMgr_FindFreeSEChannel(0xbd);
+                    sub->rollSeCh = SoundMgr_FindFreeSEChannel(SE_TARU_ROLL);
                     if (sub->rollSeCh >= 0) {
-                        SoundMgr_PlaySE_Positional(0xbd, self->position, sub->rollSeCh);
+                        SoundMgr_PlaySE_Positional(SE_TARU_ROLL, self->position, sub->rollSeCh);
                     }
                 } else {
-                    SoundMgr_PlaySE_WithChannel(0xbd, self->position, sub->rollSeCh);
+                    SoundMgr_PlaySE_WithChannel(SE_TARU_ROLL, self->position, sub->rollSeCh);
                 }
             } else {
                 sub->StopBarrelRollSE();
@@ -291,11 +291,11 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* Item_Taru_OnGroundDrift: the barrel rolling loose on the ground.  After
- * an optional linger time (none after ITEM_REACT_TIMEOUT) it fades out and
- * hands over to state 3.  Otherwise it falls, accelerates (class-
- * dependent), spins, steers its yaw towards the velocity, bounces off walls
- * and, on landing, tilts with the ground and veers down steep slopes. */
+/* The barrel rolling loose on the ground.  After an optional linger time
+ * (none after ITEM_REACT_TIMEOUT) it fades out and hands over to state 3.
+ * Otherwise it falls, accelerates (class- dependent), spins, steers its yaw
+ * towards the velocity, bounces off walls and, on landing, tilts with the
+ * ground and veers down steep slopes. */
 void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     Vec normal;
     int landed;
@@ -324,19 +324,19 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     }
 
     self->velocity.y += -0.2f;
-    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+    self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
     self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
-    Item_EaseScale(self, 5.0f);
-    if (Item_CheckWallCollision(self, &normal, 0)) {
+    self->EaseScale(5.0f);
+    if (self->CheckWallCollision(&normal, 0)) {
         Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, 0);
     }
-    if (Item_AdvanceFallingDrop(self, 1.6f, &landed, &groundY) && landed != 0) {
+    if (self->AdvanceFallingDrop(1.6f, &landed, &groundY) && landed != 0) {
         self->velocity.y *= -0.2f;
         self->rotation.z =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
-        if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+        if (0.26179934f < Math_FAbs(self->rotation.z)) {
             if (0.0f < self->rotation.z) {
                 Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
             } else {
@@ -353,7 +353,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
     Mtx44_GetTranslation_RowMajor(&base, state->target->GetKartRootMtx());
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(item, &state->vel, &state->anchor, &state->timers[0]);
+        item->PrepareHitRebound(&state->vel, &state->anchor, &state->timers[0]);
         item->step++;
         break;
     case ITEM_STEP_RUN:
@@ -361,13 +361,13 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
     }
     if (state->timers[0] == 0) {
         if (state->directHit) {
-            ItemHit_Dispatch(item, 0, 0, state->target);
+            item->DispatchHit(0, 0, state->target);
         }
         TaruItem_Shatter(item, state);
     } else {
         Vec3_AddNormalizedXZ(item, &state->vel, state->anchor);
         Vec3_Add_DestFirst(&item->position, &base, &state->vel);
-        Item_EaseScale(item, 5.0f);
+        item->EaseScale(5.0f);
         item->rotation.x = Angle_Wrap(0.26179934f + item->rotation.x);
     }
 }
@@ -380,6 +380,6 @@ static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
     Item_ShellPile_Spawn(item, state);
-    SoundMgr_PlaySE_Positional(0xbe, item->position, 0);
+    SoundMgr_PlaySE_Positional(SE_TARU_SHATTER, item->position, 0);
     Item_Finish(item);
 }

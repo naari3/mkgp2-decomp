@@ -217,9 +217,8 @@ Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY,
 }
 
 Sprite::~Sprite() {
-    void *handle = data;
-    if (handle != 0) {
-        SpriteAnimData_Free((SpriteAnimData *)handle);
+    if (data != 0) {
+        SpriteAnimData_Free(data);
         data = 0;
         name = 0;
     }

@@ -34,6 +34,8 @@ public:
     CourseEnvironment();
     ~CourseEnvironment();
     void ZeroInit();
+    void ShowJoint(struct HSD_JObj *joint);
+    void HideJoint(struct HSD_JObj *joint);
     int Load(int course);
     inline void LoadZoneObjects(ZoneObject *object, int &slotCount, int &slot); /* CourseEnvironment.cpp */
     void RenderSubsystemPass4_Timed();
@@ -45,11 +47,14 @@ public:
     void UpdateAndCullZones_Timed();
     HSD_JObj *ResolveJointInSlot0(const char *name);
 
-    HSD_JObj *joint0, *joint4, *joint8;
+    /* The course model's joints by the names in the course's joint name
+     * table (GetJointNameTable, e.g. "MR_highway_short_alpha_joint"); the
+     * second branch pair is in secondaryModel, noFogJoint only on KP. */
+    HSD_JObj *shareRoadJoint, *shortRoadJoint, *longRoadJoint;
     char reserved0C[0xC];
-    HSD_JObj *joint18, *joint1C, *joint20, *joint24;
-    HSD_JObj *joint28, *joint2C, *joint30, *joint34;
-    HSD_JObj *joint38, *joint3C, *joint40, *joint44, *joint48;
+    HSD_JObj *shortBranchJoint, *longBranchJoint, *secondShortBranchJoint, *secondLongBranchJoint;
+    HSD_JObj *opacJoint, *alphaJoint, *shortAlphaJoint, *longAlphaJoint;
+    HSD_JObj *shortNormalJoint, *longNormalJoint, *shortReverseJoint, *longReverseJoint, *noFogJoint;
     CourseObject *objects;
     clNormal3D *models[COURSE_MODELS];
     clNormal3D *secondaryModel;

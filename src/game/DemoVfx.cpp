@@ -55,14 +55,14 @@ DemoVfx::~DemoVfx() {
 }
 
 void DemoVfx::Update() {
-    if (this->model == 0) {
+    if (model == 0) {
         return;
     }
-    if (this->spawnTimer != 0) {
-        this->spawnTimer--;
+    if (spawnTimer != 0) {
+        spawnTimer--;
     }
     for (int i = 0; i < 60; i++) {
-        ScreenParticle *p = &this->parts[i];
+        ScreenParticle *p = &parts[i];
 
         if (p->active) {
             p->u += 0.0055555557f * LookupSin(p->phase) + 0.0055555557f;
@@ -85,17 +85,17 @@ void DemoVfx::Update() {
                     p->phase -= 6.2831855f;
                 }
             }
-        } else if (this->spawnTimer == 0) {
+        } else if (spawnTimer == 0) {
             p->active = 1;
-            p->u = NextRand64(this->randA);
+            p->u = NextRand64(randA);
             p->v = 1.0f;
-            p->depth = -18.0f * NextRand48(this->randB) + -12.0f;
-            p->layer = 3.0f * NextRand64(this->randC);
-            p->scale = 0.02f * NextRand64(this->randC) + 0.01f;
+            p->depth = -18.0f * NextRand48(randB) + -12.0f;
+            p->layer = 3.0f * NextRand64(randC);
+            p->scale = 0.02f * NextRand64(randC) + 0.01f;
             p->alpha = 1.0f;
             p->phase = 0.0f;
-            p->dphase = (12.566371f * NextRand48(this->randD) - 6.2831855f) / 60.0f;
-            this->spawnTimer = 4.0f * NextRand48(this->randE);
+            p->dphase = (12.566371f * NextRand48(randD) - 6.2831855f) / 60.0f;
+            spawnTimer = 4.0f * NextRand48(randE);
         }
     }
 }
@@ -108,7 +108,7 @@ void DemoVfx::Draw() {
     float fov;
     float aspect;
 
-    if (this->model == 0) {
+    if (model == 0) {
         return;
     }
     scene = GetCourseScene3D();
@@ -117,27 +117,27 @@ void DemoVfx::Draw() {
     float tanHalf = tanf(0.5f * (0.017453292f * fov));
     float tanHalfX = tanHalf * aspect;
     for (layer = 0; layer < 3; layer++) {
-        GXChannel ch(this->roots[layer], HSD_JObjGetDObj(this->roots[layer]), 0x40000000, 1);
+        GXChannel ch(roots[layer], HSD_JObjGetDObj(roots[layer]), 0x40000000, 1);
 
         for (i = 0; i < 60; i++) {
-            if (this->parts[i].active && this->parts[i].layer == layer) {
+            if (parts[i].active && parts[i].layer == layer) {
                 Vec pos;
                 Mtx m;
-                float z = this->parts[i].depth;
+                float z = parts[i].depth;
                 float hh;
                 float hw = z * tanHalfX;
                 hh = -z * tanHalf;
 
-                pos.x = this->parts[i].u * (-hw - hw) + hw;
-                pos.y = this->parts[i].v * (-hh - hh) + hh;
+                pos.x = parts[i].u * (-hw - hw) + hw;
+                pos.y = parts[i].v * (-hh - hh) + hh;
                 pos.z = z;
                 PSMTXMultVec(proj, &pos, &pos);
-                PSMTXScale(m, this->parts[i].scale, this->parts[i].scale, this->parts[i].scale);
+                PSMTXScale(m, parts[i].scale, parts[i].scale, parts[i].scale);
                 PSMTXConcat(m, proj, m);
                 m[0][3] = pos.x;
                 m[1][3] = pos.y;
                 m[2][3] = pos.z;
-                this->model->SetColorAlphaOnly(this->parts[i].alpha, 0);
+                model->SetColorAlphaOnly(parts[i].alpha, 0);
                 ch.PushTransform(m);
             }
         }

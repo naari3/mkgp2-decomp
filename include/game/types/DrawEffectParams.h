@@ -32,7 +32,7 @@ struct DrawEffectParams_roll {
 };  /* Effect_ShellShard_Update, Effect_InkTip_Update */
 struct DrawEffectParams_turn {
     float yaw;  /* an angle: turned a step each frame, or set once by the spawner */
-};  /* Effect_HeartCompound_PlaceChildren, Effect_Heart_Update, Effect_HeartCompound_Update and 8 more */
+};  /* DrawEffect::HeartCompound_PlaceChildren, Effect_Heart_Update, Effect_HeartCompound_Update and 8 more */
 struct DrawEffectParams_ramp {
     float t;  /* grows a step each frame (some wrap or clamp at 1); scale, alpha or a frame index follow it */
 };  /* Effect_FlameTip_Init, Effect_FreezeKart_Update, Effect_KakukakuSpawner_Update and 15 more */
@@ -45,21 +45,21 @@ struct DrawEffectParams_sparkle {
 struct DrawEffectParams_kyuusyuu {
     float childPhase[4];  /* per child ring: frame of its 90 / 60 frame cycle */
     float spin;           /* the fifth child's rot.z, degrees */
-};  /* Effect_Kyuusyuu_Init, Effect_Kyuusyuu_FollowItem */
+};  /* Effect_Kyuusyuu_Init, DrawEffect::Kyuusyuu_FollowItem */
 struct DrawEffectParams_guruSwirl {
     float fade;  /* 0 to 1: the children's alpha factor */
     float turn;  /* 0 to 1: rotation phase of the children */
-};  /* Effect_GuruSwirl_FollowItem, Effect_GuruSwirl_Init */
+};  /* DrawEffect::GuruSwirl_FollowItem, Effect_GuruSwirl_Init */
 struct DrawEffectParams_pulse {
     float size;
     float t;       /* 0 to 1; the scale is size times a half sine of it */
-    float yOffset; /* added to pos.y by Effect_SparkSpray_PlaceChildren; stays 0 */
+    float yOffset; /* added to pos.y by DrawEffect::SparkSpray_PlaceChildren; stays 0 */
 };  /* Effect_StarBurst_Update */
 struct DrawEffectParams_twinkle {
     float size;   /* shrinks; the effect ends below zero */
     float phase;  /* angle of the scale's wobble */
-    float yOffset; /* added to pos.y by Effect_SparkSpray_PlaceChildren; drops 0.1 a frame (plain spark) */
-};  /* Effect_KartOrbitSpark_Update, Effect_SparkPlain_Update, Effect_SparkSpray_PlaceChildren */
+    float yOffset; /* added to pos.y by DrawEffect::SparkSpray_PlaceChildren; drops 0.1 a frame (plain spark) */
+};  /* Effect_KartOrbitSpark_Update, Effect_SparkPlain_Update, DrawEffect::SparkSpray_PlaceChildren */
 struct DrawEffectParams_piece {
     float grow;   /* scale factor, grows to 1 */
     float size;
@@ -72,7 +72,7 @@ struct DrawEffectParams_hitBurst {
     float life;     /* 1 down to 0 once the timer ran out; scale = size * life */
     float stretch;  /* x / y scale skew, eases back to 0 */
     float spin;     /* added to rot.z each frame */
-    float homing;   /* rate for Item_AdvanceTrackedHomingState */
+    float homing;   /* rate for ItemObject::AdvanceTrackedHomingState */
 };  /* Effect_HitSplash_Update */
 struct DrawEffectParams_clock {
     float time;  /* counts up in half steps (to 11 or 7); picks the curve stage of the children */
@@ -80,7 +80,7 @@ struct DrawEffectParams_clock {
 struct DrawEffectParams_puff {
     float reach;  /* how far from the cloud centre the puff may drift */
     float fade;   /* 1 down to 0, times the cloud's alpha */
-};  /* Effect_SmokeCloud_DriveSubslots, Effect_SmokeCloud_Update */
+};  /* DrawEffect::SmokeCloud_DriveSubslots, Effect_SmokeCloud_Update */
 struct DrawEffectParams_pulseFan {
     float t;        /* 0 to 1 over 36 frames */
     float spinDir;  /* +1 or -1 */
@@ -97,7 +97,7 @@ struct DrawEffectParams_tumble {
 };  /* Effect_PeachFeather_Update */
 struct DrawEffectParams_fade {
     float level;  /* 0 to 1: sprite alpha, or the twin overlay's width while it fades */
-};  /* Effect_OnchiSoundWave_Update, Effect_OnchiSoundWave_FollowItem, Effect_RainOrSnow_FollowItem and 7 more */
+};  /* Effect_OnchiSoundWave_Update, DrawEffect::OnchiSoundWave_FollowItem, DrawEffect::RainOrSnow_FollowItem and 7 more */
 struct DrawEffectParams_impactRing {
     float grow;       /* scale factor, starts at 0.2 and grows */
     float size;
@@ -122,7 +122,7 @@ struct DrawEffectParams_shrink {
 };  /* Effect_RallyXSmoke_Update */
 struct DrawEffectParams_wave {
     float phase;  /* angle of the scale's sine pulse */
-};  /* Effect_KillerFire_FollowItem, Effect_KillerFire_Init */
+};  /* DrawEffect::KillerFire_FollowItem, Effect_KillerFire_Init */
 struct DrawEffectParams_aura {
     float size;
     float charScale;  /* per-character scale; drops 0.15 a frame when ending */
@@ -137,7 +137,7 @@ struct DrawEffectParams_driftRing {
     float fadeStep;  /* taken off the alpha each frame */
     float spin;      /* added to rot.z each frame (+-0.02) */
     float squash;    /* |cos(spin)|; damps the velocity per axis */
-};  /* KartFx_DispatchLanding, KartFx_LandSmoke_Update */
+};  /* DrawEffect::DispatchLandingFx, KartFx_LandSmoke_Update */
 struct DrawEffectParams_swell {
     float base;
     float grow;  /* scale = base * grow; adds rate each frame */
@@ -176,7 +176,7 @@ struct DrawEffectParams_ray {
     float strength;   /* alpha factor, from the kart's exhaust growth */
     float t;          /* 0 to 1; speed, colour and fade follow it */
     float charScale;  /* per-character scale */
-};  /* KartFx_DispatchByTerrain, KartFx_DriftBlur_Update */
+};  /* DrawEffect::DispatchTerrainFx, KartFx_DriftBlur_Update */
 struct DrawEffectParams_charge {
     float scale;  /* pulse factor around 1 */
     float t;      /* phase of the current step */

@@ -62,6 +62,20 @@ void clCSPartsMsgWindow::Print(float x, float y, float scaleX, float scaleY, flo
     Draw2D_TextF1ScaledRGBA(obj, x * sx + px, y * sy + py, scaleX * sy, scaleY * sy, red, green, blue, alpha * fade, buf.c);
 }
 
+inline void clCSPartsMsgWindow::SetOffset(float offset) {
+    px2 = offset;
+    py2 = offset;
+    px = 0.0f;
+    py = 0.0f;
+}
+
+inline void clCSPartsMsgWindow::Scale(float sx2From, float sx2To, float sy2From, float sy2To, float from, float to, float k) {
+    sx2 = Lerp(sx2From, sx2To, k);
+    sy2 = Lerp(sy2From, sy2To, k);
+    sx = Lerp(from, to, k);
+    sy = Lerp(from, to, k);
+}
+
 /* Opens in 15 frames (to 1.1 times size by frame 10, then back to 1) and
  * shows the pedal prompt. On the pedal, button 0x2000 or after 180 frames
  * it flashes lamp 0 and closes in 15 frames, swelling for 5 and shrinking
@@ -70,92 +84,68 @@ void clCSPartsMsgWindow::Print(float x, float y, float scaleX, float scaleY, flo
 void clCSPartsMsgWindow::Update() {
     float k;
 
-    if (this->state == STATE_DONE) {
+    if (state == STATE_DONE) {
         return;
     }
-    this->t += 1.0f;
-    switch (this->state) {
+    t += 1.0f;
+    switch (state) {
     case STATE_OPEN:
-        if (this->t < 10.0f) {
-            k = 0.1f * this->t;
-            this->px2 = 20.0f * k;
-            this->py2 = 20.0f * k;
-            this->px = 0.0f;
-            this->py = 0.0f;
-            this->sx2 = Lerp(1.1f, 2.0f, k);
-            this->sy2 = Lerp(0.35f, 0.63f, k);
-            this->sx = Lerp(0.4f, 1.1f, k);
-            this->sy = Lerp(0.4f, 1.1f, k);
+        if (t < 10.0f) {
+            k = 0.1f * t;
+            SetOffset(20.0f * k);
+            Scale(1.1f, 2.0f, 0.35f, 0.63f, 0.4f, 1.1f, k);
         } else {
-            k = 0.2f * (this->t - 10.0f);
-            this->px2 = 20.0f - 20.0f * k;
-            this->py2 = 20.0f - 20.0f * k;
-            this->px = 0.0f;
-            this->py = 0.0f;
-            this->sx2 = Lerp(2.0f, 1.8f, k);
-            this->sy2 = Lerp(0.63f, 0.57f, k);
-            this->sx = Lerp(1.1f, 1.0f, k);
-            this->sy = Lerp(1.1f, 1.0f, k);
+            k = 0.2f * (t - 10.0f);
+            SetOffset(20.0f - 20.0f * k);
+            Scale(2.0f, 1.8f, 0.63f, 0.57f, 1.1f, 1.0f, k);
         }
-        this->fade = 1.0f;
-        if (this->t >= 15.0f) {
-            this->state = STATE_SHOWN;
-            this->t = 0.0f;
-            this->prompts->ShowPedalForMessage();
+        fade = 1.0f;
+        if (t >= 15.0f) {
+            state = STATE_SHOWN;
+            t = 0.0f;
+            prompts->ShowPedalForMessage();
         }
         break;
     case STATE_SHOWN:
-        this->px = 0.0f;
-        this->py = 0.0f;
-        this->px2 = 0.0f;
-        this->py2 = 0.0f;
-        this->sx2 = 1.8f;
-        this->sy2 = 0.57f;
-        this->sx = 1.0f;
-        this->sy = 1.0f;
-        this->fade = 1.0f;
-        if (this->t >= 180.0f || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
+        px = 0.0f;
+        py = 0.0f;
+        px2 = 0.0f;
+        py2 = 0.0f;
+        sx2 = 1.8f;
+        sy2 = 0.57f;
+        sx = 1.0f;
+        sy = 1.0f;
+        fade = 1.0f;
+        if (t >= 180.0f || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
             GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM)) {
-            this->state = STATE_CLOSE;
-            this->t = 0.0f;
-            this->prompts->ClosePedal();
+            state = STATE_CLOSE;
+            t = 0.0f;
+            prompts->ClosePedal();
             SetRumbleMode(0, RUMBLE_FLASH, 1);
         }
         break;
     case STATE_CLOSE:
-        if (this->t < 5.0f) {
-            k = 0.2f * this->t;
-            this->px2 = 20.0f * k;
-            this->py2 = 20.0f * k;
-            this->px = 0.0f;
-            this->py = 0.0f;
-            this->sx2 = Lerp(1.8f, 2.0f, k);
-            this->sy2 = Lerp(0.57f, 0.63f, k);
-            this->sx = Lerp(1.0f, 1.1f, k);
-            this->sy = Lerp(1.0f, 1.1f, k);
+        if (t < 5.0f) {
+            k = 0.2f * t;
+            SetOffset(20.0f * k);
+            Scale(1.8f, 2.0f, 0.57f, 0.63f, 1.0f, 1.1f, k);
         } else {
-            k = 0.1f * (this->t - 5.0f);
-            this->px2 = 20.0f - 20.0f * k;
-            this->py2 = 20.0f - 20.0f * k;
-            this->px = 0.0f;
-            this->py = 0.0f;
-            this->sx2 = Lerp(2.0f, 0.0f, k);
-            this->sy2 = Lerp(0.63f, 0.0f, k);
-            this->sx = Lerp(1.1f, 0.0f, k);
-            this->sy = Lerp(1.1f, 0.0f, k);
+            k = 0.1f * (t - 5.0f);
+            SetOffset(20.0f - 20.0f * k);
+            Scale(2.0f, 0.0f, 0.63f, 0.0f, 1.1f, 0.0f, k);
         }
-        this->fade = 1.0f - (1.0f / 15.0f) * this->t;
-        if (this->t >= 15.0f) {
-            this->state = STATE_DONE;
-            this->t = 0.0f;
-            this->finished = 1;
+        fade = 1.0f - (1.0f / 15.0f) * t;
+        if (t >= 15.0f) {
+            state = STATE_DONE;
+            t = 0.0f;
+            finished = 1;
         }
         break;
     }
-    this->px += 320.0f;
-    this->py += 262.0f;
-    this->px2 += 320.0f;
-    this->py2 += 262.0f;
+    px += 320.0f;
+    py += 262.0f;
+    px2 += 320.0f;
+    py2 += 262.0f;
 }
 
 void clCSPartsMsgWindow::Draw() {

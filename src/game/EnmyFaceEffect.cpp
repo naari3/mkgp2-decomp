@@ -1306,8 +1306,8 @@ void clEFacePoly::DrawPoly() {
  */
 static void ReportLoadErrors(int line) { OSReport("Can't Load File!! - EnmyFaceEffect.cpp,&d\n", line); }
 
-/* clEFacePoly::Trigger (0x8022BF2C): start the item reaction on the face
- * polygon and reset both models. Last in the source, first in the text. */
+/* Start the item reaction on the face polygon and reset both models. Last in
+ * the source, first in the text. */
 
 void clEFacePoly::Trigger(int item) {
     effect->Start(item);

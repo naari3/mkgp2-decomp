@@ -115,10 +115,10 @@ static ShellPileConfig sPile44 = { 72 /* it_l_03_m_block.dat */, "item_m_center_
 /* Defined below. */
 void Item_ShellPilePiece_Tick(ItemObject *self);
 
-/* Item_ShellPile_Spawn (0x800DF974): breaks a shell-type item (by its kind)
- * into its configured pieces (Item_ShellPilePiece_Tick). Each piece starts at
- * its rest pose in the item's (or a named joint's) matrix and is flung away
- * from the item's center. Not used in game mode 2. */
+/* Breaks a shell-type item (by its kind) into its configured pieces
+ * (Item_ShellPilePiece_Tick). Each piece starts at its rest pose in the
+ * item's (or a named joint's) matrix and is flung away from the item's
+ * center. Not used in game mode 2. */
 void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     float root[4][4];
     float m[4][4];
@@ -207,10 +207,10 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     }
 }
 
-/* Item_ShellPilePiece_Tick (0x800DF56C): one shell fragment from a shell pile.
- * The model (per item kind in the work area) shows only this piece's joint. The
- * piece is flung outward and tumbles while dropping, rides along with the
- * owning kart's motion, and fades out after 30 frames. */
+/* One shell fragment from a shell pile. The model (per item kind in the work
+ * area) shows only this piece's joint. The piece is flung outward and tumbles
+ * while dropping, rides along with the owning kart's motion, and fades out
+ * after 30 frames. */
 void Item_ShellPilePiece_Tick(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     float m[4][4];
@@ -254,7 +254,7 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
         w->u14.spin = Vec3_Magnitude(&self->velocity);
         w->u18.angle = Vec3_ToYaw(&self->velocity);
         Vec3_Scale(0.2f * Rand_RangeFloat(0.7f, 1.3f), &self->velocity, &self->velocity);
-        self->velocity.y = FAbs_FloatAsDouble(self->velocity.y);
+        self->velocity.y = Math_FAbs(self->velocity.y);
         w->timers[0] = 30;
         if (w->target != 0) {
             Mtx44_GetTranslation_RowMajor(&w->anchor, w->target->GetKartRootMtx());
@@ -268,7 +268,7 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
     self->velocity.y -= 0.01f * w->u14.spin;
     if (w->timers[0] == 0) {
         if (Item_FadeStep(self, 0.05f)) {
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
             return;
         }
     }

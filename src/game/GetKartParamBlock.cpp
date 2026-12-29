@@ -1,81 +1,81 @@
-/* GetKartParamBlock @ 0x80090FF0, 140 bytes, and its tables at .rodata
+/* GetKartParamBlock (0x80090FF0) and its tables at .rodata
  * 0x80317680..0x80317948: the parameter set of a kart, by character, cc class
  * and kart variant, or by an explicit cc variant. */
 #include "game/KartParamSets.h"
 
-static const KartParamSet *const sKartParams_Char00[3][3] = {
+static const KartParamSet *const sKartParams_Mario[3][3] = {
     { &kKartParams_Mario_50cc_Normal, &kKartParams_Mario_50cc_Original, &kKartParams_Mario_50cc_Enhanced },
     { &kKartParams_Mario_100cc_Normal, &kKartParams_Mario_100cc_Original, &kKartParams_Mario_100cc_Enhanced },
     { &kKartParams_Mario_150cc_Normal, &kKartParams_Mario_150cc_Original, &kKartParams_Mario_150cc_Enhanced },
 };
 
-static const KartParamSet *const sKartParams_Char01[3][3] = {
+static const KartParamSet *const sKartParams_Luigi[3][3] = {
     { &kKartParams_Luigi_50cc_Normal, &kKartParams_Luigi_50cc_Original, &kKartParams_Luigi_50cc_Enhanced },
     { &kKartParams_Luigi_100cc_Normal, &kKartParams_Luigi_100cc_Original, &kKartParams_Luigi_100cc_Enhanced },
     { &kKartParams_Luigi_150cc_Normal, &kKartParams_Luigi_150cc_Original, &kKartParams_Luigi_150cc_Enhanced },
 };
 
-static const KartParamSet *const sKartParams_Char02[3][3] = {
+static const KartParamSet *const sKartParams_Wario[3][3] = {
     { &kKartParams_Wario_50cc_Normal, &kKartParams_Wario_50cc_Original, &kKartParams_Wario_50cc_Enhanced },
     { &kKartParams_Wario_100cc_Normal, &kKartParams_Wario_100cc_Original, &kKartParams_Wario_100cc_Enhanced },
     { &kKartParams_Wario_150cc_Normal, &kKartParams_Wario_150cc_Original, &kKartParams_Wario_150cc_Enhanced },
 };
 
-static const KartParamSet *const sKartParams_Char03[3][3] = {
+static const KartParamSet *const sKartParams_Peach[3][3] = {
     { &kKartParams_Peach_50cc_Normal, &kKartParams_Peach_50cc_Original, &kKartParams_Peach_50cc_Enhanced },
     { &kKartParams_Peach_100cc_Normal, &kKartParams_Peach_100cc_Original, &kKartParams_Peach_100cc_Enhanced },
     { &kKartParams_Peach_150cc_Normal, &kKartParams_Peach_150cc_Original, &kKartParams_Peach_150cc_Enhanced },
 };
 
-static const KartParamSet *const sKartParams_Char04[3][3] = {
+static const KartParamSet *const sKartParams_Koopa[3][3] = {
     { &kKartParams_Koopa_50cc_Normal, &kKartParams_Koopa_50cc_Original, &kKartParams_Koopa_50cc_Enhanced },
     { &kKartParams_Koopa_100cc_Normal, &kKartParams_Koopa_100cc_Original, &kKartParams_Koopa_100cc_Enhanced },
     { &kKartParams_Koopa_150cc_Normal, &kKartParams_Koopa_150cc_Original, &kKartParams_Koopa_150cc_Enhanced },
 };
 
-static const KartParamSet *const sKartParams_Char05[3][3] = {
+static const KartParamSet *const sKartParams_Kinopio[3][3] = {
     { &kKartParams_Kinopio_50cc_Normal, &kKartParams_Kinopio_50cc_Original, &kKartParams_Kinopio_50cc_Enhanced },
     { &kKartParams_Kinopio_100cc_Normal, &kKartParams_Kinopio_100cc_Original, &kKartParams_Kinopio_100cc_Enhanced },
     { &kKartParams_Kinopio_150cc_Normal, &kKartParams_Kinopio_150cc_Original, &kKartParams_Kinopio_150cc_Enhanced },
 };
 
-static const KartParamSet *const sKartParams_Char06[3][3] = {
+static const KartParamSet *const sKartParams_Donkey[3][3] = {
     { &kKartParams_Donkey_50cc_Normal, &kKartParams_Donkey_50cc_Original, &kKartParams_Donkey_50cc_Enhanced },
     { &kKartParams_Donkey_100cc_Normal, &kKartParams_Donkey_100cc_Original, &kKartParams_Donkey_100cc_Enhanced },
     { &kKartParams_Donkey_150cc_Normal, &kKartParams_Donkey_150cc_Original, &kKartParams_Donkey_150cc_Enhanced },
 };
 
-static const KartParamSet *const sKartParams_Char07[3][3] = {
+static const KartParamSet *const sKartParams_Yoshi[3][3] = {
     { &kKartParams_Yoshi_50cc_Normal, &kKartParams_Yoshi_50cc_Original, &kKartParams_Yoshi_50cc_Enhanced },
     { &kKartParams_Yoshi_100cc_Normal, &kKartParams_Yoshi_100cc_Original, &kKartParams_Yoshi_100cc_Enhanced },
     { &kKartParams_Yoshi_150cc_Normal, &kKartParams_Yoshi_150cc_Original, &kKartParams_Yoshi_150cc_Enhanced },
 };
 
-static const KartParamSet *const sKartParams_Char08[3][3] = {
+static const KartParamSet *const sKartParams_PacMan[3][3] = {
     { &kKartParams_PacMan_50cc_Normal, &kKartParams_PacMan_50cc_Original, &kKartParams_PacMan_50cc_Enhanced },
     { &kKartParams_PacMan_100cc_Normal, &kKartParams_PacMan_100cc_Original, &kKartParams_PacMan_100cc_Enhanced },
     { &kKartParams_PacMan_150cc_Normal, &kKartParams_PacMan_150cc_Original, &kKartParams_PacMan_150cc_Enhanced },
 };
 
-static const KartParamSet *const sKartParams_Char09[3][3] = {
+static const KartParamSet *const sKartParams_MsPacman[3][3] = {
     { &kKartParams_MsPacman_50cc_Normal, &kKartParams_MsPacman_50cc_Original, &kKartParams_MsPacman_50cc_Enhanced },
     { &kKartParams_MsPacman_100cc_Normal, &kKartParams_MsPacman_100cc_Original, &kKartParams_MsPacman_100cc_Enhanced },
     { &kKartParams_MsPacman_150cc_Normal, &kKartParams_MsPacman_150cc_Original, &kKartParams_MsPacman_150cc_Enhanced },
 };
 
-static const KartParamSet *const sKartParams_Char10[3][3] = {
+static const KartParamSet *const sKartParams_Monster[3][3] = {
     { &kKartParams_Monster_50cc_Normal, &kKartParams_Monster_50cc_Original, &kKartParams_Monster_50cc_Enhanced },
     { &kKartParams_Monster_100cc_Normal, &kKartParams_Monster_100cc_Original, &kKartParams_Monster_100cc_Enhanced },
     { &kKartParams_Monster_150cc_Normal, &kKartParams_Monster_150cc_Original, &kKartParams_Monster_150cc_Enhanced },
 };
 
-static const KartParamSet *const sKartParams_Char11[3][3] = {
+static const KartParamSet *const sKartParams_Waluigi[3][3] = {
     { &kKartParams_Waluigi_50cc_Normal, &kKartParams_Waluigi_50cc_Original, &kKartParams_Waluigi_50cc_Enhanced },
     { &kKartParams_Waluigi_100cc_Normal, &kKartParams_Waluigi_100cc_Original, &kKartParams_Waluigi_100cc_Enhanced },
     { &kKartParams_Waluigi_150cc_Normal, &kKartParams_Waluigi_150cc_Original, &kKartParams_Waluigi_150cc_Enhanced },
 };
 
-static const KartParamSet *const sKartParams_Char12[3][3] = {
+static const KartParamSet *const sKartParams_Mametch[3][3] = {
     { &kKartParams_Mametch_50cc_Normal, &kKartParams_Mametch_50cc_Original, &kKartParams_Mametch_50cc_Enhanced },
     { &kKartParams_Mametch_100cc_Normal, &kKartParams_Mametch_100cc_Original, &kKartParams_Mametch_100cc_Enhanced },
     { &kKartParams_Mametch_150cc_Normal, &kKartParams_Mametch_150cc_Original, &kKartParams_Mametch_150cc_Enhanced },
@@ -83,9 +83,9 @@ static const KartParamSet *const sKartParams_Char12[3][3] = {
 
 /* [character][cc class][kart variant] */
 static const KartParamSet *const (*const g_kartParamPtrTable[13])[3] = {
-    sKartParams_Char00, sKartParams_Char01, sKartParams_Char02, sKartParams_Char03, sKartParams_Char04,
-    sKartParams_Char05, sKartParams_Char06, sKartParams_Char07, sKartParams_Char08, sKartParams_Char09,
-    sKartParams_Char10, sKartParams_Char11, sKartParams_Char12,
+    sKartParams_Mario, sKartParams_Luigi, sKartParams_Wario, sKartParams_Peach, sKartParams_Koopa,
+    sKartParams_Kinopio, sKartParams_Donkey, sKartParams_Yoshi, sKartParams_PacMan, sKartParams_MsPacman,
+    sKartParams_Monster, sKartParams_Waluigi, sKartParams_Mametch,
 };
 
 /* [cc variant][cc class]; rows 8..15 are not set */

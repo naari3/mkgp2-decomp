@@ -5,6 +5,7 @@
  * clEnemyFace's, which one file would have shared. Split from clEnemyFace.cpp
  * 12-22. Built with -inline deferred: the definitions are in the reverse of
  * their .text order. */
+#include "game/types/Vec2.h"
 #include "game/TireSprite.h"
 #include "game/types/clEnemyFace.h"
 #include "game/types/clDrawManager.h"
@@ -18,7 +19,7 @@ static const int sTireSpriteResources[2] = { 7661, 7667 };
 GXTexObj *g_tireSpriteTextures[2] = { 0, 0 };
 TEXPalette *g_tireSpritePalettes[2] = { 0, 0 };
 GXTlutObj *g_tireSpriteTluts[2] = { 0, 0 };
-extern const float kEnemyFaceUVs[8] = {0.0f, 0.01f, 0.5f, 0.01f, 0.5f, 0.24f, 0.0f, 0.24f};
+extern const Vec2 kEnemyFaceUVs[4] = {{0.0f, 0.01f}, {0.5f, 0.01f}, {0.5f, 0.24f}, {0.0f, 0.24f}};
 
 /* Loads the two textures of the sprite (picture and alpha mask); stops at
  * the first one already loaded or missing. */
@@ -131,16 +132,16 @@ static void TirePosition(float x, float y, float z) {
 }
 
 inline void TireSprite::DrawVertices(unsigned int color, float u, float v) {
-    const float *uv = kEnemyFaceUVs;
+    const Vec2 *uv = kEnemyFaceUVs;
     for (int i = 0; i < 4; ++i) {
         TirePosition(vx[i], vy[i], vz[i]);
         GXFIFO.u32 = color;
         /* Both texture stages get the same coordinates. Written straight to
          * the FIFO: through a helper or a local the sums change registers. */
-        GXFIFO.f32 = u + uv[i * 2];
-        GXFIFO.f32 = v + uv[i * 2 + 1];
-        GXFIFO.f32 = u + uv[i * 2];
-        GXFIFO.f32 = v + uv[i * 2 + 1];
+        GXFIFO.f32 = u + uv[i].x;
+        GXFIFO.f32 = v + uv[i].y;
+        GXFIFO.f32 = u + uv[i].x;
+        GXFIFO.f32 = v + uv[i].y;
     }
 }
 

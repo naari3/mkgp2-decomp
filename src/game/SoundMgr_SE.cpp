@@ -21,7 +21,7 @@ int SoundMgr_FindFreeSEChannel(unsigned int id) {
     return -1;
 }
 
-/* SoundMgr_PlaySE_Positional @ 0x800DFD28: start a sound effect and set its
+/* Start a sound effect and set its
  * volume and pan from a world position.
  *
  * The position is moved into camera space with the active camera's 4x4

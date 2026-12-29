@@ -13,32 +13,20 @@ extern "C" {
 ItemDisplay *g_pItemDisplay;
 }
 
+inline ItemDisplay::ItemDisplay() : sprite(0), state(STATE_IDLE), styleId(4), currentItemId(0), pendingItemId(-1) {}
+
+inline ItemDisplay::~ItemDisplay() {
+    if (sprite) delete sprite;
+}
+
 extern "C" ItemDisplay *ItemDisplay_GetOrCreate(void) {
-    if (g_pItemDisplay == 0) {
-        ItemDisplay *self = new ItemDisplay;
-        if (self != 0) {
-            self->sprite = 0;
-            self->state = ItemDisplay::STATE_IDLE;
-            self->styleId = 4;
-            self->currentItemId = 0;
-            self->pendingItemId = -1;
-        }
-        g_pItemDisplay = self;
-    }
+    if (g_pItemDisplay == 0) g_pItemDisplay = new ItemDisplay;
     return g_pItemDisplay;
 }
 
-/* The local must be declared inside the outer `if`: then the global is
- * loaded straight into r31 (see the deleting-destructor `if (self)` idiom). */
 extern "C" void ItemDisplay_Destroy(void) {
     if (g_pItemDisplay) {
-        ItemDisplay *self = g_pItemDisplay;
-        if (self) {
-            if (self->sprite) {
-                delete self->sprite;
-            }
-            delete self;
-        }
+        delete g_pItemDisplay;
         g_pItemDisplay = 0;
     }
 }

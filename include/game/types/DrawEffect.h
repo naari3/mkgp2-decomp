@@ -10,6 +10,8 @@ struct AnimState;
 struct ItemObject;
 struct DebrisResponder;
 struct BurstParticle;
+struct KartFxState;
+struct ItemEffectBus;
 
 /* An effect: one entry of the DrawEffect pool (0x200 entries of 0x1CC
  * bytes at g_drawEffectSlots, DrawEffectPool.h). The callback runs once a
@@ -102,6 +104,37 @@ struct DrawEffect {
     int GetDoneFlag();
     void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const DustCurve *curve, const Vec *globalPosition);
     void PlaceAtNozzle(ItemObject *self);
+    /* Members from free functions (tools/helpers/to_member.py). */
+    void GlowTrail_SetVariantAndColor(unsigned char variant, float x, float y, float z);
+    void GlowTrail_FollowItem(Vec position, float scale, float intensity);
+    void SparkSpray_PlaceChildren(Vec position, float scale, float alpha);
+    void OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha);
+    void RainOrSnow_FollowItem(Vec position, float scale, float alpha);
+    void ThunderUp_FollowItem(Vec pos, float scale, float alpha);
+    void TipSparkPair_FollowItem(Vec position, float scale, float alpha);
+    void SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha);
+    void Kakukaku_FollowItem(Vec pos, float scale, float alpha);
+    void ChainBuildMatrix(float m[4][4]);
+    void ChainUpdateEnds();
+    void ChainLink(DrawEffect *prev);
+    void DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active);
+    void DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int active);
+    void DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int active);
+    void DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int active);
+    void DispatchStateBitFx(KartFxState *fx, ItemEffectBus *bus, int active);
+    void BossGaraga_FollowItem(float matrix[4][4], float phase);
+    void DengekiStickGlow_FollowItem(float (*mtx)[4], float alpha);
+    void FlameTip_FollowItem(float (*mtx)[4]);
+    void GuruSwirl_FollowItem(Vec position, float scale, float alpha);
+    void HeartCompound_PlaceChildren(float (*source)[4], float angle, float scale, float opacity);
+    void KillerFire_FollowItem(float (*matrix)[4]);
+    void Kyuusyuu_FollowItem(Vec position, float scale, float alpha);
+    void MagnetRing_FollowItem(float itemMtx[3][4], float alpha);
+    void MutekiRings_FollowItem(Vec position, float scale, float alpha);
+    void RefreshStandby_FollowItem(Vec position, float scale, float alpha);
+    void ShieldSphere_FollowItem(Vec position, float scale, float alpha);
+    void UsoAlarmLights_FollowItem(float matrix[4][4], float alpha);
+    void WaraiLine_FollowItem(Vec pos, unsigned char visible, float scale, float alpha);
 };
 
 /* The first two values of DrawEffect::state (and step): the first case of an

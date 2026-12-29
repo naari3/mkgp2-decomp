@@ -24,6 +24,43 @@ struct SpeedCurve {
     float LookupFromSpeed(float t);
 
     void UpdateSpeedCap(float v);
+
+    /* The speed (m/s) at the table's maximum progress. */
+    float TopSpeed() const
+    {
+        float speed = 0.0f;
+        for (int i = 0; i < Table().count; i++) {
+            if (fabsf(Table().pts[i].key - Table().maxProgress) < 1.0f) {
+                speed = Table().pts[i].speed;
+                break;
+            }
+        }
+        return speed;
+    }
+    /* The same, at most 200 km/h while clamped. */
+    float ClampedTopSpeed() const
+    {
+        float speed = TopSpeed();
+        if (clamp == 1) {
+            if (speed >= 55.555557f) {
+                speed = 55.555557f;
+            }
+        }
+        return speed;
+    }
+    /* Moves the kart along the table, not past its end. */
+    void SetProgress(float p)
+    {
+        /* Table() here changes four words in KartMovement::SetTravelProgress. */
+        if (p > speedTable[speedClass].maxProgress) {
+            p = speedTable[speedClass].maxProgress;
+        }
+        progress = p;
+    }
+    /* The table in use. */
+    const SpeedTable &Table() const { return speedTable[speedClass]; }
+    /* How far the kart is along the table, 0 to 1. */
+    float ProgressRatio() const { return progress / speedTable[speedClass].maxProgress; }
 };
 
 #endif /* GAME_TYPES_SPEEDCURVE_H */

@@ -74,135 +74,135 @@ clCSResultGP::~clCSResultGP() {
  * name. The rank parts (clCSPartsResultRank) and the goal logo are updated
  * after. */
 void clCSResultGP::Update() {
-    if (this->goal != 0 && this->goal->finishState >= 2) {
-        this->goal->Finish();
-        this->goal = 0;
+    if (goal != 0 && goal->finishState >= 2) {
+        goal->Finish();
+        goal = 0;
     }
-    if (this->on) {
+    if (on) {
         for (int i = 0; i < 6; i++) {
             RankSlot *slot = RankSlot_GetByIndex(i);
-            if (slot->character >= 0 && this->e[i].phase == clCSResultGPEntry::PHASE_NONE) {
-                this->e[i].phase = clCSResultGPEntry::PHASE_WAIT;
-                this->e[i].obj = new clCSKartModel(slot->character, 1);
+            if (slot->character >= 0 && e[i].phase == clCSResultGPEntry::PHASE_NONE) {
+                e[i].phase = clCSResultGPEntry::PHASE_WAIT;
+                e[i].obj = new clCSKartModel(slot->character, 1);
                 if (slot->localPlayer) {
-                    this->e[i].obj->SetScale(0.014f, 0.014f, 0.014f);
-                    this->e[i].obj->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
-                    this->highlight = i;
+                    e[i].obj->SetScale(0.014f, 0.014f, 0.014f);
+                    e[i].obj->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
+                    highlight = i;
                 } else {
-                    this->e[i].obj->SetScale(0.007f, 0.007f, 0.007f);
-                    this->e[i].obj->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
+                    e[i].obj->SetScale(0.007f, 0.007f, 0.007f);
+                    e[i].obj->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
                 }
             }
         }
-        if (this->t > 300.0f) {
+        if (t > 300.0f) {
             for (int i = 0; i < 6; i++) {
                 float x;
                 float y;
                 float sy;
                 float sx;
-                if (this->e[i].phase == clCSResultGPEntry::PHASE_NONE) {
+                if (e[i].phase == clCSResultGPEntry::PHASE_NONE) {
                     continue;
                 }
                 RankSlot *slot = RankSlot_GetByIndex(i);
                 float off = 0.0f;
-                if (i < this->highlight) {
+                if (i < highlight) {
                     off = -25.0f;
                 }
-                if (i > this->highlight) {
+                if (i > highlight) {
                     off = 25.0f;
                 }
-                switch (this->e[i].phase) {
+                switch (e[i].phase) {
                 case clCSResultGPEntry::PHASE_WAIT:
                     if (i == 0) {
-                        this->e[i].phase++;
-                        this->e[i].t = 0.0f;
-                    } else if (this->e[i - 1].phase == clCSResultGPEntry::PHASE_DRIVE_IN) {
-                        if (-18.0f * this->e[i - 1].t + 718.0f < 510.0f) {
-                            this->e[i].phase++;
-                            this->e[i].t = 0.0f;
+                        e[i].phase++;
+                        e[i].t = 0.0f;
+                    } else if (e[i - 1].phase == clCSResultGPEntry::PHASE_DRIVE_IN) {
+                        if (-18.0f * e[i - 1].t + 718.0f < 510.0f) {
+                            e[i].phase++;
+                            e[i].t = 0.0f;
                         }
-                    } else if (this->e[i - 1].phase > clCSResultGPEntry::PHASE_DRIVE_IN) {
-                        this->e[i].phase++;
-                        this->e[i].t = 0.0f;
+                    } else if (e[i - 1].phase > clCSResultGPEntry::PHASE_DRIVE_IN) {
+                        e[i].phase++;
+                        e[i].t = 0.0f;
                     }
                     x = 718.0f;
                     y = 350.0f;
                     break;
                 case clCSResultGPEntry::PHASE_DRIVE_IN:
-                    this->e[i].t += 1.0f;
-                    x = -18.0f * this->e[i].t + 718.0f;
-                    y = 350.0f + LUT_Sin12Bit(45.0f * this->e[i].t);
+                    e[i].t += 1.0f;
+                    x = -18.0f * e[i].t + 718.0f;
+                    y = 350.0f + LUT_Sin12Bit(45.0f * e[i].t);
                     sy = 0.0f;
                     sx = -1.570796f;
                     if (x < off + g_resultGPSlotX[i]) {
                         x = off + g_resultGPSlotX[i];
-                        this->e[i].phase++;
-                        this->e[i].t = 0.0f;
+                        e[i].phase++;
+                        e[i].t = 0.0f;
                     }
                     break;
                 case clCSResultGPEntry::PHASE_RANK: {
                     float s;
-                    this->e[i].t += 1.0f;
+                    e[i].t += 1.0f;
                     x = off + g_resultGPSlotX[i];
                     y = 350.0f;
-                    sy = 0.1f * (0.17453292f * this->e[i].t);
-                    sx = 1.4311696f * (this->e[i].t / 10.0f) + -1.570796f;
-                    if (this->e[i].t <= 8.0f) {
-                        s = 1.5f * LUT_Sin12Bit(11.25f * this->e[i].t);
+                    sy = 0.1f * (0.17453292f * e[i].t);
+                    sx = 1.4311696f * (e[i].t / 10.0f) + -1.570796f;
+                    if (e[i].t <= 8.0f) {
+                        s = 1.5f * LUT_Sin12Bit(11.25f * e[i].t);
                     } else {
-                        s = 0.5f * LUT_CosineDeg(45.0f * (this->e[i].t - 8.0f)) + 1.0f;
+                        s = 0.5f * LUT_CosineDeg(45.0f * (e[i].t - 8.0f)) + 1.0f;
                     }
-                    Draw2D_SpriteScaled(this->layer + 1, -20.0f + x, 380.0f, s, s, i + 0x96B, 0);
-                    if (this->e[i].t >= 10.0f) {
-                        this->e[i].phase++;
-                        this->e[i].t = 0.0f;
+                    Draw2D_SpriteScaled(layer + 1, -20.0f + x, 380.0f, s, s, i + 0x96B, 0);
+                    if (e[i].t >= 10.0f) {
+                        e[i].phase++;
+                        e[i].t = 0.0f;
                         if (i == 0) {
-                            this->e[i].obj->PlayWinAnim();
+                            e[i].obj->PlayWinAnim();
                         } else {
-                            this->e[i].obj->PlayPlacedAnim();
+                            e[i].obj->PlayPlacedAnim();
                         }
                     }
                     break;
                 }
                 case clCSResultGPEntry::PHASE_STAND: {
-                    this->e[i].t += 1.0f;
+                    e[i].t += 1.0f;
                     y = 350.0f;
                     x = off + g_resultGPSlotX[i];
                     sy = 0.17453292f;
                     sx = -0.13962634f;
                     if (slot->icon >= 0) {
                         float ix = 10.0f + x;
-                        Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f * g_faceIconScaleX,
+                        Draw2D_SpriteScaled(layer + 1, ix, 370.0f, 0.75f * g_faceIconScaleX,
                                             0.75f * g_faceIconScaleY, slot->icon + 0x2B00, 0);
-                        Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f, 0.75f,
+                        Draw2D_SpriteScaled(layer + 1, ix, 370.0f, 0.75f, 0.75f,
                                             FaceEffect_GetNameRes(slot->slot, slot->character, 0), 0);
                     }
-                    Draw2D_WTextF0(this->layer + 1, -30.0f + x, 408.0f, slot->name);
+                    Draw2D_WTextF0(layer + 1, -30.0f + x, 408.0f, slot->name);
                     float nx = -20.0f + x;
-                    Draw2D_Sprite(this->layer + 1, nx, 380.0f, i + 0x96B, 0);
+                    Draw2D_Sprite(layer + 1, nx, 380.0f, i + 0x96B, 0);
                     if (slot->localPlayer) {
-                        Draw2D_SpriteRGBA(this->layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f,
-                                          0.8f * LUT_Sin12Bit(2.0f * this->e[i].t), i + 0x96B, 2);
+                        Draw2D_SpriteRGBA(layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f,
+                                          0.8f * LUT_Sin12Bit(2.0f * e[i].t), i + 0x96B, 2);
                     }
-                    if (this->e[i].t >= 90.0f) {
-                        this->e[i].t = 0.0f;
+                    if (e[i].t >= 90.0f) {
+                        e[i].t = 0.0f;
                     }
                     break;
                 }
                 }
-                this->e[i].obj->SetViewOffset(x, y);
-                this->e[i].obj->SetRotationY(sx);
-                this->e[i].obj->SetRotationX(sy);
-                this->e[i].obj->Animate();
+                e[i].obj->SetViewOffset(x, y);
+                e[i].obj->SetRotationY(sx);
+                e[i].obj->SetRotationX(sy);
+                e[i].obj->Animate();
             }
         }
     }
-    this->rank->Update();
-    this->rank->Draw();
-    if (this->goal != 0 && this->goal->CanUpdate()) {
-        this->goal->Update();
+    rank->Update();
+    rank->Draw();
+    if (goal != 0 && goal->CanUpdate()) {
+        goal->Update();
     }
-    this->t += 1.0f;
+    t += 1.0f;
 }
 
 void clCSResultGP::Draw() {
@@ -214,10 +214,10 @@ void clCSResultGP::Draw() {
 }
 
 void clCSResultGP::DrawModels() {
-    if (this->on) {
+    if (on) {
         for (int i = 0; i < 6; i++) {
-            if (this->e[i].phase > clCSResultGPEntry::PHASE_WAIT) {
-                this->e[i].obj->Draw();
+            if (e[i].phase > clCSResultGPEntry::PHASE_WAIT) {
+                e[i].obj->Draw();
             }
         }
     }

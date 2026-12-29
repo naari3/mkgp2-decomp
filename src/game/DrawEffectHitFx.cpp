@@ -27,9 +27,8 @@ void Effect_SparkPlain_Update(DrawEffect *self);
 void Effect_StarBurst_Update(DrawEffect *self);
 
 /* A trail of sixteen glows that follow one another: by variant
- * maruboke_g.dat (0x8A), eff_tip_aura_w.dat (0x89), spark_mario.dat (0x57)
- * or spark_luigi.dat (0x58). */
-
+ * FXMODEL_MARUBOKE_G, FXMODEL_TIP_AURA_W, FXMODEL_SPARK_MARIO or
+ * FXMODEL_SPARK_LUIGI. */
 void Effect_GlowTrail_Update(DrawEffect *self) {
     int i;
     int shift;
@@ -139,31 +138,31 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
 }
 
 /* Sets the trail's variant and colour (Item_KartPart, after spawning it). */
-extern "C" void Effect_GlowTrail_SetVariantAndColor(DrawEffect *self, unsigned char variant, float x, float y, float z)
+void DrawEffect::GlowTrail_SetVariantAndColor(unsigned char variant, float x, float y, float z)
 {
-    if (self != 0) {
-        self->variant = variant;
-        Vec3_Set(&self->slot.color, x, y, z);
+    if (this != 0) {
+        this->variant = variant;
+        Vec3_Set(&slot.color, x, y, z);
     }
 }
 
 /* Called by Item_KartPart each frame: places the trail and sets its size
  * and opacity; hidden at zero opacity. */
-extern "C" void Effect_GlowTrail_FollowItem(DrawEffect *effect, Vec position, float scale, float intensity) {
-    if (effect != 0) {
-        Vec3_Copy(&effect->pos, &position);
-        effect->scale = scale;
-        effect->slot.alpha = intensity;
+void DrawEffect::GlowTrail_FollowItem(Vec position, float scale, float intensity) {
+    if (this != 0) {
+        Vec3_Copy(&pos, &position);
+        this->scale = scale;
+        slot.alpha = intensity;
         if (0.0f < intensity) {
-            effect->slot.visible = 1;
+            slot.visible = 1;
         } else {
-            effect->slot.visible = 0;
+            slot.visible = 0;
         }
     }
 }
 
 /* A spray of sparks that the owner places with
- * Effect_SparkSpray_PlaceChildren: keeps spawning plain sparks or star
+ * DrawEffect::SparkSpray_PlaceChildren: keeps spawning plain sparks or star
  * bursts (by variant) into free child slots until finished. */
 void Effect_SparkSprayCompound_Update(DrawEffect *self) {
     int freeIndex;
@@ -218,13 +217,13 @@ void Effect_SparkSprayCompound_Update(DrawEffect *self) {
 }
 
 /* Moves the spray to position with scale and alpha. */
-void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float scale, float alpha) {
-    if (effect) {
+void DrawEffect::SparkSpray_PlaceChildren(Vec position, float scale, float alpha) {
+    if (this) {
         DrawEffect *child;
-        Vec3_Copy(&effect->pos, &position);
-        effect->scale = scale;
-        DrawEffectWork *group = &effect->work;
-        effect->slot.alpha = alpha;
+        Vec3_Copy(&pos, &position);
+        this->scale = scale;
+        DrawEffectWork *group = &work;
+        slot.alpha = alpha;
         {
             for (int i = 0; i < 8; ++i) {
                 child = group->children[i];
@@ -233,8 +232,7 @@ void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float sca
                     Vec3_Scale(scale, &offset, &child->work.offset);
                     Vec3_Add_DestFirst(&child->pos, &position, &offset);
                     child->pos.y += child->work.twinkle.yOffset;
-                    child->slot.SetPositionFromVec(child->pos);
-                    DrawEffect_UpdateSlotRotScale(child);
+                    DrawEffect_PlaceSlot(child);
                     child->slot.alpha = alpha;
                     if (!group->children[i]->finished) {
                         child->slot.visible = 1;
@@ -286,7 +284,7 @@ void Effect_StarBurst_Update(DrawEffect *self) {
         self->rot.z = Angle_Wrap(0.034906577f + self->rot.z);
         self->scale =
             self->work.pulse.size *
-            (1.0f - FAbs_FloatAsDouble(sinf(0.017453289f * (180.0f * self->work.pulse.t + 90.0f))));
+            (1.0f - Math_FAbs(sinf(0.017453289f * (180.0f * self->work.pulse.t + 90.0f))));
         self->work.pulse.t += 0.033333335f;
         if (1.0f < self->work.pulse.t) {
             self->slot.visible = 0;
@@ -507,8 +505,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         self->slot.alpha = 0.2f * self->work.piece.alpha;
         break;
     }
-    self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_UpdateSlotRotScale(self);
+    DrawEffect_PlaceSlot(self);
     ItemObject_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
@@ -588,7 +585,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     self->vel.x *= 0.99f;
     self->vel.z *= 0.99f;
     self->rot.z = Angle_Wrap(self->rot.z + self->work.hitBurst.spin);
-    if (FAbs_FloatAsDouble(self->work.hitBurst.stretch) < 0.01f) {
+    if (Math_FAbs(self->work.hitBurst.stretch) < 0.01f) {
         self->work.hitBurst.stretch = 0.0f;
     } else if (self->work.hitBurst.stretch < 0.0f) {
         self->work.hitBurst.stretch += 0.01f;
@@ -603,7 +600,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         Vec3_Copy(&self->work.offset, &translation);
     }
     if (self->work.item) {
-        if (Item_AdvanceTrackedHomingState(self->work.item, &self->work.offset,
+        if (self->work.item->AdvanceTrackedHomingState(&self->work.offset,
                                            self->work.hitBurst.homing) == 1) {
             self->work.timers[0] = 0;
         }

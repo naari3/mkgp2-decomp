@@ -9,6 +9,7 @@
  * clEName3D's (0x802300C8) is defined last.
  */
 
+#include "game/types/Vec2.h"
 #include "game/types/RaceContextSlot.h"
 #include "libc/wchar.h"
 #include "game/types/size_t.h"
@@ -26,10 +27,6 @@
 #include "game/clGame.h"
 #include "game/TextRenderer_Draw.h"
 
-extern "C" {
-/* MSL <wchar.h>, which game units do not see. */
-}
-
 static const char *kNamesJ[13] = {
     "マリオ", "ルイージ", "ワリオ", "ピーチ", "クッパ", "キノピオ", "ドンキー",
     "ヨッシー", "パックマン", "ミズパック", "アカベイ", "ワルイージ", "まめっち",
@@ -40,14 +37,12 @@ static const char *kNamesE[13] = {
     "ＹＯＳＨＩ", "ＰＡＣ", "Ｍｓ．Ｐ", "ＲＥＤ", "ＷＡＬＵ", "ＭＡＭＥ",
 };
 
-static const float kOffsetX[4] = {7.0f, 0.0f, 14.0f, 0.0f};
+static const Vec2 kOffset[2] = {{7.0f, 0.0f}, {14.0f, 0.0f}};
 
-/*
- * clENo3D (0x80230400..0x80230644): the player-number badge drawn next to a
- * rival's face icon in network battle mode.
- */
 static const float kBadgeOffsetX[2] = {-35.0f, -51.0f};
 
+/* clENo3D (0x80230400..0x80230644): the player-number badge drawn next to a
+ * rival's face icon in network battle mode. */
 clENo3D::clENo3D(KartDriver *k, int p) {
     kart = k;
     pos.Set(0.0f, 0.0f, 0.0f);
@@ -166,7 +161,7 @@ void clEName3D::Draw() {
         hidden = 1;
     }
     if (hidden != 1 && !(scale < 0.5f)) {
-        float px = s * kOffsetX[big * 2] + pos.x;
+        float px = s * kOffset[big].x + pos.x;
         s *= 0.875f;
         tex->SetPosZ(px, pos.y, pos.z);
         tex->SetScale(s, s);

@@ -773,6 +773,17 @@ int MiyazakiConsole_OnNumberMenu(int msg, void *, int id, int, unsigned int valu
     return 0;
 }
 
+static void DeleteViewerModel(void) {
+    if (g_miyazakiViewerModel != 0) {
+        delete g_miyazakiViewerModel;
+        g_miyazakiViewerModel = 0;
+    }
+    if (g_miyazakiViewerDrawId >= 0) {
+        SceneLights_RemoveByOwner(g_miyazakiViewerDrawId);
+        g_miyazakiViewerDrawId = -1;
+    }
+}
+
 void MiyazakiConsole_LoadCamera(const char *name) {
     GXDrawDone();
     while (g_miyazakiPathCurrent != 0) {
@@ -783,14 +794,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
         g_miyazakiViewerCamera = 0;
     }
     SetCourseScene3D(0);
-    if (g_miyazakiViewerModel != 0) {
-        delete g_miyazakiViewerModel;
-        g_miyazakiViewerModel = 0;
-    }
-    if (g_miyazakiViewerDrawId >= 0) {
-        SceneLights_RemoveByOwner(g_miyazakiViewerDrawId);
-        g_miyazakiViewerDrawId = -1;
-    }
+    DeleteViewerModel();
     if (name == 0) {
         return;
     }
@@ -915,6 +919,12 @@ static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char le
     }
 }
 
+static void ScaledViewDir(Vec *delta, float amount) {
+    delta->x = g_miyazakiViewerDir.x * amount;
+    delta->y = g_miyazakiViewerDir.y * amount;
+    delta->z = g_miyazakiViewerDir.z * amount;
+}
+
 void MapDebug_UpdateEdit() {
     if (g_miyazakiViewerCamera == 0 || g_miyazakiViewerModel == 0) return;
     unsigned char right = 0;
@@ -935,9 +945,7 @@ void MapDebug_UpdateEdit() {
         float amount = input->GetAccelerator();
         if (amount > 0.2f) {
             Vec delta;
-            delta.x = g_miyazakiViewerDir.x * amount;
-            delta.y = g_miyazakiViewerDir.y * amount;
-            delta.z = g_miyazakiViewerDir.z * amount;
+            ScaledViewDir(&delta, amount);
             g_miyazakiViewerEye.x += 20.0f * delta.x;
             g_miyazakiViewerEye.y += 20.0f * delta.y;
             g_miyazakiViewerEye.z += 20.0f * delta.z;
@@ -945,9 +953,7 @@ void MapDebug_UpdateEdit() {
         amount = input->GetBrake();
         if (amount > 0.2f) {
             Vec delta;
-            delta.x = g_miyazakiViewerDir.x * amount;
-            delta.y = g_miyazakiViewerDir.y * amount;
-            delta.z = g_miyazakiViewerDir.z * amount;
+            ScaledViewDir(&delta, amount);
             g_miyazakiViewerEye.x -= 20.0f * delta.x;
             g_miyazakiViewerEye.y -= 20.0f * delta.y;
             g_miyazakiViewerEye.z -= 20.0f * delta.z;
@@ -956,14 +962,10 @@ void MapDebug_UpdateEdit() {
         if (input->IsPressed(8)) {
             if (MiyazakiConsole_AddPathNode()) {
                 clPathNode *node = g_miyazakiPathCurrent;
-                node->points[0].x = g_miyazakiViewerEye.x;
-                node->points[0].z = g_miyazakiViewerEye.z;
-                node->points[1].x = g_miyazakiViewerEye.x;
-                node->points[1].z = g_miyazakiViewerEye.z;
-                node->points[2].x = g_miyazakiViewerEye.x;
-                node->points[2].z = g_miyazakiViewerEye.z;
-                node->points[3].x = g_miyazakiViewerEye.x;
-                node->points[3].z = g_miyazakiViewerEye.z;
+                for (int i = 0; i < 4; i++) {
+                    node->points[i].x = g_miyazakiViewerEye.x;
+                    node->points[i].z = g_miyazakiViewerEye.z;
+                }
             }
         } else if (input->IsPressed(4)) {
             MapDebugRemoveNode(g_miyazakiPathCurrent);
@@ -1122,7 +1124,7 @@ int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection
                         const char *name = HSD_ArchiveGetPublicName(archive, i - 1);
                         if (name == 0) break;
                         if (strcmp(name, "scene_data") != 0) {
-                            if ((unsigned int)i == selection)
+                            if (i == selection)
                                 HSD_JObjClearFlagsAll(g_miyazakiViewerModel->ResolveJointByName(name), JOBJ_HIDDEN);
                             else HSD_JObjSetFlagsAll(g_miyazakiViewerModel->ResolveJointByName(name), JOBJ_HIDDEN);
                         }
@@ -1173,14 +1175,7 @@ int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection
     case 2:
         GXDrawDone();
         while (g_miyazakiPathCurrent) MapDebugRemoveNode(g_miyazakiPathCurrent);
-        if (g_miyazakiViewerModel) {
-            delete g_miyazakiViewerModel;
-            g_miyazakiViewerModel = 0;
-        }
-        if (g_miyazakiViewerDrawId >= 0) {
-            SceneLights_RemoveByOwner(g_miyazakiViewerDrawId);
-            g_miyazakiViewerDrawId = -1;
-        }
+        DeleteViewerModel();
         SceneLights_Reset();
         if (g_miyazakiViewerCamera) {
             delete g_miyazakiViewerCamera;

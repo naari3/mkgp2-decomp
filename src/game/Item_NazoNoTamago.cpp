@@ -33,11 +33,11 @@
 
 /* The nazo no tamago (ITEM_NAZO_NO_TAMAGO, it_p_03_mystery_egg.dat), the
  * mystery egg. Held until used, then thrown; it rolls and bounces off walls,
- * steering by Item_HomingScanAndSteer (Item_NazoNoTamago_HeldThrown). On a
- * kart or an item it opens (Item_ResolveHit): a kart it struck directly
- * takes the hit and, by what the egg holds, also a teresa (ITEM_TERESA) or
- * an explosion (ITEM_BOMB_EXPLOSION). Pushed, it circles the pusher; a fall
- * or the hit registry dropping it make it fall and fade. */
+ * steering by ItemObject::HomingScanAndSteer (Item_NazoNoTamago_HeldThrown).
+ * On a kart or an item it opens (Item_ResolveHit): a kart it struck directly
+ * takes the hit and, by what the egg holds, also a teresa (ITEM_TERESA) or an
+ * explosion (ITEM_BOMB_EXPLOSION). Pushed, it circles the pusher; a fall or
+ * the hit registry dropping it make it fall and fade. */
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
 static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
@@ -51,7 +51,7 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *e;
 
     if (self->mode == ITEM_REACT_HIT_KART && sub->directHit != 0) {
-        ItemHit_Dispatch(self, 0, &self->position, sub->target);
+        self->DispatchHit(0, &self->position, sub->target);
         switch (sub->u00.directHit) {
         case 0:
             self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
@@ -70,8 +70,7 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
         case 2:
             e = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
             if (e != 0) {
-                *(unsigned char *)&e->common.aliased =
-                    sub->aliased; /* stored as a plain byte: the target reloads after it */
+                e->common.SetAliased(sub->aliased);
                 e->common.aliasKind = sub->aliasKind;
                 Vec3_Copy(&e->position, &self->position);
                 e->common.owner = sub->owner;
@@ -181,19 +180,19 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             sub->timers[0] = 900;
-            ItemHitRegistry_AddEntry(self);
+            self->AddHitEntry();
             sub->timers[1] = 0;
             self->subStep++;
         case ITEM_TOSS_FLY:
             self->velocity.y += -0.1f;
-            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            self->HomingScanAndSteer(&self->rotation.y, 1);
             break;
         case ITEM_TOSS_LANDED:
             break;
         }
 
-        Item_EaseScale(self, 3.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(3.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT: {
             short alias;
@@ -251,11 +250,11 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {
-            if (Item_CheckWallCollision(self, &n, 0)) {
+            if (self->CheckWallCollision(&n, 0)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, 0xCB, 2);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
-            if (Item_AdvanceFallingDrop(self, 4.0f, &landed, 0)) {
+            if (self->AdvanceFallingDrop(4.0f, &landed, 0)) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     Item_Stop(self);
@@ -266,7 +265,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        if (ItemHitRegistry_RemoveEntry(self, (int)sub->timers[0], 0)) {
+        if (self->RemoveHitEntry(sub->timers[0], 0)) {
             Item_HitOff(self);
             Item_Dispose(self);
         }
@@ -295,11 +294,11 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     if (self->mode == ITEM_REACT_FELL) {
         self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
     }
-    Item_EaseScale(self, 3.0f);
+    self->EaseScale(3.0f);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

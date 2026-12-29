@@ -1,5 +1,6 @@
 /* 0x800F17F4..0x800F2620: the Kuppa (Bowser) shell item
  * (ITEM_KUPPA_NO_KOURA, it_n_01_koopa_shell.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
@@ -30,19 +31,14 @@
 #include "game/ShellPile.h"
 #include "game/ItemTicks.h"
 
-struct SpriteSlot;
-struct KartDriver;
-struct Vec;
-
 /* Defined below. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
 static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w);
 void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w);
 
-/* Item_Tick_KuppaShell (0x800F1F84): per-frame tick of the
- * Kuppa (Bowser) shell. State 1 is held/flying, state 2 dispatches on how
- * it left the flying state: tether back to the kart, break into a shell
- * pile, or keep rolling while it fades out. */
+/* Per-frame tick of the Kuppa (Bowser) shell. State 1 is held/flying, state 2
+ * dispatches on how it left the flying state: tether back to the kart, break
+ * into a shell pile, or keep rolling while it fades out. */
 void Item_Tick_KuppaShell(ItemObject *self) {
     KuppaShellWork *w = (KuppaShellWork *)(self->work);
 
@@ -87,16 +83,15 @@ void Item_Tick_KuppaShell(ItemObject *self) {
 
 inline void KuppaShellWork::StopRollSE() {
     if (seCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(0xB2, seCh);
+        SoundMgr_StopSE_OrSpecial(SE_KUPPA_SHELL_ROLL, seCh);
         seCh = -1;
     }
 }
 
-/* Item_KuppaShell_Held: held and flying states of the Kuppa (Bowser)
- * shell. Sub-state 1 holds it in the kart's hand until it is thrown,
- * sub-state 2 rolls it forward, bouncing off walls a few times and hopping
- * along the ground, until a kart hit, a wall stop, a fall or a timeout ends
- * the flight. */
+/* Held and flying states of the Kuppa (Bowser) shell. Sub-state 1 holds it in
+ * the kart's hand until it is thrown, sub-state 2 rolls it forward, bouncing
+ * off walls a few times and hopping along the ground, until a kart hit, a
+ * wall stop, a fall or a timeout ends the flight. */
 void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
     Vec n;
     int hit;
@@ -142,12 +137,12 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             break;
         }
         self->velocity.y += -0.2f;
-        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+        self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         self->rotation.y = Angle_Wrap(0.26179934f + self->rotation.y);
-        Item_EaseScale(self, 8.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(8.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -157,7 +152,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, 0, 0);
+                self->DispatchHit(0, 0, 0);
             }
             ItemTracker_SetTrackPhase(self, 1);
             break;
@@ -186,7 +181,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (Item_CheckWallCollision(self, &n, 0)) {
+        if (self->CheckWallCollision(&n, 0)) {
             if (w->bounces != 0) {
                 w->bounces--;
             }
@@ -199,7 +194,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 return;
             }
         }
-        if (Item_AdvanceFallingDrop(self, 2.5f, &landed, &gy)) {
+        if (self->AdvanceFallingDrop(2.5f, &landed, &gy)) {
             if (landed != 0) {
                 if (w->timers[1] == 0) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
@@ -208,7 +203,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 self->velocity.y *= -0.1f;
                 Item_ProbeLateralGroundPitch(self->position, Vec3_ToYaw(&self->velocity), 5.0f,
                                              self->position.y - gy);
-                if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+                if (0.26179934f < Math_FAbs(self->rotation.z)) {
                     if (0.0f < self->rotation.z) {
                         Vec2_RotateY(&self->velocity, &self->velocity,
                                      0.1f * -(self->rotation.z - 0.26179934f));
@@ -231,12 +226,12 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             return;
         }
         if (w->seCh < 0) {
-            w->seCh = SoundMgr_FindFreeSEChannel(0xB2);
+            w->seCh = SoundMgr_FindFreeSEChannel(SE_KUPPA_SHELL_ROLL);
             if (w->seCh >= 0) {
-                SoundMgr_PlaySE_Positional(0xB2, self->position, w->seCh);
+                SoundMgr_PlaySE_Positional(SE_KUPPA_SHELL_ROLL, self->position, w->seCh);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0xB2, self->position, w->seCh);
+            SoundMgr_PlaySE_WithChannel(SE_KUPPA_SHELL_ROLL, self->position, w->seCh);
         }
         break;
     }
@@ -263,18 +258,18 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
         }
     }
     self->velocity.y += -0.2f;
-    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+    self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
     self->rotation.y = Angle_Wrap(0.26179934f + self->rotation.y);
-    Item_EaseScale(self, 8.0f);
-    if (Item_CheckWallCollision(self, &n, 0)) {
+    self->EaseScale(8.0f);
+    if (self->CheckWallCollision(&n, 0)) {
         Item_BounceOffWall(0.5f, 0.0f, self, n, 0, 0);
     }
-    if (Item_AdvanceFallingDrop(self, 2.5f, &landed, &gy) && landed != 0) {
+    if (self->AdvanceFallingDrop(2.5f, &landed, &gy) && landed != 0) {
         self->velocity.y *= 0.1f;
         self->rotation.z =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
-        if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+        if (0.26179934f < Math_FAbs(self->rotation.z)) {
             if (0.0f < self->rotation.z) {
                 Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
             } else {

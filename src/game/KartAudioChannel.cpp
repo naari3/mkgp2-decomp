@@ -1,6 +1,7 @@
-/* The kart's sound channel, 0x80058DE8..0x8005AA04: engine, surface, item
- * and voice sounds of one kart (eight split units joined). The file's tables stand at its top, in
- * .rodata order. */
+/* The kart's sound channel, 0x80058DE8..0x8005AA04: engine, surface, item and
+ * voice sounds of one kart (eight split units joined). The file's tables
+ * stand at its top, in .rodata order. */
+#include "game/SoundIds.h"
 #include "game/Clamp.h"
 #include "game/types/SoundSource.h"
 #include "game/GameIds.h"
@@ -86,27 +87,27 @@ void KartAudioChannel::PlayItemConfirmSE(int itemId) {
     case ITEM_TAMAGO_BODY:
     case ITEM_STAR:
     case ITEM_MONSTER_SHIELD:
-        if (this->muted == 1) {
+        if (muted == 1) {
             RaceSound_SetPowerUpLoop(1);
         }
         break;
     case ITEM_HEAVY_KINOKO:
-        PlaySE(0xC6);
+        PlaySE(SE_HEAVY_KINOKO);
         break;
     case ITEM_HANSYA_SHIELD:
-        PlaySE(0xA4);
+        PlaySE(SE_HANSYA_SHIELD);
         break;
     case ITEM_TOUMEI_KINOKO:
         PlaySE(0xC7);
         break;
     case ITEM_REIKONKA:
         PlaySE(0xC7);
-        if (this->muted == 1) {
+        if (muted == 1) {
             PlaySE(0xC5);
         }
         break;
     case ITEM_KYODAIKA_KINOKO:
-        PlaySE(0xA1);
+        PlaySE(SE_KYODAIKA_KINOKO);
         break;
     case ITEM_CAKE:
     case ITEM_NINNIKU:
@@ -118,7 +119,7 @@ void KartAudioChannel::PlayItemConfirmSE(int itemId) {
     case ITEM_SPECIAL_COIN_L:
     case ITEM_SPECIAL_COIN_M:
     case ITEM_FAIRY:
-        PlaySE(0x64);
+        PlaySE(SE_RECOVER);
         break;
     }
 }
@@ -132,23 +133,23 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
     case ITEM_HARISENBON:
     case ITEM_GABYOU:
     case ITEM_KAKUKAKU_TIYA:
-        PlaySE(0x63);
+        PlaySE(SE_SPIKE_HIT);
         PlaySE(0x8A);
         break;
     case ITEM_TARAI:
     case ITEM_GOLD_TARAI:
-        PlaySE(0x85);
+        PlaySE(SE_TARAI_HIT);
         break;
     case ITEM_PIE:
         PlaySE(0x84);
         break;
     case ITEM_ONCHI_SPEAKER:
-        if (this->muted == 1) {
+        if (muted == 1) {
             RaceSound_SetSpeakerLoop(1);
         }
         break;
     case ITEM_GUNYA_GUMMI:
-        PlaySE(0xCF);
+        PlaySE(SE_GUNYA_GUMMI_HIT);
         break;
     }
 }
@@ -188,22 +189,22 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
     case ITEM_TAMAGO_BODY:
     case ITEM_STAR:
     case ITEM_MONSTER_SHIELD:
-        if (this->muted == 1) {
+        if (muted == 1) {
             RaceSound_SetPowerUpLoop(0);
         }
         break;
     case ITEM_REIKONKA:
-        if (this->muted == 1) {
+        if (muted == 1) {
             SoundMgr_Stop(ChannelSe(0xC5));
         }
         break;
     case ITEM_ONCHI_SPEAKER:
-        if (this->muted == 1) {
+        if (muted == 1) {
             RaceSound_SetSpeakerLoop(0);
         }
         break;
     case ITEM_KYODAIKA_KINOKO:
-        PlaySE(0xA2);
+        PlaySE(SE_KYODAIKA_KINOKO_END);
         break;
     case ITEM_HARISENBON:
     case ITEM_GABYOU:
@@ -211,7 +212,7 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
         SoundMgr_Stop(ChannelSe(0x8A));
         break;
     case ITEM_GUNYA_GUMMI:
-        SoundMgr_Stop(ChannelSe(0xCF));
+        SoundMgr_Stop(ChannelSe(SE_GUNYA_GUMMI_HIT));
         break;
     }
 }
@@ -250,7 +251,7 @@ void KartAudioChannel::PlayTireSE(int kind)
     default:
         return;
     }
-    this->tireSE = kind;
+    tireSE = kind;
     PlaySE(id);
 }
 
@@ -258,40 +259,36 @@ void KartAudioChannel::PlayTireSE(int kind)
  * tyre SE is playing. */
 void KartAudioChannel::StopTireSE(unsigned char clear)
 {
-    if (this->tireSE != -1) {
+    if (tireSE != -1) {
         SoundMgr_Stop(ChannelSe(0x8a));
         if (clear == 1) {
-            this->tireSE = -1;
+            tireSE = -1;
         }
     }
 }
 
-/*
- * KartAudioChannel::PlayVoice, 0x80059E70..0x80059F70: plays a character voice line
- * (voice base + offset) and its positional update.
- */
+/* Plays a character voice line (voice base + offset) and its positional
+ * update. */
 void KartAudioChannel::PlayVoice(int ofs)
 {
-    if (this->voicesOn != 0) {
-        int se = ofs + kCharVoiceSeBase[this->charId];
-        if (isEnglishVersion() == 1 && this->charId == CHARA_BLINKY && ofs == 0) {
+    if (voicesOn != 0) {
+        int se = ofs + kCharVoiceSeBase[charId];
+        if (isEnglishVersion() == 1 && charId == CHARA_BLINKY && ofs == 0) {
             se = 0x1BF;
         }
         PlaySE(se);
-        this->pendingStopSE = -1;
+        pendingStopSE = -1;
     }
 }
 
-/*
- * KartAudioChannel::PlaySEByItemId: plays the character voice line that goes
- * with using an item. The voice SE id is (per-character voice base +
- * per-item offset); six item ids have no voice. Every played voice is
- * followed by the positional update and pendingStopSE (0x28) is reset to -1.
+/* Plays the character voice line that goes with using an item. The voice SE
+ * id is (per-character voice base + per-item offset); six item ids have no
+ * voice. Every played voice is followed by the positional update and
+ * pendingStopSE is reset to -1.
  *
  * The target addresses the voice table, the exclusion list and the zero
  * vector through one hoisted base (table, then +0x34 / +0xB4), which CW
- * emits only for objects defined in the same file: the tables at the top.
- */
+ * emits only for objects defined in the same file: the tables at the top. */
 void KartAudioChannel::PlaySEByItemId(int itemId) {
     signed char aliasScratch;
     int srcId;
@@ -361,16 +358,15 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
     }
 }
 
-/* KartAudioChannel::SetSurfaceSE @ 0x8005967C (size 0x1B0).
- * Picks the surface SE for the two ground types under the kart (the lower
+/* Picks the surface SE for the two ground types under the kart (the lower
  * table index wins; speed <= 0 means "no surface"), and when it changed,
- * stops the previous loop and starts the new one (plus its positional copy
- * at the kart when the channel has a source and is not muted). */
+ * stops the previous loop and starts the new one (plus its positional copy at
+ * the kart when the channel has a source and is not muted). */
 void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
 {
     SoundSource *src;
 
-    if (this->enabled == 0) {
+    if (enabled == 0) {
         return;
     }
     if (speed <= 0.0f) {
@@ -396,14 +392,14 @@ void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
     }
     int idx = (idx0 < idx1) ? idx0 : idx1;
 
-    if (this->surfaceSE == kSurfaceSeTable[idx].se) {
+    if (surfaceSE == kSurfaceSeTable[idx].se) {
         return;
     }
-    if (this->surfaceSE >= 0) {
-        SoundMgr_Stop(this->surfaceSE | ((this->channel & 0xf) << 27));
+    if (surfaceSE >= 0) {
+        SoundMgr_Stop(surfaceSE | ((channel & 0xf) << 27));
     }
-    this->surfaceSE = kSurfaceSeTable[idx].se;
-    int se = this->surfaceSE;
+    surfaceSE = kSurfaceSeTable[idx].se;
+    int se = surfaceSE;
     if (se >= 0) {
         PlaySE(se);
     }
@@ -412,7 +408,7 @@ void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
 /* The level of the mode's looping SE (clCarObject: 1 while the kart turns
  * past its yaw threshold on the ground, else 0). */
 void KartAudioChannel::SetLoopVolume(float value) {
-    this->loopTarget =
+    loopTarget =
         Saturate<float>(value, 0.0f, 1.0f);
 }
 
@@ -420,39 +416,39 @@ void KartAudioChannel::SetLoopVolume(float value) {
  * state's looping SE. */
 void KartAudioChannel::SetMode(int state)
 {
-    if (this->mode != state) {
-        switch (this->mode) {
+    if (mode != state) {
+        switch (mode) {
         case KARTAUDIO_GRIP:
-            SoundMgr_Stop(ChannelSe(0x51));
+            SoundMgr_Stop(ChannelSe(SE_KART_GRIP));
             break;
         case KARTAUDIO_DRIFT:
-            SoundMgr_Stop(ChannelSe(0x52));
+            SoundMgr_Stop(ChannelSe(SE_KART_DRIFT));
             break;
         default:
             return;
         }
-        this->loopPlaying = 0;
+        loopPlaying = 0;
     }
-    this->mode = state;
+    mode = state;
 }
 
 void KartAudioChannel::SetEngineVolume(float volume) {
-    this->engineTarget =
+    engineTarget =
         Saturate<float>(volume, 0.0f, 1.0f);
 }
 
 /* Plays an SE on the kart's channel; every kart but the player's own also
  * gets the positional copy, at the translation column of its matrix. */
 void KartAudioChannel::PlaySE(unsigned int mask) {
-    SoundMgr_PlaySE(mask | ((this->channel & 0xF) << 27));
-    if (this->muted == 0) {
-        float *mtx = (float *)this->source;
+    SoundMgr_PlaySE(mask | ((channel & 0xF) << 27));
+    if (muted == 0) {
+        float *mtx = (float *)source;
         if (mtx != 0) {
             Vec pos = { 0.0f, 0.0f, 0.0f };
             pos.x = mtx[3];
             pos.y = mtx[7];
             pos.z = mtx[11];
-            SoundMgr_SetPos(mask | ((this->channel & 0xF) << 27), &pos);
+            SoundMgr_SetPos(mask | ((channel & 0xF) << 27), &pos);
         }
     }
 }
@@ -469,102 +465,98 @@ inline void KartAudioChannel::FollowSource(unsigned int se) {
     }
 }
 
-/*
- * KartAudioChannel::Update @ 0x80058F5C..0x800594D4: per-frame update of a
- * kart audio channel (laid out by the constructor). Fades the
- * engine loop volume (0x10/0x14) and the second channel (0x1C/0x20) toward
- * their targets in steps of 0.1, starts/stops the loop SEs, pushes volume
- * and pitch, and keeps the tyre loop (0x8A, PlayTireSE kind 2) going while
- * the engine runs. SE ids are
- * ((channel & 0xF) << 27) | base.
- */
+/* Per-frame update of a kart audio channel (laid out by the constructor).
+ * Fades the engine loop volume (0x10/0x14) and the second channel (0x1C/0x20)
+ * toward their targets in steps of 0.1, starts/stops the loop SEs, pushes
+ * volume and pitch, and keeps the tyre loop (0x8A, PlayTireSE kind 2) going
+ * while the engine runs. SE ids are ((channel & 0xF) << 27) | base. / */
 void KartAudioChannel::Update()
 {
-    if (this->pendingStopSE >= 0) {
-        if (--this->stopTimer <= 0) {
-            SoundMgr_Stop(this->pendingStopSE | ((this->channel & 0xF) << 27));
-            this->pendingStopSE = -1;
+    if (pendingStopSE >= 0) {
+        if (--stopTimer <= 0) {
+            SoundMgr_Stop(pendingStopSE | ((channel & 0xF) << 27));
+            pendingStopSE = -1;
         }
     }
 
-    if (this->loopLevel != this->loopTarget) {
-        if (this->loopLevel > this->loopTarget) {
-            this->loopLevel -= 0.1f;
-            if (this->loopLevel < this->loopTarget) {
-                this->loopLevel = this->loopTarget;
+    if (loopLevel != loopTarget) {
+        if (loopLevel > loopTarget) {
+            loopLevel -= 0.1f;
+            if (loopLevel < loopTarget) {
+                loopLevel = loopTarget;
             }
         } else {
-            this->loopLevel += 0.1f;
-            if (this->loopLevel > this->loopTarget) {
-                this->loopLevel = this->loopTarget;
+            loopLevel += 0.1f;
+            if (loopLevel > loopTarget) {
+                loopLevel = loopTarget;
             }
         }
     }
-    if (this->loopLevel <= 0.0f) {
-        this->loopTarget = 0.0f;
-        this->loopLevel = 0.0f;
-        if (this->loopPlaying == 1) {
-            switch (this->mode) {
+    if (loopLevel <= 0.0f) {
+        loopTarget = 0.0f;
+        loopLevel = 0.0f;
+        if (loopPlaying == 1) {
+            switch (mode) {
             case KARTAUDIO_GRIP:
-                SoundMgr_Stop(ChannelSe(0x51));
+                SoundMgr_Stop(ChannelSe(SE_KART_GRIP));
                 break;
             case KARTAUDIO_DRIFT:
-                SoundMgr_Stop(ChannelSe(0x52));
+                SoundMgr_Stop(ChannelSe(SE_KART_DRIFT));
                 break;
             }
-            this->loopPlaying = 0;
+            loopPlaying = 0;
         }
-    } else if (this->loopPlaying == 0) {
-        this->loopPlaying = 1;
-        if (this->enabled == 1) {
-            switch (this->mode) {
+    } else if (loopPlaying == 0) {
+        loopPlaying = 1;
+        if (enabled == 1) {
+            switch (mode) {
             case KARTAUDIO_GRIP:
-                PlaySE(0x51);
+                PlaySE(SE_KART_GRIP);
                 break;
             case KARTAUDIO_DRIFT:
-                PlaySE(0x52);
+                PlaySE(SE_KART_DRIFT);
                 break;
             }
         }
     }
-    if (this->loopPlaying == 1) {
-        switch (this->mode) {
+    if (loopPlaying == 1) {
+        switch (mode) {
         case KARTAUDIO_GRIP:
-            SoundMgr_SetPitch(ChannelSe(0x51), 16380.0f * this->loopLevel);
+            SoundMgr_SetPitch(ChannelSe(SE_KART_GRIP), 16380.0f * loopLevel);
             break;
         case KARTAUDIO_DRIFT:
-            SoundMgr_SetPitch(ChannelSe(0x52), 16380.0f * this->loopLevel);
+            SoundMgr_SetPitch(ChannelSe(SE_KART_DRIFT), 16380.0f * loopLevel);
             break;
         }
     }
 
-    if (this->engineLevel != this->engineTarget) {
-        if (this->engineLevel > this->engineTarget) {
-            this->engineLevel -= 0.1f;
-            if (this->engineLevel < this->engineTarget) {
-                this->engineLevel = this->engineTarget;
+    if (engineLevel != engineTarget) {
+        if (engineLevel > engineTarget) {
+            engineLevel -= 0.1f;
+            if (engineLevel < engineTarget) {
+                engineLevel = engineTarget;
             }
         } else {
-            this->engineLevel += 0.1f;
-            if (this->engineLevel > this->engineTarget) {
-                this->engineLevel = this->engineTarget;
+            engineLevel += 0.1f;
+            if (engineLevel > engineTarget) {
+                engineLevel = engineTarget;
             }
         }
     }
-    if (this->engineLevel <= 0.0f) {
-        this->engineTarget = 0.0f;
-        this->engineLevel = 0.0f;
+    if (engineLevel <= 0.0f) {
+        engineTarget = 0.0f;
+        engineLevel = 0.0f;
     }
-    if (!SoundMgr_IsActive(ChannelSe(0x50)) && this->enabled == 1) {
-        PlaySE(0x50);
+    if (!SoundMgr_IsActive(ChannelSe(SE_KART_ENGINE)) && enabled == 1) {
+        PlaySE(SE_KART_ENGINE);
     }
-    int pitch = Clamp<int>((int)(8192.0f * this->engineLevel) + 0x2000, 0x2000, 0x3F80);
-    if (SoundMgr_IsActive(ChannelSe(0x50)) == 1 && this->enabled == 1) {
-        SoundMgr_SetPitch(ChannelSe(0x50), (unsigned short)pitch);
+    int pitch = Clamp<int>((int)(8192.0f * engineLevel) + 0x2000, 0x2000, 0x3F80);
+    if (SoundMgr_IsActive(ChannelSe(SE_KART_ENGINE)) == 1 && enabled == 1) {
+        SoundMgr_SetPitch(ChannelSe(SE_KART_ENGINE), pitch);
     }
 
-    if (this->tireSE == 2) {
-        if (this->engineLevel > 0.01f) {
+    if (tireSE == 2) {
+        if (engineLevel > 0.01f) {
             if (!SoundMgr_IsActive(ChannelSe(0x8A))) {
                 PlayTireSE(2);
             }
@@ -577,10 +569,10 @@ void KartAudioChannel::Update()
 
 void KartAudioChannel::StopEngineSE(unsigned char flag)
 {
-    SoundMgr_Stop(ChannelSe(0x52));
-    SoundMgr_Stop(ChannelSe(0x51));
-    SoundMgr_Stop(ChannelSe(0x50));
-    this->muted = flag;
+    SoundMgr_Stop(ChannelSe(SE_KART_DRIFT));
+    SoundMgr_Stop(ChannelSe(SE_KART_GRIP));
+    SoundMgr_Stop(ChannelSe(SE_KART_ENGINE));
+    muted = flag;
 }
 
 KartAudioChannel::KartAudioChannel(int chara, unsigned char player, unsigned char enabled, int slot, float *mtx)
@@ -604,9 +596,9 @@ KartAudioChannel::KartAudioChannel(int chara, unsigned char player, unsigned cha
 }
 
 KartAudioChannel::~KartAudioChannel() {
-    SoundMgr_Stop(ChannelSe(0x50));
-    SoundMgr_Stop(ChannelSe(0x51));
-    SoundMgr_Stop(ChannelSe(0x52));
+    SoundMgr_Stop(ChannelSe(SE_KART_ENGINE));
+    SoundMgr_Stop(ChannelSe(SE_KART_GRIP));
+    SoundMgr_Stop(ChannelSe(SE_KART_DRIFT));
     if (surfaceSE >= 0) {
         SoundMgr_Stop(surfaceSE | ((channel & 0xF) << 27));
     }

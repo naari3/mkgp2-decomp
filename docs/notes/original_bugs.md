@@ -69,6 +69,29 @@ last section.
 | operator new / new[] messages | MemoryManager_Alloc.cpp | The debug messages of the two plain operator new are swapped. | asm |
 | `clFaceEffect::~clFaceEffect` | FaceEffect.cpp | Releases RES_NAMCAM_ICON (0x540), which the class never loads: the release is the only use of 0x540 in FaceEffect's code. | asm |
 
+## Reads and writes outside an array
+
+Found by the PC port's sanitizer build (mkgp2-pc docs/port/sanitize.md),
+which plays every course. What sits next to the array decides what the
+game reads or writes, so each entry names it: the console's address and the
+value there in main.dol. The PC port places the game's data at the same
+distances, so it reads and writes the same neighbours and behaves the same.
+
+| Function | File | What happens | Sure |
+|---|---|---|---|
+| `ClStream_PlayStereo` | clstream/ClStream.cpp | With no free stream (`i` or `j` is -1, an unsigned int) the error path sets `g_ClStreams[-1].state` to 0: the `stbx` at index -1 × 0x78 writes the byte at 0x806786A0, which is `g_soundVoices[28].category` (ClSound.cpp, 0x1C a voice). Happens when the result and accolade music start while the streams are busy. | asm |
+| `ItemClass_LookupBounded` | ItemClassTable.h (KartItem.cpp `ItemStateMachine`) | With no item (-1) it returns `&g_itemClassTable[-1]` (0x8041CB94, which is `__vt__15clHidaka_test00`), and `targetPick` there is the byte 0x80 (-128), every frame. The value is used only when the item id is 0 or more, so nothing changes. | asm |
+| `ResourceTable_Find` | ResourceTable.cpp | The cache starts at key -1 and index -1, so id -1 gives `&kResourceTableMain[-1]` (0x804221E0, inside `g_tlutNameIds`). `ResourceTable_GetSizeXY` reads its size as the words 9 and 10 (floats of about 1e-44); seen from `ResCtrl::IsOnScreen` for the coin mileage item window. | asm |
+| `HitMessageOverlay_Show` | HitMessageOverlay.cpp | `g_hitCharaSE` has 11 entries. For Waluigi (11) and Mametchi (12) it reads the next table, `g_hitMessageScales` at 0x80328BC4: 0x3FA66666 and 0x3F800000 (1.3f and 1.0f). `SoundMgr_Play` masks them to 0x07A66666 and 0x07800000, both above its 0x1EA sounds, so those two have no hit voice. | asm |
+| `clDNFlash::clDNFlash` | clDNFlash.cpp | Clears 20 entries of `counts[9]`, the other 11 words are the first words of `points`, which are filled afterwards. | asm |
+| `sRankKeys` | FaceEffect.cpp | The static initializer copies `sRankKeys[26].value` (one past the end) into entry 25. That word is 0x804EE36C, `__vt__12clFaceEffect` + 4, which is 0. | asm |
+| `clFaceEffect::UpdateSpecial` | FaceEffect.cpp | For mode -1 (`FACEMARK_NONE`) it draws `kModeRes[-1]`, the word in front of the table: `kEmblemRes[3]`, resource 0xC27, drawn with the alpha of the faded mark (0). | asm |
+| `TextManager::ApplyAlign` | TextRenderer_Draw.cpp | For an empty text it tests `glyphs[-1]`, the low half of `color` (+0x22). Only the empty text's start x depends on it. | asm |
+| `Item_OjamaScreen_Render` | DrawEffectSpriteFx.cpp | Binds its local `m34` to the sprite's model (`BindMatrixSource`); the next frame's `SpriteSlot::TickAnim` reads the dead stack frame through it before Render binds again for drawing. What it reads is whatever the stack holds then. | asm |
+| `ChoicePanel::PlaceTexts` | ChoicePanelInline.h | `Sprite::Sample` leaves the sample untouched when the animation has no joint 0x23E5 / 0x1ECD (the card read panel and the continue panel), so the label alpha comes from an uninitialised stack value. The PC's stack holds other values, and float to int of such values differs from 2^31 on (the PowerPC saturates, x86 gives 0x80000000). | asm |
+| `TaPassword_Build` | bitread/TaPassword.cpp | The seed is `(unsigned)(1000 * milliseconds of OSGetTime())`. The time base counts from 2000-01-01, so the value is always far above 2^32 and the conversion (`__cvt_fp2unsigned`) gives 0xFFFFFFFF: the seed never varies. | asm |
+| `course_update::PeerCourse` | flow_course.cpp | A peer's round 127 (all bits of the round field) indexes `g_courseRowLayouts[127]` at 0x8049BBCC: x is 0 (the word in front of `__vt__10clFlowKart`) and y the word 0x801D8284. The icon is then hidden (127 / 8 is not the page shown), so only its position is odd. Seen in linked versus; whether a cabinet sends 127 there is not known. | asm (the value 127: reading) |
+
 ## Odd but harmless
 
 | Function | File | What happens | Sure |

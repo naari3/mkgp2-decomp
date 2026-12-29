@@ -6,8 +6,8 @@
 #include "game/types/Vec3c.h"
 
 /* A kart's race camera (playcamera.cpp); clCarObject owns one. The
- * constructor takes the character, the kart type and the start slot as
- * owner, viewIndex and scene, and the kart's movement as src. */
+ * constructor takes the character, the kart type, the start slot and the
+ * kart's movement (src). */
 
 struct KartMovement;
 
@@ -48,10 +48,10 @@ enum PlayCamHold {
 
 struct clPlayCamera {
     unsigned char active;
-    int owner;
-    int viewIndex;
-    int multiView;
-    int scene;
+    int character;
+    int kartType;
+    int typeRow;   /* kartType > 1: the second row of g_playCamCharaTable */
+    int startSlot;
     struct KartMovement *src;
     unsigned char firstPersonView;
     unsigned char snapNext;
@@ -75,7 +75,7 @@ struct clPlayCamera {
     int courseCam;
     float courseCamWeight;
 
-    clPlayCamera(int owner, int viewIndex, int scene, struct KartMovement *src, unsigned char active,
+    clPlayCamera(int character, int kartType, int startSlot, struct KartMovement *src, unsigned char active,
                  unsigned char isPlayer, unsigned char firstPersonView, float yaw);
     ~clPlayCamera();
     void SetFirstPersonView(int enabled);

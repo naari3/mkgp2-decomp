@@ -5,6 +5,7 @@
  * the functions are generated in the reverse of this order, and the two
  * Finish of types/clCpop.h get a .text section of their own after them.
  */
+#include "game/types/Vec2.h"
 #include "game/clCpop.h"
 #include "game/CoinMilestone.h"
 #include "game/TextRenderer_Draw.h"
@@ -23,7 +24,7 @@
 /* Deferred generation: out-of-line definitions follow reverse target order. */
 
 /* Where the prompt sprites sit: the unit's first .rodata object. */
-static const float sPromptPos[6] = { 320.0f, 250.0f, 275.0f, 134.0f, 387.0f, 240.0f };
+static const Vec2 sPromptPos[3] = { { 320.0f, 250.0f }, { 275.0f, 134.0f }, { 387.0f, 240.0f } };
 
 extern "C" {
 #include <dolphin/gx/GXEnum.h>
@@ -145,6 +146,24 @@ extern "C" void clCpopSuccess_Preload(void) {
     }
 }
 
+static inline void DrawFlashingWord(ResCtrl &rc, float &sx, float &sy, int &a0, int &a1, int &layer) {
+    rc.resId = PromptRes();
+    rc.SetScaleXY(sx, sy);
+    rc.Show(sPromptPos[0].x, sPromptPos[0].y, 1.0f);
+    rc.SetColor(a0 | 0xFFFFFF00);
+    rc.DrawOnce(layer);
+    rc.mode = RESCTRL_TEV_TINT;
+    rc.SetColor(a1 | 0xFFFFFF00);
+    rc.DrawOnce(layer);
+}
+
+inline void clCpopSuccess::StepWord() {
+    alpha[0].Step();
+    alpha[1].Step();
+    scale[0].Step();
+    scale[1].Step();
+}
+
 /* The challenge "SUCCESS" (with a card "FINISH") word: grows in from 0.3 with
  * a bounce and a white flash, an additive copy swelling and fading behind
  * it, then holds about 80 frames before the squash that starts Hold. */
@@ -154,14 +173,7 @@ void clCpopSuccess::Intro() {
     int a0 = alpha[0].Value();
     int a1 = alpha[1].Value();
     ResCtrl rc;
-    rc.resId = PromptRes();
-    rc.SetScaleXY(sx, sy);
-    rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
-    rc.SetColor(a0 | 0xFFFFFF00);
-    rc.DrawOnce(layer);
-    rc.mode = RESCTRL_TEV_TINT;
-    rc.SetColor(a1 | 0xFFFFFF00);
-    rc.DrawOnce(layer);
+    DrawFlashingWord(rc, sx, sy, a0, a1, layer);
     float gs = scale[2].Value();
     unsigned char g = alpha[2].Value();
     rc.Clear();
@@ -170,7 +182,7 @@ void clCpopSuccess::Intro() {
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
-    rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
+    rc.Show(sPromptPos[0].x, sPromptPos[0].y, 1.0f);
     rc.SetColor((g << 24) | (g << 16) | (g << 8) | 0xFF);
     rc.DrawOnce(layer);
     alpha[2].Step();
@@ -185,10 +197,7 @@ void clCpopSuccess::Intro() {
             scale[2].Set(1.25f, 1.5f, 5);
         }
     }
-    alpha[0].Step();
-    alpha[1].Step();
-    scale[0].Step();
-    scale[1].Step();
+    StepWord();
     if (scale[0].Done()) {
         float v = scale[0].Value();
         if (0.3f == v) {
@@ -226,14 +235,7 @@ void clCpopSuccess::Hold() {
     int a0 = alpha[0].Value();
     int a1 = alpha[1].Value();
     ResCtrl rc;
-    rc.resId = PromptRes();
-    rc.SetScaleXY(sx, sy);
-    rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
-    rc.SetColor(a0 | 0xFFFFFF00);
-    rc.DrawOnce(layer);
-    rc.mode = RESCTRL_TEV_TINT;
-    rc.SetColor(a1 | 0xFFFFFF00);
-    rc.DrawOnce(layer);
+    DrawFlashingWord(rc, sx, sy, a0, a1, layer);
     float gx = scale[2].Value();
     float gy = scale[3].Value();
     float off = scale[4].Value();
@@ -244,15 +246,12 @@ void clCpopSuccess::Hold() {
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
-    rc.Show(sPromptPos[0] + off, sPromptPos[1], 1.0f);
+    rc.Show(sPromptPos[0].x + off, sPromptPos[0].y, 1.0f);
     rc.SetColor((g << 24) | (g << 16) | (g << 8) | 0xFF);
     rc.DrawOnce(layer);
-    rc.Show(sPromptPos[0] - off, sPromptPos[1], 1.0f);
+    rc.Show(sPromptPos[0].x - off, sPromptPos[0].y, 1.0f);
     rc.DrawOnce(layer);
-    alpha[0].Step();
-    alpha[1].Step();
-    scale[0].Step();
-    scale[1].Step();
+    StepWord();
     alpha[2].Step();
     scale[2].Step();
     scale[3].Step();

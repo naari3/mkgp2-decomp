@@ -29,8 +29,10 @@
 #include "game/types/PCCourseCamEntry.h"
 #include "game/types/Mtx34Orthonormalize.h"
 
-/* .rodata 0x802EE320..0x802EE50B: play camera tables */
-extern const float g_shadowBillboardCamTable[13][2][4] = {
+/* .rodata 0x802EE320..0x802EE50B. The chase camera per character and kart
+ * type row: two offsets, the near distance and how much farther the far
+ * distance is (all scaled by 0.8333333). */
+extern const float g_playCamCharaTable[13][2][4] = {
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
@@ -45,14 +47,14 @@ extern const float g_shadowBillboardCamTable[13][2][4] = {
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 60.0f, 10.0f}},
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 55.0f, 10.0f}},
 };
-/* nothing reads these three */
+/* Nothing reads these. */
 extern const float sUnreadCameraScales[3] = {1.0f, 0.7f, 0.9f};
-extern const float sShadowLerpRates[3] = {0.075f, 0.075f, 0.075f};
+/* LerpView's weight per row of the view matrix. */
+extern const float sViewLerpRates[3] = {0.075f, 0.075f, 0.075f};
 
-unsigned int g_pcCourseCamCount = 0x42;
+unsigned int g_pcCourseCamCount = 66;
 
 /* per-course play camera overrides (0x7C-byte entries) */
-
 static PCCourseCamEntry g_pcCourseCams[66] = {
     { 2, 7, -1, 1, { { { -566.798f, 1484.82f, -2448.51f }, { -528.91f, 1481.91f, -2458.75f }, { -490.68f, 1462.52f, -2208.69f } }, { { 159.4f, 1490.36f, -8958.8f }, { 122.48f, 1452.02f, -8984.71f }, { 137.563f, 1063.95f, -10186.7f } }, { { -6520.81f, 1588.26f, -12635.7f }, { -6571.2f, 1604.42f, -12609.2f }, { -6407.16f, 1540.56f, -11818.2f } } } },
     { -1, 1, -1, 0, { { { 17.491f, 10.5353f, 1150.77f }, { -6.038f, 10.5353f, 1166.6f }, { 3.9315f, 10.5353f, 1469.68f } }, { { 1588.11f, 185.98f, -1775.45f }, { 1554.35f, 185.978f, -1758.19f }, { 1497.1f, 61.2688f, -138.283f } }, { { 997.312f, 144.686f, 2199.95f }, { 966.273f, 152.854f, 2247.81f }, { 123.74f, 127.184f, 2104.31f } } } },
@@ -123,13 +125,13 @@ static PCCourseCamEntry g_pcCourseCams[66] = {
 };
 
 /* Defined below. */
-float SB_Radians(float degrees);
+float PlayCam_Radians(float degrees);
 void Mtx44S_RotY180(Matrix44 *m);
-float SB_FadeAngle(float t);
+float PlayCam_FadeAngle(float t);
 
-clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement *src_, unsigned char active_,
+clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMovement *src_, unsigned char active_,
                            unsigned char isPlayer, unsigned char firstPersonView_, float yaw)
-    : active(active_), owner(owner_), viewIndex(viewIndex_), multiView(viewIndex_ > 1), scene(scene_),
+    : active(active_), character(character_), kartType(kartType_), typeRow(kartType_ > 1), startSlot(startSlot_),
       src(src_), firstPersonView(firstPersonView_), snapNext(1),
       view(new (__FILE__, 0x8E) Matrix44),
       fade(0.0f), fadeStep(0.0f), fadeMode(0), holdMode(CAMHOLD_FOLLOW),
@@ -212,11 +214,11 @@ int clPlayCamera::TriggerSpinFlash() {
     return 1;
 }
 
-/* rest of the play camera .rodata: Tick's zero vector, file name */
 void clPlayCamera::SetTargetSaturation(float value) {
     targetSaturation = value;
 }
 
+/* Tick's zero vector (the last .rodata before the file name). */
 inline Vec ZeroVec()
 {
     Vec zero = {0.0f, 0.0f, 0.0f};
@@ -238,10 +240,10 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     }
 
     if (lineCam != 0) {
-        y = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][0] + heightOffset;
-        x = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][1];
-        lo = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][2];
-        float hi = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][3] + lo;
+        y = 0.8333333f * g_playCamCharaTable[character][typeRow][0] + heightOffset;
+        x = 0.8333333f * g_playCamCharaTable[character][typeRow][1];
+        lo = 0.8333333f * g_playCamCharaTable[character][typeRow][2];
+        float hi = 0.8333333f * g_playCamCharaTable[character][typeRow][3] + lo;
         src = this->src;
         if (holdMode == CAMHOLD_FOLLOW) {
             Vec sh = shake.GetOffset();
@@ -305,7 +307,7 @@ static void CObj_ClearFlag2(HSD_CObj *cobj) {
     cobj->flags &= ~2;
 }
 
-static double SB_fabsd(double x) {
+static double PlayCam_fabsd(double x) {
     return __fabs(x);
 }
 
@@ -331,7 +333,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
         shake.Step();
     }
 
-    float d = 0.05f * (float)SB_fabsd(targetSaturation - saturation);
+    float d = 0.05f * (float)PlayCam_fabsd(targetSaturation - saturation);
     if (targetSaturation > saturation) {
         saturation += d;
         if (targetSaturation < saturation) {
@@ -395,10 +397,10 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             if (groundBump > 0.0f) {
                 groundBump *= 0.8f;
             }
-            float x = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][0];
-            float y = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][1] - heightOffset;
-            float lo = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][2] + 0.8333333f * (15.0f * saturation);
-            float hi = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][3] + lo;
+            float x = 0.8333333f * g_playCamCharaTable[character][typeRow][0];
+            float y = 0.8333333f * g_playCamCharaTable[character][typeRow][1] - heightOffset;
+            float lo = 0.8333333f * g_playCamCharaTable[character][typeRow][2] + 0.8333333f * (15.0f * saturation);
+            float hi = 0.8333333f * g_playCamCharaTable[character][typeRow][3] + lo;
             hi = FadedDistance(lo, hi);
             {
                 Matrix44 m;
@@ -406,7 +408,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 int i;
                 m.Set(src->matrixD8);
                 Mtx44S_RotY180(&m);
-                m.RotateX(SB_Radians(70.0f * -spin.angle));
+                m.RotateX(PlayCam_Radians(70.0f * -spin.angle));
                 LerpView(m.v, src->response);
                 Mtx4x4_TransposeTo4x3(view.m, out);
                 {
@@ -422,7 +424,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 p.z = hi - groundBump;
                 PSMTXMultVec(out, &p, &p);
                 if (Terrain_GetGroundHeightWithPenetration(&p, &ground, 0, 0, 10.0f) == 1 && p.y < ground) {
-                    if (FAbs_FloatAsDouble(ground - p.y) >= 2.0f) {
+                    if (Math_FAbs(ground - p.y) >= 2.0f) {
                         groundBump = 2.0f;
                     } else {
                         groundBump += 1.2f * (ground - p.y);
@@ -446,7 +448,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 float out[3][4];
                 m.Set(src->matrixD8);
                 Mtx44S_RotY180(&m);
-                m.RotateX(SB_Radians(70.0f * -spin.angle));
+                m.RotateX(PlayCam_Radians(70.0f * -spin.angle));
                 LerpView(m.v, src->response);
                 m2.Set(src->orientation);
                 m2.RotateY(0.017453292519943295 * 180.0f);
@@ -471,10 +473,10 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                     out[1][0] += sh.y;
                     out[2][0] += sh.z;
                 }
-                x = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][0];
-                y = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][1] - heightOffset;
-                lo = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][2] + 0.8333333f * (15.0f * saturation);
-                float hi = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][3] + lo;
+                x = 0.8333333f * g_playCamCharaTable[character][typeRow][0];
+                y = 0.8333333f * g_playCamCharaTable[character][typeRow][1] - heightOffset;
+                lo = 0.8333333f * g_playCamCharaTable[character][typeRow][2] + 0.8333333f * (15.0f * saturation);
+                float hi = 0.8333333f * g_playCamCharaTable[character][typeRow][3] + lo;
                 hi = FadedDistance(lo, hi);
                 lineCam->LinePath_Step(out[0], x, y, hi);
                 PSMTXInverse(out, out);
@@ -506,30 +508,30 @@ float clPlayCamera::FadedDistance(float lo, float hi) {
             fade = 0.0f;
         }
         if (fadeMode == 1) {
-            v = 1.0f - sinf(0.017453292519943295 * SB_FadeAngle(fade));
+            v = 1.0f - sinf(0.017453292519943295 * PlayCam_FadeAngle(fade));
             if (fade <= 0.0f) {
                 fadeMode = 0;
             }
         } else {
-            v = sinf(0.017453292519943295 * SB_FadeAngle(fade));
+            v = sinf(0.017453292519943295 * PlayCam_FadeAngle(fade));
         }
         hi = lo * v + hi * (1.0f - v);
     }
     return hi;
 }
 
-/* Four small functions whose constants stand between those of SetHoldMode
- * and of Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f, 90.0f).
- * Mtx44S_RotY180 and SB_FadeAngle are used above.
- * ASSUMED: SB_YawFlipped and SB_Zoom. The constants 180.0f and 15.0f are
+/* Four small functions whose constants stand between those of SetHoldMode and
+ * of Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f, 90.0f).
+ * Mtx44S_RotY180 and PlayCam_FadeAngle are used above. ASSUMED:
+ * PlayCam_YawFlipped and PlayCam_Zoom. The constants 180.0f and 15.0f are
  * generated at these two places, but the functions that did it are gone from
- * the binary; using these two in the constructor and in Tick changes the
- * code there, so the originals looked different. */
-float SB_FadeAngle(float t) {
+ * the binary; using these two in the constructor and in Tick changes the code
+ * there, so the originals looked different. */
+float PlayCam_FadeAngle(float t) {
     return 90.0f * t;
 }
 
-float SB_Zoom(float sat) {
+float PlayCam_Zoom(float sat) {
     return 15.0f * sat;
 }
 
@@ -537,7 +539,7 @@ void Mtx44S_RotY180(Matrix44 *m) {
     m->RotateY(0.017453292519943295 * 180.0f);
 }
 
-float SB_YawFlipped(float yaw) {
+float PlayCam_YawFlipped(float yaw) {
     return 180.0f + yaw;
 }
 
@@ -581,13 +583,13 @@ void clPlayCamera::LerpView(const float *target, float t)
     t = Saturate<float>(70.0f * t, 0.6f, 1.0f);
     for (int i = 0; i < 3; i++) {
         int row = i * 4;
-        LerpRow(target, t, sShadowLerpRates[i], row);
+        LerpRow(target, t, sViewLerpRates[i], row);
     }
     Mtx34_Orthonormalize(view.m->m);
     *(Vec *)&view.m->v[12] = *(const Vec *)(target + 12);
 }
 
-float SB_Radians(float degrees) {
+float PlayCam_Radians(float degrees) {
     return 0.017453292519943295 * degrees;
 }
 

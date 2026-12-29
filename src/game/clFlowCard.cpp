@@ -185,21 +185,21 @@ extern "C" {
 inline bool CardRenew::RWError() {
     switch (Sci2Card_GetJobResult()) {
     case CARDRW_ERR_WRITE:
-        this->SetError(CARDERRNO_WRITE, CARDERRTEX_WRITE);
+        SetError(CARDERRNO_WRITE, CARDERRTEX_WRITE);
         return true;
     case CARDRW_ERR_JAM:
-        this->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
+        SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
         return true;
     case CARDRW_ERR_PRINTER:
-        this->SetError(CARDERRNO_PRINTER, CARDERRTEX_PRINTER);
+        SetError(CARDERRNO_PRINTER, CARDERRTEX_PRINTER);
         return true;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_SYSTEM:
     case CARDRW_ERR_UNKNOWN:
-        this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
+        SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
         return true;
     case CARDRW_ERR_LINK:
-        this->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
+        SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
         return true;
     case CARDRW_OK:
         return false;

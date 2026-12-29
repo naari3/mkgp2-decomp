@@ -154,27 +154,22 @@ const int g_mgCoinDK[6] = {
     1,
     1
 };
-/* read through g_nokoNokoCoinTables as CoinTable::byCount */
+/* The KP rows are read through g_miniGameCoinTables as CoinTable::byCount. */
 const int g_mgCoinKP_cc0h0[4] = {
     3, 6, 9, 15
 };
-/* read through g_nokoNokoCoinTables as CoinTable::byCount */
 const int g_mgCoinKP_cc0h1[4] = {
     3, 6, 9, 15
 };
-/* read through g_nokoNokoCoinTables as CoinTable::byCount */
 const int g_mgCoinKP_cc1h0[4] = {
     3, 6, 9, 15
 };
-/* read through g_nokoNokoCoinTables as CoinTable::byCount */
 const int g_mgCoinKP_cc1h1[4] = {
     3, 6, 9, 15
 };
-/* read through g_nokoNokoCoinTables as CoinTable::byCount */
 const int g_mgCoinKP_cc2h0[4] = {
     3, 6, 9, 15
 };
-/* read through g_nokoNokoCoinTables as CoinTable::byCount */
 const int g_mgCoinKP_cc2h1[4] = {
     3, 6, 9, 15
 };
@@ -335,7 +330,7 @@ const void *g_miniGameCardCourseData[8][3][2] = {
     }
 };
 /* Coin step tables, {threshold, coins} pairs ending in a {-1, -1} sentinel,
- * reached through g_nokoNokoCoinTables. The four groups A-D hold six copies
+ * reached through g_miniGameCoinTables. The four groups A-D hold six copies
  * each of the same thresholds. */
 extern const MiniGameStep g_miniGameCoinStepsA0[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
 extern const MiniGameStep g_miniGameCoinStepsA1[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
@@ -361,7 +356,7 @@ extern const MiniGameStep g_miniGameCoinStepsD2[7] = { { 1, 2 }, { 30, 4 }, { 40
 extern const MiniGameStep g_miniGameCoinStepsD3[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
 extern const MiniGameStep g_miniGameCoinStepsD4[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
 extern const MiniGameStep g_miniGameCoinStepsD5[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
-const void *g_nokoNokoCoinTables[8][3][2] = {
+const void *g_miniGameCoinTables[8][3][2] = {
     {
         { &g_mgCoinMR[0], &g_mgCoinMR[1] },
         { &g_mgCoinMR[2], &g_mgCoinMR[3] },
@@ -445,10 +440,8 @@ const void *g_miniGameCourseData[8][3][2] = {
         { &g_mgCourseDN[4], &g_mgCourseDN[5] },
     },
 };
-/* Cup-to-course helpers for the NokoNoko challenge coin tables. MiniGame
- * emits the card-valid table before the card-invalid table.
- */
-
+/* The course row of the mini-game tables for the current cup (ura cups
+ * 9.. share the rows of cups 1..). */
 static int course_index() {
     int course = g_cupId;
     if (course >= 9) {
@@ -461,18 +454,15 @@ static int course_index() {
 
 }
 
-/* clCGame: the mini-game base class (coin challenges, rival run, ...). Its
- * destructor is the key function; Update and Draw are empty. */
-
 static int CupIndex() {
     int cup = g_cupId;
     ToCupRankColumn(cup);
     return cup;
 }
 
-/* The unit is compiled with -inline deferred: functions are generated in
- * reverse source order, so the definitions below run from the last address
- * to the first. */
+/* clCGame, the mini-game base class: its destructor is the key function;
+ * Update and Draw are empty. The unit is compiled with -inline deferred, so
+ * the definitions below run from the last address to the first. */
 void clCGame::Draw() {}
 
 int clCGame::Update() {}
@@ -555,7 +545,7 @@ const void *MiniGame_GetCourseData() {
     }
 }
 
-union CoinTable *NokoNokoChallenge_GetCoinDivisor() {
+union CoinTable *MiniGame_GetCoinTable() {
     int course = course_index();
     int half = g_roundIndex > 3 ? 1 : 0;
     int cc = g_ccClass;
@@ -563,7 +553,7 @@ union CoinTable *NokoNokoChallenge_GetCoinDivisor() {
     if (course < 0 || half < 0 || cc < 0) {
         return 0;
     }
-    return (union CoinTable *)g_nokoNokoCoinTables[course][cc][half];
+    return (union CoinTable *)g_miniGameCoinTables[course][cc][half];
 }
 }
 
@@ -578,13 +568,10 @@ union CoinTable *NokoNokoChallenge_GetCoinDivisor() {
  * literals (.sdata2 0x806D6E40..0x806D6E4C) follow the four end markers
  * above, which puts the timer in this file. */
 
-struct clRankLog;
+/* card2.cpp; no header declares it */
+extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, unsigned char update);
 
-class clRankLog;
-struct PlayerData;
-extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update); /* card2.cpp; no header declares it */
-
-int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */
+int clCGame::TransitionToResult() {
     SetSyncTarget(SYNC_PLAY_END);
     return 0xD;
 }
@@ -594,12 +581,10 @@ static int CupIndexOf(int cup) {
     ToCupRankColumn(cup);
     return cup;
 }
-/* The same index, taken from where the cup is stored. The pointer comes in
- * untyped: the conversion keeps this read apart from the caller's own reads
- * of the cup (the target loads g_cupId again right after the test) and the
- * index is computed in a second register, both arms kept. */
-static int CupIndexAt(const void *cup) {
-    int idx = *(const int *)cup;
+/* The same index, taken from where the cup is stored. The pointer is const
+ * itself, which keeps this read apart from the caller's own reads of the cup. */
+static int CupIndexAt(const int *const cup) {
+    int idx = *cup;
     if (idx >= 9) {
         idx -= 9;
     } else {
@@ -612,7 +597,7 @@ static void CheckCard(int round, int cc, int cup) {
         IsCardPlayAvailable();
     }
 }
-int clCGame::CalcResultText(unsigned char goal, int text) { /* CalcResultText__7clCGameFUci */
+int clCGame::CalcResultText(unsigned char goal, int text) {
     clRankLog *hook = teSingleton<clRankLog>::GetInstance();
     int result = 0;
     int afterFinal = g_roundIndex > 3 ? 1 : 0;
@@ -639,7 +624,7 @@ int clCGame::CalcResultText(unsigned char goal, int text) { /* CalcResultText__7
 }
 
 /* Win and lose voice per character (.rodata 0x80355840..0x803558A8). */
-const int g_nokoNokoResultSounds[CHARA_COUNT][2] = {
+const int g_miniGameResultSounds[CHARA_COUNT][2] = {
     { 234, 219 }, /* CHARA_MARIO */
     { 255, 249 }, /* CHARA_LUIGI */
     { 268, 270 }, /* CHARA_WARIO */
@@ -660,10 +645,10 @@ static void PlayFinishSounds(int character, int won) {
     if (g_cupId == CUP_RB_CHALLENGE) {
         ClSound_StopGroup(g_characterId + 9);
     }
-    SoundMgr_PlaySE(g_nokoNokoResultSounds[character][won ? 0 : 1]);
+    SoundMgr_PlaySE(g_miniGameResultSounds[character][won ? 0 : 1]);
 }
 
-void clCGame::SaveResult(int coins, unsigned int won) { /* SaveResult__7clCGameFiUi */
+void clCGame::SaveResult(int coins, unsigned int won) {
     int characterId = g_characterId;
     if (IsCardPlayAvailable() == 1) {
         /* With a card, any coin counts as a win: coins > 0. */
@@ -676,14 +661,14 @@ void clCGame::SaveResult(int coins, unsigned int won) { /* SaveResult__7clCGameF
     }
 }
 
-unsigned char clCGame::HandleBrakeInput(bool brake) { /* HandleBrakeInput__7clCGameFb */
+unsigned char clCGame::HandleBrakeInput(bool brake) {
     if (!brake || g_ccClass == CCCLASS_150) {
-        this->brakeHoldTime = 0.0f;
+        brakeHoldTime = 0.0f;
         return 0;
     }
-    this->brakeHoldTime += 0.016666668f;
-    if (this->brakeHoldTime >= 4.0f) {
-        this->brakeHoldTime = 4.0f;
+    brakeHoldTime += 0.016666668f;
+    if (brakeHoldTime >= 4.0f) {
+        brakeHoldTime = 4.0f;
         return 1;
     }
     return 0;

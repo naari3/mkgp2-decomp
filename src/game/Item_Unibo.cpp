@@ -1,5 +1,6 @@
 /* 0x8011CC34..0x8011D118: the sea urchin (ITEM_UNIBO, it_u_05_uni.dat) and
  * the urchin stuck on a kart. */
+#include "game/SoundIds.h"
 #include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
@@ -47,7 +48,7 @@ void Item_Tick_Unibo(ItemObject *self) {
                 }
             }
         }
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
     } else {
         Item_BuildLocalTransformFromHandJoint(5.0f, 0.0f, 0.5f, self, 1);
     }
@@ -86,16 +87,16 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     Item_HideInFirstPerson(self, w->driver);
     if (self->variant == 0) {
         if (w->seCh < 0) {
-            w->seCh = SoundMgr_FindFreeSEChannel(0xCC);
+            w->seCh = SoundMgr_FindFreeSEChannel(SE_UNIBO_LOOP);
             if (w->seCh >= 0) {
-                SoundMgr_PlaySE_Positional(0xCC, self->position, w->seCh);
+                SoundMgr_PlaySE_Positional(SE_UNIBO_LOOP, self->position, w->seCh);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0xCC, self->position, w->seCh);
+            SoundMgr_PlaySE_WithChannel(SE_UNIBO_LOOP, self->position, w->seCh);
         }
     }
-    if (ItemCollision_Check(self) == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
-        ItemHit_Dispatch(self, 0, 0, 0);
+    if (self->CheckCollision() == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
+        self->DispatchHit(0, 0, 0);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
     }
@@ -110,11 +111,11 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     if (w->timers[0] == 0) {
         if (Item_FadeStep(self, 0.1f)) {
             if (w->seCh >= 0) {
-                SoundMgr_StopSE_OrSpecial(0xCC, w->seCh);
+                SoundMgr_StopSE_OrSpecial(SE_UNIBO_LOOP, w->seCh);
                 w->seCh = -1;
             }
             ItemTracker_ReleaseLock(self);
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
             return;
         }
     }

@@ -26,7 +26,7 @@ enum TerrainFlag {
 
 /* The terrain type Terrain_FlagsToTypeId picks from the flags
  * (g_terrainTypeTable): what the kart effects key on (KartFxState::terrain,
- * KartFx_DispatchByTerrain: dust, tyre marks, splashes, grass). */
+ * DrawEffect::DispatchTerrainFx: dust, tyre marks, splashes, grass). */
 enum TerrainType {
     TERRAIN_NONE = 0,
     TERRAIN_ROAD = 1,          /* road, run-off, wire mesh, cobblestones */

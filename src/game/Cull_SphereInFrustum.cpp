@@ -44,8 +44,6 @@ Occluder *g_occluders;
 Occluder *g_activeOccluders;
 Vec g_cullViewCenter;
 
-struct HSD_JObj;
-struct HSD_PObj;
 /* miyazakishare.cpp; no header declares it. */
 unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 
@@ -131,6 +129,18 @@ inline void FrustumPlane::MakePlane(Vec *a, Vec *b, Vec *c) {
     d = -(n.x * a->x + n.y * a->y + n.z * a->z);
 }
 
+static inline void MirrorY(Vec &mirrored, Vec &corner) {
+    mirrored.x = corner.x;
+    mirrored.y = -corner.y;
+    mirrored.z = corner.z;
+}
+
+static inline void MirrorX(Vec &mirrored, Vec &corner) {
+    mirrored.x = -corner.x;
+    mirrored.y = corner.y;
+    mirrored.z = corner.z;
+}
+
 /* The view-space frustum of a camera with vertical field of view fovy
  * (radians): the clip distances and the four side planes through the eye. */
 void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
@@ -148,30 +158,22 @@ void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
         farCorner.x = farZ * tanHalfFovX;
         farCorner.y = -farZ * tanHalfFovY;
         farCorner.z = farZ;
-        mirroredCorner.x = farCorner.x;
-        mirroredCorner.y = -farCorner.y;
-        mirroredCorner.z = farCorner.z;
+        MirrorY(mirroredCorner, farCorner);
         right.MakePlane(&origin, &farCorner, &mirroredCorner);
         farCorner.x = -farZ * tanHalfFovX;
         farCorner.y = farZ * tanHalfFovY;
         farCorner.z = farZ;
-        mirroredCorner.x = farCorner.x;
-        mirroredCorner.y = -farCorner.y;
-        mirroredCorner.z = farCorner.z;
+        MirrorY(mirroredCorner, farCorner);
         left.MakePlane(&origin, &farCorner, &mirroredCorner);
         farCorner.x = -farZ * tanHalfFovX;
         farCorner.y = -farZ * tanHalfFovY;
         farCorner.z = farZ;
-        mirroredCorner.x = -farCorner.x;
-        mirroredCorner.y = farCorner.y;
-        mirroredCorner.z = farCorner.z;
+        MirrorX(mirroredCorner, farCorner);
         bottom.MakePlane(&origin, &farCorner, &mirroredCorner);
         farCorner.x = farZ * tanHalfFovX;
         farCorner.y = farZ * tanHalfFovY;
         farCorner.z = farZ;
-        mirroredCorner.x = -farCorner.x;
-        mirroredCorner.y = farCorner.y;
-        mirroredCorner.z = farCorner.z;
+        MirrorX(mirroredCorner, farCorner);
         top.MakePlane(&origin, &farCorner, &mirroredCorner);
     }
 }
@@ -378,7 +380,8 @@ inline unsigned char Occluder::SphereNotOccluded(Vec *viewCenter, float radius) 
     return 0;
 }
 
-/* Same frustum test as SphereInViewFrustum, writing the view-space centre to g_cullViewCenter. */
+/* Same frustum test as SphereInViewFrustum, writing the view-space centre to
+ * g_cullViewCenter. */
 static unsigned char SphereInViewFrustumGlobal(Vec *center, float radius) {
     g_cullViewCenter.z = g_cullViewMtx[2][0] * center->x + g_cullViewMtx[2][1] * center->y +
                          g_cullViewMtx[2][2] * center->z + g_cullViewMtx[2][3];

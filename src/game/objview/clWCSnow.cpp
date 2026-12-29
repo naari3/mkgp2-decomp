@@ -129,6 +129,15 @@ inline void clWCSnow::UpdateParticle(SnowParticle *q, float motion) {
     }
 }
 
+/* A new flake is transparent; its fall, swing and turn are random. */
+inline void clWCSnow::StartParticle(SnowParticle *p) {
+    p->alpha = 0.0f;
+    p->speed = RandomParam(0.003f, 0.008f);
+    p->amplitude = RandomParam(0.001f, 0.003f);
+    p->angle = RandomParam(0.0f, 360.0f);
+    p->angularSpeed = RandomParam(4.0f, 8.0f);
+}
+
 /* Follows the camera: snow is on while the last frame's eye position is
  * inside a zone. Turning on scatters 25 flakes over the screen; after that
  * one flake starts at the top every 3-7 frames. The camera's forward motion
@@ -184,11 +193,7 @@ void clWCSnow::Update() {
                 p->x = RandomX(0.0f, 1.0f);
                 p->y = RandomY(0.0f, 1.0f);
                 p->depth = RandomParam(-65.0f, -60.0f);
-                p->alpha = 0.0f;
-                p->speed = RandomParam(0.003f, 0.008f);
-                p->amplitude = RandomParam(0.001f, 0.003f);
-                p->angle = RandomParam(0.0f, 360.0f);
-                p->angularSpeed = RandomParam(4.0f, 8.0f);
+                StartParticle(p);
             }
             delay = 0;
         } else if (delay != 0) {
@@ -200,11 +205,7 @@ void clWCSnow::Update() {
                 p->x = RandomX(0.0f, 1.0f);
                 p->y = 0.0f;
                 p->depth = RandomParam(-60.0f, -10.0f);
-                p->alpha = 0.0f;
-                p->speed = RandomParam(0.003f, 0.008f);
-                p->amplitude = RandomParam(0.001f, 0.003f);
-                p->angle = RandomParam(0.0f, 360.0f);
-                p->angularSpeed = RandomParam(4.0f, 8.0f);
+                StartParticle(p);
                 delay = (int)RandomDelay(3.0f, 7.0f);
             }
         }

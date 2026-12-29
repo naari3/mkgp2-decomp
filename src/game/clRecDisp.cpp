@@ -3,6 +3,7 @@
  * the static initializer of the digit tables (0x80248028), with the
  * std::list<float> functions between. Deferred inlining: functions are
  * defined in reverse address order. */
+#include "game/types/Vec2.h"
 #include "game/clRecDisp.h"
 #include "game/RaceDigitsPrivate.h"
 #include "game/types/ResCtrl.h"
@@ -14,42 +15,42 @@
 extern "C" {
 /* Each digit starts where the one before it ends, so the x offsets after the
  * first are computed at startup (the static initializer). */
-float g_recDigitOffsets[3][10][2] = {
+Vec2 g_recDigitOffsets[3][10] = {
     {
         { 0.0f, 0.0f },
-        { 11.0f + g_recDigitOffsets[0][0][0], 0.0f },
-        { 11.0f + g_recDigitOffsets[0][1][0], 0.0f },
-        { 7.0f + g_recDigitOffsets[0][2][0], 0.0f },
-        { 11.0f + g_recDigitOffsets[0][3][0], 0.0f },
-        { 11.0f + g_recDigitOffsets[0][4][0], 0.0f },
-        { 7.0f + g_recDigitOffsets[0][5][0], 0.0f },
-        { 11.0f + g_recDigitOffsets[0][6][0], 0.0f },
-        { 11.0f + g_recDigitOffsets[0][7][0], 0.0f },
-        { 11.0f + g_recDigitOffsets[0][8][0], 0.0f }
+        { 11.0f + g_recDigitOffsets[0][0].x, 0.0f },
+        { 11.0f + g_recDigitOffsets[0][1].x, 0.0f },
+        { 7.0f + g_recDigitOffsets[0][2].x, 0.0f },
+        { 11.0f + g_recDigitOffsets[0][3].x, 0.0f },
+        { 11.0f + g_recDigitOffsets[0][4].x, 0.0f },
+        { 7.0f + g_recDigitOffsets[0][5].x, 0.0f },
+        { 11.0f + g_recDigitOffsets[0][6].x, 0.0f },
+        { 11.0f + g_recDigitOffsets[0][7].x, 0.0f },
+        { 11.0f + g_recDigitOffsets[0][8].x, 0.0f }
     },
     {
         { 0.0f, 0.0f },
-        { 11.0f + g_recDigitOffsets[1][0][0], 0.0f },
-        { 11.0f + g_recDigitOffsets[1][1][0], 0.0f },
-        { 7.0f + g_recDigitOffsets[1][2][0], 0.0f },
-        { 11.0f + g_recDigitOffsets[1][3][0], 0.0f },
-        { 11.0f + g_recDigitOffsets[1][4][0], 0.0f },
-        { 7.0f + g_recDigitOffsets[1][5][0], 0.0f },
-        { 11.0f + g_recDigitOffsets[1][6][0], 0.0f },
-        { 11.0f + g_recDigitOffsets[1][7][0], 0.0f },
-        { 11.0f + g_recDigitOffsets[1][8][0], 0.0f }
+        { 11.0f + g_recDigitOffsets[1][0].x, 0.0f },
+        { 11.0f + g_recDigitOffsets[1][1].x, 0.0f },
+        { 7.0f + g_recDigitOffsets[1][2].x, 0.0f },
+        { 11.0f + g_recDigitOffsets[1][3].x, 0.0f },
+        { 11.0f + g_recDigitOffsets[1][4].x, 0.0f },
+        { 7.0f + g_recDigitOffsets[1][5].x, 0.0f },
+        { 11.0f + g_recDigitOffsets[1][6].x, 0.0f },
+        { 11.0f + g_recDigitOffsets[1][7].x, 0.0f },
+        { 11.0f + g_recDigitOffsets[1][8].x, 0.0f }
     },
     {
         { 0.0f, 0.0f },
-        { 24.0f + g_recDigitOffsets[2][0][0], 0.0f },
-        { 18.0f + g_recDigitOffsets[2][1][0], 0.0f },
-        { 18.0f + g_recDigitOffsets[2][2][0], 0.0f },
-        { 24.0f + g_recDigitOffsets[2][3][0], 0.0f },
-        { 18.0f + g_recDigitOffsets[2][4][0], 0.0f },
-        { 12.0f + g_recDigitOffsets[2][5][0], 0.0f },
-        { 16.8f + g_recDigitOffsets[2][6][0], 4.0f },
-        { 16.8f + g_recDigitOffsets[2][7][0], 4.0f },
-        { 16.8f + g_recDigitOffsets[2][8][0], 4.0f }
+        { 24.0f + g_recDigitOffsets[2][0].x, 0.0f },
+        { 18.0f + g_recDigitOffsets[2][1].x, 0.0f },
+        { 18.0f + g_recDigitOffsets[2][2].x, 0.0f },
+        { 24.0f + g_recDigitOffsets[2][3].x, 0.0f },
+        { 18.0f + g_recDigitOffsets[2][4].x, 0.0f },
+        { 12.0f + g_recDigitOffsets[2][5].x, 0.0f },
+        { 16.8f + g_recDigitOffsets[2][6].x, 4.0f },
+        { 16.8f + g_recDigitOffsets[2][7].x, 4.0f },
+        { 16.8f + g_recDigitOffsets[2][8].x, 4.0f }
     }
 };
 /* Where the panels stand: in the other modes, and in time attack. The lap
@@ -224,8 +225,8 @@ void DigitPanel::Update() {
             }
         }
         float value = tweens[i].Value();
-        SpriteHandle_SetPos(sprites[i], position.x + g_recDigitOffsets[style][i][0] - value,
-                            position.y + g_recDigitOffsets[style][i][1]);
+        SpriteHandle_SetPos(sprites[i], position.x + g_recDigitOffsets[style][i].x - value,
+                            position.y + g_recDigitOffsets[style][i].y);
         SpriteHandle_SetScale(sprites[i], size, size);
         SpriteLayer_SetResource(sprites[i], resource);
         SpriteHandle_SetActiveFlag(sprites[i], 1);

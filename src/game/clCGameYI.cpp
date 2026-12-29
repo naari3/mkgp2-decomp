@@ -343,6 +343,8 @@ struct CoinIcons {
         SpriteHandle_ResetAll();
     }
     void SetIcons(int shown);
+    void CreateIcon(ResCtrl &rc, int i, int resId);
+    void CreateScaledIcon(ResCtrl &rc, int i, int resId, float scale);
     void UpdateIcons();
 };
 
@@ -358,6 +360,20 @@ extern "C" const Vec2 g_coinChallengeHudPos[9] = {
     {345.0f, 69.25f}, {365.0f, 76.25f}, {380.0f, 83.25f}, {398.0f, 83.25f}
 };
 
+inline void CoinIcons::CreateIcon(ResCtrl &rc, int i, int resId) {
+    rc.resId = resId;
+    rc.Show(g_coinChallengeHudPos[i].x, g_coinChallengeHudPos[i].y, 1.0f);
+    icons[i] = rc.CreateHandle(0);
+}
+
+inline void CoinIcons::CreateScaledIcon(ResCtrl &rc, int i, int resId, float scale) {
+    rc.resId = resId;
+    rc.Show(g_coinChallengeHudPos[i].x, g_coinChallengeHudPos[i].y, 1.0f);
+    rc.SetScale(scale);
+    icons[i] = rc.CreateHandle(0);
+}
+
+
 #include "game/FlowScene.h"
 #include "game/KartItem.h"
 #include "game/StrPcbDevice.h"
@@ -370,44 +386,23 @@ CoinIcons::CoinIcons(int n) {
     PreloadResource(RES_CH_COUNTER_SLASH);
     PreloadResource(RES_CHALLENGE_COIN);
     ResCtrl rc;
-    rc.resId = RES_CH_COUNTER_PLATE;
-    rc.Show(g_coinChallengeHudPos[0].x, g_coinChallengeHudPos[0].y, 1.0f);
-    icons[0] = rc.CreateHandle(0);
+    CreateIcon(rc, 0, RES_CH_COUNTER_PLATE);
     rc.Clear();
-    rc.resId = RES_CHALLENGE_COIN;
-    rc.Show(g_coinChallengeHudPos[1].x, g_coinChallengeHudPos[1].y, 1.0f);
-    icons[1] = rc.CreateHandle(0);
+    CreateIcon(rc, 1, RES_CHALLENGE_COIN);
     rc.Clear();
-    rc.resId = RES_CH_COUNTER_COIN_CAPTION;
-    rc.Show(g_coinChallengeHudPos[2].x, g_coinChallengeHudPos[2].y, 1.0f);
-    icons[2] = rc.CreateHandle(0);
+    CreateIcon(rc, 2, RES_CH_COUNTER_COIN_CAPTION);
     rc.Clear();
-    rc.resId = RES_CH_COUNTER_TIMES;
-    rc.Show(g_coinChallengeHudPos[3].x, g_coinChallengeHudPos[3].y, 1.0f);
-    icons[3] = rc.CreateHandle(0);
+    CreateIcon(rc, 3, RES_CH_COUNTER_TIMES);
     rc.Clear();
-    rc.resId = RES_COIN_DIGIT_0;
-    rc.Show(g_coinChallengeHudPos[4].x, g_coinChallengeHudPos[4].y, 1.0f);
-    icons[4] = rc.CreateHandle(0);
+    CreateIcon(rc, 4, RES_COIN_DIGIT_0);
     rc.Clear();
-    rc.resId = RES_COIN_DIGIT_0;
-    rc.Show(g_coinChallengeHudPos[5].x, g_coinChallengeHudPos[5].y, 1.0f);
-    icons[5] = rc.CreateHandle(0);
+    CreateIcon(rc, 5, RES_COIN_DIGIT_0);
     rc.Clear();
-    rc.resId = RES_CH_COUNTER_SLASH;
-    rc.Show(g_coinChallengeHudPos[6].x, g_coinChallengeHudPos[6].y, 1.0f);
-    rc.SetScale(0.8f);
-    icons[6] = rc.CreateHandle(0);
+    CreateScaledIcon(rc, 6, RES_CH_COUNTER_SLASH, 0.8f);
     rc.Clear();
-    rc.resId = n / 10 + RES_COIN_DIGIT_0;
-    rc.Show(g_coinChallengeHudPos[7].x, g_coinChallengeHudPos[7].y, 1.0f);
-    rc.SetScale(0.6f);
-    icons[7] = rc.CreateHandle(0);
+    CreateScaledIcon(rc, 7, n / 10 + RES_COIN_DIGIT_0, 0.6f);
     rc.Clear();
-    rc.resId = n % 10 + RES_COIN_DIGIT_0;
-    rc.Show(g_coinChallengeHudPos[8].x, g_coinChallengeHudPos[8].y, 1.0f);
-    rc.SetScale(0.6f);
-    icons[8] = rc.CreateHandle(0);
+    CreateScaledIcon(rc, 8, n % 10 + RES_COIN_DIGIT_0, 0.6f);
     exiting = 0;
     slide = 0.0f;
 }
@@ -434,12 +429,12 @@ clCGameYI::clCGameYI() {
     g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;
     g_courseObjectLap=1; active=0; won=0; endDelay=0; resultFrames=0;
     g_raceTimeRemaining=(float)MiniGame_GetTimerValue();
-    PreloadEffectResources(9); PreloadEffectResources(10);
+    PreloadEffectResources(FXSET_KART); PreloadEffectResources(FXSET_ITEM_HIT);
     targetCoins=(int)*(const float *)MiniGame_GetCourseData(); icons=new CoinIcons(targetCoins);
     CoinIcons* display=icons;
     SpriteLayer_SetResource(display->icons[5], RES_COIN_DIGIT_0);
     SpriteLayer_SetResource(display->icons[4], RES_BLANK);
-    awards=0; divisor=NokoNokoChallenge_GetCoinDivisor()->divisor;
+    awards=0; divisor=MiniGame_GetCoinTable()->divisor;
     int highRound=(g_roundIndex >= ROUND_INDEX_URA_FIRST) ? 1 : 0;
     CoinSystem_Init(g_coinChallengeCoinSets[g_ccClass][highRound], COIN_KIND_ITEM);
     CoinSystem_RespawnWaitingCoins();

@@ -28,11 +28,11 @@
 
 /* The bikuuri ball (ITEM_BIKUURI_BALL, it_t_03_surprise_ball.dat), the
  * surprise ball. Held until used, then tossed and falling for up to 60
- * frames, steering by Item_HomingScanAndSteer (Item_BikuuriBall_HeldThrown).
- * Whatever it meets (a kart, an item, a wall, the ground) or the end of its
- * time make it burst into its cloud (ITEM_BIKUURI_BALL_HIT,
- * Item_Tick_BikuuriBallBurst in Item_Explosion.cpp); pushed, it circles
- * the pusher. */
+ * frames, steering by ItemObject::HomingScanAndSteer
+ * (Item_BikuuriBall_HeldThrown). Whatever it meets (a kart, an item, a wall,
+ * the ground) or the end of its time make it burst into its cloud
+ * (ITEM_BIKUURI_BALL_HIT, Item_Tick_BikuuriBallBurst in Item_Explosion.cpp);
+ * pushed, it circles the pusher. */
 static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
@@ -42,8 +42,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 static void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *o = ItemObject_SpawnWithAlias(ITEM_BIKUURI_BALL_HIT, 0xFF);
     if (o) {
-        *(unsigned char *)&o->common.aliased =
-            sub->aliased; /* stored as a plain byte: the target reloads after it */
+        o->common.SetAliased(sub->aliased);
         o->common.aliasKind = sub->aliasKind;
         Vec3_Copy(&o->position, &self->position);
         o->common.owner = sub->owner;
@@ -140,9 +139,9 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         self->velocity.y += -0.1f;
-        Item_HomingScanAndSteer(self, &self->rotation.y, 1);
-        Item_EaseScale(self, 1.0f);
-        collision = ItemCollision_Check(self);
+        self->HomingScanAndSteer(&self->rotation.y, 1);
+        self->EaseScale(1.0f);
+        collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -156,7 +155,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (collision == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, 0, 0);
+                self->DispatchHit(0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &sub->target);
             if (collision != ITEMCOLL_HELD) {
@@ -191,12 +190,12 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, 0, 0) != 0) {
+        if (self->CheckWallCollision(0, 0) != 0) {
             Item_Stop(self);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
-        if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
+        if (self->AdvanceFallingDrop(0.0f, &landed, 0) && landed) {
             Item_Stop(self);
             Item_HitOffAndReact(self, ITEM_REACT_LANDED);
             return;
@@ -208,8 +207,8 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

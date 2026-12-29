@@ -87,6 +87,16 @@ int PlayStats_BeginPlaySession() {
     return 1;
 }
 
+/* Adds the seconds since the session started to the play time counters. */
+static void AddSessionSeconds() {
+    int delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
+    g_playStats.playSeconds += delta;
+    if (g_gameMode == GAMEMODE_GP) {
+        g_playStats.grandPrixSeconds += delta;
+    }
+    OperationClock_Commit();
+}
+
 /* Game over: count the character play and add the session's seconds to the
  * play time (and to the GP time in GP). */
 int PlayStats_EndPlaySession() {
@@ -94,12 +104,7 @@ int PlayStats_EndPlaySession() {
         return 0;
     }
     PlayStats_CountCharacterPlay();
-    int delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
-    g_playStats.playSeconds += delta;
-    if (g_gameMode == GAMEMODE_GP) {
-        g_playStats.grandPrixSeconds += delta;
-    }
-    OperationClock_Commit();
+    AddSessionSeconds();
     g_playStatsSinglePlayJoins = 0;
     g_playSessionActive = 0;
     g_playSessionStartSeconds = 0;
@@ -112,12 +117,7 @@ int PlayStats_TickActiveSessionSeconds() {
     if (g_playSessionActive == 0) {
         return 0;
     }
-    int delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
-    g_playStats.playSeconds += delta;
-    if (g_gameMode == GAMEMODE_GP) {
-        g_playStats.grandPrixSeconds += delta;
-    }
-    OperationClock_Commit();
+    AddSessionSeconds();
     return g_playSessionStartSeconds = DailyClock_GetCurrentSeconds(g_playStatsClock);
 }
 

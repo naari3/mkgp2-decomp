@@ -54,7 +54,16 @@ static const int sCourseTitleRes[2][8][2] = {
       { 0x1A84, 0x1A85 }, { 0x1A86, 0x1A87 }, { 0x1A78, 0x1A79 }, { 0x1A7C, 0x1A7D } }
 };
 static const float s_partX[9] = { 165.0f, 206.0f, 243.0f, 274.0f, 315.0f, 361.0f, 399.0f, 440.0f, 483.0f };
-static const short s_courseRes[8][2] = { { 0x1AB6, 0x1AB7 }, { 0x1ABA, 0x1ABB }, { 0x1AC4, 0x1AC5 }, { 0x1AC6, 0x1AC7 }, { 0x1AC8, 0x1AC9 }, { 0x1ACA, 0x1ACB }, { 0x1AB4, 0x1AB5 }, { 0x1AB8, 0x1AB9 } };
+static const short s_courseRes[8][2] = {
+    { 0x1AB6, 0x1AB7 }, /* CUP_MR */
+    { 0x1ABA, 0x1ABB }, /* CUP_DK */
+    { 0x1AC4, 0x1AC5 }, /* CUP_WC */
+    { 0x1AC6, 0x1AC7 }, /* CUP_PC */
+    { 0x1AC8, 0x1AC9 }, /* CUP_KP */
+    { 0x1ACA, 0x1ACB }, /* CUP_RB */
+    { 0x1AB4, 0x1AB5 }, /* CUP_YI */
+    { 0x1AB8, 0x1AB9 } /* CUP_DN */
+};
 static const float s_rowY[3] = { 244.0f, 278.0f, 312.0f };
 /* The lap and value columns, by isEnglishVersion(). */
 static const float kLapX[2] = { 76.0f, 52.0f };

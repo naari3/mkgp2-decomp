@@ -154,6 +154,12 @@ void clMessageTask::Draw() {
     }
 }
 
+inline void clMessageTask::SetAlpha(float t) {
+    sprite->alpha = t;
+    unsigned int c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
+    message.SetColor(c);
+}
+
 void clMessageTask::Update() {
     if (done == 1) {
         return;
@@ -162,9 +168,7 @@ void clMessageTask::Update() {
     switch (phase) {
     case 0: {
         float t = (float)timer / 30.0f;
-        sprite->alpha = t;
-        unsigned int c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
-        message.SetColor(c);
+        SetAlpha(t);
         if (timer >= 30) {
             timer = 0;
             phase++;
@@ -179,9 +183,7 @@ void clMessageTask::Update() {
         break;
     case 2: {
         float t = 1.0f - (float)timer / 30.0f;
-        sprite->alpha = t;
-        unsigned int c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
-        message.SetColor(c);
+        SetAlpha(t);
         if (timer >= 30) {
             timer = 0;
             done = 1;
@@ -231,7 +233,7 @@ void clAccoladeTask::Update() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (stage) {
     case STAGE_FADE_IN: {
-        unsigned int c = (unsigned char)(int)(255.0f * (1.0f - timer / 30.0f));
+        unsigned char c = (int)(255.0f * (1.0f - timer / 30.0f));
         fade.SetColor(c);
         if (timer >= 30.0f) {
             timer = 0.0f;
@@ -240,13 +242,13 @@ void clAccoladeTask::Update() {
         break;
     }
     case STAGE_HOLD:
-        if (timer >= 90.0f || (unsigned char)pressed) {
+        if (timer >= 90.0f || pressed) {
             timer = 0.0f;
             stage = STAGE_DIM;
         }
         break;
     case STAGE_DIM: {
-        unsigned int c = (unsigned char)(int)(90.0f * (timer / 30.0f));
+        unsigned char c = (int)(90.0f * (timer / 30.0f));
         dim.SetColor(c);
         if (timer >= 30.0f) {
             timer = 0.0f;
@@ -268,7 +270,7 @@ void clAccoladeTask::Update() {
         }
         break;
     case STAGE_FADE_OUT: {
-        unsigned int c = (unsigned char)(int)(255.0f * (timer / 80.0f));
+        unsigned char c = (int)(255.0f * (timer / 80.0f));
         fade.SetColor(c);
         if (timer >= 80.0f) {
             timer = 0.0f;
@@ -314,34 +316,34 @@ void clStaffrollTask::Draw() {
 
 extern "C" {
 void ResultFlakes::Update() {
-    if (!this->stopped) {
-        if (++this->timer >= this->interval) {
+    if (!stopped) {
+        if (++timer >= interval) {
             ResultFlakes_Spawn(this);
-            this->timer = 0;
-            this->interval = rand() % 100 + 60;
+            timer = 0;
+            interval = rand() % 100 + 60;
         }
     }
     for (int i = 0; i < 3; ++i) {
-        if (this->e[i].on >= 0) {
-            this->e[i].vy += 0.1f;
-            this->e[i].x += this->e[i].vx;
-            this->e[i].y += this->e[i].vy;
-            this->e[i].on++;
-            if ((this->e[i].on & 3) == 0) {
-                ResultStar *entry = &this->e[i];
+        if (e[i].on >= 0) {
+            e[i].vy += 0.1f;
+            e[i].x += e[i].vx;
+            e[i].y += e[i].vy;
+            e[i].on++;
+            if ((e[i].on & 3) == 0) {
+                ResultStar *entry = &e[i];
                 for (int j = 0; j < 10; ++j) {
                     ResultSparkle *sub = &entry->subs[j];
                     if (sub->n < 0) {
                         sub->n = 0;
-                        sub->x = (0.1f * (float)(rand() % 70) + this->e[i].x) + 0.5f;
-                        sub->y = (this->e[i].y - 0.1f * (float)(rand() % 150)) - 5.0f;
-                        sub->z = this->e[i].z;
+                        sub->x = (0.1f * (float)(rand() % 70) + e[i].x) + 0.5f;
+                        sub->y = (e[i].y - 0.1f * (float)(rand() % 150)) - 5.0f;
+                        sub->z = e[i].z;
                         break;
                     }
                 }
             }
-            ResultStar_AdvanceSparkles(&this->e[i]);
-            if (this->e[i].y >= 550.0f) ResultStar_Reset(&this->e[i]);
+            ResultStar_AdvanceSparkles(&e[i]);
+            if (e[i].y >= 550.0f) ResultStar_Reset(&e[i]);
         }
     }
 }
@@ -462,7 +464,7 @@ void clStaffrollTask::Update() {
             fade = 30.0f;
         }
         DrawScreenFill(0, 0.0f, 0.0f, 0.0f, fade / 30.0f);
-        unsigned int c = (unsigned char)(int)(255.0f * (fade / 30.0f));
+        unsigned char c = (int)(255.0f * (fade / 30.0f));
         fadeQuad.SetColor(c);
     }
     if (!drawPending) {

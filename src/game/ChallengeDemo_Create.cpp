@@ -1,5 +1,5 @@
-/* ChallengeDemo_Create: creates the challenge demo scene for the current challenge
- * cup (cups 9..16). */
+/* ChallengeDemo_Create: creates the challenge demo scene for the current
+ * challenge cup (cups 9..16). */
 #include "game/types/size_t.h"
 #include "game/GameIds.h"
 #include "game/types/clCGameDemo.h"

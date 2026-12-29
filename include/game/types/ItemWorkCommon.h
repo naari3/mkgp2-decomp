@@ -79,7 +79,7 @@ struct ItemWorkCommon {
     /* 0x064 */ unsigned char pad_064[0x18];
     /* 0x07C */ union {
         KartDriver *homing;  /* kart the item homes on, 0 = none (ItemObject_SetHomingTarget) */
-        unsigned int wallResponse;  /* Item_CheckWallCollision: how a wall hit is answered */
+        unsigned int wallResponse;  /* ItemObject::CheckWallCollision: how a wall hit is answered */
         int counter;  /* cleared when the Onchi Speaker is deflected */
     };
     /* 0x080 */ unsigned char pad_080[0x4];
@@ -102,6 +102,7 @@ struct ItemWorkCommon {
     /* 0x0F0 */ signed char aliased;  /* hits as another kind */
     /* 0x0F1 */ unsigned char pad_0F1[0x3];
     /* 0x0F4 */ int aliasKind;  /* that kind, 0 or 0xFF = from the alias table */
+    void SetAliased(unsigned char on) { aliased = on; }
     void StopRollSE();
     void DropChildren();
     void StopBarrelRollSE();

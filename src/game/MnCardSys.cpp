@@ -24,44 +24,40 @@ extern int g_cardErrorAction;
  * printer or system error: CARDACT_ERROR_DEVICE) and returns 1; 0 for any
  * other code. */
 static int MapCommonCardError(int code) {
-    int handled;
     switch (code) {
     case CARDRW_ERR_LINK:
         g_cardErrorCode = CARDERRNO_LINK;
-        handled = 1;
         g_cardErrorAction = CARDACT_ERROR_LINK;
-        break;
+        return 1;
     case CARDRW_ERR_WRITE:
         g_cardErrorCode = CARDERRNO_WRITE;
-        handled = 1;
         g_cardErrorAction = CARDACT_ERROR_DEVICE;
-        break;
+        return 1;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_JAM:
         g_cardErrorCode = CARDERRNO_JAM;
-        handled = 1;
         g_cardErrorAction = CARDACT_ERROR_LINK;
-        break;
+        return 1;
     case CARDRW_ERR_PRINTER:
         g_cardErrorCode = CARDERRNO_PRINTER;
-        handled = 1;
         g_cardErrorAction = CARDACT_ERROR_DEVICE;
-        break;
+        return 1;
     case CARDRW_ERR_SYSTEM:
         g_cardErrorCode = CARDERRNO_SYSTEM;
-        handled = 1;
         g_cardErrorAction = CARDACT_ERROR_DEVICE;
-        break;
+        return 1;
     default:
-        handled = 0;
-        break;
+        return 0;
     }
-    return handled;
+}
+
+static inline void ClearCardError() {
+    g_cardErrorCode = CARDERRNO_NONE;
+    g_cardErrorAction = CARDACT_NONE;
 }
 
 extern "C" int CardErr_CheckInsert(int code, unsigned char retry) {
-    g_cardErrorCode = CARDERRNO_NONE;
-    g_cardErrorAction = CARDACT_NONE;
+    ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -82,8 +78,7 @@ extern "C" int CardErr_CheckInsert(int code, unsigned char retry) {
 
 extern "C" int CardErr_CheckCancel(void) {
     int code = Sci2Card_GetJobResult();
-    g_cardErrorCode = CARDERRNO_NONE;
-    g_cardErrorAction = CARDACT_NONE;
+    ClearCardError();
     if (code == CARDRW_ERR_EJECT_JAM) {
         g_cardErrorCode = CARDERRNO_NONE;
         g_cardErrorAction = CARDACT_RETRY;
@@ -100,8 +95,7 @@ extern "C" int CardErr_CheckCancel(void) {
 }
 
 extern "C" int CardErr_CheckRead(int code) {
-    g_cardErrorCode = CARDERRNO_NONE;
-    g_cardErrorAction = CARDACT_NONE;
+    ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -134,8 +128,7 @@ extern "C" int CardErr_CheckRead(int code) {
 }
 
 extern "C" int CardErr_CheckEject(int code) {
-    g_cardErrorCode = CARDERRNO_NONE;
-    g_cardErrorAction = CARDACT_NONE;
+    ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -152,8 +145,7 @@ extern "C" int CardErr_CheckEject(int code) {
 }
 
 extern "C" int CardErr_CheckNewCardSave(int code) {
-    g_cardErrorCode = CARDERRNO_NONE;
-    g_cardErrorAction = CARDACT_NONE;
+    ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -176,8 +168,7 @@ extern "C" int CardErr_CheckNewCardSave(int code) {
  * cards, or for any other failure the write sent again (CARDACT_RETRY).
  * CardErr_CheckNewCardSave is the same for a new card's first write. */
 extern "C" int CardErr_CheckRewrite(int code) {
-    g_cardErrorCode = CARDERRNO_NONE;
-    g_cardErrorAction = CARDACT_NONE;
+    ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }

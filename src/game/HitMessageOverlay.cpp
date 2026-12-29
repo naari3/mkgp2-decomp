@@ -59,6 +59,13 @@ int g_hitMessageScaleIndex;
 
 }
 
+static inline void ResetSwing(float speed) {
+    g_hitMessageFrame = 0;
+    g_hitMessageBlinkFrame = 0;
+    g_hitMessageSwing = 0.0f;
+    g_hitMessageSwingSpeed = speed;
+}
+
 /* Sets the hit message up once (its tweens, nothing shown yet) and loads
  * the cut-in burst sprites. 0 when it is already set up. */
 extern "C" int HitMessageOverlay_Init()
@@ -70,10 +77,7 @@ extern "C" int HitMessageOverlay_Init()
     g_hitMessageActive = 1;
     g_hitMessageNameRes = -1;
     g_hitMessagePhotoRes = -1;
-    g_hitMessageFrame = 0;
-    g_hitMessageBlinkFrame = 0;
-    g_hitMessageSwing = 0.0f;
-    g_hitMessageSwingSpeed = 0.2f;
+    ResetSwing(0.2f);
     g_hitMessageSlideTween = new clFloatCounter;
     g_hitMessageBlinkTween = new clFloatCounter;
     PreloadResource(RES_CUTIN_POP_BURST);
@@ -106,6 +110,11 @@ inline void clFloatCounter::TickTween() {
     if (frame >= lim) {
         frame = lim;
     }
+}
+
+static inline void DrawTurned(ResCtrl &c) {
+    c.rotation = 0.017453292f * g_hitMessageSwing;
+    c.DrawOnce(4);
 }
 
 /* Draws the message while one is shown: it slides down over 16 frames and
@@ -162,16 +171,14 @@ extern "C" int HitMessageOverlay_FrameUpdate()
     c.blendDst = GX_BL_ONE;
     c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
     c.SetScaleXY(0.78999996f, 0.85f);
-    c.rotation = 0.017453292f * g_hitMessageSwing;
-    c.DrawOnce(4);
+    DrawTurned(c);
 
     if (g_hitMessagePhotoRes != -1) {
         c.Clear();
         c.resId = g_hitMessagePhotoRes;
         c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
         c.SetScaleXY(0.56f, 0.62f);
-        c.rotation = 0.017453292f * g_hitMessageSwing;
-        c.DrawOnce(4);
+        DrawTurned(c);
     }
 
     if (g_hitMessageEmblemRes != -1) {
@@ -179,8 +186,7 @@ extern "C" int HitMessageOverlay_FrameUpdate()
         c.resId = g_hitMessageEmblemRes;
         c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
         c.scaleY = c.scaleX = 0.9f;
-        c.rotation = 0.017453292f * g_hitMessageSwing;
-        c.DrawOnce(4);
+        DrawTurned(c);
     }
 
     if (g_hitMessageNameRes != -1) {
@@ -192,8 +198,7 @@ extern "C" int HitMessageOverlay_FrameUpdate()
         }
         c.Show(450.0f, off + (36.0f + (34.0f - g_hitMessageSlideTween->Value())), 1.0f);
         c.SetScale(g_hitMessageScales[g_hitMessageScaleIndex]);
-        c.rotation = 0.017453292f * g_hitMessageSwing;
-        c.DrawOnce(4);
+        DrawTurned(c);
     }
 
     {
@@ -207,6 +212,12 @@ extern "C" int HitMessageOverlay_FrameUpdate()
         c.DrawOnce(4);
     }
     return 1;
+}
+
+static void ShowNoPhoto(void) {
+    g_hitMessagePhotoRes = -1;
+    g_hitMessageEmblemRes = -1;
+    g_hitMessageScaleIndex = 0;
 }
 
 /* src hit this cabinet's player dst (another cabinet's kart or a CPU, not
@@ -243,9 +254,7 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
             g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(nameRes) == 1 ? 1 : 0) + 1;
         } else {
             nameRes = FaceEffect_GetNameRes(RACESLOT_CPU_KART, src->chara, 1);
-            g_hitMessagePhotoRes = -1;
-            g_hitMessageEmblemRes = -1;
-            g_hitMessageScaleIndex = 0;
+            ShowNoPhoto();
         }
     }
     if (g_gameMode == GAMEMODE_VS) {
@@ -260,16 +269,11 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
             }
         } else {
             nameRes = FaceEffect_GetNameRes(RACESLOT_CPU_KART, src->chara, 1);
-            g_hitMessagePhotoRes = -1;
-            g_hitMessageEmblemRes = -1;
-            g_hitMessageScaleIndex = 0;
+            ShowNoPhoto();
         }
     }
     g_hitMessageNameRes = nameRes;
-    g_hitMessageFrame = 0;
-    g_hitMessageBlinkFrame = 0;
-    g_hitMessageSwing = 0.0f;
-    g_hitMessageSwingSpeed = 1.0f;
+    ResetSwing(1.0f);
     g_hitMessageSlideTween->Set(140.0f, 0.0f, 0x10);
     g_hitMessageBlinkTween->Set(0.0f, 1.0f, 0xA);
     return 1;

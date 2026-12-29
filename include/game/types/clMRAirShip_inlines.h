@@ -29,6 +29,7 @@ struct AirShipPathState {
     Vec position;
     float yaw;
     const Vec *CyclicPoint(int count, int index);
+    void BlendEnds();
     void Swing(float swing, float turn);
 };
 

@@ -28,6 +28,7 @@ struct clWCSnow : clMapEffectParts {
     virtual void Update();
     virtual void Draw();
     SnowParticle *FindFree();
+    void StartParticle(SnowParticle *p);
     float RandomX(float lo, float hi);
     float RandomY(float lo, float hi);
     float RandomDelay(float lo, float hi);

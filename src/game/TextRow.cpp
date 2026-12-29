@@ -41,22 +41,22 @@ TextRow::~TextRow() {
 
 void TextRow::Draw() {
     void *list = TextRenderer_GetInstance();
-    for (std::vector<TextManager *>::iterator it = this->sprites.begin(); it != this->sprites.end(); it++) {
-        TextRenderer_Draw(list, *it, this->layer);
+    for (std::vector<TextManager *>::iterator it = sprites.begin(); it != sprites.end(); it++) {
+        TextRenderer_Draw(list, *it, layer);
     }
 }
 
 void TextRow::AddText(const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing) {
-    this->dirty = 1;
+    dirty = 1;
     TextManager *t = new TextManager;
     t->SetText(text);
-    t->color = Color_PackRGBA(r, g, b, this->alpha);
-    t->SetPos(this->x, this->y);
-    t->SetScale(this->sx, this->sy);
-    t->font = this->font;
-    t->SetAlign(this->align);
+    t->color = Color_PackRGBA(r, g, b, alpha);
+    t->SetPos(x, y);
+    t->SetScale(sx, sy);
+    t->font = font;
+    t->SetAlign(align);
     t->advance = spacing;
-    this->sprites.push_back(t);
+    sprites.push_back(t);
 }
 
 /* Lays the pieces out side by side from (x, y), left, centred (align 1) or
@@ -66,26 +66,26 @@ void TextRow::Layout() {
     float width = 0.0f;
     float x = this->x;
     std::vector<TextManager *>::iterator it;
-    if (this->font == 0) {
+    if (font == 0) {
         gap = 16.0f;
     } else {
         gap = 24.0f;
     }
-    this->dirty = 0;
-    for (it = this->sprites.begin(); it != this->sprites.end(); it++) {
-        (*it)->font = this->font;
+    dirty = 0;
+    for (it = sprites.begin(); it != sprites.end(); it++) {
+        (*it)->font = font;
         (*it)->SetAlign(2);
         (*it)->ApplyAlign();
         width += (*it)->cursorX;
     }
-    if (this->align == 1) {
+    if (align == 1) {
         x -= 0.5f * width;
-    } else if (this->align == 2) {
+    } else if (align == 2) {
         x -= width;
     }
-    for (it = this->sprites.begin(); it != this->sprites.end(); it++) {
+    for (it = sprites.begin(); it != sprites.end(); it++) {
         (*it)->SetAlign(0);
-        (*it)->SetPos(x, this->y);
+        (*it)->SetPos(x, y);
         x += (*it)->Advance(gap);
         (*it)->ApplyAlign();
     }
@@ -98,7 +98,7 @@ static unsigned int PackColorB(unsigned char r, unsigned char g, unsigned char b
 void TextRow::SetAlpha(unsigned char alpha) {
     TextManager *sprite;
     this->alpha = alpha;
-    for (std::vector<TextManager *>::iterator it = this->sprites.begin(); it != this->sprites.end(); it++) {
+    for (std::vector<TextManager *>::iterator it = sprites.begin(); it != sprites.end(); it++) {
         unsigned int color;
         sprite = *it;
         unsigned char a = this->alpha;

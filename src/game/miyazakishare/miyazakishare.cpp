@@ -690,7 +690,7 @@ float LUT_Sin12Bit(float angle) {
 }
 
 float LUT_CosineDeg(float x) {
-    return g_sinLut[(int)(11.377778f * (90.0f + x)) & 0xfff];
+    return LUT_Sin12Bit(90.0f + x);
 }
 
 /* LookupSin (0x80186928)
@@ -699,7 +699,7 @@ float LUT_CosineDeg(float x) {
  * which schedules the constant loads ahead of the `stwu`.
  */
 float LookupSin(float a) {
-    return g_sinLut[(int)(11.377778f * (57.29578f * a)) & 0xFFF];
+    return LUT_Sin12Bit(57.29578f * a);
 }
 
 /* LookupCos (0x801868EC)
@@ -708,7 +708,7 @@ float LookupSin(float a) {
  * which schedules the constant loads ahead of the `stwu`.
  */
 float LookupCos(float a) {
-    return g_sinLut[(int)(11.377778f * (57.29578f * a + 90.0f)) & 0xFFF];
+    return LUT_Sin12Bit(57.29578f * a + 90.0f);
 }
 
 /* Reads a polygon object's vertex descriptors into g_dlistVtxAttrs (each
@@ -870,6 +870,11 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, V
     return 0;
 }
 
+/* A point of the joint in the world. */
+static inline void ToWorld(HSD_JObj *jobj, Vec *point, Vec *out) {
+    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), point, out);
+}
+
 /* Extract world-space faces, reversing winding and alternating strip parity. */
 int DList_GetWorldFaces(HSD_JObj *jobj, HSD_PObj *pobj, SpecialFaceSource *faces, int capacity) {
     Vec v[4];
@@ -928,23 +933,23 @@ int DList_GetWorldFaces(HSD_JObj *jobj, HSD_PObj *pobj, SpecialFaceSource *faces
                 SpecialFaceSource *face = &faces[count];
                 switch (primitive) {
                 case GX_TRIANGLES:
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[2]);
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], &face->vertices[1]);
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], &face->vertices[0]);
+                    ToWorld(jobj, &v[0], &face->vertices[2]);
+                    ToWorld(jobj, &v[1], &face->vertices[1]);
+                    ToWorld(jobj, &v[2], &face->vertices[0]);
                     collected = 0;
                     face->count = 3;
                     break;
                 case GX_TRIANGLESTRIP:
                     if (parity == 0) {
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[2]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], &face->vertices[1]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], &face->vertices[0]);
+                        ToWorld(jobj, &v[0], &face->vertices[2]);
+                        ToWorld(jobj, &v[1], &face->vertices[1]);
+                        ToWorld(jobj, &v[2], &face->vertices[0]);
                         face->count = 3;
                         parity = 1;
                     } else {
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[1]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], &face->vertices[2]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], &face->vertices[0]);
+                        ToWorld(jobj, &v[0], &face->vertices[1]);
+                        ToWorld(jobj, &v[1], &face->vertices[2]);
+                        ToWorld(jobj, &v[2], &face->vertices[0]);
                         face->count = 3;
                         parity = 0;
                     }
@@ -953,10 +958,10 @@ int DList_GetWorldFaces(HSD_JObj *jobj, HSD_PObj *pobj, SpecialFaceSource *faces
                     v[1] = v[2];
                     break;
                 case GX_QUADS:
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[3]);
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], &face->vertices[2]);
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], &face->vertices[1]);
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[3], &face->vertices[0]);
+                    ToWorld(jobj, &v[0], &face->vertices[3]);
+                    ToWorld(jobj, &v[1], &face->vertices[2]);
+                    ToWorld(jobj, &v[2], &face->vertices[1]);
+                    ToWorld(jobj, &v[3], &face->vertices[0]);
                     collected = 0;
                     face->count = 4;
                     break;
@@ -1019,9 +1024,9 @@ int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int 
                         MtxPtr matrix = HSD_JObjGetMtxPtr(jobj);
                         quad = &out[count];
                         PSMTXMultVec(matrix, &pos[0], &quad->vertex[0]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[1], &quad->vertex[1]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[2], &quad->vertex[3]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[3], &quad->vertex[2]);
+                        ToWorld(jobj, &pos[1], &quad->vertex[1]);
+                        ToWorld(jobj, &pos[2], &quad->vertex[3]);
+                        ToWorld(jobj, &pos[3], &quad->vertex[2]);
                         quad->flags = 0;
                         quad->top = 0.0f;
                         quad->bottom = 0.0f;
@@ -1034,9 +1039,9 @@ int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int 
                         MtxPtr matrix = HSD_JObjGetMtxPtr(jobj);
                         quad = &out[count];
                         PSMTXMultVec(matrix, &pos[0], &quad->vertex[0]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[1], &quad->vertex[1]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[2], &quad->vertex[2]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[3], &quad->vertex[3]);
+                        ToWorld(jobj, &pos[1], &quad->vertex[1]);
+                        ToWorld(jobj, &pos[2], &quad->vertex[2]);
+                        ToWorld(jobj, &pos[3], &quad->vertex[3]);
                         quad->flags = 0;
                         quad->top = 0.0f;
                         quad->bottom = 0.0f;
@@ -1712,7 +1717,7 @@ void Curve_SinArcPoint(const Vec *start, const Vec *peak, const Vec *end, Vec *o
     PSVECAdd(start, &mid, &mid);
     PSVECSubtract(peak, &mid, &side);
     PSVECScale(&dir, &dir, t);
-    PSVECScale(&side, &side, g_sinLut[(int)(11.377778f * (57.29578f * (3.1415927f * t))) & 0xFFF]);
+    PSVECScale(&side, &side, LookupSin(3.1415927f * t));
     PSVECAdd(start, &dir, out);
     PSVECAdd(out, &side, out);
 }
@@ -1749,6 +1754,12 @@ static void DebugDraw_Begin(GXColor color, unsigned char zalways) {
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
 }
 
+/* World coordinates seen through the camera cobj. */
+static inline void DebugDraw_LoadView(HSD_CObj *cobj) {
+    GXSetCurrentMtx(GX_PNMTX0);
+    GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+}
+
 void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
                      unsigned char zalways) {
     if (p0 == 0) {
@@ -1761,8 +1772,7 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
         if (cobj == 0) {
             return;
         }
-        GXSetCurrentMtx(GX_PNMTX0);
-        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+        DebugDraw_LoadView(cobj);
         GXBegin(GX_POINTS, GX_VTXFMT0, 1);
         GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
         HSD_StateInvalidate(0x7e);
@@ -1781,8 +1791,7 @@ void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned
         if (cobj == 0) {
             return;
         }
-        GXSetCurrentMtx(GX_PNMTX0);
-        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+        DebugDraw_LoadView(cobj);
         GXBegin(GX_LINES, GX_VTXFMT0, 2);
         GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
         GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
@@ -1802,8 +1811,7 @@ void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigne
         if (cobj == 0) {
             return;
         }
-        GXSetCurrentMtx(GX_PNMTX0);
-        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+        DebugDraw_LoadView(cobj);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
         GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);

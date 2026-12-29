@@ -1,5 +1,6 @@
 /* 0x800EF2DC..0x800F091C: the thrown shells (ITEM_MIDORI_KOURA,
  * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
@@ -31,10 +32,6 @@
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
 
-struct Vec;
-struct KartDriver;
-struct SpriteSlot;
-
 /* Defined below. */
 extern void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w);
 
@@ -44,12 +41,11 @@ static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w);
 static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w);
 static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w);
 
-/* Item_Tick_Shell (0x800EFC84): per-frame tick of
- * the thrown shells (ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA).
- * State 1 is held/flying, state 2 dispatches on how the shell left the
- * flying state: hit rebound, tether back to the kart, shatter, orbit, or a
- * fade on the ground. ITEM_GOLD_KOURA also drives a spark spray, and the
- * shell's trail effect follows it. */
+/* Per-frame tick of the thrown shells (ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA,
+ * ITEM_GOLD_KOURA). State 1 is held/flying, state 2 dispatches on how the
+ * shell left the flying state: hit rebound, tether back to the kart, shatter,
+ * orbit, or a fade on the ground. ITEM_GOLD_KOURA also drives a spark spray,
+ * and the shell's trail effect follows it. */
 void Item_Tick_Shell(ItemObject *self) {
     GreenShellWork *w = (GreenShellWork *)(self->work);
 
@@ -117,14 +113,13 @@ void Item_Tick_Shell(ItemObject *self) {
         Vec3_Copy(&w->eff->pos, &self->position);
         w->eff->scale = 0.7f * self->scale;
         w->eff->slot.alpha = self->sprite.alpha;
-        *(unsigned char *)&w->eff->slot.visible =
-            self->sprite.animated; /* stored as a plain byte: the target reloads after it */
+        w->eff->slot.SetVisible(self->sprite.animated);
     }
     if (w->spark != 0) {
         if (self->sprite.animated) {
-            Effect_SparkSpray_PlaceChildren(w->spark, self->position, 3.0f * self->scale, self->sprite.alpha);
+            w->spark->SparkSpray_PlaceChildren(self->position, 3.0f * self->scale, self->sprite.alpha);
         } else {
-            Effect_SparkSpray_PlaceChildren(w->spark, self->position, 3.0f * self->scale, 0.0f);
+            w->spark->SparkSpray_PlaceChildren(self->position, 3.0f * self->scale, 0.0f);
         }
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
@@ -135,7 +130,7 @@ void Item_Tick_Shell(ItemObject *self) {
 
 inline void GreenShellWork::StopRollSE() {
     if (seCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(0x80, seCh);
+        SoundMgr_StopSE_OrSpecial(SE_GREEN_SHELL_ROLL, seCh);
         seCh = -1;
     }
 }
@@ -144,14 +139,14 @@ static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
     self->rotation.y = Angle_Wrap(self->rotation.y + w->spin);
     w->phase = Angle_Wrap(0.5235987f + w->phase);
     self->rotation.x = 0.785398f * sinf(w->phase);
-    Item_EaseScale(self, 1.75f);
+    self->EaseScale(1.75f);
 }
 
-/* Item_GreenShell_Held: held and flying states of the thrown shells
- * (ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). Sub-state 1 holds
- * the shell in the kart's hand until it is thrown, sub-state 2 rolls it
- * along the ground with a spin, bouncing off walls a few times and leaving
- * the flying state on a kart hit, a wall stop, a fall or a timeout. */
+/* Held and flying states of the thrown shells (ITEM_MIDORI_KOURA,
+ * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). Sub-state 1 holds the shell in the
+ * kart's hand until it is thrown, sub-state 2 rolls it along the ground with
+ * a spin, bouncing off walls a few times and leaving the flying state on a
+ * kart hit, a wall stop, a fall or a timeout. */
 void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
     Vec n;
 
@@ -176,7 +171,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_HoldOnItemSetHand(self, w->setEffect, 1, 0.8f, 0.5235987f, 1.0f);
+            self->HoldOnItemSetHand(w->setEffect, 1, 0.8f, 0.5235987f, 1.0f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -245,7 +240,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         case ITEM_STEP_RUN:
             break;
         }
-        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+        self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         w->spin += 0.034906577f;
@@ -253,7 +248,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             w->spin = 1.0471973f;
         }
         GreenShell_Spin(self, w);
-        int hit = ItemCollision_Check(self);
+        int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -302,7 +297,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, &n, 0)) {
+        if (self->CheckWallCollision(&n, 0)) {
             if (w->bounces != 0) {
                 w->bounces--;
             }
@@ -316,7 +311,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
                 return;
             }
         }
-        if (!Item_AdvanceProjectileGravity(self, &w->groundY, 7.0f, 1.0f, -0.2f)) {
+        if (!self->AdvanceProjectileGravity(&w->groundY, 7.0f, 1.0f, -0.2f)) {
             Item_HitOff(self);
             w->StopRollSE();
             Item_React(self, ITEM_REACT_FELL);
@@ -329,12 +324,12 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             return;
         }
         if (w->seCh < 0) {
-            w->seCh = SoundMgr_FindFreeSEChannel(0x80);
+            w->seCh = SoundMgr_FindFreeSEChannel(SE_GREEN_SHELL_ROLL);
             if (w->seCh >= 0) {
-                SoundMgr_PlaySE_Positional(0x80, self->position, w->seCh);
+                SoundMgr_PlaySE_Positional(SE_GREEN_SHELL_ROLL, self->position, w->seCh);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0x80, self->position, w->seCh);
+            SoundMgr_PlaySE_WithChannel(SE_GREEN_SHELL_ROLL, self->position, w->seCh);
         }
         break;
     }
@@ -401,7 +396,7 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTime
     case ITEM_BLACK_KOURA:
         o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
         if (o != 0) {
-            o->common.aliased = w->aliased;
+            o->common.SetAliased(w->aliased);
             if (copyTimer) {
                 o->common.aliasKind = w->aliasKind;
             }
@@ -421,14 +416,14 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &w->rebound, &w->launchPos, &w->timers[0]);
+        self->PrepareHitRebound(&w->rebound, &w->launchPos, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
         if (w->bounces != 0) {
-            ItemHit_Dispatch(self, 0, &self->position, w->target);
+            self->DispatchHit(0, &self->position, w->target);
         }
         GreenShell_Shatter(self, w, 1);
         return;
@@ -439,8 +434,8 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
     GreenShell_Spin(self, w);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w) {
     Item_ReturnToOwner(self, &w->groundY, &w->spin, 0.087266445f, 0.087266445f);
 }

@@ -116,9 +116,8 @@ static int s_tachGlyph[10] = { 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 };
 float Tach_GetDigitSpeed();
 void Tach_PlaceFrame();
 
-/* Tachometer_Init @ 0x800AB77C (size 0x1DC). The three ResCtrl
- * locals have an empty inline dtor (__dt__7ResCtrlFv), which gives the extab
- * its destroy-local actions. */
+/* The three ResCtrl locals have an empty inline dtor (__dt__7ResCtrlFv),
+ * which gives the extab its destroy-local actions. */
 extern "C" int Tachometer_Init()
 {
     if (g_tachometer_isInitialized == 1) {
@@ -165,7 +164,6 @@ extern "C" int Tachometer_Init()
     return 1;
 }
 
-/* 0x800AB6BC size:0xC0 */
 int Tachometer_Destroy() {
     if (!g_tachometer_isInitialized) {
         return 0;
@@ -187,7 +185,6 @@ static int Tach_GlyphRes(int glyph) {
     return g_tachGlyphRes[glyph][g_tachUnit];
 }
 
-/* Tachometer_RenderDigits @ 0x800AB324 (0x398 bytes). */
 int Tachometer_RenderDigits() {
     float onesY;
     float onesX;
@@ -227,7 +224,6 @@ int Tachometer_RenderDigits() {
     return 1;
 }
 
-/* 0x800AB220 size:0x104 */
 /* Written with more than 30 statements, so that Tachometer_Init calls it
  * (docs/thread_tips.md, "the 30 statement rule"). */
 int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed) {
@@ -281,7 +277,8 @@ void Tach_PlaceFrame() {
 /* Two steps of Tachometer_RenderDigits as ordinary functions, which it
  * expands; the linker drops their own copies. They stand in front of
  * Tachometer_UpdateDisplaySpeed: the pool starts with their constants. */
-/* The number to show: half the display speed, scaled down first unless the unit is raw speed. */
+/* The number to show: half the display speed, scaled down first unless the
+ * unit is raw speed. */
 float Tach_GetDigitSpeed() {
     if (g_tachUnit == 1) {
         return g_tachometer_displaySpeed / 2.0f;
@@ -289,7 +286,7 @@ float Tach_GetDigitSpeed() {
     return g_tachometer_displaySpeed / 1.6f / 2.0f;
 }
 
-int Tachometer_SetCoinCount(int count) { /* 0x800AB1BC size:0x64 */
+int Tachometer_SetCoinCount(int count) {
     if (!g_tachometer_isInitialized) {
         return 0;
     }
@@ -306,7 +303,7 @@ int Tachometer_SetCoinCount(int count) { /* 0x800AB1BC size:0x64 */
     return 1;
 }
 
-int Tachometer_SetSlideX(float value) { /* 0x800AB19C size:0x20 */
+int Tachometer_SetSlideX(float value) {
     if (!g_tachometer_isInitialized) {
         return 0;
     }
@@ -316,7 +313,7 @@ int Tachometer_SetSlideX(float value) { /* 0x800AB19C size:0x20 */
 
 /* The scale of all five sprites; clCoinDisp passes its counter zoom so the
  * meter pops with the coin count. */
-int Tachometer_SetScale(float value) { /* 0x800AB17C size:0x20 */
+int Tachometer_SetScale(float value) {
     if (!g_tachometer_isInitialized) {
         return 0;
     }

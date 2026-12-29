@@ -3,6 +3,7 @@
  * 0x80081184..0x8008299C. -inline deferred: the functions are written in
  * reverse address order.
  */
+#include "game/SoundIds.h"
 #include "game/CreditMgr.h"
 
 #include "triforce/amcoin.h"
@@ -20,7 +21,6 @@ extern int g_creditActiveSlot;
 extern int g_creditQueriedSlot;
 
 /* Sprite draw request (ResCtrl). */
-
 static void DrawBannerSprite(int id, float x, float y, unsigned int color);
 
 extern "C" {
@@ -33,8 +33,8 @@ int CreditMgr_ResetState(int initialized) {
     return 1;
 }
 
-/* CreditMgr_PollInsertAndPlay: what came in since the last poll. A coin
- * that completes a credit counts as a credit (the credit sound plays). */
+/* What CreditMgr_PollInsertAndPlay found since the last poll. A coin that
+ * completes a credit counts as a credit (the credit sound plays). */
 enum InsertEvent {
     INSERT_NONE = 0,
     INSERT_COIN = 1,
@@ -84,7 +84,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
         if (event == INSERT_COIN) {
             SoundMgr_Play(1);
         } else if (event == INSERT_CREDIT) {
-            SoundMgr_Play(2);
+            SoundMgr_Play(SE_CREDIT_ADDED);
         }
     }
     if (event != INSERT_NONE) {
@@ -139,6 +139,13 @@ bool CreditMgr_SetActiveSlot(int slot) {
     return 1;
 }
 
+static void ResolveSlot(int &slot) {
+    if (slot == CREDIT_SLOT_ACTIVE) {
+        slot = g_creditActiveSlot;
+    }
+    g_creditQueriedSlot = slot;
+}
+
 /* The coins still needed to start (0 once the credit is enough or the card
  * service is free, -1 in free play, at most 99). */
 int CreditMgr_GetCoinsNeeded(int slot) {
@@ -161,11 +168,8 @@ int CreditMgr_GetCoinsNeeded(int slot) {
         return 0;
     }
     AmCoin_GetConfig(&cfg);
-    if (slot == CREDIT_SLOT_ACTIVE) {
-        slot = g_creditActiveSlot;
-    }
-    g_creditQueriedSlot = slot;
-    if ((unsigned int)st[0].credit >= cfg.startCost[slot]) {
+    ResolveSlot(slot);
+    if (st[0].credit >= cfg.startCost[slot]) {
         return 0;
     }
     int n = st[0].credit;
@@ -211,10 +215,7 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
         return 0;
     }
     AmCoin_GetConfig(&cfg);
-    if (slot == CREDIT_SLOT_ACTIVE) {
-        slot = g_creditActiveSlot;
-    }
-    g_creditQueriedSlot = slot;
+    ResolveSlot(slot);
     if (cfg.coinMul[0] > 1) {
         n = cfg.startCost[slot];
     } else {
@@ -310,11 +311,12 @@ bool CreditMgr_TryConfirmPlay(int slot) {
 
 enum { RES_BANNER_JP_DIGIT_0 = 0x1B54, RES_BANNER_EN_DIGIT_0 = 0x3BA };
 /* The coin banner of the attract screen, Japanese images 0x1B4E.. or English
- * ones 0x3B5..; the digits 0..9 start at the two RES_BANNER_*_DIGIT_0. joined is how many
- * linked cabinets have karts in (PcbSync_CountJoinedPcbsAdvancedKarts): with
- * two or more nothing is drawn and the blink only keeps time; otherwise the
- * blink alternates the joined count with the coins still needed, or with
- * one fixed image once no more coins are needed or a game can start. */
+ * ones 0x3B5..; the digits 0..9 start at the two RES_BANNER_*_DIGIT_0. joined
+ * is how many linked cabinets have karts in
+ * (PcbSync_CountJoinedPcbsAdvancedKarts): with two or more nothing is drawn
+ * and the blink only keeps time; otherwise the blink alternates the joined
+ * count with the coins still needed, or with one fixed image once no more
+ * coins are needed or a game can start. */
 void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
     static unsigned char sLatched = 0;
     static unsigned char sBlinkOn = 1;

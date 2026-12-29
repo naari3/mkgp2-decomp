@@ -71,19 +71,19 @@ static const int optionThresholds[17] = {
 inline void clCSSceneCardBrowse::DrawPage(int page, int layer, float x, float y, float alpha) {
     switch (page) {
     case clCSSceneCardBrowse::PAGE_BASIC:
-        this->DrawBasicData(layer, x, y, alpha);
+        DrawBasicData(layer, x, y, alpha);
         break;
     case clCSSceneCardBrowse::PAGE_ITEM:
-        this->DrawItemData(layer, x, y, alpha);
+        DrawItemData(layer, x, y, alpha);
         break;
     case clCSSceneCardBrowse::PAGE_GRANDPRIX:
-        this->DrawGrandPrixData(layer, x, y, alpha);
+        DrawGrandPrixData(layer, x, y, alpha);
         break;
     case clCSSceneCardBrowse::PAGE_VERSUS:
-        this->DrawVersusData(layer, x, y, alpha);
+        DrawVersusData(layer, x, y, alpha);
         break;
     case clCSSceneCardBrowse::PAGE_TIMEATTACK:
-        this->DrawTimeAttackData(layer, x, y, alpha);
+        DrawTimeAttackData(layer, x, y, alpha);
         break;
     }
 }
@@ -112,9 +112,9 @@ struct OptionDrawPoint { float x, y; };
 
 /* A count's hundreds, tens and ones. */
 static void SplitDigits3(signed char *digits, const unsigned short &count) {
-    digits[0] = (int)count / 100;
-    digits[1] = ((int)count - digits[0] * 100) / 10;
-    digits[2] = (int)count - digits[0] * 100 - digits[1] * 10;
+    digits[0] = count / 100;
+    digits[1] = (count - digits[0] * 100) / 10;
+    digits[2] = count - digits[0] * 100 - digits[1] * 10;
 }
 
 void clCSSceneCardBrowse::Destroy() {
@@ -145,7 +145,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     badge->SetPos(77.0f, 453.0f);
     prompt = new clCSPartsPedal;
     item = new clCSPartsHandle(0);
-    character = (signed char)player->lastCharacter;
+    character = player->lastCharacter;
     camera = player->camera;
     volume = player->volume;
     if (character >= CHARA_COUNT) {
@@ -294,7 +294,7 @@ clCSSceneCardBrowse::~clCSSceneCardBrowse() {
 
 void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha) {
     OptionDrawPoint rowOrigin;
-    float nameX, rowY, nameY;
+    float nameX, rowY;
     OptionDrawPoint tp;
     float pulseScale, pulseAlpha;
     const float *positions;
@@ -309,20 +309,20 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     }
     const char *texture = GetLangText(LANG_BROWSE_CHARACTER, -1);
     Draw2D_TextF0Alpha(layer, 30.0f + x, tp.y = 156.0f + y, alpha, texture);
-    texture = Chara_GetName(this->character, -1);
-    Draw2D_TextF1Alpha(layer, 34.0f + x, nameY = 184.0f + y, alpha, texture);
-    this->driver->SetViewOffset(140.0f + x, 370.0f + y);
-    this->driver->SetRotationY(-0.13962634f);
-    this->driver->SetRotationX(0.17453292f);
-    this->driver->SetScale(0.018f, 0.018f, 0.018f);
-    this->driver->SetAlpha(alpha);
-    this->driver->Animate();
-    PreviewModel_Queue(this->driver, layer);
+    texture = Chara_GetName(character, -1);
+    Draw2D_TextF1Alpha(layer, 34.0f + x, 184.0f + y, alpha, texture);
+    driver->SetViewOffset(140.0f + x, 370.0f + y);
+    driver->SetRotationY(-0.13962634f);
+    driver->SetRotationX(0.17453292f);
+    driver->SetScale(0.018f, 0.018f, 0.018f);
+    driver->SetAlpha(alpha);
+    driver->Animate();
+    PreviewModel_Queue(driver, layer);
     texture = GetLangText(LANG_BROWSE_NAME, -1);
     float imageX = 268.0f + x;
     Draw2D_TextF0Alpha(layer, imageX, tp.y, alpha, texture);
     nameX = 388.0f + x;
-    Draw2D_WTextF1Alpha(layer, nameX, 152.0f + y, alpha, this->player->name);
+    Draw2D_WTextF1Alpha(layer, nameX, 152.0f + y, alpha, player->name);
     Draw2D_TextF0Alpha(layer, imageX, 188.0f + y, alpha, GetLangText(LANG_BROWSE_TITLE, -1));
     clRankLog *global = teSingleton<clRankLog>::GetInstance();
     const char *title = "";
@@ -330,50 +330,50 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
         title = global->GetTitleNameGlobal();
     }
     if (isEnglishVersion() == 1) {
-        Draw2D_TextF1ScaledAlpha(layer, nameX, nameY, 1.0f, 1.0f, alpha, title);
+        Draw2D_TextF1ScaledAlpha(layer, nameX, 184.0f + y, 1.0f, 1.0f, alpha, title);
     } else {
-        Draw2D_TextF1ScaledAlpha(layer, nameX, nameY, 0.9f, 1.0f, alpha, title);
+        Draw2D_TextF1ScaledAlpha(layer, nameX, 184.0f + y, 0.9f, 1.0f, alpha, title);
     }
     Draw2D_TextF0Alpha(layer, imageX, 220.0f + y, alpha, GetLangText(LANG_BROWSE_CARD_LIFE, -1));
-    int count = this->player->playsLeft - 1;
+    int count = player->playsLeft - 1;
     count = count >= 0 ? count : 0;
     Draw2D_TextF1Alpha(layer, nameX, 216.0f + y, alpha, GetLangText(LANG_BROWSE_PLAYS_LEFT, -1), count);
     rowOrigin.x = 435.0f + x;
     Draw2D_SpriteAlpha(layer, rowOrigin.x, 256.0f + y, alpha, RES_CARD_ROW_SOLO_PHOTO, 0);
-    if (this->camera) {
+    if (camera) {
         Draw2D_SpriteAlpha(layer, 301.0f + x, rowY = 308.0f + y, alpha, RES_CARD_PHOTO_YES, 0);
         Draw2D_SpriteAlpha(layer, 444.0f + x, rowY, alpha, RES_CARD_PHOTO_NO_GREY, 0);
     } else {
         Draw2D_SpriteAlpha(layer, 301.0f + x, rowY = 308.0f + y, alpha, RES_CARD_PHOTO_YES_GREY, 0);
         Draw2D_SpriteAlpha(layer, 444.0f + x, rowY, alpha, RES_CARD_PHOTO_NO, 0);
     }
-    this->prompt->SetLayer(layer);
-    this->prompt->SetPos(591.0f + x, 305.0f + y);
-    this->prompt->alpha = alpha;
-    this->prompt->Draw();
+    prompt->SetLayer(layer);
+    prompt->SetPos(591.0f + x, 305.0f + y);
+    prompt->alpha = alpha;
+    prompt->Draw();
     rowY = 356.0f + y;
     Draw2D_SpriteAlpha(layer, rowOrigin.x, rowY, alpha, RES_CARD_ROW_BGM_VOLUME, 0);
     rowOrigin.y = 33.0f + rowY;
     positions = optionPositions;
     for (i = 0; i < 5; i++, positions++) {
-        if (this->volume == i) {
+        if (volume == i) {
             Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0 + i, 0);
         } else {
             Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0_GREY + i, 0);
         }
     }
-    if (this->fade50 < 60.0f) {
+    if (fade50 < 60.0f) {
         texture = GetLangText(LANG_SETTING_CHANGED, -1);
         Draw2D_TextF0RGBA(layer, 428.0f + x, rowY, 1.0f, 0.0f, 0.0f, alpha, texture);
     } else if (isEnglishVersion() == 0) {
         Draw2D_TextF0Alpha(layer, 428.0f + x, rowY, alpha, "音量を変更できます。");
     }
-    this->item->SetLayer(layer);
-    this->item->SetPos(526.0f + x, 388.0f + y);
-    this->item->alpha = alpha;
-    this->item->Draw();
-    if (this->fade54 < 25.0f) {
-        float t = this->fade54;
+    item->SetLayer(layer);
+    item->SetPos(526.0f + x, 388.0f + y);
+    item->alpha = alpha;
+    item->Draw();
+    if (fade54 < 25.0f) {
+        float t = fade54;
         if (t < 10.0f) {
             pulseAlpha = t / 10.0f;
             pulseScale = 0.5f + (0.5f * t) / 10.0f;
@@ -381,9 +381,9 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
             pulseScale = 1.0f + (t - 10.0f) / 10.0f;
             pulseAlpha = 1.0f - (t - 10.0f) / 10.0f;
         }
-        Draw2D_SpriteScaledAlpha(layer, rowOrigin.x + optionPositions[this->volume], rowOrigin.y, pulseScale,
+        Draw2D_SpriteScaledAlpha(layer, rowOrigin.x + optionPositions[volume], rowOrigin.y, pulseScale,
                                  pulseScale, pulseAlpha * alpha, 0x67F, 0);
-        t = this->fade54;
+        t = fade54;
         if (t > 5.0f) {
             if (t < 15.0f) {
                 float d = t - 5.0f;
@@ -393,31 +393,30 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
                 pulseScale = 1.0f + (t - 15.0f) / 10.0f;
                 pulseAlpha = 1.0f - (t - 15.0f) / 10.0f;
             }
-            Draw2D_SpriteScaledAlpha(layer, rowOrigin.x + optionPositions[this->volume], rowOrigin.y,
+            Draw2D_SpriteScaledAlpha(layer, rowOrigin.x + optionPositions[volume], rowOrigin.y,
                                      pulseScale, pulseScale, pulseAlpha * alpha, 0x67F, 0);
         }
     }
 }
 
 void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha) {
-    float rowY;
     float rowY2;
 
     if (isEnglishVersion() == 1) {
-        Draw2D_TextF0Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "Number of item(s) received %02d/%d",
-                           this->count, 0x3c);
-        Draw2D_TextF1Alpha(layer, 388.0f + x, rowY, alpha, "2/5");
+        Draw2D_TextF0Alpha(layer, 35.0f + x, 112.0f + y, alpha, "Number of item(s) received %02d/%d",
+                           count, 0x3c);
+        Draw2D_TextF1Alpha(layer, 388.0f + x, 112.0f + y, alpha, "2/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "page");
     } else {
-        Draw2D_TextF1Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "アイテム獲得数%02d", this->count);
+        Draw2D_TextF1Alpha(layer, 35.0f + x, 112.0f + y, alpha, "アイテム獲得数%02d", count);
         Draw2D_TextF0Alpha(layer, (280.0f + x) - 16.0f, rowY2 = 114.0f + y, alpha, "／%d個中", 0x3c);
-        Draw2D_TextF1Alpha(layer, 366.0f + x, rowY, alpha, "2/5");
+        Draw2D_TextF1Alpha(layer, 366.0f + x, 112.0f + y, alpha, "2/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, rowY2, alpha, "ページ");
     }
     int idx;
     int j;
     int i;
-    int page = this->selItem / 12;
+    int page = selItem / 12;
     unsigned char special;
     for (i = 0; i < 5; i++) {
         float cy = y + (34.0f * i + 155.0f);
@@ -428,8 +427,8 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
             int id = PlayerData_GetUnlockedItemIdByIndex_U8(idx);
             special = Item_IsSpecial(id);
             if (i == page) {
-                if (this->selItem != idx) {
-                    if (this->player->unlockFlags[idx]) {
+                if (selItem != idx) {
+                    if (player->unlockFlags[idx]) {
                         Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha,
                                                  Item_GetIconSprite(id, 0), 0);
                         if (special) {
@@ -442,7 +441,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
                     }
                 }
             } else {
-                if (this->player->unlockFlags[idx]) {
+                if (player->unlockFlags[idx]) {
                     Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
                                             Item_GetIconSprite(id, 0), 0);
                     if (special) {
@@ -459,8 +458,8 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 12; j++) {
             idx = i * 12 + j;
-            if (this->selItem != idx && this->player->unlockFlags[idx]) {
-                if (this->lastItem == PlayerData_GetUnlockedItemIdByIndex_U8(idx)) {
+            if (selItem != idx && player->unlockFlags[idx]) {
+                if (lastItem == PlayerData_GetUnlockedItemIdByIndex_U8(idx)) {
                     float rx = 46.0f * j + 65.0f;
                     float ry = 34.0f * i + 155.0f;
                     if (i == page) {
@@ -478,7 +477,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
     float px = 317.0f + x;
     py = 368.0f + y;
     Draw2D_SpriteAlpha(layer, px, py, alpha, RES_CARD_MARIO_KART_LOGO, 0);
-    if (this->selItem >= 0) {
+    if (selItem >= 0) {
         float selX;
         float selY;
         float sx;
@@ -486,19 +485,19 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
         float cx2;
         float tx;
         float sy;
-        int id = PlayerData_GetUnlockedItemIdByIndex_U8(this->selItem);
+        int id = PlayerData_GetUnlockedItemIdByIndex_U8(selItem);
         special = Item_IsSpecial(id);
-        selX = 46.0f * (this->selItem % 12) + 65.0f;
-        selY = 34.0f * (this->selItem / 12) + 155.0f;
+        selX = 46.0f * (selItem % 12) + 65.0f;
+        selY = 34.0f * (selItem / 12) + 155.0f;
         int nameId = Item_GetOverlayIcon(id);
         int kind = Item_GetTier(id);
         int spr = Item_NameSprite(nameId);
         ItemClassColor *col = ItemClass_GetColor(kind);
-        this->extraItem->SetLayer(layer);
-        this->extraItem->SetPos(599.0f + x, 356.0f + y);
-        this->extraItem->alpha = alpha;
-        this->extraItem->Draw();
-        float t = this->blink2;
+        extraItem->SetLayer(layer);
+        extraItem->SetPos(599.0f + x, 356.0f + y);
+        extraItem->alpha = alpha;
+        extraItem->Draw();
+        float t = blink2;
         if (t < 10.0f) {
             sx = 0.75f + 0.28f * t / 10.0f;
             sy = 0.75f + 0.58f * t / 10.0f;
@@ -530,12 +529,12 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
         cx2 = x + selX;
         cy2 = y + selY;
         Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, 0x7cf, 0);
-        if (this->player->unlockFlags[this->selItem]) {
+        if (player->unlockFlags[selItem]) {
             Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetIconSprite(id, 0), 0);
             if (special) {
                 Draw2D_SpriteScaledAlpha(layer, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha, RES_CARD_PLUS, 0);
             }
-            if (this->lastItem == id) {
+            if (lastItem == id) {
                 Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, RES_CARD_NEW_RED, 0);
             }
             Draw2D_SpriteAlpha(layer, px - 104.0f, 1.0f + py, alpha, spr, 0);
@@ -559,15 +558,14 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
 }
 
 void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float alpha) {
-    float rowY;
 
     if (isEnglishVersion() == 1) {
-        Draw2D_TextF0Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "Grand Prix mode");
-        Draw2D_TextF1Alpha(layer, 388.0f + x, rowY, alpha, "3/5");
+        Draw2D_TextF0Alpha(layer, 35.0f + x, 112.0f + y, alpha, "Grand Prix mode");
+        Draw2D_TextF1Alpha(layer, 388.0f + x, 112.0f + y, alpha, "3/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "page");
     } else {
-        Draw2D_TextF1Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "グランプリモード　データ");
-        Draw2D_TextF1Alpha(layer, 366.0f + x, rowY, alpha, "3/5");
+        Draw2D_TextF1Alpha(layer, 35.0f + x, 112.0f + y, alpha, "グランプリモード　データ");
+        Draw2D_TextF1Alpha(layer, 366.0f + x, 112.0f + y, alpha, "3/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "ページ");
     }
     unsigned char allSet = 1;
@@ -577,11 +575,11 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
          * pools in source order */
         float colX = 217.0f + x;
         float lineY = 48.0f * i + (162.0f + y);
-        if ((this->flags[i] & 0x1F) == 0x1F) {
+        if ((flags[i] & 0x1F) == 0x1F) {
             Draw2D_SpriteAlpha(layer, colX, lineY, alpha, 0x665, 0);
             Draw2D_SpriteAlpha(layer, 300.0f + colX, lineY, alpha, 0x666, 0);
         } else {
-            if (i < 5 && (this->flags[i] & 0xF) != 0xF) {
+            if (i < 5 && (flags[i] & 0xF) != 0xF) {
                 allSet = 0;
             }
             Draw2D_SpriteAlpha(layer, colX, lineY, alpha, 0x667, 0);
@@ -591,7 +589,7 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
             Draw2D_SpriteAlpha(layer, colX - 128.0f, lineY - 9.0f, alpha, RES_CARD_CUP_LABEL_UNKNOWN, 0);
         } else {
             Draw2D_SpriteAlpha(layer, colX - 128.0f, lineY - 9.0f, alpha, i + RES_CARD_CUP_LABEL_MARIO, 0);
-            if ((this->rule & 1) == 1) {
+            if ((rule & 1) == 1) {
                 Draw2D_SpriteAlpha(layer, colX - 92.0f, 4.0f + lineY, alpha, RES_CARD_URA_TAG, 0);
             }
         }
@@ -601,20 +599,20 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
             if (i == 5 && !allSet) {
                 Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + RES_CARD_ROUND_1_GREY, 0);
             } else {
-                if (j < 1 || (this->flags[i] & (1 << (j - 1)))) {
+                if (j < 1 || (flags[i] & (1 << (j - 1)))) {
                     Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + RES_CARD_ROUND_1, 0);
                 } else {
                     Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + RES_CARD_ROUND_1_GREY, 0);
                 }
-                if (this->flags[i] & (1 << j)) {
+                if (flags[i] & (1 << j)) {
                     Draw2D_SpriteAlpha(layer, colX + optionMarkX[j], markY, alpha, RES_CARD_CLEAR_STAMP, 0);
                 }
             }
         }
-        if (this->rule < 2) {
-            if ((this->flags[i] & 0xF) == 0xF) {
+        if (rule < 2) {
+            if ((flags[i] & 0xF) == 0xF) {
                 Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, RES_CARD_CHALLENGE, 0);
-                if (this->flags[i] & 0x10) {
+                if (flags[i] & 0x10) {
                     Draw2D_SpriteAlpha(layer, colX + optionMarkX[4], markY, alpha, RES_CARD_CLEAR_STAMP, 0);
                 }
             } else {
@@ -644,8 +642,8 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "ページ");
     }
     rowY = 184.0f + y;
-    DrawDigits(layer, this->digitsA, 100.0f + x, rowY, alpha);
-    DrawDigits(layer, this->digitsB, 388.0f + x, rowY, alpha);
+    DrawDigits(layer, digitsA, 100.0f + x, rowY, alpha);
+    DrawDigits(layer, digitsB, 388.0f + x, rowY, alpha);
     if (isEnglishVersion() == 1) {
         float rowY;
         Draw2D_TextF1Alpha(layer, 272.0f + x, rowY = 204.0f + y, alpha, "Wins");
@@ -663,11 +661,11 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
         float px = 30.0f * col + colX;
         float py = 32.0f * row + gridY;
         id = 0x647;
-        if (i < this->wins) {
+        if (i < wins) {
             int k = col + row;
             id = 0x654;
-            if (k <= this->scroll) {
-                int v = ((this->scroll - k) * 4 + this->scrollTimer) / 4;
+            if (k <= scroll) {
+                int v = ((scroll - k) * 4 + scrollTimer) / 4;
                 if (v < 6) {
                     id = v + 0x654;
                 }
@@ -692,15 +690,15 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
     if (isEnglishVersion() == 1) {
         float rowY;
         Draw2D_TextF1ScaledAlpha(layer, 56.0f + x, rowY = 392.0f + y, 0.7f, 1.0f, alpha,
-                                 "Versus Race count %03d", this->wins + this->losses);
+                                 "Versus Race count %03d", wins + losses);
         Draw2D_TextF1ScaledAlpha(layer, 368.0f + x, rowY, 0.7f, 1.0f, alpha, "Number of Wins %03d",
-                                 this->wins);
+                                 wins);
     } else {
         float rowY;
         Draw2D_TextF1Alpha(layer, 56.0f + x, rowY = 392.0f + y, alpha, "対戦レース数");
-        Draw2D_TextF1Alpha(layer, 248.0f + x, rowY, alpha, "%03d戦", this->wins + this->losses);
+        Draw2D_TextF1Alpha(layer, 248.0f + x, rowY, alpha, "%03d戦", wins + losses);
         Draw2D_TextF1Alpha(layer, 368.0f + x, rowY, alpha, "優勝回数");
-        Draw2D_TextF1Alpha(layer, 512.0f + x, rowY, alpha, "%03d勝", this->wins);
+        Draw2D_TextF1Alpha(layer, 512.0f + x, rowY, alpha, "%03d勝", wins);
     }
 }
 
@@ -731,16 +729,16 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
         px = 60.0f + (120.0f * (float)i + (80.0f + x));
         by = 238.0f + y;
         Draw2D_SpriteScaledAlpha(layer, px, by, 0.85f, 0.85f, alpha, 0x7db, 0);
-        if (this->time[i] > 0.0f) {
+        if (time[i] > 0.0f) {
             Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, RES_CARD_SLOT, 0);
             Draw2D_SpriteAlpha(layer, 33.0f + px, by - 52.0f, alpha, i + RES_CARD_SLOT_DIGIT_1, 0);
-            Draw2D_SpriteScaledAlpha(layer, px - 1.0f, by - 15.0f, 0.5f, 0.5f, alpha, this->course[i] + 0x76c, 0);
-            if (this->kind[i] == 2) {
+            Draw2D_SpriteScaledAlpha(layer, px - 1.0f, by - 15.0f, 0.5f, 0.5f, alpha, course[i] + 0x76c, 0);
+            if (kind[i] == 2) {
                 Draw2D_SpriteScaledAlpha(layer, 30.0f + px, by - 5.0f, 0.4f, 0.4f, alpha, 0x7b0, 0);
             }
             Draw2D_SpriteAlpha(layer, px - 1.0f, 15.0f + by, alpha,
-                               0x7e4 + this->course[i] * 2 + this->mode[i], 0);
-            if (this->reverse[i] != 0) {
+                               0x7e4 + course[i] * 2 + mode[i], 0);
+            if (reverse[i] != 0) {
                 if (isEnglishVersion() == 1) {
                     Draw2D_TextF0Alpha(layer, px - 28.0f, 32.0f + by, alpha, GetLangText(LANG_REVERSE, -1));
                 } else {
@@ -751,12 +749,22 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
             px -= 32.0f;
             for (int j = 0; j < 8; j++) {
                 Draw2D_SpriteAlpha(layer, 10.0f * (float)j + px, dy, alpha,
-                                   Time_GetClockDigit(7 - j, this->time[i]) + RES_BLANK, 0);
+                                   Time_GetClockDigit(7 - j, time[i]) + RES_BLANK, 0);
             }
         } else {
             Draw2D_TextF0Alpha(layer, px - 6.0f, by - 8.0f, alpha, "NO");
             Draw2D_TextF0Alpha(layer, px - 18.0f, 10.0f + by, alpha, "DATA");
         }
+    }
+}
+
+inline void clCSSceneCardBrowse::ApplyVolume() {
+    player->volume = volume;
+    fade50 = 0.0f;
+    fade54 = 0.0f;
+    unsigned char v = volume;
+    if (clStream_IsPlaying(BGM_SYS_SLT)) {
+        clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
     }
 }
 
@@ -766,44 +774,32 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
         if (teSingleton<clMenuInput>::GetInstance()) {
             int dir = teSingleton<clMenuInput>::GetInstance()->dir;
             if (dir == INPUT_STEP_NEXT) {
-                if (this->volume < 4) {
+                if (volume < 4) {
                     UiSE_CursorMove();
-                    this->volume++;
-                    this->player->volume = this->volume;
-                    this->fade50 = 0.0f;
-                    this->fade54 = 0.0f;
-                    unsigned char v = this->volume;
-                    if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                        clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
-                    }
+                    volume++;
+                    ApplyVolume();
                 }
             } else if (dir == INPUT_STEP_PREV) {
-                if (this->volume != 0) {
+                if (volume != 0) {
                     UiSE_CursorMove();
-                    this->volume--;
-                    this->player->volume = this->volume;
-                    this->fade50 = 0.0f;
-                    this->fade54 = 0.0f;
-                    unsigned char v = this->volume;
-                    if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                        clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
-                    }
+                    volume--;
+                    ApplyVolume();
                 }
             }
         }
-        if (this->brakePressed) {
+        if (brakePressed) {
             UiSE_CursorMove();
-            this->camera = !this->camera;
-            this->player->camera = this->camera;
+            camera = !camera;
+            player->camera = camera;
         }
-        if (this->fade50 < 60.0f) {
-            this->fade50 += 1.0f;
+        if (fade50 < 60.0f) {
+            fade50 += 1.0f;
         }
-        if (this->fade54 < 25.0f) {
-            this->fade54 += 1.0f;
+        if (fade54 < 25.0f) {
+            fade54 += 1.0f;
         }
-        if ((this->blink += 1.0f) >= 240.0f) {
-            this->blink = 0.0f;
+        if ((blink += 1.0f) >= 240.0f) {
+            blink = 0.0f;
         }
         break;
     case clCSSceneCardBrowse::PAGE_ITEM:
@@ -811,40 +807,40 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
             int dir = teSingleton<clMenuInput>::GetInstance()->dir;
             if (dir == INPUT_STEP_NEXT) {
                 UiSE_CursorMove();
-                this->selItem++;
-                if (this->selItem >= 60) {
-                    this->selItem = 0;
+                selItem++;
+                if (selItem >= 60) {
+                    selItem = 0;
                 }
-                this->blink2 = 0.0f;
+                blink2 = 0.0f;
             } else if (dir == INPUT_STEP_PREV) {
                 UiSE_CursorMove();
-                this->selItem--;
-                if (this->selItem < 0) {
-                    this->selItem = 59;
+                selItem--;
+                if (selItem < 0) {
+                    selItem = 59;
                 }
-                this->blink2 = 0.0f;
+                blink2 = 0.0f;
             }
         }
-        if ((this->blink2 += 1.0f) >= 45.0f) {
-            this->blink2 = 0.0f;
+        if ((blink2 += 1.0f) >= 45.0f) {
+            blink2 = 0.0f;
         }
         break;
     case clCSSceneCardBrowse::PAGE_GRANDPRIX:
         break;
     case clCSSceneCardBrowse::PAGE_VERSUS:
-        if (this->scroll < 0) {
-            if (this->scrollTimer > 0) {
-                this->scrollTimer--;
+        if (scroll < 0) {
+            if (scrollTimer > 0) {
+                scrollTimer--;
             } else {
-                this->scroll = 0;
-                this->scrollTimer = 0;
+                scroll = 0;
+                scrollTimer = 0;
             }
-        } else if (++this->scrollTimer >= 4) {
-            if (++this->scroll < 31) {
-                this->scrollTimer = 0;
+        } else if (++scrollTimer >= 4) {
+            if (++scroll < 31) {
+                scrollTimer = 0;
             } else {
-                this->scroll = -1;
-                this->scrollTimer = 120;
+                scroll = -1;
+                scrollTimer = 120;
             }
         }
         break;

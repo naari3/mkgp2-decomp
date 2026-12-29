@@ -189,56 +189,56 @@ extern "C" int Card_VerifyChecksum(void *unused, u8 *raw);
 /* Resets the in-memory card record to a fresh card. */
 void LegacyCardData::InitDefaults(unsigned char applyVolume) {
     for (int i = 0; i < 6; i++) {
-        this->name[i] = 0;
+        name[i] = 0;
     }
     for (int i = 0; i < 0x3C; i++) {
-        this->items[i] = 0;
+        items[i] = 0;
     }
     {
         for (int j = 0; j < 0x64; j++) {
-            this->getItemList[j] = 0;
+            getItemList[j] = 0;
         }
     }
-    this->language = isEnglishVersion();
-    this->chara = -1;
-    this->remain = PLAYERDATA_CARD_PLAYS;
-    this->update = 0;
-    this->volume = 2;
+    language = isEnglishVersion();
+    chara = -1;
+    remain = PLAYERDATA_CARD_PLAYS;
+    update = 0;
+    volume = 2;
     memset(this, 0, 0xC);
-    this->ura = 0;
-    this->camera = 1;
+    ura = 0;
+    camera = 1;
     {
-        unsigned char *item = this->items;
+        unsigned char *item = items;
         for (int i = 0; i < 12; i++) {
             *item++ = 1;
         }
     }
-    this->items[23] = 1;
-    this->items[22] = 1;
-    this->lastGetItem = 0xFF;
-    this->title = 0;
-    this->titleParam = 0xFF;
-    this->cardUse = 0;
+    items[23] = 1;
+    items[22] = 1;
+    lastGetItem = 0xFF;
+    title = 0;
+    titleParam = 0xFF;
+    cardUse = 0;
     if (applyVolume == 1) {
-        SetCardUse(this->cardUse);
+        SetCardUse(cardUse);
     }
     for (int cup = 0; cup < 6; cup++) {
         for (int slot = 0; slot < 4; slot++) {
-            this->gpResult[cup][slot] = 0;
+            gpResult[cup][slot] = 0;
         }
     }
     for (int cup = 0; cup < 6; cup++) {
         for (int slot = 0; slot < 4; slot++) {
-            this->gpRule[cup][slot] = 0;
+            gpRule[cup][slot] = 0;
         }
     }
-    this->playSundayCount = 0;
-    this->playCount = 0;
-    this->playTotal = 0;
-    this->unused184 = 0;
-    this->uraReset = this->ura;
-    this->unused198 = 0;
-    this->unused17F = 0;
+    playSundayCount = 0;
+    playCount = 0;
+    playTotal = 0;
+    unused184 = 0;
+    uraReset = ura;
+    unused198 = 0;
+    unused17F = 0;
 }
 
 inline int LegacyCardData::OwnedAlias(const AliasRow* row, int item) {
@@ -250,7 +250,7 @@ unsigned char LegacyCardData::OwnsAnyAlias(int wanted, unsigned char aliasMode) 
     signed char wantedFlag = 0;
     int wantedSource = ItemAlias_DestToSource((unsigned char)wanted, &wantedFlag);
     for (int i = 0; i < 60; ++i) {
-        if (this->items[i] == 1) {
+        if (items[i] == 1) {
             int resolved = ResolveOwnedAlias(i);
             unsigned char found = 0;
             if (aliasMode == 0) {
@@ -281,7 +281,7 @@ int LegacyCardData::ResolveOwnedAlias(int slot) {
         item = g_variantItemTables[item][g_playerData.lastCharacter];
     }
     for (int i = 0; i < 104; ++i) {
-        int alias = this->OwnedAlias(&g_ownedItemAliasRows[i], item);
+        int alias = OwnedAlias(&g_ownedItemAliasRows[i], item);
         if (alias >= 0) { item = alias; break; }
     }
     return item;
@@ -301,10 +301,10 @@ int LegacyCardData::Pack(u8 *out) {
         DebugPrintf("over card memory %d\n", bitpack_get_used_bytes(&pack));
         return 0;
     }
-    if (this->chara >= CHARA_COUNT) {
+    if (chara >= CHARA_COUNT) {
         DebugPrintf("chara id error\n");
     }
-    bitpack_write_field(&pack, this->chara, "CHARA", 0);
+    bitpack_write_field(&pack, chara, "CHARA", 0);
     return 1;
 }
 
@@ -327,7 +327,7 @@ u8 LegacyCardData::Unpack(const void *raw, u8 publish) {
         pack = new Bitpack(g_cardFieldsV0, 0x37, copy, 0);
         if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES)
             result = UnpackV1(pack, publish);
-        this->remain = 0;
+        remain = 0;
         if (publish == 1) g_playerData.locTestCard = 1;
       } else if (version == CARDVER_LEGACY_1) {
         pack = new Bitpack(g_cardFieldsV1, 0x40, copy, 0);
@@ -347,9 +347,9 @@ u8 LegacyCardData::Unpack(const void *raw, u8 publish) {
     if (bitpack_get_used_bytes(pack) > CARD_TRACK_BYTES) return 0;
     delete pack;
     if (publish == 1 && result == 1) {
-        this->cardUse = 1;
-        g_cardHasUra = this->ura >= 1;
-        SetCardUse(this->cardUse);
+        cardUse = 1;
+        g_cardHasUra = ura >= 1;
+        SetCardUse(cardUse);
     }
     return result;
 }
@@ -411,30 +411,30 @@ u8 LegacyCardData::UnpackV1(void *pack, u8 publish_character) {
     }
     memset(this, 0, 12);
     int i = 0;
-    cursor = this->name;
+    cursor = name;
     for (; i < 5; i++, cursor++) {
         bitpack_read_field_by_name(pack, "NAME", &name_value, i);
         *cursor = CardChar_ToSjis((u8)name_value);
     }
-    if (NameCheck_CardName(this->name) == 1) {
+    if (NameCheck_CardName(name) == 1) {
         DebugPrintf("bad name string\n");
         return 0;
     }
 
     bitpack_read_field_by_name(pack, "CHARA", &value, 0);
-    this->chara = value;
-    this->title = 0xFF;
-    this->titleParam = 0;
+    chara = value;
+    title = 0xFF;
+    titleParam = 0;
     bitpack_read_field_by_name(pack, "VOLUME", &value, 0);
-    this->volume = value;
+    volume = value;
     bitpack_read_field_by_name(pack, "WINS", &value, 0);
-    this->wins = value;
+    wins = value;
     bitpack_read_field_by_name(pack, "LOSE", &value, 0);
-    this->losses = value;
+    losses = value;
     bitpack_read_field_by_name(pack, "REMAIN", &value, 0);
-    this->remain = value;
+    remain = value;
     bitpack_read_field_by_name(pack, "UPDATE", &value, 0);
-    this->update = CardFlag(value);
+    update = CardFlag(value);
     u32 flag_value = 0;
     for (int unlock_index = 0; unlock_index < 100; unlock_index++) {
         bitpack_read_field_by_name(pack, "GET-ITEM-LIST", &flag_value, unlock_index);
@@ -445,14 +445,14 @@ u8 LegacyCardData::UnpackV1(void *pack, u8 publish_character) {
         }
     }
     if (publish_character == 1) {
-        g_characterId = (CharacterId)this->chara;
+        g_characterId = (CharacterId)chara;
     }
     if (!flag0) flag0 = 1;
     else if (!flag1) flag1 = 1;
     else if (!flag2) flag2 = 1;
-    this->getItemList[0] = flag0;
-    this->getItemList[1] = flag1;
-    this->getItemList[2] = flag2;
+    getItemList[0] = flag0;
+    getItemList[1] = flag1;
+    getItemList[2] = flag2;
     return 1;
 }
 
@@ -460,23 +460,23 @@ void LegacyCardData::StoreRaceResult(int i,
     const u32 &rank, const u32 &wins, const u32 &cleared,
     const u32 &visited, const u32 &award) {
     u32 progress = 2;
-    this->recordTa[i] = rank;
-    this->recordStg[i] = wins;
-    this->recordCrs[i] = CardFlag(cleared);
-    this->recordDir[i] = CardFlag(visited);
+    recordTa[i] = rank;
+    recordStg[i] = wins;
+    recordCrs[i] = CardFlag(cleared);
+    recordDir[i] = CardFlag(visited);
     if (award == 0) progress = 0;
-    this->recordClass[i] = progress;
+    recordClass[i] = progress;
 }
 
 void LegacyCardData::StoreTotalResult(const u32 &rank, const u32 &wins, const u32 &cleared,
     const u32 &visited, const u32 &award) {
     u32 progress = 2;
-    this->taRecordTa = rank;
-    this->taRecordStg = wins;
-    this->taRecordCrs = CardFlag(cleared);
-    this->taRecordDir = CardFlag(visited);
+    taRecordTa = rank;
+    taRecordStg = wins;
+    taRecordCrs = CardFlag(cleared);
+    taRecordDir = CardFlag(visited);
     if (award == 0) progress = 0;
-    this->taRecordClass = progress;
+    taRecordClass = progress;
 }
 
 /* Decodes a version-1 card (CARDVER_LEGACY_1, the g_cardFieldsV1 schema). */

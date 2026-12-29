@@ -100,11 +100,12 @@ struct RaceSound; extern RaceSound *g_raceSound;
 
 #pragma section R ".extabindex_user"
 
-/* .rodata 0x803561E8..0x80356708, owned by this TU (pool base of the mode ctor). */
+/* .rodata 0x803561E8..0x80356708, owned by this TU (pool base of the mode
+ * ctor). */
 struct IconPos { float x, y; };
 
-/* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no code in this file
- * reads the array. */
+/* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no
+ * code in this file reads the array. */
 static const int sUnusedIds[10] = {
     0x14BA, 0x14BB, 0x14BC, 0x14BD, 0x14BE, 0x14BF, 0x14C0, 0x14C1, 0x14C2, 0x14C3
 };
@@ -145,16 +146,13 @@ struct IconSet {
 
 extern "C" {
 Vec g_nokoNokoCamEye, g_nokoNokoCamInterest;
-struct InputManager;
 }
 
 inline KartDriver *clCGameDK::GetRender() {
     return car->GetDriver();
 }
 
-/* HSD joint accessors keep their own assertions when inlined by callers. */
-
-/* Shows count shown (at most 99) in the counter's two digit icons, the tens
+/* Shows `shown` (at most 99) in the counter's two digit icons, the tens
  * blank below 10. */
 inline void IconSet::SetCounter(int shown) {
     if (shown > 99) {
@@ -178,11 +176,11 @@ inline void IconSet::UpdateIcons() {
         }
         slide += 0.1f;
         for (int i = 0; i < 8; i++) {
-            this->icons[i].Show(640.0f * slide + s_iconPos[i].x, s_iconPos[i].y, 1.0f);
+            icons[i].Show(640.0f * slide + s_iconPos[i].x, s_iconPos[i].y, 1.0f);
         }
     }
     for (int i = 0; i < 8; i++) {
-        this->icons[i].DrawOnce(0);
+        icons[i].DrawOnce(0);
     }
 }
 
@@ -200,9 +198,6 @@ inline void ShotVec::Zero() {
 
 #define CGAMECOIN_DK
 #include "game/CGameCoin.hpp"
-class clScreenEffect;
-class clItemBoxManager;
-class clDrawManager;
 
 inline int clCGameCoinBase::FindFreeShot() {
     int idx = 0;
@@ -254,11 +249,10 @@ inline void clCGameDK::CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3
     }
 }
 
-/* clCGameDK::clCGameDK (0x80129938): constructor of the Noko Noko challenge
- * mode, the same minigame-ctor shape as clCGameDN::clCGameDN. The TU owns
- * .rodata 0x803561E8..0x80356708, so the icon table and the model file names
- * are addressed off one pool base (r30). Mangled names are mapped in
- * tools/extab_user_renames.json. */
+/* Constructor of the Noko Noko challenge mode, the same minigame-ctor shape
+ * as clCGameDN::clCGameDN. The TU owns .rodata 0x803561E8..0x80356708, so the
+ * icon table and the model file names are addressed off one pool base (r30).
+ * Mangled names are mapped in tools/extab_user_renames.json. */
 clCGameDK::clCGameDK() {
     float x, z;
 
@@ -294,9 +288,9 @@ clCGameDK::clCGameDK() {
     endDelay = 0;
     resultFrames = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
-    PreloadEffectResources(2);
-    PreloadEffectResources(9);
-    PreloadEffectResources(0xA);
+    PreloadEffectResources(FXSET_CUP_DK);
+    PreloadEffectResources(FXSET_KART);
+    PreloadEffectResources(FXSET_ITEM_HIT);
     const DKCourseData *course = (const DKCourseData *)MiniGame_GetCourseData();
     count = 15;
     float speed = 1.0f;
@@ -341,10 +335,10 @@ clCGameDK::~clCGameDK() {
     teSingleton<clDrawManager>::DeleteInstance();
 }
 
-/* clCGameDK::Update (0x801289B8): per-frame update of the Noko Noko
- * challenge. Same frame shape as clCGameYI::Update; adds the DK-coin shots
- * fired at hit shells (CGameCoin.hpp inline), the defeated counter icons and
- * the nearest-shell arrow. */
+/* Per-frame update of the Noko Noko challenge. Same frame shape as
+ * clCGameYI::Update; adds the DK-coin shots fired at hit shells
+ * (CGameCoin.hpp inline), the defeated counter icons and the nearest-shell
+ * arrow. */
 int clCGameDK::Update() {
     float accel;
     float(*mtx)[4];
@@ -387,7 +381,7 @@ int clCGameDK::Update() {
     }
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
-    this->environment->UpdateAndCullZones_Timed();
+    environment->UpdateAndCullZones_Timed();
     water->Update();
 
     mtx = car->GetDriver()->GetKartRootMtx();
@@ -472,7 +466,7 @@ int clCGameDK::Update() {
         } else {
             if (resultFrames == 0) {
                 int coins = 0;
-                CoinTable *divisor = NokoNokoChallenge_GetCoinDivisor();
+                CoinTable *divisor = MiniGame_GetCoinTable();
                 if (divisor != 0) {
                     coins = NokoNoko_CountDefeated();
                     if (coins > count) {

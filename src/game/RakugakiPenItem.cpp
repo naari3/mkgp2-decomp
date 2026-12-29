@@ -125,7 +125,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         case ITEM_STEP_RUN: {
             Vec renderRot = sRenderRotation;
             Vec renderPos = sRenderOffset;
-            Item_HoldInHandEuler(item, renderPos, renderRot, 1, 1.0f);
+            item->HoldInHandEuler(renderPos, renderRot, 1, 1.0f);
             Item_HideInFirstPerson(item, work->driver);
             switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -161,21 +161,21 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             }
             break;
         case ITEM_CHASE_RUN:
-            Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+            item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&item->position);
             break;
         }
         JointByName_GetWorldPosition(&joint, &item->sprite, "item_center_joint");
-        Item_HomingScanAndSteer(item, &item->rotation.y, 0);
+        item->HomingScanAndSteer(&item->rotation.y, 0);
         item->rotation.x = Vec3_ToPitch(&item->velocity);
-        Item_EaseScale(item, 1.0f);
-        switch (ItemCollision_Check(item)) {
+        item->EaseScale(1.0f);
+        switch (item->CheckCollision()) {
         case ITEMCOLL_HIT: {
             short alias = ItemAlias_HitRemapLookup(item->kind);
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(item), alias, 0);
             work->target = ItemTracker_GetTargetKart(item);
-            ItemHit_Dispatch(item, 0, 0, 0);
+            item->DispatchHit(0, 0, 0);
             Item_HitOffAndReact(item, ITEM_REACT_HIT_KART);
             return;
         }
@@ -226,7 +226,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             Item_React(item, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(item, &wallNormal, &wallPoint)) {
+        if (item->CheckWallCollision(&wallNormal, &wallPoint)) {
             Item_HitOff(item);
             Vec3_Subtract_DestFirst(&correction, &wallPoint, &item->position);
             Vec3_Scale((1.0f / Vec3_HorizontalMagnitude(&item->velocity)) *
@@ -317,7 +317,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
         item->rotation.x = Vec3_ToPitch(&item->velocity);
         break;
     }
-    Item_EaseScale(item, 1.0f);
+    item->EaseScale(1.0f);
     Item_HideInFirstPerson(item, work->target);
 }
 
@@ -357,7 +357,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             Mtx44_TransformVec3(&work->anchor, inverse, initialPosition);
             Vec3_Copy(&work->vel, &work->anchor);
             work->u14.t = 0.0f;
-            work->u18.step = 1.0f / (FAbs_FloatAsDouble(Vec3_ToYaw(&work->anchor)) / 0.17453289f);
+            work->u18.step = 1.0f / (Math_FAbs(Vec3_ToYaw(&work->anchor)) / 0.17453289f);
             if (0.03f < work->u18.step) {
                 work->u18.step = 0.03f;
             }
@@ -411,7 +411,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y =
             Angle_Wrap(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
-        Item_EaseScale(item, 0.8f * work->target->GetItemSizeFactor());
+        item->EaseScale(0.8f * work->target->GetItemSizeFactor());
         if (item->subStep == RAKUGAKI_SCRIBBLE && work->timers[1] == 0) {
             Item_SpawnHitBurstParticles(item, work, 3, 0.0f);
             work->timers[1] = 10;
@@ -454,8 +454,8 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
     Item_HideInFirstPerson(item, work->target);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
     Item_ReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
@@ -500,7 +500,7 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
     if (item->rotation.x < -1.570796f) {
         item->rotation.x = -1.570796f;
     }
-    Item_EaseScale(item, 1.0f);
+    item->EaseScale(1.0f);
 }
 
 /* Dust or a hit flash where the pen is; the effects belong to the kart the

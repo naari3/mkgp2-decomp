@@ -54,22 +54,22 @@ inline float PathCursor::OffsetDistance(int step, float x, float y, float z) {
 int PathCursor::FindNearest(float *outDist, float x, float y, float z, float maxDist) {
     int i;
 
-    if (this->points == 0) {
+    if (points == 0) {
         return -1;
     }
-    int saved = this->cursor;
+    int saved = cursor;
     float bestDist = maxDist;
     int best = -1;
-    this->cursor = 0;
-    for (i = 0; this->points[i].flag >= 0; i++) {
+    cursor = 0;
+    for (i = 0; points[i].flag >= 0; i++) {
         float dist = Distance(x, y, z);
         if (dist < maxDist && dist < bestDist) {
             best = i;
             bestDist = dist;
         }
-        this->cursor++;
+        cursor++;
     }
-    this->cursor = saved;
+    cursor = saved;
     if (outDist != 0) {
         *outDist = OffsetDistance(4, x, y, z);
     }
@@ -110,23 +110,23 @@ inline float PathCursor::ProjectAlongSegment(int step, float x, float z) {
 int PathCursor::FindBestAhead(int start, int from, int to, float x, float y, float z, float *outDist) {
     int best;
 
-    if (this->points == 0) {
+    if (points == 0) {
         return -1;
     }
     if (start < 0) {
         return -1;
     }
-    if (start >= this->count) {
+    if (start >= count) {
         return -1;
     }
     if (from >= to) {
         return -1;
     }
-    int saved = this->cursor;
+    int saved = cursor;
     int step = from;
     float dist = -1.0f;
     best = -1;
-    this->cursor = start;
+    cursor = start;
     for (; step <= to; step++) {
         dist = ProjectAlongSegment(step, x, z);
         if (dist >= 0.0f) {
@@ -135,7 +135,7 @@ int PathCursor::FindBestAhead(int start, int from, int to, float x, float y, flo
         }
     }
     if (saved != -1) {
-        this->cursor = saved;
+        cursor = saved;
     }
     if (outDist != 0) {
         *outDist = dist;

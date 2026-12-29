@@ -22,8 +22,6 @@
 #include "sysdolphin/baselib/memory.h"
 #include "libc/string.h"
 
-class clPlaneHitManager;
-
 extern "C" {
 clRom *g_romListHead;
 clRom *g_romListTail;
@@ -48,15 +46,11 @@ extern "C" int Collision_RegisterSpecialFaces()
         while (n-- > 0) {
             if (f->attr & 0x80000000) {
                 SpecialFaceSource face;
-                face.vertices[0].x = f->verts[0].x;
-                face.vertices[0].y = f->verts[0].y;
-                face.vertices[0].z = f->verts[0].z;
-                face.vertices[1].x = f->verts[1].x;
-                face.vertices[1].y = f->verts[1].y;
-                face.vertices[1].z = f->verts[1].z;
-                face.vertices[2].x = f->verts[2].x;
-                face.vertices[2].y = f->verts[2].y;
-                face.vertices[2].z = f->verts[2].z;
+                for (int v = 0; v < 3; v++) {
+                    face.vertices[v].x = f->verts[v].x;
+                    face.vertices[v].y = f->verts[v].y;
+                    face.vertices[v].z = f->verts[v].z;
+                }
                 face.count = 3;
                 mesh->AddFace(&face);
                 count++;
@@ -70,13 +64,13 @@ extern "C" int Collision_RegisterSpecialFaces()
 /* Keeps only the archive's data block (HSD_ArchiveTakeData) and frees the
  * archive around it; rawBlock marks the rom as holding the bare block. */
 void clRom::TakeArchiveData() {
-    if (this->archive == 0 || this->rawBlock == 1) {
+    if (archive == 0 || rawBlock == 1) {
         return;
     }
-    this->rawBlock = 1;
-    void *data = HSD_ArchiveTakeData((Archive *)this->archive);
-    HSD_ArchiveFree((Archive *)this->archive);
-    this->archive = data;
+    rawBlock = 1;
+    void *data = HSD_ArchiveTakeData((Archive *)archive);
+    HSD_ArchiveFree((Archive *)archive);
+    archive = data;
 }
 
 static clRom *FileLoader_Find(const char *name) {
@@ -112,8 +106,8 @@ extern "C" clRom *FileLoader_Open(const char *name)
 
 void clRom::Release() {
     if (this != 0) {
-        --this->references;
-        if (this->references <= 0) {
+        --references;
+        if (references <= 0) {
             delete this;
         }
     }

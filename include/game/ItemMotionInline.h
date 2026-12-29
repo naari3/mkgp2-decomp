@@ -9,7 +9,6 @@
 
 extern "C" {
 extern enum CcClass g_ccClass;
-void Item_AccelClampVelocity(struct ItemObject *self, float maxSpeed, float increment);
 float Vec3_ToYaw(const Vec *v);
 void Vec3_Set(Vec *dst, float x, float y, float z);
 void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
@@ -73,7 +72,7 @@ static inline void Item_AccelForClass(ItemObject *item, float cap50, float cap)
 {
     float step = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
     float speedCap = (g_ccClass == CCCLASS_50) ? cap50 : cap;
-    Item_AccelClampVelocity(item, speedCap, step);
+    item->AccelClampVelocity(speedCap, step);
 }
 
 #endif /* GAME_ITEMMOTIONINLINE_H */

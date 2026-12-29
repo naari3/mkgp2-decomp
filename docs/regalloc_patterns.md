@@ -2087,6 +2087,9 @@ Tried and useless here: reusing a multi-def variable, an inline for the three
 calls, assignment in the condition, `#pragma opt_propagation off` (breaks 30+
 lines elsewhere in a big function).
 
+12-29: a const local does it without a cast and is the form in the source now:
+`ItemEffectBus *const previousBus = E;` inside the branch.
+
 ## 77. Two instances of one search inline: walking pointers coloured AFTER both instances' counters: index the array in the inline (RivalRun_CalcPathDistance (now `RRPathFollower::CalcDistance`), near miss 100 -> 4 lines, 11-10)
 
 Target (two calls of the same nearest-point inline) colours `i1, best1, i2,

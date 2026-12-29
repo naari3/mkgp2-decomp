@@ -933,8 +933,8 @@ int Glyph_GetNormalResource(unsigned short c) {
 }
 
 /* Releases the normal-font picture of every glyph the text holds and empties it. */
-extern "C" void TextDraw_ReleaseNormalGlyphs(void *text) {
-    TextManager *self = (TextManager *)text;
+extern "C" void TextDraw_ReleaseNormalGlyphs(TextManager *text) {
+    TextManager *const self = text;
     for (int i = 0; i < 256; ++i) {
         unsigned short id = self->glyphs[i];
         if (id == 0xFFFF) {
@@ -946,8 +946,8 @@ extern "C" void TextDraw_ReleaseNormalGlyphs(void *text) {
 }
 
 /* The same for the large font. */
-extern "C" void TextDraw_ReleaseLargeGlyphs(void *text) {
-    TextManager *self = (TextManager *)text;
+extern "C" void TextDraw_ReleaseLargeGlyphs(TextManager *text) {
+    TextManager *const self = text;
     for (int i = 0; i < 256; ++i) {
         unsigned short id = self->glyphs[i];
         if (id == 0xFFFF) {
@@ -958,11 +958,11 @@ extern "C" void TextDraw_ReleaseLargeGlyphs(void *text) {
     self->glyphs[0] = 0xFFFF;
 }
 
-/* Apply and the two Release functions stay C functions on a void *: as
- * TextManager members the loop counter and the object swap registers. */
-void TexMgr_Apply(void *arg) {
-    TextManager *self = (TextManager *)arg;
-
+/* Preloads the pictures of the text. `self` in the three functions here is a
+ * const copy: read through the parameter, or as TextManager members, the loop
+ * counter and the object swap registers. */
+void TexMgr_Apply(TextManager *text) {
+    TextManager *const self = text;
     for (int i = 0; i < 256; i++) {
         if (self->glyphs[i] == 0xFFFF) {
             break;

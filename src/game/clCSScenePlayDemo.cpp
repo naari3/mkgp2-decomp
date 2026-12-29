@@ -285,18 +285,18 @@ DemoRace::DemoRace(int demo, int record) {
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;
     switch (g_cupId) {
-    case CUP_MR: PreloadEffectResources(1); break;
-    case CUP_DK: PreloadEffectResources(2); break;
-    case CUP_WC: PreloadEffectResources(3); break;
-    case CUP_PC: PreloadEffectResources(4); break;
-    case CUP_KP: PreloadEffectResources(5); break;
-    case CUP_RB: PreloadEffectResources(6); break;
-    case CUP_YI: PreloadEffectResources(7); break;
-    case CUP_DN: PreloadEffectResources(8); break;
+    case CUP_MR: PreloadEffectResources(FXSET_CUP_MR); break;
+    case CUP_DK: PreloadEffectResources(FXSET_CUP_DK); break;
+    case CUP_WC: PreloadEffectResources(FXSET_CUP_WC); break;
+    case CUP_PC: PreloadEffectResources(FXSET_CUP_PC); break;
+    case CUP_KP: PreloadEffectResources(FXSET_CUP_KP); break;
+    case CUP_RB: PreloadEffectResources(FXSET_CUP_RB); break;
+    case CUP_YI: PreloadEffectResources(FXSET_CUP_YI); break;
+    case CUP_DN: PreloadEffectResources(FXSET_CUP_DN); break;
     }
     ProcessSystemTick(0);
-    PreloadEffectResources(9);
-    PreloadEffectResources(10);
+    PreloadEffectResources(FXSET_KART);
+    PreloadEffectResources(FXSET_ITEM_HIT);
     ProcessSystemTick(0);
     for (int i = 0; i < (g_itemChoiceMode == 1 ? 3 : 5); i++) {
         unsigned char id = g_itemSelects[0]->GetSlotItemId(i);
@@ -316,42 +316,42 @@ DemoRace::DemoRace(int demo, int record) {
 }
 
 unsigned char DemoRace::Tick() {
-    if (this->done || this->time <= 0.0f) {
-        this->done = 1;
+    if (done || time <= 0.0f) {
+        done = 1;
         return 1;
     }
     g_battleRouletteCounter = (BattleRoulette_TickAndGetCounter() * 3 + 1) % 100;
     GetRaceContextPtr()->PerFrameUpdate();
     float pedal;
-    AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), this->paths, &pedal, 0);
+    AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), paths, &pedal, 0);
     pedal = 1.0f;
     if (g_carObjects[0]->GetDriver()->GetCurrentItemId() != -1)
-        this->heldItemFrames++;
-    else this->heldItemFrames = 0;
-    if (this->recording == 1) {
+        heldItemFrames++;
+    else heldItemFrames = 0;
+    if (recording == 1) {
         InputPlayer *p = GetInputManager()->GetPlayer(0);
-        this->inputs[this->inputIndex].steer = p->GetSteering();
-        this->inputs[this->inputIndex].pedal = p->GetAccelerator();
-        this->inputs[this->inputIndex].brake = p->GetBrake();
-        this->inputs[this->inputIndex].buttons = p->GetPressed(0xe3ff);
+        inputs[inputIndex].steer = p->GetSteering();
+        inputs[inputIndex].pedal = p->GetAccelerator();
+        inputs[inputIndex].brake = p->GetBrake();
+        inputs[inputIndex].buttons = p->GetPressed(0xe3ff);
     }
-    float steer = this->inputs[this->inputIndex].steer;
-    pedal = this->inputs[this->inputIndex].pedal;
-    float brake = this->inputs[this->inputIndex].brake;
-    int buttons = this->inputs[this->inputIndex].buttons;
-    if (this->inputIndex < 2699) this->inputIndex++;
+    float steer = inputs[inputIndex].steer;
+    pedal = inputs[inputIndex].pedal;
+    float brake = inputs[inputIndex].brake;
+    int buttons = inputs[inputIndex].buttons;
+    if (inputIndex < 2699) inputIndex++;
     if (g_raceEnded) {
-        steer = AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), this->paths, &pedal, 0);
+        steer = AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), paths, &pedal, 0);
         brake = 0.0f;
         buttons = 0;
     }
     g_carObjects[0]->ApplyInput(steer, pedal, brake, IsRaceStarted());
     g_carObjects[0]->FrameUpdate(0);
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, buttons, 0, brake);
-    this->ai->Update();
+    ai->Update();
     if ((unsigned char)IsRaceStarted() == 1) {
-        Waypoint *a = this->paths->LookupCheckpointOffset(0, 0);
-        Waypoint *b = this->paths->LookupCheckpointOffset(0, 1);
+        Waypoint *a = paths->LookupCheckpointOffset(0, 0);
+        Waypoint *b = paths->LookupCheckpointOffset(0, 1);
         Vec v = {0.0f, 0.0f, 0.0f};
         v.x = a->x;
         v.z = a->z;
@@ -359,21 +359,21 @@ unsigned char DemoRace::Tick() {
         w.x = b->x;
         w.z = b->z;
         if (g_carObjects[0]->GetDriver()->IsBehind(&v, &w) == 1)
-            this->reverseFlag->SetReversing(1);
-        else this->reverseFlag->SetReversing(0);
+            reverseFlag->SetReversing(1);
+        else reverseFlag->SetReversing(0);
     }
-    this->collision->Update();
-    if (!this->ready) this->ready = 1;
-    g_carObjects[0]->UpdateCamera(this->scene, 0);
+    collision->Update();
+    if (!ready) ready = 1;
+    g_carObjects[0]->UpdateCamera(scene, 0);
     ClSound_UpdateListenerFromCourseCamera();
-    this->paths->UpdateAll();
-    this->lakitu->UpdateCountdown();
-    this->flag->Tick();
-    this->reverseFlag->Tick();
-    this->banner->UpdateAndDriveAnim();
-    this->environment->UpdateAndCullZones_Timed();
-    this->scene->GetEyePosition(&g_playDemoEye);
-    this->scene->GetInterest(&g_playDemoInterest);
+    paths->UpdateAll();
+    lakitu->UpdateCountdown();
+    flag->Tick();
+    reverseFlag->Tick();
+    banner->UpdateAndDriveAnim();
+    environment->UpdateAndCullZones_Timed();
+    scene->GetEyePosition(&g_playDemoEye);
+    scene->GetInterest(&g_playDemoInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_playDemoEye, g_playDemoInterest);
     if (g_raceTimerOn == 1 && (unsigned char)IsRaceStarted() == 1 && !g_raceEnded) {
@@ -382,7 +382,7 @@ unsigned char DemoRace::Tick() {
             g_raceTimeRemaining -= (1.0f / 60.0f);
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
-                if (this->time > 60.0f) this->time = 60.0f;
+                if (time > 60.0f) time = 60.0f;
             }
         }
     }
@@ -394,12 +394,12 @@ unsigned char DemoRace::Tick() {
             g_carObjects[0]->SetIsPlayer(0);
             g_itemSelects[0]->Reset(0);
             g_finalRacePosition = g_playerRenderObj->rank;
-            RaceResult_StoreLatest(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
-            g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
+            RaceResult_StoreLatest(GetKartSlotCharId(slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
+            g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr((void *)g_raceResultCode);
-            this->scene->SetMode(CAMERA_ORBIT);
+            scene->SetMode(CAMERA_ORBIT);
             if (g_finalRacePosition == 0) {
-                this->flag->SetKartDriver(g_carObjects[0]->GetDriver());
+                flag->SetKartDriver(g_carObjects[0]->GetDriver());
                 g_carObjects[0]->GetDriver()->ResetOnGoal();
                 RaceSound_OnFinish(1);
             } else {
@@ -408,11 +408,11 @@ unsigned char DemoRace::Tick() {
             }
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
-            if (this->time > 60.0f) this->time = 60.0f;
+            if (time > 60.0f) time = 60.0f;
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
                 RaceSound_OnFinalLap();
-                this->banner->TriggerBannerAnim();
+                banner->TriggerBannerAnim();
             } else RaceSound_OnLap();
             g_lapChangePending = 0;
         }
@@ -420,32 +420,32 @@ unsigned char DemoRace::Tick() {
     teSingleton<clItemBoxManager>::GetInstance()->Update();
     CoinSystem_TimedUpdate();
     if (g_raceSound) g_raceSound->Update();
-    if (this->time > 0.0f) this->time -= 1.0f;
+    if (time > 0.0f) time -= 1.0f;
     float duration = g_attractFadeFrames;
     float threshold = 2700.0f - duration;
-    float remaining = this->time;
+    float remaining = time;
     if (remaining > threshold)
-        this->fade = Saturate<float>((remaining - threshold) / duration, 0.0f, 1.0f);
+        fade = Saturate<float>((remaining - threshold) / duration, 0.0f, 1.0f);
     else if (remaining < duration)
-        this->fade = Saturate<float>(1.0f - remaining / duration, 0.0f, 1.0f);
-    else this->fade = 0.0f;
+        fade = Saturate<float>(1.0f - remaining / duration, 0.0f, 1.0f);
+    else fade = 0.0f;
     return 0;
 }
 
 void DemoRace::Draw() {
-    if (this->done != 1 && this->ready) {
-        if (this->scene->Ready() == 1) {
+    if (done != 1 && ready) {
+        if (scene->Ready() == 1) {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&this->scene);
-            this->scene->DebugDraw();
-            this->lakitu->RenderJObjIfWithinRange();
-            this->flag->Render();
-            this->reverseFlag->Render();
-            this->banner->RenderIfActive();
-            this->environment->RenderObjects_Timed();
-            this->environment->RenderSubsystemPass2_Timed();
-            this->ai->RenderAll(1);
-            this->collision->Render();
+            Scene_DrawTransparentAndFog(&scene);
+            scene->DebugDraw();
+            lakitu->RenderJObjIfWithinRange();
+            flag->Render();
+            reverseFlag->Render();
+            banner->RenderIfActive();
+            environment->RenderObjects_Timed();
+            environment->RenderSubsystemPass2_Timed();
+            ai->RenderAll(1);
+            collision->Render();
             AutoDrive_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
@@ -460,19 +460,19 @@ void DemoRace::Draw() {
             CoinRows_DrawTimed();
             teSingleton<clItemBoxManager>::GetInstance()->Draw();
             DrawManager_FlushFrame();
-            this->environment->RenderSubsystemPass4_Timed();
+            environment->RenderSubsystemPass4_Timed();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);
             if (g_currentLap < g_totalLaps + 1) g_itemSelects[0]->DrawHud();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
-            this->scene->Render();
+            scene->Render();
             HSD_LObjDeleteCurrentAll(0);
         }
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-        if (this->fade > 0.0f) {
-            DebugDraw_ScreenFill(this->scene, 0, 0, 0, 255.0f * this->fade, 0, 1.0f);
+        if (fade > 0.0f) {
+            DebugDraw_ScreenFill(scene, 0, 0, 0, 255.0f * fade, 0, 1.0f);
         }
         HSD_StateInvalidate(0x7f);
     }

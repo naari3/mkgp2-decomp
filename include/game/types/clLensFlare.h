@@ -32,6 +32,7 @@ struct clLensFlare : clMapEffectParts {
     virtual void Draw();
 
     void SetScreenSize();
+    void LoadModel(const char *res);
 };
 
 #endif /* GAME_TYPES_CLLENSFLARE_H */

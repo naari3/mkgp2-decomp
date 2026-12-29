@@ -1,5 +1,6 @@
 /* 0x800FCCAC..0x800FD784: the magic hand item (ITEM_MAGIC_HAND,
  * it_e_01_magic_hand.dat). */
+#include "game/SoundIds.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteAnim.h"
@@ -27,13 +28,11 @@
  * Once a kart is in front (45 degrees, 70 units), the hand flies to it, takes
  * its item (KartDriver::CancelItem) as a hit, brings it back and hands it to
  * its own kart (GrantItemIfBounded). With nobody found it fades out. */
-struct KartDriver;
-struct Vec;
 
 /* Defined below. */
 void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub);
 
-/* Item_Tick_HandOver (0x800FD648): the magic hand's tick (g_itemClassTable). */
+/* The magic hand's tick (g_itemClassTable). */
 void Item_Tick_HandOver(ItemObject *self) {
     HandOverWork *sub = (HandOverWork *)self->work;
 
@@ -46,9 +45,9 @@ void Item_Tick_HandOver(ItemObject *self) {
         break;
     case ITEM_STATE_REACT:
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
+        self->DecrementCategoryBudget();
         sub->driver->noItems = 0;
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
@@ -196,8 +195,8 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
                 if (1.0f < sub->u14.angle) {
                     sub->u14.angle = 1.0f;
                     sub->takerState = sub->target->CancelItem();
-                    ItemHit_Dispatch(self, 0, &self->position, sub->target);
-                    SoundMgr_PlaySE_Positional(0xB1, self->position, 0);
+                    self->DispatchHit(0, &self->position, sub->target);
+                    SoundMgr_PlaySE_Positional(SE_HAND_OVER, self->position, 0);
                     self->subStep++;
                     self->mode = 0;
                 }

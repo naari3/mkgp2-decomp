@@ -1,0 +1,25 @@
+# old free function<TAB>member (12-29, lane 1; tools/helpers/to_member.py)
+Item_EaseScale	ItemObject::EaseScale
+Item_CheckWallCollision	ItemObject::CheckWallCollision
+Item_HomingScanAndSteer	ItemObject::HomingScanAndSteer
+Item_AdvanceFallingDrop	ItemObject::AdvanceFallingDrop
+Item_AccelClampVelocity	ItemObject::AccelClampVelocity
+Item_OrbitAnchorKart	ItemObject::OrbitAnchorKart
+Item_PrepareHitRebound	ItemObject::PrepareHitRebound
+Item_HoldInHand	ItemObject::HoldInHand
+Item_HoldInHandEuler	ItemObject::HoldInHandEuler
+Item_HoldOnItemSetHand	ItemObject::HoldOnItemSetHand
+Item_AdvanceTrackedHomingState	ItemObject::AdvanceTrackedHomingState
+Item_AdvanceProjectileGravity	ItemObject::AdvanceProjectileGravity
+Item_PropagateHitToAllDrivers	ItemObject::PropagateHitToAllDrivers
+Item_PropagateHitToDriversInRadius	ItemObject::PropagateHitToDriversInRadius
+Item_SpawnGroundExplosionAndFX	ItemObject::SpawnGroundExplosionAndFX
+ItemObject_KnockOffStuckOnTarget	ItemObject::KnockOffStuckOnTarget
+ItemObject_DecrementCategoryBudget	ItemObject::DecrementCategoryBudget
+ItemCollision_Check	ItemObject::CheckCollision
+ItemCollision_IsContactActive	ItemObject::IsContactActive
+ItemHit_Dispatch	ItemObject::DispatchHit
+ItemHit_GetContactKart	ItemObject::GetContactKart
+ItemHitRegistry_AddEntry	ItemObject::AddHitEntry
+ItemHitRegistry_RemoveEntry	ItemObject::RemoveHitEntry
+KartItem_ApplyEffectToTarget	ItemObject::ApplyEffectToTarget

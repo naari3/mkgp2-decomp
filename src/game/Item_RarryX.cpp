@@ -1,5 +1,6 @@
 /* 0x80107040..0x80107B00: the Rally-X item (ITEM_RARRY_X,
  * it_s_03_rarry_x.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/ItemMotionInline.h"
@@ -29,7 +30,6 @@
 #include "game/ItemDispose.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
-struct SpriteSlot;
 
 /* Rally-X (ITEM_RARRY_X, it_s_03_rarry_x.dat): held until used, then
  * the kart lets out a smoke screen three times, 30 frames apart
@@ -59,7 +59,7 @@ void Item_Tick_RarryX(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP: {
-            Item_HoldInHand(self, sHeldOffset, sHeldRotation, 2, 0.8f);
+            self->HoldInHand(sHeldOffset, sHeldRotation, 2, 0.8f);
         }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
@@ -84,14 +84,13 @@ void Item_Tick_RarryX(ItemObject *self) {
                 if (w->timers[0] == 0) {
                     ItemObject *o = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
                     if (o) {
-                        *(unsigned char *)&o->common.aliased =
-                            w->aliased; /* stored as a plain byte: the target reloads after it */
+                        o->common.SetAliased(w->aliased);
                         o->common.aliasKind = w->aliasKind;
                         Mtx44_GetTranslation_RowMajor(&j10, KartDriver_GetJointByIdx(w->driver, KARTJOINT_MUFFLER_L));
                         Mtx44_GetTranslation_RowMajor(&j11, KartDriver_GetJointByIdx(w->driver, KARTJOINT_MUFFLER_R));
                         Vec3_Lerp(&o->position, j10, j11, 0.5f);
                         o->position.y += 4.0f;
-                        o->rotation.y = Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx());
+                        o->rotation.y = Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx());
                         o->common.owner = w->owner;
                         o->common.driver = w->driver;
                     }
@@ -132,7 +131,7 @@ static void Item_RarryX_Smoke(ItemObject *self) {
             e->scale = self->scale;
             e->work.driver = w->target;
         }
-        SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
         self->step++;
     case ITEM_STEP_RUN:
         self->scale -= 0.4f;
@@ -143,9 +142,10 @@ static void Item_RarryX_Smoke(ItemObject *self) {
     }
 }
 
-/* ITEM_RARRY_X_HIT (no row tick): the smoke Item_Tick_RarryX drops three times, 30
- * frames apart, between the kart's joints 10 and 11; it stays 900 frames as a
- * hit area (compare Effect_RallyXSmoke_Update, the driver's Rally-X smoke). */
+/* ITEM_RARRY_X_HIT (no row tick): the smoke Item_Tick_RarryX drops three
+ * times, 30 frames apart, between the kart's joints 10 and 11; it stays 900
+ * frames as a hit area (compare Effect_RallyXSmoke_Update, the driver's
+ * Rally-X smoke). */
 void Item_Tick_RarryXSmoke(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     int hit;
@@ -156,7 +156,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         self->sprite.InitBillboard(ITEMMODEL_SMOKE_POLY);
         w->active = 1;
         Item_StartActiveWithPriority(self, 1);
-        ItemHitRegistry_AddEntry(self);
+        self->AddHitEntry();
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
@@ -169,8 +169,8 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         case ITEM_STEP_RUN:
             break;
         }
-        Item_EaseScale(self, 2.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(2.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -184,7 +184,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
                 RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, 0, 0);
+                self->DispatchHit(0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, ITEM_REACT_HIT_KART);
@@ -204,10 +204,10 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             } else {
                 Item_React(self, ITEM_REACT_PUSHED);
             }
-        } else if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
+        } else if (self->RemoveHitEntry(w->timers[0], 0)) {
             Item_HitOff(self);
-            SoundMgr_PlaySE_Positional(0x87, self->position, 0);
-            ItemObject_FreeToPool(self);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+            self->FreeToPool();
         }
         break;
     case ITEM_STATE_REACT:
@@ -230,7 +230,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     Item_Move(self);

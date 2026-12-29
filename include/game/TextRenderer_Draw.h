@@ -10,7 +10,7 @@ struct TextManager;
 
 extern "C" {
 
-void TexMgr_Apply(void *mgr);
+void TexMgr_Apply(struct TextManager *mgr);
 void TextRenderer_Draw(void *a, struct TextManager *tm, int layer);
 void *TextRenderer_GetInstance(void);
 
@@ -22,9 +22,8 @@ void *TextRenderer_GetInstance(void);
 extern "C" {
 
 void CardName_ReleaseTexture(void);
-/* A TextManager *; taken as one, the registers differ from the target. */
-void TextDraw_ReleaseLargeGlyphs(void *text);
-void TextDraw_ReleaseNormalGlyphs(void *text);
+void TextDraw_ReleaseLargeGlyphs(struct TextManager *text);
+void TextDraw_ReleaseNormalGlyphs(struct TextManager *text);
 unsigned short CardChar_ToGlyphCode(unsigned short c);
 unsigned short CardChar_ToSjis(unsigned short c);
 unsigned short wchar_to_card_char(const unsigned short *);

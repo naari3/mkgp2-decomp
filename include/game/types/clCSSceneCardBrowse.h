@@ -13,6 +13,7 @@ struct clCSSceneCardBrowse : clSceneInterface {
     virtual ~clCSSceneCardBrowse();
     virtual void Destroy();
     virtual void Update();
+    void ApplyVolume();
     virtual void Draw();
     /* state: fade in, browse a page, slide to the next page, leave (sets
      * the sync target), fade out. */

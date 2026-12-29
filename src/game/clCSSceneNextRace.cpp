@@ -349,12 +349,12 @@ void clCSSceneNextRace::Update() {
     }
 }
 void clCSSceneNextRace::Draw() {
-    if (!this->done && this->active == 1) {
+    if (!done && active == 1) {
         for (int i = 0; i < 8; i++) {
             SpriteHandle_DrawSingleLayer(i);
         }
-        if (this->panel) {
-            this->panel->Render();
+        if (panel) {
+            panel->Render();
         }
         HSD_StateInvalidate(-1);
     }

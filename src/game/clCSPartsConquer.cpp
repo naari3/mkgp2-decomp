@@ -9,6 +9,7 @@
  * them through one pooled .rodata base (+0x2C/0x18C/0x1AC). The two zero
  * tables are not referenced by any code that survives in this unit.
  */
+#include "game/SoundIds.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/GameIds.h"
 #include "game/types/PlayerData.h"
@@ -241,8 +242,8 @@ void clCSPartsConquer::Update() {
         break;
     }
     if (!bgmStarted) {
-        if (ClSound_IsActive(0x1F) == 1) {
-            ClSound_FadeOut(0x1F, 1);
+        if (ClSound_IsActive(SE_FANFARE) == 1) {
+            ClSound_FadeOut(SE_FANFARE, 1);
         }
         SoundMgr_Play(0x23);
         bgmStarted = 1;

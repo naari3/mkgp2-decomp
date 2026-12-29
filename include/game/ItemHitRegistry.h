@@ -8,8 +8,6 @@ struct ItemObject;
 
 extern "C" {
 
-int ItemHitRegistry_AddEntry(struct ItemObject *item);
-unsigned char ItemHitRegistry_RemoveEntry(struct ItemObject *item, int unused, int *outTotal);
 
 }
 

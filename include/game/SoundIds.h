@@ -1,0 +1,116 @@
+#ifndef GAME_SOUNDIDS_H
+#define GAME_SOUNDIDS_H
+
+/* Sound ids (SoundMgr_Play, SoundMgr_PlaySE*, ClSound_*): the rows of
+ * g_soundDefs (clsound/ClSound.cpp). Neither the DOL nor the disc has their
+ * names (the disc's selist00.h names only a test set of eight), so each name
+ * says where the game plays the sound, and only ids whose callers all agree
+ * on that are named here. The comment gives the callers. */
+enum SoundId {
+    SE_CREDIT_ADDED = 0x02,       /* CreditMgr: a coin that completes a credit */
+    SE_TIME_WARNING = 0x03,       /* the last seconds of a race or menu timer */
+    SE_MENU_SELECT_CHANGE = 0x05, /* UiSE_SelectChange, PlaySelectChangeSE */
+    SE_MENU_CURSOR = 0x06,        /* UiSE_CursorMove, PlayCursorMoveSE */
+    SE_MENU_DECIDE = 0x08,        /* UiSE_Decide, PlayDecideSE */
+    SE_MENU_KEY = 0x09,           /* UiSE_KeyPress, PlayKeyPressSE */
+    SE_NAME_BACKSPACE = 0x0B,     /* UiSE_Backspace: a letter erased in the name entry */
+    SE_NAME_REJECTED = 0x0C,      /* UiSE_NameRejected */
+    SE_TIME_VOICE_300_E = 0x11,   /* UiSE_TimeVoice at 300, English version */
+    SE_TIME_VOICE_300 = 0x12,
+    SE_TIME_VOICE_180 = 0x13,
+    SE_TIME_VOICE_120 = 0x14,
+    SE_TIME_VOICE_60 = 0x15,
+    SE_NAMCAM_CONFIRM = 0x16,     /* UiSE_NamCamDone, clFlowNamcam::Confirm */
+    SE_GOAL_WIN = 0x1C,           /* RaceSound_OnFinish(1): the race is won */
+    SE_GOAL_LOSE = 0x1E,          /* RaceSound_OnFinish(0) */
+    SE_FANFARE = 0x1F,            /* the accolade, challenge and conquer screens' fanfare */
+    SE_AMBIENCE_MR = 0x24,        /* until the start: clMapEffectMR, clCGameMR */
+    SE_DK_RANDOM_AMBIENCE = 0x27, /* clMapEffectDK/DKC: at random times, volumes and pans */
+    SE_DK_FALL = 0x2A,            /* clDKFallSound */
+    SE_AMBIENCE_DK = 0x2C,        /* until the start: clMapEffectDK, clMapEffectDKC */
+    SE_WC_YUKINKO = 0x2D,         /* clWCYukinko */
+    SE_AMBIENCE_WC = 0x2E,        /* until the start: clMapEffectWC */
+    SE_AMBIENCE_PC = 0x31,        /* until the start: clMapEffectPC */
+    SE_AMBIENCE_KP = 0x36,        /* until the start: clMapEffectKP, clMapEffectKPC */
+    SE_KOOPA_FLAME = 0x37,        /* the KP challenge's Bowser breathing fire */
+    SE_RB_BUBBLE = 0x38,          /* clRBBubble */
+    SE_AMBIENCE_RB = 0x39,        /* until the start: clMapEffectRB */
+    SE_DK_RAIN = 0x3A,            /* clDKRain */
+    SE_AMBIENCE_YI = 0x3E,        /* until the start: YIState */
+    SE_DINO_BREATH = 0x44,        /* clDNBress::Breathe */
+    SE_COUNTDOWN = 0x45,          /* Lakitu's start count: 3, 2, 1 */
+    SE_COUNTDOWN_GO = 0x46,
+    SE_REVERSE_WARNING = 0x47,    /* RSCMD_REVERSE_WARNING */
+    SE_LAP = 0x49,                /* RSBGM_LAP: a lap completed */
+    SE_ROULETTE_SPIN = 0x4D,      /* the item roulette turning */
+    SE_ROULETTE_STOP = 0x4E,      /* a reel stopping (UI_PlayRouletteStopSE(0)) */
+    SE_ROULETTE_STOP_ALT = 0x4F,  /* UI_PlayRouletteStopSE(1) */
+    SE_KART_ENGINE = 0x50,        /* KartAudioChannel's engine loop */
+    SE_KART_GRIP = 0x51,          /* KartAudioChannel, KARTAUDIO_GRIP */
+    SE_KART_DRIFT = 0x52,         /* KartAudioChannel, KARTAUDIO_DRIFT */
+    SE_ROCKET_START = 0x54,
+    SE_BOOST = 0x55,              /* speed boosts (with voice 5) */
+    SE_JUMP = 0x56,               /* with clRankLog::IncJumpCount, and the KP challenge's hops */
+    SE_LAND = 0x57,               /* landing after a hop or jump */
+    SE_WALL_HIT = 0x59,           /* with voice 0x11 and the wall-hit cooldown */
+    SE_MR_WATERMELON_HIT = 0x5D,  /* clCGameMR: the watermelon hits the kart */
+    SE_EXPLOSION = 0x60,          /* Item_Tick_Explosion */
+    SE_GROUND_EXPLOSION = 0x62,   /* SpawnGroundExplosionAndFX */
+    SE_SPIKE_HIT = 0x63,          /* hit by Harisenbon, Gabyou or Kakukaku Tiya */
+    SE_RECOVER = 0x64,            /* the food, coin and fairy items; CancelEffects */
+    SE_HAMMER_HIT = 0x67,         /* Item_Tick_Hammer, other than the Pikopiko hammer */
+    SE_ITEM_ATTACK = 0x68,        /* KARTANIM_ITEM_ATTACK, and the KP challenge's shell throw */
+    SE_ITEM_B_ATTACK = 0x69,      /* KARTANIM_ITEM_B_ATTACK */
+    SE_HOMING_LOCKED = 0x6B,      /* HomingMarker while the reticle is locked */
+    SE_GREEN_SHELL_ROLL = 0x80,
+    SE_TORNADO = 0x82,
+    SE_HIGH_BEAM = 0x83,
+    SE_TARAI_HIT = 0x85,          /* Tarai dropping on a kart */
+    SE_ITEM_BURST = 0x87,         /* an item vanishing in a puff (Teresa, Kumo, Kamen, ...) */
+    SE_KLAXON = 0x8D,
+    SE_RAIUN_LOOP = 0x92,         /* Rai-un (thunder cloud) over a kart */
+    SE_KANSYAKUDAMA_POP = 0x94,
+    SE_SEAL_MISSILE_CLAMP = 0x96,
+    SE_TIME_BOMB_COUNT = 0x97,    /* Jigen Bakudan's counter digit changing */
+    SE_GURU_SWIRL = 0x99,         /* Effect_GuruSwirl */
+    SE_AMAGUMO_LOOP = 0x9B,       /* Ama-gumo (rain cloud) over a kart */
+    SE_SEAL_MISSILE_CLAMP_JUMP = 0x9D,
+    SE_KYUUSYUU = 0x9F,           /* KartFx_Kyuusyuu (absorbing) */
+    SE_KYODAIKA_KINOKO = 0xA1,    /* the giant mushroom taking effect */
+    SE_KYODAIKA_KINOKO_END = 0xA2,
+    SE_SHIELD_LOOP = 0xA3,        /* KartFx_Shield, variant 0 */
+    SE_HANSYA_SHIELD = 0xA4,      /* the reflect shield taking effect */
+    SE_SPEAKER_LOOP = 0xA8,       /* RaceSound_SetSpeakerLoop */
+    SE_FIREBALL_THROW = 0xA9,
+    SE_ITEM_LAND = 0xAA,          /* a block or Pakkun Flower landing */
+    SE_PRINCESS_BIRD = 0xAE,
+    SE_PRINCESS_DRINK = 0xB0,
+    SE_HAND_OVER = 0xB1,          /* an item handed from kart to kart */
+    SE_KUPPA_SHELL_ROLL = 0xB2,
+    SE_NIKU = 0xB4,               /* the meat being eaten */
+    SE_BIYOYON_PUNCH = 0xB6,
+    SE_ONARA = 0xB7,
+    SE_BERO = 0xB8,               /* the tongue */
+    SE_TIP_SPARK = 0xBA,          /* Effect_TipSparkPair: a fuse burning */
+    SE_ONARA_HIT = 0xBC,
+    SE_TARU_ROLL = 0xBD,
+    SE_TARU_SHATTER = 0xBE,
+    SE_PIKOPIKO_HAMMER = 0xC0,
+    SE_BOSS_GARAGA = 0xC2,
+    SE_MONSTER_SHIELD = 0xC3,
+    SE_BIKKURI_BALL_BURST = 0xC4,
+    SE_HEAVY_KINOKO = 0xC6,       /* the heavy mushroom taking effect, and its collisions */
+    SE_EGG_ROLL = 0xC8,
+    SE_POWERUP_LOOP = 0xCA,       /* RaceSound_SetPowerUpLoop */
+    SE_ITEM_HIT = 0xCB,           /* an item hitting a kart, a wall or another item */
+    SE_UNIBO_LOOP = 0xCC,         /* Unibo stuck on a kart */
+    SE_OJAMA_SCREEN = 0xCD,
+    SE_GUNYA_GUMMI_HIT = 0xCF,
+    SE_PUMP_FIRE = 0xD0,
+    SE_PUMP_SPLASH = 0xD1,
+    SE_BAGUBAGUTI = 0xD2,
+    SE_FACE_PEN = 0xD3,           /* the pen scribbling on a face (FACEMARK_PEN) */
+    SE_SHIELD_BLOCK = 0xD4        /* an item blocked by ITEMFX_SHIELD */
+};
+
+#endif /* GAME_SOUNDIDS_H */

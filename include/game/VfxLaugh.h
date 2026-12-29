@@ -11,7 +11,6 @@ struct DrawEffect;
 extern "C" {
 #endif
 
-void Effect_WaraiLine_FollowItem(DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha);
 void Effect_WaraiLine_Update(DrawEffect *self);
 
 #ifdef __cplusplus

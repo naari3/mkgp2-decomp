@@ -1,5 +1,6 @@
 /* 0x801092B0..0x8010A384: the petit monster item (ITEM_PETIT_MONSTER,
  * it_t_01_petit_monster.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemReactInline.h"
@@ -76,7 +77,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
         sub->u14.groundY = gy;
     }
     self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
-    Item_EaseScale(self, 5.0f);
+    self->EaseScale(5.0f);
 }
 
 /* The ghost's states, by the reaction its flight ends in. */
@@ -186,8 +187,8 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         Item_AccelForClass(self, 17.0f, 22.0f);
         self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
-        Item_EaseScale(self, 5.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(5.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -226,14 +227,14 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.1f);
-                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, &n, 0)) {
+        if (self->CheckWallCollision(&n, 0)) {
             Item_BounceOffWall(0.1f, 2.0f, self, n, 0xCB, 2);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
@@ -256,16 +257,16 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[1]);
+        self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[1]);
         self->step++;
     case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         if (sub->timers[1] == 0) {
             if (sub->directHit) {
-                ItemHit_Dispatch(self, 0, 0, sub->target);
+                self->DispatchHit(0, 0, sub->target);
             }
             Vec pos = self->position;
-            SoundMgr_PlaySE_Positional(0xCB, pos, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, pos, 0);
             Item_NextStep(self);
         }
         break;
@@ -293,7 +294,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
-    Item_EaseScale(self, 5.0f);
+    self->EaseScale(5.0f);
     Item_HideInFirstPerson(self, sub->target);
 }
 
@@ -310,8 +311,8 @@ static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 5.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[1], 0.0f, 0.34906578f)) {
+    self->EaseScale(5.0f);
+    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[1], 0.0f, 0.34906578f)) {
         Item_Finish(self);
     }
 }

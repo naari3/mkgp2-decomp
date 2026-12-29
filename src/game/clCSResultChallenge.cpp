@@ -5,6 +5,7 @@
  * sprite set (HudResSet) and the ResTrio holder it draws with.
  */
 
+#include "game/types/Vec.h"
 #include "game/InputButtons.h"
 #include "game/Clamp.h"
 #include "game/GameIds.h"
@@ -82,7 +83,7 @@ struct ScoreTextIds {
 
 /* .rodata 0x80362778..0x80362858 (record HUD). */
 #include "game/unused_zero.h"
-static const float sRecordModelPos[3] = {0.0f, 0.0f, -5.0f};
+static const Vec sRecordModelPos = {0.0f, 0.0f, -5.0f};
 extern const ScoreTextIds g_challengeScoreTextIds[8] = {
     {0, 0},
     {LANG_SCORE_DEFEATED, LANG_UNIT_CREATURES},
@@ -118,21 +119,29 @@ inline void HudResSet::SetTailScale(float sx, float sy) {
 }
 
 inline void ResTrio::Draw(int layer) {
-    this->res[0].DrawOnce(layer);
-    this->res[1].DrawOnce(layer);
-    this->res[2].DrawOnce(layer);
+    res[0].DrawOnce(layer);
+    res[1].DrawOnce(layer);
+    res[2].DrawOnce(layer);
 }
 
 inline void HudResSet::Draw() {
     int i;
     void *ctx = TextRenderer_GetInstance();
-    this->tail.Draw(this->layer);
+    tail.Draw(layer);
     for (i = 0; i < 3; i++) {
-        TextRenderer_Draw(ctx, &this->texts[i], this->layer);
+        TextRenderer_Draw(ctx, &texts[i], layer);
     }
     for (i = 0; i < 11; i++) {
-        this->res[i].DrawOnce(this->layer);
+        res[i].DrawOnce(layer);
     }
+}
+
+static inline void ShowDigit(ResCtrl &digit, ResCtrl &flash, short v, float x) {
+    digit.resId = v;
+    digit.Show(x, 375.0f, 1.0f);
+    flash.resId = v;
+    flash.Show(x, 375.0f, 1.0f);
+    flash.mode = RESCTRL_TEV_TINT;
 }
 
 /* ASSUMED function boundaries: the steps of Update. The float pool starts
@@ -163,17 +172,9 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     if (coins / 10 == 0) {
         v = RES_BLANK;
     }
-    res[1].resId = v;
-    res[1].Show(400.0f, 375.0f, 1.0f);
-    res[3].resId = v;
-    res[3].Show(400.0f, 375.0f, 1.0f);
-    res[3].mode = RESCTRL_TEV_TINT;
+    ShowDigit(res[1], res[3], v, 400.0f);
     v = coins % 10 + RES_COIN_DIGIT_0;
-    res[2].resId = v;
-    res[2].Show(450.0f, 375.0f, 1.0f);
-    res[4].resId = v;
-    res[4].Show(450.0f, 375.0f, 1.0f);
-    res[4].mode = RESCTRL_TEV_TINT;
+    ShowDigit(res[2], res[4], v, 450.0f);
     /* The record digits go through an int: a short temporary would add a sign
      * extension after each table load, the backend's constant propagation
      * would then run its dead-load pass, and the loop counter's unused
@@ -275,10 +276,10 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int score, i
     }
     coinModel->SetScreenScale(0.0f, 1.0f);
     coinModel->SetScale(0.1f, 0.1f, 0.1f);
-    coinModel->SetPos(sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
+    coinModel->SetPos(sRecordModelPos.x, sRecordModelPos.y, sRecordModelPos.z);
     sparkModel->SetScreenScale(0.0f, 1.0f);
     sparkModel->SetScale(0.1f, 0.1f, 0.1f);
-    sparkModel->SetPos(sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
+    sparkModel->SetPos(sRecordModelPos.x, sRecordModelPos.y, sRecordModelPos.z);
     cx = 320.0f;
     cy = 700.0f;
     rot = 0.0f;
@@ -299,19 +300,19 @@ clCSResultChallenge::~clCSResultChallenge() {
 }
 
 void clCSResultChallenge::Update() {
-    switch (this->state) {
+    switch (state) {
     case STATE_COUNT:
-        if (this->counter->CanUpdate() == 1) {
-            this->counter->Update();
+        if (counter->CanUpdate() == 1) {
+            counter->Update();
         }
-        if (this->counter->finishState >= 2) {
-            this->t = 0.0f;
-            this->state = STATE_RECORD;
-            if (g_cupId == CUP_KP_CHALLENGE && this->active == 1) {
-                this->state = STATE_INTRO_WAIT;
+        if (counter->finishState >= 2) {
+            t = 0.0f;
+            state = STATE_RECORD;
+            if (g_cupId == CUP_KP_CHALLENGE && active == 1) {
+                state = STATE_INTRO_WAIT;
             }
             if (!IsCardPlayAvailable()) {
-                this->state = STATE_EXIT_WAIT;
+                state = STATE_EXIT_WAIT;
             }
         }
         break;
@@ -328,54 +329,54 @@ void clCSResultChallenge::Update() {
         WaitRecordExit();
         break;
     case STATE_DONE:
-        this->finishState = 1;
+        finishState = 1;
         return;
     }
-    this->rot += this->rotSpeed;
-    if (this->rot > 360.0f) {
-        this->rot -= 360.0f;
+    rot += rotSpeed;
+    if (rot > 360.0f) {
+        rot -= 360.0f;
     }
     for (int i = 0; i < 5; i++) {
-        if (this->sparks[i].life >= 0) {
-            this->sparks[i].y += 4.0f;
-            if (++this->sparks[i].life > 10) {
-                this->sparks[i].life = -1;
+        if (sparks[i].life >= 0) {
+            sparks[i].y += 4.0f;
+            if (++sparks[i].life > 10) {
+                sparks[i].life = -1;
             }
         }
     }
-    if (this->active == 1) {
-        this->confetti->Update();
+    if (active == 1) {
+        confetti->Update();
     }
-    this->t += 1.0f;
+    t += 1.0f;
 }
 
 void clCSResultChallenge::Draw() {
     ResCtrl rc;
-    rc.SetColor(this->glow);
+    rc.SetColor(glow);
     rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(640.0f, 480.0f);
     rc.Show(320.0f, 240.0f, 1.0f);
-    rc.DrawOnce(this->layer);
-    SpriteHandle_DrawSingleLayer(this->layer);
-    if (this->state == STATE_COUNT && this->counter->CanDraw() == 1) {
-        this->counter->Draw();
+    rc.DrawOnce(layer);
+    SpriteHandle_DrawSingleLayer(layer);
+    if (state == STATE_COUNT && counter->CanDraw() == 1) {
+        counter->Draw();
     }
-    if (IsCardPlayAvailable() == 1 && this->active == 1) {
-        this->confetti->Draw();
+    if (IsCardPlayAvailable() == 1 && active == 1) {
+        confetti->Draw();
     }
-    this->step->Draw();
-    this->coinModel->SetScreenPos(this->cx, this->cy);
-    this->coinModel->SetRotationY(0.017453292f * this->rot);
-    this->coinModel->Draw();
+    step->Draw();
+    coinModel->SetScreenPos(cx, cy);
+    coinModel->SetRotationY(0.017453292f * rot);
+    coinModel->Draw();
     /* The live sparks shrink and fade over their 10 frames. */
     for (int i = 0; i < 5; i++) {
-        if (this->sparks[i].life >= 0) {
-            float a = 1.0f - this->sparks[i].life / 10.0f;
-            this->sparkModel->SetScreenPos(this->sparks[i].x, this->sparks[i].y);
-            this->sparkModel->SetAlpha(a);
+        if (sparks[i].life >= 0) {
+            float a = 1.0f - sparks[i].life / 10.0f;
+            sparkModel->SetScreenPos(sparks[i].x, sparks[i].y);
+            sparkModel->SetAlpha(a);
             float sc = 0.1f * a;
-            this->sparkModel->SetScale(sc, sc, sc);
-            this->sparkModel->Draw();
+            sparkModel->SetScale(sc, sc, sc);
+            sparkModel->Draw();
         }
     }
 }
@@ -530,10 +531,10 @@ inline void HudResSet::Update() {
 
 /* Runs the record panel until it is done, then waits to leave. */
 void clCSResultChallenge::TickHud() {
-    this->step->Update();
-    if (this->step->state == HudResState::HUD_DONE) {
-        this->t = 0.0f;
-        this->state = STATE_EXIT_WAIT;
+    step->Update();
+    if (step->state == HudResState::HUD_DONE) {
+        t = 0.0f;
+        state = STATE_EXIT_WAIT;
     }
 }
 

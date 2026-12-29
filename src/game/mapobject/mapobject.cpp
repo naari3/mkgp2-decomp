@@ -32,6 +32,10 @@ public:
     Vec offset;
     virtual void Update();
     virtual void Draw();
+    void Animate() {
+        HSD_JObjReqAnimAll(jobj, frame);
+        HSD_JObjAnimAll(jobj);
+    }
 
     clModel(clNormal3D *obj, ModelDef *d) {
         next = 0;
@@ -117,8 +121,7 @@ public:
         }
         if (def->flags & 2) {
             if (def->flags & 1) {
-                HSD_JObjReqAnimAll(jobj, frame);
-                HSD_JObjAnimAll(jobj);
+                Animate();
             }
             HSD_JObjSetTranslate(jobj, &pos);
             HSD_JObjSetRotationY(jobj, heading);
@@ -129,8 +132,7 @@ public:
         PSVECAdd(&p, &offset, &p);
         if (Cull_SphereVisibleEx(&p, &view, def->height)) {
             if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
-                HSD_JObjReqAnimAll(jobj, frame);
-                HSD_JObjAnimAll(jobj);
+                Animate();
             }
             HSD_JObjSetTranslate(jobj, &pos);
             HSD_JObjSetRotationY(jobj, heading);
@@ -161,6 +163,13 @@ public:
     }
 };
 
+static inline void PlaceJoint(HSD_JObj *&jobj, const ModelParam *&param) {
+    HSD_JObjSetTranslate(jobj, &param->pos);
+    HSD_JObjSetRotationX(jobj, param->rotX);
+    HSD_JObjSetRotationY(jobj, param->rotY);
+    HSD_JObjSetRotationZ(jobj, param->rotZ);
+}
+
 class clModelPR : public clModel {
 public:
     const ModelParam *param;
@@ -172,13 +181,9 @@ public:
         }
         if (def->flags & 2) {
             if (def->flags & 1) {
-                HSD_JObjReqAnimAll(jobj, frame);
-                HSD_JObjAnimAll(jobj);
+                Animate();
             }
-            HSD_JObjSetTranslate(jobj, &param->pos);
-            HSD_JObjSetRotationX(jobj, param->rotX);
-            HSD_JObjSetRotationY(jobj, param->rotY);
-            HSD_JObjSetRotationZ(jobj, param->rotZ);
+            PlaceJoint(jobj, param);
             HSD_JObjDispAll(jobj, 0, 7, 0);
             return;
         }
@@ -186,13 +191,9 @@ public:
         PSVECAdd(&pos, &offset, &pos);
         if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
             if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
-                HSD_JObjReqAnimAll(jobj, frame);
-                HSD_JObjAnimAll(jobj);
+                Animate();
             }
-            HSD_JObjSetTranslate(jobj, &param->pos);
-            HSD_JObjSetRotationX(jobj, param->rotX);
-            HSD_JObjSetRotationY(jobj, param->rotY);
-            HSD_JObjSetRotationZ(jobj, param->rotZ);
+            PlaceJoint(jobj, param);
             HSD_JObjDispAll(jobj, 0, 7, 0);
         }
     }
@@ -237,8 +238,7 @@ public:
         }
         if (def->flags & 2) {
             if (def->flags & 1) {
-                HSD_JObjReqAnimAll(jobj, frame);
-                HSD_JObjAnimAll(jobj);
+                Animate();
             }
             HSD_JObjSetTranslate(jobj, param);
             HSD_JObjDispAll(jobj, 0, 7, 0);
@@ -248,8 +248,7 @@ public:
         PSVECAdd(&pos, &offset, &pos);
         if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
             if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
-                HSD_JObjReqAnimAll(jobj, frame);
-                HSD_JObjAnimAll(jobj);
+                Animate();
             }
             HSD_JObjSetTranslate(jobj, param);
             HSD_JObjDispAll(jobj, 0, 7, 0);
@@ -1666,22 +1665,22 @@ clModelMgr::~clModelMgr() {
     }
 }
 
-/* clModel::Update: advances a looping model's frame. */
+/* Advances a looping model's frame. */
 inline void clModel::Update() {
     UpdateFrame();
 }
 
 /* The course's model groups (mapobject.h): updates each group's models. */
 void clModelMgr::Update() {
-    for (clModelGroup *g = this->groups; g != 0; g = g->next) {
+    for (clModelGroup *g = groups; g != 0; g = g->next) {
         g->UpdateGroup();
     }
 }
 
-/* clModel::Draw (0x8017AB28): draws a course model joint when its bounding
- * sphere (radius def->height) is in view; animated models only advance
- * their animation while they are near enough (view.z within the radius
- * times g_modelCullScale). Always-drawn models (flag 2) skip the cull. */
+/* Draws a course model joint when its bounding sphere (radius def->height) is
+ * in view; animated models only advance their animation while they are near
+ * enough (view.z within the radius times g_modelCullScale). Always-drawn
+ * models (flag 2) skip the cull. */
 inline void clModel::Draw() {
     HSD_JObj *j = jobj;
     Vec pos;
@@ -1701,8 +1700,7 @@ inline void clModel::Draw() {
     PSVECAdd(&pos, &offset, &pos);
     if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
         if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
-            HSD_JObjReqAnimAll(jobj, frame);
-            HSD_JObjAnimAll(jobj);
+            Animate();
         }
         HSD_JObjDispAll(jobj, 0, 7, 0);
     }
@@ -1711,12 +1709,12 @@ inline void clModel::Draw() {
 /* The course's model groups (mapobject.h): draws each group's models. */
 void clModelMgr::Draw() {
     int mask;
-    if (this->zones != 0 && this->zones->cur >= 0) {
-        mask = 1 << this->zones->cur;
+    if (zones != 0 && zones->cur >= 0) {
+        mask = 1 << zones->cur;
     } else {
         mask = -1;
     }
-    for (clModelGroup *g = this->groups; g != 0; g = g->next) {
+    for (clModelGroup *g = groups; g != 0; g = g->next) {
         g->DrawGroup(mask);
     }
 }

@@ -110,6 +110,8 @@
 #include "game/JyugemuReverseFlag.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/SceneDrawInline.h"
+#include "sysdolphin/baselib/random.h"
+#include "game/singleton.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[CAR_SLOTS];
@@ -128,9 +130,9 @@ extern int g_vsPeerLap;
 extern unsigned char g_btUnreadFlag;
 }
 
-/* clGameBattle::clGameBattle @ 0x800A05D0: the linked versus race (the game
- * calls it a battle in its own strings). Sets GAMEMODE_VS, resets the race
- * slots for four karts and starts the voice system, logging each step. */
+/* The linked versus race (the game calls it a battle in its own strings).
+ * Sets GAMEMODE_VS, resets the race slots for four karts and starts the voice
+ * system, logging each step. */
 clGameBattle::clGameBattle()
 {
     g_gameMode = GAMEMODE_VS;
@@ -200,8 +202,6 @@ extern unsigned char g_vsRandSeed[CAR_SLOTS];
 extern int g_vsKartSlot, g_vsSyncPhase;
 extern int g_vsUnreadA, g_vsUnreadB, g_vsFramesSinceFinish;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[CAR_SLOTS], g_roundItemChoices[3];
-#include "sysdolphin/baselib/random.h"
-class clRankLog;
 extern HSD_LObj *g_vsShadowLight;
 extern PathManager* g_vsPathManager;
 
@@ -418,20 +418,20 @@ void VSMode_Init(void* self_)
     g_battleLoadDone = 1;
     g_battleRouletteCounter = 0;
     switch (g_cupId) {
-    case CUP_MR: PreloadEffectResources(1); break;
-    case CUP_DK: PreloadEffectResources(2); break;
-    case CUP_WC: PreloadEffectResources(3); break;
-    case CUP_PC: PreloadEffectResources(4); break;
-    case CUP_KP: PreloadEffectResources(5); break;
-    case CUP_RB: PreloadEffectResources(6); break;
-    case CUP_YI: PreloadEffectResources(7); break;
-    case CUP_DN: PreloadEffectResources(8); break;
+    case CUP_MR: PreloadEffectResources(FXSET_CUP_MR); break;
+    case CUP_DK: PreloadEffectResources(FXSET_CUP_DK); break;
+    case CUP_WC: PreloadEffectResources(FXSET_CUP_WC); break;
+    case CUP_PC: PreloadEffectResources(FXSET_CUP_PC); break;
+    case CUP_KP: PreloadEffectResources(FXSET_CUP_KP); break;
+    case CUP_RB: PreloadEffectResources(FXSET_CUP_RB); break;
+    case CUP_YI: PreloadEffectResources(FXSET_CUP_YI); break;
+    case CUP_DN: PreloadEffectResources(FXSET_CUP_DN); break;
     default: break;
     }
     ProcessSystemTick("OK etc course effect file load!");
-    PreloadEffectResources(9);
+    PreloadEffectResources(FXSET_KART);
     ProcessSystemTick("OK effect_LoadData(EF_KART);");
-    PreloadEffectResources(10);
+    PreloadEffectResources(FXSET_ITEM_HIT);
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
     for (int i = 0; i < 4; ++i) {
         if (g_itemSelects[i])
@@ -557,14 +557,9 @@ clGameBattle::~clGameBattle() {
  * apply them. Returns the next scene id (0xD after the result sync, 4 on the
  * debug exit button) or -2 to stay.
  */
-#include "game/singleton.h"
 extern "C" {
 extern int g_vsNoInputFrames;
 
-struct InputManager;
-
-class clScreenEffect;
-class clItemBoxManager;
 }
 
 /* both sides seed their random streams from the byte the host sent */

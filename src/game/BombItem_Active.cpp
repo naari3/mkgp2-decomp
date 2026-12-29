@@ -30,9 +30,6 @@
 
 static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
 static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
-struct SpriteSlot;
-struct KartDriver;
-struct Vec;
 
 /* Defined below. */
 extern void Item_Bomb_Active(ItemObject *, BombWork *);
@@ -45,7 +42,7 @@ static void BombItem_Explode(ItemObject *item, ItemWorkCommon *work)
 {
     ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
     if (spawn) {
-        spawn->common.aliased = work->aliased;
+        spawn->common.SetAliased(work->aliased);
         spawn->common.aliasKind = work->aliasKind;
         Vec3_Copy(&spawn->position, &item->position);
         spawn->common.owner = work->owner;
@@ -103,14 +100,14 @@ void Item_Tick_Bomb(ItemObject *item) {
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     item->sprite.TickAnim();
     JointByName_GetWorldPosition(&joint, &item->sprite, "item_effect_joint");
-    Effect_TipSparkPair_FollowItem(work->fx, joint, item->scale, item->sprite.alpha);
+    work->fx->TipSparkPair_FollowItem(joint, item->scale, item->sprite.alpha);
     ItemObject_TickTimers(work->timers);
 }
 
-/* Item_Bomb_Active: held and flying states of the bomb item. Sub-state 1
- * holds it in the character's hand until it is thrown, sub-state 2 flies it
- * forward with homing, bounces it off walls and leaves the flying state on a
- * kart hit, a landing or a timeout. */
+/* Held and flying states of the bomb item. Sub-state 1 holds it in the
+ * character's hand until it is thrown, sub-state 2 flies it forward with
+ * homing, bounces it off walls and leaves the flying state on a kart hit, a
+ * landing or a timeout. */
 void Item_Bomb_Active(ItemObject *self, BombWork *w) {
     int hit;
     int landed;
@@ -128,7 +125,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_HoldInHand(self, sHeldOffset, sHeldRotation, 1, 1.0f);
+            self->HoldInHand(sHeldOffset, sHeldRotation, 1, 1.0f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -150,16 +147,16 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             w->timers[0] = 900;
             w->timers[1] = 0;
             self->subStep++;
-            ItemHitRegistry_AddEntry(self);
+            self->AddHitEntry();
         case ITEM_TOSS_FLY:
             self->velocity.y += -0.1f;
-            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            self->HomingScanAndSteer(&self->rotation.y, 1);
             break;
         case ITEM_TOSS_LANDED:
             break;
         }
-        Item_EaseScale(self, 2.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(2.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -180,7 +177,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
                 break;
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, &self->position, 0);
+                self->DispatchHit(0, &self->position, 0);
             }
             Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
             return;
@@ -205,11 +202,11 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {
-            if (Item_CheckWallCollision(self, &n, 0)) {
+            if (self->CheckWallCollision(&n, 0)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, 0xCB, 2);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
-            if (Item_AdvanceFallingDrop(self, 0.0f, &landed, &groundY)) {
+            if (self->AdvanceFallingDrop(0.0f, &landed, &groundY)) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     Item_Stop(self);
@@ -223,7 +220,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
                 return;
             }
         }
-        if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
+        if (self->RemoveHitEntry(w->timers[0], 0)) {
             Item_HitOff(self);
             if (w->fx[0] != 0) {
                 w->fx[0]->finished = 1;
@@ -252,15 +249,15 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
             return;
         }
     }
-    Item_EaseScale(item, 2.0f);
+    item->EaseScale(2.0f);
     if (item->mode == ITEM_REACT_FELL) {
         item->velocity.y += -0.1f;
         item->rotation.x = Angle_Wrap(0.087266445f + item->rotation.x);
     }
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
     Item_ReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

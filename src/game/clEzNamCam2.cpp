@@ -38,20 +38,20 @@ static void NamCamDrawBorders() {
     rc.Show(320.0f, 240.0f, 1.0f);
     rc.SetColor(0x1BFFFF);
     rc.DrawOnce(0);
-    const float (*a)[2] = kNamCamBorderA;
-    const float (*b)[2] = kNamCamBorderB;
+    const Vec2 *a = kNamCamBorderA;
+    const Vec2 *b = kNamCamBorderB;
     for (int i = 0; i < 4; ++i, ++a, ++b) {
         rc.Clear();
         rc.resId = RES_NAMCAM_BG_TALL;
-        float firstX = a[0][0];
-        float firstY = a[0][1];
+        float firstX = a->x;
+        float firstY = a->y;
         rc.Show(firstX, firstY, 1.0f);
         rc.DrawOnce(0);
         rc.Clear();
         rc.resId = RES_NAMCAM_BG_SQUARE;
         float y;
-        float x = b[0][0];
-        y = b[0][1];
+        float x = b->x;
+        y = b->y;
         rc.Show(x, y, 1.0f);
         rc.DrawOnce(0);
     }
@@ -84,7 +84,7 @@ inline void clEzNamCam2::CopyCapture() {
  * operator's name camera offsets (g_backupData.panel.namCamOffsetX/Y) and
  * scaled by g_namCamFrameScale. */
 void NamCamImage::Draw() {
-    if (!this->ready) return;
+    if (!ready) return;
     float width = g_backupData.panel.namCamOffsetX;
     float height = g_backupData.panel.namCamOffsetY;
     int left = (int)(16.0f - width);
@@ -114,7 +114,7 @@ void NamCamImage::Draw() {
     OverlayView_Setup(0);
     GXSetZCompLoc(GX_FALSE);
     GXSetZMode(GX_FALSE, GX_ALWAYS, GX_TRUE);
-    GXLoadTexObj(&this->texture, GX_TEXMAP0);
+    GXLoadTexObj(&texture, GX_TEXMAP0);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
     GXSetNumChans(0);
@@ -180,11 +180,11 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     PreloadResource(RES_NAMCAM_DIGIT_0);
     if (!isEnglishVersion()) {
         PreloadResource(RES_NAMCAM_CAMERA_UNAVAILABLE);
-        PreloadResource(kNamCamModes[whichPlayer][0]);
+        PreloadResource(kNamCamModes[whichPlayer].jp);
         PreloadResource(kNamCamIcons[whichPlayer][0]);
     } else {
         PreloadResource(RES_NAMCAM_CAMERA_UNAVAILABLE_E);
-        PreloadResource(kNamCamModes[whichPlayer][1]);
+        PreloadResource(kNamCamModes[whichPlayer].en);
         PreloadResource(kNamCamIcons[whichPlayer][1]);
     }
     text = new TextManager[3];
@@ -200,18 +200,18 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
      * or with both coordinates passed from the table, X is loaded first. */
     float y;
     if (!isEnglishVersion()) {
-        y = kNamCamEnglish[1];
-        (text + 1)->SetPos(kNamCamEnglish[0], y);
+        y = kNamCamEnglish[0].y;
+        (text + 1)->SetPos(kNamCamEnglish[0].x, y);
         (text + 1)->SetTexture(g_namCamHintJp[0]);
-        y = kNamCamEnglish[3];
-        (text + 2)->SetPos(kNamCamEnglish[2], y);
+        y = kNamCamEnglish[1].y;
+        (text + 2)->SetPos(kNamCamEnglish[1].x, y);
         (text + 2)->SetTexture(g_namCamHintJp[1]);
     } else {
-        y = kNamCamJapanese[1];
-        (text + 1)->SetPos(kNamCamJapanese[0], y);
+        y = kNamCamJapanese[0].y;
+        (text + 1)->SetPos(kNamCamJapanese[0].x, y);
         (text + 1)->SetTexture(g_namCamHintEn[0]);
-        y = kNamCamJapanese[3];
-        (text + 2)->SetPos(kNamCamJapanese[2], y);
+        y = kNamCamJapanese[1].y;
+        (text + 2)->SetPos(kNamCamJapanese[1].x, y);
         (text + 2)->SetTexture(g_namCamHintEn[1]);
     }
 }
@@ -230,11 +230,11 @@ clEzNamCam2::~clEzNamCam2() {
     ReleaseResource(RES_NAMCAM_DIGIT_0);
     if (!isEnglishVersion()) {
         ReleaseResource(RES_NAMCAM_CAMERA_UNAVAILABLE);
-        ReleaseResource(kNamCamModes[player][0]);
+        ReleaseResource(kNamCamModes[player].jp);
         ReleaseResource(kNamCamIcons[player][0]);
     } else {
         ReleaseResource(RES_NAMCAM_CAMERA_UNAVAILABLE_E);
-        ReleaseResource(kNamCamModes[player][1]);
+        ReleaseResource(kNamCamModes[player].en);
         ReleaseResource(kNamCamIcons[player][1]);
     }
     CardName_ReleaseTexture();
@@ -264,17 +264,17 @@ void clEzNamCam2::DrawLabels() {
     int resource = RES_NAMCAM_FACE_LABEL_E;
     if (!english) resource = RES_NAMCAM_FACE_LABEL;
     rc.resId = resource;
-    rc.Show(kNamCamLabels[0], kNamCamLabels[1], 1.0f);
+    rc.Show(kNamCamLabels[0].x, kNamCamLabels[0].y, 1.0f);
     rc.DrawOnce(1);
     rc.Clear();
-    if (isEnglishVersion() == 0) resource = kNamCamPlayerLabels[player][0];
-    else resource = kNamCamPlayerLabels[player][1];
+    if (isEnglishVersion() == 0) resource = kNamCamPlayerLabels[player].jp;
+    else resource = kNamCamPlayerLabels[player].en;
     rc.resId = resource;
-    rc.Show(kNamCamLabels[2], kNamCamLabels[3], 1.0f);
+    rc.Show(kNamCamLabels[1].x, kNamCamLabels[1].y, 1.0f);
     rc.DrawOnce(1);
     rc.Clear();
-    if (isEnglishVersion() == 0) rc.resId = kNamCamModes[this->player][0];
-    else rc.resId = kNamCamModes[this->player][1];
+    if (isEnglishVersion() == 0) rc.resId = kNamCamModes[this->player].jp;
+    else rc.resId = kNamCamModes[this->player].en;
     rc.Show(kNamCamModePos[0], kNamCamModePos[1], 1.0f);
     rc.DrawOnce(1);
     TextRenderer_Draw(TextRenderer_GetInstance(), text, 1);
@@ -365,7 +365,9 @@ void clEzNamCam2::TickCountdown() {
      * 40 at best, with `timer == number * 60`.
      * 12-28 22:45Z: 487 forms with helpers that copy a parameter into a local
      * (placing a digit, the decrement, the call, the end test): 45. The digit
-     * loop as a function of its own is called, not expanded. */
+     * loop as a function of its own is called, not expanded.
+     * 12-29: 90 forms with helpers taking members, locals and the scene by
+     * reference (digit placement, countdown, end test): 45 at best. */
     int voiceTime = 0;
     voiceTime += timer;
     UiSE_TimeVoice(voiceTime);
@@ -395,8 +397,8 @@ void clEzNamCam2::DrawPrompt() {
         if (!english) resource = RES_NAMCAM_ALIGN_FACE;
         rc.resId = resource;
         rc.flag = 1;
-        rc.x = kNamCamConfirm[0];
-        rc.y = kNamCamConfirm[1];
+        rc.x = kNamCamConfirm[0].x;
+        rc.y = kNamCamConfirm[0].y;
         rc.z = 1.0f;
         rc.DrawOnce(1);
     }

@@ -43,20 +43,20 @@ JyugemuFlag::~JyugemuFlag() {
 inline int JyugemuFlag::Update() {
     clCamera *scene;
     float(*matrix)[4];
-    if (!this->model) {
+    if (!model) {
         return 0;
     }
-    if (!this->driver) {
+    if (!driver) {
         return 0;
     }
     scene = this->scene;
-    matrix = this->driver->GetKartRootMtx();
-    HSD_JObjSetTranslateX(this->model->GetRootJObj(), scene->offsetX + matrix[0][3]);
-    HSD_JObjSetTranslateY(this->model->GetRootJObj(), scene->offsetY + matrix[1][3]);
-    HSD_JObjSetTranslateZ(this->model->GetRootJObj(), scene->offsetZ + matrix[2][3]);
-    HSD_JObjSetRotationY(this->model->GetRootJObj(), 0.017453292f * this->scene->yaw);
-    this->model->Exec();
-    this->model->DriveAnimMatrix();
+    matrix = driver->GetKartRootMtx();
+    HSD_JObjSetTranslateX(model->GetRootJObj(), scene->offsetX + matrix[0][3]);
+    HSD_JObjSetTranslateY(model->GetRootJObj(), scene->offsetY + matrix[1][3]);
+    HSD_JObjSetTranslateZ(model->GetRootJObj(), scene->offsetZ + matrix[2][3]);
+    HSD_JObjSetRotationY(model->GetRootJObj(), 0.017453292f * this->scene->yaw);
+    model->Exec();
+    model->DriveAnimMatrix();
     return 1;
 }
 
@@ -65,20 +65,20 @@ int JyugemuFlag::Tick() {
 }
 
 int JyugemuFlag::Render() {
-    if (this->model == 0) {
+    if (model == 0) {
         return 0;
     }
-    if (this->driver == 0) {
+    if (driver == 0) {
         return 0;
     }
-    this->model->RenderJObjTree(7);
+    model->RenderJObjTree(7);
     return 1;
 }
 
 int JyugemuFlag::SetKartDriver(KartDriver *driver_) {
-    if (this->driver != 0) {
+    if (driver != 0) {
         return 0;
     }
-    this->driver = driver_;
+    driver = driver_;
     return 1;
 }

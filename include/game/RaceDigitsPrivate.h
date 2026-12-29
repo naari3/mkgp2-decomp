@@ -1,6 +1,7 @@
 #ifndef GAME_RACE_DIGITS_PRIVATE_H
 #define GAME_RACE_DIGITS_PRIVATE_H
 
+#include "game/types/Vec2.h"
 #include "game/FlowScene.h"
 #include "game/types/DigitPosition.h"
 #include "game/types/DigitMap.h"
@@ -11,7 +12,7 @@ extern "C++" {
 #include <list>
 }
 extern "C" {
-extern float g_recDigitOffsets[3][10][2];
+extern Vec2 g_recDigitOffsets[3][10];
 extern const RecPanelPositions g_recDigitPanelPositions[2];
 extern const DigitMap g_raceDigitMap;
 /* Defined in clFloatCntScheduler.cpp, which has no header. */

@@ -1,5 +1,6 @@
 #include "game/Scene3D.h"
-/* clNormal3D and FinalLapBanner are C++ classes: declare them before the C part names them. */
+/* clNormal3D and FinalLapBanner are C++ classes: declare them before the C
+ * part names them. */
 #include "game/types/clNormal3D.h"
 #include "game/types/FinalLapBanner.h"
 #include "game/LapBanner.h"
@@ -23,10 +24,8 @@
 
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
-struct clNormal3D;
 #include "game/clNormal3D.h"
 #include "game/types/JyugemuReverseFlag.h"
-struct HSD_JObj;
 #include "game/clGame.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/math_fns.h"
@@ -39,6 +38,7 @@ struct HSD_JObj;
  * front of every string of the file. */
 #include "game/JObjInline.h"
 #include "game/BootDispatcher.h"
+#include "game/types/size_t.h"
 
 inline void FinalLapBanner::AdvanceTimer() {
     timer += 1.0f;
@@ -64,11 +64,9 @@ inline void clNormal3D::SetRotationY(float v) {
     HSD_JObjSetRotationY(GetRootJObj(), v);
 }
 
-/* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner
+/* Builds the final-lap banner
  * model (Japanese or overseas variant) used by FinalLapBanner and places
  * its root JObj. */
-#include "game/types/size_t.h"
-
 FinalLapBanner::FinalLapBanner(KartDriver *drv)
 {
     obj = 0;
@@ -101,23 +99,23 @@ int FinalLapBanner::UpdateAndDriveAnim() {
     Vec eye;
     Vec dir;
 
-    if (this->obj == 0) {
+    if (obj == 0) {
         return 0;
     }
-    if (this->driver == 0) {
+    if (driver == 0) {
         return 0;
     }
-    if (this->active == 0) {
+    if (active == 0) {
         return 0;
     }
 
     AdvanceTimer();
 
-    mtx = this->driver->GetKartRootMtx();
+    mtx = driver->GetKartRootMtx();
 
-    this->obj->SetPositionX(mtx[0][3]);
-    this->obj->SetPositionY(28.0f + mtx[1][3]);
-    this->obj->SetPositionZ(mtx[2][3]);
+    obj->SetPositionX(mtx[0][3]);
+    obj->SetPositionY(28.0f + mtx[1][3]);
+    obj->SetPositionZ(mtx[2][3]);
 
     clCamera *cobj = GetCourseScene3D();
     if (cobj != 0) {
@@ -126,11 +124,11 @@ int FinalLapBanner::UpdateAndDriveAnim() {
         PSVECSubtract(&at, &eye, &dir);
         dir.y = 0.0f;
         PSVECNormalize(&dir, &dir);
-        this->obj->SetRotationY(3.1415927f + atan2f(dir.x, dir.z));
+        obj->SetRotationY(3.1415927f + atan2f(dir.x, dir.z));
     }
 
-    this->obj->Exec();
-    this->obj->DriveAnimMatrix();
+    obj->Exec();
+    obj->DriveAnimMatrix();
     return 1;
 }
 
@@ -140,7 +138,7 @@ int FinalLapBanner::RenderIfActive() {
     if (obj == 0) {
         return 0;
     }
-    if (this->active == 0) {
+    if (active == 0) {
         return 0;
     }
     obj->RenderJObjTree(7);
@@ -148,8 +146,8 @@ int FinalLapBanner::RenderIfActive() {
 }
 
 void FinalLapBanner::TriggerBannerAnim() {
-    this->active = 1;
-    this->timer = 0.0f;
-    this->obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 150.0f);
+    active = 1;
+    timer = 0.0f;
+    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 150.0f);
     JyugemuReverseFlag::SetEnable(0);
 }

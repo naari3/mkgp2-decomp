@@ -54,7 +54,7 @@ int IsUraCourseFromSubMode(void);
 const void *MiniGame_GetCourseData(void);
 int MiniGame_GetTargetDistance(void);
 int MiniGame_GetTimerValue(void);
-union CoinTable *NokoNokoChallenge_GetCoinDivisor(void);
+union CoinTable *MiniGame_GetCoinTable(void);
 
 }
 

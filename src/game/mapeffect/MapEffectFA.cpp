@@ -169,53 +169,53 @@ void MapEffectFA::Update() {
     if (g_mapEffectFASharedModel == 0) {
         return;
     }
-    switch (this->state) {
+    switch (state) {
     case STATE_IDLE:
-        if (!this->active) {
+        if (!active) {
             return;
         }
-        this->state = STATE_APPEAR;
-        this->phase = 0.0f;
-        this->timer = 0.0f;
-        this->alpha = 0.0f;
+        state = STATE_APPEAR;
+        phase = 0.0f;
+        timer = 0.0f;
+        alpha = 0.0f;
         break;
     case STATE_APPEAR:
-        this->timer += 1.0f;
-        this->alpha = LUT_Sin12Bit(3.0f * this->timer);
-        this->phase = 80.0f * this->alpha;
-        if (this->timer >= 30.0f) {
-            this->state = STATE_CAST;
-            this->phase = 161.0f;
-            this->alpha = 1.0f;
+        timer += 1.0f;
+        alpha = LUT_Sin12Bit(3.0f * timer);
+        phase = 80.0f * alpha;
+        if (timer >= 30.0f) {
+            state = STATE_CAST;
+            phase = 161.0f;
+            alpha = 1.0f;
             for (int i = 0; i < 6; i++) {
-                this->parts[i].frame = 0;
+                parts[i].frame = 0;
             }
         }
         break;
     case STATE_LOOP:
-        this->phase += 1.0f;
-        if (this->phase > 160.0f) {
-            this->phase = 81.0f;
+        phase += 1.0f;
+        if (phase > 160.0f) {
+            phase = 81.0f;
         }
         break;
     case STATE_CAST:
-        this->phase += 1.0f;
-        if (this->phase <= 240.0f) {
-            if (this->active && this->phase >= 210.0f) {
-                this->released = 1;
-                this->active = 0;
+        phase += 1.0f;
+        if (phase <= 240.0f) {
+            if (active && phase >= 210.0f) {
+                released = 1;
+                active = 0;
             }
         } else {
-            this->state = STATE_FADE_OUT;
-            this->phase = 241.0f;
+            state = STATE_FADE_OUT;
+            phase = 241.0f;
         }
         break;
     case STATE_FADE_OUT:
-        this->phase += 1.0f;
-        this->alpha = 1.0f - LUT_Sin12Bit(1.8367347f * (this->phase - 241.0f));
-        if (this->phase > 290.0f) {
-            this->state = STATE_IDLE;
-            this->alpha = 0.0f;
+        phase += 1.0f;
+        alpha = 1.0f - LUT_Sin12Bit(1.8367347f * (phase - 241.0f));
+        if (phase > 290.0f) {
+            state = STATE_IDLE;
+            alpha = 0.0f;
         }
         break;
     }
@@ -224,18 +224,18 @@ void MapEffectFA::Update() {
     if (scene) {
         Vec camera;
         scene->GetEyePosition(&camera);
-        PSVECSubtract(&camera, &this->position, &delta);
-        this->yaw = atan2f(delta.x, delta.z);
+        PSVECSubtract(&camera, &position, &delta);
+        yaw = atan2f(delta.x, delta.z);
     }
-    if (this->state == STATE_CAST && this->phase > 30.0f && !this->soundPlayed) {
+    if (state == STATE_CAST && phase > 30.0f && !soundPlayed) {
         if (delta.x * delta.x + delta.z * delta.z <= 1280000.0f) {
             if (SoundMgr_PlaySE(0x35)) {
-                this->soundPlayed = 1;
+                soundPlayed = 1;
             }
         }
     }
     for (int i = 0; i < 6; i++) {
-        MapEffectPart *p = &this->parts[i];
+        MapEffectPart *p = &parts[i];
         if (p->frame >= 0) {
             for (;;) {
                 EffectKey *k = (EffectKey *)g_magicEffectDefs[i].animation + p->frame;
@@ -264,7 +264,7 @@ void MapEffectFA::Update() {
         }
         if (p->frame < 0) {
             if (i == 0) {
-                p->x = 0.1f * LUT_Sin12Bit(45.0f * this->phase) + 0.9f;
+                p->x = 0.1f * LUT_Sin12Bit(45.0f * phase) + 0.9f;
                 p->scale = 0.5f;
             } else {
                 p->x = 0.0f;
@@ -276,26 +276,26 @@ void MapEffectFA::Update() {
 }
 
 void MapEffectFA::Draw() {
-    if (this->state == STATE_IDLE) {
+    if (state == STATE_IDLE) {
         return;
     }
     g_mapEffectFASharedModel->SetJObjPositionVec(&this->position);
-    g_mapEffectFASharedModel->SetJObjRotationY(this->yaw);
-    g_mapEffectFASharedModel->SetJObjScaleXYZ(this->radius, this->radius, this->radius);
+    g_mapEffectFASharedModel->SetJObjRotationY(yaw);
+    g_mapEffectFASharedModel->SetJObjScaleXYZ(radius, radius, radius);
     g_mapEffectFASharedModel->SetColorAlphaOnly(this->alpha, 0);
-    g_mapEffectFASharedModel->SetAnimFrame(this->phase);
+    g_mapEffectFASharedModel->SetAnimFrame(phase);
     g_mapEffectFASharedModel->Exec();
     g_mapEffectFASharedModel->RenderJObjTree(7);
     float(*matrix)[4] = HSD_JObjGetMtxPtr(g_mapEffectFASharedJoint);
     Vec position;
     Mtx_GetTranslation(&position, matrix);
     for (int i = 0; i < 6; i++) {
-        MapEffectPart *p = &this->parts[i];
+        MapEffectPart *p = &parts[i];
         if (p->joint && !(p->x <= 0.0f)) {
             float alphaFactor = this->alpha;
             float partAlpha = 255.0f * p->x;
             unsigned char alpha = partAlpha * alphaFactor;
-            float scale = this->radius * p->scale;
+            float scale = radius * p->scale;
             HSD_JObjSetTranslate(p->joint, &position);
             HSD_JObjSetScaleX(p->joint, scale);
             HSD_JObjSetScaleY(p->joint, scale);

@@ -140,7 +140,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
         sub->phase = 0.0f;
         self->step++;
     case ITEM_STEP_RUN:
-        ItemHit_Dispatch(self, 0, &self->position, sub->target);
+        self->DispatchHit(0, &self->position, sub->target);
         if (sub->target->effectsEnabled != 0) {
             DrawEffect *e = DrawEffect_SpawnDirect(Effect_RisingTextAndBurst_Spawn);
             Vec3_Copy(&e->pos, &self->position);
@@ -172,7 +172,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         sub->timers[2] = 10;
         sub->phase = 0.0f;
         self->subStep++;
-        ItemHitRegistry_AddEntry(self);
+        self->AddHitEntry();
     case ITEM_DROPPED_SLIDE:
         if (sub->timers[2] == 0) {
             self->velocity.x = 0.0f;
@@ -184,8 +184,8 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         break;
     }
     self->velocity.y = -1.0f;
-    Item_EaseScale(self, 1.0f);
-    collision = ItemCollision_Check(self);
+    self->EaseScale(1.0f);
+    collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         if (self->subStep == ITEM_DROPPED_SETTLED) {
@@ -225,11 +225,11 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (Item_CheckWallCollision(self, &wallN, &wallPos) != 0) {
+    if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
     }
-    Item_AdvanceFallingDrop(self, 0.0f, 0, &groundY);
+    self->AdvanceFallingDrop(0.0f, 0, &groundY);
     float s = sinf(0.017453289f * (360.0f * sub->phase));
     self->position.y -= (1.8000000715255737 * s + 1.8000000715255737);
     if (self->position.y + self->velocity.y < 8.0f + groundY) {
@@ -242,7 +242,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     }
     s = sinf(0.017453289f * (360.0f * sub->phase));
     self->position.y += (1.8000000715255737 * s + 1.8000000715255737);
-    if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
+    if (self->RemoveHitEntry(sub->timers[0], 0)) {
         Item_HitOffAndStop(self);
         Item_Dispose(self);
     }
@@ -254,6 +254,6 @@ static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub) {
 }
 
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub) {
-    Item_EaseScale(self, 1.0f);
+    self->EaseScale(1.0f);
     Item_FadeOut(self, 0.1f);
 }

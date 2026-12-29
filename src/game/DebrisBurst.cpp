@@ -87,7 +87,7 @@ CastleDebris::~CastleDebris() {
 
 unsigned char CastleDebris::AllActive() {
     for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
-        if (this->groups[g].active == 0) {
+        if (groups[g].active == 0) {
             return 0;
         }
     }
@@ -98,7 +98,7 @@ int CastleDebris::CountActive() {
     int n = 0;
 
     for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
-        if (this->groups[g].active == 1) {
+        if (groups[g].active == 1) {
             n++;
         }
     }
@@ -106,10 +106,10 @@ int CastleDebris::CountActive() {
 }
 
 float CastleDebris::Rand() {
-    if (++this->randIdx >= 64) {
-        this->randIdx = 0;
+    if (++randIdx >= 64) {
+        randIdx = 0;
     }
-    return g_randTable64[this->randIdx];
+    return g_randTable64[randIdx];
 }
 
 /* Bursts the first resting debris group whose spawn point is within
@@ -122,21 +122,21 @@ int CastleDebris::TriggerNear(Vec *at, float radius) {
     float range = 10.0f + radius;
     range *= range;
     for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
-        if (!this->groups[g].active) {
+        if (!groups[g].active) {
             PSVECSubtract(at, &sDebrisSpawn[g].pos, &d);
             d.y = 0.0f;
             if (PSVECSquareMag(&d) < range) {
-                HSD_JObjSetFlagsAll(this->groups[g].root, JOBJ_HIDDEN);
+                HSD_JObjSetFlagsAll(groups[g].root, JOBJ_HIDDEN);
                 for (int i = 0; i < sDebrisSpawn[g].count; i++) {
-                    HSD_JObjClearFlags(this->groups[g].items[i].jobj, JOBJ_HIDDEN);
-                    this->groups[g].items[i].alive = 1;
+                    HSD_JObjClearFlags(groups[g].items[i].jobj, JOBJ_HIDDEN);
+                    groups[g].items[i].alive = 1;
                     float angle = 360.0f * Rand();
                     float speed = 5.0f * Rand();
-                    this->groups[g].items[i].vel.x = speed * LUT_Sin12Bit(angle);
-                    this->groups[g].items[i].vel.y = speed * LUT_Sin12Bit(90.0f * Rand());
-                    this->groups[g].items[i].vel.z = speed * LUT_CosineDeg(angle);
+                    groups[g].items[i].vel.x = speed * LUT_Sin12Bit(angle);
+                    groups[g].items[i].vel.y = speed * LUT_Sin12Bit(90.0f * Rand());
+                    groups[g].items[i].vel.z = speed * LUT_CosineDeg(angle);
                 }
-                this->groups[g].active = 1;
+                groups[g].active = 1;
                 return g;
             }
         }
@@ -148,28 +148,28 @@ void CastleDebris::Update() {
     Vec pos;
 
     for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
-        if (this->groups[g].active) {
+        if (groups[g].active) {
             for (int i = 0; i < sDebrisSpawn[g].count; i++) {
-                if (this->groups[g].items[i].alive) {
-                    HSD_JObjGetTranslation(this->groups[g].items[i].jobj, &pos);
-                    if (this->groups[g].items[i].vel.y > -10.0f) {
-                        this->groups[g].items[i].vel.y -= 0.2f;
+                if (groups[g].items[i].alive) {
+                    HSD_JObjGetTranslation(groups[g].items[i].jobj, &pos);
+                    if (groups[g].items[i].vel.y > -10.0f) {
+                        groups[g].items[i].vel.y -= 0.2f;
                     }
-                    PSVECAdd(&pos, &this->groups[g].items[i].vel, &pos);
-                    HSD_JObjSetTranslate(this->groups[g].items[i].jobj, &pos);
+                    PSVECAdd(&pos, &groups[g].items[i].vel, &pos);
+                    HSD_JObjSetTranslate(groups[g].items[i].jobj, &pos);
                     if (pos.y < -110.0f) {
-                        this->splash->Spawn(pos.x, pos.y, pos.z, 2.5f);
-                        HSD_JObjSetFlags(this->groups[g].items[i].jobj, JOBJ_HIDDEN);
-                        this->groups[g].items[i].alive = 0;
+                        splash->Spawn(pos.x, pos.y, pos.z, 2.5f);
+                        HSD_JObjSetFlags(groups[g].items[i].jobj, JOBJ_HIDDEN);
+                        groups[g].items[i].alive = 0;
                     }
                 }
             }
         }
     }
-    this->splash->Update();
+    splash->Update();
 }
 
 void CastleDebris::Draw() {
-    this->model->RenderJObjTree(7);
-    this->splash->Draw();
+    model->RenderJObjTree(7);
+    splash->Draw();
 }

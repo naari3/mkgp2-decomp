@@ -5,6 +5,7 @@
  * pieces (Item_ShellPile_Spawn); an item or a wall break it at once; a fall or
  * the end of its time make it tumble on and fade. */
 
+#include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -35,7 +36,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ShellPile.h"
 #include "game/ItemTicks.h"
-struct ItemWorkCommon;
 
 /* Defined below. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
@@ -92,7 +92,7 @@ void Item_Tick_Egg(ItemObject *self) {
 
 inline void ItemWorkCommon::StopRollSE() {
     if (rollSeCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(200, rollSeCh);
+        SoundMgr_StopSE_OrSpecial(SE_EGG_ROLL, rollSeCh);
         rollSeCh = -1;
     }
 }
@@ -115,7 +115,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_ShowFadingIn(self);
-            self->subStep = (unsigned char)self->subStep + 1;
+            self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
@@ -125,7 +125,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 Item_DetachAndLaunch(self, 5.0f, -0.17453289f, &sub->anchor);
-                self->step = (unsigned char)self->step + 1;
+                self->step = self->step + 1;
                 self->subStep = 0;
                 return;
             case ITEM_LAUNCH_DISCARD:
@@ -145,7 +145,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[1] = 0;
             sub->u00.directHit = 8;
             sub->rollSeCh = -1;
-            self->subStep = (unsigned char)self->subStep + 1;
+            self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
             break;
@@ -156,8 +156,8 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
         self->rotation.y =
             AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
-        Item_EaseScale(self, 3.0f);
-        collision = ItemCollision_Check(self);
+        self->EaseScale(3.0f);
+        collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -196,7 +196,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
+        if (self->CheckWallCollision(&wallResult, 0) != 0) {
             if (sub->u00.directHit != 0) {
                 sub->u00.directHit--;
             }
@@ -209,8 +209,8 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        float ratio = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x)) / 0.017453289f;
-        if (Item_AdvanceFallingDrop(self, (ratio < 90.0f) ? 3.0f : 0.20000005f * ((ratio - 90.0f) / 90.0f) + 3.0f,
+        float ratio = Math_FAbs(Angle_Wrap(self->rotation.x)) / 0.017453289f;
+        if (self->AdvanceFallingDrop((ratio < 90.0f) ? 3.0f : 0.20000005f * ((ratio - 90.0f) / 90.0f) + 3.0f,
                                     &landed, &groundY) != 0) {
             if (landed != 0) {
                 if (sub->timers[1] == 0) {
@@ -220,7 +220,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 self->velocity.y *= -0.1f;
                 float pitch = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                            self->position.y - groundY);
-                if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
+                if (0.26179934f < Math_FAbs(pitch)) {
                     if (0.0f < pitch) {
                         Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - 0.26179934f));
                     } else {
@@ -228,12 +228,12 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                     }
                 }
                 if (sub->rollSeCh < 0) {
-                    sub->rollSeCh = SoundMgr_FindFreeSEChannel(200);
+                    sub->rollSeCh = SoundMgr_FindFreeSEChannel(SE_EGG_ROLL);
                     if (sub->rollSeCh >= 0) {
-                        SoundMgr_PlaySE_Positional(200, self->position, sub->rollSeCh);
+                        SoundMgr_PlaySE_Positional(SE_EGG_ROLL, self->position, sub->rollSeCh);
                     }
                 } else {
-                    SoundMgr_PlaySE_WithChannel(200, self->position, sub->rollSeCh);
+                    SoundMgr_PlaySE_WithChannel(SE_EGG_ROLL, self->position, sub->rollSeCh);
                 }
             } else {
                 sub->StopRollSE();
@@ -269,7 +269,7 @@ void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
         } else {
             sub->timers[0] = 0;
         }
-        self->step = (unsigned char)self->step + 1;
+        self->step = self->step + 1;
         break;
     case ITEM_STEP_RUN:
         break;
@@ -285,16 +285,16 @@ void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     Item_AccelForClass(self, 12.0f, 17.0f);
     self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
-    Item_EaseScale(self, 3.0f);
-    if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
+    self->EaseScale(3.0f);
+    if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0, 0);
     }
-    FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x));
-    if (Item_AdvanceFallingDrop(self, 3.0f, &landed, &groundY) != 0 && landed != 0) {
+    Math_FAbs(Angle_Wrap(self->rotation.x));
+    if (self->AdvanceFallingDrop(3.0f, &landed, &groundY) != 0 && landed != 0) {
         self->velocity.y *= -0.1f;
         pitch =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
-        if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
+        if (0.26179934f < Math_FAbs(pitch)) {
             if (0.0f < pitch) {
                 Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - 0.26179934f));
             } else {
@@ -311,22 +311,22 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
-        self->step = (unsigned char)self->step + 1;
+        self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
+        self->step = self->step + 1;
         /* fallthrough */
     case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
         if (sub->u00.directHit != 0) {
-            ItemHit_Dispatch(self, 0, &self->position, sub->target);
+            self->DispatchHit(0, &self->position, sub->target);
         }
         Item_ShellPile_Spawn(self, sub);
         Item_Finish(self);
     } else {
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
-        Item_EaseScale(self, 3.0f);
+        self->EaseScale(3.0f);
         self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
     }
 }

@@ -14,6 +14,7 @@
  * Mangled names are bridged in tools/extab_user_renames.json.
  */
 
+#include "game/SoundIds.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/DrawEffect.h"
 #include "game/SceneFog.h"
@@ -662,7 +663,7 @@ inline clMapEffectMR::~clMapEffectMR() {
         delete parts;
     }
     if (done) {
-        SoundMgr_Stop(0x24);
+        SoundMgr_Stop(SE_AMBIENCE_MR);
     }
 }
 
@@ -685,10 +686,10 @@ inline void clMapEffectMR::Update() {
     }
     if (!IsRaceStarted()) {
         if (!done) {
-            done = SoundMgr_PlaySE(0x24);
+            done = SoundMgr_PlaySE(SE_AMBIENCE_MR);
         }
     } else if (done == 1) {
-        SoundMgr_FadeOut(0x24, 1);
+        SoundMgr_FadeOut(SE_AMBIENCE_MR, 1);
         done = 0;
     }
 }
@@ -743,8 +744,8 @@ inline clMapEffectDK::~clMapEffectDK() {
         delete parts;
     }
     SceneFog_Release();
-    if (SoundMgr_IsActive(0x2C)) {
-        SoundMgr_Stop(0x2C);
+    if (SoundMgr_IsActive(SE_AMBIENCE_DK)) {
+        SoundMgr_Stop(SE_AMBIENCE_DK);
     }
 }
 
@@ -758,13 +759,13 @@ inline void clMapEffectDK::Update() {
     }
     if (seDelay > 0) {
         seDelay--;
-    } else if (!SoundMgr_IsActive(0x27)) {
+    } else if (!SoundMgr_IsActive(SE_DK_RANDOM_AMBIENCE)) {
         seDelay = (int)(1000.0f * g_randTable64[volumeRand]) + 60;
         unsigned char vol = (int)(64.0f * g_randTable64[volumeRand]) + 64;
         unsigned char pan = 127.0f * g_randTable48[panRand];
-        SoundMgr_PlaySE(0x27);
-        SoundMgr_SetVolume(0x27, vol);
-        SoundMgr_SetPan(0x27, pan);
+        SoundMgr_PlaySE(SE_DK_RANDOM_AMBIENCE);
+        SoundMgr_SetVolume(SE_DK_RANDOM_AMBIENCE, vol);
+        SoundMgr_SetPan(SE_DK_RANDOM_AMBIENCE, pan);
         if (++volumeRand >= 0x40) {
             volumeRand = 0;
         }
@@ -774,11 +775,11 @@ inline void clMapEffectDK::Update() {
     }
     if (!IsRaceStarted()) {
         if (!done) {
-            done = SoundMgr_PlaySE(0x2C);
+            done = SoundMgr_PlaySE(SE_AMBIENCE_DK);
             done = 1;
         }
     } else if (done == 1) {
-        done = SoundMgr_FadeOut(0x2C, 1);
+        done = SoundMgr_FadeOut(SE_AMBIENCE_DK, 1);
         done = 0;
     }
 }
@@ -793,8 +794,8 @@ inline clMapEffectWC::~clMapEffectWC() {
     if (parts) {
         delete parts;
     }
-    if (SoundMgr_IsActive(0x2E)) {
-        SoundMgr_Stop(0x2E);
+    if (SoundMgr_IsActive(SE_AMBIENCE_WC)) {
+        SoundMgr_Stop(SE_AMBIENCE_WC);
     }
     if (SoundMgr_IsActive(0x2F)) {
         SoundMgr_Stop(0x2F);
@@ -811,10 +812,10 @@ inline void clMapEffectWC::Update() {
         }
     } else if (!done) {
         if (!IsRaceStarted()) {
-            done = SoundMgr_PlaySE(0x2E);
+            done = SoundMgr_PlaySE(SE_AMBIENCE_WC);
         }
-    } else if (IsRaceStarted() && SoundMgr_IsActive(0x2E)) {
-        SoundMgr_FadeOut(0x2E, 2);
+    } else if (IsRaceStarted() && SoundMgr_IsActive(SE_AMBIENCE_WC)) {
+        SoundMgr_FadeOut(SE_AMBIENCE_WC, 2);
         done = 0;
     }
 }
@@ -829,8 +830,8 @@ inline clMapEffectPC::~clMapEffectPC() {
     if (parts) {
         delete parts;
     }
-    if (SoundMgr_IsActive(0x31)) {
-        SoundMgr_Stop(0x31);
+    if (SoundMgr_IsActive(SE_AMBIENCE_PC)) {
+        SoundMgr_Stop(SE_AMBIENCE_PC);
     }
     if (SoundMgr_IsActive(0x32)) {
         SoundMgr_Stop(0x32);
@@ -840,11 +841,11 @@ inline clMapEffectPC::~clMapEffectPC() {
 inline void clMapEffectPC::Update() {
     if (!IsRaceStarted()) {
         if (!done) {
-            done = SoundMgr_PlaySE(0x31);
+            done = SoundMgr_PlaySE(SE_AMBIENCE_PC);
             done = 1;
         }
     } else if (done == 1) {
-        SoundMgr_FadeOut(0x31, 1);
+        SoundMgr_FadeOut(SE_AMBIENCE_PC, 1);
         done = 0;
     }
     if (zoneVis) {
@@ -915,7 +916,7 @@ inline clMapEffectKP::~clMapEffectKP() {
         SoundMgr_Stop(0x33);
     }
     if (introSe) {
-        SoundMgr_Stop(0x36);
+        SoundMgr_Stop(SE_AMBIENCE_KP);
     }
 }
 
@@ -987,11 +988,11 @@ inline void clMapEffectKP::Update() {
     }
     if (!IsRaceStarted()) {
         if (!introSe) {
-            introSe = SoundMgr_PlaySE(0x36);
+            introSe = SoundMgr_PlaySE(SE_AMBIENCE_KP);
             introSe = 1;
         }
     } else if (introSe == 1) {
-        introSe = SoundMgr_FadeOut(0x36, 1);
+        introSe = SoundMgr_FadeOut(SE_AMBIENCE_KP, 1);
         introSe = 0;
     }
 }
@@ -1023,10 +1024,10 @@ inline void clMapEffectRB::Update() {
     }
     if (!done) {
         if (!IsRaceStarted()) {
-            done = SoundMgr_PlaySE(0x39);
+            done = SoundMgr_PlaySE(SE_AMBIENCE_RB);
         }
-    } else if (IsRaceStarted() && SoundMgr_IsActive(0x39)) {
-        SoundMgr_FadeOut(0x39, 2);
+    } else if (IsRaceStarted() && SoundMgr_IsActive(SE_AMBIENCE_RB)) {
+        SoundMgr_FadeOut(SE_AMBIENCE_RB, 2);
         done = 0;
     }
 }
@@ -1165,18 +1166,18 @@ inline void clMapEffectWCC::Draw(int mask) {
 
 inline clMapEffectKPC::~clMapEffectKPC() {
     if (done) {
-        SoundMgr_Stop(0x36);
+        SoundMgr_Stop(SE_AMBIENCE_KP);
     }
 }
 
 inline void clMapEffectKPC::Update() {
     if (!IsRaceStarted()) {
         if (!done) {
-            SoundMgr_PlaySE(0x36);
+            SoundMgr_PlaySE(SE_AMBIENCE_KP);
             done = 1;
         }
     } else if (done == 1) {
-        SoundMgr_FadeOut(0x36, 1);
+        SoundMgr_FadeOut(SE_AMBIENCE_KP, 1);
         done = 0;
     }
 }
@@ -1205,7 +1206,7 @@ inline void clMapEffectPCC::Draw(int mask) {}
 inline clMapEffectDKC::~clMapEffectDKC() {
     SceneFog_Release();
     if (done) {
-        SoundMgr_Stop(0x2C);
+        SoundMgr_Stop(SE_AMBIENCE_DK);
     }
 }
 
@@ -1216,13 +1217,13 @@ inline void clMapEffectDKC::Update() {
     if (!IsRaceStarted()) {
         if (wait > 0) {
             wait--;
-        } else if (!SoundMgr_IsActive(0x27)) {
+        } else if (!SoundMgr_IsActive(SE_DK_RANDOM_AMBIENCE)) {
             wait = (int)(1000.0f * g_randTable64[volIdx]) + 60;
             unsigned char vol = (int)(64.0f * g_randTable64[volIdx]) + 64;
             unsigned char pan = 127.0f * g_randTable48[panIdx];
-            SoundMgr_PlaySE(0x27);
-            SoundMgr_SetVolume(0x27, vol);
-            SoundMgr_SetPan(0x27, pan);
+            SoundMgr_PlaySE(SE_DK_RANDOM_AMBIENCE);
+            SoundMgr_SetVolume(SE_DK_RANDOM_AMBIENCE, vol);
+            SoundMgr_SetPan(SE_DK_RANDOM_AMBIENCE, pan);
             if (++volIdx >= 0x40) {
                 volIdx = 0;
             }
@@ -1231,11 +1232,11 @@ inline void clMapEffectDKC::Update() {
             }
         }
         if (!done) {
-            done = SoundMgr_PlaySE(0x2C);
+            done = SoundMgr_PlaySE(SE_AMBIENCE_DK);
         }
     } else if (done == 1) {
         done = 0;
-        SoundMgr_FadeOut(0x2C, 1);
+        SoundMgr_FadeOut(SE_AMBIENCE_DK, 1);
     }
 }
 

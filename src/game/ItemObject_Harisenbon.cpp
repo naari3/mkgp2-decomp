@@ -1,5 +1,6 @@
 /* 0x800E5380..0x800E69E8: the harisenbon item (ITEM_HARISENBON,
  * it_c_04_harisenbon_A..C.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemLaunchInline.h"
@@ -33,8 +34,6 @@
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemTicks.h"
 
-struct SpriteSlot;
-
 /* Scale curves of the two child parts (.data). */
 HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
     { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
@@ -67,7 +66,7 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
             return;
         }
     }
-    Item_EaseScale(self, 1.0f);
+    self->EaseScale(1.0f);
     if (self->mode == ITEM_REACT_TIMEOUT) {
         return;
     }
@@ -86,12 +85,12 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
     }
 }
 
-/* Item_Tick_Harisenbon: harisenbon (it_c_04_harisenbon_A) with its two
- * child parts (harisenbon_B and _C). State 1 runs the hold/throw logic
- * (ItemObject_Harisenbon_Tick_HeldAndHoming); state 2 plays the ending
- * picked by the end code in 0xCB (orbit the bound kart, tether back, fall
- * and fade out). Every frame the children follow the parent's null joint,
- * scaled by a keyframe curve of the parent's animation. */
+/* Harisenbon (it_c_04_harisenbon_A) with its two child parts (harisenbon_B
+ * and _C). State 1 runs the hold/throw logic
+ * (ItemObject_Harisenbon_Tick_HeldAndHoming); state 2 plays the ending picked
+ * by the end code in 0xCB (orbit the bound kart, tether back, fall and fade
+ * out). Every frame the children follow the parent's null joint, scaled by a
+ * keyframe curve of the parent's animation. */
 void Item_Tick_Harisenbon(ItemObject *self) {
     float m[4][4];
     float s44[4][4];
@@ -143,7 +142,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         for (i = 0; i < 2; i++) {
-            ItemObject_FreeToPool(sub->children[i]);
+            sub->children[i]->FreeToPool();
             sub->children[i] = 0;
         }
         Item_Dispose(self);
@@ -213,11 +212,11 @@ enum HarisenbonBoundStep {
     HARISENBON_BOUND_FALL_OFF = 2 /* hops up and fades out after 10 frames */
 };
 
-/* ItemObject_Harisenbon_Tick_HeldAndHoming (0x800E55E4): harisenbon
- * held in the character's hand, then thrown. Thrown it homes in and lunges;
- * sub->phase is its phase (0 thrown, 1 lunging, 2 falling, 3 planted with a
- * smoke ring). Hits steal or knock the target per the ItemCollision result,
- * walls bounce it, and a planted one ends when its hit entry expires. */
+/* Harisenbon held in the character's hand, then thrown. Thrown it homes in
+ * and lunges; sub->phase is its phase (0 thrown, 1 lunging, 2 falling, 3
+ * planted with a smoke ring). Hits steal or knock the target per the
+ * ItemCollision result, walls bounce it, and a planted one ends when its hit
+ * entry expires. */
 void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *sub) {
     Vec normal;
     int landed;
@@ -274,9 +273,9 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 }
                 break;
             }
-            Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+            self->HomingScanAndSteer(&self->rotation.y, 0);
             if (sub->phase == 1) {
-                Item_AccelClampVelocity(self, (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
+                self->AccelClampVelocity((g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
                                         (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f);
                 RaceVoice_OnItemMove(&self->position);
             }
@@ -302,7 +301,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             case 0:
                 sub->timers[0] = 900;
                 sub->phase = 3;
-                ItemHitRegistry_AddEntry(self);
+                self->AddHitEntry();
                 sub->smoke = DrawEffect_SpawnDirect(Effect_StarRing_Update);
                 if (sub->smoke != 0) {
                     Vec3_Copy(&sub->smoke->pos, &self->position);
@@ -317,8 +316,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             break;
         }
 
-        Item_EaseScale(self, 1.0f);
-        int res = ItemCollision_Check(self);
+        self->EaseScale(1.0f);
+        int res = self->CheckCollision();
         switch (res) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -339,7 +338,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 break;
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             if (sub->smoke != 0) {
                 sub->smoke->finished = 1;
             }
@@ -378,7 +377,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             sub->smoke = 0;
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 Item_KnockUp(self, 0.2f);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
             } else {
@@ -386,7 +385,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             return;
         }
-        if (sub->phase != 3 && Item_CheckWallCollision(self, &normal, 0) != 0) {
+        if (sub->phase != 3 && self->CheckWallCollision(&normal, 0) != 0) {
             Item_BounceOffWall(0.2f, 0.0f, self, normal, 0xCB, 2);
             if (sub->phase == 0 || sub->phase == 1) {
                 self->subStep = HARISENBON_FALL;
@@ -398,7 +397,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             if (sub->phase == 0 || sub->phase == 1) {
                 res = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u18.height);
             } else {
-                res = Item_AdvanceFallingDrop(self, 0.0f, &landed, 0);
+                res = self->AdvanceFallingDrop(0.0f, &landed, 0);
                 if (landed != 0) {
                     Vec vel = self->velocity;
                     DrawEffect_ItemHitBurst_Spawn(self->position, vel, 2);
@@ -419,7 +418,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
         }
         if (sub->phase == 3) {
-            if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
+            if (self->RemoveHitEntry(sub->timers[0], 0)) {
                 Item_HitOff(self);
                 if (sub->smoke != 0) {
                     sub->smoke->finished = 1;
@@ -433,11 +432,10 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     }
 }
 
-/* ItemObject_Harisenbon_BoundToVictimTick: per-frame motion of a harisenbon
- * bound to a kart. State 0 picks a hit rebound or captures the launch
- * offset, state 1 slides along the bound direction, state 2 bounces up once
- * and then fades out. The world position is always the kart position plus
- * the stored offset. */
+/* Per-frame motion of a harisenbon bound to a kart. State 0 picks a hit
+ * rebound or captures the launch offset, state 1 slides along the bound
+ * direction, state 2 bounces up once and then fades out. The world position
+ * is always the kart position plus the stored offset. */
 void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w) {
     Vec kartPos;
 
@@ -445,7 +443,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
     switch (self->step) {
     case HARISENBON_BOUND_START:
         if (w->rebound) {
-            Item_PrepareHitRebound(self, &w->offset, &w->u34.vel, &w->timers[0]);
+            self->PrepareHitRebound(&w->offset, &w->u34.vel, &w->timers[0]);
             self->step = HARISENBON_BOUND_REBOUND;
             self->subStep = 0;
         } else {
@@ -468,7 +466,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             if (w->phase) {
-                ItemHit_Dispatch(self, 0, &self->position, w->target);
+                self->DispatchHit(0, &self->position, w->target);
             }
             w->u34.vel.y = 2.0f;
             w->u34.vel.x *= 0.02f;
@@ -490,12 +488,12 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         break;
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
-    Item_EaseScale(self, 1.0f);
+    self->EaseScale(1.0f);
     Item_HideInFirstPerson(self, w->target);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub) {
     Item_ReturnToOwnerStopAnim(self, &sub->groundY, &sub->u18.tetherScale, 3, 0.087266445f, 0.087266445f);
 }
@@ -512,8 +510,8 @@ static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 1.0f);
-    if (Item_OrbitAnchorKart(self, &sub->u34.anchor, sub->timers[0], 0.5235987f, 0.26179934f) != 0) {
+    self->EaseScale(1.0f);
+    if (self->OrbitAnchorKart(&sub->u34.anchor, sub->timers[0], 0.5235987f, 0.26179934f) != 0) {
         Item_Finish(self);
     }
 }

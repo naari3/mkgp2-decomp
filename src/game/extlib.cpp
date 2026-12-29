@@ -61,7 +61,7 @@ extern "C" void HSD_ClearVtxDesc(); /* pobj.c; no header declares it */
 static void SetupArrayDesc(HSD_VtxDescList *list);
 static void SetupVtxDesc(HSD_PObj *pobj);
 
-/* GXChannel::GXChannel @ 0x8007DA5C: the constructor.
+/* The constructor.
  *
  * Stores the JObj, DObj and MObj setup argument, clears the bound state and,
  * when `bind` is 1, binds the channel right away (Bind is inlined by the
@@ -84,7 +84,7 @@ GXChannel::~GXChannel() {
     Unbind();
 }
 
-/* GXChannel::Bind @ 0x8007D834: make a GX channel current.
+/* Make a GX channel current.
  *
  * Selects the channel's HSD JObj/DObj/MObj, sets up the material, loads the
  * vertex arrays and descriptors of the DObj's first PObj (the HSD pobj.c
@@ -92,20 +92,20 @@ GXChannel::~GXChannel() {
  * applies its cull mode.  Returns 0 when the channel is already bound.
  */
 int GXChannel::Bind() {
-    if (this->bound == 1) {
+    if (bound == 1) {
         return 0;
     }
 
-    this->viewMtx = HSD_CObjGetCurrent()->view_mtx;
-    HSD_JObjSetCurrent(this->jobj);
-    HSD_DObjSetCurrent(this->dobj);
-    HSD_MObjSetCurrent(this->dobj->mobj);
-    HSD_MObjSetup(this->dobj->mobj, this->renderMode);
+    viewMtx = HSD_CObjGetCurrent()->view_mtx;
+    HSD_JObjSetCurrent(jobj);
+    HSD_DObjSetCurrent(dobj);
+    HSD_MObjSetCurrent(dobj->mobj);
+    HSD_MObjSetup(dobj->mobj, renderMode);
 
-    SetupArrayDesc((HSD_VtxDescList *)this->dobj->pobj->verts);
-    SetupVtxDesc(this->dobj->pobj);
+    SetupArrayDesc((HSD_VtxDescList *)dobj->pobj->verts);
+    SetupVtxDesc(dobj->pobj);
 
-    switch (this->dobj->pobj->flags & (POBJ_CULLFRONT | POBJ_CULLBACK)) {
+    switch (dobj->pobj->flags & (POBJ_CULLFRONT | POBJ_CULLBACK)) {
     case 0:
         HSD_StateSetCullMode(GX_CULL_NONE);
         break;
@@ -119,7 +119,7 @@ int GXChannel::Bind() {
         break;
     }
 
-    this->bound = 1;
+    bound = 1;
     return 1;
 }
 
@@ -159,20 +159,19 @@ static void SetupArrayDesc(HSD_VtxDescList *list) {
 /* Unbind a GX channel: let the bound object restore its state, then clear
  * the current HSD MObj/DObj, vertex descriptors and render state. */
 int GXChannel::Unbind() {
-    if (this->bound == 1) {
-        HSD_MObj *mobj = this->dobj->mobj;
-        mobj->class_info->unset(mobj, this->renderMode);
+    if (bound == 1) {
+        HSD_MObj *mobj = dobj->mobj;
+        mobj->class_info->unset(mobj, renderMode);
         HSD_MObjSetCurrent(0);
         HSD_DObjSetCurrent(0);
         HSD_ClearVtxDesc();
         HSD_StateInvalidate(-1);
-        this->bound = 0;
+        bound = 0;
     }
     return 1;
 }
 
-/*
- * GXChannel_PushChannelColors @ 0x8007D2AC: the game's copy of sysdolphin's
+/* The game's copy of sysdolphin's
  * HSD_TExpSetReg (texp.c), built in extlib.cpp. Collects the constant
  * colour registers of a TEV constant list and pushes the changed ones with
  * GXSetTevKColor / GXSetTevColor.
@@ -308,7 +307,7 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
     }
 }
 
-/* GXChannel::PushTransform @ 0x8007D11C: draw a bound GX channel with a
+/* Draw a bound GX channel with a
  * new model matrix.
  *
  * Copies `mtx` into the channel's JObj, builds the position matrix against
@@ -322,12 +321,12 @@ int GXChannel::PushTransform(Mtx mtx) {
     Mtx pmtx;
     Mtx n;
 
-    if (!this->bound) {
+    if (!bound) {
         return 0;
     }
 
     PSMTXCopy(mtx, this->jobj->mtx);
-    HSD_JObjMakePositionMtx(this->jobj, this->viewMtx, pmtx);
+    HSD_JObjMakePositionMtx(this->jobj, viewMtx, pmtx);
     jobj = this->jobj;
     if (jobj->flags & JOBJ_SPECULAR) {
         HSD_LObjSetupSpecularInit(pmtx);

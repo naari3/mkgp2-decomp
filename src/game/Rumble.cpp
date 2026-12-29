@@ -49,35 +49,28 @@ inline void RumbleState::Apply() {
     }
 }
 
+inline RumbleState::RumbleState(int useJvs) {
+    this->useJvs = useJvs;
+    for (int i = 0; i < 2; i++) {
+        base[i] = 0;
+        out[i] = 0;
+        mode[i] = RUMBLE_STEADY;
+        duration[i] = 0;
+        timer[i] = 0;
+    }
+}
+
 inline RumbleState::~RumbleState() {
     out[0] = base[0];
     out[1] = base[1];
     Apply();
 }
 
-/*
- * InitRumbleController @ 0x80169D60 (size 0x90).
- *
- * Lazy-init for the global rumble controller state buffer (`g_rumble`,
- * .sbss). On first call, allocates a 0x20 byte buffer with new, stores
- * useJvs and clears both channels (the unrolled channel
- * loop gives the target's mixed byte/word store order). Returns 1 if the
- * buffer is (now) non-NULL, otherwise 0.
- */
+/* Lazy-init for the global rumble controller state (`g_rumble`, .sbss).
+ * Returns 1 if there is one (now), otherwise 0. */
 int InitRumbleController(int useJvs) {
     if (g_rumble == 0) {
-        RumbleState *p = new RumbleState;
-        if (p != 0) {
-            p->useJvs = useJvs;
-            for (int i = 0; i < 2; i++) {
-                p->base[i] = 0;
-                p->out[i] = 0;
-                p->mode[i] = RUMBLE_STEADY;
-                p->duration[i] = 0;
-                p->timer[i] = 0;
-            }
-        }
-        g_rumble = p;
+        g_rumble = new RumbleState(useJvs);
     }
     if (g_rumble != 0) {
         return 1;
@@ -98,36 +91,36 @@ extern "C" void DestroyRumbleController(void) {
  * does). */
 void RumbleState::Tick() {
     for (int ch = 0; ch < 2; ++ch) {
-        switch (this->mode[ch]) {
+        switch (mode[ch]) {
         case RUMBLE_FLASH:
-            this->out[ch] = !this->out[ch];
-            this->mode[ch] = RUMBLE_STEADY;
+            out[ch] = !out[ch];
+            mode[ch] = RUMBLE_STEADY;
             break;
         case RUMBLE_BLINK_SLOW:
-            if (this->timer[ch] % 10 == 0) {
-                this->out[ch] = !this->out[ch];
+            if (timer[ch] % 10 == 0) {
+                out[ch] = !out[ch];
             }
             break;
         case RUMBLE_BLINK_FAST:
-            if (this->timer[ch] % 4 == 0) {
-                this->out[ch] = !this->out[ch];
+            if (timer[ch] % 4 == 0) {
+                out[ch] = !out[ch];
             }
             break;
         case RUMBLE_FLICKER:
-            this->out[ch] = !this->out[ch];
+            out[ch] = !out[ch];
             break;
         default:
-            this->out[ch] = this->base[ch];
+            out[ch] = base[ch];
             break;
         }
-        if (this->mode[ch]) {
-            ++this->timer[ch];
-            if (this->duration[ch] >= 0 && this->timer[ch] >= this->duration[ch]) {
-                this->mode[ch] = RUMBLE_STEADY;
+        if (mode[ch]) {
+            ++timer[ch];
+            if (duration[ch] >= 0 && timer[ch] >= duration[ch]) {
+                mode[ch] = RUMBLE_STEADY;
             }
         }
     }
-    this->Apply();
+    Apply();
 }
 
 extern "C" void RumbleUpdate(void) {

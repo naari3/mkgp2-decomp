@@ -24,8 +24,6 @@
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
 
-/* rear-wheel joint table {2, 3} */
-
 #define CH (d->children[i])
 
 /* Keep the offset and child-size products separate: each rounds to float. */
@@ -76,8 +74,6 @@ inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
         group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
     }
 }
-
-/* joints of the shock ring (Effect_ExplosionDrops_Update), in order */
 
 void Effect_HeartChild_Update(DrawEffect *self);
 
@@ -288,8 +284,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
     }
 }
 
-void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale,
-                                       float opacity) {
+void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, float scale, float opacity) {
     Vec translation;
     Vec childPos;
     float orientation;
@@ -301,38 +296,38 @@ void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], 
         RingVec scales = { { 0.8f, 0.6f, 0.4f } };
         RingVec offsets = { { 0.0f, 0.5235987f, 0.87266445f } };
         float signs[2] = { -1.0f, 1.0f };
-        DrawEffectWork *ring = &effect->work;
-        Vec3_Copy(&effect->pos, &translation);
-        effect->rot.y = angle;
-        effect->scale = scale;
-        effect->slot.alpha = opacity;
+        DrawEffectWork *ring = &work;
+        Vec3_Copy(&pos, &translation);
+        rot.y = angle;
+        this->scale = scale;
+        slot.alpha = opacity;
         ring->turn.yaw = Angle_Wrap(0.087266445f + ring->turn.yaw);
         for (int i = 0; i < 6; ++i) {
             if (ring->children[i]) {
                 switch (ring->flags[0]) {
                 case 0:
                     orientation = Angle_Wrap(
-                        (ring->turn.yaw - offsets.value[i % 3]) * (tilt = signs[i / 3]) + effect->rot.y);
+                        (ring->turn.yaw - offsets.value[i % 3]) * (tilt = signs[i / 3]) + rot.y);
                     tilt *= 0.17453289f * sinf(2.0f * orientation);
                     break;
                 case 1:
                     orientation = Angle_Wrap(
-                        (1.570796f * (tilt = signs[i / 3]) + effect->rot.y) - 1.5f * offsets.value[i % 3]);
+                        (1.570796f * (tilt = signs[i / 3]) + rot.y) - 1.5f * offsets.value[i % 3]);
                     tilt *= 0.17453289f * sinf(2.0f * orientation);
                     break;
                 }
                 child = ring->children[i];
                 Vec3_Set(&childPos, 0.0f, 0.0f, 4.0f);
-                Vec3_Scale(effect->scale, &childPos, &childPos);
+                Vec3_Scale(this->scale, &childPos, &childPos);
                 Vec2_RotateX(&childPos, &childPos, tilt);
                 Vec2_RotateY(&childPos, &childPos, orientation);
-                childPos.y += -1.5f * effect->scale;
+                childPos.y += -1.5f * this->scale;
                 Vec3_Copy(&child->work.offset, &child->work.origin);
                 Vec3_Copy(&child->work.origin, &childPos);
-                Vec3_Add_DestFirst(&childPos, &effect->pos, &childPos);
+                Vec3_Add_DestFirst(&childPos, &pos, &childPos);
                 Vec3_Copy(&ring->children[i]->pos, &childPos);
-                ring->children[i]->scale = 1.1f * (effect->scale * scales.value[i % 3]);
-                ring->children[i]->slot.alpha = effect->slot.alpha;
+                ring->children[i]->scale = 1.1f * (this->scale * scales.value[i % 3]);
+                ring->children[i]->slot.alpha = slot.alpha;
                 ring->children[i]->slot.SetPositionFromVec(ring->children[i]->pos);
                 ring->children[i]->slot.SetScaleUniform(ring->children[i]->scale);
                 ring->children[i]->slot.visible = 1;
@@ -341,8 +336,8 @@ void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], 
     }
 }
 
-/* Effect_Heart_Update (0x800C3CC8): a heart (FXMODEL_HEART) orbiting the
- * kart at radius 8. It fades in while its timer runs and fades out after. */
+/* A heart (FXMODEL_HEART) orbiting the kart at radius 8. It fades in while
+ * its timer runs and fades out after. */
 
 /* Spawned by HeartCompoundItem.cpp. */
 void Effect_Heart_Update(DrawEffect *self) {
@@ -450,17 +445,17 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
 
 /* Moves the enraku smoke cloud (ItemObject_Enraku.cpp) to pos facing dir
  * and shows its live puffs at alpha. */
-void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha) {
+void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
     Vec anchor;
     Vec offset;
     DrawEffect *puff;
 
-    if (e == 0) {
+    if (this == 0) {
         return;
     }
-    Vec3_Copy(&e->pos, &pos);
-    Vec3_Copy(&e->vel, &dir);
-    DrawEffectWork *set = &e->work;
+    Vec3_Copy(&this->pos, &pos);
+    Vec3_Copy(&vel, &dir);
+    DrawEffectWork *set = &work;
     for (int i = 0; i < 8; i++) {
         puff = set->children[i];
         if (puff == 0 || !puff->work.flags[0]) {
@@ -497,11 +492,9 @@ void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alph
     }
 }
 
-/* Effect_Kira2_Update (0x800C34F8): pulsing sparkle (FXMODEL_KIRA2
- * [eff_kira2.dat]). It waits a random 0..119 frames hidden, then plays one 36-frame
- * pulse (scale 1 + sin over a full turn) while spinning in a random
- * direction, and goes back to waiting. */
-
+/* Pulsing sparkle (FXMODEL_KIRA2). It waits a random 0..119 frames hidden,
+ * then plays one 36-frame pulse (scale 1 + sin over a full turn) while
+ * spinning in a random direction, and goes back to waiting. */
 void Effect_Kira2_Update(DrawEffect *self) {
     float pulse;
 
@@ -560,10 +553,9 @@ void Effect_Kira2_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* Effect_OilPool_Update (0x800C3124): a ground-aligned oil pool
- * (FXMODEL_OIL_BASE). It pops in with a sine overshoot, re-aligns to the
- * ground slope whenever it moves, and shrinks or fades on finish. */
-
+/* A ground-aligned oil pool (FXMODEL_OIL_BASE). It pops in with a sine
+ * overshoot, re-aligns to the ground slope whenever it moves, and shrinks or
+ * fades on finish. */
 void Effect_OilPool_Update(DrawEffect *self) {
     float m[4][4];
     int dirty = 0;
@@ -652,10 +644,8 @@ void Effect_OilPool_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* Effect_RakugakiInk_Update (0x800C2F48): FXMODEL_IT_J_00_RAKUGAKI_PEN_INK puff left
- * where a field item drops. Grows to 2x while drifting down, holds for 120
- * frames, then fades out. */
-
+/* FXMODEL_IT_J_00_RAKUGAKI_PEN_INK puff left where a field item drops. Grows
+ * to 2x while drifting down, holds for 120 frames, then fades out. */
 void Effect_RakugakiInk_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -729,13 +719,11 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
     }
 }
 
-/* Effect_Kakukaku_FollowItem (0x800C2AAC): drives one kakukaku tyre
- * effect (kakukaku_glow/_smoke.dat) and its three sub-children. The parent
- * trails `pos` on a 0.1 leash, and each child sits on the parent-to-camera line, scaled per
- * resource type (self->variant = 0x5B..0x5D). Children 1 and 2 also cycle a
- * flicker phase. */
-
-void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float alpha) {
+/* Drives one kakukaku tyre effect (kakukaku_glow/_smoke.dat) and its three
+ * sub-children. The parent trails `pos` on a 0.1 leash, and each child sits
+ * on the parent-to-camera line, scaled per resource type (self->variant =
+ * 0x5B..0x5D). Children 1 and 2 also cycle a flicker phase. */
+void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
     Vec diff;
     Vec dir;
     float childScaleA;
@@ -743,23 +731,23 @@ void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float al
     float riseHeight;
     float lineFactor;
 
-    if (self != 0) {
-        DrawEffectWork *d = &self->work;
-        Vec3_Subtract_DestFirst(&diff, &self->pos, &pos);
+    if (this != 0) {
+        DrawEffectWork *d = &work;
+        Vec3_Subtract_DestFirst(&diff, &this->pos, &pos);
         float len = Vec3_Magnitude(&diff);
         if (0.1f < len) {
             Vec3_Scale(0.1f * (1.0f / len), &diff, &diff);
-            Vec3_Add_DestFirst(&self->pos, &pos, &diff);
+            Vec3_Add_DestFirst(&this->pos, &pos, &diff);
         }
         childScaleA = 0.5f * scale;
-        self->scale = scale;
+        this->scale = scale;
         childScaleB = 0.6f * scale;
         riseHeight = 3.0f * scale;
-        self->slot.alpha = alpha;
+        slot.alpha = alpha;
         for (int i = 0; i < 3; i++) {
             if (CH != 0) {
                 CH->slot.alpha = alpha;
-                switch (self->variant) {
+                switch (variant) {
                 case 0:
                     CH->scale = scale;
                     break;
@@ -773,7 +761,7 @@ void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float al
                     CH->scale = childScaleB;
                     break;
                 }
-                switch (self->variant) {
+                switch (variant) {
                 case 0x5B:
                     lineFactor = 3.0f;
                     break;
@@ -786,11 +774,11 @@ void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float al
                 }
                 {
                     ChildOffsets offs = { { -1.0f, -1.0f, -1.0f } };
-                    Vec3_Subtract_DestFirst(&dir, &self->pos, &g_drawEffectCamera.eye);
+                    Vec3_Subtract_DestFirst(&dir, &this->pos, &g_drawEffectCamera.eye);
                     len = Vec3_Magnitude(&dir);
                     len = 1.0f / len;
                     Vec3_Scale(ChildLineScale(len, offs.v[i], CH->scale, lineFactor), &dir, &dir);
-                    Vec3_Add_DestFirst(&CH->pos, &self->pos, &dir);
+                    Vec3_Add_DestFirst(&CH->pos, &this->pos, &dir);
                     if (i != 0) {
                         float phase = CH->work.ramp.t;
                         phase += 0.008333334f;
@@ -817,11 +805,10 @@ void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float al
     }
 }
 
-/* Effect_PeachFeather_Update (0x800C27D4): tumbling feather (resource
- * 0x88) thrown out in a random direction; its horizontal speed decays,
- * it falls with a tumble-dependent rate and follows the kart's motion.
- * It fades after 10 frames, or 120 when spawned without a kart. */
-
+/* Tumbling feather (FXMODEL_PEACH_FEATHER) thrown out in a random direction;
+ * its horizontal speed decays, it falls with a tumble-dependent rate and
+ * follows the kart's motion. It fades after 10 frames, or 120 when spawned
+ * without a kart. */
 void Effect_PeachFeather_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -856,7 +843,7 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
 
     self->rot.x = Angle_Wrap(self->rot.x + self->work.tumble.spinX);
     self->rot.y = Angle_Wrap(self->rot.y + self->work.tumble.spinY);
-    self->vel.y = self->work.tumble.fall * (-0.2f * FAbs_FloatAsDouble(cosf(self->rot.x)) + (-0.05f));
+    self->vel.y = self->work.tumble.fall * (-0.2f * Math_FAbs(cosf(self->rot.x)) + (-0.05f));
     Vec3_ScaleXZ(&self->vel, &self->vel, 0.8f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.driver != 0) {

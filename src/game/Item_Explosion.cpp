@@ -1,5 +1,6 @@
 /* 0x80107B00..0x80108484: the items that are only an effect and a hit area:
  * explosions, smoke clouds (the _HIT forms) and the surprise ball's burst. */
+#include "game/SoundIds.h"
 #include "game/ItemFinish.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -67,19 +68,19 @@ void Item_Tick_Explosion(ItemObject *self) {
             }
         }
         Vec pos = self->position;
-        SoundMgr_PlaySE_Positional(0x60, pos, 0);
+        SoundMgr_PlaySE_Positional(SE_EXPLOSION, pos, 0);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
         if (self->kind == ITEM_BOMB_EXPLOSION && w->timers[0] != 0) {
-            Item_PropagateHitToDriversInRadius(self, 0);
+            self->PropagateHitToDriversInRadius(0);
         }
         if (w->timers[0] == 0) {
             if (w->fx) {
                 w->fx->finished = 1;
             }
             w->fx = 0;
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
             return;
         }
         break;
@@ -118,13 +119,13 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             Vec3_Copy(&EFFECT->pos, &self->position);
         }
         w->timers[0] = 900;
-        ItemHitRegistry_AddEntry(self);
+        self->AddHitEntry();
         Vec3_Scale(0.2f, &self->velocity, &self->velocity);
         if (self->kind == ITEM_ONARA_HIT && w->driver) {
             w->u14.t = 0.0f;
             Mtx44_GetTranslation_RowMajor(&w->anchor, w->driver->GetKartRootMtx());
         }
-        SoundMgr_PlaySE_Positional(0xBC, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ONARA_HIT, self->position, 0);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
@@ -149,7 +150,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
                 self->velocity.y -= 0.05f;
             }
         }
-        hit = ItemCollision_Check(self);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -164,7 +165,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             }
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, 0, 0);
+                self->DispatchHit(0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &w->target);
             Item_ApplyHitImpulse(self);
@@ -186,11 +187,11 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (ItemHitRegistry_RemoveEntry(self, (int)w->timers[0], 0)) {
+        if (self->RemoveHitEntry(w->timers[0], 0)) {
             Item_HitOff(self);
             EFFECT->finished = 1;
             EFFECT = 0;
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
             return;
         }
         break;
@@ -230,7 +231,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     Item_Move(self);
@@ -256,11 +257,11 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
         if (e) {
             Vec3_Copy(&e->pos, &self->position);
         }
-        SoundMgr_PlaySE_Positional(0xC4, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_BIKKURI_BALL_BURST, self->position, 0);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
-        hit = ItemCollision_Check(self);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_NONE:
             break;
@@ -270,14 +271,14 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
         case ITEMCOLL_HELD:
         case ITEMCOLL_NO_HIT:
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, &self->position, 0);
+                self->DispatchHit(0, &self->position, 0);
             }
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
         if (w->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
             return;
         }
         break;

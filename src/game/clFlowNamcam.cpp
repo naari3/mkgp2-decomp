@@ -15,6 +15,7 @@
  * Update: the NamCam capture pump is an inline NamCamCapture member, which puts
  * the namcam pointer in r30 as in the target.
  */
+#include "game/SoundIds.h"
 #include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/teSingleton.h"
@@ -66,7 +67,11 @@ struct MileageEntry {
 /* clFlowNamcam (0x801C5E00)                                          */
 /* ------------------------------------------------------------------ */
 /* Per-character (title, icon) animation ids, then the mileage frames. */
-static short mileageCharacter[CHARA_COUNT][2] = {
+struct MileageCharacterAnims {
+    short title;
+    short icon;
+};
+static MileageCharacterAnims mileageCharacter[CHARA_COUNT] = {
     {0x1cb7,0xc32}, /* CHARA_MARIO */
     {0x1cb8,0xc33}, /* CHARA_LUIGI */
     {0x1cc1,0xc3c}, /* CHARA_WARIO */
@@ -118,10 +123,10 @@ clFlowNamcam::clFlowNamcam() {
     for (int i = 0; i < NAMCAM_FRAMES; i++) {
         if (i == 0) {
             icons[i] = new Sprite(0x1b2, 0, 0);
-            icons[i]->SetAnimParam(0xc32, mileageCharacter[g_characterId][1]);
+            icons[i]->SetAnimParam(0xc32, mileageCharacter[g_characterId].icon);
             icons[i]->Preload();
             labels[i] = new Sprite(0x1ae, 0, 0);
-            labels[i]->SetAnimParam(0x1cb7, mileageCharacter[g_characterId][0]);
+            labels[i]->SetAnimParam(0x1cb7, mileageCharacter[g_characterId].title);
             labels[i]->Preload();
         } else {
             if (available[i]) {
@@ -430,7 +435,7 @@ int clFlowNamcam::Confirm() {
             DrawNamCamFrame(ctx, namcam->tex, cfgX, cfgY);
             G2D_Begin(0);
             captured = 1;
-            SoundMgr_Play(0x16);
+            SoundMgr_Play(SE_NAMCAM_CONFIRM);
             g_namCamPhotoTaken = 1;
             g_confirmFlag = 1;
         }

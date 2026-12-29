@@ -113,6 +113,7 @@ struct clMessageTask : clCSSceneEnding::clTaskInterface {
     virtual void Update();
     virtual void Draw();
     virtual unsigned char IsFinished();
+    void SetAlpha(float t);
     int idx;
     int timer;
     int phase;              /* 0 fade in, 1 hold, 2 fade out */

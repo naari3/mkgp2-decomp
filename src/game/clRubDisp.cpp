@@ -9,6 +9,7 @@
  * four sprites) and a clRubBack (vtable __vt__9clRubBack, one sprite).
  */
 
+#include "game/types/Vec2.h"
 #include "game/FlowCountdown.h"
 #include "game/SpriteHandle.h"
 #include "game/GameIds.h"
@@ -17,11 +18,11 @@
 
 extern "C" {
 extern const int kItemBannerResIds[4][2];
-extern const float kItemBannerOffsets[4][2];
+extern const Vec2 kItemBannerOffsets[4];
 const int kItemBannerResIds[4][2] = {
     { 5464, 3448 }, { 5465, 3449 }, { 5466, 3450 }, { 5467, 3451 },
 };
-const float kItemBannerOffsets[4][2] = {
+const Vec2 kItemBannerOffsets[4] = {
     { 81.0f, 9.0f }, { 84.0f, 10.0f }, { 81.0f, 16.0f }, { 86.0f, 4.0f },
 };
 }
@@ -187,8 +188,8 @@ void clRubMark::Update() {
         }
         if (kind >= 0) {
             float qy;
-            float qx = t * kItemBannerOffsets[kind][0] + x;
-            qy = t * kItemBannerOffsets[kind][1] + y;
+            float qx = t * kItemBannerOffsets[kind].x + x;
+            qy = t * kItemBannerOffsets[kind].y + y;
             for (i = 2; i <= 3; i++) {
                 SpriteHandle_SetPos(sprites[i], qx, qy);
                 SpriteHandle_SetScale(sprites[i], t, t);

@@ -4188,17 +4188,17 @@ extern "C" unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float
         if (g_itemTargetingTable[item].range < 0.0f) {
             return 1;
         }
-        if (Vec3_DistanceSqrt(&from, &to) < g_itemTargetingTable[item].range) {
+        if (Vec3_Distance(&from, &to) < g_itemTargetingTable[item].range) {
             return 1;
         }
         break;
     case 0:
     case 1:
-        if (Vec3_DistanceSqrt(&from, &to) < g_itemTargetingTable[item].range) {
+        if (Vec3_Distance(&from, &to) < g_itemTargetingTable[item].range) {
             if (g_itemTargetingTable[item].mode == 0) {
-                diff = FAbs_FloatAsDouble(Angle_Wrap(Vec3_HorizontalYawTo(&from, &to) - heading));
+                diff = Math_FAbs(Angle_Wrap(Vec3_HorizontalYawTo(&from, &to) - heading));
             } else {
-                diff = FAbs_FloatAsDouble(Angle_Wrap(Vec3_HorizontalYawTo(&from, &to) - (3.141592f + heading)));
+                diff = Math_FAbs(Angle_Wrap(Vec3_HorizontalYawTo(&from, &to) - (3.141592f + heading)));
             }
             if (diff < 0.017453289f * g_itemTargetingTable[item].angle) {
                 return 1;

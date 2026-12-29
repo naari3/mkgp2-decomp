@@ -179,8 +179,8 @@ DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]) {
 
 void DrawEffect::Free() {
     if (this != 0) {
-        this->slot.Release();
-        this->active = 0;
+        slot.Release();
+        active = 0;
     }
 }
 

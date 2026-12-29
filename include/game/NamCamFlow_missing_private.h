@@ -1,6 +1,7 @@
 #ifndef GAME_NAMCAMFLOW_MISSING_PRIVATE_H
 #define GAME_NAMCAMFLOW_MISSING_PRIVATE_H
 
+#include "game/types/Vec2.h"
 #include "game/PCBCheck.h"
 #include "game/clGame.h"
 #include "game/NamCam.h"
@@ -24,7 +25,7 @@ static inline void NamCamTexCoord(unsigned char index) {
 extern "C" {
 void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height, int format, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, unsigned short outWidth, unsigned short outHeight, int outFormat);
 #ifdef __MWERKS__ /* elsewhere kNamCamBorderA/B are defined under these names (NamCamFlow_layout_private.h) */
-extern const float kNamCamBorderA[4][2], kNamCamBorderB[4][2];
+extern const Vec2 kNamCamBorderA[4], kNamCamBorderB[4];
 #endif
 extern short g_namCamQuadPos[8], g_namCamTexCoords[16];
 extern short g_namCamPhotoPosX, g_namCamPhotoPosY;

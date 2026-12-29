@@ -9,7 +9,6 @@
 #include "game/types/ItemObject.h"
 
 extern "C" {
-void ItemObject_FreeToPool(struct ItemObject *item);
 }
 
 static inline void Item_Finish(ItemObject *item)
@@ -51,7 +50,7 @@ static inline void Item_Discard(ItemObject *item, signed char *launch)
  * clear the slot. */
 static inline void Item_FreeAndClear(ItemObject **slot)
 {
-    ItemObject_FreeToPool(*slot);
+    (*slot)->FreeToPool();
     *slot = 0;
 }
 

@@ -1,5 +1,8 @@
 #include "dolphin/os.h"
 #include "libc/stdio.h"
+#include "game/types/va_list.h"
+#include "game/types/TextManager.h"
+#include "game/BootDispatcher.h"
 /* The card printer check's text (0x8008F5D4..0x8008FA2C): the error labels
  * E51..E55 and the reader's status bytes. */
 extern "C" {
@@ -24,11 +27,6 @@ const char *const g_printerErrorLabels[6][2][2] = {
  * link together with its extab entry). Plain source order gives the extab.
  */
 } /* extern "C" */
-
-#include "game/types/va_list.h"
-
-#include "game/types/TextManager.h"
-#include "game/BootDispatcher.h"
 
 extern "C" {
 extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [code - 1][isEnglishVersion][line] */
@@ -83,7 +81,7 @@ extern "C" int Sci2Card_ClassifyStatusToCode(void)
     if (card->IsCardJam() == 1) {
         return PRINTERSTAT_JAM;
     }
-    return card->IsPrinterError() == 1 ? (int)PRINTERSTAT_PRINTER : (int)PRINTERSTAT_SYSTEM;
+    return card->IsPrinterError() == 1 ? (int)PRINTERSTAT_PRINTER : PRINTERSTAT_SYSTEM;
 }
 
 extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)

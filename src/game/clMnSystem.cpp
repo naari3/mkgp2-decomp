@@ -405,6 +405,18 @@ void clMnSystem01Single::OnTaskDone(int st) {
     }
 }
 
+/* The black fade over the screen, one step a frame. */
+static inline void DrawFade(std::auto_ptr<clIntCounter> &fade) {
+    ResCtrl ctrl;
+    unsigned char a = fade->Value();
+    ctrl.mode = RESCTRL_TEV_COLOR;
+    ctrl.SetSize(640.0f, 480.0f);
+    ctrl.Show(320.0f, 240.0f, 1.0f);
+    ctrl.SetColor(a);
+    ctrl.DrawOnce(7);
+    fade->Step();
+}
+
 void clMnSystem01Single::Update() {
     clMnLabelManager_Update();
     list->Update();
@@ -430,14 +442,7 @@ void clMnSystem01Single::Update() {
             OnTaskDone(state);
         }
     }
-    ResCtrl ctrl;
-    unsigned char a = fade->Value();
-    ctrl.mode = RESCTRL_TEV_COLOR;
-    ctrl.SetSize(640.0f, 480.0f);
-    ctrl.Show(320.0f, 240.0f, 1.0f);
-    ctrl.SetColor(a);
-    ctrl.DrawOnce(7);
-    fade->Step();
+    DrawFade(fade);
 }
 
 void clMnSystem01Single::Draw() {
@@ -564,14 +569,7 @@ void clMnSystem01Battle::Update() {
             OnTaskDone(state);
         }
     }
-    ResCtrl ctrl;
-    unsigned char a = fade->Value();
-    ctrl.mode = RESCTRL_TEV_COLOR;
-    ctrl.SetSize(640.0f, 480.0f);
-    ctrl.Show(320.0f, 240.0f, 1.0f);
-    ctrl.SetColor(a);
-    ctrl.DrawOnce(7);
-    fade->Step();
+    DrawFade(fade);
 }
 
 void clMnSystem01Battle::Draw() {

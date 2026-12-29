@@ -190,10 +190,10 @@ void clCSPartsTARanking::Show() {
     TaEntry *entry;
     int res;
 
-    if (this->visible == 1) {
+    if (visible == 1) {
         return;
     }
-    this->visible = 1;
+    visible = 1;
     const char *title = "";
     PanelItem *item = 0;
     clRankLog *mgr = teSingleton<clRankLog>::GetInstance();
@@ -202,11 +202,11 @@ void clCSPartsTARanking::Show() {
     for (int row = 0; row < 10; row++) {
         time = TaRecord_GetTime_Current(row);
         entry = TaRecord_GetEntry_Current(row);
-        this->vec.push_back(new PanelIcon(960.0f + this->xs[0], y, 0x1cde + row, 7));
-        this->vec.push_back(new PanelIcon(960.0f + this->xs[1], y, Chara_GetIconId(entry->chara), 7));
+        vec.push_back(new PanelIcon(960.0f + xs[0], y, 0x1cde + row, 7));
+        vec.push_back(new PanelIcon(960.0f + xs[1], y, Chara_GetIconId(entry->chara), 7));
         for (int part = 0; part < 5; part++) {
             res = Glyph_GetLargeResource(entry->name[part]);
-            this->vec.push_back(new PanelIcon(960.0f + this->xs[2 + part], y, res, 7));
+            vec.push_back(new PanelIcon(960.0f + xs[2 + part], y, res, 7));
             PreloadResource(res);
         }
         if (mgr) {
@@ -234,43 +234,43 @@ void clCSPartsTARanking::Show() {
             }
             pos++;
             res = Glyph_GetNormalResource(ch);
-            this->vec.push_back(new PanelIcon(960.0f + this->xs[TACOL_TITLE + n], y, res, 7));
+            vec.push_back(new PanelIcon(960.0f + xs[TACOL_TITLE + n], y, res, 7));
             PreloadResource(res);
         }
         for (; n < TACOL_TITLE_GLYPHS; n++) {
-            this->vec.push_back(new PanelIcon(960.0f + this->xs[TACOL_TITLE + n], y, RES_BLANK, 7));
+            vec.push_back(new PanelIcon(960.0f + xs[TACOL_TITLE + n], y, RES_BLANK, 7));
         }
         for (int d = 0; d < 9; d++) {
             int digit = Time_GetClockDigit(d, time);
-            this->vec.push_back(new PanelIcon(960.0f + this->xs[TACOL_TIME + d], y, 0x1ce8 + digit, 7));
+            vec.push_back(new PanelIcon(960.0f + xs[TACOL_TIME + d], y, 0x1ce8 + digit, 7));
         }
         y += 36.0f;
     }
 
     item = new PanelIcon(254.0f, 32.0f, kTaRankingCourseAnims[g_cupId - 1][g_longRoundFlag], 5);
     item->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
-    this->vec.push_back(item);
+    vec.push_back(item);
 
     item = new PanelIcon(320.0f, 36.0f * rank + 90.0f, 0x1cf4, 3, 0x23, 1);
     item->tracks[0].Set(0.0f, 1.0f, 0.125f);
     item->tracks[1].Set(1.25f, 1.25f, 1.0e39f);
-    this->vec.push_back(item);
+    vec.push_back(item);
 
     Sprite *sprite = new Sprite(0x74, 1, 0);
     sprite->SetPos(286.0f, 454.0f);
     sprite->SetLoop(1);
     item = new PanelItem(sprite, 0x2d);
     item->tracks[0].Set(0.0f, 1.0f, 0.1f);
-    this->vec.push_back(item);
+    vec.push_back(item);
 
     item = new PanelIcon(345.0f, 450.0f, RES_JOU_CAPTION_SKIP, 7, 0x2d);
     item->tracks[0].Set(0.0f, 1.0f, 0.1f);
-    this->vec.push_back(item);
+    vec.push_back(item);
 
-    this->reverseMark->sprite->layer = 6;
+    reverseMark->sprite->layer = 6;
     float cursorX = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
-    this->reverseMark->sprite->x = cursorX;
-    this->reverseMark->sprite->y = 32.0f;
+    reverseMark->sprite->x = cursorX;
+    reverseMark->sprite->y = 32.0f;
     SetRumbleOutput(0, 1);
 }
 
@@ -279,81 +279,81 @@ clCSPartsTARanking::~clCSPartsTARanking() {
 }
 
 void clCSPartsTARanking::Start() {
-    this->state = STATE_OPEN;
-    this->timer = 0.0f;
+    state = STATE_OPEN;
+    timer = 0.0f;
 }
 
 void clCSPartsTARanking::Close() {
-    this->state = STATE_CLOSE;
-    this->timer = 0.0f;
-    PanelItem *e = this->vec.at(0x17d);
+    state = STATE_CLOSE;
+    timer = 0.0f;
+    PanelItem *e = vec.at(0x17d);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.125f, 0.0f, 1.0f);
-    e = this->vec.at(0x17e);
+    e = vec.at(0x17e);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
-    e = this->vec.at(0x17f);
+    e = vec.at(0x17f);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
-    this->reverseMark->FadeOut();
+    reverseMark->FadeOut();
 }
 
 void clCSPartsTARanking::Update() {
-    if (this->state != STATE_HIDDEN && this->visible) {
+    if (state != STATE_HIDDEN && visible) {
         int row = IsCardPlayAvailable() == 1 ? 0 : 1;
-        switch (this->state) {
+        switch (state) {
         case STATE_OPEN:
             for (int i = 0; i < 10; i++) {
-                if ((int)this->timer == i * 2) {
+                if ((int)timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        (this->vec.at(off + k))
+                        (vec.at(off + k))
                             ->tracks[3]
-                            .Set(this->xs[k] + kTaRankingSlideX[row][0],
-                                 this->xs[k] + kTaRankingSlideX[row][1], 0.06666667f);
+                            .Set(xs[k] + kTaRankingSlideX[row][0],
+                                 xs[k] + kTaRankingSlideX[row][1], 0.06666667f);
                     }
                     break;
                 }
             }
-            if (this->timer >= 45.0f) {
-                this->timer = 0.0f;
-                this->state = STATE_SHOWN;
+            if (timer >= 45.0f) {
+                timer = 0.0f;
+                state = STATE_SHOWN;
                 if (g_reverseRoundFlag == 1) {
-                    this->reverseMark->FadeIn();
+                    reverseMark->FadeIn();
                 }
             }
             break;
         case STATE_CLOSE:
             SetRumbleOutput(0, 0);
             for (int i = 0; i < 10; i++) {
-                if ((int)this->timer == i * 2) {
+                if ((int)timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        (this->vec.at(off + k))
+                        (vec.at(off + k))
                             ->tracks[3]
-                            .Set(this->xs[k] + kTaRankingSlideX[row][1],
-                                 this->xs[k] + kTaRankingSlideX[row][2], 0.06666667f);
+                            .Set(xs[k] + kTaRankingSlideX[row][1],
+                                 xs[k] + kTaRankingSlideX[row][2], 0.06666667f);
                     }
                     break;
                 }
             }
-            if (this->timer >= 35.0f) {
-                this->timer = 0.0f;
-                this->state = STATE_HIDDEN;
-                this->done = 1;
+            if (timer >= 35.0f) {
+                timer = 0.0f;
+                state = STATE_HIDDEN;
+                done = 1;
             }
             break;
         }
-        this->timer += 1.0f;
-        for (PanelItem **it = this->vec.begin(); it != this->vec.end(); it++) {
+        timer += 1.0f;
+        for (PanelItem **it = vec.begin(); it != vec.end(); it++) {
             PanelItem_Tick(*it);
         }
-        this->reverseMark->Update();
+        reverseMark->Update();
     }
 }
 
 void clCSPartsTARanking::Draw() {
-    if (this->state != STATE_HIDDEN && this->visible) {
-        for (PanelItem **it = this->vec.begin(); it != this->vec.end(); it++) {
+    if (state != STATE_HIDDEN && visible) {
+        for (PanelItem **it = vec.begin(); it != vec.end(); it++) {
             DrawItem(*it);
         }
-        this->reverseMark->Draw();
+        reverseMark->Draw();
     }
 }

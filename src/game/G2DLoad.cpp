@@ -186,7 +186,6 @@ static void FifoPositionAtDepth(float x, float y, const G2DDrawDesc *description
 
 /* ==== definitions, highest address first ==== */
 
-/* clTile::Setup @ 0x801F894C */
 void clTile::Setup() {
     GXSetNumTexGens(0);
     GXSetNumChans(1);
@@ -202,7 +201,6 @@ void clTile::Setup() {
     }
 }
 
-/* clTile::Draw @ 0x801F8728 */
 void clTile::Draw() {
     RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -227,7 +225,6 @@ void clTile::Draw() {
     }
 }
 
-/* clLightSpr::Setup @ 0x801F8668 */
 void clLightSpr::Setup() {
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
@@ -244,7 +241,6 @@ void clLightSpr::Setup() {
     }
 }
 
-/* clLightSpr::Draw @ 0x801F8404 */
 void clLightSpr::Draw() {
     RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -269,7 +265,6 @@ void clLightSpr::Draw() {
     }
 }
 
-/* clSprite::Setup @ 0x801F8250 */
 void clSprite::Setup() {
     int offset;
     GXSetNumTexGens(1);
@@ -305,7 +300,6 @@ void clSprite::Setup() {
     }
 }
 
-/* clSprite::Draw @ 0x801F7F50 (~RotatedQuad follows at 0x801F8214) */
 void clSprite::Draw() {
     RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -401,10 +395,10 @@ TPLHolder::~TPLHolder() {
 }
 
 extern "C" {
-/* G2D_Begin @ 0x801F7C18: enters the 2D pass (saves the GX state, sets the
- * depth test and the overlay view). Callers draw between it and G2D_End. */
+/* Enters the 2D pass (saves the GX state, sets the depth test and the overlay
+ * view). Callers draw between it and G2D_End. */
 void G2D_Begin(unsigned int mode) {
-    g_g2dDrawMode = (unsigned char)mode;
+    g_g2dDrawMode = mode;
     GXSetZCompLoc(0);
     if (mode & 0xFF) {
         GXSetZMode(1, GX_LEQUAL, 1);
@@ -419,7 +413,7 @@ void G2D_Begin(unsigned int mode) {
     g_g2dCachedDraw.texture = 0;
 }
 
-/* G2D_End @ 0x801F7B98: leaves the 2D pass and restores the saved GX state. */
+/* Leaves the 2D pass and restores the saved GX state. */
 void G2D_End(void) {
     GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
@@ -465,9 +459,9 @@ inline void TPLHolder::LoadTexture(G2DSprite *s) {
     }
 }
 
-/* TPLHolder::Draw: draws one sprite description with the node for its blend
- * mode (4 coloured, 3 textured, else mixed). ~clLightSpr (0x801F7A74),
- * ~clTile (0x801F7AD0) and ~clSprInterface (0x801F7B2C) follow it. */
+/* Draws one sprite description with the node for its blend mode (4 coloured,
+ * 3 textured, else mixed). ~clLightSpr (0x801F7A74), ~clTile (0x801F7AD0) and
+ * ~clSprInterface (0x801F7B2C) follow it. */
 void TPLHolder::Draw(G2DSprite *s) {
     unsigned char changed = 0;
     if (g_g2dCachedDraw.mode != s->drawMode) {
@@ -518,8 +512,8 @@ void TPLHolder::InitSprite(G2DSprite *s) {
     s->SetColor(-1);
 }
 
-/* 0x801F7198: selects texture `grp` of this bank, the last one when the bank
- * has fewer (grp and texmax are the original names, from the assert). */
+/* Selects texture `grp` of this bank, the last one when the bank has fewer
+ * (grp and texmax are the original names, from the assert). */
 void TPLHolder::SelectTexture(G2DSprite *s, unsigned int grp) {
     unsigned int texmax = p->count;
     unsigned int index = grp;
@@ -644,7 +638,7 @@ void G2DSprite::SetRect(G2DRect *rect, unsigned char flipX, unsigned char flipY)
 }
 }
 
-/* 0x801F6C2C: the same for a rectangle with two leading words. */
+/* The same for a rectangle with two leading words. */
 void G2DSprite::SetRect(G2DRectEntry *rect, unsigned char flipX, unsigned char flipY) {
     SetRect(rect->x, rect->y, rect->width, rect->height, flipX, flipY);
 }

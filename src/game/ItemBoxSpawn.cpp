@@ -9,12 +9,12 @@
 #include "game/types/operator_new.h"
 
 clItemBox *SpawnRow::CreateItemBox() const {
-    if (this->flags & 1) {
-        return new clItemBox(this->x, this->z);
+    if (flags & 1) {
+        return new clItemBox(x, z);
     }
-    return new clItemBox(this->x, this->y, this->z);
+    return new clItemBox(x, y, z);
 }
 
 unsigned char SpawnRow::IsEnd() const {
-    return (this->flags >> 1) & 1;
+    return (flags >> 1) & 1;
 }

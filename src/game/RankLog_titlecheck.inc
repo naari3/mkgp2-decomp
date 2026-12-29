@@ -237,7 +237,7 @@ unsigned char TitleCheck_CoinMilage(void)
     if (g_characterId < 0 || g_characterId >= CHARA_COUNT) {
         return 0;
     }
-    if (milage >= g_originalKartCoinMilage[g_characterId][0] && milage <= g_originalKartCoinMilage[g_characterId][1]) {
+    if (milage >= g_originalKartCoinMilage[g_characterId].min && milage <= g_originalKartCoinMilage[g_characterId].max) {
         SetTitle(0x3F, 0);
         return 1;
     }

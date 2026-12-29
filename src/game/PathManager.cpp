@@ -36,9 +36,8 @@ static int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int t
 extern "C" unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, float *outT, float *outPos);
 float Point_Distance(float ax, float ay, float az, float bx, float by, float bz);
 
-/* PathManager::PathManager @ 0x8003D1F4. The path
- * manager embeds the path cursor at offset 0 (PathManager.h
- * has the layout). */
+/* The path manager embeds the path cursor at offset 0 (PathManager.h has the
+ * layout). */
 PathManager::PathManager(Waypoint *path, clCarObject *car, KartDriver *driver, float *x, float *y, float *z) : cursor(0)
 {
     DetachAll();
@@ -49,15 +48,15 @@ PathManager::PathManager(Waypoint *path, clCarObject *car, KartDriver *driver, f
     }
 }
 
-/* 0x8003D158: detaches all eight karts first. */
+/* Detaches all eight karts first. */
 PathManager::~PathManager()
 {
     DetachAll();
 }
 
-/* PathManager::RegisterCarObject @ 0x8003CF44: claim a path participant slot
- * (first free one when slot == -1) for a car and reset its progress.
- * The free-slot search is a plain loop; mwcc fully unrolls it. */
+/* Claim a path participant slot (first free one when slot == -1) for a car
+ * and reset its progress. The free-slot search is a plain loop; mwcc fully
+ * unrolls it. */
 int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject *car, KartDriver *kart, int slot)
 {
     if (cursor.HasPathLoaded() == 0) {
@@ -65,7 +64,7 @@ int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject 
     }
     if (slot == -1) {
         for (int i = 0; i < PATH_KARTS; i++) {
-            if (this->entries[i].node < 0) {
+            if (entries[i].node < 0) {
                 slot = i;
                 break;
             }
@@ -74,8 +73,8 @@ int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject 
     if (slot == -1) {
         return -1;
     }
-    PathEntry *e = &this->entries[slot];
-    this->bonusLap = 0;
+    PathEntry *e = &entries[slot];
+    bonusLap = 0;
     e->node = cursor.FindBestAhead(0, 0, 3, *px, *py, *pz, &e->distance);
     e->unused08 = 0;
     e->px = px;
@@ -111,7 +110,7 @@ int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject 
     return slot;
 }
 
-/* 0x8003CEE4: forget the path node of kart `kart` (0..7). */
+/* Forget the path node of kart `kart` (0..7). */
 void PathManager::ResetCursorForKart(int kart)
 {
     if (cursor.HasPathLoaded() && kart >= 0 && kart < PATH_KARTS) {
@@ -119,7 +118,7 @@ void PathManager::ResetCursorForKart(int kart)
     }
 }
 
-/* 0x8003CDD8: progress of kart a minus kart b, in path nodes. */
+/* Progress of kart a minus kart b, in path nodes. */
 int PathManager::CompareKartProgress(int a, int b)
 {
     int lapA;
@@ -185,18 +184,18 @@ int PathManager::UpdateAll()
     float u[3], t;
 
     float *finish = GetFinishLineSegment();
-    if (!this->cursor.HasPathLoaded()) return -1;
+    if (!cursor.HasPathLoaded()) return -1;
     if (g_gameMode == GAMEMODE_VS) {
         for (count = 0; count < PATH_KARTS; count++) {
-            own = &this->entries[count];
+            own = &entries[count];
             if (own->kart) {
                 if (own->kart->GetSlot() == GetDisplayBufferIndex()) break;
             }
         }
-    } else own = &this->entries[0];
+    } else own = &entries[0];
     count = 0;
     for (i = 0; i < PATH_KARTS; i++) {
-        e = &this->entries[i];
+        e = &entries[i];
         if (e->node < 0) continue;
         if (e->pathVariant != e->kart->lapSegment) {
             int variant = e->kart->lapSegment;
@@ -213,62 +212,62 @@ int PathManager::UpdateAll()
         }
         if (g_cupId == CUP_RB_CHALLENGE || (g_cupId == CUP_RB && g_longRoundFlag == 0)) {
             if (g_reverseRoundFlag == 0) {
-                if (RANGE(0x38,0x3E)) node = FindNode(this->cursor, e, e->node,0,4);
-                else if (RANGE(0xB7,0xC1)) node = FindNode(this->cursor, e, e->node,0,4);
+                if (RANGE(0x38,0x3E)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(0xB7,0xC1)) node = FindNode(cursor, e, e->node,0,4);
                 else NORMAL();
             } else {
-                if (RANGE(0x47,0x4D)) node = FindNode(this->cursor, e, e->node,0,4);
-                else if (RANGE(0x141,0x147)) node = FindNode(this->cursor, e, e->node,0,4);
+                if (RANGE(0x47,0x4D)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(0x141,0x147)) node = FindNode(cursor, e, e->node,0,4);
                 else NORMAL();
             }
         } else if (g_cupId == CUP_RB && g_longRoundFlag == 1) {
             if (g_reverseRoundFlag == 0) {
-                if (RANGE(0x3A,0x40)) node = FindNode(this->cursor, e, e->node,0,4);
-                else if (RANGE(0xA2,0xA8)) node = FindNode(this->cursor, e, e->node,0,4);
-                else if (RANGE(0x69,0xA2)) node = FindNode(this->cursor, e, e->node,0,5);
+                if (RANGE(0x3A,0x40)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(0xA2,0xA8)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(0x69,0xA2)) node = FindNode(cursor, e, e->node,0,5);
                 else NORMAL();
             } else {
-                if (RANGE(0x23,0x29)) node = FindNode(this->cursor, e, e->node,0,4);
-                else if (RANGE(0x81,0x87)) node = FindNode(this->cursor, e, e->node,0,4);
-                else if (RANGE(0x32,0x78)) node = FindNode(this->cursor, e, e->node,0,5);
+                if (RANGE(0x23,0x29)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(0x81,0x87)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(0x32,0x78)) node = FindNode(cursor, e, e->node,0,5);
                 else NORMAL();
                 if (node >= e->node) { if (node == 0x64) node++; }
                 else { if (node == 0x64) node--; }
             }
         } else if (g_cupId == CUP_KP) {
             if (g_longRoundFlag == 0) {
-                if (RANGE(0x1E,0x37)) node = FindNode(this->cursor, e, e->node,0,5); else NORMAL();
+                if (RANGE(0x1E,0x37)) node = FindNode(cursor, e, e->node,0,5); else NORMAL();
             } else {
-                if (RANGE(0x1E,0x37)) node = FindNode(this->cursor, e, e->node,0,5); else NORMAL();
+                if (RANGE(0x1E,0x37)) node = FindNode(cursor, e, e->node,0,5); else NORMAL();
             }
         } else if (g_cupId == CUP_PC && g_longRoundFlag == 1) {
             if (g_reverseRoundFlag == 0) {
-                if (RANGE(0x2E,0x34)) node = FindNode(this->cursor, e, e->node,0,4);
-                else if (RANGE(0x65,0x6B)) node = FindNode(this->cursor, e, e->node,0,4);
+                if (RANGE(0x2E,0x34)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(0x65,0x6B)) node = FindNode(cursor, e, e->node,0,4);
                 else NORMAL();
             } else {
-                if (RANGE(0xE,0x14)) node = FindNode(this->cursor, e, e->node,0,4);
-                else if (RANGE(0x47,0x4D)) node = FindNode(this->cursor, e, e->node,0,4);
+                if (RANGE(0xE,0x14)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(0x47,0x4D)) node = FindNode(cursor, e, e->node,0,4);
                 else NORMAL();
             }
         } else if (g_cupId == CUP_YI) {
             if (g_longRoundFlag == 0) {
                 if (g_reverseRoundFlag == 0) {
-                    if (RANGE(0x5C,0x60)) node = FindNode(this->cursor, e, 0x60,-1,2); else NORMAL();
+                    if (RANGE(0x5C,0x60)) node = FindNode(cursor, e, 0x60,-1,2); else NORMAL();
                 } else {
-                    if (RANGE(0x12,0x17)) node = FindNode(this->cursor, e, 0x17,-1,2); else NORMAL();
+                    if (RANGE(0x12,0x17)) node = FindNode(cursor, e, 0x17,-1,2); else NORMAL();
                 }
             } else {
                 if (g_reverseRoundFlag == 0) {
-                    if (RANGE(0x98,0x9D)) node = FindNode(this->cursor, e, 0x9D,-1,2); else NORMAL();
+                    if (RANGE(0x98,0x9D)) node = FindNode(cursor, e, 0x9D,-1,2); else NORMAL();
                 } else {
-                    if (RANGE(0x14,0x18)) node = FindNode(this->cursor, e, 0x18,-1,2); else NORMAL();
+                    if (RANGE(0x14,0x18)) node = FindNode(cursor, e, 0x18,-1,2); else NORMAL();
                 }
             }
         } else NORMAL();
         if (node >= 0) {
-            if (node <= 5 && this->cursor.GetTotalCount()-1 <= e->progress)
-                e->progress = node + this->cursor.GetTotalCount();
+            if (node <= 5 && cursor.GetTotalCount()-1 <= e->progress)
+                e->progress = node + cursor.GetTotalCount();
             else if (node < 50 || e->progress > 10 || e->crossedEnd != 0)
                 e->progress = node;
             if (e->maxProgress < e->progress && e->progress < e->maxProgress+10)
@@ -279,18 +278,18 @@ int PathManager::UpdateAll()
         count++;
     }
     for (i = 0; i < PATH_KARTS; i++) {
-        e = &this->entries[i];
+        e = &entries[i];
         if (e->node >= 0 && e->node != e->maxNode) {
             if (e->maxNode < e->node && e->node-e->maxNode < 5) e->maxNode = e->node;
-            else if (this->cursor.GetTotalCount()-5 < e->maxNode && e->node < 5) e->maxNode = e->node;
-            if (e->lap < 10 && this->cursor.GetTotalCount()-10 < e->maxNode && e->maxNode < this->cursor.GetTotalCount()-5)
+            else if (cursor.GetTotalCount()-5 < e->maxNode && e->node < 5) e->maxNode = e->node;
+            if (e->lap < 10 && cursor.GetTotalCount()-10 < e->maxNode && e->maxNode < cursor.GetTotalCount()-5)
                 e->crossedEnd = 1;
         }
         if (0.0f == g_raceTimeRemaining || e->node < 0 || e->lap >= 10) continue;
         unsigned char crossed = 0;
         if (g_gameMode == GAMEMODE_VS && !g_isCommHost) {
             if (e->lap != (signed char)CommBroadcast_GetKartLap(e->kart->raceSlot)) crossed = 1;
-        } else if (e->maxProgress > this->cursor.GetTotalCount()-10 && e->crossedEnd == 1) {
+        } else if (e->maxProgress > cursor.GetTotalCount()-10 && e->crossedEnd == 1) {
             if (Math_Segment2DIntersect(e->previous[0], e->previous[2], *e->px, *e->pz, finish[0], finish[2], finish[3], finish[5], &t, u) == 1) crossed = 1;
         }
         if (crossed) {
@@ -318,9 +317,9 @@ int PathManager::UpdateAll()
                         e->item->PlayCoinResultSE(e->rank);
                     }
                     e->kart->SetGoalReached(1);
-                } else if (e->kart->slot >= RACESLOT_KART_FIRST && e->kart->slot <= RACESLOT_KART_LAST && e->lap-1 == this->bonusLap) {
+                } else if (e->kart->slot >= RACESLOT_KART_FIRST && e->kart->slot <= RACESLOT_KART_LAST && e->lap-1 == bonusLap) {
                     if (IsTimerModeEnabled() == 1) g_raceTimeRemaining += g_lapBonusTimeDelta;
-                    this->bonusLap++;
+                    bonusLap++;
                 }
             }
             e->crossedEnd = 0;
@@ -341,20 +340,20 @@ int PathManager::UpdateAll()
         int limit = PATH_KARTS;
         if (g_gameMode == GAMEMODE_TA) limit = 2;
         for (i = 0; i < limit; i++) {
-            e = &this->entries[i];
+            e = &entries[i];
             if (e->node >= 0 && rank < e->rank) rank = e->rank;
         }
         rank++;
         if (g_gameMode != GAMEMODE_VS || g_isCommHost) {
             for (i = 0; i < limit; i++) {
-                PathEntry *candidate = &this->entries[i];
+                PathEntry *candidate = &entries[i];
                 if (candidate->node < 0 || candidate->rank != -1) continue;
                 for (int j = 0; j < limit; j++) {
-                    if (this->entries[j].node < 0 || this->entries[j].rank != -1) continue;
-                    if (candidate->lap < this->entries[j].lap) candidate = &this->entries[j];
-                    else if (candidate->lap == this->entries[j].lap) {
-                        if (candidate->progress < this->entries[j].progress) candidate = &this->entries[j];
-                        else if (candidate->progress == this->entries[j].progress && this->entries[j].distance < candidate->distance) candidate = &this->entries[j];
+                    if (entries[j].node < 0 || entries[j].rank != -1) continue;
+                    if (candidate->lap < entries[j].lap) candidate = &entries[j];
+                    else if (candidate->lap == entries[j].lap) {
+                        if (candidate->progress < entries[j].progress) candidate = &entries[j];
+                        else if (candidate->progress == entries[j].progress && entries[j].distance < candidate->distance) candidate = &entries[j];
                     }
                 }
                 if (!g_playDemoActive) {
@@ -366,7 +365,7 @@ int PathManager::UpdateAll()
                     candidate->rank = rank;
                     candidate->kart->rank = rank;
                 }
-                if (this->entries[i].rank == -1) i--;
+                if (entries[i].rank == -1) i--;
                 else if (rank < candidate->rank) candidate->rankImproved = 1;
                 else candidate->rankImproved = 0;
                 rank++;
@@ -375,7 +374,7 @@ int PathManager::UpdateAll()
             }
         } else {
             for (i = 0; i < 4; i++) {
-                e = &this->entries[i];
+                e = &entries[i];
                 rank = CommBroadcast_GetKartRankNibble(e->kart->raceSlot);
                 if (!e->kart->goalReached) {
                     if (rank < e->rank) e->rankImproved = 1; else e->rankImproved = 0;
@@ -395,12 +394,12 @@ int PathManager::UpdateAll()
     g_totalRaceTime = own->totalTime;
     g_courseObjectLap = node+1;
     for (i = 0; i < PATH_KARTS; i++) {
-        e = &this->entries[i];
+        e = &entries[i];
         if (e == own && e->item && e->rankImproved == 1) {
             for (int j = 0; j < PATH_KARTS; j++) {
                 /* sic: tests entry i's own rank, not entry j's */
-                if (this->entries[i].rank == e->rank - 1) {
-                    if (this->Distance(i, j) > 800.0f) {
+                if (entries[i].rank == e->rank - 1) {
+                    if (Distance(i, j) > 800.0f) {
                         e->item->PlayCoinSE();
                         e->rankImproved = 0;
                     }
@@ -426,12 +425,8 @@ float Point_Distance(float ax, float ay, float az, float bx, float by, float bz)
     return sqrtf((dx*dx + dy*dy) + dz*dz);
 }
 
-/*
- * PathManager::RefreshFinishPositions @ 0x8003B668 (size 0x5C).
- *
- * For each of the PATH_KARTS path entries that is on a node (node >= 0), stores
- * KartDriver::RecordRank of its kart as the entry's rank.
- */
+/* For each of the PATH_KARTS path entries that is on a node (node >= 0),
+ * stores KartDriver::RecordRank of its kart as the entry's rank. */
 void PathManager::RefreshFinishPositions()
 {
     int playerIdx = 0;
@@ -494,7 +489,7 @@ Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
 Waypoint *PathManager::LookupCheckpointOffset(int kartIndex, int offsetDelta) {
     int iv;
 
-    if (this->cursor.HasPathLoaded() == 0) {
+    if (cursor.HasPathLoaded() == 0) {
         return 0;
     }
     if (kartIndex < 0) {
@@ -504,20 +499,20 @@ Waypoint *PathManager::LookupCheckpointOffset(int kartIndex, int offsetDelta) {
         return 0;
     }
     {
-        iv = this->entries[kartIndex].node + offsetDelta;
+        iv = entries[kartIndex].node + offsetDelta;
     }
     if (offsetDelta >= 0) {
         for (;;) {
-            if (iv < this->cursor.GetTotalCount()) break;
-            iv -= this->cursor.GetTotalCount();
+            if (iv < cursor.GetTotalCount()) break;
+            iv -= cursor.GetTotalCount();
         }
     } else {
         for (;;) {
             if (iv >= 0) break;
-            iv += this->cursor.GetTotalCount();
+            iv += cursor.GetTotalCount();
         }
     }
-    return this->cursor.GetWaypointPtr(iv);
+    return cursor.GetWaypointPtr(iv);
 }
 
 /* Whether segments a-b and c-d cross: 1 with t along a-b and the crossing

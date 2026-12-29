@@ -49,7 +49,7 @@ ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanel
     spr->SetAnimTime(spr->GetLength());
     wmemset(name.buf, 0, 0x21);
     if (HasText(g_itemInfoPanelEntries[kind].name) == 1) {
-        if (sprite->Sample((int)g_itemInfoPanelEntries[kind].name, &pos) == 1) {
+        if (sprite->Sample(g_itemInfoPanelEntries[kind].name, &pos) == 1) {
             name.x = pos.x;
             name.y = pos.y;
         }
@@ -57,7 +57,7 @@ ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanel
     for (int i = 0; i < 3; i++) {
         wmemset(subs[i].buf, 0, 0x21);
         if (HasText(g_itemInfoPanelEntries[kind].text[i]) == 1) {
-            if (sprite->Sample((int)g_itemInfoPanelEntries[kind].text[i], &pos) == 1) {
+            if (sprite->Sample(g_itemInfoPanelEntries[kind].text[i], &pos) == 1) {
                 subs[i].x = pos.x;
                 subs[i].y = pos.y;
             }

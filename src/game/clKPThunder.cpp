@@ -57,20 +57,20 @@ void clKPThunder::Update() {
     int v;
     unsigned char found;
     CourseSpark *s;
-    if (this->thunder == 0) {
+    if (thunder == 0) {
         return;
     }
     for (int i = 0; i < 5; i++) {
-        s = &this->sparks[i];
+        s = &sparks[i];
         if (s->active) {
             if (++s->timer > 0x50) {
                 s->active = 0;
             }
-        } else if (this->cooldown == 0) {
-            v = (int)((float)this->count * g_randTable64[this->randomIndex]);
+        } else if (cooldown == 0) {
+            v = (int)((float)count * g_randTable64[randomIndex]);
             found = 0;
             for (int j = 0; j < 5; j++) {
-                if (this->sparks[j].active && this->sparks[j].index == v) {
+                if (sparks[j].active && sparks[j].index == v) {
                     found = 1;
                 }
             }
@@ -78,17 +78,17 @@ void clKPThunder::Update() {
                 s->active = 1;
                 s->timer = 0;
                 s->index = v;
-                this->cooldown = 5;
-                this->cooldown = (int)(10.0f * g_randTable64[this->randomIndex]);
+                cooldown = 5;
+                cooldown = (int)(10.0f * g_randTable64[randomIndex]);
             }
         }
     }
-    this->randomIndex++;
-    if (this->randomIndex >= 0x40) {
-        this->randomIndex = 0;
+    randomIndex++;
+    if (randomIndex >= 0x40) {
+        randomIndex = 0;
     }
-    if (this->cooldown > 0) {
-        this->cooldown--;
+    if (cooldown > 0) {
+        cooldown--;
     }
 }
 
@@ -111,13 +111,13 @@ inline void clKPThunder::ApplyTransform(HSD_JObj *j) {
     volcano->SetJObjRotationZ(HSD_JObjGetRotationZ(j));
 }
 void clKPThunder::Draw() {
-    if (this->thunder == 0 || this->volcano == 0) {
+    if (thunder == 0 || volcano == 0) {
         return;
     }
     for (int i = 0; i < 5; i++) {
-        CourseSpark *spark = &this->sparks[i];
+        CourseSpark *spark = &sparks[i];
         if (spark->active) {
-            HSD_JObj *j = HSD_JObjGetChild(this->root);
+            HSD_JObj *j = HSD_JObjGetChild(root);
             for (int n = 0; n < spark->index; n++) {
                 j = HSD_JObjGetNext(j);
             }
@@ -125,26 +125,26 @@ void clKPThunder::Draw() {
             HSD_JObjGetTranslation(j, &pos);
             if (Cull_SphereVisible(&pos, 2200.0f)) {
                 for (int k = 0; k < 4; k++) {
-                    HSD_JObjSetFlags(this->joints[k], JOBJ_HIDDEN);
+                    HSD_JObjSetFlags(joints[k], JOBJ_HIDDEN);
                 }
                 unsigned char alphaA, alphaB;
                 HSD_JObj *a, *b;
                 switch (spark->index & 3) {
                 case 0:
-                    a = this->joints[0];
-                    b = this->joints[1];
+                    a = joints[0];
+                    b = joints[1];
                     break;
                 case 1:
-                    a = this->joints[2];
-                    b = this->joints[3];
+                    a = joints[2];
+                    b = joints[3];
                     break;
                 case 2:
-                    a = this->joints[0];
-                    b = this->joints[2];
+                    a = joints[0];
+                    b = joints[2];
                     break;
                 case 3:
-                    a = this->joints[3];
-                    b = this->joints[1];
+                    a = joints[3];
+                    b = joints[1];
                     break;
                 default:
                     a = 0;
@@ -164,11 +164,11 @@ void clKPThunder::Draw() {
                 if (j) {
                     ApplyTransform(j);
                 }
-                this->thunder->RenderJObjTree(7);
+                thunder->RenderJObjTree(7);
                 unsigned char alpha = alphaA > alphaB ? alphaA : alphaB;
                 float opacity = (float)alpha / 255.0f;
-                this->volcano->SetColorAlphaOnly(opacity, 0);
-                this->volcano->RenderJObjTree(7);
+                volcano->SetColorAlphaOnly(opacity, 0);
+                volcano->RenderJObjTree(7);
             }
         }
     }

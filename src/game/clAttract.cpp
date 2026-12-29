@@ -5,7 +5,6 @@
 #include "game/types/operator_new.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/clJobRunner.h"
-struct clSceneInterface;
 
 struct clAttract : clJobRunner {
     clSceneInterface *task;

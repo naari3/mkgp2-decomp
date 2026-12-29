@@ -49,6 +49,24 @@ static HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
     return 0;
 }
 
+inline void clLensFlare::LoadModel(const char *res) {
+    MObjDefaultClass_Override();
+    model = new clNormal3D(res, 0);
+    MObjDefaultClass_Restore();
+    if (model) {
+        model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
+        for (HSD_DObj *dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
+            if (dobjCount < 10) {
+                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
+                dobjs[dobjCount] = dobj;
+                dobjCount++;
+            } else {
+                HSD_DObjSetFlags(dobj, 1);
+            }
+        }
+    }
+}
+
 clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale, float spread) {
     DebugPrintf(" CreateMapEffect : clLensFlare\n");
     model = 0;
@@ -73,21 +91,7 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
     this->scale = scale;
     this->spread = spread;
     SetScreenSize();
-    MObjDefaultClass_Override();
-    model = new clNormal3D(res, 0);
-    MObjDefaultClass_Restore();
-    if (model) {
-        model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
-        for (HSD_DObj *dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
-            if (dobjCount < 10) {
-                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
-                dobjs[dobjCount] = dobj;
-                dobjCount++;
-            } else {
-                HSD_DObjSetFlags(dobj, 1);
-            }
-        }
-    }
+    LoadModel(res);
 }
 
 clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float spread) {
@@ -113,21 +117,7 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
     if (at) {
         HSD_JObjGetTranslation(at, &pos);
         SetScreenSize();
-        MObjDefaultClass_Override();
-        model = new clNormal3D(res, 0);
-        MObjDefaultClass_Restore();
-        if (model) {
-            model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
-            for (HSD_DObj *dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
-                if (dobjCount < 10) {
-                    MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
-                    dobjs[dobjCount] = dobj;
-                    dobjCount++;
-                } else {
-                    HSD_DObjSetFlags(dobj, 1);
-                }
-            }
-        }
+        LoadModel(res);
     }
 }
 

@@ -1,11 +1,12 @@
 /* The onara and the high beam: Item_Tick_Onara, then the HighBeamItem
- * functions (this unit was BombItem.c).
+ * functions.
  *
  * Item_Tick_Onara (0x800FBBD4): the onara (ITEM_ONARA). State 0 waits for the
  * use flag, then lights the kart wave glow, plays its sound at the kart and
  * starts a 10-frame countdown. State 1 spawns the cloud (ITEM_ONARA_HIT,
  * Item_Tick_SmokeCloud) by the kart once it runs out and frees the item. All
  * four item timers tick down every frame. */
+#include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/types/Vec.h"
 #include "game/ItemSpriteInline.h"
@@ -48,14 +49,14 @@ enum HighBeamSubStep {
     HIGHBEAM_FADE = 3
 };
 
-/* Item_Tick_HighBeam (0x800FC854): the high beam (ITEM_HIGH_BEAM,
- * it_b_01_high_beam.dat) in the kart's hand. State 1 keeps it on the hand
- * joint until it is used (flag 1) or discarded (flag 2). Once used, phase 0
- * starts the timer (900 or 600 frames by team) and phase 1 grows it in and
- * spawns the beam (Item_HighBeam_InitOrDestroyBeam), phase 2 ends it when
- * the timer runs out or the kart loses the item flag, and phase 3 fades it
- * out. While thrown it rides in front of the
- * kart, lerped from the hand matrix. State 3 frees the item. */
+/* The high beam (ITEM_HIGH_BEAM, it_b_01_high_beam.dat) in the kart's hand.
+ * State 1 keeps it on the hand joint until it is used (flag 1) or discarded
+ * (flag 2). Once used, phase 0 starts the timer (900 or 600 frames by team)
+ * and phase 1 grows it in and spawns the beam
+ * (Item_HighBeam_InitOrDestroyBeam), phase 2 ends it when the timer runs out
+ * or the kart loses the item flag, and phase 3 fades it out. While thrown it
+ * rides in front of the kart, lerped from the hand matrix. State 3 frees the
+ * item. */
 void Item_Tick_HighBeam(ItemObject *self) {
     Mtx44 m;
     Mtx44 root;
@@ -97,7 +98,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
                 } else {
                     self->common.timers[0] = 600;
                 }
-                SoundMgr_PlaySE_Positional(0x83, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_HIGH_BEAM, self->position, 0);
                 self->subStep++;
             case HIGHBEAM_MOUNT:
                 self->common.u14.tether += 0.1f;
@@ -105,7 +106,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
                     self->common.u14.tether = 1.0f;
                     self->common.child = ItemObject_AllocFromPool(Item_HighBeam_InitOrDestroyBeam);
                     if (self->common.child != 0) {
-                        self->common.child->common.aliased = self->common.aliased;
+                        self->common.child->common.SetAliased(self->common.aliased);
                         self->common.child->common.driver = self->common.driver;
                         self->common.child->common.owner = self->common.owner;
                     }
@@ -190,7 +191,7 @@ void Item_HighBeam_InitOrDestroyBeam(ItemObject *self) {
             for (i = 1; i < 4; i++) {
                 DrawEffect_FreeAndClear(&work->fx[i]);
             }
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
         }
         break;
     }
@@ -200,12 +201,11 @@ static float HighBeam_Scale(ItemObject *self) {
     return 1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor();
 }
 
-/* Item_HighBeam_UpdateBeam: places the high beam's light
- * (ITEM_HIGH_BEAM_HIT). It hits drivers in two growing radii around the beam
- * matrix, then four effects are laid out along the beam's reach: the flash
- * at the centre, a wall splash where a wall cuts the reach short, and two
- * ground shockwave rings, each tilted to the ground and faded with the
- * distance. */
+/* Places the high beam's light (ITEM_HIGH_BEAM_HIT). It hits drivers in two
+ * growing radii around the beam matrix, then four effects are laid out along
+ * the beam's reach: the flash at the centre, a wall splash where a wall cuts
+ * the reach short, and two ground shockwave rings, each tilted to the ground
+ * and faded with the distance. */
 void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     BombWork *w = (BombWork *)self->work;
     float m[4][4];
@@ -237,11 +237,11 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     Vec3_Set(&self->position, 0.0f, 0.0f, 25.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
     self->scale = 10.0f * (1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor());
-    Item_PropagateHitToDriversInRadius(self, w->driver);
+    self->PropagateHitToDriversInRadius(w->driver);
     Vec3_Set(&self->position, 0.0f, 0.0f, 50.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
     self->scale = 15.0f * HighBeam_Scale(self);
-    Item_PropagateHitToDriversInRadius(self, w->driver);
+    self->PropagateHitToDriversInRadius(w->driver);
 
     DrawEffect *e = w->fx[0];
     if (e != 0) {
@@ -284,7 +284,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             if (1.0f < e->slot.alpha) {
                 e->slot.alpha = 1.0f;
             }
-            stretchX = 3.0f * (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.y - Vec3_ToYaw(&nrm))) /
+            stretchX = 3.0f * (Math_FAbs(Angle_Wrap(self->rotation.y - Vec3_ToYaw(&nrm))) /
                          1.570796f) +
                  1.0f;
             Vec3_Subtract_DestFirst(&rel, &center, &e->pos);
@@ -329,7 +329,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                     e->slot.alpha = 1.0f;
                 }
                 stretchZ = 3.0 * ((0.2617993298918009 -
-                             FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - e->rot.x))) /
+                             Math_FAbs(Angle_Wrap(self->rotation.x - e->rot.x))) /
                             0.26179933547973633) +
                      1.0;
                 if (4.0f < stretchZ) {
@@ -382,7 +382,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                         e->slot.alpha = 1.0f;
                     }
                     float stretchZ = 3.0 * ((0.2617993298918009 -
-                                       FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - e->rot.x))) /
+                                       Math_FAbs(Angle_Wrap(self->rotation.x - e->rot.x))) /
                                       0.26179933547973633) +
                                1.0;
                     if (4.0f < stretchZ) {
@@ -421,7 +421,7 @@ void Item_Tick_Onara(ItemObject *self) {
                 glow->work.driver = self->common.driver;
             }
             Mtx44_GetTranslation_RowMajor(&pos, self->common.driver->GetKartRootMtx());
-            SoundMgr_PlaySE_Positional(0xB7, pos, 0);
+            SoundMgr_PlaySE_Positional(SE_ONARA, pos, 0);
             self->common.timers[0] = 10;
             self->state++;
         }
@@ -430,7 +430,7 @@ void Item_Tick_Onara(ItemObject *self) {
         if (self->common.timers[0] == 0) {
             ItemObject *cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT, 0xFF);
             if (cloud != 0) {
-                cloud->common.aliased = self->common.aliased;
+                cloud->common.SetAliased(self->common.aliased);
                 cloud->common.aliasKind = self->common.aliasKind;
                 Mtx_TransposeToMtx44(m, self->common.driver->GetKartRootMtx());
                 Mtx44_TransformVec3(&cloud->position, m, g_onaraCloudOffset);

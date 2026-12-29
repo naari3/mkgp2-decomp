@@ -26,11 +26,10 @@
 /* The kinoko no kona (ITEM_KINOKO_NO_KONA, it_q_03_kinoko_powder.dat):
  * mushroom powder. Held over the kart's item-set effect, then tossed (launch
  * 1; launch 2 drops it) and falling while it spins, steering by
- * Item_HomingScanAndSteer (Item_KinokoNoKona_HeldThrown). Whatever it meets
- * (a kart, an item, a wall, the ground) or its time running out turns it
- * into its powder cloud (ITEM_KINOKO_NO_KONA_HIT) where it is, and it fades;
- * pushed, it circles the pusher; off the course it falls and fades. */
-struct SpriteSlot;
+ * ItemObject::HomingScanAndSteer (Item_KinokoNoKona_HeldThrown). Whatever it
+ * meets (a kart, an item, a wall, the ground) or its time running out turns
+ * it into its powder cloud (ITEM_KINOKO_NO_KONA_HIT) where it is, and it
+ * fades; pushed, it circles the pusher; off the course it falls and fades. */
 
 /* Defined below. */
 static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w);
@@ -110,7 +109,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_HoldOnItemSetHand(self, sub->child, 1, -0.8f, 2.356194f, 1.2f);
+            self->HoldOnItemSetHand(sub->child, 1, -0.8f, 2.356194f, 1.2f);
             g = sub->child;
             if (g != 0) {
                 self->sprite.SetAnim(self->sprite.anim, g->sprite.frame);
@@ -146,10 +145,10 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         self->velocity.y += -0.1f;
-        Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+        self->HomingScanAndSteer(&self->rotation.y, 1);
         self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
-        Item_EaseScale(self, 2.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(2.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -159,7 +158,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, &self->position, 0);
+                self->DispatchHit(0, &self->position, 0);
             }
             Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
             return;
@@ -190,12 +189,12 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, 0, 0)) {
+        if (self->CheckWallCollision(0, 0)) {
             Item_HitOffAndStop(self);
             Item_React(self, ITEM_REACT_WALL);
             return;
         }
-        if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
+        if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
             if (landed) {
                 Item_HitOffAndStop(self);
                 Item_React(self, ITEM_REACT_LANDED);
@@ -223,7 +222,7 @@ static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w) {
     }
     self->velocity.y += -0.1f;
     self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
     if (w->timers[0] == 0) {
         Item_FadeOut(self, 0.05f);
     }
@@ -238,8 +237,7 @@ static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w) 
     case ITEM_STEP_SETUP:
         p = ItemObject_SpawnWithAlias(ITEM_KINOKO_NO_KONA_HIT, 0xFF);
         if (p != 0) {
-            *(unsigned char *)&p->common.aliased =
-                w->aliased; /* stored as a plain byte: the target reloads after it */
+            p->common.SetAliased(w->aliased);
             p->common.aliasKind = w->aliasKind;
             Vec3_Copy(&p->position, &self->position);
             Vec3_Copy(&p->velocity, &self->velocity);

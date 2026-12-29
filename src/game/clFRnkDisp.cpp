@@ -4,6 +4,7 @@
  * clFaceEffect plays that reaction. Built with -inline deferred, so the
  * functions come out in reverse source order: clFRnkDisp::UpdateReaction,
  * the first in .text, is the last function of the file. */
+#include "game/types/Vec2.h"
 #include "game/ItemEffectFlags.h"
 #include "game/types/clFRnkDisp.h"
 #include "game/types/ResCtrl.h"
@@ -12,14 +13,13 @@
 #include "game/KartChoiceOwnerPrivate.h"
 #include "game/CounterPop.h"
 
-extern "C" const float g_faceRankHudPos[2][2] = {
+extern "C" const Vec2 g_faceRankHudPos[2] = {
     {64.399994f, 372.8f},
     {64.399994f, 408.2f}
 };
 /* Where the face moves while a reaction plays; the head of the
  * unit's .sdata2 pool (8 bytes, so a named object there, before the code's
  * literals). */
-#include "game/types/Vec2.h"
 extern "C" const Vec2 g_faceRankCenterPos = { 320.0f, 100.0f };
 
 clFaceRank::clFaceRank(KartDriver *render_, int layer_)
@@ -193,8 +193,8 @@ void clFRnkDisp::Update() {
     case PHASE_SLIDE_OUT: {
         this->faceRank->HideFaceRank();
         phase = PHASE_HIDDEN;
-        this->x = g_faceRankHudPos[hudRow][0];
-        this->y = g_faceRankHudPos[hudRow][1];
+        this->x = g_faceRankHudPos[hudRow].x;
+        this->y = g_faceRankHudPos[hudRow].y;
         selected = 0;
         state = STATE_IDLE;
         break;
@@ -214,8 +214,8 @@ void clFRnkDisp::Update() {
     }
     float value = slide->Value();
     float x;
-    float y = g_faceRankHudPos[hudRow][1];
-    x = g_faceRankHudPos[hudRow][0] - value;
+    float y = g_faceRankHudPos[hudRow].y;
+    x = g_faceRankHudPos[hudRow].x - value;
     UpdateReaction();
     if (state != STATE_IDLE) {
         value = slide->Value();
@@ -310,8 +310,8 @@ void clFRnkDisp::UpdateReaction() {
     case STATE_IDLE:
         if (changed) {
             selected = reaction;
-            x = g_faceRankHudPos[hudRow][0];
-            y = g_faceRankHudPos[hudRow][1];
+            x = g_faceRankHudPos[hudRow].x;
+            y = g_faceRankHudPos[hudRow].y;
             vx = 0.2f * (g_faceRankCenterPos.x - x);
             vy = 0.2f * (g_faceRankCenterPos.y - y);
             state = STATE_MOVE_IN;
@@ -335,8 +335,8 @@ void clFRnkDisp::UpdateReaction() {
             faceEffect->Request(selected);
         }
         if (faceEffect->IsIdle() == 1) {
-            vx = 0.2f * (g_faceRankHudPos[hudRow][0] - x);
-            vy = 0.2f * (g_faceRankHudPos[hudRow][1] - y);
+            vx = 0.2f * (g_faceRankHudPos[hudRow].x - x);
+            vy = 0.2f * (g_faceRankHudPos[hudRow].y - y);
             state = STATE_MOVE_BACK;
         }
         break;
@@ -350,17 +350,17 @@ void clFRnkDisp::UpdateReaction() {
             vy *= 0.9f;
             x += vx;
             y += vy;
-            if (x <= g_faceRankHudPos[hudRow][0]) {
-                x = g_faceRankHudPos[hudRow][0];
-                y = g_faceRankHudPos[hudRow][1];
+            if (x <= g_faceRankHudPos[hudRow].x) {
+                x = g_faceRankHudPos[hudRow].x;
+                y = g_faceRankHudPos[hudRow].y;
                 state = STATE_RESET;
                 faceEffect->FadeOut();
             }
         }
         break;
     case STATE_RESET:
-        x = g_faceRankHudPos[hudRow][0];
-        y = g_faceRankHudPos[hudRow][1];
+        x = g_faceRankHudPos[hudRow].x;
+        y = g_faceRankHudPos[hudRow].y;
         state = STATE_IDLE;
         selected = 0;
         break;

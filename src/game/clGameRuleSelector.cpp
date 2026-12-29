@@ -12,7 +12,6 @@
 
 #include "game/InputMgr.h"
 #include "game/types/clJobRunner.h"
-struct InputManager;
 
 struct clGameRuleSelector : clJobRunner {
     int cursor;

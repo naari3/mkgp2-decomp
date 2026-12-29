@@ -4,8 +4,8 @@
  * One original TU, 0x80052F20..0x80056150, merged from 21 units
  * (docs/notes/rtti_classes.md, "nsCarBodyDamage").
  *
- * GC/2.6 (the game's compiler), code generated as it is read: the definitions are in address
- * order. The compiler emits the base lists, the six vtables, the RTTI
+ * GC/2.6 (the game's compiler), code generated as it is read: the
+ * definitions are in address order. The compiler emits the base lists, the six vtables, the RTTI
  * records and names in the target's order: each derived class is queued
  * at its destructor (the key function), the base, whose destructor is
  * inline, when ~clDamage first names its table, and the queue is emitted
@@ -16,8 +16,7 @@
  * .rodata 0x802EDB20); the two Work copies come out behind their Tick.
  * The arming helpers that set a damage action up from outside (BossGrab,
  * the TryArm* functions, TornadoLift as CarDamageActions members;
- * clFlyDamage::Start and clDamage::Start)
- * take the action objects directly.
+ * clFlyDamage::Start and clDamage::Start) take the action objects directly.
  *
  * -sym on: the four weak auto_ptr destructors are the .text of
  * <memory>, so they land behind the Tick functions. */
@@ -37,7 +36,6 @@
 #include "game/car.h"
 #include "game/clPlaneHitManager.h"
 #include "game/types/math_fns.h"
-class clPlaneHitManager;
 
 /* A 4x4 matrix, read as rows (m) or as one array (v). */
 typedef Matrix44 FxMatrix;
@@ -331,7 +329,7 @@ nsCarBodyDamage::clDamage::~clDamage() {}
 /* 0x80054660 */
 CarDamageActions::~CarDamageActions() {}
 
-/* 0x8005453C: reset the impact effect state. */
+/* Reset the impact effect state. */
 void nsCarBodyDamage::clDamage::Init() {
     vel.Set(0.0f, 0.0f, 0.0f);
     start.Identity();
@@ -392,13 +390,13 @@ void nsCarBodyDamage::clDamage::Start(const Vec3c*velocity, const FxMatrix*pose,
     vel.Scale(60.0f);
 }
 
-/* 0x80053E8C: arm the impact action if none is running. */
+/* Arm the impact action if none is running. */
 int CarDamageActions::TryArmImpact(Vec3c *velocity, Matrix44 *pose, int timer) {
-    if (this->active != 0) {
+    if (active != 0) {
         return 0;
     }
-    this->active = this->impact.get();
-    this->impact->Start(velocity, pose, timer);
+    active = impact.get();
+    impact->Start(velocity, pose, timer);
     return 1;
 }
 
@@ -411,10 +409,10 @@ void nsCarBodyDamage::clSlipDamage::Init() {
 
 /* Built with GC/2.6 (constant load scheduling). */
 int CarDamageActions::TryArmSlip(const Vec3c *velocity, int timer, float value, float step) {
-    if (this->active != 0) {
+    if (active != 0) {
         return 0;
     }
-    this->active = this->slip.get();
+    active = this->slip.get();
     nsCarBodyDamage::clSlipDamage *slip = this->slip.get();
     slip->Init();
     slip->vel = *velocity;
@@ -425,8 +423,8 @@ int CarDamageActions::TryArmSlip(const Vec3c *velocity, int timer, float value, 
     return 1;
 }
 
-/* 0x80053C70: reset the tornado lift and let the car fall (fall speed
- * limit 35, physics on). */
+/* Reset the tornado lift and let the car fall (fall speed limit 35, physics
+ * on). */
 void nsCarBodyDamage::clTornadoDamage::Init() {
     base.Set(0.0f, 0.0f, 0.0f);
     axis.Set(0.0f, 0.0f, 0.0f);
@@ -437,17 +435,17 @@ void nsCarBodyDamage::clTornadoDamage::Init() {
     owner->kart->physicsOn = 1;
 }
 
-/* CarDamageActions::TornadoLift @ 0x80053AE0: arm the tornado lift effect from a
+/* Arm the tornado lift effect from a
  * pose matrix, seeding both the start and current matrices.
  *
  * Built with GC/2.6: with a const pose, the compiler keeps pose[8..15]
  * in registers across both matrix copies as in the target. */
 int CarDamageActions::TornadoLift(const Matrix44 *pose) {
-    if (this->active != 0) {
+    if (active != 0) {
         return 0;
     }
-    this->active = this->tornado.get();
-    nsCarBodyDamage::clTornadoDamage *st = this->tornado.get();
+    active = tornado.get();
+    nsCarBodyDamage::clTornadoDamage *st = tornado.get();
     st->Init();
     st->count = 0;
     st->axis.Set(0.0f, 10.0f, 0.0f);
@@ -459,7 +457,7 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     return 1;
 }
 
-/* 0x8005399C: reset the fly (explosion tumble) effect state. */
+/* Reset the fly (explosion tumble) effect state. */
 void nsCarBodyDamage::clFlyDamage::Init() {
     vel.Set(0.0f, 0.0f, 0.0f);
     start.Identity();
@@ -503,17 +501,17 @@ void nsCarBodyDamage::clFlyDamage::Start(const Vec3c*position, const Vec3c*veloc
     rot.SetRotation(q);
 }
 
-/* 0x80053290: arm the fly action with the explosion tumble if none is running. */
+/* Arm the fly action with the explosion tumble if none is running. */
 int CarDamageActions::TryArmFly(Vec3c *position, Vec3c *velocity, Matrix44 *pose) {
-    if (this->active != 0) {
+    if (active != 0) {
         return 0;
     }
-    this->active = this->fly.get();
-    this->fly->Start(position, velocity, pose);
+    active = fly.get();
+    fly->Start(position, velocity, pose);
     return 1;
 }
 
-/* 0x80053168: reset the keyframe buffers and arm the owner's car. */
+/* Reset the keyframe buffers and arm the owner's car. */
 void nsCarBodyDamage::clTractorBeamDamage::Init() {
     pos.Set(0.0f, 0.0f, 0.0f);
     start.Identity();
@@ -527,11 +525,11 @@ void nsCarBodyDamage::clTractorBeamDamage::Init() {
 
 /* Boss grab item effect: copies the pose into the grab state. */
 int CarDamageActions::BossGrab(const Matrix44 *pose, const ItemObject *item, int duration) {
-    if (this->active != 0) {
+    if (active != 0) {
         return 0;
     }
-    this->active = this->tractorBeam.get();
-    nsCarBodyDamage::clTractorBeamDamage *spin = this->tractorBeam.get();
+    active = tractorBeam.get();
+    nsCarBodyDamage::clTractorBeamDamage *spin = tractorBeam.get();
     spin->Init();
     spin->count = 0;
     spin->t = 0.0f;
@@ -547,18 +545,18 @@ int CarDamageActions::BossGrab(const Matrix44 *pose, const ItemObject *item, int
 
 /* No exception table entry in the binary for this one. */
 unsigned char CarDamageActions::IsActive() {
-    return this->active != 0;
+    return active != 0;
 }
 
 /* 0x80052F20..0x80052FB0 (was ItemStateGuard.cpp): the item state's hold on
  * the running damage action, dropped once its Tick reports it over. */
 unsigned char CarDamageActions::PruneIfDeadAndReport() {
-    if (this->active == 0) {
+    if (active == 0) {
         return 0;
     }
-    if (!this->active->Tick()) {
-        this->active->Init();
-        this->active = 0;
+    if (!active->Tick()) {
+        active->Init();
+        active = 0;
         return 0;
     }
     return 1;

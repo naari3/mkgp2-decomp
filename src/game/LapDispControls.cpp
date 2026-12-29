@@ -1,4 +1,5 @@
 /* clLapDisp, the race HUD's lap counter (current lap / total laps). */
+#include "game/types/Vec2.h"
 #include "game/LapDispControls.h"
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
@@ -7,8 +8,8 @@
 #include "game/GameIds.h"
 #include "game/clGame.h"
 
-static const float sLapDispBasePos[3][2] = {{530.0f,145.0f},{530.0f,145.0f},{530.0f,145.0f}};
-static const float sLapDispSpriteOffsets[3][2] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};
+static const Vec2 sLapDispBasePos[3] = {{530.0f,145.0f},{530.0f,145.0f},{530.0f,145.0f}};
+static const Vec2 sLapDispSpriteOffsets[3] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};
 clLapDisp::clLapDisp(int mode_, int layer_)
     : layer(layer_), state(STATE_WAIT), gameMode(mode_), slide(new clFloatCounter),
       scale(new clFloatCounter), currentLap(0), minLap(1) {
@@ -126,8 +127,8 @@ void clLapDisp::Update() {
         float offset = slide->Value();
         float scale = this->scale->Value();
         for (int i = 0; i < 3; i++) {
-            SpriteHandle_SetPos(sprites[i], sLapDispBasePos[gameMode][0] + sLapDispSpriteOffsets[i][0] - offset,
-                                sLapDispBasePos[gameMode][1] + sLapDispSpriteOffsets[i][1]);
+            SpriteHandle_SetPos(sprites[i], sLapDispBasePos[gameMode].x + sLapDispSpriteOffsets[i].x - offset,
+                                sLapDispBasePos[gameMode].y + sLapDispSpriteOffsets[i].y);
             SpriteHandle_SetScale(sprites[i], scale, scale);
         }
     }

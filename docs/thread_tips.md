@@ -8149,7 +8149,7 @@ o->fx = 0;` (13, 5 files).
 - An inline that contains calls is as safe to try as one with only
   stores: the calls stay calls, nothing else moves.
 - `Item_Dispose(item)` (game/ItemDispose.h) is
-  `ItemObject_DecrementCategoryBudget(item);
+  `item->DecrementCategoryBudget();
   SpriteSlot_Container_Free(item);`, what each item tick does in
   ITEM_STATE_DONE: 66 of 67 places take it (one in BananaTriple.c
   differs). The header declares the two functions itself, with the owner
@@ -12045,6 +12045,40 @@ inline as clFlow.cpp does (scale 1, rotation and alpha 0). On 12-28 this
 replaced clFlowTaPlease's C8ParamSprite (kept on 12-03 for its two-argument
 constructor) and resultscene's ResultParamsSprite with the dol unchanged.
 
+## Free functions to members with to_member.py (lane 1, 12-29)
+
+- `python3 -I tools/helpers/to_member.py [--write] OLD=Class::New ...` (or
+  `--file pairs.tsv`) rewrites the definition (the first parameter becomes
+  `this`, `this->x` loses `this->` unless a parameter or local is called
+  `x`), drops the free prototypes and every `OLD(a, ...)` call becomes
+  `a->New(...)`. It adds the declaration to the class under a "Members
+  from free functions" line. Then do a clean build, take the mangled names
+  from nm for symbols.txt, and check the patch dry-runs.
+- 12-29: 46 functions in Item, KartItem, DrawEffect*, ItemObjectManager
+  (docs/notes/item_member_renames.tsv, effect_member_renames.tsv) moved
+  with main.dol unchanged, static helpers and `static inline` ones
+  included. A header whose inline now calls `kart->X()` needs the class
+  header instead of a forward declaration (DrawEffectSlotInline.h,
+  ItemSpriteInline.h).
+- Left free from lane 2's census: functions that walk a whole array
+  (DrawEffectPool UpdateSlots, PCBCheck's four-slot loops, RaceContext's
+  Slot_InitItem), clDrawMan_EndFrame_NoOp, CardRw_IsOn, and the asm-held
+  clNormal3D RequestJoints/AnimateJoints and Car_ScaleSpeed.
+
+- `python3 -I tools/helpers/drop_this.py [--write] files`: in member
+  definitions, `this->x` becomes `x` unless the function also names a
+  bare `x` (parameter, local, global, call). 12-29 (lane 1): about 4900
+  in 66 files, main.dol and patch dry-runs unchanged.
+
+- `tools/helpers/hoist_includes.py [--early] [--write] files` moves header
+  includes left between functions (with --early: between data and
+  declarations too) up to the include block; `.inc` pieces and includes
+  inside `extern "C" {` or `#if` stay. 12-29 (lane 1): RankLog, main and
+  three more change their image that way, the CGameCoin.hpp users need it
+  where it is, clGameSingle's host build needs its order (a later `_`).
+- `tools/helpers/rewrap_comment.py FILE:LINE ...` refills a prose comment
+  after its opening was cut (e.g. a "Name (0xADDR): " prefix removed).
+
 ## Free functions left as they are, and why (lane 2, 12-23)
 
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
@@ -15696,6 +15730,27 @@ at a time and then all together. What is left as a private helper:
   `(BackupData *)&g_backupData` were there to keep a value in a register of its
   own; `const int cup = g_cupId;` and `BackupData *const calibration =
   &g_backupData;` do the same and say so.
+  The same holds for a pointer that was made untyped so that converting it
+  gives a copy (12-29: `void *db`, `static CupIndexAt(const void *cup)`,
+  `TexMgr_Apply(void *)`): write `T *const p = ..;`, or make the parameter of
+  an inlined function const itself (`T *const p`). For a function of its own
+  the const parameter is not enough, the copy has to be a local.
+- **A cast to `unsigned char` for one store is a setter.** `*(unsigned char
+  *)&o->common.aliased = w->aliased;` (seven items) is
+  `o->common.SetAliased(w->aliased)` with an `unsigned char` parameter on a
+  signed char member; the parameter's type gives the store without `extsb`.
+- **`x = 0; x = 1;` in the target is `x = 0; x++;`.** The compiler drops the
+  first of two plain stores, but not one that a `++` reads back and folds.
+  clEzTop had a volatile declaration of g_raceCounter for this, and with it
+  its own copy of clGame.h.
+- **`p = new T; if (p) { p->a = ..; }` is a constructor,** and
+  `T *self = g; if (self) { if (self->sprite) delete self->sprite; delete
+  self; }` a destructor (ItemDisplay, RumbleState, CardCreateState). In the
+  shadow boxes (BBox::Insert) a constructor changes what is inlined.
+- Finding such casts: take each cast out and compile. "Does not compile" is a
+  real conversion, "same object" is one too many, "compiles but differs" is a
+  hand form worth a look (about 110 in src/game on 12-29, half of them int
+  conversions that belong there).
 - **Locals declared where they get their first value.** `KartMovement *mv; ...
   mv = movement.get();` and `int i; for (i = 0; ...)` came from the time when
   each function was matched as C. `tools/helpers/source_sweep.py decl` moves the
@@ -15705,6 +15760,40 @@ at a time and then all together. What is left as a private helper:
 - The same script has more modes (12-29): `compound` (`a = b + a;` is
   `a += b;`, 59 of 109 places), `struct`, `get`, `once` (one-use temporaries)
   and `alias`. Its docstring says which results have to be read.
+- **A block written out in several places is usually one inline function**
+  (12-29: 50 of about 75 tried blocks; `tools/helpers/repeated_code.py`
+  lists leads). When the object is compared, the
+  helper's own copy is an extra function that the linker drops, so compare
+  function by function, not the size of .text. What decides:
+  - parameter types: `bool`/`unsigned char on` matched for a byte setting, `int`
+    gave 5 words (a `cmpwi` for the `clrlwi.`);
+  - **reference parameters**: where a value parameter gives 44 to 96 words of
+    register differences, `HSD_JObj *&tire`, `float &speed`, `int &cup` or
+    `Vec &position` often matches, and so does a member function that reads the
+    member itself (clCSKartModel::PlaceTire, clEnemyRunInterface's PushAlong,
+    CreditMgr's ResolveSlot, clCSPartsChallenge's SetTexts). Try the member
+    first, then references, then values;
+  - an argument that is itself a call is evaluated before the helper's own
+    calls: KartDriver::BlendRoots(driver->GetRootJObj()) matches in some places
+    and ApplyPose(), which reads both roots itself, in the others;
+  - look for a function that exists already: MathLib's direction set-up is
+    Vec3_Set, its sines are LUT_Sin12Bit;
+  - what the helper returns: `cells[grid->Index(row, col)]` matched, a
+    `Cell(row, col)` returning the address gave 3 to 9 words;
+  - a helper that calls seven functions passes the size limit and stays a call
+    (Draw2D's time digits), and a function that gets much shorter through the
+    helper may itself be inlined into its callers (SpriteAnimData_Load);
+  - `{0.0f, 0.0f, 0.0f}` initialisers do not share: each written one has its
+    own .rodata template, so the target's count says how often it was written
+    (clScreenEffect, clEnemyRunInterface::GroundedMovement).
+  - same length but two registers swapped (20 to 35 words): change the order in
+    which the helper declares its locals. ItemEffectLane::ApplyEffects became
+    one function for both callers once `steer` and `scale` were declared before
+    the `effect` pointer they are read through (8 of 24 orders match);
+  - a routine that is in the image and also expanded in functions above it is
+    an inline function plus a one-line function that calls it (clGame's
+    ApplyCourse and SetCourseParams): an `inline` that is declared first and
+    defined after its callers is still expanded, a plain one is not.
 - **`goto fail` stays.** A constructor that jumps to a shared clean-up tail
   (clRipple, clSea, CoinSystem, ClStream) is not an inlined `if (!Init(..))
   { free; }`: MWCC keeps the result of an inlined function with several

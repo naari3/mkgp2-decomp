@@ -22,11 +22,11 @@ KartBoost::KartBoost(KartMovement *kart, KartVisual *body, clPlayCamera *camera,
 KartBoost::~KartBoost() {}
 
 unsigned char KartBoost::IsActive() {
-    return this->level != 0;
+    return level != 0;
 }
 
 unsigned int KartBoost::GetLevel() {
-    return this->level;
+    return level;
 }
 
 inline void KartMovement::SetLevel(int level, float minTimer) {
@@ -45,14 +45,14 @@ void KartBoost::Apply(int level, float duration) {
     if (level != 0) {
         this->level = level;
         this->duration = duration;
-        this->elapsed = 0.0f;
-        this->kart->response = 0.6f;
-        this->kart->SetLevel(this->level, 0.0f);
-        this->body->SetDashFx(1);
-        this->camera->BeginBoostScale();
-        if (this->isPlayer == 1) {
+        elapsed = 0.0f;
+        kart->response = 0.6f;
+        kart->SetLevel(this->level, 0.0f);
+        body->SetDashFx(1);
+        camera->BeginBoostScale();
+        if (isPlayer == 1) {
             teSingleton<clScreenEffect>::GetInstance()->Start(0.25f, SCREENFX_SHAKE);
-            this->camera->SetHeightOffset(-3.0f);
+            camera->SetHeightOffset(-3.0f);
         }
     }
 }
@@ -65,25 +65,25 @@ unsigned char KartBoost::CheckDriftShake(float driftTime) {
  * ends the boost: speed class 0 (the speed curve kept from going below 0),
  * the dash effect off and the camera's zoom faded out. */
 void KartBoost::Tick() {
-    if ((this->level != 0) && (this->elapsed < this->duration)) {
+    if ((level != 0) && (elapsed < duration)) {
         float limit = 8.0f / 60.0f;
-        this->elapsed += 1.0f / 60.0f;
-        if (this->elapsed <= limit) {
-            this->camera->SetHeightOffset(-3.0f * ((limit - this->elapsed) / limit));
+        elapsed += 1.0f / 60.0f;
+        if (elapsed <= limit) {
+            camera->SetHeightOffset(-3.0f * ((limit - elapsed) / limit));
         }
-        if (this->elapsed >= this->duration) {
-            this->camera->SetHeightOffset(0.0f);
+        if (elapsed >= duration) {
+            camera->SetHeightOffset(0.0f);
             Clear();
 
-            KartMovement *owner = this->kart;
+            KartMovement *owner = kart;
             if (owner->speedCurve.numSpeedCurves > 0) {
                 if (owner->speedCurve.progress < 0.0f) {
                     owner->speedCurve.progress = 0.0f;
                 }
                 owner->speedCurve.speedClass = 0;
             }
-            this->body->SetDashFx(0);
-            this->camera->BeginFadeCleanup();
+            body->SetDashFx(0);
+            camera->BeginFadeCleanup();
         }
     }
 }

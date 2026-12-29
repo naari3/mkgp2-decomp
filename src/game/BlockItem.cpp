@@ -1,8 +1,9 @@
 /* The L and M blocks (ITEM_BLOCK_L / ITEM_BLOCK_M, it_l_03_l_block.dat and
  * it_l_03_m_block.dat), 0x800F2D60..0x800F38F8: held in the hand, thrown
  * ahead, they home on a kart and bounce off walls; a kart or item hit breaks
- * them into pieces (Item_ShellPile_Spawn); at the end of their time they fade out,
- * and one that drops off the course falls on while it fades. */
+ * them into pieces (Item_ShellPile_Spawn); at the end of their time they fade
+ * out, and one that drops off the course falls on while it fades. */
+#include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
@@ -30,7 +31,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/ShellPile.h"
-struct KartDriver;
 
 /* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
 
@@ -78,10 +78,10 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
             BlockItem_Shatter(item, context);
             break;
         case ITEM_REACT_FELL:
-            TickExpiry(item, context, (signed char)item->mode);
+            TickExpiry(item, context, item->mode);
             break;
         case ITEM_REACT_TIMEOUT:
-            TickExpiry(item, context, (signed char)item->mode);
+            TickExpiry(item, context, item->mode);
             break;
         }
         break;
@@ -153,9 +153,9 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             context->timers[0] = 900;
             context->timers[1] = 0;
             ++item->subStep;
-            ItemHitRegistry_AddEntry(item);
+            item->AddHitEntry();
         case ITEM_TOSS_FLY:
-            Item_HomingScanAndSteer(item, &item->rotation.y, 1);
+            item->HomingScanAndSteer(&item->rotation.y, 1);
             break;
         case ITEM_TOSS_LANDED:
             break;
@@ -168,8 +168,8 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             JointByName_GetWorldPosition(&jointPosition, &item->sprite, "item_m_center_joint");
         }
         item->velocity.y += -0.1f;
-        Item_EaseScale(item, 3.0f);
-        int collision = ItemCollision_Check(item);
+        item->EaseScale(3.0f);
+        int collision = item->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
@@ -191,7 +191,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
                 break;
             } else {
                 if (collision == ITEMCOLL_HIT) {
-                    ItemHit_Dispatch(item, 0, 0, 0);
+                    item->DispatchHit(0, 0, 0);
                 }
                 Item_HitOffKeepTarget(item, &context->target);
                 Item_React(item, ITEM_REACT_HIT_KART);
@@ -214,14 +214,14 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             Item_React(item, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (Item_CheckWallCollision(item, &wallNormal, 0)) {
+        if (item->CheckWallCollision(&wallNormal, 0)) {
             Item_BounceOffWall(0.2f, 0.0f, item, wallNormal, 0xAA, 3);
         }
-        if (Item_AdvanceFallingDrop(item, 0.0f, &landed, &groundHeight)) {
+        if (item->AdvanceFallingDrop(0.0f, &landed, &groundHeight)) {
             if (landed) {
                 if (item->subStep == ITEM_TOSS_FLY) {
                     DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, 3);
-                    SoundMgr_PlaySE_Positional(0xAA, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_ITEM_LAND, item->position, 0);
                     item->subStep = ITEM_TOSS_LANDED;
                 }
                 Item_Stop(item);
@@ -234,7 +234,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             Item_HitOffAndReact(item, ITEM_REACT_FELL);
             return;
         }
-        if (ItemHitRegistry_RemoveEntry(item, context->timers[0], 0)) {
+        if (item->RemoveHitEntry(context->timers[0], 0)) {
             Item_HitOff(item);
             Item_Dispose(item);
         }
@@ -276,7 +276,7 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
             return;
         }
     }
-    Item_EaseScale(item, 3.0f);
+    item->EaseScale(3.0f);
     if (item->mode == ITEM_REACT_FELL) {
         ApplyGravityAndTurn(item, 0.087266445f);
     }

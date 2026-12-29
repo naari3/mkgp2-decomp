@@ -1,3 +1,5 @@
+#include "game/types/Sci2Card.h"
+#include "libc/string.h"
 /*
  * Sci2Card: Triforce SCI2 (RS232C port #2) card reader link,
  * 0x8007660C..0x80077E24: the constructor, the packet builder, the
@@ -12,9 +14,6 @@
 extern "C" {
 #include "game/CardTrack.h"
 }
-
-#include "game/types/Sci2Card.h"
-#include "libc/string.h"
 
 /* The singleton pointer opens this file's .sdata2, although the two functions
  * below write it: a mutable member of a const object. ASSUMED: the struct
@@ -50,7 +49,8 @@ void Sci2Card::ResetRetryCount()
     m_retry = 8;
 }
 
-/* status 2 '0' (no error) and status 3 neither '2' (no card) nor '5' (card empty) */
+/* status 2 '0' (no error) and status 3 neither '2' (no card) nor '5' (card
+ * empty) */
 unsigned char Sci2Card::IsReplyOk()
 {
     if (m_retry < 0) {
@@ -62,7 +62,8 @@ unsigned char Sci2Card::IsReplyOk()
     return 0;
 }
 
-/* status 2 '0', status 3 '2': the command needs a card and there is none (CARDRW_NO_CARD) */
+/* status 2 '0', status 3 '2': the command needs a card and there is none
+ * (CARDRW_NO_CARD) */
 unsigned char Sci2Card::IsReplyNoCard()
 {
     if (m_status[1] == 0x30 && m_status[2] == 0x32) {
@@ -370,8 +371,8 @@ unsigned char Sci2Card::SendCmdCancel()
     return 0;
 }
 
-/* 0x80076BBC: the link state machine. Sends the pending frame and ENQ,
- * waits for the card reader, then receives and verifies its reply. */
+/* The link state machine. Sends the pending frame and ENQ, waits for the card
+ * reader, then receives and verifies its reply. */
 void Sci2Card::Tick()
 {
     unsigned char c;

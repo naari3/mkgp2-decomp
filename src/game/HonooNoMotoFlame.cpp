@@ -47,8 +47,8 @@ void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
         Mtx44_TransformVec3(&self->position, w->mtx, self->position);
         Mtx44_GetTranslation_ColMajor(&w->anchor, w->mtx);
         Mtx_TransposeFromMtx44(m34, w->mtx);
-        Effect_FlameTip_FollowItem(w->fx, m34);
-        Item_PropagateHitToDriversInRadius(self, w->driver);
+        w->fx->FlameTip_FollowItem(m34);
+        self->PropagateHitToDriversInRadius(w->driver);
         if (w->launch) {
             w->timers[0] = 0;
         }
@@ -59,7 +59,7 @@ void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
     }
     case ITEM_STATE_DONE:
         DrawEffect_FreeAndClear(&w->fx);
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     DrawEffect_TickTimers(w->timers);
