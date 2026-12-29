@@ -5,6 +5,14 @@ straight over the bytes it reads from disc, so every multi-byte field of
 those structs has to be swapped once, after the read and before the game
 looks inside. Two headers carry this; both leave the MWCC objects unchanged.
 
+Note (2026-12-29): the hooks are no longer in this repository. They live
+in naari3/mkgp2-pc (`port/compat/include/game/types/port_hooks.h` and the
+patches in `port/patches/`). The site file names below are those of
+November; many of those units have since been joined into others or
+renamed (`docs/notes/function_renames.md`, and `python3 -I
+tools/dead_refs.py docs/notes/byte_order.md` lists the names that no longer
+exist).
+
 ## The load hook
 
 `include/game/types/port_hooks.h`
