@@ -71,7 +71,8 @@ void OverlayText(int layer, int x, int y, const char *fmt, ...) {
 }
 
 /* DebugPrintf for one display channel: only while that channel's display
- * mode and the debug display option are on (formats into g_debugTextBuffer). */
+ * mode and the debug display option are on (formatted into
+ * g_debugTextBuffer). */
 void DebugTextOutput(int channel, const char *fmt, ...) {
     va_list args;
 

@@ -1,7 +1,8 @@
 /* clMenu: the debug sequence menu ("SeqMenu"), the flow dispatcher's
- * fallback runner. It lists the flow table's visible rows; buttons 0x40 and
- * 0x80 / 0x800 move the cursor, 0x401 picks the row, whose index Update
- * returns. -inline deferred: definitions in reverse target order. */
+ * fallback runner. It lists the flow table's visible rows; INPUT_UP and
+ * INPUT_DOWN or INPUT_SERVICE move the cursor, INPUT_DECIDE or INPUT_CANCEL
+ * picks the row, whose index Update returns. Built with -inline deferred:
+ * the definitions are in reverse address order. */
 #include "game/InputButtons.h"
 #include "game/types/clMenu.h"
 
@@ -35,7 +36,7 @@ clMenu::clMenu(MenuEntry *menuEntries) {
 clMenu::~clMenu() {}
 
 /* Blinks the cursor and moves it over the visible rows (wrapping); returns
- * the cursor row when one is picked, else -2. */
+ * the cursor row when one is picked, else FLOWJUMP_STAY. */
 int clMenu::Update() {
     unsigned char decide;
 
