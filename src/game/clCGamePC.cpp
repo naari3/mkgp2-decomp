@@ -104,10 +104,8 @@ struct BiribiriObstacleDesc {
 };
 
 /* --- .rodata of this scene (0x80357B00..0x803580F8) --- */
-/* Table at the start of this scene's .rodata (0x80357B00); no code reference. */
 
-/* Model archives (referenced from the scene's .data table). */
-/* Model archive table (the scene's .data). */
+/* The obstacles' model archives (the table is .data). */
 extern const char *g_biribiriObjFiles[7] = {
     "obj_red.dat", "obj_blue.dat", "obj_yellow.dat", "obj_pink.dat", "obj_purple.dat", "obj_UFO.dat", "packland_biribiri.dat",
 };

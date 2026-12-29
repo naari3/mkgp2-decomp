@@ -4,8 +4,8 @@
  * One original TU, 0x80052F20..0x80056150, merged from 21 units
  * (docs/notes/rtti_classes.md, "nsCarBodyDamage").
  *
- * GC/2.6 (the game's compiler), code generated as it is read: the definitions are in address
- * order. The compiler emits the base lists, the six vtables, the RTTI
+ * GC/2.6 (the game's compiler), code generated as it is read: the
+ * definitions are in address order. The compiler emits the base lists, the six vtables, the RTTI
  * records and names in the target's order: each derived class is queued
  * at its destructor (the key function), the base, whose destructor is
  * inline, when ~clDamage first names its table, and the queue is emitted
@@ -16,8 +16,7 @@
  * .rodata 0x802EDB20); the two Work copies come out behind their Tick.
  * The arming helpers that set a damage action up from outside (BossGrab,
  * the TryArm* functions, TornadoLift as CarDamageActions members;
- * clFlyDamage::Start and clDamage::Start)
- * take the action objects directly.
+ * clFlyDamage::Start and clDamage::Start) take the action objects directly.
  *
  * -sym on: the four weak auto_ptr destructors are the .text of
  * <memory>, so they land behind the Tick functions. */
