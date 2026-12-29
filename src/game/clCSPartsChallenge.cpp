@@ -327,6 +327,12 @@ void clCSPartsChallenge::DrawTitle(float fade) {
     }
 }
 
+static inline void SetTexts(TextManager &line0, TextManager &line1, TextManager &line2, int &cup) {
+    line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+    line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
+    line2.SetTexture(Course_GetChallengeText(cup, 2, -1));
+}
+
 /* The cup's challenge card and its rule lines (the time limit or the count
  * filled in where the challenge has one). */
 void clCSPartsChallenge::DrawCaption(float fade) {
@@ -355,9 +361,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
         line1.advance = -4.0f;
         line2.advance = -2.0f;
     } else if (IsCardPlayAvailable() == 1) {
-        line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-        line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
-        line2.SetTexture(Course_GetChallengeText(cup, 2, -1));
+        SetTexts(line0, line1, line2, cup);
         line0.SetPos(335.0f, 330.0f);
         line1.SetPos(335.0f, 355.0f);
         line2.SetPos(335.0f, 380.0f);
@@ -413,9 +417,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
         }
         case CUP_KP:
         case CUP_RB:
-            line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-            line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
-            line2.SetTexture(Course_GetChallengeText(cup, 2, -1));
+            SetTexts(line0, line1, line2, cup);
             break;
         }
         line0.SetPos(335.0f, 330.0f);
