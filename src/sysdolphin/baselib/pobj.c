@@ -1,4 +1,3 @@
-#include "mkgp2_names.h"
 #include "pobj.h"
 
 #include <math.h> // IWYU pragma: keep

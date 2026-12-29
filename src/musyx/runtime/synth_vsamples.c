@@ -6,7 +6,6 @@
 #include "musyx/aramdma.h"
 #include "musyx/macros.h"
 #include "musyx/seq.h"
-#include "musyx/snd.h"
 #include "musyx/synthdata.h"
 #include "musyx/version.h"
 #include "musyx/voice.h"

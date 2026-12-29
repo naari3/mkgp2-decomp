@@ -11,9 +11,7 @@
 #include "game/RaceSound.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
-#include "game/sprite/Sprite.h"
 #include "game/types/pcb_link.h"
-#include "game/types/bitfields.h"
 #include "game/types/PcbLinkSlot.h"
 
 #include "game/types/size_t.h"

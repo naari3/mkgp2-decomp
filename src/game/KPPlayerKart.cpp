@@ -10,7 +10,6 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/KartTireFX.h"
 #include "game/types/KPPlayerKart.h"
-#include "sysdolphin/baselib/debug.h"
 #include "game/clNormal3D.h"
 #include "game/JObjInline.h"
 #include "game/miyazakishare/DListUtil.h"

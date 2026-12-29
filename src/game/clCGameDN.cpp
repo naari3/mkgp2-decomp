@@ -23,7 +23,6 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
-#include "game/singleton.h"
 #include "game/HudPartMask.h"
 
 #include "game/types/size_t.h"

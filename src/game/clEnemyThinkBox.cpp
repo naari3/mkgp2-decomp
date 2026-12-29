@@ -26,7 +26,6 @@
 #include "game/types/AISystem.h"
 #include "game/EnemyParamAux.h"
 #include "game/types/Vec.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/Vec3c.h"
 #include "game/clNormal3D.h"

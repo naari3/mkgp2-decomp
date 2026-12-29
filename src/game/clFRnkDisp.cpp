@@ -5,7 +5,6 @@
  * functions come out in reverse source order: clFRnkDisp::UpdateReaction,
  * the first in .text, is the last function of the file. */
 #include "game/types/Vec2.h"
-#include "game/ItemEffectFlags.h"
 #include "game/types/clFRnkDisp.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/clCarObject.h"

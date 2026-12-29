@@ -9,7 +9,6 @@
  * tools/extab_user_renames.json.
  */
 
-#include "sysdolphin/baselib/debug.h"
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"

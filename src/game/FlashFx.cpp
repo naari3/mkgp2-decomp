@@ -1,7 +1,6 @@
 /* FlashFx (g_flashFx): the animated backdrop of the result screens, a body
  * sprite chosen by game mode and a ring (0x4B once, then 0x4C looping).
  * Show fades it in, FadeOut fades it out, Hide clears it at once. */
-#include "game/sprite/Sprite.h"
 #include "game/clGame.h"
 #include "game/types/FlashFx.h"
 

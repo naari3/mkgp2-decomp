@@ -4,7 +4,6 @@
 #include "game/TestMenuPage.h"
 #include "game/StrPcbDevice.h"
 #include "game/sprite/Sprite.h"
-#include "game/types/bitfields.h"
 /* The test mode's pages, .text 0x80066350..0x80073F6C: units merged by
  * tools/merge_tus.py, with CardRW_ErrorDisplay (0x80066350) joined in front
  * 12-22: it reads this file's .rodata block and its 1.0f (0x806D2D44) from

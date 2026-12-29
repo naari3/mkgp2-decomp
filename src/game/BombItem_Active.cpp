@@ -6,7 +6,6 @@
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
-#include "game/ItemOrbitInline.h"
 #include "game/types/ItemObject.h"
 #include "game/types/BombWork.h"
 #include "game/types/DrawEffect.h"

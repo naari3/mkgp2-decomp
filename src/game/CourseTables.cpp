@@ -9,7 +9,6 @@
 
 #include "game/CourseTables.h"
 #include "game/GameIds.h"
-#include "game/autodata.h"
 
 #include "game/types/stCSItemData.h"
 #include "game/types/ItemClassColor.h"

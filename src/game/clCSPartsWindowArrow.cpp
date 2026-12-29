@@ -9,9 +9,7 @@
 
 #include "game/DegToRad.h"
 #include "game/GameIds.h"
-#include "game/types/InputPlayer.h"
 #include "game/types/CSAnimKey.h"
-#include "game/types/SelSlot.h"
 
 #include "game/CSParts.h"
 

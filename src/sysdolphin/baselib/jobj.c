@@ -1,4 +1,3 @@
-#include "mkgp2_names.h"
 /* A file setting (this unit's build option in the original): with it the six
  * function-local inline_max_size pragmas (600, one 550) are not needed; the
  * default size, 300, 400, 512 and 1000 do not match (12-23). */

@@ -3,7 +3,6 @@
  * starts. The compiler emits every class's vtable and RTTI. */
 
 #include "game/clItemBoxManager.h"
-#include "game/AnimState.h"
 #include "game/DegToRad.h"
 #include "game/PreviewModel.h"
 #include "game/sprite/Sprite.h"

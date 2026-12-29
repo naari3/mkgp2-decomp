@@ -8,7 +8,6 @@
  * 0x80495E80..0x80495EA8 and .sdata 0x806CFC30..0x806CFC40; the compiler
  * emits the class name, RTTI, base list and vtable.
  */
-#include "sysdolphin/baselib/debug.h"
 #include "game/DegToRad.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/JObjNav.h"
@@ -17,7 +16,6 @@
 #include "game/types/clRBSatellite.h"
 
 extern "C" {
-#include "sysdolphin/baselib/jobj.h"
 }
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */

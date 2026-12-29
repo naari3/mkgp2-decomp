@@ -19,7 +19,6 @@
 #include "game/types/clScreenEffect.h"
 
 #include "game/speed_curves.h"
-#include "game/types/shared_data.h"
 #include "game/types/clCSPartsPlayDemo.h"
 #include "game/types/DemoRaceLimits.h"
 #include "game/SceneDrawInline.h"

@@ -30,7 +30,6 @@
 #include "game/FaceEffect.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
-#include "game/clFloatCntScheduler.h"
 extern "C" {
 /* Sound effect per character, the frame-update scale per name kind and the
  * camera photo resources (a local of Show). */

@@ -5,7 +5,6 @@
 #include "game/FlowScene.h"
 #include "game/types/clRaceCountNum.h"
 #include "game/SpriteHandle.h"
-#include "game/Tachometer.h"
 #include "game/GameIds.h"
 
 extern "C" {

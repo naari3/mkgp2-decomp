@@ -14,7 +14,6 @@
 #include <memory>
 #include "game/clNormal3D.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "libc/stddef.h"
 
 #include "game/Debug.h"
 #include "game/MathInline.h"

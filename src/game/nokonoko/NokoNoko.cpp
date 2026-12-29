@@ -6,7 +6,6 @@
 #include "game/SoundIds.h"
 #include "game/nokonoko/NokoNoko.h"
 #include "game/types/SpawnRow.h"
-#include "game/mapobject/mapobject.h"
 #include "game/os_time.h"
 #include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"

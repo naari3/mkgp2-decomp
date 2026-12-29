@@ -7,7 +7,6 @@
 #include "game/DrawEffectFreeInline.h"
 #include "game/MathLib.h"
 #include "game/SoundIds.h"
-#include "game/types/CameraView.h"
 #include "game/types/SmokeVec.h"
 #include "game/types/RingVec.h"
 #include "game/types/ChildOffsets.h"

@@ -20,7 +20,6 @@
 #include "game/MathInline.h"
 #include "game/types/SpeedTable.h"
 #include "game/types/Vec3c.h"
-#include "game/types/V3.h"
 #include "game/types/Vec.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"

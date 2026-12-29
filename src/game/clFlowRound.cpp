@@ -10,7 +10,6 @@
 #include "game/MenuInputReset.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
-#include "game/types/bitfields.h"
 #include "game/types/PlayerData.h"
 
 #include "game/types/size_t.h"
@@ -37,7 +36,6 @@ struct SprFlag {
 extern "C" {
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
-#include "game/PlayerDataCard.h"
 #include "game/clGame.h"
 #include "game/CourseUiTables.h"
 #include "game/types/operator_new.h"

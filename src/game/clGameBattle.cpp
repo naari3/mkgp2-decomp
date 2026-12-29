@@ -23,7 +23,6 @@
 #include "game/types/KartModelFiles.h"
 #include "game/types/LakituStart.h"
 #include "game/types/PlayerData.h"
-#include "game/types/bitfields.h"
 #include "game/types/size_t.h"
 
 /* 0x80320960: per-cup / per-class race parameter rows and a few vectors */
@@ -112,7 +111,6 @@
 #include "sysdolphin/baselib/state.h"
 #include "game/SceneDrawInline.h"
 #include "sysdolphin/baselib/random.h"
-#include "game/singleton.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[CAR_SLOTS];

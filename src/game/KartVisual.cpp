@@ -20,7 +20,6 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemGroundProbe.h"
-#include "game/DrawEffectKartFx.h"
 #include "game/DrawEffectPool.h"
 #include "game/clNormal3D.h"
 #include "game/types/KartVisual.h"

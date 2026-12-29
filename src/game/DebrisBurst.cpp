@@ -9,7 +9,6 @@
  * through one hoisted base.
  */
 
-#include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/Vec.h"
 

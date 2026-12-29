@@ -27,8 +27,6 @@
 #include "game/types/clCSModel.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/CharacterData.h"
-#include "sysdolphin/baselib/lobj.h"
-#include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/clGame.h"
 #include "game/types/clCSKartModel.h"

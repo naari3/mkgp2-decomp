@@ -5,7 +5,6 @@
 #include "game/types/ModelBank.h"
 #include "game/GameIds.h"
 #include "game/mapobject/mapobject.h"
-#include "game/types/shared_data.h"
 #include "game/types/ObjEntry.h"
 #include "sysdolphin/baselib/aobj.h"
 #include "game/types/ItemModelSet.h"

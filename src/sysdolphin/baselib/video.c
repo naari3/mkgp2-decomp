@@ -1,4 +1,3 @@
-#include "mkgp2_names.h"
 
 #include "video.h"
 

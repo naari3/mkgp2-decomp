@@ -2,7 +2,6 @@
  * challenge cup (cups 9..16). */
 #include "game/types/size_t.h"
 #include "game/GameIds.h"
-#include "game/types/clCGameDemo.h"
 
 #include "game/types/operator_new.h"
 

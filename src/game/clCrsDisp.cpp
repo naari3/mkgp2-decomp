@@ -2,7 +2,6 @@
 #include "game/clCrsDisp.h"
 #include "game/DegToRad.h"
 #include "game/types/clCrsDisp.h"
-#include "game/types/KartDriver.h"
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 #include "game/types/PathManager.h"

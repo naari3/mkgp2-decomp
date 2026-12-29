@@ -8,7 +8,6 @@
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
 #include "game/types/ItemObject.h"
-#include "game/types/MtxTypes.h"
 #include "game/clGame.h"
 #include "game/ItemAlias.h"
 #include "game/types/mtx_fns.h"

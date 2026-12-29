@@ -4,9 +4,7 @@
  * once, whether the card can be used, the VS bonus setting. -inline deferred:
  * the functions are written in reverse address order.
  */
-#include "game/sprite/Sprite.h"
 #include "game/types/Sprite.h"
-#include "game/types/SpriteAnimData.h"
 #include "game/SpriteAnimHandle_private.h"
 #include "game/SpritePairOwner.h"
 #include "game/types/SpriteResourceId.h"

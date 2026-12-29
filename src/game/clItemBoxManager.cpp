@@ -20,7 +20,6 @@
 /* A kart's item box pickup (clItemBoxResponder.cpp). */
 #include "game/types/clItemBoxResponder.h"
 
-#include "game/singleton.h"
 /* The instance pointer (teSingleton<clItemBoxManager>::ms_instance): this
  * unit is its first user in link order, so its .sbss holds it. */
 template <> clItemBoxManager *teSingleton<clItemBoxManager>::ms_instance;

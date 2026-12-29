@@ -6,7 +6,6 @@ struct HSD_MObj;
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/Vec.h"
 #include "game/types/HSD_TObj.h"
 #include "game/types/HSD_DObj.h"
 #include "game/types/clNormal3D.h"

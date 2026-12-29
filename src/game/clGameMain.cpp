@@ -12,7 +12,6 @@
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/types/size_t.h"
-#include "game/singleton.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/hsd_desc.h"
 #include "game/types/KartDriver.h"

@@ -21,7 +21,6 @@
 
 #include "game/types/ZoneVolume.h"
 #include "game/mapobject/mapobject.h"
-#include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/KartItem.h"
 #include "game/clGame.h"

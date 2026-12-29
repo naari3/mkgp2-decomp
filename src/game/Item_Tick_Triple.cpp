@@ -2,7 +2,6 @@
 #include "game/types/ItemObject.h"
 #include "game/GameIds.h"
 #include "game/types/ItemWorkCommon.h"
-#include "game/types/Vec.h"
 #include "game/ItemTracker.h"
 
 #include "game/ItemObjectManager.h"

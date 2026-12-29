@@ -6,7 +6,6 @@
 #include "game/GameIds.h"
 #include "game/ItemClassTable.h"
 
-#include "game/types/ItemAliasEntry.h"
 #include "game/types/ItemClassRow.h"
 
 #include "game/types/size_t.h"

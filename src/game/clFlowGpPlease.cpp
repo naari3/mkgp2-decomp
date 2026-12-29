@@ -15,7 +15,6 @@
 #include "game/types/PlayerData.h"
 #include "game/clFlowCourse.h"
 #include "game/FlowCardCheckScene.h"
-#include "game/singleton.h"
 
 extern "C" {
 #include "game/clGame.h"
@@ -26,7 +25,6 @@ extern "C" {
 #include "game/FlowGpPleaseNodes.h"
 #include "game/FlowGpPleasePayload.h"
 #include "game/FlowGpPleaseItemInfo.h"
-#include "game/SpriteHandle.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"

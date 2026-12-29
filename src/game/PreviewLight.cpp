@@ -2,20 +2,15 @@
  * (0x8013C334..0x8013C4A4), made like OrthoCam's camera. */
 
 #include "game/types/size_t.h"
-#include "game/clNormal3D.h"
-#include "game/types/HSD_JObj.h"
 
 #include "game/types/PreviewLight.h"
 #include "game/PreviewLight.h"
 
-#include "game/types/CharacterData.h"
 #include "game/types/operator_new.h"
 
 #include "game/types/hsd_desc.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/OrthoCam.h"
-#include "sysdolphin/baselib/debug.h"
-#include "sysdolphin/baselib/jobj.h"
 #include "game/clGame.h"
 extern "C" {
 /* Written in the reverse of their .sbss order: C++ places them backwards. */

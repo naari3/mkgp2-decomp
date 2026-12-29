@@ -18,7 +18,6 @@
 #include "triforce/coin_config.h"
 #include "game/types/HiScoreName.h"
 #include "game/types/OperationClockState.h"
-#include "game/types/PlayStats.h"
 #include "game/types/PcbIpEntry.h"
 #include "game/BootDispatcher.h"
 #include "game/clGame.h"
@@ -27,7 +26,6 @@
 #include "game/CreditMgr.h"
 #include "game/clInputJAMMA.h"
 #include "game/types/mem_fns.h"
-#include "game/OperationClockState.h"
 extern "C" {
 
 /* The speed table of the shared header opens this file's .rodata

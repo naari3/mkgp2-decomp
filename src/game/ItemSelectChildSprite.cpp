@@ -1,7 +1,6 @@
 /* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
 #include "game/SoundIds.h"
 #include "game/types/Vec2.h"
-#include "game/ItemEffectFlags.h"
 #include "game/RaceSound.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"

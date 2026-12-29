@@ -11,7 +11,6 @@
 #include "game/SoundIds.h"
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
-#include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/resultscene_shared.h"
 #include "game/speed_curves.h"

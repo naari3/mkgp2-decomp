@@ -32,7 +32,6 @@
 #include "game/types/PathEntry.h"
 #include "game/types/PathCursor.h"
 #include <stddef.h>
-#include "game/singleton.h"
 #include "game/types/math_fns.h"
 
 #include "game/types/clEnemyRunInterface.h"

@@ -15,7 +15,6 @@
 #include "game/clCSSceneChangeSingle.h"
 #include "game/clCSSceneNextRaceGP.h"
 #include "sysdolphin/baselib/state.h"
-#include "game/clMnPopup.h"
 #include "game/GameIds.h"
 extern "C" {
 struct clSceneInterface;

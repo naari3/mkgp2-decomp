@@ -14,7 +14,6 @@
 #include "game/types/size_t.h"
 #include "game/GameIds.h"
 
-#include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
 
@@ -25,9 +24,7 @@
 #include "game/types/operator_new.h"
 #include "game/types/KartTireFX.h"
 
-#include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"
 #include "game/JObjInline.h"
 extern "C" {

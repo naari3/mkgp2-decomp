@@ -33,11 +33,9 @@
 #include "game/types/AnimState.h"
 #include "game/types/KartDriver.h"
 #include "game/types/TwinYaws.h"
-#include "game/types/CameraView.h"
 #include "game/types/PlayerData.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/Vec2.h"
-#include "game/types/Int4.h"
 #include "game/DrawEffectSpriteFx.h"
 #include "game/MathLib.h"
 #include "game/SpriteHandle.h"
@@ -63,7 +61,6 @@
 #include "game/ResourceTable.h"
 #include "sysdolphin/baselib/displayfunc.h"
 #include "game/types/operator_new.h"
-#include "game/clItemBox.h"
 #undef Mtx44_Translate /* PompInkDrip_Render passes an address */
 /* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
  * file's static tables are addressed from it. */

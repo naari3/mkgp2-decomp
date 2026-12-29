@@ -22,11 +22,9 @@
 #include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
-#include "game/types/Trail.h"
 
 #include "game/types/clItemBoxManager.h"
 
-#include "game/types/HSD_LObj.h"
 
 #include "game/types/Quat.h"
 
@@ -35,7 +33,6 @@
 #include "game/types/InputPlayer.h"
 
 #include "game/types/SuikaBallObj.h"
-#include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
 #include "game/types/clCGameMR.h"
 #include "game/CourseEnvironment.h"
@@ -52,7 +49,6 @@
 #include "game/car.h"
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
-#include "sysdolphin/baselib/debug.h"
 #include "game/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
@@ -83,7 +79,6 @@
 #include "game/RaceSoundInline.h"
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
-#include "game/singleton.h"
 #include "game/HsdRefInline.h"
 #include "game/types/KartDriver.h"
 #include "game/types/CourseEnvironment.h"

@@ -16,7 +16,6 @@
 
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
-#include "sysdolphin/baselib/debug.h"
 #include "game/types/DrawEffect.h"
 #include "game/SceneFog.h"
 #include "game/types/clCamera.h"
@@ -36,7 +35,6 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 /* the runtime's assert hook; no shared header declares it */
-#include "sysdolphin/baselib/jobj.h"
 /* DrawEffectPool.h is not included: its inline functions renumber this
  * unit's compiler labels. */
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);

@@ -21,7 +21,6 @@
 #include "game/types/clSceneInterface.h"
 #include "game/CSParts.h"
 #include "game/DemoKartScene.h"
-#include "game/singleton.h"
 
 #include "game/speed_curves.h"
 #include "game/clFlow.h"

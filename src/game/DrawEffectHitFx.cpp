@@ -11,7 +11,6 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectPool.h"
 #include "game/types/ItemObject.h"
-#include "game/Item.h"
 #include "game/types/VfxSlot.h"
 
 struct StarJoints { const char *joints[3]; };

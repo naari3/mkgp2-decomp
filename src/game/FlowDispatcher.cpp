@@ -24,7 +24,6 @@
 #include "game/PCBCheck.h"
 #include "game/car.h"
 #include "game/types/operator_new.h"
-#include "game/types/clJobRunner.h"
 #include "game/types/FlowDispatcher.h"
 #include "game/CreditHud.h"
 #include "game/types/BackupData.h"

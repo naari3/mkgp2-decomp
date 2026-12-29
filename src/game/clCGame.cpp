@@ -23,7 +23,6 @@
 #include "game/types/clCGameDN.h"
 #include "game/types/PlayerData.h"
 #include "game/types/RoundResult.h"
-#include "game/singleton.h"
 #include "game/PlayerDataCard.h"
 #include "game/types/teSingleton.h"
 #include "game/PlayStats.h"

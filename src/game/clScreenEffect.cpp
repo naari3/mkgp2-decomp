@@ -17,7 +17,6 @@
 #include "game/types/clCamera.h"
 #include "game/types/size_t.h"
 #include "game/TransitionEffectPrivate.h"
-#include "game/singleton.h"
 
 #include "game/types/operator_new.h"
 #include "game/types/clScreenEffect.h"
@@ -27,7 +26,6 @@
 #include "game/clTPLLoad.h"
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
-#include "game/clNormal3D.h"
 #include "sysdolphin/baselib/state.h"
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>

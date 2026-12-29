@@ -6,13 +6,10 @@
  * classes (0x8048EEE8..0x8048EF78, 0x806CF750..0x806CF788).
  */
 #include "game/GameIds.h"
-#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
-#include "game/types/SpriteAnimSample.h"
 #include "game/types/sjis_word.h"
 #include "game/types/size_t.h"
-#include "game/singleton.h"
 
 #include "game/types/clMenuNode.h"
 #include "game/types/ReverseMark.h"

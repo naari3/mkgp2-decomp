@@ -7,14 +7,11 @@
  * Built with -sym on: each scene header gets its own .text, its inline
  * virtuals are generated after every create function, last scene first, and
  * the class data comes out in reverse. */
-#include "game/sprite/Sprite.h"
-#include "game/singleton.h"
 
 #include "game/types/clSceneInterface.h"
 
 #include "game/types/clMenuInput.h"
 
-#include "game/types/clJobRunner.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/FlowDispatcher.h"
@@ -30,10 +27,7 @@ extern "C" {
 #include "game/clSpriteViewer.h"
 #include "game/clYokome.h"
 #include "dolphin/demo/DEMOPuts.h"
-#include "game/clCSSceneCreators.h"
 #include "game/SpriteHandle.h"
-#include "game/clTestMode.h"
-#include "game/types/teSingleton.h"
 #include "game/clGame.h"
 }
 

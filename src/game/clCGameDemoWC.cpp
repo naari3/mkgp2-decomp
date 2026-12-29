@@ -10,7 +10,6 @@
 #include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/clCGameDemo.h"
-#include "game/singleton.h"
 #include "game/types/clWCBlossom.h"
 #include "game/types/clCGameDemoWC.h"
 #include "game/JObjInline.h"

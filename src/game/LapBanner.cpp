@@ -19,12 +19,9 @@
  */
 
 #include "game/speed_curves.h"
-#include "game/types/HSD_JObj.h"
 
 #include "game/types/Vec.h"
 
-#include "sysdolphin/baselib/debug.h"
-#include "sysdolphin/baselib/jobj.h"
 #include "game/clNormal3D.h"
 #include "game/types/JyugemuReverseFlag.h"
 #include "game/clGame.h"

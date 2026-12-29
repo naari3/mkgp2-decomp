@@ -10,7 +10,6 @@
 #include "game/DrawEffectFreeInline.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
-#include "game/types/CameraView.h"
 #include "game/types/VfxSlot.h"
 #include "game/ItemObjectManager.h"
 

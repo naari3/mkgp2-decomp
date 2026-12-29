@@ -9,8 +9,6 @@
 #include "game/types/HSD_JObj.h"
 #include "game/types/math_fns.h"
 #include "game/types/SpecialFaceSource.h"
-#include "game/types/DListVtxDesc.h"
-#include "game/types/DListPObj.h"
 extern "C" {
 #include "game/types/GXColor.h"
 #include "game/types/WGPipe.h"

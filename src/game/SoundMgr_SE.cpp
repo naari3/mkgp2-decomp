@@ -5,7 +5,6 @@
 #include "game/SoundMgr_SE.h"
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
-#include "game/types/CameraView.h"
 #include "game/DrawEffectPool.h"
 
 /* Index of the first of the 8 channels on which the SE id is not playing,

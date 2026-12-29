@@ -19,7 +19,6 @@
  * under -sym on it and the vector's destructor follow the unit's own
  * functions, ahead of <vector>'s insert and reserve. */
 #include "game/types/Vec3c.h"
-#include "game/singleton.h"
 #include "game/types/operator_new.h"
 #include "game/types/clPlaneHitManager.h"
 #include <vector>

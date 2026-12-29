@@ -8,7 +8,6 @@
 #include "game/types/clPlaneHitManager.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPTrap.h"
-#include "game/singleton.h"
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
 #include "game/clNormal3D.h"

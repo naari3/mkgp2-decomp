@@ -4,7 +4,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/GabyouTripleWork.h"
-#include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"

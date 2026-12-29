@@ -53,7 +53,6 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Profiler.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/mapobject/mapobject.h"
 #include "game/types/clInputInterface.h"
 #include "game/InputMgr.h"
 

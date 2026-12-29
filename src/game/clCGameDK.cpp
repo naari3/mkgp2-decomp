@@ -17,17 +17,13 @@
 #include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
-#include "game/singleton.h"
 #include "game/types/Vec.h"
 
 #include "game/types/ResCtrl.h"
 #include "game/HudManager.h"
-#include "game/types/Trail.h"
 
-#include "game/types/HSD_LObj.h"
 #include "game/HsdRefInline.h"
 
-#include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
 #include "game/types/clCGameDK.h"
 #include "game/clGame.h"
@@ -68,7 +64,6 @@
 #include "game/PathCursor.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
-#include "sysdolphin/baselib/debug.h"
 #include "game/types/mtx_fns.h"
 #include "game/RaceSoundInline.h"
 #include "game/CoinMilage.h"

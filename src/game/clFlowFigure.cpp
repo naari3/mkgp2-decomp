@@ -11,8 +11,6 @@
 #include "game/types/Sprite.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
-#include "game/types/clFlowProcess.h"
-#include "game/singleton.h"
 #include "game/types/clFlowFigure.h"
 #include "game/PCBCheck.h"
 #include "game/CreditMgr.h"

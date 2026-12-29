@@ -11,7 +11,6 @@
 
 #include "game/Profiler.h"
 #include "game/InputMgr.h"
-#include "game/clJobRunner.h"
 
 /* Counts the rows (up to the one without a create function) and puts the
  * cursor on the first visible row. */

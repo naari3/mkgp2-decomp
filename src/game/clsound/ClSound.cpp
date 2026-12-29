@@ -16,7 +16,6 @@
 #include "game/Debug.h"
 #include "game/types/BackupData.h"
 #include "game/StrPcbDevice.h"
-#include "game/types/bitfields.h"
 #include "game/types/PlayerData.h"
 #include "game/Sci2CardRW.h"
 #include "game/clGame.h"

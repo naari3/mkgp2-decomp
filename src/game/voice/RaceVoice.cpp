@@ -907,7 +907,6 @@ typedef struct Seg {
     float z2;
 } Seg;
 #ifdef __MWERKS__
-#include "libc/stddef.h"
 #include "MSL_C/cstdint"
 #else
 #include <stddef.h>

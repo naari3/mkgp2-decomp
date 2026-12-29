@@ -8,7 +8,6 @@
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
-#include "game/types/CameraView.h"
 #include "game/ItemObjectManager.h"
 
 #include "game/DrawEffectPool.h"

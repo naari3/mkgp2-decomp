@@ -11,7 +11,6 @@
 #include "game/types/clFlowClass.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/AnimIds.h"
-#include "game/singleton.h"
 
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"

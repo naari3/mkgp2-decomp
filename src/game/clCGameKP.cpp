@@ -11,7 +11,6 @@
 #include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartModelFiles.h"
-#include "game/types/StrPcb.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/EffectHandle.h"
 #include "game/Scene3D.h"
@@ -60,7 +59,6 @@
 #include "game/KartItem.h"
 #include "game/types/KPPlayerKart.h"
 #include "game/CoinMilage.h"
-#include "sysdolphin/baselib/debug.h"
 #include "game/types/clMenuInput.h"
 #include "game/RaceClock.h"
 #include "game/ZoneList.h"
@@ -71,10 +69,7 @@
 #include "game/PreloadEffectResources.h"
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
-#include "game/StrPcbDevice.h"
-#include "game/clTestMode.h"
 #include "game/ServiceButtonPrivate.h"
-#include "game/CoinInputConst.h"
 #include "game/RaceSoundInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
@@ -86,7 +81,6 @@
 #include "game/types/CoinInput.h"
 #include "game/HomingMarker.h"
 #include "game/MtxTranslationInline.h"
-#include "game/types/HSD_LObj.h"
 #include "game/HsdRefInline.h"
 #include "game/types/CourseEnvironment.h"
 #include "game/InputCmd.h"
@@ -342,7 +336,6 @@ inline void ShotVec::Zero() {
 
 /* The coin game classes (RTTI names "clCGameKP", "clCGame", "clJobRunner",
  * "clCGameKPCoin", "clCGameCoinBase"). */
-#include "game/types/clJobRunner.h"
 struct InputCmd; struct KartVisual;
 struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
 struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;

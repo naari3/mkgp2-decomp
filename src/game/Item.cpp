@@ -42,7 +42,6 @@
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/types/size_t.h"
-#include "game/types/CameraView.h"
 #include "game/types/ItemClassRow.h"
 #include "game/Item.h"
 #include "game/ItemClassTable.h"

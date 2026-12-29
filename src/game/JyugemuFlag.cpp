@@ -3,14 +3,11 @@
  * destructor, constructor). */
 #include "game/DegToRad.h"
 #include "game/JyugemuFlag.h"
-#include "sysdolphin/baselib/jobj.h"
 #include "game/types/clNormal3D.h"
 
-#include "sysdolphin/baselib/debug.h"
 #include "game/KartItem.h"
 #include "game/types/clCamera.h"
 #include "game/types/JyugemuFlag.h"
-#include "game/types/JointTransform.h"
 #include "game/clNormal3D.h"
 #include "game/JObjInline.h"
 extern "C" {

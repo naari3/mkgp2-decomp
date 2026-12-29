@@ -18,7 +18,6 @@
 #include "game/types/DrawEffect.h"
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
-#include "game/types/CameraView.h"
 #include "game/speed_curves.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"

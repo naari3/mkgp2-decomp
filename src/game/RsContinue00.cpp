@@ -21,7 +21,6 @@ extern "C" {
 #include "game/SpritePairOwner.h"
 }
 #include "game/FlowScene.h"
-#include "game/singleton.h"
 #include "game/types/clSceneInterface.h"
 #include "game/RankLog.h"
 #include "game/clGame.h"

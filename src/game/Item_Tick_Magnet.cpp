@@ -9,7 +9,6 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectSpriteFx.h"
 #include "game/MathLib.h"
-#include "game/types/CameraView.h"
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"

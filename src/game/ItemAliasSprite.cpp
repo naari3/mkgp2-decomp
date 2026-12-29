@@ -2,7 +2,6 @@
  * unlock grid) open the unit's .rodata; their short strings and the
  * floats below make its .sdata2 (-rostr). */
 #include "game/ItemAliasSprite.h"
-#include "game/types/ItemDescriptor.h"
 #include "game/ItemRes_LookupDatPathByKey.h"
 #include "game/GameIds.h"
 #include "game/types/ResCtrl.h"

@@ -20,7 +20,6 @@
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/types/Vec.h"
-#include "game/types/CameraView.h"
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"

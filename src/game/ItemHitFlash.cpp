@@ -13,7 +13,6 @@
 #include "game/types/Vec.h"
 
 #include "game/speed_curves.h"
-#include "game/types/CameraView.h"
 #include "game/KartItem.h"
 #include "game/MathLib.h"
 #include "game/DrawEffectPool.h"

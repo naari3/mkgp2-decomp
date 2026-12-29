@@ -2,7 +2,6 @@
  * The credit counter HUD @ 0x80218B5C..0x80218F40: draw, update, the
  * active slot setter, destructor, constructor and the resource preload.
  */
-#include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/CreditHud.h"
 #include "game/types/BackupData.h"

@@ -47,7 +47,6 @@
 #include "game/types/ItemShowcase.h"
 
 #include "game/types/Vec.h"
-#include "game/singleton.h"
 #include "game/types/clLineManager.h"
 #include "game/types/HSD_LObj.h"
 #include "game/types/clInputInterface.h"

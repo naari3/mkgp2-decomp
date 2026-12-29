@@ -4404,7 +4404,6 @@ inline void RankEntry::Clear(int position) {
 
 static inline int ApplyCourse(int cup, int longRound, int variant, int reverse);
 extern "C" {
-#include "game/singleton.h"
 /* Lazily created race context singleton. */
 }
 

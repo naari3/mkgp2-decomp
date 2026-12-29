@@ -16,7 +16,6 @@
 #include "game/types/operator_new.h"
 
 #include "game/types/mtx_fns.h"
-#include "game/clCSSceneCreators.h"
 
 struct clAreaData {
     clAreaData *next;
