@@ -287,7 +287,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         } else {
             KartDriver_ReadMatrix(m, sub->driver);
             Vec3_Set(&tgt, 0.0f, 0.0f, -3.0f);
-            { Mtx44_TransformVec3(&tgt, m, tgt); }
+            Mtx44_TransformVec3(&tgt, m, tgt);
         }
 
         Vec3_Subtract_DestFirst(&diff, &sub->items[i]->position, &tgt);

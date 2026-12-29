@@ -433,7 +433,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    { self->slot.SetPositionFromVec(self->pos); }
+    self->slot.SetPositionFromVec(self->pos);
     self->slot.SetScaleUniform(self->scale);
     for (int i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);
@@ -494,7 +494,7 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
         self->work.scaledFade.grow += 0.1f;
         self->scale = self->work.scaledFade.base * self->work.scaledFade.grow;
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-        { self->slot.SetPositionFromVec(self->pos); }
+        self->slot.SetPositionFromVec(self->pos);
         self->slot.SetScaleUniform(self->scale);
         break;
     }
@@ -547,7 +547,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    { self->slot.SetPositionFromVec(self->pos); }
+    self->slot.SetPositionFromVec(self->pos);
     self->slot.SetScaleUniform(self->scale);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -604,7 +604,7 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    { self->slot.SetPositionFromVec(self->pos); }
+    self->slot.SetPositionFromVec(self->pos);
     self->slot.SetScaleUniform(self->scale);
     for (int i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);

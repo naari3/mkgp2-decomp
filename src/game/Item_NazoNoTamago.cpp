@@ -139,7 +139,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    { self->sprite.SetTransform(self->position, self->rotation, self->scale); }
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
 

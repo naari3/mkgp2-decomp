@@ -1264,7 +1264,7 @@ void clCarObject::MainUpdate(unsigned int buttons) {
     PerFrameStep(buttons);
     Tick();
     GetInputManager()->GetPlayer(0);
-    { clCollPlayer::GetInstance()->RunCollisionSweep(); }
+    clCollPlayer::GetInstance()->RunCollisionSweep();
     bus->TickStruckFrames();
 }
 

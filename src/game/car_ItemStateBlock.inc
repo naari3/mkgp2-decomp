@@ -164,10 +164,8 @@ inline void ItemStateBlock::Trap(int idx, ItemObject *source) {
         v.Scale(sTrapItems[idx].velocityScale);
         damage->TryArmSlip(&v, sTrapItems[idx].timer, mv->yaw, scale);
     }
-    {
-        owner->driver->itemBus->slipYawRate = scale;
-        effect = sTrapItems[idx].effect;
-    }
+    owner->driver->itemBus->slipYawRate = scale;
+    effect = sTrapItems[idx].effect;
 }
 
 /* The item pushes the kart along the item's direction, at the kart's own speed
@@ -184,8 +182,6 @@ inline void ItemStateBlock::Projectile(int idx, ItemObject *source) {
     d.Scale(1.0f / 60.0f);
     d.Scale(sProjectileItems[idx].velocityScale);
     damage->TryArmImpact(&d, &owner->movement->orientation, sProjectileItems[idx].timer);
-    {
-        effect = sProjectileItems[idx].effect;
-    }
+    effect = sProjectileItems[idx].effect;
 }
 

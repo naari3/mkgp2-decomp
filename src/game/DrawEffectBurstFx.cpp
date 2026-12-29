@@ -193,7 +193,7 @@ void Effect_Fog_Update(DrawEffect *self) {
     }
 
     self->scale = 8.0f * (2.0f * (self->work.scaled.base * self->work.scaled.grow));
-    { self->slot.SetPositionFromVec(self->pos); }
+    self->slot.SetPositionFromVec(self->pos);
     float w = 3.0f * self->scale;
     self->slot.SetScaleVec3(w, self->scale, w);
     DrawEffect_TickTimers(self->work.timers);
@@ -256,8 +256,8 @@ void Effect_Feather_Update(DrawEffect *self) {
     self->rot.y = Angle_Wrap(self->rot.y + self->work.spin.y);
     self->vel.y = -0.2f * Math_FAbs(cosf(self->rot.x)) + (-0.05f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-    { self->slot.SetPositionFromVec(self->pos); }
-    { self->slot.SetRotationXYZFromVec(self->rot); }
+    self->slot.SetPositionFromVec(self->pos);
+    self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleUniform(self->scale);
     DrawEffect_TickTimer(&self->work.timers[0]);
 }
@@ -342,7 +342,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
 
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.sparkle.base * self->work.sparkle.grow;
-    { self->slot.SetPositionFromVec(self->pos); }
+    self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->work.timers);
 }

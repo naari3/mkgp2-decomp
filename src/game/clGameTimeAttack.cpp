@@ -300,10 +300,9 @@ clGameTimeAttack::clGameTimeAttack() {
     g_playerRenderObj = g_carObjects[0]->GetDriver();
     ProcessSystemTick("OK Player car");
     SetPlayerCarObject(g_carObjects[0]);
-    {
     float *matrix = g_carObjects[0]->GetTransformMatrix();
-    g_taPathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
-    }
+    g_taPathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0],
+                                      g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
     int cup = g_cupId - 1;
     int index = g_longRoundFlag + cup * 4 + g_reverseRoundFlag * 2;
     if (g_ccClass == CCCLASS_150) {

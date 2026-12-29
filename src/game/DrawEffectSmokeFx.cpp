@@ -279,7 +279,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
             DrawEffect_MoveWithKart(self, translation, delta);
         }
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-        { self->slot.SetPositionFromVec(self->pos); }
+        self->slot.SetPositionFromVec(self->pos);
         self->slot.SetScaleUniform(self->scale);
         break;
     }
@@ -529,7 +529,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
         case DRAWEFFECT_STATE_RUN:
             break;
         }
-        { self->slot.SetPositionFromVec(self->pos); }
+        self->slot.SetPositionFromVec(self->pos);
         self->rot.z =
             Angle_Wrap(DEG_TO_RAD(2.0f * self->work.pulseFan.spinDir) + self->rot.z);
         self->slot.SetRotationZ(self->rot.z);
@@ -674,8 +674,8 @@ void Effect_RakugakiInk_Update(DrawEffect *self) {
         break;
     }
 
-    { self->slot.SetPositionFromVec(self->pos); }
-    { self->slot.SetRotationXYZFromVec(self->rot); }
+    self->slot.SetPositionFromVec(self->pos);
+    self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleUniform(self->scale);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -844,8 +844,8 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
         Vec delta;
         DrawEffect_MoveWithKart(self, kartPos, delta);
     }
-    { self->slot.SetPositionFromVec(self->pos); }
-    { self->slot.SetRotationXYZFromVec(self->rot); }
+    self->slot.SetPositionFromVec(self->pos);
+    self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleUniform(self->scale);
     if (self->work.timers[0] != 0) {
         self->work.timers[0]--;

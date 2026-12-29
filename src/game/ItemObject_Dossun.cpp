@@ -81,7 +81,7 @@ void Item_Tick_Dossun(ItemObject *self) {
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);
         Matrix4_RotateZXY(m, self->rotation);
-        { Mtx44_Translate(m, m, self->position); }
+        Mtx44_Translate(m, m, self->position);
         self->sprite.SetMatrix(m);
     }
     DrawEffect_TickTimers(w->timers);

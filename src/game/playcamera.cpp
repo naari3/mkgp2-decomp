@@ -393,18 +393,16 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             out[0][3] += sh.x;
             out[1][3] += sh.y;
             out[2][3] += sh.z;
-            {
-            float ground = 0.0f;
-            Vec p = {0.0f, 0.0f, 0.0f};
-            p.y = y + groundBump;
-            p.z = hi - groundBump;
-            PSMTXMultVec(out, &p, &p);
-            if (Terrain_GetGroundHeightWithPenetration(&p, &ground, 0, 0, 10.0f) == 1 && p.y < ground) {
-                if (Math_FAbs(ground - p.y) >= 2.0f) {
-                    groundBump = 2.0f;
-                } else {
-                    groundBump += 1.2f * (ground - p.y);
-                }
+        float ground = 0.0f;
+        Vec p = {0.0f, 0.0f, 0.0f};
+        p.y = y + groundBump;
+        p.z = hi - groundBump;
+        PSMTXMultVec(out, &p, &p);
+        if (Terrain_GetGroundHeightWithPenetration(&p, &ground, 0, 0, 10.0f) == 1 && p.y < ground) {
+            if (Math_FAbs(ground - p.y) >= 2.0f) {
+                groundBump = 2.0f;
+            } else {
+                groundBump += 1.2f * (ground - p.y);
             }
             }
             y += groundBump;
