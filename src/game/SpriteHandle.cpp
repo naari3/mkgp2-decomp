@@ -1298,6 +1298,14 @@ void ResourceSlot::Release() {
     tlutNames = 0;
 }
 
+/* Loads the slot's texture, and its palette when it has one, into map. */
+static inline void LoadTexture(ResourceSlot *slot, TEXDescriptor *d, int idx, GXTexMapID map) {
+    if (d->clut) {
+        GXLoadTlut(&slot->tlutObjs[idx], kTlutNames[(signed char)slot->tlutNames[idx]]);
+    }
+    GXLoadTexObj(&slot->texObjs[idx], map);
+}
+
 /* Loads sprite resource id's texture (and palette) into GX_TEXMAP0 and
  * gives its rectangle in texture coordinates in uv (u0, v0, u1, v1); a
  * chained second resource goes into GX_TEXMAP1 and uv2. The half texel is
@@ -1319,10 +1327,7 @@ unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)
     TEXDescriptor *d = TEXGetPaletteEntry(slot->palette, idx);
     float w = d->tex->width;
     float h = d->tex->height;
-    if (d->clut) {
-        GXLoadTlut(&slot->tlutObjs[idx], kTlutNames[(signed char)slot->tlutNames[idx]]);
-    }
-    GXLoadTexObj(&slot->texObjs[idx], GX_TEXMAP0);
+    LoadTexture(slot, d, idx, GX_TEXMAP0);
     ResourceTable_GetOffsetXY(id, &uv[0], &uv[1]);
     uv[0] += 0.5f;
     uv[0] += 0.5f;
@@ -1344,10 +1349,7 @@ unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)
         d = TEXGetPaletteEntry(slot->palette, idx);
         w = d->tex->width;
         h = d->tex->height;
-        if (d->clut) {
-            GXLoadTlut(&slot->tlutObjs[idx], kTlutNames[(signed char)slot->tlutNames[idx]]);
-        }
-        GXLoadTexObj(&slot->texObjs[idx], GX_TEXMAP1);
+        LoadTexture(slot, d, idx, GX_TEXMAP1);
         if (uv2) {
             ResourceTable_GetOffsetXY(next, &uv2[0], &uv2[1]);
             uv2[0] += 0.5f;
