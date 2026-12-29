@@ -478,7 +478,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
         }
     }
     if (bus->HasFlag(ITEMFX_GUNYA_GUMMI) == 1) {
-        this->squashPhase += 0.008333334f;
+        this->squashPhase += 1.0f / 120.0f;
         if (this->squashPhase > 1.0f) {
             this->squashPhase -= 1.0f;
         }
@@ -490,7 +490,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
         fx->SetScale(1, s, c, 1.0f);
     }
     if (bus->HasFlag(ITEMFX_USA_MIMI) == 1) {
-        this->landingSeTimer += 0.016666668f;
+        this->landingSeTimer += 1.0f / 60.0f;
         if (this->landingSeTimer > 0.5f) {
             if (KartItem_PlayLandingBoostSE(this->owner) == 1) {
                 this->landingSeTimer = 0.0f;

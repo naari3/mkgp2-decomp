@@ -203,7 +203,7 @@ void Item_Tornado_Flight(ItemObject *self) {
             if (sub->tornado.children[i] != 0) {
                 sub->tornado.children[i]->sprite.Init(ITEMMODEL_TORNADO);
                 if (i == 0) {
-                    sub->tornado.children[i]->sprite.SetTranslateDxDy(0.08888889f, 0.0f);
+                    sub->tornado.children[i]->sprite.SetTranslateDxDy(8.0f / 90.0f, 0.0f);
                 }
                 if (i == 0) {
                     sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_tornado_joint", JOBJ_HIDDEN,

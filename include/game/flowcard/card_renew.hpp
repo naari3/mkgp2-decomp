@@ -43,7 +43,7 @@ inline void CardRenew::TickChoice() {
     }
     if (this->credit->done == 1) {
         this->panel->Update(dir, press);
-        this->timeLeft -= 0.016666668f;
+        this->timeLeft -= 1.0f / 60.0f;
         if (this->timeLeft < 0.0f) {
             this->timeLeft = 0.0f;
         }

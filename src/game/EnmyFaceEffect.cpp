@@ -777,7 +777,7 @@ void clEFacePolyEffect::UpdWobble() {
 /* Plain static helpers: generated where they are defined (in reverse,
  * under -inline deferred), so their constants are pooled here, then
  * inlined into Update. */
-void clEFacePolyEffect::FadeOutSlow() { alpha -= 0.033333335f; }
+void clEFacePolyEffect::FadeOutSlow() { alpha -= 1.0f / 30.0f; }
 
 void clEFacePolyEffect::FadeOutFast() { alpha -= 0.04f; }
 

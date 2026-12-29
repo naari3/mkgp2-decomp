@@ -108,7 +108,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    self->work.hitFlash.time += 0.6666667f;
+    self->work.hitFlash.time += 2.0f / 3.0f;
     phase = self->work.hitFlash.time;
     if (20.0f < phase) {
         self->Free();

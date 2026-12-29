@@ -55,14 +55,14 @@ inline OldCardRewrite::OldCardRewrite(unsigned char items)
 
     n = new TextNode(*pX, 100.0f, (const unsigned short *)GetLangText(LANG_OLD_CARD, -1));
     n->layer = 4;
-    n->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
+    n->tracks[0].Set(0.0f, 1.0f, 1.0f / 15.0f);
     n->SetSpacing((int)*pSp);
     n->scale = *pScale;
     nodes.push_back(n);
 
     n = new TextNode(*pX, 126.0f, (const unsigned short *)GetLangText(LANG_OLD_CARD_REWRITE, -1));
     n->layer = 4;
-    n->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
+    n->tracks[0].Set(0.0f, 1.0f, 1.0f / 15.0f);
     n->SetSpacing((int)*pSp);
     n->scale = *pScale;
     nodes.push_back(n);
@@ -72,14 +72,14 @@ inline OldCardRewrite::OldCardRewrite(unsigned char items)
         n = new TextNode(*pX - 193.0f, 160.0f, quote);
         std::vector<FadeObj *> *list = &nodes;
         n->layer = 4;
-        n->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
+        n->tracks[0].Set(0.0f, 1.0f, 1.0f / 15.0f);
         n->scale = *pScale;
         list->push_back(n);
     }
 
     n = new TextNode(*pX, 152.0f, (const unsigned short *)GetLangText(LANG_OLD_CARD_WARNING, -1));
     n->layer = 4;
-    n->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
+    n->tracks[0].Set(0.0f, 1.0f, 1.0f / 15.0f);
     n->SetSpacing((int)*pSp);
     n->scale = *pScale;
     nodes.push_back(n);
@@ -116,7 +116,7 @@ inline void OldCardRewrite::TickChoice() {
     }
     if (this->credit->done == 1) {
         this->panel->Update(dir, press);
-        this->timeLeft -= 0.016666668f;
+        this->timeLeft -= 1.0f / 60.0f;
         if (this->timeLeft < 0.0f) {
             this->timeLeft = -1.0f;
         }
@@ -161,7 +161,7 @@ inline void OldCardRewrite::Finish() {
     }
     for (std::vector<FadeObj *>::iterator it = this->nodes.begin(); it != this->nodes.end(); it++) {
         FadeObj *n = *it;
-        n->tracks[0].Set(1.0f, 0.0f, 0.06666667f);
+        n->tracks[0].Set(1.0f, 0.0f, 1.0f / 15.0f);
     }
     SetRumbleOutput(0, 0);
 }

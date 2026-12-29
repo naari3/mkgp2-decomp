@@ -371,7 +371,7 @@ void clEnemyHitTornado::Update() {
         f = (float)e / 90.0f;
         float a = MTXDegToRad(180.0f);
         a *= f;
-        float spin = 37.699112f;
+        float spin = MTXDegToRad(2160.0f);
         spin *= f;
         float r = 20.0f * sinf(a);
         float sn = sinf(spin);

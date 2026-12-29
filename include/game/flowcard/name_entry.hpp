@@ -552,7 +552,7 @@ inline void NameEntry::Update() {
             UiSE_Backspace();
         }
     }
-    timeLeft -= 0.016666668f;
+    timeLeft -= 1.0f / 60.0f;
     if (timeLeft < 0.0f) {
         timeLeft = 0.0f;
     }
