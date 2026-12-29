@@ -962,14 +962,10 @@ void MapDebug_UpdateEdit() {
         if (input->IsPressed(8)) {
             if (MiyazakiConsole_AddPathNode()) {
                 clPathNode *node = g_miyazakiPathCurrent;
-                node->points[0].x = g_miyazakiViewerEye.x;
-                node->points[0].z = g_miyazakiViewerEye.z;
-                node->points[1].x = g_miyazakiViewerEye.x;
-                node->points[1].z = g_miyazakiViewerEye.z;
-                node->points[2].x = g_miyazakiViewerEye.x;
-                node->points[2].z = g_miyazakiViewerEye.z;
-                node->points[3].x = g_miyazakiViewerEye.x;
-                node->points[3].z = g_miyazakiViewerEye.z;
+                for (int i = 0; i < 4; i++) {
+                    node->points[i].x = g_miyazakiViewerEye.x;
+                    node->points[i].z = g_miyazakiViewerEye.z;
+                }
             }
         } else if (input->IsPressed(4)) {
             MapDebugRemoveNode(g_miyazakiPathCurrent);
