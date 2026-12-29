@@ -99,7 +99,6 @@ struct KartDriver {
     /* 0x21C */ unsigned char pad_21C[0x10];
     /* 0x22C */ int a22C;  /* the constructor's fifth argument: every caller passes 0, nothing reads it */
     /* 0x230 */ unsigned char unk230;  /* 1 at Init; nothing else reads it */
-    /* 0x231 */ unsigned char pad_231[0x3];
     /* 0x234 */ int animParam;  /* SetAnimState */
     /* 0x238 */ int effectsEnabled;  /* kart effects (sparks, dust, horn) are drawn while set; the challenge modes set it after creating the kart */
     /* 0x23C */ int rank;  /* race position, 0 = first */

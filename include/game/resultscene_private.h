@@ -15,7 +15,6 @@ struct ResultMessageRecord {
     int padc;
     int color;
     unsigned char big;
-    char pad15[3];
 };
 
 #endif

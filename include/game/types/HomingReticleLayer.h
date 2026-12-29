@@ -5,7 +5,6 @@
 typedef struct HomingReticleLayer HomingReticleLayer;
 struct HomingReticleLayer {
     /* 0x000 */ unsigned char on;
-    /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ float sx;
     /* 0x008 */ float sy;
     /* 0x00C */ float rot;

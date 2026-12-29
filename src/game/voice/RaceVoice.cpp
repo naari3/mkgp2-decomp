@@ -1194,7 +1194,6 @@ typedef struct RaceEntry {
     long long lastTime; /* 0x58 */
     KartDriver *rival; /* 0x60 */
     unsigned char announced; /* 0x64 */
-    unsigned char pad65[0x3];
 } RaceEntry;
 
 extern RaceEntry g_raceEntryArray[8];

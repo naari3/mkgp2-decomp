@@ -457,21 +457,21 @@ const char *mametch_handle_dat[49] = {
     0,
 };
 CharacterData g_characterDataTable[15] = {
-    { "MARIO    ", "mario_hyouji.dat", "mario_bone_a.dat", "mario_bone_b.dat", "lod_mario.dat", "mirror_mario.dat", mario_handle_dat, 30.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { "LUIGI    ", "luigi_hyouji.dat", "luigi_bone_a.dat", "luigi_bone_b.dat", "lod_luigi.dat", "mirror_luigi.dat", luigi_handle_dat, 30.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { "WARIO    ", "wario_hyouji.dat", "wario_bone_a.dat", "wario_bone_b.dat", "lod_wario.dat", "mirror_wario.dat", wario_handle_dat, 40.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { "PEACH    ", "peach_hyouji.dat", "peach_bone_a.dat", "peach_bone_b.dat", "lod_peach.dat", "mirror_peach.dat", peach_handle_dat, 60.0f, 1, { 0, 0, 0 }, 50.0f, 0 },
-    { "KOOPA    ", "koopa_hyouji.dat", "koopa_bone_a.dat", "koopa_bone_b.dat", "lod_koopa.dat", "mirror_koopa.dat", koopa_handle_dat, 30.0f, 0, { 0, 0, 0 }, 60.0f, 0 },
-    { "KINOPIO  ", "kinopio_hyouji.dat", "kinopio_bone_a.dat", "kinopio_bone_b.dat", "lod_kinopio.dat", "mirror_kinopio.dat", kinopio_handle_dat, 60.0f, 0, { 0, 0, 0 }, 30.0f, 0 },
-    { "DONKEY   ", "donkey_hyouji.dat", "donkey_bone_a.dat", "donkey_bone_b.dat", "lod_donkey.dat", "mirror_donkey.dat", donkey_handle_dat, 40.0f, 0, { 0, 0, 0 }, 40.0f, 0 },
-    { "YOSHI    ", "yoshi_hyouji.dat", "yoshi_bone_a.dat", "yoshi_bone_b.dat", "lod_yoshi.dat", "mirror_yoshi.dat", yoshi_handle_dat, 60.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { "PACMAN   ", "pacman_hyouji.dat", "pacman_bone_a.dat", "pacman_bone_b.dat", "lod_pacman.dat", "mirror_pacman.dat", pacman_handle_dat, 60.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { "MS PACMAN", "mspacman_hyouji.dat", "mspacman_bone_a.dat", "mspacman_bone_b.dat", "lod_mspacman.dat", "mirror_mspacman.dat", mspacman_handle_dat, 40.0f, 0, { 0, 0, 0 }, 40.0f, 0 },
-    { "MONSTER  ", "monster_hyouji.dat", "monster_bone_a.dat", "monster_bone_b.dat", "lod_monster.dat", "mirror_monster.dat", monster_handle_dat, 60.0f, 0, { 0, 0, 0 }, 40.0f, 0 },
-    { "WALUIGI  ", "waluigi_hyouji.dat", "waluigi_bone_a.dat", "waluigi_bone_b.dat", "lod_waluigi.dat", "mirror_waluigi.dat", waluigi_handle_dat, 60.0f, 0, { 0, 0, 0 }, 60.0f, 0 },
-    { "MAMETH   ", "mametch_hyouji.dat", "mametch_bone_a.dat", "mametch_bone_b.dat", "lod_mametch.dat", "mirror_mametch.dat", mametch_handle_dat, 60.0f, 0, { 0, 0, 0 }, 60.0f, 0 },
-    { "NO CHARA ", 0, 0, 0, 0, 0, 0, 30.0f, 0, { 0, 0, 0 }, 30.0f, 0 },
-    { "NO CHARA ", 0, 0, 0, 0, 0, 0, 30.0f, 0, { 0, 0, 0 }, 30.0f, 0 }
+    { "MARIO    ", "mario_hyouji.dat", "mario_bone_a.dat", "mario_bone_b.dat", "lod_mario.dat", "mirror_mario.dat", mario_handle_dat, 30.0f, 0, 50.0f, 0 },
+    { "LUIGI    ", "luigi_hyouji.dat", "luigi_bone_a.dat", "luigi_bone_b.dat", "lod_luigi.dat", "mirror_luigi.dat", luigi_handle_dat, 30.0f, 0, 50.0f, 0 },
+    { "WARIO    ", "wario_hyouji.dat", "wario_bone_a.dat", "wario_bone_b.dat", "lod_wario.dat", "mirror_wario.dat", wario_handle_dat, 40.0f, 0, 50.0f, 0 },
+    { "PEACH    ", "peach_hyouji.dat", "peach_bone_a.dat", "peach_bone_b.dat", "lod_peach.dat", "mirror_peach.dat", peach_handle_dat, 60.0f, 1, 50.0f, 0 },
+    { "KOOPA    ", "koopa_hyouji.dat", "koopa_bone_a.dat", "koopa_bone_b.dat", "lod_koopa.dat", "mirror_koopa.dat", koopa_handle_dat, 30.0f, 0, 60.0f, 0 },
+    { "KINOPIO  ", "kinopio_hyouji.dat", "kinopio_bone_a.dat", "kinopio_bone_b.dat", "lod_kinopio.dat", "mirror_kinopio.dat", kinopio_handle_dat, 60.0f, 0, 30.0f, 0 },
+    { "DONKEY   ", "donkey_hyouji.dat", "donkey_bone_a.dat", "donkey_bone_b.dat", "lod_donkey.dat", "mirror_donkey.dat", donkey_handle_dat, 40.0f, 0, 40.0f, 0 },
+    { "YOSHI    ", "yoshi_hyouji.dat", "yoshi_bone_a.dat", "yoshi_bone_b.dat", "lod_yoshi.dat", "mirror_yoshi.dat", yoshi_handle_dat, 60.0f, 0, 50.0f, 0 },
+    { "PACMAN   ", "pacman_hyouji.dat", "pacman_bone_a.dat", "pacman_bone_b.dat", "lod_pacman.dat", "mirror_pacman.dat", pacman_handle_dat, 60.0f, 0, 50.0f, 0 },
+    { "MS PACMAN", "mspacman_hyouji.dat", "mspacman_bone_a.dat", "mspacman_bone_b.dat", "lod_mspacman.dat", "mirror_mspacman.dat", mspacman_handle_dat, 40.0f, 0, 40.0f, 0 },
+    { "MONSTER  ", "monster_hyouji.dat", "monster_bone_a.dat", "monster_bone_b.dat", "lod_monster.dat", "mirror_monster.dat", monster_handle_dat, 60.0f, 0, 40.0f, 0 },
+    { "WALUIGI  ", "waluigi_hyouji.dat", "waluigi_bone_a.dat", "waluigi_bone_b.dat", "lod_waluigi.dat", "mirror_waluigi.dat", waluigi_handle_dat, 60.0f, 0, 60.0f, 0 },
+    { "MAMETH   ", "mametch_hyouji.dat", "mametch_bone_a.dat", "mametch_bone_b.dat", "lod_mametch.dat", "mirror_mametch.dat", mametch_handle_dat, 60.0f, 0, 60.0f, 0 },
+    { "NO CHARA ", 0, 0, 0, 0, 0, 0, 30.0f, 0, 30.0f, 0 },
+    { "NO CHARA ", 0, 0, 0, 0, 0, 0, 30.0f, 0, 30.0f, 0 }
 };
 SpawnRow g_mrHighwayShortItemBoxes[20] = {
     { -52.8986f, 0.0f, -114.6492f, 1 },

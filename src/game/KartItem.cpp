@@ -214,8 +214,8 @@ static const char *sRoboMarioMotionFiles[49] = {
     0
 };
 static CharacterData s_specialCharacterEntries[2] = {
-    { 0, "robo_mario_hyouji_b.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, sRoboMarioMotionFiles, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
-    { 0, "robo_mario_hyouji_w.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, sRoboMarioMotionFiles, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
+    { 0, "robo_mario_hyouji_b.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, sRoboMarioMotionFiles, 0.0f, 0, 0.0f, 0 },
+    { 0, "robo_mario_hyouji_w.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, sRoboMarioMotionFiles, 0.0f, 0, 0.0f, 0 },
 };
 
 /* The robot driver's joint names KartDriver::InitFull looks up. */

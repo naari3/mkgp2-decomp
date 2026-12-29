@@ -126,7 +126,6 @@ struct clGetCoinLine : FadeObj {
     int timer;
     int flashTimer;
     unsigned char flash;
-    unsigned char pad4E5[3]; /* tail padding, named so a derived class cannot use it */
     void Update();
     clGetCoinLine(const char *label, int n, float y, clCSModel *m);
     void Layout(float y);

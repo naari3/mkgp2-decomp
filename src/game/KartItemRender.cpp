@@ -25,7 +25,7 @@ HSD_ImageDesc g_kartItemFlashImageDesc
 HSD_TObjDesc g_kartItemFlashTObjDesc = {
     0, 0, 0, 4,
     { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f },
-    0, 0, 1, 1, { 0, 0 }, 0x30081, 1.0f, 1,
+    0, 0, 1, 1, 0x30081, 1.0f, 1,
     &g_kartItemFlashImageDesc, 0, 0, 0
 };
 HSD_Material g_kartItemFlashMaterial = {

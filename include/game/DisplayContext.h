@@ -8,7 +8,6 @@ struct TextEntry {
     /* 0x00 */ int x;
     /* 0x04 */ int y;
     /* 0x08 */ unsigned char color;
-    /* 0x09 */ char pad09[3];
     /* 0x0C */ float scale;
     /* 0x10 */ char text[0x74];
 };

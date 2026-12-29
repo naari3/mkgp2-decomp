@@ -19,7 +19,6 @@ struct CommKartSlot {
     /* 0x22 */ unsigned char lag;  /* inputs this kart is behind */
     /* 0x23 */ unsigned char pad23;
     /* 0x24 */ short rouletteResult;
-    /* 0x26 */ unsigned char pad26[2];
 };
 
 /* one CPU kart's state, copied from g_aiItemSlots (0x18 bytes) */
@@ -44,7 +43,6 @@ struct CommRingEntry {
     /* 0xD0 */ float timeRemaining;
     /* 0xD4 */ CommRankNibbles rank;
     /* 0xD6 */ signed char lap[4];
-    /* 0xDA */ unsigned char padDA[2];
 };
 
 #endif /* GAME_TYPES_COMMRING_H */

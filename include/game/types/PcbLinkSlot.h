@@ -54,7 +54,6 @@ struct PcbLinkInfo {
     /* 0x22 */ unsigned short wins;
     /* 0x24 */ unsigned short losses;
     /* 0x26 */ unsigned char title[3]; /* clRankLog::GetTitleName arguments */
-    /* 0x29 */ unsigned char pad_29[3];
 };
 
 /* The slot flags at 0xA34: byte view, and the 16-bit view the cabinet id
@@ -110,7 +109,6 @@ struct PcbLinkSlot {
     short timeout;
     signed char readIndex;
     signed char writeIndex;
-    unsigned char pad_A3A[2];
     void ClearSlotData(int index);
     void InitSlot(int i);
     void ResetScratchSlot(int index);

@@ -15,7 +15,6 @@ struct ISESlot {
     /* 0x000 */ float timer;
     /* 0x004 */ unsigned char active;
     /* 0x005 */ unsigned char releaseRequested;  /* RequestRelease; FrameUpdate launches the item */
-    /* 0x006 */ unsigned char pad_006[0x2];
     /* 0x008 */ int releaseMode;  /* 5 thrown forward (Init), 6 backwards, 3 eaten: KartDriver::ReleaseHeldItem */
     /* 0x00C */ int subState;  /* enum ISESlotState */
     /* 0x010 */ int kartIdx;

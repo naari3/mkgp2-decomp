@@ -116,7 +116,6 @@ struct HSD_TObjDesc {
     /* 0x38 */ int wrap_t;
     /* 0x3C */ unsigned char repeat_s;
     /* 0x3D */ unsigned char repeat_t;
-    /* 0x3E */ unsigned char pad_3E[2];
     /* 0x40 */ unsigned int blend_flags;
     /* 0x44 */ float blending;
     /* 0x48 */ int magFilt;

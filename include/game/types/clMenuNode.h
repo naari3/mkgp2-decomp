@@ -49,7 +49,6 @@ struct clMenuNode {
     FadeTrack tracks[5];    /* alpha, scale x, scale y, x, y */
     unsigned char active;   /* the row has appeared */
     unsigned char flush;    /* flush the sprite layers after Draw */
-    unsigned char pad86[2]; /* tail padding, named so a derived class cannot use it */
     /* The per-frame step and draw. */
     void Tick() {
         if (delay > 0) {

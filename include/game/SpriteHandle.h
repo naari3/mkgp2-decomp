@@ -38,22 +38,18 @@ void SpriteHandle_SetPos(int h, float x, float y);
 typedef struct SpriteHandle SpriteHandle;
 struct SpriteHandle {
     /* 0x000 */ signed char active;
-    /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ int type;
     /* 0x008 */ int next;
     /* 0x00C */ unsigned char keep;
     /* 0x00D */ unsigned char released;
-    /* 0x00E */ unsigned char pad_00E[0x2];
     /* 0x010 */ int resId;
     /* 0x014 */ void *texObj;
     /* 0x018 */ void *tlut;
     /* 0x01C */ unsigned char texFmt;
-    /* 0x01D */ unsigned char pad_01D[0x3];
     /* 0x020 */ int baseResId;
     /* 0x024 */ signed char tevMode;
     /* 0x025 */ unsigned char posMode;
     /* 0x026 */ unsigned char posMode_026;
-    /* 0x027 */ unsigned char pad_027[0x1];
     /* 0x028 */ float x;      /* position (ResCtrl 0x14) */
     /* 0x02C */ float y;
     /* 0x030 */ float z;
@@ -64,11 +60,9 @@ struct SpriteHandle {
     /* 0x044 */ float scaleY;
     /* 0x048 */ signed char uvFlip;
     /* 0x049 */ unsigned char hasUV;
-    /* 0x04A */ unsigned char pad_04A[0x2];
     /* 0x04C */ float uv[6];
     /* 0x064 */ unsigned int color[4];
     /* 0x074 */ unsigned char flip;
-    /* 0x075 */ unsigned char pad_075[0x3];
     /* 0x078 */ int blendType;
     /* 0x07C */ int blendSrc;
     /* 0x080 */ int blendDst;
@@ -76,7 +70,6 @@ struct SpriteHandle {
     /* 0x088 */ float corner[4][2];
     /* 0x0A8 */ float texUV[2][2];
     /* 0x0B8 */ unsigned char hasTex2;
-    /* 0x0B9 */ unsigned char pad_0B9[0x3];
     /* 0x0BC */ int resId2;
     /* 0x0C0 */ void *texObj2;
     /* 0x0C4 */ void *tlut2;

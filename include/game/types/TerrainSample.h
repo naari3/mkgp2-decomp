@@ -12,7 +12,6 @@ struct TerrainSample {
     float y;
     float z;
     unsigned char onTriangle;
-    unsigned char pad_15[3];
 };
 
 #endif /* GAME_TYPES_TERRAINSAMPLE_H */

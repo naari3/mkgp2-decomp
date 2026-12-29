@@ -11,7 +11,6 @@ struct InputCmdSample {
     float steer, accel, brake;
     int code;
     unsigned char live;
-    unsigned char pad11[3];
 };
 
 extern "C"

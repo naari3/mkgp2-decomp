@@ -47,7 +47,6 @@ extern struct RaceSound *g_raceSound;
 struct RaceSound {
     /* 0x000 */ unsigned char kind;     /* 0 = no BGM */
     /* 0x001 */ unsigned char volume;   /* clSound::cardVolumeLevel */
-    /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ const int *bgm;         /* the cup's two stream ids */
     /* 0x008 */ int mode;
     /* 0x00C */ int phase;

@@ -25,7 +25,6 @@ struct NamCamSocket {
     /* 0x12 */ unsigned char unused12[2];  /* cleared by NamCam_Init, never read */
     /* 0x14 */ int socket;
     /* 0x18 */ unsigned char ready;
-    /* 0x19 */ unsigned char pad19[3];
     /* 0x1C */ unsigned int sent;
     /* 0x20 */ unsigned int received;
     /* 0x24 */ int retry;

@@ -19,8 +19,8 @@ struct HSD_JObj;
 
 /* The two rain layers: distance, texture repeat and scroll. */
 RainLayer g_rainScreenParams[2] = {
-    {-1.0f, 2, 1, {0, 0}, 0.0f, -0.1f},
-    {-150.0f, 3, 3, {0, 0}, 0.0f, -0.1f},
+    {-1.0f, 2, 1, 0.0f, -0.1f},
+    {-150.0f, 3, 3, 0.0f, -0.1f},
 };
 
 RainScreen::RainScreen() {

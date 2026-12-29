@@ -19,7 +19,6 @@ struct RefillChoice {
     /* 0x030 */ unsigned char active;
     /* 0x031 */ unsigned char selected;
     /* 0x032 */ unsigned char done;
-    /* 0x033 */ unsigned char pad_033[0x1];
     /* 0x034 */ int resource;
     /* 0x038 */ int count;
     /* 0x03C */ int slots[3][2];

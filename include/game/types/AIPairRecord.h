@@ -30,7 +30,6 @@ struct AIPairRecord {
     /* 0x28 */ int paceTimer;  /* frames left in paceState, -1 = none */
     /* 0x2C */ float playerDistance;  /* squared, on the ground plane */
     /* 0x30 */ unsigned char inSpeedRange;
-    /* 0x31 */ unsigned char pad_31[3];
     /* 0x34 */ float speedBonus;
 };
 

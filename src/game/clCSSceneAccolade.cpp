@@ -307,7 +307,6 @@ public:
     /* 0x01C */ unsigned char pad_01C[0x4];
     /* 0x020 */ unsigned char updated;
     /* 0x021 */ unsigned char fanfareOn;
-    /* 0x022 */ unsigned char pad_022[0x2];
     /* 0x024 */ int state;  /* enum State */
     /* 0x028 */ float t;
     unsigned char pad2C;
@@ -329,7 +328,6 @@ public:
     /* 0x068 */ ObjTrio *itemTrio;
     /* 0x06C */ ObjPair *pumpPair;
     /* 0x070 */ unsigned char titleChanged;
-    /* 0x071 */ unsigned char pad_071[0x3];
 };
 
 /* Three preview models placed from this unit's tables (positions, rotations in

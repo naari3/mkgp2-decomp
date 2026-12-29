@@ -27,7 +27,6 @@ enum ClStreamState {
 typedef struct ClStream ClStream;
 struct ClStream {
     /* 0x000 */ unsigned char state; /* ClStreamState */
-    /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ ClStream *pair;  /* on a stereo left slot: the right slot */
     /* 0x008 */ ClStream *pair2; /* on a stereo right slot: the left slot */
     /* 0x00C */ unsigned int handle;
@@ -46,11 +45,9 @@ struct ClStream {
     /* 0x058 */ unsigned int size;
     /* 0x05C */ unsigned char *base;
     /* 0x060 */ unsigned char head;
-    /* 0x061 */ unsigned char pad_061[0x3];
     /* 0x064 */ unsigned int mask;  /* two bits per buffer of the ring: 0 free, 1 read from disc, 3 sent to
                                   * ARAM; the stream callback frees it once played */
     /* 0x068 */ unsigned char unused68; /* cleared on open, never read */
-    /* 0x069 */ unsigned char pad_069[0x3];
     /* 0x06C */ unsigned int pos;
     /* 0x070 */ unsigned int fill;
     /* 0x074 */ unsigned char pad_074[0x4];

@@ -21,7 +21,6 @@ struct ShellPileConfig {
     /* 0x041 */ char mainJoint[0x40];
     /* 0x081 */ signed char count;
     /* 0x082 */ signed char fromJoint;
-    /* 0x083 */ unsigned char pad_083[0x1];
     /* 0x084 */ ShellPilePieceDef *pieces;
     /* 0x088 */ float scale;
 };

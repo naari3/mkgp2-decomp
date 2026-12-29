@@ -9,7 +9,6 @@
 typedef struct HornWork HornWork;
 struct HornWork {
     /* 0x000 */ unsigned char blast;  /* blow the horn this frame */
-    /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ unsigned char pad_014[0x1C];
     /* 0x030 */ int sePlaying;  /* the looping horn SE is on */

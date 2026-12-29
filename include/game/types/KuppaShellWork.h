@@ -8,7 +8,6 @@
 typedef struct KuppaShellWork KuppaShellWork;
 struct KuppaShellWork {
     /* 0x000 */ unsigned char bounces;
-    /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ float tether;
     /* 0x018 */ float tetherScale;
@@ -19,7 +18,6 @@ struct KuppaShellWork {
     /* 0x098 */ struct KartDriver *driver;
     /* 0x09C */ struct KartDriver *target;
     /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
-    /* 0x0A1 */ unsigned char pad_0A1[0x3];
     void StopRollSE();
 };
 

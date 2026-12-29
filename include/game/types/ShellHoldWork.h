@@ -9,7 +9,6 @@
 typedef struct ShellHoldWork ShellHoldWork;
 struct ShellHoldWork {
     /* 0x000 */ unsigned char fired;  /* set through ItemObject_SetWorkByte: pulse again */
-    /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ float grow;  /* 0 -> 1 while it pops in, pulsing the scale */
     /* 0x018 */ unsigned char pad_018[0x18];
