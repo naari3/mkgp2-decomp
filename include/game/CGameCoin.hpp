@@ -10,6 +10,7 @@
  * The including unit declares the model functions, includes
  * types/ShotVec.h (and defines ShotVec::Zero) and types/clNormal3D.h
  * first. */
+#include "game/DegToRad.h"
 #include "game/types/clCGameCoinBase.h"
 
 /* A unit whose float pool needs its own zero object defines this first. */
@@ -126,7 +127,7 @@ struct clCGameDKCoin : clCGameCoinBase {
         for (int i = 0; i < 6; i++) {
             if (shots[i].active) {
                 model->SetJObjPositionVec(&shots[i].pos);
-                model->SetJObjRotationY(0.017453289f * shots[i].rot);
+                model->SetJObjRotationY(DEG_TO_RAD(shots[i].rot));
                 model->SetColorAlphaOnly(shots[i].alpha, 0);
                 model->RenderJObjEx(model->GetFirstChildJObj(0), 7);
                 HSD_JObj *n = model->GetFirstChildJObj(0);
@@ -210,7 +211,7 @@ struct clCGameMRCoin : clCGameCoinBase {
         for (int i = 0; i < 6; i++) {
             if (shots[i].active) {
                 model->SetJObjPositionVec(&shots[i].pos);
-                model->SetJObjRotationY(0.017453289f * shots[i].rot);
+                model->SetJObjRotationY(DEG_TO_RAD(shots[i].rot));
                 model->SetColorAlphaOnly(shots[i].alpha, 0);
                 model->RenderJObjEx(model->GetFirstChildJObj(0), 7);
                 HSD_JObj *n = model->GetFirstChildJObj(0);
@@ -329,7 +330,7 @@ struct clCGameKPCoin : clCGameCoinBase {
         for (i = 0; i < 6; i++) {
             if (shots[i].active != 0) {
                 model->SetJObjPositionVec(&shots[i].pos);
-                model->SetJObjRotationY(0.017453289f * shots[i].rot);
+                model->SetJObjRotationY(DEG_TO_RAD(shots[i].rot));
                 model->SetJObjScaleXYZ(1.2f, 1.2f, 1.2f);
                 model->SetColorAlphaOnly(shots[i].alpha, 0);
                 model->RenderJObjEx(model->GetFirstChildJObj(0), 7);

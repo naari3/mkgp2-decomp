@@ -188,7 +188,7 @@ static void ScreenFlashSetup() {
     Mtx44 projection3;
     Mtx view3;
     ScreenProjection(projection3);
-    FlashCamera(view3, 1.5707963705062866);
+    FlashCamera(view3, MTXDegToRad(90.0f));
 }
 
 /* Start a timed effect (seconds): a fade after `duration`, an iris that
@@ -298,7 +298,7 @@ void TransitionRoulette::DrawCarAndQuad(float fade, float angle) {
     Mtx view;
     Mtx44 projection;
     ScreenProjection(projection);
-    RouletteQuadCamera(view, 1.5707963705062866);
+    RouletteQuadCamera(view, MTXDegToRad(90.0f));
     ScreenFlatMaterial(GX_BL_ONE);
     unsigned int a, b, g;
     unsigned int r = (int)Saturate<float>(0.0f, 0.0f, 255.0f);
@@ -430,7 +430,7 @@ void clScreenEffect::RenderPass(int pass) {
         }
         ScreenDrawState();
         ScreenProjection(projection2);
-        IrisCamera(view2, 1.5707963705062866);
+        IrisCamera(view2, MTXDegToRad(90.0f));
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         float x0 = -320.0f;
@@ -488,7 +488,7 @@ void clScreenEffect::RenderPass(int pass) {
         }
         ScreenDrawState();
         ScreenProjection(projection5);
-        FlashCamera(view5, 1.5707963705062866);
+        FlashCamera(view5, MTXDegToRad(90.0f));
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
         quadR = (int)Saturate<float>(255.0f * payload->r, 0.0f, 255.0f);
         quadG = (int)Saturate<float>(255.0f * payload->g, 0.0f, 255.0f);

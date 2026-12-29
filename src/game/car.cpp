@@ -1202,7 +1202,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
          * degrees a frame. */
         Matrix44 orientation;
         orientation.Set(movement->previous);
-        if (orientation.v[5] < cosf(0.7853981852531433)) {
+        if (orientation.v[5] < cosf(MTXDegToRad(45.0f))) {
             Vec3c up;
             Vec3c kartUp;
             Vec3c axis;
