@@ -579,6 +579,9 @@ inline unsigned char TransitionShake::Tick() {
     }
 }
 
+/* The roulette's second: it fades in while more than a second is left and
+ * out in the last one, speeds up once fully in (to 0.04), and drops its
+ * active flag after 1 s. 0 once the time is up. */
 inline unsigned char TransitionRoulette::Tick() {
     if (remaining <= 0.0f) {
         return 0;

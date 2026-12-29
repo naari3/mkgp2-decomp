@@ -152,6 +152,9 @@ void AnimState::Init(AnimEntry *newEntries) {
     }
 }
 
+/* Sets the next track of one kind (position, rotation or scale axis, or a
+ * plain value) to key `key`, or between it and the next key at t; the
+ * counters say which track of that kind comes next, and angles wrap. */
 inline void AnimState::Apply(AnimEntry *e, char type, signed char key, float t,
                                    signed char *posCount, signed char *rotCount, signed char *scaleCount,
                                    signed char *valueCount) {

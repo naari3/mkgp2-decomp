@@ -725,6 +725,10 @@ void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
     skycloudAngle = 0.0f;
 }
 
+/* Bowser's four animations (idle, fire, recoil left and right; the
+ * mechanical Bowser when the player is Bowser), the fire breath on the
+ * fire animation's flame joint, and random table positions from the clock
+ * for the wait and the attack choice. */
 inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
 
     for (int k = 0; k < 4; k++) {
@@ -1583,6 +1587,8 @@ static inline void FlushWithEffects() {
     teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
 }
 
+/* The race, the defeat demo after a win, or the course with the kart
+ * after a loss, then the HUD and the fade. */
 void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
     DefeatDemo *demo;
 
