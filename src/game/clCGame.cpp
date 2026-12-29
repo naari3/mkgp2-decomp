@@ -568,9 +568,10 @@ union CoinTable *MiniGame_GetCoinTable() {
  * literals (.sdata2 0x806D6E40..0x806D6E4C) follow the four end markers
  * above, which puts the timer in this file. */
 
-extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update); /* card2.cpp; no header declares it */
+/* card2.cpp; no header declares it */
+extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, unsigned char update);
 
-int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */
+int clCGame::TransitionToResult() {
     SetSyncTarget(SYNC_PLAY_END);
     return 0xD;
 }
@@ -596,7 +597,7 @@ static void CheckCard(int round, int cc, int cup) {
         IsCardPlayAvailable();
     }
 }
-int clCGame::CalcResultText(unsigned char goal, int text) { /* CalcResultText__7clCGameFUci */
+int clCGame::CalcResultText(unsigned char goal, int text) {
     clRankLog *hook = teSingleton<clRankLog>::GetInstance();
     int result = 0;
     int afterFinal = g_roundIndex > 3 ? 1 : 0;
@@ -623,7 +624,7 @@ int clCGame::CalcResultText(unsigned char goal, int text) { /* CalcResultText__7
 }
 
 /* Win and lose voice per character (.rodata 0x80355840..0x803558A8). */
-const int g_nokoNokoResultSounds[CHARA_COUNT][2] = {
+const int g_miniGameResultSounds[CHARA_COUNT][2] = {
     { 234, 219 }, /* CHARA_MARIO */
     { 255, 249 }, /* CHARA_LUIGI */
     { 268, 270 }, /* CHARA_WARIO */
@@ -644,10 +645,10 @@ static void PlayFinishSounds(int character, int won) {
     if (g_cupId == CUP_RB_CHALLENGE) {
         ClSound_StopGroup(g_characterId + 9);
     }
-    SoundMgr_PlaySE(g_nokoNokoResultSounds[character][won ? 0 : 1]);
+    SoundMgr_PlaySE(g_miniGameResultSounds[character][won ? 0 : 1]);
 }
 
-void clCGame::SaveResult(int coins, unsigned int won) { /* SaveResult__7clCGameFiUi */
+void clCGame::SaveResult(int coins, unsigned int won) {
     int characterId = g_characterId;
     if (IsCardPlayAvailable() == 1) {
         /* With a card, any coin counts as a win: coins > 0. */
@@ -660,7 +661,7 @@ void clCGame::SaveResult(int coins, unsigned int won) { /* SaveResult__7clCGameF
     }
 }
 
-unsigned char clCGame::HandleBrakeInput(bool brake) { /* HandleBrakeInput__7clCGameFb */
+unsigned char clCGame::HandleBrakeInput(bool brake) {
     if (!brake || g_ccClass == CCCLASS_150) {
         brakeHoldTime = 0.0f;
         return 0;
