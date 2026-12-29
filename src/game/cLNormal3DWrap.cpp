@@ -6,9 +6,10 @@
  * instances and follow the header's destructor.
  *
  * ModelHandle, the shared model, is a class template too (clRefNode).
- * The base dtor (__dt__31clNodeManager<Pc,P10clNormal3D>Fv) is the
- * inline template dtor from game/types/clNodeManager.h: generated right after the ctor that first uses the base vtable, placed in the header's
- * own .text after every function of this file.
+ * The base dtor (__dt__31clNodeManager<Pc,P10clNormal3D>Fv) is the inline
+ * template dtor from game/types/clNodeManager.h: generated right after the
+ * ctor that first uses the base vtable, placed in the header's own .text
+ * after every function of this file.
  */
 
 #include "game/cLNormal3DWrap.h"
