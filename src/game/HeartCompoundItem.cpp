@@ -1,12 +1,8 @@
-/*
- * HeartCompoundItem @ 0x800F2620..0x800F2D60.
- *
- * Held "heart" compound item. Update drives a three-state machine
- * (spawn / active / release); while active it alternates between the carry
- * phase (item orbits above the holder's kart) and the release phase (glow
- * effects on every other kart holding an item, then the item drifts away).
- * `sub` is the item's common work area.
- */
+/* 0x800F2620..0x800F2D60: the heart (ITEM_HEART, it_m_05_heart.dat). Update
+ * drives a three-state machine (spawn / active / release); while active it
+ * alternates between the carry phase (item orbits above the holder's kart)
+ * and the release phase (glow effects on every other kart holding an item,
+ * then the item drifts away). `sub` is the item's common work area. */
 
 #include "game/DegToRad.h"
 #include "game/types/DrawEffect.h"

@@ -1,5 +1,5 @@
-/* PcbListener: the listening socket of the cabinet link (former units
- * joined by tools/join_units.py; the block comments name them). */
+/* PcbListener: the listening socket of the cabinet link, which takes the
+ * other cabinets' connections (port 5000). */
 
 #include "game/types/PcbListener.h"
 #include "triforce/acsocket.h"
@@ -7,8 +7,6 @@
 #include "game/TCPConn.h"
 #include "game/types/BackupData.h"
 #include "game/Backup.h"
-
-/* ---- accept ---- */
 
 /* A listener on port 5000. One that a previous listener left open (kept in
  * g_backupData.listenSocket by the destructor) is taken over, already
