@@ -1039,7 +1039,7 @@ void Item_OjamaScreen_Render(void *arg) {
         int uvIdx[4][2] = { { 0, 1 }, { 1, 1 }, { 1, 0 }, { 0, 0 } };
         float uv[2][2];
         if (carrots->names[1] != -1) {
-            if (!FaceEffect_IsEmblemId__Fi(carrots->names[0])) {
+            if (!FaceEffect_IsEmblemId(carrots->names[0])) {
                 for (k = 0; k < 4; k++) {
                     pts[k].y += 0.47f;
                 }

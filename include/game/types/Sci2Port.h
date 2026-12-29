@@ -6,15 +6,13 @@
 /* The UART functions (triforce/amuart.c) as clTriforceSci2Device and Sci2Card's inlines
  * call them: triforce/amuart.h takes long and long * (these pass an int *) and
  * does not declare AmUart_Open1. */
-extern "C" {
-int AmUart_SetMaxSend(int ch, unsigned short max);
-int AmUart_Close1(void);
-int AmUart_PutByte(int ch, unsigned char c);
-int AmUart_GetRxCount(int ch, int *count);
-unsigned char AmUart_GetByte(int ch);
-int AmUart_Open1(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txBuf,
+extern "C" int AmUart_SetMaxSend(int ch, unsigned short max);
+extern "C" int AmUart_Close1(void);
+extern "C" int AmUart_PutByte(int ch, unsigned char c);
+extern "C" int AmUart_GetRxCount(int ch, int *count);
+extern "C" unsigned char AmUart_GetByte(int ch);
+extern "C" int AmUart_Open1(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txBuf,
                 unsigned short txSize, void *port);
-}
 
 /* The game's own name (its open() log line). */
 class clTriforceSci2Device {
