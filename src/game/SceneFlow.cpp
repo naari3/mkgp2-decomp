@@ -1,10 +1,7 @@
 #include "game/PathManager.h"
 #include "game/SceneFlow.h"
-/*
- * SceneFlow cleanup state helpers @ 0x8003B2D8 - 0x8003B314.
- *
- * The cleanup list consists of the two sentinel nodes in BSS.
- */
+/* The scene flow's cleanup state helpers, 0x8003B2D8..0x8003B314. The
+ * cleanup list is the two sentinel nodes in .bss. */
 
 struct SceneCleanupNode {
     SceneCleanupNode *next;

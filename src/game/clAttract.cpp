@@ -1,5 +1,7 @@
-/* clAttract tail of clAreaData.cpp; kept as a separate nondeferred unit so its
- * class action follows the area-family tables without changing text order. */
+/* clAttract: the attract mode job, which runs the attract scene
+ * (clCSSceneAttract). A file of its own after clAreaData.cpp, built without
+ * -inline deferred, so its functions follow that file's tables in address
+ * order. */
 #include "game/types/size_t.h"
 #include "game/clCSSceneCreators.h"
 #include "game/types/operator_new.h"
