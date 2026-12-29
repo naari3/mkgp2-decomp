@@ -895,6 +895,13 @@ void Effect_BazookaBlast_Update(DrawEffect *self) {
     }
 }
 
+/* A part of the explosion starts at its middle, at its size. */
+static inline void PlaceChild(DrawEffect *child, DrawEffect *self) {
+    Vec3_Copy(&child->pos, &self->pos);
+    child->scale = self->scale;
+    child->work.flags[0] = self->work.flags[0];
+}
+
 /* An explosion: spawns the two fireballs, the scorch, the shock ring and
  * the sparks; when the owner ends it, throws six pieces outwards. */
 void Effect_ExplosionCompound_Update(DrawEffect *self) {
@@ -906,9 +913,7 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
             child = DrawEffect_SpawnDirect(Effect_ExplosionRedOrWhite_Update);
             if (child) {
                 child->variant = (unsigned char)i;
-                Vec3_Copy(&child->pos, &self->pos);
-                child->scale = self->scale;
-                child->work.flags[0] = self->work.flags[0];
+                PlaceChild(child, self);
             }
             if (i == 0) {
                 self->work.children[0] = child;
@@ -916,23 +921,17 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
         }
         child = DrawEffect_SpawnDirect(Effect_ExplosionRing_Update);
         if (child) {
-            Vec3_Copy(&child->pos, &self->pos);
-            child->scale = self->scale;
-            child->work.flags[0] = self->work.flags[0];
+            PlaceChild(child, self);
         }
         child = DrawEffect_SpawnDirect(Effect_ExplosionDrops_Update);
         if (child) {
-            Vec3_Copy(&child->pos, &self->pos);
-            child->scale = self->scale;
-            child->work.flags[0] = self->work.flags[0];
+            PlaceChild(child, self);
         }
         if (!self->work.flags[0]) {
             for (i = 0; i < 10; ++i) {
                 child = DrawEffect_SpawnDirect(Effect_TipFire_Update);
                 if (child) {
-                    Vec3_Copy(&child->pos, &self->pos);
-                    child->scale = self->scale;
-                    child->work.flags[0] = self->work.flags[0];
+                    PlaceChild(child, self);
                 }
             }
         }
