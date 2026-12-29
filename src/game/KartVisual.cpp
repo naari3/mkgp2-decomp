@@ -822,7 +822,7 @@ KartVisual::KartVisual(unsigned char raceKart, KartDriver *drv, float x, float y
 void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     Vec pos = { x, y, z };
     effect = DrawEffect_SpawnWithDescriptor(DRAWFX_KART, pos);
-    effect->SetTarget((int)drv);
+    effect->SetTarget(drv);
     SetMatrixRow(0.0f, 0.0f, 0.0f);
     localMatrix.Identity();
     SetSteer(0.0f);

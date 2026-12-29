@@ -197,7 +197,7 @@ struct DrawEffect {
     };
 
     void ReleaseCallbackResources();
-    DrawEffect *SetTarget(int value);
+    DrawEffect *SetTarget(void *object);
     void SetAverageTireStrength(float left, float right);
     void SetTerrainTypes(signed char left, signed char right);
     void SetDrawSpecialEffect(unsigned char value);

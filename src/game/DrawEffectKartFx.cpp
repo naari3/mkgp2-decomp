@@ -4462,10 +4462,10 @@ void DrawEffect::ReleaseCallbackResources()
     Free();
 }
 
-DrawEffect *DrawEffect::SetTarget(int value)
+DrawEffect *DrawEffect::SetTarget(void *object)
 {
     if (this != 0) {
-        work.target = (void *)value;
+        work.target = object;
     }
     return this;
 }

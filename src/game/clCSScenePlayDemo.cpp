@@ -132,7 +132,7 @@ DemoRace::DemoRace(int demo, int record) {
     recording = record;
     ProcessSystemTick(0);
     DebugPrintf("PLAYDEMO    logsize:%d\n", 43200);
-    inputs = (DemoInput *)operator new[](43200);
+    inputs = new DemoInput[2700];
     memset(inputs, 0, 43200);
     if (!recording) {
         DVDFileInfo file;

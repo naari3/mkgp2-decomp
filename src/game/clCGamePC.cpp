@@ -81,6 +81,7 @@ struct BiribiriObstacles {
     void DrawObstacles();
 
     void Update();
+    BiribiriObstacles();
     ~BiribiriObstacles();
 };
 
@@ -179,36 +180,32 @@ extern "C" {
 extern const char *g_biribiriObjFiles[];
 }
 
-struct BLObstacles {
-    clNormal3D *model[7];
-    BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
-    BLObstacles() {
-        for (int i = 0; i < 7; i++) {
-            model[i] = new clNormal3D(g_biribiriObjFiles[i], 0);
-            if (i <= 5) {
-                model[i]->SetJObjScaleXYZ(12.5f, 12.5f, 12.5f);
-            }
-        }
-        model[6]->SetAnimLoop();
-        for (unsigned int j = 0; j < BIRIBIRI_OBSTACLES; j++) {
-            Vec d;
-            obstacles[j].a = g_biribiriObstacles[j].a;
-            obstacles[j].b = g_biribiriObstacles[j].b;
-            obstacles[j].center.x = 0.5f * (obstacles[j].a.x + obstacles[j].b.x);
-            obstacles[j].center.y = 0.5f * (obstacles[j].a.y + obstacles[j].b.y) + 5.8f;
-            obstacles[j].center.z = 0.5f * (obstacles[j].a.z + obstacles[j].b.z);
-            d.x = obstacles[j].b.x - obstacles[j].a.x;
-            d.y = obstacles[j].b.y - obstacles[j].a.y;
-            d.z = obstacles[j].b.z - obstacles[j].a.z;
-            PSVECNormalize(&d, &d);
-            obstacles[j].direction.x = -d.z;
-            obstacles[j].direction.y = d.y;
-            obstacles[j].direction.z = d.x;
-            obstacles[j].phase = 0.0f;
-            obstacles[j].hit = 0;
+inline BiribiriObstacles::BiribiriObstacles() {
+    for (int i = 0; i < 7; i++) {
+        model[i] = new clNormal3D(g_biribiriObjFiles[i], 0);
+        if (i <= 5) {
+            model[i]->SetJObjScaleXYZ(12.5f, 12.5f, 12.5f);
         }
     }
-};
+    model[6]->SetAnimLoop();
+    for (unsigned int j = 0; j < BIRIBIRI_OBSTACLES; j++) {
+        Vec d;
+        obstacles[j].a = g_biribiriObstacles[j].a;
+        obstacles[j].b = g_biribiriObstacles[j].b;
+        obstacles[j].center.x = 0.5f * (obstacles[j].a.x + obstacles[j].b.x);
+        obstacles[j].center.y = 0.5f * (obstacles[j].a.y + obstacles[j].b.y) + 5.8f;
+        obstacles[j].center.z = 0.5f * (obstacles[j].a.z + obstacles[j].b.z);
+        d.x = obstacles[j].b.x - obstacles[j].a.x;
+        d.y = obstacles[j].b.y - obstacles[j].a.y;
+        d.z = obstacles[j].b.z - obstacles[j].a.z;
+        PSVECNormalize(&d, &d);
+        obstacles[j].direction.x = -d.z;
+        obstacles[j].direction.y = d.y;
+        obstacles[j].direction.z = d.x;
+        obstacles[j].phase = 0.0f;
+        obstacles[j].hit = 0;
+    }
+}
 
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule):
  * never called. dynamic_cast builds the type records while it is parsed, so
@@ -251,7 +248,7 @@ clCGamePC::clCGamePC() {
     ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
     ChallengeGame_FinishView(&scene, &hud);
     ChallengeGame_BeginWithEffects(scene, FXSET_CUP_MR);
-    obstacles = (BiribiriObstacles *)new BLObstacles;
+    obstacles = new BiribiriObstacles;
     goal = new ChallengeGoalLine(6249.4f, 0.0f, -8690.3f, 6249.4f, 0.0f, -8983.7f);
     RaceSound_Create();
     SetResourceLoadingFlag(1);
