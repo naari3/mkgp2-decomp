@@ -723,8 +723,9 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
 
 /* Drives one kakukaku tyre effect (kakukaku_glow/_smoke.dat) and its three
  * sub-children. The parent trails `pos` on a 0.1 leash, and each child sits
- * on the parent-to-camera line, scaled per item (variant, an ItemId:
- * the old handle and the two tyre items; 0 for a wheel). Children 1 and 2 also cycle a flicker phase. */
+ * on the parent-to-camera line, scaled per item (variant, an ItemId: the old
+ * handle and the two tyre items; 0 for a wheel). Children 1 and 2 also cycle
+ * a flicker phase. */
 void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
     Vec diff;
     Vec dir;
