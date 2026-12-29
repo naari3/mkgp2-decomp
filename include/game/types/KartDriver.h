@@ -285,6 +285,7 @@ struct KartDriver {
     void RecordItemHit(int item, int modelIndex);
     void TickStage(float hit, float rearm);
     void SpendUse();
+    void EnterRace(int id, int characterId, float (*matrix)[4], int slot);
     void FindSpecialJoints(int characterId, int kartType);
     void FindBaseJoints(int characterId);
     void FindHandJoints(int characterId);

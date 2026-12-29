@@ -629,6 +629,21 @@ inline void KartDriver::FindBaseJoints(int characterId) {
     handNull = driver->ResolveJointByName(chara_mario_r_hand_null_joint[characterId]);
 }
 
+/* Registers the driver in its race slot and context and ties its models to
+ * matrix. */
+inline void KartDriver::EnterRace(int id, int characterId, float (*matrix)[4], int slot) {
+    RaceSlot_SetDriverPtr(raceSlot, this);
+    if (raceSlot == g_kartStartSlot)
+        localPlayer = 1;
+    else
+        localPlayer = 0;
+    matrixSource = matrix;
+    contextSlot = GetRaceContextPtr()->AllocDriver(id, characterId, (float (*)[3][4])matrix, this, slot);
+    model->BindMatrixSource(matrix);
+    driver->BindMatrixSource(matrix);
+    driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
+}
+
 /* Loads everything a racing kart needs: kart (with its middle and far
  * models unless an original kart), driver, bones, all 49 animations, the
  * joints, item effects, shadow, the bazooka, tyre effects, the rear-target
@@ -672,16 +687,7 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
         lodMid = new clNormal3D(model->mid, 0);
         lodFar = new clNormal3D(model->low, 0);
     }
-    RaceSlot_SetDriverPtr(raceSlot, this);
-    if (raceSlot == g_kartStartSlot)
-        localPlayer = 1;
-    else
-        localPlayer = 0;
-    matrixSource = matrix;
-    contextSlot = GetRaceContextPtr()->AllocDriver(id, characterId, (float(*)[3][4])matrix, this, slot);
-    this->model->BindMatrixSource(matrix);
-    driver->BindMatrixSource(matrix);
-    driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
+    EnterRace(id, characterId, matrix, slot);
     for (int i = 0; i < 49; ++i) {
         if (g_cupId != CUP_WC_CHALLENGE) {
             if (character->anims[i])
@@ -818,16 +824,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     rank = slot;
     raceSlot = slot;
     if (!this->model || !driver || !animation || !other) return 0;
-    RaceSlot_SetDriverPtr(raceSlot, this);
-    if (raceSlot == g_kartStartSlot)
-        localPlayer = 1;
-    else
-        localPlayer = 0;
-    matrixSource = matrix;
-    contextSlot = GetRaceContextPtr()->AllocDriver(id, characterId, (float (*)[3][4])matrix, this, slot);
-    this->model->BindMatrixSource(matrix);
-    driver->BindMatrixSource(matrix);
-    driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
+    EnterRace(id, characterId, matrix, slot);
     for (int i = 0; i < 49; ++i) {
         if (i == 0)
             parts[i] = new clNormal3D(character->anims[i], 0);

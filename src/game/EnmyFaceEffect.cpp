@@ -451,6 +451,15 @@ void clEFacePolyEffect::Update() {
     }
 }
 
+/* Ends the picture lying flat, at its normal size. */
+inline void clEFacePolyEffect::EndFlat() {
+    scale = 1.0f;
+    rot.x = 0.0f;
+    PSMTXIdentity(mtx[0]);
+    PSMTXIdentity(mtx[1]);
+    Clear();
+}
+
 /* state in UpdDrop. */
 enum FaceDropStep {
     FACEDROP_TIP,
@@ -492,11 +501,7 @@ void clEFacePolyEffect::UpdDrop() {
     case FACEDROP_SETTLE:
         Settle(0.1f, 8.0f);
         if (scale <= 1.0f && rot.x >= 0.0f) {
-            scale = 1.0f;
-            rot.x = 0.0f;
-            PSMTXIdentity(mtx[0]);
-            PSMTXIdentity(mtx[1]);
-            Clear();
+            EndFlat();
             return;
         }
         break;
@@ -750,11 +755,7 @@ void clEFacePolyEffect::UpdWobble() {
     case WOBBLEFACE_SETTLE:
         Settle(0.1f, 8.0f);
         if (scale <= 1.0f && rot.x >= 0.0f) {
-            scale = 1.0f;
-            rot.x = 0.0f;
-            PSMTXIdentity(mtx[0]);
-            PSMTXIdentity(mtx[1]);
-            Clear();
+            EndFlat();
             return;
         }
         break;

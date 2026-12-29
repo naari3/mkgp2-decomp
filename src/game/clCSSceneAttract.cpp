@@ -1774,14 +1774,23 @@ inline unsigned char clCSPartsNamcam::IsDone() {
     return state == STATE_DONE;
 }
 
+/* Takes the camera's next picture, if there is one, into its texture. */
+static inline void TakePicture(NamCamCapture *cam) {
+    unsigned int info[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
+    char *handle;
+    if (cam != 0 && CameraAvailable_Get() && cam->active) {
+        if (NamCam_PollImage(&handle, 0) == 1) {
+            NamCam_LoadImage(handle, cam->tex, info);
+            cam->ready = 1;
+        }
+    }
+}
+
 /* The NamCam attract page: scrolling banners, the guide and the live camera
  * picture; fades in, shows 600 frames, waits for the other cabinets and
  * fades out. */
 inline void clCSPartsNamcam::Update() {
     float x;
-    NamCamCapture *cam;
-    unsigned int info[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
-    char *handle;
 
     if (state == STATE_DONE) {
         return;
@@ -1809,13 +1818,7 @@ inline void clCSPartsNamcam::Update() {
     if (noCam) {
         Draw2D_Sprite(1, 320.0f, 160.0f, RES_NAMCAM_CAMERA_UNAVAILABLE);
     }
-    cam = this->cam;
-    if (cam != 0 && CameraAvailable_Get() && cam->active) {
-        if (NamCam_PollImage(&handle, 0) == 1) {
-            NamCam_LoadImage(handle, cam->tex, info);
-            cam->ready = 1;
-        }
-    }
+    TakePicture(cam);
     scroll += 1.0f;
     if (scroll >= 300.0f) {
         scroll = 0.0f;
@@ -3841,9 +3844,6 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
 /* The second NamCam page: the frame, the mascots, the banner, the scrolling
  * ticker and the live picture; same timing as clCSPartsNamcam. */
 void clCSPartsNamcam2::Update() {
-    NamCamCapture *cam;
-    char info[0xC];
-    char *handle;
 
     if (state == STATE_DONE) {
         return;
@@ -3869,13 +3869,7 @@ void clCSPartsNamcam2::Update() {
         ticker->AdvanceAnim(0.0165f);
         ticker->Draw();
     }
-    cam = this->cam;
-    if (cam != 0 && CameraAvailable_Get() && cam->active) {
-        if (NamCam_PollImage(&handle, 0) == 1) {
-            NamCam_LoadImage(handle, cam->tex, info);
-            cam->ready = 1;
-        }
-    }
+    TakePicture(cam);
     float fade = g_attractFadeFrames;
     Namcam_Step(state, t, alpha, fade);
     if (0.0f < alpha) {
