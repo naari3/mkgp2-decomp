@@ -44,8 +44,7 @@
 extern "C" {
 struct InputManager;
 #include <dolphin/gx/GXManage.h>
-/* clEzNamCam2's image copy (clEzNamCam2.cpp, which has no header). */
-void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height, int format, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, unsigned short outWidth, unsigned short outHeight, int outFormat);
+#include "game/DrawNamCamImage.h"
 
 extern unsigned char g_confirmFlag;
 
@@ -448,6 +447,6 @@ void DrawNamCamFrame(void *ctx, void *tex, int x, int y) {
     float right = 239.25f;
     float bottom = 207.625f;
 
-    DrawNamCamImage(ctx, tex, 320, 240, 6, (int)left - x - 7, (int)top - y - 10, (int)right - x - 7,
-                    (int)bottom - y - 10, 128, 128, 4);
+    DrawNamCamImage(ctx, tex, 320, 240, GX_TF_RGBA8, (int)left - x - 7, (int)top - y - 10, (int)right - x - 7,
+                    (int)bottom - y - 10, 128, 128, GX_TF_RGB565);
 }

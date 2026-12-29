@@ -23,6 +23,8 @@ extern const int g_mnFadeFrames;
 extern const int g_mnProceedButtons[2];
 extern const float g_pedalPromptX;
 extern const float g_pedalPromptY;
+extern const int g_namCamMenuTime, g_namCamMenuTimeShort;
+extern const int g_namCamSkipTime, g_namCamReviewTime;
 }
 
 #include "game/Debug.h"

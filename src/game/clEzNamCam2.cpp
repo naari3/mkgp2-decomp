@@ -106,14 +106,11 @@ public:
     void CopyCapture();
 };
 
+#include "game/clMnSetting.h"
+#include "game/UISeHelpers.h"
 extern "C" {
-extern const int g_namCamSkipTime;
 struct PcbSyncSnapshot;
 struct InputManager;
-void UiSE_TimeVoice(int);
-void UiSE_NamCamDone();
-extern const int g_namCamReviewTime;
-extern const int g_namCamMenuTimeShort, g_namCamMenuTime;
 extern const char *const g_namCamHintJp[], *const g_namCamHintEn[]; /* clMnPopupText.cpp */
 }
 #include "game/InputButtons.h"
@@ -472,6 +469,7 @@ static const Vec2 kNamCamJapanese[2] = {
 
 #include <dolphin/gx.h>
 #include <dolphin/os/OSCache.h>
+#include "game/DrawNamCamImage.h"
 /* GXPosition2s16 and GXTexCoord1x8 written out: the SDK inlines from
  * dolphin/gx/GXVert.h change the code of clEzNamCam2's Draw. */
 static inline void NamCamPosition(short x, short y) {
@@ -483,7 +481,6 @@ static inline void NamCamTexCoord(unsigned char index) {
 }
 
 extern "C" {
-void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height, int format, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, unsigned short outWidth, unsigned short outHeight, int outFormat);
 #ifdef __MWERKS__ /* elsewhere kNamCamBorderA/B are defined under these names (clEzNamCam2.cpp) */
 extern const Vec2 kNamCamBorderA[4], kNamCamBorderB[4];
 #endif
@@ -551,11 +548,11 @@ inline void clEzNamCam2::CopyCapture() {
         float bottom = 202.0f;
         void *context = GetDisplayContext(GetDisplayBufferIndex());
         DrawNamCamImage(context,
-            capture->buffers->pixels, 320, 240, 6,
+            capture->buffers->pixels, 320, 240, GX_TF_RGBA8,
             (unsigned short)((int)left - offsetX),
             (unsigned short)((int)top - offsetY),
             (unsigned short)((int)right - offsetX),
-            (unsigned short)((int)bottom - offsetY), 128, 128, 4);
+            (unsigned short)((int)bottom - offsetY), 128, 128, GX_TF_RGB565);
         G2D_Begin(0);
         if (camera == 1) PCBComm_ResendDisplayContext();
     }

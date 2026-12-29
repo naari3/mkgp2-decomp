@@ -3,6 +3,7 @@
 #include "game/DegToRad.h"
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/state.h"
+#include "game/DrawNamCamImage.h"
 
 /* Crops and scales a NamCam image: the (left, top)-(right, bottom) part of
  * src (width x height, format) is drawn over the whole of an outWidth x

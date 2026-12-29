@@ -34,6 +34,8 @@ void UI_PlayRouletteStopSE(int);
 void UiSE_Backspace(void);
 void UiSE_NameRejected(void);
 void UiSE_PanelClose(void);
+void UiSE_TimeVoice(int time);
+void UiSE_NamCamDone(void);
 
 }
 
