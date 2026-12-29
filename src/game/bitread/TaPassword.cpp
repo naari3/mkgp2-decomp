@@ -146,7 +146,7 @@ extern "C" void TaPassword_Build(const unsigned short *name, int chara, int kart
     int encodedKart = kart >= 2 ? kart - 1 : kart;
     unsigned int seed = (unsigned int)(1000.0f * (float)OSTicksToMilliseconds(OSGetTime()));
     ClearPacked();
-    for (i = 0; i < 5 && i < 5; i++) {
+    for (i = 0; i < 5 && i < 5; i++) {  /* the test twice, as in the target */
         WriteField(i, EncodeNameChar(name + i));
     }
     WriteField(5, chara);

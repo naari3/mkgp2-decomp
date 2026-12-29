@@ -1856,10 +1856,10 @@ int RaceVoice_SilenceEntry(int kart) {
  * handling), then picks the announcer's call unless the versus host does
  * the voice, the goal fanfare has started or a call is running. For the
  * followed kart (g_voiceTopParticipantEntry): a dropped item with a kart
- * close behind, or a thrown one (not the dimension bombs, MEMAI_KIN or
- * HANDLE_KIN) with a kart ahead, starts an item attack / use call naming
- * the item; ITEM_STAR, swung items, HONOO_NO_MOTO, BIYOYON_PUNCH and
- * HEAVY_KINOKO get a short call. CPU karts get lower-priority calls for
+ * close behind, or a thrown one (not the dimension bombs, ITEM_MEMAI_KIN
+ * or ITEM_HANDLE_KIN) with a kart ahead, starts an item attack / use call
+ * naming the item; ITEM_STAR, swung items, ITEM_HONOO_NO_MOTO,
+ * ITEM_BIYOYON_PUNCH and ITEM_HEAVY_KINOKO get a short call. CPU karts get lower-priority calls for
  * the same items. 0 before the voice system is up or for a bad
  * kart, else 1; the paths that start a call return no value (an int
  * function ending in a bare return, as the original). */
