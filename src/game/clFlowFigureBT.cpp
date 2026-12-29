@@ -54,9 +54,7 @@ clFlowFigureBT::clFlowFigureBT() {
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
     sprites[1]->SetAnimParam(RES_VS_WAIT_DIGIT_0, kPeerDigitAnims[peerCount]);
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
 }
 
 clFlowFigureBT::~clFlowFigureBT() {

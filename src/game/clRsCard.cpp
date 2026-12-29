@@ -324,9 +324,7 @@ void clRsCardT1::Draw() {
 clRsCard::clRsCard() :
     list(new clMnTaskManager), fader(new clIntCounter), state(STATE_INITIAL), selection(0), name(0),
     message(new FlowPanel), oldCard(0) {
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
     name = new NameEntry(isEnglishVersion() == 0 ? 1 : 0);
     message->showBg = 1;

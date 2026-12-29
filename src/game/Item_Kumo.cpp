@@ -397,17 +397,11 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
                 sub->fx->work.flags[0] = 0;
             }
             if (self->kind == ITEM_RAI_UN) {
-                if (sub->seCh >= 0) {
-                    SoundMgr_StopSE_OrSpecial(SE_RAIUN_LOOP, sub->seCh);
-                    sub->seCh = -1;
-                }
+                SoundMgr_EndSE(SE_RAIUN_LOOP, sub->seCh);
                 sub->seLoop = 0;
             }
             if (self->kind == ITEM_AMA_GUMO) {
-                if (sub->seCh >= 0) {
-                    SoundMgr_StopSE_OrSpecial(SE_AMAGUMO_LOOP, sub->seCh);
-                    sub->seCh = -1;
-                }
+                SoundMgr_EndSE(SE_AMAGUMO_LOOP, sub->seCh);
                 sub->seLoop = 0;
             }
             self->step++;

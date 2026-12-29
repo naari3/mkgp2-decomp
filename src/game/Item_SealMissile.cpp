@@ -443,10 +443,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             }
         }
         if (w->timers[0] == 0) {
-            if (w->seCh >= 0) {
-                SoundMgr_StopSE_OrSpecial(SE_SEAL_MISSILE_CLAMP_JUMP, w->seCh);
-                w->seCh = -1;
-            }
+            SoundMgr_EndSE(SE_SEAL_MISSILE_CLAMP_JUMP, w->seCh);
             Item_NextStep(self);
             return;
         }
@@ -676,10 +673,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             w->timers[0] = 0;
         }
         if (w->timers[0] == 0) {
-            if (w->seCh >= 0) {
-                SoundMgr_StopSE_OrSpecial(SE_SEAL_MISSILE_CLAMP, w->seCh);
-                w->seCh = -1;
-            }
+            SoundMgr_EndSE(SE_SEAL_MISSILE_CLAMP, w->seCh);
             Item_NextStep(self);
             return;
         }

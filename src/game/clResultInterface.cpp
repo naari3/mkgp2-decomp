@@ -13,6 +13,7 @@
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
 #include "game/clFlowItem.h"
+#include "game/MenuInputReset.h"
 
 struct FlowSceneHost {
     virtual ~FlowSceneHost();
@@ -34,9 +35,7 @@ clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     if (!teSingleton<clMenuInput>::GetInstance()) {
         CreateHudInput();
     }
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     clButtonLamp::GetInstance();
     clButtonLamp::GetInstance()->SetEnabled(1);
     clButtonLamp::GetInstance()->SetStatus(1);

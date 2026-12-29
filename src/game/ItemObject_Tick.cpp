@@ -313,10 +313,7 @@ void Item_Tick_Hammer(ItemObject *self) {
                 w->trail->finished = 1;
             }
             w->trail = 0;
-            if (w->seCh >= 0) {
-                SoundMgr_StopSE_OrSpecial(SE_ELECTRIC_LOOP, w->seCh);
-                w->seCh = -1;
-            }
+            SoundMgr_EndSE(SE_ELECTRIC_LOOP, w->seCh);
         }
         ItemTracker_ReleaseLock(self);
         Item_Dispose(self);

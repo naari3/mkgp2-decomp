@@ -56,9 +56,7 @@ clFlowEntry::clFlowEntry() {
     } else if (!g_backupData.options.cardRwAvailable || !g_backupData.options.cardRw) {
         takeCard = 0;
     }
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     SetupBgSprites(1);
     InitRumbleController(1);
     SetRumbleOutput(0, 1);

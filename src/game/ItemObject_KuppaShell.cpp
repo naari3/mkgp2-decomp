@@ -83,10 +83,7 @@ void Item_Tick_KuppaShell(ItemObject *self) {
 }
 
 inline void KuppaShellWork::StopRollSE() {
-    if (seCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(SE_KUPPA_SHELL_ROLL, seCh);
-        seCh = -1;
-    }
+    SoundMgr_EndSE(SE_KUPPA_SHELL_ROLL, seCh);
 }
 
 /* Held and flying states of the Kuppa (Bowser) shell. Sub-state 1 holds it in

@@ -1135,10 +1135,7 @@ void Effect_TipSparkPair_Update(DrawEffect *self) {
     }
     if (self->finished) {
         DrawEffect_FreeTwoChildren(group);
-        if (group->flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_TIP_SPARK, group->flags[0]);
-            group->flags[0] = -1;
-        }
+        SoundMgr_EndSE(SE_TIP_SPARK, group->flags[0]);
         self->Free();
     }
 }

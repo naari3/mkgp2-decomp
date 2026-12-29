@@ -16,4 +16,13 @@ void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel);
 
 }
 
-#endif /* GAME_SOUNDMGR_SE_H */
+/* Stops an effect's looping sound and forgets its channel. */
+template <class Channel>
+inline void SoundMgr_EndSE(unsigned int se, Channel &ch) {
+    if (ch >= 0) {
+        SoundMgr_StopSE_OrSpecial(se, ch);
+        ch = -1;
+    }
+}
+
+ #endif /* GAME_SOUNDMGR_SE_H */

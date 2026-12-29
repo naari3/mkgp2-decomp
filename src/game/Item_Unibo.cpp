@@ -108,10 +108,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     }
     if (w->timers[0] == 0) {
         if (Item_FadeStep(self, 0.1f)) {
-            if (w->seCh >= 0) {
-                SoundMgr_StopSE_OrSpecial(SE_UNIBO_LOOP, w->seCh);
-                w->seCh = -1;
-            }
+            SoundMgr_EndSE(SE_UNIBO_LOOP, w->seCh);
             ItemTracker_ReleaseLock(self);
             self->FreeToPool();
             return;

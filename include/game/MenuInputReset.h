@@ -21,4 +21,10 @@ static inline void MenuInput_Disable() {
     }
 }
 
+static inline void MenuInput_Enable() {
+    if (teSingleton<clMenuInput>::GetInstance() != 0) {
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
+    }
+}
+
 #endif /* GAME_MENUINPUTRESET_H */

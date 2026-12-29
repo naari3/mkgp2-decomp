@@ -194,10 +194,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y = 0.0f;
     }
     if (self->RemoveHitEntry(sub->timers[0])) {
-        if (sub->seCh >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_BAGUBAGUTI, sub->seCh);
-            sub->seCh = -1;
-        }
+        SoundMgr_EndSE(SE_BAGUBAGUTI, sub->seCh);
         Item_HitOff(self);
         Item_Dispose(self);
     }

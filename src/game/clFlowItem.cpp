@@ -47,6 +47,7 @@
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
 #include "game/singleton/TimerDisp.h"
+#include "game/MenuInputReset.h"
 
 struct ItemGridState {
     SpriteAnimHandle *groups[7];
@@ -1000,9 +1001,7 @@ clFlowItem::clFlowItem() {
     itemSelection = new ItemSelectState;
     itemGrid = new ItemGridState;
     SetSyncTarget(FLOW_ITEM + 1);
-    if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     InitBGM();
     SetupBgSprites(1);
     SpriteGroup_CreateOrInit(&bgSpr[1], &sFlowItemBg1Id, 1, 193.0f, 450.0f);

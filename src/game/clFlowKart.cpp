@@ -142,9 +142,7 @@ clFlowKart::clFlowKart() {
     scene->SetInterest(&vector);
     int character = g_characterId;
     SetupDrivers(character);
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     FlowTimer_Set(-1.0f);
     FlowGuide_Open(0x1ae2);
     classText = new TextManager;

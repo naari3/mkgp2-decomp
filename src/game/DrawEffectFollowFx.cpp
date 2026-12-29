@@ -464,10 +464,7 @@ void Effect_BossGaraga_Update(DrawEffect *self) {
         break;
     }
     if (self->finished) {
-        if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_BOSS_GARAGA, self->work.flags[0]);
-            self->work.flags[0] = -1;
-        }
+        SoundMgr_EndSE(SE_BOSS_GARAGA, self->work.flags[0]);
         self->Free();
         return;
     }

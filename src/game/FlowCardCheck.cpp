@@ -12,6 +12,7 @@
 #include "game/shared_param_table.h"
 #include "game/speed_curves.h"
 #include "game/SpriteAnimTraversal.h"
+#include "game/MenuInputReset.h"
 
 static int kDateGrp0[] = {0x151};
 static int kDateGrp1[] = {0x152};
@@ -1380,9 +1381,7 @@ clFlowCardCheck::clFlowCardCheck() :
         pages[k] = 0;
     }
     SetSyncTarget(FLOW_CARD);
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     InitBGM();
     SetupBgSprites(1);
     FlowGuide_Open(RES_TITLE_CHECK_CARD);

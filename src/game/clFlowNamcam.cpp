@@ -151,9 +151,7 @@ clFlowNamcam::clFlowNamcam() {
     namcam = new NamCamCapture;
     next = -1;
     namcam->Start();
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     SetupBgSprites(0);
     g_confirmFlag = 0;
     unsigned char allow = 1;

@@ -22,6 +22,7 @@
 #include "game/clGame.h"
 #include "game/clsound/ClSound.h"
 #include "game/MenuFade.h"
+#include "game/MenuInputReset.h"
 
 int g_cardMode;
 
@@ -146,9 +147,7 @@ void clMnSystem::StartTask(int st) {
             DemoFlow_ResetTwoFlags();
             break;
         case MNSYSTEM_MENU:
-            if (teSingleton<clMenuInput>::GetInstance()) {
-                teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-            }
+            MenuInput_Enable();
             task = clMnSystem01_Create();
             break;
         case 4:

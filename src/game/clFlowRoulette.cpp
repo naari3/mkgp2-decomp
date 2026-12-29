@@ -144,9 +144,7 @@ clFlowRoulette::clFlowRoulette() :
         textures[i][2]->advance = -1.0f;
         textures[i][3]->advance = -1.0f;
     }
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     InitBGM();
     SetupBgSprites(1);
     ItemDisplay_GetOrCreate();

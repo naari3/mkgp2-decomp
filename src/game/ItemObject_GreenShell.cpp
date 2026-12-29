@@ -130,10 +130,7 @@ void Item_Tick_Shell(ItemObject *self) {
 }
 
 inline void GreenShellWork::StopRollSE() {
-    if (seCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(SE_GREEN_SHELL_ROLL, seCh);
-        seCh = -1;
-    }
+    SoundMgr_EndSE(SE_GREEN_SHELL_ROLL, seCh);
 }
 
 static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {

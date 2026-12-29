@@ -76,9 +76,7 @@ clFlowClass::clFlowClass() {
     if (extra != 0) {
         extra->SetPos(320.0f, 374.0f);
     }
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     InitBGM();
     SetupBgSprites(1);
     FlowTimer_Set(-1.0f);

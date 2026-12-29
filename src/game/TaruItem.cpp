@@ -113,10 +113,7 @@ static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state) {
 }
 
 inline void ItemWorkCommon::StopBarrelRollSE() {
-    if (rollSeCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(SE_TARU_ROLL, rollSeCh);
-        rollSeCh = -1;
-    }
+    SoundMgr_EndSE(SE_TARU_ROLL, rollSeCh);
 }
 
 /* The barrel item while held on the kart (state 1) and while rolling/homing

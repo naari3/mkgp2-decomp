@@ -91,10 +91,7 @@ void Item_Tick_Egg(ItemObject *self) {
 }
 
 inline void ItemWorkCommon::StopRollSE() {
-    if (rollSeCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(SE_EGG_ROLL, rollSeCh);
-        rollSeCh = -1;
-    }
+    SoundMgr_EndSE(SE_EGG_ROLL, rollSeCh);
 }
 
 /* In the hand until thrown or dropped, then rolls at its target, bouncing

@@ -44,9 +44,7 @@ inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     unused14 = 1;
     panel = 0;
     panel = new FlowPanel;
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
 }
 
 void clCSSceneChangeSingle::Destroy() { delete this; }

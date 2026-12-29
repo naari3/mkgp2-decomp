@@ -2641,10 +2641,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN: break;
     }
     if (self->finished) {
-        if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_KART_SPIN, self->work.flags[0]);
-            self->work.flags[0] = -1;
-        }
+        SoundMgr_EndSE(SE_KART_SPIN, self->work.flags[0]);
         self->Free();
         return;
     }
@@ -2661,10 +2658,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
         if (self->work.timers[0] == 0) {
             if (DrawEffect_FadeStep(self, 0.1f)) {
                 self->slot.alpha = 0.0f;
-                if (self->work.flags[0] >= 0) {
-                    SoundMgr_StopSE_OrSpecial(SE_KART_SPIN, self->work.flags[0]);
-                    self->work.flags[0] = -1;
-                }
+                SoundMgr_EndSE(SE_KART_SPIN, self->work.flags[0]);
             }
         }
         self->rot.y = Angle_Wrap(self->rot.y + self->work.steer.spin);
@@ -3750,10 +3744,7 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
     }
 
     if (self->finished) {
-        if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_GURU_SWIRL, self->work.flags[0]);
-            self->work.flags[0] = -1;
-        }
+        SoundMgr_EndSE(SE_GURU_SWIRL, self->work.flags[0]);
         if (self->work.children[0] != 0) {
             self->work.children[0]->finished = 1;
         }
@@ -3793,10 +3784,7 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
         } else {
             SoundMgr_PlaySE_WithChannel(SE_GURU_SWIRL, self->pos, self->work.flags[0]);
         }
-    } else if (self->work.flags[0] >= 0) {
-        SoundMgr_StopSE_OrSpecial(SE_GURU_SWIRL, self->work.flags[0]);
-        self->work.flags[0] = -1;
-    }
+    } else SoundMgr_EndSE(SE_GURU_SWIRL, self->work.flags[0]);
 }
 
 Vec g_itemStatusScales[11] = {
@@ -4393,10 +4381,7 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
             self->work.children[0]->finished = 1;
         }
         self->work.children[0] = 0;
-        if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_KYUUSYUU, self->work.flags[0]);
-            self->work.flags[0] = -1;
-        }
+        SoundMgr_EndSE(SE_KYUUSYUU, self->work.flags[0]);
         self->Free();
         return;
     }
@@ -4415,10 +4400,7 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
         if (DrawEffect_FadeStep(self, 0.05f)) {
             self->slot.alpha = 0.0f;
         }
-        if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_KYUUSYUU, self->work.flags[0]);
-            self->work.flags[0] = -1;
-        }
+        SoundMgr_EndSE(SE_KYUUSYUU, self->work.flags[0]);
     }
 
     KartDriver_GetJoint13_WorldPos(&self->pos, self->work.driver);

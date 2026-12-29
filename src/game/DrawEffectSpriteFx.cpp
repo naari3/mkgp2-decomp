@@ -992,10 +992,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
     }
 
     if (c->gone[0] && c->gone[1] && c->gone[2]) {
-        if (c->se >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_OJAMA_SCREEN, c->se);
-            c->se = -1;
-        }
+        SoundMgr_EndSE(SE_OJAMA_SCREEN, c->se);
         if (c->names[0] != -1) {
             ReleaseResource(c->names[0]);
         }
